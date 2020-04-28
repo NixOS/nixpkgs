@@ -108,6 +108,10 @@ let
 in
 
 {
+  meta.maintainers = with maintainers; [
+    infinisil
+    sorki
+  ];
 
   imports = [ ./options.nix ];
 
