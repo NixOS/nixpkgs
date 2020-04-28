@@ -177,6 +177,8 @@ in
                   "##linux" = { Disabled = true; };
                 };
               };
+              # generate password with
+              # nix-shell -p znc --run "znc --makepass"
               Pass.password = {
                 Method = "sha256";
                 Hash = "e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93";
