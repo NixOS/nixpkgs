@@ -22,6 +22,21 @@ let
     };
 
   commonOptions = {
+    frequent_period = lib.mkOption {
+      description = ''
+        Period in minutes for frequent snapshots,
+        {option}`services.sanoid.interval` should be less than or equal to this.
+      '';
+      type = with lib.types; nullOr (ints.between 1 59);
+      default = null;
+    };
+
+    frequently = lib.mkOption {
+      description = "Number of frequent snapshots.";
+      type = with lib.types; nullOr ints.unsigned;
+      default = null;
+    };
+
     hourly = lib.mkOption {
       description = "Number of hourly snapshots.";
       type = with lib.types; nullOr ints.unsigned;
