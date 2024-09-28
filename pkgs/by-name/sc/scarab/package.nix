@@ -10,6 +10,8 @@
   versionCheckHook,
   makeDesktopItem,
   nix-update-script,
+  scarab,
+  testers,
 }:
 
 buildDotnetModule (finalAttrs: {
@@ -87,7 +89,13 @@ buildDotnetModule (finalAttrs: {
     })
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests.version = testers.testVersion {
+      command = "HOME=$TMPDIR ${scarab.meta.mainProgram} --version";
+      package = scarab;
+    };
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Hollow Knight mod installer and manager";
