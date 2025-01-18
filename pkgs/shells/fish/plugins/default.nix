@@ -18,17 +18,17 @@ lib.makeScope newScope (
 
     bang-bang = callPackage ./bang-bang.nix { };
 
+    bass = callPackage ./bass.nix { };
+
     bobthefish = callPackage ./bobthefish.nix { };
 
     bobthefisher = callPackage ./bobthefisher.nix { };
 
     buildFishPlugin = callPackage ./build-fish-plugin.nix { };
 
-    colored-man-pages = callPackage ./colored-man-pages.nix { };
-
     clownfish = callPackage ./clownfish.nix { };
 
-    bass = callPackage ./bass.nix { };
+    colored-man-pages = callPackage ./colored-man-pages.nix { };
 
     done = callPackage ./done.nix { };
 
@@ -36,16 +36,16 @@ lib.makeScope newScope (
 
     fifc = callPackage ./fifc.nix { };
 
-    fishbang = callPackage ./fishbang.nix { };
-
     fish-bd = callPackage ./fish-bd.nix { };
+
+    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
+
+    fishbang = callPackage ./fishbang.nix { };
 
     # Fishtape 2.x and 3.x aren't compatible,
     # but both versions are used in the tests of different other plugins.
     fishtape = callPackage ./fishtape.nix { };
     fishtape_3 = callPackage ./fishtape_3.nix { };
-
-    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
 
     foreign-env = callPackage ./foreign-env { };
 
@@ -55,9 +55,11 @@ lib.makeScope newScope (
 
     fzf-fish = callPackage ./fzf-fish.nix { };
 
-    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
+    getopts = callPackage ./getopts.nix { };
 
     git-abbr = callPackage ./git-abbr.nix { };
+
+    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
 
     grc = callPackage ./grc.nix { };
 
