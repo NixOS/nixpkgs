@@ -2,6 +2,7 @@
   lib,
   buildGo127Module,
   fetchFromGitHub,
+  nixosTests,
 }:
 
 buildGo127Module rec {
@@ -17,6 +18,13 @@ buildGo127Module rec {
   };
 
   vendorHash = "sha256-aCQ8KhoQ27pjjce5CpYNX4817EXDyDLCB+/1M0plQnc=";
+
+  ldflags = [
+    "-s"
+    "-X main.Version=${version}"
+  ];
+
+  passthru.tests.nixos = nixosTests.fail2ban-dashboard;
 
   meta = {
     description = "Web based dashboard for fail2ban";
