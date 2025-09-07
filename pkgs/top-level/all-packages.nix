@@ -6830,6 +6830,8 @@ with pkgs;
   mariadb = mariadb_114;
   mariadb-embedded = mariadb.override { withEmbedded = true; };
 
+  mongoc_2 = callPackage ../by-name/mo/mongoc/2.nix { };
+
   mongodb = hiPrio mongodb-7_0;
 
   mongodb-7_0 = callPackage ../servers/nosql/mongodb/7.0.nix {
