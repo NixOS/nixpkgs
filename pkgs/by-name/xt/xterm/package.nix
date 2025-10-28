@@ -11,6 +11,7 @@
   libice,
   xorgproto,
   luit,
+  bashNonInteractive,
   ncurses,
   freetype,
   fontconfig,
@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     libxft
     luit
+    # for `patchShebangs`
+    bashNonInteractive
   ];
 
   configureFlags = [
