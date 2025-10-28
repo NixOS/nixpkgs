@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   callPackages,
+  nixosTests,
   clangStdenv,
   cmake,
   fetchFromGitHub,
@@ -609,6 +610,7 @@ stdenvNoCC.mkDerivation {
       apiGoVendorHook
       cargoHash
       ;
+    tests = nixosTests.authentik;
     outposts = callPackages ./outposts.nix {
       inherit (proxy) vendorHash;
       inherit apiGoVendorHook;
