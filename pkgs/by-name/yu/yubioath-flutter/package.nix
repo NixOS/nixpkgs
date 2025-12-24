@@ -6,7 +6,6 @@
   pcre2,
   libnotify,
   libappindicator,
-  gnome-screenshot,
   removeReferencesTo,
   runCommand,
   yq-go,
