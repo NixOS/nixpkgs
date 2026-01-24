@@ -8,6 +8,7 @@
   perl,
   readline,
   texliveBasic,
+  withStatic ? stdenv.hostPlatform.isStatic,
   withThread ? true,
 }:
 
@@ -49,15 +50,30 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureScript = "./Configure";
 
+  configurePlatforms = [ ];
+  dontAddStaticConfigureFlags = true;
+
   configureFlags = [
     "--with-gmp=${lib.getDev gmp}"
     "--with-readline=${lib.getDev readline}"
   ]
-  ++ lib.optional withThread "--mt=pthread";
+  ++ lib.optional withThread "--mt=pthread"
+  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
+
+  # Needing to pass these is arguably a bug.
+  makeFlags = [
+    "AR=${stdenv.cc.targetPrefix}ar"
+    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
+  ];
 
   enableParallelBuilding = true;
 
   buildFlags = [ "all" ];
+
+  installTargets = [
+    "install"
+  ]
+  ++ lib.optional withStatic "install-lib-sta";
 
   meta = {
     homepage = "http://pari.math.u-bordeaux.fr";
