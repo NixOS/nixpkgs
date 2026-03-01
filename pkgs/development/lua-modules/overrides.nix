@@ -552,13 +552,6 @@ in
     ];
   });
 
-  lua-resty-jwt = prev.lua-resty-jwt.overrideAttrs (old: {
-    src = old.src.override {
-      fetchSubmodules = true;
-      hash = "sha256-71Y88ZvmvysgTmY19eogLO1xNaY0WMjhZ//r18dFPdw=";
-    };
-  });
-
   lua-resty-openidc = prev.lua-resty-openidc.overrideAttrs (old: {
     postConfigure = (old.postConfigure or "") + ''
       substituteInPlace "$rockspecFilename" \

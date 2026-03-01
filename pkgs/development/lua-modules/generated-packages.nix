@@ -2515,7 +2515,8 @@ final: prev: {
         owner = "cdbattags";
         repo = "lua-resty-jwt";
         tag = "v0.4.0";
-        hash = "sha256-f0Ma6svW3bsi7S87GW+VDJlxjnBRCcEUGqL0ArlyI2c=";
+        hash = "sha256-71Y88ZvmvysgTmY19eogLO1xNaY0WMjhZ//r18dFPdw=";
+        fetchSubmodules = true;
       };
 
       disabled = luaOlder "5.1";
