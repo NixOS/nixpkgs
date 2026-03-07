@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchurl,
+  pythonAtLeast,
 
   # buildInputs
   llvmPackages,
@@ -30,8 +31,6 @@
   termcolor,
   typing-extensions,
   wrapt,
-  isPy3k,
-  mock,
 
   config,
   cudaSupport ? config.cudaSupport,
@@ -80,6 +79,10 @@ buildPythonPackage (finalAttrs: {
   pythonRemoveDeps = [
     "libclang"
     "keras"
+  ]
+  # google-pasta is broken on python>=3.14 and only used by the tf_upgrade_v2 migration tool
+  ++ lib.optionals (pythonAtLeast "3.14") [
+    "google_pasta"
   ];
   pythonRelaxDeps = [
     "h5py"
@@ -89,7 +92,6 @@ buildPythonPackage (finalAttrs: {
     astunparse
     flatbuffers
     gast
-    google-pasta
     grpcio
     h5py
     clang
@@ -105,13 +107,19 @@ buildPythonPackage (finalAttrs: {
     typing-extensions
     wrapt
   ]
-  ++ lib.optional (!isPy3k) mock;
+  ++ lib.optionals (!pythonAtLeast "3.14") [
+    google-pasta
+  ];
 
-  # Don't set RTLD_GLOBAL by removing file only meant to ship in static builds.
-  # https://github.com/tensorflow/tensorflow/commit/5720ab7845de0b2a2e2f5fdf547d2515d39a20b9
-  postInstall = ''
-    rm $out/${python.sitePackages}/tensorflow/python/pywrap_dlopen_global_flags.py
-  '';
+  postInstall =
+    # This is a wrapper around `tensorboard.main` which collides with the actual `tensorboard` package
+    ''
+      rm $out/bin/tensorboard
+    ''
+    # Requires google-pasta, which is broken on python>=3.14
+    + lib.optionalString (pythonAtLeast "3.14") ''
+      rm $out/bin/tf_upgrade_v2
+    '';
 
   preConfigure = ''
     unset SOURCE_DATE_EPOCH
