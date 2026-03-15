@@ -310,6 +310,25 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "'../VERSION'" "'../QEMU_VERSION'"
     substituteInPlace python/qemu/machine/machine.py \
       --replace-fail /var/tmp "$TMPDIR"
+  ''
+  # Works around: https://github.com/NixOS/nixpkgs/issues/464805
+  # See also: https://gitlab.com/qemu-project/qemu/-/blob/v10.2.1/meson.build?ref_type=tags#L462-482
+  #
+  # QEMU meson.build checks if PIE works by testing if compiling and linking a program works.
+  # On e.g. aarch64, this is insufficient, since the program may still fail at runtime.
+  # Add our own explicit runtime check here.
+  + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+    pieFlag="${if stdenv.hostPlatform.isStatic then "-static-pie" else "-pie"}"
+
+    cat > tmp-pie-test.c <<END
+      int main() {}
+    END
+
+    if ! $CC -fPIE "$pieFlag" -o tmp-pie-test tmp-pie-test.c \
+        || ! ${stdenv.hostPlatform.emulator buildPackages} ./tmp-pie-test; then
+      # Nope, PIE doesn't work
+      configureFlagsArray+=(--disable-pie)
+    fi
   '';
 
   configureFlags = [
