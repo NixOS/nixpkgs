@@ -271,7 +271,6 @@ in
       extraFlags = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         description = "Extra flags passed to the Kubo daemon";
-        default = [ ];
       };
 
       localDiscovery = lib.mkOption {

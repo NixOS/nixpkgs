@@ -276,7 +276,6 @@ let
 
             extraDeploy = lib.mkOption {
               type = with lib.types; listOf (either path attrs);
-              default = [ ];
               example = lib.literalExpression ''
                 [
                   ../manifests/my-extra-deployment.yaml
@@ -488,7 +487,6 @@ let
         disable = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           description = "Disable default components via the `--disable` flag.";
-          default = [ ];
         };
 
         nodeName = lib.mkOption {
@@ -499,7 +497,6 @@ let
         nodeLabel = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           description = "Registering and starting kubelet with set of labels.";
-          default = [ ];
         };
 
         nodeTaint = lib.mkOption {

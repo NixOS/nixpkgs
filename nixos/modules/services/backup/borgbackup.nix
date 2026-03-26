@@ -636,7 +636,6 @@ in
                 If, for example, your preHook script needs to dump files
                 somewhere, put those directories here.
               '';
-              default = [ ];
               example = [
                 "/var/backup/mysqldump"
               ];

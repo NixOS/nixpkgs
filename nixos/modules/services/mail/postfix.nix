@@ -840,7 +840,6 @@ in
 
       headerChecks = lib.mkOption {
         type = lib.types.listOf (lib.types.submodule headerCheckOptions);
-        default = [ ];
         example = [
           {
             pattern = "/^X-Spam-Flag:/";

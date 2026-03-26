@@ -1357,7 +1357,6 @@ in
 
                   datasources = mkOption {
                     description = "List of datasources to insert/update.";
-                    default = [ ];
                     type = types.listOf grafanaTypes.datasourceConfig;
                   };
 
@@ -1432,7 +1431,6 @@ in
 
                 options.providers = mkOption {
                   description = "List of dashboards to insert/update.";
-                  default = [ ];
                   type = types.listOf grafanaTypes.dashboardConfig;
                 };
               }
@@ -1491,7 +1489,6 @@ in
 
                   groups = mkOption {
                     description = "List of rule groups to import or update.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         freeformType = provisioningSettingsFormat.type;
@@ -1516,7 +1513,6 @@ in
 
                   deleteRules = mkOption {
                     description = "List of alert rule UIDs that should be deleted.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         options.orgId = mkOption {
@@ -1619,7 +1615,6 @@ in
 
                   contactPoints = mkOption {
                     description = "List of contact points to import or update.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         freeformType = provisioningSettingsFormat.type;
@@ -1634,7 +1629,6 @@ in
 
                   deleteContactPoints = mkOption {
                     description = "List of receivers that should be deleted.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         options.orgId = mkOption {
@@ -1705,7 +1699,6 @@ in
 
                   policies = mkOption {
                     description = "List of contact points to import or update.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         freeformType = provisioningSettingsFormat.type;
@@ -1878,7 +1871,6 @@ in
 
                   deleteMuteTimes = mkOption {
                     description = "List of mute time intervals that should be deleted.";
-                    default = [ ];
                     type = types.listOf (
                       types.submodule {
                         options.orgId = mkOption {

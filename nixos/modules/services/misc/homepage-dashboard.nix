@@ -60,7 +60,6 @@ in
 
           <https://gethomepage.dev/installation/docker/#using-environment-secrets>
         '';
-        default = [ ];
       };
 
       customCSS = lib.mkOption {
