@@ -32,7 +32,6 @@ in
 
     pgpassFile = lib.mkOption {
       type = with lib.types; nullOr externalPath;
-      default = null;
       example = "/run/keys/db_password";
       description = ''
         The password to authenticate to PostgreSQL with.

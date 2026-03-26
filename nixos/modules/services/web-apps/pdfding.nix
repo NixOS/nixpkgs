@@ -175,7 +175,6 @@ in
 
       passwordFile = mkOption {
         type = types.nullOr types.path;
-        default = null;
         description = "File containing POSTGRES_PASSWORD. ${secretRecommendation}";
         example = "/run/secrets/pdfding-db-password";
       };
@@ -236,7 +235,6 @@ in
       };
       endpoint = mkOption {
         type = types.nullOr types.str;
-        default = null;
         description = "The s3 endpoint for backups";
         example = "127.0.0.1:9000";
       };
