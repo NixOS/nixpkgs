@@ -139,7 +139,6 @@ in
           dns-delegate files to be created.
           See {manpage}`systemd.dns-delegate(5)` for more info.
         '';
-        default = { };
         type = types.attrsOf (
           types.submodule {
             options.Delegate = mkOption {

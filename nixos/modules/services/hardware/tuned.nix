@@ -147,7 +147,6 @@ in
     };
     recommend = lib.mkOption {
       type = recommendFormat.type;
-      default = { };
       description = ''
         TuneD rules for `recommend_profile`, written to
         `/etc/tuned/recommend.conf`.

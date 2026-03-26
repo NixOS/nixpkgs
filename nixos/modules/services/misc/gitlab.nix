@@ -404,7 +404,6 @@ in
 
       backup.uploadOptions = mkOption {
         type = types.attrs;
-        default = { };
         example = literalExpression ''
           {
             # Fog storage connection settings, see http://fog.io/storage/
@@ -491,7 +490,6 @@ in
 
       extraDatabaseConfig = mkOption {
         type = types.attrs;
-        default = { };
         description = "Extra configuration in config/database.yml.";
       };
 

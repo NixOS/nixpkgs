@@ -185,7 +185,6 @@ in
           stripFromRoomDomain = "conference.";
         };
       '';
-      default = { };
       type = attrsOf (
         submodule (
           { name, ... }:

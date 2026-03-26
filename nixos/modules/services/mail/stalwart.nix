@@ -85,7 +85,6 @@ in
         `%{file:/run/credentials/stalwart.service/VAR_NAME}%`.
       '';
       type = lib.types.attrsOf lib.types.str;
-      default = { };
       example = {
         user_admin_password = "/run/keys/stalwart_admin_password";
       };

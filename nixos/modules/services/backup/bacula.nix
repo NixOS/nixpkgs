@@ -533,7 +533,6 @@ in
       };
 
       director = mkOption {
-        default = { };
         description = ''
           This option defines Director resources in Bacula Storage Daemon.
         '';

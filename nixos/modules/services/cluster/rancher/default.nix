@@ -718,7 +718,6 @@ let
         autoDeployCharts = lib.mkOption {
           type = lib.types.attrsOf autoDeployChartsModule;
           apply = lib.mapAttrs mkAutoDeployChartManifest;
-          default = { };
           example = lib.literalExpression ''
             {
               harbor = {

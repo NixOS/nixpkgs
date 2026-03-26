@@ -56,7 +56,6 @@ in
     extraEnvironment = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       description = "Extra Environment variables to pass to the tuwunel server.";
-      default = { };
       example = {
         RUST_BACKTRACE = "yes";
       };

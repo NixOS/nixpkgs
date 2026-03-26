@@ -1687,7 +1687,6 @@ in
     };
 
     security.pam.services = lib.mkOption {
-      default = { };
       type = with lib.types; attrsOf (submodule pamOpts);
       description = ''
         This option defines the PAM services.  A service typically

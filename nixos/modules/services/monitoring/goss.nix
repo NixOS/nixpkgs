@@ -26,7 +26,6 @@ in
 
       environment = lib.mkOption {
         type = lib.types.attrsOf lib.types.str;
-        default = { };
         example = {
           GOSS_FMT = "json";
           GOSS_LOGLEVEL = "FATAL";

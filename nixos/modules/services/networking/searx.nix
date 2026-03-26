@@ -155,7 +155,6 @@ in
 
       faviconsSettings = mkOption {
         type = types.attrsOf settingType;
-        default = { };
         example = literalExpression ''
           {
             favicons = {

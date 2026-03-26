@@ -46,8 +46,6 @@ in
           bool
         ]);
 
-      default = { };
-
       description = ''
         Customize the default settings, refer to <https://github.com/kanboard/kanboard/blob/main/config.default.php>
         for details on supported values.
@@ -89,8 +87,6 @@ in
           str
           bool
         ]);
-
-      default = { };
 
       description = ''
         Options for kanboard's PHPFPM pool.

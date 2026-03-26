@@ -79,7 +79,6 @@ in
             };
           }
         );
-        default = { };
         description = ''
           Frp instances.
         '';

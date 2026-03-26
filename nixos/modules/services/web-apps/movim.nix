@@ -461,7 +461,6 @@ in
               bool
             ])
           );
-        default = { };
         description = ".env settings for Movim. Secrets should use `secretFile` option instead. `null`s will be culled.";
       };
 
@@ -558,7 +557,6 @@ in
             str
             bool
           ]);
-        default = { };
         description = "Options for Movim’s PHP-FPM pool.";
       };
     };

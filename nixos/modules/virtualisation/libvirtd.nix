@@ -122,7 +122,6 @@ let
     options = {
       daemon = mkOption {
         type = types.attrsOf types.path;
-        default = { };
         description = ''
           Hooks that will be placed under /var/lib/libvirt/hooks/daemon.d/
           and called for daemon start/shutdown/SIGHUP events.

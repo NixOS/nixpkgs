@@ -202,8 +202,6 @@ in
           };
         });
 
-      default = { };
-
       example = literalExpression ''
         { "wlan0 wlan1" = {
             configFile.path = "/etc/wpa_supplicant.conf";

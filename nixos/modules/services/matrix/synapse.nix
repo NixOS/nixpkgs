@@ -1271,7 +1271,6 @@ in
               }
             )
           );
-          default = { };
           example = lib.literalExpression ''
             {
               "federation_sender" = { };

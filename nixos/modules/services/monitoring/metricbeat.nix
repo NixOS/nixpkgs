@@ -44,7 +44,6 @@ in
 
           See <https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-modules.html>.
         '';
-        default = { };
         type = types.attrsOf (
           types.submodule (
             { name, ... }:

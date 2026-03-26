@@ -422,7 +422,6 @@ in
     clients = lib.mkOption {
       description = "`wstunnel` clients to set up.";
       type = lib.types.attrsOf (lib.types.submodule clientSubmodule);
-      default = { };
       example = {
         "wg-tunnel" = {
           connectTo = "wss://wstunnel.server.com:8443";

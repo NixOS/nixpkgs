@@ -28,8 +28,6 @@ in
             on an existing system.
           '';
 
-          default = { };
-
           type = types.attrsOf (
             types.submodule {
               options = {
@@ -41,7 +39,6 @@ in
                 properties = lib.mkOption {
                   description = "Properties to set on this dataset.";
                   type = types.attrsOf types.str;
-                  default = { };
                 };
               };
             }

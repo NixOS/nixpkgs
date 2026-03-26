@@ -323,7 +323,6 @@ in
       settings = lib.mkOption {
         description = "Settings for mailman.cfg";
         type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
-        default = { };
       };
 
       hyperkitty = {

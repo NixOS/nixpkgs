@@ -545,7 +545,6 @@ in
       };
 
       users = lib.mkOption {
-        default = { };
         description = ''
           Users that can access upsd. See `man upsd.users`.
         '';

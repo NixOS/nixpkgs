@@ -515,7 +515,6 @@ in
 
             # folder settings
             folders = mkOption {
-              default = { };
               description = ''
                 Folders which should be shared by Syncthing.
 

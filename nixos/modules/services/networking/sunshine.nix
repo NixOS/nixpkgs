@@ -106,7 +106,6 @@ in
       type = submodule {
         options = {
           env = mkOption {
-            default = { };
             description = ''
               Environment variables to be set for the applications.
             '';

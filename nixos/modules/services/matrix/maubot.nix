@@ -151,7 +151,6 @@ in
 
             database_opts = mkOption {
               type = types.attrs;
-              default = { };
               description = ''
                 Additional arguments for asyncpg.create_pool() or sqlite3.connect()
               '';
@@ -223,7 +222,6 @@ in
 
                   postgres_opts = mkOption {
                     type = types.attrs;
-                    default = { };
                     description = ''
                       Overrides for the default database_opts when using a non-default postgres connection URL.
                     '';

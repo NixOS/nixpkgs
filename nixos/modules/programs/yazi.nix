@@ -61,7 +61,6 @@ in
           path
           package
         ]);
-      default = { };
       description = ''
         Lua plugins.
 
@@ -82,7 +81,6 @@ in
           path
           package
         ]);
-      default = { };
       description = ''
         Pre-made themes.
 

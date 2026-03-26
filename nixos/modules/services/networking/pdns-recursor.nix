@@ -146,7 +146,6 @@ in
       example = {
         eth = "[::1]:5353";
       };
-      default = { };
       description = ''
         DNS zones to be forwarded to other recursive servers.
       '';

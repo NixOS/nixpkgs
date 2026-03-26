@@ -192,7 +192,6 @@ let
 
         auths = mkOption {
           description = "API tokens to provision for the user in this organization.";
-          default = { };
           type = types.attrsOf (
             types.submodule (
               authSubmod:
@@ -368,7 +367,6 @@ in
               };
             }
           '';
-          default = { };
           type = types.attrsOf organizationSubmodule;
         };
 

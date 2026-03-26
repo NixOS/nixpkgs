@@ -547,7 +547,6 @@ in
               #### BSS definitions
 
               networks = mkOption {
-                default = { };
                 example = literalExpression ''
                   {
                     wlp2s0 = {
@@ -742,7 +741,6 @@ in
                       };
 
                       dynamicConfigScripts = mkOption {
-                        default = { };
                         type = types.attrsOf types.path;
                         example = literalExpression ''
                           {

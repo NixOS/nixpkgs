@@ -44,8 +44,6 @@ in
         one systemd service per stream.
       '';
 
-      default = { };
-
       example = lib.literalExpression ''
         {
           myStream1 = "/etc/liquidsoap/myStream1.liq";
