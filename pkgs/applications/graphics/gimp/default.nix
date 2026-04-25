@@ -52,6 +52,7 @@
   appstream,
   desktop-file-utils,
   libxpm,
+  libxcursor,
   libxmu,
   glib-networking,
   json-glib,
@@ -187,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
     libheif
     python
     libexif
+    libxcursor
     libxpm
     libxmu
     glib-networking
@@ -315,6 +317,11 @@ stdenv.mkDerivation (finalAttrs: {
       ]
     }"
     --suffix XDG_DATA_DIRS : "${adwaita-icon-theme}/share")
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Prevent GIMP from overriding the `GDK_PIXBUF_MODULE_FILE` environment
+    # variable set by `wrapGAppsHook`.
+    gappsWrapperArgs+=(--set GIMP_NO_WRAPPER 1)
   '';
 
   postFixup = ''
@@ -351,7 +358,7 @@ stdenv.mkDerivation (finalAttrs: {
       bddvlpr
     ];
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     # Build invokes built binary to convert assets, binary hangs during plugin loading on big-endian platforms (s390x, ppc64)
     # https://gitlab.gnome.org/GNOME/gimp/-/issues/12522
     broken = stdenv.hostPlatform.isBigEndian;
