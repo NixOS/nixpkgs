@@ -28,10 +28,15 @@
   # nativeInstallCheckInputs
   pkgConfigCheckHook,
   versionCheckHook,
+
+  # passthru
+  callPackage,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xrt";
+  # nixpkgs-update: no auto update
+  # updated together with xrt-plugin-amdxdna, which reuses this version as its source tag
   version = "2.21.75";
 
   __structuredAttrs = true;
@@ -166,6 +171,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   versionCheckProgram = "${placeholder "out"}/bin/unwrapped/xrt-smi";
   pkgConfigModules = [ "xrt" ];
+
+  passthru = {
+    # XRT with AMD XDNA NPU support (Ryzen AI)
+    xdna = callPackage ./xdna.nix { xrt = finalAttrs.finalPackage; };
+  };
 
   meta = {
     description = "Xilinx Runtime for FPGA/ACAP devices";
