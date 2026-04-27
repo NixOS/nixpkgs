@@ -1,0 +1,140 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+
+  # nativeBuildInputs
+  autoPatchelfHook,
+  cmake,
+  ninja,
+  pkg-config,
+
+  # buildInputs
+  boost,
+  curl,
+  dlpack,
+  libdrm,
+  libedit,
+  libjpeg_turbo,
+  libogg,
+  libopus,
+  libuuid,
+  libvorbis,
+  libwebp,
+  oniguruma,
+  tokenizers-cpp,
+  xrt,
+
+  # runtimeDependencies
+  ffmpeg_8,
+
+  versionCheckHook,
+}:
+
+let
+  # Upstream git submodule `third_party/xgrammar`
+  xgrammar-src = fetchFromGitHub {
+    owner = "mlc-ai";
+    repo = "xgrammar";
+    tag = "v0.2.8";
+    hash = "sha256-NZt+oWDS06KxszKg7WbmOGXb6PUSjU3W59UnTCKJbPc=";
+  };
+in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "fastflowlm";
+  version = "1.0.14";
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  src = fetchFromGitHub {
+    owner = "ROCm";
+    repo = "FastFlowLM";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-7htzbWCEUxb2aAWKTPkRmggMG45LDrIXdUC4N766JPo=";
+  };
+
+  sourceRoot = "${finalAttrs.src.name}/src";
+
+  patches = [
+    # Link against the tokenizers-cpp package
+    ./use-external-tokenizers.patch
+    # Upstream downloads and builds static libjpeg-turbo, libwebp, opus, ogg and vorbis at build
+    # time through ExternalProject. Use the nixpkgs libraries instead.
+    ./use-system-codecs.patch
+  ];
+
+  postPatch = ''
+    substituteInPlace common/chat/chat_sources.cmake \
+      --replace-fail \
+        '"''${CMAKE_CURRENT_LIST_DIR}/../../../third_party/xgrammar"' \
+        '"${xgrammar-src}"'
+  '';
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+    cmake
+    ninja
+    pkg-config
+  ];
+
+  buildInputs = [
+    boost
+    curl
+    dlpack
+    libdrm
+    libedit
+    libjpeg_turbo
+    libogg
+    libopus
+    libuuid
+    libvorbis
+    libwebp
+    oniguruma
+    tokenizers-cpp
+    xrt.xdna
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "TOKENIZERS_CPP_LIB_PATH" "${lib.getLib tokenizers-cpp}/lib/libtokenizers_cpp.a")
+    (lib.cmakeFeature "TOKENIZERS_CPP_INCLUDE_PATH" "${lib.getDev tokenizers-cpp}/include")
+    (lib.cmakeFeature "TOKENIZERS_C_LIB_PATH" "${lib.getLib tokenizers-cpp.tokenizers-c}/lib/libtokenizers_c.a")
+    (lib.cmakeFeature "FLM_VERSION" finalAttrs.version)
+    # Required by CMake, only used on Windows
+    (lib.cmakeFeature "NPU_VERSION" "32.0.203.304")
+  ];
+
+  # Video inputs are decoded by dlopen-ing FFmpeg 6, 7 or 8 (libavformat.so.62 & co.)
+  runtimeDependencies = [
+    (lib.getLib ffmpeg_8)
+  ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+
+  meta = {
+    description = "High-performance LLM inference engine for AMD Ryzen AI NPUs";
+    homepage = "https://fastflowlm.com";
+    downloadPage = "https://github.com/ROCm/FastFlowLM";
+    changelog = "https://github.com/ROCm/FastFlowLM/releases/tag/${finalAttrs.src.tag}";
+    license = with lib.licenses; [
+      mit
+      unfreeRedistributable
+    ];
+    maintainers = with lib.maintainers; [
+      anthonyroussel
+      JohnMolotov
+    ];
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "flm";
+    sourceProvenance = with lib.sourceTypes; [
+      fromSource
+      # Prebuilt model engines (`lib/*.so`)
+      binaryNativeCode
+      # Prebuilt NPU kernels (`share/flm/xclbins/*/*.xclbin`)
+      binaryFirmware
+    ];
+  };
+})
