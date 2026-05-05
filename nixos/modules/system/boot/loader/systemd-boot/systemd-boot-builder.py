@@ -21,11 +21,12 @@ from pathlib import Path
 EFI_SYS_MOUNT_POINT = Path("@efiSysMountPoint@")
 BOOT_MOUNT_POINT = Path("@bootMountPoint@")
 LOADER_CONF = EFI_SYS_MOUNT_POINT / "loader/loader.conf"  # Always stored on the ESP
-NIXOS_DIR = Path(
-    "@nixosDir@".strip("/")
-)  # Path relative to the XBOOTLDR or ESP mount point
+NIXOS_DIR = Path("@nixosDir@".strip("/")) # Path relative to the XBOOTLDR or ESP mount point
 TIMEOUT = "@timeout@"
-EDITOR = "@editor@" == "1"  # noqa: PLR0133
+EDITOR = "@editor@" == "1" # noqa: PLR0133
+ENTRY_NAME_PREFIX = "@entryNamePrefix@"
+INCLUDE_DISTRO_NAME = bool("@includeDistroName@")
+DATE_FORMAT = "@dateFormat@"
 CONSOLE_MODE = "@consoleMode@"
 DISTRO_NAME = "@distroName@"
 NIX = "@nix@"
@@ -403,14 +404,20 @@ def boot_file(
 
     kernel_params = " ".join([f"init={bootspec.init}"] + bootspec.kernelParams)
     build_time = int(system_dir(profile, generation, specialisation).stat().st_ctime)
-    build_date = datetime.datetime.fromtimestamp(build_time).strftime("%F")
+    build_date = datetime.datetime.fromtimestamp(build_time).strftime(DATE_FORMAT)
 
-    title = "{name}{profile}{specialisation} (Generation {generation} {label}, built on {build_date})".format(
+    label = bootspec.label
+    distro_name_prefix = f"{DISTRO_NAME} "
+    if not INCLUDE_DISTRO_NAME and label.startswith(distro_name_prefix):
+        label = label[len(distro_name_prefix):]
+
+    title = "{name}{profile}{specialisation} ({prefix}{generation} {label}, built on {build_date})".format(
         name=DISTRO_NAME,
         profile=" [" + profile + "]" if profile else "",
         specialisation=" (%s)" % specialisation if specialisation else "",
+        prefix=ENTRY_NAME_PREFIX,
         generation=generation,
-        label=bootspec.label,
+        label=label,
         build_date=build_date,
     )
     boot_entry = (
