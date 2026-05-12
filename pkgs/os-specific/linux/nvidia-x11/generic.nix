@@ -11,6 +11,10 @@
   persistencedVersion ? null,
   fabricmanagerSha256 ? null,
   fabricmanagerVersion ? null,
+  # Every branch of `nvidiaPackages` carries nvidia-modprobe; the NixOS module
+  # needs it for its udev rules, so it is not optional.
+  modprobeSha256,
+  modprobeVersion ? null,
   useGLVND ? true,
   useProfiles ? true,
   preferGtk2 ? false,
@@ -324,11 +328,18 @@ stdenv.mkDerivation (finalAttrs: {
           ) fabricmanagerSha256
         else
           { };
+      modprobe = callPackage ./modprobe.nix {
+        inherit fetchFromGithubOrNvidia;
+        hash = modprobeSha256;
+        version = if modprobeVersion != null then modprobeVersion else finalAttrs.version;
+        nvidia_x11 = finalAttrs.finalPackage;
+      };
       settingsVersion = if settingsVersion != null then settingsVersion else finalAttrs.version;
       persistencedVersion =
         if persistencedVersion != null then persistencedVersion else finalAttrs.version;
       fabricmanagerVersion =
         if fabricmanagerVersion != null then fabricmanagerVersion else finalAttrs.version;
+      modprobeVersion = if modprobeVersion != null then modprobeVersion else finalAttrs.version;
       compressFirmware = false;
       ibtSupport = ibtSupport || (lib.versionAtLeast version "530");
     }
