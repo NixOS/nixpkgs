@@ -136,6 +136,16 @@ stdenv.mkDerivation (finalAttrs: {
     "sbin"
   ];
 
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY=no \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY=yes \
+      --replace-fail \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY_RELOAD=no \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY_RELOAD=yes
+  '';
+
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     substituteInPlace $out/lib/systemd/system-shutdown/nutshutdown \
       --replace /bin/sed "${gnused}/bin/sed" \
