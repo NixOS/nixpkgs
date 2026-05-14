@@ -10885,6 +10885,8 @@ self: super: with self; {
 
   mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
 
+  mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
+
   mccabe = callPackage ../development/python-modules/mccabe { };
 
   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
