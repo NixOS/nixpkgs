@@ -3112,5 +3112,8 @@
   ],
   "module-services-falco-best-practices": [
     "index.html#module-services-falco-best-practices"
+  ],
+  "module-contracts": [
+    "index.html#module-contracts"
   ]
 }
