@@ -16,6 +16,7 @@ let
     toUpper
     types
     ;
+  inherit (lib.contract.forModule config) fileSecrets;
 
   cfg = config.services.stash;
 
@@ -366,8 +367,36 @@ let
             done
           '';
     };
+
+  secretOptionType =
+    name:
+    let
+      contractSecretsType = fileSecrets.mkContract [ "stash" name ] {
+        request = {
+          owner.default = cfg.user;
+          group.default = cfg.group;
+        };
+      };
+    in
+    types.oneOf [
+      types.path
+      contractSecretsType
+    ];
+
+  inherit (lib.contract) isInstance;
 in
 {
+  imports = [
+    (lib.mkRenamedOptionModule
+      [ "services" "stash" "jwtSecretKeyFile" ]
+      [ "services" "stash" "jwtSecretKey" ]
+    )
+    (lib.mkRenamedOptionModule
+      [ "services" "stash" "sessionStoreKeyFile" ]
+      [ "services" "stash" "sessionStoreKey" ]
+    )
+  ];
+
   meta = {
     buildDocsInSandbox = false;
     maintainers = with lib.maintainers; [ DrakeTDL ];
@@ -418,7 +447,7 @@ in
       };
 
       passwordFile = mkOption {
-        type = types.nullOr types.path;
+        type = types.nullOr (secretOptionType "passwordFile");
         default = null;
         example = "/path/to/password/file";
         description = ''
@@ -431,13 +460,15 @@ in
         '';
       };
 
-      jwtSecretKeyFile = mkOption {
-        type = types.path;
+      jwtSecretKey = mkOption {
+        type = secretOptionType "jwtSecretKey";
         description = "Path to file containing a secret used to sign JWT tokens.";
+        default = { };
       };
-      sessionStoreKeyFile = mkOption {
-        type = types.path;
+      sessionStoreKey = mkOption {
+        type = secretOptionType "sessionStoreKey";
         description = "Path to file containing a secret for session store.";
+        default = { };
       };
 
       mutableSettings = mkOption {
@@ -472,6 +503,10 @@ in
         message = "You must set either both username and password, or neither.";
       }
     ];
+
+    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: mkIf (isInstance v) v) {
+      inherit (cfg) passwordFile jwtSecretKey sessionStoreKey;
+    };
 
     services.stash.settings = {
       username = mkIf (cfg.username != null) cfg.username;
@@ -514,9 +549,15 @@ in
               install -d ${cfg.settings.generated}
               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
                 env \
-                  password=$(< ${cfg.passwordFile}) \
-                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
-                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
+                  password=$(< ${
+                    if isInstance cfg.passwordFile then cfg.passwordFile.result.path else cfg.passwordFile
+                  }) \
+                  jwtSecretKeyFile=$(< ${
+                    if isInstance cfg.jwtSecretKey then cfg.jwtSecretKey.result.path else cfg.jwtSecretKey
+                  }) \
+                  sessionStoreKeyFile=$(< ${
+                    if isInstance cfg.sessionStoreKey then cfg.sessionStoreKey.result.path else cfg.sessionStoreKey
+                  }) \
                   ${lib.getExe pkgs.yq-go} '
                     .jwt_secret_key = strenv(jwtSecretKeyFile) |
                     .session_store_key = strenv(sessionStoreKeyFile) |
