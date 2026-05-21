@@ -2,8 +2,13 @@
   callPackage,
   fetchurl,
   fetchpatch,
+  monoBootstrap,
+  stdenv,
 }:
 
+let
+  useSourceBootstrap = stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform;
+in
 callPackage ./generic.nix rec {
   version = "6.14.1";
   src = fetchurl {
@@ -18,4 +23,7 @@ callPackage ./generic.nix rec {
       hash = "sha256-qyc3t1OyDzWBSnNW+W2YpdgFfTBs1Ew13jwdGKs09u0=";
     })
   ];
+  bootstrapMono = if useSourceBootstrap then monoBootstrap.mono-6_12_0 else null;
+  # Recursive builds of peer class libraries race under -j during source bootstrap.
+  enableParallelBuilding = !useSourceBootstrap;
 }
