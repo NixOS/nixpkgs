@@ -1,5 +1,5 @@
-# Tests that mkContract applies request option overrides correctly.
-# `mkContract { request = { value.default = 42; }; }` must propagate the
+# Tests that _mkContract applies request option overrides correctly.
+# `_mkContract { request = { value.default = 42; }; }` must propagate the
 # default through extendSubmodule to the generated option type.
 {
   lib,
@@ -15,7 +15,7 @@ in
   options = {
     consumer.myOpt = mkOption {
       default = { };
-      type = config.contractDefinitions.arithmetic.mkContract {
+      type = config.contractDefinitions.arithmetic._mkContract {
         request = {
           value.default = 42;
         };
