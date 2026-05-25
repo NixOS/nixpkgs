@@ -7967,7 +7967,6 @@ with pkgs;
   kubectl-convert = kubectl.convert;
 
   linkerd = callPackage ../applications/networking/cluster/linkerd { };
-  linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
   linkerd_stable = linkerd;
 
   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
