@@ -262,12 +262,14 @@ in
                       { lib, config, ... }:
                       let
                         cfg = config.services."<consumer>";
-                        inherit (lib.contracts) ${contractName};
+                        inherit (lib.contract.forModule config) ${contractName};
                       in
                       {
                         options.services."<consumer>"."<option>" = lib.mkOption {
-                          default = config.contracts.${contractName}.requests;
-                          type = ${contractName}.mkContract {
+                          default = { };
+                          # The default of each `result` field comes from
+                          # `config.contracts.${contractName}.results."<consumer>"."<option>"`.
+                          type = ${contractName}.mkContract [ "<consumer>" "<option>" ] {
                             request = {
                               # "<attr>".default = ...;
                             };
@@ -279,9 +281,6 @@ in
                           contracts.${contractName}.want."<consumer>" = {
                             inherit (cfg) <option>;
                           };
-
-                          services."<consumer>"."<option>".result =
-                            config.contracts.${contractName}.results."<consumer>"."<option>";
                         };
                       }
                       ```
@@ -419,10 +418,9 @@ in
                       Used in the consumer like:
 
                       ```nix
-                      { lib, ... }:
+                      { lib, config, ... }:
                       let
-                        inherit (lib.contracts) ${contractName};
-                        inherit (config.contracts.${contractName}.results."<consumer>") <instance>;
+                        inherit (lib.contract.forModule config) ${contractName};
                       in
                       {
                         options = {
@@ -437,11 +435,11 @@ in
                               services."<provider>".${contractName}."<consumer>"."<instance>"."<attr>" = ...;
                               ```
                             ${"'"}';
-                            default.result = <instance>;
-                            defaultText = lib.literalExpression ${"'"}'
-                              { result = config.contracts.${contractName}.results."<consumer>"."<instance>"; }
-                            ${"'"}';
-                            type = ${contractName}.mkContract {
+                            default = { };
+                            # The default of each `result` field comes from
+                            # `config.contracts.${contractName}.results."<consumer>"."<instance>"`.
+                            # The user can define a part of the option, and this default stays.
+                            type = ${contractName}.mkContract [ "<consumer>" "<instance>" ] {
                               request = {
                                 # "<attr>".default = ...;
                               };
@@ -554,8 +552,7 @@ in
                       ```nix
                       { lib, config, ... }:
                       let
-                        inherit (lib.contracts) ${contractName};
-                        inherit (config.contracts.${contractName}.results."<consumer>") <option>;
+                        inherit (lib.contract.forModule config) ${contractName};
                       in
                       {
                         options.services."<consumer>"."<option>" = lib.mkOption {
@@ -569,11 +566,11 @@ in
                             services."<provider>".${contractName}."<consumer>"."<option>"."<attr>" = ...;
                             ```
                           ${"'"}';
-                          default.result = <option>;
-                          defaultText = lib.literalExpression ${"'"}'
-                            { result = config.contracts.${contractName}.results."<consumer>"."<option>"; }
-                          ${"'"}';
-                          type = ${contractName}.mkContract {
+                          default = { };
+                          # The default of each `result` field comes from
+                          # `config.contracts.${contractName}.results."<consumer>"."<option>"`.
+                          # The user can define a part of the option, and this default stays.
+                          type = ${contractName}.mkContract [ "<consumer>" "<option>" ] {
                             request = {
                               # "<attr>".default = ...;
                             };
