@@ -11,6 +11,16 @@
       system.etc.overlay.enable = true;
       system.etc.overlay.mutable = true;
 
+      environment.systemPackages = [ pkgs.nixos-enter ];
+
+      system.activationScripts.interrupt = ''
+        if [[ -e /run/interrupt-activation ]]; then
+          rm /run/interrupt-activation
+          kill -KILL $$
+        fi
+      '';
+      system.activationScripts.etc.deps = [ "interrupt" ];
+
       environment.etc = {
         modetest = {
           text = "foo";
@@ -56,6 +66,7 @@
   testScript = # python
     ''
       newergen = machine.succeed("realpath /run/current-system/specialisation/newer-generation/bin/switch-to-configuration").rstrip()
+      newgen_toplevel = machine.succeed("realpath /run/current-system/specialisation/new-generation").rstrip()
 
       with subtest("/run/nixos-etc-metadata/ is mounted"):
         print(machine.succeed("mountpoint /run/nixos-etc-metadata"))
@@ -96,6 +107,15 @@
         assert machine.succeed("wc -c < /etc/bigfile").strip() == "5000"
         assert machine.succeed("head -c 10 /etc/bigfile") == "aaaaaaaaaa"
         machine.succeed("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/bigfile")
+
+      with subtest("nixos-enter mounts /etc without a previous generation"):
+        toplevel = machine.succeed("realpath /run/current-system").strip()
+        machine.succeed("mkdir -p /target/etc /target/nix/store && touch /target/etc/NIXOS")
+        machine.succeed("mount --rbind /nix/store /target/nix/store")
+        entered_inlinetest = machine.succeed(
+          f"nixos-enter --silent --root /target --system {toplevel} -c 'cat /etc/inlinetest'"
+        )
+        t.assertEqual("inline-content\n", entered_inlinetest)
 
       with subtest("switching to the same generation"):
         machine.succeed("/run/current-system/bin/switch-to-configuration test")
@@ -146,6 +166,18 @@
         numOfMetaMounts = len(metaMounts.splitlines())
         assert numOfTmpMounts == 0, f"Found {numOfTmpMounts} remaining tmpmounts"
         assert numOfMetaMounts == 1, f"Found {numOfMetaMounts} remaining metamounts"
+
+      with subtest("rerunning an interrupted activation remounts /etc"):
+        machine.succeed("touch /run/interrupt-activation")
+        machine.fail(f"{newgen_toplevel}/activate")
+        t.assertEqual(newgen_toplevel, machine.succeed("readlink /run/current-system").strip())
+        machine.succeed("test -e /etc/newergen")
+        machine.fail("test -e /etc/newgen")
+
+        machine.succeed(f"{newgen_toplevel}/activate")
+        t.assertEqual("newgen", machine.succeed("cat /etc/newgen"))
+        machine.fail("test -e /etc/newergen")
+        machine.fail("test -e /run/nixos/etc-pending")
 
       with subtest("stale opaque markers are cleared by initrd on boot (NixOS/nixpkgs#505475)"):
         # Simulate the bug precondition: an opaque /pam.d in the upperdir.
