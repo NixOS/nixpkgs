@@ -21,7 +21,11 @@
     };
 
   testScript =
-    { nodes, ... }: # python
+    { nodes, ... }:
+    let
+      activate = "${nodes.machine.system.nixos-init.package}/bin/activate";
+    in
+    # python
     ''
       with subtest("init"):
         with subtest("/nix/store is mounted with the correct options"):
@@ -40,6 +44,27 @@
         t.assertEqual("${nodes.machine.environment.binsh}", machine.succeed("readlink /bin/sh").strip())
 
       machine.wait_for_unit("multi-user.target")
+
+      with subtest("a read-only modprobe path doesn't prevent setting up /usr/bin/env"):
+        machine.succeed("rm /usr/bin/env")
+        machine.succeed(
+          "unshare --mount sh -c '"
+          "mount --bind -o ro /proc/sys/kernel/modprobe /proc/sys/kernel/modprobe && "
+          "exec ${activate} ${nodes.machine.system.build.toplevel}'"
+        )
+        t.assertEqual("${nodes.machine.environment.usrbinenv}", machine.succeed("readlink /usr/bin/env").strip())
+
+      with subtest("removing /usr/bin/env and /bin/sh tolerates a read-only root"):
+        machine.succeed("mkdir /root/toplevel")
+        machine.succeed(
+          """echo '{"org.nixos.nixos-init.v1": {"nix_store_mount_opts": [], "env_binary": "", "sh_binary": ""}}' > /root/toplevel/boot.json"""
+        )
+        machine.succeed(
+          "unshare --mount sh -c '"
+          "mount -o remount,bind,ro / && mount -t tmpfs tmpfs /run && "
+          "exec ${activate} /root/toplevel'"
+        )
+
       with subtest("systemd state passing"):
         systemd_analyze_output = machine.succeed("systemd-analyze")
         print(systemd_analyze_output)
