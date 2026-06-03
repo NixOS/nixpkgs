@@ -280,24 +280,8 @@ in
       ''}
     '';
 
-    # /bin/sh is required by e.g. system(). /bin is a symlink to usr/bin to
-    # avoid the unmerged-usr taint.
-    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] (
-      lib.optionalString cfg.createBinSh ''
-        mkdir -p -m 0755 /usr/bin
-        ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
-        mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
-
-        ln -sfn usr/bin /.bin.tmp
-        if [ -d /bin ] && [ ! -L /bin ]; then
-          mv --exchange --no-target-directory /.bin.tmp /bin
-          rm -f /.bin.tmp/sh
-          rmdir /.bin.tmp
-        else
-          mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
-        fi
-      ''
-    );
+    # Handled by nixos-init activate, kept as an empty stub for deps compat.
+    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] "";
 
   };
 
