@@ -22052,6 +22052,12 @@
     githubId = 1767648;
     name = "Nikolas Moya";
   };
+  nmwsharp = {
+    email = "nmwsharp@gmail.com";
+    github = "nmwsharp";
+    githubId = 12726725;
+    name = "Nicholas Sharp";
+  };
   no-mood = {
     email = "mood.dev@pm.me";
     github = "no-mood";
