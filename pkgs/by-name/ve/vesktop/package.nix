@@ -18,8 +18,8 @@
   libxtst,
   autoPatchelfHook,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   jq,
   nix-update-script,
@@ -43,21 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BvUcoCNUj+O5Qs3V2V4hvZJI6RwcxfmwmPFNYNQXX4U=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
-      version
       src
       patches
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-sPc/crZsQM2CNmCiwnxWKLDNMk/Vnsaao97NrUnwdow=";
+    hash = "sha256-i9g8yttLqNBBbPgsLhbLcGeWMG1R/eygkU9SB8GjhmM=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     jq
   ]
@@ -190,9 +187,11 @@ stdenv.mkDerivation (finalAttrs: {
   });
 
   passthru = {
-    inherit (finalAttrs) pnpmDeps;
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   meta = {
     description = "Alternative Discord client with Vencord built-in";
