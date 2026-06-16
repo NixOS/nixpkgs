@@ -35,6 +35,54 @@ in
       description = "Open the ports in the firewall";
     };
 
+    database = {
+      createLocally = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = ''
+          Whether to create the PostgreSQL database and user locally.
+          Disable this when using an external PostgreSQL server.
+        '';
+      };
+
+      host = lib.mkOption {
+        type = lib.types.str;
+        default = "/run/postgresql";
+        example = "db.example.com";
+        description = "Database host address or Unix socket directory.";
+      };
+
+      port = lib.mkOption {
+        type = lib.types.nullOr lib.types.port;
+        default = null;
+        example = 5432;
+        description = "Database port.";
+      };
+
+      name = lib.mkOption {
+        type = lib.types.str;
+        default = "liberaforms";
+        description = "Database name.";
+      };
+
+      user = lib.mkOption {
+        type = lib.types.str;
+        default = "liberaforms";
+        description = "Database user.";
+      };
+
+      passwordFile = lib.mkOption {
+        type = lib.types.nullOr lib.types.externalPath;
+        default = null;
+        example = "/run/keys/liberaforms-db-password";
+        description = ''
+          File containing the password for `database.user`.
+          Not required when `database.createLocally` is enabled,
+          because local connections use peer authentication over the Unix socket.
+        '';
+      };
+    };
+
     secrets = {
       keyFile = lib.mkOption {
         type = lib.types.nullOr lib.types.externalPath;
@@ -81,21 +129,31 @@ in
         assertion = !(cfg.settings ? CRYPTO_KEY);
         message = "Use `services.liberaforms.secrets.cryptoFile`, instead.";
       }
+      {
+        assertion = !(cfg.database.createLocally && (cfg.database.user != "liberaforms"));
+        message = ''
+          `services.liberaforms.database.user` must be "liberaforms" when
+          `services.liberaforms.database.createLocally` is enabled,
+          because local connections use peer authentication.
+        '';
+      }
     ];
 
     systemd.services.liberaforms = {
       description = "LiberaForms";
       wantedBy = [ "multi-user.target" ];
-      requires = [ "postgresql.target" ];
-      after = [
-        "network.target"
-        "postgresql.target"
-      ];
+      requires = lib.optional cfg.database.createLocally "postgresql.target";
+      after = [ "network.target" ] ++ lib.optional cfg.database.createLocally "postgresql.target";
       environment = {
-        PGHOST = "/run/postgresql";
-        PGDATABASE = "liberaforms";
         ENV_FILE = settingsFile;
         UPLOADS_DIR = "${stateDir}/uploads";
+
+        PGDATABASE = cfg.database.name;
+        PGHOST = cfg.database.host;
+        PGUSER = cfg.database.user;
+      }
+      // lib.optionalAttrs (cfg.database.port != null) {
+        PGPORT = toString cfg.database.port;
       };
       serviceConfig = {
         User = "liberaforms";
@@ -109,7 +167,8 @@ in
         LoadCredential = [
           "secret-key:${cfg.secrets.keyFile}"
         ]
-        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}";
+        ++ lib.optional (cfg.secrets.cryptoFile != null) "crypto-key:${cfg.secrets.cryptoFile}"
+        ++ lib.optional (cfg.database.passwordFile != null) "db-password:${cfg.database.passwordFile}";
       };
       unitConfig = {
         StartLimitBurst = 5;
@@ -123,20 +182,24 @@ in
           export CRYPTO_KEY="$(<"$CREDENTIALS_DIRECTORY/crypto-key")"
         ''}
 
+        ${lib.optionalString (cfg.database.passwordFile != null) ''
+          export PGPASSWORD="$(<"$CREDENTIALS_DIRECTORY/db-password")"
+        ''}
+
         liberaforms-flask database upgrade
         exec liberaforms --bind "127.0.0.1:${toString cfg.port}"
       '';
     };
 
-    services.postgresql = {
+    services.postgresql = lib.mkIf cfg.database.createLocally {
       enable = true;
       ensureUsers = [
         {
-          name = "liberaforms";
+          name = cfg.database.user;
           ensureDBOwnership = true;
         }
       ];
-      ensureDatabases = [ "liberaforms" ];
+      ensureDatabases = [ cfg.database.name ];
     };
 
     users = {

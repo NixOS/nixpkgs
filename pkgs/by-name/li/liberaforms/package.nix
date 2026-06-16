@@ -11,6 +11,7 @@
   libxslt,
 
   # tests
+  nixosTests,
   postgresqlTestHook,
 }:
 
@@ -140,6 +141,10 @@ python3Packages.buildPythonPackage (finalAttrs: {
     pushd tests
     cp test.ini.example test.ini
   '';
+
+  passthru = {
+    tests = nixosTests.liberaforms;
+  };
 
   meta = {
     description = "Ethical form software";
