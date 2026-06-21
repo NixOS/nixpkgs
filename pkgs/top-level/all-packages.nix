@@ -4280,8 +4280,6 @@ with pkgs;
 
   ### DEVELOPMENT / TOOLS / LANGUAGE-SERVERS
 
-  inherit (callPackages ../development/tools/language-servers/nixd { }) nixf nixt nixd;
-
   antlr2 = callPackage ../development/tools/parsing/antlr/2.7.7.nix { };
   antlr3 = antlr3_5;
 
