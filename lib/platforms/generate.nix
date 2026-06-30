@@ -103,6 +103,7 @@ let
     "s390x-none"
     "vc4-none"
     "x86_64-none"
+    "xtensa-none"
 
     # OpenBSD
     "i686-openbsd"
@@ -168,6 +169,7 @@ in
   s390 = filterDoubles predicates.isS390;
   s390x = filterDoubles predicates.isS390x;
   loongarch64 = filterDoubles predicates.isLoongArch64;
+  xtensa = filterDoubles predicates.isXtensa;
   js = filterDoubles predicates.isJavaScript;
 
   bigEndian = filterDoubles predicates.isBigEndian;
