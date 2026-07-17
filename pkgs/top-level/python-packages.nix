@@ -18583,6 +18583,8 @@ self: super: with self; {
 
   retrying = callPackage ../development/python-modules/retrying { };
 
+  retryrequests = callPackage ../development/python-modules/retryrequests { };
+
   returns = callPackage ../development/python-modules/returns { };
 
   reusables = callPackage ../development/python-modules/reusables { };
