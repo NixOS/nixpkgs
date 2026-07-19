@@ -1852,6 +1852,7 @@
   ./services/web-apps/open-web-calendar.nix
   ./services/web-apps/opencloud.nix
   ./services/web-apps/opengym.nix
+  ./services/web-apps/openlist.nix
   ./services/web-apps/openvscode-server.nix
   ./services/web-apps/openwebrx.nix
   ./services/web-apps/outline.nix
