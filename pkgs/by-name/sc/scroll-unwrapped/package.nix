@@ -6,6 +6,7 @@
   replaceVars,
   wlroots_0_20,
   swaybg,
+  nixosTests,
   # Scroll-specific:
   glslang,
   hwdata,
@@ -95,7 +96,7 @@ sway-unwrapped.overrideAttrs (
       (lib.mesonEnable "wlroots:xwayland" finalAttrs.enableXWayland)
     ];
 
-    passthru.tests = { };
+    passthru.tests.basic = nixosTests.scroll;
 
     meta = {
       description = "Sway fork with a scrolling tiling layout";
