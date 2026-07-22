@@ -1,0 +1,22 @@
+diff --git a/config.in b/config.in
+index a2d97dbf..7186869d 100644
+--- a/config.in
++++ b/config.in
+@@ -22,8 +22,8 @@ set $menu wmenu-run
+ 
+ ### Output configuration
+ #
+-# Default wallpaper (more resolutions are available in @datadir@/backgrounds/scroll/)
+-# output * bg @datadir@/backgrounds/scroll/Sway_Wallpaper_Blue_1920x1080.png fill
++# Default wallpaper
++# output * bg ~/.config/sway/backgrounds/scroll/Sway_Wallpaper_Blue_1920x1080.png fill
+ #
+ # Example configuration:
+ #
+@@ -809,5 +809,3 @@ bar {
+         scroller #2F343AFF #055E20FF #FFFFFFFF
+     }
+ }
+-#
+-# include @sysconfdir@/scroll/config.d/*
+
