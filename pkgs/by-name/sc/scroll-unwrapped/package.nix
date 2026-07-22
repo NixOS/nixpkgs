@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   replaceVars,
+  nixosTests,
   # Sway deps:
   swaybg,
   pkg-config,
@@ -156,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
       (mesonEnable "wlroots:xwayland" finalAttrs.enableXWayland)
     ];
 
-  passthru.tests = { };
+  passthru.tests.basic = nixosTests.scroll;
 
   meta = {
     description = "Sway fork with a scrolling tiling layout";
