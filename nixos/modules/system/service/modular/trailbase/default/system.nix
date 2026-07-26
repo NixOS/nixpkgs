@@ -1,7 +1,11 @@
-{ ... }:
+{ lib, ... }:
 {
   _class = "service";
   imports = [ ./default.nix ];
+  meta = {
+    maintainers = [ lib.maintainers.lucasew ];
+    teams = [ lib.teams.ngi ];
+  };
   config = {
     systemd.service = {
       description = "TrailBase";

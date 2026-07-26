@@ -12,6 +12,10 @@ in
 {
   _class = "service";
   imports = [ ./default.nix ];
+  meta.maintainers = with lib.maintainers; [
+    dtomvan
+    phanirithvij
+  ];
   config = {
     systemd.service = {
       description = "Forge-agnostic static site server";
