@@ -9,6 +9,17 @@
 # environment-specific configuration - so the directory advertises which
 # services are supported on the NixOS system environment.
 #
+# An entry answers one of three things about its (service, environment) pair:
+#
+#   - registered, no `meta.unsupported`  - supported
+#   - registered, `meta.unsupported` set - not possible, with a reason
+#   - not registered                     - untested
+#
+# The third is the reason a service that cannot work here is still registered:
+# leaving it out says only that nobody has tried. `meta.unsupported` is declared
+# on the service interface itself (`lib/services/service.nix`), so environments
+# outside nixpkgs state their own verdicts the same way.
+#
 # Entries are paths, not `import <path>`. A bare `import` yields a function,
 # which carries no `_file`, so the module system attributes the variant to
 # wherever the `deferredModule` was defined instead of to the variant's own

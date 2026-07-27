@@ -68,6 +68,27 @@ It is possible to write service modules that are portable. This is done by eithe
 This way, the module can be loaded into a configuration manager that does not use systemd, and the `systemd` definitions will be ignored.
 Similarly, other configuration managers can declare their own options for services to customize.
 
+## Environment Support {#modular-service-environment-support}
+
+A modular service is written once as a portable half, and gets one further half per *environment* it is used from. NixOS registers its own halves in [`nixos/modules/system/service/modular/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/service/modular/default.nix), keyed by `<environment>.<pkg>.<service>`; environments outside nixpkgs keep their own registries.
+
+Environments are open-world, so nixpkgs cannot enumerate the ones a service works in. What it can record is a verdict per registered pair, and there are three states:
+
+- registered with no `meta.unsupported`: the service is supported in that environment.
+- registered with `meta.unsupported` set: the service cannot work there, and the option value says why. Importing it fails with that message, via an assertion.
+- not registered at all: nothing is claimed. Nobody has tried it, which is not a statement that the service does not work.
+
+Registering a service that cannot work, rather than leaving it out, is what makes the second state distinguishable from the third:
+
+```nix
+{
+  _class = "service";
+  meta.unsupported = "binds privileged ports, which this environment cannot grant";
+}
+```
+
+Because `meta.unsupported` is declared on the service interface itself, an environment states its own verdicts wherever that environment lives, and nixpkgs never has to name it.
+
 ## Composition and Ownership {#modular-service-composition}
 
 Compared to traditional services, modular services are inherently more composable, by virtue of being modules and receiving a user-provided name when imported.
