@@ -12,4 +12,9 @@ qtModule {
     qtdeclarative
     qtsvg
   ];
+
+  buildInputs = [
+    # sensorfw # not available in nixpkgs
+  ];
+
 }
