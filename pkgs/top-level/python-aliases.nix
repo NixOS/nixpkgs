@@ -623,6 +623,7 @@ mapAliases {
   pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
   pynotifier = py-notifier; # Added 2026-07-27
   pynslookup = throw "'pynslookup' has been renamed to 'nslookup'"; # Added 2026-08-10
+  pynzb = throw "'pynzb' has been removed because it was unmaintained upstream"; # Added 2026-08-09
   pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
   pyosmium = warnAlias "'pyosmium' has been renamed to 'osmium'" osmium; # Added 2026-07-27
   pyosohotwaterapi = throw "'pyosohotwaterapi' has been renamed to 'pyosoenergyapi'"; # Added 2026-09-29
