@@ -78,6 +78,36 @@ jobs:
           # Tests multiple versions at once, let's make sure all of them run, so keep-going.
           nix-build nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A parse --keep-going
 
+  redirects:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Checkout merge and target commits
+        uses: $/.github/actions/checkout
+        with:
+          merged-as-untrusted-at: ${{ inputs.mergedSha }}
+          target-as-trusted-at: ${{ inputs.targetSha }}
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+
+      - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+        continue-on-error: true
+        with:
+          # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+          name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
+          extraPullNames: nixpkgs-gha
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN_GHA }}
+          pushFilter: -source$
+
+      - name: Check manual redirect URLs are preserved
+        run: |
+          nix-build nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned \
+            -A redirects-nixpkgs \
+            -A redirects-nixos \
+            --arg base ./nixpkgs/trusted \
+            --arg head ./nixpkgs/untrusted \
+            --keep-going
+
   nixpkgs-vet:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
