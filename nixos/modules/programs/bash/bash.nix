@@ -86,7 +86,7 @@ in
             else
               PS1="\n\[\033[$PROMPT_COLOR\][\[\e]0;\u@\h: \w\a\]\u@\h:\w]\\$\[\033[0m\] "
             fi
-            if test "$TERM" = "xterm"; then
+            if test "''${TERM:-}" = "xterm"; then
               PS1="\[\033]2;\h:\u:\w\007\]$PS1"
             fi
           fi
