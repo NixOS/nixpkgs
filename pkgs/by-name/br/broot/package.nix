@@ -37,8 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildFeatures = lib.optionals withClipboard [ "clipboard" ];
 
-  env.RUSTONIG_SYSTEM_LIBONIG = true;
-
   postPatch = ''
     # Fill the version stub in the man page. We can't fill the date
     # stub reproducibly.
