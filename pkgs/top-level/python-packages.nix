@@ -7436,6 +7436,8 @@ self: super: with self; {
 
   gramps = callPackage ../development/python-modules/gramps { };
 
+  gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
+
   grandalf = callPackage ../development/python-modules/grandalf { };
 
   grandstream-home-api = callPackage ../development/python-modules/grandstream-home-api { };
