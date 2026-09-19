@@ -8,6 +8,8 @@ buildGoModule {
   pname = "nilaway";
   version = "0-unstable-2025-03-07";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "uber-go";
     repo = "nilaway";
@@ -22,7 +24,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
   ];
 
   preCheck = ''
