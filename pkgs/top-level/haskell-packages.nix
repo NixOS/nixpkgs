@@ -68,6 +68,7 @@ let
     ghc910 = sets.ghc9103;
     ghc912 = sets.ghc9125;
     ghc914 = sets.ghc9142;
+    ghc100 = sets.ghc1001;
 
     microhs_0_16 = sets.microhs_0_16_8_0;
     microhs = sets.microhs_0_16;
@@ -189,6 +190,14 @@ in
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
       };
+      ghc1001 = callPackage ../development/compilers/ghc/10.0.1.nix {
+        bootPkgs =
+          # No suitable bindist packaged yet
+          bb.packages.ghc9103;
+        inherit (buildPackages.python3Packages) sphinx;
+        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+        inherit buildTargetLlvmPackages llvmPackages;
+      };
       ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
         bootPkgs =
           # No suitable bindist packaged yet
@@ -288,10 +297,15 @@ in
         ghc = bh.compiler.ghc9142;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.14.x.nix { };
       };
+      ghc1001 = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.ghc1001;
+        ghc = bh.compiler.ghc1001;
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-10.0.x.nix { };
+      };
       ghcHEAD = callPackage ../development/haskell-modules {
         buildHaskellPackages = bh.packages.ghcHEAD;
         ghc = bh.compiler.ghcHEAD;
-        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.16.x.nix { };
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-10.0.x.nix { };
       };
 
       native-bignum =

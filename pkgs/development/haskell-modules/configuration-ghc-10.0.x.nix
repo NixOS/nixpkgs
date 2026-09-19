@@ -35,6 +35,7 @@ self: super: {
   haskeline = null;
   hpc = null;
   integer-gmp = null;
+  libffi-clib = null;
   mtl = null;
   os-string = null;
   parsec = null;
