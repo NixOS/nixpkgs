@@ -6,6 +6,42 @@
     services.fail2ban = {
       enable = true;
       bantime-increment.enable = true;
+      jails.inline-filter-override = {
+        filter.Definition.failregex = "inline filter test: <HOST>";
+        settings = {
+          destemail = "example@localhost";
+          mta = "sendmail";
+          action_mwl = ''
+            %(action_)s
+              %(mta)s-whois-matches[sender="%(sender)s", dest="%(destemail)s", chain="%(chain)s"]
+          '';
+          action = "%(action_mwl)s";
+        };
+      };
+      jails.test-jail = {
+        filter = "example";
+        settings.action = "test-action";
+      };
+      actions.test-action.Definition = {
+        actionban = "echo 'Test action ban'";
+        actionunban = "echo 'Test action unban'";
+      };
+      # test examples
+      actions.sendmail-common.Definition = {
+        actionstart = "";
+        actionstop = "";
+      };
+      filters.example = {
+        INCLUDES.before = "common.conf";
+        Definition = {
+          failregex = ''
+            ^%(__prefix_line)s<HOST>: Login failed:
+              ^%(__prefix_line)s<HOST>: Two-factor challenge failed:
+              ^%(__prefix_line)s<HOST>: Trusted domain error.
+          '';
+          journalmatch = "_SYSTEMD_UNIT=example.service";
+        };
+      };
     };
     services.openssh.enable = true;
     networking.nftables.enable = true;
@@ -35,6 +71,20 @@
     def fail2ban_running():
       machine.require_unit_state("fail2ban.service", "active")
 
+    def assertFailRegex(jail, *regex):
+      output = machine.succeed(f"fail2ban-client get {jail} failregex")
+      regex = "^The following regular expression are defined:\n"
+      for i in range(0, len(regex) - 1):
+        regex += f"|- \\[{i}\\]: {regex[i]}\n"
+      regex += f"`- \\[{len(regex) - 1}\\]: {regex[-1]}\n$"
+      t.assertRegex(output, regex)
+
+    def assertAction(jail, action, attr, expected):
+      output = machine.succeed(
+        f"fail2ban-client get {jail} action {action} {attr}"
+      ).rstrip()
+      t.assertEqual(output, expected)
+
     with fail2ban_running:
       with subtest("Verify reported versions"):
         clientVersion = machine.succeed("fail2ban-client -V").rstrip()
@@ -46,6 +96,15 @@
         machine.succeed("fail2ban-client ping")
         # Verify that the socket is reachable via the fail2ban group
         machine.succeed("sudo -u nobody -g fail2ban fail2ban-client ping")
+
+      with subtest("Verify the generated configuration"):
+        machine.succeed("fail2ban-client --test")
+        assertAction("test-jail", "test-action", "actionban", "echo 'Test action ban'")
+        assertAction("test-jail", "test-action", "actionunban", "echo 'Test action unban'")
+        assertAction("inline-filter-override", "sendmail-whois-matches", "actionstart", "")
+        assertAction("inline-filter-override", "sendmail-whois-matches", "actionstop", "")
+        assertFailRegex("test-jail", "[^\n]+", "[^\n]+", "[^\n]+")
+        assertFailRegex("inline-filter-override", "inline filter test: [^\n]+")
 
       with subtest("Verify there is not ban and the port is reachable from the client"):
         machine.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
