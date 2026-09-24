@@ -1840,7 +1840,6 @@
   ./services/web-apps/node-red.nix
   ./services/web-apps/nogon.nix
   ./services/web-apps/nostr-rs-relay.nix
-  ./services/web-apps/ocis.nix
   ./services/web-apps/olivetin.nix
   ./services/web-apps/omniroute.nix
   ./services/web-apps/oncall.nix
