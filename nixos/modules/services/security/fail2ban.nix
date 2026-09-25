@@ -100,6 +100,8 @@ in
     )
   ];
 
+  meta.maintainers = pkgs.fail2ban.meta.maintainers;
+
   ###### interface
 
   options = {
