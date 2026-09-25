@@ -2,6 +2,8 @@
 {
   name = "fail2ban";
 
+  meta.maintainers = pkgs.fail2ban.meta.maintainers;
+
   nodes.machine = { ... }: {
     services.fail2ban = {
       enable = true;
