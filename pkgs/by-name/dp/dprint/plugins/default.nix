@@ -4,8 +4,11 @@
   stdenv,
   dprint,
   writableTmpDirAsHomeHook,
+  callPackage,
 }:
 let
+  pluginsData = builtins.fromJSON (builtins.readFile ./plugins.json);
+
   mkDprintPlugin =
     {
       url,
@@ -56,20 +59,47 @@ let
         inherit initConfig updateUrl;
       };
     });
+
+  mkDprintPluginFromJson =
+    {
+      pname,
+      ...
+    }@args:
+    let
+      data = pluginsData.${pname} or (throw "Plugin ${pname} not found in plugins.json");
+      pos = builtins.unsafeGetAttrPos "pname" args;
+    in
+    (mkDprintPlugin {
+      inherit pname;
+      inherit (data)
+        url
+        hash
+        version
+        description
+        initConfig
+        updateUrl
+        ;
+    }).overrideAttrs
+      (_: { inherit pos; } // removeAttrs args [ "pname" ]);
+
   inherit (lib)
     filterAttrs
-    isDerivation
     mapAttrs'
     nameValuePair
     removeSuffix
     ;
+
   files = filterAttrs (
     name: type: type == "regular" && name != "default.nix" && lib.hasSuffix ".nix" name
   ) (builtins.readDir ./.);
+
   plugins = mapAttrs' (
     name: _:
-    nameValuePair (removeSuffix ".nix" name) (import (./. + "/${name}") { inherit mkDprintPlugin; })
+    nameValuePair (removeSuffix ".nix" name) (
+      callPackage (./. + "/${name}") { mkDprintPlugin = mkDprintPluginFromJson; }
+    )
   ) files;
+
   # Expects a function that receives the dprint plugin set as an input
   # and returns a list of plugins
   # Example:
