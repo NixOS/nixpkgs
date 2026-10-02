@@ -13,10 +13,10 @@ index 52f81d2d83..4d3febfcce 100644
  			let missingFiles = await getMissingFiles(targetDir);
  			if (missingFiles.length) {
 diff --git a/js-build/note-editor.js b/js-build/note-editor.js
-index 1435730342..bfd552f863 100644
+index 581f85cee8..1548ea3059 100644
 --- a/js-build/note-editor.js
 +++ b/js-build/note-editor.js
-@@ -36,9 +36,6 @@ async function getZoteroNoteEditor(signatures) {
+@@ -40,9 +40,6 @@ async function getZoteroNoteEditor(signatures) {
  			await fs.remove(path.join(targetDir, 'zotero'));
  		}
  		catch (e) {
@@ -27,10 +27,10 @@ index 1435730342..bfd552f863 100644
  		}
  		signatures['note-editor'] = { hash };
 diff --git a/js-build/reader.js b/js-build/reader.js
-index 12b5df6a92..20c3f20a57 100644
+index 131191da23..d10f56a391 100644
 --- a/js-build/reader.js
 +++ b/js-build/reader.js
-@@ -36,11 +36,6 @@ async function getReader(signatures) {
+@@ -40,13 +40,6 @@ async function getReader(signatures) {
  			await fs.remove(path.join(targetDir, 'zotero'));
  		}
  		catch (e) {
@@ -38,7 +38,9 @@ index 12b5df6a92..20c3f20a57 100644
 -				console.error(e);
 -			}
 -			await exec('npm ci', { cwd: modulePath });
--			await exec('npm run build:zotero', { cwd: modulePath });
+-			// The reader's npm scripts use POSIX shell syntax, which cmd.exe (npm's default
+-			// script shell on Windows) can't run
+-			await exec('npm run build:zotero --script-shell=bash', { cwd: modulePath });
  			if (!fs.pathExists(path.join(modulePath, 'build', 'zotero', 'pdf', 'build', 'pdf.mjs'))) {
  				throw new Error('pdf.js build failed to produce output');
  			}
