@@ -34,7 +34,7 @@ The branch also carries `ibtSupport`, `useGLVND` and `useProfiles`, and the
 `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and
 `modprobeVersion` its components were built from.
 
-`out`, `bin`, `firmware` and `lib32` warn and hand back the driver's own output
+`out`, `bin`, `firmware` and `lib32` warn and return the driver's own output
 or `passthru` entry of that name when the branch has one; `modsrc` always throws.
 A name the branch lacks fails like any missing attribute: `legacy_340`,
 `legacy_390` and `legacy_470` have no `firmware`, and `lib32` is absent on hosts

@@ -6,14 +6,10 @@
 # derivation that downloads one URL of a source and checks it against the hash
 # nixpkgs declares.
 #
-# Nothing here knows about the NVIDIA scope, about its component names or
-# about concrete URLs.  The scope is walked recursively: plain attribute
-# sets are descended into (so a driver version is found just like any other
-# set) and every derivation whose `.src` is a fixed-output derivation carrying
-# `urls`/`url` becomes one test per URL.  A derivation also contributes the
-# entries of its `passthru`, one level deep, which is how the extra packages are
-# exposed today; when they move into a scope instead, the plain attribute set
-# recursion picks them up.
+# The scope is walked recursively. Plain attribute sets are descended into,
+# so a driver branch is found like any other set, and every derivation whose
+# `.src` is a fixed-output derivation with `urls`/`url` becomes one test per
+# URL; a derivation also contributes its `passthru`, one level deep.
 #
 # Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
 # cache or substituter can satisfy it. A previous run of this script on the same
