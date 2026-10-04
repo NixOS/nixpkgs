@@ -16,7 +16,7 @@
   sha256_64bit,
   sha256_aarch64 ? null,
   acceptLicense ? config.nvidia.acceptLicense or false,
-  openSha256 ? null,
+  hasOpen ? false,
 }:
 
 let
@@ -45,7 +45,7 @@ let
   inherit (stdenvNoCC.hostPlatform) system;
 
   installer =
-    if !acceptLicense && openSha256 == null then
+    if !acceptLicense && !hasOpen then
       throwLicense
     else if system == "x86_64-linux" then
       fetchurl {
@@ -97,8 +97,6 @@ runCommand "nvidia-installer-source-${version}"
     # zstd-compressed.
     ++ lib.optional (lib.versionOlder version "530") which
     ++ lib.optional (lib.versionAtLeast version "530") zstd;
-
-    passthru.is32Bit = system == "i686-linux";
 
     meta = {
       homepage = "https://www.nvidia.com/object/unix.html";
