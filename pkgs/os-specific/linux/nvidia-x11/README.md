@@ -1,12 +1,12 @@
 # NVIDIA driver packages
 
 The drivers are built from the files here. `default.nix` is a factory: without
-a kernel it returns the userspace half of every branch, and `linuxPackages`
-calls it again with one to get the kernel modules too.
+a kernel it returns the driver and the userspace tools of every branch, and
+`linuxPackages` calls it again with one to get the kernel modules too.
 
 ```nix
 {
-  # from default.nix, no kernel: the userspace half
+  # from default.nix, no kernel: the driver and tools
   driver = pkgs.nvidiaPackages.production.driver;
 
   # the same factory, with a kernel: the same driver, plus the modules
@@ -21,7 +21,7 @@ calls it again with one to get the kernel modules too.
 | --------------- | -------------------------------------------------------------- |
 | `branch`        | the branch name, e.g. `production`                             |
 | `version`       | the driver version                                             |
-| `driver`        | the driver package: `out` and `bin` always, `firmware` when the branch has open sources or fabricmanager, and `lib32` only when its archive bundles the 32-bit libraries |
+| `driver`        | the driver package: `out` and `bin` always, `firmware` when the branch has open sources or fabricmanager, and `lib32` only when the driver archive bundles the 32-bit libraries |
 | `installer`     | the unpacked installer archive the driver and kernel modules are built from |
 | `installer32`   | the i686 installer archive, present only when the 32-bit libraries come from a separate archive |
 | `settings`      | nvidia-settings, with `libXNVCtrl` in its `passthru`; `null` on the `dc_*` branches |
@@ -30,32 +30,31 @@ calls it again with one to get the kernel modules too.
 | `fabricmanager` | nv-fabricmanager, on the data center branches only             |
 | `mod`, `open`   | the kernel modules, only from `linuxPackages`                  |
 
-The branch also carries `ibtSupport`, `useGLVND` and `useProfiles`, and the
+The branch also carries `ibtSupport`, `useGLVND` and `useProfiles`.
 `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and
-`modprobeVersion` its components were built from.
+`modprobeVersion` record the version each component was built from.
 
-`out`, `bin`, `firmware` and `lib32` warn and hand back the driver's own output
-or `passthru` entry of that name when the branch has one; `modsrc` always throws.
-A name the branch lacks fails like any missing attribute: `legacy_340`,
-`legacy_390` and `legacy_470` have no `firmware`, and `lib32` is absent on hosts
-that build no i686, such as aarch64. On x86_64, `legacy_340` and `legacy_390`
-have it.
+`out`, `bin`, `firmware` and `lib32` warn and return the driver's own output
+or `passthru` entry of that name when the branch has one. `modsrc` always
+throws. A name the branch lacks fails like any missing attribute. `legacy_340`,
+`legacy_390` and `legacy_470` have no `firmware`, and no branch has `lib32` on a
+host that builds no i686, such as aarch64; on x86_64, `legacy_340` and
+`legacy_390` have it.
 
-They exist only while `config.allowAliases` is on, which is the default. The
-release and eval configurations turn it off, so the release walk never sees
+These names exist only while `config.allowAliases` is on, which is the default.
+The release and eval configurations turn it off, so the release walk never sees
 them.
 
 Hydra builds the free parts of each branch under `pkgs.nvidiaPackages` (for
 example `.modprobe` and `.persistenced`) and the open kernel modules under
-`linuxPackages.nvidiaModules`; the unfree driver packages are not jobs. The
-second path exists only so the
-release walk finds the modules; `linuxPackages.nvidiaPackages` is the interface,
-and its userspace members are the same derivations as the top-level ones, so
-they are not jobs of their own.
+`linuxPackages.nvidiaModules`; the unfree driver packages are not jobs.
+`linuxPackages.nvidiaModules` exists so the release walk finds the modules. The
+interface is `linuxPackages.nvidiaPackages`, whose userspace members are the
+same derivations as the top-level ones and are not separate jobs.
 
 `nvidiaPackages.mkDriver` builds a branch that is not in nixpkgs.
 
-## Adding or updating a driver in nixpkgs
+## Add or update a driver in nixpkgs
 
 Add an entry to `default.nix`, or change the hashes of an existing one:
 
@@ -83,9 +82,9 @@ for its udev rules. The rest are optional and select the sources a branch ships:
 - `openSha256` enables the open kernel modules. The hash covers both the GitHub
   archive and the NVIDIA-hosted tarball, after `postFetch` removes `.github` and
   `CHANGELOG.md`.
-- `settingsSha256` and `persistencedSha256` are required for nvidia-settings
-  and nvidia-persistenced, which are on unless `useSettings` or
-  `usePersistenced` is set to `false`. `fabricmanagerSha256` only matters with
+- `settingsSha256` and `persistencedSha256` are needed unless
+  `useSettings = false` or `usePersistenced = false`; both tools are on by
+  default. `fabricmanagerSha256` only matters with
   `useFabricmanager = true`, which the data center entries set.
   `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and
   `modprobeVersion` default to `version` and need setting only when a component
@@ -105,17 +104,17 @@ A version change changes the hashes. Update them with the helper script in
 mismatch error (see the next section).
 
 Adding a legacy driver also means adding a `nvidia_x11_legacy*` entry to the
-rename map in `pkgs/top-level/linux-kernels.nix`, so the old name warns with the
-replacement.
+old-name map in `pkgs/top-level/linux-kernels.nix`, so the old name warns with
+the replacement.
 
-## Getting and checking hashes
+## Get and check hashes
 
 `maintainers/scripts/nvidia-source-hashes/verify.sh` covers every URL of every
 source in `linuxPackages.nvidiaPackages`. Run it from the nixpkgs checkout.
 
-The salt makes a cache or a substituter useless, so the check runs against the
-network; it does not defeat a previous run of this script on the same machine,
-so run it after each change rather than twice.
+The salt defeats caches and substituters, so the check runs against the network.
+It does not defeat a previous run of this script on the same machine, so run it
+after each change rather than twice.
 
 ```sh
 # print the hash that each URL serves, for the sources of one driver
@@ -146,7 +145,7 @@ A URL that does not exist yet is reported separately and does not fail the run,
 because GitHub and NVIDIA publish the same release at different times. Pass
 `--strict` to treat it as a failure.
 
-## Using a custom driver version in your configuration
+## Use a custom driver version in your configuration
 
 For a version that is not in nixpkgs, call `mkDriver` from your configuration,
 from the kernel's own package set so that the kernel modules come from the same
