@@ -98,8 +98,6 @@ runCommand "nvidia-installer-source-${version}"
     ++ lib.optional (lib.versionOlder version "530") which
     ++ lib.optional (lib.versionAtLeast version "530") zstd;
 
-    passthru.is32Bit = system == "i686-linux";
-
     meta = {
       homepage = "https://www.nvidia.com/object/unix.html";
       description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";

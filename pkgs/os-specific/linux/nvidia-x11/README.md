@@ -1,37 +1,48 @@
 # NVIDIA driver packages
 
 The drivers are built from the files here.
-`default.nix` defines the branches, and `generic.nix` builds each one.
-`pkgs.linuxPackages.nvidiaPackages.<branch>` is the driver package for that kernel, with its kernel modules and userspace tools in its `passthru`.
-`mkDriver` builds a driver version that is not in nixpkgs.
+`default.nix` is a factory: without a kernel it returns the driver and the userspace tools of every branch, and `linuxPackages` calls it again with one to get the kernel modules too.
 
 ```nix
 {
-  # from linuxPackages: the driver, its kernel modules and its tools
-  driver = pkgs.linuxPackages.nvidiaPackages.production;
-  module = pkgs.linuxPackages.nvidiaPackages.production.mod;
+  # from default.nix, no kernel: the driver and tools
+  driver = pkgs.nvidiaPackages.production.driver;
+
+  # the same factory, with a kernel: the same driver, plus the modules
+  kernelModule = pkgs.linuxPackages.nvidiaPackages.production.mod;
 }
 ```
 
-`pkgs.linuxPackages.nvidiaPackages` is a `lib.makeExtensible` set, so a branch can be added or replaced with `extend`.
+`nvidiaPackages` is a `lib.makeScope` set, so a new branch can be added with `overrideScope`.
+A branch is a `lib.makeExtensible` set with these members:
 
-The driver package has these outputs:
-
-- `out`: the userspace libraries
-- `bin`: the binaries, such as `nvidia-smi`
-- `lib32`: the 32-bit libraries, where the branch provides them
-- `modsrc`: the kernel module sources
-- `firmware`: the GSP firmware, when the branch has open sources or fabricmanager
-
-The package's `passthru` has the kernel modules and the tools:
-
-- `mod`: the proprietary kernel module
-- `open`: the open kernel module, or `null` when the branch has no open sources
-- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches
+- `branch`: the branch name, e.g. `production`
+- `version`: the driver version
+- `driver`: the driver package: `out` and `bin` always, `firmware` when the branch has open sources or fabricmanager, and `lib32` only when the driver archive bundles the 32-bit libraries
+- `installer`: the unpacked installer archive the driver and kernel modules are built from
+- `installer32`: the i686 installer archive, present only when the 32-bit libraries come from a separate archive
+- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `null` on the `dc_*` branches
+- `modprobe`: nvidia-modprobe
 - `persistenced`: nvidia-persistenced
 - `fabricmanager`: nv-fabricmanager, on the data center branches only
-- `modprobe`: nvidia-modprobe
-- `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion`: the version each tool was built from
+- `mod`, `open`: the kernel modules, only from `linuxPackages`
+
+The branch also has `ibtSupport`, `useGLVND` and `useProfiles`.
+`settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and `modprobeVersion` record the version each component was built from.
+
+`out`, `bin`, `firmware` and `lib32` warn and return the driver's own output or `passthru` entry of that name when the branch has one.
+`modsrc` always throws.
+`legacy_340`, `legacy_390` and `legacy_470` have no `firmware`.
+`lib32` is only present on hosts that build i686 (such as x86_64, where `legacy_340` and `legacy_390` have it, and not on aarch64).
+
+These names exist only while `config.allowAliases` is on, which is the default.
+The release and eval configurations turn it off, so the release walk never sees them.
+
+Hydra builds the free components under `pkgs.nvidiaPackages` (such as `.modprobe` and `.persistenced`) and the open kernel modules under `linuxPackages.nvidiaModules`.
+Unfree driver packages are excluded.
+`linuxPackages.nvidiaModules` exists so the release walk finds the modules, while `linuxPackages.nvidiaPackages` is the interface and reuses the same userspace derivations.
+
+`nvidiaPackages.mkDriver` builds a branch that is not in nixpkgs.
 
 ## Add or update a driver in nixpkgs
 
@@ -39,7 +50,8 @@ Add an entry to `default.nix`, or change the hashes of an existing one:
 
 ```nix
 {
-  production = generic {
+  production = mkBranch {
+    branch = "production";
     version = "595.104.02";
     sha256_64bit = "sha256-...";
     sha256_aarch64 = "sha256-...";
@@ -73,7 +85,7 @@ The binary driver and fabricmanager archive use a plain `fetchurl`.
 A version change changes the hashes.
 Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see [Get and check hashes](#get-and-check-hashes)).
 
-Adding a legacy driver also means adding a `nvidia_x11_legacy*` alias in `pkgs/top-level/linux-kernels.nix`.
+Adding a legacy driver also means adding a `nvidia_x11_legacy*` entry to the old-name map in `pkgs/top-level/linux-kernels.nix`, so the old name warns with the replacement.
 
 ## Get and check hashes
 
@@ -110,7 +122,7 @@ Pass `--strict` to treat it as a failure.
 
 ## Use a custom driver version in your configuration
 
-Call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
+Call `mkDriver` from the kernel's own package set so that the kernel modules come from the same sources:
 
 ```nix
 { config, ... }:
@@ -124,6 +136,9 @@ Call `mkDriver` from the kernel's package set so the kernel modules match your k
     persistencedSha256 = "";
     modprobeSha256 = "";
   };
+
+  # `hardware.nvidia.kernelModules` follows automatically, looking the branch
+  # up in `config.boot.kernelPackages.nvidiaPackages`.
 }
 ```
 
@@ -143,4 +158,4 @@ Repeat for each component your configuration builds.
 
 The single `openSha256` must match both the GitHub archive and the NVIDIA-hosted tarball.
 
-`hardware.nvidia.open` selects the open kernel modules from the driver package.
+`hardware.nvidia.open` selects the open kernel modules, which `hardware.nvidia.kernelModules` then picks up from the branch.
