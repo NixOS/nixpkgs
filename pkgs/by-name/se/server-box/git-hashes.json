@@ -1,5 +1,7 @@
 {
-  "computer": "sha256-qaD6jn78zDyZBktwJ4WTQa8oCvCWQJOBDaozBVsXNb8=",
-  "icons_plus": "sha256-/Aec3fBXbX949wPGlGkFXldTrv0Pxr1CpC3u5szAsxw=",
-  "re_editor": "sha256-RIawUQVjkE4pPlCryrQopvirfD1lld1ATzoyYjD4kCU="
+  "flutter_secure_storage": "sha256-OovO7FpW3obYOnwwoPByXRoWxYLU/17IKQzRGtdWQUo=",
+  "freezed": "sha256-3wyjbZjVPR5R7DC5ULG+ynE1fZIIqy7Hi1zHq6MQhlk=",
+  "icons_plus": "sha256-FviNbM/Hi73IK21sc6Hu1iKdJB4nGyySyc5BSJdu1Xc=",
+  "mcp_dart": "sha256-24BOJbBnw+n0PMtZZiThUynQWpeTyYMiPJngOLsarTg=",
+  "re_editor": "sha256-O8Cr9FPi4G6n6/mjfG5xjuzrZ1fvEdvCfTRvdP+h69M="
 }
