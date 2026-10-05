@@ -9,16 +9,6 @@
         "hash": "sha256:106dvns3mrdimzj45hib0irm1ql7vbhgdwhz8b2r38capjxpcwp4",
         "lts": true
     },
-    "5.15": {
-        "version": "5.15.227",
-        "hash": "sha256:1znmkfyfdwjb1ks760034zxgf7jnxm3zfcclnj72d38f14jcarp8",
-        "lts": true
-    },
-    "5.10": {
-        "version": "5.10.276",
-        "hash": "sha256:02p1d0qbbilcxhczkkg89cigi4i53sk1zxj5rd9ly8zcxrgazq48",
-        "lts": true
-    },
     "6.6": {
         "version": "6.6.163",
         "hash": "sha256:1226p76byvgwyxpy3rq1h0wzr5pv6hg4b9kazj7ra527c7p5gjh8",
