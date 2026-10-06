@@ -3292,6 +3292,23 @@ with haskellLib;
       hash = "sha256-O2kRrm2/NQlhKEGcbMy/Xkd6hSsOKtlVD5EtdFDmPks=";
     })
   ] super.liquidhaskell-boot;
+  # Same as liquidhaskell-boot above, for the GHC 9.14 LiquidHaskell stack
+  liquidhaskell-boot_0_9_14_1_1 = appendPatches [
+    (fetchpatch {
+      name = "liquidhaskell-boot-megaparsec-9.8-tests.patch";
+      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/f94a5a8e314409c45ca8cef8b727728b2c548047.patch";
+      relative = "liquidhaskell-boot";
+      includes = [ "tests/Parser.hs" ];
+      hash = "sha256-zz+dzDbtyni7g9ge6xho8GWIGqDxsZMm/XTopvq0zPs=";
+    })
+    (fetchpatch {
+      name = "liquidhaskell-boot-megaparsec-9.8.2-tests.patch";
+      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/8f0200db38dc296850b9d146b1b634645c150317.patch";
+      relative = "liquidhaskell-boot";
+      includes = [ "tests/Parser.hs" ];
+      hash = "sha256-O2kRrm2/NQlhKEGcbMy/Xkd6hSsOKtlVD5EtdFDmPks=";
+    })
+  ] super.liquidhaskell-boot_0_9_14_1_1;
 
   # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
   inflections = doJailbreak super.inflections;
