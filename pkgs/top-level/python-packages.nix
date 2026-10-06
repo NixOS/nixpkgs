@@ -12660,6 +12660,8 @@ self: super: with self; {
 
   nvidia-resiliency-ext = callPackage ../development/python-modules/nvidia-resiliency-ext { };
 
+  nvitop = callPackage ../development/python-modules/nvitop { };
+
   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
 
   nvtx = callPackage ../development/python-modules/nvtx {
