@@ -139,8 +139,40 @@ in
       #  - early storage (e.g. USB) support
 
       # Broadcom
-
       "pcie-brcmstb"
+
+      # MediaTek
+      "mediatek-drm"
+      "mt6315-regulator"
+      "mtk_dp"
+      "pcie-mediatek-gen3"
+      "phy-mtk-dp"
+      "phy-mtk-mipi-dsi-drv"
+      "phy-mtk-pcie"
+      "pwm-mtk-disp"
+      "spmi-mtk-pmif"
+
+      # Qualcomm
+      "dispcc-sc7180"
+      "dispcc-x1e80100"
+      "gpucc-sc7180"
+      "gpucc-x1e80100"
+      "gpucc-x1p42100"
+      "i2c-qcom-geni"
+      "msm"
+      "phy-nxp-ptn3222"
+      "phy-qcom-edp"
+      "phy-qcom-eusb2-repeater"
+      "phy-qcom-qmp-combo"
+      "phy-qcom-qmp-pcie"
+      "phy-qcom-qmp-ufs"
+      "phy-qcom-qmp-usb"
+      "phy-qcom-qusb2"
+      "phy-snps-eusb2"
+      "pmic_glink_altmode"
+      "qcom-refgen-regulator"
+      "spi-geni-qcom"
+      "ufs-qcom"
 
       # Rockchip
       "dw-hdmi"
@@ -152,9 +184,33 @@ in
 
       # Misc. uncategorized hardware
 
-      # Used for some platform's integrated displays
+      # Panels for some platform's integrated displays
+      "panel-boe-tv101wum-nl6"
+      "panel-edp"
+      "panel-himax-hx83102"
+      "panel-ilitek-ili9882t"
+      "panel-samsung-atna33xc20"
       "panel-simple"
+      "panel-visionox-rm69299"
+
+      # DRM bridges for some platform's integrated displays
+      "acer-aspire1-ec"
+      "analogix-anx6345"
+      "anx7625"
+      "display-connector"
+      "ite-it6505"
+      "parade-ps8640"
+      "simple-bridge"
+      "ti-sn65dsi86"
+
+      # USB Type-C muxes / retimers, DisplayPort depends on them
+      "gpio-sbu-mux"
+      "ps883x"
+
+      # PWM backlight
+      "leds-qcom-lpg"
       "pwm-bl"
+      "pwm-cros-ec"
 
       # Power supply drivers, some platforms need them for USB
       "axp20x-ac-power"
@@ -165,9 +221,19 @@ in
       # Reset controllers
       "reset-raspberrypi" # Triggers USB chip firmware load.
 
-      # Misc "weak" dependencies
-      "analogix-dp"
-      "analogix-anx6345" # For DP or eDP (e.g. integrated display)
+      # Keyboard
+      "cros_ec_keyb"
+      "i2c-hid-of"
+      "surface_aggregator_hub"
+      "surface_aggregator_registry"
+      "surface_hid"
+
+      # Special USB drivers
+      "onboard_usb_dev"
+
+      # Some hardware tunnels through the ChromeOS embedded controller
+      "cros-ec-regulator"
+      "cros_ec_spi"
     ];
 
     # Include lots of firmware.
