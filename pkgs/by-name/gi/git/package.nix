@@ -26,6 +26,7 @@
   tcl,
   tk,
   makeWrapper,
+  removeReferencesTo,
   libiconv,
   libiconvReal,
   pkgsHostHost,
@@ -146,7 +147,11 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   # Fix references to gettext.sh at runtime: hard-code it to
   # ${pkgs.gettext}/bin/gettext.sh instead of assuming gettext.sh is in $PATH
-  ++ lib.optional withGettext ./git-sh-i18n.patch;
+  ++ lib.optional withGettext ./git-sh-i18n.patch
+  ++ lib.optionals withManual [
+    # Find the html manual in $XDG_DATA_DIRS, so that git does not refer to $doc
+    ./html-path-xdg-data-dirs.patch
+  ];
 
   postPatch = ''
     substituteInPlace contrib/credential/libsecret/Makefile \
@@ -171,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ]
   ++ lib.optionals withManual [
+    removeReferencesTo
     asciidoc
     texinfo
     xmlto
@@ -621,6 +627,12 @@ stdenv.mkDerivation (finalAttrs: {
     disable_test t7815-grep-binary
   '';
 
+  postFixup = lib.optionalString withManual ''
+    grep -rlF $doc $out | xargs remove-references-to -t $doc
+  '';
+
+  outputChecks.out.disallowedRequisites = lib.optional withManual "doc";
+
   stripDebugList = [
     "lib"
     "libexec"
@@ -678,6 +690,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     teams = [ lib.teams.security-review ];
     mainProgram = "git";
+    outputsToInstall = [ "out" ] ++ lib.optional withManual "doc";
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "git-scm" finalAttrs.version;
   };
 })
