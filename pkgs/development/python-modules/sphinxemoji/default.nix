@@ -17,6 +17,8 @@ buildPythonPackage rec {
     "doc"
   ];
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "sphinx-contrib";
     repo = "emojicodes";
