@@ -225,11 +225,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ''
     # when building on static platforms:
     # 1. remove the `libtree-sitter.$(SOEXT)` step from `all`
-    # 2. remove references to shared object files in the Makefile
+    # 2. remove the shared-object install recipes.
     + lib.optionalString stdenv.hostPlatform.isStatic ''
       substituteInPlace ./Makefile \
           --replace-fail 'all: libtree-sitter.a libtree-sitter.$(SOEXT) tree-sitter.pc' 'all: libtree-sitter.a tree-sitter.pc'
-      sed -i '/^install:/,/^uninstall:/ { /$(SOEXT/d; }' ./Makefile
+      sed -i -e '/install -m755 libtree-sitter.$(SOEXT)/d' \
+             -e '/ln -sf libtree-sitter.$(SOEXT/d' ./Makefile
     ''
     # rquickjs-sys passes the raw rust target to clang, which does not know riscv64gc
     + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
@@ -330,6 +331,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
           test ! -e ${grammar}/parser
           touch $out
         '';
+    }
+    # wasm targets also report `isStatic`, but build `parser.wasm`, not an archive.
+    // lib.optionalAttrs (stdenv.hostPlatform.isStatic && !isWasi) {
+      staticGrammar =
+        let
+          grammar = builtGrammars.tree-sitter-nix;
+        in
+        runCommand "tree-sitter-static-grammar-test"
+          { nativeBuildInputs = [ buildPackages.binutils-unwrapped ]; }
+          ''
+            test -f ${grammar}/lib/libtree-sitter-nix.a
+            # Static archives start with the "!<arch>\n" magic.
+            test "$(head -c8 ${grammar}/lib/libtree-sitter-nix.a)" = '!<arch>'
+            test ! -e ${grammar}/parser
+            "${stdenv.cc.targetPrefix}nm" ${grammar}/lib/libtree-sitter-nix.a | grep -q ' T tree_sitter_nix$'
+            touch $out
+          '';
     };
   };
 

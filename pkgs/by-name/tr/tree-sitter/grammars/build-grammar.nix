@@ -18,7 +18,16 @@
 
 let
   isWasi = stdenv.hostPlatform.isWasi;
-  parserOutput = if isWasi then "parser.wasm" else "parser";
+  # Technically, "pkgsCross.wasm32-wasip1.stdenv.hostPlatform.isStatic = true",
+  # but I mean as in pkgsStatic.
+  isStatic = stdenv.hostPlatform.isStatic && !isWasi;
+  parserOutput =
+    if isWasi then
+      "parser.wasm"
+    else if isStatic then
+      "lib/libtree-sitter-${language}.a"
+    else
+      "parser";
   exportSymbol = "tree_sitter_${lib.replaceStrings [ "-" ] [ "_" ] language}";
 in
 stdenv.mkDerivation (
@@ -60,7 +69,7 @@ stdenv.mkDerivation (
       inherit language;
     };
 
-    stripDebugList = [ "parser" ];
+    stripDebugList = [ "parser" ] ++ lib.optionals isStatic [ "lib" ];
 
     # Not all tree-sitter.json files follow the schema. If they're invalid,
     # remove them. Note: these tree-sitter.json files are not validated here,
@@ -131,6 +140,19 @@ stdenv.mkDerivation (
             -nostdlib
           runHook postBuild
         ''
+      else if isStatic then
+        ''
+          runHook preBuild
+          if [[ -e src/scanner.cc ]]; then
+            $CXX -fPIC -c src/scanner.cc -o scanner.o $CXXFLAGS
+          elif [[ -e src/scanner.c ]]; then
+            $CC -fPIC -c src/scanner.c -o scanner.o $CFLAGS
+          fi
+          $CC -fPIC -c src/parser.c -o parser.o $CFLAGS
+          mkdir -p "$(dirname "${parserOutput}")"
+          $AR rcs ${parserOutput} *.o
+          runHook postBuild
+        ''
       else
         ''
           runHook preBuild
@@ -156,6 +178,10 @@ stdenv.mkDerivation (
         cp -r queries $out
       fi
       runHook postInstall
+    ''
+    + lib.optionalString isStatic ''
+      mkdir -p $out/lib
+      mv $out/*.a $out/lib
     '';
 
     # Merge default meta attrs with any explicitly defined on the source.
