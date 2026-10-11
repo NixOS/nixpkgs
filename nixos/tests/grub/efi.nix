@@ -22,7 +22,9 @@
 
         # Read GRUB from the serial console so its output can be matched
         # deterministically with wait_for_console_text, rather than via OCR.
-        extraConfig = "serial; terminal_output serial";
+        # "serial" is x86-only; EFI exposes SerialIO as "serial_efi0", and
+        # "dumb" avoids escape sequences.
+        extraConfig = "terminal_output serial_efi0; terminfo serial_efi0 dumb";
       };
       boot.loader.efi.canTouchEfiVariables = true;
     };
