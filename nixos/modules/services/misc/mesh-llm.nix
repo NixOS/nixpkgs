@@ -130,7 +130,9 @@ in
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
       # MeshLLM asks nvidia-smi for the NVIDIA GPUs and their compute capability.
-      path = lib.optional config.hardware.nvidia.enabled (lib.getBin config.hardware.nvidia.package);
+      path = lib.optional config.hardware.nvidia.enabled (
+        lib.getBin config.hardware.nvidia.package.driver
+      );
 
       environment = {
         # MeshLLM keeps its identity, configuration and model cache in HOME.
