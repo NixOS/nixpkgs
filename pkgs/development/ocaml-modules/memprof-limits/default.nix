@@ -15,6 +15,7 @@ buildDunePackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Pmuln5TihPoPZuehZlqPfERif6lf7O+0454kW9y3aKc=";
   };
+  nativeBuildInputs = [ cppo ];
 
   minimalOCamlVersion = "4.12";
 
