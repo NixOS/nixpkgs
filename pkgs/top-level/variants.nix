@@ -88,6 +88,16 @@ self: super: {
       cudaSupport = false;
       rocmSupport = true;
     };
+    localSystem = stdenv.buildPlatform // {
+      accelerators = stdenv.buildPlatform.accelerators // {
+        cuda = null;
+      };
+    };
+    crossSystem = stdenv.hostPlatform // {
+      accelerators = stdenv.hostPlatform.accelerators // {
+        cuda = null;
+      };
+    };
   };
 
   # Full package set with cuda on rocm off
@@ -96,6 +106,16 @@ self: super: {
     config = super.config // {
       cudaSupport = true;
       rocmSupport = false;
+    };
+    localSystem = stdenv.buildPlatform // {
+      accelerators = stdenv.buildPlatform.accelerators // {
+        rocm = null;
+      };
+    };
+    crossSystem = stdenv.hostPlatform // {
+      accelerators = stdenv.hostPlatform.accelerators // {
+        rocm = null;
+      };
     };
   };
 
@@ -115,6 +135,18 @@ self: super: {
           # Users can choose to build for family-specific feature sets if they wish.
           cudaForwardCompat = false;
           cudaCapabilities = [ cudaCapability ];
+        };
+        localSystem = stdenv.buildPlatform // {
+          accelerators = stdenv.buildPlatform.accelerators // {
+            cuda.capabilities = [ cudaCapability ];
+            rocm = null;
+          };
+        };
+        crossSystem = stdenv.hostPlatform // {
+          accelerators = stdenv.hostPlatform.accelerators // {
+            cuda.capabilities = [ cudaCapability ];
+            rocm = null;
+          };
         };
       };
     }) (lib.attrNames self._cuda.db.cudaCapabilityToInfo)
