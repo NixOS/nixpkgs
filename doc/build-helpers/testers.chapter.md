@@ -758,7 +758,11 @@ Notable attributes:
 
 Compliance suite for [modular service](https://nixos.org/manual/nixos/unstable/#modular-services) integrations.
 
-Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, and warnings.
+Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, warnings, and identity (user/group requests).
+
+The identity coverage is probed: services that make no identity requests must resolve to a username derived from the service's attribute path on platforms that support users, and to `null` everywhere on platforms without user support.
+
+When user support is present, the suite checks the default resolution, the pass-through of requests, `identity.sameUser` references, and the precedence of requests set on the referencing service, and it runs a service that records the user and group it actually runs as.
 
 ### Return value {#tester-modularServiceCompliance-return}
 
@@ -787,8 +791,8 @@ An attribute set of derivations which perform the tests during their build.
 
 `sharedDir` (string)
 
-: Path to a directory writable by service processes and readable by `testExe`.
-  The integration must ensure this directory is available when the services and `testExe` run.
+: Path to a directory writable used by the specification tests which is readable by `testExe`.
+  The integration must ensure this directory is available when the specification tests and `testExe` run.
 
 `callReload` (function)
 
@@ -861,5 +865,9 @@ The following compliance items are not yet automated and must be verified manual
 - **Warnings are visible to the user.**
   A service with `warnings = [ "..." ]` must surface the warning to the user.
   On NixOS these are `builtins.warn` messages emitted during evaluation.
+
+- **sharedDir is writable by every specification test.**
+  Tests may run as distinct users for the per-service identity which is the default on platforms that support users, while each of them writes to its own subdirectory of `sharedDir`.
+  The integration must ensure `sharedDir` is available and writable by all of them.
 
 [file system object]: https://nix.dev/manual/nix/latest/store/file-system-object
