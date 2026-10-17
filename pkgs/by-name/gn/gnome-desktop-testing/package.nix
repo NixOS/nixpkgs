@@ -7,6 +7,7 @@
   systemdLibs,
   fetchFromGitLab,
   nix-update-script,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -28,8 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
-    systemdLibs
-  ];
+  ]
+  ++ lib.optional systemdSupport systemdLibs;
 
   enableParallelBuilding = true;
 
