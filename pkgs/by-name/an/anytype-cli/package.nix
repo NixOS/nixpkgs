@@ -6,21 +6,23 @@
   zstd,
   versionCheckHook,
   nix-update-script,
+  stdenv,
+  darwin,
 }:
 buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "anytype-cli";
-  version = "0.4.0";
+  version = "0.5.4";
 
   src = fetchFromGitHub {
     owner = "anyproto";
     repo = "anytype-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RDWCFPvQISjpjLnmwJMvzfDODGQEEJW/Mt2cpDnx1ns=";
+    hash = "sha256-g11EmmXCBZO6/H8pWy5ohP6wyKABz4X6E7wpWkHHe+c=";
   };
 
-  vendorHash = "sha256-nEJ/EwagspWVCr13oTwOSdxdeb0Or+tcwNs2bJV/OjM=";
+  vendorHash = "sha256-V5SDANcmw5d/1NFRE/lGzQI8hpvzFxKxpxfuBQcAQbM=";
   proxyVendor = true;
 
   env.CGO_ENABLED = 1;
@@ -28,6 +30,17 @@ buildGoModule (finalAttrs: {
 
   buildInputs = [ zstd ];
   env.NIX_LDFLAGS = "-lzstd";
+
+  preCheck = "export ${
+    if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH"
+  }=${lib.makeLibraryPath [ zstd ]}";
+
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.file_cmds ];
+
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace cmd/machine/machine_darwin_test.go core/localstate/acl_darwin_test.go \
+      --replace-fail '"/bin/chmod"' '"${lib.getExe' darwin.file_cmds "chmod"}"'
+  '';
 
   ldflags = [
     "-s"
