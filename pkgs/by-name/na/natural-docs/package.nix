@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://naturaldocs.org";
     license = lib.licenses.agpl3Only;
-    maintainers = [ lib.maintainers.nkpvk ];
+    maintainers = [
+      lib.maintainers.nkpvk
+      lib.maintainers.Mop-u
+    ];
     mainProgram = "NaturalDocs";
   };
 })
