@@ -976,6 +976,8 @@ with pkgs;
 
   dehinter = with python3Packages; toPythonApplication dehinter;
 
+  fcitx5-vinput-lite = fcitx5-vinput.override { enableLocalAsr = false; };
+
   gamescope-wsi = callPackage ../by-name/ga/gamescope/package.nix {
     enableExecutable = false;
     enableWsi = true;
