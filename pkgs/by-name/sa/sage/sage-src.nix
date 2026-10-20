@@ -113,6 +113,41 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/sagemath/sage/commit/e23727644b5eb7cb90117afe39b6bdd6c0ce20d3.patch?full_index=1";
       hash = "sha256-ASfkjYZfu4zDOGDw+xnJpon6Qnwq8as5txQ6l2B8tmU=";
     })
+
+    # For pari 2.19
+    # https://github.com/sagemath/sage/pull/42873 # Landed in 11.0.beta0
+    ./patches/remove_deprecated_pari2.19_functions.patch
+
+    # protect ntl coeff calls: https://github.com/sagemath/sage/pull/42888 # landed in 11.0.beta1
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/d8ce99e0bb2f1c0a9cacdffd1775e6a302467613.patch?full_index=1";
+      hash = "sha256-MXkZoKDkLHY0hbZwghXSduVnhHcO8HB28MfXjRWMFA0=";
+    })
+
+    # Add flag `_POSIX_C_SOURCE=200112L` for pari sigsetjmp(3)
+    # https://github.com/sagemath/sage/pull/43181 # For pari 2.19.1 # Landed in 11.0.beta8
+    # Should this be set via a compiler flag in NIX_CFLAGS_COMPILE instead?
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/bec7ced1331bdb355d593c67168eba45017b16f2.patch?full_index=1";
+      hash = "sha256-LniMTxbajKTS737dD6D2NOOWpBHGXuvBiYtzvuULpyQ=";
+    })
+
+    # Fix pari doctest precision https://github.com/sagemath/sage/pull/42977
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/b32ecf00abfceebdcadbb77b91db95fdef582e38.patch?full_index=1";
+      hash = "sha256-ZnHzWu8m3cQfHrBWt+qdcjOxbZbJ6FVuzBkuBsBmLKE=";
+    })
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/704971ad8739f38468ad6bb2310de2a5271c9ca5.patch?full_index=1";
+      hash = "sha256-guRlMQhvCO8QAklJd8sghpf6yvF/H8UylmRXtWfvMf4=";
+    })
+
+    # Fix another random pari 2.19.1 failure https://github.com/sagemath/sage/pull/43165
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/ba4bf8ad756162779c683d5fdc553df0aeee09d1.patch?full_index=1";
+      hash = "sha256-kmt1vPNmD13tDgWTIGYIyCedl2raV2tGcYVSnG9h/9M=";
+    })
+
   ];
 
   patches = finalAttrs.nixPatches ++ finalAttrs.bugfixPatches ++ finalAttrs.packageUpgradePatches;
