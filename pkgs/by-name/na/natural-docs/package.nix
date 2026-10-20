@@ -1,31 +1,38 @@
 {
   stdenv,
-  fetchzip,
-  makeWrapper,
-  mono,
+  sqlite,
+  dotnetCorePackages,
+  buildDotnetModule,
+  fetchFromGitHub,
   lib,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+buildDotnetModule (finalAttrs: {
   pname = "natural-docs";
-  version = "2.3.1";
+  version = "2.4";
 
-  src = fetchzip {
-    url = "https://naturaldocs.org/download/natural_docs/${finalAttrs.version}/Natural_Docs_${finalAttrs.version}.zip";
-    sha256 = "sha256-gjAhS2hdFA8G+E5bJD18BQdb7PrBeRnpBBSlnVJ5hgY=";
+  src = fetchFromGitHub {
+    owner = "NaturalDocs";
+    repo = "NaturalDocs";
+    tag = "Version_${finalAttrs.version}";
+    hash = "sha256-x7+FKczAfKH6+cyZzR4FwdVP9s71ge0v3Kn60meCzJ4=";
   };
 
-  dontPatch = true;
-  dontConfigure = true;
-  dontBuild = true;
-
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp -r . $out/
-    makeWrapper ${mono}/bin/mono $out/bin/NaturalDocs --add-flags "$out/NaturalDocs.exe"
-  '';
+  projectFile = "CLI/CLI.csproj";
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  runtimeDeps = [ sqlite ];
+  dotnetFlags = [
+    "-property:Platform=${
+      {
+        "aarch64-darwin" = "macOS_ARM64";
+        "aarch64-linux" = "Linux_ARM64";
+        "x86_64-darwin" = "macOS_x64";
+        "x86_64-linux" = "Linux_x64";
+      }
+      .${stdenv.hostPlatform.system}
+    }"
+  ];
 
   meta = {
     description = "Documentation generator for multiple programming languages";
@@ -41,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
       lib.maintainers.nkpvk
       lib.maintainers.Mop-u
     ];
-    mainProgram = "NaturalDocs";
+    mainProgram = "naturaldocs";
+    platforms = [
+      "aarch64-darwin"
+      "aarch64-linux"
+      "x86_64-darwin"
+      "x86_64-linux"
+    ];
   };
 })
