@@ -41,8 +41,8 @@ hello.baz.value1
 
 ## Common `passthru`-attributes {#sec-common-passthru-attributes}
 
-Many `passthru` attributes are situational, so this section only lists recurring patterns.
-They fall in one of these categories:
+Many `passthru` attributes are situational.
+The recurring patterns fall into one of these categories:
 
 - Global conventions, which are applied almost universally in Nixpkgs.
 
