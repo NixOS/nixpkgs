@@ -293,7 +293,14 @@ in
   apparmor = runTest ./apparmor;
   appliance-repart-image = runTest ./appliance-repart-image.nix;
   appliance-repart-image-verity-store = runTest ./appliance-repart-image-verity-store.nix;
-  aria2 = runTest ./aria2.nix;
+  aria2 = runTest {
+    imports = [ ./aria2.nix ];
+    _module.args.package = pkgs.aria2;
+  };
+  aria2-next = runTest {
+    imports = [ ./aria2.nix ];
+    _module.args.package = pkgs.aria2-next;
+  };
   armagetronad = runTest ./armagetronad.nix;
   artalk = runTest ./artalk.nix;
   asynch = runTest ./asynch.nix;
