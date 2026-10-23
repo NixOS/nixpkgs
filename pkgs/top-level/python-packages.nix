@@ -14523,6 +14523,8 @@ self: super: with self; {
 
   puppetparser = callPackage ../development/python-modules/puppetparser { };
 
+  punq = callPackage ../development/python-modules/punq { };
+
   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
 
   pure-eval = callPackage ../development/python-modules/pure-eval { };
