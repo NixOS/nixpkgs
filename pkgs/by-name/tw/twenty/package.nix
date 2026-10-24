@@ -5,6 +5,7 @@
   makeWrapper,
   nix-update-script,
   nodejs,
+  nixosTests,
   postgresql,
   stdenv,
   yarn-berry_4,
@@ -46,10 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = lib.cli.toCommandLineGNU { } {
-      use-github-releases = true;
+  passthru = {
+    updateScript = nix-update-script {
+      extraArgs = lib.cli.toCommandLineGNU { } {
+        use-github-releases = true;
+      };
     };
+
+    tests = { inherit (nixosTests) twenty; };
   };
 
   # To generate this file:
