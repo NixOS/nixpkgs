@@ -2,24 +2,13 @@
   lib,
   python3,
   fetchPypi,
+  fetchFromGitHub,
 }:
 
 let
   py = python3.override {
     self = py;
-    packageOverrides = self: super: {
-      wtforms = super.wtforms.overridePythonAttrs (oldAttrs: rec {
-        version = "2.3.1";
-
-        src = fetchPypi {
-          pname = "WTForms";
-          inherit version;
-          sha256 = "sha256-hhoTs65SHWcA2sOydxlwvTVKY7pwQ+zDqCtSiFlqGXI=";
-        };
-
-        doCheck = false;
-      });
-    };
+    packageOverrides = self: super: { };
   };
 in
 py.pkgs.buildPythonApplication rec {
