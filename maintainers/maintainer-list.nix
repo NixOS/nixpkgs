@@ -30556,6 +30556,11 @@
     githubId = 1280118;
     name = "Tomislav Markovski";
   };
+  TMLoew = {
+    github = "TMLoew";
+    githubId = 46111712;
+    name = "Tristan Löw";
+  };
   tmountain = {
     email = "tinymountain@gmail.com";
     github = "tmountain";
