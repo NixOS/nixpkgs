@@ -783,6 +783,19 @@ stdenvNoCC.mkDerivation {
       + optionalString includeFortifyHeaders' ''
         include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
       ''
+      # Use 64-bit time_t and off_t (and friends) on 32-bit platforms.
+      # This allows 32-bit applications to deal with large files, and dates past 2038.
+      #
+      # NB: this is a glibc-ism, other libc implementations may have their own knobs,
+      # or have none at all (e.g. musl just always uses 64-bit).
+      #
+      # NB2: these are added _before_ the command-line flags passed to $CC, because
+      # $CC -U_FILE_OFFSET_BITS -D_FILE_OFFSET_BITS=32 is an idiom (ugh) used in
+      # multiple projects to conditionally use the old APIs in cases where that's
+      # relevant (e.g. for LD_PRELOADed wrappers).
+      + optionalString (targetPlatform.libc == "glibc" && targetPlatform.is32bit) ''
+        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/libc-cflags-before
+      ''
     )
 
     ##
