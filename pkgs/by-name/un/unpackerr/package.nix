@@ -1,24 +1,34 @@
 {
-  lib,
-  buildGo127Module,
+  buildGoModule,
+  buildNpmPackage,
   fetchFromGitHub,
-  nixosTests,
+  lib,
   nix-update-script,
+  nixosTests,
+  nodejs_26,
   versionCheckHook,
 }:
-
-buildGo127Module (finalAttrs: {
+let
+  nodejs = nodejs_26;
+in
+buildGoModule (finalAttrs: {
   pname = "unpackerr";
-  version = "0.16.1";
+  version = "1.1.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Unpackerr";
     repo = "unpackerr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eztw5oRM2XWPg0RbJ1GDR+/7r6/10KXpNGj5ijxZzsE=";
+    hash = "sha256-ItwWNOUgU7LuKwPORcMKxLvJU82kPiJqDPKCGEN9uRY=";
   };
 
-  vendorHash = "sha256-qrBqpsmej/voXLmD9uOd2UJ2EZMEybrIWMFVg4pUcLQ=";
+  vendorHash = "sha256-2T5Zb9EuSXyb1oE/qU5MREESOfXF96QFGkBIKKLtfkQ=";
+
+  postConfigure = ''
+    cp -rT ${finalAttrs.passthru.frontend} frontend/dist
+  '';
 
   excludedPackages = [ "init/config" ];
 
@@ -29,12 +39,47 @@ buildGo127Module (finalAttrs: {
     "-X golift.io/version.Version=${finalAttrs.version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
+  checkFlags =
+    let
+      # https://github.com/Unpackerr/unpackerr/pull/977
+      skippedTests = [
+        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
+        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
+        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
+        "TestRescanExtractsLateRARSet"
+      ];
+    in
+    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
+
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru = {
+    frontend = buildNpmPackage {
+      pname = "${finalAttrs.pname}-frontend";
+      inherit (finalAttrs) version src;
+      inherit nodejs;
+      __structuredAttrs = true;
+      sourceRoot = "${finalAttrs.src.name}/frontend";
+      npmDepsHash = "sha256-DZor84qyD8xUT8kkxM6/jztXT5qXu53he56txh6Okeg=";
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        npm test
+        runHook postCheck
+      '';
+      installPhase = ''
+        runHook preInstall
+        cp -r dist "$out"
+        runHook postInstall
+      '';
+    };
+
     tests = { inherit (nixosTests) unpackerr; };
-    updateScript = nix-update-script { };
+
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
   };
 
   meta = {
