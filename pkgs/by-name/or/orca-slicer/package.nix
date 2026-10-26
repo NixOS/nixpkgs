@@ -267,6 +267,7 @@ clangStdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     rm $out/LICENSE.txt
+    install -Dm644 ../scripts/flatpak/com.orcaslicer.OrcaSlicer.metainfo.xml -t $out/share/metainfo
 
     # Headers and CMake files installed by the vendored stb_dxt library
     rm -r $out/include $out/lib
