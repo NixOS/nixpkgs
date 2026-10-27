@@ -24,6 +24,8 @@ let
     pname = "${pname}-frontend";
     inherit version src;
 
+    __structuredAttrs = true;
+
     nativeBuildInputs = [
       yarnConfigHook
       yarnBuildHook
@@ -35,7 +37,7 @@ let
       hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
     };
 
-    NODE_ENV = "production";
+    env.NODE_ENV = "production";
     yarnBuildScript = "webpack";
 
     preBuild = ''
@@ -57,6 +59,8 @@ let
 in
 buildGoModule (finalAttrs: {
   inherit pname version src;
+
+  __structuredAttrs = true;
 
   vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
 
