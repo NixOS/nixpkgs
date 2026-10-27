@@ -33,6 +33,8 @@ let
     inherit version src;
     pname = "libgopeed";
 
+    __structuredAttrs = true;
+
     vendorHash = "sha256-PLWxyacuJgKmY+0M5p474F9RHw45FXgVVAwhkb8LhgM=";
 
     nativeBuildInputs = [ pkg-config ];
