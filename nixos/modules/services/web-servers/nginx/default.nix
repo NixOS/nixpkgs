@@ -189,12 +189,18 @@ let
   configFile =
     (
       if cfg.checkConfig.enable then
-        (pkgs.writers.writeNginxConfig (
+        (pkgs.writers.writeNginxConfig
           {
-            skips = lib.concatStringsSep "," cfg.checkConfig.skips;
+            nginxPackage = cfg.package;
+            validateSyntax = cfg.checkConfig.syntax;
           }
-          // cfg.checkConfig.extraArgs
-        ))
+          (
+            {
+              skips = lib.concatStringsSep "," cfg.checkConfig.skips;
+            }
+            // cfg.checkConfig.extraArgs
+          )
+        )
       else
         pkgs.writeText
     )
@@ -1443,7 +1449,7 @@ in
       };
 
       checkConfig = {
-        enable = lib.mkEnableOption "check the resulting config with gixy" // {
+        enable = lib.mkEnableOption "checking the resulting config" // {
           default = true;
         };
 
@@ -1477,6 +1483,11 @@ in
 
             Check {command}`gixy --help` for possible flags.
           '';
+        };
+
+        syntax = mkEnableOption "validating the syntax of the configuration" // {
+          default = cfg.checkConfig.enable;
+          defaultText = lib.literalExpression "config.services.nginx.checkConfig.enable";
         };
       };
     };
@@ -1637,6 +1648,13 @@ in
           assertion = cfg.resolver.ipv4 || cfg.resolver.ipv6;
           message = ''
             At least one of services.nginx.resolver.ipv4 and services.nginx.resolver.ipv6 must be true.
+          '';
+        }
+
+        {
+          assertion = cfg.checkConfig.syntax -> cfg.checkConfig.enable;
+          message = ''
+            Validating syntax depends on validating the config file.
           '';
         }
       ]
