@@ -18,7 +18,7 @@ from .models import (
     Profile,
 )
 from .process import Remote, cleanup_ssh
-from .utils import tabulate
+from .utils import Args, tabulate
 
 NIXOS_REBUILD_ATTR: Final = "config.system.build.nixos-rebuild"
 NIXOS_REBUILD_REEXEC_ENV: Final = "_NIXOS_REBUILD_REEXEC"
@@ -48,7 +48,7 @@ def reexec(
         drv = nix.build(
             NIXOS_REBUILD_ATTR,
             build_attr,
-            grouped_nix_args.build_flags | {"no_out_link": True},
+            build_flags=grouped_nix_args.build_flags | {"no_out_link": True},
         )
 
     if drv:
@@ -155,6 +155,20 @@ def _rollback_system(
     return path_to_config
 
 
+def _get_version_args(
+    build_attr: BuildAttr,
+    grouped_nix_args: GroupedNixArgs,
+) -> Args:
+    nixpkgs_path = nix.get_nixpkgs_path_from_build_attr(
+        build_attr,
+        instantiate_flags=grouped_nix_args.build_flags,
+    )
+    if nixpkgs_rev := nix.get_nixpkgs_rev(nixpkgs_path):
+        return {"argstr": [["nixosVersionSuffix", nixpkgs_rev]]}
+
+    return {}
+
+
 def _build_system(
     attr: str,
     action: Action,
@@ -167,6 +181,11 @@ def _build_system(
     dry_run = action == Action.DRY_BUILD
     # actions that we will not add a /result symlink in CWD
     no_link = action in (Action.SWITCH, Action.BOOT, Action.TEST, Action.DRY_ACTIVATE)
+    if not flake:
+        version_args = _get_version_args(
+            build_attr=build_attr,
+            grouped_nix_args=grouped_nix_args,
+        )
 
     match (build_host, flake):
         case (Remote(_), Flake(_)):
@@ -194,14 +213,15 @@ def _build_system(
                 build_attr,
                 build_host,
                 realise_flags=grouped_nix_args.common_flags,
-                instantiate_flags=grouped_nix_args.build_flags,
+                instantiate_flags=version_args | grouped_nix_args.build_flags,
                 copy_flags=grouped_nix_args.copy_flags,
             )
         case (None, None):
             path_to_config = nix.build(
                 attr,
                 build_attr,
-                build_flags={"no_out_link": no_link, "dry_run": dry_run}
+                build_flags=version_args
+                | {"no_out_link": no_link, "dry_run": dry_run}
                 | grouped_nix_args.build_flags,
             )
 
@@ -406,21 +426,3 @@ def repl(
         )
     else:
         nix.repl(build_attr, grouped_nix_args.build_flags)
-
-
-def write_version_suffix(
-    build_attr: BuildAttr, grouped_nix_args: GroupedNixArgs
-) -> None:
-    nixpkgs_path = nix.get_nixpkgs_path_from_build_attr(
-        build_attr,
-        instantiate_flags=grouped_nix_args.build_flags,
-    )
-    rev = nix.get_nixpkgs_rev(nixpkgs_path)
-    if nixpkgs_path and rev:
-        try:
-            (nixpkgs_path / ".version-suffix").write_text(rev)
-        except OSError as error:
-            logger.debug(
-                "ignoring error while writing '.version-suffix' to nixpkgs: %s",
-                error,
-            )

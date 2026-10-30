@@ -249,17 +249,12 @@ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
                 "nix-instantiate",
                 "--eval",
                 "--strict",
-                "--expr",
-                textwrap.dedent("""
-                let
-                  value = import <nixos-system>;
-                  set = if builtins.isFunction value then value {} else value;
-                in
-                  set.pkgs.path
-                """),
+                "<nixos-system>",
+                "--attr",
+                "pkgs.path",
                 "-vvv",
             ],
-            stdout=PIPE,
+            capture_output=True,
             check=False,
             **DEFAULT_RUN_KWARGS,
         ),
@@ -280,6 +275,9 @@ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
                 "<nixos-system>",
                 "--attr",
                 "config.system.build.toplevel",
+                "--argstr",
+                "nixosVersionSuffix",
+                ".git.nixpkgs-rev",
                 "--no-out-link",
                 "-vvv",
             ],
@@ -416,6 +414,23 @@ def test_execute_nix_build_vm(mock_run: Mock, tmp_path: Path) -> None:
         ),
         call(
             [
+                "nix-instantiate",
+                "--eval",
+                "--strict",
+                "<nixpkgs/nixos>",
+                "--attr",
+                "pkgs.path",
+                "--include",
+                "nixos-config=./configuration.nix",
+                "--include",
+                "nixpkgs=$HOME/.nix-defexpr/channels/pinned_nixpkgs",
+            ],
+            check=False,
+            capture_output=True,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            [
                 "nix-build",
                 "<nixpkgs/nixos>",
                 "--attr",
@@ -470,6 +485,19 @@ def test_execute_nix_build_vm_with_bootloader_and_specialisation(
         ),
         call(
             [
+                "nix-instantiate",
+                "--eval",
+                "--strict",
+                "<nixpkgs/nixos>",
+                "--attr",
+                "pkgs.path",
+            ],
+            check=False,
+            capture_output=True,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            [
                 "nix-build",
                 "<nixpkgs/nixos>",
                 "--attr",
@@ -489,7 +517,7 @@ def test_execute_nix_build_image(mock_run: Mock, tmp_path: Path) -> None:
     config_path.touch()
 
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
-        if args[0] == "nix-instantiate" and "--eval" in args:
+        if args[0] == "nix-instantiate" and "--expr" in args:
             return CompletedProcess(
                 [],
                 0,
@@ -536,6 +564,19 @@ def test_execute_nix_build_image(mock_run: Mock, tmp_path: Path) -> None:
         ),
         call(
             [
+                "nix-instantiate",
+                "--eval",
+                "--strict",
+                "<nixpkgs/nixos>",
+                "--attr",
+                "pkgs.path",
+            ],
+            check=False,
+            capture_output=True,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            [
                 "nix-build",
                 "<nixpkgs/nixos>",
                 "--attr",
@@ -571,7 +612,7 @@ def test_execute_nix_build_image_and_specialisation(
     config_path.touch()
 
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
-        if args[0] == "nix-instantiate" and "--eval" in args:
+        if args[0] == "nix-instantiate" and "--expr" in args:
             return CompletedProcess(
                 [],
                 0,
@@ -616,6 +657,19 @@ def test_execute_nix_build_image_and_specialisation(
             ],
             check=True,
             stdout=PIPE,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            [
+                "nix-instantiate",
+                "--eval",
+                "--strict",
+                "<nixpkgs/nixos>",
+                "--attr",
+                "pkgs.path",
+            ],
+            check=False,
+            capture_output=True,
             **DEFAULT_RUN_KWARGS,
         ),
         call(
@@ -942,7 +996,9 @@ def test_execute_nix_switch_build_target_host_custom_profile(
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
         if args[0] == "nix":
             return CompletedProcess([], 0, str(config_path))
-        elif args[0] == "nix-instantiate" and "--find-file" in args:
+        elif args[0] == "nix-instantiate" and (
+            "--find-file" in args or "--eval" in args
+        ):
             return CompletedProcess([], 1)
         elif args[0] == "nix-instantiate":
             return CompletedProcess([], 0, str(config_path))
@@ -984,8 +1040,8 @@ def test_execute_nix_switch_build_target_host_custom_profile(
     assert mock_run.mock_calls == [
         call(
             ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
             capture_output=True,
+            check=False,
             **DEFAULT_RUN_KWARGS,
         ),
         call(
@@ -993,21 +1049,16 @@ def test_execute_nix_switch_build_target_host_custom_profile(
                 "nix-instantiate",
                 "--eval",
                 "--strict",
-                "--expr",
-                textwrap.dedent("""
-                let
-                  value = import <nixpkgs/nixos>;
-                  set = if builtins.isFunction value then value {} else value;
-                in
-                  set.pkgs.path
-                """),
+                "<nixpkgs/nixos>",
+                "--attr",
+                "pkgs.path",
                 "--include",
                 "nixos-config=./configuration.nix",
                 "--include",
                 "nixpkgs=$HOME/.nix-defexpr/channels/pinned_nixpkgs",
             ],
             check=False,
-            stdout=PIPE,
+            capture_output=True,
             **DEFAULT_RUN_KWARGS,
         ),
         call(
@@ -1494,16 +1545,9 @@ def test_execute_nix_switch_flake_build_host(
 
 
 @patch("subprocess.run", autospec=True)
-def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
-    nixpkgs_path = tmp_path / "nixpkgs"
-    (nixpkgs_path / ".git").mkdir(parents=True)
-
+def test_execute_switch_rollback(mock_run: Mock) -> None:
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
-        if args[0] == "nix-instantiate":
-            return CompletedProcess([], 0, str(nixpkgs_path))
-        elif args[0] == "git":
-            return CompletedProcess([], 0, "")
-        elif args[0] == "test":
+        if args[0] == "nix-instantiate" or args[0] == "test":
             return CompletedProcess([], 1)
         else:
             return CompletedProcess([], 0)
@@ -1526,37 +1570,6 @@ def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
             ["nix-instantiate", "--find-file", "nixos-system"],
             capture_output=True,
             check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            [
-                "nix-instantiate",
-                "--eval",
-                "--strict",
-                "--expr",
-                textwrap.dedent("""
-                let
-                  value = import <nixos-system>;
-                  set = if builtins.isFunction value then value {} else value;
-                in
-                  set.pkgs.path
-                """),
-            ],
-            check=False,
-            stdout=PIPE,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            [
-                "git",
-                "-C",
-                nixpkgs_path,
-                "rev-parse",
-                "--short",
-                "HEAD",
-            ],
-            check=False,
-            capture_output=True,
             **DEFAULT_RUN_KWARGS,
         ),
         call(
@@ -1588,30 +1601,69 @@ def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
 
 @patch("subprocess.run", autospec=True)
 def test_execute_build(mock_run: Mock, tmp_path: Path) -> None:
+    nixpkgs_path = tmp_path / "nixpkgs"
+    (nixpkgs_path / ".git").mkdir(parents=True)
     config_path = tmp_path / "test"
     config_path.touch()
+    system_file = tmp_path / "system.nix"
     mock_run.side_effect = [
-        # nix-instantiate --find-file nixos-system
+        # nix-instantiate --eval ... --attr machine.pkgs.path
+        CompletedProcess([], 0, str(nixpkgs_path)),
+        # git rev-parse --short HEAD
+        CompletedProcess([], 0, "0f7c82403fd6\n"),
+        # git diff --quiet
         CompletedProcess([], 1),
-        # nixos_build_flake
+        # nix-build
         CompletedProcess([], 0, str(config_path)),
     ]
 
-    nr.execute(["nixos-rebuild", "build", "--no-flake", "--no-reexec"])
+    nr.execute(
+        [
+            "nixos-rebuild",
+            "build",
+            "--no-flake",
+            "--no-reexec",
+            "--file",
+            str(system_file),
+            "--attr",
+            "machine",
+        ]
+    )
 
     assert mock_run.mock_calls == [
         call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
+            [
+                "nix-instantiate",
+                "--eval",
+                "--strict",
+                system_file,
+                "--attr",
+                "machine.pkgs.path",
+            ],
+            check=False,
             capture_output=True,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            ["git", "-C", nixpkgs_path, "rev-parse", "--short", "HEAD"],
+            check=False,
+            capture_output=True,
+            **DEFAULT_RUN_KWARGS,
+        ),
+        call(
+            ["git", "-C", nixpkgs_path, "diff", "--quiet"],
             check=False,
             **DEFAULT_RUN_KWARGS,
         ),
         call(
             [
                 "nix-build",
-                "<nixpkgs/nixos>",
+                system_file,
                 "--attr",
-                "config.system.build.toplevel",
+                "machine.config.system.build.toplevel",
+                "--argstr",
+                "nixosVersionSuffix",
+                ".git.0f7c82403fd6M",
             ],
             check=True,
             stdout=PIPE,
@@ -1842,7 +1894,7 @@ def test_execute_switch_store_path(mock_run: Mock, tmp_path: Path) -> None:
         ]
     )
 
-    # --store-path skips build and write_version_suffix, so only activation calls
+    # --store-path skips building, so only activation calls
     assert mock_run.mock_calls == [
         call(
             ["nix-instantiate", "--find-file", "nixos-system"],
@@ -1919,7 +1971,7 @@ def test_execute_switch_store_path_target_host(
         ]
     )
 
-    # --store-path skips build and write_version_suffix, so only copy/activation calls
+    # --store-path skips building, so only copy/activation calls
     assert mock_run.mock_calls == [
         call(
             ["nix-instantiate", "--find-file", "nixos-system"],

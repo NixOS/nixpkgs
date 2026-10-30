@@ -71,6 +71,7 @@ def build(
         build_attr.to_attr(attr),
         *dict_to_flags(build_flags),
     ]
+
     r = run_wrapper(run_args, stdout=PIPE)
     return Path(r.stdout.strip())
 
@@ -370,23 +371,17 @@ def get_nixpkgs_path_from_build_attr(
     build_attr: BuildAttr,
     instantiate_flags: Args | None = None,
 ) -> Path | None:
-    path = build_attr.resolved_path()
     r = run_wrapper(
         [
             "nix-instantiate",
             "--eval",
             "--strict",
-            "--expr",
-            textwrap.dedent(f"""
-            let
-              value = import {path};
-              set = if builtins.isFunction value then value {{}} else value;
-            in
-              set.{build_attr.to_attr("pkgs.path")}
-            """),
+            build_attr.path,
+            "--attr",
+            build_attr.to_attr("pkgs.path"),
             *dict_to_flags(instantiate_flags),
         ],
-        stdout=PIPE,
+        capture_output=True,
         check=False,
     )
     if r.returncode:
@@ -425,9 +420,7 @@ def get_build_image_attr(specialisation: str | None) -> str:
 
 
 def get_nixpkgs_rev(nixpkgs_path: Path | None) -> str | None:
-    """Get Nixpkgs path as a Git revision.
-
-    Can be used to generate `.version-suffix` file."""
+    """Get Nixpkgs path as a Git revision."""
     if not nixpkgs_path:
         return None
 
@@ -456,7 +449,7 @@ def get_nixpkgs_rev(nixpkgs_path: Path | None) -> str | None:
             rev += "M"
         return f".git.{rev}"
     else:
-        return None
+        return "unknown"
 
 
 def get_generations(profile: Profile) -> list[Generation]:
