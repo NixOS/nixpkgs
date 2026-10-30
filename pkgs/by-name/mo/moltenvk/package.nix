@@ -26,6 +26,16 @@ let
   MVK_spirv-cross = spirv-cross.override {
     withSpirvCrossNamespaceOverride = "MVK_spirv_cross";
   };
+
+  vulkan-headers' = vulkan-headers.overrideAttrs (old: {
+    version = "1.4.363.0";
+    src = fetchFromGitHub {
+      owner = "KhronosGroup";
+      repo = "Vulkan-Headers";
+      tag = "vulkan-sdk-${vulkan-headers'.version}";
+      hash = "sha256-E/SBlMW1oUeUT0MtWzQp0k+OSZLc9ho7g+1oTd7z7+Y=";
+    };
+  });
 in
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     MVK_spirv-cross
     spirv-headers
     spirv-tools
-    vulkan-headers
+    vulkan-headers'
   ];
 
   nativeBuildInputs = [ xcbuildHook ];
