@@ -16,8 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "blackmagic-desktop-video";
   version = "16.3";
 
-  buildInputs = [
+  nativeBuildInputs = [
     autoPatchelfHook
+  ];
+
+  buildInputs = [
     libcxx
     libGL
     gcc.cc.lib
