@@ -21,13 +21,9 @@
       services.unpackerr = {
         enable = true;
         group = "users";
-        settings = {
-          start_delay = "15s";
-          folder = [
-            {
-              path = "/srv/unpackerr";
-            }
-          ];
+        environment = {
+          UN_START_DELAY = "15s";
+          UN_FOLDER_0_PATH = "/srv/unpackerr";
         };
       };
     };
