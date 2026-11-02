@@ -2,39 +2,47 @@
   lib,
   stdenv,
   fetchurl,
-  imagemagick,
+  fontconfig,
+  libxaw,
   desktopToDarwinBundle,
   motif,
   ncurses,
   libx11,
+  libxext,
+  libxft,
+  libxpm,
   libxt,
+  tinyxml-2,
   gdb,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ddd";
-  version = "3.4.0";
+  version = "3.5.0";
 
   src = fetchurl {
     url = "mirror://gnu/ddd/ddd-${finalAttrs.version}.tar.gz";
-    hash = "sha256-XUy8iguwRYVDhm1nkwjFOj7wZuQC/loZGOGWmKPTWA8=";
+    hash = "sha256-RYqgWPayh718N0Obu5tu7waN2uxwRvNOE+28F1JFak4=";
   };
 
   postPatch = ''
-    substituteInPlace ddd/Ddd.in \
+    substituteInPlace ddd/x11/Ddd.in \
       --replace-fail 'debuggerCommand:' 'debuggerCommand: ${gdb}/bin/gdb'
   '';
 
-  nativeBuildInputs = [
-    imagemagick
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
   buildInputs = [
+    fontconfig
+    libxaw
     motif
     ncurses
     libx11
+    libxext
+    libxft
+    libxpm
     libxt
+    tinyxml-2
   ];
 
   # ioctl is not found without this flag. fixed in next release
@@ -54,8 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     mv $out/bin/dddexe $out/bin/ddd
-    convert icons/ddd.xbm ddd.png
-    install -D ddd.png $out/share/icons/hicolor/48x48/apps/ddd.png
+    install -D icons/ddd.png $out/share/icons/hicolor/48x48/apps/ddd.png
   '';
 
   meta = {
