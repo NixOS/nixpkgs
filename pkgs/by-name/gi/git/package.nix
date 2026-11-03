@@ -3,6 +3,7 @@
   lib,
   stdenv,
   buildPackages,
+  autoconf,
   curl,
   openssl,
   zlib-ng,
@@ -123,6 +124,23 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
   enableParallelInstalling = true;
 
+  # Release tarballs contain a pre-generated configure script, but if `src` has
+  # been overridden (e.g. to build from Git's own Git repository), the
+  # configure script won't exist yet.
+  #
+  # Normally in Nixpkgs, we'd just add autoreconfHook as a build input, and
+  # that would (re)generate the script.  That's not sufficient here, as Git's
+  # Makefile recipe does some additional work.  By the time we've reimplemented
+  # that work in a preAutoreconfHook, we might as well just have used `make`
+  # anyway.
+  #
+  # When `make` gets called in the build and check phases, it's populated with
+  # a selection of extra flags and arguments.  They're not necessary here, so
+  # they're omitted for simplicity.
+  preConfigure = ''
+    make configure
+  '';
+
   patches = [
     # This patch does two things: (1) use the right name for `docbook2texi',
     # and (2) make sure `gitman.info' isn't produced since it's broken
@@ -163,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    autoconf
     deterministic-host-uname
     gettext
     perlPackages.perl
