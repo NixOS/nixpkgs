@@ -28,10 +28,10 @@ in
           modprobe_binary = "${pkgs.kmod}/bin/modprobe";
           nix_store_mount_opts = config.boot.nixStoreMountOpts;
         }
-        // lib.optionalAttrs (config.environment.binsh != null) {
+        // lib.optionalAttrs (config.environment.createBinSh && config.environment.binsh != null) {
           sh_binary = config.environment.binsh;
         }
-        // lib.optionalAttrs (config.environment.usrbinenv != null) {
+        // lib.optionalAttrs (config.environment.createUsrBinEnv && config.environment.usrbinenv != null) {
           env_binary = config.environment.usrbinenv;
         }
         // lib.optionalAttrs config.system.etc.overlay.enable {

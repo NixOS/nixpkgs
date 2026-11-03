@@ -23,25 +23,40 @@ pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Re
     log::info!("Setting up firmware search paths...");
     setup_firmware_search_path(&config.firmware)?;
 
-    log::info!("Setting up /usr/bin...");
-    setup_usrbin(prefix)?;
+    setup_usr_layout(
+        prefix,
+        config.env_binary.as_deref(),
+        config.sh_binary.as_deref(),
+    )
+}
 
-    if let Some(env_path) = &config.env_binary {
+/// Set up `/usr/bin/env`, `/usr/bin/sh` and the `/bin` symlink.
+///
+/// `/usr` is only touched when at least one of them is configured, so systems without a writable
+/// `/usr` (e.g. verity) or with a `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
+fn setup_usr_layout(prefix: &str, env_binary: Option<&str>, sh_binary: Option<&str>) -> Result<()> {
+    if env_binary.is_some() || sh_binary.is_some() {
+        log::info!("Setting up /usr/bin...");
+        setup_usrbin(prefix)?;
+    }
+
+    if let Some(env_path) = env_binary {
         log::info!("Setting up /usr/bin/env...");
         setup_usrbinenv(prefix, env_path)?;
     } else {
         log::info!("No env binary provided. Not setting up /usr/bin/env.");
     }
 
-    if let Some(sh_path) = &config.sh_binary {
+    if let Some(sh_path) = sh_binary {
         log::info!("Setting up /bin/sh...");
         setup_binsh(prefix, sh_path)?;
+        log::info!("Setting up /bin...");
+        setup_bin_symlink(prefix)?;
     } else {
         log::info!("No sh binary provided. Not setting up /bin/sh.");
     }
 
-    log::info!("Setting up /bin...");
-    setup_bin_symlink(prefix)
+    Ok(())
 }
 
 /// Create `/usr/bin` if it doesn't exist.
@@ -165,6 +180,7 @@ mod tests {
     use tempfile::tempdir;
 
     const SH: &str = "/nix/store/xxx-bash/bin/sh";
+    const ENV: &str = "/nix/store/xxx-coreutils/bin/env";
 
     #[test]
     fn binsh_migrates_bin_dir() -> Result<()> {
@@ -172,10 +188,7 @@ mod tests {
         fs::create_dir(prefix.path().join("bin"))?;
         std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
 
-        let prefix_str = prefix.path().to_str().unwrap();
-        setup_usrbin(prefix_str)?;
-        setup_binsh(prefix_str, SH)?;
-        setup_bin_symlink(prefix_str)?;
+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
 
         assert_eq!(
             fs::read_link(prefix.path().join("bin"))?,
@@ -186,6 +199,31 @@ mod tests {
             Path::new(SH)
         );
         assert!(!prefix.path().join(".bin.tmp").exists());
+        Ok(())
+    }
+
+    #[test]
+    fn no_sh_leaves_usr_and_bin_alone() -> Result<()> {
+        let prefix = tempdir()?;
+
+        setup_usr_layout(prefix.path().to_str().unwrap(), None, None)?;
+
+        assert!(!prefix.path().join("usr").exists());
+        assert!(!prefix.path().join("bin").exists());
+        Ok(())
+    }
+
+    #[test]
+    fn env_only_creates_usrbin() -> Result<()> {
+        let prefix = tempdir()?;
+
+        setup_usr_layout(prefix.path().to_str().unwrap(), Some(ENV), None)?;
+
+        assert_eq!(
+            fs::read_link(prefix.path().join("usr/bin/env"))?,
+            Path::new(ENV)
+        );
+        assert!(!prefix.path().join("bin").exists());
         Ok(())
     }
 
