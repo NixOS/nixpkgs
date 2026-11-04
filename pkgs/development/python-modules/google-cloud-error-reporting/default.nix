@@ -32,6 +32,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
   };
 
+  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-error-reporting";
   build-system = [ setuptools ];
 
   pythonRelaxDeps = [ "protobuf" ];
