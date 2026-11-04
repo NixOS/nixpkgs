@@ -148,5 +148,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     pkgConfigModules = [ "freetype2" ];
     maintainers = [ ];
+    teams = [ lib.teams.freedesktop ];
   };
 })
