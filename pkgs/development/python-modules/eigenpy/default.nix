@@ -4,6 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fontconfig,
+  stdenv,
 
   # nativeBuildInputs
   scipy,
@@ -11,12 +12,15 @@
   # buildInputs
   boost,
   jrl-cmakemodules,
+  suitesparse,
 
   # propagatedBuildInputs
   eigen,
   numpy,
-}:
 
+  # options
+  withCholmod ? false,
+}:
 buildPythonPackage (finalAttrs: {
   pname = "eigenpy";
   version = "3.14.0";
@@ -36,33 +40,35 @@ buildPythonPackage (finalAttrs: {
   ];
 
   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-    "-DINSTALL_DOCUMENTATION=ON"
-    "-DBUILD_TESTING=ON"
-    "-DBUILD_TESTING_SCIPY=ON"
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
+    (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
+    (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" withCholmod)
+    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
   ];
 
   # Fontconfig error: Cannot load default config file: No such file: (null)
   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [
-    scipy
-  ];
+  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
     boost
     jrl-cmakemodules
-  ];
+  ]
+  ++ lib.optional withCholmod suitesparse;
 
   propagatedBuildInputs = [
     eigen
     numpy
   ];
 
-  preInstallCheck = ''
-    make test
-  '';
-
   pythonImportsCheck = [ "eigenpy" ];
+
+  checkInputs = [
+    scipy
+  ];
+
+  passthru = { inherit withCholmod; };
 
   meta = {
     description = "Bindings between Numpy and Eigen using Boost.Python";
