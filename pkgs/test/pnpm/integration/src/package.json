@@ -22,5 +22,9 @@
     "@unrs/resolver-binding-darwin-x64": "^1.12.2",
     "@unrs/resolver-binding-linux-x64-gnu": "^1.12.2",
     "@unrs/resolver-binding-win32-arm64-msvc": "^1.12.2"
+  },
+  "dependencies": {
+    "gifenc": "github:mattdesl/gifenc#64842fca317b112a8590f8fef2bf3825da8f6fe3",
+    "tinydate": "github:lukeed/tinydate#v1.3.0"
   }
 }
