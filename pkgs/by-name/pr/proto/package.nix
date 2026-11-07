@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proto";
   version = "0.64.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "proto";
@@ -38,8 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Tests requires network access
   doCheck = false;
   cargoBuildFlags = [
-    "--bin proto"
-    "--bin proto-shim"
+    "--bin=proto"
+    "--bin=proto-shim"
   ];
 
   postInstall = ''
