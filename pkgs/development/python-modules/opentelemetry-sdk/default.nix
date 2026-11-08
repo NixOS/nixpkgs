@@ -31,7 +31,7 @@ let
       pytestCheckHook
     ];
 
-    disabledTestPaths = [ "tests/performance/benchmarks/" ];
+    disabledTestPaths = [ "benchmarks/" ];
 
     pythonImportsCheck = [ "opentelemetry.sdk" ];
 
