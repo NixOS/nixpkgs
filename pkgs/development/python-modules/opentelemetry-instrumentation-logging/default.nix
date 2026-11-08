@@ -3,6 +3,7 @@
   hatchling,
   opentelemetry-api,
   opentelemetry-instrumentation,
+  opentelemetry-semantic-conventions,
   opentelemetry-test-utils,
   pytest-benchmark,
   pytestCheckHook,
@@ -20,7 +21,12 @@ buildPythonPackage {
   dependencies = [
     opentelemetry-api
     opentelemetry-instrumentation
+    opentelemetry-semantic-conventions
   ];
+
+  optional-dependencies = {
+    instruments = [ ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils

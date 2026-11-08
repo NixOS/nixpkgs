@@ -9,7 +9,7 @@
   psycopg2,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-psycopg2";
   pyproject = true;
@@ -19,16 +19,21 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    psycopg2
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-instrumentation-dbapi
   ];
 
+  optional-dependencies = {
+    instruments = [ ];
+    instruments-any = [ psycopg2 ];
+  };
+
   nativeCheckInputs = [
     opentelemetry-test-utils
     pytestCheckHook
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.instruments-any;
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.psycopg2" ];
 
@@ -36,4 +41,4 @@ buildPythonPackage {
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-psycopg2";
     description = "OpenTelemetry Psycopg Instrumentation";
   };
-}
+})

@@ -19,11 +19,15 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    opentelemetry-instrumentation
     opentelemetry-api
+    opentelemetry-instrumentation
     opentelemetry-semantic-conventions
     opentelemetry-util-http
   ];
+
+  optional-dependencies = {
+    instruments = [ ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils

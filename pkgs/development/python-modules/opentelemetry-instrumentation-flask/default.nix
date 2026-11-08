@@ -12,7 +12,7 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-flask";
   pyproject = true;
@@ -22,7 +22,6 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    flask
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-instrumentation-wsgi
@@ -31,10 +30,15 @@ buildPythonPackage {
     packaging
   ];
 
+  optional-dependencies = {
+    instruments = [ flask ];
+  };
+
   nativeCheckInputs = [
     opentelemetry-test-utils
     pytestCheckHook
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.instruments;
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.flask" ];
 
@@ -42,4 +46,4 @@ buildPythonPackage {
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-flask";
     description = "Flask Middleware for OpenTelemetry based on the WSGI middleware";
   };
-}
+})

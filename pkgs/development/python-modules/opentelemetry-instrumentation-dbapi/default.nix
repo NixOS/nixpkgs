@@ -6,6 +6,7 @@
   opentelemetry-instrumentation,
   opentelemetry-semantic-conventions,
   opentelemetry-test-utils,
+  wrapt,
 }:
 
 buildPythonPackage {
@@ -21,7 +22,12 @@ buildPythonPackage {
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
+    wrapt
   ];
+
+  optional-dependencies = {
+    instruments = [ ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils

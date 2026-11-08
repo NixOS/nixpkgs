@@ -27,8 +27,11 @@ buildPythonPackage {
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
     opentelemetry-util-http
-    requests
   ];
+
+  optional-dependencies = {
+    instruments = [ requests ];
+  };
 
   nativeCheckInputs = [
     httpretty

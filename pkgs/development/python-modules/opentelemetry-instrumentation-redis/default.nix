@@ -27,15 +27,15 @@ buildPythonPackage {
     wrapt
   ];
 
+  optional-dependencies = {
+    instruments = [ redis ];
+  };
+
   nativeCheckInputs = [
     fakeredis
     opentelemetry-test-utils
     pytestCheckHook
   ];
-
-  optional-dependencies = {
-    instruments = [ redis ];
-  };
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.redis" ];
 

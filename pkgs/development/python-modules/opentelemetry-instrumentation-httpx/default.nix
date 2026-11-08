@@ -1,5 +1,4 @@
 {
-  lib,
   buildPythonPackage,
   hatchling,
   httpx,
@@ -11,6 +10,7 @@
   pytestCheckHook,
   pythonOlder,
   respx,
+  wrapt,
 }:
 
 buildPythonPackage {
@@ -23,12 +23,16 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    httpx
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
     opentelemetry-util-http
+    wrapt
   ];
+
+  optional-dependencies = {
+    instruments = [ httpx ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils

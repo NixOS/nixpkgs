@@ -23,6 +23,10 @@ buildPythonPackage {
     wrapt
   ];
 
+  optional-dependencies = {
+    instruments = [ ];
+  };
+
   nativeCheckInputs = [
     opentelemetry-test-utils
     pytestCheckHook
