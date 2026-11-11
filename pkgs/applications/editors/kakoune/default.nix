@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  glibcLocalesUtf8,
   fetchFromGitHub,
 }:
 
@@ -27,10 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  doInstallCheck = true;
-  installCheckPhase = ''
-    $out/bin/kak -ui json -e "kill 0"
-  '';
+  doCheck = true;
+  preCheck = "export LC_ALL=en_US.UTF-8";
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isGnu [ glibcLocalesUtf8 ];
 
   postInstall = ''
     # make share/kak/autoload a directory, so we can use symlinkJoin with plugins
