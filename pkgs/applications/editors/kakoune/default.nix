@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     "debug=no"
+    "os=${stdenv.hostPlatform.uname.system}"
+    "CXX=${stdenv.cc.targetPrefix}c++"
     "PREFIX=${placeholder "out"}"
   ];
 
@@ -24,9 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   enableParallelBuilding = true;
-  preBuild = ''
-    appendToVar makeFlags "CXX=$CXX"
-  '';
 
   doInstallCheck = true;
   installCheckPhase = ''
