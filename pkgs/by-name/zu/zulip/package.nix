@@ -3,11 +3,13 @@
   lib,
   fetchFromGitHub,
   fetchPnpmDeps,
+  fetchzip,
   nodejs,
   pnpm_12,
   pnpmConfigHook,
   python3,
   electron_45,
+  cacert,
   makeDesktopItem,
   makeBinaryWrapper,
   copyDesktopItems,
@@ -16,6 +18,12 @@
 let
   electron = electron_45;
   pnpm = pnpm_12;
+
+  iconsToolset = fetchzip {
+    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@1.2.3/icons-bundle.tar.gz";
+    hash = "sha256-onqiTAO2NU+obW43RdqUOyR45PqqRFelOborKng0TCs=";
+  };
+  iconsToolsetDir = "icons-toolset";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zulip";
@@ -38,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7U26LEHueQzNURp8sQuHwzc7zHD0mNXMCxPTeMf0s4Y=";
   };
 
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    cacert
+  ];
+
   nativeBuildInputs = [
     nodejs
     pnpm
@@ -50,11 +62,23 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
+    cp -r ${electron.dist} electron-dist
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # on darwin, `electron-dist` and `iconsToolsetDir` needs to be read/writable else encounter `EACCES: permission denied, open ...`
+      chmod -R u+w electron-dist
+
+      cp -r ${iconsToolset} ${iconsToolsetDir}
+      chmod -R u+rw ${iconsToolsetDir}
+      echo '{"type":"commonjs"}' >> ${iconsToolsetDir}/package.json
+    ''}
+
     pnpm exec electron-vite build
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''ELECTRON_BUILDER_ICONS_TOOLSET_DIR=$(readlink --canonicalize ${iconsToolsetDir}) \''}
     npm_package_config_node_gyp_nodedir=${electron.headers} \
       pnpm exec electron-builder --dir \
-      -c.electronDist=${electron.dist} \
-      -c.electronVersion=${electron.version}
+      -c.electronDist=electron-dist \
+      -c.electronVersion=${electron.version} \
+      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
 
     runHook postBuild
   '';
@@ -63,14 +87,20 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p "$out/share/lib/zulip"
-    cp -r dist/*-unpacked/resources/app.asar* "$out/share/lib/zulip/"
-
     install -m 444 -D app/resources/zulip.png $out/share/icons/hicolor/512x512/apps/zulip.png
-
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    cp -r dist/*-unpacked/resources/app.asar* "$out/share/lib/zulip/"
     makeBinaryWrapper '${lib.getExe electron}' "$out/bin/zulip" \
       --add-flags "$out/share/lib/zulip/app.asar" \
       --inherit-argv0
-
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/Applications
+    cp -r dist/mac*/Zulip.app $out/Applications
+    makeBinaryWrapper "$out/Applications/Zulip.app/Contents/MacOS/Zulip" "$out/bin/zulip"
+  ''
+  + ''
     runHook postInstall
   '';
 
@@ -99,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/zulip/zulip-desktop/blob/v${finalAttrs.version}/changelog.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ andersk ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
     mainProgram = "zulip";
   };
 })
