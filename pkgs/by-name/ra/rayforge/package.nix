@@ -16,14 +16,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "rayforge";
-  version = "1.11.2";
+  version = "1.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "barebaric";
     repo = "rayforge";
     tag = finalAttrs.version;
-    hash = "sha256-7aWfU73PipmHkovCZEyBIK+CV3PAGGP/yKmTaYnDqrY=";
+    hash = "sha256-U17FdBJmwCCBxlHNODuBazVBXKqdLvFURrlzfCcAobI=";
   };
 
   # setuptools-git-versioning derives the version from a git repository, which
@@ -78,11 +78,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pyserial
     pyvips
     pyyaml
+    raydriver
     raygeo
     ruida-pa
     scipy
     semver
     svgelements
+    threadpoolctl
     trimesh
     vtracer
     websockets
@@ -106,7 +108,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   checkPhase = ''
     runHook preCheck
-    xvfb-run -s '-screen 0 1280x1024x24' pytest
+    # The raydriver daemon lists serial ports in its replies, and the
+    # enumeration panics in the sandbox, which has no /sys/class/tty.
+    xvfb-run -s '-screen 0 1280x1024x24' pytest \
+      --deselect tests/machine/discovery/test_raydriver_channel.py::test_enumerates_devices \
+      --deselect tests/machine/discovery/test_raydriver_channel.py::test_telnet_device_uses_generic_driver
     runHook postCheck
   '';
 
