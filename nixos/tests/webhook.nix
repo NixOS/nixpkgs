@@ -21,6 +21,7 @@ in
       ip = "0.0.0.0";
       port = internalPort;
       openFirewall = true;
+      hardening.enable = true;
       hooks = {
         echo = {
           execute-command = "echo";
@@ -52,6 +53,7 @@ in
     services.webhook = {
       enable = true;
       listenStream = "/run/webhook/socket";
+      hardening.enable = true;
       hooks.echo = {
         execute-command = "echo";
         response-message = "Webhook is reachable!";
