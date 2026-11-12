@@ -51,18 +51,14 @@ in
         imports = [ browserConfig ];
         services.changedetection-io.playwrightSupport = true;
 
-        # nix run nixpkgs#nix-prefetch-docker -- --image-name browserless/chrome --final-image-name docker.io/browserless/chrome
-        # Prebooting starts a Chrome per allowed session, which a test VM can't afford.
-        virtualisation.oci-containers.containers.changedetection-io-playwright.environment.PREBOOT_CHROME =
-          lib.mkForce "false";
-
+        # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/browserless/chromium --os linux --arch amd64
         virtualisation.oci-containers.containers.changedetection-io-playwright.imageFile =
           pkgs.dockerTools.pullImage
             {
-              imageName = "browserless/chrome";
-              imageDigest = "sha256:57d19e414d9fe4ae9d2ab12ba768c97f38d51246c5b31af55a009205c136012f";
-              hash = "sha256-Or2XoaYtVBQKI6lYClk46dL97eKTpm8LAGTQxmmiTPc=";
-              finalImageName = "docker.io/browserless/chrome";
+              imageName = "ghcr.io/browserless/chromium";
+              imageDigest = "sha256:c843c55eea690d81230eb6369b201ac0f9dd76f6e4558509be42fd62953f945d";
+              hash = "sha256-aPWyOa667HGRrecFgE0XmtbAjTrspzM5uXVrmi0Bpjk=";
+              finalImageName = "ghcr.io/browserless/chromium";
               finalImageTag = "latest";
             };
       };
