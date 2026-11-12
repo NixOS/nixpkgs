@@ -78,12 +78,18 @@ in
           The IP webhook should serve hooks on.
 
           The default means it can be reached on any interface if `openFirewall = true`.
+
+          Overwritten by the `listenStream` option.
         '';
       };
       port = mkOption {
         type = types.port;
         default = 9000;
-        description = "The port webhook should be reachable from.";
+        description = ''
+          The port webhook should be reachable from.
+
+          Overwritten by the `listenStream` option.
+        '';
       };
       openFirewall = mkOption {
         type = types.bool;
@@ -91,6 +97,22 @@ in
         description = ''
           Open the configured port in the firewall for external ingress traffic.
           Preferably the Webhook server is instead put behind a reverse proxy.
+
+          Incompatible with the `listenStream` option.
+        '';
+      };
+      listenStream = mkOption {
+        type = types.str;
+        default = "${cfg.ip}:${toString cfg.port}";
+        defaultText = "\${config.services.webhook.ip}:\${config.services.webhook.port}";
+        example = "/run/webhook/socket";
+        description = ''
+          Specifies an address for the socket listen on.
+          Directly used as `systemd.sockets.webhook.socketConfig.listenStream`.
+          See the systemd.socket(5) manpage for detailed information about the syntax.
+
+          Overrides the `ip` and `port` options.
+          Incompatible with the `openFirewall` option.
         '';
       };
       enableTemplates = mkOption {
@@ -191,6 +213,10 @@ in
           assertion = overlappingHooks == { };
           message = "`services.webhook.hooks` and `services.webhook.hooksTemplated` have overlapping attribute(s): ${concatStringsSep ", " (builtins.attrNames overlappingHooks)}";
         }
+        {
+          assertion = cfg.openFirewall -> cfg.listenStream == "${cfg.ip}:${toString cfg.port}";
+          message = "`services.webhook.openFirewall` is set to `true` but `services.webhook.listenStream` is not its default value.";
+        }
       ];
 
     users.users = mkIf (cfg.user == defaultUser) {
@@ -207,22 +233,30 @@ in
 
     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
 
-    systemd.services.webhook = {
-      description = "Webhook service";
-      after = [ "network.target" ];
+    systemd.sockets.webhook = {
+      description = "Webhook server socket";
+      socketConfig = {
+        ListenStream = [ cfg.listenStream ];
+        # recommended for ip specific binding (the default)
+        FreeBind = true;
+        # in case unix sockets are used
+        SocketUser = cfg.user;
+        SocketGroup = cfg.group;
+      };
       wantedBy = [ "multi-user.target" ];
+    };
+
+    systemd.services.webhook = {
+      description = "Webhook server";
       environment = config.networking.proxy.envVars // cfg.environment;
       serviceConfig = {
         Restart = "on-failure";
         User = cfg.user;
         Group = cfg.group;
+        RuntimeDirectory = "webhook";
         ExecStart =
           let
             args = [
-              "-ip"
-              cfg.ip
-              "-port"
-              (toString cfg.port)
               "-urlprefix"
               cfg.urlPrefix
             ]
