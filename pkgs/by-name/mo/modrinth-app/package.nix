@@ -3,6 +3,7 @@
   stdenv,
   addDriverRunpath,
   alsa-lib,
+  bubblewrap,
   flite,
   glib,
   glib-networking,
@@ -33,6 +34,7 @@
   libxext,
   libxcursor,
   libx11,
+  xdg-dbus-proxy,
   xrandr,
 }:
 
@@ -92,7 +94,13 @@ symlinkJoin {
     gappsWrapperArgs+=(
       --prefix PATH : ${lib.makeSearchPath "bin/java" jdks}
       ${lib.optionalString stdenv.hostPlatform.isLinux ''
-        --prefix PATH : ${lib.makeBinPath [ xrandr ]}
+        --prefix PATH : ${
+          lib.makeBinPath [
+            bubblewrap
+            xdg-dbus-proxy
+            xrandr
+          ]
+        }
         --set LD_LIBRARY_PATH $runtimeDependencies
       ''}
     )
