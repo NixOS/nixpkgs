@@ -197,10 +197,12 @@ in
 
     package = mkPackageOption pkgs "easytier" { };
 
-    allowSystemForward = mkEnableOption ''
-      Allow the system to forward packets from easytier. Useful when
-      `proxy_forward_by_system` enabled.
-    '';
+    allowSystemForward = mkEnableOption "" // {
+      description = ''
+        Whether to allow the system to forward packets from easytier. Useful when
+        `proxy_forward_by_system` enabled.
+      '';
+    };
 
     instances = mkOption {
       description = ''
