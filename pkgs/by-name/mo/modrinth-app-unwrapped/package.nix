@@ -7,13 +7,14 @@
   fetchFromGitHub,
   gradle_9,
   jdk17,
+  libseccomp,
   makeBinaryWrapper,
   makeShellWrapper,
   nix-update-script,
   nodejs,
   openssl,
   pkg-config,
-  pnpm_10,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   replaceVars,
@@ -29,17 +30,18 @@
 let
   gradle = gradle_9.override { java = jdk; };
   jdk = jdk17;
+  pnpm = pnpm_12;
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "modrinth-app-unwrapped";
-  version = "0.21.6";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "modrinth";
     repo = "code";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SBrnyAqbsgAhzF/7p3OalvhJVN/LyHRo9I7m3MEWVxg=";
+    hash = "sha256-hvmZNz5n7f9U8aLayWQabMQoe4DH9LAEjxHn1N3spJg=";
   };
 
   patches = [
@@ -61,15 +63,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # `gradle.fetchDeps` doesn't seem to pick up a few integrations here
     # Thankfully that's fine, since it's only for development
     ./remove-spotless.patch
+
+    # The apps sandbox doesn't propagate env vars like `LD_LIBRARY_PATH` by default.
+    # They are crucial for Minecraft to find the correct system libraries on NixOS.
+    # Upstream Tracking: https://github.com/modrinth/code/issues/8540
+    ./passthrough-environment.patch
   ];
 
-  # Let the app know about our actual version number
   postPatch = ''
+    # Let the app know about our actual version number
     substituteInPlace {apps/app,packages/app-lib}/Cargo.toml apps/app-frontend/package.json \
       --replace-fail '1.0.0-local' '${finalAttrs.version}'
+
+    # Ignore running pnpm version not matching the declared version.
+    # Pnpm will try to to download the correct version otherwise.
+    # See: https://pnpm.io/settings/cli#pmonfail
+    echo 'pmOnFail: warn' >> pnpm-workspace.yaml
   '';
 
-  cargoHash = "sha256-YQz/DbTZVx1zpct0d4IMBB++RqFg26zmg2Px/xCPa8A=";
+  cargoHash = "sha256-hLYEfi4KvrD0G/RdylnuZRa3l/19yTPmdZLphrGhQok=";
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
@@ -77,10 +89,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   pnpmDeps = fetchPnpmDeps {
+    inherit pnpm;
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-soooHZJ4OQ+MshWMIhpPURZkMMkpFkZa6AEaiEAm3ts=";
+    fetcherVersion = 5;
+    hash = "sha256-ji0BhElj/9ZOcg5yhdTMQI0Znoz8O0tgyrAYSXWSKo0=";
   };
 
   nativeBuildInputs = [
@@ -90,8 +102,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gradle
     nodejs
     pkg-config
+    pnpm
     pnpmConfigHook
-    pnpm_10
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     makeBinaryWrapper
@@ -102,8 +114,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     sqlite
   ]
-  ++ lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1
-  ++ lib.optional stdenv.hostPlatform.isDarwin zstd;
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libseccomp
+    webkitgtk_4_1
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ zstd ];
 
   gradleFlags = [
     "-Dfile.encoding=utf-8"
@@ -124,12 +139,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     TURBO_BINARY_PATH = lib.getExe turbo;
-    # Cidre requires a target version of at least 10.15
-    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-mmacosx-version-min=10.15";
   };
 
-  preGradleUpdate = ''
+  # App has multiple gradle projects with different sets of dependencies.
+  # Merge them together when updating `deps.json`.
+  gradleUpdateScript = ''
+    runHook preBuild
+    runHook preGradleUpdate
+
     cd packages/app-lib/java
+    gradle nixDownloadDeps
+
+    cd packages/modrinth-sandbox/agent
+    gradle nixDownloadDeps
+
+    runHook postGradleUpdate
   '';
 
   # Required for the exe wrapper above
@@ -177,10 +201,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
     mainProgram = "ModrinthApp";
     platforms = with lib.platforms; linux ++ darwin;
-    # This builds on architectures like aarch64, but the launcher itself does not support them yet.
-    # Darwin is the only exception
-    # See https://github.com/modrinth/code/issues/776#issuecomment-1742495678
-    broken = !stdenv.hostPlatform.isx86_64 && !stdenv.hostPlatform.isDarwin;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryBytecode # mitm cache
