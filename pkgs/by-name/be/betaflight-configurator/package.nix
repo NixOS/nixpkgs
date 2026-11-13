@@ -55,6 +55,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'child.execSync("git rev-parse --short HEAD").toString().trim()' '"${finalAttrs.src.rev}"'
   '';
 
+  checkPhase = ''
+    runHook preCheck
+    # Some tests can take a while to run on resource-constrained machines
+    npx vitest run --testTimeout=30000
+    runHook postCheck
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
