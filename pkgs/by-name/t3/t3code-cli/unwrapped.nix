@@ -2,9 +2,9 @@
   autoPatchelfHook,
   callPackage,
   cctools,
-  copyDesktopItems,
   electron_44,
   fetchFromGitHub,
+  enableDesktop ? false,
   installShellFiles,
   jq,
   lib,
@@ -12,14 +12,14 @@
   libsecret,
   libxkbcommon,
   makeBinaryWrapper,
-  makeDesktopItem,
-  nix-update-script,
+  nix-update,
   nodejs_26,
   pkg-config,
   stdenv,
   swift,
   vulkan-loader,
   writeDarwinBundle,
+  writeShellScript,
   xcbuild,
   fetchPnpmDeps,
   pnpm_12,
@@ -77,7 +77,6 @@ stdenv.mkDerivation (
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       autoPatchelfHook
-      copyDesktopItems
       pkg-config
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -136,7 +135,11 @@ stdenv.mkDerivation (
       patchShebangs apps/*/node_modules packages/*/node_modules scripts/node_modules
     '';
 
-    pnpmBuildScript = "build:desktop";
+    buildPhase = ''
+      runHook preBuild
+      ${if enableDesktop then "pnpm run build:desktop" else "pnpm exec vp run --filter t3 build"}
+      runHook postBuild
+    '';
 
     # Some npm packages ship musl and glibc binaries together.
     autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
@@ -145,7 +148,7 @@ stdenv.mkDerivation (
     autoPatchelfFlags = [ "--preserve-origin" ];
 
     # Generate the bundle while the packaging scripts still have their dependencies.
-    preInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    preInstall = lib.optionalString (enableDesktop && stdenv.hostPlatform.isDarwin) ''
       mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
       png2icns \
         "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
@@ -180,9 +183,9 @@ stdenv.mkDerivation (
 
       # Reinstall runtime dependencies because --prod leaves previously installed
       # build tools in node_modules/.pnpm.
-      rm -rf node_modules apps/{server,desktop}/node_modules
+      rm -rf node_modules apps/server/node_modules${lib.optionalString enableDesktop " apps/desktop/node_modules"}
       pnpm install --offline --prod --ignore-scripts --frozen-lockfile \
-        --filter t3 --filter @t3tools/desktop
+        --filter t3${lib.optionalString enableDesktop " --filter @t3tools/desktop"}
 
       # Keep only the native binaries for this platform.
       rm -rf apps/server/node_modules/node-pty/third_party/conpty
@@ -193,7 +196,12 @@ stdenv.mkDerivation (
 
       mkdir -p "$out/libexec/t3code"
       cp -r --parents \
-        node_modules apps/server/{node_modules,dist} apps/desktop/{node_modules,dist-electron} \
+        node_modules apps/server/{node_modules,dist} \
+        "$out/libexec/t3code"
+    ''
+    + lib.optionalString enableDesktop ''
+      cp -r --parents \
+        apps/desktop/{node_modules,dist-electron} \
         "$out/libexec/t3code"
 
       # Electron derives the app name, and with it the safeStorage keyring /
@@ -205,7 +213,7 @@ stdenv.mkDerivation (
       install -Dm444 ${desktopIcon} \
         "$out"/libexec/t3code/apps/desktop/prod-resources/icon.png
     ''
-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+    + lib.optionalString (enableDesktop && stdenv.hostPlatform.isLinux) ''
       install -Dm755 \
         native/browser-secret/build/${nodeArch}/t3-browser-secret \
         "$out"/libexec/t3code/apps/desktop/prod-resources/browser-secret/t3-browser-secret
@@ -231,17 +239,20 @@ stdenv.mkDerivation (
 
       makeWrapper ${lib.getExe nodejs} "$out"/bin/t3 \
         --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs
+    ''
+    + lib.optionalString enableDesktop ''
 
       makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
         --add-flags "$out"/libexec/t3code/apps/desktop \
         --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop" \
         --inherit-argv0
     ''
-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    + lib.optionalString (enableDesktop && stdenv.hostPlatform.isDarwin) ''
       # Shared Electron looks for the Apple Speech helper in the source tree layout.
       helper=native/apple-speech/build/${nodeArch}/t3-apple-speech
       install -Dm755 "$helper" "$out/libexec/t3code/$helper"
-
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
       # ONNX ships a second copy under the full version number.
       onnx="$out/libexec/t3code/apps/server/node_modules/onnxruntime-node/bin/napi-v6/darwin/${nodeArch}"
       if [[ -f "$onnx/libonnxruntime.1.dylib" && ! -L "$onnx/libonnxruntime.1.dylib" ]]; then
@@ -249,10 +260,6 @@ stdenv.mkDerivation (
       fi
     ''
     + ''
-      install -Dm444 ${desktopIcon} \
-        "$out"/share/icons/hicolor/1024x1024/apps/t3code.png
-      install -Dm444 assets/prod/logo.svg \
-        "$out"/share/icons/hicolor/scalable/apps/t3code.svg
 
       runHook postInstall
     '';
@@ -269,8 +276,9 @@ stdenv.mkDerivation (
         "$out/libexec/t3code/node_modules/.pnpm/node_modules/@koromix/koffi-linux-${nodeArch}/linux_${nodeArch}/koffi.node"
     '';
 
-    doInstallCheck = stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-    installCheckPhase = ''
+    doInstallCheck =
+      enableDesktop && stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+    installCheckPhase = lib.optionalString enableDesktop ''
       runHook preInstallCheck
 
       # Electron can expose missing C++ dependencies that standalone Node masks.
@@ -286,26 +294,13 @@ stdenv.mkDerivation (
       runHook postInstallCheck
     '';
 
-    desktopItems = [
-      (makeDesktopItem {
-        name = "t3code";
-        desktopName = appName;
-        comment = "Minimal web GUI for coding agents";
-        exec = "t3code-desktop %U";
-        terminal = false;
-        icon = "t3code";
-        startupWMClass = "com.t3tools.T3Code";
-        categories = [ "Development" ];
-        mimeTypes = [ "x-scheme-handler/t3code" ];
-      })
-    ];
-
     passthru = {
       inherit captureHelpers;
-      updateScript = nix-update-script {
-        attrPath = "t3code.unwrapped";
-        extraArgs = [ "--use-github-releases" ];
-      };
+      updateScript = writeShellScript "t3code-update" ''
+        set -eu
+        ${lib.getExe nix-update} t3code-cli.unwrapped --use-github-releases
+        ${lib.getExe nix-update} t3code-desktop.unwrapped --version=skip --no-src
+      '';
     };
 
     meta = {
@@ -324,7 +319,6 @@ stdenv.mkDerivation (
         iamanaws
         qweered
       ];
-      mainProgram = "t3code-desktop";
       mainDarwinApp = "${appName}.app";
       inherit (nodejs.meta) platforms;
     };

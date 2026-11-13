@@ -100,7 +100,7 @@ let
 
 in
 symlinkJoin (finalAttrs: {
-  pname = "t3code";
+  pname = "t3code-cli";
   inherit (t3code-unwrapped) version;
   __structuredAttrs = true;
   strictDeps = true;
@@ -111,11 +111,10 @@ symlinkJoin (finalAttrs: {
 
   postBuild = ''
     wrapProgram "$out/bin/t3" ${lib.escapeShellArgs wrapperArgs}
-    wrapProgram "$out/bin/t3code-desktop" ${lib.escapeShellArgs wrapperArgs} \
-      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
   '';
 
   passthru = {
+    inherit wrapperArgs;
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
   }
@@ -129,17 +128,15 @@ symlinkJoin (finalAttrs: {
   // t3code-unwrapped.passthru;
 
   meta = {
-    # Manually inherit so that pos works
+    description = "Web-based agent harness control surface";
+    mainProgram = "t3";
     inherit (t3code-unwrapped.meta)
-      description
       homepage
       downloadPage
       changelog
       license
       sourceProvenance
       maintainers
-      mainProgram
-      mainDarwinApp
       platforms
       ;
   };
