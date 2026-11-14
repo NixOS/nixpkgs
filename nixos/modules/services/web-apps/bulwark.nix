@@ -410,6 +410,29 @@ in
       description = "Bulwark configuration. Check [upstream](https://github.com/bulwarkmail/webmail/blob/1.21.2/.env.example) for all available options, keys are written in camel case.";
     };
 
+    pluginSigningKeyFile = mkOption {
+      type = nullOr path;
+      description = ''
+        Path to a file containing an Ed25519 private key, which is used for signing plugins, so the browser can verify them.
+
+        Generate with
+        ```
+        openssl genpkey -algorithm ed25519 -out plugin-signing.key
+        ```
+      '';
+    };
+    pluginSigningPQKeyFile = mkOption {
+      type = nullOr path;
+      description = ''
+        Path to a file containing an ML-DSA-65 private key, which is used for signing plugins, so the browser can verify them.
+
+        Generate with
+        ```
+        jo alg=mldsa65-ed25519 secretKey=$(openssl rand -base64 64 | tr -d '\n') > plugin-signing-pq.key
+        ```
+      '';
+    };
+
     admin = mkOption {
       type = nullOr (submodule {
         freeformType = format.type;
@@ -840,6 +863,12 @@ in
       }
       // optionalAttrs cfg.updateCheck.enabled {
         BULWARK_UPDATE_CHECK_URL = cfg.updateCheck.url;
+      }
+      // optionalAttrs (cfg.pluginSigningKeyFile != null) {
+        PLUGIN_SIGNING_KEY_FILE = cfg.pluginSigningKeyFile;
+      }
+      // optionalAttrs (cfg.pluginSigningPQKeyFile != null) {
+        PLUGIN_SIGNING_PQ_KEY_FILE = cfg.pluginSigningPQKeyFile;
       };
     };
   };
