@@ -1,6 +1,7 @@
 {
   lib,
   rustPlatform,
+  llvmPackages,
   fetchFromGitHub,
   fetchpatch,
   makeWrapper,
@@ -107,11 +108,10 @@ let
       rustc.llvmPackages.lld
       rustPlatform.cargoSetupHook
       wasm-bindgen-cli
-      wasm-pack
     ];
 
     patches = [
-      ./disable-wasm-opt-for-ironrdp.patch
+      ./ironrdp-package-json.patch
     ];
 
     configurePhase = ''
@@ -125,16 +125,22 @@ let
     buildPhase = ''
       PATH=$PATH:$PWD/node_modules/.bin
 
-      pushd web/packages
-      pushd shared
-      # https://github.com/gravitational/teleport/blob/6b91fe5bbb9e87db4c63d19f94ed4f7d0f9eba43/web/packages/teleport/README.md?plain=1#L18-L20
-      RUST_MIN_STACK=16777216 wasm-pack build ./libs/ironrdp --target web --mode no-install
-      popd
-      pushd teleport
+      export CARGO_WASM_TARGET=wasm32-unknown-unknown
+      RUSTFLAGS='--cfg getrandom_backend="wasm_js"' cargo build --package ironrdp --lib --target $CARGO_WASM_TARGET --release
+      wasm-opt target/$CARGO_WASM_TARGET/release/ironrdp.wasm -o target/$CARGO_WASM_TARGET/release/ironrdp.wasm -O
+      wasm-bindgen target/$CARGO_WASM_TARGET/release/ironrdp.wasm --out-dir web/packages/shared/libs/ironrdp/pkg --typescript --target web
+      pushd web/packages/teleport
       vite build
       popd
-      popd
     '';
+
+    dontCargoUseSystemLibs = true;
+    CC_wasm32_unknown_unknown = "${llvmPackages.clang-unwrapped}/bin/clang";
+    AR_wasm32_unknown_unknown = "${llvmPackages.bintools-unwrapped}/bin/llvm-ar";
+    hardeningDisable = [
+      "zerocallusedregs"
+      "stackprotector"
+    ];
 
     installPhase = ''
       mkdir -p $out
