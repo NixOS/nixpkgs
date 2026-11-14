@@ -13,11 +13,11 @@ if [[ "$UPDATE_NIX_OLD_VERSION" == "$latestVersion" ]]; then
 fi
 
 # Update version and src.hash
-nix-update "$UPDATE_NIX_PNAME" --version "$latestVersion" --src-only
+nix-update "$UPDATE_NIX_ATTR_PATH" --version "$latestVersion" --src-only
 
 # Update missing-hashes.json
-src=$(nix-build --no-link "$PWD" -A "$UPDATE_NIX_PNAME.src")
+src=$(nix-build --no-link "$PWD" -A "$UPDATE_NIX_ATTR_PATH.src")
 yarn-berry-fetcher missing-hashes "$src/yarn.lock" >"$ROOT/missing-hashes.json"
 
 # Update offlineCache
-nix-update "$UPDATE_NIX_PNAME" --version skip
+nix-update "$UPDATE_NIX_ATTR_PATH" --version skip
