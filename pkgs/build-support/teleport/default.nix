@@ -10,6 +10,8 @@
   nodejs,
   openssl,
   pkg-config,
+  aws-lc,
+  zstd,
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -52,7 +54,11 @@ let
 
     buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
 
-    buildInputs = [ openssl ];
+    buildInputs = [
+      openssl
+      aws-lc
+      zstd
+    ];
     nativeBuildInputs = [ pkg-config ];
 
     # https://github.com/NixOS/nixpkgs/issues/161570 ,
@@ -86,6 +92,10 @@ let
       fetcherVersion = 3;
       hash = pnpmHash;
     };
+
+    buildInputs = [
+      zstd
+    ];
 
     nativeBuildInputs = [
       binaryen
