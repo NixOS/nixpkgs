@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   kernel,
+  kernelModuleMakeFlags,
   alsa-lib,
 }:
 
@@ -15,34 +16,41 @@ let
     alsa-lib
   ];
 
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mwprocapture";
   subVersion = "1.3.4458";
-  version = "${subVersion}-${kernel.version}";
+  version = "${finalAttrs.subVersion}-${kernel.version}";
 
   src = fetchurl {
-    url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${subVersion}.tar.gz";
+    url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${finalAttrs.subVersion}.tar.gz";
     sha256 = "sha256-qdE4+ziaf8BZnJxoEQKYS2PFaCXcjv9923ayB/bDm3w=";
   };
 
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+  sourceRoot = "ProCaptureForLinux_${finalAttrs.subVersion}/src";
 
-  preConfigure = ''
-    cd ./src
-    export INSTALL_MOD_PATH="$out"
-  '';
+  nativeBuildInputs = kernel.moduleBuildDependencies;
 
   hardeningDisable = [
     "pic"
     "format"
   ];
 
-  makeFlags = [
-    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KERNELDIR=${KDIR}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
   ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-fallthrough";
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)"
+  ];
 
   postInstall = ''
     cd ../
@@ -72,4 +80,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ flexiondotorg ];
     platforms = lib.platforms.linux;
   };
-}
+})
