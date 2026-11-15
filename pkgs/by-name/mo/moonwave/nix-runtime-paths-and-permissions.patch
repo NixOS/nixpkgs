@@ -1,0 +1,49 @@
+diff --git a/src/binary.ts b/src/binary.ts
+index 1f3bff0..7c5e6f8 100644
+--- a/src/binary.ts
++++ b/src/binary.ts
+@@ -118,7 +118,7 @@ async function downloadBinary(binaryPath: string) {
+ }
+ 
+ export async function getBinaryPath() {
+-  if (process.env.MOONWAVE_DEV) {
++  if (process.env.MOONWAVE_EXTRACTOR_PATH) {
+     const extractorPath =
+       process.env.MOONWAVE_EXTRACTOR_PATH || "moonwave-extractor"
+     console.log(`Moonwave: Using development extractor path: ${extractorPath}`)
+diff --git a/src/prepareProject.ts b/src/prepareProject.ts
+index f6cd9e4..a6fddcf 100644
+--- a/src/prepareProject.ts
++++ b/src/prepareProject.ts
+@@ -391,6 +391,22 @@ export function prepareProject(
+   const folderName = projectDir.split(path.sep).slice(-1)[0] ?? "unknown"
+   const tempDir = path.join(cachedir("moonwave"), folderName)
+ 
++  const MakeCacheWritable = (target: string): void => {
++    if (!fs.existsSync(target)) return
++    const info = fs.lstatSync(target)
++    if (info.isSymbolicLink()) return
++    fs.chmodSync(target, info.mode | 0o200)
++    if (info.isDirectory()) {
++      for (const name of fs.readdirSync(target)) {
++        if (name !== "node_modules") {
++          MakeCacheWritable(path.join(target, name))
++        }
++      }
++    }
++  }
++
++  MakeCacheWritable(tempDir)
++
+   if (
+     (options.install && fs.existsSync(tempDir)) ||
+     needsCompleteRebuild(tempDir)
+@@ -408,6 +424,8 @@ export function prepareProject(
+   if (!options.skipRootCopy) {
+     fs.copySync(ROOT_PATH, tempDir)
+ 
++    MakeCacheWritable(tempDir)
++
+     const moonwavePluginPath = process.env.MOONWAVE_PLUGIN_PATH
+ 
+     if (process.env.MOONWAVE_DEV || moonwavePluginPath) {
