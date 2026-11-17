@@ -65,7 +65,7 @@ let
   isPythonModule =
     drv:
     # all pythonModules have the pythonModule attribute
-    drv ? "pythonModule"
+    drv ? pythonModule
     # Some pythonModules are turned in to a pythonApplication by setting the field to false
     && (!isBool drv.pythonModule);
 
@@ -243,7 +243,7 @@ lib.extendMkDerivation {
               theirName = "'${drv.name}'";
               optionalLocation =
                 let
-                  pos = unsafeGetAttrPos (if attrs ? "pname" then "pname" else "name") attrs;
+                  pos = unsafeGetAttrPos (if attrs ? pname then "pname" else "name") attrs;
                 in
                 optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
             in
@@ -358,7 +358,7 @@ lib.extendMkDerivation {
       ]
       ++
         optionals
-          (finalAttrs ? "pname" && finalAttrs ? "version" && !isBootstrapPackage && pyproject != false)
+          (finalAttrs ? pname && finalAttrs ? version && !isBootstrapPackage && pyproject != false)
           [
             pythonMetadataCheckHook
           ]
