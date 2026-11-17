@@ -5,7 +5,7 @@
   makeWrapper,
   makeDesktopItem,
   nodejs,
-  electron_44,
+  electron_45,
   element-web,
   callPackage,
   typescript_7,
@@ -17,7 +17,7 @@
   commandLineArgs ? "",
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_12,
   faketty,
   asar,
   copyDesktopItems,
@@ -26,19 +26,19 @@
 }:
 
 let
-  pnpm = pnpm_11;
-  electron = electron_44;
+  pnpm = pnpm_12;
+  electron = electron_45;
   seshat = callPackage ./seshat { };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "element-desktop";
-  version = "1.12.33";
+  version = "1.12.38";
 
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eNa91kkOPH4su4xp5Nejrd6Y1gnrNjHhjfoLRckpxAY=";
+    hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -48,8 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-x/fZlTMVrsYUzZJWZ6RTeDhrKh0Si+mnTbx0eESP/qM=";
+    fetcherVersion = 5;
+    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
