@@ -1,12 +1,28 @@
 #!/usr/bin/env node
 import { packForStorage, StoreIndex } from '@pnpm/store.index'
+import { applyGypfileWorkaround } from './workarounds.js'
 
-interface FileMetadata {
+export interface FileMetadata {
   checkedAt: number
 }
 
-interface Metadata {
-  files: Map<string, FileMetadata>
+export interface Manifest {
+  gypfile?: boolean
+}
+
+export interface Metadata {
+  files: Map<string, FileMetadata>;
+  manifest?: Manifest;
+  requiresPrepare?: boolean;
+  tarIntegrity?: string;
+}
+
+function requireEnv(name: string) {
+  const value = process.env[name]
+  if (!value) {
+    throw new Error(`Environment variable ${name} is required.`)
+  }
+  return value
 }
 
 function validateMetadata(data: unknown): data is Metadata {
@@ -23,6 +39,12 @@ function packToShared(data: unknown): Uint8Array {
 }
 
 const main = () => {
+  const pnpmVersion = requireEnv('NIXPKGS_PNPM_VERSION')
+  const fetcherVersion = parseInt(
+    requireEnv('NIXPKGS_PNPM_FETCHER_VERSION'),
+    10,
+  )
+
   const storePath = process.argv[2]
   const index = new StoreIndex(storePath)
 
@@ -41,6 +63,7 @@ const main = () => {
         checkedAt: 0,
       })
     }
+    applyGypfileWorkaround(fetcherVersion, pnpmVersion, data)
     newEntries.push({
       key,
       buffer: packToShared({
