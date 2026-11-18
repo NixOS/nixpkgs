@@ -6,14 +6,14 @@
   nix-update-script,
 }:
 let
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
 in
 
 buildDotnetGlobalTool (finalAttrs: {
   pname = "csharp-ls";
-  version = "0.28.0";
+  version = "0.30.0";
 
-  nugetHash = "sha256-j4FeTyJnQQaoJEvroH5LSwYuMVKOQEqoSJMS7/uMDgw=";
+  nugetHash = "sha256-Ue8juRNNLARrvAytfy4RouAlb9vYXTwUZ1m6miV1TxI=";
 
   inherit dotnet-sdk;
   dotnet-runtime = dotnet-sdk;
