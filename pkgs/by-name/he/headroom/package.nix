@@ -148,7 +148,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = [
     # Upstream only raised these floors for CVE fixes
     "litellm"
-    "opentelemetry-api"
   ];
   inherit dependencies;
 
