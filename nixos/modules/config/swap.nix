@@ -202,6 +202,19 @@ let
           internal = true;
         };
 
+        allocationMethod = mkOption {
+          default = "dd";
+          example = "mkswap";
+          type = types.enum [
+            "dd"
+            "mkswap"
+          ];
+          description = ''
+            Which command to use to initialize the swapfile. If "mkswap", it will
+            use {manpage}`mkswap(8)`. Defaults to {manpage}`dd(1)`.
+          '';
+        };
+
       };
 
       config = {
@@ -313,9 +326,19 @@ in
                     truncate --size 0 "$DEVICE"
                     chattr +C "$DEVICE" 2>/dev/null || true
 
-                    echo "Creating swap file using dd and mkswap."
-                    dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
-                    ${lib.optionalString (!sw.randomEncryption.enable) "mkswap \"${sw.realDevice}\""}
+                    ${
+                      if sw.allocationMethod == "dd" then
+                        ''
+                          echo "Creating swap file using dd and mkswap."
+                          dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+                          ${lib.optionalString (!sw.randomEncryption.enable) "mkswap \"${sw.realDevice}\""}
+                        ''
+                      else
+                        ''
+                          echo "Creating swap file using mkswap."
+                          mkswap --size ${toString sw.size}M --file "$DEVICE"
+                        ''
+                    }
                   fi
                 fi
               ''}
