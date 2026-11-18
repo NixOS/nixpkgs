@@ -24,6 +24,7 @@
   imagemagickBig,
   tesseract,
   adwaita-icon-theme,
+  glibcLocales,
 }:
 
 let
@@ -39,6 +40,11 @@ let
     poppler-utils
     xdg-utils
   ];
+
+  testLocales = glibcLocales.override {
+    allLocales = false;
+    locales = [ "de_DE.UTF-8/UTF-8" ];
+  };
 
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
@@ -139,8 +145,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     # that with pytestCheckHook, though.
     export XDG_DATA_DIRS=$GSETTINGS_SCHEMAS_PATH:$XDG_DATA_DIRS
 
-    # test_document_properties_icon_resolves and test_audited_icon_names_resolve without Adwaita's symbolic icons
     export XDG_DATA_DIRS=${adwaita-icon-theme}/share:$XDG_DATA_DIRS
+
+    # Some tests exercise comma-decimal number handling in de_DE locale
+    export LOCALE_ARCHIVE=${testLocales}/lib/locale/locale-archive
   '';
 
   makeWrapperArgs = [
