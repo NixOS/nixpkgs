@@ -63,7 +63,7 @@ let
         }
       )
       ''
-        ${lib.optionalString (!stdenv.hostPlatform.isDarwin) "xvfb-run "}python ${file}
+        ${lib.optionalString (!stdenv.hostPlatform.isDarwin) "xvfb-run "}python -P ${file}
         mkdir -p $out
         cp *.png $out
       '';
