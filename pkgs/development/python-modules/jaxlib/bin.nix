@@ -12,12 +12,11 @@
   ml-dtypes,
   numpy,
   python,
-  scipy,
   stdenv,
 }:
 
 let
-  version = "0.12.0.1";
+  version = "0.12.2";
   inherit (python) pythonVersion;
 
   # As of 2023-06-06, google/jax upstream is no longer publishing CPU-only wheels to their GCS bucket. Instead the
@@ -47,49 +46,49 @@ let
       "3.12-x86_64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_x86_64";
         dist = "cp312";
-        hash = "sha256-eDGOmseckpcvgcdwkPVXvbSlpJghdRxu4/apxmqUiEI=";
+        hash = "sha256-ApVGMuR+oh8nPOFN7eEV9v35iRdhI2mqoMApwjxgFGg=";
       };
       "3.12-aarch64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_aarch64";
         dist = "cp312";
-        hash = "sha256-QIEiAcO81MsQS4j3H1j+xMvQwyupDlySs/qPQIGfZ3Q=";
+        hash = "sha256-Wd0b1sxad2p6w/gPk9s9lg8rw8VLJjURYhcy2ifUFQc=";
       };
       "3.12-aarch64-darwin" = getSrcFromPypi {
         platform = "macosx_11_0_arm64";
         dist = "cp312";
-        hash = "sha256-2yzIWE19DRZik+8kdbcmmIoQ9vm1qOO443EkFeVXA4A=";
+        hash = "sha256-GhpeYGLx2eKUb4U763X9BlrV110WagPjoObMiQg4WGo=";
       };
 
       "3.13-x86_64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_x86_64";
         dist = "cp313";
-        hash = "sha256-/cVpmbppC9kV9wKWEyaYSOqvhdIx7Iq8RmENO4QMGJw=";
+        hash = "sha256-knOnhf7tdqNT0h5A91FFd6CKQaAOM7TcekdB5P8pPZY=";
       };
       "3.13-aarch64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_aarch64";
         dist = "cp313";
-        hash = "sha256-yN4crTgnExFPZX9AY4PtxT7p/aRnnbTisJ0d/v4cTkU=";
+        hash = "sha256-6EWNOKavtXWYxw0NBvDuyexFygjZoZ2MBq3ELaWJzvM=";
       };
       "3.13-aarch64-darwin" = getSrcFromPypi {
         platform = "macosx_11_0_arm64";
         dist = "cp313";
-        hash = "sha256-i+FgsLhHvFcWjkMFcTdW9toNC7omcV5k+dL0bAp6a0I=";
+        hash = "sha256-lm/eO9KyjUs6giCOS1NqSNQxySb5RgvNssFuOFgowNU=";
       };
 
       "3.14-x86_64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_x86_64";
         dist = "cp314";
-        hash = "sha256-tgeadmnWJOvULRVxM5Vm5iz+ciX0taILjhZ3PqmoNXo=";
+        hash = "sha256-H6S3zL6F2fcmLw6Ww2AsQ03cPSKH6NwMWBZya2IuxrQ=";
       };
       "3.14-aarch64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_aarch64";
         dist = "cp314";
-        hash = "sha256-YJ3v+uo4jR7Z0cUQTY9gQXkfAHca3DBfcxa3QvUC/Ws=";
+        hash = "sha256-MkxCWjqL2FyOyEkz+2SPuxqR/HMTIjDO21zeHahsZc8=";
       };
       "3.14-aarch64-darwin" = getSrcFromPypi {
         platform = "macosx_11_0_arm64";
         dist = "cp314";
-        hash = "sha256-k7jaGD8CNWA8RgtTDajNbrI+p/HGrcT4KkOmA1SX1GY=";
+        hash = "sha256-XleLIlUcvzzH0Hsbc5/oOo9y6wh25h5pK05K+pKMhzg=";
       };
     };
 in
@@ -113,7 +112,6 @@ buildPythonPackage {
   dependencies = [
     ml-dtypes
     numpy
-    scipy
   ];
 
   pythonImportsCheck = [ "jaxlib" ];

@@ -17,11 +17,11 @@ let
   platforms = {
     x86_64-linux = {
       name = "manylinux_2_27_x86_64";
-      hash = "sha256-XsKOBhmNCUAxw3WQtOp1OujN5IeatLYLr0Dw3/tnMoY=";
+      hash = "sha256-4Ul0zMsVfDuMDrfChtOc0Zml8ptGwVPSsxUFYgpJQao=";
     };
     aarch64-linux = {
       name = "manylinux_2_27_aarch64";
-      hash = "sha256-5qpsWMVCDBvaItsxovbFwdCmbLcB7rcx/q5E/vGXcXw=";
+      hash = "sha256-+01E13Gx6uafnYlpQ7+WDyZnA5UMl1q/1H6iAAirfBU=";
     };
   };
   currentPlatform = platforms.${stdenv.hostPlatform.system};

@@ -19,17 +19,17 @@ let
     x86_64-linux = {
       name = "manylinux_2_27_x86_64";
       hashes = {
-        cp312 = "sha256-YCj68XnnqnzGQQDtPHx7GxE0b1qgXV6eM+j+YMUon6E=";
-        cp313 = "sha256-SBcsMa7srjEhwFYbVNm4otDHVUk1l5jc7/PluevPdN8=";
-        cp314 = "sha256-FrfbYs0i21END/Uv268dOxSQic/2oZPRldkinY6xQ3k=";
+        cp312 = "sha256-RNxmkDnnIxNQgXQnTCB0V/eT+DkMS1evOtoMvYtJyQ8=";
+        cp313 = "sha256-iAUIDGhHJQqhC1rOQuGSGEZZLq+M19GhmN3zciL1JV8=";
+        cp314 = "sha256-aNBK7Z06NRH+k7O27/FQ+Ho2DYfGzsTYrr2NAR4+wZ8=";
       };
     };
     aarch64-linux = {
       name = "manylinux_2_27_aarch64";
       hashes = {
-        cp312 = "sha256-CH8TMc1asn3NQwO61xKe+vfx3u2DDVZLjQXX7+yUbWE=";
-        cp313 = "sha256-hGeGn/1kvpd7DzwiuY/B+NYBl3Z8ZI9qLHv7/1ZIlK4=";
-        cp314 = "sha256-in5K+eDFVwsue9VCOva2hm26pxndlR0kF7lIBvfJFCs=";
+        cp312 = "sha256-XbEB9lAhlfgW8Fx9n049d5zEFURRwmpBwFL3IWOF/0Y=";
+        cp313 = "sha256-udeSh4KEEGmsVhlRni45aJ8VXckh2CiyyMO2VVt0FnQ=";
+        cp314 = "sha256-WXMU2YkjrXHS0KF8aOB7hCV6IutXbwJvNmnoRRXTUDE=";
       };
     };
   };
