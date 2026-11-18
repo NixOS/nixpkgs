@@ -1,6 +1,7 @@
 {
   lib,
   buildPythonPackage,
+  cacert,
   click,
   fetchFromGitHub,
   httpx,
@@ -66,6 +67,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    cacert
     pyarrow
     pexpect
     pytest-asyncio

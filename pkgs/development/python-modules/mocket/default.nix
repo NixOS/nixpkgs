@@ -21,6 +21,7 @@
   # tests
   aiohttp,
   asgiref,
+  cacert,
   fastapi,
   gevent,
   httpx,
@@ -65,6 +66,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     aiohttp
     asgiref
+    cacert
     fastapi
     gevent
     httpx

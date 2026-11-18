@@ -27,6 +27,7 @@
 
   # check inputs
   brotli,
+  cacert,
   hypothesis,
   numpy,
   pytest-rerunfailures,
@@ -117,6 +118,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     brotli
+    cacert
     hypothesis
     numpy
     pytest-rerunfailures
