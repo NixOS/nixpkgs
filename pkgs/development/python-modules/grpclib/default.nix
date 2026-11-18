@@ -2,6 +2,7 @@
   lib,
   async-timeout,
   buildPythonPackage,
+  cacert,
   certifi,
   faker,
   fetchFromGitHub,
@@ -34,6 +35,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     pytest9_1CheckHook
+    cacert
     pytest-asyncio
     async-timeout
     faker
