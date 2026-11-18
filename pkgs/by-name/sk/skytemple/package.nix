@@ -20,6 +20,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-jdiZLDQEfYESgpe7F5X/odkgXnvjhvfFArrpt4bpPbo=";
   };
 
+  patches = [
+    ./pillow-13.0.0.patch
+  ];
+
   build-system = with python3Packages; [ setuptools ];
 
   buildInputs = [
