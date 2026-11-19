@@ -8459,6 +8459,8 @@ self: super: with self; {
 
   import-expression = callPackage ../development/python-modules/import-expression { };
 
+  import-linter = callPackage ../development/python-modules/import-linter { };
+
   importlab = callPackage ../development/python-modules/importlab { };
 
   importlib-metadata = callPackage ../development/python-modules/importlib-metadata { };
