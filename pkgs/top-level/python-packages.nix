@@ -9797,6 +9797,8 @@ self: super: with self; {
 
   libgravatar = callPackage ../development/python-modules/libgravatar { };
 
+  libigl = callPackage ../development/python-modules/libigl { };
+
   libiio =
     (toPythonModule (
       pkgs.libiio.override {
