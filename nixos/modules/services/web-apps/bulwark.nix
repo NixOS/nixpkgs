@@ -34,11 +34,13 @@ let
   inherit (lib.types)
     attrsOf
     bool
+    coercedTo
     enum
     int
     listOf
     nullOr
     package
+    path
     port
     str
     submodule
@@ -278,7 +280,8 @@ in
                   description = "OAuth client ID registered with your identity provider.";
                 };
                 clientSecretFile = mkOption {
-                  type = nullOr str;
+                  type = nullOr (coercedTo path toString str);
+                  apply = toString;
                   description = "Path to a file containing the OAuth client secret (server-side only, never exposed to the browser).";
                 };
                 issuerUrl = mkOption {
@@ -326,7 +329,8 @@ in
           };
 
           sessionSecretFile = mkOption {
-            type = nullOr str;
+            type = nullOr (coercedTo path toString str);
+            apply = toString;
             description = ''
               Path to a file containing the secret key for encrypting "Remember me" sessions and settings sync data.
               Required for both "Remember me" and settings sync features.
@@ -448,7 +452,8 @@ in
 
         options = {
           passwordHashFile = mkOption {
-            type = str;
+            type = coercedTo path toString str;
+            apply = toString;
             description = ''
               File containing the admin password hash
 
