@@ -7543,6 +7543,8 @@ self: super: with self; {
 
   griffelib = callPackage ../development/python-modules/griffelib { };
 
+  grimp = callPackage ../development/python-modules/grimp { };
+
   grip = callPackage ../development/python-modules/grip { };
 
   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
