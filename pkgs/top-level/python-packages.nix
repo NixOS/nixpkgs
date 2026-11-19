@@ -5276,6 +5276,8 @@ self: super: with self; {
 
   draccus = callPackage ../development/python-modules/draccus { };
 
+  dracopy = callPackage ../development/python-modules/dracopy { };
+
   drafthorse = callPackage ../development/python-modules/drafthorse { };
 
   draftjs-exporter = callPackage ../development/python-modules/draftjs-exporter { };
