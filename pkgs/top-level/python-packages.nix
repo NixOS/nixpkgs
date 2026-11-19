@@ -3401,6 +3401,8 @@ self: super: with self; {
 
   co2signal = callPackage ../development/python-modules/co2signal { };
 
+  coacd = callPackage ../development/python-modules/coacd { };
+
   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
 
   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
