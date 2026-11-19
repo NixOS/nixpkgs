@@ -16636,6 +16636,8 @@ self: super: with self; {
 
   pyspinel = callPackage ../development/python-modules/pyspinel { };
 
+  pysplashsurf = callPackage ../development/python-modules/pysplashsurf { };
+
   pyspnego = callPackage ../development/python-modules/pyspnego { };
 
   pysptk = callPackage ../development/python-modules/pysptk { };
