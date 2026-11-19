@@ -7,6 +7,7 @@
 
   # build-system
   flit-core_3,
+  grpcio-tools,
 
   # dependencies
   aiofiles,
@@ -43,19 +44,26 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "orbax-checkpoint";
-  version = "0.12.11";
+  version = "0.12.13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "orbax";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xeTZKIen7rze0VjbhQs2oeKoi1QYleuMZZ7sH+LSfRE=";
+    hash = "sha256-r1L7DnW0HL3E3gx3V3kLlb/DgJ5bfmp4b6N8Z7QLg9g=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/checkpoint";
 
-  build-system = [ flit-core_3 ];
+  build-system = [
+    flit-core_3
+    grpcio-tools
+  ];
+
+  pythonRelaxBuildSystem = [
+    "grpcio-tools"
+  ];
 
   dependencies = [
     absl-py
