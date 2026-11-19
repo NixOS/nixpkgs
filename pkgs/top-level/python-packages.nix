@@ -3419,6 +3419,8 @@ self: super: with self; {
 
   codecarbon = callPackage ../development/python-modules/codecarbon { };
 
+  codefind = callPackage ../development/python-modules/codefind { };
+
   codepy = callPackage ../development/python-modules/codepy { };
 
   coffea = callPackage ../development/python-modules/coffea { };
