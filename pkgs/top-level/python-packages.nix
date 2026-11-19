@@ -18048,6 +18048,8 @@ self: super: with self; {
 
   quadprog = callPackage ../development/python-modules/quadprog { };
 
+  quadrants = callPackage ../development/python-modules/quadrants { };
+
   qualysclient = callPackage ../development/python-modules/qualysclient { };
 
   quandl = callPackage ../development/python-modules/quandl { };
