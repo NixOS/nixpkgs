@@ -20946,6 +20946,8 @@ self: super: with self; {
 
   testtools = callPackage ../development/python-modules/testtools { };
 
+  tetgen = callPackage ../development/python-modules/tetgen { };
+
   texsoup = callPackage ../development/python-modules/texsoup { };
 
   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
