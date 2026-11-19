@@ -15346,6 +15346,8 @@ self: super: with self; {
 
   pyfttt = callPackage ../development/python-modules/pyfttt { };
 
+  pyfulgur = callPackage ../development/python-modules/pyfulgur { };
+
   pyfume = callPackage ../development/python-modules/pyfume { };
 
   pyfunctional = callPackage ../development/python-modules/pyfunctional { };
