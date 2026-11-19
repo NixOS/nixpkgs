@@ -9933,6 +9933,12 @@
     githubId = 276043;
     name = "Markus Kohlhase";
   };
+  flouffy0 = {
+    email = "louisquentin.pa.noe@gmail.com";
+    github = "flouffy0";
+    githubId = 42118421;
+    name = "Louis-Quentin Noé";
+  };
   fluffynukeit = {
     email = "dan@fluffynukeit.com";
     github = "fluffynukeit";
