@@ -1,14 +1,21 @@
 {
   lib,
   buildPythonPackage,
+  fetchPypi,
+
+  # build-system
+  hatchling,
+
+  # dependencies
+  certifi,
+  packaging,
   pydantic,
   python-dateutil,
   requests,
   snowflake-connector-python,
   pyyaml,
+  typing-extensions,
   urllib3,
-  fetchPypi,
-  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -26,11 +33,14 @@ buildPythonPackage (finalAttrs: {
   build-system = [ hatchling ];
 
   dependencies = [
+    certifi
+    packaging
     pydantic
     python-dateutil
     pyyaml
     requests
     snowflake-connector-python
+    typing-extensions
     urllib3
   ];
 
