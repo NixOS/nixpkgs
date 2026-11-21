@@ -66,6 +66,7 @@
     "riscv64-linux",
     "s390-linux",
     "s390x-linux",
+    "e2k-linux",
     "mmix-mmixware",
     "aarch64-netbsd",
     "armv6l-netbsd",
@@ -214,6 +215,7 @@
     "riscv64-linux",
     "s390-linux",
     "s390x-linux",
+    "e2k-linux",
     "armv5tel-linux",
     "armv6l-linux",
     "armv7a-linux",
@@ -260,7 +262,8 @@
     "riscv32-linux",
     "riscv64-linux",
     "s390-linux",
-    "s390x-linux"
+    "s390x-linux",
+    "e2k-linux"
   ],
   "littleEndian": [
     "x86_64-linux",
@@ -290,6 +293,7 @@
     "powerpc64le-linux",
     "riscv32-linux",
     "riscv64-linux",
+    "e2k-linux",
     "aarch64-netbsd",
     "armv6l-netbsd",
     "armv7a-netbsd",
@@ -450,6 +454,7 @@
     "riscv64-linux",
     "s390-linux",
     "s390x-linux",
+    "e2k-linux",
     "aarch64-netbsd",
     "armv6l-netbsd",
     "armv7a-netbsd",
