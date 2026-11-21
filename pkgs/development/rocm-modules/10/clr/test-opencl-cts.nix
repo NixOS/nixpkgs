@@ -3,6 +3,7 @@
   makeImpureTest,
   opencl-cts,
   clr,
+  fetchFromGitHub,
 }:
 
 makeImpureTest {
@@ -15,7 +16,19 @@ makeImpureTest {
     "/dev/kfd"
   ];
 
-  nativeBuildInputs = [ opencl-cts ];
+  nativeBuildInputs = [
+    opencl-cts.overrideAttrs
+    (old: rec {
+      version = "2026-10-21-00";
+
+      src = fetchFromGitHub {
+        owner = "KhronosGroup";
+        repo = "OpenCL-CTS";
+        rev = "v${version}";
+        hash = "sha256-wFsmS+PxQJMZxqKGUUU0ZatLH6WAv/h0zeovMUiTjtM=";
+      };
+    })
+  ];
   OCL_ICD_VENDORS = "${clr.icd}/etc/OpenCL/vendors";
 
   testScript = ''

@@ -5,7 +5,6 @@
   rocmUpdateScript,
   cmake,
   clr,
-  rocm-device-libs,
   libxml2,
   doxygen,
   graphviz,
@@ -13,13 +12,16 @@
   libbacktrace,
   rocm-runtime,
   python3Packages,
+  llvm,
   buildDocs ? false, # Nothing seems to be generated, so not making the output
   buildTests ? false,
+  # for test
+  roctracer,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "roctracer";
-  version = "7.2.4";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -34,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-systems";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/roctracer"
       "shared"
     ];
-    hash = "sha256-Ps9b/MMdxXthGV96ZDg0kZGPdmn7Sy5if1a/Fjx2fEE=";
+    hash = "sha256-+2PWQW3EKy2jgjD00ha1nxmvoy0DnOL3ykx33JOYg8E=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/roctracer";
 
@@ -57,10 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
     libbacktrace
     python3Packages.python
     python3Packages.cppheaderparser
+  ] ++ lib.optionals buildTests [
+    llvm.clang-unwrapped
+    llvm.llvm
   ];
 
   cmakeFlags = [
-    "-DCMAKE_MODULE_PATH=${clr}/hip/cmake"
+    "-DROCM_PATH=${clr}"
     # Manually define CMAKE_INSTALL_<DIR>
     # See: https://github.com/NixOS/nixpkgs/pull/197838
     "-DCMAKE_INSTALL_BINDIR=bin"
@@ -73,26 +78,15 @@ stdenv.mkDerivation (finalAttrs: {
     "-Wno-error=array-bounds"
   ];
 
-  postPatch = ''
-    export HIP_DEVICE_LIB_PATH=${rocm-device-libs}/amdgcn/bitcode
-  ''
-  + lib.optionalString (!buildTests) ''
+  postPatch = lib.optionalString (!buildTests) ''
     substituteInPlace CMakeLists.txt \
       --replace "add_subdirectory(test)" ""
   '';
 
-  # Tests always fail, probably need GPU
-  # doCheck = buildTests;
-
-  postInstall =
-    lib.optionalString buildDocs ''
-      mkdir -p $doc
-    ''
-    + lib.optionalString buildTests ''
-      mkdir -p $test/bin
-      # Not sure why this is an install target
-      find $out/test -executable -type f -exec mv {} $test/bin \;
-      rm $test/bin/{*.sh,*.py}
+  postInstall = lib.optionalString buildTests ''
+    mkdir -p $test/bin
+    mv $out/share/roctracer $test/bin
+    find $test/bin/roctracer/test -maxdepth 1 -type f ! -name '*.py' -exec \
       patchelf --set-rpath $out/lib:${
         lib.makeLibraryPath (
           finalAttrs.buildInputs
@@ -102,11 +96,15 @@ stdenv.mkDerivation (finalAttrs: {
             rocm-runtime
           ]
         )
-      } $test/bin/*
-      rm -rf $out/test
-    '';
+      } {} +
+    rmdir $out/share
+  '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.roctracerTested = roctracer.override {
+    buildTests = true;
+    buildDocs = true;
+  };
 
   meta = {
     description = "Tracer callback/activity library";
