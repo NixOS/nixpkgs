@@ -7,6 +7,7 @@
   setuptools,
   ty,
   makeBinaryWrapper,
+  darwin,
 }:
 
 buildPythonApplication {
@@ -39,7 +40,12 @@ buildPythonApplication {
 
   postInstall = ''
     wrapProgram $out/bin/run-virtiofsd-qemu \
-      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ])}"
+      --prefix PATH : "${
+        lib.makeBinPath (
+          lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ]
+          ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.system_cmds ]
+        )
+      }"
   '';
 
   meta = {
