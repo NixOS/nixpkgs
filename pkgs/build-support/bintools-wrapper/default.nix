@@ -151,6 +151,8 @@ let
       "${sharedLibraryLoader}/lib/ld-linux-riscv*.so.1"
     else if targetPlatform.isLoongArch64 then
       "${sharedLibraryLoader}/lib/ld-linux-loongarch*.so.1"
+    else if targetPlatform.isElbrus then
+      "${sharedLibraryLoader}/lib/ld-linux.so.2"
     else if targetPlatform.isDarwin then
       "/usr/lib/dyld"
     else if targetPlatform.isFreeBSD then
