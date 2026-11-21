@@ -883,14 +883,14 @@ in
         ''
         + lib.optionalString (podConfigFlags != "") (
           let
-            flags = lib.concatStringsSep " " (
+            flags = lib.escapeShellArgs (
               [ "--no-interaction" ]
               ++ lib.optional cfg.debug "-vvv"
               ++ lib.optional (!cfg.debug && cfg.verbose) "-v"
             );
           in
           ''
-            ${lib.getExe cfg.finalPackage} config ${podConfigFlags}
+            ${lib.getExe cfg.finalPackage} ${flags} config ${podConfigFlags}
           ''
         );
       };
