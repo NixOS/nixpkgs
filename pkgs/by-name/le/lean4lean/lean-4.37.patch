@@ -1,0 +1,102 @@
+diff --git a/Lean4Lean/Environment/Basic.lean b/Lean4Lean/Environment/Basic.lean
+index 4a203e0..f26842e 100644
+--- a/Lean4Lean/Environment/Basic.lean
++++ b/Lean4Lean/Environment/Basic.lean
+@@ -63,11 +63,12 @@ open private subsumesInfo Kernel.Environment.mk EnvironmentHeader.mk moduleNames
+   moduleNameMap parts toEffectiveImport getData? from Lean.Environment
+ 
+ def empty (mainModule : Name) (stage₁ := false) (trustLevel : UInt32 := 0) : Environment :=
++  let _ := stage₁ -- `ConstMap` no longer has stages
+   Kernel.Environment.mk
+-    (constants := { stage₁ })
++    (constants := {})
+     (quotInit := false)
+     (diagnostics := {})
+-    (const2ModIdx := {})
++    (importedExtraConsts := .empty)
+     (extensions := #[])
+     (irBaseExts := #[])
+     (extGens := #[])
+@@ -100,8 +101,8 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+     return data
+   let numConsts := moduleData.foldl (init := 0) fun numConsts data => Id.run do
+     numConsts + data.constants.size
+-  let mut const2ModIdx := .emptyWithCapacity (capacity := numConsts)
+-  let mut constantMap := .emptyWithCapacity (capacity := numConsts)
++  let mut const2ModIdx : Std.HashMap Name ModuleIdx := .emptyWithCapacity (capacity := numConsts)
++  let mut constantMap : Std.HashMap Name ConstantInfo := .emptyWithCapacity (capacity := numConsts)
+   for h : modIdx in *...moduleData.size do
+     let data := moduleData[modIdx]
+     for cname in data.constNames, cinfo in data.constants do
+@@ -110,9 +111,9 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+         constantMap := constantMap'
+         if let some cinfoPrev := cinfoPrev? then
+           -- Recall that the map has not been modified when `cinfoPrev? = some _`.
+-          if subsumesInfo constantMap cinfo cinfoPrev then
++          if subsumesInfo (constantMap[·]?) cinfo cinfoPrev then
+             constantMap := constantMap.insert cname cinfo
+-          else if !subsumesInfo constantMap cinfoPrev cinfo then
++          else if !subsumesInfo (constantMap[·]?) cinfoPrev cinfo then
+             throwAlreadyImported s const2ModIdx modIdx cname
+       const2ModIdx := const2ModIdx.insertIfNew cname modIdx
+     for cname in data.extraConstNames do
+@@ -121,12 +122,21 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+   for _h : idx in [0:modules.size] do
+     let mod := modules[idx]
+     moduleName2Idx := moduleName2Idx.insert mod.module idx
++  -- Conflicts are ruled out above; a name declared by several modules keeps the index of the first
++  -- one and the `ConstantInfo` that won there.
++  let constants := ImportedConsts.mergeModuleTreesLazy
++    (moduleData.mapIdx fun modIdx data =>
++      (modIdx, data.constTrie?.getD (.ofArrays data.constNames data.constants)))
++    fun entries => entries[0]?.map fun (c, i) => (constantMap[c.name]?.getD c, i)
++  let importedExtraConsts := ImportedConsts.mergeModuleTreesLazy
++    (moduleData.mapIdx fun modIdx data =>
++      (modIdx, data.extraConstTrie?.getD (.ofNames data.extraConstNames)))
+ 
+   return Kernel.Environment.mk
+-    (constants := SMap.fromHashMap constantMap false)
++    (constants := { map₁ := constants })
+     (quotInit := !imports.isEmpty) -- We assume `Init.Prelude` initializes quotient module
+     (diagnostics := {})
+-    (const2ModIdx := const2ModIdx)
++    (importedExtraConsts := importedExtraConsts)
+     (extensions := #[])
+     (irBaseExts := #[])
+     (extGens := #[])
+diff --git a/Lean4Lean/Primitive.lean b/Lean4Lean/Primitive.lean
+index 9efd4cb..1882faf 100644
+--- a/Lean4Lean/Primitive.lean
++++ b/Lean4Lean/Primitive.lean
+@@ -404,7 +404,6 @@ which is all that separates `Nat.beq` from `Nat.ble`. -/
+ 
+ @[inline] def checkNatBLE (v : DefinitionVal) : M Unit := checkNatBoolCases v tru
+ 
+-open private Nat.bitwise._unary._proof_1 in Nat.bitwise._unary in
+ @[inline] def checkNatBitwise (v : DefinitionVal) : M Unit := do
+   let env ← getEnv
+   unless env.contains ``Nat && env.contains ``Bool && ok v do fail v
+@@ -424,7 +423,7 @@ open private Nat.bitwise._unary._proof_1 in Nat.bitwise._unary in
+     let b₁ := c.decide #[mod n two, one]
+     let b₂ := c.decide #[mod m two, one]
+     let r := mkApp2 ih (mkApp2 P.pack n' m')
+-      (mkApp3 q(Nat.bitwise._unary._proof_1) n m (.bvar 0))
++      (mkApp2 q(@Nat.bitwise_rec_lemma) n (.bvar 0))
+     bc.ite q(Nat) #[mkApp2 f b₁ b₂] (add (add r r) one) (add r r)
+ 
+ @[inline] def checkNatLAnd (v : DefinitionVal) : M Unit := do
+diff --git a/Lean4Lean/Replay.lean b/Lean4Lean/Replay.lean
+index b54da43..6f192ca 100644
+--- a/Lean4Lean/Replay.lean
++++ b/Lean4Lean/Replay.lean
+@@ -316,7 +316,9 @@ unsafe def replayFromFresh (module : Name)
+     (verbose := false) (compare := false) (decl : Option Name := none)
+     (fuel : Lean4Lean.FuelConfig := {}) : IO Nat := do
+   Lean.withImportModules #[module] {} (trustLevel := 0) fun env => do
+-    let ctx := { newConstants := env.constants.map₁, verbose, compare, checkQuot := false, fuel }
++    let newConstants := env.constants.map₁.foldl (init := ({} : Std.HashMap Name ConstantInfo))
++      fun m n ci => m.insert n ci
++    let ctx := { newConstants, verbose, compare, checkQuot := false, fuel }
+     -- `stage₁ := false` is very important here: while a declaration is being added
+     -- the environment is also held by the replay state, so the map is shared and `stage₁ := true`
+     -- would lead to quadratic performance.
