@@ -12,7 +12,7 @@
 }:
 
 buildPythonApplication {
-  pname = "run-virtiofsd-qemu";
+  pname = "run-qemu";
   version = "1.0";
   pyproject = true;
 
@@ -32,7 +32,7 @@ buildPythonApplication {
 
   checkPhase = ''
     echo -e "\x1b[32m## run ty\x1b[0m"
-    ty check --error-on-warning run_virtiofsd_qemu
+    ty check --error-on-warning run_qemu
     echo -e "\x1b[32m## run ruff check\x1b[0m"
     ruff check .
     echo -e "\x1b[32m## run ruff format\x1b[0m"
@@ -40,7 +40,7 @@ buildPythonApplication {
   '';
 
   postInstall = ''
-    wrapProgram $out/bin/run-virtiofsd-qemu \
+    wrapProgram $out/bin/run-qemu \
       --prefix PATH : "${
         lib.makeBinPath (
           [ qemu ]
@@ -51,7 +51,7 @@ buildPythonApplication {
   '';
 
   meta = {
-    mainProgram = "run-virtiofsd-qemu";
+    mainProgram = "run-qemu";
     platforms = lib.platforms.unix;
   };
 }
