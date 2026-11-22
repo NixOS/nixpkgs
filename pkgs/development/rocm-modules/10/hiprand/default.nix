@@ -10,11 +10,13 @@
   gtest,
   buildTests ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for test
+  hiprand
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "hiprand";
-  version = "7.2.4";
+  pname = "hiprand${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -26,12 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/hiprand"
       "shared"
     ];
-    hash = "sha256-bjcwjN1dNukhoDAbiSpATlK6dtAwM8bOJTe3IjhdwwY=";
+    hash = "sha256-Cl2UP6n3Rd1gJmRbTvJjU+NjkF1dS3zzikoAIgmXw5U=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hiprand";
 
@@ -67,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.hiprandTested = hiprand.override{ buildTests = true; };
 
   meta = {
     description = "HIP wrapper for rocRAND and cuRAND";
