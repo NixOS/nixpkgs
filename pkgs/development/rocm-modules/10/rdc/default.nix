@@ -19,6 +19,8 @@
   gtest,
   buildDocs ? true,
   buildTests ? false,
+  # for tests
+  rdc
 }:
 
 let
@@ -49,7 +51,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rdc";
-  version = "7.2.4";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -59,17 +61,18 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals buildTests [
     "test"
+    "examples"
   ];
 
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-systems";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rdc"
       "shared"
     ];
-    hash = "sha256-SmySauRxFnEQJVTjGYf4TpmQclTwZG2RZrk3u6ko5Qo=";
+    hash = "sha256-k6frKHntRIBitM9KK5SJjk0k/+FSHH/846d615w9LB4=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rdc";
 
@@ -78,6 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-cmake-cxxflags.patch
     # https://github.com/ROCm/rocm-systems/pull/2424
     ./fix-libcap-pkgconfig.patch
+  ]
+  ++ lib.optionals buildTests [
+    ./0001-fix-cpp-imports.patch
   ];
 
   nativeBuildInputs = [
@@ -122,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals buildTests [
     "-DBUILD_TESTS=ON"
+    "-DBUILD_SHARED_LIBS=OFF"
+    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest.src}"
   ];
 
   postPatch = ''
@@ -135,10 +143,13 @@ stdenv.mkDerivation (finalAttrs: {
   ''
   + lib.optionalString buildTests ''
     mkdir -p $test
-    mv $out/bin/rdctst_tests $test/bin
+    mv $out/share/rdc/rdctst_tests $test/bin
+    mkdir -p $examples
+    mv $out/share/rdc/example $examples/bin
   '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.rdcTested = rdc.override{ buildTests = true; };
 
   meta = {
     description = "Simplifies administration and addresses infrastructure challenges in cluster and datacenter environments";
