@@ -1,6 +1,7 @@
 # GHC 6.2.2's source tree in the shape MicroHs compiles: the tarball with the
-# patch series applied, configured for an unregisterised x86-64 build, with
-# the parsers and primop tables regenerated and config.h completed.
+# patch series applied, configured for an unregisterised build on the host
+# platform, with the parsers and primop tables regenerated and config.h
+# completed.
 {
   lib,
   stdenv,
@@ -18,6 +19,8 @@
 }:
 
 let
+  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+
   src = fetchurl {
     url = "https://downloads.haskell.org/~ghc/6.2.2/ghc-6.2.2-src.tar.bz2";
     hash = "sha256-oP5+uNRH8l+8YWzbziu04DlhqITCw3lp0eI1iLWIqFI=";
@@ -87,6 +90,11 @@ let
     version = "6.2.2";
     inherit src;
 
+    # 6.2.2's configure predates AArch64 and RISC-V
+    patches = lib.optional (
+      stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
+    ) ./configure-aarch64-riscv64.patch;
+
     prePatch = ''
       appendToVar patches ${chainFiles}/patches/*.patch
     '';
@@ -100,7 +108,7 @@ let
       runHook preConfigure
 
       sh ./configure --enable-hc-boot --enable-hc-boot-unregisterised \
-        --host=x86_64-unknown-linux --build=x86_64-unknown-linux --target=x86_64-unknown-linux
+        --host=${platform} --build=${platform} --target=${platform}
       make -C ghc/includes config.h
 
       runHook postConfigure

@@ -1,6 +1,6 @@
-# GHC 6.2.2's runtime system, unregisterised x86-64, compiled by cc alone:
-# every C file of ghc/rts except the excluded ones, the hand-written .hc files
-# and the generated AutoApply.hc, with the flags GHC's Makefiles would pass.
+# GHC 6.2.2's runtime system, unregisterised, compiled by cc alone: every C
+# file of ghc/rts except the excluded ones, the hand-written .hc files and the
+# generated AutoApply.hc, with the flags GHC's Makefiles would pass.
 # -std=gnu89 for the 2004 C, and -fno-pie because the chain was verified
 # non-PIE.
 {
@@ -48,8 +48,14 @@ stdenv.mkDerivation {
     runHook postUnpack
   '';
 
+  # The heap address of the chain's runtime patches on aarch64 and riscv64 too
+  patches = lib.optional (
+    stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
+  ) ./rts-heap-base-aarch64-riscv64.patch;
+
+  # The chain's runtime patches come first
   prePatch = ''
-    appendToVar patches ${chainFiles}/rts/patches/*.patch
+    prependToVar patches ${chainFiles}/rts/patches/*.patch
   '';
 
   __structuredAttrs = true;
