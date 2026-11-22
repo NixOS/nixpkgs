@@ -9,8 +9,8 @@
 # needed.
 #
 # The installed runtime system also gets GHC 6.4's fix for the compacting
-# collector on x86-64 (rts-compact-x86_64.patch), which the chain itself
-# never runs.
+# collector on 64-bit platforms (rts-compact-x86_64.patch), which the chain
+# itself never runs.
 {
   lib,
   stdenv,
@@ -24,6 +24,9 @@
   chainMeta,
 }:
 
+let
+  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+in
 stdenv.mkDerivation {
   pname = "ghc";
   version = "6.2.2";
@@ -35,6 +38,12 @@ stdenv.mkDerivation {
     ./execvpe-glibc.patch
     (replaceVars ./rts-package-conf.patch { gmp = lib.getLib gmp; })
     ./fptools-make-errors.patch
+  ]
+  # 6.2.2 predates AArch64 and RISC-V: its configure entries and the runtime's
+  # heap address
+  ++ lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64) [
+    ./configure-aarch64-riscv64.patch
+    ./rts-heap-base-aarch64-riscv64.patch
   ];
 
   # The chain's runtime patches come first
@@ -63,9 +72,9 @@ stdenv.mkDerivation {
   configureFlags = [
     "--with-ghc=${lib.getExe boot}"
     "--with-gcc=${lib.getExe stdenv.cc}"
-    "--host=x86_64-unknown-linux"
-    "--build=x86_64-unknown-linux"
-    "--target=x86_64-unknown-linux"
+    "--host=${platform}"
+    "--build=${platform}"
+    "--target=${platform}"
   ];
 
   postConfigure = ''

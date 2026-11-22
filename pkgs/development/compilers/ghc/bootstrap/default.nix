@@ -31,7 +31,11 @@ lib.makeScope newScope (self: {
   chainMeta = {
     homepage = "https://github.com/andreabedini/ghc-bootstrap";
     maintainers = with lib.maintainers; [ yiyu ];
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "riscv64-linux"
+    ];
     # Hugs does not build with musl
     badPlatforms = lib.systems.inspect.patterns.isMusl;
   };
