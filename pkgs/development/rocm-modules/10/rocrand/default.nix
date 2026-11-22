@@ -11,11 +11,13 @@
   buildTests ? false,
   buildBenchmarks ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for tests
+  rocrand,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rocrand${clr.gpuArchSuffix}";
-  version = "7.2.4";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -30,14 +32,18 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocrand"
       "shared"
     ];
-    hash = "sha256-tl++h7LSEXf0jWe007+RIRwYHdB6TKPDpzipj1Emew8=";
+    hash = "sha256-cx3QEJQ1ebWvzRPcsK8fk9Nc37frtD9GS+ndOqVnts4=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocrand";
+
+  patches = lib.optionals buildBenchmarks [
+    ./0001-fix-amd-smi-lookup.patch
+  ];
 
   nativeBuildInputs = [
     cmake
@@ -87,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.rocrandTested = rocrand.override{ buildTests = true; buildBenchmarks = true; };
 
   meta = {
     description = "Generate pseudo-random and quasi-random numbers";
