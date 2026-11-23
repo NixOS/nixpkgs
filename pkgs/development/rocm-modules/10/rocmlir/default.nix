@@ -17,6 +17,8 @@
   python3Packages,
   buildRockCompiler ? false,
   buildTests ? false, # `argument of type 'NoneType' is not iterable`
+  # for tests
+  rocmlir,
 }:
 
 # FIXME: rocmlir has an entire separate LLVM build in a subdirectory this is silly
@@ -149,6 +151,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.updateScript = rocmUpdateScript {
     inherit finalAttrs;
     page = "tags";
+  };
+  passthru.tests.rocmlirTested = rocmlir.override {
+    buildRockCompiler = false;
+    buildTests = true;
   };
 
   meta = {
