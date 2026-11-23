@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/sdk/go/pulumi-language-go";
 
-  vendorHash = "sha256-S6KoEI12n8n4sYOHYgtCPhNXd7lTkem5+t7rVoPnjWA=";
+  vendorHash = "sha256-2CBrB3qSxgZ3E9+saqlJMhO6emQaRk3leeui+4YPsOk=";
 
   ldflags = [
     "-s"

@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/sdk/python/cmd/pulumi-language-python";
 
-  vendorHash = "sha256-n4ee9Gs4Mg74wAq6/y5/Z93NtEwzkJuLZ4S0x8Ldqns=";
+  vendorHash = "sha256-5pqGPH36JITBO17jGmkbWR1mut7tcLFTOGsh1sccC/w=";
 
   ldflags = [
     "-s"
