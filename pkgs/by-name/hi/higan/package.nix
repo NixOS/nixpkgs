@@ -23,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "higan";
-  version = "115-unstable-2025-08-30";
+  version = "115-unstable-2025-09-02";
 
   src = fetchFromGitHub {
     owner = "higan-emu";
@@ -164,7 +164,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = unstableGitUpdater {
+    # skip the rolling "nightly" tag
+    tagFormat = "v*";
+    tagPrefix = "v";
+  };
 
   meta = {
     homepage = "https://github.com/higan-emu/higan";
