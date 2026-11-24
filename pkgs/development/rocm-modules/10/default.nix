@@ -3,7 +3,7 @@
   config,
   callPackage,
   newScope,
-  #boost179,
+  boost179,
   #opencv,
   python3Packages,
   openmpi,
@@ -178,11 +178,21 @@ let
 
       half = self.callPackage ./half { };
 
-      #miopen = self.callPackage ./miopen {
-      #  boost = boost179.override { enableStatic = true; };
-      #};
+      miopen = self.callPackage ./miopen {
+        # boost > 1.90 may error: https://github.com/ROCm/rocm-libraries/issues/9620
+        boost = boost179.override { enableStatic = true; };
+        frugally-deep = pkgs.frugally-deep.overrideAttrs(old: rec {
+          version = "0.15.31";
+          src = pkgs.fetchFromGitHub {
+            owner = "Dobiasd";
+            repo = "frugally-deep";
+            rev = "v${version}";
+            hash = "sha256-IPRp+L5pj+8LXgQqCJXHFfZ97Tm61auSIummPwfY8z8=";
+          };
+        });
+      };
 
-      #miopen-hip = self.miopen;
+      miopen-hip = self.miopen;
 
       #migraphx = self.callPackage ./migraphx { stdenv = origStdenv; };
 
