@@ -74,7 +74,8 @@ let
     # unused in the bootstrap path and removed from the output
     "--disable-libctf"
     "--disable-plugins"
-  ];
+  ]
+  ++ lib.optional hostPlatform.isGnu "CFLAGS=\"-Wno-discarded-qualifiers -g -O2\"";
 in
 bash.runCommand "${pname}-${version}"
   {
