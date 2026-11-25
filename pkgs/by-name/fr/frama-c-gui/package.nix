@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/ivette/yarn.lock";
-    hash = "sha256-fEwgsoJWQvzeDq3GTp0ngNu+oj1BogH1bwU5rMeRDjQ=";
+    hash = "sha256-U3WgbQvQcLyt8qK8JfMKHa+/1kwMampF4o/xOV3hrss=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -42,10 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
   ];
 
+  patches = [
+    ./0001-hard-code-framacBin.patch
+  ];
+
   postPatch = ''
     substituteInPlace src/frama-c/server.ts \
-      --replace-fail "command = 'frama-c'" \
-      "command = '${lib.getExe frama-c}'"
+      --subst-var-by framacBin "${lib.getExe frama-c}"
   '';
 
   buildPhase = ''

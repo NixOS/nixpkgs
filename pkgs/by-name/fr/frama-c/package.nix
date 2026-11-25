@@ -17,18 +17,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "frama-c";
-  version = "33.0";
-  slang = "Arsenic";
+  version = "34.0";
+  slang = "Selenium";
 
   __structuredAttrs = true;
 
   src = fetchzip {
     url = "https://frama-c.com/download/frama-c-${finalAttrs.version}-${finalAttrs.slang}.tar.gz";
-    hash = "sha256-QGqEwwyNFEVrUoE179Yz2AR2s5wWbkUrP3EsnQw9Cjo=";
+    hash = "sha256-upTsUld/SQduPR1NyK8GIg3Mmptnujp1p0jmJD+7W2U=";
   };
 
   preConfigure = ''
-    substituteInPlace src/dune --replace-fail " bytes " " "
     substituteInPlace Makefile --replace-fail "include ivette/Makefile.installation" ""
   '';
 
