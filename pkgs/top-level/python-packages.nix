@@ -6834,6 +6834,8 @@ self: super: with self; {
 
   generic = callPackage ../development/python-modules/generic { };
 
+  genesis-world = callPackage ../development/python-modules/genesis-world { };
+
   genie-partner-sdk = callPackage ../development/python-modules/genie-partner-sdk { };
 
   geniushub-client = callPackage ../development/python-modules/geniushub-client { };
