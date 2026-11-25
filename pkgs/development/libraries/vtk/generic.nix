@@ -142,6 +142,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail \
         "target_compile_features(pegtl" \
         "target_compile_features(vtkpegtl"
+  ''
+  # The installed header uses std::vector<vtkSmartPointer<...>> with only a
+  # forward declaration of vtkSmartPointer, which libc++ 22 rejects in
+  # consumers such as paraview
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace IO/Geometry/vtkOpenFOAMReader.h \
+      --replace-fail \
+        "#include <mutex> // For std::mutex" \
+        "#include <mutex> // For std::mutex
+    #include \"vtkSmartPointer.h\" // For std::vector<vtkSmartPointer<...>>"
   '';
 
   src = fetchurl {
