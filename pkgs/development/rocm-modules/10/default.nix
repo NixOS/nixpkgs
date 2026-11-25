@@ -85,7 +85,7 @@ let
 
       rocm-docs-core = python3Packages.callPackage ./rocm-docs-core { };
 
-      #aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
+      aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
 
       hipify = self.callPackage ./hipify {
         stdenv = origStdenv;
