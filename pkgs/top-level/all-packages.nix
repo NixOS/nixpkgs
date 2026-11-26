@@ -8460,10 +8460,8 @@ with pkgs;
 
   inherit
     ({
-      timeshift-unwrapped = callPackage ../applications/backup/timeshift/unwrapped.nix { };
       timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
     })
-    timeshift-unwrapped
     timeshift
     ;
 
