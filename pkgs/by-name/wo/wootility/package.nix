@@ -40,6 +40,7 @@ let
       sodiboo
       returntoreality
       FlorianFranzen
+      debtquity
     ];
     mainProgram = "wootility";
   };
