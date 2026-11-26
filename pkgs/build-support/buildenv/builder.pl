@@ -135,7 +135,7 @@ sub prependDangling($path) {
 
 sub findFiles($relName, $target, $baseName, $ignoreCollisions, $checkCollisionContents, $priority, $ignoreSingleFileOutputs) {
     # The store path must not be a file when not ignoreSingleFileOutputs
-    if (-f $target && isStorePath $target) {
+    if ($relName eq "" && -f $target && isStorePath $target) {
         if ($ignoreSingleFileOutputs) {
             warn "The store path $target is a file and can't be merged into an environment using pkgs.buildEnv, ignoring it";
             return;
