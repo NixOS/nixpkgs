@@ -8,17 +8,17 @@
 }:
 let
   pname = "wootility";
-  version = "5.4.2";
+  version = "5.4.3";
 
   srcs = {
     x86_64-linux = fetchurl {
       url = "https://wooting.io/_backend/public/wootility/download?os=linux&version=${version}";
-      hash = "sha512-3n73cnXW81w+7ta6+nnPymEriU9CpfKwX8DFNuxuNMMEBCyL6YgpQmxa0qKY6hr9WiiHQyuqvrSe+bXURwv31w==";
+      hash = "sha512-lUdZPhAqk8OrwJRvYNoD0hIOuxg9a6hdVYu3CMLqEA0GmlScj6TLwDsIebcJgIQ1Ez42PfD8B9oE+2dCqnRuRg==";
     };
 
     aarch64-darwin = fetchurl {
       url = "https://wooting.io/_backend/public/wootility/download?os=mac&platform=arm64&version=${version}";
-      hash = "sha256-TU6QtBaZkJAPf7nWrtFurRB6rrpyvtFqaKN9PB94kS4=";
+      hash = "sha512-6k3BOeKC+qDSa3wHbjEdyofYPEBWNUoNAQDScEOHto7jNPJmx+ToddekCmv5/W7BkkekqrImKUqBXz4Cfy8zBg==";
     };
   };
 
