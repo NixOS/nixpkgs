@@ -42,27 +42,30 @@ if ($ENV{"NIX_ATTRS_JSON_FILE"} // "") {
     die "missing required environment variable NIX_ATTRS_JSON_FILE";
 }
 
-sub isInPathsToLink($path) {
-    $path = "/" if $path eq "";
-    foreach my $elem (@pathsToLink) {
-        return 1 if
-            $elem eq "/" ||
-            (substr($path, 0, length($elem)) eq $elem
-             && (($path eq $elem) || (substr($path, length($elem), 1) eq "/")));
+# Every element of pathsToLink, and every prefix of one that ends before a "/"
+my %pathsToLink = map { $_ => 1 } @pathsToLink;
+my %pathsToLinkPrefixes;
+for my $elem (@pathsToLink) {
+    for (my $i = 0; $i >= 0; $i = index($elem, "/", $i + 1)) {
+        $pathsToLinkPrefixes{substr($elem, 0, $i)} = 1;
     }
-    return 0;
+    $pathsToLinkPrefixes{$elem} = 1;
+}
+
+sub isInPathsToLink($path) {
+    return 1 if exists $pathsToLink{"/"};
+    $path = "/" if $path eq "";
+    for (my $i = 0; $i >= 0; $i = index($path, "/", $i + 1)) {
+        return 1 if exists $pathsToLink{substr($path, 0, $i)};
+    }
+    return exists $pathsToLink{$path} ? 1 : 0;
 }
 
 # Returns whether a path in one of the linked packages may contain
 # files in one of the elements of pathsToLink.
 sub hasPathsToLink($path) {
-    foreach my $elem (@pathsToLink) {
-        return 1 if
-            $path eq "" ||
-            (substr($elem, 0, length($path)) eq $path
-             && (($path eq $elem) || (substr($elem, length($path), 1) eq "/")));
-    }
-    return 0;
+    return 1 if $path eq "" && @pathsToLink;
+    return exists $pathsToLinkPrefixes{$path} ? 1 : 0;
 }
 
 # Similar to `lib.isStorePath`
