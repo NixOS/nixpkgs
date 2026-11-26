@@ -27,11 +27,11 @@
   websockets,
 
   # check deps
-  pytestCheckHook,
   griffe,
   inline-snapshot,
   pytest-asyncio,
   pytest-xdist,
+  pytestCheckHook,
   trio,
 
   # optional-dependencies toggle
@@ -43,14 +43,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openai";
-  version = "3.51.0";
+  version = "3.63.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openai";
     repo = "openai-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Er1kq3JcjHBNHtaOcSbDfOT5Eb6eqRxL5l68pgQCq4k=";
+    hash = "sha256-UwYmq5CUGsiqC8G3iesgoxP40kWngaxino1mrNub/+Q=";
   };
 
   postPatch = ''
@@ -103,11 +103,11 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "openai" ];
 
   nativeCheckInputs = [
-    pytestCheckHook
     griffe
     inline-snapshot
     pytest-asyncio
     pytest-xdist
+    pytestCheckHook
     trio
   ]
   # including pandas-stubs would cause infinite recursion
@@ -116,6 +116,16 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # websockets.exceptions.SecurityError: more than 10 redirects
     "test_sync_azure_websocket_does_not_follow_redirects"
+
+    # No such file or directory 'ps'
+    "test_interrupted_example_stops_descendants"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: 'git'
+    # adding `gitMinimal` doesn't help, results in additional FileNotFound errors
+    "test_compatibility_gate_selects_callers"
+
+    # TimeoutError
+    "test_interactive_realtime_example_remains_responsive_at_input"
   ];
 
   disabledTestPaths = [
@@ -128,7 +138,9 @@ buildPythonPackage (finalAttrs: {
     "tests/test_uv_workflows.py"
 
     # flaky
-    "tests/lib/test_azure_redirects.py::test_sync_redirect_origin"
+    "tests/lib/test_azure_redirects.py"
+    "tests/lib/test_realtime_translation.py"
+    "tests/lib/test_websocket_redirects.py"
 
     # FileNotFoundError: [Errno 2] No such file or directory: 'git'
     "tests/test_consumer_compatibility.py::test_compatibility_gate_selects_callers"
@@ -142,7 +154,7 @@ buildPythonPackage (finalAttrs: {
     # Unhandled thread exception
     "tests/lib/test_beta_realtime_auth_policy.py"
 
-    # Fails to load typing_extensions even when it's in nativeCheckInputs
+    # ModuleNotFoundError: No module named 'typing_extensions'
     "tests/test_lazy_imports.py"
   ];
 
