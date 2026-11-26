@@ -45,7 +45,7 @@ in
 
     package = mkPackageOption pkgs "wiki-js" { } // {
       relatedPackages = [
-        "wiki-js"
+        "wiki-js_2"
         "wiki-js_3"
       ];
       default =
@@ -53,7 +53,7 @@ in
           pkgs.wiki-js_3
         else
           throw ''
-            `services.wiki-js.package` must be set to `wiki-js_3` (use Wiki.js v3) or `wiki-js` (use Wiki.js v2) because upgrading to Wiki.js v3 requires manual intervention (see https://docs.js.wiki/setup/upgrade#migration-process)
+            `services.wiki-js.package` must be set to `wiki-js_3` (use Wiki.js v3) or `wiki-js_2` (use Wiki.js v2) because upgrading to Wiki.js v3 requires manual intervention (see https://docs.js.wiki/setup/upgrade#migration-process)
           '';
       defaultText = lib.literalMD "`wiki-js_3` (`system.stateVersion` >= 27.05); else unset";
       example = "wiki-js_3";
@@ -109,7 +109,7 @@ in
               description = ''
                 Database driver to use for persistence. Please note that `sqlite`
                 is currently not supported as the build process for it is currently not implemented
-                in `pkgs.wiki-js` and it's not recommended by upstream for
+                in Wiki.js and it's not recommended by upstream for
                 production use.
               '';
             };
