@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/cli";
 
-  cargoHash = "sha256-idzEyxElozYDcAqrvY/AqCBMMTz/a1DN21SyTyHDqTc=";
+  cargoHash = "sha256-OknPrKIQQoPpV4WDX5szX69UMpPtVfN1lqo4fTMXSmU=";
 
   buildFeatures = [ "nix" ] ++ lib.optional withEval "eval";
 
