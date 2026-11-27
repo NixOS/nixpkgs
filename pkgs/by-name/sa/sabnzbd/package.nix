@@ -1,11 +1,10 @@
 {
   lib,
-  stdenv,
   coreutils,
   fetchFromGitHub,
   fetchpatch,
   fetchPypi,
-  python3,
+  python3Packages,
   unzip,
   unrar,
   _7zz,
@@ -18,42 +17,6 @@ let
   sabctoolsVersion = "10.5.0";
   sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
 
-  pythonEnv = python3.withPackages (
-    ps: with ps; [
-      apprise
-      babelfish
-      cffi
-      configobj
-      cryptography
-      ct3
-      feedparser
-      guessit
-      hachoir
-      httptools
-      itsdangerous
-      more-itertools
-      notify2
-      puremagic
-      pycparser
-      pysocks
-      python-dateutil
-      python-multipart
-      rarfile
-      rebulk
-      # sabnzbd requires a specific version of sabctools
-      (sabctools.overridePythonAttrs (_: {
-        version = sabctoolsVersion;
-        src = fetchPypi {
-          pname = "sabctools";
-          version = sabctoolsVersion;
-          hash = sabctoolsHash;
-        };
-      }))
-      six
-      starlette
-      uvicorn
-    ]
-  );
   path = lib.makeBinPath [
     coreutils
     unrar
@@ -62,9 +25,11 @@ let
     util-linux
   ];
 in
-stdenv.mkDerivation rec {
+python3Packages.buildPythonApplication rec {
   version = "5.2.0";
   pname = "sabnzbd";
+  # Upstream's pyproject.toml only configures development tools.
+  pyproject = false;
 
   src = fetchFromGitHub {
     owner = "sabnzbd";
@@ -82,7 +47,43 @@ stdenv.mkDerivation rec {
   ];
 
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ pythonEnv ];
+
+  dependencies = with python3Packages; [
+    apprise
+    babelfish
+    cffi
+    configobj
+    cryptography
+    ct3
+    feedparser
+    guessit
+    hachoir
+    httptools
+    itsdangerous
+    more-itertools
+    notify2
+    puremagic
+    pycparser
+    pysocks
+    python-dateutil
+    python-multipart
+    rarfile
+    rebulk
+    # sabnzbd requires a specific version of sabctools
+    (sabctools.overridePythonAttrs (_: {
+      version = sabctoolsVersion;
+      src = fetchPypi {
+        pname = "sabctools";
+        version = sabctoolsVersion;
+        hash = sabctoolsHash;
+      };
+    }))
+    six
+    starlette
+    uvicorn
+  ];
+
+  doCheck = false;
 
   installPhase = ''
     runHook preInstall
@@ -90,11 +91,17 @@ stdenv.mkDerivation rec {
     mkdir -p $out
     cp -R * $out/
     mkdir $out/bin
-    echo "${pythonEnv}/bin/python $out/SABnzbd.py \$*" > $out/bin/sabnzbd
-    chmod +x $out/bin/sabnzbd
-    wrapProgram $out/bin/sabnzbd --set PATH ${path}
+    makeWrapper ${python3Packages.python.interpreter} $out/bin/sabnzbd \
+      --add-flags "$out/SABnzbd.py" \
+      --set PATH ${path}
 
     runHook postInstall
+  '';
+
+  # Keep the entry point next to its data files without wrapping importable modules.
+  postFixup = ''
+    buildPythonPath "$out"
+    patchPythonScript "$out/SABnzbd.py"
   '';
 
   passthru = {
