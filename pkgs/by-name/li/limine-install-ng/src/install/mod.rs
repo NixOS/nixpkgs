@@ -75,26 +75,34 @@ fn install_efi(config: &InstallConfig, files: &mut BootFiles, limine_conf: &str)
         .as_deref()
         .context("efiBootFile is required for EFI support")?;
     let source = config.limine_path.join("share/limine").join(boot_file);
-    let dir = if config.efi_removable {
-        "boot"
+    let dest_default = config.efi_mount_point.join("efi").join("limine").join(boot_file);
+    let dest_removable = config.efi_mount_point.join("efi").join("boot").join(boot_file);
+
+    // When installing to both locations, we want both binaries to be identical.
+    // To ensure this when using secure boot, sign one copy first, then copy the result over.
+    let dest = if config.can_touch_efi_variables || !config.efi_removable {
+        &dest_default
     } else {
-        "limine"
+        &dest_removable
     };
-    let dest = config.efi_mount_point.join("efi").join(dir).join(boot_file);
-    files.copy_file(&source, &dest)?;
+    files.copy_file(&source, dest)?;
 
     if config.enroll_config {
         command::run(
             Command::new(limine_bin(config))
                 .arg("enroll-config")
-                .arg(&dest)
+                .arg(dest)
                 .arg(blake2b(limine_conf.as_bytes())?),
         )
         .context("failed to enroll limine config")?;
     }
 
     if config.secure_boot.enable {
-        secure_boot::sign(config, &dest)?;
+        secure_boot::sign(config, dest)?;
+    }
+
+    if config.can_touch_efi_variables && config.efi_removable {
+        files.copy_file(&dest_default, &dest_removable)?;
     }
 
     match (config.can_touch_efi_variables, config.efi_removable) {
@@ -103,10 +111,7 @@ fn install_efi(config: &InstallConfig, files: &mut BootFiles, limine_conf: &str)
              boot.loader.limine.efiInstallAsRemovable are both false.\n  \
              This may render the system unbootable."
         ),
-        (true, true) => println!(
-            "note: boot.loader.limine.efiInstallAsRemovable is true, no need to add EFI entry."
-        ),
-        (true, false) => {
+        (true, _) => {
             let efibootmgr = config
                 .efi_boot_mgr_path
                 .as_ref()

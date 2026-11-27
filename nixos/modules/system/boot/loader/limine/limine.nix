@@ -51,11 +51,7 @@ let
       inherit globalConfig;
       inherit (cfg.style) wallpapers;
       nixPath = if cfg.enableNg then null else config.nix.package;
-      efiBootMgrPath =
-        if cfg.efiSupport && efi.canTouchEfiVariables && !cfg.efiInstallAsRemovable then
-          pkgs.efibootmgr
-        else
-          null;
+      efiBootMgrPath = if cfg.efiSupport && efi.canTouchEfiVariables then pkgs.efibootmgr else null;
       liminePath = cfg.package;
       efiMountPoint = efi.efiSysMountPoint;
       fileSystems = config.fileSystems;
