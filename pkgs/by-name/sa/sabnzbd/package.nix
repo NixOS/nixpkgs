@@ -74,7 +74,51 @@ python3Packages.buildPythonApplication rec {
     uvicorn
   ];
 
-  doCheck = false;
+  nativeCheckInputs = [
+    unrar
+    _7zz
+  ]
+  ++ (with python3Packages; [
+    flaky
+    lxml
+    # The shared test helper imports Playwright even for tests without a browser.
+    playwright
+    pyfakefs
+    pytestCheckHook
+    pytest-asyncio
+    pytest-httpserver
+    pytest-mock
+    pytest-xdist
+    werkzeug
+    xmltodict
+  ]);
+
+  disabledTestPaths = [
+    # Imports Tavern during collection.
+    "tests/test_functional_api.py"
+
+    # Require a browser via pytest-playwright's page fixture.
+    "tests/test_functional_config.py"
+    "tests/test_functional_downloads.py"
+    "tests/test_functional_sorting.py"
+  ];
+
+  disabledTests = [
+    # Only these classes in test_functional_misc.py require the browser fixture.
+    "TestDaemonizing"
+    "TestQueueRepair"
+    "TestShowLogging"
+
+    # Fetch the live SABnzbd wiki or measure internet speed.
+    "test_added_wiki_entries"
+    "test_internet_speed"
+
+    # Resolve or connect to public hosts in test_get_addrinfo.py.
+    "test_google_"
+    "test_ipv6_mapping"
+    "test_ipv6_only"
+    "test_nntp"
+  ];
 
   installPhase = ''
     runHook preInstall
