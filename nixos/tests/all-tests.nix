@@ -2082,7 +2082,7 @@ in
   xmonad-xdg-autostart = runTest ./xmonad-xdg-autostart.nix;
   xpadneo = runTest ./xpadneo.nix;
   xpra = runTest ./xpra.nix;
-  xray = import ./xray.nix { inherit runTest; };
+  xray = import ./xray { inherit runTest; };
   xrdp = runTest ./xrdp.nix;
   xrdp-with-audio-pulseaudio = runTest ./xrdp-with-audio-pulseaudio.nix;
   xscreensaver = runTest ./xscreensaver.nix;
