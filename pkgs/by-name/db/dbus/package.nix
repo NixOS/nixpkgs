@@ -22,6 +22,7 @@
   libsm,
   libice,
   directoryListingUpdater,
+  nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -180,6 +181,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     updateScript = directoryListingUpdater {
       odd-unstable = true;
+    };
+
+    tests = {
+      inherit (nixosTests) dbus-config dbus-activation;
     };
   };
 
