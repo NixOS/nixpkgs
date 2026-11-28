@@ -32,11 +32,15 @@ let
     postPatch = ''
       substituteInPlace Makefile.vsix-rules \
         --replace-fail '--target=es6' '--target=es2020'
+      cp ${./package-lock.json} package-lock.json
     '';
 
     npmDeps = fetchNpmDeps {
       name = "${finalAttrs.pname}-npm-deps";
       inherit (finalAttrs) src;
+      postPatch = ''
+        cp ${./package-lock.json} package-lock.json
+      '';
       hash = "sha256-7wu+iPsVUz9qVFZonF7pGrrwSPyGdFWOonUttWe53lM=";
     };
 
