@@ -3,7 +3,7 @@
   stdenvNoCC,
   fetchurl,
   makeWrapper,
-  jdk,
+  jdk_headless,
   testers,
 }:
 
@@ -25,7 +25,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mkdir -p $out/{lib,bin}
     cp ./lib/quarkus-cli-${finalAttrs.version}-runner.jar $out/lib
 
-    makeWrapper ${jdk}/bin/java $out/bin/quarkus \
+    makeWrapper ${jdk_headless}/bin/java $out/bin/quarkus \
           --add-flags "-classpath $out/lib/quarkus-cli-${finalAttrs.version}-runner.jar" \
           --add-flags "-Dapp.name=quarkus" \
           --add-flags "-Dapp-pid='\$\$'" \
