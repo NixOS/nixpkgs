@@ -165,7 +165,7 @@ in
         homeserver.wait_for_open_port(8009)
 
     with subtest("verify registration file was created"):
-        homeserver.wait_until_succeeds("test -f /var/lib/mautrix-discord/discord-registration.yaml")
+        homeserver.wait_until_succeeds("test -f /var/lib/mautrix-registrations/mautrix-discord/registration.yaml")
 
         # Verify the module wrote the expected bridge configuration.
         config_homeserver_address = homeserver.succeed("yq -r '.homeserver.address' /var/lib/mautrix-discord/config.yaml").strip()
@@ -183,7 +183,7 @@ in
         config_logging_min_level = homeserver.succeed("yq -r '.logging.min_level' /var/lib/mautrix-discord/config.yaml").strip()
         config_logging_writer_type = homeserver.succeed("yq -r '.logging.writers[0].type' /var/lib/mautrix-discord/config.yaml").strip()
         config_logging_writer_format = homeserver.succeed("yq -r '.logging.writers[0].format' /var/lib/mautrix-discord/config.yaml").strip()
-        reg_rate_limited = homeserver.succeed("yq -r '.rate_limited' /var/lib/mautrix-discord/discord-registration.yaml").strip()
+        reg_rate_limited = homeserver.succeed("yq -r '.rate_limited' /var/lib/mautrix-registrations/mautrix-discord/registration.yaml").strip()
 
         assert config_homeserver_address == "http://homeserver:8008", \
           f"Unexpected homeserver address: {config_homeserver_address}"
@@ -221,8 +221,8 @@ in
         # Verify tokens were generated and are not default values
         config_as_token = homeserver.succeed("yq -r '.appservice.as_token' /var/lib/mautrix-discord/config.yaml").strip()
         config_hs_token = homeserver.succeed("yq -r '.appservice.hs_token' /var/lib/mautrix-discord/config.yaml").strip()
-        reg_as_token = homeserver.succeed("yq -r '.as_token' /var/lib/mautrix-discord/discord-registration.yaml").strip()
-        reg_hs_token = homeserver.succeed("yq -r '.hs_token' /var/lib/mautrix-discord/discord-registration.yaml").strip()
+        reg_as_token = homeserver.succeed("yq -r '.as_token' /var/lib/mautrix-registrations/mautrix-discord/registration.yaml").strip()
+        reg_hs_token = homeserver.succeed("yq -r '.hs_token' /var/lib/mautrix-registrations/mautrix-discord/registration.yaml").strip()
 
         print(f"Config as_token: {config_as_token[:20]}...")
         print(f"Config hs_token: {config_hs_token[:20]}...")
