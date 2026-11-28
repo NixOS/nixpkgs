@@ -392,7 +392,7 @@ in
           check_permissions(builtin, cert, "acme")
 
       with subtest("Handles keyType change correctly"):
-          check_key_bits(builtin, cert, 256)
+          check_key_bits(builtin, cert, 384)
 
           builtin.succeed("systemctl stop renew-triggered.target")
           switch_to(builtin, "keytype")
