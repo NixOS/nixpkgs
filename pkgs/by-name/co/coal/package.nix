@@ -5,6 +5,7 @@
   boost,
   eigen,
   jrl-cmakemodules,
+  llvmPackages,
   assimp,
   octomap,
   qhull,
@@ -22,6 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lCTybqJPP7CuqdACjzuiR/kufu6fJxKhpa71/Z3oWXA=";
   };
 
+  # fix octomap v2 support
+  # ref. https://github.com/coal-library/coal/issues/928
+  postPatch = ''
+    substituteInPlace CMakeLists.txt --replace-fail \
+      "ADD_PROJECT_DEPENDENCY(octomap 1.8.0 PKG_CONFIG_REQUIRES \"octomap >= 1.8\")" \
+      "ADD_PROJECT_DEPENDENCY(octomap REQUIRED CONFIG)"
+
+    substituteInPlace src/CMakeLists.txt --replace-fail \
+      "TARGETS octomap" \
+      "TARGETS octomap::octomap"
+  '';
+
   strictDeps = true;
 
   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
@@ -37,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     boost
     eigen
-  ];
+  ]
+  ++ lib.optional (stdenv.cc.isClang && octomap.passthru.enableOpenmp) llvmPackages.openmp;
 
   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
     (lib.cmakeBool "COAL_BACKWARD_COMPATIBILITY_WITH_HPP_FCL" true)
