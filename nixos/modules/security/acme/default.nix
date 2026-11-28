@@ -817,7 +817,7 @@ let
 
         keyType = lib.mkOption {
           type = lib.types.str;
-          inherit (defaultAndText "keyType" "ec256") default defaultText;
+          inherit (defaultAndText "keyType" "ec384") default defaultText;
           description = ''
             Key type to use for private keys.
             For an up to date list of supported values check the --key-type option
