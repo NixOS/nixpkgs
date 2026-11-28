@@ -167,8 +167,10 @@ let
         }
         attempt() {
           rm -f "$hcFile" "$hiFile"
+          # Only a compile with a fallback has a time limit
+          case "$1" in -O0|-Onot) timeLimit=0 ;; *) timeLimit=${toString modTimeout} ;; esac
           ( cd "$compilerSrc"; ulimit -v 8000000
-            timeout ${toString modTimeout} ${ghc} +RTS -K50M -RTS "-B$topdir" -v1 -C \
+            timeout "$timeLimit" ${ghc} +RTS -K50M -RTS "-B$topdir" -v1 -C \
               -cpp -fglasgow-exts -I. -IcodeGen -InativeGen -Iparser -DOMIT_NATIVE_CODEGEN \
               '-#include' '"hschooks.h"' -recomp $importDirs $1 $extraFlags -o "$hcFile" -ohi "$hiFile" "$sourceFile" ) < /dev/null > "$log" 2>&1
         }
