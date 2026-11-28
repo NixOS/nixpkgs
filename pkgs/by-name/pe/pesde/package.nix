@@ -6,6 +6,7 @@
   openssl,
   dbus,
   libgit2,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage {
@@ -32,8 +33,11 @@ rustPlatform.buildRustPackage {
   ];
   buildFeatures = [ "bin" ];
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   meta = {
-    description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune.";
+    description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune";
     homepage = "https://github.com/pesde-pkg/pesde";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
