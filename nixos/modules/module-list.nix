@@ -861,7 +861,7 @@
   ./services/matrix/mautrix-discord.nix
   ./services/matrix/mautrix-meta.nix
   ./services/matrix/mautrix-signal.nix
-  ./services/matrix/mautrix-telegram.nix
+  ./services/matrix/mautrix/telegram.nix
   ./services/matrix/mautrix-whatsapp.nix
   ./services/matrix/mjolnir.nix
   ./services/matrix/pantalaimon.nix
