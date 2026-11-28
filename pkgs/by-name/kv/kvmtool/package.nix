@@ -27,6 +27,12 @@ stdenv.mkDerivation {
       url = "https://lore.kernel.org/kvm/20261130220543.70217-1-mikatammi@gmail.com/raw";
       hash = "sha256-cKLOYXuXKiwtN9fPKf64kTgYxM7jmpLtErz2XzdMSfw=";
     })
+    # Fixes messages cut off with musl, whose printf rejects %Lu; drop once kvmtool has it
+    (fetchpatch {
+      name = "use-llu-instead-of-Lu.patch";
+      url = "https://lore.kernel.org/kvm/20261128114931.68152-1-mikatammi@gmail.com/raw";
+      hash = "sha256-KyFX1gz+n5mDG60KKfUvGjiHRpzRiimxWykLjsd34FA=";
+    })
   ];
 
   buildInputs = lib.optionals withLibfdt [ dtc ];
