@@ -94,7 +94,7 @@ in
           };
 
           keytype.configuration = {
-            security.acme.certs."${config.networking.fqdn}".keyType = "ec384";
+            security.acme.certs."${config.networking.fqdn}".keyType = "ec256";
           };
 
           # Perform http-01 test again, but using the pre-24.05 account hashing
@@ -309,7 +309,7 @@ in
 
               {jq} -e '
                 .origin == "migration"
-                and .keyType == "EC256"
+                and .keyType == "EC384"
                 and .server == "https://acme.test/dir"
                 and .registration.status == "valid"
                 and (.registration.accountURL | startswith("https://acme.test/"))
@@ -402,7 +402,7 @@ in
           switch_to(builtin, "keytype")
           builtin.wait_for_unit("renew-triggered.target")
 
-          check_key_bits(builtin, cert, 384)
+          check_key_bits(builtin, cert, 256)
           # keyType is part of the accountHash, thus a new account will be created
           builtin.succeed("test $(ls -1 /var/lib/acme/.lego/accounts | tee /dev/stderr | wc -l) -eq 2")
           check_permissions(builtin, cert, "acme")
