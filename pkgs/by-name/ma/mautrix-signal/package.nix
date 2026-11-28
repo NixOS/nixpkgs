@@ -6,6 +6,7 @@
   libsignal-ffi,
   zlib,
   versionCheckHook,
+  nixosTests,
 }:
 
 let
@@ -51,6 +52,7 @@ buildGoModule (finalAttrs: {
   '';
 
   doInstallCheck = true;
+  passthru.tests.mautrix-signal = nixosTests.mautrix-signal;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {

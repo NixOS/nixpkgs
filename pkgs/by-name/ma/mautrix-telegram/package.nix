@@ -3,6 +3,7 @@
   nix-update-script,
   buildGoModule,
   fetchFromGitHub,
+  nixosTests,
   versionCheckHook,
 }:
 
@@ -35,7 +36,10 @@ buildGoModule (finalAttrs: {
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.mautrix-telegram = nixosTests.mautrix-telegram;
+  };
 
   meta = {
     homepage = "https://github.com/mautrix/telegram";
