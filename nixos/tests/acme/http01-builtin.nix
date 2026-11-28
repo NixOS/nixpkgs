@@ -103,6 +103,7 @@ in
           # Note: This test is making the assumption that the acme module will create
           # the account directory regardless of internet connectivity or server reachability.
           legacy_account_hash.configuration = {
+            security.acme.certs."${config.networking.fqdn}".keyType = "ec256";
             security.acme.defaults.server = lib.mkForce null;
           };
 
@@ -395,7 +396,7 @@ in
           check_permissions(builtin, cert, "acme")
 
       with subtest("Handles keyType change correctly"):
-          check_key_bits(builtin, cert, 256)
+          check_key_bits(builtin, cert, 384)
 
           builtin.succeed("systemctl stop renew-triggered.target")
           switch_to(builtin, "keytype")
