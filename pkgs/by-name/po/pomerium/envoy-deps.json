@@ -1,5 +1,5 @@
 {
-  "hash": "sha256-xUFjxH7Gx8odF6uKLzT8kEVDrUeAiPLwuR1R79BZbV4=",
+  "hash": "sha256-LwV82NqDnaksvOviv+sRMKlvREPXy4d4jxcK8DMP5Lg=",
   "entries": [
     {
       "sha256": "0485886f4d2aa3b666540e752d7a2e8eed9b79f6840f8f1cfad3b41f135cdb76",
@@ -47,12 +47,6 @@
       "sha256": "17b18cb4f92ab7b94aa343ce78531b73960b1bed2ba166e5b02c9fdf0b0ac270",
       "urls": [
         "https://github.com/bazelbuild/rules_java/releases/download/7.12.5/rules_java-7.12.5.tar.gz"
-      ]
-    },
-    {
-      "sha256": "1b1c95003a057560451c545de8fb281040fd0b0a38387f0a461f1b018df715d2",
-      "urls": [
-        "https://github.com/envoyproxy/envoy/archive/4be7862a2a6d9a7867f576385d545bb0b47b9181.tar.gz"
       ]
     },
     {
@@ -242,12 +236,6 @@
       ]
     },
     {
-      "sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
-      "urls": [
-        "https://github.com/google/brotli/archive/v1.2.0.tar.gz"
-      ]
-    },
-    {
       "sha256": "82363065ca2c978398d2307fe960c301a0b6655d55981fac017783bba22771d9",
       "urls": [
         "https://github.com/cncf/xds/archive/8bfbf64dc13ee1a570be4fbdcfccbdd8532463f0.tar.gz"
@@ -305,6 +293,12 @@
       "sha256": "a835fe55fbdcd8e80f38584ab22d0840662c67f2feb36bd679402da9641dc71e",
       "urls": [
         "https://github.com/google/re2/releases/download/2024-07-02/re2-2024-07-02.zip"
+      ]
+    },
+    {
+      "sha256": "aae3527bd1eeb596d1dbc994e3eb45b4df6d1c59666438400f09073b761fe913",
+      "urls": [
+        "https://github.com/google/brotli/archive/42a2ed4355bc6287da6bb6319f090b499cba4550.tar.gz"
       ]
     },
     {
@@ -389,6 +383,12 @@
       "sha256": "f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a",
       "urls": [
         "https://github.com/google/flatbuffers/archive/v25.12.19.tar.gz"
+      ]
+    },
+    {
+      "sha256": "f9c679f4e6b40eb3acdd864249b62c24da64be3bd7c02abf8be75d02f56ad415",
+      "urls": [
+        "https://github.com/envoyproxy/envoy/archive/17e27840396c1fa3196f184fcb5db1ab13850504.tar.gz"
       ]
     }
   ]
