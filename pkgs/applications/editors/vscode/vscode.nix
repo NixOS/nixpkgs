@@ -115,6 +115,11 @@ buildVscode {
       lib.replaceString "." "_" (lib.versions.majorMinor version)
     }";
     license = lib.licenses.unfree;
+    sourceProvenance = with lib.sourceTypes; [
+      binaryNativeCode
+      binaryBytecode
+      obfuscatedCode
+    ];
     maintainers = with lib.maintainers; [
       eadwu
       bobby285271
