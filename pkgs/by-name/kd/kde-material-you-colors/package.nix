@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonPackage (finalAttrs: {
   pname = "kde-material-you-colors";
-  version = "2.2.0";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "luisbocanegra";
     repo = "kde-material-you-colors";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sN7u3jePevJnTHhQL6eAYKU2AD2QNW7VYuEHLN5RsK8=";
+    hash = "sha256-B0KlFbuiELrZnFoVZ7gBv5xZkd77DfpdXiHlSdQ1bgw=";
   };
 
   patches = [
@@ -28,6 +28,7 @@ python3.pkgs.buildPythonPackage (finalAttrs: {
     materialyoucolor
     python-magic
     pywal16
+    pygobject3
   ];
 
   postInstall = ''
