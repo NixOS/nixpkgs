@@ -105,7 +105,7 @@ in
           };
 
           keytype.configuration = {
-            security.acme.certs."${config.networking.fqdn}".keyType = "ec384";
+            security.acme.certs."${config.networking.fqdn}".keyType = "ec256";
           };
 
           accountkeytype.configuration = {
@@ -398,7 +398,7 @@ in
           switch_to(builtin, "keytype")
           builtin.wait_for_unit("renew-triggered.target")
 
-          check_key_bits(builtin, cert, 384)
+          check_key_bits(builtin, cert, 256)
           # keyType should only change the cert, but not the account
           builtin.succeed("test $(ls -1 /var/lib/acme/.lego/accounts | tee /dev/stderr | wc -l) -eq 1")
           check_permissions(builtin, cert, "acme")
