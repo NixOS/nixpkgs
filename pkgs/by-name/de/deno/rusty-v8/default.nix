@@ -84,6 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   patches = [
     ./librusty_v8_no_downloads.patch
     ./llvm22.patch
+    ./llvm23.patch
     ./gn_inputs_fix.patch
     ./c_additional_outputs.patch
   ]
