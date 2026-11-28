@@ -16,13 +16,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rasdaemon";
-  version = "1.0.0";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "mchehab";
     repo = "rasdaemon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fSrGE6Y21+yGb8pYid+As3YHJ3g3820UmFU9rnxj5WU=";
+    hash = "sha256-vRzn7PKmXXHKLpwaqlgwzZ+iE6s3+RacUAhzGFJoLaw=";
   };
 
   __structuredAttrs = true;
@@ -73,8 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   postInstall = ''
-    # remove incorrectly installed meson file
-    rm $out/etc/ras/dimm_labels.d/meson.build
     install -Dm 0755 ../contrib/edac-fake-inject $inject/bin/edac-fake-inject
     install -Dm 0755 ../contrib/edac-tests $inject/bin/edac-tests
   '';
