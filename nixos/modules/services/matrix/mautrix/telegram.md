@@ -36,6 +36,12 @@ provides `pkgs.mautrix-telegram_26_09` specifically for this migration step.
 4. Port the migrated settings to NixOS. Use `settings.network` for MTProto
    credentials and `settings.database` for the database connection. Preserve
    the original encryption pickle key if encryption was enabled.
+   Note that legacy `MAUTRIX_TELEGRAM_*` environment variables (such as
+   `MAUTRIX_TELEGRAM_TELEGRAM_API_ID`, `MAUTRIX_TELEGRAM_TELEGRAM_API_HASH`,
+   and `MAUTRIX_TELEGRAM_APPSERVICE_*`) are no longer read automatically,
+   except for `MAUTRIX_TELEGRAM_BRIDGE_LOGIN_SHARED_SECRET`. Reference
+   variables from `environmentFiles` explicitly in `settings` (`$VAR` /
+   `json::$VAR`) or opt into `settings.env_config_prefix`.
 5. Archive the old `config.json` securely. The Go module uses `config.yaml`;
    archiving the old configuration does not migrate the database.
 6. Remove the `package` override to start the default packaged bridge (26.12)
