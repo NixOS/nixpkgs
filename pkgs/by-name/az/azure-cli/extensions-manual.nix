@@ -218,9 +218,9 @@
 
   connectedk8s = mkAzExtension rec {
     pname = "connectedk8s";
-    version = "1.11.0";
+    version = "1.11.6";
     url = "https://azcliprod.blob.core.windows.net/cli-extensions/connectedk8s-${version}-py2.py3-none-any.whl";
-    hash = "sha256-Hl/+mS1Aj5Vsq2VFWrJuYmhXglt/wCr0ld67tK+tMak=";
+    hash = "sha256-UIBAC6Bt/4xP3iAD4u5cwV9y/6YZhk/IpqjLlkRYQh0=";
     description = "Microsoft Azure Command-Line Tools Connectedk8s Extension";
     pythonRelaxDeps = [
       "azure-mgmt-hybridcompute"
