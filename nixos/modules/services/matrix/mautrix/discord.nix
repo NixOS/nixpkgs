@@ -319,6 +319,6 @@ in
     maintainers = with lib.maintainers; [
       mistyttm
     ];
-    doc = ./mautrix-discord.md;
+    doc = ./discord.md;
   };
 }
