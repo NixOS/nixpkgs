@@ -35,7 +35,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "bun-webkit";
   inherit (sources.webkit) version;
 
-  # update.py updates the revision and hash, not sparseCheckout. Add paths when
+  # update.mts updates the revision and hash, not sparseCheckout. Add paths when
   # a new WebKit revision needs them.
   src = fetchgit {
     name = "bun-webkit-source";
@@ -101,10 +101,6 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_MEDIA_STREAM" false)
     (lib.cmakeBool "ENABLE_WEB_RTC" false)
     (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" false)
-  ]
-  # Clang 21 omits BuiltinsSourceProvider's vtable when consuming WebKit's PCH.
-  ++ lib.optionals (isDarwin && lib.versions.major llvmPackages.clang.version == "21") [
-    (lib.cmakeBool "CMAKE_DISABLE_PRECOMPILE_HEADERS" true)
   ]
   ++ lib.optionals isDarwin [
     (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" llvmPackages.stdenv.hostPlatform.darwinMinVersion)
