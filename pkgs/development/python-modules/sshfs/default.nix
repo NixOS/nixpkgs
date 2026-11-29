@@ -14,7 +14,7 @@
   setuptools-scm,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "sshfs";
   version = "2026.11.0";
   pyproject = true;
@@ -22,7 +22,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "fsspec";
     repo = "sshfs";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-nefQnDCfIExbb6nhgqj+StuxNXnMWzgT5H6yxRx5Vos=";
   };
 
@@ -68,7 +68,8 @@ buildPythonPackage rec {
   meta = {
     description = "SSH/SFTP implementation for fsspec";
     homepage = "https://github.com/fsspec/sshfs/";
-    changelog = "https://github.com/fsspec/sshfs/releases/tag/${src.tag}";
+    changelog = "https://github.com/fsspec/sshfs/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
+    maintainers = [ ];
   };
-}
+})
