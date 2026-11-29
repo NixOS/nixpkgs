@@ -46,14 +46,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "rembg";
-  version = "2.0.86";
+  version = "2.0.88";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "danielgatis";
     repo = "rembg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0zs5tr0vr7KwIEZeH/15/V9Z1wZ80nNF13rHfKvBvr4=";
+    hash = "sha256-5bLfGKg3+mXFU7UgKi8mlzQM90lWNpkSph5dgWHx8QM=";
   };
 
   env.POETRY_DYNAMIC_VERSIONING_BYPASS = finalAttrs.version;
