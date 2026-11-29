@@ -1716,14 +1716,6 @@ with haskellLib;
   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
   yaya-unsafe = doJailbreak super.yaya-unsafe;
 
-  # https://github.com/ghcjs/jsaddle/pull/165
-  jsaddle-warp = appendPatch (fetchpatch {
-    name = "add-threaded-flag";
-    url = "https://github.com/ghcjs/jsaddle/commit/71942e99e33cec69bff307e6289d2b0e714f8279.patch";
-    relative = "jsaddle-warp";
-    sha256 = "sha256-mDztKB2rktARDA2gMM+zGyavnAEAlF1Ik23Ji52tGSE";
-  }) super.jsaddle-warp;
-
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
     name = "add-threaded-flag";
