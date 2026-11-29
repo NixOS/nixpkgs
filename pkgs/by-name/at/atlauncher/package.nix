@@ -27,13 +27,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "atlauncher";
-  version = "3.4.42.0";
+  version = "3.4.43.0";
 
   src = fetchFromGitHub {
     owner = "ATLauncher";
     repo = "ATLauncher";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-NqtGsQqyuCQC0UtdTsJ3JVMbpT6gW2iJgEX4G/6xrXs=";
+    hash = "sha256-Oi4vznVNLRyxeFcHFFCiJeDfN0cYPqbHQTkWuLshd4g=";
   };
 
   patches = [
@@ -55,6 +55,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   doCheck = true;
 
   gradleBuildTask = "shadowJar";
+  # nixDownloadDeps can't resolve the nekodetector jar, which is built locally
+  gradleUpdateTask = "${finalAttrs.gradleBuildTask} test";
 
   gradleFlags = [
     "-Dorg.gradle.java.home=${jdk17_headless.home}"
