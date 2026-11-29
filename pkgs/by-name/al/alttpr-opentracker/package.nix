@@ -20,16 +20,16 @@
 }:
 buildDotnetModule rec {
   pname = "opentracker";
-  version = "1.8.6";
+  version = "1.8.7-pre-unstable-2026-02-19";
 
   src = fetchFromGitHub {
     owner = "trippsc2";
     repo = "opentracker";
-    tag = version;
-    hash = "sha256-4EBn3BX5tX+yPUjoNFQSls9CwTCd6MpvcBoUKwRndRo=";
+    rev = "2f5e05b1b5b09005d741257105118e32f163a873";
+    hash = "sha256-L1DBnJa8V2W+GsnvfYui5R62UAlCC/LcREYxctMVbDQ=";
   };
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
   nugetDeps = ./deps.json;
 
