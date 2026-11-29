@@ -1,0 +1,230 @@
+From 88a198402cb24e6ea3e07f22ebbe4392ba39bb1b Mon Sep 17 00:00:00 2001
+From: Josip Stanesic <josip.stanei@gmail.com>
+Date: Fri, 20 Nov 2026 07:00:36 +0100
+Subject: [PATCH] fix(server): bound negative COUNT in
+ HRANDFIELD/ZRANDMEMBER/SRANDMEMBER
+
+A negative COUNT (with-duplicates mode) sized an allocation/result directly from
+its magnitude with no upper bound, so a tiny command against a one-element
+collection could force a multi-GB allocation and OOM the instance. The MPOP
+COUNT bound from #8130 was never applied to the RAND family.
+
+- Reject |COUNT| above a compile-time constant kMaxRandCount (64K) in all three
+  commands; the positive/unique path stays clamped to the collection size.
+- Fix abs()/std::abs() on a 32-bit INT_MIN (signed-overflow UB) in the
+  HRANDFIELD listpack and ZRANDMEMBER paths via int64 widening (the SRANDMEMBER
+  path already did this).
+- Add a regression test per family: over-limit negative -> error, INT_MIN ->
+  error (not crash), at-limit allowed, positive still clamped to size.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+---
+ src/server/family_utils.h      |  6 ++++++
+ src/server/hset_family.cc      |  8 +++++++-
+ src/server/hset_family_test.cc | 24 ++++++++++++++++++++++++
+ src/server/set_family.cc       |  5 +++++
+ src/server/set_family_test.cc  | 18 ++++++++++++++++++
+ src/server/zset_family.cc      |  8 +++++++-
+ src/server/zset_family_test.cc | 19 +++++++++++++++++++
+ 7 files changed, 86 insertions(+), 2 deletions(-)
+
+diff --git a/src/server/family_utils.h b/src/server/family_utils.h
+index 9c8306043497..44b7a12f2ec7 100644
+--- a/src/server/family_utils.h
++++ b/src/server/family_utils.h
+@@ -30,6 +30,12 @@ typedef struct streamCG streamCG;
+ 
+ namespace dfly {
+ 
++// Upper bound on a negative COUNT (with-duplicates mode) for the RAND-family commands
++// (HRANDFIELD/ZRANDMEMBER/SRANDMEMBER). The magnitude otherwise sizes an allocation directly, so
++// an unbounded value is a memory-amplification DoS; 64K selections is well beyond any reasonable
++// use. Larger magnitudes are rejected with an error.
++inline constexpr uint64_t kMaxRandCount = 1ULL << 16;
++
+ struct ExpiryOption {
+   ExpT type = ExpT::EX;
+   std::optional<int64_t> value;
+diff --git a/src/server/hset_family.cc b/src/server/hset_family.cc
+index e199450e79f5..09a00c07c754 100644
+--- a/src/server/hset_family.cc
++++ b/src/server/hset_family.cc
+@@ -1496,6 +1496,10 @@ void CmdHRandField(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!parser.Finalize())
+     return rb->SendError(parser.TakeError().MakeReply());
+ 
++  if (count < 0 && static_cast<uint64_t>(-static_cast<int64_t>(count)) > kMaxRandCount) {
++    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++  }
++
+   auto cb = [&](Transaction* t, EngineShard* shard) -> OpResult<StringVec> {
+     auto& db_slice = t->GetDbSlice(shard->shard_id());
+     DbContext db_context = t->GetDbContext();
+@@ -1550,7 +1554,9 @@ void CmdHRandField(CmdArgParser parser, CommandContext* cmd_cntx) {
+         lpRandomPair(lp, hlen, &key, NULL);
+         StrVecEmplaceBack(str_vec, key);
+       } else {
+-        size_t actual_count = (count >= 0) ? std::min(size_t(count), hlen) : abs(count);
++        // Widen before negating: abs(count) on INT32_MIN is signed-overflow UB.
++        size_t actual_count =
++            (count >= 0) ? std::min(size_t(count), hlen) : size_t(-int64_t(count));
+         std::unique_ptr<listpackEntry[]> keys = nullptr, vals = nullptr;
+         keys = std::make_unique<listpackEntry[]>(actual_count);
+         if (with_values)
+diff --git a/src/server/hset_family_test.cc b/src/server/hset_family_test.cc
+index 190eb5129569..faebb5a8e5f1 100644
+--- a/src/server/hset_family_test.cc
++++ b/src/server/hset_family_test.cc
+@@ -17,6 +17,7 @@ extern "C" {
+ #include "base/logging.h"
+ #include "core/detail/gen_utils.h"
+ #include "facade/facade_test.h"
++#include "server/family_utils.h"
+ #include "server/test_utils.h"
+ 
+ using namespace testing;
+@@ -1101,6 +1102,29 @@ TEST_F(HSetFamilyTest, HGetExErrors) {
+   EXPECT_THAT(Run({"HGETEX", "strkey", "FIELDS", "1", "f"}), ErrArg("WRONGTYPE"));
+ }
+ 
++TEST_F(HSetFamilyTest, HRandFieldNegativeCountBound) {
++  // Regression: a negative COUNT (with-duplicates) must not size an allocation by its unbounded
++  // magnitude. Magnitudes above kMaxRandCount are rejected at parse time, before any allocation;
++  // valid magnitudes and positive counts are unaffected.
++  Run({"HSET", "k", "a", "0"});
++
++  // Over the bound -> rejected (no allocation, no OOM).
++  EXPECT_THAT(Run({"hrandfield", "k", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // INT32_MIN previously hit abs() signed-overflow UB; now rejected, never a crash.
++  EXPECT_THAT(Run({"hrandfield", "k", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // At the bound -> allowed (duplicates).
++  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  // A small negative COUNT still returns duplicates.
++  EXPECT_THAT(Run({"hrandfield", "k", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the hash size and is never rejected.
++  EXPECT_THAT(Run({"hrandfield", "k", "1000000"}).GetVec(), ElementsAre("a"));
++}
++
+ TEST_F(HSetFamilyTest, RandomFieldAllExpired) {
+   TEST_current_time_ms = kMemberExpiryBase * 1000;
+   for (int i = 0; i < 10; ++i) {
+diff --git a/src/server/set_family.cc b/src/server/set_family.cc
+index 80131598fb44..7d83311e37eb 100644
+--- a/src/server/set_family.cc
++++ b/src/server/set_family.cc
+@@ -1377,6 +1377,11 @@ void CmdSRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!parser.Finalize())
+     return cmd_cntx->SendError(parser.TakeError().MakeReply());
+ 
++  if (count < 0 && static_cast<uint64_t>(-static_cast<int64_t>(count)) > kMaxRandCount) {
++    return cmd_cntx->SendError(
++        absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++  }
++
+   cmn::BackedArguments vals;
+   auto cb = [&](Transaction* t, EngineShard* shard) {
+     return OpRandMember(t->GetOpArgs(shard), key, count, &vals);
+diff --git a/src/server/set_family_test.cc b/src/server/set_family_test.cc
+index 3551a2fddc06..0b29066c7c80 100644
+--- a/src/server/set_family_test.cc
++++ b/src/server/set_family_test.cc
+@@ -9,6 +9,7 @@
+ #include "base/logging.h"
+ #include "core/oah_set.h"
+ #include "facade/facade_test.h"
++#include "server/family_utils.h"
+ #include "server/test_utils.h"
+ 
+ extern "C" {
+@@ -226,6 +227,23 @@ TEST_F(SetFamilyTest, SRandMemberRestoredEmptySet) {
+   EXPECT_THAT(Run({"srandmember", "es"}), ArgType(RespExpr::NIL));
+ }
+ 
++TEST_F(SetFamilyTest, SRandMemberNegativeCountBound) {
++  // Regression: an unbounded negative COUNT must not drive the result allocation.
++  Run({"SADD", "s", "a"});
++
++  EXPECT_THAT(Run({"srandmember", "s", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  EXPECT_THAT(Run({"srandmember", "s", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the set size.
++  EXPECT_THAT(Run({"srandmember", "s", "1000000"}).GetVec(), ElementsAre("a"));
++}
++
+ TEST_F(SetFamilyTest, SRandMember) {
+   // Test IntSet
+   Run({"sadd", "x", "1", "2", "3"});
+diff --git a/src/server/zset_family.cc b/src/server/zset_family.cc
+index 8ab515585db2..96a6032d3417 100644
+--- a/src/server/zset_family.cc
++++ b/src/server/zset_family.cc
+@@ -1515,7 +1515,9 @@ OpResult<ScoredArray> OpRandMember(int count, const ZSetFamily::RangeParams& par
+ 
+   const std::size_t size = pv.Size();
+   const std::size_t picks_count =
+-      count >= 0 ? std::min(static_cast<std::size_t>(count), size) : std::abs(count);
++      // Widen before negating: std::abs(count) on INT_MIN is signed-overflow UB.
++      count >= 0 ? std::min(static_cast<std::size_t>(count), size)
++                 : static_cast<std::size_t>(-static_cast<std::int64_t>(count));
+ 
+   ScoredArray result{picks_count};
+   std::unique_ptr<PicksGenerator> generator =
+@@ -2694,6 +2696,10 @@ void CmdZRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
+ 
+   RETURN_ON_PARSE_ERROR(parser, cmd_cntx);
+ 
++  if (count < 0 && static_cast<uint64_t>(-static_cast<int64_t>(count)) > kMaxRandCount) {
++    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++  }
++
+   const auto cb = [&](Transaction* t, EngineShard* shard) {
+     return OpRandMember(count, params, t->GetOpArgs(shard), key);
+   };
+diff --git a/src/server/zset_family_test.cc b/src/server/zset_family_test.cc
+index 9b0166132d81..294cd175b03f 100644
+--- a/src/server/zset_family_test.cc
++++ b/src/server/zset_family_test.cc
+@@ -9,6 +9,7 @@
+ #include "base/gtest.h"
+ #include "base/logging.h"
+ #include "facade/facade_test.h"
++#include "server/family_utils.h"
+ #include "server/test_utils.h"
+ 
+ using namespace testing;
+@@ -241,6 +242,24 @@ TEST_F(ZSetFamilyTest, ZRem) {
+   EXPECT_THAT(Run({"zrange", "x", "(-inf", "(+inf", "byscore"}), RespElementsAre("a"));
+ }
+ 
++TEST_F(ZSetFamilyTest, ZRandMemberNegativeCountBound) {
++  // Regression: an unbounded negative COUNT must not drive the result allocation.
++  Run({"ZADD", "z", "1", "a"});
++
++  EXPECT_THAT(Run({"zrandmember", "z", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // INT_MIN previously hit std::abs() signed-overflow UB; now rejected, never a crash.
++  EXPECT_THAT(Run({"zrandmember", "z", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  EXPECT_THAT(Run({"zrandmember", "z", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the set size.
++  EXPECT_THAT(Run({"zrandmember", "z", "1000000"}).GetVec(), ElementsAre("a"));
++}
++
+ TEST_F(ZSetFamilyTest, ZRandMember) {
+   auto resp = Run({"ZAdd", "x", "1", "a", "2", "b", "3", "c"});
+   EXPECT_THAT(resp, IntArg(3));
