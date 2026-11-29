@@ -5646,8 +5646,6 @@ with pkgs;
     libxml2
     ;
 
-  luabind_luajit = luabind.override { lua = luajit; };
-
   luksmeta = callPackage ../development/libraries/luksmeta {
     asciidoc = asciidoc-full;
   };
