@@ -30,6 +30,7 @@
   SDL2,
   soundtouch,
   stdenv,
+  versionCheckHook,
   vulkan-headers,
   vulkan-memory-allocator,
   xbyak,
@@ -199,6 +200,20 @@ stdenv.mkDerivation (finalAttrs: {
       }"}
     )
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  # bin/azahar goes through `open` on darwin, which prints nothing
+  versionCheckProgram = optionalString stdenv.hostPlatform.isDarwin "${placeholder "out"}/Applications/azahar.app/Contents/MacOS/azahar";
+  versionCheckProgramArg = "-v";
+  preVersionCheck = ''
+    export QT_QPA_PLATFORM=offscreen
+  '';
+  versionCheckKeepEnvironment = [
+    "QT_QPA_PLATFORM"
+  ]
+  # asserts without HOME when the build user isn't in /etc/passwd
+  ++ optionals stdenv.hostPlatform.isDarwin [ "HOME" ];
 
   passthru.updateScript = nix-update-script { };
 
