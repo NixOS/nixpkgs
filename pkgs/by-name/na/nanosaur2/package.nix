@@ -54,7 +54,10 @@ stdenv.mkDerivation {
     homepage = "https://github.com/jorio/Nanosaur2";
     license = lib.licenses.cc-by-sa-40;
     mainProgram = "Nanosaur2";
-    maintainers = with lib.maintainers; [ lux ];
+    maintainers = with lib.maintainers; [
+      iedame
+      lux
+    ];
     platforms = lib.platforms.linux;
   };
 }
