@@ -4,7 +4,7 @@
   fetchurl,
   pkg-config,
   testers,
-  nasmSupport ? true,
+  nasmSupport ? stdenv.hostPlatform.isx86,
   nasm, # Assembly optimizations
   cpmlSupport ? true, # Compaq's fast math library
   #, efenceSupport ? false, libefence # Use ElectricFence for malloc debugging
