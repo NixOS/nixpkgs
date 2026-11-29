@@ -2,7 +2,10 @@
 {
   name = "vengi-tools";
   meta = with pkgs.lib.maintainers; {
-    maintainers = [ fgaz ];
+    maintainers = [
+      fgaz
+      iedame
+    ];
   };
 
   nodes.machine =
