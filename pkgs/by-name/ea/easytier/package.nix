@@ -12,12 +12,17 @@
   nix-update-script,
   installShellFiles,
   mold,
-  withQuic ? false, # with QUIC protocol support
+  withQuic ? true, # kept for compatibility; QUIC is enabled by default upstream
+  withWeb ? false, # with easytier-web config server
 
   formats,
   bash,
   iproute2,
 }:
+
+assert lib.warnIf (!withQuic)
+  "easytier: `withQuic = false` has no effect because QUIC is part of upstream default features"
+  true;
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "easytier";
@@ -43,15 +48,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     zstd
-    sqlite
+  ]
+  ++ lib.optional withWeb sqlite;
+
+  cargoBuildFlags = [
+    "--package"
+    "easytier"
+  ]
+  ++ lib.optionals withWeb [
+    "--package"
+    "easytier-web"
   ];
 
-  buildNoDefaultFeatures = stdenv.hostPlatform.isMips;
   buildFeatures = [
     "system-certificates"
-  ]
-  ++ lib.optional stdenv.hostPlatform.isMips "mips"
-  ++ lib.optional withQuic "quic";
+  ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd easytier-cli \
