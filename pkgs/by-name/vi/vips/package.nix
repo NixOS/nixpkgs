@@ -7,6 +7,7 @@
   docbook-xsl-nons,
   gi-docgen,
   gobject-introspection,
+  installShellFiles,
   meson,
   ninja,
   pkg-config,
@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook-xsl-nons
+    installShellFiles
     meson
     ninja
     pkg-config
@@ -149,6 +151,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   nativeCheckInputs = [ bc ];
+
+  postInstall = ''
+    installShellCompletion --bash --name vips ../completions/vips-completion.bash
+  '';
 
   postFixup = ''
     moveToOutput "share/doc" "$devdoc"
