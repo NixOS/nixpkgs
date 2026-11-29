@@ -42,5 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ wyndon ];
     mainProgram = "httm";
+    priority = 4; # higher priority than nicotine-plus package
   };
 })
