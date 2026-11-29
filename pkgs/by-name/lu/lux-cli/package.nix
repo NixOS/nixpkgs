@@ -95,6 +95,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion target/dist/lx.{bash,fish} --zsh target/dist/_lx
   '';
 
+  # unit tests bind localhost
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Luxurious package manager for Lua";
     longDescription = ''
