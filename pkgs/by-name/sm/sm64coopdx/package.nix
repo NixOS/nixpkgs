@@ -37,7 +37,6 @@ let
       showRegionMessage = false;
     }).romPath;
 in
-# note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
 stdenv.mkDerivation (finalAttrs: {
   pname = "sm64coopdx";
   version = "1.5.1";
