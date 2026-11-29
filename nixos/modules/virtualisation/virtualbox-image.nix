@@ -227,7 +227,7 @@ in
 
       postVM = ''
         export HOME=$PWD
-        export PATH=${pkgs.virtualbox}/bin:$PATH
+        export PATH=${pkgs.buildPackages.virtualbox}/bin:$PATH
 
         echo "converting image to VirtualBox format..."
         VBoxManage convertfromraw $diskImage disk.vdi

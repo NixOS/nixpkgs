@@ -91,12 +91,12 @@ in
       # generating raw format and convert with subformat args afterwards
       format = "raw";
       postVM = ''
-        ${lib.getExe' pkgs.vmTools.qemu "qemu-img"} convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/${config.image.fileName}
+        ${lib.getExe' pkgs.buildPackages.vmTools.qemu "qemu-img"} convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/${config.image.fileName}
         rm $diskImage
       ''
       + lib.optionalString (cfg.diskSize == "auto") ''
         truncate -s +${cfg.additionalSpace} "$out/${config.image.fileName}"
-        ${lib.getExe' pkgs.cloud-utils "growpart"} "$out/${config.image.fileName}" 1
+        ${lib.getExe' pkgs.buildPackages.cloud-utils "growpart"} "$out/${config.image.fileName}" 1
       '';
       configFile = ./azure-config-user.nix;
 

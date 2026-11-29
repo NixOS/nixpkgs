@@ -114,7 +114,7 @@ in
       inherit (config.image) baseName;
       postVM = ''
         PATH=$PATH:${
-          with pkgs;
+          with pkgs.buildPackages;
           lib.makeBinPath [
             gnutar
             gzip
