@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mergecal";
-  version = "0.6.1";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mergecal";
     repo = "python-mergecal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HWUZ9MJJMTqDzCJiqt/q7YXDM9Sp9i1qcdBxheZyfrg=";
+    hash = "sha256-fCg6kVlPC6p0B2S/Ocx7S9yRq5CjpOoRzuXVn7stcFk=";
   };
 
   build-system = [ setuptools ];
