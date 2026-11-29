@@ -347,6 +347,15 @@ with haskellLib;
     })
   ] super.ghc-paths;
 
+  primitive-unlifted = appendPatches [
+    # https://github.com/haskell-primitive/primitive-unlifted/pull/48
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-2.17";
+      url = "https://github.com/haskell-primitive/primitive-unlifted/commit/bb5ffc76f8e79dd225db9e14f3928edeb8ca6b2d.patch";
+      hash = "sha256-FqN4QDjPnYKmwcfjgEq6CYLtC09iXYky6YruxGjaTj0";
+    })
+  ] super.primitive-unlifted;
+
   # Test ldap server test/ldap.js is missing from sdist
   # https://github.com/supki/ldap-client/issues/18
   ldap-client-og = dontCheck super.ldap-client-og;
