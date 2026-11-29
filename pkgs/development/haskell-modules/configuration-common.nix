@@ -347,6 +347,15 @@ with haskellLib;
     })
   ] super.ghc-paths;
 
+  primitive-unlifted = appendPatches [
+    # https://github.com/haskell-primitive/primitive-unlifted/pull/48
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-2.17";
+      url = "https://github.com/haskell-primitive/primitive-unlifted/commit/bb5ffc76f8e79dd225db9e14f3928edeb8ca6b2d.patch";
+      hash = "sha256-FqN4QDjPnYKmwcfjgEq6CYLtC09iXYky6YruxGjaTj0";
+    })
+  ] super.primitive-unlifted;
+
   # Test ldap server test/ldap.js is missing from sdist
   # https://github.com/supki/ldap-client/issues/18
   ldap-client-og = dontCheck super.ldap-client-og;
@@ -1109,6 +1118,15 @@ with haskellLib;
   # https://github.com/mchav/snappy-hs/issues/2
   snappy-hs = doJailbreak super.snappy-hs;
 
+  stm-containers = appendPatches [
+    # https://github.com/nikita-volkov/stm-containers/pull/37
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-instances-0.4";
+      url = "https://github.com/nikita-volkov/stm-containers/commit/d6cd19a51f879b2a91a0dd6aa86e3c32db3cd795.patch";
+      hash = "sha256-G3me5v2CsYgu9uKzcvFzilh06M8nmDoZxW6T+XilBKw";
+    })
+  ] super.stm-containers;
+
   # https://github.com/joeyadams/haskell-stm-delay/issues/3
   stm-delay = dontCheck super.stm-delay;
 
@@ -1716,14 +1734,6 @@ with haskellLib;
   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
   yaya-unsafe = doJailbreak super.yaya-unsafe;
 
-  # https://github.com/ghcjs/jsaddle/pull/165
-  jsaddle-warp = appendPatch (fetchpatch {
-    name = "add-threaded-flag";
-    url = "https://github.com/ghcjs/jsaddle/commit/71942e99e33cec69bff307e6289d2b0e714f8279.patch";
-    relative = "jsaddle-warp";
-    sha256 = "sha256-mDztKB2rktARDA2gMM+zGyavnAEAlF1Ik23Ji52tGSE";
-  }) super.jsaddle-warp;
-
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
     name = "add-threaded-flag";
@@ -1784,6 +1794,15 @@ with haskellLib;
   # ghc-8.8:
   # https://github.com/adnelson/semver-range/issues/15
   semver-range = dontCheck super.semver-range;
+
+  ghc-debug-brick = appendPatches [
+    (fetchpatch {
+      name = "support-brick-3.0.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f70d6bd727770e69c379e0ef9d7c8c41216a1339.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
+    })
+  ] super.ghc-debug-brick;
 
   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
   reflex-ghci = warnAfterVersion "0.2.0.1" (doJailbreak super.reflex-ghci);
