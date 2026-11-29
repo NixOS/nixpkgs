@@ -15,6 +15,7 @@
   openal,
   SDL2,
   SDL2_image,
+  versionCheckHook,
   yaml-cpp,
   zlib,
   nix-update-script,
@@ -89,6 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   # upstream also publishes many pre-releases
   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
