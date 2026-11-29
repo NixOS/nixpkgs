@@ -15401,6 +15401,11 @@
     githubId = 762421;
     name = "Pierre Thierry";
   };
+  kernelstub = {
+    github = "kernelstub";
+    githubId = 246671938;
+    name = "kernelstub";
+  };
   keto = {
     github = "TheRealKeto";
     githubId = 24854941;
