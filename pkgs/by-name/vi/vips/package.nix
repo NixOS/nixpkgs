@@ -60,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "vips";
   version = "8.18.7";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   outputs = [
     "bin"
     "out"
