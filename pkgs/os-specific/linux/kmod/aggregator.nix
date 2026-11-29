@@ -15,6 +15,11 @@ buildEnv {
     "/etc/depmod.d"
   ];
 
+  derivationArgs = {
+    strictDeps = true;
+    nativeBuildInputs = [ kmod ];
+  };
+
   postBuild = ''
     if ! test -d "$out/lib/modules"; then
       echo "No modules found."
@@ -36,7 +41,7 @@ buildEnv {
     # kernel version number, otherwise depmod will use `uname -r'.
     if test -w $out/lib/modules/$kernelVersion; then
         rm -f $out/lib/modules/$kernelVersion/modules.!(builtin*|order*|cer)
-        ${kmod}/bin/depmod -b $out -C $out/etc/depmod.d -a $kernelVersion
+        depmod -b $out -C $out/etc/depmod.d -a $kernelVersion
         cd -- "$out/lib/modules/$kernelVersion"
 
         # Merge the single‐module certificates for external modules.
