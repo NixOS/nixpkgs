@@ -268,7 +268,7 @@ in
   };
   meta = {
     buildDocsInSandbox = false;
-    doc = ./mautrix-signal.md;
+    doc = ./signal.md;
     maintainers = with lib.maintainers; [
       pentane
       frederictobiasc

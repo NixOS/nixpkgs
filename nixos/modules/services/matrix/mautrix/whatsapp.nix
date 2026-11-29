@@ -270,7 +270,7 @@ in
   };
   meta = {
     buildDocsInSandbox = false;
-    doc = ./mautrix-whatsapp.md;
+    doc = ./whatsapp.md;
     maintainers = with lib.maintainers; [
       pentane
       frederictobiasc
