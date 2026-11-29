@@ -143,6 +143,24 @@ If these are not defined, `npm pack` may miss some files, and no binaries are pr
 * `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`. Defaults to `pkgs.nodejs`.
 * `npmDeps`: The dependencies used to build the npm package. Especially useful to not have to recompute workspace dependencies.
 
+#### Patching the project's `package.json` or `package-lock.json` files {#javascript-buildNpmPackage-patching}
+
+In `prePatch` and `postPatch`, refer to tools from `nativeBuildInputs` by their store path:
+
+```nix
+{
+  postPatch = ''
+    ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json > package.json.tmp
+    mv package.json.tmp package.json
+  '';
+}
+```
+
+`buildNpmPackage` passes `prePatch`, `patches` and `postPatch` to `fetchNpmDeps` unless you set `npmDeps`.
+`fetchNpmDeps` then fetches the dependencies from the patched `package-lock.json`.
+The patch phase therefore also runs in the `npmDeps` derivation.
+That derivation uses `stdenvNoCC` and does not get the package's `nativeBuildInputs`.
+
 #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
 
 `prefetch-npm-deps` is a Nixpkgs package that calculates the hash of the dependencies of an npm project ahead of time.

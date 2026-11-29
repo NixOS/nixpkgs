@@ -3972,6 +3972,9 @@
   "javascript-buildNpmPackage-arguments": [
     "index.html#javascript-buildNpmPackage-arguments"
   ],
+  "javascript-buildNpmPackage-patching": [
+    "index.html#javascript-buildNpmPackage-patching"
+  ],
   "javascript-buildNpmPackage-prefetch-npm-deps": [
     "index.html#javascript-buildNpmPackage-prefetch-npm-deps"
   ],
