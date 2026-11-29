@@ -31,6 +31,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-XkVb1CW+H0lmq06lUm19CjGZtIXOR3U5+QPbAYtoZlQ=";
   };
 
+  postPatch = ''
+    test "$(cat .godevccu-version)" = "v${godevccu.version}" \
+      || (echo "error: godevccu version does not match .godevccu-version" && exit 1)
+  '';
+
   build-system = [ setuptools ];
 
   dependencies = [
