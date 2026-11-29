@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/sunnyyoung/untcc";
     license = lib.licenses.mit;
     mainProgram = "untcc";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.NikoPit ];
     platforms = [ "aarch64-darwin" ];
   };
 })
