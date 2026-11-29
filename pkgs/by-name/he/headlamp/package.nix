@@ -1,4 +1,6 @@
 {
+  lib,
+  stdenv,
   buildNpmPackage,
   headlamp-server,
   headlamp-frontend,
@@ -6,6 +8,7 @@
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
+  desktopToDarwinBundle,
 }:
 
 buildNpmPackage {
@@ -30,6 +33,9 @@ buildNpmPackage {
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
   ];
 
   desktopItems = [
