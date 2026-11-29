@@ -28,6 +28,8 @@ let
     pname = "sparkle-service";
     version = "0-unstable-2026-08-02";
 
+    __structuredAttrs = true;
+
     src = fetchFromGitHub {
       owner = "xishang0128";
       repo = "sparkle-service";
