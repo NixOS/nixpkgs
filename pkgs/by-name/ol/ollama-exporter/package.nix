@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  nixosTests,
   python3Packages,
 }:
 
@@ -37,6 +38,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+
+  passthru.tests = {
+    inherit (nixosTests.prometheus-exporters) ollama;
+  };
 
   __darwinAllowLocalNetworking = true;
 
