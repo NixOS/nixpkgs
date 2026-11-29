@@ -3,7 +3,7 @@
   python3,
   gtk3,
   lz4,
-  SDL2,
+  sdl3,
   pkg-config,
   vulkan-loader,
   ninja,
@@ -33,14 +33,14 @@ let
 in
 llvmPackages_20.stdenv.mkDerivation {
   pname = "xenia-canary";
-  version = "0-unstable-2026-11-08";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "xenia-canary";
     repo = "xenia-canary";
     fetchSubmodules = true;
-    rev = "cf206a3bdc4ffdfb22dbcfda99f777ab8d286f1d";
-    hash = "sha256-TOABxKnU5zLryNDXjKVM79g7WgYSWJ7zNYBSza7lp+g=";
+    rev = "1650ca70437245b312d24af5a1bd7d415e73297b";
+    hash = "sha256-9OnU7h3qeEbwRP4N65COOi1w94MnZMOXbyab21dIh5M=";
   };
 
   dontConfigure = true;
@@ -67,7 +67,7 @@ llvmPackages_20.stdenv.mkDerivation {
   buildInputs = [
     gtk3
     lz4
-    SDL2
+    sdl3
   ];
 
   buildPhase = ''
