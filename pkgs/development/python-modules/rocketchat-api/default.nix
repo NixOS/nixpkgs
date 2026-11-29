@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rocketchat-api";
-  version = "3.8.0";
+  version = "3.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jadolg";
     repo = "rocketchat_API";
     tag = finalAttrs.version;
-    hash = "sha256-Huf/nLRDRI4X/j9XbnyCadMx+bEsVTA7aB99QhQNlNU=";
+    hash = "sha256-RCBXMVD5NB0DMqGGbJKSV6K2mVsRbxVx8y4scnAcTgw=";
   };
 
   build-system = [
