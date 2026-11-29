@@ -2936,6 +2936,13 @@ with haskellLib;
   optparse-applicative = doJailbreak super.optparse-applicative;
   # https://github.com/haskellari/strict/issues/52
   strict = doJailbreak super.strict;
+  # https://github.com/zgrannan/rest/pull/49
+  rest-rewrite = appendPatch (fetchpatch {
+    name = "rest-rewrite-quickcheck-2.17.patch";
+    url = "https://github.com/zgrannan/rest/commit/f4a513ac0a94d2a8b4bff2887542a39c1831315d.patch";
+    includes = [ "rest-rewrite.cabal" ];
+    hash = "sha256-a6k0pzUnggClwWLu9UW9bHwC0VQYVyLgHigHbsTf3Xc=";
+  }) super.rest-rewrite;
   # Fails to compile with QC 2.17
   # https://github.com/spl/dlist/issues/132
   dlist = dontCheck super.dlist;
