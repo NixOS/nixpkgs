@@ -26,7 +26,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "muon" + lib.optionalString embedSamurai "-embedded-samurai";
-  version = "0.7.0";
+  version = "0.7.1";
 
   srcs = builtins.attrValues (lib.filterAttrs (_: v: v.use or true) finalAttrs.passthru.srcsAttrs);
 
@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
       owner = "~lattis";
       repo = "muon";
       tag = finalAttrs.version;
-      hash = "sha256-OJvduSTJSSVWMynDP2DnMMqEirQjsvTIGXNYatGHdd4=";
+      hash = "sha256-ZW0X24psjOfRfoC/ZlHr9pGFjK8LGEWgNrkjs+fnG0A=";
     };
     meson-docs = fetchFromGitHub {
       name = "meson-docs";
@@ -209,7 +209,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://muon.build";
     description = "Implementation of the meson build system in C99";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ evanwporter ];
     platforms = lib.platforms.unix;
     mainProgram = "muon";
   };
