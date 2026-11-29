@@ -11,12 +11,12 @@
   ninja,
   pkg-config,
   buildPackages,
+  python3,
 
   # Build inputs
   expat,
   glib,
   libxml2,
-  python3,
 
   # Optional dependencies
   cfitsio,
@@ -90,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
+    python3
   ]
   ++ lib.optionals withDevDoc [
     gi-docgen
@@ -99,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     libxml2
     expat
-    (python3.withPackages (p: [ p.pycairo ]))
 
     # Optional dependencies
     cfitsio
