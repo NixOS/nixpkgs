@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  SDL2,
+  sdl3,
   libGL,
   cmake,
   makeWrapper,
@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation {
   pname = "nanosaur";
-  version = "1.4.4-unstable-2024-04-06";
+  version = "1.4.4-unstable-2026-04-27";
 
   src = fetchFromGitHub {
     owner = "jorio";
     repo = "nanosaur";
-    rev = "4f2612f81697a0852f63fa2ea1ac80892f8a5a9c";
-    hash = "sha256-MQmlZbsQSREAIqKXyIIOF6Psa1rqY/iUsBHpeKGekBI=";
+    rev = "29c451b8cedd2febaf0d0d6b09b678e08d42c926";
+    hash = "sha256-TbbqGF8CNI9bXr7mBZu6H4DigS2EtO66MuRtbDdxl0s=";
     fetchSubmodules = true;
   };
 
@@ -26,7 +26,7 @@ stdenv.mkDerivation {
     makeWrapper
   ];
   buildInputs = [
-    SDL2
+    sdl3
     libGL
   ];
 
