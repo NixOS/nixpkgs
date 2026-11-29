@@ -540,6 +540,13 @@ lib.mapAttrs mkLicense (
       fullName = "Detection Rule License 1.0";
     };
 
+    dsal = {
+      fullName = "Dragonfly Source-Available License";
+      url = "https://github.com/dragonflydb/dragonfly/blob/v2.1/LICENSE.md";
+      free = false;
+      redistributable = false;
+    };
+
     dtoa = {
       spdxId = "dtoa";
       fullName = "dtoa License";
