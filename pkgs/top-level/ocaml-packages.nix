@@ -583,9 +583,7 @@ let
 
         either = callPackage ../development/ocaml-modules/either { };
 
-        elina = callPackage ../development/ocaml-modules/elina {
-          stdenv = pkgs.gcc13Stdenv;
-        };
+        elina = callPackage ../development/ocaml-modules/elina { };
 
         eliom = callPackage ../development/ocaml-modules/eliom { };
 
