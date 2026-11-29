@@ -141,6 +141,10 @@ stdenv.mkDerivation {
 
   postPatch = ''
     chmod +x helio/blaze.sh
+
+    # xxhash 0.8.4 moved cmake_unofficial/ to build/cmake/
+    substituteInPlace helio/cmake/third_party.cmake \
+      --replace-fail "SOURCE_SUBDIR cmake_unofficial" "SOURCE_SUBDIR build/cmake"
   '';
 
   preConfigure = ''
