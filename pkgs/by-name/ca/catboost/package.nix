@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "catboost";
   version = "1.2.10";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "catboost";
     repo = "catboost";
