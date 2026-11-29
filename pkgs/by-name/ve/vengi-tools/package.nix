@@ -138,7 +138,10 @@ stdenv.mkDerivation (finalAttrs: {
       lib.licenses.mit
       lib.licenses.cc-by-sa-30
     ];
-    maintainers = with lib.maintainers; [ fgaz ];
+    maintainers = with lib.maintainers; [
+      fgaz
+      iedame
+    ];
     platforms = lib.platforms.all;
   };
 })
