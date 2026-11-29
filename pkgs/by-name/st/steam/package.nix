@@ -59,6 +59,10 @@ let
             networkmanager # not documented, used for network status things in Big Picture
             libcap # not documented, required by srt-bwrap
 
+            # not documented, used by Remote Play Together client (~/.steam/bin64/streaming_client)
+            libxtst
+            libvdpau
+
             # crashes on startup if it can't find libx11 locale files
             (pkgs.runCommand "xorg-locale" { } ''
               mkdir -p $out
