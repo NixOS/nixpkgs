@@ -54,7 +54,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wesnoth${suffix}";
-  version = if enableDevel then "1.19.29" else "1.18.8";
+  version = if enableDevel then "1.19.30" else "1.18.8";
 
   src = fetchFromGitHub {
     owner = "wesnoth";
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash =
       if enableDevel then
-        "sha256-z2z0CZUMAwOiPgin69aEWXQkSqJHg9Y5pzSsTYUtSGo="
+        "sha256-t9BiHlAkjt1wdAudHpDOk+QbKfzzaZLwzbaPTqWQyeo="
       else
         "sha256-Tgp3y120j5nqoBrDo7D9C0FcVO3TH5lf+/SoCjR+ikc=";
   };
