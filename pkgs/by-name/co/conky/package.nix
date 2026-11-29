@@ -136,7 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional ncursesSupport ncurses
   ++ lib.optionals x11Support [
     freetype
-    libxfixes
     libice
     libx11
     libxext
