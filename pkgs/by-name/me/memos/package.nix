@@ -14,12 +14,12 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "memos";
-  version = "0.31.0";
+  version = "26.11.3";
   src = fetchFromGitHub {
     owner = "usememos";
     repo = "memos";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-O6r+M+T6zDr9getunGgNSXJlmt3ZsSwTCYoSpVgDcM4=";
+    rev = finalAttrs.version;
+    hash = "sha256-HuBKWmXUPxYSDoqb/o8d2FJxv1JkuvWHG9/CEW3rw00=";
   };
 
   memos-web = stdenvNoCC.mkDerivation (finalWebAttrs: {
@@ -30,7 +30,7 @@ buildGo127Module (finalAttrs: {
       inherit pnpm;
       sourceRoot = "${finalWebAttrs.src.name}/web";
       fetcherVersion = 4;
-      hash = "sha256-GkLRGTefn85bZ652/sW4xrBHZ6QsVn/cTBb7UoU8UQQ=";
+      hash = "sha256-O/eSTfkCln6DZdVnN4b9wnTxsEI840ps1gdbkkEWh3Y=";
     };
     pnpmRoot = "web";
     nativeBuildInputs = [
@@ -50,7 +50,7 @@ buildGo127Module (finalAttrs: {
     '';
   });
 
-  vendorHash = "sha256-AJkTk34kYa2I24F+naj9GX8b2YYhqTuK6i9MvDUoBU0=";
+  vendorHash = "sha256-YAB0wH4fDdHUIfhUdJ7A5becxLNYBwolOHi+uyWtPlE=";
 
   ldflags = [
     "-X github.com/usememos/memos/internal/version.Version=${finalAttrs.version}"
@@ -61,15 +61,14 @@ buildGo127Module (finalAttrs: {
     cp -r ${finalAttrs.memos-web} server/frontend/dist
   '';
 
-  checkFlags =
-    let
-      skippedTests = [
-        "TestEntrypointDoesNotLoopWhenTargetUIDIsRoot" # requires root
-        "TestUserWebhookSigningSecretLifecycle" # requires internet access for example.com
-        "TestDetectAttachmentMimeType" # REMOVE NEXT RELEASE: bug in test, fixed by https://github.com/usememos/memos/pull/6353
-      ];
-    in
-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+  skippedTests = [
+    "TestEntrypointDoesNotLoopWhenTargetUIDIsRoot" # requires root
+    "TestUserWebhookSigningSecretLifecycle" # requires internet access for example.com
+    "TestDevelopmentVersion" # git commit release tests (not usefull)
+    "TestPreviousReleaseImage" # git tag checks various versions (not usefull)
+  ];
+
+  checkFlags = [ "-skip=^${builtins.concatStringsSep "$|^" finalAttrs.skippedTests}$" ];
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
