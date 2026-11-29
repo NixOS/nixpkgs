@@ -19,7 +19,6 @@ stdenv.mkDerivation {
     __structuredAttrs
     enableParallelBuilding
     hardeningDisable
-    installFlags
     depsBuildBuild
     nativeBuildInputs
     makeFlags
@@ -42,6 +41,14 @@ stdenv.mkDerivation {
     # `MAKEFLAGS`.
     "MAKE=$(MAKE_COMMAND) --assume-old=vmlinux${lib.optionalString stdenv.hostPlatform.isx86 " --assume-old=vmlinux.unstripped"}"
   ];
+
+  installFlags =
+    kernel.installFlags
+    ++ lib.optionals stdenv.hostPlatform.isRiscV [
+      # See KBUILD_IMAGE override in ./build.nix for why.
+      # Set again because target might be different.
+      "KBUILD_IMAGE=arch/riscv/boot/${target}"
+    ];
 
   installTargets = [ (kernel.installTargetFor target) ];
 
