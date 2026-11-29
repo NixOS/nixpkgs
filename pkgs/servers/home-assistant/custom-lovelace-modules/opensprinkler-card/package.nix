@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  fetchurl,
+  nix-update-script,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -28,6 +28,8 @@ buildNpmPackage (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Home Assistant card for collecting OpenSprinkler status";
