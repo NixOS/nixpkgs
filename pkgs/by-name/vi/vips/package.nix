@@ -51,6 +51,9 @@
     && !stdenv.hostPlatform.isFreeBSD
     && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
 
+  # Check inputs
+  bc,
+
   # passthru
   testers,
   nix-update-script,
@@ -75,12 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libvips";
     repo = "libvips";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Phw1eTZM9JSo200buW4AWCQnWwOWtnPeK3VuCWWgfp8=";
-    # Remove unicode file names which leads to different checksums on HFS+
-    # vs. other filesystems because of unicode normalisation.
-    postFetch = ''
-      rm -r $out/test/test-suite/images/
-    '';
+    hash = "sha256-/5EcYcDuqZt8WXL5934o9ajdfD7E3tBGr+MYsvHM8sM=";
   };
 
   postPatch = ''
@@ -147,6 +145,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
   ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
+
+  doCheck = true;
+  nativeCheckInputs = [ bc ];
 
   postFixup = ''
     moveToOutput "share/doc" "$devdoc"
