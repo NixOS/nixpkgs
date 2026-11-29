@@ -382,4 +382,6 @@ with lib;
       proxmox.qemuExtraConf.${cfg.cloudInit.device} =
         "${cfg.cloudInit.defaultStorage}:vm-9999-cloudinit,media=cdrom";
     };
+
+  meta.maintainers = [ lib.maintainers.illustris ];
 }
