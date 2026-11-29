@@ -40,7 +40,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Launch4j does not publish the Linux workdir artifact selected on aarch64.
     # Nixpkgs only needs the cross-platform jar, so remove the Windows exe task.
     ./remove-launch4j.patch
-  ];
+  ]
+  # the app bundle plugin looks up /usr/libexec/java_home when applied on macOS,
+  # nixpkgs only builds the jar
+  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ./remove-macappbundle.patch ];
 
   nativeBuildInputs = [
     gradle
@@ -50,6 +53,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
     data = ./deps.json;
+  };
+
+  # gradle's mitm-cache proxy and daemon listen on localhost
+  __darwinAllowLocalNetworking = true;
+  # Java's dual-stack sockets prevent Gradle from connecting to its daemon
+  # inside the Darwin sandbox
+  env = lib.optionalAttrs stdenvNoCC.hostPlatform.isDarwin {
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
   };
 
   doCheck = true;
@@ -64,17 +75,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   installPhase =
     let
-      runtimeLibraries = [
-        libglvnd
-        libpulseaudio
-        udev
-        libx11
-        libxcursor
-        libxxf86vm
-      ]
-      ++ lib.optional gamemodeSupport gamemode.lib
-      ++ lib.optional textToSpeechSupport flite
-      ++ additionalLibs;
+      runtimeLibraries =
+        lib.optionals stdenvNoCC.hostPlatform.isLinux [
+          libglvnd
+          libpulseaudio
+          udev
+          libx11
+          libxcursor
+          libxxf86vm
+        ]
+        ++ lib.optional gamemodeSupport gamemode.lib
+        ++ lib.optional textToSpeechSupport flite
+        ++ additionalLibs;
     in
     ''
       runHook preInstall
@@ -103,7 +115,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     '';
 
   meta = {
-    broken = stdenvNoCC.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/issues/356259
     changelog = "https://github.com/ATLauncher/ATLauncher/blob/v${finalAttrs.version}/CHANGELOG.md";
     description = "Simple and easy to use Minecraft launcher which contains many different modpacks for you to choose from and play";
     downloadPage = "https://atlauncher.com/downloads";
