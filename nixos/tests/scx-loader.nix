@@ -16,6 +16,7 @@
       bpfland.configuration.services.scx-loader.config.default_sched = "scx_bpfland";
       cake.configuration.services.scx-loader.config.default_sched = "scx_cake";
       cosmos.configuration.services.scx-loader.config.default_sched = "scx_cosmos";
+      eevdf.configuration.services.scx-loader.config.default_sched = "scx_eevdf";
       flash.configuration.services.scx-loader.config.default_sched = "scx_flash";
       flow.configuration.services.scx-loader.config.default_sched = "scx_flow";
       forge.configuration.services.scx-loader.config.default_sched = "scx_forge";
@@ -23,7 +24,6 @@
       mlfq.configuration.services.scx-loader.config.default_sched = "scx_mlfq";
       p2dq.configuration.services.scx-loader.config.default_sched = "scx_p2dq";
       pandemonium.configuration.services.scx-loader.config.default_sched = "scx_pandemonium";
-      rustland.configuration.services.scx-loader.config.default_sched = "scx_rustland";
       rusty.configuration.services.scx-loader.config.default_sched = "scx_rusty";
       tickless.configuration.services.scx-loader.config.default_sched = "scx_tickless";
     };
@@ -35,6 +35,7 @@
         "bpfland",
         "cake",
         "cosmos",
+        "eevdf",
         "flash",
         "flow",
         "forge",
@@ -42,7 +43,6 @@
         "mlfq",
         "p2dq",
         "pandemonium",
-        "rustland",
         "rusty",
         "tickless",
     ]
