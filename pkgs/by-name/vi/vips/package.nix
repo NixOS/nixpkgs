@@ -47,7 +47,8 @@
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withDevDoc ?
-    !stdenv.hostPlatform.isDarwin
+    withIntrospection
+    && !stdenv.hostPlatform.isDarwin
     && !stdenv.hostPlatform.isFreeBSD
     && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
 
@@ -89,10 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook-xsl-nons
-    gobject-introspection
     meson
     ninja
     pkg-config
+  ]
+  ++ lib.optionals withIntrospection [
+    gobject-introspection
   ]
   ++ lib.optionals withDevDoc [
     gi-docgen
