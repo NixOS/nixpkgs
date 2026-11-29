@@ -209,7 +209,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://muon.build";
     description = "Implementation of the meson build system in C99";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ evanwporter ];
     platforms = lib.platforms.unix;
     mainProgram = "muon";
   };
