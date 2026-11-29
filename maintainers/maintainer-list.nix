@@ -8869,6 +8869,11 @@
     name = "Alexandre Iooss";
     keys = [ { fingerprint = "2D37 1AD2 7E2B BC77 97E1  B759 6C79 278F 3FCD CC02"; } ];
   };
+  erencanucarr = {
+    github = "erencanucarr";
+    githubId = 116668477;
+    name = "Eren Can Ucar";
+  };
   ereslibre = {
     email = "ereslibre@ereslibre.es";
     matrix = "@ereslibre:matrix.org";
