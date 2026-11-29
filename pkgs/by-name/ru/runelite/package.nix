@@ -16,7 +16,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "runelite";
-  version = "2.8.0";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "runelite";
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     # native/{dropt,sajson} for the macOS launcher
     fetchSubmodules = true;
-    hash = "sha256-obT2/n8RFz2TK0GHv4eD+VUann1Xa+JaHgYTtw1Gn4I=";
+    hash = "sha256-A56iTA8SUUv5y8TtHWbhfmApZaS/ZlhHN5eoDAmd0NM=";
   };
 
   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
