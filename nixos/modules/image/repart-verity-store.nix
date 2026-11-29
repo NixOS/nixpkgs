@@ -11,6 +11,12 @@ let
 
   verityMatchKey = "store";
 
+  # /usr is read-only, so /usr/bin/sh has to be in the image.
+  usrBin = pkgs.runCommand "verity-store-usr-bin" { } ''
+    mkdir -p $out
+    ln -s ${config.environment.binsh} $out/sh
+  '';
+
   # TODO: make these and other arch mappings available from systemd-lib for example
   partitionTypes = {
     usr =
@@ -89,6 +95,9 @@ in
       };
     };
 
+    environment.createBinSh = lib.mkDefault false;
+    environment.createUsrBinEnv = lib.mkDefault false;
+
     fileSystems."/nix/store" = lib.mkDefault {
       device = "/usr/nix/store";
       fsType = "none";
@@ -106,7 +115,13 @@ in
       };
       # dm-verity data partition that contains the nix store
       ${cfg.partitionIds.store} = {
-        storePaths = [ config.system.build.toplevel ];
+        storePaths = [
+          config.system.build.toplevel
+        ]
+        ++ lib.optional (config.environment.binsh != null) usrBin;
+        contents = lib.optionalAttrs (config.environment.binsh != null) {
+          "/bin".source = usrBin;
+        };
         repartConfig = {
           Type = lib.mkDefault partitionTypes.usr;
           Verity = "data";
