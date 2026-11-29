@@ -2561,6 +2561,8 @@ let
         };
       };
 
+      jeanp413.open-remote-ssh = callPackage ./jeanp413.open-remote-ssh { };
+
       jebbs.plantuml = callPackage ./jebbs.plantuml { };
 
       jeff-hykin.better-nix-syntax = buildVscodeMarketplaceExtension {
