@@ -6,6 +6,7 @@
   # Native build inputs
   gi-docgen,
   gobject-introspection,
+  installShellFiles,
   meson,
   ninja,
   pkg-config,
@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
+    installShellFiles
     meson
     ninja
     pkg-config
@@ -151,6 +153,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   nativeCheckInputs = [ bc ];
+
+  postInstall = ''
+    installShellCompletion --bash --name vips ../completions/vips-completion.bash
+  '';
 
   postFixup = ''
     moveToOutput "share/doc" "$devdoc"
