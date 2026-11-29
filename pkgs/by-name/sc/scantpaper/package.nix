@@ -43,14 +43,14 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "scantpaper";
-  version = "4.0.4";
+  version = "4.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "carygravel";
     repo = "scantpaper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kr5Bwc06+B7PPFd9JLitFVB/vpC5ucjdtYz4gwCcUPY=";
+    hash = "sha256-ZJSl2W8tDu/SPfiyptt9WCqyndxJeiVk91/E16h98Zw=";
   };
 
   dontWrapGApps = true;
@@ -59,10 +59,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   '';
 
   postPatch = ''
-    # `test_qbfox_fc_match_fallback` assumes `/usr/share/fonts/truetype/`
-    # exists with a handful of fonts in it. This one font is enough to make
-    # the test happy.
+    # scantpaper hardcodes `/usr/share/fonts/` in a few places.
+    # Patching it works, but is annoying as they keep adding new tests with that.
+    # We've asked upstream for help with this here: <https://github.com/carygravel/scantpaper/issues/112>.
     substituteInPlace src/scantpaper/tests/test_conftest_helpers.py \
+      --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
+    substituteInPlace src/scantpaper/tests/test_1111_save_pdf.py \
       --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
   '';
 
@@ -90,9 +92,22 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   disabledTestPaths = [
-    # In nixpkgs, we only want to test the functionality of a package,
-    # not coverage, formatting, or type checking.
-    "dev/tests/test_check_test_coverage.py"
+    # Skip the dev tests, they test things like agentic coding infrastructure,
+    # coverage, formatting, and type checking, none of which we want to test
+    # in nixpkgs. We only want to test the functionality of a package, which is
+    # covered by the other tests.
+    "dev/tests"
+    # More agentic stuff. Brings in more dependencies,
+    # not worth testing.
+    "src/scantpaper/tests/test_openspec_specs.py"
+    # These tests stomp on the PYTHONPATH [0], and thus aren't able to find any dependencies.
+    # This presumably works upstream because they discover their dependencies because they're
+    # in a virtual environment. Not sure if they'd be interested in hearing about nixpkgs's quirks here.
+    # Just skip this test file. These tests are pretty meta: they're not testing anything about
+    # scantpaper, they're confirming that the fail-on-skip feature works.
+    # Ideally that would live in a separate project.
+    # [0]: https://github.com/carygravel/scantpaper/blob/v4.0.5/src/scantpaper/tests/test_fail_on_skip.py#L413
+    "src/scantpaper/tests/test_fail_on_skip.py"
   ];
 
   nativeCheckInputs =
@@ -111,6 +126,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       appstream # Provides `appstreamcli` used by `test_appstream_validate`.
     ]
     ++ runtimeExecDeps;
+
+  pytestFlags = [
+    # By default, scantpaper skips some tests that it can tell won't run in the
+    # current environment. We'd rather run all the tests! This knob ensures we do.
+    "--fail-on-skip"
+  ];
 
   preInstallCheck = ''
     # Some tests exercise gtk code that expects to find the relevant gsettings schemas.
