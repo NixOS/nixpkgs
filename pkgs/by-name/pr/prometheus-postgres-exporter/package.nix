@@ -7,16 +7,16 @@
 
 buildGoModule rec {
   pname = "postgres_exporter";
-  version = "0.21.0";
+  version = "0.21.1";
 
   src = fetchFromGitHub {
     owner = "prometheus-community";
     repo = "postgres_exporter";
     rev = "v${version}";
-    sha256 = "sha256-04w7hr0p0Zh9IiuqYEELIWbRNu9j2HrybjQPVI37uKg=";
+    sha256 = "sha256-gX/8KEROLVLe3t3uewsUg5Rz/iExWPiqSVcwfYVaF2Y=";
   };
 
-  vendorHash = "sha256-PGcnhJkFf0+jyjsJ4ebxR2hM1LGcNzyAWOsqWuPudTU=";
+  vendorHash = "sha256-C/Jk6ZxLGpUI4Kyc0mwokSksNYMqj4zhZkGyzNwJFic=";
 
   ldflags =
     let
