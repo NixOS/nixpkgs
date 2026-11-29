@@ -11,6 +11,8 @@ buildGoModule (finalAttrs: {
   pname = "obfs4";
   version = "0.10.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitLab {
     domain = "gitlab.torproject.org";
     group = "tpo";
