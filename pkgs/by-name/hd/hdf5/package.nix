@@ -53,7 +53,7 @@ let
   enableStatic = stdenv.hostPlatform.isStatic;
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.2.0-unstable-2026-11-04";
+  version = "2.3.0";
   pname =
     "hdf5"
     + lib.optionalString cppSupport "-cpp"
@@ -64,8 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "HDFGroup";
     repo = "hdf5";
-    rev = "3447b0b751c346c14098a2d72d2f2aec38c8b8a0";
-    hash = "sha256-JwEfwMn4CmLPI/4T41U4h4FaFMegYOcZwb2MU4klCQ8=";
+    rev = finalAttrs.version;
+    hash = "sha256-0G5TOs20FxaoTsbZ/KMLp/T/b4f771j3QQmysjHZjtI=";
   };
 
   __structuredAttrs = true;
