@@ -66,6 +66,10 @@ let
       hash = "sha256-iH5O1kneYzoHpzbfgrJc/8gVr57CNX3/xpwel4ueNqE=";
     };
 
+    patches = [
+      ./vendor-fixes.patch
+    ];
+
     postPatch = ''
       # Remove vendored Windows PE binaries
       # Note: These are unused but make the package unreproducible.
