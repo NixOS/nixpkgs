@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "slidev-cli";
-  version = "53.2.0";
+  version = "53.2.1";
 
   src = fetchFromGitHub {
     owner = "slidevjs";
     repo = "slidev";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tcq45e8Taiw3pz+HNtoy8iE74q8O1zb+r3sqZ5RKoag=";
+    hash = "sha256-iEw9zi1X2kWcIpwf0CkjAEhoQHGDuISYw+h6bEAqdw0=";
   };
 
   postPatch = ''
