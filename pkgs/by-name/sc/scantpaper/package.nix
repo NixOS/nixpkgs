@@ -2,6 +2,7 @@
   lib,
   python3,
   fetchFromGitHub,
+  fetchpatch,
   wrapGAppsHook4,
 
   # libs
@@ -18,7 +19,6 @@
 
   # tests
   appstream,
-  dejavu_fonts,
   writableTmpDirAsHomeHook,
   xvfb,
   imagemagickBig,
@@ -59,19 +59,17 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-ZJSl2W8tDu/SPfiyptt9WCqyndxJeiVk91/E16h98Zw=";
   };
 
+  patches = [
+    (fetchpatch {
+      name = "✅ make the test font configurable";
+      url = "https://github.com/carygravel/scantpaper/commit/a23f2ba867398bac427f60bd3ca8a4c37bd67257.patch";
+      hash = "sha256-cOW1TGBpTqmP+ZrL1mEL+a4cW0rUge308FAah6lZ5wk=";
+    })
+  ];
+
   dontWrapGApps = true;
   preFixup = ''
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-  '';
-
-  postPatch = ''
-    # scantpaper hardcodes `/usr/share/fonts/` in a few places.
-    # Patching it works, but is annoying as they keep adding new tests with that.
-    # We've asked upstream for help with this here: <https://github.com/carygravel/scantpaper/issues/112>.
-    substituteInPlace src/scantpaper/tests/test_conftest_helpers.py \
-      --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
-    substituteInPlace src/scantpaper/tests/test_1111_save_pdf.py \
-      --replace-fail "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" "${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
   '';
 
   build-system = with python3.pkgs; [
