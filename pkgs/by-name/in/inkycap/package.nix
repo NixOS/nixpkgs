@@ -28,7 +28,7 @@ assert (builtins.compareVersions requiredTinymistVersion tinymist.version) <= 0;
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "inkycap";
-  version = "26.10.8";
+  version = "26.11.4";
   __structuredAttrs = true;
 
   src = fetchFromForgejo {
@@ -36,13 +36,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "InkyCap";
     repo = "app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9+VvDR9bq2PD4n6k2eGN/9g8EpXpiT5402gRaP4ZuLc=";
+    hash = "sha256-F6uNfhQw0YzkdhGw0deWN3ne58i2cVGv2rgcvTBVXOI=";
   };
 
   cargoRoot = "src-tauri";
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src cargoRoot;
-    hash = "sha256-RiIKrRH71DDo2dy0EdXys/CB7wM3hLYCb+FZRl8Lsv8=";
+    hash = "sha256-QyqANZusbzRbTJ4Cx0mXJRYKrN23qjoYztfmdG+oNqs=";
   };
   buildAndTestSubdir = "src-tauri";
 
@@ -86,7 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pname = "inkycap-frontend";
     inherit (finalAttrs) version src;
 
-    npmDepsHash = "sha256-MAFqX8nNW9qFAQp/db0k1OUULwlT8AtP0COz/N6r8qY=";
+    npmDepsHash = "sha256-XLMtCoXD07DXrAf451KeYCz8lnsfgd/ZEK14I3Pz0hk=";
 
     # The npm hook installs with `npm ci --ignore-scripts`, so the
     # postinstall script (patch-package) never runs. Apply the patches
