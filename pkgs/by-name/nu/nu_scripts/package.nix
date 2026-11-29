@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "nu_scripts";
-  version = "0-unstable-2026-10-23";
+  version = "0-unstable-2026-11-21";
 
   src = fetchFromGitHub {
     owner = "nushell";
     repo = "nu_scripts";
-    rev = "ce434708a3d55a2ee0112330a191dec83a35d617";
-    hash = "sha256-uFddCJp620/9cKDvm6okTke5KSs6VwgduGuk1THNksA=";
+    rev = "9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10";
+    hash = "sha256-fmqsDDtvHYPl72LA/pYJ9tWEUjQtHxA/U8m/OQnVhYQ=";
   };
 
   nativeBuildInputs = [ installAgentSkills ];
