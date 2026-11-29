@@ -4666,6 +4666,12 @@
     github = "c4f3z1n";
     githubId = 22820003;
   };
+  C4N-6 = {
+    name = "Can Pekkan";
+    email = "pekkan.ct@gmail.com";
+    github = "C4N-6";
+    githubId = 82795828;
+  };
   c4patino = {
     name = "Ceferino Patino";
     email = "c4patino@gmail.com";
@@ -14987,6 +14993,12 @@
     githubId = 168290368;
     email = "luuk.machielse@gmail.com";
   };
+  kaayzouee = {
+    name = "Andre";
+    email = "kaayzouee@gmail.com";
+    github = "kaayzouee";
+    githubId = 193052566;
+  };
   kachick = {
     email = "kachick1@gmail.com";
     github = "kachick";
@@ -19775,6 +19787,11 @@
     githubId = 54669781;
     keys = [ { fingerprint = "293B 93D8 A471 059F 85D7  16A6 5BA9 2099 D9BE 2DAA"; } ];
   };
+  MishowHD = {
+    name = "Giacomo Di Clerico";
+    github = "MishowHD";
+    githubId = 84620724;
+  };
   mishushakov = {
     email = "mish@e2b.dev";
     github = "mishushakov";
@@ -23785,6 +23802,11 @@
     email = "felix.plamper@tuta.io";
     github = "plamper";
     githubId = 59016721;
+  };
+  Plarpoon = {
+    name = "Alessandro Suha";
+    github = "Plarpoon";
+    githubId = 40299833;
   };
   PlasmaPower = {
     name = "Lee Bousfield";
@@ -28816,12 +28838,6 @@
     githubId = 32478597;
     name = "Subin Kim";
   };
-  sugar700 = {
-    email = "sugar@sugar.lgbt";
-    github = "sugar700";
-    githubId = 1297598;
-    name = "sugar";
-  };
   suhr = {
     email = "suhr@i2pmail.org";
     github = "suhr";
@@ -31286,8 +31302,8 @@
     email = "xor@vavakado.xyz";
     github = "vavakado";
     githubId = 80159210;
-    name = "Vladimir Rubin";
-    matrix = "@vavakado:imagisphe.re";
+    name = "Kiran Rubin";
+    matrix = "@vavakado:federated.nexus";
     keys = [ { fingerprint = "A054 0374 CD37 2C71 FE6D  E0CF CAB7 4472 7F36 B524"; } ];
   };
   vbgl = {
