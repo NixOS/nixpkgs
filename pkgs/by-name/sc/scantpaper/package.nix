@@ -146,7 +146,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     description = "GUI to produce PDFs or DjVus from scanned documents";
     homepage = "https://github.com/carygravel/scantpaper";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ euxane ];
+    maintainers = with lib.maintainers; [ jfly ];
     platforms = lib.platforms.linux;
     mainProgram = "scantpaper";
   };
