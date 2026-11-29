@@ -155,6 +155,32 @@ def mk_veth(
             run_ip("link", "delete", host_intf_name)
 
 
+def move_to_own_cgroup(container_name: str) -> None:
+    """
+    Move the process to cgroup `nspawn-<container_name>`.
+
+    This prevents stopping the unit from awaiting the other containers'
+    processes until timeout.
+    """
+    try:
+        with open("/proc/self/cgroup") as f:
+            own = next(line[3:].strip() for line in f if line.startswith("0::"))
+    except OSError as e:
+        logger.warning("cannot read own cgroup, stay in current cgroup: %s", e)
+        return
+    except StopIteration:
+        logger.warning("no cgroup v2 hierarchy, stay in current cgroup")
+        return
+    cgroup = Path("/sys/fs/cgroup" + own.rstrip("/")) / f"nspawn-{container_name}"
+    try:
+        cgroup.mkdir(exist_ok=True)
+        (cgroup / "cgroup.procs").write_text("0")
+    except OSError as e:
+        logger.warning(
+            "cannot move to cgroup %s, stay in current cgroup: %s", cgroup, e
+        )
+
+
 def run(
     container_name: str,
     root_dir_str: str,
@@ -172,6 +198,8 @@ def run(
     assert os.geteuid() == 0, (
         f"systemd-nspawn requires root to work. You are {os.geteuid()}"
     )
+
+    move_to_own_cgroup(container_name)
 
     root_dir = Path(root_dir_str)
 
