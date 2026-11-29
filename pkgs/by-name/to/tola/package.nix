@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       kawayww
       matthiasbeyer
+      jthulhu
     ];
   };
 })
