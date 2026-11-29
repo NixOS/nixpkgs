@@ -22,6 +22,8 @@ flutter347.buildFlutterApplication (finalAttrs: {
 
   nativeBuildInputs = [ copyDesktopItems ];
 
+  patches = [ ./disable-updates.patch ];
+
   passthru.updateScript = nix-update-script { };
 
   postInstall = ''
