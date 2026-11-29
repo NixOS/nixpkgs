@@ -37,7 +37,6 @@ buildEnv {
 
   derivationArgs = {
     inherit src;
-    strictDeps = true;
   };
 
   passthru.updateScript = unstableGitUpdater { };
