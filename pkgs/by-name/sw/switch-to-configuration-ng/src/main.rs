@@ -1013,14 +1013,19 @@ impl MigrationAction {
 }
 
 fn unit_is_active(conn: &LocalConnection, unit: &str) -> Result<bool> {
-    let unit_object_path = conn
+    // fstab entries for API file systems like /run have no mount unit.
+    let unit_object_path = match conn
         .with_proxy(
             "org.freedesktop.systemd1",
             "/org/freedesktop/systemd1",
             Duration::from_millis(5000),
         )
         .get_unit(unit)
-        .with_context(|| format!("Failed to get unit {unit}"))?;
+    {
+        Ok(path) => path,
+        Err(err) if err.name() == Some("org.freedesktop.systemd1.NoSuchUnit") => return Ok(false),
+        Err(err) => return Err(err).with_context(|| format!("Failed to get unit {unit}")),
+    };
 
     let active_state: String = conn
         .with_proxy(
