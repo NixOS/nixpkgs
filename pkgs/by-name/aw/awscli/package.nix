@@ -78,7 +78,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     homepage = "https://aws.amazon.com/cli/";
     changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-    description = "Unified tool to manage your AWS services";
+    description = "Unified tool to manage your AWS services (AWS CLI v1)";
     license = lib.licenses.asl20;
     mainProgram = "aws";
     maintainers = with lib.maintainers; [ anthonyroussel ];
