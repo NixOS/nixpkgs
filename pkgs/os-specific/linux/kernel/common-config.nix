@@ -1271,7 +1271,7 @@ let
         # Generic compression support for EFI payloads
         # Add new platforms only after they have been verified to build and boot.
         # This is unsupported on x86 due to a custom decompression mechanism.
-        EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
+        EFI_ZBOOT = lib.mkIf (with stdenv.hostPlatform; isAarch64 || isRiscV64) yes;
 
         CGROUPS = yes; # used by systemd
         FHANDLE = yes; # used by systemd
