@@ -48,7 +48,6 @@
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withDevDoc ?
     withIntrospection
-    && !stdenv.hostPlatform.isDarwin
     && !stdenv.hostPlatform.isFreeBSD
     && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
 
