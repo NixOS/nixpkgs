@@ -45,6 +45,8 @@ buildGoModule {
     vendorHash
     ;
 
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     asset-compiler
