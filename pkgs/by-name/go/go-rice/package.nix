@@ -8,6 +8,8 @@ buildGoModule (finalAttrs: {
   pname = "go-rice";
   version = "1.0.3";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "GeertJohan";
     repo = "go.rice";
