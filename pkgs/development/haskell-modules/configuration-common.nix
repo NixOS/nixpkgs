@@ -1118,6 +1118,15 @@ with haskellLib;
   # https://github.com/mchav/snappy-hs/issues/2
   snappy-hs = doJailbreak super.snappy-hs;
 
+  stm-containers = appendPatches [
+    # https://github.com/nikita-volkov/stm-containers/pull/37
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-instances-0.4";
+      url = "https://github.com/nikita-volkov/stm-containers/commit/d6cd19a51f879b2a91a0dd6aa86e3c32db3cd795.patch";
+      hash = "sha256-G3me5v2CsYgu9uKzcvFzilh06M8nmDoZxW6T+XilBKw";
+    })
+  ] super.stm-containers;
+
   # https://github.com/joeyadams/haskell-stm-delay/issues/3
   stm-delay = dontCheck super.stm-delay;
 
