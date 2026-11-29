@@ -139,6 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "pdfium" false)
     (lib.mesonEnable "nifti" false)
     (lib.mesonEnable "spng" false) # we want to use libpng
+    (lib.mesonBool "examples" false)
     (lib.mesonEnable "introspection" withIntrospection)
   ]
   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
