@@ -6,7 +6,6 @@
   # Dependencies
   c-ares,
   croncpp,
-  double-conversion,
   expected-lite,
   fast-float,
   flatbuffers_23,
@@ -14,6 +13,7 @@
   gperftools,
   gtest,
   hdrhistogram_c,
+  libstemmer,
   liburing,
   lz4,
   pcre2,
@@ -55,13 +55,13 @@
 
 let
   pname = "dragonflydb";
-  version = "1.39.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "dragonflydb";
     repo = "dragonfly";
     tag = "v${version}";
-    hash = "sha256-vLuuf3fVdVzcd06bafGiLtION6IwTnspiIJmZF9tUGg=";
+    hash = "sha256-AOSsOLsLL94Q3Nq3Xce7uXLSsSrVVM51rpcyXU6ZEpU=";
     fetchSubmodules = true;
   };
 
@@ -83,10 +83,18 @@ let
     fetchSubmodules = true;
   };
 
+  dragonbox = fetchFromGitHub {
+    owner = "jk-jeon";
+    repo = "dragonbox";
+    rev = "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44";
+    hash = "sha256-j6swuGgYGfiFcK3iqd4EKTeU92rZHKTbF5T1fcak/ko=";
+  };
+
   glog-absl = fetchFromGitHub {
     owner = "romange";
     repo = "glog";
-    rev = "Absl";
+    # Head of the Absl branch
+    rev = "a73c809385d17c37030838fe529a9f0713490502";
     hash = "sha256-68Hx3kIPgyMSdHCUpYr68Cw8V4Umtyd+4VLZc3zUb1s=";
   };
 
@@ -113,20 +121,11 @@ let
     hash = "sha256-uLNe+hLihu4wMW/wstGnYdPa2bGPC5UiNE+VyNIYY2c=";
   };
 
-  mimalloc224 = fetchFromGitHub {
+  mimalloc252 = fetchFromGitHub {
     owner = "microsoft";
     repo = "mimalloc";
-    tag = "v2.2.4";
-    hash = "sha256-+8xZT+mVEqlqabQc+1buVH/X6FZxvCd0rWMyjPu9i4o=";
-  };
-
-  # nixpkgs' libstemmer is older than the snowball release dragonfly's search
-  # module builds against, so the source is pinned and built in-tree here.
-  snowball-stemmer = fetchFromGitHub {
-    owner = "snowballstem";
-    repo = "snowball";
-    tag = "v3.0.1";
-    hash = "sha256-QPIPePddUqwpa0YMn0E7H9GZj3s2bEkJzZdXlrHeZbo=";
+    tag = "v2.5.2";
+    hash = "sha256-8tNsamwZi9CqxFXPwj0KVej7uhvG4Ih9YYzzsJyyDuU=";
   };
 
   withUnwind = !stdenv.targetPlatform.isAarch64;
@@ -160,7 +159,7 @@ stdenv.mkDerivation {
 
     # Copy add_third_party dependencies to deps-nixpkgs
     cp -r --no-preserve=mode,ownership ${croncpp.src} build/deps-nixpkgs/croncpp
-    cp -r --no-preserve=mode,ownership ${double-conversion.src} build/deps-nixpkgs/dconv
+    cp -r --no-preserve=mode,ownership ${dragonbox} build/deps-nixpkgs/dragonbox
     cp -r --no-preserve=mode,ownership ${expected-lite.src} build/deps-nixpkgs/expected
     cp -r --no-preserve=mode,ownership ${fast-float.src} build/deps-nixpkgs/fast_float
     cp -r --no-preserve=mode,ownership ${flatbuffers_23.src} build/deps-nixpkgs/flatbuffers
@@ -169,7 +168,7 @@ stdenv.mkDerivation {
     cp -r --no-preserve=mode,ownership ${liburing.src} build/deps-nixpkgs/uring
     cp -r --no-preserve=mode,ownership ${lua-dragonfly} build/deps-nixpkgs/lua
     cp -r --no-preserve=mode,ownership ${lz4.src} build/deps-nixpkgs/lz4
-    cp -r --no-preserve=mode,ownership ${mimalloc224} build/deps-nixpkgs/mimalloc224
+    cp -r --no-preserve=mode,ownership ${mimalloc252} build/deps-nixpkgs/mimalloc252
     cp -r --no-preserve=mode,ownership ${rapidjson.src} build/deps-nixpkgs/rapidjson
     cp -r --no-preserve=mode,ownership ${pugixml.src} build/deps-nixpkgs/pugixml
     cp -r --no-preserve=mode,ownership ${re-flex.src} build/deps-nixpkgs/reflex
@@ -202,7 +201,7 @@ stdenv.mkDerivation {
       if withSearch then
         ''
           cp -r --no-preserve=mode,ownership ${hnswlib-dragonfly} build/deps-nixpkgs/hnswlib
-          cp -r --no-preserve=mode,ownership ${snowball-stemmer} build/deps-nixpkgs/stemmer
+          cp -r --no-preserve=mode,ownership ${libstemmer.src} build/deps-nixpkgs/stemmer
           cp -r --no-preserve=mode,ownership ${uni-algo.src} build/deps-nixpkgs/uni-algo
         ''
       else
@@ -276,7 +275,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Modern replacement for Redis and Memcached";
     homepage = "https://dragonflydb.io/";
-    license = lib.licenses.bsl11;
+    license = lib.licenses.dsal;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       typedrat
