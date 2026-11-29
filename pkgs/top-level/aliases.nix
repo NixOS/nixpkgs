@@ -1585,6 +1585,7 @@ mapAliases {
   libXft = libxft; # Added 2026-02-06
   libXi = libxi; # Added 2026-02-06
   libXinerama = libxinerama; # Added 2026-02-06
+  libxml2Python = throw "'libxml2Python' has been removed; use 'python3Packages.libxml2' (for Python bindings) or 'libxml2' instead"; # Added 2026-11-27
   libXmu = libxmu; # Added 2026-02-06
   libXp = libxp; # Added 2026-02-06
   libXpm = libxpm; # Added 2026-02-06
@@ -2049,6 +2050,18 @@ mapAliases {
   numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
   nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
   nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
+  nvtopPackages.amd = warnAlias "'nvtopPackages.amd' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.full = warnAlias "'nvtopPackages.full' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.intel = warnAlias "'nvtopPackages.intel' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.metax = warnAlias "'nvtopPackages.metax' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.msm = warnAlias "'nvtopPackages.msm' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.nvidia = warnAlias "'nvtopPackages.nvidia' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.panfrost = warnAlias "'nvtopPackages.panfrost' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.panthor = warnAlias "'nvtopPackages.panthor' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.rockchip = warnAlias "'nvtopPackages.rockchip' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+  nvtopPackages.v3d = warnAlias "'nvtopPackages.v3d' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
   o = throw "'o' has been renamed to/replaced by 'orbiton'"; # Converted to throw 2025-10-27
   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
@@ -3380,6 +3393,7 @@ mapAliases {
   zandronum-alpha-server = throw "'zandronum-alpha-server' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
   zap-chip-gui = throw "the gui variant of zap-chip was removed as it was not really functional"; # Added 2026-05-30
   zbackup = throw "'zbackup' has been removed due to being unmaintained upstream"; # Added 2025-08-22
+  zcash = throw "'zcash' has been removed because zcashd reached end of life and was archived upstream"; # Added 2026-11-18
   zdoom = throw "'zdoom' has been removed as it was broken and unmaintained upstream. Consider using UZDoom instead."; # Added 2026-04-04
   zeal-qt5 = warnAlias "'zeal-qt5' has been removed from nixpkgs. Please use 'zeal' instead" zeal; # Added 2025-08-31
   zeal-qt6 = warnAlias "'zeal-qt6' has been renamed to 'zeal'" zeal; # Added 2025-08-31
