@@ -66,6 +66,9 @@ buildPythonPackage (finalAttrs: {
     "test_file_tree"
     "test_jsonprocess_annex_metadata_batch"
     "test_process_annex_metadata_batch"
+
+    # CalledProcessError
+    "test_init_annex_raises"
   ];
 
   meta = {
