@@ -381,6 +381,6 @@ stdenv.mkDerivation rec {
       else
         lib.platforms.gnu ++ lib.platforms.linux;
 
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ moraxyc ];
   };
 }
