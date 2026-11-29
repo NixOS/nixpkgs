@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # https://gitlab.gnome.org/GNOME/Incubator/resources/-/merge_requests/719
     ./fix-cgroup-detection.patch
   ];
 
