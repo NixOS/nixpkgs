@@ -39,9 +39,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   postPatch = ''
-    # Upstream's v2.8.0 tag still has the previous release's version
-    substituteInPlace version.txt --replace-quiet "2.6.4" "${finalAttrs.version}"
-
     # Skip downloadSass from and "download" it ourselves
     # due to https://github.com/EtienneMiret/sass-gradle-plugin
     SASS_INSTALL_DIR=".gradle/sass/quarkdown-html/${dart-sass.version}/dart-sass"
