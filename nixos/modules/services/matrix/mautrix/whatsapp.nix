@@ -5,42 +5,46 @@
   ...
 }:
 let
-  cfg = config.services.mautrix-signal;
-  dataDir = "/var/lib/mautrix-signal";
-  registrationFile = "${dataDir}/signal-registration.yaml";
+  cfg = config.services.mautrix-whatsapp;
+  dataDir = "/var/lib/mautrix-whatsapp";
+  registrationFile = "${dataDir}/whatsapp-registration.yaml";
   settingsFile = "${dataDir}/config.yaml";
-  settingsFileUnsubstituted = settingsFormat.generate "mautrix-signal-config-unsubstituted.json" cfg.settings;
+  settingsFileUnsubstituted = settingsFormat.generate "mautrix-whatsapp-config-unsubstituted.json" cfg.settings;
   settingsFormat = pkgs.formats.json { };
-  appservicePort = 29328;
+  appservicePort = 29318;
 
   # to be used with a list of lib.mkIf values
   optOneOf = lib.lists.findFirst (value: value.condition) (lib.mkIf false null);
   mkDefaults = lib.mapAttrsRecursive (n: v: lib.mkDefault v);
   defaultConfig = {
     network = {
-      displayname_template = "{{or .ProfileName .PhoneNumber \"Unknown user\"}}";
+      displayname_template = "{{or .BusinessName .PushName .Phone}} (WA)";
+      identity_change_notices = true;
+      history_sync = {
+        request_full_sync = true;
+      };
     };
     bridge = {
-      command_prefix = "!signal";
+      command_prefix = "!wa";
       relay.enabled = true;
       permissions."*" = "relay";
     };
     database = {
-      type = "sqlite3";
-      uri = "file:${dataDir}/mautrix-signal.db?_txlock=immediate";
+      type = "sqlite3-fk-wal";
+      uri = "file:${dataDir}/mautrix-whatsapp.db?_txlock=immediate";
     };
     homeserver.address = "http://localhost:8448";
     appservice = {
       hostname = "[::]";
       port = appservicePort;
-      id = "signal";
+      id = "whatsapp";
       bot = {
-        username = "signalbot";
-        displayname = "Signal Bridge Bot";
+        username = "whatsappbot";
+        displayname = "WhatsApp Bridge Bot";
       };
       as_token = "";
       hs_token = "";
-      username_template = "signal_{{.}}";
+      username_template = "whatsapp_{{.}}";
     };
     double_puppet = {
       servers = { };
@@ -65,10 +69,10 @@ let
 
 in
 {
-  options.services.mautrix-signal = {
-    enable = lib.mkEnableOption "mautrix-signal, a Matrix-Signal puppeting bridge";
+  options.services.mautrix-whatsapp = {
+    enable = lib.mkEnableOption "mautrix-whatsapp, a Matrix-WhatsApp puppeting bridge";
 
-    package = lib.mkPackageOption pkgs "mautrix-signal" { };
+    package = lib.mkPackageOption pkgs "mautrix-whatsapp" { };
 
     settings = lib.mkOption {
       apply = lib.recursiveUpdate defaultConfig;
@@ -77,7 +81,7 @@ in
       description = ''
         {file}`config.yaml` configuration as a Nix attribute set.
         Configuration options should match those described in the example configuration.
-        Get an example configuration by executing `mautrix-signal -c example.yaml --generate-example-config`
+        Get an example configuration by executing `mautrix-whatsapp -c example.yaml --generate-example-config`
         Secret tokens should be specified using {option}`environmentFile`
         instead of this world-readable attribute set.
       '';
@@ -91,14 +95,14 @@ in
         };
         database = {
           type = "postgres";
-          uri = "postgresql:///mautrix_signal?host=/run/postgresql";
+          uri = "postgresql:///mautrix_whatsapp?host=/run/postgresql";
         };
         homeserver = {
           address = "http://[::1]:8008";
           domain = "my-domain.tld";
         };
         appservice = {
-          id = "signal";
+          id = "whatsapp";
           ephemeral_events = false;
         };
         matrix.message_status_events = true;
@@ -119,8 +123,8 @@ in
       type = lib.types.nullOr lib.types.path;
       default = null;
       description = ''
-        File containing environment variables to be passed to the mautrix-signal service.
-        If an environment variable `MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET` is set,
+        File containing environment variables to be passed to the mautrix-whatsapp service.
+        If an environment variable `MAUTRIX_WHATSAPP_BRIDGE_LOGIN_SHARED_SECRET` is set,
         then its value will be used in the configuration file for the option
         `double_puppet.secrets` without leaking it to the store, using the configured
         `homeserver.domain` as key.
@@ -130,11 +134,11 @@ in
     serviceDependencies = lib.mkOption {
       type = with lib.types; listOf str;
       default =
-        (lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit)
-        ++ (lib.optional config.services.matrix-conduit.enable "conduit.service");
+        lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
+        ++ lib.optional config.services.matrix-conduit.enable "conduit.service";
       defaultText = lib.literalExpression ''
-        (optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit)
-        ++ (optional config.services.matrix-conduit.enable "conduit.service")
+        optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
+        ++ optional config.services.matrix-conduit.enable "conduit.service"
       '';
       description = ''
         List of systemd units to require and wait for when starting the application service.
@@ -144,9 +148,7 @@ in
     registerToSynapse = lib.mkOption {
       type = lib.types.bool;
       default = config.services.matrix-synapse.enable;
-      defaultText = lib.literalExpression ''
-        config.services.matrix-synapse.enable
-      '';
+      defaultText = lib.literalExpression "config.services.matrix-synapse.enable";
       description = ''
         Whether to add the bridge's app service registration file to
         `services.matrix-synapse.settings.app_service_config_files`.
@@ -156,24 +158,24 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    users.users.mautrix-signal = {
+    users.users.mautrix-whatsapp = {
       isSystemUser = true;
-      group = "mautrix-signal";
+      group = "mautrix-whatsapp";
       home = dataDir;
-      description = "Mautrix-Signal bridge user";
+      description = "Mautrix-WhatsApp bridge user";
     };
 
-    users.groups.mautrix-signal = { };
+    users.groups.mautrix-whatsapp = { };
 
     services.matrix-synapse = lib.mkIf cfg.registerToSynapse {
       settings.app_service_config_files = [ registrationFile ];
     };
     systemd.services.matrix-synapse = lib.mkIf cfg.registerToSynapse {
-      serviceConfig.SupplementaryGroups = [ "mautrix-signal" ];
+      serviceConfig.SupplementaryGroups = [ "mautrix-whatsapp" ];
     };
 
     # Note: this is defined here to avoid the docs depending on `config`
-    services.mautrix-signal.settings.homeserver = optOneOf (
+    services.mautrix-whatsapp.settings.homeserver = optOneOf (
       with config.services;
       [
         (lib.mkIf matrix-synapse.enable (mkDefaults {
@@ -186,8 +188,8 @@ in
       ]
     );
 
-    systemd.services.mautrix-signal = {
-      description = "mautrix-signal, a Matrix-Signal puppeting bridge.";
+    systemd.services.mautrix-whatsapp = {
+      description = "Mautrix-WhatsApp, a Matrix-WhatsApp puppeting bridge";
 
       wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ] ++ cfg.serviceDependencies;
@@ -208,7 +210,7 @@ in
 
         # generate the appservice's registration file if absent
         if [ ! -f '${registrationFile}' ]; then
-          ${cfg.package}/bin/mautrix-signal \
+          ${cfg.package}/bin/mautrix-whatsapp \
             --generate-registration \
             --config='${settingsFile}' \
             --registration='${registrationFile}'
@@ -217,26 +219,26 @@ in
 
         umask 0177
         # 1. Overwrite registration tokens in config
-        # 2. If environment variable MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET
+        # 2. If environment variable MAUTRIX_WHATSAPP_BRIDGE_LOGIN_SHARED_SECRET
         #    is set, set it as the login shared secret value for the configured
         #    homeserver domain.
         ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
           | .[0].appservice.hs_token = .[1].hs_token
           | .[0]
-          | if env.MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET then .double_puppet.secrets.[.homeserver.domain] = env.MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET else . end' \
+          | if env.MAUTRIX_WHATSAPP_BRIDGE_LOGIN_SHARED_SECRET then .double_puppet.secrets.[.homeserver.domain] = env.MAUTRIX_WHATSAPP_BRIDGE_LOGIN_SHARED_SECRET else . end' \
           '${settingsFile}' '${registrationFile}' > '${settingsFile}.tmp'
         mv '${settingsFile}.tmp' '${settingsFile}'
         umask $old_umask
       '';
 
       serviceConfig = {
-        User = "mautrix-signal";
-        Group = "mautrix-signal";
+        User = "mautrix-whatsapp";
+        Group = "mautrix-whatsapp";
         EnvironmentFile = cfg.environmentFile;
         StateDirectory = baseNameOf dataDir;
         WorkingDirectory = dataDir;
         ExecStart = ''
-          ${cfg.package}/bin/mautrix-signal \
+          ${cfg.package}/bin/mautrix-whatsapp \
           --config='${settingsFile}' \
           --registration='${registrationFile}'
         '';
@@ -268,7 +270,7 @@ in
   };
   meta = {
     buildDocsInSandbox = false;
-    doc = ./mautrix-signal.md;
+    doc = ./whatsapp.md;
     maintainers = with lib.maintainers; [
       pentane
       frederictobiasc
