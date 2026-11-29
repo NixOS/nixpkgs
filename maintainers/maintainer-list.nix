@@ -16166,6 +16166,12 @@
     name = "Kristoffer Longva Eriksen";
     matrix = "@krisleri:pvv.ntnu.no";
   };
+  krokosik = {
+    email = "krokosik@pm.me";
+    github = "krokosik";
+    githubId = 38408316;
+    name = "Wiktor Krokosz";
+  };
   krostar = {
     email = "alexis.destrez@pm.me";
     github = "krostar";
