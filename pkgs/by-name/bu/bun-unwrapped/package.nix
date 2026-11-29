@@ -157,7 +157,7 @@ let
     meta.sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 
-  # Keep these directories in sync with NODE_MODULE_DIRS in update.py and
+  # Keep these directories in sync with nodeModulesDirs in update.mts and
   # emitPackageInstall() calls in upstream codegen.ts.
   nodeModules = buildPackages.stdenvNoCC.mkDerivation {
     pname = "bun-node-modules";
@@ -406,12 +406,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   # macOS libicucore lacks _ubrk_clone. Use Nix ICU until Bun stops needing it.
   postFixup = lib.optionalString isDarwin ''
-    '${lib.getExe' cctools "${cctools.targetPrefix}install_name_tool"}' "$out/bin/bun" \
+    '${lib.getExe' buildPackages.cctools "${buildPackages.cctools.targetPrefix}install_name_tool"}' "$out/bin/bun" \
       -change /usr/lib/libicucore.A.dylib '${lib.getLib darwin.ICU}/lib/libicucore.A.dylib'
-    '${lib.getExe rcodesign}' sign --code-signature-flags linker-signed "$out/bin/bun"
+    '${lib.getExe buildPackages.rcodesign}' sign --code-signature-flags linker-signed "$out/bin/bun"
   '';
 
   doInstallCheck = buildPlatform.canExecute hostPlatform;
+  # wasm-streaming.test.ts starts a local Bun.serve() server in installCheckPhase.
   __darwinAllowLocalNetworking = true;
   installCheckPhase = ''
     runHook preInstallCheck
@@ -464,6 +465,7 @@ stdenv.mkDerivation (finalAttrs: {
     tests = lib.optionalAttrs (!isCross) (
       callPackages ./tests.nix {
         bun-unwrapped = finalAttrs.finalPackage;
+        llvmPackages = llvmPackages_23;
         inherit bootstrap rustcWithLibSrc cargo;
       }
     );
