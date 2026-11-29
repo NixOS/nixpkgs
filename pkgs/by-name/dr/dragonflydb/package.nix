@@ -136,6 +136,9 @@ stdenv.mkDerivation {
   patches = [
     ./external-libs.patch
     ./helio-third-party.patch
+    # CVE-2026-111279: unbounded allocation from a negative COUNT
+    # https://github.com/dragonflydb/dragonfly/pull/8653
+    ./bound-negative-count.patch
   ];
 
   postPatch = ''
