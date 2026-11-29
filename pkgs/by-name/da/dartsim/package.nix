@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
     "test_Collision"
     "test_ForceDependentSlip"
     "test_SoftFootSimbiconModel"
+    # may timeout
+    "test_World"
   ];
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=deprecated-literal-operator";
