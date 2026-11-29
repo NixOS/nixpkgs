@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tWXGyfmjgL3Oin93gOtlVHPr7YN0n5bQgc8UKvMw3qM=";
   };
 
+  __structuredAttrs = true;
   strictDeps = true;
   dontConfigure = true;
 
@@ -46,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 untcc $out/bin/untcc
+    install -Dm755 untcc "''${outputs[out]}/bin/untcc"
     runHook postInstall
   '';
 
