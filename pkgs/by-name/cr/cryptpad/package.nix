@@ -26,8 +26,8 @@
 }:
 
 let
-  version = "2025.9.0";
-  # nix version of install-onlyoffice.sh
+  version = "2026.10.1";
+  # nix version of install-office.sh
   # a later version could rebuild from sdkjs/web-apps as per
   # https://github.com/cryptpad/onlyoffice-builds/blob/main/build.sh
   onlyoffice_fetch =
@@ -123,12 +123,17 @@ let
       version = "v8.3.3.23+5";
       hash = "sha256-+53jzvmGltD1yjXAimLl8zL1V4YDc1qF1PUFSeyiUm8=";
     }
+    {
+      subdir = "v9";
+      version = "v9.3.2+3";
+      hash = "sha256-aG5lJ7dyUIZBF+fCSZES7vMZWN9XN8bhs/Ob+Yqcuzo=";
+    }
   ];
 
-  x2t_version = "v7.3+1";
+  x2t_version = "v9.3.2+3";
   x2t = fetchurl {
     url = "https://github.com/cryptpad/onlyoffice-x2t-wasm/releases/download/${x2t_version}/x2t.zip";
-    hash = "sha256-hrbxrI8RC1pBatGZ76TAiVfUbZid7+eRuXk6lmz7OgQ=";
+    hash = "sha256-n+4xtglk2BRTlr8fuZLzjqO/CZocZOlJ+kl2xcT90pA=";
   };
   x2t_install = ''
     echo "Installing x2t"
@@ -146,29 +151,20 @@ buildNpmPackage {
     owner = "cryptpad";
     repo = "cryptpad";
     tag = version;
-    hash = "sha256-C5vj8vgSzR81NJhCSlY9sEoSAQs3ckeoCrChrSTTIso=";
+    hash = "sha256-cNBIPVbLpwsjlUcQduENUQOn6bf13UZfeGBlUvNyr2w=";
     # case-insensitive file results in different hash on darwin, delete to avoid collision
     postFetch = ''
       find $out -iname "funding.json" -delete
     '';
   };
 
-  npmDepsHash = "sha256-d/2JKGdC/tgDOo4Qr/0g83lh5gW6Varr0vkZUZe+WTA=";
+  npmDepsHash = "sha256-722S1I6uKPbeMVNwF2puSJxfCKqqp+sSQfvyIUfZVIM=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
     rdfind
     unzip
     bash
-  ];
-
-  patches = [
-    # fix httpSafePort setting
-    # https://github.com/cryptpad/cryptpad/pull/1571
-    ./0001-env.js-fix-httpSafePort-handling.patch
-    # fix install-onlyyofice.sh check
-    # https://github.com/cryptpad/cryptpad/pull/2097
-    ./0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch
   ];
 
   # cryptpad build tries to write in cache dir
@@ -197,19 +193,19 @@ buildNpmPackage {
       ln -Tfs "../../node_modules/$d" "$out_cryptpad/www/components/$d"
     done
 
-    # install OnlyOffice (install-onlyoffice.sh without network)
+    # install OnlyOffice (install-office.sh without network)
     mkdir -p "$out_cryptpad/www/common/onlyoffice/dist"
     ${lib.concatMapStringsSep "\n" onlyoffice_install onlyoffice_versions}
     ${x2t_install}
-    # Run upstream's `install-onlyoffice.sh` script in `--check` mode to
+    # Run upstream's `install-office.sh` script in `--check` mode to
     # verify that we've installed the correct versions of the various
     # OnlyOffice components.
 
-    patchShebangs --build $out_cryptpad/install-onlyoffice.sh
+    patchShebangs --build $out_cryptpad/install-office.sh
     mkdir -p $out_cryptpad/onlyoffice-conf
     # Need to set this before running the check script
     echo oldest_needed_version=${oldest_needed_version} > $out_cryptpad/onlyoffice-conf/onlyoffice.properties
-    $out_cryptpad/install-onlyoffice.sh --accept-license --check --rdfind
+    $out_cryptpad/install-office.sh --accept-license --check --rdfind
 
     # cryptpad assumes it runs in the source directory and also outputs
     # its state files there, which is not exactly great for us.
