@@ -5630,13 +5630,7 @@ with pkgs;
 
   libwpd_08 = callPackage ../development/libraries/libwpd/0.8.nix { };
 
-  libxcrypt = callPackage ../development/libraries/libxcrypt {
-    fetchurl = stdenv.fetchurlBoot;
-    perl = buildPackages.perl.override {
-      enableCrypt = false;
-      fetchurl = stdenv.fetchurlBoot;
-    };
-  };
+  libxcrypt = callPackage ../development/libraries/libxcrypt { };
   libxcrypt-legacy = libxcrypt.override { enableHashes = "all"; };
 
   libxkbcommon = libxkbcommon_8;

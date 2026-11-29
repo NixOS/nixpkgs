@@ -1,15 +1,20 @@
 {
   lib,
   stdenv,
-  fetchurl,
-  perl,
+  buildPackages,
   # Update the enabled crypt scheme ids in passthru when the enabled hashes change
   enableHashes ? "strong",
   nixosTests,
   runCommand,
   python3,
 }:
-
+let
+  fetchurl = stdenv.fetchurlBoot;
+  perl = buildPackages.perl.override {
+    enableCrypt = false;
+    fetchurl = stdenv.fetchurlBoot;
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "libxcrypt";
   version = "4.5.2";
