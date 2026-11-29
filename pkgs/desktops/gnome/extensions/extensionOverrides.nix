@@ -168,6 +168,12 @@ lib.trivial.pipe super [
     ];
   }))
 
+  (patchExtension "keyboard-layout-osd@gruvery.systems" (old: {
+    meta = old.meta // {
+      maintainers = old.meta.maintainers ++ [ lib.maintainers.gruvery-systems ];
+    };
+  }))
+
   (patchExtension "lunarcal@ailin.nemui" (
     old:
     let
