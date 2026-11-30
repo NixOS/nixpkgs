@@ -191,11 +191,11 @@
     "vendorHash": "sha256-Nv9GGLIffNSVyMwCaFqsBo38gKFKFkuwU0qKyclaDRg="
   },
   "ciscodevnet_aci": {
-    "hash": "sha256-OuoW4Ta05quBtFszluclX348nHPUF+RUta9pMB+Xar8=",
+    "hash": "sha256-upJusQDK5YKE+gZMV1U0bRPGMAzPauwPpZsDX8r2rco=",
     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
     "owner": "CiscoDevNet",
     "repo": "terraform-provider-aci",
-    "rev": "v2.21.0",
+    "rev": "v2.22.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
