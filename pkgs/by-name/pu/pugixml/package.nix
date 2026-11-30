@@ -5,6 +5,7 @@
   cmake,
   check,
   validatePkgConfig,
+  testers,
   shared ? false,
 }:
 
@@ -38,11 +39,23 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i -e '/PUGIXML_HAS_LONG_LONG/ s/^\/\///' src/pugiconfig.hpp
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests = {
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   meta = {
     description = "Light-weight, simple and fast XML parser for C++ with XPath support";
     homepage = "https://pugixml.org";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ pSub ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "pugixml" ];
+    cmakeConfigModules = [ "pugixml" ];
   };
 })
