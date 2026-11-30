@@ -3,6 +3,7 @@
   fetchPypi,
   python3Packages,
   extraPackages ? ps: [ ],
+  nixosTests,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -46,9 +47,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "supybot"
   ];
 
-  passthru.PYTHONPATH = python3Packages.makePythonPath (
-    finalAttrs.passthru.dependencies ++ (extraPackages python3Packages)
-  );
+  passthru = {
+    PYTHONPATH = python3Packages.makePythonPath (
+      finalAttrs.passthru.dependencies ++ (extraPackages python3Packages)
+    );
+    tests = {
+      inherit (nixosTests) limnoria;
+    };
+  };
 
   meta = {
     description = "Multipurpose Python IRC bot, designed for flexibility and robustness.";
