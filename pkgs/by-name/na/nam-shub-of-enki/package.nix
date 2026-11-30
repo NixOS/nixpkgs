@@ -44,22 +44,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cargoHash = "sha256-Askh1l/tt32JoWuwjE3vKy1/5q20v/5B/PlPQTTX2pA=";
   };
 
-  nativeBuildInputs =
-    let
-      emacs' = (emacsPackagesFor emacs).emacsWithPackages (
-        epkgs:
-        (with epkgs; [
-          org-roam
-          ox-hugo
-          projectile
-        ])
-      );
-    in
-    [
-      just
-      emacs'
-      finalAttrs.pgpgpg
-    ];
+  emacs = (emacsPackagesFor emacs).emacsWithPackages (
+    epkgs:
+    (with epkgs; [
+      org-roam
+      ox-hugo
+      projectile
+    ])
+  );
+
+  nativeBuildInputs = [
+    just
+    finalAttrs.emacs
+    finalAttrs.pgpgpg
+  ];
 
   nativeCheckInputs = [ iocaine ];
 
