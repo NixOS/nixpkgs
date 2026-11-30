@@ -59,7 +59,10 @@ stdenv.mkDerivation {
     homepage = "https://jorio.itch.io/mightymike";
     license = lib.licenses.cc-by-nc-sa-40;
     mainProgram = "MightyMike";
-    maintainers = with lib.maintainers; [ nateeag ];
+    maintainers = with lib.maintainers; [
+      iedame
+      nateeag
+    ];
     platforms = lib.platforms.linux;
   };
 }
