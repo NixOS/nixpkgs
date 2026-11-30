@@ -9,13 +9,13 @@
 }:
 buildNpmPackage rec {
   pname = "factoriolab";
-  version = "4.16.5";
+  version = "4.16.11";
 
   src = fetchFromGitHub {
     owner = "factoriolab";
     repo = "factoriolab";
     tag = "v${version}";
-    hash = "sha256-Xn3qOLIlts6O6pkwOILvaNYMzG55Sv8WAG2LSAqB3ok=";
+    hash = "sha256-MAAHkotob7iJprflI3XvV7v9b6MTbVzA7TYGBBAdQP8=";
     fetchLFS = true;
   };
   nativeBuildInputs = [
