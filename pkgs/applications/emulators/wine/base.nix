@@ -72,19 +72,11 @@ let
 
   toBuildInputs = pkgArches: archPkgs: lib.concatLists (map archPkgs pkgArches);
 
-  setupHookDarwin = makeSetupHook {
-    name = "darwin-mingw-hook";
-    substitutions = {
-      darwinSuffixSalt = stdenv.cc.suffixSalt;
-      mingwGccsSuffixSalts = map (gcc: gcc.suffixSalt) mingwGccs;
-    };
-    meta.license = lib.licenses.mit;
-  } ./setup-hook-darwin.sh;
-
   # Building Wine with these flags isn't supported on Darwin. Using any of them will result in an evaluation failures
   # because they will put Darwin in `meta.badPlatforms`.
   badPlatforms = lib.optional (
     !mingwSupport
+    || lib.versionOlder version "11.23"
     || alsaSupport
     || cairoSupport
     || dbusSupport
@@ -98,7 +90,7 @@ let
     || waylandSupport
     || x11Support
     || xineramaSupport
-  ) "x86_64-darwin";
+  ) "aarch64-darwin";
 
   # Staging patches (from src.staging when useStaging is true)
   stagingPatches = src.staging or null;
@@ -147,9 +139,7 @@ stdenv.mkDerivation (
         pkg-config
       ]
       ++ lib.optional gettextSupport gettext
-      ++ lib.optionals mingwSupport (
-        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
-      );
+      ++ lib.optionals mingwSupport mingwGccs;
 
     buildInputs =
       lib.optionals useStaging (
@@ -171,7 +161,12 @@ stdenv.mkDerivation (
           pkgs.libunwind
         ]
         ++ lib.optional stdenv.hostPlatform.isLinux pkgs.libcap
-        ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.libinotify-kqueue
+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
+          pkgs.libinotify-kqueue
+          # Wine for aarch64-darwin requires at least macOS 27.
+          pkgs.apple-sdk_27
+          (pkgs.darwinMinVersionHook "27.0")
+        ]
         ++ lib.optional cupsSupport pkgs.cups
         ++ lib.optional dbusSupport pkgs.dbus
         ++ lib.optional cairoSupport pkgs.cairo
@@ -295,6 +290,9 @@ stdenv.mkDerivation (
           )
         )
       )
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        "-lclang_rt.osx" # Make sure `__isPlatformVersionAtLeast` is available for runtime version checks.
+      ]
     );
     # Just here to avoid rebuilds for now.
     env.NIX_CFLAGS_COMPILE = "";

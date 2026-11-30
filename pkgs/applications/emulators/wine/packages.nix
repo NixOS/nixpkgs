@@ -82,6 +82,7 @@ in
       configureFlags =
         if pkgs.stdenv.hostPlatform.isAarch64 then [ "--enable-archs=aarch64" ] else [ "--enable-win64" ];
       platforms = [
+        "aarch64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
@@ -142,6 +143,7 @@ in
         else
           [ "--enable-archs=x86_64,i386" ];
       platforms = [
+        "aarch64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
