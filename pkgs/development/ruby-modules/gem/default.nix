@@ -60,6 +60,8 @@ lib.makeOverridable (
     # At the cost of increasing the store size, you can keep the gems to have closer
     # alignment with what Bundler expects.
     keepGemCache ? false,
+    strictDeps ? true,
+    __structuredAttrs ? true,
     ...
   }@attrs:
 
@@ -106,6 +108,8 @@ lib.makeOverridable (
 
     documentFlag = if document == [ ] then "-N" else "--document ${lib.concatStringsSep "," document}";
 
+    inherit (lib) warn;
+
   in
 
   stdenv.mkDerivation (
@@ -134,6 +138,18 @@ lib.makeOverridable (
       ++ buildInputs;
 
       inherit src;
+
+      __structuredAttrs =
+        if attrs.__structuredAttrs or false then
+          warn "Explicitly setting `__structuredAttrs = true;` for Ruby package ${name} is redundant" __structuredAttrs
+        else
+          __structuredAttrs;
+
+      strictDeps =
+        if attrs.strictDeps or false then
+          warn "Explicitly setting `strictDeps = true;` for Ruby package ${name} is redundant" strictDeps
+        else
+          strictDeps;
 
       unpackPhase =
         attrs.unpackPhase or ''
