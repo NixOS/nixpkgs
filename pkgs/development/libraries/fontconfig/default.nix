@@ -7,6 +7,7 @@
   freetype,
   expat,
   libxslt,
+  gettext,
   gperf,
   dejavu_fonts,
   autoreconfHook,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
   ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
 
   propagatedBuildInputs = [
     freetype
