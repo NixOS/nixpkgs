@@ -4,6 +4,8 @@
   fetchurl,
   versionCheckHook,
   pkgsCross,
+  # Professional edition: server-side --permit-key access control and UDP L4S.
+  enableProfessional ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,7 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
     ./permit-key-reload.patch
   ];
 
-  configureFlags = [ "--enable-fastsampling" ];
+  # The professional edition puts the build user in its version string, and
+  # that differs between Darwin builders.
+  postPatch = ''
+    substituteInPlace configure \
+      --replace-fail '`whoami 2>/dev/null || id -un 2>/dev/null`' 'nixbld'
+  '';
+
+  configureFlags = [
+    "--enable-fastsampling"
+    (lib.enableFeature enableProfessional "professional")
+  ];
 
   makeFlags = [ "AR:=$(AR)" ];
 
@@ -38,15 +50,22 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  passthru.tests = {
-    cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+  passthru = {
+    professional = enableProfessional;
+    tests = {
+      cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+    };
   };
 
   meta = {
     homepage = "https://sourceforge.net/projects/iperf2/";
     description = "Tool to measure IP bandwidth using UDP or TCP";
     platforms = lib.platforms.unix;
-    license = lib.licenses.ncsa;
+    license = [
+      lib.licenses.ncsa
+    ]
+    # src/prague_cc.cpp, for UDP L4S
+    ++ lib.optional enableProfessional lib.licenses.asl20;
     mainProgram = "iperf2";
     maintainers = with lib.maintainers; [ randomizedcoder ];
 
