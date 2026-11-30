@@ -1,4 +1,5 @@
 {
+  desktopToDarwinBundle,
   fetchFromGitHub,
   gradle_8,
   jdk17_headless,
@@ -48,7 +49,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     gradle
     makeWrapper
-  ];
+  ]
+  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
@@ -110,7 +112,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ''
       install -D -m444 ${packagingDir}/atlauncher.desktop -t $out/share/applications
       install -D -m444 ${packagingDir}/atlauncher.metainfo.xml -t $out/share/metainfo
+    ''
+    # With a png, desktopToDarwinBundle skips the svg and makes only a 128x128 app icon
+    + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
       install -D -m444 ${packagingDir}/atlauncher.png -t $out/share/icons/hicolor/128x128/apps
+    ''
+    + ''
       install -D -m444 ${packagingDir}/atlauncher.svg -t $out/share/icons/hicolor/scalable/apps
     '';
 
