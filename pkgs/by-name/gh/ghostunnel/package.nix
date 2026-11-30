@@ -3,6 +3,7 @@
   fetchFromGitHub,
   lib,
   nixosTests,
+  testers,
 }:
 
 buildGo127Module (finalAttrs: {
@@ -34,6 +35,11 @@ buildGo127Module (finalAttrs: {
   passthru.tests = {
     nixos = nixosTests.ghostunnel;
     podman = nixosTests.podman-tls-ghostunnel;
+    systemd-security = testers.systemdSecurity {
+      unit =
+        nixosTests.ghostunnel-modular.nodes.service.systemd.units."ghostunnel-plain-old.service".unit;
+      maxExposure = 8.3;
+    };
   };
 
   passthru.services.default = {
