@@ -8,12 +8,14 @@
   html-tidy,
   python3,
   pandoc,
+  usearch,
 }:
 {
   version = "0.15.0";
   srcHash = "sha256-Jzlw1wXNQ/pYhIK+jN47SGCMPftdH4QoDrmh36++VXE=";
   patches = [
     ./allow-any-pandoc-version.patch
+    ./tracy-0.15-use-system-usearch.patch
   ];
   extraNativeBuildInputs = [
     python3
@@ -25,6 +27,7 @@
     zstd
     nlohmann_json
     html-tidy
+    usearch
   ];
   cpmSrcs = [
     (fetchFromGitHub {
@@ -77,14 +80,6 @@
       repo = "base64";
       rev = "v0.5.2";
       hash = "sha256-dIaNfQ/znpAdg0/vhVNTfoaG7c8eFrdDTI0QDHcghXU=";
-    })
-    (fetchFromGitHub {
-      name = "usearch";
-      owner = "unum-cloud";
-      repo = "usearch";
-      rev = "v2.26.4";
-      fetchSubmodules = true;
-      hash = "sha256-yKVe/LktTLxRvMHGKHw9Qr2EhYTlw440AT0rehUl9zU=";
     })
   ];
 }

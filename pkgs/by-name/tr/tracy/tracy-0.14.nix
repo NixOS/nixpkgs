@@ -6,16 +6,21 @@
   zstd,
   nlohmann_json,
   html-tidy,
+  usearch,
 }:
 {
   version = "0.14.1";
   srcHash = "sha256-vcLI9jb7eYcR162LgBQ2P4A0oiZuYRfYRQiDhlAk5TI=";
+  patches = [
+    ./tracy-0.14-use-system-usearch.patch
+  ];
   extraBuildInputs = [
     pugixml
     curl
     zstd
     nlohmann_json
     html-tidy
+    usearch
   ];
   cpmSrcs = [
     (fetchFromGitHub {
@@ -68,14 +73,6 @@
       repo = "base64";
       rev = "v0.5.2";
       hash = "sha256-dIaNfQ/znpAdg0/vhVNTfoaG7c8eFrdDTI0QDHcghXU=";
-    })
-    (fetchFromGitHub {
-      name = "usearch";
-      owner = "unum-cloud";
-      repo = "usearch";
-      rev = "v2.26.0";
-      fetchSubmodules = true;
-      hash = "sha256-FsU/e8Aq+ARWV94c8MNJPL/edkde1Lj0cA3dOVrrm/0=";
     })
   ];
 }
