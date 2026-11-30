@@ -102,12 +102,20 @@ else
     };
   in
   if copyGemFiles then
-    runCommand basicEnv.name (bundlerEnvArgs // { __structuredAttrs = true; }) ''
-      mkdir -p $out
-      for i in $paths; do
-        ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
-      done
-      eval "$postBuild"
-    ''
+    runCommand basicEnv.name
+      (
+        bundlerEnvArgs
+        // {
+          __structuredAttrs = true;
+          strictDeps = true;
+        }
+      )
+      ''
+        mkdir -p $out
+        for i in $paths; do
+          ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
+        done
+        eval "$postBuild"
+      ''
   else
     buildEnv bundlerEnvArgs
