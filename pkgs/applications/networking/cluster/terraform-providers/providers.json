@@ -723,13 +723,13 @@
     "vendorHash": null
   },
   "ibm-cloud_ibm": {
-    "hash": "sha256-NowqN2xcmwhruygkgMw43uqq9xmImr6BaL4oUJLhYog=",
+    "hash": "sha256-fNgDWMlZvy5QvN2bGBDXqllvT6eIYMWi1IhjRwlf/ZA=",
     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
     "owner": "IBM-Cloud",
     "repo": "terraform-provider-ibm",
-    "rev": "v2.9.0",
+    "rev": "v2.10.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-LfMzkubFh8PPc8nEqcKe5avV7vtAzsk4JIl6CUmFmCg="
+    "vendorHash": "sha256-tn37gihKsQqqRZM7wupVp+FZPNfPwUhhv5xzSpna3+o="
   },
   "icinga_icinga2": {
     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
@@ -1192,11 +1192,11 @@
     "vendorHash": "sha256-MIO0VHofPtKPtynbvjvEukMNr5NXHgk7BqwIhbc9+u0="
   },
   "selectel_selectel": {
-    "hash": "sha256-VlsskHVEceqQVySvFKAOo8/VPCWna1jjBUWQvy21T/g=",
+    "hash": "sha256-9DqR55uen2Bs9r7vJ7na1wmblakV17ZAcxr78va54m8=",
     "homepage": "https://registry.terraform.io/providers/selectel/selectel",
     "owner": "selectel",
     "repo": "terraform-provider-selectel",
-    "rev": "v9.7.0",
+    "rev": "v9.8.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-1G2PrcWzwhJwYR0kznoqfk4tbKFbrAQUoRwGo1ug+gQ="
   },
