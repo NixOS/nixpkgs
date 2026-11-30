@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "thinqconnect";
-  version = "1.0.14";
+  version = "1.0.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "thinq-connect";
     repo = "pythinqconnect";
     tag = version;
-    hash = "sha256-WF2Ci0a4HZpbMgMgtLfeCNZzg+C5qT+WOkAdQ7TXhkE=";
+    hash = "sha256-ptuQ2A6Au1ne0QvkXdiwXzrb0DDoyEvymGo3I1FjoQg=";
   };
 
   pythonRelaxDeps = [ "cryptography" ];
