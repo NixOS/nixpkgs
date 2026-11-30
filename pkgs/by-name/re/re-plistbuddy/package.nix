@@ -14,6 +14,12 @@ rustPlatform.buildRustPackage rec {
     hash = "sha256-Iumrj0JLpdrS3cg3jAj/Wrbx7PthlCnTuRMYsYdywyw=";
   };
 
+  patches = [
+    # Rust 1.100 changed the layout of `target`, which the integration tests depend on.
+    # Upstream PR: https://github.com/viraptor/re-plistbuddy/pull/1
+    ./0001-Support-build-dir-v2-by-removing-hard-coded-assumpti.patch
+  ];
+
   cargoHash = "sha256-RyHM6CMxdhDJrg6mGt8jQCDLVjt0BiLYswelOHoellw=";
 
   meta = {
