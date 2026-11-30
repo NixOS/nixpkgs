@@ -1,20 +1,11 @@
 {
   lib,
-  buildPythonPackage,
-  setuptools,
-  chardet,
-  cryptography,
-  feedparser,
   fetchPypi,
-  mock,
-  pysocks,
-  pytestCheckHook,
-  python-dateutil,
-  python-gnupg,
-  pytz,
+  python3Packages,
+  extraPackages ? ps: [ ],
 }:
 
-buildPythonPackage (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "limnoria";
   version = "2026.10.4";
   pyproject = true;
@@ -29,9 +20,9 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "version=version" 'version="${finalAttrs.version}"'
   '';
 
-  build-system = [ setuptools ];
+  build-system = [ python3Packages.setuptools ];
 
-  dependencies = [
+  dependencies = with python3Packages; [
     chardet
     cryptography
     feedparser
@@ -41,7 +32,7 @@ buildPythonPackage (finalAttrs: {
     python-gnupg
   ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
 
   checkPhase = ''
     runHook preCheck
@@ -51,14 +42,19 @@ buildPythonPackage (finalAttrs: {
   '';
 
   pythonImportsCheck = [
-    # Uses the same names as Supybot
+    # full backwards compat with supybot, its predecessor
     "supybot"
   ];
 
+  passthru.PYTHONPATH = python3Packages.makePythonPath (
+    finalAttrs.passthru.dependencies ++ (extraPackages python3Packages)
+  );
+
   meta = {
-    description = "Modified version of Supybot, an IRC bot";
+    description = "Multipurpose Python IRC bot, designed for flexibility and robustness.";
     homepage = "https://github.com/ProgVal/Limnoria";
     license = lib.licenses.bsd3;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.hexa ];
+    mainProgram = "limnoria";
   };
 })
