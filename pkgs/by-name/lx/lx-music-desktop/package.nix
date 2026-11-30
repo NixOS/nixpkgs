@@ -21,6 +21,9 @@ buildNpmPackage (finalAttrs: {
   pname = "lx-music-desktop";
   version = "2.12.7";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "lyswhut";
     repo = "lx-music-desktop";
