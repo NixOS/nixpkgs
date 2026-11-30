@@ -67,13 +67,19 @@ stdenv.mkDerivation rec {
         flocq
       ]);
 
-  propagatedBuildInputs = with ocamlPackages; [
-    camlzip
-    menhirLib
-    (if lib.versionAtLeast version "1.8.0" then zarith else num)
-    re
-    sexplib
-  ];
+  propagatedBuildInputs =
+    with ocamlPackages;
+    [
+      camlzip
+      menhirLib
+      (if lib.versionAtLeast version "1.8.0" then zarith else num)
+      re
+      sexplib
+    ]
+    ++ lib.optionals (lib.versionAtLeast version "1.9.0") [
+      ocamlgraph
+      ppx_sexp_conv
+    ];
 
   enableParallelBuilding = true;
 
