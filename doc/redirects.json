@@ -2170,6 +2170,9 @@
   "fetchgit": [
     "index.html#fetchgit"
   ],
+  "ex-fetchgit-postCheckout": [
+    "index.html#ex-fetchgit-postCheckout"
+  ],
   "ex-fetchgit-sparseCheckout": [
     "index.html#ex-fetchgit-sparseCheckout"
   ],
