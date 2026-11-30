@@ -12,14 +12,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bird";
-  version = "3.4.0";
+  version = "3.4.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitLab {
     domain = "gitlab.nic.cz";
     owner = "labs";
     repo = "bird";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FPLQlvl+i81adfphQNssP8ylsNllESFzzCpIfrsNvoo=";
+    hash = "sha256-CRM8bZ+S9Q3LyQFWFE7zvIjn/hZM39Ka1svV92J+AIY=";
   };
 
   nativeBuildInputs = [
@@ -42,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--localstatedir=/var"
     "--runstatedir=/run/bird"
   ];
+
+  enableParallelBuilding = true;
+
+  doCheck = true;
 
   passthru.tests = nixosTests.bird3;
 
