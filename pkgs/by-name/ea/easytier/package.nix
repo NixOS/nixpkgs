@@ -9,6 +9,7 @@
   zstd,
   sqlite,
   nixosTests,
+  testers,
   nix-update-script,
   installShellFiles,
   mold,
@@ -67,7 +68,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = false; # tests failed due to heavy rely on network
 
   passthru = {
-    tests = { inherit (nixosTests) easytier easytier-modular; };
+    tests = {
+      inherit (nixosTests) easytier easytier-modular;
+      systemd-security = testers.systemdSecurity {
+        unit = nixosTests.easytier-modular.nodes.relay.systemd.units."easytier-default.service".unit;
+        maxExposure = 5.3;
+      };
+    };
     updateScript = nix-update-script { };
   };
 
