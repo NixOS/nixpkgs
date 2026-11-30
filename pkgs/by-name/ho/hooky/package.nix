@@ -15,13 +15,13 @@ let
     { mkDerivation }:
     mkDerivation {
       pname = "hooky";
-      version = "1.0.9";
+      version = "1.0.10";
 
       src = fetchFromGitHub {
         owner = "brandonchinn178";
         repo = "hooky";
-        rev = "5f44d5ed4ce4c7a7d58b28e3ca94c1d23a52a028";
-        hash = "sha256-DTTuYqrsp4M2Nut4zYhq9EMhgG7QG0WeO7wUAgpxTf4=";
+        rev = "dc8782d851a5ff9f8ea5492ee35995e96eac2b4c";
+        hash = "sha256-0s3liyLLoDnzQ8iuMa9LucClkKS3WSxRnzHOuJY6/g4=";
       };
 
       isLibrary = true;
@@ -32,6 +32,7 @@ let
         bytestring
         concurrent-output
         containers
+        data-default
         deepseq
         directory
         file-io
@@ -58,6 +59,7 @@ let
       ];
       testHaskellDepends = with haskellPackages; [
         base
+        data-default
         directory
         filepath
         process
