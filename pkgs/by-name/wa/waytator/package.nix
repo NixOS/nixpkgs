@@ -14,6 +14,7 @@
   libadwaita,
   wayland-protocols,
   ffmpeg,
+  libva,
   libdrm,
   pipewire,
   rubberband,
@@ -28,7 +29,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "waytator";
-  version = "1.6.0";
+  version = "1.7.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "faetalize";
     repo = "waytator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u4YP5zX1pMw5Efa6b/pmcLhXNB5UbCj1gNyCDialTTU=";
+    hash = "sha256-6dgh9gudoEgNBblAIwY98h2KkMzjCkadMYqbU2xEZiE=";
   };
 
   depsBuildBuild = [ pkg-config ];
@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk4-layer-shell
     wayland-protocols
     ffmpeg
+    libva
     libdrm
     pipewire
     rubberband
@@ -80,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://github.com/faetalize/waytator";
-    description = "Screenshot annotator and lightweight image and video editor";
+    description = "Fast screen capture and editing";
     license = lib.licenses.gpl3Plus;
     mainProgram = "waytator";
     maintainers = with lib.maintainers; [
