@@ -9,7 +9,6 @@
   installShellFiles,
   elfutils,
   zlib,
-  zstd,
   fetchFromGitHub,
   fetchpatch2,
   protobuf,
@@ -73,24 +72,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     elfutils
     zlib
-    zstd
     openssl
   ];
 
   env = {
-    BPF_CLANG = lib.getExe llvmPackages.clang;
-    RUSTFLAGS = lib.concatStringsSep " " [
-      "-C relocation-model=pic"
-      "-C link-args=-lelf"
-      "-C link-args=-lz"
-      "-C link-args=-lzstd"
-    ];
+    BPF_CLANG = lib.getExe llvmPackages.clang-unwrapped;
+    # fatal error: 'errno.h' file not found
+    BPF_EXTRA_CFLAGS_PRE_INCL = "-idirafter ${lib.getInclude stdenv.cc.libc}/include";
     EXPECTED_SCHEDULERS = lib.concatStringsSep " " finalAttrs.passthru.schedulers;
   };
-
-  hardeningDisable = [
-    "zerocallusedregs"
-  ];
 
   # most of the tests rely on system CPU topology info,
   # which is not available in the sandbox
