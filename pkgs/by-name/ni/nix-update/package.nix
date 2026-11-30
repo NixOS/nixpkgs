@@ -7,6 +7,7 @@
   nixpkgs-review,
   python3Packages,
   nix-update,
+  yarn-berry,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -33,6 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       nix
       nix-prefetch-git
       nixpkgs-review
+      yarn-berry.yarn-berry-fetcher
     ])
   ];
 

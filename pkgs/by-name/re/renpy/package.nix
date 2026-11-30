@@ -89,13 +89,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renpy";
-  version = "8.6.1.26111705";
+  version = "8.6.2.26112614";
 
   src = fetchFromGitHub {
     owner = "renpy";
     repo = "renpy";
     tag = finalAttrs.version;
-    hash = "sha256-TbXNWO8PiKM0xgD+S2Wf5SA6vFXhkRQ1wGYLeZBSo8E=";
+    hash = "sha256-SP0GLzCLuQHCLuR/iC7k4d4b3QZF2fzinnq+nZhoYr4=";
   };
 
   __structuredAttrs = true;
@@ -265,12 +265,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     binSrc = fetchzip {
       url = "https://www.renpy.org/dl/${finalAttrs.passthru.semver}/renpy-${finalAttrs.passthru.semver}-sdk.tar.bz2";
-      hash = "sha256-GL7srpNh83SeRn9BcBFzhLZB9knCBJwUFvBYpXId0i8=";
+      hash = "sha256-Xxtst51dlBt8r/5pZMXOUI0XJa3oWrwy3OtZ4PUMlos=";
     };
 
     binSrcArm = fetchzip {
       url = "https://www.renpy.org/dl/${finalAttrs.passthru.semver}/renpy-${finalAttrs.passthru.semver}-sdkarm.tar.bz2";
-      hash = "sha256-uXIc6MPqBtbZ5Lzr3UJY+p+8VWC3Y2njkVic41V0hd4=";
+      hash = "sha256-Vw6nmZggdhZua5DjaHN5ZFcmzpbJOk73yDlO7RoOQM8=";
     };
 
     distributedRenpy =
