@@ -91,13 +91,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-tuwunel";
-  version = "2.0.0-assets";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "matrix-construct";
     repo = "tuwunel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-klBp0a9ad+TTNr5t3CDhCpM/t5Ndqw3FIxVvm6kMmvA=";
+    hash = "sha256-2qhzCXy6b6vc4Tz9GFszX1rxObZ3j7KsSKjY1TNLOvU=";
   };
 
   # Integration tests require networking. Only run the unit tests.
@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bins"
   ];
 
-  cargoHash = "sha256-f7864AwkfSnYLYuFjHLXGKmf+vZoSp4cm+ROIzXBeBw=";
+  cargoHash = "sha256-IaODAYhUSXbp6zMxc2oDtCXvkF6t4Uo20DR/kFuHjQM=";
 
   nativeBuildInputs = [
     pkg-config
@@ -117,6 +117,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # reduce closure size by not storing a reference to rustc-unwrapped
     # alternative to https://github.com/NixOS/nixpkgs/pull/462394
     ./dont-record-compilation-flags.patch
+    # currently required for compilation with the NixOS rust toolchain
+    ./recursion-limit.patch
   ];
 
   buildInputs = [
@@ -152,6 +154,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "gcs_storage"
     "gzip_compression"
     "jwt_login"
+    "livekit"
     "lz4_compression"
     "markdown"
     "mas"
