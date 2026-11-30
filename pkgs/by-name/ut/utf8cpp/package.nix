@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/nemtrif/utfcpp";
