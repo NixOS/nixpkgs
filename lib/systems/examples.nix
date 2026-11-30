@@ -359,6 +359,12 @@ rec {
     useLLVM = true;
   };
 
+  # mingw-w64 with ucrt for ARM64EC. Default compiler is LLVM. GCC does not support ARM64EC.
+  mingw-ucrt-arm64ec = {
+    config = "arm64ec-w64-mingw32";
+    libc = "ucrt";
+  };
+
   # mingw-w64 with ucrt for Aarch64, default compiler (which is LLVM
   # see ./default.nix).
   mingw-ucrt-aarch64 = {
