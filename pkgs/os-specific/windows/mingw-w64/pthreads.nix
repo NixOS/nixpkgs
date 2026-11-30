@@ -13,6 +13,11 @@ stdenv.mkDerivation {
 
   configureFlags = [ (lib.enableFeature withStatic "static") ];
 
+  env = lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+    # LLVM’s windres does not automatically pick up the libc path from the wrapped compiler.
+    RCFLAGS = "--include-dir=${lib.getInclude stdenv.cc.libc}/include";
+  };
+
   preConfigure = ''
     cd mingw-w64-libraries/winpthreads
   '';
