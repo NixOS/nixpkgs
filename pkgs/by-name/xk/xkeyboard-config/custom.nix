@@ -19,7 +19,7 @@ let
     ${lib.optionalString (layout.typesFile != null) "cp '${layout.typesFile}' 'types/${name}'"}
 
     # add model description
-    ${ed}/bin/ed -v rules/base.xml <<EOF
+    ed -v rules/base.xml <<EOF
     /<\/modelList>
     -
     a

@@ -43,9 +43,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       };
     in
     ''
-      ${lib.getExe jq} \
+      jq \
         '.build.frontendDist = "${cinny'}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' tauri.conf.json \
-        | ${lib.getExe' moreutils "sponge"} tauri.conf.json
+        | sponge tauri.conf.json
     '';
 
   postInstall =
@@ -62,6 +62,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cargo-tauri.hook
+    jq
+    moreutils
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     desktop-file-utils

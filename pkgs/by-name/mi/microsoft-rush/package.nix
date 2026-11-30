@@ -8,7 +8,7 @@
   pnpmConfigHook,
   stdenv,
   testers,
-  yq,
+  buildPackages,
 }:
 
 let
@@ -39,14 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
     # - We remove rush-specific overrides and checksums
     # - We set injectWorkspacePackages to true to avoid ERR_PNPM_LOCKFILE_CONFIG_MISMATCH
     # - We adjust the importer paths be relative to the root of the workspace instead of the common/temp/default subdirectory
-    ${lib.getExe yq} -y '
+    ${lib.getExe buildPackages.yq} -y '
       del(.overrides, .packageExtensionsChecksum, .pnpmfileChecksum)
       | .settings.injectWorkspacePackages = true
       | .importers |= with_entries(.key |= sub("^\\.\\./\\.\\./\\.\\./"; ""))
     ' common/config/subspaces/default/pnpm-lock.yaml > pnpm-lock.yaml
 
     # Since rush doesn't provide a committed pnpm workspace file, we synthesize one from the pnpm lock file
-    ${lib.getExe yq} -y \
+    ${lib.getExe buildPackages.yq} -y \
       '{ packages: (.importers | keys | map(select(. != "."))) }' \
       pnpm-lock.yaml > pnpm-workspace.yaml
   '';

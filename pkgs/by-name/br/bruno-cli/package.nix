@@ -6,8 +6,7 @@
   bruno,
   pkg-config,
   pango,
-  jq,
-  moreutils,
+  buildPackages,
   testers,
   bruno-cli,
 }:
@@ -42,7 +41,7 @@ buildNpmPackage {
 
   postPatch = ''
     # prevent 'prepare' from invoking tsx before patchShebangs fixes the interpreter
-    ${jq}/bin/jq 'del(.scripts.prepare)' packages/bruno-sqlite/package.json | ${moreutils}/bin/sponge packages/bruno-sqlite/package.json
+    ${lib.getExe buildPackages.jq} 'del(.scripts.prepare)' packages/bruno-sqlite/package.json | ${lib.getExe' buildPackages.moreutils "sponge"} packages/bruno-sqlite/package.json
   '';
 
   postConfigure = ''

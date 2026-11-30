@@ -4,8 +4,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   replaceVars,
-  jq,
-  moreutils,
+  buildPackages,
   zip,
   makeWrapper,
   copyDesktopItems,
@@ -41,7 +40,7 @@ buildNpmPackage rec {
 
   postPatch = ''
     # Remove spectron (it would download electron-chromedriver binaries)
-    ${jq}/bin/jq 'del(.devDependencies.spectron)' package.json | ${moreutils}/bin/sponge package.json
+    ${lib.getExe buildPackages.jq} 'del(.devDependencies.spectron)' package.json | ${lib.getExe' buildPackages.moreutils "sponge"} package.json
 
     pushd style
 

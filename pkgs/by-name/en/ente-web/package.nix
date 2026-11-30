@@ -7,7 +7,7 @@
   nodejs,
   rustPlatform,
   rustc,
-  sd,
+  buildPackages,
   wasm-bindgen-cli_0_2_125,
   wasm-pack,
   writeScript,
@@ -86,7 +86,7 @@ buildNpmPackage (finalAttrs: {
     + lib.optionalString (enteMainUrl != null) ''
       for pattern in "https://web.ente.io" "https://ente.com" "https://ente.io" "https://photos.ente.com"; do
         mapfile -d "" -t files < <(grep -rlFZ -- "$pattern" apps/)
-        ${lib.getExe sd} -F -- "$pattern" ${lib.escapeShellArg enteMainUrl} "''${files[@]}"
+        ${lib.getExe buildPackages.sd} -F -- "$pattern" ${lib.escapeShellArg enteMainUrl} "''${files[@]}"
       done
     '';
 

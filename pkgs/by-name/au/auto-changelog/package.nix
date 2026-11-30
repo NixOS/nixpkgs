@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  jq,
+  buildPackages,
   git,
   versionCheckHook,
   nix-update-script,
@@ -21,7 +21,7 @@ buildNpmPackage (finalAttrs: {
   # upstream doesn't ship a lockfile, the vendored one only covers runtime deps
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
-    ${lib.getExe jq} 'del(.devDependencies)' package.json > package.json.tmp
+    ${lib.getExe buildPackages.jq} 'del(.devDependencies)' package.json > package.json.tmp
     mv package.json.tmp package.json
   '';
 

@@ -14,8 +14,7 @@
   cairo,
   pango,
   npm-lockfile-fix,
-  jq,
-  moreutils,
+  buildPackages,
 }:
 
 buildNpmPackage rec {
@@ -74,15 +73,15 @@ buildNpmPackage rec {
       --replace-fail "useTelemetry({ version });" ""
 
     # fix version reported in sidebar and about page
-    ${jq}/bin/jq '.version |= "${version}"' packages/bruno-electron/package.json | ${moreutils}/bin/sponge packages/bruno-electron/package.json
-    ${jq}/bin/jq '.version |= "${version}"' packages/bruno-app/package.json | ${moreutils}/bin/sponge packages/bruno-app/package.json
+    ${lib.getExe buildPackages.jq} '.version |= "${version}"' packages/bruno-electron/package.json | ${lib.getExe' buildPackages.moreutils "sponge"} packages/bruno-electron/package.json
+    ${lib.getExe buildPackages.jq} '.version |= "${version}"' packages/bruno-app/package.json | ${lib.getExe' buildPackages.moreutils "sponge"} packages/bruno-app/package.json
 
     # disable remote image download to prevent network calls to comply with build sandboxing
     substituteInPlace packages/bruno-app/plugins/remote-images/loader.cjs \
       --replace-fail 'const urls = findRemoteImageUrls(source, domains);' 'const urls = [];'
 
     # prevent 'prepare' from invoking tsx before patchShebangs fixes the interpreter
-    ${jq}/bin/jq 'del(.scripts.prepare)' packages/bruno-sqlite/package.json | ${moreutils}/bin/sponge packages/bruno-sqlite/package.json
+    ${lib.getExe buildPackages.jq} 'del(.scripts.prepare)' packages/bruno-sqlite/package.json | ${lib.getExe' buildPackages.moreutils "sponge"} packages/bruno-sqlite/package.json
   '';
 
   postConfigure = ''

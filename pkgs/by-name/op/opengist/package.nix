@@ -4,8 +4,7 @@
   buildGoModule,
   buildNpmPackage,
   fetchFromGitHub,
-  moreutils,
-  jq,
+  buildPackages,
   git,
   writableTmpDirAsHomeHook,
 }:
@@ -28,7 +27,7 @@ buildGoModule (finalAttrs: {
 
     # npm complains of "invalid package". shrug. we can give it a version.
     postPatch = ''
-      ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json | ${lib.getExe' moreutils "sponge"} package.json
+      ${lib.getExe buildPackages.jq} '.version = "${finalAttrs.version}"' package.json | ${lib.getExe' buildPackages.moreutils "sponge"} package.json
     '';
 
     installPhase = ''

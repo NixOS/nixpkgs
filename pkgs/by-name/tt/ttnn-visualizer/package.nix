@@ -45,6 +45,7 @@ let
       nodejs_24
       pnpm_11
       pnpmConfigHook
+      python3
     ];
 
     env = {
@@ -56,7 +57,7 @@ let
     postPatch = ''
       ${patchNodeEngine}
 
-      ${python3}/bin/python - <<'PY'
+      python3 - <<'PY'
       import json
       from pathlib import Path
 
