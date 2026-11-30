@@ -73,7 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
             wl-clipboard
             gifski
           ]
-          ++ lib.optional enableOcr tesseract
+          # waytator only runs tesseract in English
+          ++ lib.optional enableOcr (tesseract.override { enableLanguages = [ "eng" ]; })
         )
       }
   '';
