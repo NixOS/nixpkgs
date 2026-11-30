@@ -1129,8 +1129,42 @@ fn unit_file_state(unit_file: impl AsRef<Path>) -> Result<UnitFileState> {
     }
 }
 
+/// The path in `toplevel` that corresponds to `path` on the running system.
+/// /etc and /run/current-system point into the running toplevel, so paths
+/// under them are redirected into `toplevel`. Other paths are returned as is.
+fn path_in_toplevel(toplevel: &Path, path: &Path) -> PathBuf {
+    if let Ok(rest) = path.strip_prefix("/run/current-system") {
+        toplevel.join(rest)
+    } else if let Ok(rest) = path.strip_prefix("/etc") {
+        toplevel.join("etc").join(rest)
+    } else {
+        path.to_path_buf()
+    }
+}
+
+/// Whether systemd loaded the unit from its file in the scope's unit directory
+/// of `toplevel`. Usually the FragmentPath is in that directory. But when the
+/// unit file there is a symlink into a directory that is also on systemd's
+/// search path, systemd reports the FragmentPath in that other directory. So
+/// also accept a FragmentPath that resolves to the same file.
+fn loaded_from(fragment_path: &str, scope: UnitScope, toplevel: &Path) -> bool {
+    let fragment_path = Path::new(fragment_path);
+    if fragment_path.starts_with(scope.current_dir()) {
+        return true;
+    }
+    let Some(name) = fragment_path.file_name() else {
+        return false;
+    };
+    let unit_file = toplevel.join(scope.etc_dir()).join(name);
+    let fragment = path_in_toplevel(toplevel, fragment_path);
+    match (unit_file.canonicalize(), fragment.canonicalize()) {
+        (Ok(unit_file), Ok(fragment)) => unit_file == fragment,
+        _ => false,
+    }
+}
+
 /// Iterate over currently active units in the given scope, compare the unit
-/// file in `old_unit_dir` against the one in `new_unit_dir`, and populate the
+/// file in `old_toplevel` against the one in `new_unit_dir`, and populate the
 /// action maps accordingly.
 ///
 /// Units whose FragmentPath does not live under the scope's NixOS-managed
@@ -1138,14 +1172,14 @@ fn unit_file_state(unit_file: impl AsRef<Path>) -> Result<UnitFileState> {
 /// generated units and, for the user scope, units that are shadowed by files
 /// in the user's home directory (e.g. those managed by home-manager).
 ///
-/// `old_unit_dir` and `new_unit_dir` are taken explicitly rather than derived
+/// `old_toplevel` and `new_unit_dir` are taken explicitly rather than derived
 /// from the scope because by the time the user-scope child runs, /etc has
 /// already been switched to the new configuration, so the caller must supply
-/// a captured reference to the pre-switch unit directory.
+/// a captured reference to the pre-switch toplevel.
 fn collect_unit_changes(
     toplevel: &Path,
     scope: UnitScope,
-    old_unit_dir: &Path,
+    old_toplevel: &Path,
     new_unit_dir: &Path,
     current_active_units: &HashMap<String, UnitState>,
     units_to_stop: &mut HashMap<String, ()>,
@@ -1155,10 +1189,7 @@ fn collect_unit_changes(
     units_to_skip: &mut HashMap<String, ()>,
     units_to_filter: &mut HashMap<String, ()>,
 ) -> Result<()> {
-    let fragment_prefix = scope
-        .current_dir()
-        .to_str()
-        .expect("scope dir is valid UTF-8");
+    let old_unit_dir = &old_toplevel.join(scope.etc_dir());
     let start_list = scope.start_list_file();
     let reload_list = scope.reload_list_file();
 
@@ -1169,7 +1200,7 @@ fn collect_unit_changes(
         if !unit_state
             .proxy
             .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-            .map(|fragment_path: String| fragment_path.starts_with(fragment_prefix))
+            .map(|fragment_path: String| loaded_from(&fragment_path, scope, old_toplevel))
             .unwrap_or_default()
         {
             continue;
@@ -1405,7 +1436,6 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
 
     let old_unit_dir = old_toplevel.join(scope.etc_dir());
     let new_unit_dir = toplevel.join(scope.etc_dir());
-    let fragment_dir = scope.current_dir();
 
     // Determine $XDG_CONFIG_HOME/systemd/user from the user manager's own
     // environment (we are spawned with env_clear()).
@@ -1460,12 +1490,11 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
             else {
                 return false;
             };
-            let fragment_parent = Path::new(&fragment_path).parent();
-
             // Already in /etc: handled by pass 1.
-            if fragment_parent == Some(fragment_dir) {
+            if loaded_from(&fragment_path, scope, &old_toplevel) {
                 return false;
             }
+            let fragment_parent = Path::new(&fragment_path).parent();
 
             // Loaded from ~/.config/systemd/user, which shadows /etc.
             if let Some(dir) = &user_config_unit_dir {
@@ -1483,7 +1512,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
     collect_unit_changes(
         &toplevel,
         scope,
-        &old_unit_dir,
+        &old_toplevel,
         &new_unit_dir,
         &current_active_units,
         &mut units_to_stop,
@@ -1642,7 +1671,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
                     let now_etc = unit_state
                         .proxy
                         .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-                        .map(|p: String| Path::new(&p).parent() == Some(fragment_dir))
+                        .map(|p: String| loaded_from(&p, scope, &toplevel))
                         .unwrap_or(false);
                     if !now_etc {
                         // Still shadowed (or read error); leave it alone.
@@ -1939,7 +1968,7 @@ won't take effect until you reboot the system.
     collect_unit_changes(
         &toplevel,
         UnitScope::System,
-        UnitScope::System.current_dir(),
+        &old_toplevel,
         &toplevel.join(UnitScope::System.etc_dir()),
         &current_active_units,
         &mut units_to_stop,
