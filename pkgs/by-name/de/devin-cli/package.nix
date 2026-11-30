@@ -74,10 +74,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://devin.ai/cli";
     license = lib.licenses.unfree;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    maintainers = with lib.maintainers; [
-      ethancedwards8
-      nhshah15
-    ];
+    maintainers = with lib.maintainers; [ nhshah15 ];
     mainProgram = "devin";
   };
 })

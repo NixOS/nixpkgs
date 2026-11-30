@@ -28,7 +28,7 @@ let
     }
   );
 
-  version = "1.6.1";
+  version = "1.6.2";
 in
 pythonPackages.buildPythonApplication {
   pname = "newelle";
@@ -39,7 +39,7 @@ pythonPackages.buildPythonApplication {
     owner = "qwersyk";
     repo = "Newelle";
     tag = version;
-    hash = "sha256-myVEdqIcAKx+RAoy3h4rmhW+vYAlBwnXTa8uiwvLfiY=";
+    hash = "sha256-qAUioQZ9HWo4nm2+OrGuSAuGSttRDTbWU61UOtpG50I=";
   };
 
   postPatch = ''
