@@ -261,5 +261,7 @@
 
   shfmt = callPackage ./shfmt { };
 
+  systemdSecurity = callPackage ./systemd-security { };
+
   modularServiceCompliance = callPackage ./modular-service-compliance.nix { };
 }

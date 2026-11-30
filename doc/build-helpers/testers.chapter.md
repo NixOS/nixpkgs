@@ -277,6 +277,37 @@ testers.shfmt {
 A derivation that runs `shfmt` on the given script(s), producing an empty output upon success.
 The build will fail if `shfmt` reformats anything.
 
+## `systemdSecurity` {#tester-systemdSecurity}
+
+Run `systemd-analyze security --offline=true` on a systemd unit file, and fail if its exposure level exceeds `maxExposure`.
+
+:::{.example #ex-systemdSecurity}
+# Run `testers.systemdSecurity`
+
+Check a unit of a NixOS test node, without building the system:
+
+```nix
+testers.systemdSecurity {
+  unit = nixosTests.snid.nodes.machine.systemd.units."snid.service".unit;
+  maxExposure = 1.7;
+}
+```
+
+:::
+
+### Inputs {#tester-systemdSecurity-inputs}
+
+`unit` (path-like)
+: The path to the systemd unit file to analyze, or to a directory that contains only that file, such as `systemd.units.<name>.unit` of a NixOS configuration.
+
+`maxExposure` (number)
+: The highest overall exposure level that the unit can have, from `0.0` to `10.0`.
+
+### Return value {#tester-systemdSecurity-return}
+
+A derivation that runs `systemd-analyze security` on the unit, producing an empty output upon success.
+The build fails if the overall exposure level of the unit is higher than `maxExposure`.
+
 ## `testVersion` {#tester-testVersion}
 
 Checks that the output from running a command contains the specified version string in it as a whole word.

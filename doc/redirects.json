@@ -137,6 +137,9 @@
   "ex-shfmt": [
     "index.html#ex-shfmt"
   ],
+  "ex-systemdSecurity": [
+    "index.html#ex-systemdSecurity"
+  ],
   "ex-testBuildFailurePrime-doc-example": [
     "index.html#ex-testBuildFailurePrime-doc-example"
   ],
@@ -1025,6 +1028,15 @@
   ],
   "tester-shfmt-return": [
     "index.html#tester-shfmt-return"
+  ],
+  "tester-systemdSecurity": [
+    "index.html#tester-systemdSecurity"
+  ],
+  "tester-systemdSecurity-inputs": [
+    "index.html#tester-systemdSecurity-inputs"
+  ],
+  "tester-systemdSecurity-return": [
+    "index.html#tester-systemdSecurity-return"
   ],
   "tester-testBuildFailurePrime": [
     "index.html#tester-testBuildFailurePrime"

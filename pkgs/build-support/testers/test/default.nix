@@ -61,6 +61,8 @@ lib.recurseIntoAttrs {
 
   shfmt = pkgs.callPackages ../shfmt/tests.nix { };
 
+  systemdSecurity = pkgs.callPackage ../systemd-security/tests.nix { };
+
   runCommand = lib.recurseIntoAttrs {
     bork = pkgs.python3Packages.bork.tests.pytest-network;
 
