@@ -4,6 +4,9 @@
   fetchurl,
   versionCheckHook,
   pkgsCross,
+  # Professional edition: server-side --permit-key access control and UDP L4S.
+  # A build-time feature toggle only; the source and license are the same.
+  enableProfessional ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,7 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./permit-key-reload.patch
   ];
 
-  configureFlags = [ "--enable-fastsampling" ];
+  configureFlags = [
+    "--enable-fastsampling"
+    (lib.enableFeature enableProfessional "professional")
+  ];
 
   makeFlags = [ "AR:=$(AR)" ];
 
@@ -38,8 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  passthru.tests = {
-    cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+  passthru = {
+    professional = enableProfessional;
+    tests = {
+      cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+    };
   };
 
   meta = {
