@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "envfs";
-  version = "1.3.0";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "Mic92";
     repo = "envfs";
     rev = finalAttrs.version;
-    hash = "sha256-+RDJKyzF3jx/D5L45RybzivMjHOYe1Y4rIw9Y1G2z+g=";
+    hash = "sha256-fkjNjsCOLrs7/0l+01LdQObVq2TCQU+g3+Bm1cIOmVI=";
   };
 
-  cargoHash = "sha256-v3v0nGaBNCvDMVt6b5RqlgbW6uWiXHHwTGApX61abog=";
+  cargoHash = "sha256-JdEff1ZF/y2zkeXseuoSqsj3fY42cUZmVlTYW7niPNQ=";
 
   postInstall = ''
     ln -s envfs $out/bin/mount.envfs

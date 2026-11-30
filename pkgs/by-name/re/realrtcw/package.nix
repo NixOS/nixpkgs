@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
   ];
 
-  NIX_LDFLAGS = "-lSDL3";
+  env.NIX_LDFLAGS = "-lSDL3";
 
   makeFlags = [
     "USE_INTERNAL_LIBS=0"
