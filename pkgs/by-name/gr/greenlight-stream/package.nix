@@ -17,18 +17,18 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "greenlight-stream";
-  version = "2.4.2-unstable-2026-11-16";
+  version = "2.4.2-unstable-2026-11-23";
 
   src = fetchFromGitHub {
     owner = "unknownskl";
     repo = "greenlight";
-    rev = "baa4072cbe1583e76b6271a82e8eda7d46fcf9b9";
-    hash = "sha256-AkBO5Rw2ZflUJdrgya+OU4nm2s+Vo6FtMmbqy7E3oK0=";
+    rev = "ea0f9ec3fbc6657ad1396f40fb5274d0096a90b6";
+    hash = "sha256-bQiQNh7TuyUkfepueGsMjGhwqvREPBUuLAPRt1Apxsk=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-qEw/0354YjGT6ZHL+a4dGRvSx86CPFry/oIfb3bp7so=";
+    hash = "sha256-COARtoHtl0mvBc3xDU3penziE4bpouODcZnogfbF4A8=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
