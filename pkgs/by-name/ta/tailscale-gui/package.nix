@@ -16,6 +16,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tailscale-gui";
   version = "1.98.5";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
     hash = "sha256-r7e8aKNWaX1psI0a3sohTUv8xmUv8oebH/ndjeHLoVA=";
