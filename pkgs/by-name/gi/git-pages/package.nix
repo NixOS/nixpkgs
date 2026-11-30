@@ -8,6 +8,7 @@
   formats,
   coreutils,
   nixosTests,
+  testers,
 }:
 
 buildGoModule (finalAttrs: {
@@ -38,6 +39,10 @@ buildGoModule (finalAttrs: {
   passthru = {
     tests = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
       inherit (nixosTests) git-pages-modular;
+      systemd-security = testers.systemdSecurity {
+        unit = nixosTests.git-pages-modular.nodes.machine.systemd.units."git-pages.service".unit;
+        maxExposure = 3.2;
+      };
     };
     updateScript = nix-update-script { };
     services.default = {
