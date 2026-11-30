@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  flutter347,
+  flutter350,
   rustPlatform,
   fetchFromGitHub,
   copyDesktopItems,
@@ -16,13 +16,13 @@
 
 let
   pname = "mangayomi";
-  version = "0.9.9";
+  version = "0.9.97";
 
   src = fetchFromGitHub {
     owner = "kodjodevf";
     repo = "mangayomi";
     tag = "v${version}";
-    hash = "sha256-J3YPn6Q8GM6Tc+OrYbJIR8u1H8vGLwrYiK0g0LZinnw=";
+    hash = "sha256-rfQJ9Qlha8U/VN8YI1KwoJWsQUxQkOOjMzaC9O3BPVE=";
   };
 
   metaCommon = {
@@ -39,7 +39,7 @@ let
 
     sourceRoot = "${src.name}/rust";
 
-    cargoHash = "sha256-q/jlamNxHrBe4z+MIpNr4T4HJgPsJMh0x18bXr4HKtU=";
+    cargoHash = "sha256-iIdY+4TueG6KZD9wVBrfhOolCo5phQbiZXcLswcGlwU=";
 
     passthru.libraryPath = "lib/librust_lib_mangayomi.so";
 
@@ -50,7 +50,7 @@ let
     meta = metaCommon;
   };
 in
-flutter347.buildFlutterApplication {
+flutter350.buildFlutterApplication {
   inherit pname version src;
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
