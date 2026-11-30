@@ -172,9 +172,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    cp target/*/release/gn_out/obj/librusty_v8${stdenv.hostPlatform.extensions.staticLibrary} $out
+    cp target/*/release/build/gn_out/obj/librusty_v8${stdenv.hostPlatform.extensions.staticLibrary} $out
     # workaround for riscv64 because has no pre-generated bindings.
-    cp target/*/release/gn_out/src_binding.rs $binding
+    cp target/*/release/build/gn_out/src_binding.rs $binding
 
     runHook postInstall
   '';
