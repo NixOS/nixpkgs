@@ -22,13 +22,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "quarkdown";
-  version = "2.7.0";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "iamgio";
     repo = "quarkdown";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m9iP0CtFS1IjoVVnVIrYFxfZidlKa0Z+j1OyVtLgxZc=";
+    hash = "sha256-8Kf0M3dYggIRg7QGXgogUXIZHfwXd5pHBrSbC5Pi5ko=";
   };
 
   npmRoot = "quarkdown-html";
@@ -39,9 +39,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   postPatch = ''
-    # Upstream's v2.7.0 tag still has the previous release's version
-    substituteInPlace version.txt --replace-quiet "2.6.4" "${finalAttrs.version}"
-
     # Skip downloadSass from and "download" it ourselves
     # due to https://github.com/EtienneMiret/sass-gradle-plugin
     SASS_INSTALL_DIR=".gradle/sass/quarkdown-html/${dart-sass.version}/dart-sass"
