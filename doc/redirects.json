@@ -4528,6 +4528,9 @@
   "optimizations": [
     "index.html#optimizations"
   ],
+  "python-custom-configure-flags": [
+    "index.html#python-custom-configure-flags"
+  ],
   "python-optional-dependencies": [
     "index.html#python-optional-dependencies"
   ],
