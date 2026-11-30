@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "HarbourMasters";
     repo = "lighthouse";
     tag = finalAttrs.version;
-    hash = "sha256-lAeVGOxBSNo2EAXiysNscx08hv+LONsNXNS6X042Zb0=";
+    hash = "sha256-UtAXNNQnV1V3GtV3q9hRLYd0NABERA/7lZNEwPeu31s=";
     fetchSubmodules = true;
     deepClone = true;
     postFetch = ''
@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
       git branch --show-current > GIT_BRANCH
       git rev-parse --short=7 HEAD > GIT_COMMIT_HASH
       (git describe --tags --abbrev=0 --exact-match HEAD 2>/dev/null || echo "") > GIT_COMMIT_TAG
-      rm -rf .git
+      find "$out" -name .git -exec rm -rf -- {} +
     '';
   };
 
