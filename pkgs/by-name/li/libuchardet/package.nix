@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = !stdenv.hostPlatform.isi686; # tests fail on i686
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Mozilla's Universal Charset Detector C/C++ API";
     mainProgram = "uchardet";
