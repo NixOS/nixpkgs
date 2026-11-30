@@ -1968,6 +1968,21 @@
     };
     version = "2.2.0";
   };
+  parallel_tests = {
+    dependencies = [ "parallel" ];
+    groups = [
+      "development"
+      "staging"
+      "test"
+    ];
+    platforms = [ ];
+    source = {
+      remotes = [ "https://rubygems.org" ];
+      sha256 = "1y4q7wikjyqhy785a0dcdq734y5hnf6260ri4d7ybvzy7j3njcar";
+      type = "gem";
+    };
+    version = "5.9.0";
+  };
   parser = {
     dependencies = [
       "ast"
