@@ -28,12 +28,12 @@ let
   # Upstream pins a Node minor release, but Nixpkgs tracks the latest Node 26.
   relaxNodeVersion = ''
     substituteInPlace package.json \
-      --replace-fail '"node": "26.12.x"' '"node": "26.x"'
+      --replace-fail '"node": "26.13.x"' '"node": "26.x"'
   '';
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aurral";
-  version = "3.1.0";
+  version = "3.2.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lklynet";
     repo = "aurral";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rORCv0O9OvgfIC4qQeNZMaISu3ciiwecWNTYIQ0NFas=";
+    hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
   };
 
   postPatch = relaxNodeVersion;
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit pnpm;
     postPatch = relaxNodeVersion;
     fetcherVersion = 5;
-    hash = "sha256-o9BTUedHn9nuUPWaXTKSKa/pvEB7Pq2Fw8ehgi6h0RU=";
+    hash = "sha256-4x70UJyASgVsSnN354ACRIuNCh2+4yyU8HqJ22YDI7w=";
   };
 
   nativeBuildInputs = [
