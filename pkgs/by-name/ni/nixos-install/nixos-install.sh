@@ -247,6 +247,11 @@ trap 'rm -rf "$tmpdir"' EXIT
 # store temporary files on target filesystem by default
 export TMPDIR=${TMPDIR:-$tmpdir}
 
+# Builds no longer use TMPDIR, and Lix creates them in the state
+# directory of the running system, so put them on the target as Nix
+# does.  A build-dir given with --option comes later and wins.
+extraBuildFlags=(--option build-dir "$mountPoint/nix/var/nix/builds" "${extraBuildFlags[@]}")
+
 sub="auto?trusted=1"
 
 # Copy the NixOS/Nixpkgs sources to the target as the initial contents
