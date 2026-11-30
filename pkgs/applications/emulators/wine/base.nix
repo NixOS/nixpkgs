@@ -302,6 +302,9 @@ stdenv.mkDerivation (
     # Just here to avoid rebuilds for now.
     env.NIX_CFLAGS_COMPILE = "";
 
+    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
+    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
+
     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
     # elements specified above.
     dontPatchELF = true;

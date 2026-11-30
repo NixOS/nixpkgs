@@ -1,69 +1,78 @@
 {
   lib,
+  buildEnv,
+  llvmPackages_23,
+  lndir,
+  pkgsCross,
   stdenvNoCC,
-  fetchurl,
-  autoPatchelfHook,
-  zlib,
-  stdenv,
 }:
 
-# Used as a workaround for mingw-ucrt-aarch64.
-# compiler-rt due to pthread.h not being found during cross-build.
-
 let
-  version = "20260421";
-
-  hostArch =
-    if stdenv.hostPlatform.isAarch64 then
-      "aarch64"
-    else if stdenv.hostPlatform.isx86_64 then
-      "x86_64"
-    else
-      throw "llvm-mingw: unsupported host platform ${stdenv.hostPlatform.system}";
-
-  hashes = {
-    aarch64 = "sha256-6c+lqTKQy4Utxaa5DM3iVUA6YzMmSL4XFHDKPBrTeCg=";
-    x86_64 = "sha256-+LjM53mv/qtHvK7Gzm6edosWYJSjZhI+9kstCzicwSE=";
-  };
-in
-stdenvNoCC.mkDerivation {
-  pname = "llvm-mingw-${hostArch}";
-  inherit version;
-
-  src = fetchurl {
-    url = "https://github.com/mstorsjo/llvm-mingw/releases/download/${version}/llvm-mingw-${version}-ucrt-ubuntu-22.04-${hostArch}.tar.xz";
-    hash = hashes.${hostArch};
-  };
-
-  nativeBuildInputs = [ autoPatchelfHook ];
-  buildInputs = [
-    (lib.getLib stdenv.cc.cc) # libstdc++
-    zlib
+  mingwPkgsCross = [
+    pkgsCross.mingw-ucrt-i686-llvm
+    pkgsCross.mingw-ucrt-x86_64-llvm
+    pkgsCross.mingw-ucrt-aarch64
+    pkgsCross.mingw-ucrt-arm64ec
   ];
 
-  dontConfigure = true;
-  dontBuild = true;
+  mkSysroot =
+    cross:
+    let
+      # FIXME:  Using `llvmPackages_23` due to bugs in ARM64EC support. Once LLVM 23 is the default, use `llvmPackages`.
+      inherit (cross.llvmPackages_23) stdenv;
+      inherit (cross.windows) pthreads;
+      triple = cross.stdenv.hostPlatform.config;
+    in
+    buildEnv {
+      name = "${triple}-sysroot";
 
-  installPhase = ''
-    runHook preInstall
+      paths = [
+        pthreads
+        stdenv.cc
+        stdenv.cc.bintools
+        stdenv.cc.libc
+        stdenv.cc.libcxx
+      ];
 
-    mkdir -p $out
-    cp -r * $out/
+      pathsToLink = [
+        "/bin"
+        "/include"
+        "/lib"
+      ];
+      ignoreCollisions = true;
+    };
+in
+stdenvNoCC.mkDerivation {
+  pname = "llvm-mingw";
+  version = llvmPackages_23.release_version;
 
-    runHook postInstall
+  strictDeps = true;
+
+  nativeBuildInputs = [ lndir ];
+
+  sysroots = lib.listToAttrs (
+    map (pkgs: {
+      name = pkgs.stdenv.hostPlatform.config;
+      value = mkSysroot pkgs;
+    }) mingwPkgsCross
+  );
+
+  buildCommand = ''
+    mkdir -p "$out/bin"
+    for sysroot in "''${!sysroots[@]}"; do
+      mkdir -p "$out/$sysroot"
+      lndir ''${sysroots[$sysroot]} "$out/$sysroot"
+      mv "$out/$sysroot/bin"/$sysroot* "$out/bin"
+    done
+
+    lndir ${llvmPackages_23.lld}/bin "$out/bin"
   '';
 
-  autoPatchelfIgnoreMissingDeps = [ "*.dll" ];
-  dontStrip = true;
+  __structuredAttrs = true;
 
   meta = {
-    description = "LLVM/Clang/LLD-based mingw-w64 toolchain (prebuilt)";
-    homepage = "https://github.com/mstorsjo/llvm-mingw";
-    license = lib.licenses.zlib;
-    platforms = [
-      "aarch64-linux"
-      "x86_64-linux"
-    ];
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    description = "LLVM-based MinGW toolchain for building Wine";
+    inherit (llvmPackages_23.llvm.meta) license;
+    inherit (llvmPackages_23.llvm.meta) platforms;
   };
 }
