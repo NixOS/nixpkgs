@@ -3,38 +3,48 @@
   lib,
   rustPlatform,
   pkg-config,
-  nix-update-script,
   fetchFromGitHub,
   dbus,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nu_plugin_dbus";
-  version = "0.14.0";
+  version = "0.1.0-unstable-2026-11-09";
 
   src = fetchFromGitHub {
-    owner = "devyn";
-    repo = "nu_plugin_dbus";
-    tag = finalAttrs.version;
-    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
+    owner = "manic-systems";
+    repo = "xdg-utils.nu";
+    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
+    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
   };
 
-  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
+  sourceRoot = "${finalAttrs.src.name}/plugins";
+
+  cargoPatches = [ ./bump-nu-0.117.patch ];
+
+  cargoHash = "sha256-XI1qHyK3NqYsNljkBspWzjchJNP5kgTAeijOPidpQjY=";
+
+  cargoBuildFlags = [
+    "-p"
+    "nu_plugin_dbus"
+  ];
+  cargoTestFlags = [
+    "-p"
+    "nu_plugin_dbus"
+  ];
 
   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
   buildInputs = [ dbus ];
 
-  passthru.updateScript = nix-update-script { };
-
   meta = {
     description = "Nushell plugin for communicating with D-Bus";
     mainProgram = "nu_plugin_dbus";
-    homepage = "https://github.com/devyn/nu_plugin_dbus";
+    homepage = "https://github.com/manic-systems/xdg-utils.nu";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ aftix ];
+    maintainers = with lib.maintainers; [
+      aftix
+      qweered
+    ];
     platforms = lib.platforms.linux;
-    # "Plugin `dbus` is compiled for nushell version 0.101.0, which is not
-    # compatible with version 0.115.1"
-    broken = true;
   };
 })
