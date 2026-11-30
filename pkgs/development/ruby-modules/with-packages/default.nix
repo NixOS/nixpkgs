@@ -53,6 +53,7 @@ let
 
       gemEnv = buildEnv {
         name = "ruby-gems";
+        derivationArgs.strictDeps = true; # remove this once https://github.com/NixOS/nixpkgs/pull/555734 has been merged
         paths = selected;
         pathsToLink = [
           "/lib"
@@ -64,6 +65,8 @@ let
       wrappedRuby = stdenv.mkDerivation {
         name = "wrapped-${ruby.name}";
         nativeBuildInputs = [ makeBinaryWrapper ];
+        strictDeps = true;
+        __structuredAttrs = true;
         buildCommand = ''
           mkdir -p $out/bin
           for i in ${ruby}/bin/*; do
@@ -80,6 +83,9 @@ let
         ruby
       ]
       ++ selected;
+
+      strictDeps = true;
+      __structuredAttrs = true;
 
       dontUnpack = true;
 
