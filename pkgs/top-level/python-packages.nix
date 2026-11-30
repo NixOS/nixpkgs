@@ -10170,8 +10170,6 @@ self: super: with self; {
 
   limits = callPackage ../development/python-modules/limits { };
 
-  limnoria = callPackage ../development/python-modules/limnoria { };
-
   line-profiler = callPackage ../development/python-modules/line-profiler { };
 
   linear-operator = callPackage ../development/python-modules/linear-operator { };

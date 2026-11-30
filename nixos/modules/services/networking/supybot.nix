@@ -11,7 +11,9 @@ let
   cfg = config.services.supybot;
   isStateDirHome = hasPrefix "/home/" cfg.stateDir;
   isStateDirVar = cfg.stateDir == "/var/lib/supybot";
-  pyEnv = pkgs.python3.withPackages (p: [ p.limnoria ] ++ (cfg.extraPackages p));
+  package = pkgs.limnoria.override {
+    inherit (cfg) extraPackages;
+  };
 in
 {
   options = {
@@ -85,7 +87,7 @@ in
 
   config = mkIf cfg.enable {
 
-    environment.systemPackages = [ pkgs.python3Packages.limnoria ];
+    environment.systemPackages = [ package ];
 
     users.users.supybot = {
       uid = config.ids.uids.supybot;
@@ -111,8 +113,11 @@ in
 
       startLimitIntervalSec = 5 * 60; # 5 min
       startLimitBurst = 1;
+      environment = {
+        inherit (package) PYTHONPATH;
+      };
       serviceConfig = {
-        ExecStart = "${pyEnv}/bin/supybot ${cfg.stateDir}/supybot.cfg";
+        ExecStart = "${lib.getExe package} ${cfg.stateDir}/supybot.cfg";
         PIDFile = "/run/supybot.pid";
         User = "supybot";
         Group = "supybot";
