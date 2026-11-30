@@ -11,7 +11,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "steampipe";
-  version = "2.4.9";
+  version = "2.5.3";
 
   env.CGO_ENABLED = 0;
 
@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
     owner = "turbot";
     repo = "steampipe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t+qTT5+FOFkuURjUWKZ5JgP1S8ZYAh+pfzdO3V5s42E=";
+    hash = "sha256-xLVKDQDOgj4kuTh88Z4DAwn3nPNVZbb+G8l6UW6Lzzc=";
   };
 
-  vendorHash = "sha256-iCVn+MjHwKl5OOAOi3BM/PdtMjO+k8zbOZZU13SzArs=";
+  vendorHash = "sha256-tX361K88qFsGQPrCcg3lmy3L1kOwL186Gn5/s29dKAg=";
   proxyVendor = true;
 
   postPatch = ''
