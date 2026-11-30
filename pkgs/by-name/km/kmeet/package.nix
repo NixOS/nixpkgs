@@ -6,12 +6,12 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "kmeet";
-  version = "2.1.0";
+  version = "2.1.1";
 
   src = fetchurl {
     url = "https://download.storage5.infomaniak.com/meet/kmeet-desktop-${finalAttrs.version}-linux-x86_64.AppImage";
     name = "kmeet-${finalAttrs.version}.AppImage";
-    hash = "sha256-VkiDS6r+myAu4CfC9RV2HVdoxnOLTHC4xqKSgqyZy30=";
+    hash = "sha256-v7C46HLd1X1ba5wCFocmJJnHRKkCgiBRJOZKgd04k0M=";
   };
 
   extraInstallCommands = ''
