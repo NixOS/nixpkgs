@@ -114,14 +114,20 @@ let
   # We have to normalize the Gemfile.lock, otherwise bundler tries to be
   # helpful by doing so at run time, causing executables to immediately bail
   # out. Yes, I'm serious.
-  confFiles = runCommand "gemfile-and-lockfile" { } ''
-    mkdir -p $out
-    ${maybeCopyAll mainGemName}
-    cp ${gemFiles.gemfile} $out/Gemfile || ls -l $out/Gemfile
-    cp ${gemFiles.lockfile} $out/Gemfile.lock || ls -l $out/Gemfile.lock
+  confFiles =
+    runCommand "gemfile-and-lockfile"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+      }
+      ''
+        mkdir -p $out
+        ${maybeCopyAll mainGemName}
+        cp ${gemFiles.gemfile} $out/Gemfile || ls -l $out/Gemfile
+        cp ${gemFiles.lockfile} $out/Gemfile.lock || ls -l $out/Gemfile.lock
 
-    ${lib.concatMapStringsSep "\n" (path: "cp -r ${path} $out/") extraConfigPaths}
-  '';
+        ${lib.concatMapStringsSep "\n" (path: "cp -r ${path} $out/") extraConfigPaths}
+      '';
 
   buildGem =
     name: attrs:
@@ -147,6 +153,8 @@ let
 
     name = name';
     version = version';
+
+    derivationArgs.strictDeps = true; # remove this once https://github.com/NixOS/nixpkgs/pull/555734 has been merged
 
     paths = envPaths;
     pathsToLink = [ "/lib" ];
@@ -185,6 +193,9 @@ let
 
           nativeBuildInputs = [ makeBinaryWrapper ];
 
+          strictDeps = true;
+          __structuredAttrs = true;
+
           dontUnpack = true;
 
           buildPhase = ''
@@ -221,6 +232,8 @@ let
           in
           stdenv.mkDerivation {
             name = "${pname'}-interactive-environment";
+            strictDeps = true;
+            __structuredAttrs = true;
             nativeBuildInputs = [
               wrappedRuby
               basicEnv
@@ -243,13 +256,21 @@ let
 
   basicEnv =
     if copyGemFiles then
-      runCommand name' (basicEnvArgs // { __structuredAttrs = true; }) ''
-        mkdir -p $out
-        for i in $paths; do
-          ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
-        done
-        eval "$postBuild"
-      ''
+      runCommand name'
+        (
+          basicEnvArgs
+          // {
+            __structuredAttrs = true;
+            strictDeps = true;
+          }
+        )
+        ''
+          mkdir -p $out
+          for i in $paths; do
+            ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
+          done
+          eval "$postBuild"
+        ''
     else
       buildEnv basicEnvArgs;
 in
