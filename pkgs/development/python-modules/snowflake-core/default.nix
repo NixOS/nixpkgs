@@ -11,14 +11,15 @@
   hatchling,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "snowflake-core";
   version = "1.15.0";
   pyproject = true;
 
+  # Legacy package, not available on github, and is used by snowflake-core
   src = fetchPypi {
     pname = "snowflake_core";
-    inherit version;
+    inherit (finalAttrs) version;
     hash = "sha256-0YGCOnhyfuexSWRhcS+fDD9kNluVr1SOmBBPIKF9lpg=";
   };
 
@@ -53,4 +54,4 @@ buildPythonPackage rec {
       vtimofeenko
     ];
   };
-}
+})
