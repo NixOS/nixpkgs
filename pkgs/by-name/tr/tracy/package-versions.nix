@@ -34,6 +34,7 @@
   html-tidy,
   python3,
   pandoc,
+  usearch,
 }:
 
 assert withGtkFileSelector -> stdenv.hostPlatform.isLinux;
@@ -225,6 +226,7 @@ rec {
         zstd
         nlohmann_json
         html-tidy
+        usearch
         ;
     }
   );
@@ -241,6 +243,7 @@ rec {
         html-tidy
         python3
         pandoc
+        usearch
         ;
     }
   );

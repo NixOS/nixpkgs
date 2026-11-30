@@ -34,6 +34,7 @@
   html-tidy,
   python3,
   pandoc,
+  usearch,
 }:
 
 (import ./package-versions.nix {
@@ -73,5 +74,6 @@
     html-tidy
     python3
     pandoc
+    usearch
     ;
 }).tracy_latest
