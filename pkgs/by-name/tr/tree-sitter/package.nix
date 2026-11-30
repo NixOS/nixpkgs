@@ -17,7 +17,6 @@
   pkg-config,
   callPackage,
   linkFarm,
-  substitute,
   installShellFiles,
   buildPackages,
   cmake,
@@ -198,9 +197,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   patches = lib.optionals (!webUISupport) [
-    (substitute {
-      src = ./remove-web-interface.patch;
-    })
+    ./remove-web-interface.patch
     (fetchpatch {
       name = "feat: allow `-` in grammar names";
       url = "https://github.com/tree-sitter/tree-sitter/commit/7d3c32125379c1dc02f47277bcd4eceaac299bdb.diff";
