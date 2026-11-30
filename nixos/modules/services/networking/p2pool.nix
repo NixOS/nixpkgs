@@ -164,8 +164,14 @@ in
         SocketGroup = "p2pool";
         ListenFIFO = "/run/p2pool/p2pool.control";
         RemoveOnStop = true;
-        DirectoryMode = "0755";
-        SocketMode = "0666";
+        DirectoryMode = "0750";
+        SocketMode = "0660";
+        # Workaround to: https://github.com/systemd/systemd/issues/4125
+        User = "p2pool";
+        Group = "p2pool";
+        ExecStartPre = "/run/current-system/sw/bin/true";
+        RuntimeDirectory = "p2pool";
+        RuntimeDirectoryMode = "0750";
       };
     };
 
