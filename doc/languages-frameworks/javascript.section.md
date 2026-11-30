@@ -63,8 +63,7 @@ Exceptions to this rule are:
   {
     patchedPackageJSON = final.runCommand "package.json" { } ''
       ${lib.getExe jq} '.version = "0.4.0" |
-        .devDependencies."@jsdoc/cli" = "^0.2.5"
-        ${sonar-src}/package.json > $out
+        .devDependencies."@jsdoc/cli" = "^0.2.5"' ${sonar-src}/package.json > $out
     '';
   }
   ```
