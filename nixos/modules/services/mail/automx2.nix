@@ -114,4 +114,10 @@ in
       };
     };
   };
+
+  meta = {
+    maintainers = with lib.maintainers; [
+      aras14hd
+    ];
+  };
 }
