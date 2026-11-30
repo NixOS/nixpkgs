@@ -11,7 +11,7 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "katawa-shoujo-re-engineered";
   # Use unstable to fix https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
-  version = "2.0.5-unstable-2026-11-28";
+  version = "2.0.5";
 
   src = fetchFromCodeberg {
     # GitHub mirror at fleetingheart/ksre
