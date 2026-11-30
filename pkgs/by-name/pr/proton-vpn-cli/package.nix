@@ -66,6 +66,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/ProtonVPN/proton-vpn-cli";
     license = lib.licenses.gpl3Plus;
     mainProgram = "protonvpn";
-    maintainers = with lib.maintainers; [ anthonyroussel ];
+    maintainers = with lib.maintainers; [
+      anthonyroussel
+      schembriaiden
+    ];
   };
 })
