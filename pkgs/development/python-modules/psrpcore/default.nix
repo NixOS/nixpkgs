@@ -7,6 +7,7 @@
   powershell,
   pytestCheckHook,
   setuptools,
+  writableTmpDirAsHomeHook,
   xmldiff,
 }:
 
@@ -29,7 +30,13 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     powershell
     pytestCheckHook
+    writableTmpDirAsHomeHook
     xmldiff
+  ];
+
+  disabledTests = [
+    # PowerShell 7.7 converts `[Decimal]1291921.101291` with full double precision
+    "test_runspace_with_pipeline_output"
   ];
 
   pythonImportsCheck = [ "psrpcore" ];
