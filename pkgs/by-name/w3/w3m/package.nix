@@ -104,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
   hardeningDisable = [ "format" ];
 
   configureFlags = [
+    "--sysconfdir=/etc"
     "--with-ssl=${openssl.dev}"
     "--with-gc=${boehmgc.dev}"
     # The code won't compile in c23 mode.
