@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   cmake,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,6 +38,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = !stdenv.hostPlatform.isi686; # tests fail on i686
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -46,5 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mpl11;
     maintainers = [ ];
     platforms = with lib.platforms; unix;
+    pkgConfigModules = [ "uchardet" ];
+    cmakeConfigModules = [ "uchardet" ];
   };
 })
