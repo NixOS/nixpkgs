@@ -475,7 +475,6 @@ let
           objdump = cc.bintools;
 
           ld = cc.bintools;
-          "ld.gold" = cc.bintools;
 
           windres = cc.bintools;
 
@@ -502,16 +501,37 @@ let
   # targetPrefix aware lib.getExe'
   getToolExe = drv: name: lib.getExe' drv "${drv.targetPrefix or ""}${name}";
 
-  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
-  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-  # see #84670 and #49071 for more background.
-  useLdGold =
-    targetPlatform.linker == "gold"
-    || (
-      targetPlatform.linker == "bfd"
-      && (targetCC.bintools.bintools.hasGold or false)
-      && !targetPlatform.isMusl
-    );
+  # GHC uses the platform's default linker, except on 32-bit ARM where ld.bfd
+  # doesn't work with GHC so we use lld instead:
+  # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+  useLdLld = targetPlatform.linker == "bfd" && targetPlatform.isAarch32;
+
+  # lld is not part of GNU binutils, so take it from the default LLVM package set.
+  targetLd =
+    if useLdLld then
+      getToolExe pkgsBuildTarget.llvmPackages.bintools "ld.lld"
+    else
+      toolPath "ld" targetCC;
+  installLd =
+    if useLdLld then
+      getToolExe pkgsHostTarget.llvmPackages.bintools "ld.lld"
+    else
+      toolPath "ld" installCC;
+
+  # GHC links by invoking the C compiler with -fuse-ld=lld, and gcc looks up
+  # ld.lld on its program search path instead of using GHC's "ld command"
+  # setting. Point gcc at a directory containing only ld.lld via -B, so lld
+  # doesn't need to be on PATH and no other LLVM tools are picked up.
+  lldLinkerOpts =
+    let
+      searchDir = buildPackages.linkFarm "ghc-ld-lld" [
+        {
+          name = "ld.lld";
+          path = targetLd;
+        }
+      ];
+    in
+    "-fuse-ld=lld -B${searchDir}/";
 
   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
   variantSuffix = lib.concatStrings [
@@ -582,8 +602,7 @@ stdenv.mkDerivation (
       # the *host* tools.
       export CC="${toolPath "cc" targetCC}"
       export CXX="${toolPath "c++" targetCC}"
-      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-      export LD="${toolPath "ld${lib.optionalString useLdGold ".gold"}" targetCC}"
+      export LD="${targetLd}"
       export AS="${toolPath "as" targetCC}"
       export AR="${toolPath "ar" targetCC}"
       export NM="${toolPath "nm" targetCC}"
@@ -724,10 +743,10 @@ stdenv.mkDerivation (
     ++ lib.optionals (targetPlatform != hostPlatform) [
       "--enable-bootstrap-with-devel-snapshot"
     ]
-    ++ lib.optionals useLdGold [
-      "CFLAGS=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
+    ++ lib.optionals useLdLld [
+      "CFLAGS=${lldLinkerOpts}"
+      "CONF_GCC_LINKER_OPTS_STAGE1=${lldLinkerOpts}"
+      "CONF_GCC_LINKER_OPTS_STAGE2=${lldLinkerOpts}"
     ]
     ++ lib.optionals disableLargeAddressSpace [
       "--disable-large-address-space"
@@ -879,8 +898,8 @@ stdenv.mkDerivation (
         "C compiler command" "${toolPath "cc" installCC}" \
         "Haskell CPP command" "${toolPath "cc" installCC}" \
         "C++ compiler command" "${toolPath "c++" installCC}" \
-        "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
-        "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
+        "ld command" "${installLd}" \
+        "Merge objects command" "${installLd}" \
         "ar command" "${toolPath "ar" installCC}" \
         "ranlib command" "${toolPath "ranlib" installCC}"
     ''
