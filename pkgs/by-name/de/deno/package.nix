@@ -247,6 +247,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       -name "libtest_ffi${stdenv.hostPlatform.extensions.sharedLibrary}" -o \
       -name "libtest_napi${stdenv.hostPlatform.extensions.sharedLibrary}" \) \
       -delete
+  ''
+  # Manually debug symbols. They break postInstall, which expects to delete anything other than `deno` in $out/bin.
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    rm -rf target/aarch64-apple-darwin/release/deno.dSYM
   '';
 
   postInstall = ''
