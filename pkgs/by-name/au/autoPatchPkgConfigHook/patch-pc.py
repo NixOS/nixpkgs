@@ -32,12 +32,7 @@ def run_pkgconf(*args: str) -> str:
 # Use --variable=pcfiledir to get the dir, then append the name and extension.
 # This is backwards compatible with pkg-config
 def get_path(name: str) -> str:
-    maybe_path = Path(name)  # Files we already patched will be absolute paths
-    dir = run_pkgconf("--variable=pcfiledir", name)
-    if maybe_path.is_absolute():
-        return dir + f"/{maybe_path.name}"
-    else:
-        return run_pkgconf("--variable=pcfiledir", name) + f"/{name}.pc"
+    return run_pkgconf("--variable=pcfiledir", name) + f"/{name}.pc"
 
 
 # Get the requires list. Notably this ignores items that
@@ -48,40 +43,22 @@ def list_requires(file: str, private: bool) -> list[str]:
         f"--print-requires{'-private' if private else ''}", file
     ).splitlines()
 
-
-def transform_dep_spec(dep_spec: str) -> str:
-    # This does several things:
-    #
-    # 1. Split the module SPEC into module and version
-    # 2. Get the absolute path to the module file
-    # 3. Escape any '#' that may appear with \
-    # https://github.com/pkgconf/pkgconf/issues/215#issuecomment-801324307
-    # 4. Rejoins to module path + version spec
-    def escape(s: str) -> str:
-        return s.replace("#", "\\#")
-
-    [name, *version_spec] = dep_spec.split(" ")
-    return " ".join(escape(s) for s in [get_path(name), *version_spec])
-
-
-# Takes in a requires line, and outputs a new line that is only
-# absolute paths
-def require_to_path(file: str, private: bool) -> str:
-    requires = (transform_dep_spec(dep) for dep in list_requires(file, private))
-    return "Requires" + (".private: " if private else ": ") + ", ".join(requires)
-
-
+# For each file, print a newline-seperated of the paths to the pkg-config files.
 def main(pc_file: str):
     with open(pc_file, "r") as f:
         for line in LINE_SEP.split(f.read()):
             if line.lstrip().startswith("Requires:"):
-                print(require_to_path(pc_file, False))
+                private = False
             elif line.lstrip().startswith("Requires.private:"):
-                print(require_to_path(pc_file, True))
+                private = True
             elif line.lstrip().startswith("Requires.internal:"):
-                print(require_to_path(pc_file, True))
+                private = True
             else:
-                print(line)
+                continue
+
+            modules = list_requires(pc_file, False)
+            paths = map(get_path, modules)
+            print("\0".join(paths))
 
 
 if __name__ == "__main__":
