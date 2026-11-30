@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ boost ];
 
+  # shader_bytecode.h specializes std::make_unsigned, which clang rejects by default.
+  # azahar builds nihstro's headers with the same flag.
+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-invalid-specialization";
+
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
   passthru = {
@@ -43,7 +47,5 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ getchoo ];
     mainProgram = "nihstro-assemble";
     platforms = lib.platforms.unix ++ lib.platforms.windows;
-    # last successful hydra build on darwin was in 2025
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
