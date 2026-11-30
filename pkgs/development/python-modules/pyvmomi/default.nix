@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "pyvmomi";
-  version = "9.1.0.0";
+  version = "9.1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vmware";
     repo = "pyvmomi";
     tag = "v${version}";
-    hash = "sha256-r7knotP4vRX7LA3dsdUoCjzj6Z3TjMLEBs7BnRWSl0A=";
+    hash = "sha256-DLo5f1+ybyt08UtIbals4DkALx3/jnPCHeYlRGamAz8=";
   };
 
   build-system = [ setuptools ];
