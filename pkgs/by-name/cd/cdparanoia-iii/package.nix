@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
-    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
+    hash = "sha256-AF20XvTuAX9cMuwST5E6BUbncBQmbGocUN+QKlX+ZN8=";
   };
 
   patches =
@@ -164,6 +164,9 @@ stdenv.mkDerivation (finalAttrs: {
   #    gcc -fpic -shared -o libcdda_interface.so.0.10.2 ... scan_devices.o ...
   #    scan_devices.o: file not recognized: file format not recognized
   enableParallelBuilding = false;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://xiph.org/paranoia";
