@@ -1,7 +1,6 @@
 {
   lib,
   fetchFromGitHub,
-  gitMinimal,
   mkLibretroCore,
   nix-update-script,
 }:
@@ -20,7 +19,8 @@ mkLibretroCore (finalAttrs: {
   sourceRoot = "source/platforms/libretro";
   makefile = "Makefile";
 
-  extraNativeBuildInputs = [ gitMinimal ];
+  # Otherwise read with git describe, the core reports "undefined"
+  makeFlags = [ "GIT_VERSION=${finalAttrs.version}" ];
 
   # The libretro Makefile writes object files outside sourceRoot.
   postPatch = ''
