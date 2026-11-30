@@ -381,11 +381,11 @@
     "vendorHash": "sha256-YOtPlxYuzx6POJT0yGna3IhZ9rda90uW0mVz7w2yi+0="
   },
   "exoscale_exoscale": {
-    "hash": "sha256-W3+gAwGTHllkNYvOOxmBgqg2TaIzkBpBxesZ5gEPiqs=",
+    "hash": "sha256-6xKqvqAljYvsStK7fzvnSEzxj5PRO5arpkWj4qbFWTQ=",
     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
     "owner": "exoscale",
     "repo": "terraform-provider-exoscale",
-    "rev": "v0.77.0",
+    "rev": "v0.78.1",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
