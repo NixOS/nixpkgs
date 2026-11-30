@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  fetchpatch2,
   fetchurl,
   inter,
   makeWrapper,
@@ -103,6 +104,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-W3y4o5Jre/3VjhxRD2UJHSaLrBlEji9slhL732MEiOE=";
   };
+
+  patches = [
+    # https://github.com/umami-software/umami/security/advisories/GHSA-vhf9-rcmp-v5fc
+    # CVE-2026-138445
+    (fetchpatch2 {
+      name = "CVE-2026-138445.patch";
+      url = "https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf.patch?full_index=1";
+      hash = "sha256-+kz+GSmh1uZ2DmAR/cJwxq65EtR0jSdk9eeS8t8Z3uc=";
+    })
+  ];
 
   postPatch = ''
     # Umami uses next/font/google, which tries to download from Google Fonts at build time.
