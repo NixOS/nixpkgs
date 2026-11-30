@@ -296,7 +296,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://flatpak.org/";
     changelog = "https://github.com/flatpak/flatpak/releases/tag/${finalAttrs.version}";
     license = lib.licenses.lgpl21Plus;
-    maintainers = with lib.maintainers; [ getchoo ];
+    maintainers = with lib.maintainers; [
+      getchoo
+      luckshiba
+    ];
     mainProgram = "flatpak";
     platforms = lib.platforms.linux;
     pkgConfigModules = [ "flatpak" ];
