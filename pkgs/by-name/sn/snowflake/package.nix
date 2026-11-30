@@ -8,6 +8,8 @@ buildGoModule (finalAttrs: {
   pname = "snowflake";
   version = "2.15.4";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitLab {
     domain = "gitlab.torproject.org";
     group = "tpo";

@@ -116,7 +116,7 @@ import ../make-test-python.nix (
           out = rootful.fail(
               "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10 2>&1"
           )
-          assert "default OCI runtime \"runc\" not found" in out, out
+          t.assertIn("no valid executable found for OCI runtime runc", out)
 
       with subtest("Run container as root with runc"):
           rootful_runc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")

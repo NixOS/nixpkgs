@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  pytest-asyncio,
   pytestCheckHook,
   requests,
   responses,
@@ -10,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "frigidaire";
-  version = "1.0.2";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bm1549";
     repo = "frigidaire";
     tag = finalAttrs.version;
-    hash = "sha256-CDFbMHKITkayYSAIQneMmC9bnBpkocxqDa8iULAON7w=";
+    hash = "sha256-j1DjONs7zq3fVb7zNXw+NrSSO8ehVnwVBV4pxzmxSsI=";
   };
 
   postPatch = ''
@@ -30,6 +31,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [ requests ];
 
   nativeCheckInputs = [
+    pytest-asyncio
     pytestCheckHook
     responses
   ];
