@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
+  strictDeps = true;
+
   doCheck = !stdenv.hostPlatform.isi686; # tests fail on i686
 
   meta = {
