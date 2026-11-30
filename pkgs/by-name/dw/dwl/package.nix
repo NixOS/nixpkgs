@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       evanwporter
       miniharinn
+      ar4m1s
     ];
     inherit (wayland.meta) platforms;
     mainProgram = "dwl";
