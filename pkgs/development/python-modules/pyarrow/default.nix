@@ -75,9 +75,6 @@ buildPythonPackage rec {
     PYARROW_WITH_S3 = zero_or_one arrow-cpp.enableS3;
     PYARROW_WITH_GCS = zero_or_one arrow-cpp.enableGcs;
 
-    # scikit-build-core build backend; PYARROW_CMAKE_OPTIONS is no longer
-    # supported (deprecated with the 24.0.0 migration to scikit-build-core),
-    # extra CMake arguments go through CMAKE_ARGS instead.
     CMAKE_ARGS = "-DPYARROW_BUNDLE_ARROW_CPP=OFF -DCMAKE_INSTALL_RPATH=${arrow-cpp}/lib";
 
     ARROW_HOME = arrow-cpp;

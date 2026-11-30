@@ -192,10 +192,10 @@ stdenv.mkDerivation (finalAttrs: {
     protobuf # substrait requires protobuf
     rapidjson
     re2
-    simdjson # arrow 26 requires it when ARROW_PARQUET or ARROW_JSON is on
+    simdjson
     snappy
     thrift
-    uriparser # required by core Arrow in 26+ (arrow::util::Uri)
+    uriparser
     utf8proc
     zlib
     zstd
