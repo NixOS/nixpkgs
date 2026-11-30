@@ -14523,9 +14523,9 @@ self: super: with self; {
 
   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
 
-  puppetparser = callPackage ../development/python-modules/puppetparser { };
-
   punq = callPackage ../development/python-modules/punq { };
+
+  puppetparser = callPackage ../development/python-modules/puppetparser { };
 
   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
 
