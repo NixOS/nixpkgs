@@ -18,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QAjh3HzetoYFdH4R6VSlsl9GRqttcSB9l5rOxd59OFo=";
   };
 
+  patches = [
+    # https://sourceforge.net/p/iperf2/code/ci/af46d8790d8f688958f9d041a6a34bee756b4e9e/
+    # On SIGHUP, --permit-key-file was reloaded only after the next client,
+    # which was still checked against the old keys.
+    # Remove when bumping past 2.2.2.
+    ./permit-key-reload.patch
+  ];
+
   configureFlags = [ "--enable-fastsampling" ];
 
   makeFlags = [ "AR:=$(AR)" ];
