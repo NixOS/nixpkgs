@@ -196,48 +196,60 @@ in
 
     systemd.suppressedSystemUnits = [ "getty@.service" ];
 
-    security.pam.services.kmscon = lib.mkIf cfg.config.libseat {
-      useDefaultRules = false;
-      rules = {
-        auth = utils.pam.autoOrderRules [
+    security.pam.services = {
+      kmscon-lock = {
+        useDefaultRules = false;
+        rules.auth = utils.pam.autoOrderRules [
           {
-            name = "permit";
-            control = "required";
-            modulePath = "${config.security.pam.package}/lib/security/pam_permit.so";
+            name = "login";
+            control = "include";
+            modulePath = "login";
           }
         ];
-        account = utils.pam.autoOrderRules [
-          {
-            name = "unix";
-            control = "required";
-            modulePath = config.security.pam.pam_unixModulePath;
-          }
-        ];
-        session = utils.pam.autoOrderRules [
-          {
-            name = "env";
-            control = "required";
-            modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
-            settings = {
-              conffile = "/etc/pam/environment";
-              readenv = 0;
-            };
-          }
-          {
-            name = "unix";
-            control = "required";
-            modulePath = config.security.pam.pam_unixModulePath;
-          }
-          {
-            name = "systemd";
-            control = "optional";
-            modulePath = "${config.systemd.package}/lib/security/pam_systemd.so";
-            settings = {
-              type = "tty";
-              class = "greeter";
-            };
-          }
-        ];
+      };
+      kmscon = lib.mkIf cfg.config.libseat {
+        useDefaultRules = false;
+        rules = {
+          auth = utils.pam.autoOrderRules [
+            {
+              name = "permit";
+              control = "required";
+              modulePath = "${config.security.pam.package}/lib/security/pam_permit.so";
+            }
+          ];
+          account = utils.pam.autoOrderRules [
+            {
+              name = "unix";
+              control = "required";
+              modulePath = config.security.pam.pam_unixModulePath;
+            }
+          ];
+          session = utils.pam.autoOrderRules [
+            {
+              name = "env";
+              control = "required";
+              modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
+              settings = {
+                conffile = "/etc/pam/environment";
+                readenv = 0;
+              };
+            }
+            {
+              name = "unix";
+              control = "required";
+              modulePath = config.security.pam.pam_unixModulePath;
+            }
+            {
+              name = "systemd";
+              control = "optional";
+              modulePath = "${config.systemd.package}/lib/security/pam_systemd.so";
+              settings = {
+                type = "tty";
+                class = "greeter";
+              };
+            }
+          ];
+        };
       };
     };
   };
