@@ -8,7 +8,7 @@
   snowflake-connector-python,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "dbt-snowflake";
   version = "1.12.0";
   pyproject = true;
@@ -16,7 +16,7 @@ buildPythonPackage rec {
   # missing tags on GitHub
   src = fetchPypi {
     pname = "dbt_snowflake";
-    inherit version;
+    inherit (finalAttrs) version;
     hash = "sha256-04TC63zLXckfnB6JqAQbkSGrhgX1gKLpD4BubvAT0F4=";
   };
 
@@ -49,4 +49,4 @@ buildPythonPackage rec {
     changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-snowflake/CHANGELOG.md";
     license = lib.licenses.asl20;
   };
-}
+})
