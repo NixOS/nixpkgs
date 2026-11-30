@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   pdm-backend,
@@ -50,6 +51,15 @@ buildPythonPackage (finalAttrs: {
       rm -r $out/pelican/tests/output/custom_locale/posts
     '';
   };
+
+  patches = [
+    # Fixes incompatibility with pandoc >= 3.10.1.
+    (fetchpatch {
+      name = "pelican-pandoc-3.x.patch";
+      url = "https://github.com/getpelican/pelican/commit/fe9cb7513700dd664e07f466fd9b85272ef2d09f.diff";
+      hash = "sha256-mECvTOpwLcD2VWH8N8YTvJOMncNHSxeG1v1XMZbfdnQ=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace pelican/tests/test_pelican.py \
