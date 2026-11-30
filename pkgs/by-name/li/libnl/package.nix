@@ -17,6 +17,7 @@
   asciidoc,
   source-highlight,
   python3Packages,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     repo = "libnl";
     owner = "thom311";
-    rev = "libnl${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+    tag = "libnl${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
     hash = "sha256-K77WamOf+/3PNXe/hI+OYg0EBgBqvDfNDamXYXcK7P8=";
   };
 
@@ -40,6 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enableDocs "doc";
 
   enableParallelBuilding = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [ (lib.enableFeature enableDocs "doc") ];
 
@@ -84,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit pythonSupport;
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   meta = {
@@ -92,6 +97,15 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21;
     maintainers = with lib.maintainers; [ fpletz ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [
+      "libnl-3.0"
+      "libnl-cli-3.0"
+      "libnl-genl-3.0"
+      "libnl-idiag-3.0"
+      "libnl-nf-3.0"
+      "libnl-route-3.0"
+      "libnl-xfrm-3.0"
+    ];
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "libnl_project" finalAttrs.version;
   };
 })
