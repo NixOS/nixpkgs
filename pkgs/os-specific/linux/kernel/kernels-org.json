@@ -35,8 +35,8 @@
         "lts": true
     },
     "7.3": {
-        "version": "7.3.6",
-        "hash": "sha256:08spsh8mx1xvc080y2ihs3gqkx91yh551kfnjbxay3valxsx90w1",
+        "version": "7.3.7",
+        "hash": "sha256:17g561ms26y8q1dxwvnmbp0y0zbvbq5spf90jgj5j3gr286bkjy4",
         "lts": false
     }
 }
