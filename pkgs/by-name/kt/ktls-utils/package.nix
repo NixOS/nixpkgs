@@ -12,6 +12,7 @@
   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   nix-update-script,
   nixosTests,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -51,6 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = nix-update-script { };
     tests.nixos = nixosTests.tlshd;
+    tests.systemd-security = testers.systemdSecurity {
+      unit = nixosTests.tlshd.nodes.server.systemd.units."tlshd.service".unit;
+      maxExposure = 6.2;
+    };
     services.default = {
       imports = [ (lib.modules.importApply ./service.nix { }) ];
       tlshd.package = finalAttrs.finalPackage;
