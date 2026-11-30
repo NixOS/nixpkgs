@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   doCheck = true;
 
+  strictDeps = true;
+
   meta = {
     homepage = "https://github.com/nemtrif/utfcpp";
     changelog = "https://github.com/nemtrif/utfcpp/releases/tag/v${finalAttrs.version}";
