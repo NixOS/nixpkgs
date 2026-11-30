@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-chroma";
-  version = "1.1.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-chroma==${finalAttrs.version}";
-    hash = "sha256-WyW5QNLzbqI+kXIVCDyXLyqpShNOSk7tyBTdNoXGQZ0=";
+    hash = "sha256-JNlj8W+QYSYm3b22UcsDruzegmoaw1IEFwOsPCmFX2Y=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/partners/chroma";
