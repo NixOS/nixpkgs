@@ -122,8 +122,7 @@ in
     extraRuntimes = mkOption {
       type = with types; listOf package;
       # keep the default in sync with the podman package
-      default = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ];
-      defaultText = lib.literalExpression "lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ]";
+      default = [ ];
       example = lib.literalExpression ''
         [
           pkgs.gvisor
@@ -315,14 +314,22 @@ in
       };
 
       systemd.services.podman.environment = config.networking.proxy.envVars;
-      systemd.sockets.podman.wantedBy = [ "sockets.target" ];
-      systemd.sockets.podman.socketConfig.SocketGroup = "podman";
-      # Podman does not support multiple sockets, as of podman 5.0.2, so we use
-      # a symlink. Unfortunately this does not let us use an alternate group,
-      # such as `docker`.
-      systemd.sockets.podman.socketConfig.Symlinks = lib.mkIf cfg.dockerSocket.enable [
-        "/run/docker.sock"
-      ];
+
+      systemd.sockets.podman = {
+        wantedBy = [ "sockets.target" ];
+        socketConfig = {
+          SocketGroup = "podman";
+          # Upstream defaults to 0700
+          DirectoryMode = "0755";
+
+          # Podman does not support multiple sockets, as of podman 5.0.2, so we use
+          # a symlink. Unfortunately this does not let us use an alternate group,
+          # such as `docker`.
+          Symlinks = lib.mkIf cfg.dockerSocket.enable [
+            "/run/docker.sock"
+          ];
+        };
+      };
 
       systemd.user.services.podman.environment = config.networking.proxy.envVars;
       systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
@@ -332,22 +339,7 @@ in
         RandomizedDelaySec = 1800;
       };
 
-      systemd.tmpfiles.packages = [
-        # The /run/podman rule interferes with our podman group, so we remove
-        # it and let the systemd socket logic take care of it.
-        (pkgs.runCommand "podman-tmpfiles-nixos"
-          {
-            package = cfg.package;
-            preferLocalBuild = true;
-          }
-          ''
-            mkdir -p $out/lib/tmpfiles.d/
-            grep -v 'D! /run/podman 0700 root root' \
-              <$package/lib/tmpfiles.d/podman.conf \
-              >$out/lib/tmpfiles.d/podman.conf
-          ''
-        )
-      ];
+      systemd.tmpfiles.packages = [ cfg.package ];
 
       users.groups.podman = { };
 

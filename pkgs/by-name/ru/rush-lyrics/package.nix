@@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "rush-lyrics";
-  version = "7.5.2";
+  version = "7.5.3";
 
   src = fetchFromGitHub {
     owner = "shub39";
     repo = "Rush";
     tag = finalAttrs.version;
-    hash = "sha256-7JGM+EOe2keYvS0hdgN7Ye7aVuroG+/72veH7GpxrWg=";
+    hash = "sha256-I0bPNL9qoU9VHBwrHMVX2zJ3sDxDU+mGtKt80a66uTM=";
   };
 
   patches = [
@@ -82,7 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Wrap runtime binary to prefix graphics libraries and playerctl CLI
     makeWrapper $out/share/rush-lyrics/bin/Rush $out/bin/rush-lyrics \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
-      --prefix PATH : "${lib.makeBinPath [ playerctl ]}"
+      --prefix PATH : "${lib.makeBinPath [ playerctl ]}" \
+      --set-default _JAVA_AWT_WM_NONREPARENTING 1
 
     # Install icon
     install -Dm644 fastlane/metadata/android/en-US/images/icon.png $out/share/icons/hicolor/512x512/apps/rush-lyrics.png

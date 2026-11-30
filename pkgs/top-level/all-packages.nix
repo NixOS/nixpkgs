@@ -4342,12 +4342,12 @@ with pkgs;
   antlr = antlr4;
 
   inherit (callPackages ../servers/apache-kafka { })
-    apacheKafka_4_1
     apacheKafka_4_2
     apacheKafka_4_3
+    apacheKafka_4_4
     ;
 
-  apacheKafka = apacheKafka_4_3;
+  apacheKafka = apacheKafka_4_4;
 
   libastyle = astyle.override { asLibrary = true; };
 
@@ -4356,20 +4356,14 @@ with pkgs;
   electron-source = callPackage ../development/tools/electron { };
 
   inherit (callPackages ../development/tools/electron/binary { })
-    electron_39-bin
-    electron_40-bin
     electron_41-bin
-    electron_42-bin
     electron_43-bin
     electron_44-bin
     electron_45-bin
     ;
 
   inherit (callPackages ../development/tools/electron/chromedriver { })
-    electron-chromedriver_39
-    electron-chromedriver_40
     electron-chromedriver_41
-    electron-chromedriver_42
     electron-chromedriver_43
     electron-chromedriver_44
     electron-chromedriver_45
@@ -4392,10 +4386,7 @@ with pkgs;
           });
       in
       {
-        electron_39 = electron_39-bin;
-        electron_40 = electron_40-bin;
         electron_41 = electron_41-bin;
-        electron_42 = electron_42-bin;
         electron_43 = getElectronPkg {
           src = electron-source.electron_43;
           bin = electron_43-bin;
@@ -4410,10 +4401,7 @@ with pkgs;
         };
       }
     )
-    electron_39
-    electron_40
     electron_41
-    electron_42
     electron_43
     electron_44
     electron_45
@@ -5816,6 +5804,25 @@ with pkgs;
       sha256 = "sha256-C02P3D363UwF0NM6R4D4c6yE5ZZxCcu5CpUaoTOxh7E=";
     };
   };
+
+  opencascade-occt_8 = opencascade-occt.overrideAttrs (old: {
+    version = "8.0.1";
+    src = fetchFromGitHub {
+      owner = "Open-Cascade-SAS";
+      repo = "OCCT";
+      tag = "V8_0_1";
+      hash = "sha256-QgSfrWc6qxbiHBapyGa9+ixRi/dOXqMox8U2f+tCH8o=";
+    };
+    patches = old.patches ++ [
+      # Fix cone faces left untriangulated when the seam pcurve is tilted (regression since 7.7.0)
+      # https://github.com/Open-Cascade-SAS/OCCT/pull/1605
+      (fetchpatch {
+        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/660d4edbefec92fb5a0a801d507384c37e28573f.patch";
+        includes = [ "src/ModelingAlgorithms/TKMesh/BRepMesh/*" ];
+        hash = "sha256-rEuM5p5rQUIjovXlVIBeVPjv91SQU+N0y367AgIUjcw=";
+      })
+    ];
+  });
 
   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
     pythonPackages = python3Packages;
