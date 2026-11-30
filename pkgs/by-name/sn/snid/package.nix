@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   nixosTests,
+  testers,
 }:
 
 buildGoModule (finalAttrs: {
@@ -20,6 +21,10 @@ buildGoModule (finalAttrs: {
 
   passthru = {
     tests.nixos = nixosTests.snid;
+    tests.systemd-security = testers.systemdSecurity {
+      unit = nixosTests.snid.nodes.machine.systemd.units."snid.service".unit;
+      maxExposure = 8.3;
+    };
     services.default = {
       imports = [ (lib.modules.importApply ./service.nix { }) ];
       snid.package = finalAttrs.finalPackage;
