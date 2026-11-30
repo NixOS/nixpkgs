@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  versionCheckHook,
   pkgsCross,
 }:
 
@@ -25,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
     mv $out/bin/iperf $out/bin/iperf2
     ln -s $out/bin/iperf2 $out/bin/iperf
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   passthru.tests = {
     cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
