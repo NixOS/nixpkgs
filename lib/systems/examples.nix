@@ -345,6 +345,13 @@ rec {
     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
   };
 
+  # mingw-w64 with UCRT i686, LLVM
+  mingw-ucrt-i686-llvm = {
+    config = "i686-w64-mingw32";
+    libc = "ucrt";
+    useLLVM = true;
+  };
+
   # mingw-w64 with UCRT for x86_64, default compiler
   mingw-ucrt-x86_64 = {
     config = "x86_64-w64-mingw32";
