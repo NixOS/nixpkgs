@@ -178,7 +178,7 @@ let
   );
   llm = buildPythonPackage (finalAttrs: {
     pname = "llm";
-    version = "0.37.1";
+    version = "0.38";
     pyproject = true;
 
     build-system = [ setuptools ];
@@ -187,7 +187,7 @@ let
       owner = "simonw";
       repo = "llm";
       tag = finalAttrs.version;
-      hash = "sha256-dJoECKdRbGCAT2Q7M1pBWL37w+4qRxo+ChfdMJBVIQc=";
+      hash = "sha256-rlzrVOgvqtqU4I1y7ioyhHsSNxjmHkrsqz/Z7AYDiD0=";
     };
 
     patches = [
