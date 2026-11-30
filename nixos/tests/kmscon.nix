@@ -14,20 +14,15 @@
 
       services.getty.autologinUser = "alice";
 
-      hardware.graphics.enable = true;
-
-      fonts = {
-        fontconfig.enable = true;
-        packages = [ pkgs.nerd-fonts.jetbrains-mono ];
-      };
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
       services.kmscon = {
         enable = true;
         package = pkgs.kmscon;
-        config = {
-          font-name = "JetBrainsMono Nerd Font";
-          hwaccel = true;
-          term = "kmscon";
+        settings = {
+          font.name = "JetBrainsMono Nerd Font";
+          video.hwaccel = true;
+          terminal.term = "kmscon";
         };
       };
     };
