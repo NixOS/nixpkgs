@@ -12,6 +12,10 @@
 
   nixosTests,
 }:
+
+# TODO funkwhale has a cli too https://dev.funkwhale.audio/funkwhale/cli
+# But it is unmaintained and doesn't support funkwhale 2.0+
+# See https://matrix.to/#/!KTdHvWFSZpRmOVSBhN:tchncs.de/$L1Eh-D4OveajI0xDg0GSeTUy53IM_yAlZ94W0bz7K7o
 let
   # Pin to 3.1.0 to match upstream poetry.lock, with >= 3.4 DB migration required
   django-oauth-toolkit' = (
