@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation rec {
   pname = "distroav";
-  version = "6.1.1";
+  version = "6.2.2";
 
   nativeBuildInputs = [
     cmake
@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
     owner = "DistroAV";
     repo = "DistroAV";
     tag = version;
-    hash = "sha256-nbXh6bjpiKbvuntZSnuTWWpmhfAcep7Krjjq8FvbENk=";
+    hash = "sha256-5lPIF4KBXx9zdDm5Z+JLcvBtqHzzXUwWjRCTwdmRjtg=";
   };
 
   # Modify plugin-main.cpp file to fix ndi libs path
