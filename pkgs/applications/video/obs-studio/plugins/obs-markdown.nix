@@ -4,25 +4,31 @@
   fetchFromGitHub,
   cmake,
   obs-studio,
+  qt6,
 }:
 
 stdenv.mkDerivation rec {
   pname = "obs-markdown";
-  version = "0.2.7";
+  version = "0.3.1";
 
   src = fetchFromGitHub {
     owner = "exeldro";
     repo = "obs-markdown";
     rev = version;
-    hash = "sha256-5ajX/cEa0n12Putx1k3ctl1v9wRzJRhyJNDlmjSMbeU=";
+    hash = "sha256-AUDpwFRYRvL2As0cczUiQIjPeTi9yPczjh9AEkSFd2o=";
   };
 
   nativeBuildInputs = [ cmake ];
-  buildInputs = [ obs-studio ];
+  buildInputs = [
+    obs-studio
+    qt6.qtbase
+  ];
 
   postInstall = ''
     rm -rf $out/obs-plugins $out/data
   '';
+
+  dontWrapQtApps = true;
 
   meta = {
     description = "Plugin for OBS Studio to add Markdown sources";
