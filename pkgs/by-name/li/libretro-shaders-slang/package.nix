@@ -28,6 +28,7 @@ stdenvNoCC.mkDerivation {
     homepage = "https://github.com/libretro/slang-shaders";
     license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.nadiaholmquist ];
+    teams = [ lib.teams.libretro ];
     platforms = lib.platforms.all;
   };
 }
