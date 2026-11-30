@@ -33,6 +33,12 @@ stdenv.mkDerivation {
       url = "https://lore.kernel.org/kvm/20261128114931.68152-1-mikatammi@gmail.com/raw";
       hash = "sha256-KyFX1gz+n5mDG60KKfUvGjiHRpzRiimxWykLjsd34FA=";
     })
+    # Fixes an unparsable --vcpu-affinity list being ignored; drop once kvmtool has it
+    (fetchpatch {
+      name = "dont-ignore-unparsable-vcpu-affinity.patch";
+      url = "https://lore.kernel.org/kvm/20261130222608.90696-1-mikatammi@gmail.com/raw";
+      hash = "sha256-OdFylL56Eqx7w/J3nHCUHvEMKtCX0EXmyitABn56xOs=";
+    })
   ];
 
   buildInputs = lib.optionals withLibfdt [ dtc ];
