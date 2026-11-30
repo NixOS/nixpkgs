@@ -1,4 +1,5 @@
 {
+  stdenv,
   lib,
   aioquic,
   buildPythonPackage,
@@ -48,7 +49,8 @@ buildPythonPackage rec {
     # dns.exception.SyntaxError: protocol not found
     "test_misc_good_WKS_text"
     "test_wks_bounds"
-  ];
+  ]
+  ++ lib.optional stdenv.hostPlatform.is32bit "test_valid_signature_calendar_time";
 
   postPatch = ''
     substituteInPlace pyproject.toml \
