@@ -823,8 +823,6 @@ in
       pango
     ];
 
-    strictDeps = true;
-
     # The ruby build script takes care of this
     dontUseCmakeConfigure = true;
 
@@ -1042,7 +1040,6 @@ in
   };
 
   patron = attrs: {
-    strictDeps = true; # order of libraries changes when this is enabled
     buildInputs = [ curl ];
   };
 
