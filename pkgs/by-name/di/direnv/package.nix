@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
   pname = "direnv";
   version = "2.38.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "direnv";
     repo = "direnv";
