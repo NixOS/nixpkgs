@@ -950,8 +950,8 @@ in
       "sha256-lKzsPiAYMs1+qFynl8xNFYAjgpUcNrpSPdmtSZw0IDs=";
 
   mypy-boto3-networkmanager =
-    buildMypyBoto3Package "networkmanager" "1.44.5"
-      "sha256-hrCC8Uov9lB0dFW8gdMx76EHv5n0aTB99OKtrxsAFGs=";
+    buildMypyBoto3Package "networkmanager" "1.44.14"
+      "sha256-kqR2hA0vdJMnzaewaHGt1+DaqwGx6GfLKTd/DFaAA20=";
 
   mypy-boto3-nimble =
     buildMypyBoto3Package "nimble" "1.35.0"
