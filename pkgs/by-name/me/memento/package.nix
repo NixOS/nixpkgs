@@ -8,7 +8,7 @@
   sqlite,
   json_c,
   libzip,
-  mpv,
+  mpv-unwrapped,
   yt-dlp,
   makeWrapper,
   withOcr ? false,
@@ -80,11 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     json_c
     libzip
     qt6Packages.qcoro
+    mpv-unwrapped
   ]
 
   ++ lib.optionals withOcr [ libmocr ];
-
-  propagatedBuildInputs = [ mpv ];
 
   preFixup =
     let
