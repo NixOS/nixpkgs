@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "resolvematrix";
-  version = "1.5.0";
+  version = "1.6.0";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "continuwuation";
     repo = "resolvematrix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k5n7OQh+lQUMap9fvscpRxHLSQFzZ/7aRhqy7JSop7U=";
+    hash = "sha256-RKIM5xG29Qmvu1N9UyBA0gmOf5aHL/1k5mB4XrjW73E=";
   };
 
   buildAndTestSubdir = "cli";
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-H2IpJdYp/J/C9GmxPyPlijumjJ0qxONMwJUhKvszI6s=";
+    hash = "sha256-LrRK1cfxXb51OEk2R3zgVu/9+qPhsIM3VXQuXWKPPZk=";
   };
 
   passthru.updateScript = nix-update-script { };
