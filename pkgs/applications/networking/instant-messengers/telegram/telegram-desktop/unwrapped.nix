@@ -3,6 +3,9 @@
   stdenv,
   fetchFromGitHub,
   callPackage,
+  rustPlatform,
+  cargo,
+  rustc,
   pkg-config,
   cmake,
   ninja,
@@ -29,7 +32,12 @@
   boost,
   ada,
   pango,
+  libpulseaudio,
   tlottie,
+  tinyasr,
+  tinylid,
+  tmath,
+  tmarkdown,
   libfido2,
   libavif,
   libheif,
@@ -50,14 +58,30 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "telegram-desktop-unwrapped";
-  version = "7.4.4";
+  version = "7.5.1";
 
   src = fetchFromGitHub {
     owner = "telegramdesktop";
     repo = "tdesktop";
     rev = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-qZx3zNIc1sehz1zi4lnDHB/9rO8SJ3Ovjhog2aXTbgg=";
+    hash = "sha256-v49U8cbRuM8eNT9H3VzxsjYT46vdtGBVmy1WxCceq9I=";
+  };
+
+  patches = [
+    ./telegram-desktop-opus-dred.patch
+  ];
+
+  cargoRoot = "Telegram/ThirdParty/twidget/rust";
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-NAjFvRuwebJ3sWVNhnEfyzBa3i8MTFG3lHJ7f3Keqb4=";
   };
 
   postPatch = ''
@@ -68,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
+    cargo
+    rustc
+    rustPlatform.cargoSetupHook
     cmake
     ninja
     python3
@@ -94,10 +121,13 @@ stdenv.mkDerivation (finalAttrs: {
     tg_owt
     microsoft-gsl
     boost
-    ada
     libfido2
     (tdlib.override { tde2eOnly = true; })
     tlottie
+    tinyasr
+    tinylid
+    tmath
+    tmarkdown
     wallet-engine
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -106,6 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
     kcoreaddons
     hunspell
     pango
+    libpulseaudio
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     apple-sdk_15
@@ -148,7 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
       the MTProto secure protocol.
     '';
     license = lib.licenses.gpl3Only;
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     homepage = "https://desktop.telegram.org/";
     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${finalAttrs.version}";
     maintainers = with lib.maintainers; [ nickcao ];
