@@ -33,13 +33,13 @@ assert lib.assertOneOf "appName" appName [
 ];
 stdenv.mkDerivation (finalAttrs: {
   pname = appName;
-  version = "0-unstable-2026-11-13";
+  version = "0-unstable-2026-11-18";
 
   src = fetchFromGitHub {
     owner = "TheAssemblyArmada";
     repo = "Vanilla-Conquer";
-    rev = "29e68a39dbe86a48ae54976d3e9b27c6b2ab26ee";
-    hash = "sha256-fwKLH0W0p8jVjvKaOFVAWxLvR32QFVRn43+Ucxe+kxc=";
+    rev = "9103a8e5aa9189ac222b74b5e439d0ae2c4fc39a";
+    hash = "sha256-GPnUord3F8IeRQaFmdAk2GxBJJ/QJmwLnvW5IycmL8U=";
 
   };
 
