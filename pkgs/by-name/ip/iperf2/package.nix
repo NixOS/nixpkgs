@@ -4,6 +4,7 @@
   fetchurl,
   versionCheckHook,
   pkgsCross,
+  nixosTests,
   # Professional edition: server-side --permit-key access control and UDP L4S.
   enableProfessional ? false,
 }:
@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     professional = enableProfessional;
     tests = {
       cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+      nixos = nixosTests.iperf2;
     };
   };
 
