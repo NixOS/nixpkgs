@@ -20,7 +20,8 @@ stdenvNoCC.mkDerivation {
   dontBuild = true;
   installFlags = "PREFIX=${placeholder "out"}";
 
-  passthru.updateScript = unstableGitUpdater { };
+  # upstream has no tags
+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
 
   meta = {
     description = "Slang shaders for use with RetroArch's shader system";
