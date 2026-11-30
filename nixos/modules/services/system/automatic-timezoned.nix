@@ -61,6 +61,8 @@ in
     # zone, rather than having the service silently override it.
     time.timeZone = null;
 
+    security.polkit.enable = true;
+
     security.polkit.extraConfig = ''
       polkit.addRule(function(action, subject) {
         if (action.id == "org.freedesktop.timedate1.set-timezone"
