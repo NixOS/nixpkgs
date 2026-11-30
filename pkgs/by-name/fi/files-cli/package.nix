@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "files-cli";
-  version = "2.15.463";
+  version = "2.15.650";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
     repo = "files-cli";
     owner = "files-com";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OG/fMitBklIGAOV5+ghURpWw7NdiQR3eL6tL4fJOo7s=";
+    hash = "sha256-l+9R5QmanlzXPZBEMoYAZ8VO9/384M5AR95e6RV9LNs=";
   };
 
-  vendorHash = "sha256-p9MQvNZXkvcgKpIGqSNP+hCN2iMLsXplGp3236ZP2O0=";
+  vendorHash = "sha256-O5FyOv1YLANKsljbCbuxbVy7bkBPX2T+o88DaUD8kgE=";
 
   ldflags = [
     "-s"
