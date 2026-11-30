@@ -18,18 +18,12 @@ let
       listening_ip=${range}
     '') cfg.internalIPs}
 
-    ${lib.optionalString (firewall == "nftables") ''
-      upnp_table_name=miniupnpd
-      upnp_nat_table_name=miniupnpd
-    ''}
+    upnp_table_name=miniupnpd
+    upnp_nat_table_name=miniupnpd
 
     ${cfg.appendConfig}
   '';
-  firewall = if config.networking.nftables.enable then "nftables" else "iptables";
-  miniupnpd = pkgs.miniupnpd.override { inherit firewall; };
-  firewallScripts = lib.optionals (firewall == "iptables") (
-    [ "iptables" ] ++ lib.optional (config.networking.enableIPv6) "ip6tables"
-  );
+  miniupnpd = pkgs.miniupnpd-nftables;
 in
 {
   options = {
@@ -75,24 +69,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    networking.firewall.extraCommands = lib.mkIf (firewallScripts != [ ]) (
-      builtins.concatStringsSep "\n" (
-        map (fw: ''
-          EXTIF=${cfg.externalInterface} ${pkgs.bash}/bin/bash -x ${miniupnpd}/etc/miniupnpd/${fw}_init.sh
-        '') firewallScripts
-      )
-    );
-
-    networking.firewall.extraStopCommands = lib.mkIf (firewallScripts != [ ]) (
-      builtins.concatStringsSep "\n" (
-        map (fw: ''
-          EXTIF=${cfg.externalInterface} ${pkgs.bash}/bin/bash -x ${miniupnpd}/etc/miniupnpd/${fw}_removeall.sh
-        '') firewallScripts
-      )
-    );
-
-    networking.nftables = lib.mkIf (firewall == "nftables") {
-      # see nft_init in ${miniupnpd-nftables}/etc/miniupnpd
+    networking.nftables = {
+      enable = lib.mkDefault true;
       tables.miniupnpd = {
         family = "inet";
         # The following is omitted because it's expected that the firewall is to be responsible for it.
@@ -123,7 +101,10 @@ in
 
     systemd.services.miniupnpd = {
       description = "MiniUPnP daemon";
-      after = [ "network.target" ];
+      after = [
+        "network.target"
+        "nftables.service"
+      ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         ExecStart = "${miniupnpd}/bin/miniupnpd -f ${configFile}";
