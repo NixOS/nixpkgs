@@ -27329,6 +27329,12 @@
     github = "teeco123";
     githubId = 116846689;
   };
+  teesh3rt = {
+    name = "Teesh";
+    github = "teesh3rt";
+    githubId = 88670913;
+    matrix = "@teesh:teesh.dev";
+  };
   teh = {
     email = "tehunger@gmail.com";
     github = "teh";
