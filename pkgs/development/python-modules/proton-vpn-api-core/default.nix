@@ -198,6 +198,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       anthonyroussel
       rapiteanu
+      schembriaiden
     ];
   };
 })
