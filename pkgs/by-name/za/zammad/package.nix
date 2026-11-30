@@ -82,6 +82,8 @@ stdenvNoCC.mkDerivation {
     bash
   ];
 
+  strictDeps = true;
+
   env.RAILS_ENV = "production";
 
   pnpmDeps = fetchPnpmDeps {
@@ -107,7 +109,7 @@ stdenvNoCC.mkDerivation {
     createuser -h $PWD/postgres-work zammad -R -S
     createdb -h $PWD/postgres-work --encoding=utf8 --owner=zammad zammad
 
-    rake DATABASE_URL="postgresql:///zammad?host=$PWD/postgres-work" assets:precompile
+    ${rubyEnv}/bin/rake DATABASE_URL="postgresql:///zammad?host=$PWD/postgres-work" assets:precompile
 
     kill $REDIS_PID
     pg_ctl stop -D postgres-work -m immediate
@@ -143,6 +145,8 @@ stdenvNoCC.mkDerivation {
       inherit (nixosTests) zammad;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://zammad.com/en/product/releases/${
