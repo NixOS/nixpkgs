@@ -63,13 +63,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  buildPhase = "just build code";
+  buildPhase = ''
+    runHook preBuild
 
-  checkPhase = "just build tests";
+    just build code
+
+    runHook postBuild
+  '';
+
+  checkPhase = ''
+    runHook preCheck
+
+    just build tests
+
+    runHook postCheck
+  '';
 
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out
     cp -prd out/* $out/
+
+    runHook postInstall
   '';
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
