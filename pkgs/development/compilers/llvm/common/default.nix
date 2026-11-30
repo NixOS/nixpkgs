@@ -305,6 +305,7 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
@@ -346,6 +347,7 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
