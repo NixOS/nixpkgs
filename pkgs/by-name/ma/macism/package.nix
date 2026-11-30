@@ -33,6 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
     swift
   ];
 
+  # Without `-target`, `swiftc` targets the build machine's version of macOS instead of the deployment target
+  preBuild = ''
+    makeFlagsArray+=(SWIFTC="swiftc -target ${stdenv.hostPlatform.swift.triple}")
+  '';
+
   installPhase = ''
     runHook preInstall
 
