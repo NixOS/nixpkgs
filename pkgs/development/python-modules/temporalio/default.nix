@@ -27,7 +27,7 @@
 
 buildPythonPackage rec {
   pname = "temporalio";
-  version = "1.36.1";
+  version = "1.37.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -35,7 +35,7 @@ buildPythonPackage rec {
     repo = "sdk-python";
     tag = version;
     fetchSubmodules = true;
-    hash = "sha256-Ri8wvWkfhTJcaYWTb6+1IWOLbsVbW8USaWOXVLN/QGk=";
+    hash = "sha256-Mtf5n5wkurdU4fRg+Uy5pyMXI7Q3ifYopxiDWM6kMIM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -45,7 +45,7 @@ buildPythonPackage rec {
       src
       cargoRoot
       ;
-    hash = "sha256-Xe0mIsgHExd+jBiC6Pr9ld7NgZPSs5+eGdUkNfQdL2g=";
+    hash = "sha256-kOiRfSGYy+TGDM/sdS8XnF0x9C/YOQgz7HX5PKkRwns=";
   };
 
   cargoRoot = "temporalio/bridge";
