@@ -31,6 +31,7 @@
   aws-checksums,
   s2n-tls,
   apiVersion ? null,
+  python3Packages,
 }:
 
 # cpp and mpi options are mutually exclusive
@@ -117,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
           "hdf5"
         ];
       };
+      inherit (python3Packages) xarray;
     };
     inherit
       szipSupport
