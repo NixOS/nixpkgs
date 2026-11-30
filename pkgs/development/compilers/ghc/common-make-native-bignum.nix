@@ -280,6 +280,7 @@ stdenv.mkDerivation (
       inherit url sha256;
     };
 
+    __structuredAttrs = true;
     enableParallelBuilding = true;
 
     outputs = [
