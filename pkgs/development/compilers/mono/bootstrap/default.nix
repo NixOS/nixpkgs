@@ -98,18 +98,6 @@ lib.makeScope newScope (
             --replace-fail '__TIME__' '"00:00:00"'
         fi
       fi
-      if [ -f mono/utils/mono-dl.c ] && grep -q "void\* mono_dl_open" mono/utils/mono-dl.c; then
-        substituteInPlace mono/utils/mono-dl.c \
-          --replace-fail "void* mono_dl_open" "__attribute__((visibility(\"default\"))) void* mono_dl_open"
-      fi
-      if [ -f mono/metadata/loader.c ] && grep -q "void mono_loader_register_module" mono/metadata/loader.c; then
-        substituteInPlace mono/metadata/loader.c \
-          --replace-fail "void mono_loader_register_module" "__attribute__((visibility(\"default\"))) void mono_loader_register_module"
-      fi
-      if [ -f mono/btls/Makefile.am ] && grep -q -- "-DENABLE_ASSEMBLER=1" mono/btls/Makefile.am; then
-        substituteInPlace mono/btls/Makefile.am \
-          --replace-fail "-DENABLE_ASSEMBLER=1" "-DENABLE_ASSEMBLER=1 -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-      fi
       if [ -f mono/btls/Makefile.am ] && grep -q "CMAKE_ARGS = " mono/btls/Makefile.am; then
         substituteInPlace mono/btls/Makefile.am \
           --replace-fail "CMAKE_ARGS = " "CMAKE_ARGS = -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "
