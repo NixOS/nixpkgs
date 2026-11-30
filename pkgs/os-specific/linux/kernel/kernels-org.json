@@ -15,18 +15,18 @@
         "lts": true
     },
     "6.12": {
-        "version": "6.12.119",
-        "hash": "sha256:0cq31jkzqx5ssihb5xp1sw3a7sz2b578k5av15qf5fdccmwjhfql",
+        "version": "6.12.120",
+        "hash": "sha256:095cj8r3wxbcqw8z9bsw746xc5gn58lji6xnl2db3fwza9jg7kh0",
         "lts": true
     },
     "6.18": {
-        "version": "6.18.65",
-        "hash": "sha256:07c0jpy8rb6iz2bxwiqnv9xf5z33czlgjahfb85wb7ghavwhc9n9",
+        "version": "6.18.66",
+        "hash": "sha256:1a8i328l9yv6gdawz23avdp47cshsrlshfp9d9jw0mmbrjmv887c",
         "lts": true
     },
     "7.3": {
-        "version": "7.3.6",
-        "hash": "sha256:08spsh8mx1xvc080y2ihs3gqkx91yh551kfnjbxay3valxsx90w1",
+        "version": "7.3.7",
+        "hash": "sha256:17g561ms26y8q1dxwvnmbp0y0zbvbq5spf90jgj5j3gr286bkjy4",
         "lts": false
     }
 }

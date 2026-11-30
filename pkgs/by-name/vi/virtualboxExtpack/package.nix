@@ -1,7 +1,6 @@
 {
   fetchurl,
   lib,
-  virtualbox,
 }:
 fetchurl rec {
   pname = "virtualbox-extpack";
