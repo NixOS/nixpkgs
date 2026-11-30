@@ -57,16 +57,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rm $out/bin/aws.cmd
   '';
 
-  doInstallCheck = true;
-
-  installCheckPhase = ''
-    runHook preInstallCheck
-
-    $out/bin/aws --version | grep "${finalAttrs.version}"
-
-    runHook postInstallCheck
-  '';
-
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
