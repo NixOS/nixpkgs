@@ -1,7 +1,7 @@
 {
     "testing": {
-        "version": "7.4-rc4",
-        "hash": "sha256:0gy76qk797ybva26zhr1k8dskmygl5x4v4zj916nq332yanh0nvl",
+        "version": "7.4-rc5",
+        "hash": "sha256:0fdr9q6dgclkv6m60cnm6ili62pv2l5lfzjbbmvl73pgbshb0py9",
         "lts": false
     },
     "6.1": {
