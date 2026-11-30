@@ -10,7 +10,7 @@
 
 let
   pname = "trezor-suite";
-  version = "26.8.2";
+  version = "26.11.2";
 
   suffix =
     {
@@ -20,12 +20,12 @@ let
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
   src = fetchurl {
-    url = "https://github.com/trezor/trezor-suite/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
+    url = "https://data.trezor.io/suite/releases/desktop/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
     hash =
       {
-        # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
-        aarch64-linux = "sha512-vbMku80aY5zTa6ObmkuZNkCeONZYsLxnjVxL7QBv14OcDE+vENQ3lyQzVe+spqufMRhCe3hy2ehpA8CewFQKBA==";
-        x86_64-linux = "sha512-bnosz6dtKFaUXaFHXtJSSChSHbW2bj9CK2Dn5X6btB/Xpcsm9Rbnm3If4qh9w1yQYwTlIDBPTRrh8Mh0BGgcag==";
+        # curl -Lfs https://data.trezor.io/suite/releases/desktop/latest/latest-linux{-arm64,}.yml | grep sha512 | sed 's/: /-/'
+        aarch64-linux = "sha512-fI3joyc9gklUhugHi/YevkR5am9+EYWWFObjEwLtQi9bVq9bGySwXDc2zeZfJ1yGNL1UFFqZZgoPJNk7JouD+A==";
+        x86_64-linux = "sha512-w9IE1bj13g0hve9gC/ZbnhCBUaKSvRH/FL+OZqeLcgTLXB3z0yqBBkG9ENWiEsP1PJMaLD3j1ZCdzesRNoCFUQ==";
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };
