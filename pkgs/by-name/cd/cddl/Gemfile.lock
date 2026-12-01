@@ -30,6 +30,7 @@ GEM
     json_pure (2.8.1)
     neatjson (0.10.5)
     polyglot (0.3.5)
+    pstore (0.3.0)
     regexp-examples (1.5.1)
     scanf (1.0.0)
     treetop (1.6.14)
@@ -41,6 +42,7 @@ PLATFORMS
 DEPENDENCIES
   base64 (~> 0.2.0)
   cddl
+  pstore
 
 BUNDLED WITH
    2.6.6
