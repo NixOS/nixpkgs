@@ -68,7 +68,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3";
-  version = "3.4.20";
+  version = "3.4.22";
 
   outputs = [
     "lib"
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-4BzkSQg2LkfMw0+Q66sKncA1vF7td7ulYN8MExWPfls=";
+    hash = "sha256-v7vWXKpKV8m0hH7bZOZbFU2YA7Z9meNLlZVTI7Isyho=";
   };
 
   postPatch =
