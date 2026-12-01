@@ -11,17 +11,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "docker-language-server";
-  version = "0.20.1";
+  version = "0.20.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "docker";
     repo = "docker-language-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OSAySCTK2temrVxmkRnrl5YWVbmkp8DRlXFVxTzEW3Q=";
+    hash = "sha256-HemswOg/p6DJaZfIpu/hgjGmdhIS5+kj9aV9FSCezgY=";
   };
 
-  vendorHash = "sha256-ztA+/4l180UKTKrsqTyysDcD4oQSDgnBYUaiKDF6LvI=";
+  vendorHash = "sha256-eI0Yf4ulJUwV27GpEG5ajB6R8JWCa9b1EAt4bStYzAE=";
 
   nativeBuildInputs = [
     installShellFiles

@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "advent-of-code-data";
-  version = "2.2.0";
+  version = "2.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wimglenn";
     repo = "advent-of-code-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Oe+9Ur5O2GSRY7qB8oja7quJqEX/0yXKh4R5+N4kv7Q=";
+    hash = "sha256-MIyUak9631oi0zpobwUa9HDSrf1uwsSr+rRoPxrZoUU=";
   };
 
   build-system = [ setuptools ];
