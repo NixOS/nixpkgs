@@ -1667,6 +1667,10 @@ let
 
         omd = callPackage ../development/ocaml-modules/omd { };
 
+        omd_2 = callPackage ../development/ocaml-modules/omd {
+          version = "2.0.0.alpha4";
+        };
+
         opam-0install-cudf = callPackage ../development/ocaml-modules/opam-0install-cudf { };
 
         opam-core = callPackage ../development/ocaml-modules/opam-core {
