@@ -57,16 +57,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rm $out/bin/aws.cmd
   '';
 
-  doInstallCheck = true;
-
-  installCheckPhase = ''
-    runHook preInstallCheck
-
-    $out/bin/aws --version | grep "${finalAttrs.version}"
-
-    runHook postInstallCheck
-  '';
-
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
@@ -78,9 +68,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     homepage = "https://aws.amazon.com/cli/";
     changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-    description = "Unified tool to manage your AWS services";
+    description = "Unified tool to manage your AWS services (AWS CLI v1)";
     license = lib.licenses.asl20;
     mainProgram = "aws";
     maintainers = with lib.maintainers; [ anthonyroussel ];
+    problems.removal = {
+      message = "AWS CLI v1 (`awscli`) is deprecated and will be removed from Nixpkgs 27.05. Please switch to `awscli2`.";
+      urls = [ "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement" ];
+    };
   };
 })
