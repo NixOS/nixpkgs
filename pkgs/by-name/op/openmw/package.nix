@@ -176,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       marius851000
       sigmasquadron
+      iedame
     ];
     platforms = with lib.platforms; linux ++ darwin ++ windows;
     # Nixpkgs' NT infrastructure is currently incapable of building this.
