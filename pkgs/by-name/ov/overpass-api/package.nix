@@ -18,6 +18,7 @@
   rsync,
   inotify-tools,
   bash,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -93,6 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
     }
     runHook postInstall
   '';
+
+  passthru.tests.fulltest = import ./tests.nix {
+    inherit testers;
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "API to perform queries on OpenStreetMap data";
