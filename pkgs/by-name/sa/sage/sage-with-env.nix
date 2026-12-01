@@ -9,6 +9,7 @@
   singular,
   gap,
   giac,
+  highs,
   maxima,
   pari,
   gmp,
@@ -36,6 +37,7 @@ let
     three
     giac
     gap
+    highs
     pari
     gmp
     gfan
