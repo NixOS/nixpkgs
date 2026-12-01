@@ -27,6 +27,7 @@ buildDunePackage {
     (ocamlformat-lib.override { inherit version; })
   ];
 
+  __structuredAttrs = true;
   meta = {
     homepage = "https://github.com/ocaml-ppx/ocamlformat";
     description = "Auto-formatter for OCaml code";
