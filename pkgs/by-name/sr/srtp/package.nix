@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
     openssl
   ];
 
+  strictDeps = true;
+
   # rtpw tests hang
   preConfigure = ''
     rm test/rtpw_test.sh \
