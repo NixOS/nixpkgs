@@ -18,6 +18,7 @@ in
 
     services.webhook = {
       enable = true;
+      ip = "0.0.0.0";
       port = internalPort;
       openFirewall = true;
       hooks = {

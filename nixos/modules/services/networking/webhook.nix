@@ -73,11 +73,9 @@ in
       };
       ip = mkOption {
         type = types.str;
-        default = "0.0.0.0";
+        default = "127.0.0.1";
         description = ''
           The IP webhook should serve hooks on.
-
-          The default means it can be reached on any interface if `openFirewall = true`.
 
           Overwritten by the `listenStream` option.
         '';
