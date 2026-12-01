@@ -13,6 +13,7 @@
   alsa-lib,
   bash,
   bzip2,
+  curl,
   ffmpeg_7,
   libicns,
   libxml2,
@@ -77,6 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     bzip2
     libxml2
     zlib
+    curl
   ];
 
   postPatch = ''
