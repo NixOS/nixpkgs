@@ -9,6 +9,7 @@
   pkg-config,
   python3Packages,
   rustPlatform,
+  stdenv,
   tes3cmd,
   tr-patcher,
   zstd,
@@ -37,18 +38,21 @@ let
 
     buildInputs = [ zstd ];
 
+    # PyO3 extension modules resolve Python symbols at load time
+    env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-arg=-undefined -C link-arg=dynamic_lookup";
+
     doCheck = false;
   };
 
   bin-programs = [
-    bubblewrap
     git
     python3Packages.virtualenv
     tr-patcher
     tes3cmd
     imagemagick
     openmw
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ];
 
 in
 python3Packages.buildPythonApplication {
@@ -97,10 +101,18 @@ python3Packages.buildPythonApplication {
     ]
     ++ bin-programs;
 
+  # The tests run portmod's sandbox (sandbox-exec on darwin), which cannot run inside the Nix build sandbox there
+  doCheck = !stdenv.hostPlatform.isDarwin;
+
   preCheck = ''
-    cp ${portmod-rust}/lib/libportmod.so portmodlib/portmod.so
+    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} portmodlib/portmod.so
     export HOME=$(mktemp -d)
   '';
+
+  pythonImportsCheck = [
+    "portmod"
+    "portmodlib.portmod"
+  ];
 
   # some test require network access
   disabledTests = [
@@ -119,7 +131,7 @@ python3Packages.buildPythonApplication {
 
   # for some reason, installPhase doesn't copy the compiled binary
   postInstall = ''
-    cp ${portmod-rust}/lib/libportmod.so $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
+    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
 
     makeWrapperArgs+=("--prefix" "GIT_SSL_CAINFO" ":" "${cacert}/etc/ssl/certs/ca-bundle.crt" \
       "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs}")
