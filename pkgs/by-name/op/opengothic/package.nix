@@ -2,6 +2,7 @@
   alsa-lib,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   glslang,
   lib,
   libglvnd,
@@ -25,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
     hash = "sha256-6HCBmSjzV3nVDuD/7im6NtWLkDu+V+in2lUloEhp3Cc=";
   };
+
+  patches = [
+    # fix typo in cpu32 (popString returned a std::string built from a null pointer)
+    (fetchpatch {
+      url = "https://github.com/Try/OpenGothic/commit/c330012e8cd9568f177360f8da9bcd66ff89c5e9.patch";
+      hash = "sha256-mkGynAcBGNm5wEFVGrQ+2DjAX/z9CHkiaOUyosb551s=";
+    })
+  ];
 
   nativeBuildInputs = [
     cmake
