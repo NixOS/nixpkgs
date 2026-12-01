@@ -29,18 +29,18 @@
 let
   gradle = gradle_9;
 
-  version = "3.10.0";
+  version = "3.11.0";
 
   src = fetchFromGitHub {
     owner = "AChep";
     repo = "keyguard-app";
-    tag = "r20261127";
-    hash = "sha256-08FlSRJv8ewDHOF0ZXGTlxBGpDhlo56UBPRPrOEcAmw=";
+    tag = "r20261130";
+    hash = "sha256-i9BQmUv68e0GOqdoVkDuIUOGNBuwQRhc5U5+B1TfN5g=";
   };
 
   # the helpers are built by gradle, so their crates are vendored
   # (util/crypto has its own lockfile). update.sh refreshes these hashes.
-  rootCargoHash = "sha256-isaQJqmn5uVwTWamrxLPmaf7QEPrjYZMuAvr2RbLOWc=";
+  rootCargoHash = "sha256-GOSA7ejJtKBCRHsNPBrOkNrk9yeYB5doL/32YpQqJ0o=";
   cryptoCargoHash = "sha256-Xq8sPC9WL5RfLCTnvfdbr5JmqmBEB0tnal+Mfcpu7VA=";
 
   rootCargoVendor = rustPlatform.fetchCargoVendor {

@@ -1225,10 +1225,6 @@
    "module": "sha256-9Uvc4rxorqwvTWz8ow6iC5VuhS7z5MPBuZ4kdMqKO10=",
    "pom": "sha256-dNLZNrl6NMU/GCNDU5TJR3ed5XYMGMXk5HlObWh4YLQ="
   },
-  "androidx/room#room-ktx/2.8.5": {
-   "module": "sha256-zW9K5DL27FN9Ohoi0IZNHxRPjFqN5HLmpyEUB0Bk3sY=",
-   "pom": "sha256-xSiKv0YGmiJorWHxk/vfugN3oRb+HfjCmLz5qiIyb3c="
-  },
   "androidx/room#room-runtime-android/2.8.5": {
    "module": "sha256-3U3TbjT/ObOaefUAj1ZatigUecfWBaUNUXR8U1MBdO8=",
    "pom": "sha256-2g2eoTSdv2aElrev/5CugHgVXlqITqFYPbz6FW8qBZU="
@@ -1403,10 +1399,6 @@
    "module": "sha256-nkk0nsr4zCqMwsEXQFZ9Rjl/5m2JLLktAcjVg7pp1kE=",
    "pom": "sha256-bQ5bPMphpZ9q1/TQQJ6N/QdsnAEKfIOgEzBWw8R2U/Y="
   },
-  "androidx/sqlite#sqlite-framework-android/2.6.2": {
-   "module": "sha256-WJ8Na2/AMGlvEvifU57+YUl42Kj9/gydIIRN1SQ3c8E=",
-   "pom": "sha256-JhijUuxXAJogdXWDDBG9YBPNVUjfRyoNumeMZIIcBEY="
-  },
   "androidx/sqlite#sqlite-framework-android/2.7.1": {
    "module": "sha256-T+ODGxepJDbtLrYg7f+zKKl5kUCbUdTLGCOQarN4VF8=",
    "pom": "sha256-ALPNWt25GLgVE/aSrx9+Hl/5MaYujxQ6bOQYhZm131w="
@@ -1418,10 +1410,6 @@
   "androidx/sqlite#sqlite-framework/2.7.1": {
    "module": "sha256-rSXiYj/rHg0wktMZq8L3gM11djGFNtZZr+wUQcsz6TY=",
    "pom": "sha256-lrMGn/71vq4WF9gT5o83M++zJlDZC42Lo1zuUf5ZGlY="
-  },
-  "androidx/sqlite#sqlite/2.6.2": {
-   "module": "sha256-TAfHOtPgam5SPc1ZHYku2jUA7N4U5Rl3wfkoIeUdv34=",
-   "pom": "sha256-7Y/wHqGufJkDEmqCF+aw2EnPws3xmNDuk1E9lrcA9Bw="
   },
   "androidx/sqlite#sqlite/2.7.1": {
    "module": "sha256-Jj3FqETF1JNwMqfTJ3aZoiZuZzxTwnq/BI7HMnzm4hc=",
@@ -1458,6 +1446,10 @@
   "androidx/wear#wear-remote-interactions/1.2.0": {
    "module": "sha256-sL5Fi471z1lwUx1u7cSF24MV0IkA0xOBGlnqvJg5sAk=",
    "pom": "sha256-uIyv5Ragoew5pKAg4anE5W2+DHdRix65n3sMAHp2juA="
+  },
+  "androidx/webkit#webkit/1.15.0": {
+   "module": "sha256-xdNHJ9+0XW32b68ddJJ6fxGICKSO9E0NnzOrjRyN9P4=",
+   "pom": "sha256-wb8AHuiPdfjpTZRPWW6Yq8ItdYGCsZ6YHgJPpCGX3h8="
   },
   "androidx/work#work-runtime-ktx/2.12.0": {
    "module": "sha256-fAeGdjgXKrjY6YWEzFiSYRT6EN2qmpWH4UQDoBJxU4s=",
