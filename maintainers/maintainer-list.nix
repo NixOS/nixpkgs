@@ -17396,6 +17396,12 @@
     github = "LongerHV";
     githubId = 46924944;
   };
+  lonnywong = {
+    email = "lonnywong@qq.com";
+    name = "Lonny Wong";
+    github = "lonnywong";
+    githubId = 20320324;
+  };
   lonyelon = {
     email = "sergio@lony.xyz";
     name = "Sergio Miguéns Iglesias";
