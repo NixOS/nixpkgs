@@ -2,11 +2,14 @@
   lib,
   async-timeout,
   bleak,
+  bumble,
   buildPythonPackage,
   fetchFromGitHub,
   hatch-vcs,
   hatchling,
   intelhex,
+  libusb1,
+  platformdirs,
   pyserial,
   pytest-asyncio,
   pytestCheckHook,
@@ -15,14 +18,14 @@
 
 buildPythonPackage rec {
   pname = "smpclient";
-  version = "7.0.1";
+  version = "7.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "intercreate";
     repo = "smpclient";
     tag = version;
-    hash = "sha256-5o2z+cyOVpTNpOdc9GfFNmqcOhbGgbFM0qGng44E1xE=";
+    hash = "sha256-OBmx+rF6dgDAf5Grpyhiu46aHcu2Z75ryQo9FrvDu5Y=";
   };
 
   env.HATCH_BUILD_HOOK_VCS_VERSION = version;
@@ -32,6 +35,8 @@ buildPythonPackage rec {
     hatchling
     hatch-vcs
   ];
+
+  pythonRelaxDeps = [ "bumble" ];
 
   dependencies = [
     async-timeout
@@ -43,6 +48,11 @@ buildPythonPackage rec {
     serial = [ pyserial ];
     ble = [ bleak ];
     udp = [ ];
+    bumble = [
+      bumble
+      libusb1
+      platformdirs
+    ];
     all = lib.concatAttrValues (lib.removeAttrs optional-dependencies [ "all" ]);
   };
 
