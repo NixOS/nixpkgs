@@ -5,6 +5,7 @@ GEM
       neatjson (~> 0.10)
       treetop (~> 1)
     neatjson (0.10.5)
+    ostruct (0.6.3)
     polyglot (0.3.5)
     treetop (1.6.14)
       polyglot (~> 0.3)
@@ -14,6 +15,7 @@ PLATFORMS
 
 DEPENDENCIES
   cddlc
+  ostruct
 
 BUNDLED WITH
    2.6.9
