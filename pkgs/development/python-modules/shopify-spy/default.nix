@@ -7,8 +7,9 @@
   hatchling,
 
   # dependencies
+  certifi,
+  curl-cffi,
   defusedxml,
-  httpx,
   platformdirs,
   protego,
   pydantic,
@@ -23,35 +24,35 @@
   openpyxl,
   pytest-asyncio,
   pytestCheckHook,
-  respx,
+  trustme,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "shopify-spy";
-  version = "0.5.1";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ndgigliotti";
     repo = "shopify-spy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-P7ktj/I9C4OjnIzeHfK/z+/jkbgz88AG9G03qzobk2w=";
+    hash = "sha256-Ss3BaX0cPP50BK4oEWqRAj0fIIQEYlm9CzIyeRqOk+g=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
+    certifi
+    curl-cffi
     defusedxml
-    httpx
     platformdirs
     protego
     pydantic
     pyyaml
     rich
     typer
-  ]
-  ++ httpx.optional-dependencies.socks;
+  ];
 
   optional-dependencies = {
     excel = [ xlsxwriter ];
@@ -61,7 +62,7 @@ buildPythonPackage (finalAttrs: {
     openpyxl
     pytest-asyncio
     pytestCheckHook
-    respx
+    trustme
     writableTmpDirAsHomeHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
@@ -79,7 +80,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "shopify_spy" ];
 
   meta = {
-    description = "Python library and CLI to scrape product data, images, and collections from Shopify and WooCommerce stores";
+    description = "Python library and CLI to scrape product data, images, and collections from Shopify, WooCommerce, Magento, BigCommerce, Squarespace and other stores";
     homepage = "https://github.com/ndgigliotti/shopify-spy";
     changelog = "https://github.com/ndgigliotti/shopify-spy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
