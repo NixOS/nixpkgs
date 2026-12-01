@@ -1070,8 +1070,8 @@ in
       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
 
   mypy-boto3-quicksight =
-    buildMypyBoto3Package "quicksight" "1.44.9"
-      "sha256-+KwchP3EjVbXLoc6fIlJ1MC5euiv2oZSrba8iOJf5Ag=";
+    buildMypyBoto3Package "quicksight" "1.44.15"
+      "sha256-wjx9/91I3xpyWnBMGCPTmrVSXHLRzUDQHlCp9gfm3p0=";
 
   mypy-boto3-ram =
     buildMypyBoto3Package "ram" "1.44.0"
