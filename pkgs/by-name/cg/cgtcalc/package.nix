@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cgtcalc";
-  version = "0.1.0-unstable-2026-08-07";
+  version = "0.1.0-unstable-2026-11-26";
 
   src = fetchFromGitHub {
     owner = "mattjgalloway";
     repo = "cgtcalc";
-    rev = "29adf5bf39f870d4098bc828f356864190e41969";
-    hash = "sha256-koyvaeJSbhql7ERuJY6EBRTtT3MCYS6Sp+XANJmvMms=";
+    rev = "274469630b2d0c7e7c875321731c440edf97d97f";
+    hash = "sha256-puop8lWi11bPodsDV+kdsss0YTwvJtDvt4yFPoKHNRY=";
   };
   nativeBuildInputs = [
     swift
