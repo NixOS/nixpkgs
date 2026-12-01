@@ -20,6 +20,16 @@
     };
     version = "1.1.3";
   };
+  logger = {
+    groups = [ "default" ];
+    platforms = [ ];
+    source = {
+      remotes = [ "https://rubygems.org" ];
+      sha256 = "00q2zznygpbls8asz5knjvvj2brr3ghmqxgr83xnrdj4rk3xwvhr";
+      type = "gem";
+    };
+    version = "1.7.0";
+  };
   one_gadget = {
     dependencies = [ "elftools" ];
     groups = [ "default" ];
