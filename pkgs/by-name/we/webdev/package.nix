@@ -9,13 +9,13 @@
 }:
 buildDartApplication (finalAttrs: {
   pname = "webdev";
-  version = "3.8.1";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "dart-lang";
     repo = "webdev";
     tag = "webdev-v${finalAttrs.version}";
-    hash = "sha256-IwH0+J0iCSPxP/FbKPtmhpWjE16SGyYK88xa8ioBC2w=";
+    hash = "sha256-3yFT+wexqsFpZMI6N2bZxEGtQ0aTFS/+kvQjH11Z3jQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/webdev";
