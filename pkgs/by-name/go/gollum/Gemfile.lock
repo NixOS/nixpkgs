@@ -72,6 +72,7 @@ GEM
     octicons (19.25.0)
     org-ruby (0.9.12)
       rubypants (~> 0.2)
+    ostruct (0.6.3)
     psych (5.3.1)
       date
       stringio
@@ -144,6 +145,7 @@ DEPENDENCIES
   creole
   gollum
   org-ruby
+  ostruct
   wikicloth
 
 BUNDLED WITH
