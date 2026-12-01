@@ -37,13 +37,13 @@ assert
 
 buildDotnetModule rec {
   pname = "git-credential-manager";
-  version = "3.0.2";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "git-ecosystem";
     repo = "git-credential-manager";
     rev = "v${version}";
-    hash = "sha256-IYFF5is1J9lO3nbaByGJRPAdGFmD7bw1H+R5NrMKSjg=";
+    hash = "sha256-3wqW1mwQzPQ5hTDTxvWDczJTxjTSPSYM8pFU5loVYJA=";
   };
 
   projectFile = "src/git-credential-manager/git-credential-manager.csproj";
