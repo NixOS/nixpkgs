@@ -264,13 +264,13 @@
   },
   "constellix_constellix": {
     "deleteVendor": true,
-    "hash": "sha256-yDXZ+lizDK+Ds8/Z3jfNLjO7fvlfRhx5y88bMLZCaj0=",
+    "hash": "sha256-rBARoSLD+UTdFvf7ysPoqZFDDxfnWpD/ImCUBxUg5o4=",
     "homepage": "https://registry.terraform.io/providers/Constellix/constellix",
     "owner": "Constellix",
     "repo": "terraform-provider-constellix",
-    "rev": "v0.4.6",
+    "rev": "v0.4.7",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UJHDX/vx3n/RTuQ50Y6TAhpEEFk9yBoaz8yK02E8Fhw="
+    "vendorHash": "sha256-19We1PjMcuWW6mvDZtyS/1cKm3arEBR+DRxZNVJ0vhU="
   },
   "cyrilgdn_postgresql": {
     "hash": "sha256-Z0hgD+tRi5tf+1k/KsktKNWGAgqeJNGzmUFGKNMUVJs=",
