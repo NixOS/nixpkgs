@@ -424,6 +424,4 @@ in
   posix-mq = brokenOnDarwin;
   # Undefined symbols for architecture arm64: "_pthread_setschedprio"
   pthreads = brokenOnDarwin;
-  # error: use of undeclared identifier 'B4000000'
-  stty = brokenOnDarwin;
 }
