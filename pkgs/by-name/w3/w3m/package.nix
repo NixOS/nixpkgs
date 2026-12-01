@@ -19,6 +19,7 @@
   pkg-config,
   buildPackages,
   w3m,
+  nixosTests,
   testers,
   updateAutotoolsGnuConfigScriptsHook,
 }:
@@ -129,10 +130,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = false;
 
-  passthru.tests.version = testers.testVersion {
-    inherit (finalAttrs) version;
-    package = w3m;
-    command = "w3m -version";
+  passthru.tests = {
+    inherit (nixosTests) w3m;
+
+    version = testers.testVersion {
+      inherit (finalAttrs) version;
+      package = w3m;
+      command = "w3m -version";
+    };
   };
 
   __structuredAttrs = true;
