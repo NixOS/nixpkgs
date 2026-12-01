@@ -4555,6 +4555,12 @@
     githubId = 17603372;
     name = "Vilem Liepelt";
   };
+  bugsaplenty = {
+    email = "cryptmold@proton.me";
+    github = "BugsAplenty";
+    githubId = 28706245;
+    name = "Michael Neiman";
+  };
   bugworm = {
     email = "bugworm@zoho.com";
     github = "bugworm";
@@ -22763,6 +22769,12 @@
     github = "orbekk";
     githubId = 19862;
     name = "KJ Ørbekk";
+  };
+  orbsa = {
+    email = "mail@ericbell.dev";
+    github = "orbsa";
+    githubId = 9121811;
+    name = "Eric Bell";
   };
   orhun = {
     email = "orhunparmaksiz@gmail.com";
