@@ -1359,6 +1359,18 @@ let
               };
             }
             {
+              address = "10.1.0.0";
+              prefixLength = 16;
+              options = {
+                metric = "100";
+                initcwnd = "10";
+                initrwnd = "20";
+                quickack = "1";
+                fastopen_no_cookie = "1";
+                scope = "link";
+              };
+            }
+            {
               address = "192.168.2.0";
               prefixLength = 24;
               via = "192.168.1.1";
@@ -1371,6 +1383,7 @@ let
       testScript = ''
         targetIPv4Table = [
             "10.0.0.0/16 proto static scope link mtu 1500",
+            "10.1.0.0/16 proto static scope link metric 100 initcwnd 10 initrwnd 20 quickack 1 fastopen_no_cookie 1",
             "192.168.1.0/24 proto kernel scope link src 192.168.1.2",
             "192.168.2.0/24 via 192.168.1.1 proto static",
         ]
@@ -1385,7 +1398,7 @@ let
         machine.wait_for_unit("network.target")
 
         with subtest("test routing tables"):
-            ipv4Table = machine.succeed("ip -4 route list dev eth0 | head -n3").strip()
+            ipv4Table = machine.succeed("ip -4 route list dev eth0 | head -n4").strip()
             ipv6Table = machine.succeed("ip -6 route list dev eth0 | head -n3").strip()
             assert [
                 l.strip() for l in ipv4Table.splitlines()
