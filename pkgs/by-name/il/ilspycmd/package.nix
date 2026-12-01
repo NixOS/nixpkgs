@@ -7,6 +7,7 @@
   powershell,
   darwin,
   glibcLocales,
+  gitMinimal,
 }:
 buildDotnetModule.override
   {
@@ -23,15 +24,35 @@ buildDotnetModule.override
       owner = "icsharpcode";
       repo = "ILSpy";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-0QxVGaWfAfArHHqW8zmPAFHu7X3MmHVLEgDwqF4KS9w=";
-      # this isn't deterministic: https://github.com/NixOS/nixpkgs/issues/8567
-      # figure out a way to do this using https://github.com/NixOS/nixpkgs/pull/465497
-      # required for full version to be set properly
-      # leaveDotGit = true;
-      # deepClone = true;
+      hash = "sha256-NM07ChDUnMZI3xHD2qD+/oqYLtsK5waUmT8BAVwhQYg=";
+      deepClone = true;
+      leaveDotGit = false;
+
+      postCheckout = ''
+        git -C "$out" rev-parse HEAD^{commit} > "$out/.githead"
+
+        baseCommit="$(grep '$baseCommit = ' "$out/BuildTools/update-assemblyinfo.ps1" | cut -d' ' -f3 | tr -d '";')"
+        git -C "$out" rev-list --count "$baseCommit..HEAD" 2>&1 > "$out/.gitrevcount"
+
+        cp "$out/.git/config" "$out/.gitconfig"
+      '';
     };
 
+    postPatch = ''
+      # trick git into thinking there's a repo
+      # and populate .git with the minimal necessary
+      # info to make the version scripts happy
+      mkdir -p .git/{objects,refs/heads}
+      cp .githead .git/refs/heads/master
+      mv .gitconfig .git/config
+      echo "ref: refs/heads/master" > .git/HEAD
+
+      sed -i 's/git rev-parse HEAD^{commit}/cat .githead/' ICSharpCode.Decompiler/ICSharpCode.Decompiler.csproj
+      sed -i 's/git rev-list --count "$baseCommit..HEAD" 2>&1/cat .gitrevcount/' BuildTools/update-assemblyinfo.ps1
+    '';
+
     nativeBuildInputs = [
+      gitMinimal
       powershell
     ]
     ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
@@ -77,9 +98,7 @@ buildDotnetModule.override
           -e 's|-maxcpucount:"\$maxCpuFlag"||')"
     '';
 
-    # due to the comments above in fetchFromGitHub, tests are now broken
-    # reenable them when that's fixed
-    # doCheck = true;
+    doCheck = true;
 
     meta = {
       description = "Tool for decompiling .NET assemblies and generating portable PDBs";
