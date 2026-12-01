@@ -270,6 +270,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Cross-platform development library";
     homepage = "https://libsdl.org";
