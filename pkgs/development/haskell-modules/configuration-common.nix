@@ -2212,6 +2212,17 @@ with haskellLib;
   # Overwrite the build cores
   raaz = disableParallelBuilding super.raaz;
 
+  # Allow quickcheck-instances >= 0.4
+  yarn-lock = appendPatches [
+    (pkgs.fetchpatch {
+      name = "yarn-lock-quickcheck-instances-0.4.patch";
+      url = "https://github.com/Profpatsch/yarn2nix/commit/20515b453828b9f5483979d38aa7160dae0dee7d.patch";
+      relative = "yarn-lock";
+      hash = "sha256-z/hTfEekTZZn7P0Fg4sW8TaIv+uXBeJAFbt1UtL8p/Y=";
+      excludes = [ "package.yaml" ];
+    })
+  ] super.yarn-lock;
+
   # Test suite uses SHA as a point of comparison which doesn't
   # succeeds its own test suite on 32bit:
   # https://github.com/GaloisInc/SHA/issues/16
