@@ -50,20 +50,19 @@ let
       namecoin = namecoind;
       monero = monero-cli;
       wownero = wownero;
-      #TODO: add pivx after it's not broken
     }
   );
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "basicswap";
-  version = "0.19.2";
+  version = "0.19.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "basicswap";
     repo = "basicswap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4bXZ6TE2+dpSLS1DtaxrkwHnUyZ9CmRZXD7jLhF5M7U=";
+    hash = "sha256-MlE1uM8U/TgAxQO4cAcEGT/wHz3WXyFlC2M+Wvy2wdc=";
   };
 
   postPatch = ''
