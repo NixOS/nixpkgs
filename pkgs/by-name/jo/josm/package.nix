@@ -1,72 +1,112 @@
 {
   lib,
   stdenv,
-  fetchurl,
   fetchsvn,
   gtk3,
   makeWrapper,
-  unzip,
   jre,
   libxxf86vm,
   extraJavaOpts ? "-Djosm.restart=true -Djava.net.useSystemProxies=true",
+  ant,
+  stripJavaArchivesHook,
+  jdk,
+  replaceVars,
 }:
 let
   pname = "josm";
   version = "19700";
-  srcs = {
-    jar = fetchurl {
-      url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
-      hash = "sha256-s196GTMma5MavZvs4H08LsSaJnr0ca6l5wsK0Jwt7kY=";
-    };
-    macosx = fetchurl {
-      url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java25.zip";
-      hash = "sha256-b355W3thp+qTpM73aTEQlMbBG9Q4dtj9RxB2pxAlJPQ=";
-    };
-    pkg = fetchsvn {
-      url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
-      rev = version;
-      hash = "sha256-luRlw0LPKDqQfk+vKYj/8oqgIIiV7eJT3u+TGrXin3A=";
-    };
-  };
-
   # Needed as of version 19017.
   baseJavaOpts = toString [
     "--add-exports=java.base/sun.security.action=ALL-UNNAMED"
     "--add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED"
     "--add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED"
   ];
+  src = fetchsvn {
+    url = "https://josm.openstreetmap.de/svn/trunk/";
+    rev = "${version}";
+    sha256 = "sha256-eJucmOsL35f6hAHclXIf8DPQ702hl2mkOMPC2H9C3VA=";
+  };
+
+  # Fetch libraries using a fixed output derivation
+  rdeps = stdenv.mkDerivation {
+    name = "josm-${version}-deps";
+    inherit src;
+
+    nativeBuildInputs = [
+      ant
+      jdk
+    ];
+
+    buildPhase = ''
+      ant bootstrap-workspace
+      ant resolve
+    '';
+
+    installPhase = ''
+      mkdir -p $out/lib
+      cp -r /build/.ivy2/* $out/lib
+      cp -r tools/ $out/lib
+      # Remove timestamps from various files
+      sed -r -i "/^#(Mon|Tue|Wed|Thu|Fri|Sat|Sun).*/d" $(find $out/lib -type f -name \*.properties)
+      # These ones seem to be time within the build?
+      sed -r -i "s/time=\"[0-9]*\"/time=\"2\"/" $(find $out/lib -type f -name \*.xml)
+      sed -r -i "s/date=\"[0-9]*\"/date=\"19800101000000\"/" $(find $out/lib -type f -name \*.xml)
+      chmod -R 755 $out/lib
+    '';
+
+    outputHashMode = "recursive";
+    outputHashAlgo = "sha256";
+    outputHash = "sha256-A0MVkTiilm44m2WgefpHOV5xbd0grtk+RnPP6p8y4Mw=";
+  };
+
 in
 stdenv.mkDerivation {
-  inherit pname version;
+  inherit pname version src;
 
-  dontUnpack = true;
+  patches = [
+    ./fix-ivy.diff # Prevent ant from fetching ivy when in isolated network
+    (replaceVars ./fix-build-details.diff {
+      # Gets build details from here instead of git/svn
+      inherit version;
+    })
+  ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  postPatch = ''
+    mkdir -p /build/.ivy2/cache ./tools/
+    cp -r ${rdeps}/lib/cache/* /build/.ivy2/cache
+    cp -r ${rdeps}/lib/tools/* ./tools/
+    chmod -R 755 /build/.ivy2/cache/
+  '';
+
+  nativeBuildInputs = [
+    makeWrapper
+    ant
+    jdk
+    stripJavaArchivesHook
+  ];
   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ jre ];
 
-  installPhase =
-    if stdenv.hostPlatform.isDarwin then
-      ''
-        mkdir -p $out/Applications
-        ${unzip}/bin/unzip ${srcs.macosx} 'JOSM.app/*' -d $out/Applications
-      ''
-    else
-      ''
-        install -Dm644 ${srcs.jar} $out/share/josm/josm.jar
-        cp -R ${srcs.pkg}/usr/share $out
+  buildPhase = ''
+    runHook preBuild
+    ant dist -Doffline=true
+    runHook postBuild
+  '';
 
-        # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
-        # The GTK file chooser needs the gtk3 gsettings schemas
-        makeWrapper ${jre}/bin/java $out/bin/josm \
-          --add-flags "${baseJavaOpts} ${extraJavaOpts} -jar $out/share/josm/josm.jar" \
-          --prefix LD_LIBRARY_PATH ":" '${libxxf86vm}/lib' \
-          --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
-          --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
-          --prefix _JAVA_OPTIONS " " "-Dawt.useSystemAAFontSettings=gasp"
-      '';
+  installPhase = ''
+    cp -r native/linux/tested/usr/share $out
+    install -Dm644 ./dist/josm-custom.jar $out/share/josm/josm.jar
+
+    # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
+    # The GTK file chooser needs the gtk3 gsettings schemas
+    makeWrapper ${jre}/bin/java $out/bin/josm \
+      --add-flags "${baseJavaOpts} ${extraJavaOpts} -jar $out/share/josm/josm.jar" \
+      --prefix LD_LIBRARY_PATH ":" '${libxxf86vm}/lib' \
+      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+      --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
+      --prefix _JAVA_OPTIONS " " "-Dawt.useSystemAAFontSettings=gasp"
+  '';
 
   passthru = {
-    inherit srcs;
     updateScript = ./update.sh;
   };
 
@@ -74,7 +114,6 @@ stdenv.mkDerivation {
     description = "Extensible editor for OpenStreetMap";
     homepage = "https://josm.openstreetmap.de/";
     changelog = "https://josm.openstreetmap.de/wiki/Changelog";
-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [
       rycee

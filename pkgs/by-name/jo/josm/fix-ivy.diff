@@ -1,0 +1,17 @@
+diff --git a/build.xml b/build.xml
+index 6218beffad..87c12cd1c1 100644
+--- a/build.xml
++++ b/build.xml
+@@ -35,12 +35,6 @@
+         <property name="tools.ivy" location="${tools.dir}/ivy.xml"/>
+         <property name="ivy.jar.dir" location="${tools.dir}/ivy"/>
+         <property name="ivy.jar.file" location="${ivy.jar.dir}/ivy-${ivy.version}.jar"/>
+-        
+-        <mkdir dir="${ivy.jar.dir}"/>
+-        <get src="https://josm.openstreetmap.de/repository/public/org/apache/ivy/ivy/${ivy.version}/ivy-${ivy.version}.jar"
+-             dest="${ivy.jar.file}"
+-             skipexisting="true"
+-        />
+         <taskdef resource="org/apache/ivy/ant/antlib.xml" uri="antlib:org.apache.ivy.ant" classpath="${ivy.jar.file}"/>
+     </target>
+     <target name="init-properties" depends="init-javaversions" description="Initialize properties for the build">
