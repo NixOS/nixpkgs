@@ -109,7 +109,7 @@ class TypstPackage:
                     deps.update(
                         set(
                             re.findall(
-                                r"^\s*#import\s+\"@preview/([\w|-]+):(\d+.\d+.\d+)\"",
+                                r"^\s*#?import\s+\"@preview/([\w|-]+):(\d+.\d+.\d+)\"",
                                 f.read(),
                                 re.MULTILINE,
                             )
