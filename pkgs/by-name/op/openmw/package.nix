@@ -89,10 +89,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     sed '1i#include <memory>' -i components/myguiplatform/myguidatamanager.cpp # gcc12
+
+    # components/misc/scalableicon.cpp uses QtSvg
+    substituteInPlace components/CMakeLists.txt \
+      --replace-fail 'target_link_libraries(components_qt components Qt::Widgets Qt::Core)' \
+        'target_link_libraries(components_qt components Qt::Widgets Qt::Core Qt::Svg)'
   ''
   # Don't fix Darwin app bundle
   + lib.optionalString isDarwin ''
     sed -i '/fixup_bundle/d' CMakeLists.txt
+
+    # Qt only finds plugin CMake packages in qtbase's prefix
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'get_property(QT_QSVG_PLUGIN_PATH' \
+        'find_package(Qt6QSvgPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        find_package(Qt6QSvgIconPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        get_property(QT_QSVG_PLUGIN_PATH'
   '';
 
   nativeBuildInputs = [
@@ -123,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ (with qt6Packages; [
     qttools
   ])
+  ++ lib.optionals isDarwin [ qt6Packages.qtsvg ]
   ++ (with finalAttrs; [
     bullet'
     osg'
