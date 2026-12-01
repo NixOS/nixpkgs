@@ -28,12 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 flatbuddy        $out/bin/flatbuddy
-    install -Dm755 flatbuddy-build   $out/bin/flatbuddy-build
-    install -Dm755 flatbuddy-exec    $out/bin/flatbuddy-exec
-    install -Dm755 flatbuddy-inspect $out/bin/flatbuddy-inspect
-    install -Dm755 flatbuddy-lint    $out/bin/flatbuddy-lint
-    install -Dm755 flatbuddy-track   $out/bin/flatbuddy-track
+    for bin in flatbuddy flatbuddy-build flatbuddy-exec flatbuddy-inspect flatbuddy-lint flatbuddy-track; do
+      install -Dm755 $bin $out/bin/$bin
+    done
     ln -s flatbuddy $out/bin/fb
 
     runHook postInstall
