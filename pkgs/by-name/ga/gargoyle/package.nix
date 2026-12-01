@@ -13,6 +13,7 @@
   libsndfile,
   libvorbis,
   mpg123,
+  nix-update-script,
   qt6,
 }:
 
@@ -61,6 +62,13 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "SOUND" "QT")
     (lib.cmakeBool "WITH_QT6" true)
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^([0-9.]+)$"
+    ];
+  };
 
   meta = {
     homepage = "http://ccxvii.net/gargoyle/";
