@@ -3,6 +3,7 @@ GEM
   specs:
     base64 (0.3.0)
     diff-lcs (1.6.2)
+    logger (1.7.0)
     multi_json (1.21.1)
     net-scp (4.1.0)
       net-ssh (>= 2.6.5, < 8.0.0)
@@ -41,6 +42,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  logger
   serverspec
 
 BUNDLED WITH
