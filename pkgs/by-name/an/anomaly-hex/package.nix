@@ -37,11 +37,16 @@
   libxcursor,
   libxrandr,
   libxi,
+  writeShellScript,
+  nix,
+  common-updater-scripts,
+  nix-update-script,
+  _experimental-update-script-combinators,
 }:
 
 let
   pname = "anomaly-hex";
-  version = "3.4.0";
+  version = "3.8.1";
 
   alsaPlugins = symlinkJoin {
     name = "anomaly-hex-alsa-plugins";
@@ -50,6 +55,31 @@ let
       "${alsa-plugins}/lib/alsa-lib"
     ];
   };
+
+  # nix-update builds src for the system it evaluates, and a Darwin fetchurl
+  # derivation cannot be built on a Linux builder. Prefetch the zip here and
+  # write its hash in directly.
+  updateScript = _experimental-update-script-combinators.sequence [
+    (nix-update-script {
+      extraArgs = [
+        "--system"
+        "x86_64-linux"
+      ];
+    })
+    (writeShellScript "update-anomaly-hex-darwin" ''
+      set -euo pipefail
+      export PATH=${
+        lib.makeBinPath [
+          nix
+          common-updater-scripts
+        ]
+      }:$PATH
+      attr="''${UPDATE_NIX_ATTR_PATH:-anomaly-hex}"
+      version=$(nix-instantiate --system x86_64-linux --eval --strict -A "$attr.version" | tr -d '"')
+      hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-macos-arm64.zip")")
+      update-source-version "$attr" "$version" "$hash" --system=aarch64-darwin --ignore-same-version
+    '')
+  ];
 
   meta = {
     description = "Local-first voice dictation";
@@ -77,7 +107,7 @@ let
 
     src = fetchurl {
       url = "https://github.com/anomalyco/hex/releases/download/v${version}/hex-${version}-macos-arm64.zip";
-      hash = "sha256-GrAkLcO7ARyIVokDy/Hp0wMQhnpG9RaDCYU9b4tMplA=";
+      hash = "sha256-3GBGh51pBTsXZqPk3WfqqFcmEEspTq5u+CvpVVdApkg=";
     };
 
     nativeBuildInputs = [
@@ -102,7 +132,7 @@ let
       runHook postInstall
     '';
 
-    passthru.updateScript = ./update.sh;
+    passthru = { inherit updateScript; };
 
     meta = meta // {
       description = "Local-first voice dictation (prebuilt macOS app)";
@@ -119,10 +149,10 @@ let
       owner = "anomalyco";
       repo = "hex";
       tag = "v${version}";
-      hash = "sha256-SF0ZHokSzko63aoa3VvFtLhsQBg5XqZoqaG3TjMdqdw=";
+      hash = "sha256-Je5OBRafjyVQspQtQP07CatAWJEPwJsgupR/o8SeZ/E=";
     };
 
-    cargoHash = "sha256-KoWOxFIrf0JlgPJoRkAH/zACMvzpkZtjRmu3UmHwAuo=";
+    cargoHash = "sha256-sMtaDNGq5kEUtsKZSlqCfR7hfd4nfEXSWCAnWHmTtb0=";
 
     nativeBuildInputs = [
       pkg-config
@@ -158,6 +188,18 @@ let
     ];
 
     dontUseCmakeConfigure = true;
+
+    # The test suite shares process-global state, so we run it one test at a time.
+    dontUseCargoParallelTests = true;
+
+    # rune-text embeds its fonts with include_bytes!("../../../rune/assets/..."),
+    # a path that only exists in a rune checkout. In the vendored tree the crate
+    # is named rune-<version>, so add a `rune` symlink next to it.
+    postPatch = ''
+      for dir in "$cargoDepsCopy"/source-git-*/rune-0.0.1; do
+        ln -sfn rune-0.0.1 "$(dirname "$dir")/rune"
+      done
+    '';
 
     env = {
       OPENSSL_NO_VENDOR = "1";
@@ -197,6 +239,11 @@ let
             wayland
             libxkbcommon
             fontconfig
+            # Loaded with dlopen by the X11 window and its XWayland overlay
+            libxcb
+            libx11
+            libxcursor
+            libxi
             pipewire
             libva
           ]
@@ -204,7 +251,7 @@ let
         --set ALSA_PLUGIN_DIR ${alsaPlugins}
     '';
 
-    passthru.updateScript = ./update.sh;
+    passthru = { inherit updateScript; };
 
     inherit meta;
   };
