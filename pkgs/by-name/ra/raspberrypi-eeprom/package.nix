@@ -14,13 +14,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "raspberrypi-eeprom";
-  version = "2026.10.30-2712";
+  version = "2026.11.29-2712";
 
   src = fetchFromGitHub {
     owner = "raspberrypi";
     repo = "rpi-eeprom";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZxOZRNi9zYQA/zbM1i8qphl3PkucDvwoMwHfgsBEwTk=";
+    hash = "sha256-FSx0agOlKNEJwlZ+/AfgnFRqCRxaPeGJBXfPjN2hho8=";
   };
 
   buildInputs = [ python3 ];
