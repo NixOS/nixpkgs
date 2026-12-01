@@ -15,6 +15,7 @@
   openssl,
   pkg-config,
   ps,
+  rcodesign,
   versionCheckHook,
   vulkan-loader,
   wayland,
@@ -81,6 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cargo-bundle
+    rcodesign
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     makeBinaryWrapper
@@ -215,20 +217,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # GPUI (Blade) dlopen()s its Vulkan/Wayland/GL backends at runtime, so they
   # are invisible to the linker and must be on the wrapper's search path.
-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    for program in openlogi-desktop openlogi-overlay; do
-      wrapProgram "$out/bin/$program" \
-        --suffix LD_LIBRARY_PATH : "${
-          lib.makeLibraryPath [
-            libGL
-            libxcb
-            libxkbcommon
-            vulkan-loader
-            wayland
-          ]
-        }"
-    done
-  '';
+  postFixup =
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      rcodesign sign "$out/Applications/OpenLogi.app"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      for program in openlogi-desktop openlogi-overlay; do
+        wrapProgram "$out/bin/$program" \
+          --suffix LD_LIBRARY_PATH : "${
+            lib.makeLibraryPath [
+              libGL
+              libxcb
+              libxkbcommon
+              vulkan-loader
+              wayland
+            ]
+          }"
+      done
+    '';
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
