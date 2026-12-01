@@ -22,9 +22,14 @@ buildDotnetModule rec {
   patchPhase = ''
     substituteInPlace tone/Program.cs \
       --replace-fail "@package_version@" ${version}
+    substituteInPlace ${projectFile} ${testProjectFile} \
+      --replace-fail net8.0 net11.0
+    substituteInPlace ${projectFile} ${testProjectFile} \
+     --replace-fail '<LangVersion>10' '<LangVersion>12'
   '';
 
   projectFile = "tone/tone.csproj";
+  testProjectFile = "tone.Tests/tone.Tests.csproj";
   executables = [ "tone" ];
   nugetDeps = ./deps.json;
 
@@ -32,8 +37,8 @@ buildDotnetModule rec {
     "-p:PublishSingleFile=false"
   ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
   runtimeDeps = [ ffmpeg-full ];
 
   doInstallCheck = true;
