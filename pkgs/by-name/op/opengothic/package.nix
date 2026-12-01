@@ -123,7 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Open source re-implementation of Gothic 2: Night of the Raven";
     homepage = "https://github.com/Try/OpenGothic";
     license = lib.licenses.mit;
-    maintainers = [ lib.maintainers.azahi ];
+    maintainers = with lib.maintainers; [
+      azahi
+      iedame
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "Gothic2Notr";
   };
