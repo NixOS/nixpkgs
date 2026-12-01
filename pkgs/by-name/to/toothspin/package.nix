@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication rec {
 
   pythonRelaxDeps = [ "aiosendspin" ];
 
+  patches = [ ./aiosendspin-11.patch ];
+
   build-system = with python3Packages; [ setuptools ];
 
   dependencies = with python3Packages; [
