@@ -68,11 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
 
-  patches = [
-    ./RAND_egd.libressl.patch
-    ./https.patch
-  ];
-
   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
     ln -s ${mktable}/bin/mktable mktable
     # stop make from recompiling mktable
