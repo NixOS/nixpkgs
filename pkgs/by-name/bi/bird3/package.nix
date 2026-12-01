@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bird";
-  version = "3.3.3";
+  version = "3.3.4";
 
   src = fetchFromGitLab {
     domain = "gitlab.nic.cz";
     owner = "labs";
     repo = "bird";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r1LZbQdvH9dcD2sA5C+GRHl27f5ftp2rjhQsbzdFXz8=";
+    hash = "sha256-09YTxKLRVOaE0v0iLhuGJYIut65Tgjl9iJz+FCGohnc=";
   };
 
   nativeBuildInputs = [
