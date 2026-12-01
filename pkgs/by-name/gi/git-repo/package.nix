@@ -12,12 +12,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "git-repo";
-  version = "2.68.1";
+  version = "2.74.1";
 
   src = fetchFromGitiles {
     url = "https://android.googlesource.com/tools/repo";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-RtwxFBshaY80aK3X0wkZjhrMLKSxbfq/1gY3R2B8mrA=";
+    hash = "sha256-i5b528quQNZakN7Rwr4O6MokoGmh7YtMHvYEA8Dj6+s=";
   };
 
   # Fix 'NameError: name 'ssl' is not defined'
