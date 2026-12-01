@@ -337,11 +337,10 @@ in
   lazy-ffi = old: (addToBuildInputs pkgs.libffi old);
   opengl =
     old:
-    (brokenOnDarwin old)
-    // (addToBuildInputsWithPkgConfig (lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    addToBuildInputsWithPkgConfig (lib.optionals (!stdenv.hostPlatform.isDarwin) [
       pkgs.libGL
       pkgs.libGLU
-    ]) old);
+    ]) old;
   posix-shm = old: {
     postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
       substituteInPlace build.scm \
