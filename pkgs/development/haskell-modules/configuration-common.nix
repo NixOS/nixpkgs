@@ -358,6 +358,10 @@ with haskellLib;
   # https://github.com/phadej/spdx/issues/64
   spdx = doJailbreak super.spdx;
 
+  # 2026-12-01: Allow time >= 1.14
+  # https://github.com/hadolint/language-docker/issues/121
+  language-docker = doJailbreak super.language-docker;
+
   # network < 3.2.8
   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
   iserv-proxy = doJailbreak super.iserv-proxy;
