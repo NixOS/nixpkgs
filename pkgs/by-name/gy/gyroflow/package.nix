@@ -152,6 +152,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
+  versionCheckKeepEnvironment = lib.optionalString stdenv.hostPlatform.isDarwin "HOME";
+  # On Darwin, --version initializes settings and needs a home directory.
+  preVersionCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    export HOME="$TMPDIR"
+  '';
   doInstallCheck = true;
 
   postInstall =
