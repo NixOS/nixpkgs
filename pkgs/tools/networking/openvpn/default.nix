@@ -20,13 +20,15 @@
 }:
 
 let
-  inherit (lib) optional optionals optionalString;
+  inherit (lib) optional optionals optionalString optionalAttrs;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvpn";
   version = "2.6.23";
 
-  SYSTEMD_ASK_PASSWORD = optionalString useSystemd "${systemd}/bin/systemd-ask-password";
+  env = optionalAttrs useSystemd {
+    SYSTEMD_ASK_PASSWORD = "${systemd}/bin/systemd-ask-password";
+  };
 
   src = fetchurl {
     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
