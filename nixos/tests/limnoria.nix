@@ -2,10 +2,12 @@
   name = "limnoria";
 
   containers.machine = {
-    services.supybot = {
+    services.limnoria = {
       enable = true;
-      stateDir = "/var/lib/limnoria";
-      configFile = builtins.toFile "limnoria.cfg" ''
+      extraArgs = {
+        debug = true;
+      };
+      initialConfigFile = builtins.toFile "limnoria.cfg" ''
         supybot.directories.backup: /var/lib/limnoria/backup
         supybot.directories.conf: /var/lib/limnoria/conf
         supybot.directories.data: /var/lib/limnoria/data
@@ -26,11 +28,11 @@
   };
 
   testScript = ''
-    machine.wait_for_unit("supybot.service")
+    machine.wait_for_unit("limnoria.service")
     machine.wait_until_succeeds(
-        "journalctl -eu supybot | grep 'Join to #test on localhost synced'"
+        "journalctl -eu limnoria.service | grep 'Join to #test on localhost synced'"
     )
 
-    machine.log(machine.succeed("systemd-analyze security supybot.service | grep -v ✓"))
+    machine.log(machine.succeed("systemd-analyze security limnoria.service | grep -v ✓"))
   '';
 }
