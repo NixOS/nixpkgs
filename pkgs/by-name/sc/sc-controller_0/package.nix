@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   version = "0.7.6";
   format = "setuptools";
 
+  # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "C0rn3j";
     repo = "sc-controller";
