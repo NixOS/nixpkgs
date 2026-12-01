@@ -53,7 +53,5 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = tcl.meta.platforms;
-    # From version 0.15.1: 'endian.h' file not found
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
