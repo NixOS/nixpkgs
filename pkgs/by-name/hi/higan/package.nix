@@ -73,6 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./patches/0003-hiro-cocoa-draw-in-bounds.patch
   ];
 
+  # higan runs icarus from PATH to import and identify games, which fails
+  # when it's started from a desktop launcher or the macOS Dock
+  postPatch = ''
+    substituteInPlace higan-ui/panel-items/port-connector.cpp higan-ui/emulator/platform.cpp \
+      --replace-fail 'execute("icarus"' 'execute("${placeholder "out"}/bin/icarus"'
+  '';
+
   # nall/traits.hpp specializes std::is_signed for int128_t, which clang rejects by default
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-invalid-specialization";
 
