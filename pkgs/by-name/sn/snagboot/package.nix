@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   python3Packages,
+  qt6,
   snagboot,
   testers,
   gitUpdater,
@@ -11,26 +12,35 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "snagboot";
-  version = "2.4";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bootlin";
     repo = "snagboot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZjN4k5prOoEdAT4z37XiHdnUgLsz3zeR3+0zxY+2420=";
+    hash = "sha256-5IHUiTLbWOxq3III/ToBabW9PLvngdZ+X+5i9c33ZlA=";
   };
+
+  postPatch = ''
+    sed -i '/^PySide6_\(Addons\|Essentials\) /d' src/snagfactory/gui-requirements.txt
+  '';
 
   build-system = with python3Packages; [
     setuptools
   ];
 
-  pythonRemoveDeps = [
-    "swig"
+  nativeBuildInputs = [
+    qt6.wrapQtAppsHook
+    udevCheckHook
   ];
 
-  nativeBuildInputs = [
-    udevCheckHook
+  buildInputs = [
+    qt6.qtbase
+    qt6.qtdeclarative
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    qt6.qtwayland
   ];
 
   dependencies = with python3Packages; [
@@ -40,16 +50,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
     tftpy
     crccheck
     libfdt
-    # swig
     packaging
+    pyside6
     xmodem
   ];
 
-  pythonRelaxDeps = [ "pylibfdt" ];
+  pythonRemoveDeps = [ "pylibfdt" ];
 
-  optional-dependencies = with python3Packages; {
-    gui = [ kivy ];
-  };
+  dontWrapQtApps = true;
+
+  preFixup = ''
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+  '';
+
+  nativeCheckInputs = with python3Packages; [
+    pytestCheckHook
+  ];
+
+  enabledTestPaths = [
+    "tests/fastboot_uboot.py"
+    "tests/protocols_fastboot.py"
+    "tests/recovery_th1520.py"
+  ];
+
+  pythonImportsCheck = [
+    "snagrecover"
+    "snagflash"
+  ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     rules="src/snagrecover/50-snagboot.rules"
