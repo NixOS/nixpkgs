@@ -83,7 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   # The Makefiles hardcode AR=ar, so it has to be overridden on the command
   # line for cross-compilation.
-  makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
+  makeFlags = [
+    "AR=${stdenv.cc.bintools.targetPrefix}ar"
+    "mkdir_p=mkdir -p"
+  ];
 
   env = {
     NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lsocket -lnsl";
