@@ -7,6 +7,7 @@
   libmaxminddb,
   ncurses,
   openssl,
+  zlib,
   withGeolocation ? true,
 }:
 
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     ncurses
     openssl
+    zlib
   ]
   ++ lib.optionals withGeolocation [ libmaxminddb ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-utf8"
     "--with-openssl"
+    "--with-zlib"
   ]
   ++ lib.optionals withGeolocation [ "--enable-geoip=mmdb" ];
 
