@@ -49,7 +49,7 @@ in
     services.webhook = {
       enable = mkEnableOption ''
         [Webhook](https://github.com/adnanh/webhook), a server written in Go that allows you to create HTTP endpoints (hooks),
-        which execute configured commands for any person or service that knows the URL
+        which execute configured commands for any person or service that knows the URL (and potentially a configured secret)
       '';
 
       package = mkPackageOption pkgs "webhook" { };
