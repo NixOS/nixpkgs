@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tornado";
-  version = "6.5.8";
+  version = "6.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tornadoweb";
     repo = "tornado";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BwthRtaZReFNQQTm2ZOx1i074lO9WuVl9WgX/M+4FEc=";
+    hash = "sha256-zLPHjXsOq6ukwbbiN3983mecv+qUQgqZwI+Y5xMZEx4=";
   };
 
   build-system = [ setuptools ];
@@ -36,6 +36,15 @@ buildPythonPackage (finalAttrs: {
 
   # To allow tests to pass on slower/high-load machines
   env.ASYNC_TEST_TIMEOUT = 30;
+
+  # Since 6.6, tests fail on any unexpected log output. Upstream's test runner
+  # (tornado/test/runtests.py) silences the access log; do the same under pytest.
+  preCheck = ''
+    cat > conftest.py <<'EOF'
+    import logging
+    logging.getLogger("tornado.access").setLevel(logging.CRITICAL)
+    EOF
+  '';
 
   disabledTestPaths = [
     # additional tests that have extra dependencies, run slowly, or produce more output than a simple pass/fail
