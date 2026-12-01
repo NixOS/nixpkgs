@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   setuptools,
@@ -46,6 +47,17 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Q4hs2pejoDambRp+HBqceO10XAqs+CTGO23QC1+kPBA=";
   };
+
+  patches = [
+    # tensorflow>=2.22 rejects scalar shapes in tf.reshape
+    # https://github.com/keras-team/keras/pull/23342
+    (fetchpatch {
+      name = "tf-reshape-scalar-shape.patch";
+      url = "https://github.com/keras-team/keras/commit/9597b137f33f9876af864e1d868e9f8f9dcac96a.patch";
+      includes = [ "keras/src/backend/tensorflow/numpy.py" ];
+      hash = "sha256-wF9L7GquJHMAyLs79/fF7mhxE7EhQyistQj9mCI241k=";
+    })
+  ];
 
   build-system = [
     setuptools
