@@ -448,7 +448,7 @@ rec {
           ) (attrNames attrs);
           attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
         in
-        removeAttrs attrs namesToRewrite // foldl recursiveUpdate { } (recurse [ ] attrsToRewrite);
+        foldl recursiveUpdate (removeAttrs attrs namesToRewrite) (recurse [ ] attrsToRewrite);
 
       toINI_ = toINI { inherit mkKeyValue mkSectionName; };
     in
