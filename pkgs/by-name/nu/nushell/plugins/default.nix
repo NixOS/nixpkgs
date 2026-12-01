@@ -12,6 +12,7 @@
   gstat = callPackage ./gstat/package.nix { };
   hcl = callPackage ./hcl/package.nix { };
   highlight = callPackage ./highlight/package.nix { };
+  inc = callPackage ./inc/package.nix { };
   net = callPackage ./net/package.nix { };
   polars = callPackage ./polars/package.nix { };
   query = callPackage ./query/package.nix { };
