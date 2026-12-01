@@ -10,6 +10,7 @@ GEM
       fiber-annotation
       io-event (~> 1.1)
       timers (~> 4.1)
+    benchmark (0.5.0)
     console (1.23.1)
       fiber-annotation
       fiber-local
@@ -29,6 +30,7 @@ GEM
       yell (~> 2.0)
       zeitwerk (~> 2.5)
     io-event (1.2.3)
+    logger (1.7.0)
     mini_portile2 (2.8.4)
     nokogiri (1.16.0)
       mini_portile2 (~> 2.8.2)
@@ -54,7 +56,9 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  benchmark
   html-proofer
+  logger
 
 BUNDLED WITH
    2.4.17
