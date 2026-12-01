@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -46,6 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
     ''
       cd ${sourceDir}
     '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^WAMR-(\\d+\\.\\d+\\.\\d+)$"
+    ];
+  };
 
   meta = {
     description = "WebAssembly Micro Runtime";
