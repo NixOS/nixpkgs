@@ -21,6 +21,7 @@ GEM
     iso-639 (0.3.8)
       csv
     json (2.11.3)
+    logger (1.7.0)
     mini_portile2 (2.8.8)
     mustermann (2.0.2)
       ruby2_keywords (~> 0.0.1)
@@ -75,6 +76,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  logger
   pdfkit (~> 0.8.7)
   rexml (~> 3.4)
   showoff
