@@ -2,6 +2,7 @@
   lib,
   bubblewrap,
   cacert,
+  cctools,
   fetchFromGitLab,
   git,
   imagemagick,
@@ -52,7 +53,9 @@ let
     imagemagick
     openmw
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
+  # portmod runs otool to find the libraries the sandbox must allow
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
 
 in
 python3Packages.buildPythonApplication {
@@ -69,6 +72,12 @@ python3Packages.buildPythonApplication {
 
     substituteInPlace pyproject.toml \
       --replace '"setuptools-rust"' ""
+  '';
+
+  # let sandboxed pybuilds read the Nix store, where python and its libraries live
+  postPatch = ''
+    substituteInPlace portmod/execute.py \
+      --replace-fail '"/opt",' '"/opt", "/nix/store",'
   '';
 
   nativeBuildInputs = with python3Packages; [
@@ -135,6 +144,10 @@ python3Packages.buildPythonApplication {
 
     makeWrapperArgs+=("--prefix" "GIT_SSL_CAINFO" ":" "${cacert}/etc/ssl/certs/ca-bundle.crt" \
       "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs}")
+  ''
+  # openmw-mods only looks for /Applications/OpenMW.app on darwin
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    makeWrapperArgs+=("--set-default" "OPENMW_VERSION_FILE" "${openmw}/Applications/OpenMW.app/Contents/Resources/resources/version")
   '';
 
   meta = {
