@@ -3217,6 +3217,10 @@ with haskellLib;
   # Needs to be fixed upstream
   haskore = dontCheck (doJailbreak super.haskore);
 
+  # Allow containers >= 0.6 https://github.com/Euterpea/Euterpea2/issues/72
+  # Allow PortMidi == 0.2.0.1 https://github.com/Euterpea/Euterpea2/issues/73
+  Euterpea = doJailbreak super.Euterpea;
+
   # 2025-07-10: Hackage release is outdated, https://github.com/portnov/libssh2-hs/issues/77
   libssh2 = overrideSrc {
     version = "0.2.0.9-unstable-2025-04-03";
