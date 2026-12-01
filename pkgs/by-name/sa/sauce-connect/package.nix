@@ -2,11 +2,9 @@
   stdenv,
   lib,
   fetchurl,
-  zlib,
   unzip,
   installShellFiles,
 }:
-
 stdenv.mkDerivation rec {
   pname = "sauce-connect";
   version = "5.5.7";
@@ -70,7 +68,8 @@ stdenv.mkDerivation rec {
     description = "Secure tunneling app for executing tests securely when testing behind firewalls";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    homepage = "https://docs.saucelabs.com/reference/sauce-connect/";
+    homepage = "https://docs.saucelabs.com/secure-connections/sauce-connect-5/";
+    changelog = "https://changelog.saucelabs.com/en";
     maintainers = [ ];
     platforms = builtins.attrNames passthru.sources;
   };
