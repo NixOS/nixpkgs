@@ -98,6 +98,7 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [
       raspher
       christoph-heiss
+      jdannenberg
     ];
     platforms = lib.platforms.all;
   };
