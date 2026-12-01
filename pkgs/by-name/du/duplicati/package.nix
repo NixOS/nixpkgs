@@ -6,7 +6,7 @@
   fetchFromGitHub,
   autoPatchelfHook,
   dotnetCorePackages,
-  npm-lockfile-fix,
+  buildPackages,
   dart-sass,
   icu,
   openssl,
@@ -35,7 +35,7 @@ let
       hash = ngclientHash;
 
       postFetch = ''
-        ${lib.getExe npm-lockfile-fix} -r $out/package-lock.json
+        ${lib.getExe buildPackages.npm-lockfile-fix} -r $out/package-lock.json
       '';
     };
 

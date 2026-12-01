@@ -3,7 +3,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   nodejs_24,
-  npm-lockfile-fix,
+  buildPackages,
   testers,
   snyk,
 }:
@@ -22,7 +22,7 @@ buildNpmPackage (finalAttrs: {
 
     # TODO: Remove once https://github.com/snyk/cli/pull/6924 is released.
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 

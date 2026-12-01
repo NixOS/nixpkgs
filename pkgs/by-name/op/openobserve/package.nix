@@ -16,7 +16,7 @@
   zstd,
   versionCheckHook,
   buildNpmPackage,
-  npm-lockfile-fix,
+  buildPackages,
   gitUpdater,
   installShellFiles,
   # Enterprise Edition ships only as a prebuilt binary
@@ -144,7 +144,7 @@ else
         tag = "v${finalAttrs.version}";
         hash = "sha256-mJRhcrwpnDFE/XDQLB2ETC4095o3e5sqtPl6c0COji8=";
         postFetch = ''
-          ${lib.getExe npm-lockfile-fix} $out/web/package-lock.json
+          ${lib.getExe buildPackages.npm-lockfile-fix} $out/web/package-lock.json
         '';
       };
 

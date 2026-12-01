@@ -1,8 +1,8 @@
 {
   lib,
+  buildPackages,
   stdenv,
   fetchFromGitHub,
-  cacert,
   meson,
   ninja,
   pkg-config,
@@ -39,14 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
     postFetch = ''
       cd "$out"
 
-      export NIX_SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+      # The CA bundle is platform-independent data. Taking it from
+      # buildPackages avoids cross-building cacert for it.
+      export NIX_SSL_CERT_FILE=${buildPackages.cacert}/etc/ssl/certs/ca-bundle.crt
 
       substituteInPlace subprojects/ppm.wrap \
         --replace-fail 'revision = head' 'revision = ${finalAttrs.pluginManagerRev}'
       substituteInPlace subprojects/linenoise.wrap \
         --replace-fail 'revision = master' 'revision = ${finalAttrs.linenoiseRev}'
 
-      ${lib.getExe meson} subprojects download \
+      ${lib.getExe buildPackages.meson} subprojects download \
         colors linenoise plugins ppm widget
 
       find subprojects -type d -name .git -prune -execdir rm -r {} +

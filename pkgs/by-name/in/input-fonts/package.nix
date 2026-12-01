@@ -5,8 +5,7 @@
   python3,
   config,
   acceptLicense ? config.input-fonts.acceptLicense or false,
-  parallel,
-  writeShellApplication,
+  buildPackages,
 }:
 
 let
@@ -50,9 +49,9 @@ stdenv.mkDerivation rec {
       # Reset the timestamp to release date for determinism.
       postFetch =
         let
-          ttf-fixup = writeShellApplication {
+          ttf-fixup = buildPackages.writeShellApplication {
             name = "ttf-fixup";
-            runtimeInputs = [ python3.pkgs.fonttools ];
+            runtimeInputs = [ python3.pythonOnBuildForHost.pkgs.fonttools ];
             text = ''
               if [ $# != 1 ]; then
                 echo "Usage: $0 <file.ttf>: Resets timestamp on <file.ttf> for determinism" >&2
@@ -70,7 +69,7 @@ stdenv.mkDerivation rec {
           };
         in
         ''
-          find $out/Input_Fonts -type f -name '*.ttf' -print0 | ${lib.getExe parallel} -0 -j $NIX_BUILD_CORES ${lib.getExe ttf-fixup} {}
+          find $out/Input_Fonts -type f -name '*.ttf' -print0 | ${lib.getExe buildPackages.parallel} -0 -j $NIX_BUILD_CORES ${lib.getExe ttf-fixup} {}
         '';
     };
 

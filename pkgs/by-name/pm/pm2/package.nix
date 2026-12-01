@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  npm-lockfile-fix,
+  buildPackages,
 }:
 
 buildNpmPackage rec {
@@ -17,7 +17,7 @@ buildNpmPackage rec {
 
     # Requested patch upstream: https://github.com/Unitech/pm2/pull/5985
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 

@@ -13,7 +13,6 @@
   pixman,
   cairo,
   pango,
-  npm-lockfile-fix,
   buildPackages,
 }:
 
@@ -28,7 +27,7 @@ buildNpmPackage rec {
     hash = "sha256-YiQbP2pfHf0djA8IYk9JKljK2RKwLwT2UGiBNJCR9po=";
 
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 

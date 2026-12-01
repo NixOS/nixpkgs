@@ -3,7 +3,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   nix-update-script,
-  npm-lockfile-fix,
+  buildPackages,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -19,7 +19,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-5mI7D+KUXkLLuRi18IqI+xOiW49YKNbvG6MkAzbfl6I=";
     postFetch = ''
       # Fix lockfile issues with bundled dependencies
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 
