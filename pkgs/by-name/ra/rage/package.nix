@@ -55,7 +55,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
         asl20
         mit
       ];
-    maintainers = with lib.maintainers; [ ryantm ];
+    maintainers = with lib.maintainers; [
+      ryantm
+      anish
+    ];
     mainProgram = "rage";
   };
 })
