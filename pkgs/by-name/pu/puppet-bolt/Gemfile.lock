@@ -23,6 +23,7 @@ GEM
     aws-sigv4 (1.12.1)
       aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.3.0)
+    benchmark (0.5.0)
     bigdecimal (3.2.2)
     bindata (2.5.1)
     bolt (4.0.0)
@@ -210,6 +211,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  benchmark
   bolt
 
 BUNDLED WITH
