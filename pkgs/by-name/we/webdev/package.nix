@@ -34,11 +34,11 @@ buildDartApplication (finalAttrs: {
 
   doInstallCheck = true;
 
-  # Remove the dev_dependencies section.
+  # Remove dev_dependencies and dependency_overrides sections.
   # Relative path overrides in the monorepo break the Nix build which expects
   # all dependencies to be resolved via the lockfile.
   preBuild = ''
-    yq -i 'del(.dev_dependencies)' pubspec.yaml
+    yq -i 'del(.dev_dependencies) | del(.dependency_overrides)' pubspec.yaml
   '';
 
   passthru = {

@@ -9,7 +9,7 @@
 let
   name = "update-webdev";
   packageName = "webdev";
-  packageDir = toString ./.;
+  packageDir = ./.;
 in
 writeShellApplication {
   inherit name;
@@ -25,7 +25,7 @@ writeShellApplication {
 
     main() {
       old_version="''${UPDATE_NIX_OLD_VERSION:-$(get_version)}"
-      nix-update "$pname" --version stable --version-regex "$pname-v([0-9.]+(:?\\+[0-9]+)?)"
+      nix-update "$pname" --version stable --version-regex "$pname-v([0-9.]+(?:\\+[0-9]+)?)"
       new_version=$(get_version)
       if [[ "$new_version" == "$old_version" ]]; then
         exit 0
@@ -47,8 +47,8 @@ writeShellApplication {
       chmod -R +w "$tmp_dir"
       cd "$tmp_dir"
 
-      # Remove dev_dependencies as in the nix build
-      yq -i 'del(.dev_dependencies)' pubspec.yaml
+      # Remove monorepo-only sections as in the nix build
+      yq -i 'del(.dev_dependencies) | del(.dependency_overrides)' pubspec.yaml
 
       # Generate lockfile because it's not included in the source
       if ! test -f pubspec.lock; then
