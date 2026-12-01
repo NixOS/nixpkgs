@@ -43,6 +43,7 @@ GEM
       concurrent-ruby (~> 1.0)
     logger (1.7.0)
     minitest (5.25.5)
+    ostruct (0.6.3)
     paint (2.3.0)
     securerandom (0.4.1)
     thor (1.1.0)
@@ -56,6 +57,7 @@ PLATFORMS
 
 DEPENDENCIES
   coltrane
+  ostruct
 
 BUNDLED WITH
    2.6.9
