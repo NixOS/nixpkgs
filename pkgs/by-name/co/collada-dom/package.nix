@@ -64,8 +64,5 @@ stdenv.mkDerivation (finalAttrs: {
       nim65s
     ];
     platforms = lib.platforms.all;
-
-    # Fails to build.
-    badPlatforms = lib.platforms.darwin;
   };
 })
