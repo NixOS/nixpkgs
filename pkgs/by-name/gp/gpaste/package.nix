@@ -59,10 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
     libadwaita
     pango
 
-    # The meson setup hook builds with -Dauto_features=enabled, so the optional
-    # features (history encryption, the SQLite storage backend, remembering the
-    # passphrase in the keyring and the password strength rating) need their
-    # dependencies present.
+    # Dependencies of the optional features enabled in mesonFlags below:
+    # history encryption, the SQLite storage backend, remembering the passphrase
+    # in the keyring and the password strength rating.
     libpwquality
     libsecret
     libsodium
@@ -85,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
+    (lib.mesonEnable "encryption" true)
+    (lib.mesonEnable "sqlite" true)
+    (lib.mesonEnable "libsecret" true)
+    (lib.mesonEnable "pwquality" true)
     (lib.mesonOption "control-center-keybindings-dir" "${placeholder "out"}/share/gnome-control-center/keybindings")
     (lib.mesonOption "dbus-services-dir" "${placeholder "out"}/share/dbus-1/services")
     (lib.mesonOption "dbus-interfaces-dir" "${placeholder "out"}/share/dbus-1/interfaces")
