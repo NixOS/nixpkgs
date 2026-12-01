@@ -1682,6 +1682,11 @@
     githubId = 89567766;
     name = "Zynix";
   };
+  alphajew420 = {
+    github = "alphajew420";
+    githubId = 145304696;
+    name = "alphajew420";
+  };
   alternateved = {
     email = "alternateved@pm.me";
     github = "alternateved";
