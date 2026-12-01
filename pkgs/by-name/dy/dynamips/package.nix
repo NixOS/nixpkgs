@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dynamips";
-  version = "0.2.25";
+  version = "0.2.26";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "GNS3";
     repo = "dynamips";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ms7MtMeGbfPIzhfSgSj7KkTaFhr+fuLz1cOKFHrjchQ=";
+    hash = "sha256-qLoHfliO6ejCM1icdIpN9md9VV5B3ndrMWdNybDH5D4=";
   };
 
   nativeBuildInputs = [
