@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "pgfmt";
-  version = "2.3.2";
+  version = "2.3.5";
 
   src = fetchFromGitHub {
     owner = "gmr";
     repo = "pgfmt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DHSgmuqocrJoLsK1dU2jt2M4DiTupxAM42GvDx0VyI8=";
+    hash = "sha256-w2XbL1lIj2sMFTQYusjHF9i9h0PId9pImkFURtGXRVc=";
   };
 
-  cargoHash = "sha256-crpVd2xKBtKnFJhdzB3+t1qVXGDVjrf6adGZeAOQzPg=";
+  cargoHash = "sha256-I8cMSGUq0DIRs1uedK6zlbGAXCqQaO/yM2TAQ171bUU=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
