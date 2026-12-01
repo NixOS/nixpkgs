@@ -125,14 +125,14 @@ assert enableZfs -> isLinux;
 stdenv.mkDerivation rec {
   pname = "libvirt";
   # if you update, also bump <nixpkgs/pkgs/development/python-modules/libvirt/default.nix> and SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
-  version = "12.8.0";
+  version = "12.10.0";
 
   src = fetchFromGitLab {
     owner = "libvirt";
     repo = "libvirt";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-eN03AyrtLp0+vhqwzpHOyY6MeHOU3J0SNGM+MN2w4eI=";
+    hash = "sha256-iZ8KPXuTld60s67Rbg+AXwc8Axdt4QJxdW7DNbRPduI=";
   };
 
   patches = [
@@ -345,10 +345,13 @@ stdenv.mkDerivation rec {
       (driver "libxl" enableXen)
       (driver "lxc" isLinux)
       (driver "network" true)
+      (driver "nodedev" isLinux)
+      (driver "nwfilter" isLinux)
       (driver "openvz" isLinux)
       (driver "qemu" true)
       (driver "remote" true)
-      (driver "secrets" true)
+      (driver "secret" true)
+      (driver "storage" true)
       (driver "test" true)
       (driver "vbox" true)
       (driver "vmware" true)

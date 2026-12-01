@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "libvirt-python";
-  version = "12.8.0";
+  version = "12.10.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "libvirt";
     repo = "libvirt-python";
     tag = "v${version}";
-    hash = "sha256-x6ThBAgTOa73kRcsomztqcTNQRpDRNfSYXKNH+SxSXU=";
+    hash = "sha256-UYRSDdiHIl03YVFiPwEHBhMgSxG+EduTcV0NWazzCm8=";
   };
 
   postPatch = ''
