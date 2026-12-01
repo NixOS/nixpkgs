@@ -9,13 +9,13 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "aw-watcher-window-wayland";
-  version = "0-unstable-2026-06-29";
+  version = "0-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "ActivityWatch";
     repo = "aw-watcher-window-wayland";
-    rev = "24aecc62973a0bae784c7c4f3e179a50c989892b";
-    hash = "sha256-LJ+8snTq/l1Pstw686jxNSFaq3hXloWtODgh7+YsdwU=";
+    rev = "e7915715697efb6cc9b0de75da9f4e6a900615fd";
+    hash = "sha256-sRL27n0SGWHQvLHZz8BULuCFox6t9Jg50FcANat4HmQ=";
   };
 
   cargoHash = "sha256-WWT8tOrHPf5x3bXsVPt32VKut4qK+K8gickBfEc0zmk=";
