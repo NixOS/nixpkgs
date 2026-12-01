@@ -50,7 +50,10 @@ buildGoModule (finalAttrs: {
     homepage = "https://trzsz.github.io/tsshd";
     changelog = "https://github.com/trzsz/tsshd/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ ljxfstorm ];
+    maintainers = with lib.maintainers; [
+      ljxfstorm
+      lonnywong
+    ];
     mainProgram = "tsshd";
   };
 })
