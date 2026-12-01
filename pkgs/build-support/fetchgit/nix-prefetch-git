@@ -139,13 +139,13 @@ init_remote(){
 # Return the reference of an hash if it exists on the remote repository.
 ref_from_hash(){
     local hash=$1
-    git ls-remote origin | sed -n "\,$hash\t, { s,\(.*\)\t\(.*\),\2,; p; q}"
+    git ls-remote origin | awk -F'\t' -v hash="$hash" '$1 == hash { print $2; exit }'
 }
 
 # Return the hash of a reference if it exists on the remote repository.
 hash_from_ref(){
     local ref=$1
-    git ls-remote origin | sed -n "\,\t$ref, { s,\(.*\)\t\(.*\),\1,; p; q}"
+    git ls-remote origin | awk -F'\t' -v ref="$ref" '$2 == ref { print $1; exit }'
 }
 
 # Returns a name based on the url and reference
