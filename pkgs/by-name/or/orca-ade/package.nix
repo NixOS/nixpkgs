@@ -21,7 +21,7 @@
   libnotify,
   libsecret,
   libxkbcommon,
-  libXScrnSaver,
+  libxscrnsaver,
   libx11,
   libxcb,
   libxcomposite,
@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
     libnotify
     libsecret
     libxkbcommon
-    libXScrnSaver
+    libxscrnsaver
     libx11
     libxcb
     libxcomposite
