@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "streamlit-folium";
-  version = "0.27.4";
+  version = "0.28.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "randyzwitch";
     repo = "streamlit-folium";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DpkAwbSi8nQ2E9ItxCq89ubPGn5u8/caYj0GaGuTnR4=";
+    hash = "sha256-1FJFGmwlcxl2/4dWlRY4dhZ9aUzqo8MJ9q4LkgtgoQA=";
   };
 
   postPatch = ''

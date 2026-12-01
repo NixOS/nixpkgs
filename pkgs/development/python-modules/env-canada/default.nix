@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "env-canada";
-  version = "0.20.7";
+  version = "0.20.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "michaeldavie";
     repo = "env_canada";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WcjVKmW0vEwL2F4NsM4saENwbyrsn9SJ92Hmyl8jY6I=";
+    hash = "sha256-qQHpR5dKPqva25rDywgPZ4262+r91P/7pDRtxxs1ZF8=";
   };
 
   build-system = [ setuptools ];

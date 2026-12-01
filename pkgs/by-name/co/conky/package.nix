@@ -136,7 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional ncursesSupport ncurses
   ++ lib.optionals x11Support [
     freetype
-    libxfixes
     libice
     libx11
     libxext
@@ -192,6 +191,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://conky.cc";
