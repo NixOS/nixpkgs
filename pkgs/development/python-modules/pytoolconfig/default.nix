@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "pytoolconfig";
-  version = "1.3.1";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bagel897";
     repo = "pytoolconfig";
     tag = "v${version}";
-    hash = "sha256-h21SDgVsnCDZQf5GS7sFE19L/p+OlAFZGEYKc0RHn30=";
+    hash = "sha256-n1eajQQNCAQ8BJuDw4TzSGNjgT3YVTVw5HkyZsB0GlU=";
   };
 
   outputs = [
