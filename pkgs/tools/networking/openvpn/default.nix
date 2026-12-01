@@ -20,7 +20,12 @@
 }:
 
 let
-  inherit (lib) optional optionals optionalString optionalAttrs;
+  inherit (lib)
+    optional
+    optionals
+    optionalString
+    optionalAttrs
+    ;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvpn";
