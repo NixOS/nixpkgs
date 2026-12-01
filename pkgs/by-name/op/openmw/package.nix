@@ -15,6 +15,7 @@
   lua5_2_compat,
   luajit,
   lz4,
+  makeWrapper,
   mygui,
   openal,
   openscenegraph,
@@ -113,7 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (with qt6Packages; [
     wrapQtAppsHook
-  ]);
+  ])
+  ++ lib.optionals isDarwin [ makeWrapper ];
 
   # If not set, OSG plugin .so files become shell scripts on Darwin.
   dontWrapQtApps = isDarwin;
@@ -147,6 +149,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "OPENMW_USE_SYSTEM_RECASTNAVIGATION" true)
     (lib.cmakeBool "OPENMW_OSX_DEPLOYMENT" isDarwin)
   ];
+
+  postInstall = lib.optionalString isDarwin ''
+    mkdir -p $out/Applications $out/bin
+    mv $out/OpenMW.app $out/OpenMW-CS.app $out/Applications/
+    for exe in $out/Applications/OpenMW.app/Contents/MacOS/*; do
+      makeWrapper "$exe" "$out/bin/$(basename "$exe")"
+    done
+    makeWrapper $out/Applications/OpenMW-CS.app/Contents/MacOS/OpenMW-CS $out/bin/openmw-cs
+  '';
 
   env.LANG = "C.UTF-8";
 
