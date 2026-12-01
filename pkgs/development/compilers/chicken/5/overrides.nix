@@ -154,8 +154,7 @@ in
   glls = addPkgConfig;
   glut =
     old:
-    (brokenOnDarwin old)
-    // lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
+    lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
       addToCscOptions [
         "-I${(lib.getDev pkgs.libglut)}/include"
         "-I${(lib.getDev pkgs.libGL)}/include"
