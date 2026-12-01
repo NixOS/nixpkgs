@@ -238,6 +238,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Advanced gyro-based video stabilization tool";
     homepage = "https://gyroflow.xyz";
+    changelog = "https://github.com/gyroflow/gyroflow/releases/tag/v${finalAttrs.version}";
+    mainDarwinApp = "Gyroflow.app";
     mainProgram = "gyroflow";
     license = with lib.licenses; [
       gpl3Plus
