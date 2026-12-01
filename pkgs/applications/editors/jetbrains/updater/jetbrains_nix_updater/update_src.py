@@ -168,9 +168,9 @@ def run_src_update(ide: Ide, info: VersionInfo, config: UpdaterConfig) -> bool:
 
     try:
         intellij_hash, intellij_outpath = prefetch_intellij_community(
-            variant, info.version
+            variant, info.build_number
         )
-        android_hash = prefetch_android(variant, info.version)
+        android_hash = prefetch_android(variant, info.build_number)
     except CalledProcessError:
         print(
             f"[!] Unable to fetch sources for version {info.version}. "

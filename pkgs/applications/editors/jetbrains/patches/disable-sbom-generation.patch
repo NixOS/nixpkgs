@@ -1,9 +1,9 @@
 --- a/platform/build-scripts/src/org/jetbrains/intellij/build/impl/sbom/SoftwareBillOfMaterialsImpl.kt
 +++ b/platform/build-scripts/src/org/jetbrains/intellij/build/impl/sbom/SoftwareBillOfMaterialsImpl.kt
-@@ -162,6 +162,8 @@
+@@ -202,6 +202,8 @@
    }
  
-   override suspend fun generate() {
+   override fun generate() {
 +    Span.current().addEvent("SBOM generation are unavaliable due to requiring internet, skipping")
 +    return
      val skipReason = when {

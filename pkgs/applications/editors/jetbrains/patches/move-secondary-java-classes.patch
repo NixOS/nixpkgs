@@ -1,0 +1,763 @@
+--- a/java/openapi/src/com/intellij/java/library/JavaLibraryUtil.java
++++ b/java/openapi/src/com/intellij/java/library/JavaLibraryUtil.java
+@@ -387,23 +387,3 @@
+     return isDecimalDigit(versionStart);
+   }
+ }
+-
+-record Libraries(Set<String> mavenLibraries,
+-                 Map<String, String> jpsNameIndex) {
+-  boolean contains(@NotNull String mavenCoords) {
+-    if (mavenLibraries.contains(mavenCoords)) return true;
+-    if (jpsNameIndex.isEmpty()) return false;
+-
+-    String libraryName = getLibraryName(mavenCoords);
+-    if (libraryName == null) return false;
+-
+-    String existingJpsLibraryName = jpsNameIndex.get(libraryName);
+-    if (existingJpsLibraryName == null) return false;
+-
+-    return matchLibraryName(existingJpsLibraryName, libraryName);
+-  }
+-
+-  private static @Nullable String getLibraryName(@NotNull String mavenCoords) {
+-    return StringUtil.substringAfter(mavenCoords, ":");
+-  }
+-}
+\ No newline at end of file
+--- /dev/null
++++ b/java/openapi/src/com/intellij/java/library/Libraries.java
+@@ -0,0 +1,68 @@
++package com.intellij.java.library;
++
++import com.intellij.openapi.application.ApplicationManager;
++import com.intellij.openapi.externalSystem.ExternalSystemModulePropertyManager;
++import com.intellij.openapi.module.Module;
++import com.intellij.openapi.progress.ProgressManager;
++import com.intellij.openapi.project.DumbService;
++import com.intellij.openapi.project.Project;
++import com.intellij.openapi.roots.OrderEnumerator;
++import com.intellij.openapi.roots.OrderRootType;
++import com.intellij.openapi.roots.ProjectRootManager;
++import com.intellij.openapi.roots.impl.libraries.LibraryEx;
++import com.intellij.openapi.roots.libraries.Library;
++import com.intellij.openapi.roots.libraries.LibraryProperties;
++import com.intellij.openapi.util.Key;
++import com.intellij.openapi.util.Ref;
++import com.intellij.openapi.util.io.JarUtil;
++import com.intellij.openapi.util.text.StringUtil;
++import com.intellij.openapi.vfs.StandardFileSystems;
++import com.intellij.openapi.vfs.VirtualFile;
++import com.intellij.psi.JavaPsiFacade;
++import com.intellij.psi.util.CachedValue;
++import com.intellij.psi.util.CachedValueProvider.Result;
++import com.intellij.psi.util.CachedValuesManager;
++import com.intellij.psi.util.ParameterizedCachedValue;
++import com.intellij.psi.util.ParameterizedCachedValueProvider;
++import com.intellij.util.concurrency.annotations.RequiresReadLock;
++import com.intellij.util.containers.ConcurrentFactoryMap;
++import com.intellij.util.containers.Interner;
++import com.intellij.util.io.URLUtil;
++import kotlin.text.StringsKt;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++import org.jetbrains.idea.maven.utils.library.RepositoryLibraryProperties;
++import java.io.File;
++import java.util.Collection;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.concurrent.ConcurrentMap;
++import java.util.jar.Attributes;
++import static com.intellij.java.library.JavaLibraryUtil.matchLibraryName;
++import static com.intellij.openapi.util.text.StringUtil.isDecimalDigit;
++import static com.intellij.psi.search.GlobalSearchScope.allScope;
++import static com.intellij.psi.search.GlobalSearchScope.moduleWithDependenciesAndLibrariesScope;
++import static java.util.Collections.emptyMap;
++
++record Libraries(Set<String> mavenLibraries,
++                 Map<String, String> jpsNameIndex) {
++  boolean contains(@NotNull String mavenCoords) {
++    if (mavenLibraries.contains(mavenCoords)) return true;
++    if (jpsNameIndex.isEmpty()) return false;
++
++    String libraryName = getLibraryName(mavenCoords);
++    if (libraryName == null) return false;
++
++    String existingJpsLibraryName = jpsNameIndex.get(libraryName);
++    if (existingJpsLibraryName == null) return false;
++
++    return matchLibraryName(existingJpsLibraryName, libraryName);
++  }
++
++  private static @Nullable String getLibraryName(@NotNull String mavenCoords) {
++    return StringUtil.substringAfter(mavenCoords, ":");
++  }
++}
+\ No newline at end of file
+--- /dev/null
++++ b/platform/platform-impl/src/com/intellij/openapi/editor/impl/AfterLineEndInlay.java
+@@ -0,0 +1,84 @@
++package com.intellij.openapi.editor.impl;
++
++import com.intellij.diagnostic.PluginException;
++import com.intellij.openapi.Disposable;
++import com.intellij.openapi.editor.CustomWrap;
++import com.intellij.openapi.editor.Editor;
++import com.intellij.openapi.editor.EditorCustomElementRenderer;
++import com.intellij.openapi.editor.EditorThreading;
++import com.intellij.openapi.editor.Inlay;
++import com.intellij.openapi.editor.InlayModel;
++import com.intellij.openapi.editor.InlayProperties;
++import com.intellij.openapi.editor.RangeMarker;
++import com.intellij.openapi.editor.VisualPosition;
++import com.intellij.openapi.editor.ex.RangeMarkerEx;
++import com.intellij.openapi.editor.ex.util.EditorUtil;
++import com.intellij.openapi.editor.markup.GutterIconRenderer;
++import com.intellij.util.containers.ContainerUtil;
++import org.jetbrains.annotations.ApiStatus;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++import javax.swing.JComponent;
++import java.awt.Point;
++import java.awt.Rectangle;
++import java.util.List;
++import java.util.Objects;
++import java.util.function.IntSupplier;
++import static com.intellij.openapi.editor.impl.InlayKeys.ID_BEFORE_DISPOSAL;
++import static com.intellij.openapi.editor.impl.InlayKeys.OFFSET_BEFORE_DISPOSAL;
++
++interface AfterLineEndInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R> {
++  boolean isSoftWrappable();
++
++  int getPriority();
++
++  int getOrder();
++
++  @Override
++  default void doUpdate() {
++    R renderer = getRenderer();
++    int width = renderer.calcWidthInPixels(this);
++    setWidthInPixels(width);
++    if (width <= 0) {
++      throw PluginException.createByClass("Positive width should be defined for an after-line-end element by " + renderer, null,
++                                          renderer.getClass());
++    }
++  }
++
++  @Override
++  default @NotNull Point getPosition() {
++    VisualPosition position = EditorThreading.compute(this::getVisualPosition);
++    return getEditorImpl().visualPositionToXY(position);
++  }
++
++  @Override
++  default @NotNull Placement getPlacement() {
++    return Placement.AFTER_LINE_END;
++  }
++
++  @Override
++  default @NotNull VisualPosition getVisualPosition() {
++    EditorImpl editor = getEditorImpl();
++    int offset = getOffset();
++    int logicalLine = editor.getDocument().getLineNumber(offset);
++    int lineEndOffset = editor.getDocument().getLineEndOffset(logicalLine);
++    VisualPosition position = editor.offsetToVisualPosition(lineEndOffset, true, true);
++    if (editor.getFoldingModel().isOffsetCollapsed(lineEndOffset)) return position;
++    List<Inlay<?>> inlays = editor.getInlayModel().getAfterLineEndElementsForLogicalLine(logicalLine);
++    int order = inlays.indexOf(this);
++    return new VisualPosition(position.line, position.column + 1 + order);
++  }
++
++  @Override
++  default int getHeightInPixels() {
++    return getEditorImpl().getLineHeight();
++  }
++
++  @Override
++  default @NotNull InlayProperties getProperties() {
++    return new InlayProperties()
++      .relatesToPrecedingText(isRelatedToPrecedingText())
++      .disableSoftWrapping(!isSoftWrappable())
++      .priority(getPriority());
++  }
++}
+--- /dev/null
++++ b/platform/platform-impl/src/com/intellij/openapi/editor/impl/BlockInlay.java
+@@ -0,0 +1,107 @@
++package com.intellij.openapi.editor.impl;
++
++import com.intellij.diagnostic.PluginException;
++import com.intellij.openapi.Disposable;
++import com.intellij.openapi.editor.CustomWrap;
++import com.intellij.openapi.editor.Editor;
++import com.intellij.openapi.editor.EditorCustomElementRenderer;
++import com.intellij.openapi.editor.EditorThreading;
++import com.intellij.openapi.editor.Inlay;
++import com.intellij.openapi.editor.InlayModel;
++import com.intellij.openapi.editor.InlayProperties;
++import com.intellij.openapi.editor.RangeMarker;
++import com.intellij.openapi.editor.VisualPosition;
++import com.intellij.openapi.editor.ex.RangeMarkerEx;
++import com.intellij.openapi.editor.ex.util.EditorUtil;
++import com.intellij.openapi.editor.markup.GutterIconRenderer;
++import com.intellij.util.containers.ContainerUtil;
++import org.jetbrains.annotations.ApiStatus;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++import javax.swing.JComponent;
++import java.awt.Point;
++import java.awt.Rectangle;
++import java.util.List;
++import java.util.Objects;
++import java.util.function.IntSupplier;
++import static com.intellij.openapi.editor.impl.InlayKeys.ID_BEFORE_DISPOSAL;
++import static com.intellij.openapi.editor.impl.InlayKeys.OFFSET_BEFORE_DISPOSAL;
++
++interface BlockInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R>, IntSupplier {
++  int getPriority();
++
++  boolean isShownAbove();
++
++  boolean isShownWhenFolded();
++
++  void setHeightInPixels(int heightInPixels);
++
++  void setGutterIconRenderer(@Nullable GutterIconRenderer gutterIconRenderer);
++
++  @Override
++  default void doUpdate() {
++    R renderer = getRenderer();
++    int width = renderer.calcWidthInPixels(this);
++    setWidthInPixels(width);
++    if (width < 0) {
++      throw PluginException.createByClass("Non-negative width should be defined for a block element by " + renderer, null,
++                                          renderer.getClass());
++    }
++    int height = renderer.calcHeightInPixels(this);
++    setHeightInPixels(height);
++    if (height < 0) {
++      throw PluginException.createByClass("Non-negative height should be defined for a block element by " + renderer, null,
++                                          renderer.getClass());
++    }
++    setGutterIconRenderer(renderer.calcGutterIconRenderer(this));
++  }
++
++  @Override
++  default @NotNull Point getPosition() {
++    EditorImpl editor = getEditorImpl();
++    int visualLine = editor.offsetToVisualLine(getOffset());
++    int[] yRange = editor.visualLineToYRange(visualLine);
++    List<Inlay<?>> allInlays = editor.getInlayModel().getBlockElementsForVisualLine(visualLine, isShownAbove());
++    int y;
++    if (isShownAbove()) {
++      y = yRange[0];
++      boolean found = false;
++      for (Inlay<?> inlay : allInlays) {
++        if (inlay == this) found = true;
++        if (found) y -= inlay.getHeightInPixels();
++      }
++    }
++    else {
++      y = yRange[1];
++      for (Inlay<?> inlay : allInlays) {
++        if (inlay == this) break;
++        y += inlay.getHeightInPixels();
++      }
++    }
++    return new Point(editor.getContentComponent().getInsets().left, y);
++  }
++
++  @Override
++  default @NotNull Placement getPlacement() {
++    return isShownAbove() ? Placement.ABOVE_LINE : Placement.BELOW_LINE;
++  }
++
++  @Override
++  default @NotNull VisualPosition getVisualPosition() {
++    return getEditorImpl().offsetToVisualPosition(getOffset());
++  }
++
++  @Override
++  default int getAsInt() {
++    return getHeightInPixels();
++  }
++
++  @Override
++  default @NotNull InlayProperties getProperties() {
++    return new InlayProperties()
++      .relatesToPrecedingText(isRelatedToPrecedingText())
++      .showAbove(isShownAbove())
++      .showWhenFolded(isShownWhenFolded())
++      .priority(getPriority());
++  }
++}
+--- /dev/null
++++ b/platform/platform-impl/src/com/intellij/openapi/editor/impl/EditorInlay.java
+@@ -0,0 +1,97 @@
++package com.intellij.openapi.editor.impl;
++
++import com.intellij.diagnostic.PluginException;
++import com.intellij.openapi.Disposable;
++import com.intellij.openapi.editor.CustomWrap;
++import com.intellij.openapi.editor.Editor;
++import com.intellij.openapi.editor.EditorCustomElementRenderer;
++import com.intellij.openapi.editor.EditorThreading;
++import com.intellij.openapi.editor.Inlay;
++import com.intellij.openapi.editor.InlayModel;
++import com.intellij.openapi.editor.InlayProperties;
++import com.intellij.openapi.editor.RangeMarker;
++import com.intellij.openapi.editor.VisualPosition;
++import com.intellij.openapi.editor.ex.RangeMarkerEx;
++import com.intellij.openapi.editor.ex.util.EditorUtil;
++import com.intellij.openapi.editor.markup.GutterIconRenderer;
++import com.intellij.util.containers.ContainerUtil;
++import org.jetbrains.annotations.ApiStatus;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++import javax.swing.JComponent;
++import java.awt.Point;
++import java.awt.Rectangle;
++import java.util.List;
++import java.util.Objects;
++import java.util.function.IntSupplier;
++import static com.intellij.openapi.editor.impl.InlayKeys.ID_BEFORE_DISPOSAL;
++import static com.intellij.openapi.editor.impl.InlayKeys.OFFSET_BEFORE_DISPOSAL;
++
++interface EditorInlay<R extends EditorCustomElementRenderer> extends Inlay<R>, RangeMarkerEx {
++  @NotNull EditorImpl getEditorImpl();
++
++  void doUpdate();
++
++  @NotNull Point getPosition();
++
++  void setWidthInPixels(int widthInPixels);
++
++  @Override
++  default @NotNull Editor getEditor() {
++    return getEditorImpl();
++  }
++
++  @Override
++  default int getOffset() {
++    Integer offsetBeforeDisposal = getUserData(OFFSET_BEFORE_DISPOSAL);
++    return offsetBeforeDisposal == null ? getStartOffset() : offsetBeforeDisposal;
++  }
++
++  @Override
++  default @Nullable Rectangle getBounds() {
++    if (EditorUtil.isInlayFolded(this)) return null;
++    Point position = getPosition();
++    return new Rectangle(position.x, position.y, getWidthInPixels(), getHeightInPixels());
++  }
++
++  @Override
++  default @Nullable GutterIconRenderer getGutterIconRenderer() {
++    return null;
++  }
++
++  @Override
++  default void update() {
++    EditorImpl.assertIsDispatchThread();
++    int oldWidth = getWidthInPixels();
++    int oldHeight = getHeightInPixels();
++    GutterIconRenderer oldIconRenderer = getGutterIconRenderer();
++    doUpdate();
++    int changeFlags = 0;
++    if (oldWidth != getWidthInPixels()) changeFlags |= InlayModel.ChangeFlags.WIDTH_CHANGED;
++    if (oldHeight != getHeightInPixels()) changeFlags |= InlayModel.ChangeFlags.HEIGHT_CHANGED;
++    if (!Objects.equals(oldIconRenderer, getGutterIconRenderer())) changeFlags |= InlayModel.ChangeFlags.GUTTER_ICON_PROVIDER_CHANGED;
++    if (changeFlags != 0) {
++      getEditorImpl().getInlayModel().notifyChanged(this, changeFlags);
++    }
++    else {
++      repaint();
++    }
++  }
++
++  @Override
++  default void repaint() {
++    EditorImpl editor = getEditorImpl();
++    if (isValid() && !editor.isDisposed() && !editor.getElfDocument().isInBulkUpdate() && !editor.getInlayModel().isInBatchMode()) {
++      JComponent contentComponent = editor.getContentComponent();
++      if (contentComponent.isShowing()) {
++        Rectangle bounds = getBounds();
++        if (bounds != null) {
++          if (this instanceof BlockInlay<?>) {
++            bounds.width = contentComponent.getWidth();
++          }
++          contentComponent.repaint(bounds);
++        }
++      }
++    }
++  }
++}
+--- a/platform/platform-impl/src/com/intellij/openapi/editor/impl/InlayImpl.java
++++ b/platform/platform-impl/src/com/intellij/openapi/editor/impl/InlayImpl.java
+@@ -102,270 +102,3 @@
+     return myWidthInPixels;
+   }
+ }
+-
+-interface EditorInlay<R extends EditorCustomElementRenderer> extends Inlay<R>, RangeMarkerEx {
+-  @NotNull EditorImpl getEditorImpl();
+-
+-  void doUpdate();
+-
+-  @NotNull Point getPosition();
+-
+-  void setWidthInPixels(int widthInPixels);
+-
+-  @Override
+-  default @NotNull Editor getEditor() {
+-    return getEditorImpl();
+-  }
+-
+-  @Override
+-  default int getOffset() {
+-    Integer offsetBeforeDisposal = getUserData(OFFSET_BEFORE_DISPOSAL);
+-    return offsetBeforeDisposal == null ? getStartOffset() : offsetBeforeDisposal;
+-  }
+-
+-  @Override
+-  default @Nullable Rectangle getBounds() {
+-    if (EditorUtil.isInlayFolded(this)) return null;
+-    Point position = getPosition();
+-    return new Rectangle(position.x, position.y, getWidthInPixels(), getHeightInPixels());
+-  }
+-
+-  @Override
+-  default @Nullable GutterIconRenderer getGutterIconRenderer() {
+-    return null;
+-  }
+-
+-  @Override
+-  default void update() {
+-    EditorImpl.assertIsDispatchThread();
+-    int oldWidth = getWidthInPixels();
+-    int oldHeight = getHeightInPixels();
+-    GutterIconRenderer oldIconRenderer = getGutterIconRenderer();
+-    doUpdate();
+-    int changeFlags = 0;
+-    if (oldWidth != getWidthInPixels()) changeFlags |= InlayModel.ChangeFlags.WIDTH_CHANGED;
+-    if (oldHeight != getHeightInPixels()) changeFlags |= InlayModel.ChangeFlags.HEIGHT_CHANGED;
+-    if (!Objects.equals(oldIconRenderer, getGutterIconRenderer())) changeFlags |= InlayModel.ChangeFlags.GUTTER_ICON_PROVIDER_CHANGED;
+-    if (changeFlags != 0) {
+-      getEditorImpl().getInlayModel().notifyChanged(this, changeFlags);
+-    }
+-    else {
+-      repaint();
+-    }
+-  }
+-
+-  @Override
+-  default void repaint() {
+-    EditorImpl editor = getEditorImpl();
+-    if (isValid() && !editor.isDisposed() && !editor.getElfDocument().isInBulkUpdate() && !editor.getInlayModel().isInBatchMode()) {
+-      JComponent contentComponent = editor.getContentComponent();
+-      if (contentComponent.isShowing()) {
+-        Rectangle bounds = getBounds();
+-        if (bounds != null) {
+-          if (this instanceof BlockInlay<?>) {
+-            bounds.width = contentComponent.getWidth();
+-          }
+-          contentComponent.repaint(bounds);
+-        }
+-      }
+-    }
+-  }
+-}
+-
+-interface InlineInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R> {
+-  int getPriority();
+-
+-  int getOrder();
+-
+-  @Override
+-  default void doUpdate() {
+-    R renderer = getRenderer();
+-    int width = renderer.calcWidthInPixels(this);
+-    setWidthInPixels(width);
+-    if (width <= 0) {
+-      throw PluginException.createByClass(
+-        "Positive width should be defined for an inline element by " + renderer +
+-        " (class=" + renderer.getClass().getName() + ", valid=" + isValid() + ", myWidthInPixels=" + width + ")",
+-        null, renderer.getClass()
+-      );
+-    }
+-  }
+-
+-  @Override
+-  default @NotNull Placement getPlacement() {
+-    return Placement.INLINE;
+-  }
+-
+-  @Override
+-  default @NotNull VisualPosition getVisualPosition() {
+-    EditorImpl editor = getEditorImpl();
+-    int offset = getOffset();
+-    List<Inlay<?>> inlays = editor.getInlayModel().getInlineElementsInRange(offset, offset);
+-    List<CustomWrap> customWraps = editor.getCustomWrapModel().getWrapsAtOffset(offset);
+-    if (customWraps.isEmpty()) {
+-      VisualPosition position = editor.offsetToVisualPosition(offset, false, false);
+-      int order = inlays.indexOf(this);
+-      return new VisualPosition(position.line, position.column + order, true);
+-    }
+-    else {
+-      int firstRelatedToPrecedingIndex = ContainerUtil.indexOf(inlays, inlay -> inlay.isRelatedToPrecedingText());
+-      firstRelatedToPrecedingIndex = firstRelatedToPrecedingIndex >= 0 ? firstRelatedToPrecedingIndex : inlays.size();
+-      VisualPosition position = editor.offsetToVisualPosition(offset, false, isRelatedToPrecedingText());
+-      int order = inlays.indexOf(this);
+-      int precedingInlayCount = isRelatedToPrecedingText() ? firstRelatedToPrecedingIndex : 0;
+-      return new VisualPosition(position.line, position.column + order - precedingInlayCount, true);
+-    }
+-  }
+-
+-  @Override
+-  default @NotNull Point getPosition() {
+-    return getEditorImpl().visualPositionToXY(getVisualPosition());
+-  }
+-
+-  @Override
+-  default int getHeightInPixels() {
+-    return getEditorImpl().getLineHeight();
+-  }
+-
+-  @Override
+-  default @NotNull InlayProperties getProperties() {
+-    return new InlayProperties()
+-      .relatesToPrecedingText(isRelatedToPrecedingText())
+-      .priority(getPriority());
+-  }
+-}
+-
+-interface AfterLineEndInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R> {
+-  boolean isSoftWrappable();
+-
+-  int getPriority();
+-
+-  int getOrder();
+-
+-  @Override
+-  default void doUpdate() {
+-    R renderer = getRenderer();
+-    int width = renderer.calcWidthInPixels(this);
+-    setWidthInPixels(width);
+-    if (width <= 0) {
+-      throw PluginException.createByClass("Positive width should be defined for an after-line-end element by " + renderer, null,
+-                                          renderer.getClass());
+-    }
+-  }
+-
+-  @Override
+-  default @NotNull Point getPosition() {
+-    VisualPosition position = EditorThreading.compute(this::getVisualPosition);
+-    return getEditorImpl().visualPositionToXY(position);
+-  }
+-
+-  @Override
+-  default @NotNull Placement getPlacement() {
+-    return Placement.AFTER_LINE_END;
+-  }
+-
+-  @Override
+-  default @NotNull VisualPosition getVisualPosition() {
+-    EditorImpl editor = getEditorImpl();
+-    int offset = getOffset();
+-    int logicalLine = editor.getDocument().getLineNumber(offset);
+-    int lineEndOffset = editor.getDocument().getLineEndOffset(logicalLine);
+-    VisualPosition position = editor.offsetToVisualPosition(lineEndOffset, true, true);
+-    if (editor.getFoldingModel().isOffsetCollapsed(lineEndOffset)) return position;
+-    List<Inlay<?>> inlays = editor.getInlayModel().getAfterLineEndElementsForLogicalLine(logicalLine);
+-    int order = inlays.indexOf(this);
+-    return new VisualPosition(position.line, position.column + 1 + order);
+-  }
+-
+-  @Override
+-  default int getHeightInPixels() {
+-    return getEditorImpl().getLineHeight();
+-  }
+-
+-  @Override
+-  default @NotNull InlayProperties getProperties() {
+-    return new InlayProperties()
+-      .relatesToPrecedingText(isRelatedToPrecedingText())
+-      .disableSoftWrapping(!isSoftWrappable())
+-      .priority(getPriority());
+-  }
+-}
+-
+-interface BlockInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R>, IntSupplier {
+-  int getPriority();
+-
+-  boolean isShownAbove();
+-
+-  boolean isShownWhenFolded();
+-
+-  void setHeightInPixels(int heightInPixels);
+-
+-  void setGutterIconRenderer(@Nullable GutterIconRenderer gutterIconRenderer);
+-
+-  @Override
+-  default void doUpdate() {
+-    R renderer = getRenderer();
+-    int width = renderer.calcWidthInPixels(this);
+-    setWidthInPixels(width);
+-    if (width < 0) {
+-      throw PluginException.createByClass("Non-negative width should be defined for a block element by " + renderer, null,
+-                                          renderer.getClass());
+-    }
+-    int height = renderer.calcHeightInPixels(this);
+-    setHeightInPixels(height);
+-    if (height < 0) {
+-      throw PluginException.createByClass("Non-negative height should be defined for a block element by " + renderer, null,
+-                                          renderer.getClass());
+-    }
+-    setGutterIconRenderer(renderer.calcGutterIconRenderer(this));
+-  }
+-
+-  @Override
+-  default @NotNull Point getPosition() {
+-    EditorImpl editor = getEditorImpl();
+-    int visualLine = editor.offsetToVisualLine(getOffset());
+-    int[] yRange = editor.visualLineToYRange(visualLine);
+-    List<Inlay<?>> allInlays = editor.getInlayModel().getBlockElementsForVisualLine(visualLine, isShownAbove());
+-    int y;
+-    if (isShownAbove()) {
+-      y = yRange[0];
+-      boolean found = false;
+-      for (Inlay<?> inlay : allInlays) {
+-        if (inlay == this) found = true;
+-        if (found) y -= inlay.getHeightInPixels();
+-      }
+-    }
+-    else {
+-      y = yRange[1];
+-      for (Inlay<?> inlay : allInlays) {
+-        if (inlay == this) break;
+-        y += inlay.getHeightInPixels();
+-      }
+-    }
+-    return new Point(editor.getContentComponent().getInsets().left, y);
+-  }
+-
+-  @Override
+-  default @NotNull Placement getPlacement() {
+-    return isShownAbove() ? Placement.ABOVE_LINE : Placement.BELOW_LINE;
+-  }
+-
+-  @Override
+-  default @NotNull VisualPosition getVisualPosition() {
+-    return getEditorImpl().offsetToVisualPosition(getOffset());
+-  }
+-
+-  @Override
+-  default int getAsInt() {
+-    return getHeightInPixels();
+-  }
+-
+-  @Override
+-  default @NotNull InlayProperties getProperties() {
+-    return new InlayProperties()
+-      .relatesToPrecedingText(isRelatedToPrecedingText())
+-      .showAbove(isShownAbove())
+-      .showWhenFolded(isShownWhenFolded())
+-      .priority(getPriority());
+-  }
+-}
+--- /dev/null
++++ b/platform/platform-impl/src/com/intellij/openapi/editor/impl/InlineInlay.java
+@@ -0,0 +1,91 @@
++package com.intellij.openapi.editor.impl;
++
++import com.intellij.diagnostic.PluginException;
++import com.intellij.openapi.Disposable;
++import com.intellij.openapi.editor.CustomWrap;
++import com.intellij.openapi.editor.Editor;
++import com.intellij.openapi.editor.EditorCustomElementRenderer;
++import com.intellij.openapi.editor.EditorThreading;
++import com.intellij.openapi.editor.Inlay;
++import com.intellij.openapi.editor.InlayModel;
++import com.intellij.openapi.editor.InlayProperties;
++import com.intellij.openapi.editor.RangeMarker;
++import com.intellij.openapi.editor.VisualPosition;
++import com.intellij.openapi.editor.ex.RangeMarkerEx;
++import com.intellij.openapi.editor.ex.util.EditorUtil;
++import com.intellij.openapi.editor.markup.GutterIconRenderer;
++import com.intellij.util.containers.ContainerUtil;
++import org.jetbrains.annotations.ApiStatus;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++import javax.swing.JComponent;
++import java.awt.Point;
++import java.awt.Rectangle;
++import java.util.List;
++import java.util.Objects;
++import java.util.function.IntSupplier;
++import static com.intellij.openapi.editor.impl.InlayKeys.ID_BEFORE_DISPOSAL;
++import static com.intellij.openapi.editor.impl.InlayKeys.OFFSET_BEFORE_DISPOSAL;
++
++interface InlineInlay<R extends EditorCustomElementRenderer> extends EditorInlay<R> {
++  int getPriority();
++
++  int getOrder();
++
++  @Override
++  default void doUpdate() {
++    R renderer = getRenderer();
++    int width = renderer.calcWidthInPixels(this);
++    setWidthInPixels(width);
++    if (width <= 0) {
++      throw PluginException.createByClass(
++        "Positive width should be defined for an inline element by " + renderer +
++        " (class=" + renderer.getClass().getName() + ", valid=" + isValid() + ", myWidthInPixels=" + width + ")",
++        null, renderer.getClass()
++      );
++    }
++  }
++
++  @Override
++  default @NotNull Placement getPlacement() {
++    return Placement.INLINE;
++  }
++
++  @Override
++  default @NotNull VisualPosition getVisualPosition() {
++    EditorImpl editor = getEditorImpl();
++    int offset = getOffset();
++    List<Inlay<?>> inlays = editor.getInlayModel().getInlineElementsInRange(offset, offset);
++    List<CustomWrap> customWraps = editor.getCustomWrapModel().getWrapsAtOffset(offset);
++    if (customWraps.isEmpty()) {
++      VisualPosition position = editor.offsetToVisualPosition(offset, false, false);
++      int order = inlays.indexOf(this);
++      return new VisualPosition(position.line, position.column + order, true);
++    }
++    else {
++      int firstRelatedToPrecedingIndex = ContainerUtil.indexOf(inlays, inlay -> inlay.isRelatedToPrecedingText());
++      firstRelatedToPrecedingIndex = firstRelatedToPrecedingIndex >= 0 ? firstRelatedToPrecedingIndex : inlays.size();
++      VisualPosition position = editor.offsetToVisualPosition(offset, false, isRelatedToPrecedingText());
++      int order = inlays.indexOf(this);
++      int precedingInlayCount = isRelatedToPrecedingText() ? firstRelatedToPrecedingIndex : 0;
++      return new VisualPosition(position.line, position.column + order - precedingInlayCount, true);
++    }
++  }
++
++  @Override
++  default @NotNull Point getPosition() {
++    return getEditorImpl().visualPositionToXY(getVisualPosition());
++  }
++
++  @Override
++  default int getHeightInPixels() {
++    return getEditorImpl().getLineHeight();
++  }
++
++  @Override
++  default @NotNull InlayProperties getProperties() {
++    return new InlayProperties()
++      .relatesToPrecedingText(isRelatedToPrecedingText())
++      .priority(getPriority());
++  }
++}

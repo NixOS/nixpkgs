@@ -1,0 +1,10 @@
+--- a/src/main/java/org/jetbrains/jpsBootstrap/JpsBootstrapMain.kt
++++ b/src/main/java/org/jetbrains/jpsBootstrap/JpsBootstrapMain.kt
+@@ -193,7 +193,6 @@
+     if (!classpathFileTargetString.isNullOrBlank()) {
+       writeClasspathFile(moduleRuntimeClasspath, Path.of(classpathFileTargetString))
+     }
+-    downloadRuntime()
+   }
+ 
+   private fun removeOpenedPackage(openedPackages: MutableList<String>, openedPackage: String, unknownPackages: MutableList<String>) {

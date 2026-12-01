@@ -15,6 +15,7 @@
   makeWrapper,
   maven,
   p7zip,
+  python3,
   runCommand,
   rustPlatform,
   stdenvNoCC,
@@ -34,26 +35,26 @@
 }:
 let
   kotlin' = kotlin.overrideAttrs (oldAttrs: {
-    version = "2.3.20-RC2";
+    version = "2.4.21-RC";
     src = fetchurl {
       url = oldAttrs.src.url;
-      hash = "sha256-eBtUqFfry7ttW25bSlTirUgNC4E6xl7UjGNu9KgfjZA=";
+      hash = "sha256-K5oArxFiw6fW4AXBBjO/Nj2gUPF3nKecwGVYdkyNyz8=";
     };
   });
 
-  jbr = jetbrains.jdk-no-jcef-21;
+  jbr = jetbrains.jdk-no-jcef;
 
   ideaSrc = fetchFromGitHub {
     owner = "jetbrains";
     repo = "intellij-community";
-    rev = "${buildType}/${version}";
+    rev = "${buildType}/${buildNumber}";
     hash = ideaHash;
   };
 
   androidSrc = fetchFromGitHub {
     owner = "jetbrains";
     repo = "android";
-    rev = "${buildType}/${version}";
+    rev = "${buildType}/${buildNumber}";
     hash = androidHash;
   };
 
@@ -99,7 +100,10 @@ let
       makeWrapper
       # keep-sorted end
     ];
-    patches = [ ../patches/kotlinc-path.patch ];
+    patches = [
+      ../patches/kotlinc-path.patch
+      ../patches/jps-bootstrap-no-runtime-download.patch
+    ];
     postPatch = "sed -i 's|KOTLIN_PATH_HERE|${kotlin'}|' src/main/java/org/jetbrains/jpsBootstrap/KotlinCompiler.kt";
     buildPhase = ''
       runHook preBuild
@@ -116,11 +120,88 @@ let
       cp "$BUILD_HOME/jps-bootstrap.classes.jar" $out/share/java/jps-bootstrap.jar
       cp -r "$BUILD_HOME/jps-bootstrap.out.lib" $out/share/java/jps-bootstrap-classpath
       makeWrapper ${jbr}/bin/java $out/bin/jps-bootstrap \
+        --add-flags "${javaOpens}" \
         --add-flags "-cp $out/share/java/jps-bootstrap-classpath/'*' org.jetbrains.jpsBootstrap.JpsBootstrapMain"
 
       runHook postInstall
     '';
   };
+
+  javaOpens = "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED";
+
+  fleetCompilerPlugin =
+    {
+      name,
+      kotlincFlags,
+    }:
+    stdenvNoCC.mkDerivation {
+      pname = "fleet-${name}-compiler-plugin";
+      version = buildNumber;
+      inherit src;
+      sourceRoot = "${src.name}/fleet/compiler-plugins/${name}";
+      nativeBuildInputs = [
+        jbr
+        kotlin'
+      ];
+      buildPhase = ''
+        runHook preBuild
+
+        kotlinc ${kotlincFlags} -jvm-target 21 \
+          -cp ${kotlin'}/lib/kotlin-compiler.jar:${kotlin'}/lib/annotations-13.0.jar \
+          -d classes srcJvmMain
+        cp -r resources/META-INF/services classes/META-INF/
+
+        runHook postBuild
+      '';
+      installPhase = ''
+        runHook preInstall
+
+        mkdir -p $out/lib
+        jar cf $out/lib/${name}-compiler-plugin.jar -C classes .
+
+        runHook postInstall
+      '';
+    };
+
+  rpcCompilerPlugin = fleetCompilerPlugin {
+    name = "rpc";
+    kotlincFlags = "-Xcontext-parameters";
+  };
+
+  expectsCompilerPlugin = fleetCompilerPlugin {
+    name = "expects";
+    kotlincFlags = "-opt-in=org.jetbrains.kotlin.config.MessageCollectorAccess";
+  };
+
+  jcefUrl = "https://cache-redirector.jetbrains.com/intellij-jbr/jcef-linux-x64-263-b16.tar.gz";
+
+  libwebp = fetchurl {
+    url = "https://cache-redirector.jetbrains.com/intellij-dependencies/org/jetbrains/intellij/deps/libwebp/1.6.0/libwebp-1.6.0.tar.gz";
+    hash = "sha256-Sl2P7EY4rgelbo0AkphlDQfNBsXd29Bt6Dwo1cYvaKU=";
+  };
+
+  libghostty-vt = fetchurl {
+    url = "https://cache-redirector.jetbrains.com/files/p/ij/intellij-build-dependencies/libghostty-vt/libghostty-vt-0.1.0-tip+3a3047f6b.8.zip.zst";
+    hash = "sha256-a1HgeiFLEU+HJMSrDt4uMaqJ8DdyOKt2ouJQZLvh2jk=";
+  };
+
+  preloadedDownloads = runCommand "intellij-preloaded-downloads" { } ''
+    mkdir -p $out/jcef
+    tar -czf $out/jcef.tar.gz -C $out jcef
+    rmdir $out/jcef
+    ln -s ${libwebp} $out/libwebp.tar.gz
+    ln -s ${libghostty-vt} $out/libghostty-vt.zip.zst
+    {
+      printf 'intellij-build-downloads\t1\n'
+      for entry in \
+        "jcef.tar.gz ${jcefUrl}" \
+        "libwebp.tar.gz ${lib.head libwebp.urls}" \
+        "libghostty-vt.zip.zst ${lib.head libghostty-vt.urls}"; do
+        set -- $entry
+        printf '%s\t%s\t%s\n' "$1" "$(sha256sum "$out/$1" | cut -d' ' -f1)" "$2"
+      done
+    } > $out/manifest.tsv
+  '';
 
   artefactsJson = lib.importJSON mvnDeps;
   mkRepoEntry = entry: {
@@ -193,6 +274,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     jbr
     jps-bootstrap
     p7zip
+    python3
     # keep-sorted end
   ];
   repo = mvnRepo;
@@ -201,7 +283,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ../patches/no-download.patch
     ../patches/disable-sbom-generation.patch
     ../patches/bump-jackson-core-in-source.patch
-    ../patches/python-process-output-rpc-plugin.patch
+    ../patches/restore-jps-compilation.patch
+    ../patches/move-secondary-java-classes.patch
   ];
 
   # Regarding brokenPlugins.json:
@@ -230,6 +313,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail 'MAVEN_REPO_HERE' '${mvnRepo}/.m2/repository/' \
       --replace-fail 'MAVEN_PATH_HERE' '${maven}/maven'
 
+    python3 ${./fix-jps-model.py} . \
+      ${rpcCompilerPlugin}/lib/rpc-compiler-plugin.jar \
+      ${expectsCompilerPlugin}/lib/expects-compiler-plugin.jar
+
     echo '${buildNumber}.SNAPSHOT' > build.txt
   '';
 
@@ -245,6 +332,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       -Dintellij.build.target.arch=x64 \
       -Dintellij.build.skip.build.steps=mac_artifacts,mac_dmg,mac_sit,windows_exe_installer,windows_sign,repair_utility_bundle_step,sources_archive \
       -Dintellij.build.unix.snaps=false \
+      -Dintellij.build.download.preloaded.manifest=${preloadedDownloads}/manifest.tsv \
       --java-argfile-target=java_argfile \
       "$PWD" \
       ${targetClass} \
@@ -256,6 +344,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preBuild
 
     java \
+      ${javaOpens} \
       -Djps.kotlin.home=${kotlin'} \
       "@java_argfile"
 

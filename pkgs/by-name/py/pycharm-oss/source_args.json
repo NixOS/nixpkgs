@@ -1,10 +1,10 @@
 {
-  "version": "2026.1.5.2",
-  "buildNumber": "261.27258.171",
+  "version": "2026.3.0.2",
+  "buildNumber": "263.7307.351",
   "buildType": "pycharm",
-  "ideaHash": "sha256-DiSTto/HYOhkUHMqZXe0BjfR1MRJStMgzNrKZdN/RIY=",
-  "androidHash": "sha256-b8WgIr2KtOEpQ9Rg9V9gOw3BPwMTDBXkaznNpz2x8Z8=",
-  "jpsHash": "sha256-Ai6zoVHvvWNDREE/hUhWRMUH20vmii/2mW2WaPp2UQg=",
+  "ideaHash": "sha256-t7dsUH1twWv8UOgCoeQb/Ehc/lB/dboOBZRwjDnz33c=",
+  "androidHash": "sha256-xt0Vcs/fkTDj7umEXto3kr9WEytTBwDBA0e2DqCbicU=",
+  "jpsHash": "sha256-KzTRLvrF9+gHR20COUB8yJXYA8RxcnFa4x1jHHuNg8k=",
   "restarterHash": "sha256-acCmC58URd6p9uKZrm0qWgdZkqu9yqCs23v8qgxV2Ag=",
   "repositories": [
     "repo1.maven.org/maven2",
@@ -15,10 +15,12 @@
     "packages.jetbrains.team/maven/p/ki/maven",
     "maven.pkg.jetbrains.space/public/p/compose/dev",
     "packages.jetbrains.team/maven/p/amper/amper",
-    "packages.jetbrains.team/maven/p/kt/bootstrap"
+    "jcp-github-mirror-public",
+    "packages.jetbrains.team/maven/p/kt/bootstrap",
+    "packages.jetbrains.team/maven/p/kt/experimental"
   ],
   "kotlin-jps-plugin": {
-    "version": "2.3.20-RC2",
-    "hash": "sha256-qg6E1xPElwErnQ2r1wYGH8TXg3B+ROasagTpXdRBG8c="
+    "version": "2.4.21-RC",
+    "hash": "sha256-n1cXPW4d6kI0WqlYyq1Tk2EzG2O6bNzYtrhv490ZqEk="
   }
 }
