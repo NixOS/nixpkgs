@@ -95,6 +95,8 @@ in
 
     baseUrl = mkOption {
       type = types.str;
+      default = "https://${cfg.virtualHost}";
+      defaultText = lib.literalExpression ''"https://''${config.services.freshrss.virtualHost}"'';
       description = "Default URL for FreshRSS.";
       example = "https://freshrss.example.com";
     };
