@@ -13,12 +13,36 @@
   zstd,
   nixosTests,
   nix-update-script,
+  runCommand,
   provider ? [ ],
 }:
 symlinkJoin (
   finalAttrs:
   let
     inherit (finalAttrs) version;
+
+    # Upstream embeds this file at host compile time (rosec-wasm/build.rs).
+    # Paths are the provider outputs themselves: discovery scans those
+    # directories, and trust is the exact path plus both file hashes.
+    # symlinkJoin would present a different path, which would fail closed.
+    packagedProvidersManifest = runCommand "rosec-packaged-providers.json" { } ''
+      set -eu
+      {
+        echo '['
+        ${lib.concatMapStringsSep "\n        echo ','\n" (p: ''
+          wasm="${p}/lib/rosec/providers/${p.rosecWasmFile}"
+          policy="$wasm.policy.toml"
+          test -f "$wasm"
+          test -f "$policy"
+          wasm_sha256=$(sha256sum "$wasm" | cut -d' ' -f1)
+          policy_sha256=$(sha256sum "$policy" | cut -d' ' -f1)
+          printf '  {"path":"%s","wasm_sha256":"%s","policy_sha256":"%s"}' \
+            "$wasm" "$wasm_sha256" "$policy_sha256"
+        '') provider}
+        echo
+        echo ']'
+      } > "$out"
+    '';
 
     src = fetchFromGitHub {
       owner = "jmylchreest";
@@ -67,6 +91,9 @@ symlinkJoin (
         stdenv.cc.cc.lib
         zstd
       ];
+      env = lib.optionalAttrs (provider != [ ]) {
+        ROSEC_PACKAGED_PROVIDERS = packagedProvidersManifest;
+      };
 
       preCheck = ''
         # 0.0.40 tests spawn dbus-daemon, which opens the compiled-in
