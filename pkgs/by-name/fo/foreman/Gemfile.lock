@@ -2,6 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     foreman (0.87.2)
+    ostruct (0.6.3)
 
 PLATFORMS
   aarch64-darwin
@@ -12,6 +13,7 @@ PLATFORMS
 
 DEPENDENCIES
   foreman
+  ostruct
 
 BUNDLED WITH
    2.2.20
