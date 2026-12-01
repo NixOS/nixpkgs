@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mail-parser";
-  version = "4.10.0";
+  version = "4.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SpamScope";
     repo = "mail-parser";
     tag = finalAttrs.version;
-    hash = "sha256-eiLnNTkBanoJkBthOLsblL0VEWNUKtGV1c2obMuUXJA=";
+    hash = "sha256-UFYAXQLBQBy5iHgg6/drbu3W1IvJGGsh2gudu0UDp/w=";
   };
 
   postPatch = ''
