@@ -2199,6 +2199,16 @@ builtins.intersectAttrs super {
     libremidi
     ;
 
+  # Prefer using pkg-config to find system libs
+  PortMidi = lib.pipe super.PortMidi [
+    (disableCabalFlag "vendoredC")
+    # Use pkg-config
+    (enableCabalFlag "pkgConfig")
+    (overrideCabal (drv: {
+      libraryPkgconfigDepends = drv.libraryPkgconfigDepends or [ ] ++ drv.librarySystemDepends;
+    }))
+  ];
+
   webkit2gtk3-javascriptcore = lib.pipe super.webkit2gtk3-javascriptcore [
     (addBuildDepend pkgs.libxtst)
     (addBuildDepend pkgs.lerc)
