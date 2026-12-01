@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sagemaker-mlflow";
-  version = "0.5.0";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "sagemaker-mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nSI1BGJ2hhzuHxnGjElDuPpuc2rRn2mX5+s4ZSuZna0=";
+    hash = "sha256-mMhpgAdSLZ+k2c6UjOVGs7GgJTtVtBhLT3/4ULNHIWU=";
   };
 
   # AssertionError: sagemaker_mlflow version is dev - 0.5.0.dev1
