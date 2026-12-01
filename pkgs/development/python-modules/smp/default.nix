@@ -2,10 +2,10 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
+  hatch-vcs,
+  hatchling,
   cbor2,
   crcmod,
-  eval-type-backport,
   pydantic,
   pyprojectVersionPatchHook,
   pytestCheckHook,
@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "smp";
-  version = "4.1.0";
+  version = "4.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "JPHutchins";
     repo = "smp";
     tag = version;
-    hash = "sha256-RjecTnMYNcJeD7wqq4FkwRvEgTn5V/RwMfOjf2dqQ+U=";
+    hash = "sha256-rUHRV42tbsCi0gQ0ZU5ArJeo4zPzBHv2uHKf54P5A4s=";
   };
 
   nativeBuildInputs = [
@@ -28,18 +28,14 @@ buildPythonPackage rec {
   ];
 
   build-system = [
-    poetry-core
+    hatch-vcs
+    hatchling
   ];
 
   dependencies = [
     cbor2
     crcmod
-    eval-type-backport
     pydantic
-  ];
-
-  pythonRelaxDeps = [
-    "cbor2"
   ];
 
   nativeCheckInputs = [
