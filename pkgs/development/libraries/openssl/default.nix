@@ -538,8 +538,8 @@ in
   };
 
   openssl_4_0 = common {
-    version = "4.0.3";
-    hash = "sha256-MltcgGFnwTtAsf/q3+AkgZfADszEzxI+weKNLS/SFtk=";
+    version = "4.0.4";
+    hash = "sha256-iCJOqK2x4YAkZeLJCV3sx6uLRLVbm89zR0W/wqz6TNI=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
