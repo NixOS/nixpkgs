@@ -15,6 +15,7 @@
   libxinerama,
   libxrandr,
   libxtst,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -95,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       runHook postInstall
     '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Ursa Major Stargate 323 reverb plugin";
