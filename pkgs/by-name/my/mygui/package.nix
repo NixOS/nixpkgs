@@ -78,8 +78,5 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ sigmasquadron ];
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
-
-    # error: implicit instantiation of undefined template 'std::char_traits'
-    badPlatforms = lib.platforms.darwin;
   };
 })
