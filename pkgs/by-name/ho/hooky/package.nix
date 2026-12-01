@@ -1,14 +1,11 @@
 {
   lib,
   haskell,
+  haskellPackages,
   fetchFromGitHub,
 }:
 
 let
-  # Explicitly pin hooky to use a fixed GHC version.
-  # Must match the GHC version in stack.yaml
-  haskellPackages = haskell.packages.ghc912;
-
   # TODO: Remove when hackage2nix is regenerated and `haskellPackages`
   # contains `hooky`
   hookyDrv =
@@ -77,9 +74,13 @@ let
       mainProgram = "hooky";
     };
 
-  haskellPackagesForHooky = haskellPackages.extend (
-    final: prev: {
+  haskellPackagesForHooky = haskellPackages.override {
+    overrides = final: prev: {
       hooky = final.callPackage hookyDrv { };
+
+      # Contains a bug fix that is easily triggerable by hooky. Could be used
+      # by other packages too, but kept local to hooky until it's merged
+      # upstream.
       concurrent-output =
         let
           rev = "a40a4d16e7836b56a682779c1ac6882739ba6a9b";
@@ -93,8 +94,8 @@ let
             hash = "sha256-tom9+n6VYTzhf4XlIsUlgZz4yfa8Pe45oSiiwEevrsI=";
           };
         } prev.concurrent-output;
-    }
-  );
+    };
+  };
 in
 
 haskell.lib.compose.justStaticExecutables haskellPackagesForHooky.hooky
