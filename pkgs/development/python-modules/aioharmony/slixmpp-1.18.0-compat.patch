@@ -1,0 +1,22 @@
+diff --git a/src/aioharmony/hubconnector_xmpp.py b/src/aioharmony/hubconnector_xmpp.py
+index 4c67362..0118c2b 100644
+--- a/src/aioharmony/hubconnector_xmpp.py
++++ b/src/aioharmony/hubconnector_xmpp.py
+@@ -454,7 +454,7 @@ def message_received(event):
+         # Register our callback.
+         self.register_handler(
+             Callback(
+-                "Listener",
++                "ListenerIq",
+                 MatchXPath(f"{{{self.default_ns}}}iq/{{{DEFAULT_NS}}}oa"),
+                 message_received,
+             )
+@@ -462,7 +462,7 @@ def message_received(event):
+ 
+         self.register_handler(
+             Callback(
+-                "Listener",
++                "ListenerEvent",
+                 MatchXPath(f"{{{self.default_ns}}}message/{{{DEFAULT_NS}}}event"),
+                 message_received,
+             )
