@@ -10,11 +10,11 @@
 appimageTools.wrapType2 (finalAttrs: {
 
   pname = "zettlr";
-  version = "4.10.0";
+  version = "4.11.0";
 
   src = fetchurl {
     url = "https://github.com/Zettlr/Zettlr/releases/download/v${finalAttrs.version}/Zettlr-${finalAttrs.version}-x86_64.appimage";
-    hash = "sha256-v290WMI3eBjV1O0AinIcKVvsLCXVcM+PVNBT+IGVCPw=";
+    hash = "sha256-6bVAbWLiyeX+862wkod2adhJ0Wohc3XE4XNs+ceqm9c=";
   };
 
   extraPkgs = pkgs: [
