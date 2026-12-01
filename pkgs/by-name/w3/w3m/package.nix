@@ -65,10 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
     # the correct paths.
     PERL = "${perl}/bin/perl";
     MAN = "${man}/bin/man";
-
-    # for w3mimgdisplay
-    # see: https://bbs.archlinux.org/viewtopic.php?id=196093
-    LIBS = lib.optionalString x11Support "-lX11";
   };
 
   makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
@@ -105,15 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/libexec/w3m/w3mimgdisplay $out/bin
   '';
 
-  hardeningDisable = [ "format" ];
-
   configureFlags = [
     "--sysconfdir=/etc"
     "--with-ssl=${openssl.dev}"
     "--with-gc=${boehmgc.dev}"
-    # The code won't compile in c23 mode.
-    # https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters
-    "CFLAGS=-std=gnu17"
   ]
   ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
     "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
