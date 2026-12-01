@@ -2,9 +2,11 @@
   lib,
   stdenv,
   fetchFromSourcehut,
+  bashNonInteractive,
   ncurses,
   boehmgc,
   gettext,
+  libintl,
   zlib,
   sslSupport ? true,
   openssl,
@@ -46,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "w3m";
   version = "0.5.6";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromSourcehut {
     owner = "~rkta";
     repo = "w3m";
@@ -82,8 +87,11 @@ stdenv.mkDerivation (finalAttrs: {
     updateAutotoolsGnuConfigScriptsHook
   ];
   buildInputs = [
+    # for patchShebangs of w3mdict.cgi
+    bashNonInteractive
     ncurses
     boehmgc
+    libintl
     zlib
   ]
   ++ lib.optional sslSupport openssl
