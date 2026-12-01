@@ -12,6 +12,7 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "flatbuddy";
   version = "0.1.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tulilirockz";
