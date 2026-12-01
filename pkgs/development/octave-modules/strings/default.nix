@@ -1,6 +1,5 @@
 {
   buildOctavePackage,
-  stdenv,
   lib,
   fetchFromGitHub,
   pkg-config,
@@ -59,7 +58,5 @@ buildOctavePackage rec {
     ];
     maintainers = with lib.maintainers; [ ravenjoad ];
     description = "Additional functions for manipulation and analysis of strings";
-    # Some pcre symbols claimed to be missing
-    broken = stdenv.hostPlatform.isDarwin;
   };
 }
