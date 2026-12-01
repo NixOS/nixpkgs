@@ -27,6 +27,13 @@
         libjpeg
       ];
 
+      # 3.1 added a Darwin branch to autogen.sh that requires Homebrew's
+      # glibtoolize; the libtool package provides it as libtoolize
+      postPatch = previousAttrs.postPatch + ''
+        substituteInPlace autogen.sh \
+          --replace-fail 'version_compare glibtoolize' 'version_compare libtoolize'
+      '';
+
       disabledTests = previousAttrs.disabledTests ++ [
         # Need /dev/spandsp, like pseudo_terminal_tests
         "sprt_tests"
