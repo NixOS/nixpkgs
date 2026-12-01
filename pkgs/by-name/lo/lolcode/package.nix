@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
       whose keywords are LOLspeak.
     '';
     license = lib.licenses.gpl3;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.quinnputer ];
     mainProgram = "lolcode-lci";
     platforms = lib.platforms.unix;
   };
