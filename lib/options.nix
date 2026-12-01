@@ -138,6 +138,11 @@ rec {
     :::
   */
   mkOption =
+    let
+      markAsOption = {
+        _type = "option";
+      };
+    in
     {
       default ? null,
       defaultText ? null,
@@ -150,7 +155,7 @@ rec {
       visible ? null,
       readOnly ? null,
     }@attrs:
-    attrs // { _type = "option"; };
+    attrs // markAsOption;
 
   /**
     Creates an option declaration with a default value of `false`, and can be defined to `true`.
