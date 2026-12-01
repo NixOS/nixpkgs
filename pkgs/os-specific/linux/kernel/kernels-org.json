@@ -10,8 +10,8 @@
         "lts": true
     },
     "5.15": {
-        "version": "5.15.226",
-        "hash": "sha256:06wy544qw2vl9bg134sj0yq5v6k906hlvp5151crp562dvihkf8q",
+        "version": "5.15.227",
+        "hash": "sha256:1znmkfyfdwjb1ks760034zxgf7jnxm3zfcclnj72d38f14jcarp8",
         "lts": true
     },
     "5.10": {
