@@ -259,6 +259,8 @@ in
 
         apfs = callPackage ../os-specific/linux/apfs { };
 
+        aws-neuronx = callPackage ../os-specific/linux/aws-neuronx { };
+
         ax99100 = callPackage ../os-specific/linux/ax99100 { };
 
         batman_adv = callPackage ../os-specific/linux/batman-adv { };
@@ -527,7 +529,7 @@ in
 
         virtio_vmmci = callPackage ../os-specific/linux/virtio_vmmci { };
 
-        virtualbox = callPackage ../os-specific/linux/virtualbox { };
+        virtualbox = callPackage ../by-name/vi/virtualbox/kernel.nix { };
 
         virtualboxGuestAdditions = callPackage ../by-name/vi/virtualbox/guest-additions { };
 

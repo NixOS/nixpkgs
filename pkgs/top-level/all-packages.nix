@@ -3395,6 +3395,7 @@ with pkgs;
   openjfx17 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "17"; };
   openjfx21 = openjfx;
   openjfx25 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "25"; };
+  openjfx27 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "27"; };
 
   openjdk8-bootstrap = javaPackages.compiler.openjdk8-bootstrap;
   openjdk8 = javaPackages.compiler.openjdk8;
@@ -3425,6 +3426,11 @@ with pkgs;
   openjdk25_headless = javaPackages.compiler.openjdk25.headless;
   jdk25 = openjdk25;
   jdk25_headless = openjdk25_headless;
+
+  openjdk27 = javaPackages.compiler.openjdk27;
+  openjdk27_headless = javaPackages.compiler.openjdk27.headless;
+  jdk27 = openjdk27;
+  jdk27_headless = openjdk27_headless;
 
   # default JDK
   jdk = jdk21;
@@ -3458,6 +3464,14 @@ with pkgs;
         jdk = jdk25;
         jdkOnBuild = buildPackages.jdk25;
       };
+      jre27_minimal =
+        (callPackage ../development/compilers/openjdk/jre.nix {
+          jdk = jdk27;
+          jdkOnBuild = buildPackages.jdk27;
+        }).overrideAttrs
+          {
+            __structuredAttrs = true;
+          };
       jre_minimal = callPackage ../development/compilers/openjdk/jre.nix {
         jdkOnBuild = buildPackages.jdk;
       };
@@ -3466,6 +3480,7 @@ with pkgs;
     jre17_minimal
     jre21_minimal
     jre25_minimal
+    jre27_minimal
     jre_minimal
     ;
 
@@ -4356,20 +4371,14 @@ with pkgs;
   electron-source = callPackage ../development/tools/electron { };
 
   inherit (callPackages ../development/tools/electron/binary { })
-    electron_39-bin
-    electron_40-bin
     electron_41-bin
-    electron_42-bin
     electron_43-bin
     electron_44-bin
     electron_45-bin
     ;
 
   inherit (callPackages ../development/tools/electron/chromedriver { })
-    electron-chromedriver_39
-    electron-chromedriver_40
     electron-chromedriver_41
-    electron-chromedriver_42
     electron-chromedriver_43
     electron-chromedriver_44
     electron-chromedriver_45
@@ -4392,10 +4401,7 @@ with pkgs;
           });
       in
       {
-        electron_39 = electron_39-bin;
-        electron_40 = electron_40-bin;
         electron_41 = electron_41-bin;
-        electron_42 = electron_42-bin;
         electron_43 = getElectronPkg {
           src = electron-source.electron_43;
           bin = electron_43-bin;
@@ -4410,10 +4416,7 @@ with pkgs;
         };
       }
     )
-    electron_39
-    electron_40
     electron_41
-    electron_42
     electron_43
     electron_44
     electron_45

@@ -51,13 +51,14 @@
   vulkan-loader,
   spirv-headers,
   ninja,
+  nixosTests,
 }:
 
 let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
-  buildNumber = "12359";
-  buildCommit = "b1b770d";
+  buildNumber = "12774";
+  buildCommit = "1715275";
 
   # It's necessary to consistently use backendStdenv when building with CUDA support,
   # otherwise we get libstdc++ errors downstream.
@@ -161,8 +162,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "fortify3"
   ];
 
-  npmRoot = "ui/lib/ui";
-  npmDepsHash = "sha256-lKvSNPTG1Mh0Z+zC4yKhS/spZH+oz4BnznwhCqhrREE=";
+  npmRoot = "ui/apps/chat";
+  npmDepsHash = "sha256-5NCbd2NT4xSo5dCaLndj/FVorm82fUN3iv1BTwurMy4=";
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
@@ -175,7 +176,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     pushd ${finalAttrs.npmRoot}
-    substituteInPlace package.json --replace-fail " && publint" ""
     LLAMA_BUILD_NUMBER=${buildNumber} npm run build
     popd
   '';
@@ -273,6 +273,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = ./update.sh;
+  passthru.tests.nixos = nixosTests.llama-cpp;
 
   meta = {
     description =

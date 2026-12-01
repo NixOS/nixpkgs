@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "flix";
-  version = "0.80.0";
+  version = "0.81.0";
 
   src = fetchurl {
     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
-    sha256 = "sha256-Dp3sHpMHGtpeq6Lhh0mfCIC1dOfk72KTfW8xxmHB/aA=";
+    sha256 = "sha256-itwg1g4qYieqFneCRIAy6xeoe1WRr3pAwY8yiXMsm3Q=";
   };
 
   dontUnpack = true;

@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bosch-shc-camera-client";
-  version = "0.7.0";
+  version = "0.8.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mosandlt";
     repo = "bosch-shc-camera-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bvDnTmQSNK4uoCljQzeIiFMBCNi9crH1O1cKsKQuZsE=";
+    hash = "sha256-xWRWLo0lHmli4FTLiVbRqBMoGZIgifnUzJSrbsspDKs=";
   };
 
   build-system = [ hatchling ];
