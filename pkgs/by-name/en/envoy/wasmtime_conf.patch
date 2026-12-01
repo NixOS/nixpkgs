@@ -1,0 +1,11 @@
+--- /dev/null
++++ b/crates/c-api/include/wasmtime/conf.h
+@@ -0,0 +1,8 @@
++#ifndef WASMTIME_CONF_H
++#define WASMTIME_CONF_H
++
++#define WASMTIME_FEATURE_CRANELIFT
++#define WASMTIME_FEATURE_COMPILER
++#define WASMTIME_FEATURE_GC
++
++#endif // WASMTIME_CONF_H
