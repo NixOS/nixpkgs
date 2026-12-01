@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "runs-on-cli";
-  version = "3.6.2";
+  version = "3.7.0";
 
   src = fetchFromGitHub {
     owner = "runs-on";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mxAm2zAO7voX9gPuIcFrnk4PC5tNFeOUzW+dp8Z8c74=";
+    hash = "sha256-yDp191Jm0VVSypQunraPkt+DT6eNZmDk1+1iz2kkguI=";
   };
 
   __structuredAttrs = true;
