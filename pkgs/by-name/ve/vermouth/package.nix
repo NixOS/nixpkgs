@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vermouth";
-  version = "2.8.0";
+  version = "2.9.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "dekomote";
     repo = "vermouth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8WPiyrTbPHX5EGFCAqDIKJtzjuUeTDwN9lXltJJbZfc=";
+    hash = "sha256-5EZMNeu0CbLetsCTjwf5qXPscCZ10p5HIlSpNFQ63tg=";
   };
 
   nativeBuildInputs = [
