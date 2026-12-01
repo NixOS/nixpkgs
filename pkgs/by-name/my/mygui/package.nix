@@ -75,7 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://mygui.info/";
     changelog = "https://github.com/MyGUI/mygui/releases/tag/MyGUI${finalAttrs.version}";
     description = "Library for creating GUIs for games and 3D applications";
-    maintainers = with lib.maintainers; [ sigmasquadron ];
+    maintainers = with lib.maintainers; [
+      sigmasquadron
+      iedame
+    ];
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
   };
