@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dayon";
-  version = "19.0.1";
+  version = "19.0.2";
 
   src = fetchFromGitHub {
     owner = "RetGal";
     repo = "dayon";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-pEaf6sKr2no9+XiGSPM0cYzWvmHKrJQS+dXRJYqnPVs=";
+    hash = "sha256-wYSED50txxpND4ue8CRotOBHpcnkuulMIgqAw5i7CPQ=";
   };
 
   nativeBuildInputs = [
