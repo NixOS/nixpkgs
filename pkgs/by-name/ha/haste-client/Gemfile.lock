@@ -8,12 +8,14 @@ GEM
       json
     json (2.5.1)
     multipart-post (2.1.1)
+    ostruct (0.6.3)
 
 PLATFORMS
   ruby
 
 DEPENDENCIES
   haste
+  ostruct
 
 BUNDLED WITH
    2.1.4
