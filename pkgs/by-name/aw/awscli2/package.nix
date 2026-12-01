@@ -220,7 +220,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   dontCheckPythonMetadata = true;
 
   meta = {
-    description = "Unified tool to manage your AWS services";
+    description = "Unified tool to manage your AWS services (AWS CLI v2)";
     homepage = "https://aws.amazon.com/cli/";
     changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.version}/CHANGELOG.rst";
     license = lib.licenses.asl20;
