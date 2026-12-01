@@ -11,12 +11,12 @@
   yarnConfigHook,
 }:
 let
-  version = "6.1.0";
+  version = "6.1.1";
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "docs";
     tag = "v${version}";
-    hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
+    hash = "sha256-dWVDTuvg/JRPCCLFJyVFO2997nR2tjPdSoj19qJCGJE=";
   };
 
   mail-templates = stdenv.mkDerivation {
