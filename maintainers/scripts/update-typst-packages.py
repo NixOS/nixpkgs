@@ -17,6 +17,7 @@ from string import punctuation
 from packaging.version import Version
 from urllib import request
 from collections import OrderedDict
+from graphlib import TopologicalSorter, CycleError
 
 
 class TypstPackage:
@@ -130,6 +131,19 @@ class TypstPackage:
         ) | (dict(homepage=self.repo) if self.repo else dict())
 
 
+def find_dependency_cycle(packages):
+    graph = {
+        TypstPackage.package_name_full(pname, version): attrs["typstDeps"]
+        for pname, versions in packages.items()
+        for version, attrs in versions.items()
+    }
+    try:
+        TopologicalSorter(graph).prepare()
+    except CycleError as e:
+        return e.args[1]
+    return None
+
+
 def generate_typst_packages(preview_dir, output_file):
     package_tree = dict()
 
@@ -155,30 +169,35 @@ def generate_typst_packages(preview_dir, output_file):
                 except tomli.TOMLDecodeError:
                     print("Invalid typst.toml:", package_version_dir)
 
+    def generate_package(pname, package_subtree):
+        sorted_keys = sorted(package_subtree.keys(), key=Version, reverse=True)
+        print(f"Generating metadata for {pname}")
+        version_set = OrderedDict(
+            (k, a)
+            for k, a in [(k, package_subtree[k].to_attrs()) for k in sorted_keys]
+            if a is not None
+        )
+        return {pname: version_set} if len(version_set) > 0 else {}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=100) as executor:
+        sorted_packages = sorted(package_tree.items(), key=lambda x: x[0])
+        futures = list()
+        for pname, psubtree in sorted_packages:
+            futures.append(executor.submit(generate_package, pname, psubtree))
+        packages = OrderedDict(
+            (package, subtree)
+            for future in futures
+            for package, subtree in future.result().items()
+        )
+
+    cycle = find_dependency_cycle(packages)
+    if cycle:
+        print("Dependency cycle detected:", " -> ".join(cycle))
+        exit(1)
+
+    print(f"Writing metadata... to {output_file}")
     with open(output_file, "wb") as typst_packages:
-
-        def generate_package(pname, package_subtree):
-            sorted_keys = sorted(package_subtree.keys(), key=Version, reverse=True)
-            print(f"Generating metadata for {pname}")
-            version_set = OrderedDict(
-                (k, a)
-                for k, a in [(k, package_subtree[k].to_attrs()) for k in sorted_keys]
-                if a is not None
-            )
-            return {pname: version_set} if len(version_set) > 0 else {}
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=100) as executor:
-            sorted_packages = sorted(package_tree.items(), key=lambda x: x[0])
-            futures = list()
-            for pname, psubtree in sorted_packages:
-                futures.append(executor.submit(generate_package, pname, psubtree))
-            packages = OrderedDict(
-                (package, subtree)
-                for future in futures
-                for package, subtree in future.result().items()
-            )
-            print(f"Writing metadata... to {output_file}")
-            tomli_w.dump(packages, typst_packages)
+        tomli_w.dump(packages, typst_packages)
 
 
 def main(args):
