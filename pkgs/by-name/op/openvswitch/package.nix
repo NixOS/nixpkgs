@@ -13,6 +13,7 @@
   installShellFiles,
   iproute2,
   libcap_ng,
+  libbpf,
   libpcap,
   libtool,
   makeWrapper,
@@ -79,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (lib.optionals withDPDK [
     dpdk
+    libbpf
     numactl
     libpcap
   ]);
