@@ -122,9 +122,6 @@ in
       }
     ];
 
-    # The upstream oneshot has no timeout and can otherwise block boot indefinitely.
-    systemd.services.tailscale-wait-online.serviceConfig.TimeoutStartSec = lib.mkDefault "90s";
-
     systemd.services.tailscale-serve = {
       description = "Tailscale Serve Configuration";
 
