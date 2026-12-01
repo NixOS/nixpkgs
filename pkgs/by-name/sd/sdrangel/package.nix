@@ -8,6 +8,9 @@
   cm256cc,
   cmake,
   codec2,
+  config,
+  cudaSupport ? config.cudaSupport,
+  cudaPackages,
   dab_lib,
   dsdcc,
   faad2,
@@ -65,7 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     qt6.wrapQtAppsHook
-  ];
+  ]
+  ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
 
   buildInputs = [
     airspy
@@ -117,7 +121,8 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qtwayland
     qt6Packages.qtwebengine
   ]
-  ++ lib.optionals withSDRplay [ sdrplay ];
+  ++ lib.optionals withSDRplay [ sdrplay ]
+  ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
 
   cmakeFlags = [
     (lib.cmakeFeature "APT_DIR" aptdec.outPath)
