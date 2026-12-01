@@ -7,7 +7,7 @@
   inter,
   makeWrapper,
   nixosTests,
-  nodejs,
+  nodejs_26,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -23,6 +23,7 @@
 }:
 let
   pnpm = pnpm_12;
+  nodejs = nodejs_26;
 
   sources = lib.importJSON ./sources.json;
 
