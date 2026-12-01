@@ -85,7 +85,6 @@ buildPythonPackage rec {
     mainProgram = "cocotb-config";
     homepage = "https://github.com/cocotb/cocotb";
     license = lib.licenses.bsd3;
-    broken = stdenv.hostPlatform.isDarwin;
     maintainers = with lib.maintainers; [
       matthuszagh
       jleightcap
