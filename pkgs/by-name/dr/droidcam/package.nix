@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "droidcam";
-  version = "2.1.7";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "dev47apps";
     repo = "droidcam-linux-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W9C6OPv/6KbIINPpSix3XM2rUnaFAcQTucBdZ40Mbx4=";
+    hash = "sha256-vR4DLsdgicZWoBf3mjfwKOiyeFu2LCVtOGnON3nuIhs=";
   };
 
   nativeBuildInputs = [
