@@ -74,17 +74,31 @@ let
     ]
     ++ lib.optionals waylandSupport [ wayland ];
 
+    # Warp cannot update itself inside the Nix store. Pinning every release
+    # channel to the packaged version hides the "unable to perform the update" banner.
+    channelVersions =
+      let
+        packaged.version = "v${finalAttrs.version}";
+      in
+      builtins.toJSON {
+        stable = packaged;
+        preview = packaged;
+        dev = packaged;
+      };
+
     installPhase = ''
       runHook preInstall
 
       mkdir $out
       cp -r opt usr/* $out
 
-    ''
-    + lib.optionalString waylandSupport ''
-      wrapProgram $out/bin/warp-terminal --set WARP_ENABLE_WAYLAND 1
-    ''
-    + ''
+      mkdir -p $out/share/warp-terminal
+      echo "$channelVersions" > $out/share/warp-terminal/channel_versions.json
+
+      wrapProgram $out/bin/warp-terminal \
+        --set-default WARP_CHANNEL_VERSIONS_PATH $out/share/warp-terminal/channel_versions.json \
+        ${lib.optionalString waylandSupport "--set WARP_ENABLE_WAYLAND 1"}
+
       runHook postInstall
     '';
 
