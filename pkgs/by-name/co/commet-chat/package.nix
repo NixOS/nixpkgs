@@ -1,11 +1,17 @@
 {
   lib,
-  flutter341,
+  flutter347,
   stdenv,
   fetchFromGitHub,
-  fetchzip,
+  rustPlatform,
+  writeText,
+  pkg-config,
+  cmake,
 
   webkitgtk_4_1,
+  gtk3,
+  libxkbcommon,
+  wayland,
   mimalloc,
   keybinder3,
 
@@ -13,30 +19,17 @@
   libdovi,
   libdvdcss,
   libunwind,
-
-  libgbm,
-  libdrm,
 }:
 
 let
-  libwebrtcRpath = lib.makeLibraryPath [
-    libgbm
-    libdrm
-  ];
-  libwebrtc = fetchzip {
-    url = "https://github.com/flutter-webrtc/flutter-webrtc/releases/download/v1.2.0/libwebrtc.zip";
-    hash = "sha256-i4LRG44f//SDIOl072yZavkYoTZdiydPZndeOm6/fBM=";
-  };
-in
-flutter341.buildFlutterApplication (finalAttrs: {
   pname = "commet-chat";
-  version = "0.4.2+hotfix.2";
+  version = "0.5.2";
 
   src = fetchFromGitHub {
     owner = "commetchat";
     repo = "commet";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-Pf+JeVuTPxpufcx/whn8RVcYp1e69CJBFzyZaQ8I5RQ=";
+    tag = "v${version}";
+    hash = "sha256-haJhHPUOAC/S7NGK4u3X0gPBHhKJ7kuiZY7sUJp1JUk=";
     fetchSubmodules = true;
     leaveDotGit = true;
 
@@ -47,25 +40,71 @@ flutter341.buildFlutterApplication (finalAttrs: {
       find $out -name .git -print0 | xargs -0 rm -rf
     '';
   };
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit pname version src;
+
+    sourceRoot = src.name;
+
+    hash = "sha256-s/+S8xY6mCYEoexazpOmUXRQEw89Bk6muHasQxuVjKg=";
+  };
+
+  rustDep = rustPlatform.buildRustPackage {
+    inherit pname version src;
+
+    sourceRoot = "${src.name}/rust/rust";
+
+    inherit cargoDeps;
+
+    prePatch = ''
+      cp ../../Cargo.lock Cargo.lock
+    '';
+
+    env.CARGO_TARGET_DIR = "target";
+
+    nativeBuildInputs = [
+      pkg-config
+      cmake
+    ];
+
+    buildInputs = [
+      webkitgtk_4_1
+      gtk3
+      libxkbcommon
+      wayland
+    ];
+
+    passthru.libraryPath = "lib/librust_lib_commet.so";
+  };
+
+  fakeCargokitCmake = writeText "FakeCargokit.cmake" ''
+    function(apply_cargokit target manifest_dir lib_name any_symbol_name)
+      set("''${target}_cargokit_lib" ${rustDep}/${rustDep.passthru.libraryPath} PARENT_SCOPE)
+    endfunction()
+  '';
+in
+flutter347.buildFlutterApplication (finalAttrs: {
+  inherit pname version src;
+
   sourceRoot = "${finalAttrs.src.name}/commet";
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   gitHashes = {
     calendar_view = "sha256-tGAMK89VsgqfKQy+t8x5zl6dbQEf5h4HxSUR8crB1oM=";
+    desktop_drop = "sha256-fbXnscVwUsIrVwNhAOwHKedskIxg+VNYqTTejGTwQzo=";
     desktop_webview_window = "sha256-EOh5QoOuAxiYn0IcdxY7taN2Twu8GshY9zAoGCztPnA=";
     dynamic_color = "sha256-4zSTiXplkBjtPtzssj3VaHTVo9YlYKNTMLgBIM5MMe4=";
     flutter_highlighter = "sha256-Y84Besir3gu1RnQt9YoE0GyIJLLZ6H0Kki/Wf6z6QMg=";
     flutter_html = "sha256-576KYoYB4sZeavcAS8V5rjDG9hezYlN2Q4zlyvBOouw=";
     flutter_local_notifications = "sha256-AgvvFoJgos/gsTwcLGX/CxbHauWiH3OHksqtF0Dauuw=";
     flutter_local_notifications_linux = "sha256-AgvvFoJgos/gsTwcLGX/CxbHauWiH3OHksqtF0Dauuw=";
-    markdown = "sha256-2rEMNJM9Vy7LrFLt30/Z3pyqERTYJei9D3mgOAAvVPg=";
-    matrix = "sha256-PB7xjulxmV2jE0WGVG116T50BrT3G5LsdLreR1cJTPI=";
-    matrix_dart_sdk_drift_db = "sha256-2sSN2TcPAPVdEm3NXpZyWlPvArNn2CWnPph5Vz48KQ8=";
-    receive_intent = "sha256-wGIOZRH4O3a44I8zG5Q1hCwn4SMuTWB7i9wtGSLZWeQ=";
-    signal_sticker_api = "sha256-VdEE3Bt8gpfUpxxYSz5319YEL49Eh+loO+ZipI1DoyA=";
-    starfield = "sha256-ebVRyVkyLfHCC6EBmx5evXL1U71S3tgCMo1yLWlIcw4=";
     launcher_entry = "sha256-T/zQRvY6jOKroMrhVwBtsoSm2xCFjOd5jsJC0PA4cpc=";
+    markdown = "sha256-2rEMNJM9Vy7LrFLt30/Z3pyqERTYJei9D3mgOAAvVPg=";
+    matrix = "sha256-YEtP8n557pm0nNv3zHXIjLJCUG21PA8U7uPPpzxm0YY=";
+    matrix_dart_sdk_drift_db = "sha256-TiBswdWhJRPN3SnQKnzhuzPga+t9AMJajSOd7j4XU64=";
+    signal_sticker_api = "sha256-L00iG1Qf0x0S3RvUfHle0XOINnp2fdAH46hwu8WREeY=";
+    starfield = "sha256-ebVRyVkyLfHCC6EBmx5evXL1U71S3tgCMo1yLWlIcw4=";
   };
 
   buildInputs = [
@@ -80,32 +119,28 @@ flutter341.buildFlutterApplication (finalAttrs: {
   ]
   ++ mpv-unwrapped.buildInputs;
 
-  env.NIX_LDFLAGS = "-rpath-link ${libwebrtcRpath}";
   env.COMMET_PROD = 1;
 
   targetFlutterPlatform = "linux";
 
   customSourceBuilders = {
-    # fixme: once commet-chat updates to flutter_webrtc >= 1.5 (in the next releases),
-    #        this can be removed, tho you'll need to update the libwebrtc-info.json file
-    flutter_webrtc =
+    rust_lib_commet =
       { version, src, ... }:
       stdenv.mkDerivation {
-        pname = "flutter_webrtc";
+        pname = "rust_lib_commet";
         inherit version src;
         inherit (src) passthru;
 
         postPatch = ''
-          substituteInPlace third_party/CMakeLists.txt \
-            --replace-fail "\''${CMAKE_CURRENT_LIST_DIR}/downloads/libwebrtc.zip" ${libwebrtc}
-            ln -s ${libwebrtc} third_party/libwebrtc
+          pushd ${src.passthru.packageRoot}
+          cp ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
+          popd
         '';
 
         installPhase = ''
           runHook preInstall
 
-          mkdir $out
-          cp -r ./* $out/
+          cp -r . "$out"
 
           runHook postInstall
         '';
@@ -153,8 +188,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
 
     mkdir -p $out/share/icons
     cp -r linux/debian/usr/share/icons/hicolor $out/share/icons/hicolor
-
-    patchelf --add-rpath ${libwebrtcRpath} $out/app/commet-chat/lib/libwebrtc.so
   '';
 
   meta = {
