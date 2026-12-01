@@ -36,6 +36,7 @@
   gvfs,
   libheif,
   libgphoto2,
+  ffmpeg_9,
   glib-networking,
   nodejs_24,
   npmHooks,
@@ -46,16 +47,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rapidraw";
-  version = "1.7.1";
+  version = "1.7.2";
 
   src = fetchFromGitHub {
     owner = "CyberTimon";
     repo = "RapidRAW";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+C6L/1Yo7hqDw5dLso96UvjFUkt27R0+B6DwN/otnsk=";
+    hash = "sha256-mKxYpq8Z+DFyLt8TQtyRhJScDZgRxoUZBSELYaoXHSg=";
   };
 
-  cargoHash = "sha256-EuR0faese+x90Pc4Fu4rsXc+zLeUdqZGnJuj8sRA2co=";
+  cargoHash = "sha256-JRq7IdNsrL+vpVP23Q/ONDFgBVm4T+79+DbW/OaVYB8=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
@@ -124,7 +125,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Patch out required runtime dependencies to avoid downloading them during the build
     # onnxruntime is correctly linked during postInstall
     substituteInPlace src-tauri/build.rs \
-      --replace-fail 'runtime_libraries(&target_os, &target_arch)' 'Vec::<(&str, &str, &str)>::new()'
+      --replace-fail 'runtime_libraries(&target_os, &target_arch)' 'Vec::<(&str, &str, &str)>::new()' \
+      --replace-fail 'ensure_ffmpeg(&target_os, &target_arch, &dest_dir);' ' '
   '';
 
   tauriBuildFlags = [
@@ -160,11 +162,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     lib.optionalString stdenv.hostPlatform.isLinux ''
       wrapGApp $out/bin/rapidraw \
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
-        --set ORT_STRATEGY "system"
+        --set ORT_STRATEGY "system" \
+        --set RAPIDRAW_FFMPEG_DIR "${lib.getLib ffmpeg_9}/lib"
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       wrapGApp "$out/Applications/RapidRAW.app/Contents/MacOS/rapidraw" \
-        --set ORT_STRATEGY "system"
+        --set ORT_STRATEGY "system" \
+        --set RAPIDRAW_FFMPEG_DIR "${lib.getLib ffmpeg_9}/lib"
     '';
 
   passthru.updateScript = nix-update-script { };
