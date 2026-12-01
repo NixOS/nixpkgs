@@ -10,6 +10,7 @@
   yarnConfigHook,
   nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
+  enablePlugins ? false,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}";
@@ -44,10 +45,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     vendorHash = "sha256-dljZJ800563NHufyXrJfD/TLGRtyVrc0LYQp1Cr7eRY=";
   };
 
-  patches = [
-    # Disable plugin page until support was added in NixOS module
-    ./disable-plugin-page.patch
-  ];
+  # Disable plugin page until support is added in NixOS module
+  patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
