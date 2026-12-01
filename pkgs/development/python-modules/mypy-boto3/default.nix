@@ -455,8 +455,8 @@ in
       "sha256-jJQw3VLEznQWi2xyHDyyXr5mTFgN5p2iKXEBr0c0sWQ=";
 
   mypy-boto3-ecr-public =
-    buildMypyBoto3Package "ecr-public" "1.44.0"
-      "sha256-HjhqkX3noqy4XsquHNM3pRqx+fd7LjlDfEdSB2j1vjo=";
+    buildMypyBoto3Package "ecr-public" "1.44.15"
+      "sha256-W0i42zuDka5z6prwOta+Mq85XzA9sNsFOIjEw7XveFA=";
 
   mypy-boto3-ecs =
     buildMypyBoto3Package "ecs" "1.44.4"
