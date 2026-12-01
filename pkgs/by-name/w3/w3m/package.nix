@@ -101,16 +101,21 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/libexec/w3m/w3mimgdisplay $out/bin
   '';
 
-  configureFlags = [
-    "--sysconfdir=/etc"
-    "--with-ssl=${openssl.dev}"
-    "--with-gc=${boehmgc.dev}"
-  ]
-  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-    "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
-  ]
-  ++ lib.optional graphicsSupport "--enable-image=${lib.optionalString x11Support "x11,"}fb"
-  ++ lib.optional (graphicsSupport && !x11Support) "--without-x";
+  configureFlags =
+    let
+      imageBackends = [ "fb" ] ++ lib.optional x11Support "x11";
+    in
+    [
+      "--sysconfdir=/etc"
+      "--with-termlib=ncurses"
+      "--with-imagelib=imlib2"
+      (lib.withFeature sslSupport "ssl")
+      (lib.withFeature x11Support "x")
+      (lib.enableFeatureAs graphicsSupport "image" (lib.concatStringsSep "," imageBackends))
+    ]
+    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+      "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
+    ];
 
   preConfigure = ''
     substituteInPlace ./configure --replace-fail "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path
