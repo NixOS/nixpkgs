@@ -47,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Flatpak development swiss army knife";
     longDescription = ''Flatpak development swiss army knife: Build, develop, update and debug flatpak applications easier.'';
     homepage = "https://github.com/tulilirockz/flatbuddy";
-    changelog = "https://github.com/tulilirockz/flatbuddy/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ nothingneko ];
     mainProgram = "flatbuddy";
