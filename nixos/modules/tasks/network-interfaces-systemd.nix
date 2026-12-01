@@ -118,7 +118,7 @@ let
               Destination = "${route.address}/${toString route.prefixLength}";
             })
             (mkIf (route.options ? fastopen_no_cookie) {
-              FastOpenNoCookie = route.options.fastopen_no_cookie;
+              FastOpenNoCookie = route.options.fastopen_no_cookie == "1";
             })
             (mkIf (route.via != null) {
               Gateway = route.via;
@@ -130,10 +130,10 @@ let
               GatewayOnLink = true;
             })
             (mkIf (route.options ? initrwnd) {
-              InitialAdvertisedReceiveWindow = route.options.initrwnd;
+              InitialAdvertisedReceiveWindow = toInt route.options.initrwnd;
             })
             (mkIf (route.options ? initcwnd) {
-              InitialCongestionWindow = route.options.initcwnd;
+              InitialCongestionWindow = toInt route.options.initcwnd;
             })
             (mkIf (route.options ? pref) {
               IPv6Preference = route.options.pref;
@@ -142,7 +142,7 @@ let
               MTUBytes = route.options.mtu;
             })
             (mkIf (route.options ? metric) {
-              Metric = route.options.metric;
+              Metric = toInt route.options.metric;
             })
             (mkIf (route.options ? src) {
               PreferredSource = route.options.src;
@@ -151,7 +151,7 @@ let
               Protocol = route.options.protocol;
             })
             (mkIf (route.options ? quickack) {
-              QuickAck = route.options.quickack;
+              QuickAck = route.options.quickack == "1";
             })
             (mkIf (route.options ? scope) {
               Scope = route.options.scope;
@@ -164,9 +164,6 @@ let
             })
             (mkIf (route.options ? advmss) {
               TCPAdvertisedMaximumSegmentSize = route.options.advmss;
-            })
-            (mkIf (route.options ? ttl-propagate) {
-              TTLPropagate = route.options.ttl-propagate == "enabled";
             })
           ]
         );
@@ -275,7 +272,12 @@ in
           assertion = local == null;
           message = "networking.fooOverUDP.${n}.local is not supported by networkd.";
         }
-      );
+      )
+      ++ forEach interfaces (i: {
+        # networkd has ignored TTLPropagate= since systemd 256.
+        assertion = all (route: !(route.options ? ttl-propagate)) (interfaceRoutes i);
+        message = "The route option ttl-propagate on networking.interfaces.${i.name} is not supported by networkd.";
+      });
 
       networking.dhcpcd.enable = mkDefault false;
 
