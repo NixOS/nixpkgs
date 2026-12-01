@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "astyle";
-  version = "3.6.26";
+  version = "3.6.28";
 
   src = fetchurl {
     url = "mirror://sourceforge/astyle/astyle-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-PwVDKXwkpdU7W3RH5+9nSAS0HGcXG4t+uz48TSA+MLc=";
+    hash = "sha256-gWu9HjxBsNxgauEP3VSSJTAw/FUGkD1h81db/5F4t9Q=";
   };
 
   nativeBuildInputs = [ cmake ];

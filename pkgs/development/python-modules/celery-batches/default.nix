@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "celery-batches";
-  version = "0.12";
+  version = "0.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "clokep";
     repo = "celery-batches";
     tag = "v${version}";
-    hash = "sha256-rnxh1RnZ9hr1z9DBqU2mSzGbmEv8dk7Ol3Ub/KzhyqU=";
+    hash = "sha256-6MjUhDTMPV2JjffoywS6skmKuoDKlOjTeSwT2niTtu8=";
   };
 
   build-system = [ setuptools ];
