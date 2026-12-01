@@ -39,12 +39,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "coiled";
-  version = "1.135.6";
+  version = "1.135.7";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-wnD0wa0PVOiuS9LfFtWcfOSjUMnmyy485lc7P3PoGsg=";
+    hash = "sha256-wCLY3ZsmSZ09of4gAyqqBJ0T5/fwFEY9eAIhI5molJg=";
   };
 
   build-system = [
