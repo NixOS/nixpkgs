@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tomato-c";
-  version = "1.3.2";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "gabrielzschmitz";
     repo = "Tomato.C";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ziPmuwz0cpwrWfD5wESqdrcsU2N7RuwIPXZlarrsFmc=";
+    hash = "sha256-wm+/thXKTRSrpAf65PJvrRjwr0cUeZcZuL2ZefCpnhU=";
   };
 
   nativeBuildInputs = [

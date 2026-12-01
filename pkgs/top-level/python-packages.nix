@@ -2854,6 +2854,8 @@ self: super: with self; {
 
   burner-redis = callPackage ../development/python-modules/burner-redis { };
 
+  busylib = callPackage ../development/python-modules/busylib { };
+
   busylight-core = callPackage ../development/python-modules/busylight-core { };
 
   busylight-for-humans = callPackage ../development/python-modules/busylight-for-humans { };
@@ -14643,6 +14645,8 @@ self: super: with self; {
 
   py-multihash = callPackage ../development/python-modules/py-multihash { };
 
+  py-nanotts = callPackage ../development/python-modules/py-nanotts { };
+
   py-netgear-plus = callPackage ../development/python-modules/py-netgear-plus { };
 
   py-nextbusnext = callPackage ../development/python-modules/py-nextbusnext { };
@@ -15103,6 +15107,8 @@ self: super: with self; {
   pydbus = callPackage ../development/python-modules/pydbus { };
 
   pydeako = callPackage ../development/python-modules/pydeako { };
+
+  pydeako-community = callPackage ../development/python-modules/pydeako-community { };
 
   pydeck = callPackage ../development/python-modules/pydeck { };
 
@@ -21145,6 +21151,8 @@ self: super: with self; {
   tika-client = callPackage ../development/python-modules/tika-client { };
 
   tiktoken = callPackage ../development/python-modules/tiktoken { };
+
+  tile-ble = callPackage ../development/python-modules/tile-ble { };
 
   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
 
