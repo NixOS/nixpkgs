@@ -256,6 +256,9 @@ stdenv.mkDerivation (finalAttrs: {
           package = finalAttrs.finalPackage;
           versionCheck = true;
         };
+        cmake-config = testers.hasCmakeConfigModules {
+          package = finalAttrs.finalPackage;
+        };
         inherit (finalAttrs.passthru) debug-text-example;
       }
       // lib.optionalAttrs stdenv.hostPlatform.isLinux {
@@ -270,6 +273,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Cross-platform development library";
     homepage = "https://libsdl.org";
@@ -279,5 +284,6 @@ stdenv.mkDerivation (finalAttrs: {
     teams = [ lib.teams.sdl ];
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     pkgConfigModules = [ "sdl3" ];
+    cmakeConfigModules = [ "SDL3" ];
   };
 })
