@@ -54,6 +54,17 @@ denormalize_name () {
     sed -e 's/%20/ /g; s/%27/'\''/g; s/%22/"/g; s/%60/`/g; s/%5e/^/g; s/%25/%/g;';
 }
 
+# Escape text before it is spliced into a dynamically generated sed
+# script (cleaner_script / github_adder_script below), so a name cannot
+# break out of the substitution it is placed in.
+escape_dynamic_sed () {
+    case "$1" in
+        '#'|'|') ;;
+        *) echo "escape_dynamic_sed: unsupported delimiter '$1'" >&2; exit 1 ;;
+    esac
+    sed -e 's/\\/\\\\/g; s/&/\\&/g' -e "s/$1/\\\\$1/g"
+}
+
 n3="$(mktemp --suffix .n3)"
 
 # «The same person» relation and a sorting hint
@@ -96,7 +107,7 @@ github_name_list="$(
 # Take first spelling option for every person
 name_list_canonical="$(echo "$name_list" | cut -f 1,2 | uniq -f1)"
 
-cleaner_script="$(echo "$name_list_canonical" | denormalize_name |
+cleaner_script="$(echo "$name_list_canonical" | denormalize_name | escape_dynamic_sed '#' |
   sed -re 's/(.*)\t(.*)/s#^\2$#\1#g/g')"
 
 # Add github usernames
@@ -105,7 +116,7 @@ if [ -n "$NIXPKGS_GITHUB_NAME_CACHE" ]; then
     echo "$github_name_list" |
         grep -E "$(echo "$name_list_canonical" | cut -f 2 |
         tr '\n' '|' )" |
-    sort | uniq |
+    sort | uniq | escape_dynamic_sed '|' |
         sed -re 's/(.*)\t(.*)/s| \1$| \1\t\2|g;/' |
     denormalize_name > "$github_adder_script"
 else
@@ -117,6 +128,6 @@ echo "$name_list" | denormalize_name
 echo
 
 echo "$git_data" | cut -f 1 |
-    sed -e "$cleaner_script" |
-    sort | uniq -c | sort -k1n | sed -rf "$github_adder_script" |
+    sed --sandbox -e "$cleaner_script" |
+    sort | uniq -c | sort -k1n | sed --sandbox -f "$github_adder_script" |
     sed -re 's/^ *([0-9]+) /\1\t/'
