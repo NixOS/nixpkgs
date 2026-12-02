@@ -6,7 +6,7 @@
   meson,
   ninja,
   pkg-config,
-  makeWrapper,
+  wrapGAppsHook4,
   wayland-scanner,
 
   gtk4,
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
-    makeWrapper
+    wrapGAppsHook4
     wayland-scanner
   ];
 
@@ -63,8 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
   ];
 
-  postFixup = ''
-    wrapProgram $out/bin/waytator \
+  preFixup = ''
+    gappsWrapperArgs+=(
       --prefix PATH : ${
         lib.makeBinPath (
           [
@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
           ++ lib.optional enableOcr tesseract
         )
       }
+    )
   '';
 
   mesonBuildType = "release";
