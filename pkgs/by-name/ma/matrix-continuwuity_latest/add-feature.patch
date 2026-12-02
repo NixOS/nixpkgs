@@ -1,0 +1,34 @@
+diff --git a/src/api/mod.rs b/src/api/mod.rs
+index df050e7be..f536a0de9 100644
+--- a/src/api/mod.rs
++++ b/src/api/mod.rs
+@@ -1,6 +1,7 @@
+ #![type_length_limit = "16384"] //TODO: reduce me
+ #![recursion_limit = "256"] // My Giant Async Function
+ #![allow(clippy::toplevel_ref_arg)]
++#![feature(result_option_map_or_default)]
+
+ extern crate conduwuit_core as conduwuit;
+ extern crate conduwuit_service as service;
+diff --git a/src/database/mod.rs b/src/database/mod.rs
+index 020530219..6bba6bd7b 100644
+--- a/src/database/mod.rs
++++ b/src/database/mod.rs
+@@ -1,4 +1,5 @@
+ #![type_length_limit = "3072"]
++#![feature(result_option_map_or_default)]
+
+ extern crate conduwuit_core as conduwuit;
+ extern crate rust_rocksdb as rocksdb;
+diff --git a/src/service/mod.rs b/src/service/mod.rs
+index 5d7de067f..95f4020d2 100644
+--- a/src/service/mod.rs
++++ b/src/service/mod.rs
+@@ -1,6 +1,7 @@
+ #![type_length_limit = "8192"]
+ #![recursion_limit = "256"]
+ #![allow(refining_impl_trait)]
++#![feature(result_option_map_or_default)]
+
+ extern crate conduwuit_core as conduwuit;
+ extern crate conduwuit_database as database;

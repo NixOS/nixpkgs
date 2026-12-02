@@ -31,6 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-PBgDIyDM4kYk/Ni0yoXfN6rxHCBWbRYU+7VyXnmFKhE=";
 
+  patches = [
+    # continuwuity 26.11 relies on unstable features not in nixpkgs 26.05's rustc, so we patch
+    # the source to flip the feature flag back on
+    ./add-feature.patch
+  ];
+
   nativeBuildInputs = [
     pkg-config
     rustPlatform.bindgenHook
@@ -47,6 +53,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ZSTD_SYS_USE_PKG_CONFIG = true;
     ROCKSDB_INCLUDE_DIR = "${finalAttrs.rocksdb}/include";
     ROCKSDB_LIB_DIR = "${finalAttrs.rocksdb}/lib";
+    # workaround allowing use of unstable Rust features even in stable toolchains
+    RUSTC_BOOTSTRAP = 1;
   };
 
   rocksdb = callPackage ./rocksdb.nix { }; # make used rocksdb version available (e.g., for backup scripts)
