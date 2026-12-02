@@ -11,7 +11,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scim2-models";
-  version = "0.12.4";
+  version = "0.12.7";
 
   pyproject = true;
 
@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
     owner = "python-scim";
     repo = "scim2-models";
     tag = finalAttrs.version;
-    hash = "sha256-W3IdMFoq7jwoD3EAjT8x1MPSgHetgfXtEbjJt2h1dX4=";
+    hash = "sha256-VHaOAMaoE9JlVaXDffuRLjEVQnkGyl0j+2r1R4uNpNs=";
   };
 
   postPatch = ''
