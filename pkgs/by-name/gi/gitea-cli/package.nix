@@ -12,7 +12,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitea-cli";
-  version = "2.0.0";
+  version = "2.1.0";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
     owner = "gitea";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-htPrx0siz8G6Gt0wkoa9ACDSs+lQVWV731uzZtU43sw=";
+    hash = "sha256-RWQ+LRgZH0atFF9FkrxBRFncHSa8lL08KpbWuvWzXKQ=";
   };
 
-  vendorHash = "sha256-FqgHOt/gLPxE+A31sIqJKwNsiXpfmi/IPP+JHFG0/HY=";
+  vendorHash = "sha256-HC/vkzbsWDA80R1L43AX+NMt6dHuzTOaCG929RWdwlo=";
 
   nativeBuildInputs = [ installShellFiles ];
 
