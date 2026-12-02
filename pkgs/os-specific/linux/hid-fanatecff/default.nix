@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hid-fanatecff";
-  version = "0.2.3";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "gotzl";
     repo = "hid-fanatecff";
     tag = finalAttrs.version;
-    hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
+    hash = "sha256-J8ZCwP8L+Vfpi8UMGhu/pNHmPRbJUxbBUGhHIC3Aw5E=";
   };
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
