@@ -5,11 +5,6 @@
   autoPatchelfHook,
   copyDesktopItems,
   makeDesktopItem,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
-  nix-update-script,
-  dart,
 }:
 
 let
@@ -59,37 +54,6 @@ flutter344.buildFlutterApplication {
   postInstall = ''
     install -D --mode=0644 assets/app_icon.png $out/share/icons/hicolor/512x512/apps/server-box.png
   '';
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "server-box.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
-  };
 
   meta = {
     description = "Server status & toolbox";

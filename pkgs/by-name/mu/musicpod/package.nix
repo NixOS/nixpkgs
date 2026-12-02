@@ -8,11 +8,6 @@
   libass,
   libnotify,
   pulseaudio,
-  runCommand,
-  _experimental-update-script-combinators,
-  yq-go,
-  nix-update-script,
-  dart,
 }:
 
 flutter341.buildFlutterApplication (finalAttrs: {
@@ -76,37 +71,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
     install -Dm644 snap/gui/musicpod.desktop -t $out/share/applications
     install -Dm644 snap/gui/musicpod.png -t $out/share/icons/hicolor/256x256/apps
   '';
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          nativeBuildInputs = [ yq-go ];
-          inherit (finalAttrs) src;
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "musicpod.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
-  };
 
   meta = {
     description = "Music, radio, television and podcast player";

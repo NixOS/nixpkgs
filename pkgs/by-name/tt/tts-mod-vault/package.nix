@@ -4,10 +4,6 @@
   makeDesktopItem,
   copyDesktopItems,
   fetchFromGitHub,
-  runCommand,
-  yq-go,
-  nix-update-script,
-  _experimental-update-script-combinators,
 }:
 
 flutter344.buildFlutterApplication (finalAttrs: {
@@ -44,27 +40,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
   postInstall = ''
     install -m 444 -D assets/icon/tts_mod_vault_icon.png $out/share/icons/tts_mod_vault.png
   '';
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "tts-mod-vault.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-    ];
-  };
 
   meta = {
     description = "Download and backup assets for your Tabletop Simulator mods";

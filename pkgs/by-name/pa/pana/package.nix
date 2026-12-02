@@ -48,7 +48,6 @@ buildDartApplication rec {
   '';
 
   passthru = {
-    updateScript = lib.getExe (callPackage ./update.nix { });
     tests = callPackage ./tests.nix { };
   };
 

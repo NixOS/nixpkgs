@@ -2,11 +2,8 @@
   lib,
   buildDartApplication,
   fetchFromGitHub,
-  _experimental-update-script-combinators,
+  dartUpdateScript,
   gitUpdater,
-  writeShellScript,
-  dart,
-  yq-go,
 }:
 
 buildDartApplication rec {
@@ -30,20 +27,9 @@ buildDartApplication rec {
     popd
   '';
 
-  passthru.updateScript = _experimental-update-script-combinators.sequence [
-    (gitUpdater { rev-prefix = "protoc_plugin-v"; } // { supportedFeatures = [ ]; })
-    (writeShellScript "update-protoc-gen-dart" ''
-      src=$(nix build --print-out-paths --no-link .#protoc-gen-dart.src)
-      export HOME=$(mktemp -d)
-      WORKDIR=$(mktemp -d)
-      cp --recursive --no-preserve=mode $src/* $WORKDIR
-      PACKAGE_DIR=$(dirname $(EDITOR=echo nix edit --file . protoc-gen-dart))
-      pushd $WORKDIR
-      ${lib.getExe dart} pub update
-      ${lib.getExe yq-go} eval --output-format=json --prettyPrint pubspec.lock > $PACKAGE_DIR/pubspec.lock.json
-      popd
-    '')
-  ];
+  passthru.updateScript = dartUpdateScript {
+    updater = gitUpdater { rev-prefix = "protoc_plugin-v"; };
+  };
 
   meta = {
     description = "Protobuf plugin for generating Dart code";

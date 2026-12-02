@@ -48,8 +48,6 @@ buildDartApplication rec {
 
   versionCheckKeepEnvironment = "HOME";
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     mainProgram = "serverpod";
     homepage = "https://serverpod.dev";

@@ -3,9 +3,8 @@
   flutter338,
   fetchFromGitHub,
   autoPatchelfHook,
-  writeShellScript,
-  nix-update,
-  yq-go,
+  dartUpdateScript,
+  nix-update-script,
 }:
 
 let
@@ -41,19 +40,13 @@ flutter338.buildFlutterApplication {
     install -D --mode=0644 assets/icon.png $out/share/icons/hicolor/256x256/apps/proxypin.png
   '';
 
-  passthru.updateScript = writeShellScript "update-proxypin" ''
-    ${lib.getExe nix-update} --use-github-releases proxypin
-    export HOME=$(mktemp -d)
-    src=$(nix build --no-link --print-out-paths .#proxypin.src)
-    WORKDIR=$(mktemp -d)
-    cp --recursive --no-preserve=mode $src/* $WORKDIR
-    PACKAGE_DIR=$(dirname $(EDITOR=echo nix edit --file . proxypin))
-    pushd $WORKDIR
-    ${lib.getExe flutter338} pub get
-    ${lib.getExe yq-go} eval --output-format=json --prettyPrint pubspec.lock > $PACKAGE_DIR/pubspec.lock.json
-    popd
-    $(nix eval --file . dart.fetchGitHashesScript) --input $PACKAGE_DIR/pubspec.lock.json --output $PACKAGE_DIR/git-hashes.json
-  '';
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [
+        "--use-github-releases"
+      ];
+    };
+  };
 
   meta = {
     description = "Capture HTTP(S) traffic software";

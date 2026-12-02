@@ -9,6 +9,7 @@
   dart-sass,
   runCommand,
   writeText,
+  dartUpdateScript,
 }:
 
 let
@@ -55,7 +56,11 @@ buildDartApplication rec {
 
   passthru = {
     inherit embedded-protocol-version embedded-protocol;
-    updateScript = ./update.sh;
+
+    updateScript = dartUpdateScript {
+      updater = ./update.sh;
+    };
+
     tests = {
       version = testers.testVersion {
         package = dart-sass;

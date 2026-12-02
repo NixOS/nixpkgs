@@ -3,9 +3,10 @@
   buildDartApplication,
   fetchFromGitHub,
   versionCheckHook,
-  callPackage,
   testers,
   yq-go,
+  dartUpdateScript,
+  nix-update-script,
 }:
 buildDartApplication (finalAttrs: {
   pname = "webdev";
@@ -42,7 +43,14 @@ buildDartApplication (finalAttrs: {
   doInstallCheck = true;
 
   passthru = {
-    updateScript = lib.getExe (callPackage ./update.nix { });
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--version-regex"
+          "${finalAttrs.pname}-v([0-9.]+(:?\\\\+[0-9]+)?)"
+        ];
+      };
+    };
 
     tests = {
       # Basic usage check

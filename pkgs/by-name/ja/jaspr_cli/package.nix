@@ -3,9 +3,10 @@
   buildDartApplication,
   fetchFromGitHub,
   versionCheckHook,
-  callPackage,
   yq-go,
   testers,
+  dartUpdateScript,
+  nix-update-script,
 }:
 # Note: Removed jaspr_cli from arguments because we use finalAttrs.finalPackage for tests
 buildDartApplication (finalAttrs: {
@@ -44,7 +45,14 @@ buildDartApplication (finalAttrs: {
   doInstallCheck = true;
 
   passthru = {
-    updateScript = lib.getExe (callPackage ./update.nix { });
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--version-regex"
+          ''${finalAttrs.pname}-v([0-9.]+(:?\+[0-9]+)?)''
+        ];
+      };
+    };
 
     tests = {
       # Basic execution test
