@@ -1,0 +1,142 @@
+--- a/src-tauri/src/quick_capture.rs
++++ b/src-tauri/src/quick_capture.rs
+@@ -91,7 +91,50 @@
+     let _ = app.set_dock_visibility(false);
+ }
+ 
++#[cfg(target_os = "linux")]
++fn profile_wrapper(packaged: std::path::PathBuf, profiles: impl IntoIterator<Item = std::path::PathBuf>) -> std::path::PathBuf {
++    let Ok(canonical) = packaged.canonicalize() else {
++        return packaged;
++    };
++    // Keep a profile launcher across Nix upgrades when it points to this
++    // installed build. A direct store launch still has an exact fallback.
++    profiles.into_iter()
++        .filter(|profile| profile.is_absolute())
++        .map(|profile| profile.join("bin/oleafly-desktop"))
++        .find(|launcher| launcher.canonicalize().is_ok_and(|path| path == canonical))
++        .unwrap_or(packaged)
++}
++
++pub(crate) fn nix_desktop_launcher() -> Option<std::path::PathBuf> {
++    #[cfg(target_os = "linux")]
++    {
++        use std::path::{Component, Path, PathBuf};
++
++        let packaged = PathBuf::from(option_env!("OLEAFLY_NIX_DESKTOP_LAUNCHER")?);
++        let home = std::env::var_os("HOME").map(PathBuf::from).filter(|path| path.is_absolute());
++        let state = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from)
++            .filter(|path| path.is_absolute())
++            .or_else(|| home.as_ref().map(|path| path.join(".local/state")));
++        let user_profile = std::env::var_os("USER").filter(|name| {
++            let mut components = Path::new(name).components();
++            matches!(components.next(), Some(Component::Normal(_))) && components.next().is_none()
++        }).map(|name| Path::new("/etc/profiles/per-user").join(name));
++
++        Some(profile_wrapper(packaged, [
++            state.map(|path| path.join("nix/profile")),
++            home.map(|path| path.join(".nix-profile")),
++            user_profile,
++            Some(PathBuf::from("/run/current-system/sw")),
++        ].into_iter().flatten()))
++    }
++    #[cfg(not(target_os = "linux"))]
++    None
++}
++
+ fn sign_in_exec() -> login_item::LoginExec {
++    if let Some(wrapper) = nix_desktop_launcher() {
++        return login_item::login_exec(&login_item::QUICK_CAPTURE, &wrapper, None);
++    }
+     let exe = std::env::current_exe().unwrap_or_default();
+     let appimage = std::env::var_os("APPIMAGE")
+         .filter(|value| cfg!(target_os = "linux") && !value.is_empty())
+@@ -153,6 +196,9 @@
+ }
+ 
+ fn this_launch_command() -> Option<String> {
++    if let Some(wrapper) = nix_desktop_launcher() {
++        return launch_command(None, Some(wrapper.to_string_lossy().into_owned()));
++    }
+     let exe = std::env::current_exe()
+         .ok()
+         .map(|path| path.to_string_lossy().into_owned());
+@@ -524,6 +570,31 @@
+     }
+ 
+     #[test]
++    #[cfg(target_os = "linux")]
++    fn nix_quick_capture_uses_the_wrapped_desktop() {
++        use std::path::PathBuf;
++
++        let temp = tempfile::tempdir().unwrap();
++        let packaged = temp.path().join("oleafly-desktop");
++        let wrong = temp.path().join(".oleafly-desktop-wrapped");
++        std::fs::write(&packaged, b"wrapper").unwrap();
++        std::fs::write(&wrong, b"unwrapped").unwrap();
++        let stale = temp.path().join("stale");
++        let profile = temp.path().join("profile");
++        for (dir, target) in [(&stale, &wrong), (&profile, &packaged)] {
++            std::fs::create_dir_all(dir.join("bin")).unwrap();
++            std::os::unix::fs::symlink(target, dir.join("bin/oleafly-desktop")).unwrap();
++        }
++        assert_eq!(profile_wrapper(packaged.clone(), [stale.clone()]), packaged);
++        let selected = profile_wrapper(packaged, [PathBuf::from("relative"), stale, profile.clone()]);
++        assert_eq!(selected, profile.join("bin/oleafly-desktop"));
++        let exec = login_item::login_exec(&login_item::QUICK_CAPTURE, &selected, None);
++        let autostart = login_item::autostart_entry(&exec);
++        assert!(autostart.contains(&format!("Exec=\"{}\" --background", selected.display())));
++        assert!(!autostart.contains(".oleafly-desktop-wrapped"));
++    }
++
++    #[test]
+     fn the_launch_command_prefers_the_appimage_and_quotes_spaces() {
+         assert_eq!(
+             launch_command(
+--- a/src-tauri/src/daemon_handoff.rs
++++ b/src-tauri/src/daemon_handoff.rs
+@@ -89,6 +89,9 @@ fn app_launch(appimage: Option<&Path>) -> Option<AppLaunch> {
+     if cfg!(target_os = "macos") {
+         return Some(AppLaunch::MacBundle(BUNDLE_ID));
+     }
++    if let Some(wrapper) = crate::quick_capture::nix_desktop_launcher() {
++        return Some(AppLaunch::Program(wrapper));
++    }
+     match appimage {
+         Some(image) => Some(AppLaunch::AppImage(image.to_path_buf())),
+         None => std::env::current_exe().ok().map(AppLaunch::Program),
+@@ -1178,4 +1181,7 @@
+ fn login_exec() -> LoginExec {
++    if let Some(wrapper) = crate::quick_capture::nix_desktop_launcher() {
++        return login_item::login_exec(&login_item::HELPER, &wrapper, None);
++    }
+     let exe = std::env::current_exe().unwrap_or_default();
+     login_item::login_exec(&login_item::HELPER, &exe, appimage().as_deref())
+ }
+--- a/src-tauri/src/daemon_handoff/tests.rs
++++ b/src-tauri/src/daemon_handoff/tests.rs
+@@ -30,6 +30,24 @@
+ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+     mutex.lock().unwrap_or_else(PoisonError::into_inner)
+ }
++
++#[test]
++#[cfg(target_os = "linux")]
++fn nix_background_helper_uses_the_wrapped_desktop() {
++    if option_env!("OLEAFLY_NIX_DESKTOP_LAUNCHER").is_none() {
++        return;
++    }
++    let wrapper = crate::quick_capture::nix_desktop_launcher().unwrap();
++    assert_eq!(wrapper.file_name().unwrap(), "oleafly-desktop");
++    assert_eq!(app_launch(None), Some(AppLaunch::Program(wrapper.clone())));
++    let entry = login_item::autostart_entry(&login_exec());
++    let command = format!("Exec=\"{}\" --oleafly-daemon --at-login", wrapper.display());
++    assert!(entry.lines().any(|line| line == command));
++    assert!(entry
++        .lines()
++        .any(|line| line == format!("TryExec={}", wrapper.display())));
++    assert!(!entry.contains(".oleafly-desktop-wrapped"));
++}
+
+ fn sorted(mut ids: Vec<String>) -> Vec<String> {
+     ids.sort();

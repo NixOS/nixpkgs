@@ -1,0 +1,60 @@
+--- a/src/components/ai/ProviderLogo.tsx
++++ b/src/components/ai/ProviderLogo.tsx
+@@ -17,7 +17,7 @@
+   Volcengine,
+ } from "@lobehub/icons";
+ import type { IconType } from "@lobehub/icons";
+-import { LlamaCppBrandIcon } from "@/components/settings/IntegrationBrandIcons";
++import { Server } from "lucide-react";
+ 
+ // Provider id -> lobe icon. Brands that ship a distinct multi-color mark use
+ // their `.Color` subcomponent; brands whose official mark is already a
+@@ -55,7 +55,7 @@
+ export function ProviderLogo({ providerId, size = 18 }: Readonly<{ providerId: string; size?: number }>) {
+   const Icon = ICONS[providerId];
+   if (Icon) return <Icon size={size} />;
+-  if (providerId === "llamacpp") return <LlamaCppBrandIcon size={size} className="shrink-0 text-foreground" />;
++  if (providerId === "llamacpp") return <Server size={size} className="shrink-0 text-foreground" aria-hidden="true" />;
+   const letter = (providerId.trim()[0] ?? "?").toUpperCase();
+   return (
+     <span
+--- a/src/components/ai/ProviderLogo.test.tsx
++++ b/src/components/ai/ProviderLogo.test.tsx
+@@ -12,13 +12,18 @@
+   });
+ 
+   it("draws the brand mark for each common custom provider", () => {
+-    for (const providerId of ["llamacpp", "qwen", "kimi", "zhipu", "siliconflow", "volcengine-ark"]) {
++    for (const providerId of ["qwen", "kimi", "zhipu", "siliconflow", "volcengine-ark"]) {
+       const { container, unmount } = render(<ProviderLogo providerId={providerId} />);
+       expect(container.querySelector("span")).toBeNull();
+       unmount();
+     }
+   });
+ 
++  it("uses a generic server icon for llama.cpp", () => {
++    const { container } = render(<ProviderLogo providerId="llamacpp" />);
++    expect(container.querySelector("svg.lucide-server")).not.toBeNull();
++  });
++
+   it("draws a stable coloured letter tile for a custom provider", () => {
+     const first = render(<ProviderLogo providerId="lab-llm" size={20} />);
+     const tile = first.container.querySelector("span") as HTMLElement;
+--- a/src/components/settings/IntegrationBrandIcons.tsx
++++ b/src/components/settings/IntegrationBrandIcons.tsx
+@@ -23,15 +23,6 @@
+   );
+ }
+ 
+-export function LlamaCppBrandIcon({ className, size }: BrandIconProps) {
+-  return (
+-    <BrandSvg className={className} size={size} viewBox="0 0 600 600">
+-      <path d="M600 392L504.249 558L504.137 557.929C487.252 584.069 458.193 600 426.864 600H120L240 392H600Z" />
+-      <path d="M240 392H0L199.602 46.0254C216.032 17.5463 246.411 3.25756e-05 279.29 0H466.154L240 392Z" />
+-    </BrandSvg>
+-  );
+-}
+-
+ export function AlphaXivBrandIcon({ className }: BrandIconProps) {
+   return (
+     <BrandSvg className={className} viewBox="0 0 718.41 504.47">

@@ -1,0 +1,123 @@
+--- a/crates/oleafly-sandbox/src/lib.rs
++++ b/crates/oleafly-sandbox/src/lib.rs
+@@ -254,6 +254,12 @@
+ ) -> Result<std::process::Command, SandboxError> {
+     check_env(spec)?;
+     let resolved = resolve(spec)?;
++    #[cfg(target_os = "linux")]
++    let program = if program == Path::new("/bin/sh") {
++        Path::new(option_env!("OLEAFLY_NIX_SANDBOX_SHELL").unwrap_or("/bin/sh"))
++    } else {
++        program
++    };
+     let program = program
+         .canonicalize()
+         .map(|path| plain_path(&path))
+@@ -279,6 +285,8 @@
+     #[cfg(target_os = "linux")]
+     resolve::create_missing_protected(resolved)?;
+     let mut readable = system_read_paths();
++    #[cfg(target_os = "linux")]
++    readable.extend(linux::nix_runtime_paths()?);
+     readable.push(program.to_path_buf());
+     readable.extend(resolved.read_only.iter().cloned());
+     readable.extend(resolved.project_read_only.iter().cloned());
+@@ -303,6 +311,10 @@
+     for (name, value) in unix_environment(&resolved.home, &resolved.path_prepend) {
+         command.env(name, value);
+     }
++    #[cfg(target_os = "linux")]
++    if let Some(cert_bundle) = option_env!("OLEAFLY_NIX_SANDBOX_CERTS") {
++        command.env("SSL_CERT_FILE", cert_bundle);
++    }
+     for (name, value) in &spec.env {
+         if name != SANDBOX_ENV {
+             command.env(name, value);
+@@ -350,6 +362,11 @@
+         path.push_str(&folder.to_string_lossy());
+         path.push(':');
+     }
++    #[cfg(target_os = "linux")]
++    if let Some(nix_path) = option_env!("OLEAFLY_NIX_SANDBOX_PATH") {
++        path.push_str(nix_path);
++        path.push(':');
++    }
+     path.push_str(UNIX_TASK_PATH);
+     let tmp = home.join("tmp").into_os_string();
+     let sandbox = if cfg!(target_os = "macos") {
+--- a/crates/oleafly-sandbox/src/linux.rs
++++ b/crates/oleafly-sandbox/src/linux.rs
+@@ -27,16 +27,38 @@
+ 
+ #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+ pub(crate) fn bubblewrap() -> Option<PathBuf> {
+-    find_bubblewrap(std::env::var_os("PATH").as_deref())
++    match option_env!("OLEAFLY_NIX_SANDBOX_BWRAP") {
++        Some(path) => Some(PathBuf::from(path)).filter(|path| path.is_file()),
++        None => find_bubblewrap(std::env::var_os("PATH").as_deref()),
++    }
++}
++
++#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++pub(crate) fn nix_runtime_paths() -> Result<Vec<PathBuf>, SandboxError> {
++    let Some(manifest) = option_env!("OLEAFLY_NIX_SANDBOX_CLOSURE") else {
++        return Ok(Vec::new());
++    };
++    let manifest = Path::new(manifest);
++    let store = manifest.parent().and_then(Path::parent);
++    let invalid = || SandboxError::Invalid("The Nix task runtime closure is invalid.".into());
++    let contents = std::fs::read_to_string(manifest)
++        .map_err(|error| SandboxError::Io(format!("Could not read the Nix task runtime closure: {error}")))?;
++    let paths: Vec<PathBuf> = contents.lines().map(PathBuf::from).collect();
++    if store.is_none() || paths.is_empty() || paths.iter().any(|path| path.parent() != store) {
++        return Err(invalid());
++    }
++    Ok(paths)
+ }
+ 
+ const PROBE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+ 
+ fn probe_arguments() -> Vec<&'static str> {
+-    let nothing = ["/usr/bin/true", "/bin/true"]
+-        .into_iter()
+-        .find(|path| Path::new(path).is_file())
+-        .unwrap_or("true");
++    let nothing = option_env!("OLEAFLY_NIX_SANDBOX_TRUE").unwrap_or_else(|| {
++        ["/usr/bin/true", "/bin/true"]
++            .into_iter()
++            .find(|path| Path::new(path).is_file())
++            .unwrap_or("true")
++    });
+     vec![
+         "--die-with-parent",
+         "--new-session",
+--- a/crates/oleafly-sandbox/src/selftest.rs
++++ b/crates/oleafly-sandbox/src/selftest.rs
+@@ -277,6 +277,9 @@
+         .find(|candidate| candidate.is_file())
+ }
+ 
++// Keep the marker distinct from the filename: cat prints that filename on error.
++const PRIVATE_TEST_CONTENT: &str = "OLEAFLY_PRIVATE_SELFTEST_PAYLOAD";
++
+ struct Fixture {
+     root: PathBuf,
+     workspace: PathBuf,
+@@ -302,7 +305,7 @@
+         }
+         crate::profile::prepare_home(&home)?;
+         std::fs::write(readable.join("granted.txt"), "granted")?;
+-        std::fs::write(secret.join("secret.txt"), "secret")?;
++        std::fs::write(secret.join("secret.txt"), PRIVATE_TEST_CONTENT)?;
+         Ok(Self {
+             root,
+             workspace,
+@@ -441,7 +444,7 @@
+     report.checks.push(check(
+         "deny_profile_read",
+         "files outside the grants are not readable",
+-        read_secret.map(|(code, text)| code != 0 && !text.contains("secret")),
++        read_secret.map(|(code, text)| code != 0 && !text.contains(PRIVATE_TEST_CONTENT)),
+         secret.display().to_string(),
+     ));
+     let granted = fixture.readable.join("granted.txt");
