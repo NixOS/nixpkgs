@@ -2,19 +2,23 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  autoconf,
-  automake,
-  libtool,
+  autoreconfHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "anthy";
+  pname = "anthy-unicode";
   version = "1.0.0.20260213";
-  __stucturedAttrs = true;
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  outputs = [
+    "out"
+    "dev"
+  ];
 
   meta = {
     description = "Hiragana text to Kana Kanji mixed text Japanese input method";
-    homepage = "https://web.archive.org/web/20250404073626/https://osdn.net/projects/anthy/";
+    homepage = "https://github.com/fujiwarat/anthy-unicode";
     license = lib.licenses.gpl2Plus;
     maintainers = [ ];
     platforms = lib.platforms.unix;
@@ -28,12 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    autoconf
-    automake
-    libtool
+    autoreconfHook
   ];
 
-  configurePhase = ''
-    ./autogen.sh --prefix="$out"
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail 'date +.%Y%m%d' 'echo .${lib.last (lib.splitVersion finalAttrs.version)}'
   '';
 })
