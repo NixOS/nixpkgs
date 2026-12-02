@@ -1533,6 +1533,11 @@ let
 
     yields ‘[ 1 2 ]’.
 
+    This function only works if the def needs discharging. Callers should check
+    first:
+
+      if def ? _type then dischargeProperties def else [ def ]
+
     # Inputs
 
     `def`
@@ -1541,18 +1546,15 @@ let
   */
   dischargeProperties =
     def:
-    if def ? _type then
-      if def._type == "if" then
-        if def.condition == true then
-          dischargeProperties def.content
-        else if def.condition == false then
-          [ ]
-        else
-          throw "‘mkIf’ called with a non-Boolean condition"
-      else if def._type == "merge" then
-        concatMap dischargeProperties def.contents
+    if def._type == "if" then
+      if def.condition == true then
+        if def.content ? _type then dischargeProperties def.content else [ def.content ]
+      else if def.condition == false then
+        [ ]
       else
-        [ def ]
+        throw "‘mkIf’ called with a non-Boolean condition"
+    else if def._type == "merge" then
+      concatMap (def: if def ? _type then dischargeProperties def else [ def ]) def.contents
     else
       [ def ];
 
