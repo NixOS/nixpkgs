@@ -1012,13 +1012,13 @@
     "vendorHash": null
   },
   "nutanix_nutanix": {
-    "hash": "sha256-V7ykRSHCop34iupHDDNvCASSeRYCcR3uO+yMElFvgLk=",
+    "hash": "sha256-16PP+nlJQ6EOiLPrLet+R9XT1GTl1KyY4+a4RsDbOzw=",
     "homepage": "https://registry.terraform.io/providers/nutanix/nutanix",
     "owner": "nutanix",
     "repo": "terraform-provider-nutanix",
-    "rev": "v2.5.0",
+    "rev": "v2.5.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-7TnS1/CuXOpcD65NI8lgyWo9a6vy3Rj46jhNLciftRc="
+    "vendorHash": "sha256-5G2EdBf0IvlgU64nAISdF2EDkDjLR4h7WwQ0YHr0yNU="
   },
   "okta_okta": {
     "hash": "sha256-ds9TdP1ykRNBRHXak8gLGWK51c9UdkZmZclQqMAGZRY=",
