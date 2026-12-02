@@ -17,13 +17,13 @@ let
 
   lok = buildGoModule (finalAttrs: {
     pname = "lok";
-    version = "0.0.8";
+    version = "0.0.9";
 
     src = fetchFromGitHub {
       owner = "gotenberg";
       repo = "lok";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-a4sn9W40ZCgbinovEKH/zKjw3AwbvXdR45FUxAu+Bwc=";
+      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
     };
 
     patches = [ ./lok-script-xlb-writable.patch ];
@@ -44,7 +44,7 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gotenberg";
-  version = "9.11.0";
+  version = "9.11.1";
 
   outputs = [
     "out"
@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
     owner = "gotenberg";
     repo = "gotenberg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+b+2peOhkS7pwfG5ZSXI/qUdvmBAQewtJqpYYFpPPcY=";
+    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
   };
 
   vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
