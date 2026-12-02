@@ -1527,7 +1527,12 @@ let
     in
     cfg:
     if cfg._type == "if" then
-      pushDownContent (_: mkIf cfg.condition) cfg.content
+      # Inlined `mkIf cfg.condition`, since this is a very hot function
+      pushDownContent (_: content: {
+        _type = "if";
+        condition = cfg.condition;
+        inherit content;
+      }) cfg.content
     else if cfg._type == "merge" then
       concatMap (cfg: if cfg ? _type then pushDownProperties cfg else [ cfg ]) cfg.contents
     else if cfg._type == "override" then
