@@ -5,50 +5,59 @@
   fetchFromGitHub,
   chromium,
   python3,
+  nix-update-script,
 }:
-buildNpmPackage {
+
+buildNpmPackage (finalAttrs: {
   pname = "single-file-cli";
-  version = "1.1.49";
+  version = "2.32.0";
 
   src = fetchFromGitHub {
     owner = "gildas-lormeau";
     repo = "single-file-cli";
-    rev = "af0f6f119edd8bf82bce3860fa55cfad869ac874";
-    hash = "sha256-5pozqrIIanoLF4eugLxPRsUaoUYJurliovFFBYO/mC4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Hc0abrkpCUdtC4rWxYxYh7VlHVo+mtG8SUEs+opEBgY=";
   };
-  npmDepsHash = "sha256-wiBpWw9nb/pWVGIc4Vl/IxxR5ic0LzLMMr3WxRNvYdM=";
+  npmDepsHash = "sha256-dcKuirWtccVQs6hUq99nj1HZt0zgCPjxeESl1V/cZE8=";
 
-  nativeCheckInputs = [ chromium ];
+  dontNpmBuild = true;
+
+  nativeCheckInputs = [
+    chromium
+    python3
+  ];
   doCheck = stdenv.hostPlatform.isLinux;
-
-  postBuild = ''
-    patchShebangs ./single-file
-  '';
 
   checkPhase = ''
     runHook preCheck
 
-    ${python3}/bin/python -m http.server --bind 127.0.0.1 &
+    python -m http.server --bind 127.0.0.1 &
     pid=$!
+    trap 'kill "$pid"; wait "$pid" || true' EXIT
 
-    ./single-file \
+    node single-file-node.js \
       --browser-headless \
-      --browser-executable-path chromium-browser\
-      http://127.0.0.1:8000
+      --browser-executable-path "$(command -v chromium-browser)" \
+      http://127.0.0.1:8000 output.html
 
-    grep -F 'Page saved with SingleFile' 'Directory listing for'*.html
+    grep -F 'Page saved with SingleFile' output.html
+    grep -F 'Directory listing for' output.html
 
-    kill $pid
-    wait
+    kill "$pid"
+    wait "$pid" || true
+    trap - EXIT
 
     runHook postCheck
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
     homepage = "https://github.com/gildas-lormeau/single-file-cli";
-    license = lib.licenses.agpl3Only;
+    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ n8henrie ];
     mainProgram = "single-file";
   };
-}
+})
