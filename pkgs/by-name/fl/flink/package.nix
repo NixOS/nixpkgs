@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation rec {
   pname = "flink";
-  version = "2.3.0";
+  version = "2.3.1";
 
   src = fetchurl {
     url = "mirror://apache/flink/${pname}-${version}/${pname}-${version}-bin-scala_2.12.tgz";
-    sha256 = "sha256-tShksMQqNjitsIlbl1QqPKggoMPe/ameum5FwvjKSWo=";
+    sha256 = "sha256-L9ojWAdM6Ian0fhpr/cPKucuIJjUl9/IROrYbL1kQCs=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
