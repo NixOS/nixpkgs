@@ -18,7 +18,7 @@
   typing-extensions,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "asyncssh";
   version = "2.24.2";
   pyproject = true;
@@ -26,7 +26,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "ronf";
     repo = "asyncssh";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
   };
 
@@ -55,7 +55,7 @@ buildPythonPackage rec {
     openssl
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   patches = [
     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
@@ -81,7 +81,7 @@ buildPythonPackage rec {
   meta = {
     description = "Asynchronous SSHv2 Python client and server library";
     homepage = "https://asyncssh.readthedocs.io/";
-    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
     license =
       with lib.licenses;
       OR [
@@ -90,4 +90,4 @@ buildPythonPackage rec {
       ];
     maintainers = [ ];
   };
-}
+})
