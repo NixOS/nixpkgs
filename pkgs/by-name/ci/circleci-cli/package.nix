@@ -10,7 +10,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "circleci-cli";
-  version = "1.18.0";
+  version = "1.20.0";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ buildGo127Module (finalAttrs: {
     owner = "CircleCI-Public";
     repo = "circleci-cli";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8YeIVESwSNOzkznEh/nfx6mVwaVJkoERuOTkm9u59Ac=";
+    sha256 = "sha256-l1RJ9pB5BRSBzhuAV/Fe6Z7Of4SygsEKDeaydcivSY0=";
   };
 
   vendorHash = "sha256-cABsIdsrAYbP7YZtDIMHFaofNgxRerx0dBg7wX9W6cs=";

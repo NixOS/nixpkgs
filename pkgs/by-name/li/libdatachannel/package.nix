@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libdatachannel";
-  version = "0.24.7";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "paullouisageneau";
     repo = "libdatachannel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EcyLDprMGc36j8rwkfzU1evjyPFiCu4IhwfEhYZhZD8=";
+    hash = "sha256-DIxQ/734zcLiZr435m326vhKXd1/ivbXPX8zzIO72N8=";
   };
 
   outputs = [

@@ -1,5 +1,4 @@
 {
-  stdenv,
   buildGo126Module,
   fetchFromGitHub,
   lib,
@@ -42,7 +41,6 @@ buildGo126Module rec {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Command line tool for installing and using Jenkins X";
     mainProgram = "jx";
     homepage = "https://jenkins-x.io";

@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "material-you-theme";
-  version = "5.0.15";
+  version = "5.0.16";
 
   src = fetchFromGitHub {
     owner = "Nerwyn";
     repo = "material-you-theme";
     tag = version;
-    hash = "sha256-QH6g5CArk1hO5u7WVDd0JtKUAH96OpoQd44qJtO9MEQ=";
+    hash = "sha256-AhAmTRcVHn9hEn4w9Px5LJ4xznDEfmutmjZ53gdPkI0=";
   };
 
-  npmDepsHash = "sha256-Cl+F9lJX9vVlwHoRkbzcRLeUAEtaRbjhcMJp7euZmTg=";
+  npmDepsHash = "sha256-oLdiM8fBCXOrRgTfBiL1vr0a75G91KKdOUo8OMAd9cY=";
 
   installPhase = ''
     runHook preInstall

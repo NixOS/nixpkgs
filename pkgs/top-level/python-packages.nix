@@ -4194,6 +4194,8 @@ self: super: with self; {
 
   datalad = callPackage ../development/python-modules/datalad { };
 
+  datalad-core = callPackage ../development/python-modules/datalad-core { };
+
   datalad-gooey = callPackage ../development/python-modules/datalad-gooey { };
 
   datalad-next = callPackage ../development/python-modules/datalad-next { };
@@ -7153,6 +7155,8 @@ self: super: with self; {
   google-cloud-access-context-manager =
     callPackage ../development/python-modules/google-cloud-access-context-manager
       { };
+
+  google-cloud-aiplatform = callPackage ../development/python-modules/google-cloud-aiplatform { };
 
   google-cloud-appengine-logging =
     callPackage ../development/python-modules/google-cloud-appengine-logging
@@ -13404,6 +13408,8 @@ self: super: with self; {
   padne = callPackage ../development/python-modules/padne { };
 
   pagelabels = callPackage ../development/python-modules/pagelabels { };
+
+  pagerduty = callPackage ../development/python-modules/pagerduty { };
 
   paginate = callPackage ../development/python-modules/paginate { };
 
@@ -23154,6 +23160,8 @@ self: super: with self; {
   wordfreq = callPackage ../development/python-modules/wordfreq { };
 
   wordninja = callPackage ../development/python-modules/wordninja { };
+
+  workos = callPackage ../development/python-modules/workos { };
 
   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
 
