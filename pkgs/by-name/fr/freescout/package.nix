@@ -7,13 +7,13 @@
 stdenv.mkDerivation (finalAttrs: {
   preferLocalBuild = true;
   pname = "freescout";
-  version = "1.8.252";
+  version = "1.8.253";
 
   src = fetchFromGitHub {
     owner = "freescout-help-desk";
     repo = "freescout";
     tag = finalAttrs.version;
-    hash = "sha256-S5wGmH5maenkVl5YqTJUTLvluf/1EyQ65ThLZ3aihPA=";
+    hash = "sha256-b1zm9eUBIQGCT+v5ENv2bXV71Rd7zDRmUF6JOc1PRus=";
   };
 
   patches = [
