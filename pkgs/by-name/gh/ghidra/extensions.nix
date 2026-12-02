@@ -3,6 +3,7 @@
   newScope,
   callPackage,
   ghidra,
+  kuna,
 }:
 
 lib.makeScope newScope (self: {
@@ -28,6 +29,8 @@ lib.makeScope newScope (self: {
   gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
 
   kaiju = self.callPackage ./extensions/kaiju { };
+
+  kuna = self.callPackage ./extensions/kuna { inherit kuna; };
 
   lightkeeper = self.callPackage ./extensions/lightkeeper { };
 
