@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     else
       null;
 
+  enableParallelBuilding = true;
+
   postInstall = ''
     moveToOutput bin/gsl-config "$dev"
   '';
