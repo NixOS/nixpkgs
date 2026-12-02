@@ -4,6 +4,7 @@
   fetchurl,
   appimageTools,
   imagemagick,
+  makeWrapper,
 }:
 
 let
@@ -38,7 +39,10 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
-  nativeBuildInputs = [ imagemagick ];
+  nativeBuildInputs = [
+    imagemagick
+    makeWrapper
+  ];
 
   extraPkgs =
     pkgs: with pkgs; [
@@ -55,6 +59,9 @@ appimageTools.wrapType2 {
   '';
 
   extraInstallCommands = ''
+    wrapProgram $out/bin/${pname} \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
+
     install -Dm444 ${appimageContents}/${desktopName}.desktop -t $out/share/applications
 
     substituteInPlace $out/share/applications/${desktopName}.desktop \
