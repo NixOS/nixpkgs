@@ -97,6 +97,9 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./patches/3.0-immodules.cache.patch
     ./patches/3.0-Xft-setting-fallback-compute-DPI-properly.patch
+    # Backport this upstream fix until it is included in a GTK 3 release.
+    # https://gitlab.gnome.org/GNOME/gtk/-/commit/692439ec8d41008f9d9726359013f44d8473ad7b
+    ./patches/gtk3-wayland-monitor-lifetime.patch
     # Backport of MR 5531 to fix sincos detection with clang
     # Adds proper headers and -D_GNU_SOURCE to function checks
     # MR 5531 was only merged into GTK 4, never backported to gtk-3-24
