@@ -10,7 +10,6 @@ let
   inherit (lib)
     mkOption
     mkEnableOption
-    mkPackageOption
     types
     maintainers
     generators
@@ -144,7 +143,16 @@ in
       description = "Webserver to serve Pelican Panel with. Set to `none` to configure it yourself.";
     };
 
-    package = mkPackageOption pkgs "pelican-panel" { };
+    package = mkOption {
+      type = types.package;
+      default =
+        if cfg.plugins.enable then
+          pkgs.pelican-panel.override { enablePlugins = true; }
+        else
+          pkgs.pelican-panel;
+      defaultText = lib.literalExpression "pkgs.pelican-panel";
+      description = "The pelican-panel package to use.";
+    };
 
     phpPackage = mkOption {
       type = types.package;
@@ -230,6 +238,10 @@ in
     secretEnvironmentFile = mkOption {
       type = types.path;
       description = "Path to a .env file containing secret configuration values. Merged before configuration at runtime so its values take precedence.";
+    };
+
+    plugins = {
+      enable = mkEnableOption "pelican panel plugins";
     };
   };
 
