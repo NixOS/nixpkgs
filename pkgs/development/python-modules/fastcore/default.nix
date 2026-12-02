@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastcore";
-  version = "2.3.3";
+  version = "2.3.13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "fastcore";
     tag = finalAttrs.version;
-    hash = "sha256-JBMtf3NHtQ8AEL0JViq2/ytvaVbuWLPG3KvwqPUDgt4=";
+    hash = "sha256-lVVqeQU2WetNudNRx8RRvX8D6e7P8w6OsuNRoCuQs88=";
   };
 
   build-system = [ setuptools ];

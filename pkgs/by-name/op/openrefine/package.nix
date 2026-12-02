@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   fetchFromGitHub,
   buildNpmPackage,
   curl,
@@ -138,7 +137,6 @@ maven.buildMavenPackage rec {
       fromSource
       binaryBytecode # maven dependencies
     ];
-    broken = stdenv.hostPlatform.isDarwin; # builds, doesn't run
     mainProgram = "refine";
   };
 }

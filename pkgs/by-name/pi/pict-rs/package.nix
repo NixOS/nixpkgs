@@ -1,5 +1,4 @@
 {
-  stdenv,
   lib,
   fetchFromGitea,
   rustPlatform,
@@ -47,7 +46,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.tests = { inherit (nixosTests) pict-rs; };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Simple image hosting service";
     mainProgram = "pict-rs";
     homepage = "https://git.asonix.dog/asonix/pict-rs";

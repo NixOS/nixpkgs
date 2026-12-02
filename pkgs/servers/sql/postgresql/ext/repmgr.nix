@@ -10,13 +10,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "repmgr";
-  version = "5.5.1";
+  version = "5.5.2";
 
   src = fetchFromGitHub {
     owner = "EnterpriseDB";
     repo = "repmgr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dyDAJUqEuf57hHUhqJdr2b5BJxjGCbQuH6GtPgtVmE8=";
+    hash = "sha256-8nByZXVFNQWMregW3fb98dfrroDNTzcu8lm4R0Mlw0I=";
   };
 
   nativeBuildInputs = [ flex ];
