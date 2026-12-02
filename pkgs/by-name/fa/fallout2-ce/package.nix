@@ -126,7 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/alexbatalov/fallout2-ce";
     license = lib.licenses.sustainableUse;
-    maintainers = with lib.maintainers; [ hughobrien ];
+    maintainers = with lib.maintainers; [
+      hughobrien
+      iedame
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "fallout2-ce";
   };
