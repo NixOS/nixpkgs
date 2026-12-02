@@ -3,6 +3,8 @@
   stdenv,
   fetchzip,
   makeWrapper,
+  makeDesktopItem,
+  copyDesktopItems,
   unzip,
   jre,
   libGL,
@@ -33,7 +35,24 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    copyDesktopItems
     makeWrapper
+    unzip
+  ];
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "mixing-station";
+      desktopName = "Mixing Station";
+      comment = "Remote control app for digital audio mixers";
+      exec = "mixing-station";
+      icon = "mixing-station";
+      categories = [
+        "AudioVideo"
+        "Audio"
+        "Mixer"
+      ];
+    })
   ];
 
   dontBuild = true;
@@ -69,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
             --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
             --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib" \
             --suffix PATH : "${lib.makeBinPath dialogTools}"
+      unzip -p mixing-station-desktop.jar html/favicon.png > mixing-station.png
+      install -Dm644 mixing-station.png "$out/share/pixmaps/mixing-station.png"
       runHook postInstall
     '';
 
