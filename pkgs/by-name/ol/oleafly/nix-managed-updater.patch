@@ -1,0 +1,108 @@
+--- a/src-tauri/capabilities/default.json
++++ b/src-tauri/capabilities/default.json
+@@ -23,7 +23,6 @@
+     "shell:allow-open",
+     "os:default",
+     "clipboard-manager:allow-read-text",
+-    "clipboard-manager:allow-write-text",
+-    "updater:allow-check"
++    "clipboard-manager:allow-write-text"
+   ]
+ }
+--- a/src-tauri/capabilities/update.json
++++ b/src-tauri/capabilities/update.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "../gen/schemas/desktop-schema.json",
+   "identifier": "update",
+-  "description": "The update window: it checks for the update, opens release notes and closes itself. Downloads and installs go through the app's own update commands.",
++  "description": "The update window displays the Nix update instructions.",
+   "windows": ["update"],
+   "permissions": [
+     "core:default",
+@@ -12,7 +12,6 @@
+     "core:window:allow-set-title",
+     "core:window:allow-start-dragging",
+     "shell:allow-open",
+-    "os:default",
+-    "updater:allow-check"
++    "os:default"
+   ]
+ }
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -664,7 +664,7 @@
+ 
+     #[cfg(desktop)]
+     {
+-        if flatpak::app_id().is_none() {
++        if !updater::NIX_MANAGED && flatpak::app_id().is_none() {
+             builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+         }
+         builder = builder.plugin(tauri_plugin_process::init());
+--- a/src-tauri/src/updater.rs
++++ b/src-tauri/src/updater.rs
+@@ -9,6 +9,9 @@
+ use tauri::{ipc::Channel, Manager, Resource, ResourceId, Runtime, State, Url, Webview};
+ use tokio::sync::{oneshot, watch};
+ 
++pub const NIX_MANAGED: bool = option_env!("OLEAFLY_NIX_MANAGED_UPDATES").is_some();
++const NIX_UPDATE_MESSAGE: &str = "Update Oleafly through Nix.";
++
+ const DOWNLOAD_IDLE_TIMEOUT: Duration = Duration::from_secs(60);
+ const DOWNLOAD_TOTAL_TIMEOUT: Duration = Duration::from_secs(2 * 60 * 60);
+ const SETTLEMENT_TIMEOUT: Duration = Duration::from_secs(3 * 60);
+@@ -365,6 +368,9 @@
+     rid: ResourceId,
+     on_event: Channel<DownloadEvent>,
+ ) -> Result<ResourceId, String> {
++    if NIX_MANAGED {
++        return Err(NIX_UPDATE_MESSAGE.into());
++    }
+     require_window(webview.label(), webview.window().label(), true)?;
+     if state.downloading.swap(true, Ordering::AcqRel) {
+         return Err("An update is already downloading.".into());
+@@ -486,6 +492,9 @@
+     state: State<'_, UpdateState>,
+     rid: ResourceId,
+ ) -> Result<(), String> {
++    if NIX_MANAGED {
++        return Err(NIX_UPDATE_MESSAGE.into());
++    }
+     require_window(webview.label(), webview.window().label(), true)?;
+     let downloaded = webview
+         .resources_table()
+@@ -624,6 +633,33 @@
+         assert_eq!(replaceable, takes_files);
+     }
+ 
++    #[tokio::test]
++    async fn nix_managed_update_commands_reject_without_a_plugin() {
++        if !NIX_MANAGED {
++            return;
++        }
++        let app = tauri::test::mock_builder()
++            .manage(UpdateState::default())
++            .build(tauri::test::mock_context(tauri::test::noop_assets()))
++            .unwrap();
++        // Even with MockRuntime, Tauri creates a data directory on Linux.
++        // Nix's sandbox HOME is not writable, so give this window its own directory.
++        let webview_data = tempfile::tempdir().unwrap();
++        let window = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
++            .data_directory(webview_data.path().to_path_buf())
++            .build()
++            .unwrap();
++        let webview: Webview<tauri::test::MockRuntime> = window.as_ref().clone();
++
++        let download_error =
++            download_update(webview.clone(), app.state(), 0, Channel::new(|_| Ok(())))
++                .await
++                .unwrap_err();
++        let install_error = install_update(webview, app.state(), 0).await.unwrap_err();
++        assert_eq!(download_error, NIX_UPDATE_MESSAGE);
++        assert_eq!(install_error, NIX_UPDATE_MESSAGE);
++    }
++
+     struct UpdateFixture {
+         app: tauri::App<tauri::test::MockRuntime>,
+         webview: Webview<tauri::test::MockRuntime>,
