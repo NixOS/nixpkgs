@@ -2,22 +2,38 @@
   lib,
   stdenv,
   fetchurl,
+  versionCheckHook,
   pkgsCross,
+  nixosTests,
+  # Professional edition: server-side --permit-key access control and UDP L4S.
+  # A build-time feature toggle only; the source and license are the same.
+  enableProfessional ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "iperf";
-  version = "2.2.1";
+  version = "2.2.2";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "mirror://sourceforge/iperf2/files/iperf-${finalAttrs.version}.tar.gz";
-    hash = "sha256-dUqwp+KAM9vqgTCO9CS8ffTW4v4xtgzFNrYbUf772Ps=";
+    hash = "sha256-QAjh3HzetoYFdH4R6VSlsl9GRqttcSB9l5rOxd59OFo=";
   };
 
-  configureFlags = [ "--enable-fastsampling" ];
+  patches = [
+    # https://sourceforge.net/p/iperf2/code/ci/af46d8790d8f688958f9d041a6a34bee756b4e9e/
+    # On SIGHUP, --permit-key-file was reloaded only after the next client,
+    # which was still checked against the old keys.
+    # Remove when bumping past 2.2.2.
+    ./permit-key-reload.patch
+  ];
+
+  configureFlags = [
+    "--enable-fastsampling"
+    (lib.enableFeature enableProfessional "professional")
+  ];
 
   makeFlags = [ "AR:=$(AR)" ];
 
@@ -26,12 +42,19 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/bin/iperf2 $out/bin/iperf
   '';
 
-  passthru.tests = {
-    cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru = {
+    professional = enableProfessional;
+    tests = {
+      cross-aarch64 = pkgsCross.aarch64-multiplatform.iperf2;
+      nixos = nixosTests.iperf2;
+    };
   };
 
   meta = {
-    homepage = "https://sourceforge.net/projects/iperf/";
+    homepage = "https://sourceforge.net/projects/iperf2/";
     description = "Tool to measure IP bandwidth using UDP or TCP";
     platforms = lib.platforms.unix;
     license = lib.licenses.mit;
