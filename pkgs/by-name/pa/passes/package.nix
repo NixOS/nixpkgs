@@ -35,6 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "conf.set('PYTHON', python.find_installation('python3').full_path())" "conf.set('PYTHON', '${
         lib.getExe (python3.withPackages (pp: [ pp.pygobject3 ]))
       }')"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Python's locale module lacks bindtextdomain/textdomain/gettext on Darwin
+    substituteInPlace src/passes.in \
+      --replace-fail "import locale" "import gettext" \
+      --replace-fail "locale." "gettext."
+
+    substituteInPlace src/model/barcode_content_encoder.py.in \
+      --replace-fail "libbarcode-content-encoder.so" "libbarcode-content-encoder${stdenv.hostPlatform.extensions.sharedLibrary}"
   '';
 
   strictDeps = true;
@@ -63,6 +72,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin; # Crashes
   };
 })
