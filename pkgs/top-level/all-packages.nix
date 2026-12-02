@@ -9731,6 +9731,7 @@ with pkgs;
   pub2nix = recurseIntoAttrs (callPackage ../build-support/dart/pub2nix { });
 
   buildDartApplication = callPackage ../build-support/dart/build-dart-application { };
+  dartUpdateScript = callPackage ../build-support/dart/build-dart-application/update-script.nix { };
 
   dartHooks = recurseIntoAttrs (callPackage ../build-support/dart/build-dart-application/hooks { });
 
