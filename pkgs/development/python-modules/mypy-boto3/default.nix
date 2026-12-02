@@ -407,8 +407,8 @@ in
       "sha256-u6i3fJH4Yrq184pZaSu0yTmMoX/M1klPvAcU0JKalFQ=";
 
   mypy-boto3-dlm =
-    buildMypyBoto3Package "dlm" "1.44.0"
-      "sha256-2P9ZsVJFrQpzvA1sgXrN9BGsxlZhJX/ipvRqfg2zdXI=";
+    buildMypyBoto3Package "dlm" "1.44.16"
+      "sha256-AyDc0xk2NdwLVMrmIC/sXMBhzkwB6p8iwaGNjwQAolA=";
 
   mypy-boto3-dms =
     buildMypyBoto3Package "dms" "1.44.0"
