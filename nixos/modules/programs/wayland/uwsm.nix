@@ -143,6 +143,13 @@ in
         # UWSM recommends dbus broker for better compatibility
         services.dbus.implementation = "broker";
 
+        # The login shell that starts uwsm exports these guards. In the user
+        # manager, they would make the login shells of user services skip
+        # set-environment and keep the minimal PATH of their units.
+        environment.etc."xdg/uwsm/env.d/nixos".text = ''
+          export UWSM_NEVER_EXPORT_VARNAMES="''${UWSM_NEVER_EXPORT_VARNAMES}''${UWSM_NEVER_EXPORT_VARNAMES:+ }__ETC_PROFILE_DONE __NIXOS_SET_ENVIRONMENT_DONE"
+        '';
+
         # Restarting these kills the graphical session, same treatment as the
         # display-manager modules.
         systemd.user.services = lib.genAttrs sessionServices (_: {
