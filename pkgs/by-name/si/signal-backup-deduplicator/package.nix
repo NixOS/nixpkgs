@@ -35,7 +35,5 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [ GaetanLepage ];
     mainProgram = "signal_backup_deduplicate";
     platforms = lib.platforms.all;
-    # ld: symbol(s) not found for architecture ...
-    broken = stdenv.hostPlatform.isDarwin;
   };
 }
