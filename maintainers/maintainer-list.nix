@@ -14580,6 +14580,12 @@
     github = "jpas";
     githubId = 5689724;
   };
+  jpavonabian = {
+    name = "Jesús Pavón Abián";
+    email = "correo@jesuspavonabian.es";
+    github = "jpavonabian";
+    githubId = 12977038;
+  };
   jpdoyle = {
     email = "joethedoyle@gmail.com";
     github = "jpdoyle";
