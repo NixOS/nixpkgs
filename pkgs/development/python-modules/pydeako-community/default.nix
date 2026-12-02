@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydeako-community";
-  version = "0.7.1";
+  version = "0.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydeako-community";
     repo = "pydeako";
     tag = finalAttrs.version;
-    hash = "sha256-BXB66Pt5rL0Xa9tZRsIqDTkQxmaN04iytF0jlwgzHIM=";
+    hash = "sha256-FAAFCym2wBVMdoD+ivSejuZelseD5+xcmF2jlIjRhng=";
   };
 
   postPatch = ''
