@@ -1,6 +1,6 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchzip,
   makeWrapper,
   makeDesktopItem,
@@ -22,7 +22,7 @@
   yad,
   which,
 }:
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mixing-station";
   version = "3.2.1";
 
@@ -54,8 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     })
   ];
-
-  dontBuild = true;
 
   installPhase =
     let
