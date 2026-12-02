@@ -17,21 +17,22 @@ let
     filter
     foldl'
     functionArgs
-    getAttrFromPath
-    genericClosure
+    genAttrs
     genList
+    genericClosure
+    getAttrFromPath
     head
     id
     init
     isAttrs
     isFunction
-    oldestSupportedReleaseIsAtLeast
     isList
     isString
     last
     length
     mapAttrs
     mapAttrsToList
+    oldestSupportedReleaseIsAtLeast
     optional
     optionalAttrs
     optionalString
@@ -39,10 +40,10 @@ let
     recursiveUpdate
     remove
     reverseList
-    sort
-    sortOn
     seq
     setAttrByPath
+    sort
+    sortOn
     substring
     take
     trace
@@ -428,10 +429,10 @@ let
       loadModule =
         m:
         if isFunction m then
-          fallbackKey: unifyModuleSyntax' (applyModuleArgs' fallbackKey m) fallbackKey
+          fallbackKey: unifyModuleSyntax (applyModuleArgs' fallbackKey m) fallbackKey
         else if isAttrs m then
           if m._type or "module" == "module" then
-            unifyModuleSyntax' m
+            unifyModuleSyntax m
           else if m._type == "if" || m._type == "override" then
             loadModule { config = m; }
           else
@@ -462,7 +463,7 @@ let
             contents = import m;
             path = (toString m);
           in
-          unifyModuleSyntax' (
+          unifyModuleSyntax (
             if isFunction contents then applyModuleArgs' path contents else contents
           ) path path;
 
@@ -665,11 +666,9 @@ let
     Massage a module into canonical form, that is, a set consisting
     of ‘options’, ‘config’ and ‘imports’ attributes.
 
-    In the future, this will no longer be accessible outside of Nixpkgs.
-
     # Inputs
 
-    `file`
+    `m`
 
     : 1\. Function argument
 
@@ -677,37 +676,11 @@ let
 
     : 2\. Function argument
 
-    `m`
+    `file`
 
     : 3\. Function argument
   */
   unifyModuleSyntax =
-    file: key: m:
-    # Internal representation uses
-    unifyModuleSyntax' m key file;
-
-  /**
-    Massage a module into canonical form, that is, a set consisting
-    of ‘options’, ‘config’ and ‘imports’ attributes.
-
-    This is the same as `unifyModuleSyntax`, just with the order of the
-    parameters changed for better partial application.
-
-    # Inputs
-
-    `m`
-
-    : 1\. Function argument
-
-    `key`
-
-    : 2\. Function argument
-
-    `file`
-
-    : 3\. Function argument
-  */
-  unifyModuleSyntax' =
     let
       attrsToRemove = [
         "_class"
@@ -789,10 +762,6 @@ let
           else
             removeAttrs m shorthandAttrsToRemove;
       };
-
-  # TODO: remove, now unused
-  applyModuleArgsIfFunction =
-    key: f: args@{ config, ... }: if isFunction f then applyModuleArgs args key f else f;
 
   # Module arguments are resolved in a strict manner when attribute set
   # deconstruction is used.  As the arguments are now defined with the
@@ -2485,22 +2454,20 @@ let
   };
 
   private =
-    mapAttrs
+    genAttrs
+      [
+        "dischargeProperties"
+        "mergeModules"
+        "mergeModules'"
+        "pushDownProperties"
+        "unifyModuleSyntax"
+        "applyModuleArgsIfFunction"
+        "collectModules"
+      ]
       (
         k:
-        warn "External use of `lib.modules.${k}` is deprecated. If your use case isn't covered by non-deprecated functions, we'd like to know more and perhaps support your use case well, instead of providing access to these low level functions. In this case please open an issue in https://github.com/nixos/nixpkgs/issues/."
-      )
-      {
-        inherit
-          applyModuleArgsIfFunction
-          dischargeProperties
-          mergeModules
-          mergeModules'
-          pushDownProperties
-          unifyModuleSyntax
-          ;
-        collectModules = collectModules null;
-      };
+        throw "External use of `lib.modules.${k}` is deprecated. If your use case isn't covered by non-deprecated functions, we'd like to know more and perhaps support your use case well, instead of providing access to these low level functions. In this case please open an issue in https://github.com/nixos/nixpkgs/issues/."
+      );
 
   /**
     Error messages produced by the module system.
