@@ -25,6 +25,10 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = 0;
 
+  # Upstream gates its slow simulation tests behind -short (CI runs them all);
+  # without it internal/sim alone hits Go's 10 min test timeout on Hydra.
+  checkFlags = [ "-short" ];
+
   __darwinAllowLocalNetworking = true; # the server/multiplayer tests need local networking
 
   doInstallCheck = true;
