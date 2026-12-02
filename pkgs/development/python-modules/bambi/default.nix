@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bambi";
-  version = "0.21.0";
+  version = "0.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bambinos";
     repo = "bambi";
     tag = finalAttrs.version;
-    hash = "sha256-1+NtsjGjVJLVqKD84IqpOoS2btON3hpHM2YI/pqmEN8=";
+    hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
   };
 
   build-system = [
