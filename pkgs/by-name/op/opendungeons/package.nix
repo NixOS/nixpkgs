@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  ogre_13,
+  ogre,
   cegui,
   fetchFromGitHub,
 
@@ -20,9 +20,11 @@
 }:
 
 let
-  ogre' = ogre_13.overrideAttrs (old: {
+  # same options as upstream's snapcraft.yaml
+  ogre' = ogre.overrideAttrs (old: {
     cmakeFlags = old.cmakeFlags ++ [
       "-DOGRE_RESOURCEMANAGER_STRICT=0"
+      (lib.cmakeBool "OGRE_NODELESS_POSITIONING" true)
     ];
   });
   cegui' = cegui.override {
@@ -31,13 +33,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "opendungeons";
-  version = "0-unstable-2024-07-27";
+  version = "0.7.1-unstable-2026-11-17";
 
   src = fetchFromGitHub {
     owner = "paroj";
     repo = "OpenDungeons";
-    rev = "2574db9fbe99aeb6a058b7a27bc191da37978c95";
-    hash = "sha256-EeyLwZmaVzzbxPA4PIooVbw12wYb131x+rnIB8n4fgg=";
+    rev = "d9d0a6a1272ab2469f28d0ee9f4b557b2427cbc5";
+    hash = "sha256-xVV8wnnTNj2+E8r7qrkE0HMAbSdvBNMIqSA4zGY7vwc=";
   };
 
   patches = [
@@ -46,14 +48,9 @@ stdenv.mkDerivation {
   ];
 
   # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
-  postPatch =
-    lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-      cp source/utils/StackTrace{Stub,Unix}.cpp
-    ''
-    + ''
-      substituteInPlace CMakeLists.txt \
-        --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-    '';
+  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
+    cp source/utils/StackTrace{Stub,Unix}.cpp
+  '';
 
   strictDeps = true;
 
