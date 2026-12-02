@@ -354,6 +354,14 @@ with haskellLib;
   # https://codeberg.org/fgaz/changelog-d/pulls/27
   changelog-d = doJailbreak super.changelog-d;
 
+  # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
+  # https://github.com/phadej/spdx/issues/64
+  spdx = doJailbreak super.spdx;
+
+  # 2026-12-01: Allow time >= 1.14
+  # https://github.com/hadolint/language-docker/issues/121
+  language-docker = doJailbreak super.language-docker;
+
   # network < 3.2.8
   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
   iserv-proxy = doJailbreak super.iserv-proxy;
@@ -1397,25 +1405,6 @@ with haskellLib;
 
   gargoyle-postgresql-nix = addBuildTool pkgs.postgresql super.gargoyle-postgresql-nix;
 
-  # PortMidi needs an environment variable to have ALSA find its plugins:
-  # https://github.com/NixOS/nixpkgs/issues/6860
-  PortMidi = overrideCabal (drv: {
-    patches = (drv.patches or [ ]) ++ [
-      ./patches/portmidi-alsa-plugins.patch
-      # Fixes compilation with GCC15 which defaults to C23
-      # https://github.com/PortMidi/PortMidi-haskell/pull/24
-      (pkgs.fetchpatch {
-        name = "PortMidi-C23.patch";
-        url = "https://github.com/PortMidi/PortMidi-haskell/commit/24b6ce1c77137b055ae57a99080d5f1616490197.patch";
-        sha256 = "sha256-PqnWA/DMW00Gtfa4YDV6iC/MXwQ3gFsNESbx+daw4C4=";
-      })
-    ];
-    postPatch = (drv.postPatch or "") + ''
-      substituteInPlace portmidi/pm_linux/pmlinuxalsa.c \
-        --replace @alsa_plugin_dir@ "${pkgs.alsa-plugins}/lib/alsa-lib"
-    '';
-  }) super.PortMidi;
-
   scat = overrideCabal (drv: {
     patches = [
       # Fix build with base >= 4.11 (https://github.com/redelmann/scat/pull/6)
@@ -2130,6 +2119,20 @@ with haskellLib;
 
   # Too strict bound on hspec (<2.11)
   utf8-light = doJailbreak super.utf8-light;
+
+  calligraphy = appendPatches [
+    (fetchpatch {
+      name = "support-ghc-912.patch";
+      url = "https://github.com/jonascarpay/calligraphy/commit/c9460275cad58e98be590a4fe5d257722703ed7f.patch";
+      hash = "sha256-xxzOA6UlENKH000YYA1Hfkaov0Osc/lNb6Zw8IKd5U4=";
+    })
+    (fetchpatch {
+      name = "support-ghc-914.patch";
+      url = "https://github.com/jonascarpay/calligraphy/commit/546980f7eeeb2a3f34f56d6db0e2235aec09d683.patch";
+      includes = [ "src/*" ];
+      hash = "sha256-1WGvlxjimPTib9Ww9XRwkEERqUKQe9iFyIaHm6sjqfA=";
+    })
+  ] super.calligraphy;
 
   # BSON defaults to requiring network instead of network-bsd which is
   # required nowadays: https://github.com/mongodb-haskell/bson/issues/26
@@ -3213,6 +3216,10 @@ with haskellLib;
   # and therefore aren't uploaded to hackage
   # Needs to be fixed upstream
   haskore = dontCheck (doJailbreak super.haskore);
+
+  # Allow containers >= 0.6 https://github.com/Euterpea/Euterpea2/issues/72
+  # Allow PortMidi == 0.2.0.1 https://github.com/Euterpea/Euterpea2/issues/73
+  Euterpea = doJailbreak super.Euterpea;
 
   # 2025-07-10: Hackage release is outdated, https://github.com/portnov/libssh2-hs/issues/77
   libssh2 = overrideSrc {
