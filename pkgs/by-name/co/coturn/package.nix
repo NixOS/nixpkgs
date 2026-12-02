@@ -55,7 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
   env.NIX_CFLAGS_COMPILE = "-fcommon";
 
   passthru = {
-    tests.coturn = nixosTests.coturn;
+    tests = {
+      inherit (nixosTests) coturn coturn-modular;
+    };
     services.default = {
       imports = [
         (lib.modules.importApply ./service.nix {
