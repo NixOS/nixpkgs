@@ -18,14 +18,14 @@
 
 buildPythonPackage rec {
   pname = "bcrypt";
-  version = "5.0.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyca";
     repo = "bcrypt";
     tag = version;
-    hash = "sha256-7Dp07xoq6h+fiP7d7/TRRoYszWsyQF1c4vuFUpZ7u6U=";
+    hash = "sha256-wGZb9lIB7hMHgBrEnMzTo9wjPejLtyVC1a5jfJp7+oE=";
   };
 
   cargoRoot = "src/_bcrypt";
@@ -36,7 +36,7 @@ buildPythonPackage rec {
       src
       cargoRoot
       ;
-    hash = "sha256-hYMJlwxnXA0ZOJiyZ8rDp9govVcc1SGkDfqUVngnUPQ=";
+    hash = "sha256-zrGNp2Eyt1rP0D67omhgN4G59UcTDVxIxUbPsCZWFUE=";
   };
 
   build-system = [
