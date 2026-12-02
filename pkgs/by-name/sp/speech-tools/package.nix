@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-unbonded-variable.patch
     # Fix "ISO C++17 does not allow 'register' storage class specifier
     ./remove-register-specifier.patch
+    # Fix naming conflict with C++20 concepts
+    ./fix-concepts.patch
   ];
 
   buildInputs = [
