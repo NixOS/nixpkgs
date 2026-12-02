@@ -21,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3-image";
-  version = "3.4.8";
+  version = "3.4.10";
 
   outputs = [
     "lib"
@@ -33,16 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL_image";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-knu9AXyCrO9WDcJwu3+1MmkJDYkli5bbwnqpMErIIzs=";
+    hash = "sha256-u2lZMulVK5Lc5j0f6nEbMGLY7g4PrT5sIMdfmX+n/qU=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "CVE-2026-117557.patch";
-      url = "https://github.com/libsdl-org/SDL_image/commit/5cfbe85f3a783417eec4d5aa0660b40c2cff5292.patch";
-      hash = "sha256-mcwXphjE5haGrWmH0oQBUY3TigJas4dRRD2Rd7PJ1vI=";
-    })
-  ];
 
   strictDeps = true;
   __structuredAttrs = true;
