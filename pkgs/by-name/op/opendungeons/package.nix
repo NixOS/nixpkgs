@@ -45,6 +45,9 @@ stdenv.mkDerivation {
   patches = [
     ./cmakepaths.patch
     ./fix_link_date_time.patch
+    # fix crashes when starting another game without quitting
+    # https://github.com/paroj/OpenDungeons/pull/1
+    ./fix-minimap-crashes.patch
   ];
 
   # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
