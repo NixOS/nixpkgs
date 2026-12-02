@@ -51,6 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
+    install -Dm644 90-wluma-backlight.rules -t $out/lib/udev/rules.d
+    install -Dm644 wluma.service -t $out/lib/systemd/user
+
     wrapProgram $out/bin/wluma \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
   '';
