@@ -385,6 +385,7 @@
   ./programs/wayland/sway.nix
   ./programs/wayland/umbriel.nix
   ./programs/wayland/uwsm.nix
+  ./programs/wayland/viewport.nix
   ./programs/wayland/waybar.nix
   ./programs/wayland/wayfire.nix
   ./programs/wayland/wayvnc.nix
