@@ -113,7 +113,10 @@ rustPlatform.buildRustPackage rec {
     changelog = "https://github.com/golemcloud/golem/releases/tag/${src.tag}";
     homepage = "https://www.golem.cloud/";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ kmatasfp ];
+    maintainers = with lib.maintainers; [
+      bachp
+      kmatasfp
+    ];
     mainProgram = "golem-cli";
   };
 }
