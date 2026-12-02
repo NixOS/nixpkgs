@@ -16,13 +16,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-qt${majorVersion}";
-  version = "5.1.16";
+  version = "5.1.17";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = "fcitx5-qt";
     tag = finalAttrs.version;
-    hash = "sha256-UJxO+1F9fj6dZKyex680W1fHh+azoQGQAsLPSEQ8dHI=";
+    hash = "sha256-BmOVXu1JJtCUTtP+l7k+CYUcPk0HhVLjhjtB8YeAreo=";
   };
 
   postPatch = ''
