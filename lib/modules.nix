@@ -1479,6 +1479,11 @@ let
     to refer to the full configuration without creating an infinite
     recursion.
 
+    This function only works if `cfg` needs discharging. Callers should check
+    first:
+
+      if cfg ? _type then pushDownProperties cfg else [ cfg ]
+
     # Inputs
 
     `cfg`
@@ -1509,16 +1514,13 @@ let
           [ content ];
     in
     cfg:
-    if cfg ? _type then
-      if cfg._type == "if" then
-        pushDownContent (_: mkIf cfg.condition) cfg.content
-      else if cfg._type == "merge" then
-        concatMap pushDownProperties cfg.contents
-      else if cfg._type == "override" then
-        pushDownContent (_: mkOverride cfg.priority) cfg.content
-      # FIXME: handle mkOrder?
-      else
-        [ cfg ]
+    if cfg._type == "if" then
+      pushDownContent (_: mkIf cfg.condition) cfg.content
+    else if cfg._type == "merge" then
+      concatMap (cfg: if cfg ? _type then pushDownProperties cfg else [ cfg ]) cfg.contents
+    else if cfg._type == "override" then
+      pushDownContent (_: mkOverride cfg.priority) cfg.content
+    # FIXME: handle mkOrder?
     else
       [ cfg ];
 
@@ -1691,7 +1693,7 @@ let
                 inherit value;
               };
             }
-          )) (pushDownProperties value)
+          )) (if value ? _type then pushDownProperties value else [ value ])
         ) opt.definitionsWithLocations
       );
     in
