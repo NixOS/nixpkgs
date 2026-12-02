@@ -32,7 +32,6 @@ let
     length
     mapAttrs
     mapAttrsToList
-    min
     optional
     optionalAttrs
     optionalString
@@ -1621,7 +1620,13 @@ let
         def: if def.value._type or "" == "override" then def.value.priority else defaultOverridePriority;
       strip =
         def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
-      getMinPrio = foldl' (prio: def: min (getPrio def) prio) 9999;
+      getMinPrio = foldl' (
+        prev: def:
+        let
+          prio = getPrio def;
+        in
+        if prio < prev then prio else prev
+      ) 9999;
     in
     defs:
     # Optimize for the singleton case, equivalent to the `else` clause.
