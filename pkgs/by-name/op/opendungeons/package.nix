@@ -89,6 +89,7 @@ stdenv.mkDerivation {
       ofl
       cc-by-30
     ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.linux;
   };
 }
