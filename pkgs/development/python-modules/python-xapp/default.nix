@@ -15,7 +15,7 @@
 
 buildPythonPackage rec {
   pname = "python-xapp";
-  version = "3.0.5";
+  version = "3.0.6";
 
   pyproject = false;
 
@@ -23,7 +23,7 @@ buildPythonPackage rec {
     owner = "linuxmint";
     repo = "python3-xapp";
     rev = version;
-    hash = "sha256-aHjWNGNMBlgMx9l5ifPD7RsxtTW52AEYYFBER90eLiM=";
+    hash = "sha256-+JnoNUSZqmB7IsswNxEWlFSLXNtmIQKUd0RT/ylOsmI=";
   };
 
   nativeBuildInputs = [

@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "magento-cache-clean";
-  version = "1.1.6";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "mage-os";
     repo = "magento-cache-clean";
     tag = finalAttrs.version;
-    hash = "sha256-J1Tg6PyW/IdXv9B2YoAH1z93TJyaWpsMvca9+n8p6AQ=";
+    hash = "sha256-wTDt0CWP9Y6s5bJVJY5j1Ci+E8LmPjIknJCH7X3pBNE=";
   };
 
   strictDeps = true;
