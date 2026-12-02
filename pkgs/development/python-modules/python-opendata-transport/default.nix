@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-opendata-transport";
-  version = "0.6.3";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-ecosystem";
     repo = "python-opendata-transport";
     tag = finalAttrs.version;
-    hash = "sha256-lAiEmrzv3zkg1oRc0b5b5fkGYOD4cbkXFdduQSj/zrQ=";
+    hash = "sha256-mMlkRX7ZvJTN3u4HXTeKQIP4rWR8Tx0mR+Mm6symx0E=";
   };
 
   build-system = [ hatchling ];
