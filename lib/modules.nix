@@ -1608,9 +1608,19 @@ let
   filterOverrides' =
     let
       getPrio =
-        def: if def.value._type or "" == "override" then def.value.priority else defaultOverridePriority;
+        { value, ... }:
+        if value._type or null == "override" then value.priority else defaultOverridePriority;
+
       strip =
-        def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
+        { value, file, ... }@def:
+        if value._type or null == "override" then
+          {
+            inherit file;
+            value = value.content;
+          }
+        else
+          def;
+
       getMinPrio = foldl' (
         prev: def:
         let
