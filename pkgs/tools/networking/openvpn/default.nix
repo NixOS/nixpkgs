@@ -10,6 +10,7 @@
   openssl,
   pam,
   useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+  systemd,
   systemdLibs,
   update-systemd-resolved,
   pkcs11Support ? false,
@@ -19,11 +20,20 @@
 }:
 
 let
-  inherit (lib) optional optionals optionalString;
+  inherit (lib)
+    optional
+    optionals
+    optionalString
+    optionalAttrs
+    ;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvpn";
   version = "2.6.23";
+
+  env = optionalAttrs useSystemd {
+    SYSTEMD_ASK_PASSWORD = "${systemd}/bin/systemd-ask-password";
+  };
 
   src = fetchurl {
     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
