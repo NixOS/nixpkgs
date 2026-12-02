@@ -13,7 +13,7 @@
 
 let
   pname = "bitcomet";
-  version = "2.19.2";
+  version = "2.23.1";
 
   meta = {
     homepage = "https://www.bitcomet.com";
@@ -45,8 +45,8 @@ let
       fetchurl {
         url = "https://download.bitcomet.com/linux/${arch}/BitComet-${version}-${arch}.deb";
         hash = selectSystem {
-          x86_64-linux = "sha256-26hpKNCetqV0whfzNo950EAmK+LKC1RsN5f/9HU9zKs=";
-          aarch64-linux = "sha256-VrrjQ4dcj0XL2xmNspo2mJ+3BVy9vKyVw6QaHkha0LY=";
+          x86_64-linux = "sha256-dPU4CQKopdJKUBkK8Zx9dAdD3ZtJVdrZc3dj2x2pCEc=";
+          aarch64-linux = "sha256-uhLMLpCahSovHmkY7mMOaog/3uy/NapJlAl5uw9P5bE=";
         };
       };
 
@@ -58,11 +58,12 @@ let
     installPhase = ''
       runHook preInstall
 
-      desktop-file-edit usr/share/applications/bitcomet.desktop \
+      desktop-file-edit usr/share/applications/com.bitcomet.BitComet.desktop \
         --remove-key="Version" \
         --remove-key="Comment" \
         --set-key="Exec" --set-value="BitComet" \
         --set-icon="bitcomet"
+      rm -f usr/share/applications/bitcomet.desktop
       cp -r usr $out
 
       runHook postInstall

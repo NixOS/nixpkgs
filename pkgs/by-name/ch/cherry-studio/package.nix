@@ -2,69 +2,130 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  yarn-berry_4,
-  nodejs,
-  electron_38,
-  cctools,
-  autoPatchelfHook,
+  fetchPnpmDeps,
+  git,
+  electron_45,
+  nodejs-slim,
+  pnpm_12,
+  pnpmConfigHook,
   makeWrapper,
   writableTmpDirAsHomeHook,
-  makeDesktopItem,
   copyDesktopItems,
+  cctools,
+  swift,
+  apple-sdk_26,
+  swiftpm,
+  autoPatchelfHook,
+  pkg-config,
+  makeDesktopItem,
+  nix-update-script,
+  bun,
+  mise,
+  ripgrep,
+  uv,
+  alsa-lib,
+  libevdev,
+  libx11,
+  libxi,
+  libxfixes,
+  libxtst,
+  wayland,
+  glib,
+  gdk-pixbuf,
+  dbus,
+  rust-jemalloc-sys,
+  aws-lc,
+  zstd,
+  openssl,
   commandLineArgs ? "",
 }:
 
 let
-  electron = electron_38;
-  yarn-berry = yarn-berry_4;
+  electron = electron_45;
+  pnpm = pnpm_12;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cherry-studio";
-  version = "1.7.9";
+  version = "2.2.3";
 
   src = fetchFromGitHub {
     owner = "CherryHQ";
     repo = "cherry-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q/heW5o2IWFjsDed/SaMv5Xfm5kAP14RD1hALkipu+Q=";
+    hash = "sha256-FXrLT/uOzw0ZvX3TZRhFg6XmPDrUWOzYqVuwlhW0oqQ=";
   };
 
+  patches = [
+    # Avoid network access and Docker in upstream's packaging hooks. External
+    # tools are bundled from nixpkgs, and native addons are built from source.
+    ./skip-binary-download.patch
+  ];
+
   postPatch = ''
-    substituteInPlace src/main/services/ConfigManager.ts \
-      --replace-fail "ConfigKeys.AutoUpdate, true" "ConfigKeys.AutoUpdate, false" \
-      --replace-fail "ConfigKeys.AutoUpdate, value" "ConfigKeys.AutoUpdate, false"
-    substituteInPlace src/main/services/AppUpdater.ts \
-      --replace-fail " = isActive" " = false"
-    substituteInPlace src/renderer/src/hooks/useSettings.ts \
-      --replace-fail "isAutoUpdate)" "false)"
+    substituteInPlace src/shared/data/preference/preferenceSchemas.ts \
+      --replace-fail "'app.dist.auto_update.enabled': true" "'app.dist.auto_update.enabled': false"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace src/main/core/paths/pathRegistry.ts \
+      --replace-fail "process.resourcesPath" "'$out/opt/cherry-studio/resources'"
   '';
 
-  missingHashes = ./missing-hashes.json;
-
-  offlineCache = yarn-berry.fetchYarnBerryDeps {
-    inherit (finalAttrs) src missingHashes;
-    hash = "sha256-AYKgGe9iTcXJqS019D064TRb5aY/XTS8u847LcYisa4=";
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs) pname version src;
+    inherit pnpm;
+    nativeBuildInputs = [ git ];
+    fetcherVersion = 5;
+    hash = "sha256-MisVR5FmssModvjGMbAyQC2FuJWTVvMtr19jtbTWoAk=";
   };
 
   nativeBuildInputs = [
-    yarn-berry.yarnBerryConfigHook
-    yarn-berry
+    nodejs-slim
+    (nodejs-slim.python.withPackages (ps: with ps; [ setuptools ]))
+    pnpm
+    pnpmConfigHook
     makeWrapper
     writableTmpDirAsHomeHook
     copyDesktopItems
-    nodejs
-    (nodejs.python.withPackages (ps: with ps; [ setuptools ]))
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ]
-  ++ lib.optionals stdenv.hostPlatform.isElf [ autoPatchelfHook ];
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    cctools.libtool
+    # apple-sdk_26 defines INFINITY in math.h even with Clang modules enabled. apple-sdk_27 break the better-sqlite3 build.
+    (swift.override { apple-sdk_27 = apple-sdk_26; })
+    swiftpm
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isElf [
+    autoPatchelfHook
+    pkg-config
+  ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isElf [ stdenv.cc.cc.lib ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    stdenv.cc.cc.lib
+    alsa-lib
+    libevdev
+    libx11
+    libxi
+    libxtst
+    libxfixes
+    wayland
+    glib
+    gdk-pixbuf
+    dbus
+    rust-jemalloc-sys
+    aws-lc
+    zstd
+    openssl
+  ];
+
+  autoPatchelfIgnoreMissingDeps = [
+    "libc.musl-*.so.*"
+  ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   env = {
-    YARN_ENABLE_SCRIPTS = "false";
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-I${lib.getDev libevdev}/include/libevdev-1.0";
   };
 
   buildPhase = ''
@@ -73,8 +134,23 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r "${electron.dist}" $HOME/.electron-dist
     chmod -R u+w $HOME/.electron-dist
 
-    yarn run electron-vite build
-    yarn run electron-builder --dir \
+    pnpm run postinstall
+    node_modules/.bin/electron-vite build
+    node_modules/.bin/electron-vite build --config electron.vite.entries.config.ts
+
+    bundledBinaries=resources/binaries/${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}
+    mkdir -p "$bundledBinaries"
+    ln -s ${lib.getExe mise} "$bundledBinaries/mise"
+    ln -s ${lib.getExe bun} "$bundledBinaries/bun"
+    ln -s ${lib.getExe uv} "$bundledBinaries/uv"
+    ln -s ${lib.getExe' uv "uvx"} "$bundledBinaries/uvx"
+    ln -s ${lib.getExe ripgrep} "$bundledBinaries/rg"
+    echo ${mise.version} > "$bundledBinaries/.mise-version"
+    echo ${bun.version} > "$bundledBinaries/.bun-version"
+    echo ${uv.version} > "$bundledBinaries/.uv-version"
+    echo ${ripgrep.version} > "$bundledBinaries/.rg-version"
+
+    npm_config_nodedir=${electron.headers} npm_config_build_from_source=true node_modules/.bin/electron-builder --dir \
       --config=electron-builder.yml \
       --config.mac.identity=null \
       --config.electronDist="$HOME/.electron-dist" \
@@ -112,9 +188,11 @@ stdenv.mkDerivation (finalAttrs: {
       else
         "cp -r dist/linux-unpacked/{resources,LICENSE*} $out/opt/cherry-studio"
     }
-    install -Dm644 build/icon.png $out/share/icons/hicolor/1024x1024/apps/cherry-studio.png
+    install -Dm644 build/icon.png $out/share/icons/cherry-studio.png
     makeWrapper ${lib.getExe electron} $out/bin/cherry-studio \
       --inherit-argv0 \
+      --set ELECTRON_FORCE_IS_PACKAGED 1 \
+      --add-flags "--no-sandbox" \
       --add-flags $out/opt/cherry-studio/resources/app.asar \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
       --add-flags ${lib.escapeShellArg commandLineArgs}
@@ -123,7 +201,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Desktop client that supports for multiple LLM providers";
@@ -132,6 +210,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "cherry-studio";
     platforms = with lib.platforms; linux ++ darwin;
     maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-    license = with lib.licenses; [ agpl3Only ];
+    license = lib.licenses.agpl3Only;
   };
 })

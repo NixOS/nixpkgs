@@ -6,13 +6,13 @@
 }:
 buildFishPlugin {
   pname = "exercism-cli-fish-wrapper";
-  version = "0-unstable-2026-02-23";
+  version = "0-unstable-2026-11-26";
 
   src = fetchFromGitHub {
     owner = "glennj";
     repo = "exercism-cli-fish-wrapper";
-    rev = "e81fe4cfd74864628e6244ef17d60ecfc1e5bcb0";
-    hash = "sha256-bBAK3Ka0X1ilWIQjNkDA7fLht2jQfMWSIY/Fw4VVXbw=";
+    rev = "7710eb3f4cc5b9ec754a320c3d6216942e4214c1";
+    hash = "sha256-hWFjJ9kKPlhbtqtfdQzj+mf9YkiWOW+OktU3XiPVLQs=";
   };
 
   passthru.updateScript = unstableGitUpdater { };

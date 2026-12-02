@@ -8,24 +8,21 @@
   php,
 }:
 
-let
-  version = "25.2.0";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
   pname = "openswoole";
+  version = "26.11.1";
 
   src = fetchFromGitHub {
     owner = "openswoole";
     repo = "swoole-src";
-    rev = "v${version}";
-    hash = "sha256-1Bq/relLhjPRROikpCzSzzrelxW3AiMA5G17Ln2lg34=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-yRJ4izIVz/pgtWUsINb1tpzhMth4B+fNVnLfwb1dkiQ=";
   };
 
   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
 
   meta = {
-    changelog = "https://github.com/openswoole/swoole-src/releases/tag/v${version}";
+    changelog = "https://github.com/openswoole/swoole-src/releases/tag/v${finalAttrs.version}";
     description = "Coroutine-based concurrency library and high performance programmatic server for PHP";
     homepage = "https://www.openswoole.com/";
     license = lib.licenses.asl20;
@@ -35,6 +32,6 @@ buildPecl {
       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
     '';
     teams = [ lib.teams.php ];
-    broken = lib.versionOlder php.version "8.2" || lib.versionAtLeast php.version "8.5";
+    broken = lib.versionOlder php.version "8.3";
   };
-}
+})

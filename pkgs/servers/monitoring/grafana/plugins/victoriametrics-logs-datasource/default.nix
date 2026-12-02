@@ -2,8 +2,7 @@
 
 grafanaPlugin {
   pname = "victoriametrics-logs-datasource";
-  version = "0.26.2";
-  zipHash = "sha256-m/ckiKhlrHNlbkXjvqXbNYogoI6QyEa1thBQmga5V/4=";
+  inherit (lib.importTOML ./sources.toml) version packages;
   meta = {
     description = "Grafana datasource for VictoriaLogs";
     license = lib.licenses.asl20;
@@ -11,6 +10,5 @@ grafanaPlugin {
       samw
       shawn8901
     ];
-    platforms = lib.platforms.unix;
   };
 }

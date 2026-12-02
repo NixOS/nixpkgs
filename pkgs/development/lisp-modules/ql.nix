@@ -77,6 +77,9 @@ let
       dbd-mysql = super.dbd-mysql.overrideLispAttrs (o: {
         nativeLibs = [ pkgs.mariadb.client ];
       });
+      enchant = super.enchant.overrideLispAttrs (o: {
+        nativeLibs = [ pkgs.enchant_2 ];
+      });
       lla = super.lla.overrideLispAttrs (o: {
         nativeLibs = [ pkgs.openblas ];
       });
@@ -185,7 +188,9 @@ let
       cl-ana_dot_hdf-cffi = super.cl-ana_dot_hdf-cffi.overrideLispAttrs (o: {
         nativeBuildInputs = [ pkgs.hdf5 ];
         nativeLibs = [ pkgs.hdf5 ];
-        NIX_LDFLAGS = [ "-lhdf5" ];
+        env = o.env or { } // {
+          NIX_LDFLAGS = toString [ "-lhdf5" ];
+        };
       });
       # The antik source archive contains a broken documentation.pdf symlink
       # pointing to documentation/build/latex/Antik.pdf which doesn't exist.
@@ -230,6 +235,10 @@ let
       });
       md5 = super.md5.overrideLispAttrs (o: {
         lispLibs = [ super.flexi-streams ];
+      });
+      zeromq = super.zeromq.overrideLispAttrs (o: {
+        nativeBuildInputs = [ pkgs.zeromq ];
+        nativeLibs = [ pkgs.zeromq ];
       });
       pzmq = super.pzmq.overrideLispAttrs (o: {
         nativeBuildInputs = [ pkgs.zeromq ];
@@ -332,6 +341,28 @@ let
       });
       vk = super.vk.overrideLispAttrs (o: {
         nativeLibs = [ pkgs.vulkan-loader ];
+      });
+      cl-mixed = super.cl-mixed.overrideLispAttrs (o: {
+        nativeLibs = [ pkgs.libmixed ];
+      });
+      # Harmony only uses these drains on Linux, but Quicklisp lists them everywhere
+      cl-mixed-alsa = super.cl-mixed-alsa.overrideLispAttrs (o: {
+        nativeLibs = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.alsa-lib ];
+      });
+      cl-mixed-pipewire = super.cl-mixed-pipewire.overrideLispAttrs (o: {
+        nativeLibs = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.pipewire ];
+      });
+      cl-mixed-pulse = super.cl-mixed-pulse.overrideLispAttrs (o: {
+        nativeLibs = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libpulseaudio ];
+      });
+      # Quicklisp only lists the Linux drains, and harmony needs OSS on :bsd, which includes macOS
+      harmony = super.harmony.overrideLispAttrs (o: {
+        lispLibs =
+          o.lispLibs
+          ++ lib.optionals stdenv.hostPlatform.isDarwin [
+            self.cl-mixed-coreaudio
+            self.cl-mixed-oss
+          ];
       });
       _3d-math = super._3d-math.overrideLispAttrs (o: {
         flags = o.flags ++ (if o.program == "sbcl" then [ "--dynamic-space-size 4096" ] else [ ]);

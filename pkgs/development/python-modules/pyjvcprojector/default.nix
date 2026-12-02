@@ -9,15 +9,20 @@
 
 buildPythonPackage rec {
   pname = "pyjvcprojector";
-  version = "2.0.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SteveEasley";
     repo = "pyjvcprojector";
     tag = "v${version}";
-    hash = "sha256-GKtBAW7opa6EQ+O3XfAi7D0V2KLWf+c+ECpBLbgVA9w=";
+    hash = "sha256-fCQtfGRgEpvUvx+NcqvwpgMdwKIfS7GKSJvlEwjCgmk=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools==84.0.0" "setuptools"
+  '';
 
   build-system = [ setuptools ];
 

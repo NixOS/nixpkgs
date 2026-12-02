@@ -24,13 +24,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "vcpkg-tool";
-  version = "2025-12-05";
+  version = "2026-11-30";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vcpkg-tool";
     rev = finalAttrs.version;
-    hash = "sha256-Sl9xs4WkydcRd5NGFGEoQEx2o+g+KAGn4UPtQ1dPpoY=";
+    hash = "sha256-oAu4PhMAYYWdGNWOTD9VCs2XUQxrx0Epny6+znHF/xM=";
   };
 
   nativeBuildInputs = [
@@ -40,20 +40,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     cmakerc
+    curl
     fmt_11
   ];
 
   patches = [
-    ./change-lock-location.patch
     ./read-bundle-info-from-root.patch
   ];
 
   cmakeFlags = [
     "-DVCPKG_DEPENDENCY_EXTERNAL_FMT=ON"
     "-DVCPKG_DEPENDENCY_CMAKERC=ON"
+    "-DVCPKG_LIBCURL_DLSYM=OFF"
   ];
 
-  passAsFile = [ "vcpkgWrapper" ];
   vcpkgWrapper =
     let
       # These are the most common binaries used by vcpkg
@@ -173,7 +173,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postFixup = lib.optionalString doWrap ''
     mv "$out/bin/vcpkg" "$out/bin/.vcpkg-wrapped"
-    install -Dm555 "$vcpkgWrapperPath" "$out/bin/vcpkg"
+    printf "%s" "$vcpkgWrapper" > "$out/bin/vcpkg"
+    chmod 555 "$out/bin/vcpkg"
   '';
 
   passthru.tests = lib.optionalAttrs doWrap {
@@ -190,6 +191,8 @@ stdenv.mkDerivation (finalAttrs: {
       ''}
     '';
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Components of microsoft/vcpkg's binary";

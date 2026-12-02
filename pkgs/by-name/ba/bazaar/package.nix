@@ -1,70 +1,117 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchFromGitLab,
   blueprint-compiler,
   desktop-file-utils,
+  dbus,
   meson,
+  python3,
   ninja,
   pkg-config,
+  vala,
   wrapGAppsHook4,
   appstream,
   flatpak,
   glib-networking,
   glycin-loaders,
   gtk4,
+  gtksourceview5,
   json-glib,
   libadwaita,
   libdex,
   libglycin,
   libglycin-gtk4,
+  libproxy,
   libsoup_3,
   libxmlb,
+  libxml2,
   libyaml,
+  malcontent,
   md4c,
   webkitgtk_6_0,
   libsecret,
+  systemdLibs,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bazaar";
-  version = "0.7.8";
+  version = "0.10.0";
 
-  src = fetchFromGitHub {
-    owner = "kolunmi";
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  outputs = [
+    "out"
+    # for libbge
+    "lib"
+    "dev"
+  ];
+
+  src = fetchFromGitLab {
+    domain = "gitlab.gnome.org";
+    owner = "World";
     repo = "bazaar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s3NKRh1xUcLXVGWm0oYY4fVX7t7+bZIZ2jAYe1W0LKA=";
+    hash = "sha256-ahcyVcI0h+ZCfSA/3HKuaC3iyeXcwW2O32oxsXF0Pg8=";
   };
 
   nativeBuildInputs = [
     blueprint-compiler
     desktop-file-utils
+    libxml2
     meson
     ninja
     pkg-config
+    vala
     wrapGAppsHook4
+    (python3.withPackages (p: [
+      p.babel
+      p.pygobject3
+    ]))
   ];
 
   buildInputs = [
     appstream
+    dbus
     flatpak
     glib-networking
     gtk4
+    gtksourceview5
     json-glib
     libadwaita
     libdex
     libglycin
     libglycin-gtk4
     glycin-loaders
+    libproxy
     libsoup_3
     libxmlb
     libyaml
+    malcontent
     md4c
     webkitgtk_6_0
     libsecret
+    systemdLibs
   ];
+
+  postInstall = ''
+    moveToOutput bin/bge-demo $dev
+  '';
+
+  preFixup = ''
+    gappsWrapperArgs+=(
+      # bazaar needs bazaar-dl-worker in path
+      --prefix PATH : $out/bin
+      --prefix LD_LIBRARY_PATH : $lib/lib
+      # gsettings schemas are moved to $lib
+      --prefix XDG_DATA_DIRS : $lib/share
+    )
+
+    # isn't automatically picked out for some reason, while $dev/bin/bge-demo is...
+    wrapGApp $out/bin/bazaar
+  '';
 
   passthru = {
     updateScript = nix-update-script { };
@@ -72,12 +119,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "FlatHub-first app store for GNOME";
-    homepage = "https://github.com/kolunmi/bazaar";
+    homepage = "https://gitlab.gnome.org/World/bazaar";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       dtomvan
     ];
     mainProgram = "bazaar";
     platforms = lib.platforms.linux;
+    teams = [ lib.teams.gnome-circle ];
   };
 })

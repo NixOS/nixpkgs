@@ -16,16 +16,20 @@
 
 buildPythonPackage rec {
   pname = "google-cloud-translate";
-  version = "3.24.0";
+  version = "3.28.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_translate";
     inherit version;
-    hash = "sha256-LzuLkPjNr2OkNdGOY7IcNlDeMfxPhYYj8tDWm+DNPpo=";
+    hash = "sha256-5fVDRrgCdR1D+HH8fNcEaLmJmDCMx1aKSAo2pe9IDA0=";
   };
 
   build-system = [ setuptools ];
+
+  pythonRelaxDeps = [
+    "protobuf"
+  ];
 
   dependencies = [
     google-api-core

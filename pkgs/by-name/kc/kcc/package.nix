@@ -15,14 +15,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "kcc";
-  version = "9.4.3";
+  version = "9.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ciromattia";
     repo = "kcc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TBQ7v63zti+KgaFCFgoIOMIhYaLnU3JH1YU52+idIQQ=";
+    hash = "sha256-Yix0uqSHeWcNw9r0SOhYqTw8A/fTUh3HAOnbgNaQndY=";
   };
 
   nativeBuildInputs = [
@@ -55,12 +55,16 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   # Note: python scripts wouldn't get wrapped anyway, but let's be explicit about it
   dontWrapQtApps = true;
 
-  makeWrapperArgs = [
-    "\${qtWrapperArgs[@]}"
-  ]
-  ++ lib.optionals archiveSupport [
-    "--prefix PATH : ${lib.makeBinPath [ p7zip ]}"
-  ];
+  preFixup = ''
+    makeWrapperArgs+=(
+      "''${qtWrapperArgs[@]}"
+  ''
+  + lib.optionalString archiveSupport ''
+    "--prefix" "PATH" ":" "${lib.makeBinPath [ p7zip ]}"
+  ''
+  + ''
+    )
+  '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgram = "${placeholder "out"}/bin/kcc-c2e";

@@ -28,7 +28,7 @@
 }:
 
 let
-  inherit (lib) optional optionals optionalString;
+  inherit (lib) optional optionalString;
 
   pulseSupport = audioBackend == "pulse";
 
@@ -39,13 +39,13 @@ stdenv.mkDerivation {
   pname = binName;
   # versions are specified in `squeezelite.h`
   # see https://github.com/ralph-irving/squeezelite/issues/29
-  version = "2.0.0.1556";
+  version = "2.0.0.1613";
 
   src = fetchFromGitHub {
     owner = "ralph-irving";
     repo = "squeezelite";
-    rev = "6d571de8fa6dfff23a5a0cbb2c81b402d2c30c31";
-    hash = "sha256-rwiRZaadku4xAAQiloghnmMtRlflgGJ8prEUQJsuR8c=";
+    rev = "b02a9ac77794c9914fa2b70caa98010e9f23cc2d";
+    hash = "sha256-0jAey0GYQDPDkU5GguIBQmnkOFtCVcKowsBqXSC9D9Y=";
   };
 
   buildInputs = [

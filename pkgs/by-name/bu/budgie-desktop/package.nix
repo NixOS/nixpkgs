@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   accountsservice,
   alsa-lib,
   budgie-desktop-services,
@@ -16,16 +15,13 @@
   gtk-doc,
   gtk3,
   gtk-layer-shell,
-  ibus,
-  intltool,
   libcanberra-gtk3,
   libgee,
+  libgtop,
   libnotify,
   libpeas2,
   libpulseaudio,
   libuuid,
-  libwacom,
-  libwnck,
   libxfce4windowing,
   meson,
   mutter,
@@ -39,11 +35,13 @@
   vala,
   validatePkgConfig,
   wrapGAppsHook3,
+  xdg-desktop-portal,
 }:
 
 let
   pythonEnv = python3.withPackages (
     pp: with pp; [
+      dbus-python
       psutil
       pygobject3
       systemd-python
@@ -52,14 +50,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "budgie-desktop";
-  version = "10.10.1";
+  version = "10.10.4";
 
   src = fetchFromGitHub {
     owner = "BuddiesOfBudgie";
     repo = "budgie-desktop";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-6SRnub0FMRE9AcHwsnYH4WMdG2kqEpl5dfHy56FwrGU=";
+    hash = "sha256-YMycbv9tllWSZyxPiRTJpelH1LeiO6YVyApKxw4BUhE=";
   };
 
   outputs = [
@@ -70,23 +68,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./plugins.patch
-
-    # Don't use scaling factors
-    # https://github.com/BuddiesOfBudgie/budgie-desktop/pull/864
-    (fetchpatch {
-      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/03d18336c3d50d14e3e81ef03ef8ebd548d8e00c.patch";
-      hash = "sha256-pO1t3nnyYX2XDqH6wr+00MHsM0fAT0MOSuk+lN+2CNY=";
-    })
   ];
 
   nativeBuildInputs = [
     docbook-xsl-nons
     gobject-introspection
     gtk-doc
-    intltool
     meson
     ninja
     pkg-config
+    python3
     sassc
     vala
     validatePkgConfig
@@ -103,14 +94,12 @@ stdenv.mkDerivation (finalAttrs: {
     gst_all_1.gst-plugins-base
     gtk3
     gtk-layer-shell
-    ibus
     libcanberra-gtk3
     libgee
+    libgtop
     libnotify
     libpulseaudio
     libuuid
-    libwacom
-    libwnck
     libxfce4windowing
     mutter # org.gnome.mutter.keybindings
     pythonEnv
@@ -123,18 +112,17 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
+    "-Dbudgie-session-libexecdir=${budgie-session}/libexec"
     "-Dgsd-libexecdir=${gnome-settings-daemon}/libexec"
+    "-Dxdp-libexecdir=${xdg-desktop-portal}/libexec"
     "-Dwith-runtime-dependencies=false"
   ];
 
   postPatch = ''
-    substituteInPlace src/session/budgie-desktop.in \
-      --replace-fail "@bindir@/org.buddiesofbudgie.Services" "${lib.getExe budgie-desktop-services}" \
-      --replace-fail "@gsd_libexecdir@/budgie-session-compositor-ready" "${budgie-session}/libexec/budgie-session-compositor-ready"
+    patchShebangs po/listUiFiles.py
 
-    chmod +x src/bridges/labwc/labwc_bridge.py
-    substituteInPlace src/bridges/labwc/org.buddiesofbudgie.labwc-bridge.desktop.in \
-      --replace-fail "Exec=python3 @libexecdir@/labwc_bridge.py" "Exec=@libexecdir@/labwc_bridge.py"
+    substituteInPlace src/session/budgie-desktop.in \
+      --replace-fail "@bindir@/org.buddiesofbudgie.Services" "${lib.getExe budgie-desktop-services}"
   '';
 
   passthru = {

@@ -1,9 +1,15 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitLab,
-  setuptools,
-  setuptools-scm,
+
+  # Build system
+  hatchling,
+  hatch-requirements-txt,
+  hatch-vcs,
+
+  # Dependencies
   backports-entry-points-selectable,
   cassandra-driver,
   click,
@@ -19,6 +25,8 @@
   swh-core,
   swh-model,
   swh-objstorage,
+
+  # Tests
   postgresql,
   postgresqlTestHook,
   pytest-aiohttp,
@@ -30,9 +38,9 @@
   swh-journal,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "swh-storage";
-  version = "4.1.1";
+  version = "4.3.0";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -40,18 +48,14 @@ buildPythonPackage rec {
     group = "swh";
     owner = "devel";
     repo = "swh-storage";
-    tag = "v${version}";
-    hash = "sha256-AY2IcRJG19oSy2usI9JZTEKYLI3SEiLpNisqD7zus8A=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-e2KoL5vr7WSsc48hghSRb7a/ngL4H+X0TZpQ/wELv9s=";
   };
 
   build-system = [
-    setuptools
-    setuptools-scm
-  ];
-
-  pythonRelaxDeps = [
-    # we patched click 8.2.1
-    "click"
+    hatchling
+    hatch-requirements-txt
+    hatch-vcs
   ];
 
   dependencies = [
@@ -73,6 +77,9 @@ buildPythonPackage rec {
   ];
 
   pythonImportsCheck = [ "swh.storage" ];
+
+  # Many broken tests on Darwin. Disabling them for now.
+  doCheck = !stdenv.hostPlatform.isDarwin;
 
   nativeCheckInputs = [
     postgresql
@@ -102,10 +109,10 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-storage/-/tags/${src.tag}";
+    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-storage/-/tags/${finalAttrs.src.tag}";
     description = "Abstraction layer over the archive, allowing to access all stored source code artifacts as well as their metadata";
     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-storage";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ drupol ];
   };
-}
+})

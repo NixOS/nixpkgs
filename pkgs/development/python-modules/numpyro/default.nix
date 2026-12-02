@@ -25,19 +25,20 @@
   pytest-xdist,
   pytestCheckHook,
   scikit-learn,
+  tensorflow,
   tensorflow-probability,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "numpyro";
-  version = "0.20.0";
+  version = "0.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyro-ppl";
     repo = "numpyro";
     tag = finalAttrs.version;
-    hash = "sha256-lMga+mPQEh6RCeqXKa2KELR6RcksKJ/K32h7X7a1IcQ=";
+    hash = "sha256-aUd3u/fEMMSTPFyRJgalVTETG561AgJmGhJl2C3lMSw=";
   };
 
   build-system = [ setuptools ];
@@ -61,6 +62,9 @@ buildPythonPackage (finalAttrs: {
     pytest-xdist
     pytestCheckHook
     scikit-learn
+  ]
+  # tensorflow (required by tensorflow-probability) is not available for all python versions
+  ++ lib.optionals tensorflow.meta.available [
     tensorflow-probability
   ];
 
@@ -81,6 +85,12 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
+    # Failing with jax>=0.9.0
+    # TypeError: Error interpreting argument to closed_call as a JAX value
+    "test_provenance_call"
+    "test_provenance_closed_call"
+    "test_numpyrooptim_no_double_jit"
+
     # ValueError: Found unexpected Arrays on value of type <class 'list'> in static attribute 'layers'
     # of Pytree type '<class 'test_module.test_random_nnx_module_mcmc_sequence_params.<locals>.MLP'>'.
     # This is an error starting from Flax version 0.12.0.
@@ -91,9 +101,11 @@ buildPythonPackage (finalAttrs: {
 
     # AssertionError due to tolerance issues
     "test_bijective_transforms"
+    "test_constrain_fn_two_batch_dims"
     "test_cpu"
     "test_entropy_categorical"
     "test_gaussian_model"
+    "test_zero_inflated_logits_probs_agree"
 
     # >       with pytest.warns(UserWarning, match="Hessian of log posterior"):
     # E       Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
@@ -109,11 +121,26 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # AssertionError: Not equal to tolerance rtol=0.06, atol=0
     "test_functional_map"
+  ]
+  ++ lib.optionals (!tensorflow.meta.available) [
+    # ImportError: Please install `tensorflow_probability>=0.18`
+    "test_cdf_and_icdf"
+    "test_left_truncated_cdf"
+    "test_no_tracer_leak_at_lazy_property_sample"
+    "test_output_is_array"
+    "test_right_truncated_cdf"
+    "test_two_sided_truncated_cdf"
   ];
 
   disabledTestPaths = [
     # Require internet access
     "test/test_example_utils.py"
+  ]
+  ++ lib.optionals (!tensorflow.meta.available) [
+    # Require tensorflow-probability
+    "test/contrib/hsgp/test_approximation.py"
+    "test/contrib/hsgp/test_spectral_densities.py"
+    "test/contrib/test_tfp.py"
   ];
 
   meta = {

@@ -3,24 +3,36 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
+  fetchpatch2,
   installShellFiles,
   replaceVars,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "ent-go";
-  version = "0.14.3";
+  version = "0.14.6";
 
   src = fetchFromGitHub {
     owner = "ent";
     repo = "ent";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-rKGzYOdNaSbFyHIuytuppYjpiTz1/tcvXel1SjtwEhA=";
+    sha256 = "sha256-pkD8MYyinvuKCtSpHGfFE9y8GRP40qdeyjhB32yeiK4=";
   };
 
-  vendorHash = "sha256-ec5tA9TsDKGnHVZWilLj7bdHrd46uQcNQ8YCK/s6UAY=";
+  vendorHash = "sha256-FpyDGBT5uu2ibYz9grjmyHjP5GiOAKpnqLW90zf1OE4=";
 
   patches = [
+    # go1.27 support (x/tools update), remove with the next release
+    (fetchpatch2 {
+      url = "https://github.com/ent/ent/commit/8037bc89bcab9a264099afa2672581237a3e079b.patch?full_index=1";
+      hash = "sha256-kTFpsHftoatf0EIPf4HOSttXiTgZWROd0eVdeNnLjAY=";
+      includes = [
+        "go.mod"
+        "go.sum"
+        "dialect/sql/schema/atlas.go"
+        "cmd/internal/base/packages_test.go"
+      ];
+    })
     # patch in version information so we don't get "version = "(devel)";"
     (replaceVars ./ent_version.patch {
       inherit (finalAttrs) version;

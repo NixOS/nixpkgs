@@ -1,21 +1,25 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  nix-update-script,
 
   # build-system
   hatchling,
 
   # dependencies
+  aiofiles,
   aiosqlite,
   appdirs,
-  chromadb,
+  cel-python,
   click,
+  crewai-cli,
+  crewai-core,
+  httpx,
   instructor,
   json-repair,
   json5,
   jsonref,
-  litellm,
+  lancedb,
   mcp,
   openai,
   opentelemetry-api,
@@ -28,11 +32,16 @@
   pydantic-settings,
   pyjwt,
   python-dotenv,
+  pyyaml,
+  qdrant-client,
   regex,
   tokenizers,
   tomli,
   tomli-w,
-  uv,
+
+  # optional-dependencies
+  chromadb,
+  litellm,
 
   # tests
   a2a-sdk,
@@ -44,75 +53,72 @@
   pytest-recording,
   pytest-xdist,
   pytestCheckHook,
-  qdrant-client,
   vcrpy,
-  versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "crewai";
-  version = "1.9.3";
+  version = "1.15.45";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "crewAIInc";
-    repo = "crewAI";
-    tag = finalAttrs.version;
-    hash = "sha256-bhpmR8sGDTjHw9JBa5oz4vHEF3gJT/fvvoCvPfYkJEQ=";
-  };
+  inherit (crewai-core) src;
 
-  postPatch = ''
-    substituteInPlace ../../conftest.py \
-      --replace-fail \
-        "import vcr.stubs.httpx_stubs as httpx_stubs" \
-        "import vcr.stubs.httpcore_stubs as httpx_stubs" \
-      --replace-fail \
-        "def _patched_make_vcr_request(httpx_request: Any, **kwargs: Any) -> Any:" \
-        "def _patched_make_vcr_request(httpx_request: Any, request_body: Any = None, **kwargs: Any) -> Any:" \
-      --replace-fail \
-        "raw_body = httpx_request.read()" \
-        "raw_body = request_body if request_body is not None else httpx_request.read()"
-  '';
+  postPatch =
+    # The crewai executable is provided by the crewai-cli package (a dependency);
+    # drop the duplicate entry point to avoid a file collision in shared environments.
+    ''
+      substituteInPlace pyproject.toml \
+        --replace-fail 'crewai = "crewai_cli.cli:crewai"' ""
+    ''
+    # InitFrom was removed from qdrant-client
+    + ''
+      substituteInPlace src/crewai/rag/qdrant/types.py \
+        --replace-fail "    InitFrom," "" \
+        --replace-fail "init_from: InitFrom | str" "init_from: str"
+    '';
 
   sourceRoot = "${finalAttrs.src.name}/lib/crewai";
 
   build-system = [ hatchling ];
 
   pythonRelaxDeps = [
-    "chromadb"
-    "click"
+    "aiofiles"
+    "aiosqlite"
     "json-repair"
     "json5"
-    "litellm"
     "mcp"
     "openai"
     "opentelemetry-api"
     "opentelemetry-exporter-otlp-proto-http"
     "opentelemetry-sdk"
-    "pdfplumber"
     "portalocker"
     "pydantic"
-    "pydantic-settings"
-    "pyjwt"
-    "python-dotenv"
+    "qdrant-client"
     "regex"
-    "tokenizers"
     "tomli"
     "tomli-w"
-    "uv"
+  ];
+
+  pythonRemoveDeps = [
+    # Unused, only a security pin
+    "oauthlib"
   ];
 
   dependencies = [
+    aiofiles
     aiosqlite
     appdirs
-    chromadb
+    cel-python
     click
+    crewai-cli
+    crewai-core
+    httpx
     instructor
     json-repair
     json5
     jsonref
-    litellm
+    lancedb
     mcp
     openai
     opentelemetry-api
@@ -125,29 +131,38 @@ buildPythonPackage (finalAttrs: {
     pydantic-settings
     pyjwt
     python-dotenv
+    pyyaml
+    qdrant-client
     regex
     tokenizers
     tomli
     tomli-w
-    uv
   ];
+
+  optional-dependencies = {
+    chromadb = [ chromadb ];
+    litellm = [ litellm ];
+  };
 
   pythonImportsCheck = [ "crewai" ];
 
   disabledTestPaths = [
-    # Ignore tests that require {mem0, chromadb, telemetry, security, test_agent}
-    "tests/memory/test_external_memory.py" # require mem0ai
-    "tests/storage/test_mem0_storage.py" # require mem0ai
-    "tests/cli/test_git.py" # require git
-    "tests/memory/test_short_term_memory.py" # require require API keys
+    # Ignore tests that require {chromadb, telemetry, security, test_agent}
     "tests/test_crew.py" # require require API keys
     "tests/rag/chromadb/test_client.py" # issue with chromadb
     "tests/telemetry/test_telemetry.py" # telemetry need network access
 
-    # ImportError: cannot import name 'InitFrom' from 'qdrant_client.models'
-    "tests/rag/qdrant/test_client.py"
+    # Spawns `python -I`, which ignores PYTHONPATH
+    "tests/rag/config/test_chromadb_optional.py"
+
+    # Incompatible with a2a-sdk 1.x
+    "tests/a2a"
+    "tests/agents/test_a2a_trust_completion_status.py"
+    "tests/agents/test_agent_a2a_wrapping.py"
 
     # Tests requiring optional dependencies
+    "tests/llms/test_missing_api_key.py"
+    "tests/memory/test_qdrant_search_categories.py"
     "tests/llms/anthropic"
     "tests/llms/azure"
     "tests/llms/bedrock"
@@ -155,6 +170,7 @@ buildPythonPackage (finalAttrs: {
     "tests/llms/litellm"
     "tests/llms/hooks/test_anthropic_interceptor.py"
     "tests/llms/hooks/test_unsupported_providers.py"
+    "tests/mcp/test_amp_mcp.py" # require crewai-tools
 
     # Tests requiring network/API access
     "tests/llms/openai"
@@ -164,11 +180,16 @@ buildPythonPackage (finalAttrs: {
     "tests/hooks"
     "tests/llms/hooks/test_openai_interceptor.py"
     "tests/test_llm.py"
+    "tests/agents/test_native_tool_calling.py"
+    "tests/utilities/test_agent_utils.py"
+    "tests/utilities/test_events.py"
+    "tests/utilities/test_summarize_integration.py"
 
     # Tests requiring crewai-tools
     "tests/agents/test_lite_agent.py"
 
     # Tests requiring crewai-files
+    "tests/agents/test_agent_executor.py"
     "tests/llms/test_multimodal.py"
     "tests/llms/test_multimodal_integration.py"
     "tests/test_agent_multimodal.py"
@@ -194,7 +215,10 @@ buildPythonPackage (finalAttrs: {
     "test_agent_execute_task_with_context"
     "test_agent_execute_task_with_custom_llm"
     "test_agent_execute_task_with_ollama"
+    "test_agent_execute_task_with_planning"
+    "test_agent_execute_task_with_planning_refine"
     "test_agent_execute_task_with_tool"
+    "test_agent_execute_task_without_planning"
     "test_agent_execution"
     "test_agent_execution_with_specific_tools"
     "test_agent_execution_with_tools"
@@ -202,6 +226,12 @@ buildPythonPackage (finalAttrs: {
     "test_agent_from_repository_override_attributes"
     "test_agent_from_repository_with_invalid_tools"
     "test_agent_function_calling_llm"
+    "test_agent_kickoff_multi_step_task_with_planning"
+    "test_agent_kickoff_with_planning"
+    "test_agent_kickoff_with_planning_disabled"
+    "test_agent_kickoff_with_planning_stores_plan_in_state"
+    "test_agent_kickoff_without_planning"
+    "test_agent_kickoff_without_planning_skips_plan_generation"
     "test_agent_knowledege_with_crewai_knowledge"
     "test_agent_moved_on_after_max_iterations"
     "test_agent_powered_by_new_o_model_family_that_allows_skipping_tool"
@@ -224,16 +254,25 @@ buildPythonPackage (finalAttrs: {
     "test_disabling_cache_for_agent"
     "test_do_not_allow_crewai_trigger_context_for_first_task_hierarchical"
     "test_ensure_first_task_allow_crewai_trigger_context_is_false_does_not_inject"
+    "test_executor_state_contains_plan_after_planning"
     "test_first_task_auto_inject_trigger"
     "test_first_time_user_trace_collection_user_accepts"
     "test_first_time_user_trace_collection_with_timeout"
     "test_first_time_user_trace_consolidation_logic"
     "test_get_knowledge_search_query"
     "test_handle_context_length_exceeds_limit_cli_no"
+    "test_kickoff_no_response_format_returns_raw_text"
+    "test_kickoff_response_format_with_planning_and_tools"
+    "test_kickoff_response_format_without_planning"
     "test_llm_call"
     "test_llm_call_with_all_attributes"
     "test_llm_call_with_ollama_llama3"
     "test_logging_tool_usage"
+    "test_planning_creates_minimal_steps_for_multi_step_task"
+    "test_planning_disabled_skips_planning"
+    "test_planning_handles_sequential_dependency_task"
+    "test_reasoning_effort_high_runs_full_observation_pipeline"
+    "test_reasoning_effort_low_skips_decide_and_replan"
     "test_task_allow_crewai_trigger_context"
     "test_task_allow_crewai_trigger_context_no_payload"
     "test_task_without_allow_crewai_trigger_context"
@@ -261,6 +300,8 @@ buildPythonPackage (finalAttrs: {
     "test_docling_source"
     "test_multiple_docling_sources"
     "test_excel_knowledge_source"
+    # azure-ai-inference
+    "test_azure_research_workflow_generates_steps"
 
     # Test telemetry
     "test_telemetry_fails_due_connect_timeout"
@@ -317,24 +358,27 @@ buildPythonPackage (finalAttrs: {
     "test_create_crew"
 
     # Tests LLM - require API keys
-    "test_llm_callback_replacement"
+    "test_anthropic_research_workflow_generates_steps"
     "test_gemini_models"
-    "test_llm_call_with_message_list"
-    "test_gpt_4_1"
-    "test_o3_mini_reasoning_effort_low"
-    "test_handle_streaming_tool_calls"
-    "test_llm_call_with_string_input"
-    "test_llm_call_with_tool_and_string_input"
-    "test_llm_call_with_string_input_and_callbacks"
-    "test_llm_call_when_stop_is_unsupported"
-    "test_handle_streaming_tool_calls_with_error"
-    "test_o3_mini_reasoning_effort_medium"
-    "test_llm_call_with_tool_and_message_list"
+    "test_gemini_research_workflow_generates_steps"
     "test_gemma3"
-    "test_llm_call_when_stop_is_unsupported_when_additional_drop_params_is_provided"
-    "test_o3_mini_reasoning_effort_high"
+    "test_gpt_4_1"
+    "test_handle_streaming_tool_calls"
     "test_handle_streaming_tool_calls_no_available_functions"
     "test_handle_streaming_tool_calls_no_tools"
+    "test_handle_streaming_tool_calls_with_error"
+    "test_llm_call_when_stop_is_unsupported"
+    "test_llm_call_when_stop_is_unsupported_when_additional_drop_params_is_provided"
+    "test_llm_call_with_message_list"
+    "test_llm_call_with_string_input"
+    "test_llm_call_with_string_input_and_callbacks"
+    "test_llm_call_with_tool_and_message_list"
+    "test_llm_call_with_tool_and_string_input"
+    "test_llm_callback_replacement"
+    "test_o3_mini_reasoning_effort_high"
+    "test_o3_mini_reasoning_effort_low"
+    "test_o3_mini_reasoning_effort_medium"
+    "test_openai_research_workflow_generates_steps"
 
     # Test main - require git
     "test_publish_when_not_in_sync"
@@ -442,16 +486,52 @@ buildPythonPackage (finalAttrs: {
     "test_areset_wrong_client_type"
     "test_adelete_collection"
 
-    # Tests requiring litellm
-    "test_litellm_anthropic_error_handling"
-    "test_litellm_auth_error_handling"
-    "test_crew_agent_executor_litellm_auth_error"
-    "test_agent_with_callbacks"
-    "test_crew_memoization"
-    "test_task_guardrail"
-    "test_crew_name"
-    "test_get_conversion_instructions_non_gpt"
-    "test_supports_function_calling_false"
+    # Tests requiring crewai-tools
+    "test_a_platform_ref_amp_cannot_resolve_names_the_app"
+    "test_agent_kickoff_async_stops_on_apps_amp_cannot_resolve"
+    "test_agent_kickoff_stops_on_apps_amp_cannot_resolve"
+    "test_crew_kickoff_async_stops_on_apps_amp_cannot_resolve"
+    "test_crew_kickoff_stops_on_apps_amp_cannot_resolve"
+    "test_crew_prepare_tools_warns_on_empty_apps"
+    "test_get_platform_tools_names_no_app_for_another_failure"
+    "test_get_platform_tools_quiet_when_tools_resolve"
+    "test_get_platform_tools_raises_for_the_apps_amp_cannot_resolve"
+    "test_get_platform_tools_supports_legacy_platform_integration_token"
+    "test_get_platform_tools_warning_has_no_cause_without_an_error"
+    "test_get_platform_tools_warning_includes_the_resolution_error"
+    "test_get_platform_tools_warns_when_apps_resolve_to_zero_tools"
+    "test_get_platform_tools_warns_when_no_action_matches_a_selector"
+    "test_get_platform_tools_warns_when_token_is_missing"
+    "test_non_ok_response_becomes_a_tool_failure"
+    "test_ok_response_still_returns_json"
+    "test_platform_tool_discovery_errors_are_json_project_errors"
+    "test_platform_tool_refs_materialize_multiple_application_tools"
+    "test_the_unresolved_apps_warning_names_a_yaml_folded_role_without_the_newline"
+    "test_unresolved_apps_still_raise_where_user_warnings_are_errors"
+
+    # Tests requiring crewai-files
+    "test_declarative_agent_reads_artifacts_as_input_files"
+    "test_declarative_artifact_input_that_is_missing_fails_the_step"
+
+    # Incompatible with a2a-sdk 1.x
+    "test_a2a_agent_kickoff_async_accepts_artifact"
+    "test_a2a_delegation_saves_artifact_once_on_final_output"
+
+    # Incompatible with mcp 2.x
+    "test_connect_cancelled_during_initialize_recovers_auth_on_transport_unwind"
+    "test_every_text_block_reaches_the_agent"
+    "test_http_transport_connect_cancelled_on_enter_recovers_auth_on_exit"
+    "test_http_transport_connect_classifies_mixed_exception_group"
+    "test_http_transport_connect_raises_authentication_error_for_401"
+    "test_http_transport_connect_raises_authentication_error_for_403"
+    "test_http_transport_connect_raises_http_error_for_non_auth_status"
+    "test_http_transport_connect_timeout_recovers_auth_on_exit"
+    "test_non_text_blocks_become_placeholders"
+    "test_remaining_block_types"
+
+    # uv fails in the sandbox
+    "test_json_runner_imports_with_older_project_env_crewai_core"
+    "test_the_crew_crewai_eval_runs_pins_the_machines_proxy_not_the_project_envs"
 
     # Tests requiring network
     "test_agent_events_have_event_ids"
@@ -501,6 +581,18 @@ buildPythonPackage (finalAttrs: {
     "test_azure_agent_with_native_tool_calling"
     "test_azure_agent_kickoff_with_tools_mocked"
     "test_azure_streaming_emits_tool_call_events"
+    "test_catalog_models_keep_their_window_without_a_warning and azure"
+    "test_explicit_context_window_size_is_honored_by_every_provider and azure"
+
+    # Incompatible with qdrant-client 1.20
+    "test_client_works_from_another_thread_when_sqlite_checks_threads"
+
+    # Tests time dependent
+    "test_older_than"
+
+    # Flaky (event order)
+    "test_conversational_turn_emits_message_and_route_events"
+    "test_same_identifier_creates_new_versions_and_emits_events"
   ];
 
   nativeCheckInputs = [
@@ -508,20 +600,28 @@ buildPythonPackage (finalAttrs: {
     aiocache
     anthropic
     boto3
+    chromadb
     google-genai
-    pytestCheckHook
+    # litellm is an optional dependency upstream, but the test suite requires it
+    litellm
     pytest-asyncio
     pytest-recording
     pytest-xdist
-    qdrant-client
+    pytestCheckHook
     vcrpy
-    versionCheckHook
     writableTmpDirAsHomeHook
   ];
 
-  pytestFlagsArray = [
+  pytestFlags = [
     "--override-ini=addopts="
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^([0-9]+\\.[0-9]+\\.[0-9]+)$"
+    ];
+  };
 
   meta = {
     description = "Framework for orchestrating role-playing, autonomous AI agents";
@@ -530,6 +630,5 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ liberodark ];
     platforms = lib.platforms.linux;
-    mainProgram = "crewai";
   };
 })

@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "eslint_d";
-  version = "14.3.0";
+  version = "15.1.1";
 
   src = fetchFromGitHub {
     owner = "mantoni";
     repo = "eslint_d.js";
     rev = "v${version}";
-    hash = "sha256-Mu3dSgRIC2L9IImKixJfaUsltlajY0cYdXOSikNQuPo=";
+    hash = "sha256-/b1dOUtaAHdpitlyEgbnJTeSGfJ1JwmaBxGSHL/kIpk=";
   };
 
-  npmDepsHash = "sha256-nZ9q+Xmd8JLs+xYEO1TVbDEmQl2UwR9D9OWqVChNHhw=";
+  npmDepsHash = "sha256-BUFoXWD3JrxdSDCtYlZYS3cxErEEq33jLm7T2kZivf4=";
 
   dontNpmBuild = true;
 

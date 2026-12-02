@@ -3,7 +3,7 @@
   stdenv,
   buildBazelPackage,
   fetchFromGitHub,
-  bazel_7,
+  bazel_9,
   jdk,
   elfutils,
   libcap,
@@ -14,34 +14,29 @@ let
   registry = fetchFromGitHub {
     owner = "bazelbuild";
     repo = "bazel-central-registry";
-    rev = "ef34e6bfad5a6ab54080ddcc83a4d65849855e3a";
-    hash = "sha256-PhacBegQDwWZqZeoZjoLR4akhVV3QrSPr1KflCuied0=";
+    rev = "0aeaaaeee4bb913e21853a0ee0b935b2c114ae3f";
+    hash = "sha256-OZjzzwO2+SmlhJvkTaW26gNvmZx0amCLF6e6MGJkRlI=";
   };
 in
 buildBazelPackage {
   pname = "perf_data_converter";
-  version = "0-unstable-2024-10-14";
+  version = "0-unstable-2026-09-02";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "perf_data_converter";
-    rev = "f76cd4dd1e85bb54d60ea3fe69f92168fdf94edb";
-    hash = "sha256-AScXL74K0Eiajdib56+7ay3K/MMWbmeUWkRWMaEJRC8=";
+    rev = "d4ea56c0c9c0c3f197e26a0161a5a0d9580d5ba7";
+    hash = "sha256-qimXlAB4mk7TagnHWG2n+4aRX1fhtisSXFhbNvQw4UI=";
   };
 
-  bazel = bazel_7;
+  bazel = bazel_9;
   bazelFlags = [
     "--registry"
     "file://${registry}"
   ];
 
   fetchAttrs = {
-    hash =
-      {
-        aarch64-linux = "sha256-GvuOEQfzPF5J75TRlEc4oDiXXUN4G3fMfRhMDmg3FL0=";
-        x86_64-linux = "sha256-A47JJg+GUIhR7FhufxEsfsIuSg6dd7sPNzSWiQZXIEE=";
-      }
-      .${system} or (throw "No hash for system: ${system}");
+    hash = "sha256-W9UGjB2EDCQYrx/sUfNTQ+G4xjU/ejekgQ25g2sWK5Y=";
   };
 
   nativeBuildInputs = [ jdk ];
@@ -50,8 +45,6 @@ buildBazelPackage {
     elfutils
     libcap
   ];
-
-  removeRulesCC = false;
 
   bazelBuildFlags = [ "-c opt" ];
   bazelTargets = [ "src:perf_to_profile" ];
@@ -71,7 +64,10 @@ buildBazelPackage {
     description = "Tool to convert Linux perf files to the profile.proto format used by pprof";
     homepage = "https://github.com/google/perf_data_converter";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ hzeller ];
+    maintainers = with lib.maintainers; [
+      hzeller
+      lromor
+    ];
     platforms = lib.platforms.linux;
   };
 }

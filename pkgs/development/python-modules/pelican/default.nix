@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   pdm-backend,
@@ -34,16 +35,16 @@
   pytest-xdist,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pelican";
-  version = "4.11.0";
+  version = "4.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getpelican";
     repo = "pelican";
-    tag = version;
-    hash = "sha256-SrzHAqDX+DCeaWMmlG8tgA1RKLDnICkvDIE/kUQZN+s=";
+    tag = finalAttrs.version;
+    hash = "sha256-g/wm4ZA4KBMnvpe58ZQ7lTUBF6PywC4IivmBBco4F00=";
     # Remove unicode file names which leads to different checksums on HFS+
     # vs. other filesystems because of unicode normalisation.
     postFetch = ''
@@ -51,9 +52,18 @@ buildPythonPackage rec {
     '';
   };
 
+  patches = [
+    # Fixes incompatibility with pandoc >= 3.10.1.
+    (fetchpatch {
+      name = "pelican-pandoc-3.x.patch";
+      url = "https://github.com/getpelican/pelican/commit/fe9cb7513700dd664e07f466fd9b85272ef2d09f.diff";
+      hash = "sha256-mECvTOpwLcD2VWH8N8YTvJOMncNHSxeG1v1XMZbfdnQ=";
+    })
+  ];
+
   postPatch = ''
     substituteInPlace pelican/tests/test_pelican.py \
-      --replace "'git'" "'${git}/bin/git'"
+      --replace-fail "\"git\"" "'${git}/bin/git'"
   '';
 
   build-system = [ pdm-backend ];
@@ -88,6 +98,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     beautifulsoup4
+    git
     lxml
     mock
     pandoc
@@ -95,21 +106,11 @@ buildPythonPackage rec {
     pytestCheckHook
   ];
 
-  pytestFlags = [
-    # DeprecationWarning: 'jinja2.Markup' is deprecated and...
-    "-Wignore::DeprecationWarning"
-  ];
-
   disabledTests = [
     # AssertionError
     "test_basic_generation_works"
     "test_custom_generation_works"
     "test_custom_locale_generation_works"
-    "test_deprecated_attribute"
-    # AttributeError
-    "test_wp_custpost_true_dirpage_false"
-    "test_can_toggle_raw_html_code_parsing"
-    "test_dirpage_directive_for_page_kind"
   ];
 
   env.LC_ALL = "en_US.UTF-8";
@@ -128,10 +129,10 @@ buildPythonPackage rec {
   meta = {
     description = "Static site generator that requires no database or server-side logic";
     homepage = "https://getpelican.com/";
-    changelog = "https://github.com/getpelican/pelican/blob/${src.tag}/docs/changelog.rst";
+    changelog = "https://github.com/getpelican/pelican/blob/${finalAttrs.src.tag}/docs/changelog.rst";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       prikhi
     ];
   };
-}
+})

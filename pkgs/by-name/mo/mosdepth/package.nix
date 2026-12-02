@@ -7,15 +7,13 @@
 
 buildNimPackage (finalAttrs: {
   pname = "mosdepth";
-  version = "0.3.12";
-
-  requiredNimVersion = 1;
+  version = "0.3.15";
 
   src = fetchFromGitHub {
     owner = "brentp";
     repo = "mosdepth";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-6iKUTnukAAqMWDpmxmFZiHB5v5ztyaTOHzb0F/jIigM=";
+    hash = "sha256-zGg/kPYT0p+Pp32HHrqxRAEUtMbJBaS+d+YloI819Gs=";
   };
 
   lockFile = ./lock.json;

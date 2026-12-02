@@ -13,22 +13,27 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "al45tair";
+    owner = "dmgbuild";
     repo = "ds_store";
     tag = "v${version}";
     hash = "sha256-UqBZ6w9y+eOQ+OdhXJReT4GwaxEbrGFvmUQMrNyBdjU=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools==80.9.0" "setuptools"
+  '';
 
-  propagatedBuildInputs = [ mac-alias ];
+  build-system = [ setuptools ];
+
+  dependencies = [ mac-alias ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "ds_store" ];
 
   meta = {
-    homepage = "https://github.com/al45tair/ds_store";
+    homepage = "https://github.com/dmgbuild/ds_store";
     description = "Manipulate Finder .DS_Store files from Python";
     mainProgram = "ds_store";
     license = lib.licenses.mit;

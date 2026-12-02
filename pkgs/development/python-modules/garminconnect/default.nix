@@ -1,36 +1,31 @@
 {
   lib,
   buildPythonPackage,
+  curl-cffi,
   fetchFromGitHub,
-  garth,
   pdm-backend,
   requests,
-  withings-sync,
+  ua-generator,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "garminconnect";
-  version = "0.2.38";
+  version = "0.3.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cyberjunky";
     repo = "python-garminconnect";
-    tag = version;
-    hash = "sha256-d2R/ir/dxFnC4ZjLBHP+mm9JMtfPZ9VMxSRv35rE+CU=";
+    tag = finalAttrs.version;
+    hash = "sha256-dNmXfKAXOuAIdtfVPubN8mbULmzPGuDYwatPmbulgTg=";
   };
-
-  pythonRelaxDeps = [
-    "garth"
-    "withings-sync"
-  ];
 
   build-system = [ pdm-backend ];
 
   dependencies = [
-    garth
+    curl-cffi
     requests
-    withings-sync
+    ua-generator
   ];
 
   # Tests require a token
@@ -41,8 +36,8 @@ buildPythonPackage rec {
   meta = {
     description = "Garmin Connect Python API wrapper";
     homepage = "https://github.com/cyberjunky/python-garminconnect";
-    changelog = "https://github.com/cyberjunky/python-garminconnect/releases/tag/${src.tag}";
+    changelog = "https://github.com/cyberjunky/python-garminconnect/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

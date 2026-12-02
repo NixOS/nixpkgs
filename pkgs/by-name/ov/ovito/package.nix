@@ -7,7 +7,7 @@
   cmake,
   boost,
   bzip2,
-  ffmpeg,
+  ffmpeg_8,
   fftwSinglePrec,
   hdf5,
   muparser,
@@ -15,33 +15,46 @@
   openssl,
   python3,
   qt6Packages,
+  imagemagick,
   copyDesktopItems,
   nix-update-script,
+  wrapGAppsHook3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ovito";
-  version = "3.14.1";
+  version = "3.16.0";
 
   src = fetchFromGitLab {
     owner = "stuko";
     repo = "ovito";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SKE07bk/8cZ2etQtLrGZyp2DrNiyVk6mrgxlvJmG+Xk=";
+    hash = "sha256-NN5q+qh84w7myBYiRAsBxDDV/82AmIz8j2yk6JiEHcY=";
     fetchSubmodules = true;
   };
-  patches = [ ./zstd.patch ];
+
+  postPatch = ''
+    substituteInPlace src/ovito/core/CMakeLists.txt \
+      --replace-fail " IF(OVITO_BUILD_CONDA)" " IF(TRUE)"
+
+    # GCC 16 devirtualization makes StdModGui reference this class, so it must be exported to link
+    substituteInPlace src/ovito/stdmod/modifiers/ColorCodingModifier.h \
+      --replace-fail "class LinesColorCodingModifierDelegate :" \
+                     "class OVITO_STDMOD_EXPORT LinesColorCodingModifierDelegate :"
+  '';
 
   nativeBuildInputs = [
     cmake
     qt6Packages.wrapQtAppsHook
+    wrapGAppsHook3
+    imagemagick
     copyDesktopItems
   ];
 
   buildInputs = [
     boost
     bzip2
-    ffmpeg
+    ffmpeg_8
     fftwSinglePrec
     hdf5
     muparser
@@ -55,6 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
     # needed to run natively on wayland
     qt6Packages.qtwayland
   ];
+
+  dontWrapGApps = true;
+
+  preFixup = ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+  '';
 
   # manually create a desktop file
   desktopItems = [
@@ -79,7 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
     in
     ''
-      install -Dm644 ${icon} $out/share/pixmaps/ovito.png
+      mkdir -p $out/share/icons/hicolor/512x512/apps
+      magick ${icon} -resize 512x512 $out/share/icons/hicolor/512x512/apps/ovito.png
     '';
 
   passthru.updateScript = nix-update-script { };

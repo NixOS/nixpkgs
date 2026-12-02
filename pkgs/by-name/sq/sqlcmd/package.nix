@@ -5,20 +5,21 @@
   lib,
   sqlcmd,
   testers,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "sqlcmd";
-  version = "1.9.0";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     repo = "go-sqlcmd";
     owner = "microsoft";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-9De00wIuSgg7Z1LCsj3tODImyQJxYFINtqt6PSvrK/Y=";
+    sha256 = "sha256-Rex3Hr2JKU16fy2HLxNFrMq+RDXZdZ1/9j1pFDlHxFQ=";
   };
 
-  vendorHash = "sha256-3VORKnBt+HUiFMszw19wiGOUra0K72R5M6OPhPZs+yw=";
+  vendorHash = "sha256-PONBoXFJh752BStvNYvS9/O4IV4oH9i37Jz+dnCXl1A=";
   proxyVendor = true;
 
   ldflags = [
@@ -31,9 +32,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  preCheck = ''
-    export HOME=$(mktemp -d)
-  '';
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall = ''
     mv $out/bin/modern $out/bin/sqlcmd

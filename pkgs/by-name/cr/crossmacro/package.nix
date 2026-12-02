@@ -1,9 +1,17 @@
 {
   lib,
+  stdenv,
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
+  installShellFiles,
+  clang,
+  autoPatchelfHook,
   nix-update-script,
+  testers,
+  desktop-file-utils,
+  file,
+  appstream,
   fontconfig,
   freetype,
   expat,
@@ -14,48 +22,26 @@
   libxcursor,
   libxext,
   libxrandr,
-  libxrender,
-  libxfixes,
   libxtst,
   libglvnd,
-  mesa,
   wayland,
   libxkbcommon,
   glib,
   icu,
   openssl,
   zlib,
+  pipewire,
 }:
 
-buildDotnetModule rec {
-  pname = "crossmacro";
-  version = "0.9.7";
-
-  src = fetchFromGitHub {
-    owner = "alper-han";
-    repo = "CrossMacro";
-    tag = "v${version}";
-    hash = "sha256-CRP3u3ChP587yHgoi49yPiozcPB6juVNZLVVknkqvKo=";
-  };
-
-  projectFile = "src/CrossMacro.UI.Linux/CrossMacro.UI.Linux.csproj";
-  nugetDeps = ./deps.json;
-
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-
-  executables = [ "CrossMacro.UI" ];
-  buildType = "Release";
-
-  dotnetFlags = [
-    "-p:SelfContained=false"
-    "-p:Version=${version}"
-  ];
-
-  runtimeDeps = [
+let
+  isLinux = stdenv.hostPlatform.isLinux;
+  isDarwin = stdenv.hostPlatform.isDarwin;
+  commonLibs = [
     zlib
     icu
     openssl
+  ];
+  linuxLibs = [
     fontconfig
     freetype
     expat
@@ -66,40 +52,141 @@ buildDotnetModule rec {
     libxcursor
     libxext
     libxrandr
-    libxrender
-    libxfixes
     libxtst
     glib
     libglvnd
-    mesa
     wayland
     libxkbcommon
+    pipewire
+  ];
+  runtimeLibs = map lib.getLib (commonLibs ++ lib.optionals isLinux linuxLibs);
+  uiHostProject =
+    if isDarwin then
+      "src/CrossMacro.UI.MacOS/CrossMacro.UI.MacOS.csproj"
+    else
+      "src/CrossMacro.UI.Linux/CrossMacro.UI.Linux.csproj";
+in
+buildDotnetModule (finalAttrs: {
+  pname = "crossmacro";
+  version = "1.5.3";
+
+  src = fetchFromGitHub {
+    owner = "alper-han";
+    repo = "CrossMacro";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Fgp0DUA1oGr4HaabZbMzVic1vKP0eLSg6+f6/Dzpdyw=";
+  };
+
+  projectFile = uiHostProject;
+  nugetDeps = ./deps.json;
+
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = null;
+
+  # The upstream profile publishes a self-contained Native AOT binary without
+  # a .NET apphost; keep the builder settings aligned with that contract.
+  buildType = "Release";
+  selfContainedBuild = true;
+  useAppHost = false;
+  executables = lib.optional isDarwin "CrossMacro.UI";
+  dotnetFlags = [
+    "-p:CrossMacroPublishProfile=native-aot"
+    "-p:Version=${finalAttrs.version}"
   ];
 
+  buildInputs = lib.optionals isLinux runtimeLibs;
+  runtimeDependencies = lib.optionals isLinux runtimeLibs;
+
+  nativeBuildInputs = [
+    installShellFiles
+    clang
+  ]
+  ++ lib.optionals isLinux [ autoPatchelfHook ];
+
   postInstall = ''
-    install -Dm644 scripts/assets/CrossMacro.desktop $out/share/applications/crossmacro.desktop
+    installManPage docs/man/crossmacro.1
+  ''
+  + lib.optionalString isLinux ''
+    install -Dm644 scripts/assets/CrossMacro.desktop \
+      $out/share/applications/CrossMacro.desktop
+    substituteInPlace $out/share/applications/CrossMacro.desktop \
+      --replace-fail "Exec=crossmacro" \
+        "Exec=$out/lib/crossmacro/CrossMacro.UI"
 
     for size in 16 32 48 64 128 256 512; do
-      install -Dm644 src/CrossMacro.UI/Assets/icons/''${size}x''${size}/apps/crossmacro.png \
-        $out/share/icons/hicolor/''${size}x''${size}/apps/crossmacro.png
+      install -Dm644 \
+        src/CrossMacro.UI/Assets/icons/$size"x"$size/apps/crossmacro.png \
+        $out/share/icons/hicolor/$size"x"$size/apps/crossmacro.png
     done
 
-    install -Dm644 scripts/assets/io.github.alper-han.CrossMacro.metainfo.xml \
-      $out/share/metainfo/io.github.alper-han.CrossMacro.metainfo.xml
+    install -Dm644 \
+      scripts/assets/io.github.alper_han.crossmacro.metainfo.xml \
+      $out/share/metainfo/io.github.alper_han.crossmacro.metainfo.xml
+    substituteInPlace $out/share/metainfo/io.github.alper_han.crossmacro.metainfo.xml \
+      --replace-fail \
+        '<launchable type="desktop-id">io.github.alper_han.crossmacro.desktop</launchable>' \
+        '<launchable type="desktop-id">CrossMacro.desktop</launchable>'
 
     mkdir -p $out/bin
-    ln -sf $out/bin/CrossMacro.UI $out/bin/crossmacro
+    ln -s ../lib/crossmacro/CrossMacro.UI $out/bin/CrossMacro.UI
+    ln -s CrossMacro.UI $out/bin/crossmacro
+  ''
+  + lib.optionalString isDarwin ''
+    mkdir -p $out/bin
+    ln -s CrossMacro.UI $out/bin/crossmacro
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      version = testers.runCommand {
+        name = "crossmacro-test-version";
+        nativeBuildInputs = [ finalAttrs.finalPackage ];
+        script = ''
+          test "$(crossmacro --version)" = "CrossMacro.UI v${finalAttrs.version}"
+          touch "$out"
+        '';
+      };
+    }
+    // lib.optionalAttrs isLinux {
+      desktop = testers.runCommand {
+        name = "crossmacro-desktop-contract";
+        nativeBuildInputs = [
+          appstream
+          desktop-file-utils
+          file
+        ];
+        script = ''
+          desktop=${finalAttrs.finalPackage}/share/applications/CrossMacro.desktop
+          executable=${finalAttrs.finalPackage}/lib/crossmacro/CrossMacro.UI
+
+          desktop-file-validate "$desktop"
+          grep -Fx "Exec=$executable" "$desktop"
+          grep -Fx "X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2" "$desktop"
+          test -x "$executable"
+          file -L "$executable" | grep -q ELF
+          env -i "$executable" --version | grep -Fx "CrossMacro.UI v${finalAttrs.version}"
+          test "$(readlink -f ${finalAttrs.finalPackage}/bin/crossmacro)" = "$(readlink -f "$executable")"
+          test "$(readlink -f ${finalAttrs.finalPackage}/bin/CrossMacro.UI)" = "$(readlink -f "$executable")"
+          appstreamcli validate-tree --no-net ${finalAttrs.finalPackage}
+
+          touch "$out"
+        '';
+      };
+    };
+  };
 
   meta = {
-    description = "Cross-platform mouse and keyboard macro recorder and player";
+    description = "Mouse and keyboard macro recorder and automation tool";
     homepage = "https://github.com/alper-han/CrossMacro";
-    changelog = "https://github.com/alper-han/CrossMacro/releases/tag/v${version}";
-    license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    changelog = "https://github.com/alper-han/CrossMacro/releases/tag/${finalAttrs.src.tag}";
+    license = lib.licenses.gpl3Only;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
     mainProgram = "crossmacro";
     maintainers = with lib.maintainers; [ alper-han ];
   };
-}
+})

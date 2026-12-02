@@ -4,13 +4,19 @@
   dill,
   fetchFromGitHub,
   hatchling,
+  pyprojectVersionPatchHook,
   pytestCheckHook,
+  pythonAtLeast,
 }:
 
 buildPythonPackage rec {
   pname = "latexify-py";
   version = "0.4.4";
   pyproject = true;
+
+  # AttributeError: module 'ast' has no attribute 'Num'
+  # https://docs.python.org/3/whatsnew/3.14.html#id9
+  disabled = pythonAtLeast "3.14";
 
   src = fetchFromGitHub {
     owner = "google";
@@ -20,6 +26,8 @@ buildPythonPackage rec {
   };
 
   build-system = [ hatchling ];
+
+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   dependencies = [ dill ];
 

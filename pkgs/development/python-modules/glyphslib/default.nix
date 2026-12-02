@@ -17,7 +17,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "glyphslib";
-  version = "6.12.7";
+  version = "6.17.2";
 
   pyproject = true;
 
@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
     owner = "googlefonts";
     repo = "glyphsLib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Vqgk5DNy3rKMOi+A6zvYTvcI0K5TdepUJhc5oF9SXbE=";
+    hash = "sha256-LeGo1IrZRNzsEuIHsFLlK3HpAjeemQl9apwppe2g9Ik=";
   };
 
   build-system = [ setuptools-scm ];
@@ -46,16 +46,11 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "glyphsLib" ];
 
-  disabledTestPaths = [
-    "tests/builder/designspace_gen_test.py" # this test tries to use non-existent font "CoolFoundry Examplary Serif"
-    "tests/builder/interpolation_test.py" # this test tries to use a font that previous test should made
-  ];
-
   meta = {
     description = "Bridge from Glyphs source files (.glyphs) to UFOs and Designspace files via defcon and designspaceLib";
     homepage = "https://github.com/googlefonts/glyphsLib";
     changelog = "https://github.com/googlefonts/glyphsLib/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.jopejoe1 ];
   };
 })

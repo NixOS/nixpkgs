@@ -9,26 +9,23 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "fsautocomplete";
-  version = "0.83.0";
+  version = "0.87.0";
 
   src = fetchFromGitHub {
-    owner = "fsharp";
+    owner = "ionide";
     repo = "FsAutoComplete";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1WK6vb/UfqnF5KlwrjmGTPeAnEgwPswcYweeotB6j00=";
+    hash = "sha256-X6gynmUDqQqOc9rJMf7OMxjB5ASWHPxtXp45VjW19HU=";
   };
 
   nugetDeps = ./deps.json;
 
   postPatch = ''
     rm global.json
-
-    substituteInPlace src/FsAutoComplete/FsAutoComplete.fsproj \
-      --replace-fail TargetFrameworks TargetFramework \
   '';
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.sdk_10_0;
 
   projectFile = "src/FsAutoComplete/FsAutoComplete.fsproj";
   executables = [ "fsautocomplete" ];
@@ -43,8 +40,8 @@ buildDotnetModule (finalAttrs: {
   meta = {
     description = "Backend service for rich editing or intellisense features for editors";
     mainProgram = "fsautocomplete";
-    homepage = "https://github.com/fsharp/FsAutoComplete";
-    changelog = "https://github.com/fsharp/FsAutoComplete/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/ionide/FsAutoComplete";
+    changelog = "https://github.com/ionide/FsAutoComplete/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [

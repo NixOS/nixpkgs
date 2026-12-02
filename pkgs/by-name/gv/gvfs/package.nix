@@ -12,12 +12,10 @@
   udevSupport ? stdenv.hostPlatform.isLinux,
   libgudev,
   udisks,
-  libgcrypt,
   libcap,
   polkit,
   libgphoto2,
   avahi,
-  libarchive,
   fuse3,
   libcdio,
   libxml2,
@@ -39,21 +37,18 @@
   libnfs,
   openssh,
   libsecret,
-  libgdata,
   libmsgraph,
   python3,
   gsettings-desktop-schemas,
-  googleSupport ? false, # dependency on vulnerable libsoup versions
 }:
 
-assert googleSupport -> gnomeSupport;
 stdenv.mkDerivation (finalAttrs: {
   pname = "gvfs";
-  version = "1.58.1";
+  version = "1.62.0";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
-    hash = "sha256-/FN9a7qx/6dpct99ShgZsMD+GevR3+gkIdHzLhS13Ds=";
+    hash = "sha256-3Y5sJV/TvtXusZC1kCfIizjmPBvgky3c6c/rSPPEPQ8=";
   };
 
   patches = [
@@ -80,11 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
-    libgcrypt
     dbus
     libgphoto2
     avahi
-    libarchive
     libimobiledevice
     libbluray
     libnfs
@@ -109,14 +102,12 @@ stdenv.mkDerivation (finalAttrs: {
     gnome-online-accounts
     libsecret
     libmsgraph
-  ]
-  ++ lib.optionals googleSupport [
-    libgdata
   ];
 
   mesonFlags = [
     "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
     "-Dtmpfilesdir=no"
+    "-Dgcrypt=false"
   ]
   ++ lib.optionals (!udevSupport) [
     "-Dgudev=false"
@@ -136,14 +127,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dkeyring=false"
     "-Donedrive=false"
   ]
-  ++ lib.optionals (!googleSupport) [
-    "-Dgoogle=false"
-  ]
   ++ lib.optionals (avahi == null) [
     "-Ddnssd=false"
   ]
   ++ lib.optionals (samba == null) [
-    # Xfce don't want samba
     "-Dsmb=false"
   ];
 
@@ -163,7 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
     description =
       "Virtual Filesystem support library" + lib.optionalString gnomeSupport " (full GNOME support)";
     license = lib.licenses.lgpl2Plus;
-    platforms = lib.platforms.unix;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
+    platforms = lib.platforms.linux;
     teams = [ lib.teams.gnome ];
   };
 })

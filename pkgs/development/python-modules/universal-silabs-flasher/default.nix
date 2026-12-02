@@ -8,32 +8,32 @@
   setuptools,
 
   # dependencies
+  aiohttp,
+  aiospinel,
   bellows,
-  click,
-  coloredlogs,
+  colorlog,
   crc,
-  libgpiod,
-  pyserial-asyncio-fast,
+  gpiod,
+  pygbl,
+  tqdm,
   typing-extensions,
   zigpy,
 
   # tests
   pytestCheckHook,
   pytest-asyncio,
-  pytest-mock,
-  pytest-timeout,
 }:
 
 buildPythonPackage rec {
   pname = "universal-silabs-flasher";
-  version = "0.1.3";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NabuCasa";
     repo = "universal-silabs-flasher";
     tag = "v${version}";
-    hash = "sha256-VBMxm953xp0qt4MIfOSjFNQu2jOh52uQ9Zz94NWy3dY=";
+    hash = "sha256-xpeq9W88jp7RM+rzy8T3d/PpuGAeF5RPMgm6EwWc2wI=";
   };
 
   postPatch = ''
@@ -45,21 +45,26 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   dependencies = [
+    aiohttp
+    aiospinel
     bellows
-    click
-    coloredlogs
+    colorlog
     crc
-    pyserial-asyncio-fast
+    pygbl
+    tqdm
     typing-extensions
     zigpy
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libgpiod ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ gpiod ];
 
   nativeCheckInputs = [
     pytestCheckHook
     pytest-asyncio
-    pytest-mock
-    pytest-timeout
+  ];
+
+  disabledTests = [
+    # timing sensitive
+    "test_xmodem_happy_path"
   ];
 
   pythonImportsCheck = [ "universal_silabs_flasher" ];

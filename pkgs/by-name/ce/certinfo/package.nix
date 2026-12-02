@@ -3,24 +3,22 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  libx11,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "certinfo";
-  version = "1.0.39";
+  version = "1.0.41";
 
   src = fetchFromGitHub {
     owner = "pete911";
     repo = "certinfo";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-U3uVQiALtI7aWkIPQyHxSzMTD6AjAMoOEjkbPO07SdA=";
+    sha256 = "sha256-ieqR/LkjQzKxycLTCIP5mGCrtDZcbqlcXmSzaIVp3zA=";
   };
 
-  # clipboard functionality not working on Darwin
-  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
-
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
+  ldflags = [
+    "-X main.Version=${finalAttrs.version}"
+  ];
 
   vendorHash = null;
 

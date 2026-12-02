@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   sphinx,
-  setuptools,
+  flit-core,
 }:
 
 buildPythonPackage rec {
@@ -12,21 +12,13 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "wpilibsuite";
+    owner = "sphinx-doc";
     repo = "sphinxext-rediraffe";
     tag = "v${version}";
     hash = "sha256-OW+MNQbPfJa8+jcpWZxTKD+EAv1gyo5tmcYAGba4u3c=";
   };
 
-  postPatch = ''
-    # Fixes "packaging.version.InvalidVersion: Invalid version: 'main'"
-    substituteInPlace setup.py \
-      --replace-fail 'version = "main"' 'version = "${version}"'
-  '';
-
-  build-system = [
-    setuptools
-  ];
+  build-system = [ flit-core ];
 
   dependencies = [
     sphinx
@@ -41,8 +33,8 @@ buildPythonPackage rec {
 
   meta = {
     description = "Sphinx extension to redirect files";
-    homepage = "https://github.com/wpilibsuite/sphinxext-rediraffe";
-    changelog = "https://github.com/wpilibsuite/sphinxext-rediraffe/releases/tag/${src.tag}";
+    homepage = "https://github.com/sphinx-doc/sphinxext-rediraffe";
+    changelog = "https://github.com/sphinx-doc/sphinxext-rediraffe/releases/tag/${src.tag}";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.newam ];
   };

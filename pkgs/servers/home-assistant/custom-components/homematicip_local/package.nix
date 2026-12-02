@@ -7,20 +7,23 @@
   aiohomematic-config,
   aiohomematic-test-support,
   home-assistant,
-  pytest-homeassistant-custom-component,
+  openccu-data,
+  openccu-loom-client,
+  pytest-homeassistant,
+  pytest-xdist,
   pytestCheckHook,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "SukramJ";
   domain = "homematicip_local";
-  version = "2.3.1";
+  version = "2.13.0";
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "custom_homematic";
     tag = version;
-    hash = "sha256-Y4yV4SyMtfXkb+5mcaT0qjjEu/+jv9zJ8LtSrFcuBFg=";
+    hash = "sha256-hjPuNV/LkNj+8uthBLPkR+q/l4ubKHhInX73sM94CZo=";
   };
 
   postPatch = ''
@@ -33,18 +36,22 @@ buildHomeAssistantComponent rec {
   dependencies = [
     aiohomematic
     aiohomematic-config
+    openccu-data
+    openccu-loom-client
   ];
 
   nativeCheckInputs = [
     aiohomematic-test-support
     async-upnp-client
-    pytest-homeassistant-custom-component
+    home-assistant
+    pytest-homeassistant
+    pytest-xdist
     pytestCheckHook
   ];
 
-  disabledTests = [
-    # custom_components.homematicip_local.support.InvalidConfig: C
-    "test_async_validate_config_and_get_system_information"
+  disabledTestPaths = [
+    # zeroconf fails with: No such device
+    "tests/test_config_flow.py::TestReauthFlow::test_reauth_flow_success"
   ];
 
   meta = {

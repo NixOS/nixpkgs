@@ -1,31 +1,31 @@
 {
   lib,
   fetchurl,
+  fetchpatch,
   buildDunePackage,
   alcotest,
-  dedukti,
   camlp-streams,
-  cmdliner,
   dream,
+  dune-site,
   lwt_ppx,
   menhir,
+  ppx_inline_test,
   pratter,
   sedlex,
-  stdlib-shims,
   timed,
   why3,
   yojson,
 }:
 
-buildDunePackage rec {
+buildDunePackage (finalAttrs: {
   pname = "lambdapi";
-  version = "3.0.0";
+  version = "4.0.0";
 
   minimalOCamlVersion = "4.14";
 
   src = fetchurl {
-    url = "https://github.com/Deducteam/lambdapi/releases/download/${version}/lambdapi-${version}.tbz";
-    hash = "sha256-EGau0mGP2OakAMUUfb9V6pd86NP+LlGKxnhcZ3WhuL4=";
+    url = "https://github.com/Deducteam/lambdapi/releases/download/${finalAttrs.version}/lambdapi-${finalAttrs.version}.tbz";
+    hash = "sha256-Di5z4OoMZ08SY7+F7TRT7T1ghNOO6imXSgO6njgtKdc=";
   };
 
   nativeBuildInputs = [
@@ -35,11 +35,11 @@ buildDunePackage rec {
   buildInputs = [ lwt_ppx ];
   propagatedBuildInputs = [
     camlp-streams
-    cmdliner
     dream
+    dune-site
+    ppx_inline_test
     pratter
     sedlex
-    stdlib-shims
     timed
     why3
     yojson
@@ -47,15 +47,14 @@ buildDunePackage rec {
 
   checkInputs = [
     alcotest
-    dedukti
   ];
-  doCheck = false; # anomaly: Sys_error("/homeless-shelter/.why3.conf: No such file or directory")
+  doCheck = true;
 
   meta = {
     homepage = "https://github.com/Deducteam/lambdapi";
     description = "Proof assistant based on the λΠ-calculus modulo rewriting";
     license = lib.licenses.cecill21;
-    changelog = "https://github.com/Deducteam/lambdapi/raw/${version}/CHANGES.md";
+    changelog = "https://github.com/Deducteam/lambdapi/raw/${finalAttrs.version}/CHANGES.md";
     maintainers = with lib.maintainers; [ bcdarwin ];
   };
-}
+})

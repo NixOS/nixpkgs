@@ -1,9 +1,8 @@
 {
   buildDunePackage,
   ocsipersist,
-  lwt_log,
-  ocaml_sqlite3,
-  ocsigen_server,
+  logs,
+  sqlite3,
 }:
 
 buildDunePackage {
@@ -11,8 +10,8 @@ buildDunePackage {
   inherit (ocsipersist) version src;
 
   propagatedBuildInputs = [
-    lwt_log
-    ocaml_sqlite3
+    logs
+    sqlite3
     ocsipersist
   ];
 

@@ -1,38 +1,50 @@
 {
   lib,
   buildNpmPackage,
+  common-updater-scripts,
+  esbuild,
   fetchFromGitHub,
+  fetchFromGitLab,
+  jq,
   makeBinaryWrapper,
-  nodejs_20,
-  nix-update-script,
+  nix,
+  nodejs,
+  nix-update,
   nixosTests,
+  writeShellApplication,
 }:
-buildNpmPackage rec {
+buildNpmPackage (finalAttrs: {
   pname = "send";
-  version = "3.4.27";
+  version = "3.5.1";
 
-  src = fetchFromGitHub {
+  src = fetchFromGitLab {
     owner = "timvisee";
     repo = "send";
-    tag = "v${version}";
-    hash = "sha256-tfntox8Sw3xzlCOJgY/LThThm+mptYY5BquYDjzHonQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-fAvhivzjjE8Jxu5o8AaqvyUzJbguWkGcLv5qvVkFFug=";
   };
 
-  nodejs = nodejs_20;
-
-  npmDepsHash = "sha256-ZVegUECrwkn/DlAwqx5VDmcwEIJV/jAAV99Dq29Tm2w=";
+  npmDepsFetcherVersion = 2;
+  npmDepsHash = "sha256-mbHBXYkr3cZo0V60ixemNccPp8FAHlzrT+SXvmwykRY=";
 
   nativeBuildInputs = [
+    esbuild
     makeBinaryWrapper
   ];
 
+  postConfigure = ''
+    esbuild ${finalAttrs.passthru.webcryptoCoreSrc}/src/index.ts \
+      --bundle --format=cjs --target=es2015 --external:tslib \
+      --outfile=node_modules/webcrypto-core/dist/webcrypto-core.js
+    esbuild ${finalAttrs.passthru.webcryptoCoreSrc}/src/index.ts \
+      --bundle --format=esm --target=es2015 --external:tslib \
+      --outfile=node_modules/webcrypto-core/dist/webcrypto-core.es.js
+  '';
+
   env = {
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true";
-
     NODE_OPTIONS = "--openssl-legacy-provider";
   };
-
-  makeCacheWritable = true;
 
   npmPackFlags = [ "--ignore-scripts" ];
 
@@ -46,7 +58,33 @@ buildNpmPackage rec {
   '';
 
   passthru = {
-    updateScript = nix-update-script { };
+    # The pinned fork adds HKDF support that the registry package lacks.
+    webcryptoCoreSrc = fetchFromGitHub {
+      owner = "dannycoates";
+      repo = "webcrypto-core";
+      rev = "8e0152a66d3ae6329cf080ccb3085eb06637070f";
+      hash = "sha256-J7ffgORz21qUeY2rc/SrGipkJuRWVPkG9RensfklsWE=";
+    };
+
+    updateScript = lib.getExe (writeShellApplication {
+      name = "send-update";
+      runtimeInputs = [
+        common-updater-scripts
+        jq
+        nix
+        nix-update
+      ];
+      text = ''
+        nix-update send "$@"
+        src=$(nix-build --no-out-link -A send.src)
+        rev=$(jq -er '.packages["node_modules/webcrypto-core"].resolved | capture("#(?<rev>[0-9a-f]{40})$").rev' "$src/package-lock.json")
+        currentRev=$(nix-instantiate --eval --json -A send.webcryptoCoreSrc.rev | jq -r .)
+        if [[ "$rev" != "$currentRev" ]]; then
+          update-source-version send --ignore-same-version --source-key=webcryptoCoreSrc --rev="$rev"
+        fi
+      '';
+    });
+
     tests = {
       inherit (nixosTests) send;
     };
@@ -54,8 +92,7 @@ buildNpmPackage rec {
 
   meta = {
     description = "File Sharing Experiment";
-    changelog = "https://github.com/timvisee/send/releases/tag/v${version}";
-    homepage = "https://github.com/timvisee/send";
+    homepage = "https://gitlab.com/timvisee/send";
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [
       moraxyc
@@ -63,4 +100,4 @@ buildNpmPackage rec {
     ];
     mainProgram = "send";
   };
-}
+})

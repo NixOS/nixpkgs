@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  installFonts,
 }:
 
 let
@@ -48,12 +49,15 @@ let
       inherit version;
 
       src = fetchzip {
-        url = "http://www.gust.org.pl/projects/e-foundry/tg-math/download/texgyre${variant}-math-${dotless_version}.zip";
+        url = "https://www.gust.org.pl/projects/e-foundry/tg-math/download/texgyre${variant}-math-${dotless_version}.zip";
         inherit sha256;
       };
 
-      installPhase = ''
-        install -m444 -Dt $out/share/fonts/opentype opentype/*.otf
+      nativeBuildInputs = [
+        installFonts
+      ];
+
+      postInstall = ''
         install -m444 -Dt $out/share/doc/${pname}-${version}    doc/*.txt
       '';
 

@@ -11,13 +11,15 @@
 
 buildGoModule rec {
   pname = "docker-credential-helpers";
-  version = "0.9.5";
+  version = "0.9.13";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "docker";
     repo = "docker-credential-helpers";
-    rev = "v${version}";
-    sha256 = "sha256-iZETkZK7gY5dQOT4AN341wfzeaol9HT4kr/G4o2oWzw=";
+    tag = "v${version}";
+    hash = "sha256-gmcxw09M/0PblXNDbmcYTJ24kyBNvWfq96ZFhReA2eA=";
   };
 
   vendorHash = null;
@@ -67,7 +69,7 @@ buildGoModule rec {
       description = "Suite of programs to use native stores to keep Docker credentials safe";
       homepage = "https://github.com/docker/docker-credential-helpers";
       license = lib.licenses.mit;
-      maintainers = [ ];
+      maintainers = with lib.maintainers; [ dfjay ];
     }
     // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
       mainProgram = "docker-credential-osxkeychain";

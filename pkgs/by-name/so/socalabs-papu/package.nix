@@ -19,8 +19,6 @@
   xvfb,
   freetype,
   fontconfig,
-  expat,
-  libGL,
   libjack2,
   curl,
   ninja,
@@ -31,13 +29,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "socalabs-papu";
-  version = "1.2.2";
+  version = "1.2.7";
 
   src = fetchFromGitHub {
     owner = "FigBug";
     repo = "PAPU";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8GM28Qt+wCc+r/6wWCh/msbIQJJqFii8ijkhuOLWfdc=";
+    hash = "sha256-oO8CseKiVwNo9DX0+YgVLJpKu51zaCmILd9gvu5W33c=";
     fetchSubmodules = true;
   };
 
@@ -76,11 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     libxdmcp
     libxext
     xvfb
-    libGL
     libjack2
     freetype
     fontconfig
-    expat
     curl
   ];
 

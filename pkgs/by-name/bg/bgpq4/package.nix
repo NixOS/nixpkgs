@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bgpq4";
-  version = "1.15";
+  version = "1.17";
 
   src = fetchFromGitHub {
     owner = "bgp";
     repo = "bgpq4";
     tag = finalAttrs.version;
-    sha256 = "sha256-3mfFj9KoQbDe0gH7Le03N1Yds/bTEmY+OiXNaOtHkpY=";
+    sha256 = "sha256-Ji/MbO9BDuJ0R2svTttkaq5ITgfwpmP2fly4lzvJELw=";
   };
 
   nativeBuildInputs = [

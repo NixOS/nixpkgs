@@ -2,10 +2,11 @@
 #!nix-shell -i python3 -p python3 python3.pkgs.packaging python3.pkgs.xmltodict python3.pkgs.requests nurl
 import argparse
 import json
+import sys
 
 from jetbrains_nix_updater.config import UpdaterConfig
 from jetbrains_nix_updater.fetcher import VersionFetcher
-from jetbrains_nix_updater.ides import get_single_ide, get_all_ides
+from jetbrains_nix_updater.ides import Ide
 from jetbrains_nix_updater.update_bin import run_bin_update
 from jetbrains_nix_updater.update_src import run_src_update
 
@@ -33,6 +34,9 @@ def main():
         help="do not update maven dependencies for source IDEs",
     )
     parser.add_argument(
+        "--dry-run", action="store_true", help="do not change any files"
+    )
+    parser.add_argument(
         "--old-version",
         type=str,
         help="old version of the IDE, only used if `ide` (or UPDATE_NIX_PNAME) is also used. "
@@ -48,18 +52,19 @@ def main():
     version_fetcher = VersionFetcher()
 
     ides_to_run_for = (
-        [get_single_ide(update_info, config.jetbrains_root, config.ide)]
+        [Ide.get(update_info, config.nixpkgs_root, config.ide)]
         if config.ide is not None
-        else list(get_all_ides(update_info, config.jetbrains_root))
+        else list(Ide.get_all(update_info, config.nixpkgs_root))
     )
 
     print(f"[.] found IDEs to update: {', '.join(ide.name for ide in ides_to_run_for)}")
+    success = True
     for ide in ides_to_run_for:
         if ide.is_source and config.no_src:
-            print(f"[!] skipping {ide.name}, due to --no-src")
+            print(f"[!] skipping {ide.name}, due to --no-src", file=sys.stderr)
             continue
         if not ide.is_source and config.no_bin:
-            print(f"[!] skipping {ide.name}, due to --no-bin")
+            print(f"[!] skipping {ide.name}, due to --no-bin", file=sys.stderr)
             continue
 
         print(f"[@] updating IDE {ide.name}")
@@ -67,15 +72,18 @@ def main():
         info = version_fetcher.latest_version_info(
             ide, ignore_no_url_error=ide.is_source
         )
-        if info is not None:
+        if info is None:
+            success = False
+        else:
             if config.old_version == info.version:
                 print("[o] Version is the same, no update required")
                 return
 
             if ide.is_source:
-                run_src_update(ide, info, config)
+                success &= run_src_update(ide, info, config)
             else:
-                run_bin_update(ide, info, config)
+                success &= run_bin_update(ide, info, config)
+    sys.exit(not success)
 
 
 if __name__ == "__main__":

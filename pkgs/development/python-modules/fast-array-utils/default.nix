@@ -6,11 +6,11 @@
   # build-system
   hatch-docstring-description,
   hatch-fancy-pypi-readme,
-  hatch-min-requirements,
   hatch-vcs,
   hatchling,
 
   # dependencies
+  array-api-compat,
   numpy,
 
   # optional-dependencies
@@ -18,40 +18,30 @@
   numba,
   # dask
   dask,
-  # doc
-  furo,
-  pytest,
-  sphinx,
-  sphinx-autodoc-typehints,
   # full
   h5py,
   zarr,
-  # test
-  anndata,
-  numcodecs,
-  # test-min
-  coverage,
-  pytest-codspeed,
-  pytest-doctestplus,
-  pytest-xdist,
+  # sparse
+  scipy,
   # testing
   packaging,
 
   # tests
+  pytest-codspeed,
+  pytest-doctestplus,
   pytestCheckHook,
-  scipy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "fast-array-utils";
-  version = "1.3.1";
+  version = "1.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "fast-array-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FUzCdDFDqP+izlSWruWzslfPayzRN7MFx1LOikyMDss=";
+    hash = "sha256-qOFq0xzi7ylmSqLhGv1QoDQPQW56qsf8dA2A0wcMK3M=";
   };
 
   # hatch-min-requirements tries to talk to PyPI by default. See https://github.com/tlambert03/hatch-min-requirements?tab=readme-ov-file#environment-variables.
@@ -60,12 +50,12 @@ buildPythonPackage (finalAttrs: {
   build-system = [
     hatch-docstring-description
     hatch-fancy-pypi-readme
-    hatch-min-requirements
     hatch-vcs
     hatchling
   ];
 
   dependencies = [
+    array-api-compat
     numpy
   ];
 
@@ -75,14 +65,6 @@ buildPythonPackage (finalAttrs: {
     ];
     dask = [
       dask
-    ];
-    doc = [
-      furo
-      pytest
-      # scanpydoc
-      sphinx
-      sphinx-autodoc-typehints
-      # sphinx-autofixture
     ];
     full = [
       h5py
@@ -94,22 +76,6 @@ buildPythonPackage (finalAttrs: {
     sparse = [
       scipy
     ];
-    test = [
-      anndata
-      numcodecs
-      zarr
-    ]
-    ++ self.accel
-    ++ self.test-min;
-    test-min = [
-      coverage
-      pytest
-      pytest-codspeed
-      pytest-doctestplus
-      pytest-xdist
-    ]
-    ++ self.sparse
-    ++ self.testing;
     testing = [
       packaging
     ];

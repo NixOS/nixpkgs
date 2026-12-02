@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "uniex";
-  version = "0.1.28";
+  version = "0.1.32";
 
   src = fetchFromGitHub {
     owner = "paepckehh";
     repo = "uniex";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9/B6SVPvHT7l8Y5rY7ax09B30ra3doCUDCtTZUgwcZo=";
+    hash = "sha256-L1H23SHrYyEPqgPFHRapZKB9nW/vRwAw3ZopteBbeW8=";
   };
 
-  vendorHash = "sha256-YZ4WbKSa3hFVqIkZGye0UN5WSezPuAPdNdcA5opaWi4=";
+  vendorHash = "sha256-HKOHrrwhqgwlXIMMP/4IDcGrFXLAnrzVFwidK+3/5wQ=";
 
   ldflags = [
     "-s"

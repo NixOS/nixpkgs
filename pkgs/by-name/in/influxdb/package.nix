@@ -10,31 +10,26 @@
 }:
 
 let
-  libflux_version = "0.196.1";
+  libflux_version = "0.200.0";
 
   # This is copied from influxdb2 with the required flux version
-  flux = rustPlatform.buildRustPackage rec {
+  flux = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "libflux";
     version = libflux_version;
     src = fetchFromGitHub {
       owner = "influxdata";
       repo = "flux";
       tag = "v${libflux_version}";
-      hash = "sha256-935aN2SxfNZvpG90rXuqZ2OTpSGLgiBDbZsBoG0WUvU=";
+      hash = "sha256-naQKGSYt+zI8N8ydFo0PBNUFnlkieW0Drz/VVeHlL0Q=";
     };
-    patches = [
-      # https://github.com/influxdata/flux/pull/5542
-      ./fix-unsigned-char.patch
-    ];
 
-    # Don't fail on missing code documentation and allow dead_code/lifetime/unused_assignments warnings
-    postPatch = ''
-      substituteInPlace flux-core/src/lib.rs \
-        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
-    '';
-    sourceRoot = "${src.name}/libflux";
+    # the `strict` feature, which is enabled by default, makes warnings fatal.
+    # this often causes build failures when new compiler versions are released.
+    buildNoDefaultFeatures = true;
+    buildFeatures = [ "cffi" ];
+    sourceRoot = "${finalAttrs.src.name}/libflux";
 
-    cargoHash = "sha256-A6j/lb47Ob+Po8r1yvqBXDVP0Hf7cNz8WFZqiVUJj+Y=";
+    cargoHash = "sha256-E5A8PMblOIvZBWKcA+LkRmlSp8JR0pZy0bYMj7hftTg=";
     nativeBuildInputs = [ rustPlatform.bindgenHook ];
     buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
     pkgcfg = ''
@@ -44,30 +39,32 @@ let
       Cflags: -I/out/include
       Libs: -L/out/lib -lflux -lpthread
     '';
-    passAsFile = [ "pkgcfg" ];
     postInstall = ''
       mkdir -p $out/include $out/pkgconfig
       cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
-      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
+      printf "%s" "$pkgcfg" > $out/pkgconfig/flux.pc
+      substituteInPlace $out/pkgconfig/flux.pc \
         --replace-fail /out $out
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
     '';
-  };
+
+    __structuredAttrs = true;
+  });
 in
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "influxdb";
-  version = "1.12.2";
+  version = "1.13.2";
 
   src = fetchFromGitHub {
     owner = "influxdata";
     repo = "influxdb";
-    rev = "v${version}";
-    hash = "sha256-Q05mKmAXxrk7IVNxUD8HHNKnWCxmNCdsr6NK7d7vOHM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RphVmI1bS5QSA+pgPanjoCS1/VpGJG1MpsPq1eh9Bb4=";
   };
 
-  vendorHash = "sha256-+6fOq/2YVz74Loy1pVLVRTr4OQm/fEBNtHy3+FQn51A=";
+  vendorHash = "sha256-a+yrF1dqMZAqRNq1Moj+zz9kIMPIHr2i4pgWnsbmwMw=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -87,7 +84,7 @@ buildGoModule rec {
   ldflags = [
     "-s"
     "-w"
-    "-X main.version=${version}"
+    "-X main.version=${finalAttrs.version}"
   ];
 
   excludedPackages = "test";
@@ -104,4 +101,4 @@ buildGoModule rec {
       zimbatm
     ];
   };
-}
+})

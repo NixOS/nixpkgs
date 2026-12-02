@@ -2,90 +2,55 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  gitUpdater,
-  writeShellApplication,
-  _experimental-update-script-combinators,
-  galene,
-  libopus,
-  nix,
+  fetchurl,
+
   pkg-config,
-  sd,
+  libopus,
   whisper-cpp,
+
+  nixosTests,
+  galene,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "galene-stt";
-  version = "0.1";
+  version = "0.4";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jech";
     repo = "galene-stt";
     tag = "galene-stt-${finalAttrs.version}";
-    hash = "sha256-uW1b5T+p7KGvqt+PlR9d7bo62V+URHniS45sZP/VuLQ=";
+    hash = "sha256-JJp29QW3Tb6/sZRSFjXcCaQ0MbPhjGUjuYg0+qK/YKo=";
   };
 
-  vendorHash = "sha256-UFOxo8jq+gxN1dkM2A/BQqtT9ggIp7qovFRLv3Q6Io0=";
+  vendorHash = "sha256-AY1nAN1bxk+sjub/NOjpARmR95jq1AvRPIsmm+vJlhI=";
 
-  # Not necessary, but feels cleaner to pull it in like that
-  postPatch = ''
-    substituteInPlace whisper.go \
-      --replace-fail 'cgo LDFLAGS: -lwhisper' 'cgo pkg-config: whisper'
-  '';
-
-  strictDeps = true;
-
-  nativeBuildInputs = [
-    pkg-config
-  ];
-
+  nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libopus
     whisper-cpp
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru = {
-    updateScriptSrc = gitUpdater {
-      rev-prefix = "galene-stt-";
+    # This model is licensed mit: https://github.com/openai/whisper#license
+    testModel = fetchurl {
+      url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin";
+      hash = "sha256-kh5M+Ghv3Zk9zQgaXaW2w2W/3hFi5ysI11rHUomSCx8=";
     };
-    updateScriptVendor = writeShellApplication {
-      name = "update-galene-stt-vendorHash";
-      runtimeInputs = [
-        nix
-        sd
-      ];
-      text = ''
-        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-galene-stt}"
-
-        oldhash="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.goModules.drvAttrs.outputHash" | cut -d'"' -f2)"
-        newhash="$(nix-build -A "$UPDATE_NIX_ATTR_PATH.goModules" --no-out-link 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
-
-        if [ "$newhash" == "" ]; then
-          echo "No new vendorHash."
-          exit 0
-        fi
-
-        fname="$(nix-instantiate --eval -E "with import ./. {}; (builtins.unsafeGetAttrPos \"version\" $UPDATE_NIX_ATTR_PATH).file" | cut -d'"' -f2)"
-
-        ${sd.meta.mainProgram} --string-mode "$oldhash" "$newhash" "$fname"
-      '';
-    };
-    updateScript = _experimental-update-script-combinators.sequence [
-      finalAttrs.passthru.updateScriptSrc.command
-      (lib.getExe finalAttrs.passthru.updateScriptVendor)
-    ];
+    tests = nixosTests.galene;
+    updateScript = ./update.sh;
   };
 
   meta = {
     description = "Speech-to-text support for Galene";
     homepage = "https://github.com/jech/galene-stt";
-    changelog = "https://github.com/jech/galene-stt/raw/${finalAttrs.src.rev}/CHANGES";
+    changelog = "https://github.com/jech/galene-stt/blob/${finalAttrs.src.rev}/CHANGES";
     license = lib.licenses.mit;
-    platforms = lib.platforms.linux;
-    inherit (galene.meta) maintainers;
+    inherit (galene.meta) maintainers teams;
+    mainProgram = "galene-stt";
   };
 })

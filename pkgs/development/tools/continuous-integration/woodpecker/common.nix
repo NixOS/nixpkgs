@@ -1,8 +1,8 @@
 { lib, fetchFromGitHub }:
 let
-  version = "3.13.0";
-  vendorHash = "sha256-EkOg1D+zeEbVBPr4fpCPI31CvMnTD7FZ2hhQW7UzN8A=";
-  nodeModulesHash = "sha256-wORM+24nE771llb1Q7bn6iDtlJpm3kOqO3wTLUQmjyQ=";
+  version = "3.21.0";
+  vendorHash = "sha256-slFdd95GtpKLiJvcYa6aM13jegbA1EZC1K4xQVI1kGQ=";
+  nodeModulesHash = "sha256-WOGTjQZzxa9FL2rf2HLvtfNkMinaDZNcsmz0BlRl1Nk=";
 in
 {
   inherit version vendorHash nodeModulesHash;
@@ -11,7 +11,7 @@ in
     owner = "woodpecker-ci";
     repo = "woodpecker";
     tag = "v${version}";
-    hash = "sha256-EeND2L5l37fo3JBlFORR4m0tXQWlJ2qqIXIdQ1vJdgM=";
+    hash = "sha256-fZIt4NttfWGclNHFFk+Rc2IGSu9gQooycXm8gOxreOM=";
   };
 
   postInstall = ''

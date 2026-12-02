@@ -12,35 +12,14 @@
   zip,
 }:
 
-let
+stdenv.mkDerivation (finalAttrs: {
   pname = "90secondportraits";
-
-  icon = fetchurl {
-    url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
-    sha256 = "13k6cq8s7jw77j81xfa5ri41445m778q6iqbfplhwdpja03c6faw";
-  };
-
-  desktopItems = [
-    (makeDesktopItem {
-      name = "90secondportraits";
-      exec = pname;
-      icon = icon;
-      comment = "A silly speed painting game";
-      desktopName = "90 Second Portraits";
-      genericName = "90secondportraits";
-      categories = [ "Game" ];
-    })
-  ];
-
-in
-stdenv.mkDerivation rec {
-  inherit pname desktopItems;
   version = "1.01b";
 
   src = fetchFromGitHub {
     owner = "SimonLarsen";
     repo = "90-Second-Portraits";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-xxgB8Aw7QTK9lPus7Q4E7iP2/rRfCwwiYbk5NqzujHI=";
     fetchSubmodules = true;
   };
@@ -60,6 +39,21 @@ stdenv.mkDerivation rec {
     zip
   ];
 
+  desktopItems = [
+    (makeDesktopItem {
+      name = "90secondportraits";
+      exec = "90secondportraits";
+      icon = fetchurl {
+        url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
+        hash = "sha256-XDnDBlDyNg7pdQtHg9E5tRASSMxFuR6QPIfLoxFmZo4=";
+      };
+      comment = "A silly speed painting game";
+      desktopName = "90 Second Portraits";
+      genericName = "90secondportraits";
+      categories = [ "Game" ];
+    })
+  ];
+
   buildPhase = ''
     runHook preBuild
     zip -9 -r 90secondportraits.love ./*
@@ -70,15 +64,16 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
     install -Dm444 90secondportraits.love $out/share/games/lovegames/90secondportraits.love
-    makeWrapper ${love}/bin/love $out/bin/90secondportraits \
+    makeWrapper ${lib.getExe love} $out/bin/90secondportraits \
       --add-flags $out/share/games/lovegames/90secondportraits.love
     runHook postInstall
   '';
 
   meta = {
     description = "Silly speed painting game";
+    homepage = "https://github.com/SimonLarsen/90-Second-Portraits";
     mainProgram = "90secondportraits";
-    platforms = lib.platforms.linux;
+    platforms = love.meta.platforms;
     license = with lib.licenses; [
       zlib
       cc-by-sa-40
@@ -88,5 +83,4 @@ stdenv.mkDerivation rec {
     ];
     downloadPage = "http://tangramgames.dk/games/90secondportraits";
   };
-
-}
+})

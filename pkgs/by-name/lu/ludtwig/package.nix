@@ -6,18 +6,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ludtwig";
-  version = "0.11.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "MalteJanz";
     repo = "ludtwig";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-V0T+yinjTVkAXA604bfEGDzpCd0saNt5S71XFaFqdxg=";
+    hash = "sha256-scPDwfHCNGncYOWH4oKu5xSwu/E3gnL2V9ByOGsGsoY=";
   };
 
   checkType = "debug";
 
-  cargoHash = "sha256-qR7V7fvWsDsLDRwfvM5UV7iKLGxE722eXvYrZTBtGpQ=";
+  cargoHash = "sha256-D2EV6yZWKW1wUDLxms17mH5jnLKxWJZ1AtOLg4C9VA0=";
 
   meta = {
     description = "Linter / Formatter for Twig template files which respects HTML and your time";

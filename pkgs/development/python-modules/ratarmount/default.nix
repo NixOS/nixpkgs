@@ -10,22 +10,22 @@
   rapidgzip,
   rarfile,
   ratarmountcore,
-  setuptools,
+  setuptools_80,
 }:
 
 buildPythonPackage rec {
   pname = "ratarmount";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-KL4vG5R3uk0NjXXdvCRo/JBpcNNvSUC9ky0aUYGOBqA=";
+    hash = "sha256-npbw+IfbZ6PqaMTsxiXAWjY2zY8p2ASR6xcNk008qgA=";
   };
 
   pythonRelaxDeps = [ "python-xz" ];
 
-  build-system = [ setuptools ];
+  build-system = [ setuptools_80 ];
 
   dependencies = [
     indexed-gzip

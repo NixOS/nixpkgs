@@ -25,11 +25,11 @@ let
 in
 appimageTools.wrapType2 rec {
   pname = "xnviewmp";
-  version = "1.9.10";
+  version = "1.12.2";
 
   src = fetchurl {
-    url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.17-x86_64.AppImage";
-    hash = "sha256-FscZbwuuVv+TPSUg+xgojfeXp+FscKoaQ7nLZHSlfSc=";
+    url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.34-x86_64.AppImage";
+    hash = "sha256-K7S5cdwATPdaiLzQBLgn2kzEmrYRTqAfizpQKg30qCE=";
   };
 
   nativeBuildInputs = [
@@ -48,7 +48,7 @@ appimageTools.wrapType2 rec {
   ];
 
   extraPkgs = pkgs: [
-    pkgs.qt5.qtbase
+    pkgs.qt6.qtbase
   ];
 
   extraInstallCommands = ''

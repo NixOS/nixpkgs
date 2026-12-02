@@ -18,11 +18,19 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.8.2";
 
   src = fetchurl {
-    url = "http://www.opencsg.org/OpenCSG-${finalAttrs.version}.tar.gz";
+    url = "https://www.opencsg.org/OpenCSG-${finalAttrs.version}.tar.gz";
     hash = "sha256-WsXfc7GtM0DdZwX/kOAJ8alGu5U2whwiY6b5dCZWZMA=";
   };
 
   patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./opencsgexample.patch ];
+
+  # The bundled glad loader dlopen()s libGL at runtime, which fails unless the
+  # application happens to have already loaded it, leaving all GL function
+  # pointers NULL.
+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace src/glad/src/gl.cpp \
+      --replace-fail '"libGL.so.1",' '"${lib.getLib libGL}/lib/libGL.so.1",'
+  '';
 
   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
 

@@ -1,11 +1,12 @@
 {
   lib,
   buildPythonPackage,
-  diskcache-stubs,
-  diskcache,
+  diskcache-community,
   fetchFromGitHub,
   jinja2,
+  jq,
   packaging,
+  google-re2,
   poetry-core,
   pyparsing,
   pytestCheckHook,
@@ -18,36 +19,31 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma";
-  version = "1.1.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WAW6TD+cAdtHGxpCHvgaoIAWiKZD7jVztx1vr69lzxI=";
+    hash = "sha256-Jg2ESiZCCsA1JJZPypCARgU/7U8cm0wnofZyb1QLVfM=";
   };
 
-  pythonRelaxDeps = [
-    "diskcache-stubs"
-    "jinja2"
-    "packaging"
-    "pyparsing"
-    "types-pyyaml"
-  ];
+  pythonRelaxDeps = [ "types-pyyaml" ];
 
   build-system = [ poetry-core ];
 
   dependencies = [
-    diskcache
-    diskcache-stubs
+    diskcache-community
     jinja2
+    jq
+    google-re2
     packaging
     pyparsing
     pyyaml
     requests
-    types-pyyaml
     typing-extensions
+    types-pyyaml
   ];
 
   nativeCheckInputs = [

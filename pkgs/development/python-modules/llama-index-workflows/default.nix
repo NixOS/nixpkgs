@@ -1,22 +1,22 @@
 {
   lib,
   buildPythonPackage,
-  eval-type-backport,
   fetchPypi,
-  uv-build,
   llama-index-instrumentation,
   pydantic,
+  typing-extensions,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-index-workflows";
-  version = "2.14.2";
+  version = "2.26.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_workflows";
     inherit (finalAttrs) version;
-    hash = "sha256-s/F6gEwneQHTC8bhtWOYFj2xguxIOE95qxb9yVc7iHc=";
+    hash = "sha256-vSq9fDcwwXki//e6T2MCcn0YdHGIcPv2FXBb89c2G4c=";
   };
 
   postPatch = ''
@@ -27,9 +27,9 @@ buildPythonPackage (finalAttrs: {
   build-system = [ uv-build ];
 
   dependencies = [
-    eval-type-backport
     llama-index-instrumentation
     pydantic
+    typing-extensions
   ];
 
   pythonImportsCheck = [ "workflows" ];

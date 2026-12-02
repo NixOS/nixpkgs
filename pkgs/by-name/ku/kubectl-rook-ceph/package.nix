@@ -7,16 +7,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubectl-rook-ceph";
-  version = "0.9.5";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "rook";
     repo = "kubectl-rook-ceph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OYK86GamU4m9vJUINfRbpM5U6mbjI3P6aiUp3+RZvIA=";
+    hash = "sha256-1UgcFRp9XCuteBVrrD0vy4iG44/LU/PFeXPv49ZQtkQ=";
   };
 
-  vendorHash = "sha256-D2WbLc6/FVm9YB7meWdJ5Of0WYBB+kKC2+AepdgwJAA=";
+  vendorHash = "sha256-rWWZRXMrEhMaxorogQqcz2g7KcULMlgQbs+lXDSGY10=";
+
+  # The log completion test starts a local HTTP server.
+  __darwinAllowLocalNetworking = true;
 
   postInstall = ''
     mv $out/bin/cmd $out/bin/kubectl-rook-ceph

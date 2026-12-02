@@ -73,17 +73,17 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "PREFIX=${placeholder "out"}"
     "HOMEBREW_PREFIX=/var/empty"
+    "CURSES_CONFIG=$(PKG_CONFIG) ncurses"
   ];
-  preConfigure = ''
-    makeFlagsArray+=(CURSES_CONFIG="$PKG_CONFIG ncurses")
-  '';
 
   buildFlags = [ frontend ];
   installTargets = if frontend == "ncurses" then "install-frotz" else "install-${frontend}";
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://davidgriffith.gitlab.io/frotz/";
-    changelog = "https://gitlab.com/DavidGriffith/frotz/-/raw/${finalAttrs.version}/NEWS";
+    changelog = "https://gitlab.com/DavidGriffith/frotz/-/raw/${finalAttrs.version}/ChangeLog";
     description = "Z-machine interpreter for Infocom games and other interactive fiction (${frontend})";
     mainProgram = progName;
     platforms = lib.platforms.unix;

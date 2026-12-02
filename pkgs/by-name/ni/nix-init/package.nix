@@ -6,9 +6,11 @@
   curl,
   installShellFiles,
   pkg-config,
+  aws-lc,
   bzip2,
   libgit2,
   openssl,
+  sqlite,
   zlib,
   zstd,
   spdx-license-list-data,
@@ -26,16 +28,16 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nix-init";
-  version = "0.3.3";
+  version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "nix-community";
     repo = "nix-init";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S0dlcbjaClCa82sqHHW5nqLE2zcJdCsYFj6SxffHk1U=";
+    hash = "sha256-qmICSRSOSDgvJxVBOrquQM9zytxDb8hL5wJY8Ea4sCk=";
   };
 
-  cargoHash = "sha256-oiPjkPRd1P6THKAuZva6wJR1posXglK+emIYb4ruzU8=";
+  cargoHash = "sha256-ZOw+cGVOSLEm+A+1WFf7sYz1qal5jZpU1CMHvKm1fH4=";
 
   nativeBuildInputs = [
     curl
@@ -44,10 +46,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     bzip2
     curl
     libgit2
     openssl
+    sqlite
     zlib
     zstd
   ];
@@ -55,7 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildNoDefaultFeatures = true;
 
   checkFlags = [
-    # requires internet access
+    # require internet access
+    "--skip=e2e"
     "--skip=lang::rust::tests"
   ];
 
@@ -77,10 +82,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     GEN_ARTIFACTS = "artifacts";
-    LIBGIT2_NO_VENDOR = true;
     NIX = lib.getExe nix;
     NURL = lib.getExe nurl;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];

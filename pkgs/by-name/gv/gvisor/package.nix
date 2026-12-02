@@ -12,7 +12,7 @@
 
 buildGoModule {
   pname = "gvisor";
-  version = "20251110.0";
+  version = "20261116.0";
 
   # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
   # that can be used to build gvisor without bazel.
@@ -21,8 +21,8 @@ buildGoModule {
   src = fetchFromGitHub {
     owner = "google";
     repo = "gvisor";
-    rev = "2617196c08506a30764bf6261b79d52797916dda";
-    hash = "sha256-qx1uCRTJVotSbTojBf/Nj8LfLdUvsnxMkPuyJjLLadM=";
+    rev = "3eadbee7083407d44e0a12b94a9fdf4e59293f93";
+    hash = "sha256-Box8bmhxjiRCIWh5/OBCljNd0/j+nVU48D+kFQAn4VU=";
   };
 
   # Replace the placeholder with the actual path to ldconfig
@@ -31,7 +31,7 @@ buildGoModule {
       --replace-fail '"/sbin/ldconfig"' '"${glibc}/bin/ldconfig"'
   '';
 
-  vendorHash = "sha256-Ey4M3NK/+AVkr7r0aA+kAfNk1yVfnDn3Izy7u74HFkE=";
+  vendorHash = "sha256-TOKSscirbx+/17LYfDdNfoDS8E6aTLMbNAD0lMlqkn8=";
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -60,7 +60,36 @@ buildGoModule {
     mv $out/bin/shim $out/bin/containerd-shim-runsc-v1
   '';
 
-  passthru.tests = { inherit (nixosTests) gvisor; };
+  # The go.mod that gVisor publishes is not `go mod tidy`-clean: it still
+  # carries requirements that are not imported by any built package (for
+  # example the Bazel-only `github.com/bazelbuild/rules_go`), which makes
+  # `go mod vendor` fail. Tidy the module in the fixed-output module
+  # derivation, carry the result along in the vendor directory, and restore it
+  # before the main build. Doing this at build time (instead of with a static
+  # patch) keeps the package updateable by the update bot.
+  overrideModAttrs = oldAttrs: {
+    # The main package's preBuild assumes vendor/ already exists. In the
+    # module derivation it runs before `go mod vendor`, so disable it there.
+    preBuild = "";
+    postPatch = (oldAttrs.postPatch or "") + ''
+      export GOCACHE=$TMPDIR/go-cache
+      export GOPATH=$TMPDIR/go
+      go mod tidy
+    '';
+    postBuild = (oldAttrs.postBuild or "") + ''
+      cp go.mod go.sum vendor/
+    '';
+  };
+
+  preBuild = ''
+    chmod -R u+w vendor
+    cp vendor/go.mod vendor/go.sum .
+  '';
+
+  passthru = {
+    tests = { inherit (nixosTests) gvisor; };
+    updateScript = ./update.sh;
+  };
 
   meta = {
     description = "Application Kernel for Containers";

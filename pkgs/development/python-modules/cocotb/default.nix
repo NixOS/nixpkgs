@@ -7,6 +7,8 @@
   python,
   cocotb-bus,
   find-libpython,
+  ipython,
+  pexpect,
   pytestCheckHook,
   swig,
   iverilog,
@@ -16,7 +18,7 @@
 
 buildPythonPackage rec {
   pname = "cocotb";
-  version = "2.0.1";
+  version = "2.1.0";
   format = "setuptools";
 
   # pypi source doesn't include tests
@@ -24,7 +26,7 @@ buildPythonPackage rec {
     owner = "cocotb";
     repo = "cocotb";
     tag = "v${version}";
-    hash = "sha256-LXQNqFlvP+WBaDGWPs5+BXBtW2dhDu+v+7lR/AMG21M=";
+    hash = "sha256-MND6d+5ymlGT597kt6rWN9ylmoGvexIylzsgjY0NRe8=";
   };
 
   nativeBuildInputs = [ setuptools-scm ];
@@ -63,6 +65,8 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     cocotb-bus
+    ipython
+    pexpect
     pytestCheckHook
     swig
     iverilog
@@ -81,10 +85,10 @@ buildPythonPackage rec {
     mainProgram = "cocotb-config";
     homepage = "https://github.com/cocotb/cocotb";
     license = lib.licenses.bsd3;
-    broken = stdenv.hostPlatform.isDarwin;
     maintainers = with lib.maintainers; [
       matthuszagh
       jleightcap
+      evanwporter
     ];
   };
 }

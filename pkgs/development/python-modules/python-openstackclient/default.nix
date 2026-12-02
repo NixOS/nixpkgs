@@ -3,13 +3,14 @@
   buildPythonPackage,
   fetchFromGitHub,
   ddt,
+  hacking,
+  installShellFiles,
   openstackdocstheme,
   osc-lib,
   osc-placement,
   pbr,
-  python-aodhclient,
+  aodhclient,
   python-barbicanclient,
-  python-cinderclient,
   python-designateclient,
   python-heatclient,
   python-ironicclient,
@@ -27,25 +28,22 @@
   setuptools,
   sphinxHook,
   sphinxcontrib-apidoc,
+  stdenv,
   stestrCheckHook,
   versionCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-openstackclient";
-  version = "9.0.0";
+  version = "10.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openstack";
     repo = "python-openstackclient";
     tag = finalAttrs.version;
-    hash = "sha256-iqHm3vOENStdGI53Ggln/gWVnF3Lyomel9OFmwz2CJc=";
+    hash = "sha256-xhRJFp5gNEzCNrI4MHCKVcSyWoKfgcnb+g+yU9CIAY8=";
   };
-
-  patches = [
-    ./fix-pyproject.patch
-  ];
 
   env.PBR_VERSION = finalAttrs.version;
 
@@ -61,21 +59,22 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     osc-lib
     pbr
-    python-cinderclient
+    python-manilaclient
     python-keystoneclient
     requests
   ]
   # to support proxy envs like ALL_PROXY in requests
   ++ requests.optional-dependencies.socks;
 
-  nativeCheckInputs = [
-    ddt
-    requests-mock
-    stestrCheckHook
+  nativeBuildInputs = [
+    installShellFiles
   ];
 
-  disabledTestsRegex = [
-    "openstackclient.tests.unit.common.test_module.TestModuleList*"
+  nativeCheckInputs = [
+    ddt
+    hacking
+    requests-mock
+    stestrCheckHook
   ];
 
   pythonImportsCheck = [
@@ -94,17 +93,21 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     # See https://github.com/openstack/python-openstackclient/blob/master/doc/source/contributor/plugins.rst
     cli-plugins = [
+      aodhclient
+      # gnocchiclient not packaged
       osc-placement
-      python-aodhclient
       python-barbicanclient
+      # python-cyborgclient not packaged
       python-designateclient
       python-heatclient
       python-ironicclient
+      # python-ironic-inspector-client not packaged
       python-magnumclient
       python-manilaclient
       python-mistralclient
       python-neutronclient
       python-octaviaclient
+      # python-troveclient not packaged
       python-watcherclient
       python-zaqarclient
       python-zunclient
@@ -115,6 +118,11 @@ buildPythonPackage (finalAttrs: {
     versionCheckHook
   ];
   doInstallCheck = true;
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd openstack \
+      --bash <($out/bin/openstack complete)
+  '';
 
   meta = {
     description = "OpenStack Command-line Client";

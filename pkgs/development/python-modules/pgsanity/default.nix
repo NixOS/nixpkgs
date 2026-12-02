@@ -1,26 +1,38 @@
 {
+  fetchFromGitHub,
   lib,
-  fetchPypi,
   buildPythonPackage,
   postgresql,
   unittestCheckHook,
+  uv-build,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pgsanity";
   version = "0.3.0";
-  format = "setuptools";
+  pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    sha256 = "sha256-Po/DPQpk54w1gWOL9aArN6I8dmMb7uRYxuRMI6MIDKU=";
+  src = fetchFromGitHub {
+    owner = "markdrago";
+    repo = "pgsanity";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-58AGU1wWNpARerVKXRPJoRFCbyqCT2Zeo/qEOsSle+8=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "uv_build>=0.8.19,<0.9.0" uv_build
+  '';
+
+  build-system = [
+    uv-build
+  ];
 
   nativeCheckInputs = [
     unittestCheckHook
   ];
 
-  unittestFlagsArray = [ "test" ];
+  unittestFlags = [ "--start-directory=test" ];
 
   propagatedBuildInputs = [ postgresql ];
 
@@ -41,4 +53,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nalbyuites ];
   };
-}
+})

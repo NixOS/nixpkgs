@@ -84,11 +84,12 @@ in
 
     group = lib.mkOption {
       type = lib.types.str;
-      default = if cfg.enableNginx then "nginx" else defaultGroup;
-      defaultText = "If `services.firefly-iii-data-importer.enableNginx` is true then `nginx` else ${defaultGroup}";
+      default = defaultGroup;
       description = ''
-        Group under which firefly-iii-data-importer runs. It is best to set this to the group
-        of whatever webserver is being used as the frontend.
+        Group under which firefly-iii-data-importer runs.
+        While this also changes which group has access to the phpfpm socket,
+        changing {option}`services.firefly-iii-data-importer.poolConfig."listen.group"`
+        is preferred.
       '';
     };
 
@@ -100,22 +101,15 @@ in
       '';
     };
 
-    package = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.firefly-iii-data-importer;
-      defaultText = lib.literalExpression "pkgs.firefly-iii-data-importer";
-      description = ''
-        The firefly-iii-data-importer package served by php-fpm and the webserver of choice.
-        This option can be used to point the webserver to the correct root. It
-        may also be used to set the package to a different version, say a
-        development version.
-      '';
-      apply =
-        firefly-iii-data-importer:
-        firefly-iii-data-importer.override (prev: {
-          dataDir = cfg.dataDir;
-        });
-    };
+    package =
+      lib.mkPackageOption pkgs "firefly-iii-data-importer" { }
+      // lib.mkOption {
+        apply =
+          firefly-iii-data-importer:
+          firefly-iii-data-importer.override (prev: {
+            dataDir = cfg.dataDir;
+          });
+      };
 
     enableNginx = lib.mkOption {
       type = lib.types.bool;
@@ -149,6 +143,9 @@ in
       default = { };
       defaultText = lib.literalExpression ''
         {
+          "listen.mode" = "0660";
+          "listen.owner" = if config.services.firefly-iii-data-importer.enableNginx then config.services.nginx.user else config.services.firefly-iii-data-importer.user;
+          "listen.group" = if config.services.firefly-iii-data-importer.enableNginx then config.services.nginx.group else config.services.firefly-iii-data-importer.group;
           "pm" = "dynamic";
           "pm.max_children" = 32;
           "pm.start_servers" = 2;
@@ -158,7 +155,7 @@ in
         }
       '';
       description = ''
-        Options for the Firefly III Data Importer PHP pool. See the documentation on <literal>php-fpm.conf</literal>
+        Options for the Firefly III Data Importer PHP pool. See the documentation on `php-fpm.conf`
         for details on configuration directives.
       '';
     };
@@ -178,7 +175,7 @@ in
         {
           APP_ENV = "local";
           LOG_CHANNEL = "syslog";
-          FIREFLY_III_ACCESS_TOKEN= = "/var/secrets/firefly-iii-access-token.txt";
+          FIREFLY_III_ACCESS_TOKEN_FILE = "/var/secrets/firefly-iii-access-token.txt";
         }
       '';
       type = lib.types.submodule {
@@ -189,6 +186,26 @@ in
             lib.types.bool
           ]
         );
+        options = {
+          APP_URL = lib.mkOption {
+            type = lib.types.str;
+            default =
+              if cfg.virtualHost == "localhost" then
+                "http://${cfg.virtualHost}"
+              else
+                "https://${cfg.virtualHost}";
+            defaultText = lib.literalExpression ''
+              if config.services.firefly-iii-data-importer.virtualHost == "localhost" then
+                "http://''${config.services.firefly-iii-data-importer.virtualHost}"
+              else
+                "https://''${config.services.firefly-iii-data-importer.virtualHost}"
+            '';
+            description = ''
+              The URL at which the data importer is reachable.
+              It is mainly used to generate links.
+            '';
+          };
+        };
       };
     };
   };
@@ -197,13 +214,13 @@ in
     services.phpfpm.pools.firefly-iii-data-importer = {
       inherit user group;
       phpPackage = cfg.package.phpPackage;
-      phpOptions = ''
-        log_errors = on
-      '';
+      phpOptions = {
+        log_errors = "on";
+      };
       settings = {
-        "listen.mode" = "0660";
-        "listen.owner" = user;
-        "listen.group" = group;
+        "listen.mode" = lib.mkDefault "0660";
+        "listen.owner" = lib.mkDefault (if cfg.enableNginx then config.services.nginx.user else user);
+        "listen.group" = lib.mkDefault (if cfg.enableNginx then config.services.nginx.group else group);
         "pm" = lib.mkDefault "dynamic";
         "pm.max_children" = lib.mkDefault 32;
         "pm.start_servers" = lib.mkDefault 2;
@@ -301,4 +318,6 @@ in
       groups = lib.mkIf (group == defaultGroup) { ${defaultGroup} = { }; };
     };
   };
+
+  meta.maintainers = with lib.maintainers; [ savyajha ];
 }

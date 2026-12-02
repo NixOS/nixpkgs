@@ -7,26 +7,28 @@
 
 stdenvNoCC.mkDerivation {
   pname = "libretro-shaders-slang";
-  version = "0-unstable-2026-02-20";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "slang-shaders";
-    rev = "ff3bd235e1c59e73da2b878aa12dfce8b79f3dbf";
-    hash = "sha256-yIIUPDzHit4K/5guZ3lNY5NJhcqZx/z8P9XG+HP5sLs=";
+    rev = "5abc83746610d90cced73d6fbe66538a2335fee1";
+    hash = "sha256-CSUHHqG8FcvBtTepR+o+TEwYwptHWscnfWeup9JMIwg=";
   };
 
   dontConfigure = true;
   dontBuild = true;
   installFlags = "PREFIX=${placeholder "out"}";
 
-  passthru.updateScript = unstableGitUpdater { };
+  # upstream has no tags
+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
 
   meta = {
     description = "Slang shaders for use with RetroArch's shader system";
     homepage = "https://github.com/libretro/slang-shaders";
     license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.nadiaholmquist ];
+    teams = [ lib.teams.libretro ];
     platforms = lib.platforms.all;
   };
 }

@@ -4,25 +4,37 @@
   fetchFromGitHub,
   nodejs,
   yarn-berry,
+  replaceVars,
   makeWrapper,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vultisig-cli";
-  version = "0.5.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "vultisig";
     repo = "vultisig-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vpWoKxdiUSSI8xGYXmnduJnB3zB3jpBMxz+9eGXJgvM=";
+    hash = "sha256-IFEses2Gs0HdgXVMpNYA6y7PtnMMDVLSoAuyi3a+ZgE=";
+
+    # Remove when updating since upstream has updated to Yarn 4.16
+    # https://github.com/vultisig/vultisig-sdk/commit/45611297a55da72d3c56b1a2ffe6522da1b64d7b
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
+        })
+      }
+    '';
   };
 
   missingHashes = ./missing-hashes.json;
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-ZJfLfaTvJKyCh4FtOs7IyZskBBjrJLjI0/9hphclFvU=";
+    hash = "sha256-e5sNNDJVYY4PgbpYtrzxzOL+rtYq1ZwOYglJvZ6OKzo=";
   };
 
   nativeBuildInputs = [
@@ -37,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
+
+    # Build shared workspace packages (core/chain, core/mpc, core/config, lib/utils)
+    YARN_IGNORE_PATH=1 yarn build:shared
 
     # Build workspace dependencies needed by the CLI at runtime (SDK must come first)
     YARN_IGNORE_PATH=1 yarn workspace @vultisig/sdk build:platform:node
@@ -63,6 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/lib/vultisig-cli/node_modules/@vultisig
     cp -rL packages/sdk $out/lib/vultisig-cli/node_modules/@vultisig/sdk
     cp -rL packages/rujira $out/lib/vultisig-cli/node_modules/@vultisig/rujira
+    cp -rL packages/core/chain $out/lib/vultisig-cli/node_modules/@vultisig/core-chain
+    cp -rL packages/core/config $out/lib/vultisig-cli/node_modules/@vultisig/core-config
+    cp -rL packages/core/mpc $out/lib/vultisig-cli/node_modules/@vultisig/core-mpc
+    cp -rL packages/lib/dkls $out/lib/vultisig-cli/node_modules/@vultisig/lib-dkls
+    cp -rL packages/lib/mldsa $out/lib/vultisig-cli/node_modules/@vultisig/lib-mldsa
+    cp -rL packages/lib/schnorr $out/lib/vultisig-cli/node_modules/@vultisig/lib-schnorr
+    cp -rL packages/lib/utils $out/lib/vultisig-cli/node_modules/@vultisig/lib-utils
 
     mkdir -p $out/bin
     makeWrapper ${lib.getExe nodejs} $out/bin/vultisig \

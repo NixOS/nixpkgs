@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pdm-backend,
   anyio,
+  sniffio,
   typing-extensions,
   pytestCheckHook,
 }:
@@ -24,6 +25,7 @@ buildPythonPackage rec {
 
   dependencies = [
     anyio
+    sniffio
     typing-extensions
   ];
 
@@ -36,6 +38,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/fastapi/asyncer";
     changelog = "https://github.com/fastapi/asyncer/releases/tag/${version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ defelo ];
+    maintainers = [ ];
   };
 }

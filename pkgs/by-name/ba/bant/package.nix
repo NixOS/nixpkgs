@@ -3,30 +3,29 @@
   stdenv,
   buildBazelPackage,
   fetchFromGitHub,
-  bazel_7,
+  bazel_9,
   jdk,
   nix-update-script,
   cctools,
 }:
 
 let
-  system = stdenv.hostPlatform.system;
   registry = fetchFromGitHub {
     owner = "bazelbuild";
     repo = "bazel-central-registry";
-    rev = "1f55d91e1be0e4863a698b9d7582cf097ad456ee";
-    hash = "sha256-ESHF5FhLvn4u4j//6AFiSJRJYSKrI4EKr4oDwvsrcPM=";
+    rev = "0aeaaaeee4bb913e21853a0ee0b935b2c114ae3f";
+    hash = "sha256-OZjzzwO2+SmlhJvkTaW26gNvmZx0amCLF6e6MGJkRlI=";
   };
 in
 buildBazelPackage rec {
   pname = "bant";
-  version = "0.2.4";
+  version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "hzeller";
     repo = "bant";
     rev = "v${version}";
-    hash = "sha256-A+qaFTfAAU2k4AnFB+0ahw1udmJ+BIOK8Af0OQ+4LMY=";
+    hash = "sha256-AYjf4a5fKPEIQzFWGTDF2MGkVwZ5o7AP7I43whgcaMs=";
   };
 
   bazelFlags = [
@@ -42,21 +41,14 @@ buildBazelPackage rec {
     patchShebangs scripts/create-workspace-status.sh
   '';
 
-  removeRulesCC = false;
-
   fetchAttrs = {
-    hash =
-      {
-        aarch64-linux = "sha256-aGfFbeosrWhNqiHV9ng59DeMZSGjaylPRfolxatauJE";
-        x86_64-linux = "sha256-nbHHkgN4O8bWZzrpQUMZbm4+iRffqdfu7C1kkLJ3GDQ=";
-      }
-      .${system} or (throw "No hash for system: ${system}");
+    hash = "sha256-znKO+g3QRSWOTmSQUcSN9jrEGeUFPVCwoeWnGS7Biek=";
   };
 
   nativeBuildInputs = [
     jdk
   ];
-  bazel = bazel_7;
+  bazel = bazel_9;
 
   bazelBuildFlags = [ "-c opt" ];
   bazelTestTargets = [ "//..." ];
@@ -69,6 +61,9 @@ buildBazelPackage rec {
   };
 
   passthru.updateScript = nix-update-script { };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Bazel/Build Analysis and Navigation Tool";

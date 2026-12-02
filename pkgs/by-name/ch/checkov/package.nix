@@ -2,51 +2,24 @@
   lib,
   fetchFromGitHub,
   python3,
+  writableTmpDirAsHomeHook,
 }:
 
-let
-  py = python3.override {
-    packageOverrides = self: super: {
-
-      # Requires 'cyclonedx-python-lib = ">=6.0.0,<8.0.0"'
-      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
-        version = "7.6.2";
-        src = fetchFromGitHub {
-          owner = "CycloneDX";
-          repo = "cyclonedx-python-lib";
-          tag = "v${version}";
-          hash = "sha256-nklizCiu7Nmynjd5WU5oX/v2TWy9xFVF4GkmCwFKZLI=";
-        };
-
-        # The `serializable` package eventually got renamed `py_serializable`, therefore we need
-        # to patch the imports;
-        # _c.f._ https://github.com/madpah/serializable/pull/155 .
-        postPatch = ''
-          find . -name '*.py' | xargs -I{} sed -i \
-            -e 's/serializable\./py_serializable\./g' \
-            -e 's/@serializable/@py_serializable/g' \
-            -e 's/from serializable/from py_serializable/g' \
-            -e 's/import serializable/import py_serializable/g' \
-            {}
-        '';
-      });
-    };
-  };
-in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "checkov";
-  version = "3.2.506";
+  version = "3.4.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bridgecrewio";
     repo = "checkov";
     tag = finalAttrs.version;
-    hash = "sha256-E2WkVgFx7qAzmpaUOamYcBc5uAlvlnkc/NyhT569vgc=";
+    hash = "sha256-B/JSIDbHxGlYiP3u4PjAhRLW98mgxYy/h3L8AIXpVg4=";
   };
 
   pythonRelaxDeps = [
     "aiodns" # breaking change is that it requires pycares >= 5.0.0, which is fine.
+    "aiohttp"
     "asteval"
     "bc-detect-secrets"
     "bc-python-hcl2"
@@ -65,6 +38,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "pycep-parser"
     "rustworkx"
     "schema"
+    "tabulate"
     "termcolor"
     "urllib3"
   ];
@@ -74,9 +48,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "pycep-parser"
   ];
 
-  build-system = with py.pkgs; [ setuptools-scm ];
+  build-system = with python3.pkgs; [ setuptools-scm ];
 
-  dependencies = with py.pkgs; [
+  dependencies = with python3.pkgs; [
     aiodns
     aiohttp
     aiomultiprocess
@@ -95,6 +69,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     docker
     dockerfile-parse
     dpath
+    ecdsa
     flake8
     gitpython
     igraph
@@ -105,6 +80,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     networkx
     openai
     packaging
+    platformdirs
     policyuniverse
     prettytable
     pycep-parser
@@ -120,7 +96,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     update-checker
   ];
 
-  nativeCheckInputs = with py.pkgs; [
+  nativeCheckInputs = with python3.pkgs; [
     aioresponses
     distutils
     mock
@@ -129,11 +105,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pytest-xdist
     pytestCheckHook
     responses
+    writableTmpDirAsHomeHook
   ];
-
-  preCheck = ''
-    export HOME=$(mktemp -d);
-  '';
 
   disabledTests = [
     # No API key available
@@ -157,6 +130,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "test_sast_js_filtered_files_by_ts"
     # Timing sensitive
     "test_non_multiline_pair_time_limit_creating_report"
+    # Tests want to run bash script
+    "test_entrypoint"
   ];
 
   disabledTestPaths = [
@@ -200,9 +175,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     '';
     mainProgram = "checkov";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [
-      anhdle14
-      fab
-    ];
+    maintainers = with lib.maintainers; [ fab ];
   };
 })

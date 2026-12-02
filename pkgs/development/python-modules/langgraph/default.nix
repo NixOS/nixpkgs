@@ -25,6 +25,7 @@
   langgraph-checkpoint-sqlite,
   langsmith,
   psycopg,
+  pycryptodome,
   pytest-asyncio,
   pytest-mock,
   pytest-repeat,
@@ -38,16 +39,16 @@
   # passthru
   nix-update-script,
 }:
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "langgraph";
-  version = "1.0.8";
+  version = "1.2.24";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langgraph";
-    tag = version;
-    hash = "sha256-VuvO2s6ttS3ZBs0Zz5CHOOkUSdJkfY3AnhIoCgnQOhs=";
+    tag = finalAttrs.version;
+    hash = "sha256-7BJGkeXEMkS5ak+PJeOVUFmdlFShuiyu00efpvDg7Rc=";
   };
 
   postgresqlTestSetupPost = ''
@@ -57,9 +58,11 @@ buildPythonPackage rec {
       --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
   '';
 
-  sourceRoot = "${src.name}/libs/langgraph";
+  sourceRoot = "${finalAttrs.src.name}/libs/langgraph";
 
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [ "langchain-core" ];
 
   dependencies = [
     langchain-core
@@ -95,6 +98,7 @@ buildPythonPackage rec {
     langsmith
     psycopg
     psycopg.pool
+    pycryptodome
     pydantic
     pytest-asyncio
     pytest-mock
@@ -121,20 +125,37 @@ buildPythonPackage rec {
     "test_no_modifier"
     "test_pending_writes_resume"
     "test_remove_message_via_state_update"
+    "test_interrupt_functional_pydantic"
   ];
 
   disabledTestPaths = [
     # psycopg.errors.InsufficientPrivilege: permission denied to create database
     "tests/test_checkpoint_migration.py"
-    "tests/test_large_cases.py"
+    "tests/test_delta_channel_exit_mode.py"
+    "tests/test_delta_channel_fork.py"
+    "tests/test_delta_channel_parallel_order.py"
+    "tests/test_delta_channel_subgraph.py"
+    "tests/test_delta_channel_to_plain.py"
+    "tests/test_delta_channel_update_state.py"
+    "tests/test_interrupt_state.py"
+    "tests/test_interruption.py"
     "tests/test_large_cases_async.py"
-    "tests/test_pregel.py"
+    "tests/test_large_cases.py"
     "tests/test_pregel_async.py"
+    "tests/test_pregel.py"
+    "tests/test_prune_postgres.py"
+    "tests/test_strict_resume.py"
+    "tests/test_subgraph_persistence_async.py"
+    "tests/test_subgraph_persistence.py"
+    "tests/test_time_travel_async.py"
+    "tests/test_time_travel.py"
+
+    # Race condition
+    "tests/test_retry.py::test_error_handler_resumes_after_crash_multiple_nodes"
   ];
 
   # Since `langgraph` is the only unprefixed package, we have to use an explicit match
   passthru = {
-    # python updater script sets the wrong tag
     skipBulkUpdate = true;
     updateScript = nix-update-script {
       extraArgs = [
@@ -147,8 +168,8 @@ buildPythonPackage rec {
   meta = {
     description = "Build resilient language agents as graphs";
     homepage = "https://github.com/langchain-ai/langgraph";
-    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${src.tag}";
+    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ sarahec ];
   };
-}
+})

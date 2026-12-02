@@ -4,17 +4,16 @@
   rustPlatform,
   fetchFromGitHub,
   makeBinaryWrapper,
-  lld,
-  libsixel,
+  pkg-config,
+  oniguruma,
   versionCheckHook,
   nix-update-script,
 }:
-let
-  inherit (stdenv.hostPlatform) isDarwin isx86_64;
-in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "presenterm";
   version = "0.16.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mfontanini";
@@ -23,34 +22,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-mIJktrgBweaaLD2YaRcs0vP5hKRy/kMN/HEnwO323DA=";
   };
 
-  nativeBuildInputs =
-    lib.optionals isDarwin [
-      makeBinaryWrapper
-    ]
-    ++ lib.optionals (isDarwin && isx86_64) [
-      lld
-    ];
-
-  buildInputs = [
-    libsixel
+  nativeBuildInputs = [
+    pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    makeBinaryWrapper
   ];
 
-  cargoHash = "sha256-OlZXf8Wg32mXGDGbavLVf1ELoqqSmc8z9DNpvGOfAJ8=";
+  buildInputs = [ oniguruma ];
 
-  env = lib.optionalAttrs (isDarwin && isx86_64) {
-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-  };
+  cargoHash = "sha256-OlZXf8Wg32mXGDGbavLVf1ELoqqSmc8z9DNpvGOfAJ8=";
 
   checkFlags = [
     # failed to load .tmpEeeeaQ: No such file or directory (os error 2)
     "--skip=external_snippet"
   ];
-
-  # sixel-sys is dynamically linked to libsixel
-  postInstall = lib.optionalString isDarwin ''
-    wrapProgram $out/bin/presenterm \
-      --prefix DYLD_LIBRARY_PATH : "${lib.makeLibraryPath [ libsixel ]}"
-  '';
 
   nativeInstallCheckInputs = [
     versionCheckHook

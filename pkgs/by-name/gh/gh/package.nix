@@ -4,36 +4,62 @@
   buildGoModule,
   installShellFiles,
   stdenv,
-  testers,
-  gh,
+  versionCheckHook,
+  makeWrapper,
+
+  writableTmpDirAsHomeHook,
+  git,
+  openssh,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gh";
-  version = "2.87.3";
+  version = "2.106.0";
+
+  __structuredAttrs = true;
+  separateDebugInfo = true;
 
   src = fetchFromGitHub {
     owner = "cli";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F4xUwj/krB5vjIfnvmwySlztBrcxJ+k1GvXb2gs7eXY=";
+    hash = "sha256-TFOPR2dz0rpDWStrnq7GZZC0QoVeMHmVsqkonwi3934=";
+
+    postCheckout = ''
+      git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
+    '';
   };
 
-  vendorHash = "sha256-POrm4lHEO2Eti7dbohKBwXW+DTs22EUZX+tMNUCL3lg=";
+  vendorHash = "sha256-n2SJaKih74D/hos0aHrNokWopuF04uoGYlHCxQ/2IGw=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    makeWrapper
+  ];
 
-  # N.B.: using the Makefile is intentional.
-  # We pass "nixpkgs" for build.Date to avoid `gh --version` reporting a very old date.
-  buildPhase = ''
-    runHook preBuild
-    make GO_LDFLAGS="-s -w -X github.com/cli/cli/v${lib.versions.major finalAttrs.version}/internal/build.Date=nixpkgs" GH_VERSION=${finalAttrs.version} bin/gh ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "manpages"}
-    runHook postBuild
+  # N.B.: using make (via the generic buildPhase) is intentional.
+  buildPhase = null;
+
+  # The custom build script (script/build.go) invoked by make will pick up SOURCE_DATE_EPOCH.
+  # It is used as the build date given by gh --version.
+  postPatch = ''
+    export SOURCE_DATE_EPOCH=$(cat SOURCE_DATE_EPOCH)
   '';
+
+  makeFlags = [
+    "bin/gh"
+  ]
+  ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+    "manpages"
+  ];
+
+  env.GH_VERSION = finalAttrs.version;
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 bin/gh -t $out/bin
+    installBin bin/gh
+    wrapProgram $out/bin/gh \
+      --set-default GH_TELEMETRY false
   ''
   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installManPage share/man/*/*.[1-9]
@@ -47,22 +73,33 @@ buildGoModule (finalAttrs: {
     runHook postInstall
   '';
 
-  # most tests require network access
-  doCheck = false;
+  nativeCheckInputs = [
+    openssh
+    git
+    writableTmpDirAsHomeHook
+  ];
+  doCheck = true;
+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
+  checkPhase = ''
+    runHook preCheck
+    go test ./...
+    runHook postCheck
+  '';
 
-  passthru.tests.version = testers.testVersion {
-    package = gh;
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     description = "GitHub CLI tool";
     homepage = "https://cli.github.com/";
-    changelog = "https://github.com/cli/cli/releases/tag/v${finalAttrs.version}";
+    downloadPage = "https://github.com/cli/cli";
+    changelog = "https://github.com/cli/cli/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     mainProgram = "gh";
     maintainers = with lib.maintainers; [
       mdaniels5757
       zowoq
+      savtrip
     ];
   };
 })

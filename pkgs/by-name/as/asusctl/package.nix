@@ -1,8 +1,8 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitLab,
-  systemd,
+  fetchFromGitHub,
+  systemdLibs,
   coreutils,
   gnugrep,
   pkg-config,
@@ -15,19 +15,21 @@
   wayland,
   glibc,
   udevCheckHook,
+  gettext,
+  addDriverRunpath,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "asusctl";
-  version = "6.3.3";
+  version = "6.5.0";
 
-  src = fetchFromGitLab {
-    owner = "asus-linux";
+  src = fetchFromGitHub {
+    owner = "OpenGamingCollective";
     repo = "asusctl";
     tag = finalAttrs.version;
-    hash = "sha256-nc6pGxLutxKyd4LiI23e7UfWK45aQiLQRKL6zX7rVO0=";
+    hash = "sha256-UTs9LF2EKUj5vxG0hc9V4DvCFMbyYgvA645ClxnE3WM=";
   };
 
-  cargoHash = "sha256-LZsSnIGTemu+SvJxszPWkA5EIdu8XzruZXaYIibV31Q=";
+  cargoHash = "sha256-Kujj8gQ5qsEv2iLO3T1JoK0E2q0ByOhxpuN942EvB7Q=";
 
   postPatch = ''
     files="
@@ -50,17 +52,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail /usr/bin/asusd $out/bin/asusd \
       --replace-fail /bin/sleep ${lib.getExe' coreutils "sleep"}
 
+    substituteInPlace data/asus-shutdown.service \
+      --replace-fail /usr/bin/asus-shutdown $out/bin/asus-shutdown
+
     substituteInPlace Makefile \
       --replace-fail /usr/bin/grep ${lib.getExe gnugrep}
-
-    substituteInPlace /build/asusctl-${finalAttrs.version}-vendor/sg-0.4.0/build.rs \
-      --replace-fail /usr/include ${lib.getDev glibc}/include
   '';
 
   nativeBuildInputs = [
     pkg-config
     rustPlatform.bindgenHook
     udevCheckHook
+    gettext
+    addDriverRunpath
   ];
 
   buildInputs = [
@@ -70,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxkbcommon
     libgbm
     seatd
-    systemd
+    systemdLibs
     wayland
   ];
 
@@ -98,15 +102,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --add-needed ${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0
   '';
 
+  # NVIDIA's kernel modules register no hwmon device, so rog-control-center
+  # dlopen()s libnvidia-ml.so.1 to read the dGPU temperature and usage
+  postFixup = ''
+    addDriverRunpath $out/bin/rog-control-center
+  '';
+
   meta = {
     description = "Control daemon, CLI tools, and a collection of crates for interacting with ASUS ROG laptops";
-    homepage = "https://gitlab.com/asus-linux/asusctl";
+    homepage = "https://github.com/OpenGamingCollective/asusctl";
     license = lib.licenses.mpl20;
     platforms = [ "x86_64-linux" ];
     maintainers = with lib.maintainers; [
       k900
       aacebedo
       yuannan
+      luytan
     ];
   };
 })

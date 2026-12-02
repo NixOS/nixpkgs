@@ -4,34 +4,50 @@
   fetchFromGitHub,
   makeWrapper,
   go,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gotools";
-  version = "0.34.0";
+  version = "0.53.0";
 
   # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is too basic to browse
   src = fetchFromGitHub {
     owner = "golang";
     repo = "tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C+P2JoD4NzSAkAQuA20bVrfLZrMHXekvXn8KPOM5Nj4=";
+    hash = "sha256-Iyx5KuCqePmn2gbSEcoiTWiFQu4iT5rWvV0jnMbR9Y4=";
   };
 
-  allowGoReference = true;
-  doCheck = false;
-
-  vendorHash = "sha256-UZNYHx5y+kRp3AJq6s4Wy+k789GDG7FBTSzCTorVjgg=";
+  vendorHash = "sha256-sxzCiyFzZJh8KXpTd+cxM+Uh2GYhSMpx3d4hkTotESU=";
 
   nativeBuildInputs = [ makeWrapper ];
+
+  allowGoReference = true;
 
   postPatch = ''
     # The gopls folder contains a Go submodule which causes a build failure
     # and lives in its own package named gopls.
     rm -r gopls
-    # cmd/auth folder is similar and is scheduled to be removed https://github.com/golang/go/issues/70872
-    rm -r cmd/auth
   '';
+
+  # Keep toolchain references, but strip temporary paths from binaries.
+  preBuild = ''
+    export GOFLAGS="$GOFLAGS -trimpath"
+  '';
+
+  # Some tests start local HTTP servers which fails on macOS without this.
+  __darwinAllowLocalNetworking = true;
+
+  # Because GOFLAGS are passed through when running tests, the default of -mod=vendor breaks
+  # a bunch of tests which use modules without vendor directories.
+  preCheck = ''
+    export GOFLAGS="''${GOFLAGS//-mod=vendor/}"
+  '';
+
+  # Disable TestToolsCopyright which checks for a specific header, as this also scans the vendor
+  # directory created for the actual package and fails.
+  checkFlags = [ "-skip=^TestToolsCopyright$" ];
 
   # Set GOTOOLDIR for derivations adding this to buildInputs
   postInstall = ''
@@ -44,6 +60,8 @@ buildGoModule (finalAttrs: {
     wrapProgram $out/bin/goimports \
       --suffix PATH : ${lib.makeBinPath [ go ]}
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Additional tools for Go development";

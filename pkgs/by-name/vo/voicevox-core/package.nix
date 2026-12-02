@@ -25,7 +25,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Update only together with voicevox and voicevox-engine
   # nixpkgs-update: no auto update
   version = "0.16.2";
-  passthru.modelVersion = "0.16.3";
+  passthru.modelVersion = "0.16.4";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "VOICEVOX";
@@ -40,10 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp -r --no-preserve=all ${openjtalk-src} ./openjtalk
     substitute ${./openjtalk.patch} ./openjtalk.patch \
       --replace-fail "@openjtalk_src@" "$(pwd)/openjtalk"
-    patch -d $cargoDepsCopy/open_jtalk-sys-* -p1 < ./openjtalk.patch
+    patch -d $cargoDepsCopy/*/open_jtalk-sys-* -p1 < ./openjtalk.patch
   '';
 
-  cargoBuildFlags = [ "-p voicevox_core_c_api" ];
+  cargoBuildFlags = [ "--package=voicevox_core_c_api" ];
 
   # don't link onnxruntime directly
   buildFeatures = [ "load-onnxruntime" ];
@@ -70,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       owner = "VOICEVOX";
       repo = "voicevox_vvm";
       tag = finalAttrs.passthru.modelVersion;
-      hash = "sha256-VqSNEHJV/g9R+4XknRGi/s4C7/uXEGCK5/NC2XwiPcI=";
+      hash = "sha256-/NU9CZcb+gHXHeno3NLF0EgPLw+6f8XyiAE2b9XJmuE=";
     };
 
     nativeBuildInputs = [ python3 ];
@@ -109,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://github.com/VOICEVOX/voicevox_core/releases/tag/${finalAttrs.version}";
     description = "Core library for the VOICEVOX speech synthesis software";
     homepage = "https://github.com/VOICEVOX/voicevox_core";
-    license = with lib.licenses; [ mit ];
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       tomasajt
       eljamm

@@ -12,21 +12,20 @@
 
   # tests
   pytestCheckHook,
+  pytest-recording,
   writableTmpDirAsHomeHook,
-  python-dotenv,
-  pillow,
   llm-perplexity,
 }:
 buildPythonPackage rec {
   pname = "llm-perplexity";
-  version = "2025.12.0";
+  version = "2026.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hex";
     repo = "llm-perplexity";
     tag = version;
-    hash = "sha256-jPSYwhEGph/1C9n/fv1nZurY4Inu/XNHYSE1r86N1Kw=";
+    hash = "sha256-fHR67oaDSuTkRIpUrnLFuoHr1YZcikFEcq+8RmgVxnE=";
   };
 
   build-system = [ setuptools ];
@@ -38,9 +37,8 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-recording
     writableTmpDirAsHomeHook
-    python-dotenv
-    pillow
   ];
 
   pythonImportsCheck = [ "llm_perplexity" ];

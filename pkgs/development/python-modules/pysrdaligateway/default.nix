@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "pysrdaligateway";
-  version = "0.20.2";
+  version = "0.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "maginawin";
     repo = "PySrDaliGateway";
     tag = "v${version}";
-    hash = "sha256-JZ4+HJ53p28iqr62E/SCW7/ohv4/skyvRaIea24+mzM=";
+    hash = "sha256-5SrCCl5fNTwuWpOk2DW5RNQFgiSgbze3J/BMgcuL/6k=";
   };
 
   build-system = [ setuptools ];

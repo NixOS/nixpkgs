@@ -2,12 +2,10 @@
 
 grafanaPlugin {
   pname = "grafana-exploretraces-app";
-  version = "1.3.2";
-  zipHash = "sha256-JXDZ7rC5Y38qJVmiEq2oz1DoWGIh9VX0bCZxdwlbDMo=";
+  inherit (lib.importTOML ./sources.toml) version packages;
   meta = {
     description = "Opinionated traces app";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ lpostula ];
-    platforms = lib.platforms.unix;
   };
 }

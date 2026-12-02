@@ -5,6 +5,7 @@
 
   bison,
   flex,
+  re2c,
   cmake, # for resolving toml11 dep
 
   nix-util,
@@ -12,7 +13,9 @@
   nix-fetchers,
   boost,
   boehmgc,
+  libcpuid,
   nlohmann_json,
+  sqlite,
   toml11,
 
   # Configuration Options
@@ -37,15 +40,21 @@ mkMesonLibrary (finalAttrs: {
 
   workDir = ./.;
 
+  hardeningDisable = lib.optionals stdenv.hostPlatform.isMusl [
+    "fortify"
+  ];
+
   nativeBuildInputs = [
     bison
-    flex
+    (if lib.versionAtLeast version "2.37pre" then re2c else flex)
     cmake
   ];
 
   buildInputs = [
     toml11
-  ];
+  ]
+  ++ lib.optional (lib.versionAtLeast version "2.36pre") sqlite
+  ++ lib.optional ((lib.versionAtLeast version "2.35pre") && stdenv.hostPlatform.isx86_64) libcpuid;
 
   propagatedBuildInputs = [
     nix-util

@@ -13,13 +13,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "xdgmenumaker";
-  version = "2.4";
+  version = "2.6";
 
   src = fetchFromGitHub {
     owner = "gapan";
     repo = "xdgmenumaker";
     rev = finalAttrs.version;
-    sha256 = "rh1rRgbw8uqii4oN3XXNNKsWam1d8TY0qGceHERlG1k=";
+    sha256 = "bSFUiLkTLOQWpB+/pZoa+w61BnmCWXIv0hhP+Cm5oL4=";
   };
 
   pyproject = false;

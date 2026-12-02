@@ -5,6 +5,8 @@
   callPackage,
   installShellFiles,
   qemu,
+  symlinkJoin,
+  virtiofsd,
   darwin,
   makeWrapper,
   nix-update-script,
@@ -20,10 +22,29 @@
   jq,
 }:
 
-buildGoModule (finalAttrs: {
-  pname = "lima";
+let
+  source = callPackage ./source.nix { };
 
-  inherit (callPackage ./source.nix { }) version src vendorHash;
+  # lima looks for virtiofsd through QEMU's vhost-user descriptor directory
+  # (<qemu-prefix>/share/qemu/vhost-user), which it derives from the path of the
+  # qemu-system-* binary it resolved. virtiofsd therefore has to share a prefix
+  # with qemu, or `mountType: virtiofs` fails with "failed to locate virtiofsd".
+  qemuWithVirtiofsd =
+    if stdenv.hostPlatform.isLinux then
+      symlinkJoin {
+        name = "qemu-with-virtiofsd";
+        paths = [
+          qemu
+          virtiofsd
+        ];
+      }
+    else
+      qemu;
+in
+buildGoModule (finalAttrs: {
+  pname = "lima" + lib.optionalString withAdditionalGuestAgents "-full";
+
+  inherit (source) version src vendorHash;
 
   nativeBuildInputs = [
     makeWrapper
@@ -66,7 +87,7 @@ buildGoModule (finalAttrs: {
     mkdir -p $out
     cp -r _output/* $out
     wrapProgram $out/bin/limactl \
-      --prefix PATH : ${lib.makeBinPath [ qemu ]}
+      --prefix PATH : ${lib.makeBinPath [ qemuWithVirtiofsd ]}
   ''
   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd limactl \
@@ -158,13 +179,7 @@ buildGoModule (finalAttrs: {
     };
   };
 
-  meta = {
-    homepage = "https://github.com/lima-vm/lima";
+  meta = source.meta // {
     description = "Linux virtual machines with automatic file sharing and port forwarding";
-    changelog = "https://github.com/lima-vm/lima/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [
-      anhduy
-    ];
   };
 })

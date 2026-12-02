@@ -5,7 +5,6 @@
   cryptography,
   fetchFromGitHub,
   lxml,
-  pyopenssl,
   pytestCheckHook,
   hatchling,
   hatch-vcs,
@@ -13,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "signxml";
-  version = "4.3.1";
+  version = "5.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "XML-Security";
     repo = "signxml";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yAqew1y9LBCKGSc4B9r/c/2XtQzQur4lvVQJUExk95E=";
+    hash = "sha256-vFfb1ugFKZDd7gSScXo+bzcCvEW3+TI+Ba6ZtjSyuQ4=";
   };
 
   build-system = [
@@ -32,7 +31,6 @@ buildPythonPackage (finalAttrs: {
     certifi
     cryptography
     lxml
-    pyopenssl
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];

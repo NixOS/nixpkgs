@@ -48,14 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   installFlags = [ "PREFIX=$(out)" ];
 
-  passthru.updateScript = gitUpdater { };
+  passthru.updateScript = gitUpdater { url = "https://git.suckless.org/slstatus"; };
 
   meta = {
     homepage = "https://tools.suckless.org/slstatus/";
     description = "Status monitor for window managers that use WM_NAME like dwm";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [
-      oxzi
       qusic
     ];
     platforms = lib.platforms.linux;

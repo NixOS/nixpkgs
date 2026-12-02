@@ -3,6 +3,7 @@
   fetchFromGitHub,
   python3,
   qt6,
+  gitUpdater,
   nixosTests,
 }:
 
@@ -64,9 +65,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "maestral_qt" ];
 
-  passthru.tests.maestral = nixosTests.maestral;
-
-  __structuredAttrs = true;
+  passthru = {
+    updateScript = gitUpdater {
+      ignoredVersions = "dev";
+      rev-prefix = "v";
+    };
+    tests.maestral = nixosTests.maestral;
+  };
 
   meta = {
     description = "GUI front-end for maestral (an open-source Dropbox client) for Linux";

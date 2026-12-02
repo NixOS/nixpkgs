@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   cymem,
-  cython,
+  cython_3_2,
   fetchPypi,
   murmurhash,
   pytestCheckHook,
@@ -10,15 +10,15 @@
 
 buildPythonPackage rec {
   pname = "preshed";
-  version = "3.0.12";
+  version = "3.0.15";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-tz+ai1TuHURSnMYBg1aJbP+T1I91XynBNHNNk3HA1oU=";
+    hash = "sha256-R8bM2eK1Y59Zg6FkW7Jw6IEpZMA/I+mJ7nmWxkaR/cg=";
   };
 
-  nativeBuildInputs = [ cython ];
+  nativeBuildInputs = [ cython_3_2 ];
 
   propagatedBuildInputs = [
     cymem

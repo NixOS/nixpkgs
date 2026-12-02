@@ -6,13 +6,13 @@
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage {
   pname = "zipfile2";
   version = "0.0.12-unstable-2024-09-28";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "cournape";
+    owner = "itziakos";
     repo = "zipfile2";
     #tag = "v${version}";
     rev = "8823f7253772e5c5811343306a591c00c764c6d0";
@@ -32,8 +32,7 @@ buildPythonPackage rec {
 
   meta = {
     description = "Backwards-compatible improved zipfile class";
-    homepage = "https://github.com/cournape/zipfile2";
-    changelog = "https://github.com/itziakos/zipfile2/releases/tag/v${version}";
+    homepage = "https://github.com/itziakos/zipfile2";
     license = lib.licenses.psfl;
     maintainers = [ ];
   };

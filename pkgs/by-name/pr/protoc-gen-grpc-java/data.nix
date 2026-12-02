@@ -1,14 +1,14 @@
 {
-  version = "1.79.0";
+  version = "1.86.0";
   hashes = {
-    linux-aarch_64 = "sha256-RFuSS6TT9Vq9ZR9xAX1ZJVK+cGs5GK8NeDe3BGgTdHM=";
-    linux-ppcle_64 = "sha256-YecCAFYMSLpHMbeQed97Ckz+OUr0UJJR3PILRgV8le8=";
-    linux-s390_64 = "sha256-CS2U2by6/6D97C6JR6qBW6ho3azKrnwGTjhaI0r7nSI=";
-    linux-x86_32 = "sha256-pRfe/Sd5X1oTY4m+zxYHA6UJT/DvGUKwmtlER46UjCg=";
-    linux-x86_64 = "sha256-PRa3CxiFSYiynEHiDQbKM1jEcAjtueaYa5JsW8p5CBY=";
-    osx-aarch_64 = "sha256-ew3L4svALrrwPlcespX0PAuj2Rm12ej+NAFYRsmIcok=";
-    osx-x86_64 = "sha256-ew3L4svALrrwPlcespX0PAuj2Rm12ej+NAFYRsmIcok=";
-    windows-x86_32 = "sha256-K2ypGzXYmW0frvyjzqKHS1zHY3EswYMAjfu40TFfIXw=";
-    windows-x86_64 = "sha256-N6BMw6NWgL8XugjonWlNKS8Cjm97ok70tb2KHEP6LlI=";
+    linux-aarch_64 = "sha256-KfQuN9GSmmRswe6PukHrsdA8l+L6bzIv+YbKp+DH3XQ=";
+    linux-ppcle_64 = "sha256-ThUV14rynJOfCtzwC0fvqp7mDns9Fm15q0sTR/OL0t0=";
+    linux-s390_64 = "sha256-oLDwaAtE2QAZkVWXXQdtQ4h+hZtZplypkKBuP7v/aJc=";
+    linux-x86_32 = "sha256-WEMGkRdfQZB4ao0JQ0mEwPONuI31fAp+qEqCZvo5OSE=";
+    linux-x86_64 = "sha256-0zcf4ms2gqjGtNdA6NtRLkPLXoDv237+kbaxkbsc4H4=";
+    osx-aarch_64 = "sha256-rmPWhsoIASEDzE9sVT4Ex9Y9YmEEQqz0Qu4yR2+7WwQ=";
+    osx-x86_64 = "sha256-rmPWhsoIASEDzE9sVT4Ex9Y9YmEEQqz0Qu4yR2+7WwQ=";
+    windows-x86_32 = "sha256-S+9HPb/F70oeTqkEFfvvpiNSnNHW6RZQeh/h9DoOkrY=";
+    windows-x86_64 = "sha256-LHwSL+aedXhtWAMlwDmYJ7jhXJdLMWKia4Kn6AlOftU=";
   };
 }

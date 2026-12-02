@@ -20,14 +20,12 @@ buildDunePackage {
   pname = "ocamlformat-rpc-lib";
   inherit src version;
 
-  minimalOCamlVersion = "4.08";
-  duneVersion = "3";
-
   propagatedBuildInputs = [
     csexp
     sexplib0
   ];
 
+  __structuredAttrs = true;
   meta = {
     homepage = "https://github.com/ocaml-ppx/ocamlformat";
     description = "Auto-formatter for OCaml code (RPC mode)";

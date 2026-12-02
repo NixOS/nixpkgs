@@ -1,154 +1,170 @@
 {
   lib,
   stdenv,
+  fetchurl,
   fetchFromGitHub,
   fetchNpmDeps,
-  buildGoModule,
+  buildGo127Module,
   buildNpmPackage,
-  systemd,
-  grafana-alloy,
-  nixosTests,
-  nix-update-script,
+  systemdLibs,
   installShellFiles,
-  testers,
+  versionCheckHook,
+  nixosTests,
   lld,
   useLLD ? stdenv.hostPlatform.isArmv7,
+  withBeyla ?
+    stdenv.targetPlatform.system == "x86_64-linux" || stdenv.targetPlatform.system == "aarch64-linux",
 }:
-
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "grafana-alloy";
-  version = "1.12.2";
+  version = "1.22.0";
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "alloy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C/yqsUjEwKnGRkxMOQkKfGdeERbvO/e7D7c3CyJ+cVY=";
+    hash = "sha256-Zo/eZHvo5achk1/Li/1SnFGmbggU+sklV09tsAfBalg=";
   };
+
+  postUnpack = lib.optionalString withBeyla (
+    let
+      inherit (stdenv.targetPlatform) system;
+      arch =
+        {
+          x86_64-linux = "amd64";
+          aarch64-linux = "arm64";
+        }
+        .${system} or (throw "Unsupported system: ${system}");
+      beyla = builtins.fromJSON (builtins.readFile ./beyla.json);
+    in
+    ''
+      tar -xf ${
+        fetchurl { inherit (beyla.${arch}) url hash; }
+      } -C source/internal/component/beyla/ebpf/binaries/${arch} beyla
+    ''
+  );
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/internal/web/ui";
-    hash = "sha256-3J1Slka5bi+72NUaHBmDTtG1faJWRkOlkClKnUyiUsk=";
+    hash = "sha256-s5vbrl83slJ1yTGK3ICQUirZ5nJ1XhX8Ki6DaeahJQM=";
   };
 
   frontend = buildNpmPackage {
     pname = "alloy-frontend";
     inherit (finalAttrs) version src;
 
-    inherit (finalAttrs) npmDeps;
     sourceRoot = "${finalAttrs.src.name}/internal/web/ui";
+
+    inherit (finalAttrs) npmDeps;
 
     installPhase = ''
       runHook preInstall
 
-      mkdir $out
+      mkdir -p $out
       cp -av dist $out/share
 
       runHook postInstall
     '';
   };
 
-  proxyVendor = true;
-  vendorHash = "sha256-Bq/6ld2LldSDhksNqGMHXZAeNHh74D07o2ETpQqMcP4=";
+  patchPhase = ''
+    cp -av ${finalAttrs.frontend}/share internal/web/ui/dist
 
-  nativeBuildInputs = [
-    installShellFiles
+    # Use only the system CA store. The embedded fallback bundle does not get cacert updates.
+    substituteInPlace flowcmd/flowcmd.go \
+      --replace-fail '_ "golang.org/x/crypto/x509roots/fallback"' ""
+  '';
+
+  modRoot = "collector";
+
+  proxyVendor = true;
+  vendorHash = "sha256-CBLfxNm85Ah6gXHBtgk5tgEozd0fAUjUClv9Ic2AvtM=";
+
+  subPackages = [ "." ];
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/grafana/alloy/internal/build.Version=${finalAttrs.version}"
+    "-X github.com/grafana/alloy/internal/build.Branch=v${finalAttrs.version}"
+    "-X github.com/grafana/alloy/internal/build.Revision=v${finalAttrs.version}"
+    "-X github.com/grafana/alloy/internal/build.BuildUser=nix@nixpkgs"
+    "-X github.com/grafana/alloy/internal/build.BuildDate=1970-01-01T00:00:00Z"
+  ];
+
+  tags = [
+    "embedalloyui"
+    "gore2regex"
+    "netgo"
   ]
-  ++ lib.optionals useLLD [ lld ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "promtail_journal_enabled"
+  ];
 
   env =
     lib.optionalAttrs useLLD {
       NIX_CFLAGS_LINK = "-fuse-ld=lld";
     }
     // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
-      # uses go-systemd, which uses libsystemd headers
+      # Uses go-systemd, which uses libsystemd headers.
       # https://github.com/coreos/go-systemd/issues/351
-      NIX_CFLAGS_COMPILE = "-I${lib.getDev systemd}/include";
+      NIX_CFLAGS_COMPILE = "-I${lib.getDev systemdLibs}/include";
     };
 
-  ldflags =
-    let
-      prefix = "github.com/grafana/alloy/internal/build";
-    in
-    [
-      "-s"
-      "-w"
-      # https://github.com/grafana/alloy/blob/3201389252d2c011bee15ace0c9f4cdbcb978f9f/Makefile#L110
-      "-X ${prefix}.Branch=v${finalAttrs.version}"
-      "-X ${prefix}.Version=${finalAttrs.version}"
-      "-X ${prefix}.Revision=v${finalAttrs.version}"
-      "-X ${prefix}.BuildUser=nix"
-      "-X ${prefix}.BuildDate=1970-01-01T00:00:00Z"
-    ];
+  nativeBuildInputs = [
+    installShellFiles
+  ]
+  ++ lib.optionals useLLD [ lld ];
 
-  tags = [
-    "netgo"
-    "builtinassets"
-    "promtail_journal_enabled"
-  ];
+  postInstall =
+    "mv -v $out/bin/otel_engine $out/bin/alloy"
+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
 
-  patchPhase = ''
-    # Copy frontend build in
-    cp -va "${finalAttrs.frontend}/share" "internal/web/ui/dist"
-  '';
+      installShellCompletion --cmd alloy \
+        --bash <($out/bin/alloy completion bash) \
+        --fish <($out/bin/alloy completion fish) \
+        --zsh <($out/bin/alloy completion zsh)
+    '';
 
-  subPackages = [
-    "."
-  ];
-
-  checkFlags = [
-    "-tags"
-    "nonetwork" # disable network tests
-    "-tags"
-    "nodocker" # disable docker tests
-  ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-v";
 
   # go-systemd uses libsystemd under the hood, which does dlopen(libsystemd) at
-  # runtime.
-  # Add to RUNPATH so it can be found.
+  # runtime. Add to RPATH so it can be found.
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     patchelf \
       --set-rpath "${
-        lib.makeLibraryPath [ (lib.getLib systemd) ]
+        lib.makeLibraryPath [ (lib.getLib systemdLibs) ]
       }:$(patchelf --print-rpath $out/bin/alloy)" \
       $out/bin/alloy
-  '';
-
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd alloy \
-      --bash <($out/bin/alloy completion bash) \
-      --fish <($out/bin/alloy completion fish) \
-      --zsh <($out/bin/alloy completion zsh)
   '';
 
   passthru = {
     tests = {
       inherit (nixosTests) alloy;
-      version = testers.testVersion {
-        version = "v${finalAttrs.version}";
-        package = grafana-alloy;
-      };
     };
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--version-regex"
-        "v(.+)"
-      ];
-    };
-    # for nix-update to be able to find and update the hash
-    inherit (finalAttrs) npmDeps;
+    updateScript = ./update.sh;
   };
 
   meta = {
-    description = "Open source OpenTelemetry Collector distribution with built-in Prometheus pipelines and support for metrics, logs, traces, and profiles";
-    mainProgram = "alloy";
-    license = lib.licenses.asl20;
+    description = "OpenTelemetry Collector distribution with programmable pipelines";
+    longDescription = ''
+      Grafana Alloy is an open source OpenTelemetry Collector distribution with
+      built-in Prometheus pipelines and support for metrics, logs, traces, and
+      profiles.
+    '';
     homepage = "https://grafana.com/oss/alloy";
     changelog = "https://github.com/grafana/alloy/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    license = lib.licenses.asl20;
+    platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
       azahi
       flokli
       hbjydev
     ];
-    platforms = lib.platforms.unix;
+    mainProgram = "alloy";
   };
 })

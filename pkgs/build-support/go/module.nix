@@ -26,12 +26,7 @@ lib.extendMkDerivation {
       # The SRI hash of the vendored dependencies.
       # If `null`, it means the project either has no external dependencies
       # or the vendored dependencies are already present in the source tree.
-      vendorHash ? throw (
-        if args ? vendorSha256 then
-          "buildGoModule: Expect vendorHash instead of vendorSha256"
-        else
-          "buildGoModule: vendorHash is missing"
-      ),
+      vendorHash ? throw "buildGoModule: vendorHash is missing",
 
       # The go.sum file to track which can cause rebuilds.
       goSum ? null,
@@ -98,6 +93,9 @@ lib.extendMkDerivation {
               gitMinimal
               cacert
             ];
+
+            strictDeps = true;
+            __structuredAttrs = true;
 
             inherit (finalAttrs) src modRoot goSum;
 
@@ -217,12 +215,22 @@ lib.extendMkDerivation {
       nativeBuildInputs = [ go ] ++ nativeBuildInputs;
 
       env = args.env or { } // {
-        inherit (go) GOOS GOARCH;
+        inherit (stdenv.hostPlatform.go) GOOS GOARCH;
 
-        GO111MODULE = "on";
         GOTOOLCHAIN = "local";
 
-        CGO_ENABLED = args.env.CGO_ENABLED or go.CGO_ENABLED;
+        CGO_ENABLED =
+          let
+            # Use Go's default when not defined, which is 1 by default on CGO-supported platforms
+            value = args.env.CGO_ENABLED or go.CGO_ENABLED;
+          in
+          # Coerce to int for simplicity in checking against
+          if lib.isBool value then
+            if value then 1 else 0
+          else if lib.isString value then
+            lib.toInt value
+          else
+            value;
 
         GOFLAGS = toString (
           GOFLAGS
@@ -283,7 +291,7 @@ lib.extendMkDerivation {
 
               exclude='\(/_\|examples\|Godeps\|testdata'
               if [[ -n "$excludedPackages" ]]; then
-                IFS=' ' read -r -a excludedArr <<<$excludedPackages
+                IFS=' ' read -r -a excludedArr <<<"''${excludedPackages[@]}"
                 printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
                 excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
                 exclude+='\|'"$excludedAlternates"
@@ -303,7 +311,7 @@ lib.extendMkDerivation {
 
                 if [ "$cmd" = "test" ]; then
                   flags+=(-vet=off)
-                  flags+=($checkFlags)
+                  concatTo flags checkFlags
                 fi
 
                 local OUT
@@ -320,10 +328,15 @@ lib.extendMkDerivation {
               }
 
               getGoDirs() {
-                local type;
-                type="$1"
-                if [ -n "$subPackages" ]; then
-                  echo "$subPackages" | sed "s,\(^\| \),\1./,g"
+                local -r type="$1"
+
+                # Support structuredAttrs, they are not space separated
+                local -a subPackagesArray
+                concatTo subPackagesArray subPackages
+
+                # Outputs each element prefixed with './' if the array is not empty
+                if [[ ''${#subPackagesArray[@]} -gt 0 ]]; then
+                  echo "''${subPackagesArray[*]/#/./}"
                 else
                   find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique | grep -v "$exclude"
                 fi

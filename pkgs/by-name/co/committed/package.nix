@@ -5,9 +5,11 @@
   versionCheckHook,
   nix-update-script,
   git,
+  libgit2,
+  pkg-config,
 }:
 let
-  version = "1.1.10";
+  version = "1.1.12";
 in
 rustPlatform.buildRustPackage {
   pname = "committed";
@@ -17,10 +19,14 @@ rustPlatform.buildRustPackage {
     owner = "crate-ci";
     repo = "committed";
     tag = "v${version}";
-    hash = "sha256-shYfKpQl0hv9m/x9UuWFksdNB6mkeQPFPP16vGxUbVw=";
+    hash = "sha256-giIBcqS5n2SKs8Pc9GInzZakq4uMTrR9nNussDLuPqE=";
   };
 
-  cargoHash = "sha256-CK/vYcxYXE/hEq1h9mgwrYyeS36hfiYC8WDJN9iNH6s=";
+  cargoHash = "sha256-YQh8MacpfMCNV4ipwTV/eJ4pn9+TMvc3eZrPFoD+66s=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ libgit2 ];
 
   nativeCheckInputs = [
     git
@@ -46,8 +52,8 @@ rustPlatform.buildRustPackage {
     changelog = "https://github.com/crate-ci/committed/blob/v${version}/CHANGELOG.md";
     description = "Nitpicking commit history since beabf39";
     mainProgram = "committed";
-    license = [
-      lib.licenses.asl20 # or
+    license = lib.licenses.OR [
+      lib.licenses.asl20
       lib.licenses.mit
     ];
     maintainers = [ lib.maintainers.pigeonf ];

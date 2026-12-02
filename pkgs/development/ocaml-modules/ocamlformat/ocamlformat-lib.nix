@@ -17,13 +17,11 @@ buildDunePackage {
   pname = "ocamlformat-lib";
   inherit src version;
 
-  minimalOCamlVersion = "4.08";
-  duneVersion = "3";
-
   nativeBuildInputs = [ menhir ];
 
   propagatedBuildInputs = library_deps;
 
+  __structuredAttrs = true;
   meta = {
     homepage = "https://github.com/ocaml-ppx/ocamlformat";
     description = "Auto-formatter for OCaml code (library)";

@@ -11,6 +11,7 @@
   setuptools-rust,
   pytestCheckHook,
   pytest-mypy-plugins,
+  pytest-order,
   hypothesis,
   freezegun,
   time-machine,
@@ -19,19 +20,19 @@
 
 buildPythonPackage rec {
   pname = "whenever";
-  version = "0.9.5";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ariebovenberg";
     repo = "whenever";
     tag = version;
-    hash = "sha256-HGASKQHQWXPzMcTHylRG94ZdL2gwLyHyfoTywllMTdA=";
+    hash = "sha256-oSrHu2DicPWg1x1hpq1vHhVQ/3Fsc17zNMuwsGAYo/E=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-i5hbXk+CFrsnIhT3DjnWbP2GaIqJxll8fbxCFz/21M8=";
+    hash = "sha256-ZJhHIY9oFGGfK0XdZtzH7uSqbg3y3aDEh5q4ba5W0tI=";
   };
 
   build-system = [
@@ -49,6 +50,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytestCheckHook
     pytest-mypy-plugins
+    pytest-order
     # pytest-benchmark # developer sanity check, should not block distribution
     hypothesis
     freezegun
@@ -56,18 +58,17 @@ buildPythonPackage rec {
   ];
 
   disabledTestPaths = [
-    # benchmarks
-    "benchmarks/python/test_date.py"
-    "benchmarks/python/test_instant.py"
-    "benchmarks/python/test_local_datetime.py"
-    "benchmarks/python/test_zoned_datetime.py"
+    # benchmarks need pytest-benchmark, a developer sanity check only
+    "benchmarks"
+  ];
+
+  disabledTests = [
+    # runs `python -I`, which ignores the test PYTHONPATH, so `whenever` is not
+    # importable in the sandbox
+    "test_import_does_not_load_typing_extensions"
   ];
 
   pythonImportsCheck = [ "whenever" ];
-
-  # a bunch of failures, including an assumption of what the timezone on the host is
-  # TODO: try enabling on bump
-  doCheck = false;
 
   passthru.updateScript = nix-update-script { };
 

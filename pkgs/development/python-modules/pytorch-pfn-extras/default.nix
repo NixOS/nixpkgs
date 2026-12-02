@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonAtLeast,
 
   # build-system
   setuptools,
@@ -15,21 +16,22 @@
 
   # tests
   onnx,
+  pyparsing,
   pytestCheckHook,
+  pyyaml,
   torchvision,
-  pythonAtLeast,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pytorch-pfn-extras";
-  version = "0.8.4";
+  version = "0.9.0.post1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pfnet";
     repo = "pytorch-pfn-extras";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OrUYO0V5fWqkIjHiYkhvjeFy0YX8CxeRqzrw3NfGK2A=";
+    hash = "sha256-zPhkZfSMqAl+xEzUta2KK0r+5qAHnvBxHEVFJG3AAKY=";
   };
 
   build-system = [ setuptools ];
@@ -43,11 +45,36 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     onnx
+    pyparsing
     pytestCheckHook
+    pyyaml
     torchvision
   ];
 
+  # Upstream's pytest.ini turns warnings into errors and only ignores the
+  # warnings its own CI sees, so newer pytest and torch releases break the
+  # test suite.
   pytestFlags = [
+    # pytest 9.1 deprecated passing a non-Collection iterable to parametrize,
+    # which the tabular dataset tests do, so collection errors out.
+    "-Wignore::pytest.PytestRemovedIn10Warning"
+
+    # FutureWarning: `torch.jit.script` is deprecated. Please switch to
+    # `torch.compile` or `torch.export`.
+    # FutureWarning: optimizer parameters need to be organized in ordered
+    # collections, but the ordering of tensors in sets will change between
+    # runs. Please use a list instead. This will be an error in a future
+    # release.
+    "-Wignore::FutureWarning"
+
+    # UserWarning: Warning: Profiler clears events at the end of each cycle.
+    # Only events from the current cycle will be reported. To keep events
+    # across cycles, set acc_events=True.
+    "-Wignore::UserWarning"
+  ]
+  ++ lib.optionals (pythonAtLeast "3.14") [
+    # DeprecationWarning: `torch.jit.script` is not supported in Python 3.14+ and may break.
+    # Please switch to `torch.compile` or `torch.export`.
     "-Wignore::DeprecationWarning"
   ];
 

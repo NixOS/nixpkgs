@@ -1,104 +1,106 @@
 {
-  lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
-  stdenvNoCC,
-  nix-update-script,
-  nodejs,
-  pnpm_10,
   fetchPnpmDeps,
+  lib,
+  nix-update-script,
+  nixosTests,
+  nodejs-slim_24,
+  pnpmBuildHook,
   pnpmConfigHook,
-  typescript,
+  pnpm_11,
+  stdenvNoCC,
   versionCheckHook,
 }:
-
 let
+  nodejs-slim = nodejs-slim_24;
+  pnpm = pnpm_11.override { inherit nodejs-slim; };
+in
+buildGoModule (finalAttrs: {
   pname = "autobrr";
-  version = "1.73.0";
+  version = "1.91.1";
+
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "autobrr";
-    tag = "v${version}";
-    hash = "sha256-wBD44lkh+OX0x6eZmPMAMJDpKOzrdheXo8Ar+iyTXOw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-L5fo77TFnanhIgTQQDQH27W88lIoanj1b6lL/7k+U5o=";
   };
 
-  autobrr-web = stdenvNoCC.mkDerivation {
-    pname = "${pname}-web";
-    inherit src version;
+  vendorHash = "sha256-tHcO0+ZlXxZfqygsoDqORuYRyGsvvqQFNfRfmH23Gx4=";
 
-    nativeBuildInputs = [
-      nodejs
-      pnpmConfigHook
-      pnpm_10
-      typescript
-    ];
-
-    sourceRoot = "${src.name}/web";
-
-    pnpmDeps = fetchPnpmDeps {
-      inherit (autobrr-web)
-        pname
-        version
-        src
-        sourceRoot
-        ;
-      pnpm = pnpm_10;
-      fetcherVersion = 3;
-      hash = "sha256-2medzt9mraxB+ZmyHL3cSyFEQh3k2NnMookHqE1S51o=";
-    };
-
-    postBuild = ''
-      pnpm run build
-    '';
-
-    installPhase = ''
-      cp -r dist $out
-    '';
-  };
-in
-buildGoModule (finalAttrs: {
-  inherit
-    autobrr-web
-    pname
-    version
-    src
-    ;
-
-  vendorHash = "sha256-ENxUQz2Pn7dgRzZc86AUNkm9Gvi0+CJKxYNI4j6xPxg=";
+  excludedPackages = [
+    "cmd/autobrr-desktop"
+    "test/mockdiscord"
+    "test/mockindexer"
+  ];
 
   preBuild = ''
-    cp -r ${autobrr-web}/* web/dist
+    cp -rT ${finalAttrs.passthru.web} web/dist
   '';
 
   ldflags = [
+    "-s"
     "-X main.version=${finalAttrs.version}"
-    "-X main.commit=${src.tag}"
   ];
 
-  # In darwin, tests try to access /etc/protocols, which is not permitted.
-  doCheck = !stdenv.hostPlatform.isDarwin;
-  doInstallCheck = !stdenv.hostPlatform.isDarwin;
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
+  checkFlags = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+    # stats /etc/passwd, which the darwin sandbox denies
+    "-skip=^TestIsOwnedByCurrentUser_OtherUser$"
   ];
-  versionCheckProgram = "${placeholder "out"}/bin/autobrrctl";
+
+  __darwinAllowLocalNetworking = true;
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--subpackage"
-      "autobrr-web"
-    ];
+  passthru = {
+    tests = { inherit (nixosTests) autobrr; };
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=web" ]; };
+    web = stdenvNoCC.mkDerivation (finalAttrs': {
+      pname = "${finalAttrs.pname}-web";
+      inherit (finalAttrs) version src;
+
+      sourceRoot = "${finalAttrs'.src.name}/web";
+
+      nativeBuildInputs = [
+        nodejs-slim
+        pnpm
+        pnpmBuildHook
+        pnpmConfigHook
+      ];
+
+      pnpmDeps = fetchPnpmDeps {
+        inherit (finalAttrs')
+          pname
+          version
+          src
+          sourceRoot
+          ;
+        inherit pnpm;
+        fetcherVersion = 5;
+        hash = "sha256-JYD+zmxx/kWijYjwHpjLeMgH/Lk61R/3xpgxVtjN+EI=";
+      };
+
+      installPhase = ''
+        runHook preInstall
+        cp -r dist "$out"
+        runHook postInstall
+      '';
+    });
   };
 
   meta = {
-    description = "Modern, easy to use download automation for torrents and usenet";
-    license = lib.licenses.gpl2Plus;
+    description = "Download automation for torrents and usenet";
     homepage = "https://autobrr.com/";
-    changelog = "https://autobrr.com/release-notes/v${finalAttrs.version}";
-    maintainers = with lib.maintainers; [ av-gal ];
+    changelog = "https://github.com/autobrr/autobrr/releases/tag/${finalAttrs.src.tag}";
+    license = lib.licenses.gpl2Plus;
+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+    maintainers = with lib.maintainers; [
+      av-gal
+      connor-grady
+    ];
     mainProgram = "autobrr";
     platforms = with lib.platforms; darwin ++ freebsd ++ linux;
   };

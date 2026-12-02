@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sagemaker-core";
-  version = "1.0.77";
+  version = "1.0.79";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "sagemaker-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UWoRYMk2QUjgCaa76xJ8o6OyAiM0Zyf4jXgT4AYm8PM=";
+    hash = "sha256-vCDBvnS1SPVUPMxsJzuj4yoniemP3mAuGqMcf3Z3dPs=";
   };
 
   build-system = [

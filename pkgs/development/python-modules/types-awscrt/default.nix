@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-awscrt";
-  version = "0.31.2";
+  version = "0.37.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_awscrt";
     inherit (finalAttrs) version;
-    hash = "sha256-3HlwWs0kCUZWuBBbjXmdfic8jqw3xpE331gM2EvrVPY=";
+    hash = "sha256-QeJR05rYbowBXPQPBzjRk3ekEyk3F8oiAuYwkqOVNes=";
   };
 
   build-system = [ setuptools ];

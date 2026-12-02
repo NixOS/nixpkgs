@@ -4,25 +4,19 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  uv-build,
 
   # dependencies
-  appdirs,
   cryptography,
   id,
-  importlib-resources,
   platformdirs,
-  pyasn1,
   pydantic,
   pyjwt,
-  pyopenssl,
   requests,
   rfc3161-client,
   rfc8785,
   rich,
-  securesystemslib,
   sigstore-models,
-  sigstore-protobuf-specs,
   sigstore-rekor-types,
   tuf,
 
@@ -37,39 +31,40 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sigstore";
-  version = "4.1.0";
+  version = "4.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sigstore";
     repo = "sigstore-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Wt9ZoMHTiMlbAab9p8/WF38/OiyCaqHPS5R7/fTAfxw=";
+    hash = "sha256-YpqkKyhgr8cZ3NxVGVmTkv1Wz+lqkBikHY4N2LVK/UI=";
   };
 
-  build-system = [ flit-core ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.12.0,<0.13.0' uv_build
+  '';
+
+  build-system = [ uv-build ];
 
   pythonRelaxDeps = [
+    "rich"
     "sigstore-models"
+    "tuf"
   ];
 
   dependencies = [
-    appdirs
     cryptography
     id
-    importlib-resources
     platformdirs
-    pyasn1
     pydantic
     pyjwt
-    pyopenssl
     requests
     rfc3161-client
     rfc8785
     rich
-    securesystemslib
     sigstore-models
-    sigstore-protobuf-specs
     sigstore-rekor-types
     tuf
   ];

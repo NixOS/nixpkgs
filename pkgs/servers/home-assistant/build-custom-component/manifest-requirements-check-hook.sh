@@ -7,17 +7,20 @@ function manifestCheckPhase() {
     echo "Executing manifestCheckPhase"
     runHook preCheck
 
+    local -a ignoreVersionRequirementArray
+    concatTo ignoreVersionRequirementArray ignoreVersionRequirement
+
     args=""
     # shellcheck disable=SC2154
-    for package in "${ignoreVersionRequirement[@]}"; do
+    for package in "${ignoreVersionRequirementArray[@]}"; do
         args+=" --ignore-version-requirement ${package}"
     done
 
     readarray -d '' manifests < <(
       find . -type f \( \
-        -path ./manifest.json \
-        -o -path './custom_components/*/manifest.json' \
-        -o -path './custom_components/*/integrations/*/manifest.json' \
+        -path './manifest.json' \
+        -o -regex './custom_components/[^/]+/manifest.json' \
+        -o -regex './custom_components/[^/]+/integrations/[^/]+/manifest.json' \
       \) -print0
     )
 

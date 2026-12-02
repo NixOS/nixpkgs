@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "cilium-cli";
-  version = "0.19.0";
+  version = "0.20.3";
 
   src = fetchFromGitHub {
     owner = "cilium";
     repo = "cilium-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pW+9UN+pWkKCYRTvZxslrPgczOezVnPpDF5XdRHCh+g=";
+    hash = "sha256-xFAJphB+i3j0mj8YL9FWefFn+q+UMjM4UH5ekuhlviQ=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
@@ -58,6 +58,7 @@ buildGoModule (finalAttrs: {
       humancalico
       qjoly
       ryan4yin
+      maxskokov
     ];
     mainProgram = "cilium";
   };

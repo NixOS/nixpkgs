@@ -7,6 +7,7 @@
   makeWrapper,
   python3,
   runCommand,
+  writableTmpDirAsHomeHook,
   writeTextFile,
 
   # Artifacts dependencies
@@ -59,6 +60,7 @@ let
       {
         nativeBuildInputs = [ makeWrapper ];
         inherit makeWrapperArgs;
+        passthru = { inherit (julia) bundledDepot; };
       }
       ''
         mkdir -p $out/bin
@@ -222,6 +224,10 @@ let
             ]
           ))
         ];
+
+        nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+          writableTmpDirAsHomeHook
+        ];
       }
       ''
         python ${./python}/extract_artifacts.py \
@@ -307,7 +313,7 @@ runCommand "julia-${julia.version}-env"
     ''
       mkdir -p $out/bin
       makeWrapper ${juliaWrapped}/bin/julia $out/bin/julia \
-        --suffix JULIA_DEPOT_PATH : "${projectAndDepot}/depot" \
+        --suffix JULIA_DEPOT_PATH : "${projectAndDepot}/depot:${julia.bundledDepot}" \
         --set-default JULIA_PROJECT "${projectAndDepot}/project" \
         --set-default JULIA_LOAD_PATH '@:${projectAndDepot}/project/Project.toml:@v#.#:@stdlib'
     ''

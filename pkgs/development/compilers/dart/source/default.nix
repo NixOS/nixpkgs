@@ -1,5 +1,4 @@
 {
-  bintools,
   buildPackages,
   callPackage,
   cacert,
@@ -7,7 +6,6 @@
   dart-bin,
   debug ? false,
   fetchurl,
-  gn,
   gitMinimal,
   gitSetupHook,
   icu,
@@ -16,19 +14,16 @@
   nix-update,
   pax-utils,
   pkg-config,
-  python312,
-  ripgrep,
-  runCommand,
-  samurai,
+  python3,
   stdenv,
-  versionCheckHook,
+  writableTmpDirAsHomeHook,
   writeShellScript,
   writeText,
   zlib,
 }:
 
 let
-  version = "3.11.0";
+  version = "3.14.1";
 
   tools = callPackage ../../flutter/engine/tools.nix { inherit (stdenv) hostPlatform buildPlatform; };
 
@@ -46,85 +41,87 @@ let
 
   buildArchInfo = getArchInfo stdenv.buildPlatform;
 
-  python3 = python312.withPackages (
+  pythonEnv = python3.withPackages (
     ps: with ps; [
       httplib2
       six
     ]
   );
 
-  src =
-    runCommand "dart-source-deps"
-      {
-        pname = "dart-source-deps";
-        inherit version;
+  src = stdenv.mkDerivation (finalAttrs: {
+    pname = "dart-source-deps";
+    inherit version;
 
-        nativeBuildInputs = [
-          cacert
-          curlMinimal
-          gitMinimal
-          pax-utils
-          python3
-          tools.cipd
-        ];
+    nativeBuildInputs = [
+      cacert
+      curlMinimal
+      tools.cipd
+      gitMinimal
+      pax-utils
+      python3
+      writableTmpDirAsHomeHook
+    ];
 
-        env = {
-          NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-          GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-          SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-          DEPOT_TOOLS_UPDATE = "0";
-          DEPOT_TOOLS_COLLECT_METRICS = "0";
-          PYTHONDONTWRITEBYTECODE = "1";
-          CIPD_HTTP_USER_AGENT = "standard-nix-build";
-        };
+    strictDeps = true;
 
-        outputHashAlgo = "sha256";
-        outputHashMode = "recursive";
-        outputHash = "sha256-7y6kNpjWpc8+4Rhv+GuMnV5xHCQ5om2/3woZOJ8wYSc=";
-      }
-      ''
-        mkdir source
-        cd source
-        source ${../../../../build-support/fetchgit/deterministic-git}
-        export -f clean_git
-        export -f make_deterministic_repo
-        cp ${writeText ".gclient" ''
-          solutions = [{
-              'name': 'sdk',
-              'url': 'https://dart.googlesource.com/sdk.git@${version}',
-          }]
-          target_os = ['linux']
-          target_cpu = ['x64', 'arm64', 'riscv64']
-          target_cpu_only = True
-        ''} .gclient
-        export PATH=${python3}/bin:$PATH:${tools.depot_tools}
-        python3 ${tools.depot_tools}/gclient.py sync --no-history --nohooks --noprehooks
-        find sdk -name ".versions" -type d -exec rm -rf {} +
-        rm --recursive --force sdk/buildtools/sysroot
-        rm --recursive --force sdk/buildtools/linux-arm64
-        rm --recursive --force sdk/buildtools/reclient
-        rm --recursive --force sdk/buildtools/*/clang
-        find sdk -type f \( -name "*.snapshot" -o -name "*.dill" -o -name "*.sym" \) -delete
-        rm --recursive --force sdk/tools/sdks/dart-sdk
-        find . -type l ! -exec test -e {} \; -delete
-        find . -name "ChangeLog*" -delete
-        rm --force .gclient .gclient_entries .gclient_previous_sync_commits .last_sync_hashes
-        rm --recursive --force .cipd .cipd_cache
-        find . -name ".git" -type d -prune -exec rm --recursive --force {} +
-        find . -name ".git*" -exec rm --recursive --force {} +
-        find . \( \
-            -name ".build-id" -o \
-            -name ".svn" -o \
-            -name "*~" -o \
-            -name "#*#" \
-        \) -exec rm --recursive --force {} +
-        for elf in $(scanelf --recursive --all --format "%F" sdk | sort); do
-            rm --force "$elf"
-        done
-        find . -name "__pycache__" -type d -exec rm --recursive --force {} +
-        find . -name "*.pyc" -delete
-        cp --recursive sdk $out
-      '';
+    env = {
+      NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+      GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+      DEPOT_TOOLS_UPDATE = "0";
+      DEPOT_TOOLS_COLLECT_METRICS = "0";
+      PYTHONDONTWRITEBYTECODE = "1";
+      CIPD_HTTP_USER_AGENT = "standard-nix-build";
+    };
+
+    outputHashAlgo = "sha256";
+    outputHashMode = "recursive";
+    outputHash = "sha256-uLZKzNnpNdPDOf//c5Wa3rqqs6N/BILhR7qByDqFBaA=";
+
+    buildCommand = ''
+      mkdir source
+      cd source
+      cp ${writeText ".gclient" ''
+        solutions = [{
+            'name': 'sdk',
+            'url': 'https://dart.googlesource.com/sdk.git@${finalAttrs.version}',
+        }]
+        target_os = ['linux']
+        target_cpu = ['x64', 'arm64', 'riscv64']
+        target_cpu_only = True
+      ''} .gclient
+      export PATH=${pythonEnv}/bin:$PATH:${tools.depot_tools}
+      python3 ${tools.depot_tools}/gclient.py sync --no-history --nohooks --noprehooks
+      find sdk -name ".versions" -type d -exec rm -rf {} +
+      rm --recursive --force sdk/buildtools/sysroot
+      rm --recursive --force sdk/buildtools/linux-*
+      rm --recursive --force sdk/buildtools/reclient
+      rm --recursive --force sdk/buildtools/*/clang
+      rm --recursive --force sdk/third_party/gcloud
+      find sdk -type f \( -name "*.snapshot" -o -name "*.dill" -o -name "*.sym" \) -delete
+      rm --recursive --force sdk/tools/sdks/dart-sdk
+      find . -type l ! -exec test -e {} \; -delete
+      find . -name "ChangeLog*" -delete
+      rm --force .gclient .gclient_entries .gclient_previous_sync_commits .last_sync_hashes
+      rm --recursive --force .cipd .cipd_cache
+      find . -name ".git" -type d -prune -exec rm --recursive --force {} +
+      find . -name ".git*" -exec rm --recursive --force {} +
+      find . \( \
+          -name ".build-id" -o \
+          -name ".svn" -o \
+          -name "*~" -o \
+          -name "#*#" \
+      \) -exec rm --recursive --force {} +
+      for elf in $(scanelf --recursive --all --format "%F" sdk | sort); do
+          rm --force "$elf"
+      done
+      find . -name "__pycache__" -type d -exec rm --recursive --force {} +
+      find . -name "*.pyc" -delete
+      cp --recursive sdk $out
+    '';
+
+    __structuredAttrs = true;
+  });
 in
 dart-bin.overrideAttrs (oldAttrs: {
   inherit version src;
@@ -132,8 +129,7 @@ dart-bin.overrideAttrs (oldAttrs: {
   nativeBuildInputs = [
     gitMinimal
     gitSetupHook
-    python312
-    ripgrep
+    python3
     pkg-config
   ];
 
@@ -148,12 +144,12 @@ dart-bin.overrideAttrs (oldAttrs: {
     ./custom-flags.patch
   ]
   ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
-    ./unbundle.patch
     ./unbundle-icu.patch
+    ./unbundle-icu-cli-runtime.patch
   ];
 
   postPatch = ''
-    sed --in-place 's/"-fsanitize=memory"//g' build/config/compiler/BUILD.gn
+    sed --in-place '/"-fsanitize=memory"/d' build/config/compiler/BUILD.gn
     patchShebangs runtime/tools/
     sed --in-place 's/ldflags = pkgresult\[4\]/ldflags = []/' build/config/linux/pkg_config.gni
     cp ${
@@ -179,17 +175,27 @@ dart-bin.overrideAttrs (oldAttrs: {
     python3 tools/generate_package_config.py
     python3 tools/generate_sdk_version_file.py
     echo "" > tools/bots/dartdoc_footer.html
-    rm third_party/devtools/web/devtools_analytics.js
     JOBS_COUNT=''${NIX_BUILD_CORES:-2}
-    rg --no-ignore -l 'google-analytics\.com' . \
-      | rg -v "\.map\$" \
+    grep --recursive --files-with-matches --binary-files=without-match 'google-analytics\.com' . \
+      | grep --invert-match '\.map$' \
       | xargs --no-run-if-empty -t -n 1 -P "$JOBS_COUNT" \
         sed --in-place --regexp-extended 's|([^/]+\.)?google-analytics\.com|0\.0\.0\.0|g'
-    rg --no-ignore -l 'UA-[0-9]+-[0-9]+' . \
+    grep --recursive --files-with-matches --binary-files=without-match --extended-regexp 'UA-[0-9]+-[0-9]+' . \
       | xargs --no-run-if-empty -t -n 1 -P "$JOBS_COUNT" \
         sed --in-place --regexp-extended 's|UA-[0-9]+-[0-9]+|UA-2137-0|g'
   ''
   + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+    install -D --mode=0644 ${./unbundle/icu.gn} build/linux/unbundle/icu.gn
+    install -D --mode=0644 ${./unbundle/zlib.gn} build/linux/unbundle/zlib.gn
+    install -D --mode=0755 ${./unbundle/replace_gn_files.py} build/linux/unbundle/replace_gn_files.py
+    install -D --mode=0644 ${./unbundle/shim_headers.gni} build/shim_headers.gni
+    install -D --mode=0644 ${
+      fetchurl {
+        url = "https://raw.githubusercontent.com/dart-lang/sdk/d684a576a6aa954ae107a03b2b4e1d61c3bebe93/tools/generate_shim_headers.py";
+        hash = "sha256-jE3RZFnqq0mUR7tIrTGU5sblBaBsi/SwhKg2H37ypGg=";
+      }
+    } tools/generate_shim_headers.py
+
     for _lib in icu zlib; do
         find . -type f -path "*third_party/$_lib/*" \
             \! -path "*third_party/$_lib/chromium/*" \

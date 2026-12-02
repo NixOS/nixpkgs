@@ -1,32 +1,38 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
-  hatchling,
+  fetchFromGitHub,
+  uv-build,
   scim2-models,
   pytestCheckHook,
   portpicker,
   pytest-httpserver,
   pytest-asyncio,
   scim2-server,
-  httpx,
+  httpx2,
   werkzeug,
   cacert,
 }:
 
 buildPythonPackage rec {
   pname = "scim2-client";
-  version = "0.6.1";
+  version = "0.14.1";
 
   pyproject = true;
 
-  src = fetchPypi {
-    inherit version;
-    pname = "scim2_client";
-    hash = "sha256-5XOUOKf0vYHkewY22x5NQdhICXCd+EftKhsxtQurgHQ=";
+  src = fetchFromGitHub {
+    owner = "python-scim";
+    repo = "scim2-client";
+    tag = version;
+    hash = "sha256-1or/+rRZat53znkT9db2uanEIILMyNfa8u354dvm424=";
   };
 
-  build-system = [ hatchling ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.12.13,<0.14.0' 'uv_build'
+  '';
+
+  build-system = [ uv-build ];
 
   dependencies = [ scim2-models ];
 
@@ -35,22 +41,19 @@ buildPythonPackage rec {
     portpicker
     pytest-httpserver
     pytest-asyncio
-    scim2-server
+    (scim2-server.overridePythonAttrs {
+      # Avoid circular dependency
+      doCheck = false;
+    })
     werkzeug
     cacert
   ]
-  ++ optional-dependencies.httpx;
-
-  # Werkzeug returns 500, didn't deem it worth it to investigate
-  disabledTests = [
-    "test_search_request"
-    "test_query_dont_check_request_payload"
-  ];
+  ++ optional-dependencies.httpx2;
 
   pythonImportsCheck = [ "scim2_client" ];
 
   optional-dependencies = {
-    httpx = [ httpx ];
+    httpx2 = [ httpx2 ];
     werkzeug = [ werkzeug ];
   };
 

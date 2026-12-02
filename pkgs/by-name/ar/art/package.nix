@@ -25,7 +25,7 @@
   fftwSinglePrec,
   expat,
   pcre2,
-  libsigcxx,
+  libsigcxx_2_0,
   lensfun,
   librsvg,
   libcanberra-gtk3,
@@ -33,20 +33,19 @@
   exiftool,
   mimalloc,
   openexr,
-  ilmbase,
   opencolorio,
   color-transformation-language,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "art";
-  version = "1.26.2";
+  version = "1.26.11";
 
   src = fetchFromGitHub {
-    owner = "artpixls";
+    owner = "artraweditor";
     repo = "ART";
     tag = finalAttrs.version;
-    hash = "sha256-zjGb5XiXry16xHlrlDw1b3ROYgHuJe3srRFWY/AIBRE=";
+    hash = "sha256-K8cnAnYbRKzEIoo98QsWn4Z4Sstnr2rAsB5+OZoTb+8=";
   };
 
   # Fix the build with CMake 4.
@@ -84,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     fftwSinglePrec
     expat
     pcre2
-    libsigcxx
+    libsigcxx_2_0
     lensfun
     librsvg
     exiv2
@@ -92,7 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     libcanberra-gtk3
     mimalloc
     openexr
-    ilmbase
     opencolorio
     color-transformation-language
   ];

@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tlsinfo";
-  version = "0.1.53";
+  version = "0.1.72";
 
   src = fetchFromGitHub {
     owner = "paepckehh";
     repo = "tlsinfo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZP9juaZ2jsXSnvz1RxJ/841QgYvSYupdG2OqOOm55U4=";
+    hash = "sha256-Go9W/HzTF1EiMnCu/XfLgXhRxFh6y09Yg1UbL06GFTs=";
   };
 
-  vendorHash = "sha256-rxTiIGIdSSwS1UdBjWmNz5iUlkUb1htDCa5XRpFLUw8=";
+  vendorHash = "sha256-V5hsBuZptx4Lf8rBDUcX4dDVEFCVo3EdETAdpuw8PeE=";
 
   ldflags = [
     "-s"

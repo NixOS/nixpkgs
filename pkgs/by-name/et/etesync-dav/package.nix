@@ -6,7 +6,15 @@
   fetchFromGitHub,
   radicale,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+
+let
+  pythonPackages = python3Packages.overrideScope (
+    final: prev: {
+      peewee = final.peewee_3;
+    }
+  );
+in
+pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "etesync-dav";
   version = "0.35.1";
   pyproject = true;
@@ -18,21 +26,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
   };
 
-  build-system = with python3Packages; [ setuptools ];
+  patches = [
+    # https://github.com/etesync/etesync-dav/pull/365
+    ./radicale-3-6-compat.patch
+  ];
+
+  build-system = with pythonPackages; [ setuptools ];
 
   pythonRelaxDeps = [ "radicale" ];
 
-  dependencies = with python3Packages; [
-    appdirs
-    etebase
-    etesync
-    flask
-    flask-wtf
-    msgpack
-    (python3Packages.toPythonModule (radicale.override { python3 = python; }))
-    requests
-    requests.optional-dependencies.socks
-  ];
+  dependencies =
+    with pythonPackages;
+    [
+      appdirs
+      etebase
+      etesync
+      flask
+      flask-wtf
+      msgpack
+      (toPythonModule (radicale.override { python3 = python; }))
+      requests
+    ]
+    ++ requests.optional-dependencies.socks;
 
   doCheck = false;
 

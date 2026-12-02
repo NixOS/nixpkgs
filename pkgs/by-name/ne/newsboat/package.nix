@@ -21,18 +21,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "newsboat";
-  version = "2.42";
+  version = "2.45.1";
 
   src = fetchFromGitHub {
     owner = "newsboat";
     repo = "newsboat";
     tag = "r${finalAttrs.version}";
-    hash = "sha256-ZBqYxAX2jPaRycdw7BbhySt2uviICadT/5Z5WZqsqJM=";
+    hash = "sha256-uZCR1ze0Qt3VgOCROlwtnl+AECUoXzNIIptmXrU28Kg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-T6zBr3LoOkPLVkBvfhUdqs7iF2I6fRTZo+uMsrnv+5g=";
+    hash = "sha256-BrDiaRIBKIX9vMfO9TmRstzQmDqAl6E/Fit7cHNuxqE=";
   };
 
   # allow other ncurses versions on Darwin

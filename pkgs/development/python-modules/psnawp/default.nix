@@ -11,17 +11,21 @@
 
 buildPythonPackage rec {
   pname = "psnawp";
-  version = "3.0.1";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "YoshikageKira";
     repo = "psnawp";
     tag = "v${version}";
-    hash = "sha256-qENKZC5U4jedl2RvmIGk52r0Vd/oMLEcp6DERYLctAs=";
+    hash = "sha256-XQuccgRRv+6Vkfy24+20rUeHPv/pcKK7OPDI8TJOlr0=";
   };
 
   build-system = [ poetry-core ];
+
+  pythonRelaxDeps = [
+    "pycountry"
+  ];
 
   dependencies = [
     pycountry

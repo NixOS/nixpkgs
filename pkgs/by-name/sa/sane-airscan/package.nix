@@ -15,7 +15,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "sane-airscan";
-  version = "0.99.36";
+  version = "0.99.38";
 
   nativeBuildInputs = [
     meson
@@ -36,8 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "alexpevzner";
     repo = "sane-airscan";
     rev = finalAttrs.version;
-    sha256 = "sha256-vpTUZVD5ONcQeDnjPmQDY9Qf/bmDqZMnxA+I8ALOB7Y=";
+    sha256 = "sha256-LgheG67QVH9gcXLCgrmpXvE39n3H6ub1k4PYTpcGDxM=";
   };
+
+  passthru.saneBackendNames = [ "airscan" ];
 
   meta = {
     homepage = "https://github.com/alexpevzner/sane-airscan";

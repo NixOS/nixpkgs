@@ -22,11 +22,11 @@
 
 buildDunePackage (finalAttrs: {
   pname = "mdx";
-  version = "2.5.1";
+  version = "2.5.2";
 
   src = fetchurl {
     url = "https://github.com/realworldocaml/mdx/releases/download/${finalAttrs.version}/mdx-${finalAttrs.version}.tbz";
-    hash = "sha256-3YKYDdERpIBv+akdnS7Xwmrvsdp9zL0V5zw6j2boY/U=";
+    hash = "sha256-yEjCxoDGJmLcSgX1WOXGwY7Sqre7ZQjB1JEJ1uqRo88=";
   };
 
   env =
@@ -59,18 +59,6 @@ buildDunePackage (finalAttrs: {
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
-
-  outputs = [
-    "bin"
-    "lib"
-    "out"
-  ];
-
-  installPhase = ''
-    runHook preInstall
-    dune install --prefix=$bin --libdir=$lib/lib/ocaml/${ocaml.version}/site-lib mdx
-    runHook postInstall
-  '';
 
   passthru.updateScript = gitUpdater { };
 

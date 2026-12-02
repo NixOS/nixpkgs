@@ -7,14 +7,13 @@
   ninja,
   qt5,
   shiboken2,
-  withWebengine ? false, # vulnerable, so omit by default
 }:
 stdenv.mkDerivation rec {
   pname = "pyside2";
   version = "5.15.17";
 
   src = fetchurl {
-    url = "https://download.qt.io/official_releases/QtForPython/pyside2/PySide2-${version}-src/pyside-setup-opensource-src-${version}.tar.xz";
+    url = "mirror://qt/official_releases/QtForPython/pyside2/PySide2-${version}-src/pyside-setup-opensource-src-${version}.tar.xz";
     hash = "sha256-hKSzKPamAjW4cXrVIriKe2AAWSYMV6IYntAFEJ8kxSc=";
   };
 
@@ -23,6 +22,7 @@ stdenv.mkDerivation rec {
     ./Final-details-to-enable-3.12-wheel-compatibility.patch
     ./Python-3.12-Fix-the-structure-of-class-property.patch
     ./Support-running-PySide-on-Python-3.12.patch
+    ./Support-building-with-Python-3.13.patch
     ./shiboken2-clang-Fix-and-simplify-resolveType-helper.patch
     ./shiboken2-clang-Fix-build-with-clang-16.patch
     ./shiboken2-clang-Fix-clashes-between-type-name-and-enumera.patch
@@ -81,9 +81,6 @@ stdenv.mkDerivation rec {
       qtsvg
       qt3d
     ])
-    ++ lib.optionals withWebengine [
-      qt5.qtwebengine
-    ]
     ++ (with python.pkgs; [ setuptools ]);
 
   propagatedBuildInputs = [ shiboken2 ];

@@ -13,12 +13,15 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
+  __structuredAttrs = true;
+  strictDeps = true;
+
   pname = "fasmg";
-  version = "l2fx";
+  version = "l8vn";
 
   src = fetchzip {
     url = "https://flatassembler.net/fasmg.${finalAttrs.version}.zip";
-    sha256 = "sha256-np7HhVp1SaII25nPPJGtBB4325K/1S3rKqOudsBNeCk=";
+    sha256 = "sha256-/Izf7w7yofmPp1J85BgWbMLIGC4SGsCqXzhdecOo7CE=";
     stripRoot = false;
   };
 
@@ -31,10 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
           x86_64-linux = {
             bin = "fasmg.x64";
             asm = "source/linux/x64/fasmg.asm";
-          };
-          x86_64-darwin = {
-            bin = "source/macos/x64/fasmg";
-            asm = "source/macos/x64/fasmg.asm";
           };
           x86-linux = {
             bin = "fasmg";

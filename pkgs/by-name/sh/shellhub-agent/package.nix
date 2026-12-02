@@ -1,6 +1,7 @@
 {
   lib,
   buildGoModule,
+  coreutils,
   fetchFromGitHub,
   nix-update-script,
   makeWrapper,
@@ -12,24 +13,32 @@
 
 buildGoModule (finalAttrs: {
   pname = "shellhub-agent";
-  version = "0.21.5";
+  version = "0.32.0";
 
   src = fetchFromGitHub {
     owner = "shellhub-io";
     repo = "shellhub";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-0adBDz9oHb+Wo1/BucMPavX/4xZidjQYNVA3O475JEo=";
+    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
   };
 
   modRoot = "./agent";
 
-  vendorHash = "sha256-zBT3kQhn6RhgcP/5FBEhKo1oPl9GgFQqWGsBUgrDwW4=";
+  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
 
   ldflags = [
     "-s"
     "-w"
     "-X main.AgentVersion=v${finalAttrs.version}"
   ];
+
+  preCheck = ''
+    substituteInPlace server/modes/host/sessioner_native_test.go \
+      --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
+      --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
+      --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
+      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
+  '';
 
   passthru = {
     updateScript = nix-update-script { };

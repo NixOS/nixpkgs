@@ -8,10 +8,10 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "git-fork";
-  version = "2.57.1";
+  version = "2.70.2";
   src = fetchurl {
     url = "https://cdn.fork.dev/mac/Fork-${finalAttrs.version}.dmg";
-    hash = "sha256-hIrR655lCKBDkZS6cF7BD+WMvX13T9180rpAfUYc8YA=";
+    hash = "sha256-frIqJ6EfAX1bP/rEZQrB60cWK/hR/0PkQl6RMwMiJXE=";
   };
 
   sourceRoot = ".";
@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p "$out/"{bin,Applications}
     mv Fork.app "$out/Applications/"
-    ln -s "$out/Applications/Fork.app/Contents/MacOS/Fork" "$out/bin/fork"
+    ln -s "$out/Applications/Fork.app/Contents/Resources/fork_cli" "$out/bin/fork"
 
     runHook postInstall
   '';

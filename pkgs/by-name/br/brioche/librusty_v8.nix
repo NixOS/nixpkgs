@@ -2,12 +2,11 @@
 { fetchLibrustyV8 }:
 
 fetchLibrustyV8 {
-  version = "140.2.0";
+  version = "149.0.0";
   shas = {
     # NOTE; Follows supported platforms of package (see meta.platforms attribute)!
-    x86_64-linux = "0xgkyjx4vhi001p8iv0wqjpal4nl0vj65fnhp5x8ckss6mhanymg";
-    aarch64-linux = "1gal8sylc0k9x37m4lrlncmcfaxn5bdizgi9rhyfb9da9wi41n9f";
-    x86_64-darwin = "0y117lgc1d90f3z285ljazacscs02mmk9b57h403ilgqfly8dzh7";
-    aarch64-darwin = "106n64mrmwk0jzm8zy891kjjbxrr7yggj7m986pxinf8igvab7br";
+    x86_64-linux = "0v9gssffcf99xs916jfyq2jyjgiqqnqrhk2swnm1f7vmzq11i6m6";
+    aarch64-linux = "1sfwy2czgdvkfk3r1a6acdw2kv4l2xalanvwzg02x19w9y0wvi7h";
+    aarch64-darwin = "1phxc4ddnzypzcqvy7d2h5bi9z828rkqpy43kv0yzcn5if131277";
   };
 }

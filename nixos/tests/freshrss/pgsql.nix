@@ -2,7 +2,6 @@
 {
   name = "freshrss-pgsql";
   meta.maintainers = with lib.maintainers; [
-    etu
     stunkymonkey
   ];
 
@@ -12,7 +11,7 @@
       services.freshrss = {
         enable = true;
         baseUrl = "http://localhost";
-        passwordFile = pkgs.writeText "password" "secret";
+        passwordFile = pkgs.writeText "password" "secret123";
         dataDir = "/srv/freshrss";
         database = {
           type = "pgsql";

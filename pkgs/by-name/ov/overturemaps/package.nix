@@ -4,23 +4,58 @@
   fetchPypi,
 }:
 
-python3Packages.buildPythonPackage rec {
+python3Packages.buildPythonPackage (finalAttrs: {
   pname = "overturemaps";
-  version = "0.17.0";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-s8/yV3eneSsQgK8vJqhEBoidgLurz84XgS7qiuLWOEQ=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-yM2vMwJx40j3Bmb+X94UqfFSA3tZcT4fw1WrSbQknZo=";
   };
 
-  build-system = with python3Packages; [ poetry-core ];
+  nativeBuildInputs = with python3Packages; [
+    hatchling
+  ];
 
   dependencies = with python3Packages; [
     click
+    colorama
+    numpy
+    orjson
     pyarrow
+    pyfiglet
     shapely
+    tqdm
   ];
+
+  optional-dependencies = with python3Packages; {
+    geopandas = [
+      geopandas
+    ];
+  };
+
+  pythonImportsCheck = [ "overturemaps" ];
+
+  preCheck = ''
+    substituteInPlace pytest.ini \
+      --replace-fail "testpaths = tests benchmarks" "testpaths = tests"
+  '';
+
+  disabledTestPaths = [
+    # requires network
+    "tests/test_changelog.py"
+    "tests/test_gers.py"
+    "tests/test_releases.py"
+  ];
+
+  nativeCheckInputs =
+    with python3Packages;
+    [
+      pytest-mock
+      pytestCheckHook
+    ]
+    ++ finalAttrs.passthru.optional-dependencies.geopandas;
 
   meta = {
     description = "Official command-line tool of the Overture Maps Foundation";
@@ -29,4 +64,4 @@ python3Packages.buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ crimeminister ];
   };
-}
+})

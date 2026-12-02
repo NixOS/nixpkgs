@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchurl,
   autoreconfHook,
   pkg-config,
   SDL2,
@@ -10,10 +9,11 @@
   ffmpeg,
   lua5_4,
   qt5,
+  libxcb,
+  libcap,
   libxi,
   file,
   binutils,
-  makeDesktopItem,
 
   # Forces libTAS to run in X11.
   # Enabled by default because libTAS does not support Wayland.
@@ -22,21 +22,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libtas";
-  version = "1.4.6";
+  version = "1.4.8";
 
   src = fetchFromGitHub {
     owner = "clementgallet";
     repo = "libTAS";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/hyKJ8HGLN7hT+9If/lcp0C7GnhJMRpc7EKDgA1kQcI=";
+    hash = "sha256-2b+Cqzk3VDhBV+Wke37z6VrVymavZq3xGiJDY9uQ5G4=";
   };
-  patches = [
-    # Fixes `undefined symbol: SDL_Log` errors
-    (fetchurl {
-      url = "https://github.com/clementgallet/libTAS/commit/779ff0fb0f3accfc62949680d85ecf96b28d18ef.patch";
-      hash = "sha256-xAaTWIXt8FkMu6GE5mBWtLypROFZ1aEqmBTtG+6rTWk=";
-    })
-  ];
+
+  # The install hook would setcap the binary, which the build sandbox forbids
+  postPatch = ''
+    substituteInPlace src/program/Makefile.am \
+      --replace-fail "command -v setcap" "false"
+  '';
 
   nativeBuildInputs = [
     autoreconfHook
@@ -49,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     ffmpeg
     lua5_4
     qt5.qtbase
+    libxcb
+    libcap
   ];
 
   configureFlags = [
@@ -80,17 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
       ${lib.optionalString withForceX11 "--set QT_QPA_PLATFORM xcb"} \
       --set-default LIBTAS_SO_PATH $out/lib/libtas.so
   '';
-
-  desktopItems = [
-    (makeDesktopItem {
-      name = "libTAS";
-      desktopName = "libTAS";
-      exec = "libTAS %U";
-      icon = "libTAS";
-      startupWMClass = "libTAS";
-      keywords = [ "libTAS" ];
-    })
-  ];
 
   meta = {
     homepage = "https://clementgallet.github.io/libTAS/";

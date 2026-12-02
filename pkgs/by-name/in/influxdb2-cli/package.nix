@@ -4,16 +4,17 @@
   installShellFiles,
   lib,
   stdenv,
+  versionCheckHook,
 }:
 
 let
-  version = "2.7.5";
+  version = "2.9.1";
 
   src = fetchFromGitHub {
     owner = "influxdata";
     repo = "influx-cli";
-    rev = "v${version}";
-    sha256 = "sha256-0Gyoy9T5pA+40k8kKybWBMtOfpKZxw3Vvp4ZB4ptcJs=";
+    tag = "v${version}";
+    sha256 = "sha256-4bXA7d3DXiUQNBNEYMK+6RzlsKwAjl9ju6qHTL4qP8E=";
   };
 
 in
@@ -24,7 +25,7 @@ buildGoModule {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  vendorHash = "sha256-Ov0TPoMm0qi7kkWUUni677sCP1LwkT9+n3KHcAlQkDA=";
+  vendorHash = "sha256-SH9QYuk5i3n3E2HaukJ6X75vQYQHZag+DeB4aIYHTPI=";
   subPackages = [ "cmd/influx" ];
 
   ldflags = [
@@ -38,11 +39,15 @@ buildGoModule {
       --zsh  <($out/bin/influx completion zsh)
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  versionCheckProgramArg = "version";
+
   meta = {
     description = "CLI for managing resources in InfluxDB v2";
     license = lib.licenses.mit;
     homepage = "https://influxdata.com/";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "influx";
   };
 }

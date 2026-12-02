@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pyrra";
-  version = "0.9.3";
+  version = "0.10.2";
 
   src = fetchFromGitHub {
-    owner = "pyrra-dev";
+    owner = "prometheus-community";
     repo = "pyrra";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3eEnwS3nnDuIYfZCDUrWFeNmAHEGWtpxtSVoI+XIMVM=";
+    hash = "sha256-mm37W8IsUzMl8zRElYo6rtAoctBMs2av5uHqVuHH63w=";
   };
 
-  vendorHash = "sha256-E2/OrAC2Wkv7OYPjs9ROE1RL4UUXYTByJZRY1qZB3gE=";
+  vendorHash = "sha256-/IKzAsA3/2ygW7RocxFq4KmJj1z8ZSdx7wyxWeULet8=";
 
   ui = buildNpmPackage {
     inherit (finalAttrs) version;
@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
     pname = "${finalAttrs.pname}-ui";
     src = "${finalAttrs.src}/ui";
 
-    npmDepsHash = "sha256-1KSkYUIJy6uci+Cy2q4dXO2PGpnwKcXQmWaWmpjPneA=";
+    npmDepsHash = "sha256-jQez9MWqt+NK4Ot6/sA3ROlPe6Jq6Z63DXXzRP+ymxs=";
 
     installPhase = ''
       runHook preInstall
@@ -50,8 +50,8 @@ buildGoModule (finalAttrs: {
   meta = {
     mainProgram = "pyrra";
     description = "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!";
-    homepage = "https://github.com/pyrra-dev/pyrra";
-    changelog = "https://github.com/pyrra-dev/pyrra/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/prometheus-community/pyrra";
+    changelog = "https://github.com/prometheus-community/pyrra/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [

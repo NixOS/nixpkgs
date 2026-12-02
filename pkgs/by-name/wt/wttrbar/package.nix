@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wttrbar";
-  version = "0.13.2";
+  version = "0.15.3";
 
   src = fetchFromGitHub {
     owner = "bjesus";
     repo = "wttrbar";
     tag = finalAttrs.version;
-    hash = "sha256-tOsyPBpZaotlwzV1atW9FnfFbemtR3v51cg7UFIwI6U=";
+    hash = "sha256-VAKx5FzVWZe3VFvkwya1K+2/IJaPjHy0SBNyWQq6GLI=";
   };
 
-  cargoHash = "sha256-C1PkpKYsb62s6H4VgRSo7WzHFBaUv1Yk6IXm9ep20p8=";
+  cargoHash = "sha256-gsxVb/4CJzu18LIIhg0G6zf3U27HhsKa/NgZhbR0RL0=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ openssl ];

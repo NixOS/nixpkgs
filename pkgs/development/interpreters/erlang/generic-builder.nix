@@ -20,6 +20,7 @@
   odbcSupport ? false,
   parallelBuild ? true,
 
+  coreutils,
   fetchFromGitHub,
   gawk,
   gnum4,
@@ -38,9 +39,9 @@
   runtimeShell,
   stdenv,
   systemd,
-  unixODBC,
+  unixodbc,
   wrapGAppsHook3,
-  wxGTK32,
+  wxwidgets_3_2,
   libx11,
   zlib,
 }:
@@ -53,12 +54,12 @@ let
 
   wxPackages2 =
     if stdenv.hostPlatform.isDarwin then
-      [ wxGTK32 ]
+      [ wxwidgets_3_2 ]
     else
       [
         libGL
         libGLU
-        wxGTK32
+        wxwidgets_3_2
         libx11
         wrapGAppsHook3
       ];
@@ -72,6 +73,7 @@ let
       systemdSupport;
 
   runtimePath = lib.makeBinPath [
+    coreutils
     gawk
     gnused
   ];
@@ -107,7 +109,7 @@ stdenv.mkDerivation {
     zlib
   ]
   ++ optionals wxSupport wxPackages2
-  ++ optionals odbcSupport [ unixODBC ]
+  ++ optionals odbcSupport [ unixodbc ]
   ++ optionals javacSupport [ openjdk11 ]
   ++ optionals enableSystemd [ systemd ];
 
@@ -130,12 +132,10 @@ stdenv.mkDerivation {
   ++ optional enableKernelPoll "--enable-kernel-poll"
   ++ optional enableHipe "--enable-hipe"
   ++ optional javacSupport "--with-javac"
-  ++ optional odbcSupport "--with-odbc=${unixODBC}"
+  ++ optional odbcSupport "--with-odbc=${unixodbc}"
   ++ optional wxSupport "--enable-wx"
   ++ optional enableSystemd "--enable-systemd"
-  ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit"
-  # make[3]: *** [yecc.beam] Segmentation fault: 11
-  ++ optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) "--disable-jit";
+  ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
 
   installTargets = [
     "install"

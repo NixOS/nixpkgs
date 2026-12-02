@@ -6,6 +6,7 @@
   ninja,
   pkg-config,
   libpng,
+  checkPhaseThreadLimitHook,
   glib, # just passthru
 
   # for passthru.tests
@@ -46,10 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
+    checkPhaseThreadLimitHook
     __flattenIncludeHackHook
   ];
 
   buildInputs = [ libpng ];
+
+  strictDeps = true;
 
   # Default "enabled" value attempts to enable CPU features on all
   # architectures and requires used to disable them:
@@ -60,11 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-Darm-simd=disabled"
     "-Dneon=disabled"
   ];
-
-  preConfigure = ''
-    # https://gitlab.freedesktop.org/pixman/pixman/-/issues/62
-    export OMP_NUM_THREADS=$((NIX_BUILD_CORES > 184 ? 184 : NIX_BUILD_CORES))
-  '';
 
   enableParallelBuilding = true;
 
@@ -89,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
       rev-prefix = "pixman-";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://pixman.org";

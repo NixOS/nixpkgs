@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     sha256 = "1a7ngd03x0bkdl7pszy5zqqic0plxvdxqm5w7klr6hbdskx1lir9";
-    url = "http://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${finalAttrs.version}.tar.gz";
+    url = "https://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${finalAttrs.version}.tar.gz";
   };
 
   buildInputs = [
@@ -111,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   # we did this in prefixup already
   dontPatchELF = true;
+
+  passthru.saneBackendNames = [ "smfp" ];
 
   meta = {
     description = "Unified Linux Driver for Samsung printers and scanners";

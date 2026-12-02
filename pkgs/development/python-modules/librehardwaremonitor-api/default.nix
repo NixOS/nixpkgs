@@ -1,22 +1,24 @@
 {
+  lib,
   aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
-  lib,
-  pytestCheckHook,
   hatchling,
+  pytest-asyncio,
+  pytestCheckHook,
+  syrupy,
 }:
 
 buildPythonPackage rec {
   pname = "librehardwaremonitor-api";
-  version = "1.9.1";
+  version = "1.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Sab44";
     repo = "librehardwaremonitor-api";
     tag = "v${version}";
-    hash = "sha256-fj+373+e4X8B7OrejeDe0SXRMQR7vsPO4DoGrmxBu7I=";
+    hash = "sha256-Wits//USXSYGaLLW26ffBROuaCrVtgLOirrdM32OJno=";
   };
 
   build-system = [ hatchling ];
@@ -28,7 +30,9 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "librehardwaremonitor_api" ];
 
   nativeCheckInputs = [
+    pytest-asyncio
     pytestCheckHook
+    syrupy
   ];
 
   meta = {

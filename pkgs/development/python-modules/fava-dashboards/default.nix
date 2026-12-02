@@ -5,20 +5,21 @@
   stdenv,
   beanquery,
   fava,
+  flask,
   hatch-vcs,
   hatchling,
   pyyaml,
 }:
 buildPythonPackage rec {
   pname = "fava-dashboards";
-  version = "2.0.0b5";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "andreasgerstmayr";
     repo = "fava-dashboards";
     tag = "v${version}";
-    hash = "sha256-OoXNGj+05qjsgmHQ9c18ZcVE8jESDRZeONK9hzAmAQs=";
+    hash = "sha256-6Z4PRYful7FFCEWm5uQX0EiVZfpm8qpOiKR9cho2rB0=";
   };
 
   build-system = [
@@ -29,6 +30,7 @@ buildPythonPackage rec {
   dependencies = [
     beanquery
     fava
+    flask
     pyyaml
   ];
 

@@ -7,16 +7,18 @@
 }:
 buildGoModule rec {
   pname = "git-pkgs";
-  version = "0.11.0";
+  version = "0.22.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "git-pkgs";
     repo = "git-pkgs";
     tag = "v${version}";
-    hash = "sha256-XjW3qwybTmzW2CNgu1Edgs5ZZ9xl3+uS4sT8VWD3jyQ=";
+    hash = "sha256-SmHJzPYqIZzVrLp5HpwbtZ0lVPobY5q8xsUyojhzvVo=";
   };
 
-  vendorHash = "sha256-/LJwq17f7SAjSV2ZcLrdaKZYf9RVJ9wtYqEsW0ubT1Q=";
+  vendorHash = "sha256-9yfNU+RB+EoHyLwgf1MPYIPXb2hhQlQCd0bXm0ZDF9I=";
 
   subPackages = [ "." ];
 
@@ -24,13 +26,10 @@ buildGoModule rec {
     "-X github.com/git-pkgs/git-pkgs/cmd.version=${version}"
   ];
 
-  # Tries to access the internet.
-  doCheck = false;
-
   nativeBuildInputs = [ installShellFiles ];
 
   postBuild = ''
-    go run scripts/generate-man.go
+    go run scripts/generate-man/main.go
     installManPage man/*.1
   '';
 

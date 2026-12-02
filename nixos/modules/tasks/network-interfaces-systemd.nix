@@ -92,9 +92,13 @@ let
             Name = i.name;
             Kind = i.virtualType;
           };
-          "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
-            User = i.virtualOwner;
-          };
+          "${i.virtualType}Config" =
+            optionalAttrs (i.virtualOwner != null) {
+              User = i.virtualOwner;
+            }
+            // optionalAttrs (i.virtualGroup != null) {
+              Group = i.virtualGroup;
+            };
         };
       };
       networks."40-${i.name}" = {
@@ -392,6 +396,24 @@ in
               };
               networks."40-${macvlan.interface}" = {
                 macvlan = [ name ];
+              };
+            }
+          )
+        ))
+        (mkMerge (
+          flip mapAttrsToList cfg.ipvlans (
+            name: ipvlan: {
+              netdevs."40-${name}" = {
+                netdevConfig = {
+                  Name = name;
+                  Kind = "ipvlan";
+                };
+                ipvlanConfig =
+                  optionalAttrs (ipvlan.mode != null) { Mode = lib.toUpper ipvlan.mode; }
+                  // optionalAttrs (ipvlan.flags != null) { Flags = ipvlan.flags; };
+              };
+              networks."40-${ipvlan.interface}" = {
+                ipvlan = [ name ];
               };
             }
           )

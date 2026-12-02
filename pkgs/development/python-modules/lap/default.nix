@@ -11,12 +11,12 @@
 
 buildPythonPackage rec {
   pname = "lap";
-  version = "0.5.12";
+  version = "0.5.14";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-VwtBTqeubAS9SdDsjNrB3FY0c3dVeE1E43+fZourRP0=";
+    hash = "sha256-BkiL6yVmSaKR3B2LvRGSDI3HDD5hBXZF9oExxHmipUk=";
   };
 
   build-system = [ setuptools ];

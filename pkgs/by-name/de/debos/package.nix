@@ -13,16 +13,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "debos";
-  version = "1.1.5";
+  version = "1.1.8";
 
   src = fetchFromGitHub {
     owner = "go-debos";
     repo = "debos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1Xv7r1uyISp1whALtFZWNQgTMH0swd/0+QdRCmXM4DQ=";
+    hash = "sha256-eO+H5zf4oYk7MhgnuDyG3L8vjD79orS7SiSXOXdg6+0=";
   };
 
-  vendorHash = "sha256-FdcmitxGKzkHqFjllDGW24Lr8yrsYDBzuEDRco9CW14=";
+  vendorHash = "sha256-E6BhKCwhaEN0qkJ8hLXb/rUoceypMGN3cg5qKNoNAa8=";
 
   nativeBuildInputs = [
     dpkg

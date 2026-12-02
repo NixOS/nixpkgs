@@ -2,13 +2,13 @@
 rec {
 
   pname = "mobilizon";
-  version = "5.2.2";
+  version = "5.3.0";
 
   src = fetchFromGitLab {
     domain = "framagit.org";
     owner = "kaihuri";
     repo = pname;
     tag = version;
-    hash = "sha256-SPkkanqEuxcZ7x0rqRk0pcB2c2rg08DcTO+SWP4cEqk=";
+    hash = "sha256-7Nea5t2nhSl+Vhm4mVePIFSOlVEP08wFKZ8G3Onm564=";
   };
 }

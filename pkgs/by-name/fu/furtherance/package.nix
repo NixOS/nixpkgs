@@ -11,6 +11,7 @@
   libxi,
   libxcursor,
   libx11,
+  sqlite,
   vulkan-loader,
   wayland,
 }:
@@ -39,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxscrnsaver
     libxcursor
     libxi
+    sqlite
     vulkan-loader
     wayland
   ];
@@ -49,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    patchelf $out/bin/${finalAttrs.pname} \
+    patchelf $out/bin/${finalAttrs.meta.mainProgram} \
       --add-rpath ${
         lib.makeLibraryPath [
           vulkan-loader

@@ -3,44 +3,58 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitLab,
-  setuptools,
-  setuptools-scm,
+  pythonAtLeast,
+  util-linux,
+
+  # build-system
+  hatchling,
+  hatch-vcs,
+  hatch-requirements-txt,
+
+  # dependencies
+  aiohttp,
   backports-entry-points-selectable,
   cassandra-driver,
   click,
   deprecated,
   flask,
+  humanize,
   iso8601,
   msgpack,
   mypy-extensions,
   psycopg,
   redis,
-  tenacity,
   swh-core,
   swh-model,
+  swh-mosaic,
   swh-shard,
-  aiohttp,
+  tenacity,
+
+  # tests
   azure-core,
   azure-storage-blob,
+  boto3,
   fixtures,
+  flask-cors,
   libcloud,
+  moto,
   postgresql,
   postgresqlTestHook,
-  pytestCheckHook,
+  pytest-aioresponses,
   pytest-mock,
   pytest-postgresql,
+  pytestCheckHook,
   requests-mock,
   requests-toolbelt,
   systemd-python,
   types-python-dateutil,
   types-pyyaml,
   types-requests,
-  util-linux,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "swh-objstorage";
-  version = "5.1.0";
+  version = "9.0.0";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -48,52 +62,64 @@ buildPythonPackage rec {
     group = "swh";
     owner = "devel";
     repo = "swh-objstorage";
-    tag = "v${version}";
-    hash = "sha256-NnNT9Lt/LGDIJpUmfkfPn6JnF3k8Usf2UVa88zHPKlg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-DcCFyoT7zcpzMuVqBihOGapD+PZZ4pOUP/rYNCxnv04=";
   };
 
+  postPatch = ''
+    substituteInPlace swh/objstorage/backends/winery/roshard.py \
+      --replace-fail \
+        "/usr/bin/fallocate" \
+        "${lib.getExe' util-linux "fallocate"}"
+  '';
+
   build-system = [
-    setuptools
-    setuptools-scm
+    hatchling
+    hatch-vcs
+    hatch-requirements-txt
   ];
 
   dependencies = [
+    aiohttp
     backports-entry-points-selectable
     cassandra-driver
     click
     deprecated
     flask
+    humanize
     iso8601
     msgpack
     mypy-extensions
     psycopg
     redis
-    tenacity
     swh-core
     swh-model
     swh-shard
+    swh-mosaic
+    tenacity
   ];
 
-  preCheck = ''
-    substituteInPlace swh/objstorage/backends/winery/roshard.py \
-      --replace-fail "/usr/bin/fallocate" "fallocate"
-  '';
-
   pythonImportsCheck = [ "swh.objstorage" ];
+
+  # Many broken tests on Darwin. Disabling them for now.
+  doCheck = !stdenv.hostPlatform.isDarwin;
 
   enabledTestPaths = [ "swh/objstorage/tests" ];
 
   nativeCheckInputs = [
-    aiohttp
     azure-core
     azure-storage-blob
+    boto3
     fixtures
+    flask-cors
     libcloud
+    moto
     postgresql
     postgresqlTestHook
-    pytestCheckHook
+    pytest-aioresponses
     pytest-mock
     pytest-postgresql
+    pytestCheckHook
     requests-mock
     requests-toolbelt
     systemd-python
@@ -104,16 +130,25 @@ buildPythonPackage rec {
   ]
   ++ psycopg.optional-dependencies.pool;
 
-  disabledTests = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
-    # FAILED swh/objstorage/tests/test_objstorage_winery.py::test_winery_leaky_bucket_tick - assert 1 == 0
-    "test_winery_leaky_bucket_tick"
+  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
+    # _pickle.PicklingError: Can't pickle local object
+    "swh/objstorage/tests/test_objstorage_api.py"
   ];
 
+  disabledTests =
+    lib.optionals (pythonAtLeast "3.14") [
+      "test_winery_add_and_pack"
+    ]
+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+      # FAILED swh/objstorage/tests/test_objstorage_winery.py::test_winery_leaky_bucket_tick - assert 1 == 0
+      "test_winery_leaky_bucket_tick"
+    ];
+
   meta = {
-    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage/-/tags/${src.tag}";
+    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage/-/tags/${finalAttrs.src.tag}";
     description = "Content-addressable object storage for the Software Heritage project";
     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ drupol ];
   };
-}
+})

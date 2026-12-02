@@ -4,46 +4,83 @@
   fetchFromGitHub,
   installShellFiles,
   stdenv,
+  writableTmpDirAsHomeHook,
 }:
 
+let
+  # RuntimeError: There is no active click context
+  # Upstream pins click==8.1.8 and typer==0.17.3, see https://github.com/snowflakedb/snowflake-cli/issues/3175
+  click_8_1 = python3Packages.click.overridePythonAttrs (_old: rec {
+    version = "8.1.8";
+    src = python3Packages.click.src.override {
+      tag = version;
+      hash = "sha256-pAAqf8jZbDfVZUoltwIFpov/1ys6HSYMyw3WV2qcE/M=";
+    };
+  });
+  typer_0_17 = python3Packages.typer.overridePythonAttrs (_old: rec {
+    version = "0.17.3";
+    src = python3Packages.typer.src.override {
+      tag = version;
+      hash = "sha256-ir4RL1Cdq0ENr0ojiJvrdFaZHb4bF8q4rLcKeowliR0=";
+    };
+    # Patches tests that don't exist in 0.17.3
+    postPatch = null;
+    dependencies = with python3Packages; [
+      click_8_1
+      rich
+      shellingham
+      typing-extensions
+    ];
+    doCheck = false;
+  });
+in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "snowflake-cli";
-  version = "3.11.0";
+  version = "3.33.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "snowflakedb";
     repo = "snowflake-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dJc5q3vE1G6oJq9V4JSPaSyODxKDyhprIwBo39Nu/bA=";
+    hash = "sha256-9E/TYnCC3+1hsZvkN4ceL+N/xmvJoWv3OJJc+G3tPPM=";
   };
 
   build-system = with python3Packages; [
-    hatch-vcs
     hatchling
-    pip
   ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    writableTmpDirAsHomeHook
+  ];
 
   dependencies = with python3Packages; [
+    configobj
+    gitpython
     id
     jinja2
+    pip # required by some plugins
+    keyring # snowflake-connector-python[secure-local-storage]
     pluggy
+    prompt-toolkit
+    protobuf
+    pydantic
+    python-dotenv
     pyyaml
-    rich
     requests
     requirements-parser
+    rich
     setuptools
-    tomlkit
-    typer
-    urllib3
-    gitpython
-    pydantic
-    prompt-toolkit
-    snowflake-core
     snowflake-connector-python
+    snowflake-core
+    tomlkit
+    typer_0_17
+    urllib3
+    websocket-client
   ];
+
+  pythonRemoveDeps = [ "snowflake-snowpark-python" ];
 
   nativeCheckInputs = with python3Packages; [
     pytestCheckHook
@@ -57,9 +94,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pytestFlags = [
     "--snapshot-warn-unused"
+    # Upstream sets `--maxfail=10`, hiding most failures
+    "--maxfail=0"
   ];
 
   disabledTests = [
+    # Snapshot has TOML parse error column from the pinned tomlkit version
+    "test_corrupted_config_raises_human_friendly_error"
     "integration"
     "spcs"
     "loaded_modules"
@@ -75,11 +116,47 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_if_bundling_dependencies_resolves_requirements" # impure?
     "test_silent_output_help" # Snapshot needs update? Diff between received and snapshot is the word 'TABLE' moving down a line
     "test_new_connection_can_be_added_as_default" # Snapshot needs update? Diff between received and snapshot is an empty line
+
+    # These snapshots seem to be broken
+    "test_command_with_global_options"
+    "test_command_without_any_options"
+    "test_command_with_connection_options"
+
+    # Template values no longer bypass validation with pydantic 2.13
+    "test_updatable_model_with_plain_validator"
+    "test_updatable_model_with_sub_classes_and_template_values_and_custom_validator_in_parent"
+    "test_updatable_model_with_sub_classes_and_template_values_and_custom_validator_in_child"
+    "test_updatable_model_with_int_and_templates"
+    "test_updatable_model_with_validators"
+    "test_updatable_model_with_bool_and_templates"
+    "test_updatable_model_with_sub_classes_and_template_values"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmp.../.snowflake/connections.toml'
+    "test_new_connection_with_jwt_auth"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Long macOS tmpdir path gets wrapped mid-assertion
+    "test_output_file_missing_parent_raises"
+
+    # AssertionError: assert 'None' == '2'
+    # (it's a race)
+    "test_executing_command_sends_project_definition_in_telemetry_data"
   ];
 
   disabledTestPaths = [
+    # Version is a placeholder without .git metadata
     "tests/app/test_version_check.py"
-    "tests/nativeapp/test_sf_sql_facade.py"
+
+    # snowflake-snowpark isn't packaged
+    "tests/snowpark/"
+    "tests/feature"
+    "tests/stage/test_stage.py::test_execute_with_variables"
+    "tests/stage/test_stage.py::test_execute_continue_on_error"
+    "tests/stage/test_stage.py::test_execute_stop_on_error"
+
+    # Upstream release tooling
+    "tests/packaging"
+    "tests/test_assemble_channel.py"
   ];
 
   pythonRelaxDeps = true;
@@ -93,7 +170,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # [Errno 17] File exists: '/build/tmp.W654FVhCPT/.config/snowflake/logs'
     #
     # This creates a fake config that prevents logging in the build sandbox.
-    export HOME=$(mktemp -d)
     mkdir -p $HOME/.config/snowflake
     cat <<EOF > $HOME/.config/snowflake/config.toml
     [cli.logs]
@@ -111,12 +187,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --zsh <($out/bin/snow --show-completion zsh)
   '';
 
+  # Required for testing in the sandbox
+  __darwinAllowLocalNetworking = true;
+
   meta = {
-    changelog = "https://github.com/snowflakedb/snowflake-cli/blob/main/RELEASE-NOTES.md";
+    changelog = "https://github.com/snowflakedb/snowflake-cli/blob/${finalAttrs.src.tag}/RELEASE-NOTES.md";
     homepage = "https://docs.snowflake.com/en/developer-guide/snowflake-cli-v2/index";
     description = "Command-line tool explicitly designed for developer-centric workloads in addition to SQL operations";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ vtimofeenko ];
+    maintainers = with lib.maintainers; [
+      sarahec
+      vtimofeenko
+    ];
     mainProgram = "snow";
   };
 })

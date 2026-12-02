@@ -44,13 +44,13 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "ossia-score";
-  version = "3.8.0";
+  version = "3.9.0";
 
   src = fetchFromGitHub {
     owner = "ossia";
     repo = "score";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-67zl96ga0SwjXSwpOiEbTdB3WauLWLlP1rF/2we3d50=";
+    hash = "sha256-IDJDDiuplJx/Vr4UOy4h3JqUrXd64eI3IBKYUnXWBgs=";
     fetchSubmodules = true;
   };
 
@@ -163,7 +163,6 @@ clangStdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       jcelerier
-      minijackson
     ];
   };
 })

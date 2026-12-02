@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     publisher = "ms-python";
     name = "flake8";
-    version = "2025.2.0";
-    hash = "sha256-DbPm/ekturW31jqZw0fvVOvzxAY286eJmgDcahDt0K0=";
+    version = "2026.8.0";
+    hash = "sha256-o5dbW1ti4K7kE4/G1FOaCIejcBBO8NvPyyfgbYMf5ww=";
   };
 
   meta = {

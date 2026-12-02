@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  aws-lc,
   cacert,
   cargo-tauri,
   cmake,
@@ -15,34 +16,33 @@
   moreutils,
   nix-update-script,
   nodejs,
+  oniguruma,
   openssl,
   pkg-config,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm,
+  pnpm_10,
   rust,
   rustPlatform,
+  sqlite,
   turbo,
   webkitgtk_4_1,
   wrapGAppsHook4,
   dart-sass,
 }:
-
+let
+  pnpm = pnpm_10;
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gitbutler";
-  version = "0.18.8";
+  version = "0.22.3";
 
   src = fetchFromGitHub {
     owner = "gitbutlerapp";
     repo = "gitbutler";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-OSM2yjiz3I5+SVpcJSWCDyS4y4w9JJ/8CAP2BK0sL7o=";
+    hash = "sha256-nW3yCbpbIhawLQVV+DptzGYiFBSKcyAP89NtDWHJM+0=";
   };
-
-  # Workaround for https://github.com/NixOS/nixpkgs/issues/359340
-  cargoPatches = [
-    ./gix-from-crates-io.patch
-  ];
 
   # Let Tauri know what version we're building and deactivate the built-in updater
   # Note: .bundle.externalBin doesn't include `"but"` at the moment
@@ -52,19 +52,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
     jq '.
         | (.version = "${finalAttrs.version}")
         | (.bundle.createUpdaterArtifacts = false)
-        | (.bundle.externalBin = ["gitbutler-git-setsid", "gitbutler-git-askpass"])
+        | (.bundle.externalBin = ["gitbutler-git-askpass"])
       ' "$tauriConfRelease" | sponge "$tauriConfRelease"
 
     substituteInPlace apps/desktop/src/lib/backend/tauri.ts \
       --replace-fail 'checkUpdate = tauriCheck;' 'checkUpdate = () => null;'
+
+    # Test-generated installers keep a portable /usr/bin/env shebang, but
+    # the Nix build sandbox has no /usr/bin/env. Invoke them through bash.
+    substituteInPlace crates/but-debug/tests/debug/dump.rs \
+      --replace-fail 'Command::new(&installer)' 'Command::new("bash").arg(&installer)'
+
+    # gix-testtools executes these fixtures directly in the build sandbox.
+    mapfile -d "" fixtureScripts < <(find crates -path '*/tests/fixtures/*' -name '*.sh' -print0)
+    patchShebangs "''${fixtureScripts[@]}"
   '';
 
-  cargoHash = "sha256-L53iIVxv3KtmXiqITad1enIMX3Iu/mWSJJPZk7KAWuM=";
+  cargoHash = "sha256-XRc2yok9K7f/vRAqgO78JUq/U36XSiUeOINupfOOSjw=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 2;
-    hash = "sha256-IAsEzM9kmZWnh390CV7mOyOshVlESsyoNT0ZvdY03KY=";
+    inherit pnpm;
+    fetcherVersion = 4;
+    hash = "sha256-aqz9IbpvG0zOz7cQWpRzEtqLAgI250dN2bBTp1wBhkE=";
   };
 
   nativeBuildInputs = [
@@ -85,8 +95,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isDarwin makeBinaryWrapper;
 
   buildInputs = [
-    libgit2
+    aws-lc
+    (libgit2.override { withExperimentalSha256 = true; })
+    oniguruma
     openssl
+    sqlite
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin curl
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -115,10 +128,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # `Expecting driver to be located at "../../target/debug/gitbutler-cli" - we also assume a certain crate location`
     # We're not (usually) building in debug mode and always have a different target directory, so...
     "gitbutler-branch-actions"
-    "gitbutler-stack"
     "gitbutler-edit-mode"
-    "but-cherry-apply"
-    "but-worktrees"
+    "gitbutler-operating-modes"
+    "gitbutler-project"
   ]
   ++ [
     "--"
@@ -136,12 +148,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "git_editor_takes_precedence"
     # FLAKY (try again): child exited unsuccessfully: ExitStatus(unix_wait_status(10752))
     "migrations_in_parallel_with_processes"
+    # FLAKY: Broken pipe (os error 32) - hook script doesn't consume stdin, races with writer
+    "pre_push_ignores_husky_core_hooks_path_when_disabled"
     # Archive at 'tests/fixtures/generated-archives/[...].tar' not found [..] Error: No such file or directory (os error 2)
     "merge_first_branch_into_gb_local_and_verify_rebase"
     "json_output_with_dangling_commits"
     "two_dangling_commits_different_branches"
+    "new_from_project_handle_uses_repo_gitdir"
+    "new_from_project_handle_keeps_repo_cached"
     # darwin: Error: timeout waiting for matching event
     "track_directory_changes_after_rename"
+    # Git's graph rendering differs from the expected snapshot.
+    "init::with_workspace::remote_trailing_local_stack"
+    # TUI snapshots depend on the system's desktop file associations.
+    "command::legacy::status::tui::tests::open_tests::"
+    # These tests require builtin programs gated on debug_assertions.
+    "command::open::"
   ];
 
   env = {

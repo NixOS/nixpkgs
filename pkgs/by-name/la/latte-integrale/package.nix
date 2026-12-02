@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # fails with configure: error: C compiler cannot create executables
+  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "CXXFLAGS=-std=gnu++17" ];
+
   buildInputs = [
     gmp
     ntl
@@ -38,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Software for counting lattice points and integration over convex polytopes";
     homepage = "https://www.math.ucdavis.edu/~latte/";
     license = lib.licenses.gpl2;
-    maintainers = with lib.maintainers; [ amesgen ];
     platforms = lib.platforms.unix;
   };
 })

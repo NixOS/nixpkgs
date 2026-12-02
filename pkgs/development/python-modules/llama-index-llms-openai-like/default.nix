@@ -5,26 +5,28 @@
   hatchling,
   llama-index-core,
   llama-index-llms-openai,
-  transformers,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-index-llms-openai-like";
-  version = "0.6.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_llms_openai_like";
     inherit (finalAttrs) version;
-    hash = "sha256-aTjP7WLHeHa6Q/JlGaq/VVd1/Y4Ofhry3fN6n8kdyjI=";
+    hash = "sha256-6gQ3+B2p8kLgVKouNSn1hdwGtERGE51vT3kPbB16LUc=";
   };
 
   build-system = [ hatchling ];
 
+  pythonRelaxDeps = [
+    "openai"
+  ];
+
   dependencies = [
     llama-index-core
     llama-index-llms-openai
-    transformers
   ];
 
   # Tests are only available in the mono repo

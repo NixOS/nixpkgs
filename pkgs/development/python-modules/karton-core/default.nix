@@ -1,24 +1,31 @@
 {
   lib,
   aioboto3,
+  boto3,
   buildPythonPackage,
+  cryptography,
+  fastapi,
   fetchFromGitHub,
+  httpx2,
   orjson,
+  pydantic,
+  pyjwt,
   redis,
   setuptools,
-  unittestCheckHook,
+  pytestCheckHook,
+  websockets,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "karton-core";
-  version = "5.9.0";
+  version = "6.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CERT-Polska";
     repo = "karton";
-    tag = "v${version}";
-    hash = "sha256-m7A7Fbl6VZtgR4+FhmV2T+K6kgHRNtdeyin1uhvw04U=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-/IV7G6Lim7h9rFr073g7SBGbK/tCA0MNaVfYC+a6S98=";
   };
 
   build-system = [ setuptools ];
@@ -30,22 +37,34 @@ buildPythonPackage rec {
 
   dependencies = [
     aioboto3
+    boto3
+    cryptography
+    fastapi
+    httpx2
     orjson
+    pydantic
+    pyjwt
     redis
+    websockets
   ];
 
-  nativeCheckInputs = [ unittestCheckHook ];
+  nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "karton.core" ];
+
+  disabledTestPaths = [
+    # End-to-end tests are disabled
+    "tests/e2e/"
+  ];
 
   meta = {
     description = "Distributed malware processing framework";
     homepage = "https://karton-core.readthedocs.io/";
-    changelog = "https://github.com/CERT-Polska/karton/releases/tag/${src.tag}";
+    changelog = "https://github.com/CERT-Polska/karton/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [
       chivay
       fab
     ];
   };
-}
+})

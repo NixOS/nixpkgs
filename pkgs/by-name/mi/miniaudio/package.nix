@@ -21,13 +21,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "miniaudio";
-  version = "0.11.24";
+  version = "0.11.26";
 
   src = fetchFromGitHub {
     owner = "mackron";
     repo = "miniaudio";
     tag = finalAttrs.version;
-    hash = "sha256-2i0VTbf/zcolGcf1vzleFNRiGnisoaN+g+Dy9iCbei8=";
+    hash = "sha256-Ci7zrLw7wkfycWI6TFZhhLtpIRCBMVDAbeiohghaoFo=";
   };
 
   outputs = [
@@ -70,10 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Single header audio playback and capture library written in C";
     homepage = "https://github.com/mackron/miniaudio";
     changelog = "https://github.com/mackron/miniaudio/blob/${finalAttrs.version}/CHANGES.md";
-    license = with lib.licenses; [
-      unlicense # or
-      mit0
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        unlicense
+        mit0
+      ];
     maintainers = [ lib.maintainers.jansol ];
     pkgConfigModules = [ "miniaudio" ];
     platforms = lib.platforms.linux;

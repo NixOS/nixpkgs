@@ -21,26 +21,25 @@
   libpng,
   libtiff,
   libwebp,
+  openjph,
   xz,
   zlib,
 
   # tests
+  pytest-run-parallel,
   pytestCheckHook,
 }:
 
-let
-  version = "2026.1.14";
-in
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "imagecodecs";
-  inherit version;
+  version = "2026.10.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cgohlke";
     repo = "imagecodecs";
-    tag = "v${version}";
-    hash = "sha256-1q1CF6kIWQEcKRa+ah/MVlSZg8524bn/UbRn3IF6M6I=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-PGctU16wv0bisjJ8JwZxfUrIMzU9lR0A+pnvoBl2SY4=";
   };
 
   build-system = [
@@ -66,6 +65,7 @@ buildPythonPackage rec {
     libwebp
     pkgs.lz4
     openjpeg
+    openjph
     xz # liblzma
     zlib
     pkgs.zstd
@@ -82,7 +82,23 @@ buildPythonPackage rec {
   '';
 
   nativeCheckInputs = [
+    pytest-run-parallel
     pytestCheckHook
+  ];
+
+  preCheck = ''
+    # import from $out
+    rm -r imagecodecs
+  '';
+
+  disabledTests = [
+    # alpha channel not supported by codec
+    "jpeg8-rgba"
+    "jpeg8-uint8-rgba"
+    # lossless mode not supported by legacy JPEG codec
+    "test_imread_imwrite"
+    # we don't package liblzf
+    "test_lzf_exceptions"
   ];
 
   pythonImportsCheck = [
@@ -92,8 +108,8 @@ buildPythonPackage rec {
   meta = {
     description = "Image transformation, compression, and decompression codecs";
     homepage = "https://github.com/cgohlke/imagecodecs";
-    changelog = "https://github.com/cgohlke/imagecodecs/blob/${src.tag}/CHANGES.rst";
+    changelog = "https://github.com/cgohlke/imagecodecs/blob/${finalAttrs.src.tag}/CHANGES.rst";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ yzx9 ];
   };
-}
+})

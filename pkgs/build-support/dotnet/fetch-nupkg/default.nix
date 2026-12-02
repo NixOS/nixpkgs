@@ -7,7 +7,8 @@
   patchNupkgs,
   nugetPackageHook,
   callPackage,
-  overrides ? callPackage ./overrides.nix { },
+  allowSdkPackages ? false,
+  overrides ? callPackage ./overrides.nix { inherit allowSdkPackages; },
 }:
 lib.makeOverridable (
   {
@@ -65,7 +66,7 @@ lib.makeOverridable (
         dir=$out/share/nuget/packages/${lib.toLower pname}/${lib.toLower version}
         mkdir -p $dir
         cp -r . $dir
-        echo {} > "$dir"/.nupkg.metadata
+        createNupkgMetadata "$dir"
 
         runHook postInstall
       '';

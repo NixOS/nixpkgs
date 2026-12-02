@@ -1,23 +1,29 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
-  pkgsCross,
+  rustPlatform,
+  pkgsStatic,
+  rust-jemalloc-sys,
 }:
-let
-  inherit (pkgsCross.musl64) rustPlatform;
-in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nnd";
-  version = "0.70";
+  version = "0.80";
 
   src = fetchFromGitHub {
     owner = "al13n321";
     repo = "nnd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I6eMkPd41gzJ1ox+h6iujXgZyzHa3yiuCAuKVqvKkD8=";
+    hash = "sha256-Alu/N7/gGoGr6qjY6KTo0sVRQEnWB6qeRLaoLO90eQw=";
   };
 
-  cargoHash = "sha256-2rlI0O9hgL13VV+AxFOJ9HoS9EOjZYyI7lfEBhTvNqg=";
+  cargoHash = "sha256-p3BbXKrTo3ggNGXorVwhANcm6NRzik69jHwn7cM5S1s=";
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isStatic [
+    rust-jemalloc-sys
+  ];
+
+  passthru.tests.static = pkgsStatic.nnd;
 
   meta = {
     description = "Debugger for Linux";

@@ -8,16 +8,16 @@
   psutil,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "adb-enhanced";
-  version = "2.8.0";
+  version = "2.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ashishb";
     repo = "adb-enhanced";
-    tag = version;
-    hash = "sha256-YuQgz3WeN50hg/IgdoNV61St9gpu6lcgFfKCfI/ENl0=";
+    tag = finalAttrs.version;
+    hash = "sha256-RKMF2Cn3wd5p3SdC22BO5AeINaq8u3+1t+3QkXYjbpE=";
   };
 
   build-system = [ setuptools ];
@@ -29,7 +29,7 @@ buildPythonPackage rec {
 
   postPatch = ''
     substituteInPlace adbe/adb_enhanced.py \
-      --replace-fail "cmd = 'java" "cmd = '${jdk11}/bin/java"
+      --replace-fail "f\"java" "f\"${lib.getExe jdk11}"
   '';
 
   # Disable tests because they require a dedicated Android emulator
@@ -48,4 +48,4 @@ buildPythonPackage rec {
     maintainers = with lib.maintainers; [ vtuan10 ];
     mainProgram = "adbe";
   };
-}
+})

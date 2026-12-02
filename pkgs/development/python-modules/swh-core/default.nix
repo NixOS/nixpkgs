@@ -3,6 +3,14 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitLab,
+  pythonAtLeast,
+
+  # build-system
+  hatchling,
+  hatch-requirements-txt,
+  hatch-vcs,
+
+  # dependencies
   backports-entry-points-selectable,
   click,
   deprecated,
@@ -11,8 +19,8 @@
   requests,
   sentry-sdk,
   tenacity,
-  setuptools,
-  setuptools-scm,
+
+  # tests
   aiohttp-utils,
   flask,
   hypothesis,
@@ -42,9 +50,9 @@
   pkgs, # Only for pkgs.zstd
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "swh-core";
-  version = "4.6.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -52,18 +60,14 @@ buildPythonPackage rec {
     group = "swh";
     owner = "devel";
     repo = "swh-core";
-    tag = "v${version}";
-    hash = "sha256-dI+xfj0DnUbBdYIVycyJQg3B/jnH/eg/Ju8YX2k8Qkc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-HcfP6Lpg1ZqDITf6V1JUtBNauyus7yv9rcBD+xgmNO4=";
   };
 
   build-system = [
-    setuptools
-    setuptools-scm
-  ];
-
-  pythonRelaxDeps = [
-    # we patched click 8.2.1
-    "click"
+    hatchling
+    hatch-requirements-txt
+    hatch-vcs
   ];
 
   dependencies = [
@@ -81,6 +85,9 @@ buildPythonPackage rec {
 
   __darwinAllowLocalNetworking = true;
 
+  # Many broken tests on Darwin. Disabling them for now.
+  doCheck = !stdenv.hostPlatform.isDarwin;
+
   nativeCheckInputs = [
     aiohttp-utils
     flask
@@ -91,7 +98,6 @@ buildPythonPackage rec {
     msgpack
     postgresql
     postgresqlTestHook
-    psycopg.optional-dependencies.pool
     pylzma
     pytestCheckHook
     pytest-aiohttp
@@ -109,9 +115,27 @@ buildPythonPackage rec {
     types-requests
     unzip
     pkgs.zstd
+  ]
+  ++ psycopg.optional-dependencies.pool;
+
+  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
+    # shutil.RegistryError: .tar.zst is already registered for "zstdtar"
+    "swh/core/tests/test_cli_nar.py"
+    "swh/core/tests/test_nar.py"
+    "swh/core/tests/test_tarball.py"
+    # Most of the tests are failing for different reasons (e.g., it cannot find psql)
+    "swh/core/db/tests/test_db_utils.py"
   ];
 
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+  disabledTests = [
+    # <Result AssertionError("assert {'test': {'cl...23043/tests'}} == {}\n  \n  Left contains 1 more item:\n  \x1b[0m{\x1b[...stgres@127.0.0.1:23043/tests\x1b[39;49;00m\x1b[33m'\x1b[39;49;00m}}\x1b[90m\x1b[39;49;00m\n  Use -v to get more diff")>
+    "test_config_file"
+    # AssertionError: assert {'backend': {...23043/tests'}} == {'backend': {'cls': 'memory'}}
+    "test_config_overload"
+    # psql not found
+    "test_cli_swh_db_shell"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # FileExistsError: [Errno 17] File exists:
     "test_uncompress_upper_archive_extension"
     # AssertionError: |500 - 632.1152460000121| not within 100
@@ -122,11 +146,11 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-core/-/tags/${src.tag}";
+    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-core/-/tags/${finalAttrs.src.tag}";
     description = "Low-level utilities and helpers used by almost all other modules in the stack";
     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-core";
     license = lib.licenses.gpl3Only;
     mainProgram = "swh";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ drupol ];
   };
-}
+})

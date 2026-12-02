@@ -8,13 +8,13 @@
 
 buildPythonPackage rec {
   pname = "llama-index-readers-txtai";
-  version = "0.4.1";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_readers_txtai";
     inherit version;
-    hash = "sha256-GMloD+eqjYdMCqFM03NhdKjN9bMHqIdZYORA1OtWd/0=";
+    hash = "sha256-35UmkaPfdQWT6AmZ2H+5Ka8bzlzhYTRVBoAc8E10QgI=";
   };
 
   build-system = [ hatchling ];

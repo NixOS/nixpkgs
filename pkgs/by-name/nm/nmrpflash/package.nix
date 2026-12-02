@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nmrpflash";
-  version = "0.9.26";
+  version = "0.9.28";
 
   src = fetchFromGitHub {
     owner = "jclehner";
     repo = "nmrpflash";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-I+6bZtiwR1DbZ8ykIBVBqo1LdQftUaU301aMh01StqU=";
+    hash = "sha256-sT6sYJf4kPdflQm0Op4yKqu/mBNO+pGILzsF9mfEe/Q=";
   };
 
   nativeBuildInputs = [ pkg-config ];

@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "hardhat-solidity";
     publisher = "nomicfoundation";
-    version = "0.8.26";
-    hash = "sha256-AXiGdUjoFl0R41bRJeGc1Gqs/O6foDwqiH2MmkKxhdo=";
+    version = "0.9.3";
+    hash = "sha256-NEajeVWe4CbHKTigyEpIYqLF5PhDnB2UMmGdelctHoE=";
   };
 
   meta = {

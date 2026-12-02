@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "highdicom";
-  version = "0.27.0";
+  version = "0.29.0";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "MGHComputationalPathology";
+    owner = "ImagingDataCommons";
     repo = "highdicom";
     tag = "v${version}";
-    hash = "sha256-Tfy7u5MVapRE24CZLFzTnYChnH9JJ9V7FuUhDoktBFc=";
+    hash = "sha256-m1Es8kKM7Mjv0mJAxUsXHqbGt3sxRaJ7jOto/s0jhQg=";
   };
 
   build-system = [
@@ -68,7 +68,7 @@ buildPythonPackage rec {
   meta = {
     description = "High-level DICOM abstractions for Python";
     homepage = "https://highdicom.readthedocs.io";
-    changelog = "https://github.com/ImagingDataCommons/highdicom/releases/tag/v${version}";
+    changelog = "https://github.com/ImagingDataCommons/highdicom/releases/tag/${src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ bcdarwin ];
   };

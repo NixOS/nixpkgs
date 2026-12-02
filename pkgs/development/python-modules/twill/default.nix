@@ -11,14 +11,14 @@
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "twill";
-  version = "3.3.1";
+  version = "3.4.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-/ZT5ntn7YMafrD9/rWaOvROKo+CGFKSldG9jjH/eR0Q=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-wG1py+No7OQ8dfM93EOalot6gdB9bN4DsLinfq74dcs=";
   };
 
   pythonRelaxDeps = [ "lxml" ];
@@ -47,8 +47,8 @@ buildPythonPackage rec {
   meta = {
     description = "Simple scripting language for Web browsing";
     homepage = "https://twill-tools.github.io/twill/";
-    changelog = "https://github.com/twill-tools/twill/releases/tag/v${version}";
+    changelog = "https://github.com/twill-tools/twill/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ mic92 ];
   };
-}
+})

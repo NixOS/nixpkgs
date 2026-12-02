@@ -1,52 +1,46 @@
 {
+  # Nix helpers
+  fetchFromGitLab,
   lib,
+  nixosTests,
+  replaceVars,
+  runtimeShell,
+  stdenv,
+  writeScript,
+  writeShellApplication,
+
+  # Build and runtime dependencies
   bash,
   bash-completion,
-  bridge-utils,
-  coreutils,
   curl,
-  darwin,
-  dbus,
-  dnsmasq,
   docutils,
-  fetchFromGitLab,
   gettext,
   glib,
   gnutls,
-  iproute2,
-  iptables,
-  libgcrypt,
+  json_c,
+  libiscsi,
   libpcap,
+  libssh2,
   libtasn1,
   libxml2,
   libxslt,
   makeWrapper,
   meson,
-  nftables,
   ninja,
-  openssh,
+  openiscsi,
   perl,
-  perlPackages,
-  polkit,
   pkg-config,
-  pmutils,
   python3,
   readline,
   rpcsvc-proto,
-  stdenv,
-  replaceVars,
-  xhtml1,
-  json_c,
-  writeScript,
-  nixosTests,
 
-  # Linux
+  # Build and runtime dependencies, Linux
   acl ? null,
   attr ? null,
   audit ? null,
-  dmidecode ? null,
+  ceph,
   fuse3 ? null,
-  kmod ? null,
+  glusterfs,
   libapparmor ? null,
   libcap_ng ? null,
   libnl ? null,
@@ -54,28 +48,41 @@
   libtirpc ? null,
   lvm2 ? null,
   numactl ? null,
-  numad ? null,
   parted ? null,
   systemd ? null,
   util-linux ? null,
+  xen,
+  zfs,
 
-  # Darwin
-  gmp,
+  # Build and runtime dependencies, Darwin
+  darwin,
   libiconv,
+
+  # Runtime dependencies
+  dnsmasq,
+
+  # Runtime dependencies, Linux
+  coreutils,
+  dmidecode ? null,
+  iproute2,
+  iptables,
+  kmod ? null,
+  nftables,
+  numad ? null,
+  openssh,
+  passt,
+  pmutils,
+  polkit,
+
+  # Runtime dependencies, Darwin
   qemu,
 
   # Options
   enableCeph ? false,
-  ceph,
   enableGlusterfs ? false,
-  glusterfs,
   enableIscsi ? false,
-  openiscsi,
-  libiscsi,
   enableXen ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
-  xen,
   enableZfs ? stdenv.hostPlatform.isLinux,
-  zfs,
 }:
 
 let
@@ -85,7 +92,6 @@ let
       dnsmasq
     ]
     ++ lib.optionals isLinux [
-      bridge-utils
       dmidecode
       dnsmasq
       iproute2
@@ -96,8 +102,10 @@ let
       numactl
       numad
       openssh
+      passt
       pmutils
       systemd
+      util-linux
     ]
     ++ lib.optionals enableIscsi [
       libiscsi
@@ -117,14 +125,14 @@ assert enableZfs -> isLinux;
 stdenv.mkDerivation rec {
   pname = "libvirt";
   # if you update, also bump <nixpkgs/pkgs/development/python-modules/libvirt/default.nix> and SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
-  version = "11.7.0";
+  version = "12.8.0";
 
   src = fetchFromGitLab {
     owner = "libvirt";
     repo = "libvirt";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-BLPuqKvKW3wk4ij8ag4V4odgzZXGfn7692gkeJ03xZw=";
+    hash = "sha256-eN03AyrtLp0+vhqwzpHOyY6MeHOU3J0SNGM+MN2w4eI=";
   };
 
   patches = [
@@ -146,17 +154,6 @@ stdenv.mkDerivation rec {
 
   ''
   + lib.optionalString isLinux ''
-    for binary in mount umount mkfs; do
-      substituteInPlace meson.build \
-        --replace "find_program('$binary'" "find_program('${lib.getBin util-linux}/bin/$binary'"
-    done
-
-  ''
-  + ''
-    substituteInPlace meson.build \
-      --replace "'dbus-daemon'," "'${lib.getBin dbus}/bin/dbus-daemon',"
-  ''
-  + lib.optionalString isLinux ''
     sed -i 's,define PARTED "parted",define PARTED "${parted}/bin/parted",' \
       src/storage/storage_backend_disk.c \
       src/storage/storage_util.c
@@ -165,6 +162,7 @@ stdenv.mkDerivation rec {
     # Darwin doesn’t support -fsemantic-interposition, but the problem doesn’t seem to affect Mach-O.
     # See https://gitlab.com/libvirt/libvirt/-/merge_requests/235
     sed -i "s/not supported_cc_flags.contains('-fsemantic-interposition')/false/" meson.build
+    sed -i '/qemucapabilitiestest/d' tests/meson.build
     sed -i '/qemufirmwaretest/d' tests/meson.build
     sed -i '/qemuhotplugtest/d' tests/meson.build
     sed -i '/qemuvhostusertest/d' tests/meson.build
@@ -179,7 +177,23 @@ stdenv.mkDerivation rec {
     sed -i '/libxlxml2domconfigtest/d' tests/meson.build
     substituteInPlace src/libxl/libxl_capabilities.h \
      --replace-fail /usr/lib/xen ${xen}/libexec/xen
-  '';
+  ''
+  + lib.optionalString isLinux (
+    let
+      script = writeShellApplication {
+        name = "virt-secret-init-encryption-sh";
+        runtimeInputs = [
+          coreutils
+          systemd
+        ];
+        text = ''exec ${runtimeShell} "$@"'';
+      };
+    in
+    ''
+      substituteInPlace src/secret/virt-secret-init-encryption.service.in \
+        --replace-fail /usr/bin/sh ${lib.getExe script}
+    ''
+  );
 
   strictDeps = true;
 
@@ -193,7 +207,6 @@ stdenv.mkDerivation rec {
     ninja
     pkg-config
     perl
-    perlPackages.XMLXPath
   ]
   ++ lib.optional (!isDarwin) rpcsvc-proto
   # NOTE: needed for rpcgen
@@ -203,16 +216,14 @@ stdenv.mkDerivation rec {
     bash
     bash-completion
     curl
-    dbus
     glib
     gnutls
-    libgcrypt
     libpcap
+    libssh2
     libtasn1
     libxml2
     python3
     readline
-    xhtml1
     json_c
   ]
   ++ lib.optionals isLinux [
@@ -227,15 +238,11 @@ stdenv.mkDerivation rec {
     libtirpc
     lvm2
     numactl
-    numad
     parted
     systemd
     util-linux
   ]
-  ++ lib.optionals isDarwin [
-    gmp
-    libiconv
-  ]
+  ++ lib.optionals isDarwin [ libiconv ]
   ++ lib.optionals enableCeph [ ceph ]
   ++ lib.optionals enableGlusterfs [ glusterfs ]
   ++ lib.optionals enableIscsi [
@@ -329,6 +336,7 @@ stdenv.mkDerivation rec {
       (feat "tests" true)
       (feat "udev" isLinux)
       (feat "json_c" true)
+      (feat "libvirtd" true)
 
       (driver "ch" (isLinux && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64)))
       (driver "esx" true)
@@ -398,7 +406,7 @@ stdenv.mkDerivation rec {
     libvirtVersion=$(curl https://gitlab.com/api/v4/projects/192693/repository/tags | jq -r '.[].name|select(. | contains("rc") | not)' | head -n1 | sed "s/v//g")
     sysvirtVersion=$(curl https://gitlab.com/api/v4/projects/192677/repository/tags | jq -r '.[].name|select(. | contains("rc") | not)' | head -n1 | sed "s/v//g")
     update-source-version ${pname} "$libvirtVersion"
-    update-source-version python3Packages.${pname} "$libvirtVersion"
+    update-source-version python3Packages.libvirt-python "$libvirtVersion"
     update-source-version perlPackages.SysVirt "$sysvirtVersion" --file="pkgs/top-level/perl-packages.nix"
   '';
 

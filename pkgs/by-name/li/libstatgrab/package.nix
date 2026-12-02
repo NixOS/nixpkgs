@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://www.i-scream.org/libstatgrab/";
     description = "Library that provides cross platforms access to statistics about the running system";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.ameer ];
     license = lib.licenses.gpl2;
     platforms = lib.platforms.unix;
   };

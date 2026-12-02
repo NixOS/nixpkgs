@@ -1,13 +1,18 @@
 {
+  lib,
   rustPlatform,
   testers,
+  hwdata,
+  pkg-config,
   libdrm,
+  libglvnd,
+  vulkan-loader,
   coolercontrol,
   runtimeShell,
   addDriverRunpath,
   python3Packages,
   liquidctl,
-  protobuf,
+  which,
 }:
 
 {
@@ -21,12 +26,17 @@ rustPlatform.buildRustPackage {
   inherit version src;
   sourceRoot = "${src.name}/coolercontrold";
 
-  cargoHash = "sha256-5YYodScAAs6ERVbj+irvyNS9IOkVaBHR4DCXTrrtyVI=";
+  cargoHash = "sha256-2RJ1ZDQJ+j0sUhGaqEisiA3H3wEiz9l4CEYxzO6ktLg=";
 
-  buildInputs = [ libdrm ];
+  buildInputs = [
+    hwdata
+    libdrm
+    libglvnd
+    vulkan-loader
+  ];
 
   nativeBuildInputs = [
-    protobuf
+    pkg-config
     addDriverRunpath
     python3Packages.wrapPython
   ];
@@ -39,8 +49,8 @@ rustPlatform.buildRustPackage {
     cp -R ${coolercontrol.coolercontrol-ui-data}/* resources/app/
 
     # Hardcode a shell
-    substituteInPlace src/repositories/utils.rs \
-      --replace-fail 'Command::new("sh")' 'Command::new("${runtimeShell}")'
+    substituteInPlace cc-detect/src/shell_command.rs \
+      --replace-fail 'SHELL: &str = "/bin/sh"' 'SHELL: &str = "${runtimeShell}"'
   '';
 
   postInstall = ''
@@ -52,8 +62,21 @@ rustPlatform.buildRustPackage {
   postFixup = ''
     addDriverRunpath "$out/bin/coolercontrold"
 
+    patchelf --add-rpath ${
+      lib.strings.makeLibraryPath [
+        # could instead patch out dynamic_loading for libdrm_amdgpu_sys in daemon/Cargo.toml,
+        # but we have to add other libraries to the search path anyway
+        libdrm
+
+        # Finding GPUs for stress-testing
+        libglvnd
+        vulkan-loader
+      ]
+    } $out/bin/coolercontrold
+
     buildPythonPath "''${pythonPath[*]}"
     wrapProgram "$out/bin/coolercontrold" \
+      --prefix PATH : ${lib.makeBinPath [ which ]} \
       --prefix PATH : $program_PATH \
       --prefix PYTHONPATH : $program_PYTHONPATH
   '';

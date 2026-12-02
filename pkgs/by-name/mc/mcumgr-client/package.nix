@@ -5,27 +5,31 @@
   nix-update-script,
   pkg-config,
   udev,
+  dbus,
   stdenv,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mcumgr-client";
-  version = "0.0.8";
+  version = "0.1.0";
 
   src = fetchFromGitHub {
     owner = "vouch-opensource";
     repo = "mcumgr-client";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-adUAoFNNVsKoVFb9BJrjZiQj7ZdsqzbY4rTURS185zU=";
+    hash = "sha256-NFoG/6gZhAsHcf3tdDZ4D8tbWvBOUZpQkDmtOQmvKuI=";
   };
 
-  cargoHash = "sha256-+n+Z/o+DvP2ltos8DP8nTyKbn/Zr3ln6cLyKJ+yWm1M=";
+  cargoHash = "sha256-RVc9N/jVCWrgbdpKF9iuKbhUxi5sq7j6Pg+z0tJSSlE=";
 
   passthru.updateScript = nix-update-script { };
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ udev ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    dbus
+    udev
+  ];
 
   meta = {
     description = "Client for mcumgr commands";

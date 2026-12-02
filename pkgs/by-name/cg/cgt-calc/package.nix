@@ -1,59 +1,55 @@
 {
   lib,
   fetchFromGitHub,
-  fetchpatch,
   python3Packages,
-  withTeXLive ? true,
-  texliveSmall,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cgt-calc";
-  version = "1.14.0";
+  version = "4.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "KapJI";
+    owner = "cgt-calc";
     repo = "capital-gains-calculator";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-6iOlDNlpfCrbRCxEJsRYw6zqOehv/buVN+iU6J6CtIk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Np7MirDbrUzfgIva+IP7WMyXrqfhU6gQWTrhYhA+xvo=";
   };
 
   patches = [
-    # https://github.com/KapJI/capital-gains-calculator/pull/715
-    (fetchpatch {
-      url = "https://github.com/KapJI/capital-gains-calculator/commit/ec7155c1256b876d5906a3885656489e9fdd798c.patch";
-      hash = "sha256-pfGHSKuDRF0T1hP7kpRC285limd1voqLXcXCP7mAD3s=";
-    })
-  ];
-
-  pythonRelaxDeps = [
-    "defusedxml"
   ];
 
   build-system = with python3Packages; [
-    poetry-core
+    hatchling
   ];
 
   dependencies = with python3Packages; [
+    colorama
     defusedxml
+    hatch-vcs
+    iso4217parse
     jinja2
+    openpyxl
     pandas
-    requests
+    pdfplumber
     pyrate-limiter
+    requests
+    setuptools-scm
+    shtab
     types-requests
+    typst
+    xlrd
     yfinance
   ];
 
-  makeWrapperArgs = lib.optionals withTeXLive [
-    "--prefix"
-    "PATH"
-    ":"
-    "${lib.getBin texliveSmall}/bin"
+  pythonRelaxDeps = [
+    "pandas"
+    "shtab"
+    "yfinance"
   ];
 
   meta = {
     description = "UK capital gains tax calculator";
-    homepage = "https://github.com/KapJI/capital-gains-calculator";
+    homepage = "https://github.com/cgt-calc/capital-gains-calculator";
     license = lib.licenses.mit;
     mainProgram = "cgt-calc";
     maintainers = with lib.maintainers; [ ambroisie ];

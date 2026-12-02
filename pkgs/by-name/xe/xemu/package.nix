@@ -1,7 +1,7 @@
 {
   lib,
-  SDL2,
-  SDL2_image,
+  sdl3,
+  sdl3-image,
   fetchFromGitHub,
   gettext,
   git,
@@ -30,17 +30,23 @@
   cacert,
   darwin,
   desktopToDarwinBundle,
+  callPackage,
+  xxhash,
+  tomlplusplus,
 }:
 
+let
+  dsp56300 = callPackage ./dsp56300.nix { };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xemu";
-  version = "0.8.133";
+  version = "0.8.139";
 
   src = fetchFromGitHub {
     owner = "xemu-project";
     repo = "xemu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S66DiwTx09Hx5jt2aX6D+YndsbY39qmIkGl/uViori4=";
+    hash = "sha256-/oOUjR7Yc6JkTW4Mia49g1jjOtaku/s0fS/cG8wvZws=";
 
     nativeBuildInputs = [
       git
@@ -53,13 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
 
       meson subprojects download \
         SPIRV-Reflect VulkanMemoryAllocator berkeley-softfloat-3 berkeley-testfloat-3 genconfig glslang imgui \
-        implot json keycodemapdb nv2a_vsh_cpu tomlplusplus volk xxhash || true
+        implot keycodemapdb nlohmann_json nv2a_vsh_cpu volk || true
       find subprojects -type d -name .git -prune -execdir rm -r {} +
     '';
   };
-  __structuredAttrs = false;
+  __structuredAttrs = true;
   nativeBuildInputs = [
-    SDL2
     meson
     cmake
     ninja
@@ -79,12 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
   ]);
 
   buildInputs = [
-    SDL2
-    SDL2_image
+    sdl3
+    sdl3-image
     gettext
     glib
     gtk3
     curl
+    dsp56300
     libepoxy
     libpcap
     libsamplerate
@@ -92,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     vulkan-headers
     vulkan-loader
+    xxhash
+    tomlplusplus
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libdrm
@@ -103,13 +111,12 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-strip"
     "--target-list=i386-softmmu"
     "--disable-werror"
+    "--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # As seen in the official build script ($src/build.sh)
     "--disable-cocoa"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    "--enable-hvf"
+    "-Wno-implicit-function-declaration"
   ];
 
   buildFlags = [ "qemu-system-i386" ];
@@ -128,15 +135,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace ./scripts/xemu-version.sh \
       --replace-fail 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
+
+    substituteInPlace subprojects/volk/volk.c \
+      --replace-fail 'libvulkan.so' '${lib.getLib vulkan-loader}/lib/libvulkan.so'
   '';
 
   preConfigure = ''
-    configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    configureFlagsArray+=("-Wno-implicit-function-declaration")
-  ''
-  + ''
     # When the data below can't be obtained through git, the build process tries
     # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
     echo '${finalAttrs.version}' > XEMU_VERSION
@@ -144,17 +148,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   preBuild = ''
     cd build
-    substituteInPlace ./build.ninja --replace /usr/bin/env $(which env)
   '';
 
-  postBuild =
-    lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-      # Needed for HVF acceleration
-      codesign --entitlements $src/accel/hvf/entitlements.plist -f -s - qemu-system-i386-unsigned
-    ''
-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-      mv qemu-system-i386-unsigned qemu-system-i386
-    '';
+  postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mv qemu-system-i386-unsigned qemu-system-i386
+  '';
 
   installPhase = ''
     runHook preInstall
@@ -172,6 +170,8 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru = { inherit dsp56300; };
+
   meta = {
     homepage = "https://xemu.app/";
     description = "Original Xbox emulator";
@@ -184,8 +184,8 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     mainProgram = "xemu";
     maintainers = with lib.maintainers; [
+      iedame
       marcin-serwin
-      matteopacini
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };

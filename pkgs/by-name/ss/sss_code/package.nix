@@ -4,6 +4,8 @@
   pkg-config,
   fontconfig,
   libiconv,
+  writableTmpDirAsHomeHook,
+  oniguruma,
   stdenv,
   libxcb,
   lib,
@@ -27,12 +29,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "sss_code"
   ];
 
-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.buildPlatform.isDarwin [ libiconv ];
+  nativeBuildInputs = [
+    pkg-config
+  ]
+  ++ lib.optionals stdenv.buildPlatform.isDarwin [
+    libiconv
+  ]
+  ++ lib.optionals stdenv.cc.isClang [
+    writableTmpDirAsHomeHook
+  ];
 
   buildInputs = [
     fontconfig
     libxcb
+    oniguruma
   ];
+
+  env = {
+    RUSTONIG_SYSTEM_LIBONIG = true;
+  };
 
   doCheck = false;
 
@@ -40,10 +55,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Libraries and tools for building screenshots in a high-performance image format";
     mainProgram = "sss_code";
     homepage = "https://github.com/SergioRibera/sss";
-    license = with lib.licenses; [
-      asl20
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        asl20
+        mit
+      ];
     maintainers = with lib.maintainers; [ krovuxdev ];
   };
 })

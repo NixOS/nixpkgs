@@ -17,6 +17,7 @@
   withBlas ? true,
   withNtl ? !ntl.meta.broken,
   withGc ? false,
+  withStatic ? false,
 }:
 
 assert
@@ -25,19 +26,12 @@ assert
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "flint";
-  version = "3.4.0";
+  version = "3.6.0";
 
   src = fetchurl {
     url = "https://flintlib.org/download/flint-${finalAttrs.version}.tar.gz";
-    hash = "sha256-lJdnmATerZJuOv/rjUxYc50cdoTWDCwSgnVQ0o5FSjM=";
+    hash = "sha256-uV4sd5L17qShyNLULECYQ0dWgy5XoJSyletd/cm0w2s=";
   };
-
-  patches = [
-    # Remove once/if https://github.com/flintlib/flint/pull/2411 is merged
-    # Required or else during the check phase the build fails while
-    # linking a test due to duplicate symbol errors
-    ./checkPhase.patch
-  ];
 
   strictDeps = true;
   nativeBuildInputs = [
@@ -86,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withGc [
     "--with-gc=${boehmgc}"
+  ]
+  ++ lib.optionals withStatic [
+    "--enable-static"
+    "--disable-shared"
   ];
 
   enableParallelBuilding = true;
@@ -95,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Fast Library for Number Theory";
     license = lib.licenses.lgpl3Plus;
-    maintainers = [ lib.maintainers.smasher164 ];
+    maintainers = [
+      lib.maintainers.smasher164
+      lib.maintainers.wegank
+    ];
     teams = [ lib.teams.sage ];
     platforms = lib.platforms.all;
     homepage = "https://www.flintlib.org/";

@@ -12,15 +12,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-backend-elasticsearch";
-  version = "2.0.2";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-elasticsearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QRG+fsy4AGKPv5WoquFVYXsb39XABwgDJD4EgLiRVdg=";
+    hash = "sha256-47jvbbgCtsJC8q7rZVLyZNL77/fcwyQzBup9HVUNY8g=";
   };
+
+  pythonRelaxDeps = [ "pysigma" ];
 
   build-system = [ poetry-core ];
 
@@ -33,10 +35,10 @@ buildPythonPackage (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
 
-  # Starting with 2.0.0 all tests require network access
+  # All tests require network access
   doCheck = false;
 
-  #pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
+  pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
 
   meta = {
     description = "Library to support Elasticsearch for pySigma";

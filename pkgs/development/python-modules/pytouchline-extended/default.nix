@@ -9,21 +9,21 @@
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pytouchline-extended";
-  version = "1.0.2";
+  version = "1.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "brondum";
     repo = "pytouchline";
-    tag = version;
-    hash = "sha256-7F8VeLrMgo54LQWG4BzxL6EgvthssAjUO65HSkXd2sk=";
+    tag = finalAttrs.version;
+    hash = "sha256-96kdzMwMVm2mxdVjofolJSriyDznaniw/1AinDC5bGE=";
   };
 
   postPatch = ''
     substituteInPlace setup.py \
-      --replace-fail '$GITHUB_REF_NAME' '${version}'
+      --replace-fail '$GITHUB_REF_NAME' '${finalAttrs.version}'
   '';
 
   build-system = [ setuptools ];
@@ -41,10 +41,10 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/brondum/pytouchline/releases/tag/${src.tag}";
+    changelog = "https://github.com/brondum/pytouchline/releases/tag/${finalAttrs.src.tag}";
     description = "Roth Touchline interface library";
     homepage = "https://github.com/brondum/pytouchline";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})

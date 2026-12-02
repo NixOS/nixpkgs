@@ -2,92 +2,79 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  cacert,
   groff,
   less,
   nix-update-script,
-  testers,
-  awscli,
+  versionCheckHook,
 }:
 
-let
-  self = python3Packages.buildPythonApplication rec {
-    pname = "awscli";
-    # N.B: if you change this, change botocore and boto3 to a matching version too
-    # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
-    version = "1.44.21";
-    pyproject = true;
+python3Packages.buildPythonApplication (finalAttrs: {
+  pname = "awscli";
+  version = "1.46.1";
+  pyproject = true;
 
-    src = fetchFromGitHub {
-      owner = "aws";
-      repo = "aws-cli";
-      tag = version;
-      hash = "sha256-yQFK1YjehmACZGMXfMQLc5OiiIGDO08OtwFSpaRyi58=";
-    };
+  src = fetchFromGitHub {
+    owner = "aws";
+    repo = "aws-cli";
+    tag = finalAttrs.version;
+    hash = "sha256-qA4FOgzulvGDQoCDeooID/A7ASfVi25NJayOxTc6wqo=";
+  };
 
-    pythonRelaxDeps = [
-      # botocore must not be relaxed
-      "docutils"
-      "rsa"
-    ];
+  postPatch = ''
+    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
+  '';
 
-    build-system = with python3Packages; [
-      setuptools
-    ];
+  pythonRelaxDeps = [
+    "docutils"
+    "rsa"
+  ];
 
-    dependencies = with python3Packages; [
-      botocore
-      docutils
-      s3transfer
-      pyyaml
-      colorama
-      rsa
+  build-system = with python3Packages; [
+    setuptools
+  ];
 
-      groff
-      less
-    ];
+  dependencies = with python3Packages; [
+    docutils
+    jmespath
+    python-dateutil
+    urllib3
+    pyyaml
+    colorama
+    rsa
 
-    postInstall = ''
-      mkdir -p $out/share/bash-completion/completions
-      echo "complete -C $out/bin/aws_completer aws" > $out/share/bash-completion/completions/awscli
+    groff
+    less
+  ];
 
-      mkdir -p $out/share/zsh/site-functions
-      mv $out/bin/aws_zsh_completer.sh $out/share/zsh/site-functions
+  postInstall = ''
+    mkdir -p $out/share/bash-completion/completions
+    echo "complete -C $out/bin/aws_completer aws" > $out/share/bash-completion/completions/awscli
 
-      rm $out/bin/aws.cmd
-    '';
+    mkdir -p $out/share/zsh/site-functions
+    mv $out/bin/aws_zsh_completer.sh $out/share/zsh/site-functions
 
-    doInstallCheck = true;
+    rm $out/bin/aws.cmd
+  '';
 
-    installCheckPhase = ''
-      runHook preInstallCheck
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
 
-      $out/bin/aws --version | grep "${python3Packages.botocore.version}"
-      $out/bin/aws --version | grep "${version}"
+  passthru = {
+    inherit (python3Packages) python; # for aws_shell
+  };
 
-      runHook postInstallCheck
-    '';
-
-    passthru = {
-      python = python3Packages.python; # for aws_shell
-      updateScript = nix-update-script {
-        extraArgs = [ "--version=skip" ];
-      };
-      tests.version = testers.testVersion {
-        package = awscli;
-        command = "aws --version";
-        inherit version;
-      };
-    };
-
-    meta = {
-      homepage = "https://aws.amazon.com/cli/";
-      changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
-      description = "Unified tool to manage your AWS services";
-      license = lib.licenses.asl20;
-      mainProgram = "aws";
-      maintainers = with lib.maintainers; [ anthonyroussel ];
+  meta = {
+    homepage = "https://aws.amazon.com/cli/";
+    changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+    description = "Unified tool to manage your AWS services (AWS CLI v1)";
+    license = lib.licenses.asl20;
+    mainProgram = "aws";
+    maintainers = with lib.maintainers; [ anthonyroussel ];
+    problems.removal = {
+      message = "AWS CLI v1 (`awscli`) is deprecated and will be removed from Nixpkgs 27.05. Please switch to `awscli2`.";
+      urls = [ "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement" ];
     };
   };
-in
-assert self ? pythonRelaxDeps -> !(lib.elem "botocore" self.pythonRelaxDeps);
-self
+})

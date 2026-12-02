@@ -18,6 +18,7 @@
   killall,
   libidn2,
   locale,
+  logrotate,
   ncurses,
   netcat,
   net-tools,
@@ -30,15 +31,15 @@
   stateDir ? "/etc/pihole",
 }:
 
-(resholve.mkDerivation rec {
+(resholve.mkDerivation (finalAttrs: {
   pname = "pihole";
-  version = "6.1.4";
+  version = "6.6";
 
   src = fetchFromGitHub {
     owner = "pi-hole";
     repo = "pi-hole";
-    tag = "v${version}";
-    hash = "sha256-2B2GUJKt4jHEjQLBx96FRuHpnLCTzE4UPDaeQvnDONc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-qc/RoC1X/ELvZk6sEEY8Hncl2RstzpniZb10Uyzm9Gw=";
   };
 
   patches = [
@@ -61,11 +62,11 @@
     install -Dm 555 -t $out/bin pihole
     install -Dm 555 -t $scriptsDir/advanced/Scripts gravity.sh
 
-    # The installation script is sourced by advanced/Scripts/piholeARPTable.sh etc
+    # The installation script is sourced by advanced/Scripts/piholeDebug.sh etc
     cp --parents -r -t $scriptsDir/ 'automated install/' advanced/{Scripts,Templates}/
 
     installShellCompletion --bash --name pihole.bash \
-      advanced/bash-completion/pihole
+      advanced/bash-completion/pihole.bash
 
     runHook postInstall
   '';
@@ -86,10 +87,10 @@
           "${relativeScripts}/database_migration/gravity-db.sh"
           "${relativeScripts}/gravity.sh"
           "${relativeScripts}/list.sh"
-          "${relativeScripts}/piholeARPTable.sh"
           "${relativeScripts}/piholeCheckout.sh"
           "${relativeScripts}/piholeDebug.sh"
           "${relativeScripts}/piholeLogFlush.sh"
+          "${relativeScripts}/piholeNetworkFlush.sh"
           "${relativeScripts}/query.sh"
           "${relativeScripts}/update.sh"
           "${relativeScripts}/updatecheck.sh"
@@ -115,9 +116,10 @@
         killall
         libidn2
         locale
+        logrotate
         ncurses
-        netcat
         net-tools
+        netcat
         pihole-ftl
         procps
         sqlite
@@ -129,6 +131,7 @@
           "/etc/os-release"
           "/etc/pihole/versions"
           "/etc/pihole/setupVars.conf"
+          "/opt/pihole/utils.sh"
         ];
         external = [
           # Used by chronometer.sh to get GPU information on Raspberry Pis
@@ -141,10 +144,10 @@
           # Conditionally used in Docker builds
           "service"
           "lighttpd"
-          # Used in piholeLogFlush.sh
-          "/usr/sbin/logrotate"
           # Used by teleporter in webpage.sh
           "php"
+          # change user in install command
+          "setpriv"
         ];
       };
       fix = {
@@ -178,11 +181,13 @@
           "/etc/pihole/versions"
           "/etc/pihole/setupVars.conf"
           "$cachedVersions"
+          "/opt/pihole/utils.sh"
         ];
 
         "$PIHOLE_SETUP_VARS_FILE" = true;
         "$PKG_INSTALL" = true; # System package manager, patched out
         "$PKG_MANAGER" = true; # System package manager, patched out
+        "$SUDO_COMMAND" = true;
         "$cmd" = true; # ping or ping6
         "$program_name" = true; # alias for $1
         "$svc" = true; # dynamic restart command
@@ -190,9 +195,9 @@
         "${scriptsDir}/api.sh" = true;
         "${scriptsDir}/gravity.sh" = true;
         "${scriptsDir}/list.sh" = true;
-        "${scriptsDir}/piholeARPTable.sh" = true;
         "${scriptsDir}/piholeDebug.sh" = true;
         "${scriptsDir}/piholeLogFlush.sh" = true;
+        "${scriptsDir}/piholeNetworkFlush.sh" = true;
         "${scriptsDir}/query.sh" = true;
         "${scriptsDir}/uninstall.sh" = true;
         "${scriptsDir}/update.sh" = true;
@@ -223,28 +228,28 @@
       execer = [
         "cannot:${pihole-ftl}/bin/pihole-FTL"
         "cannot:${iproute2}/bin/ip"
+        "cannot:${logrotate}/bin/logrotate"
         "cannot:${systemd}/bin/systemctl"
         "cannot:${glibc.bin}/bin/ldd"
         "cannot:${out}/bin/pihole"
       ];
     };
 
+  passthru = {
+    inherit stateDir;
+    tests = nixosTests.pihole-ftl;
+  };
+
   meta = {
     description = "Black hole for Internet advertisements";
     homepage = "https://pi-hole.net";
-    changelog = "https://github.com/pi-hole/pi-hole/releases/tag/v${version}";
+    changelog = "https://github.com/pi-hole/pi-hole/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.eupl12;
     maintainers = with lib.maintainers; [ averyvigolo ];
     platforms = lib.platforms.linux;
     mainProgram = "pihole";
   };
-
-  passthru.tests = nixosTests.pihole-ftl;
-
-  passthru = {
-    inherit stateDir;
-  };
-}).overrideAttrs
+})).overrideAttrs
   (old: {
     # Resholve can't fix the hardcoded absolute paths, so substitute them before resholving
     preFixup = ''
@@ -255,4 +260,8 @@
         --replace-quiet /opt/pihole $scriptsDir/advanced/Scripts
     ''
     + old.preFixup;
+
+    passthru = {
+      src = old.passthru.originalSrc;
+    };
   })

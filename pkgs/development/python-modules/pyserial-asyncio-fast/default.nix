@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonAtLeast,
 
   # build-system
   setuptools,
@@ -20,15 +19,14 @@ buildPythonPackage rec {
   version = "0.16";
   pyproject = true;
 
-  # https://github.com/home-assistant-libs/pyserial-asyncio-fast/pull/37
-  disabled = pythonAtLeast "3.14";
-
   src = fetchFromGitHub {
-    owner = "bdraco";
+    owner = "home-assistant-libs";
     repo = "pyserial-asyncio-fast";
     rev = version;
     hash = "sha256-bEJySiVVy77vSF/M5f3WGxjeay/36vU8oBbmkpDCFrI=";
   };
+
+  patches = [ ./python3.14-compat.patch ];
 
   build-system = [ setuptools ];
 
@@ -44,7 +42,7 @@ buildPythonPackage rec {
   meta = {
     changelog = "https://github.com/home-assistant-libs/pyserial-asyncio-fast/releases/tag/${version}";
     description = "Fast asyncio extension package for pyserial that implements eager writes";
-    homepage = "https://github.com/bdraco/pyserial-asyncio-fast";
+    homepage = "https://github.com/home-assistant-libs/pyserial-asyncio-fast";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ hexa ];
   };

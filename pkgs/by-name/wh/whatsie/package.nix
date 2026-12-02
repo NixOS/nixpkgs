@@ -2,63 +2,68 @@
   fetchFromGitHub,
   lib,
   stdenv,
-  makeDesktopItem,
-  copyDesktopItems,
-  libx11,
-  libxcb,
-  qt5,
+  cmake,
+  qt6,
+  linkFarm,
+  hunspellDictsChromium,
+  dictionaries ? [
+    hunspellDictsChromium.en-us
+  ],
 }:
 
+let
+  qtwebengineDictionaries = linkFarm "whatsie-qtwebengine-dictionaries" (
+    map (d: {
+      name = d.dictFileName;
+      path = d;
+    }) dictionaries
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "whatsie";
-  version = "4.16.3";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "keshavbhatt";
     repo = "whatsie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F6hQY3Br0iFDYkghBgRAyzLW6QhhG8UHOgkEgDjeQLg=";
+    hash = "sha256-08kJolKPSzKslsUonbwUccpHuThLUCelgqfR8pksnoE=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/src";
-
-  desktopItems = [
-    (makeDesktopItem {
-      name = "whatsie";
-      desktopName = "Whatsie";
-      icon = "whatsie";
-      exec = "whatsie";
-      comment = finalAttrs.meta.description;
-    })
-  ];
-
   buildInputs = [
-    libx11
-    libxcb
-    qt5.qtwebengine
+    qt6.qtbase
+    qt6.qtdeclarative
+    qt6.qtsvg
+    qt6.qtwebengine
   ];
 
   nativeBuildInputs = [
-    copyDesktopItems
-    qt5.wrapQtAppsHook
-    qt5.qmake
+    cmake
+    qt6.qttools
+    qt6.wrapQtAppsHook
   ];
 
-  strictDeps = false;
+  strictDeps = true;
 
   enableParallelBuilding = true;
 
-  preBuild = ''
-    export QT_WEBENGINE_ICU_DATA_DIR=${qt5.qtwebengine.out}/resources
+  doCheck = true;
+
+  preCheck = ''
+    export HOME=$(mktemp -d)
   '';
 
-  installPhase = ''
-    runHook preInstall
+  checkPhase = ''
+    runHook preCheck
 
-    install -Dm755 whatsie -t $out/bin
-    install -Dm644 $src/snap/gui/icon.svg $out/share/icons/hicolor/scalable/apps/whatsie.svg
+    ctest --output-on-failure --exclude-regex '^tst_(permissions|freedesktop_notifier)$'
 
-    runHook postInstall
+    runHook postCheck
+  '';
+
+  postInstall = lib.optionalString (dictionaries != [ ]) ''
+    install -Dm444 -t $out/share/whatsie/qtwebengine_dictionaries \
+      ${qtwebengineDictionaries}/*.bdic
   '';
 
   meta = {

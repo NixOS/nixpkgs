@@ -10,18 +10,20 @@ stdenv.mkDerivation (finalAttrs: {
   version = "5.0.1";
 
   src = fetchurl {
-    url = "http://www.docbook.org/xml/${finalAttrs.version}/docbook-${finalAttrs.version}.zip";
+    url = "https://www.docbook.org/xml/${finalAttrs.version}/docbook-${finalAttrs.version}.zip";
     sha256 = "1iz3hq1lqgnshvlz4j9gvh4jy1ml74qf90vqf2ikbq0h4i2xzybs";
   };
 
   nativeBuildInputs = [ unzip ];
+
+  strictDeps = true;
 
   installPhase = ''
     dst=$out/share/xml/docbook-5.0
     mkdir -p $dst
     cp -prv * $dst/
 
-    substituteInPlace $dst/catalog.xml --replace 'uri="' "uri=\"$dst/"
+    substituteInPlace $dst/catalog.xml --replace-fail 'uri="' "uri=\"$dst/"
 
     rm -rf $dst/docs $dst/ChangeLog
 
@@ -30,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $dst/rng $out/xml/rng/docbook
     ln -s $dst/dtd $out/xml/dtd/docbook
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Schemas for DocBook 5.0, a semantic markup language for technical documentation";
