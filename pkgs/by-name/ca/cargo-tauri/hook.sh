@@ -63,6 +63,7 @@ tauriBuildHook() {
 
     concatTo tauriFlagsArray tauriBuildFlags
 
+    @gstPluginEnv@
     echoCmd 'cargo-tauri.hook cargoFlags' "${cargoFlagsArray[@]}"
     echoCmd 'cargo-tauri.hook tauriFlags' "${tauriFlagsArray[@]}"
 

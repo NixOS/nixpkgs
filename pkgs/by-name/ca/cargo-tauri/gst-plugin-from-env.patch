@@ -1,0 +1,13 @@
+--- a/crates/tauri-bundler/src/bundle/linux/gst_plugin.rs
++++ b/crates/tauri-bundler/src/bundle/linux/gst_plugin.rs
+@@ -74,6 +74,10 @@
+ ///
+ /// Same as [`download`] for callers that don't have bundler [`Settings`].
+ pub fn download_for_target(target: &str, tools_path: &Path) -> crate::Result<Option<PathBuf>> {
++  // A plugin built from source, for builds without network access.
++  if let Some(plugin) = std::env::var_os("TAURI_BUNDLER_GST_PLUGIN_PATH") {
++    return Ok(Some(PathBuf::from(plugin)));
++  }
+   let (arch, hash) = if target.starts_with("x86_64") {
+     ("x86_64", PLUGIN_SHA256_X86_64)
+   } else if target.starts_with("aarch64") {
