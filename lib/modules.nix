@@ -1191,7 +1191,13 @@ let
           [
             {
               file = _file;
-              value = mkOptionDefault options.default;
+              # Inlined `mkOptionDefault options.default`, since this is an
+              # extremely hot function
+              value = {
+                _type = "override";
+                priority = mkOptionDefaultPrio;
+                content = options.default;
+              };
             }
           ]
           ++ defs
@@ -1263,7 +1269,13 @@ let
           [
             {
               file = head opt.declarations;
-              value = mkOptionDefault opt.default;
+              # Inlined `mkOptionDefault opt.default`, since this is an
+              # extremely hot function
+              value = {
+                _type = "override";
+                priority = mkOptionDefaultPrio;
+                content = opt.default;
+              };
             }
           ]
           ++ defs
@@ -1788,7 +1800,8 @@ let
   /**
     Labels a definition with the priority of option declaration defaults.
   */
-  mkOptionDefault = mkOverride 1500;
+  mkOptionDefault = mkOverride mkOptionDefaultPrio;
+  mkOptionDefaultPrio = 1500;
 
   /**
     Labels a definition with the priority used in config sections of non-user modules to set a default.
