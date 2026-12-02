@@ -158,6 +158,10 @@ buildPythonPackage (finalAttrs: {
 
     # UnboundLocalError: cannot access local variable 'a'...
     "tests/test_entrypoints/convert/test_convert_memory.py"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # Failed to initialize cpuinfo
+    "tests/test_entrypoints/convert/converters/test_fp8block_dequantizer.py"
   ];
 
   meta = {
