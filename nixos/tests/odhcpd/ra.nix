@@ -137,7 +137,7 @@
         wait_preferred("2001:db8:20:")
         wait_deprecated("2001:db8:10:")
         wait_default_route()
-        router.succeed("journalctl -u odhcpd | grep -q 'rfc9096: eth1: stale 2001:db8:10::1/64'")
+        router.succeed("journalctl -u odhcpd | grep -q 'rfc9096: eth1: stale 2001:db8:10::/64'")
         assert_pio("2001:db8:10::/64", stale=True)
 
     with subtest("Restart without renumbering keeps the current prefix usable"):
@@ -173,7 +173,7 @@
         wait_deprecated("2001:db8:20:")
         wait_default_route()
         assert_pio("2001:db8:20::/64", stale=True)
-        router.succeed("jq -e '.slaac | map(.prefix) | index(\"2001:db8:30::1\")' /var/lib/odhcpd/*")
+        router.succeed("jq -e '.slaac | map(.prefix) | index(\"2001:db8:30::\")' /var/lib/odhcpd/*")
 
     with subtest("Router reboot with a clock that went backwards"):
         router.succeed("date -s '+1 day'")
