@@ -38,13 +38,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dosbox-x";
-  version = "2026.10.01";
+  version = "2026.12.01-ai";
 
   src = fetchFromGitHub {
     owner = "joncampbell123";
     repo = "dosbox-x";
     rev = "dosbox-x-v${finalAttrs.version}";
-    hash = "sha256-HgR6AAhyX++LSDfT5y6Nl/574PFJwLHDTxPDmgBrckU=";
+    hash = "sha256-hQbiK/mOqcPYudqLRZ/tytXL3pZyPCgyFLFlP56IiN0=";
   };
 
   # sips is unavailable in sandbox, replacing with imagemagick breaks build due to wrong Foundation propagation(?) so don't generate resolution variants
