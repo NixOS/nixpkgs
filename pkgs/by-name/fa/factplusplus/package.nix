@@ -16,6 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wzK1QJsNN0Q73NM+vjaE/vLuGf8J1Zu5ZPAkZNiKnME=";
   };
 
+  patches = [
+    ./fix-concepts.patch
+  ];
+
   buildInputs = [ jdk ];
 
   configurePhase = ''
