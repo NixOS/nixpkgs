@@ -992,6 +992,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
 
         extraNativeBuildInputs = lib.optionals localSystem.isAarch64 [
           prevStage.updateAutotoolsGnuConfigScriptsHook
+          prevStage.removeBinaryBlobsHook
         ];
 
         extraBuildInputs = [ prevStage.apple-sdk ];
@@ -1053,6 +1054,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
               xz.out
               zlib.dev
               zlib.out
+              removeBinaryBlobsHook
             ]
             ++ apple-sdk.propagatedBuildInputs
           )

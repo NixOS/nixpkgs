@@ -704,6 +704,7 @@ in
           prevStage.patchelf
           # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
           prevStage.updateAutotoolsGnuConfigScriptsHook
+          prevStage.removeBinaryBlobsHook
         ];
 
         cc = prevStage.gcc;
@@ -757,6 +758,7 @@ in
               gcc
               fortify-headers
               gcc-unwrapped
+              removeBinaryBlobsHook
               ;
           in
           # Simple executable tools
@@ -784,6 +786,7 @@ in
               patchelf
               ed
               file
+              removeBinaryBlobsHook
             ]
           # Library dependencies
           ++ map lib.getLib [
