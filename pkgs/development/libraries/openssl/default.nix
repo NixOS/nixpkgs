@@ -477,8 +477,8 @@ in
   };
 
   openssl_3_5 = common {
-    version = "3.5.9";
-    hash = "sha256-YD9WAuLu8A13+9Qp003NWCK7MBdXobyc2yTGcPHrhZo=";
+    version = "3.5.10";
+    hash = "sha256-gJxzAi372l3HxsaQjLg41Zy7rOYcAvTmtcvws8RWygM=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
@@ -538,8 +538,8 @@ in
   };
 
   openssl_4_0 = common {
-    version = "4.0.3";
-    hash = "sha256-MltcgGFnwTtAsf/q3+AkgZfADszEzxI+weKNLS/SFtk=";
+    version = "4.0.4";
+    hash = "sha256-iCJOqK2x4YAkZeLJCV3sx6uLRLVbm89zR0W/wqz6TNI=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
@@ -567,8 +567,8 @@ in
   };
 
   openssl_4_1 = common {
-    version = "4.1.0";
-    hash = "sha256-UMF7r1TLAI9s5C1Q3rSygFChqtcRY2yr1LJBx+kMwv0=";
+    version = "4.1.1";
+    hash = "sha256-y2oQgO3S9x/Qz3hdV99Hn+Z5mKoWYVH0B8tQ5Q24/GI=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
