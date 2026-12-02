@@ -38,7 +38,10 @@ buildGoModule (finalAttrs: {
     homepage = "https://trzsz.github.io/tssh";
     changelog = "https://github.com/trzsz/trzsz-ssh/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ wineee ];
+    maintainers = with lib.maintainers; [
+      wineee
+      lonnywong
+    ];
     mainProgram = "tssh";
   };
 })

@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "git-graph";
-  version = "0.8.3";
+  version = "0.9.0";
 
   __structuredAttrs = true;
 
@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "git-bahn";
     repo = "git-graph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tBv47iXYQicwAuAeKshuW2qDwJrz9NBm0KVqrQc8mVg=";
+    hash = "sha256-ikgrnASmdcsrm+PvehVLqsR2Ss+83nyoAncEE5ubdWA=";
   };
 
-  cargoHash = "sha256-+MAQ3TyfLrpbrgPIDT5KWrbwsfL49QnvIiVA0nsRMNU=";
+  cargoHash = "sha256-MgOfBhEiOnEYnzJQ6/+XVjGqc66UqTHRyn1HHDtVPZE=";
 
   env.LIBGIT2_NO_VENDOR = 1;
 

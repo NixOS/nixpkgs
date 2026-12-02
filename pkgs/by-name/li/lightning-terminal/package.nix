@@ -23,12 +23,12 @@
 
 buildGoModule rec {
   pname = "lightning-terminal";
-  version = "0.17.11";
+  version = "0.17.12";
   src = fetchFromGitHub {
     owner = "lightninglabs";
     repo = "lightning-terminal";
     tag = "v${version}";
-    hash = "sha256-C/D9K1kxJ3BIj+O3DhUqtsGl3g0bj2eAUg6L3oPzUTM=";
+    hash = "sha256-w+O4pMkWIw7kY+y6QVp9p/d3GECgWhYbaCMzmGbp1HQ=";
     leaveDotGit = true;
     # Populate values that require us to use git.
     postFetch = ''
@@ -41,7 +41,7 @@ buildGoModule rec {
     '';
   };
 
-  vendorHash = "sha256-DLU2pRlWH80EtjsW7ws7ais6WNlOd+kDINj/PijWFBU=";
+  vendorHash = "sha256-FdV69VGyY8uV+beEMOOw2V9eVWRqGulUMg0TbsLSI48=";
 
   buildInputs = [ lightning-app ];
   postUnpack = ''
@@ -171,7 +171,7 @@ buildGoModule rec {
     version = "0.0.1";
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = "${src}/app/yarn.lock";
-      hash = "sha256-1Rs6Eq7WRFi5tOSwlMNGpG6TgzYzcuQnifGyAuqXdjI=";
+      hash = "sha256-E6KQIzuREf63+PI8q76re1/PXG2Y0AxMop4/hovmzeY=";
     };
 
     nativeBuildInputs = [

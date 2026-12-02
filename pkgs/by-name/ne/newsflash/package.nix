@@ -29,18 +29,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "newsflash";
-  version = "6.0.2";
+  version = "6.1.0";
 
   src = fetchFromGitLab {
     owner = "news-flash";
     repo = "news_flash_gtk";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-9Q8XI8LvvpYk6Pt6hrvCPH9WB75jSix6la6AqImiJwY=";
+    hash = "sha256-g/AT3fNRjsqzD4mwRBtyLjG8jKmWEdOTwU4fgXnP7x0=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-zDP4NLJillL1DplAs0v6pxcdTh2cVLgFPCugyH5OEsA=";
+    hash = "sha256-mSekk9oGYmfoKK61EYfXEI50+fBjeDyYd5ofRkF/9vM=";
   };
 
   postPatch = ''

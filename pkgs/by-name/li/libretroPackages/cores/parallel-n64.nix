@@ -10,13 +10,13 @@
 }:
 mkLibretroCore {
   core = "parallel-n64";
-  version = "0-unstable-2026-11-20";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "parallel-n64";
-    rev = "31858dac789ea86069dbdba8f09d2d08c05d0d39";
-    hash = "sha256-3PXZSi82mVZfQSgj9mvd1FlSK0hJe223JNwUt+W4Hac=";
+    rev = "20a758a54a8db23fa4f2012be84964cc63cbcd6d";
+    hash = "sha256-fiYKuIghP8dNgx6h01zQvpC1pEAHOuXTVbt9NaUnTz4=";
   };
 
   extraNativeBuildInputs = lib.optionals stdenv.hostPlatform.isx86 [ nasm ];

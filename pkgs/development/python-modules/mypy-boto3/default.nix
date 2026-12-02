@@ -223,8 +223,8 @@ in
       "sha256-sxA5hor4KNpFidS/POwwYnN+gC4XdKTCS6DkpPicatg=";
 
   mypy-boto3-cloudformation =
-    buildMypyBoto3Package "cloudformation" "1.44.7"
-      "sha256-KpBjrOrZ9N7hcQfE3OGQP/Ru08hiSHNDSMRv1kolMm4=";
+    buildMypyBoto3Package "cloudformation" "1.44.15"
+      "sha256-JAbPngFL3n99WIwsDe1CX6hMH1bNSUlaaEEcKh2JFpw=";
 
   mypy-boto3-cloudfront =
     buildMypyBoto3Package "cloudfront" "1.44.10"
@@ -335,8 +335,8 @@ in
       "sha256-/2LcLw4BMuZiq3tkMOhBYreupKRyPKW9p2clPd9cPL8=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.44.7"
-      "sha256-TFQufv5rM+s9rM/Udr9uK6lhBhIp9XQxDLeqdbzTjY8=";
+    buildMypyBoto3Package "connect" "1.44.15"
+      "sha256-Z5Ta0wM37q4FNWJ60onFmlrQlrlCLZZDcY3GrboKIoY=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.44.5"
@@ -363,8 +363,8 @@ in
       "sha256-bSi5O0X+E8QhoKlKkT4CMOlmcc/SGlzxFxSwgmf4Raw=";
 
   mypy-boto3-customer-profiles =
-    buildMypyBoto3Package "customer-profiles" "1.44.0"
-      "sha256-wMwOGcnBbmwl6EGCzby/VjNvhEfvhymWRBPZupoIyoE=";
+    buildMypyBoto3Package "customer-profiles" "1.44.15"
+      "sha256-usvPsftDAhnQTZ48UKRk/uECF71ZgRzBC2F2ik9avC8=";
 
   mypy-boto3-databrew =
     buildMypyBoto3Package "databrew" "1.44.0"
@@ -451,12 +451,12 @@ in
       "sha256-eC0hbSSUD70LUsUPkTuVdxD7m5dYFfcNVC59sFk5rsg=";
 
   mypy-boto3-ecr =
-    buildMypyBoto3Package "ecr" "1.44.5"
-      "sha256-jS49bc6hblk4KwARl7VM8hacm5mtLMqekwnNICS95hI=";
+    buildMypyBoto3Package "ecr" "1.44.15"
+      "sha256-jJQw3VLEznQWi2xyHDyyXr5mTFgN5p2iKXEBr0c0sWQ=";
 
   mypy-boto3-ecr-public =
-    buildMypyBoto3Package "ecr-public" "1.44.0"
-      "sha256-HjhqkX3noqy4XsquHNM3pRqx+fd7LjlDfEdSB2j1vjo=";
+    buildMypyBoto3Package "ecr-public" "1.44.15"
+      "sha256-W0i42zuDka5z6prwOta+Mq85XzA9sNsFOIjEw7XveFA=";
 
   mypy-boto3-ecs =
     buildMypyBoto3Package "ecs" "1.44.4"
@@ -1070,8 +1070,8 @@ in
       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
 
   mypy-boto3-quicksight =
-    buildMypyBoto3Package "quicksight" "1.44.9"
-      "sha256-+KwchP3EjVbXLoc6fIlJ1MC5euiv2oZSrba8iOJf5Ag=";
+    buildMypyBoto3Package "quicksight" "1.44.15"
+      "sha256-wjx9/91I3xpyWnBMGCPTmrVSXHLRzUDQHlCp9gfm3p0=";
 
   mypy-boto3-ram =
     buildMypyBoto3Package "ram" "1.44.0"
@@ -1170,8 +1170,8 @@ in
       "sha256-K1NDjbl3sfaZA+x8upUQkEfojgK0Ig556B+Ixo7wYjQ=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.44.9"
-      "sha256-J3BuCLvQzMRsqHU45+STAmlvDeOvWWi6CToTG02nbEc=";
+    buildMypyBoto3Package "sagemaker" "1.44.15"
+      "sha256-XLI4A4Cm0ld7ups04EHIGZhHAhxUayp9MZuzMQSdWnc=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.44.0"

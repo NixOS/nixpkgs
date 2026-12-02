@@ -12,6 +12,7 @@
 
   defaultGemConfig,
   ruby_3_4,
+  bashNonInteractive,
   pkg-config,
   oniguruma,
   fetchzip,
@@ -168,6 +169,8 @@ let
     runCommand "discourse-rake"
       {
         nativeBuildInputs = [ makeWrapper ];
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         mkdir -p $out/bin
@@ -486,10 +489,14 @@ let
     inherit version src;
 
     buildInputs = [
+      bashNonInteractive
       rubyEnv
       rubyEnv.wrappedRuby
       rubyEnv.bundler
     ];
+
+    strictDeps = true;
+    __structuredAttrs = true;
 
     patches = [
       # Load a separate NixOS site settings file

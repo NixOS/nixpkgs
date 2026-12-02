@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gitlabform";
-  version = "6.3.3";
+  version = "6.3.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gitlabform";
     repo = "gitlabform";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AJSaS8YjXJvU0OmkhGJg0gqBHdovthSmDTtrLmjq5og=";
+    hash = "sha256-kgCzpL1OvDMKyfYf/x3svpsL4ZjSs6sB+uiI7oRp1CM=";
   };
 
   postPatch = ''

@@ -11,17 +11,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fast-resume";
-  version = "2.14.5";
+  version = "2.15.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "angristan";
     repo = "fast-resume";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aBHsc6N/+SRmB4r8L6FD5ld6Q6pVpm1IjTq21C8Ch4U=";
+    hash = "sha256-gTpFuWg0dbcjdDfxbxp/GWvxiSgPHc4QuIPKBGdDXlU=";
   };
 
-  cargoHash = "sha256-3uxdr6vzcRIg4nL0dil1GBo0MCIzcD3rDSyQUuER/2w=";
+  cargoHash = "sha256-8essPA70vlocOxHJK0i9doojtfmyJ5R6TKP12nzZpoo=";
 
   nativeBuildInputs = [
     pkg-config

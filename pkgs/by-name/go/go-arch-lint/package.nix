@@ -14,13 +14,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "go-arch-lint";
-  version = "1.19.2";
+  version = "1.19.3";
 
   src = fetchFromGitHub {
     owner = "fe3dback";
     repo = "go-arch-lint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8P9BqA03F6xvrMMOYqBlIH5bgScgUEgJd6g51nTJb7Y=";
+    hash = "sha256-qvp2U4DwGBCIg2nNUvlWBHN2a+GWZHu1fE/PbpMlwFg=";
   };
 
   vendorHash = "sha256-ZHgggZ97U89Kz8qMNsCPTFvVtfSQ2WmFc7bg+Q9Amf4=";

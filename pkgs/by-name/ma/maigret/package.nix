@@ -110,6 +110,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "test_asyncio_progressbar_executor"
   ];
 
+  # tests start local HTTP servers
+  __darwinAllowLocalNetworking = true;
+
   pythonImportsCheck = [ "maigret" ];
 
   meta = {
@@ -121,6 +124,5 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       fab
       thtrf
     ];
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

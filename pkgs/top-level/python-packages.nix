@@ -562,6 +562,8 @@ self: super: with self; {
 
   aiosaj = callPackage ../development/python-modules/aiosaj { };
 
+  aioseafile = callPackage ../development/python-modules/aioseafile { };
+
   aiosendspin = callPackage ../development/python-modules/aiosendspin { };
 
   aiosendspin-mpris = callPackage ../development/python-modules/aiosendspin-mpris { };
@@ -2849,6 +2851,8 @@ self: super: with self; {
   bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
 
   burner-redis = callPackage ../development/python-modules/burner-redis { };
+
+  busylib = callPackage ../development/python-modules/busylib { };
 
   busylight-core = callPackage ../development/python-modules/busylight-core { };
 
@@ -14641,6 +14645,8 @@ self: super: with self; {
 
   py-multihash = callPackage ../development/python-modules/py-multihash { };
 
+  py-nanotts = callPackage ../development/python-modules/py-nanotts { };
+
   py-netgear-plus = callPackage ../development/python-modules/py-netgear-plus { };
 
   py-nextbusnext = callPackage ../development/python-modules/py-nextbusnext { };
@@ -15104,6 +15110,8 @@ self: super: with self; {
 
   pydeako = callPackage ../development/python-modules/pydeako { };
 
+  pydeako-community = callPackage ../development/python-modules/pydeako-community { };
+
   pydeck = callPackage ../development/python-modules/pydeck { };
 
   pydeconz = callPackage ../development/python-modules/pydeconz { };
@@ -15121,8 +15129,6 @@ self: super: with self; {
   pydeps = callPackage ../development/python-modules/pydeps { inherit (pkgs) graphviz; };
 
   pydes = callPackage ../development/python-modules/pydes { };
-
-  pydevccu = callPackage ../development/python-modules/pydevccu { };
 
   pydevd = callPackage ../development/python-modules/pydevd { };
 
@@ -21141,6 +21147,8 @@ self: super: with self; {
   tika-client = callPackage ../development/python-modules/tika-client { };
 
   tiktoken = callPackage ../development/python-modules/tiktoken { };
+
+  tile-ble = callPackage ../development/python-modules/tile-ble { };
 
   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
 

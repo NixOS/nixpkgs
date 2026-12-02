@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
       finalAttrs.rubyEnv
     ];
 
+    strictDeps = true;
+
     RAILS_ENV = "production";
     NODE_ENV = "production";
 
@@ -75,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       runHook postInstall
     '';
+
+    __structuredAttrs = true;
   };
 
   buildInputs = [ finalAttrs.rubyEnv ];
@@ -95,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ./* $out
     cp -r ${finalAttrs.docusealWeb}/* $out/public/packs
 
-    bundle exec bootsnap precompile --gemfile app/ lib/
+    ${finalAttrs.rubyEnv}/bin/bundle exec bootsnap precompile --gemfile app/ lib/
 
     runHook postInstall
   '';

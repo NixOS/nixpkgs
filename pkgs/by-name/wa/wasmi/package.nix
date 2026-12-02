@@ -10,17 +10,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "wasmi";
-  version = "2.0.2";
+  version = "2.0.4";
 
   src = fetchFromGitHub {
     owner = "wasmi-labs";
     repo = "wasmi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b9Fuh07wRgfo+FYFbbH4y0DYw83ScZlhwUV5c4qkPYw=";
+    hash = "sha256-M0WvZ0/tM8qIfQ22l2p+uTyjL64a2NDDcg6w62+rlLg=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-op4QB2akkeO2MJHo25gPS5ZFYEYzqSAfcPkPrKA653s=";
+  cargoHash = "sha256-xuprvTCsbsbalEAw9rMUUli6D+kg2idYb6cRjyiEzjs=";
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;

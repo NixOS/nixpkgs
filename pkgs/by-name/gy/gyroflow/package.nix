@@ -33,16 +33,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gyroflow";
-  version = "1.7.0";
+  version = "1.7.1";
 
   src = fetchFromGitHub {
     owner = "gyroflow";
     repo = "gyroflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eZ87AurjMyHlijILbIMvtmMlLy9ufMNxuqigKGerImQ=";
+    hash = "sha256-Mt/u2GjOA8LznoctpfuasaHGvTW0qrmPRsyqzsQwyU4=";
   };
 
-  cargoHash = "sha256-bVX1NzDJfC/j6BWsDSr6gqW0MmOWRN72c9lgwOzvSZw=";
+  cargoHash = "sha256-PV7JkzhbGqYF8fU1++LZfK1id4E4k5CWGoWRwBL3LGA=";
 
   __structuredAttrs = true;
 

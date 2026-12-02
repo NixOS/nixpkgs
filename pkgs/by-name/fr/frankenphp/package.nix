@@ -30,13 +30,13 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "frankenphp";
-  version = "1.13.6";
+  version = "1.14.0";
 
   src = fetchFromGitHub {
     owner = "php";
     repo = "frankenphp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8V/yfi4z8rqe+8MARDLkwGVZ+mT6DcH2KaDRJeuWzpM=";
+    hash = "sha256-drHX7P3xmnYSVWf29oV5fm5iJwsvlSqrAh/Wth65mP4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/caddy";

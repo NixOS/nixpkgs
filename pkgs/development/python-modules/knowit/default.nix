@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "knowit";
-  version = "0.7.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ratoaq2";
     repo = "knowit";
     tag = finalAttrs.version;
-    hash = "sha256-XH3+oxFqx3FcKtXwCPXJJZqWNYeMmO14IuDRF2fx3Wc=";
+    hash = "sha256-xqm/N6XW6ujSuOADHb9rsU5ZyAfPmC2ztwDvm5/apEo=";
   };
 
   matroska_test_zip = fetchzip {

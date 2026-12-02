@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "a2a-sdk";
-  version = "1.3.1";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "a2aproject";
     repo = "a2a-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MoLhWZrtAB4tJypxliPCC6AWgdE6doMRk2SckFI4kWo=";
+    hash = "sha256-iNjUbnjLPORoXTg/PwrjyC5oNrdrDU0AB0+u2jkY2dI=";
   };
 
   build-system = [

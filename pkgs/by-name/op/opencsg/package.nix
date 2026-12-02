@@ -24,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./opencsgexample.patch ];
 
+  # The bundled glad loader dlopen()s libGL at runtime, which fails unless the
+  # application happens to have already loaded it, leaving all GL function
+  # pointers NULL.
+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace src/glad/src/gl.cpp \
+      --replace-fail '"libGL.so.1",' '"${lib.getLib libGL}/lib/libGL.so.1",'
+  '';
+
   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
 
   buildInputs = [

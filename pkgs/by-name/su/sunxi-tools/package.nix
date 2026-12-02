@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation {
   pname = "sunxi-tools";
-  version = "0-unstable-2026-11-05";
+  version = "0-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "linux-sunxi";
     repo = "sunxi-tools";
-    rev = "34dfa20f8284273085666436e4cac09af19646c8";
-    sha256 = "sha256-HlJ4ApOUnaA8TxDta8Y8qkPCw+cXLJYp4niAPG/a7FA=";
+    rev = "0237931bb3d66de17c441a3c94d0e4b39e1308d1";
+    sha256 = "sha256-RDjdoJD5qkYK0DAURiwGcUQL0jKheAJfUwTKkpO9fgM=";
   };
 
   nativeBuildInputs = [ pkg-config ];

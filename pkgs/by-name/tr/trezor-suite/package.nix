@@ -45,7 +45,7 @@ appimageTools.wrapType2 (finalAttrs: {
     install -m 444 -D ${finalAttrs.contents}/trezor-suite.desktop $out/share/applications/trezor-suite.desktop
     install -m 444 -D ${finalAttrs.contents}/resources/images/desktop/512x512.png $out/share/icons/hicolor/512x512/apps/trezor-suite.png
     substituteInPlace $out/share/applications/trezor-suite.desktop \
-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=trezor-suite'
+      --replace-fail 'Exec=AppRun %U' 'Exec=trezor-suite %U'
 
     # symlink system binaries instead bundled ones
     mkdir -p $out/share/trezor-suite/resources/bin/{bridge,tor}

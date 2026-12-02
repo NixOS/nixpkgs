@@ -29,13 +29,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "criu";
-  version = "4.3";
+  version = "4.3.1";
 
   src = fetchFromGitHub {
     owner = "checkpoint-restore";
     repo = "criu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+wh5rAgp0TmYxSCL9UPrTwVCLMUEogRn8cTaiNJeH28=";
+    hash = "sha256-u26Uzz50nTkSDn3QK+I8qhzt8Wo+sGvkJ1R6/+ggj3M=";
   };
 
   enableParallelBuilding = true;

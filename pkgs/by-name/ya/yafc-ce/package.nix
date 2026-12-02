@@ -46,7 +46,8 @@ buildDotnetModule (finalAttrs: {
     SDL2_image
   ];
 
-  passthru.updateScript = nix-update-script { };
+  # upstream has stray tags like v.2.21.0
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Powerful Factorio calculator/analyser that works with mods, Community Edition";

@@ -9,7 +9,7 @@
   stdenvNoCC,
   util-linux,
   yarn-berry_4,
-  substitute,
+  replaceVars,
   zip,
 }:
 
@@ -29,13 +29,8 @@ let
     postFetch = ''
       cd $out
       patch -p1 < ${
-        (substitute {
-          src = ./yarn-fix.patch;
-          substitutions = [
-            "--replace-fail"
-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            yarn-berry.lockfileVersion
-          ];
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
         })
       }
     '';
