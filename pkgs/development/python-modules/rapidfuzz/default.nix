@@ -18,23 +18,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rapidfuzz";
-  version = "3.14.6";
+  version = "3.14.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "RapidFuzz";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-yE0YH7WVjULPoxAp5keYIy5/kzdDxpWyHFSMObtCiXA=";
+    tag = "v${finalAttrs.version}-1";
+    hash = "sha256-QBfYHGuWdLisG7tvE/c1Fo+Cz7C+EjfQ2uZTXURtomc=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "Cython >=3.1.6, <3.3.0" "Cython >=3.1.6"
-
-    # https://github.com/rapidfuzz/RapidFuzz/commit/377d0c0ace35bbb4683180ebf110414dfff11abb
-    substituteInPlace tests/distance/test_init.py \
-      --replace-fail 'str_len = 2**32' 'str_len = 2**32 - 1'
+      --replace-fail "Cython >=3.1.6, <3.4.0" "Cython >=3.1.6"
   '';
 
   build-system = [
