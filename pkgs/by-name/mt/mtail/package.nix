@@ -8,14 +8,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "mtail";
-  version = "3.4.21";
+  version = "3.4.23";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jaqx0r";
     repo = "mtail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jQGAQSjQVX/Jnl4KT9u2ymKbWlKeEugyDe1byd5xUfA=";
+    hash = "sha256-xhHglNHNIs51Au79D0H1GG/EIuT6dJkbQT4dzcrGLsU=";
   };
 
   proxyVendor = true;
