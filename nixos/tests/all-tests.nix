@@ -631,6 +631,7 @@ in
   espanso = import ./espanso.nix {
     inherit lib runTest;
   };
+  espeakup = runTest ./espeakup.nix;
   esphome = runTest ./esphome.nix;
   etc = pkgsLinux.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
   etcd = import ./etcd/default.nix { inherit pkgs runTest; };
