@@ -33,7 +33,7 @@
 }:
 stdenv.mkDerivation {
   pname = "umbriel";
-  version = "0-unstable-2026-11-18";
+  version = "0-unstable-2026-12-01";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -42,8 +42,8 @@ stdenv.mkDerivation {
     owner = "noctalia-dev";
     repo = "umbriel";
     # No tagged releases yet
-    rev = "c89f67718ad03a3eff0f01d4830472a2c9bc4a98";
-    hash = "sha256-GoV9PvNINLZoUIHxJU9gCLODPpz+ctij1V414dzYAyc=";
+    rev = "ec129eb511d1d46eee31a63fdc0f9f39c9e35381";
+    hash = "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=";
   };
 
   nativeBuildInputs = [
