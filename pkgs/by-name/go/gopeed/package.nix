@@ -9,6 +9,8 @@
   pkg-config,
   gtk3,
   webkitgtk_4_1,
+  dartUpdateScript,
+  nix-update-script,
 }:
 
 let
@@ -93,7 +95,15 @@ flutter341.buildFlutterApplication {
 
   passthru = {
     inherit libgopeed;
-    updateScript = ./update.sh;
+
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--subpackage"
+          "libgopeed"
+        ];
+      };
+    };
   };
 
   meta = metaCommon // {

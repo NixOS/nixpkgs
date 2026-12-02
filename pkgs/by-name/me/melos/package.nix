@@ -2,6 +2,8 @@
   lib,
   fetchFromGitHub,
   buildDartApplication,
+  dartUpdateScript,
+  nix-update-script,
 }:
 buildDartApplication (finalAttrs: {
   pname = "melos";
@@ -36,13 +38,12 @@ buildDartApplication (finalAttrs: {
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
-  passthru = {
-    updateScript = {
-      command = [
-        ./update.sh
-        ./.
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        ''^${finalAttrs.pname}-v([0-9]+\\.[0-9]+\\.[0-9]+)$''
       ];
-      supportedFeatures = [ "commit" ];
     };
   };
 

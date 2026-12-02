@@ -63,8 +63,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
     })
   ];
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     description = "Flutter LLM Chat Client";
     homepage = "https://kelivo.psycheas.top/";

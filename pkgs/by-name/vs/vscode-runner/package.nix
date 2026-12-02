@@ -42,8 +42,6 @@ buildDartApplication {
       $out/share/krunner/dbusplugins/plasma-runner-vscode_runner.desktop
   '';
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     description = "KRunner plugin for quickly opening recent VSCode workspaces";
     homepage = "https://github.com/Merrit/vscode-runner";

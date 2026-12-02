@@ -67,8 +67,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
     install -Dm644 ../../app_icon/web/icon-512.png $out/share/icons/hicolor/512x512/apps/windsend.png
   '';
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     description = "Quickly and securely sync clipboard, transfer files and directories between devices";
     homepage = "https://github.com/doraemonkeys/WindSend";
