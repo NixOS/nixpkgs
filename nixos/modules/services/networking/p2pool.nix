@@ -200,7 +200,7 @@ in
         Group = "p2pool";
         Restart = "always";
         WorkingDirectory = cfg.dataDir;
-        TimeoutStop = 60;
+        TimeoutStopSec = 60;
 
         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
 
