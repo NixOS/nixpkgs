@@ -17,6 +17,7 @@
   fontconfig,
   gnutar,
   p7zip,
+  libarchive,
   ffmpeg-headless,
   shared-mime-info,
   nix-update-script,
@@ -41,12 +42,13 @@ let
     fontconfig
     gnutar
     p7zip
+    libarchive
     ffmpeg-headless
   ];
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ski";
-  version = "0.7.3";
+  version = "0.7.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -55,10 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ilyamiro";
     repo = "Ski";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1CrApxGt918DKGKYDgqfaMg6y7fBHkrAKtR5MZzUKwo=";
+    hash = "sha256-m5BcyPq9GYZloKA3oNup3qzkqtq6yKwP05SY4UKsexY=";
   };
 
-  cargoHash = "sha256-fxK7dpzO3E8JAA4irltfuKBv5J/TjaUoYcUftTA0Jy4=";
+  cargoHash = "sha256-iJVJzo2VdxdkqOWBtLMutsRsbZKr4cXX5FQJ2i7+tiA=";
 
   nativeBuildInputs = [
     pkg-config
