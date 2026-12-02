@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-systemdtmpfilesdir=$(out)/lib/tmpfiles.d"
     "--with-systemdsysusersdir=$(out)/lib/sysusers.d/"
     "--with-udev-dir=$(out)/etc/udev"
+    "--with-pidpath=/run"
     "--with-user=nutmon"
     "--with-group=nutmon"
   ]
