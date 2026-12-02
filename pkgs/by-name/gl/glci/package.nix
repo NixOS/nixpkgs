@@ -13,7 +13,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "glci";
-  version = "0.7.0";
+  version = "0.8.0";
 
   __structuredAttrs = true;
 
@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
     owner = "runner-tools";
     repo = "glci";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S6MvJIAQmRqrME+sl/2MUiQ2FsStbcn6lclxRY8s+X4=";
+    hash = "sha256-vlz75vm09jrtcMMobx51Lnj7sTtObBqHyeLCaBPoR9g=";
   };
 
   vendorHash = "sha256-XOpUoZGQy6eZxHIfi52Bfpwg5GKj0DUSPDG+vx02Hs4=";

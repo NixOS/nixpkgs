@@ -204,6 +204,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals glibSupport [
     glib
+  ]
+  ++ lib.optionals withPython [
+    python
   ];
 
   buildInputs = [
