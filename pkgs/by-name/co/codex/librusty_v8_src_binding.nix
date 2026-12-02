@@ -4,9 +4,11 @@
 fetchLibrustyV8SrcBinding {
   version = "152.2.0";
   shas = {
-    x86_64-linux = "1m8rqlp3xpgcvd65xsy56aq7z9qr4nl7r7g62xh8myg0vgn5yk9y";
-    aarch64-linux = "1m8rqlp3xpgcvd65xsy56aq7z9qr4nl7r7g62xh8myg0vgn5yk9y";
-    riscv64-linux = "1m8rqlp3xpgcvd65xsy56aq7z9qr4nl7r7g62xh8myg0vgn5yk9y";
-    aarch64-darwin = "1dg3sxnn2ci01m1hywmanlbp2mmja5jlmvn2yhmyn5d5php6bmdr";
+    aarch64-apple-darwin = "b9d5652ebca515eb2bf4c2ee4a6551b2567117b5aa720f430d2032616dd7e3b5";
+    aarch64-unknown-linux-gnu = "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5";
+    aarch64-unknown-linux-musl = "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5";
+    x86_64-apple-darwin = "b9d5652ebca515eb2bf4c2ee4a6551b2567117b5aa720f430d2032616dd7e3b5";
+    x86_64-unknown-linux-gnu = "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5";
+    x86_64-unknown-linux-musl = "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5";
   };
 }

@@ -145,16 +145,39 @@ def extract_version_linux(package_path: Path) -> str:
     raise NotImplementedError(f"Unsupported package format: {package_path.name}")
 
 
+def is_full_rollout(element: ET.Element) -> bool:
+    if element.attrib.get("ignoreGray") == "1":
+        return True
+    gray_min = element.attrib.get("grayMin")
+    gray_max = element.attrib.get("grayMax")
+    if gray_min is None and gray_max is None:
+        return True
+    try:
+        min_val = int(gray_min) if gray_min else 1
+        max_val = int(gray_max) if gray_max else 10000
+    except ValueError:
+        return False
+    return min_val <= 1 and max_val >= 10000
+
+
 def macupdate_package_url(config_xml: bytes) -> str:
     root = ET.fromstring(config_xml)
-    candidates = [
-        (int(element.attrib["version"]), element.attrib["fullurl"])
+    mac_updates = [
+        element
         for element in root.iter()
         if local_name(element.tag) == "VersionInfo"
         and element.attrib.get("name") == "MacUpdate"
     ]
-    if not candidates:
+    if not mac_updates:
         raise RuntimeError("MacUpdate not found in XPlugin update config")
+
+    candidates = [
+        (int(element.attrib["version"]), element.attrib["fullurl"])
+        for element in mac_updates
+        if is_full_rollout(element)
+    ]
+    if not candidates:
+        raise RuntimeError("No non-gray MacUpdate found in XPlugin update config")
     _, url = max(candidates)
     return url
 

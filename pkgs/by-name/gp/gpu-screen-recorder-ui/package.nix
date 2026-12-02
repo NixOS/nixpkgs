@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  addDriverRunpath,
   dbus,
   desktop-file-utils,
   fetchgit,
@@ -12,6 +13,7 @@
   libdrm,
   libglvnd,
   libpulseaudio,
+  libva,
   libx11,
   libxcomposite,
   libxcursor,
@@ -35,7 +37,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder-ui";
-  version = "1.15.1";
+  version = "2.0.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -43,11 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
     tag = finalAttrs.version;
-    hash = "sha256-q7TBCwZCsyRfZtTGLGg785RBiBfgTxEmc28aNq91UKY=";
+    hash = "sha256-OTWMMeCdc6GvpdRdj6TDyggL+zCMa24I3e4O0wNtfwA=";
   };
 
   depsBuildBuild = [ pkg-config ];
   nativeBuildInputs = [
+    addDriverRunpath
     meson
     ninja
     pkg-config
@@ -74,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     libcap
     gsettings-desktop-schemas
+    gpu-screen-recorder.ffmpeg
+    libva
   ];
 
   mesonBuildType = "release";
@@ -102,6 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postFixup = ''
     patchelf --add-rpath ${lib.makeLibraryPath [ libglvnd ]} $out/bin/.gsr-ui-wrapped
+    addDriverRunpath $out/libexec/gsr-ui/gsr-video-{editor,player,thumbnailer}
   '';
 
   passthru = {
