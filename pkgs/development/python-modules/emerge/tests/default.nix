@@ -16,12 +16,7 @@ let
     (fs.toList)
   ];
 
-  brokenTests = [
-    # FIX:
-    # scipy.sparse.linalg._eigen.arpack.arpack.ArpackNoConvergence: ARPACK
-    # error -1: No convergence (20221 iterations, 1/3 eigenvectors converged)
-    ./resonant-cavity.py
-  ];
+  brokenTests = [ ];
 
   # /path/to/foo.py -> "foo"
   nameOf = file: lib.removeSuffix ".py" (lib.baseNameOf file);
@@ -49,7 +44,6 @@ let
           ];
 
         env.EMERGE_MP_SOLVER = lib.optionalString python.pkgs.emerge.cudaSupport "CUDSS";
-        env.NUMBA_DISABLE_JIT = 1; # quite slow and won't be cached anyways
 
         meta.broken = lib.elem file brokenTests;
       }
