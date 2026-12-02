@@ -45,6 +45,18 @@
     '';
   };
 
+  describe-tag-from-rev = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "describe-tag-from-rev-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "23568ee4493aca1beac0c61dd83536d0a53f3012";
+    fetchTags = true;
+    leaveDotGit = false;
+    hash = "sha256-y7l+46lVP2pzJwGON5qEV0EoxWofRoWAym5q9VXvpc8="; # Should be identical to describe-tag
+    postCheckout = ''
+      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
+    '';
+  };
+
   sparseCheckout = testers.invalidateFetcherByDrvHash fetchgit {
     name = "sparse-checkout-nix-source";
     url = "https://github.com/NixOS/nix";
