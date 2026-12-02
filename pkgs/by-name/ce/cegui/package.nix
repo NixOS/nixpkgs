@@ -48,6 +48,9 @@ stdenv.mkDerivation {
   ]
   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
     "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+    (lib.cmakeFeature "CEGUI_APPLE_DYLIB_INSTALL_PATH" "${placeholder "out"}/lib")
+    # the sample app bundle has symlinks to the build directory
+    (lib.cmakeBool "CEGUI_SAMPLES_ENABLED" false)
   ];
 
   passthru.updateScript = unstableGitUpdater {
@@ -59,8 +62,6 @@ stdenv.mkDerivation {
   };
 
   meta = {
-    # last successful hydra build on darwin was in 2025
-    broken = stdenv.hostPlatform.isDarwin;
     homepage = "https://github.com/paroj/cegui";
     description = "C++ Library for creating GUIs";
     mainProgram = "CEGUISampleFramework-0.9999";
