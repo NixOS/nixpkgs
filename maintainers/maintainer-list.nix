@@ -12412,6 +12412,12 @@
     githubId = 7481521;
     name = "Balázs Lengyel";
   };
+  ikhsan3adi = {
+    email = "ikhsan3adi@proton.me";
+    github = "ikhsan3adi";
+    githubId = 93766033;
+    name = "Ikhsan Satriadi";
+  };
   ilai-deutel = {
     github = "ilai-deutel";
     githubId = 10098207;
