@@ -7,6 +7,8 @@
 
   # nativeBuildInputs
   cmake,
+  desktopToDarwinBundle,
+  makeWrapper,
   pkg-config,
 
   # buildInputs
@@ -48,18 +50,33 @@ stdenv.mkDerivation {
     # fix crashes when starting another game without quitting
     # https://github.com/paroj/OpenDungeons/pull/1
     ./fix-minimap-crashes.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # https://github.com/paroj/OpenDungeons/pull/2
+    ./support-macos.patch
   ];
 
   # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
-  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-    cp source/utils/StackTrace{Stub,Unix}.cpp
-  '';
+  postPatch =
+    lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
+      cp source/utils/StackTrace{Stub,Unix}.cpp
+    ''
+    # desktopToDarwinBundle needs names instead of paths
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      substituteInPlace cmake/config/opendungeons.desktop.in \
+        --replace-fail 'Exec=@OD_BIN_PATH@/opendungeons' 'Exec=opendungeons' \
+        --replace-fail 'Icon=@OD_ICON_FULLPATH@' 'Icon=opendungeons'
+    '';
 
   strictDeps = true;
 
   nativeBuildInputs = [
     cmake
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
+    makeWrapper
   ];
 
   buildInputs = [
@@ -74,6 +91,13 @@ stdenv.mkDerivation {
   cmakeFlags = [
     (lib.cmakeBool "OD_TREAT_WARNINGS_AS_ERRORS" false)
   ];
+
+  # run the game from inside the app bundle, so that the command has a Dock icon too
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    app=$out/Applications/OpenDungeons.app/Contents/MacOS/OpenDungeons
+    mv -f $out/bin/opendungeons $app
+    makeWrapper $app $out/bin/opendungeons
+  '';
 
   passthru = {
     updateScript = unstableGitUpdater { };
@@ -93,6 +117,6 @@ stdenv.mkDerivation {
       cc-by-30
     ];
     maintainers = with lib.maintainers; [ iedame ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }
