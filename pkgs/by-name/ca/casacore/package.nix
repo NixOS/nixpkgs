@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://casacore.github.io/casacore/";
     changelog = "https://github.com/casacore/casacore/blob/master/CHANGES.md";
     description = "Suite of C++ libraries for radio astronomy data processing";
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     license = lib.licenses.lgpl2Only;
     platforms = lib.platforms.all;
   };

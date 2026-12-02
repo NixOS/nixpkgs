@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
     description = "Reference data and converters for CASA operation";
     homepage = "https://casa.nrao.edu/";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     platforms = lib.platforms.all;
   };
 })

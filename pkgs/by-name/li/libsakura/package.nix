@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://tnakazato.github.io/sakura/";
     changelog = "https://github.com/tnakazato/sakura/releases/tag/${finalAttrs.pname}-${finalAttrs.version}";
     description = "Thread-safe library for signal processing in radio astronomy";
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     license = lib.licenses.lgpl3Plus;
     platforms = lib.platforms.unix;
   };

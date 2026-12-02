@@ -132,6 +132,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://casa.nrao.edu/";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
   };
 })
