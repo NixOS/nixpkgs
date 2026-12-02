@@ -11,7 +11,7 @@
   libepoxy,
   libglvnd,
   meson,
-  mpv,
+  mpv-unwrapped,
   ninja,
   openssl,
   pkg-config,
@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
     libadwaita
     libglvnd
     libepoxy
-    mpv
+    mpv-unwrapped
     openssl
   ];
 
