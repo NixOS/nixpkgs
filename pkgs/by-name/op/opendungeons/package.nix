@@ -45,8 +45,6 @@ stdenv.mkDerivation {
   };
 
   patches = [
-    ./cmakepaths.patch
-    ./fix_link_date_time.patch
     # fix crashes when starting another game without quitting
     # https://github.com/paroj/OpenDungeons/pull/1
     ./fix-minimap-crashes.patch
@@ -56,7 +54,7 @@ stdenv.mkDerivation {
     ./support-macos.patch
   ];
 
-  # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
+  # the crash handler only supports x86, elsewhere it returns and the crash repeats forever
   postPatch =
     lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
       cp source/utils/StackTrace{Stub,Unix}.cpp
@@ -89,6 +87,8 @@ stdenv.mkDerivation {
   ];
 
   cmakeFlags = [
+    (lib.cmakeFeature "OD_BIN_PATH" "${placeholder "out"}/bin")
+    (lib.cmakeFeature "OD_PLUGINS_CFG_PATH" "${placeholder "out"}/etc/opendungeons")
     (lib.cmakeBool "OD_TREAT_WARNINGS_AS_ERRORS" false)
   ];
 
