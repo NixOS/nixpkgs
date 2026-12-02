@@ -37,6 +37,7 @@
 
   # tests
   callPackage,
+  pytestCheckHook,
 
   cudaSupport ? config.cudaSupport,
   withMkl ? stdenv.hostPlatform.isx86_64 && config.allowUnfree,
@@ -136,8 +137,14 @@ buildPythonPackage (finalAttrs: {
     "emerge"
   ];
 
-  # upstream tests take ~4 minutes; enabled separately in passthru.tests.full
-  doCheck = false;
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+
+  # Running the full test suite takes ~4 minutes; moved to passthru.tests.full
+  pytestFlags = [
+    "--collect-only"
+  ];
 
   passthru = {
     inherit cudaSupport;
