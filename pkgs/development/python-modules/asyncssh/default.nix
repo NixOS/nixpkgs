@@ -3,13 +3,11 @@
   bcrypt,
   buildPythonPackage,
   cryptography,
-  fetchPypi,
+  fetchFromGitHub,
   fido2,
   gssapi,
   ifaddr,
-  libnacl,
   libsodium,
-  nettle,
   openssh,
   openssl,
   pyopenssl,
@@ -22,19 +20,20 @@
 
 buildPythonPackage rec {
   pname = "asyncssh";
-  version = "2.24.1";
+  version = "2.24.2";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-78026bNfeYc1NbBkRKfJsKPGHZcIGyCMf90/2KQPHso=";
+  src = fetchFromGitHub {
+    owner = "ronf";
+    repo = "asyncssh";
+    tag = "v${version}";
+    hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     cryptography
-    nettle
     typing-extensions
   ];
 
@@ -45,7 +44,6 @@ buildPythonPackage rec {
     fido2 = [ fido2 ];
     ifaddr = [ ifaddr ];
     gssapi = [ gssapi ];
-    libnacl = [ libnacl ];
     pkcs11 = [ python-pkcs11 ];
     pyOpenSSL = [ pyopenssl ];
   };
@@ -69,20 +67,7 @@ buildPythonPackage rec {
     ./fix-sftp-chmod-test-nixos.patch
   ];
 
-  disabledTestPaths = [
-    # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
-    "tests/sspi_stub.py"
-  ];
-
   disabledTests = [
-    # No PIN set
-    "TestSKAuthCTAP2"
-    # Requires network access
-    "test_connect_timeout_exceeded"
-    # Fails in the sandbox
-    "test_forward_remote"
-    # Seems weirdly filesystem specific
-    "test_put_name_too_long"
     # SFTP copy ends up with an empty file on ZFS
     "test_copy_max_requests"
   ]
