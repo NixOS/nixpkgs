@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 3;
+    # Updated by the goose-cli's passthru.updateScript, bump it together with goose-cli
     hash = "sha256-2uXQa1TOiqcsfw49xXi2xo6PSIlxmQe41V42+62YRkw=";
   };
 

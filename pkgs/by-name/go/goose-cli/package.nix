@@ -15,6 +15,7 @@
   zstd,
   versionCheckHook,
   nix-update-script,
+  _experimental-update-script-combinators,
   llvmPackages,
   makeWrapper,
 
@@ -104,7 +105,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   versionCheckProgramArg = "--version";
   doInstallCheck = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = _experimental-update-script-combinators.sequence [
+    (nix-update-script { })
+    (nix-update-script {
+      attrPath = "goose-desktop";
+      extraArgs = [
+        "--version=skip"
+        "--no-src"
+      ];
+    })
+  ];
 
   meta = {
     description = "Open-source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM";
