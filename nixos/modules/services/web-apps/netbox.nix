@@ -333,6 +333,22 @@ in
               [Logging configuration]: https://netboxlabs.com/docs/netbox/configuration/system/#logging
             '';
           };
+
+          PLUGINS = mkOption {
+            type = with types; listOf str;
+            # enable all added plugins by default
+            defaultText = lib.literalExpression ''
+              map (v: v.pluginName) (
+                builtins.filter (v: builtins.isAttrs v && builtins.hasAttr "pluginName" v) cfg.plugins
+              )
+            '';
+            default = map (v: v.pluginName) (
+              builtins.filter (v: builtins.isAttrs v && builtins.hasAttr "pluginName" v) cfg.plugins
+            );
+            description = ''
+              List of plugins to enable.
+            '';
+          };
         };
       };
     };
