@@ -13,6 +13,7 @@ let
       anthonyroussel
       delafthi
       rapiteanu
+      schembriaiden
     ];
   };
 in
