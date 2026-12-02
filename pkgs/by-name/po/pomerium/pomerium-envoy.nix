@@ -1,6 +1,7 @@
 {
   lib,
   bazel_7,
+  bazel-buildtools,
   cacert,
   cmake,
   envoy,
@@ -26,7 +27,7 @@ let
       stdenvAdapters.useMoldLinker llvmPackages.libcxxStdenv
     else
       llvmPackages.libcxxStdenv;
-  version = "1.37.0-rc3-unstable-2026-10-01";
+  version = "1.37.0-rc3-unstable-2026-11-02";
   bazelCcCompiler =
     if stdenv.buildPlatform.isDarwin then
       if stdenv.buildPlatform.isAarch64 then "cc-compiler-darwin_arm64" else "cc-compiler-darwin_x86_64"
@@ -38,8 +39,8 @@ let
   src = fetchFromGitHub {
     owner = "pomerium";
     repo = "envoy-custom";
-    rev = "8b998d0f6ff30a8243296168125a783c35772141";
-    hash = "sha256-xLekdqMJvveEuSil+WxFI91GAVE+NST+lFShf/ysm4U=";
+    rev = "e7b75c3a606de275146897f0f787fe3cf80ead22";
+    hash = "sha256-zL68YIgBuFQujtnbKVLU9lRlZ6B0FAeeMxk+IoIkzGY=";
   };
 
   patchEnvoyTree = writeShellScript "patch-envoy-tree" ''
@@ -121,6 +122,7 @@ let
   ];
 
   nativeBuildInputs = [
+    bazel-buildtools
     cmake
     gn
     jdk21_headless
@@ -191,6 +193,35 @@ stdenv.mkDerivation (finalAttrs: {
     JAVA_HOME = jdk21_headless.home;
   };
 
+  prePatch = ''
+    # Drop OCI image and compile_commands targets from BUILD (not needed for the envoy binary).
+    buildozer 'delete' \
+      //:%image \
+      //:%refresh_compile_commands
+    buildozer 'fix unusedLoads' //:__pkg__
+
+    # Drop hermetic LLVM/sysroot toolchains, OCI rules, and compile_commands from WORKSPACE.
+    buildozer 'delete' \
+      //WORKSPACE:hedron_compile_commands \
+      //WORKSPACE:toolchains_llvm \
+      //WORKSPACE:rules_oci \
+      //WORKSPACE:oci \
+      //WORKSPACE:%rules_oci_dependencies \
+      //WORKSPACE:%pomerium_envoy_toolchains \
+      //WORKSPACE:%load_sysroots \
+      //WORKSPACE:%load_cxx_cross_libs \
+      //WORKSPACE:%load_llvm_extras \
+      //WORKSPACE:%llvm_register_toolchains
+    buildozer 'print kind' //WORKSPACE:all \
+      | sed -n 's/^hedron_.*/\/\/WORKSPACE:%&/p' \
+      | xargs buildozer 'delete'
+    buildozer 'fix unusedLoads' //WORKSPACE:__pkg__
+
+    # Patch the upstream @envoy archive during Bazel fetch and drop the incompatible luajit patch.
+    buildozer 'add patch_cmds ${patchEnvoyTree}' //WORKSPACE:envoy
+    buildozer 'remove patches //patches/luajit:0001-libunwind-fde-offset.patch' //WORKSPACE:luajit
+  '';
+
   postPatch = ''
     rm -f .bazelversion
     echo "${src.rev}" > SOURCE_VERSION
@@ -202,10 +233,6 @@ stdenv.mkDerivation (finalAttrs: {
     ln -sf "${protoc-gen-validate}/bin/protoc-gen-validate" bazel/nix/protoc-gen-validate
     ln -sf "${yq-go}/bin/yq" bazel/nix/yq
     ln -sf "${jq}/bin/jq" bazel/nix/jq
-
-    substituteInPlace WORKSPACE \
-      --subst-var-by patch_envoy_tree "${patchEnvoyTree}" \
-      --replace-fail '"//patches/luajit:0001-libunwind-fde-offset.patch",' ""
   '';
 
   preBuildPhases = [ "preBuildPhase" ];
