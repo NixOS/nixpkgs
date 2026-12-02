@@ -13,6 +13,7 @@
   libiconv,
   libiconvReal,
   libpipeline,
+  libseccomp,
   libtool,
   makeWrapper,
   nix-update-script,
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs = [
     libpipeline
+    libseccomp
     gdbm
     groff
     libiconv'
