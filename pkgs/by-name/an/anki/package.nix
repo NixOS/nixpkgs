@@ -28,7 +28,7 @@
   yarn,
   yarn-berry_4,
   runCommand,
-  substitute,
+  replaceVars,
 
   wrapGAppsHook3,
 
@@ -164,13 +164,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/ankitects/anki/blob/main/package.json#L103
-    (substitute {
-      src = ./patches/yarn-fix.patch;
-      substitutions = [
-        "--replace-fail"
-        "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-        yarn-berry.lockfileVersion
-      ];
+    (replaceVars ./patches/yarn-fix.patch {
+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
     })
   ];
 

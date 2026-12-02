@@ -8,18 +8,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "pv-migrate";
-  version = "3.7.0";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     owner = "utkuozdemir";
     repo = "pv-migrate";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-secoT/SyL9YX5jyCtXHg7UlGnOWiVhWrejHw1FluYbs=";
+    sha256 = "sha256-DnSyLU0je/hQiz7LoXOd9hKxtbP1vD9L72/MSfLVlEg=";
   };
 
   subPackages = [ "cmd/pv-migrate" ];
 
-  vendorHash = "sha256-mEgcw9B/V3/4aXQvZhccTOdmv5vKLmO0TI0qgx6oMCQ=";
+  vendorHash = "sha256-Fu4NPgHlBuU5dHu7IYFdO391DLu+usx5MmTJ7wRsI7A=";
 
   ldflags = [
     "-s"

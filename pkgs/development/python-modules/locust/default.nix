@@ -4,7 +4,7 @@
   python,
   callPackage,
   fetchFromGitHub,
-  substitute,
+  replaceVars,
   hatchling,
   hatch-vcs,
   pytestCheckHook,
@@ -44,13 +44,8 @@ buildPythonPackage rec {
     postFetch = ''
       cd $out/locust/webui
       patch -p1 < ${
-        (substitute {
-          src = ./yarn-fix.patch;
-          substitutions = [
-            "--replace-fail"
-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            yarn-berry.lockfileVersion
-          ];
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
         })
       }
     '';
