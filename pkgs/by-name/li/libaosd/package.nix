@@ -9,6 +9,7 @@
   libxcomposite,
   autoconf,
   automake,
+  fixDarwinDylibNames,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,7 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     autoconf
     automake
     pkg-config
-  ];
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
   buildInputs = [
     cairo
     pango
@@ -39,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     ./autogen.sh
   '';
 
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    install_name_tool -change libaosd.dylib "$out/lib/libaosd.2.dylib" "$out/lib/libaosd-text.2.0.dylib"
+    install_name_tool -change libaosd.dylib "$out/lib/libaosd.2.dylib" \
+      -change libaosd-text.dylib "$out/lib/libaosd-text.2.dylib" "$out/bin/aosd_cat"
+  '';
+
   meta = {
     longDescription = ''
       libaosd is an advanced on screen display library.
@@ -47,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
       composited rendering via XComposite, as well as support for
       rendering Cairo and Pango layouts.
     '';
-    broken = stdenv.hostPlatform.isDarwin;
     homepage = "https://github.com/atheme-legacy/libaosd";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ unode ];
