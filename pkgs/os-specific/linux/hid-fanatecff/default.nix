@@ -14,24 +14,24 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hid-fanatecff";
-  version = "0.2.3";
+  version = "0.3.2";
 
   src = fetchFromGitHub {
     owner = "gotzl";
     repo = "hid-fanatecff";
     tag = finalAttrs.version;
-    hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
+    hash = "sha256-J8stgAocOHRR+CvQWZsycFBBGPcCaSFxGJjvpRXstJk=";
   };
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   postInstall = ''
     install -Dm644 fanatec.rules \
-      "$out/lib/udev/rules.d/99-fanatec.rules"
+      "$out/lib/udev/rules.d/71-fanatec.rules"
   '';
 
   postPatch = ''
-    substituteInPlace fanatec.rules \
+    substituteInPlace 71-fanatec.rules \
       --replace-fail '/usr/bin/evdev-joystick' '${lib.getExe' linuxconsoletools "evdev-joystick"}' \
       --replace-fail '/bin/sh' '${lib.getExe bashNonInteractive}'
   '';
