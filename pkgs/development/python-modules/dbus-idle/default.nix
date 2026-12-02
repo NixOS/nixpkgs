@@ -14,7 +14,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dbus-idle";
   version = "2026.9.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bkbilly";

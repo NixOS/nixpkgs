@@ -11,7 +11,6 @@ buildPythonPackage (finalAttrs: {
   pname = "nvsmi";
   version = "0.4.2";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pmav99";

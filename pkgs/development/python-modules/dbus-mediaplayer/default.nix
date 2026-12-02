@@ -14,7 +14,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dbus-mediaplayer";
   version = "2026.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bkbilly";

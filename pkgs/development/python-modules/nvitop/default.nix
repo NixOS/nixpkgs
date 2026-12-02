@@ -16,7 +16,6 @@ buildPythonPackage (finalAttrs: {
   pname = "nvitop";
   version = "1.7.2";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "XuehaiPan";

@@ -14,7 +14,6 @@ buildPythonPackage (finalAttrs: {
   pname = "xlib-hotkeys";
   version = "2024.3.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bkbilly";

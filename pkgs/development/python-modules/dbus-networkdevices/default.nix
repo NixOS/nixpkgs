@@ -14,7 +14,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dbus-networkdevices";
   version = "2026.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bkbilly";

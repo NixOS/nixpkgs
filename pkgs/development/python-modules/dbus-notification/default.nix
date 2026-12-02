@@ -17,7 +17,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dbus-notification";
   version = "2026.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bkbilly";
