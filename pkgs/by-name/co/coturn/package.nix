@@ -9,6 +9,8 @@
   sqlite,
   nixosTests,
   systemdMinimal,
+  formats,
+  coreutils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,7 +54,20 @@ stdenv.mkDerivation (finalAttrs: {
   # Should be fixed in libprom-1.2.0 and later: https://github.com/digitalocean/prometheus-client-c/pull/25
   env.NIX_CFLAGS_COMPILE = "-fcommon";
 
-  passthru.tests.coturn = nixosTests.coturn;
+  passthru = {
+    tests.coturn = nixosTests.coturn;
+    services.default = {
+      imports = [
+        (lib.modules.importApply ./service.nix {
+          inherit
+            formats
+            coreutils
+            ;
+        })
+      ];
+      coturn.package = finalAttrs.finalPackage;
+    };
+  };
 
   meta = {
     description = "TURN server";
