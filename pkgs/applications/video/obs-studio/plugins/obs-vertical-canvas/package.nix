@@ -6,16 +6,20 @@
   curl,
   obs-studio,
   qt6,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "obs-vertical-canvas";
   version = "1.6.8";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Aitum";
     repo = "obs-vertical-canvas";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-GwKlckNMwuC9SZq3JzuPXtVEaOp5FMqT+IupyJt6w7w=";
   };
 
@@ -28,8 +32,8 @@ stdenv.mkDerivation rec {
   ];
 
   cmakeFlags = [
-    "-DBUILD_OUT_OF_TREE=On"
-    ''-DCMAKE_CXX_FLAGS="-Wno-error=deprecated-declarations"''
+    (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
   ];
 
   dontWrapQtApps = true;
@@ -38,6 +42,8 @@ stdenv.mkDerivation rec {
     rm -rf $out/data
     rm -rf $out/obs-plugins
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Plugin for OBS Studio to add vertical canvas";
@@ -49,4 +55,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Plus;
     inherit (obs-studio.meta) platforms;
   };
-}
+})
