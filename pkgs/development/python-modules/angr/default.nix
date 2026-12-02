@@ -12,6 +12,7 @@
   cxxheaderparser,
   fastmcp,
   fetchFromGitHub,
+  fetchpatch,
   gitpython,
   grpcio-tools,
   keystone-engine,
@@ -65,10 +66,17 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
   };
 
+  patches = [
+    (fetchpatch {
+      name = "pycparser-3.12-compat.patch";
+      url = "https://github.com/angr/angr/commit/9411b1b87d077d6ab954b0f7e433dc8f466a4857.patch";
+      hash = "sha256-6rzyAs4hlSNY8pSb2Sv9OJbXozxF1+W82cFH1Lr7CLQ=";
+    })
+  ];
+
   pythonRelaxDeps = [
     "cxxheaderparser"
     "lmdb"
-    "pycparser"
     "pypcode"
     "z3-solver"
   ];
