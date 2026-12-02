@@ -1410,10 +1410,8 @@ let
           }
         else
           let
-            defsNormalized = normalizeDefs defs;
-
             # Process mkOverride properties.
-            defsFiltered = filterOverrides' defsNormalized;
+            defsFiltered = filterOverrides' (normalizeDefs defs);
           in
           {
             values =
