@@ -25,6 +25,7 @@ buildDunePackage {
     sexplib0
   ];
 
+  __structuredAttrs = true;
   meta = {
     homepage = "https://github.com/ocaml-ppx/ocamlformat";
     description = "Auto-formatter for OCaml code (RPC mode)";
