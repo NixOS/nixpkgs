@@ -9,11 +9,11 @@
 buildKodiAddon rec {
   pname = "upnext";
   namespace = "service.upnext";
-  version = "1.3.7";
+  version = "1.4.1";
 
   src = fetchzip {
     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
-    hash = "sha256-JUTPxgk4R3ndcr089ukbfC3NBffxuFkXm6/UElqd92E=";
+    hash = "sha256-QSgib0iEN8EumzIbxbE7jQrwAupAdDgI2YLvFHK6xMs=";
   };
 
   passthru = {
