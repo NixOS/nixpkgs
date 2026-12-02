@@ -17,14 +17,20 @@
   sqliteSupport ? true,
   postgresqlSupport ? true,
   mysqlSupport ? true,
+  mariadbSupport ? true,
 }:
 
 assert lib.assertMsg (lib.elem true [
   postgresqlSupport
   mysqlSupport
+  mariadbSupport
   sqliteSupport
 ]) "support for at least one database must be enabled";
 
+let
+  # the mariadb backend links the same client library as the mysql one
+  mysqlClientSupport = mysqlSupport || mariadbSupport;
+in
 rustPlatform.buildRustPackage rec {
   pname = "diesel-cli";
   version = "2.4.0";
@@ -47,7 +53,7 @@ rustPlatform.buildRustPackage rec {
   ]
   ++ lib.optional sqliteSupport sqlite
   ++ lib.optional postgresqlSupport libpq
-  ++ lib.optionals mysqlSupport [
+  ++ lib.optionals mysqlClientSupport [
     libmysqlclient
     zlib
   ];
@@ -56,7 +62,8 @@ rustPlatform.buildRustPackage rec {
   buildFeatures =
     lib.optional sqliteSupport "sqlite"
     ++ lib.optional postgresqlSupport "postgres"
-    ++ lib.optional mysqlSupport "mysql";
+    ++ lib.optional mysqlSupport "mysql"
+    ++ lib.optional mariadbSupport "mariadb";
 
   checkFlags = [
     # all of these require a live database to be running
@@ -87,7 +94,7 @@ rustPlatform.buildRustPackage rec {
 
   # Fix the build with mariadb, which otherwise shows "error adding symbols:
   # DSO missing from command line" errors for libz and libssl.
-  env.NIX_LDFLAGS = lib.optionalString mysqlSupport "-lz -lssl -lcrypto";
+  env.NIX_LDFLAGS = lib.optionalString mysqlClientSupport "-lz -lssl -lcrypto";
 
   passthru = {
     tests.version = testers.testVersion { package = diesel-cli; };
