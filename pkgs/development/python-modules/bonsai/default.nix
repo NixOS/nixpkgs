@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "bonsai";
-  version = "1.5.5";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "noirello";
     repo = "bonsai";
     tag = "v${version}";
-    hash = "sha256-q0BE1TuxiS01Z83dqDH54XzRgdF3ZszRBJsMIfsvTeU=";
+    hash = "sha256-FaHzdMa62lP6PBN1R29kDfypAaGqwlioJAFRSTiBq+0=";
   };
 
   build-system = [ setuptools ];
