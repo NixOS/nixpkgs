@@ -35,13 +35,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chipass";
-  version = "2026.09.0";
+  version = "2026.11.2";
 
   src = fetchFromCodeberg {
     owner = "ChiPass";
     repo = "ChiPass";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6nA7NziEgiQolhx5cGdyZZTJ5JcKWz9WQOiJ3JiZ6UQ=";
+    hash = "sha256-eyUoYz/DCCNoCkOAzitgcJMndb/06/jsl0Gu0SOlrnQ=";
   };
 
   strictDeps = true;
