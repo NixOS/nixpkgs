@@ -20319,7 +20319,7 @@
     email = "oliverhagenauer@gmail.com";
     github = "Mowerick";
     githubId = 102822250;
-    keys = [ { fingerprint = "6472 901A F0E7 F983 4893  042F 5F76 361C 2EF9 C95F"; } ];
+    keys = [ { fingerprint = "3896 026D 6FD5 225B 1A52  336B 837D B4E9 2481 7C0D"; } ];
     name = "Oliver Hagenauer";
   };
   mpcsh = {
@@ -29600,6 +29600,12 @@
     githubId = 5663576;
     keys = [ { fingerprint = "6F0F D43B 80E5 583E 60FC  51DC 4936 D067 EB12 AB32"; } ];
   };
+  telometto = {
+    name = "telometto";
+    email = "nixpkgs.vck46@simplelogin.com";
+    github = "telometto";
+    githubId = 65364211;
+  };
   telotortium = {
     email = "rirelan@gmail.com";
     github = "telotortium";
@@ -32205,7 +32211,7 @@
     name = "WheelsForReals";
   };
   whispersofthedawn = {
-    email = "whispersofthedawn@duck.com";
+    email = "nixpkgs@whispers.systems";
     github = "whispersofthedawn";
     githubId = 78233879;
     matrix = "@whispers:catgirl.cloud";
