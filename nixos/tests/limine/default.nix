@@ -7,6 +7,7 @@ let
     additionalFiles = ./additional-files.nix;
     bios = ./bios.nix;
     checksum = ./checksum.nix;
+    devicetree = ./devicetree.nix;
     secureBoot = ./secure-boot.nix;
     specialisations = ./specialisations.nix;
     stableEntry = ./stable-entry.nix;
