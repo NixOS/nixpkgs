@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.4.1";
+  version = "19.4.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qHSJ/E+g46RNafmNv9QDN5SNwlPurzaixMNGwdXHu6o=";
+    hash = "sha256-Q3+qqkPIFocl3t+lATfQNow+a2taqCfbS94/mvfJq/0=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-xG3VKhdFoCMwLifueQyV90XKnF9VOcTzsNtU4VlHxhc=";
+    hash = "sha256-C8yECMhRdonJFBnLSWYYTYdMzwqHILfCiu9al9u1IbU=";
   };
 
   postPatch = ''
