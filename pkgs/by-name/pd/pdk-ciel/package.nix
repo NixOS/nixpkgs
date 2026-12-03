@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   python3Packages,
+  versionCheckHook,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -30,6 +31,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rich
     zstandard
   ];
+
+  pythonImportsCheck = [ "ciel" ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
     description = "Tool for managing Process Design Kits (PDKs) for ASIC and FPGA flows";
