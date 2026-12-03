@@ -11,9 +11,17 @@
   kissat,
   versionCheckHook,
   callPackage,
+  writeShellScriptBin,
 }:
 
 let
+  # goto-cc preprocesses Kani's C library by running the program `gcc` from PATH: CBMC defaults to
+  # `gcc` for `goto-cc`, and Kani does not pass `--native-compiler`. The Darwin stdenv provides only
+  # clang (`cc`, `clang`), so this shim runs stdenv's C compiler under the name `gcc`.
+  gccShim = writeShellScriptBin "gcc" ''
+    exec ${stdenv.cc}/bin/cc "$@"
+  '';
+
   # kani-compiler uses rustc's internal APIs, so it builds only against the rustc of the nightly
   # that Kani pins in rust-toolchain.toml, or a stable rustc branched just after it. This Kani pins
   # nightly-2026-09-25, and rustc 1.100 branched on 2026-09-26. Update rustc and Kani together.
@@ -126,12 +134,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --argv0 $name \
         --set RUSTC_BOOTSTRAP 1 \
         --prefix PATH : ${
-          lib.makeBinPath [
-            toolchain
-            cbmc
-            kissat
-            stdenv.cc
-          ]
+          lib.makeBinPath (
+            [
+              toolchain
+              cbmc
+              kissat
+              stdenv.cc
+            ]
+            ++ lib.optional stdenv.cc.isClang gccShim
+          )
         }
     done
 
