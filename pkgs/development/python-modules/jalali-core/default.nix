@@ -7,13 +7,13 @@
 
 buildPythonPackage rec {
   pname = "jalali-core";
-  version = "1.0.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "jalali_core";
     inherit version;
-    hash = "sha256-9Ch8cMYwMj3PCjqybfkFuk1FHiMKwfZbO7L3d5eJSis=";
+    hash = "sha256-mA6NlIXhiPXUOWxYbotvgekmr2/u8jJa9C8+BynEa+M=";
   };
 
   build-system = [ setuptools ];
