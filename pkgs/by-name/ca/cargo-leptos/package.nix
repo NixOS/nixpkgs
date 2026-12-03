@@ -5,6 +5,7 @@
   rustPlatform,
   pkg-config,
   openssl,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-leptos";
@@ -33,6 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://github.com/leptos-rs/cargo-leptos#dependencies
   buildFeatures = [ "no_downloads" ]; # cargo-leptos will try to install missing dependencies on its own otherwise
   doCheck = false; # Check phase tries to query crates.io
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Build tool for the Leptos web framework";
