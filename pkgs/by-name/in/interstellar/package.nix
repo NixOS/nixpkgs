@@ -75,7 +75,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/${finalAttrs.pname}/lib"
+    "${placeholder "out"}/app/${finalAttrs.pname}/lib"
   ];
 
   passthru = {

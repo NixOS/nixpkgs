@@ -140,7 +140,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
     "--suffix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/commet-chat/lib"
+    "${placeholder "out"}/app/commet-chat/lib"
   ];
 
   postInstall = ''

@@ -83,7 +83,7 @@ flutter344.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/bluebubbles/lib"
+    "${placeholder "out"}/app/bluebubbles/lib"
   ];
 
   meta = {

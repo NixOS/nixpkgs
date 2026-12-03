@@ -157,7 +157,7 @@ flutter347.buildFlutterApplication {
   extraWrapProgramArgs = [
     "--set"
     "FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR"
-    "$out/app/intiface-central/lib"
+    "${placeholder "out"}/app/intiface-central/lib"
   ];
 
   postInstall = ''

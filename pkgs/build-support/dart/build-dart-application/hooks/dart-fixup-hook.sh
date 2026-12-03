@@ -15,7 +15,7 @@ dartFixupHook() {
       addToSearchPath APPLICATION_LD_LIBRARY_PATH "${runtimeDependency}/lib"
     done
     if [[ ! -z "$APPLICATION_LD_LIBRARY_PATH" ]]; then
-        wrapProgramArgs+=(--suffix LD_LIBRARY_PATH : \"$APPLICATION_LD_LIBRARY_PATH\")
+        wrapProgramArgs+=(--suffix LD_LIBRARY_PATH : "$APPLICATION_LD_LIBRARY_PATH")
     fi
 
     wrapProgramArgs+=("${extraWrapProgramArgs[@]}")

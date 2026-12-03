@@ -19,13 +19,16 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "lx-music-desktop";
-  version = "2.12.6";
+  version = "2.12.7";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "lyswhut";
     repo = "lx-music-desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CrQ6kdOY/NqJv8AQ7MuHDUHzY37cRb2bWSVruxjVdJk=";
+    hash = "sha256-k2isrFYqzL5drvZAvaffOZxjRfNommBscu+yGUrxHvU=";
   };
 
   desktopItems = [
@@ -67,7 +70,7 @@ buildNpmPackage (finalAttrs: {
     copyDesktopItems
   ];
 
-  npmDepsHash = "sha256-LF/E7JJZQQzEHTEQeFiYa1eMeV+OrqK+8ktwhTmRY30=";
+  npmDepsHash = "sha256-PVCQmxIbJFYjl851cdULoF3w8Xn0ScfIZEA8feWxirs=";
 
   makeCacheWritable = true;
 
