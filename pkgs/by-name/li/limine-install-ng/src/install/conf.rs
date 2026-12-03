@@ -313,17 +313,20 @@ impl Renderer<'_> {
         if !xen.params.is_empty() {
             writeln!(cfg, "options={}", join_params(&xen.params))?;
         }
-        let kernel = self.files.dest_path(spec.kernel.as_ref(), target);
+        let kernel = self.files.dest_path(spec.kernel.as_ref(), target)?;
         self.files.copy_file(spec.kernel.as_ref(), &kernel)?;
         writeln!(cfg, "kernel={} {}", file_name(&kernel), spec.cmdline())?;
         if let Some(initrd) = &spec.initrd {
-            let dest = self.files.dest_path(initrd.as_ref(), target);
+            let dest = self.files.dest_path(initrd.as_ref(), target)?;
             self.files.copy_file(initrd.as_ref(), &dest)?;
             writeln!(cfg, "ramdisk={}", file_name(&dest))?;
         }
 
         // Xen's EFI binary reads the configuration named after itself.
-        let cfg_path = self.files.dest_path(efi_path, target).with_extension("cfg");
+        let cfg_path = self
+            .files
+            .dest_path(efi_path, target)?
+            .with_extension("cfg");
         self.files.write_file(&cfg_path, cfg)?;
         Ok(uri)
     }
