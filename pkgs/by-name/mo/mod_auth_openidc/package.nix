@@ -1,0 +1,64 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  autoreconfHook,
+  pkg-config,
+  libtool,
+  apacheHttpd,
+  cjose,
+  curl,
+  jansson,
+  openssl,
+  pcre2,
+  apr,
+  aprutil,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "mod_auth_openidc";
+  version = "2.4.20.5";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "OpenIDC";
+    repo = "mod_auth_openidc";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+  };
+
+  nativeBuildInputs = [
+    autoreconfHook
+    pkg-config
+    libtool
+  ];
+  buildInputs = [
+    apacheHttpd
+    apr
+    aprutil
+    cjose
+    curl
+    jansson
+    openssl
+    pcre2
+  ];
+
+  configureFlags = [ "--with-apxs=${apacheHttpd.dev}/bin/apxs" ];
+
+  installPhase = ''
+    runHook preInstall
+    module=$(find . -name mod_auth_openidc.so -print -quit)
+    test -n "$module"
+    install -Dm755 "$module" "$out/modules/mod_auth_openidc.so"
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "OpenID Connect authentication module for Apache HTTP Server";
+    homepage = "https://github.com/OpenIDC/mod_auth_openidc";
+    license = lib.licenses.asl20;
+    platforms = lib.platforms.linux;
+  };
+})
