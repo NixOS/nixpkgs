@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/{lib,bin}
-    cp ./lib/quarkus-cli-${finalAttrs.version}-runner.jar $out/lib
+    cp "$src" "$out/lib/quarkus-cli-${finalAttrs.version}-runner.jar"
 
     makeWrapper ${jdk_headless}/bin/java $out/bin/quarkus \
           --add-flags "-classpath $out/lib/quarkus-cli-${finalAttrs.version}-runner.jar" \
