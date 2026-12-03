@@ -25,7 +25,7 @@
 
 buildPythonPackage {
   pname = "datalad-next";
-  version = "1.6.0-unstable-2026-11-11";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
