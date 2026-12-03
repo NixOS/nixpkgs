@@ -11,6 +11,7 @@
   perl,
   libtool_2,
   libkrb5,
+  nixosTests,
 }:
 
 let
@@ -61,6 +62,8 @@ stdenv.mkDerivation {
     cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
     xz -f ${modDestDir}/libafs.ko
   '';
+
+  passthru.tests = { inherit (nixosTests) openafs; };
 
   meta = {
     description = "Open AFS client kernel module";
