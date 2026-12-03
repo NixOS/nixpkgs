@@ -2,12 +2,16 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
+  pytestCheckHook,
 
   awsiotsdk,
   bleak,
   bleak-retry-connector,
   bidict,
   dacite,
+  home-assistant,
+  aiousbwatcher,
+  serialx,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
@@ -33,6 +37,13 @@ buildHomeAssistantComponent (finalAttrs: {
     bleak
     bleak-retry-connector
     dacite
+  ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
+    home-assistant
+    aiousbwatcher
+    serialx
   ];
 
   meta = {
