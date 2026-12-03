@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "asciipat";
-  version = "1.7-unstable-2022-5-22";
+  version = "1.7-unstable-2022-05-02";
 
   src = fetchFromGitHub {
     owner = "msokalski";
@@ -32,7 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     libpulseaudio
   ];
 
-  passthru.updateScript = nix-update-script { };
+  # The 1.7 release predates the CMake build
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
   __structuredAttrs = true;
   strictDeps = true;
 
