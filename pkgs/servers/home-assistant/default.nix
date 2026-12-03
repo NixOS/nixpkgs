@@ -4,7 +4,6 @@
   callPackage,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python314Packages,
   replaceVars,
