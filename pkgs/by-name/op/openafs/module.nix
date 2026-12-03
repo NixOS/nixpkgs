@@ -67,9 +67,9 @@ stdenv.mkDerivation {
     homepage = "https://www.openafs.org";
     license = lib.licenses.ipl10;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      andersk
-      spacefrogg
+    maintainers = [
+      lib.maintainers.andersk
+      lib.maintainers.spacefrogg
     ];
   };
 }
