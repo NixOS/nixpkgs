@@ -13,6 +13,7 @@
   highscore-mgba,
   highscore-mupen64plus,
   highscore-nestopia,
+  highscore-picodrive,
   highscore-prosystem,
   highscore-sameboy,
   highscore-stella,
@@ -26,6 +27,7 @@
     highscore-mgba
     highscore-mupen64plus
     highscore-nestopia
+    highscore-picodrive
     highscore-prosystem
     highscore-sameboy
     highscore-stella
