@@ -9,9 +9,6 @@
   nix-update-script,
 }:
 
-let
-  moduleDir = "lib/modules/${kernel.modDirVersion}/kernel/drivers/hid";
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hid-fanatecff";
   version = "0.3.0";
