@@ -1,0 +1,35 @@
+diff --git a/src/toothspin/source.py b/src/toothspin/source.py
+--- a/src/toothspin/source.py
++++ b/src/toothspin/source.py
+@@ -17,4 +17,3 @@
+ from aiosendspin.models.core import DeviceInfo
+ from aiosendspin.models.player import SupportedAudioFormat
+-from aiosendspin.models.source import ClientHelloSourceFeatures, ClientHelloSourceSupport
+ from aiosendspin.models.types import AudioCodec, GoodbyeReason, Roles, SignalState
+@@ -131,7 +130,4 @@
+             )
+             if self._pin_pairing
+             else None,
+-            source_support=ClientHelloSourceSupport(
+-                features=ClientHelloSourceFeatures(line_sense=True)
+-            ),
+         )
+diff --git a/tests/test_source_integration.py b/tests/test_source_integration.py
+--- a/tests/test_source_integration.py
++++ b/tests/test_source_integration.py
+@@ -11,6 +11,6 @@
+ from aiosendspin.models.types import SignalState
+ from aiosendspin.noise.keys import Identity, generate_psk, psk_id_for
+-from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk
++from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk, StagedPairingPsk
+ from aiosendspin.server.roles.source.events import (
+     SourceSignalChangedEvent,
+     SourceStreamStartedEvent,
+@@ -65,3 +65,6 @@
+     pairing = PairingPsk(psk_id=psk_id_for(psk), psk=psk)
+     await source._store.set_pairing_psk(pairing)  # noqa: SLF001
+-    await server_store.stage_pairing_psk(source.client.identity.peer_id, pairing)
++    await server_store.stage_pairing_psk(
++        source.client.identity.peer_id,
++        StagedPairingPsk(psk_id=pairing.psk_id, psk=pairing.psk),
++    )
