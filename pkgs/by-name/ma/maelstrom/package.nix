@@ -128,7 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
       zlib
       cc-by-30 # artwork
     ];
-    maintainers = with lib.maintainers; [ tmountain ];
+    maintainers = with lib.maintainers; [
+      iedame
+      tmountain
+    ];
     mainProgram = "maelstrom";
     platforms = lib.platforms.unix;
   };
