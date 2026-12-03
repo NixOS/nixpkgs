@@ -57,6 +57,7 @@ let
         else
           null;
       liminePath = cfg.package;
+      inherit (builtins) storeDir;
       efiMountPoint = efi.efiSysMountPoint;
       fileSystems = config.fileSystems;
       luksDevices = builtins.attrNames config.boot.initrd.luks.devices;
@@ -171,6 +172,19 @@ in
 
         This is distinct from {option}`boot.loader.limine.style.interface.resolution`
         which only affects the Limine bootloader's own menu interface.
+      '';
+    };
+
+    installDeviceTree = lib.mkOption {
+      default = config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null;
+      defaultText = lib.literalExpression "config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null";
+      type = lib.types.bool;
+      description = ''
+        Whether to install the devicetree blob specified by
+        {option}`hardware.deviceTree.name` and instruct Limine to pass it to
+        Linux instead of the one provided by the firmware.
+
+        Limine ignores the devicetree blob when booting Linux on x86.
       '';
     };
 
@@ -539,9 +553,19 @@ in
           assertion = cfg.biosSupport -> pkgs.stdenv.hostPlatform.isx86;
           message = "Limine BIOS support is only available on x86 platforms";
         }
+        {
+          assertion =
+            cfg.installDeviceTree
+            -> config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null;
+          message = "Cannot install devicetree without 'config.hardware.deviceTree.enable' enabled and 'config.hardware.deviceTree.name' set";
+        }
       ];
 
       boot.loader.grub.enable = lib.mkDefault false;
+
+      boot.bootspec.extensions."org.nixos.limine" = lib.mkIf cfg.installDeviceTree {
+        devicetree = "${config.hardware.deviceTree.package}/${config.hardware.deviceTree.name}";
+      };
 
       boot.loader.supportsInitrdSecrets = true;
 

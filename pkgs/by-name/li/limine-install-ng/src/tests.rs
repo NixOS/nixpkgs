@@ -1,5 +1,5 @@
 //! Installs into a temporary directory, covering what the NixOS tests do not reach: Xen,
-//! initrd secrets, extra initrds, extra profiles and removing stale files.
+//! initrd secrets, extra initrds, devicetrees, extra profiles and removing stale files.
 
 use std::ffi::CString;
 use std::fs;
@@ -52,6 +52,8 @@ fn installs_and_reinstalls() {
         [
             "efi/boot/BOOTX64.EFI",
             "efi/memtest/memtest.efi",
+            "limine/dtbs/ccc-dtbs-vendor-board.dtb",
+            "limine/dtbs/ddd-dtbs-vendor-board.dtb",
             "limine/kernels/aaa-initrd-initrd",
             "limine/kernels/aaa-linux-bzImage",
             "limine/kernels/bbb-linux-bzImage",
@@ -75,6 +77,8 @@ fn installs_and_reinstalls() {
         )
     );
     assert_eq!(read("limine/kernels/sys2-secrets"), "secret\n");
+    assert_eq!(read("limine/dtbs/ccc-dtbs-vendor-board.dtb"), "dtb a");
+    assert_eq!(read("limine/dtbs/ddd-dtbs-vendor-board.dtb"), "dtb b");
     let secrets_mode = fs::metadata(boot.join("limine/kernels/sys2-secrets"))
         .unwrap()
         .permissions()
@@ -88,6 +92,17 @@ fn installs_and_reinstalls() {
     // Installing again changes nothing.
     assert_eq!(install(&config(json!({}))), conf);
     assert_eq!(self::files(&boot), files);
+
+    // Files outside the store can change, so every installation copies them again.
+    let wallpaper = base.join("etc/wall.png");
+    let name = wallpaper.strip_prefix("/").unwrap().display().to_string();
+    let installed = format!("limine/wallpapers/{}", name.replace('/', "-"));
+    let outside = json!({ "wallpapers": [wallpaper] });
+    write(&wallpaper, "old");
+    install(&config(outside.clone()));
+    write(&wallpaper, "new");
+    install(&config(outside));
+    assert_eq!(read(&installed), "new");
 
     // Every installed file is checksummed by its source.
     let conf = install(&config(json!({ "validateChecksums": true })));
@@ -103,6 +118,19 @@ fn installs_and_reinstalls() {
     );
     let references = conf.lines().filter(|line| line.contains("boot():/limine/"));
     assert!(references.clone().all(|line| line.contains('#')), "{conf}");
+
+    // Different files that would get the same name are refused.
+    let clashing = config(json!({
+        "wallpapers": [
+            base.join("store/eee-wallpapers/a/b-c"),
+            base.join("store/eee-wallpapers/a-b/c"),
+        ],
+    }));
+    let error = install::install(&clashing, &profiles, &base.join("store/sys2")).unwrap_err();
+    assert!(
+        format!("{error:#}").contains("would both be installed as"),
+        "{error:#}"
+    );
 
     // Only the newest generation of each profile is kept.
     let conf = install(&config(json!({ "maxGenerations": 1 })));
@@ -123,6 +151,11 @@ fn populate(base: &Path) {
     write(&path("store/aaa-initrd/initrd"), "initrd a");
     write(&path("store/bbb-linux/bzImage"), "kernel b");
     write(&path("store/www-wallpaper/wall.png"), "wallpaper");
+    write(&path("store/eee-wallpapers/a/b-c"), "wallpaper b-c");
+    write(&path("store/eee-wallpapers/a-b/c"), "wallpaper c");
+    // Both at the same path in their package, as devicetree blobs below a vendor directory are.
+    write(&path("store/ccc-dtbs/vendor/board.dtb"), "dtb a");
+    write(&path("store/ddd-dtbs/vendor/board.dtb"), "dtb b");
     write(
         &path("store/lim-limine/share/limine/BOOTX64.EFI"),
         "limine efi",
@@ -148,6 +181,9 @@ fn populate(base: &Path) {
         Some(&store_path("aaa-initrd/initrd")),
     );
     sys1["org.nixos.specialisation.v1"] = json!({ "other": other });
+    // Built with systemd-boot, which recorded the blob in its own extension.
+    sys1["org.nixos.systemd-boot"] =
+        json!({ "sortKey": "nixos", "devicetree": store_path("ccc-dtbs/vendor/board.dtb") });
     let mut sys2 = boot_json(
         &store_path("sys2"),
         "sys2-label",
@@ -158,6 +194,7 @@ fn populate(base: &Path) {
     spec["kernelParams"] = json!(["quiet"]);
     spec["initrdSecrets"] = json!(secrets_script);
     sys2["org.nixos.extra-initrd.v1"] = json!({ "paths": ["extra/initrd"] });
+    sys2["org.nixos.limine"] = json!({ "devicetree": store_path("ddd-dtbs/vendor/board.dtb") });
     sys2["org.xenproject.bootspec.v2"] = json!({
         "efiPath": store_path("xxx-xen/xen.efi"),
         "multibootPath": store_path("xxx-xen/xen.gz"),
@@ -204,6 +241,7 @@ fn expected_conf(store: &Path) -> String {
 protocol: linux
 kernel_path: boot():/limine/kernels/aaa-linux-bzImage
 cmdline: init={store}/sys1/init
+dtb_path: boot():/limine/dtbs/ccc-dtbs-vendor-board.dtb
 module_path: boot():/limine/kernels/aaa-initrd-initrd"
     );
     let other = format!(
@@ -217,6 +255,7 @@ cmdline: init={store}/sys1-other/init"
 protocol: linux
 kernel_path: boot():/limine/kernels/bbb-linux-bzImage
 cmdline: init={store}/sys2/init quiet
+dtb_path: boot():/limine/dtbs/ddd-dtbs-vendor-board.dtb
 module_path: boot():/limine/kernels/aaa-initrd-initrd
 module_path: boot():/extra/initrd
 module_path: boot():/limine/kernels/sys2-secrets"
@@ -297,6 +336,7 @@ term_margin: 4
 ",
         "wallpapers": [path("store/www-wallpaper/wall.png")],
         "liminePath": path("store/lim-limine"),
+        "storeDir": path("store"),
         "efiBootMgrPath": null,
         "efiMountPoint": path("boot"),
         "fileSystems": {},

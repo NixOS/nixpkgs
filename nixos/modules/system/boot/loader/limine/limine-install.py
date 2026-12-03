@@ -40,6 +40,7 @@ class BootSpec:
     xen: XenBootSpec | None
     initrd: str | None = None
     initrdSecrets: str | None = None
+    devicetree: str | None = None
 
 
 install_config = json.load(open("@configPath@", "r"))
@@ -48,6 +49,7 @@ libc = CDLL("libc.so.6")
 limine_install_dir: Optional[str] = None
 can_use_direct_paths = False
 paths: Dict[str, bool] = {}
+dest_sources: dict[str, str] = {}
 entry_payloads: dict[str, str] = {}
 
 
@@ -114,51 +116,45 @@ def is_fs_type_supported(fs_type: str) -> bool:
     return fs_type.startswith("vfat")
 
 
+def is_in_store(path: str) -> bool:
+    return path.startswith(str(config("storeDir")) + "/")
+
+
 def get_dest_file(path: str) -> str:
-    package_id = os.path.basename(os.path.dirname(path))
-    suffix = os.path.basename(path)
-    return f"{package_id}-{suffix}"
+    """`path` relative to the store, or to `/` outside it, with `/` replaced by `-`."""
+    base = str(config("storeDir")) if is_in_store(path) else "/"
+    return os.path.relpath(path, base).replace("/", "-")
 
 
 def get_dest_path(path: str, target: str) -> str:
-    dest_file = get_dest_file(path)
-    return os.path.join(str(limine_install_dir), target, dest_file)
+    dest_path = os.path.join(str(limine_install_dir), target, get_dest_file(path))
+    source = dest_sources.setdefault(dest_path, path)
+    if source != path:
+        raise Exception(f"{source} and {path} would both be installed as {dest_path}")
+    return dest_path
 
 
 def get_copied_path_uri(path: str, target: str) -> str:
-    result = ""
-
-    dest_file = get_dest_file(path)
     dest_path = get_dest_path(path, target)
 
-    if not os.path.exists(dest_path):
-        copy_file(path, dest_path)
-    else:
+    # Files in the store never change, unlike files outside of it.
+    if is_in_store(path) and os.path.exists(dest_path):
         paths[dest_path] = True
+    else:
+        copy_file(path, dest_path)
 
-    path_with_prefix = os.path.join("/limine", target, dest_file)
-    result = f"boot():{path_with_prefix}"
+    return get_path_uri(path, os.path.join(target, get_dest_file(path)))
+
+
+def get_path_uri(source: str, relative: str) -> str:
+    """The `boot():` URI of `relative` in the install directory, checksummed by `source`."""
+    result = "boot():" + os.path.join("/limine", relative)
 
     if config("validateChecksums"):
-        with open(path, "rb") as file:
-            b2sum = hashlib.blake2b()
-            b2sum.update(file.read())
-
-            result += f"#{b2sum.hexdigest()}"
+        with open(source, "rb") as file:
+            result += "#" + hashlib.blake2b(file.read()).hexdigest()
 
     return result
-
-
-def get_path_uri(path: str) -> str:
-    return get_copied_path_uri(path, "")
-
-
-def get_file_uri(
-    profile: str, gen: Optional[str], spec: Optional[str], name: str
-) -> str:
-    gen_path = get_system_path(profile, gen, spec)
-    path_in_store = os.path.realpath(os.path.join(gen_path, name))
-    return get_path_uri(path_in_store)
 
 
 def get_kernel_uri(kernel_path: str) -> str:
@@ -175,11 +171,17 @@ def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
     extraInitrdExtension = bootjson.get("org.nixos.extra-initrd.v1", {})
     extraInitrdPaths = extraInitrdExtension.get("paths", [])
 
+    # Generations that passed their blob through systemd-boot recorded it there.
+    devicetree = bootjson.get("org.nixos.limine", {}).get("devicetree") or bootjson.get(
+        "org.nixos.systemd-boot", {}
+    ).get("devicetree")
+
     return BootSpec(
         **bootjson["org.nixos.bootspec.v1"],
         specialisations=specialisations,
         xen=xen,
         extraInitrdPaths=extraInitrdPaths,
+        devicetree=devicetree,
     )
 
 
@@ -326,6 +328,9 @@ def config_entry_payload(bootspec: BootSpec, label: str) -> str:
     if resolution is not None:
         entry += f"resolution: {resolution}\n"
 
+    if bootspec.devicetree:
+        entry += "dtb_path: " + get_copied_path_uri(bootspec.devicetree, "dtbs") + "\n"
+
     if bootspec.initrd:
         entry += f"module_path: " + get_kernel_uri(bootspec.initrd) + "\n"
 
@@ -357,7 +362,10 @@ def config_entry_payload(bootspec: BootSpec, label: str) -> str:
         if os.path.exists(initrd_secrets_path_temp):
             copy_file(initrd_secrets_path_temp, initrd_secrets_path)
             os.unlink(initrd_secrets_path_temp)
-            entry += "module_path: " + get_kernel_uri(initrd_secrets_path) + "\n"
+            relative = os.path.join("kernels", os.path.basename(initrd_secrets_path))
+            entry += (
+                "module_path: " + get_path_uri(initrd_secrets_path, relative) + "\n"
+            )
 
         os.umask(old_umask)
     entry_payloads[bootspec.toplevel] = entry
