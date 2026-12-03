@@ -8,14 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pffft";
-  version = "1.3.1";
+  version = "1.3.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "marton78";
     repo = "pffft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sJHUnIb7i01ysSpx7vT2b5xDsqhbJh0CeLoUzVRhGUM=";
+    hash = "sha256-tvTVRUSYOhTcO7mNU0jyd5UNbXDgQ4u8B9ksMw06H0w=";
   };
 
   nativeBuildInputs = [ cmake ];
