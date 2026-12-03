@@ -49,6 +49,8 @@ buildNpmPackage (finalAttrs: {
     ONNXRUNTIME_NODE_INSTALL = "skip";
     # See the @swc/core patch above
     SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK = "1";
+    # Reduce required RAM during build
+    OMNIROUTE_USE_TURBOPACK = "0";
   };
 
   # Prevent bun trying to download binaries
