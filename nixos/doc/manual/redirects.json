@@ -1,4 +1,31 @@
 {
+  "module-services-split-pro": [
+    "index.html#module-services-split-pro"
+  ],
+  "module-services-split-pro-basic-usage": [
+    "index.html#module-services-split-pro-basic-usage"
+  ],
+  "module-services-split-pro-secrets": [
+    "index.html#module-services-split-pro-secrets"
+  ],
+  "module-services-split-pro-database": [
+    "index.html#module-services-split-pro-database"
+  ],
+  "module-services-split-pro-database-external": [
+    "index.html#module-services-split-pro-database-external"
+  ],
+  "module-services-split-pro-migrating": [
+    "index.html#module-services-split-pro-migrating"
+  ],
+  "module-services-split-pro-migrating-uploads": [
+    "index.html#module-services-split-pro-migrating-uploads"
+  ],
+  "module-services-split-pro-migrating-keep-database": [
+    "index.html#module-services-split-pro-migrating-keep-database"
+  ],
+  "module-services-split-pro-migrating-move-database": [
+    "index.html#module-services-split-pro-migrating-move-database"
+  ],
   "module-services-jellystat": [
     "index.html#module-services-jellystat"
   ],

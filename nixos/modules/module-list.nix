@@ -1886,6 +1886,7 @@
   ./services/web-apps/snips-sh.nix
   ./services/web-apps/sogo.nix
   ./services/web-apps/speedtest-tracker.nix
+  ./services/web-apps/split-pro
   ./services/web-apps/sshwifty.nix
   ./services/web-apps/sstorytime.nix
   ./services/web-apps/stash.nix
