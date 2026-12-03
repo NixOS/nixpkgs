@@ -48,13 +48,14 @@ stdenv.mkDerivation {
     "--with-gssapi"
   ];
 
+  buildFlags = [
+    "V=1"
+    "only_libafs"
+  ];
+
   preConfigure = ''
     patchShebangs .
     ./regen.sh -q
-  '';
-
-  buildPhase = ''
-    make V=1 only_libafs
   '';
 
   installPhase = ''
