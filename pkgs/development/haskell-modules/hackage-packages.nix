@@ -250183,12 +250183,12 @@ self: {
     }:
     mkDerivation {
       pname = "fourmolu";
-      version = "0.19.0.1";
-      sha256 = "1xawjckgf1jsdkdscmfnlqazx0lidbpwy3qjf94by48ld3vpyywm";
-      revision = "1";
-      editedCabalFile = "0lzbxm7qz5yg187mzhw05acpa96fjfln35j1s9skvgs2209zjii3";
+      version = "0.21.0.0";
+      sha256 = "sha256-2zIXFaoI0k+/WCdt1vcFkR1c7QfAA3nprRDAmqoGQHg=";
+
       isLibrary = true;
       isExecutable = true;
+
       libraryHaskellDepends = [
         aeson
         ansi-terminal
@@ -250225,6 +250225,7 @@ self: {
         unliftio
         yaml
       ];
+
       testHaskellDepends = [
         base
         bytestring
@@ -250248,10 +250249,13 @@ self: {
         yaml
       ];
       testToolDepends = [ hspec-discover ];
+      
+      homepage = "https://github.com/fourmolu/fourmolu";
       description = "A formatter for Haskell source code";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
       mainProgram = "fourmolu";
     }
+
   ) { };
 
   fourmolu_0_20_1_0 = callPackage (

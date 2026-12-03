@@ -272,14 +272,6 @@ with haskellLib;
       lib.mapAttrs (_: pkg: pkg.overrideScope hls_overlay) (
         super
         // {
-          # Work around test suite not finding executable due to https://github.com/haskell/cabal/issues/11598
-          fourmolu = appendPatches [
-            (pkgs.fetchpatch {
-              name = "fourmolu-absolute-build-tool-paths.patch";
-              url = "https://github.com/fourmolu/fourmolu/commit/9217bc926ab80d20b815f0486be2184db07df4fc.patch";
-              hash = "sha256-ANzuKy5WfWCGZ7HFVBpTtuyUqzFfef/xR/v1KiyJEX4=";
-            })
-          ] super.fourmolu;
 
           haskell-language-server = lib.pipe super.haskell-language-server [
             dontCheck
@@ -296,12 +288,18 @@ with haskellLib;
       )
     )
     hlint
-    fourmolu
     ormolu
     haskell-language-server
     hls-plugin-api
     ghcide
     ;
+
+
+  # fourmolu 0.21 needs Cabal-syntax >=3.16 && <3.17
+  fourmolu = super.fourmolu.override {
+    Cabal-syntax = self.Cabal-syntax_3_16_1_0;
+    ghc-lib-parser = self.ghc-lib-parser_9_14_1_20251220;
+  };
 
   # For -f-auto see cabal.project in haskell-language-server.
   ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser (
