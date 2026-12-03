@@ -18,7 +18,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
 
   build-system = with python3Packages; [ setuptools ];
 
-  propagatedBuildInputs = with python3Packages; [ nengo ];
+  dependencies = with python3Packages; [ nengo ];
 
   # checks req missing:
   #   pyimgur
