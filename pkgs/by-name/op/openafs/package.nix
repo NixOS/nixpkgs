@@ -16,13 +16,13 @@
   docbook_xml_dtd_43,
   libtool_2,
   nixosTests,
-  withDevdoc ? false,
+  withDevdoc ? false, # Extra developer documentation
   doxygen,
-  dblatex, # Extra developer documentation
-  withNcurses ? false,
-  ncurses, # Extra ncurses utilities. Needed for debugging and monitoring.
-  withTsm ? false,
-  tsm-client, # Tivoli Storage Manager Backup Client from IBM
+  dblatex,
+  withNcurses ? false, # Extra ncurses utilities. Needed for debugging and monitoring.
+  ncurses,
+  withTsm ? false, # Tivoli Storage Manager Backup Client from IBM
+  tsm-client,
 }:
 
 let
