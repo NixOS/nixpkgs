@@ -5,6 +5,7 @@
   darwin,
   fetchFromGitHub,
   installShellFiles,
+  libxcb,
   makeBinaryWrapper,
   models-dev,
   nodejs,
@@ -187,6 +188,10 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeLibraryPath [
           stdenv.cc.cc
           wayland
+          # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
+          # Wayland compositor does not expose a data-control protocol
+          # (e.g. GNOME/Mutter).
+          libxcb
         ]
       })
     ''}

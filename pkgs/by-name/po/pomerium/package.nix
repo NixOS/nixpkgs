@@ -1,5 +1,5 @@
 {
-  buildGo126Module,
+  buildGo127Module,
   buildNpmPackage,
   callPackage,
   fetchFromGitHub,
@@ -20,14 +20,14 @@ let
 
   pomerium-envoy = callPackage ./pomerium-envoy.nix { };
 
-  version = "0.33.4";
+  version = "0.34.2";
   src = fetchFromGitHub {
     owner = "pomerium";
     repo = "pomerium";
     rev = "v${version}";
-    hash = "sha256-oXq7ZZt2DsgUEIB8BvxbTMWVUD5kaLgG8KssYYk8yQg=";
+    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
   };
-  vendorHash = "sha256-CZGgCEUfUj2+7G9OpRrhJvZ3exFxAqWYsBmUd59pYPo=";
+  vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
 
   # Needed because buildGoModule does not support go workspaces yet.
   # We use Go's workspace vendor command.
@@ -41,7 +41,7 @@ let
     '';
   };
 in
-buildGo126Module (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "pomerium";
   inherit
     src
@@ -57,7 +57,7 @@ buildGo126Module (finalAttrs: {
     inherit (finalAttrs) version;
     src = "${finalAttrs.src}/ui";
 
-    npmDepsHash = "sha256-Vag3gRsCMCMcf+aPE9MRLweZkiFsY6FjGdlkhgC1CBg=";
+    npmDepsHash = "sha256-JdoPbA7FohM/siodHW9byymL9LRNu4iuNbVYB/i4bDo=";
 
     installPhase = ''
       runHook preInstall
