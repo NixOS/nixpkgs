@@ -444,7 +444,7 @@ in
             ];
 
             environment = {
-              COMPOSER_HOME = "/var/lib/pelican/.composer";
+              COMPOSER_HOME = "${cfg.stateDir}/.composer";
               COMPOSER_CACHE_DIR = "/var/cache/pelican/composer";
             };
 
