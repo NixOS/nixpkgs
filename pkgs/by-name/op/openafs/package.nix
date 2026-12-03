@@ -88,7 +88,6 @@ stdenv.mkDerivation {
       "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
       ${lib.optionalString withTsm "--enable-tivoli-tsm"}
       ${lib.optionalString (!withNcurses) "--disable-gtx"}
-      "--disable-linux-d_splice-alias-extra-iput"
     )
   ''
   + lib.optionalString withTsm ''
