@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "pyphen";
-  version = "0.18.1";
+  version = "0.19.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-265vu+TwHLIGEItDVz2FfGcQe+nQ446xsI1voiEGNKc=";
+    hash = "sha256-ayCk9utnb56ta3bMqIOhWPZ92ZsWew0Fr//MgIWwPVU=";
   };
 
   build-system = [ flit-core ];
@@ -26,10 +26,12 @@ buildPythonPackage rec {
     description = "Module to hyphenate text";
     homepage = "https://github.com/Kozea/Pyphen";
     changelog = "https://github.com/Kozea/Pyphen/releases/tag/${version}";
-    license = with lib.licenses; [
-      gpl2
-      lgpl21
-      mpl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Plus
+        lgpl21Plus
+        mpl11
+      ];
   };
 }
