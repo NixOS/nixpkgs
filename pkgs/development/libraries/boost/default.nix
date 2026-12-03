@@ -33,4 +33,5 @@ in
   boost190 = makeBoost ./1.90.nix;
   boost191 = makeBoost ./1.91.nix;
   boost192 = makeBoost ./1.92.nix;
+  boost193 = makeBoost ./1.93.nix;
 }
