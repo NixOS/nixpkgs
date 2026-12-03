@@ -5,13 +5,13 @@
 }:
 buildFishPlugin (finalAttrs: {
   pname = "fishtape";
-  version = "3.0.1";
+  version = "4.1.1";
 
   src = fetchFromGitHub {
     owner = "jorgebucaran";
     repo = "fishtape";
     tag = finalAttrs.version;
-    hash = "sha256-Sp2IarJe2SVBH1pD7pdDnXrndG4h3b5G4f3SMBceShw=";
+    hash = "sha256-1cf5ahiv5yrwc9zxv3ifqz764b0arndjbzz57zwwr2qrfb9l94dz";
   };
 
   checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
