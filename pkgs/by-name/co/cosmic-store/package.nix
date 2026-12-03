@@ -9,7 +9,6 @@
   aws-lc,
   glib,
   flatpak,
-  openssl,
   zstd,
   nix-update-script,
   nixosTests,
@@ -44,7 +43,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     glib
     flatpak
-    openssl
     zstd
   ];
 
