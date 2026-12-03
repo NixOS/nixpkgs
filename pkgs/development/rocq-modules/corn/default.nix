@@ -17,7 +17,7 @@
     in
     with lib.versions;
     lib.switch coq.coq-version [
-      (case (range "8.19" "9.2") "9.2.0")
+      (case (range "8.19" "9.3") "9.2.0")
       (case (range "8.18" "9.0") "9.0.0")
       (case (range "8.18" "8.20") "8.20.0")
       (case (range "8.17" "8.20") "8.19.0")
