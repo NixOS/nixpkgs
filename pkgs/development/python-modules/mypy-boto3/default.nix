@@ -55,8 +55,8 @@ in
       "sha256-88vT/LKzDnhu3pK5CIDfzibnpo+zDL91rjiXeecrHEg=";
 
   mypy-boto3-acm-pca =
-    buildMypyBoto3Package "acm-pca" "1.44.1"
-      "sha256-SQQ8z+MwFzC40ng1jLqrVNAayHGw8SaKG27Ld3VPPUQ=";
+    buildMypyBoto3Package "acm-pca" "1.44.17"
+      "sha256-RB4/wA8lKRmos8s7yf9UQDNbgHEpZhhrDTn3HLvZyzg=";
 
   mypy-boto3-amp =
     buildMypyBoto3Package "amp" "1.44.0"
