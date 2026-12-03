@@ -153,6 +153,7 @@ stdenv.mkDerivation {
     license = lib.licenses.ipl10;
     platforms = lib.platforms.linux;
     maintainers = [
+      lib.maintainers.andersk
       lib.maintainers.spacefrogg
     ];
   };
