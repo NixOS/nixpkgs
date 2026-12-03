@@ -1,9 +1,7 @@
 {
   lib,
   stdenv,
-  rust,
-  symlinkJoin,
-  makeRustPlatform,
+  rustPlatform,
   bpf-linker,
   pkg-config,
   installShellFiles,
@@ -17,24 +15,7 @@
   openssl,
 }:
 let
-  rustPackages = rust.packages.stable;
-  inherit (rustPackages.rustc) llvmPackages;
-  inherit (rustPackages.rustPlatform) rustLibSrc;
-  sysroot = symlinkJoin {
-    name = "rustc-sysroot-with-lib-src";
-    paths = [ rustPackages.rustc-unwrapped ];
-    postBuild = ''
-      mkdir -p $out/lib/rustlib/src/rust
-      ln -s ${rustLibSrc} $out/lib/rustlib/src/rust/library
-    '';
-  };
-  rustcWithLibSrc = rustPackages.rustc.override {
-    inherit sysroot;
-  };
-  rustPlatform = makeRustPlatform {
-    rustc = rustcWithLibSrc;
-    inherit (rustPackages) cargo;
-  };
+  inherit (rustPlatform.rust.rustc) llvmPackages;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "scx_rustscheds";
@@ -78,10 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # fatal error: 'errno.h' file not found
     BPF_EXTRA_CFLAGS_PRE_INCL = "-idirafter ${lib.getInclude stdenv.cc.libc}/include";
     EXPECTED_SCHEDULERS = lib.concatStringsSep " " finalAttrs.passthru.schedulers;
-    NIX_RUSTFLAGS = lib.concatStringsSep " " [
-      "--remap-path-prefix=${sysroot}=/rustc"
-      "--remap-path-prefix=${rustLibSrc}=/rustc/lib/rustlib/src/rust/library"
-    ];
+    __CARGO_TESTS_ONLY_SRC_ROOT = rustPlatform.rustLibSrc;
+    NIX_RUSTFLAGS = "--remap-path-prefix=${rustPlatform.rustLibSrc}=/";
   };
 
   # most of the tests rely on system CPU topology info,
