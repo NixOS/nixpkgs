@@ -8,7 +8,6 @@
   flex,
   bison,
   kernel,
-  glibc,
   perl,
   libtool_2,
   libkrb5,
@@ -50,13 +49,6 @@ stdenv.mkDerivation {
 
   preConfigure = ''
     patchShebangs .
-    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
-      echo "Patch /usr/include and /usr/src in $i"
-      substituteInPlace $i \
-        --replace "/usr/include" "${glibc.dev}/include" \
-        --replace "/usr/src" "${kernelBuildDir}"
-    done
-
     ./regen.sh -q
   '';
 
