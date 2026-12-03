@@ -47,6 +47,9 @@ stdenv.mkDerivation {
   ]
   ++ lib.optional withTsm ./tsmbac.patch;
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
     autoconf
