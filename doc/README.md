@@ -41,6 +41,12 @@ If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
 To build the documentation, run `nix-build doc`.
 A successful build is stored in `./result/share/doc/nixpkgs/manual.html`.
 
+### Pinned scope
+
+The `nixpkgs-manual` top-level attribute is—as most packages are—built in the scope of the current workdir.
+The `default.nix` and `shell.nix` in this directory use a different scope.
+For convenience, they use a checkout for which the public cache is populated.
+
 ### Testing redirects
 
 Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.
