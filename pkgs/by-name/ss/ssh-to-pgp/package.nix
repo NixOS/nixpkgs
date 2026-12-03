@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ssh-to-pgp";
-  version = "1.1.6";
+  version = "1.1.7";
 
   src = fetchFromGitHub {
     owner = "Mic92";
     repo = "ssh-to-pgp";
     rev = finalAttrs.version;
-    sha256 = "sha256-h1/KWkbHpROkMRJ3pMN42/9+thlfY8BtWoOvqt7rxII=";
+    sha256 = "sha256-qdwvklrl4YFItW7j8o/2Y3oNau5hesSEKS60ag7j2aw=";
   };
 
-  vendorHash = "sha256-2FKOonSdsAQPYttABW5xBkmXraqbTRc8ck882fmtlcI=";
+  vendorHash = "sha256-e+ZYiMMmUPIrjr8nTHPZ68dgm/TEffDPv+c3acsoxH4=";
 
   nativeCheckInputs = [ gnupg ];
   checkPhase = ''
