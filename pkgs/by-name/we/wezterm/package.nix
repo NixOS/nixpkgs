@@ -4,6 +4,8 @@
   fetchFromGitHub,
   fontconfig,
   installShellFiles,
+  callPackage,
+  libgit2,
   libGL,
   libx11,
   libxcb,
@@ -16,6 +18,7 @@
   python3,
   runCommand,
   rustPlatform,
+  sqlite,
   vulkan-loader,
   wayland,
   wezterm,
@@ -24,19 +27,20 @@
   libxcb-keysyms,
   libxcb-wm,
   zlib,
+  zstd,
   rcodesign,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wezterm";
-  version = "0-unstable-2026-10-26";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "wezterm";
     repo = "wezterm";
-    rev = "e68a8ec27727fbbda15e07f0a0737cd5e16481f6";
+    rev = "b65608c35ff43c8cc746945b48f1f6d96472e116";
     fetchSubmodules = true;
-    hash = "sha256-PV7jhhNleXPHu9aigHQT4lRTOl5uIR8eI8sFaNwlXQY=";
+    hash = "sha256-gqYb6YzQ2v9q0HoiRk7Oz7dBGwox3LdKCdZz1CGrq6g=";
   };
 
   postPatch = ''
@@ -59,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://github.com/wezterm/wezterm/blob/main/nix/flake.nix#L134
   auditable = false;
 
-  cargoHash = "sha256-GiHuJkkcPKoQpzVKDlbI2eZVj+5Fns/CHKxRtBw39WU=";
+  cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -74,8 +78,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     fontconfig
+    libgit2
     openssl
+    sqlite
     zlib
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libx11
@@ -136,14 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     # the headless variant is useful when deploying wezterm's mux server on remote severs
-    headless = import ./headless.nix {
-      inherit
-        openssl
-        pkg-config
-        rustPlatform
-        wezterm
-        ;
-    };
+    headless = callPackage ./headless.nix { };
 
     terminfo =
       runCommand "wezterm-terminfo"

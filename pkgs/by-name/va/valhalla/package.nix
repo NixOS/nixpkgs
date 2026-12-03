@@ -10,6 +10,7 @@
   expat,
   geos,
   libgeotiff,
+  libsodium,
   libspatialite,
   libtiff,
   luajit,
@@ -29,13 +30,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "valhalla";
-  version = "3.9.0";
+  version = "3.9.3";
 
   src = fetchFromGitHub {
     owner = "valhalla";
     repo = "valhalla";
     tag = finalAttrs.version;
-    hash = "sha256-dr7F7tuqpSfDnH7Ays58vKoCysepZkPSIerMweMErH4=";
+    hash = "sha256-lrt1dDAOUkHstmc+PlF2zhy+AEAtmr57Vvj+9w1mXU8=";
     fetchSubmodules = true;
   };
 
@@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     cxxopts
     expat
     libgeotiff
+    libsodium
     libtiff
     lz4
     openssl
@@ -89,6 +91,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+      version = testers.testVersion {
+        package = finalAttrs.finalPackage;
+        command = "valhalla_service --version";
+      };
     };
     updateScript = nix-update-script { };
   };

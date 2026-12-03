@@ -20,6 +20,7 @@
   openssl,
   pciutils,
   pulseaudio,
+  sqlite,
   wl-clipboard,
   wtype,
   which,
@@ -35,6 +36,7 @@
   vulkan-loader,
 
   onnxSupport ? false,
+  oniguruma,
   onnxruntime,
 
   hipSupport ? false,
@@ -109,6 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     alsa-lib
     openssl
+    sqlite
   ]
   ++ lib.optionals hipSupport (
     with rocmPackages;
@@ -123,6 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     vulkan-loader
   ]
   ++ lib.optionals onnxSupport [
+    oniguruma
     onnxruntime
   ];
 
@@ -189,7 +193,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   doInstallCheck = true;
 
-  passthru.update-script = nix-update-script { };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Voice-to-text with push-to-talk for Wayland compositors";

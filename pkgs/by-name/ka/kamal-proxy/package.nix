@@ -1,22 +1,22 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   nix-update-script,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "kamal-proxy";
-  version = "0.9.2";
+  version = "0.10.3";
 
   src = fetchFromGitHub {
     owner = "basecamp";
     repo = "kamal-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kB2mOw3/kkckiud00HeOQ4ItyKfAfeeK6xR1vuJZgjo=";
+    hash = "sha256-cx4ruglwWWhzbb+rdEz3iUXK1F3mhregz/QY/4YjjT0=";
   };
 
-  vendorHash = "sha256-Zw2a3mBmYNvIYXg7TdO6zi9PHPyGDdbKj6eOVvBWVQY=";
+  vendorHash = "sha256-LQjpn5fKADbYPIsRshzdMNViw4j43hOdWeerB3GRRkY=";
 
   subPackages = [ "cmd/kamal-proxy" ];
 

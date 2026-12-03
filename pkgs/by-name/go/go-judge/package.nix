@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-judge";
-  version = "1.13.3";
+  version = "1.14.2";
 
   src = fetchFromGitHub {
     owner = "criyle";
     repo = "go-judge";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-VUhIqld49w849/cQCJ5ZKxz9+pahk3I0BUU2WQajgME=";
+    hash = "sha256-69qYe7nhSWI9x2hScjuW7Meu6jsDoPF9pqM3I9CQq9Y=";
   };
 
-  vendorHash = "sha256-qKxs3FF9kuvq/vZpI89HOzs2FBuAVS3ikih8RyT6Xfc=";
+  vendorHash = "sha256-/bJ6oEhsFWJmQublC+Bwy5267Rvhi6A/jW+2sTJTrFc=";
 
   tags = [
     "nomsgpack"

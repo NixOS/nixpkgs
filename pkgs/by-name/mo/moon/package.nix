@@ -4,6 +4,8 @@
   rustPlatform,
   fetchFromGitHub,
   openssl,
+  aws-lc,
+  zstd,
   pkg-config,
   protobuf,
   versionCheckHook,
@@ -15,23 +17,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moon";
-  version = "2.6.4";
+  version = "2.6.7";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "moon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rUDE8FBNmP0sCDlaOr7jkBeQrsrvHdOruxlHTUo/+Kc=";
+    hash = "sha256-GVrf3+tCMBNriMBtYpA8TS7dNDvQB5PLjHO/ZqHSCUY=";
   };
 
-  cargoHash = "sha256-HV/lwUOEBF2JSXO58TTgwWG70Tc6qkuV3/XY/zmXoH4=";
+  cargoHash = "sha256-lz4afjYvvR1JAQXQn3xMw3vO5foO44zGRuW7gtwcvko=";
 
   env = {
     RUSTFLAGS = "-C strip=symbols";
     OPENSSL_NO_VENDOR = 1;
   };
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    aws-lc
+    zstd
+  ];
   nativeBuildInputs = [
     pkg-config
     protobuf

@@ -15,7 +15,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "whisp";
-  version = "1.6.1";
+  version = "1.7.0";
 
   pyproject = false;
 
@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "tanaybhomia";
     repo = "whisp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-z9RAS+KlvCrDIQhbjmHSKDI0LRmkuMMsky3w3Jdozrs=";
+    hash = "sha256-qe/ISrGtQv0hfm5UBKKe5GtmPW52LkdDuuFSh41CTbc=";
   };
 
   nativeBuildInputs = [
@@ -59,8 +59,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ${lib.optionalString withTesseractOCR ''--prefix PATH : "${lib.makeBinPath [ tesseract ]}"''}
     )
   '';
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Scratchpad inspired by the 'anti-note' philosophy";

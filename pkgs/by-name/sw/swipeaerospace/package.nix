@@ -4,6 +4,7 @@
   fetchFromGitHub,
   lib,
   nix-update-script,
+  open-apple-macros,
   stdenv,
   swift,
 }:
@@ -41,6 +42,7 @@ let
         -swift-version 5 \
         -emit-library \
         -emit-module \
+        -target ${stdenv.hostPlatform.swift.triple} \
         -module-name Socket \
         -emit-module-path "$buildDir/Socket.swiftmodule" \
         -Xlinker -install_name -Xlinker "$out/lib/libSocket.dylib" \
@@ -119,11 +121,13 @@ stdenv.mkDerivation (finalAttrs: {
 
     swiftc \
       -I${lib.getDev blueSocket}/lib/swift/${stdenv.hostPlatform.swift.platform} \
+      -external-plugin-path ${open-apple-macros}/lib/swift/host/plugins#${open-apple-macros}/libexec/swift/plugins/OpenAppleMacrosServer \
+      -disable-sandbox \
       -O \
       -swift-version 5 \
       -parse-as-library \
       -module-name SwipeAeroSpace \
-      -Xlinker -platform_version -Xlinker macos -Xlinker 13.5 -Xlinker 26.0 \
+      -target ${stdenv.hostPlatform.swift.triple} \
       -framework AppKit \
       -framework Cocoa \
       -framework SwiftUI \

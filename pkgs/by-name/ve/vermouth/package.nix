@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vermouth";
-  version = "2.7.0";
+  version = "2.9.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,20 +22,20 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "dekomote";
     repo = "vermouth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lLdTmZCPSFU9GRMABKPXOXuAKO4rkALWF2rPpyMSW2Y=";
+    hash = "sha256-5EZMNeu0CbLetsCTjwf5qXPscCZ10p5HIlSpNFQ63tg=";
   };
 
   nativeBuildInputs = [
     cmake
     qt6.qtbase
     qt6.wrapQtAppsHook
+    kdePackages.extra-cmake-modules
   ];
 
   buildInputs = [
     qt6.qtbase
     qt6.qtdeclarative
 
-    kdePackages.extra-cmake-modules
     kdePackages.kcoreaddons
     kdePackages.ki18n
     kdePackages.kirigami

@@ -5,22 +5,29 @@
   nix-update-script,
 }:
 
-python3Packages.buildPythonApplication (finalAttrs: {
+let
+  pythonPackages = python3Packages.overrideScope (
+    final: prev: {
+      # Necessary until fastmcp works with mcp 2.x
+      mcp = final.mcp_1;
+    }
+  );
+in
+pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "hindsight-api-slim";
-  version = "1.1.0";
+  version = "1.3.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "vectorize-io";
     repo = "hindsight";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0+BuUhlf3mljlo9F9cVLcnOORZhMlK1mFY7Cqem6oYs=";
+    hash = "sha256-a02cE7GOXHuu57XBRFl9Oq5KIW0+/9dm8wo9EmY3pVw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
 
-  build-system = with python3Packages; [ hatchling ];
+  build-system = with pythonPackages; [ hatchling ];
 
   pythonRemoveDeps = [
     # Not packaged in nixpkgs, and only used by the optional Copilot LLM provider
@@ -28,18 +35,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
+    "asyncpg"
     "opentelemetry-api"
     "opentelemetry-sdk"
     "opentelemetry-instrumentation-fastapi"
     "opentelemetry-exporter-prometheus"
     "opentelemetry-exporter-otlp-proto-http"
     "opentelemetry-semantic-conventions"
-    "regex"
     "greenlet"
   ];
 
   dependencies =
-    with python3Packages;
+    with pythonPackages;
     [
       aiohttp
       alembic

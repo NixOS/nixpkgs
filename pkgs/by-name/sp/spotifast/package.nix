@@ -34,22 +34,24 @@ let
     libxcursor
     libxi
     libxrandr
+    pipewire
+    libpulseaudio
   ];
 in
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "spotifast";
-  version = "0.14.2";
+  version = "0.17.3";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "crmne";
     repo = "spotifast";
-    tag = "v${version}";
-    hash = "sha256-LdhBPj7ZrXXMvQpM/DqYH5m7zH7duTZ/tZbHO3XI5CQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vWzI8anVhhBqjB9/djYZ4B3u2aB9XIqgNPz3TIYvzVI=";
   };
 
-  cargoHash = "sha256-q6wmUeh102dRN4yIwPogq726Zx4AcefUT4lDiqhSnMU=";
+  cargoHash = "sha256-gOJarFseeOUxhwEE+Y2wqwhjX0BVmDrF5/R8epPJ6uQ=";
 
   # projectm-sys only searches lib, while CMake may otherwise install to lib64.
   postPatch = ''
@@ -77,6 +79,15 @@ rustPlatform.buildRustPackage rec {
 
   nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ dbus ];
 
+  # Orphan soloist process never appears in the Nix sandbox; upstream CI runs it outside Nix.
+  checkFlags = [
+    "--skip=soloist::tests::reclaims_a_leftover_soloist_from_this_installation"
+  ]
+  # The child process outlives its killed parent in the Darwin sandbox.
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "--skip=soloist::owned::tests::a_child_dies_with_its_killed_parent"
+  ];
+
   buildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [
       alsa-lib
@@ -86,6 +97,10 @@ rustPlatform.buildRustPackage rec {
       libx11
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    NIX_LDFLAGS = "-lclang_rt.osx"; # `soloist_audio` uses @available; needs compiler-rt on Darwin.
+  };
 
   postFixup =
     lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -111,8 +126,8 @@ rustPlatform.buildRustPackage rec {
       cp "$out/bin/spotifast" "$app/MacOS/$executable"
       icnsify packaging/macos/icon-1024.png -o "$app/Resources/spotifast.icns"
       substitute packaging/macos/Info.plist "$app/Info.plist" \
-        --replace-fail __VERSION__ "${version}" \
-        --replace-fail __BUILD__ "${lib.head (lib.splitString "-" version)}" \
+        --replace-fail __VERSION__ "${finalAttrs.version}" \
+        --replace-fail __BUILD__ "${lib.head (lib.splitString "-" finalAttrs.version)}" \
         --replace-fail __EXECUTABLE__ "$executable" \
         --replace-fail __IDENTIFIER__ "$identifier"
     '';
@@ -128,10 +143,10 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Fast native Spotify client with local playback and Spotify Connect";
     homepage = "https://spotifast.rocks";
-    changelog = "https://github.com/crmne/spotifast/releases/tag/v${version}";
+    changelog = "https://github.com/crmne/spotifast/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ DmitrySkibitsky ];
     mainProgram = "spotifast";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

@@ -1,12 +1,12 @@
 {
   lib,
-  apple-sdk_26,
   fetchFromGitHub,
   darwin,
   actool,
   ibtool,
   makeWrapper,
   nix-update-script,
+  open-apple-macros,
   swift,
   stdenv,
 }:
@@ -111,7 +111,7 @@ let
       CFBundleIdentifier = "com.knollsoft.Rectangle";
       CFBundleName = "Rectangle";
       CFBundleShortVersionString = version;
-      CFBundleVersion = "110";
+      CFBundleVersion = "112";
       CFBundleURLTypes = [ { CFBundleURLSchemes = [ "rectangle" ]; } ];
       CFBundleIconFile = "AppIcon";
       CFBundleIconName = "AppIcon";
@@ -125,13 +125,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rectangle";
-  version = "2.0.4";
+  version = "2.0.5";
 
   src = fetchFromGitHub {
     owner = "rxhanson";
     repo = "Rectangle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-je+LQWsbM8PB8iSz8qW/PpY+bO1KEE60JSr+HZxkGlc=";
+    hash = "sha256-/BXzh/pnUFr36r4y6kl6gcGKjyMadtdRL7wGs5bRGy0=";
   };
 
   nativeBuildInputs = [
@@ -141,22 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
     darwin.autoSignDarwinBinariesHook
     makeWrapper
   ];
-
-  buildInputs = [
-    apple-sdk_26
-  ];
-
-  postPatch = ''
-    # Requires the macOS 27 SDK, whose Swift interfaces are too new for our Swift
-    substituteInPlace Rectangle/AppDelegate.swift \
-      --replace-fail "newMenuItem.preferredImageVisibility = .visible" ""
-
-    # Annotate the closure type, otherwise the type checker times out
-    substituteInPlace Rectangle/MultiWindow/GridTiling.swift \
-      --replace-fail \
-        "let candidates = (0..<stages.count).map { step in" \
-        "let candidates = (0..<stages.count).map { (step: Int) -> Int in"
-  '';
 
   dontConfigure = true;
 
@@ -172,6 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     nixLog "building Sparkle stub framework"
     swiftc "''${commonSwiftFlags[@]}" -emit-module -emit-library \
+      -target ${stdenv.hostPlatform.swift.triple} \
       -module-name Sparkle -module-link-name Sparkle \
       -emit-module-path "$buildDir/Sparkle.swiftmodule" \
       -Xlinker -install_name -Xlinker "@rpath/Sparkle.framework/Sparkle" \
@@ -212,9 +197,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     nixLog "compiling Rectangle (''${#rectSwiftFiles[@]} swift files)"
     swiftc "''${commonSwiftFlags[@]}" -emit-executable \
+      -target ${stdenv.hostPlatform.swift.triple} \
       -module-name Rectangle \
       -import-objc-header Rectangle/Rectangle-Bridging-Header.h \
       -I "$buildDir" -L "$buildDir" \
+      -external-plugin-path ${open-apple-macros}/lib/swift/host/plugins#${open-apple-macros}/libexec/swift/plugins/OpenAppleMacrosServer \
+      -disable-sandbox \
       -Xcc -fmodule-map-file="$buildDir/MAS_headers/MASShortcut/module.modulemap" \
       -Xcc -I"$buildDir/MAS_headers" \
       -lSparkle -lMASShortcut \

@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "stratis-cli";
-  version = "3.9.1";
+  version = "3.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "stratis-storage";
     repo = "stratis-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XrzTFkr/VHP4eJts6wu6RhKaaMaqHWVQWHesbDSjx6A=";
+    hash = "sha256-ZvEjU93h35R6+oDZhQaHfkWrR6d/zVxRcjC33cnbkJI=";
   };
 
   build-system = with python3Packages; [
@@ -27,7 +27,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     justbytes
     packaging
     psutil
-    python-dateutil
     wcwidth
   ];
 

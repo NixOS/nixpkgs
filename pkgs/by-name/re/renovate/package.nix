@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
-  nodejs_24,
+  nodejs_26,
   pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -17,12 +17,12 @@
 }:
 
 let
-  nodejs = nodejs_24;
+  nodejs = nodejs_26;
   pnpm = pnpm_11;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "44.181.0";
+  version = "44.247.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-u13YbgCuZNIMFMLXIBR33lLu9cwtLRfp9qOSt9cNFZk=";
+    hash = "sha256-P0tlgSjt3OY6UymMoPobz1NAUmh5gLm2NqpL9JG91fM=";
   };
 
   postPatch = ''
@@ -55,8 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-IvNJCbIjt7FGw+8uLvN1513QDbFuoZ7U2r1VcA66n2A=";
+    fetcherVersion = 5;
+    hash = "sha256-KM5vpUTleTwzsIgmHp3qRNy4FBa0INURWXAlvDq33KI=";
   };
 
   env.COREPACK_ENABLE_STRICT = 0;
@@ -72,11 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
   # new native dependencies could bloat up binary size.
   + ''
     pnpm rebuild
-    rm -rf node_modules/.pnpm/re2*/node_modules/re2/build/Release/{obj.target,.deps} \
-      node_modules/.pnpm/re2*/node_modules/re2/vendor
-
     pnpm build
     pnpm prune --prod --ignore-scripts
+
+    # re2 only needs its compiled addon at runtime, the rest of its build output
+    # and node-gyp reference python3, pnpm and nodejs-slim
+    re2=$(echo node_modules/.pnpm/re2@*/node_modules/re2)
+    find $re2/build -mindepth 1 ! -path $re2/build/Release ! -path $re2/build/Release/re2.node -delete
+    rm -r $re2/vendor $re2/../node-gyp node_modules/.pnpm/{node-gyp@*,node_modules/node-gyp}
 
     runHook postBuild
   '';
@@ -110,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     };
   };
+
+  disallowedRequisites = [
+    python3
+    pnpm
+    pnpm.nodejs-slim
+  ];
 
   meta = {
     description = "Cross-platform Dependency Automation by Mend.io";

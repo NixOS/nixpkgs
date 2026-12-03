@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "apify-fingerprint-datapoints";
-  version = "0.15.0";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "apify_fingerprint_datapoints";
     inherit (finalAttrs) version;
-    hash = "sha256-V3b+c/6qORAmXK5VWZVSsJjzpxbYhyyaDCKV/yu2gNw=";
+    hash = "sha256-lASsGVbBM+8qK/861wDQ/mBqOto8BrE8uYu03R28aRs=";
   };
 
   build-system = [ hatchling ];

@@ -1,11 +1,13 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   cmake,
   pkg-config,
   protobuf,
   fontconfig,
+  aws-lc,
+  apple-sdk_26,
   libgit2,
   openssl,
   sqlite,
@@ -40,6 +42,8 @@
 }:
 
 let
+  # Zed uses str::trim_prefix and std::mem::DropGuard, stabilized in Rust 1.100.
+  inherit (rustPackages_1_100) rustPlatform;
   channel = "stable";
   executableName = "zeditor";
   # Based on vscode.fhs
@@ -99,7 +103,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zed-editor";
-  version = "1.26.2";
+  version = "1.31.0";
 
   outputs = [
     "out"
@@ -112,7 +116,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "zed-industries";
     repo = "zed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N0gI3kEYm8CwF82wahzO2RqUpEmmGmN0RTKfBkFnSJE=";
+    hash = "sha256-N5fSdfhz9Hc1gzy/klAR6Q62X5t9kTg/8HLat7+waok=";
   };
 
   postPatch = ''
@@ -135,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
   '';
 
-  cargoHash = "sha256-TpeNlXZvh0gkjdD7RML5YvHnPOHLsIDgUQMu32K5XTk=";
+  cargoHash = "sha256-NYIc4ZTSOxMTb8/owOkQHLTU7PAtD8FQi8tLcKDxK2Q=";
 
   __structuredAttrs = true;
 
@@ -155,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   dontUseCmakeConfigure = true;
 
   buildInputs = [
+    aws-lc
     libgit2
     sqlite
     zlib
@@ -174,6 +179,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxext
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    apple-sdk_26
     # required by installPhase
     git
   ];
@@ -304,7 +310,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     )
   ''
   + lib.optionalString buildRemoteServer ''
-    install -Dm755 $release_target/remote_server $remote_server/bin/${finalAttrs.remoteServerExecutableName}
+    install -Dm755 $release_target/remote-server $remote_server/bin/${finalAttrs.remoteServerExecutableName}
   ''
   + ''
     runHook postInstall

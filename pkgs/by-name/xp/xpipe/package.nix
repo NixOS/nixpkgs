@@ -39,7 +39,7 @@ let
 
   hash =
     {
-      x86_64-linux = "sha256-5Dmw1lPal6sZC4R/A5S2AvlsO6HH1lVIwft/j9K4Qiw=";
+      x86_64-linux = "sha256-u/gNQEI+lmpKVsyVW/0ZYyvJPs+pmWF4DjohwTl/FdY=";
     }
     .${system} or throwSystem;
 
@@ -48,7 +48,7 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "xpipe";
-  version = "24.9";
+  version = "24.13";
 
   src = fetchzip {
     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";

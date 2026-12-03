@@ -33,7 +33,7 @@
 }:
 
 let
-  inherit (builtins) unsafeGetAttrPos;
+  inherit (builtins) unsafeGetAttrPos warn;
   inherit (lib)
     concatMapStrings
     elem
@@ -386,7 +386,17 @@ lib.extendMkDerivation {
           python
         ];
 
-      inherit __structuredAttrs strictDeps;
+      __structuredAttrs =
+        if attrs.__structuredAttrs or false then
+          warn "Explicitly setting `__structuredAttrs = true;` for Python package ${name} is redundant" __structuredAttrs
+        else
+          __structuredAttrs;
+
+      strictDeps =
+        if attrs.strictDeps or false then
+          warn "Explicitly setting `strictDeps = true;` for Python package ${name} is redundant" strictDeps
+        else
+          strictDeps;
 
       env = {
         LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
@@ -542,6 +552,36 @@ lib.extendMkDerivation {
                 in
                 ''
                   ${finalAttrs.name}: Deprecated argument pytestFlagsArray found${posString}
+                    Use pytestFlags or (enabled|disabled)(TestPaths|Tests|TestMarks) instead.
+                '';
+            };
+
+          # Deprecated unittestFlagsArray (internal)
+          ${
+            if
+              finalAttrs ? unittestFlagsArray
+              && finalAttrs.unittestFlagsArray != null
+              && finalAttrs.unittestFlagsArray != [ ]
+            then
+              "buildPythonPackage-internal-unittestFlagsArray"
+            else
+              null
+          } =
+            {
+              kind = "broken";
+              message =
+                let
+                  pos =
+                    if
+                      attrs ? unittestFlagsArray && attrs.unittestFlagsArray != null && attrs.unittestFlagsArray != [ ]
+                    then
+                      unsafeGetAttrPos "unittestFlagsArray" attrs
+                    else
+                      null;
+                  posString = optionalString (pos != null) " at ${pos.file}:${toString pos.line}";
+                in
+                ''
+                  ${finalAttrs.name}: Deprecated argument unittestFlagsArray found${posString}
                     Use pytestFlags or (enabled|disabled)(TestPaths|Tests|TestMarks) instead.
                 '';
             };

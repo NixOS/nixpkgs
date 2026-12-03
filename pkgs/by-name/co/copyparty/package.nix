@@ -71,11 +71,11 @@ in
 
 python3Packages.buildPythonApplication rec {
   pname = "copyparty${nameSuffix}";
-  version = "1.20.26";
+  version = "1.20.28";
 
   src = fetchurl {
     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
-    hash = "sha256-rH6gW96NQxsyzC/2GPJ1Tka9lnvxDeqmZU2smkSab/k=";
+    hash = "sha256-0CidlUsY8DP3+SQCIegf3Kktix4aqdb+btbA/wt2K28=";
   };
 
   pyproject = true;
@@ -97,7 +97,6 @@ python3Packages.buildPythonApplication rec {
     ++ lib.optional withCertgen cfssl
     ++ (lib.optionals withThumbnails [
       pillow
-      pillow-jpls
       pillow-heif
       rawpy
     ])
@@ -137,8 +136,8 @@ python3Packages.buildPythonApplication rec {
           # https://github.com/codemirror/codemirror5
           codemirror = lib.licenses.mit;
           # https://github.com/cure53/DOMPurify
-          dompurify = [
-            asl20 # or
+          dompurify = OR [
+            asl20
             mpl20
           ];
           # https://github.com/FortAwesome/Font-Awesome
@@ -162,7 +161,7 @@ python3Packages.buildPythonApplication rec {
           lib.unique
         ];
       in
-      res;
+      lib.licenses.AND res;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       # the javascript deps come pre-built

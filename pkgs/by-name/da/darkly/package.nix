@@ -10,13 +10,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "darkly";
-  version = "0.5.41";
+  version = "0.5.49";
 
   src = fetchFromGitHub {
     owner = "Bali10050";
     repo = "Darkly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ivTU+lcMXiyCOLbwYaz1hD2qRWQ5Th2tFX8VIAgGszg=";
+    hash = "sha256-MhoH+6MyBIA1VW68KhXaXxNsGoZf46aUpjBgXTfx+l0=";
   };
 
   nativeBuildInputs = [

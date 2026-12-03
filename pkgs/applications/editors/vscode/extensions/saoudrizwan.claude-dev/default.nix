@@ -3,19 +3,25 @@
   vscode-utils,
 }:
 
-vscode-utils.buildVscodeMarketplaceExtension {
+vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
   mktplcRef = {
     name = "claude-dev";
     publisher = "saoudrizwan";
-    version = "4.1.25";
-    hash = "sha256-qsg68FE/UWg3KQXAKnLu44NdMqU7nWNdOwVe1Ke9cfw=";
+    version = "4.1.28";
+    hash = "sha256-g7h/ULvoO4GS8/GcKmxpvhJSalitr23LxruKLQ44JYI=";
   };
 
   meta = {
-    description = "Cline - autonomous coding agent VSCode extension, capable of creating/editing files, executing commands, using the browser, and more with your permission every step of the way";
-    downloadPage = "https://github.com/cline/cline";
-    homepage = "https://github.com/cline/cline";
+    description = "Autonomous coding agent for VS Code";
+    longDescription = ''
+      Creates and edits files, runs commands, and uses the browser, asking
+      permission at each step.
+    '';
+    homepage = "https://cline.bot";
+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev";
+    changelog = "https://github.com/cline/cline/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
-    maintainers = [ lib.maintainers.matteopacini ];
+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+    maintainers = with lib.maintainers; [ iamanaws ];
   };
-}
+})

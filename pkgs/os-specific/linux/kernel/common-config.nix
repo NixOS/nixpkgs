@@ -386,6 +386,9 @@ let
       INET_ESPINTCP = yes;
       INET6_ESPINTCP = yes;
 
+      # IPsec error counters in /proc/net/xfrm_stat
+      XFRM_STATISTICS = yes;
+
       # enable multipath-tcp
       MPTCP = yes;
       MPTCP_IPV6 = yes;
@@ -410,6 +413,8 @@ let
 
       # Gate for the DINGHAI_PF module
       DINGHAI = whenAtLeast "7.3" yes;
+
+      R8169_LEDS = whenAtLeast "6.8" yes;
     }
     // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
       # Not enabled by default, hides modules behind it
@@ -605,6 +610,12 @@ let
       # Do not enable Nova drivers, which are still WIP. This is the Kconfig default.
       NOVA_CORE = whenAtLeast "6.15" no;
       DRM_NOVA = whenAtLeast "6.16" no;
+
+      ANDROID_BINDER_IPC_RUST = whenAtLeast "7.4" yes;
+
+      # Do not enable Tyr yet, it's stil WIP. It might conflict with
+      # Panthor. aarch64 only, that's a Mali GPU driver.
+      DRM_TYR = lib.mkIf stdenv.hostPlatform.isAarch64 (whenAtLeast "6.18" no);
     };
 
     sound = {
@@ -763,6 +774,8 @@ let
 
       EROFS_FS_ZIP_DEFLATE = whenAtLeast "6.6" yes;
       EROFS_FS_ZIP_ZSTD = whenAtLeast "6.10" yes;
+      EROFS_FS_PCPU_KTHREAD = whenAtLeast "6.3" yes;
+      EROFS_FS_PAGE_CACHE_SHARE = whenAtLeast "7.0" yes;
 
       # Native Language Support modules, needed by some filesystems
       NLS = yes;
@@ -807,6 +820,9 @@ let
       # The goal of Landlock is to enable to restrict ambient rights (e.g. global filesystem access) for a set of processes.
       # This does not have any effect if a program does not support it
       SECURITY_LANDLOCK = yes;
+
+      # XFRM (IPsec) security hooks for SELinux labeled IPsec
+      SECURITY_NETWORK_XFRM = yes;
 
       # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
       # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
@@ -1001,7 +1017,7 @@ let
       KVM_ASYNC_PF = lib.mkIf (with stdenv.hostPlatform; isS390 || isx86) yes;
       KVM_GENERIC_DIRTYLOG_READ_PROTECT = yes;
       KVM_GUEST = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
-      KVM_MMIO = yes;
+      KVM_MMIO = whenOlder "7.4" yes;
       KVM_VFIO = yes;
       KSM = yes;
       VIRT_DRIVERS = yes;
@@ -1189,6 +1205,9 @@ let
         UNIX = yes; # Unix domain sockets.
 
         MD = yes; # Device mapper (RAID, LVM, etc.)
+        DM_VERITY_FEC = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG_SECONDARY_KEYRING = yes;
 
         # enable support for device trees and overlays
         OF = option yes;
@@ -1265,6 +1284,7 @@ let
         # This is unsupported on x86 due to a custom decompression mechanism.
         EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
 
+        CUSE = module; # used by steve, a system wide jobserver
         CGROUPS = yes; # used by systemd
         FHANDLE = yes; # used by systemd
         SECCOMP = yes; # used by systemd >= 231
@@ -1441,11 +1461,11 @@ let
 
         FSL_MC_UAPI_SUPPORT = lib.mkIf (stdenv.hostPlatform.system == "aarch64-linux") yes;
 
-        ANDROID_BINDER_IPC = {
+        ANDROID_BINDER_IPC = whenOlder "7.4" {
           optional = true;
           tristate = "y";
         };
-        ANDROID_BINDERFS = {
+        ANDROID_BINDERFS = whenOlder "7.4" {
           optional = true;
           tristate = "y";
         };
@@ -1482,8 +1502,9 @@ let
         WATCH_QUEUE = yes;
 
         # Enable coreboot firmware drivers.
-        # While these are called CONFIG_GOOGLE_*, they apply to coreboot systems in general.
-        GOOGLE_FIRMWARE = yes;
+        # Before 7.4 these were called CONFIG_GOOGLE_*, but they apply to coreboot systems in general.
+        GOOGLE_FIRMWARE = whenOlder "7.4" yes;
+        COREBOOT_FIRMWARE = whenAtLeast "7.4" yes;
 
         # Disabled by default on POWER
         ATA_BMDMA = yes;

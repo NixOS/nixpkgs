@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dbip-city-lite";
-  version = "2026-10";
+  version = "2026-12";
 
   src = fetchurl {
     url = "https://download.db-ip.com/free/dbip-city-lite-${finalAttrs.version}.mmdb.gz";
-    hash = "sha256-yDnUB/haHgvdujVM7xayw5gYLRw07Y2YVVXc4TSzaxQ=";
+    hash = "sha256-nQSZSv9SlaJkhQEt6e94UQti0oVfI7dw9pNCNa/BKuQ=";
   };
 
   dontUnpack = true;

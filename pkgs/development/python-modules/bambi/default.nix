@@ -29,15 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bambi";
-  version = "0.21.0";
+  version = "0.22.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bambinos";
     repo = "bambi";
     tag = finalAttrs.version;
-    hash = "sha256-1+NtsjGjVJLVqKD84IqpOoS2btON3hpHM2YI/pqmEN8=";
+    hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
   };
 
   build-system = [
@@ -133,7 +132,7 @@ buildPythonPackage (finalAttrs: {
     "test_with_groups"
     "test_with_user_values"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Python crash (in matplotlib)
     # Fatal Python error: Aborted
     "test_categorical_response"

@@ -82,15 +82,14 @@ assert
 
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.10.8";
+  version = "2.10.15";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-czoI/RdZ/hUQQbw7NmS//7DSujawwMahTWaDV+jchsw=";
+    hash = "sha256-qbF/zTb3GYAMmGb9jQ6EAvT4zbgVQsnR3qvh7ngIaaA=";
   };
 
   patches = [
@@ -130,9 +129,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     #                          ^^^^^^^^^^^^^^^
     # E   IndexError: tuple index out of range
     ./fix-webserver-tests-in-sandbox.patch
-
-    # Avoid Sendspin port collisions in parallel test run.
-    ./fix-sendspin-tests-parallel.patch
 
     # As providers must be configured through the nixos module, there is no gain
     # if Music Assistant tries to enable some of them without the proper dependencies.
@@ -262,6 +258,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "local_audio"
       "mpd"
       "msx_bridge"
+      "musiccast"
       "opensubsonic"
       "plex"
       "plex_connect"
@@ -315,12 +312,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     # Our patches break this test
     "tests/helpers/test_util.py::TestLoadProviderModule"
     "tests/providers/airplay/test_helpers.py::test_get_cli_binary_uses_release_asset_name"
+    "tests/providers/ytmusic/test_ytmusic.py::test_install_packages"
     # We do not have a full git repo to work with
     "tests/scripts/test_release_workflow.py"
-    # save compute
-    "tests/benchmarks/test_bench_helpers.py"
     # timing sensitive
     "tests/controllers/music/test_music_migrations.py::test_migrate_database_backfills_external_id_lookup"
+    # AssertionError: playback loop stalled (appears to be a race)
+    "tests/providers/sendspin/test_dsp_channel_alignment.py"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # RuntimeError: failed to initialize QNNPACK

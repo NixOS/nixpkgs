@@ -28,7 +28,9 @@
   setuptools-rust,
 
   # buildInputs
+  oniguruma,
   onednn,
+  zstd,
   numactl,
   llvmPackages,
 
@@ -90,7 +92,9 @@
   py-libnuma,
   # cuda-only
   cupy,
+  flashinfer-cubin,
   flashinfer-python,
+  nvidia-cudnn-frontend,
   nvidia-ml-py,
   tokenspeed-mla,
   # cuda or rocm only
@@ -142,18 +146,14 @@ let
     hash = "sha256-z/jASQGRj9fYwgyJKvzWgowG7j2zNKb3xeFUzYwwLQA=";
   };
 
-  # FlashMLA's Blackwell (SM100) kernels were developed against CUTLASS v3.9.0
-  # (since https://github.com/vllm-project/FlashMLA/commit/9c5dfab6d1746b4a27af14f440e7afd5c01ece68)
-  # and are currently incompatible with CUTLASS v4.x APIs. The rest of the vLLM
-  # build uses a newer CUTLASS, so we package both versions.
-  # See upstream issue: https://github.com/vllm-project/vllm/issues/27425
+  # FlashMLA pins its own CUTLASS version (git submodule), different from the one used by vLLM.
   # See git submodule commit at:
-  # https://github.com/vllm-project/FlashMLA/tree/${flashmla.src.rev}/csrc
+  # https://github.com/vllm-project/FlashMLA/tree/${flashmla.src.rev}/csrc/3rdparty
   cutlass-flashmla = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "cutlass";
-    rev = "147f5673d0c1c3dcf66f78d677fd647e4a020219";
-    hash = "sha256-dHQto08IwTDOIuFUp9jwm1MWkFi8v2YJ/UESrLuG71g=";
+    tag = "v4.3.5";
+    hash = "sha256-H8jTxjv2hXO3gmxBipacSJGYr46WO96NyWQfUHjcL1E=";
   };
 
   # grep for DEEPGEMM_UPSTREAM_TAG in the following file
@@ -161,8 +161,8 @@ let
   deepgemm = fetchFromGitHub {
     owner = "vllm-project";
     repo = "DeepGEMM";
-    rev = "1e1842a833699298f7afc02eefb2ed168fff6938";
-    hash = "sha256-IZDD9si9G+0/7CxwYgK7ldBm8qOaPWxvRXXLXmFPU7k=";
+    rev = "82ca617e5879d0efb0aba5b91b1c81852588af6f";
+    hash = "sha256-t7nv2O8f+1Ur+COG7yuimV0LG+9fMXkOy0Cj8CoL7Bs=";
     fetchSubmodules = true;
   };
 
@@ -177,16 +177,16 @@ let
       name = "FlashMLA-source";
       owner = "vllm-project";
       repo = "FlashMLA";
-      rev = "0eee43b12f034b657133cf2afca6a72ebb6efccf";
-      hash = "sha256-uqTjdPcvSjE3Wl479/ux7uOJyGDwlL/F1Guk+CQI+64=";
+      rev = "847ef308bb7a6828c8117301f5a5a84a095a90e8";
+      hash = "sha256-eFxa+J8gLz1sWi0aTJWNeoSu0Oco26Jeie2Xl+kvfcg=";
     };
 
     dontConfigure = true;
 
     # flashmla normally relies on `git submodule update` to fetch cutlass
     buildPhase = ''
-      rm -rf csrc/cutlass
-      ln -sf ${cutlass-flashmla} csrc/cutlass
+      rm -rf csrc/3rdparty/cutlass
+      ln -sf ${cutlass-flashmla} csrc/3rdparty/cutlass
     '';
 
     installPhase = ''
@@ -199,8 +199,8 @@ let
   fmha-sm100 = fetchFromGitHub {
     owner = "vllm-project";
     repo = "MSA";
-    rev = "968061ab16cb14991a5c7d4c0e8eabf531be0dcf";
-    hash = "sha256-KDDjfMXys47XeYTMS3eQC+qa257XU88PikoEsMaCO9g=";
+    rev = "51f4f5ce2d42783450579ed389d48b6028039192";
+    hash = "sha256-m0P0T+oLzWkt/XiW2vGH1JM9i+Eig9F+muf6BUcLR20=";
     fetchSubmodules = true;
   };
 
@@ -229,8 +229,8 @@ let
     name = "FlashKDA-source";
     owner = "vllm-project";
     repo = "FlashKDA";
-    rev = "17a037d98da546deb4591e967cf961a43c034d8b";
-    hash = "sha256-1IYJcMN70jY9gT/OWNhyEZswc1h1+b+HsSbZ8uLPQSQ=";
+    rev = "9d9e928edc42475a67a523dd37814540d105f51c";
+    hash = "sha256-B6YvcOxZYPudEK/WjC9/MelNUjI1bjPwNJmanvDB6d4=";
     fetchSubmodules = true;
   };
 
@@ -245,16 +245,6 @@ let
     fetchSubmodules = true;
   };
 
-  # grep for GIT_TAG in the following file
-  # https://github.com/vllm-project/vllm/blob/v${version}/cmake/external_projects/qutlass.cmake
-  qutlass = fetchFromGitHub {
-    name = "qutlass-source";
-    owner = "IST-DASLab";
-    repo = "qutlass";
-    rev = "e74319e3405ce6d71965732880f5dc1f52371f64";
-    hash = "sha256-Gzl3KuYXXLXMrVciEYrBPu1FH2cplGUPTFpWzFfUmMo=";
-  };
-
   vllm-flash-attn' = lib.defaultTo (stdenv.mkDerivation {
     pname = "vllm-flash-attn";
     # https://github.com/vllm-project/flash-attention/blob/${src.rev}/vllm_flash_attn/__init__.py
@@ -266,8 +256,8 @@ let
       name = "flash-attention-source";
       owner = "vllm-project";
       repo = "flash-attention";
-      rev = "9cd61de38763d712bb6ce56e2a02cc2bf718c89f";
-      hash = "sha256-aix4Xh2qWXiFgpUXl3TbMKMdo+o0IaChbYR5D6uxiKk=";
+      rev = "d8dca8f06c7458a0c0e79dd9400c0446a4e77b9c";
+      hash = "sha256-Zg27uUNacbyQuDdmKVgf/OgtKY95D8hW0iAik0xSG1w=";
     };
 
     patches = [
@@ -397,15 +387,14 @@ in
 
 buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   pname = "vllm";
-  version = "0.32.0";
+  version = "0.34.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "vllm-project";
     repo = "vllm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0PCIVC0PuW4uiKRoy159HmwIBg26Chq65XFiWyZ0CMM=";
+    hash = "sha256-zuiF2fzeD6UBfd01PNdnCwVOVlI7GfAtDk6uAkxV+9U=";
   };
 
   cargoRoot = "rust";
@@ -416,7 +405,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-4vcO3YoqQytvw+se2chd9tXzR9lM7P0DKIwsJVJPUaE=";
+    hash = "sha256-XCll/r1RVMbRZtb6AV3ItIE3L0ahemx0Dvzao+NbZkM=";
   };
 
   patches = [
@@ -489,7 +478,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   ];
 
   buildInputs = [
+    oniguruma
     openssl
+    zstd
   ]
   ++ lib.optionals cpuSupport [
     onednn
@@ -540,8 +531,6 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
 
   pythonRemoveDeps = [
     # Not packaged in nixpkgs.
-    "flashinfer-cubin"
-    "nvidia-cudnn-frontend"
     "apache-tvm-ffi" # vllm does not depend on it directly, its version is only pinned for compatibility with tilelang (also removed).
     "tilelang"
     "fastsafetensors"
@@ -626,7 +615,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   ]
   ++ lib.optionals cudaSupport [
     cupy
+    flashinfer-cubin
     flashinfer-python
+    nvidia-cudnn-frontend
     nvidia-ml-py
     tokenspeed-mla
   ]
@@ -663,7 +654,6 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     (lib.cmakeFeature "FLASH_MLA_SRC_DIR" (lib.getDev flashmla).outPath)
     (lib.cmakeFeature "FMHA_SM100_SRC_DIR" (lib.getDev fmha-sm100).outPath)
     (lib.cmakeFeature "VLLM_FLASH_ATTN_SRC_DIR" (lib.getDev vllm-flash-attn').outPath)
-    (lib.cmakeFeature "QUTLASS_SRC_DIR" (lib.getDev qutlass).outPath)
     (lib.cmakeFeature "TORCH_CUDA_ARCH_LIST" "${gpuTargetString}")
     (lib.cmakeFeature "CUTLASS_NVCC_ARCHS_ENABLED" "${cudaPackages.flags.cmakeCudaArchitecturesString}")
     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${symlinkJoin {

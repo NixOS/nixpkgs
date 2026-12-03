@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "vice-${type}";
-  version = "0-unstable-2026-10-03";
+  version = "0-unstable-2026-11-28";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "vice-libretro";
-    rev = "f63b56688f3133a2bb17499db9eebb7ab81df5f5";
-    hash = "sha256-c0p/id/imkmau/9X6MwomjBSBZ1sbYqv8sJ8NpJuz+g=";
+    rev = "9dba3735d988a857a596cabcc0281ad20bcc90e4";
+    hash = "sha256-1VHDhLErBtWrJ7epCw9ZjKQLSr/AWExGV5NVn7zelAU=";
   };
 
   makefile = "Makefile";

@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "py-synologydsm-api";
-  version = "2.10.4";
+  version = "2.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mib1185";
     repo = "py-synologydsm-api";
     tag = "v${version}";
-    hash = "sha256-r2f/fVcDg9zDjTBKupkNQD4zQbeTKvZB7AWyncrRKH8=";
+    hash = "sha256-s9E+kLUmAqHg49/UwONBnHf/vOXPssGdjemAntM52+I=";
   };
 
   build-system = [ setuptools ];

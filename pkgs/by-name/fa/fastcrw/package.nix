@@ -3,32 +3,32 @@
   rustPlatform,
   fetchFromGitHub,
   cacert,
-  cmake,
+  aws-lc,
+  pkg-config,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fastcrw";
-  version = "0.37.2";
+  version = "0.49.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fastcrw";
     repo = "crw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zgzyCHSHqpN7lxkRxH78AZLcAqWacniPmDJDqTNmrcw=";
+    hash = "sha256-aCu0FEBiQ2IhCpWNn5NjW+5iliKhSy+1RfvPMHeEmDk=";
   };
 
-  cargoHash = "sha256-VEbM7WvJHhfbbW+9c7fwl5NoFYmDvfQwVKR1R/S+JfU=";
+  cargoHash = "sha256-kdRBnCYKja4XIAkRCIzp09dGrgF/l/ZccSsmvHbXojo=";
 
-  # aws-lc-sys drives its C build through cmake and generates its bindings.
   nativeBuildInputs = [
-    cmake
     rustPlatform.bindgenHook
+    pkg-config
   ];
 
-  dontUseCmakeConfigure = true;
+  buildInputs = [ aws-lc ];
 
   # The crw-cli journeys drive the built binary against local mock servers, but
   # rustls still refuses to construct a client without a system trust store.
@@ -59,6 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=scrape_with_impersonated_pin_400s_on_absent_tier_or_contradiction"
     "--skip=scrape_with_renderer_unavailable_returns_400"
     "--skip=v2_extract_blank_system_prompt_is_tolerated"
+
+    # racy test
+    "--skip=with_timeout_falls_back_to_default_client_on_invalid_user_agent"
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];

@@ -50,6 +50,37 @@ let
     mkOption
     mkEnableOption
     ;
+
+  immichPostgresExtensions = [
+    "unaccent"
+    "uuid-ossp"
+    "cube"
+    "earthdistance"
+    "pg_trgm"
+    "vector"
+    "vchord"
+  ];
+
+  immichPostgresSetupSQL = pkgs.writeText "immich-pgvectors-setup.sql" ''
+    -- save previous version of vectorchord to trigger reindex on update
+    SELECT COALESCE(installed_version, ''') AS vchord_version_before FROM pg_available_extensions WHERE name = 'vchord' \gset
+
+    ${lib.concatMapStringsSep "\n" (
+      ext: "CREATE EXTENSION IF NOT EXISTS \"${ext}\";"
+    ) immichPostgresExtensions}
+    ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") immichPostgresExtensions}
+    ALTER SCHEMA public OWNER TO ${cfg.database.user};
+
+    -- trigger reindex if vectorchord updates
+    -- https://docs.immich.app/administration/postgres-standalone/#updating-vectorchord
+    SELECT COALESCE(installed_version, ''') AS vchord_version_after FROM pg_available_extensions WHERE name = 'vchord' \gset
+
+    SELECT (:'vchord_version_before' != ''' AND :'vchord_version_before' != :'vchord_version_after') AS has_vchord_updated \gset
+    \if :has_vchord_updated
+      REINDEX INDEX face_index;
+      REINDEX INDEX clip_index;
+    \endif
+  '';
 in
 {
   imports = [
@@ -203,6 +234,21 @@ in
         // {
           default = true;
         };
+      host = mkOption {
+        type = types.str;
+        default = "localhost";
+        example = ""; # all interfaces
+        # See comment for services.immich.host
+        description = ''
+          The host that immich's machine-learning server will listen on.
+          Set to an empty string (`""`) to listen on all interfaces.
+        '';
+      };
+      port = mkOption {
+        type = types.port;
+        default = 3003;
+        description = "The port that immich's machine-learning server will listen on.";
+      };
       environment = mkOption {
         type = types.submodule { freeformType = types.attrsOf types.str; };
         default = { };
@@ -234,6 +280,17 @@ in
         };
       createDB = mkEnableOption "the automatic creation of the database for immich" // {
         default = true;
+      };
+      setupSQL = mkOption {
+        type = types.path;
+        readOnly = true;
+        default = immichPostgresSetupSQL;
+        defaultText = lib.literalMD "the generated immich PostgreSQL setup SQL";
+        description = ''
+          Path to the SQL script that installs and updates the PostgreSQL
+          extensions required by immich and reindexes VectorChord after
+          upgrades.
+        '';
       };
       name = mkOption {
         type = types.str;
@@ -326,41 +383,11 @@ in
       };
     };
     systemd.services.postgresql-setup = mkIf cfg.database.enable {
-      serviceConfig.ExecStartPost =
-        let
-          extensions = [
-            "unaccent"
-            "uuid-ossp"
-            "cube"
-            "earthdistance"
-            "pg_trgm"
-            "vector"
-            "vchord"
-          ];
-          sqlFile = pkgs.writeText "immich-pgvectors-setup.sql" ''
-            -- save previous version of vectorchord to trigger reindex on update
-            SELECT COALESCE(installed_version, ''') AS vchord_version_before FROM pg_available_extensions WHERE name = 'vchord' \gset
-
-            ${lib.concatMapStringsSep "\n" (ext: "CREATE EXTENSION IF NOT EXISTS \"${ext}\";") extensions}
-            ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") extensions}
-            ALTER SCHEMA public OWNER TO ${cfg.database.user};
-
-            -- trigger reindex if vectorchord updates
-            -- https://docs.immich.app/administration/postgres-standalone/#updating-vectorchord
-            SELECT COALESCE(installed_version, ''') AS vchord_version_after FROM pg_available_extensions WHERE name = 'vchord' \gset
-
-            SELECT (:'vchord_version_before' != ''' AND :'vchord_version_before' != :'vchord_version_after') AS has_vchord_updated \gset
-            \if :has_vchord_updated
-              REINDEX INDEX face_index;
-              REINDEX INDEX clip_index;
-            \endif
-          '';
-        in
-        [
-          ''
-            ${lib.getExe' cfg.database.package "psql"} -p "${toString cfg.database.port}" -d "${cfg.database.name}" -f "${sqlFile}"
-          ''
-        ];
+      serviceConfig.ExecStartPost = [
+        ''
+          ${lib.getExe' cfg.database.package "psql"} -p "${toString cfg.database.port}" -d "${cfg.database.name}" -f "${cfg.database.setupSQL}"
+        ''
+      ];
     };
 
     services.redis.servers = mkIf cfg.redis.enable {
@@ -402,7 +429,11 @@ in
         IMMICH_HOST = cfg.host;
         IMMICH_PORT = toString cfg.port;
         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
-        IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
+        IMMICH_MACHINE_LEARNING_URL = "http://${
+          # The host may be "" (representing all interfaces), in which case we
+          # should replace it with localhost to form a valid URL
+          if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
+        }:${toString cfg.machine-learning.port}";
       }
       // lib.optionalAttrs (cfg.settings != null) {
         IMMICH_CONFIG_FILE = "/run/immich/config.json";
@@ -413,8 +444,8 @@ in
       MACHINE_LEARNING_WORKER_TIMEOUT = "120";
       MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
       XDG_CACHE_HOME = "/var/cache/immich";
-      IMMICH_HOST = "localhost";
-      IMMICH_PORT = "3003";
+      IMMICH_HOST = cfg.machine-learning.host;
+      IMMICH_PORT = toString cfg.machine-learning.port;
     };
 
     systemd.slices.system-immich = {
@@ -492,6 +523,6 @@ in
     users.groups = mkIf (cfg.group == "immich") { immich = { }; };
   };
   meta = {
-    maintainers = with lib.maintainers; [ jvanbruegge ];
+    inherit (pkgs.immich.meta) maintainers;
   };
 }

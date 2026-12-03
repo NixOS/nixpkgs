@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "edge-tts";
-  version = "7.3.1";
+  version = "7.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rany2";
     repo = "edge-tts";
     tag = version;
-    hash = "sha256-1Ji1IqOC3iB36N00Ud6LRXyAwRbUrm5iFd1MyCxkbVc=";
+    hash = "sha256-Ot8kMsIJYAxfMPGy631qHsMgyGZrR4FG9xyCy79Cv5k=";
   };
 
   build-system = [

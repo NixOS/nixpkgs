@@ -3,7 +3,7 @@
   stdenv,
   nodejs,
   fetchFromGitHub,
-  substitute,
+  replaceVars,
   yarn-berry_4,
   python3,
   pkg-config,
@@ -27,13 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
       rm $out/packages/app-cli/tests/support/photo*
       cd $out
       patch -p1 < ${
-        (substitute {
-          src = ./yarn-fix.patch;
-          substitutions = [
-            "--replace-fail"
-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            yarn-berry_4.lockfileVersion
-          ];
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
         })
       }
     '';

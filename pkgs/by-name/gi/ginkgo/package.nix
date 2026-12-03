@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "ginkgo";
-  version = "2.33.1";
+  version = "2.35.0";
 
   src = fetchFromGitHub {
     owner = "onsi";
     repo = "ginkgo";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-YByr8wufLA6IqPXkDmrnV39qfbLND+9B4m1x8aOI/Qc=";
+    sha256 = "sha256-gdI1LUSRASwr2Ad/BOkrfWvceCTBjvprLKp8gLNCAPw=";
   };
   vendorHash = "sha256-lj8b9f5q9hbPML7uLca74lTCadNOCtGIDmvP+CUwJx4=";
 

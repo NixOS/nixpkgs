@@ -5,6 +5,7 @@
   git,
   ninja,
   fetchFromGitHub,
+  fetchpatch2,
   SDL2,
   wget,
   which,
@@ -13,7 +14,7 @@
   makeWrapper,
   nix-update-script,
 
-  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64,
+  metalSupport ? stdenv.hostPlatform.isDarwin,
   coreMLSupport ? stdenv.hostPlatform.isDarwin && true,
 
   config,
@@ -71,6 +72,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "whisper-cpp";
   version = "1.9.5";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ggml-org";
     repo = "whisper.cpp";
@@ -82,7 +86,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   # directory of the script, which is not writable due to being
   # inside the nix store. This patch changes the script to download
   # the models to the current directory of where it is being run from.
-  patches = [ ./download-models.patch ];
+  patches = [
+    ./download-models.patch
+    (fetchpatch2 {
+      name = "llama-cpp-1.0.0";
+      url = "https://github.com/ggml-org/whisper.cpp/commit/63ae1b5f55b5d56622b39b3c01a4710feb57d844.patch?full_index=1";
+      hash = "sha256-PBiyGzbd3zBrvKdLed/Y9ZN4MCGzXvd760H+5r2MN4U=";
+    })
+  ];
 
   nativeBuildInputs = [
     cmake
@@ -143,6 +154,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       use the `whisper-cpp-download-ggml-model` binary from this package.
     '';
     homepage = "https://github.com/ggerganov/whisper.cpp";
+    changelog = "https://github.com/ggml-org/whisper.cpp/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     mainProgram = "whisper-cli";
     platforms = lib.platforms.all;

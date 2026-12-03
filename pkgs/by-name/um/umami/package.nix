@@ -2,11 +2,12 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  fetchpatch2,
   fetchurl,
   inter,
   makeWrapper,
   nixosTests,
-  nodejs,
+  nodejs_26,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -22,6 +23,7 @@
 }:
 let
   pnpm = pnpm_12;
+  nodejs = nodejs_26;
 
   sources = lib.importJSON ./sources.json;
 
@@ -87,7 +89,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "umami";
-  version = "3.4.1";
+  version = "3.5.0";
 
   nativeBuildInputs = [
     makeWrapper
@@ -101,8 +103,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "umami-software";
     repo = "umami";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qPW4xZXNeYY6VxsU4pG0qqYKfpT56b9clVaGaY/X0Rk=";
+    hash = "sha256-W3y4o5Jre/3VjhxRD2UJHSaLrBlEji9slhL732MEiOE=";
   };
+
+  patches = [
+    # https://github.com/umami-software/umami/security/advisories/GHSA-vhf9-rcmp-v5fc
+    # CVE-2026-138445
+    (fetchpatch2 {
+      name = "CVE-2026-138445.patch";
+      url = "https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf.patch?full_index=1";
+      hash = "sha256-+kz+GSmh1uZ2DmAR/cJwxq65EtR0jSdk9eeS8t8Z3uc=";
+    })
+  ];
 
   postPatch = ''
     # Umami uses next/font/google, which tries to download from Google Fonts at build time.
@@ -116,7 +128,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Biome executable needs to be patched to run, but we don't need to format code anyway, so just skip it.
     # Also, increase test timeout as some tests may take longer on resource-constrained machines.
     substituteInPlace ./package.json \
-      --replace-fail ' && biome format --write src/tracker/index.d.ts' ''' \
+      --replace-fail ' && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"' '"' \
       --replace-fail '"vitest run"' '"vitest run --test-timeout=10000"'
     substituteInPlace ./scripts/generate-api-client.ts \
       --replace-fail 'await format(written);' ""
@@ -130,7 +142,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-cd0r/fVYdRY1FfsiC0sCMRiEfm6cY8yI+Y9JJ17XmyY=";
+    hash = "sha256-oVHfFS1LQSnUm2z2STz6IjPnIfwsAjrud85/9w0l08w=";
   };
 
   env.NODE_ENV = "production";

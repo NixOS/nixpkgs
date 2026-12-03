@@ -17,17 +17,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "aerc";
-  version = "0.22.0";
+  version = "0.22.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromSourcehut {
     owner = "~rjarry";
     repo = "aerc";
     rev = finalAttrs.version;
-    hash = "sha256-JeIhZvUPrvWdeTae558jbn0reQuDAxNl29ziGcB+7ts=";
+    hash = "sha256-/biYDsy+I4ZMJrp0oFveuiQKNle5Fx+45eM4RwQBM2o=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-iGVRh4AFR1y6mtv7I89ar26PxGxfnEGdtaiTzI7cSnw=";
+  vendorHash = "sha256-I+7yU5u7vtQWypYi1ENLhDRh9QRX+k7gN9w89zxG3gA=";
 
   nativeBuildInputs = [
     scdoc
@@ -76,6 +78,11 @@ buildGoModule (finalAttrs: {
           dante
         ]
       }
+  '';
+
+  # Tests use the FSEvents API on macOS, which the darwin sandbox blocks by default
+  sandboxProfile = ''
+    (allow mach-lookup (global-name "com.apple.FSEvents"))
   '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];

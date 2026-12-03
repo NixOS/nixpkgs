@@ -12,13 +12,13 @@
 }:
 mkLibretroCore {
   core = "mupen64plus-next";
-  version = "0-unstable-2026-10-01";
+  version = "0-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "mupen64plus-libretro-nx";
-    rev = "12edd2c74a517ff86dfa8cfc71ad75e4c10486d5";
-    hash = "sha256-QOFpfFmibuO+EvWA/CXar5aMKBZ0hACPVKLNiqElQ3o=";
+    rev = "8623e490a8773fcb6c10f424cebbdb0ac44e88ea";
+    hash = "sha256-Got4Q50hRuNZYx3fN86vv9ZSiu2M11bfr0vEtaFxzco=";
   };
 
   # Fix for GCC 14

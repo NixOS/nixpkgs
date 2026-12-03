@@ -5,7 +5,6 @@
   fetchFromGitHub,
   buildNpmPackage,
   nix-update-script,
-  nodejs_22,
   electron,
   makeWrapper,
   copyDesktopItems,
@@ -21,23 +20,21 @@
 
 buildNpmPackage rec {
   pname = "bruno";
-  version = "4.3.0";
+  version = "4.4.0";
 
   src = fetchFromGitHub {
     owner = "usebruno";
     repo = "bruno";
     tag = "v${version}";
-    hash = "sha256-VP7MrfmsH1A/p4Cik0T93+tENCAVYYCRPuPNxbNU/YA=";
+    hash = "sha256-YiQbP2pfHf0djA8IYk9JKljK2RKwLwT2UGiBNJCR9po=";
 
     postFetch = ''
       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
     '';
   };
 
-  nodejs = nodejs_22;
-
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-knLLTC6xAw1ycqYLYfNtnZsfTjRHuV6vAXc8JQ6u8HM=";
+  npmDepsHash = "sha256-y7Kl3unEauDRTA6HH8e3PsuSFXqo3v/3lYT+z/D/n30=";
   npmFlags = [ "--legacy-peer-deps" ];
 
   nativeBuildInputs = [
@@ -62,6 +59,7 @@ buildNpmPackage rec {
       exec = "bruno %U";
       icon = "bruno";
       comment = "Opensource API Client for Exploring and Testing APIs";
+      mimeTypes = [ "x-scheme-handler/bruno" ];
       categories = [ "Development" ];
       startupWMClass = "Bruno";
     })
@@ -94,16 +92,7 @@ buildNpmPackage rec {
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
 
-  # remove giflib dependency
   npmRebuildFlags = [ "--ignore-scripts" ];
-  preBuild = ''
-    # upstream keeps removing and adding back canvas, only patch it when it is present
-    if [[ -e node_modules/canvas/binding.gyp ]]; then
-      substituteInPlace node_modules/canvas/binding.gyp \
-        --replace-fail "'with_gif%': '<!(node ./util/has_lib.js gif)'" "'with_gif%': 'false'"
-      npm rebuild
-    fi
-  '';
 
   buildPhase = ''
     runHook preBuild
@@ -115,6 +104,7 @@ buildNpmPackage rec {
     npm run build --workspace=packages/bruno-app
     npm run build --workspace=packages/bruno-query
     npm run build --workspace=packages/bruno-filestore
+    npm run build --workspace=packages/bruno-io
     npm run build --workspace=packages/bruno-requests
     npm run build --workspace=packages/bruno-sqlite
 

@@ -23,13 +23,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "noto-fonts${suffix}";
-  version = "2026.10.01";
+  version = "2026.12.01";
 
   src = fetchFromGitHub {
     owner = "notofonts";
     repo = "notofonts.github.io";
     tag = "noto-monthly-release-${finalAttrs.version}";
-    hash = "sha256-j/mjZB1OKnPrVkd3RJ1kFRBEneqvSI9qvNtYzKXANOo=";
+    hash = "sha256-0bS6kF41V8Tm/E8DykcQdFX3lGTsB1d1KbfYkD7vRCs=";
   };
 
   nativeBuildInputs = [

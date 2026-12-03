@@ -280,6 +280,7 @@ stdenv.mkDerivation (
       inherit url sha256;
     };
 
+    __structuredAttrs = true;
     enableParallelBuilding = true;
 
     outputs = [
@@ -579,7 +580,7 @@ stdenv.mkDerivation (
       bootPkgs.hscolour
       bootPkgs.ghc-settings-edit
     ]
-    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
       autoSignDarwinBinariesHook
     ]
     ++ lib.optionals enableDocs [

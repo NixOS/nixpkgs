@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dhcpdump";
-  version = "2.00";
+  version = "2.01";
 
   src = fetchFromGitHub {
     owner = "dhcpdump-org";
     repo = "dhcpdump";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yIrB8ALkaewRpZduKCnnrpnr+H7mHSv9wrFAQaeQ8HU=";
+    hash = "sha256-M65Ho/WgWJI6LQOvCM5lfTFcBqSh22oNiK3mWoQLKEM=";
   };
 
   strictDeps = true;

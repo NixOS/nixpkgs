@@ -18,7 +18,7 @@ index 365f8b4d..ffa89a3d 100644
  
  __metadata:
 -  version: 8
-+  version: YARN_LOCKFILE_VERSION_PLACEHOLDER
++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
    cacheKey: 10c0
  
 diff --git a/yarn.lock b/yarn.lock

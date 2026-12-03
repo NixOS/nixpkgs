@@ -9,6 +9,8 @@
   libappindicator,
   glib,
   autoPatchelfHook,
+  re-plistbuddy,
+  zstd,
 }:
 let
   cargoFlags = [
@@ -18,7 +20,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "impactor";
-  version = "2.7.2";
+  version = "2.7.3";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,18 +29,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "claration";
     repo = "Impactor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v6j0nC4PSoRhAc6kszD3dZX9cb2FfP2AX181FoNmGyE=";
+    hash = "sha256-AoD7Vv/aH5E5WKea9CGckTPAbZtcBq5tDpmSNuDmEGo=";
   };
 
-  cargoHash = "sha256-QKvimqfNK9M2FV5ddVhjow0go/NxrQRuHpDYt7UG5zI=";
+  cargoHash = "sha256-PrH0zoeUvRx/mKguce69xuMvoH/UFOA107exBkgqeew=";
   doCheck = true;
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  nativeBuildInputs = [
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    re-plistbuddy
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    zstd
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     glib
     libappindicator
     libayatana-appindicator
@@ -68,8 +78,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         chmod +x dist/Impactor.app/Contents/MacOS/Impactor
         strip dist/Impactor.app/Contents/MacOS/Impactor
 
-        /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
-        /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
+        PlistBuddy -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
+        PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
 
         mkdir -p $out/Applications
         cp -R dist/Impactor.app $out/Applications/Impactor.app

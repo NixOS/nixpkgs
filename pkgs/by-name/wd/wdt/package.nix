@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation {
   pname = "wdt";
-  version = "1.27.1612021-unstable-2026-10-07";
+  version = "1.27.1612021-unstable-2026-11-12";
 
   src = fetchFromGitHub {
     owner = "meta";
     repo = "wdt";
-    rev = "fa978c431afec70234c4cfafad4f0bc6627549d1";
-    hash = "sha256-H+s0FfLYSRx7WTRR10K4TA6XXQrtXihfT7dMlbdAKjE=";
+    rev = "53782c6ef42d03dfca84f5e89de3d114521ecad7";
+    hash = "sha256-dj+PDi9gxKgYhRRBpqEQlBFEnqtxpdOHLqqrT2LbJhk=";
   };
 
   nativeBuildInputs = [ cmake ];

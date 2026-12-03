@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "yagrc";
-  version = "1.1.3";
+  version = "1.1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sparky8512";
     repo = "yagrc";
     tag = "v${version}";
-    hash = "sha256-7Bfelh4U/TyKkFzu/orBZ2BwI3CrXMgfzh9psTgF4vQ=";
+    hash = "sha256-koE/RIVwCfZDUalYocAPvQ+VmnBg0jdtFOEXV68kC/o=";
   };
 
   build-system = [
