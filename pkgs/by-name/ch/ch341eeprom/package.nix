@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation {
   pname = "ch341eeprom";
-  version = "0-unstable-2024-05-06";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "command-tab";
     repo = "ch341eeprom";
-    rev = "7cffbef7552d93162bd90cae836a45e94acb93fb";
-    hash = "sha256-8pvQ2hBP3Rf8+MWsmMY53BghFiC5/b9k8vUjU2K6Ib4=";
+    rev = "68246fc974fbcf37cf93d1709f4f150d107a00e2";
+    hash = "sha256-cNCclPDSyySJHgZqZBXS4Jo6g2x/9y/VjQUKeIm/Uag=";
   };
 
   buildInputs = [ libusb1 ];
