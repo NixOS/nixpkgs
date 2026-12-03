@@ -13,6 +13,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "unpaxer";
   version = "0.3.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Kris-Taileer";
