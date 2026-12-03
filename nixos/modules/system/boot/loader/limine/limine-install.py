@@ -115,14 +115,14 @@ def is_fs_type_supported(fs_type: str) -> bool:
     return fs_type.startswith("vfat")
 
 
-def get_dest_file(path: str) -> str:
-    store_dir = str(config("storeDir"))
-    if path.startswith(store_dir + "/"):
-        return os.path.relpath(path, store_dir).replace("/", "-")
+def is_in_store(path: str) -> bool:
+    return path.startswith(str(config("storeDir")) + "/")
 
-    package_id = os.path.basename(os.path.dirname(path))
-    suffix = os.path.basename(path)
-    return f"{package_id}-{suffix}"
+
+def get_dest_file(path: str) -> str:
+    """`path` relative to the store, or to `/` outside it, with `/` replaced by `-`."""
+    base = str(config("storeDir")) if is_in_store(path) else "/"
+    return os.path.relpath(path, base).replace("/", "-")
 
 
 def get_dest_path(path: str, target: str) -> str:
@@ -131,39 +131,26 @@ def get_dest_path(path: str, target: str) -> str:
 
 
 def get_copied_path_uri(path: str, target: str) -> str:
-    result = ""
-
-    dest_file = get_dest_file(path)
     dest_path = get_dest_path(path, target)
 
-    if not os.path.exists(dest_path):
-        copy_file(path, dest_path)
-    else:
+    # Files in the store never change, unlike files outside of it.
+    if is_in_store(path) and os.path.exists(dest_path):
         paths[dest_path] = True
+    else:
+        copy_file(path, dest_path)
 
-    path_with_prefix = os.path.join("/limine", target, dest_file)
-    result = f"boot():{path_with_prefix}"
+    return get_path_uri(path, os.path.join(target, get_dest_file(path)))
+
+
+def get_path_uri(source: str, relative: str) -> str:
+    """The `boot():` URI of `relative` in the install directory, checksummed by `source`."""
+    result = "boot():" + os.path.join("/limine", relative)
 
     if config("validateChecksums"):
-        with open(path, "rb") as file:
-            b2sum = hashlib.blake2b()
-            b2sum.update(file.read())
-
-            result += f"#{b2sum.hexdigest()}"
+        with open(source, "rb") as file:
+            result += "#" + hashlib.blake2b(file.read()).hexdigest()
 
     return result
-
-
-def get_path_uri(path: str) -> str:
-    return get_copied_path_uri(path, "")
-
-
-def get_file_uri(
-    profile: str, gen: Optional[str], spec: Optional[str], name: str
-) -> str:
-    gen_path = get_system_path(profile, gen, spec)
-    path_in_store = os.path.realpath(os.path.join(gen_path, name))
-    return get_path_uri(path_in_store)
 
 
 def get_kernel_uri(kernel_path: str) -> str:
@@ -371,7 +358,10 @@ def config_entry_payload(bootspec: BootSpec, label: str) -> str:
         if os.path.exists(initrd_secrets_path_temp):
             copy_file(initrd_secrets_path_temp, initrd_secrets_path)
             os.unlink(initrd_secrets_path_temp)
-            entry += "module_path: " + get_kernel_uri(initrd_secrets_path) + "\n"
+            relative = os.path.join("kernels", os.path.basename(initrd_secrets_path))
+            entry += (
+                "module_path: " + get_path_uri(initrd_secrets_path, relative) + "\n"
+            )
 
         os.umask(old_umask)
     entry_payloads[bootspec.toplevel] = entry

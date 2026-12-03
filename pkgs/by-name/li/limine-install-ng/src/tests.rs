@@ -93,6 +93,17 @@ fn installs_and_reinstalls() {
     assert_eq!(install(&config(json!({}))), conf);
     assert_eq!(self::files(&boot), files);
 
+    // Files outside the store can change, so every installation copies them again.
+    let wallpaper = base.join("etc/wall.png");
+    let name = wallpaper.strip_prefix("/").unwrap().display().to_string();
+    let installed = format!("limine/wallpapers/{}", name.replace('/', "-"));
+    let outside = json!({ "wallpapers": [wallpaper] });
+    write(&wallpaper, "old");
+    install(&config(outside.clone()));
+    write(&wallpaper, "new");
+    install(&config(outside));
+    assert_eq!(read(&installed), "new");
+
     // Every installed file is checksummed by its source.
     let conf = install(&config(json!({ "validateChecksums": true })));
     let kernel = blake2b(&b"kernel b"[..]).unwrap();
