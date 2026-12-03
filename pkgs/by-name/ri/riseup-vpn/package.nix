@@ -28,8 +28,10 @@ buildGoModule (finalAttrs: {
     owner = "leap";
     repo = "bitmask-vpn";
     rev = "8b3ac473f64b6de0262fbf945ff25af8029134f1";
-    leaveDotGit = true;
-    hash = "sha256-XUgCVHnTLZXFU+r0s1yuYryWNBJRgQrFlf3g1iRrLWs=";
+    # Upstream renders an interstitial page if we attempt to fetch a source
+    # tarball, but using Git to get the source works.
+    forceFetchGit = true;
+    hash = "sha256-mdkkHA0Rj5ajtE0rJTNjLPIJLQJbrqoKS/uzL5Nq1Qw=";
   };
   vendorHash = null;
 
