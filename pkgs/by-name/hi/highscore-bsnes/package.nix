@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = unstableGitUpdater {
-    url = finalAttrs.src.gitRepoUrl;
+    hardcodeZeroVersion = true;
   };
 
   meta = {
