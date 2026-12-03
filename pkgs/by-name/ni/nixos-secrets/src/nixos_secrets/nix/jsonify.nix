@@ -111,6 +111,7 @@ else
       inherit (backend) name;
       value = {
         ask = evalDeferredPackage backend.ask;
+        fixup = evalDeferredPackage backend.fixup;
       };
     }) cfg.backends.prompt;
 

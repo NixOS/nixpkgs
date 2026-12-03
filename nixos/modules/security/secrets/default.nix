@@ -239,6 +239,11 @@ let
           $4=prompt_label should be used for that purpose. Indeed, $1 and $2
           are only really useful for non-interactive usecases.
         '';
+
+        fixup = nullableDeferredPackage ''
+          This script will be run on every invocation of the CLI's "generate"
+          command. Most users should never need to use this.
+        '';
       };
     }
   );
