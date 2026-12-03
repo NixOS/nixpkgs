@@ -13,7 +13,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
     owner = "nengo";
     repo = "nengo-gui";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
+    hash = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
   };
 
   build-system = with python3Packages; [ setuptools ];
