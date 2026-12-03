@@ -7,6 +7,7 @@
   nix-eval-jobs,
   nixosTests,
   perlPackages,
+  rustPlatform,
   buildEnv,
   unstableGitUpdater,
 
@@ -26,13 +27,13 @@ let
   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
   nixComponents = nixVersions.nixComponents_2_35;
 
-  version = "0-unstable-2026-11-24";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "hydra";
-    rev = "e181b587af32365897c215c443b0389657bfdc23";
-    hash = "sha256-KlxcjZs0EKhvAggPeTtr2vMj4hQUaTzdJCbL1HR+f6c=";
+    rev = "df3b84be3b1fad4dc88c12b7bec7a182f66d85c5";
+    hash = "sha256-2FsMcDzez/GxDLkmWVvynWxlTntfLUavG2OUD8/rf1Y=";
   };
 
   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
@@ -252,6 +253,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit hydraPrograms nix-perl perlDeps;
+    # Shared by the Rust components built from the same source:
+    # hydra-{ad-hoc,builder,evaluator,queue-runner,ws}
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) src;
+      name = "hydra-${finalAttrs.version}";
+      hash = "sha256-ARCmDCIEPfZhgL2NOHHdRr6x8q8UWAPvMxW1d5TKJ3E=";
+    };
     nix = nixComponents.nix-cli;
     tests = { inherit (nixosTests) hydra; };
     updateScript = unstableGitUpdater { };
