@@ -12,11 +12,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "metabase";
-  version = "0.65.6";
+  version = "0.65.8";
 
   src = fetchurl {
     url = "https://downloads.metabase.com/v${finalAttrs.version}/metabase.jar";
-    hash = "sha256-Pyrh3PIL9qDuiUfiQ6j7Rd56K5R30hDt5A6Xqkvctqs=";
+    hash = "sha256-dSIcKvOPniB28h55rfL9tDXcb5hOfZYDupbXxkQDil0=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
