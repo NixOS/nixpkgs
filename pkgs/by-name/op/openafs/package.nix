@@ -71,8 +71,8 @@ stdenv.mkDerivation {
 
   preConfigure = ''
     patchShebangs .
-    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*.xml; do
-      substituteInPlace "''${i}" --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
+    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*000.xml; do
+      substituteInPlace "''${i}" --replace-fail "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
         "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
     done
 
