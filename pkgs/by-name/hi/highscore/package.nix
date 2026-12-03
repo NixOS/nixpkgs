@@ -8,6 +8,7 @@
   gst_all_1,
   highscore-unwrapped,
   highscore-bsnes,
+  highscore-genesis-plus-gx,
   highscore-mednafen,
   highscore-mgba,
   highscore-mupen64plus,
@@ -20,6 +21,7 @@
   # Allow users to override
   cores ? builtins.filter (p: p.meta.available) [
     highscore-bsnes
+    highscore-genesis-plus-gx
     highscore-mednafen
     highscore-mgba
     highscore-mupen64plus
