@@ -46,13 +46,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cherry-studio";
-  version = "2.2.3";
+  version = "2.2.5";
 
   src = fetchFromGitHub {
     owner = "CherryHQ";
     repo = "cherry-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FXrLT/uOzw0ZvX3TZRhFg6XmPDrUWOzYqVuwlhW0oqQ=";
+    hash = "sha256-lXZdfOVr2A1icpnY32Wd0P+2pXnhQir1eRBFmoERxRE=";
   };
 
   patches = [
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit pnpm;
     nativeBuildInputs = [ git ];
     fetcherVersion = 5;
-    hash = "sha256-MisVR5FmssModvjGMbAyQC2FuJWTVvMtr19jtbTWoAk=";
+    hash = "sha256-+F/dlN1bh6kQL7MH1W9mg8yJD+kSvbkP++Fkbvfi2EI=";
   };
 
   nativeBuildInputs = [
