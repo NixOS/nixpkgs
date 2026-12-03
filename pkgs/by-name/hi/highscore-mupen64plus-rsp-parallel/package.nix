@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-mupen64plus-rsp-parallel";
-  version = "0-unstable-2025-02-10";
+  version = "0-unstable-2026-05-13";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "parallel-rsp";
-    rev = "738c95cdb3acdc6340b3047e27d6c256e8bc81a6";
+    rev = "7d06b0da428f39131ef3350d0e1f1f223cb15dc0";
     hash = "sha256-5Fxs1f9bl2uIahX2ToGILZe2Hu7iewLSND6ntuySd7A=";
   };
 
