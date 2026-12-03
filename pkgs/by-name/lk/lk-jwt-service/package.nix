@@ -45,7 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Minimal service to issue LiveKit JWTs for MatrixRTC";
     homepage = "https://github.com/element-hq/lk-jwt-service";
     license = lib.licenses.agpl3Plus;
-    maintainers = with lib.maintainers; [ kilimnik ];
+    maintainers = with lib.maintainers; [
+      kilimnik
+      rntpts
+    ];
     mainProgram = "lk-jwt-service";
   };
 })
