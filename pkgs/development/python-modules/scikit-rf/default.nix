@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scikit-rf";
-  version = "2.2.0";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-rf";
     repo = "scikit-rf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g8JDTGwvijnS0LJBHn50gdfahqMovs+A1uWDAyZdHu0=";
+    hash = "sha256-uYbgb4OTNvNhQxju5jYR8HRyFDpq9gCQmb86ZKsHzpM=";
   };
 
   build-system = [ setuptools ];

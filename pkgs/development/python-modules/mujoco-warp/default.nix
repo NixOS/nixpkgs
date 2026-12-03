@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     owner = "google-deepmind";
     repo = "mujoco_warp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f/SNbWrit7mCarA0nhh0nzTe8M0sAFtGvs+KniqLw1o=";
+    hash = "sha256-6oCyWmqQwwM3v7FMPKfjng2vESRkIjp/z7qmcGlHAYE=";
   };
 
   build-system = [

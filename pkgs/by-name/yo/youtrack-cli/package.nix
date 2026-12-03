@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "youtrack-cli";
-  version = "1.0.0";
+  version = "1.1.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "JetBrains";
     repo = "youtrack-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b4dcorFZLR2WwpgINlEs0PCZIGcdv8UvsJcRZux815c=";
+    hash = "sha256-cYQUcqtE0T9vW0yUJFMI5oBSTvaXBZ6VYwiJ0Xv7ejc=";
   };
 
-  vendorHash = "sha256-Kjoq3AdBQE2rPvpljlcQPE1z5N8OqYqZkrajsWGPHKg=";
+  vendorHash = "sha256-EcJdmXym4wtmx+CKGJ3MOgH7ohHm57seENLMIR/KzjY=";
 
   subPackages = [ "." ];
 

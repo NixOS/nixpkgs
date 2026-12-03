@@ -115,6 +115,10 @@ in
         assertion = lib.hasAttr cfg.user config.users.users;
         message = "services.moonshine.user refers to undeclared user '${cfg.user}'.";
       }
+      {
+        assertion = config.security.allowUserNamespaces;
+        message = "moonshine requires unprivileged user namespaces for bubblewrap.";
+      }
     ];
 
     boot.kernelModules = [
@@ -138,6 +142,7 @@ in
       ];
       allowedUDPPorts = [
         5353 # moonshine has an embedded mDNS responder that does not conflict with avahi
+        47990 # browser streaming
         (cfg.settings.stream.video.port or 47998)
         (cfg.settings.stream.control.port or 47999)
         (cfg.settings.stream.audio.port or 48000)
