@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gliden64";
-  version = "0-unstable-2026-01-25";
+  version = "0-unstable-2026-10-11";
 
   src = fetchFromGitHub {
     owner = "gonetz";
     repo = "GLideN64";
-    rev = "c8ef81c7d9aede9f67f6ed3d3426c90541f9f13e";
-    hash = "sha256-UQ2sS45sj2v45EZpOtsKXperE8Nf//qtYTYceGaqT5k=";
+    rev = "a04081ad6a966a9413bea63a55f502e0dc98bb18";
+    hash = "sha256-LrXbigyLBS/8G7KAFFw/nWvVfusuayLfHV8OqAO6qvw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";
