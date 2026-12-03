@@ -15,6 +15,7 @@
   docbook_xsl,
   docbook_xml_dtd_43,
   libtool_2,
+  nixosTests,
   withDevdoc ? false,
   doxygen,
   dblatex, # Extra developer documentation
@@ -133,6 +134,8 @@ stdenv.mkDerivation {
   '';
 
   passthru.cellservdb = callPackage ./cellservdb.nix { };
+
+  passthru.tests = { inherit (nixosTests) openafs; };
 
   meta = {
     outputsToInstall = [
