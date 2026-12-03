@@ -3,6 +3,7 @@
   copyDesktopItems,
   fetchFromGitHub,
   lib,
+  dotnetCorePackages,
   makeDesktopItem,
   makeWrapper,
   python3,
@@ -10,13 +11,13 @@
 }:
 let
   name = "crosspatch";
-  version = "1.1.5";
+  version = "0-unstable-2026-07-31";
 
   src = fetchFromGitHub {
     owner = "nockcs";
     repo = "CrossPatch";
-    hash = "sha256-Ux+tLP5Hv8ecnuITMqLiuX0YtF2ENZ7ezi2gNKfuNcM=";
-    tag = version;
+    hash = "sha256-ZOWj2BQXXzDexTg24MbCeZtzFGTfV1KaWjuufZGRbjo=";
+    rev = "1e70e1e381f127844f75b1a459cf875220c12b1e";
   };
 
   python = python3.withPackages (ps: [
@@ -32,7 +33,13 @@ let
     inherit version src;
     pname = "crosspatch-parser";
     sourceRoot = "${src.name}/tools/CrossPatchParser";
-    nugetDeps = ./dependencies.json;
+    nugetDeps = ./deps.json;
+    patchPhase = ''
+      substituteInPlace CrossPatchParser.csproj \
+        --replace-fail net8.0 net10.0
+    '';
+    dotnet-sdk = dotnetCorePackages.sdk_10_0;
+    dotnet-runtime = dotnetCorePackages.runtime_10_0;
     meta.mainProgram = "CrossPatchParser";
   };
 in
