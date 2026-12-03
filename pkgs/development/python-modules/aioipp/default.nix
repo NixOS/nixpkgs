@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioipp";
-  version = "0.21.1";
+  version = "0.21.2";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
     owner = "brianegge";
     repo = "aioipp";
     tag = finalAttrs.version;
-    hash = "sha256-jqOSUYHbf/TonO5fHO+Cy99wIiRxmjRUb+PlQMN9/88=";
+    hash = "sha256-9a6qPRSn8NEk7QF/nWWiku2rh053AqHbbD/aRMYFPAM=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
