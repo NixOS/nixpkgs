@@ -261,10 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
     "NO_INET_PTON="
   ]
   ++ (if stdenv.hostPlatform.isDarwin then [ "NO_APPLE_COMMON_CRYPTO=1" ] else [ "sysconfdir=/etc" ])
-  ++ lib.optionals stdenv.hostPlatform.isMusl [
-    "NO_SYS_POLL_H=1"
-    "NO_GETTEXT=YesPlease"
-  ]
+  ++ lib.optional stdenv.hostPlatform.isMusl "NO_GETTEXT=YesPlease"
   ++ lib.optional withpcre2 "USE_LIBPCRE2=1"
   ++ lib.optional (!nlsSupport) "NO_GETTEXT=1"
   # git-gui refuses to start with the version of tk distributed with
