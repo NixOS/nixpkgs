@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  mupen64plus,
+  highscore-mupen64plus-core,
   libhighscore,
   unstableGitUpdater,
 }:
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    mupen64plus
+    highscore-mupen64plus-core
   ];
 
   passthru.updateScript = unstableGitUpdater {
@@ -41,6 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/highscore-emu/parallel-rsp";
     license = lib.licenses.mit;
     inherit (libhighscore.meta) maintainers;
-    inherit (mupen64plus.meta) platforms;
+    inherit (highscore-mupen64plus-core.meta) platforms;
   };
 })

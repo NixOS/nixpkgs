@@ -7,10 +7,11 @@
   pkg-config,
   libGL,
   libhighscore,
-  mupen64plus,
+  highscore-mupen64plus-core,
 
   # Emulation mode: Performance
   gliden64,
+  highscore-mupen64plus-rsp-hle,
 
   # Emulation mode: Accuracy
   highscore-mupen64plus-rsp-parallel,
@@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libGL
     libhighscore
-    mupen64plus
+    highscore-mupen64plus-core
   ];
 
   passthru.updateScript = unstableGitUpdater {
@@ -54,12 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     mkdir -p $out/lib/mupen64plus $out/share
-    ln -s ${mupen64plus}/share/mupen64plus $out/share/
-    ln -sf ${mupen64plus}/lib/*.so* $out/lib/
-    ln -sf ${mupen64plus}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
-    ln -sf ${gliden64}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
-    ln -sf ${highscore-mupen64plus-rsp-parallel}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
-    ln -sf ${highscore-mupen64plus-video-parallel}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
+    ln -s ${highscore-mupen64plus-core}/share/mupen64plus $out/share/
+    ln -s ${highscore-mupen64plus-core}/lib/*.so* $out/lib/
+    ln -s ${highscore-mupen64plus-rsp-hle}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
+    ln -s ${gliden64}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
+    ln -s ${highscore-mupen64plus-rsp-parallel}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
+    ln -s ${highscore-mupen64plus-video-parallel}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
   '';
 
   meta = {
@@ -67,6 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/highscore-emu/mupen64plus-highscore";
     license = lib.licenses.gpl2Plus;
     inherit (libhighscore.meta) maintainers;
-    inherit (mupen64plus.meta) platforms broken;
+    inherit (highscore-mupen64plus-core.meta) platforms;
   };
 })

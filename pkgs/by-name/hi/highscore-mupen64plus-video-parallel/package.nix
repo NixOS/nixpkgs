@@ -5,7 +5,7 @@
   meson,
   ninja,
   pkg-config,
-  mupen64plus,
+  highscore-mupen64plus-core,
   libGL,
   vulkan-headers,
   vulkan-loader,
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    mupen64plus
+    highscore-mupen64plus-core
     libGL
     vulkan-headers
     vulkan-loader
@@ -49,6 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/highscore-emu/parallel-rdp";
     license = lib.licenses.mit;
     inherit (libhighscore.meta) maintainers;
-    inherit (mupen64plus.meta) platforms;
+    inherit (highscore-mupen64plus-core.meta) platforms;
   };
 })
