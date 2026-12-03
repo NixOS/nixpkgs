@@ -24,8 +24,9 @@
   tsm-client, # Tivoli Storage Manager Backup Client from IBM
 }:
 
-with (import ./srcs.nix { inherit fetchurl; });
-
+let
+  inherit (import ./srcs.nix { inherit fetchurl; }) version srcs;
+in
 stdenv.mkDerivation {
   pname = "openafs";
   inherit version;
