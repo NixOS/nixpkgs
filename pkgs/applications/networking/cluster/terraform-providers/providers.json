@@ -841,13 +841,13 @@
     "vendorHash": "sha256-82lhmpRi595EoenTp0zzxC70ci+yFU9l6yi5agLELdE="
   },
   "launchdarkly_launchdarkly": {
-    "hash": "sha256-u8Qy8wnMv08/3ZKOiR7Lq3Nv54pjtPRBf2lbenuLXaA=",
+    "hash": "sha256-q5gaQPT2ik3dRS6kauRG9lG7pk1k0dSRXcQJViLuRSc=",
     "homepage": "https://registry.terraform.io/providers/launchdarkly/launchdarkly",
     "owner": "launchdarkly",
     "repo": "terraform-provider-launchdarkly",
-    "rev": "v3.3.0",
+    "rev": "v3.4.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-m/Yd5rPIFgkY/E3rXWbjcdocMjyex+NWulM/WiXEbIs="
+    "vendorHash": "sha256-xWn4XhRn2sr8v/K25QzD9KVntNwXRoN/aTO8ytnn1d4="
   },
   "linode_linode": {
     "hash": "sha256-fk2A2r535F3LL3gTJ2k0SnTe9apyimX2h7d4yM0Ov3w=",
