@@ -25,16 +25,12 @@ buildRubyGem rec {
     bashNonInteractive
   ];
 
-  strictDeps = true;
-
   postInstall = ''
     substituteInPlace $GEM_HOME/gems/${gemName}-${version}/bin/hss \
       --replace-fail \
         "'ssh'" \
         "'${openssh}/bin/ssh'"
   '';
-
-  __structuredAttrs = true;
 
   meta = {
     description = ''
