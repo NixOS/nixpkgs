@@ -245,7 +245,7 @@ let
             ${optionalString cfg.recommendedTlsSettings ''
               # Consider https://configurator.tlsref.org/#server=nginx&config=intermediate as the lower bound
 
-              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
+              ssl_conf_command Groups "X25519MLKEM768:P-384:X25519:P-256";
 
               # Allow clients to choose the most performant ciphersuite from our safe allowlist
               # https://github.com/mozilla/server-side-tls/issues/260
