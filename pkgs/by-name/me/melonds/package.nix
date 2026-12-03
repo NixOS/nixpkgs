@@ -28,13 +28,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "melonds";
-  version = "1.1-unstable-2026-11-22";
+  version = "1.1-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "melonDS-emu";
     repo = "melonDS";
-    rev = "ff972523f8a70e877dd054439876c3c8c6b79197";
-    hash = "sha256-H71BbYQl2IMI8/Us11Gi8FvBSkI9E9QBBCgGk/1KP7I=";
+    rev = "8818c4fe2c48790c94bf84d49e91bbd82efe5ebc";
+    hash = "sha256-XOxZJ1KpT0+2JH02MNA2VQkAOah6a+CBKad6G/Fbfik=";
   };
 
   nativeBuildInputs = [
