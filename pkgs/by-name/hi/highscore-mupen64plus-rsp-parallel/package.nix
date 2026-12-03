@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "ParaLLEl-RSP with mupen64plus-highscore patches";
     homepage = "https://github.com/highscore-emu/parallel-rsp";
     license = lib.licenses.mit;
-    inherit (libhighscore.meta) maintainers platforms;
+    inherit (libhighscore.meta) maintainers;
+    inherit (mupen64plus.meta) platforms;
   };
 })

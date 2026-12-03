@@ -50,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/gonetz/GLideN64";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [ chuangzhu ];
-    platforms = lib.platforms.unix;
+    platforms = lib.platforms.linux;
   };
 })

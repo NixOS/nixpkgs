@@ -48,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "ParaLLEl-RDP with mupen64plus-highscore modifications";
     homepage = "https://github.com/highscore-emu/parallel-rdp";
     license = lib.licenses.mit;
-    inherit (libhighscore.meta) maintainers platforms;
+    inherit (libhighscore.meta) maintainers;
+    inherit (mupen64plus.meta) platforms;
   };
 })
