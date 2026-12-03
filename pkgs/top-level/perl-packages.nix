@@ -1543,8 +1543,6 @@ with self;
       TestPod
       TestPodCoverage
     ];
-    strictDeps = true;
-    __structuredAttrs = true;
     meta = {
       homepage = "https://sourcesup.renater.fr/projects/perlcas/";
       description = "Client library for JA-SIG CAS 2.0 authentication server";
@@ -1883,8 +1881,6 @@ with self;
       TestCPANMeta
       TestCPANMetaJSON
     ];
-    strictDeps = true;
-    __structuredAttrs = true;
     meta = {
       homepage = "https://github.com/pmqs/Archive-Zip-SimpleZip";
       description = "Read and Write Zip Archives";
@@ -7736,8 +7732,6 @@ with self;
       TestPodCoverage
       TestTaint
     ];
-    strictDeps = true;
-    __structuredAttrs = true;
     meta = {
       description = "S/MIME message signing, verification, encryption and decryption";
       homepage = "https://metacpan.org/pod/Crypt::SMIME";
@@ -35851,8 +35845,6 @@ with self;
       TestPod
       TestPodCoverage
     ];
-    strictDeps = true;
-    __structuredAttrs = true;
     meta = {
       description = "Checks for taintedness of variables";
       license = with lib.licenses; [
@@ -35869,8 +35861,6 @@ with self;
       url = "mirror://cpan/authors/id/A/AV/AVAR/Taint-Util-0.08.tar.gz";
       hash = "sha256-eAR8ZSN+5MokUb2LRJNtsJo0o5JQA+zPQlW81/3Zdow=";
     };
-    strictDeps = true;
-    __structuredAttrs = true;
     meta = {
       homepage = "https://metacpan.org/pod/Taint::Util";
       description = "Test for and flip the taint flag without regex matches or eval";
