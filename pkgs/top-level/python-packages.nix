@@ -4168,6 +4168,8 @@ self: super: with self; {
 
   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
 
+  datacache = callPackage ../development/python-modules/datacache { };
+
   dataclass-csv = callPackage ../development/python-modules/dataclass-csv { };
 
   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
@@ -9476,6 +9478,8 @@ self: super: with self; {
   kurbopy = callPackage ../development/python-modules/kurbopy { };
 
   kvf = callPackage ../development/python-modules/kvf { };
+
+  kyber-py = callPackage ../development/python-modules/kyber-py { };
 
   l18n = callPackage ../development/python-modules/l18n { };
 
