@@ -6,19 +6,22 @@
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "nengo-gui";
-  version = "0.4.9";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nengo";
     repo = "nengo-gui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
+    hash = "sha256-nm5rHXKTzVxrhEJ/ajEFC7yMzYicn+5ubeB2fHhoLys=";
   };
 
   build-system = with python3Packages; [ setuptools ];
 
-  dependencies = with python3Packages; [ nengo ];
+  dependencies = with python3Packages; [
+    nengo
+    jedi
+  ];
 
   # checks req missing:
   #   pyimgur
