@@ -208,3 +208,14 @@ class SecretsConfig:
                     files.append((generator.name, file.name))
 
         return files
+
+    def prompts_for_backend(
+        self: Self,
+        backend: SecretsPromptBackend,
+    ) -> list[tuple[str, str]]:
+        prompts = []
+        for generator in self.generators.values():
+            for prompt in generator.prompts.values():
+                if prompt.backend == backend.name:
+                    prompts.append((generator.name, prompt.name))
+        return prompts

@@ -257,22 +257,32 @@ def fixup_all(args: SecretsArgs, config: SecretsConfig):
     errors = []
 
     for pbackend in config.promptBackends.values():
+        prompts = config.prompts_for_backend(pbackend)
+
         if not pbackend.fixup:
             if args.verbose:
                 print(f"Skipping fixup for 'prompt/{pbackend.name}' (no fixup script)")
             continue
+        elif not prompts:
+            if args.verbose:
+                print(f"Skipping fixup for 'prompt/{pbackend.name}' (no prompts)")
+            continue
         else:
-            print(f"Running fixup for 'prompt/{pbackend.name}'")
+            print(f"Running fixup for 'prompt/{pbackend.name}' ({len(prompts)} prompt(s))")
 
         if args.dry_run:
             continue
+
+        inputLines = []
+        for generator, prompt in prompts:
+            inputLines.append(f"{generator} {prompt}")
 
         binary = build_binary(pbackend.fixup)
         try:
             env = os.environ.copy()
             env.update(backend_env_vars(args))
             subprocess.run(
-                [binary],
+                [binary, "\n".join(inputLines)],
                 capture_output=not args.verbose,
                 env=env,
                 text=True,
