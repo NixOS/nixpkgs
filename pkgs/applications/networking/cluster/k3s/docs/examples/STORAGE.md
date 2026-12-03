@@ -111,6 +111,8 @@ spec:
             : []
 ---
 # Longhorn's backup/restore work runs as Jobs: same injection, pod-template paths.
+# Longhorn's own Jobs have no initContainers; if yours do, add the two initContainer
+# mutations from the Pod policy above against /spec/template/spec/initContainers.
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
