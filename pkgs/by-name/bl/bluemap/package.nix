@@ -10,11 +10,11 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "bluemap";
-  version = "5.29";
+  version = "5.30";
 
   src = fetchurl {
     url = "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v${version}/BlueMap-${version}-cli.jar";
-    hash = "sha256-6DB2f6Y2S1K5MQ+1mFCOvefuxevoNgqYniQNmRr4mjo=";
+    hash = "sha256-YtGuaUCZU1W0/oVESAaGH3kFGUv+A9P+lHSIx2NNJBw=";
   };
 
   dontUnpack = true;
