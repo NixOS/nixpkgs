@@ -20319,7 +20319,7 @@
     email = "oliverhagenauer@gmail.com";
     github = "Mowerick";
     githubId = 102822250;
-    keys = [ { fingerprint = "6472 901A F0E7 F983 4893  042F 5F76 361C 2EF9 C95F"; } ];
+    keys = [ { fingerprint = "3896 026D 6FD5 225B 1A52  336B 837D B4E9 2481 7C0D"; } ];
     name = "Oliver Hagenauer";
   };
   mpcsh = {
