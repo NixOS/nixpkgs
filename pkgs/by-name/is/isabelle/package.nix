@@ -5,6 +5,7 @@
   fetchurl,
   fetchpatch,
   fetchFromGitHub,
+  gcc14Stdenv,
   coreutils,
   net-tools,
   openjdk25,
@@ -25,22 +26,10 @@
   symlinkJoin,
   electron,
   writableTmpDirAsHomeHook,
-  patchelf,
 }:
 
 let
   java = openjdk25;
-
-  #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-  patchelf' = patchelf.overrideAttrs (
-    finalAttrs: previousAttrs: {
-      version = "0.15.2";
-      src = fetchurl {
-        url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
-        hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-      };
-    }
-  );
 
   platforms = {
     x86_64-linux = "x86_64-linux";
@@ -75,36 +64,51 @@ let
     '';
   };
 
-  vampire' = vampire.override {
-    enableZ3 = false;
-  };
-
-  cvc5' =
-    (cvc5.override {
-      libpoly = libpoly.overrideAttrs {
-        version = "0.2.0";
-        __intentionallyOverridingVersion = true;
-      };
-      symfpu = symfpu.overrideAttrs {
-        version = "0-unstable-2019-05-17";
-        __intentionallyOverridingVersion = true;
-      };
+  # Isabelle uses a branch of vampire that is not in the normal release line
+  # that adds support for higher order goals
+  vampireStdenv = if stdenv.hostPlatform.isLinux then gcc14Stdenv else stdenv;
+  vampire' =
+    (vampire.override {
+      stdenv = vampireStdenv;
+      enableZ3 = false;
     }).overrideAttrs
       (old: {
-        version = "1.2.0";
+        pname = "vampire-for-isabelle";
+        version = "4.8";
+
         src = fetchFromGitHub {
-          owner = "cvc5";
-          repo = "cvc5";
-          tag = "cvc5-1.2.0";
-          hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
+          owner = "vprover";
+          repo = "vampire";
+          tag = "v4.8HO4Sledgahammer";
+          hash = "sha256-CmppaGa4M9tkE1b25cY1LSPFygJy5yV4kpHKbPqvcVE=";
         };
-        patches = (old.patches or [ ]) ++ [
-          (fetchpatch {
-            url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
-            hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
-          })
+
+        patches = [ ./vampire-add-install-directive.patch ];
+
+        postInstall = ''
+          mv $out/bin/vampire_rel $out/bin/vampire
+        '';
+
+        cmakeFlags = old.cmakeFlags ++ [
+          (lib.cmakeFeature "CMAKE_BUILD_HOL" "On")
         ];
       });
+
+  cvc5' = cvc5.overrideAttrs (old: {
+    version = "1.3.4";
+    src = fetchFromGitHub {
+      owner = "cvc5";
+      repo = "cvc5";
+      tag = "cvc5-1.3.4";
+      hash = "sha256-PZcOArSTyJzyd2DKT8K0aFC4RlVXgTCnkoU0f08KPfY=";
+    };
+    patches = (old.patches or [ ]) ++ [
+      (fetchpatch {
+        url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
+        hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
+      })
+    ];
+  });
 
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -131,7 +135,6 @@ stdenv.mkDerivation (finalAttrs: {
       };
 
   nativeBuildInputs = [
-    patchelf'
     java
     copyDesktopItems
     writableTmpDirAsHomeHook
@@ -160,9 +163,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.dirname}${lib.optionalString stdenv.hostPlatform.isDarwin ".app"}";
 
-  # The z3 version isabelle uses is only built for x86_64
-  # even though it can work on apple-silicon with rosetta, leave this up to the user
-  doCheck = stdenv.hostPlatform.isx86_64;
+  # The z3 version isabelle uses is built for x86_64 and macOS
+  doCheck = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isDarwin;
   checkPhase = "bin/isabelle build -v HOL-SMT_Examples";
 
   postUnpack = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -301,7 +303,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # icon
     mkdir -p "$out/share/icons/hicolor/isabelle/apps"
-    cp "$out/share/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
+    cp "$out/${finalAttrs.passthru.homeDir}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
 
     runHook postInstall
   '';
