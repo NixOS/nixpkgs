@@ -112,7 +112,7 @@ buildNpmPackage (finalAttrs: {
   meta = {
     description = "AI gateway supporting 300+ providers";
     homepage = "https://omniroute.online/";
-    changelog = "https://github.com/diegosouzapw/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/cheaper-inference/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ mynacol ];
     mainProgram = "omniroute";
