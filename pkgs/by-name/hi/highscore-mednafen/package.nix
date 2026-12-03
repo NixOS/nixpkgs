@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-mednafen";
-  version = "0-unstable-2026-05-22";
+  version = "0-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "mednafen-highscore";
-    rev = "e13c337a2cde6d5304f2a33311447280ef206a7a";
-    hash = "sha256-nwvOkL1RzqXCqMFiDuSvNhgmujvxFYpdp4OScvEmppI=";
+    rev = "9d4367a85b62a35096f066a16704855dd4264d7f";
+    hash = "sha256-q0AGpJiyy4gerTXzPbWVTiiU8d2LMOM2qiSNk34JN/I=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/highscore";

@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-nestopia";
-  version = "0-unstable-2026-05-31";
+  version = "0-unstable-2026-11-02";
 
   src = fetchFromGitLab {
     owner = "highscore-emu";
     repo = "nestopia";
-    rev = "ef344470ab045b3ab94c91b287ecc647df0e60f7";
-    hash = "sha256-70aaHudrB72k87jOtIt+mJ27cUOqcrYIJ9PFT57xPdw=";
+    rev = "261623ec5f085eba20ce233d8f3dac91a43ae87b";
+    hash = "sha256-wUe2NXZuGuBi34ckpTKmnp06Q0grQQ4rlzRaHf/eP+A=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/highscore";

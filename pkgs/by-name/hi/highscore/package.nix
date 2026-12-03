@@ -5,6 +5,7 @@
   feedbackd,
   librsvg,
   glycin-loaders,
+  gst_all_1,
   highscore-unwrapped,
   highscore-bsnes,
   highscore-mednafen,
@@ -47,6 +48,10 @@ symlinkJoin {
     feedbackd
     # For GDK_PIXBUF_MODULE_FILE
     librsvg
+    # For GST_PLUGIN_SYSTEM_PATH_1_0, used to play sound
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
   ];
 
   dontWrapGApps = true;

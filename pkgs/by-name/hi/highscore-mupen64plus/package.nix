@@ -5,6 +5,7 @@
   meson,
   ninja,
   pkg-config,
+  libGL,
   libhighscore,
   mupen64plus,
   unstableGitUpdater,
@@ -12,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-mupen64plus";
-  version = "0-unstable-2026-04-11";
+  version = "0-unstable-2026-10-28";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "mupen64plus-highscore";
-    rev = "9654f94da5ab382e4257c26c9a26cbab4fe6b43f";
-    hash = "sha256-oE7yDKYxDz4WTrttOLHY8zvHw0Xnu1ERfBjAOeqkSOQ=";
+    rev = "2a9b0fc2fb7a570ea6ffe88ed44640f2f53e07dd";
+    hash = "sha256-mh5lqz6+NWeOe62RVjng8plp+K4AgutynY+T2ORSjS0=";
   };
 
   postPatch = ''
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    libGL
     libhighscore
     mupen64plus
   ];

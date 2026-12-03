@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation {
   pname = "highscore-melonds";
-  version = "0-unstable-2026-05-07";
+  version = "0-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "melonDS";
-    rev = "003d0545edbfed3f0385177a800e3e1304845fed";
-    hash = "sha256-t8MedX/IpBYrUQJ5qmT7e8O9mTlL2i/CpWBx0vIsUag=";
+    rev = "8e2895b0f5acd2a20ead373592816452e2ee0e54";
+    hash = "sha256-pZ7JhoYXqJju+y3FC3cYwyP0jT9NnJ0V5hmyXCkPgqE=";
   };
 
   strictDeps = true;
