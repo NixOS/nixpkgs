@@ -297,6 +297,7 @@ term_margin: 4
 ",
         "wallpapers": [path("store/www-wallpaper/wall.png")],
         "liminePath": path("store/lim-limine"),
+        "storeDir": path("store"),
         "efiBootMgrPath": null,
         "efiMountPoint": path("boot"),
         "fileSystems": {},

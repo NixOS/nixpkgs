@@ -115,6 +115,10 @@ def is_fs_type_supported(fs_type: str) -> bool:
 
 
 def get_dest_file(path: str) -> str:
+    store_dir = str(config("storeDir"))
+    if path.startswith(store_dir + "/"):
+        return os.path.relpath(path, store_dir).replace("/", "-")
+
     package_id = os.path.basename(os.path.dirname(path))
     suffix = os.path.basename(path)
     return f"{package_id}-{suffix}"
