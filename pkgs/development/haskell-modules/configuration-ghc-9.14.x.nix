@@ -101,38 +101,6 @@ with haskellLib;
   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
 
-  # Cabal 3.18 excludes process 1.6.26.1, which ships with GHC 9.14.1.
-  # Use a newer process for Cabal 3.18 and for everything in the
-  # cabal-install closure that depends on process directly.
-  Cabal_3_18_2_0 = super.Cabal_3_18_2_0.override {
-    process = self.process_1_6_30_0;
-  };
-  inherit
-    (
-      let
-        withNewProcess = pkg: pkg.override { process = self.process_1_6_30_0; };
-        processOverlay = cself: csuper: {
-          echo = withNewProcess csuper.echo;
-          edit-distance = withNewProcess csuper.edit-distance;
-          hooks-exe = withNewProcess csuper.hooks-exe;
-          open-browser = withNewProcess csuper.open-browser;
-          # Test suites depend on tasty, which links the GHC-bundled process
-          hackage-security = dontCheck csuper.hackage-security;
-        };
-      in
-      {
-        cabal-install = (super.cabal-install.overrideScope processOverlay).override {
-          process = self.process_1_6_30_0;
-          # GHC 9.14 ships semaphore-compat 1.0.0, cabal-install 3.18 needs >= 2.0.1
-          semaphore-compat = self.semaphore-compat_2_0_1;
-        };
-        cabal-install-solver = dontCheck (super.cabal-install-solver.overrideScope processOverlay);
-      }
-    )
-    cabal-install
-    cabal-install-solver
-    ;
-
   # hlint does not support GHC 9.14 yet, it requires ghc-lib-parser 9.12
   # https://github.com/ndmitchell/hlint/issues/1672
   hlint = markBroken super.hlint;
