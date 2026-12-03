@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Simon Tatham's portable puzzle collection";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
+      iedame
       raskin
       tomfitzhenry
     ];
