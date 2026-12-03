@@ -80,7 +80,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hare";
-  version = "0.26.0.1";
+  version = "0.26.3";
 
   outputs = [
     "out"
@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "~sircmpwn";
     repo = "hare";
     tag = finalAttrs.version;
-    hash = "sha256-ypu3GXO2hTGg26l0+FUzEMK/+HiylJIWQxe9UbhKXz4=";
+    hash = "sha256-Me5LIUheduqnGyWplneMygnBPt31vIKyaJtGweIOD+w=";
   };
 
   patches = [
