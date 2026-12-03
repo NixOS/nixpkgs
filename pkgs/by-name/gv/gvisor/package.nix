@@ -42,6 +42,12 @@ let
     ln -s ${lib.getExe' protobuf_35 "protoc"} $out/bin/protoc
     ln -s ${lib.getExe' uutils-coreutils "uutils-coreutils"} $out/bin/coreutils
     ln -s ${lib.getExe' llvmPackages.clang-unwrapped "clang"} $out/bin/clang
+    cat > $out/bin/spawn-binary-unavailable <<EOF
+    #!${runtimeShell}
+    echo "Error: bazel_lib's spawn_binary is not available in this build" >&2
+    exit 1
+    EOF
+    chmod +x $out/bin/spawn-binary-unavailable
     # BPF programs only need the compiler's builtin headers. Copy them so
     # that Bazel globs regular files.
     cp -r ${lib.getLib llvmPackages.clang-unwrapped}/lib/clang/${lib.versions.major llvmPackages.clang-unwrapped.version}/include \
@@ -50,13 +56,13 @@ let
 in
 buildBazelPackage rec {
   pname = "gvisor";
-  version = "20261116.0";
+  version = "20261130.0";
 
   src = fetchFromGitHub {
     owner = "gvisor";
     repo = "gvisor";
     tag = "release-${version}";
-    hash = "sha256-tB4ZzMMzIA32ftZ592qQ3DIQVMYTPvISc3kPhOwRink=";
+    hash = "sha256-1UqSlFFFLEz+yzoOdbKytu6eYPsgwTUZ0/8YesR2+ng=";
   };
 
   patches = [
@@ -153,7 +159,7 @@ buildBazelPackage rec {
       rm -rf $bazelOut/external/{rules_go++go_sdk+go_toolchains,@rules_go++go_sdk+go_toolchains.marker}
     '';
 
-    hash = "sha256-8Ngg6bHt6QNDanx8XNgT27A1Z6Bim1C5c+FMEC+7KJ0=";
+    hash = "sha256-QyDjZJhjsgs2LrLDi72ecLikrmwESllpdj9xdlB2PYE=";
   };
 
   buildAttrs = {

@@ -1,8 +1,8 @@
 diff --git a/.bazelrc b/.bazelrc
-index 3ea07456f..75a8a2ece 100644
+index 3dab1843e..f7854d664 100644
 --- a/.bazelrc
 +++ b/.bazelrc
-@@ -69,6 +69,4 @@ build:aarch64 --crosstool_top=@crosstool//:toolchains
+@@ -72,6 +72,4 @@ build:aarch64 --crosstool_top=@crosstool//:toolchains
  build:aarch64 --cpu=aarch64
  build:aarch64 --platforms=//tools/bazeldefs:linux_arm64
  
@@ -10,10 +10,10 @@ index 3ea07456f..75a8a2ece 100644
 -common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc
  common --incompatible_enable_proto_toolchain_resolution=true
 diff --git a/MODULE.bazel b/MODULE.bazel
-index c59259b36..096b933e3 100644
+index 7a3d97678..6837eb585 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
-@@ -393,17 +393,20 @@ img_pull(
+@@ -443,19 +443,24 @@ img_pull(
  )
  
  ### Toolchains
@@ -33,11 +33,17 @@ index c59259b36..096b933e3 100644
  ### Go
  go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
 -go_sdk.from_file(
+-    name = "go_sdk",
 -    go_mod = "//:go.mod",
 -    patch_strip = 1,
 -    patches = ["//tools:go_types_memoize.patch"],
 -)
+-use_repo(go_sdk, "go_sdk")
 +go_sdk.wrap(root_file = "@nixpkgs_tools//:go/VERSION")
++
++# The wrap tag cannot be named; expose the extension's repository for it
++# under the name that the rest of the build uses.
++use_repo(go_sdk, go_sdk = "main___wrap_0")
  
  go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
  go_deps.from_file(go_mod = "//:go.mod")

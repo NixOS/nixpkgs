@@ -2,6 +2,7 @@
 # gVisor's Bazel modules download.
 
 load("@bazel_lib//lib/private:coreutils_toolchain.bzl", "coreutils_toolchain")
+load("@bazel_lib//lib/private:spawn_binary_toolchain.bzl", "spawn_binary_toolchain")
 load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
 load("@bazel_skylib//rules/directory:directory.bzl", "directory")
 load("@bazel_skylib//rules/directory:subdirectory.bzl", "subdirectory")
@@ -23,6 +24,20 @@ toolchain(
     name = "coreutils_toolchain",
     toolchain = ":coreutils",
     toolchain_type = "@bazel_lib//lib:coreutils_toolchain_type",
+)
+
+# run_binary resolves this optional toolchain but only runs it for targets
+# that capture stdout, which the release build has none of. Registering a
+# stub keeps bazel_lib's prebuilt binary from being fetched.
+spawn_binary_toolchain(
+    name = "spawn_binary",
+    bin = "bin/spawn-binary-unavailable",
+)
+
+toolchain(
+    name = "spawn_binary_toolchain",
+    toolchain = ":spawn_binary",
+    toolchain_type = "@bazel_lib//lib:spawn_binary_toolchain_type",
 )
 
 native_binary(
