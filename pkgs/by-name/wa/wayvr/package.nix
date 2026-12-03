@@ -1,6 +1,7 @@
 {
   alsa-lib,
   autoPatchelfHook,
+  cmake,
   dav1d,
   dbus,
   fetchFromGitHub,
@@ -26,11 +27,13 @@
   shaderc,
   stdenv,
   testers,
+  vulkan-headers,
   vulkan-loader,
   wayland,
   wayvr,
   xwayland-satellite,
   withOpenVR ? !stdenv.hostPlatform.isAarch64,
+  withWhisper ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wayvr";
@@ -55,6 +58,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     rustPlatform.bindgenHook
     autoPatchelfHook
+  ]
+  ++ lib.optionals withWhisper [
+    # Unfortunately whisper-rs-sys does not seem to have an option to
+    # link against system whisper.cpp
+    cmake
+    shaderc
   ];
 
   buildInputs = [
@@ -78,7 +87,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wayland
     vulkan-loader
   ]
-  ++ lib.optionals withOpenVR [ openvr ];
+  ++ lib.optionals withOpenVR [ openvr ]
+  ++ lib.optionals withWhisper [ vulkan-headers ];
 
   env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
 
@@ -98,7 +108,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "x11"
     "wayland"
   ]
-  ++ lib.optionals withOpenVR [ "openvr" ];
+  ++ lib.optionals withOpenVR [ "openvr" ]
+  ++ lib.optionals withWhisper [ "whisper" ];
 
   checkFlags = [ "--skip=test::tests::lang_json_files_contain_all_keys" ];
 
