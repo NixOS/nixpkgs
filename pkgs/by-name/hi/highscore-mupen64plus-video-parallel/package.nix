@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-mupen64plus-video-parallel";
-  version = "0-unstable-2026-04-10";
+  version = "0-unstable-2026-07-29";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "parallel-rdp";
-    rev = "cee71758e013b899182ea4e2e77d9d77544a98cc";
-    hash = "sha256-4krPaQ+2kTMGxUfGbL9yyz/qp2rTHtOC5F6zE+0NrGo=";
+    rev = "2cdcce76c3cbdf76997f7dc5e5d0e0a98993f5fa";
+    hash = "sha256-281V4szO89N7GtdAm8jwhtkq4507qmvaYwE+rnrI7BA=";
   };
 
   strictDeps = true;
