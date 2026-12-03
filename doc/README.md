@@ -47,6 +47,13 @@ The `nixpkgs-manual` top-level attribute is—as most packages are—built in th
 The `default.nix` and `shell.nix` in this directory use a different scope.
 For convenience, they use a checkout for which the public cache is populated.
 
+An unpinned dev shell can be obtained:
+
+```ShellSession
+$ cd /path/to/nixpkgs/doc
+$ nix-shell --arg nixpkgs ../.
+```
+
 ### Testing redirects
 
 Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.
