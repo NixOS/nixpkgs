@@ -7,10 +7,10 @@
   pkg-config,
   rustPlatform,
   libgit2,
-  libz,
   sqlite,
   stdenv,
   versionCheckHook,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -38,9 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     ncurses
     libgit2
-    libz
     openssl
     sqlite
+    zlib
   ];
 
   postInstall = lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
