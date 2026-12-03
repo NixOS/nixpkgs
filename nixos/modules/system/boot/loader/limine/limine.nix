@@ -57,6 +57,7 @@ let
         else
           null;
       liminePath = cfg.package;
+      inherit (builtins) storeDir;
       efiMountPoint = efi.efiSysMountPoint;
       fileSystems = config.fileSystems;
       luksDevices = builtins.attrNames config.boot.initrd.luks.devices;

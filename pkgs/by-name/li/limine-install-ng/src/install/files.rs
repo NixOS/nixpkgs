@@ -9,6 +9,7 @@ use blake2::{Blake2b512, Digest};
 
 pub(super) struct BootFiles {
     install_dir: PathBuf,
+    store_dir: PathBuf,
     validate_checksums: bool,
     /// Existing files below `install_dir` that have not been reused or written in this run.
     unused_files: HashSet<PathBuf>,
@@ -17,7 +18,11 @@ pub(super) struct BootFiles {
 }
 
 impl BootFiles {
-    pub(super) fn new(install_dir: PathBuf, validate_checksums: bool) -> Result<Self> {
+    pub(super) fn new(
+        install_dir: PathBuf,
+        store_dir: PathBuf,
+        validate_checksums: bool,
+    ) -> Result<Self> {
         let mut unused_files = HashSet::new();
         if install_dir.exists() {
             collect_files(&install_dir, &mut unused_files)?;
@@ -37,6 +42,7 @@ impl BootFiles {
 
         Ok(BootFiles {
             install_dir,
+            store_dir,
             validate_checksums,
             unused_files,
             checksums: HashMap::new(),
@@ -49,7 +55,9 @@ impl BootFiles {
 
     /// Where `source` is installed below `target`, named uniquely after its store path.
     pub(super) fn dest_path(&self, source: &Path, target: &str) -> PathBuf {
-        self.install_dir.join(target).join(dest_file_name(source))
+        self.install_dir
+            .join(target)
+            .join(dest_file_name(&self.store_dir, source))
     }
 
     /// Installs `source` below `target` unless present, and returns its `boot():` URI.
@@ -60,7 +68,8 @@ impl BootFiles {
         } else {
             self.copy_file(source, &dest)?;
         }
-        self.path_uri(source, &Path::new(target).join(dest_file_name(source)))
+        let relative = Path::new(target).join(dest_file_name(&self.store_dir, source));
+        self.path_uri(source, &relative)
     }
 
     /// The `boot():` URI of `relative` in the install directory, checksummed by `source`.
@@ -137,8 +146,16 @@ fn collect_files(dir: &Path, files: &mut HashSet<PathBuf>) -> Result<()> {
     Ok(())
 }
 
-/// `<package>-<file>`, e.g. `…-linux-6.12/bzImage` becomes `…-linux-6.12-bzImage`.
-fn dest_file_name(source: &Path) -> String {
+/// `source` relative to the store with `/` replaced by `-`, e.g. `…-linux-6.12/bzImage` becomes
+/// `…-linux-6.12-bzImage`. Outside the store, only the parent directory names it.
+fn dest_file_name(store_dir: &Path, source: &Path) -> String {
+    if let Ok(relative) = source.strip_prefix(store_dir) {
+        let components: Vec<_> = relative
+            .components()
+            .map(|component| component.as_os_str().to_string_lossy())
+            .collect();
+        return components.join("-");
+    }
     let package = source.parent().map(file_name).unwrap_or_default();
     format!("{package}-{}", file_name(source))
 }
@@ -179,10 +196,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn names_files_after_their_package() {
+    fn names_files_after_their_store_path() {
+        let store = Path::new("/nix/store");
         assert_eq!(
-            dest_file_name(Path::new("/nix/store/abc-linux-6.12/bzImage")),
+            dest_file_name(store, Path::new("/nix/store/abc-linux-6.12/bzImage")),
             "abc-linux-6.12-bzImage"
+        );
+        assert_eq!(
+            dest_file_name(store, Path::new("/nix/store/abc-dtbs/qcom/board.dtb")),
+            "abc-dtbs-qcom-board.dtb"
+        );
+        assert_eq!(
+            dest_file_name(store, Path::new("/etc/wallpapers/wall.png")),
+            "wallpapers-wall.png"
         );
     }
 
