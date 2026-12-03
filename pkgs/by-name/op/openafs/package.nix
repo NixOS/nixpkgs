@@ -28,7 +28,22 @@ with (import ./srcs.nix { inherit fetchurl; });
 
 stdenv.mkDerivation {
   pname = "openafs";
-  inherit version srcs;
+  inherit version;
+
+  outputs = [
+    "out"
+    "dev"
+    "man"
+    "doc"
+  ]
+  ++ lib.optional withDevdoc "devdoc";
+
+  inherit srcs;
+  patches = [
+    ./bosserver.patch
+    ./cross-build.patch
+  ]
+  ++ lib.optional withTsm ./tsmbac.patch;
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
@@ -48,20 +63,6 @@ stdenv.mkDerivation {
 
   buildInputs = [ libkrb5 ] ++ lib.optional withNcurses ncurses;
 
-  patches = [
-    ./bosserver.patch
-    ./cross-build.patch
-  ]
-  ++ lib.optional withTsm ./tsmbac.patch;
-
-  outputs = [
-    "out"
-    "dev"
-    "man"
-    "doc"
-  ]
-  ++ lib.optional withDevdoc "devdoc";
-
   enableParallelBuilding = false;
 
   setOutputFlags = false;
@@ -80,6 +81,8 @@ stdenv.mkDerivation {
   ++ lib.optional withTsm "--enable-tivoli-tsm"
   ++ lib.optional (!withNcurses) "--disable-gtx";
 
+  buildFlags = [ "all_nolibafs" ];
+
   preConfigure = ''
     patchShebangs .
     for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*000.xml; do
@@ -92,8 +95,6 @@ stdenv.mkDerivation {
   + lib.optionalString withTsm ''
     export XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I${tsm-client}/opt/tivoli/tsm/client/api/bin64/sample -DXBSA_TSMLIB=\\\"${tsm-client}/lib64/libApiTSM64.so\\\""
   '';
-
-  buildFlags = [ "all_nolibafs" ];
 
   postBuild = ''
     for d in doc/xml/{AdminGuide,QuickStartUnix,UserGuide}; do
