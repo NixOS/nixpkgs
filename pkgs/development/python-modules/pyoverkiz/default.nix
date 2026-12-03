@@ -8,9 +8,9 @@
   cattrs,
   fetchFromGitHub,
   hatchling,
+  pycognito,
   pytest-asyncio,
   pytestCheckHook,
-  warrant-lite,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     nexity = [
       boto3
-      warrant-lite
+      pycognito
     ];
   };
 
