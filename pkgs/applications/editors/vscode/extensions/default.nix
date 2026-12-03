@@ -3308,8 +3308,8 @@ let
         mktplcRef = {
           name = "datawrangler";
           publisher = "ms-toolsai";
-          version = "1.24.2";
-          hash = "sha256-mQGb+usJpu0v9FjtiW9srhljYFVzSVsO8REy3WHjnTI=";
+          version = "1.24.3";
+          hash = "sha256-FSzyd98dVOurS5oUqEMbbptBzo6YSh2YJndKW89/qrI=";
         };
 
         meta = {
