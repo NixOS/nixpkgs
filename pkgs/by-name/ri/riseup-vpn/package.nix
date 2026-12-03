@@ -2,7 +2,6 @@
   lib,
   stdenv,
   replaceVars,
-  git,
   fetchFromGitLab,
   buildGoModule,
   python3,
@@ -72,7 +71,6 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
-    git
     pkg-config
     python3
     python3Packages.wrapPython
@@ -113,7 +111,10 @@ buildGoModule (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    make vendor
+    # Build files needed for non-default VPN vendors.
+    # Omit building the distribution tarball: that's part of the Debian
+    # distribution process and isn't needed for Nixpkgs.
+    make -otgz vendor
 
     # TODO: this is a hack that copies the qrc file that should by built by qmlcachegen
     # qmlcachegen is in qtdeclarative/libexec, but qmake is in qtbase/bin
