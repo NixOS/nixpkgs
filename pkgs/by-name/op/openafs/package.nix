@@ -69,6 +69,17 @@ stdenv.mkDerivation {
   # Makefiles don't include install targets for all new shared libs, yet.
   dontDisableStatic = true;
 
+  configureFlags = [
+    "--with-krb5"
+    "--sysconfdir=/etc"
+    "--localstatedir=/var"
+    "--disable-kernel-module"
+    "--disable-fuse-client"
+    "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
+  ]
+  ++ lib.optional withTsm "--enable-tivoli-tsm"
+  ++ lib.optional (!withNcurses) "--disable-gtx";
+
   preConfigure = ''
     patchShebangs .
     for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*000.xml; do
@@ -77,18 +88,6 @@ stdenv.mkDerivation {
     done
 
     ./regen.sh
-
-
-    configureFlagsArray=(
-      "--with-krb5"
-      "--sysconfdir=/etc"
-      "--localstatedir=/var"
-      "--disable-kernel-module"
-      "--disable-fuse-client"
-      "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
-      ${lib.optionalString withTsm "--enable-tivoli-tsm"}
-      ${lib.optionalString (!withNcurses) "--disable-gtx"}
-    )
   ''
   + lib.optionalString withTsm ''
     export XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I${tsm-client}/opt/tivoli/tsm/client/api/bin64/sample -DXBSA_TSMLIB=\\\"${tsm-client}/lib64/libApiTSM64.so\\\""
