@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sgt-puzzles";
-  version = "20260923.616da16";
+  version = "20261129.8291b01";
 
   src = fetchurl {
     url = "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${finalAttrs.version}.tar.gz";
-    hash = "sha256-zEGcgGC04ivjmKoD4wZR+84Ubu5RBkXDA/tvXxt3t44=";
+    hash = "sha256-ZpK9Lwickqf6kSxcbeMqWV0g6v5CLMEw8CfANJGSt+E=";
   };
 
   sgt-puzzles-menu = fetchurl {
