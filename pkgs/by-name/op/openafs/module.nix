@@ -68,6 +68,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Open AFS client kernel module";
     homepage = "https://www.openafs.org";
+    changelog = "https://www.openafs.org/dl/openafs/${version}/ChangeLog";
     license = lib.licenses.ipl10;
     platforms = lib.platforms.linux;
     maintainers = [
