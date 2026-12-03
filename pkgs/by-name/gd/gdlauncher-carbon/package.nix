@@ -138,7 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
       huantian
       TsubakiDev
     ];
-    platforms = lib.platforms.linux;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "gdlauncher-carbon";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 })
