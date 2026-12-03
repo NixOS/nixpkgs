@@ -60,10 +60,11 @@ impl BootFiles {
             .join(dest_file_name(&self.store_dir, source))
     }
 
-    /// Installs `source` below `target` unless present, and returns its `boot():` URI.
+    /// Installs `source` below `target`, and returns its `boot():` URI.
     pub(super) fn copied_path_uri(&mut self, source: &Path, target: &str) -> Result<String> {
         let dest = self.dest_path(source, target);
-        if dest.exists() {
+        // Files in the store never change, unlike files outside of it.
+        if source.starts_with(&self.store_dir) && dest.exists() {
             self.unused_files.remove(&dest);
         } else {
             self.copy_file(source, &dest)?;
@@ -146,18 +147,18 @@ fn collect_files(dir: &Path, files: &mut HashSet<PathBuf>) -> Result<()> {
     Ok(())
 }
 
-/// `source` relative to the store with `/` replaced by `-`, e.g. `…-linux-6.12/bzImage` becomes
-/// `…-linux-6.12-bzImage`. Outside the store, only the parent directory names it.
+/// `source` relative to the store, or to `/` outside it, with `/` replaced by `-`, e.g.
+/// `…-linux-6.12/bzImage` becomes `…-linux-6.12-bzImage`.
 fn dest_file_name(store_dir: &Path, source: &Path) -> String {
-    if let Ok(relative) = source.strip_prefix(store_dir) {
-        let components: Vec<_> = relative
-            .components()
-            .map(|component| component.as_os_str().to_string_lossy())
-            .collect();
-        return components.join("-");
-    }
-    let package = source.parent().map(file_name).unwrap_or_default();
-    format!("{package}-{}", file_name(source))
+    let relative = source
+        .strip_prefix(store_dir)
+        .or_else(|_| source.strip_prefix("/"))
+        .unwrap_or(source);
+    let components: Vec<_> = relative
+        .components()
+        .map(|component| component.as_os_str().to_string_lossy())
+        .collect();
+    components.join("-")
 }
 
 pub(super) fn file_name(path: &Path) -> String {
@@ -208,7 +209,7 @@ mod tests {
         );
         assert_eq!(
             dest_file_name(store, Path::new("/etc/wallpapers/wall.png")),
-            "wallpapers-wall.png"
+            "etc-wallpapers-wall.png"
         );
     }
 
