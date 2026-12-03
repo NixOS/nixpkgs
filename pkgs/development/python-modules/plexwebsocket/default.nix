@@ -3,24 +3,34 @@
   aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
+  pytestCheckHook,
+  uv-build,
 }:
 
 buildPythonPackage rec {
   pname = "plexwebsocket";
-  version = "0.0.14";
-  format = "setuptools";
+  version = "0.1.0";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jjlawren";
     repo = "python-plexwebsocket";
     tag = "v${version}";
-    hash = "sha256-gT9RWpaR33ROs6ttjH2joNPi99Ng94Tp/R9eZY1eGZk=";
+    hash = "sha256-ni42nrJgGBRCKVxBOn0T85UNiube5kdNP3kQtjpHADE=";
   };
 
-  propagatedBuildInputs = [ aiohttp ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.9,<0.14' uv_build
+  '';
 
-  # Package does not include tests
-  doCheck = false;
+  build-system = [ uv-build ];
+
+  dependencies = [ aiohttp ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
 
   pythonImportsCheck = [ "plexwebsocket" ];
 
