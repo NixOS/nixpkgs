@@ -66,6 +66,24 @@ in
         + " /tmp/src/tests/internals/cascache.py"
     )
 
-    machine.succeed("cd /tmp/src && HOME=/root pytest")
+    # These two split-share tests (index + storage on separate casd
+    # instances) push blob data to the storage server and only the artifact
+    # reference to the index server. buildbox 1.4.32 added a new
+    # RaInstance::checkBlobs() call from FetchBlob/FetchDirectory
+    # (casd/buildboxcasd_rainstance.cpp) that walks every blob/directory an
+    # asset reference points to and verifies it's present in the *local*
+    # CAS, rejecting the fetch with "Missing N blobs" otherwise; 1.4.31 and
+    # earlier had no such check. tests/testutils/artifactshare.py's
+    # create_server() never wires the index-only casd to the storage share
+    # via `--cas-remote` (it always passes remote_cache_spec=None), so on
+    # 1.4.32+ this now-mandatory check can never pass for a split share:
+    # the index instance has no way to see blobs that only exist on
+    # storage. Confirmed by bisecting buildbox versions (1.4.26/.30/.31
+    # pass, 1.4.32 fails) and diffing the two tags' sources.
+    machine.succeed(
+        "cd /tmp/src && HOME=/root pytest"
+        + " --deselect tests/artifactcache/push.py::test_push_split"
+        + " --deselect tests/frontend/pull.py::test_pull_missing_blob_split_share"
+    )
   '';
 }
