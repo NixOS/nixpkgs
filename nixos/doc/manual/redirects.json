@@ -1088,6 +1088,9 @@
   "module-services-nextcloud-occ": [
     "index.html#module-services-nextcloud-occ"
   ],
+  "module-services-nextcloud-state-migrations": [
+    "index.html#module-services-nextcloud-state-migrations"
+  ],
   "installing-apps-php-extensions-nextcloud": [
     "index.html#installing-apps-php-extensions-nextcloud"
   ],

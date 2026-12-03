@@ -1263,6 +1263,7 @@ in
   # TODO: put in networking.nix after the test becomes more complete
   networkingProxy = runTest ./networking-proxy.nix;
   nextcloud = import ./nextcloud { inherit runTest lib; };
+  nextcloud-state-migrations = runTest ./nextcloud/state-migrations.nix;
   nextflow = runTestOn [ "x86_64-linux" ] ./nextflow.nix;
   nextjs-ollama-llm-ui = runTest ./web-apps/nextjs-ollama-llm-ui.nix;
   nexus = runTest ./nexus.nix;
