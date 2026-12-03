@@ -152,6 +152,7 @@ in
       router.wait_for_unit("miniupnpd")
 
       # Create the torrent.
+      tracker.wait_for_unit("transmission")
       tracker.succeed("mkdir ${download-dir}/data")
       tracker.succeed(
           "cp ${file} ${download-dir}/data/test.tar.bz2"
