@@ -90,7 +90,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/localsend/lib"
+    "${placeholder "out"}/app/localsend/lib"
   ];
 
   desktopItems = [
