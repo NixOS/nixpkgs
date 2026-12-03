@@ -85,6 +85,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-DTEdh5AdvLlFGPuJME/r4whSzl2KS++p+H6Fxo7O794=";
   };
 
+  patches = [
+    # Fix segfault in `meta_wayland_init_egl`
+    # Upstream issue: https://gitlab.gnome.org/GNOME/mutter/-/work_items/5204
+    # Upstream MR: https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5470
+    ./mutter-fix-cogl-segfault.patch
+  ];
+
   mesonFlags = [
     "-Dinstalled_tests=false" # TODO: enable these
     "-Dtests=disabled"
