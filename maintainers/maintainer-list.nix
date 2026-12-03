@@ -11532,7 +11532,8 @@
   };
   husjon = {
     name = "Jon Erling Hustadnes";
-    email = "jonerling.hustadnes+nixpkgs@proton.me";
+    email = "git@husjon.io";
+    matrix = "@husjon:matrix.org";
     github = "husjon";
     githubId = 554229;
   };
