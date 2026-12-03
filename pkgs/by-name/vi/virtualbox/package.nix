@@ -268,6 +268,13 @@ stdenv_32bit.mkDerivation (finalAttrs: {
   postPatch = ''
     sed -i -e 's|/sbin/ifconfig|${net-tools}/bin/ifconfig|' \
       src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
+  ''
+  # TODO: hopefully they fix this in some newer release than 7.2.22
+  + optionalString (!headless) ''
+    sed '1i#include <QFile>' -i \
+      src/VBox/Frontends/VirtualBox/src/{VBoxAboutDlg,helpbrowser/UIHelpBrowserWidget,wizards/importappliance/UIWizardImportAppPageSource}.cpp
+    sed '1i#include <QFileInfo>' -i \
+      src/VBox/Frontends/VirtualBox/src/{helpbrowser/UIHelpViewer,settings/editors/UIStorageSettingsEditor,wizards/exportappliance/{UIWizardExportAppPageVMs,UIWizardExportAppPageExpert},runtime/UIBootFailureDialog}.cpp
   '';
 
   # first line: ugly hack, and it isn't yet clear why it's a problem
