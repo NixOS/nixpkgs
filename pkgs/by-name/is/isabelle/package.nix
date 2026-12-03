@@ -4,6 +4,7 @@
   callPackage,
   fetchurl,
   fetchFromGitHub,
+  fetchpatch,
   coreutils,
   net-tools,
   openjdk25,
@@ -24,22 +25,10 @@
   symlinkJoin,
   electron,
   writableTmpDirAsHomeHook,
-  patchelf,
 }:
 
 let
   java = openjdk25;
-
-  #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-  patchelf' = patchelf.overrideAttrs (
-    finalAttrs: previousAttrs: {
-      version = "0.15.2";
-      src = fetchurl {
-        url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
-        hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-      };
-    }
-  );
 
   platforms = {
     x86_64-linux = "x86_64-linux";
@@ -78,7 +67,7 @@ let
     enableZ3 = false;
   };
 
-  cvc5' = cvc5.overrideAttrs {
+  cvc5' = cvc5.overrideAttrs (old: {
     version = "1.3.4";
     src = fetchFromGitHub {
       owner = "cvc5";
@@ -86,7 +75,13 @@ let
       tag = "cvc5-1.3.4";
       hash = "sha256-PZcOArSTyJzyd2DKT8K0aFC4RlVXgTCnkoU0f08KPfY=";
     };
-  };
+    patches = (old.patches or [ ]) ++ [
+      (fetchpatch {
+        url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
+        hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
+      })
+    ];
+  });
 
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -113,7 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
       };
 
   nativeBuildInputs = [
-    patchelf'
     java
     copyDesktopItems
     writableTmpDirAsHomeHook
@@ -283,7 +277,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # icon
     mkdir -p "$out/share/icons/hicolor/isabelle/apps"
-    cp "$out/share/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
+    cp "$out/${finalAttrs.passthru.homeDir}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
 
     runHook postInstall
   '';
