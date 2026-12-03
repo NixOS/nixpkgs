@@ -5,16 +5,17 @@
   buildPythonPackage,
   defusedxml,
   fetchFromGitHub,
+  orjson,
   pytest-cov-stub,
   pytestCheckHook,
   pythonOlder,
   setuptools,
-  wheel,
+  yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohpprinter";
-  version = "3.1.0";
+  version = "3.7.1";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -23,7 +24,7 @@ buildPythonPackage (finalAttrs: {
     owner = "chemelli74";
     repo = "aiohpprinter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-A1bO9XlZ853QEOX9xP16CE/QYeb7kj+gtkPxm20psaM=";
+    hash = "sha256-w3OHqXU3qT8qfOgTj9QNrnHAIJ7r20XmCYAm2sGuPk0=";
   };
 
   postPatch = ''
@@ -33,12 +34,13 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [
     setuptools
-    wheel
   ];
 
   dependencies = [
     aiohttp
     defusedxml
+    orjson
+    yarl
   ];
 
   nativeCheckInputs = [
