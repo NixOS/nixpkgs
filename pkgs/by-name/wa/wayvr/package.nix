@@ -1,6 +1,7 @@
 {
   alsa-lib,
   autoPatchelfHook,
+  cage,
   cmake,
   dav1d,
   dbus,
@@ -96,6 +97,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace wlx-common/src/pactl_wrapper.rs \
       --replace-fail '"pactl"' '"${lib.getExe' pulseaudio "pactl"}"'
 
+    substituteInPlace dash-frontend/src/views/app_launcher.rs \
+      --replace-fail '"cage"' '"${lib.getExe cage}"'
     # steam_utils also calls xdg-open as well as steam. Those should probably be pulled from the environment
     substituteInPlace dash-frontend/src/util/steam_utils.rs \
       --replace-fail '"pkill"' '"${lib.getExe' procps "pkill"}"'
