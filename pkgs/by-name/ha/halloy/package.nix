@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   copyDesktopItems,
   makeDesktopItem,
   libxkbcommon,
@@ -19,6 +20,7 @@
   libxcb,
   alsa-lib,
   zstd,
+  aws-lc,
 
   # Halloy comes with native support for a Tor proxy using Arti
   # https://halloy.chat/configuration/proxy#tor
@@ -36,7 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-DgyS7uoLxXoH7NkcEohW9xbuWnm6VBbjIODBW3IGSUA=";
   };
 
-  cargoHash = "sha256-S/6JHaAbT6aylj9qx40YEiMpN7Am8RFy2EpoYkbaWl4=";
+  cargoHash = "sha256-5MOITLClNJZv1q9LyjBoljWTebc8EYEbLjEGdvcPSe4=";
+  cargoPatches = [
+    (fetchpatch {
+      url = "https://github.com/cvengler/halloy/commit/5a09e58f0dfe86eeb89e4d08ab18dd0c0b15b073.patch";
+      hash = "sha256-dRkesvz3dxS5ePJbFU9ihT3Q66N0BeNf5Vy97GytJ2M=";
+    })
+  ];
 
   buildFeatures = lib.optional withTor "tor";
 
@@ -49,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
     sqlite
+    aws-lc
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
