@@ -10060,6 +10060,12 @@
     githubId = 189939;
     name = "Santhosh Raju";
   };
+  frahz = {
+    email = "contact@frahz.dev";
+    github = "frahz";
+    githubId = 57733316;
+    name = "frahz";
+  };
   frai3mega = {
     email = "frai3mega@213742.xyz";
     github = "FraI3mega";
