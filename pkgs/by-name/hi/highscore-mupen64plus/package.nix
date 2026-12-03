@@ -53,7 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   postInstall = ''
-    mkdir -p $out/lib/mupen64plus
+    mkdir -p $out/lib/mupen64plus $out/share
+    ln -s ${mupen64plus}/share/mupen64plus $out/share/
     ln -sf ${mupen64plus}/lib/*.so* $out/lib/
     ln -sf ${mupen64plus}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
     ln -sf ${gliden64}/lib/mupen64plus/*.so* $out/lib/mupen64plus/
