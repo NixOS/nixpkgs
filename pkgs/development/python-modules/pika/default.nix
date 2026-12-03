@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  nix-update-script,
 
   # build-system
   setuptools,
@@ -55,6 +56,8 @@ buildPythonPackage rec {
   ];
 
   pythonImportsCheck = [ "pika" ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     changelog = "https://github.com/pika/pika/releases/tag/${version}";
