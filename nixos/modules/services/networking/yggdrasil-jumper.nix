@@ -174,6 +174,7 @@ in
         yggdrasil_listen = mkIf cfg.retrieveListenAddresses (
           filter (a: !hasPrefix "tcp://" a) config.services.yggdrasil.settings.Listen
         );
+        yggdrasilctl_query_delay = lib.mkDefault 5;
       };
 
       systemd.services.yggdrasil-jumper = {
