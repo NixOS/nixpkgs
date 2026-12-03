@@ -119,6 +119,19 @@ fn installs_and_reinstalls() {
     let references = conf.lines().filter(|line| line.contains("boot():/limine/"));
     assert!(references.clone().all(|line| line.contains('#')), "{conf}");
 
+    // Different files that would get the same name are refused.
+    let clashing = config(json!({
+        "wallpapers": [
+            base.join("store/eee-wallpapers/a/b-c"),
+            base.join("store/eee-wallpapers/a-b/c"),
+        ],
+    }));
+    let error = install::install(&clashing, &profiles, &base.join("store/sys2")).unwrap_err();
+    assert!(
+        format!("{error:#}").contains("would both be installed as"),
+        "{error:#}"
+    );
+
     // Only the newest generation of each profile is kept.
     let conf = install(&config(json!({ "maxGenerations": 1 })));
     assert!(!conf.contains(&t1), "{conf}");
@@ -138,6 +151,8 @@ fn populate(base: &Path) {
     write(&path("store/aaa-initrd/initrd"), "initrd a");
     write(&path("store/bbb-linux/bzImage"), "kernel b");
     write(&path("store/www-wallpaper/wall.png"), "wallpaper");
+    write(&path("store/eee-wallpapers/a/b-c"), "wallpaper b-c");
+    write(&path("store/eee-wallpapers/a-b/c"), "wallpaper c");
     // Both at the same path in their package, as devicetree blobs below a vendor directory are.
     write(&path("store/ccc-dtbs/vendor/board.dtb"), "dtb a");
     write(&path("store/ddd-dtbs/vendor/board.dtb"), "dtb b");

@@ -1,10 +1,11 @@
+use std::collections::hash_map::Entry;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::fs::{self, File};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use blake2::{Blake2b512, Digest};
 
 pub(super) struct BootFiles {
@@ -15,6 +16,8 @@ pub(super) struct BootFiles {
     unused_files: HashSet<PathBuf>,
     /// `BLAKE2b` checksums by source, as generations mostly share their kernels and initrds.
     checksums: HashMap<PathBuf, String>,
+    /// Sources by destination, as different sources can map to the same name.
+    sources: HashMap<PathBuf, PathBuf>,
 }
 
 impl BootFiles {
@@ -46,6 +49,7 @@ impl BootFiles {
             validate_checksums,
             unused_files,
             checksums: HashMap::new(),
+            sources: HashMap::new(),
         })
     }
 
@@ -53,16 +57,30 @@ impl BootFiles {
         &self.install_dir
     }
 
-    /// Where `source` is installed below `target`, named uniquely after its store path.
-    pub(super) fn dest_path(&self, source: &Path, target: &str) -> PathBuf {
-        self.install_dir
+    /// Where `source` is installed below `target`, named after its path.
+    pub(super) fn dest_path(&mut self, source: &Path, target: &str) -> Result<PathBuf> {
+        let dest = self
+            .install_dir
             .join(target)
-            .join(dest_file_name(&self.store_dir, source))
+            .join(dest_file_name(&self.store_dir, source));
+        match self.sources.entry(dest.clone()) {
+            Entry::Occupied(entry) if entry.get() != source => bail!(
+                "{} and {} would both be installed as {}",
+                entry.get().display(),
+                source.display(),
+                dest.display()
+            ),
+            Entry::Occupied(_) => {}
+            Entry::Vacant(entry) => {
+                entry.insert(source.to_owned());
+            }
+        }
+        Ok(dest)
     }
 
     /// Installs `source` below `target`, and returns its `boot():` URI.
     pub(super) fn copied_path_uri(&mut self, source: &Path, target: &str) -> Result<String> {
-        let dest = self.dest_path(source, target);
+        let dest = self.dest_path(source, target)?;
         // Files in the store never change, unlike files outside of it.
         if source.starts_with(&self.store_dir) && dest.exists() {
             self.unused_files.remove(&dest);

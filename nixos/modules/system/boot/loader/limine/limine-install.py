@@ -49,6 +49,7 @@ libc = CDLL("libc.so.6")
 limine_install_dir: Optional[str] = None
 can_use_direct_paths = False
 paths: Dict[str, bool] = {}
+dest_sources: dict[str, str] = {}
 entry_payloads: dict[str, str] = {}
 
 
@@ -126,8 +127,11 @@ def get_dest_file(path: str) -> str:
 
 
 def get_dest_path(path: str, target: str) -> str:
-    dest_file = get_dest_file(path)
-    return os.path.join(str(limine_install_dir), target, dest_file)
+    dest_path = os.path.join(str(limine_install_dir), target, get_dest_file(path))
+    source = dest_sources.setdefault(dest_path, path)
+    if source != path:
+        raise Exception(f"{source} and {path} would both be installed as {dest_path}")
+    return dest_path
 
 
 def get_copied_path_uri(path: str, target: str) -> str:
