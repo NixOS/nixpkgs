@@ -25,10 +25,12 @@
   jdk8,
   jdk17,
   jdk21,
+  jdk25,
   jdks ? [
     jdk8
     jdk17
     jdk21
+    jdk25
   ],
 }:
 
