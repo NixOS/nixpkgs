@@ -76,7 +76,13 @@ let
       resolution = cfg.resolution;
       maxGenerations = if cfg.maxGenerations == null then 0 else cfg.maxGenerations;
       hostArchitecture = pkgs.stdenv.hostPlatform.parsed.cpu;
-      extraEntries = cfg.extraEntries;
+      # `types.lines` does not guarantee a trailing newline, but the entries may be
+      # followed by the generation folders.
+      extraEntries = lib.optionalString (
+        cfg.extraEntries != ""
+      ) "${lib.removeSuffix "\n" cfg.extraEntries}\n";
+      extraEntriesPosition = cfg.extraEntriesPosition;
+      expandGenerations = cfg.expandGenerations;
       additionalFiles = cfg.additionalFiles;
       validateChecksums = cfg.validateChecksums;
     }
@@ -149,7 +155,37 @@ in
           path: boot():///efi/memtest86/memtest86.efi
       '';
       description = ''
-        A string which is appended to the end of limine.conf. The config format can be found [here](https://github.com/limine-bootloader/limine/blob/trunk/CONFIG.md).
+        A string which is appended to the end of `limine.conf` by default. The config format can be found [here](https://github.com/limine-bootloader/limine/blob/trunk/CONFIG.md).
+
+        See {option}`boot.loader.limine.extraEntriesPosition` to place these entries
+        before the generation folders instead.
+      '';
+    };
+
+    extraEntriesPosition = lib.mkOption {
+      default = "end";
+      type = lib.types.enum [
+        "end"
+        "beforeGenerations"
+      ];
+      example = "beforeGenerations";
+      description = ''
+        Where {option}`boot.loader.limine.extraEntries` are placed in the boot menu.
+
+        - `"end"`: after the generation folders, at the end of `limine.conf`.
+        - `"beforeGenerations"`: directly after the default entry, so the
+          generation folders are listed last.
+      '';
+    };
+
+    expandGenerations = lib.mkOption {
+      default = true;
+      type = lib.types.bool;
+      example = false;
+      description = ''
+        Whether the folders listing the generations of each system profile
+        are expanded when the boot menu opens. If disabled, they start
+        collapsed and can still be expanded from the menu.
       '';
     };
 

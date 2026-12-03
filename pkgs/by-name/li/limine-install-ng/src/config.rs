@@ -36,9 +36,22 @@ pub struct InstallConfig {
     /// `0` keeps every generation.
     pub max_generations: usize,
     pub extra_entries: String,
+    pub extra_entries_position: ExtraEntriesPosition,
+    /// Whether the generation folders start expanded in the menu.
+    pub expand_generations: bool,
     /// Destination relative to the ESP, mapped to its source.
     pub additional_files: BTreeMap<String, PathBuf>,
     pub validate_checksums: bool,
+}
+
+/// Where the extra entries are placed in `limine.conf`.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ExtraEntriesPosition {
+    /// After the generation folders, at the end of the file.
+    End,
+    /// Directly after the default entry, before the generation folders.
+    BeforeGenerations,
 }
 
 #[derive(Debug, Deserialize)]
