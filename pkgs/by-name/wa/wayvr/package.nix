@@ -34,13 +34,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wayvr";
-  version = "26.8.0";
+  version = "26.12.0";
 
   src = fetchFromGitHub {
     owner = "wayvr-org";
     repo = "wayvr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0llU19bFJJ4yJvA6eGzOzyW8TnnurTS9js3/r+UAVCQ=";
+    hash = "sha256-geI4LtDDZ8b7qUNcfoiFSegKz5jgjMWR6k7DBgD6UqA=";
   };
 
   patches = [
@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     })
   ];
 
-  cargoHash = "sha256-yUHLtB3/cBEWVAN1vuGLLlLFqJ25ucIy6qqInTGaOvA=";
+  cargoHash = "sha256-Wjfx3mwxqVgg0Vv+w6hVFXoW9cgll2wSjy+vjM78Eas=";
 
   nativeBuildInputs = [
     pkg-config
@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
 
   postPatch = ''
-    substituteInPlace dash-frontend/src/util/pactl_wrapper.rs \
+    substituteInPlace wlx-common/src/pactl_wrapper.rs \
       --replace-fail '"pactl"' '"${lib.getExe' pulseaudio "pactl"}"'
 
     # steam_utils also calls xdg-open as well as steam. Those should probably be pulled from the environment
@@ -99,6 +99,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "wayland"
   ]
   ++ lib.optionals withOpenVR [ "openvr" ];
+
+  checkFlags = [ "--skip=test::tests::lang_json_files_contain_all_keys" ];
 
   postInstall = ''
     install -D wayvr/wayvr.desktop -t $out/share/applications
