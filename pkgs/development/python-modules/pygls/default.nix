@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pygls";
-  version = "2.1.1";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openlawlibrary";
     repo = "pygls";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jxc1nKxfiRenb629a2WCZOzqyIOvT5XU4NrjmKPlDHk=";
+    hash = "sha256-LfkCAlrj3/Lv4keVSmjeh+KoY2TDSDcWPYn5YHq0KAE=";
   };
 
   nativeBuildInputs = [
