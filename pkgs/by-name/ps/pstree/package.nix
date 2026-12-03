@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2;
     maintainers = [ lib.maintainers.booxter ];
     platforms = lib.platforms.unix;
-    priority = 5; # Lower than psmisc also providing pstree on Linux platforms
+    priority = 10; # Prefer psmisc, which also provides pstree on Linux.
     mainProgram = "pstree";
   };
 }
