@@ -26,6 +26,7 @@ let
     braviatv = getComponentDeps "ssdp";
     bthome = getComponentDeps "frontend" ++ getComponentDeps "switchbot";
     camera = getComponentDeps "stream";
+    casper_glow = getComponentDeps "kegtron";
     deconz = getComponentDeps "frontend";
     elkm1 = getComponentDeps "frontend";
     emulated_hue = [
