@@ -175,6 +175,13 @@ impl Renderer<'_> {
         if let Some(resolution) = &self.config.resolution {
             writeln!(out, "resolution: {resolution}")?;
         }
+        if let Some(devicetree) = boot.devicetree() {
+            writeln!(
+                out,
+                "dtb_path: {}",
+                self.files.copied_path_uri(Path::new(devicetree), "dtbs")?
+            )?;
+        }
         self.write_initrds(&mut out, boot)?;
         if let Some(script) = &spec.initrd_secrets
             && let Some(uri) = self.initrd_secrets(script, &spec.toplevel, title)?

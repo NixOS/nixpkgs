@@ -17,6 +17,10 @@ pub struct BootJson {
     pub xen: Option<Xen>,
     #[serde(rename = "org.nixos.extra-initrd.v1")]
     pub extra_initrd: Option<ExtraInitrd>,
+    #[serde(rename = "org.nixos.limine")]
+    pub limine: Option<LoaderExtension>,
+    #[serde(rename = "org.nixos.systemd-boot")]
+    pub systemd_boot: Option<LoaderExtension>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -46,6 +50,12 @@ pub struct ExtraInitrd {
     pub paths: Vec<String>,
 }
 
+/// The part of a bootloader's extension the installer uses.
+#[derive(Debug, Deserialize)]
+pub struct LoaderExtension {
+    pub devicetree: Option<String>,
+}
+
 impl BootJson {
     pub fn load(system: &Path) -> Result<Self> {
         let path = system.join("boot.json");
@@ -55,6 +65,14 @@ impl BootJson {
 
     pub fn extra_initrd_paths(&self) -> &[String] {
         self.extra_initrd.as_ref().map_or(&[], |e| &e.paths)
+    }
+
+    /// The devicetree blob, also of generations that passed it through systemd-boot.
+    pub fn devicetree(&self) -> Option<&str> {
+        [&self.limine, &self.systemd_boot]
+            .into_iter()
+            .flatten()
+            .find_map(|extension| extension.devicetree.as_deref())
     }
 }
 

@@ -40,6 +40,7 @@ class BootSpec:
     xen: XenBootSpec | None
     initrd: str | None = None
     initrdSecrets: str | None = None
+    devicetree: str | None = None
 
 
 install_config = json.load(open("@configPath@", "r"))
@@ -179,11 +180,17 @@ def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
     extraInitrdExtension = bootjson.get("org.nixos.extra-initrd.v1", {})
     extraInitrdPaths = extraInitrdExtension.get("paths", [])
 
+    # Generations that passed their blob through systemd-boot recorded it there.
+    devicetree = bootjson.get("org.nixos.limine", {}).get("devicetree") or bootjson.get(
+        "org.nixos.systemd-boot", {}
+    ).get("devicetree")
+
     return BootSpec(
         **bootjson["org.nixos.bootspec.v1"],
         specialisations=specialisations,
         xen=xen,
         extraInitrdPaths=extraInitrdPaths,
+        devicetree=devicetree,
     )
 
 
@@ -329,6 +336,9 @@ def config_entry_payload(bootspec: BootSpec, label: str) -> str:
     resolution = config("resolution")
     if resolution is not None:
         entry += f"resolution: {resolution}\n"
+
+    if bootspec.devicetree:
+        entry += "dtb_path: " + get_copied_path_uri(bootspec.devicetree, "dtbs") + "\n"
 
     if bootspec.initrd:
         entry += f"module_path: " + get_kernel_uri(bootspec.initrd) + "\n"
