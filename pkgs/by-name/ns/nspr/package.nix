@@ -4,6 +4,7 @@
   fetchurl,
   buildPackages,
   nixosTests,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     cd nspr
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
-    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
+    substituteInPlace configure --replace-fail '@executable_path/' "$out/lib/"
+    substituteInPlace configure.in --replace-fail '@executable_path/' "$out/lib/"
   '';
 
   env.HOST_CC = "cc";
@@ -48,8 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru.tests = {
     inherit (nixosTests) firefox firefox-esr;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   meta = {
@@ -62,5 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     platforms = lib.platforms.all;
     license = lib.licenses.mpl20;
+    pkgConfigModules = [ "nspr" ];
   };
 })

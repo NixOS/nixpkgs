@@ -11,15 +11,16 @@
   libusb1,
   hwdata,
   python3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "usbutils";
-  version = "019";
+  version = "020";
 
   src = fetchurl {
     url = "mirror://kernel/linux/utils/usb/usbutils/usbutils-${finalAttrs.version}.tar.xz";
-    hash = "sha256-ZZ9AxEDjG6hlxSyBijPTumqXNJ4zU/ixmFF5yyqnHsU=";
+    hash = "sha256-ICh9aPzZ67UKBboGRaSvdYO9jfxzByFboSHkvG0FeqE=";
   };
 
   patches = [
@@ -43,7 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libusb1
     python3
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+    bashNonInteractive
   ];
+
+  strictDeps = true;
 
   outputs = [
     "out"
@@ -58,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm555 usbreset -t $out/bin
     installManPage ../man/usbreset.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/";

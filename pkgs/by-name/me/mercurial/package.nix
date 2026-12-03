@@ -37,20 +37,19 @@ let
     pygments
     setuptools
     setuptools-scm
-    pip
     ;
 
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mercurial${lib.optionalString fullBuild "-full"}";
-  version = "7.2.2";
+  version = "7.2.4";
 
   src = fetchurl {
     url = "https://mercurial-scm.org/release/mercurial-${finalAttrs.version}.tar.gz";
-    hash = "sha256-8uyOfu7wUAWRcG03RVXwzrEYgiBo51+jsyvgfdIYT2w=";
+    hash = "sha256-hYOeDznmy4k6iJMqo272YXWfPFxd5FUa0mvZ31PLcaI=";
   };
 
-  pyproject = false;
+  pyproject = true;
 
   cargoDeps =
     if rustSupport then
@@ -78,7 +77,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     installShellFiles
     setuptools
     setuptools-scm
-    pip
   ]
   ++ lib.optionals rustSupport [
     rustPlatform.cargoSetupHook
@@ -148,9 +146,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
         pname = "${finalAttrs.pname}-with-extensions";
 
         inherit (finalAttrs) src version meta;
-
-        buildInputs = finalAttrs.buildInputs ++ finalAttrs.propagatedBuildInputs;
-        nativeBuildInputs = finalAttrs.nativeBuildInputs;
 
         dontUnpack = true;
         dontPatch = true;
