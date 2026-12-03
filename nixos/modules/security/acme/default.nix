@@ -23,10 +23,9 @@ let
     mkHash (
       lib.concatStringsSep " " [
         (toString acmeServer)
-        data.keyType
+        data.accountKeyType
         (if (data.email != null) then data.email else placeholderEmail)
       ]
-
     );
   accountDirRoot = "/var/lib/acme/.lego/accounts/";
 
@@ -76,6 +75,12 @@ let
   webroots = lib.remove null (
     lib.unique (map (certAttrs: certAttrs.webroot) (lib.attrValues config.security.acme.certs))
   );
+
+  accounts = lib.concatMapAttrs (name: conf: {
+    ${mkAccountHash conf.server conf} = {
+      inherit (conf) accountKeyType server email;
+    };
+  }) cfg.certs;
 
   # There are many services required to make cert renewals work.
   # They all follow a common structure:
@@ -237,7 +242,8 @@ let
           ${lib.concatStringsSep " " data.extraLegoRunFlags} -
           ${lib.concatStringsSep " " data.extraLegoRenewFlags} -
           ${toString acmeServer} ${toString data.dnsProvider}
-          ${toString data.ocspMustStaple} ${data.keyType}
+          ${toString data.ocspMustStaple} ${data.keyType} -
+          ${toString accountHash}
         ''
         + lib.optionalString (data.csr != null) " - ${data.csr}"
         + lib.optionalString (data.profile != null) " - ${data.profile}";
@@ -287,6 +293,7 @@ let
         "--path"
         "."
       ]
+      # e-mail is added here so that lego can find the account
       ++ lib.optionals (data.email != null) [
         "--email"
         data.email
@@ -459,11 +466,15 @@ let
           "acme-setup.service"
           "nss-lookup.target"
           "acme-${cert}.service"
+          "acme-account-${accountHash}.service"
         ];
         wants = [
           "network-online.target"
           "acme-setup.service"
           "acme-${cert}.service"
+        ];
+        requires = [
+          "acme-account-${accountHash}.service"
         ];
         # Ensure that certificates are generated if people use `security.acme.certs`
         # without having/declaring other systemd units that depend on the cert.
@@ -584,21 +595,18 @@ let
             }
           }
 
-          # Multiple certificates can share an account. Serialize the check and
-          # migration because lego v5 moves the shared key out of keys/.
-          exec {MIGRATION_LOCK_FD}> "${lockdir}migration-${accountHash}.lock"
-          ${pkgs.flock}/bin/flock "$MIGRATION_LOCK_FD"
-          if [ -n "$(find accounts -path '*/keys/*.key' -print -quit)" ]; then
-            printf 'Y\n' | lego migrate --account-only --path .
+          # Saftey belt: check whether the account key exists.
+          # If not, something went wrong and we could run into concurrency and permssion issues here,
+          # when lego run would try to create the account
+          if [ ! -n "$(find accounts -name ${
+            lib.escapeShellArg (if (data.email != null) then data.email else placeholderEmail)
+          }.key)" ]; then
+            echo "The account key doesn't exist even though it should have been created by acme-account-${accountHash}.service" >&2
+            exit 1
           fi
-          exec {MIGRATION_LOCK_FD}>&-
 
           # Check if the existing certificate can be renewed.
-          # We also need an account key. Avoids #190493
-          if [ -e '${certificateKey}' ] && [ -e 'certificates/${keyName}.crt' ] && \
-            [ -n "$(find accounts -name '${
-              if (data.email != null) then data.email else placeholderEmail
-            }.key')" ];
+          if [ -e '${certificateKey}' ] && [ -e 'certificates/${keyName}.crt' ];
           then
             # Even if a cert is not expired, it may be revoked by the CA.
             # Try to renew, and silently fail if the cert is not expired.
@@ -647,8 +655,6 @@ let
               chown -R ${user}:${data.group} "$fixpath"
             fi
           done
-          # Also ensure safer permissions on the account directory.
-          chmod -R u=rwX,g=,o= accounts/.
         '';
       };
     };
@@ -816,6 +822,16 @@ let
             Key type to use for private keys.
             For an up to date list of supported values check the --key-type option
             at <https://go-acme.github.io/lego/references/ref-flags/index.html#options>.
+          '';
+        };
+
+        accountKeyType = lib.mkOption {
+          type = lib.types.str;
+          inherit (defaultAndText "accountKeyType" "ec256") default defaultText;
+          description = ''
+            Key type to use for ACME account private keys.
+            For an up to date list of supported values check the --key-type option
+            at <https://go-acme.github.io/lego/references/ref-flags/#lego-accounts-register>.
           '';
         };
 
@@ -1283,54 +1299,72 @@ in
 
       systemd.services =
         let
+          accountService =
+            account: conf:
+            let
+              opts = lib.escapeShellArgs (
+                [
+                  "--path"
+                  "."
+                  "--accept-tos" # Checking the option is covered by the assertions
+                  "--key-type"
+                  conf.accountKeyType
+                  "--server"
+                  conf.server
+                ]
+                ++ lib.optionals (conf.email != null) [
+                  "--email"
+                  conf.email
+                ]
+              );
+            in
+            {
+              after = [ "acme-setup.service" ];
+              description = "Ensure ACME account ${account}";
+              path = [ pkgs.lego ];
+              serviceConfig = commonServiceConfig // {
+                StateDirectory = [
+                  "acme/.lego/accounts/${account}"
+                ];
+                BindPaths = [
+                  "${accountDirRoot}${account}:/tmp/accounts"
+                ];
+              };
+              script = ''
+                ${lib.optionalString cfg.defaults.enableDebugLogs "set -x"}
+                set -euo pipefail
+                # Migrate the account directory, if it exists.
+                if [ -n "$(find accounts -path '*/keys/*.key' -print -quit)" ]; then
+                  printf 'Y\n' | lego migrate --account-only --path .
+                fi
+                if lego accounts list --path . | grep -qF "No accounts were found"; then
+                  lego accounts register ${opts}
+                fi
+                # Ensure safer permissions on the account directory.
+                chmod -R u=rwX,g=,o= accounts/.
+              '';
+            };
+
           orderRenewServices = lib.mapAttrs' (
             cert: conf: lib.nameValuePair "acme-order-renew-${cert}" conf.orderRenewService
           ) certConfigs;
           baseServices = lib.mapAttrs' (
             cert: conf: lib.nameValuePair "acme-${cert}" conf.baseService
           ) certConfigs;
+          accountServices = lib.mapAttrs' (
+            account: conf: lib.nameValuePair "acme-account-${account}" (accountService account conf)
+          ) accounts;
         in
         {
           acme-setup = setupService;
         }
         // baseServices
-        // orderRenewServices;
+        // orderRenewServices
+        // accountServices;
 
       systemd.timers = lib.mapAttrs' (
         cert: conf: lib.nameValuePair "acme-renew-${cert}" conf.renewTimer
       ) certConfigs;
-
-      systemd.targets =
-        let
-          # Create targets to limit the number of simultaneous account creations
-          # How it works:
-          # - Pick a "leader" cert service, which will be in charge of creating the account,
-          #   and run first (requires + after)
-          # - Make all other cert services sharing the same account wait for the leader to
-          #   finish before starting (requiredBy + before).
-          # Using a target here is fine - account creation is a one time event. Even if
-          # systemd clean --what=state is used to delete the account, so long as the user
-          # then runs one of the cert services, there won't be any issues.
-          accountTargets = lib.mapAttrs' (
-            hash: confs:
-            let
-              dnsConfs = builtins.filter (conf: cfg.certs.${conf.cert}.dnsProvider != null) confs;
-              leaderConf = if dnsConfs != [ ] then builtins.head dnsConfs else builtins.head confs;
-              leader = "acme-order-renew-${leaderConf.cert}.service";
-              followers = map (conf: "acme-order-renew-${conf.cert}.service") (
-                builtins.filter (conf: conf != leaderConf) confs
-              );
-            in
-            lib.nameValuePair "acme-account-${hash}" {
-              requiredBy = followers;
-              before = followers;
-              requires = [ leader ];
-              after = [ leader ];
-              unitConfig.RefuseManualStart = true;
-            }
-          ) (lib.groupBy (conf: conf.accountHash) (lib.attrValues certConfigs));
-        in
-        accountTargets;
 
       systemd.tmpfiles.settings."10-acme" =
         lib.genAttrs
