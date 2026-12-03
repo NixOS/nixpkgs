@@ -1,0 +1,50 @@
+load("@aspect_bazel_lib//lib/private:jq_toolchain.bzl", "jq_toolchain")
+load("@bazel_tools//tools/sh:sh_toolchain.bzl", "sh_toolchain")
+
+exports_files([
+    "protoc-gen-validate",
+    "yq",
+    "jq",
+])
+
+sh_toolchain(
+    name = "local_sh_impl",
+    path = "@bash@",
+)
+
+toolchain(
+    name = "local_sh",
+    toolchain = ":local_sh_impl",
+    toolchain_type = "@bazel_tools//tools/sh:toolchain_type",
+)
+
+jq_toolchain(
+    name = "jq_nix_impl",
+    bin = ":jq",
+)
+
+toolchain(
+    name = "jq_nix",
+    toolchain = ":jq_nix_impl",
+    toolchain_type = "@aspect_bazel_lib//lib:jq_toolchain_type",
+)
+
+platform(
+    name = "darwin_arm64",
+    constraint_values = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:macos",
+    ],
+)
+
+# Synthetic C++ toolchain alias for cross-platform `--nobuild` dependency
+# discovery from Linux hosts; not registered during normal builds.
+toolchain(
+    name = "darwin_arm64_cc_toolchain",
+    target_compatible_with = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:macos",
+    ],
+    toolchain = "@local_config_cc//:@cc_compiler@",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)
