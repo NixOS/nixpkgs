@@ -111,7 +111,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     changelog = "https://www.redmine.org/projects/redmine/wiki/changelog";
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
-      aanderse
       felixsinger
       megheaiulian
     ];
