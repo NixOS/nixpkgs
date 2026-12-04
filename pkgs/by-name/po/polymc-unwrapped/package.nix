@@ -30,7 +30,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "polymc-unwrapped";
-  version = "8.2-unstable-2026-10-29";
+  version = "8.2-unstable-2026-11-30";
 
   libnbtplusplus = fetchFromGitHub {
     owner = "PolyMC";
@@ -56,8 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "PolyMC";
     repo = "PolyMC";
-    rev = "5d587c5a6f7d0e5d12d5b6fdc69eb30c0dd4a492";
-    hash = "sha256-ks1YBtSt0JfMQnTpD90c0LvsWZFK3Iry4Ah49HvkCN8=";
+    rev = "3235d919a272adf8f32041c7583530c7497c2e8d";
+    hash = "sha256-Kc5BIEwyO8G9L5F5hHyMMQyJtKMorIC5qNUxce1WHpU=";
   };
 
   nativeBuildInputs = [
