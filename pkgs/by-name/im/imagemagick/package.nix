@@ -92,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
     "RMDelegate=${lib.getExe' coreutils "rm"}"
+    # Host delegate programs, which configure does not find in PATH
+    "TraceEncodeDelegate=${lib.getExe' potrace "potrace"}"
+    "WWWDecodeDelegate=${lib.getExe curl}"
     "--with-frozenpaths"
     "--with-gcc-arch=generic"
     (lib.withFeature librsvgSupport "rsvg")
@@ -103,11 +106,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature ghostscriptSupport "gslib")
     (lib.withFeature fftwSupport "fftw")
   ]
+  ++ lib.optionals ghostscriptSupport [ "PSDelegate=${lib.getExe' ghostscript "gsx"}" ]
+  ++ lib.optionals librsvgSupport [ "RSVGDecodeDelegate=${lib.getExe librsvg}" ]
   ++ lib.optionals stdenv.hostPlatform.isMinGW [
     # due to libxml2 being without DLLs ATM
     "--enable-static"
     "--disable-shared"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config
