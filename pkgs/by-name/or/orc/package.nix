@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     mesonEmulatorHook
   ];
 
+  strictDeps = true;
+
   # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
   doCheck =
     !(
