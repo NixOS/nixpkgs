@@ -37,7 +37,6 @@ with lib.maintainers;
   # keep-sorted start case=no numeric=no block=yes newline_separated=yes
   acme = {
     members = [
-      aanderse
       arianvp
       emily
       m1cr0man
