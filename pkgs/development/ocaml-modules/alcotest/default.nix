@@ -14,13 +14,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "alcotest";
-  version = if lib.versionAtLeast ocaml.version "4.14" then "1.10.0" else "1.9.1";
+  version = if lib.versionAtLeast ocaml.version "4.14" then "1.10.2" else "1.9.1";
 
   src = fetchurl {
     url = "https://github.com/mirage/alcotest/releases/download/${finalAttrs.version}/alcotest-${finalAttrs.version}.tbz";
     hash =
       {
-        "1.10.0" = "sha256-5B9Zs9rquSfatrvstoXt9myHKYjzcmhWgHmpvfwxSXw=";
+        "1.10.2" = "sha256-bg2ogo+/aCbeC3gt/jLEX5/uekTx1iV8aX0M+Sz+zTY=";
         "1.9.1" = "sha256-HinDtB1DKQYhBbcj39o6/4a4zvXnx1ANDkkfxf145II=";
       }
       ."${finalAttrs.version}";
