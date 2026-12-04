@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "taradino" + lib.optionalString buildShareware "-shareware";
-  version = "20251222";
+  version = "20261129";
 
   src = fetchFromGitHub {
     owner = "fabiangreffrath";
     repo = "taradino";
     tag = finalAttrs.version;
-    hash = "sha256-nB6FNET9OCgK7xqku5gaXfuaIIhYPj8Lo03gINCZSFI=";
+    hash = "sha256-Cbe/fLIPxhZ0E9XVmtLuyv+7j4iw1mbzy7O7Qgk6dcE=";
   };
 
   strictDeps = true;

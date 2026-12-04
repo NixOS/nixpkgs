@@ -9,17 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "september";
-  version = "0.5.4";
+  version = "0.6.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "gemrest";
     repo = "september";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ea/gvHtjUGTIrSP949Woi0gRWR5RXibHlCcRJAK3pIk=";
+    hash = "sha256-oPkcZqGgCQJXva+yRFB7W+vmTkU+AS8xaxIqaV9aKrM=";
   };
 
-  cargoHash = "sha256-5CjaVOMk++47ekTzvZWFQU4WHcCOcUgpS6zOqBNwW34=";
+  cargoHash = "sha256-yNdQxaV/7W2dm04ERWp3f7SEU5TSn5FLvibMD27OUqc=";
 
   nativeBuildInputs = [
     pkg-config

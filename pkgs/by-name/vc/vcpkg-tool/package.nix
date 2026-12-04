@@ -24,13 +24,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "vcpkg-tool";
-  version = "2026-10-29";
+  version = "2026-11-30";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vcpkg-tool";
     rev = finalAttrs.version;
-    hash = "sha256-+c8NATDp9cQJnCfaudlF4OzkM21yYSIIGqyTLQgp+B0=";
+    hash = "sha256-oAu4PhMAYYWdGNWOTD9VCs2XUQxrx0Epny6+znHF/xM=";
   };
 
   nativeBuildInputs = [

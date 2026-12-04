@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "selene";
-  version = "0.32.0";
+  version = "0.33.0";
 
   src = fetchFromGitHub {
     owner = "kampfkarren";
     repo = "selene";
     tag = finalAttrs.version;
-    hash = "sha256-uTeUEYVQ/bfLP98+gqRlZdqQxyTAeUW0+14ftl7Mfcw=";
+    hash = "sha256-4HNlLs/ZwYRt4sicFguVEIJHENfMgH/EMiAT4GJtJck=";
   };
 
-  cargoHash = "sha256-jJJgwzvnyv8W/OBiOne/Kf+DzagDJSUBCRCZIPcWlII=";
+  cargoHash = "sha256-zmYHK/D4JzLYYEOJKwpDU0SvhYpiboy7jQ7i8lbB9X4=";
 
   nativeBuildInputs = lib.optionals robloxSupport [
     pkg-config

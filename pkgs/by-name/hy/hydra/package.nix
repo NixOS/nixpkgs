@@ -7,6 +7,7 @@
   nix-eval-jobs,
   nixosTests,
   perlPackages,
+  rustPlatform,
   buildEnv,
   unstableGitUpdater,
 
@@ -17,42 +18,46 @@
   nukeReferences,
   unzip,
 
-  bzip2,
   perl,
-  pixz,
 
-  coreutils,
-  findutils,
-  gnused,
-  gnutar,
-  gzip,
-  openssh,
-  xz,
-
-  breezy,
-  darcs,
   gitMinimal,
-  mercurial,
-  subversion,
-  top-git,
-
-  cdrkit,
-  dpkg,
-  rpm,
 }:
 
 let
   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
   nixComponents = nixVersions.nixComponents_2_35;
 
-  version = "0-unstable-2026-11-03";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "hydra";
-    rev = "12053f31df077f9d1bbcb2c5907aaf2b69b52ff2";
-    hash = "sha256-eAb1+rQFFxrtQwrghAFV0DISMh0rRQZ40at2ohAk4Gc=";
+    rev = "df3b84be3b1fad4dc88c12b7bec7a182f66d85c5";
+    hash = "sha256-2FsMcDzez/GxDLkmWVvynWxlTntfLUavG2OUD8/rf1Y=";
   };
+
+  # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
+  hydraPrograms = callPackage ./programs.nix {
+    nix = nixComponents.nix-cli;
+    git = gitMinimal;
+  };
+
+  # Every script meson installs, except `hydra-dev-server`.
+  scripts = [
+    "hydra-backfill-ids"
+    "hydra-create-user"
+    "hydra-fetch-input"
+    "hydra-init"
+    "hydra-notify"
+    "hydra-prepare-declarative-jobset"
+    "hydra-s3-backup-collect-garbage"
+    "hydra-send-stats"
+    "hydra-server"
+    "hydra-update-gc-roots"
+    "nix-prefetch-bzr"
+    "nix-prefetch-git"
+    "nix-prefetch-hg"
+  ];
 
   nix-perl = callPackage ./nix-perl.nix {
     inherit src;
@@ -173,34 +178,6 @@ stdenv.mkDerivation (finalAttrs: {
     perlDeps
   ];
 
-  hydraPath = lib.makeBinPath (
-    [
-      breezy
-      bzip2
-      coreutils
-      darcs
-      findutils
-      gitMinimal
-      gnused
-      gnutar
-      gzip
-      mercurial
-      nix-eval-jobs
-      nixComponents.nix-cli
-      openssh
-      pixz
-      subversion
-      top-git
-      unzip
-      xz
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [
-      cdrkit
-      dpkg
-      rpm
-    ]
-  );
-
   mesonBuildType = "release";
 
   postPatch = ''
@@ -220,22 +197,69 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $doc/share/doc/hydra $out/nix-support
     cp -r $NIX_BUILD_TOP/manual/. $doc/share/doc/hydra
     echo "doc manual $doc/share/doc/hydra" >> $out/nix-support/hydra-build-products
-
-    for i in $out/bin/*; do
-        read -n 4 chars < $i
-        if [[ $chars =~ ELF ]]; then continue; fi
-        wrapProgram $i \
-            --prefix PERL5LIB ':' "$out/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}" \
-            --prefix PATH ':' "$out/bin:$hydraPath" \
-            --set-default HYDRA_RELEASE ${finalAttrs.version} \
-            --set HYDRA_HOME $out/libexec/hydra \
-            --set NIX_RELEASE ${nixComponents.nix-cli.name or "unknown"} \
-            --set NIX_EVAL_JOBS_RELEASE ${nix-eval-jobs.name or "unknown"}
+  ''
+  # Upstream installs the scripts unwrapped in libexec, and finds every program
+  # they run through its own `HYDRA_PROGRAM_<NAME>` variable rather than `PATH`.
+  + ''
+    for script in $out/libexec/hydra/script/*; do
+      if [[ " ${toString scripts} " != *" $(basename "$script") "* ]]; then
+        echo "$script is not wrapped, add it to \`scripts'"
+        exit 1
+      fi
     done
-  '';
+
+    mkdir -p $out/bin
+  ''
+  + lib.concatMapStrings (
+    script:
+    lib.escapeShellArgs (
+      [
+        "makeWrapper"
+        "${placeholder "out"}/libexec/hydra/script/${script}"
+        "${placeholder "out"}/bin/${script}"
+        "--prefix"
+        "PERL5LIB"
+        ":"
+        "${placeholder "out"}/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}"
+        "--set-default"
+        "HYDRA_RELEASE"
+        finalAttrs.version
+        "--set"
+        "HYDRA_HOME"
+        "${placeholder "out"}/libexec/hydra"
+        "--set"
+        "NIX_RELEASE"
+        (nixComponents.nix-cli.name or "unknown")
+        "--set"
+        "NIX_EVAL_JOBS_RELEASE"
+        (nix-eval-jobs.name or "unknown")
+      ]
+      ++ lib.concatLists (
+        lib.mapAttrsToList
+          (name: value: [
+            "--set"
+            name
+            value
+          ])
+          (
+            hydraPrograms.envFor {
+              localPath = name: "${placeholder "out"}/bin/${name}";
+            } hydraPrograms.programs.${script}
+          )
+      )
+    )
+    + "\n"
+  ) scripts;
 
   passthru = {
-    inherit nix-perl perlDeps;
+    inherit hydraPrograms nix-perl perlDeps;
+    # Shared by the Rust components built from the same source:
+    # hydra-{ad-hoc,builder,evaluator,queue-runner,ws}
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) src;
+      name = "hydra-${finalAttrs.version}";
+      hash = "sha256-ARCmDCIEPfZhgL2NOHHdRr6x8q8UWAPvMxW1d5TKJ3E=";
+    };
     nix = nixComponents.nix-cli;
     tests = { inherit (nixosTests) hydra; };
     updateScript = unstableGitUpdater { };

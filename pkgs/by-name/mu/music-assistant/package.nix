@@ -82,14 +82,14 @@ assert
 
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.10.9";
+  version = "2.10.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-li2rdPMT4Jn6DCK6Rc+GJD9l2ggiHFvM3WRcy1eU7fw=";
+    hash = "sha256-qbF/zTb3GYAMmGb9jQ6EAvT4zbgVQsnR3qvh7ngIaaA=";
   };
 
   patches = [
@@ -258,6 +258,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "local_audio"
       "mpd"
       "msx_bridge"
+      "musiccast"
       "opensubsonic"
       "plex"
       "plex_connect"
@@ -311,12 +312,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     # Our patches break this test
     "tests/helpers/test_util.py::TestLoadProviderModule"
     "tests/providers/airplay/test_helpers.py::test_get_cli_binary_uses_release_asset_name"
+    "tests/providers/ytmusic/test_ytmusic.py::test_install_packages"
     # We do not have a full git repo to work with
     "tests/scripts/test_release_workflow.py"
-    # save compute
-    "tests/benchmarks/test_bench_helpers.py"
     # timing sensitive
     "tests/controllers/music/test_music_migrations.py::test_migrate_database_backfills_external_id_lookup"
+    # AssertionError: playback loop stalled (appears to be a race)
+    "tests/providers/sendspin/test_dsp_channel_alignment.py"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # RuntimeError: failed to initialize QNNPACK

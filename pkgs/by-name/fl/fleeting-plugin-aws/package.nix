@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "fleeting-plugin-aws";
-  version = "1.3.1";
+  version = "1.4.0";
 
   src = fetchFromGitLab {
     owner = "gitlab-org/fleeting/plugins";
     repo = "aws";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RrnABdWaySfWy+jpkGnJRsw30+Zq5i1+0LMtSCcod6s=";
+    hash = "sha256-XMkEvVvH9E82lpvAmityNE8kZSjzU9iYcTe28xgT6Ao=";
   };
 
-  vendorHash = "sha256-3o/ycxNkV6gHzEOfS4fl8rYcWHBzG7dJfPZCEOoSiiM=";
+  vendorHash = "sha256-j2yIcEJ2+0G+W7RELYUYBPz+7pQr6lrOwl0bCRqIhXw=";
 
   # Needed for "fleeting-plugin-aws -version" to not show "dev".
   #

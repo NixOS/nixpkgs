@@ -10,7 +10,7 @@
 
 let
   pname = "jetbrains-toolbox";
-  version = "3.9.1.89198";
+  version = "3.9.2.89815";
 
   updateScript = ./update.sh;
 
@@ -57,9 +57,9 @@ let
         aarch64 = "-arm64";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-21MTezmZpvxgilxdkFCciUBG6gYi7CYFCYmz2jGcfP4=";
-        aarch64-linux = "sha256-TgCtfwiq9NvjgOnc9i1gQ3FwVNrRyqM82dB2+FZ68AQ=";
-        aarch64-darwin = "sha256-vU7XgWa7m6q50hGwCkn8hlwYen7wKyggB/BNiJpj+m0=";
+        x86_64-linux = "sha256-ZQJoH5fxwBJ+S/Kvw2Oart3DgdInOgjnr3Ih82aV0po=";
+        aarch64-linux = "sha256-I7esskFilef31S5bRWkrsfiXu/xDqXI7HXU+k8Gl/ac=";
+        aarch64-darwin = "sha256-qtzKUZgx2aoYBgrZyJmE/H1pGWqfE/Hn3BfkPHCODsI=";
       };
     in
     selectKernel {

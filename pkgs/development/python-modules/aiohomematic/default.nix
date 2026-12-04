@@ -19,7 +19,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohomematic";
-  version = "2026.11.1";
+  version = "2026.11.11";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -28,8 +28,13 @@ buildPythonPackage (finalAttrs: {
     owner = "SukramJ";
     repo = "aiohomematic";
     tag = finalAttrs.version;
-    hash = "sha256-+u3BDTQ3l/viIo/fnH86PC7J8y4zAwbwKDLQ2Nx7LYs=";
+    hash = "sha256-XkVb1CW+H0lmq06lUm19CjGZtIXOR3U5+QPbAYtoZlQ=";
   };
+
+  postPatch = ''
+    test "$(cat .godevccu-version)" = "v${godevccu.version}" \
+      || (echo "error: godevccu version does not match .godevccu-version" && exit 1)
+  '';
 
   build-system = [ setuptools ];
 

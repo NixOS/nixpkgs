@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library passing all socket communications through unix sockets";
     homepage = "https://git.samba.org/?p=socket_wrapper.git;a=summary;";
+    maintainers = [ lib.maintainers.ameer ];
     license = lib.licenses.bsd3;
     platforms = lib.platforms.all;
   };

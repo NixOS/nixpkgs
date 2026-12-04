@@ -14,7 +14,7 @@
   lib,
   libnotify,
   libx11,
-  libz,
+  zlib,
   mangohud,
   nix-update-script,
   p7zip,
@@ -33,13 +33,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "goverlay";
-  version = "1.9.4";
+  version = "2.0";
 
   src = fetchFromGitHub {
     owner = "benjamimgois";
     repo = "goverlay";
     tag = finalAttrs.version;
-    hash = "sha256-HAQd/Fb0eejvyn/XthX4d6wb1ip2TvoHtmTo0eFwoY0=";
+    hash = "sha256-q9vLuiMcyRAdfOkz1CTO6O0ZhhFgyNoY9lkT8QM2JSw=";
   };
 
   outputs = [
@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
     patchelf $out/libexec/pascube --set-rpath ${
       lib.makeLibraryPath [
         libx11
-        libz
+        zlib
         SDL2
       ]
     }

@@ -2,22 +2,21 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  testers,
-  sish,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "sish";
-  version = "2.23.0";
+  version = "4.1.2";
 
   src = fetchFromGitHub {
     owner = "antoniomika";
     repo = "sish";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8C4Xh9OX5pmaQ12Guu3y/jw8nIfy6DV0nduAH6hlImM=";
+    hash = "sha256-zAa7p8ki3LrtSDD5Dl2qFRa3XbSfCjXzlmcPCt12YXE=";
   };
 
-  vendorHash = "sha256-U+gMlfDTEt9//SRLJA5yx/VZhwFGuMpTCnCfw9Nck+0=";
+  vendorHash = "sha256-FybINhw8wM5PIy8iJW9ESKJhqVRIVWkyFp8397Sk3ow=";
 
   ldflags = [
     "-s"
@@ -27,11 +26,9 @@ buildGoModule (finalAttrs: {
     "-X=github.com/antoniomika/sish/cmd.Version=${finalAttrs.version}"
   ];
 
-  passthru.tests = {
-    version = testers.testVersion {
-      package = sish;
-    };
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  doInstallCheck = true;
 
   meta = {
     description = "HTTP(S)/WS(S)/TCP Tunnels to localhost";

@@ -1,6 +1,6 @@
 import ./generic.nix {
-  version = "26.8.34.13-lts";
-  rev = "e0cfed8d5e66d0e226afa2258a5956e3e22abff9";
-  hash = "sha256-hmO2a6AIc0wfmIu0g/f3O6GnR6W8KcEfco6tZtug5b0=";
+  version = "26.8.53.10-lts";
+  rev = "cb5e492e954c7689d2eb953a3a8665c160d8ac37";
+  hash = "sha256-jaX25FSP6/j4s9mkGUCoWsAWFMGcyiYKPZq2ejmclMs=";
   lts = true;
 }

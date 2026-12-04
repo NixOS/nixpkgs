@@ -6,13 +6,13 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "oh-my-rime";
-  version = "0-unstable-2026-10-29";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "Mintimate";
     repo = "oh-my-rime";
-    rev = "cb4f7dda2fb74332cda0a7712ffc89ea5ded856f";
-    hash = "sha256-JTHGHeY+2Zv4z/TCoaRypHWfcMqqzagyKwxtWRVFzL8=";
+    rev = "f71b73bf45473920250de715b2d082eca554c7ec";
+    hash = "sha256-mZifGT+UM2x6+TqsRFSLPPDSCNWh3wQU3FRRtH+d/kQ=";
   };
 
   installPhase = # bash

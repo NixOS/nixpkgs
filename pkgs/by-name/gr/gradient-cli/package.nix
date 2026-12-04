@@ -1,5 +1,6 @@
 {
   lib,
+  aws-lc,
   gradient,
   installShellFiles,
   libgit2,
@@ -18,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/cli";
 
-  cargoHash = "sha256-idzEyxElozYDcAqrvY/AqCBMMTz/a1DN21SyTyHDqTc=";
+  cargoHash = "sha256-n2oYL1EGgcaWoND0dcYu8L6sVoIYK1lAUKNP2d7yq7U=";
 
   buildFeatures = [ "nix" ] ++ lib.optional withEval "eval";
 
@@ -29,17 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optional withEval rustPlatform.bindgenHook;
 
   buildInputs = [
+    aws-lc
     libgit2
     openssl
     zlib
     zstd
   ]
   ++ lib.optional withEval gradient.nix;
-
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
-  };
 
   __darwinAllowLocalNetworking = true;
 

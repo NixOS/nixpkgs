@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "paperless-ngx-erechnung";
-  version = "0.1.3";
+  version = "0.1.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bitbetterde";
     repo = "paperless-ngx-erechnung";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cdi3dFloqN1XvMaojdrU39Z9kskEabxMgK5KklBazsU=";
+    hash = "sha256-disuK/UcJKMaGcFPjApjCG/V0EDFMYjQKHm7MlZfJ9Q=";
   };
 
   postPatch = ''

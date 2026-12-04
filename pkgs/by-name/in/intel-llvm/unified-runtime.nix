@@ -71,6 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
   name = "unified-runtime";
   version = "0.12.0";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = intel-llvm-src;
   sourceRoot = "source/unified-runtime";
 
@@ -105,8 +108,9 @@ stdenv.mkDerivation (finalAttrs: {
     intel-compute-runtime
   ];
 
+  checkInputs = [ gtest ];
+
   nativeCheckInputs = [
-    gtest
     lit
     filecheck
   ];

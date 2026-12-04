@@ -66,11 +66,6 @@ let
       + ''
         substituteInPlace config --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
       ''
-      + lib.optionalString stdenv.hostPlatform.isMusl ''
-        substituteInPlace crypto/async/arch/async_posix.h \
-          --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
-                    '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
-      ''
       # Move ENGINESDIR into OPENSSLDIR for static builds, in order to move
       # it to the separate etc output.
       + lib.optionalString static ''
@@ -261,8 +256,11 @@ let
       enableParallelBuilding = true;
 
       doCheck = true;
+      checkFlags = [ "VERBOSE_FAILURE_PROGRESS=1" ];
+      checkTarget = "test"; # avoids setup.sh setting VERBOSE=y
       preCheck = ''
         patchShebangs util
+        export HARNESS_JOBS=''${enableParallelChecking:+$NIX_BUILD_CORES}
       '';
 
       __darwinAllowLocalNetworking = true;
@@ -434,8 +432,8 @@ in
   };
 
   openssl_4_1 = common {
-    version = "4.1.0";
-    hash = "sha256-UMF7r1TLAI9s5C1Q3rSygFChqtcRY2yr1LJBx+kMwv0=";
+    version = "4.1.1";
+    hash = "sha256-y2oQgO3S9x/Qz3hdV99Hn+Z5mKoWYVH0B8tQ5Q24/GI=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:

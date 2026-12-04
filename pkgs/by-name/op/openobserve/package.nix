@@ -4,6 +4,7 @@
   rustPlatform,
   fetchFromGitHub,
   fetchurl,
+  aws-lc,
   pkg-config,
   protobuf,
   bzip2,
@@ -15,6 +16,7 @@
   zstd,
   versionCheckHook,
   buildNpmPackage,
+  npm-lockfile-fix,
   gitUpdater,
   installShellFiles,
   # Enterprise Edition ships only as a prebuilt binary
@@ -22,7 +24,7 @@
 }:
 
 let
-  version = "1.1.2";
+  version = "1.2.0";
   updateScript = gitUpdater {
     rev-prefix = "v";
     ignoredVersions = "rc";
@@ -47,7 +49,7 @@ if enableEnterprise then
 
     src = fetchurl {
       url = "https://downloads.openobserve.ai/releases/o2-enterprise/v${finalAttrs.version}/openobserve-ee-v${finalAttrs.version}-linux-amd64-musl.tar.gz";
-      hash = "sha256-iorrMRPRRpsVKZ0iOUwdJGLQsA3/ZnOcKgBT2beCqgA=";
+      hash = "sha256-a8udqt8H6slQBag5o6Lx/0QQIBvxpFbd9dGE0XnZIkc=";
     };
 
     # The tarball is a single flat `openobserve` binary.
@@ -99,7 +101,7 @@ else
 
         sourceRoot = "${finalAttrs.src.name}/web";
 
-        npmDepsHash = "sha256-ASI9b7/rXxq2SO6QyxbXLmppiYJtXka7595Y5Y6YygY=";
+        npmDepsHash = "sha256-9ToTuJFQf4i+A3ehS9UuVCnSToe8tN+mgrA69iD0Uro=";
 
         preBuild = ''
           mkdir -p src/assets/ai-datasource-content/generated
@@ -140,7 +142,10 @@ else
         owner = "openobserve";
         repo = "openobserve";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-9GKdLLm/LaOhCyMGs2ocGwr8ib1hf6g1uIGJ7l/pL68=";
+        hash = "sha256-mJRhcrwpnDFE/XDQLB2ETC4095o3e5sqtPl6c0COji8=";
+        postFetch = ''
+          ${lib.getExe npm-lockfile-fix} $out/web/package-lock.json
+        '';
       };
 
       patches = [
@@ -163,7 +168,7 @@ else
         cp -r ${web}/share/openobserve-ui web/dist
       '';
 
-      cargoHash = "sha256-unWuuJv3XaDzgpDYt1CuNOGtxNJwQCxDO3UA6TE9/Zo=";
+      cargoHash = "sha256-vhBGsAsk+FqQE671HyMqDKd/TFgcMNLkG7hIVBSBTNs=";
 
       nativeBuildInputs = [
         pkg-config
@@ -171,6 +176,7 @@ else
       ];
 
       buildInputs = [
+        aws-lc
         bzip2
         oniguruma
         sqlite

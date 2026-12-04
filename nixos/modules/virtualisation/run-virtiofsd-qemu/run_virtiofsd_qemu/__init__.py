@@ -22,7 +22,7 @@ async def virtiofsd(virtiofs_dir: Path, tag: str, source: Path, cache: str, flag
         "@virtiofsd@",
         f"--socket-path={socket_path}",
         f"--shared-dir={source.resolve()}",
-        f"--{flag}",
+        *([] if flag == "readwrite" else [f"--{flag}"]),
         "--sandbox=none",
         "--seccomp=none",
         f"--cache={cache}",
@@ -105,7 +105,7 @@ async def amain():
             )
         )
 
-        proc = await asyncio.create_subprocess_exec(*qemu_args)
+        proc = await asyncio.create_subprocess_exec(*qemu_args, close_fds=False)
         loop = asyncio.get_running_loop()
         loop.add_signal_handler(signal.SIGTERM, lambda: proc.terminate())
         loop.add_signal_handler(signal.SIGINT, lambda: proc.terminate())

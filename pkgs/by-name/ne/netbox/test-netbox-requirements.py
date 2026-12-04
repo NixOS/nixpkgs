@@ -66,7 +66,9 @@ def get_requirements(base_requirements: Path) -> list[Requirement]:
         if requirement.strip() != ""
         and not requirement.startswith("#")
         # Documentation building
-        and not requirement.startswith(("mkdocs", "zensical"))
+        and not requirement.startswith(
+            ("mkdocs", "zensical", "pymdown-extensions")
+        )
     ]
 
 

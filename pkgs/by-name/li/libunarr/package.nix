@@ -2,33 +2,21 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libunarr";
-  version = "1.1.1";
+  version = "1.2.1";
 
   src = fetchurl {
     url = "https://github.com/selmf/unarr/releases/download/v${finalAttrs.version}/unarr-${finalAttrs.version}.tar.xz";
-    hash = "sha256-Mo76BOqZbdOJFrEkeozxdqwpuFyvkhdONNMZmN5BdNI=";
+    hash = "sha256-zgD+5N0cjDQpw+l8LydLppNBB3xnQ2hxT9XYH4S647Q=";
   };
 
-  patches = [
-    # cmake-4 compatibility:
-    #   https://github.com/selmf/unarr/pull/30
-    (fetchpatch {
-      name = "cmake-4.patch";
-      url = "https://github.com/selmf/unarr/commit/1df8ab3d281409e9fe6bed8bf485976bb47f5bef.patch";
-      hash = "sha256-u3shRgtRcHYxvXAHmYyQH1HLYV1PgWaJBY7BZCOYiL4=";
-    })
-  ];
-
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postPatch = ''
     substituteInPlace CMakeLists.txt \
-      --replace "-flto" "" \
-      --replace "AppleClang" "Clang"
+      --replace-fail "AppleClang" "Clang"
   '';
 
   nativeBuildInputs = [

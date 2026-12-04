@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsda-launcher";
-  version = "1.5.2";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
     owner = "dsda-org";
     repo = "dsda-launcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lk4MtITvJKh6p3x8KhJl3Yqs4VJjSr2aJTIaGmyABpQ=";
+    hash = "sha256-ixegGYI+KY6asqKDo2T1VbNrhFutlwnhI+dm0geQGDY=";
   };
 
   nativeBuildInputs = [

@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-ollama";
-  version = "1.1.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-ollama==${finalAttrs.version}";
-    hash = "sha256-4MbrfHf/ElBFR9cXIx+spQB+xsw2aj94IBJ5hcB6SJ0=";
+    hash = "sha256-pm8diNz+wwAuRSbjBMCTHjpZjtbhK/PzjW7RI1iNoJU=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/partners/ollama";
@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
   build-system = [
     hatchling
   ];
+
+  pythonRelaxDeps = [ "langchain-core" ];
 
   dependencies = [
     langchain-core
