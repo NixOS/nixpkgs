@@ -69,12 +69,12 @@ python3Packages.buildPythonApplication rec {
     let
       python-with-pkgs = python3.withPackages (
         ps: with ps; [
-          mypy
           pytest
           # this is to help development (e.g.: better diffs) inside devShell
           # only, do not use its helpers like `mocker`
           pytest-mock
           ruff
+          ty
         ]
       );
     in
@@ -98,12 +98,11 @@ python3Packages.buildPythonApplication rec {
         # NOTE: this is a passthru test rather than a build-time test because we
         # want to keep the build closures small
         linters = runCommand "${pname}-linters" { nativeBuildInputs = [ python-with-pkgs ]; } ''
-          export MYPY_CACHE_DIR="$(mktemp -d)"
           export RUFF_CACHE_DIR="$(mktemp -d)"
 
           pushd ${src}
-          echo -e "\x1b[32m## run mypy\x1b[0m"
-          mypy .
+          echo -e "\x1b[32m## run ty\x1b[0m"
+          ty check --error-on-warning .
           echo -e "\x1b[32m## run ruff\x1b[0m"
           ruff check .
           echo -e "\x1b[32m## run ruff format\x1b[0m"
