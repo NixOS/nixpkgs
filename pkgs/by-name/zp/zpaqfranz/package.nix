@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zpaqfranz";
-  version = "65.22";
+  version = "65.24";
 
   src = fetchFromGitHub {
     owner = "fcorbelli";
     repo = "zpaqfranz";
     tag = finalAttrs.version;
-    hash = "sha256-pzBmTxzAadazgPN3KihWYxpybc1Pl3JdGrVX7Iqrjb0=";
+    hash = "sha256-Nzpj/37phdOfkYguQ1qVqvZ4F5bLqbd/Z7MbdRygfBA=";
   };
 
   nativeBuildInputs = [
