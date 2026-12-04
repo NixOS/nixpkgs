@@ -70,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
       && lib.versionAtLeast stdenv.cc.version "12"
     );
 
+  __structuredAttrs = true;
+
   passthru = {
     tests = {
       inherit (gst_all_1) gst-plugins-good gst-plugins-bad gst-plugins-ugly;
