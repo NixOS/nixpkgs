@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zeroconf";
-  version = "0.153.0";
+  version = "0.154.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-zeroconf";
     repo = "python-zeroconf";
     tag = finalAttrs.version;
-    hash = "sha256-6jxhL1fwzcYt7g6fNqMVNzFZLjfS0cErt4cjS1YQJxU=";
+    hash = "sha256-JScwNLD246EIINpUJLL7TQe3n3degwbdYLgK7jYnxq8=";
   };
 
   build-system = [
