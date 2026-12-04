@@ -28004,6 +28004,12 @@
     githubId = 617130;
     keys = [ { fingerprint = "C4F7 46C7 B560 38D8 210F  0288 5877 DEE9 7428 557F"; } ];
   };
+  skilletfun = {
+    name = "skilletfun";
+    email = "laptev.sergey.skillet@gmail.com";
+    github = "skilletfun";
+    githubId = 60892021;
+  };
   skirlez = {
     name = "skirlez";
     email = "skirlez3@gmail.com";
