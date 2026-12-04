@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "eigenpy";
-  version = "3.13.0";
+  version = "3.14.0";
   pyproject = false; # Built with cmake
 
   src = fetchFromGitHub {
     owner = "stack-of-tasks";
     repo = "eigenpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-05G0U1RjVwggfnABxZH+9kxDIo7M9rgxHCcTvNgTZCQ=";
+    hash = "sha256-fYQVXCn2hElsZFQXEm313IdK/CZ+ZCmuK+Gj5uHb1c8=";
   };
 
   outputs = [
