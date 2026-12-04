@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "libdecor";
     repo = "libdecor";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-sUktv/k+4IdJ55uH3F6z8XqaAOTic6miuyZ9U+NhtQQ=";
   };
 
@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
   ]
   ++ lib.optional stdenv.hostPlatform.isFreeBSD evdev-proto;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gitlab.freedesktop.org/libdecor/libdecor";
