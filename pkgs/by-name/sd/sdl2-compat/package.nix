@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   checkInputs = [ libGL ];
 
+  strictDeps = true;
+
   outputs = [
     "out"
     "dev"
