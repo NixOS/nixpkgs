@@ -84,32 +84,19 @@ with haskellLib;
   # Version upgrades
   #
 
-  ghc-exactprint_1_14_3_0 =
-    addBuildDepends
-      [
-        # cabal2nix drops conditional block: impl (ghc >= 9.14)
-        self.containers
-        self.Diff
-        self.directory
-        self.filepath
-        self.ghc-paths
-        self.silently
-        self.syb
-        self.HUnit
-      ]
-      (
-        appendPatches [
-          # Adapt to the ActivationAnn/Activation changes in GHC 9.14.2
-          # https://github.com/alanz/ghc-exactprint/pull/146
-          (pkgs.fetchpatch {
-            name = "ghc-exactprint-ghc-9.14.2.patch";
-            url = "https://github.com/alanz/ghc-exactprint/commit/b952abe53adb0d0fbf1333cb6f9dc3a2abe67a6c.patch";
-            hash = "sha256-QkYopFRombbloO4IAGOPTqtyWX8vMLaTNbbdCIx/x+o=";
-          })
-        ] super.ghc-exactprint_1_14_3_0
-      );
+  ghc-exactprint_1_14_4_0 = addBuildDepends [
+    # cabal2nix drops conditional block: impl (ghc >= 9.14)
+    self.containers
+    self.Diff
+    self.directory
+    self.filepath
+    self.ghc-paths
+    self.silently
+    self.syb
+    self.HUnit
+  ] super.ghc-exactprint_1_14_4_0;
 
-  ghc-exactprint = doDistribute self.ghc-exactprint_1_14_3_0;
+  ghc-exactprint = doDistribute self.ghc-exactprint_1_14_4_0;
   ghc-lib = doDistribute self.ghc-lib_9_14_1_20251220;
   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
