@@ -563,7 +563,18 @@ with pkgs;
         curl = buildPackages.curlMinimal.override (old: rec {
           # break dependency cycles
           fetchurl = stdenv.fetchurlBoot;
-          zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; };
+          zlib = buildPackages.zlib.override {
+            fetchurl = stdenv.fetchurlBoot;
+            cmakeMinimal = buildPackages.cmakeMinimal.override {
+              inherit pkg-config;
+              fetchurl = stdenv.fetchurlBoot;
+              darwin = buildPackages.darwin.overrideScope (
+                _: prev: {
+                  DarwinTools = prev.DarwinTools.override { fetchurl = stdenv.fetchurlBoot; };
+                }
+              );
+            };
+          };
           pkg-config = buildPackages.pkg-config.override (old: {
             pkg-config = old.pkg-config.override {
               fetchurl = stdenv.fetchurlBoot;
