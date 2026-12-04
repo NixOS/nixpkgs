@@ -45,8 +45,7 @@ let
     toPlist {
       CFBundleDevelopmentRegion = "en";
       CFBundleExecutable = "Stats";
-      CFBundleIconFile = "AppIcon";
-      CFBundleIconName = "AppIcon";
+      CFBundleIconFile = "Stats.icns";
       CFBundleIdentifier = "eu.exelban.Stats";
       CFBundleInfoDictionaryVersion = "6.0";
       CFBundleName = "Stats";
@@ -298,12 +297,23 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "s|</dict>|<key>CFBundleVersion</key><string>$bundleVersion</string></dict>|" \
       "$app/Contents/Info.plist"
 
+    # Both actool invocations produce Assets.car, so compile the icon
+    # separately and install only the generated .icns file.
+    mkdir -p "$buildDir/icon"
+    actool \
+      --compile "$buildDir/icon" \
+      --platform macosx \
+      --minimum-deployment-target 14.0 \
+      --app-icon Stats \
+      --output-partial-info-plist /dev/null \
+      "Stats/Supporting Files/Stats.icon"
+    cp "$buildDir/icon/Stats.icns" "$app/Contents/Resources/"
+
     # Compile asset catalogs
     actool \
       --compile "$app/Contents/Resources" \
       --platform macosx \
       --minimum-deployment-target 14.0 \
-      --app-icon AppIcon \
       --output-partial-info-plist /dev/null \
       "Stats/Supporting Files/Assets.xcassets"
 
