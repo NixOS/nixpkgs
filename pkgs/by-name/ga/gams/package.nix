@@ -24,18 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ file ];
   dontBuild = true;
 
-  installPhase =
-    assert licenseFile != null;
-    ''
-      mkdir -p "$out/bin" "$out/share/gams"
-      cp -a * "$out/share/gams"
-
-      cp ${licenseFile} $out/share/gams/gamslice.txt
-    ''
-    + lib.optionalString (optgamsFile != null) ''
-      cp ${optgamsFile} $out/share/gams/optgams.def
-      ln -s $out/share/gams/optgams.def $out/bin/optgams.def
-    '';
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out/bin" "$out/share/gams"
+    cp -a * "$out/share/gams"
+  ''
+  + lib.optionalString (licenseFile != null) ''
+    cp ${licenseFile} $out/share/gams/gamslice.txt
+  ''
+  + lib.optionalString (optgamsFile != null) ''
+    cp ${optgamsFile} $out/share/gams/optgams.def
+    ln -s $out/share/gams/optgams.def $out/bin/optgams.def
+  ''
+  + ''
+    runHook postInstall
+  '';
 
   postFixup = ''
     for f in $out/share/gams/*; do
