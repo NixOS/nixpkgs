@@ -66,6 +66,11 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # redis.exceptions.ResponseError: unknown command 'eval'
     "test_nested_replies_reach_the_client_intact"
+    # valkey 9.2 adds a pathhash ACL category that fakeredis does not know
+    "test_acl_cat[Strict"
+    # valkey 9.2 lets EXEC take arguments, so a bad argument outside MULTI
+    # yields "EXEC without MULTI" instead of EXECABORT
+    "test_exec_bad_arguments[Strict"
   ];
 
   preCheck = ''

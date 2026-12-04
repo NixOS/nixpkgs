@@ -42,6 +42,9 @@ buildPythonPackage (finalAttrs: {
     # valkey 9.2 compat, backport of
     # https://github.com/valkey-io/valkey-py/commit/e87c922292a3d199ef6a2a1502a0607e14fe8b39
     ./valkey-9.2-module-load-error.patch
+    # valkey 9.2 compat, backport of
+    # https://github.com/valkey-io/valkey-py/commit/e87c922292a3d199ef6a2a1502a0607e14fe8b39
+    ./valkey-9.2-module-load-error.patch
   ];
 
   build-system = [ hatchling ];
