@@ -114,6 +114,12 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # torch._inductor.exc.InductorError: LoweringException: NotImplementedError: torch.compile on current platform is not supported for CPU.
     "test_lora_forward"
+    "TestQwen35MRoPEPositions"
+
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test_compute_logprobs_entropy_with_masked_logits"
+    "test_export_dtype_is_applied_without_losing_the_ema"
+    "test_upcast_queries_and_keys_use_value_dtype"
   ];
 
   disabledTestPaths = [
