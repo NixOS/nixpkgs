@@ -16,7 +16,6 @@
   lib,
   buildGoModule,
   runCommandLocal,
-  replaceVars,
   # Native build inputs
   addDriverRunpath,
   makeWrapper,
@@ -94,12 +93,6 @@ let
 in
 (buildGoModule {
   inherit pname version src;
-
-  patches = lib.optionals (projectName == "apptainer") [
-    (replaceVars ./apptainer/0001-ldCache-patch-for-driverLink.patch {
-      inherit (addDriverRunpath) driverLink;
-    })
-  ];
 
   # Override vendorHash with the output got from
   # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
@@ -190,6 +183,15 @@ in
 
     # Patch shebangs for script run during build
     patchShebangs --build "$configureScript" makeit e2e scripts mlocal/scripts
+  ''
+  # Search the NixOS GPU driver libraries by default (`gpu library path` directive of apptainer.conf)
+  + lib.optionalString (projectName == "apptainer") ''
+    substituteInPlace pkg/util/apptainerconf/config.go \
+      --replace-fail \
+        'GpuLibraryPath            []string `directive:"gpu library path"`' \
+        'GpuLibraryPath            []string `default:"${addDriverRunpath.driverLink}/lib,${addDriverRunpath.driverLink}-32/lib" directive:"gpu library path"`'
+  ''
+  + ''
 
     # Patching the hard-coded defaultPath by prefixing the packages in defaultPathInputs
     ${lib.concatMapAttrsStringSep "\n" (fileName: originalDefaultPaths: ''
