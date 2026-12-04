@@ -7,7 +7,7 @@
   llvm,
   stdenv,
   libffi,
-  libz,
+  zlib,
   libxml2,
   ncurses,
   nix-update-script,
@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix LIBRARY_PATH : ${
         lib.makeLibraryPath [
           libffi
-          libz
+          zlib
           libxml2
           ncurses
         ]
