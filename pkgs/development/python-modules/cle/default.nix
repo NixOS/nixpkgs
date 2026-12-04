@@ -12,7 +12,6 @@
   pyvex,
   pyxbe,
   pyxdia,
-  pythonOlder,
   setuptools,
   sortedcontainers,
   uefi-firmware,
@@ -23,16 +22,14 @@ buildPythonPackage (finalAttrs: {
   pname = "cle";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.7";
+  version = "10.0.8";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "cle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c8c4cYf8faVbZAWWMTZp3fGxkS6CJeA/VgiSCssKBSY=";
+    hash = "sha256-hVBaTS2IeHJRv8f14i2jWCFCG+7x218gbOXiZZ4aQdA=";
   };
 
   pythonRelaxDeps = [ "arpy" ];
@@ -83,6 +80,7 @@ buildPythonPackage (finalAttrs: {
     # Missing file
     "test_relocatable_object_empty"
     "test_arm"
+    "test_line_program_file"
   ];
 
   pythonImportsCheck = [ "cle" ];
