@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "titus";
-  version = "1.2.9";
+  version = "1.3.1";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
     owner = "praetorian-inc";
     repo = "titus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z8flufvaUI+eA9PpYJihE3afZX1ZmvcnV9LORWVeNHc=";
+    hash = "sha256-FwGTjXq5VGBCdOOuY4GQK/IC348zSzrVf/LyM60IgK0=";
   };
 
-  vendorHash = "sha256-1kJeOd9laPbGBQP4hDKg5t4rVy0NqUG4QZj9LupV7+c=";
+  vendorHash = "sha256-CSJSOjBR6cZf2/ZczkFZDO8v3mO4AMArRasJLTt1yTM=";
 
   ldflags = [
     "-s"
