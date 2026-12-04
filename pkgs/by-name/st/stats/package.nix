@@ -71,7 +71,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "stats";
-  version = "3.0.21";
+  version = "3.1.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "exelban";
     repo = "Stats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WG3pJAnipuWA8+hcpBBsBuIXPraODXqe6bwGSX7+Zo=";
+    hash = "sha256-PnaCkua6iF9gNTkZj7GBBUy/FnmJ5W3x2rX41+4F8Yo=";
   };
 
   nativeBuildInputs = [
