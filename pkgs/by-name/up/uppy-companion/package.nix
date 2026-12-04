@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MQTaNbeJuvWDtRajJQYRtuxiMrLGKtlasyB6sKeOIgs=";
   };
 
+  __darwinAllowLocalNetworking = true;
+
   buildPhase = ''
     runHook preBuild
 
@@ -86,7 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
   updateScript = ./update.sh;
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     changelog = "https://github.com/transloadit/uppy/releases/tag/%40uppy%2Fcompanion%40${finalAttrs.version}";
     description = "Server integration for Uppy file uploader";
     homepage = "https://uppy.io/";
