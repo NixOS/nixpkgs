@@ -7,14 +7,14 @@
 }:
 python3Packages.buildPythonApplication {
   pname = "tabbyapi";
-  version = "0-unstable-2026-11-01";
+  version = "0-unstable-2026-12-03";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "theroyallab";
     repo = "tabbyAPI";
-    rev = "01f939c0ee10f10b5f5350047462effad01a4274";
-    hash = "sha256-Sgn7/WeLuby899gHpGNxnaTxsbYdq2yxpt3fNeLhpn8=";
+    rev = "4d49d479b280ad54fab6121104a68e16bda04e12";
+    hash = "sha256-Yen2S5DEXMBDkhjCpj/Tg/M1/SZn2MXV/zJrnI3XLmQ=";
   };
 
   build-system = with python3Packages; [
