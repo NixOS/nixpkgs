@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   rustPlatform,
+  nix-update-script,
+  versionCheckHook,
   pkg-config,
   cmake,
   wayland-protocols,
@@ -83,10 +85,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # The GUI is a workspace member; cargoInstallHook only installs the root crate.
   cargoBuildFlags = [ "--workspace" ];
 
-  nativeBuildInputs = [ pkg-config cmake wayland-protocols makeWrapper ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  nativeBuildInputs = [
+    pkg-config
+    cmake
+    wayland-protocols
+    makeWrapper
+  ];
   buildInputs = guiLibs;
 
-  nativeCheckInputs = [ cdrtools p7zip wimlib dosfstools ];
+  nativeCheckInputs = [
+    cdrtools
+    p7zip
+    wimlib
+    dosfstools
+  ];
 
   postInstall = ''
     install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/rufix-gui \
@@ -106,6 +121,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath guiLibs}
     done
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Linux Rufus-like bootable Windows USB creator with unattended setup studio";
