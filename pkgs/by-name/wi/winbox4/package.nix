@@ -5,7 +5,7 @@
 }:
 let
   pname = "winbox";
-  version = "4.1";
+  version = "4.5";
 
   metaCommon = {
     description = "Graphical configuration utility for RouterOS-based devices";
@@ -15,21 +15,21 @@ let
     license = lib.licenses.unfree;
     mainProgram = "WinBox";
     maintainers = with lib.maintainers; [
-      Scrumplex
       yrd
       savalet
+      martinkontsek
     ];
   };
   x86_64-zip = callPackage ./build-from-zip.nix {
     inherit pname version metaCommon;
 
-    hash = "sha256-KNNbZhwyH1thiTZUa37fZZMpJUntSpWEeI2t/zmlTY8=";
+    hash = "sha256-UZKBcInrkaxdA+3GhmGyYD74H4CYYnq0/ZQltsx1RqI=";
   };
 
   x86_64-dmg = callPackage ./build-from-dmg.nix {
     inherit pname version metaCommon;
 
-    hash = "sha256-RXFZQqiSYdSxTPXtsTxz1lRYyFO9720d/J2lACWcrLI=";
+    hash = "sha256-W3Sr0F4oaYNV3WOlKy0Rud7vBrfymkx5xrkezI+JBL8=";
   };
 in
 (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {

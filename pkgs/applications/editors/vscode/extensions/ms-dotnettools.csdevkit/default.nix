@@ -5,7 +5,7 @@
   autoPatchelfHook,
   icu,
   openssl,
-  libz,
+  zlib,
   glibc,
   libxml2,
   libkrb5,
@@ -21,10 +21,6 @@ let
       aarch64-linux = {
         arch = "linux-arm64";
         hash = "sha256-1zz9xrMALIOXzMpArWSwO12WmRE+0ldbIwUFH1G2GQI=";
-      };
-      x86_64-darwin = {
-        arch = "darwin-x64";
-        hash = "sha256-3PoSbp8M2X4bhSQyxvNC7jtNDVNEuEKeYRZQMFOmbtQ=";
       };
       aarch64-darwin = {
         arch = "darwin-arm64";
@@ -52,7 +48,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
     (lib.getLib icu) # libicui18n.so libicuuc.so
     (lib.getLib libkrb5) # libgssapi_krb5.so
     (lib.getLib libxml2) # libxml2.so.2
-    (lib.getLib libz) # libz.so.1
+    (lib.getLib zlib) # libz.so.1
     (lib.getLib openssl) # libopenssl.so.3
     (lib.getLib stdenv.cc.cc) # libstdc++.so.6
   ];
@@ -138,7 +134,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
-      "x86_64-darwin"
       "aarch64-darwin"
     ];
   };

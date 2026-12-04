@@ -2,43 +2,40 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  cmark-gfm,
-  xxd,
-  libfastjson,
-  libzip,
-  ninja,
   meson,
-  pkg-config,
+  ninja,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mmdoc";
-  version = "0.20.0";
+  version = "0.30.7";
 
   src = fetchFromGitHub {
     owner = "ryantm";
     repo = "mmdoc";
-    rev = finalAttrs.version;
-    hash = "sha256-NS8i5xvCwq0pSdfxnaxnpuwmDAkfH6Tkc4N2F6aGvWY=";
+    tag = finalAttrs.version;
+    hash = "sha256-gKqVduAEjC/OOl8btGhrpvo7fK/zJyv6F5BdZyc+E/4=";
   };
 
   nativeBuildInputs = [
-    ninja
     meson
-    pkg-config
-    xxd
+    ninja
   ];
 
-  buildInputs = [
-    cmark-gfm
-    libfastjson
-    libzip
+  doCheck = true;
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
   ];
+
+  doInstallCheck = true;
 
   meta = {
     description = "Minimal Markdown Documentation";
     mainProgram = "mmdoc";
     homepage = "https://github.com/ryantm/mmdoc";
+    changelog = "https://github.com/ryantm/mmdoc/releases/tag/${finalAttrs.version}";
     license = lib.licenses.cc0;
     maintainers = with lib.maintainers; [ ryantm ];
     platforms = lib.platforms.unix;

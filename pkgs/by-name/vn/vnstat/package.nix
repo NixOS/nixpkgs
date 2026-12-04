@@ -7,33 +7,47 @@
   ncurses,
   sqlite,
   check,
+  nixosTests,
+
+  withImageOutput ? true,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vnstat";
-  version = "2.13";
+  version = "2.14";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "vergoh";
     repo = "vnstat";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-Xd3s4Wrtfwis0dxRijeWhfloHcXPUNAj0P91uWi1C3M=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-HHu3s+dfNpdMgJpX2afTSfamNVNOyL+jJgdLXkfC5cQ=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
-    substituteInPlace src/cfg.c --replace /usr/local $out
+    substituteInPlace src/cfg.c --replace-fail /usr/local $out
   '';
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
-    gd
-    ncurses
-    sqlite
+
+  configureFlags = [
+    (lib.enableFeature withImageOutput "image-output")
   ];
 
-  nativeCheckInputs = [ check ];
+  buildInputs = [
+    ncurses
+    sqlite
+  ]
+  ++ lib.optional withImageOutput gd;
+
+  checkInputs = [ check ];
 
   doCheck = true;
+
+  passthru.tests = { inherit (nixosTests) vnstat; };
 
   meta = {
     description = "Console-based network statistics utility for Linux";
@@ -44,9 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
       This means that vnStat won't actually be sniffing any traffic and also
       ensures light use of system resources.
     '';
+    mainProgram = "vnstat";
     homepage = "https://humdi.net/vnstat/";
     license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ choco98 ];
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
   };
 })

@@ -5,10 +5,12 @@
   fetchFromGitHub,
   setuptools,
   fuse3,
+  pytestCheckHook,
+  pytest-order,
 }:
 
 let
-  version = "3.1.1";
+  version = "3.2.0";
 in
 buildPythonPackage {
   pname = "mfusepy";
@@ -19,7 +21,7 @@ buildPythonPackage {
     owner = "mxmlnkn";
     repo = "mfusepy";
     tag = "v${version}";
-    hash = "sha256-k7CxATpFTIZfQxnz8aYuyeooFY64JZl7Z8jfH2CtehM=";
+    hash = "sha256-/WAGWZ+A/d5YDeuzdnApmWRDadm2aSuoqoM0XFXK9yY=";
   };
 
   # If fuse library path cannot be found, use fuse library path in nixpkgs
@@ -29,6 +31,22 @@ buildPythonPackage {
   '';
 
   build-system = [ setuptools ];
+
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    pytestCheckHook
+    pytest-order
+    stdenv.cc
+  ];
+
+  preCheck = ''
+    export FUSE_INCLUDE_DIR="${lib.getDev fuse3}/include/fuse3"
+  '';
+
+  disabledTestPaths = [
+    # These mount real FUSE file systems, which the build sandbox cannot do.
+    "tests/test_examples.py"
+    "tests/test_acl_enforcement.py"
+  ];
 
   # https://github.com/NixOS/nixpkgs/blob/1e1947e8b7962c914b725e8b821e311229e632ae/doc/packages/fuse.section.md?plain=1#L10
   pythonImportsCheck = lib.optionals stdenv.hostPlatform.isLinux [ "mfusepy" ];

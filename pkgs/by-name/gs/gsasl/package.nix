@@ -9,17 +9,23 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gsasl";
-  version = "2.2.2";
+  version = "2.2.3";
 
   src = fetchurl {
     url = "mirror://gnu/gsasl/gsasl-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-QejkQmSOzK9kWdmtk9SxhTC5bI6vUOPzQlMu8nXv87o=";
+    hash = "sha256-/uNsZqwS0y078pp7Na2PREt5lv42m52l02/WrmScaOs=";
   };
+
+  nativeBuildInputs = [
+    libkrb5 # for krb5-config
+  ];
 
   buildInputs = [
     libidn
     libkrb5
   ];
+
+  strictDeps = true;
 
   configureFlags = [ "--with-gssapi-impl=mit" ];
 
@@ -29,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = !stdenv.hostPlatform.isDarwin;
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "GNU SASL, Simple Authentication and Security Layer library";

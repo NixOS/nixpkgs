@@ -3,6 +3,7 @@
   buildPythonPackage,
   chameleon,
   fetchFromGitHub,
+  gitpython,
   importlib-metadata,
   lingva,
   numpy,
@@ -15,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "holidays";
-  version = "0.94";
+  version = "0.109";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vacanza";
-    repo = "python-holidays";
+    repo = "holidays";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PJV1hIrj8Lblmzzqob3pmNpfkvl/9kwvc4od5rxZbk0=";
+    hash = "sha256-MN7K2vvq4cuE04XVVwCJ0evQhlQFOdaephboKzFSmVI=";
   };
 
   build-system = [
@@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
     # l10n
     lingva
     chameleon
+    gitpython
     polib
   ];
 
@@ -61,7 +63,7 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Generate and work with holidays in Python";
-    homepage = "https://github.com/vacanza/python-holidays";
+    homepage = "https://github.com/vacanza/holidays";
     changelog = "https://github.com/vacanza/holidays/blob/${finalAttrs.src.tag}/CHANGES.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [

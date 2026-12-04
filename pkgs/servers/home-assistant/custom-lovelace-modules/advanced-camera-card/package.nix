@@ -2,7 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gitMinimal,
+  replaceVars,
+  dart-sass,
   yarn-berry_4,
   nodejs,
   npmHooks,
@@ -10,26 +11,41 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "advanced-camera-card";
-  version = "7.27.4";
+  version = "8.2.0";
 
   src = fetchFromGitHub {
     owner = "dermotduffy";
     repo = "advanced-camera-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GHSyDdKGgPPMbcPIqlQbRA0V8gPd1YsId8gqPF0VgTs=";
-    leaveDotGit = true; # gitInfo plugin
+    hash = "sha256-3zrcxnTfBoqe+njExg41MlrQigamyVkxM+5RqgjilPY=";
+
+    # Remove after upstream updates to Yarn 4.15
+    # https://github.com/dermotduffy/advanced-camera-card/blob/main/package.json#L201
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+        })
+      }
+    '';
   };
+
+  postPatch = ''
+    substituteInPlace package.json \
+      --replace-fail "0.0.0-dev" "${finalAttrs.version}"
+  '';
 
   missingHashes = ./missing-hashes.json;
 
   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
     name = "${finalAttrs.pname}-yarn-deps";
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-N5GL9//CS33ntGu8v6i9+S38BDsXDD7HvOask1JflJ8=";
+    hash = "sha256-hlsc+iE7EZxJHA2XJka50+2DRGRv2IvQNg5BFk0uM3U=";
   };
 
   nativeBuildInputs = [
-    gitMinimal
+    dart-sass
     nodejs
     npmHooks.npmBuildHook
     yarn-berry_4
@@ -37,6 +53,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   npmBuildScript = "build";
+
+  preBuild = ''
+    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+      --replace-fail \
+        'exports.compilerCommand = (() => {' \
+        'exports.compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
+  '';
 
   installPhase = ''
     runHook preInstall

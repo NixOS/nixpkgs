@@ -1,14 +1,17 @@
 {
   lib,
+  cacert,
   fetchFromGitHub,
   python3Packages,
   makeWrapper,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "Tautulli";
-  version = "2.17.0";
+  pname = "tautulli";
+  version = "2.19.1";
   pyproject = false;
+
+  disabled = python3Packages.pythonOlder "3.11";
 
   pythonPath = [ python3Packages.setuptools ];
   nativeBuildInputs = [
@@ -20,8 +23,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "Tautulli";
     repo = "Tautulli";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-1NslfaQLQvYM0WeAxzAmZVHTgVbFB2XK/8T+EoCMK1k=";
+    sha256 = "sha256-6ObEmi3J2PfcrQ4pKZu00H5LapLpC/dIYHf+EtMuKag=";
   };
+
+  postPatch = ''
+    substituteInPlace plexpy/config.py \
+      --replace-fail "'CHECK_GITHUB': (int, 'General', 1)" "'CHECK_GITHUB': (int, 'General', 0)"
+  '';
 
   installPhase = ''
     runHook preInstall
@@ -41,6 +49,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ln -s $out/bin/tautulli $out/bin/plexpy
 
     runHook postInstall
+  '';
+
+  postFixup = ''
+    rm $out/libexec/tautulli/lib/certifi/cacert.pem
+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/libexec/tautulli/lib/certifi/cacert.pem
   '';
 
   checkPhase = ''

@@ -3,7 +3,6 @@
   lib,
   fetchFromGitLab,
   cmake,
-  extra-cmake-modules,
   kdePackages,
   qt6,
   nix-update-script,
@@ -11,19 +10,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ruqola";
-  version = "2.7.0";
+  version = "2.9.1";
 
   src = fetchFromGitLab {
     domain = "invent.kde.org";
     owner = "network";
     repo = "ruqola";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ndb20iKNaWwK5yR3mlDoBYEPj2QLHOlQVBejGKs/FMw=";
+    hash = "sha256-0vRJZHoga8sfSvd12WkRb99tq6sigZqXJXFfvtc47ps=";
   };
 
   nativeBuildInputs = [
     cmake
-    extra-cmake-modules
+    kdePackages.extra-cmake-modules
     qt6.wrapQtAppsHook
   ];
 

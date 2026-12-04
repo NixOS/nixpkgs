@@ -3,74 +3,38 @@
   rustPlatform,
   webkitgtk_4_1,
   pkg-config,
+  geph,
   buildNpmPackage,
   makeDesktopItem,
   fetchFromGitHub,
   nix-update-script,
-  perl,
-  stdenv,
-  glib,
+  gtk3,
+  libayatana-appindicator,
+  xdotool,
   copyDesktopItems,
   wrapGAppsHook4,
-  nodejs_22,
 }:
 let
-  pac-cmd = stdenv.mkDerivation {
-    pname = "pac-cmd";
-    version = "0-unstable-2020-01-07";
-
-    src = fetchFromGitHub {
-      owner = "getlantern";
-      repo = "pac-cmd";
-      rev = "495bad48b8601385daa8205ec4db504166dff18b";
-      hash = "sha256-T4g0FR20sOxJ20H4LTmhrA2EsRe8JYXj6MB2ImkbPsY=";
-    };
-
-    postPatch = ''
-      rm binaries/*/pac
-      substituteInPlace Makefile --replace-fail 'uname -p' 'uname -m'
-    '';
-
-    nativeBuildInputs = [ pkg-config ];
-    buildInputs = [ glib ];
-    installPhase = ''
-      runHook preInstall
-
-      install -Dm755 -t $out/bin binaries/*/pac
-
-      runHook postInstall
-    '';
-
-    meta = {
-      description = "Change proxy auto-config settings of operation system";
-      homepage = "https://github.com/getlantern/pac-cmd";
-      license = lib.licenses.asl20;
-      mainProgram = "pac";
-      platforms = lib.platforms.all;
-    };
-  };
-in
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "gephgui-wry";
-  version = "5.5.0";
+  version = "5.9.1";
 
   src = fetchFromGitHub {
     owner = "geph-official";
     repo = "gephgui-pkg";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-NxtE26GPG2EvgtMa6eEOZmOcqu4yYr3zioF1CmrxLRk=";
+    tag = "v${version}";
+    hash = "sha256-GP9kLtC3OrwHIfNena/wLDeWLkLGIOtvE5UpNUiSoco=";
     fetchSubmodules = true;
   };
+in
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "gephgui-wry";
+  inherit version src;
 
   gephgui = buildNpmPackage {
     pname = "gephgui";
-    inherit (finalAttrs) version src;
+    inherit version src;
 
-    sourceRoot = "${finalAttrs.src.name}/gephgui-wry/gephgui";
-    npmDepsHash = "sha256-dGzmdvzKp/JHCgDf3NJb0oolgW4Y/spagzpeVpMF28w=";
-
-    # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
-    nodejs = nodejs_22;
+    sourceRoot = "${src.name}/gephgui-wry/gephgui";
+    npmDepsHash = "sha256-sSnQ5gsg8LRY8De1jWtZqjxioJW8YSKCPGohCide6eE=";
 
     installPhase = ''
       runHook preInstall
@@ -82,17 +46,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
-  sourceRoot = "${finalAttrs.src.name}/gephgui-wry";
-  cargoHash = "sha256-Dh1WuxU1rRDNu2cF9GCo1CIiph1sLc5j0GSPb7b7kJA=";
+  sourceRoot = "${src.name}/gephgui-wry";
+  cargoHash = "sha256-+hnZAioFP2eRj5U0F190VESK7tyrdbzIsqERMupdssU=";
+
+  postPatch = ''
+    substituteInPlace src/main.rs \
+      --replace-fail 'std::env::var("FLATPAK_ID").is_err()' 'false'
+  '';
+
+  env.VERSION = version;
 
   nativeBuildInputs = [
-    pkg-config
-    perl
     copyDesktopItems
+    pkg-config
     wrapGAppsHook4
   ];
 
-  buildInputs = [ webkitgtk_4_1 ];
+  buildInputs = [
+    gtk3
+    libayatana-appindicator
+    webkitgtk_4_1
+    xdotool
+  ];
 
   preBuild = ''
     cp -r ${finalAttrs.gephgui}/ gephgui/dist/
@@ -104,7 +79,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preFixup = ''
     gappsWrapperArgs+=(
-      --suffix PATH : ${lib.makeBinPath [ pac-cmd ]}
+      --prefix PATH : ${lib.makeBinPath [ geph ]}
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libayatana-appindicator ]}
     )
   '';
 
@@ -121,7 +97,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   passthru = {
-    inherit pac-cmd;
     inherit (finalAttrs) gephgui;
     updateScript = nix-update-script {
       extraArgs = [

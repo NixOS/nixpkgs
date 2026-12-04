@@ -7,16 +7,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "grumphp";
-  version = "2.20.0";
+  version = "2.27.2";
 
   src = fetchFromGitHub {
     owner = "phpro";
     repo = "grumphp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S+zF1IodekM21BpTiL/7EjPqi57r9LRCeF8oqPYFSXs=";
+    hash = "sha256-rHYfQFAiwZ6N3ra3BFNaPIidX7p3884n/lsKePlLZU0=";
   };
 
-  vendorHash = "sha256-jM7oH72C64mTIIcPUj754sHzXI+b8OOOB0zd2qpKuAA=";
+  vendorHash = "sha256-yowBQX0xLL1+pS3Yqut9wu5ES1lNux8lWShNS8bTtGA=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

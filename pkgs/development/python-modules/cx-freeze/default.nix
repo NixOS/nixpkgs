@@ -17,10 +17,7 @@
   patchelf,
   dmgbuild,
 
-  # tests
-  anyio,
-  bcrypt,
-
+  darwin,
   python,
   pytest-mock,
   pytestCheckHook,
@@ -82,6 +79,9 @@ buildPythonPackage rec {
     pytestCheckHook
     writableTmpDirAsHomeHook
     versionCheckHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.sigtool
   ];
 
   versionCheckProgram = "${placeholder "out"}/bin/cxfreeze";
@@ -92,7 +92,7 @@ buildPythonPackage rec {
     substituteInPlace tests/conftest.py \
       --replace-fail \
         "Path(pytest.__file__).parent.parent.relative_to(prefix).as_posix()" \
-        "'python/lib/python${lib.versions.majorMinor python.version}/site-packages/'"
+        "'python/${python.sitePackages}/'"
   '';
 
   disabledTests = [

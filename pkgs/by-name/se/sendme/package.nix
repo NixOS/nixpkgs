@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sendme";
-  version = "0.33.0";
+  version = "0.37.2";
 
   src = fetchFromGitHub {
     owner = "n0-computer";
     repo = "sendme";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Y7aaBm6KG+b8eEr2W8jmN2Ws3y0Dzkk848af3yse1/8=";
+    hash = "sha256-SFZzEFBaVOpeS5s9Tx431zuUaXusTiYMsUWRjykaxzM=";
   };
 
-  cargoHash = "sha256-J4ctZ1a7pSKVTi1BAHRZMNLrfrODWKDrgsBRZN/24DM=";
+  cargoHash = "sha256-BLAZSDlhcANeadN3HakC7BhUSO8f4TLN8cnZJ5NPu3A=";
 
   # The tests require contacting external servers.
   doCheck = false;
@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       asl20
       mit
     ];
-    maintainers = with lib.maintainers; [ cameronfyfe ];
+    maintainers = [ ];
     mainProgram = "sendme";
   };
 })

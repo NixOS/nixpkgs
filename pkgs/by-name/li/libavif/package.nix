@@ -31,7 +31,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libavif";
-  version = "1.4.1";
+  version = "1.4.2";
 
   outputs = [
     "out"
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "AOMediaCodec";
     repo = "libavif";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-035SoxHfN121mp3LGwGykReCi1WJbl2/nZH8c/VwABU=";
+    hash = "sha256-AMQ1TRPGpuBBW7tJ8xuLEVTAeOsLWTHuE0dFJjI7+W4=";
   };
 
   postPatch = ''
@@ -89,6 +89,8 @@ stdenv.mkDerivation (finalAttrs: {
     libyuv
   ];
 
+  strictDeps = true;
+
   env.PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = gdkPixbufModuleDir;
 
   doCheck = true;
@@ -109,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace $dev/lib/cmake/libavif/libavif-config.cmake \
       --replace-fail "_IMPORT_PREFIX \"$out\"" "_IMPORT_PREFIX \"$dev\""
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "C implementation of the AV1 Image File Format";

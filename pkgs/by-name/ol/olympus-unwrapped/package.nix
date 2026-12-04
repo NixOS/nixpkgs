@@ -22,9 +22,9 @@ let
 
   phome = "$out/lib/olympus";
   # The following variables are to be updated by the update script.
-  version = "26.04.16.02";
-  buildId = "5566"; # IMPORTANT: This line is matched with regex in update.sh.
-  rev = "047950f997ecf24c3ec5cc01244ffbe2fdc601d9";
+  version = "26.11.14.04";
+  buildId = "6004"; # IMPORTANT: This line is matched with regex in update.sh.
+  rev = "da6c1e3cfbbe7d804343e46a5a8b831dc0deba2f";
 in
 buildDotnetModule {
   pname = "olympus-unwrapped";
@@ -37,7 +37,7 @@ buildDotnetModule {
     owner = "EverestAPI";
     repo = "Olympus";
     fetchSubmodules = true; # Required. See upstream's README.
-    hash = "sha256-lj2cBwtalTK5wJrIzKcZKirviodUehqIagL9j61iTyM=";
+    hash = "sha256-8exHMbz/Py3q2sOVc7JySosrUukQgZKzwXFVS1HfVn8=";
   };
 
   nativeBuildInputs = [

@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "proton-vpn-cli";
-  version = "1.0.0";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "proton-vpn-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TIS1vhiOaX0ADKD1WRiPv+WYj0LwHmUuqyctygpaBho=";
+    hash = "sha256-sfISii4UJPx639rJBOkiX4sv+NQmY0zqw1om2tfOb6A=";
   };
 
   nativeBuildInputs = [
@@ -37,10 +37,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     click
     dbus-fast
     packaging
-    proton-core
     proton-keyring-linux
     proton-vpn-api-core
-    proton-vpn-local-agent
+    proton-vpn-daemon
     tabulate
   ];
 
@@ -67,6 +66,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/ProtonVPN/proton-vpn-cli";
     license = lib.licenses.gpl3Plus;
     mainProgram = "protonvpn";
-    maintainers = with lib.maintainers; [ anthonyroussel ];
+    maintainers = with lib.maintainers; [
+      anthonyroussel
+      schembriaiden
+    ];
   };
 })

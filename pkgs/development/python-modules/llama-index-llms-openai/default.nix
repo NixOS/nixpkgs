@@ -9,16 +9,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-index-llms-openai";
-  version = "0.7.5";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_llms_openai";
     inherit (finalAttrs) version;
-    hash = "sha256-VBI+Z5p83cHy6WnyeKRlQFBzDa+EaRcxoMU64U/qw8c=";
+    hash = "sha256-aBneofpJtqo07kSbENaQIlqFV+ujbM+9ebtFs/lgnio=";
   };
 
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [
+    "openai"
+  ];
 
   dependencies = [
     llama-index-core

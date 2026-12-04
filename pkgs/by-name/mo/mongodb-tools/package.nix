@@ -10,14 +10,16 @@
 }:
 
 buildGoModule (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "mongo-tools";
-  version = "100.16.0";
+  version = "100.20.1";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-tools";
     tag = finalAttrs.version;
-    hash = "sha256-r5oqgHs5aFeuKTGPy/+DPdJbc70S53frBh0ffMBiEFs=";
+    hash = "sha256-npXPRYUZsl5CsvcSj4Cc5cfgJdaZaxRFit3MAU1iltw=";
   };
 
   vendorHash = null;
@@ -55,7 +57,9 @@ buildGoModule (finalAttrs: {
       runHook postBuild
     '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+  };
 
   meta = {
     homepage = "https://github.com/mongodb/mongo-tools";

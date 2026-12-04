@@ -1,29 +1,29 @@
 {
   lib,
   aiofile,
-  backoff,
+  aiohttp,
+  anyio,
   beautifulsoup4,
   buildPythonPackage,
   fetchFromGitHub,
   lxml,
-  pyserial,
-  pyserial-asyncio-fast,
   pytest-asyncio,
   pytestCheckHook,
+  serialx,
   setuptools,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "velbus-aio";
-  version = "2026.4.0";
+  version = "2026.11.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Cereal2nd";
     repo = "velbus-aio";
     tag = finalAttrs.version;
-    hash = "sha256-bFR4iZdvkY8pg4OzAH7E0vEw7E5kyEII2iLfeG5p3OQ=";
+    hash = "sha256-VHS9lBzmltx34mzj+ZFqNzh50gCqCTRBzq9nVLgkS+g=";
     fetchSubmodules = true;
   };
 
@@ -31,11 +31,11 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     aiofile
-    backoff
+    aiohttp
+    anyio
     beautifulsoup4
     lxml
-    pyserial
-    pyserial-asyncio-fast
+    serialx
   ];
 
   nativeCheckInputs = [

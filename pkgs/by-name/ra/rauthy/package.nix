@@ -1,122 +1,84 @@
 {
   lib,
+  fetchurl,
   fetchFromGitHub,
+  fetchNpmDeps,
   rustPlatform,
-  buildNpmPackage,
+  npmHooks,
+  nodejs,
   nix-update-script,
-  writableTmpDirAsHomeHook,
   pkg-config,
-  perl,
   wasm-pack,
-  wasm-bindgen-cli_0_2_108,
+  wasm-bindgen-cli_0_2_130,
+  aws-lc,
   binaryen,
   lld,
   rust-jemalloc-sys-unprefixed,
+  sqlite,
+  zstd,
 }:
-let
-  version = "0.34.3";
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rauthy";
+  version = "0.38.0";
 
   src = fetchFromGitHub {
     owner = "sebadob";
     repo = "rauthy";
-    tag = "v${version}";
-    hash = "sha256-ey6y/EGmz/80s0nbxsk6li9KCJV5IAtBp5QqAj7a6R0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-dgrr5kQb7cnvn1udOb+x23Cxt87Ci9edm3hli+mkvyo=";
   };
-
-  cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit src pname version;
-    hash = "sha256-mkIHup/6aA9QDPlekhdZiXWryhetsJMxl3HAXsabACQ=";
-  };
-
-  # Wasm modules are needed to build the frontend and are part of the main Rust repo.
-  #
-  # We use rustPlatform.buildRustPackage to get the correct environment for wasm-pack.
-  # Since the "wasm-modules" crate has no binary output, cargoInstallPostBuildHook fails,
-  # so we disable the cargo install phase.
-  wasmModules = rustPlatform.buildRustPackage {
-    inherit version src cargoDeps;
-    pname = "${pname}-wasm-modules";
-
-    nativeBuildInputs = [
-      writableTmpDirAsHomeHook
-      wasm-pack
-      wasm-bindgen-cli_0_2_108
-      binaryen
-      lld
-    ];
-
-    buildPhase = ''
-      runHook preBuild
-
-      mkdir -p $out/wasm
-      cd src/wasm-modules
-
-      wasm-pack -v build --out-dir $out/wasm/spow --no-pack --out-name spow --features spow
-      wasm-pack -v build --out-dir $out/wasm/md --no-pack --out-name md --features md
-
-      runHook postBuild
-    '';
-
-    dontCargoInstall = true;
-
-    # Skip checks here; they will run in the main package.
-    doCheck = false;
-  };
-
-  frontend = buildNpmPackage {
-    inherit version src;
-    pname = "${pname}-frontend";
-
-    sourceRoot = "${src.name}/frontend";
-
-    patches = [
-      ./0001-build-svelte-files-inside-the-current-directory.patch
-    ];
-
-    patchFlags = [
-      "-p2"
-    ];
-
-    npmDepsHash = "sha256-N/tFwQNWMudFtetIKfirXDvWH3CfRwjdpBcxkXZsVig=";
-
-    preBuild = ''
-      mkdir -p ./src/wasm/
-      cp -r ${wasmModules}/wasm/* ./src/wasm/
-    '';
-  };
-in
-rustPlatform.buildRustPackage (finalAttrs: {
-  inherit
-    pname
-    version
-    src
-    cargoDeps
-    ;
 
   nativeBuildInputs = [
+    binaryen
+    lld
+    nodejs
+    npmHooks.npmConfigHook
     pkg-config
-    perl
+    wasm-bindgen-cli_0_2_130
+    wasm-pack
   ];
 
-  buildInputs = [ rust-jemalloc-sys-unprefixed ];
+  buildInputs = [
+    aws-lc
+    rust-jemalloc-sys-unprefixed
+    sqlite
+    zstd
+  ];
+
+  npmRoot = "frontend";
+
+  npmDeps = fetchNpmDeps {
+    src = "${finalAttrs.src}/frontend";
+    hash = "sha256-nPGCXSOFe0lMYBxHTKTy+3RI7Klbo//vdRVbET6QU/A=";
+  };
+
+  cargoHash = "sha256-T+VIcAlU0Udb24kr9YOmAYuouEbZkW9H5wV6D232tiA=";
+
+  # Fetch the FIDO MDS blob from archive.org as it's otherwise unversioned and heavily ratelimited.
+  fidoMdsBlob = fetchurl {
+    url = "https://web.archive.org/web/20260907230546/https://mds.fidoalliance.org/";
+    hash = "sha256-3bbeK2LzurqZC9MS0JHKUzueoZ2u+MXTyt+1SGCQCn4=";
+  };
 
   preBuild = ''
-    cp -r ${frontend}/lib/node_modules/frontend/dist/templates/html/ templates/html
-    cp -r ${frontend}/lib/node_modules/frontend/dist/static/ static
+    pushd src/wasm-modules
+    wasm-pack build -d ../../frontend/src/wasm/spow --no-pack --out-name spow --features spow
+    wasm-pack build -d ../../frontend/src/wasm/md --no-pack --out-name md --features md
+    popd
+    pushd "$npmRoot"
+    npm run build
+    popd
+    # This is embedded in the release binary, so we build it from the fetched blob.
+    # Tool built with the debug profile to match upstream.
+    cargo run --offline --locked --jobs "$NIX_BUILD_CORES" --profile dev --bin fido-mds-prep -- \
+        --source ${finalAttrs.fidoMdsBlob} --out assets/fido_mds/dataset.bin
   '';
 
   # Tests fail and appear unmaintained upstream.
   doCheck = false;
 
   passthru = {
-    inherit frontend;
-
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--subpackage=frontend"
-      ];
-    };
+    updateScript = nix-update-script { };
   };
 
   meta = {
@@ -125,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/sebadob/rauthy";
     changelog = "https://github.com/sebadob/rauthy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ angelodlfrtr ];
+    maintainers = with lib.maintainers; [
+      angelodlfrtr
+      ungeskriptet
+      asleepyskye
+    ];
   };
 })

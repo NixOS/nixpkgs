@@ -6,14 +6,15 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-server-time";
-  version = "2026.1.26";
+  version = "2.6.0";
   pyproject = true;
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "modelcontextprotocol";
     repo = "servers";
-    tag = finalAttrs.version;
-    hash = "sha256-uULXUEHFZpYm/fmF6PkOFCxS+B+0q3dMveLG+3JHrhk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-fX12VKFA4fdEaUVCnLjgHtPlReTGIoIUZtxE4NNA5uc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/time/";
@@ -32,6 +33,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeCheckInputs = with python3Packages; [
     freezegun
     pytestCheckHook
+    pytest-asyncio
+  ];
+
+  disabledTests = [
+    # AssertionError: the console script is not installed in this venv
+    "test_console_script_boots_over_stdio"
+    "test_console_script_rejects_an_invalid_local_timezone"
   ];
 
   pythonImportsCheck = [ "mcp_server_time" ];
@@ -42,7 +50,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/modelcontextprotocol/servers";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ drupol ];
-    mainProgram = "mcp-server-git";
+    mainProgram = "mcp-server-time";
     platforms = lib.platforms.all;
   };
 })

@@ -3,6 +3,9 @@
 {
   imports = [ ../../../modules/virtualisation/lxc-container.nix ];
 
+  # Non-nesting containers lack the namespaces needed by the Nix build sandbox.
+  system.installer.channel.disableSandbox = lib.mkDefault true;
+
   virtualisation.lxc.templates.nix = {
     enable = true;
     target = "/etc/nixos/incus.nix";
@@ -31,6 +34,9 @@
         ExecStart = "${pkgs.coreutils}/bin/install -m 0644 -D ${configFile} /etc/nixos/configuration.nix";
       };
     };
+
+  # Disable the cloneConfig module. We have our own Service to generate a configuration.nix.
+  installer.cloneConfig = false;
 
   networking = {
     dhcpcd.enable = false;

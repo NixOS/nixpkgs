@@ -30,14 +30,17 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "famistudio";
-  version = "4.5.0";
+  version = "4.5.4";
 
   src = fetchFromGitHub {
     owner = "BleuBleu";
     repo = "FamiStudio";
     tag = finalAttrs.version;
-    hash = "sha256-Yvbb8f3bFnSiC6AcYuczwPZhU7FZpqpB9YEd52brXtw=";
+    hash = "sha256-FfDOR5NnGw+hvdlQ3p6YBSaqyJiuqX9UmKrWFyqCb3M=";
   };
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   postPatch =
     let

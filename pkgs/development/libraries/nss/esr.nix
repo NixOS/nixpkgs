@@ -1,6 +1,6 @@
 import ./generic.nix {
-  version = "3.112.3";
-  hash = "sha256-1gOfP3HM1irGuJ+ln6n1toJC46+K5Z7pGm26vSryU7M=";
+  version = "3.125.1";
+  hash = "sha256-wDS74N0i3+easINZb2uq7FbcgrxXhUee5BLJlTTgEk8=";
   filename = "esr.nix";
-  versionRegex = "NSS_(3)_(112)(?:_(\\d+))?_RTM";
+  versionRegex = "NSS_(3)_(125)(?:_(\\d+))?_RTM";
 }

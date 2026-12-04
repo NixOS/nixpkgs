@@ -4,68 +4,75 @@ rec {
   amber = fetchFromGitHub {
     owner = "google";
     repo = "amber";
-    rev = "9482448393f3f1f75067cc6ba8ad77fda48691c6";
-    hash = "sha256-NiJkSvmo/AvtDCJtbWzIvaDy1DqhUvASxznosM2XS3M=";
+    rev = "c9f1e2871ccbb0b0564c4a33e359801144f6b7c1";
+    hash = "sha256-Fa9zWl9BvQaroAjg5aL1CTPsp3yzxKTV7bjuhQV8t+8=";
   };
 
   glslang = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "glslang";
-    rev = "7a47e2531cb334982b2a2dd8513dca0a3de4373d";
-    hash = "sha256-BXfe5SgjPy5a+FJh4KIe5kwvKVBvo773OfIZpOsDBLo=";
+    rev = "2ff6f609379ce43c4291c732cf6a19dd2461a680";
+    hash = "sha256-sctbgPFzMiIrsQ4f2NxesGd57U5IxU3cHUnUtGi9+Wk=";
   };
 
   jsoncpp = fetchFromGitHub {
     owner = "open-source-parsers";
     repo = "jsoncpp";
-    rev = "9059f5cad030ba11d37818847443a53918c327b1";
-    hash = "sha256-m0tz8w8HbtDitx3Qkn3Rxj/XhASiJVkThdeBxIwv3WI=";
+    rev = "89e2973c754a9c02a49974d839779b151e95afd6";
+    hash = "sha256-3msc3B8NyF8PUlNaAHdUDfCpcUmz8JVW2X58USJ5HRw=";
   };
 
   spirv-headers = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "SPIRV-Headers";
-    rev = "b824a462d4256d720bebb40e78b9eb8f78bbb305";
-    hash = "sha256-HjJjMuqTrYv5LUOWcexzPHb8nhOT4duooDAhDsd44Zo=";
+    rev = "cb42dec3830d3ac67fa449ecdc0c0f73d5e74498";
+    hash = "sha256-hZ2+H9M55rdvu/MZrrOsZCUXDWbLMDMHyUjDWz/1L7I=";
   };
 
   spirv-tools = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "SPIRV-Tools";
-    rev = "8a67272ca6c266b21dd0a9548471756a237ebbef";
-    hash = "sha256-VLiIcVNlE7GhquAsEhPLYuBSNOAvhGIjR4zJ1QlPqvI=";
+    rev = "1d0401cd2b68ae34cda9ff625bedd1be4ed6214a";
+    hash = "sha256-4kbPbbhTk5Ao6HBiCmEn7LBk1/3Yv2Hqp4HzNA1NbgY=";
   };
 
   video_generator = fetchFromGitHub {
     owner = "Igalia";
     repo = "video_generator";
-    rev = "426300e12a5cc5d4676807039a1be237a2b68187";
-    hash = "sha256-zdYYpX3hed7i5onY7c60LnM/e6PLa3VdrhXTV9oSlvg=";
+    rev = "v0.1.1";
+    hash = "sha256-1Cz74OverbR08zak121viJtExX4UqNIxYGeH2cy1zdA=";
   };
 
   vulkan-docs = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Docs";
-    rev = "60a4ad187cf3be4ede658f0fae7dd392192a314b";
-    hash = "sha256-x/ijivXfzDRP6eCWF4rkL6MBiiIITh8vzcTuXQwbHlE=";
+    rev = "01aaacd99480487bf63830959513c5ca8ceb996d";
+    hash = "sha256-kqtByJUk58MtEAmS6PV2JGNP1w1+l3dKaDoTwhFETJQ=";
   };
 
   vulkan-validationlayers = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-ValidationLayers";
-    rev = "0a11cf1257471c22b9e7d620ab48057fb2f53cf9";
-    hash = "sha256-Qhi+xjFpuL/bQcHqmY8vSZXVf8xuJbrF+0QfgL3120k=";
+    rev = "1a06355117c974d9d8034e27e08e45f96b80b24f";
+    hash = "sha256-rlvvtOI7OzOdFgTp0ij4KX54apnxZFNmj8mijw14tvA=";
   };
 
   vulkan-video-samples = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Video-Samples";
-    rev = "v0.3.9";
-    hash = "sha256-SyW/OzDGPdRPYGG7jgFMp8AkvpZq8Yi/7QZKZugXKho=";
+    rev = "a193f6496760d69afcd39eab4ae63bf32ec8b5e1";
+    hash = "sha256-nb/CXEw1oBy8pZMQqvmTwSjHjO7vr9DK98dO748ykTY=";
+  };
+
+  vulkansc-pcutil = fetchFromGitHub {
+    owner = "KhronosGroup";
+    repo = "VulkanSC-pcutil";
+    rev = "f67d9e8e1c04f179ebeb837d21ab06192ad43fa0";
+    hash = "sha256-INdsOxFvN9qjYFkUlhOtqNPGf8mROya8F6AgdgSKBR0=";
   };
 
   prePatch = ''
-    mkdir -p external/amber external/glslang external/jsoncpp external/spirv-headers external/spirv-tools external/video_generator external/vulkan-docs external/vulkan-validationlayers external/vulkan-video-samples
+    mkdir -p external/amber external/glslang external/jsoncpp external/spirv-headers external/spirv-tools external/video_generator external/vulkan-docs external/vulkan-validationlayers external/vulkan-video-samples external/vulkansc-pcutil
 
     cp -r ${amber} external/amber/src
     cp -r ${glslang} external/glslang/src
@@ -76,5 +83,6 @@ rec {
     cp -r ${vulkan-docs} external/vulkan-docs/src
     cp -r ${vulkan-validationlayers} external/vulkan-validationlayers/src
     cp -r ${vulkan-video-samples} external/vulkan-video-samples/src
+    cp -r ${vulkansc-pcutil} external/vulkansc-pcutil/src
   '';
 }

@@ -3,28 +3,32 @@
   meta,
   python3Packages,
   fetchFromGitHub,
+  gettext,
   gobject-introspection,
-  libappindicator-gtk3,
+  libappindicator,
   libayatana-appindicator,
   libnotify,
   wrapGAppsHook4,
   writableTmpDirAsHomeHook,
   nix-update-script,
   withIndicator ? true,
+  withSplitTunneling ? false,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "proton-vpn";
-  version = "4.15.2";
+  version = "4.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "proton-vpn-gtk-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-spxlYITDo2TZp4Qv47/HmiIaGU07THZXLG5cFIFZrow=";
+    hash = "sha256-r3vJSDZGCXVQlls0Wxjix7aMiTJ9l6EfwRlpMbJVing=";
   };
 
   nativeBuildInputs = [
+    # Compiles the application's .po translation files
+    gettext
     # Needed for the NM namespace
     gobject-introspection
     wrapGAppsHook4
@@ -35,7 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ]
   ++ lib.optionals withIndicator [
     # Adds AppIndicator3 namespace
-    libappindicator-gtk3
+    libappindicator
     # Adds AyatanaAppIndicator3 namespace
     libayatana-appindicator
   ];
@@ -44,16 +48,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
     setuptools
   ];
 
-  dependencies = with python3Packages; [
-    dbus-python
-    packaging
-    proton-core
-    proton-keyring-linux
-    proton-vpn-api-core
-    proton-vpn-local-agent
-    pycairo
-    pygobject3
-  ];
+  dependencies =
+    with python3Packages;
+    [
+      dbus-python
+      distro
+      packaging
+      proton-core
+      proton-keyring-linux
+      proton-vpn-api-core
+      requests
+      pycairo
+      pygobject3
+    ]
+    ++ lib.optionals withSplitTunneling [
+      proton-vpn-daemon
+    ];
 
   dontWrapGApps = true;
 
@@ -62,12 +72,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   postInstall = ''
-    mkdir -p $out/share/{applications,pixmaps}
+    mkdir -p $out/share/applications
 
     # Fix the desktop file to correctly identify the wrapped app and show the icon during runtime
     substitute ${finalAttrs.src}/rpmbuild/SOURCES/proton.vpn.app.gtk.desktop $out/share/applications/proton.vpn.app.gtk.desktop \
       --replace-fail "StartupWMClass=protonvpn-app" "StartupWMClass=.protonvpn-app-wrapped"
-    install -Dm 644 ${finalAttrs.src}/rpmbuild/SOURCES/proton-vpn-logo.svg $out/share/pixmaps
+    install -Dm444 ${finalAttrs.src}/rpmbuild/SOURCES/proton-vpn-logo.svg -t $out/share/icons/hicolor/scalable/apps
   '';
 
   preCheck = ''
@@ -83,8 +93,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ]);
 
   disabledTestPaths = [
+    # Segmentation fault while creating GTK demo screens in a headless build
+    "tests/unit/demo"
     # Segmentation fault during widgets tests
     "tests/unit/widgets"
+    # Segmentation fault during GObject signal test
+    "tests/unit/utils/test_safe_signal_connect.py"
+    # Creates GTK widgets and segfaults without a display
+    "tests/unit/utils/test_entry.py"
+    "tests/unit/utils/test_window.py"
+    "tests/unit/test_dark_colour_scheme.py"
+  ];
+
+  disabledTests = [
+    # Requires a GDK display to register stylesheets.
+    "test_high_contrast_toggle"
   ];
 
   passthru.updateScript = nix-update-script { };

@@ -8,7 +8,6 @@
   setuptools,
 
   # dependencies
-  audioread,
   decorator,
   joblib,
   lazy-loader,
@@ -21,12 +20,8 @@
   scipy,
   soundfile,
   soxr,
-  standard-aifc,
-  standard-sunau,
-  typing-extensions,
 
   # tests
-  ffmpeg-headless,
   packaging,
   pytest-cov-stub,
   pytest-mpl,
@@ -34,12 +29,11 @@
   resampy,
   samplerate,
   writableTmpDirAsHomeHook,
-  pythonAtLeast,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "librosa";
-  version = "0.11.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -47,18 +41,12 @@ buildPythonPackage (finalAttrs: {
     repo = "librosa";
     tag = finalAttrs.version;
     fetchSubmodules = true; # for test data
-    hash = "sha256-T58J/Gi3tHzelr4enbYJi1KmO46QxE5Zlhkc0+EgvRg=";
+    hash = "sha256-A3Pc33UMegFFe30H3J35+t5yKoVRGRV74VoWVUBDmy0=";
   };
-
-  patches = [
-    # <https://github.com/librosa/librosa/pull/1977>
-    ./fix-with-numba-0.62.0.patch
-  ];
 
   build-system = [ setuptools ];
 
   dependencies = [
-    audioread
     decorator
     joblib
     lazy-loader
@@ -70,18 +58,14 @@ buildPythonPackage (finalAttrs: {
     scipy
     soundfile
     soxr
-    standard-aifc
-    standard-sunau
-    typing-extensions
   ];
 
-  optional-dependencies.matplotlib = [ matplotlib ];
+  optional-dependencies.display = [ matplotlib ];
 
   # check that import works, this allows to capture errors like https://github.com/librosa/librosa/issues/1160
   pythonImportsCheck = [ "librosa" ];
 
   nativeCheckInputs = [
-    ffmpeg-headless
     packaging
     pytest-cov-stub
     pytest-mpl
@@ -90,30 +74,19 @@ buildPythonPackage (finalAttrs: {
     samplerate
     writableTmpDirAsHomeHook
   ]
-  ++ finalAttrs.passthru.optional-dependencies.matplotlib;
+  ++ finalAttrs.passthru.optional-dependencies.display;
 
   disabledTests = [
     # requires network access
+    "test_cite_badversion"
+    "test_cite_released"
+    "test_cite_unreleased"
     "test_example"
     "test_example_info"
     "test_load_resample"
-    "test_cite_released"
-    "test_cite_badversion"
-    "test_cite_unreleased"
+    "test_loadx"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # crashing the python interpreter
-    "test_unknown_time_unit"
-    "test_unknown_wavaxis"
-    "test_waveshow_unknown_wavaxis"
-    "test_waveshow_bad_maxpoints"
-    "test_waveshow_deladaptor"
-    "test_waveshow_disconnect"
-    "test_unknown_axis"
-    "test_axis_bound_warning"
-    "test_auto_aspect"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
     # AssertionError (numerical comparison fails)
     "test_beat_track_multi"
     "test_beat_track_multi_bpm_vector"
@@ -128,13 +101,7 @@ buildPythonPackage (finalAttrs: {
     "test_istft_multi"
     "test_pitch_shift_multi"
     "test_time_stretch_multi"
-  ]
-  ++ lib.optionals (pythonAtLeast "3.14") [
-    # ValueError: cannot resize an array that references or is referenced
-    "test_resample_mono"
     "test_resample_multichannel"
-    "test_resample_scale"
-    "test_resample_stereo"
   ];
 
   meta = {

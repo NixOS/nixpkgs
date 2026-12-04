@@ -2,6 +2,7 @@
   pname,
   version,
   src,
+  cargoPatches,
   meta,
 
   pnpm-hash,
@@ -13,10 +14,11 @@
   moreutils,
   nodejs,
   pkg-config,
-  pnpm_9,
+  pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
 
+  aws-lc,
   glib,
   kdePackages,
   libayatana-appindicator,
@@ -26,7 +28,12 @@
   webkitgtk_4_1,
 }:
 rustPlatform.buildRustPackage {
-  inherit version src meta;
+  inherit
+    version
+    src
+    meta
+    cargoPatches
+    ;
   pname = "${pname}-unwrapped";
 
   cargoHash = vendor-hash;
@@ -37,8 +44,8 @@ rustPlatform.buildRustPackage {
       version
       src
       ;
-    pnpm = pnpm_9;
-    fetcherVersion = 3;
+    pnpm = pnpm_11;
+    fetcherVersion = 4;
     hash = pnpm-hash;
   };
 
@@ -64,9 +71,7 @@ rustPlatform.buildRustPackage {
 
     substituteInPlace $cargoDepsCopy/*/sysproxy-*/src/linux.rs \
       --replace-fail '"gsettings"' '"${glib.bin}/bin/gsettings"' \
-      --replace-fail '"kreadconfig5"' '"${libsForQt5.kconfig}/bin/kreadconfig5"' \
       --replace-fail '"kreadconfig6"' '"${kdePackages.kconfig}/bin/kreadconfig6"' \
-      --replace-fail '"kwriteconfig5"' '"${libsForQt5.kconfig}/bin/kwriteconfig5"' \
       --replace-fail '"kwriteconfig6"' '"${kdePackages.kconfig}/bin/kwriteconfig6"'
 
     # this file tries to override the linker used when compiling for certain platforms
@@ -89,10 +94,11 @@ rustPlatform.buildRustPackage {
     nodejs
     pkg-config
     pnpmConfigHook
-    pnpm_9
+    pnpm_11
   ];
 
   buildInputs = [
+    aws-lc
     libayatana-appindicator
     libsoup_3
     openssl

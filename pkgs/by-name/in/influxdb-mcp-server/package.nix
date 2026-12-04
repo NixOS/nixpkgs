@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "influxdb-mcp-server";
-  version = "0.2.0";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "idoru";
     repo = "influxdb-mcp-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9JDEAKCgEyhnWxYLomnYU/mazBnDsbb2va9x+cIsgOQ=";
+    hash = "sha256-FGIN5nJToLjeZBCkfCVwvgaFQRN4CMX4PBiahYyRdiE=";
   };
 
-  npmDepsHash = "sha256-83jchkTARy4DxuQmBd5VorWrrQrQccq9lIggAQSk2yE=";
+  npmDepsHash = "sha256-URhgF0qJodjqfU19PQL2+B2FIFmzt5G+zUg4x74Ncf8=";
 
   dontNpmBuild = true;
 

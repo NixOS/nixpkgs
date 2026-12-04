@@ -34,6 +34,11 @@ in
       defaultText = lib.literalExpression "config.programs.fish.enable";
     };
 
+    enableNushellIntegration = lib.mkEnableOption "Nushell integration" // {
+      default = config.programs.nushell.enable;
+      defaultText = lib.literalExpression "config.programs.nushell.enable";
+    };
+
     flags = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
@@ -60,7 +65,7 @@ in
       description = ''
         Configuration written to {file}`/etc/atuin/config.toml`.
 
-        See <https://docs.atuin.sh/configuration/config/> for the full list
+        See <https://docs.atuin.sh/latest/configuration/config/> for the full list
         of options.
       '';
     };
@@ -99,7 +104,7 @@ in
         {file}`/etc/atuin/themes/theme-name.toml`
         where the name of each attribute is the theme-name
 
-        See <https://docs.atuin.sh/guide/theming/> for the full list
+        See <https://docs.atuin.sh/latest/guide/theming/> for the full list
         of options.
       '';
       default = { };
@@ -125,9 +130,9 @@ in
     environment.variables.ATUIN_CONFIG_DIR = "/etc/atuin";
 
     environment.etc = lib.mkMerge [
-      (lib.mkIf (cfg.settings != { }) {
+      {
         "atuin/config.toml".source = settingsFile;
-      })
+      }
 
       (lib.mkIf (cfg.themes != { }) (
         builtins.mapAttrs' (
@@ -159,6 +164,15 @@ in
 
     programs.fish.interactiveShellInit = lib.mkIf cfg.enableFishIntegration ''
       ${lib.getExe cfg.package} init fish ${escapeShellArgs cfg.flags} | source
+    '';
+
+    programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
+      source ${
+        pkgs.runCommand "atuin-nushell-config.nu" { nativeBuildInputs = [ pkgs.writableTmpDirAsHomeHook ]; }
+          ''
+            ${lib.getExe cfg.package} init nu ${escapeShellArgs cfg.flags} > "$out"
+          ''
+      }
     '';
 
     systemd = lib.mkIf (cfg.daemon.enable && pkgs.stdenv.hostPlatform.isLinux) {

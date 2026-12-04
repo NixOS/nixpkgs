@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "yangson";
-  version = "1.7.3";
+  version = "1.7.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CZ-NIC";
     repo = "yangson";
     tag = version;
-    hash = "sha256-C+Ixp3a/90e+umLfqsb5wOJT2XENuu0u9KcsP0VaoSw=";
+    hash = "sha256-otvKjMsH2A4Zxs1ZeafTSDNUroSmxzOhw8P+V13uN88=";
   };
 
   build-system = [ poetry-core ];
@@ -40,10 +40,7 @@ buildPythonPackage rec {
     description = "Library for working with data modelled in YANG";
     mainProgram = "yangson";
     homepage = "https://github.com/CZ-NIC/yangson";
-    license = with lib.licenses; [
-      gpl3Plus
-      lgpl3Plus
-    ];
+    license = lib.licenses.lgpl3Plus;
     maintainers = [ ];
   };
 }

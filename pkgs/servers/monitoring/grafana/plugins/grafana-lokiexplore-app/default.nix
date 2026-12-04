@@ -2,12 +2,10 @@
 
 grafanaPlugin {
   pname = "grafana-lokiexplore-app";
-  version = "2.0.3";
-  zipHash = "sha256-K57ynUi6kRZIMaZD9rMa7aToue75fHAQBFPJLF1cy3o=";
+  inherit (lib.importTOML ./sources.toml) version packages;
   meta = {
     description = "Browse Loki logs without the need for writing complex queries";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ lpostula ];
-    platforms = lib.platforms.unix;
   };
 }

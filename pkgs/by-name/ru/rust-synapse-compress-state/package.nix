@@ -1,11 +1,11 @@
 {
   lib,
-  stdenv,
   rustPlatform,
   python3,
   fetchFromGitHub,
   pkg-config,
   openssl,
+  rust-jemalloc-sys,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -33,10 +33,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    rust-jemalloc-sys
+  ];
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Tool to compress some state in a Synapse instance's database";
     homepage = "https://github.com/matrix-org/rust-synapse-compress-state";
     license = lib.licenses.asl20;

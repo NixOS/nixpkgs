@@ -1,10 +1,10 @@
 {
-  "release": "9.0.15",
+  "release": "9.0.23",
   "channel": "9.0",
-  "tag": "v9.0.116",
-  "sdkVersion": "9.0.116",
-  "runtimeVersion": "9.0.15",
-  "aspNetCoreVersion": "9.0.15",
+  "tag": "v9.0.124",
+  "sdkVersion": "9.0.124",
+  "runtimeVersion": "9.0.23",
+  "aspNetCoreVersion": "9.0.23",
   "sourceRepository": "https://github.com/dotnet/dotnet",
-  "sourceVersion": "aa545e77b216cb34bf86c4aa81aabd759d854bd0"
+  "sourceVersion": "f4699d9235cca50083406eeedc5970410d905b25"
 }

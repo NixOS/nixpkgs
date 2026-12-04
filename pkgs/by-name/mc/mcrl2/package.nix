@@ -12,23 +12,23 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "202507";
+  version = "202607";
   build_nr = "0";
   pname = "mcrl2";
 
   src = fetchurl {
     url = "https://www.mcrl2.org/download/release/mcrl2-${version}.${build_nr}.tar.gz";
-    hash = "sha256-Ur7GGXbYvVmrEUq/CTRyuVNLDHKfFrYHJibo0JvYhyM=";
+    hash = "sha256-s1kOKEWiTvChp+nPUf06I2bpoH7zQY4UonG+5QbS4ok=";
   };
 
-  postInstall = lib.optional stdenv.hostPlatform.isDarwin ''
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir $out/Applications
     mv $out/mCRL2.app $out/Applications
     mkdir $out/bin
     makeWrapper "$out/Applications/mCRL2.app/Contents/MacOS/mCRL2" "$out/bin/mcrl2ide"
   '';
 
-  postFixup = lib.optional stdenv.hostPlatform.isDarwin ''
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
     APP_DIR="$out/Applications/mCRL2.app/Contents"
     find "$APP_DIR/lib" -name "*.dylib" | while read lib; do
       install_name_tool -id "@rpath/$(basename "$lib")" "$lib" || true
@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
     qt6.qtbase
     boost
   ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin [ makeWrapper ];
+  ++ lib.optional stdenv.hostPlatform.isDarwin makeWrapper;
 
   dontWrapQtApps = true;
 

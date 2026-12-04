@@ -19,13 +19,11 @@
 
 buildDunePackage (finalAttrs: {
   pname = "caqti";
-  version = "2.2.4";
-
-  minimalOCamlVersion = "4.08";
+  version = "3.1.0";
 
   src = fetchurl {
     url = "https://github.com/paurkedal/ocaml-caqti/releases/download/v${finalAttrs.version}/caqti-v${finalAttrs.version}.tbz";
-    hash = "sha256-uOpDKCAVTsCVEyxPeyRLBs2FU+CyA1GFuETZxPMK+Ls=";
+    hash = "sha256-Q8/X1BYnviaUSdHxfElih20rOD0S/owFdODgeqPZUkM=";
   };
 
   buildInputs = [ dune-site ];

@@ -9,17 +9,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-sendxmpp";
-  version = "0.15.5";
+  version = "0.17.1";
 
   src = fetchFromGitLab {
     domain = "salsa.debian.org";
     owner = "mdosch";
     repo = "go-sendxmpp";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-uOJ7pI+6ETjb0iRMM3XDeztXHjxNQlU05ODTiBi72LY=";
+    tag = "v${finalAttrs.version}+build2";
+    hash = "sha256-MDZvZsJGdz7yJIp6Dn5hpfe5cjY+wX1OegrUo7CPXJw=";
   };
 
-  vendorHash = "sha256-tt70h/JG8t9tbhqJoPu0KPVJ8ZbNKq0h7oLfiPAL4jg=";
+  vendorHash = "sha256-6LD3C9kh/MpqfV2ti9yLB6hGrYkYX+piqxFzmWzLwL0=";
 
   passthru = {
     tests = { inherit (nixosTests) ejabberd prosody; };

@@ -1,21 +1,26 @@
 {
   lib,
   fetchFromCodeberg,
+  installShellFiles,
   rustPlatform,
   versionCheckHook,
+  withRuntimeRules ? true,
+  withRequestAi ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pay-respects";
-  version = "0.8.5";
+  version = "0.9.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "iff";
     repo = "pay-respects";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rI4cikbZ+J6SSs5l2WroM6862yDe8IFDqpmAV4Od5ng=";
+    hash = "sha256-bFPYpAl1wf+0wFLdcl5aQOTyLxgUV8y6LJdfO/37wns=";
   };
 
-  cargoHash = "sha256-IQMB5bYvP/1u6FItZ34GYkMBe1fVao5CK2OPGaikIbk=";
+  cargoHash = "sha256-HiZci2m+0qzFbp4HN+WwxohJfSHWo2xSw5N35y7aWso=";
 
   env = {
     _DEF_PR_AI_API_KEY = "";
@@ -24,15 +29,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoBuildFlags = [
-    "-p pay-respects"
-    "-p pay-respects-module-runtime-rules"
-    "-p pay-respects-module-request-ai"
-  ];
+    "--package=pay-respects"
+  ]
+  ++ lib.optional withRuntimeRules "--package=pay-respects-module-runtime-rules"
+  ++ lib.optional withRequestAi "--package=pay-respects-module-request-ai";
   cargoTestFlags = [
-    "-p pay-respects"
-    "-p pay-respects-module-runtime-rules"
-    "-p pay-respects-module-request-ai"
-  ];
+    "--package=pay-respects"
+  ]
+  ++ lib.optional withRuntimeRules "--package=pay-respects-module-runtime-rules"
+  ++ lib.optional withRequestAi "--package=pay-respects-module-request-ai";
+
+  nativeBuildInputs = [ installShellFiles ];
+
+  postInstall = ''
+    installManPage man/*
+  '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

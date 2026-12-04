@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "obs-cmd";
-  version = "0.31.3";
+  version = "1.0.4";
 
   src = fetchFromGitHub {
     owner = "grigio";
     repo = "obs-cmd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YJgZ9AhQkr5/AyqJ35czGPi5kdUM9V7o32pmx89r1bc=";
+    hash = "sha256-5WnlaCOm3ttZ0+xNCuR9AfiNytDnz1j+HcgGUZBYzqM=";
   };
 
-  cargoHash = "sha256-cjoNIAHhk9VCW/MWwBTA2pMOuS47gk+qVkIXNUcEWxs=";
+  cargoHash = "sha256-qOZoHzymPvbOIhIQz1TuH7wKHsL2ZJjJcnqYb3Roxrc=";
 
   meta = {
     description = "Minimal CLI to control OBS Studio via obs-websocket";

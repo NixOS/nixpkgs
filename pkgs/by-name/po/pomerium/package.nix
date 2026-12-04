@@ -1,11 +1,13 @@
 {
-  buildGoModule,
+  buildGo127Module,
   buildNpmPackage,
+  callPackage,
   fetchFromGitHub,
+  jq,
   lib,
-  envoy,
   nixosTests,
   pomerium-cli,
+  stdenv,
 }:
 
 let
@@ -15,25 +17,47 @@ let
     id
     mapAttrsToList
     ;
-in
-buildGoModule rec {
-  pname = "pomerium";
-  version = "0.32.4";
+
+  pomerium-envoy = callPackage ./pomerium-envoy.nix { };
+
+  version = "0.34.2";
   src = fetchFromGitHub {
     owner = "pomerium";
     repo = "pomerium";
     rev = "v${version}";
-    hash = "sha256-XTj0ZLPRe8I3a5be0oRTxRUuT2wHnbsms7wIvLUg9ms=";
+    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
   };
+  vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
 
-  vendorHash = "sha256-EYXmeS4jtueI9FwVQdMlsYX3CSRGH9Dft0Syf88nf7o=";
+  # Needed because buildGoModule does not support go workspaces yet.
+  # We use Go's workspace vendor command.
+  overrideModAttrs = _: {
+    buildPhase = ''
+      runHook preBuild
+
+      go work vendor -e -v
+
+      runHook postBuild
+    '';
+  };
+in
+buildGo127Module (finalAttrs: {
+  pname = "pomerium";
+  inherit
+    src
+    version
+    vendorHash
+    overrideModAttrs
+    ;
+
+  nativeBuildInputs = [ jq ];
 
   ui = buildNpmPackage {
     pname = "pomerium-ui";
-    inherit version;
-    src = "${src}/ui";
+    inherit (finalAttrs) version;
+    src = "${finalAttrs.src}/ui";
 
-    npmDepsHash = "sha256-2fzINp3LBPHPJlzJnUggPWUZHrjuX9TYPD2XvioonSw=";
+    npmDepsHash = "sha256-JdoPbA7FohM/siodHW9byymL9LRNu4iuNbVYB/i4bDo=";
 
     installPhase = ''
       runHook preInstall
@@ -46,23 +70,15 @@ buildGoModule rec {
     "cmd/pomerium"
   ];
 
-  # patch pomerium to allow use of external envoy
-  patches = [
-    ./0001-envoy-allow-specification-of-external-binary.patch
-  ];
-
   ldflags =
     let
       # Set a variety of useful meta variables for stamping the build with.
       setVars = {
         "github.com/pomerium/pomerium/internal/version" = {
-          Version = "v${version}";
+          Version = "v${finalAttrs.version}";
           BuildMeta = "nixpkgs";
           ProjectName = "pomerium";
           ProjectURL = "github.com/pomerium/pomerium";
-        };
-        "github.com/pomerium/pomerium/pkg/envoy" = {
-          OverrideEnvoyPath = "${envoy}/bin/envoy";
         };
       };
       concatStringsSpace = list: concatStringsSep " " list;
@@ -79,28 +95,35 @@ buildGoModule rec {
     ];
 
   preBuild = ''
-    # Replace embedded envoy with nothing.
-    # We set OverrideEnvoyPath above, so rawBinary should never get looked at
-    # but we still need to set a checksum/version.
-    rm pkg/envoy/files/files_{darwin,linux}*.go
-    cat <<EOF >pkg/envoy/files/files_external.go
-    package files
+    # Verify pomerium-envoy.nix matches the envoy-custom revision pinned in go.mod.
+    goModEnvoyRev=$(sed -n 's|.*github.com/pomerium/envoy-custom .*-\([0-9a-f]\{12\}\)$|\1|p' go.mod)
+    if [[ -z "$goModEnvoyRev" || "${pomerium-envoy.src.rev}" != "$goModEnvoyRev"* ]]; then
+      echo "ERROR: go.mod references pomerium/envoy-custom rev '$goModEnvoyRev', but pomerium-envoy.nix is at '${pomerium-envoy.src.rev}'; run pomerium/updater.sh" >&2
+      exit 1
+    fi
 
-    import _ "embed" // embed
-
-    var rawBinary []byte
-
-    //go:embed envoy.sha256
-    var rawChecksum string
-
-    //go:embed envoy.version
-    var rawVersion string
-    EOF
-    sha256sum '${envoy}/bin/envoy' > pkg/envoy/files/envoy.sha256
-    echo '${envoy.version}' > pkg/envoy/files/envoy.version
+    # Insert embedded envoy built from source.
+    envoyFile="envoy-${stdenv.hostPlatform.go.GOOS}-${stdenv.hostPlatform.go.GOARCH}"
+    cp "${lib.getExe pomerium-envoy}" "pkg/envoy/files/$envoyFile"
+    jq -n \
+      --arg filename "$envoyFile" \
+      --argjson size "$(stat -c %s "pkg/envoy/files/$envoyFile")" \
+      --arg digest "sha256:$(sha256sum "pkg/envoy/files/$envoyFile" | cut -f1 -d' ')" \
+      --arg version "${pomerium-envoy.version}" \
+      --arg rev "${pomerium-envoy.src.rev}" \
+      '{
+        filename: $filename,
+        size: $size,
+        digest: $digest,
+        version: $version,
+        labels: {
+          BUILD_SCM_REMOTE: "https://github.com/pomerium/envoy-custom.git",
+          BUILD_SCM_REVISION: $rev
+        }
+      }' > "pkg/envoy/files/$envoyFile.lock"
 
     # put the built UI files where they will be picked up as part of binary build
-    cp -r ${ui}/* ui/dist
+    cp -r ${finalAttrs.ui}/* ui/dist
   '';
 
   installPhase = ''
@@ -108,6 +131,7 @@ buildGoModule rec {
   '';
 
   passthru = {
+    envoy = pomerium-envoy;
     tests = {
       inherit (nixosTests) pomerium;
       inherit pomerium-cli;
@@ -129,4 +153,4 @@ buildGoModule rec {
       "aarch64-linux"
     ];
   };
-}
+})

@@ -9,7 +9,7 @@
   wrapGAppsHook4,
   appstream-glib,
   desktop-file-utils,
-  librsvg,
+  fvs2,
   gtk4,
   gtksourceview5,
   libadwaita,
@@ -24,21 +24,28 @@
   gamescope,
   mangohud,
   vkbasalt-cli,
+  vulkan-tools,
   vmtouch,
-  libportal,
+  libportal-gtk4,
+  libsecret,
+  obs-studio-plugins,
+  libxml2,
+  umu-launcher,
   nix-update-script,
   removeWarningPopup ? false,
+  withObsVkCapture ? false,
+  withLsfgVk ? false,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "bottles-unwrapped";
-  version = "63.2";
+  version = "67.7";
 
   src = fetchFromGitHub {
     owner = "bottlesdevs";
     repo = "bottles";
     tag = finalAttrs.version;
-    hash = "sha256-cBqKUf96BLYyVD8onkvejL7pcxYrVCnhjhhT9FSwuNo=";
+    hash = "sha256-jSN+Nr22hykkOi1jXJjwQ5oNO9xHWUkc4RWB5rlsNmw=";
   };
 
   patches = [
@@ -65,14 +72,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
     gtk4 # gtk4-update-icon-cache
     appstream-glib
     desktop-file-utils
+    libxml2
   ];
 
   buildInputs = [
-    librsvg
     gtk4
     gtksourceview5
     libadwaita
-    libportal
+    libportal-gtk4
+    libsecret
   ];
 
   propagatedBuildInputs =
@@ -86,7 +94,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
       icoextract
       patool
       pathvalidate
-      fvs
       orjson
       pycairo
       pygobject3
@@ -96,6 +103,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       certifi
       pefile
       yara-python
+      pysocks
     ]
     ++ [
       cabextract
@@ -103,17 +111,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
       xdpyinfo
       imagemagick
       vkbasalt-cli
+      vulkan-tools
 
       gamemode
       gamescope
       mangohud
       vmtouch
+      fvs2
+      umu-launcher
 
       # Undocumented (subprocess.Popen())
       lsb-release
       pciutils
       procps
-    ];
+    ]
+    ++ lib.optional withObsVkCapture obs-studio-plugins.obs-vkcapture;
 
   pyproject = false;
   dontWrapGApps = true; # prevent double wrapping

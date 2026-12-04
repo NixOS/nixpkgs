@@ -8,13 +8,13 @@
 }:
 
 let
-  version = "20250730";
+  version = "20261106";
 
   src = fetchFromGitHub {
     owner = "aajanki";
     repo = "yle-dl";
     tag = "releases/${version}";
-    hash = "sha256-85Dj+r6heusvT3+y3SNYBBa5h/tje0G4XHmfJpCwkMY=";
+    hash = "sha256-P3LI4rhk8LbimqycC+xEF7GuUY5C3qlhcs6xDZkZrU0=";
   };
 in
 python3Packages.buildPythonApplication {

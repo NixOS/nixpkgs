@@ -10,10 +10,10 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "igv";
-  version = "2.19.7";
+  version = "2.19.9";
   src = fetchzip {
     url = "https://data.broadinstitute.org/igv/projects/downloads/${lib.versions.majorMinor finalAttrs.version}/IGV_${finalAttrs.version}.zip";
-    sha256 = "sha256-IkzaQAM+s1boEKo/3ShtbUhihrhxLQCTz8/0lzAyYJA=";
+    sha256 = "sha256-ZOHhNA/IOUayawlUo4KBT2uVIlCqpuqYh5mexX2VsLo=";
   };
 
   installPhase = ''

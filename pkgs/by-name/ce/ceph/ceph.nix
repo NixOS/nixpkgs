@@ -66,7 +66,7 @@
   # Optional Dependencies
   curl,
   expat,
-  fuse,
+  fuse3,
   libatomic_ops,
   libedit,
   libs3,
@@ -106,7 +106,7 @@ let
   optYasm = shouldUsePkg yasm;
   optExpat = shouldUsePkg expat;
   optCurl = shouldUsePkg curl;
-  optFuse = shouldUsePkg fuse;
+  optFuse = shouldUsePkg fuse3;
   optLibedit = shouldUsePkg libedit;
   optLibatomic_ops = shouldUsePkg libatomic_ops;
   optLibs3 = shouldUsePkg libs3;
@@ -158,7 +158,6 @@ stdenv.mkDerivation {
     git
     makeWrapper
     libtool # used e.g. for `qatlib_ext`
-    nasm
     pkg-config
     ceph-python-env
     ceph-python-env.pkgs.python # for the toPythonPath function
@@ -168,6 +167,9 @@ stdenv.mkDerivation {
     # for building docs/man-pages presumably
     doxygen
     graphviz
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isx86 [
+    nasm
   ];
 
   buildInputs =
@@ -393,10 +395,9 @@ stdenv.mkDerivation {
     pythonEnv = ceph-python-env;
     tests = {
       inherit (nixosTests)
-        ceph-multi-node
-        ceph-single-node
+        ceph-multi-node-bluestore
+        ceph-multi-node-bluestore-cephfs
         ceph-single-node-bluestore
-        ceph-single-node-bluestore-dmcrypt
         ;
     };
   };

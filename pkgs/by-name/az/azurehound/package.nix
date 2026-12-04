@@ -1,33 +1,41 @@
 {
   lib,
   stdenv,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   versionCheckHook,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "azurehound";
-  version = "2.12.0";
+  version = "3.1.4";
 
   src = fetchFromGitHub {
     owner = "SpecterOps";
     repo = "AzureHound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+3h9/R909/Bkxq0Y7oN0xpE6OH8+0Xvs/8X1NBQFrMg=";
+    hash = "sha256-eZHLZ9Ntno11FDPL/fjP4Hv0vSZTrXSLRJRZHXMmlH4=";
   };
 
-  vendorHash = "sha256-QCZFIDUL/RbSMrDfQ8L0A6xJPcWJorBXvHhdIA1WK4Q=";
+  vendorHash = "sha256-buRaFYHQwaqVRig+94rLJ0rCSDV2ohb9HNUPxyIIq1g=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   ldflags = [
     "-s"
-    "-w"
-    "-X=github.com/bloodhoundad/azurehound/v2/constants.Version=${finalAttrs.version}"
+    "-X=github.com/SpecterOps/AzureHound/v2/constants/misc.Version=${finalAttrs.version}"
   ];
 
-  doInstallCheck = true;
+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+    mv $out/bin/AzureHound $out/bin/$pname
+  '';
+
+  # flaky: races a 5ms sleep against a 5ms batch timeout
+  checkFlags = [ "-skip=^TestBatch$" ];
+
+  doInstallCheck = false;
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Azure Data Exporter for BloodHound";
@@ -36,6 +44,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "azurehound";
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

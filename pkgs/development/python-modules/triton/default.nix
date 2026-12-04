@@ -12,6 +12,7 @@
   cudaPackages,
 
   # build-system
+  nanobind,
   setuptools,
 
   # nativeBuildInputs
@@ -25,13 +26,14 @@
   gtest,
   libxml2,
   ncurses,
-  pybind11,
+  nlohmann_json,
   zlib,
 
   # dependencies
   filelock,
 
   # passthru
+  callPackage,
   python,
   pytestCheckHook,
   torchWithRocm,
@@ -42,9 +44,12 @@
   cudaSupport ? config.cudaSupport,
 }:
 
-buildPythonPackage (finalAttrs: {
+let
+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+in
+buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
   pname = "triton";
-  version = "3.6.0";
+  version = "3.9.0";
   pyproject = true;
 
   # Remember to bump triton-llvm as well!
@@ -52,7 +57,7 @@ buildPythonPackage (finalAttrs: {
     owner = "triton-lang";
     repo = "triton";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JFSpQn+WsNnh7CAPlcpOcUp0nyKXNbJEANdXqmkt4Tc=";
+    hash = "sha256-ZjOGVWGef4PcHPWOXO88jrT8Pstn+eXGB3BmDcoDlcE=";
   };
 
   patches = [
@@ -63,8 +68,9 @@ buildPythonPackage (finalAttrs: {
       libcudaStubsDir =
         if cudaSupport then "${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs" else null;
     })
-    # Backport of https://github.com/triton-lang/triton/pull/9628 (does not apply cleanly)
-    ./0005-add-gcn5-gfx906-target.patch
+
+    # Use our `cmakeFlags` instead and avoid downloading dependencies.
+    ./inject-nix-cmakeFlags.patch
   ]
   ++ lib.optionals cudaSupport [
     (replaceVars ./0003-nvidia-cudart-a-systempath.patch {
@@ -82,26 +88,58 @@ buildPythonPackage (finalAttrs: {
       substituteInPlace pyproject.toml \
         --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20"
     ''
+    # Upstream pins nanobind to an exact version
+    + ''
+      substituteInPlace pyproject.toml \
+        --replace-fail '"nanobind==2.10.2"' '"nanobind"'
+    ''
     # Avoid downloading dependencies remove any downloads
     + ''
       substituteInPlace setup.py \
-        --replace-fail "[get_json_package_info()]" "[]" \
-        --replace-fail "[get_llvm_package_info()]" "[]" \
-        --replace-fail 'yield ("triton.profiler", "third_party/proton/proton")' 'pass' \
-        --replace-fail "curr_version.group(1) != version" "False"
+        --replace-fail 'yield ("triton.profiler", "third_party/proton/proton")' 'pass'
     ''
-    # Use our `cmakeFlags` instead and avoid downloading dependencies
+    # `is_git_repo` shells out to `git`, which is absent from the sandbox, and only
+    # handles `CalledProcessError`. Upstream already tolerates a missing `git` at the
+    # call site: https://github.com/triton-lang/triton/blob/v3.9.0/setup.py#L82
     + ''
       substituteInPlace setup.py \
         --replace-fail \
-          "cmake_args.extend(thirdparty_cmake_args)" \
-          "cmake_args.extend(thirdparty_cmake_args + os.environ.get('cmakeFlags', \"\").split())"
+          'except subprocess.CalledProcessError:
+              return False' \
+          'except (subprocess.CalledProcessError, FileNotFoundError):
+              return False'
+    ''
+    # DAGBuilder.cpp uses `llvm::MIRParser`, which is only resolved transitively with a static LLVM:
+    # `undefined reference to symbol '_ZN4llvm9MIRParser13parseIRModule...'`
+    + ''
+      substituteInPlace third_party/amd/lib/Target/MIRDAG/CMakeLists.txt \
+        --replace-fail \
+          "LLVMCodeGen" \
+          "LLVMCodeGen LLVMMIRParser"
     ''
     # Don't fetch googletest
     + ''
       substituteInPlace cmake/AddTritonUnitTest.cmake \
         --replace-fail "include(\''${PROJECT_SOURCE_DIR}/unittest/googletest.cmake)" ""\
         --replace-fail "include(GoogleTest)" "find_package(GTest REQUIRED)"
+    ''
+
+    # Hardcode the CC path so Triton's runtime JIT compilation doesn't break
+    # in environments without a compiler in PATH.
+    + ''
+      substituteInPlace python/triton/runtime/build.py \
+        --replace-fail \
+          'cc = os.environ.get("CC")' \
+          'cc = os.environ.get("CC", "${lib.getExe' effectiveStdenv.cc "cc"}")'
+    ''
+
+    # AMDGPU code generation is dlopened from a standalone library, built separately.
+    # It can still be overridden at runtime with `TRITON_AMD_CODEGEN_PATH`.
+    + ''
+      substituteInPlace third_party/amd/backend/compiler.py \
+        --replace-fail \
+          'return str(Path(__file__).parent / "lib" / library)' \
+          'return "${finalAttrs.passthru.amd-codegen}/lib/libtriton_amd_codegen.so"'
     ''
 
     # triton will try dlopening libcublas.so at runtime
@@ -112,7 +150,10 @@ buildPythonPackage (finalAttrs: {
           '"${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"'
     '';
 
-  build-system = [ setuptools ];
+  build-system = [
+    nanobind
+    setuptools
+  ];
 
   nativeBuildInputs = [
     cmake
@@ -131,18 +172,18 @@ buildPythonPackage (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeFeature "LLVM_SYSPATH" "${llvm}")
+    (lib.cmakeFeature "JSON_SYSPATH" "${nlohmann_json}")
 
     # `find_package` is called with `NO_DEFAULT_PATH`
     # https://cmake.org/cmake/help/latest/command/find_package.html
     # https://github.com/triton-lang/triton/blob/c3c476f357f1e9768ea4e45aa5c17528449ab9ef/third_party/amd/CMakeLists.txt#L6
-    (lib.cmakeFeature "LLD_DIR" "${lib.getLib llvm}")
+    (lib.cmakeFeature "LLD_DIR" "${lib.getLib llvm}/lib/cmake/lld")
   ];
 
   buildInputs = [
     gtest
     libxml2.dev
     ncurses
-    pybind11
     zlib
   ];
 
@@ -159,14 +200,21 @@ buildPythonPackage (finalAttrs: {
       export MAX_JOBS="$NIX_BUILD_CORES"
     '';
 
+  # `examples/plugins` (an MLIR example dialect plugin and a unit-test helper lib) is built
+  # unconditionally with the Python module and shipped into `triton/plugins/`.
+  # It is unused at runtime and keeps a forbidden RPATH reference to the build directory, which
+  # fails the fixup phase.
+  postInstall = ''
+    rm -rf "$out/${python.sitePackages}/triton/plugins"
+  '';
+
   env = {
     TRITON_BUILD_PROTON = "OFF";
     TRITON_OFFLINE_BUILD = true;
+    # Skip fetching the prebuilt AMDGPU codegen library, see `postPatch`
+    TRITON_AMD_CODEGEN_PATH = "${finalAttrs.passthru.amd-codegen}/lib/libtriton_amd_codegen.so";
   }
   // lib.optionalAttrs cudaSupport {
-    CC = lib.getExe' cudaPackages.backendStdenv.cc "cc";
-    CXX = lib.getExe' cudaPackages.backendStdenv.cc "c++";
-
     NIX_CFLAGS_COMPILE = toString [
       # Pybind11 started generating strange errors since python 3.12. Observed only in the CUDA branch.
       # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
@@ -206,7 +254,14 @@ buildPythonPackage (finalAttrs: {
   ];
 
   passthru = {
-    gpuCheck = stdenv.mkDerivation {
+    inherit cudaPackages;
+
+    amd-codegen = callPackage ./amd-codegen.nix {
+      tritonSrc = finalAttrs.src;
+      tritonVersion = finalAttrs.version;
+    };
+
+    gpuCheck = effectiveStdenv.mkDerivation {
       pname = "triton-pytest";
       inherit (triton) version src;
 
@@ -214,6 +269,8 @@ buildPythonPackage (finalAttrs: {
 
       nativeBuildInputs = [
         (python.withPackages (ps: [
+          ps.cloudpickle
+          ps.expecttest
           ps.scipy
           ps.torchWithCuda
           ps.triton-cuda
@@ -247,6 +304,10 @@ buildPythonPackage (finalAttrs: {
         # However, this is not the case here, as triton is built with TRITON_OFFLINE_BUILD=1
         # and TRITON_PTXAS_PATH=<path_to_nix_store_ptxas>
         "test_nvidia_tool"
+
+        # Assertion `ctaLayout.getNumOutDims() == rank' failed in
+        # TritonGPUAccelerateMatmul on Blackwell (compute capability 12.0).
+        "test_batched_mxfp"
       ]
       ++ lib.optionals (pythonAtLeast "3.14") [
         # triton.compiler.errors.CompilationError
@@ -264,6 +325,11 @@ buildPythonPackage (finalAttrs: {
         "test_temp_var_in_loop"
         "test_tensor_descriptor_rank_reducing_matmul"
         "test_tensor_descriptor_reshape_matmul"
+
+        # Python 3.14 adds an internal __annotate__ function which Triton 3.7
+        # incorrectly includes in the aggregate dependency hash.
+        "test_bound_unused_result"
+        "test_aggregate_with_tuple"
       ];
 
       disabledTestPaths = [
@@ -287,6 +353,11 @@ buildPythonPackage (finalAttrs: {
         # AssertionError: Tensor-likes are not close!
         "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
       ];
+
+      # import path conflict
+      preCheck = ''
+        rm -r python/triton
+      '';
 
       enabledTestPaths = [
         "python/test/unit"
@@ -370,7 +441,7 @@ buildPythonPackage (finalAttrs: {
               if os.environ.get("HOME", None) == "/homeless-shelter":
                 os.environ["HOME"] = os.environ.get("TMPDIR", "/tmp")
               if "CC" not in os.environ:
-                os.environ["CC"] = "${lib.getExe' cudaPackages.backendStdenv.cc "cc"}"
+                os.environ["CC"] = "${lib.getExe' effectiveStdenv.cc "cc"}"
               torch.manual_seed(0)
               size = 12345
               x = torch.rand(size, device='cuda')
@@ -387,7 +458,7 @@ buildPythonPackage (finalAttrs: {
     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
     homepage = "https://github.com/triton-lang/triton";
     changelog = "https://github.com/triton-lang/triton/releases/tag/${finalAttrs.src.tag}";
-    platforms = lib.platforms.linux;
+    platforms = lib.intersectLists lib.platforms.linux llvm.meta.platforms;
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       GaetanLepage

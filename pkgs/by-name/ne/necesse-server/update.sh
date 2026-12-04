@@ -4,7 +4,7 @@
 set -eu -o pipefail
 
 version=$(
-    curl -s http://www.necessegame.com/server \
+    curl -sL https://necessegame.com/server \
         | pup 'a[href*="linux64"] text{}' \
         | awk -F'[v ]' '/Linux64/ {print $4"-"$6}' \
         | sort -Vu \

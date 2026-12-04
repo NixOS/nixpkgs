@@ -2,26 +2,30 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  fuse,
   makeWrapper,
   openssl,
   pandoc,
   pkg-config,
   libfido2,
+  nixosTests,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gocryptfs";
-  version = "2.6.1";
+  version = "2.7.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rfjakob";
     repo = "gocryptfs";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-uQLFcabN418m1dvogJ71lJeTF3F9JycK/8qCPaXblSU=";
+    sha256 = "sha256-c7vBcaNlISzbkK5MFFFzmQMstvinYH4jX/hBBUbGZWk=";
   };
 
-  vendorHash = "sha256-dvOROh5TsMl+52RvKmDG4ftNv3WF19trgttu5BGWktU=";
+  patches = [ ./0001-mount.go-try-fusermount3-suid-wrapper-and-fallback-t.patch ];
+
+  vendorHash = "sha256-6K8J4VttEbvehq8mc8sc0jgh8/buS295JWyJJA9QIBQ=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -55,13 +59,11 @@ buildGoModule (finalAttrs: {
     popd
   '';
 
-  # use --suffix here to ensure we don't shadow /run/wrappers/bin/fusermount,
-  # as the setuid wrapper is required to use gocryptfs as non-root on NixOS
   postInstall = ''
-    wrapProgram $out/bin/gocryptfs \
-      --suffix PATH : ${lib.makeBinPath [ fuse ]}
     ln -s $out/bin/gocryptfs $out/bin/mount.fuse.gocryptfs
   '';
+
+  passthru.tests.gocryptfs = nixosTests.gocryptfs;
 
   meta = {
     description = "Encrypted overlay filesystem written in Go";

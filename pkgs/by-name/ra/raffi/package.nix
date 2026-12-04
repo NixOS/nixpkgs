@@ -7,22 +7,23 @@
   fuzzel,
   wayland,
   libxkbcommon,
+  sqlite,
   writableTmpDirAsHomeHook,
   additionalPrograms ? [ ],
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "raffi";
-  version = "0.20.0";
+  version = "0.28.0";
 
   src = fetchFromGitHub {
     owner = "chmouel";
     repo = "raffi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WAYSHQIQRd37xTpOs4EhK0V4wcBLWIRP7KvA7XjIZ0g=";
+    hash = "sha256-mft3inmZMe+8utMA34uEKwcUVLhFA0SxH0djqoaKz8Y=";
   };
 
-  cargoHash = "sha256-VPgMavPK6HGKICmGgPIM1YDvsRJrdndfbetAOqMAQ0M=";
+  cargoHash = "sha256-QPlClKiKrhDiLJlljWj8VeIdhOjYFx6HqbQqJTlOi8k=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     wayland
     libxkbcommon
+    sqlite
   ];
 
   preCheck = ''
@@ -45,6 +47,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     chmod +x "$TMPDIR/fake-bin/firefox"
     export PATH="$TMPDIR/fake-bin:$PATH"
   '';
+
+  checkFlags = [
+    # These upstream tests replace PATH with /usr/bin:/bin, where `env` is
+    # unavailable in the Nix sandbox; keep the rest of the release test suite.
+    "--skip=tests::test_print_only_binary_shadowing_builtin_runs_external_program"
+    "--skip=tests::test_print_only_binary_shadowing_shell_specific_builtin_runs_external_program"
+    "--skip=tests::test_print_only_binary_shadowed_by_shell_function_runs_external_program"
+    "--skip=tests::test_print_only_script_interpreter_shadowing_builtin_runs_external_program"
+  ];
 
   postFixup = ''
     wrapProgram $out/bin/raffi \
@@ -61,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Fuzzel launcher based on yaml configuration";
     homepage = "https://github.com/chmouel/raffi";
     changelog = "https://github.com/chmouel/raffi/releases/tag/v${finalAttrs.version}";
-    license = with lib.licenses; [ asl20 ];
+    license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       aos
       chmouel

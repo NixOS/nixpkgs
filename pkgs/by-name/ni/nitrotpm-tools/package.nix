@@ -3,6 +3,7 @@
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
+  aws-lc,
   openssl,
   tpm2-tss,
   nix-update-script,
@@ -10,25 +11,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nitrotpm-tools";
-  version = "1.1.1";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "NitroTPM-Tools";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Jnv1ZKRs59eXnW/O6UCZLIhQolQ9LZjJI6+SqXVws5Q=";
+    hash = "sha256-+1uR2c5Xv+Y7IUGGbseXnRvc5TaZdf9RYB8X0EB9ZGg=";
   };
 
-  cargoHash = "sha256-ckygzrbDzzjL2eBktAHdbA40E7HDeR8S5rZCbbuVIW0=";
+  cargoHash = "sha256-ZVZT/It9k3yjLKTEffN9+VjEf/JSiY+1MXjLmvkGXfc=";
 
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
-    openssl
+    aws-lc
     tpm2-tss
   ];
+
+  checkInputs = [ openssl ];
 
   passthru.updateScript = nix-update-script { };
 

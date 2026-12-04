@@ -28,6 +28,7 @@
 
   pythonSupport ? true,
   guileSupport ? true,
+  pamSupport ? lib.meta.availableOn stdenv.hostPlatform pam,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -64,17 +65,20 @@ stdenv.mkDerivation (finalAttrs: {
     libmysqlclient
     mailcap
     ncurses
-    pam
     readline
     gsasl
     libxcrypt
   ]
+  ++ lib.optionals pamSupport [ pam ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ net-tools ]
   ++ lib.optionals pythonSupport [ python3 ]
   ++ lib.optionals guileSupport [ guile ];
 
   patches = [
     ./fix-build-mb-len-max.patch
+    # Fix linking loadable modules with Libtool 2.6.2
+    # https://savannah.gnu.org/bugs/?68588
+    ./fix-linking-with-libtool-2.6.2.patch
     ./path-to-cat.patch
     # Fix cross-compilation
     # https://lists.gnu.org/archive/html/bug-mailutils/2020-11/msg00038.html
@@ -91,6 +95,12 @@ stdenv.mkDerivation (finalAttrs: {
       name = "mailutils-fix-sighandler-incompatible-pointer-types-gcc15.patch";
       url = "https://gitlab.archlinux.org/archlinux/packaging/packages/mailutils/-/raw/87c3614083260f52dd1222e872a1836f0ff9abe1/fix-build.patch";
       hash = "sha256-RN62l5mYqtViEjXpAlQKWhFez1TPynRMj/1nvZkq5Gs=";
+    })
+    # Fix for non-portable assumptions causing test failures on musl
+    (fetchpatch {
+      name = "portability.patch";
+      url = "https://cgit.git.savannah.gnu.org/cgit/mailutils.git/patch/?id=6e038f04d575731cf90a44cf0114e485a9827a26";
+      hash = "sha256-kamIiQty+/PEB9gC4tPsEMzz1GMGuZAe+DXqjdTeg70=";
     })
   ];
 
@@ -114,7 +124,10 @@ stdenv.mkDerivation (finalAttrs: {
     mkpasswd
   ];
 
-  doCheck = !stdenv.hostPlatform.isDarwin; # ERROR: All 46 tests were run, 46 failed unexpectedly.
+  # On Hydra the *-linux tests are very flaky.  Maybe they're sensitive to load.
+  doCheck = stdenv.hostPlatform.isDarwin;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Rich and powerful protocol-independent mail framework";

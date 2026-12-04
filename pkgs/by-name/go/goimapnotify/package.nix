@@ -3,26 +3,33 @@
   fetchFromGitLab,
   lib,
   runtimeShell,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "goimapnotify";
-  version = "2.5.4";
+  version = "2.6.0";
 
   src = fetchFromGitLab {
     owner = "shackra";
     repo = "goimapnotify";
     tag = finalAttrs.version;
-    hash = "sha256-6hsepgXdG+BSSKTVics2459qUxYPIHKNqm2yq8UJXks=";
+    hash = "sha256-SpbIuH13PUuyWByrIaCqRWgCyszVJoJcwGYk5KL/v8M=";
   };
 
-  vendorHash = "sha256-5cZzaCoOR1R7iST0q3GaJbYIbKKEigeWqhp87maOL04=";
+  vendorHash = null;
 
   postPatch = ''
-    for f in command.go command_test.go; do
-      substituteInPlace $f --replace '"sh"' '"${runtimeShell}"'
+    for f in internal/util/command.go internal/util/command_test.go; do
+      substituteInPlace $f --replace-fail '"sh"' '"${runtimeShell}"'
     done
   '';
+
+  ldflags = [ "-X main.gittag=${finalAttrs.version}" ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-version";
 
   meta = {
     description = "Execute scripts on IMAP mailbox changes (new/deleted/updated messages) using IDLE";

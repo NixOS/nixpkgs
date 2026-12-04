@@ -5,23 +5,28 @@
   hatchling,
   bleak,
   bleak-retry-connector,
+  cryptography,
   epaper-dithering,
+  nrf-ota,
   numpy,
   pillow,
   pytestCheckHook,
   pytest-asyncio,
+  silabs-ble-ota,
+  rich,
+  zeroconf,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "py-opendisplay";
-  version = "5.5.0";
+  version = "7.18.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OpenDisplay";
     repo = "py-opendisplay";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pPV4Ir9GK++66qq5QGnwyjpBinK7EvI7C7HB14tFDXU=";
+    hash = "sha256-qNhOb+3tAsX/ED7YO5SC9N7sMpVWkcKa1sBT+bvtW9w=";
   };
 
   build-system = [ hatchling ];
@@ -29,15 +34,26 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     bleak
     bleak-retry-connector
+    cryptography
     epaper-dithering
     numpy
     pillow
   ];
 
+  optional-dependencies = {
+    cli = [ rich ];
+    wifi = [ zeroconf ];
+    nrf-ota = [ nrf-ota ];
+    silabs-ota = [ silabs-ble-ota ];
+  };
+
+  pythonRelaxDeps = [ "epaper-dithering" ];
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-asyncio
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "opendisplay" ];
 

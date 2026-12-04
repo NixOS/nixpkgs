@@ -1,13 +1,19 @@
 {
   lib,
   applyPatches,
+  buildRubyGem,
   bundlerEnv,
+  cargo,
+  defaultGemConfig,
   fetchFromGitHub,
   fetchNpmDeps,
+  bashNonInteractive,
   nixosTests,
   nodejs,
   npmHooks,
-  ruby_3_4,
+  ruby_4_0,
+  rustPlatform,
+  rustc,
   stdenv,
   tailwindcss_3,
   gemset ? import ./gemset.nix,
@@ -20,7 +26,7 @@
   },
 }:
 let
-  ruby = ruby_3_4;
+  ruby = ruby_4_0;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dawarich";
@@ -35,16 +41,18 @@ stdenv.mkDerivation (finalAttrs: {
     patches = [
       # bundix and bundlerEnv fail with system-specific gems
       ./0001-build-ffi-gem.diff
-      # openssl 3.6.0 breaks ruby openssl gem
-      # See https://github.com/NixOS/nixpkgs/issues/456753
-      # and https://github.com/ruby/openssl/issues/949#issuecomment-3370358680
-      ./0002-openssl-hotfix.diff
     ];
     postPatch = ''
       substituteInPlace ./Gemfile \
-        --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 3.4.0'"
+        --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
+    # TODO: remove SprocketsGzipExt when dawarich is using sprockets 4.3.0+
+    ./0002-reproducible-assets.diff
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp
@@ -57,6 +65,41 @@ stdenv.mkDerivation (finalAttrs: {
     inherit gemset ruby;
     inherit (finalAttrs) version;
     gemdir = finalAttrs.src;
+
+    gemConfig = defaultGemConfig // {
+      tzf2 = attrs: {
+        cargoDeps = rustPlatform.fetchCargoVendor {
+          inherit (buildRubyGem { inherit (attrs) gemName version source; })
+            name
+            src
+            unpackPhase
+            nativeBuildInputs
+            ;
+          hash = "sha256-O2VVj6VnqVSYUXgbb8fzXcgjhQMnKYKsWlj/rAN4kh0=";
+        };
+
+        dontBuild = false;
+
+        nativeBuildInputs = [
+          cargo
+          rustc
+          rustPlatform.cargoSetupHook
+          rustPlatform.bindgenHook
+        ];
+
+        disallowedReferences = [
+          rustc.unwrapped
+        ];
+
+        preInstall = ''
+          export CARGO_HOME="$NIX_BUILD_TOP/.cargo"
+        '';
+
+        postInstall = ''
+          find $out -type f -name .rustc_info.json -delete
+        '';
+      };
+    };
   };
 
   npmDeps = fetchNpmDeps {
@@ -67,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
   env = {
     RAILS_ENV = "production";
     NODE_ENV = "production";
-    REDIS_URL = ""; # build error if not defined
     TAILWINDCSS_INSTALL_DIR = "${tailwindcss_3}/bin";
   };
 
@@ -81,8 +123,11 @@ stdenv.mkDerivation (finalAttrs: {
     finalAttrs.dawarichGems.wrappedRuby
   ];
   buildInputs = [
+    bashNonInteractive
     finalAttrs.dawarichGems
   ];
+
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild
@@ -114,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
     # tests are not needed at runtime
     rm -rf spec e2e
     # delete artifacts from patching
-    rm *.orig
+    rm -f *.orig
 
     mkdir -p $out
     mv .{ruby*,app_version} $out/
@@ -131,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = ./update.sh;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://github.com/Freika/dawarich/blob/${finalAttrs.version}/CHANGELOG.md";
     description = "Self-hostable alternative to Google Location History (Google Maps Timeline)";
@@ -138,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       diogotcorreia
-      tmarkus
+      AAAAAASomeThingsFailToEvaluate
     ];
     platforms = lib.platforms.linux;
   };

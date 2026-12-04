@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Determine version and revision from:
   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
   pname = "netpbm";
-  version = "11.13.3";
+  version = "11.16.4";
 
   outputs = [
     "bin"
@@ -31,14 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchsvn {
     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
-    rev = "5164";
-    sha256 = "sha256-3teRW9oucwv0+V+eyLVvh8Y2NtrFoyIt1JWoC2gyVgM=";
+    rev = "5468";
+    hash = "sha256-1tqKiUgz5w1t1/Cwsl97LktZ1bYWuTR9Rnbad6mBSeM=";
   };
-
-  patches = [
-    # Sent to maintainer 2026-02-22.
-    ./c23.patch
-  ];
 
   nativeBuildInputs = [
     pkg-config
@@ -64,7 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # Install libnetpbm.so symlink to correct destination
     substituteInPlace lib/Makefile \
-      --replace '/sharedlink' '/lib'
+      --replace-fail '/sharedlink' '/lib'
+    # Remove vendored libjbig
+    rm -r converter/other/jbig/libjbig
   '';
 
   configurePhase = ''
@@ -132,6 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.updateScript = ./update.sh;
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://sourceforge.net/p/netpbm/code/${finalAttrs.src.rev}/tree/advanced/doc/HISTORY";

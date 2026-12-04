@@ -9,16 +9,24 @@
 
 buildGoModule (finalAttrs: {
   pname = "dockerfmt";
-  version = "0.3.9";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "reteps";
     repo = "dockerfmt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eTsYL2UAVW2M1aQGc5X1gT5cXpXKgshLmN+U5Qro/Qw=";
+    hash = "sha256-6a/sbnxZYGCaqz7H+YYLaaOg70y6lV21exeyuOeSDKw=";
   };
 
-  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+  vendorHash = "sha256-Fx4i+9mFy3tkFNVS5v8wP0KGsVgHOCIjk6QePJhH+c4=";
+
+  subPackages = [ "." ];
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/reteps/dockerfmt/cmd.Version=${finalAttrs.version}"
+  ];
 
   nativeBuildInputs = [ installShellFiles ];
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

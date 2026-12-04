@@ -2,9 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gradle_8,
+  gradle_9,
   jdk,
   quark-engine,
+  coreutils,
   makeBinaryWrapper,
   librsvg,
   makeDesktopItem,
@@ -12,22 +13,21 @@
   desktopToDarwinBundle,
 }:
 let
-  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
-  gradle = gradle_8;
+  gradle = gradle_9;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "jadx";
-  version = "1.5.5";
+  version = "1.5.7";
 
   src = fetchFromGitHub {
     owner = "skylot";
     repo = "jadx";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WONsXDNhlDuqKsS2Olz3ndZIbi6mdi9JBKaHPpcdTQQ=";
+    hash = "sha256-MA6YbHKhyS3UgNpIIwHsUS0PzVeN8w8AGEIpfAb9Ows=";
   };
 
   patches = [
-    # Remove launch4j (uncacheable Windows binaries) and OpenRewrite (build failures)
+    # Remove launch4j (uncacheable Windows binaries)
     ./nix-build.patch
   ];
 
@@ -61,7 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
       cp build/jadx/bin/$prog $out/bin
       wrapProgram $out/bin/$prog \
         --set JAVA_HOME ${jdk.home} \
-        --prefix PATH : "${lib.makeBinPath [ quark-engine ]}"
+        --prefix PATH : "${
+          lib.makeBinPath [
+            quark-engine
+            coreutils
+          ]
+        }"
     done
 
     for size in 16 32 48; do

@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snippetpixie";
-  version = "1.5.3";
+  version = "1.5.4";
 
   src = fetchFromGitHub {
-    owner = "bytepixie";
+    owner = "ianmjones";
     repo = "snippetpixie";
     rev = finalAttrs.version;
-    sha256 = "0gs3d9hdywg4vcfbp4qfcagfjqalfgw9xpvywg4pw1cm3rzbdqmz";
+    sha256 = "sha256-4ZBqSBA4Jfh3OP0Ypf1Ebra6cB639IlxYOpDaz8gVuM=";
   };
 
   nativeBuildInputs = [

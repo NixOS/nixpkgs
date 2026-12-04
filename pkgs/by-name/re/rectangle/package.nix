@@ -1,17 +1,17 @@
 {
   lib,
-  swiftPackages,
   fetchFromGitHub,
   darwin,
   actool,
   ibtool,
   makeWrapper,
   nix-update-script,
+  open-apple-macros,
+  swift,
+  stdenv,
 }:
 
 let
-  inherit (swiftPackages) stdenv swift;
-
   masShortcutSrc = fetchFromGitHub {
     owner = "rxhanson";
     repo = "MASShortcut";
@@ -44,7 +44,7 @@ let
       {
         CFBundleInfoDictionaryVersion = "6.0";
         CFBundlePackageType = "APPL";
-        LSMinimumSystemVersion = "10.15";
+        LSMinimumSystemVersion = "14.0";
         NSMainStoryboardFile = "Main";
         NSPrincipalClass = "NSApplication";
       }
@@ -111,7 +111,7 @@ let
       CFBundleIdentifier = "com.knollsoft.Rectangle";
       CFBundleName = "Rectangle";
       CFBundleShortVersionString = version;
-      CFBundleVersion = "100";
+      CFBundleVersion = "112";
       CFBundleURLTypes = [ { CFBundleURLSchemes = [ "rectangle" ]; } ];
       CFBundleIconFile = "AppIcon";
       CFBundleIconName = "AppIcon";
@@ -122,25 +122,16 @@ let
       SUPublicEDKey = "lpt9M3PhocbZ3MZiLH+crEqRfU11kfoNzGxSqiEIdvM=";
       SUScheduledCheckInterval = 172800;
     };
-
-  launcherInfoPlist = mkAppPlist {
-    CFBundleExecutable = "RectangleLauncher";
-    CFBundleIdentifier = "com.knollsoft.RectangleLauncher";
-    CFBundleName = "RectangleLauncher";
-    CFBundleShortVersionString = "1.0";
-    CFBundleVersion = "1";
-    LSBackgroundOnly = true;
-  };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rectangle";
-  version = "0.95";
+  version = "2.0.5";
 
   src = fetchFromGitHub {
     owner = "rxhanson";
     repo = "Rectangle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M/qZo2dWsFQxiBD5ypKh0M7AdHdLkY/rx4Lx01OBSlc=";
+    hash = "sha256-/BXzh/pnUFr36r4y6kl6gcGKjyMadtdRL7wGs5bRGy0=";
   };
 
   nativeBuildInputs = [
@@ -165,6 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     nixLog "building Sparkle stub framework"
     swiftc "''${commonSwiftFlags[@]}" -emit-module -emit-library \
+      -target ${stdenv.hostPlatform.swift.triple} \
       -module-name Sparkle -module-link-name Sparkle \
       -emit-module-path "$buildDir/Sparkle.swiftmodule" \
       -Xlinker -install_name -Xlinker "@rpath/Sparkle.framework/Sparkle" \
@@ -205,9 +197,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     nixLog "compiling Rectangle (''${#rectSwiftFiles[@]} swift files)"
     swiftc "''${commonSwiftFlags[@]}" -emit-executable \
+      -target ${stdenv.hostPlatform.swift.triple} \
       -module-name Rectangle \
       -import-objc-header Rectangle/Rectangle-Bridging-Header.h \
       -I "$buildDir" -L "$buildDir" \
+      -external-plugin-path ${open-apple-macros}/lib/swift/host/plugins#${open-apple-macros}/libexec/swift/plugins/OpenAppleMacrosServer \
+      -disable-sandbox \
       -Xcc -fmodule-map-file="$buildDir/MAS_headers/MASShortcut/module.modulemap" \
       -Xcc -I"$buildDir/MAS_headers" \
       -lSparkle -lMASShortcut \
@@ -216,14 +211,6 @@ stdenv.mkDerivation (finalAttrs: {
       -F /System/Library/PrivateFrameworks \
       -Xlinker -rpath -Xlinker "@executable_path/../Frameworks" \
       "''${rectSwiftFiles[@]}" -o "$buildDir/Rectangle"
-
-    nixLog "compiling RectangleLauncher"
-    swiftc "''${commonSwiftFlags[@]}" -emit-executable \
-      -module-name RectangleLauncher \
-      -parse-as-library \
-      -framework AppKit \
-      RectangleLauncher/AppDelegate.swift \
-      -o "$buildDir/RectangleLauncher"
 
     runHook postBuild
   '';
@@ -285,15 +272,6 @@ stdenv.mkDerivation (finalAttrs: {
       --app-icon AppIcon --output-partial-info-plist /dev/null \
       Rectangle/Assets.xcassets
 
-    # RectangleLauncher.app
-    ${mkAppBundle {
-      name = "RectangleLauncher";
-      binary = "$buildDir/RectangleLauncher";
-      sourceDir = "RectangleLauncher";
-      plist = launcherInfoPlist;
-      destDir = "$app/Contents/Library/LoginItems";
-    }}
-
     makeWrapper "$app/Contents/MacOS/Rectangle" "$out/bin/rectangle"
 
     runHook postInstall
@@ -306,7 +284,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://rectangleapp.com/";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
-      FlameFlag
+      _4evy
       Intuinewin
       wegank
     ];

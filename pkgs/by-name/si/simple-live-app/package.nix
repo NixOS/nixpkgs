@@ -8,18 +8,18 @@
   copyDesktopItems,
 }:
 
-flutter332.buildFlutterApplication rec {
+flutter332.buildFlutterApplication (finalAttrs: {
   pname = "simple-live-app";
   version = "1.8.6";
 
   src = fetchFromGitHub {
     owner = "xiaoyaocz";
     repo = "dart_simple_live";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-6kEty4QZZQW3Xzz4213ThC4FF+quMNE4oAuZ1limxFg=";
   };
 
-  sourceRoot = "${src.name}/simple_live_app";
+  sourceRoot = "${finalAttrs.src.name}/simple_live_app";
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
@@ -47,9 +47,12 @@ flutter332.buildFlutterApplication rec {
     install -Dm644 assets/logo.png $out/share/icons/simple-live-app.png
   '';
 
-  extraWrapProgramArgs = ''
-    --prefix LD_LIBRARY_PATH : $out/app/simple-live-app/lib
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/simple-live-app/lib"
+  ];
 
   passthru.updateScript = ./update.sh;
 
@@ -57,8 +60,8 @@ flutter332.buildFlutterApplication rec {
     description = "Simply Watch Live";
     homepage = "https://github.com/xiaoyaocz/dart_simple_live";
     mainProgram = "simple_live_app";
-    license = with lib.licenses; [ gpl3Plus ];
+    license = lib.licenses.gpl3Plus;
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
-}
+})

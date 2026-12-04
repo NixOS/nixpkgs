@@ -2,13 +2,13 @@
   autoPatchelfHook,
   fetchFromGitHub,
   fetchurl,
-  fetchpatch,
   stdenv,
   cmake,
   python3,
   jdk,
   git,
   rsync,
+  which,
   lib,
   ant,
   ninja,
@@ -52,50 +52,37 @@ let
   inherit (arches) depsArch projectArch targetArch;
 
   # `cef_binary_${CEF_VERSION}_linux64_minimal`, where CEF_VERSION is from $src/CMakeLists.txt
-  cef-name = "cef_binary_137.0.17+gf354b0e+chromium-137.0.7151.104_${platform}_minimal";
+  cef-name = "cef_binary_150.0.14+g7c1aa68+chromium-150.0.7871.129_${platform}_minimal";
 
   cef-bin = cef-binary.override {
-    version = "137.0.17"; # follow upstream. https://github.com/Almamu/linux-wallpaperengine/blob/b39f12757908eda9f4c1039613b914606568bb84/CMakeLists.txt#L47
-    gitRevision = "f354b0e";
-    chromiumVersion = "137.0.7151.104";
+    version = "150.0.14";
+    gitRevision = "7c1aa68";
+    chromiumVersion = "150.0.7871.129";
     srcHashes = {
-      aarch64-linux = "sha256-C9P4+TpzjyMD5z2qLbzubbrIr66usFjRx7QqiAxI2D8=";
-      x86_64-linux = "sha256-iDC3a/YN0NqjX/b2waKvUAZCaR0lkLmUPqBJphE037Q=";
+      aarch64-linux = "sha256-tA4hWg9G/UDQSxXUuDO+IRjvc8Qx1cEdGOtiXg3ktk0=";
+      x86_64-linux = "sha256-QO9hPkVcrNB6p8gfQl76qLb3frg/E8wo1HDuuk5h+Y8=";
     };
   };
 
-  thrift20 = thrift.overrideAttrs (old: {
-    version = "0.20.0";
+  thrift23 = thrift.overrideAttrs {
+    version = "0.23.0";
 
     src = fetchFromGitHub {
       owner = "apache";
       repo = "thrift";
-      tag = "v0.20.0";
-      hash = "sha256-cwFTcaNHq8/JJcQxWSelwAGOLvZHoMmjGV3HBumgcWo=";
+      tag = "v0.23.0";
+      hash = "sha256-7N9jLDwvw6xh8uUY13Mmw6KEaNLYVowudrYSL2yJj2Q=";
     };
-
-    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-      "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
-    ];
-    patches = (old.patches or [ ]) ++ [
-      # Fix build with gcc15
-      # https://github.com/apache/thrift/pull/3078
-      (fetchpatch {
-        name = "thrift-add-missing-cstdint-include-gcc15.patch";
-        url = "https://github.com/apache/thrift/commit/947ad66940cfbadd9b24ba31d892dfc1142dd330.patch";
-        hash = "sha256-pWcG6/BepUwc/K6cBs+6d74AWIhZ2/wXvCunb/KyB0s=";
-      })
-    ];
-  });
+  };
 
 in
 stdenv.mkDerivation rec {
   pname = "jcef-jetbrains";
-  rev = "6f9ab690b28a1262f82e6f869c310bdf1d0697ac";
+  rev = "7a978c7eb147e90f374ce1308df974673adbd599";
   # This is the commit number
-  # Currently from the branch: https://github.com/JetBrains/jcef/tree/251
+  # Currently from the branch: https://github.com/JetBrains/jcef/tree/263
   # Run `git rev-list --count HEAD`
-  version = "1086";
+  version = "1240";
 
   nativeBuildInputs = [
     cmake
@@ -103,12 +90,14 @@ stdenv.mkDerivation rec {
     jdk
     git
     rsync
+    which
     ant
     ninja
     strip-nondeterminism
     stripJavaArchivesHook
     autoPatchelfHook
   ];
+
   buildInputs = [
     boost
     libGL
@@ -116,14 +105,14 @@ stdenv.mkDerivation rec {
     libxdamage
     nss
     nspr
-    thrift20
+    thrift23
   ];
 
   src = fetchFromGitHub {
     owner = "jetbrains";
     repo = "jcef";
     inherit rev;
-    hash = "sha256-w5t1M66KW5cUbNTpAc4ksGd+414EJsXwbq1UP1COFsw=";
+    hash = "sha256-HOBG1jUR6FTFd1E66ki9k0JSDxJNyQuSSutabsWxNqU=";
   };
 
   # Find the hash in tools/buildtools/linux64/clang-format.sha1
@@ -156,7 +145,7 @@ stdenv.mkDerivation rec {
       -e 's|vcpkg_install_package(boost-filesystem boost-interprocess thrift)||' \
       -i CMakeLists.txt
 
-    sed -e 's|vcpkg_bring_host_thrift()|set(THRIFT_COMPILER_HOST ${lib.getExe thrift20})|' -i remote/CMakeLists.txt
+    sed -e 's|vcpkg_bring_host_thrift()|set(THRIFT_COMPILER_HOST ${lib.getExe thrift23})|' -i remote/CMakeLists.txt
 
     mkdir jcef_build
     cd jcef_build
@@ -172,6 +161,7 @@ stdenv.mkDerivation rec {
 
   postBuild = ''
     export JCEF_ROOT_DIR=$(realpath ..)
+
     ../tools/compile.sh ${platform} Release
   '';
 

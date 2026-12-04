@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation {
   pname = "wdt";
-  version = "1.27.1612021-unstable-2026-01-28";
+  version = "1.27.1612021-unstable-2026-11-12";
 
   src = fetchFromGitHub {
-    owner = "facebook";
+    owner = "meta";
     repo = "wdt";
-    rev = "8529231cd0906876f5ed5902d026bf313fa2ef98";
-    sha256 = "sha256-ylmzw5LRc7b8GfvO0HiK77fDp4k5gumDd8uvnZ/pvxs=";
+    rev = "53782c6ef42d03dfca84f5e89de3d114521ecad7";
+    hash = "sha256-dj+PDi9gxKgYhRRBpqEQlBFEnqtxpdOHLqqrT2LbJhk=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -32,7 +32,7 @@ stdenv.mkDerivation {
   ];
 
   # source is expected to be named wdt
-  # https://github.com/facebook/wdt/blob/43319e59d0c77092468367cdadab37d12d7a2383/CMakeLists.txt#L238
+  # https://github.com/meta/wdt/blob/43319e59d0c77092468367cdadab37d12d7a2383/CMakeLists.txt#L238
   postUnpack = ''
     ln -s $sourceRoot wdt
   '';
@@ -51,14 +51,19 @@ stdenv.mkDerivation {
     };
   };
 
+  # We must increase the pinned C++ standard since headers from Folly
+  # v2026.07.27.00 require at least C++20
   postPatch = ''
     substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
+      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)" \
+      --replace-fail "find_package(Boost COMPONENTS system filesystem REQUIRED)" \
+        "find_package(Boost COMPONENTS filesystem REQUIRED)" \
+      --replace-fail "set(CMAKE_CXX_STANDARD 17)" "set(CMAKE_CXX_STANDARD 20)"
   '';
 
   meta = {
     description = "Warp speed Data Transfer";
-    homepage = "https://github.com/facebook/wdt";
+    homepage = "https://github.com/meta/wdt";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ nickcao ];
     platforms = [ "x86_64-linux" ];

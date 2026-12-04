@@ -30,7 +30,7 @@ in
     settings = lib.mkOption {
       description = ''
         Configuration of Chhoto URL.
-        See <https://github.com/SinTan1729/chhoto-url/blob/main/compose.yaml> for a list of options.
+        See <https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md#configuration-options> for a list of options.
       '';
       example = {
         port = 4567;
@@ -141,6 +141,17 @@ in
             description = "The path of a directory which contains a custom landing page.";
             default = null;
           };
+
+          CHHOTO_HEALTH_PORT = lib.mkOption {
+            type = lib.types.port;
+            description = ''
+              The port of the health check endpoint (`/healthz`), which always listens on 127.0.0.1.
+              The endpoint is mainly intended for container health checks.
+              Set to `0` to disable it.
+            '';
+            default = 0;
+            example = 1729;
+          };
         };
       };
     };
@@ -152,7 +163,7 @@ in
       description = ''
         Files to load environment variables from in addition to [](#opt-services.chhoto-url.settings).
         This is useful to avoid putting secrets into the nix store.
-        See <https://github.com/SinTan1729/chhoto-url/blob/main/compose.yaml> for a list of options.
+        See <https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md#configuration-options> for a list of options.
       '';
     };
   };
@@ -197,7 +208,12 @@ in
         RestrictNamespaces = true;
         RestrictRealtime = true;
         RestrictSUIDSGID = true;
-        SocketBindAllow = "tcp:${toString cfg.settings.port}";
+        SocketBindAllow = [
+          "tcp:${toString cfg.settings.port}"
+        ]
+        ++ lib.optionals (cfg.settings.CHHOTO_HEALTH_PORT != 0) [
+          "tcp:${toString cfg.settings.CHHOTO_HEALTH_PORT}"
+        ];
         SocketBindDeny = "any";
         SystemCallArchitectures = "native";
         SystemCallFilter = [

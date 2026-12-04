@@ -348,7 +348,19 @@ let
           type = types.nullOr types.str;
           description = ''
             In case of a virtual device, the user who owns it.
-            `null` will not set owner, allowing access to any user.
+            `null` will not set owner. If neither an owner nor a group is
+            set, Linux >= 7.3.3 only allows processes with `CAP_NET_ADMIN`
+            to attach to the device, older kernels allow any user.
+          '';
+        };
+
+        virtualGroup = mkOption {
+          default = null;
+          type = types.nullOr types.str;
+          description = ''
+            In case of a virtual device, the group that owns it.
+            `null` will not set a group. See
+            [](#opt-networking.interfaces._name_.virtualOwner).
           '';
         };
 
@@ -747,10 +759,9 @@ in
       default = "";
       example = "text=anything; echo You can put $text here.";
       description = ''
-        Shell commands to be executed at the end of the
-        `network-setup` systemd service.  Note that if
-        you are using DHCP to obtain the network configuration,
-        interfaces may not be fully configured yet.
+        Shell commands to be executed after all the network
+        interfaces have been created, but not necessarily
+        fully configured.
       '';
     };
 
@@ -1694,8 +1705,7 @@ in
       type = types.bool;
       description = ''
         Whether we should use networkd as the network configuration backend or
-        the legacy script based system. Note that this option is experimental,
-        enable at your own risk.
+        the legacy script based system.
       '';
     };
 
@@ -1853,6 +1863,20 @@ in
         '';
       };
     };
+
+    networking.localCommands = lib.mkIf config.networking.resolvconf.enable ''
+      # Set the static DNS configuration, if given.
+      ${pkgs.openresolv}/sbin/resolvconf -m 1 -a static <<EOF
+      ${optionalString (cfg.nameservers != [ ] && cfg.domain != null) ''
+        domain ${cfg.domain}
+      ''}
+      ${optionalString (cfg.search != [ ]) ("search " + concatStringsSep " " cfg.search)}
+      ${flip concatMapStrings cfg.nameservers (ns: ''
+        nameserver ${ns}
+      '')}
+      EOF
+    '';
+
     services.mstpd = mkIf needsMstpd { enable = true; };
 
     virtualisation.vswitch = mkIf (cfg.vswitches != { }) { enable = true; };

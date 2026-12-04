@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lldpd";
-  version = "1.0.21";
+  version = "1.0.23";
 
   src = fetchurl {
     url = "https://media.luffy.cx/files/lldpd/lldpd-${finalAttrs.version}.tar.gz";
-    hash = "sha256-WxsBBgeaB4W1XhvkXOxAtmtBd58+5vGo0tvXXTid8JE=";
+    hash = "sha256-tl/DgOIGOj+xVVX0E/GSpjAG9v0Mgf1STjpDhRcAxIs=";
   };
 
   configureFlags = [
@@ -62,7 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "802.1ab implementation (LLDP) to help you locate neighbors of all your equipments";
+    changelog = "https://github.com/lldpd/lldpd/releases/tag/${finalAttrs.version}";
+    description = "802.1ab implementation (LLDP) to help you locate neighbors of all your equipment";
     homepage = "https://lldpd.github.io/";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [ fpletz ];

@@ -29,6 +29,8 @@ buildGoModule (finalAttrs: {
     gzip -c didder.1 > $out/share/man/man1/didder.1.gz
   '';
 
+  __structuredAttrs = true;
+
   meta = finalAttrs.src.meta // {
     description = "Extensive, fast, and accurate command-line image dithering tool";
     license = lib.licenses.gpl3;

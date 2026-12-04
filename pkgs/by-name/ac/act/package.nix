@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "act";
-  version = "0.2.87";
+  version = "0.2.99";
 
   src = fetchFromGitHub {
     owner = "nektos";
     repo = "act";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i3DaVLspm/lP6HvRD56qToi3Vj9MijK0IfZA4n2Y5IA=";
+    hash = "sha256-tXfxzDtd45TRNv+sOxyQ3otPAKJu1siuBA9Zy5C+sIw=";
   };
 
-  vendorHash = "sha256-MsrWfrXuIi1m0vhDR05qbD4ynNpKvKwjUgDKbaq5iLs=";
+  vendorHash = "sha256-qxR/rveiXZAqtQfapqtcW81QlJxvQdn+Hv3VGpcSPyA=";
 
   doCheck = false;
 

@@ -1,27 +1,30 @@
 {
   lib,
   fetchFromGitHub,
-  flutter338,
+  flutter341,
   autoPatchelfHook,
   buildGoModule,
   keybinder3,
   libayatana-appindicator,
+  pkg-config,
+  gtk3,
+  webkitgtk_4_1,
 }:
 
 let
-  version = "1.9.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "GopeedLab";
     repo = "gopeed";
     tag = "v${version}";
-    hash = "sha256-kLWhAQfzqZ9/THYeU/W4YOJYfMnqoTbyobC2P9YYddI=";
+    hash = "sha256-/FuE6mMoORG1Jf4pTcqbwlPXkEJ+TswloRz3B+bJM6A=";
   };
 
   metaCommon = {
     description = "Modern download manager";
     homepage = "https://github.com/GopeedLab/gopeed";
-    license = with lib.licenses; [ gpl3Plus ];
+    license = lib.licenses.gpl3Plus;
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
@@ -30,7 +33,14 @@ let
     inherit version src;
     pname = "libgopeed";
 
-    vendorHash = "sha256-XTVFqKn0JeOC/QFns0GhIYqu1FB+eFg6bgIi4G7Lw1o=";
+    vendorHash = "sha256-PLWxyacuJgKmY+0M5p474F9RHw45FXgVVAwhkb8LhgM=";
+
+    nativeBuildInputs = [ pkg-config ];
+
+    buildInputs = [
+      gtk3
+      webkitgtk_4_1
+    ];
 
     buildPhase = ''
       runHook preBuild
@@ -45,7 +55,7 @@ let
     meta = metaCommon;
   };
 in
-flutter338.buildFlutterApplication {
+flutter341.buildFlutterApplication {
   inherit version src;
   pname = "gopeed";
 

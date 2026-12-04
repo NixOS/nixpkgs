@@ -12,15 +12,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pykaleidescape";
-  version = "1.1.3";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SteveEasley";
     repo = "pykaleidescape";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IA6BefKBFMfatiaw+Ye8NdYZ6BDlR1z4L+YkZ4Iy3Wg=";
+    hash = "sha256-hVjxbmacnv3Ky0WYT2QGWMk/DPUiO151EE1l06GXiNU=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools==84.0.0" "setuptools"
+  '';
 
   build-system = [ setuptools ];
 
@@ -44,6 +49,8 @@ buildPythonPackage (finalAttrs: {
     # stuck in EpollSelector.poll()
     "test_manual_disconnect"
     "test_concurrency"
+    "test_reconnect_calls_on_reconnect"
+    "test_refresh_after_reconnect"
   ];
 
   meta = {

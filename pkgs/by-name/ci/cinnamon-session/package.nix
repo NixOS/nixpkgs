@@ -7,14 +7,13 @@
   gsettings-desktop-schemas,
   gtk3,
   libcanberra,
-  libxslt,
   meson,
   ninja,
   pkg-config,
   python3,
   lib,
   stdenv,
-  systemd,
+  systemdLibs,
   wrapGAppsHook3,
   xapp,
   libxtst,
@@ -39,13 +38,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-session";
-  version = "6.6.3";
+  version = "6.8.0";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-session";
     tag = finalAttrs.version;
-    hash = "sha256-fmeLywpM4QhgyiX68E+4vosUK2WKGVJ1Cx8pYdOnb+k=";
+    hash = "sha256-DAJpmnWRYSJNUQ6S5jxQM5IrnbdImVQ/CR5UAAOcQG4=";
   };
 
   buildInputs = [
@@ -61,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxau
     libxcomposite
 
-    systemd
+    systemdLibs
 
     libxtst
     libxrender
@@ -80,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
     libexecinfo
     python3
     pkg-config
-    libxslt
   ];
 
   mesonFlags = [
@@ -100,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix XDG_CONFIG_DIRS : "${cinnamon-settings-daemon}/etc/xdg"
     )
   '';
+
+  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
 
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-session";

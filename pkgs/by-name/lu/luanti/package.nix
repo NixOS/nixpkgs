@@ -2,9 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  substitute,
   cmake,
-  coreutils,
   libpng,
   bzip2,
   curl,
@@ -23,6 +21,7 @@
   graphviz,
   libxi,
   libx11,
+  libzip,
   gmp,
   libspatialindex,
   leveldb,
@@ -43,25 +42,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "luanti";
-  version = "5.15.2";
+  version = "5.18.1";
 
   src = fetchFromGitHub {
     owner = "luanti-org";
     repo = "luanti";
     tag = finalAttrs.version;
-    hash = "sha256-E7YkUFuDvEuJpmn7ReasKZnQHucl6YbTk8InUtzTi9U=";
+    hash = "sha256-ZcgwdzjkpazanUee82edrrs58P9+yquxRaqxfLiSnpY=";
   };
-
-  patches = [
-    (substitute {
-      src = ./0000-mark-rm-for-substitution.patch;
-      substitutions = [
-        "--subst-var-by"
-        "RM_COMMAND"
-        "${coreutils}/bin/rm"
-      ];
-    })
-  ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
@@ -99,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     gmp
     libspatialindex
+    libzip
   ]
   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform luajit) luajit
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

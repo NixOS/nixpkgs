@@ -26,14 +26,9 @@ in
 
     package = lib.mkPackageOption pkgs "gamescope" { };
 
-    capSysNice = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = ''
-        Add cap_sys_nice capability to the GameScope
-        binary so that it may renice itself.
-      '';
-    };
+    enableWsi = lib.mkEnableOption "gamescope-wsi, the Vulkan WSI layer, alongside gamescope";
+
+    capSysNice = lib.mkEnableOption "the cap_sys_nice capability on the GameScope binary so that it may renice itself";
 
     args = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -76,6 +71,11 @@ in
     };
 
     environment.systemPackages = lib.mkIf (!cfg.capSysNice) [ gamescope ];
+
+    hardware.graphics = lib.optionalAttrs cfg.enableWsi {
+      extraPackages = with pkgs; [ gamescope-wsi ];
+      extraPackages32 = with pkgs; [ pkgsi686Linux.gamescope-wsi ];
+    };
   };
 
   meta.maintainers = [ ];

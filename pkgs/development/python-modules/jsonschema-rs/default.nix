@@ -1,16 +1,19 @@
 {
   buildPythonPackage,
+  cacert,
   fetchPypi,
   hypothesis,
   lib,
   nix-update-script,
   pytestCheckHook,
   rustPlatform,
+  pkg-config,
+  aws-lc,
 }:
 
 buildPythonPackage rec {
   pname = "jsonschema-rs";
-  version = "0.39.0";
+  version = "0.63.2";
 
   pyproject = true;
 
@@ -18,17 +21,22 @@ buildPythonPackage rec {
   src = fetchPypi {
     inherit version;
     pname = "jsonschema_rs";
-    hash = "sha256-K+7QayZF5O6cO6fl23CnYCi6jJl4plSwdl5nji1sbfM=";
+    hash = "sha256-lYJX9ISBasDCL8Git79eGfFyR7aHt+kBkRFJlZYOl2g=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-2YNunqzejzDCj7mv9S8g/kY+t39YtQQ2jMeeTwc+NCs=";
+    hash = "sha256-jRP4HoSLetcfHc2L4AQU6/cTbothoM0cJqKAhmk9U78=";
   };
 
   nativeBuildInputs = with rustPlatform; [
     cargoSetupHook
     maturinBuildHook
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
   ];
 
   nativeCheckInputs = [
@@ -36,7 +44,32 @@ buildPythonPackage rec {
     pytestCheckHook
   ];
 
+  preCheck = ''
+    # reqwest fails to build its HTTP client on Linux without a CA bundle
+    # ("No CA certificates were loaded from the system").
+    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+
+    # conftest.py imports `jsonschema_testsuite_pyo3`, a test-only extension
+    # module built from a crate that is not shipped in the sdist. An empty
+    # stub satisfies the import; the tests that use it are disabled below.
+    mkdir -p "$TMPDIR/testsuite-stub"
+    touch "$TMPDIR/testsuite-stub/jsonschema_testsuite_pyo3.py"
+    export PYTHONPATH="$TMPDIR/testsuite-stub:$PYTHONPATH"
+  '';
+
+  # Need the official JSON Schema Test Suite, which is fetched as a git
+  # submodule and not bundled in the sdist.
+  disabledTestPaths = [
+    "crates/jsonschema-py/tests-py/test_annotation_suite.py"
+    "crates/jsonschema-py/tests-py/test_suite.py"
+  ];
+
+  # Require the real `jsonschema_testsuite_pyo3` module (see preCheck).
+  disabledTests = [ "codegen" ];
+
   pythonImportsCheck = [ "jsonschema_rs" ];
+
+  __darwinAllowLocalNetworking = true;
 
   passthru.updateScript = nix-update-script { };
 

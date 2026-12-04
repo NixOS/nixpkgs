@@ -42,19 +42,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-classic";
-  version = "1.0.3";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-classic==${finalAttrs.version}";
-    hash = "sha256-vCYdBBN9vU8gWedCxKXnzLzZ5C7pYl3KyECBNAQggto=";
+    hash = "sha256-xtYGtazZye8sZDltPGaRT5DC/wOVhmdIJkwyVb5I3LE=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/langchain";
 
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [ "langchain-core" ];
 
   dependencies = [
     langchain-core
@@ -98,6 +100,8 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # Network access (web.example.com)
     "test_socket_disabled"
+    # Fails due to JSON formatting differences
+    "test_configurable"
   ];
 
   # Bulk updater selects wrong tag
@@ -105,6 +109,7 @@ buildPythonPackage (finalAttrs: {
     skipBulkUpdate = true;
     updateScript = gitUpdater {
       rev-prefix = "langchain-classic==";
+      ignoredVersions = "a|b|dev|rc";
     };
   };
 

@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
-  nodejs_24,
-  pnpm_10,
+  nodejs_26,
+  pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
   python3,
@@ -15,18 +15,23 @@
   yq-go,
   cctools,
 }:
+
 let
-  nodejs = nodejs_24;
+  nodejs = nodejs_26;
+  pnpm = pnpm_11;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "43.132.1";
+  version = "44.247.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-vb7MIDxc1ZnjU/sBZqe0BwFzS8jlDjmW2HYkEPOQzIM=";
+    hash = "sha256-P0tlgSjt3OY6UymMoPobz1NAUmh5gLm2NqpL9JG91fM=";
   };
 
   postPatch = ''
@@ -38,20 +43,20 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpmConfigHook
-    pnpm_10
+    pnpm
     python3
     yq-go
   ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     xcbuild
     cctools # contains libtool, required by better-sqlite3
   ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 2;
-    hash = "sha256-F7yity4PK3WYgq/DguJ4uz9QnOW9VRZuCgfUi2BryqQ=";
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = "sha256-KM5vpUTleTwzsIgmHp3qRNy4FBa0INURWXAlvDq33KI=";
   };
 
   env.COREPACK_ENABLE_STRICT = 0;
@@ -61,31 +66,20 @@ stdenv.mkDerivation (finalAttrs: {
 
     # relax nodejs version
     yq '.engines.node = "${nodejs.version}"' -i package.json
-
-    pnpm build
-    find -name 'node_modules' -type d -exec rm -rf {} \; || true
-    pnpm install --offline --prod --ignore-scripts
   ''
-  # The optional dependencies re2 and better-sqlite3 are not built by pnpm and need to be built manually.
-  # If re2 is not built, you will get an annoying warning when you run renovate.
-  # better-sqlite3 is required.
+  # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
+  # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
+  # new native dependencies could bloat up binary size.
   + ''
-    pushd node_modules/.pnpm/re2*/node_modules/re2
+    pnpm rebuild
+    pnpm build
+    pnpm prune --prod --ignore-scripts
 
-    mkdir -p $HOME/.node-gyp/${nodejs.version}
-    echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
-    ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
-    export npm_config_nodedir=${nodejs}
-    npm run rebuild
-    rm -rf build/Release/{obj.target,.deps} vendor
-
-    popd
-
-    pushd node_modules/.pnpm/better-sqlite3*/node_modules/better-sqlite3
-    npm run build-release
-    rm -rf build/Release/{obj.target,sqlite3.a,.deps} deps
-
-    popd
+    # re2 only needs its compiled addon at runtime, the rest of its build output
+    # and node-gyp reference python3, pnpm and nodejs-slim
+    re2=$(echo node_modules/.pnpm/re2@*/node_modules/re2)
+    find $re2/build -mindepth 1 ! -path $re2/build/Release ! -path $re2/build/Release/re2.node -delete
+    rm -r $re2/vendor $re2/../node-gyp node_modules/.pnpm/{node-gyp@*,node_modules/node-gyp}
 
     runHook postBuild
   '';
@@ -119,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     };
   };
+
+  disallowedRequisites = [
+    python3
+    pnpm
+    pnpm.nodejs-slim
+  ];
 
   meta = {
     description = "Cross-platform Dependency Automation by Mend.io";

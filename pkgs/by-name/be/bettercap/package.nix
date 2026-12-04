@@ -12,18 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "bettercap";
-  version = "2.41.5";
+  version = "2.42.0";
 
   src = fetchFromGitHub {
     owner = "bettercap";
     repo = "bettercap";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-mw2Fe/7kSowozUpmXC5tMHZ02bF5+UHmy+lmkJ6SeLM=";
+    sha256 = "sha256-oNPa+QThiQ5vJwUa9pCQUYS/uYAwRzEmIgtfOTWToPs=";
   };
 
-  vendorHash = "sha256-ssNGy40KMJ9P33uEGyYOer92QRS2T6DQlKaf/3XMFwQ=";
-
-  doCheck = false;
+  vendorHash = "sha256-LVl105ItFXVLXdGLGtO3LaYl9mrMbIHd515Huv7gGHs=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
@@ -35,6 +33,8 @@ buildGoModule (finalAttrs: {
     libnetfilter_queue
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Man in the middle tool";
     longDescription = ''
@@ -43,10 +43,7 @@ buildGoModule (finalAttrs: {
       in realtime, sniff for credentials and much more.
     '';
     homepage = "https://www.bettercap.org/";
-    license = with lib.licenses; [ gpl3Only ];
+    license = lib.licenses.gpl3Only;
     mainProgram = "bettercap";
-    # Broken on darwin for Go toolchain > 1.22, with error:
-    # 'link: golang.org/x/net/internal/socket: invalid reference to syscall.recvmsg'
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

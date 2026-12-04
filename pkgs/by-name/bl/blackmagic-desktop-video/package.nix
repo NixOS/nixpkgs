@@ -14,10 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "blackmagic-desktop-video";
-  version = "16.0";
+  version = "16.6";
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+  ];
 
   buildInputs = [
-    autoPatchelfHook
     libcxx
     libGL
     gcc.cc.lib
@@ -30,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
       {
         outputHashMode = "recursive";
         outputHashAlgo = "sha256";
-        outputHash = "sha256-AdJiPG0kJBk3SH633kwLbS36LjFeFAwzYTrfEjkvup4=";
+        outputHash = "sha256-gkM7B2C+31nXnFn8yuj1C0cfIJpTLCO/Mix2Pm7NLdc=";
 
         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
 

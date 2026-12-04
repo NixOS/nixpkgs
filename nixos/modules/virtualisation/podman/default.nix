@@ -122,8 +122,7 @@ in
     extraRuntimes = mkOption {
       type = with types; listOf package;
       # keep the default in sync with the podman package
-      default = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ];
-      defaultText = lib.literalExpression "lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ]";
+      default = [ ];
       example = lib.literalExpression ''
         [
           pkgs.gvisor
@@ -183,20 +182,7 @@ in
                 config.systemd.package # To allow systemd-based container healthchecks
               ]
               ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
-            extraRuntimes =
-              cfg.extraRuntimes
-              ++
-                lib.optionals
-                  (
-                    config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or ""
-                    == "slirp4netns"
-                  )
-                  (
-                    with pkgs;
-                    [
-                      slirp4netns
-                    ]
-                  );
+            inherit (cfg) extraRuntimes;
           };
       };
 
@@ -207,6 +193,28 @@ in
       description = ''
         Settings for podman's default network.
       '';
+    };
+
+    dns = {
+      openFirewall = lib.mkOption {
+        type = lib.types.bool;
+        default = config.networking.firewall.backend != "firewalld";
+        defaultText = lib.literalExpression ''
+          config.networking.firewall.backend != "firewalld"
+        '';
+        description = ''
+          Whether to allow DNS (port 53) from all network interfaces configured in {option}`virtualisation.podman.dns.interfaces` to aardvark-dns.
+        '';
+      };
+      interfaces = lib.mkOption {
+        type = lib.types.listOf lib.types.nonEmptyStr;
+        default = [ ];
+        description = ''
+          List of network interfaces which should have DNS (port 53) traffic allowed.
+          Auto-named interfaces (`podman0`, `podman1`, ...) are allowed by default.
+          Add custom podman networks with an explicitly set interface name here.
+        '';
+      };
     };
 
   };
@@ -235,6 +243,8 @@ in
         // cfg.defaultNetwork.settings
       );
       inherit (networkConfig) dns_enabled network_interface;
+      isFirewallD = config.networking.firewall.backend == "firewalld";
+      isNftables = config.networking.firewall.backend == "nftables";
     in
     lib.mkIf cfg.enable {
       warnings = lib.optionals cfg.enableNvidia [
@@ -243,7 +253,18 @@ in
         ''
       ];
 
-      environment.systemPackages = [ cfg.package ] ++ lib.optional cfg.dockerCompat dockerCompat;
+      environment = {
+        systemPackages = [ cfg.package ] ++ lib.optional cfg.dockerCompat dockerCompat;
+        # To provide helper binaries (e.g. catatonit) with stable paths.
+        pathsToLink = [ "/libexec/podman" ];
+      };
+
+      virtualisation.containers = {
+        enable = true;
+        containersConf.settings = {
+          containers.init_path = lib.mkDefault "/run/current-system/sw/libexec/podman/catatonit";
+        };
+      };
 
       # https://github.com/containers/podman/blob/097cc6eb6dd8e598c0e8676d21267b4edb11e144/docs/tutorials/basic_networking.md#default-network
       environment.etc."containers/networks/podman.json" = lib.mkIf (cfg.defaultNetwork.settings != { }) {
@@ -251,19 +272,20 @@ in
       };
 
       # containers cannot reach aardvark-dns otherwise
-      networking.firewall = lib.mkIf (config.networking.firewall.backend != "firewalld") {
-        interfaces.${network_interface}.allowedUDPPorts = lib.mkIf dns_enabled [ 53 ];
-      };
+      networking.firewall.interfaces = lib.mkIf cfg.dns.openFirewall (
+        lib.genAttrs cfg.dns.interfaces (_: {
+          allowedUDPPorts = [ 53 ];
+          allowedTCPPorts = [ 53 ];
+        })
+      );
 
-      virtualisation.containers = {
-        enable = true; # Enable common /etc/containers configuration
-        containersConf.settings = {
-          network = {
-            network_backend = "netavark";
-            firewall_driver = lib.mkIf config.networking.nftables.enable "nftables";
-          };
-        };
-      };
+      virtualisation.podman.dns.interfaces =
+        lib.mkIf (!isFirewallD)
+          # Add `network_interface` if it doesn't match the wildcard.
+          (
+            lib.optional (dns_enabled && (!lib.hasPrefix "podman" network_interface)) network_interface
+            ++ lib.singleton (if isNftables then "podman*" else "podman+")
+          );
 
       systemd.packages = [ cfg.package ];
 
@@ -292,14 +314,22 @@ in
       };
 
       systemd.services.podman.environment = config.networking.proxy.envVars;
-      systemd.sockets.podman.wantedBy = [ "sockets.target" ];
-      systemd.sockets.podman.socketConfig.SocketGroup = "podman";
-      # Podman does not support multiple sockets, as of podman 5.0.2, so we use
-      # a symlink. Unfortunately this does not let us use an alternate group,
-      # such as `docker`.
-      systemd.sockets.podman.socketConfig.Symlinks = lib.mkIf cfg.dockerSocket.enable [
-        "/run/docker.sock"
-      ];
+
+      systemd.sockets.podman = {
+        wantedBy = [ "sockets.target" ];
+        socketConfig = {
+          SocketGroup = "podman";
+          # Upstream defaults to 0700
+          DirectoryMode = "0755";
+
+          # Podman does not support multiple sockets, as of podman 5.0.2, so we use
+          # a symlink. Unfortunately this does not let us use an alternate group,
+          # such as `docker`.
+          Symlinks = lib.mkIf cfg.dockerSocket.enable [
+            "/run/docker.sock"
+          ];
+        };
+      };
 
       systemd.user.services.podman.environment = config.networking.proxy.envVars;
       systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
@@ -309,22 +339,7 @@ in
         RandomizedDelaySec = 1800;
       };
 
-      systemd.tmpfiles.packages = [
-        # The /run/podman rule interferes with our podman group, so we remove
-        # it and let the systemd socket logic take care of it.
-        (pkgs.runCommand "podman-tmpfiles-nixos"
-          {
-            package = cfg.package;
-            preferLocalBuild = true;
-          }
-          ''
-            mkdir -p $out/lib/tmpfiles.d/
-            grep -v 'D! /run/podman 0700 root root' \
-              <$package/lib/tmpfiles.d/podman.conf \
-              >$out/lib/tmpfiles.d/podman.conf
-          ''
-        )
-      ];
+      systemd.tmpfiles.packages = [ cfg.package ];
 
       users.groups.podman = { };
 
@@ -337,6 +352,13 @@ in
           assertion = cfg.dockerSocket.enable -> !config.virtualisation.docker.enable;
           message = ''
             The options virtualisation.podman.dockerSocket.enable and virtualisation.docker.enable conflict, because only one can serve the socket.
+          '';
+        }
+        {
+          assertion = cfg.dns.openFirewall -> !isFirewallD;
+          message = ''
+            The option `virtualisation.podman.dns.openFirewall` cannot be used with the `firewalld` firewall backend.
+            The `firewalld` backend is not affected by the DNS firewall issue the option is built for.
           '';
         }
       ];

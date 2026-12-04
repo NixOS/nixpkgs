@@ -16,24 +16,25 @@
   pkg-config,
   rustPlatform,
   stdenv,
+  sqlite,
   udev,
   wrapGAppsHook4,
+  writableTmpDirAsHomeHook,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wayle";
-  version = "0.2.1";
+  version = "0.7.1";
 
   __structuredAttrs = true;
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "wayle-rs";
     repo = "wayle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YzDrvCTPuCOCkq0A79IHP+LYZ7ev3IpmWkk6sHuwDts=";
+    hash = "sha256-XToa3/hr8T1bZ/tnhZzOJhyjg1QIUSlSdZjHptIlM24=";
   };
 
-  cargoHash = "sha256-KYYuB2TsHmHqYDXggWbj6HI0iZ0bepdMVDSQcocfXj4=";
+  cargoHash = "sha256-LypA6UCeG1afofYxqomMiY9uYOPFmA4A/EaJY1m/Bf4=";
 
   nativeBuildInputs = [
     copyDesktopItems
@@ -50,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
     libxkbcommon.dev
     pixman
+    sqlite
     udev
 
     # for generating libcava bindings
@@ -63,9 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bin=wayle-settings"
   ];
 
-  preCheck = ''
-    export HOME=$(mktemp -d)
-  '';
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   checkFlags = [
     # GTK4 failed to initialize (requires GUI?)

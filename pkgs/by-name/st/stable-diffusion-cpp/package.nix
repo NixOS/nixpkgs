@@ -23,11 +23,14 @@
   shaderc,
   vulkan-headers,
   vulkan-loader,
+  spirv-headers,
   spirv-tools,
 
-  metalSupport ? (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64),
+  metalSupport ? stdenv.hostPlatform.isDarwin,
   darwin,
   apple-sdk,
+
+  gitUpdater,
 }:
 
 let
@@ -35,14 +38,16 @@ let
     cmakeBool
     cmakeFeature
     optionals
-    optionalString
     ;
 
   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "stable-diffusion-cpp";
-  version = "master-558-8afbeb6";
+  version = "1141-e637c7b";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"
@@ -52,8 +57,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "leejet";
     repo = "stable-diffusion.cpp";
-    rev = "master-558-8afbeb6";
-    hash = "sha256-YRgOBvTk/+AfXeZIzkhCBNsLTzoLZ35+0eqtw7TP5ME=";
+    tag = "master-${finalAttrs.version}";
+    hash = "sha256-sOX5MOl7XvVL+PYuSM97azKtfZkthPJNuYQdt5nm72o=";
     fetchSubmodules = true;
   };
 
@@ -65,13 +70,16 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ++ optionals cudaSupport [
     (cudaPackages.cuda_nvcc)
     autoAddDriverRunpath
+  ]
+  ++ optionals vulkanSupport [
+    shaderc
   ];
 
   buildInputs =
     (optionals cudaSupport (
       with cudaPackages;
       [
-        cuda_cccl
+        cccl
         cuda_cudart
         libcublas
       ]
@@ -85,7 +93,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       ]
     ))
     ++ (optionals vulkanSupport [
-      shaderc
+      spirv-headers
       vulkan-headers
       vulkan-loader
       spirv-tools
@@ -99,7 +107,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (cmakeBool "SD_BUILD_EXAMPLES" true)
-    (cmakeBool "SD_BUILD_SHARED_LIBS" true)
+    (cmakeBool "SD_BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (cmakeBool "SD_USE_SYSTEM_GGML" false)
     (cmakeBool "SD_CUDA" cudaSupport)
     (cmakeBool "SD_HIPBLAS" rocmSupport)
@@ -112,17 +120,24 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
   ]
   ++ optionals rocmSupport [
+    (cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
     (cmakeFeature "CMAKE_HIP_ARCHITECTURES" (builtins.concatStringsSep ";" rocmGpuTargets))
   ];
+
+  passthru.updateScript = gitUpdater {
+    rev-prefix = "master-";
+    ignoredVersions = "^[0-9a-f]+$";
+  };
 
   meta = {
     description = "Stable Diffusion inference in pure C/C++";
     homepage = "https://github.com/leejet/stable-diffusion.cpp";
+    changelog = "https://github.com/leejet/stable-diffusion.cpp/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     mainProgram = "sd";
     maintainers = with lib.maintainers; [
-      dit7ya
       adriangl
+      jk
     ];
     platforms = lib.platforms.unix;
     badPlatforms = lib.optionals (cudaSupport || openclSupport) lib.platforms.darwin;

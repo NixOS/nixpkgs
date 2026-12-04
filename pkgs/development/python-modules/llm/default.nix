@@ -4,13 +4,14 @@
   callPackage,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   pytestCheckHook,
-  replaceVars,
   setuptools,
+  click,
   click-default-group,
   condense-json,
+  httpx2,
   numpy,
+  httpx2-pytest,
   openai,
   pip,
   pluggy,
@@ -22,11 +23,10 @@
   sqlite-migrate,
   cogapp,
   pytest-asyncio,
-  pytest-httpx,
   pytest-recording,
-  sqlite,
   sqlite-utils,
   syrupy,
+  typing-extensions,
   llm-echo,
 }:
 let
@@ -63,15 +63,19 @@ let
   withPlugins =
     # Keep this list up to date with the plugins in python3Packages!
     {
+      llm-all-models-async ? false,
       llm-anthropic ? false,
       llm-cmd ? false,
+      llm-cmd-comp ? false,
       llm-command-r ? false,
       llm-deepseek ? false,
       llm-docs ? false,
       llm-echo ? false,
       llm-fragments-github ? false,
+      llm-fragments-pdf ? false,
       llm-fragments-pypi ? false,
       llm-fragments-reader ? false,
+      llm-fragments-site-text ? false,
       llm-fragments-symbex ? false,
       llm-gemini ? false,
       llm-gguf ? false,
@@ -81,19 +85,27 @@ let
       llm-groq ? false,
       llm-hacker-news ? false,
       llm-jq ? false,
+      llm-keys-ui ? false,
       llm-llama-server ? false,
       llm-lmstudio ? false,
+      llm-mcp-client ? false,
+      llm-meta-ai ? false,
       llm-mistral ? false,
       llm-ollama ? false,
+      llm-openai-decisions ? false,
       llm-openai-plugin ? false,
       llm-openrouter ? false,
       llm-pdf-to-images ? false,
       llm-perplexity ? false,
+      llm-public-ai ? false,
       llm-sentence-transformers ? false,
       llm-templates-fabric ? false,
       llm-templates-github ? false,
       llm-tools-datasette ? false,
+      llm-tools-edit ? false,
+      llm-tools-exa ? false,
       llm-tools-quickjs ? false,
+      llm-tools-rag ? false,
       llm-tools-simpleeval ? false,
       llm-tools-sqlite ? false,
       llm-venice ? false,
@@ -164,10 +176,9 @@ let
       '') withPluginsArgNames
     )
   );
-
-  llm = buildPythonPackage rec {
+  llm = buildPythonPackage (finalAttrs: {
     pname = "llm";
-    version = "0.30";
+    version = "0.38";
     pyproject = true;
 
     build-system = [ setuptools ];
@@ -175,20 +186,12 @@ let
     src = fetchFromGitHub {
       owner = "simonw";
       repo = "llm";
-      tag = version;
-      hash = "sha256-+8fwx7sS1vFSTqb+p2uDLqWW/UIx8WoW3kYJihznRRg=";
+      tag = finalAttrs.version;
+      hash = "sha256-rlzrVOgvqtqU4I1y7ioyhHsSNxjmHkrsqz/Z7AYDiD0=";
     };
 
     patches = [
       ./001-disable-install-uninstall-commands.patch
-    ]
-    # See https://github.com/NixOS/nixpkgs/issues/476258 and https://github.com/simonw/llm/pull/1334
-    # TODO: Remove when sqlite 3.52.x is released.
-    ++ lib.optionals (sqlite.version == "3.51.1") [
-      (fetchpatch {
-        url = "https://github.com/simonw/llm/commit/6e24b883c3e3c4ddd2ec9006714d0a9ec17b59da.patch";
-        hash = "sha256-4AKQdZCr6qxuWnjWoSW6I44hPL5e7tnvREx2Ns0WwNc=";
-      })
     ];
 
     postPatch = ''
@@ -197,9 +200,10 @@ let
     '';
 
     dependencies = [
+      click
       click-default-group
       condense-json
-      numpy
+      httpx2
       openai
       pip
       pluggy
@@ -208,15 +212,15 @@ let
       python-ulid
       pyyaml
       setuptools # for pkg_resources
-      sqlite-migrate
       sqlite-utils
+      typing-extensions
     ];
 
     nativeCheckInputs = [
       cogapp
       numpy
       pytest-asyncio
-      pytest-httpx
+      httpx2-pytest
       pytest-recording
       syrupy
       pytestCheckHook
@@ -265,7 +269,7 @@ let
     meta = {
       homepage = "https://github.com/simonw/llm";
       description = "Access large language models from the command-line";
-      changelog = "https://github.com/simonw/llm/releases/tag/${src.tag}";
+      changelog = "https://github.com/simonw/llm/releases/tag/${finalAttrs.src.tag}";
       license = lib.licenses.asl20;
       mainProgram = "llm";
       maintainers = with lib.maintainers; [
@@ -274,6 +278,6 @@ let
         philiptaron
       ];
     };
-  };
+  });
 in
 llm

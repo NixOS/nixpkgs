@@ -29,7 +29,7 @@ let
       # core and the actual application are highly coupled
       azure-cli-core = buildAzureCliPackage {
         pname = "azure-cli-core";
-        format = "setuptools";
+        pyproject = true;
         inherit version src;
 
         sourceRoot = "${src.name}/src/azure-cli-core";
@@ -44,7 +44,11 @@ let
           ./0001-optional-immutable-configuration-dir.patch
         ];
 
-        propagatedBuildInputs =
+        build-system = with self; [ setuptools ];
+
+        pythonRelaxDeps = true;
+
+        dependencies =
           with self;
           [
             argcomplete
@@ -105,12 +109,14 @@ let
       azure-cli-telemetry = buildAzureCliPackage {
         pname = "azure-cli-telemetry";
         version = "1.1.0";
-        format = "setuptools";
+        pyproject = true;
         inherit src;
 
         sourceRoot = "${src.name}/src/azure-cli-telemetry";
 
-        propagatedBuildInputs = with self; [
+        build-system = with self; [ setuptools ];
+
+        dependencies = with self; [
           applicationinsights
           portalocker
         ];
@@ -124,6 +130,16 @@ let
 
         meta.downloadPage = "https://github.com/Azure/azure-cli/blob/azure-cli-${version}/src/azure-cli-telemetry/";
       };
+
+      # ImportError: cannot import name 'FeatureFlagClient' from 'azure.appconfiguration' (was dropped with 1.10.0)
+      azure-appconfiguration = super.azure-appconfiguration.overridePythonAttrs (attrs: rec {
+        version = "1.10.0b1";
+        src = fetchPypi {
+          pname = "azure_appconfiguration";
+          inherit version;
+          hash = "sha256-0JTwA4ahPFCYbWI8/0PNHOHxeCyUKdJ7wFkfrOaenGo=";
+        };
+      });
 
       # Error loading command module 'batch': No module named 'azure.batch._model_base'
       azure-batch = super.azure-batch.overridePythonAttrs (attrs: rec {
@@ -148,8 +164,14 @@ let
 
       # AttributeError: type object 'CustomDomainsOperations' has no attribute 'disable_custom_https'
       azure-mgmt-cdn =
-        overrideAzureMgmtPackage super.azure-mgmt-cdn "12.0.0" "zip"
-          "sha256-t8PuIYkjS0r1Gs4pJJJ8X9cz8950imQtbVBABnyMnd0=";
+        (overrideAzureMgmtPackage super.azure-mgmt-cdn "12.0.0" "zip"
+          "sha256-t8PuIYkjS0r1Gs4pJJJ8X9cz8950imQtbVBABnyMnd0="
+        ).overridePythonAttrs
+          (attrs: {
+            propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
+              self.msrest
+            ];
+          });
 
       # ImportError: cannot import name 'ConfigMap' from 'azure.mgmt.containerinstance.models'
       azure-mgmt-containerinstance = super.azure-mgmt-containerinstance.overridePythonAttrs (attrs: rec {
@@ -167,29 +189,36 @@ let
           "sha256-QcHY1wCwQyVOEdUi06/wEa4dqJH5Ccd33gJ1Sju0qZA=";
 
       # ValueError: The operation 'azure.mgmt.hdinsight.operations#ExtensionsOperations.get_azure_monitor_agent_status' is invalid.
-      azure-mgmt-hdinsight =
-        overrideAzureMgmtPackage super.azure-mgmt-hdinsight "9.0.0b3" "tar.gz"
-          "sha256-clSeCP8+7T1uI4Nec+zhzDK980C9+JGeeJFsNSwgD2Q=";
+      azure-mgmt-hdinsight = super.azure-mgmt-hdinsight.overridePythonAttrs (attrs: rec {
+        version = "9.1.0b2";
+        src = fetchPypi {
+          pname = "azure_mgmt_hdinsight";
+          inherit version;
+          hash = "sha256-Ww0TNeLBpzvAiRq7sXjcAGMJdW0eC8V2bBgyuftEJxc=";
+        };
+      });
 
       # ValueError: The operation 'azure.mgmt.media.operations#MediaservicesOperations.create_or_update' is invalid.
       azure-mgmt-media =
         overrideAzureMgmtPackage super.azure-mgmt-media "9.0.0" "zip"
           "sha256-TI7l8sSQ2QUgPqiE3Cu/F67Wna+KHbQS3fuIjOb95ZM=";
 
-      # ModuleNotFoundError: No module named 'azure.mgmt.monitor.operations'
-      azure-mgmt-monitor = super.azure-mgmt-monitor.overridePythonAttrs (attrs: rec {
-        version = "7.0.0b1";
-        src = fetchPypi {
-          pname = "azure_mgmt_monitor"; # Different from src.pname in the original package.
-          inherit version;
-          hash = "sha256-WR4YZMw4njklpARkujsRnd6nwTZ8M5vXFcy9AfL9oj4=";
-        };
-      });
-
       # AttributeError: module 'azure.mgmt.rdbms.postgresql_flexibleservers.operations' has no attribute 'BackupsOperations'
       azure-mgmt-rdbms =
         overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
           "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ=";
+
+      # InvalidRequestContent: After parsing a value an unexpected character was encountered: $. Path 'location'
+      azure-mgmt-resource-deployments =
+        super.azure-mgmt-resource-deployments.overridePythonAttrs
+          (attrs: rec {
+            version = "1.0.0b1";
+            src = fetchPypi {
+              pname = "azure_mgmt_resource_deployments"; # Different from src.pname in the original package.
+              inherit version;
+              hash = "sha256-c1m0JliCbn5/8T5tuwxJDpX8yV28oiTSuFz3GtdTXx0=";
+            };
+          });
 
       # azure.mgmt.resource will shadow the other azure.mgmt.resource.* packages unless we merge them together
       azure-mgmt-resource-all = py.pkgs.buildPythonPackage {
@@ -226,42 +255,149 @@ let
         doCheck = false;
       };
 
-      # ImportError: cannot import name 'IPRule' from 'azure.mgmt.signalr.models'
-      azure-mgmt-signalr =
-        overrideAzureMgmtPackage super.azure-mgmt-signalr "2.0.0b2" "tar.gz"
-          "sha256-05PUV8ouAKq/xhGxVEWIzDop0a7WDTV5mGVSC4sv9P4=";
+      # passivestamp subpackage must be installed into recoveryservicesbackup directory.
+      azure-mgmt-recoveryservicesbackup =
+        super.azure-mgmt-recoveryservicesbackup.overridePythonAttrs
+          (attrs: {
+            dependencies = attrs.dependencies ++ [ self.azure-mgmt-recoveryservicesbackup-passivestamp ];
+            postInstall = (attrs.postInstall or "") + ''
+              ln -s ${self.azure-mgmt-recoveryservicesbackup-passivestamp}/${py.sitePackages}/azure/mgmt/recoveryservicesbackup/passivestamp \
+                $out/${py.sitePackages}/azure/mgmt/recoveryservicesbackup/passivestamp
+            '';
+          });
 
       # ImportError: cannot import name 'AdvancedThreatProtectionName' from 'azure.mgmt.sql.models'
       azure-mgmt-sql = super.azure-mgmt-sql.overridePythonAttrs (attrs: rec {
-        version = "4.0.0b22";
+        version = "5.0.0b2";
         src = fetchPypi {
           pname = "azure_mgmt_sql"; # Different from src.pname in the original package.
           inherit version;
-          hash = "sha256-ku3YN9W9Cyx4zsKxAs4k9/oeDXApzi2uqAURqa72H0k=";
+          hash = "sha256-ifPodQ89xxSMUUqwPxmNn74qIxukxLjZ/seFUZi6AO8=";
         };
       });
 
-      # ValueError: The operation 'azure.mgmt.sqlvirtualmachine.operations#SqlVirtualMachinesOperations.begin_create_or_update' is invalid.
-      azure-mgmt-sqlvirtualmachine =
-        overrideAzureMgmtPackage super.azure-mgmt-sqlvirtualmachine "1.0.0b5" "zip"
-          "sha256-ZFgJflgynRSxo+B+Vso4eX1JheWlDQjfJ9QmupXypMc=";
-
-      # ModuleNotFoundError: No module named 'azure.mgmt.synapse.operations._kusto_pool_attached_database_configurations_operations'
-      azure-mgmt-synapse =
-        overrideAzureMgmtPackage super.azure-mgmt-synapse "2.1.0b5" "zip"
-          "sha256-5E6Yf1GgNyNVjd+SeFDbhDxnOA6fOAG6oojxtCP4m+k=";
-
-      # ModuleNotFoundError: No module named 'azure.mgmt.web.v2024_11_01'
-      azure-mgmt-web = super.azure-mgmt-web.overridePythonAttrs (attrs: rec {
-        version = "9.0.0";
+      # azure-cli requires 6.0.0b2; nixpkgs has an older beta
+      azure-mgmt-appconfiguration = super.azure-mgmt-appconfiguration.overridePythonAttrs (attrs: rec {
+        version = "6.0.0b2";
         src = fetchPypi {
-          pname = "azure_mgmt_web";
+          pname = "azure_mgmt_appconfiguration";
           inherit version;
-          hash = "sha256-RFXs07SYV3CFwZBObRcTklTjWLoH/mxINaiRu697BsI=";
+          hash = "sha256-Lt4HWb+rwaYsv7rx6asaBWbQoo004OX5aEsmUkeIhTQ=";
         };
       });
 
-      # Attribute virtual_machines does not exist - nixpkgs has 37.x but azure-cli 2.82.0 requires ~=34.1.0
+      # ManagedClusterAgentHostingConfiguration was removed in stable 15.0.0
+      azure-mgmt-cognitiveservices = super.azure-mgmt-cognitiveservices.overridePythonAttrs (attrs: rec {
+        version = "15.0.0b6";
+        src = fetchPypi {
+          pname = "azure_mgmt_cognitiveservices";
+          inherit version;
+          hash = "sha256-8bOQXoTTpMV9ZnyCa4S/vPkPOGr7IR3rlF3U5qhmzd0=";
+        };
+      });
+
+      # azure-cli requires ~=41.8.0; nixpkgs has 41.5.0
+      azure-mgmt-containerservice = super.azure-mgmt-containerservice.overridePythonAttrs (attrs: rec {
+        version = "41.8.0";
+        src = fetchPypi {
+          pname = "azure_mgmt_containerservice";
+          inherit version;
+          hash = "sha256-h/3A/MUXhTs4ISfKi7HHRvah06xb9t5Y5gyGdU6BDVg=";
+        };
+      });
+
+      # azure-cli requires 5.0.0b1; nixpkgs has 4.0.0
+      azure-mgmt-iothub = super.azure-mgmt-iothub.overridePythonAttrs (attrs: rec {
+        version = "5.0.0b1";
+        src = fetchPypi {
+          pname = "azure_mgmt_iothub";
+          inherit version;
+          hash = "sha256-CR8ZopF7W0hth8iOBGYqkFIGZiM9hwdGrucChNZVYgQ=";
+        };
+      });
+
+      # azure-cli requires 1.1.0b4; nixpkgs has 1.0.1
+      azure-mgmt-policyinsights =
+        (overrideAzureMgmtPackage super.azure-mgmt-policyinsights "1.1.0b4" "zip"
+          "sha256-aB16xyrhNYHJeitvdCeV+kik21B2LC+5/OSDQIGwTpI="
+        ).overridePythonAttrs
+          (attrs: {
+            propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ self.msrest ];
+          });
+
+      # azure-cli requires 3.0.0b3; nixpkgs has stable 3.0.0
+      azure-mgmt-postgresqlflexibleservers =
+        super.azure-mgmt-postgresqlflexibleservers.overridePythonAttrs
+          (attrs: rec {
+            version = "3.0.0b3";
+            src = fetchPypi {
+              pname = "azure_mgmt_postgresqlflexibleservers";
+              inherit version;
+              hash = "sha256-obejWJMY21uN4Yg5v8hUpgOLXUYa0p3qmfMFU5u+q0o=";
+            };
+          });
+
+      # nixpkgs has 4.0.0 (major bump); azure-cli requires ~=3.0.0
+      azure-mgmt-redhatopenshift = super.azure-mgmt-redhatopenshift.overridePythonAttrs (attrs: rec {
+        version = "3.0.0";
+        src = fetchPypi {
+          pname = "azure_mgmt_redhatopenshift";
+          inherit version;
+          hash = "sha256-R3XJvfNjI4g02hReX1n5doOrBPjdvSUN5F1F4zeYMn8=";
+        };
+      });
+
+      # nixpkgs has 7.0.0 (major bump); azure-cli requires 6.0.0
+      azure-mgmt-security =
+        overrideAzureMgmtPackage super.azure-mgmt-security "6.0.0" "tar.gz"
+          "sha256-zq/BhpiZBnEQvYMMXMmLybjzLY6oQMofaTsaX1Kl+LA=";
+
+      # nixpkgs has 8.2.0; azure-cli requires ~=10.0.0b1
+      azure-mgmt-servicebus = super.azure-mgmt-servicebus.overridePythonAttrs (attrs: rec {
+        version = "10.0.0b1";
+        src = fetchPypi {
+          pname = "azure_mgmt_servicebus";
+          inherit version;
+          hash = "sha256-u7xtucS8Bn+wgnH47aNWEp1gUcRTiXeo83USD05j95w=";
+        };
+      });
+
+      # azure-cli requires 1.2.0b3; nixpkgs has 1.1.0
+      azure-mgmt-servicelinker = super.azure-mgmt-servicelinker.overridePythonAttrs (attrs: rec {
+        version = "1.2.0b3";
+        src = fetchPypi {
+          pname = "azure_mgmt_servicelinker";
+          inherit version;
+          hash = "sha256-xRwRH7dsWeWPzsz+z9EZ+Mg+TWT9yneka2LYHsaj6ik=";
+        };
+      });
+
+      # azure-cli requires 25.3.0; nixpkgs has 24.0.1
+      azure-mgmt-storage = super.azure-mgmt-storage.overridePythonAttrs (attrs: rec {
+        version = "25.3.0";
+        src = fetchPypi {
+          pname = "azure_mgmt_storage";
+          inherit version;
+          hash = "sha256-vE/h6ib4xYv5yms2UJXP0ybWXO+hNd1fKeCTU8tjE+w=";
+        };
+      });
+
+      # nixpkgs has 2.0.0 (major bump); azure-cli requires 1.2.0
+      azure-monitor-query =
+        overrideAzureMgmtPackage super.azure-monitor-query "1.2.0" "zip"
+          "sha256-LFdDJEPyAwaeZOUAx+lYyjFlD2QZUFFf/mVVW6E0w3E=";
+
+      # nixpkgs has 26.0.0 which dropped ResourceManagementClient from the top-level namespace
+      azure-mgmt-resource = super.azure-mgmt-resource.overridePythonAttrs (attrs: rec {
+        version = "24.0.0";
+        src = fetchPypi {
+          pname = "azure_mgmt_resource";
+          inherit version;
+          hash = "sha256-z2uJlfzdQHrJ/x3UdAhxKUKaHZDbsax3+XwZuWI3smU=";
+        };
+      });
+
+      # Attribute virtual_machines does not exist, requires ~=34.1.0
       azure-mgmt-compute = super.azure-mgmt-compute.overridePythonAttrs (attrs: rec {
         version = "34.1.0";
         src = fetchPypi {
@@ -270,30 +406,6 @@ let
           hash = "sha256-zZ010cwbjLC9JBrVXJG3fRTgSuc8YyraEUATX5whf+E=";
         };
       });
-
-      # ValueError: The operation 'azure.mgmt.mysqlflexibleservers.operations#LongRunningBackupOperations.begin_delete' is invalid.
-      azure-mgmt-mysqlflexibleservers =
-        super.azure-mgmt-mysqlflexibleservers.overridePythonAttrs
-          (attrs: rec {
-            version = "1.1.0b2";
-            src = fetchPypi {
-              pname = "azure_mgmt_mysqlflexibleservers";
-              inherit version;
-              hash = "sha256-yGpEFn9VOP1uSvpUCV/gYW56/5HulsCVx9wc/kWO+Ro=";
-            };
-          });
-
-      # ModuleNotFoundError: No module named 'azure.mgmt.recoveryservicesbackup.activestamp'
-      azure-mgmt-recoveryservicesbackup =
-        super.azure-mgmt-recoveryservicesbackup.overridePythonAttrs
-          (attrs: rec {
-            version = "9.2.0";
-            src = fetchPypi {
-              pname = "azure_mgmt_recoveryservicesbackup";
-              inherit version;
-              hash = "sha256-xAKz4ipsOHnfVrw34AYxQsM1LFECWZ/xAtGYJPGzKyk=";
-            };
-          });
     };
   };
 in

@@ -10,12 +10,7 @@
   gettext,
   cinnamon-desktop,
   cinnamon,
-  intltool,
-  libxslt,
   gtk3,
-  libgnomekbd,
-  caribou,
-  libtool,
   wrapGAppsHook3,
   gobject-introspection,
   python3,
@@ -31,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-screensaver";
-  version = "6.6.1";
+  version = "6.8.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-screensaver";
     tag = finalAttrs.version;
-    hash = "sha256-NK33cIrcTicLs59eJ550FghjuWS93yD642ObAS55Dtk=";
+    hash = "sha256-boeCos+btHcCwdXYIspChIVzWqS+QDNLVet2K0/BuKk=";
   };
 
   patches = [
@@ -50,10 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     gettext
-    intltool
     dbus # for meson.build
-    libxslt
-    libtool
     meson
     ninja
     gobject-introspection
@@ -82,8 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
     cairo
     cinnamon-desktop
     cinnamon
-    libgnomekbd
-    caribou
   ];
 
   postPatch = ''
@@ -92,13 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
       -e s,/usr/share/locale,/run/current-system/sw/share/locale,g \
       -e s,/usr/share/iso-flag-png,${iso-flags-png-320x240}/share/iso-flags-png,g \
       {} +
-  '';
-
-  preFixup = ''
-    # https://github.com/NixOS/nixpkgs/issues/101881
-    gappsWrapperArgs+=(
-      --prefix XDG_DATA_DIRS : "${caribou}/share"
-    )
   '';
 
   postFixup = ''

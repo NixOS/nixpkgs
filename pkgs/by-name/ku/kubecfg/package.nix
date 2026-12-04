@@ -8,16 +8,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubecfg";
-  version = "0.36.0";
+  version = "0.43.0";
 
   src = fetchFromGitHub {
     owner = "kubecfg";
     repo = "kubecfg";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-27xek+rLJK7jbqi9QDuWdA9KrO5QXUPAj9IRXVxiS8Q=";
+    hash = "sha256-or7xRjyo0mjgnJnDZPD2YklGo32rWYg7iaPtUzj2ijw=";
   };
 
-  vendorHash = "sha256-nAjm4AotRYZGRv05A+dviNq6Moo53Zo/bOiQf972ZF8=";
+  vendorHash = "sha256-FMC3d2RmFlXMWiohVk7j/6S0HmrM7/smPDjOmBDAjQE=";
+
+  # Separate Go module used only to host-test the wasm build.
+  excludedPackages = [ "./wasm/hosttest" ];
 
   ldflags = [
     "-s"

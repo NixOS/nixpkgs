@@ -8,24 +8,17 @@
 
 stdenv.mkDerivation rec {
   pname = "obs-mute-filter";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "norihiro";
     repo = "obs-mute-filter";
     rev = version;
-    sha256 = "sha256-UVYN9R7TnwD3a+KIYTXvxOQWfNUtR8cSWUoKZuNoBJc=";
+    hash = "sha256-js6WNKHJeSRmaysM2sOquY3XhbbXxuD1fG3zVEL0j6E=";
   };
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ obs-studio ];
-
-  postInstall = ''
-    mkdir $out/lib $out/share
-    mv $out/obs-plugins/64bit $out/lib/obs-plugins
-    rm -rf $out/obs-plugins
-    mv $out/data $out/share/obs
-  '';
 
   meta = {
     description = "OBS Studio plugin to mute audio of a source";

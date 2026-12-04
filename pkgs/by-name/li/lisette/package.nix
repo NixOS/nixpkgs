@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lisette";
-  version = "0.1.17";
+  version = "0.12.5";
 
   src = fetchFromGitHub {
     owner = "ivov";
     repo = "lisette";
     tag = "lisette-v${finalAttrs.version}";
-    hash = "sha256-PzQQd5tgn3g+Gq0qVe8p9FSbIIpR178fDXvGcwmdcvU=";
+    hash = "sha256-r8ngJKIvpGHG9ubHFIzMSdzgSvoYF8PO/aVrDveeq2Y=";
   };
 
-  cargoHash = "sha256-3g8Vqr2PydVvp1k7E2fJGrDc1n5OjSQ7Ksl/UKEwWns=";
+  cargoHash = "sha256-hwKaRHzJ56jhrLji24o6RSNw6+nHIBxKCdySqgL5MCU=";
 
   preCheck = ''
     export NO_COLOR=true

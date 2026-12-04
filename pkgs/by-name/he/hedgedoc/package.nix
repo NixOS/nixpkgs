@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  replaceVars,
   makeBinaryWrapper,
   nodejs,
   python3,
@@ -11,13 +12,23 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hedgedoc";
-  version = "1.10.8";
+  version = "1.12.3";
 
   src = fetchFromGitHub {
     owner = "hedgedoc";
     repo = "hedgedoc";
     tag = finalAttrs.version;
-    hash = "sha256-9gKpjmE8z/9PUILCiVK1utNYKD8kscbCBKxerqTO3z4=";
+    hash = "sha256-QeFhPGqjtOf0a+WNrAgYLteXFxZNxL8h9kNQ8bFaC30=";
+
+    # Remove after https://github.com/hedgedoc/hedgedoc/commit/6e6536df1b7b8e1ad30a0929be5b851eef98029f is released
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+        })
+      }
+    '';
   };
 
   # Generate this file with:
@@ -26,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-HbrkmuL1OBZZoA6o438GePId50lJrYfI7M2FsP00YGc=";
+    hash = "sha256-OQWk8nkQq4++SapiiXcrtUfsR3tcnxT0G8kHGXNX1RE=";
   };
 
   nativeBuildInputs = [
@@ -50,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs bin/*
 
     runHook postBuild
+  '';
+
+  # Prune non-prod deps before install to save space
+  preInstall = ''
+    yarn workspaces focus -A --production
   '';
 
   installPhase = ''
@@ -79,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Realtime collaborative markdown notes on all platforms";
     license = lib.licenses.agpl3Only;
     homepage = "https://hedgedoc.org";
+    changelog = "https://github.com/hedgedoc/hedgedoc/releases/tag/${finalAttrs.src.tag}";
     mainProgram = "hedgedoc";
     maintainers = with lib.maintainers; [ SuperSandro2000 ];
     platforms = lib.platforms.linux;

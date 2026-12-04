@@ -46,14 +46,20 @@ let
           repo = "armagetronad";
           inherit rev hash;
         };
+
+      # abseil (via protobuf) requires C++20, but configure prefers C++17.
+      cxx20PostPatch = ''
+        substituteInPlace configure.ac \
+          --replace-fail "AX_CXXFLAGS_GCC_OPTION(-std=c++17)" "AX_CXXFLAGS_GCC_OPTION(-std=c++20)"
+      '';
     in
     {
       # https://gitlab.com/armagetronad/armagetronad/-/tags
       ${latestVersionMajor} =
         let
-          version = "${latestVersionMajor}.2.5";
+          version = "${latestVersionMajor}.3.1";
           rev = "v${version}";
-          hash = "sha256-bj+oUqz0WHAjZ0iS7GlbIfLeMFSPQkH99mPaLdapkPo=";
+          hash = "sha256-uC6GPt4ddnsKW2EnkDdqP9Cj4rbunbwty6hpE/ZiXJA=";
         in
         dedicatedServer: {
           inherit version;
@@ -72,8 +78,8 @@ let
       # https://gitlab.com/armagetronad/armagetronad/-/commits/trunk/?ref_type=heads
       ${unstableVersionMajor} =
         let
-          rev = "ec0dbb09ce081be2879acf67bebcd2a2987fd0a4";
-          hash = "sha256-8fH0Q0N2bKCO0t+lOs8EamThpiial2CfEcVP3cZbHX0=";
+          rev = "bd705b0b659399194a2472ae52e523d1124ea90d";
+          hash = "sha256-66rX8C8L4hZ1GgE+J3mh0O/dGvdymLbv1VwtdaV5s6c=";
         in
         dedicatedServer: {
           version = "${unstableVersionMajor}-${lib.substring 0 8 rev}";
@@ -93,20 +99,18 @@ let
             SDL2_image
             SDL2_mixer
           ];
-          extraNativeBuildInputs = [ bison ];
-          # `label()` was removed in protobuf 34
-          # <https://github.com/protocolbuffers/protobuf/commit/b76faa921fdd244f374c7be0bddd4050fc42c292>
-          postPatch = ''
-            substituteInPlace src/network/nProtoBuf.cpp \
-              --replace-fail 'field->label() == FieldDescriptor::LABEL_REPEATED' 'field->is_repeated()'
-          '';
+          extraNativeBuildInputs = [
+            bison
+            protobuf.dev
+          ];
+          postPatch = cxx20PostPatch;
         };
 
       # https://gitlab.com/armagetronad/armagetronad/-/commits/hack-0.2.8-sty+ct+ap/?ref_type=heads
       "${latestVersionMajor}-sty+ct+ap" =
         let
-          rev = "b74df624eae13e919b4b04f9b18043bce9d04431";
-          hash = "sha256-tjEcgyYxaGgHiIH8y9xYM7HEpgZa7DEWIVqK8r0dmaY=";
+          rev = "940b919d0f309274293cd0d090d2116091d6b641";
+          hash = "sha256-bOUy0t8cbJdbororhEtAufE7mKTQAn/82UNi4U5kyqI=";
         in
         dedicatedServer: {
           version = "${latestVersionMajor}-sty+ct+ap-${lib.substring 0 8 rev}";

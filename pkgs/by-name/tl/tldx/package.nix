@@ -8,36 +8,34 @@
 
 buildGoModule (finalAttrs: {
   pname = "tldx";
-  version = "1.3.4";
+  version = "1.6.1";
 
   src = fetchFromGitHub {
     owner = "brandonyoungdev";
     repo = "tldx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yKC/omwFG4equAlBHz25Wx+X/06N0x4vdNchiWSfZZQ=";
+    hash = "sha256-KLVxt7/bX8EEfKAnSyoCghNJX9uj16SRVl3urUzxGKg=";
   };
 
-  vendorHash = "sha256-FVcTTfOf1eAiR6Iys1uesZWpVrnMTGX7zS1MdeXDoQM=";
+  vendorHash = "sha256-uikVWlPKslfpjJ2w6mDI6rc8/Md1jrcABcj9yjkilYw=";
 
   ldflags = [
     "-s"
-    "-w"
-    "-X github.com/brandonyoungdev/tldx/cmd.Version=${finalAttrs.version}"
+    "-X=github.com/brandonyoungdev/tldx/cmd.Version=${finalAttrs.version}"
   ];
 
   passthru.updateScript = nix-update-script { };
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   doInstallCheck = true;
 
   meta = {
-    license = lib.licenses.asl20;
-    mainProgram = "tldx";
     description = "Domain availability research tool";
     homepage = "https://github.com/brandonyoungdev/tldx";
-    changelog = "https://github.com/brandonyoungdev/tldx/blob/main/CHANGELOG.md";
+    changelog = "https://github.com/brandonyoungdev/tldx/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ sylonin ];
+    mainProgram = "tldx";
   };
 })

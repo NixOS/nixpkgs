@@ -25,9 +25,6 @@ buildPythonPackage rec {
 
   build-system = [ flit-core ];
 
-  # z3 does not provide a dist-info, so python-runtime-deps-check will fail
-  pythonRemoveDeps = [ "z3-solver" ];
-
   dependencies = [
     z3-solver
     astroid
@@ -48,6 +45,8 @@ buildPythonPackage rec {
     "test_expr_asserts_ok"
     "test_fuzz_math_floats"
     "test_model_skip_helpers2"
+    # test does not pass on python314 because an error message has changed
+    "test_type_error__table"
   ];
 
   meta = {

@@ -1,11 +1,11 @@
 {
   stdenv,
   lib,
-  buildGo125Module,
+  buildGo127Module,
   fetchFromGitHub,
   makeWrapper,
-  llvmPackages_20,
-  go_1_25,
+  llvmPackages_23,
+  go_1_27,
   xar,
   binaryen,
   avrdude,
@@ -18,10 +18,10 @@
 let
   # nixpkgs typically updates default llvm and go versions faster than tinygo releases
   # which ends up breaking this build. Use fixed versions for each release.
-  buildGoModule = buildGo125Module;
-  go = go_1_25;
+  buildGoModule = buildGo127Module;
+  go = go_1_27;
   llvmMajor = lib.versions.major llvm.version;
-  inherit (llvmPackages_20)
+  inherit (llvmPackages_23)
     llvm
     clang
     compiler-rt
@@ -38,13 +38,15 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "tinygo";
-  version = "0.40.1";
+  version = "0.44.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tinygo-org";
     repo = "tinygo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+dLdQdq47M+HKjiMQI1/NJZqiRFuR8rnv/osCbFTpQE=";
+    hash = "sha256-Qf8/PtNaUdZEz8nn8oYdj0MWoSGzzHPC3AsjNo7zmRs=";
     fetchSubmodules = true;
     # The public hydra server on `hydra.nixos.org` is configured with
     # `max_output_size` of 3GB. The purpose of this `postFetch` step
@@ -55,10 +57,10 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-+962anRjsh1N0QHgEQIL8Dqwwsbps+LLEDpqCFBHksM=";
+  vendorHash = "sha256-PWU4bZOPdFFXDPG6FN8LbdJ0nKAri8o03nizvZ5rSWM=";
 
   patches = [
-    ./0001-GNUmakefile.patch
+    ./Makefiles.patch
   ];
 
   nativeCheckInputs = [ binaryen ];
@@ -93,7 +95,7 @@ buildGoModule (finalAttrs: {
     mkdir -p lib/compiler-rt-builtins
     cp -a ${compiler-rt.src}/compiler-rt/lib/builtins/* lib/compiler-rt-builtins/
 
-    substituteInPlace GNUmakefile \
+    substituteInPlace make/release.mk \
       --replace "build/release/tinygo/bin" "$out/bin" \
       --replace "build/release/" "$out/share/"
   '';
@@ -102,7 +104,7 @@ buildGoModule (finalAttrs: {
     export PATH=${bootstrapTools}:$PATH
     export HOME=$TMPDIR
 
-    ldflags=("''$ldflags[@]/\"-buildid=\"")
+    ldflags=("''${ldflags[@]/-buildid=}")
   '';
 
   postBuild = ''
@@ -128,7 +130,7 @@ buildGoModule (finalAttrs: {
     openocd
     binaryen
   ]
-  ++ lib.optionals (!(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) [ gdb ];
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ gdb ];
 
   installPhase = ''
     runHook preInstall

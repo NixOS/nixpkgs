@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   cyclopts,
@@ -7,6 +8,8 @@
   numpy,
   pillow,
   pooch,
+  pyobjc-framework-Cocoa,
+  pyvista-validation,
   scooby,
   setuptools,
   typing-extensions,
@@ -15,14 +18,14 @@
 
 buildPythonPackage rec {
   pname = "pyvista";
-  version = "0.47.3";
+  version = "0.49.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyvista";
     repo = "pyvista";
     tag = "v${version}";
-    hash = "sha256-r2kBAHKaRmcTchF8/5mGz6OYJ0wNLN+e+aitxWvGbXM=";
+    hash = "sha256-wrCWIBHBmKtLFSE6hKIqusmSQTkvpBrY3OYknQaYgzA=";
   };
 
   build-system = [ setuptools ];
@@ -33,9 +36,13 @@ buildPythonPackage rec {
     numpy
     pillow
     pooch
+    pyvista-validation
     scooby
     typing-extensions
     vtk
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    pyobjc-framework-Cocoa
   ];
 
   # Fatal Python error: Aborted

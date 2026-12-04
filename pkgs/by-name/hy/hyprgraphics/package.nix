@@ -1,6 +1,6 @@
 {
   lib,
-  gcc15Stdenv,
+  gcc16Stdenv,
   fetchFromGitHub,
   nix-update-script,
   cmake,
@@ -8,24 +8,25 @@
   cairo,
   file,
   hyprutils,
+  libGL,
+  libdrm,
   libjpeg,
   libjxl,
   librsvg,
   libspng,
   libwebp,
   pango,
-  pixman,
 }:
 
-gcc15Stdenv.mkDerivation (finalAttrs: {
+gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprgraphics";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprgraphics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MRD+Jr2bY11MzNDfenENhiK6pvN+nHygxdHoHbZ1HtE=";
+    hash = "sha256-SdzBAddYgebEcMI9hnQim4SCgQJrFBi8ezyFXS5yJ40=";
   };
 
   nativeBuildInputs = [
@@ -33,17 +34,21 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     cairo
-    file
     hyprutils
+    libGL
+    pango
+  ];
+
+  buildInputs = [
+    file
+    libdrm
     libjpeg
     libjxl
     librsvg
     libspng
     libwebp
-    pango
-    pixman
   ];
 
   outputs = [
@@ -52,6 +57,10 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+  strictDeps = true;
+
+  cmakeBuildType = "RelWithDebInfo";
+  separateDebugInfo = true;
 
   passthru = {
     updateScript = nix-update-script { };
@@ -59,6 +68,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://github.com/hyprwm/hyprgraphics";
+    changelog = "https://github.com/hyprwm/hyprgraphics/releases/tag/${finalAttrs.src.tag}";
     description = "Cpp graphics library for Hypr* ecosystem";
     license = lib.licenses.bsd3;
     platforms = lib.platforms.linux ++ lib.platforms.freebsd;

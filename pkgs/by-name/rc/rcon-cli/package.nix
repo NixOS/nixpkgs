@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "rcon-cli";
-  version = "1.7.4";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "itzg";
     repo = "rcon-cli";
     tag = finalAttrs.version;
-    hash = "sha256-Cs2SYz6+3ziAbnoXiWdpwBg3lmIJWq06wuYy/TKoVSU=";
+    hash = "sha256-xuOE5arNDz+Fdcu1wwBD1jDl4f2/5F5nwNZteU8/coA=";
   };
 
-  vendorHash = "sha256-MxIofF5Jj+w7gxsO+F48ymtgB3bgSutmC5Jh3GcKCnA=";
+  vendorHash = "sha256-5amzOk0WYzxgBczHbP1lADjDP41l6P9m/pZnNzmLyT4=";
   subPackages = [ "." ];
 
   passthru.updateScript = nix-update-script { };

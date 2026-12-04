@@ -1,26 +1,24 @@
 {
   lib,
-  stdenv,
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
   nix-update-script,
   autoPatchelfHook,
   clang,
-  patchelf,
-  systemd,
+  systemdLibs,
   zlib,
 }:
 
 buildDotnetModule rec {
   pname = "crossmacro-daemon";
-  version = "1.0.1";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
     owner = "alper-han";
     repo = "CrossMacro";
     tag = "v${version}";
-    hash = "sha256-ki5zEFqa9wSGw2jidGoN0Zb69to7ilXgb9fqrjo40ks=";
+    hash = "sha256-Fgp0DUA1oGr4HaabZbMzVic1vKP0eLSg6+f6/Dzpdyw=";
   };
 
   projectFile = "src/CrossMacro.Daemon/CrossMacro.Daemon.csproj";
@@ -29,22 +27,28 @@ buildDotnetModule rec {
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
   dotnet-runtime = null;
 
+  # The upstream profile publishes a self-contained Native AOT binary without
+  # a .NET apphost; keep the builder settings aligned with that contract.
   selfContainedBuild = true;
+  useAppHost = false;
   executables = [ "CrossMacro.Daemon" ];
   buildType = "Release";
 
   nativeBuildInputs = [
     autoPatchelfHook
     clang
-    patchelf
   ];
 
   buildInputs = [
-    systemd
+    systemdLibs
     zlib
   ];
+  runtimeDependencies = [ systemdLibs ];
 
-  dotnetFlags = [ "-p:Version=${version}" ];
+  dotnetFlags = [
+    "-p:CrossMacroPublishProfile=native-aot"
+    "-p:Version=${version}"
+  ];
 
   postInstall = ''
     install -Dm644 scripts/assets/io.github.alper_han.crossmacro.policy \
@@ -52,9 +56,6 @@ buildDotnetModule rec {
 
     install -Dm644 scripts/assets/50-crossmacro.rules \
       $out/share/polkit-1/rules.d/50-crossmacro.rules
-  ''
-  + lib.optionalString stdenv.hostPlatform.isLinux ''
-    patchelf --add-needed libsystemd.so.0 $out/lib/crossmacro-daemon/CrossMacro.Daemon
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -63,7 +64,7 @@ buildDotnetModule rec {
     description = "Privileged input daemon for CrossMacro";
     homepage = "https://github.com/alper-han/CrossMacro";
     changelog = "https://github.com/alper-han/CrossMacro/releases/tag/v${version}";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
     mainProgram = "CrossMacro.Daemon";
     maintainers = with lib.maintainers; [ alper-han ];

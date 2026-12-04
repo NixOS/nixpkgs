@@ -5,7 +5,7 @@
   makeWrapper,
   darwin,
   fetchFromGitHub,
-  substitute,
+  replaceVars,
   coreutils,
   unixtools,
   util-linux,
@@ -43,13 +43,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "amazon-ssm-agent";
-  version = "3.3.3598.0";
+  version = "3.3.5226.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "amazon-ssm-agent";
     tag = finalAttrs.version;
-    hash = "sha256-keagFjifd3Ok3mgheDAb9OSGHmd3HBOo5I0WaBHWJzE=";
+    hash = "sha256-iFk5wlcw6wnc3AjCdhFXxyNrCTdAWQNIYDFis2yTIlY=";
   };
 
   vendorHash = null;
@@ -65,13 +65,8 @@ buildGoModule (finalAttrs: {
     # They run a tool on the build platform in a way that isn't quite
     # compatible with cross (`go run`). Simplest thing is to just make
     # the file with a hardcoded value, as we already have it from attrs.
-    (substitute {
-      src = ./0001-makefile-don-t-use-tool-to-generate-version-file.patch;
-      substitutions = [
-        "--subst-var-by"
-        "VERSION"
-        finalAttrs.version
-      ];
+    (replaceVars ./0001-makefile-don-t-use-tool-to-generate-version-file.patch {
+      VERSION = finalAttrs.version;
     })
   ];
 

@@ -1,40 +1,43 @@
 {
   lib,
+  stdenv,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
-  testers,
-  little_boxes,
+  versionCheckHook,
+  nix-update-script,
 }:
-
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "little_boxes";
-  version = "1.10.0";
+  version = "1.14.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "giodamelio";
     repo = "little_boxes";
-    rev = finalAttrs.version;
-    hash = "sha256-Quh09K5meiA39ih/orJWF2WfkuZdymxub1dZvns/q3E=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JQrCKXN0yf9hQIbrdqmDFJs2f7tkxEWHqfqEisOinEc=";
   };
 
   cargoVendorDir = "vendor";
 
   nativeBuildInputs = [ installShellFiles ];
 
-  postInstall = ''
-    extrasPath=$(ls -d $releaseDir/build/little_boxes-*/out/)
-
-    installManPage $extrasPath/little_boxes.1
-    installShellCompletion --bash $extrasPath/little_boxes.bash
-    installShellCompletion --fish $extrasPath/little_boxes.fish
-    installShellCompletion --zsh $extrasPath/_little_boxes
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    $out/bin/little_boxes man > little_boxes.1
+    installManPage little_boxes.1
+    installShellCompletion --cmd little_boxes \
+      --bash <($out/bin/little_boxes completions bash) \
+      --fish <($out/bin/little_boxes completions fish) \
+      --zsh <($out/bin/little_boxes completions zsh) \
+      --nushell <($out/bin/little_boxes completions nushell)
   '';
 
-  passthru.tests.version = testers.testVersion {
-    package = little_boxes;
-    command = "little_boxes --version";
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Add boxes are input text";

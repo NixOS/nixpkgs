@@ -6,20 +6,23 @@
   stdenv,
   versionCheckHook,
 }:
-
 let
   appName = "AeroSpace.app";
-  version = "0.20.3-Beta";
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "aerospace";
+  version = "0.21.3-Beta";
 
-  inherit version;
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchzip {
-    url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${version}/AeroSpace-v${version}.zip";
-    sha256 = "sha256-wrBcslp1W/lOmudMcW+SREL9LZY+wTwidh6Hot5ShGE=";
+    url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${finalAttrs.version}/AeroSpace-v${finalAttrs.version}.zip";
+    hash = "sha256-JHXtF3IKUbge7z2cMBi4L9IruiByNPCIKugLe4ymvys=";
   };
+
+  # Stripping replaces the signature on the vendor-signed app.
+  dontStrip = true;
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -52,10 +55,11 @@ stdenv.mkDerivation {
   meta = {
     license = lib.licenses.mit;
     mainProgram = "aerospace";
+    mainDarwinApp = appName;
     homepage = "https://github.com/nikitabobko/AeroSpace";
     description = "i3-like tiling window manager for macOS";
     platforms = lib.platforms.darwin;
     maintainers = with lib.maintainers; [ alexandru0-dev ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
-}
+})

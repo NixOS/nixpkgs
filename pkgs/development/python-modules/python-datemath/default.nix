@@ -4,24 +4,24 @@
   buildPythonPackage,
   fetchFromGitHub,
   freezegun,
+  hatchling,
   pytestCheckHook,
   pytz,
-  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "python-datemath";
-  version = "3.0.3";
+  version = "3.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nickmaccarthy";
     repo = "python-datemath";
-    tag = "v${version}";
-    hash = "sha256-VwdY6Gmbmoy7EKZjUlWj56uSiE0OdegPiQv+rmigkq8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-UmjcIA16WSACSDx4DlxFT8UxOIxcTMdHRMy6vfo9f5E=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   dependencies = [ arrow ];
 
@@ -31,15 +31,18 @@ buildPythonPackage rec {
     pytz
   ];
 
-  enabledTestPaths = [ "tests.py" ];
-
   pythonImportsCheck = [ "datemath" ];
+
+  disabledTests = [
+    # Test relies on timezone data that may not be present in the test environment
+    "testTimezone"
+  ];
 
   meta = {
     description = "Python module to emulate the date math used in SOLR and Elasticsearch";
     homepage = "https://github.com/nickmaccarthy/python-datemath";
-    changelog = "https://github.com/nickmaccarthy/python-datemath/blob/v${version}/CHANGELOG.md";
-    license = with lib.licenses; [ asl20 ];
+    changelog = "https://github.com/nickmaccarthy/python-datemath/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
+    license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

@@ -12,41 +12,35 @@
 
 let
   pname = "mochi";
-  version = "1.21.5";
+  version = "26.11.2";
 
-  linux = appimageTools.wrapType2 rec {
+  linux = appimageTools.wrapType2 (finalAttrs: {
     inherit pname version meta;
 
     src = fetchurl {
       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
-      hash = "sha256-meYKgxJA4VOE4B6gizJ4F+utld/OJ1MCzwSOjfeorqE=";
+      hash = "sha256-LVDb5sjTzr/smvLpzvyJ4C16FEEIFDbOLMmp5V4K+vE=";
     };
-
-    appimageContents = appimageTools.extractType2 { inherit pname version src; };
 
     extraPkgs = pkgs: [ libxshmfence ];
 
     extraInstallCommands = ''
-      install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications/
-      ${lib.getExe imagemagick} ${appimageContents}/${pname}.png -resize 512x512 ${pname}_512.png
-      install -Dm444 ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-      substituteInPlace $out/share/applications/${pname}.desktop \
-        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=${pname}'
+      install -Dm444 ${finalAttrs.contents}/mochi.desktop -t $out/share/applications/
+      ${lib.getExe imagemagick} ${finalAttrs.contents}/mochi.png -resize 512x512 mochi_512.png
+      install -Dm444 mochi_512.png $out/share/icons/hicolor/512x512/apps/mochi.png
+      substituteInPlace $out/share/applications/mochi.desktop \
+        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=mochi'
     '';
 
     passthru.updateScript = ./update.sh;
-  };
+  });
 
   darwin = stdenv.mkDerivation {
     inherit pname version meta;
 
     src = fetchurl {
-      url = "https://download.mochi.cards/releases/Mochi-${version}${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm64"}.dmg";
-      hash =
-        if stdenv.hostPlatform.isAarch64 then
-          "sha256-+nQsR0CWG8pCq+zV2jMiej+7L4RqPeSKESAECK/JIoM="
-        else
-          "sha256-mOUrMIZSLPhxUe3lNLfDXtoo1dNX5fpQr8cHZ1MI/C8=";
+      url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
+      hash = "sha256-+vNlaTwWw3qIoXM2IV9H8xKtUh46XAVLsDeK24HTDKA=";
     };
 
     sourceRoot = ".";
@@ -61,7 +55,7 @@ let
 
       mkdir -p $out/{Applications,bin}
       cp -a Mochi.app $out/Applications
-      makeWrapper $out/Applications/Mochi.app/Contents/MacOS/Mochi $out/bin/${pname}
+      makeWrapper $out/Applications/Mochi.app/Contents/MacOS/Mochi $out/bin/mochi
 
       runHook postInstall
     '';
@@ -76,7 +70,7 @@ let
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [
       piotrkwiecinski
-      poopsicles
+      dibenzepin
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };

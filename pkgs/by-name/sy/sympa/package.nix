@@ -12,7 +12,7 @@ let
   runtimeDir = "/run/sympa";
   perlEnv = perl.withPackages (
     p: with p; [
-      ArchiveZip
+      ArchiveZipSimpleZip
       CGI
       CGIFast
       ClassSingleton
@@ -25,6 +25,7 @@ let
       FileCopyRecursive
       FileNFSLock
       FilePath
+      GetoptLong
       HTMLParser
       HTMLFormatter
       HTMLTree
@@ -46,14 +47,21 @@ let
       TermProgressBar
       TemplateToolkit
       URI
+      URIFind
       UnicodeLineBreak
       UnicodeUTF8
       XMLLibXML
 
       ### Features
+      AuthCAS
       Clone
       CryptEksblowfish
+      CryptOpenSSLX509
+      CryptSMIME
+      CryptX
+      LWPProtocolHttps
 
+      DBDCSV
       DBDPg
       DBDSQLite
       DBDmysql
@@ -71,13 +79,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sympa";
-  version = "6.2.76";
+  version = "6.2.80";
 
   src = fetchFromGitHub {
     owner = "sympa-community";
     repo = "sympa";
     rev = finalAttrs.version;
-    sha256 = "sha256-XvLTO2Wau34zMoi+5d16JnWd/K96w2py9xC5oLlRfRM=";
+    sha256 = "sha256-VTIJzq6oELAFUXIVJjf8Z5G5fu3KWdukkhbKHGyC+lc=";
   };
 
   configureFlags = [
@@ -100,7 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   patches = [
     ./make-docs.patch
-    ./gettext-0.25.patch
   ];
 
   preInstall = ''
@@ -112,6 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
     PATH="$TMP/bin:$PATH"
   '';
 
+  installFlags = [
+    "confdir=${placeholder "out"}/var/lib/sympa/etc"
+    "expldir=${placeholder "out"}/var/lib/sympa/list_data"
+    "lockdir=${placeholder "out"}/run/sympa"
+    "piddir=${placeholder "out"}/run/sympa"
+    "spooldir=${placeholder "out"}/var/lib/sympa/spool"
+    "sysconfdir=${placeholder "out"}/var/lib/sympa/etc"
+  ];
+
   postInstall = ''
     rm -rf "$TMP/bin"
   '';
@@ -122,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Open source mailing list manager";
-    homepage = "https://www.sympa.org";
+    homepage = "https://www.sympa.community/sympa/";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [
       sorki

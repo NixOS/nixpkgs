@@ -1,20 +1,29 @@
 {
   lib,
   buildDotnetModule,
+  dotnetCorePackages,
   fetchFromGitHub,
   stdenv,
 }:
 
 buildDotnetModule {
   pname = "certdump";
-  version = "0-unstable-2023-12-25";
+  version = "0-unstable-2026-11-11";
 
   src = fetchFromGitHub {
     owner = "secana";
     repo = "CertDump";
-    rev = "a834da24ee18503109631d836540a2b0cb481517";
-    hash = "sha256-86s6KLP0DliKOr0fVId7SGN333b7HkiL5p/q0vazwMc=";
+    rev = "04c53c1c7de2dff6a8b51841b2cc58b801ae0c0b";
+    hash = "sha256-TATWOe60d71vTHt//Fo66zNBqRelwiE4XEvNkzKkuGE=";
   };
+
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+
+  patchPhase = ''
+    substituteInPlace CertDump/CertDump.csproj \
+      --replace-fail net5.0 net10.0
+  '';
 
   projectFile = [ "CertDump.sln" ];
   nugetDeps = ./deps.json;
@@ -35,6 +44,6 @@ buildDotnetModule {
     '';
     license = lib.licenses.asl20;
     maintainers = [ lib.maintainers.baloo ];
-    broken = stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin;
+    broken = stdenv.hostPlatform.isDarwin;
   };
 }

@@ -1,37 +1,32 @@
 {
   lib,
-  gcc15Stdenv,
+  gcc16Stdenv,
   fetchFromGitHub,
   cmake,
   pkg-config,
   hyprwayland-scanner,
-  wayland-scanner,
+  abseil-cpp,
   aquamarine,
-  cairo,
   gtest,
   hyprgraphics,
   hyprlang,
   hyprutils,
   iniparser,
-  libdrm,
   libgbm,
-  libGL,
   libxkbcommon,
-  pango,
-  pixman,
-  wayland,
+  wayland-scanner,
   wayland-protocols,
 }:
 
-gcc15Stdenv.mkDerivation (finalAttrs: {
+gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprtoolkit";
-  version = "0.5.3";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprtoolkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kf7Q31BXRZsiNuQjkvRbGkM1aGj9u8HwyOCIUtwKS0o=";
+    hash = "sha256-8gcXtO1YwjFBT0c0dBPlcd5+JugonvKPruKnUzP4zHQ=";
   };
 
   nativeBuildInputs = [
@@ -41,22 +36,21 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
     wayland-scanner
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     aquamarine
-    cairo
-    gtest
     hyprgraphics
-    hyprlang
     hyprutils
+  ];
+
+  buildInputs = [
+    abseil-cpp
+    gtest
+    hyprlang
     iniparser
-    libdrm
     libgbm
-    libGL
     libxkbcommon
-    pango
-    pixman
-    wayland
     wayland-protocols
+    wayland-scanner
   ];
 
   meta = {

@@ -7,50 +7,49 @@
   numpy,
 
   # tests
-  home-assistant,
-  pytestCheckHook,
-  pytest-homeassistant-custom-component,
-  pytest-freezegun,
   aioresponses,
+  gitMinimal,
+  gitpython,
+  jsonschema,
+  pytest-freezegun,
+  pytest-homeassistant-custom-component,
+  pytestCheckHook,
 }:
 
-buildHomeAssistantComponent rec {
+buildHomeAssistantComponent (finalAttrs: {
   owner = "bramstroker";
   domain = "powercalc";
-  version = "1.20.13";
+  version = "1.27.0";
 
   src = fetchFromGitHub {
-    inherit owner;
+    owner = "bramstroker";
     repo = "homeassistant-powercalc";
-    tag = "v${version}";
-    hash = "sha256-Vg/hqDo0dW88VUKEXZcaRMwOAzm8EmbKGwV/xIfB5lQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-cutPSIXOPrA1PkFbgRxZWoiQxpS/nbaJvKdBKJJ+Ne0=";
   };
 
   dependencies = [ numpy ];
 
   nativeCheckInputs = [
+    aioresponses
+    gitMinimal
+    gitpython
+    jsonschema
+    pytest-freezegun
     pytest-homeassistant-custom-component
     pytestCheckHook
-    aioresponses
-    pytest-freezegun
-  ]
-  ++ home-assistant.getPackages "camera" home-assistant.python.pkgs;
+  ];
 
   preCheck = ''
     patchShebangs --build tests/setup.sh
     tests/setup.sh
   '';
 
-  disabledTests = [
-    # test contacts api.powercalc.nl
-    "test_exception_is_raised_on_github_resource_unavailable"
-  ];
-
   meta = {
-    changelog = "https://github.com/bramstroker/homeassistant-powercalc/releases/tag/${src.tag}";
+    changelog = "https://github.com/bramstroker/homeassistant-powercalc/releases/tag/${finalAttrs.src.tag}";
     description = "Custom Home Assistant component for virtual power sensors";
     homepage = "https://github.com/bramstroker/homeassistant-powercalc";
     maintainers = with lib.maintainers; [ CodedNil ];
     license = lib.licenses.mit;
   };
-}
+})

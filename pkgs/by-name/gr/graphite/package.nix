@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchurl,
   fetchzip,
   rustPlatform,
   fetchNpmDeps,
@@ -12,46 +11,39 @@
   lld,
   pkg-config,
   binaryen,
-  wasm-pack,
   cargo-about,
   nodejs,
-  wasm-bindgen-cli_0_2_100,
+  wasm-bindgen-cli_0_2_129,
   xz,
   removeReferencesTo,
   cef-binary,
   wayland,
   openssl,
+  aws-lc,
   vulkan-loader,
   libGL,
   libxkbcommon,
   libxcursor,
   libx11,
   libxcb,
-  nix-update-script,
 }:
 
 let
-  version = "0-unstable-2026-03-29";
-  rev = "203910a92f20b9bc4127eac4c5bb4a5492c8c293";
+  version = "0-unstable-2026-11-23";
+  rev = "73c1da7404b2182ab92fbb2ed9957af627c1ddc7";
 
-  srcHash = "sha256-WBPRI5FQ17ZioSHzOZf0ChuxVtyniuez1OaSo66KqGg=";
-  shaderHash = "sha256-uc6FU0df5Xqp6YXEwODULhgUjSQvjRFGvdk+uFB7II0=";
-  cargoHash = "sha256-h6FtvgzAPCtdRaFoGZBVcXGDLOt12IFk1CSW8nwZB94=";
-  npmHash = "sha256-WF6MuiCIW/vWpTN9Jj5srClUNJTVIgxfqna6/y1N9kE=";
+  srcHash = "sha256-QDj9epOE+CPwNxH1/kzkXIlW7EGH1cgeL5mJGaLNUyY=";
+  cargoHash = "sha256-bNWPcqc94NGbQMXUl960pfsjxHO8YzWZpzOLxlD9DBk=";
+  npmHash = "sha256-VUNW+YfBvJc3EyigULBdv4Uqb+vKgTjrDMOAVk1DCvI=";
 
-  brandingRev = "8ae15dc9c51a3855475d8cab1d0f29d9d9bc622c";
-  brandingHash = "sha256-mHdwHK2lEeFQWNrjbusvRULEmm03dP+0JM5bnUgHcF8=";
+  brandingRev = "38176c494d7cf0bde3bdf45e6a318ae6a9d89229";
+  brandingHash = "sha256-w5vHwBDJA5i3ygcH1Qp1K/W+qI0BiZTzVjEaA0drtmg=";
 
   src = fetchFromGitHub {
     owner = "GraphiteEditor";
     repo = "Graphite";
     inherit rev;
     hash = srcHash;
-  };
-
-  shaders = fetchurl {
-    url = "https://raw.githubusercontent.com/timon-schelling/graphite-artifacts/refs/heads/main/rev/${rev}/raster_nodes_shaders_entrypoint.wgsl";
-    hash = shaderHash;
   };
 
   branding = fetchzip {
@@ -66,6 +58,7 @@ let
     libGL
     wayland
     openssl
+    aws-lc
     libxkbcommon
     libxcursor
     libxcb
@@ -82,14 +75,6 @@ let
       mv ./include $out/
 
       cat ./CREDITS.html | ${xz}/bin/xz -9 -e -c > $out/CREDITS.html.xz
-
-      echo '${
-        builtins.toJSON {
-          type = "minimal";
-          name = builtins.baseNameOf finalAttrs.src.url;
-          sha1 = "";
-        }
-      }' > $out/archive.json
     '';
   });
 in
@@ -105,8 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     npmHooks.npmConfigHook
     binaryen
-    wasm-bindgen-cli_0_2_100
-    wasm-pack
+    wasm-bindgen-cli_0_2_129
     nodejs
     cargo-about
     removeReferencesTo
@@ -130,6 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir branding
     cp -r ${branding}/* branding
     cp $src/.branding branding/.branding
+
+    substituteInPlace $cargoDepsCopy/*/cef-dll-sys-*/build.rs \
+      --replace-fail \
+        'download_cef::check_archive_json(&package_version, &path.to_string_lossy())?;' \
+        ""
   '';
 
   postConfigure = ''
@@ -138,7 +127,6 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   env.CEF_PATH = cefPath;
-  env.RASTER_NODES_SHADER_PATH = shaders;
   env.GRAPHITE_GIT_COMMIT_HASH = finalAttrs.src.rev;
 
   buildPhase = ''
@@ -166,6 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
     patchelf \
       --set-rpath "${lib.makeLibraryPath libraries}:${cefPath}" \
       --add-needed libGL.so \
+      --add-needed libEGL.so \
       $out/bin/graphite
 
     remove-references-to -t ${rustc} $out/bin/graphite
@@ -173,12 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   disallowedReferences = [ rustc ];
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version=branch"
-      "--version-regex=(0-unstable-.*)"
-    ];
-  };
+  passthru.updateScript = ./update.nu;
 
   meta = {
     description = "Open source vector graphics editor and procedural design engine";
@@ -190,18 +174,24 @@ stdenv.mkDerivation (finalAttrs: {
       combines layer-based compositing with node-based generative design.
     '';
 
-    # All Graphite code is licensed under the Apache License 2.0.
+    # All Graphite code is dual-licensed under the MIT and Apache 2.0 licenses.
     # This derivation also bundles the official branding assets
     # which are licensed under the separate Graphite Branding License.
-    license = with lib.licenses; [
-      asl20
-      {
-        fullName = "Graphite Branding License";
-        url = "https://graphite.art/license/#branding";
-        free = false;
-        redistributable = true;
-      }
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          mit
+          asl20
+        ])
+        (mkLicense {
+          shortName = "graphite";
+          fullName = "Graphite Branding License";
+          url = "https://graphite.art/license/#branding";
+          free = false;
+          redistributable = true;
+        })
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ timon ];
   };

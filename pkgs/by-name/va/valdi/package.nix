@@ -6,13 +6,13 @@
 
 buildNpmPackage rec {
   pname = "valdi";
-  version = "1.0.11";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "Snapchat";
     repo = "Valdi";
-    rev = "e4f8ab9fa885ac044121ae61186164e36824f18a";
-    hash = "sha256-VWcV7Jg4B50gtMm/6vDZqIo7PG8rqVSA4e9fn3Jw5eI=";
+    rev = "d0f3ae863e218c776af1789bcd9848b148ed1a64";
+    hash = "sha256-HJmWPlLC1/2etwEm+xSfOwcbXY1qx+QlM0QgDJ4FIcg=";
   };
 
   passthru.updateScript = ./update.sh;
@@ -20,6 +20,10 @@ buildNpmPackage rec {
   sourceRoot = "${src.name}/npm_modules/cli";
 
   npmDepsHash = "sha256-UFdWHEdi6VQYLBQ7gmwxcLNRfoHLKwx4l0ANe5lZnZc=";
+
+  # prebuild fails to rerun on its read-only copy since Node 24.22
+  # https://github.com/nodejs/node/commit/d659dd8cd81f6abce2c9b3fd2cd81ea91d2bf07d
+  npmPackFlags = [ "--ignore-scripts" ];
 
   meta = {
     description = "Cross-platform UI framework CLI by Snapchat";

@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cannelloni";
-  version = "2.0.1";
+  version = "2.1.3";
   src = fetchFromGitHub {
     owner = "mguentner";
     repo = "cannelloni";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lHZmsgtIL7edODXV8lWfVwMhnS40n9wD8iVyAzJycbA=";
+    hash = "sha256-vpNHv8+lQVfWT8uXonqYQx1CT8kF2sedzaEGwiTrxAA=";
   };
 
   nativeBuildInputs = [

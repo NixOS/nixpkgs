@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libmsquic";
-  version = "2.5.7";
+  version = "2.6.4";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "msquic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BLqCilX6B2yinLJB5zTnIU9q6QK/7lWhEe7VgTerB1E=";
+    hash = "sha256-+hnOzVtCLEgqTAqXv9YDHVasY4P7iiVVFEwBBn48Grg=";
     fetchSubmodules = true;
   };
 

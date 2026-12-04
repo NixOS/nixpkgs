@@ -6,6 +6,8 @@
   imagemagick,
   makeWrapper,
   installShellFiles,
+  libgit2,
+  pkg-config,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wallust";
@@ -23,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
+    pkg-config
   ];
+
+  buildInputs = [ libgit2 ];
 
   postInstall = ''
     installManPage man/wallust*

@@ -4,42 +4,50 @@
   fetchFromGitHub,
   poetry-core,
   pydantic,
-  typer,
+  pyprojectVersionPatchHook,
   pytestCheckHook,
+  typer,
 }:
-buildPythonPackage rec {
+
+buildPythonPackage (finalAttrs: {
   pname = "countryinfo";
-  version = "1.0.0";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "porimol";
     repo = "countryinfo";
-    tag = "v${version}";
-    hash = "sha256-Y4nJnjXg8raJx2f00DFMktdcWoLO09wqTFK6Fc8RKSI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-nd5KQdpQzRaPHwA2u8DCIWZEskODTkmG1r+piHvEEVo=";
+    # fix for case-insensitive filesystems
+    postFetch = ''
+      cd "$out/countryinfo/data"
+      cp curaçao.json "$TMPDIR/curacao.json"
+      rm -f Curaçao.json curaçao.json
+      cp "$TMPDIR/curacao.json" curaçao.json
+    '';
   };
 
-  build-system = [ poetry-core ];
+  pythonRelaxDeps = [ "typer" ];
 
-  patches = [ ./fix-pyproject-file.patch ];
+  build-system = [ poetry-core ];
 
   dependencies = [
     pydantic
     typer
   ];
 
-  pythonRelaxDeps = [ "typer" ];
+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   pythonImportsCheck = [ "countryinfo" ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
   meta = {
-    homepage = "https://github.com/porimol/countryinfo";
     description = "Data about countries, ISO info and states/provinces within them";
+    homepage = "https://github.com/porimol/countryinfo";
+    changelog = "https://github.com/porimol/countryinfo/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      cizniarova
-    ];
+    maintainers = with lib.maintainers; [ cizniarova ];
   };
-}
+})

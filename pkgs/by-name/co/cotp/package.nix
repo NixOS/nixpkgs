@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cotp";
-  version = "1.9.9";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     owner = "replydev";
     repo = "cotp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-P7QeT3q//nmv11i0pELfTCC/wi9jHqbYClqSvvkvqwA=";
+    hash = "sha256-com0ntl++yPIpc7VzMDdFf77DNACu72t4vGLbeA3BI8=";
   };
 
-  cargoHash = "sha256-PhUHFLl0yr/eWy2A+zp+gTNlW+zbruCqQLkHA6Ivf04=";
+  cargoHash = "sha256-kq6F0OAyMsuvWTZJsKACSBpUYeXk4utopGAyu54MIhc=";
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
 

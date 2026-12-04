@@ -2,42 +2,34 @@
   lib,
   fetchFromGitHub,
   python3Packages,
-  awscli2,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "git-remote-codecommit";
-  version = "1.17";
+  version = "1.18";
   pyproject = true;
   disabled = !python3Packages.isPy3k;
-
-  # The check dependency awscli has some overrides
-  # which yield a different botocore.
-  # This results in a duplicate version during installation
-  # of the wheel, even though it does not matter
-  # because it is only a test dependency.
-  catchConflicts = false;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "git-remote-codecommit";
     tag = finalAttrs.version;
-    hash = "sha256-8heI0Oyfhuvshedw+Eqmwd+e9cOHdDt4O588dplqv/k=";
+    hash = "sha256-gSgIfjhlxzzfbh4SZQMppOrypNNfgnLxkCEr7rvUklU=";
   };
 
   build-system = with python3Packages; [ setuptools ];
 
   dependencies = with python3Packages; [ botocore ];
 
-  nativeCheckInputs = [
-    awscli2
-  ]
-  ++ (with python3Packages; [
+  nativeCheckInputs = with python3Packages; [
     pytestCheckHook
     mock
     flake8
     tox
-  ]);
+  ];
+
+  # Requires AWS CLI v1
+  disabledTestPaths = [ "test/context_test.py" ];
 
   meta = {
     description = "Git remote prefix to simplify pushing to and pulling from CodeCommit";

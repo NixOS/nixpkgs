@@ -2,47 +2,86 @@
   lib,
   fetchFromGitHub,
   makeBinaryWrapper,
-  openssl,
+  aws-lc,
   pkg-config,
   rustPlatform,
+  buildNpmPackage,
+  ffmpeg-headless,
+  zstd,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oxicloud";
-  version = "0.5.6";
+  version = "0.10.1";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "DioCrafts";
+    owner = "AtalayaLabs";
     repo = "OxiCloud";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+jtFA6SWHcTTEjc+am2oFqJ1cC2bmKb5oppchpAN0SE=";
+    hash = "sha256-o0MF4Jaoe7FFNaPsaJUCNglwk1y2MpmeGpzKHHs8AGY=";
   };
 
-  cargoHash = "sha256-PxygWzlOhpAKGnP2dT4tDtAJ6AJ2duRcwWZTjHks1lg=";
+  cargoHash = "sha256-AS8DZ1cV11nVRgFKqQieXf3m4Qh+6Hq+PxGS9Ggbv3M=";
 
   nativeBuildInputs = [
-    makeBinaryWrapper
     pkg-config
+    makeBinaryWrapper
   ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    aws-lc
+    zstd
+  ];
 
-  cargoBuildFlags = [ "--bin=oxicloud" ];
+  env.OXICLOUD_VERSION = finalAttrs.version;
 
-  postInstall = ''
-    mkdir -p $out/share/oxicloud
-    cp -r static-dist $out/share/oxicloud/static
+  postPatch = ''
+    # Upstream pins `target-cpu=native`, making the binary non-portable
+    # (breaks the binary cache). Build for the generic baseline instead.
+    rm -f .cargo/config.toml
   '';
+
+  oxicloud-front = buildNpmPackage (frontFinalAttrs: {
+    pname = "oxicloud-front";
+    inherit (finalAttrs) version src;
+    sourceRoot = "${frontFinalAttrs.src.name}/frontend";
+
+    # vite.config.ts falls back to a build-timestamp, which is not reproducible
+    env.OXI_WORKER_VERSION = frontFinalAttrs.version;
+
+    npmDepsHash = "sha256-a0N82bKqP8a1oTRkSxBkiBvW2T+OVsFcnNYuRba5nTk=";
+
+    # The frontend build writes into `../static-dist/`,
+    # which is outside of sourceRoot, so make it writable
+    postUnpack = ''
+      chmod u+w "$sourceRoot/.."
+    '';
+
+    installPhase = ''
+      runHook preInstall
+      cp -r ../static-dist $out
+      runHook postInstall
+    '';
+  });
 
   postFixup = ''
     wrapProgram $out/bin/oxicloud \
-      --set-default OXICLOUD_STATIC_PATH $out/share/oxicloud/static
+      --set-default OXICLOUD_STATIC_PATH ${finalAttrs.oxicloud-front} \
+      --set-default OXICLOUD_FFMPEG_PATH ${lib.getExe' ffmpeg-headless "ffmpeg"}
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--subpackage"
+      "oxicloud-front"
+    ];
+  };
 
   meta = {
     description = "Ultra-fast, secure & lightweight self-hosted cloud storage";
-    homepage = "https://github.com/DioCrafts/OxiCloud";
-    changelog = "https://github.com/DioCrafts/OxiCloud/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/AtalayaLabs/OxiCloud";
+    changelog = "https://github.com/AtalayaLabs/OxiCloud/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "oxicloud";
     maintainers = with lib.maintainers; [ flashonfire ];

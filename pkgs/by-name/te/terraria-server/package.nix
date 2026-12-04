@@ -4,22 +4,24 @@
   fetchurl,
 
   autoPatchelfHook,
+  makeBinaryWrapper,
   unzip,
   sdl3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "terraria-server";
-  version = "1.4.5.6";
+  version = "1.4.6.1";
   urlVersion = lib.replaceStrings [ "." ] [ "" ] finalAttrs.version;
 
   src = fetchurl {
     url = "https://terraria.org/api/download/pc-dedicated-server/terraria-server-${finalAttrs.urlVersion}.zip";
-    hash = "sha256-11xFWsIX/TQ0RIyPglHBNH8IdahcQ4WJ3HG1V3d+kVU=";
+    hash = "sha256-D7WG378rzuRIYSyQdoZI2JUy7tarNFqtu7CCn51EdHY=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
+    makeBinaryWrapper
     unzip
   ];
 
@@ -30,10 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/bin
+    mkdir -p $out
     cp -r Linux $out/
     chmod +x "$out/Linux/TerrariaServer.bin.x86_64"
-    ln -s "$out/Linux/TerrariaServer.bin.x86_64" $out/bin/TerrariaServer
+
+    makeWrapper "$out/Linux/TerrariaServer.bin.x86_64" "$out/bin/TerrariaServer" \
+      --prefix LD_LIBRARY_PATH : "$out/Linux/lib64" # for some reason the search path is not working by default
 
     # use our own SDL3 library
     rm $out/Linux/lib64/libSDL3.so.0

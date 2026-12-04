@@ -1,37 +1,50 @@
 {
   lib,
   stdenv,
-  aiomisc-pytest,
   buildPythonPackage,
   fetchFromGitHub,
-  pytestCheckHook,
+
+  # build-system
   setuptools,
+
+  # tests
+  aiomisc-pytest,
+  pytest-rerunfailures,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "caio";
-  version = "0.10.0";
+  version = "0.12.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mosquito";
     repo = "caio";
     tag = finalAttrs.version;
-    hash = "sha256-F14uNUELzgAHbk0onY2MrXWRvifa3AeNkw2IFHcRDvo=";
+    hash = "sha256-MVjvXdvJU3PN1veklNNO+ZhqCVq24LoRcl84diWbCso=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        'version = "0.10.2"' \
+        'version = "${finalAttrs.version}"'
+  '';
 
-  nativeCheckInputs = [
-    aiomisc-pytest
-    pytestCheckHook
-  ];
+  build-system = [ setuptools ];
 
   env.NIX_CFLAGS_COMPILE = toString (
     lib.optionals stdenv.cc.isClang [ "-Wno-error=implicit-function-declaration" ]
   );
 
   pythonImportsCheck = [ "caio" ];
+
+  nativeCheckInputs = [
+    aiomisc-pytest
+    pytest-rerunfailures
+    pytestCheckHook
+  ];
 
   meta = {
     description = "File operations with asyncio support";

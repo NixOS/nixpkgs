@@ -12,6 +12,7 @@
   more-itertools,
   pydantic,
   pytestCheckHook,
+  pythonAtLeast,
   pyyaml,
   typing-extensions,
 }:
@@ -28,7 +29,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-LA5GvSm8M15NOG6f2f/gXplqburO+SpAzMZr178jx9k=";
   };
 
-  pythonRelaxDeps = [ "importlib-metadata" ];
+  pythonRelaxDeps = [
+    "click"
+    "importlib-metadata"
+    "more-itertools"
+  ];
 
   build-system = [
     hatchling

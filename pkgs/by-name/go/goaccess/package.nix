@@ -7,18 +7,19 @@
   libmaxminddb,
   ncurses,
   openssl,
+  zlib,
   withGeolocation ? true,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "goaccess";
-  version = "1.10.2";
+  version = "1.12";
 
   src = fetchFromGitHub {
     owner = "allinurl";
     repo = "goaccess";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n0+Z3kkjMCjPN0Cb0R1QGSzzXH3S9kjDchy9ay6109s=";
+    hash = "sha256-hLabLVnLCCIAuQbzUxiPomLzFXGk65Ea+COdDqPW0pM=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     ncurses
     openssl
+    zlib
   ]
   ++ lib.optionals withGeolocation [ libmaxminddb ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-utf8"
     "--with-openssl"
+    "--with-zlib"
   ]
   ++ lib.optionals withGeolocation [ "--enable-geoip=mmdb" ];
 
@@ -47,7 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://goaccess.io";
     changelog = "https://github.com/allinurl/goaccess/raw/v${finalAttrs.version}/ChangeLog";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ ederoyd46 ];
+    maintainers = with lib.maintainers; [
+      ederoyd46
+      luochen1990
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "goaccess";
   };

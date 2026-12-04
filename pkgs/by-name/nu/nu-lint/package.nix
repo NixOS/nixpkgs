@@ -1,33 +1,44 @@
 {
   lib,
-  fetchFromGitea,
+  fetchFromCodeberg,
   rustPlatform,
   nix-update-script,
   versionCheckHook,
   stdenvNoCC,
+  pkg-config,
+  libgit2,
+  sqlite,
+  zlib,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nu-lint";
-  version = "0.1.1";
+  version = "1.9.2";
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "wvhulle";
     repo = "nu-lint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RU+Jy0AMesQpvndjF29IlJb2gpV76lm0Fz0Fk/i6RYU=";
+    hash = "sha256-2j6ib7UkvhWRmmme/ewrqyxY1ff6FAtNpoGQyoO1/zg=";
   };
 
-  cargoHash = "sha256-NbjeOtvvJhk/27Jg/jthdSZ09n/j37J2Y+yAIiVUia4=";
+  cargoHash = "sha256-X3/aLLMXAVn7Q2EM3/I8D1tfJNq/MP1vYjoc+zSqVp0=";
 
-  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+  nativeBuildInputs = [
+    pkg-config
+  ]
+  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
     # Avoids "couldn't find any valid shared libraries matching: ['libclang.dylib']" error on darwin in sandbox mode.
     rustPlatform.bindgenHook
   ];
 
+  buildInputs = [
+    libgit2
+    sqlite
+    zlib
+  ];
+
   nativeInstallCheckInputs = [ versionCheckHook ];
-  # NOTE: Disabled for version 0.1.1 outputs "0.1.0" when run `nu-lint --version` is run
-  doInstallCheck = false;
+  doInstallCheck = true;
 
   passthru.updateScript = nix-update-script { };
 
@@ -35,7 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Linter for the Nu shell scripting language";
     homepage = "https://codeberg.org/wvhulle/nu-lint";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ kpbaks ];
+    maintainers = with lib.maintainers; [
+      kpbaks
+      wvhulle
+    ];
     platforms = lib.platforms.all;
     mainProgram = "nu-lint";
   };

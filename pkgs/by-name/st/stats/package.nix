@@ -1,18 +1,17 @@
 {
   lib,
-  swiftPackages,
   fetchFromGitHub,
-  darwin,
   leveldb,
   perl,
+  stdenv,
+  swift,
   actool,
   makeWrapper,
+  rcodesign,
   nix-update-script,
 }:
 
 let
-  inherit (swiftPackages) stdenv swift;
-
   frameworks = [
     "Kit"
     "CPU"
@@ -24,6 +23,7 @@ let
     "Bluetooth"
     "Sensors"
     "Clock"
+    "Remote"
   ];
   modules = lib.tail frameworks;
 
@@ -45,6 +45,8 @@ let
     toPlist {
       CFBundleDevelopmentRegion = "en";
       CFBundleExecutable = "Stats";
+      CFBundleIconFile = "AppIcon";
+      CFBundleIconName = "AppIcon";
       CFBundleIdentifier = "eu.exelban.Stats";
       CFBundleInfoDictionaryVersion = "6.0";
       CFBundleName = "Stats";
@@ -53,13 +55,15 @@ let
       # CFBundleVersion is extracted from upstream's Info.plist at build time
       Description = "Simple macOS system monitor in your menu bar";
       LSApplicationCategoryType = "public.app-category.utilities";
-      LSMinimumSystemVersion = "11.0";
+      LSMinimumSystemVersion = "12.0";
       LSUIElement = true;
       NSAppTransportSecurity = {
         NSAllowsArbitraryLoads = true;
       };
       NSBluetoothAlwaysUsageDescription = "This permission allows obtaining battery level of Bluetooth devices";
       NSHumanReadableCopyright = "Copyright © 2020 Serhiy Mytrovtsiy. All rights reserved.";
+      NSLocationUsageDescription = "This permission allows displaying the connected Wi-Fi network name and BSSID.";
+      NSLocationWhenInUseUsageDescription = "This permission allows displaying the connected Wi-Fi network name and BSSID.";
       NSPrincipalClass = "NSApplication";
       NSUserNotificationAlertStyle = "alert";
       TeamId = "RP2S87B72W";
@@ -67,40 +71,30 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "stats";
-  version = "2.12.7";
+  version = "3.0.21";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "exelban";
     repo = "Stats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qx4FI+MnFknIrTOPP+8wyy1wqFMWyaunmags023ay6A=";
+    hash = "sha256-3WG3pJAnipuWA8+hcpBBsBuIXPraODXqe6bwGSX7+Zo=";
   };
 
   nativeBuildInputs = [
     swift
     perl
     actool
-    darwin.autoSignDarwinBinariesHook
     makeWrapper
+    rcodesign
   ];
 
   buildInputs = [ leveldb ];
 
   # Stats uses IOReport private API symbols declared in bridging headers
   env.NIX_LDFLAGS = "-lIOReport";
-
-  # Swift 5.10 doesn't support trailing commas in argument lists (Swift 6 feature)
-  # Remove them from all Swift source files
-  postPatch = ''
-    find . -name '*.swift' -exec perl -0777 -pi -e '
-      s/,(\s*\))/$1/g;
-      s/\@retroactive //g;
-    ' {} +
-
-    # CWPHYMode.mode11be (WiFi 7) requires macOS 15+ SDK; @unknown default covers it
-    sed -i '/mode11be/d' Modules/Net/readers.swift
-
-  '';
 
   dontConfigure = true;
 
@@ -116,10 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
       -Xcc -IKit/lldb/include
       -Xcc -I${leveldb.dev}/include/leveldb
       -disable-bridging-pch
-      # Stamp binaries with macOS 26 SDK version so the system applies Liquid Glass UI
-      # The Swift compiler in nixpkgs uses SDK 14 headers (which compile fine), but without
-      # this flag the linker records SDK 14 and macOS withholds it (Liquid Glass)
-      -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker 26.0
+      -target ${stdenv.hostPlatform.swift.triple}
     )
 
     buildFramework() {
@@ -204,7 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
     buildFramework CPU "Modules/CPU/bridge.h" \
       -lKit -framework IOKit
 
-    buildFramework GPU "" \
+    buildFramework GPU "Modules/GPU/bridge.h" \
       -lKit -framework IOKit -framework Metal
 
     buildFramework RAM "" \
@@ -256,6 +247,9 @@ stdenv.mkDerivation (finalAttrs: {
       -o "$buildDir/libSensors.dylib"
 
     buildFramework Clock "" \
+      -lKit
+
+    buildFramework Remote "" \
       -lKit
 
     echo "=== Building Stats app ==="
@@ -310,13 +304,8 @@ stdenv.mkDerivation (finalAttrs: {
       --platform macosx \
       --minimum-deployment-target 14.0 \
       --app-icon AppIcon \
+      --output-partial-info-plist /dev/null \
       "Stats/Supporting Files/Assets.xcassets"
-
-    actool \
-      --compile "$app/Contents/Frameworks/Kit.framework/Resources" \
-      --platform macosx \
-      --minimum-deployment-target 14.0 \
-      "Kit/Supporting Files/Assets.xcassets"
 
     # Copy localization files
     find "Stats/Supporting Files" -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
@@ -333,6 +322,12 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  # Stats is an app bundle with nested frameworks, so sign the bundle to generate
+  # sealed resources instead of signing only the Mach-O files.
+  postFixup = ''
+    ${lib.getExe rcodesign} sign "$out/Applications/Stats.app"
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
@@ -341,8 +336,9 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/exelban/stats";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
-      FlameFlag
+      _4evy
       emilytrau
+      kinnrai
     ];
     platforms = lib.platforms.darwin;
   };

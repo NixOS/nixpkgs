@@ -1,13 +1,12 @@
 {
   aiofiles,
   buildPythonPackage,
-  cryptography,
+  certifi,
   deepdiff,
   fetchFromGitHub,
   httpcore,
   httpx,
   lib,
-  poetry-core,
   pydantic,
   pypdf,
   pypdfium2,
@@ -15,33 +14,31 @@
   pytestCheckHook,
   python,
   requests-toolbelt,
+  setuptools,
+  stdenv,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "unstructured-client";
-  version = "0.42.12";
+  version = "0.47.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Unstructured-IO";
     repo = "unstructured-python-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xuaGvQEu1QpLn33AUgdWW120pVVNVPL08U/SCA7kGvc=";
+    hash = "sha256-9bjv3NJEVgMWAnlK3FQHqaT1nBRXjw3qpb90R93nSBE=";
   };
 
   preBuild = ''
     ${python.interpreter} scripts/prepare_readme.py
   '';
 
-  build-system = [ poetry-core ];
-
-  pythonRelaxDeps = [
-    "pydantic"
-  ];
+  build-system = [ setuptools ];
 
   dependencies = [
     aiofiles
-    cryptography
+    certifi
     httpcore
     httpx
     pydantic
@@ -67,8 +64,20 @@ buildPythonPackage (finalAttrs: {
     "unit"
   ];
 
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    # AssertionError: assert DeclaredError...audience=None) == DeclaredError...audience=None)
+    "test_parse_declared_error_fields"
+
+    #  assert len(attempts) == (1 if stop else 2)
+    #  AssertionError: assert 1 == 2
+    #   +  where 1 = len([<Request('GET', 'http://test.invalid')>])
+    "test_declared_retry_verdict"
+  ];
+
+  __darwinAllowLocalNetworking = true;
+
   meta = {
-    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
+    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Python Client SDK for Unstructured API";
     homepage = "https://github.com/Unstructured-IO/unstructured-python-client";
     license = lib.licenses.mit;

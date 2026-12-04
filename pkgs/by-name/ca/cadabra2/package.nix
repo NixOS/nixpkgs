@@ -6,13 +6,13 @@
   cmake,
   pkg-config,
   makeBinaryWrapper,
-  wrapGAppsHook3,
+  wrapGAppsHook4,
   nix-update-script,
 
   boost,
-  glibmm,
+  glibmm_2_68,
   gmpxx,
-  gtkmm3,
+  gtkmm4,
   jsoncpp,
   onetbb,
   openssl,
@@ -41,14 +41,14 @@ assert lib.assertMsg (
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cadabra2";
-  version = "2.5.14-p1";
+  version = "2.6.1";
 
   src = fetchFromGitHub {
     owner = "kpeeters";
     repo = "cadabra2";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-Pbk9SmJ64CZ+yxMj53JpxULBQye2ETDi8xNKw38cC9k=";
+    hash = "sha256-TzvZDBoqmgT6HyQSsECrviKTfF8/bHgf1PlmYBSdYIg=";
   };
 
   postPatch = ''
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
     (lib.cmakeBool "PACKAGING_MODE" true)
 
-    (lib.cmakeBool "BUILD_TESTS" finalAttrs.doCheck)
+    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
   ];
 
   nativeBuildInputs = [
@@ -77,11 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
   ]
-  ++ lib.optional enableFrontend wrapGAppsHook3;
+  ++ lib.optional enableFrontend wrapGAppsHook4;
 
   buildInputs = [
     boost
-    glibmm
+    glibmm_2_68
     gmpxx
     jsoncpp
     onetbb
@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3.pkgs.pybind11
     sqlite
   ]
-  ++ lib.optional enableFrontend gtkmm3;
+  ++ lib.optional enableFrontend gtkmm4;
 
   propagatedBuildInputs = with python3.pkgs; [
     matplotlib
@@ -118,8 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
-  #doInstallCheck = !enableBuildAsCppLibrary;
-  doInstallCheck = false; # FIXME: remove this line and uncomment the above after next release
+  doInstallCheck = !enableBuildAsCppLibrary;
 
   passthru.updateScript = nix-update-script { };
 

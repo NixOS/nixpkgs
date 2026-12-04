@@ -1,38 +1,52 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
+  pythonOlder,
   pytestCheckHook,
   click,
-  setuptools-scm,
+  hatch-vcs,
+  hatchling,
+  typing-extensions,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "cloup";
-  version = "3.0.9";
+  version = "4.0.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-UZ9STTxkBA5JoIZrX8C/1q8+rA09aksrULM6sCR9stc=";
+  src = fetchFromGitHub {
+    owner = "janluke";
+    repo = "cloup";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-sXJvGVw6TZoZ/tnalRDPyX9WN9GJg6PdiRYYRJYVMOE=";
   };
 
-  nativeBuildInputs = [ setuptools-scm ];
+  build-system = [
+    hatch-vcs
+    hatchling
+  ];
 
-  propagatedBuildInputs = [ click ];
+  dependencies = [ click ] ++ lib.optionals (pythonOlder "3.12") [ typing-extensions ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+    # tests/test_styling.py and tests/test_typing.py import it on every Python
+    # version, not only below the 3.12 the package needs it for.
+    typing-extensions
+  ];
 
   pythonImportsCheck = [ "cloup" ];
 
   meta = {
     homepage = "https://github.com/janLuke/cloup";
     description = "Click extended with option groups, constraints, aliases, help themes";
-    changelog = "https://github.com/janluke/cloup/releases/tag/v${version}";
+    changelog = "https://github.com/janluke/cloup/releases/tag/v${finalAttrs.version}";
     longDescription = ''
-      Enriches Click with option groups, constraints, command aliases, help sections for subcommands, themes for --help and other stuff.
+      Enriches Click with option groups, constraints, command aliases, help sections for
+      subcommands, themes for --help and other stuff.
     '';
     license = lib.licenses.bsd3;
     maintainers = [ ];
   };
-}
+})

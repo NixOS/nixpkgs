@@ -14,14 +14,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.5.5.6";
+  version = "1.5.5.9";
   pname = "chuck";
 
   src = fetchFromGitHub {
     owner = "ccrma";
     repo = "chuck";
     tag = "chuck-${finalAttrs.version}";
-    hash = "sha256-KBmMpycNCjRZJPdRR3HG5nqHQhhVOENciRpiQ7buyok=";
+    hash = "sha256-TL0mlcymNTX+LtBYATbqGudGZCyJFosNN05vj4ZBHgA=";
   };
 
   nativeBuildInputs = [
@@ -56,11 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Programming language for real-time sound synthesis and music creation";
     homepage = "http://chuck.cs.princeton.edu";
-    license = with lib.licenses; [
-      gpl2Plus
-      # or
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Plus
+        mit
+      ];
     platforms = lib.platforms.unix;
     maintainers = [ ];
     mainProgram = "chuck";

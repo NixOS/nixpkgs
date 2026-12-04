@@ -2,6 +2,8 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  zstd,
+  pkg-config,
   pytestCheckHook,
   rustPlatform,
 
@@ -15,29 +17,30 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydantic-monty";
-  version = "0.0.13";
+  version = "0.0.17";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "monty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0g0/NuwTuUfHVHE8YcVjUeZpSa+ANPWIXllu+qRXjZE=";
+    hash = "sha256-f+WcznnOMSc0ahgfvgVec4U0nH9j022NLnWQLdISv3M=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname src version;
-    hash = "sha256-LkTEMhz0MG6RfqejOQMdB2BZU6oxT3ZAo/N0oVlswsQ=";
+    hash = "sha256-y+vi7kZPavBNnIeLpAoKO2YcBTq2d9yeDl+eoRJV1Tk=";
   };
 
   dependencies = [ typing-extensions ];
 
   nativeBuildInputs = [
+    pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];
+
+  buildInputs = [ zstd ];
 
   maturinBuildFlags = [
     "-m"
@@ -47,6 +50,7 @@ buildPythonPackage (finalAttrs: {
   pytestFlags = [
     "--config-file"
     "crates/monty-python/pyproject.toml"
+    "-Wignore::pytest.PytestRemovedIn10Warning"
   ];
 
   disabledTests = [

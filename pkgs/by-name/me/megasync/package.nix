@@ -34,13 +34,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "megasync";
-  version = "6.1.1.0";
+  version = "6.7.1.0";
 
   src = fetchFromGitHub rec {
     owner = "meganz";
     repo = "MEGAsync";
     tag = "v${finalAttrs.version}_Linux";
-    hash = "sha256-lY8YfBWRYo+Q0ZvsZI2Mo0pgjD7wQvpyybPU+9bWahw=";
+    hash = "sha256-dd0XA3ro8TIlY3B6S8zTExytQchIY/KhAT8rG18WVL8=";
     fetchSubmodules = false; # DesignTokensImporter cannot be fetched, see #1010 in github:meganz/megasync
     leaveDotGit = true;
     postFetch = ''
@@ -78,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace cmake/modules/desktopapp_options.cmake \
       --replace-fail "ENABLE_ISOLATED_GFX ON" "ENABLE_ISOLATED_GFX OFF"
+
+    substituteInPlace src/MEGASync/platform/linux/PlatformImplementation.cpp \
+      --replace-fail "/usr/share/applications/megasync.desktop" "$out/share/applications/megasync.desktop"
 
     for file in $(find src/ -type f \( -iname configure -o -iname \*.sh \) ); do
       substituteInPlace "$file" --replace-warn "/bin/bash" "${stdenv.shell}"
@@ -128,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_DESIGN_TOKENS_IMPORTER" false) # cannot be fetched
     (lib.cmakeBool "USE_BREAKPAD" false)
     (lib.cmakeBool "ENABLE_DESKTOP_APP_TESTS" false)
+    (lib.cmakeBool "MEGA_USE_WSUPLOAD" false) # disable experimental WebSocket-based uploads
   ];
 
   preFixup = ''
@@ -152,7 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
       "i686-linux"
       "x86_64-linux"
     ];
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ tallesCoelho ];
     mainProgram = "megasync";
   };
 })
