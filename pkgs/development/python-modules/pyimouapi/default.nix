@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyimouapi";
-  version = "1.4.4";
+  version = "1.4.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Imou-OpenPlatform";
     repo = "Py-Imou-Open-Api";
     tag = finalAttrs.version;
-    hash = "sha256-FuxGSc7RT4f5A40/6VBu+FG8pPdSMQelMwXd1TAPVcU=";
+    hash = "sha256-G7JJphO+glvCBL0eYkz3c11/+dUc7I5WnUYi2A6FqGU=";
   };
 
   build-system = [ setuptools ];
