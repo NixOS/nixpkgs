@@ -9411,6 +9411,12 @@
     githubId = 8073;
     name = "Francois-Rene Rideau";
   };
+  faretek = {
+    email = "r@faretek.dev";
+    github = "faretek1";
+    githubId = 107722825;
+    name = "faretek";
+  };
   farnoy = {
     email = "jakub@okonski.org";
     github = "farnoy";
