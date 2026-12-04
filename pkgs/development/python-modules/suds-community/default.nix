@@ -9,6 +9,11 @@ mkPythonMetaPackage {
   dependencies = [ suds ];
   optional-dependencies = suds.optional-dependencies or { };
   meta = {
-    inherit (suds.meta) changelog description homepage;
+    inherit (suds.meta)
+      changelog
+      description
+      homepage
+      license
+      ;
   };
 }

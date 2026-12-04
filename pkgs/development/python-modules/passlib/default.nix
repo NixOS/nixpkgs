@@ -9,6 +9,11 @@ mkPythonMetaPackage {
   dependencies = [ libpass ];
   optional-dependencies = libpass.optional-dependencies or { };
   meta = {
-    inherit (libpass.meta) changelog description homepage;
+    inherit (libpass.meta)
+      changelog
+      description
+      homepage
+      license
+      ;
   };
 }
