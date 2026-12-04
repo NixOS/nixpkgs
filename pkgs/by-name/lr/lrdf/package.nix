@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ librdf_raptor2 ];
 
+  strictDeps = true;
+
   inherit doCheck;
 
   enableParallelBuilding = true;
