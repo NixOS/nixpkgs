@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     zix
   ];
 
+  strictDeps = true;
+
   doCheck = true;
 
   meta = {
