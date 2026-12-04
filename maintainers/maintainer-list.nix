@@ -207,6 +207,12 @@
     github = "13r0ck";
     githubId = 58987761;
   };
+  _1Jo1 = {
+    email = "josef.grieb@gmail.com";
+    github = "1Jo1";
+    githubId = 9006797;
+    name = "Josef Grieb";
+  };
   _1nv0k32 = {
     name = "Armin";
     email = "Armin.Mahdilou@gmail.com";
