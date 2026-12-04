@@ -11,6 +11,7 @@
   sphinx,
   sphinxygen,
   writeScript,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
           sort -V | tail -n1)"
       update-source-version ${finalAttrs.pname} "$new_version"
     '';
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   __structuredAttrs = true;
@@ -70,5 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ samueltardieu ];
     mainProgram = "serdi";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "serd-0" ];
   };
 })
