@@ -32059,7 +32059,7 @@
     name = "WheelsForReals";
   };
   whispersofthedawn = {
-    email = "whispersofthedawn@duck.com";
+    email = "nixpkgs@whispers.systems";
     github = "whispersofthedawn";
     githubId = 78233879;
     matrix = "@whispers:catgirl.cloud";
