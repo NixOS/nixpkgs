@@ -15,6 +15,7 @@
 
   # test derivations
   pipewire,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -82,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       inherit pipewire;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
     updateScript = gitUpdater {
       url = "https://gitlab.com/lv2/lilv.git";
@@ -98,5 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "lilv-0" ];
   };
 })
