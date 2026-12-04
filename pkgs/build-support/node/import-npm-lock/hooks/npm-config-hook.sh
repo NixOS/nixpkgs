@@ -54,6 +54,11 @@ npmConfigHook() {
     # Canonicalize symlinks from relative paths to the Nix store.
     node @canonicalizeSymlinksScript@ @storePrefix@
 
+    # Remove npm's hidden lockfile for closure size reductions.
+    # It records the store path of every dependency tarball as "resolved".
+    # npm treats it as an optional cache and regenerates it from node_modules.
+    rm -f node_modules/.package-lock.json
+
     # Revert to pre-patched package.json/package-lock.json for closure size reductions
     mv .package.json.orig package.json
     if test -f ".package-lock.json.orig"; then
