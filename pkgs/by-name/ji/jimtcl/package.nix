@@ -80,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     mainProgram = "jimsh";
     maintainers = with lib.maintainers; [
-      dbohdan
       fgaz
     ];
   };

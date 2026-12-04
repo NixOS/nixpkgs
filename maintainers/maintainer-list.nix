@@ -6971,12 +6971,6 @@
     githubId = 3987560;
     name = "Katalin Rebhan";
   };
-  dbohdan = {
-    email = "dbohdan@dbohdan.com";
-    github = "dbohdan";
-    githubId = 3179832;
-    name = "D. Bohdan";
-  };
   dbreyfogle = {
     email = "dnbyfg@proton.me";
     github = "dbreyfogle";

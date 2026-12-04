@@ -27,7 +27,7 @@ tcl.mkTclDerivation (finalAttrs: {
     homepage = "https://github.com/dbohdan/2048.tcl";
     description = "Game of 2048 implemented in Tcl";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ dbohdan ];
+    maintainers = [ ];
     mainProgram = "2048";
     platforms = lib.platforms.all;
   };

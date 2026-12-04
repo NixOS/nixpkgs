@@ -24,7 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Store any data in PNG images";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [
-      dbohdan
       kybe236
     ];
     platforms = lib.platforms.unix;
