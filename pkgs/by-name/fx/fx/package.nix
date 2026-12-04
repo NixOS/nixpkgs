@@ -43,6 +43,7 @@ buildGoModule (finalAttrs: {
   meta = {
     changelog = "https://github.com/antonmedv/fx/releases/tag/${finalAttrs.src.tag}";
     description = "Terminal JSON viewer";
+    donationPage = "https://github.com/sponsors/antonmedv";
     homepage = "https://github.com/antonmedv/fx";
     license = lib.licenses.mit;
     mainProgram = "fx";
