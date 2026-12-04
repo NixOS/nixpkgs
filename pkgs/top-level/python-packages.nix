@@ -21158,6 +21158,10 @@ self: super: with self; {
 
   tianshou = callPackage ../development/python-modules/tianshou { };
 
+  tibs = callPackage ../development/python-modules/tibs {
+    inherit (pkgs) zstd;
+  };
+
   tidalapi = callPackage ../development/python-modules/tidalapi { };
 
   tidyexc = callPackage ../development/python-modules/tidyexc { };
