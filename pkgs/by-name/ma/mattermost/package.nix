@@ -268,6 +268,8 @@ buildMattermost rec {
       makeCacheWritable = true;
       forceGitDeps = true;
 
+      # Upstream pins exact node and npm versions
+      npmFlags = [ "--engine-strict=false" ];
       npmRebuildFlags = [ "--ignore-scripts" ];
 
       buildPhase = ''
