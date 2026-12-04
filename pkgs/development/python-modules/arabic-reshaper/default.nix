@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "arabic-reshaper";
-  version = "3.0.1";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mpcabd";
     repo = "python-arabic-reshaper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6i/YcYod341bg9tThZRwvaFRbtU/LxCeirq0yzmMuBI=";
+    hash = "sha256-IyxhwJOpTzOHK70DaZbEcpF6r/YesZt9cJsC2J2XV7Q=";
   };
 
   build-system = [ hatchling ];

@@ -11,20 +11,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tracel-cli";
-  version = "0.7.0";
+  version = "0.7.1";
 
   src = fetchFromGitHub {
     owner = "tracel-ai";
     repo = "tracel-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j+qnzz0tUdOtJJ00f4yWJZ5EK6hMRTtFlQR6arnD1Oo=";
+    hash = "sha256-tDlPRIxqJRj7DkdjOdLpKyiAjmYChyEnH9R0yvda6Fw=";
   };
 
   __structuredAttrs = true;
 
   buildAndTestSubdir = "crates/tracel-cli";
 
-  cargoHash = "sha256-Pg7hPw2yx8o/ncbLg3ZgPzLbzhcb8ih74XCv227OWwc=";
+  cargoHash = "sha256-5xIQ0bTBs+M6G+1z1opC7cnI0qwNlbf8QHvUg/87a/o=";
 
   nativeBuildInputs = [
     pkg-config
