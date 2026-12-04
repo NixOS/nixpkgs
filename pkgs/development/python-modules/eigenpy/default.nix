@@ -6,9 +6,6 @@
   fontconfig,
   stdenv,
 
-  # nativeBuildInputs
-  scipy,
-
   # buildInputs
   boost,
   jrl-cmakemodules,
@@ -17,6 +14,10 @@
   # propagatedBuildInputs
   eigen,
   numpy,
+
+  # checks
+  scipy,
+  testers,
 
   # options
   withCholmod ? false,
@@ -52,12 +53,12 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
-    boost
     jrl-cmakemodules
   ]
   ++ lib.optional withCholmod suitesparse;
 
   propagatedBuildInputs = [
+    boost
     eigen
     numpy
   ];
@@ -68,7 +69,14 @@ buildPythonPackage (finalAttrs: {
     scipy
   ];
 
-  passthru = { inherit withCholmod; };
+  passthru = {
+    inherit withCholmod;
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+  };
 
   meta = {
     description = "Bindings between Numpy and Eigen using Boost.Python";
@@ -80,5 +88,6 @@ buildPythonPackage (finalAttrs: {
       wegank
     ];
     platforms = lib.platforms.unix;
+    cmakeConfigModules = [ "eigenpy" ];
   };
 })
