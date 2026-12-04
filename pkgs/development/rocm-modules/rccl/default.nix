@@ -20,6 +20,7 @@
   rocprofiler,
   rocprofiler-register,
   autoPatchelfHook,
+  rdma-core,
   buildTests ? false,
   gpuTargets ? (clr.localGpuTargets or [ ]),
   # for passthru.tests
@@ -73,6 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     autoPatchelfHook # ASAN doesn't add rpath without this
   ];
+
+  # libibverbs, libmlx5 and libionic are dlopen'd rather than DT_NEEDED, so they would not reach
+  # the runpath. Losing them is quiet: RCCL logs at INFO and falls back to the socket transport.
+  # (autoPatchelfHook only applies runtimeDependencies to executables)
+  appendRunpaths = [ "${lib.getLib rdma-core}/lib" ];
 
   buildInputs = [
     rocm-smi
