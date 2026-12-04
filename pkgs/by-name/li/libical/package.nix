@@ -20,6 +20,7 @@
   buildPackages,
   gobject-introspection,
   vala,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -121,6 +122,15 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstallCheck
   '';
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -129,5 +139,12 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/libical/libical/raw/v${finalAttrs.version}/ReleaseNotes.txt";
     license = lib.licenses.mpl20;
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "libical"
+      "libical-glib"
+    ];
+    cmakeConfigModules = [
+      "LibIcal"
+    ];
   };
 })
