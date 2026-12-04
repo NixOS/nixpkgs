@@ -950,8 +950,8 @@ in
       "sha256-lKzsPiAYMs1+qFynl8xNFYAjgpUcNrpSPdmtSZw0IDs=";
 
   mypy-boto3-networkmanager =
-    buildMypyBoto3Package "networkmanager" "1.44.14"
-      "sha256-kqR2hA0vdJMnzaewaHGt1+DaqwGx6GfLKTd/DFaAA20=";
+    buildMypyBoto3Package "networkmanager" "1.44.18"
+      "sha256-sV21PUtMS+GVS4/9nuPPOt7tmnQCRv8P/r/7TNNux70=";
 
   mypy-boto3-nimble =
     buildMypyBoto3Package "nimble" "1.35.0"
@@ -1082,8 +1082,8 @@ in
       "sha256-yAT9fUuhMoLJCmdK+7dsOcSwSwhgxiGsMhRNL+SqL7Q=";
 
   mypy-boto3-rds =
-    buildMypyBoto3Package "rds" "1.44.13"
-      "sha256-iBhx9UR577ENC4WbCsu6sWdh+PLKf1XUqx6xlv+QDK0=";
+    buildMypyBoto3Package "rds" "1.44.18"
+      "sha256-DRTHGZbE3S4+UomvFqyE+maWNVPE0lck6WeJiGf82i0=";
 
   mypy-boto3-rds-data =
     buildMypyBoto3Package "rds-data" "1.44.0"
