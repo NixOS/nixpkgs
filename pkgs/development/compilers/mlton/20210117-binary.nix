@@ -78,8 +78,5 @@ stdenv.mkDerivation rec {
           $out/bin/$e
       done
     '';
-  # last successful hydra build on darwin was in 2025
-  meta = (import ./meta.nix { inherit lib; }) // {
-    broken = stdenv.hostPlatform.isDarwin;
-  };
+  meta = import ./meta.nix { inherit lib; };
 }
