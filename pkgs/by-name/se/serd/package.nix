@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     sphinxygen
   ];
 
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs .
   '';
