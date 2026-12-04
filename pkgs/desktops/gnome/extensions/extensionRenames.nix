@@ -15,6 +15,9 @@
   "batterytime@typeof.pw" = "battery-time-2";
   "batime@martin.zurowietz.de" = "battery-time";
 
+  "bluetooth-battery@gra4ev" = "bluetooth-battery-2";
+  "bluetooth-battery@michalw.github.com" = "bluetooth-battery";
+
   "clipboard-history@alexsaveau.dev" = "clipboard-history";
   "clipboard-history@Diyar1877" = "clipboard-history-2";
   "clipboard-history@manouchehr" = "clipboard-history-3";
