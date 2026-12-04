@@ -598,6 +598,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
 
   preBuild = ''
     export MAX_JOBS=$NIX_BUILD_CORES
+    export TERM=dumb
   '';
 
   preFixup = ''
