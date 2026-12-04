@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     sysctl
   ];
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   # Runs multiple dbus instances on the same port failing the bind.
