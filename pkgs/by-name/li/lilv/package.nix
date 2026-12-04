@@ -76,6 +76,8 @@ stdenv.mkDerivation rec {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "http://drobilla.net/software/lilv";
     changelog = "https://gitlab.com/lv2/lilv/-/blob/v${version}/NEWS";
