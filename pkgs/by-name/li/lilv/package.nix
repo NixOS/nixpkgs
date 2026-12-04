@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
   ];
   propagatedBuildInputs = [ lv2 ];
 
+  strictDeps = true;
+
   mesonFlags = [
     (lib.mesonOption "docs" "disabled")
     # Tests require building a shared library.
