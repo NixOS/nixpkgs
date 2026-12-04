@@ -11,6 +11,7 @@
   python-dateutil,
   pythonOlder,
   setuptools,
+  yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -33,6 +34,7 @@ buildPythonPackage (finalAttrs: {
     aiohttp
     awesomeversion
     python-dateutil
+    yarl
   ];
 
   nativeCheckInputs = [
