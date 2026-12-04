@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "SDL2 compatibility layer that uses SDL3 behind the scenes";
     homepage = "https://libsdl.org";
