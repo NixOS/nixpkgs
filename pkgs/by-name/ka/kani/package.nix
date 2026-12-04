@@ -12,9 +12,28 @@
   versionCheckHook,
   callPackage,
   writeShellScriptBin,
+  makeRustPlatform,
+  # Instead of rustc 1.100, the nightly that `versionInfo.rev` pins in rust-toolchain.toml, with the
+  # rust-src and rustc-dev components (e.g. from rust-overlay).
+  rustToolchain ? null,
+  versionInfo ? {
+    # The last commit before Kani moved to a rustc 1.101 nightly. No release builds with rustc
+    # 1.100: 0.68.0 pins nightly-2026-08-21.
+    version = "0.68.0-unstable-2026-10-12";
+    rev = "a52785a9c3ca12cbf2512dc651440b627ce8792a";
+    srcHash = "sha256-LYFs3jTJU+3/TLB7Cirqa55jFGXaH5a5B98UwY87LpY=";
+    cargoHash = "sha256-m292+dae7gUYmP2QUzJl/RtfMSbLEJIWT2F4AwbkfZA=";
+  },
 }:
 
 let
+  inherit (versionInfo)
+    version
+    rev
+    srcHash
+    cargoHash
+    ;
+
   # goto-cc preprocesses Kani's C library by running the program `gcc` from PATH: CBMC defaults to
   # `gcc` for `goto-cc`, and Kani does not pass `--native-compiler`. The Darwin stdenv provides only
   # clang (`cc`, `clang`), so this shim runs stdenv's C compiler under the name `gcc`.
@@ -25,39 +44,59 @@ let
   # kani-compiler uses rustc's internal APIs, so it builds only against the rustc of the nightly
   # that Kani pins in rust-toolchain.toml, or a stable rustc branched just after it. This Kani pins
   # nightly-2026-09-25, and rustc 1.100 branched on 2026-09-26. Update rustc and Kani together.
-  inherit (rustPackages_1_100) rustPlatform rustc cargo;
+  inherit
+    (
+      if rustToolchain == null then
+        rustPackages_1_100
+      else
+        {
+          rustc = rustToolchain;
+          cargo = rustToolchain;
+          rustPlatform = makeRustPlatform {
+            rustc = rustToolchain;
+            cargo = rustToolchain;
+          };
+        }
+    )
+    rustPlatform
+    rustc
+    cargo
+    ;
 
   # What Kani's release bundle calls `toolchain/`: the rustc whose librustc_driver kani-compiler
   # links, its cargo, and the standard library sources that Kani recompiles with `-Z build-std`.
-  toolchain = symlinkJoin {
-    name = "kani-rust-toolchain-${rustc.version}";
-    paths = [
-      rustc.unwrapped
-      cargo
-    ];
-    postBuild = ''
-      mkdir -p $out/lib/rustlib/src/rust
-      ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
-    '';
-  };
+  # A rustup-style toolchain is one already.
+  toolchain =
+    if rustToolchain != null then
+      rustToolchain
+    else
+      symlinkJoin {
+        name = "kani-rust-toolchain-${rustc.version}";
+        paths = [
+          rustc.unwrapped
+          cargo
+        ];
+        postBuild = ''
+          mkdir -p $out/lib/rustlib/src/rust
+          ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
+        '';
+      };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kani";
-  # The last commit before Kani moved to a rustc 1.101 nightly. No release builds with rustc 1.100:
-  # 0.68.0 pins nightly-2026-08-21.
-  version = "0.68.0-unstable-2026-10-12";
+  inherit version;
 
   src = fetchFromGitHub {
     owner = "model-checking";
     repo = "kani";
-    rev = "a52785a9c3ca12cbf2512dc651440b627ce8792a";
+    inherit rev;
+    hash = srcHash;
     # For the `charon` submodule: only the `llbc` feature (off) uses it, but it is a workspace
     # member, so cargo reads its manifest.
     fetchSubmodules = true;
-    hash = "sha256-LYFs3jTJU+3/TLB7Cirqa55jFGXaH5a5B98UwY87LpY=";
   };
 
-  patches = [
+  patches = lib.optionals (!lib.hasInfix "nightly" rustc.version) [
     # rustc 1.100 keeps `use a::{b, c}` as one HIR item with a tree of imports
     # (rust-lang/rust#161349), which Kani's nightly-2026-09-25 predates. This is the part of the
     # next toolchain upgrade that adapts to it; the rest of that commit needs a newer rustc.
@@ -83,18 +122,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
     paths = [
       (rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) pname version src;
-        hash = "sha256-m292+dae7gUYmP2QUzJl/RtfMSbLEJIWT2F4AwbkfZA=";
+        hash = cargoHash;
       })
     ];
+    # A rustup-style toolchain's rust-src vendors them in library/.
     postBuild = ''
-      cp -rsn ${rustPlatform.rustVendorSrc}/* $out/source-registry-0/
+      cp -rsn ${
+        if rustToolchain != null then
+          "${toolchain}/lib/rustlib/src/rust/library/vendor"
+        else
+          rustPlatform.rustVendorSrc
+      }/* $out/source-registry-0/
     '';
   };
 
   nativeBuildInputs = [ makeWrapper ];
 
   # librustc_driver links the shared LLVM, as in clippy.
-  buildInputs = [ rustc.llvm ];
+  buildInputs = lib.optional (rustc ? llvm) rustc.llvm;
 
   env = {
     # kani-compiler is a rustc driver (`#![feature(rustc_private)]`), and Kani builds its
