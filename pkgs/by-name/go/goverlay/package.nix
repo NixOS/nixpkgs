@@ -14,7 +14,7 @@
   lib,
   libnotify,
   libx11,
-  libz,
+  zlib,
   mangohud,
   nix-update-script,
   p7zip,
@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
     patchelf $out/libexec/pascube --set-rpath ${
       lib.makeLibraryPath [
         libx11
-        libz
+        zlib
         SDL2
       ]
     }
