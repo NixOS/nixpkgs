@@ -52,6 +52,15 @@ rustPlatform.buildRustPackage {
 
   nativeCheckInputs = [ cdrtools p7zip wimlib dosfstools ];
 
+  postInstall = ''
+    install -Dm644 $src/packaging/appimage/rufix.desktop \
+      $out/share/applications/rufix.desktop
+    for size in 512 256 128 64 48 32; do
+      install -Dm644 $src/packaging/appimage/icons/rufix-$size.png \
+        $out/share/icons/hicolor/\${size}x\${size}/apps/rufix.png
+    done
+  '';
+
   meta = {
     description = "Linux Rufus-like bootable Windows USB creator with unattended setup studio";
     homepage = "https://github.com/LarpEnterprises/rufix";
