@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  doctest,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,12 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail "cmake_minimum_required( VERSION 2.8 )" "cmake_minimum_required(VERSION 3.10)"
+
+    # The bundled doctest is too old for aarch64-darwin
+    rm test/doctest.h
+    substituteInPlace test/*.cpp \
+      --replace-fail '"doctest.h"' '<doctest/doctest.h>'
   '';
 
-  env = lib.optionalAttrs stdenv.cc.isClang {
-    # fixes: error: 'sprintf' is deprecated: This function is provided for compatibility reasons only.
-    NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-  };
+  checkInputs = [ doctest ];
+
+  cmakeFlags = [
+    # Drop -Werror, newer doctest versions trigger warnings with clang
+    (lib.cmakeFeature "ARGAGG_TEST_COMPILE_FLAGS" "-std=c++11")
+  ];
+
+  doCheck = true;
 
   meta = {
     homepage = "https://github.com/vietjtnguyen/argagg";
@@ -47,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = [ ];
     platforms = lib.platforms.all;
-    badPlatforms = [ "aarch64-darwin" ];
   };
 })
