@@ -55,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
     gtksourceview5
   ];
 
+  postFixup = ''
+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+    moveToOutput "share/doc" "$devdoc"
+  '';
+
   passthru.updateScript = gnome.updateScript {
     packageName = "libspelling";
   };
