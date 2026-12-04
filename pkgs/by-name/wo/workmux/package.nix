@@ -9,6 +9,7 @@
   versionCheckHook,
   writableTmpDirAsHomeHook,
   nix-update-script,
+  runCommand,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -60,7 +61,36 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # writableTmpDirAsHomeHook) through versionCheckHook's env-stripping subshell.
   versionCheckKeepEnvironment = [ "HOME" ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.worktree-lifecycle =
+      runCommand "workmux-test-worktree-lifecycle"
+        {
+          nativeBuildInputs = [
+            finalAttrs.finalPackage
+            gitMinimal
+            # workmux writes a log file under $HOME on startup.
+            writableTmpDirAsHomeHook
+          ];
+        }
+        ''
+          git init -q -b main repo
+          cd repo
+          git -c user.name=nix -c user.email=nix@localhost commit -q --allow-empty -m init
+
+          workmux add --headless feature
+          wt=$(workmux path feature)
+          test -d "$wt"
+          git -C "$wt" rev-parse --abbrev-ref HEAD | grep -qx feature
+          git worktree list --porcelain | grep -qx 'branch refs/heads/feature'
+
+          workmux remove -f feature
+          test ! -e "$wt"
+          if git rev-parse --verify -q refs/heads/feature; then exit 1; fi
+
+          touch $out
+        '';
+  };
 
   meta = {
     description = "Git worktrees + tmux windows for zero-friction parallel dev";
