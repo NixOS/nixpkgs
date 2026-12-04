@@ -969,6 +969,12 @@
     githubId = 207841739;
     name = "Savchenko Dmitriy";
   };
+  AhegaHOE = {
+    email = "ahegahoe+nixpkgs@hiyamacity.de";
+    github = "AhegaHOE";
+    githubId = 73001005;
+    name = "AhegaHOE";
+  };
   ahirner = {
     email = "a.hirner+nixpkgs@gmail.com";
     github = "ahirner";
