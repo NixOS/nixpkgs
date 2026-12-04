@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   doInstallCheck = true;
 
   # Required for FreeBSD
