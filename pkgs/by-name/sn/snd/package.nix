@@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KTc3QGcrWWNlKmy4HSfiWq6wiu082xpyABITPeu3iEc=";
   };
 
+  patches = [
+    ./gsl-update-fix.patch
+  ];
+
   nativeBuildInputs = [
     pkg-config
   ];
