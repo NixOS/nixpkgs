@@ -9,6 +9,7 @@
   alsa-lib,
   libcap,
   usePulseAudio ? lib.meta.availableOn stdenv.hostPlatform libpulseaudio,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -62,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     longDescription = ''
       Libao is Xiph.org's cross-platform audio library that allows
@@ -72,5 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2;
     maintainers = [ ];
     platforms = with lib.platforms; unix;
+    pkgConfigModules = [ "ao" ];
   };
 })
