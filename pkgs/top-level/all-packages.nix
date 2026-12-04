@@ -3468,14 +3468,10 @@ with pkgs;
         jdk = jdk25;
         jdkOnBuild = buildPackages.jdk25;
       };
-      jre27_minimal =
-        (callPackage ../development/compilers/openjdk/jre.nix {
-          jdk = jdk27;
-          jdkOnBuild = buildPackages.jdk27;
-        }).overrideAttrs
-          {
-            __structuredAttrs = true;
-          };
+      jre27_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+        jdk = jdk27;
+        jdkOnBuild = buildPackages.jdk27;
+      };
       jre_minimal = callPackage ../development/compilers/openjdk/jre.nix {
         jdkOnBuild = buildPackages.jdk;
       };
