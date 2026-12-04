@@ -100,7 +100,7 @@ in
         type = lib.types.bool;
         default = false;
         description = ''
-          Mount `/etc` as an overlayfs instead of generating it via a perl script.
+          Mount `/etc` as an overlayfs instead of generating it with symlinks.
 
           Note: This is currently experimental. Only enable this option if you're
           confident that you can recover your system if it breaks.
@@ -118,6 +118,11 @@ in
         '';
       };
     };
+
+    system.etc.useNixosInit = lib.mkEnableOption ''
+      Set up `/etc` with the rust-based `setup-etc` over the perl script. This
+      does not work when [](#opt-system.etc.overlay.enable) is set.
+    '';
 
     environment.etc = lib.mkOption {
       default = { };
@@ -375,7 +380,12 @@ in
         ''
           # Set up the statically computed bits of /etc.
           echo "setting up /etc..."
-          ${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl ${./setup-etc.pl} ${etc}/etc
+          ${
+            if config.system.etc.useNixosInit then
+              "${config.system.nixos-init.package}/bin/setup-etc"
+            else
+              "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl ${./setup-etc.pl}"
+          } ${etc}/etc
         '';
 
     system.build.etcBasedir = pkgs.runCommandLocal "etc-lowerdir" { } ''
