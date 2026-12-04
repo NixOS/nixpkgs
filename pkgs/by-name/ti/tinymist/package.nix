@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tinymist";
   # Please update the corresponding vscode extension when updating
   # this derivation.
-  version = "0.15.12";
+  version = "0.15.14";
 
   __structuredAttrs = true;
 
@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Myriad-Dreamin";
     repo = "tinymist";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fz83+npEyqjld+j75SrtIUM3Noq6pHOfrqBcCbtbf50=";
+    hash = "sha256-GSVo8D9IX3WeYqtVOyA5Szo1w7j1mnu6fqeEmyzNuWw=";
   };
 
-  cargoHash = "sha256-zn4HwlGJVI8LhtNuW0P3kZ7g+TyT/sys+ud2zKsWs84=";
+  cargoHash = "sha256-PPw5JD2301CHDcN5lD6C/AQGYPfvgOJc5hcA3MjdXxI=";
 
   nativeBuildInputs = [
     installShellFiles
