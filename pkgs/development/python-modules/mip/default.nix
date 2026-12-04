@@ -53,7 +53,7 @@ buildPythonPackage rec {
   # Source files have CRLF terminators, which make patch error out when supplied
   # with diffs made on *nix machines
   prePatch = ''
-    find . -type f -exec ${dos2unix}/bin/dos2unix {} \;
+    find . -type f -exec ${lib.getExe dos2unix} {} \;
   '';
 
   patches = [

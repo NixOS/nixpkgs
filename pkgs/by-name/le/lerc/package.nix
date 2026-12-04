@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Required to get the freebsd-ports patch to apply.
   # There seem to be inconsistent line endings in this project - just converting the patch doesn't work
   prePatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
-    ${buildPackages.dos2unix}/bin/dos2unix src/LercLib/fpl_EsriHuffman.cpp src/LercLib/fpl_Lerc2Ext.cpp
+    ${lib.getExe buildPackages.dos2unix} src/LercLib/fpl_EsriHuffman.cpp src/LercLib/fpl_Lerc2Ext.cpp
   '';
 
   patches = lib.optionals stdenv.hostPlatform.isFreeBSD [

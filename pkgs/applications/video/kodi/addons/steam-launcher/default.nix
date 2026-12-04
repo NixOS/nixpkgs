@@ -31,7 +31,7 @@ buildKodiAddon {
       --replace "\"which\"" "\"${which}/bin/which\"" \
       --replace "\"xdotool\"" "\"${xdotool}/bin/xdotool\"" \
       --replace "\"wmctrl\"" "\"${wmctrl}/bin/wmctrl\""
-    ${dos2unix}/bin/dos2unix $out/share/kodi/addons/script.steam.launcher/resources/scripts/steam-launcher.sh
+    ${lib.getExe dos2unix} $out/share/kodi/addons/script.steam.launcher/resources/scripts/steam-launcher.sh
   '';
 
   meta = {
