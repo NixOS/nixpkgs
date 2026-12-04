@@ -2974,6 +2974,12 @@
     githubId = 574938;
     name = "Jonathan Glines";
   };
+  AureliusGemini = {
+    github = "AureliusGemini";
+    githubId = 93374856;
+    matrix = "@aureliusgemini:matrix.org";
+    name = "Elvin Aurelius Yamin";
+  };
   auscaster = {
     github = "auscaster";
     githubId = 100876;

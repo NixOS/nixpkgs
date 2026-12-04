@@ -1494,8 +1494,8 @@ let
         mktplcRef = {
           name = "vscode-html-css";
           publisher = "ecmel";
-          version = "2.0.14";
-          hash = "sha256-0IAwX/KPh1CKCQENcztDnCkbYDWipO09zl3Qcb1RPfA=";
+          version = "2.1.0";
+          hash = "sha256-XA63ViqNJ15L8fSzhdt4MVSoJX9uNJo8Ah/LLEwHjq0=";
         };
         meta = {
           changelog = "https://marketplace.visualstudio.com/items/ecmel.vscode-html-css/changelog";
@@ -2103,8 +2103,8 @@ let
         mktplcRef = {
           name = "gc-excelviewer";
           publisher = "grapecity";
-          version = "4.2.66";
-          hash = "sha256-EFy5GjkgV5puELTzNat+30WC224PLDQJmJeBILc1Fvo=";
+          version = "4.2.67";
+          hash = "sha256-M26Wt796r0ndCEKI8HcrAQi8ZLaCxWg3vDKOHuS62lk=";
         };
         meta = {
           description = "Edit Excel spreadsheets and CSV files in Visual Studio Code and VS Code for the Web";
