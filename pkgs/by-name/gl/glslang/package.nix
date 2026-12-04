@@ -9,6 +9,7 @@
   spirv-headers,
   spirv-tools,
   config,
+  testers,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "glslang";
@@ -76,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Added 2026-01-06, https://github.com/NixOS/nixpkgs/pull/477412
     spirv-headers = throw "'glslang' no longer pins to specific 'spirv-headers'";
+    tests.cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
 
   __structuredAttrs = true;
@@ -87,5 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
     maintainers = [ lib.maintainers.ralith ];
+    cmakeConfigModules = [ "glslang" ];
   };
 })
