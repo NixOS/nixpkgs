@@ -88,7 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
 
       inherit
         sdl12-compat
@@ -127,6 +132,10 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     pkgConfigModules = [
       "sdl2-compat"
+      "sdl2"
+    ];
+    cmakeConfigModules = [
+      "SDL2"
       "sdl2"
     ];
   };
