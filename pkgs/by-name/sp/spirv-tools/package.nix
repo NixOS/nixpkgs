@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   abseil-cpp,
+  bashNonInteractive,
   cmake,
   ctestCheckHook,
   gtest,
@@ -50,10 +51,16 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     python3
   ];
+
+  # Shebang of bin/spirv-lesspipe.sh
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   nativeCheckInputs = [
     ctestCheckHook
