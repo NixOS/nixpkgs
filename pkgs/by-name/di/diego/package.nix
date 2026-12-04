@@ -1,14 +1,18 @@
 {
   lib,
-  rustPlatform,
+  aws-lc,
   fetchFromGitHub,
   nix-update-script,
+  pkg-config,
+  rustPlatform,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "diego";
   version = "0.24.0";
+
   __structuredAttrs = true;
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "kent-tokyo";
@@ -19,9 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-ODikAKNgZFthhMdPH5Os/SKFY3BGUhYjvVjSm/tx4/A=";
 
-  passthru.updateScript = nix-update-script { };
+  nativeBuildInputs = [ pkg-config ];
 
-  __darwinAllowLocalNetworking = true;
+  buildInputs = [ aws-lc ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Active Directory security diagnostics";
