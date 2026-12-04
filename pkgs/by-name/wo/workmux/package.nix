@@ -102,7 +102,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://github.com/raine/workmux/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
     mainProgram = "workmux";
-    maintainers = with lib.maintainers; [ sei40kr ];
+    maintainers = with lib.maintainers; [
+      sei40kr
+      _1Jo1
+    ];
     platforms = lib.platforms.unix;
   };
 })
