@@ -11,37 +11,32 @@
   pytestCheckHook,
   pytest-homeassistant-custom-component,
   pytest-cov-stub,
+  pytest-freezer,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "christaangoossens";
   domain = "auth_oidc";
-  version = "1.2.1";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "christiaangoossens";
     repo = "hass-oidc-auth";
     tag = "v${version}";
-    hash = "sha256-vwQDrMM4phbrXT85Syyz6hWEIhLB3TKNNTM04OdvNWk=";
+    hash = "sha256-4Rr4v9vju8AEXqEB/J3O0hdcPqsHMhIOMUp0g6BHhE8=";
   };
 
   postPatch = ''
     # Tests import directly from auth_oidc, but the component is installed
     # under custom_components.auth_oidc
-    for f in tests/test_hass_webserver.py tests/test_state_store.py; do
-      substituteInPlace "$f" \
-        --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
-    done
-
-    # Home Assistant 2026.11 stores person data in PersonData dataclass instead of tuple
-    substituteInPlace tests/test_hass_auth_provider.py \
-      --replace-fail "hass.data[PERSON_DOMAIN][1]" "hass.data[PERSON_DOMAIN].storage_collection"
+    substituteInPlace tests/test_hass_webserver.py \
+      --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
   '';
 
   env.npmDeps = fetchNpmDeps {
     name = "${domain}-npm-deps";
     inherit src;
-    hash = "sha256-yAm08NVz2Ln6ob9LoPfxuz6U1oBS4AEydIQHhv0WpOg=";
+    hash = "sha256-1vRDQo72Ecd5Il/slNr/IsejUqcW3Qd8AYCduEsRfzU=";
   };
 
   nativeBuildInputs = [
@@ -63,6 +58,7 @@ buildHomeAssistantComponent rec {
     pytestCheckHook
     pytest-homeassistant-custom-component
     pytest-cov-stub
+    pytest-freezer
   ];
 
   meta = {
