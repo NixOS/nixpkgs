@@ -33,8 +33,7 @@ $ nix-shell
 
 ### Live preview
 
-Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
-If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
+Within the developer environment, run `devmode` for a live preview while editing the manual.
 
 ### Building the docs
 
