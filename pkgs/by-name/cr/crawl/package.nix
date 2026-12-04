@@ -141,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
       lib.licenses.zlib
       cc0
     ];
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     mainProgram = binaryName;
   };
 })
