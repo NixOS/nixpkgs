@@ -328,7 +328,7 @@ in
                         makeWrapper ${lib.getExe cfg.package} "$out/bin/${mkBin "netbird"}" \
                           ${escapeShellArgs makeWrapperArgs}
                       ''
-                      (optionalString cfg.ui.enable ''
+                      (optionalString client.ui.enable ''
                         # netbird-ui doesn't support envvars
                         makeWrapper ${lib.getExe cfg.ui.package} "$out/bin/${mkBin "netbird-ui"}" \
                           --add-flags '--daemon-addr=${client.environment.NB_DAEMON_ADDR}'
