@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.255";
+        version = "1.1.257";
 
         src = oldAttrs.src.override {
-          hash = "sha256-a7esxvW95EbImfIdQQFJV7kY7sEYXzrV6w4PDrT3bbU=";
+          hash = "sha256-HR57Q/YJ9w+6aNADN0fak2v8hkPY5UegtHw/u/S6OiU=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0b14";
+  version = "2.11.0rc1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-yGXerK+Mahg3Rk92399xhkzWc4ozG0dvJk1mvGorDXo=";
+    hash = "sha256-9szVNZEAVvJP22hGgRKx7PngJbmCu3OJtEQW+LwAMos=";
   };
 
   patches = [
@@ -306,6 +306,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/controllers/config/test_setup_flows.py::test_hue_pairing_flow_retry_then_success"
     # sounds is not packaged
     "tests/providers/stream_limits/test_stream_limits.py"
+    # pyamplipi is not packaged
+    "tests/controllers/config/test_playback_method_entry.py"
+    "tests/models/test_player_offered_formats.py"
+    "tests/models/test_player_playback_method.py"
+    "tests/models/test_player_playback_quality_defaults.py"
     # Our patches break those tests
     "tests/helpers/test_util.py::TestLoadProviderModule"
     "tests/providers/airplay/test_helpers.py::test_get_cli_binary_uses_release_asset_name"
@@ -319,6 +324,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/helpers/test_tags.py::test_async_parse_tags_reaps_hanging_process"
     "tests/providers/playlist_metadata/test_ai.py::test_an_unreachable_engine_is_retried_far_longer"
     "tests/providers/sendspin/test_dsp_channel_alignment.py"
+    "tests/providers/sendspin/test_multi_channel.py::test_a_speaker_added_to_a_set_and_removed_again_gets_and_loses_its_group"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Timing sensitive
