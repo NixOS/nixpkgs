@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "requests-credssp";
-  version = "2.0.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jborean93";
     repo = "requests-credssp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HHLEmQ+mNjMjpR6J+emrKFM+2PiYq32o7Gnoo0gUrNA=";
+    hash = "sha256-d+CUX1f6FZmx9mrPDdR84R2EsoCdiklAVoMBHZdr40A=";
   };
 
   build-system = [ setuptools ];
