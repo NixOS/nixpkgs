@@ -1246,13 +1246,13 @@
     "vendorHash": "sha256-UPEnosJe2ud712EZGqPOiZwpTGCh8fvjvr0kQnmcPsk="
   },
   "spotinst_spotinst": {
-    "hash": "sha256-sB6VYHE9OdAyjrgD/Jd8zbifivBH+eiMwmbc9+VnDdQ=",
+    "hash": "sha256-XUW+pBTalxkCMdQ6OcrP0euK59EhtKFvWtHxVt35RwE=",
     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
     "owner": "spotinst",
     "repo": "terraform-provider-spotinst",
-    "rev": "v1.242.0",
+    "rev": "v1.244.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-eXo4LC21+/XFDwdzkBzhUwT7nmHue+jqTN9Y54oBwMY="
+    "vendorHash": "sha256-lUtggh36+cXZOLhFlgbLiNMcdZzHela7ygPPG5+h7is="
   },
   "statuscakedev_statuscake": {
     "hash": "sha256-zXBZZA+2uRN2FeGrayq0a4EBk7T+PvlBIwbuxwM7yBc=",
