@@ -71,6 +71,7 @@
   libjpeg,
   optimize ? true, # disable to print Lua DSP script output to stdout
   videoSupport ? true,
+  nix-update-script,
 }:
 let
   videoInputs = [
@@ -217,6 +218,13 @@ let
       ./waf test
       runHook postHook
     '';
+
+    passthru.updateScript = nix-update-script {
+      extraArgs = [
+        "--url"
+        "https://github.com/Ardour/ardour"
+      ];
+    };
 
     meta = {
       description = "Multi-track hard disk recording software";
