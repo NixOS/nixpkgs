@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
