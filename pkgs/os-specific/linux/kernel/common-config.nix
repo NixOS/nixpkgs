@@ -572,7 +572,11 @@ let
       }
       //
         lib.optionalAttrs
-          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
+          (
+            stdenv.hostPlatform.system == "x86_64-linux"
+            || stdenv.hostPlatform.system == "i686-linux"
+            || stdenv.hostPlatform.system == "aarch64-linux"
+          )
           {
             # Enable Hyper-V guest stuff
             HYPERV = whenAtLeast "6.18" yes;
