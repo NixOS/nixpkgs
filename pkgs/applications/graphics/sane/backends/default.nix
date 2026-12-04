@@ -4,6 +4,7 @@
   fetchFromGitLab,
   fetchpatch,
   buildPackages,
+  bashNonInteractive,
   gettext,
   pkg-config,
   python3,
@@ -108,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     autoconf-archive
@@ -120,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     avahi
+    bashNonInteractive # Shebang of sane-config
     libgphoto2
     libjpeg
     libpng
