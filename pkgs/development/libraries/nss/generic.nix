@@ -8,6 +8,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nspr,
   perl,
   installShellFiles,
@@ -43,6 +44,9 @@ stdenv.mkDerivation rec {
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perl
     ninja
@@ -55,6 +59,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of nss-config
     zlib
     sqlite
   ];
