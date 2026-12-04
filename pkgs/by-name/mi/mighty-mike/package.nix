@@ -2,34 +2,33 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  SDL2,
   cmake,
   libGL,
   makeWrapper,
+  sdl3,
   unstableGitUpdater,
 }:
 
 stdenv.mkDerivation {
   pname = "mighty-mike";
-  version = "3.0.2-unstable-2024-04-01";
+  version = "3.0.2-unstable-2025-12-07";
 
   src = fetchFromGitHub {
     owner = "jorio";
     repo = "MightyMike";
-    rev = "0a1d6c4c80a90ed6e333651cd0a438ec003cfbe5";
-    hash = "sha256-c7o0Q9KTbJhYOZ2c/V1EdV4ibdR3AnHTCZBManJQzrw=";
+    rev = "fd98a629f7c795b20a6f79b8cf843d8a96a4ebbe";
+    hash = "sha256-ITtKmxZA0i+4xk/Ux1cZtwLRIBjwwBxq259SomDgtzY=";
     fetchSubmodules = true;
   };
 
   nativeBuildInputs = [
-    SDL2
     cmake
     makeWrapper
   ];
 
   buildInputs = [
-    SDL2
     libGL
+    sdl3
   ];
 
   strictDeps = true;
@@ -48,7 +47,7 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
 
   meta = {
     description = "Port of Mighty Mike, a 1995 Macintosh game by Pangea Software, for modern operating systems";
@@ -60,7 +59,10 @@ stdenv.mkDerivation {
     homepage = "https://jorio.itch.io/mightymike";
     license = lib.licenses.cc-by-nc-sa-40;
     mainProgram = "MightyMike";
-    maintainers = with lib.maintainers; [ nateeag ];
+    maintainers = with lib.maintainers; [
+      iedame
+      nateeag
+    ];
     platforms = lib.platforms.linux;
   };
 }

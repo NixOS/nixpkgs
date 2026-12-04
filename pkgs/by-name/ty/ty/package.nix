@@ -20,7 +20,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ty";
-  version = "0.0.98";
+  version = "0.0.110";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "ty";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-MxdZnjzyjNlWZrau2NywwwnBdJS5P49pD7oNB+iAwuI=";
+    hash = "sha256-c/9FGrglGNHy4LbargEtiF1LtSFAxvHtxNmlIu1mMnY=";
   };
 
   # For Darwin platforms, remove the integration test for file notifications,
@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [ "--package=ty" ];
 
-  cargoHash = "sha256-emq9FOUAlj6CXZjZS+1Y/kc2SH+dgw0HrBIzqC+xAxo=";
+  cargoHash = "sha256-JkbKbhBcXH+39Z9vNJT6FWDLgZ/xFLEWXPMP9pWOmEo=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -106,9 +106,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru = {
     updateScript = nix-update-script { };
 
-    # ensure that an update doesn't break the test-driver.
     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
+      # ensure that an update doesn't break run-nspawn.
+      nixos-test-simple-container = nixosTests.simple-container;
     };
   };
 

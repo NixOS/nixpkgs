@@ -8,7 +8,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "budget-tracker-tui";
-  version = "1.7.0";
+  version = "1.8.2";
 
   __structuredAttrs = true;
 
@@ -16,9 +16,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Feromond";
     repo = "budget-tracker-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WflCwLK4GI0UOzpJGnZBpNd1EDoxn/+wTgNz4HXfbaY=";
+    hash = "sha256-yijS3Tqu57StLuVfdtrGl43+PbobsrZmCAoG/w1Aypg=";
   };
-  cargoHash = "sha256-zWL9LH83iz/bgodo19Pfitiuqj5Q5M93AgMOFwRErxk=";
+  cargoHash = "sha256-FDIM5myGO8Dw6ITE/A9XbIhtsI73dZRTsSQb4Y4vYJQ=";
 
   nativeBuildInputs = [
     pkg-config

@@ -14,20 +14,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pywebtransport";
-  version = "0.22.0";
+  version = "0.23.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wtransport";
     repo = "pywebtransport";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-saZmQCON7QQrgct720hFQ53r9mD/fo5rIBUsHl8DcYY=";
+    hash = "sha256-4eGJPfxZ6+T4btyA1AR3XgKKnq5jrOQSG8X4p3Eg1Jk=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     cargoRoot = "crates";
-    hash = "sha256-hOkBNzvdDNmXcDiNaK4+zxpMT2Zc2I6ekfcMma5arcM=";
+    hash = "sha256-678SvxdutMByi01NUXaCS783njchEP2UWgvqqSgk8nA=";
   };
 
   build-system = with rustPlatform; [

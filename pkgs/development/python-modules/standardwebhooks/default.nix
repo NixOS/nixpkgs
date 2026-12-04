@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "standardwebhooks";
-  version = "1.1.0";
+  version = "1.4.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-5ctm4hpjVuu5N1rrV/E0hYMyMBWAjUdafBuqpLcYBoo=";
+    hash = "sha256-kfS9kvz46TMjlTk21N1QpNlwUK7HQQvEjzCU41B+Kx8=";
   };
 
   build-system = [ hatchling ];

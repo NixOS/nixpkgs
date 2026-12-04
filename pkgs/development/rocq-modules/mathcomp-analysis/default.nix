@@ -16,6 +16,7 @@ let
   repo = "analysis";
   owner = "math-comp";
 
+  release."1.20.0".hash = "sha256-ieRz6XyY+mV9JR31dabvBhhq4ks1YuewBoXLp61Tl7Y=";
   release."1.19.0".hash = "sha256-QNTvMYmjuBb4P4uTYE2ihJJgPGAcdaH/n3YVjYUhglg=";
   release."1.18.0".hash = "sha256-286G/C2n6ZQC4Xn/R7UfMW7scTADYh42Bo36416PUsw=";
   release."1.16.0".hash = "sha256-L0dCbxEqxI8rFv6OOEoIT/U3GKX37ageU9yw2H6hrWY=";
@@ -63,6 +64,7 @@ let
     lib.switch
       [ rocq-core.rocq-version mathcomp.version ]
       [
+        (case (range "9.1" "9.3") (range "2.6.0" "2.6.0") "1.20.0")
         (case (range "9.0" "9.3") (range "2.6.0" "2.6.0") "1.19.0")
         (case (range "9.0" "9.3") (range "2.6.0" "2.6.0") "1.18.0")
         (case (range "9.0" "9.3") (range "2.4.0" "2.6.0") "1.16.0")

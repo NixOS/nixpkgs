@@ -23,11 +23,14 @@
   shaderc,
   vulkan-headers,
   vulkan-loader,
+  spirv-headers,
   spirv-tools,
 
   metalSupport ? stdenv.hostPlatform.isDarwin,
   darwin,
   apple-sdk,
+
+  gitUpdater,
 }:
 
 let
@@ -41,7 +44,10 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "stable-diffusion-cpp";
-  version = "master-1043-3be2378";
+  version = "1141-e637c7b";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"
@@ -51,8 +57,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "leejet";
     repo = "stable-diffusion.cpp";
-    tag = finalAttrs.version;
-    hash = "sha256-BoMY5ONn1oxe1xSz1MuSoNmFO+T9xEXnWLMeoAx72XU=";
+    tag = "master-${finalAttrs.version}";
+    hash = "sha256-sOX5MOl7XvVL+PYuSM97azKtfZkthPJNuYQdt5nm72o=";
     fetchSubmodules = true;
   };
 
@@ -64,6 +70,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ++ optionals cudaSupport [
     (cudaPackages.cuda_nvcc)
     autoAddDriverRunpath
+  ]
+  ++ optionals vulkanSupport [
+    shaderc
   ];
 
   buildInputs =
@@ -84,7 +93,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       ]
     ))
     ++ (optionals vulkanSupport [
-      shaderc
+      spirv-headers
       vulkan-headers
       vulkan-loader
       spirv-tools
@@ -111,12 +120,19 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
   ]
   ++ optionals rocmSupport [
+    (cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
     (cmakeFeature "CMAKE_HIP_ARCHITECTURES" (builtins.concatStringsSep ";" rocmGpuTargets))
   ];
+
+  passthru.updateScript = gitUpdater {
+    rev-prefix = "master-";
+    ignoredVersions = "^[0-9a-f]+$";
+  };
 
   meta = {
     description = "Stable Diffusion inference in pure C/C++";
     homepage = "https://github.com/leejet/stable-diffusion.cpp";
+    changelog = "https://github.com/leejet/stable-diffusion.cpp/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     mainProgram = "sd";
     maintainers = with lib.maintainers; [

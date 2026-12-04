@@ -6,11 +6,13 @@
   gitMinimal,
   nix-update-script,
   stdenv,
+  pkg-config,
+  sqlite,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgrep";
-  version = "1.2.6";
+  version = "1.2.9";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -18,10 +20,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "microsoft";
     repo = "tgrep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nVi/nx6VGnFdh9WQayoEs+R1j0kjui57wSM0OJqsFpI=";
+    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
   };
 
-  cargoHash = "sha256-P7d0tx/NhCalOV3Tx+eSVbbCnMbFLigtbbJpA6S5Ypo=";
+  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ sqlite ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

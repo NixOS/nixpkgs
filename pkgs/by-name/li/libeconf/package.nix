@@ -10,17 +10,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libeconf";
-  version = "0.8.6";
+  version = "0.8.8";
 
   src = fetchFromGitHub {
     owner = "openSUSE";
     repo = "libeconf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2x/PVDg/H9+u7FJKHbjLLLM++FGFe0mXY9mYKCrD6kw=";
+    hash = "sha256-FyEy65moNWG3djq5Tp4ZCZDqlwQH5yY9jQEJGEEe8bo=";
   };
 
+  postPatch = ''
+    patchShebangs tests/*.sh
+  ''
   # unsupported flags that we can just remove
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace meson.build \
       --replace-fail "'-ffat-lto-objects'," "" \
       --replace-fail "version_flag = ['-Wl,--version-script,@0@/@1@'.format(meson.current_source_dir(), mapfile)]" "version_flag = []"
@@ -32,6 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
+  ];
+
+  doCheck = stdenv.hostPlatform.isLinux; # various checks expect linux
+
+  # checks exact error message, which is different between our musl/glibc getopt
+  disabledTests = lib.optionals stdenv.hostPlatform.isMusl [
+    "libeconf:tst_econftool1"
   ];
 
   passthru = {

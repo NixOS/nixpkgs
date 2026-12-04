@@ -1,24 +1,31 @@
 {
   lib,
-  rustPlatform,
+  aws-lc,
   fetchFromGitHub,
   nix-update-script,
+  pkg-config,
+  rustPlatform,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hvt";
-  version = "0.2.0";
+  version = "0.3.0";
+
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "affolter-engineering";
     repo = "hvt";
     tag = finalAttrs.version;
-    hash = "sha256-CIPxM1cdUpb8KyKj3DpM/bGpZmRH7b2xwEOTt5/623g=";
+    hash = "sha256-YXF7wEir2ofmzvPvshOE0lVqJ24WCFOTyE71CDgB9MU=";
   };
 
-  cargoHash = "sha256-tPcE6DbnXcZ2mS8czfVRFQ6OaRyeju925zagOP0ytQM=";
+  cargoHash = "sha256-1MWL27NqsAH1GhetRhg4n6mIufbMyXTCFOzpmdszWOw=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ aws-lc ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

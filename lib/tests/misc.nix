@@ -2923,6 +2923,8 @@ runTests {
         name = "value";
         subsection.value = "test";
       };
+      sendemail.user.from = "John Doe <user@example.org>";
+      "sendemail.user".smtpUser = "user@example.org";
     };
     expected = ''
       [extra]
@@ -2941,6 +2943,10 @@ runTests {
 
       [includeIf "gitdif:~/src/dir"]
       ${"\t"}path = "~/path/to/conditional.inc"
+
+      [sendemail "user"]
+      ${"\t"}from = "John Doe <user@example.org>"
+      ${"\t"}smtpUser = "user@example.org"
 
       [tag]
       ${"\t"}gpgSign = true

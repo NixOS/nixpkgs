@@ -1,0 +1,395 @@
+{
+  "hash": "sha256-LwV82NqDnaksvOviv+sRMKlvREPXy4d4jxcK8DMP5Lg=",
+  "entries": [
+    {
+      "sha256": "0485886f4d2aa3b666540e752d7a2e8eed9b79f6840f8f1cfad3b41f135cdb76",
+      "urls": [
+        "https://github.com/envoyproxy/toolshed/releases/download/bazel-v0.4.13.post0/toolshed-bazel-v0.4.13.post0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "08033a0886b470d4ea836a6b785ef6ef7d638265e5523a37718cdd6d1ef6a409",
+      "urls": [
+        "https://github.com/google/quiche/archive/e68fe05e70da74a3ea282d927c76f76b4bc4e710.tar.gz"
+      ]
+    },
+    {
+      "sha256": "098ba13578e796c00c853a2161f382647f32eb9a77099e1c88bc5299333d0d6e",
+      "urls": [
+        "https://github.com/bazelbuild/rules_python/archive/1.9.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "0a4f9a1c0bcc83629eb30d1c278883d32dec0f701efcdabd7bebf33fef8dab71",
+      "urls": [
+        "https://github.com/google/cel-cpp/archive/v0.14.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "0af37b800953130b47c075b56683ee60bdc3eda3c37fc6004193f5b569758204",
+      "urls": [
+        "https://github.com/grpc/grpc/archive/v1.76.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "13583c5a312861648449845b709722676a3c9b43396b6b8e9cbe4538feb74ad2",
+      "urls": [
+        "https://github.com/google/cel-spec/archive/v0.25.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "14a225870ab4e91869652cfd69ef2028277fc1dc4910d65d353b62d6e0ae21f4",
+      "urls": [
+        "https://github.com/bazelbuild/rules_proto/archive/refs/tags/7.1.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "17b18cb4f92ab7b94aa343ce78531b73960b1bed2ba166e5b02c9fdf0b0ac270",
+      "urls": [
+        "https://github.com/bazelbuild/rules_java/releases/download/7.12.5/rules_java-7.12.5.tar.gz"
+      ]
+    },
+    {
+      "sha256": "1e54959a3f3cb675938d858603ad69d0f3f7c82439fc2bf86d7232daec2bd10e",
+      "urls": [
+        "https://github.com/Neargye/magic_enum/archive/v0.9.8.tar.gz"
+      ]
+    },
+    {
+      "sha256": "20da84f8efe8f53c10cbde79d2cdd1e63365b0ae1ad9de22af56aa1a49d59330",
+      "urls": [
+        "https://github.com/bufbuild/protoc-gen-validate/archive/refs/tags/v1.3.3.zip"
+      ]
+    },
+    {
+      "sha256": "25cb043240f828a8c51beb830569634bc7ac603978e0f69d6b63558dadefd49a",
+      "urls": [
+        "https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.9.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "26d4021f6898e23b82ef953078389dd49ac2b5618ac564ade4ef87cced147b38",
+      "urls": [
+        "https://github.com/bazelbuild/rules_license/releases/download/1.0.0/rules_license-1.0.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "283fa1cdaaf172337898749cf4b9b1ef5ea269da59540954e51fba0e7b8f277a",
+      "urls": [
+        "https://github.com/bazelbuild/rules_cc/releases/download/0.2.17/rules_cc-0.2.17.tar.gz"
+      ]
+    },
+    {
+      "sha256": "28db894977ac51c8f3ab7c6dc9d655a85510366734e900b3c5302ce1ed91256c",
+      "urls": [
+        "https://github.com/bazelbuild/rules_swift/releases/download/2.4.0/rules_swift.2.4.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "2a0860a336ae836b54671cbbe0710eec17c64ef70c4c5a88ccfd47ea6e3739bd",
+      "urls": [
+        "https://github.com/rules-proto-grpc/rules_proto_grpc/releases/download/4.6.0/rules_proto_grpc-4.6.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "2a6bef88f8cccda4a63a2f4bb09e655b3ee5ea0a2ce68d16e6ea2d5f5c4be9c1",
+      "urls": [
+        "https://github.com/google/tcmalloc/archive/12f255231938d30493186b0a037feedd70f5a1c1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "32759728913c376ba45b0116869b71b68b1c2ebf8f2bcf7b41222bc07b773d73",
+      "urls": [
+        "https://github.com/bazelbuild/rules_foreign_cc/archive/0.15.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "3560f7dd3f08e16b9f84d877a5be21ec62071564783009571af5fcc6fad734d2",
+      "urls": [
+        "https://github.com/google/boringssl/archive/0.20260413.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "365ff6aec0b1612fb964a763ca73748d80e0b3379cbdd9f82d86333eb8ae4638",
+      "urls": [
+        "https://github.com/antlr/antlr4/archive/refs/tags/4.13.1.zip"
+      ]
+    },
+    {
+      "sha256": "3709d1745ba4be4ef054449647b62e424267066eca887bb00dd29242cb8463a0",
+      "urls": [
+        "https://github.com/bazelbuild/rules_shell/releases/download/v0.7.1/rules_shell-v0.7.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+      "urls": [
+        "https://github.com/facebook/zstd/archive/v1.5.7.tar.gz"
+      ]
+    },
+    {
+      "sha256": "3b5b49006181f5f8ff626ef8ddceaa95e9bb8ad294f7b5d7b11ea9f7ddaf8c59",
+      "urls": [
+        "https://github.com/bazelbuild/bazel-skylib/releases/download/1.9.0/bazel-skylib-1.9.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "4314e2a7cbac89cac25a2f2322870f343d81579756ceff7f431803c2c9090195",
+      "urls": [
+        "https://github.com/abseil/abseil-cpp/archive/20260107.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "47c5ea7949f68e7f7b344350c59b6bd31eeb921f0eec6c3a566e27cf1951470c",
+      "urls": [
+        "https://github.com/prometheus/client_model/archive/v0.6.2.tar.gz"
+      ]
+    },
+    {
+      "sha256": "4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187",
+      "urls": [
+        "https://github.com/nlohmann/json/archive/v3.12.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "4c80e5fe044ce5f8055b20a2f141ee32ec2614000f3e95d2aa81611a4c8f5213",
+      "urls": [
+        "https://github.com/libevent/libevent/archive/62c152d9a7cd264b993dad730c4163c6ede2e0a3.tar.gz"
+      ]
+    },
+    {
+      "sha256": "4ffa45a827646692e7b26e2a8c0dcbc1b1763a26def2fbbd82362970962a2fcf",
+      "urls": [
+        "https://github.com/google/gurl/archive/dd4080fec0b443296c0ed0036e1e776df8813aa7.tar.gz"
+      ]
+    },
+    {
+      "sha256": "52c85df79badc45da7e6a8735e8090b05a961b0208756187e1492a40db2d1f5f",
+      "urls": [
+        "https://github.com/open-telemetry/opentelemetry-proto/archive/v1.10.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "532224ed052bcd5f4c6be0ed9bb2b8c88dfe7e26e3eb4dd9335303b059df6691",
+      "urls": [
+        "https://github.com/cameron314/readerwriterqueue/archive/v1.0.7.tar.gz"
+      ]
+    },
+    {
+      "sha256": "53cadea9109e646a93ed4dc90c9bbcaa8073c7c3df745b92f6a5000daf7aa3da",
+      "urls": [
+        "https://github.com/aspect-build/bazel-lib/releases/download/v2.21.2/bazel-lib-v2.21.2.tar.gz"
+      ]
+    },
+    {
+      "sha256": "5f80964108981c6ad979c735f0b4877d5f49914c2a062f8e88282f26bf61de0c",
+      "urls": [
+        "https://github.com/axboe/liburing/archive/liburing-2.14.tar.gz"
+      ]
+    },
+    {
+      "sha256": "695fd197fa5aff8fc67b5f2bbc110490a875cdf7a41686ac8512fb480fa8ada7",
+      "urls": [
+        "https://github.com/fmtlib/fmt/releases/download/12.1.0/fmt-12.1.0.zip"
+      ]
+    },
+    {
+      "sha256": "6a0561b50b8f5f6434a6a9e667a67026f2b2064a1ffa959c6b2dae320161c2a8",
+      "urls": [
+        "https://github.com/zlib-ng/zlib-ng/archive/2.3.2.tar.gz"
+      ]
+    },
+    {
+      "sha256": "6b6599b54c88d75904b7471f5ca34a725fa0af92e134dd1a32d5b395aa4b4ca8",
+      "urls": [
+        "https://github.com/protocolbuffers/protobuf/releases/download/v33.2/protobuf-33.2.tar.gz"
+      ]
+    },
+    {
+      "sha256": "6dfbd649fde380f7a2256def43b9c6374c6d6fe768178b09e39eedf874b139f4",
+      "urls": [
+        "https://github.com/openhistogram/libcircllhist/archive/refs/tags/py-0.3.2.tar.gz"
+      ]
+    },
+    {
+      "sha256": "73ad768dfe824c736d0a8a81521867b1fb7a822acda2ed265897c03de6ae6767",
+      "urls": [
+        "https://github.com/bazelbuild/rules_apple/releases/download/3.20.1/rules_apple.3.20.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "74c978eab040ad4ec38ce0d0970ac813cc2c6f4f6f4f121c0414719487edc991",
+      "urls": [
+        "https://mirror.bazel.build/bazel_java_tools/releases/java/v13.6.1/java_tools-v13.6.1.zip"
+      ]
+    },
+    {
+      "sha256": "7b63435aa19cc6a0cfd1a82fbdf2c7a2f0a94db1a79ff7a4469ffa94286261ab",
+      "urls": [
+        "https://github.com/bazel-contrib/jq.bzl/releases/download/v0.1.0/jq.bzl-v0.1.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "7e87d13734076fa4f626f6144ce9a02717198b3f054341a6886e2107b048b235",
+      "urls": [
+        "https://github.com/mirror/tclap/archive/v1.2.5.tar.gz"
+      ]
+    },
+    {
+      "sha256": "82363065ca2c978398d2307fe960c301a0b6655d55981fac017783bba22771d9",
+      "urls": [
+        "https://github.com/cncf/xds/archive/8bfbf64dc13ee1a570be4fbdcfccbdd8532463f0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "852b71bfa15712cec124e4a57179b6bc95d59fdf5052945f5d550e072501a769",
+      "urls": [
+        "https://github.com/bazelbuild/platforms/archive/1.0.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "85c341e957ba58482892a8088e4a34391d15bd98917f0993ecb62f008d6986d6",
+      "urls": [
+        "https://github.com/bazel-contrib/toolchains_llvm/releases/download/v1.7.0/toolchains_llvm-v1.7.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "86d3dc8f59d253524f933aaf2f3c05896cb0b605fc35b460c0b4b039996124c6",
+      "urls": [
+        "https://github.com/bazelbuild/rules_go/releases/download/v0.60.0/rules_go-v0.60.0.zip"
+      ]
+    },
+    {
+      "sha256": "87adb1357bb5a932fa0de6fed0fc37412490a0c96f5259855008f208cf53a74f",
+      "urls": [
+        "https://github.com/bazelbuild/rules_fuzzing/archive/v0.7.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "8a878777a18a013e0ee6604629d1b5f29b162354c14489ad1dccd370f14ac372",
+      "urls": [
+        "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.26.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "912dd7cc3b3e8a79c52fd7fb9c0f4ecf0aaa73e45efda880266a2d6e26b84ef5",
+      "urls": [
+        "https://github.com/c-ares/c-ares/releases/download/v1.34.6/c-ares-1.34.6.tar.gz"
+      ]
+    },
+    {
+      "sha256": "9555d9cf7bd541ea5fdb67d7d6b72ea44da77df3e27b960b4155dc0c6b81d476",
+      "urls": [
+        "https://github.com/grpc-ecosystem/proto-converter/archive/1db76535b86b80aa97489a1edcc7009e18b67ab7.zip"
+      ]
+    },
+    {
+      "sha256": "97fc354dddfd3ea03e7bf2ad74129291ed6fad7ff39d3bd8daec738a3672eb8a",
+      "urls": [
+        "https://github.com/googleapis/googleapis/archive/fd52b5754b2b268bc3a22a10f29844f206abb327.tar.gz"
+      ]
+    },
+    {
+      "sha256": "a835fe55fbdcd8e80f38584ab22d0840662c67f2feb36bd679402da9641dc71e",
+      "urls": [
+        "https://github.com/google/re2/releases/download/2024-07-02/re2-2024-07-02.zip"
+      ]
+    },
+    {
+      "sha256": "aae3527bd1eeb596d1dbc994e3eb45b4df6d1c59666438400f09073b761fe913",
+      "urls": [
+        "https://github.com/google/brotli/archive/42a2ed4355bc6287da6bb6319f090b499cba4550.tar.gz"
+      ]
+    },
+    {
+      "sha256": "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80",
+      "urls": [
+        "https://github.com/Cyan4973/xxHash/archive/v0.8.3.tar.gz"
+      ]
+    },
+    {
+      "sha256": "ab3f16d82df6946543565cfb0d2810d387d79a3a43e0431695b03466188e2680",
+      "urls": [
+        "https://github.com/LuaJIT/LuaJIT/archive/871db2c84ecefd70a850e03a6c340214a81739f0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "adfdb3cffab3a99a63363d844d559a81965d2b61a6062dd51a3d2478d416768f",
+      "urls": [
+        "https://github.com/bazel-contrib/bazel_features/releases/download/v1.45.0/bazel_features-v1.45.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "b51d82b561a78ab21d265107b0edbf98d68a390b4103992d0b03258bb3819601",
+      "urls": [
+        "https://github.com/bazel-contrib/yq.bzl/releases/download/v0.1.1/yq.bzl-v0.1.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "b53f6491e742549f13866628ddffcc75d1f3b2d6987dc4f14a16b242113c890b",
+      "urls": [
+        "https://github.com/bazelbuild/apple_support/releases/download/1.17.1/apple_support.1.17.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "bbc764c252d061281b2359277a4d46480e2dcfaf72afc1ce6e00ada58ccbfd4c",
+      "urls": [
+        "https://github.com/bazelbuild/rules_rust/releases/download/0.69.0/rules_rust-0.69.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "bc13a9c57a8dd7d5196888211e5ede657cb64a3ce968608697e4f668251a8487",
+      "urls": [
+        "https://www.antlr.org/download/antlr-4.13.1-complete.jar"
+      ]
+    },
+    {
+      "sha256": "c1a4420b1a25ba7336f62afd42ed5974d93455a2ab8c769b5e8e0c8ff8eedadc",
+      "urls": [
+        "https://github.com/openssh/openssh-portable/archive/V_10_3_P1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "d18d919175f9e4d740ace6b52f0f4f91284160c454e91b36ffd6456282a02206",
+      "urls": [
+        "https://github.com/gperftools/gperftools/releases/download/gperftools-2.18.1/gperftools-2.18.1.tar.gz"
+      ]
+    },
+    {
+      "sha256": "d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744",
+      "urls": [
+        "https://github.com/gabime/spdlog/archive/v1.17.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "dbd2d449fca10c1cd655efe21eee34fe880f4ff5fe7f01562f7829ca8dd4b2bf",
+      "urls": [
+        "https://github.com/proxy-wasm/proxy-wasm-cpp-host/archive/beb8a4ece9eede4ab21d89d723359607600296d4.tar.gz"
+      ]
+    },
+    {
+      "sha256": "de9c6411e8f1b45dd67ce2b93e9243731aec37df6d65cc20dcd574d2d0b65d0f",
+      "urls": [
+        "https://github.com/bazelbuild/rules_pkg/archive/1.2.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "e178687730c207f3a659730096df192b52d3752786c068b8e5ee7aeb8edae05a",
+      "urls": [
+        "https://github.com/nghttp2/nghttp2/releases/download/v1.66.0/nghttp2-1.66.0.tar.gz"
+      ]
+    },
+    {
+      "sha256": "f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a",
+      "urls": [
+        "https://github.com/google/flatbuffers/archive/v25.12.19.tar.gz"
+      ]
+    },
+    {
+      "sha256": "f9c679f4e6b40eb3acdd864249b62c24da64be3bd7c02abf8be75d02f56ad415",
+      "urls": [
+        "https://github.com/envoyproxy/envoy/archive/17e27840396c1fa3196f184fcb5db1ab13850504.tar.gz"
+      ]
+    }
+  ]
+}

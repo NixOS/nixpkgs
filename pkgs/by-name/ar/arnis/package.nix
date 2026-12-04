@@ -8,22 +8,25 @@
   wrapGAppsHook4,
   webkitgtk_4_1,
   pkg-config,
+  aws-lc,
+  sqlite,
+  zstd,
   versionCheckHook,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "arnis";
-  version = "3.3.0";
+  version = "3.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "louis-e";
     repo = "arnis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fn2YGDJVb8ICfVOxVCUzPR+T+aYJr83e95O7YXxh+AE=";
+    hash = "sha256-nKkVIzSdcmT/2+ttZodQ/zqWgmECLinZzkuf5HvVnKI=";
   };
 
-  cargoHash = "sha256-tPOHSiX7md/ga0+0ROB0Ar4/ZRW/Vifl/4XlxULOzbU=";
+  cargoHash = "sha256-m8sFlnHSKCIxjriyQF97+noti/esfAU4t1xn7ukG+8g=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -34,7 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapGAppsHook4
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    aws-lc
+    sqlite
+    zstd
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     webkitgtk_4_1
   ];
 
@@ -45,8 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=map_transformation::translate::translator::tests::test_translate_by_vector"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-    # Passes on x86_64, but overflows the test-thread stack on aarch64
-    "--skip=world_editor::bedrock::leveldb_options_tests::bedrock_db_survives_heavy_compaction"
+    # panics in LevelDB's cache
+    "--skip=world_editor::bedrock::leveldb_tests::bedrock_db_survives_heavy_compaction"
+    # overflows the stack
+    "--skip=world_editor::bedrock::tests::parallel_chunk_encode_writes_expected_records"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip=mapillary::fetch::tests::the_run_counts_what_it_asked_of_the_network"

@@ -3,20 +3,22 @@
   fetchFromGitHub,
   lib,
   installShellFiles,
+  nix-update-script,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "tanka";
-  version = "0.39.4";
+  version = "0.40.2";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "tanka";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-C0OBEANOaNC1AnVLFZ4lsRWqBNMEBaAz4uRL2+aUJLs=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-xJUEVYZvSbTNKqB0jO17cSO7ndsih8qsiFZ1NcJLlXU=";
   };
 
-  vendorHash = "sha256-OuQrbyjQiJTuveffebShMRqnSgHNW7A+iTw+O1z3qjY=";
+  vendorHash = "sha256-X0rPhhZUJ5slXsEII/w0iRIBKLuBKVTDOQCExQyyh9A=";
 
   doCheck = false;
   # Required for versions >= 0.28 as they introduce a gowork.sum file. This is only used for tests so we can safely disable GOWORK
@@ -61,11 +63,17 @@ buildGoModule (finalAttrs: {
       --zsh tk.zsh
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Flexible, reusable and concise configuration for Kubernetes";
     homepage = "https://tanka.dev";
+    changelog = "https://github.com/grafana/tanka/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "tk";
   };
 })

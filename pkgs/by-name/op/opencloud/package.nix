@@ -1,11 +1,11 @@
 import ./generic.nix {
-  version = "8.1.0";
+  version = "9.2.0";
   production = false;
-  hash = "sha256-Y7S26FWP+QkOdbuwu32xOgpAoupIoOnCu3KtzNjKev0=";
-  webVersion = "8.1.0";
-  webHash = "sha256-AiRxobjUk38IqCoSzoijMbLPzQGdSFeRCTIkKGfcR90=";
-  webPnpmDepsHash = "sha256-z+uy+Ys0wflLNtUqbfETfkztOmkN72cAptBPOytdMXg=";
-  idpWebPnpmDepsHash = "sha256-rj6KFrzuINVpxrrel2p2iWtJVH8Zg1jrZEIAs8S+8Qs=";
+  hash = "sha256-teSXFj5GVVEE657iP0uQEe/aUXtwoaCNRsLWd9KhcTI=";
+  webVersion = "8.3.0";
+  webHash = "sha256-YXxpzoOxaCjqpthcwrji2jlgzQJ4lDd7IZQS36nN6Po=";
+  webPnpmDepsHash = "sha256-BAZaU5yLFID96oMm4h92nox/FDP/d/tqdoSNT3DBOj8=";
+  idpWebPnpmDepsHash = "sha256-k6CzXQuUMXWiUnviljRx1u1ApmORRZhdlUQBlgMh02I=";
   nixUpdateExtraArgs = [
     "--override-filename"
     "pkgs/by-name/op/opencloud/package.nix"

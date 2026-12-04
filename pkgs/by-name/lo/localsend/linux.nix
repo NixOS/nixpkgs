@@ -17,13 +17,14 @@
   # buildInputs
   libayatana-appindicator,
 
+  # runtimeDependencies
+  zlib,
+
   # passthru
   nixosTests,
 }:
 flutter341.buildFlutterApplication (finalAttrs: {
   inherit pname version;
-
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "localsend";
@@ -50,6 +51,8 @@ flutter341.buildFlutterApplication (finalAttrs: {
   nativeBuildInputs = [ copyDesktopItems ];
 
   buildInputs = [ libayatana-appindicator ];
+
+  runtimeDependencies = [ zlib ];
 
   customSourceBuilders.rust_lib_localsend_app =
     { version, src, ... }:
@@ -83,9 +86,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
     done
   '';
 
-  extraWrapProgramArgs = ''
-    --prefix LD_LIBRARY_PATH : $out/app/localsend/lib
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/localsend/lib"
+  ];
 
   desktopItems = [
     (makeDesktopItem {

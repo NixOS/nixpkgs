@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   pdm-backend,
@@ -34,7 +35,7 @@
   pytest-xdist,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pelican";
   version = "4.12.0";
   pyproject = true;
@@ -42,7 +43,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "getpelican";
     repo = "pelican";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-g/wm4ZA4KBMnvpe58ZQ7lTUBF6PywC4IivmBBco4F00=";
     # Remove unicode file names which leads to different checksums on HFS+
     # vs. other filesystems because of unicode normalisation.
@@ -50,6 +51,15 @@ buildPythonPackage rec {
       rm -r $out/pelican/tests/output/custom_locale/posts
     '';
   };
+
+  patches = [
+    # Fixes incompatibility with pandoc >= 3.10.1.
+    (fetchpatch {
+      name = "pelican-pandoc-3.x.patch";
+      url = "https://github.com/getpelican/pelican/commit/fe9cb7513700dd664e07f466fd9b85272ef2d09f.diff";
+      hash = "sha256-mECvTOpwLcD2VWH8N8YTvJOMncNHSxeG1v1XMZbfdnQ=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace pelican/tests/test_pelican.py \
@@ -119,10 +129,10 @@ buildPythonPackage rec {
   meta = {
     description = "Static site generator that requires no database or server-side logic";
     homepage = "https://getpelican.com/";
-    changelog = "https://github.com/getpelican/pelican/blob/${src.tag}/docs/changelog.rst";
+    changelog = "https://github.com/getpelican/pelican/blob/${finalAttrs.src.tag}/docs/changelog.rst";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       prikhi
     ];
   };
-}
+})

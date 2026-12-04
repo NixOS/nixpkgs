@@ -26,8 +26,8 @@ let
     benchmark = fetchFromGitHub {
       owner = "google";
       repo = "benchmark";
-      rev = "a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c";
-      hash = "sha256-yJzrkJxJUtCXmBJK474mu4MHJTT6ZnNnBRNwuCkRHEo=";
+      rev = "bb67fdf279965081f2b7f971643a3b9ed63cb8bb";
+      hash = "sha256-qW0dGw0Igo074+/ENWtTBOAEVGK15RHBLhFof7nBiII=";
     };
     ccd = fetchFromGitHub {
       owner = "danfis";
@@ -38,8 +38,8 @@ let
     eigen3 = fetchFromGitLab {
       owner = "libeigen";
       repo = "eigen";
-      rev = "1da510b8155f8fa81924616dcc517ecc4202e4d3";
-      hash = "sha256-8Dljp09cMal3CJuRrt9lZFnG/ABmF1kUU/jZ4mr4uu0=";
+      rev = "48f0b66cb2c41a392f88be7485205f71b97b1a16";
+      hash = "sha256-S41bKTjJ9oCzpuAnyPkqfgKMpXb4H4APiVU0xhcuBZk=";
     };
     googletest = fetchFromGitHub {
       owner = "google";
@@ -90,7 +90,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mujoco";
-  version = "4.0.0";
+  version = "4.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "google-deepmind";
     repo = "mujoco";
     tag = finalAttrs.version;
-    hash = "sha256-Cj4Z5OKzX8gQfSjNrL/EzK2eOkos0ibX3gkZ/qdIhag=";
+    hash = "sha256-4VI5LhtMV+wkO7OCZQZbdUrY9R2V7meJ/Rk1tvsWCnI=";
   };
 
   patches = [

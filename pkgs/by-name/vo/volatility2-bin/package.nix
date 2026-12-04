@@ -3,7 +3,7 @@
   fetchzip,
   lib,
   autoPatchelfHook,
-  libz,
+  zlib,
 }:
 let
   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   dontStrip = true;
 
   buildInputs = [
-    libz
+    zlib
   ];
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     install $src/volatility_2.6_${suffix} -D -T $out/bin/volatility2
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       ${stdenv.cc.targetPrefix}install_name_tool \
-        -change /usr/lib/libz.1.dylib "${libz}/lib/libz.1.dylib" \
+        -change /usr/lib/libz.1.dylib "${zlib}/lib/libz.1.dylib" \
         $out/bin/volatility2
     ''}
     ln -s $out/bin/volatility2 $out/bin/vol2

@@ -16,17 +16,17 @@
 let
   package = buildGoModule rec {
     pname = "terraform";
-    version = "1.17.1";
+    version = "1.17.3";
 
     src = fetchFromGitHub {
       owner = "hashicorp";
       repo = "terraform";
       tag = "v${version}";
-      hash = "sha256-/eQWz7J+u7Jt49difHhKqgC60jfLKNFZq25SMKJ16sk=";
+      hash = "sha256-BAaRGiCmRVt2iiB3jDM3oKs4FWFdNtT5llpMmiNTMQ8=";
     };
 
     proxyVendor = true; # darwin/linux hash mismatch
-    vendorHash = "sha256-FkhDbT6wFmWXARMRGkZDR042/m3fkP9T4ZRzQy5oWRE=";
+    vendorHash = "sha256-lZTvnHO1PSboNZNEmp8eRIBOR10ilsZ/lsPcTm8JUCo=";
 
     patches = [
       ./provider-path-0_15.patch

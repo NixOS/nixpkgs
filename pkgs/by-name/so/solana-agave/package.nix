@@ -10,7 +10,7 @@
   apple-sdk_15,
   udev,
   openssl,
-  libz,
+  zlib,
   protobuf,
   cmake,
   gnumake,
@@ -18,6 +18,8 @@
   llvm,
   llvmPackages,
   rocksdb,
+  rust-jemalloc-sys-unprefixed,
+  zstd,
   nix-update-script,
 }:
 
@@ -48,7 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [
     openssl
-    libz
+    zlib
+    rust-jemalloc-sys-unprefixed
+    zstd
     rustPlatform.bindgenHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ]

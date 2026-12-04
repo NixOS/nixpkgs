@@ -52,6 +52,8 @@ lib.makeOverridable (
   stdenv'.mkDerivation (
     rec {
       pname = "${attrs.pname or (baseNameOf attrs.path)}-openbsd";
+      # Updated with OpenBSD
+      # nixpkgs-update: no auto update
       version = "0";
       src = runCommand "${pname}-filtered-src" { nativeBuildInputs = [ rsync ]; } ''
         for p in ${lib.concatStringsSep " " ([ attrs.path ] ++ attrs.extraPaths or [ ])}; do
@@ -91,10 +93,14 @@ lib.makeOverridable (
       strictDeps = true;
 
       meta = {
-        maintainers = with lib.maintainers; [ ericson2314 ];
+        maintainers = with lib.maintainers; [
+          ericson2314
+          iamanaws
+        ];
         platforms = lib.platforms.openbsd;
         license = lib.licenses.bsd2;
-      };
+      }
+      // attrs.meta or { };
     }
     // lib.optionalAttrs stdenv'.hasCC {
       # TODO should CC wrapper set this?
@@ -105,6 +111,9 @@ lib.makeOverridable (
       dontBuild = true;
     }
     // lib.optionalAttrs stdenv'.hostPlatform.isStatic { NOLIBSHARED = true; }
-    // (removeAttrs attrs [ "extraNativeBuildInputs" ])
+    // (removeAttrs attrs [
+      "extraNativeBuildInputs"
+      "meta"
+    ])
   )
 )

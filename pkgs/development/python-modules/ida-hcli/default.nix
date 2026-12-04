@@ -10,6 +10,7 @@
   pexpect,
   pip,
   platformdirs,
+  pyarrow,
   pydantic,
   pytest-asyncio,
   pytest-httpx,
@@ -24,18 +25,19 @@
   tomli,
   truststore,
   writableTmpDirAsHomeHook,
+  zstandard,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ida-hcli";
-  version = "0.27.3";
+  version = "0.29.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "HexRaysSA";
     repo = "ida-hcli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6K7G8pOYPRpkdvSdoWbDl8TDJnWl3sPNdxmwhBcC+rc=";
+    hash = "sha256-u4AG1yA9Xc7VP7t0ye1zugQ13NYovVaoAjuQyoQxNvk=";
   };
 
   postPatch = ''
@@ -60,9 +62,11 @@ buildPythonPackage (finalAttrs: {
     tenacity
     tomli
     truststore
+    zstandard
   ];
 
   nativeCheckInputs = [
+    pyarrow
     pexpect
     pytest-asyncio
     pytest-httpx
@@ -97,6 +101,8 @@ buildPythonPackage (finalAttrs: {
     "test_download_cell_wheelhouse_skips_optional_dependency_without_wheels"
     "test_download_cell_wheelhouse_fails_for_required_python_dependency_without_wheels"
     "test_bundle_create_downloads_wheels_without_ida"
+    # Unknown format
+    "test_format_option_is_gone"
   ];
 
   passthru.updateScript = nix-update-script { };

@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "kajiki";
-  version = "1.0.2";
+  version = "1.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jackrosenthal";
     repo = "kajiki";
     tag = "v${version}";
-    hash = "sha256-bAgUMA9PlwsO7FRjwiKCsFffLWNU+Go1DToblmyWprk=";
+    hash = "sha256-aogkJAPpIGjiYSHZ1/7naJaF7saynqHKWprWdKpX6L0=";
   };
 
   propagatedBuildInputs = [ linetable ];

@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "elevenlabs";
-  version = "2.76.0";
+  version = "2.80.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elevenlabs";
     repo = "elevenlabs-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-La7nClPs6H0D+p8rJgD7WgeXtf1hbODFqPYL9BZPzJ4=";
+    hash = "sha256-wot9gR9Ag+t2S0m74A1RPbA7voO8I/CiNsAJ4+fcX9I=";
   };
 
   build-system = [ poetry-core ];

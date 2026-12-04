@@ -7,16 +7,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "composer-require-checker";
-  version = "4.24.0";
+  version = "4.25.0";
 
   # Upstream no longer provides the composer.lock in their release artifact
   src = fetchgit {
     url = "https://github.com/maglnet/ComposerRequireChecker";
     tag = finalAttrs.version;
-    hash = "sha256-4oTS2WqaKULyZWLUo+NjhktTGaPq1CFwrfpqPavoyEo=";
+    hash = "sha256-ZZYp/bRsRT87+terJu9N/I4kFT/mvFzP5MwdC46+tqc=";
   };
 
-  vendorHash = "sha256-O28yytP2W93GjLeqCkxZWt3h/fjJTcC9aVaJ9dT57C0=";
+  vendorHash = "sha256-3iTQIPcd7DGLXWGJdBF51pM3Im8aWiHGcY6U0PMRa8o=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

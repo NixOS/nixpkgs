@@ -11,7 +11,7 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "goreleaser";
-  version = "2.20.0";
+  version = "2.20.2";
 
   __structuredAttrs = true;
 
@@ -19,10 +19,10 @@ buildGo127Module (finalAttrs: {
     owner = "goreleaser";
     repo = "goreleaser";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-RVuLoFiApR4zYL1qlCtPO8Qm1iRtQVRYAFEUFrmKTXQ=";
+    hash = "sha256-GDN753/Lx8yNWw1pLIge7UNbxh1ZQLt0/qj3m0actrQ=";
   };
 
-  vendorHash = "sha256-d/WZfWzUVe2yJEbHuaMAuiJnuOCDsCfcnGFiQcMU954=";
+  vendorHash = "sha256-dWjLZnXj/vGs+tcx2MUyHKA5TEZgo5NCZSeUzmQh1sU=";
 
   ldflags = [
     "-s"

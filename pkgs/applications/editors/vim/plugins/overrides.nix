@@ -40,6 +40,7 @@
   libgit2,
   manix,
   llvmPackages,
+  mcp-hub,
   neovim-unwrapped,
   nix,
   nodejs,
@@ -2583,9 +2584,14 @@ assertNoAdditions {
 
   mcphub-nvim = super.mcphub-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
+
     checkInputs = [
       # Required by mcphub.extensions.luali
       self.lualine-nvim
+    ];
+
+    runtimeDeps = [
+      mcp-hub
     ];
 
     nvimSkipModules = [
@@ -3270,6 +3276,7 @@ assertNoAdditions {
       "nvchad.blink.config"
       # Circular dependency with base46
       "nvchad.utils"
+      "nvchad.themes.api"
     ];
   };
 
@@ -4344,12 +4351,6 @@ assertNoAdditions {
       ];
     }
   );
-
-  srcery-vim = super.srcery-vim.overrideAttrs (old: {
-    meta = old.meta // {
-      license = lib.licenses.mit;
-    };
-  });
 
   starrynight = super.starrynight.overrideAttrs (old: {
     meta = old.meta // {

@@ -85,19 +85,19 @@ lib.makeOverridable (
   finalAttrs:
   buildGoModule (cliAttrs: {
     pname = "cloudquery";
-    version = "6.43.0";
+    version = "6.51.1";
     __structuredAttrs = true;
 
     src = fetchFromGitHub {
       owner = "cloudquery";
       repo = "cloudquery";
       tag = "v${cliAttrs.version}";
-      hash = "sha256-wTuMBiKjvG4bfH3gSIjG9cV6dsZ4Vn1QuLeiHTZT+qM=";
+      hash = "sha256-7I2A3JngSRPmzgaQallrSfxti1jvF5rs2hhSKPeg+f0=";
     };
 
     modRoot = "cli";
 
-    vendorHash = "sha256-F8iQmZ0n/rPmcDO+3SNLC4s4CRB/0HA45pGM+Nf6g2g=";
+    vendorHash = "sha256-UhQh0y/a9ZcAZGJHuLTpxArVf5rX1WUsyagKLYBPQ8U=";
 
     subPackages = [
       "."

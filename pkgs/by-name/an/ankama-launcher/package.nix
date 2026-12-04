@@ -5,15 +5,15 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "ankama-launcher";
-  version = "3.15.10";
+  version = "3.15.20";
 
   # The original URL for the launcher is:
   # https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage
   # As it does not encode the version, we use the wayback machine (web.archive.org) to get a fixed URL.
   # To update the client, head to web.archive.org and create a new snapshot of the download page.
   src = fetchurl {
-    url = "https://web.archive.org/web/20261102153315id_/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-    hash = "sha256-JZRK3aZvo/oSrtLjJAIE7uEHwF0PhucjUwK7G840XKI=";
+    url = "https://web.archive.org/web/20261129143658id_/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
+    hash = "sha256-ZnJXodXjO1MFnvcfJh0Dczupf4OK9JIqpPuq2ALfdMI=";
   };
 
   extraPkgs = pkgs: [ pkgs.wine ];
