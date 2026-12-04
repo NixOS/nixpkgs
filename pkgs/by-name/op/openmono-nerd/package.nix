@@ -4,11 +4,15 @@
   fetchurl,
   unzip,
   installFonts,
+  openmono,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openmono-nerd";
-  version = "1.001";
+
+  # openmono's updateScript also updates this version.
+  # nixpkgs-update: no auto update
+  inherit (openmono) version;
 
   strictDeps = true;
   __structuredAttrs = true;

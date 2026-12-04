@@ -4,6 +4,9 @@
   fetchurl,
   unzip,
   installFonts,
+  nix-update-script,
+  openmono-nerd,
+  openmono-kinky,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -31,6 +34,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   postInstall = ''
     install -Dm644 OFL.txt "$out/share/doc/${finalAttrs.pname}/OFL.txt"
   '';
+
+  passthru = {
+    inherit openmono-nerd openmono-kinky;
+
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex=^v([0-9.]+)$"
+        "--subpackage"
+        "openmono-nerd"
+        "--subpackage"
+        "openmono-kinky"
+      ];
+    };
+  };
 
   meta = {
     description = "Monospace font family for code and terminals with ligatures, nine weights and five widths";
