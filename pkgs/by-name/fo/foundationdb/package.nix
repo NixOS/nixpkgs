@@ -138,14 +138,6 @@ stdenv.mkDerivation rec {
     # binaries for all users and the cache.
     "-DUSE_LTO=ON"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    # Gold helps alleviate the link time, especially when LTO is enabled. But
-    # even then, it still takes a majority of the time. Gold is a binutils/ELF
-    # linker: on Darwin FDB would pass "-fuse-ld=gold -Wl,--disable-new-dtags",
-    # neither of which the system linker (ld64) understands, so leave USE_LD at
-    # its default (the system linker) there.
-    "-DUSE_LD=GOLD"
-  ]
   ++ [
     # FIXME: why can't openssl be found automatically?
     "-DOPENSSL_USE_STATIC_LIBS=FALSE"
