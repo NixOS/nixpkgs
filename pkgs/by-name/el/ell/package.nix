@@ -7,6 +7,7 @@
   dbus,
   sysctl,
   gitUpdater,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchgit {
     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-RhT36DWIdEpe6WmA7spBt/0peBj4cpy1Qe64/SRBmPs=";
   };
 
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = gitUpdater {
       url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
     };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   __structuredAttrs = true;
@@ -71,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       mic92
     ];
+    pkgConfigModules = [ "ell" ];
   };
 })
