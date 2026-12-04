@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   openssl,
   curl,
   libpq,
@@ -11,25 +10,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kore";
-  version = "4.2.3";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "jorisvink";
     repo = "kore";
-    rev = finalAttrs.version;
-    sha256 = "sha256-p0M2P02xwww5EnT28VnEtj5b+/jkPW3YkJMuK79vp4k=";
+    tag = finalAttrs.version;
+    hash = "sha256-w72p9fvHqAsNTcFyg3B/QynxZsMXTU4D74+Z6jc3gGw=";
   };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/jorisvink/kore/commit/978cb0ab79c9c939c35996f34f7d835f9c671831.patch";
-      hash = "sha256-uHTWiliM4m2i9/6GQQfnAo31XBXd/2+fzysPeNo2dQ0=";
-    })
-    (fetchpatch {
-      url = "https://github.com/jorisvink/kore/commit/6122affe22bf676eed0f544e421c53699aa7a2e2.patch";
-      hash = "sha256-xaiUOjBJPEgEwwuseXe6VbOTkOCKdQ5tuwDdL7DojHM=";
-    })
-  ];
 
   buildInputs = [
     openssl
@@ -51,10 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
     "JSONRPC=1"
     "DEBUG=1"
   ];
-
-  preBuild = ''
-    make platform.h
-  '';
 
   env.NIX_CFLAGS_COMPILE = toString (
     [
