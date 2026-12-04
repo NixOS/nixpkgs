@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   unzip,
@@ -342,6 +343,7 @@ effectiveStdenv.mkDerivation {
     '');
 
   buildInputs = [
+    bashNonInteractive # Shebang of setup_vars_opencv4.sh
     boost
     gflags
     glib
@@ -450,6 +452,9 @@ effectiveStdenv.mkDerivation {
   ];
 
   propagatedBuildInputs = optionals enablePython [ pythonPackages.numpy ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
