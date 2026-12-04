@@ -576,6 +576,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
           re2c = null; # Not needed to build Ninja.
         };
 
+        perl = super.perl.override { enableZlib = false; };
+
         # pkg-config builds glib, which checks for `arpa/nameser.h` and fails to build if it can’t find it.
         # libresolv is normally propagated by the SDK, but propagation is disabled early in the bootstrap.
         # Trying to add libresolv as a dependency causes an infinite recursion. Use pkgconf instead.
