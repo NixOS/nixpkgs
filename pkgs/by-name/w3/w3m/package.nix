@@ -2,9 +2,11 @@
   lib,
   stdenv,
   fetchFromSourcehut,
+  bashNonInteractive,
   ncurses,
   boehmgc,
   gettext,
+  libintl,
   zlib,
   sslSupport ? true,
   openssl,
@@ -18,32 +20,21 @@
   man,
   pkg-config,
   buildPackages,
-  w3m,
-  testers,
   updateAutotoolsGnuConfigScriptsHook,
+  versionCheckHook,
 }:
 
-let
-  mktable = buildPackages.stdenv.mkDerivation {
-    name = "w3m-mktable";
-    inherit (w3m) src;
-    nativeBuildInputs = [
-      pkg-config
-    ];
-    buildInputs = [
-      buildPackages.boehmgc
-    ];
-    strictDeps = true;
-    __structuredAttrs = true;
-    makeFlags = [ "mktable" ];
-    installPhase = ''
-      install -D mktable $out/bin/mktable
-    '';
-  };
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "w3m";
   version = "0.5.6";
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  outputs = [
+    "out"
+    "man"
+  ];
 
   src = fetchFromSourcehut {
     owner = "~rkta";
@@ -52,32 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VJztcvcmmA8f5RJ+NEYjPE8CGEfCRRjQ+fuF0UpY+sA=";
   };
 
-  env = {
-    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lsocket -lnsl";
-
-    # we must set these so that the generated files (e.g. w3mhelp.cgi) contain
-    # the correct paths.
-    PERL = "${perl}/bin/perl";
-    MAN = "${man}/bin/man";
-
-    # for w3mimgdisplay
-    # see: https://bbs.archlinux.org/viewtopic.php?id=196093
-    LIBS = lib.optionalString x11Support "-lX11";
-  };
-
-  makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-
-  patches = [
-    ./RAND_egd.libressl.patch
-    ./https.patch
-  ];
-
-  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-    ln -s ${mktable}/bin/mktable mktable
-    # stop make from recompiling mktable
-    sed -i -e 's!mktable.*:.*!mktable:!' Makefile.in
-  '';
-
   # updateAutotoolsGnuConfigScriptsHook necessary to build on FreeBSD native pending inclusion of
   # https://git.savannah.gnu.org/cgit/config.git/commit/?id=e4786449e1c26716e3f9ea182caf472e4dbc96e0
   nativeBuildInputs = [
@@ -85,9 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     updateAutotoolsGnuConfigScriptsHook
   ];
+
   buildInputs = [
+    # for patchShebangs of w3mdict.cgi
+    bashNonInteractive
     ncurses
     boehmgc
+    libintl
     zlib
   ]
   ++ lib.optional sslSupport openssl
@@ -95,46 +64,81 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional graphicsSupport imlib2
   ++ lib.optional x11Support libx11;
 
-  strictDeps = true;
+  configureFlags =
+    let
+      imageBackends = [ "fb" ] ++ lib.optional x11Support "x11";
+    in
+    [
+      "--with-termlib=ncurses"
+      "--with-imagelib=imlib2"
+      (lib.withFeature sslSupport "ssl")
+      (lib.withFeature x11Support "x")
+      (lib.enableFeatureAs graphicsSupport "image" (lib.concatStringsSep "," imageBackends))
+    ]
+    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+      "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
+    ];
+
+  # The Makefiles hardcode AR=ar, so it has to be overridden on the command
+  # line for cross-compilation.
+  makeFlags = [
+    "AR=${stdenv.cc.bintools.targetPrefix}ar"
+    "mkdir_p=mkdir -p"
+  ];
+
+  env = {
+    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lsocket -lnsl";
+
+    # we must set these so that the generated files (e.g. w3mhelp.cgi) contain
+    # the correct paths.
+    PERL = lib.getExe perl;
+    MAN = lib.getExe man;
+  };
+
+  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+    ln -s ${lib.getExe finalAttrs.passthru.mktable} mktable
+    # stop make from recompiling mktable
+    sed -i -e 's!mktable.*:.*!mktable:!' Makefile.in
+  '';
+
+  preConfigure = ''
+    substituteInPlace ./configure \
+      --replace-fail "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path \
+      --replace-fail /usr /no-such-path
+  '';
 
   postInstall = lib.optionalString graphicsSupport ''
     ln -s $out/libexec/w3m/w3mimgdisplay $out/bin
   '';
 
-  hardeningDisable = [ "format" ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-version";
 
-  configureFlags = [
-    "--with-ssl=${openssl.dev}"
-    "--with-gc=${boehmgc.dev}"
-    # The code won't compile in c23 mode.
-    # https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters
-    "CFLAGS=-std=gnu17"
-  ]
-  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-    "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
-  ]
-  ++ lib.optional graphicsSupport "--enable-image=${lib.optionalString x11Support "x11,"}fb"
-  ++ lib.optional (graphicsSupport && !x11Support) "--without-x";
+  passthru = {
+    # mktable is run at build time to generate tables, so it must be built
+    # for the build platform when cross-compiling.
+    mktable = buildPackages.stdenv.mkDerivation {
+      pname = "w3m-mktable";
+      inherit (finalAttrs) version src;
 
-  preConfigure = ''
-    substituteInPlace ./configure --replace-fail "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path
-    substituteInPlace ./configure --replace-fail /usr /no-such-path
-  '';
+      __structuredAttrs = true;
+      strictDeps = true;
 
-  outputs = [
-    "out"
-    "man"
-  ];
+      nativeBuildInputs = [ pkg-config ];
+      buildInputs = [ buildPackages.boehmgc ];
 
-  enableParallelBuilding = false;
+      makeFlags = [ "mktable" ];
 
-  passthru.tests.version = testers.testVersion {
-    inherit (finalAttrs) version;
-    package = w3m;
-    command = "w3m -version";
+      installPhase = ''
+        runHook preInstall
+        install -D mktable $out/bin/mktable
+        runHook postInstall
+      '';
+
+      meta.mainProgram = "mktable";
+    };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "https://git.sr.ht/~rkta/w3m";
