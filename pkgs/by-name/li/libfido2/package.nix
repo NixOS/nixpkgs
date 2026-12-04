@@ -73,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
   # causes possible redefinition of _FORTIFY_SOURCE?
   hardeningDisable = [ "fortify3" ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = ''
       Provides library functionality for FIDO 2.0, including communication with a device over USB.
