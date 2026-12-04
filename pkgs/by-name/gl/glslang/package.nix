@@ -78,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     spirv-headers = throw "'glslang' no longer pins to specific 'spirv-headers'";
   };
 
+  __structuredAttrs = true;
+
   meta = {
     inherit (finalAttrs.src.meta) homepage;
     changelog = "https://github.com/KhronosGroup/glslang/blob/${finalAttrs.src.tag}/CHANGES.md";
