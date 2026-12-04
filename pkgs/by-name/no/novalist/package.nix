@@ -17,7 +17,7 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "novalist";
-  version = "3.7.2";
+  version = "3.8.2";
 
   __structuredAttrs = true;
 
@@ -25,13 +25,13 @@ buildNpmPackage (finalAttrs: {
     owner = "Drommedhar";
     repo = "novalist-official";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eqz+I1Z1qFvzQspeTaoZ/si+mzcT1UaJZPH0aPapuGk=";
+    hash = "sha256-U+nbu659JzOC/coBfGQ5o4sK18Ty+dR5OuYb3pr3FmA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/app";
 
   nodejs = nodejs_24;
-  npmDepsHash = "sha256-MOBqi/lJ4ysb3/A9pYVlZ6nrLEe9+8XmWqKesSrdq+8=";
+  npmDepsHash = "sha256-PyoNs+Ql9pB1JBTF5URmJVX5LfP4kNg2jfCW6yBGvFQ=";
   npmFlags = [ "--ignore-scripts" ];
   makeCacheWritable = true;
 
