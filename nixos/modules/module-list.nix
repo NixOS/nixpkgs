@@ -1334,6 +1334,7 @@
   ./services/networking/legit.nix
   ./services/networking/libreqos.nix
   ./services/networking/libreswan.nix
+  ./services/networking/limnoria.nix
   ./services/networking/livekit-ingress.nix
   ./services/networking/livekit.nix
   ./services/networking/llama-swap.nix
@@ -1487,7 +1488,6 @@
   ./services/networking/stunnel.nix
   ./services/networking/sunshine.nix
   ./services/networking/supplicant.nix
-  ./services/networking/supybot.nix
   ./services/networking/suricata/default.nix
   ./services/networking/syncplay.nix
   ./services/networking/syncthing-relay.nix
