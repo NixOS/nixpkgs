@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "jc";
-  version = "1.26.0";
+  version = "1.26.3";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "kellyjonbrazil";
     repo = "jc";
     tag = "v${version}";
-    hash = "sha256-y0N/8bX9huORpHmiQpOj73+UKyOE/irrVJstIodVVyU=";
+    hash = "sha256-2D3VcbgNnuyocS7jspQWm+FL5N9YA/NfT1YB9NPWLX0=";
   };
 
   propagatedBuildInputs = [
