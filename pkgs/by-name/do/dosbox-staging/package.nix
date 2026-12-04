@@ -25,12 +25,14 @@
   libx11,
   libxi,
   makeWrapper,
+  nuked-sc55-clap,
   opusfile,
   pkg-config,
   speexdsp,
   stdenv,
   testers,
   zlib-ng,
+  withNukedSc55 ? lib.meta.availableOn stdenv.hostPlatform nuked-sc55-clap,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -113,6 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
     pushd $man/share/man/man1/
     ln -s dosbox.1.gz dosbox-staging.1.gz
     popd
+  ''
+  + lib.optionalString withNukedSc55 ''
+    mkdir -p $out/share/dosbox-staging/plugins
+    ln -s ${nuked-sc55-clap}/lib/clap/Nuked-SC55.clap $out/share/dosbox-staging/plugins/
   '';
 
   passthru = {
