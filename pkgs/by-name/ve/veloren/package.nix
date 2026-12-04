@@ -19,6 +19,7 @@
   libxcursor,
   libxrandr,
   wayland,
+  mold,
 
   # Both platforms
   shaderc,
@@ -69,13 +70,11 @@ rustPlatform.buildRustPackage {
 
     # Fix assets path
     substituteAllInPlace common/assets/src/lib.rs
-
-    # Do not use mold, it produces broken binaries
-    substituteInPlace .cargo/config.toml --replace-fail mold gold
   '';
 
   nativeBuildInputs = [
     pkg-config
+    mold
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
