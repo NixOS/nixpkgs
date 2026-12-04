@@ -22,7 +22,7 @@
   typing-extensions,
 }:
 let
-  # https://github.com/turboderp-org/exllamav3/blob/master/.github/workflows/build.yml#L55
+  # https://github.com/turboderp-org/exllamav3/blob/v1.7.2/.github/workflows/build.yml#L57
   # https://github.com/turboderp-org/exllamav3/issues/44
   # Using unsupported platforms the build will fail
   cudaCapabilities = lib.intersectLists torch.cudaCapabilities [
@@ -35,7 +35,7 @@ let
     "12.0"
   ];
 
-  # https://github.com/turboderp-org/exllamav3/blob/master/.github/workflows/build.yml#L77
+  # https://github.com/turboderp-org/exllamav3/blob/v1.7.2/.github/workflows/build.yml#L84
   # Only consumer RDNA cards are supported
   rocmGpuTargets = lib.filter (lib.hasPrefix "gfx1") (lib.splitString ";" torch.gpuTargetString);
 
@@ -45,14 +45,14 @@ let
 in
 buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   pname = "exllamav3";
-  version = "1.6.6";
+  version = "1.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "turboderp-org";
     repo = "exllamav3";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5ndUpO096vejSrnhOaBmOw8Uv8l0JX1o7C5w+IE0ZeE=";
+    hash = "sha256-PX63moilgzyiZveCmEgtFPMgG9+ZkIbX66hDErToLMo=";
   };
 
   pythonRelaxDeps = [
