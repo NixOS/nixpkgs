@@ -34,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "libical";
     repo = "libical";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-KIMqZ6QAh+fTcKEYrcLlxgip91CLAwL9rwjUdKzBsQk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-KIMqZ6QAh+fTcKEYrcLlxgip91CLAwL9rwjUdKzBsQk=";
   };
 
   strictDeps = true;
@@ -79,14 +79,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
-    "-DENABLE_GTK_DOC=False"
-    "-DLIBICAL_BUILD_EXAMPLES=False"
-    "-DGOBJECT_INTROSPECTION=${if withIntrospection then "True" else "False"}"
-    "-DICAL_GLIB_VAPI=${if withIntrospection then "True" else "False"}"
-    "-DSTATIC_ONLY=${if stdenv.hostPlatform.isStatic then "True" else "False"}"
+    (lib.cmakeBool "ENABLE_GTK_DOC" false)
+    (lib.cmakeBool "LIBICAL_BUILD_EXAMPLES" false)
+    (lib.cmakeBool "GOBJECT_INTROSPECTION" withIntrospection)
+    (lib.cmakeBool "ICAL_GLIB_VAPI" withIntrospection)
+    (lib.cmakeBool "STATIC_ONLY" stdenv.hostPlatform.isStatic)
   ]
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-    "-DIMPORT_ICAL_GLIB_SRC_GENERATOR=${lib.getDev pkgsBuildBuild.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake"
+    (lib.cmakeFeature "IMPORT_ICAL_GLIB_SRC_GENERATOR" "${lib.getDev pkgsBuildBuild.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake")
   ];
 
   patches = [
