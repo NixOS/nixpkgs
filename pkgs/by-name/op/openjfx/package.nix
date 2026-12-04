@@ -70,8 +70,8 @@ stdenv.mkDerivation {
 
   inherit (source) src;
 
-  __structuredAttrs = atLeast27;
-  strictDeps = atLeast27;
+  __structuredAttrs = true;
+  strictDeps = true;
 
   patches =
     lib.optionals (!atLeast23) (
