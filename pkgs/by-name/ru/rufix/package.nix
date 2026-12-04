@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
@@ -79,12 +80,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock";
 
+  # The GUI is a workspace member; cargoInstallHook only installs the root crate.
+  cargoBuildFlags = [ "--workspace" ];
+
   nativeBuildInputs = [ pkg-config cmake wayland-protocols makeWrapper ];
   buildInputs = guiLibs;
 
   nativeCheckInputs = [ cdrtools p7zip wimlib dosfstools ];
 
   postInstall = ''
+    install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/rufix-gui \
+      $out/bin/rufix-gui
     install -Dm644 $src/packaging/appimage/rufix.desktop \
       $out/share/applications/rufix.desktop
     for size in 512 256 128 64 48 32; do
