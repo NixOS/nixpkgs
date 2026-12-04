@@ -127,8 +127,9 @@ let
             })
           }/bin/exportfs"
           substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "/run/current-system/sw/bin/net"
-          # Disable dynamic loading of libcurl
-          substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true"
+          # Disable dynamic loading of libcurl and run the host curl-config, which is not on PATH
+          substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true" \
+                                                        --replace-fail "curl-config --" "${lib.getDev curl}/bin/curl-config --"
           substituteInPlace ./config/user-systemd.m4    --replace-fail "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
           substituteInPlace ./config/zfs-build.m4       --replace-fail "\$sysconfdir/init.d"     "$out/etc/init.d" \
                                                         --replace-fail "/etc/default"            "$out/etc/default"
@@ -173,6 +174,8 @@ let
           echo 'Checking kernelMaxSupportedMajorMinor is correct...'
           grep --quiet '^Linux-Maximum: *${lib.escapeRegex kernelMaxSupportedMajorMinor}$' META
         '';
+
+      strictDeps = true;
 
       nativeBuildInputs = [
         autoreconfHook269
