@@ -12,13 +12,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "AlexandrErohin";
   domain = "flightradar24";
-  version = "2.7.0";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "AlexandrErohin";
     repo = "home-assistant-flightradar24";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IsPMtkwOqNRUPH75khnF1y1rduIrGV+wAg1ePt2rDzM=";
+    hash = "sha256-EiGlRoqxpRXSLQxqPceRAnmSTRm63I1zeSbM/l5FjCQ=";
   };
 
   ignoreVersionRequirement = [
