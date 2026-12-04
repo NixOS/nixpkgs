@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "motionblinds";
-  version = "0.6.31";
+  version = "0.6.32";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "starkillerOG";
     repo = "motion-blinds";
     tag = version;
-    hash = "sha256-gYyPHdOFGWMlXsB0+vBYnAqmEzeHRSKcVtNpedmo0xE=";
+    hash = "sha256-07ECygxED5ZKqbeay7qOXdNYiJ8gv7cK9gUTr5CKEeY=";
   };
 
   build-system = [ setuptools ];
