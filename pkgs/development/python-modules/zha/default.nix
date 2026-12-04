@@ -26,7 +26,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zha";
-  version = "2.4.3";
+  version = "2.5.2";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
     owner = "zigpy";
     repo = "zha";
     tag = finalAttrs.version;
-    hash = "sha256-5nouE72Zw9y1hciH93EUP4s6miu9qWxh/8EmSw69ID4=";
+    hash = "sha256-OBbqcE0R07l7upuHRb6D7V47Xf29c28LXhQhiRMpTVc=";
   };
 
   postPatch = ''
