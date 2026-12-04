@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vhs";
-  version = "0.12.1";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "charmbracelet";
     repo = "vhs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9O9f/3B42BhhJ5LWNyHrQtaOKwVnAZR309Dvbpx3d4g=";
+    hash = "sha256-FWep70PjlYVqNIOEU2wrw6/Qgmi0xOCAs2rbY1gaY5Q=";
   };
 
-  vendorHash = "sha256-ZGlXyM4oRZSCY/Ulc55NcFylHnQKqA/TXjpcWGdmhwo=";
+  vendorHash = "sha256-Sq5R+z4DyMiyIzb6+7IEq2F5DIvmVSJj2NpqIgQeHhE=";
 
   nativeBuildInputs = [
     installShellFiles
