@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  passthru.saneBackendNames = [ "brother4" ];
+
   dontStrip = true;
   dontPatchELF = true;
 
