@@ -15,7 +15,7 @@ in
   inherit useVSCodeRipgrep;
   commandLineArgs = extraCommandLineArgs;
 
-  version = "1.5.37";
+  version = "1.6.42";
   pname = "kiro";
 
   # You can find the current VSCode version in the About dialog:
