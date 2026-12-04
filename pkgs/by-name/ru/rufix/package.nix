@@ -73,6 +73,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rufix";
   version = "0.2.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "LarpEnterprises";
     repo = "rufix";
@@ -80,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-H49jFvA9/faK45AGhbvKwDlkzHoLp/Aoc6YnR7Yr8SE=";
   };
 
-  cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock";
+  cargoLock.lockFile = ./Cargo.lock;
 
   # The GUI is a workspace member; cargoInstallHook only installs the root crate.
   cargoBuildFlags = [ "--workspace" ];
@@ -106,10 +108,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/rufix-gui \
       $out/bin/rufix-gui
-    install -Dm644 $src/packaging/appimage/rufix.desktop \
+    install -Dm644 ${finalAttrs.src}/packaging/appimage/rufix.desktop \
       $out/share/applications/rufix.desktop
     for size in 512 256 128 64 48 32; do
-      install -Dm644 $src/packaging/appimage/icons/rufix-$size.png \
+      install -Dm644 ${finalAttrs.src}/packaging/appimage/icons/rufix-$size.png \
         $out/share/icons/hicolor/''${size}x''${size}/apps/rufix.png
     done
   '';
