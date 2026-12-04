@@ -64,7 +64,9 @@ stdenv.mkDerivation rec {
 
     # Converts the man pages
     pandoc
+  ];
 
+  buildInputs = [
     # Dependencies of just
     cli11
     fmt
@@ -74,9 +76,7 @@ stdenv.mkDerivation rec {
     # Dependencies of the compiled just-mr
     curl
     libarchive
-  ];
 
-  buildInputs = [
     grpc
     libgit2
     openssl
