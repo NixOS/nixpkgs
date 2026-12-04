@@ -10,6 +10,7 @@
 .helix/
 outputs/
 result-*
+result.tmp-*
 result
 repl-result-*
 tags
