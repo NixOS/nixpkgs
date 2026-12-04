@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "openhue-cli";
-  version = "0.26";
+  version = "0.27";
 
   src = fetchFromGitHub {
     owner = "openhue";
     repo = "openhue-cli";
     tag = finalAttrs.version;
-    hash = "sha256-oMcxN4qfrmQZYs75Hrd/Lr4TuXGLQq+XlY8gmUezkQg=";
+    hash = "sha256-/2xfkIZOTd+qN5bVan4mxpOSs1shaUjCXMFz2PSzt+I=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-Ha55ZFEmUSgyb3EPQV0hHKRdYdr3JUA8gKicSYlmVYo=";
+  vendorHash = "sha256-ZpEqlWlv7jjiLIJna0p/pXFd3wjGrK0xKzDv55cPXYI=";
 
   env.CGO_ENABLED = 0;
 
