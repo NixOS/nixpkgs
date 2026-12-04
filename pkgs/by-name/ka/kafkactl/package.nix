@@ -6,16 +6,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "kafkactl";
-  version = "5.21.0";
+  version = "5.22.0";
 
   src = fetchFromGitHub {
     owner = "deviceinsight";
     repo = "kafkactl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fx2LartpXQbfAvXbfJRBDbdGKTjAX/c9cJruS3/Qms0=";
+    hash = "sha256-M0BvrJFfQjbDlvjzDF+yZDBpX1OIHfxODL8JhUPYXKk=";
   };
 
-  vendorHash = "sha256-0Z2TmEFH24wETl8V4PaSuSmiUz63mmlsr2l3hMUnY9E=";
+  vendorHash = "sha256-6ZT6uMnI2F+zVDGCOH8WxH/B5herED0ZnGv3RSKvlyI=";
 
   doCheck = false;
 

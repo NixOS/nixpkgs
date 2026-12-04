@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildDotnetModule,
+  dotnetCorePackages,
   ncurses,
   ffmpeg,
 }:
@@ -16,6 +17,18 @@ buildDotnetModule {
     rev = "e6b9dbf44ccdda7db15bf28e32d1fc1e5431319f"; # tag = "v${version}";
     hash = "sha256-JaehaKjV2fGyH6hAKwoo0t2B+hRWOjpQoIJpZq8J8C8=";
   };
+
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+
+  patchPhase = ''
+    substituteInPlace BmsToOsu/BmsToOsu.csproj \
+      --replace-fail net8.0 net10
+  '';
+
+  dotnetFlags = [
+    "-p:TargetFramework=net10.0"
+  ];
 
   makeWrapperArgs = [
     "--suffix"

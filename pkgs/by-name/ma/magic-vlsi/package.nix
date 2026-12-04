@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gitMinimal,
   python3,
   m4,
   cairo,
@@ -25,15 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "RTimothyEdwards";
     repo = "magic";
     tag = finalAttrs.version;
-    hash = "sha256-9cX28Ik/KKwWYArMdWuXqJNg5EKkePQ8dowuFGZgMrY=";
-    leaveDotGit = true;
+    hash = "sha256-ABCuH6ijZYOaa8VE+2sNSJ7hW/mzB5HoMifg2Zt9P/Q=";
   };
 
   hardeningDisable = [ "fortify" ];
 
   nativeBuildInputs = [
     python3
-    gitMinimal
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames

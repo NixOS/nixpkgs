@@ -9,15 +9,15 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "canokey-qemu";
-  version = "0-unstable-2026-03-24";
-  rev = "41044ec17ddb835b3e5acb385a2e429aa74af627";
+  version = "0-unstable-2026-11-26";
+  rev = "b42f764e08e2eeb1388169805031fe582fd7482f";
 
   src = fetchFromGitHub {
     owner = "canokeys";
     repo = "canokey-qemu";
     inherit (finalAttrs) rev;
     fetchSubmodules = true;
-    hash = "sha256-eunhMRp3HJ80kCCZbiMGNjA9b0uUMzOsSeNh61d1iJU=";
+    hash = "sha256-FrRuWnhRwCa6X5Eiu6PovR5OIm2cvCfZDFTtmGS3sLY=";
   };
 
   postPatch = ''

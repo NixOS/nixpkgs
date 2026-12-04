@@ -38,8 +38,8 @@ body:
       options:
         - "Please select a version."
         - "- Unstable (27.05)"
-        - "- Beta (26.11)"
-        - "- Stable (26.05)"
+        - "- Stable (26.11)"
+        - "- Previous Stable (26.05)"
       default: 0
     validations:
       required: true

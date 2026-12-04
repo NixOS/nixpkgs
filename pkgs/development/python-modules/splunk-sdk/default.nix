@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "splunk-sdk";
-  version = "3.0.1";
+  version = "3.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "splunk";
     repo = "splunk-sdk-python";
     tag = finalAttrs.version;
-    hash = "sha256-wVndu+f7+6hWSnNZSZatTVuRxjZDA8o9MKMB3QzEOZQ=";
+    hash = "sha256-q3deGCV/txFpmkjGmslsxyM5wzSNzw9SdkrUqeiR08U=";
   };
 
   build-system = [ setuptools ];

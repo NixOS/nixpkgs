@@ -4045,7 +4045,7 @@ self: super: with self; {
 
   cycler = callPackage ../development/python-modules/cycler { };
 
-  cyclonedds-python = callPackage ../development/python-modules/cyclonedds-python { };
+  cyclonedds = callPackage ../development/python-modules/cyclonedds { inherit (pkgs) cyclonedds; };
 
   cyclonedx-python-lib = callPackage ../development/python-modules/cyclonedx-python-lib { };
 
@@ -4168,6 +4168,8 @@ self: super: with self; {
 
   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
 
+  datacache = callPackage ../development/python-modules/datacache { };
+
   dataclass-csv = callPackage ../development/python-modules/dataclass-csv { };
 
   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
@@ -4191,6 +4193,8 @@ self: super: with self; {
   datalab-platform = callPackage ../development/python-modules/datalab-platform { };
 
   datalad = callPackage ../development/python-modules/datalad { };
+
+  datalad-core = callPackage ../development/python-modules/datalad-core { };
 
   datalad-gooey = callPackage ../development/python-modules/datalad-gooey { };
 
@@ -7150,6 +7154,8 @@ self: super: with self; {
     callPackage ../development/python-modules/google-cloud-access-context-manager
       { };
 
+  google-cloud-aiplatform = callPackage ../development/python-modules/google-cloud-aiplatform { };
+
   google-cloud-appengine-logging =
     callPackage ../development/python-modules/google-cloud-appengine-logging
       { };
@@ -9472,6 +9478,8 @@ self: super: with self; {
   kurbopy = callPackage ../development/python-modules/kurbopy { };
 
   kvf = callPackage ../development/python-modules/kvf { };
+
+  kyber-py = callPackage ../development/python-modules/kyber-py { };
 
   l18n = callPackage ../development/python-modules/l18n { };
 
@@ -13402,6 +13410,8 @@ self: super: with self; {
   padne = callPackage ../development/python-modules/padne { };
 
   pagelabels = callPackage ../development/python-modules/pagelabels { };
+
+  pagerduty = callPackage ../development/python-modules/pagerduty { };
 
   paginate = callPackage ../development/python-modules/paginate { };
 
@@ -23150,6 +23160,8 @@ self: super: with self; {
   wordfreq = callPackage ../development/python-modules/wordfreq { };
 
   wordninja = callPackage ../development/python-modules/wordninja { };
+
+  workos = callPackage ../development/python-modules/workos { };
 
   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
 

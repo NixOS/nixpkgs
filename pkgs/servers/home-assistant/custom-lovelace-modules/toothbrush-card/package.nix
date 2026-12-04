@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "toothbrush-card";
-  version = "0.39.0";
+  version = "0.40.0";
 
   src = fetchFromGitHub {
     owner = "mtheli";
     repo = "toothbrush-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w2+s41KRQQtHYmoePyX1sILlLYioPv5AT+ivVWg7hl0=";
+    hash = "sha256-RdjsYJfsxEe1G4kKHTZE1kIgxAou2sLD04De1oNZnWo=";
   };
 
-  npmDepsHash = "sha256-png+Asj6YEXeES400j+LMhfwP0s2FK3AmaOL95czXew=";
+  npmDepsHash = "sha256-5lw8EmIcUj1V2esTcNL3545eu2uWIup5SwEJOHCRp0Q=";
 
   postPatch = ''
     # do not embed build time

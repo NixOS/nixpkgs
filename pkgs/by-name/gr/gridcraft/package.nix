@@ -35,7 +35,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gridcraft";
-  version = "0.19.1";
+  version = "0.20.0";
 
   __structuredAttrs = true;
 
@@ -43,10 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "gridcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/dkhjj+BcL/+b/psYpRdO/vEG0zpiAt5fpIqkG7WLMw=";
+    hash = "sha256-rNTqRih+U5uqQX71btA+6i3mD0lDBv5WS8zBfq7VYXw=";
   };
 
-  cargoHash = "sha256-vkNDu60fJy9GOqQSqZItees+XOmta1qB5x5ibm8nBuM=";
+  cargoHash = "sha256-MY7wXgsN56KZfD17jvzUGlhUirce83R1KZp/VmsyOoo=";
 
   env = {
     CRAFT_FONTS_DIR = craft-fonts;
@@ -58,6 +58,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # sandbox ("required built-in appearance SystemAppearance not found").
   postPatch = ''
     sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
+    substituteInPlace apps/gridcraft/src/main.rs \
+      --replace-fail 'app.start_update_check();' '// app.start_update_check();'
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     rm apps/gridcraft/tests/mac_menu_appkit.rs

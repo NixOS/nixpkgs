@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeBinaryWrapper,
-  electron_44,
+  electron_45,
   nodejs-slim_26,
   pnpm_12,
   fetchPnpmDeps,
@@ -23,12 +23,12 @@
 let
   nodejs-slim = nodejs-slim_26;
   pnpm = pnpm_12.override { inherit nodejs-slim; };
-  electron = electron_44;
+  electron = electron_45;
   appName = "Podman Desktop";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "podman-desktop";
-  version = "1.30.7";
+  version = "1.31.0";
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
     (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
@@ -68,14 +68,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "podman-desktop";
     repo = "podman-desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c23V64fzC4/JKYlBVrECUzj/qcG7wqKctwZq9zhp6E4=";
+    hash = "sha256-JZgVQFdCYgNbv/OHTwa9AmEvUz6AZ0EOgd6grMC3LpQ=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-uMT0tfsUXJm/QylNJ4I/5nzyEBNs6R6YqvrbdV33tcs=";
+    hash = "sha256-UuiuRKqI/Xi88SUBe+EwfiUnvU3sv2TsSez/FjfGWh4=";
   };
 
   patches = [

@@ -12134,7 +12134,8 @@
   };
   husjon = {
     name = "Jon Erling Hustadnes";
-    email = "jonerling.hustadnes+nixpkgs@proton.me";
+    email = "git@husjon.io";
+    matrix = "@husjon:matrix.org";
     github = "husjon";
     githubId = 554229;
   };
@@ -20318,7 +20319,7 @@
     email = "oliverhagenauer@gmail.com";
     github = "Mowerick";
     githubId = 102822250;
-    keys = [ { fingerprint = "6472 901A F0E7 F983 4893  042F 5F76 361C 2EF9 C95F"; } ];
+    keys = [ { fingerprint = "3896 026D 6FD5 225B 1A52  336B 837D B4E9 2481 7C0D"; } ];
     name = "Oliver Hagenauer";
   };
   mpcsh = {
@@ -24831,6 +24832,12 @@
     name = "Rin";
     keys = [ { fingerprint = "476A F55D 6378 F878 0709  848A 18F9 F516 1CC0 576C"; } ];
   };
+  r1w1s1 = {
+    email = "ricardsonwilliams@gmail.com";
+    github = "r1w1s1";
+    githubId = 9008753;
+    name = "Ricardson Williams";
+  };
   r3dl3g = {
     email = "redleg@rothfuss-web.de";
     github = "r3dl3g";
@@ -25780,6 +25787,14 @@
     githubId = 2817565;
     name = "Michele Guerini Rocco";
     keys = [ { fingerprint = "92B2 904F D293 C94D C4C9  3E6B BFBA F4C9 75F7 6450"; } ];
+  };
+  rntpts = {
+    name = "rntpts";
+    github = "rntpts";
+    githubId = 325411005;
+    email = "nix+nixpkgs@rntpts.de";
+    matrix = "@rntpts:synapse.rntpts.de";
+    keys = [ { fingerprint = "EB0A C0B0 F23A 6C7F 7CA5  7945 686D 85F6 0DF5 D14F"; } ];
   };
   roastiek = {
     email = "r.dee.b.b@gmail.com";
@@ -29593,6 +29608,12 @@
     githubId = 5663576;
     keys = [ { fingerprint = "6F0F D43B 80E5 583E 60FC  51DC 4936 D067 EB12 AB32"; } ];
   };
+  telometto = {
+    name = "telometto";
+    email = "nixpkgs.vck46@simplelogin.com";
+    github = "telometto";
+    githubId = 65364211;
+  };
   telotortium = {
     email = "rirelan@gmail.com";
     github = "telotortium";
@@ -31749,6 +31770,13 @@
     githubId = 209139160;
     name = "VnPower";
   };
+  vo1dsh4d0w = {
+    email = "filipmyslinski2006@gmail.com";
+    github = "Vo1dSh4d0w";
+    githubId = 97691234;
+    name = "Filip Myslinski";
+    keys = [ { fingerprint = "B597 ADEF D7C5 86E2 8B2C  B32B 4A9B F48F F826 4B8D"; } ];
+  };
   vog = {
     email = "v@njh.eu";
     github = "vog";
@@ -32191,7 +32219,7 @@
     name = "WheelsForReals";
   };
   whispersofthedawn = {
-    email = "whispersofthedawn@duck.com";
+    email = "nixpkgs@whispers.systems";
     github = "whispersofthedawn";
     githubId = 78233879;
     matrix = "@whispers:catgirl.cloud";

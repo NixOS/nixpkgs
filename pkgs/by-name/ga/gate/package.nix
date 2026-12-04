@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gate";
-  version = "0.82.3";
+  version = "0.83.4";
 
   src = fetchFromGitHub {
     owner = "minekube";
     repo = "gate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iD2IbmhEOweBqbnX1oEfn5YjlnS/Ay5/IyxkOQ6W/dc=";
+    hash = "sha256-V5A3RjiZ3D0qd3Ki1h/TC/8GouMTO+QFLNDbF0ZZNnY=";
   };
 
   # go mod vendor fails on geyserlite and vialite: their optional //go:embed assets

@@ -36,14 +36,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "llama-cpp-python";
-  version = "0.3.37";
+  version = "0.3.38";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abetlen";
     repo = "llama-cpp-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bc86MT/5fwpX/sSVyZ0oA0SMDEikvTCgacnj0Bm+UAE=";
+    hash = "sha256-XjJ+loqUxYi+v+TSKVA9s98wF8wiNWbJmGodzVMgLCo=";
     fetchSubmodules = true;
   };
 

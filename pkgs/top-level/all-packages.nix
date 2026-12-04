@@ -1418,6 +1418,8 @@ with pkgs;
 
   clickgen = with python3Packages; toPythonApplication clickgen;
 
+  cloudfoundryCliPlugins = recurseIntoAttrs (callPackage ../by-name/cl/cloudfoundry-cli/plugins { });
+
   coloredlogs = with python3Packages; toPythonApplication coloredlogs;
 
   czkawka-full = czkawka.wrapper.override {
@@ -4978,6 +4980,7 @@ with pkgs;
     boost190
     boost191
     boost192
+    boost193
     ;
 
   boost = boost191;
@@ -5427,6 +5430,10 @@ with pkgs;
   indi-3rdparty = recurseIntoAttrs (
     callPackages ../development/libraries/science/astronomy/indilib/indi-3rdparty.nix { }
   );
+
+  intel-media-driver-free = intel-media-driver.override {
+    enableUnfree = false;
+  };
 
   ios-cross-compile = callPackage ../development/compilers/ios-cross-compile/9.2.nix { };
 

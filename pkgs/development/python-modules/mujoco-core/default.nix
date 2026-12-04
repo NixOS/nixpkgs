@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
   src = fetchPypi {
     pname = "mujoco_core";
     inherit (finalAttrs) version;
-    hash = "sha256-BiiDysA1sbOuanaczNFV7MjwbYwcsATDPgHRyw8Mz0k=";
+    hash = "sha256-W+gbVR28SX71cM31lZWDijTtSrR1VErJV4AX/kkCP3w=";
   };
 
   nativeBuildInputs = [ cmake ];

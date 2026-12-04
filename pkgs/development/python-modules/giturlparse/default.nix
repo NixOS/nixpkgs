@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "giturlparse";
-  version = "0.16.0";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nephila";
     repo = "giturlparse";
     tag = finalAttrs.version;
-    hash = "sha256-EzybKpff9u4axubSbFR/knSVYtOoz7Ls9rAjMohWP8k=";
+    hash = "sha256-pWOQxsxdzz7qPETfpyMKSbpzEWEFv5m4m2K7OtdcX1o=";
   };
 
   build-system = [ setuptools ];

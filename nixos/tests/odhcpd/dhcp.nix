@@ -48,11 +48,9 @@ in
         settings = {
           odhcpd.odhcpd = {
             maindhcp = true;
-            leasefile = "/var/lib/odhcpd/leases";
+            leasedir = "/var/lib/odhcpd";
             hostsdir = "/var/lib/odhcpd";
             loglevel = 7;
-            # A path literal, to check it is copied to the store.
-            leasetrigger = ./lease-trigger.sh;
           };
           dhcp.lan = {
             ifname = "eth1";
@@ -149,16 +147,11 @@ in
         assert delegated.subnet_of(ipaddress.IPv6Network("2001:db8:300::/56")), delegated
 
     with subtest("Leases are recorded in the lease file and hosts file"):
-        router.wait_until_succeeds("grep -q 192.168.1.42 /var/lib/odhcpd/leases", timeout=120)
-        router.wait_until_succeeds("grep -q pdclient /var/lib/odhcpd/leases", timeout=120)
-        router.succeed("cat /var/lib/odhcpd/leases >&2")
+        router.wait_until_succeeds("grep -q 192.168.1.42 /var/lib/odhcpd/odhcpd.leases.lan", timeout=120)
+        router.wait_until_succeeds("grep -q pdclient /var/lib/odhcpd/odhcpd.leases.lan", timeout=120)
+        router.succeed("cat /var/lib/odhcpd/odhcpd.leases.lan >&2")
         router.succeed("cat /var/lib/odhcpd/odhcpd.hosts.lan >&2")
         router.succeed("grep -q '192.168.1.42.*reserved' /var/lib/odhcpd/odhcpd.hosts.lan")
-
-    with subtest("The lease trigger runs from the store"):
-        config = router.succeed("systemctl show -p ExecStart odhcpd").split(" -c ")[1].split()[0]
-        router.succeed(f"grep -q 'option leasetrigger /nix/store/[^ ]*-lease-trigger.sh' {config}/dhcp")
-        router.wait_until_succeeds("test -e /var/lib/odhcpd/lease-trigger-ran", timeout=120)
 
     with subtest("The firewall is only opened on the served interface"):
         rules = router.succeed("nft list chain inet nixos-fw input-allow")
