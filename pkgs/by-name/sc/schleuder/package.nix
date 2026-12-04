@@ -2,7 +2,6 @@
   lib,
   bundlerApp,
   ruby,
-  stdenv,
   bundlerUpdateScript,
   nixosTests,
 }:
@@ -25,7 +24,6 @@ bundlerApp {
   };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Encrypting mailing list manager with remailing-capabilities";
     longDescription = ''
       Schleuder is a group's email-gateway: subscribers can exchange
@@ -35,5 +33,6 @@ bundlerApp {
     homepage = "https://schleuder.org";
     changelog = "https://0xacab.org/schleuder/schleuder/blob/main/CHANGELOG.md";
     license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.linux;
   };
 }
