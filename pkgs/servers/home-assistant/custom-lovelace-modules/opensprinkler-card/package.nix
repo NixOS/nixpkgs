@@ -7,18 +7,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "opensprinkler-card";
-  version = "1.13.2";
+  version = "1.14";
 
   src = fetchFromGitHub {
     owner = "rianadon";
     repo = "opensprinkler-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ds5x/Ktughi1/jO3mSo0yALJoD+okl4W68EYlHqsMEg=";
+    hash = "sha256-SZXxr3L2OVdG4S5Ys/R0VGdn54Vh4vE7n5vG19vNJXE=";
   };
 
   makeCacheWritable = true;
 
-  npmDepsHash = "sha256-6zze/SzgZGaFOtGO/aEzX3JO+NdAI1H6nVuvILE74HI=";
+  npmDepsHash = "sha256-Se+FXzxuQBTa3cWcyAhsY8KmeNLXAEq+ArASuR8iCSE=";
 
   installPhase = ''
     runHook preInstall
