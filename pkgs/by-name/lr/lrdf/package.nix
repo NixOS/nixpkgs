@@ -22,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pF3RkzN0p2Ep4j8ZnhC7LSWA2THgX59CaVgBj5abnwM=";
   };
 
-  postPatch = lib.optionalString doCheck ''
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail 'AM_INIT_AUTOMAKE(liblrdf, 0.5.0)' 'AM_INIT_AUTOMAKE(liblrdf, ${finalAttrs.version})'
+  ''
+  + lib.optionalString finalAttrs.finalPackage.doCheck ''
     sed -i -e 's:usr/local:${ladspaPlugins}:' examples/{instances,remove}_test.c
   '';
 
