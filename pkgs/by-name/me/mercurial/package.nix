@@ -272,6 +272,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
               test-profile.t
               test-simple-update.t
 
+              # inverted "suidbit" check runs a section setting the setgid bit,
+              # which the Nix sandbox denies, then crashes in the warning path
+              test-remotefilelog-permissions.t
+
+              # mmap is disabled on unknown filesystems such as ZFS before 7.3
+              # https://www.mercurial-scm.org/repo/hg/rev/475535523012
+              test-revlog-mmapindex.t
+
               EOF
 
               export HGTEST_REAL_HG="${mercurial}/bin/hg"
