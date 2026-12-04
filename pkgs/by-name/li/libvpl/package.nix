@@ -6,6 +6,7 @@
   pkg-config,
   replaceVars,
   addDriverRunpath,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,9 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TbneMexrGShBE83WRCHvECucG2/eYMtljwb3yvCTP7k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+  ];
+
+  buildInputs = [
+    bashNonInteractive
   ];
 
   cmakeFlags = [
