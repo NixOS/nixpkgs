@@ -16,10 +16,7 @@ let
   credentialsEnvImport = lib.mapAttrs (_name: value: "%d/${value}") credentialsImport;
 in
 {
-  meta.maintainers = with lib.maintainers; [
-    quadradical
-    rntpts
-  ];
+  meta.maintainers = with lib.maintainers; [ rntpts ];
 
   imports = [
     (lib.mkRenamedOptionModule

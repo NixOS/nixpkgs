@@ -5,10 +5,7 @@
 }:
 {
   name = "lk-jwt-service";
-  meta.maintainers = with lib.maintainers; [
-    quadradical
-    rntpts
-  ];
+  meta.maintainers = with lib.maintainers; [ rntpts ];
 
   nodes.machine =
     let
