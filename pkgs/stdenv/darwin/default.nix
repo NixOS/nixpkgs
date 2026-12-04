@@ -554,6 +554,11 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
         # Use this stage’s CF to build CMake. It’s required but can’t be included in the stdenv.
         cmake = self.cmakeMinimal;
 
+        cmakeMinimal = super.cmakeMinimal.override {
+          patchDarwinToolPaths = false;
+          iconv = super.libiconvReal;
+        };
+
         # Use libiconvReal with gettext to break an infinite recursion.
         gettext = super.gettext.override { libiconv = super.libiconvReal; };
 

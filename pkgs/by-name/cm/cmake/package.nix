@@ -33,6 +33,9 @@
   useSharedLibraries ? (!isMinimalBuild && !stdenv.hostPlatform.isCygwin),
   uiToolkits ? [ ], # can contain "ncurses" and/or "qt5"
   buildDocs ? !(isMinimalBuild || (uiToolkits == [ ])),
+  # whether to patch in some darwin tool paths. this is undesirable in early
+  # bootstrap, as a few of these depend on cmakeMinimal.
+  patchDarwinToolPaths ? true,
   libsForQt5,
   gitUpdater,
 }:
@@ -71,19 +74,26 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    (replaceVars ./darwin-binary-paths.patch {
+    (replaceVars ./darwin-sw_vers-binary-path.patch {
       sw_vers = lib.getExe' darwin.DarwinTools "sw_vers";
+    })
+  ]
+  ++ lib.optionals (patchDarwinToolPaths && stdenv.hostPlatform.isDarwin) [
+    (replaceVars ./darwin-vm_stat-binary-path.patch {
       vm_stat = lib.getExe' darwin.system_cmds "vm_stat";
     })
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
-    (replaceVars ./darwin-bsd-binary-paths.patch {
-      # `ps(1)` is theoretically used on Linux too, but only when
-      # `/proc` is inaccessible, so we can skip the dependency.
-      ps = lib.getExe ps;
-      sysctl = lib.getExe sysctl;
-    })
-  ]
+  ++
+    lib.optionals
+      (patchDarwinToolPaths && (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD))
+      [
+        (replaceVars ./darwin-bsd-binary-paths.patch {
+          # `ps(1)` is theoretically used on Linux too, but only when
+          # `/proc` is inaccessible, so we can skip the dependency.
+          ps = lib.getExe ps;
+          sysctl = lib.getExe sysctl;
+        })
+      ]
   ++ [
     # Remove references to non‐Nix search paths.
     ./remove-impure-search-paths.patch
@@ -132,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional qt5UI qtbase
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     iconv
-    iconv.dev
+    (lib.getDev iconv)
   ];
 
   strictDeps = true;
