@@ -37,7 +37,6 @@ buildPecl (finalAttrs: {
   '';
 
   meta = {
-    broken = lib.versionAtLeast php.version "8.6";
     description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest";
     homepage = "https://github.com/jvoisin/snuffleupagus";
     license = lib.licenses.lgpl3Only;
