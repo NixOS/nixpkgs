@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
 
 rustPlatform.buildRustPackage rec {
   pname = "diesel-cli";
-  version = "2.3.14";
+  version = "2.4.1";
 
   src = fetchCrate {
     inherit version;
     crateName = "diesel_cli";
-    hash = "sha256-kf1vVtcgDnO5jK3kpEcfaokBfeWxrHd8vKPMkVY5MHs=";
+    hash = "sha256-lxXdIEiNevjIwhtp/7JsPC58ZaWMOLkjBfmmj+rIh50=";
   };
 
-  cargoHash = "sha256-u+8QUz0o73BYvzx3n/ZbHr0OExPfJNWLhLe1cu59LPs=";
+  cargoHash = "sha256-9lV7uk3X/NkowRcMb0ukXDWDvdKB5G/C9Q0YVgtlKsI=";
 
   nativeBuildInputs = [
     installShellFiles
