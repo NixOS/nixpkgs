@@ -368,6 +368,7 @@
   ./programs/vivid.nix
   ./programs/vlc.nix
   ./programs/vscode.nix
+  ./programs/w3m.nix
   ./programs/wavemon.nix
   ./programs/wayland/dux-shell.nix
   ./programs/wayland/dwl.nix
