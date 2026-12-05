@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-retry";
-  version = "0.9.9.20261122";
+  version = "0.9.9.20261202";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_retry";
     inherit (finalAttrs) version;
-    hash = "sha256-+0bOq4Zpkd6ONjVuCkA/43rdymu1ev0OdmyKkRflTmM=";
+    hash = "sha256-PDQFhEAA+FQ0apir/+kk0MRRgHKs9LDKIxI6UBV4Wp8=";
   };
 
   build-system = [ setuptools ];

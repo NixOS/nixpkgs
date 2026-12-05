@@ -18,18 +18,16 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dynarmic";
-  version = "6.7.0-unstable-2026-05-19";
+  version = "0-unstable-2026-09-26";
 
   src = fetchFromGitHub {
     owner = "azahar-emu";
     repo = "dynarmic";
-    rev = "c5f5b0d7fca772b7d2d4d8ba0975ce8653f4b055";
-    hash = "sha256-ecEVqQHP2pwyqAl1s1HKBxaqSLmfOdcQP2rKbla+RLM=";
+    rev = "a46601580d5512d324104f985b5f0209dc980ddc";
+    hash = "sha256-UbzPwYVt5rafA4ceHcYsQbBqX4HgGfPK1T4WWb10XBQ=";
   };
 
   patches = [
-    # https://github.com/azahar-emu/dynarmic/pull/3
-    ./0001-xbyak-Fix-tests-when-using-newer-versions.patch
   ];
 
   strictDeps = true;
