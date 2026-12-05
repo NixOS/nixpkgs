@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
+  bashNonInteractive,
   docbook_xsl,
   gettext,
   xfce4-exo,
@@ -45,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jHS59xc1GVLFePaWsT+aQrHi5nwKRwKwzzin24cRVPk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     docbook_xsl
     gettext
@@ -58,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of thunar-settings
     xfce4-exo
     gdk-pixbuf
     gtk3
