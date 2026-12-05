@@ -62,6 +62,13 @@ buildPythonPackage (finalAttrs: {
     "jupyterlite-core"
   ];
 
+  postPatch = ''
+    substituteInPlace jupyterlite_sphinx/jupyterlite_sphinx.py \
+      --replace-fail "except subprocess.CalledProcessError:" "except subprocess.CalledProcessError as e:" \
+      --replace-fail "completed_process.stdout" "e.stdout" \
+      --replace-fail "completed_process.stderr" "e.stderr"
+  '';
+
   # upstream has no tests
   doCheck = false;
 
