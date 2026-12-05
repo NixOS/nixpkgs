@@ -3278,6 +3278,25 @@ with haskellLib;
   # including the current one in nixpkgs.
   liquid-fixpoint = dontCheck super.liquid-fixpoint;
 
+  # Parser test expectations for megaparsec >= 9.8.2; the second patch undoes
+  # the first one's change to the "Missing |" test
+  liquidhaskell-boot = appendPatches [
+    (fetchpatch {
+      name = "liquidhaskell-boot-megaparsec-9.8-tests.patch";
+      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/f94a5a8e314409c45ca8cef8b727728b2c548047.patch";
+      relative = "liquidhaskell-boot";
+      includes = [ "tests/Parser.hs" ];
+      hash = "sha256-zz+dzDbtyni7g9ge6xho8GWIGqDxsZMm/XTopvq0zPs=";
+    })
+    (fetchpatch {
+      name = "liquidhaskell-boot-megaparsec-9.8.2-tests.patch";
+      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/8f0200db38dc296850b9d146b1b634645c150317.patch";
+      relative = "liquidhaskell-boot";
+      includes = [ "tests/Parser.hs" ];
+      hash = "sha256-O2kRrm2/NQlhKEGcbMy/Xkd6hSsOKtlVD5EtdFDmPks=";
+    })
+  ] super.liquidhaskell-boot;
+
   # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
   inflections = doJailbreak super.inflections;
 
