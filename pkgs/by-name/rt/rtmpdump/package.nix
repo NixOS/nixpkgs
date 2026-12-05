@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional opensslSupport openssl;
 
+  strictDeps = true;
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--help";
   doInstallCheck = true;
