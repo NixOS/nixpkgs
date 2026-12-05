@@ -125,7 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "2ship2harkinian";
     repo = "2ship2harkinian";
     tag = finalAttrs.version;
-    hash = "sha256-+8c6AolEjM7VDhlNTnMRoQMLze4DssARlHl33nJ1zM8=";
+    hash = "sha256-o/rT4BWq4YFYThyijXM29T9lspZQ07T/3GiSjTXRi24=";
     fetchSubmodules = true;
     deepClone = true;
     postFetch = ''
@@ -133,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
       git branch --show-current > GIT_BRANCH
       git rev-parse --short=7 HEAD > GIT_COMMIT_HASH
       (git describe --tags --abbrev=0 --exact-match HEAD 2>/dev/null || echo "") > GIT_COMMIT_TAG
-      rm -rf .git
+      find "$out" -name .git -exec rm -rf -- {} +
     '';
   };
 
