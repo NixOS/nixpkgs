@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "saiph";
-  version = "3.0.2";
+  version = "3.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "octopize";
     repo = "saiph";
     tag = "saiph-v${finalAttrs.version}";
-    hash = "sha256-x1S9QLPm0/+oWeYxt4RO9gZzh0qMfzRczTotCd6+07s=";
+    hash = "sha256-HshpPthZoN7DxBv9W+897DPGFW6EclDiPB7Ss/UButI=";
   };
 
   build-system = [
