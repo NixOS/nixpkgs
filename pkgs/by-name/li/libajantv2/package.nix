@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtmultimedia
   ];
 
+  strictDeps = true;
+
   dontWrapQtApps = true;
 
   cmakeFlags = [
