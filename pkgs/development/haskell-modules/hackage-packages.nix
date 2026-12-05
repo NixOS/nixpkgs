@@ -146628,8 +146628,6 @@ self: {
       ];
       description = "Source plugin for manipulating circuits in Clash using arrow notation";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -148542,7 +148540,6 @@ self: {
       ];
       description = "a battery-included library for (dataflow) protocols";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -148578,7 +148575,6 @@ self: {
       ];
       description = "Internal support package for clash-protocols; use clash-protocols instead";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -148875,7 +148871,6 @@ self: {
       ];
       description = "VexRiscv CPU core for use in Clash designs";
       license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
