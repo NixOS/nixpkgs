@@ -174,10 +174,6 @@
               "file": "languages-frameworks/hy.section.md"
             },
             {
-              "id": "idris",
-              "file": "languages-frameworks/idris.section.md"
-            },
-            {
               "id": "idris2",
               "file": "languages-frameworks/idris2.section.md"
             },

@@ -1299,6 +1299,8 @@ mapAliases {
   i3lock-pixeled = throw "'i3lock-pixeled' has been unmaintained for several years now."; # Converted to throw 2026-01-24
   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
   icu69 = throw "ICU 69 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
+  idris = throw "'idris' has been removed, as Idris 1 was superseded by Idris 2. Consider using 'idris2' instead."; # Added 2026-12-03
+  idrisPackages = throw "'idrisPackages' has been removed, as Idris 1 was superseded by Idris 2. Consider using 'idris2Packages' instead."; # Added 2026-12-03
   igvm-tooling = throw "'igvm-tooling' has been removed as it is poorly maintained upstream and a dependency has been marked insecure."; # Added 2025-09-03
   ikill = throw "'ikill' has been removed as it was unmaintained upstream"; # Added 2026-11-06
   ikos = throw "ikos has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
