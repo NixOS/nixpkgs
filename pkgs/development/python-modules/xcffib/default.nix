@@ -12,12 +12,12 @@
 
 buildPythonPackage rec {
   pname = "xcffib";
-  version = "1.12.0";
+  version = "1.14.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Q0Ut5QnBJk1bzqS8Alyhv2gnLSQO8m0zQLRuEfY9PUo=";
+    hash = "sha256-GsMtBRp2kbKSLnlg8E5CF2JsGXQsO3ihLLeO2j5uqXc=";
   };
 
   postPatch = ''
