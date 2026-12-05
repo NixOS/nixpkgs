@@ -3,7 +3,7 @@
   lib,
   fetchFromCodeberg,
   fetchFromGitHub,
-  gcc-arm-embedded-13,
+  gcc-arm-embedded-14,
   pkg-config,
   meson,
   ninja,
@@ -18,8 +18,8 @@ let
   libopencm3Src = fetchFromCodeberg {
     owner = "blackmagic-debug";
     repo = "libopencm3";
-    rev = "8a96a9d95a8e5c187a53652540b25a8f4d73a432";
-    hash = "sha256-PylP95hpPeg3rqfelHW9qz+pi/qOP60RfvkurxbkWDs=";
+    rev = "ca9de1f3e13976f94e7fa7fb69cf31d6d73b0589";
+    hash = "sha256-36LOecpBNWBJmBFvCE7yDzrFNFinYBCynK6fN+GOHjY=";
   };
 
   ctxlinkWinc1500Src = fetchFromGitHub {
@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "blackmagic";
-  version = "2.0.0";
+  version = "2.1.0";
   # `git describe --always`
   firmwareVersion = "v${version}";
 
@@ -39,11 +39,11 @@ stdenv.mkDerivation rec {
     owner = "blackmagic-debug";
     repo = "blackmagic";
     rev = firmwareVersion;
-    hash = "sha256-JbPeN0seSkxV2uZ8BvsvjDUBMOyJu2BxqMgNkhLOiFI=";
+    hash = "sha256-8wzwQma4A86AMHfrY+gOpN1itiwgvfpLaDYc3hY203s=";
   };
 
   nativeBuildInputs = [
-    gcc-arm-embedded-13 # fails to build with 14
+    gcc-arm-embedded-14
     pkg-config
     meson
     ninja
