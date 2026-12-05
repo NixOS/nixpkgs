@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
   pname = "gflex";
   version = "0.4.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "jzbz";
     repo = "gflex";
