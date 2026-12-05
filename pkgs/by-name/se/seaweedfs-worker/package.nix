@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/seaweed-worker";
 
-  cargoHash = "sha256-tVmJYbUYv2ivVWPgGMgwgaOSaY0ZqGZvoJZfMUHker8=";
+  cargoHash = "sha256-4sdAnRtorWoPjEKJuYtvpc1vbOV61jRh8bI2pprsvxk=";
 
   env.PROTOC = lib.getExe protobuf;
 
