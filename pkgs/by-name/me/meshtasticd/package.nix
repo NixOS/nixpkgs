@@ -162,6 +162,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "meshtasticd";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

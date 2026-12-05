@@ -145,7 +145,6 @@ turingstdenv.mkDerivation (finalAttrs: {
     mainProgram = "turingdb";
     maintainers = with lib.maintainers; [
       cyrusknopf
-      drupol
       roquess
     ];
   };
