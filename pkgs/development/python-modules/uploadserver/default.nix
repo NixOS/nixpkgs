@@ -10,14 +10,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "uploadserver";
-  version = "6.0.5";
+  version = "6.0.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Densaugeo";
     repo = "uploadserver";
     tag = finalAttrs.version;
-    hash = "sha256-ZsjSjB/o2BEoTtmbNb79k5Ed4MFcvvG+SNgvJbDQudg=";
+    hash = "sha256-opHUbSOz6WyHNkQr17PWRWqn8RBq5H1+qn838XivCXs=";
   };
 
   build-system = [ setuptools ];
