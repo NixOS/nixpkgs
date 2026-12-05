@@ -12,21 +12,32 @@ in
 
 stdenv.mkDerivation {
   pname = "kvmtool";
-  version = "0-unstable-2026-08-06";
+  version = "0-unstable-2026-11-27";
 
   src = fetchgit {
     url = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git";
-    rev = "f67bc0bdae9433a9cfd05e65ea2c1bb6102566d9";
-    hash = "sha256-eVE3lM0Xsv11T9IQ694639rLqvjjaee1Ob60vq3Ho3g=";
+    rev = "4b4aceb1dae7f75c22b53d36a2f021f2a88ebeec";
+    hash = "sha256-qdJiQiUiSpxaIUdpfBIyuqQz+5B8+3JVjBp57F6AbXo=";
   };
 
   patches = [
-    ./strlcpy-glibc-2.38-fix.patch
-    # Fixes FDT_ERR_ALIGNMENT on riscv32; drop once kvmtool has it
+    # Fixes the build with musl, which has no pthread_attr_setaffinity_np; drop once kvmtool has it
     (fetchpatch {
-      name = "align-fdt-staging-buffer.patch";
-      url = "https://lore.kernel.org/kvm/20261028190531.48302-1-mikatammi@gmail.com/raw";
-      hash = "sha256-RO1Ael0mkxIMA4F2pGKkzhhMz3Bq9faL+VSII03S26Q=";
+      name = "set-vcpu-affinity-with-sched-setaffinity.patch";
+      url = "https://lore.kernel.org/kvm/20261130220543.70217-1-mikatammi@gmail.com/raw";
+      hash = "sha256-cKLOYXuXKiwtN9fPKf64kTgYxM7jmpLtErz2XzdMSfw=";
+    })
+    # Fixes messages cut off with musl, whose printf rejects %Lu; drop once kvmtool has it
+    (fetchpatch {
+      name = "use-llu-instead-of-Lu.patch";
+      url = "https://lore.kernel.org/kvm/20261128114931.68152-1-mikatammi@gmail.com/raw";
+      hash = "sha256-KyFX1gz+n5mDG60KKfUvGjiHRpzRiimxWykLjsd34FA=";
+    })
+    # Fixes an unparsable --vcpu-affinity list being ignored; drop once kvmtool has it
+    (fetchpatch {
+      name = "dont-ignore-unparsable-vcpu-affinity.patch";
+      url = "https://lore.kernel.org/kvm/20261130222608.90696-1-mikatammi@gmail.com/raw";
+      hash = "sha256-OdFylL56Eqx7w/J3nHCUHvEMKtCX0EXmyitABn56xOs=";
     })
   ];
 
