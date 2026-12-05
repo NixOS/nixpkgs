@@ -277,8 +277,11 @@ let
       enableParallelBuilding = true;
 
       doCheck = true;
+      checkFlags = [ "VERBOSE_FAILURE_PROGRESS=1" ];
+      checkTarget = "test"; # avoids setup.sh setting VERBOSE=y
       preCheck = ''
         patchShebangs util
+        export HARNESS_JOBS=''${enableParallelChecking:+$NIX_BUILD_CORES}
       '';
 
       __darwinAllowLocalNetworking = true;
@@ -532,6 +535,24 @@ in
         else
           ./3.5/use-etc-ssl-certs.patch
       )
+
+      # https://openssl-library.org/news/vulnerabilities/#2026
+      # https://github.com/openssl/openssl/releases/tag/openssl-3.5.10
+      ./3.6/CVE-2026-35190.patch
+      ./3.6/CVE-2026-84785.patch
+      ./3.6/CVE-2026-84786.patch
+      ./3.6/CVE-2026-88822.patch
+      ./3.6/CVE-2026-88823.patch
+      ./3.6/CVE-2026-95691.patch
+      ./3.6/CVE-2026-95692.patch
+      ./3.6/CVE-2026-107493.patch
+      ./3.6/CVE-2026-107494.patch
+      ./3.6/CVE-2026-107496.patch
+      ./3.6/CVE-2026-120666.patch
+      ./3.6/CVE-2026-120667-prep.patch
+      ./3.6/CVE-2026-120667.patch
+      ./3.6/CVE-2026-121482.patch
+      ./3.6/CVE-2026-124709.patch
     ];
 
     withDocs = true;
