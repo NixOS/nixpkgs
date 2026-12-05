@@ -11,6 +11,7 @@
   popt,
   nixosTests,
   libargon2,
+  testers,
   withInternalArgon2 ? false,
 
   # Programs enabled by default upstream are implicitly enabled unless
@@ -53,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     # O_DIRECT is filesystem dependent and fails in a sandbox (on tmpfs)
     # and on several filesystem types (btrfs, zfs) without sandboxing.
     # Remove it, see discussion in #46151
-    substituteInPlace tests/unit-utils-io.c --replace "| O_DIRECT" ""
+    substituteInPlace tests/unit-utils-io.c --replace-fail "| O_DIRECT" ""
   '';
 
   env = lib.optionalAttrs (stdenv.cc.isGNU && !stdenv.hostPlatform.isStatic) {
@@ -90,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional (!withInternalArgon2) libargon2;
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   # The test [7] header backup in compat-test fails with a mysterious
@@ -104,8 +107,11 @@ stdenv.mkDerivation (finalAttrs: {
           lib.filterAttrs (name: _value: lib.hasPrefix "luks" name) nixosTests.installer
         )
       );
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
@@ -118,5 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     platforms = with lib.platforms; linux;
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "cryptsetup_project" finalAttrs.version;
+    pkgConfigModules = [ "libcryptsetup" ];
   };
 })
