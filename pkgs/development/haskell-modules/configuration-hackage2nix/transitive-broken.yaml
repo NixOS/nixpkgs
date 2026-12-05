@@ -458,9 +458,6 @@ dont-distribute-packages:
  - claferIG
  - claferwiki
  - clash
- - clash-protocols
- - clash-protocols-base
- - clash-vexriscv
  - classify-frog
  - classy-effects
  - classy-effects-th
