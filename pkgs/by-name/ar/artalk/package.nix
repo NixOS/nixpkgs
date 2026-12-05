@@ -24,6 +24,13 @@ buildGoModule (finalAttrs: {
     hash = "sha256-4usppJGMfKRChSfDcXgouXtHiwaO+xNwyt9aIvpRjN4=";
   };
 
+  patches = [
+    # Not yet fixed upstream; https://osv.dev/vulnerability/CVE-2026-142327
+    ./CVE-2026-142327.patch
+    # Not yet fixed upstream; https://osv.dev/vulnerability/CVE-2026-142314
+    ./CVE-2026-142314.patch
+  ];
+
   vendorHash = "sha256-xSIkJKlWGbdBlez7jPaoeHuYbyO+2237sZ/yxjUcHf8=";
 
   ldflags = [
