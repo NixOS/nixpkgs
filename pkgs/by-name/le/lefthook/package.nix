@@ -8,13 +8,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "lefthook";
-  version = "2.2.3";
+  version = "2.2.4";
 
   src = fetchFromGitHub {
     owner = "evilmartians";
     repo = "lefthook";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-MrgCby1di9tX/AtPGSldLRE+24/+fnaW7+RpKWL/mTo=";
+    hash = "sha256-r/dtLo6m9dRyPoW89OY6NozxEBpDeYi12W/jeOAo25E=";
   };
 
   vendorHash = "sha256-lDcj2IxAN26+KFLyCinfqvdIr96X9OBU7UsRdf6mQ7w=";
