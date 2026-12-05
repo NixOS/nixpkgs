@@ -31,11 +31,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rosegarden";
-  version = "26.06";
+  version = "26.12";
 
   src = fetchurl {
     url = "mirror://sourceforge/rosegarden/rosegarden-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-ddnwHGqkbRoIwawp7jdeSqsdzbZw+3IwqeacCUWNO9k=";
+    sha256 = "sha256-QvPFPM0CKC/3uoojKgAwnerMzkAlNbEgntnTTW6LAtc=";
   };
 
   postPhase = ''
