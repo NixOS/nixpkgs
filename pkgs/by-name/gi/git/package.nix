@@ -3,6 +3,7 @@
   lib,
   stdenv,
   buildPackages,
+  autoconf,
   curl,
   openssl,
   zlib-ng,
@@ -66,7 +67,6 @@ assert svnSupport -> perlSupport;
 assert withBreakingChanges -> rustSupport;
 
 let
-  version = "2.56.1";
   svn = subversionClient.override { perlBindings = perlSupport; };
   gitwebPerlLibs = with perlPackages; [
     CGI
@@ -103,16 +103,16 @@ stdenv.mkDerivation (finalAttrs: {
     + lib.optionalString (
       !svnSupport && !guiSupport && !sendEmailSupport && !withManual && !pythonSupport && !withpcre2
     ) "-minimal";
-  inherit version;
+  version = "2.56.1";
 
   src = fetchurl {
     url =
-      if lib.strings.hasInfix "-rc" version then
+      if lib.strings.hasInfix "-rc" finalAttrs.version then
         "https://www.kernel.org/pub/software/scm/git/testing/git-${
-          builtins.replaceStrings [ "-" ] [ "." ] version
+          builtins.replaceStrings [ "-" ] [ "." ] finalAttrs.version
         }.tar.xz"
       else
-        "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+        "https://www.kernel.org/pub/software/scm/git/git-${finalAttrs.version}.tar.xz";
     hash = "sha256-8LC/iSZLm9LhxkA2PnUpZDmJ2nYoFgBHPFB0XNNKYH8=";
   };
 
@@ -122,6 +122,23 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
   enableParallelInstalling = true;
+
+  # Release tarballs contain a pre-generated configure script, but if `src` has
+  # been overridden (e.g. to build from Git's own Git repository), the
+  # configure script won't exist yet.
+  #
+  # Normally in Nixpkgs, we'd just add autoreconfHook as a build input, and
+  # that would (re)generate the script.  That's not sufficient here, as Git's
+  # Makefile recipe does some additional work.  By the time we've reimplemented
+  # that work in a preAutoreconfHook, we might as well just have used `make`
+  # anyway.
+  #
+  # When `make` gets called in the build and check phases, it's populated with
+  # a selection of extra flags and arguments.  They're not necessary here, so
+  # they're omitted for simplicity.
+  preConfigure = ''
+    make configure
+  '';
 
   patches = [
     # This patch does two things: (1) use the right name for `docbook2texi',
@@ -163,6 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    autoconf
     deterministic-host-uname
     gettext
     perlPackages.perl
@@ -643,7 +661,7 @@ stdenv.mkDerivation (finalAttrs: {
       git-svn-version = testers.testVersion {
         package = finalAttrs.finalPackage;
         command = "git svn --version";
-        version = "git-svn version ${version}";
+        version = "git-svn version ${finalAttrs.version}";
       };
     }
     // tests.fetchgit;
@@ -664,7 +682,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://git-scm.com/";
     description = "Distributed version control system";
     license = lib.licenses.gpl2Only;
-    changelog = "https://github.com/git/git/blob/v${version}/Documentation/RelNotes/${version}.adoc";
+    changelog = "https://github.com/git/git/blob/v${finalAttrs.version}/Documentation/RelNotes/${finalAttrs.version}.adoc";
 
     longDescription = ''
       Git, a popular distributed version control system designed to
