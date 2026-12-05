@@ -23,6 +23,8 @@
   libxkbfile,
   wrapGAppsHook3,
   glib,
+  # ERROR: Problem encountered: bubblewrap sandbox is not supported on loongarch64
+  enableBubblewrap ? !stdenv.hostPlatform.isLoongArch64,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -82,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs install-scripts/meson_install_schemas.py
     sed "s|/usr/share|/run/current-system/sw/share|g" -i ./schemas/* # NOTE: unless this causes a circular dependency, we could link it to cinnamon/share/cinnamon
   '';
+
+  mesonFlags = [
+    (lib.mesonEnable "bubblewrap" enableBubblewrap)
+  ];
 
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-desktop";
