@@ -130,6 +130,8 @@ stdenv.mkDerivation (finalAttrs: {
     HOST_PATH=$out/bin:$HOST_PATH patchShebangs --host $out/share/zsh/*/functions
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Z shell";
     longDescription = ''
