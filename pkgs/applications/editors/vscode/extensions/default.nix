@@ -2082,6 +2082,8 @@ let
 
       Google.gemini-cli-vscode-ide-companion = callPackage ./Google.gemini-cli-vscode-ide-companion { };
 
+      google.selinux-policy-languages = callPackage ./google.selinux-policy-languages { };
+
       gplane.wasm-language-tools = callPackage ./gplane.wasm-language-tools { };
 
       grafana.grafana-alloy = buildVscodeMarketplaceExtension {
