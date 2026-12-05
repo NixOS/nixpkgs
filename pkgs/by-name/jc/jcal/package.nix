@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Jalali calendar is a small and portable free software library to manipulate date and time in Jalali calendar system";
     homepage = "http://nongnu.org/jcal/";
     license = lib.licenses.gpl3;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     platforms = lib.platforms.all;
   };
 })
