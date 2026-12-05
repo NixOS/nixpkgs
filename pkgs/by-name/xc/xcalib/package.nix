@@ -8,27 +8,19 @@
   libxxf86vm,
   libxrandr,
   samurai,
-  fetchpatch,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xcalib";
-  version = "0.11";
+  version = "0.12";
 
   src = fetchFromCodeberg {
     owner = "OpenICC";
     repo = "xcalib";
     tag = finalAttrs.version;
-    hash = "sha256-o0pizV4Qrb9wfVKVNH2Ifb9tr7N7iveVHQB39WVCl8w=";
+    hash = "sha256-7b31BV+n9gBYOHR2Dzaocb3AUDvOlDp7brEM1d0IN8c=";
   };
-
-  patches = [
-    # bump min cmake to v3.5
-    (fetchpatch {
-      url = "https://codeberg.org/OpenICC/xcalib/commit/e8566ead8c043b5f0003c3613b91deab6430eac8.patch";
-      hash = "sha256-gZc4itfsP5T68ZucdYJWJ4sL11xFaw5ePABsmEYHxrU=";
-    })
-  ];
 
   nativeBuildInputs = [
     cmake
@@ -41,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
     libxrandr
     samurai
   ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     inherit (finalAttrs.src.meta) homepage;
