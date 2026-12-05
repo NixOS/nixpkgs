@@ -10,6 +10,7 @@
   python3,
   serd,
   zix,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -43,6 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     zix
   ];
 
+  strictDeps = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   doCheck = true;
 
   meta = {
@@ -54,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "sord-0" ];
   };
 })
