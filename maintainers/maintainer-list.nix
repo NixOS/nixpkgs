@@ -7881,6 +7881,11 @@
     githubId = 349909;
     name = "David Percy";
   };
+  DPS0340 = {
+    name = "Jiho Lee";
+    github = "DPS0340";
+    githubId = 32592965;
+  };
   dr460nf1r3 = {
     email = "root@dr460nf1r3.org";
     github = "dr460nf1r3";
