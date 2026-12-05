@@ -498,11 +498,11 @@
     "vendorHash": "sha256-nfGvGaNcP6S//nOnXKVsjJrezKxVX+iTiGyN5q4ve78="
   },
   "hashicorp_aws": {
-    "hash": "sha256-PexTH/1qdu+Qu7hwCJh2Fy71eCqOu9tXoQHJMSkiQn0=",
+    "hash": "sha256-LM+3UT9sYDURoWBnzzjVm/xcgkgentkSGOhOcB/SfCA=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
     "owner": "hashicorp",
     "repo": "terraform-provider-aws",
-    "rev": "v6.74.0",
+    "rev": "v6.75.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-iYTTeHpAtr4OIpeyFpJ+n8Wi9RdIXx20ZlGjHduS/7Q="
   },
