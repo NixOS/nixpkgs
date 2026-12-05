@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tp-auto-kbbl";
-  version = "0.1.5";
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "saibotd";
     repo = "tp-auto-kbbl";
     rev = finalAttrs.version;
-    hash = "sha256-fhBCsOjaQH2tRsBjMGiDmZSIkAgEVxxywVp8/0uAaTU=";
+    hash = "sha256-3IGuL+VOMjtIhpROP47yYMvfBb9XjimRrhypTnCGUgw=";
   };
 
-  cargoHash = "sha256-Ptc4m+99YknHY28DR5WHt/JG9tgUOcbz/TezUkezmS8=";
+  cargoHash = "sha256-4fJqPxU6KrMn9aVlNhXphf5YlFDByEKUqJbVyxNXJyQ=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
