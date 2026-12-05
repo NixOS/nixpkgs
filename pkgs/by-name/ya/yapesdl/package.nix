@@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vCScQmkODKZKbvrauuR9WNTjjKEvlomfzB0QifHxSVs=";
   };
 
+  # The Xcode resources directory yapeSDL clashes with the yapesdl binary on
+  # case-insensitive file systems; the Makefile build doesn't use it
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    rm -r yapeSDL
+  '';
+
   nativeBuildInputs = [
     SDL2
     pkg-config
@@ -50,6 +56,5 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "yapesdl";
     maintainers = [ ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
