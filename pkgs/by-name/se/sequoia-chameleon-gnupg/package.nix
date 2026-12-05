@@ -83,7 +83,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Sequoia's reimplementation of the GnuPG interface";
     homepage = "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg";
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ nickcao ];
+    maintainers = with lib.maintainers; [
+      nickcao
+      anish
+    ];
     mainProgram = "gpg-sq";
   };
 })
