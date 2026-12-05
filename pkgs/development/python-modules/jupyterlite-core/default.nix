@@ -37,6 +37,13 @@ buildPythonPackage (finalAttrs: {
     pycparser
   ];
 
+  postPatch = ''
+    substituteInPlace jupyterlite_core/addons/base.py \
+      --replace-fail "import shutil" "import shutil, stat" \
+      --replace-fail "self.maybe_timestamp(dest)" \
+        "[os.chmod(p, p.stat().st_mode | stat.S_IWUSR) for p in ([dest, *dest.rglob('*')] if dest.is_dir() else [dest])]; self.maybe_timestamp(dest)"
+  '';
+
   # upstream has no tests
   doCheck = false;
 
