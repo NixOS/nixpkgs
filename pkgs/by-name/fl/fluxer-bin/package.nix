@@ -4,20 +4,21 @@
   fetchurl,
   appimageTools,
   imagemagick,
+  makeWrapper,
 }:
 
 let
   pname = "fluxer-bin";
-  version = "2026.1120.163638";
+  version = "2026.1129.234430";
 
   sources = {
     x86_64-linux = {
       arch = "x64";
-      hash = "sha256-SE/3fd9RWGVD2ZED0S69YOWinjGWFTunH6gYbM6AjLY=";
+      hash = "sha256-L+bYcxYtV4DW4oxSoj3xkVfcfyJnyL8XyfYilrmiNjw=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-RXHlw0I4cCkH26UPGKcanfdRSS1zRMDp3YyjaLDzq3w=";
+      hash = "sha256-CoH/E8AgqNyp6lOm6qkrb3+dCN/ngTL7rdnxmOLR4EQ=";
     };
   };
 
@@ -38,7 +39,10 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
-  nativeBuildInputs = [ imagemagick ];
+  nativeBuildInputs = [
+    imagemagick
+    makeWrapper
+  ];
 
   extraPkgs =
     pkgs: with pkgs; [
@@ -55,6 +59,9 @@ appimageTools.wrapType2 {
   '';
 
   extraInstallCommands = ''
+    wrapProgram $out/bin/${pname} \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
+
     install -Dm444 ${appimageContents}/${desktopName}.desktop -t $out/share/applications
 
     substituteInPlace $out/share/applications/${desktopName}.desktop \
