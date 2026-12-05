@@ -12322,6 +12322,12 @@
     githubId = 12761234;
     name = "Ida Bzowska";
   };
+  idebeijer = {
+    name = "Igor de Beijer";
+    email = "hi+nix@idebeijer.com";
+    github = "idebeijer";
+    githubId = 71566757;
+  };
   idkdontaskm3 = {
     name = "idkdontaskm3";
     email = "idkdontaskm3@proton.me";
