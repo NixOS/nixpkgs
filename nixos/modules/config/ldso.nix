@@ -7,17 +7,37 @@
 
 let
   inherit (lib)
-    last
-    splitString
+    concatLines
     mkOption
     types
     optionals
     ;
 
   libDir = pkgs.stdenv.hostPlatform.libDir;
-  ldsoBasename = builtins.unsafeDiscardStringContext (
-    last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker)
-  );
+
+  ldsoRules =
+    path: target:
+    if isNull target then
+      [ "r ${path} - - - - -" ]
+    else
+      [
+        "d ${dirOf path} 0755 root root - -"
+        "L+ ${path} - - - - ${target}"
+      ];
+
+  # bintools-wrapper's dynamicLinker can be a shell glob (musl, and glibc on arm, power64, riscv and loongarch).
+  ldsoTmpfiles =
+    pkgs.runCommand "ldso-tmpfiles"
+      {
+        __structuredAttrs = true;
+        rules = concatLines (ldsoRules "/${libDir}/@ldso@" config.environment.ldso);
+      }
+      ''
+        ldso=$(basename "$(< ${pkgs.stdenv.cc.bintools}/nix-support/dynamic-linker)")
+        mkdir -p $out/lib/tmpfiles.d
+        printf '%s' "$rules" > $out/lib/tmpfiles.d/ldso.conf
+        substituteInPlace $out/lib/tmpfiles.d/ldso.conf --subst-var ldso
+      '';
 
   # Hard-code to avoid creating another instance of nixpkgs. Also avoids eval errors in some cases.
   libDir32 = "lib"; # pkgs.pkgsi686Linux.stdenv.hostPlatform.libDir
@@ -52,29 +72,11 @@ in
       }
     ];
 
-    systemd.tmpfiles.rules =
-      (
-        if isNull config.environment.ldso then
-          [
-            "r /${libDir}/${ldsoBasename} - - - - -"
-          ]
-        else
-          [
-            "d /${libDir} 0755 root root - -"
-            "L+ /${libDir}/${ldsoBasename} - - - - ${config.environment.ldso}"
-          ]
-      )
-      ++ optionals pkgs.stdenv.hostPlatform.isx86_64 (
-        if isNull config.environment.ldso32 then
-          [
-            "r /${libDir32}/${ldsoBasename32} - - - - -"
-          ]
-        else
-          [
-            "d /${libDir32} 0755 root root - -"
-            "L+ /${libDir32}/${ldsoBasename32} - - - - ${config.environment.ldso32}"
-          ]
-      );
+    systemd.tmpfiles.packages = [ ldsoTmpfiles ];
+
+    systemd.tmpfiles.rules = optionals pkgs.stdenv.hostPlatform.isx86_64 (
+      ldsoRules "/${libDir32}/${ldsoBasename32}" config.environment.ldso32
+    );
   };
 
   meta.maintainers = with lib.maintainers; [ tejing ];
