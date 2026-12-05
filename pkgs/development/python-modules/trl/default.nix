@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trl";
-  version = "1.18.2";
+  version = "1.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "trl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VRABwKwCyy4C7NrkpYu5qPlz5aRmSc/wGq3AFtO6w34=";
+    hash = "sha256-QX8lVDsnSADNsLZlZ3Euwj8X4BiwSvHHRIYu6te032o=";
   };
 
   build-system = [ setuptools ];
