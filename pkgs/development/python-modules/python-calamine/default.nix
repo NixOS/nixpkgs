@@ -13,19 +13,19 @@
 
 buildPythonPackage rec {
   pname = "python-calamine";
-  version = "0.8.3";
+  version = "0.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dimastbk";
     repo = "python-calamine";
     tag = "v${version}";
-    hash = "sha256-7P75jGsBMfdC6AusyRTdOx0NA3kadReacLUm9tY551g=";
+    hash = "sha256-QIvJsnmILAa/7974yXMuq35f0XUv+VZLcVhvm81GgKg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-ESp1ig2IQqN3TOcAMQ1vHCeeJMuj3cYs0O+8w8NA/2k=";
+    hash = "sha256-+2ibQZXQE3cRcvvgl4uhxy/b6tiQzJdO7RsuhjOy7hY=";
   };
 
   buildInputs = [ libiconv ];
