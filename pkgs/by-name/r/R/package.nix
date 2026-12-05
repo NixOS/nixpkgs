@@ -165,10 +165,10 @@ stdenv.mkDerivation (finalAttrs: {
   # Absolute paths, so that R CMD INSTALL finds these tools in R's closure at run time.
   preConfigure = ''
     configureFlags+=(
-      AR=$(type -p ar)
-      CC=$(type -p cc)
-      CXX=$(type -p c++)
-      RANLIB=$(type -p ranlib)
+      AR=$(type -p $AR)
+      CC=$(type -p $CC)
+      CXX=$(type -p $CXX)
+      RANLIB=$(type -p $RANLIB)
     )
     echo >>etc/Renviron.in 'TCLLIBPATH="${tk}/lib ''${TCLLIBPATH}"'
     echo >>etc/Renviron.in 'TZDIR=${tzdata}/share/zoneinfo'
