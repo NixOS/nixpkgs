@@ -22347,7 +22347,7 @@
   nyabinary = {
     name = "Niko Cantero";
     email = "nyanbinary@keemail.me";
-    matrix = "@niko:conduit.rs";
+    matrix = "@niko:nyanbinary.rs";
     github = "nyabinary";
     githubId = 97130632;
   };
