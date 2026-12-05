@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xed";
-  version = "2026.07.15";
+  version = "2026.11.29";
 
   src = fetchFromGitHub {
     owner = "intelxed";
     repo = "xed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YpBDSkRKgL7KNpN9fLTiho4T6ntTV/4iK9EvXYckqvA=";
+    hash = "sha256-oJ9KqX8aMumh8NNrkSwZk/2fctO8ByEefvqtBst8Q/c=";
   };
 
   postPatch = ''
