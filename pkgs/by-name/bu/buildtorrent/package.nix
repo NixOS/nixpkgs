@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Simple commandline torrent creator";
     homepage = "https://mathr.co.uk/blog/torrent.html";
     license = lib.licenses.gpl3Plus;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     platforms = lib.platforms.all;
     mainProgram = "buildtorrent";
   };
