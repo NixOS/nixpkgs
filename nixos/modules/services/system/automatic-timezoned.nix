@@ -72,6 +72,7 @@ in
 
     services.geoclue2 = {
       enable = true;
+      whitelistedAgents = lib.mkOptionDefault [ "geoclue-demo-agent" ];
       appConfig.automatic-timezoned = {
         isAllowed = true;
         isSystem = true;
