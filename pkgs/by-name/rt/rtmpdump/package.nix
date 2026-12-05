@@ -37,12 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
-  preBuild = ''
-    makeFlagsArray+=(CC="$CC")
-  '';
-
   makeFlags = [
     "prefix=$(out)"
+    "CC:=$(CC)"
     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
   ]
   ++ lib.optional gnutlsSupport "CRYPTO=GNUTLS"
@@ -83,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
     package = finalAttrs.finalPackage;
     versionCheck = true;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Toolkit for RTMP streams";
