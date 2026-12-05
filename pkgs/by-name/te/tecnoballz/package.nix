@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf,
   automake,
+  pkg-config,
   SDL,
   SDL_mixer,
   SDL_image,
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf
     automake
+    pkg-config
   ];
 
   buildInputs = [
@@ -35,6 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
     libmikmod
     tinyxml
   ];
+
+  # The data directory src/TecnoballZ clashes with the tecnoballz binary on
+  # case-insensitive file systems, so build it under another name
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace src/Makefile.am \
+      --replace-fail "games_PROGRAMS = tecnoballz" "games_PROGRAMS = tecnoballz-bin"
+    sed -i 's/^tecnoballz_/tecnoballz_bin_/' src/Makefile.am
+  '';
 
   preConfigure = ''
     ./bootstrap
@@ -47,6 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Otherwise it will try to write in /var/games at install time
     "scoredir=$(TMPDIR)"
   ];
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mv $out/bin/tecnoballz-bin $out/bin/tecnoballz
+  '';
 
   passthru.updateScript = unstableGitUpdater { };
 
@@ -65,6 +79,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
