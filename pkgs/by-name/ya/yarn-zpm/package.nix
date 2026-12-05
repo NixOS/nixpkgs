@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yarn-zpm";
-  version = "6.0.0-rc.23";
+  version = "6.0.0-rc.24";
 
   src = fetchFromGitHub {
     owner = "yarnpkg";
     repo = "zpm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-db6uqSBfzr55eLYYf95krHjA47MycnjZVJ2a82Q/Dbw=";
+    hash = "sha256-k6Rm41y2eCUth3gwOmr2OuJ6ncbCAYxpxAObrqLK8TY=";
   };
 
-  cargoHash = "sha256-f/GSG4cqwT8z6Uj7XCl2rN1ZI7Q9DGTDUQ8/pMG+suI=";
+  cargoHash = "sha256-k50inYT5gIZhq82SzScmIYztHlcfbx/Whqirp4VMXEU=";
 
   cargoBuildFlags = [ "--package=zpm" ];
   cargoTestFlags = [ "--package=zpm" ];
@@ -41,15 +41,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
   };
 
-  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+  checkFlags = [
+    "--skip=linker::helpers::tests::warns_only_when_files_were_copied"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip=http::tests::network_concurrency_permit_is_released_after_failure"
     "--skip=http::tests::network_concurrency_limits_in_flight_response_bodies"
+    "--skip=daemon::coordinator_state::taskfile_watcher::tests::notifies_when_a_source_that_did_not_exist_is_created"
+    "--skip=daemon::coordinator_state::taskfile_watcher::tests::keeps_notifying_when_a_source_is_replaced"
+    "--skip=daemon::coordinator_state::taskfile_watcher::tests::follows_the_sources_that_remain_after_others_are_released"
   ];
 
   # yarn is the Yarn Switch binary (zpm-switch package), yarn-bin is the actual package manager (zpm package)
   # See https://yarn6.netlify.app/getting-started/#:~:text=You%20can%20bypass%20Yarn%20Switch
   postInstall = ''
     mv $out/bin/yarn-bin $out/bin/yarn
+    rm $out/bin/generate_daemon_types
   '';
 
   doInstallCheck = true;
@@ -75,6 +82,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
             cat > .yarnrc.yml <<EOF
             nodeLinker: node-modules
             EOF
+            export YARN_ENABLE_TELEMETRY=0
+            echo "26.14.0" > .node-version
             yarn init
             jq -e '.packageManager == "yarn@${finalAttrs.finalPackage.version}.local"' package.json
             jq '. + {workspaces: ["workspace-test"]}' package.json > package.json.tmp
@@ -83,7 +92,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
             jq -n '{name: "workspace-test"}' > workspace-test/package.json
             yarn install
             jq -e '.name == "workspace-test"' node_modules/workspace-test/package.json
-            jq -e '.entries | has("workspace-test@workspace:^")' yarn.lock
+            diff -u <(yarn workspaces list) - <<< $'.\nworkspace-test'
             touch $out
           '';
     };

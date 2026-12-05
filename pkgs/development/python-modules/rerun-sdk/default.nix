@@ -144,6 +144,7 @@ buildPythonPackage {
     # ConnectionError: Connection: connecting to server: transport error
     "test_batch_shape"
     "test_catalog_client_accepts_http_url"
+    "test_default_storage_directory"
     "test_isolated_streams"
     "test_roundtrip_parity"
     "test_send_dataframe_roundtrip"
@@ -206,6 +207,7 @@ buildPythonPackage {
     # not on `sys.path` as `scripts/ci` has no `__init__.py`.
     "scripts/ci/check_test_targets_test.py"
     "scripts/ci/mdlint_test.py"
+    "scripts/ci/test_numpy1.py"
 
     # "fixture 'benchmark' not found"
     "tests/python/log_benchmark/test_log_benchmark.py"

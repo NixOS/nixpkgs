@@ -7,6 +7,7 @@
   vulkan-headers,
   SDL2,
   SDL2_ttf,
+  sdl3,
   ffmpeg,
   libopus,
   libplacebo,
@@ -22,6 +23,15 @@
   nix-update-script,
 }:
 
+let
+  # matches upstream, so capturing the keyboard also captures system shortcuts
+  SDL2' =
+    if stdenv.hostPlatform.isDarwin then
+      SDL2.override { sdl3 = sdl3.override { extraDefines.SDL_MAC_NO_SANDBOX = "1"; }; }
+    else
+      SDL2;
+  SDL2_ttf' = SDL2_ttf.override { SDL2 = SDL2'; };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight-qt";
   version = "6.2.0";
@@ -48,8 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    SDL2
-    SDL2_ttf
+    SDL2'
+    SDL2_ttf'
     ffmpeg
     libopus
     libplacebo

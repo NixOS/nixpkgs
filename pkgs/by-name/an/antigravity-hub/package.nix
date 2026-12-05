@@ -196,6 +196,9 @@ stdenv.mkDerivation (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = lib.attrNames sources;
     mainProgram = "antigravity";
-    maintainers = with lib.maintainers; [ BohdanTkachenko ];
+    maintainers = with lib.maintainers; [
+      BohdanTkachenko
+      malix
+    ];
   };
 })
