@@ -10,6 +10,7 @@
   fuse3,
   glib,
   libseccomp,
+  bashNonInteractive,
   json-glib,
   libtpms,
   unixtools,
@@ -69,7 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     fuse3
     libseccomp
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+    bashNonInteractive
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--localstatedir=/var"
@@ -113,6 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.tests = { inherit (nixosTests) systemd-cryptenroll; };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Libtpms-based TPM emulator";
