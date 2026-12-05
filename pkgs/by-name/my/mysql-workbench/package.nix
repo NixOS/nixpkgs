@@ -96,6 +96,15 @@ stdenv.mkDerivation (finalAttrs: {
 
     patchShebangs tools/get_wb_version.sh
 
+    # Python 3.13 removed pipes. Its quote function was an alias for shlex.quote.
+    substituteInPlace plugins/wb.admin/backend/wb_server_management.py \
+      --replace-fail 'import pipes' 'import shlex' \
+      --replace-fail 'pipes.quote' 'shlex.quote'
+
+    # Numeric formatting needs a decimal point, which the built-in C locale provides.
+    substituteInPlace library/base/base/string_utilities.h \
+      --replace-fail 'engLocale = "en_US.UTF-8";' 'engLocale = "C";'
+
     # Fix error: array subscript 1 is outside array bounds of 'bec::NodeId [1]' [-Werror=array-bounds=]
     # At /frontend/linux/workbench/overview_panel.cpp:1318:35
     substituteInPlace frontend/linux/workbench/overview_panel.cpp \
