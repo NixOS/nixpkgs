@@ -43,7 +43,7 @@ in
       default = { };
       description = ''
         Environment variables for configuring lk-jwt-service.
-        The values in this option will end up in the world-readable nix store. For secret values use the `_FILE` alternatives and specify them using `credentials` or `environmentFile`.
+        The values in this option will end up in the world-readable nix store. For secret values use the `_FILE` alternatives and specify them using `credentials` or use `environmentFile`.
         Variables in `credentials` take precedence over ones here.
 
         See <https://github.com/element-hq/lk-jwt-service/blob/main/docs/configuration.md> for available variables.
@@ -54,7 +54,7 @@ in
       type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.str; };
       default = { };
       example = {
-        LIVEKIT_KEY_FILE = "lk-jwt-service.livekit-key-file";
+        LIVEKIT_KEY_FILE = "lk-jwt-service.livekit-key";
         LIVEKIT_AS_REGISTRATION_FILE = "/run/secrets/lk-jwt-service_as_registration";
       };
       description = ''
