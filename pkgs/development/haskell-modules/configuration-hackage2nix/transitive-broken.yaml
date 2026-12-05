@@ -2950,7 +2950,6 @@ dont-distribute-packages:
  - restricted-workers
  - rethinkdb-model
  - rethinkdb-wereHamster
- - retroclash-sim
  - rewrite
  - rewriting
  - rex
