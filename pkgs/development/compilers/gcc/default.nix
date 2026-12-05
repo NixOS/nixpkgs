@@ -410,6 +410,10 @@ pipe
             !(targetPlatform.isLinux && targetPlatform.isx86_64 && targetPlatform.libc == "glibc")
           ) "shadowstack"
           ++ optional (!(targetPlatform.isLinux && targetPlatform.isAarch64)) "pacret"
+          ++ optionals (targetPlatform.isMsp430) [
+            "fortify"
+            "fortify3"
+          ]
           ++ optionals langFortran [
             "fortify"
             "format"

@@ -5,6 +5,7 @@
   libcCross,
   threadsCross,
   hostIsTarget,
+  targetPlatform,
 }:
 
 {
@@ -13,11 +14,13 @@
   # ({C,CXX,LD}FLAGS_FOR_{BUILD,TARGET}, etc...) at some point.
   EXTRA_FLAGS_FOR_TARGET =
     let
+      # This is quite hardcoded for msp430, if there is better way be my guest.
+      optFlag = if targetPlatform.isMsp430 then "-Os" else "-O2";
       mkFlags =
         dep:
         lib.optionals (!hostIsTarget && dep != null) (
           [
-            "-O2 -idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
+            "${optFlag} -idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
           ]
           ++ lib.optionals (!withoutTargetLibc) [
             "-B${lib.getLib dep}${dep.libdir or "/lib"}"
