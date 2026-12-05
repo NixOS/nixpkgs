@@ -1,5 +1,6 @@
 {
   gccStdenv,
+  buildPackages,
   fetchFromGitHub,
   fetchurl,
   fetchpatch2,
@@ -28,6 +29,7 @@
   nix-update-script,
   testers,
   justbuild,
+  pkgsCross,
 }:
 let
   stdenv = gccStdenv;
@@ -84,11 +86,17 @@ stdenv.mkDerivation rec {
     python3
   ];
 
+  env = lib.optionalAttrs (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) {
+    EXISTING_JUST = lib.getExe buildPackages.justbuild;
+  };
+
   postPatch = ''
     patchShebangs --build bin/just-mr.py bin/parallel-bootstrap-traverser.py
-    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf}"' etc/repos.in.json > etc/repos.in.json.patched
+    substituteInPlace rules/CC/pkgconfig/EXPRESSIONS --replace-fail '"pkg-config"' "\"$PKG_CONFIG\""
+    # These paths only provide protoc, grpc_cpp_plugin and .proto files, not the libraries to link.
+    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${buildPackages.protobuf}"' etc/repos.in.json > etc/repos.in.json.patched
     mv etc/repos.in.json.patched etc/repos.in.json
-    jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${grpc}"' etc/repos.in.json > etc/repos.in.json.patched
+    jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${buildPackages.grpc}"' etc/repos.in.json > etc/repos.in.json.patched
     mv etc/repos.in.json.patched etc/repos.in.json
     jq '.unknown.PATH = []' etc/toolchain/CC/TARGETS > etc/toolchain/CC/TARGETS.patched
     mv etc/toolchain/CC/TARGETS.patched etc/toolchain/CC/TARGETS
@@ -100,6 +108,10 @@ stdenv.mkDerivation rec {
   /*
     The build phase follows the bootstrap procedure that is explained in
     https://github.com/just-buildsystem/justbuild/blob/master/INSTALL.md
+
+    Bootstrapping runs the just binaries it builds. When the build platform
+    cannot run them, the just from buildPackages builds just and just-mr
+    instead.
 
     The bootstrap of the just binary depends on two proto libraries, which are
     supplied as external distfiles.
@@ -134,13 +146,20 @@ stdenv.mkDerivation rec {
     # Bootstrap just
     export PACKAGE=YES
     export NON_LOCAL_DEPS='[ "google_apis", "bazel_remote_apis" ]'
-    export JUST_BUILD_CONF=`echo $PATH | jq -R '{ ENV: { PATH: . }, "ADD_CXXFLAGS": ["-D__unix__", "-DFMT_HEADER_ONLY"], "ARCH": "'$(uname -m)'" }'`
+    export JUST_BUILD_CONF=$(jq -n --arg arch "$(uname -m)" '{
+      ENV: { PATH: env.PATH },
+      CC: env.CC,
+      CXX: env.CXX,
+      AR: env.AR,
+      ADD_CXXFLAGS: ["-D__unix__", "-DFMT_HEADER_ONLY"],
+      ARCH: $arch
+    }')
 
     mkdir ../build
     python3 ./bin/bootstrap.py `pwd` ../build "`pwd`/.distfiles"
 
     # Build compiled just-mr
-    ../build/out/bin/just install 'installed just-mr' -c ../build/build-conf.json -C ../build/repo-conf.json --output-dir ../build/out --local-build-root ../build/.just
+    ''${EXISTING_JUST:-../build/out/bin/just} install 'installed just-mr' -c ../build/build-conf.json -C ../build/repo-conf.json --output-dir ../build/out --local-build-root ../build/.just
 
     # convert man pages from Markdown to man
     find "./share/man" -name "*.md" -exec sh -c 'pandoc --standalone --to man -o "''${0%.md}" "''${0}"' {} \;
@@ -176,6 +195,7 @@ stdenv.mkDerivation rec {
       command = "just version";
       version = builtins.replaceStrings [ "." ] [ "," ] version;
     };
+    tests.cross = pkgsCross.aarch64-multiplatform.justbuild;
   };
 
   meta = {
