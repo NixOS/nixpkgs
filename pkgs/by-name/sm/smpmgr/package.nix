@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "smpmgr";
-  version = "0.18.1";
+  version = "0.20.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "intercreate";
     repo = "smpmgr";
     tag = finalAttrs.version;
-    hash = "sha256-Kcd6D995bS9GbytkTPam0KKuqNjuajMjDMfKx7TWm20=";
+    hash = "sha256-ZGhPEcACtYW12QTiUGeJfO/zmw6Slkb0z0iHgS04R4c=";
   };
 
   build-system = with python3Packages; [
@@ -22,16 +22,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     poetry-dynamic-versioning
   ];
 
-  pythonRelaxDeps = [
-    "typer"
-    "smpclient"
-  ];
-
   dependencies =
     with python3Packages;
     [
       click
       readchar
+      rich
       smpclient
       typer
     ]
