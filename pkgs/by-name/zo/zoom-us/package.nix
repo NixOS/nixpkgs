@@ -168,8 +168,10 @@ let
       pkgs.libatomic_ops
       pkgs.libdrm
       pkgs.libgbm
+      pkgs.libice
       pkgs.libkrb5
       pkgs.libsm
+      pkgs.libva
       pkgs.libxi
       pkgs.libxkbcommon
       pkgs.libxslt
@@ -233,6 +235,11 @@ else
     targetPkgs = pkgs: (linuxGetDependencies pkgs) ++ [ unpacked ];
     extraPreBwrapCmds = "unset QT_PLUGIN_PATH";
     extraBwrapArgs = [ "--ro-bind ${unpacked}/opt /opt" ];
+    profile = ''
+      if [ -z "''${OCL_ICD_VENDORS+x}" ] && [ -z "''${OPENCL_VENDOR_PATH+x}" ] && [ ! -d /etc/OpenCL/vendors ] && [ -d /run/opengl-driver/etc/OpenCL/vendors ]; then
+        export OCL_ICD_VENDORS=/run/opengl-driver/etc/OpenCL/vendors
+      fi
+    '';
     runScript = "/opt/zoom/ZoomLauncher";
 
     extraInstallCommands = ''
