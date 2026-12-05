@@ -77,6 +77,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
   disabledTestPaths = [
     # Message: Unable to obtain driver for chrome
     "tests/test_webui.py"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # Test servers are not up in time
+    "tests/test_browser_restful.py"
+    "tests/test_restful.py"
+    "tests/test_xmlrpc.py"
   ];
 
   disabledTests = [
@@ -93,6 +99,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_perf_update"
     # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
     "test_pipe"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # No physical core count in the sandbox
+    "test_phys_core_returns_int"
   ];
 
   meta = {
