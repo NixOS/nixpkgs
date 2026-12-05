@@ -6,16 +6,16 @@
 
 buildGoModule rec {
   pname = "render-cli";
-  version = "2.38.0";
+  version = "2.41.1";
 
   src = fetchFromGitHub {
     owner = "render-oss";
     repo = "cli";
     rev = "v${version}";
-    hash = "sha256-NUFuqXCz1kHWiBJ/5eXXkKmHsM5QzbanI7RyN/OXA1k=";
+    hash = "sha256-mZp2+IP21xzhmvrJd2/Y+ZdUb8dKN+rxEPIgpUacxYM=";
   };
 
-  vendorHash = "sha256-mZph3zL/07xns7eRoRB/G2j0RRrRSmttVlJqp9hUhXw=";
+  vendorHash = "sha256-Bo+8sWLZFbmeGnd/M3jA9rmK2xpGrxl1BlvTsvXT+Pc=";
 
   # Tests require network access
   doCheck = false;
