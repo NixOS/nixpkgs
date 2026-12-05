@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -18,6 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     homepage = "http://www.phontron.com/kytea/";
     description = "General toolkit developed for analyzing text";
@@ -31,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "kytea" ];
   };
 
 })
