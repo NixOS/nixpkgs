@@ -13,7 +13,7 @@
   gtk3,
   dbus,
   harfbuzz,
-  libz,
+  zlib,
   libGLU,
   libGL,
   pango,
@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     dbus
     harfbuzz
-    libz
+    zlib
     stdenv.cc.cc
     pango
     libGLU

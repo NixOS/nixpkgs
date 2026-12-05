@@ -7,7 +7,7 @@
   jbig2dec,
   lib,
   libjpeg,
-  libz,
+  zlib,
   mujs,
   mupdf,
   openjpeg,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     openjpeg
     gumbo
     mujs
-    libz
+    zlib
   ];
 
   dontSetZigDefaultFlags = true;
