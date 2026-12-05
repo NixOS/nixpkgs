@@ -2,6 +2,7 @@
   lib,
   buildEnv,
   makeWrapper,
+  glib,
   dconf,
   hicolor-icon-theme,
   ibus,
@@ -29,6 +30,7 @@ buildEnv {
 
   nativeBuildInputs = [
     makeWrapper
+    glib
   ];
 
   buildInputs = [ ibus ] ++ plugins;
