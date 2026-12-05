@@ -9,6 +9,11 @@
   mercurial,
   pytestCheckHook,
   setuptools,
+
+  # Tests need gitMinimal and mercurial: run them in passthru.tests, so that
+  # updating these does not rebuild everything built with pdm-backend.
+  doCheck ? false,
+  pdm-backend,
 }:
 
 buildPythonPackage rec {
@@ -26,6 +31,8 @@ buildPythonPackage rec {
   env.PDM_BUILD_SCM_VERSION = version;
 
   pythonImportsCheck = [ "pdm.backend" ];
+
+  inherit doCheck;
 
   nativeCheckInputs = [
     editables
@@ -45,6 +52,8 @@ buildPythonPackage rec {
   '';
 
   setupHook = ./setup-hook.sh;
+
+  passthru.tests.withChecks = pdm-backend.override { doCheck = true; };
 
   meta = {
     homepage = "https://github.com/pdm-project/pdm-backend";
