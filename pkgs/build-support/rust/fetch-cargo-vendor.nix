@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   runCommand,
+  callPackage,
   writers,
   python3Packages,
   cargo,
@@ -11,16 +12,7 @@
 }:
 
 let
-  replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
-    libraries = with python3Packages; [
-      tomli
-      tomli-w
-    ];
-    flakeIgnore = [
-      "E501"
-      "W503"
-    ];
-  } (builtins.readFile ./replace-workspace-values.py);
+  replaceWorkspaceValues = callPackage ./replace-workspace-values.nix { };
 
   nix-prefetch-git' = nix-prefetch-git.override {
     git = gitMinimal;
