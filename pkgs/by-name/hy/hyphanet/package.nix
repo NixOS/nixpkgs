@@ -14,7 +14,7 @@
 }:
 
 let
-  version = "1506";
+  version = "1507";
   gradle = gradle_8;
   jdk = jdk_headless;
 
