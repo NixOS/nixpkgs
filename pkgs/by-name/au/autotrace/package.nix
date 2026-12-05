@@ -11,17 +11,18 @@
   imagemagick,
   libpng,
   pstoedit,
+  versionCheckHook,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "autotrace";
-  version = "0.31.11";
+  version = "0.31.14";
 
   src = fetchFromGitHub {
     owner = "autotrace";
     repo = "autotrace";
-    tag = version;
-    hash = "sha256-M4a+/RbuAfH7i7Dbo8YA0I34VhChSu6UbM3a0aUj5qw=";
+    tag = finalAttrs.version;
+    hash = "sha256-0+4T/rZ619rkgZszYDTAsqy0GIQJGCNzsYckQ5+VG5w=";
   };
 
   nativeBuildInputs = [
@@ -38,12 +39,16 @@ stdenv.mkDerivation rec {
     pstoedit
   ];
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   meta = {
     homepage = "https://github.com/autotrace/autotrace";
+    changelog = "https://github.com/autotrace/autotrace/blob/${finalAttrs.src.tag}/NEWS";
     description = "Utility for converting bitmap into vector graphics";
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ kamadorueda ];
     license = lib.licenses.gpl2;
     mainProgram = "autotrace";
   };
-}
+})
