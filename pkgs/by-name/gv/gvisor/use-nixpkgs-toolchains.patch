@@ -1,0 +1,96 @@
+diff --git a/.bazelrc b/.bazelrc
+index 3dab1843e..f7854d664 100644
+--- a/.bazelrc
++++ b/.bazelrc
+@@ -72,6 +72,4 @@ build:aarch64 --crosstool_top=@crosstool//:toolchains
+ build:aarch64 --cpu=aarch64
+ build:aarch64 --platforms=//tools/bazeldefs:linux_arm64
+ 
+-# Use prebuilt protoc to speed up builds.
+-common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc
+ common --incompatible_enable_proto_toolchain_resolution=true
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 7a3d97678..6837eb585 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -443,19 +443,24 @@ img_pull(
+ )
+ 
+ ### Toolchains
+-register_toolchains("//:cc_toolchain_k8")
++# Build tools provided by nixpkgs: the Go SDK, protoc, coreutils for file
++# copies, and clang for BPF programs. The C/C++ toolchain is autodetected.
++local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+ 
+-register_toolchains("//:cc_toolchain_aarch64")
++local_repository(
++    name = "nixpkgs_tools",
++    path = "@nixpkgsBazelTools@",
++)
++
++register_toolchains("@nixpkgs_tools//:all")
+ 
+ ### Go
+ go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
+-go_sdk.from_file(
+-    name = "go_sdk",
+-    go_mod = "//:go.mod",
+-    patch_strip = 1,
+-    patches = ["//tools:go_types_memoize.patch"],
+-)
+-use_repo(go_sdk, "go_sdk")
++go_sdk.wrap(root_file = "@nixpkgs_tools//:go/VERSION")
++
++# The wrap tag cannot be named; expose the extension's repository for it
++# under the name that the rest of the build uses.
++use_repo(go_sdk, go_sdk = "main___wrap_0")
+ 
+ go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
+ go_deps.from_file(go_mod = "//:go.mod")
+diff --git a/tools/bazeldefs/llvm/BUILD b/tools/bazeldefs/llvm/BUILD
+index 07184d7c7..30e306f4f 100644
+--- a/tools/bazeldefs/llvm/BUILD
++++ b/tools/bazeldefs/llvm/BUILD
+@@ -1,27 +1,15 @@
+-# Hermetic LLVM tools, which are only available in the Bazel build.
+-
+-load("@llvm//platforms:common.bzl", "SUPPORTED_EXECS")
+-load("@llvm//toolchain:selects.bzl", "platform_resource_dir")
+-
+ package(
+     default_applicable_licenses = ["//:license"],
+     default_visibility = ["//:sandbox"],
+     licenses = ["notice"],
+ )
+ 
+-# BPF uses the downloaded compiler and its matching resource directory.
+ alias(
+     name = "bpf_clang",
+-    actual = select({
+-        "@llvm//platforms/config:{}_{}".format(os, cpu): platform_resource_dir(os, cpu).same_package_label("bin/clang.exe" if os == "windows" else "bin/clang")
+-        for os, cpu in SUPPORTED_EXECS
+-    }),
++    actual = "@nixpkgs_tools//:clang",
+ )
+ 
+ alias(
+     name = "clang_resource_dir",
+-    actual = select({
+-        "@llvm//platforms/config:{}_{}".format(os, cpu): platform_resource_dir(os, cpu)
+-        for os, cpu in SUPPORTED_EXECS
+-    }),
++    actual = "@nixpkgs_tools//:clang_resource_dir",
+ )
+diff --git a/vdso/BUILD b/vdso/BUILD
+index 7f371d1e3..4e6b911fe 100644
+--- a/vdso/BUILD
++++ b/vdso/BUILD
+@@ -48,6 +48,8 @@ cc_binary(
+     features = [
+         "-coverage",
+         "-default_link_flags",
++        # Toolchains may add C++ runtime libraries, which the vDSO does not use.
++        "-default_link_libs",
+         "-pie",
+         # The vDSO is freestanding. Under ThinLTO, the C++ runtime's bitcode
+         # objects are added to the link and pull in libc symbols (stderr,

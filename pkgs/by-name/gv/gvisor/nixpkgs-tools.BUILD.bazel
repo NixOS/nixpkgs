@@ -1,0 +1,69 @@
+# Build tools from nixpkgs, registered in place of the prebuilt binaries that
+# gVisor's Bazel modules download.
+
+load("@bazel_lib//lib/private:coreutils_toolchain.bzl", "coreutils_toolchain")
+load("@bazel_lib//lib/private:spawn_binary_toolchain.bzl", "spawn_binary_toolchain")
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
+load("@bazel_skylib//rules/directory:directory.bzl", "directory")
+load("@bazel_skylib//rules/directory:subdirectory.bzl", "subdirectory")
+load("@com_google_protobuf//bazel/toolchains:proto_toolchain.bzl", "proto_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "bin/clang",
+    "go/VERSION",
+])
+
+coreutils_toolchain(
+    name = "coreutils",
+    binary = "bin/coreutils",
+)
+
+toolchain(
+    name = "coreutils_toolchain",
+    toolchain = ":coreutils",
+    toolchain_type = "@bazel_lib//lib:coreutils_toolchain_type",
+)
+
+# run_binary resolves this optional toolchain but only runs it for targets
+# that capture stdout, which the release build has none of. Registering a
+# stub keeps bazel_lib's prebuilt binary from being fetched.
+spawn_binary_toolchain(
+    name = "spawn_binary",
+    bin = "bin/spawn-binary-unavailable",
+)
+
+toolchain(
+    name = "spawn_binary_toolchain",
+    toolchain = ":spawn_binary",
+    toolchain_type = "@bazel_lib//lib:spawn_binary_toolchain_type",
+)
+
+native_binary(
+    name = "protoc_binary",
+    src = "bin/protoc",
+    out = "protoc",
+)
+
+# Also defines the `protoc_toolchain` toolchain target.
+proto_toolchain(
+    name = "protoc",
+    proto_compiler = ":protoc_binary",
+)
+
+directory(
+    name = "root",
+    srcs = glob(["clang-resource-dir/**"]),
+)
+
+subdirectory(
+    name = "clang_resource_dir",
+    parent = ":root",
+    path = "clang-resource-dir",
+)
+
+alias(
+    name = "clang",
+    actual = "bin/clang",
+)
