@@ -14,6 +14,8 @@
   scikit-learn,
 
   # tests
+  lxml,
+  polars,
   pytestCheckHook,
   statsmodels,
 }:
@@ -33,14 +35,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "sklearn2pmml";
-  version = "0.132.0";
+  version = "0.134.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jpmml";
     repo = "sklearn2pmml";
     tag = finalAttrs.version;
-    hash = "sha256-86nsTPmHVolQzyqK58QEFJJ77l4OFEhmmGD1AbaJbGg=";
+    hash = "sha256-yCBeSdId1pZ9zXibWoOpij/C7hveLXUPdd8z02evIsM=";
   };
 
   postPatch = ''
@@ -62,14 +64,27 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    lxml
+    polars
     pytestCheckHook
     statsmodels
   ];
 
-  enabledTestPaths = [
-    # Only run the main test suite; subpackage tests require
-    # sklearn-pandas which is not available in nixpkgs
-    "sklearn2pmml/tests"
+  disabledTestPaths = [
+    # Requires sklearn-pandas, which is unmaintained
+    # (no release in ~5 years) and not available in nixpkgs.
+    # Also requires sklego, which is not available in nixpkgs.
+    "sklearn2pmml/decoration/tests/test_decoration.py"
+    # Requires sklearn-pandas, which is unmaintained and not available in nixpkgs
+    "sklearn2pmml/preprocessing/tests/test_preprocessing.py"
+    # Requires sklearn-pandas, which is unmaintained and not available in nixpkgs
+    "sklearn2pmml/tests/test_sklearn2pmml.py"
+  ];
+
+  disabledTests = [
+    # Requires pcre2-py, which is broken in nixpkgs
+    # (depends on broken haskellPackages.memfd)
+    "PCRE2EngineTest"
   ];
 
   pythonImportsCheck = [ "sklearn2pmml" ];
