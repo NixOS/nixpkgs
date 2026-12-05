@@ -7,7 +7,7 @@
 
 with lib;
 let
-  minVersion = "0.6.0";
+  minVersion = "1.0.0";
   isNumericVersion = v: v != null && (builtins.match "[0-9]+\\.[0-9]+(\\.[0-9]+)?" v) != null;
   isUnsupportedOldVersion = isNumericVersion version && versions.isLt minVersion version;
 in
@@ -30,10 +30,10 @@ else
       in
       with versions;
       switch rocq-core.rocq-version [
-        (case (range "9.0" "9.3") "0.6.0")
+        (case (range "9.0" "9.3") "1.0.0")
       ] null;
     release = {
-      "0.6.0".hash = "sha256-Ahu54GDrY9NclLCv667S+fNC9xD0ZiZF0CmKgg7kziM=";
+      "1.0.0".hash = "sha256-0BK75VTxtpCuGA988eJf5mNSFEF5Baoyfo6vOXMXpmk=";
     };
     releaseRev = v: "rocqnavi." + v;
 
