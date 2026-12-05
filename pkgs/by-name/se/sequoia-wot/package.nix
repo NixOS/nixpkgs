@@ -5,6 +5,7 @@
   fetchFromGitLab,
   aws-lc,
   installShellFiles,
+  nix-update-script,
   pkg-config,
   nettle,
   openssl,
@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # upstream has no crypto-openssl feature
   cargoPatches = [ ./openssl-backend.patch ];
+
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -83,6 +86,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
       target/*/release/build/sequoia-wot-*/out/sq-wot-list.1 \
       target/*/release/build/sequoia-wot-*/out/sq-wot-path.1
   '';
+
+  passthru.updateScript = nix-update-script {
+    # skip -pqc pre-release tags
+    extraArgs = [
+      "--version-regex"
+      "^v([0-9.]+)$"
+    ];
+  };
 
   meta = {
     description = "Rust CLI tool for authenticating bindings and exploring a web of trust";
