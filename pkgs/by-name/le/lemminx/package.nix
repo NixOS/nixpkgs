@@ -25,13 +25,13 @@ let
 in
 maven.buildMavenPackage rec {
   pname = "lemminx";
-  version = "0.31.2";
+  version = "0.40.0";
 
   src = fetchFromGitHub {
     owner = "eclipse-lemminx";
     repo = "lemminx";
     tag = version;
-    hash = "sha256-nV+IXeGEnJ7q2GEH9LKiy8ABePHSIt8GFPj/sZzv71E=";
+    hash = "sha256-FtB9mc8Dbjv/nCl4zjPj0Pfs0L559m6WCPdsn9Q3qV0=";
     # Lemminx reads this git information at runtime from a git.properties
     # file on the classpath
     leaveDotGit = true;
@@ -47,7 +47,7 @@ maven.buildMavenPackage rec {
   };
 
   mvnJdk = jdk_headless;
-  mvnHash = "sha256-iym/VVGoNV2+H39cdLNsRG6EElxfGGzytFAfrV+cFOY=";
+  mvnHash = "sha256-Pl1LwiijS3fNnW9gEJO+NGYR747pgUIYy7/qV4/2iIg=";
 
   # Disable gitcommitid plugin which needs a .git folder which we don't have.
   # Disable failing tests which either need internet access or are flaky.
