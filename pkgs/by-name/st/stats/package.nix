@@ -318,7 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
       "Stats/Supporting Files/Assets.xcassets"
 
     # Copy localization files
-    find "Stats/Supporting Files" -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
+    find "Stats/Supporting Files" -maxdepth 1 -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
 
     # Copy module config plists into each framework's Resources
     for mod in ${lib.concatStringsSep " " modules}; do
