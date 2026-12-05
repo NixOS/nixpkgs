@@ -1,0 +1,55 @@
+fptools' make loops look for -i or -k in $(MFLAGS) to decide whether to stop
+at a failing subdirectory.  mk/boilerplate.mk adds --no-builtin-rules, so under
+GNU make 4 a sub-make's MFLAGS is "-r --no-print-directory", which the pattern
+*-r*[ik]* matches, and the loops carry on past every failure.  The
+single-letter flags are the first word of MAKEFLAGS.
+
+--- a/Makefile
++++ b/Makefile
+@@ -61,7 +61,7 @@
+ 
+ # Build all projects that we know about
+ build ::
+-	@case '${MFLAGS}' in *-[ik]*) x_on_err=0;; *-r*[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
++	@case '$(firstword -$(MAKEFLAGS))' in *[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
+ 	for i in $(SUBDIRS); do \
+ 	   if [ -d $$i ]; then \
+ 	      $(MAKE) -C $$i boot; \
+@@ -110,7 +110,7 @@
+ 	@echo "by \`make all' in an individual project subdirectory (ghc, hslibs etc.)."
+ 
+ install ::
+-	@case '${MFLAGS}' in *-[ik]*) x_on_err=0;; *-r*[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
++	@case '$(firstword -$(MAKEFLAGS))' in *[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
+ 	for i in $(filter-out $(ProjectsDontInstall), $(SUBDIRS)); do \
+ 	   if [ -d $$i ]; then \
+ 	      $(MAKE) -C $$i $(INSTALL_STAGE) install; \
+@@ -119,7 +119,7 @@
+ 	done
+ 
+ install-docs ::
+-	@case '${MFLAGS}' in *-[ik]*) x_on_err=0;; *-r*[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
++	@case '$(firstword -$(MAKEFLAGS))' in *[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
+ 	for i in $(filter-out $(ProjectsDontInstall), $(SUBDIRS)); do \
+ 	   if [ -d $$i ]; then \
+ 	      $(MAKE) -C $$i $(INSTALL_STAGE) install-docs; \
+--- a/mk/target.mk
++++ b/mk/target.mk
+@@ -1056,7 +1056,7 @@
+ 	@echo "PWD = $(shell pwd)"
+ 	@echo "------------------------------------------------------------------------"
+ # Don't rely on -e working, instead we check exit return codes from sub-makes.
+-	@case '${MFLAGS}' in *-[ik]*) x_on_err=0;; *-r*[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
++	@case '$(firstword -$(MAKEFLAGS))' in *[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
+ 	for i in $(WAYS) ; do \
+ 	  echo "------------------------------------------------------------------------"; \
+ 	  echo "==fptools== $(MAKE) way=$$i $@;"; \
+@@ -1150,7 +1150,7 @@
+ 	@echo "PWD = $(shell pwd)"
+ 	@echo "------------------------------------------------------------------------"
+ # Don't rely on -e working, instead we check exit return codes from sub-makes.
+-	@case '${MFLAGS}' in *-[ik]*) x_on_err=0;; *-r*[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
++	@case '$(firstword -$(MAKEFLAGS))' in *[ik]*) x_on_err=0;; *) x_on_err=1;; esac; \
+ 	for i in $(SUBDIRS); do \
+ 	  echo "------------------------------------------------------------------------"; \
+ 	  echo "==fptools== $(MAKE) $@ $(MFLAGS);"; \
