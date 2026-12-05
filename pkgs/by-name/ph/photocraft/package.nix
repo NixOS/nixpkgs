@@ -35,10 +35,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '/^egui_demo_lib = /d; /^egui_inspection = /d; /^egui_system_font_provider = /d' Cargo.toml
   '';
 
-  cargoBuildFlags = [ "-p" "photocraft" "-p" "photocraft-cli" ];
+  cargoBuildFlags = [
+    "-p"
+    "photocraft"
+    "-p"
+    "photocraft-cli"
+  ];
   doCheck = false; # tests want external corpora
 
-  nativeBuildInputs = [ pkg-config installShellFiles ];
+  nativeBuildInputs = [
+    pkg-config
+    installShellFiles
+  ];
 
   env.PHOTOCRAFT_BUILD_SHA = "v${finalAttrs.version}";
 
@@ -52,9 +60,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # winit/wgpu dlopen these at runtime
   postFixup = ''
-    patchelf --add-rpath ${lib.makeLibraryPath [
-      libxkbcommon wayland vulkan-loader libGL libx11 libxcb libxcursor libxi libxrandr
-    ]} $out/bin/photocraft
+    patchelf --add-rpath ${
+      lib.makeLibraryPath [
+        libxkbcommon
+        wayland
+        vulkan-loader
+        libGL
+        libx11
+        libxcb
+        libxcursor
+        libxi
+        libxrandr
+      ]
+    } $out/bin/photocraft
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -62,7 +80,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Open-source, native image editor with PSD support";
     homepage = "https://github.com/storytold/photocraft";
-    license = with lib.licenses; [ mit asl20 ];
+    license = with lib.licenses; [
+      mit
+      asl20
+    ];
     mainProgram = "photocraft";
     maintainers = with lib.maintainers; [ rezadoz ];
     platforms = lib.platforms.linux;
