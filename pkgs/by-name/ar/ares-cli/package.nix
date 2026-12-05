@@ -3,7 +3,6 @@
   buildNpmPackage,
   fetchFromGitHub,
   nix-update-script,
-  nodejs_22,
 }:
 
 buildNpmPackage rec {
@@ -15,8 +14,6 @@ buildNpmPackage rec {
     rev = "v${version}";
     hash = "sha256-ziOZb+kzsAge6OxB/Vsaj04duZfeuezZFet2HdXPA58=";
   };
-
-  nodejs = nodejs_22;
 
   dontNpmBuild = true;
   npmDepsHash = "sha256-k8PRP1liSbJze2SHkmvUBqcGuAusnudwgj6ANMu32A8=";
