@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitLab,
+  aws-lc,
   installShellFiles,
   pkg-config,
   nettle,
@@ -12,16 +13,19 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-wot";
-  version = "0.15.0-unstable-2026-02-25";
+  version = "0.15.4";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-wot";
-    rev = "47a8fe9fe42319cae7a1185a2370e2e07f7e2898";
-    hash = "sha256-yL5Rod35M+wWfK3Ido+EPtyRKsOqEYmUW7v17oF6iZs=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-14OcJHxpNDhd4EPYL2vLShc7FDNTQAihH4VCNP5z32g=";
   };
 
-  cargoHash = "sha256-ykQbFoMH9+HILSlqhPuuW0xaNnUpXiSbhzQfNo66IKc=";
+  cargoHash = "sha256-zdDsl78uxhD3J+xaWTKEEeLduE02elywWJFPYWweVw0=";
+
+  # upstream has no crypto-openssl feature
+  cargoPatches = [ ./openssl-backend.patch ];
 
   nativeBuildInputs = [
     pkg-config
@@ -30,26 +34,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     sqlite
-  ]
-  ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
+  ];
+
+  # dev-dependencies force crypto-nettle for tests
+  checkInputs = lib.optionals (!stdenv.targetPlatform.isWindows) [
     nettle
   ];
 
   buildFeatures = [
     # Upstream uses the sequoia-openpgp crate, which doesn't force you to use a
-    # specific crypto backend. As recommended by sequoia-openpgp's crate
-    # docs[1], upstream uses `target.'cfg(not(windows))'.dev-dependencies` to
-    # choose a different backend when the target platform is Windows or not. We
-    # propagate this logic here as well.
+    # specific crypto backend[1]. We use OpenSSL, which unlike Nettle supports
+    # post-quantum cryptography (RFC 9980), and CNG on Windows like upstream's
+    # `target.'cfg(windows)'.dev-dependencies`.
     #
     # [1]: https://crates.io/crates/sequoia-openpgp#user-content-intermediate-crate
     (
       if stdenv.targetPlatform.isWindows then
         "sequoia-openpgp/crypto-cng"
       else
-        "sequoia-openpgp/crypto-nettle"
+        "sequoia-openpgp/crypto-openssl"
     )
   ];
 
