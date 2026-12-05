@@ -10,7 +10,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "seaweedfs";
-  version = "4.55";
+  version = "4.56";
 
   src = fetchFromGitHub {
     owner = "seaweedfs";
@@ -23,10 +23,10 @@ buildGoModule (finalAttrs: {
       find "$out" -name .git -print0 | xargs -0 rm -rf
       popd
     '';
-    hash = "sha256-QCmAIOgyZDS/ABg6A/hqoLiOYPZ88XGSUFD/MGkfr54=";
+    hash = "sha256-1h0Y1IrTmqJAzZMdUnmU9fX9grMOpqcKQXhUSiROR6w=";
   };
 
-  vendorHash = "sha256-CvNs2nekggw840M3/D6nQhNkpPjnOKZ21GK0HsAequI=";
+  vendorHash = "sha256-mHFmMVRjFQQgbVcBxHYGc9KCXaYnjnycvWkelIlCOyE=";
 
   nativeBuildInputs = [ installShellFiles ];
 
