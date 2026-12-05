@@ -11,6 +11,7 @@
   libx11,
   setxkbmap,
   nix-update-script,
+  nixosTests,
 }:
 let
   runtimePackages = ps: [
@@ -116,7 +117,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests.nixos = nixosTests.switchlang;
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Real-time English/Hebrew keyboard layout auto-switcher";
