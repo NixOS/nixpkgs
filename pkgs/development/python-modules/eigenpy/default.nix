@@ -4,29 +4,34 @@
   buildPythonPackage,
   fetchFromGitHub,
   fontconfig,
-
-  # nativeBuildInputs
-  scipy,
+  stdenv,
 
   # buildInputs
   boost,
   jrl-cmakemodules,
+  suitesparse,
 
   # propagatedBuildInputs
   eigen,
   numpy,
-}:
 
+  # checks
+  scipy,
+  testers,
+
+  # options
+  withCholmod ? false,
+}:
 buildPythonPackage (finalAttrs: {
   pname = "eigenpy";
-  version = "3.13.0";
+  version = "3.14.0";
   pyproject = false; # Built with cmake
 
   src = fetchFromGitHub {
     owner = "stack-of-tasks";
     repo = "eigenpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-05G0U1RjVwggfnABxZH+9kxDIo7M9rgxHCcTvNgTZCQ=";
+    hash = "sha256-fYQVXCn2hElsZFQXEm313IdK/CZ+ZCmuK+Gj5uHb1c8=";
   };
 
   outputs = [
@@ -36,33 +41,42 @@ buildPythonPackage (finalAttrs: {
   ];
 
   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-    "-DINSTALL_DOCUMENTATION=ON"
-    "-DBUILD_TESTING=ON"
-    "-DBUILD_TESTING_SCIPY=ON"
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
+    (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
+    (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" withCholmod)
+    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
   ];
 
   # Fontconfig error: Cannot load default config file: No such file: (null)
   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [
-    scipy
-  ];
+  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
     boost
     jrl-cmakemodules
-  ];
+  ]
+  ++ lib.optional withCholmod suitesparse;
 
   propagatedBuildInputs = [
     eigen
     numpy
   ];
 
-  preInstallCheck = ''
-    make test
-  '';
-
   pythonImportsCheck = [ "eigenpy" ];
+
+  checkInputs = [
+    scipy
+  ];
+
+  passthru = {
+    inherit withCholmod;
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+  };
 
   meta = {
     description = "Bindings between Numpy and Eigen using Boost.Python";
@@ -74,5 +88,6 @@ buildPythonPackage (finalAttrs: {
       wegank
     ];
     platforms = lib.platforms.unix;
+    cmakeConfigModules = [ "eigenpy" ];
   };
 })
