@@ -11,6 +11,7 @@
   SDL,
   SDL_gfx,
   withMinimal ? true,
+  testers,
 }:
 
 # TODO:
@@ -24,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://sourceforge/mjpeg/mjpegtools-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-sYBTbX2ZYLBeACOhl7ANyxAJKaSaq3HRnVX0obIQ9Jo=";
+    hash = "sha256-sYBTbX2ZYLBeACOhl7ANyxAJKaSaq3HRnVX0obIQ9Jo=";
   };
 
   patches = [
@@ -76,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
   ];
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   __structuredAttrs = true;
 
   meta = {
@@ -84,5 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = [ ];
+    pkgConfigModules = [ "mjpegtools" ];
   };
 })
