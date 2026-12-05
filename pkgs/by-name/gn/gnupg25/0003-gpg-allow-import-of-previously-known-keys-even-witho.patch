@@ -18,7 +18,7 @@ Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
  1 file changed, 14 insertions(+), 39 deletions(-)
 
 diff --git a/g10/import.c b/g10/import.c
-index 63015e4..3cc250e 100644
+index 63015e4..3b67221 100644
 --- a/g10/import.c
 +++ b/g10/import.c
 @@ -1315,7 +1315,7 @@ print_import_check (PKT_public_key * pk, PKT_user_id * id)
@@ -117,12 +117,12 @@ index 63015e4..3cc250e 100644
        err = 0;
        stats->skipped_new_keys++;
      }
-+  else if (err && !any_uid_left (keyblock))
++  else if (err && !(options & IMPORT_DEBUG_ACCEPT_NO_UID)
++           && !any_uid_left (keyblock))
 +    {
 +      if (!silent)
 +        log_info( _("key %s: new key but contains no user ID - skipped\n"), keystr(keyid));
-+      if (!(options & IMPORT_DEBUG_ACCEPT_NO_UID))
-+        err = 0;
++      err = 0;
 +      stats->no_user_id++;
 +    }
    else if (err)  /* Insert this key. */
