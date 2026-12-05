@@ -1,0 +1,35 @@
+{
+  "src": {
+    "owner": "pobredux",
+    "repo": "pob-redux",
+    "tag": "v0.8.5",
+    "hash": "sha256-Mc29P+Y5BgeYo9sRJAAmCDmSQKan/qDf0tng2BOxlvY="
+  },
+  "poe1": {
+    "owner": "PathOfBuildingCommunity",
+    "repo": "PathOfBuilding",
+    "rev": "343b054ce6f6d9abab9e101d17cd27e2cf15f8a5",
+    "hash": "sha256-vBrR3RkCgQDIQM6aWN2ANOhFrMobdOKADZ/YbddWjzs="
+  },
+  "poe2": {
+    "owner": "PathOfBuildingCommunity",
+    "repo": "PathOfBuilding-PoE2",
+    "rev": "2450f2fc6ff5d35ace9b35bcd9d31e648ae9d7f1",
+    "hash": "sha256-H0j7U56+45Kf2rQhfY6fmhOOPirEGdW3X8lNg23DDSA="
+  },
+  "inlangModules": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4.4.0/dist/index.js",
+      "hash": "sha256-lIZViAHAjrsBgiPFHCBEtsPCP8KowOeJSleIKzT+tso="
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@inlang/plugin-m-function-matcher@2.2.6/dist/index.js",
+      "hash": "sha256-hYYvYwV5O1a/2a/lNosJbmP7Kuqzi3eZwFFRe+NJnAs="
+    }
+  ],
+  "cargoHash": "sha256-lBs1FlKPbuyK+HHgrcdrBy/PQncVmt/qRbOWRwMHY18=",
+  "nodeModules": {
+    "x86_64-linux": "sha256-cJHKsN4QKQAJKmk9ZkY5TFTsVO0dj1Hh1DhlN1s1L5U=",
+    "aarch64-linux": "sha256-MBLQIkfGlN4Vhj9BpmtA+T0tw590q84wCbQfdr2T8sQ="
+  }
+}
