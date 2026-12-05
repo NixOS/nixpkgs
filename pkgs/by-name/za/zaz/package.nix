@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   pkg-config,
+  desktopToDarwinBundle,
   SDL,
   SDL_image,
   libgbm,
@@ -35,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
   ];
   buildInputs = [
     (lib.getDev SDL)
@@ -74,6 +78,23 @@ stdenv.mkDerivation (finalAttrs: {
     "ZAZ_LIBS+=-lSDLmain"
     "ZAZ_LIBS+=-Wl,-framework,Cocoa"
   ];
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # desktopToDarwinBundle only looks for icons in share/icons and would blur
+    # the 64x64 icon when scaling it up; point filtering keeps the pixels sharp
+    for size in 16 32 128 256 512; do
+      for scale in 1 2; do
+        dir=''${size}x''${size}
+        [[ $scale == 2 ]] && dir+=@2
+        px=$((size * scale))
+        filter=()
+        if ((px > 64)); then filter=(-filter point); fi
+        mkdir -p $out/share/icons/hicolor/$dir/apps
+        magick $out/share/pixmaps/zaz.xpm "''${filter[@]}" -resize ''${px}x''${px} \
+          $out/share/icons/hicolor/$dir/apps/zaz.png
+      done
+    done
+  '';
 
   meta = {
     description = "Puzzle game about arranging balls in triplets, like Luxor, Zuma, or Puzzle Bobble";
