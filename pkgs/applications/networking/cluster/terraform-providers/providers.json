@@ -705,13 +705,13 @@
     "vendorHash": null
   },
   "hetznercloud_hcloud": {
-    "hash": "sha256-aniX/TEZyZLE3F5hHWnlp2S+gbvVaNbf2QTcYgkutg8=",
+    "hash": "sha256-9c1RyqZsamvqn4F8+PgUC2STFm09NZKfQHDacRHpIUM=",
     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
     "owner": "hetznercloud",
     "repo": "terraform-provider-hcloud",
-    "rev": "v1.70.2",
+    "rev": "v1.71.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-BpcXnBC8Li53taP3dt9AlwivQ5nMSaUSgzVj365Lzz8="
+    "vendorHash": "sha256-aKYwWw+vvOOx36z+p6iBveAIywLVMxxGpDlZEupbyvk="
   },
   "huaweicloud_huaweicloud": {
     "hash": "sha256-gOKsuyZuHdeRjWHWe2RAhYDWJprngJao2wov8q5qS54=",
