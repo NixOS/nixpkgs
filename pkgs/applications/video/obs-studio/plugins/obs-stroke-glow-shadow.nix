@@ -29,6 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/FiniteSingularity/obs-stroke-glow-shadow/releases/tag/${finalAttrs.src.tag}";
     maintainers = with lib.maintainers; [ flexiondotorg ];
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

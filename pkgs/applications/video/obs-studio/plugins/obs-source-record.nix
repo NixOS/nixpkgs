@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
       elzorrorebelde
     ];
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 }

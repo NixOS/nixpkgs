@@ -53,6 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
       jonhermansen
     ];
     license = lib.licenses.gpl2Plus;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

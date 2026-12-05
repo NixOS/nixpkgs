@@ -30,7 +30,7 @@ stdenv.mkDerivation {
     description = "Replay source for OBS studio";
     homepage = "https://github.com/exeldro/obs-replay-source";
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
     maintainers = with lib.maintainers; [
       flexiondotorg
       pschmitt

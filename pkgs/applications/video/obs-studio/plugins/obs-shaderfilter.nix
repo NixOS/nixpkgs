@@ -24,7 +24,10 @@ stdenv.mkDerivation rec {
     qt6.qtbase
   ];
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=deprecated-declarations";
+  env.NIX_CFLAGS_COMPILE = toString [
+    (if stdenv.cc.isClang then "-Wno-error=unused-function" else "-Wno-error=discarded-qualifiers")
+    "-Wno-error=deprecated-declarations"
+  ];
 
   cmakeFlags = [
     "-DBUILD_OUT_OF_TREE=On"
@@ -32,7 +35,7 @@ stdenv.mkDerivation rec {
 
   dontWrapQtApps = true;
 
-  postInstall = ''
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     rm -rf $out/obs-plugins
     mv $out/data $out/share/obs
   '';
@@ -42,6 +45,6 @@ stdenv.mkDerivation rec {
     homepage = "https://github.com/exeldro/obs-shaderfilter";
     maintainers = with lib.maintainers; [ flexiondotorg ];
     license = lib.licenses.gpl2Plus;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 }
