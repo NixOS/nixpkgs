@@ -285,6 +285,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Implementation of the SSH protocol${extraDesc}";
     homepage = "https://www.openssh.com/";
