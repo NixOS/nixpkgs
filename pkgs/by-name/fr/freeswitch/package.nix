@@ -21,6 +21,8 @@
   libsndfile,
   libtiff,
   libxcrypt,
+  miniupnpc,
+  libnatpmp,
   callPackage,
   modules ? null,
   nixosTests,
@@ -109,12 +111,12 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "freeswitch";
-  version = "1.11.1";
+  version = "1.11.4";
   src = fetchFromGitHub {
     owner = "signalwire";
     repo = "freeswitch";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-uXn5MLEsGPfRzTQJ/v3Tq1yXVIWZQwNQIyvZulMxSqU=";
+    hash = "sha256-Fm7ij50C6yt3zS7PlimU2w+XD4rcIFOYyo0WzuyRF/E=";
   };
 
   postPatch = ''
@@ -154,6 +156,8 @@ stdenv.mkDerivation (finalAttrs: {
     libtiff
     libuuid
     libxcrypt
+    miniupnpc
+    libnatpmp
   ]
   ++ lib.unique (lib.concatMap (mod: mod.inputs) enabledModules);
 
