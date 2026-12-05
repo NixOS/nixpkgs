@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitLab,
-  nettle,
+  openssl,
   nix-update-script,
   installShellFiles,
   rustPlatform,
@@ -32,11 +32,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle
+    openssl
     sqlite
   ];
 
-  buildFeatures = [ "cli" ];
+  # OpenSSL backend for PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "cli"
+    "crypto-openssl"
+  ];
 
   env.ASSET_OUT_DIR = "target";
 
@@ -56,10 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = nix-update-script {
-    # Skip "post quantum releases", see:
-    # - https://github.com/NixOS/nixpkgs/pull/589823
-    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
-    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
+    # skip -pqc pre-release tags
     extraArgs = [
       "--version-regex"
       "^v([0-9.]+)$"
