@@ -363,8 +363,8 @@ in
       "sha256-bSi5O0X+E8QhoKlKkT4CMOlmcc/SGlzxFxSwgmf4Raw=";
 
   mypy-boto3-customer-profiles =
-    buildMypyBoto3Package "customer-profiles" "1.44.15"
-      "sha256-usvPsftDAhnQTZ48UKRk/uECF71ZgRzBC2F2ik9avC8=";
+    buildMypyBoto3Package "customer-profiles" "1.44.19"
+      "sha256-/AZI6xkJoiE/XkhTkA575AlHuVUl1nZRKh85Zc9vhsA=";
 
   mypy-boto3-databrew =
     buildMypyBoto3Package "databrew" "1.44.0"
