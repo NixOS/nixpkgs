@@ -224,10 +224,7 @@ in
           Group = "otbr";
           ExecStart = lib.concatStringsSep " " (
             lib.concatLists [
-              [
-                (lib.getExe' cfg.package "otbr-agent")
-                "--verbose"
-              ]
+              [ (lib.getExe' cfg.package "otbr-agent") ]
               (map (iface: "--backbone-ifname ${utils.escapeSystemdExecArg iface}") cfg.backboneInterfaces)
               [
                 "--thread-ifname ${utils.escapeSystemdExecArg cfg.interfaceName}"
