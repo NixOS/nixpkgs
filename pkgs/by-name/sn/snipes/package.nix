@@ -64,6 +64,7 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [
       peterhoeg
       cybershadow
+      iedame
     ];
   };
 }
