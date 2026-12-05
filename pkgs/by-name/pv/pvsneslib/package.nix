@@ -3,79 +3,71 @@
   stdenv,
   fetchFromGitHub,
   cmake,
-  gcc,
+  which,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pvsneslib";
-  version = "4.2.0";
+  version = "4.8.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "alekmaul";
     repo = "pvsneslib";
     tag = finalAttrs.version;
-    hash = "sha256-Cl4+WvjKbq5IPqf7ivVYwBYwDDWWHGNeq4nWXPxsUHw=";
+    hash = "sha256-buk4U/h65tnIl0obEXz6E8iS8CuEsX6+IGKZHRb7YyQ=";
     fetchSubmodules = true;
   };
 
   nativeBuildInputs = [
-    gcc
     cmake
+    which
   ];
 
+  # CMake is only used for the bundled wla-dx, through upstream's Makefile
   dontConfigure = true;
 
+  # gfx4snes and snestools fail with -Werror=format-security
+  hardeningDisable = [ "format" ];
+
+  # Link dynamically and use the compiler from stdenv. CC cannot be set through
+  # makeFlags, as it would also replace the SNES compiler used for the library.
   postPatch = ''
-    substituteInPlace compiler/wla-dx/CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 2.8.12 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
+    substituteInPlace tools/{816-opt,bin2txt,constify,fnt4snes,gfx2snes,gfx4snes,smconv,snesromusage,snestools,tmx2snes}/Makefile \
+      --replace-fail ':= gcc' ':= cc' \
+      --replace-fail ' -static' ""
 
-    substituteInPlace tools/816-opt/Makefile \
-      --replace-fail 'LDFLAGS := -lpthread' 'LDFLAGS :=' \
-      --replace-fail 'LDFLAGS := -pthread' 'LDFLAGS += -pthread' \
-      --replace-fail 'LDFLAGS += -lpthread -static' '# LDFLAGS += -lpthread -static'
-
-    substituteInPlace tools/bin2txt/Makefile \
-                                    tools/gfx2snes/Makefile \
-                                    tools/gfx4snes/Makefile \
-                                    tools/snestools/Makefile \
-                                    tools/816-opt/Makefile \
-                                    tools/tmx2snes/Makefile \
-      --replace-fail '$(CFLAGS) $(OBJS)' '$(LDFLAGS) $(OBJS)'
-
-    substituteInPlace tools/smconv/Makefile \
-      --replace-fail '$(CFLAGS) $(LDFLAGS)' '$(LDFLAGS)'
-
-    substituteInPlace tools/constify/Makefile \
-      --replace-fail '$(CFLAGS) $(DEFINES) $(OBJS)' '$(LDFLAGS) $(DEFINES) $(OBJS)'
-
-    substituteInPlace tools/snestools/Makefile \
-      --replace-fail '-Wno-format' ' '
-
-    substituteInPlace tools/snesbrr/brr/Makefile \
-      --replace-fail 'LDFLAGS ' 'LDFLAGS :=
-      LDFLAGS '
-
-    substituteInPlace compiler/wla-dx/wlalink/write.c \
-      --replace-fail 'sort_anonymous_labels()' 'sort_anonymous_labels(void)'
+    substituteInPlace tools/snesbrr/makeinclude \
+      --replace-fail 'CC = gcc' 'CC = cc' \
+      --replace-fail 'CXX = g++' 'CXX = c++' \
+      --replace-fail '-static -static-libgcc -static-libstdc++ ' ""
   '';
 
   preBuild = ''
-    export PVSNESLIB_HOME=$(pwd)
+    export PVSNESLIB_HOME=$PWD
   '';
 
+  # Same files as upstream's release target
   installPhase = ''
     runHook preInstall
-    cp -r . $out
+
+    mkdir -p $out/pvsneslib
+    cp -r devkitsnes snes-examples vscode-template $out
+    cp -r pvsneslib/{include,lib,pvsneslib_*.txt} $out/pvsneslib
+
     runHook postInstall
   '';
+
+  stripDebugList = [ "devkitsnes" ];
 
   meta = {
     description = "Free and open source development kit for the Nintendo SNES";
     homepage = "https://github.com/alekmaul/pvsneslib";
-    changelog = "https://github.com/alekmaul/pvsneslib/releases/tag/${finalAttrs.src.rev}";
+    changelog = "https://github.com/alekmaul/pvsneslib/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ soyouzpanda ];
-    mainProgram = "pvsneslib";
     platforms = lib.platforms.all;
   };
 })
