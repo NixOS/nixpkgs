@@ -69,6 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
     # fix missing LAPACK symbols
     #   ld: symbol(s) not found, dgetrf_ dgetri_ dposv_ dpotri_
     ./Link-synthesis-target-with-LAPACK-BLAS-libraries.patch
+
+    # Fix darwin (libc++) build with C++20
+    #   error: no type named 'result_type' in 'std::__mem_fn<casacore::String (VpPort::*)() const>'
+    ./Fix-ComposedFunctor-result_type-with-libcxx.patch
   ];
 
   postPatch = ''
@@ -129,6 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://casa.nrao.edu/";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
   };
 })

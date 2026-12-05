@@ -686,6 +686,12 @@
     githubId = 124545;
     name = "Anthony Cowley";
   };
+  activexray = {
+    email = "me@4ktb.xyz";
+    name = "Kira Shila";
+    github = "activexray";
+    githubId = 6305359;
+  };
   acture = {
     email = "acturea@gmail.com";
     github = "Acture";
@@ -15673,12 +15679,6 @@
     name = "Kira Bruneau";
     github = "kira-bruneau";
     githubId = 382041;
-  };
-  kiranshila = {
-    email = "me@kiranshila.com";
-    name = "Kiran Shila";
-    github = "activexray";
-    githubId = 6305359;
   };
   KirCK = {
     email = "Arikkenebas09@gmail.com";

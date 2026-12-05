@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
   gfortran,
   flex,
@@ -15,6 +14,7 @@
   fftwFloat,
   readline,
   gsl,
+  libdeflate,
   mpi,
   adios2,
   hdf5,
@@ -44,13 +44,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "casacore";
-  version = "3.8.0";
+  # Keep at 3.8.1 to follow casatools/tasks
+  version = "3.8.1";
 
   src = fetchFromGitHub {
     owner = "casacore";
     repo = "casacore";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NOxuHMCuHGk9XuWXMwQTN6kOFDI0QuHMgfNRDdlPw44=";
+    hash = "sha256-4Aodv3LYV5NVbnXeouGTrEwugtTe2sR8bxU6YurcAY4=";
   };
 
   strictDeps = true;
@@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     casacorePackages.fftwFloat
     readline
     gsl
+    libdeflate
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     llvmPackages.openmp
@@ -88,19 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
     # leaving it empty, and remove hardcoded absolute cmake build paths from
     # Cflags (which would embed /nix/store paths from the build environment).
     ./casacore-pkgconfig.patch
-
-    # Fix undefined Dysco encoder template symbols with GCC 16
-    (fetchpatch {
-      url = "https://github.com/casacore/casacore/commit/60923a924d6380de04ee32042290c7e7426e3509.patch";
-      includes = [ "tables/Dysco/*" ];
-      hash = "sha256-j/Ukc6hvfGpWTlw3YZDjgu/UihFxfOoHMatpPP9KcO8=";
-    })
-
-    # Fix "no matching function call to arrayTransform" with libc++
-    (fetchpatch {
-      url = "https://github.com/casacore/casacore/commit/14b62e2e44680fb2ac9a933b3bea55cc8e0fd947.patch";
-      hash = "sha256-HsnqopIJYVGPMA7ht+WAaNGipV+6VHW5CjY9Lr8AEJk=";
-    })
   ];
 
   enableParallelBuilding = true;
@@ -125,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://casacore.github.io/casacore/";
     changelog = "https://github.com/casacore/casacore/blob/master/CHANGES.md";
     description = "Suite of C++ libraries for radio astronomy data processing";
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     license = lib.licenses.lgpl2Only;
     platforms = lib.platforms.all;
   };
