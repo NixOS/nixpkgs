@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "forgejo-mcp";
-  version = "3.4.1";
+  version = "3.6.0";
 
   # Plain git fetch: upstream's Forgejo instance has source-archive
   # downloads disabled, so fetchFromForgejo (tarball-based) cannot be used.
   src = fetchgit {
     url = "https://git.b4mad.industries/agentic-forges/forgejo-mcp.git";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-01u88pwaAyy+wg4YhCeHQqoODNeUonhkRiH1pGDhkK0=";
+    hash = "sha256-E2OlsNr9SLLPPg2ZRQW5j6YXm82EW8mlELQSqym7jAA=";
   };
 
-  vendorHash = "sha256-pz0K4AMoUJjbVjVjOI9mbR1P+8rolehijF1x+3YP6VI=";
+  vendorHash = "sha256-343U6Gl6GMee7uWDXP/4b0xlKi22b31VUNAhLgwG/Z4=";
 
   ldflags = [
     "-s"
