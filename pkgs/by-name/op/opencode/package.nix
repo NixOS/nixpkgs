@@ -1,4 +1,5 @@
 {
+  alsa-lib,
   lib,
   stdenv,
   bun,
@@ -6,6 +7,7 @@
   fetchFromGitHub,
   installShellFiles,
   libxcb,
+  libpulseaudio,
   makeBinaryWrapper,
   models-dev,
   nodejs,
@@ -172,6 +174,12 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeLibraryPath [
           stdenv.cc.cc
           wayland
+          # OpenTUI's audio engine enables only the ALSA and PulseAudio
+          # miniaudio backends on Linux, and both are loaded at runtime with
+          # dlopen. Without them the engine fails to initialise and every
+          # attention sound is silently dropped.
+          alsa-lib
+          libpulseaudio
           # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
           # Wayland compositor does not expose a data-control protocol
           # (e.g. GNOME/Mutter).

@@ -11,11 +11,14 @@
   libxml2,
   ncurses,
   nix-update-script,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ivm";
   version = "0.6.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "inko-lang";
@@ -53,11 +56,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
       }
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Cross-platform Inko version manager";
     homepage = "https://github.com/inko-lang/ivm";
+    changelog = "https://github.com/inko-lang/ivm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mpl20;
     maintainers = [ lib.maintainers.feathecutie ];
     teams = [ lib.teams.ngi ];
