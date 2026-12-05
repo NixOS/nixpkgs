@@ -36,6 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
       amadejkastelic
     ];
     mainProgram = "fx";
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.unix;
   };
 })
