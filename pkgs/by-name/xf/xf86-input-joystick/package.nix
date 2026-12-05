@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.hpndSellVariant;
     maintainers = [ ];
     pkgConfigModules = [ "xorg-joystick" ];
-    platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin; # no darwin driver
+    # upstream has Linux joystick, Linux evdev and BSD usbhid backends only
+    platforms = with lib.platforms; linux ++ freebsd ++ netbsd ++ openbsd;
   };
 })
