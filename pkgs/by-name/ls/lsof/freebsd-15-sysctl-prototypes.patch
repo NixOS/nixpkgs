@@ -1,0 +1,13 @@
+--- a/lib/dialects/freebsd/dlsof.h
++++ b/lib/dialects/freebsd/dlsof.h
+@@ -173,6 +173,10 @@
+ #        define _KERNEL
+ #        include <sys/sysctl.h>
+ #        undef _KERNEL
++/* the kernel-mode include above hides the userland prototypes */
++int sysctl(const int *, unsigned int, void *, size_t *, const void *, size_t);
++int sysctlbyname(const char *, void *, size_t *, const void *, size_t);
++int sysctlnametomib(const char *, int *, size_t *);
+ #    endif
+ #    include <rpc/rpc.h>
+ #    include <rpc/pmap_prot.h>

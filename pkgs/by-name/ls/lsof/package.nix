@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-o95osjMQvpOVx2b0lCXVp61x2GHQV+HW1iaamVhevng=";
   };
 
+  patches = [ ./freebsd-15-sysctl-prototypes.patch ];
+
   postPatch = ''
     patchShebangs --build lib/dialects/*/Mksrc
     # Do not re-build version.h in every 'make' to allow nuke-refs below.
@@ -54,7 +56,7 @@ stdenv.mkDerivation rec {
     let
       genericFlags = "LSOF_CC=$CC LSOF_AR=\"$AR cr\" LSOF_RANLIB=$RANLIB";
       linuxFlags = lib.optionalString stdenv.hostPlatform.isLinux "LINUX_CONF_CC=$CC_FOR_BUILD";
-      freebsdFlags = lib.optionalString stdenv.hostPlatform.isFreeBSD "FREEBSD_SYS=${freebsd.sys.src}/sys";
+      freebsdFlags = lib.optionalString stdenv.hostPlatform.isFreeBSD "FREEBSD_SYS=${freebsd.sys.src}/sys LSOF_VSTR=${freebsd.versionData.release}";
     in
     "${genericFlags} ${linuxFlags} ${freebsdFlags} ./Configure -n ${dialect}";
 
