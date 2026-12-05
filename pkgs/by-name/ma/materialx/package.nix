@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "materialx";
-  version = "1.39.5";
+  version = "1.39.6";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "MaterialX";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-7aY1SI5b5hVjvTtucQh6XpkwkhPZWDhsTVYLKM667/k=";
+    hash = "sha256-R8fO+6XaJGKgFkeBZ4GWO0+UOnPc1UcncT755eqfb1E=";
   };
 
   strictDeps = true;
