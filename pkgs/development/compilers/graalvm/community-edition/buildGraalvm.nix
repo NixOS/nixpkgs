@@ -62,7 +62,7 @@ let
   cLibs = lib.optionals stdenv.hostPlatform.isLinux (
     [
       glibc
-      zlib.static
+      (zlib.override { shared = false; })
     ]
     ++ lib.optionals (!useMusl) [ glibc.static ]
     ++ lib.optionals useMusl [ musl ]

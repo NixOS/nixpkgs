@@ -563,7 +563,18 @@ with pkgs;
         curl = buildPackages.curlMinimal.override (old: rec {
           # break dependency cycles
           fetchurl = stdenv.fetchurlBoot;
-          zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; };
+          zlib = buildPackages.zlib.override {
+            fetchurl = stdenv.fetchurlBoot;
+            cmakeMinimal = buildPackages.cmakeMinimal.override {
+              inherit pkg-config;
+              fetchurl = stdenv.fetchurlBoot;
+              darwin = darwin.overrideScope (
+                _: prev: {
+                  DarwinTools = prev.DarwinTools.override { fetchurl = stdenv.fetchurlBoot; };
+                }
+              );
+            };
+          };
           pkg-config = buildPackages.pkg-config.override (old: {
             pkg-config = old.pkg-config.override {
               fetchurl = stdenv.fetchurlBoot;
@@ -6191,13 +6202,6 @@ with pkgs;
   };
 
   xgboostWithCuda = xgboost.override { cudaSupport = true; };
-
-  zlib = callPackage ../development/libraries/zlib {
-    stdenv =
-      # zlib is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
-      # that does not propagate xcrun.
-      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
-  };
 
   inherit
     (rec {
