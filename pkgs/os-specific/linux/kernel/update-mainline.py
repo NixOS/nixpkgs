@@ -80,12 +80,20 @@ def get_hash(kernel: KernelRelease):
     else:
         args = []
 
-    hash = (
-        subprocess.check_output(["nix-prefetch-url", kernel.link] + args)
-        .decode()
-        .strip()
+    hash = subprocess.check_output(
+        [
+            "nix",
+            "--extra-experimental-features",
+            "nix-command",
+            "store",
+            "prefetch-file",
+            "--json",
+            kernel.link,
+        ]
+        + args
     )
-    return f"sha256:{hash}"
+
+    return json.loads(hash)["hash"]
 
 
 def get_oldest_branch(kernels) -> Version:
@@ -124,7 +132,7 @@ def main():
         nixpkgs_branch = branch.replace(".", "_")
 
         old_version = all_kernels.get(branch, {}).get("version")
-        if old_version == kernel.version:
+        if old_version == kernel.version and os.environ.get("FORCE") != "1":
             print(f"linux_{nixpkgs_branch}: {kernel.version} is latest, skipping...")
             continue
 
