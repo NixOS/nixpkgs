@@ -2,8 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchurl,
   autoconf,
   automake,
+  copyDesktopItems,
+  desktopToDarwinBundle,
+  makeDesktopItem,
   pkg-config,
   SDL,
   SDL_mixer,
@@ -13,6 +17,13 @@
   unstableGitUpdater,
 }:
 
+let
+  # upstream has no icon; Debian's is GPL-3+ like the game
+  icon = fetchurl {
+    url = "https://salsa.debian.org/games-team/tecnoballz/-/raw/5dc24424bacf06f69daf428963cd59f0d87d8145/debian/tecnoballz.xpm";
+    hash = "sha256-2i5mDXxZNWx8Gh58g6oh6lLHlqt4fzMHr9Y4/YqcAuM=";
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tecnoballz";
   version = "0.93.1-unstable-2016-05-14";
@@ -27,7 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf
     automake
+    copyDesktopItems
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
   ];
 
   buildInputs = [
@@ -60,9 +75,46 @@ stdenv.mkDerivation (finalAttrs: {
     "scoredir=$(TMPDIR)"
   ];
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postInstall = ''
+    install -Dm644 ${icon} $out/share/icons/hicolor/32x32/apps/tecnoballz.xpm
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     mv $out/bin/tecnoballz-bin $out/bin/tecnoballz
+
+    # desktopToDarwinBundle skips scaling once it finds the 32x32 icon, so
+    # give it every size; point filtering keeps the pixel art sharp
+    for size in 16 32 128 256 512; do
+      for scale in 1 2; do
+        [[ $size$scale == 321 ]] && continue
+        dir=''${size}x''${size}
+        [[ $scale == 2 ]] && dir+=@2
+        px=$((size * scale))
+        mkdir -p $out/share/icons/hicolor/$dir/apps
+        magick ${icon} -filter point -resize ''${px}x''${px} \
+          $out/share/icons/hicolor/$dir/apps/tecnoballz.png
+      done
+    done
   '';
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "tecnoballz";
+      exec = "tecnoballz";
+      icon = "tecnoballz";
+      desktopName = "TecnoballZ";
+      comment = "Play an Arkanoid-like game";
+      categories = [
+        "Game"
+        "ArcadeGame"
+      ];
+      keywords = [
+        "arkanoid"
+        "arcade"
+        "futuristic"
+        "amiga"
+      ];
+    })
+  ];
 
   passthru.updateScript = unstableGitUpdater { };
 
