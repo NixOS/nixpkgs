@@ -91,7 +91,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     zstd
   ];
 
-  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional rustSupport "PURE=--rust";
+  pypaBuildFlags = lib.optional rustSupport "--config-setting=--global-option=--rust";
 
   postInstall =
     (lib.optionalString guiSupport ''
