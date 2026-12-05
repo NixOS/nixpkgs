@@ -7,6 +7,7 @@
   poppler-utils,
   libarchive,
   tzdata,
+  nixosTests,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -58,12 +59,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
       }
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version=branch"
-      "--subpackage"
-      "opdshelf-front"
-    ];
+  passthru = {
+    tests = { inherit (nixosTests) opdshelf; };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version=branch"
+        "--subpackage"
+        "opdshelf-front"
+      ];
+    };
   };
 
   meta = {
