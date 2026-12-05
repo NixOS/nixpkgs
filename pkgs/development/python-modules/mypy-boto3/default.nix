@@ -95,8 +95,8 @@ in
       "sha256-QIHBuNdoUxZSMRWmkCjPFXSxHzx1/3n1ppOTkXSoT4A=";
 
   mypy-boto3-appfabric =
-    buildMypyBoto3Package "appfabric" "1.44.0"
-      "sha256-rNsoHTotxumn5u2Ea+0cF/BX1UD3SxEZdPcYWezjQpY=";
+    buildMypyBoto3Package "appfabric" "1.44.19"
+      "sha256-99FpDJW+31rzVl6uUuunf6hQjlpIdmog66D9bGsPaPs=";
 
   mypy-boto3-appflow =
     buildMypyBoto3Package "appflow" "1.44.0"
