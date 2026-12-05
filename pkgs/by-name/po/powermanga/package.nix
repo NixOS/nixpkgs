@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  desktopToDarwinBundle,
   SDL2,
   SDL2_mixer,
   unstableGitUpdater,
@@ -33,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
   ];
 
   buildInputs = [
@@ -65,7 +69,26 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm644 powermanga.6 -t $out/share/man/man6
     install -Dm644 man/powermanga.fr.6 $out/share/man/fr/man6/powermanga.6
 
+    install -Dm644 powermanga.desktop -t $out/share/applications
+    install -Dm644 powermanga.xpm -t $out/share/icons/hicolor/32x32/apps
+
     runHook postInstall
+  '';
+
+  # desktopToDarwinBundle skips scaling once it finds the 32x32 icon, so give
+  # it every size; point filtering keeps the pixel art sharp
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    for size in 16 32 128 256 512; do
+      for scale in 1 2; do
+        [[ $size$scale == 321 ]] && continue
+        dir=''${size}x''${size}
+        [[ $scale == 2 ]] && dir+=@2
+        px=$((size * scale))
+        mkdir -p $out/share/icons/hicolor/$dir/apps
+        magick powermanga.xpm -filter point -resize ''${px}x''${px} \
+          $out/share/icons/hicolor/$dir/apps/powermanga.png
+      done
+    done
   '';
 
   passthru.updateScript = unstableGitUpdater { };
