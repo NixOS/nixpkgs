@@ -15,13 +15,13 @@
 let
   nodejs = nodejs_24;
   yarn-berry = yarn-berry_4.override { inherit nodejs; };
-  version = "26.11.0";
+  version = "26.12.0";
   src = fetchFromGitHub {
     name = "actualbudget-actual-source";
     owner = "actualbudget";
     repo = "actual";
     tag = "v${version}";
-    hash = "sha256-AjboUgo74ivnQL8BN72Iko9x+9FsggEXmzWar+Qy/vk=";
+    hash = "sha256-XOeHC5bw/Whwr8+l+GvbmjG++vnw0bsju1fmoGVhBUg=";
   };
   translations = fetchFromGitHub {
     name = "actualbudget-translations-source";
@@ -29,8 +29,8 @@ let
     repo = "translations";
     # Note to updaters: this repo is not tagged, so just update this to the Git
     # tip at the time the update is performed.
-    rev = "1061ae505e0c0dd6a1a6e1309b0084270136236e";
-    hash = "sha256-OH90MVqeiwyoUsbiRVp1q7osao3VIaA3tu1k24/cYvY=";
+    rev = "af1a2a2161e60ced0d9dd7f862f2851816996c6c";
+    hash = "sha256-woc9yF3ut3s6VdyLBLw4i2Ezz31s3pt78gflqIEXWic=";
   };
 
 in
@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-fPL9qx4Y0nW7JhlhyA8P+3qNOE4cVWRgziA0Cs8fIEA=";
+    hash = "sha256-97qsKL3YIPN5x1+ncNAjPjk46MbK6OC6SS6wF3k804M=";
   };
 
   pname = "actual-server";
