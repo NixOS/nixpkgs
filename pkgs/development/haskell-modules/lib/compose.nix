@@ -445,11 +445,7 @@ rec {
       '';
     });
 
-  /*
-    Use the gold linker. It is a linker for ELF that is designed
-    "to run as fast as possible on modern systems"
-  */
-  linkWithGold = appendConfigureFlag "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold";
+  linkWithGold = throw "haskell.lib.linkWithGold has been removed, since the gold linker has been removed from GNU binutils in Nixpkgs. Drop the call to use GHC's default linker."; # Added 2026-12-03
 
   /*
     link executables statically against haskell libs to reduce

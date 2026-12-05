@@ -63,8 +63,6 @@ rec {
 
   bootBinutils = pkgs.binutils.bintools.override {
     withAllTargets = false;
-    # Don't need two linkers, disable whatever's not primary/default.
-    enableGold = false;
     # bootstrap is easier w/static
     enableShared = false;
   };

@@ -18,15 +18,10 @@
   texinfo,
   zlib,
 
-  enableGold ? stdenv.targetPlatform.isElf,
   enableShared ? !stdenv.hostPlatform.isStatic,
   # WARN: Enabling all targets increases output size to a multiple.
   withAllTargets ? false,
 }:
-
-# WARN: configure silently disables ld.gold if it's unsupported, so we need to
-# make sure that intent matches result ourselves.
-assert enableGold -> stdenv.targetPlatform.isElf;
 
 let
   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
@@ -174,7 +169,7 @@ stdenv.mkDerivation {
 
       # Use symlinks instead of hard links to save space ("strip" in the
       # fixup phase strips each hard link separately).
-      for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in gold/Makefile.in; do
+      for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in; do
           sed -i "$i" -e 's|ln |ln -s |'
       done
     '';
@@ -220,10 +215,6 @@ stdenv.mkDerivation {
     "--program-prefix=${targetPrefix}"
   ]
   ++ lib.optionals withAllTargets [ "--enable-targets=all" ]
-  ++ lib.optionals enableGold [
-    "--enable-gold"
-    "--enable-plugins"
-  ]
   ++ (
     if enableShared then
       [
@@ -259,7 +250,6 @@ stdenv.mkDerivation {
 
   passthru = {
     inherit targetPrefix;
-    hasGold = enableGold;
     isGNU = true;
   };
 
