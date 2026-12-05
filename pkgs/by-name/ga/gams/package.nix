@@ -8,30 +8,37 @@
   optgamsFile ? null,
 }:
 
-stdenv.mkDerivation rec {
-  version = "25.0.2";
+stdenv.mkDerivation (finalAttrs: {
+  version = "54.7.0";
   pname = "gams";
   src = fetchurl {
-    url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${version}/linux/linux_x64_64_sfx.exe";
-    sha256 = "4f95389579f33ff7c2586838a2c19021aa0746279555cbb51aa6e0efd09bd297";
+    url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${finalAttrs.version}/linux/linux_x64_64_sfx.exe";
+    hash = "sha256-nLt8EdoLzlGCXD5nmFuxSSFKekFcjELCxjmgkZobS9I=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   unpackCmd = "unzip $src";
   nativeBuildInputs = [ unzip ];
   buildInputs = [ file ];
   dontBuild = true;
 
-  installPhase =
-    assert licenseFile != null;
-    ''
-      mkdir -p "$out/bin" "$out/share/gams"
-      cp -a * "$out/share/gams"
-
-      cp ${licenseFile} $out/share/gams/gamslice.txt
-    ''
-    + lib.optionalString (optgamsFile != null) ''
-      cp ${optgamsFile} $out/share/gams/optgams.def
-      ln -s $out/share/gams/optgams.def $out/bin/optgams.def
-    '';
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out/bin" "$out/share/gams"
+    cp -a * "$out/share/gams"
+  ''
+  + lib.optionalString (licenseFile != null) ''
+    cp ${licenseFile} $out/share/gams/gamslice.txt
+  ''
+  + lib.optionalString (optgamsFile != null) ''
+    cp ${optgamsFile} $out/share/gams/optgams.def
+    ln -s $out/share/gams/optgams.def $out/bin/optgams.def
+  ''
+  + ''
+    runHook postInstall
+  '';
 
   postFixup = ''
     for f in $out/share/gams/*; do
@@ -57,4 +64,4 @@ stdenv.mkDerivation rec {
     maintainers = [ lib.maintainers.Scriptkiddi ];
     platforms = lib.platforms.linux;
   };
-}
+})
