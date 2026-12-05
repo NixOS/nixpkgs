@@ -32448,6 +32448,11 @@
     github = "wjohnsto";
     githubId = 785258;
   };
+  wkoszek = {
+    github = "wkoszek";
+    githubId = 483344;
+    name = "Adam Koszek";
+  };
   wkral = {
     email = "william.kral@gmail.com";
     github = "wkral";
