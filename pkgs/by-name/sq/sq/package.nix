@@ -12,16 +12,16 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "sq";
-  version = "0.55.0";
+  version = "0.56.0";
 
   src = fetchFromGitHub {
     owner = "neilotoole";
     repo = "sq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RTRjLsaF34BE91KaU8JcMoFZSxeU+lU7z6BAEQCmxnk=";
+    hash = "sha256-/iRw6fQw0EVM+XPlZQGTT744UT1N9SGk5swDnySMW0c=";
   };
 
-  vendorHash = "sha256-X/0fDqw37n8gPtkjB/Z13tDwJvk2qVCIj8bxgJVUhWE=";
+  vendorHash = "sha256-LUS8EJvoP/q8ckuOfc+7XNzxqesatG0EnrUXri71jyI=";
 
   proxyVendor = true;
 

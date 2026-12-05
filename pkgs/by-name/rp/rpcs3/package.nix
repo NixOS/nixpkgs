@@ -21,7 +21,7 @@
   python3,
   pugixml,
   protobuf_33,
-  llvm,
+  llvm_22,
   cubeb,
   opencv,
   enableDiscordRpc ? false,
@@ -135,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
     pugixml
     sdl3
     protobuf_33
-    llvm
+    llvm_22
     libsm
     opencv.cxxdev
     cubeb

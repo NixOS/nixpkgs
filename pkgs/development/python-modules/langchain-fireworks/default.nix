@@ -49,6 +49,7 @@ buildPythonPackage (finalAttrs: {
   pythonRelaxDeps = [
     "fireworks-ai"
     "langchain-core"
+    "openai"
   ];
 
   nativeCheckInputs = [

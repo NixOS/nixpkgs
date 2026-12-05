@@ -10,13 +10,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dua";
-  version = "3.0.3";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "Byron";
     repo = "dua-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4bGyLKD18LOfnOwIIVorvZcnxWWvsj4YJ/dvRp/CX2U=";
+    hash = "sha256-t1e6L9G65Dc1myAh7RZiROH2DMRqK4x6Si4wZT0YRk0=";
     # Remove unicode file names which leads to different checksums on HFS+
     # vs. other filesystems because of unicode normalisation.
     postFetch = ''
@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
-  cargoHash = "sha256-988dLATivNT7mah0Mzgfgz59RIzSgb0L9Esurw7QGfo=";
+  cargoHash = "sha256-8YUksgymPRs2oT0wlo2XZHfEXxqzSbfwEG1Qh9HfgWo=";
 
   checkFlags = [
     # Skip interactive tests

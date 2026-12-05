@@ -27,13 +27,13 @@
     "vendorHash": null
   },
   "aiven_aiven": {
-    "hash": "sha256-ZmVCbinOoO/hcSTt2zYXKtaYXk/jo34rBbfgoXL8How=",
+    "hash": "sha256-LSbfZMMTfyF0YM+nTm3M2XAgTkROgoRzdQihWqxzmD8=",
     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
     "owner": "aiven",
     "repo": "terraform-provider-aiven",
-    "rev": "v4.66.0",
+    "rev": "v4.67.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-dpSoaJhzAUIiEdURAdSP1ISDC7dXAcKCvCl29rzI3zs="
+    "vendorHash": "sha256-t/HrlRKS2/q0ybMqCJwMnbaJnzCCdsgx4z4SJ6zOUrQ="
   },
   "akamai_akamai": {
     "hash": "sha256-RQgEg8FV6y/6WVYcPOXaC+ZgJtqEsyFYuvFDfPHSsp0=",
@@ -1030,13 +1030,13 @@
     "vendorHash": "sha256-1n0ijlYo05H3ILiAGfqrjCl1dSWTaLnk49RZIKtvg5s="
   },
   "opennebula_opennebula": {
-    "hash": "sha256-ClxUDFacloovD4qKumIWEL+QWyb7JD58w2WyFItPFM8=",
+    "hash": "sha256-tJbHK+zXv9Zh246bORvPJINsxh/S3gWLeIPWgRYfnh4=",
     "homepage": "https://registry.terraform.io/providers/OpenNebula/opennebula",
     "owner": "OpenNebula",
     "repo": "terraform-provider-opennebula",
-    "rev": "v1.5.0",
+    "rev": "v1.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ofzbDmivXgH1i1Gjhpyp0bk3FDs5SnxwoRuNAWyMqyI="
+    "vendorHash": "sha256-9zuipz9XEgeS7Ob/xGlfoBSHW2zBgm5hop0mesk5pRc="
   },
   "opentelekomcloud_opentelekomcloud": {
     "hash": "sha256-Ay3eYbhBneHzin6qoRtWfRguXn21a9M8KvL4/InXSpI=",
@@ -1246,13 +1246,13 @@
     "vendorHash": "sha256-UPEnosJe2ud712EZGqPOiZwpTGCh8fvjvr0kQnmcPsk="
   },
   "spotinst_spotinst": {
-    "hash": "sha256-sB6VYHE9OdAyjrgD/Jd8zbifivBH+eiMwmbc9+VnDdQ=",
+    "hash": "sha256-XUW+pBTalxkCMdQ6OcrP0euK59EhtKFvWtHxVt35RwE=",
     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
     "owner": "spotinst",
     "repo": "terraform-provider-spotinst",
-    "rev": "v1.242.0",
+    "rev": "v1.244.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-eXo4LC21+/XFDwdzkBzhUwT7nmHue+jqTN9Y54oBwMY="
+    "vendorHash": "sha256-lUtggh36+cXZOLhFlgbLiNMcdZzHela7ygPPG5+h7is="
   },
   "statuscakedev_statuscake": {
     "hash": "sha256-zXBZZA+2uRN2FeGrayq0a4EBk7T+PvlBIwbuxwM7yBc=",
@@ -1264,13 +1264,13 @@
     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
   },
   "sumologic_sumologic": {
-    "hash": "sha256-NX3AdEmSiZ3o5NRiv7w4RIoLwWw8WFdQaBC5iDM+hvo=",
+    "hash": "sha256-cG1Jf2dcgDPqxEu1QPZKWGRJabDR6XPteJQqKibQXtw=",
     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
     "owner": "SumoLogic",
     "repo": "terraform-provider-sumologic",
-    "rev": "v3.4.1",
+    "rev": "v3.5.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-zjXVG/UH6QRhBMY8I9PW6HE9RyrkttCQ2NU9Jx0ycM4="
+    "vendorHash": "sha256-InZJy2LBzDKfmCnTd4KhofAik63gpWdUcP0itt8Defk="
   },
   "supabase_supabase": {
     "hash": "sha256-byjmuRZKVxuJu7kJGAfKgVWOTQaz9w9m/h7HqmJMrAE=",
@@ -1417,13 +1417,13 @@
     "vendorHash": null
   },
   "ubiquiti-community_unifi": {
-    "hash": "sha256-Sjmg3WIQ9nyKNZllfUKK4zJfdxGABIMx6HLWwiDKuBM=",
+    "hash": "sha256-jt55isdPLLx0ssajzFFoSwu3KT77G262zntY/lWbWCQ=",
     "homepage": "https://registry.terraform.io/providers/ubiquiti-community/unifi",
     "owner": "ubiquiti-community",
     "repo": "terraform-provider-unifi",
-    "rev": "v0.65.0",
+    "rev": "v0.70.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UBxcPzgxYweXQ5x67zzO/lRY9YlHzOo09Hz531WmLuw="
+    "vendorHash": "sha256-jwZGvPNQoSccxOEyhX1Sewq/L3PcOAvcUkccjdWJJB4="
   },
   "ucloud_ucloud": {
     "hash": "sha256-GKdCq8sJt4S+zN2kRA6eGcp8T7MBnxSufJ/r0EP3snk=",
@@ -1435,13 +1435,13 @@
     "vendorHash": null
   },
   "vancluever_acme": {
-    "hash": "sha256-NViHoBxyAxWQEqua7Rvr145h5n07r3kSlhG4Vq8Q0Xs=",
+    "hash": "sha256-FdJx9diYX5yRkUzLAu2+QUL3AA6drUEH85R91/zNwPc=",
     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
     "owner": "vancluever",
     "repo": "terraform-provider-acme",
-    "rev": "v3.3.1",
+    "rev": "v3.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-DssMO9OCPv7gReq4vc/9fB+ybEfdFJ/yVKYnUhp/ZI0="
+    "vendorHash": "sha256-I077nHJeqAymp5u7Sl0E0FuNI6HLS/MJPsVmlokA0P4="
   },
   "venafi_venafi": {
     "hash": "sha256-9jKKMtjfeKtjYfas6kSWYpHdn6IQdWyf1C1RJVuREX0=",

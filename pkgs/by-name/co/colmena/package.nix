@@ -44,6 +44,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru = {
     # We guarantee CLI and Nix API stability for the same minor version
     apiVersion = builtins.concatStringsSep "." (lib.take 2 (lib.splitVersion finalAttrs.version));
+
+    makeHive =
+      rawHive:
+      import "${finalAttrs.src}/src/nix/hive/eval.nix" {
+        inherit rawHive;
+        hermetic = true;
+      };
   };
 
   meta = {

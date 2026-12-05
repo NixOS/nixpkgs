@@ -2974,6 +2974,12 @@
     githubId = 574938;
     name = "Jonathan Glines";
   };
+  AureliusGemini = {
+    github = "AureliusGemini";
+    githubId = 93374856;
+    matrix = "@aureliusgemini:matrix.org";
+    name = "Elvin Aurelius Yamin";
+  };
   auscaster = {
     github = "auscaster";
     githubId = 100876;
@@ -29581,6 +29587,12 @@
     email = "kacper.gajko1@icloud.com";
     github = "teeco123";
     githubId = 116846689;
+  };
+  teesh3rt = {
+    name = "Teesh";
+    github = "teesh3rt";
+    githubId = 88670913;
+    matrix = "@teesh:teesh.dev";
   };
   teh = {
     email = "tehunger@gmail.com";

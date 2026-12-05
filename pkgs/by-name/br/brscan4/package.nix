@@ -87,9 +87,6 @@ stdenv.mkDerivation rec {
       "$out/bin/brsaneconfig4" \
       --set LD_PRELOAD $preload
 
-    mkdir -p $out/etc/sane.d
-    echo "brother4" > $out/etc/sane.d/dll.conf
-
     mkdir -p $out/etc/udev/rules.d
     cp -p ${udevRules}/etc/udev/rules.d/*.rules \
       $out/etc/udev/rules.d
@@ -98,6 +95,8 @@ stdenv.mkDerivation rec {
 
   dontStrip = true;
   dontPatchELF = true;
+
+  passthru.saneBackendNames = [ "brother4" ];
 
   meta = {
     description = "Brother brscan4 sane backend driver";
