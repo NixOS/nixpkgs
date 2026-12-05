@@ -18,15 +18,15 @@ let
     {
       x86_64-linux = {
         arch = "linux-x64";
-        hash = "sha256-NnINb4ywaINKqNagJK6XampTqhBb3ztT/crNe0YV0fg=";
+        hash = "sha256-ZK76yJ3zrGmhKRYmYCLXl6poUa3B1NAnYemzjuKbuN8=";
       };
       aarch64-linux = {
         arch = "linux-arm64";
-        hash = "sha256-ejzWiDT7Ie3rWkfXHUEyIJGh7Tn/vwXAHRz7q7gwjD8=";
+        hash = "sha256-c+uPJnWcnjjaFYDh2hlZ45GxhPPc+7cCbZjfK3A9Sss=";
       };
       aarch64-darwin = {
         arch = "darwin-arm64";
-        hash = "sha256-LXAtSvfxEGxt7YHMl8S9imDIb6/Mfi7BsTamwnx9sGE=";
+        hash = "sha256-sBtDewb197Spa8oQlRPyZDZPu4aCj8zGXuTxd8aWj6s=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
@@ -50,7 +50,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "csharp";
     publisher = "ms-dotnettools";
-    version = "2.160.4";
+    version = "11.10.7";
     inherit (extInfo) hash arch;
   };
 
