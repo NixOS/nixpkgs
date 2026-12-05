@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-systemdtmpfilesdir=$(out)/lib/tmpfiles.d"
     "--with-systemdsysusersdir=$(out)/lib/sysusers.d/"
     "--with-udev-dir=$(out)/etc/udev"
+    "--with-pidpath=/run"
     "--with-user=nutmon"
     "--with-group=nutmon"
   ]
@@ -135,6 +136,16 @@ stdenv.mkDerivation (finalAttrs: {
     "bin"
     "sbin"
   ];
+
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY=no \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY=yes \
+      --replace-fail \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY_RELOAD=no \
+        SYSTEMD_SUPPORTS_DAEMON_TYPE_NOTIFY_RELOAD=yes
+  '';
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     substituteInPlace $out/lib/systemd/system-shutdown/nutshutdown \
