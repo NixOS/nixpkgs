@@ -74,6 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
+  patches = [
+    # https://gitlab.gnome.org/GNOME/Incubator/resources/-/merge_requests/719
+    ./fix-cgroup-detection.patch
+  ];
+
   meta = {
     description = "Monitor your system resources and processes";
     homepage = "https://gitlab.gnome.org/GNOME/Incubator/resources";
