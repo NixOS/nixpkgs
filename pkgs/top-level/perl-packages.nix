@@ -2428,9 +2428,7 @@ with self;
       IPCRun
       Opcodes
     ];
-    env = lib.optionalAttrs stdenv.cc.isGNU {
-      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-    };
+    env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
     doCheck = false; # test fails
     meta = {
       description = "Perl compiler";
