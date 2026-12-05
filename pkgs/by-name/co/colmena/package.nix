@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "colmena";
-  version = "0.5.0";
+  version = "0.6.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "nix-community";
     repo = "colmena";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YkaWZQV/OO4ZEmin+RHZ/6qFfBah/qSSXduTQMZTNR0=";
+    hash = "sha256-KT429hW5y2MFOGTh6+TmPDo1fDxviv6v0KyKI9KWT4g=";
   };
 
-  cargoHash = "sha256-4Pwql4jz8nP9jOcppSoCEXryT9gN/ZWXFtzvcrjZYVA=";
+  cargoHash = "sha256-olaUuQmFXc/Xy+kwcwvpiV1vTyL5WfU+GTrh3yP7gv8=";
 
   buildInputs = [ nix-eval-jobs ];
   env.NIX_EVAL_JOBS = lib.getExe nix-eval-jobs;
