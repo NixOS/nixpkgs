@@ -74,9 +74,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
     description = "LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks";
     homepage = "https://github.com/markqvist/Sideband";
     license = lib.licenses.cc-by-nc-sa-40;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     mainProgram = "sideband";
   };
 })

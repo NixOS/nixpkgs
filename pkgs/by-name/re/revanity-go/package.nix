@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
     description = "Go implementation of Revanity, a Reticulum/LXMF vanity address generator";
     homepage = "https://github.com/ratspeak/revanity-go";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "revanity-go";
   };
 })

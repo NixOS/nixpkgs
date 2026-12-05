@@ -40,7 +40,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "RNS Monitoring Agent";
     homepage = "https://github.com/lbatalha/rnmon";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "rnmon";
   };
 })
