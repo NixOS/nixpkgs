@@ -112,7 +112,12 @@ in
               for line in order_renew_script.splitlines()
               if "lego run " in line
           ]
-          assert len(lego_run_commands) == 2, lego_run_commands
+
+          # There's a comment that contains `lego run`, remove it here.
+          assert len(lego_run_commands) == 3, lego_run_commands
+          assert lego_run_commands[0].startswith("# when")
+
+          del lego_run_commands[0]
           for command in lego_run_commands:
               args = shlex.split(command)
               assert "--dns.propagation.disable-ans" in args, args
