@@ -1385,6 +1385,7 @@ in
   omnom = runTest ./omnom;
   oncall = runTest ./web-apps/oncall.nix;
   onlyoffice = runTest ./onlyoffice.nix;
+  opdshelf = runTest ./opdshelf.nix;
   open-web-calendar = runTest ./web-apps/open-web-calendar.nix;
   open-webui = runTest ./open-webui.nix;
   openafs = runTest ./openafs.nix;
