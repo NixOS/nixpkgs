@@ -109,7 +109,10 @@ stdenv.mkDerivation (finalAttrs: {
       power up your ship and get special powers, helpers and weapons.
     '';
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ fgaz ];
+    maintainers = with lib.maintainers; [
+      fgaz
+      iedame
+    ];
     platforms = lib.platforms.all;
   };
 })
