@@ -11,11 +11,12 @@
   python-dateutil,
   pythonOlder,
   setuptools,
+  yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiopnsense";
-  version = "1.4.1";
+  version = "1.6.2";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -24,7 +25,7 @@ buildPythonPackage (finalAttrs: {
     owner = "Snuffy2";
     repo = "aiopnsense";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ov0nKGz4MwTDxyvQokftQoGVpPrWBEvcpy4f2QQ66OM=";
+    hash = "sha256-ZXmb4hjrqNHeqYAFhVGgzd1s1MvUQ7vDsZf+Ecr5Jxg=";
   };
 
   build-system = [ setuptools ];
@@ -33,6 +34,7 @@ buildPythonPackage (finalAttrs: {
     aiohttp
     awesomeversion
     python-dateutil
+    yarl
   ];
 
   nativeCheckInputs = [

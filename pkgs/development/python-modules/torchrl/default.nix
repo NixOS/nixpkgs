@@ -355,6 +355,12 @@ buildPythonPackage (finalAttrs: {
     # (in other words, a sandbox issue)
     "test/services/test_python_executor_service.py::TestPythonExecutorService::test_service_execution"
 
+    # Flaky: ray.exceptions.OutOfMemoryError: worker(s) were killed due to the node running low
+    # on memory (depends on the load of the build machine)
+    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_multiple_executions"
+    "test/test_inference_server.py::TestRayTransport"
+    "test/test_loggers.py::TestRayLogger::test_csv_logger_returns_ray_logger"
+
     # Very slow, timing out under load
     "test/test_distributed.py::TestSyncCollector"
 

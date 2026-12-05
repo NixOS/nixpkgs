@@ -22,7 +22,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-  version = "1.2.2";
+  version = "1.2.3";
 
   __structuredAttrs = true;
 
@@ -30,10 +30,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "stalwartlabs";
     repo = "stalwart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FVIOEftgj4lLESkYRrcEqFTkPUZAgGU8jD8D6itPFZg=";
+    hash = "sha256-ulcY/6s7FC07bcAGhHRRquGmuh8Kbt8obEng/jJctfE=";
   };
 
-  cargoHash = "sha256-OtyYiYoRRyxQ1zuWei0ELlaprg+QfQtEUGEB9tcKhqo=";
+  patches = [
+    ./001-expose-foundationdb-feature-for-auditable-builds.patch
+  ];
+
+  cargoHash = "sha256-/x+DppoqNjKG2lUXRumUHYwcbfsx9Nbe1A97wc1TFv4=";
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
@@ -87,7 +91,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "-p"
     "stalwart"
   ];
-  cargoTestFlags = finalAttrs.cargoBuildFlags;
 
   # Since 0.16.27 -> 1.0.0, tests have been deleted from upstream and only accessible in a private repository [1].
   # Therefore, removing all code related to setting up test infra to clean up module, and disable doCheck.
