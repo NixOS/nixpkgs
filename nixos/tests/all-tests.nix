@@ -1778,6 +1778,7 @@ in
   swapspace = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./swapspace.nix { };
   sway = runTest ./sway.nix;
   swayfx = runTest ./swayfx.nix;
+  switchlang = runTest ./switchlang.nix;
   switchTest = runTest {
     imports = [ ./switch-test.nix ];
     _module.args.part = "services";
