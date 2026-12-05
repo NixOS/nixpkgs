@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "z13ctl";
-  version = "1.3.2";
+  version = "1.4.4";
 
   src = fetchFromGitHub {
     owner = "dahui";
     repo = "z13ctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oHGZS45ciompNiSWqP1yS4WnKV47QrO7lBQS4cLwgDs=";
+    hash = "sha256-M4Aw0SOV53b7rYqxJy2aj+nXeDVFzsGkhX2V5F/7T2o=";
   };
 
-  vendorHash = "sha256-KtH7NnJczELuDXCQK7VnI1Cg7if9USxyuADEuYhETwk=";
+  vendorHash = "sha256-MmTbodDm6g8HFWOF4ziOUJkk7T0WIy3ZldYQFMX+ID0=";
 
   subPackages = [ "." ];
 
