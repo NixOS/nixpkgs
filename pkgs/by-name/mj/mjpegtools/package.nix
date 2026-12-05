@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   libdv,
   libjpeg,
   libpng,
@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive
     libdv
     libjpeg
     libpng
@@ -49,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     SDL
     SDL_gfx
   ];
+
+  strictDeps = true;
 
   configureFlags = [ "--without-gtk" ];
 
