@@ -45,6 +45,8 @@
       # Exceptional unsafe packages that we still build and distribute,
       # so users choosing to allow don't have to rebuild them every time.
       permittedInsecurePackages = [
+        "kanidm_1_11-1.11.2"
+        "kanidmWithSecretProvisioning_1_11-1.11.2"
         "olm-3.2.16" # see PR #347899
         "kanidm_1_10-1.10.5"
         "kanidmWithSecretProvisioning_1_10-1.10.5"
