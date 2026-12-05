@@ -204,6 +204,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://supertuxkart.net/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
+      iedame
       peterhoeg
       philocalyst
       SchweGELBin
