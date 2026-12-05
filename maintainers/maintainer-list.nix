@@ -3764,6 +3764,12 @@
     github = "benwis";
     githubId = 6953353;
   };
+  BenZuckier = {
+    name = "Ben Zuckier";
+    email = "git@benzuckier.com";
+    github = "BenZuckier";
+    githubId = 39951657;
+  };
   bepri = {
     email = "imani.pelton@canonical.com";
     github = "bepri";
