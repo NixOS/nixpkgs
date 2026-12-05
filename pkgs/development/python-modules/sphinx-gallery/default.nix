@@ -36,6 +36,7 @@
   memory-profiler,
 
   # tests
+  ffmpeg,
   pytestCheckHook,
 }:
 
@@ -108,6 +109,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeCheckInputs = [
+    ffmpeg
     pytestCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.dev;
