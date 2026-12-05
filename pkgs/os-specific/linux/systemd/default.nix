@@ -193,7 +193,7 @@ assert withHomed -> withCryptsetup;
 assert withHomed -> withPam;
 assert withHomed -> withOpenSSL;
 assert withFido2 -> withOpenSSL;
-assert withSysupdate -> withOpenSSL;
+assert withSysupdate -> (withOpenSSL && withImportd);
 assert withNsresourced -> withLibBPF;
 assert withMountfsd -> withLibBPF;
 assert withImportd -> withOpenSSL;
@@ -283,6 +283,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ (lib.optional withMan "man");
   separateDebugInfo = true;
   __structuredAttrs = true;
+  strictDeps = true;
 
   hardeningDisable = lib.optionals withLibBPF [
     # breaks clang -target bpf; should be fixed to not use
@@ -395,9 +396,42 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonBuildType = "release";
 
+  # These flags should be kept in the same order as systemd's meson_options.txt
   mesonFlags = [
-    # Options
+    # Build identification
+    (lib.mesonOption "version-tag" finalAttrs.version)
 
+    (lib.mesonOption "mode" "release")
+
+    # Linking of systemd programs
+    (lib.mesonOption "libc" (if stdenv.hostPlatform.isMusl then "musl" else "glibc"))
+
+    # Paths to programs
+    (lib.mesonOption "kexec-path" (lib.optionalString withKexectools "${kexec-tools}/bin/kexec"))
+    (lib.mesonOption "kmod-path" (lib.optionalString withKmod "${kmod}/bin/kmod"))
+    (lib.mesonOption "loadkeys-path" (lib.optionalString withVConsole "${kbd}/bin/loadkeys"))
+    (lib.mesonOption "mount-path" "${lib.getOutput "mount" util-linux}/bin/mount")
+    (lib.mesonOption "nologin-path" "${lib.getOutput "login" util-linux}/bin/nologin")
+    (lib.mesonOption "setfont-path" (lib.optionalString withVConsole "${kbd}/bin/setfont"))
+    (lib.mesonOption "sulogin-path" "${lib.getOutput "login" util-linux}/bin/sulogin")
+    (lib.mesonOption "swapoff-path" "${lib.getOutput "swap" util-linux}/sbin/swapoff")
+    (lib.mesonOption "swapon-path" "${lib.getOutput "swap" util-linux}/sbin/swapon")
+    (lib.mesonOption "umount-path" "${lib.getOutput "mount" util-linux}/bin/umount")
+
+    # Various configuration settings
+    # /bin/sh is also the upstream default. Explicitly set this so that we're
+    # independent of upstream changes to the default.
+    (lib.mesonOption "debug-shell" "/bin/sh")
+    # Use the correct path for Bash for user shells (e.g. used in nspawn and
+    # homed), which otherwise defaults to /bin/bash.
+    (lib.mesonOption "default-user-shell" "/run/current-system/sw/bin/bash")
+    (lib.mesonBool "gshadow" (!stdenv.hostPlatform.isMusl))
+    (lib.mesonBool "log-trace" withLogTrace)
+    # Attempts to check /usr/sbin and that fails in macOS sandbox because
+    # permission is denied. If /usr/sbin is not a symlink, it defaults to true.
+    # We set it to false since stdenv moves sbin/* to bin and creates a symlink,
+    # that is, we do not have split bin.
+    (lib.mesonOption "split-bin" "false")
     # We bump this attribute on every (major) version change to ensure that we
     # have known-good value for a timestamp that is in the (not so distant)
     # past. This serves as a lower bound for valid system timestamps during
@@ -407,188 +441,135 @@ stdenv.mkDerivation (finalAttrs: {
     #   https://github.com/systemd/systemd/blob/60e930fc3e6eb8a36fbc184773119eb8d2f30364/NEWS#L258-L266
     (lib.mesonOption "time-epoch" releaseTimestamp)
 
-    (lib.mesonOption "version-tag" finalAttrs.version)
-    (lib.mesonOption "mode" "release")
-    (lib.mesonOption "tty-gid" "3") # tty in NixOS has gid 3
-    (lib.mesonOption "pamconfdir" "${placeholder "out"}/etc/pam.d")
-    (lib.mesonOption "shellprofiledir" "${placeholder "out"}/etc/profile.d")
-    (lib.mesonOption "ntp-servers" "0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
+    # Enablement and installation of components
+    (lib.mesonBool "analyze" withAnalyze)
+    (lib.mesonBool "coredump" withCoredump)
+    (lib.mesonBool "create-log-dirs" false)
+    (lib.mesonBool "efi" withEfi)
+    (lib.mesonBool "firstboot" withFirstboot)
+    (lib.mesonEnable "homed" withHomed)
+    (lib.mesonBool "hostnamed" withHostnamed)
+    (lib.mesonBool "hwdb" withHwdb)
+    (lib.mesonEnable "imds" withImds)
+    (lib.mesonEnable "importd" withImportd)
+    (lib.mesonBool "install-sysconfdir" false)
+    (lib.mesonBool "kernel-install" withKernelInstall)
+    (lib.mesonBool "ldconfig" false)
+    (lib.mesonBool "localed" withLocaled)
+    (lib.mesonBool "logind" withLogind)
+    (lib.mesonBool "machined" withMachined)
+    (lib.mesonBool "mountfsd" withMountfsd)
+    (lib.mesonBool "networkd" withNetworkd)
+    (lib.mesonEnable "nspawn" withNspawn)
+    (lib.mesonBool "nsresourced" withNsresourced)
+    (lib.mesonBool "nss-myhostname" withNss)
+    (lib.mesonEnable "nss-mymachines" (withNss && withMachined))
+    (lib.mesonEnable "nss-resolve" (withNss && withResolved))
+    (lib.mesonBool "nss-systemd" withNss)
+    (lib.mesonBool "oomd" withOomd)
+    (lib.mesonBool "portabled" withPortabled)
+    (lib.mesonBool "quotacheck" false)
+    (lib.mesonEnable "remote" withRemote)
+    (lib.mesonEnable "repart" withRepart)
+    (lib.mesonBool "resolve" withResolved)
+    (lib.mesonBool "sysinstall" withSysinstall)
+    (lib.mesonEnable "sysupdate" withSysupdate)
+    (lib.mesonEnable "sysupdated" withSysupdate)
+    (lib.mesonBool "sysusers" withSysusers)
+    (lib.mesonBool "timedated" withTimedated)
+    (lib.mesonBool "timesyncd" withTimesyncd)
+    (lib.mesonBool "userdb" withUserDb)
+    (lib.mesonEnable "ukify" withUkify)
+    (lib.mesonBool "utmp" withUtmp)
+    (lib.mesonBool "vconsole" withVConsole)
+    (lib.mesonEnable "vmspawn" withVmspawn)
 
-    # /bin/sh is also the upstream default. Explicitly set this so that we're
-    # independent of upstream changes to the default.
-    (lib.mesonOption "debug-shell" "/bin/sh")
+    # Documentation and translations
+    (lib.mesonEnable "man" withMan)
 
-    # Use the correct path for Bash for user shells (e.g. used in nspawn and
-    # homed), which otherwise defaults to /bin/bash.
-    (lib.mesonOption "default-user-shell" "/run/current-system/sw/bin/bash")
-
-    # Attempts to check /usr/sbin and that fails in macOS sandbox because
-    # permission is denied. If /usr/sbin is not a symlink, it defaults to true.
-    # We set it to false since stdenv moves sbin/* to bin and creates a symlink,
-    # that is, we do not have split bin.
-    (lib.mesonOption "split-bin" "false")
-
-    # D-Bus
+    # Installation paths
     (lib.mesonOption "dbuspolicydir" "${placeholder "out"}/share/dbus-1/system.d")
     (lib.mesonOption "dbussessionservicedir" "${placeholder "out"}/share/dbus-1/services")
     (lib.mesonOption "dbussystemservicedir" "${placeholder "out"}/share/dbus-1/system-services")
-
-    # pkgconfig
-    (lib.mesonOption "pkgconfiglibdir" "${placeholder "dev"}/lib/pkgconfig")
+    (lib.mesonOption "pamconfdir" "${placeholder "out"}/etc/pam.d")
     (lib.mesonOption "pkgconfigdatadir" "${placeholder "dev"}/share/pkgconfig")
-
-    # SBAT
-    (lib.mesonOption "sbat-distro" "nixos")
-    (lib.mesonOption "sbat-distro-summary" "NixOS")
-    (lib.mesonOption "sbat-distro-url" "https://nixos.org/")
-    (lib.mesonOption "sbat-distro-pkgname" pname)
-    (lib.mesonOption "sbat-distro-version" finalAttrs.version)
-
-    # Users
-    (lib.mesonOption "system-uid-max" "999")
-    (lib.mesonOption "system-gid-max" "999")
-
-    # Login
-    (lib.mesonOption "sulogin-path" "${lib.getOutput "login" util-linux}/bin/sulogin")
-    (lib.mesonOption "nologin-path" "${lib.getOutput "login" util-linux}/bin/nologin")
-
-    # Mount
-    (lib.mesonOption "mount-path" "${lib.getOutput "mount" util-linux}/bin/mount")
-    (lib.mesonOption "umount-path" "${lib.getOutput "mount" util-linux}/bin/umount")
-
-    # Swap
-    (lib.mesonOption "swapon-path" "${lib.getOutput "swap" util-linux}/sbin/swapon")
-    (lib.mesonOption "swapoff-path" "${lib.getOutput "swap" util-linux}/sbin/swapoff")
-
-    # SSH
-    (lib.mesonOption "sshconfdir" "")
-    (lib.mesonOption "sshdconfdir" "no")
-
-    # RPM
+    (lib.mesonOption "pkgconfiglibdir" "${placeholder "dev"}/lib/pkgconfig")
     # This stops building/installing RPM specific tools.
     (lib.mesonOption "rpmmacrosdir" "no")
+    (lib.mesonOption "sshconfdir" "")
+    (lib.mesonOption "sshdconfdir" "no")
+    (lib.mesonOption "shellprofiledir" "${placeholder "out"}/etc/profile.d")
 
-    # Features
+    # UID/GID allocation and related properties
+    (lib.mesonOption "system-uid-max" "999")
+    (lib.mesonOption "system-gid-max" "999")
+    (lib.mesonOption "tty-gid" "3") # tty in NixOS has gid 3
+
+    # DNS/DNSSEC
+    (lib.mesonOption "ntp-servers" "0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
+
+    # Support for MACs, BPF, and polkit
+    (lib.mesonEnable "apparmor" withApparmor)
+    (lib.mesonEnable "bpf-framework" withLibBPF)
+    (lib.mesonEnable "polkit" withPolkit)
+    (lib.mesonEnable "seccomp" withLibseccomp)
+    (lib.mesonEnable "selinux" withSelinux)
+    (lib.mesonBool "smack" true)
+
+    # Use of various dependencies
+    (lib.mesonEnable "acl" withAcl)
+    (lib.mesonEnable "audit" withAudit)
+    (lib.mesonEnable "dbus" withTests)
+    (lib.mesonEnable "elfutils" withCoredump)
+    (lib.mesonEnable "glib" withTests)
+    (lib.mesonEnable "gnutls" false)
+    (lib.mesonBool "idn" (!stdenv.hostPlatform.isMusl))
+    (lib.mesonEnable "kmod" withKmod)
+    (lib.mesonEnable "libarchive" withLibarchive)
+    (lib.mesonEnable "libcryptsetup" withCryptsetup)
+    (lib.mesonEnable "libcryptsetup-plugins" withCryptsetup)
+    (lib.mesonEnable "libcurl" wantCurl)
+    (lib.mesonEnable "libfido2" withFido2)
+    (lib.mesonEnable "libidn2" withLibidn2)
+    (lib.mesonEnable "microhttpd" withRemote)
+    (lib.mesonEnable "openssl" withOpenSSL)
+    (lib.mesonEnable "p11kit" (withHomed || withCryptsetup))
+    (lib.mesonEnable "pam" withPam)
+    (lib.mesonEnable "passwdqc" false)
+    (lib.mesonEnable "pcre2" withPCRE2)
+    (lib.mesonEnable "pwquality" withPasswordQuality)
+    (lib.mesonEnable "qrencode" withQrencode)
+    (lib.mesonEnable "tpm2" withTpm2Tss)
+    (lib.mesonOption "vmlinux-h" (if vmlinux-btf != null then "provided" else "disabled"))
+    (lib.mesonOption "vmlinux-h-path" (
+      lib.optionalString (vmlinux-btf != null) "${vmlinux-btf}/vmlinux.h"
+    ))
+    (lib.mesonEnable "xenctrl" false)
+    (lib.mesonEnable "xkbcommon" false)
+
+    # Support for compression algorithms
+    (lib.mesonEnable "zlib" withCompression)
+    (lib.mesonEnable "bzip2" withCompression)
+    (lib.mesonEnable "xz" withCompression)
+    (lib.mesonEnable "lz4" withCompression)
+    (lib.mesonEnable "zstd" withCompression)
+
+    # Bootloader options
+    (lib.mesonEnable "bootloader" withBootloader)
+    (lib.mesonOption "sbat-distro" "nixos")
+    (lib.mesonOption "sbat-distro-summary" "NixOS")
+    (lib.mesonOption "sbat-distro-pkgname" pname)
+    (lib.mesonOption "sbat-distro-version" finalAttrs.version)
+    (lib.mesonOption "sbat-distro-url" "https://nixos.org/")
+
+    (lib.mesonOption "bashcompletiondir" (lib.optionalString (!withShellCompletions) "no"))
+    (lib.mesonOption "zshcompletiondir" (lib.optionalString (!withShellCompletions) "no"))
 
     # Tests
     (lib.mesonBool "tests" withTests)
-    (lib.mesonEnable "glib" withTests)
-    (lib.mesonEnable "dbus" withTests)
 
-    # Compression
-    (lib.mesonEnable "bzip2" withCompression)
-    (lib.mesonEnable "lz4" withCompression)
-    (lib.mesonEnable "xz" withCompression)
-    (lib.mesonEnable "zstd" withCompression)
-    (lib.mesonEnable "zlib" withCompression)
-
-    # NSS
-    (lib.mesonEnable "nss-mymachines" (withNss && withMachined))
-    (lib.mesonEnable "nss-resolve" (withNss && withResolved))
-    (lib.mesonBool "nss-myhostname" withNss)
-    (lib.mesonBool "nss-systemd" withNss)
-
-    # Cryptsetup
-    (lib.mesonEnable "libcryptsetup" withCryptsetup)
-    (lib.mesonEnable "libcryptsetup-plugins" withCryptsetup)
-    (lib.mesonEnable "p11kit" (withHomed || withCryptsetup))
-
-    # FIDO2
-    (lib.mesonEnable "libfido2" withFido2)
-    (lib.mesonEnable "openssl" withOpenSSL)
-
-    # Password Quality
-    (lib.mesonEnable "pwquality" withPasswordQuality)
-    (lib.mesonEnable "passwdqc" false)
-
-    # Remote
-    (lib.mesonEnable "remote" withRemote)
-    (lib.mesonEnable "microhttpd" withRemote)
-
-    (lib.mesonEnable "pam" withPam)
-    (lib.mesonEnable "acl" withAcl)
-    (lib.mesonEnable "audit" withAudit)
-    (lib.mesonEnable "apparmor" withApparmor)
-    (lib.mesonEnable "importd" withImportd)
-    (lib.mesonEnable "imds" withImds)
-    (lib.mesonEnable "homed" withHomed)
-    (lib.mesonEnable "polkit" withPolkit)
-    (lib.mesonEnable "elfutils" withCoredump)
-    (lib.mesonEnable "libcurl" wantCurl)
-    (lib.mesonEnable "libidn2" withLibidn2)
-    (lib.mesonEnable "repart" withRepart)
-    (lib.mesonEnable "sysupdate" withSysupdate)
-    (lib.mesonEnable "sysupdated" withSysupdate)
-    (lib.mesonEnable "seccomp" withLibseccomp)
-    (lib.mesonEnable "selinux" withSelinux)
-    (lib.mesonEnable "tpm2" withTpm2Tss)
-    (lib.mesonEnable "pcre2" withPCRE2)
-    (lib.mesonEnable "bpf-framework" withLibBPF)
-    (lib.mesonEnable "bootloader" withBootloader)
-    (lib.mesonEnable "ukify" withUkify)
-    (lib.mesonEnable "kmod" withKmod)
-    (lib.mesonEnable "qrencode" withQrencode)
-    (lib.mesonEnable "vmspawn" withVmspawn)
-    (lib.mesonEnable "libarchive" withLibarchive)
-    (lib.mesonEnable "xenctrl" false)
-    (lib.mesonEnable "gnutls" false)
-    (lib.mesonEnable "xkbcommon" false)
-    (lib.mesonEnable "man" withMan)
-    (lib.mesonEnable "nspawn" withNspawn)
-
-    (lib.mesonBool "vconsole" withVConsole)
-    (lib.mesonBool "analyze" withAnalyze)
-    (lib.mesonBool "logind" withLogind)
-    (lib.mesonBool "localed" withLocaled)
-    (lib.mesonBool "hostnamed" withHostnamed)
-    (lib.mesonBool "machined" withMachined)
-    (lib.mesonBool "networkd" withNetworkd)
-    (lib.mesonBool "oomd" withOomd)
-    (lib.mesonBool "portabled" withPortabled)
-    (lib.mesonBool "hwdb" withHwdb)
-    (lib.mesonBool "timedated" withTimedated)
-    (lib.mesonBool "timesyncd" withTimesyncd)
-    (lib.mesonBool "nsresourced" withNsresourced)
-    (lib.mesonBool "mountfsd" withMountfsd)
-    (lib.mesonBool "userdb" withUserDb)
-    (lib.mesonBool "coredump" withCoredump)
-    (lib.mesonBool "firstboot" withFirstboot)
-    (lib.mesonBool "resolve" withResolved)
-    (lib.mesonBool "sysinstall" withSysinstall)
-    (lib.mesonBool "sysusers" withSysusers)
-    (lib.mesonBool "efi" withEfi)
-    (lib.mesonBool "utmp" withUtmp)
-    (lib.mesonBool "log-trace" withLogTrace)
-    (lib.mesonBool "kernel-install" withKernelInstall)
-    (lib.mesonBool "quotacheck" false)
-    (lib.mesonBool "ldconfig" false)
-    (lib.mesonBool "install-sysconfdir" false)
-    (lib.mesonBool "create-log-dirs" false)
-    (lib.mesonBool "smack" true)
+    # Meson built-in options
     (lib.mesonBool "b_pie" true)
-  ]
-  ++ lib.optionals (withLibBPF && vmlinux-btf != null) [
-    (lib.mesonOption "vmlinux-h" "provided")
-    (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
-  ]
-  ++ lib.optionals withVConsole [
-    (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
-    (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
-  ]
-  ++ lib.optionals withKexectools [
-    (lib.mesonOption "kexec-path" "${kexec-tools}/bin/kexec")
-  ]
-  ++ lib.optionals withKmod [
-    (lib.mesonOption "kmod-path" "${kmod}/bin/kmod")
-  ]
-  ++ lib.optionals (withShellCompletions == false) [
-    (lib.mesonOption "bashcompletiondir" "no")
-    (lib.mesonOption "zshcompletiondir" "no")
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isMusl [
-    (lib.mesonOption "libc" "musl")
-    (lib.mesonBool "gshadow" false)
-    (lib.mesonBool "idn" false)
   ];
   preConfigure = ''
     substituteInPlace src/libsystemd/sd-journal/catalog.c \
