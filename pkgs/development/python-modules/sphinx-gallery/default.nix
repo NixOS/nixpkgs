@@ -41,6 +41,8 @@
 
   # tests
   ffmpeg,
+  optipng,
+  pypandoc,
   jupyterlite-app,
   pytestCheckHook,
 }:
@@ -115,9 +117,17 @@ buildPythonPackage (finalAttrs: {
     ];
   };
 
+  postPatch = ''
+    substituteInPlace sphinx_gallery/tests/test_full.py --replace-fail \
+      'thumbnail = np.asarray(Image.open(thumb_fname))' \
+      'thumbnail = np.asarray(Image.open(thumb_fname).convert("RGB"))'
+  '';
+
   nativeCheckInputs = [
     ffmpeg
-    pkgs.graphviz
+    pkgs.graphviz # TODO how to avoid `pkgs`
+    optipng
+    pypandoc
     pytestCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.dev
