@@ -18367,6 +18367,13 @@
     githubId = 7802795;
     name = "Manoj Karthick";
   };
+  mansalia = {
+    name = "Stepan Zolotuev";
+    github = "mansaliacom";
+    githubId = 236143364;
+    email = "poopenfarten@dismail.de";
+    matrix = "@mansalia:nothing.run";
+  };
   ManUtopiK = {
     email = "emmanuel.salomon@gmail.com";
     github = "ManUtopiK";
