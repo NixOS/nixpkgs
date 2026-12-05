@@ -890,8 +890,8 @@ in
       "sha256-zjNA1ftNr49t6SSEzTWTH0A6ILIkQ8TpiVSsXEbbbZA=";
 
   mypy-boto3-medical-imaging =
-    buildMypyBoto3Package "medical-imaging" "1.44.0"
-      "sha256-kfGcRhjZVxI+uzANt80hKJS3fWJ0wLzIq4GYCLO2t0M=";
+    buildMypyBoto3Package "medical-imaging" "1.44.19"
+      "sha256-ySWXg8DefdHY8Q+1gg0oMbxhHFeOkjQQJv7NusCWhUo=";
 
   mypy-boto3-memorydb =
     buildMypyBoto3Package "memorydb" "1.44.1"
