@@ -13,14 +13,14 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "zennotes-desktop";
-  version = "2.88.0";
-  npmDepsHash = "sha256-98IuhOR+F2FLGvtjF0JAJolv/VzX1HmyEE4N+unvsBo=";
+  version = "2.97.0";
+  npmDepsHash = "sha256-ocMs8un3H5TvX/aBRxx1w9f/rgVNWKHYSXY/UWbTR8w=";
 
   src = fetchFromGitHub {
     owner = "ZenNotes";
     repo = "zennotes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2Ztn3cfL+9qjt9j5JZHwGBjAaC3Qj4G9ZXb2qB/UcD0=";
+    hash = "sha256-qzpBQitZ71Gjf1t0ZM1UWHRZPQh5CLr702Pzmwcs84I=";
   };
 
   npmWorkspace = "apps/desktop";
