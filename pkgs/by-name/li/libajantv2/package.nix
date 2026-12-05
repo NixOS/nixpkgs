@@ -12,6 +12,7 @@
   linuxPackages,
   enableQt ? false,
   qt6,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "aja-video";
     repo = "libajantv2";
-    rev = "ntv2_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+    tag = "ntv2_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
     hash = "sha256-SdS2cV/jqSn1OMbRlvtQesXkV4ZAL5n1BIFl43p4WKQ=";
   };
   patches = [
@@ -84,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit (linuxPackages) ajantv2;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   __structuredAttrs = true;
@@ -94,5 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.lukegb ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libajantv2" ];
   };
 })
