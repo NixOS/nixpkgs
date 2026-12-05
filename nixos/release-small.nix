@@ -98,6 +98,7 @@ rec {
       jdk
       linux
       mariadb
+      ncdu
       nginx
       nodejs
       openssh
