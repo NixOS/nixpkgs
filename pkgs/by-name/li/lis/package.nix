@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lis";
-  version = "2.1.24";
+  version = "2.1.26";
 
   src = fetchzip {
     url = "https://www.ssisc.org/lis/dl/lis-${finalAttrs.version}.zip";
-    hash = "sha256-JFiMZjeov/4tbl2Gaiz2ibrP2jAdXicLdQ548wsgvkg=";
+    hash = "sha256-REe1KzuiLBl6PyVNjJ/eA4n4jVefVu3IbjnMTZsUjtE=";
   };
 
   enableParallelBuilding = true;
