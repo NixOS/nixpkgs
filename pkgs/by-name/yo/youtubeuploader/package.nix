@@ -35,6 +35,7 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/porjo/youtubeuploader";
     changelog = "https://github.com/porjo/youtubeuploader/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "youtubeuploader";
     platforms = lib.platforms.unix;
   };
