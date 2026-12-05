@@ -45,6 +45,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh assets/completions/_rage assets/completions/_rage-keygen
   '';
 
+  # https://github.com/str4d/rage/issues/671
+  checkFlags = [
+    "--skip=strict_encryption_rejects_classic_without_output"
+    "--skip=strict_encryption_errors_do_not_leak_recipient_file_contents"
+    "--skip=invalid_setting_rejected_before_output_or_input"
+    "--skip=strict_decryption_names_each_new_classic_stanza_without_plaintext"
+    "--skip=strict_decryption_rejects_classic_before_plaintext"
+    "--skip=warning_controls_and_successful_decryption"
+    "--skip=strict_decryption_ignores_unknown_stanzas_without_warning"
+    "--skip=postquantum_files_do_not_warn"
+    "--skip=warnings_never_replace_errors"
+    "--skip=invalid_warning_setting_is_rejected_before_io"
+  ];
+
   meta = {
     description = "Simple, secure and modern encryption tool with small explicit keys, no config options, and UNIX-style composability";
     homepage = "https://github.com/str4d/rage";
