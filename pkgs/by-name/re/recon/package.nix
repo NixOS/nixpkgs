@@ -34,7 +34,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
     (makeDesktopItem {
       name = "recon";
       icon = "recon";
-      exec = "recon %u";
+      exec = "ReCon %u";
       terminal = false;
       desktopName = "Recon";
       comment = "Contacts app for Resonite, built with flutter";
@@ -45,7 +45,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
   meta = {
     description = "Contacts app for Resonite, built with flutter";
     homepage = "https://github.com/Nutcake/Recon";
-    mainProgram = "recon";
+    mainProgram = "ReCon";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ bddvlpr ];
