@@ -36,6 +36,10 @@ makeSetupHook {
       }
       .${kernelName} or (throw "${kernelName} is not supported by cargo-tauri.hook");
 
+    # The bundler uses this for Linux bundles instead of downloading a
+    # prebuilt one (./gst-plugin-from-env.patch).
+    gstPluginEnv = lib.optionalString stdenv.hostPlatform.isLinux "export TAURI_BUNDLER_GST_PLUGIN_PATH=${cargo-tauri.gst-plugin}/lib/gstreamer-1.0/libgsttauriasset.so";
+
     fixupScript = lib.optionalString stdenv.hostPlatform.isLinux ''
       gappsWrapperArgs+=(
         --prefix WEBKIT_GST_ALLOWED_URI_PROTOCOLS : "asset"
