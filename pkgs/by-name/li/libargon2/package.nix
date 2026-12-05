@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   fixDarwinDylibNames,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,13 +14,15 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "P-H-C";
     repo = "phc-winner-argon2";
-    rev = finalAttrs.version;
-    sha256 = "0p4ry9dn0mi9js0byijxdyiwx74p1nr8zj7wjpd1fjgqva4sk23i";
+    tag = finalAttrs.version;
+    hash = "sha256-cYipidr4SRfalfzIj7INl5zOo29dRr+AlilWYFvymVw=";
   };
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames
   ];
+
+  strictDeps = true;
 
   patches = [
     # TODO: remove when https://github.com/P-H-C/phc-winner-argon2/pull/277 is merged + released
@@ -46,6 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Key derivation function that was selected as the winner of the Password Hashing Competition in July 2015";
     longDescription = ''
@@ -66,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     mainProgram = "argon2";
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "libargon2" ];
   };
 })
