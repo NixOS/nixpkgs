@@ -19,6 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MKm+vzoZHS8Iu2bFxBHFUtRlFlXJJQli4gFI3ugpJh0=";
   };
 
+  # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace cmake/sdl2/FindSDL2.cmake \
+      --replace-fail 'set(SDL2_LIBRARIES ''${SDL2_LIBRARIES} -framework Cocoa)' \
+        'set(SDL2_LIBRARIES ''${SDL2_LIBRARIES} "-framework Cocoa")'
+  '';
+
   nativeBuildInputs = [
     cmake
   ];
@@ -73,6 +80,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
