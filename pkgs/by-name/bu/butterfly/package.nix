@@ -1,6 +1,6 @@
 {
   lib,
-  flutter344,
+  flutter347,
   fetchFromGitHub,
   runCommand,
   yq-go,
@@ -9,15 +9,15 @@
   dart,
 }:
 
-flutter344.buildFlutterApplication (finalAttrs: {
+flutter347.buildFlutterApplication (finalAttrs: {
   pname = "butterfly";
-  version = "2.5.5";
+  version = "2.6.3";
 
   src = fetchFromGitHub {
     owner = "LinwoodDev";
     repo = "Butterfly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TRIchx3BK+ImF+oORU922BeOnUKG8nvyOh8luLTpi5E=";
+    hash = "sha256-wA2x3WB9XXWDgiuCOBPWawRBsAPdZzJhFVvGXxeibAM=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
