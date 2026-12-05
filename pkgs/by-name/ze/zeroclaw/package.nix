@@ -130,10 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/zeroclaw-labs/zeroclaw";
     changelog = "https://github.com/zeroclaw-labs/zeroclaw/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      drupol
-      nixosclaw
-    ];
+    maintainers = with lib.maintainers; [ nixosclaw ];
     mainProgram = "zeroclaw";
   };
 })
