@@ -60,9 +60,7 @@ let
     '';
     license = lib.licenses.gpl3Only;
     mainProgram = "clash-verge";
-    maintainers = with lib.maintainers; [
-      hhr2020
-    ];
+    maintainers = [ ];
     platforms = lib.platforms.linux;
   };
 in
