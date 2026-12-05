@@ -5,6 +5,7 @@
   fetchFromGitHub,
   python,
   setuptools,
+  binutils,
 }:
 
 buildPythonPackage rec {
@@ -22,6 +23,11 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   doCheck = stdenv.hostPlatform.system == "x86_64-linux" && stdenv.hostPlatform.isGnu;
+
+  allowBinaryBlobPaths = [
+    "test/testfiles_for*"
+    "test/external_tools/readelf" # BAD
+  ];
 
   checkPhase = ''
     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
