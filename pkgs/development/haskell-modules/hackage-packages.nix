@@ -148136,54 +148136,6 @@ self: {
       base,
       clash-lib,
       containers,
-      data-binary-ieee754,
-      fakedata,
-      ghc,
-      ghc-typelits-knownnat,
-      ghc-typelits-natnormalise,
-      hedgehog,
-      hedgehog-fakedata,
-      mmorph,
-      mtl,
-      pretty-show,
-      primitive,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "clash-lib-hedgehog";
-      version = "1.8.5";
-      sha256 = "01zf26hglas4v1hxg6amsv4ckbp09zl6jfw28v65dpwsjzzwwv5g";
-      libraryHaskellDepends = [
-        base
-        clash-lib
-        containers
-        data-binary-ieee754
-        fakedata
-        ghc
-        ghc-typelits-knownnat
-        ghc-typelits-natnormalise
-        hedgehog
-        hedgehog-fakedata
-        mmorph
-        mtl
-        pretty-show
-        primitive
-        text
-        transformers
-      ];
-      description = "Hedgehog Generators for clash-lib";
-      license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  clash-lib-hedgehog_1_10_4 = callPackage (
-    {
-      mkDerivation,
-      base,
-      clash-lib,
-      containers,
       fakedata,
       ghc,
       ghc-typelits-knownnat,
