@@ -71,6 +71,8 @@ else
 
       inherit (basicEnv) pname version;
 
+      derivationArgs.strictDeps = true; # remove this once https://github.com/NixOS/nixpkgs/pull/555734 has been merged
+
       paths = envPaths;
       pathsToLink = [ "/lib" ];
 
@@ -102,12 +104,20 @@ else
     };
   in
   if copyGemFiles then
-    runCommand basicEnv.name (bundlerEnvArgs // { __structuredAttrs = true; }) ''
-      mkdir -p $out
-      for i in $paths; do
-        ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
-      done
-      eval "$postBuild"
-    ''
+    runCommand basicEnv.name
+      (
+        bundlerEnvArgs
+        // {
+          __structuredAttrs = true;
+          strictDeps = true;
+        }
+      )
+      ''
+        mkdir -p $out
+        for i in $paths; do
+          ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
+        done
+        eval "$postBuild"
+      ''
   else
     buildEnv bundlerEnvArgs
