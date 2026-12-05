@@ -8,6 +8,8 @@
   hdf5plugin,
   lxml,
   numpy,
+  packaging,
+  pygments,
   pytestCheckHook,
   python-dateutil,
   scipy,
@@ -39,6 +41,8 @@ buildPythonPackage (finalAttrs: {
     hdf5plugin
     lxml
     numpy
+    packaging
+    pygments
     python-dateutil
     scipy
   ];
