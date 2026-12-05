@@ -788,9 +788,29 @@ Additionally, the following optional arguments can be given:
 : Shell code to be executed before the repository has been fetched, to allow
   changing the environment the fetcher runs in.
 
+*`postCheckout`* (String)
+
+: Shell code executed after the repository has been cloned successfully, but before any `.git` directories are deleted.
+
+  ::: {.example #ex-fetchgit-postCheckout}
+
+  # Use `postCheckout` to store version information:
+
+  ```nix
+  fetchgit {
+    url = "https://...";
+    rev = "...";
+    postCheckout = ''
+      git -C "$out" rev-parse HEAD >"$out"/commit
+    '';
+    hash = "sha256-...";
+  }
+  ```
+  :::
+
 *`postFetch`* (String)
 
-: Shell code executed after the repository has been fetched successfully.
+: Shell code executed after the repository has been fetched successfully and immediately before the output hash is calculated.
   This can do things like check or transform the file.
 
 *`leaveDotGit`* (Boolean)
@@ -799,6 +819,8 @@ Additionally, the following optional arguments can be given:
 
   Be warned though that the git repository format is not stable and this flag is therefore not suitable for actual use by itself.
   Only use this for testing purposes or in conjunction with removing the `.git` directory in `postFetch`.
+
+  If you need to run `git` commands or otherwise access data in `.git` directories, prefer to do so using the `postCheckout` hook, which runs before these directories are deleted.
 
 *`deepClone`* (Boolean)
 
