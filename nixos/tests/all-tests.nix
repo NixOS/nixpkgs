@@ -397,6 +397,7 @@ in
   cagebreak = runTest ./cagebreak.nix;
   calibre-server = import ./calibre-server.nix { inherit pkgs runTest; };
   calibre-web = runTest ./calibre-web.nix;
+  camilladsp = runTest ./camilladsp.nix;
   canaille = runTest ./canaille.nix;
   cardwire = runTest ./cardwire.nix;
   cassandra = runTest {
