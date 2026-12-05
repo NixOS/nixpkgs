@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   popt,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -11,13 +12,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://sourceforge/libdv/libdv-${finalAttrs.version}.tar.gz";
-    sha256 = "1fl96f2xh2slkv1i1ix7kqk576a0ak1d33cylm0mbhm96d0761d3";
+    hash = "sha256-owVzQDOpwlVBpZ6N0cJUQJlTJp6nxxDDnlQL2IUzibo=";
   };
 
   # Disable priority scheduling on Darwin because it doesn’t support sched_setscheduler.
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace encodedv/dvconnect.c \
-      --replace '#ifdef _SC_PRIORITY_SCHEDULING' '#if 0'
+      --replace-fail '#ifdef _SC_PRIORITY_SCHEDULING' '#if 0'
   '';
 
   configureFlags = [
@@ -30,10 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ popt ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Software decoder for DV format video, as defined by the IEC 61834 and SMPTE 314M standards";
     homepage = "https://sourceforge.net/projects/libdv/";
     license = lib.licenses.lgpl21Plus;
+    pkgConfigModules = [ "libdv" ];
     platforms = lib.platforms.unix;
   };
 })
