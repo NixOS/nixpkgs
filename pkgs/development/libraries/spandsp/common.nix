@@ -16,6 +16,7 @@
   sox_ng,
   util-linux,
   which,
+  testers,
 }:
 
 {
@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     autoconf
@@ -220,13 +222,19 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postCheck
   '';
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+
   meta = {
     description = "Portable and modular SIP User-Agent with audio and video support";
     homepage = "https://github.com/freeswitch/spandsp";
     platforms = with lib.platforms; unix;
     maintainers = with lib.maintainers; [ misuzu ];
     teams = [ lib.teams.ngi ];
-    license = lib.licenses.gpl2;
+    license = with lib.licenses; [
+      lgpl21Only # libspandsp
+      gpl2Only # libspandsp-sim
+    ];
+    pkgConfigModules = [ "spandsp" ];
     downloadPage = "https://github.com/freeswitch/spandsp";
   };
 })
