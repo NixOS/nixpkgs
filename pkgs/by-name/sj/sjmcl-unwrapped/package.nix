@@ -3,6 +3,7 @@
   stdenv,
   cargo-tauri,
   fetchFromGitHub,
+  nix-update-script,
   nodejs,
   pnpm,
   pnpmConfigHook,
@@ -17,7 +18,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sjmcl-unwrapped";
-  version = "1.4.1";
+  version = "1.5.0";
 
   __structuredAttrs = true;
 
@@ -25,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "UNIkeEN";
     repo = "SJMCL";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WiIJfsJXvLsFc8bw7bJ4Gm93Bkt/vaveLbD4NKdbkY8=";
+    hash = "sha256-kfuhbe7LZfuqZvUFoVJ34KjXdxNFkDmjAdRgIndp4io=";
   };
 
-  cargoHash = "sha256-75dJmHXWBW88OHPvc8iSrYiLVyC49ARwzu7APMpxFGk=";
+  cargoHash = "sha256-JNKvVP4LEtCetUFfnDyDMHvku30h5SSMSP8xj42LOFk=";
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
@@ -45,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-3AeIVZQN3bgnEshF6tnYDXbmLSyXDOwUSN32mEXOi7g=";
+    hash = "sha256-lxl0fagv3YxgwFMrlngvf4n3202yFI6S0kpC9XaL1RA=";
   };
 
   nativeBuildInputs = [
@@ -66,6 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     glib-networking
     webkitgtk_4_1
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open source Minecraft launcher designed by SJTU Minecraft Club";
