@@ -3936,6 +3936,12 @@
     githubId = 10164833;
     name = "Birk Bohne";
   };
+  birkskyum = {
+    email = "birk.skyum@pm.me";
+    github = "birkskyum";
+    githubId = 74932975;
+    name = "Birk Skyum";
+  };
   bitbloxhub = {
     name = "bitbloxhub";
     github = "bitbloxhub";
