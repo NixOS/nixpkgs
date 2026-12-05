@@ -16,6 +16,8 @@
   libxrender,
   libxtst,
   libxi,
+  glib,
+  libxkbcommon,
   dbus,
 }:
 
@@ -50,6 +52,8 @@ stdenv.mkDerivation rec {
     libxrender
     libxtst
     libxi
+    glib
+    libxkbcommon
   ];
 
   sourceRoot = ".";
