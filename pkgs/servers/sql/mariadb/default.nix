@@ -18,6 +18,7 @@ let
       makeWrapper,
       pkg-config,
       # Common components
+      bashNonInteractive,
       curl,
       libiconv,
       ncurses,
@@ -52,7 +53,7 @@ let
       libsodium,
       msgpack-cxx,
       zeromq,
-      git,
+      gitMinimal,
       withStorageRocks ? true,
       withEmbedded ? false,
       withNuma ? false,
@@ -79,6 +80,9 @@ let
           url = "https://archive.mariadb.org/mariadb-${finalAttrs.version}/source/mariadb-${finalAttrs.version}.tar.gz";
           inherit hash;
         };
+
+        strictDeps = true;
+        __structuredAttrs = true;
 
         outputs = [
           "out"
@@ -112,7 +116,12 @@ let
           perl
           libedit
         ]
-        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ jemalloc ];
+        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+          jemalloc
+        ]
+        ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+          bashNonInteractive
+        ];
 
         prePatch = ''
           sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
@@ -279,6 +288,7 @@ let
           bison
           boost.dev
           flex
+          gitMinimal
         ];
 
         buildInputs =
@@ -294,7 +304,6 @@ let
             judy
             libevent
             libxml2
-            git
           ]
           ++ lib.optional withNuma numactl
           ++ lib.optionals stdenv.hostPlatform.isLinux [ linux-pam ]
