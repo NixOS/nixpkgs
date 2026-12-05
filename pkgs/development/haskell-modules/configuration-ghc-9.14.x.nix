@@ -84,7 +84,7 @@ with haskellLib;
   # Version upgrades
   #
 
-  ghc-exactprint_1_14_3_0 = addBuildDepends [
+  ghc-exactprint_1_14_4_0 = addBuildDepends [
     # cabal2nix drops conditional block: impl (ghc >= 9.14)
     self.containers
     self.Diff
@@ -94,44 +94,12 @@ with haskellLib;
     self.silently
     self.syb
     self.HUnit
-  ] super.ghc-exactprint_1_14_3_0;
+  ] super.ghc-exactprint_1_14_4_0;
 
-  ghc-exactprint = doDistribute self.ghc-exactprint_1_14_3_0;
+  ghc-exactprint = doDistribute self.ghc-exactprint_1_14_4_0;
   ghc-lib = doDistribute self.ghc-lib_9_14_1_20251220;
   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
-
-  # Cabal 3.18 excludes process 1.6.26.1, which ships with GHC 9.14.1.
-  # Use a newer process for Cabal 3.18 and for everything in the
-  # cabal-install closure that depends on process directly.
-  Cabal_3_18_2_0 = super.Cabal_3_18_2_0.override {
-    process = self.process_1_6_30_0;
-  };
-  inherit
-    (
-      let
-        withNewProcess = pkg: pkg.override { process = self.process_1_6_30_0; };
-        processOverlay = cself: csuper: {
-          echo = withNewProcess csuper.echo;
-          edit-distance = withNewProcess csuper.edit-distance;
-          hooks-exe = withNewProcess csuper.hooks-exe;
-          open-browser = withNewProcess csuper.open-browser;
-          # Test suites depend on tasty, which links the GHC-bundled process
-          hackage-security = dontCheck csuper.hackage-security;
-        };
-      in
-      {
-        cabal-install = (super.cabal-install.overrideScope processOverlay).override {
-          process = self.process_1_6_30_0;
-          # GHC 9.14 ships semaphore-compat 1.0.0, cabal-install 3.18 needs >= 2.0.1
-          semaphore-compat = self.semaphore-compat_2_0_1;
-        };
-        cabal-install-solver = dontCheck (super.cabal-install-solver.overrideScope processOverlay);
-      }
-    )
-    cabal-install
-    cabal-install-solver
-    ;
 
   # hlint does not support GHC 9.14 yet, it requires ghc-lib-parser 9.12
   # https://github.com/ndmitchell/hlint/issues/1672
@@ -157,14 +125,24 @@ with haskellLib;
     (
       let
         hls_overlay = lself: lsuper: {
-          # HLS can't use Cabal 3.18 yet: Cabal 3.18 excludes process 1.6.26.1,
-          # so we build it against process 1.6.30.0, but HLS links the ghc
-          # library, which depends on the process 1.6.26.1 bundled with GHC.
-          # Mixing both process versions in one closure fails. Cabal 3.16 still
-          # accepts the bundled process.
-          Cabal-syntax = lself.Cabal-syntax_3_16_1_0;
-          Cabal = lself.Cabal_3_16_1_0;
-          cabal-install = lself.cabal-install_3_16_1_0;
+          # Override the Cabal 3.14 pins from configuration-common.nix, which
+          # don't support GHC 9.14. Use the bundled Cabal 3.16, which ormolu
+          # and fourmolu require.
+          Cabal-syntax = null;
+          Cabal = null;
+          # No cabal-install for GHC 9.14.2 builds with Cabal 3.16 (3.16 rejects
+          # the bundled semaphore-compat 2.0.1, 3.18 needs Cabal 3.18). HLS only
+          # needs the cabal-add library, so drop the executable and its tests,
+          # which are the only parts that depend on cabal-install.
+          cabal-install = null;
+          cabal-add = overrideCabal (drv: {
+            isExecutable = false;
+            executableHaskellDepends = [ ];
+            doCheck = false;
+            postPatch = drv.postPatch or "" + ''
+              sed -i '/^executable /,$d' cabal-add.cabal
+            '';
+          }) lsuper.cabal-add;
           # hlint does not support GHC 9.14, yet:
           # https://github.com/ndmitchell/hlint/issues/1672
           apply-refact = null;
@@ -176,10 +154,33 @@ with haskellLib;
         };
       in
       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
-        ghcide = super.ghcide;
+        ghcide = appendPatches [
+          # Support GHC 9.14.2
+          # https://github.com/haskell/haskell-language-server/pull/5045
+          (pkgs.fetchpatch {
+            name = "ghcide-ghc-9.14.2-1.patch";
+            url = "https://github.com/haskell/haskell-language-server/commit/2e2e62ec6540c6502e3978454bc58fab78c7be0b.patch";
+            relative = "ghcide";
+            hash = "sha256-IVkJZFPem/Ert5c1L9ssD2Zx9NS5EkjTCdGE4V3QnP8=";
+          })
+          (pkgs.fetchpatch {
+            name = "ghcide-ghc-9.14.2-2.patch";
+            url = "https://github.com/haskell/haskell-language-server/commit/35622ace961823626e7433abf1bb58b1c966f823.patch";
+            relative = "ghcide";
+            hash = "sha256-HY5aokYB5/dimC5CyrHR51xwyocONeO1RAqeS0fe7ps=";
+          })
+        ] super.ghcide;
         haskell-language-server = lib.pipe super.haskell-language-server [
           (disableCabalFlag "hlint")
           (disableCabalFlag "stylishHaskell")
+          (appendPatch (
+            pkgs.fetchpatch {
+              # https://github.com/haskell/haskell-language-server/pull/5103
+              name = "hls-support-fourmolu-0.21.patch";
+              url = "https://github.com/haskell/haskell-language-server/commit/bf23e472f2290d4eb136b44930f303c9159fc907.patch";
+              hash = "sha256-6JLQ/P+fBsgZFYUlvAfru+Urv+g+iuWrPqm8d/0a7gg=";
+            }
+          ))
         ];
         hls-plugin-api = super.hls-plugin-api;
       }
