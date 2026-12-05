@@ -12,11 +12,14 @@ stdenv.mkDerivation (finalAttrs: {
   version = "9.03.01";
 
   src = fetchFromGitLab {
-    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
-    rev = finalAttrs.version;
-    repo = "icmake";
     owner = "fbb-git";
+    repo = "icmake";
+    tag = finalAttrs.version;
+    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   setSourceRoot = ''
     sourceRoot=$(echo */icmake)
@@ -27,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     patchShebangs ./
-    substituteInPlace INSTALL.im --replace "usr/" ""
+    substituteInPlace INSTALL.im --replace-fail "usr/" ""
   '';
 
   buildPhase = ''
