@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  fetchFromGitHub,
   autoconf,
   automake,
   SDL,
@@ -9,15 +9,18 @@
   SDL_image,
   libmikmod,
   tinyxml,
+  unstableGitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tecnoballz";
-  version = "0.93.1";
+  version = "0.93.1-unstable-2016-05-14";
 
-  src = fetchurl {
-    url = "https://linux.tlk.fr/games/TecnoballZ/download/tecnoballz-${finalAttrs.version}.tgz";
-    sha256 = "sha256-WRW76e+/eXE/KwuyOjzTPFQnKwNznbIrUrz14fnvgug=";
+  src = fetchFromGitHub {
+    owner = "brunonymous";
+    repo = "tecnoballz";
+    rev = "921c5c0ef8e245d5f7cf87dce19d89167413abf1";
+    hash = "sha256-dzu/A5fYLrJ87Q4VlelZB8P0uzhMHQSNfwJxDjWPtxg=";
   };
 
   nativeBuildInputs = [
@@ -33,12 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
     tinyxml
   ];
 
-  # Newer compilers introduced warnings
-  postPatch = ''
-    substituteInPlace configure.ac \
-      --replace "-Werror" ""
-  '';
-
   preConfigure = ''
     ./bootstrap
   '';
@@ -50,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Otherwise it will try to write in /var/games at install time
     "scoredir=$(TMPDIR)"
   ];
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     homepage = "https://linux.tlk.fr/games/TecnoballZ/";
