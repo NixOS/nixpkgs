@@ -222,6 +222,10 @@ buildPythonPackage (finalAttrs: {
 
   patches = [
     ./01-fix-tests.patch
+    # The tests import inline-snapshot internals from their >= 0.37 location;
+    # nixpkgs has 0.34.2, where the same objects live one module up.
+    # Drop once inline-snapshot >= 0.37 reaches master (it is on staging).
+    ./02-inline-snapshot-0.34.patch
   ];
 
   # Some of the tests use localhost networking.
