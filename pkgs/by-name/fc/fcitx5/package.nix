@@ -106,7 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   passthru = {
-    updateScript = ./update.py;
     tests = {
       inherit (nixosTests) fcitx5;
     };
