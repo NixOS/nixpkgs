@@ -37,25 +37,3 @@ index e2cb9505..fec013a9 100644
          timeout=60,
      )
      expected_probe = (
-diff --git a/tests/test_http_https.py b/tests/test_http_https.py
-index 7b795148..2c9c559a 100644
---- a/tests/test_http_https.py
-+++ b/tests/test_http_https.py
-@@ -80,7 +80,7 @@ def local_https_server(tmp_path: Path, monkeypatch: MonkeyPatch) -> Iterator[tup
-         "HTTPS_PROXY",
-         "HTTP_PROXY",
-         "SSL_CERT_DIR",
--        "SSL_CERT_FILE",
-+        "NIX_SSL_CERT_FILE",
-         "all_proxy",
-         "https_proxy",
-         "http_proxy",
-@@ -241,7 +241,7 @@ def test_https_trusted_ca_verifies_and_generates_model(
-     """Trust the generated CA and verify a real TLS connection without disabling checks."""
-     server_url, ca_path = local_https_server
-     schema_url = f"{server_url}/pet.json"
--    monkeypatch.setenv("SSL_CERT_FILE", str(ca_path))
-+    monkeypatch.setenv("NIX_SSL_CERT_FILE", str(ca_path))
-     pinned_output_path = tmp_path / "pinned-pet.txt"
-     pinned_output_path.write_text(
-         _get_pinned_https_body(schema_url, verify=True),

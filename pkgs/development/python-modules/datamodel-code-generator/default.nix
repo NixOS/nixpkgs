@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  python,
 
   # build-system
   hatch-vcs,
@@ -53,6 +52,7 @@
   trustme,
   coverage,
   covdefaults,
+  gitMinimal,
   pytestCheckHook,
 }:
 
@@ -117,36 +117,22 @@ buildPythonPackage (finalAttrs: {
     # leverage coverage to check code execution.
     coverage
     covdefaults
+    # Needed by tests/test_resolve_release_draft_pr_script.py
+    gitMinimal
     pytestCheckHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   disabledTests = [
-    # remote testing, name resolution failure.
-    "test_openapi_parser_parse_remote_ref"
-
-    # ruff formatting changed, causing errors such as
-    #   Failed: Output mismatch
-    #   AssertionError: Content mismatch for ...
-    "test_no_use_type_checking_imports"
-    "test_ruff_batch_formatting_directory"
-    "test_ruff_check_and_format_combined"
-    "test_ruff_check_only"
-    "test_type_checking_imports_default_to_runtime_imports_for_modular_pydantic_ruff"
-
-    # Double-check:
-
-    # Output mismatch
+    # Some cases compare the runtime dump of the generated models with upstream's
+    # recordings made with pydantic 2.12; pydantic 2.13 orders keys differently and
+    # includes unset optional fields. The generated code itself matches.
     "test_additional_pattern_intersections"
-    "test_undeclared_required"
-    # Generated SSL certificate not found by the test,
-    # despite the patch
-    "test_https_trusted_ca_verifies_and_generates_model"
+    "test_undeclared_required and not test_undeclared_required_variants"
   ];
 
   disabledTestPaths = [
-    # This tests a script for the CI/CD pipeline, not part of the package itself.
-    "tests/test_resolve_release_draft_pr_script.py"
+    # Upstream's release benchmark tooling; one test also requires node.js.
     "tests/test_build_release_benchmark_docs_script.py"
   ];
 
@@ -168,11 +154,8 @@ buildPythonPackage (finalAttrs: {
   preCheck = ''
     export DATAMODEL_CODE_GENERATOR_TEST_DEFAULT_FORMATTER=builtin
     export DATAMODEL_CODE_GENERATOR_EXPECTED_HTTP_BACKEND=httpx
-  '';
-
-  postCheck = ''
-    unset DATAMODEL_CODE_GENERATOR_TEST_DEFAULT_FORMATTER
-    unset DATAMODEL_CODE_GENERATOR_EXPECTED_HTTP_BACKEND
+    # nixpkgs' OpenSSL reads NIX_SSL_CERT_FILE before SSL_CERT_FILE, which the HTTPS tests set to their own CA.
+    unset NIX_SSL_CERT_FILE
   '';
 
   pythonImportsCheck = [ "datamodel_code_generator" ];
