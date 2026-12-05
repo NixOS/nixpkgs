@@ -9,22 +9,28 @@
 
   # dependencies
   argcomplete,
-  black,
   genson,
   inflect,
-  isort,
   jinja2,
   packaging,
   pydantic,
   pyyaml,
+  typing-extensions,
 
   # optional-dependencies
+  # black:
+  black,
   # debug:
   pysnooper,
   # graphql:
   graphql-core,
   # http:
+  certifi,
   httpx,
+  # httpx2:
+  httpx2,
+  # isort
+  isort,
   # protobuf:
   grpcio-tools,
   # ruff:
@@ -36,6 +42,7 @@
   watchfiles,
 
   # tests
+  cryptography,
   email-validator,
   hypothesis,
   hypothesis-jsonschema,
@@ -45,20 +52,32 @@
   pytest-mock,
   pytest-timeout,
   pytest-xdist,
-  pytestCheckHook,
+  python-ulid,
   time-machine,
+  lxml,
+  trustme,
+  coverage,
+  covdefaults,
+  openssl,
+  # tests: upstream's `client` and `fastapi` dependency groups
+  fastapi,
+  mcp,
+  python-multipart,
+  uvicorn,
+  websockets,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "datamodel-code-generator";
-  version = "0.71.0";
+  version = "0.108.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "datamodel-code-generator";
     repo = "datamodel-code-generator";
     tag = finalAttrs.version;
-    hash = "sha256-0vh/iynZzmMzvdUXNScb+JWANdSrzPLT1qt+jyKleg4=";
+    hash = "sha256-pxui/Ix8mDtL2imR9zRex+JiMp5vEc+EAoTK/HQn/YM=";
   };
 
   build-system = [
@@ -76,24 +95,34 @@ buildPythonPackage (finalAttrs: {
     packaging
     pydantic
     pyyaml
+    typing-extensions
   ];
 
   optional-dependencies = lib.fix (self: {
+    argcomplete = [ argcomplete ];
+    black = [ black ];
     debug = [ pysnooper ];
+    genson = [ genson ];
     graphql = [ graphql-core ];
-    http = [ httpx ];
+    http = [
+      certifi
+      httpx
+    ];
+    httpx2 = [ httpx2 ];
+    isort = [ isort ];
+    jinja2 = [ jinja2 ];
     protobuf = [ grpcio-tools ];
     ruff = [ ruff ];
     validation = [
+      certifi
       openapi-spec-validator
       prance
     ];
-    watch = [
-      watchfiles
-    ];
+    watch = [ watchfiles ];
   });
 
   nativeCheckInputs = [
+    cryptography
     email-validator
     hypothesis
     hypothesis-jsonschema
@@ -103,27 +132,113 @@ buildPythonPackage (finalAttrs: {
     pytest-mock
     pytest-timeout
     pytest-xdist
-    pytestCheckHook
+    python-ulid
     time-machine
+    lxml
+    trustme
+    # The following is needed to run some tests that
+    # leverage coverage to check code execution.
+    coverage
+    covdefaults
+    # Needed by tests/test_http_https.py to hash a CA directory
+    openssl
+    # Upstream's `client` and `fastapi` dependency groups, needed by tests/api_generation/
+    fastapi
+    mcp
+    python-multipart
+    uvicorn
+    websockets
+    pytestCheckHook
   ]
+  ++ httpx2.optional-dependencies.http2
+  ++ httpx2.optional-dependencies.ws
+  ++ jsonschema.optional-dependencies.format-nongpl
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   disabledTests = [
-    # remote testing, name resolution failure.
-    "test_openapi_parser_parse_remote_ref"
+    # Fail with pydantic 2.13 (upstream tests with 2.14):
+    # https://github.com/datamodel-code-generator/datamodel-code-generator/issues/7787
+    "test_additional_pattern_intersections"
+    "test_undeclared_required and not test_undeclared_required_variants"
+    "test_main_literal_constraints"
+    "test_main_number_constraints_on_declared_numbers"
+    "test_main_unique_items_as_set_extra_items"
+    "test_open_enum_base_classes"
+    "test_main_openapi_discriminator_optional_literal"
+    "test_main_openapi_cross_module_evaluated_alias"
+  ];
 
-    # ruff formatting changed, causing errors such as
-    #   Failed: Output mismatch
-    #   AssertionError: Content mismatch for ...
-    "test_no_use_type_checking_imports"
-    "test_ruff_batch_formatting_directory"
-    "test_ruff_check_and_format_combined"
-    "test_ruff_check_only"
-    "test_type_checking_imports_default_to_runtime_imports_for_modular_pydantic_ruff"
+  disabledTestPaths = [
+    # Upstream's release benchmark tooling; one test also requires node.js.
+    "tests/test_build_release_benchmark_docs_script.py"
+    # Fail with pydantic 2.13 (upstream tests with 2.14):
+    # https://github.com/datamodel-code-generator/datamodel-code-generator/issues/7787
+    "tests/main/jsonschema/test_allof_ref_siblings.py"
+    "tests/model_codecs/test_backend_comparisons.py"
+    "tests/api_generation/test_client_runtime.py"
+    "tests/api_generation/test_fastapi_server.py"
+
+    # The rest test upstream's development tooling, not the package:
+    # scripts/ (docs builders, release, changelog and CI helpers), which is not installed
+    "tests/test_*_script.py"
+    # documentation, and the docs of the bundled agent skill
+    "tests/test_docs_*.py"
+    "tests/cli_doc"
+    "tests/skills"
+    # release workflow and change records
+    "tests/test_change_records.py"
+    "tests/test_release_draft_workflow.py"
+    "tests/test_repository_transfer.py"
+    "tests/main/test_shape_compositions.py::test_a_seeded_difference_is_found_unless_a_record_covers_it"
+    "tests/main/test_shape_compositions.py::test_a_run_refuses_what_the_gate_would_fail"
+    "tests/main/test_shape_compositions.py::test_a_run_refuses_a_selector_that_names_an_unreleased_option"
+    "tests/main/test_shape_compositions.py::test_an_identity_run_that_compared_nothing_fails"
+    # CI, pre-commit and source-tree checks
+    "tests/test_ci_workflow.py"
+    "tests/test_checks_are_run.py"
+    "tests/test_pre_commit_hooks.py"
+    "tests/test_source_model.py"
+    "tests/test_source_rules.py"
+    "tests/test_architecture_boundaries.py"
+    "tests/test_decision_homes.py"
+    "tests/test_legacy_rows.py"
+    "tests/test_package_metadata.py"
+    "tests/parser/test_generation_store_usage.py"
+    # self-tests of the test suite's own helpers
+    "tests/test_assert_helper_usage.py"
+    "tests/test_conftest_helpers.py"
+    "tests/test_capabilities.py"
+    "tests/checks/test_checks.py"
+    "tests/test_generated_import_closure.py"
+    # memory measurement tooling
+    "tests/main/test_memory.py"
+  ];
+
+  disabledTestMarks = [
+    # Performance & benchmark tests
+    "benchmark"
+    "perf"
+  ];
+
+  patches = [
+    ./01-fix-tests.patch
+    # The tests import inline-snapshot internals from their >= 0.37 location;
+    # nixpkgs has 0.34.2, where the same objects live one module up.
+    # Drop once inline-snapshot >= 0.37 reaches master (it is on staging).
+    ./02-inline-snapshot-0.34.patch
   ];
 
   # Some of the tests use localhost networking.
   __darwinAllowLocalNetworking = true;
+
+  # The tests are run with the builtin formatter, which is not the default, as it is done in the upstream.
+  # https://github.com/datamodel-code-generator/datamodel-code-generator/blob/34f144ff3569ef7525c1718a5d818841ed2cc43a/tox.ini#L135
+  preCheck = ''
+    export DATAMODEL_CODE_GENERATOR_TEST_DEFAULT_FORMATTER=builtin
+    export DATAMODEL_CODE_GENERATOR_EXPECTED_HTTP_BACKEND=httpx
+    # nixpkgs' OpenSSL reads NIX_SSL_CERT_FILE before SSL_CERT_FILE, which the HTTPS tests set to their own CA.
+    unset NIX_SSL_CERT_FILE
+  '';
 
   pythonImportsCheck = [ "datamodel_code_generator" ];
 

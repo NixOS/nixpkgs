@@ -1,0 +1,39 @@
+diff --git a/tests/test_resolver.py b/tests/test_resolver.py
+index 2ed3ab7..adae63f 100644
+--- a/tests/test_resolver.py
++++ b/tests/test_resolver.py
+@@ -320,7 +320,7 @@ def test_model_resolver_pickles_are_compatible_across_the_resolver_state_rename(
+             [sys.executable, str(MODEL_RESOLVER_PICKLE_HELPER), direction, str(pickle_path)],
+             check=True,
+             capture_output=True,
+-            env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)},
++            env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).parent.parent)}"},
+             text=True,
+         )
+         outputs.append(result.stdout)
+diff --git a/tests/main/test_main_watch.py b/tests/main/test_main_watch.py
+index 350eaf8..c8090a9 100644
+--- a/tests/main/test_main_watch.py
++++ b/tests/main/test_main_watch.py
+@@ -2829,7 +2829,7 @@ def test_regular_generation_does_not_load_watch_dependency_collector(tmp_path: P
+         WATCH_DATA_PATH.parent / "python/custom_formatters/reloadable_watch.py",
+         formatter_directory / "normal_formatter.py",
+     )
+-    environment = {**os.environ, "PYTHONPATH": f"{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
++    environment = {**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
+     formatter_script = """\
+ import sys
+ from datamodel_code_generator.format import CodeFormatter, Formatter, PythonVersionMin
+diff --git a/tests/main/test_inflect_isolation.py b/tests/main/test_inflect_isolation.py
+index 9739cb3..a369fcb 100644
+--- a/tests/main/test_inflect_isolation.py
++++ b/tests/main/test_inflect_isolation.py
+@@ -66,7 +66,7 @@ def test_inflect_independent_callers_preserve_checks_and_names(
+         capture_output=True,
+         text=True,
+         cwd=root,
+-        env={**os.environ, **CHILD_COVERAGE_ENV, "PYTHONPATH": str(root / "src")},
++        env={**os.environ, **CHILD_COVERAGE_ENV, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(root / 'src')}"},
+         timeout=60,
+     )
+     assert_output(result.stdout)

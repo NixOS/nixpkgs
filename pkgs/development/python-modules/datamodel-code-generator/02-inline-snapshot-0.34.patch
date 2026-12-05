@@ -1,0 +1,44 @@
+diff --git a/scripts/fix_expected.py b/scripts/fix_expected.py
+index f3dda42e..cd94d43a 100644
+--- a/scripts/fix_expected.py
++++ b/scripts/fix_expected.py
+@@ -414,7 +414,7 @@ def deduplicate_expected(paths: Sequence[str], root: Path = ROOT) -> int:
+ 
+ def ci_variable() -> str | None:
+     """Return the variable that marks this run as CI, as the test suite decides it, or None."""
+-    from inline_snapshot._core._snapshot_session import is_ci_run  # noqa: PLC0415, PLC2701
++    from inline_snapshot._snapshot_session import is_ci_run  # noqa: PLC0415, PLC2701
+ 
+     return is_ci_run() or None
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 492a9590..9a958f21 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -29,7 +29,7 @@ from urllib.parse import urlparse
+ import pytest
+ import time_machine
+ from coverage.config import CoverageConfig
+-from inline_snapshot._core._global_state import state as inline_snapshot_state
++from inline_snapshot._global_state import state as inline_snapshot_state
+ from typing_extensions import Required
+ 
+ from datamodel_code_generator import MIN_VERSION
+@@ -990,7 +990,7 @@ def _ci_environment() -> CiEnvironment:
+     CI runs never create or fix expected output, even with an explicit ``--inline-snapshot=create`` or ``fix``, and
+     their failures print the payload that applies CI's output locally. tox passes the variables on (``pass_env``).
+     """
+-    from inline_snapshot._core._snapshot_session import is_ci_run
++    from inline_snapshot._snapshot_session import is_ci_run
+ 
+     github = bool(os.environ.get("GITHUB_ACTIONS"))
+     return CiEnvironment(is_ci_run() or None, github, os.environ.get("GITHUB_RUN_ID") if github else None)
+@@ -1311,7 +1311,7 @@ class _Ledger:
+     def start(self) -> None:
+         state = inline_snapshot_state()
+         if self.ci.variable is not None:
+-            from inline_snapshot._core._flags import Flags
++            from inline_snapshot._flags import Flags
+ 
+             state.update_flags = Flags()
+             state.flags -= _UPDATE_CATEGORIES
