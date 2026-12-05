@@ -16143,6 +16143,11 @@
     githubId = 4032;
     name = "Kristoffer Thømt Ravneberg";
   };
+  Kris-Taileer = {
+    github = "Kris-Taileer";
+    githubId = 191796700;
+    name = "Kris Taileer";
+  };
   krishnans2006 = {
     email = "krishnans2006@gmail.com";
     matrix = "@krishnans2006:matrix.org";
