@@ -110,7 +110,10 @@ stdenv.mkDerivation {
     '';
     homepage = "https://uhexen2.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ xdhampus ];
+    maintainers = with lib.maintainers; [
+      iedame
+      xdhampus
+    ];
     platforms = lib.platforms.all;
   };
 }
