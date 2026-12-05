@@ -18725,6 +18725,11 @@
     githubId = 35696151;
     name = "mathstlouis";
   };
+  mathys-gasnier = {
+    name = "Mathys Gasnier";
+    github = "Mathys-Gasnier";
+    githubId = 129096726;
+  };
   matklad = {
     email = "aleksey.kladov@gmail.com";
     github = "matklad";
