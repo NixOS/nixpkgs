@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-maildir-support"
     "--enable-multibyte"
-    "--with-tcsetpgrp"
     "--enable-pcre"
     "--enable-zshenv=${placeholder "out"}/etc/zshenv"
     "--disable-site-fndir"
