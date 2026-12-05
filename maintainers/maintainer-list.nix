@@ -27567,6 +27567,13 @@
     githubId = 10951745;
     name = "shellhazard";
   };
+  ShellWen = {
+    name = "ShellWen Chen";
+    email = "me@shellwen.com";
+    github = "ShellWen";
+    githubId = 38996248;
+    keys = [ { fingerprint = "702F 4399 6B58 5D7E A231  6335 51AA 5893 5AFE 6617"; } ];
+  };
   shelvacu = {
     name = "Shelvacu";
     email = "nix-maint@shelvacu.com";
