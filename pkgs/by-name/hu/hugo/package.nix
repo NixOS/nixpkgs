@@ -11,16 +11,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "hugo";
-  version = "0.170.0";
+  version = "0.171.0";
 
   src = fetchFromGitHub {
     owner = "gohugoio";
     repo = "hugo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jLREJfdGUQkrhYu7UEEpyOy1JYFrHaOXyWf59s40hAA=";
+    hash = "sha256-9/X/mOJWbxSdjB41xisTtIuj7tvVV4gM684q/0Rm1TA=";
   };
 
-  vendorHash = "sha256-J3XAXt/YprXvAIdZuTzPGwYE3Si/y/uYR67WRF45s7o=";
+  vendorHash = "sha256-TGGLTuqhuwhiLflTEsWTQI+15KNsCtg+/3AKMcMvGNM=";
 
   checkFlags =
     let
