@@ -146,6 +146,7 @@ let
 
         # Depends on packages that need to be built on Linux
         (onSupportedDarwin "darwin.linux-builder")
+        (onSupportedDarwin "darwin.linux-builder-vz")
 
         # Basic Language support
         (onSupported "cargo")
