@@ -1,8 +1,6 @@
 {
-  lib,
   buildDunePackage,
-  fetchFromGitHub,
-
+  charon,
   # propagatedBuildInputs,
   easy_logging,
   name_matcher_parser,
@@ -10,21 +8,16 @@
   unionFind,
   visitors,
   yojson,
-
-  nix-update-script,
 }:
-
 buildDunePackage (finalAttrs: {
-  pname = "charon";
-  version = "2026.08.15";
-  __structuredAttrs = true;
+  inherit (charon)
+    pname
+    version
+    src
+    meta
+    ;
 
-  src = fetchFromGitHub {
-    owner = "AeneasVerif";
-    repo = "charon";
-    tag = "nightly-${finalAttrs.version}";
-    hash = "sha256-ecRxops1EdgTulggQDA2yCFxjMp1LNnF5EEWTIsyIZw=";
-  };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     easy_logging
@@ -39,16 +32,4 @@ buildDunePackage (finalAttrs: {
   # running the (Rust) charon binary, which are not part of the OCaml source
   # distribution, so the tests cannot run here.
   doCheck = false;
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=unstable" ];
-  };
-
-  meta = {
-    description = "Analyze Rust crates without touching compiler internals";
-    homepage = "https://github.com/AeneasVerif/charon";
-    license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ GaetanLepage ];
-    platforms = lib.platforms.all;
-  };
 })
