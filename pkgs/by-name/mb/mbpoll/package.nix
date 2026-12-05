@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Command line utility to communicate with ModBus slave (RTU or TCP)";
     homepage = "https://epsilonrt.fr";
     license = lib.licenses.gpl3;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "mbpoll";
     platforms = lib.platforms.linux;
   };
