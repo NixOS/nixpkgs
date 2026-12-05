@@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
   ];
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=deprecated-declarations";
+  env.NIX_CFLAGS_COMPILE = toString [
+    (if stdenv.cc.isClang then "-Wno-error=unused-function" else "-Wno-error=discarded-qualifiers")
+    "-Wno-error=deprecated-declarations"
+  ];
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
@@ -47,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     license = lib.licenses.gpl2Plus;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

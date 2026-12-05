@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
   ];
 
-  postInstall = ''
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     rm -rf "$out/share"
     mkdir -p "$out/share/obs"
     mv "$out/data/obs-plugins" "$out/share/obs"
@@ -48,6 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
       pschmitt
       mistyttm
     ];
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

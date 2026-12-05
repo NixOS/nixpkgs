@@ -25,7 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ obs-studio ];
 
   # obs_source_set_monitoring_type is deprecated since OBS 33
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+  env.NIX_CFLAGS_COMPILE = toString (
+    [ "-Wno-error=deprecated-declarations" ]
+    # OBS's old plugin helpers give clang -stdlib=libc++ for C too, with -Werror.
+    ++ lib.optional stdenv.cc.isClang "-Wno-error=unused-command-line-argument"
+  );
 
   cmakeFlags = [
     (lib.cmakeBool "LINUX_PORTABLE" false)
@@ -41,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

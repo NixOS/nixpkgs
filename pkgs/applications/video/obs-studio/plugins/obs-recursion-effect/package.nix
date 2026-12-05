@@ -33,6 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # OBS's old plugin helpers give clang -stdlib=libc++ for C too, with -Werror.
+  env = lib.optionalAttrs stdenv.cc.isClang {
+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-command-line-argument";
+  };
+
   cmakeFlags = [
     (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
@@ -47,6 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

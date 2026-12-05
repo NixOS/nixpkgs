@@ -48,7 +48,22 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "USE_SYSTEM_OPENCV" true)
     (lib.cmakeBool "ENABLE_FRONTEND_API" false)
     (lib.cmakeBool "ENABLE_QT" false)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # clang-scan-deps does not find libc++'s headers.
+    (lib.cmakeBool "CMAKE_CXX_SCAN_FOR_MODULES" false)
   ];
+
+  # On macOS, the plugin installs itself as in a home directory.
+  postInstall =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        mkdir -p $out/lib/obs-plugins
+        mv "$out/Library/Application Support/obs-studio/plugins/obs-backgroundremoval.plugin" $out/lib/obs-plugins/
+        rm -r $out/Library
+      ''
+    else
+      null;
 
   passthru.updateScript = nix-update-script { };
 
@@ -61,6 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })
