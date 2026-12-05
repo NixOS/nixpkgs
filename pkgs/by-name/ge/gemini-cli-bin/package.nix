@@ -10,11 +10,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gemini-cli-bin";
-  version = "0.71.1";
+  version = "0.72.0";
 
   src = fetchzip {
     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
-    hash = "sha256-yxmc1dijTpg2ovDwdSmIufaC359PwJ8sVVVm5Kb9QoM=";
+    hash = "sha256-ii25WaDhgdyYKCx2xo0cXIe84kSDsKC83snfFaPVDJY=";
     stripRoot = false;
   };
 
