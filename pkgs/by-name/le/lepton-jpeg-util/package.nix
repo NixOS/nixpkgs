@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lepton-jpeg-util";
-  version = "0.5.8";
+  version = "0.5.9";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "lepton_jpeg_rust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G46++ZRHdfaSElt9LwI1keDXXE2/VKH2m9+EY+QNOK4=";
+    hash = "sha256-tRRDpERFTDshQtTIvh4t9qo9QuncPVq8UIsXYDX65ng=";
   };
 
-  cargoHash = "sha256-jO+LHoZKn0RORKRw5GIwO8kBoQMjvBrofRYN33OHm/I=";
+  cargoHash = "sha256-GjwRn/OGld5dppuUMy5vysyKbNuXgKfQMnVprX8sYvU=";
 
   buildAndTestSubdir = "util";
 
