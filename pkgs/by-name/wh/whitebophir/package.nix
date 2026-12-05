@@ -8,18 +8,18 @@
 
 buildNpmPackage rec {
   pname = "whitebophir";
-  version = "1.19.1";
+  version = "2.18.47";
 
   src = fetchFromGitHub {
     owner = "lovasoa";
     repo = "whitebophir";
     rev = "v${version}";
-    hash = "sha256-4T7s9WrpyHVPcw0QY0C0sczDJYKzA4bAAfEv8q2pOy4=";
+    hash = "sha256-F0wfLy9mySBFjjbSHzbQ3v5s9sDL2PZFsS48oSnuFck=";
   };
 
   inherit nodejs;
 
-  npmDepsHash = "sha256-mKDkkX7vWrnfEg1D65bqn/MtyUS0DKjTtkDW6ebso7g=";
+  npmDepsHash = "sha256-FwpdyfhhmU6KQeG4clzSAfKeBRzJMj1VCaVZ/5l9UtA=";
 
   # geckodriver tries to access network
   npmFlags = [ "--ignore-scripts" ];
