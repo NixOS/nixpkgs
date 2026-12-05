@@ -2067,6 +2067,7 @@ in
   without-nix = runTest ./without-nix.nix;
   wmderland = runTest ./wmderland.nix;
   wordpress = runTest ./wordpress.nix;
+  workmux = runTest ./workmux.nix;
   workout-tracker = runTest ./workout-tracker.nix;
   wpa_supplicant = import ./wpa_supplicant.nix { inherit pkgs runTest; };
   wrappers = runTest ./wrappers.nix;
