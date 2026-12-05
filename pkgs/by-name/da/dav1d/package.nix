@@ -45,10 +45,13 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
-    nasm
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isx86 [
+    nasm
   ];
   # TODO: doxygen (currently only HTML and not build by default).
+
   buildInputs = [
     xxhash
   ]
