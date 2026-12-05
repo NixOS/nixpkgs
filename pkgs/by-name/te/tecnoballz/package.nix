@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     tinyxml
   ];
 
+  patches = [ ./scores-in-config-dir.patch ];
+
   # The data directory src/TecnoballZ clashes with the tecnoballz binary on
   # case-insensitive file systems, so build it under another name
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
