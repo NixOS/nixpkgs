@@ -12,7 +12,7 @@
 let
   sources = callPackage ./sources.nix { };
 
-  mingw64 = pkgsCross.mingw-msvcrt-x86_64;
+  mingw64 = pkgsCross.mingw-ucrt-x86_64;
 
   mkVkd3dProton =
     stdenv':
@@ -37,6 +37,8 @@ let
       buildInputs = lib.optionals isWindows [ mingw64.windows.pthreads ];
 
       strictDeps = true;
+
+      mesonBuildType = "release";
 
       postPatch = ''
         substituteInPlace meson.build \
