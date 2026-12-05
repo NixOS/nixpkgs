@@ -19,16 +19,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart-migrate" + lib.optionalString withEnterprise "-${variant}";
-  version = "1.0.9";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "stalwart-migrate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gw0P3WbqCih7Vp/4jr19bJ/5N5lZHERZJsuRM6xiuus=";
+    hash = "sha256-T2i50ExWmafbBa5yHbH1B3kX7ijsDmqtJfTt2JumTt0=";
   };
 
-  cargoHash = "sha256-VKbl7EoOQHk6OszygKW+vnuPOzjNVh9A5F3BO7k6Jfg=";
+  cargoHash = "sha256-ri8RSBoS3fYHJ5cGdfUQMjUf7PXYJz+/NThpEjsA/rY=";
 
   __structuredAttrs = true;
   strictDeps = true;
