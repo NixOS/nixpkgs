@@ -25496,6 +25496,12 @@
     githubId = 178049808;
     matrix = "@reylak:unredacted.org";
   };
+    rezadoz = {
+    name = "Bryan Bakonyi";
+    email = "rezadoz@gmail.com";
+    github = "rezadoz";
+    githubId = 184563800;
+  };
   rgnns = {
     email = "jglievano@gmail.com";
     github = "rgnns";
