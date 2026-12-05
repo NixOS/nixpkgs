@@ -33,13 +33,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "plugdata";
-  version = "0.9.3-2";
+  version = "0.9.4-test1";
 
   src = fetchFromGitHub {
     owner = "plugdata-team";
     repo = "plugdata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V08xlc14JZZgmXb4Dernnt9vxWDd5l/GHMzolnmCK8Y=";
+    hash = "sha256-naypAUAKCtvw/UPpk2yUcrB3AbvzQ+CuedzVw23InEA=";
     fetchSubmodules = true;
   };
 
@@ -86,15 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   patches = [
-    # fiddle~.c prevents building with gcc15. Upstream puredata has fixed this issue,
-    # but downstream vendored Plugdata has not implemented the patch yet.
-    # This backports the patch.
-    (fetchpatch2 {
-      url = "https://github.com/pure-data/pure-data/commit/95e4105bc1044cbbcbbbcc369480a77c298d7475.patch";
-      hash = "sha256-siwtizmlAS6fTOE1t+VvDKm1F14YquVlt2QAOKOGX2c=";
-      stripLen = 1;
-      extraPrefix = "Libraries/pure-data/";
-    })
   ];
 
   postPatch = ''
