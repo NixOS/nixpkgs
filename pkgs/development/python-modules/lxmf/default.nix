@@ -45,10 +45,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/markqvist/lxmf";
     changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.version}";
     license = lib.licenses.reticulum;
-    maintainers = with lib.maintainers; [
-      drupol
-      fab
-    ];
+    maintainers = with lib.maintainers; [ fab ];
     mainProgram = "lxmd";
   };
 })

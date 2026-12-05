@@ -30,7 +30,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ libepoxy ];
 
-  passthru.updateScript = nix-update-script { };
+  # upstream also has old date tags like xcpc-20070122
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^xcpc-([0-9]+\\.[0-9.]+)$"
+    ];
+  };
 
   postInstall = ''
     install -D $out/share/pixmaps/xcpc.png -t $out/share/icons/hicolor/64x64/apps
@@ -44,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Portable Amstrad CPC 464/664/6128 emulator written in C";
     homepage = "https://www.xcpc-emulator.net";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.linux;
     mainProgram = "xcpc";
   };
