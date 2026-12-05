@@ -53,8 +53,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/stalwartlabs/vandelay";
     changelog = "https://github.com/stalwartlabs/vandelay/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.OR [
-      lib.licenses.mit
-      lib.licenses.asl20
+      lib.licenses.agpl3Only
+      lib.licenses.stalwart
     ];
     mainProgram = "vandelay";
     maintainers = with lib.maintainers; [
