@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "worktrunk-sync";
-  version = "0.3.1";
+  version = "0.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pablospe";
     repo = "worktrunk-sync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WrSFpUHLjl6rJa3f0cNxlGC/Im0NZD1/uxeuiZrrqMs=";
+    hash = "sha256-AqZ8oqh6ih3W1fbGQJhmX8jjHOE9i8KEont66qFm2Co=";
   };
 
-  cargoHash = "sha256-oYmZl1upgFeUKSHSBX0j+bYQ1cSZGtmGFc/k6a5ruVE=";
+  cargoHash = "sha256-8OX+lCP9AQY7YXv1ASf7oImIsmNxs1Msp2AqZU+Jjzw=";
 
   nativeBuildInputs = [ makeWrapper ];
 
