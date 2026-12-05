@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/caja-extensions";
+    url = "https://github.com/mate-desktop/caja-extensions";
     odd-unstable = true;
     rev-prefix = "v";
   };

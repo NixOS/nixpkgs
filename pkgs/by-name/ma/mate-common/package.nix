@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-common";
+    url = "https://github.com/mate-desktop/mate-common";
     odd-unstable = true;
     rev-prefix = "v";
   };

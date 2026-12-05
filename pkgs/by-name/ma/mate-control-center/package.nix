@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-control-center";
+    url = "https://github.com/mate-desktop/mate-control-center";
     odd-unstable = true;
     rev-prefix = "v";
   };
