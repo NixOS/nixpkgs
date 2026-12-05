@@ -15031,6 +15031,13 @@
     githubId = 48366877;
     name = "Julian";
   };
+  jzbz = {
+    email = "jz@jz.bz";
+    github = "jzbz";
+    githubId = 4731927;
+    name = "Jonathan Zeppettini";
+    keys = [ { fingerprint = "252B 901C 8885 3CF9 F939 2559 2497 38C8 641C 3359"; } ];
+  };
   jzellner = {
     email = "jeffz@eml.cc";
     github = "sofuture";
