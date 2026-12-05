@@ -2,9 +2,10 @@
   lib,
   rustPlatform,
   fetchFromGitLab,
+  aws-lc,
+  capnproto,
   pkg-config,
   makeWrapper,
-  nettle,
   openssl,
   sqlite,
   gnupg,
@@ -15,28 +16,36 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-chameleon-gnupg";
-  version = "0.13.1";
+  version = "0.13.2";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-chameleon-gnupg";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
+    hash = "sha256-+NZ6IVYcF+g65r883l5waTsuK1KeHJo4P66P3TTQ06s=";
   };
 
-  cargoHash = "sha256-d+Ew05pYpUepqsYLTcI3j2qcplXn2hDACyzXXDx6hNg=";
+  cargoHash = "sha256-yoZExW2gulDFB6oc5rFizeYXXcVwrQbGlAgE2FdJlUA=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
+    capnproto
     pkg-config
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
-    nettle
+    aws-lc
     openssl
     sqlite
+  ];
+
+  # OpenSSL backend for PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "crypto-openssl"
+    "dane"
   ];
 
   env.ASSET_OUT_DIR = "target";
