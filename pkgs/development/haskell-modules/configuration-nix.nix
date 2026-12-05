@@ -1698,6 +1698,14 @@ builtins.intersectAttrs super {
     '';
   }) super.ghc-typelits-natnormalise;
 
+  # Same as ghc-typelits-natnormalise
+  # https://hydra.nixos.org/build/326308168
+  checked-literals = overrideCabal (drv: {
+    preCheck = (drv.preCheck or "") + ''
+      export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
+    '';
+  }) super.checked-literals;
+
   # based on https://github.com/gibiansky/IHaskell/blob/aafeabef786154d81ab7d9d1882bbcd06fc8c6c4/release.nix
   ihaskell = overrideCabal (drv: {
     # ihaskell's cabal file forces building a shared executable, which we need
