@@ -6,7 +6,7 @@
   replaceVars,
   rustPlatform,
   electron,
-  nodejs_22,
+  nodejs,
   yarn-berry_4,
   cacert,
   writableTmpDirAsHomeHook,
@@ -29,7 +29,6 @@ let
   hostPlatform = stdenvNoCC.hostPlatform;
   nodePlatform = hostPlatform.node.platform;
   nodeArch = hostPlatform.node.arch;
-  nodejs = nodejs_22;
   yarn-berry = yarn-berry_4.override { inherit nodejs; };
   productName = if buildType != "stable" then "AFFiNE-${buildType}" else "AFFiNE";
   binName = lib.toLower productName;
