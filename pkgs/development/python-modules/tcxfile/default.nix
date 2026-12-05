@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "tcxfile";
-  version = "1.0.1";
+  version = "1.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tcgoetz";
     repo = "tcx";
-    tag = version;
-    hash = "sha256-d1KSeLlaoyXFU8v+8cKu1+2dU2ywvpWqsHBddo/aBC4=";
+    tag = "v${version}";
+    hash = "sha256-r95EjUoUcZlOXn/wCbo4YKd3JjlVOLUn8iZcs/Dq40s=";
   };
 
   build-system = [

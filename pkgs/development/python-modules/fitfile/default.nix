@@ -8,21 +8,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fitfile";
-  version = "1.0.1";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tcgoetz";
     repo = "fit";
-    tag = finalAttrs.version;
-    hash = "sha256-NIshX/IkPmqviYRPT4wRF7evZwn9e7BdCI5x+2Pz7II=";
+    tag = "v.${finalAttrs.version}";
+    hash = "sha256-yfWDdqauJV9+JRkSFtOrbLhptcK3+3WdTsE/m3GGYWg=";
   };
-
-  # fix metadata check hook
-  postPatch = ''
-    substituteInPlace ./fitfile/version_info.py --replace-fail \
-      "(1, 0, 0)" "(1, 0, 1)"
-  '';
 
   build-system = [
     setuptools
