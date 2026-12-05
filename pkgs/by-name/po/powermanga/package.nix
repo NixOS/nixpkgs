@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # https://github.com/brunonymous/Powermanga/pull/5
     ./config-dir-size.patch
+    # https://github.com/brunonymous/Powermanga/pull/6
+    ./xdg-scores.patch
   ];
 
   # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
