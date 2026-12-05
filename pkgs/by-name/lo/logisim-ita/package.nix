@@ -14,6 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "logisim-ita";
   version = "2.16.2.2";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://github.com/Logisim-Ita/Logisim/releases/download/v${finalAttrs.version}/Logisim-ITA.jar";
     hash = "sha256-nrGq5eh88Mbkr4Rd3gBiQzjG3OJdlFtkgsrQF6psuzQ=";
