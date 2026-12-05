@@ -19,7 +19,13 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-wVfJnN9QgF7c2aI3OghfJW9Z6McZ+irgMRSkWvVi1DM=";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    # upstream also has old calendar-versioned tags (24.04, 23.06, ...) that sort above 1.x
+    extraArgs = [
+      "--version-regex"
+      "v(.*)"
+    ];
+  };
 
   ldflags = [
     "-s"
