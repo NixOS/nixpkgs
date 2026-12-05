@@ -37714,6 +37714,21 @@ with self;
       # Fix failing configure test due to implicit int return value of main, which results
       # in an error with clang 16.
       ../development/perl-modules/tk-configure-implicit-int-fix.patch
+      # Fix build with Clang 23.
+      (fetchDebianPatch {
+        pname = "perl-tk";
+        version = "1:804.036+git20260828+dfsg";
+        debianRevision = "1";
+        patch = "80-Fix-STRLEN-vs-int-pointer-confusion-in-Tcl_GetByteAr.patch";
+        hash = "sha256-ShNX7PF31c0OpCfatOygr0bS//4ioaXb1zsscoY4dYE=";
+      })
+      (fetchDebianPatch {
+        pname = "perl-tk";
+        version = "1:804.036+git20260828+dfsg";
+        debianRevision = "1";
+        patch = "gcc-14.patch";
+        hash = "sha256-9Zp8XBNQg91fXc+bkD/46lgnqdjqHSIZrpAEXlVweYw=";
+      })
     ];
     postPatch = ''
       substituteInPlace pTk/mTk/additions/imgWindow.c \
