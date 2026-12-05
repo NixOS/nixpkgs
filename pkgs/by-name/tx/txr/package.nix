@@ -4,15 +4,17 @@
   fetchurl,
   coreutils,
   libffi,
+  versionCheckHook,
+  gitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "txr";
-  version = "302";
+  version = "304";
 
   src = fetchurl {
     url = "https://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-8N4BLtYiGOBJ0Jo5rmqTh1mNjqwSp8LX2dkGwnw271Q=";
+    hash = "sha256-OfrcdwUF6DFHAE+HfiSU0QgsuyyrwvZt6/gDeeT9g5o=";
   };
 
   buildInputs = [ libffi ];
@@ -36,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
         "tests/018/chmod.tl"
         # - warning: unbound function crypt
         "tests/018/crypt.tl"
+        # - open-socket failed: 97/"Address family not supported by protocol"
+        #   (the test unconditionally uses AF_INET6 on Linux)
+        "tests/014/dgram-stream.tl"
       ];
     in
     ''
@@ -55,6 +60,14 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/share/vim-plugins/txr $out/share/nvim/site
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = gitUpdater {
+    url = "https://www.kylheku.com/git/txr";
+    rev-prefix = "txr-";
+  };
+
   meta = {
     homepage = "https://nongnu.org/txr";
     description = "Original, New Programming Language for Convenient Data Munging";
@@ -70,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
     license = lib.licenses.bsd2;
+    mainProgram = "txr";
     maintainers = with lib.maintainers; [ kamadorueda ];
     platforms = lib.platforms.all;
   };
