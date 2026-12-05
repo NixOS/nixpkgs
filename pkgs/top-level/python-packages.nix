@@ -7685,6 +7685,8 @@ self: super: with self; {
 
   harlequin-postgres = callPackage ../development/python-modules/harlequin-postgres { };
 
+  harlequin-snowflake = callPackage ../development/python-modules/harlequin-snowflake { };
+
   hass-client = callPackage ../development/python-modules/hass-client { };
 
   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };
