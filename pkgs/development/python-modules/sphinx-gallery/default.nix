@@ -30,6 +30,7 @@
   pytest-xdist,
   seaborn,
   sphinx-design,
+  sphinxcontrib-video,
   statsmodels,
   types-docutils,
   types-pillow,
@@ -85,7 +86,7 @@ buildPythonPackage (finalAttrs: {
       pytest-xdist
       seaborn
       sphinx-design
-      #sphinxcontrib-video
+      sphinxcontrib-video
       statsmodels
       types-docutils
       types-pillow
