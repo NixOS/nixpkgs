@@ -59,11 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs = [
     libpipeline
-    libseccomp
     gdbm
-    groff
+    groff # (Yes, 'groff' is both native and build input)
     libiconv'
-  ]; # (Yes, 'groff' is both native and build input)
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
   nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
 
   patches = [
