@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  pnpm_10,
+  pnpm_12,
   nodejs_24,
   makeWrapper,
   pnpmConfigHook,
@@ -11,20 +11,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vitejs";
-  version = "7.3.1";
+  version = "8.4.1";
 
   src = fetchFromGitHub {
     owner = "vitejs";
     repo = "vite";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ewtFvWeNFb6LowvA83p53+ilsMDugLzXK1I63lhZUAU=";
+    hash = "sha256-msKMVg3+trO2SuUIlUGuHzqS3S2jUOey1sIaEQQeQ1U=";
   };
 
   nativeBuildInputs = [
     makeWrapper
     nodejs_24
     pnpmConfigHook
-    pnpm_10
+    pnpm_12
   ];
 
   pnpmWorkspaces = [ "vite" ];
@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_10;
+    pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-YyR1avmsfU0JhvJw7tr6nQN6cKRLKzDfMBmAn+4RNm0=";
+    hash = "sha256-DSYbfF5BUJH4jNmxH6/+7YtPf8JxZ9fOj9J0Wem+13o=";
   };
 
   buildPhase = ''
