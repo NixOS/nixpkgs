@@ -57,6 +57,6 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/fzwoch/obs-teleport";
     maintainers = with lib.maintainers; [ mistyttm ];
     license = lib.licenses.gpl2Plus;
-    platforms = obs-studio.meta.platforms;
+    platforms = lib.platforms.linux;
   };
 })

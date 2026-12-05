@@ -65,6 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
       globule655
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })
