@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rutorrent";
-  version = "5.3.22";
+  version = "5.3.27";
 
   src = fetchFromGitHub {
     owner = "Novik";
     repo = "ruTorrent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I8yQZ1EdevEMWBqBZf1C+5YquJsr34SoQCHadHlMmgo=";
+    hash = "sha256-2+6mvOv33UD1vX5F78s3IZLYZTJvxQxb/gSvfYkjmCw=";
   };
 
   installPhase = ''
