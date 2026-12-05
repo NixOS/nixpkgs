@@ -4587,6 +4587,11 @@
     name = "Builditluc";
     keys = [ { fingerprint = "FF16E475723B8C1E57A6B2569374074AE2D6F20E"; } ];
   };
+  Bumblebee621 = {
+    github = "Bumblebee621";
+    githubId = 179403314;
+    name = "Ariel Assis";
+  };
   burdzwastaken = {
     email = "burdz@burdz.net";
     github = "burdzwastaken";
