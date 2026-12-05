@@ -231,7 +231,12 @@ let
         # for this platform normally assume.
         libDir =
           if final.isLinux then
-            if final.isx86_64 || final.isMips64 || final.isPower64 then "lib64" else "lib"
+            if final.isMusl then
+              "lib"
+            else if final.isx86_64 || final.isMips64 || final.isPower64 then
+              "lib64"
+            else
+              "lib"
           else
             null;
         extensions = {
