@@ -175,6 +175,9 @@ let
         "zfs-import.target"
       ];
       conflicts = [ "shutdown.target" ];
+      # restarting has no effect, but tears down .mount units needlessly, which
+      # can propagate into .scope logging out users and interrupting desktop sessions
+      restartIfChanged = false;
       unitConfig = {
         DefaultDependencies = "no";
       };
