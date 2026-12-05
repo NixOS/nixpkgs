@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  bashNonInteractive,
+  testers,
   enableShared ? !stdenv.hostPlatform.isStatic,
 }:
 
@@ -19,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
+  # for patchShebangs of gflags_completions.sh
+  buildInputs = [ bashNonInteractive ];
+
   # This isn't used by the build and breaks the CMake build on case-insensitive filesystems (e.g., on Darwin)
   preConfigure = "rm BUILD";
 
@@ -28,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = false;
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests = {
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+  };
 
   meta = {
     description = "C++ library that implements commandline flags processing";
@@ -42,5 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = [ ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "gflags" ];
+    cmakeConfigModules = [ "gflags" ];
   };
 })
