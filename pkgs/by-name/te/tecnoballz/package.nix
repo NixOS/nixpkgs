@@ -131,7 +131,10 @@ stdenv.mkDerivation (finalAttrs: {
       game. This game was ported from the Commodore Amiga.
     '';
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ fgaz ];
+    maintainers = with lib.maintainers; [
+      fgaz
+      iedame
+    ];
     platforms = lib.platforms.all;
   };
 })
