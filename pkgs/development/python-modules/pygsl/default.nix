@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch2,
+  fetchurl,
   pkg-config,
   gsl,
   swig,
@@ -10,17 +11,35 @@
   numpy,
   pytestCheckHook,
 }:
+let
+  gsl_2_8 = gsl.overrideAttrs (
+    prevAttrs: finalAttrs: {
+      version = "2.8";
+      src = fetchurl {
+        inherit (finalAttrs.src) url;
+        hash = "sha256-apnu7RVjLGNUiVsd1ULtWoVcDxXZrRMmxv4rLJ5CMZA=";
+      };
 
+      patches = [
+        (fetchpatch2 {
+          url = "https://github.com/macports/macports-ports/raw/90be777d2ce451d3c23783cb2be0efab9732e4d0/math/gsl/files/patch-fix-linking.diff";
+          extraPrefix = "";
+          hash = "sha256-lweYndIxcM5+4ckIUubkD9XbJbqkfdK+y9c3aRzmq0M=";
+        })
+      ];
+    }
+  );
+in
 buildPythonPackage rec {
   pname = "pygsl";
-  version = "2.6.5";
+  version = "2.6.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pygsl";
     repo = "pygsl";
     tag = "v${version}";
-    hash = "sha256-o1bJUebv9nP7oMI/UscLe7Bya82wwl3NPr8WerZ1K9I=";
+    hash = "sha256-rr34Xvnwq5OvZUa2BqkpUgj8w1GGgKUMxVHDioJ7G0o=";
   };
 
   nativeBuildInputs = [
@@ -28,15 +47,7 @@ buildPythonPackage rec {
     swig
   ];
   buildInputs = [
-    gsl
-  ];
-
-  patches = [
-    # Fix gcc 15 -Wincompatible-pointer-types errors in arraycopy.c.
-    (fetchpatch2 {
-      url = "https://src.fedoraproject.org/rpms/pygsl/raw/c35177ef7f8f5104a2b96a87d909248140ee6009/f/pygsl-incompatible-pointer.patch";
-      hash = "sha256-o7hZScnRqD7rxRn2EOxoys2F1U4GVOS9BmcxjTsh/vc=";
-    })
+    gsl_2_8
   ];
 
   build-system = [
