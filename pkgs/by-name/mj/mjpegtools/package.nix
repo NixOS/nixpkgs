@@ -76,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Suite of programs for processing MPEG or MJPEG video";
     homepage = "http://mjpeg.sourceforge.net/";
