@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MKm+vzoZHS8Iu2bFxBHFUtRlFlXJJQli4gFI3ugpJh0=";
   };
 
+  patches = [ ./config-dir-size.patch ];
+
   # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace cmake/sdl2/FindSDL2.cmake \
