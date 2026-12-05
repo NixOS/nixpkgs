@@ -15,7 +15,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "whisp";
-  version = "1.7.0";
+  version = "1.8.0";
 
   pyproject = false;
 
@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "tanaybhomia";
     repo = "whisp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qe/ISrGtQv0hfm5UBKKe5GtmPW52LkdDuuFSh41CTbc=";
+    hash = "sha256-HZ0dG0jZqu+Q2xBp/F2I/LfCzzgIOrwPjSQROpDZn00=";
   };
 
   nativeBuildInputs = [
