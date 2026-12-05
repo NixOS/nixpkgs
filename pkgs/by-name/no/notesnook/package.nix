@@ -9,7 +9,7 @@
 
 let
   pname = "notesnook";
-  version = "3.4.7";
+  version = "3.4.14";
 
   inherit (stdenv.hostPlatform) system;
   throwSystem = throw "Unsupported system: ${system}";
@@ -26,9 +26,9 @@ let
     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
     hash =
       {
-        x86_64-linux = "sha256-NwNfhTufJ25wqdZuRXV73aVOHjdqGPQ4jZdMXaW+3vM=";
-        aarch64-linux = "sha256-dAjLOiWvozJoz8O/feKrM4/qE9XS83INA4IC4gWZtg0=";
-        aarch64-darwin = "sha256-aZFiaWA8tr1Nuule/qKTr1hUuQ/9gTs2AJqrojAFeDQ=";
+        x86_64-linux = "sha256-7meo7ph3isUmJs6FxXwB8MP4717TKPBiBgh9b39fISg=";
+        aarch64-linux = "sha256-+2wKz8iPbmkea0iPqnuUMi4e9swm204EnLp+MIhbcNI=";
+        aarch64-darwin = "sha256-/hIjGE7Vzvlzhr0myef/6gGCV4Yv+CtT1yg4rtMQDf0=";
       }
       .${system} or throwSystem;
   };
