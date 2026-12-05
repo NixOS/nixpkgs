@@ -11,27 +11,11 @@
     let
       keyFileContent = builtins.toFile "lk-jwt-service-key" "f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE";
 
-      # example as config from upstream documentation
+      # minimal as config, just enough for this service to parse
       appserviceConfig = builtins.toFile "lk-jwt-service.json" (
         builtins.toJSON {
-          id = "lk-jwt-service";
           as_token = "<random token 1>";
           hs_token = "<random token 2>";
-          sender_localpart = "_lk_jwt_service";
-          namespaces = {
-            users = [
-              {
-                exclusive = false;
-                regex = ".*";
-              }
-            ];
-          };
-          url = null;
-          "io.element.msc4502.scopes" = [
-            "urn:matrix:client:io.element.msc4502:rooms:is_joined"
-          ];
-          "io.element.msc4512.proxy_prefix" = "rtc/livekit";
-          "io.element.msc4512.proxy_url" = "http://lk-jwt-service:8080";
         }
       );
     in
