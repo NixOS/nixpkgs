@@ -25,10 +25,21 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
 
+  subPackages = [ "." ];
+
   nativeBuildInputs = [ installShellFiles ];
 
   # Some tests violates sandbox constraints.
   doCheck = false;
+
+  tags = [
+    "sqlite_vtable"
+    "sqlite_stat4"
+    "sqlite_fts5"
+    "sqlite_introspect"
+    "sqlite_json"
+    "sqlite_math_functions"
+  ];
 
   ldflags = [
     "-s"
