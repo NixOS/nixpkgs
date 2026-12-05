@@ -1,0 +1,79 @@
+Keep the high scores in the config directory, ~/.config/tlk-games, instead
+of the current directory (CMake builds) or /var/games (autotools builds).
+
+diff --git a/src/config_file.c b/src/config_file.c
+index 97b9197..84edfb0 100644
+--- a/src/config_file.c
++++ b/src/config_file.c
+@@ -625,3 +625,17 @@ configfile_get_lang (void)
+ {
+   return lang_to_text[power_conf->lang];
+ }
++
++/**
++ * Return the configuration directory, creating it if needed
++ * @return Pathname of the directory, or "." if it can't be created
++ */
++const char *
++configfile_get_dir (void)
++{
++  if (config_dir == NULL && !configfile_check_dir ())
++    {
++      return ".";
++    }
++  return config_dir;
++}
+diff --git a/src/config_file.h b/src/config_file.h
+index c7765f9..baaf837 100644
+--- a/src/config_file.h
++++ b/src/config_file.h
+@@ -74,6 +74,7 @@ extern "C"
+   void configfile_free (void);
+   bool configfile_scan_arguments (Sint32 arg_count, char **arg_values);
+   const char *configfile_get_lang (void);
++  const char *configfile_get_dir (void);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/src/menu_sections.c b/src/menu_sections.c
+index 2bf83ac..fee0097 100644
+--- a/src/menu_sections.c
++++ b/src/menu_sections.c
+@@ -40,6 +40,19 @@
+ /** Names of the score filenames follow the difficulty level */
+ static const char *score_filenames[] =
+   { SCOREFILE "-easy", SCOREFILE, SCOREFILE "-hard" };
++/**
++ * Return the high scores file of the current difficulty, in the
++ * configuration directory
++ */
++static const char *
++high_scores_pathname (void)
++{
++  static char pathname[512];
++  snprintf (pathname, sizeof (pathname), "%s/%s", configfile_get_dir (),
++            score_filenames[power_conf->difficulty]);
++  return pathname;
++}
++
+ /** Code of the current menu section */
+ Uint32 menu_section = NO_SECTION_SELECTED;
+ 
+@@ -768,7 +781,7 @@ high_scores_load_file (void)
+   size_t fsize;
+   FILE *fstream;
+   char *filedata;
+-  const char *filename = score_filenames[power_conf->difficulty];
++  const char *filename = high_scores_pathname ();
+ #if defined(_WIN32_WCE)
+   char *pathname = locate_data_file (filename);
+   if (pathname == NULL)
+@@ -915,7 +928,7 @@ high_score_save (void)
+ #if defined(_WIN32_WCE)
+   char *pathname;
+ #endif
+-  const char *filename = score_filenames[power_conf->difficulty];
++  const char *filename = high_scores_pathname ();
+ 
+   /* allocate a temporary buffer */
+   filedata = memory_allocation (SIZE_OF_SCORES_FILE);
