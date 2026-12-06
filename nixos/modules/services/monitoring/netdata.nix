@@ -232,6 +232,14 @@ in
         '';
       };
 
+      openFirewall = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Open firewall port 19999 for netdata web interface.
+        '';
+      };
+
       deadlineBeforeStopSec = lib.mkOption {
         type = lib.types.int;
         default = 120;
@@ -280,6 +288,8 @@ in
         cfg.package
       ];
     };
+
+    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall 19999;
 
     systemd.tmpfiles.settings = lib.mkIf cfg.package.withNdsudo {
       "95-netdata-ndsudo" = {
