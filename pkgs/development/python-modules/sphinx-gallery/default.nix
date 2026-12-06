@@ -27,27 +27,30 @@
   pydata-sphinx-theme,
   pytest,
   pytest-cov,
+  pytest-xdist,
   seaborn,
   sphinx-design,
+  sphinxcontrib-video,
   statsmodels,
   types-docutils,
   types-pillow,
   memory-profiler,
 
   # tests
+  ffmpeg,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "sphinx-gallery";
-  version = "0.21.0";
+  version = "0.22.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sphinx-gallery";
     repo = "sphinx-gallery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eWU2xNnguyXi2AZ/PpBp0Pv3IsgL9wQMyPuQpNbn9cY=";
+    hash = "sha256-uZMKmbmfjf33mUEO/oC1Q61h/EiPQMm5x+6DxeFoX80=";
   };
 
   build-system = [
@@ -80,9 +83,10 @@ buildPythonPackage (finalAttrs: {
       pydata-sphinx-theme
       pytest
       pytest-cov
+      pytest-xdist
       seaborn
       sphinx-design
-      #sphinxcontrib-video
+      sphinxcontrib-video
       statsmodels
       types-docutils
       types-pillow
@@ -106,6 +110,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeCheckInputs = [
+    ffmpeg
     pytestCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.dev;
