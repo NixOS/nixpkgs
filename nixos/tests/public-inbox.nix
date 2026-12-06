@@ -94,7 +94,7 @@ in
             {
               repo2 = {
                 hide = [
-                  "imap" # FIXME: doesn't work for IMAP as of public-inbox 1.6.1
+                  # "imap" # FIXME: doesn't work for IMAP as of public-inbox 1.6.1
                   "manifest"
                   "www"
                 ];

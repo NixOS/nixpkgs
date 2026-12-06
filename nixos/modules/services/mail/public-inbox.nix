@@ -184,6 +184,20 @@ in
               description = "User-visible description for the repository.";
               apply = pkgs.writeText "public-inbox-description-${name}";
             };
+            options.hide = mkOption {
+              type =
+                with types;
+                listOf (enum [
+                  "www"
+                  "manifest"
+                ]);
+              default = [ ];
+              example = [
+                "www"
+                "manifest"
+              ];
+              description = "Listings to hide the inbox from";
+            };
             options.newsgroup = mkOption {
               type = with types; nullOr str;
               default = null;
