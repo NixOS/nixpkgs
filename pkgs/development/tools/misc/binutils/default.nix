@@ -23,7 +23,7 @@
 let
   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
 
-  version = "2.46.1";
+  version = "2.47";
 
   #INFO: The targetPrefix prepended to binary names to allow multiple binuntils
   # on the PATH to both be usable.
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnu/binutils/binutils-${version}.tar.bz2";
-    hash = "sha256-Mk7UCtomM6KOql0QTKXbFl/TzDFizB1Ip7f6nJMtpDk=";
+    hash = "sha256-MGgSjHXNqfiYzLQhHTYCRujhlf/MnftlWyOuI6VIAOg=";
   };
 
   # WARN: this package is used for bootstrapping fetchurl, and thus cannot use
