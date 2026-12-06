@@ -272474,7 +272474,7 @@ self: {
     }
   ) { };
 
-  ghc-exactprint_1_14_4_0 = callPackage (
+  ghc-exactprint_1_14_3_0 = callPackage (
     {
       mkDerivation,
       base,
@@ -272487,8 +272487,8 @@ self: {
     }:
     mkDerivation {
       pname = "ghc-exactprint";
-      version = "1.14.4.0";
-      sha256 = "0s504pwqd5h488v9gp5sfwk0y0r89myr83vlmcs8cjhbnq5hkfb4";
+      version = "1.14.3.0";
+      sha256 = "11kmxnlrs3axz2bsnhxdljhc6pg1pfdbwb53lpklzqrssbrnw6p6";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
