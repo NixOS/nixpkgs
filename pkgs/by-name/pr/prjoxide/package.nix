@@ -3,6 +3,7 @@
   fetchFromGitHub,
   rustPlatform,
   python3,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,9 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/libprjoxide";
 
-  cargoPatches = [ ./fix-cargo-lock.patch ];
+  # Upstream does not ship a Cargo.lock
+  cargoLock.lockFile = ./Cargo.lock;
 
-  cargoHash = "sha256-+KCoH1ibHAGdD66r/kbLK1HCkKot1VmxNnbcpR8QRbA=";
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
 
   # The cargo build fails during the check phase due to not
   # Being able to find python symbols. This fixes it
@@ -35,6 +39,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [ python3 ];
 
   doCheck = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--generate-lockfile"
+    ];
+  };
 
   meta = {
     description = "Documentation and tools for Lattice 28nm FPGA parts";
