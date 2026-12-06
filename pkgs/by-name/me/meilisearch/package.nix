@@ -19,7 +19,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "meilisearch";
     repo = "meilisearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Tkdrlm7JqRVcYpmNsbCw4esSqkbWVCSe6PwgevXzWK8=";
+
+    # Store Git commit information used by the build script that won't be
+    # available once the .git directory is deleted.
+    forceFetchGit = true;
+    postCheckout = ''
+      (
+          cd "$out"
+          hash="$(git rev-parse HEAD)"
+          message="$(git log -1 --pretty=format:%B)"
+          timestamp="$(git log -1 --pretty=format:%cI)"
+          describe="$(git describe --always --tags)"
+          printf 'declare -x %s=%q\n' \
+              VERGEN_GIT_SHA "$hash" \
+              VERGEN_GIT_COMMIT_MESSAGE "$message" \
+              VERGEN_GIT_COMMIT_TIMESTAMP "$timestamp" \
+              VERGEN_GIT_DESCRIBE "$describe" \
+              >build-env
+      )
+    '';
+
+    hash = lib.fakeHash;
   };
 
   cargoBuildFlags = [ "--package=meilisearch" ];
@@ -38,6 +58,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     rust-jemalloc-sys-unprefixed
   ];
+
+  # Pick up environment variables stored when fetching the git package, then
+  # delete the file for a clean build environment.
+  preBuild = ''
+    source build-env
+    rm build-env
+  '';
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
