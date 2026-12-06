@@ -33,13 +33,13 @@
 
 buildPythonPackage rec {
   pname = "google-cloud-bigtable";
-  version = "2.50.2";
+  version = "2.51.1";
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "google-cloud-python";
     tag = "google-cloud-bigtable-v${version}";
-    hash = "sha256-JFfLSMoa6gxREaG25oauufAyHq53SwtqPgWlB5KVebA=";
+    hash = "sha256-a19pjYs296/fuCMtrm/cYjET7Z3nnmAj11BYiHQRe5U=";
   };
 
   sourceRoot = "${src.name}/packages/google-cloud-bigtable";
