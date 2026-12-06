@@ -7499,6 +7499,8 @@ self: super: with self; {
 
   griffelib = callPackage ../development/python-modules/griffelib { };
 
+  grimp = callPackage ../development/python-modules/grimp { };
+
   grip = callPackage ../development/python-modules/grip { };
 
   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
@@ -8512,6 +8514,8 @@ self: super: with self; {
   impacket = callPackage ../development/python-modules/impacket { };
 
   import-expression = callPackage ../development/python-modules/import-expression { };
+
+  import-linter = callPackage ../development/python-modules/import-linter { };
 
   importlab = callPackage ../development/python-modules/importlab { };
 
