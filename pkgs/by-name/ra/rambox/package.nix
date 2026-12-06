@@ -17,9 +17,12 @@ appimageTools.wrapType2 rec {
   desktopItem = makeDesktopItem {
     desktopName = "Rambox";
     name = "rambox";
-    exec = "rambox";
+    comment = "Workspace manager";
+    exec = "rambox %U";
     icon = "rambox";
     categories = [ "Network" ];
+    mimeTypes = [ "x-scheme-handler/rambox" ];
+    startupWMClass = "rambox";
   };
 
   appimageContents = appimageTools.extract {
