@@ -6,6 +6,7 @@
   numpy,
   triton,
   torch,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -50,6 +51,8 @@ buildPythonPackage rec {
   pythonImportsCheck = [
     "kbnf"
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Fast constrained decoding engine based on context free grammar";
