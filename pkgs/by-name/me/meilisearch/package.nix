@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "meilisearch";
   version = "1.59.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "meilisearch";
     repo = "meilisearch";
