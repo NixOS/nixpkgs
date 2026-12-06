@@ -15,14 +15,14 @@
 
 buildPythonPackage rec {
   pname = "pem";
-  version = "23.1.0";
+  version = "26.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hynek";
     repo = "pem";
     tag = version;
-    hash = "sha256-rVYlnvISGugh9qvf3mdrIyELmeOUU4g6291HeoMkoQc=";
+    hash = "sha256-SdTfiRVmW2eVwiBdK5/fngws5AyWR2sTuRx7Xxy8Ba0=";
   };
 
   nativeBuildInputs = [
