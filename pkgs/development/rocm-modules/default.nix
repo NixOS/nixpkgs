@@ -320,6 +320,7 @@ outer
     "gfx908"
     "gfx90a"
     "gfx942"
+    "gfx950"
   ];
   gfx10 = scopeForArches [
     "gfx1010"
