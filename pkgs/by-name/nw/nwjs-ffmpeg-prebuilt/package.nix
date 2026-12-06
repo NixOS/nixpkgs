@@ -7,7 +7,7 @@
 
 let
   bits = if stdenv.hostPlatform.is64bit then "x64" else "ia32";
-  version = "0.114.2";
+  version = "0.121.0";
 in
 stdenv.mkDerivation {
   pname = "nwjs-ffmpeg-prebuilt";
@@ -16,8 +16,8 @@ stdenv.mkDerivation {
   src =
     let
       hashes = {
-        "x64" = "sha256-pjQonrh+UVBIL464FpeFonng6lsHdbqozy2Ye3YLfWM=";
-        "ia32" = "sha256-pjQonrh+UVBIL464FpeFonng6lsHdbqozy2Ye3YLfWM=";
+        "x64" = "sha256-OPycQvUo2kjOwrINxz/BCaAJXq0V4j1irUfiD3WtCrY=";
+        "ia32" = "sha256-OPycQvUo2kjOwrINxz/BCaAJXq0V4j1irUfiD3WtCrY=";
       };
     in
     fetchurl {
