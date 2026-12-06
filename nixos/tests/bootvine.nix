@@ -7,39 +7,32 @@
     wvhulle
   ];
 
-  nodes.machine = {
-    testing.initrdBackdoor = true;
+  nodes.machine =
+    { pkgs, ... }:
+    {
+      testing.initrdBackdoor = true;
 
-    # Hold the initrd and stage 2 up until test script can look at it
-    boot.initrd.systemd.services.hold-initrd = {
-      wantedBy = [ "initrd.target" ];
-      before = [ "initrd.target" ];
-      unitConfig.DefaultDependencies = false;
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "script 'until [ -e /run/release-initrd ]; do sleep 0.1; done'";
+      systemd.services = {
+        hold-stage2 = {
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.coreutils}/bin/sleep infinity";
+            SuccessExitStatus = "SIGTERM";
+          };
+        };
+        # test script needs its shell while stage 2 is held
+        backdoor.before = [ "hold-stage2.service" ];
       };
-    };
-    systemd.services = {
-      hold-stage2 = {
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "script 'until [ -e /run/release-stage2 ]; do sleep 0.1; done'";
+
+      services.bootvine = {
+        enable = true;
+        settings = {
+          colors.tree.running-marker = "light-yellow";
+          timing.keep-final-frame-for = "500ms";
         };
       };
-      # test script needs its shell while stage 2 is held
-      backdoor.before = [ "hold-stage2.service" ];
     };
-
-    services.bootvine = {
-      enable = true;
-      settings = {
-        colors.tree.running-marker = "light-yellow";
-        timing.keep-final-frame-for = "500ms";
-      };
-    };
-  };
 
   testScript = /* python */ ''
     def foreground_terminal():
@@ -61,7 +54,6 @@
         retry(lambda _: "Initrd" in machine.succeed("cat /dev/vcs12"), timeout_seconds=30)
         machine.screenshot("1-initrd")
 
-    machine.succeed("touch /run/release-initrd")
     machine.switch_root()
 
     with subtest("bootvine keeps drawing in stage 2"):
@@ -69,7 +61,7 @@
         t.assertEqual(foreground_terminal(), "tty12")
         machine.screenshot("2-stage2")
 
-    machine.succeed("touch /run/release-stage2")
+    machine.systemctl("stop hold-stage2.service")
 
     with subtest("bootvine hands the console over in stage 2"):
         machine.wait_for_unit("multi-user.target")
