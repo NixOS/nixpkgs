@@ -6,6 +6,7 @@
   mpv,
   openssl,
   makeWrapper,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage {
   pname = "jellytui";
@@ -40,6 +41,8 @@ rustPlatform.buildRustPackage {
     wrapProgram $out/bin/jellytui \
       --prefix PATH : ${lib.makeBinPath [ mpv ]}
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "TUI client for Jellyfin, using mpv";
