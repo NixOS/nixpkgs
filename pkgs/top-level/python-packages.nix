@@ -9489,6 +9489,8 @@ self: super: with self; {
 
   kyber-py = callPackage ../development/python-modules/kyber-py { };
 
+  kvxopt = callPackage ../development/python-modules/kvxopt { inherit (pkgs) osqp; };
+
   l18n = callPackage ../development/python-modules/l18n { };
 
   la-panic = callPackage ../development/python-modules/la-panic { };
