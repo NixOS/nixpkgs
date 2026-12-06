@@ -10,16 +10,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "holos";
-  version = "0.106.0";
+  version = "0.107.0";
 
   src = fetchFromGitHub {
     owner = "holos-run";
     repo = "holos";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-IDIqSlHzmX0rdO3frDx5S+x18OJoJKMicQPx2exIMP8=";
+    hash = "sha256-LHyfwHgXJ+lQyADJG7rriK/G0mkx+0mM6EPrU/BXjWE=";
   };
 
-  vendorHash = "sha256-Ev8DuecVz/FVpOBk53ddF6aCRkLt7i6O4D/UU0iumHs=";
+  vendorHash = "sha256-4KA5dEzLNmRHXgwHMf83DtWjBFcoMah2yQiUKa6VJMk=";
 
   ldflags = [
     "-w"
