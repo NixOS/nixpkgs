@@ -5,6 +5,7 @@
   lib,
   pytestCheckHook,
   rustPlatform,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -42,6 +43,8 @@ buildPythonPackage rec {
   disabledTestPaths = [
     "tests/test_benchmarks.py"
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     changelog = "https://github.com/fastuuid/fastuuid/releases/tag/${src.tag}";
