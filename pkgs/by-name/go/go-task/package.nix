@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-task";
-  version = "3.53.1";
+  version = "3.55.0";
 
   src = fetchFromGitHub {
     owner = "go-task";
     repo = "task";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YVAWNXCcXubMMp0/08q+IRomBvYm0Q6E0qlazjxXe2g=";
+    hash = "sha256-iGijxHTMFxN/rv30aZwYNq7N4ThX9VZpYmmFHGl71AI=";
   };
 
-  vendorHash = "sha256-R8PmZ40Y+HPM07iBYTLn48d+5Tw6aj7raL49Ow2iCB8=";
+  vendorHash = "sha256-UN9v0gl5M3gP/j6Af1nuojT7pq+DlUu0aY0B9tXEGUA=";
 
   nativeBuildInputs = [ installShellFiles ];
 
