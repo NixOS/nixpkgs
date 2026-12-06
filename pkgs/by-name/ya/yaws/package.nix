@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "yaws";
-  version = "2.3.1";
+  version = "2.4.0";
 
   src = fetchFromGitHub {
     owner = "erlyaws";
     repo = "yaws";
     rev = "yaws-${finalAttrs.version}";
-    hash = "sha256-JuQ1En9PwplW28n7H3degRFYzpqlqVzJZUCBvbl3Ev0=";
+    hash = "sha256-ib1HrJtxi006IHQPlbZiRVWDG9yHk69Azp8qOvSth4k=";
   };
 
   configureFlags = [ "--with-extrainclude=${pam}/include/security" ];
