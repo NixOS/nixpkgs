@@ -65,6 +65,12 @@ stdenv.mkDerivation (
     };
 
     postPatch = ''
+      # Generic Electron treats this store installation as unpackaged, so the
+      # backend would otherwise use the read-only application root as its cwd.
+      substituteInPlace apps/desktop/src/app/DesktopEnvironment.ts \
+        --replace-fail 'backendCwd: input.isPackaged ? homeDirectory : appRoot,' \
+                       'backendCwd: homeDirectory,'
+
       # Upstream already defaults the web dev server host to 127.0.0.1 since
       # v0.1.14 (apps/web/vite.config.ts), so no substitution is needed here.
       mkdir -p .generated/third-party-licenses/spdx/v3.28.0
