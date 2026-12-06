@@ -23,10 +23,8 @@
     systemd.services = {
       hold-stage2 = {
         wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "script 'until [ -e /run/release-stage2 ]; do sleep 0.1; done'";
-        };
+        serviceConfig.Type = "oneshot";
+        script = "until [ -e /run/release-stage2 ]; do sleep 0.1; done";
       };
       # test script needs its shell while stage 2 is held
       backdoor.before = [ "hold-stage2.service" ];
