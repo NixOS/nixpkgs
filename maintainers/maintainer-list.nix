@@ -12172,6 +12172,11 @@
     github = "hxtmdev";
     githubId = 7771007;
   };
+  hypnoticocelot = {
+    name = "HypnoticOcelot";
+    github = "RealHypnoticOcelot";
+    githubId = 57046530;
+  };
   hythera = {
     name = "Hythera";
     github = "Hythera";
