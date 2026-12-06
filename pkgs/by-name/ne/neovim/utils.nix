@@ -7,10 +7,12 @@
   vimUtils,
   vimPlugins,
   neovim-unwrapped,
-  lua,
+  lua5_1,
   wrapNeovimUnstable,
 }:
 let
+  lua = lua5_1;
+
   inherit (vimUtils) toVimPlugin;
 
   /*

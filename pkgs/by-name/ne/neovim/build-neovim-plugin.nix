@@ -1,9 +1,11 @@
 {
   lib,
   lua,
+  lua5_1,
   toVimPlugin,
 }:
 let
+  lua = lua5_1;
   # sanitizeDerivationName
   normalizeName = lib.replaceStrings [ "." ] [ "-" ];
 in

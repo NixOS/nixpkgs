@@ -8556,13 +8556,10 @@ with pkgs;
   # this is a lower-level alternative to wrapNeovim conceived to handle
   # more usecases when wrapping neovim. The interface is being actively worked on
   # so expect breakage. use wrapNeovim instead if you want a stable alternative
-  wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
+  wrapNeovimUnstable = callPackage ../by-name/ne/neovim/wrapper.nix { };
   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
 
-  neovimUtils = callPackage ../applications/editors/neovim/utils.nix {
-    lua = lua5_1;
-  };
-  neovim = wrapNeovim neovim-unwrapped { };
+  neovimUtils = callPackage ../by-name/ne/neovim/utils.nix { };
 
   virtualboxKvm = lowPrio (
     virtualbox.override {
