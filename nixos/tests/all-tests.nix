@@ -1997,6 +1997,7 @@ in
   utils = pkgs.callPackage ./utils { inherit runTest; };
   utmp = runTest ./utmp.nix;
   uwsgi = runTest ./uwsgi.nix;
+  uwsm = runTest ./uwsm.nix;
   v2ray = runTest ./v2ray.nix;
   valkey = runTest {
     imports = [ ./redis.nix ];
