@@ -22313,6 +22313,12 @@
     githubId = 46850780;
     name = "nyakase";
   };
+  nyan = {
+    name = "Nyan";
+    github = "NyanCatForEver";
+    githubId = 72162208;
+    email = "contact@nyan.here";
+  };
   nyanloutre = {
     email = "paul@nyanlout.re";
     github = "nyanloutre";
