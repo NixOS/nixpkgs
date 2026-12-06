@@ -1,0 +1,16 @@
+diff --git a/libbb/Kbuild.src b/libbb/Kbuild.src
+index cb8d2c2..26a05bb 100644
+--- a/libbb/Kbuild.src
++++ b/libbb/Kbuild.src
+@@ -57,11 +57,6 @@ lib-y += login.o
+ lib-y += make_directory.o
+ lib-y += makedev.o
+ lib-y += hash_md5_sha.o
+-lib-y += hash_sha1_x86-64.o
+-lib-y += hash_sha1_hwaccel_x86-64.o
+-lib-y += hash_sha1_hwaccel_x86-32.o
+-lib-y += hash_sha256_hwaccel_x86-64.o
+-lib-y += hash_sha256_hwaccel_x86-32.o
+ # Alternative (disabled) MD5 implementation
+ #lib-y += hash_md5prime.o
+ lib-y += messages.o
