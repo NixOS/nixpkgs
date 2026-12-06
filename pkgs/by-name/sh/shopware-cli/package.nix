@@ -7,16 +7,17 @@
   makeWrapper,
   dart-sass,
   git,
+  coreutils,
 }:
 
 buildGo127Module (finalAttrs: {
   pname = "shopware-cli";
-  version = "0.19.5";
+  version = "0.22.1";
   src = fetchFromGitHub {
     repo = "shopware-cli";
     owner = "shopware";
     tag = finalAttrs.version;
-    hash = "sha256-fvvGojs+NZdtz56LnIadtvQiUo8meQ72o7jytS/bnJ4=";
+    hash = "sha256-RtqXqcK3sEbYsq7ZVehpS2wE6n534WmxuWp1goKN5Bw=";
   };
 
   nativeBuildInputs = [
@@ -26,9 +27,10 @@ buildGo127Module (finalAttrs: {
   nativeCheckInputs = [
     git
     dart-sass
+    coreutils
   ];
 
-  vendorHash = "sha256-quTZYiVyFtK0esZ2GryF9XbOXTUJ0xRXUyTM3EtFehw=";
+  vendorHash = "sha256-IX/Mzw97HbGje7i+tiGK3IQAmdauPftDNW88y0T3/b0=";
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd shopware-cli \
@@ -40,6 +42,24 @@ buildGo127Module (finalAttrs: {
   preFixup = ''
     wrapProgram $out/bin/shopware-cli \
       --prefix PATH : ${lib.makeBinPath [ dart-sass ]}
+  '';
+
+  # Fix checks that expect /bin/<tools>, these paths don't exist during nix-build
+  preCheck = ''
+    substituteInPlace ./internal/verifier/cancellation_test.go \
+      --replace-fail "/bin/sleep" "${coreutils}/bin/sleep"
+
+    substituteInPlace ./internal/verifier/composer_test.go \
+      --replace-fail "/bin/mkdir" "${coreutils}/bin/mkdir" \
+      --replace-fail "/bin/sleep" "${coreutils}/bin/sleep" \
+      --replace-fail "/bin/rm" "${coreutils}/bin/rm"
+
+    substituteInPlace ./internal/verifier/invocation_test.go \
+      --replace-fail "/bin/mkdir" "${coreutils}/bin/mkdir" \
+      --replace-fail "/bin/cat" "${coreutils}/bin/cat"
+
+    substituteInPlace ./internal/verifier/rector_test.go \
+      --replace-fail "/bin/mkdir" "${coreutils}/bin/mkdir"
   '';
 
   ldflags = [
