@@ -18,14 +18,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cobang";
-  version = "2.11.1";
+  version = "2.13.0";
   pyproject = false; # Built with meson
 
   src = fetchFromGitHub {
     owner = "hongquan";
     repo = "CoBang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NfcXuDFgWhafOII+gCmgVL41ItwcIeF8LKG9U8VBSM4=";
+    hash = "sha256-bjBuwCj7ws+VRBTGD7tE4Z8z82v/KwMtvewC8mfuG9s=";
   };
 
   nativeBuildInputs = [

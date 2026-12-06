@@ -12,15 +12,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vandelay";
-  version = "1.0.15";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "vandelay";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dOKnbdMwfJvVCGZWICfaVmMU+VHxVOodm7YDoSN6Kk0=";
+    hash = "sha256-zDfcmT5e3voJ99TEf0CLJnVIyNqjX02kHmPO753Ehbc=";
   };
-  cargoHash = "sha256-AAbNeKB0Msyud1H/3s6vgPmkDoIM2+t0exvLNYx/AM8=";
+  cargoHash = "sha256-ZPSb0h+cA/7DG6DvzujqxuaBETN1ATmWtUzyzUVG2tU=";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -53,8 +53,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/stalwartlabs/vandelay";
     changelog = "https://github.com/stalwartlabs/vandelay/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.OR [
-      lib.licenses.mit
-      lib.licenses.asl20
+      lib.licenses.agpl3Only
+      lib.licenses.stalwart
     ];
     mainProgram = "vandelay";
     maintainers = with lib.maintainers; [
