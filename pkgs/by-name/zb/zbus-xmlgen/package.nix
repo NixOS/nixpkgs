@@ -8,14 +8,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zbus_xmlgen";
-  version = "5.4.1";
+  version = "6.0.2";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-jfK+p5+DoxeGzzti984OZx527xiETtKuWQfLBnXrIAk=";
+    hash = "sha256-lShQi8IGrRRVzYvKKT8hF5HqPnFiYSRN86OA46Q1F1s=";
   };
 
-  cargoHash = "sha256-fnUlEPf/0rd4unjoLRg+HTHwDkC0CkIL+UnRy8/56w0=";
+  cargoHash = "sha256-tG48KabD3d9+NqonWELmtWThKehY6j2nAPBtBws1hjU=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
   nativeCheckInputs = [ rustfmt ];
