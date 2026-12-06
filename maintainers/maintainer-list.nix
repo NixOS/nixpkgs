@@ -12015,6 +12015,13 @@
     githubId = 44043764;
     name = "Liam Hupfer";
   };
+  hqnna = {
+    email = "me@hanna.lol";
+    matrix = "@hanna:hanna.lol";
+    github = "hqnna";
+    githubId = 46457601;
+    name = "Hanna Rose";
+  };
   hraban = {
     email = "hraban@0brg.net";
     github = "hraban";
