@@ -208,6 +208,9 @@ stdenv.mkDerivation rec {
     changelog = "https://github.com/just-buildsystem/justbuild/releases/tag/v${version}";
     mainProgram = "just";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ clkamp ];
+    maintainers = with lib.maintainers; [
+      clkamp
+      ilkecan
+    ];
   };
 }
