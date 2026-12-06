@@ -24,10 +24,12 @@ let
       '';
     in
     "-Djna.library.path='${
-      lib.makeLibraryPath [
-        hidapi
-        libhidapi
-      ]
+      lib.makeLibraryPath (
+        [
+          hidapi
+        ]
+        ++ lib.optional stdenv.hostPlatform.isLinux libhidapi
+      )
     }'";
 in
 
@@ -65,6 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
   # this is required for using mitm-cache on Darwin
   __darwinAllowLocalNetworking = true;
 
+  # Fix Gradle daemon connection inside the Darwin sandbox
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
+  };
+
   gradleFlags = [ "-Dorg.gradle.java.home=${java}" ];
 
   gradleBuildTask = "shadowJar";
@@ -99,7 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
       loucass003
     ];
     platforms = with lib.platforms; darwin ++ linux;
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "slimevr-server";
   };
 })
