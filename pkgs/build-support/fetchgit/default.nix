@@ -219,7 +219,12 @@ lib.makeOverridable (
                   * `leaveDotGit = true` for the legacy behaviour.
                 '' true
               else
-                true
+                lib.warn ''
+                  ${name} ${url}@${(lib.revOrTag rev tag)}:
+                  `leaveDotGit` is implicitly switched on when switching on `deepClone` or `fetchTags` without a non-empty `postCheckout`, which makes the result FOD less reproducible.
+                  * Set `leaveDotGit = false` and place extra Git commands inside `postCheckout` to enhance reproducibility, or
+                  * Set `leaveDotGit = true` explicitly to silence this warning.
+                '' true
             else
               false;
           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
