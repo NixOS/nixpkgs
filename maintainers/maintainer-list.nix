@@ -31447,6 +31447,11 @@
     name = "Vanilla";
     keys = [ { fingerprint = "2649 340C C909 F821 D251  6714 3750 028E D04F A42E"; } ];
   };
+  vanlueckn = {
+    github = "vanlueckn";
+    githubId = 53119369;
+    name = "Nils van Lück";
+  };
   vanschelven = {
     email = "klaas@vanschelven.com";
     github = "vanschelven";
