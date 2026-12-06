@@ -16,6 +16,7 @@
   glib-networking,
   gst_all_1,
   libxml2,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -65,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
     gst-plugins-bad
     gst-plugins-ugly
   ]);
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Rust + GTK based netease cloud music player";
