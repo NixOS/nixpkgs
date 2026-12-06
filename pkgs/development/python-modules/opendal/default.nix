@@ -10,6 +10,7 @@
   pytest-asyncio,
   pytestCheckHook,
   python-dotenv,
+  nix-update-script,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "opendal";
@@ -55,6 +56,8 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     python-dotenv
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "native Python binding for Apache OpenDAL";
