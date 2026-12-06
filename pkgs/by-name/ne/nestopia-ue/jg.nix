@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://gitlab.com/jgemu/jg";
     changelog = "https://gitlab.com/jgemu/jg/-/blob/${finalAttrs.version}/ChangeLog";
     license = lib.licenses.zlib;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.all;
   };
 })

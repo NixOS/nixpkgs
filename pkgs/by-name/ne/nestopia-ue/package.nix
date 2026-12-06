@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
       bsd3 # QTea
     ];
     mainProgram = "nestopia";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.linux;
   };
 })
