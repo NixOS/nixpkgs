@@ -130,3 +130,27 @@ and runtime dependencies for a sandbox build.
 See `pkgs/by-name/ma/mattermost/build-plugin.nix` for all the options.
 As in the previous example, once the plugin is installed and the config rebuilt,
 you can enable this plugin in the System Console.
+
+### Fix an incomplete plugin lockfile {#sec-mattermost-plugins-lockfile}
+
+Some plugins ship a `webapp/package-lock.json` with entries that lack a `resolved` URL or an `integrity` hash.
+Nix cannot fetch these dependencies, so the plugin fails to build.
+Add the missing fields by running `npm-lockfile-fix` in the `postFetch` of the `src` fetcher:
+
+```nix
+fetchFromGitHub {
+  owner = "mattermost";
+  repo = "mattermost-plugin-playbooks";
+  rev = "b06e204b804fef1d740be2e314cb94516fad1752";
+  hash = "sha256-TLnDbEcP3yvd0rCnLxz+Bi6gjia891s0IT5Zchb5kvo=";
+  postFetch = ''
+    ${lib.getExe npm-lockfile-fix} $out/webapp/package-lock.json
+  '';
+}
+```
+
+`npm-lockfile-fix` downloads the missing fields from the npm registry.
+The build sandbox has no network access, so the tool fails in `postPatch`.
+
+`npm-lockfile-fix` skips entries whose version it cannot find on the npm registry.
+Fix those entries with your own commands earlier in the same `postFetch`.
