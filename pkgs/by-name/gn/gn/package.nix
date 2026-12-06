@@ -27,19 +27,18 @@ stdenv.mkDerivation {
     inherit rev hash;
     leaveDotGit = false;
     deepClone = true;
-    # deepClone used to imply fetchTags in nix-prefetch-git (fetchgit)'s implementation.
-    # Such behaviour was dropped when leaveDotGit == false following the introduction of postCheckout.
-    # `git describe` need tags when the tag is not specified,
-    # so set manually.
-    # TODO(@ShamrockLee): Count the revision without `git describe` and disable fetchTags.
-    fetchTags = true;
     postCheckout = ''
       pushd "$out"
       mkdir .nix-files
       git rev-parse --short=12 HEAD > .nix-files/REV_SHORT
-      git describe --match initial-commit | cut -d- -f3 > .nix-files/REV_NUM
+      # Resemble the upstream-provided `git describe` command:
+      #   git describe --match initial-commit | cut -d- -f3
+      # by counting revisions to avoid the non-reproducible `fetchTags = true`.
+      # Subtract by one to exclude initial-commit.
+      # See the function `GenerateLastCommitPosition()` in the source file `build/gen.py`.
+      revCount=$(git rev-list --count HEAD)
+      echo "$((revCount-1))" > .nix-files/REV_NUM
       cat .nix-files/REV_NUM
-      rm -rf .git
       popd
     '';
   };
