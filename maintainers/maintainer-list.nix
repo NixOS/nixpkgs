@@ -8688,6 +8688,12 @@
     github = "EmanuelM153";
     githubId = 134736553;
   };
+  ember5222 = {
+    email = "ember5222@pm.me";
+    name = "vitaly s";
+    github = "ember5222";
+    githubId = 192795422;
+  };
   embr = {
     email = "hi@liclac.eu";
     github = "liclac";
