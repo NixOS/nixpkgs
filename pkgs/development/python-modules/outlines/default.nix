@@ -125,6 +125,9 @@ buildPythonPackage (finalAttrs: {
   pytestFlags = [
     # FutureWarning: functools.partial will be a method descriptor in future Python versions; wrap it in enum.member() if you want to preserve the old behavior
     "-Wignore::FutureWarning"
+
+    # DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16
+    "-Wignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning"
   ];
 
   disabledTests = [
