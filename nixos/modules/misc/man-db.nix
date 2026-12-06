@@ -134,7 +134,49 @@ in
             RuntimeDirectory = "mandb";
             User = "mandb";
             BindReadOnlyPaths = [ "/dev/null:/etc/man_db.conf" ]; # mandb will still read /etc/man_db.conf if it exists, even when setting -C path/to/config.conf
+
+            ## Hardening
+            # Filesystem
+            PrivateUsers = true;
             ProtectSystem = "strict";
+            ProtectHome = true;
+            PrivateTmp = true;
+            PrivateMounts = true;
+
+            # Devices
+            PrivateDevices = true;
+            DevicePolicy = "closed";
+
+            # Kernel and system
+            ProtectKernelTunables = true;
+            ProtectKernelModules = true;
+            ProtectKernelLogs = true;
+            ProtectControlGroups = true;
+            ProtectClock = true;
+            CapabilityBoundingSet = null;
+            NoNewPrivileges = true;
+            LockPersonality = true;
+            MemoryDenyWriteExecute = true;
+            RestrictRealtime = true;
+            RestrictSUIDSGID = true;
+            RestrictNamespaces = true;
+            ProtectProc = "invisible";
+            ProcSubset = "pid";
+            RemoveIPC = true;
+
+            # Network
+            PrivateNetwork = true;
+            RestrictAddressFamilies = "none";
+            IPAddressDeny = "any";
+            ProtectHostname = true;
+
+            # Syscalls
+            SystemCallArchitectures = "native";
+            SystemCallFilter = [
+              "@system-service"
+              "~@resources"
+              "~@privileged"
+            ];
           };
           wantedBy = [ "multi-user.target" ];
         };
