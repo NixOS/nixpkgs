@@ -1812,7 +1812,8 @@ with pkgs;
     dubCheckHook
     ;
 
-  rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
+  rocmPackages = rocmPackages_7;
+  rocmPackages_7 = recurseIntoAttrs (callPackage ../development/rocm-modules/7 { });
 
   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
 
@@ -5874,22 +5875,6 @@ with pkgs;
     ;
 
   openssl = openssl_3_5;
-
-  openssl_oqs = openssl.override {
-    providers = [
-      {
-        name = "oqsprovider";
-        package = pkgs.oqs-provider;
-      }
-    ];
-    autoloadProviders = true;
-
-    extraINIConfig = {
-      tls_system_default = {
-        Groups = "X25519MLKEM768:X25519:P-256:X448:P-521:ffdhe2048:ffdhe3072";
-      };
-    };
-  };
 
   inherit (callPackages ../development/libraries/openssl { })
     openssl_3_5

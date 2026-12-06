@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  vendorHash = "sha256-8HgrhVg7ERalBJRPC2+mACOyeG0iXENMc3PaWxsX41Y=";
+  vendorHash = "sha256-jE52ejgcRbS7bu392HlZ1yBH84aCmefwrVEWTqUcwMY=";
 
   buildInputs = [
     libdrop
