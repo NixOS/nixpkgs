@@ -42,14 +42,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "mlx";
-  version = "0.32.4";
+  version = "0.32.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ml-explore";
     repo = "mlx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bs8c1+GvJuUsrB/KrW6Sjfe8noS8P+M7dwBQY0XJtaU=";
+    hash = "sha256-ZctjMSntAeeQlmwyd8h63exfNAL0yfJOSNqdtb/bC3Y=";
   };
 
   patches = [
@@ -120,6 +120,9 @@ buildPythonPackage (finalAttrs: {
       # https://github.com/ml-explore/mlx/issues/3200
       # https://github.com/ml-explore/mlx/pull/3563#issuecomment-4784288696
       "test_gather_qmm_sorted"
+      # macOS 14 deployment target disables float64 FP8 conversion:
+      # https://github.com/ml-explore/mlx/pull/4960
+      "test_to_from_fp8_float64"
     ]
     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
       # AssertionError: 1.049041748046875e-05 not less than 1e-05
