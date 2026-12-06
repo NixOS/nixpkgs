@@ -8065,6 +8065,9 @@ with pkgs;
     callPackages ../applications/graphics/inkscape/extensions.nix { }
   );
 
+  insta360link-cli = insta360link.override { withGui = false; };
+  insta360link-gui = insta360link.override { withGui = true; };
+
   jackmix_jack1 = jackmix.override { jack = jack1; };
 
   inherit (callPackage ../applications/networking/cluster/k3s { })
