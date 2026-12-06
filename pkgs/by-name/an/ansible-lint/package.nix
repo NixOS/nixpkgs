@@ -8,13 +8,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ansible-lint";
-  version = "26.11.0";
+  version = "26.11.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "ansible_lint";
-    hash = "sha256-dIEyA6pUUNcgw9hrnQ1N3FHTDjasaeHw2fdlD1o7XdM=";
+    hash = "sha256-QmT8rWwenrTx2O42kwLQ2QjpOXM48/sggUBxyuWtLU8=";
   };
 
   postPatch = ''
