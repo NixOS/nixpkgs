@@ -6,13 +6,13 @@
 
 buildNpmPackage {
   pname = "godot-mcp";
-  version = "0-unstable-2026-01-30";
+  version = "0-unstable-2026-04-16";
 
   src = fetchFromGitHub {
     owner = "Coding-Solo";
     repo = "godot-mcp";
-    rev = "f341234dfe44613e1d48fe4fbc8bfb9bf2e8e9eb";
-    hash = "sha256-cUGaO+6zP+3oUuB4Ni1HfBkb7QVxk9tznUkoxfQqH+s=";
+    rev = "1209744fad78f3998f98c7394fd0f6ef50da5281";
+    hash = "sha256-WeGckXIW2DPZ1V3FWU0b4WS2VDPJdyo/+trdoHgj1Pg=";
   };
 
   npmDepsHash = "sha256-9F2QW8+IQiL+qZ4EXSq1pgk3DMmES8aAP3CAwL+fDfc=";
