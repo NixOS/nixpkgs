@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "kaniko";
-  version = "1.25.22";
+  version = "1.25.25";
 
   src = fetchFromGitHub {
     owner = "chainguard-forks";
     repo = "kaniko";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-pwZMHTH5HL3bZacR7u3MEynwQQne+hM0L6qTFXyXnLM=";
+    hash = "sha256-wGS8DUcPSXzHYtWloGKbiqTGCxorlP1GRgEt87r5F5U=";
   };
 
   vendorHash = null;
