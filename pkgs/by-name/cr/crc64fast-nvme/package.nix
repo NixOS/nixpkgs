@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "crc64fast-nvme";
@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mv $out/bin/build_table $out/bin/pclmulqdq_build_table
     install -Dm644 crc64fast_nvme.h -t $out/include/
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "SIMD accelerated carryless-multiplication CRC-64/NVME checksum computation (based on Intel's PCLMULQDQ paper)";
