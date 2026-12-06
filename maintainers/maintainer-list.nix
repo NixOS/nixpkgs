@@ -19593,6 +19593,12 @@
     githubId = 4366292;
     name = "Michal Rus";
   };
+  micheljung = {
+    email = "michel.jung89@gmail.com";
+    github = "micheljung";
+    githubId = 1864183;
+    name = "Michel Jung";
+  };
   michojel = {
     email = "mic.liamg@gmail.com";
     github = "michojel";
