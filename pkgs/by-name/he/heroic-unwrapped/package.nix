@@ -12,14 +12,18 @@
   nodejs,
   makeWrapper,
   desktop-file-utils,
+  versionCheckHook,
   writableTmpDirAsHomeHook,
 
   # Electron updates can break Heroic, so try to use same version as upstream.
   # If the used electron version is higher than upstream's then the node-abi package might need to be updated
-  electron_43,
+  # Electron version: devDependencies.electron in upstream package.json
+  electron_45,
 
   # Helper versions: RELEASE_TAGS in upstream meta/downloadHelperBinaries.ts
-  comet-gog_heroic,
+  aurelia,
+  butler,
+  comet-gog,
   gogdl,
   legendary-gl,
   nile,
@@ -29,7 +33,7 @@
 
 let
   pnpm = pnpm_12;
-  electron = electron_43;
+  electron = electron_45;
   appId = "com.heroicgameslauncher.hgl";
 
   epic-integration = callPackage ./epic-integration.nix { };
@@ -38,7 +42,9 @@ let
   helpersDir = "$out/share/heroic/resources/app.asar.unpacked/build/bin";
   linuxHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/linux";
   linuxHelpers = lib.concatMapStringsSep " " lib.getExe [
-    comet-gog_heroic
+    aurelia
+    butler
+    comet-gog
     gogdl
     legendary-gl
     nile
@@ -47,7 +53,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "heroic-unwrapped";
-  version = "2.22.4";
+  version = "3.0.0-beta.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -56,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Heroic-Games-Launcher";
     repo = "HeroicGamesLauncher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3P2u2Pzle3KpYPehfJXGrqg3OAxUrTIlUH3yiWBDPpg=";
+    hash = "sha256-RGCq78FMFPFgxyHpjtu34kJLCN1ntfXHjBg+zId06K0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -66,14 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-ffvwX+R4b8VezeJiKR9k3kRhf2tVXTUGUFw606lKL9A=";
+    fetcherVersion = 5;
+    hash = "sha256-BtIjpg2H+CqvaL/T9O0uCx+wn2ZSGmXJQ9NxdrJIOfQ=";
   };
 
   patches = [
     # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
     ./fix-non-steam-shortcuts.patch
     ./fix-notification-name.patch
+    ./disable-update-check.patch
   ];
 
   nativeBuildInputs = [
@@ -116,6 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postCheck
   '';
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   installPhase = ''
     runHook preInstall
 
@@ -132,8 +142,9 @@ stdenv.mkDerivation (finalAttrs: {
       --set-key=Exec --set-value="heroic %u" \
       --set-key=StartupWMClass --set-value=${appId} \
       flatpak/${appId}.desktop
-    install -Dm644 src/frontend/assets/heroic-icon.svg $out/share/icons/hicolor/scalable/apps/${appId}.svg
-    install -Dm644 flatpak/${appId}.png $out/share/icons/hicolor/128x128/apps/${appId}.png
+    for icon in public/icons/*.png; do
+      install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
+    done
 
     # Replace the bundled helper binaries with ours.
     rm -r ${helpersDir}
@@ -142,8 +153,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
     cp -t ${helpersDir}/x64/win32 \
-      ${comet-gog_heroic.dummy-service}/GalaxyCommunication.exe \
+      ${comet-gog.dummy-service}/GalaxyCommunication.exe \
       ${epic-integration}/EpicGamesLauncher.exe
+
+    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
   '';
 
   makeWrapperArgs = [
@@ -163,10 +176,6 @@ stdenv.mkDerivation (finalAttrs: {
     ":"
     (lib.makeBinPath [ umu-launcher ])
   ];
-
-  postFixup = ''
-    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
-  '';
 
   passthru = {
     inherit epic-integration;
