@@ -456,7 +456,7 @@ def main() -> None:
 
 def _handle_called_process_error(ex: CalledProcessError) -> int:
     if logger.isEnabledFor(logging.DEBUG):
-        sys.excepthook(*sys.exc_info())
+        sys.excepthook(type(ex), ex, ex.__traceback__)
     else:
         import shlex
 
