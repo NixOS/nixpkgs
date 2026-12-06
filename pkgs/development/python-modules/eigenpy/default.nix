@@ -20,6 +20,7 @@
   testers,
 
   # options
+  withAccelerate ? stdenv.hostPlatform.isDarwin && (lib.versionAtLeast eigen.version "3.4.90"),
   withCholmod ? false,
 }:
 buildPythonPackage (finalAttrs: {
@@ -44,7 +45,7 @@ buildPythonPackage (finalAttrs: {
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
     (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
     (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" withCholmod)
-    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
+    (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" withAccelerate)
   ];
 
   # Fontconfig error: Cannot load default config file: No such file: (null)
