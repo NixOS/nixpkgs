@@ -5,6 +5,7 @@
   pkg-config,
   zlib,
   stdenv,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -40,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     zlib
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Build postprocessor to reset metadata fields for build reproducibility";
