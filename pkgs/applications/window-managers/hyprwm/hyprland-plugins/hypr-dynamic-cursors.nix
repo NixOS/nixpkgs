@@ -7,13 +7,13 @@
 
 mkHyprlandPlugin {
   pluginName = "hypr-dynamic-cursors";
-  version = "0-unstable-2026-10-05";
+  version = "0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "VirtCode";
     repo = "hypr-dynamic-cursors";
-    rev = "2a8d0b735328d874a78ca93b2f201649f712a74a";
-    hash = "sha256-PSt/SRtemvsoGYNFJ7YLiXGxT8EJe3AhmGwt5Vt79aA=";
+    rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2";
+    hash = "sha256-IKmqNsXRiaG5dMMYn7+cGZdLRS5/ihnyA+57mKa/tKU=";
   };
 
   dontUseCmakeConfigure = true;
