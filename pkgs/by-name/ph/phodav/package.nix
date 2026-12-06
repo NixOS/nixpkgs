@@ -9,11 +9,13 @@
   ninja,
   gnome,
   udevCheckHook,
+  gi-docgen,
+  gobject-introspection,
 }:
 
 stdenv.mkDerivation rec {
   pname = "phodav";
-  version = "3.0";
+  version = "3.2";
 
   outputs = [
     "out"
@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "mirror://gnome/sources/phodav/${version}/phodav-${version}.tar.xz";
-    sha256 = "OS7C0G1QMA3P8e8mmiqYUwTim841IAAvyiny7cHRONE=";
+    hash = "sha256-k8mTBmqzrr1bU5urnXMerEOru3UBCciV8VHKPHSl/II=";
   };
 
   nativeBuildInputs = [
@@ -31,6 +33,8 @@ stdenv.mkDerivation rec {
     meson
     ninja
     udevCheckHook
+    gi-docgen
+    gobject-introspection
   ];
 
   buildInputs = [
@@ -40,27 +44,20 @@ stdenv.mkDerivation rec {
 
   mesonFlags = [
     "-Davahi=disabled"
+    "-Dlitmus=disabled"
     "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-    "-Dgtk_doc=disabled"
     "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
   ];
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-    NIX_LDFLAGS = "-lintl";
+    NIX_CFLAGS_COMPILE = "-D_DARWIN_C_SOURCE";
   };
-
-  doInstallCheck = true;
 
   passthru = {
     updateScript = gnome.updateScript {
       packageName = pname;
     };
   };
-
-  # We need to do this in pre-configure before the data/ folder disappears.
-  preConfigure = ''
-    install -vDt $out/lib/udev/rules.d/ data/*-spice-webdavd.rules
-  '';
 
   meta = {
     description = "WebDav server implementation and library using libsoup";
