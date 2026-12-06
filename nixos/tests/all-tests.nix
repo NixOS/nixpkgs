@@ -1794,6 +1794,7 @@ in
     imports = [ ./switch-test.nix ];
     _module.args.part = "user";
   };
+  swraid-stage2 = runTest ./swraid-stage2.nix;
   sx = runTest ./sx.nix;
   sympa = runTest ./sympa.nix;
   syncthing = runTest ./syncthing/main.nix;
