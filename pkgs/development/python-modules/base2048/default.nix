@@ -9,6 +9,7 @@
   pytestCheckHook,
   rustc,
   rustPlatform,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -45,6 +46,8 @@ buildPythonPackage rec {
   nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "base2048" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Binary encoding with base-2048 in Python with Rust";
