@@ -135,6 +135,7 @@ maven.buildMavenPackage {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       AAAAAASomeThingsFailToEvaluate
+      matteopacini
     ];
     platforms = lib.platforms.linux;
     mainProgram = "nzbhydra2";
