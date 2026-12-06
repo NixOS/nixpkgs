@@ -32990,12 +32990,12 @@ with self;
 
   SysVirt = buildPerlModule rec {
     pname = "Sys-Virt";
-    version = "12.7.0";
+    version = "12.9.0";
     src = fetchFromGitLab {
       owner = "libvirt";
       repo = "libvirt-perl";
       tag = "v${version}";
-      hash = "sha256-iGTS/0G5VG8iidwNclpJ/b93Rt2DxrRJxZZH8Fucz8M=";
+      hash = "sha256-gMTeJaGX5kbo0qt7/oGtZ4hzai0y3VvMVe64d40Zbb8=";
     };
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [
