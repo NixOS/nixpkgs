@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     urls = [
-      "http://www.live555.com/liveMedia/public/live.${finalAttrs.version}.tar.gz"
+      "https://download.live555.com/live.${finalAttrs.version}.tar.gz"
       "https://src.rrz.uni-hamburg.de/files/src/live555/live.${finalAttrs.version}.tar.gz"
       "https://download.videolan.org/contrib/live555/live.${finalAttrs.version}.tar.gz"
       "mirror://sourceforge/slackbuildsdirectlinks/live.${finalAttrs.version}.tar.gz"
@@ -130,10 +130,18 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.updateScript = writeScript "update-live555" ''
     #!/usr/bin/env nix-shell
     #!nix-shell -i bash -p curl common-updater-scripts
+    set -euo pipefail
 
-    # Expect the text in format of '2025.05.24:'
-    new_version="$(curl -s ${finalAttrs.meta.changelog} |
-      head -n1 | tr -d ':')"
+    # download.live555.com only hosts the latest release, so take the version
+    # from the tarball published there rather than from the changelog, which
+    # can list a release before its tarball is available.
+    new_version="$(curl -fsSL https://download.live555.com/ |
+      { grep -oE 'live\.[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.tar\.gz' || true; } |
+      sed -E 's/^live\.(.*)\.tar\.gz$/\1/' | sort -uV | tail -n1)"
+    if [[ ! "$new_version" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
+      echo "update-live555: could not determine the latest version" >&2
+      exit 1
+    fi
     update-source-version live555 "$new_version"
   '';
 
