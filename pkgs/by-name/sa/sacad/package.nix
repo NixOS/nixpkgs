@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sacad";
-  version = "3.0.2";
+  version = "3.0.6";
 
   src = fetchFromGitHub {
     owner = "desbma";
     repo = "sacad";
     tag = finalAttrs.version;
-    hash = "sha256-ViiIDkew1C2leADGbGldtKfAenafABP2UUlMzaj4ixA=";
+    hash = "sha256-/2jBDW8rnU22noseX0o7c5S2RMviTbL17ZWqg3oZrDo=";
   };
 
-  cargoHash = "sha256-39xtrZbTZPsNQ7rvgftaH6kSPF/qjQMzwuAmbj47j08=";
+  cargoHash = "sha256-tuwMvNLLAg0tdhEf17AM5d6WADjfFMKNYzuS3QsXuhQ=";
 
   nativeBuildInputs = [
     pkg-config
