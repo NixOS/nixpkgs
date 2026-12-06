@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   python3,
   installShellFiles,
 }:
@@ -17,6 +18,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-LF6JXELAP3Mvta3RuDUs4UiQ7ptNFh0vZmPh3ICJFRY=";
   };
+
+  patches = [
+    # https://github.com/home-assistant-ecosystem/home-assistant-cli/pull/457
+    (fetchpatch {
+      name = "replace-asyncio-get-event-loop.patch";
+      url = "https://github.com/home-assistant-ecosystem/home-assistant-cli/commit/184cc48b4b9e4c6df8817e05fa3258b3b52caa91.patch";
+      hash = "sha256-xGXfrvwP3+Wva0S7Sv9eRCt3n5PaKLQxmdHPYp1Ew8M=";
+    })
+  ];
 
   pythonRelaxDeps = true;
 
