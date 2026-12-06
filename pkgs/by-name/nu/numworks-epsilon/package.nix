@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
     "PLATFORM=simulator"
   ];
 
+  enableParallelBuilding = true;
+
   installPhase = ''
     runHook preInstall
 
