@@ -12,6 +12,7 @@
   requests,
   regex,
   blobfile,
+  nix-update-script,
 }:
 let
   pname = "tiktoken";
@@ -38,15 +39,8 @@ buildPythonPackage {
     setuptools-rust
   ];
 
-  cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit
-      pname
-      version
-      src
-      postPatch
-      ;
-    hash = "sha256-daIKasW/lwYwIqMs3KvCDJWAoMn1CkPRpNqhl1jKpYY=";
-  };
+  # The sdist does not ship a Cargo.lock
+  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
@@ -67,6 +61,8 @@ buildPythonPackage {
   doCheck = false;
 
   pythonImportsCheck = [ "tiktoken" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Fast BPE tokeniser for use with OpenAI's models";
