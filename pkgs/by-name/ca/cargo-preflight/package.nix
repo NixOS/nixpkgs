@@ -5,7 +5,7 @@
   nix-update-script,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
   openssl,
 }:
 
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
     openssl
   ];
 
