@@ -54,6 +54,14 @@ buildPythonPackage rec {
       extraPrefix = "pydantic/v1/";
       hash = "sha256-ZPHOdYe8D0r71P1whUR3rS0gC3FSTk7FjldflnaCl6g=";
     })
+    (fetchpatch {
+      pname = "CVE-2026-133276";
+      name = "CVE-2026-133276.patch";
+      url = "https://github.com/pydantic/pydantic/commit/8724553d50d506b25d17968df0eb384d5dee32cf.patch";
+      relative = "pydantic";
+      extraPrefix = "pydantic/v1/";
+      hash = "sha256-dZyNQwbMZuQeQwVVHkvNQJU9+Jw4TSPtrsTA3ICKyxA=";
+    })
   ]
   # Keep bundled core tests consistent with the patched dependency.
   ++ pydantic-core.patches;
