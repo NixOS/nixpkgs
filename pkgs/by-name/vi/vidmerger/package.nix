@@ -8,13 +8,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vidmerger";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "TGotwig";
     repo = "vidmerger";
     tag = finalAttrs.version;
-    hash = "sha256-KWszN+l9M9KjduOkuRLyEyOlWq4zuQU7aYSoDyQBoKs=";
+    hash = "sha256-dwhXEfzADdnSnv4khZcSq6/3JVxtIlPQIoj9HEnoEWU=";
   };
 
   cargoLock.lockFile = ./Cargo.lock;
