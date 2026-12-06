@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
     curl
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   env.VERBOSE = 0;
   env.PROTOCOL = "HTTP";
   enabledTestPaths = [ "test.py" ];
