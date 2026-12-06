@@ -15,7 +15,7 @@
     version = "15.0.1";
     lang = "en";
     language = "English";
-    hash = "sha256-VzK8CuOhk4sOO5CL4z3rfpY5631F2RN6c0Dh8cExeeg=";
+    hash = "sha256-bRS+BzC/sH6d6EFz2pP0rAolwgb2Zpzfbxn45mQBb40=";
     installer = "Wolfram_15.0.1.sh";
   }
   {
