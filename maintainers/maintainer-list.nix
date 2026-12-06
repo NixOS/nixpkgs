@@ -12670,7 +12670,10 @@
     github = "indium114";
     githubId = 156162907;
     matrix = "@indium114:matrix.org";
-    keys = [ { fingerprint = "FEC7 A1E4 0F1A 528B 865C  A0B8 6249 5C16 5883 2CF0"; } ];
+    keys = [
+      { fingerprint = "FEC7 A1E4 0F1A 528B 865C  A0B8 6249 5C16 5883 2CF0"; }
+      { fingerprint = "209D 6D9C 7B87 E653 4D7C  87EF A6BD E3D7 A050 8C34"; }
+    ];
   };
   ineol = {
     email = "leo.stefanesco@gmail.com";
