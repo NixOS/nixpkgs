@@ -8660,14 +8660,6 @@ with pkgs;
   # Should always be the version with the most features
   w3m-full = w3m;
 
-  # Version for batch text processing, not a good browser
-  w3m-batch = w3m.override {
-    graphicsSupport = false;
-    mouseSupport = false;
-    x11Support = false;
-    imlib2 = imlib2-nox;
-  };
-
   wayfirePlugins = recurseIntoAttrs (
     callPackage ../applications/window-managers/wayfire/plugins.nix { }
   );
