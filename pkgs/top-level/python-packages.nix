@@ -43,6 +43,14 @@ self: super: with self; {
 
   absl-py = callPackage ../development/python-modules/absl-py { };
 
+  abx-dl = callPackage ../development/python-modules/abx-dl { };
+
+  abx-plugins = callPackage ../development/python-modules/abx-plugins { };
+
+  abxbus = callPackage ../development/python-modules/abxbus { };
+
+  abxpkg = callPackage ../development/python-modules/abxpkg { };
+
   accelerate = callPackage ../development/python-modules/accelerate { };
 
   accessible-pygments = callPackage ../development/python-modules/accessible-pygments { };
@@ -2256,6 +2264,8 @@ self: super: with self; {
   baron = callPackage ../development/python-modules/baron { };
 
   base2048 = callPackage ../development/python-modules/base2048 { };
+
+  base32-crockford = callPackage ../development/python-modules/base32-crockford { };
 
   base36 = callPackage ../development/python-modules/base36 { };
 
@@ -4659,6 +4669,8 @@ self: super: with self; {
   # LTS with mainsteam support
   django = self.django_5;
 
+  django-admin-data-views = callPackage ../development/python-modules/django-admin-data-views { };
+
   django-admin-sortable2 = callPackage ../development/python-modules/django-admin-sortable2 { };
 
   django-agnocomplete = callPackage ../development/python-modules/django-agnocomplete { };
@@ -4889,6 +4901,8 @@ self: super: with self; {
 
   django-oauth-toolkit_2 = callPackage ../development/python-modules/django-oauth-toolkit/2.nix { };
 
+  django-object-actions = callPackage ../development/python-modules/django-object-actions { };
+
   django-organizations = callPackage ../development/python-modules/django-organizations { };
 
   django-otp = callPackage ../development/python-modules/django-otp { };
@@ -4981,7 +4995,11 @@ self: super: with self; {
 
   django-sesame = callPackage ../development/python-modules/django-sesame { };
 
+  django-settings-holder = callPackage ../development/python-modules/django-settings-holder { };
+
   django-shortuuidfield = callPackage ../development/python-modules/django-shortuuidfield { };
+
+  django-signal-webhooks = callPackage ../development/python-modules/django-signal-webhooks { };
 
   django-silk = callPackage ../development/python-modules/django-silk { };
 
@@ -19887,6 +19905,8 @@ self: super: with self; {
 
   somweb = callPackage ../development/python-modules/somweb { };
 
+  sonic-client = callPackage ../development/python-modules/sonic-client { };
+
   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
 
   sopel = callPackage ../development/python-modules/sopel { };
@@ -22607,6 +22627,8 @@ self: super: with self; {
   uuid-utils = callPackage ../development/python-modules/uuid-utils { };
 
   uuid6 = callPackage ../development/python-modules/uuid6 { };
+
+  uuid7 = callPackage ../development/python-modules/uuid7 { };
 
   uv = callPackage ../development/python-modules/uv { inherit (pkgs) uv; };
 
