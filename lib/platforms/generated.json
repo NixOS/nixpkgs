@@ -100,6 +100,7 @@
     "s390x-none",
     "vc4-none",
     "x86_64-none",
+    "xtensa-none",
     "i686-openbsd",
     "x86_64-openbsd",
     "x86_64-redox",
@@ -182,7 +183,8 @@
     "s390-none",
     "s390x-none",
     "vc4-none",
-    "x86_64-none"
+    "x86_64-none",
+    "xtensa-none"
   ],
   "freebsd": [
     "i686-freebsd",
@@ -311,6 +313,7 @@
     "rx-none",
     "vc4-none",
     "x86_64-none",
+    "xtensa-none",
     "i686-openbsd",
     "x86_64-openbsd",
     "x86_64-redox",
@@ -510,5 +513,8 @@
     "x86_64-redox",
     "x86_64-windows",
     "x86_64-uefi"
+  ],
+  "xtensa": [
+    "xtensa-none"
   ]
 }
