@@ -46,6 +46,14 @@ buildPythonPackage rec {
       excludes = [ "uv.lock" ];
       hash = "sha256-azclSDYY/H8RcerNvI07njwLzr8fyIZ17nM18y/edVo=";
     })
+    (fetchpatch {
+      pname = "CVE-2026-133421";
+      name = "CVE-2026-133421.patch";
+      url = "https://github.com/pydantic/pydantic/commit/b05799a1b13df8132af832f6d69d39ecfa16d7d0.patch";
+      relative = "pydantic";
+      extraPrefix = "pydantic/v1/";
+      hash = "sha256-ZPHOdYe8D0r71P1whUR3rS0gC3FSTk7FjldflnaCl6g=";
+    })
   ]
   # Keep bundled core tests consistent with the patched dependency.
   ++ pydantic-core.patches;
