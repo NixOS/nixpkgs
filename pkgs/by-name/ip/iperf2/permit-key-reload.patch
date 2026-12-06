@@ -1,0 +1,86 @@
+From af46d8790d8f688958f9d041a6a34bee756b4e9e Mon Sep 17 00:00:00 2001
+From: Robert McMahon <rjmcmahon@rjmcmahon.com>
+Date: Sun, 29 Nov 2026 18:29:01 -0800
+Subject: [PATCH] --permit-key-file: SIGHUP reload applies to the next client
+
+The reload flag was checked only at the top of the listener loop, while
+the thread sat in accept() (restarted after the signal). The next
+connection was therefore checked against the old keys and the file
+reloaded after it: the first client with a new key was dropped, and a
+revoked key worked once more. Check the flag again when accept returns,
+before the key check (TCP and UDP).
+
+t57_permit_key_reload: old key, SIGHUP to a new key, then the first
+client with the new key must be accepted and the old key refused.
+
+Reported-by: Dave Seddon
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/Listener.hpp |  1 +
+ src/Listener.cpp     | 27 +++++++++++++++++++--------
+ 2 files changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/include/Listener.hpp b/include/Listener.hpp
+index ce67ec3a..ea62470e 100644
+--- a/include/Listener.hpp
++++ b/include/Listener.hpp
+@@ -107,6 +107,7 @@ class Listener {
+     int client_test_ack(thread_Settings *server);
+     bool my_listen(void);
+     int my_accept(thread_Settings *server);
++    void reload_permit_key_file_if_signaled();
+     int udp_accept(thread_Settings *server);
+     int tuntap_accept(thread_Settings *server);
+     bool L2_setup(thread_Settings *server, int sockfd);
+diff --git a/src/Listener.cpp b/src/Listener.cpp
+index 84f41059..cfb50aa4 100644
+--- a/src/Listener.cpp
++++ b/src/Listener.cpp
+@@ -361,14 +361,7 @@ void Listener::Run() {
+ #ifdef HAVE_THREAD_DEBUG
+         thread_debug("Listener main loop port %d ", mSettings->mPort);
+ #endif
+-#ifndef WIN32
+-        if (sReloadPermitKeyFile) {
+-            sReloadPermitKeyFile = 0;
+-            if (mSettings->mPermitKeyFile) {
+-                load_permit_key_file(mSettings->mPermitKeyFile);
+-            }
+-        }
+-#endif
++        reload_permit_key_file_if_signaled();
+         now.setnow();
+         if ((mMode_Time || (mSettings->mListenerTimeout > 0)) && mEndTime.before(now)) {
+ #ifdef HAVE_THREAD_DEBUG
+@@ -451,6 +444,11 @@ void Listener::Run() {
+ 
+         // accept a new socket and assign it to the server thread
+         int accept_sock = my_accept(server);
++        // A SIGHUP that arrived while blocked in the accept (SA_RESTART
++        // restarts it, so the check at the loop top didn't run): reload
++        // now, before this connection's permit key is checked. Otherwise
++        // the first client after a reload is checked against the old keys.
++        reload_permit_key_file_if_signaled();
+         if (!(accept_sock > 0)) {
+             assert(server != mSettings);
+ #ifdef HAVE_THREAD_DEBUG
+@@ -1153,6 +1151,19 @@ int Listener::tuntap_accept(thread_Settings *server) {
+ /* -------------------------------------------------------------------
+  * This is called by the Listener thread main loop, return a socket or error
+  * ------------------------------------------------------------------- */
++// SIGHUP (main.cpp's Sig_ReloadPermitKeyFile) only sets a flag; the
++// listener loop reloads the --permit-key-file here.
++void Listener::reload_permit_key_file_if_signaled() {
++#ifndef WIN32
++    if (sReloadPermitKeyFile) {
++        sReloadPermitKeyFile = 0;
++        if (mSettings->mPermitKeyFile) {
++            load_permit_key_file(mSettings->mPermitKeyFile);
++        }
++    }
++#endif
++}
++
+ int Listener::my_accept(thread_Settings *server) {
+     assert(server != NULL);
+ #ifdef HAVE_THREAD_DEBUG
