@@ -499,6 +499,14 @@ with haskellLib;
     hash = "sha256-E6vgfcUU+cJp38H0GBFaeF7+MWz/AQw4hhrnrNhrfKw=";
   }) super.quickcheck-string-random;
 
+  # 2026-12-06: Switch the tests from pcre-heavy, whose pcre-light depends on pcre, which has been dropped from Nixpkgs, to pcre2
+  # https://github.com/hiratara/hs-string-random/pull/29
+  string-random = appendPatch (fetchpatch {
+    url = "https://github.com/hiratara/hs-string-random/commit/94abe71fd38c809c71de7aefa467ee7fb875fd9b.patch";
+    relative = "core";
+    hash = "sha256-xn2OpYXI8hRRqOqcHoDfw1PZi33uhKVKZbp4duDewXk=";
+  }) (super.string-random.override { pcre-heavy = self.pcre2; });
+
   # Work around -Werror failures until a more permanent solution is released
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/88
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/93

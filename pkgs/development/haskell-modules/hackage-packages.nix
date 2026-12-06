@@ -148172,7 +148172,6 @@ self: {
       ];
       description = "Hedgehog Generators for clash-lib";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -238241,7 +238240,6 @@ self: {
       ];
       description = "Library for producing fake data";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -337143,7 +337141,6 @@ self: {
       ];
       description = "Use 'fakedata' with 'hedgehog'";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -593082,7 +593079,6 @@ self: {
       ];
       description = "Helper to build generators with Text.StringRandom";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -695547,7 +695543,6 @@ self: {
       ];
       description = "A library for generating random string from a regular experession";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hstrrand";
       maintainers = [ lib.maintainers.mpscholten ];
     }
