@@ -30,13 +30,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tpm2-tss";
-  version = "4.2.2";
+  version = "4.2.3";
 
   src = fetchFromGitHub {
     owner = "tpm2-software";
     repo = "tpm2-tss";
     tag = finalAttrs.version;
-    hash = "sha256-+/eAa1yJZlwrkhVyZ4pFklAK1dW6LdbPOZB7XVtJVT0=";
+    hash = "sha256-+d1HDD+UVM0ULcARJ2E2eBtUYe127CmHN4FAyTh7VT0=";
   };
 
   outputs = [

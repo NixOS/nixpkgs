@@ -2,38 +2,31 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
-  valgrind,
+  versionCheckHook,
   testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lz4";
-  version = "1.10.0";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     repo = "lz4";
     owner = "lz4";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-/dG1n59SKBaEBg72pAWltAtVmJ2cXxlFFhP+klrkTos=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-ZuizCK3zcF4BEn5g9s0XhHOUvzgEFA4h66BM+bfUDSA=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "CVE-2025-62813.patch";
-      url = "https://github.com/lz4/lz4/commit/f64efec011c058bd70348576438abac222fe6c82.patch";
-      hash = "sha256-qOvK0A3MGX14WdhThV7m4G6s+ZMP6eA/07A2BY5nesY=";
-    })
-  ];
 
   nativeBuildInputs = [
     cmake
   ];
 
-  buildInputs = lib.optionals finalAttrs.finalPackage.doCheck [
-    valgrind
+  nativeInstallCheckInputs = [
+    versionCheckHook
   ];
+
+  strictDeps = true;
 
   outputs = [
     "dev"
@@ -45,8 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeDir = "../build/cmake";
   cmakeBuildDir = "build-dist";
 
-  doCheck = false; # tests take a very long time
-  checkTarget = "test";
+  # Tests take a very long time, and use Make, which rebuilds
+  # the code which we build with CMake instead of re-using it.
+  doCheck = false;
+  doInstallCheck = true;
 
   passthru.tests = {
     version = testers.testVersion {
@@ -58,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
       moduleNames = [ "liblz4" ];
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Extremely fast compression algorithm";

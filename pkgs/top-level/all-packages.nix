@@ -2144,8 +2144,8 @@ with pkgs;
     withCloudUi = true;
   };
 
-  nodejs = nodejs_24;
-  nodejs-slim = nodejs-slim_24;
+  nodejs = nodejs_26;
+  nodejs-slim = nodejs-slim_26;
 
   nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { };
   nodejs_22 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_22; };
@@ -2162,8 +2162,8 @@ with pkgs;
   nodejs_27 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_27; };
 
   # Update this when adding the newest nodejs major version!
-  nodejs_latest = nodejs_26;
-  nodejs-slim_latest = nodejs-slim_26;
+  nodejs_latest = nodejs_27;
+  nodejs-slim_latest = nodejs-slim_27;
 
   buildNpmPackage = callPackage ../build-support/node/build-npm-package { };
 
@@ -3676,16 +3676,14 @@ with pkgs;
   wrapRustcWith = { rustc-unwrapped, ... }@args: callPackage ../build-support/rust/rustc-wrapper args;
   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
 
-  rust_1_99 = callPackage ../development/compilers/rust/1_99.nix { };
   rust_1_100 = callPackage ../development/compilers/rust/1_100.nix { };
-  rust = rust_1_99;
+  rust = rust_1_100;
 
   mrustc = callPackage ../development/compilers/mrustc { };
   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
 
-  rustPackages_1_99 = rust_1_99.packages.stable;
   rustPackages_1_100 = rust_1_100.packages.stable;
-  rustPackages = rustPackages_1_99;
+  rustPackages = rustPackages_1_100;
 
   inherit (rustPackages)
     cargo
@@ -4182,9 +4180,9 @@ with pkgs;
   # Python package sets.
   python311Packages = python311.pkgs;
   python312Packages = python312.pkgs;
-  python313Packages = recurseIntoAttrs python313.pkgs;
+  python313Packages = python313.pkgs;
   python314Packages = recurseIntoAttrs python314.pkgs;
-  python315Packages = python315.pkgs;
+  python315Packages = recurseIntoAttrs python315.pkgs;
   python316Packages = python316.pkgs;
   pypyPackages = pypy.pkgs;
   pypy2Packages = pypy2.pkgs;

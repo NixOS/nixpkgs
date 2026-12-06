@@ -5,6 +5,7 @@
   gettext,
   autoreconfHook,
   libiconv,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "dbry";
     repo = "WavPack";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-bG2RGYoJyNX2NObccA3TF1O0Lj/R531hlm/CiNCOCmM=";
   };
 
@@ -33,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Hybrid audio compression format";
     homepage = "https://www.wavpack.com/";
@@ -40,5 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     platforms = lib.platforms.unix;
     maintainers = [ ];
+    pkgConfigModules = [ "wavpack" ];
   };
 })

@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
       ln -s libopenfec${so} $out/lib/libopenfec${so}.1
     '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru.updateScript = gitUpdater {
     url = "https://github.com/roc-streaming/openfec.git";
     rev-prefix = "v";

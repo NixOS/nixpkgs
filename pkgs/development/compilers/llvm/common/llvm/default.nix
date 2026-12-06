@@ -16,6 +16,7 @@
   libbfd,
   libpfm,
   libxml2,
+  libedit,
   ncurses,
   version,
   release_version,
@@ -33,6 +34,8 @@
     && !stdenv.hostPlatform.isAarch,
   enablePolly ? true,
   enableTerminfo ? true,
+  # Line editing for interactive tools like clang-query
+  enableLibedit ? lib.meta.availableOn stdenv.hostPlatform libedit,
   devExtraCmakeFlags ? [ ],
   getVersionFile,
   fetchpatch,
@@ -42,6 +45,16 @@
 
 let
   inherit (lib) optional optionals optionalString;
+
+  # Backport the benchmark __COUNTER__ warning fix to LLVM 18–21.
+  # This warning is fatal due to -pedantic-errors
+  benchmarkCounterPatch = fetchpatch {
+    name = "benchmark-counter-warning.patch";
+    url = "https://llvm.googlesource.com/llvm-project/+diff/ef9ff15587cd0aa2676553b64ec3b11e36ebfd02..7fb92cdf5fa69423b4b99259057eb8de813c1344/third-party/benchmark/include/benchmark/benchmark.h?format=TEXT";
+    decode = "base64 -d";
+    relative = "third-party/benchmark";
+    hash = "sha256-pB40K+ZCxG0JGKFz57rtExyJc1jsQn8VVCLy7s4dDrs=";
+  };
 
   # Is there a better way to do this? Darwin wants to disable tests in the first
   # LLVM rebuild, but overriding doesn’t work when building libc++, libc++abi,
@@ -316,6 +329,7 @@ stdenv.mkDerivation (
       libffi
       python3 # for opt-viewer scripts
     ]
+    ++ optional enableLibedit libedit
     ++ optional enablePFM libpfm; # exegesis
 
     propagatedBuildInputs = [
@@ -331,7 +345,13 @@ stdenv.mkDerivation (
     strictDeps = true;
 
     postPatch =
-      optionalString stdenv.hostPlatform.isDarwin (
+      # The unpack phase only makes llvm/ writable,
+      # leaving third-party/benchmark/ read-only
+      optionalString (lib.versionOlder release_version "22") ''
+        chmod -R u+w ../third-party/benchmark/include/benchmark
+        patch -p1 -d ../third-party/benchmark -i ${benchmarkCounterPatch}
+      ''
+      + optionalString stdenv.hostPlatform.isDarwin (
         ''
           substituteInPlace cmake/modules/AddLLVM.cmake \
             --replace-fail 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)"
@@ -537,6 +557,7 @@ stdenv.mkDerivation (
         (lib.cmakeFeature "LLVM_DEFAULT_TARGET_TRIPLE" stdenv.hostPlatform.config)
         (lib.cmakeBool "LLVM_ENABLE_DUMP" true)
         (lib.cmakeBool "LLVM_ENABLE_TERMINFO" enableTerminfo)
+        (lib.cmakeFeature "LLVM_ENABLE_LIBEDIT" (if enableLibedit then "FORCE_ON" else "OFF"))
         (lib.cmakeBool "LLVM_INCLUDE_TESTS" finalAttrs.finalPackage.doCheck)
       ]
       ++ optionals stdenv.hostPlatform.isStatic [

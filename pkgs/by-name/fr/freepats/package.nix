@@ -10,10 +10,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://freepats.zenvoid.org/freepats-${finalAttrs.version}.tar.bz2";
-    sha256 = "12iw36rd94zirll96cd5k0va7p5hxmf2shvjlhzihcmjaw8flq82";
+    hash = "sha256-AmHqEFeyMhg/pHJDLVztsNyjNpilMZMozfGT1LIZPIo=";
   };
 
   installPhase = ''mkdir "$out"; cp -r . "$out"'';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Instrument patches, for MIDI synthesizers";
