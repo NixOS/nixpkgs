@@ -18,6 +18,7 @@
   setuptools,
   setuptools-rust,
   setuptools-scm,
+  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -84,6 +85,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "slixmpp" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Python library for XMPP";
