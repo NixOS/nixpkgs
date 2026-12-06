@@ -54,7 +54,10 @@ buildDunePackage (finalAttrs: {
     description = "Verification toolchain for Rust programs";
     homepage = "https://github.com/AeneasVerif/aeneas";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ GaetanLepage ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+      evanwporter
+    ];
     mainProgram = "aeneas";
     platforms = lib.platforms.all;
   };
