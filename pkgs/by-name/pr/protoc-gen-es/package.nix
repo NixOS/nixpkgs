@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  npm-lockfile-fix,
+  buildPackages,
 }:
 
 buildNpmPackage rec {
@@ -16,7 +16,7 @@ buildNpmPackage rec {
     hash = "sha256-+na4Gfnl+xfyeDO5r1WHgmG9SpDwamhfJvoFchAzhns=";
 
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 

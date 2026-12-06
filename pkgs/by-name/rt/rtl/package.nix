@@ -7,7 +7,7 @@
   nix-update-script,
   nodejs_24,
   nodejs-slim_24,
-  npm-lockfile-fix,
+  buildPackages,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
 
     # Upstream's lockfile omits resolved URLs and integrity hashes for most dependencies.
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/package-lock.json
     '';
   };
 

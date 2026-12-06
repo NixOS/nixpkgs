@@ -3,7 +3,7 @@
   buildNpmPackage,
   fetchzip,
   nix-update-script,
-  nodejs,
+  buildPackages,
 }:
 buildNpmPackage (finalAttrs: {
   __structuredAttrs = true;
@@ -21,7 +21,7 @@ buildNpmPackage (finalAttrs: {
   postPatch = ''
     # devDependencies only drive the upstream bundling step, which the tarball
     # has already run, and would pull in esbuild binaries for every platform.
-    ${lib.getExe' nodejs "node"} --eval '
+    ${lib.getExe buildPackages.nodejs} --eval '
       const pkg = require("./package.json");
       delete pkg.devDependencies;
       require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));

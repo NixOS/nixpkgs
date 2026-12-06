@@ -5,7 +5,7 @@
   fetchFromGitHub,
   installShellFiles,
   nix-update-script,
-  npm-lockfile-fix,
+  buildPackages,
   stdenv,
   nixosTests,
 }:
@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-UAyS01NrvmTHWo603ICbsyxHpqWyLqPf8kppVrtwQPI=";
     # Add missing hashes to the lockfile, required by fetchNpmDeps.
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/webapp/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/webapp/package-lock.json
     '';
   };
 

@@ -68,6 +68,7 @@ rustPlatform.buildRustPackage {
 
   nativeBuildInputs = [
     cargo-tauri.hook
+    jq
     pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -97,7 +98,7 @@ rustPlatform.buildRustPackage {
   ) "gappsWrapperArgs+=(--prefix PATH : '${mono}/bin')";
 
   postPatch = ''
-    ${lib.getExe jq} \
+    jq \
       'del(.plugins.tauri.updater) | .build.frontendDist = "${frontend}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' owmods_gui/backend/tauri.conf.json > owmods_gui/backend/new.tauri.conf.json;
     mv owmods_gui/backend/new.tauri.conf.json owmods_gui/backend/tauri.conf.json
   '';

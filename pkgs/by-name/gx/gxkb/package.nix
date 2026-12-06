@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    git
   ];
   buildInputs = [
     gtk3
@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
   };
 
   postPatch = ''
-    ${git}/bin/git apply ${p1}
+    git apply ${p1}
   '';
 
   meta = {

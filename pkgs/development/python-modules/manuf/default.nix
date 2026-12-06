@@ -1,5 +1,6 @@
 {
   lib,
+  buildPackages,
   buildPythonPackage,
   fetchFromGitHub,
   runCommand,
@@ -30,8 +31,10 @@ buildPythonPackage rec {
   ];
 
   postPatch = ''
-    ${lib.getExe wireshark-cli} -G manuf > manuf/manuf
-    cat ${wireshark-cli}/share/wireshark/wka >> manuf/manuf
+    tshark -G manuf > manuf/manuf
+    # wka is platform-independent data. Taking it from buildPackages avoids
+    # cross-building wireshark-cli for it.
+    cat ${buildPackages.wireshark-cli}/share/wireshark/wka >> manuf/manuf
   '';
 
   nativeCheckInputs = [ pytestCheckHook ];

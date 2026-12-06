@@ -32,11 +32,16 @@ let
       ./fix-sendmail-location.diff
     ];
 
+    nativeBuildInputs = [
+      jq
+      moreutils
+    ];
+
     postPatch = ''
       sed -i -e "s|ruby '3.4.[0-9]\+'|ruby '${ruby.version}'|" Gemfile
       sed -i -e "s|ruby 3.4.[0-9]\+p[0-9]\+|ruby ${ruby.version}|" Gemfile.lock
       sed -i -e "s|3.4.[0-9]\+|${ruby.version}|" .ruby-version
-      ${jq}/bin/jq '. += {name: "Zammad", version: "${version}"}' package.json | ${moreutils}/bin/sponge package.json
+      jq '. += {name: "Zammad", version: "${version}"}' package.json | sponge package.json
     '';
   };
 

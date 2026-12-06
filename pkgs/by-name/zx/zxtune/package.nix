@@ -66,7 +66,10 @@ stdenv.mkDerivation rec {
 
   strictDeps = true;
 
-  nativeBuildInputs = lib.optionals withQt [
+  nativeBuildInputs = [
+    dos2unix
+  ]
+  ++ lib.optionals withQt [
     zip
     qt5.wrapQtAppsHook
     copyDesktopItems
@@ -76,7 +79,7 @@ stdenv.mkDerivation rec {
 
   prePatch = ''
     # update-vgm.patch : Hunk #1 FAILED at 18 (different line endings)
-    find 3rdparty/vgm/ -type f -exec ${dos2unix}/bin/dos2unix {} \;
+    find 3rdparty/vgm/ -type f -exec dos2unix {} \;
   '';
   patches = [
     # fix https://hydra.nixos.org/build/317966891

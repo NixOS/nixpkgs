@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  jq,
+  buildPackages,
   quicktype,
   testers,
 }:
@@ -19,7 +19,7 @@ buildNpmPackage rec {
   };
 
   postPatch = ''
-    cat <<< $(${jq}/bin/jq '.version = "${version}"' package.json) > package.json
+    cat <<< $(${lib.getExe buildPackages.jq} '.version = "${version}"' package.json) > package.json
   '';
 
   npmDepsHash = "sha256-RA4HVQfB/ge1aIKl9HiUT7vUM5n+Ro6N2D6xj1dgSu8=";

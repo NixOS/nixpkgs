@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  jq,
+  buildPackages,
   nix-update-script,
 }:
 
@@ -18,7 +18,7 @@ buildNpmPackage rec {
   };
 
   postPatch = ''
-    ${lib.getExe jq} '. += {"bin": "src/app.js"}' package.json > package.json.tmp
+    ${lib.getExe buildPackages.jq} '. += {"bin": "src/app.js"}' package.json > package.json.tmp
     mv package.json.tmp package.json
   '';
 

@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     (yarn-berry.yarnBerryConfigHook.override { inherit nodejs; })
     (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
     makeBinaryWrapper
+    jq
     # lage (used by `bin/package-browser`) shells out to `git ls-tree` to
     # compute file hashes for its build cache.
     git
@@ -83,13 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
     # Disable the postinstall script for `protoc-gen-js` because it tries to
     # use network in buildPhase. It's just used as a dev tool and the generated
     # protobuf code is committed in the repository.
-    cat <<< $(${lib.getExe jq} '.dependenciesMeta."protoc-gen-js".built = false' ./package.json) > ./package.json
+    cat <<< $(jq '.dependenciesMeta."protoc-gen-js".built = false' ./package.json) > ./package.json
 
     # Disable building @swc/core from source - use the pre-built binaries instead
-    cat <<< $(${lib.getExe jq} '.dependenciesMeta."@swc/core".built = false' ./package.json) > ./package.json
+    cat <<< $(jq '.dependenciesMeta."@swc/core".built = false' ./package.json) > ./package.json
 
     # Disable the install script for sharp to prevent it from trying to download binaries
-    cat <<< $(${lib.getExe jq} '.dependenciesMeta."sharp".built = false' ./package.json) > ./package.json
+    cat <<< $(jq '.dependenciesMeta."sharp".built = false' ./package.json) > ./package.json
   '';
 
   buildPhase = ''

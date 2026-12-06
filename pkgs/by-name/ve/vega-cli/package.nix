@@ -1,5 +1,6 @@
 {
   lib,
+  buildPackages,
   buildNpmPackage,
   fetchFromGitHub,
   pkg-config,
@@ -27,7 +28,7 @@ buildNpmPackage (finalAttrs: {
       --replace-fail "npm run data" "true"
 
     # Patch lerna.json to not use nx
-    ${jq}/bin/jq '. + {useNx: false}' lerna.json > lerna.json.tmp
+    ${lib.getExe buildPackages.jq} '. + {useNx: false}' lerna.json > lerna.json.tmp
     mv lerna.json.tmp lerna.json
   '';
 

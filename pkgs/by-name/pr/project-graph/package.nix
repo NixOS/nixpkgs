@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     TAURI_CONFIG="app/src-tauri/tauri.conf.json"
     if [ -f "$TAURI_CONFIG" ]; then
       echo "Applying Tauri v2 sandbox patches via jq..."
-      ${jq}/bin/jq '.bundle.targets = [] | .bundle.createUpdaterArtifacts = false' "$TAURI_CONFIG" > temp.json && mv temp.json "$TAURI_CONFIG"
+      jq '.bundle.targets = [] | .bundle.createUpdaterArtifacts = false' "$TAURI_CONFIG" > temp.json && mv temp.json "$TAURI_CONFIG"
     fi
   '';
 

@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
 
       # Initialize only necessary submodules.
       cd connectedhomeip
-      ${python.interpreter} scripts/checkout_submodules.py --platform linux --shallow
+      ${python.pythonOnBuildForHost.interpreter} scripts/checkout_submodules.py --platform linux --shallow
 
       # Keep the output deterministic.
       cd $out

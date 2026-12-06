@@ -28,9 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  postPatch = if stdenv.cc.isClang then "${perl}/bin/perl ./nomacro.pl" else null;
+  postPatch = if stdenv.cc.isClang then "perl ./nomacro.pl" else null;
 
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.cc.isClang perl;
   buildInputs = [
     curl
     jansson

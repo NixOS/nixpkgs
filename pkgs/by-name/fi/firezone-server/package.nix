@@ -3,7 +3,7 @@
   nixosTests,
   fetchFromGitHub,
   beam27Packages,
-  gitMinimal,
+  buildPackages,
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -27,7 +27,7 @@ beam27Packages.mixRelease rec {
       # This is necessary to allow sending mails via SMTP, as the default
       # SMTP adapter is current broken: https://github.com/swoosh/swoosh/issues/785
       postFetch = ''
-        ${lib.getExe gitMinimal} -C $out apply ${./0000-add-mua.patch}
+        ${lib.getExe buildPackages.gitMinimal} -C $out apply ${./0000-add-mua.patch}
       '';
     }
   }/elixir";

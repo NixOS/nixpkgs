@@ -4,7 +4,7 @@
   buildNpmPackage,
   curl,
   jdk,
-  jq,
+  buildPackages,
   makeWrapper,
   maven,
 }:
@@ -31,7 +31,7 @@ let
     # nativeBuildInputs through to fetchNpmDeps
     postPatch = ''
       NEW_PACKAGE_JSON=$(mktemp)
-      ${jq}/bin/jq '. + {version: $ENV.version}' package.json > $NEW_PACKAGE_JSON
+      ${lib.getExe buildPackages.jq} '. + {version: $ENV.version}' package.json > $NEW_PACKAGE_JSON
       cp $NEW_PACKAGE_JSON package.json
     '';
 

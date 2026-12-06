@@ -7,7 +7,6 @@
   nodejs,
   runCommand,
   nixosTests,
-  npm-lockfile-fix,
   cmake,
   nix-update-script,
   brotli,
@@ -26,7 +25,7 @@ let
     rev = "v${version}";
     hash = "sha256-FbNy8kSAHciPHAWQ2uiWCW8ppCqViQe9tEko5wtmtYQ=";
     postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/assets/package-lock.json
+      ${lib.getExe buildPackages.npm-lockfile-fix} $out/assets/package-lock.json
       sed -ie '
         /defp deps do/ {
           n
