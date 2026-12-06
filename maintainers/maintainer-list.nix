@@ -8095,6 +8095,11 @@
       { fingerprint = "5DD7 C6F6 0630 F08E DAE7  4711 1525 585D 1B43 C62A"; }
     ];
   };
+  dunkelamber = {
+    github = "DunkelAmber";
+    githubId = 4310048;
+    name = "Francesco Masciari";
+  };
   dunxen = {
     email = "git@dunxen.dev";
     matrix = "@dunxen:x0f.org";
