@@ -41,6 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/ashmanix/obs-plugin-countdown/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [ GaetanLepage ];
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

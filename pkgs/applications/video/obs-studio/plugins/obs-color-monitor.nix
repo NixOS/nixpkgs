@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Color Monitor plugin for OBS Studio";
     homepage = "https://github.com/norihiro/obs-color-monitor";
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
     maintainers = with lib.maintainers; [ hlad ];
   };
 })

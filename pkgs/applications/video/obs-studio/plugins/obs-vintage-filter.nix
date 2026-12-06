@@ -20,7 +20,12 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ cmake ];
   buildInputs = [ obs-studio ];
 
-  postInstall = ''
+  # OBS's old plugin helpers give clang -stdlib=libc++ for C too, with -Werror.
+  env = lib.optionalAttrs stdenv.cc.isClang {
+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-command-line-argument";
+  };
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     mkdir $out/lib $out/share
     mv $out/obs-plugins/64bit $out/lib/obs-plugins
     rm -rf $out/obs-plugins

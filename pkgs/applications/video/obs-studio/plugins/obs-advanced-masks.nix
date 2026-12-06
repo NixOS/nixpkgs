@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [ rytswd ];
     mainProgram = "obs-advanced-masks";
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 }

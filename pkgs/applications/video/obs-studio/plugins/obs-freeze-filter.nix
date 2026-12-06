@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
   ];
 
-  postInstall = ''
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     rm -rf "$out/share"
     mkdir -p "$out/share/obs"
     mv "$out/data/obs-plugins" "$out/share/obs"
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Plugin for OBS Studio to freeze a source using a filter";
     homepage = "https://github.com/exeldro/obs-freeze-filter";
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
     maintainers = with lib.maintainers; [ pschmitt ];
   };
 })
