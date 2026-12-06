@@ -6,6 +6,7 @@
 
   autoconf,
   automake,
+  bashInteractive,
   dpdk,
   fetchFromGitHub,
   installShellFiles,
@@ -46,11 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
     "man"
     "tools"
-  ];
-
-  patches = [
-    # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
-    ./patches/disable-bash-arg-completion-test.patch
   ];
 
   strictDeps = true;
@@ -143,6 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeCheckInputs = [
+    bashInteractive # compgen is needed by the argument completion test.
     iproute2
     openssl
   ]
