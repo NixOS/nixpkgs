@@ -5881,9 +5881,15 @@ with pkgs;
     };
   };
 
-  openssl_legacy = openssl.override {
-    conf = ../development/libraries/openssl/openssl_legacy.cnf;
-  };
+  openssl_legacy =
+    (openssl.override {
+      conf = ../development/libraries/openssl/openssl_legacy.cnf;
+    }).overrideAttrs
+      (prevAttrs: {
+        meta = prevAttrs.meta // {
+          problems.removal.message = "This package has been removed on unstable. It is a helper for migrating from OpenSSL 1.1 and is now obsolete.";
+        };
+      });
 
   inherit (callPackages ../development/libraries/openssl { })
     openssl_3_5
