@@ -38,6 +38,9 @@ buildNimPackage (finalAttrs: {
     homepage = "https://github.com/ValiValpas/taskopen";
     platforms = lib.platforms.all;
     license = lib.licenses.gpl2Plus;
-    maintainers = [ lib.maintainers.winpat ];
+    maintainers = [
+      lib.maintainers.winpat
+      lib.maintainers.ember5222
+    ];
   };
 })
