@@ -11,6 +11,8 @@ let
     specialisations = ./specialisations.nix;
     stableEntry = ./stable-entry.nix;
     uefi = ./uefi.nix;
+    uefiDual = ./uefi-dual.nix;
+    uefiRemovable = ./uefi-removable.nix;
     distroName = ./distroName.nix;
   };
 in
