@@ -8,8 +8,6 @@
   copyDesktopItems,
   love,
   luajit,
-  writeShellScript,
-  nix-update,
   libcoldclear ? callPackage ./libcoldclear.nix { inherit ccloader; },
   ccloader ? callPackage ./ccloader.nix { inherit libcoldclear luajit; },
 }:
@@ -66,11 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit ccloader libcoldclear;
-    updateScript = writeShellScript "update-script.sh" ''
-      if ${lib.getExe nix-update} techmino | grep "Packages updated"; then
-        ${lib.getExe nix-update} techmino.ccloader
-      fi
-    '';
+    updateScript = ./update.sh;
   };
 
   meta = {
