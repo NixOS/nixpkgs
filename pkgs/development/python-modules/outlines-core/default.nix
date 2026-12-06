@@ -31,6 +31,7 @@
 
   # tests
   pytestCheckHook,
+  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -116,6 +117,8 @@ buildPythonPackage (finalAttrs: {
     # Downloads from Hugging Face Hub
     "tests/test_kernels.py"
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Structured text generation (core)";
