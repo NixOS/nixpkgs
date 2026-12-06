@@ -53,9 +53,9 @@ let
       ]
     );
 
-  finalPackage = cfg.package.python.buildEnv.override {
+  finalPackage = cfg.package.pythonPackages.python.buildEnv.override {
     extraLibs =
-      with cfg.package.python.pkgs;
+      with cfg.package.pythonPackages;
       [
         (toPythonModule cfg.package)
       ]
