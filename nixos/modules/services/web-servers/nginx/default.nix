@@ -257,7 +257,9 @@ let
             ''}
 
             ${optionalString cfg.encryptedClientHello.enable ''
-              ssl_ech_file ${cfg.encryptedClientHello.configFile};
+              ${
+                if cfg.package.pname == "angie" then "ssl_encrypted_hello_key" else "ssl_ech_file"
+              } ${cfg.encryptedClientHello.configFile};
             ''}
 
             ${optionalString cfg.recommendedBrotliSettings ''
