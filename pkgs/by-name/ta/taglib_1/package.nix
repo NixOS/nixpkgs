@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/taglib/taglib/commit/967aaf7af2f4aa2e9fed0edb2cbaca98b737eebe.patch";
       hash = "sha256-GeowBwspGAmrjALaIgEgSR9uUuClKAkS/cwZ2FHltl4=";
     })
+    (fetchpatch {
+      name = "taglib-CVE-2023-47466.patch";
+      url = "https://github.com/taglib/taglib/commit/dfa33bec0806cbb45785accb8cc6c2048a7d40cf.patch";
+      hash = "sha256-2mPy7cy0sOzse8AjPCk22Ln9ox40RqzmLae1KYlyjPQ=";
+      includes = [ "taglib/riff/rifffile.cpp" ];
+    })
   ];
 
   strictDeps = true;
