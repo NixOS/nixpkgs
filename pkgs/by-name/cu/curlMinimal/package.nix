@@ -12,6 +12,8 @@
   brotli,
   c-aresSupport ? false,
   c-aresMinimal,
+  echSupport ? false,
+  openssl_4_1,
   gnutlsSupport ? false,
   gnutls,
   gsaslSupport ? false,
@@ -82,6 +84,9 @@ assert
       rustlsSupport
     ]) > 1
   );
+
+assert
+  echSupport -> (opensslSupport && lib.versionAtLeast openssl.version "4.0.0") || rustlsSupport;
 
 let
   isCross = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
@@ -193,6 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Build without manual
     "--disable-manual"
     (lib.enableFeature c-aresSupport "ares")
+    (lib.enableFeature echSupport "ech")
     (lib.enableFeature ldapSupport "ldap")
     (lib.enableFeature ldapSupport "ldaps")
     (lib.enableFeature websocketSupport "websockets")
@@ -295,6 +301,10 @@ stdenv.mkDerivation (finalAttrs: {
         };
         curlpp = useThisCurl curlpp;
         coeurl = useThisCurl coeurl;
+        ech = finalAttrs.finalPackage.override {
+          echSupport = true;
+          openssl = openssl_4_1;
+        };
         haskell-curl = useThisCurl haskellPackages.curl;
         ocaml-curly = useThisCurl ocamlPackages.curly;
         pycurl = useThisCurl python3.pkgs.pycurl;
