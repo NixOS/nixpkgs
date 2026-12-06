@@ -10,7 +10,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "nelm";
-  version = "2.2.0";
+  version = "2.4.0";
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "werf";
     repo = "nelm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GwD/tz7tI0iAwwWRYtFtjASff9agrXPVTlDJ/7cCpfk=";
+    hash = "sha256-9DaIhWiDoVhi2w8ZPR+ANyi7tSLF5pWfrxVfPH+Sfoo=";
   };
 
-  vendorHash = "sha256-QluzTRw+/fcFPpzsqfkQjheWQk0a+cc/LXIZizTqux8=";
+  vendorHash = "sha256-xB98/dV2ijj15ZOxTf65tR036ilRIAaLju9SFbX4bLc=";
 
   subPackages = [ "cmd/nelm" ];
 
