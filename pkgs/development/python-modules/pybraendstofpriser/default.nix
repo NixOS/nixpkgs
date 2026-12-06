@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pybraendstofpriser";
-  version = "2.4.0";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MTrab";
     repo = "pybraendstofpriser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o3GeIOixPowxM0lCO914g8JYPQyT8OHlIfBq4YBS2Kw=";
+    hash = "sha256-b9TEl0IxhHxsQdF2UReYVC4Z7KFWbWqwcsILyvlyG3M=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
