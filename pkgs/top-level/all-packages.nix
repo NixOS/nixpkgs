@@ -5865,21 +5865,27 @@ with pkgs;
 
   openssl = openssl_3_5;
 
-  openssl_oqs = openssl.override {
-    providers = [
-      {
-        name = "oqsprovider";
-        package = pkgs.oqs-provider;
-      }
-    ];
-    autoloadProviders = true;
+  openssl_oqs =
+    (openssl.override {
+      providers = [
+        {
+          name = "oqsprovider";
+          package = pkgs.oqs-provider;
+        }
+      ];
+      autoloadProviders = true;
 
-    extraINIConfig = {
-      tls_system_default = {
-        Groups = "X25519MLKEM768:X25519:P-256:X448:P-521:ffdhe2048:ffdhe3072";
+      extraINIConfig = {
+        tls_system_default = {
+          Groups = "X25519MLKEM768:X25519:P-256:X448:P-521:ffdhe2048:ffdhe3072";
+        };
       };
-    };
-  };
+    }).overrideAttrs
+      (prevAttrs: {
+        meta = prevAttrs.meta // {
+          problems.removal.message = "This package has been removed on unstable. It has been obsoleted by PQ crypto adoption in mainline OpenSSL 3.5+";
+        };
+      });
 
   openssl_legacy = openssl.override {
     conf = ../development/libraries/openssl/openssl_legacy.cnf;
