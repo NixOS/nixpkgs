@@ -42,5 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
     maintainers = [ ];
+    problems.removal.message = "This package has been removed on unstable due to poor upstream maintenence, and only supporting TLS 1.2";
   };
 })
