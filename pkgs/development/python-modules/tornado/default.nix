@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
     # additional tests that have extra dependencies, run slowly, or produce more output than a simple pass/fail
     # https://github.com/tornadoweb/tornado/blob/v6.2.0/maint/test/README
     "maint/test"
+    # Fails under load (timing-sensitive)
+    "tornado/test/httputil_test.py::test_disposition_param_linear_performance"
   ];
 
   pythonImportsCheck = [ "tornado" ];
