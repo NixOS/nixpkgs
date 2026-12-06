@@ -13,7 +13,7 @@
 
   cudaSupport ? config.cudaSupport,
   cudaPackages_13,
-  libz,
+  zlib,
 }:
 
 let
@@ -77,7 +77,7 @@ stdenv.mkDerivation {
           cudaPackages_13.libcurand
           cudaPackages_13.libcusolver
           cudaPackages_13.libcusparse
-          libz
+          zlib
         ]
       );
     in

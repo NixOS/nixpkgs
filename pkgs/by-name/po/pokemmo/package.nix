@@ -20,7 +20,7 @@
   libxrandr,
   libxscrnsaver,
   libxtst,
-  libz,
+  zlib,
   makeDesktopItem,
   makeWrapper,
   mesa,
@@ -118,7 +118,7 @@ stdenvNoCC.mkDerivation (
           makeWrapper
         ];
 
-        buildInputs = [ libz ];
+        buildInputs = [ zlib ];
 
         unpackCmd = "unzip \"$curSrc\"";
         sourceRoot = ".";
