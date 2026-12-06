@@ -8,7 +8,6 @@
   libxext,
   python3,
   imagemagick,
-  gcc-arm-embedded,
   pkg-config,
   python3Packages,
   makeDesktopItem,
@@ -38,7 +37,6 @@ stdenv.mkDerivation rec {
     libxext
     python3
     imagemagick
-    gcc-arm-embedded
     python3Packages.lz4
   ];
 
