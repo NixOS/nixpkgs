@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
       artistic1
       lgpl21Only
     ];
-    teams = [ lib.teams.sdl ];
     homepage = "https://www.icculus.org/SDL_sound/";
   };
 })

@@ -74,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
     substituteInPlace apps/vectorcraft/src/main.rs \
-      --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
+      --replace-fail 'app.set_startup_update_check(!nightly);' 'app.set_startup_update_check(false);'
   '';
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
