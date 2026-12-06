@@ -12,8 +12,9 @@
 
   # runtime deps
   geos,
+
+  # build and runtime
   numpy,
-  oldest-supported-numpy,
 }:
 
 buildPythonPackage rec {
@@ -45,7 +46,6 @@ buildPythonPackage rec {
   ];
 
   buildInputs = [
-    oldest-supported-numpy
     geos
   ];
 
