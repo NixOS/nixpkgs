@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shader-slang";
-  version = "2026.21";
+  version = "2026.23";
 
   src = fetchFromGitHub {
     owner = "shader-slang";
     repo = "slang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JSRxVdo7Xp06GmoLtCKN6IwyskCPrgbp4OFoqyt/gEk=";
+    hash = "sha256-9PYHHIzYpz9bTGYg7Z+iNNvz34da77ol5VQLvftblJ4=";
     fetchSubmodules = true;
   };
 
