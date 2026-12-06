@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "memtest86+";
-  version = "9.00";
+  version = "9.10";
 
   src = fetchFromGitHub {
     owner = "memtest86plus";
     repo = "memtest86plus";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-+IX0QyeYwbCqy3ewMEMCFjfFA1RfEgULfr+gxSLQrFw=";
+    hash = "sha256-Z5Zq1qvtNxkkkJ1ESSaVq0D6OBptrS2AUPYt+8rfK2Y=";
   };
 
   # Binaries are booted directly by BIOS/UEFI or bootloader
