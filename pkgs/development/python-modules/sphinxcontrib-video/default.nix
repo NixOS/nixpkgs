@@ -12,9 +12,8 @@
   sphinx-design,
   beautifulsoup4,
   defusedxml,
-  pytest,
-  pytest-cov,
   pytest-regressions,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -53,9 +52,8 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     beautifulsoup4
     defusedxml
-    pytest
-    pytest-cov
     pytest-regressions
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [
@@ -67,6 +65,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/sphinx-contrib/video";
     changelog = "https://github.com/sphinx-contrib/video/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
-    maintainers = with lib.teams; [ ngi ];
+    teams = with lib.teams; [ ngi ];
   };
 })
