@@ -95,5 +95,6 @@ stdenv.mkDerivation rec {
       nyan
     ];
     platforms = [ "x86_64-linux" ];
+    mainProgram = "epsilon";
   };
 }
