@@ -10,6 +10,7 @@ GEM
       tomlrb (>= 1.3, < 2.1)
       with_env (= 1.1.0)
       xml-simple (~> 1.1.9)
+    logger (1.7.0)
     rexml (3.4.4)
     rubyzip (2.4.1)
     thor (1.5.0)
@@ -23,6 +24,7 @@ PLATFORMS
 
 DEPENDENCIES
   license_finder
+  logger
 
 BUNDLED WITH
    2.7.2

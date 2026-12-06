@@ -3,12 +3,16 @@ GEM
   specs:
     asmrepl (1.2.0)
       fisk (~> 2.3.1)
+    fiddle (1.1.8)
     fisk (2.3.2)
+    io-console (0.9.5)
     logger (1.7.0)
     racc (1.8.1)
     rbs (3.10.3)
       logger
       tsort
+    reline (0.7.0)
+      io-console (~> 0.5)
     tsort (0.2.0)
 
 PLATFORMS
@@ -16,8 +20,10 @@ PLATFORMS
 
 DEPENDENCIES
   asmrepl
+  fiddle
   racc (~> 1.8)
   rbs (~> 3.9)
+  reline
 
 BUNDLED WITH
    2.7.2

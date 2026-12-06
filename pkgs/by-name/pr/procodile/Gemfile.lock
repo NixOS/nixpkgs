@@ -2,6 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     json (2.12.2)
+    logger (1.7.0)
     procodile (1.0.26)
       json
 
@@ -9,6 +10,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  logger
   procodile
 
 BUNDLED WITH

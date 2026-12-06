@@ -38,6 +38,8 @@ GEM
     pastel (0.8.0)
       tty-color (~> 0.5)
     plist (3.7.2)
+    readline (0.0.4)
+      reline
     reline (0.6.0)
       io-console (~> 0.5)
     rexml (3.4.1)
@@ -80,6 +82,7 @@ PLATFORMS
 
 DEPENDENCIES
   doing
+  readline
 
 BUNDLED WITH
    2.5.22

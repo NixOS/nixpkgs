@@ -15,7 +15,9 @@ GEM
       rexml
       stud
     insist (1.0.0)
+    logger (1.7.0)
     mustache (0.99.8)
+    ostruct (0.6.3)
     pleaserun (0.0.32)
       cabin (> 0)
       clamp
@@ -31,6 +33,8 @@ PLATFORMS
 
 DEPENDENCIES
   fpm
+  logger
+  ostruct
 
 BUNDLED WITH
    2.6.2

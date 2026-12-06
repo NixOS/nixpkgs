@@ -2,6 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     json (2.1.0)
+    ostruct (0.6.3)
     watson-ruby (1.6.3)
       json
 
@@ -9,6 +10,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  ostruct
   watson-ruby
 
 BUNDLED WITH

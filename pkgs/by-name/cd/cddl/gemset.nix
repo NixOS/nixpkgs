@@ -158,6 +158,16 @@
     };
     version = "0.3.5";
   };
+  pstore = {
+    groups = [ "default" ];
+    platforms = [ ];
+    source = {
+      remotes = [ "https://rubygems.org" ];
+      sha256 = "0agqg0p9ipg3hkxjmsyz4j8lmjn53z8f3rfxhwsrpff8rmbqv24p";
+      type = "gem";
+    };
+    version = "0.3.0";
+  };
   regexp-examples = {
     groups = [ "default" ];
     platforms = [ ];

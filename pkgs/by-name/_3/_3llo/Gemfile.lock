@@ -3,8 +3,13 @@ GEM
   specs:
     3llo (1.3.1)
       tty-prompt (~> 0.20)
+    io-console (0.9.5)
     pastel (0.8.0)
       tty-color (~> 0.5)
+    readline (0.0.4)
+      reline
+    reline (0.7.0)
+      io-console (~> 0.5)
     tty-color (0.6.0)
     tty-cursor (0.7.1)
     tty-prompt (0.23.1)
@@ -22,6 +27,7 @@ PLATFORMS
 
 DEPENDENCIES
   3llo (= 1.3.1)
+  readline
 
 BUNDLED WITH
    2.2.33

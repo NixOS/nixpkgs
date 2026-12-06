@@ -3,3 +3,5 @@ source 'https://rubygems.org'
   # Extra dependencies
   gem 'racc', '~> 1.8'
   gem 'rbs', '~> 3.9'
+gem 'fiddle'
+gem 'reline'

@@ -14,6 +14,7 @@ GEM
     ffi (1.17.1-x86_64-linux-gnu)
     ffi (1.17.1-x86_64-linux-musl)
     multi_json (1.3.6)
+    ostruct (0.6.3)
     rack (1.6.13)
     rack-protection (1.5.5)
       rack
@@ -52,6 +53,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  ostruct
   riemann-dash (= 0.2.14)
 
 BUNDLED WITH
