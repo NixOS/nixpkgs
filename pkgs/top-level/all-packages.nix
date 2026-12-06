@@ -8680,10 +8680,8 @@ with pkgs;
     imlib2 = imlib2-nox;
   };
 
-  wayfirePlugins = recurseIntoAttrs (
-    callPackage ../applications/window-managers/wayfire/plugins.nix { }
-  );
-  wayfire-with-plugins = callPackage ../applications/window-managers/wayfire/wrapper.nix {
+  wayfirePlugins = recurseIntoAttrs (callPackage ../by-name/wa/wayfire/plugins.nix { });
+  wayfire-with-plugins = callPackage ../by-name/wa/wayfire/wrapper.nix {
     plugins = with wayfirePlugins; [
       wcm
       wf-shell
