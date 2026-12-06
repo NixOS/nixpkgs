@@ -1463,6 +1463,7 @@ let
       libjpeg
       zlib
     ];
+    cppRouting = [ pkgs.zlib ];
     crandep = [ pkgs.gsl ];
     csaw = with pkgs; [
       zlib
