@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   file,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -30,11 +31,17 @@ stdenv.mkDerivation (finalAttrs: {
        --replace /usr/bin/file ${file}/bin/file
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "MOD playing library";
     homepage = "https://modplug-xmms.sourceforge.net/";
     license = lib.licenses.publicDomain;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ raskin ];
+    pkgConfigModules = [ "libmodplug" ];
   };
 })
