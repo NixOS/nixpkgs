@@ -2034,8 +2034,8 @@ let
         mktplcRef = {
           name = "gitlab-workflow";
           publisher = "gitlab";
-          version = "7.3.5";
-          hash = "sha256-bNrGfkwbVhZAnxODW/ePnXQXcl2vHiCRAynYP5eyjrE=";
+          version = "7.10.5";
+          hash = "sha256-a5g6g5lGnIDgLO+XzGOELDovRVaYUnra596CgdB5hvQ=";
         };
         meta = {
           description = "GitLab extension for Visual Studio Code";
