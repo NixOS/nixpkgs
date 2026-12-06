@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-benedict";
-  version = "0.40.1";
+  version = "0.41.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fabiocaccamo";
     repo = "python-benedict";
     tag = finalAttrs.version;
-    hash = "sha256-Nv9QPIPr3yxHQoSGcAzD9j/LfTOFhZoKpVveirDkxss=";
+    hash = "sha256-Wr3ZBFczGmv2G61OKIk9IMFsvNNGNCGhbCMcmqUOVN8=";
   };
 
   pythonRelaxDeps = [
