@@ -68,14 +68,14 @@ rec {
   # Vulkan developer beta driver
   # See here for more information: https://developer.nvidia.com/vulkan-driver
   vulkan_beta = generic rec {
-    version = "595.44.16";
-    persistencedVersion = "595.45.04";
-    settingsVersion = "595.45.04";
-    sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
-    sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
-    openSha256 = "sha256-IuiWF0Sc9BJby7cd4/ThWuXffGPNbqXApTcW/lVbCso=";
-    settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
-    persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
+    version = "621.73.03";
+    persistencedVersion = "620.85.02";
+    settingsVersion = "620.85.02";
+    sha256_64bit = "sha256-6BMOyidgtlMPh8lIjHpR2RcEmDPtK8eeHEe6pcsgkC8=";
+    sha256_aarch64 = "sha256-UyEPKATQxQtmnGhjUCtHY7lOHWC6fDmWjQ3M9IWS3XA=";
+    openSha256 = "sha256-xt20WoLREf8NGoK9uIcHsMrHvoTInQWqE+Dn3X0U+d0=";
+    settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+    persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
     url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
   };
 
