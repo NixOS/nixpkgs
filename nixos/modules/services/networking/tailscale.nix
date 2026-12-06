@@ -199,6 +199,9 @@ in
       stopIfChanged = false;
     };
 
+    # The upstream oneshot has no start timeout and can block dependent units indefinitely.
+    systemd.services.tailscale-wait-online.serviceConfig.TimeoutStartSec = mkDefault "90s";
+
     systemd.services.tailscaled-autoconnect = mkIf (cfg.authKeyFile != null) {
       after = [ "tailscaled.service" ];
       wants = [ "tailscaled.service" ];
