@@ -14,6 +14,7 @@
   nix-update-script,
   yq-go,
   cctools,
+  versionCheckHook,
 }:
 
 let
@@ -51,6 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
     xcbuild
     cctools # contains libtool, required by better-sqlite3
   ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
@@ -103,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      version = testers.testVersion { package = finalAttrs.finalPackage; };
       vm-test = nixosTests.renovate;
     };
     updateScript = nix-update-script {
