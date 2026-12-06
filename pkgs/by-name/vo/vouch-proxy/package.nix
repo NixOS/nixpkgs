@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "vouch-proxy";
-  version = "0.50.0";
+  version = "0.51.0";
 
   src = fetchFromGitHub {
     owner = "vouch";
     repo = "vouch-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-orpiVQUJ66SiWISaO5FxrZlfYlD23ffTi0CHoGnRV78=";
+    hash = "sha256-kmGsbhaqHLw04kyZjXYtlnKtzUF01H/vVt1MLqhghms=";
   };
 
   vendorHash = "sha256-aiwIByM619Ps/xNAVeOsII9XKzMguMF3Pi3phgPtneQ=";
