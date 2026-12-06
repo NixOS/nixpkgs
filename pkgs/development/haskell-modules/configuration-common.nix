@@ -73,15 +73,15 @@ with haskellLib;
         )
       );
 
-  Cabal_3_18_1_0 = doDistribute (
-    super.Cabal_3_18_1_0.override {
-      Cabal-syntax = self.Cabal-syntax_3_18_1_0;
+  Cabal_3_18_2_0 = doDistribute (
+    super.Cabal_3_18_2_0.override {
+      Cabal-syntax = self.Cabal-syntax_3_18_2_0;
     }
   );
 
   # Needs matching version of Cabal
   Cabal-hooks = super.Cabal-hooks.override {
-    Cabal = self.Cabal_3_18_1_0;
+    Cabal = self.Cabal_3_18_2_0;
   };
 
   # Needs Cabal>=3.14
@@ -117,8 +117,8 @@ with haskellLib;
         # TODO(@sternenseemann): make conditional once a GHC release ships Cabal 3.18
         # !!! Use cself/csuper inside for the actual overrides
         cabalInstallOverlay = cself: csuper: {
-          Cabal = cself.Cabal_3_18_1_0;
-          Cabal-syntax = cself.Cabal-syntax_3_18_1_0;
+          Cabal = cself.Cabal_3_18_2_0;
+          Cabal-syntax = cself.Cabal-syntax_3_18_2_0;
 
           # Forbids Cabal >= 3.18
           # https://github.com/sol/hpack/issues/653
@@ -233,19 +233,6 @@ with haskellLib;
     ];
   }) super.lsp-test;
 
-  haskell-debugger = lib.pipe super.haskell-debugger [
-    (warnAfterVersion "0.13.1.0")
-    (overrideSrc {
-      version = "0.14.0.0";
-      src = pkgs.fetchFromGitHub {
-        owner = "well-typed";
-        repo = "haskell-debugger";
-        rev = "v0.14.0.0";
-        hash = "sha256-2rnFKNogbFJzos3oKfMCI2IFEP3adCb5XFj2nw/BECc";
-      };
-    })
-  ];
-
   #######################################
   ### HASKELL-LANGUAGE-SERVER SECTION ###
   #######################################
@@ -326,14 +313,6 @@ with haskellLib;
     })
   ] super.hie-bios;
 
-  stylish-haskell = appendPatches [
-    (pkgs.fetchpatch {
-      name = "bump-optparse-applicative.patch";
-      url = "https://github.com/haskell/stylish-haskell/commit/d1bc9bb91a0f9b122f2d4348022ce0fa1566124f.patch";
-      hash = "sha256-kRP4mABb1rlrx4GBPTozOS9fPudSzb36JcTKA8VMhgw=";
-    })
-  ] super.stylish-haskell;
-
   ###########################################
   ### END HASKELL-LANGUAGE-SERVER SECTION ###
   ###########################################
@@ -375,6 +354,15 @@ with haskellLib;
       hash = "sha256-TKbEPGr1Vpaz3RdLwq92dTlp7Y8nKPghukZGVcMXQ6Y=";
     })
   ] super.ghc-paths;
+
+  primitive-unlifted = appendPatches [
+    # https://github.com/haskell-primitive/primitive-unlifted/pull/48
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-2.17";
+      url = "https://github.com/haskell-primitive/primitive-unlifted/commit/bb5ffc76f8e79dd225db9e14f3928edeb8ca6b2d.patch";
+      hash = "sha256-FqN4QDjPnYKmwcfjgEq6CYLtC09iXYky6YruxGjaTj0";
+    })
+  ] super.primitive-unlifted;
 
   # Test ldap server test/ldap.js is missing from sdist
   # https://github.com/supki/ldap-client/issues/18
@@ -425,6 +413,8 @@ with haskellLib;
         "!/taiClock/"
       ])
     ];
+    # Too strict upper bound on QuickCheck (<2.17)
+    jailbreak = true;
   }) super.time-compat;
 
   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
@@ -751,11 +741,6 @@ with haskellLib;
     lib.pipe
       (super.git-annex.override {
         file-io = self.filepath-bytestring;
-        # git-annex does not support magic >= 2.0 and doesn't intend to, at least for now.
-        # patching in support is pretty involved and changes in recent versions of magic
-        # are hard to review since it appears to be heavily LLM generated, see git-annex
-        # commits 512f9d6bebd3, ca4bc8f22c417760967b6f.
-        magic = self.magic_1_1;
       })
       [
         (overrideCabal (drv: {
@@ -767,7 +752,7 @@ with haskellLib;
             name = "git-annex-${super.git-annex.version}-src";
             url = "git://git-annex.branchable.com/";
             tag = super.git-annex.version;
-            sha256 = "sha256-eMOsguPJSiBYLBPUM8Ck7uXDt6sLwjXJRjx/p9MtIdI=";
+            sha256 = "sha256-/taF59kwn3CYcSzD7xg4XJWdUMFXnWt8OCD4v/Q2veQ=";
             # delete android and Android directories which cause issues on
             # darwin (case insensitive directory). Since we don't need them
             # during the build process, we can delete it to prevent a hash
@@ -1000,25 +985,18 @@ with haskellLib;
   # 2025-09-13: too strict bound on algebraic-graphs
   hnix-store-core = warnAfterVersion "0.6.1.0" (doJailbreak super.hnix-store-core);
 
-  # hnix doesn't support hnix-store-core >= 0.8: https://github.com/haskell-nix/hnix/pull/1112
+  # hnix doesn't support hnix-store-core >= 0.7: https://github.com/haskell-nix/hnix/pull/1112
   # Switch hnix-store-core from memory to ram to match crypton >= 1.1
-  hnix-store-core_0_8_0_0 = doDistribute (
-    appendPatches [
-      ./patches/hnix-store-core-crypton-1.1-and-ram.patch
-    ] (super.hnix-store-core_0_8_0_0.override { memory = self.ram; })
-  );
-  hnix-store-db = super.hnix-store-db.override { hnix-store-core = self.hnix-store-core_0_8_0_0; };
+  hnix-store-core_0_9_0_0 = doDistribute (super.hnix-store-core_0_9_0_0);
+  hnix-store-db = super.hnix-store-db.override { hnix-store-core = self.hnix-store-core_0_9_0_0; };
   hnix-store-json = super.hnix-store-json.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
   hnix-store-readonly = super.hnix-store-readonly.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
-  hnix-store-remote_0_7_0_0 = doDistribute (
-    super.hnix-store-remote_0_7_0_0.override { hnix-store-core = self.hnix-store-core_0_8_0_0; }
-  );
   hnix-store-tests = super.hnix-store-tests.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
 
   # Fails for non-obvious reasons while attempting to use doctest.
@@ -1147,6 +1125,15 @@ with haskellLib;
   # 2026-04-07: jailbreak for time 1.15
   # https://github.com/mchav/snappy-hs/issues/2
   snappy-hs = doJailbreak super.snappy-hs;
+
+  stm-containers = appendPatches [
+    # https://github.com/nikita-volkov/stm-containers/pull/37
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-instances-0.4";
+      url = "https://github.com/nikita-volkov/stm-containers/commit/d6cd19a51f879b2a91a0dd6aa86e3c32db3cd795.patch";
+      hash = "sha256-G3me5v2CsYgu9uKzcvFzilh06M8nmDoZxW6T+XilBKw";
+    })
+  ] super.stm-containers;
 
   # https://github.com/joeyadams/haskell-stm-delay/issues/3
   stm-delay = dontCheck super.stm-delay;
@@ -1583,16 +1570,6 @@ with haskellLib;
     doJailbreak
   ];
 
-  # Tests import containers internals which changed in containers-0.8
-  # https://github.com/Mikolaj/enummapset/issues/28
-  enummapset = appendPatches [
-    (pkgs.fetchpatch {
-      name = "enummapset-containers-0.8.patch";
-      url = "https://github.com/Mikolaj/enummapset/commit/601e862fbf93cf03ed297016920fa0c0110a5e4c.patch";
-      hash = "sha256-pxLW78lDB8ieoh0ZnR50NrZNUyTDkMaqzyy3V5PhlBo=";
-    })
-  ] super.enummapset;
-
   # 2024-03-19: Fix for mtl >= 2.3
   cheapskate = lib.pipe super.cheapskate [
     doJailbreak
@@ -1730,6 +1707,17 @@ with haskellLib;
   servant-auth-server = doJailbreak super.servant-auth-server;
   servant-openapi3 = doJailbreak super.servant-openapi3;
 
+  # Stale constraint on quickcheck-instances < 0.4
+  servant = warnAfterVersion "0.20.3.0" (doJailbreak super.servant);
+
+  # Allow quickcheck-instances >= 0.4
+  # https://github.com/nikita-volkov/text-builder/issues/6
+  text-builder = doJailbreak super.text-builder;
+
+  # Allow quickcheck-instances >= 0.4
+  # https://github.com/haskell-hvr/cassava/issues/252
+  cassava = doJailbreak super.cassava;
+
   # 2026-06-29: allow doctest 0.25
   # https://github.com/sellout/yaya/issues/91
   yaya = doJailbreak super.yaya;
@@ -1738,14 +1726,6 @@ with haskellLib;
   yaya-lens = doJailbreak super.yaya-lens;
   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
   yaya-unsafe = doJailbreak super.yaya-unsafe;
-
-  # https://github.com/ghcjs/jsaddle/pull/165
-  jsaddle-warp = appendPatch (fetchpatch {
-    name = "add-threaded-flag";
-    url = "https://github.com/ghcjs/jsaddle/commit/71942e99e33cec69bff307e6289d2b0e714f8279.patch";
-    relative = "jsaddle-warp";
-    sha256 = "sha256-mDztKB2rktARDA2gMM+zGyavnAEAlF1Ik23Ji52tGSE";
-  }) super.jsaddle-warp;
 
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
@@ -1807,6 +1787,15 @@ with haskellLib;
   # ghc-8.8:
   # https://github.com/adnelson/semver-range/issues/15
   semver-range = dontCheck super.semver-range;
+
+  ghc-debug-brick = appendPatches [
+    (fetchpatch {
+      name = "support-brick-3.0.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f70d6bd727770e69c379e0ef9d7c8c41216a1339.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
+    })
+  ] super.ghc-debug-brick;
 
   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
   reflex-ghci = warnAfterVersion "0.2.0.1" (doJailbreak super.reflex-ghci);
@@ -2124,20 +2113,6 @@ with haskellLib;
   # Too strict bound on hspec (<2.11)
   utf8-light = doJailbreak super.utf8-light;
 
-  calligraphy = appendPatches [
-    (fetchpatch {
-      name = "support-ghc-912.patch";
-      url = "https://github.com/jonascarpay/calligraphy/commit/c9460275cad58e98be590a4fe5d257722703ed7f.patch";
-      hash = "sha256-xxzOA6UlENKH000YYA1Hfkaov0Osc/lNb6Zw8IKd5U4=";
-    })
-    (fetchpatch {
-      name = "support-ghc-914.patch";
-      url = "https://github.com/jonascarpay/calligraphy/commit/546980f7eeeb2a3f34f56d6db0e2235aec09d683.patch";
-      includes = [ "src/*" ];
-      hash = "sha256-1WGvlxjimPTib9Ww9XRwkEERqUKQe9iFyIaHm6sjqfA=";
-    })
-  ] super.calligraphy;
-
   # BSON defaults to requiring network instead of network-bsd which is
   # required nowadays: https://github.com/mongodb-haskell/bson/issues/26
   bson = appendConfigureFlag "-f-_old_network" (
@@ -2230,6 +2205,17 @@ with haskellLib;
   # Overwrite the build cores
   raaz = disableParallelBuilding super.raaz;
 
+  # Allow quickcheck-instances >= 0.4
+  yarn-lock = appendPatches [
+    (pkgs.fetchpatch {
+      name = "yarn-lock-quickcheck-instances-0.4.patch";
+      url = "https://github.com/Profpatsch/yarn2nix/commit/20515b453828b9f5483979d38aa7160dae0dee7d.patch";
+      relative = "yarn-lock";
+      hash = "sha256-z/hTfEekTZZn7P0Fg4sW8TaIv+uXBeJAFbt1UtL8p/Y=";
+      excludes = [ "package.yaml" ];
+    })
+  ] super.yarn-lock;
+
   # Test suite uses SHA as a point of comparison which doesn't
   # succeeds its own test suite on 32bit:
   # https://github.com/GaloisInc/SHA/issues/16
@@ -2272,6 +2258,7 @@ with haskellLib;
       # Allow tls >= 2.2, http-client-tls >= 0.4
       # https://hub.darcs.net/darcs/darcs-screened/patch/523d0a3a5480024ea35fd5d17b35a05e9d3334a0
       ./patches/darcs-tls-2.2.patch
+      ./patches/darcs-zip-archive-0.5.patch
     ])
   ];
 
@@ -2625,17 +2612,33 @@ with haskellLib;
     (dontCheckIf pkgs.stdenv.hostPlatform.isBigEndian)
   ];
 
+  # cborg has an incredible amount of useful unreleased changes,
+  # patches without comments are mostly included because we need
+  # them for other patches.
   cborg = appendPatches [
-    # This patch changes CPP macros form gating on the version of ghc-prim to base
-    # since that's where the definitions are imported from. The source commit
-    # also changes the cabal file metadata which we filter out since we are
-    # only interested in this change as a dependency of cborg-i686-support-upstream.patch.
+    (pkgs.fetchpatch {
+      name = "cborg-bump-lower-bounds-1.patch";
+      url = "https://github.com/well-typed/cborg/commit/308afc2795062f847171463958e5e1bbd9c03381.patch";
+      hash = "sha256-v+Yh6IZiFljVxKGbySp6AThQZg26tbjlWX/WtFHxi2M=";
+      relative = "cborg";
+    })
+    (pkgs.fetchpatch {
+      name = "cborg-bump-aeson-lower-bound.patch";
+      url = "https://github.com/well-typed/cborg/commit/062f10a1a539f4cdbf0c43ff4b7dbd012f5202d6.patch";
+      hash = "sha256-YKvpa/IPeUcUS9OyRjmh6JMvzb1UmtWC4jytlkkZqHU=";
+      relative = "cborg";
+    })
+    (pkgs.fetchpatch {
+      name = "cborg-bump-primitive-lower-bound.patch";
+      url = "https://github.com/well-typed/cborg/commit/6c0fd2b2790416d98b14b172a6f5236a09846c3a.patch";
+      hash = "sha256-eRjGvD4XutIlXimbg/+zUdWLaP7B1zdqHyo7o0t+NmI=";
+      relative = "cborg";
+    })
     (pkgs.fetchpatch {
       name = "cborg-no-gate-on-ghc-prim-version.patch";
       url = "https://github.com/well-typed/cborg/commit/a33f94f616f5047e45608a34ca16bfb1304ceaa1.patch";
-      hash = "sha256-30j4Dksh2nnLKAcUF5XJw3Z/UjfV3F+JFnHeXSUs9Rk=";
-      includes = [ "**/Codec/CBOR/**" ];
-      stripLen = 1;
+      hash = "sha256-yvJYOMxOuEYbZrpT9jp4RfV1DeqlDLl9czATQri5NZE=";
+      relative = "cborg";
     })
     # Fixes compilation on 32-bit platforms. Unreleased patch committed to the
     # upstream master branch: https://github.com/well-typed/cborg/pull/351
@@ -2644,6 +2647,19 @@ with haskellLib;
       url = "https://github.com/well-typed/cborg/commit/ecc1360dcf9e9ee27d08de5206b844e075c88ca4.patch";
       hash = "sha256-9m2FlG6ziRxA1Dy22mErBaIjiZHa1dqtkbmFnMMFrTI=";
       stripLen = 1;
+    })
+    (pkgs.fetchpatch {
+      name = "cborg-ghc-9.14.patch";
+      url = "https://github.com/well-typed/cborg/commit/06cdc44be7497fe5be02b62697bc9268c6699134.patch";
+      hash = "sha256-tUSJzePVu4DhZrG+x7J/axwl/qgD+ddTpwvpV2MyPXE=";
+      relative = "cborg";
+    })
+    # e.g. for QuickCheck >= 2.17
+    (pkgs.fetchpatch {
+      name = "cborg-bump-various-bounds.patch";
+      url = "https://github.com/well-typed/cborg/commit/b47b5752a8d79debc98e6c0b5cd1fb147f137b99.patch";
+      hash = "sha256-X9PKb89R6aEZRnvG19gMUf8RKqHjf2mk2kjeDGJigQY=";
+      relative = "cborg";
     })
   ] super.cborg;
 
@@ -2918,6 +2934,22 @@ with haskellLib;
     url = "https://github.com/Gabriella439/optparse-generic/commit/e59394937d43b09cf612e7bac67a390b94215b40.patch";
     sha256 = "sha256-0yN22zv8ndc8YJnv+/fiWnFJasrbPgmAPPOrRhfddDw";
   }) super.optparse-generic;
+
+  # Allow QuickCheck >= 2.17
+  # https://github.com/pcapriotti/optparse-applicative/issues/530
+  optparse-applicative = doJailbreak super.optparse-applicative;
+  # https://github.com/haskellari/strict/issues/52
+  strict = doJailbreak super.strict;
+  # https://github.com/zgrannan/rest/pull/49
+  rest-rewrite = appendPatch (fetchpatch {
+    name = "rest-rewrite-quickcheck-2.17.patch";
+    url = "https://github.com/zgrannan/rest/commit/f4a513ac0a94d2a8b4bff2887542a39c1831315d.patch";
+    includes = [ "rest-rewrite.cabal" ];
+    hash = "sha256-a6k0pzUnggClwWLu9UW9bHwC0VQYVyLgHigHbsTf3Xc=";
+  }) super.rest-rewrite;
+  # Fails to compile with QC 2.17
+  # https://github.com/spl/dlist/issues/132
+  dlist = dontCheck super.dlist;
 
   # Tests require docker
   testcontainers = dontCheck super.testcontainers;
@@ -3705,7 +3737,7 @@ with haskellLib;
         drv:
         drv.override {
           nix = self.hercules-ci-cnix-store.nixPackage;
-          hnix-store-core = self.hnix-store-core_0_8_0_0;
+          hnix-store-core = self.hnix-store-core_0_9_0_0;
           hnix-store-nar = self.hnix-store-nar;
         }
       )
