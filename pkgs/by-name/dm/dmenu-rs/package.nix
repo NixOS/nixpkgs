@@ -101,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
   # deterministically. See the original PR for some discussion on this.
   doCheck = false;
 
+  passthru.updateScript = ./update.sh;
+
   meta = {
     description =
       "Pixel perfect port of dmenu, rewritten in Rust with extensive plugin support"
