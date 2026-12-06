@@ -319,6 +319,9 @@ let
           systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
               systemctl restart "''${1:-mysql.service}"
           EOF
+
+          substituteInPlace plugin/auth_pam/testing/CMakeLists.txt \
+            --replace-fail "IF(INSTALL_MYSQLTESTDIR)" "IF(TRUE)"
         '';
 
         cmakeFlags =
@@ -417,17 +420,17 @@ self: {
   # see https://mariadb.org/about/#maintenance-policy for EOLs
   mariadb_1011 = self.callPackage generic {
     # Supported until 2028-02-16
-    version = "10.11.19";
-    hash = "sha256-uOVD7mnTgPsc/VYyJvSeD+luTWfnt6kEXuUUoWjtIGY=";
+    version = "10.11.20";
+    hash = "sha256-rFwAP3JZUKTL+YKb2bGRtz+KsPJjDW28YpL8UkTTx8s=";
   };
   mariadb_114 = self.callPackage generic {
     # Supported until 2029-05-29
-    version = "11.4.13";
-    hash = "sha256-G7JUsQbQp8qHHPoY+m4Y1LgKdDD57J0VcexCcaE975Y=";
+    version = "11.4.14";
+    hash = "sha256-UpUCWDXaRJhxUYYG9QwRNAR9+XjkOTnkVTc33QeOEmE=";
   };
   mariadb_118 = self.callPackage generic {
     # Supported until 2028-06-04
-    version = "11.8.9";
-    hash = "sha256-LgFbfpEAQULtqLOiDTzrh1zyrlXnJgPnIizUl9Tlb8Y=";
+    version = "11.8.10";
+    hash = "sha256-d9Yqhkd9W4NtqWD1Io604TRYaSq3dfKtldVf1KTTsRc=";
   };
 }
