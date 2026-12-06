@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace package.json \
       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
+
+    # relax nodejs version
+    yq '.engines.node = "${nodejs.version}"' -i package.json
   '';
 
   nativeBuildInputs = [
@@ -63,18 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZUS8rJuSSRXzSbg9PWmYT72VuUCUQ1mcXmZgrB8hX48=";
   };
 
-  env.COREPACK_ENABLE_STRICT = 0;
-
-  buildPhase = ''
-    runHook preBuild
-
-    # relax nodejs version
-    yq '.engines.node = "${nodejs.version}"' -i package.json
-  ''
   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
   # new native dependencies could bloat up binary size.
-  + ''
+  buildPhase = ''
+    runHook preBuild
+
     pnpm rebuild
     pnpm build
     pnpm prune --prod --ignore-scripts
