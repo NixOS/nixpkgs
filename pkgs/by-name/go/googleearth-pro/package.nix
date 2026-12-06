@@ -109,8 +109,9 @@ stdenv.mkDerivation rec {
     # Add desktop config file and icons
     mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
     ln -s $out/opt/google/earth/pro/google-earth-pro.desktop $out/share/applications/google-earth-pro.desktop
-    sed -i -e "s|Exec=.*|Exec=$out/bin/googleearth-pro|g" -e "/^MultipleArgs=/d" $out/opt/google/earth/pro/google-earth-pro.desktop
     substituteInPlace $out/opt/google/earth/pro/google-earth-pro.desktop \
+      --replace-fail "Exec=/opt/google/earth/pro/google-earth-pro %f" "Exec=$out/bin/googleearth-pro" \
+      --replace-fail "MultipleArgs=false"$'\n' "" \
       --replace-fail "Name=Google Earth" "Name=Google Earth Pro" \
       --replace-fail "Categories=Application;Network" "Categories=Education;Geography;" \
       --replace-fail "Comment=Explore, search and discover the planet" \
