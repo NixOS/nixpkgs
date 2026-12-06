@@ -54,7 +54,10 @@ buildDunePackage (finalAttrs: {
     description = "Analyze Rust crates without touching compiler internals";
     homepage = "https://github.com/AeneasVerif/charon";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ GaetanLepage ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+      evanwporter
+    ];
     platforms = lib.platforms.all;
   };
 })
