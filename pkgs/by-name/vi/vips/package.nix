@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons
     gobject-introspection
