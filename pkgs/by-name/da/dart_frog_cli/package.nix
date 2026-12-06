@@ -7,13 +7,13 @@
 }:
 buildDartApplication (finalAttrs: {
   pname = "dart_frog_cli";
-  version = "1.2.14";
+  version = "1.2.16";
 
   src = fetchFromGitHub {
     owner = "dart-frog-dev";
     repo = "dart_frog";
     tag = "dart_frog_cli-v${finalAttrs.version}";
-    hash = "sha256-B5ET/SwQzYw251Ox/RyuLM27+M//xTehke9JJSD7Gf8=";
+    hash = "sha256-OToOv4Gwjht0OVl1wkhs79ZYrE1sHg21HDFZpLF1QUU=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/dart_frog_cli";
