@@ -20,14 +20,14 @@
 
 buildPythonPackage rec {
   pname = "django-modelcluster";
-  version = "6.5";
+  version = "6.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wagtail";
     repo = "django-modelcluster";
     tag = "v${version}";
-    hash = "sha256-jIEiwWuC+sudUHsHuG975nxrlC2yKZN/QjdvMKEeL6s=";
+    hash = "sha256-ptKA8WS4Ekv+d+z0lzh7F/zMBAUP946Serc1/V4V+3Y=";
   };
 
   build-system = [ setuptools ];
