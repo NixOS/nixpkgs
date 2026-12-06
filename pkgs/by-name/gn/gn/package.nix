@@ -25,14 +25,22 @@ stdenv.mkDerivation {
   src = fetchgit {
     url = "https://gn.googlesource.com/gn";
     inherit rev hash;
-    leaveDotGit = true;
+    leaveDotGit = false;
     deepClone = true;
-    postFetch = ''
-      cd "$out"
+    # deepClone used to imply fetchTags in nix-prefetch-git (fetchgit)'s implementation.
+    # Such behaviour was dropped when leaveDotGit == false following the introduction of postCheckout.
+    # `git describe` need tags when the tag is not specified,
+    # so set manually.
+    # TODO(@ShamrockLee): Count the revision without `git describe` and disable fetchTags.
+    fetchTags = true;
+    postCheckout = ''
+      pushd "$out"
       mkdir .nix-files
       git rev-parse --short=12 HEAD > .nix-files/REV_SHORT
       git describe --match initial-commit | cut -d- -f3 > .nix-files/REV_NUM
-      find "$out" -name .git -print0 | xargs -0 rm -rf
+      cat .nix-files/REV_NUM
+      rm -rf .git
+      popd
     '';
   };
 
