@@ -9,13 +9,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pg_local_cache";
-  version = "3.1.0";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "profundium";
     repo = "pg_local_cache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TZP9BtDUDMCQEUuttBu7PzgPL8rxc3hJQ+KfFwdM0yk=";
+    hash = "sha256-3SqA//cBFwNd67krc57gFGZQ0k2W4qN9QmUAnCFW4Bc=";
   };
 
   buildInputs = [ openssl ];
@@ -78,8 +78,5 @@ postgresqlBuildExtension (finalAttrs: {
     maintainers = with lib.maintainers; [ maxbronnikov10 ];
     platforms = postgresql.meta.platforms;
     license = lib.licenses.mit;
-    broken =
-      lib.warnIf (finalAttrs.version != "3.1.0") "Is postgresql19Packages.pg_local_cache still broken?"
-        (lib.versionAtLeast postgresql.version "19");
   };
 })
