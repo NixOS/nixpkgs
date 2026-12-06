@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "wildmidi";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "Mindwerks";
     repo = "wildmidi";
     rev = "${pname}-${version}";
-    sha256 = "sha256-KFJW2m7TJ0RExK/C0XHyOefKGFLUszl7Jh6l10NjeHM=";
+    sha256 = "sha256-pJKRXsEGWP6wEU7m7xRZ+BeM1gsCJdbZkfbxKa25JEg=";
   };
 
   nativeBuildInputs = [ cmake ];
