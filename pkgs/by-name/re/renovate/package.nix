@@ -22,7 +22,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "44.262.1";
+  version = "45.16.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-L3J3ATlm+kbVkX35aJjdGCzsUtZpYFCPanyu/eWpPH4=";
+    hash = "sha256-Do7K4XbGIzXHbP5ZGZe4cQQHd0xGk8d3SSz2us6I7vA=";
   };
 
   postPatch = ''
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-aXvcNgdIRB+0QudcJRJ6Tu9z7T8OAqupGHYxGBdpDgg=";
+    hash = "sha256-ZUS8rJuSSRXzSbg9PWmYT72VuUCUQ1mcXmZgrB8hX48=";
   };
 
   env.COREPACK_ENABLE_STRICT = 0;
