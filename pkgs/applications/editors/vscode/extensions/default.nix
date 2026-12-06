@@ -1763,8 +1763,8 @@ let
         mktplcRef = {
           name = "vscode-jest-runner";
           publisher = "firsttris";
-          version = "0.4.151";
-          hash = "sha256-5r1TRPf0ONr/csRywlQy0UV5jf1arsHq0EJh1RRx1Pc=";
+          version = "0.4.152";
+          hash = "sha256-aMbVCJSI8KCpKQwyRL+kmn/LiCElGnlBZgdre3XzepA=";
         };
         meta = {
           description = "Simple way to run or debug a single (or multiple) tests from context-menu";
