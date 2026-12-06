@@ -101,6 +101,7 @@ let
         "node-cert"
         "nut"
         "nvidia-gpu"
+        "ollama"
         "opnsense"
         "oxidized"
         "pgbouncer"
