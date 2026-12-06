@@ -11,6 +11,7 @@
   stdenv,
   alsa-lib,
   libxcb,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage rec {
   pname = "screen-pipe";
@@ -59,6 +60,8 @@ rustPlatform.buildRustPackage rec {
   };
 
   doCheck = false; # Tests fail to build
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
