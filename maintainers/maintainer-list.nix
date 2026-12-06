@@ -27333,6 +27333,12 @@
     githubId = 863807;
     name = "Serge Guelton";
   };
+  sergioia-dev = {
+    email = "sergioidarraga2110@gmail.com";
+    github = "sergioia-dev";
+    githubId = 175462788;
+    name = "Sergio Idarraga Aguirre";
+  };
   sergioribera = {
     github = "SergioRibera";
     githubId = 56278796;
