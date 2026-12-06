@@ -322,6 +322,7 @@ stdenv.mkDerivation (
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
         _0x4bs3nt
+        DuskyElf
         iamanaws
         qweered
       ];
