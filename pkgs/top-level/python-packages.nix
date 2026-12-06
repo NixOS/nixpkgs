@@ -4284,7 +4284,15 @@ self: super: with self; {
 
   dbus-fast = callPackage ../development/python-modules/dbus-fast { };
 
+  dbus-idle = callPackage ../development/python-modules/dbus-idle { };
+
+  dbus-mediaplayer = callPackage ../development/python-modules/dbus-mediaplayer { };
+
+  dbus-networkdevices = callPackage ../development/python-modules/dbus-networkdevices { };
+
   dbus-next = callPackage ../development/python-modules/dbus-next { };
+
+  dbus-notification = callPackage ../development/python-modules/dbus-notification { };
 
   dbus-python = callPackage ../development/python-modules/dbus-python { inherit (pkgs) dbus; };
 
@@ -12626,7 +12634,11 @@ self: super: with self; {
 
   nvidia-resiliency-ext = callPackage ../development/python-modules/nvidia-resiliency-ext { };
 
+  nvitop = callPackage ../development/python-modules/nvitop { };
+
   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
+
+  nvsmi = callPackage ../development/python-modules/nvsmi { };
 
   nvtx = callPackage ../development/python-modules/nvtx {
     # Only for its source and versions. Every CUDA package set from 12.9 on has the same source
@@ -14787,6 +14799,8 @@ self: super: with self; {
   pyalgotrade = callPackage ../development/python-modules/pyalgotrade { };
 
   pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio { };
+
+  pyamdgpuinfo = callPackage ../development/python-modules/pyamdgpuinfo { };
 
   pyamg = callPackage ../development/python-modules/pyamg { };
 
@@ -23300,6 +23314,8 @@ self: super: with self; {
   xknx = callPackage ../development/python-modules/xknx { };
 
   xknxproject = callPackage ../development/python-modules/xknxproject { };
+
+  xlib-hotkeys = callPackage ../development/python-modules/xlib-hotkeys { };
 
   xlrd = callPackage ../development/python-modules/xlrd { };
 
