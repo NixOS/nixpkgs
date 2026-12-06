@@ -46,13 +46,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "far2l";
-  version = "2.9.1-unstable-2026-10-27";
+  version = "2.9.1-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "elfmz";
     repo = "far2l";
-    rev = "1bd345fe9708f94e03209bd443c2ca2303b39c25";
-    hash = "sha256-0898sWltJcgupef3xvazb6e2z9s/XrS8z1XRtdGsXzM=";
+    rev = "e4065a99609fca730e4a8de57424a58ee83c22de";
+    hash = "sha256-S5mYcEtEtjnbexsq9oZwfnBSn/fCUpUgfy9mgVy0oLw=";
   };
 
   nativeBuildInputs = [
