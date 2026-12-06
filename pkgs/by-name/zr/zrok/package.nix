@@ -23,16 +23,16 @@ let
 
   hash =
     {
-      x86_64-linux = "sha256-eO+Pg2ndcs56871NrFOPWy9gFoKZ9poDcDX/IKpIDuw=";
-      aarch64-linux = "sha256-wTQVPXIegws7xXiWELbvwawKraQeEwD6g7ZgmaKaouw=";
-      armv7l-linux = "sha256-JJh5GttKnkIbafl0IoiMcQeEbjIBX2IRB9+jq9c+deE=";
-      aarch64-darwin = "sha256-8X1mVkD4stRy9AFHc9h0HUz07WQ48zL+IXk2i9dFjKQ=";
+      x86_64-linux = "sha256-o36qBIZKBvIysK6+1POGAbWAmCfo3LPe9lDh+S2XOnw=";
+      aarch64-linux = "sha256-9EnyYtFcsmnykdwpVFUujD0cRZ1blQv9Fp0HdxL4rS8=";
+      armv7l-linux = "sha256-Px4CHfCMAqKS7m9C4sphohhnxIJgpXFgu8hZWwhjk34=";
+      aarch64-darwin = "sha256-GXv+wLKfMt83TUkyqhNG8Y8B73M6vcrd7tsWIBtTYjg=";
     }
     .${system} or throwSystem;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zrok";
-  version = "2.0.4";
+  version = "2.0.11";
 
   src = fetchzip {
     url = "https://github.com/openziti/zrok/releases/download/v${finalAttrs.version}/zrok_${finalAttrs.version}_${plat}.tar.gz";
