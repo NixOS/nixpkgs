@@ -9,6 +9,7 @@
   rustc,
   rustPlatform,
   stdenv,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -42,6 +43,8 @@ buildPythonPackage rec {
   nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "pyheck" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Python bindings for heck, the Rust case conversion library";
