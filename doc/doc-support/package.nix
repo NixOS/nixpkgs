@@ -5,11 +5,12 @@
   lib,
   stdenvNoCC,
   callPackage,
-  devmode,
+  conveyorbelt,
   mkShellNoCC,
   documentation-highlighter,
   nixos-render-docs,
   nixos-render-docs-redirects,
+  writeShellApplication,
   writeShellScriptBin,
   nixpkgs ? { },
   markdown-code-runner,
@@ -157,15 +158,20 @@ stdenvNoCC.mkDerivation (
 
       shell =
         let
-          devmode' = devmode.override {
-            buildArgs = toString ../.;
-            open = "/share/doc/nixpkgs/index.html";
+          devmode = writeShellApplication {
+            name = "devmode";
+            runtimeInputs = [ conveyorbelt ];
+            text = ''
+              set -x
+              conveyorbelt result/share/doc/nixpkgs -- nix-build
+            '';
           };
           nixos-render-docs-redirects' = writeShellScriptBin "redirects" ''${lib.getExe nixos-render-docs-redirects} --file '${toString ../redirects.json}' "$@"'';
         in
         mkShellNoCC {
           packages = [
-            devmode'
+            devmode
+            conveyorbelt
             nixos-render-docs-redirects'
             markdown-code-runner
           ];

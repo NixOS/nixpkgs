@@ -5,10 +5,15 @@ let
   };
 
   common = import ./common.nix;
-  inherit (common) outputPath indexPath;
-  devmode = pkgs.devmode.override {
-    buildArgs = "${toString ../../release.nix} -A manualHTML.${builtins.currentSystem}";
-    open = "/${outputPath}/${indexPath}";
+  inherit (common) outputPath;
+
+  devmode = pkgs.writeShellApplication {
+    name = "devmode";
+    runtimeInputs = [ pkgs.conveyorbelt ];
+    text = ''
+      set -x
+      conveyorbelt "result/${outputPath}" -- nix-build ${toString ../../release.nix} -A manualHTML.${builtins.currentSystem}
+    '';
   };
   nixos-render-docs-redirects = pkgs.writeShellScriptBin "redirects" ''${pkgs.lib.getExe pkgs.nixos-render-docs-redirects} --file '${toString ./redirects.json}' "$@"'';
 in
