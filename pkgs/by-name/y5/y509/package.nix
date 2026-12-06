@@ -10,18 +10,18 @@
 
 buildGo127Module (finalAttrs: {
   pname = "y509";
-  version = "1.15.0";
+  version = "1.18.0";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "kanywst";
+    owner = "dyokto";
     repo = "y509";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7fpFf3zzTScVbypAYAaVeIwuTRtnlNLyYRVzBAoQhu8=";
+    hash = "sha256-LMwLNkhOp8iOW6c1YioNFXYOID2oCQL+4hXxj89Qln4=";
   };
 
-  vendorHash = "sha256-3zjHwlh5ZiyU0UCEYZ42TBQ9MTvBoYd2LJhGANmPXbo=";
+  vendorHash = "sha256-I1olXZCweGq/zqyQbPevWB646BKMmsKZvmE4NT7xbf8=";
 
   subPackages = [ "cmd/y509" ];
 
@@ -29,7 +29,7 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-X=github.com/kanywst/y509/internal/version.Version=${finalAttrs.version}"
+    "-X=github.com/dyokto/y509/internal/version.Version=${finalAttrs.version}"
   ];
 
   postInstall = ''
@@ -58,8 +58,8 @@ buildGo127Module (finalAttrs: {
       STARTTLS. The validate subcommand exits non-zero on anything a TLS client
       would reject, with optional JSON output for CI.
     '';
-    homepage = "https://github.com/kanywst/y509";
-    changelog = "https://github.com/kanywst/y509/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/dyokto/y509";
+    changelog = "https://github.com/dyokto/y509/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ kanywst ];
     mainProgram = "y509";

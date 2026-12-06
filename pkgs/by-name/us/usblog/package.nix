@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "usblog";
-  version = "0.4.0";
+  version = "0.4.1";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "inradii";
     repo = "usblog";
     tag = finalAttrs.version;
-    hash = "sha256-lCB6q2GDGTTUCUA1rjBVgCupCHcBb4VGRi2DDewAwrQ=";
+    hash = "sha256-Qfl6vXpSA+WLP7Lj0k9zz42LZJLGLpbgEEClvkc2AJI=";
   };
 
-  cargoHash = "sha256-OwGCNo+lWM+YObyNu04Q36fKHYmwCcsd7I3nlg0eDU8=";
+  cargoHash = "sha256-0YGKs4Dsltn7aEzN0Z4R55JD8rT+gHBUYujHpiCvG1E=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

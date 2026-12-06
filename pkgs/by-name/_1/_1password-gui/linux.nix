@@ -157,5 +157,8 @@ stdenv.mkDerivation {
       --add-flags "\''${NIXOS_OZONE_WL:+--ozone-platform-hint=auto}"
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = {
+    command = [ ./update.sh ];
+    supportedFeatures = [ "commit" ];
+  };
 }

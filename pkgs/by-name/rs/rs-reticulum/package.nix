@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Rust implementation of the Reticulum networking stack";
     homepage = "https://github.com/ratspeak/rsReticulum";
     license = lib.licenses.reticulum;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

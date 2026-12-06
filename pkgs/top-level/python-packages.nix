@@ -686,8 +686,6 @@ self: super: with self; {
 
   airtouch5py = callPackage ../development/python-modules/airtouch5py { };
 
-  aiscot = callPackage ../development/python-modules/aiscot { };
-
   aistore = callPackage ../development/python-modules/aistore { };
 
   aistudio-sdk = callPackage ../development/python-modules/aistudio-sdk { };
@@ -6572,6 +6570,8 @@ self: super: with self; {
   flyingsquid = callPackage ../development/python-modules/flyingsquid { };
 
   flynt = callPackage ../development/python-modules/flynt { };
+
+  fmd-api = callPackage ../development/python-modules/fmd-api { };
 
   fmpy = callPackage ../development/python-modules/fmpy { };
 
