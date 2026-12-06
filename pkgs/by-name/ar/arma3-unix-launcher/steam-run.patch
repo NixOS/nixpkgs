@@ -1,8 +1,7 @@
 diff --git a/src/arma3-unix-launcher-library/arma3client.cpp b/src/arma3-unix-launcher-library/arma3client.cpp
-index dbb17d0..ee8853c 100644
 --- a/src/arma3-unix-launcher-library/arma3client.cpp
 +++ b/src/arma3-unix-launcher-library/arma3client.cpp
-@@ -63,7 +63,7 @@ namespace
+@@ -64,7 +64,7 @@ namespace
                        disable_esync);
          if (!is_proton)
          {
@@ -11,8 +10,8 @@ index dbb17d0..ee8853c 100644
                                               arma_path.string());
              return;
          }
-@@ -83,7 +83,7 @@ namespace
-
+@@ -84,7 +84,7 @@ namespace
+ 
              auto const environment = fmt::format(R"env({} SteamGameId={} LD_PRELOAD={} STEAM_COMPAT_DATA_PATH="{}")env",
                                                   get_esync_prefix(disable_esync), arma3_id, ld_preload_path, steam_compat_data_path.string());
 -            auto const command = fmt::format(R"command(env {} {} {} {} {} "{}" {})command", environment, user_environment_variables,
@@ -21,11 +20,10 @@ index dbb17d0..ee8853c 100644
                                               get_verb(compatibility_tool.second), executable_path.string(), arguments);
              spdlog::info("Running Arma:\n{}\n", command);
 diff --git a/src/dayz-linux-launcher-library/dayzclient.cpp b/src/dayz-linux-launcher-library/dayzclient.cpp
-index 5fc9027..d2b9e92 100644
 --- a/src/dayz-linux-launcher-library/dayzclient.cpp
 +++ b/src/dayz-linux-launcher-library/dayzclient.cpp
-@@ -76,7 +76,7 @@ namespace
-
+@@ -77,7 +77,7 @@ namespace
+ 
              auto const environment = fmt::format(R"env({} SteamGameId={} LD_PRELOAD={} STEAM_COMPAT_DATA_PATH="{}")env",
                                                   get_esync_prefix(disable_esync), dayz_id, ld_preload_path, steam_compat_data_path.string());
 -            auto const command = fmt::format(R"command(env {} {} {} {} {} "{}" {})command", environment, user_environment_variables,
@@ -33,3 +31,51 @@ index 5fc9027..d2b9e92 100644
                                               optional_steam_runtime(steam_utils), compatibility_tool.first,
                                               get_verb(compatibility_tool.second), executable_path.string(), arguments);
              spdlog::info("Running DayZ:\n{}\n", command);
+diff --git a/tests/unit/arma3-unix-launcher-library/test_arma3client.cpp b/tests/unit/arma3-unix-launcher-library/test_arma3client.cpp
+--- a/tests/unit/arma3-unix-launcher-library/test_arma3client.cpp
++++ b/tests/unit/arma3-unix-launcher-library/test_arma3client.cpp
+@@ -362,7 +362,7 @@ TEST_CASE_FIXTURE(ARMA3ClientTests, "Start_Linux_DirectLaunch")
+ 
+             WHEN("User environment variables are not specified")
+             {
+-                std::string const launch_command = fmt::format("env  \"{}\" {}", executable_path, arguments);
++                std::string const launch_command = fmt::format("@steamRun@ env  \"{}\" {}", executable_path, arguments);
+                 REQUIRE_CALL(stdUtilsMock, StartBackgroundProcess(launch_command, working_directory));
+ 
+                 WHEN("esync is disabled")
+@@ -384,7 +384,7 @@ TEST_CASE_FIXTURE(ARMA3ClientTests, "Start_Linux_DirectLaunch")
+             WHEN("User environment variables are specified")
+             {
+                 std::string const user_environment_variables = "SOME_NICE_ENV_VAR=1";
+-                std::string const launch_command = fmt::format("env {} \"{}\" {}", user_environment_variables, executable_path, arguments);
++                std::string const launch_command = fmt::format("@steamRun@ env {} \"{}\" {}", user_environment_variables, executable_path, arguments);
+                 REQUIRE_CALL(stdUtilsMock, StartBackgroundProcess(launch_command, working_directory));
+ 
+                 THEN("Arma is started with passed arguments")
+@@ -423,7 +423,7 @@ TEST_CASE_FIXTURE(ARMA3ClientTests, "Start_Linux_DirectLaunch")
+                     unsetenv("LD_PRELOAD");
+                     THEN("Arma is started with passed arguments")
+                     {
+-                        constexpr char const* launch_command = R"command(env  SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
++                        constexpr char const* launch_command = R"command(@steamRun@ env  SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
+ 
+                         REQUIRE_CALL(stdUtilsMock, StartBackgroundProcess(launch_command, working_directory));
+                         a3c.Start(arguments, "", true, false);
+@@ -435,7 +435,7 @@ TEST_CASE_FIXTURE(ARMA3ClientTests, "Start_Linux_DirectLaunch")
+                     setenv("LD_PRELOAD", "somelib.so", true);
+                     THEN("Arma is started with passed arguments and LD_PRELOAD value is preserved, along with gameoverlayrenderer.so")
+                     {
+-                        constexpr char const* launch_command = R"command(env  SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so:somelib.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
++                        constexpr char const* launch_command = R"command(@steamRun@ env  SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so:somelib.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
+ 
+                         REQUIRE_CALL(stdUtilsMock, StartBackgroundProcess(launch_command, working_directory));
+                         a3c.Start(arguments, "", true, false);
+@@ -453,7 +453,7 @@ TEST_CASE_FIXTURE(ARMA3ClientTests, "Start_Linux_DirectLaunch")
+                 // LD_PRELOAD preservation applies here, but no need to repeat the code
+                 THEN("Arma is started with passed arguments and PROTON_NO_ESYNC environment variable set to 1")
+                 {
+-                    constexpr char const* launch_command = R"command(env PROTON_NO_ESYNC=1 SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
++                    constexpr char const* launch_command = R"command(@steamRun@ env PROTON_NO_ESYNC=1 SteamGameId=107410 LD_PRELOAD=/steam_path/ubuntu12_64/gameoverlayrenderer.so STEAM_COMPAT_DATA_PATH="/steam_path/steamapps/compatdata/107410"   "/proton_dir/proton" run "/arma_path/arma3_x64.exe" some random arguments)command";
+ 
+                     REQUIRE_CALL(stdUtilsMock, StartBackgroundProcess(launch_command, working_directory));
+                     a3c.Start(arguments, "", true, true);
