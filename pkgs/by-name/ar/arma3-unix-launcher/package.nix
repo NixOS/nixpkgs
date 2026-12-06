@@ -1,23 +1,28 @@
 {
   lib,
   stdenv,
+  fetchurl,
+  fetchFromGitHub,
   cmake,
   curl,
   curlpp,
-  srcOnly,
-  fetchFromGitHub,
-  fetchurl,
   fmt,
+  nix-update-script,
   nlohmann_json,
   qt5,
-  spdlog,
-  steam-run,
   replaceVars,
+  spdlog,
+  srcOnly,
+  steam-run,
   buildDayZLauncher ? false,
 }:
+
 stdenv.mkDerivation (finalAttrs: {
   pname = "arma3-unix-launcher";
   version = "420";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "muttleyxd";
@@ -61,26 +66,41 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    qt5.wrapQtAppsHook
     cmake
-    spdlog
-    curl
-    curlpp
+    qt5.wrapQtAppsHook
   ];
 
-  cmakeFlags = [ "-Wno-dev" ] ++ lib.optionals buildDayZLauncher [ "-DBUILD_DAYZ_LAUNCHER=ON" ];
+  buildInputs = [
+    curl
+    curlpp
+    fmt
+    qt5.qtbase
+    qt5.qtsvg
+    spdlog
+  ];
+
+  cmakeFlags = [
+    "-Wno-dev"
+    (lib.cmakeBool "BUILD_DAYZ_LAUNCHER" buildDayZLauncher)
+  ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=commit-(.*)" ]; };
 
   meta = {
-    homepage = "https://github.com/muttleyxd/arma3-unix-launcher/";
     description = "Clean, intuitive Arma 3 + DayZ SA Launcher";
-    license = with lib.licenses; [
-      # Launcher
-      mit
-      # Steamworks SDK
-      unfree
+    homepage = "https://github.com/muttleyxd/arma3-unix-launcher/";
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        unfree
+      ];
+    sourceProvenance = with lib.sourceTypes; [
+      fromSource
+      binaryNativeCode
     ];
     maintainers = with lib.maintainers; [ DrymarchonShaun ];
-    mainProgram = "arma3-unix-launcher";
-    platforms = with lib.platforms; linux ++ darwin;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = if buildDayZLauncher then "dayz-linux-launcher" else "arma3-unix-launcher";
   };
 })
