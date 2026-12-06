@@ -156,6 +156,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       opentelemetry-instrumentation-redis
       opentelemetry-instrumentation-requests
       opentelemetry-instrumentation-sqlalchemy
+      opentelemetry-instrumentation-system-metrics
       opentelemetry-sdk
       orjson
       pandas
