@@ -15,14 +15,14 @@
 }:
 buildPythonPackage rec {
   pname = "stac-valid";
-  version = "4.6.4";
+  version = "4.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "StacLabs";
     repo = "stac-validator";
     tag = "v${version}";
-    hash = "sha256-ZnQV1eTgfWJLSRLXMDT+FnwXDFE2L76W/es3ihutEkA=";
+    hash = "sha256-NcX3G8nwMgZwxjdp74L1+9ZHGWsJBRk792R1VCTbdCY=";
   };
 
   build-system = [ setuptools ];
