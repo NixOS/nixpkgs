@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "librevenge";
-  version = "0.0.6";
+  version = "0.0.7";
 
   src = fetchurl {
     url = "mirror://sourceforge/project/libwpd/librevenge/librevenge-${finalAttrs.version}/librevenge-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-GerPXOVdf+apkKRRQlic332gx7aHAXl/EzSCy0Txifo=";
+    sha256 = "sha256-j/r2Dim6U6K+y2YlAphwRNcYzVp57g3uFzqIObDzE2A=";
   };
 
   nativeBuildInputs = [ pkg-config ];
