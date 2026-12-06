@@ -7,6 +7,7 @@
   rustc,
   rustPlatform,
   unicodecsv,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -42,6 +43,8 @@ buildPythonPackage rec {
   ];
 
   pythonImportsCheck = [ "jellyfish" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Python library for doing approximate and phonetic matching of strings";
