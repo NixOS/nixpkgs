@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cimg";
-  version = "4.0.8";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "GreycLab";
     repo = "CImg";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-FzogMwBI/CEgC/94ca3pkvWoJmP4u/Sslytw9xykmD8=";
+    hash = "sha256-vzVSlvTS840weJWJEmNfSFfbDpvwJqVliCv6HcP8AdA=";
   };
 
   outputs = [
