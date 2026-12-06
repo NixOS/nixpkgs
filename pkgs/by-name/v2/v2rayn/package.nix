@@ -26,13 +26,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "v2rayn";
-  version = "7.25.6";
+  version = "8.0.2";
 
   src = fetchFromGitHub {
     owner = "2dust";
     repo = "v2rayN";
     tag = finalAttrs.version;
-    hash = "sha256-EsljyeXE1UwGjV6tL8+d8lbZYktnzkzpQkkeuGt9HDg=";
+    hash = "sha256-gTN4Lumpjn0me5sFNKLC74jIfJzI3Q1vS6jQia5Nu10=";
     fetchSubmodules = true;
   };
 
