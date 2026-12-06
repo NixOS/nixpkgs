@@ -345,6 +345,13 @@ rec {
     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
   };
 
+  # mingw-w64 with UCRT i686, LLVM
+  mingw-ucrt-i686-llvm = {
+    config = "i686-w64-mingw32";
+    libc = "ucrt";
+    useLLVM = true;
+  };
+
   # mingw-w64 with UCRT for x86_64, default compiler
   mingw-ucrt-x86_64 = {
     config = "x86_64-w64-mingw32";
@@ -357,6 +364,12 @@ rec {
     libc = "ucrt";
     rust.rustcTarget = "x86_64-pc-windows-gnullvm";
     useLLVM = true;
+  };
+
+  # mingw-w64 with ucrt for ARM64EC. Default compiler is LLVM. GCC does not support ARM64EC.
+  mingw-ucrt-arm64ec = {
+    config = "arm64ec-w64-mingw32";
+    libc = "ucrt";
   };
 
   # mingw-w64 with ucrt for Aarch64, default compiler (which is LLVM
