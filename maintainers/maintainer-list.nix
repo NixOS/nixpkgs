@@ -10071,6 +10071,12 @@
     github = "franzmondlichtmann";
     githubId = 105480088;
   };
+  frdrckii = {
+    email = "frederickshen@foxmail.com";
+    name = "Shen Junru";
+    github = "FrdrCkII";
+    githubId = 150365019;
+  };
   freax13 = {
     email = "erbse.13@gmx.de";
     github = "Freax13";
