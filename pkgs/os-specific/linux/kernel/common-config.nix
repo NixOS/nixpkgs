@@ -1156,15 +1156,14 @@ let
         # certificates when using single‐module certificates.
         LOG_BUF_SHIFT = freeform "20";
 
-        # The default target assumes uncompressed on RISC-V.
-        KERNEL_UNCOMPRESSED = lib.mkIf stdenv.hostPlatform.isRiscV yes;
-
         KERNEL_XZ = lib.mkIf (
-          with stdenv.hostPlatform; (isAarch32 || isMips || isPower || isS390 || isx86) && !useZstd
+          with stdenv.hostPlatform;
+          (isAarch32 || isMips || isPower || isS390 || isx86 || isRiscV32) && !useZstd
         ) yes;
 
         KERNEL_ZSTD = lib.mkIf (
-          with stdenv.hostPlatform; (isMips || isS390 || isx86 || isAarch64 || isLoongArch64) && useZstd
+          with stdenv.hostPlatform;
+          (isMips || isS390 || isx86 || isAarch64 || isLoongArch64 || isRiscV64) && useZstd
         ) yes;
 
         HID_BATTERY_STRENGTH = yes;
@@ -1282,7 +1281,7 @@ let
         # Generic compression support for EFI payloads
         # Add new platforms only after they have been verified to build and boot.
         # This is unsupported on x86 due to a custom decompression mechanism.
-        EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
+        EFI_ZBOOT = lib.mkIf (with stdenv.hostPlatform; isAarch64 || isRiscV64) yes;
 
         CUSE = module; # used by steve, a system wide jobserver
         CGROUPS = yes; # used by systemd
