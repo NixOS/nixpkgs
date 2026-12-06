@@ -13,6 +13,7 @@
   groff,
   which,
   ncurses,
+  makeWrapper,
 }:
 
 let
@@ -25,19 +26,19 @@ let
   gtk3' = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
 in
 
-stdenv.mkDerivation rec {
-  srcVersion = "nov26a";
-  version = "20261101_a";
+stdenv.mkDerivation (finalAttrs: {
+  srcVersion = "dec26a";
+  version = "20261201_a";
   pname = "gildas";
 
   src = fetchurl {
     # For each new release, the upstream developers of Gildas move the
     # source code of the previous release to a different directory
     urls = [
-      "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz"
+      "http://www.iram.fr/~gildas/dist/gildas-src-${finalAttrs.srcVersion}.tar.xz"
+      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${finalAttrs.srcVersion}.tar.xz"
     ];
-    hash = "sha256-at99AX3snUISyIhKtPMKi4hmuEpph755PYCRBk9XU6c=";
+    hash = "sha256-EyDUyD9kcGss/ze6Ks+La+xGD8iXXQ56gV7ga2NusXk=";
   };
 
   nativeBuildInputs = [
@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
     getopt
     gfortran
     which
+    makeWrapper
   ];
 
   buildInputs = [
@@ -56,26 +58,16 @@ stdenv.mkDerivation rec {
     ncurses
   ];
 
-  patches = [
-    ./wrapper.patch
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    ./clang.patch
-    ./cpp-darwin.patch
-  ];
-
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
 
   # Workaround for https://github.com/NixOS/nixpkgs/issues/304528
-  env.GAG_CPP = lib.optionalString stdenv.hostPlatform.isDarwin "${gfortran.outPath}/bin/cpp";
+  CPP = if stdenv.hostPlatform.isDarwin then "${gfortran.outPath}/bin/cpp" else "cpp";
 
   configurePhase = ''
     runHook preConfigure
 
-    substituteInPlace admin/wrapper.sh --replace '%%OUT%%' $out
-    substituteInPlace admin/wrapper.sh --replace '%%PYTHONHOME%%' ${python3Env}
     substituteInPlace utilities/main/gag-makedepend.pl --replace '/usr/bin/perl' ${perl}/bin/perl
-    source admin/gildas-env.sh -c gfortran -o openmp
+    source admin/gildas-env.sh -a "$CPP" -b "$CC" -c gfortran -d "$CXX" -o openmp
     echo "gag_doc:        $out/share/doc/" >> kernel/etc/gag.dico.lcl
 
     runHook postConfigure
@@ -85,11 +77,17 @@ stdenv.mkDerivation rec {
 
   postInstall = ''
     mkdir -p $out/bin
-    cp -a ../gildas-exe-${srcVersion}/* $out
+    cp -a ../gildas-exe-${finalAttrs.srcVersion}/* $out
     mv $out/$GAG_EXEC_SYSTEM $out/libexec
-    for i in ${userExec} ; do
-      cp admin/wrapper.sh $out/bin/$i
-      chmod 755 $out/bin/$i
+    for i in ${finalAttrs.userExec} ; do
+       makeWrapper $out/libexec/bin/$i $out/bin/$i \
+          --set GAG_ROOT_DIR $out \
+          --set GAG_PATH $out/etc \
+          --set GAG_EXEC_SYSTEM libexec \
+          --set GAG_GAG \$HOME/.gag \
+          --set PYTHONHOME ${python3Env} \
+          --prefix PYTHONPATH : $out/libexec/python \
+          --set LD_LIBRARY_PATH $out/libexec/lib/
     done
   '';
 
@@ -116,4 +114,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.all;
   };
 
-}
+})
