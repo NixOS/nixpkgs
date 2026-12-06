@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 
+  doCheck = true;
+
   # Hack to make installation succeed.  dhcpcd will still use /var/lib
   # at runtime.
   installFlags = [
