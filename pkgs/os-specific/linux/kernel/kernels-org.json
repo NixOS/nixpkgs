@@ -15,8 +15,8 @@
         "lts": true
     },
     "6.12": {
-        "version": "6.12.120",
-        "hash": "sha256:095cj8r3wxbcqw8z9bsw746xc5gn58lji6xnl2db3fwza9jg7kh0",
+        "version": "6.12.121",
+        "hash": "sha256:0216ss2ix8p8zmx6ijjj73h8xi0b24710qj7bkfi8h7cwq920bbv",
         "lts": true
     },
     "6.18": {
