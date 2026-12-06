@@ -12,6 +12,7 @@
   glib,
   gtk4,
   libadwaita,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -60,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtk4
     libadwaita
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "NFC tag reader/writer using neard D-Bus interface";
