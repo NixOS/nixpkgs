@@ -28,16 +28,16 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
+    python3
+    python3Packages.lz4
+    freetype
+    imagemagick
   ];
 
   buildInputs = [
     libpng
     libjpeg
-    freetype
     libxext
-    python3
-    imagemagick
-    python3Packages.lz4
   ];
 
   makeFlags = [
