@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uutils-acl";
-  version = "0.0.1-unstable-2026-05-29";
+  version = "0.0.1-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "uutils";
     repo = "acl";
-    rev = "41b2a98f52d4a4d3e87f3debec506b259c296453";
-    hash = "sha256-42Eos2bIhA2DTvt9ZYlijtSk075iz/WJAhy5eBf4XAY=";
+    rev = "9c6b2707a4ba24f22f302cb365383680d804ade8";
+    hash = "sha256-D4yLxBdVxxCOnlgrJQVDowpLhkX/Zt4plPT0Q4mE0RA=";
   };
 
-  cargoHash = "sha256-7kzG0x5UQvF7MRu9tnrnJdhm4zYqrSfUa8mTrnfcIqs=";
+  cargoHash = "sha256-UE2ua0lSmasZ7jlugRa9JPDct/XHOh7yy5HQXePRwiU=";
 
   cargoBuildFlags = [ "--workspace" ];
 
