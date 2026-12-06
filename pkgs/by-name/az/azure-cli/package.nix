@@ -116,7 +116,7 @@ let
   ) (builtins.fromJSON (builtins.readFile ./extensions-generated.json));
   extensions-manual = callPackages ./extensions-manual.nix {
     inherit mkAzExtension;
-    python3Packages = python3.pkgs;
+    python3Packages = py.pkgs;
   };
   extensions = extensions-generated // extensions-manual;
 
