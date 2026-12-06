@@ -37,7 +37,6 @@ appimageTools.wrapType2 rec {
     license = with lib.licenses; [ unfree ];
     mainProgram = "lunarclient";
     maintainers = with lib.maintainers; [
-      Technical27
       surfaceflinger
     ];
     platforms = [ "x86_64-linux" ];
