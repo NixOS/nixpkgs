@@ -13,16 +13,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "balena-cli";
-  version = "25.2.44";
+  version = "25.3.2";
 
   src = fetchFromGitHub {
     owner = "balena-io";
     repo = "balena-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OqNVx1+dc5FljalQYGQKZmxXPzGOk6ceFuJI+lCPivk=";
+    hash = "sha256-rxBBfiTFZlUKT7Mo6sz13IL3+hJOEQEqK32aMh9ukCs=";
   };
 
-  npmDepsHash = "sha256-lcFYbJmSJt2aDQ/ZmyNqRLgHBZoSsk1e/q6LR9wSfgg=";
+  npmDepsHash = "sha256-1417gLxcZYjCjeOeNNI1KCpKzzjFtwxjW6LAtuelSiU=";
 
   makeCacheWritable = true;
 
