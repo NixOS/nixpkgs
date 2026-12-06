@@ -1625,6 +1625,12 @@
     githubId = 11599075;
     name = "Pierre-Louis Braun";
   };
+  allen-liaoo = {
+    name = "Allen Liao";
+    email = "wcliaw610@gmail.com";
+    github = "allen-liaoo";
+    githubId = 16383622;
+  };
   allonsy = {
     email = "linuxbash8@gmail.com";
     github = "allonsy";
