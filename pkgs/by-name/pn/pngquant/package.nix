@@ -6,6 +6,7 @@
   libpng,
   zlib,
   lcms2,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -27,11 +28,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-W+/y79KkSVHqBybouUazGVfTQAuelXvn6EXtu+TW7j4=";
-  cargoPatches = [
-    # https://github.com/kornelski/pngquant/issues/347
-    ./add-Cargo.lock.patch
-  ];
+  # Upstream does not ship a Cargo.lock
+  # https://github.com/kornelski/pngquant/issues/347
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
@@ -45,6 +48,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dpm0444 pngquant.1 $man/share/man/man1/pngquant.1
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     homepage = "https://pngquant.org/";

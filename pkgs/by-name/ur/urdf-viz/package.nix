@@ -10,6 +10,7 @@
   libxcursor,
   libx11,
   lib,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "urdf-viz";
@@ -28,13 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postPatch = ''
     ln -s ${./Cargo.lock} Cargo.lock
   '';
-  cargoLock =
-    let
-      fixupLockFile = path: (builtins.readFile path);
-    in
-    {
-      lockFileContents = fixupLockFile ./Cargo.lock;
-    };
+  cargoLock.lockFile = ./Cargo.lock;
 
   # Add all buildtime dependencies
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
@@ -59,6 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxinerama
     libxi
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Visualizer for URDF and XACRO files";

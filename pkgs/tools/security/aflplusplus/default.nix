@@ -242,6 +242,7 @@ let
         qemu-nyx
         ;
       qemu = aflplusplus-qemu;
+      updateScript = ./update.sh;
     };
 
     meta = {

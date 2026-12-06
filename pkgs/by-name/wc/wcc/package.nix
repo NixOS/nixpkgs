@@ -11,6 +11,7 @@
   libiberty,
   readline,
   versionCheckHook,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -90,6 +91,14 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--generate-lockfile"
+      "--lockfile-metadata-path"
+      "src/wsh/librustdemangle"
+    ];
+  };
 
   meta = {
     homepage = "https://github.com/endrazine/wcc";

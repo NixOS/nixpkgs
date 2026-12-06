@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage {
@@ -20,6 +21,13 @@ rustPlatform.buildRustPackage {
   postPatch = ''
     ln -s ${./Cargo.lock} Cargo.lock
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--generate-lockfile"
+    ];
+  };
 
   meta = {
     description = "Efficient way to filter duplicate lines from input, à la uniq";

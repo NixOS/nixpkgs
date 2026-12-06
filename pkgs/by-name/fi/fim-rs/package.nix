@@ -6,6 +6,7 @@
   rustPlatform,
   sqlite,
   zstd,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -43,6 +44,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # Relies on /var/lib/fim existing, but /var is not available under nix-build.
   doCheck = false;
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Host-based file integrity monitoring tool";

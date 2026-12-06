@@ -5,6 +5,7 @@
   fetchFromGitHub,
   rustPlatform,
   libiconv,
+  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -40,6 +41,8 @@ buildPythonPackage (finalAttrs: {
   buildAndTestSubdir = "pyflirt";
 
   pythonImportsCheck = [ "flirt" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Python library for parsing, compiling, and matching Fast Library Identification and Recognition Technology (FLIRT) signatures";

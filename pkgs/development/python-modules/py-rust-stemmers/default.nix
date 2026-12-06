@@ -7,6 +7,7 @@
   # build-system
   cargo,
   rustc,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -35,6 +36,8 @@ buildPythonPackage rec {
   ];
 
   pythonImportsCheck = [ "py_rust_stemmers" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "High-performance Python wrapper around the rust-stemmers library, utilizing the Snowball stemming algorithm";

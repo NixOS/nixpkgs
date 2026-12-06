@@ -13,6 +13,7 @@
   zstd,
   withFcitx5Support ? false,
   withIbusSupport ? true,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -51,10 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
       zstd
     ];
 
-  cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit (finalAttrs) src cargoRoot postPatch;
-    hash = "sha256-UrS12fcXIIT3xhl/nyegwROBMCIepi6n07CS5CEA2BY=";
-  };
+  # Upstream does not ship a Cargo.lock for riti
+  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
   cmakeFlags =
     lib.optionals withFcitx5Support [
@@ -72,6 +71,15 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     cp ${./Cargo.lock} ${finalAttrs.cargoRoot}/Cargo.lock
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--generate-lockfile"
+      "--lockfile-metadata-path"
+      "src/engine/riti"
+    ];
+  };
 
   meta = {
     isIbusEngine = withIbusSupport;

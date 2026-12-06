@@ -37,11 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
   ];
 
-  cargoPatches = [
-    ./0001-Add-Cargo.lock.patch
-  ];
+  # Upstream does not ship a Cargo.lock
+  cargoLock.lockFile = ./Cargo.lock;
 
-  cargoHash = "sha256-zhnyuOCa5A/Gdaa6LAvNm8Ei8c1A7vQEnl76bXCKpxc=";
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
 
   cargoBuildFlags = [
     "--no-default-features"
@@ -65,7 +66,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   doCheck = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "A PKCS#11 soft token written in Rust.";

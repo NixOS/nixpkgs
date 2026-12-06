@@ -3,6 +3,7 @@
   automake,
   bison,
   cargo,
+  fetchCrate,
   fetchFromGitHub,
   fetchpatch2,
   flex,
@@ -24,23 +25,12 @@ let
     pname = "cxxbridge-cmd";
     version = "1.0.97";
 
-    src = fetchFromGitHub {
-      owner = "dtolnay";
-      repo = "cxx";
-      tag = finalAttrs.version;
-      hash = "sha256-Zvu+OYCfBZVQZCNoOG2bDFsz48NnbVH0q4q+CPth+0E=";
+    src = fetchCrate {
+      inherit (finalAttrs) pname version;
+      hash = "sha256-ONO6O4XmzDz7FVWG5i29oNNhin+zJoQWpdtp0WIhcQU=";
     };
 
-    cargoLock.lockFile = ./Cargo.lock;
-
-    postPatch = ''
-      cp ${./Cargo.lock} Cargo.lock
-    '';
-
-    cargoBuildFlags = [
-      "--package"
-      "cxxbridge-cmd"
-    ];
+    cargoHash = "sha256-Dmmb8kMtyKHoBk4ML8wqHp/JfOVaBexbjlyMpPqQQo8=";
 
     meta.mainProgram = "cxxbridge";
   });
@@ -242,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    # needed for the update script
+    inherit cxxbridge-cmd;
     updateScript = ./update.sh;
   };
 
