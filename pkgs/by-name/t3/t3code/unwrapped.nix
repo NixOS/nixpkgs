@@ -314,6 +314,7 @@ stdenv.mkDerivation (
 
     passthru = {
       inherit captureHelpers;
+      inherit electron;
       updateScript = nix-update-script {
         attrPath = "t3code.unwrapped";
         extraArgs = [ "--use-github-releases" ];
