@@ -46,7 +46,9 @@ buildPythonPackage rec {
       excludes = [ "uv.lock" ];
       hash = "sha256-azclSDYY/H8RcerNvI07njwLzr8fyIZ17nM18y/edVo=";
     })
-  ];
+  ]
+  # Keep bundled core tests consistent with the patched dependency.
+  ++ pydantic-core.patches;
 
   postPatch = ''
     sed -i "/--benchmark/d" pyproject.toml
