@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   yarn-berry_3,
   nodejs,
@@ -48,4 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  meta = {
+    description = "Prebuilt static assets for JupyterLite";
+    homepage = "https://github.com/jupyterlite/jupyterlite";
+    changelog = "https://github.com/jupyterlite/jupyterlite/blob/v${finalAttrs.version}/CHANGELOG.md";
+    license = lib.licenses.bsd3;
+    teams = with lib.teams; [
+      ngi
+      jupyter
+    ];
+    platforms = nodejs.meta.platforms;
+  };
 })
