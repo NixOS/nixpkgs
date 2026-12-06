@@ -14,13 +14,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "k9s";
-  version = "0.51.0";
+  version = "0.60.0";
 
   src = fetchFromGitHub {
     owner = "derailed";
     repo = "k9s";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-70Rfu1BVd/QnwWXRRpwIeZ2UJNWIGixpdiOHo4v7adA=";
+    hash = "sha256-Hm6a73cYKjetLe9dfUJObFyzmtdjUrMJ671q0GFsiig=";
   };
 
   ldflags = [
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
 
-  vendorHash = "sha256-PkYDJK2oGl+siCG9p4R8shC0e5BhGFdJsc+ksL9J5zw=";
+  vendorHash = "sha256-TJmkQS/WHL2aNwhhMspsexLFj0h+ByIXd3Q12/xC4Ac=";
 
   # TODO investigate why some config tests are failing
   doCheck = !stdenv.hostPlatform.isDarwin;
