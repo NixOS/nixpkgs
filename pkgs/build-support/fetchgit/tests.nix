@@ -109,12 +109,15 @@
     name = "submodule-deep-source";
     url = "https://github.com/pineapplehunter/nix-test-repo-with-submodule";
     rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
-    sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
+    sha256 = "sha256-rmP8PQT0wJBopdtr/hsB7Y/L1G+ZPdHC2r9LB05Qrj4=";
     deepClone = true;
     fetchSubmodules = true;
-    # deepClone implies leaveDotGit, so delete the .git directory after
-    # fetching to distinguish from the submodule-leave-git-deep test.
-    postFetch = "rm -r $out/.git";
+    # deepClone implies leaveDotGit, so delete the .git directory and submodule
+    # .git files after fetching to distinguish from the
+    # submodule-leave-git-deep test.
+    postFetch = ''
+      find "$out" -name .git -exec rm -rf -- {} +
+    '';
   };
 
   submodule-revision-count = testers.invalidateFetcherByDrvHash fetchgit {
