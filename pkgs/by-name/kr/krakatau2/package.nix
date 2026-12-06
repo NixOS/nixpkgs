@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  nix-update-script,
 }:
 let
   src = fetchFromGitHub {
@@ -26,6 +27,13 @@ rustPlatform.buildRustPackage {
   postPatch = ''
     ln -s ${./Cargo.lock} Cargo.lock
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--generate-lockfile"
+    ];
+  };
 
   meta = {
     inherit (src.meta) homepage;
