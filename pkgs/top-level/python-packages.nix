@@ -13808,6 +13808,8 @@ self: super: with self; {
 
   phe = callPackage ../development/python-modules/phe { };
 
+  phidget22 = callPackage ../development/python-modules/phidget22 { };
+
   phik = callPackage ../development/python-modules/phik { };
 
   philipstv = callPackage ../development/python-modules/philipstv { };
@@ -15371,6 +15373,8 @@ self: super: with self; {
   pyftpdlib = callPackage ../development/python-modules/pyftpdlib { };
 
   pyfttt = callPackage ../development/python-modules/pyfttt { };
+
+  pyfulgur = callPackage ../development/python-modules/pyfulgur { };
 
   pyfume = callPackage ../development/python-modules/pyfume { };
 
@@ -23177,6 +23181,8 @@ self: super: with self; {
 
   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
 
+  wquantiles = callPackage ../development/python-modules/wquantiles { };
+
   wrapcco = callPackage ../development/python-modules/wrapcco { };
 
   wrapio = callPackage ../development/python-modules/wrapio { };
@@ -23452,6 +23458,8 @@ self: super: with self; {
   yeelightsunflower = callPackage ../development/python-modules/yeelightsunflower { };
 
   yfinance = callPackage ../development/python-modules/yfinance { };
+
+  yoctopuce = callPackage ../development/python-modules/yoctopuce { };
 
   yoda = toPythonModule (pkgs.yoda.override { python3 = python; });
 
