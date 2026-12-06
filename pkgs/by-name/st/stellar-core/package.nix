@@ -232,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    # needed for the update script
+    inherit cxxbridge-cmd;
     updateScript = ./update.sh;
   };
 

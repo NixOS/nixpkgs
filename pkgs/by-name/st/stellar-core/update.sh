@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i bash -p bash common-updater-scripts coreutils curl jq nix perl
+#!nix-shell -i bash -p bash common-updater-scripts coreutils curl jq nix nix-update perl
 
 set -euo pipefail
 
@@ -63,6 +63,16 @@ soroban_hash_lines="$(jq -r '.[] | "        \(.protocol) = \"\(.hash)\";"' <<< "
 mapfile -t soroban_protocols_to_update < <(jq -r '.[] | select(.needsUpdate).protocol' <<< "$protocols")
 
 update-source-version "$attr" "$latest_version"
+
+# cxxbridge-cmd has to match the version of the cxx crate in stellar-core's
+# Cargo.lock.
+src="$(nix-build --no-out-link -A "$attr.src")"
+cxx_version="$(
+  awk '$0 == "name = \"cxx\"" { getline; gsub(/version = |"/, ""); print; exit }' "$src/Cargo.lock"
+)"
+if [[ "$cxx_version" != "$(nix-instantiate --eval --raw -A "$attr.cxxbridge-cmd.version")" ]]; then
+  nix-update "$attr.cxxbridge-cmd" --version "$cxx_version"
+fi
 
 SOROBAN_HASH_LINES="$soroban_hash_lines" \
 perl -0pi -e '
