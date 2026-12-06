@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hepunits";
-  version = "2.4.7";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-376enN8mWu6hiWNSyl61BgnhXUl6A8BGa6SpIHY/Yzc=";
+    hash = "sha256-Z3z+Txx9XTzQW1jsXfZP4Ff3R7Iq/HrYjw6JrlOaCdQ=";
   };
 
   build-system = [
