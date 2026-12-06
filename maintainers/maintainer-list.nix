@@ -16987,6 +16987,11 @@
     githubId = 132144514;
     name = "Lev Sauliak";
   };
+  levonk = {
+    github = "levonk";
+    githubId = 277861;
+    name = "levonk";
+  };
   lewo = {
     email = "lewo@abesis.fr";
     matrix = "@lewo:matrix.org";
