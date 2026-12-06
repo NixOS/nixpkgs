@@ -3,10 +3,10 @@
   config,
   stdenv,
   fetchFromGitHub,
+  applyPatches,
   abseil-cpp,
   buildPackages,
   cmake,
-  cpuinfo,
   eigen,
   flatbuffers_23,
   glibcLocales,
@@ -52,6 +52,14 @@ let
     hash = "sha256-cLPvjkf2Au+B19PJNrUkTW/VPxybi1MpPxnIl4oo4/o=";
   };
 
+  cpuinfo-src = fetchFromGitHub {
+    name = "cpuinfo-src";
+    owner = "pytorch";
+    repo = "cpuinfo";
+    rev = "66ee79c038d70dad9f08705b2c9b3e58f6d8f512";
+    hash = "sha256-A+kTj3GthwmO2kKeG3gG/zjvvt45OmuEvAtRLzwfEyM=";
+  };
+
   safeint-src = fetchFromGitHub {
     name = "safeint-src";
     owner = "dcleblanc";
@@ -64,16 +72,24 @@ let
     name = "onnx-src";
     owner = "onnx";
     repo = "onnx";
-    tag = "v1.21.0";
-    hash = "sha256-eF6BdTwTuHh6ckuLGN1d6z2GLU47lPqtzu4zIv8+cTs=";
+    tag = "v1.22.0";
+    hash = "sha256-gc65t/VN3kdvV9tiFoOk6Sw+OZe4Udgm3VcZPP9gzpE=";
   };
 
   cutlass-src = fetchFromGitHub {
     name = "cutlass-src";
     owner = "NVIDIA";
     repo = "cutlass";
-    tag = "v4.4.2";
-    hash = "sha256-0q9Ad0Z6E/rO2PdM4uQc8H0E0qs9uKc3reHepiHhjEc=";
+    tag = "v4.7.0";
+    hash = "sha256-y8xejQ57FQH2NuyRdzrOQy11p3r40v8hrGoRTp265zU=";
+  };
+
+  deep_gemm-src = fetchFromGitHub {
+    name = "deep_gemm-src";
+    owner = "deepseek-ai";
+    repo = "DeepGEMM";
+    rev = "559d79fb6994a58b8a15b4b93bf13ccc16edf247";
+    hash = "sha256-g7mFyGrNqjS8I52Yu4c6Jf9SAUAToI9D7VbmfGMulEo=";
   };
 
   dlpack-src = fetchFromGitHub {
@@ -88,8 +104,8 @@ let
     name = "coremltools-src";
     owner = "apple";
     repo = "coremltools";
-    tag = "7.1";
-    hash = "sha256-kajQFHpl+4UK6fp+rM8TP0GiqIFYXPVFc2x1p19rBSw=";
+    tag = "9.0";
+    hash = "sha256-A2hwsJtLM2lSTVVZW+qI5ppMNMF9SKlWZs/1wC9YAxs=";
   };
 
   fp16-src = fetchFromGitHub {
@@ -112,14 +128,17 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "onnxruntime";
-  version = "1.27.1";
+  version = "1.31.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "onnxruntime";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-i2u/JnfbJ/srsZY3ATb2YsBBXEhTGhatsr3+9eHVV3M=";
+    hash = "sha256-wATnI1v3De6+41fGYWS2458TCUWhBECNw2kBnfajKEo=";
   };
 
   patches = [
@@ -136,19 +155,33 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     # Drop the orphaned ShardedMoE CUDA contrib op, whose ft_moe backend was removed upstream
     # Fix submitted upstream: https://github.com/microsoft/onnxruntime/pull/31139
     ./drop-orphaned-sharded-moe.patch
+
+    # Fix CUDA architecture gating for SM12x, family/arch-specific targets and -virtual entries
+    # https://github.com/microsoft/onnxruntime/pull/33373
+    ./fix-cuda-arch-gating.patch
+
+    # Add missing <cstdint> include (`uint32_t` is undefined with nvcc)
+    ./dynamic-sparse-attention-cstdint.patch
   ];
 
   postPatch = ''
     substituteInPlace cmake/libonnxruntime.pc.cmake.in \
-      --replace-fail '$'{prefix}/@CMAKE_INSTALL_ @CMAKE_INSTALL_
+      --replace-fail \
+        '$'{prefix}/@CMAKE_INSTALL_ \
+        @CMAKE_INSTALL_
+
     echo "find_package(cudnn_frontend REQUIRED)" > cmake/external/cudnn_frontend.cmake
-    substituteInPlace onnxruntime/core/platform/posix/env.cc --replace-fail \
-      "return PathString{};" \
-      "return PathString(\"$out/lib/\");"
+
+    substituteInPlace onnxruntime/core/platform/posix/env.cc \
+      --replace-fail \
+        "return PathString{};" \
+        "return PathString(\"$out/lib/\");"
   ''
   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
     substituteInPlace cmake/onnxruntime.cmake \
-      --replace-fail "INSTALL_NAME_DIR @rpath" "INSTALL_NAME_DIR $out/lib"
+      --replace-fail \
+        "INSTALL_NAME_DIR @rpath" \
+        "INSTALL_NAME_DIR $out/lib"
   ''
   + lib.optionalString rocmSupport ''
     patchShebangs tools/ci_build/hipify-perl
@@ -193,9 +226,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     microsoft-gsl
     protobuf
     zlib
-  ]
-  ++ lib.optionals (lib.meta.availableOn effectiveStdenv.hostPlatform cpuinfo) [
-    cpuinfo
   ]
   ++ lib.optionals pythonSupport (
     with python3Packages;
@@ -280,19 +310,48 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ABSL_ENABLE_INSTALL" true)
     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
     (lib.cmakeBool "FETCHCONTENT_QUIET" false)
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP" "${abseil-cpp.src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DLPACK" "${dlpack-src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FLATBUFFERS" "${flatbuffers_23.src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MP11" "${mp11-src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ONNX" "${onnx-src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_RE2" "${re2.src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SAFEINT" "${safeint-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP" abseil-cpp.src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DLPACK" dlpack-src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FLATBUFFERS" flatbuffers_23.src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MP11" mp11-src.outPath)
+    # Since 1.31.0, upstream patches onnx (e.g. LayerNormalization axis validation)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ONNX"
+      (applyPatches {
+        name = "onnx-src-patched";
+        src = onnx-src;
+        patches = [ "${finalAttrs.src}/cmake/patches/onnx/onnx.patch" ];
+        patchFlags = [
+          "-p1"
+          "--ignore-whitespace"
+        ];
+      }).outPath
+    )
+    # Since 1.31.0, upstream no longer looks for a system cpuinfo and relies on its own patches
+    # (e.g. thread-safe deinitialization, https://github.com/pytorch/cpuinfo/pull/400)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PYTORCH_CPUINFO"
+      (applyPatches {
+        name = "cpuinfo-src-patched";
+        src = cpuinfo-src;
+        patches =
+          lib.optionals effectiveStdenv.hostPlatform.isLinux [
+            "${finalAttrs.src}/cmake/patches/cpuinfo/fix_missing_sysfs_fallback.patch"
+          ]
+          ++ [
+            "${finalAttrs.src}/cmake/patches/cpuinfo/enable_deinit_refcounting.patch"
+          ];
+      }).outPath
+    )
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_RE2" re2.src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SAFEINT" safeint-src.outPath)
     (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
     # fails to find protoc on darwin, so specify it
     (lib.cmakeFeature "ONNX_CUSTOM_PROTOC_EXECUTABLE" (lib.getExe buildPackages.protobuf))
     (lib.cmakeBool "onnxruntime_BUILD_SHARED_LIB" true)
     (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
     (lib.cmakeBool "onnxruntime_USE_FULL_PROTOBUF" withFullProtobuf)
+    # Upstream's build.py enables telemetry by default (since 1.29); keep it off explicitly
+    # https://github.com/microsoft/onnxruntime/blob/v1.31.1/docs/Privacy.md#private-builds
+    (lib.cmakeBool "onnxruntime_USE_TELEMETRY" false)
     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
     (lib.cmakeBool "onnxruntime_USE_NCCL" ncclSupport)
     (lib.cmakeBool "onnxruntime_USE_MIGRAPHX" rocmSupport)
@@ -327,8 +386,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
   ]
   ++ lib.optionals cudaSupport [
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" "${cutlass-src}")
-    (lib.cmakeFeature "onnxruntime_CUDNN_HOME" "${cudaPackages.cudnn}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
+    (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaArchitecturesString)
     (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
   ]
@@ -341,15 +401,15 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_HIP_ARCHITECTURES" (
       builtins.concatStringsSep ";" rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets
     ))
-    (lib.cmakeFeature "onnxruntime_ROCM_HOME" "${rocmPackages.clr}")
+    (lib.cmakeFeature "onnxruntime_ROCM_HOME" rocmPackages.clr.outPath)
     # Incompatible with packaged version, far too slow to build vendored version
     (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL" false)
     (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL_CK_TILE" false)
   ]
   ++ lib.optionals coremlSupport [
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_COREMLTOOLS" "${coremltools-src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FP16" "${fp16-src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PSIMD" "${psimd-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_COREMLTOOLS" coremltools-src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FP16" fp16-src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PSIMD" psimd-src.outPath)
     (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") # needed for psimd
   ];
 
@@ -409,12 +469,26 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       ../include/onnxruntime/core/providers/coreml/coreml_provider_factory.h
   '';
 
-  strictDeps = true;
+  # See comments in `cudaPackages.nccl`
+  postFixup = lib.optionalString cudaSupport (
+    ''
+      remove-references-to -t "${lib.getBin cuda_nvcc}" ''${!outputLib}/lib/libonnxruntime_providers_cuda.so
+    ''
+    # cuDNN and cuFFT are dlopen'ed since 1.31.0
+    + ''
+      patchelf --add-rpath "${
+        lib.makeLibraryPath [
+          cudaPackages.cudnn
+          cudaPackages.libcufft
+        ]
+      }" ''${!outputLib}/lib/libonnxruntime_providers_cuda.so
+    ''
+  );
 
-  # nvlink records its library directories in the device code; cuda_nvcc's nvlink wrapper removes them.
-  disallowedRequisites = lib.optionals cudaSupport [ (lib.getBin cuda_nvcc) ];
-
-  __structuredAttrs = true;
+  disallowedRequisites = lib.optionals cudaSupport [
+    # nvlink records its library directories in the device code; cuda_nvcc's nvlink wrapper removes them.
+    (lib.getBin cuda_nvcc)
+  ];
 
   passthru = {
     inherit cudaSupport cudaPackages ncclSupport; # for the python module
