@@ -24253,6 +24253,12 @@
     githubId = 11898437;
     name = "Florian Ströger";
   };
+  preiter93 = {
+    email = "p.reiter93@gmail.com";
+    github = "preiter93";
+    githubId = 79789337;
+    name = "Philipp Reiter";
+  };
   presto8 = {
     name = "Preston Hunt";
     email = "me@prestonhunt.com";
