@@ -43,7 +43,7 @@
 }:
 buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
   pname = "tilelang";
-  version = "0.1.15";
+  version = "0.1.16";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -51,7 +51,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
     repo = "tilelang";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-2I1GcoFoinm63K5Ebpw/QiUSjOzvcXkOp880hbNKmuU=";
+    hash = "sha256-IbkmQobPgYEnVl74pXhgd26g474oSsXRZf9fGgemPpc=";
   };
 
   postPatch =
