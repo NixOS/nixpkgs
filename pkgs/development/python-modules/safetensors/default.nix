@@ -24,6 +24,7 @@
 
   # tests
   pytestCheckHook,
+  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -121,6 +122,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "safetensors" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     homepage = "https://github.com/safetensors/safetensors";
