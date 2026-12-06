@@ -59,7 +59,7 @@ let
         + ''
           ln -s ${configFile} $out/opt/netbox/netbox/netbox/configuration.py
         ''
-        + lib.optionalString enableLDAP ''
+        + optionalString enableLDAP ''
           ln -s ${cfg.ldapConfigFile} $out/opt/netbox/netbox/netbox/ldap_config.py
         '';
     })).override
@@ -128,7 +128,7 @@ in
   ];
 
   options.services.netbox = {
-    enable = lib.mkOption {
+    enable = mkOption {
       type = types.bool;
       default = false;
       description = ''
@@ -155,7 +155,7 @@ in
       '';
     };
 
-    settings = lib.mkOption {
+    settings = mkOption {
       description = ''
         The main {file}`configuration.py` to set up NetBox.
 
@@ -172,7 +172,7 @@ in
       type = types.submodule {
         freeformType = pythonVars.type;
         options = {
-          ALLOWED_HOSTS = lib.mkOption {
+          ALLOWED_HOSTS = mkOption {
             type = with types; listOf str;
             default = [ "*" ];
             description = ''
@@ -333,11 +333,27 @@ in
               [Logging configuration]: https://netboxlabs.com/docs/netbox/configuration/system/#logging
             '';
           };
+
+          PLUGINS = mkOption {
+            type = with types; listOf str;
+            # enable all added plugins by default
+            defaultText = lib.literalExpression ''
+              map (v: v.pluginName) (
+                builtins.filter (v: builtins.isAttrs v && builtins.hasAttr "pluginName" v) cfg.plugins
+              )
+            '';
+            default = map (v: v.pluginName) (
+              builtins.filter (v: builtins.isAttrs v && builtins.hasAttr "pluginName" v) cfg.plugins
+            );
+            description = ''
+              List of plugins to enable.
+            '';
+          };
         };
       };
     };
 
-    extraConfig = lib.mkOption {
+    extraConfig = mkOption {
       type = types.lines;
       default = "";
       example = ''
@@ -365,7 +381,7 @@ in
       '';
     };
 
-    bind = lib.mkOption {
+    bind = mkOption {
       type = types.str;
       default = "unix:/run/netbox/netbox.sock";
       example = "[::1]:8001";
@@ -380,7 +396,7 @@ in
       '';
     };
 
-    gunicorn.extraArgs = lib.mkOption {
+    gunicorn.extraArgs = mkOption {
       type = types.attrsOf types.str;
       default = { };
       description = ''
@@ -431,7 +447,7 @@ in
       '';
     };
 
-    package = lib.mkOption {
+    package = mkOption {
       type = types.package;
       default =
         if lib.versionAtLeast config.system.stateVersion "26.11" then pkgs.netbox_4_7 else pkgs.netbox_4_5;
@@ -446,7 +462,7 @@ in
       '';
     };
 
-    plugins = lib.mkOption {
+    plugins = mkOption {
       type = with types; functionTo (listOf package);
       default = _: [ ];
       defaultText = lib.literalExpression ''
@@ -457,7 +473,7 @@ in
       '';
     };
 
-    dataDir = lib.mkOption {
+    dataDir = mkOption {
       type = types.str;
       default = "/var/lib/netbox";
       description = ''
@@ -465,7 +481,7 @@ in
       '';
     };
 
-    secretKeyFile = lib.mkOption {
+    secretKeyFile = mkOption {
       type =
         with types;
         nullOr (pathWith {
@@ -488,7 +504,7 @@ in
       '';
     };
 
-    apiTokenPepperFiles = lib.mkOption {
+    apiTokenPepperFiles = mkOption {
       type =
         with types;
         attrsOf (pathWith {
@@ -521,7 +537,7 @@ in
       '';
     };
 
-    ldapConfigFile = lib.mkOption {
+    ldapConfigFile = mkOption {
       type = with types; nullOr path;
       default = null;
       description = ''
