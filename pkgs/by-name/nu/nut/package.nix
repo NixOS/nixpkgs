@@ -14,6 +14,7 @@
   libusb1,
   makeWrapper,
   neon,
+  nixosTests,
   glib,
   net-snmp,
   openssl,
@@ -153,6 +154,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Suspicious/overly broad rule, remove it until we know better
     rm $out/etc/udev/rules.d/52-nut-ipmipsu.rules
   '';
+
+  passthru.tests = {
+    inherit (nixosTests) ups;
+  };
 
   meta = {
     description = "Network UPS Tools";
