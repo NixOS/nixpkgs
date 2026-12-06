@@ -254,6 +254,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
   ]
+  ++ lib.optionals stdenv.hostPlatform.isMinGW [
+    # LLVM expects to find the compiler-rt builtins in the per-target runtime folder for ARM64EC.
+    (lib.cmakeBool "LLVM_ENABLE_PER_TARGET_RUNTIME_DIR" true)
+  ]
   ++
     lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
       # Fixes https://github.com/NixOS/nixpkgs/issues/393603
@@ -334,6 +338,9 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall =
     lib.optionalString (stdenv.hostPlatform.isDarwin) ''
       ln -s "$out/lib"/*/* "$out/lib"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isMinGW ''
+      ln -s $out/lib/*/libclang_rt.builtins.a $out/lib/libgcc.a
     ''
     + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
       ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
