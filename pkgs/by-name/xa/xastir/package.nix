@@ -23,13 +23,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xastir";
-  version = "2.2.4";
+  version = "2.2.6";
 
   src = fetchFromGitHub {
     owner = "xastir";
     repo = "xastir";
     tag = "Release-${finalAttrs.version}";
-    hash = "sha256-OwP0vmxOZOyCu5L2WLfDJYFRCZ2XitjPY0Dpi9oR310=";
+    hash = "sha256-jX9n/d1MvAVLSJmR0HVjjcaCXrBfMrW4uidbWLre9Qk=";
   };
 
   nativeBuildInputs = [
