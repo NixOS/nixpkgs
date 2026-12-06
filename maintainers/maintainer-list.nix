@@ -5823,6 +5823,11 @@
     email = "jupiter@m.rdis.dev";
     name = "Scott Little";
   };
+  coderdayton = {
+    name = "vii";
+    github = "CoderDayton";
+    githubId = 10456570;
+  };
   coderofsalvation = {
     github = "coderofsalvation";
     githubId = 180068;
