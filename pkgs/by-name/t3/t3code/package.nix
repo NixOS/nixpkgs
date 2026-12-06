@@ -104,6 +104,7 @@ symlinkJoin {
   '';
 
   passthru = {
+    inherit runtimePackages;
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
   }
