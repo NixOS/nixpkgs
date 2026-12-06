@@ -3884,6 +3884,13 @@
     githubId = 28444296;
     name = "Benjamin Hougland";
   };
+  bileam = {
+    email = "foss@bileam.eu";
+    github = "bileamScheuvens";
+    githubId = 36153336;
+    name = "Bileam Scheuvens";
+    keys = [ { fingerprint = "17C7 E9F1 C1DF 5B32 2E99  E8BA 99CD 557C E98F 7B08"; } ];
+  };
   billewanick = {
     email = "bill@ewanick.com";
     github = "billewanick";
@@ -22347,7 +22354,7 @@
   nyabinary = {
     name = "Niko Cantero";
     email = "nyanbinary@keemail.me";
-    matrix = "@niko:conduit.rs";
+    matrix = "@niko:nyanbinary.rs";
     github = "nyabinary";
     githubId = 97130632;
   };
