@@ -211,6 +211,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   preFixup = ''
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+    qtWrapperArgs+=(--unset XDG_DATA_DIRS)
   '';
 
   # This is done to remove some binary wrappers that wrapQtApps adds in *.app directories.
