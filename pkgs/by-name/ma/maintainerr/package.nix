@@ -11,6 +11,7 @@
   libjpeg,
   librsvg,
   makeWrapper,
+  nixosTests,
   node-gyp,
   nodejs_26,
   pango,
@@ -158,6 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = ./update.sh;
     # alias for nix-update to be able to find and update this attribute
     inherit (finalAttrs) offlineCache;
+    tests.nixos = nixosTests.maintainerr;
     tests.simple =
       runCommand "maintainerr-test"
         {
