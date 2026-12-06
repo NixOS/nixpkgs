@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [
     (fetchpatch2 {
-      url = "https://github.com/desktop-app/patches/raw/aec474953ff7ee9b6e4cd9b8658288ea86d124f3/wallet-engine.patch";
-      hash = "sha256-uBkMl6P3v8RrLFuEtv6er4LmQB9CwMc8DWBjOJQEkIo=";
+      url = "https://github.com/desktop-app/patches/raw/75138602fbfd1bd00e123767960657e84c8b13d4/wallet-engine.patch";
+      hash = "sha256-1fou+1q4sBqdYSFGH+A8XXi6H0oZfJb7k9F4bR47iJw=";
     })
   ];
 

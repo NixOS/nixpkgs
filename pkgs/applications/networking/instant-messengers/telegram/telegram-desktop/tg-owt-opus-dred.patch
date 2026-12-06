@@ -1,0 +1,18 @@
+--- a/src/modules/audio_coding/codecs/opus/opus_interface.cc
++++ b/src/modules/audio_coding/codecs/opus/opus_interface.cc
+@@ -216,11 +216,12 @@
+ }
+
+ int16_t WebRtcOpus_SetDredDuration(OpusEncInst* inst, int32_t duration_10ms) {
+-  if (inst) {
+-    return ENCODER_CTL(inst, OPUS_SET_DRED_DURATION(duration_10ms));
+-  } else {
++  if (!inst) {
+     return -1;
+   }
++  const auto result = ENCODER_CTL(inst, OPUS_SET_DRED_DURATION(duration_10ms));
++  // A libopus build without DRED is already in the disabled state.
++  return (duration_10ms == 0 && result == OPUS_UNIMPLEMENTED) ? 0 : result;
+ }
+
+ int16_t WebRtcOpus_SetMaxPlaybackRate(OpusEncInst* inst, int32_t frequency_hz) {
