@@ -11,6 +11,7 @@
   testers,
   vips,
   libimagequant,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -58,6 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       moduleNames = [ "imagequant" ];
     };
   };
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     homepage = "https://pngquant.org/lib/";
