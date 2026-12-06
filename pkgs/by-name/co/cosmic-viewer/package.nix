@@ -31,7 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     just
     cmake
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isx86 [
     nasm

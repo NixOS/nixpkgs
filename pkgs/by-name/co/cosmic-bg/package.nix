@@ -6,7 +6,6 @@
   cosmic-wallpapers,
   libcosmicAppHook,
   just,
-  nasm,
   dav1d,
   nix-update-script,
   nixosTests,
@@ -38,9 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     just
     libcosmicAppHook
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isx86 [
-    nasm
   ];
 
   buildInputs = [
