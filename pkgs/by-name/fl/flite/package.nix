@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "festvox";
     repo = "flite";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-Tq5pyg3TiQt8CPqGXTyLOaGgaeLTmPp+Duw3+2VAF9g=";
   };
 
@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     .${audioBackend} or (throw "${audioBackend} is not a supported backend!")
   );
 
+  strictDeps = true;
+
   configureFlags = [
     "--enable-shared"
   ]
@@ -73,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Small, fast run-time speech synthesis engine";
