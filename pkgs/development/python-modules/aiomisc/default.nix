@@ -22,12 +22,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiomisc";
-  version = "18.0.40";
+  version = "18.0.47";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-zl8yIP30LuVUoczax9ZaTKm/kH5TmJSYWNwSNkVV47A=";
+    hash = "sha256-LTStCQeXxaO+yr6KgGj8/FiI7VPckONJN7ysEDhIaVk=";
   };
 
   build-system = [
