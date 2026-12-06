@@ -10,7 +10,6 @@ let
   inherit (lib)
     mkOption
     mkEnableOption
-    mkPackageOption
     types
     maintainers
     generators
@@ -24,10 +23,15 @@ let
     getExe
     ;
 
-  artisan = pkgs.writeShellScriptBin "pelican-artisan" ''
-    cd ${cfg.stateDir}/www
-    exec ${getExe pkgs.sudo} -u pelican ${getExe cfg.phpPackage} artisan "$@"
-  '';
+  artisan = pkgs.writeShellApplication {
+    name = "pelican-artisan";
+    runtimeInputs = config.systemd.services.pelican-queue.path;
+    runtimeEnv = config.systemd.services.pelican-queue.environment;
+    text = ''
+      cd ${cfg.stateDir}/www
+      exec ${getExe pkgs.sudo} -u ${cfg.user} -E -- ${getExe cfg.phpPackage} artisan "$@"
+    '';
+  };
 
   autoConfig = {
     APP_DEBUG = false;
@@ -101,6 +105,7 @@ let
     chmod -R o+rX "$WWW/public"
     chown -R pelican:pelican "$STATE"
 
+    ${getExe artisan} p:plugin:composer
     ${getExe artisan} migrate --force
     ${getExe artisan} filament:optimize
   '';
@@ -139,7 +144,16 @@ in
       description = "Webserver to serve Pelican Panel with. Set to `none` to configure it yourself.";
     };
 
-    package = mkPackageOption pkgs "pelican-panel" { };
+    package = mkOption {
+      type = types.package;
+      default =
+        if cfg.plugins.enable then
+          pkgs.pelican-panel.override { enablePlugins = true; }
+        else
+          pkgs.pelican-panel;
+      defaultText = lib.literalExpression "pkgs.pelican-panel";
+      description = "The pelican-panel package to use.";
+    };
 
     phpPackage = mkOption {
       type = types.package;
@@ -225,6 +239,45 @@ in
     secretEnvironmentFile = mkOption {
       type = types.path;
       description = "Path to a .env file containing secret configuration values. Merged before configuration at runtime so its values take precedence.";
+    };
+
+    plugins = {
+      enable = mkEnableOption "Pelican Panel plugin functionality.";
+      enablePluginBrowser = mkEnableOption "" // {
+        description = ''
+          Whether to enable Pelican's plugin browser.
+
+          ::: {.warning}
+          Imperatively installed plugins requires `pelican-setup.service` to be
+          restarted before plugins become functional.
+          :::
+        '';
+      };
+      plugins = mkOption {
+        description = "List of plugins to install to pelican panel.";
+        type =
+          with types;
+          listOf (submodule {
+            options = {
+              id = mkOption {
+                description = "The ID of the plugin. This is also the name of the directory the plugin is contained in.";
+                type = types.str;
+                example = "generic-oidc-providers";
+              };
+              path = mkOption {
+                type = types.path;
+                description = "The path to the plugin directory to be installed to Pelican Panel";
+                example = lib.literalExpression ''
+                  pkgs.fetchzip {
+                    # Generic OIDC Providers v1.2.0
+                    url = "https://hub.pelican.dev/plugins/generic-oidc-providers/download/276/generic-oidc-providers.zip";
+                    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+                  };
+                '';
+              };
+            };
+          });
+      };
     };
   };
 
@@ -382,10 +435,24 @@ in
             requires = [ "pelican-setup.service" ];
             wantedBy = [ "multi-user.target" ];
 
+            path = with pkgs; [
+              cfg.phpPackage
+              cfg.phpPackage.packages.composer
+              yarn-berry
+              git
+              unzip
+            ];
+
+            environment = {
+              COMPOSER_HOME = "${cfg.stateDir}/.composer";
+              COMPOSER_CACHE_DIR = "/var/cache/pelican/composer";
+            };
+
             serviceConfig = {
               User = cfg.user;
               Group = cfg.group;
               WorkingDirectory = "${cfg.stateDir}/www";
+              CacheDirectory = "pelican/composer";
               ExecStart = "${getExe cfg.phpPackage} artisan queue:work --tries=3";
               Restart = "on-failure";
               RestartSec = "5s";
