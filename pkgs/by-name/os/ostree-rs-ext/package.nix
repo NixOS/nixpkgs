@@ -13,6 +13,7 @@
   skopeo,
   gnutar,
   ima-evm-utils,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage rec {
@@ -75,6 +76,8 @@ rustPlatform.buildRustPackage rec {
       ]
     }
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Rust library with higher level APIs on top of the core ostree API";
