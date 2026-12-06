@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "marmite";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "rochacbruno";
     repo = "marmite";
     tag = finalAttrs.version;
-    hash = "sha256-5oTwSsE5h5BmMh4Msx3qrre+vMLTxuZrTX42DsXuDr0=";
+    hash = "sha256-pCb1X5EYlX6TjJKZkmtEGSCVNVvhHmzO+Gn6J/j4OFw=";
   };
 
-  cargoHash = "sha256-/X3aGWL+YAJNeVyztl059RGUmfzlxO31HSOnG7SH/VU=";
+  cargoHash = "sha256-baIWBuwrFfxe1jE5dy+uBA6iHLSFGpUXYqjbXoTMVP4=";
 
   nativeBuildInputs = [ pkg-config ];
 
