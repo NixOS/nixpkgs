@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/fcitx/fcitx5-m17n";
     license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [
-      Technical27
       Holiu618
     ];
     platforms = lib.platforms.linux;
