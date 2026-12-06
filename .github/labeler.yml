@@ -146,12 +146,6 @@
               - pkgs/build-support/flutter/*.nix
               - pkgs/development/compilers/flutter/**/*.nix
 
-"6.topic: games":
-  - any:
-      - changed-files:
-          - any-glob-to-any-file:
-              - pkgs/games/**/*
-
 "6.topic: GNOME":
   - any:
       - changed-files:
@@ -497,7 +491,9 @@
   - any:
       - changed-files:
           - any-glob-to-any-file:
-              - pkgs/games/steam/**/*
+              - pkgs/by-name/st/steam/**/*
+              - pkgs/by-name/st/steam-unwrapped/**/*
+              - pkgs/by-name/st/steamcmd/**/*
 
 "6.topic: systemd":
   - any:
