@@ -102,8 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     # Install bash completions in correct location
     rm -f $out/etc/bash_completion.d/ovs-*.bash
-    installShellCompletion utilities/ovs-appctl-bashcomp.bash
-    installShellCompletion utilities/ovs-vsctl-bashcomp.bash
+    installShellCompletion --cmd ovs-appctl utilities/ovs-appctl-bashcomp.bash
+    installShellCompletion --cmd ovs-vsctl utilities/ovs-vsctl-bashcomp.bash
+
+    # These commands share the ovs-appctl completion script.
+    for command in ovs-dpctl ovs-ofctl ovsdb-tool; do
+      ln -s ovs-appctl.bash "$out/share/bash-completion/completions/$command.bash"
+    done
 
     mkdir -p $tools/{bin,share/openvswitch/scripts}
     mv $out/share/openvswitch/scripts/ovs-{check-dead-ifs,monitor-ipsec,vtep} $tools/share/openvswitch/scripts
