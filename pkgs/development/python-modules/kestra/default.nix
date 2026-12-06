@@ -20,7 +20,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kestra";
-  version = "2.0.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
