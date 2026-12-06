@@ -29432,11 +29432,6 @@
     githubId = 164197;
     name = "techknowlogick";
   };
-  Technical27 = {
-    github = "Technical27";
-    githubId = 38222826;
-    name = "Aamaruvi Yogamani";
-  };
   technobaboo = {
     github = "technobaboo";
     githubId = 4541968;
