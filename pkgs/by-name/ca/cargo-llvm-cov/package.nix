@@ -20,6 +20,7 @@
   rustPlatform,
   gitMinimal,
   writableTmpDirAsHomeHook,
+  nix-update-script,
 }:
 
 let
@@ -78,6 +79,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=trybuild"
     "--skip=ui_test"
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     inherit homepage;
