@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "home-connect-async";
-  version = "0.8.8";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ekutner";
     repo = "home-connect-async";
     tag = finalAttrs.version;
-    hash = "sha256-/Ote8EJ3/reixdpUnMj4cVIJ0wEwGxfkX27X7s+hOoA=";
+    hash = "sha256-aEDP+aG8yTl6KaY+/FsUyArgPmgu9Pt77hD1BeD1nRI=";
   };
 
   build-system = [
