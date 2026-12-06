@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kclvm,
   rustc,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kclvm_cli";
@@ -18,13 +19,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/cli";
 
-  cargoHash = "sha256-ZhrjxHqwWwcVkCVkJJnVm2CZLfRlrI2383ejgI+B2KQ=";
-  cargoPatches = [ ./cargo_lock.patch ];
+  # Upstream does not ship a Cargo.lock
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
 
   buildInputs = [
     kclvm
     rustc
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "High-performance implementation of KCL written in Rust that uses LLVM as the compiler backend";
