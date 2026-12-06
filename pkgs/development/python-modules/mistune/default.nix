@@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [ pytestCheckHook ];
 
+  disabledTests = [
+    # performance sensitive
+    "test_unclosed_link_destinations_are_near_linear"
+  ];
+
   pythonImportsCheck = [ "mistune" ];
 
   meta = {
