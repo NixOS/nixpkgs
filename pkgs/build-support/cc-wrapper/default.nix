@@ -914,9 +914,14 @@ stdenvNoCC.mkDerivation {
           !isFlang
           && enable_fp
           && (
-            targetPlatform.isx86_64
-            || targetPlatform.isAarch64
-            || (targetPlatform.isRiscV && (!isGNU || versionAtLeast ccVersion "15.1"))
+            # -mno-omit-leaf-frame-pointer causes Clang to crash when generating SEH unwind info.
+            # See: https://github.com/llvm/llvm-project/issues/149547
+            !(isClang && targetPlatform.isWindows)
+            && (
+              targetPlatform.isx86_64
+              || targetPlatform.isAarch64
+              || (targetPlatform.isRiscV && (!isGNU || versionAtLeast ccVersion "15.1"))
+            )
           );
       in
       optionalString enable_fp ''
