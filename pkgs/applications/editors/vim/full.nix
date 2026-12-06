@@ -1,6 +1,7 @@
 {
   source ? "default",
   callPackage,
+  fetchpatch,
   lib,
   stdenv,
   ncurses,
@@ -105,7 +106,15 @@ stdenv.mkDerivation {
     default = common.src; # latest release
   };
 
-  patches = [ ./cflags-prune.diff ];
+  patches = [
+    ./cflags-prune.diff
+    # https://github.com/vim/vim/pull/22103
+    (fetchpatch {
+      name = "configure-fix-libsodium-check.patch";
+      url = "https://github.com/vim/vim/commit/fb10ae9f17bbc6cd9d2814a6a8a21614b4990183.patch";
+      hash = "sha256-y13D8JCtsq5zZD4giiGf2WnHlJvvR45sCndTx7aEr4I=";
+    })
+  ];
 
   configureFlags = [
     "--with-features=${features}"
@@ -164,7 +173,7 @@ stdenv.mkDerivation {
   ++ lib.optional cscopeSupport "--enable-cscope"
   ++ lib.optional netbeansSupport "--enable-netbeans"
   ++ lib.optional ximSupport "--enable-xim"
-  ++ lib.optional sodiumSupport "--enable-sodium";
+  ++ lib.optional sodiumSupport "--enable-libsodium";
 
   nativeBuildInputs = [
     pkg-config
