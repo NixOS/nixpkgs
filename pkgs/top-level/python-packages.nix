@@ -16413,6 +16413,8 @@ self: super: with self; {
     inherit (pkgs) mesa;
   };
 
+  pyrenderdocapp = callPackage ../development/python-modules/pyrenderdocapp { };
+
   pyrepetierng = callPackage ../development/python-modules/pyrepetierng { };
 
   pyreqwest = callPackage ../development/python-modules/pyreqwest { zstd-c = pkgs.zstd; };
