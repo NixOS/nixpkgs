@@ -14,19 +14,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-vcache";
-  version = "3.2.0";
+  version = "3.3.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "glitchtip";
     repo = "django-vcache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KLA6Jel/+XTAECd22+TComo51RFZLvPqbOeVn/1VTO4=";
+    hash = "sha256-h6Mfl6ZZxzXPpnIXySKOeFmnd7cGT+EATOPbil1+KJ4=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-YgOLIwqdjERf7krNx49gP5L8M07+oqtor2yT/AQ0y34=";
+    hash = "sha256-wH6aabUH+ksXFYLmXeWL3z0WT8GvyPcGPzVc3zYtF6Q=";
   };
 
   build-system = [ hatchling ];
