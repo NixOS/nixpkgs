@@ -10,16 +10,20 @@
   opencv,
   qt6,
   curl,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "obs-backgroundremoval";
   version = "1.4.1";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "occ-ai";
     repo = "obs-backgroundremoval";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-ND4owZCJvJmpuyYY5svGezVvid+Pi9hgU2W8EUv597s=";
   };
 
@@ -40,11 +44,13 @@ stdenv.mkDerivation rec {
   dontWrapQtApps = true;
 
   cmakeFlags = [
-    "-DUSE_SYSTEM_ONNXRUNTIME=ON"
-    "-DUSE_SYSTEM_OPENCV=ON"
-    "-DENABLE_FRONTEND_API=OFF"
-    "-DENABLE_QT=OFF"
+    (lib.cmakeBool "USE_SYSTEM_ONNXRUNTIME" true)
+    (lib.cmakeBool "USE_SYSTEM_OPENCV" true)
+    (lib.cmakeBool "ENABLE_FRONTEND_API" false)
+    (lib.cmakeBool "ENABLE_QT" false)
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "OBS plugin to replace the background in portrait images and video";
@@ -52,8 +58,9 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [
       randomizedcoder
       zahrun
+      mistyttm
     ];
     license = lib.licenses.gpl3Plus;
     inherit (obs-studio.meta) platforms;
   };
-}
+})

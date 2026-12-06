@@ -9,10 +9,14 @@
   libusbmuxd,
   libplist,
   pkg-config,
+  nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "droidcam-obs";
   version = "2.5.1";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "dev47apps";
@@ -41,11 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
   # Flag reference in regard to:
   # https://github.com/dev47apps/droidcam-obs-plugin/blob/master/linux/linux.mk
   makeFlags = [
-    "ALLOW_STATIC=no"
-    "JPEG_DIR=${lib.getDev libjpeg}"
-    "JPEG_LIB=${lib.getLib libjpeg}/lib"
-    "IMOBILEDEV_DIR=${lib.getDev libimobiledevice}"
-    "IMOBILEDEV_DIR=${lib.getLib libimobiledevice}"
     "LIBOBS_INCLUDES=${obs-studio}/include/obs"
     "FFMPEG_INCLUDES=${lib.getLib ffmpeg}"
     "LIBUSBMUXD=libusbmuxd-2.0"
@@ -63,13 +62,16 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  doCheck = false;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "DroidCam OBS";
     homepage = "https://github.com/dev47apps/droidcam-obs-plugin";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ NotAShelf ];
-    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [
+      NotAShelf
+      mistyttm
+    ];
+    inherit (obs-studio.meta) platforms;
   };
 })
