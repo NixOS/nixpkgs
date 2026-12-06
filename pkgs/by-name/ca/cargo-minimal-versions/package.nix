@@ -41,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
+
   meta = {
     description = "Cargo subcommand for proper use of -Z minimal-versions and -Z direct-minimal-versions";
     mainProgram = "cargo-minimal-versions";
