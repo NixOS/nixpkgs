@@ -26600,6 +26600,12 @@
     githubId = 78461130;
     keys = [ { fingerprint = "CA52 EE7B E681 720E 32B6  6792 FE52 FD65 B76E 4751"; } ];
   };
+  saltedfishes = {
+    name = "SaltedFishes";
+    email = "main@saltedfishes.com";
+    github = "SaltedFishesNG";
+    githubId = 181848079;
+  };
   samalws = {
     email = "sam@samalws.com";
     name = "Sam Alws";
