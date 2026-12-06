@@ -22,13 +22,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "mixing-station";
-  version = "3.2.1";
+  version = "3.2.4";
 
   src = fetchzip {
-    url = "https://mixingstation.app/backend/api/web/download/archive/mixing-station-pc/update/${finalAttrs.version}";
+    url = "https://mixingstation.app/backend/api/web/download/update/mixing-station-pc/release";
     name = "mixing-station-${finalAttrs.version}.zip";
     extension = "zip";
-    hash = "sha256-HxP6m/nF2Sc0Im3fZutrWwUu36RVFjX7xPps7WT7s2Q=";
+    hash = "sha256-NGoH8c809QkZQ+vSLT+7CCa4YWi1v0OYqMBX7zbse+Q=";
     stripRoot = false;
   };
 
