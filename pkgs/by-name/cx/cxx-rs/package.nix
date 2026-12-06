@@ -4,6 +4,7 @@
   lib,
   rustPlatform,
   testers,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -54,6 +55,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     package = cxx-rs;
     command = "cxxbridge --version";
   };
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Safe FFI between Rust and C++";
