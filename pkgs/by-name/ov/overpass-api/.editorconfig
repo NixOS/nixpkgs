@@ -1,0 +1,5 @@
+[*.osm.pbf]
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+charset = unset
