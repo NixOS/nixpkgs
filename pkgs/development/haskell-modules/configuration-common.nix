@@ -491,6 +491,14 @@ with haskellLib;
   # https://github.com/int-e/QuickCheck-safe/issues/3
   QuickCheck-safe = doJailbreak super.QuickCheck-safe;
 
+  # 2026-12-06: Allow QuickCheck 2.16 and 2.17
+  # https://github.com/hiratara/hs-string-random/pull/30
+  quickcheck-string-random = appendPatch (fetchpatch {
+    url = "https://github.com/hiratara/hs-string-random/commit/31445074ed113abc3d05759712c31f124a6c918a.patch";
+    relative = "quickcheck";
+    hash = "sha256-E6vgfcUU+cJp38H0GBFaeF7+MWz/AQw4hhrnrNhrfKw=";
+  }) super.quickcheck-string-random;
+
   # Work around -Werror failures until a more permanent solution is released
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/88
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/93
