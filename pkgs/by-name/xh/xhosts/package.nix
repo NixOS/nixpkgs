@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage {
@@ -24,6 +25,13 @@ rustPlatform.buildRustPackage {
   '';
 
   postFixup = "mv $out/lib/*.so $out/lib/libnss_xhosts.so.2";
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--generate-lockfile"
+    ];
+  };
 
   meta = {
     description = "NSS Module which supports wildcards";
