@@ -25,6 +25,7 @@
   setuptools-gettext,
   setuptools-rust,
   testers,
+  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -109,6 +110,8 @@ buildPythonPackage rec {
   ];
 
   passthru = {
+
+    updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
     tests.version = testers.testVersion {
       package = breezy;
       command = "HOME=$TMPDIR brz --version";
