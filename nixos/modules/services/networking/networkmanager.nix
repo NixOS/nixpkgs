@@ -654,8 +654,11 @@ in
     systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
       description = "Ensure that NetworkManager declarative profiles are created";
       wantedBy = [ "multi-user.target" ];
-      before = [ "network-online.target" ];
-      after = [ "NetworkManager.service" ];
+      # NetworkManager-wait-online only waits for profiles that NetworkManager knows at startup.
+      before = [
+        "network-online.target"
+        "NetworkManager.service"
+      ];
       path = pluginRuntimeDeps;
       script =
         let
@@ -668,7 +671,9 @@ in
           ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
         '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
         + ''
-          ${cfg.package}/bin/nmcli connection reload
+          if systemctl is-active --quiet NetworkManager; then
+            ${cfg.package}/bin/nmcli connection reload
+          fi
         '';
       serviceConfig = {
         EnvironmentFile = cfg.ensureProfiles.environmentFiles;
