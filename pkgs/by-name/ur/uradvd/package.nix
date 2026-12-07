@@ -10,6 +10,7 @@
 stdenv.mkDerivation {
   pname = "uradvd";
   version = "r26-1e64364d";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "freifunk-gluon";
