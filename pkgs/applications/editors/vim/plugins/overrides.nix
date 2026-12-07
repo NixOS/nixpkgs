@@ -947,6 +947,10 @@ assertNoAdditions {
     dependencies = [ self.nvim-treesitter-legacy ];
   };
 
+  coerce-nvim = super.coerce-nvim.overrideAttrs {
+    dependencies = [ self.coop-nvim ];
+  };
+
   colorful-menu-nvim = super.colorful-menu-nvim.overrideAttrs {
     # Local bug reproduction modules
     nvimSkipModules = [

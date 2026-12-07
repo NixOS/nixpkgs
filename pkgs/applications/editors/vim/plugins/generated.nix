@@ -3735,6 +3735,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  coerce-nvim = buildVimPlugin {
+    pname = "coerce.nvim";
+    version = "5.1.1";
+    src = fetchFromGitHub {
+      owner = "gregorias";
+      repo = "coerce.nvim";
+      tag = "v5.1.1";
+      hash = "sha256-FcLTf48sk6i1dZjS6kRsUXM8oP43Y1Ch8L83BqYERxE=";
+    };
+    meta.homepage = "https://github.com/gregorias/coerce.nvim/";
+    meta.license = getLicenseFromSpdxId "GPL-3.0-only";
+    meta.hydraPlatforms = [ ];
+  };
+
   cole-nvim = buildVimPlugin {
     pname = "cole.nvim";
     version = "0-unstable-2026-07-14";
