@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonImportsCheck = [ "zfs_autobackup" ];
 
   meta = {
-    description = "ZFS backup, replicationand snapshot tool";
+    description = "ZFS backup, replication and snapshot tool";
     homepage = "https://github.com/psy0rz/zfs_autobackup";
     changelog = "https://github.com/psy0rz/zfs_autobackup/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
