@@ -46,6 +46,7 @@ args@{
   sdlSupport ? false,
   usbSupport ? false,
   mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+  llvmSupport ? stdenv.hostPlatform.isAarch64,
   waylandSupport ? false,
   x11Support ? false,
   ffmpegSupport ? false,

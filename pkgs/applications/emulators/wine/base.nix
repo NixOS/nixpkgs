@@ -14,6 +14,7 @@
   flex,
   fontforge,
   gettext,
+  llvm-mingw,
   makeBinaryWrapper,
   pkg-config,
   nixosTests,
@@ -60,6 +61,7 @@
   sdlSupport ? false,
   usbSupport ? false,
   mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+  llvmSupport ? stdenv.hostPlatform.isAarch64,
   waylandSupport ? false,
   x11Support ? false,
   ffmpegSupport ? false,
@@ -149,7 +151,10 @@ stdenv.mkDerivation (
       ]
       ++ lib.optional gettextSupport gettext
       ++ lib.optionals mingwSupport (
-        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
+        if llvmSupport then
+          [ llvm-mingw ]
+        else
+          mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
       );
 
     buildInputs =
@@ -303,7 +308,7 @@ stdenv.mkDerivation (
     env.NIX_CFLAGS_COMPILE = "";
 
     # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
-    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
+    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = llvmSupport;
 
     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
     # elements specified above.
