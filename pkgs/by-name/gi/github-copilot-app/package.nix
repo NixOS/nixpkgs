@@ -24,20 +24,20 @@
 
 let
   pname = "github-copilot-app";
-  version = "1.5.0";
+  version = "1.6.2";
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-x64.deb";
-      hash = "sha256-R0tVgDreodeyjbIM/iXsUVhULqIll5W0S0nTOL+NMsM=";
+      hash = "sha256-lUgIqFGYnVYt2yOjRhKm7NUYlPRgFA1gEt1ZKUj2MRs=";
     };
     aarch64-linux = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-arm64.deb";
-      hash = "sha256-R//1Ukfaf/punAzTOscSFLWcwzlJk0+e9Eia4CU7MbU=";
+      hash = "sha256-vzCrBofMKuPGiQXWqLIDxk/822YgIejfxoi+oJS16Yk=";
     };
     aarch64-darwin = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-darwin-arm64.dmg";
-      hash = "sha256-b3y0VuALeEnhnxBxwF0trWTYLbfpUOBWoBjdiTS/fHA=";
+      hash = "sha256-OspWidvc/9rsHzpNvXZU+QM2ZLeblb0LUoxrFoZgiQI=";
     };
   };
 
