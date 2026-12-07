@@ -17,14 +17,18 @@ stdenv.mkDerivation {
     repo = "uradvd";
     rev = "1e64364d323acb8c71285a6fb85d384334e7007d";
     deepClone = true;
-    hash = "sha256-+MDhBuCPJ/dcKw4/z4PnXXGoNomIz/0QI32XfLR6fK0=";
+    leaveDotGit = false;
+    hash = "sha256-/FgXd6CxOa/YAvRmGq/hVrTwYl6CSUAUmS1olaFgYn0=";
+    postCheckout = ''
+      make -C"$out" version | grep "Version: " | sed 's/Version: //p' | tee "$out"/VERSION
+    '';
   };
 
   strictDeps = true;
 
-  nativeBuildInputs = [
-    gitMinimal
-  ];
+  preConfigure = ''
+    appendToVar makeFlags "VERSION=$(<VERSION)"
+  '';
 
   installPhase = ''
     runHook preInstall
