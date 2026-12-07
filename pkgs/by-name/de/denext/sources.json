@@ -1,0 +1,46 @@
+{
+  "version": "4.25.3",
+  "toolchainVersion": "3.0.0-denext.41",
+  "systems": {
+    "x86_64-linux": {
+      "denext": {
+        "url": "https://github.com/Brainwires/denext/releases/download/v4.25.3/denext-x86_64-unknown-linux-gnu.tar.gz",
+        "hash": "sha256-V3dikdSLiquAmkEXGT/8N/NQct7L8y6x4frJrPnwIT0="
+      },
+      "toolchain": {
+        "url": "https://github.com/Brainwires/deno/releases/download/denext-runtime-v3.0.0-denext.41/deno-cli-3.0.0-denext.41-x86_64-unknown-linux-gnu.zip",
+        "hash": "sha256-WzjHv7E2gZKDHEcogzAAMLg08fu0asGFc5xP361tnkU="
+      }
+    },
+    "aarch64-linux": {
+      "denext": {
+        "url": "https://github.com/Brainwires/denext/releases/download/v4.25.3/denext-aarch64-unknown-linux-gnu.tar.gz",
+        "hash": "sha256-b/quLLi1sX9pFlZW4A0l8v123qpYoT/L0dfuDfJXZ9Y="
+      },
+      "toolchain": {
+        "url": "https://github.com/Brainwires/deno/releases/download/denext-runtime-v3.0.0-denext.41/deno-cli-3.0.0-denext.41-aarch64-unknown-linux-gnu.zip",
+        "hash": "sha256-RhF8XRNFrrbpYhE2RADMrVIVxByWbAwzjrqB9rmeZY0="
+      }
+    },
+    "x86_64-darwin": {
+      "denext": {
+        "url": "https://github.com/Brainwires/denext/releases/download/v4.25.3/denext-x86_64-apple-darwin.tar.gz",
+        "hash": "sha256-TYwUL9DEkD+7nS6EiNry0vvrwgcOlmJot2/jqMHxnKU="
+      },
+      "toolchain": {
+        "url": "https://github.com/Brainwires/deno/releases/download/denext-runtime-v3.0.0-denext.41/deno-cli-3.0.0-denext.41-x86_64-apple-darwin.zip",
+        "hash": "sha256-wkBQfr6yosQc/MRUalejMN4XazUHKE5WNYycdt3UU9k="
+      }
+    },
+    "aarch64-darwin": {
+      "denext": {
+        "url": "https://github.com/Brainwires/denext/releases/download/v4.25.3/denext-aarch64-apple-darwin.tar.gz",
+        "hash": "sha256-L9CxwWdJkWGnLyX5EbOA6HdqLD0VAxpuTx3AlW6Gouw="
+      },
+      "toolchain": {
+        "url": "https://github.com/Brainwires/deno/releases/download/denext-runtime-v3.0.0-denext.41/deno-cli-3.0.0-denext.41-aarch64-apple-darwin.zip",
+        "hash": "sha256-3wWohutLzlCPYRD3rwYlNwS2uFnezXqPCWCYh4FRJQs="
+      }
+    }
+  }
+}
