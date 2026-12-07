@@ -14,19 +14,19 @@
 
 buildPythonPackage rec {
   pname = "py-svg-hush";
-  version = "0.3.0";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jams2";
     repo = "py-svg-hush";
     tag = "v${version}";
-    hash = "sha256-UlPB746UyIexiOp/YSrf4yIF1BvegXv0Hk84k1m34LU=";
+    hash = "sha256-KGpldZGAXC/gKsDOQhdKCCJKVaj4i1xKpd10E83Jaxo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-+uanZUeCdchcD/GU9Y61//TdzPQizWrEqyzNMoA8Gis=";
+    hash = "sha256-cAEMqYXVxQEIrBIAmHT8n7RFeGyTT52IZFsgr/d6Jdc=";
   };
 
   build-system = [
