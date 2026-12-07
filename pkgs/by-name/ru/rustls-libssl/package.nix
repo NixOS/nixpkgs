@@ -10,18 +10,17 @@
 }:
 
 let
-  version = "0.2.1";
   target = stdenv.hostPlatform.rust.rustcTargetSpec;
   libExt = stdenv.hostPlatform.extensions.sharedLibrary;
 in
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustls-libssl";
-  inherit version;
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "rustls";
     repo = "rustls-openssl-compat";
-    rev = "v/${version}";
+    tag = "v/${finalAttrs.version}";
     hash = "sha256-/QSFrkFVSRBmpXHc80dJFnYwvVYceAFnoCtmAGtnmqo=";
   };
 
@@ -88,4 +87,4 @@ rustPlatform.buildRustPackage {
       cpu
     ];
   };
-}
+})
