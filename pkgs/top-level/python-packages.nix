@@ -9441,6 +9441,8 @@ self: super: with self; {
 
   kvf = callPackage ../development/python-modules/kvf { };
 
+  kyber-py = callPackage ../development/python-modules/kyber-py { };
+
   l18n = callPackage ../development/python-modules/l18n { };
 
   la-panic = callPackage ../development/python-modules/la-panic { };
