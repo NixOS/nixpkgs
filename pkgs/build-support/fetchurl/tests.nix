@@ -106,14 +106,14 @@ in
       headerValue = "Test '\" <- These are some quotes";
     in
     testers.invalidateFetcherByDrvHash fetchurl {
-      url = "https://httpbin.org/headers";
+      url = "https://httpbin.dev/headers";
       sha256 = builtins.hashString "sha256" (headerValue + "\n");
       curlOptsList = [
         "-H"
         "Hello: ${headerValue}"
       ];
       postFetch = ''
-        ${jq}/bin/jq -r '.headers.Hello' $out | ${moreutils}/bin/sponge $out
+        ${jq}/bin/jq -r '.headers.Hello.[0]' $out | ${moreutils}/bin/sponge $out
       '';
     };
 
