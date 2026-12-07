@@ -3109,5 +3109,11 @@
   ],
   "module-services-falco-best-practices": [
     "index.html#module-services-falco-best-practices"
+  ],
+  "module-boot-tmpfiles-backends": [
+    "index.html#module-boot-tmpfiles-backends"
+  ],
+  "module-boot-tmpfiles-backends-examples": [
+    "index.html#module-boot-tmpfiles-backends-examples"
   ]
 }
