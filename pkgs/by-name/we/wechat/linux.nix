@@ -170,6 +170,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   preFixup = ''
     mkdir -p "$out/bin"
 
+    # Force LC_NUMERIC=C so WeChat's bundled Skia SVG parser (strtod) works under decimal-comma locales.
     makeShellWrapper "$out/opt/wechat/wechat" "$out/bin/wechat" \
       "''${gappsWrapperArgs[@]}" \
       --suffix PATH : "${
@@ -185,6 +186,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --set XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb" \
       --set XLOCALEDIR "${libx11}/share/X11/locale" \
       --set-default QT_AUTO_SCREEN_SCALE_FACTOR 1 \
+      --set LC_NUMERIC C \
       --run '
         if [ -z "''${QT_QPA_PLATFORM:-}" ]; then
           if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = wayland ]; then
