@@ -79,7 +79,10 @@ in
       mingwGccs = with pkgsCross; [ mingw-msvcrt-x86_64.buildPackages.gcc ];
       monos = [ mono ];
       configureFlags =
-        if pkgs.stdenv.hostPlatform.isAarch64 then [ "--enable-archs=aarch64" ] else [ "--enable-win64" ];
+        if pkgs.stdenv.hostPlatform.isAarch64 then
+          [ "--enable-archs=arm64ec,aarch64" ]
+        else
+          [ "--enable-win64" ];
       platforms = [
         "x86_64-linux"
         "aarch64-linux"
@@ -134,7 +137,7 @@ in
       monos = [ mono ];
       configureFlags =
         if pkgs.stdenv.hostPlatform.isAarch64 then
-          [ "--enable-archs=aarch64,x86_64,i386" ]
+          [ "--enable-archs=arm64ec,aarch64,x86_64,i386" ]
         else
           [ "--enable-archs=x86_64,i386" ];
       platforms = [
