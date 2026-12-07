@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  buildPackages,
   pkgArches,
   makeSetupHook,
   pname,
@@ -288,6 +289,13 @@ stdenv.mkDerivation (
         "--without-x"
       ]
       ++ lib.optionals smartcardSupport [ "--with-pcsclite" ];
+
+    preConfigure =
+      # Using `strip` from GNU binutils breaks ARM64EC binaries when they are stripped. Use `strip` from LLVM instead.
+      lib.optionalString (stdenv.hostPlatform.isAarch64 && stdenv.cc.bintools.isGNU) ''
+        export STRIP=${lib.getExe' buildPackages.llvmPackages.bintools "strip"};
+        appendToVar configureFlags "STRIP=$STRIP"
+      '';
 
     # Wine locates a lot of libraries dynamically through dlopen().  Add
     # them to the RPATH so that the user doesn't have to set them in
