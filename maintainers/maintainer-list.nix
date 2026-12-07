@@ -21663,6 +21663,11 @@
     githubId = 486025;
     name = "Danny Solivan";
   };
+  nightness = {
+    name = "Josh Guyette";
+    github = "nightness";
+    githubId = 28668902;
+  };
   nikhilmaddirala = {
     name = "Nikhil Maddirala";
     github = "nikhilmaddirala";
