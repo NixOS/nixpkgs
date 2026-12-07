@@ -89,14 +89,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "snowflake-cli";
-  version = "3.33.0";
+  version = "3.35.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "snowflakedb";
     repo = "snowflake-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9E/TYnCC3+1hsZvkN4ceL+N/xmvJoWv3OJJc+G3tPPM=";
+    hash = "sha256-oY01bxaxT4WbZDl1PCHBPzdvKYVPUKK/TdsdJcm/eYg=";
   };
 
   build-system = with python3Packages; [
@@ -210,6 +210,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # Upstream release tooling
     "tests/packaging"
     "tests/test_assemble_channel.py"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Darwin's file system is case-sensitive which, ironically, breaks this test
+    "tests/dbt/test_exclusions.py::test_gitignore_matches_git[case-sensitive]"
   ];
 
   pythonRelaxDeps = true;
