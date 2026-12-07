@@ -252,6 +252,43 @@ builtins.intersectAttrs super {
     '';
   }) super.cuda;
 
+  # Setup.hs builds cbits/ with CMake, which would download CPM and cuCollections; use cuco
+  # from cudaPackages instead. Needs the CUDA build of libtorch, and a GPU for the tests.
+  hasktorch-CudaHashMap =
+    overrideCabal
+      (drv: {
+        postPatch = (drv.postPatch or "") + ''
+          substituteInPlace cbits/CMakeLists.txt \
+            --replace-fail 'include("''${CMAKE_CURRENT_SOURCE_DIR}/cmake/CPM.cmake")' 'find_package(cuco REQUIRED)' \
+            --replace-fail 'CPMAddPackage(' 'set(cucollections_unused' \
+            --replace-fail '"70;75;80;86;89;90"' '"${pkgs.cudaPackages.flags.cmakeCudaArchitecturesString}"'
+        '';
+        buildTools = (drv.buildTools or [ ]) ++ [
+          pkgs.cmake
+          pkgs.cudaPackages.cuda_nvcc
+          pkgs.autoAddDriverRunpath
+        ];
+        extraLibraries = (drv.extraLibraries or [ ]) ++ [
+          pkgs.cudaPackages.cuco
+          pkgs.cudaPackages.cccl
+        ];
+        configureFlags = (drv.configureFlags or [ ]) ++ [
+          "--extra-lib-dirs=${pkgs.cudaPackages.cuda_cudart}/lib/stubs"
+        ];
+        preConfigure = (drv.preConfigure or "") + ''
+          export LIBTORCH_HOME=${lib.getDev pkgs.libtorch-bin}
+        '';
+        doCheck = false;
+        broken = !pkgs.config.cudaSupport;
+      })
+      (
+        super.hasktorch-CudaHashMap.override {
+          cuda = pkgs.cudaPackages.cuda_cudart;
+          cudart = pkgs.cudaPackages.cuda_cudart;
+          nvrtc = pkgs.cudaPackages.cuda_nvrtc;
+        }
+      );
+
   # Compiles some C or C++ source which requires these headers
   VulkanMemoryAllocator = addExtraLibrary pkgs.vulkan-headers super.VulkanMemoryAllocator;
   vulkan-utils = addExtraLibrary pkgs.vulkan-headers super.vulkan-utils;
