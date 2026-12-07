@@ -5518,12 +5518,12 @@ final: prev: {
 
   dropbar-nvim = buildVimPlugin {
     pname = "dropbar.nvim";
-    version = "14.2.1-unstable-2026-11-15";
+    version = "14.3.0";
     src = fetchFromGitHub {
       owner = "Bekaboo";
       repo = "dropbar.nvim";
-      rev = "75df03973f3a06a85300bc8ca1f9f68e935cb78e";
-      hash = "sha256-QGTSQnV1iVyuy6n1bRGO6HqE6ucEd8VD5SmLLBoHotI=";
+      tag = "v14.3.0";
+      hash = "sha256-1j+92MuUmtXyE6zpxe7nRf9CMeJ9oedy7XUzcOmojaU=";
     };
     meta.homepage = "https://github.com/Bekaboo/dropbar.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
