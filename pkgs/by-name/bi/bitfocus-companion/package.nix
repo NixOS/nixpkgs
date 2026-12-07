@@ -40,7 +40,7 @@ in
 
 stdenv.mkDerivation rec {
   pname = "bitfocus-companion";
-  version = "5.1.3";
+  version = "5.1.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -49,14 +49,14 @@ stdenv.mkDerivation rec {
     owner = "bitfocus";
     repo = "companion";
     tag = "v${version}";
-    hash = "sha256-drg4hvKL2yB+kg4BjOo7yg38UgOE0gUupMee4PAQD2w=";
+    hash = "sha256-MOlSAO5A38UXSr9ZIUEBPhaZOBCGgs1PlAvi5S95eSs=";
   };
 
   passthru.updateScript = nix-update-script { };
 
   postPatch = ''
     # patch out git calls to generate version strings.
-    substituteInPlace tools/lib.mts --replace-fail "return await fcn()" "return \"v${version}\" as unknown as T"
+    substituteInPlace tools/lib.mts --replace-fail "return await fcn()" "return \"${version}\" as unknown as T"
 
     # remove yarn config options which require network access at install time
     printf "nodeLinker: node-modules\nenableScripts: false\n" > .yarnrc.yml
@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit src missingHashes;
-    hash = "sha256-tUSNx846Lc3Gjgd+mgUfWFmsYgbnrDtd2aW1d2VhcUk=";
+    hash = "sha256-XqplNcR/if+lsAJai9AGTMfcrvxH5AAAsAwbQP/Hqa8=";
   };
 
   env = {
