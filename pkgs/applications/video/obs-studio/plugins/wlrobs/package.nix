@@ -8,11 +8,15 @@
   wayland,
   obs-studio,
   libx11,
+  writeShellScript,
+  mercurial,
+  common-updater-scripts,
+  coreutils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wlrobs";
-  version = "unstable-2024-12-24";
+  version = "1.2-unstable-2026-08-16";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -21,8 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     vc = "hg";
     owner = "~scoopta";
     repo = "wlrobs";
-    rev = "b8668b4d6d6d33e3de86ce3fa4331249bc0abc8b";
-    hash = "sha256-gqGnDrfID5hTcpX3EkSGg4yDwa/ZKCQCqJ3feq44I1I=";
+    rev = "dfb08ebd23651abac8bd4aa179f1295ad3bc4fd5";
+    hash = "sha256-cgP3APnH0ijAYI9QE0OTLEDjKTQD3nl0dSYfGrixuPg=";
   };
 
   nativeBuildInputs = [
@@ -35,6 +39,27 @@ stdenv.mkDerivation (finalAttrs: {
     obs-studio
     libx11
   ];
+
+  passthru.updateScript = writeShellScript "update-wlrobs" ''
+    set -euo pipefail
+    export PATH=${
+      lib.makeBinPath [
+        mercurial
+        common-updater-scripts
+        coreutils
+      ]
+    }
+
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+
+    hg clone --noupdate --quiet ${finalAttrs.meta.homepage} "$tmp/repo"
+    rev=$(hg log -R "$tmp/repo" -r default -T '{node}')
+    date=$(hg log -R "$tmp/repo" -r default -T '{date|shortdate}')
+    tag=$(hg log -R "$tmp/repo" -r default -T '{latesttag}')
+
+    update-source-version "''${UPDATE_NIX_ATTR_PATH:-obs-studio-plugins.wlrobs}" "''${tag#v}-unstable-$date" --rev="$rev"
+  '';
 
   meta = {
     description = "Obs-studio plugin that allows you to screen capture on wlroots based wayland compositors";
