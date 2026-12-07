@@ -6,14 +6,14 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "loco";
-  version = "1.2.0";
+  version = "1.4.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-w82GwVnsmIwwiNcGA4RBu8lWzu6ZOn2VX7GlxUCAKVQ=";
+    hash = "sha256-ONXhvJMezkUjJovay7bsnv6MH5Y8O4olaWtJlDbPag8=";
   };
 
-  cargoHash = "sha256-ncHHwvGgDF2t1oE+uHfP0zyB9NBZMO4wtJZajeaxur0=";
+  cargoHash = "sha256-+JVbqToDdIvxio2j9lqep6YMJGh9KVC5jC+AlyhpNuU=";
 
   #Skip trycmd integration tests
   checkFlags = [
