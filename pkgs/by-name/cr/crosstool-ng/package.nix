@@ -20,11 +20,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "crosstool-ng";
-  version = "1.28.0";
+  version = "1.29.0";
 
   src = fetchurl {
     url = "https://github.com/crosstool-ng/crosstool-ng/releases/download/crosstool-ng-${finalAttrs.version}/crosstool-ng-${finalAttrs.version}.tar.xz";
-    hash = "sha256-V1DimivaXNjWeQBZJXaxZwoZh6Tc1eT2vq4JE4ofVpk=";
+    hash = "sha256-Hgxe/PKvZ0mTt0oXg/54cnyNNLUA66sH6xuwpFyPzIc=";
   };
 
   nativeBuildInputs = [
