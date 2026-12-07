@@ -4017,12 +4017,12 @@ final: prev: {
 
   confetti-vim-syntax = buildVimPlugin {
     pname = "confetti-vim-syntax";
-    version = "0.1.1";
+    version = "0.2.0";
     src = fetchFromGitHub {
       owner = "unclechu";
       repo = "confetti-vim-syntax";
-      tag = "v0.1.1";
-      hash = "sha256-WVciS1f8c1RYODH+EQQQcWDR/qSWJjJg6UwH3vuDIxg=";
+      tag = "v0.2.0";
+      hash = "sha256-IzBxk3maWB9Gx6Knm28ErX6NgS8jpZuAALlNwlw4gcI=";
     };
     meta.homepage = "https://github.com/unclechu/confetti-vim-syntax/";
     meta.license = getLicenseFromSpdxId "Unlicense";
