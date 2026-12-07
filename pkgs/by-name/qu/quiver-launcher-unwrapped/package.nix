@@ -23,7 +23,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "quiver-launcher-unwrapped";
-  version = "4.2.0";
+  version = "4.2.1";
 
   __structuredAttrs = true;
 
@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tgeorgiadis";
     repo = "quiver-launcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HVyRBax5pBtlPDMalp8lNfxNIwrSd469NbAnrS5Y8X4=";
+    hash = "sha256-ss+xJzFCZuAfe+4Hu0yEGW4T+3fc/7BO8Q03bPPHcbc=";
   };
 
   nativeBuildInputs = [
@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-sQYIy5VxgJBfQPnOfXXBodlYuIJzMfsB3GpOgH9nuIU=";
+  cargoHash = "sha256-is7HvnctRkEGlqNFswb/zSoguVl/6JuCUCQU4lrW73Q=";
 
   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip=install::tests::installs_the_app_in_a_real_disk_image"
