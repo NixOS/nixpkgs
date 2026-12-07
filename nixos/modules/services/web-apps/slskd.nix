@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  utils,
   ...
 }:
 
@@ -306,7 +307,7 @@ in
           ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config ${configurationYaml}";
           Restart = "on-failure";
           ReadOnlyPaths = map (
-            d: builtins.elemAt (builtins.split "[^/]*(/.+)" d) 1
+            d: utils.escapeSystemdExecArg (builtins.head (builtins.match "[^/]*(/.+)" d))
           ) cfg.settings.shares.directories;
           ReadWritePaths =
             (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
