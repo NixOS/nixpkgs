@@ -444,8 +444,12 @@ export default async ({
       // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
       const updatePackagePattern =
         /^(?<!nixos\/)\S+: [\w.-]*\d[\w.-]* (->|→) [\w.-]*\d[\w.-]*$/
-      const commitsIndicateUpdate = commitSubjects.some((msg) =>
-        updatePackagePattern.test(msg),
+      const commitsIndicateUpdate = commitSubjects.some(
+        (msg) =>
+          // Prevent ReDOS by only testing subjects that are a semi-reasonable length.
+          // People shouldn't write subjects longer than 200 characters;
+          // if they do, they can live without the label.
+          msg.length <= 200 && updatePackagePattern.test(msg),
       )
       evalLabels['8.has: package (update)'] = commitsIndicateUpdate
 

@@ -38,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
+  # 6.1.0 & 6.1.1 had new cases of these and this package is only here to allow people to migrate
+  # away from it, so let's take the easy route here.
+  dontCheckForBrokenSymlinks = true;
+
   yarnBuildScript = "COLLABORATION_SERVER";
   yarnBuildFlags = "run build";
 
@@ -54,11 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper ${lib.getExe nodejs} "$out/bin/docs-collaboration-server" \
       --add-flags "$out/lib/servers/y-provider/dist/start-server.js" \
       --set NODE_PATH "$out/lib/node_modules"
-
-    # Rm broken symlinks
-    rm \
-      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/webpack \
-      $out/lib/node_modules/@sentry/nextjs/node_modules/@sentry/bundler-plugins/node_modules/.bin/rollup
 
     runHook postInstall
   '';

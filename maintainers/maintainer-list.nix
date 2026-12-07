@@ -4242,6 +4242,12 @@
     githubId = 144260188;
     matrix = "@boralg:matrix.org";
   };
+  borgvall = {
+    email = "joroehl@gmx.de";
+    github = "Borgvall";
+    githubId = 1449771;
+    name = "Johannes Röhl";
+  };
   borisbabic = {
     email = "boris.ivan.babic@gmail.com";
     github = "borisbabic";
@@ -6620,6 +6626,12 @@
     github = "danielfullmer";
     githubId = 1298344;
     name = "Daniel Fullmer";
+  };
+  daniellaing = {
+    email = "daniel@daniellaing.com";
+    github = "daniellaing";
+    githubId = 60107449;
+    name = "Daniel Laing";
   };
   danielrolls = {
     email = "daniel.rolls.27@googlemail.com";

@@ -156,7 +156,7 @@ let
       force,
       prefix ? "",
     }:
-    lib.nameValuePair "zfs-import-${pool}" {
+    {
       description = "Import ZFS pool \"${pool}\"";
       wants = lib.optional (config.boot.initrd.clevis.useTang) "network-online.target";
       after = [
@@ -175,10 +175,6 @@ let
         "zfs-import.target"
       ];
       conflicts = [ "shutdown.target" ];
-      # restarting has no effect, but tears down .mount units needlessly, which
-      # can propagate into .scope units which subsequently logs out users and
-      # disrupts desktop session
-      restartIfChanged = false;
       unitConfig = {
         DefaultDependencies = "no";
       };
@@ -745,12 +741,12 @@ in
           services = lib.listToAttrs (
             map (
               pool:
-              createImportService {
+              lib.nameValuePair "zfs-import-${pool}" (createImportService {
                 inherit pool;
                 systemd = config.boot.initrd.systemd.package;
                 force = cfgZfs.forceImportRoot;
                 prefix = "/sysroot";
-              }
+              })
             ) rootPools
           );
           targets.zfs-import.wantedBy = [ "zfs.target" ];
@@ -858,11 +854,19 @@ in
         let
           createImportService' =
             pool:
-            createImportService {
-              inherit pool;
-              systemd = config.systemd.package;
-              force = cfgZfs.forceImportAll;
-            };
+            lib.nameValuePair "zfs-import-${pool}" (
+              createImportService {
+                inherit pool;
+                systemd = config.systemd.package;
+                force = cfgZfs.forceImportAll;
+              }
+              // {
+                # restarting has no effect, but tears down .mount units needlessly, which
+                # can propagate into .scope units which subsequently logs out users and
+                # disrupts desktop session
+                restartIfChanged = false;
+              }
+            );
 
           # This forces a sync of any ZFS pools prior to poweroff, even if they're set
           # to sync=disabled.
