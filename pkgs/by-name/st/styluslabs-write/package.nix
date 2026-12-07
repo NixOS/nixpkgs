@@ -20,13 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "styluslabs";
     repo = "Write";
     rev = "0924f8fb7b9b211b7309b8324e1aef2950df1c6a";
-    hash = "sha256-aSgBcNRFGSoZlKCAX/uHvByPIkiXYKmBGR4j0k+eabs=";
+    hash = "sha256-m0Z4UI5J2ZOLx/VP/mjbVL4iJNOmHBOTdxi6PkwYo9I=";
     fetchSubmodules = true;
     deepClone = true;
     postFetch = ''
       git --git-dir=$out/.git rev-parse --short HEAD > $out/GITREV
       git --git-dir=$out/.git rev-list --count HEAD > $out/GITCOUNT
-      rm -rf $out/.git
+      find "$out" -name .git -prune -exec rm -rf {} \+
     '';
   };
 
