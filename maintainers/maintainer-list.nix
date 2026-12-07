@@ -15917,6 +15917,12 @@
     github = "krzaczek";
     githubId = 5773701;
   };
+  ksio2124 = {
+    name = "Jack Z.";
+    email = "jack@ksio2124.com";
+    github = "ksio2124";
+    githubId = 59294963;
+  };
   ktechmidas = {
     email = "daniel@ktechmidas.net";
     github = "ktechmidas";
