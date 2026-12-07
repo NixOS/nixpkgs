@@ -207,6 +207,46 @@ let
         client.wait_until_succeeds("ping -c 1 fd00:1234:5678:1::23")
       '';
     };
+    lateDevice = {
+      name = "lateDevice";
+      nodes.client = clientConfig {
+        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
+        boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
+        systemd.services.load-nic = {
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig.Type = "oneshot";
+          script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
+        };
+        networking.networkmanager.ensureProfiles.profiles.default = {
+          connection.wait-device-timeout = 30000;
+          ipv4.method = "manual";
+          ipv4.addresses = "192.168.1.42/24";
+        };
+        systemd.services.after-network-online = {
+          wantedBy = [ "multi-user.target" ];
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+          };
+          script = "${pkgs.iproute2}/bin/ip addr show dev eth1 | grep -q 192.168.1.42";
+        };
+      };
+      testScript = ''
+        client.wait_for_unit("multi-user.target")
+
+        with subtest("network-online.target waits for the late device of a declarative profile"):
+            client.succeed("systemctl is-active after-network-online.service")
+
+        with subtest("Profiles are reloaded when NetworkManager is already running"):
+            client.succeed("rm /run/NetworkManager/system-connections/default.nmconnection")
+            client.succeed("nmcli connection reload")
+            client.fail("nmcli connection show default")
+            client.succeed("systemctl restart NetworkManager-ensure-profiles.service")
+            client.succeed("nmcli connection show default")
+      '';
+    };
     eap =
       let
         toBase64Blob =
