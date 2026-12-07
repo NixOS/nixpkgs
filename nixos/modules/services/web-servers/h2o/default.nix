@@ -180,6 +180,13 @@ let
                       min-version = builtins.head recs.tls_versions;
                       cipher-preference = "server";
                       "cipher-suite-tls1.3" = recs.ciphersuites;
+                      "key-exchange-tls1.3" =
+                        let
+                          # some keys in the guidelines don’t match names used
+                          # by the OpenSSL + H2O combo
+                          rename = crv: if crv == "prime256v1" then "secp256r1" else crv;
+                        in
+                        map rename recs.tls_curves;
                     }
                     // lib.optionalAttrs (recs.ciphers.openssl != [ ]) {
                       cipher-suite = lib.concatStringsSep ":" recs.ciphers.openssl;
