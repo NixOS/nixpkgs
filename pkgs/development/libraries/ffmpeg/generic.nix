@@ -92,8 +92,6 @@
   withFrei0r ? withFullDeps && withGPL, # frei0r video filtering
   withFribidi ? withHeadlessDeps, # Needed for drawtext filter
   withGme ? withFullDeps, # Game Music Emulator
-  withGmp ? withHeadlessDeps && withVersion3, # rtmp(t)e support
-  withGnutls ? withHeadlessDeps,
   withGsm ? withFullDeps, # GSM de/encoder
   withHarfbuzz ? withHeadlessDeps && lib.versionAtLeast version "6.1", # Needed for drawtext filter
   withIconv ? withHeadlessDeps,
@@ -128,6 +126,7 @@
   withOpenh264 ? withFullDeps, # H.264/AVC encoder
   withOpenjpeg ? withHeadlessDeps, # JPEG 2000 de/encoder
   withOpenmpt ? withHeadlessDeps, # Tracked music files decoder
+  withOpenssl ? withHeadlessDeps, # rtmp(t)e and https support
   withOpus ? withHeadlessDeps, # Opus de/encoder
   withPlacebo ? withFullDeps && !stdenv.hostPlatform.isDarwin, # libplacebo video processing library
   withPulse ? withSmallDeps && stdenv.hostPlatform.isLinux, # Pulseaudio input support
@@ -273,8 +272,7 @@
   frei0r,
   fribidi,
   game-music-emu,
-  gmp,
-  gnutls,
+  openssl,
   gsm,
   harfbuzz,
   intel-media-sdk,
@@ -674,9 +672,8 @@ stdenv.mkDerivation (
       (enableFeature withFrei0r "frei0r")
       (enableFeature withFribidi "libfribidi")
       (enableFeature withGme "libgme")
-      (enableFeature withGmp "gmp")
-      (enableFeature withGnutls "gnutls")
       (enableFeature withGsm "libgsm")
+      (enableFeature withOpenssl "openssl")
     ]
     ++ optionals (versionAtLeast version "6.1") [
       (enableFeature withHarfbuzz "libharfbuzz")
@@ -933,8 +930,6 @@ stdenv.mkDerivation (
       ++ optionals withFrei0r [ frei0r ]
       ++ optionals withFribidi [ fribidi ]
       ++ optionals withGme [ game-music-emu ]
-      ++ optionals withGmp [ gmp ]
-      ++ optionals withGnutls [ gnutls ]
       ++ optionals withGsm [ gsm ]
       ++ optionals withHarfbuzz [ harfbuzz ]
       ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
@@ -972,6 +967,7 @@ stdenv.mkDerivation (
       ++ optionals withOpenh264 [ openh264 ]
       ++ optionals withOpenjpeg [ openjpeg ]
       ++ optionals withOpenmpt [ libopenmpt ]
+      ++ optionals withOpenssl [ openssl ]
       ++ optionals withOpus [ libopus ]
       ++ optionals withPlacebo [
         (if (lib.versionAtLeast version "6.1") then libplacebo else libplacebo_5)
