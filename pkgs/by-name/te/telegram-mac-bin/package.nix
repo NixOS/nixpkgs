@@ -25,25 +25,25 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-passthru.updateScript = writeScript "update-telegram-mac" ''
-  #!/usr/bin/env nix-shell
-  #!nix-shell -i bash -p curl common-updater-scripts libxml2
+  passthru.updateScript = writeScript "update-telegram-mac" ''
+    #!/usr/bin/env nix-shell
+    #!nix-shell -i bash -p curl common-updater-scripts libxml2
 
-  set -euo pipefail
+    set -euo pipefail
 
-  xml_data=$(curl -fsSL https://osx.telegram.org/updates/versions.xml)
+    xml_data=$(curl -fsSL https://osx.telegram.org/updates/versions.xml)
 
-  version=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@*[local-name()='version'])" -)
-  short_version=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@*[local-name()='shortVersionString'])" -)
-  url=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@url)" -)
+    version=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@*[local-name()='version'])" -)
+    short_version=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@*[local-name()='shortVersionString'])" -)
+    url=$(echo "$xml_data" | xmllint --xpath "string(//channel/item[1]/enclosure/@url)" -)
 
-  new_version="$short_version.$version"
+    new_version="$short_version.$version"
 
-  hash=$(nix-prefetch-url --unpack --name source "$url")
-  sri_hash=$(nix hash to-sri --type sha256 "$hash")
+    hash=$(nix-prefetch-url --unpack --name source "$url")
+    sri_hash=$(nix hash to-sri --type sha256 "$hash")
 
-  update-source-version ${finalAttrs.pname} "$new_version" "$sri_hash"
-'';
+    update-source-version ${finalAttrs.pname} "$new_version" "$sri_hash"
+  '';
 
   meta = {
     description = "Telegram for macOS";
