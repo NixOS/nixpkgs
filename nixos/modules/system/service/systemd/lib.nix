@@ -1,8 +1,8 @@
 # Functions for using modular services with systemd.
 #
 # Callers:
-# - ./system.nix: `system.services`, system units
-# - ./user.nix: `system.userServices`, user units
+# - `./system.nix`: `system.services`, system units
+# - `./user.nix`: `system.userServices` and `users.users.<name>.services`, user units
 { lib }:
 
 let

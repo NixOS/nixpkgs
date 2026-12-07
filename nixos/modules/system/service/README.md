@@ -45,7 +45,7 @@ Many services implement automatic reloading or reloading on e.g. `SIGUSR1`, but 
 
 - **Portable base**: The `configData` interface is declared in `lib/services/config-data.nix`, making it available to all service manager implementations.
 
-- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`, and `systemd/user.nix` maps them to `/etc/user-services/` for `system.userServices`.
+- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`, and `systemd/user.nix` maps them to `/etc/user-services/` for `system.userServices`, or to `etc/xdg/user-services/` in the profile of the user for `users.users.<user>.services`.
 
 - **Path computation**: `systemd/config-data-path.nix` recursively computes unique paths for services and sub-services (e.g., `/etc/system-services/webserver/` vs `/etc/system-services/webserver-api/`).
   It is an `importApply` style module: a function that takes the base path, such as `/etc/system-services`, and returns the module.

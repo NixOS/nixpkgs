@@ -21,6 +21,7 @@ NixOS provides these options into which such modules can be plugged:
 
 - `system.services.<name>`: systemd system services.
 - `system.userServices.<name>`: systemd user services. The user manager of each user loads them.
+- `users.users.<user>.services.<name>`: systemd user services of one user. Only the user manager of that user loads them.
 
 Crucially, these options have the type [`attrsOf`] [`submodule`].
 The name of the service is the attribute name corresponding to `attrsOf`.
