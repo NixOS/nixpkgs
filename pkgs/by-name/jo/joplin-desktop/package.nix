@@ -13,7 +13,7 @@
   cairo,
   pixman,
   libsecret,
-  electron,
+  electron_43,
   xcbuild,
   buildPackages,
   callPackage,
@@ -27,6 +27,10 @@
 
 let
   yarn-berry = yarn-berry_4;
+
+  # The `clipboard` module is inaccessible starting from Electron 44:
+  # https://github.com/laurent22/joplin/issues/17288
+  electron = electron_43;
 
   releaseData = lib.importJSON ./release-data.json;
 in
