@@ -333,6 +333,13 @@ with haskellLib;
   # https://codeberg.org/fgaz/changelog-d/pulls/27
   changelog-d = doJailbreak super.changelog-d;
 
+  # 2026-12-07: Allow clash-prelude 1.10, GHC 9.12 and the current typelits plugins
+  # https://github.com/kleinreact/clash-finite/pull/1
+  clash-finite = appendPatch (fetchpatch {
+    url = "https://github.com/kleinreact/clash-finite/commit/9adee8bcb1c0d16e855ee8b20c4da23e329193be.patch";
+    hash = "sha256-7QNYLNSeuz34TvXJ2D1l/xLxyX2eqJvG2qZ1AR1h2hc=";
+  }) super.clash-finite;
+
   # 2026-12-07: Allow clash-prelude 1.10 (unreleased upstream) and base 4.21
   # https://github.com/standardsemiconductor/ice40-prim/pull/16
   ice40-prim = appendPatches [
