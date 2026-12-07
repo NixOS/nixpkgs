@@ -11,6 +11,7 @@ let
   cfg = config.systemd.tmpfiles;
   initrdCfg = config.boot.initrd.systemd.tmpfiles;
   systemd = config.systemd.package;
+  enabled = config.boot.tmpfiles.systemd.enable;
 
   attrsWith' =
     placeholder: elemType:
@@ -147,7 +148,17 @@ let
   mkRuleFileContent = paths: concatStrings (pathsToRules paths);
 in
 {
+  meta.doc = ../tmpfiles/tmpfiles.md;
   options = {
+    boot.tmpfiles.systemd.enable = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether to enable systemd-tmpfiles for managing volatile and temporary
+        files and directories.
+      '';
+    };
+
     systemd.tmpfiles.rules = mkOption {
       type = types.listOf types.str;
       default = [ ];
@@ -229,7 +240,7 @@ in
         ) cfg.settings
       ));
 
-    systemd.additionalUpstreamSystemUnits = [
+    systemd.additionalUpstreamSystemUnits = optionals enabled [
       "systemd-tmpfiles-clean.service"
       "systemd-tmpfiles-clean.timer"
       "systemd-tmpfiles-setup-dev-early.service"
@@ -237,7 +248,7 @@ in
       "systemd-tmpfiles-setup.service"
     ];
 
-    systemd.additionalUpstreamUserUnits = [
+    systemd.additionalUpstreamUserUnits = optionals enabled [
       "systemd-tmpfiles-clean.service"
       "systemd-tmpfiles-clean.timer"
       "systemd-tmpfiles-setup.service"
@@ -252,7 +263,7 @@ in
     # once at boot time.
     #
     # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
-    systemd.services."systemd-tmpfiles-resetup" = {
+    systemd.services."systemd-tmpfiles-resetup" = mkIf enabled {
       description = "Re-setup tmpfiles on a system that is already running.";
 
       requiredBy = [ "sysinit-reactivation.target" ];
@@ -273,7 +284,7 @@ in
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
+        ExecStart = "${systemd}/bin/systemd-tmpfiles --create --remove --exclude-prefix=/dev";
         SuccessExitStatus = "DATAERR CANTCREAT";
         ImportCredential = [
           "tmpfiles.*"
@@ -360,63 +371,64 @@ in
       "R! /etc/shadow.lock                   -    -    -    - -"
     ];
 
-    boot.initrd.systemd = {
-      additionalUpstreamUnits = [
-        "systemd-tmpfiles-setup-dev-early.service"
-        "systemd-tmpfiles-setup-dev.service"
-        "systemd-tmpfiles-setup.service"
-      ];
-
-      # override to exclude the prefix /sysroot, because it is not necessarily set up when the unit starts
-      services.systemd-tmpfiles-setup.serviceConfig = {
-        ExecStart = [
-          ""
-          "systemd-tmpfiles --create --remove --boot --exclude-prefix=/dev --exclude-prefix=/sysroot"
-        ];
-      };
-
-      # sets up files under the prefix /sysroot, after the hierarchy is available and before nixos activation
-      services.systemd-tmpfiles-setup-sysroot = {
-        description = "Create Volatile Files and Directories in the Real Root";
-        after = [ "initrd-fs.target" ];
-        before = [
-          "initrd.target"
-          "shutdown.target"
-          "initrd-switch-root.target"
-        ];
-        conflicts = [
-          "shutdown.target"
-          "initrd-switch-root.target"
-        ];
-        wantedBy = [ "initrd.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-          ExecStart = "systemd-tmpfiles --create --remove --boot --exclude-prefix=/dev --prefix=/sysroot";
-          SuccessExitStatus = [ "DATAERR CANTCREAT" ];
-          ImportCredential = [
-            "tmpfiles.*"
-            "login.motd"
-            "login.issue"
-            "network.hosts"
-            "ssh.authorized_keys.root"
-          ];
-        };
-        unitConfig = {
-          DefaultDependencies = false;
-          RefuseManualStop = true;
-        };
-
-      };
-
-      contents."/etc/tmpfiles.d" = mkIf (initrdCfg.settings != { }) {
-        source = pkgs.linkFarm "initrd-tmpfiles.d" (
+    boot.initrd.systemd = mkMerge [
+      (mkIf (initrdCfg.settings != { }) {
+        contents."/etc/tmpfiles.d".source = pkgs.linkFarm "initrd-tmpfiles.d" (
           mapAttrsToList (name: paths: {
             name = "${name}.conf";
             path = pkgs.writeText "${name}.conf" (mkRuleFileContent paths);
           }) initrdCfg.settings
         );
-      };
-    };
+      })
+
+      (mkIf enabled {
+        additionalUpstreamUnits = [
+          "systemd-tmpfiles-setup-dev-early.service"
+          "systemd-tmpfiles-setup-dev.service"
+          "systemd-tmpfiles-setup.service"
+        ];
+
+        # override to exclude the prefix /sysroot, because it is not necessarily set up when the unit starts
+        services.systemd-tmpfiles-setup.serviceConfig = {
+          ExecStart = [
+            ""
+            "${systemd}/bin/systemd-tmpfiles --create --remove --boot --exclude-prefix=/dev --exclude-prefix=/sysroot"
+          ];
+        };
+
+        # sets up files under the prefix /sysroot, after the hierarchy is available and before nixos activation
+        services.systemd-tmpfiles-setup-sysroot = {
+          description = "Create Volatile Files and Directories in the Real Root";
+          after = [ "initrd-fs.target" ];
+          before = [
+            "initrd.target"
+            "shutdown.target"
+            "initrd-switch-root.target"
+          ];
+          conflicts = [
+            "shutdown.target"
+            "initrd-switch-root.target"
+          ];
+          wantedBy = [ "initrd.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            ExecStart = "${systemd}/bin/systemd-tmpfiles --create --remove --boot --exclude-prefix=/dev --prefix=/sysroot";
+            SuccessExitStatus = [ "DATAERR CANTCREAT" ];
+            ImportCredential = [
+              "tmpfiles.*"
+              "login.motd"
+              "login.issue"
+              "network.hosts"
+              "ssh.authorized_keys.root"
+            ];
+          };
+          unitConfig = {
+            DefaultDependencies = false;
+            RefuseManualStop = true;
+          };
+        };
+      })
+    ];
   };
 }
