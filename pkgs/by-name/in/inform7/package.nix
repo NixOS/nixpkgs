@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/ganelson/inform/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.artistic2;
     mainProgram = "inform7";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.unix;
   };
 })
