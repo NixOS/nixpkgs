@@ -51,13 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
     clr
   ];
 
-  buildInputs = lib.optionals buildTests [
-    gtest
-    sqlite
-  ] ++ lib.optionals buildBenchmarks [
-    gbenchmark
-    rocrand
-  ];
+  buildInputs =
+    lib.optionals buildTests [
+      gtest
+      sqlite
+    ]
+    ++ lib.optionals buildBenchmarks [
+      gbenchmark
+      rocrand
+    ];
 
   cmakeFlags = [
     "-DHIP_ROOT_DIR=${clr}"
@@ -92,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.rocthrustTested = rocthrust.override{ buildTests = true; buildBenchmarks = true; };
+  passthru.tests.rocthrustTested = rocthrust.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "ROCm parallel algorithm library";

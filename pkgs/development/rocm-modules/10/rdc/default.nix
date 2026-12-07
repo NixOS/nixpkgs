@@ -20,7 +20,7 @@
   buildDocs ? true,
   buildTests ? false,
   # for tests
-  rdc
+  rdc,
 }:
 
 let
@@ -149,7 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.rdcTested = rdc.override{ buildTests = true; };
+  passthru.tests.rdcTested = rdc.override { buildTests = true; };
 
   meta = {
     description = "Simplifies administration and addresses infrastructure challenges in cluster and datacenter environments";

@@ -11,7 +11,7 @@
   buildTests ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
   # for test
-  hiprand
+  hiprand,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hiprandTested = hiprand.override{ buildTests = true; };
+  passthru.tests.hiprandTested = hiprand.override { buildTests = true; };
 
   meta = {
     description = "HIP wrapper for rocRAND and cuRAND";

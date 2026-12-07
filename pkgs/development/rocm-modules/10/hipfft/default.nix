@@ -119,7 +119,11 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hipfftTested = hipfft.override{ buildTests = true; buildBenchmarks = true; buildSamples = true; };
+  passthru.tests.hipfftTested = hipfft.override {
+    buildTests = true;
+    buildBenchmarks = true;
+    buildSamples = true;
+  };
 
   meta = {
     description = "FFT marshalling library";

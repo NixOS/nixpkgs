@@ -208,7 +208,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.migraphxTested = migraphx.override{ buildTests = true; buildDocs = false; };
+  passthru.tests.migraphxTested = migraphx.override {
+    buildTests = true;
+    buildDocs = false;
+  };
 
   meta = {
     description = "AMD's graph optimization engine";

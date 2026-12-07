@@ -181,7 +181,7 @@ let
       miopen = self.callPackage ./miopen {
         # boost > 1.90 may error: https://github.com/ROCm/rocm-libraries/issues/9620
         boost = boost179.override { enableStatic = true; };
-        frugally-deep = pkgs.frugally-deep.overrideAttrs(old: rec {
+        frugally-deep = pkgs.frugally-deep.overrideAttrs (old: rec {
           version = "0.15.31";
           src = pkgs.fetchFromGitHub {
             owner = "Dobiasd";
@@ -198,7 +198,7 @@ let
 
       rpp = self.callPackage ./rpp { };
 
-      rpp-hip = self.rpp.override{ useCPU = false; };
+      rpp-hip = self.rpp.override { useCPU = false; };
 
       rpp-cpu = self.rpp.override { useCPU = true; };
 
@@ -370,4 +370,3 @@ outer
     "gfx1201"
   ];
 }
-

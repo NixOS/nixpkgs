@@ -292,14 +292,15 @@ let
 in
 overrideLlvmPackagesRocm (s: {
   libllvm = (s.prev.libllvm.override { }).overrideAttrs (old: {
-    patches = [ ]
-    ++ old.patches
-    ++ [
-      ./perf-increase-namestring-size.patch
-      # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
-      # it was reverted as it's a pessimization for non-GPU archs, but this compiler
-      # is used mostly for amdgpu
-    ];
+    patches =
+      [ ]
+      ++ old.patches
+      ++ [
+        ./perf-increase-namestring-size.patch
+        # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
+        # it was reverted as it's a pessimization for non-GPU archs, but this compiler
+        # is used mostly for amdgpu
+      ];
     dontStrip = profilableStdenv;
     hardeningDisable = [ "all" ];
     nativeBuildInputs = old.nativeBuildInputs ++ [ removeReferencesTo ];
@@ -357,17 +358,18 @@ overrideLlvmPackagesRocm (s: {
         passthru = old.passthru // {
           inherit gcc-prefix;
         };
-        patches = [ ]
-        ++ old.patches
-        ++ [
-          # Never add FHS include paths
-          ./clang-bodge-ignore-systemwide-incls.diff
-          # Prevents builds timing out if a single compiler invocation is very slow but
-          # per-arch jobs are completing by ensuring there's terminal output
-          ./clang-log-jobs.diff
-          ./opt-offload-compress-on-by-default.patch
-          ./perf-shorten-gcclib-include-paths.patch
-        ];
+        patches =
+          [ ]
+          ++ old.patches
+          ++ [
+            # Never add FHS include paths
+            ./clang-bodge-ignore-systemwide-incls.diff
+            # Prevents builds timing out if a single compiler invocation is very slow but
+            # per-arch jobs are completing by ensuring there's terminal output
+            ./clang-log-jobs.diff
+            ./opt-offload-compress-on-by-default.patch
+            ./perf-shorten-gcclib-include-paths.patch
+          ];
         # ROCm 7.2 commits 4dda51261a6 "Replace hostexec with upstream rpc"
         # and 2ca1509d6d2 "Put the RTL, Back!", added CGEmitEmissaryExec.cpp which
         # includes ../../openmp/device/include/EmissaryIds.h, breaking
@@ -453,8 +455,7 @@ overrideLlvmPackagesRocm (s: {
       isGNU = false;
     };
   compiler-rt-libc = s.prev.compiler-rt-libc.overrideAttrs (old: {
-    patches = [ ]
-    ++ old.patches;
+    patches = [ ] ++ old.patches;
     meta = old.meta // llvmMeta;
   });
   compiler-rt = s.final.compiler-rt-libc;

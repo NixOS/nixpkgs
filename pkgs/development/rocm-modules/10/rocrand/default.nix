@@ -93,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.rocrandTested = rocrand.override{ buildTests = true; buildBenchmarks = true; };
+  passthru.tests.rocrandTested = rocrand.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "Generate pseudo-random and quasi-random numbers";

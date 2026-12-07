@@ -306,7 +306,10 @@ stdenv.mkDerivation (finalAttrs: {
   # so we have to support building an empty hipblaslt
   passthru.supportsTargetArches = supportsTargetArches;
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hipblasltTested = hipblaslt.override{ buildTests = true; buildSamples = true; };
+  passthru.tests.hipblasltTested = hipblaslt.override {
+    buildTests = true;
+    buildSamples = true;
+  };
   meta = {
     description = "Library that provides general matrix-matrix operations with a flexible API";
     homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipblaslt";

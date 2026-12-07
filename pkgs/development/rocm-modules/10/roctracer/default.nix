@@ -59,7 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     libbacktrace
     python3Packages.python
     python3Packages.cppheaderparser
-  ] ++ lib.optionals buildTests [
+  ]
+  ++ lib.optionals buildTests [
     llvm.clang-unwrapped
     llvm.llvm
   ];

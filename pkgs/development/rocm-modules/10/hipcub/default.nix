@@ -13,7 +13,7 @@
   buildBenchmarks ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
   # for tests
-  hipcub
+  hipcub,
 }:
 
 # CUB can also be used as a backend instead of rocPRIM.
@@ -92,7 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hipcubTested = hipcub.override{ buildTests = true; buildBenchmarks = true; };
+  passthru.tests.hipcubTested = hipcub.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "Thin wrapper library on top of rocPRIM or CUB";

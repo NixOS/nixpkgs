@@ -9,6 +9,9 @@ clangStdenv.mkDerivation rec {
   pname = "libdivide";
   version = "5.4.0";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = pkgs.fetchFromGitHub {
     owner = "ridiculousfish";
     repo = "libdivide";
@@ -29,4 +32,3 @@ clangStdenv.mkDerivation rec {
     maintainers = [ ];
   };
 }
-

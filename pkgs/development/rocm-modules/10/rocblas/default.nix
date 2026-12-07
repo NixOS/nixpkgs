@@ -33,7 +33,7 @@
   withHipBlasLt ? true,
   gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
   # for tests
-  rocblas
+  rocblas,
 }:
 
 let
@@ -186,7 +186,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     amdgpu_targets = gpuTargets';
     updateScript = rocmUpdateScript { inherit finalAttrs; };
-    tests.roblasTested = rocblas.override{ buildTests = true; buildBenchmarks = true; };
+    tests.roblasTested = rocblas.override {
+      buildTests = true;
+      buildBenchmarks = true;
+    };
   };
 
   enableParallelBuilding = true;

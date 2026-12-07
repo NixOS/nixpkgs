@@ -18,7 +18,6 @@
   gpuTargets ? (clr.localGpuTargets or [ ]),
 }:
 
-
 let
   rocm-path = symlinkJoin {
     name = "rocm-merged";

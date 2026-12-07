@@ -121,7 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hipsolverTested = hipsolver.override{ buildTests = true; buildBenchmarks = true; buildSamples = true; };
+  passthru.tests.hipsolverTested = hipsolver.override {
+    buildTests = true;
+    buildBenchmarks = true;
+    buildSamples = true;
+  };
 
   meta = {
     description = "ROCm SOLVER marshalling library";

@@ -14,11 +14,12 @@
 # only the last usage makes sense in nixpkgs
 let
   padVersion = version: lib.versions.pad 3 version;
-  buildVersion = version:
+  buildVersion =
+    version:
     let
       padIfSingle = s: if lib.stringLength s == 1 then "0${s}" else s;
     in
-      "${lib.versions.major version}${padIfSingle (lib.versions.minor version)}${padIfSingle (lib.versions.patch version)}";
+    "${lib.versions.major version}${padIfSingle (lib.versions.minor version)}${padIfSingle (lib.versions.patch version)}";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rocm-core";
@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   env = {
-    ROCM_VERSION="${padVersion finalAttrs.version}";
+    ROCM_VERSION = "${padVersion finalAttrs.version}";
     ROCM_LIBPATCH_VERSION = buildVersion (finalAttrs.env.ROCM_VERSION);
     BUILD_ID = "nixpkgs-${finalAttrs.env.ROCM_LIBPATCH_VERSION}";
     ROCM_BUILD_ID = "${finalAttrs.env.BUILD_ID}";

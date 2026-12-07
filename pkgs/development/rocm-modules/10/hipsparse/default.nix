@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
   ]
   ++ lib.optionals buildTests [
-     "-DCMAKE_MATRICES_DIR=matrices"
+    "-DCMAKE_MATRICES_DIR=matrices"
   ];
 
   # We have to manually generate the matrices
@@ -153,7 +153,11 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.hipsparseTested = hipsparse.override{ buildTests = true; buildBenchmarks = true; buildSamples = true; };
+  passthru.tests.hipsparseTested = hipsparse.override {
+    buildTests = true;
+    buildBenchmarks = true;
+    buildSamples = true;
+  };
 
   meta = {
     description = "ROCm SPARSE marshalling library";

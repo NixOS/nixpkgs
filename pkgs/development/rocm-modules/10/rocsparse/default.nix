@@ -151,7 +151,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
 
     updateScript = rocmUpdateScript { inherit finalAttrs; };
-    tests.rocsparseTested = rocsparse.override{ buildTests = true; buildBenchmarks = true; };
+    tests.rocsparseTested = rocsparse.override {
+      buildTests = true;
+      buildBenchmarks = true;
+    };
   };
 
   meta = {

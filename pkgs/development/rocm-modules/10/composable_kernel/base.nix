@@ -41,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     exit 1
   '';
 
+  # copy so build doesn't fail on unwritable gtest directory
   preConfigure = lib.optionalString buildTests ''
-    # copy so build doesn't fail on unwritable gtest directory
     cp -r ${gtest.src} test/googletest-src
   '';
 
@@ -201,10 +201,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     updateScript = rocmUpdateScript { inherit finalAttrs; };
     #https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/composablekernel/profiler/src/CMakeLists.txt#L265C35-L265C48
-    anySupportedGfxTarget = lib.lists.any (s:
-      lib.strings.hasPrefix "gfx9" s ||
-      lib.strings.hasPrefix "gfx11" s ||
-      lib.strings.hasPrefix "gfx12" s
+    anySupportedGfxTarget = lib.lists.any (
+      s:
+      lib.strings.hasPrefix "gfx9" s || lib.strings.hasPrefix "gfx11" s || lib.strings.hasPrefix "gfx12" s
     ) gpuTargets;
     anyMfmaTarget =
       (lib.lists.intersectLists gpuTargets [

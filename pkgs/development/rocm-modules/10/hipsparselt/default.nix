@@ -27,12 +27,13 @@
 let
   # https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/hipsparselt/cmake/hipsparselt_supported_architectures.cmake#L10-L21
   librarySupportedTargets = [
-      "gfx942"
-      "gfx950"
-      "gfx1250" # not in 10.0 compatibility matrix, only in library
-    ];
-  supportedTargets =
-    lib.lists.filter (x: gpuTargets == [ ] || lib.elem x gpuTargets) librarySupportedTargets;
+    "gfx942"
+    "gfx950"
+    "gfx1250" # not in 10.0 compatibility matrix, only in library
+  ];
+  supportedTargets = lib.lists.filter (
+    x: gpuTargets == [ ] || lib.elem x gpuTargets
+  ) librarySupportedTargets;
   supportsTargetArches = supportedTargets != [ ];
   py = python3.withPackages (ps: [
     ps.pyyaml

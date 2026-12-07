@@ -61,18 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
       amdsmi
     ];
 
-  patches = lib.optionals buildTests [
-    # should be removalable during 10.3
-    (fetchpatch2 {
-      name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
-      url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
-      hash = "sha256-VdXzqP1Z/SHPNCGjnpnENPcgfbFWmu5NN5Vu/FsE/s0=";
-      stripLen = 2;
-    })
-  ]
-  ++ lib.optionals buildBenchmarks [
-    ./0001-fix-amd-smi-lookup.patch
-  ];
+  patches =
+    lib.optionals buildTests [
+      # should be removalable during 10.3
+      (fetchpatch2 {
+        name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
+        url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
+        hash = "sha256-VdXzqP1Z/SHPNCGjnpnENPcgfbFWmu5NN5Vu/FsE/s0=";
+        stripLen = 2;
+      })
+    ]
+    ++ lib.optionals buildBenchmarks [
+      ./0001-fix-amd-smi-lookup.patch
+    ];
 
   cmakeFlags = [
     "-DHIP_CXX_COMPILER=amdclang++"

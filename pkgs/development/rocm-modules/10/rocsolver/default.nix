@@ -17,7 +17,7 @@
   buildBenchmarks ? false,
   gpuTargets ? (clr.localGpuTargets or [ ]),
   # for tests
-  rocsolver
+  rocsolver,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -107,7 +107,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-  passthru.tests.rocsovlerTested = rocsolver.override{ buildTests = true; buildBenchmarks = true; };
+  passthru.tests.rocsovlerTested = rocsolver.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   requiredSystemFeatures = [ "big-parallel" ];
 

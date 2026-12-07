@@ -324,12 +324,12 @@ stdenv.mkDerivation (finalAttrs: {
     # expensive Instinct GPUs
     # If MIOpen stops embedding .tn.model files the test will also fail, and can be deleted,
     # likely along with the frugally-deep dependency
-    # TODO: fails
+    # https://github.com/ROCm/TheRock/pull/10010 upstream bumps this dep for 10.3
     can-load-models = callPackage ./test-frugally-deep-model-loading.nix {
       inherit (finalAttrs) src version;
       inherit frugally-deep nlohmann_json;
     };
-    miopenTested = miopen.override{ buildTests = true; };
+    miopenTested = miopen.override { buildTests = true; };
   };
   passthru.updateScript = ./update.sh;
   passthru.supportedTargets = supportedTargets;
