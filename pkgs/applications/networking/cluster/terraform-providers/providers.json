@@ -904,13 +904,13 @@
     "vendorHash": "sha256-Lfon923Fr6ih/1Iwo9kRtDs6Lyfb9stbv767nGCXjyc="
   },
   "metio_migadu": {
-    "hash": "sha256-oJlegaTk7XWjCMIzDUPmh3cRz65EtSNHY0zZST184wM=",
+    "hash": "sha256-p4gOKAeAC1Xe11vqliUgIbzXctoj0rEz5HUM/dZGNX8=",
     "homepage": "https://registry.terraform.io/providers/metio/migadu",
     "owner": "metio",
     "repo": "terraform-provider-migadu",
-    "rev": "2026.10.29",
+    "rev": "2026.12.2",
     "spdx": "0BSD",
-    "vendorHash": "sha256-Z/Z5TvhAigUDxi7zvrgmmuoPwMoztAidFChmHWQ/Vc4="
+    "vendorHash": "sha256-nSeits1N0ZTvvomI3Xu6cGE/X5S3oC5yT9SB3BLbGOA="
   },
   "mongey_kafka": {
     "hash": "sha256-fmanUq9RtjEw6BEjegtYmI3wFXTB7485G35ykW4QtwI=",
