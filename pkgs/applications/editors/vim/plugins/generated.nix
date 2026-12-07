@@ -15501,12 +15501,12 @@ final: prev: {
 
   project-nvim = buildVimPlugin {
     pname = "project.nvim";
-    version = "6.5.0-1";
+    version = "6.6.2-1";
     src = fetchFromGitHub {
       owner = "DrKJeff16";
       repo = "project.nvim";
-      tag = "v6.5.0-1";
-      hash = "sha256-+wCZ8VTY3R8ONtYqmTqEf9LWm/P+m9DIdRaKZtbX1MA=";
+      tag = "v6.6.2-1";
+      hash = "sha256-BMcFGKtfs2zTAffmRiINRNscB4YdNUJpRcqYWqzMcqE=";
     };
     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
