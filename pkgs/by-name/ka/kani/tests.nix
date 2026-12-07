@@ -64,12 +64,12 @@ let
   };
 in
 runCommand "kani-test-proofs" { nativeBuildInputs = [ kani ]; } ''
-  cp -r --no-preserve=mode ${crate} proofs
+  cp -rL --no-preserve=mode ${crate} proofs
   cd proofs
   export HOME=$TMPDIR
   # One harness must fail, so cargo-kani exits non-zero; the summary is checked instead.
   cargo-kani kani 2>&1 | tee log || true
-  grep -q 'Complete - 2 successfully verified harnesses, 1 failures, 3 total.' log
-  grep -q 'Failed Checks: called `Option::unwrap()` on a `None` value' log
+  grep -qF 'Complete - 2 successfully verified harnesses, 1 failures, 3 total.' log
+  grep -qF 'Failed Checks: called `Option::unwrap()` on a `None` value' log
   touch $out
 ''
