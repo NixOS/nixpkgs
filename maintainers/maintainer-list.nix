@@ -7553,6 +7553,12 @@
     github = "DimitarNestorov";
     githubId = 8790386;
   };
+  dimitrijer = {
+    email = "me@dimitrije.website";
+    github = "dimitrijer";
+    githubId = 7676546;
+    name = "Dimitrije Radojević";
+  };
   dinckelman = {
     name = "Ivan Sosnov";
     email = "ivanmsosnov@gmail.com";
@@ -31010,12 +31016,6 @@
     matrix = "@twesterhout:matrix.org";
     github = "twesterhout";
     githubId = 14264576;
-  };
-  twey = {
-    email = "twey@twey.co.uk";
-    github = "Twey";
-    githubId = 101639;
-    name = "James ‘Twey’ Kay";
   };
   twhitehead = {
     name = "Tyson Whitehead";
