@@ -11,7 +11,10 @@ stdenv.mkDerivation {
   inherit (docker) version;
 
   nativeBuildInputs = [ go ];
-  disallowedReferences = [ go ];
+  outputChecks.out.disallowedReferences = [ go ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 
