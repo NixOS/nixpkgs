@@ -86,22 +86,24 @@ let
 
   # Building Wine with these flags isn't supported on Darwin. Using any of them will result in an evaluation failures
   # because they will put Darwin in `meta.badPlatforms`.
-  badPlatforms = lib.optional (
-    !mingwSupport
-    || alsaSupport
-    || cairoSupport
-    || dbusSupport
-    || fontconfigSupport
-    || gtkSupport
-    || netapiSupport
-    || pulseaudioSupport
-    || udevSupport
-    || v4lSupport
-    || vaSupport
-    || waylandSupport
-    || x11Support
-    || xineramaSupport
-  ) "x86_64-darwin";
+  badPlatforms =
+    lib.optional (
+      !mingwSupport
+      || alsaSupport
+      || cairoSupport
+      || dbusSupport
+      || fontconfigSupport
+      || gtkSupport
+      || netapiSupport
+      || pulseaudioSupport
+      || udevSupport
+      || v4lSupport
+      || vaSupport
+      || waylandSupport
+      || x11Support
+      || xineramaSupport
+    ) "x86_64-darwin"
+    ++ lib.optional (!mingwSupport || !llvmSupport) "aarch64-linux";
 
   # Staging patches (from src.staging when useStaging is true)
   stagingPatches = src.staging or null;
