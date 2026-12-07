@@ -39,13 +39,13 @@
 }:
 
 let
-  version = "42.0.0";
+  version = "42.1.0";
 
   src = fetchFromGitHub {
     owner = "rucio";
     repo = "rucio";
     tag = version;
-    hash = "sha256-Kob67neTCMjp5939GC+MrmHI7XrTHw8VZ0WYF9w/SwU=";
+    hash = "sha256-0JoRhSVuCzVWxOn8PvKhLAHCzYY+l8R1mH7f39uiGRw=";
   };
 in
 buildPythonPackage {
