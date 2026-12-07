@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
     runHook preInstall
 
     mkdir $out/
-    cp -v dist/custom-brand-icons.js -t $out/
+    cp -v dist/*.js -t $out/
 
     runHook postInstall
   '';
