@@ -9,7 +9,7 @@
   ifaddr,
   libnacl,
   libsodium,
-  nettle,
+  nettle_4,
   openssh,
   openssl,
   pyopenssl,
@@ -34,7 +34,7 @@ buildPythonPackage rec {
 
   dependencies = [
     cryptography
-    nettle
+    nettle_4
     typing-extensions
   ];
 
