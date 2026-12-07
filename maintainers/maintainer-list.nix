@@ -9728,6 +9728,12 @@
     githubId = 236293;
     name = "Raf Gemmail";
   };
+  FireBall82 = {
+    email = "romennegrik82@gmail.com";
+    github = "FireBall82";
+    githubId = 95376940;
+    name = "Roman Nehrych";
+  };
   firefly-cpp = {
     email = "iztok@iztok-jr-fister.eu";
     github = "firefly-cpp";
