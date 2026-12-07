@@ -33497,12 +33497,6 @@
     githubId = 6191421;
     name = "Edward d'Albon";
   };
-  zalakain = {
-    email = "ping@umazalakain.info";
-    github = "umazalakain";
-    githubId = 1319905;
-    name = "Uma Zalakain";
-  };
   zaldnoay = {
     email = "zunway@outlook.com";
     github = "zaldnoay";
