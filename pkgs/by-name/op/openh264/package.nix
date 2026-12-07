@@ -29,9 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     meson
-    nasm
     ninja
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isx86 [
+    nasm
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isWindows [ windows.pthreads ];
