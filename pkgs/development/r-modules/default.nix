@@ -1368,6 +1368,7 @@ let
     SLmetrics = [ pkgs.zlib ];
     SPARSEMODr = [ pkgs.gsl ];
     SemiCompRisks = [ pkgs.gsl ];
+    SeqArray = [ pkgs.zlib ];
     ShortRead = [ pkgs.zlib ];
     Signac = [ pkgs.zlib ];
     SuperGauss = [ pkgs.fftw ];
