@@ -2270,6 +2270,9 @@ let
           attrs.env.NIX_CFLAGS_COMPILE or ""
           + " -Wno-deprecated-declarations -Wno-nonnull -Wno-ignored-attributes";
       };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     FLAMES = old.FLAMES.overrideAttrs (attrs: {
