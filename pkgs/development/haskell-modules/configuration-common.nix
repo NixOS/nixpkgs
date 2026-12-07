@@ -333,6 +333,13 @@ with haskellLib;
   # https://codeberg.org/fgaz/changelog-d/pulls/27
   changelog-d = doJailbreak super.changelog-d;
 
+  # 2026-12-07: Allow base 4.21 and clash-prelude 1.10
+  # https://github.com/standardsemiconductor/lion/pull/26
+  lion = appendPatch (fetchpatch {
+    url = "https://github.com/standardsemiconductor/lion/commit/2bc87c69f4706a45e8b6af8542f88b90d8c27473.patch";
+    hash = "sha256-cf5BTgDcTa8Jr+M8OvwgMvajCfAorZtNlFtH6wCQmMU=";
+  }) super.lion;
+
   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
   # https://github.com/phadej/spdx/issues/64
   spdx = doJailbreak super.spdx;
