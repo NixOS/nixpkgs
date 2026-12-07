@@ -18968,12 +18968,12 @@ final: prev: {
 
   ultisnips = buildVimPlugin {
     pname = "ultisnips";
-    version = "4.0";
+    version = "5.0";
     src = fetchFromGitHub {
       owner = "SirVer";
       repo = "ultisnips";
-      tag = "4.0";
-      hash = "sha256-NeHaNtNU6/j9gufl/LKwIs7dvP0ld2SGxT2qPQYc7Cg=";
+      tag = "5.0";
+      hash = "sha256-9O88m6IgNlcl+8s99QuPlx1nt22dMxZMPJ6hk9cpTp4=";
     };
     meta.homepage = "https://github.com/SirVer/ultisnips/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
