@@ -21,9 +21,18 @@ stdenvNoCC.mkDerivation (
 
     pkgsMingw32 = useWin32ThreadModel pkgsCross.mingw-msvcrt-i686;
     pkgsMingwW64 = useWin32ThreadModel pkgsCross.mingw-msvcrt-x86_64;
+    pkgsMingwArm64x = pkgsCross.mingw-ucrt-arm64ec;
 
     dxvk32 = pkgsMingw32.dxvk_3.override { enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin; };
-    dxvk64 = pkgsMingwW64.dxvk_3.override { enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin; };
+
+    dxvkArm64x = pkgsMingwArm64x.dxvk_3.override {
+      enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin;
+    };
+    dxvkx86_64 = pkgsMingwW64.dxvk_3.override {
+      enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin;
+    };
+
+    dxvk64 = if stdenvNoCC.hostPlatform.isAarch64 then dxvkArm64x else dxvkx86_64;
   in
   {
     pname = "dxvk";
@@ -37,6 +46,14 @@ stdenvNoCC.mkDerivation (
 
     strictDeps = true;
 
+    dxvks = {
+      x32 = dxvk32;
+      x64 = dxvkx86_64;
+    }
+    // lib.optionalAttrs stdenvNoCC.hostPlatform.isAarch64 {
+      arm64x = dxvkArm64x;
+    };
+
     buildCommand = ''
       mkdir -p $out/bin $bin $lib
       substitute ${./setup_dxvk.sh} $out/bin/setup_dxvk.sh \
@@ -45,7 +62,6 @@ stdenvNoCC.mkDerivation (
         --subst-var-by dxvk64 ${dxvk64} \
         --subst-var-by version ${finalAttrs.version}
       chmod a+x $out/bin/setup_dxvk.sh
-      declare -A dxvks=( [x32]=${dxvk32} [x64]=${dxvk64} )
       for arch in "''${!dxvks[@]}"; do
         ln -s "''${dxvks[$arch]}/bin" $bin/$arch
         ln -s "''${dxvks[$arch]}/lib" $lib/$arch
@@ -66,6 +82,8 @@ stdenvNoCC.mkDerivation (
       maintainers = [ lib.maintainers.reckenrode ];
       license = lib.licenses.zlib;
       platforms = [
+        "aarch64-darwin"
+        "aarch64-linux"
         "i686-linux"
         "x86_64-linux"
       ];
