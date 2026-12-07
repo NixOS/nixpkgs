@@ -10,14 +10,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "pixelflasher";
-  version = "10.0.0.0";
+  version = "12.0.1.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "badabing2005";
     repo = "PixelFlasher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wHdNpRElGlRzVlhSncSm9gTKWle+l5oxKE09R0iOO4A=";
+    hash = "sha256-S/bXDOyhQgG63Lwe+SuVamr9w7YcXgPPhsNLF6amIG4=";
   };
 
   desktopItems = [
