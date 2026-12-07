@@ -147862,8 +147862,6 @@ self: {
       ];
       description = "A class for types with only finitely many inhabitants";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
