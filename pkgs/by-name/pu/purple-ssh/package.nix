@@ -37,6 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
 
+  # nix-darwin's /etc/zshenv replaces PATH, hiding the test's fake docker.
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    export __NIX_DARWIN_SET_ENVIRONMENT_DONE=1
+  '';
+
   nativeCheckInputs = [
     openssh
     writableTmpDirAsHomeHook
