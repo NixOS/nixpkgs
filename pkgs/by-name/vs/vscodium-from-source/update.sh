@@ -4,7 +4,7 @@
 set -euo pipefail
 
 scriptDir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-attr=vscodiumFromSource
+attr=vscodium-from-source
 
 latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/VSCodium/vscodium/releases/latest | jq -r .tag_name)
 currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $attr.version" | tr -d '"')
@@ -40,8 +40,8 @@ vscodeHash=$(nix-prefetch-github --rev "$vscodeRev" Microsoft vscode | jq -r .ha
 
 update-source-version "$attr" "$latestVersion" "$srcHash"
 
-mv "$tmp/stable.json" "$scriptDir/vscodium-from-source-stable.json"
-mv "$tmp/meta.json" "$scriptDir/vscodium-from-source-meta.json"
+mv "$tmp/stable.json" "$scriptDir/stable.json"
+mv "$tmp/meta.json" "$scriptDir/meta.json"
 
 update-source-version "$attr" "" "$vscodeHash" --source-key=vscodeSrc --ignore-same-version --ignore-same-hash
 update-source-version "$attr" "" --source-key=npmCache --ignore-same-version

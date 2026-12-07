@@ -41,8 +41,8 @@ stdenv.mkDerivation (
   finalAttrs:
   let
 
-    stableJson = lib.importJSON ./vscodium-from-source-stable.json;
-    productMeta = lib.importJSON ./vscodium-from-source-meta.json;
+    stableJson = lib.importJSON ./stable.json;
+    productMeta = lib.importJSON ./meta.json;
 
     builtInExtensionVsix = lib.listToAttrs (
       map (ext: {
@@ -524,7 +524,7 @@ stdenv.mkDerivation (
     passthru = {
       inherit electron;
       inherit (finalAttrs) vscodeSrc npmCache;
-      updateScript = ./update-vscodium-from-source.sh;
+      updateScript = ./update.sh;
     };
 
     meta = {
