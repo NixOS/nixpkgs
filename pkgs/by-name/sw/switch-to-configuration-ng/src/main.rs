@@ -1019,8 +1019,8 @@ fn unit_is_active(conn: &LocalConnection, unit: &str) -> Result<bool> {
             "/org/freedesktop/systemd1",
             Duration::from_millis(5000),
         )
-        .get_unit(unit)
-        .with_context(|| format!("Failed to get unit {unit}"))?;
+        .load_unit(unit)
+        .with_context(|| format!("Failed to load unit {unit}"))?;
 
     let active_state: String = conn
         .with_proxy(
@@ -1029,7 +1029,7 @@ fn unit_is_active(conn: &LocalConnection, unit: &str) -> Result<bool> {
             Duration::from_millis(5000),
         )
         .get("org.freedesktop.systemd1.Unit", "ActiveState")
-        .with_context(|| format!("Failed to get ExecMainStatus for {unit}"))?;
+        .with_context(|| format!("Failed to get ActiveState for {unit}"))?;
 
     Ok(matches!(active_state.as_str(), "active" | "activating"))
 }
@@ -1988,7 +1988,11 @@ won't take effect until you reboot the system.
             } else if current_filesystem.options != new_filesystem.options {
                 // Mount options changes, so remount it.
                 units_to_reload.insert(mount_unit.clone(), ());
-                record_unit(RELOAD_LIST_FILE, &mount_unit)
+                record_unit(RELOAD_LIST_FILE, &mount_unit);
+                // The entry is no longer an automount, so stop the automount unit.
+                if current_is_automount && !new_filesystem.options.contains("x-systemd.automount") {
+                    units_to_stop.insert(automount_unit, ());
+                }
             }
         } else {
             // Filesystem entry disappeared, so unmount it. Stopping the automount unit also stops
