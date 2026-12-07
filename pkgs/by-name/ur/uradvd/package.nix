@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     hash = "sha256-+MDhBuCPJ/dcKw4/z4PnXXGoNomIz/0QI32XfLR6fK0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gitMinimal
   ];
