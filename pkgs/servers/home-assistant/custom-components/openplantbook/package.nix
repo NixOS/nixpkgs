@@ -22,11 +22,6 @@ buildHomeAssistantComponent rec {
     hash = "sha256-Aaxb6N8U9YLrPi/BeoHl7G4JyMAucZbUf1sYIKxtsog=";
   };
 
-  ignoreVersionRequirement = [
-    "json-timeseries"
-    "openplantbook-sdk"
-  ];
-
   dependencies = [
     json-timeseries
     openplantbook-sdk
