@@ -13,7 +13,7 @@
   twisted,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pem";
   version = "26.1.0";
   pyproject = true;
@@ -21,11 +21,11 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "hynek";
     repo = "pem";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-SdTfiRVmW2eVwiBdK5/fngws5AyWR2sTuRx7Xxy8Ba0=";
   };
 
-  nativeBuildInputs = [
+  build-system = [
     hatchling
     hatch-fancy-pypi-readme
     hatch-vcs
@@ -46,8 +46,8 @@ buildPythonPackage rec {
   meta = {
     description = "Easy PEM file parsing in Python";
     homepage = "https://pem.readthedocs.io/";
-    changelog = "https://github.com/hynek/pem/blob/${version}/CHANGELOG.md";
+    changelog = "https://github.com/hynek/pem/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nyanotech ];
   };
-}
+})
