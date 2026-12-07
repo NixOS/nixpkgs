@@ -22,17 +22,8 @@ stdenvNoCC.mkDerivation (
     pkgsMingw32 = useWin32ThreadModel pkgsCross.mingw-msvcrt-i686;
     pkgsMingwW64 = useWin32ThreadModel pkgsCross.mingw-msvcrt-x86_64;
 
-    dxvk32 =
-      if stdenvNoCC.hostPlatform.isDarwin then
-        pkgsMingw32.dxvk_1.override { enableDarwinCompat = true; }
-      else
-        pkgsMingw32.dxvk_3;
-
-    dxvk64 =
-      if stdenvNoCC.hostPlatform.isDarwin then
-        pkgsMingwW64.dxvk_1.override { enableDarwinCompat = true; }
-      else
-        pkgsMingwW64.dxvk_3;
+    dxvk32 = pkgsMingw32.dxvk_3.override { enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin; };
+    dxvk64 = pkgsMingwW64.dxvk_3.override { enableDarwinCompat = stdenvNoCC.hostPlatform.isDarwin; };
   in
   {
     pname = "dxvk";
