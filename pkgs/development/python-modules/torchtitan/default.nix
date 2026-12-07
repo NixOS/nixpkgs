@@ -48,6 +48,31 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-I3zy0FpOV38S0ZdmIT2FKEMTkfzcAuVmzP7MZ5HILdE=";
   };
 
+  # attn-gym 0.0.21 renamed its cudnn GDN/KDA backend to warpdrive
+  # https://github.com/meta-pytorch/attention-gym/pull/871
+  postPatch = ''
+    substituteInPlace torchtitan/models/common/attn_gym.py \
+      --replace-fail \
+        "impl.cudnn" \
+        "impl.warpdrive" \
+      --replace-fail \
+        "ChunkGdnCudnnPacked" \
+        "ChunkGdnWarpdrivePacked" \
+      --replace-fail \
+        "ChunkKdaCudnn" \
+        "ChunkKdaWarpdrive"
+
+    substituteInPlace torchtitan/models/common/attention/gdn.py \
+      --replace-fail \
+        "ChunkGdnCudnnPacked" \
+        "ChunkGdnWarpdrivePacked"
+
+    substituteInPlace torchtitan/models/common/attention/kda.py \
+      --replace-fail \
+        "ChunkKdaCudnn" \
+        "ChunkKdaWarpdrive"
+  '';
+
   build-system = [
     setuptools
   ];
