@@ -20,8 +20,8 @@ in
 
         binary = mkOption {
           type = str;
-          default = "${pkgs.vscodiumFromSource.web}/bin/codium-server";
-          defaultText = "\${pkgs.vscodiumFromSource.web}/bin/codium-server";
+          default = "${pkgs.vscodium-from-source.web}/bin/codium-server";
+          defaultText = "\${pkgs.vscodium-from-source.web}/bin/codium-server";
           description = ''
             VSCodium Web binary
           '';
