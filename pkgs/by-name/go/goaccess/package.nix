@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "goaccess";
-  version = "1.12";
+  version = "1.13";
 
   src = fetchFromGitHub {
     owner = "allinurl";
     repo = "goaccess";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hLabLVnLCCIAuQbzUxiPomLzFXGk65Ea+COdDqPW0pM=";
+    hash = "sha256-YXfFhkbFoyK3ksc+JSbEpQi0//5xAdbgQPv2EU+vBwA=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
