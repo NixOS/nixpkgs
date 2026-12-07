@@ -6,13 +6,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "nerva";
-  version = "1.92.0";
+  version = "1.92.4";
 
   src = fetchFromGitHub {
     owner = "praetorian-inc";
     repo = "nerva";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AgE3biEjFKW6RA/XLujN3+XkaBCQbB4qPcsOYzNbK8w=";
+    hash = "sha256-iFfRKydSB9eiz5sZyd5CdpFKAQbr646xI9W7SfRgUeA=";
   };
 
   vendorHash = "sha256-WZ3WVvxO0FJ3/VfH5jibgQZX1ktTs6K8O49A9WkjQ28=";

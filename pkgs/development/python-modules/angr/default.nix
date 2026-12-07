@@ -12,6 +12,7 @@
   cxxheaderparser,
   fastmcp,
   fetchFromGitHub,
+  fetchpatch,
   gitpython,
   grpcio-tools,
   keystone-engine,
@@ -30,7 +31,6 @@
   pypcode,
   pyvex,
   python,
-  pythonOlder,
   rich,
   runCommandCC,
   rustc,
@@ -48,27 +48,32 @@
 buildPythonPackage (finalAttrs: {
   pname = "angr";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-  version = "10.0.7";
+  version = "10.0.8";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/XiRMh60Mji4XKVMKG3lbL87tepR3c553E6BjW78Es8=";
+    hash = "sha256-xVMxP5wk5niw0z7Z9XV2nMPrq6E1Fqhvdb2veIbcmrQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
+    hash = "sha256-99/lRa5ej/p7QGJZNnsAGYb7E9xlCnjjSN6Cfe9BlL0=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "pycparser-3.12-compat.patch";
+      url = "https://github.com/angr/angr/commit/9411b1b87d077d6ab954b0f7e433dc8f466a4857.patch";
+      hash = "sha256-6rzyAs4hlSNY8pSb2Sv9OJbXozxF1+W82cFH1Lr7CLQ=";
+    })
+  ];
 
   pythonRelaxDeps = [
     "cxxheaderparser"
     "lmdb"
-    "pycparser"
     "pypcode"
     "z3-solver"
   ];

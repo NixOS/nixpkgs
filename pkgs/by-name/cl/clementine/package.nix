@@ -7,6 +7,7 @@
   chromaprint,
   gettext,
   glib,
+  glib-networking,
   gst_all_1,
   libxml2,
   qt6,
@@ -24,6 +25,7 @@
   protobuf,
   pkg-config,
   sparsehash,
+  versionCheckHook,
   config,
   alsa-lib,
 
@@ -42,13 +44,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "clementine";
-  version = "1.4.7";
+  version = "1.4.8";
 
   src = fetchFromGitHub {
     owner = "clementine-player";
     repo = "Clementine";
     tag = finalAttrs.version;
-    hash = "sha256-TanOSCpc18MY8zNuj2XFv+r8X+DOKjExqgeZZA0la8I=";
+    hash = "sha256-rzF7NT1ymwbm47QO9UcmENz97zvUKRWVFeGlbDDmA44=";
   };
 
   __structuredAttrs = true;
@@ -64,26 +66,29 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    alsa-lib
     boost
     chromaprint
     fftw
     gettext
     glib
+    glib-networking
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-bad
     gst_all_1.gstreamer
-    libGLU
-    libpulseaudio
     libxml2
     protobuf
     qt6.qtbase
     qt6.qt5compat
     qt6.qtsvg
-    qt6.qtwayland
     sqlite
     taglib
     zlib
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    alsa-lib
+    libGLU
+    libpulseaudio
+    qt6.qtwayland
   ]
   # gst_plugins needed for setup-hooks
   ++ gst_plugins
@@ -108,13 +113,40 @@ stdenv.mkDerivation (finalAttrs: {
     # TODO: use pkgs.libprojectm once projectM 4.2 is released.
     # Requires projectm_opengl_render_frame_fbo (https://github.com/projectM-visualizer/projectm/pull/815)
     (lib.cmakeBool "USE_SYSTEM_PROJECTM" false)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Avoid macdeploy.py/codesign and bundle-relative Qt/GStreamer paths
+    (lib.cmakeBool "USE_BUNDLE" false)
+    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
+    # Qt6DBus is pulled in via qtbase on Darwin, enabling Linux D-Bus/UDisks2/Wiimote backends
+    (lib.cmakeBool "ENABLE_DBUS" false)
+    (lib.cmakeBool "ENABLE_UDISKS2" false)
+    (lib.cmakeBool "ENABLE_WIIMOTEDEV" false)
   ];
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/Applications
+    cp -r clementine.app $out/Applications/clementine.app
+    rm -f $out/Applications/clementine.app/Contents/Resources/qt.conf
+    cp clementine-tagreader $out/Applications/clementine.app/Contents/MacOS/clementine-tagreader
+  '';
 
   preFixup = ''
     qtWrapperArgs+=(
       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+      --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
     )
   '';
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/bin
+    ln -s ../Applications/clementine.app/Contents/MacOS/clementine $out/bin/clementine
+  '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+  # mac::MacMain() initializes NSApplication (_RegisterApplication) before parsing --version, which aborts inside the Darwin sandbox
+  doInstallCheck = stdenv.hostPlatform.isLinux;
 
   meta = {
     changelog = "https://github.com/clementine-player/Clementine/releases/tag/${finalAttrs.src.tag}";
@@ -122,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Multiplatform music player";
     homepage = "https://www.clementine-player.org";
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    platforms = with lib.platforms; linux ++ darwin;
     mainProgram = "clementine";
     maintainers = with lib.maintainers; [ phanirithvij ];
   };

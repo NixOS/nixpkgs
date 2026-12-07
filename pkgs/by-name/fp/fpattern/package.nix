@@ -26,7 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/Loadmaster/fpattern";
     description = "Filename pattern matching library functions for DOS, Windows, and Unix";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ hughobrien ];
-    platforms = with lib.platforms; linux;
+    maintainers = with lib.maintainers; [
+      hughobrien
+      iedame
+    ];
+    platforms = lib.platforms.unix;
   };
 })

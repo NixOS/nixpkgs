@@ -27,7 +27,7 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "vita3k";
-  version = "4437";
+  version = "4501";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,9 +35,9 @@ clangStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Vita3K";
     repo = "Vita3K";
-    rev = "b123d9ddc974a5e81fdfba92f0eed9c4428d11d4";
+    rev = "0d3373810bdc5a89c136d5eda77fa274d2553137";
     fetchSubmodules = true;
-    hash = "sha256-PK5WP6O+NnXRjPGt5vTwhFzqI8mRyIH5mg+ojxyWolo=";
+    hash = "sha256-xzm7rOOdAId66jwUjAV0LhX+8thTIsqA01yMx0WZH9Q=";
   };
 
   patches = [

@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tinyfecvpn";
-  version = "20230206.0";
+  version = "20261202.0";
 
   src = fetchFromGitHub {
     owner = "wangyu-";
     repo = "tinyfecvpn";
     tag = finalAttrs.version;
-    hash = "sha256-g4dduREH64TDK3Y2PKc5RZiISW4h2ALRh8vQK7jvCZU=";
+    hash = "sha256-PnwIpXIyFUabmjDPGarcmUanEZEHVeJvRdLfR5BDoLQ=";
     fetchSubmodules = true;
   };
 

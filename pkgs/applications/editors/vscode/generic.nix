@@ -77,6 +77,11 @@
 
   extraNativeBuildInputs ? [ ],
 
+  extraPostPatch ? "",
+
+  # Extra makeWrapper arguments, appended to gappsWrapperArgs (Linux only)
+  extraWrapperArgs ? [ ],
+
   # Customize FHS environment
   # Function that takes default buildFHSEnv arguments and returns modified arguments
   customizeFHSEnv ? args: args,
@@ -297,6 +302,11 @@ stdenv.mkDerivation (
       libjpeg8.out
       pipewire
       libei
+    ]
+    # electron-loong64 currently uses link_pulseaudio = true,
+    # which adds a DT_NEEDED entry for libpulse.so.0
+    ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
+      libpulseaudio
     ];
 
     runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
@@ -416,6 +426,7 @@ stdenv.mkDerivation (
         }
         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
         --append-flags ${lib.escapeShellArg commandLineArgs}
+        ${lib.escapeShellArgs extraWrapperArgs}
       )
     '';
 
@@ -492,7 +503,8 @@ stdenv.mkDerivation (
           ''
             chmod +x ${vscodeRipgrep}
           ''
-      );
+      )
+      + extraPostPatch;
 
     postFixup = lib.optionalString stdenv.hostPlatform.isLinux (
       ''

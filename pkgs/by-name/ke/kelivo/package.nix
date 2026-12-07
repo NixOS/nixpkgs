@@ -39,7 +39,7 @@ flutter344.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/kelivo/lib"
+    "${placeholder "out"}/app/kelivo/lib"
   ];
 
   postInstall = ''

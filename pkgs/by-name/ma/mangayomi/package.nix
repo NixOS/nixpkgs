@@ -167,7 +167,7 @@ flutter347.buildFlutterApplication {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/mangayomi/lib"
+    "${placeholder "out"}/app/mangayomi/lib"
   ];
 
   passthru = {

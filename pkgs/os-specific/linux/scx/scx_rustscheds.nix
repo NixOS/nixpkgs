@@ -1,9 +1,7 @@
 {
   lib,
   stdenv,
-  rust,
-  symlinkJoin,
-  makeRustPlatform,
+  rustPlatform,
   bpf-linker,
   pkg-config,
   installShellFiles,
@@ -15,27 +13,9 @@
   nix-update-script,
   nixosTests,
   openssl,
-  removeReferencesTo,
 }:
 let
-  rustPackages = rust.packages.stable;
-  inherit (rustPackages.rustc) llvmPackages;
-  inherit (rustPackages.rustPlatform) rustLibSrc;
-  sysroot = symlinkJoin {
-    name = "rustc-sysroot-with-libsrc";
-    paths = [ rustPackages.rustc-unwrapped ];
-    postBuild = ''
-      mkdir -p $out/lib/rustlib/src/rust
-      ln -s ${rustLibSrc} $out/lib/rustlib/src/rust/library
-    '';
-  };
-  rustcWithLibSrc = rustPackages.rustc.override {
-    inherit sysroot;
-  };
-  rustPlatform = makeRustPlatform {
-    rustc = rustcWithLibSrc;
-    inherit (rustPackages) cargo;
-  };
+  inherit (rustPlatform.rust.rustc) llvmPackages;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "scx_rustscheds";
@@ -66,7 +46,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     protobuf
     bpf-linker
     llvmPackages.bintools-unwrapped
-    removeReferencesTo
   ];
 
   buildInputs = [
@@ -80,6 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # fatal error: 'errno.h' file not found
     BPF_EXTRA_CFLAGS_PRE_INCL = "-idirafter ${lib.getInclude stdenv.cc.libc}/include";
     EXPECTED_SCHEDULERS = lib.concatStringsSep " " finalAttrs.passthru.schedulers;
+    __CARGO_TESTS_ONLY_SRC_ROOT = rustPlatform.rustLibSrc;
+    NIX_RUSTFLAGS = "--remap-path-prefix=${rustPlatform.rustLibSrc}=/";
   };
 
   # most of the tests rely on system CPU topology info,
@@ -88,7 +69,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # required for rebuilding std for rust eBPF schedulers
   postPatch = ''
-    cp -a ${rustPlatform.rustVendorSrc}/. "$cargoDepsCopy/source-registry-0/"
+    for crate in ${rustPlatform.rustLibVendorSrc}/*; do
+      name=$(basename "$crate")
+      [ -e "$cargoDepsCopy/source-registry-0/$name" ] ||
+        ln -s "$crate" "$cargoDepsCopy/source-registry-0/$name"
+    done
   '';
 
   postInstall = ''
@@ -123,12 +108,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     popd
 
     runHook postInstallCheck
-  '';
-
-  postFixup = ''
-    for file in $out/bin/*; do
-      remove-references-to -t ${rustLibSrc} -t ${sysroot} $file
-    done
   '';
 
   passthru.tests.basic = nixosTests.scx-loader;

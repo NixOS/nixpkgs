@@ -123,7 +123,7 @@ flutter.buildFlutterApplication {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/piliplus/lib"
+    "${placeholder "out"}/app/piliplus/lib"
   ];
 
   postInstall = ''

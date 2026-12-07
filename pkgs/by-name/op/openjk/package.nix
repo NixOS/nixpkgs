@@ -50,7 +50,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openjk";
-  version = "0-unstable-2026-09-29";
+  version = "0-unstable-2026-12-01";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -58,8 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "JACoders";
     repo = "OpenJK";
-    rev = "260c59c2907187af555a676fe0cc798893bf7757";
-    hash = "sha256-hhktBFCJl4bwJ94XbuB/m+UUJo148fi8i8zYhu0jp7s=";
+    rev = "e0d2d8ed1901bd274dfff43bfd8ec293e069714b";
+    hash = "sha256-264C0CsZtcAZTc4A9OneKfplmhig9ofNdBoK8qJgYd4=";
   };
 
   postPatch = ''

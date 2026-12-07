@@ -16,14 +16,14 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "gurobi";
-  version = "13.0.3";
+  version = "14.0.0";
 
   src = fetchurl {
     url = "https://packages.gurobi.com/${lib.versions.majorMinor version}/gurobi${version}_${platform}.tar.gz";
     hash =
       {
-        aarch64-linux = "sha256-8Hlw047emSVkhHXat1K3qBwvIYVHknc0QLgfIZ0aMiQ=";
-        x86_64-linux = "sha256-LhaQNTWi22fBvhTwdd+lMs8dTVlh10LR+YlBVtj0xvE=";
+        aarch64-linux = "sha256-7IL2kwAPUPy0rYuTuyeYiyqKKgqDLyvTQaGGx/hxIyc=";
+        x86_64-linux = "sha256-gwlPk8MOcoPFXJSrqbQQJJEvcBEHWlALVQyDu3eQVBI=";
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };

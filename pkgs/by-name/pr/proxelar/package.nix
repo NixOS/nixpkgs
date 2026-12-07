@@ -13,7 +13,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proxelar";
-  version = "0.7.0";
+  version = "0.8.0";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "emanuele-em";
     repo = "proxelar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1XF5eoAGl5B6sX1j7nZs8vkfm+6vpn2ACOG/0scPkr0=";
+    hash = "sha256-DDJKHYAUY1cpgPuHLbdrcR9iuln1Ph3a6jLuzXn0jSM=";
   };
 
-  cargoHash = "sha256-KMEHI+ZchY9C1PF/AqBVbyUu2QkKf8QgJQ/g/RioSxA=";
+  cargoHash = "sha256-FbUCJd1M4BhQszcjuQZK5Xew9R2q55jJXvFosTOMv9o=";
 
   nativeBuildInputs = [
     clang

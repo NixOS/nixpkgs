@@ -8,16 +8,16 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "webui";
-  version = "2.1.2";
+  version = "2.1.3";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "webui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/vsRBPPOMVkmAnR410OqBHcT7E9b33Q65aqyf+qr34E=";
+    hash = "sha256-+G+wpbdR9knmJAiK/fM0cgyW+hln7Zw7TZfVnugmfJ0=";
   };
 
-  npmDepsHash = "sha256-Xu2H0isueMvLcEAYakmLvR9mef36La+gNaNyafQimrE=";
+  npmDepsHash = "sha256-GRWQDcd/5t5oUasnDTaEQ7KMSKZVfcS9mRa4EDc0uAY=";
   __structuredAttrs = true;
 
   env = {

@@ -20,18 +20,18 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "surfpool-cli";
-  version = "1.8.0";
+  version = "1.9.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "solana-foundation";
     repo = "surfpool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yBdNqHWsRiXBDAZRidNuP5permUeF75CJQ3N2i3qyeM=";
+    hash = "sha256-SQcEgvs/IOwlFLQ3nu0Dq9DHVZP/4/U8YgBN8RM7Evg=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-vWOq22CB/p+e9odT4keO7paMEDrJSOxZnZp3nF9kdYI=";
+  cargoHash = "sha256-63B2QnKQkGVZO3Yv7Or560osegyg1Ofrw8eQjANgwTA=";
 
   env = {
     RUSTFLAGS = "-Aunused";

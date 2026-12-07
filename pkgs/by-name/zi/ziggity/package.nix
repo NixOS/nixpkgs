@@ -17,13 +17,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ziggity";
-  version = "0.66.0";
+  version = "0.70.0";
 
   src = fetchFromGitHub {
     owner = "simoarpe";
     repo = "ziggity";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QAW2cXr2pBLDD08rPye2ALWk0VvXoped3c0OtDb02W4=";
+    hash = "sha256-Jiz9VfY/Zaa8P4vuK525AQNkh2rxmkNuN19ISEVfaWM=";
   };
 
   zigDeps = zig.fetchDeps {

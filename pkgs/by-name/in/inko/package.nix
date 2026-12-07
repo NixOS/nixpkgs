@@ -4,7 +4,7 @@
   fetchFromGitHub,
   llvm,
   libffi,
-  libz,
+  zlib,
   libxml2,
   ncurses,
   stdenv,
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libffi
-    libz
+    zlib
     libxml2
     ncurses
     (lib.getLib stdenv.cc.cc)

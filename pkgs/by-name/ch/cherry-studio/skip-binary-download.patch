@@ -44,7 +44,7 @@
    const moduleRoot = path.dirname(require.resolve('better-sqlite3/package.json', { paths: [projectRoot] }))
    const sourceBinding = path.join(moduleRoot, 'build/Release/better_sqlite3.node')
    fs.rmSync(sourceBinding, { force: true })
-@@ -226,13 +208,6 @@
+@@ -227,13 +209,6 @@
    buildExternalApp({ platform, arch, packaging: true })
    assertPrebuiltPackages(platform, arch)
 

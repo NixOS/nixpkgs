@@ -6,20 +6,21 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "coconutbattery";
-  version = "4.2.0,192";
+  version = "4.4.1,275";
 
   src = fetchzip {
     url = "https://coconut-flavour.com/downloads/coconutBattery_${
       lib.replaceStrings [ "." "," ] [ "" "_" ] finalAttrs.version
     }.zip";
-    hash = "sha256-pzfg+RAlCbEaBHiU/ZQcBf0Tg0BCfs0UHh62dFQVbz0=";
+    stripRoot = false;
+    hash = "sha256-khHlN5I+8efOUlBWKh2dhehxKS9cZzR7+zNy8B8UKIc=";
   };
 
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/Applications/coconutBattery.app
-    cp -R . $out/Applications/coconutBattery.app
+    mkdir -p $out/Applications
+    cp -R coconutBattery.app $out/Applications
 
     runHook postInstall
   '';

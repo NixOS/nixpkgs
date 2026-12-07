@@ -10,11 +10,11 @@
 }:
 mkKdeDerivation rec {
   pname = "kirigami-addons";
-  version = "1.16.1";
+  version = "1.16.2";
 
   src = fetchurl {
     url = "mirror://kde/stable/kirigami-addons/kirigami-addons-${version}.tar.xz";
-    hash = "sha256-EksBJnrPYDw6/Z+5WZoz/ueijWV1aJAWPpWTo5MghN0=";
+    hash = "sha256-ceXE3K37c1R0ULrg+L/jaIgyBFqnqE5bkCf+nYEKlnM=";
   };
 
   extraNativeBuildInputs = [ qttools ];

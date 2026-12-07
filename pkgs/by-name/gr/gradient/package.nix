@@ -2,6 +2,7 @@
   lib,
   aws-lc,
   callPackage,
+  e2fsprogs,
   fetchFromGitHub,
   gitMinimal,
   libgit2,
@@ -10,6 +11,7 @@
   pkg-config,
   postgresql_18,
   postgresqlTestHook,
+  protobuf,
   rustPlatform,
   sqlite,
   xz,
@@ -18,28 +20,23 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gradient";
-  version = "2.0.1";
+  version = "2.1.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "wavelens";
     repo = "gradient";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hgvTiyB9lqI3FNy6x++YbZhKpYFfHVEpHJQHRGlBiOA=";
+    hash = "sha256-usf5xA2B4Nz67wK95fdq4G+E7Ud1RUtp/GmuQWeeuEc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  cargoHash = "sha256-3ZVd3dvj3mhPpt2/AGRvk9hs8pjgRn0K2v5F6jGKz2g=";
-
-  # https://github.com/wavelens/gradient/pull/865
-  postPatch = ''
-    substituteInPlace gradient-proto/src/lib.rs \
-      --replace-fail "pub mod handler;" $'#![recursion_limit = "256"]\n\npub mod handler;'
-  '';
+  cargoHash = "sha256-niu8EJHWxpoaCfk1uTIXtXXe/v25eKJPDuOkq9cho6w=";
 
   nativeBuildInputs = [
     pkg-config
+    protobuf
     rustPlatform.bindgenHook
   ];
 
@@ -56,15 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    LIBSQLITE3_SYS_USE_PKG_CONFIG = 1;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
-  };
-
   useNextest = true;
   checkFeatures = [ "gradient-daemon/mock" ];
   nativeCheckInputs = [
+    e2fsprogs
     gitMinimal
     postgresql_18
     postgresqlTestHook
@@ -76,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     max_connections = 500
   '';
 
-  # These tests need additional setup
+  # These tests need extra setup or depend on the clock.
   cargoTestFlags = [
     "--filterset"
     "not (${
@@ -92,6 +84,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "a_root_is_walked_while_discovery_still_runs"
         "the_evaluators_are_released_once_discovery_ends"
         "attributes_on_a_derivation_yield_entry_points"
+        "only_the_root_carries_its_licenses"
+        "test_random_action_sequences_on_random_derivation_graphs_preserve_scheduler_invariants_and_finish_evaluation"
+        "sums_rollup_rows_per_label_and_bucket_for_requested_metric_and_granularity_within_window"
       ]
     })"
   ];

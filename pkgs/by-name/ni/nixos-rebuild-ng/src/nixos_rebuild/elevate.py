@@ -100,7 +100,7 @@ class Elevator(ABC):
     """How to gain root for activation commands."""
 
     #: CLI name, e.g. ``sudo`` or ``run0``.
-    name: str
+    name: ClassVar[str]
 
     @property
     def elevates(self) -> bool:
@@ -174,7 +174,7 @@ class ElevateError(Exception):
 
 @dataclass(frozen=True)
 class NoElevator(Elevator):
-    name: str = "none"
+    name: ClassVar[str] = "none"
 
     @property
     @override
@@ -204,7 +204,7 @@ class SudoElevator(Elevator):
     compatibility with the previous implementation in ``run_wrapper``.
     """
 
-    name: str = "sudo"
+    name: ClassVar[str] = "sudo"
     password: str | None = None
     extra_opts: list[str] = field(
         default_factory=lambda: shlex.split(os.getenv("NIX_SUDOOPTS", ""))
@@ -270,7 +270,7 @@ class Run0Elevator(Elevator):
     from ``polkit-stdin-agent`` for ``--ask-elevate-password``.
     """
 
-    name: str = "run0"
+    name: ClassVar[str] = "run0"
     password: str | None = None
     #: ``${toplevel}/sw/bin/polkit-stdin-agent`` on the target, set via
     #: :meth:`for_target_config`. ``None`` falls back to the target's ``PATH``.

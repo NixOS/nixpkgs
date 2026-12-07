@@ -51,7 +51,7 @@ flutter332.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "$out/app/simple-live-app/lib"
+    "${placeholder "out"}/app/simple-live-app/lib"
   ];
 
   passthru.updateScript = ./update.sh;

@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/thatSFguy/reticulum-group-chat";
     changelog = "https://github.com/thatSFguy/reticulum-group-chat/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "fwdsvc";
   };
 })

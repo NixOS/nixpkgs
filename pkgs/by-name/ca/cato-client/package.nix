@@ -4,7 +4,7 @@
   writeScript,
   autoPatchelfHook,
   dpkg,
-  libz,
+  zlib,
   lib,
 }:
 stdenv.mkDerivation rec {
@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    libz
+    zlib
     stdenv.cc.cc
   ];
 

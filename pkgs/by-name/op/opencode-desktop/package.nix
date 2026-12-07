@@ -14,6 +14,7 @@
   stdenv,
   stdenvNoCC,
   writableTmpDirAsHomeHook,
+  zstd,
 
   commandLineArgs ? "",
 }:
@@ -26,8 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   inherit (opencode)
     version
     src
-    node_modules
-    patches
+    bunDeps
     ;
 
   __structuredAttrs = true;
@@ -65,6 +65,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     nodejs # for patchShebangs node_modules
     makeBinaryWrapper
     writableTmpDirAsHomeHook
+    zstd
   ]
   ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
     actool
@@ -90,7 +91,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   configurePhase = ''
     runHook preConfigure
 
-    cp -R "$node_modules"/. .
+    export BUN_INSTALL_CACHE_DIR="$(mktemp -d)"
+    tar --zstd --no-same-owner \
+      -xf "$bunDeps/bun-cache.tar.zst" \
+      -C "$BUN_INSTALL_CACHE_DIR"
+    bun install \
+      --filter './' \
+      --filter './packages/app' \
+      --filter './packages/cli' \
+      --filter './packages/desktop' \
+      --offline \
+      --frozen-lockfile \
+      --ignore-scripts
     patchShebangs node_modules
     patchShebangs packages/*/node_modules
 

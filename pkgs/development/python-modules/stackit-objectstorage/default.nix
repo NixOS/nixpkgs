@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "stackit-objectstorage";
-  version = "1.8.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "stackit_objectstorage";
     inherit (finalAttrs) version;
-    hash = "sha256-ihpbUEYsDmGAviNQZOGC8Zr4wHr8VH8i9pX05h+Tcgk=";
+    hash = "sha256-4nKH1s6GmO1GD1d5M2jUG5tBhrZW6Bjr++L5Sr2y6O8=";
   };
 
   build-system = [ hatchling ];

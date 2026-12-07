@@ -9,13 +9,13 @@
 
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "recon";
-  version = "1.1.3";
+  version = "1.1.4";
 
   src = fetchFromGitHub {
     owner = "Nutcake";
     repo = "Recon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-smXV3F8+WzjWXx6KMUS4IhNH6sluCCEQIOkB3eysbPQ=";
+    hash = "sha256-2Yu1QrmcSAW8Rwtc0/+qVXn0NlgG36ef49cMVuBQtiU=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;

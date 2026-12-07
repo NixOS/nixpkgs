@@ -38,7 +38,7 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "tinygo";
-  version = "0.44.0";
+  version = "0.45.0";
 
   __structuredAttrs = true;
 
@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
     owner = "tinygo-org";
     repo = "tinygo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qf8/PtNaUdZEz8nn8oYdj0MWoSGzzHPC3AsjNo7zmRs=";
+    hash = "sha256-avq0HGLXNgKEOKYVui03votIikIPielonlIATgwRvyU=";
     fetchSubmodules = true;
     # The public hydra server on `hydra.nixos.org` is configured with
     # `max_output_size` of 3GB. The purpose of this `postFetch` step
@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-PWU4bZOPdFFXDPG6FN8LbdJ0nKAri8o03nizvZ5rSWM=";
+  vendorHash = "sha256-tnyPygCaBv7I73SA1GSjr+/n4JWfh1d6KJARHKTAw0w=";
 
   patches = [
     ./Makefiles.patch

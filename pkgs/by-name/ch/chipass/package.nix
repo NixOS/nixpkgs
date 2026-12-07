@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromCodeberg,
-  fetchpatch,
 
   appstream,
   asciidoctor,
@@ -36,13 +35,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chipass";
-  version = "2026.09.0";
+  version = "2026.11.2";
 
   src = fetchFromCodeberg {
     owner = "ChiPass";
     repo = "ChiPass";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6nA7NziEgiQolhx5cGdyZZTJ5JcKWz9WQOiJ3JiZ6UQ=";
+    hash = "sha256-eyUoYz/DCCNoCkOAzitgcJMndb/06/jsl0Gu0SOlrnQ=";
   };
 
   strictDeps = true;
@@ -55,26 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       "-D__BIG_ENDIAN__=${if stdenv.hostPlatform.isBigEndian then "1" else "0"}"
     ];
   };
-
-  # Fixes removal of 'QTEST_DISABLE_KEYPAD_NAVIGATION' in Qt 6.12.
-  # Fixed upstream in https://codeberg.org/ChiPass/ChiPass/pulls/247
-  # Remove on next version bump.
-  patches = [
-    ./0001-fix_qt6_keypad_removal.patch
-    # Botan 3.14 randomizes ECDSA signatures by default, which breaks
-    # TestPasskeys' hardcoded signatures; request RFC 6979 signatures again.
-    # Backported from main, remove on next version bump.
-    (fetchpatch {
-      name = "botan-3.14-deterministic-ecdsa.patch";
-      url = "https://codeberg.org/ChiPass/ChiPass/commit/61e8d48334e9f840ea49737b58417fe1f273d8da.patch";
-      hash = "sha256-+gPXFxBPOB3Xb1yhoO6fz3T1wwBniNQ/6cC8ZT7XT6A=";
-    })
-    (fetchpatch {
-      name = "botan-3.14-deterministic-ecdsa-format.patch";
-      url = "https://codeberg.org/ChiPass/ChiPass/commit/387a12b979377cc42a708a3364f349021e06def2.patch";
-      hash = "sha256-5/2HrgO/wF9btdx9mkcCXtfGDQPmiXfCue5MtFMcSNc=";
-    })
-  ];
 
   # Upstream develops against a build of PCSC from Xcode.
   # The types are incompatible with nixpkgs pcsclite.
