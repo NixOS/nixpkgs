@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       CaitlinDavitt
+      fazzi
       matthiasbeyer
     ];
     platforms = lib.platforms.unix;
