@@ -20,7 +20,6 @@ A minimal single-node server using SQLite:
 ```nix
 {
   services.turnstone = {
-    enable = true;
     database.backend = "sqlite";
     server.enable = true;
   };
@@ -122,3 +121,22 @@ External tool servers implementing the Model Context Protocol can be declared un
 ## Reverse Proxy {#module-services-turnstone-proxy}
 
 The server and console bind to `127.0.0.1` by default. Expose them publicly by configuring a reverse proxy such as Nginx or Caddy with TLS termination.
+
+## OIDC Authentication {#module-services-turnstone-oidc}
+
+Bootstrap OIDC settings can be configured via `extraBootstrapSettings.oidc` (or `TURNSTONE_OIDC_*` environment variables) together with `services.turnstone.oidcClientSecretFile`:
+
+```nix
+{
+  services.turnstone = {
+    oidcClientSecretFile = "/run/secrets/turnstone-oidc.secret";
+
+    server.extraBootstrapSettings.oidc = {
+      enabled = true;
+      issuer = "https://auth.example.com";
+      client_id = "turnstone";
+      redirect_base = "https://turnstone.example.com";
+    };
+  };
+}
+```

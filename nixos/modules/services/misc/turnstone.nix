@@ -415,15 +415,23 @@ in
               && cfg.database.url != null
               && cfg.database.createLocally
             )
-            "services.turnstone: a custom database.url is set but database.createLocally is also true. The locally provisioned database will be created but not used.";
+            "services.turnstone: a custom database.url is set but database.createLocally is also true. The locally provisioned database will be created but not used."
+        ++
+          lib.optional
+            (
+              cfg.database.backend == "sqlite"
+              && cfg.server.enable
+              && cfg.console.enable
+            )
+            "services.turnstone: running both server and console with SQLite is not recommended for production; consider using the PostgreSQL backend for shared storage.";
     })
 
     # ── PostgreSQL auto-provisioning ───────────────────────────────
     (lib.mkIf (cfg.database.createLocally && cfg.database.backend == "postgresql" && (cfg.server.enable || cfg.console.enable)) {
       assertions = [
         {
-          assertion = cfg.database.user == cfg.database.name;
-          message = "services.turnstone.database.user must equal database.name when database.createLocally is true for peer authentication.";
+          assertion = cfg.database.user == "turnstone";
+          message = "services.turnstone.database.user must be \"turnstone\" when database.createLocally is true for Unix socket peer authentication.";
         }
       ];
       services.postgresql = {
@@ -508,13 +516,13 @@ in
           script = ''
             set -euo pipefail
             ${lib.optionalString (cfg.jwtSecretFile != null) ''
-              export TURNSTONE_JWT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/jwt-secret")"
+              export TURNSTONE_JWT_SECRET="$(< "$CREDENTIALS_DIRECTORY/jwt-secret")"
             ''}
             ${lib.optionalString (cfg.oidcClientSecretFile != null) ''
-              export TURNSTONE_OIDC_CLIENT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
+              export TURNSTONE_OIDC_CLIENT_SECRET="$(< "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
             ''}
             ${lib.optionalString (cfg.server.openrouterKeyFile != null) ''
-              export OPENROUTER_API_KEY="$(cat "$CREDENTIALS_DIRECTORY/openrouter-key")"
+              export OPENROUTER_API_KEY="$(< "$CREDENTIALS_DIRECTORY/openrouter-key")"
             ''}
             exec ${lib.getExe' cfg.package "turnstone-server"} ${
               lib.escapeShellArgs (
@@ -545,6 +553,9 @@ in
               inherit (cfg.console) host port;
             };
             database = databaseSettings;
+            security = lib.optionalAttrs (cfg.mcpEncryptionKeyFile != null) {
+              mcp_token_encryption_key = "@MCP_ENCRYPTION_KEY@";
+            };
           } cfg.console.extraBootstrapSettings;
 
           consoleConfigFile = settingsFormat.generate "turnstone-console-config.toml" consoleSettings;
@@ -552,6 +563,7 @@ in
           setupScript = pkgs.writeShellScript "turnstone-console-setup" ''
             set -euo pipefail
             install -m 0600 ${consoleConfigFile} ${consoleStateDir}/console-config.toml
+            ${mkReplaceSecretLines { target = "${consoleStateDir}/console-config.toml"; }}
           '';
         in
         {
@@ -571,6 +583,9 @@ in
             User = "turnstone";
             Group = "turnstone";
             StateDirectory = "turnstone-console";
+            ReadWritePaths = lib.optional (
+              cfg.database.backend == "sqlite" && cfg.database.path != null
+            ) (builtins.dirOf cfg.database.path);
             WorkingDirectory = consoleStateDir;
             LoadCredential = mkLoadCredentials { isServer = false; };
             ExecStartPre = [ "${setupScript}" ];
@@ -580,10 +595,10 @@ in
           script = ''
             set -euo pipefail
             ${lib.optionalString (cfg.jwtSecretFile != null) ''
-              export TURNSTONE_JWT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/jwt-secret")"
+              export TURNSTONE_JWT_SECRET="$(< "$CREDENTIALS_DIRECTORY/jwt-secret")"
             ''}
             ${lib.optionalString (cfg.oidcClientSecretFile != null) ''
-              export TURNSTONE_OIDC_CLIENT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
+              export TURNSTONE_OIDC_CLIENT_SECRET="$(< "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
             ''}
             exec ${lib.getExe' cfg.package "turnstone-console"} ${
               lib.escapeShellArgs [
