@@ -2,6 +2,7 @@
   lib,
   appimageTools,
   fetchurl,
+  nix-update-script,
 }:
 
 appimageTools.wrapType2 (finalAttrs: {
@@ -19,6 +20,13 @@ appimageTools.wrapType2 (finalAttrs: {
     substituteInPlace $out/share/applications/com.mockoon.app.desktop \
       --replace-fail 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^v([0-9.]+)$"
+    ];
+  };
 
   meta = {
     description = "Easiest and quickest way to run mock APIs locally";
