@@ -210,10 +210,11 @@ let
     lateDevice = {
       name = "lateDevice";
       nodes.client = clientConfig {
-        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
+        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s after NetworkManager starts.
         boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
         systemd.services.load-nic = {
           wantedBy = [ "multi-user.target" ];
+          after = [ "NetworkManager.service" ];
           serviceConfig.Type = "oneshot";
           script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
         };
