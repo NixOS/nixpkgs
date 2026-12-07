@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "relic";
-  version = "8.2.0";
+  version = "8.3.0";
 
   src = fetchFromGitHub {
     owner = "sassoftware";
     repo = "relic";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-dXvKbuAJCL+H0Gh0ZF1VvtY+7cgjq7gs8zwtenI3JuI=";
+    sha256 = "sha256-frVcE/UREdnmVVlRHqj18Y0sCJdAJIiFJjsLfDjtmiw=";
   };
 
-  vendorHash = "sha256-3ERGIZZM8hNbt8kYApcqaL2LJ3V5aloSsmJavX2VSpw=";
+  vendorHash = "sha256-9RWpwH1TC3jLQA0cTN6VbG/Ip4hDGdoKKIe+Q2+i/R8=";
 
   ldflags = [
     "-s"

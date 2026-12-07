@@ -6,6 +6,7 @@
   libxcb,
   pkg-config,
   libxcb-util,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.12";
   src = fetchurl {
     url = "https://www.freedesktop.org/software/startup-notification/releases/startup-notification-${finalAttrs.version}.tar.gz";
-    sha256 = "3c391f7e930c583095045cd2d10eb73a64f085c7fde9d260f2652c7cb3cfbe4a";
+    hash = "sha256-PDkffpMMWDCVBFzS0Q63OmTwhcf96dJg8mUsfLPPvko=";
   };
 
   configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
@@ -27,9 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-util
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     homepage = "https://www.freedesktop.org/software/startup-notification";
     description = "Application startup notification and feedback library";
     license = lib.licenses.lgpl2;
+    pkgConfigModules = [ "libstartup-notification-1.0" ];
   };
 })

@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bootvine";
-  version = "0.1.5";
+  version = "0.2.0";
   __structuredAttrs = true;
 
   src = fetchFromGitea {
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "wvhulle";
     repo = "bootvine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YZhRJqsSuwA/Xh5RSELzVh1j7q9d+gwCc4iQs6cd4J0=";
+    hash = "sha256-pG3ZNAY7Ykp6zJqF9mZpTuLOSLmOqwjK5u0nFeFs4H8=";
   };
 
-  cargoHash = "sha256-wa9ceOMdKXgXQMmkoQYDvpwQieE9Z3LSm9X06HlwrVo=";
+  cargoHash = "sha256-hGzxktjQLz/Fa7QayDXIcJdXNBqgkKb6ezPnd3jyRys=";
 
   cargoBuildFlags = [
     "--bin"

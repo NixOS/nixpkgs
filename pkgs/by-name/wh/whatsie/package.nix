@@ -6,6 +6,7 @@
   qt6,
   linkFarm,
   hunspellDictsChromium,
+  tzdata,
   dictionaries ? [
     hunspellDictsChromium.en-us
   ],
@@ -21,13 +22,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "whatsie";
-  version = "6.2.0";
+  version = "6.3.0";
 
   src = fetchFromGitHub {
     owner = "keshavbhatt";
     repo = "whatsie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-08kJolKPSzKslsUonbwUccpHuThLUCelgqfR8pksnoE=";
+    hash = "sha256-6j98vBfZMqOcl/zzp7nKlz9UIXbKhU2+GaLxhzArLjQ=";
   };
 
   buildInputs = [
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   doCheck = true;
+
+  nativeCheckInputs = [ tzdata ];
 
   preCheck = ''
     export HOME=$(mktemp -d)

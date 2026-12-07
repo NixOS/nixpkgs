@@ -17,6 +17,7 @@ let
       hash = "sha256-co1ntvRwcyARLK3Jh2GonME+fDE+mzZnYKnVnDMm9qs=";
     };
     vendorHash = "sha256-sxmdef7HYrzwDRRkrazYatODKU1KM7Te1HXKN+IrHV0=";
+    __structuredAttrs = true;
     meta = {
       description = "Community managed domain list";
       homepage = "https://github.com/v2fly/domain-list-community";
@@ -32,6 +33,8 @@ stdenv.mkDerivation {
     src
     meta
     ;
+  __structuredAttrs = true;
+  strictDeps = true;
   buildPhase = ''
     runHook preBuild
     ${generator}/bin/domain-list-community -datapath $src/data

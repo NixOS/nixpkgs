@@ -110,10 +110,23 @@ clangStdenv.mkDerivation (finalAttrs: {
 
     sed -i '3i #include <cstring>' src/video_core/amdgpu/regs.cpp
     sed -i '/#pragma once/a #include <cstring>' src/video_core/amdgpu/resource.h
+  ''
+  # The magic_enum range of Opcode stops at GroupAny, but Memtime comes after it.
+  # magic-enum >= 0.10.0 rejects named values outside the reflected range.
+  + ''
+    substituteInPlace src/shader_recompiler/ir/opcodes.h \
+      --replace-fail \
+        "static_cast<int>(Shader::IR::Opcode::GroupAny)" \
+        "static_cast<int>(Shader::IR::Opcode::Memtime)"
   '';
 
   env = {
-    NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+    NIX_CFLAGS_COMPILE = toString [
+      "-Wno-deprecated-declarations"
+      # magic-enum >= 0.10.0 auto-detects enums with operator| and operator& as flags,
+      # which breaks on multi-bit named values (e.g. MemoryProt::CpuReadWrite)
+      "-DMAGIC_ENUM_NO_AUTO_IS_FLAGS"
+    ];
 
     # System Zstd is not linked by default
     NIX_LDFLAGS = "-lzstd";

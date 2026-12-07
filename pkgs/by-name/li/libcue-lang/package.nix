@@ -52,6 +52,8 @@ buildGoModule (finalAttrs: {
     runHook postInstall
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Use CUE from C and C-like languages";
     homepage = "https://cuelang.org/";

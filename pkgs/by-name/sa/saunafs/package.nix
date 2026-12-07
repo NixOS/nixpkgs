@@ -17,7 +17,7 @@
   isa-l,
   judy,
   prometheus-cpp,
-  libz,
+  zlib,
   gtest,
 }:
 
@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     isa-l
     judy
     prometheus-cpp
-    libz
+    zlib
     gtest
   ];
 

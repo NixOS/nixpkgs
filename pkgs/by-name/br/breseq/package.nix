@@ -4,7 +4,7 @@
   fetchFromGitHub,
   callPackage,
   nix-update-script,
-  libz,
+  zlib,
   libtool,
   bash,
   perl,
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     bash
     perl
-    libz
+    zlib
     libtool
   ];
 

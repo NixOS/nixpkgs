@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "marantz-rs232";
-  version = "2.1.1";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "marantz-rs232";
     tag = finalAttrs.version;
-    hash = "sha256-t/3TQNvwwqwWkcKC3lEmM9iJK6vjJ5WgqvP1fbC82vI=";
+    hash = "sha256-DZywA/cbPXpdARJ3c2umy1Kmhu8g5Uq1aSumMGlZxSA=";
   };
 
   postPatch = ''

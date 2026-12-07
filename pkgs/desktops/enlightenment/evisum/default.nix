@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "evisum";
-  version = "2.0.16";
+  version = "2.0.19";
 
   src = fetchurl {
     url = "https://download.enlightenment.org/rel/apps/evisum/evisum-${finalAttrs.version}.tar.xz";
-    hash = "sha256-BPfQVlqAXaQJwkMe+P+8FLw94gxkmlD7gxU+plUYcU4=";
+    hash = "sha256-b8NIyOaXWYPfwjkPPrLRwGEZMDeisS38bfzdstwToLA=";
   };
 
   nativeBuildInputs = [

@@ -1299,6 +1299,9 @@ let
 
         KEYBOARD_APPLESPI = lib.mkIf stdenv.hostPlatform.isx86 module;
 
+        # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
+        LEDS_BRIGHTNESS_HW_CHANGED = yes;
+
         KEXEC_FILE = option yes;
         KEXEC_JUMP = option yes;
         KEXEC_HANDOVER = whenAtLeast "6.16" (option yes);

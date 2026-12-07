@@ -6,7 +6,7 @@
   cmake,
   ninja,
   libarchive,
-  libz,
+  zlib,
   cef-binary,
   luajit,
   libxxf86vm,
@@ -75,7 +75,7 @@ let
       libx11
       libxcb
       libarchive
-      libz
+      zlib
       cef
       jdk17
     ];
@@ -133,7 +133,7 @@ buildFHSEnv {
       pango
       cairo
       gdk-pixbuf
-      libz
+      zlib
       libcap
       libsecret
       SDL2

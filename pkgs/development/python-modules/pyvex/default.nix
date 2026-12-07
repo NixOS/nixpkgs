@@ -2,14 +2,14 @@
   lib,
   stdenv,
   bitstring,
-  buildPythonPackage,
   buildPackages,
+  buildPythonPackage,
   cffi,
   cmake,
   fetchFromGitHub,
   ninja,
+  pyprojectVersionPatchHook,
   pytestCheckHook,
-  pythonOlder,
   scikit-build-core,
 }:
 
@@ -17,10 +17,8 @@ buildPythonPackage (finalAttrs: {
   pname = "pyvex";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.7";
+  version = "10.0.8";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
@@ -45,6 +43,7 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [
     cmake
     ninja
+    pyprojectVersionPatchHook
   ];
 
   dontUseCmakeConfigure = true;

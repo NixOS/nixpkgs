@@ -29,21 +29,22 @@ in
     settings = lib.mkOption {
       type = tomlFormat.type;
       default = { };
-      example = lib.literalExpression ''
+      example = lib.literalExpression /* nix */ ''
         {
           name = "my-desktop";
           address = "0.0.0.0";
           application = [
             {
               title = "Steam";
-              command = [ "steam" "steam://open/bigpicture" ];
+              command = [ "steam" "-steamos3" "steam://open/bigpicture" ];
+              steam_integration = true;
             }
           ];
           application_scanner = [
             {
               type = "steam";
               library = "$HOME/.local/share/Steam";
-              command = [ "steam" "-bigpicture" "steam://rungameid/{game_id}" ];
+              command = [ "steam" "-steamos3" "-bigpicture" "steam://rungameid/{game_id}" ];
             }
           ];
         }
@@ -122,16 +123,20 @@ in
     ];
 
     boot.kernelModules = [
-      "uinput"
       "uhid"
+      "cuse" # used by Moonshine's uinput proxy
     ];
 
     environment.systemPackages = [ cfg.package ];
 
-    # Make the implicit WSI Vulkan layer available to launched applications.
-    hardware.graphics = {
-      enable = true;
-      extraPackages = [ cfg.package ];
+    hardware = {
+      # Make the implicit WSI Vulkan layer available to launched applications.
+      graphics = {
+        enable = true;
+        extraPackages = [ cfg.package ];
+      };
+
+      uinput.enable = true;
     };
 
     networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
@@ -172,7 +177,10 @@ in
       groups.moonshine = { };
       users.${cfg.user} = {
         linger = true;
-        extraGroups = [ "input" ];
+        extraGroups = [
+          "input"
+          "uinput"
+        ];
       };
     };
   };

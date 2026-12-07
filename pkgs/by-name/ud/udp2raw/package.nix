@@ -2,21 +2,19 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gnumake,
   makeWrapper,
   iptables,
-  glibc,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "udp2raw";
-  version = "20230206.0";
+  version = "20261129.0";
 
   src = fetchFromGitHub {
     owner = "wangyu-";
     repo = "udp2raw";
     rev = finalAttrs.version;
-    hash = "sha256-mchSaqw6sOJ7+dydCM8juP7QMOVUrPL4MFA79Rvyjdo=";
+    hash = "sha256-VscSXKD5vLl43LCfef77jHlyv9FZEo9KeiTVGhboSVg=";
   };
 
   nativeBuildInputs = [
@@ -40,17 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
     "cc_local=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
   ];
 
-  makeTarget = "all";
-
   installPhase = ''
     runHook preInstall
-    install -Dm755 udp2raw "$out/bin/udp2raw"
-    runHook postInstall
-  '';
 
-  postInstall = ''
-    wrapProgram "$out/bin/udp2raw" \
-      --prefix PATH : "${lib.makeBinPath [ iptables ]}"
+    install -Dm755 udp2raw "$out/bin/udp2raw"
+    wrapProgram "$out/bin/udp2raw" --prefix PATH : "${lib.makeBinPath [ iptables ]}"
+
+    runHook postInstall
   '';
 
   meta = {

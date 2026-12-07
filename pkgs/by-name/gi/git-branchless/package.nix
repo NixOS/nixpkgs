@@ -7,7 +7,7 @@
   pkg-config,
   rustPlatform,
   libgit2,
-  libz,
+  zlib,
   sqlite,
   stdenv,
   versionCheckHook,
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     ncurses
     libgit2
-    libz
+    zlib
     openssl
     sqlite
   ];

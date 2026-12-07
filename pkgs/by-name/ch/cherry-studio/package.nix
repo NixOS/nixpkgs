@@ -5,7 +5,7 @@
   fetchPnpmDeps,
   git,
   electron_45,
-  nodejs-slim,
+  nodejs-slim_24,
   pnpm_12,
   pnpmConfigHook,
   makeWrapper,
@@ -42,23 +42,28 @@
 
 let
   electron = electron_45;
+  nodejs = nodejs-slim_24;
   pnpm = pnpm_12;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cherry-studio";
-  version = "2.2.3";
+  version = "2.2.6";
 
   src = fetchFromGitHub {
     owner = "CherryHQ";
     repo = "cherry-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FXrLT/uOzw0ZvX3TZRhFg6XmPDrUWOzYqVuwlhW0oqQ=";
+    hash = "sha256-35/CbftqDMdYsT/pIZmgOXvZ6wnbpWYzKwtSzaqPy/4=";
   };
 
   patches = [
     # Avoid network access and Docker in upstream's packaging hooks. External
     # tools are bundled from nixpkgs, and native addons are built from source.
     ./skip-binary-download.patch
+    # Ensure reproducible builds: drop Rolldown region comments leaking absolute
+    # worker importer paths, avoid PID-suffixed output names and Clang module
+    # caching for the selection panel, and strip Swift helper debug info at link time.
+    ./reproducible-build.patch
   ];
 
   postPatch = ''
@@ -75,12 +80,12 @@ stdenv.mkDerivation (finalAttrs: {
     inherit pnpm;
     nativeBuildInputs = [ git ];
     fetcherVersion = 5;
-    hash = "sha256-MisVR5FmssModvjGMbAyQC2FuJWTVvMtr19jtbTWoAk=";
+    hash = "sha256-SFcRhEpxESe3reReeA8Ue0Sa08uXA7g1HqWMS50qBBc=";
   };
 
   nativeBuildInputs = [
-    nodejs-slim
-    (nodejs-slim.python.withPackages (ps: with ps; [ setuptools ]))
+    nodejs
+    (nodejs.python.withPackages (ps: with ps; [ setuptools ]))
     pnpm
     pnpmConfigHook
     makeWrapper
@@ -126,6 +131,12 @@ stdenv.mkDerivation (finalAttrs: {
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
     NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-I${lib.getDev libevdev}/include/libevdev-1.0";
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    # Keep unpacked native addons identical before fixupPhase strips them, so the
+    # integrity hashes electron-builder records in app.asar are reproducible.
+    ZERO_AR_DATE = "1";
+    NIX_CFLAGS_LINK = "-Wl,-S";
   };
 
   buildPhase = ''
@@ -136,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     pnpm run postinstall
     node_modules/.bin/electron-vite build
-    node_modules/.bin/electron-vite build --config electron.vite.entries.config.ts
+    pnpm run build:utility-process
 
     bundledBinaries=resources/binaries/${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}
     mkdir -p "$bundledBinaries"

@@ -5,9 +5,6 @@
   stdenv,
   ocamlPackages,
   coqPackages,
-  rubber,
-  hevea,
-  emacs,
   version ? "1.8.2",
   ideSupport ? true,
   wrapGAppsHook3,
@@ -50,11 +47,6 @@ stdenv.mkDerivation rec {
     [
       ocamlgraph
       zarith
-      # Emacs compilation of why3.el
-      emacs
-      # Documentation
-      rubber
-      hevea
     ]
     ++
       lib.optional ideSupport
@@ -75,13 +67,19 @@ stdenv.mkDerivation rec {
         flocq
       ]);
 
-  propagatedBuildInputs = with ocamlPackages; [
-    camlzip
-    menhirLib
-    (if lib.versionAtLeast version "1.8.0" then zarith else num)
-    re
-    sexplib
-  ];
+  propagatedBuildInputs =
+    with ocamlPackages;
+    [
+      camlzip
+      menhirLib
+      (if lib.versionAtLeast version "1.8.0" then zarith else num)
+      re
+      sexplib
+    ]
+    ++ lib.optionals (lib.versionAtLeast version "1.9.0") [
+      ocamlgraph
+      ppx_sexp_conv
+    ];
 
   enableParallelBuilding = true;
 

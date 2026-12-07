@@ -8,10 +8,10 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "fiddler-everywhere";
-  version = "8.4.0";
+  version = "8.5.0";
   src = fetchurl {
     url = "https://downloads.getfiddler.com/linux/fiddler-everywhere-${finalAttrs.version}.AppImage";
-    hash = "sha256-po0Vb6HXmJfPB7XHhxd1vCdXy262YpRY4BwpwLObBrI=";
+    hash = "sha256-0UiRqfB9mxwLKuKhgQVjkB25blpHpLGVDANTgRz3aqQ=";
   };
 
   extraPkgs = pkgs: [ pkgs.icu ];

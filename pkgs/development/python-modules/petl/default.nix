@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "petl";
-  version = "1.7.29";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "petl-developers";
     repo = "petl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1pfnjdosPN06eYJEY5ez8Ckngy0tNF5/5oLmSESBuNY=";
+    hash = "sha256-eyTKPuarkuZZ7HOzxEgQFv4zt8vRan06MM8rqU22Mq4=";
   };
 
   build-system = [

@@ -95,7 +95,9 @@ stdenv.mkDerivation rec {
     #!/usr/bin/env nix-shell
     #!nix-shell -i bash -p curl gnugrep common-updater-scripts
     set -eou pipefail;
-    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
+    feed_versions=$(curl -fsSL https://fractalsoftworks.com/feed/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)")
+    # Don't downgrade package if current version is for some reason missing from the feed
+    version=$(printf '%s\n' "${version}" "$feed_versions" | sort -V | tail -n 1)
     update-source-version ${pname} "$version" --file=./pkgs/by-name/st/starsector/package.nix
   '';
 

@@ -1,7 +1,7 @@
-diff --git a/make/config.mk b/make/config.mk
-index 020024e4..f1020ed7 100644
---- a/make/config.mk
-+++ b/make/config.mk
+diff --git c/make/config.mk i/make/config.mk
+index 8e7dd810..96890ef6 100644
+--- c/make/config.mk
++++ i/make/config.mk
 @@ -20,11 +20,6 @@ LLVM_VERSIONS = 19 18 17 16 15
  errifempty = $(if $(1),$(1),$(error $(2)))
  detect = $(shell which $(call errifempty,$(firstword $(foreach p,$(2),$(shell command -v $(p) 2> /dev/null && echo $(p)))),failed to locate $(1) at any of: $(2)))
@@ -14,10 +14,10 @@ index 020024e4..f1020ed7 100644
  # First search for a custom built copy, then move on to explicitly version-tagged binaries, then just see if the tool is in path with its normal name.
  findLLVMTool = $(call detect,$(1),$(abspath llvm-build/bin/$(1)) $(foreach ver,$(LLVM_VERSIONS),$(call toolSearchPathsVersion,$(1),$(ver))) $(1))
  CLANG ?= $(call findLLVMTool,clang)
-diff --git a/make/release.mk b/make/release.mk
-index bf2e0f09..4ea9e581 100644
---- a/make/release.mk
-+++ b/make/release.mk
+diff --git c/make/release.mk i/make/release.mk
+index 054edd98..52ae8bdf 100644
+--- c/make/release.mk
++++ i/make/release.mk
 @@ -1,9 +1,8 @@
  # Build the release tarball and the Debian package.
  
@@ -37,13 +37,13 @@ index bf2e0f09..4ea9e581 100644
  	@cp -rp lib/CMSIS/CMSIS/Include      build/release/tinygo/lib/CMSIS/CMSIS
  	@cp -rp lib/CMSIS/README.md          build/release/tinygo/lib/CMSIS
  	@cp -rp lib/macos-minimal-sdk/*      build/release/tinygo/lib/macos-minimal-sdk
-@@ -125,8 +123,7 @@ endif
- 	@cp -rp lib/wasi-libc/libc-top-half/sources                     build/release/tinygo/lib/wasi-libc/libc-top-half
- 	@cp -rp lib/wasi-cli/wit                                        build/release/tinygo/lib/wasi-cli/wit
+@@ -127,8 +125,7 @@ endif
+ 	@cp -rp lib/wasi-libc-lockfile-stub.c                           build/release/tinygo/lib
+ 	@cp -rp lib/wasi-libc/wasi/p2/wit                                build/release/tinygo/lib/wasi-libc/wasi/p2
  	@cp -rp lib/xtensa/include                                      build/release/tinygo/lib/xtensa
 -	@cp -rp ${LLVM_PROJECTDIR}/compiler-rt/lib/builtins build/release/tinygo/lib/compiler-rt-builtins
 -	@cp -rp ${LLVM_PROJECTDIR}/compiler-rt/LICENSE.TXT  build/release/tinygo/lib/compiler-rt-builtins
 +	@cp -rp lib/compiler-rt-builtins     build/release/tinygo/lib/compiler-rt-builtins
- 	@cp -rp src                          build/release/tinygo/src
- 	@cp -rp targets                      build/release/tinygo/targets
+ 	@cp -rp src                          build/release/tinygo/
+ 	@cp -rp targets                      build/release/tinygo/
  

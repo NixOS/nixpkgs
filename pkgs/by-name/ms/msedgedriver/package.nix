@@ -12,7 +12,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "msedgedriver";
-  version = "158.0.4370.45";
+  version = "158.0.4370.61";
 
   src =
     let
@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
       hash =
         {
-          mac64_m1 = "sha256-0eCdV4Tn+OG5BksxdtEcsinhhBxUDS/U+d1SMzP2SkQ=";
-          mac64 = "sha256-UXcdoRo5ekV/bFwv1+vZBtiafMsMnviTbgjZyZFf7XA=";
-          linux64 = "sha256-e65HWwIHDgF7w88Vz9WrdoTgy2n3FXQhd2cwL8rb/3A=";
+          mac64_m1 = "sha256-QiTpM9XDvjfxXuaAQsFb4CaVpR4ItJXMCV1wF0DtwLA=";
+          mac64 = "sha256-zwlP040Zpdw5xpKDPPGZbDRYqcb3drv0Q6qoRYC5P58=";
+          linux64 = "sha256-CwiPbt/pE6S8AYAIKmc4llJO3mQ6ST/waaAVwkV7z1s=";
         }
         .${driverArch};
       stripRoot = false;

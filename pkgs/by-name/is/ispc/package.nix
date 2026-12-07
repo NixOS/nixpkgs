@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tomhhT1pxpEkoO1om7OcnxuqQIYIySqinCxnfth3Rh4";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     which
@@ -40,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     python3
     llvmPackages.libllvm.dev
-    onetbb
   ];
 
   buildInputs = with llvmPackages; [
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     libclang
     openmp
     ncurses
+    onetbb
   ];
 
   postPatch =

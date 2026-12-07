@@ -6,7 +6,7 @@
   installShellFiles,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
   zstd,
 }:
 
@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
     zstd
   ];
 

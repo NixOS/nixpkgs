@@ -16,7 +16,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gridline";
-  version = "0.7.8";
+  version = "0.7.9";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lolitemaultes";
     repo = "Gridline";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SrAr6+UzeHiIjTOwwnEZiVc+i0lLxuzJDMl+Eb9jS2o=";
+    hash = "sha256-MTBOW+jFQoIdaPtzX5ALSOkZY/Mn+UC/F2qWdtZkUGU=";
   };
 
   nativeBuildInputs = [

@@ -1,7 +1,6 @@
-{ lib, ... }:
+{ ... }:
 {
   name = "moodle";
-  meta.maintainers = [ lib.maintainers.aanderse ];
 
   nodes.machine =
     { ... }:

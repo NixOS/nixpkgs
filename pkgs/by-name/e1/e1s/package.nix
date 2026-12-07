@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "e1s";
-  version = "2.0.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "keidarcy";
     repo = "e1s";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bOG6txoreiP/buYO3rvcxhL1yAxlECkbwf9FqvWLz9k=";
+    hash = "sha256-vWr6tHLCXB05HbMOTwacW/MTAxV2WVhpd/6WJdW0ZFc=";
   };
 
-  vendorHash = "sha256-vVUuoAsoxVKDGxLOQBjOx56IiPWBbtYBJbJNq+kPV7A=";
+  vendorHash = "sha256-U4BQoW4ooT7+A1nMsnq5Mfo5jBp8CxzSkH2/MuSJYwo=";
 
   meta = {
     description = "Easily Manage AWS ECS Resources in Terminal";

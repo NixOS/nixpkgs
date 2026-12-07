@@ -34,7 +34,7 @@
   bzip2,
   zstdSupport ? true,
   zstd,
-  openglSupport ? !stdenv.hostPlatform.isDarwin,
+  openglSupport ? true,
   libepoxy,
 }:
 
@@ -92,8 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       doronbehar
     ];
-    # never built on aarch64-darwin since first introduction in nixpkgs
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "gwyddion3";
   };
 })

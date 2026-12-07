@@ -16,13 +16,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "mo-viewer";
-  version = "1.8.0";
+  version = "1.8.2";
 
   src = fetchFromGitHub {
     owner = "k1LoW";
     repo = "mo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ITHJJT3xbA2HXwU2YVetyKlmNmlhwdFTiY0azH6Mgtk=";
+    hash = "sha256-PI53zs/E3grJhfXfUjhdwQgAbwk0klbexYFzwB6q7ZA=";
   };
 
   frontend = stdenvNoCC.mkDerivation (finalFrontendAttrs: {
@@ -52,7 +52,7 @@ buildGoModule (finalAttrs: {
       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
       pnpm = pnpm_10;
       fetcherVersion = 4;
-      hash = "sha256-PpDGiEZXh5vjaiIZku4fInnu9xrdMyY4RYCkw0Eapa4=";
+      hash = "sha256-RXQZJAl0fFvX77XINvcsnTnSy4br84zN8La+lEN1M+o=";
     };
 
     nativeBuildInputs = [
@@ -74,7 +74,7 @@ buildGoModule (finalAttrs: {
     '';
   });
 
-  vendorHash = "sha256-k5yOrB+3kVwC2DEJ63I+EycaT6BZPmkkRLixaDntETU=";
+  vendorHash = "sha256-nWqJpCJ309kHb4VZD2sXgVxdmmattTClkMR4mpx6G5A=";
 
   preBuild = ''
     cp -r ${finalAttrs.frontend} internal/static/dist

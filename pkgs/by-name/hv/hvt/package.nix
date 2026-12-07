@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hvt";
-  version = "0.2.1";
+  version = "0.4.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "affolter-engineering";
     repo = "hvt";
     tag = finalAttrs.version;
-    hash = "sha256-v2OKuUxl8bAM1CuFUw67ZPS4hjNmYxBJOB0vP7+mTlk=";
+    hash = "sha256-1WV/ioc6ZpatKFH16BA2uBCo1S8UhLC0l8I/d3EutB4=";
   };
 
-  cargoHash = "sha256-dXFeeJuIZX/FKQgB99n4e8Rh4UavlTh8BjGWJ8DQRVw=";
+  cargoHash = "sha256-7omC/Z17n5v/Bt4LTj3RfjZAptRS6majaoRGyJ4Fw08=";
 
   nativeBuildInputs = [ pkg-config ];
 

@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation rec {
   pname = "diff-pdf";
-  version = "0.5.3";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "vslavik";
     repo = "diff-pdf";
     rev = "v${version}";
-    sha256 = "sha256-Cx1gp7wazaXB/LcUTe7Pas8iLl4TU1Jyt/1AeTu6YEA=";
+    sha256 = "sha256-j0zyqAsRBsbIdlE9nG5SCaCvWrHzR1wiF0aGWyreLqE=";
   };
 
   nativeBuildInputs = [

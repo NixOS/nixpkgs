@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "search-vulns";
-  version = "1.2.7";
+  version = "1.2.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ra1nb0rn";
     repo = "search_vulns";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WEwVMJFnPUB+8HJTdXI911KsIkicyK9nGS3+J8Y3wls=";
+    hash = "sha256-XeOjp8o8T9jV2NOL+ehKZ06gHvV6BvRuwcQRkWViky8=";
     fetchSubmodules = true;
   };
 

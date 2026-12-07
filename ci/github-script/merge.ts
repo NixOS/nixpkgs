@@ -174,8 +174,17 @@ function runChecklist({
 // The merge command must be on a separate line and not within codeblocks or html comments.
 // Codeblocks can have any number of ` larger than 3 to open/close. We only look at code
 // blocks that are not indented, because the later regex wouldn't match those anyway.
-function hasMergeCommand(body: string | null | undefined) {
-  return (body ?? '')
+function hasMergeCommand(
+  body: string | null | undefined,
+): RegExpMatchArray | null {
+  body = body ?? ''
+
+  // Prevent ReDOS by only testing bodies that are a semi-reasonable length.
+  // Comments containing more than 50k characters probably don't contain a
+  // merge command, and if they do, the user can put the command in its own comment instead.
+  if (body.length > 50_000) return null
+
+  return body
     .replace(/<!--.*?-->/gms, '')
     .replace(/(^`{3,})[^`].*?\1/gms, '')
     .match(/^@NixOS\/nixpkgs-merge-bot merge\s*$/im)

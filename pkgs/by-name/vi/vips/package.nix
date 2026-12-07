@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons
     gobject-introspection
@@ -93,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDevDoc [
     gi-docgen
+    python3
   ];
 
   buildInputs = [
