@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  setupHook = ./setup-hook.sh;
+
   __structuredAttrs = true;
   strictDeps = true;
 
