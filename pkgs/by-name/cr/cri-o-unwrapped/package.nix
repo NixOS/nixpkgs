@@ -17,7 +17,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "cri-o";
-  version = "1.37.4";
+  version = "1.37.5";
 
   __structuredAttrs = true;
 
@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
     owner = "cri-o";
     repo = "cri-o";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vDPBVt4ToI4YEiHqSTjq1NFR6e9oz9tyi+axKmTG1Ow=";
+    hash = "sha256-D+n4118YAp+8y0Sxtl35dXivKd4zO1UWmxuYDVeAwtk=";
   };
   vendorHash = null;
 
