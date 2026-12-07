@@ -26,8 +26,8 @@ let
       hash = "sha256-KDq0THLJxJCvGRCu+txHvFbQ9BUzNNSbT9fgIBTGCjA=";
     };
     "15" = {
-      version = "13.4.0";
-      hash = "sha256-o3RFtOlkBvgFFfT1+BlTD6XbAOiSzBPaMi6/m8i7+9k=";
+      version = "13.6.0";
+      hash = "sha256-jgXQ6IHcgTL4LwpJp4TGEY+qlp5gYf4YUwfn0vMhntE=";
     };
   };
 
@@ -48,10 +48,6 @@ postgresqlBuildExtension (finalAttrs: {
     tag = "v${finalAttrs.version}";
     inherit (source) hash;
   };
-
-  patches = lib.optionals (pgMajor == "15") [
-    ./citus-pg15-fix-build.patch
-  ];
 
   buildInputs = [
     curl
