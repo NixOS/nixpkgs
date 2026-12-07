@@ -1,0 +1,64 @@
+Use packaged dependencies and explicit version metadata, and disable Darwin
+deployment steps handled by Nix.
+
+--- a/src/UltraStar-Manager.pro
++++ b/src/UltraStar-Manager.pro
+@@ -243,8 +243,8 @@
+ 	remoteimages \
+ 	webinfo
+ 
+-DEFINES += REVISION=$$system(git describe --always --tags --match "[0-9].[0-9].[0-9]") \
+-	VERSION=$$system(git describe --tags --abbrev=0 --match "[0-9].[0-9].[0-9]")
++DEFINES += REVISION=@version@ \
++	VERSION=@version@
+ 
+ win32 {
+ 	INCLUDEPATH += ../include/cld2/public \
+@@ -267,12 +267,10 @@
+ }
+ 
+ macx {
+-	INCLUDEPATH += ../include/cld2/public
++	INCLUDEPATH += @cld2@/include/cld2/public
+ 	
+-	LIBS += -L"../lib/MacOS" \
+-		-lcld2
+-
+-	PKG_CONFIG = $$system(brew --prefix)/bin/pkg-config
++	LIBS += -lcld2
++
+ 	CONFIG += link_pkgconfig
+ 	PKGCONFIG += taglib
+ 	PKGCONFIG += libmediainfo
+@@ -288,10 +286,9 @@
+ }
+ 
+ unix:!macx {
+-	INCLUDEPATH += /usr/include/cld2/public
+-
+-	LIBS += -L"/usr/lib/x86_64-linux-gnu" \
+-		-lcld2
++	INCLUDEPATH += @cld2@/include/cld2/public
++
++	LIBS += -lcld2
+ 
+ 	CONFIG += link_pkgconfig
+ 	PKGCONFIG += taglib
+@@ -342,3 +339,6 @@
+ 	# Create a fancy Mac disk image
+ 	QMAKE_POST_LINK += create-dmg --volname UltraStar-Manager --volicon resources/UltraStar-Manager.icns --app-drop-link 350 170 --background ../setup/macx/img/UltraStar-Manager_bg.png --hide-extension UltraStar-Manager.app --window-size 500 300 --text-size 14 --icon-size 64 --icon UltraStar-Manager.app 150 170 --no-internet-enable --skip-jenkins "../bin/release/UltraStar-Manager.dmg" ../bin/release/UltraStar-Manager.app/
+ }
++
++macx: QMAKE_POST_LINK =
++macx: QMAKE_BUNDLE_DATA -= plugins
+--- a/src/plugins/audiotag/audiotag.pro
++++ b/src/plugins/audiotag/audiotag.pro
+@@ -47,7 +47,7 @@
+ 	../.. \
+ 	../../song \
+ 	../shared \
+-	../../../include/taglib
++	@taglib@/include/taglib
+ TEMPLATE = lib
+ CONFIG += plugin
+ UI_DIR = ../ui
