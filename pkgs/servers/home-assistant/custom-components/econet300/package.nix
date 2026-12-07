@@ -5,7 +5,7 @@
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
-  version = "1.3.9";
+  version = "1.3.10";
   domain = "econet300";
   owner = "jontofront";
 
@@ -13,7 +13,7 @@ buildHomeAssistantComponent (finalAttrs: {
     owner = "jontofront";
     repo = "ecoNET-300-Home-Assistant-Integration";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K4QWDf+yueckqYdg/geHWG+G6PHTcWzXPRb816kju1M=";
+    hash = "sha256-YhYLcKc0XJokOQGCD5hJHqYauWqHv2+MCagKTlQC/HY=";
   };
 
   meta = {
