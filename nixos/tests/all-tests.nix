@@ -1790,6 +1790,7 @@ in
     imports = [ ./switch-test.nix ];
     _module.args.part = "user";
   };
+  swraid-stage2 = runTest ./swraid-stage2.nix;
   sx = runTest ./sx.nix;
   sympa = runTest ./sympa.nix;
   syncthing = runTest ./syncthing/main.nix;
@@ -1948,6 +1949,7 @@ in
   turn-rs = runTest ./turn-rs.nix;
   tusd = runTest ./tusd/default.nix;
   tuxguitar = runTest ./tuxguitar.nix;
+  twenty = runTest ./web-apps/twenty.nix;
   twingate = runTest ./twingate.nix;
   txredisapi = runTest ./txredisapi.nix;
   typesense = runTest ./typesense.nix;
