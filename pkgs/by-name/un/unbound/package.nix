@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   openssl,
-  nettle,
+  nettle_4,
   expat,
   flex,
   libevent,
@@ -74,14 +74,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-2CcDPUwzBRjRFzkXVinc7N956Cieb5QSS3BqDfFGgz0=";
   };
 
-  # Fix build with SWIG 4.5
-  # FIXME: remove after update
   patches = [
+    # Fix build with SWIG 4.5
+    # FIXME: remove after update
     (fetchpatch {
       url = "https://github.com/NLnetLabs/unbound/commit/93a56205cfa6b9a6d34db7245aa71e5ca67d1fd7.diff";
       includes = [ "pythonmod/*" ];
       hash = "sha256-hHCFnoDgXUItZPSqP3pmdBz3GC/tujQrVND9LmMAf/8=";
     })
+    # https://github.com/NLnetLabs/unbound/pull/1509
+    ./nettle-4-compatibility.patch
   ];
 
   outputs = [
@@ -105,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     openssl
-    nettle
+    nettle_4
     expat
     libevent
     bashNonInteractive
@@ -214,7 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
       # Build libunbound again, but only against nettle instead of openssl.
       # This avoids gnutls.out -> unbound.lib -> lib.getLib openssl.
       ''
-        appendToVar configureFlags "--with-nettle=${nettle.dev}"
+        appendToVar configureFlags "--with-nettle=${nettle_4.dev}"
         appendToVar configureFlags "--with-libunbound-only"
         configurePhase
         buildPhase
