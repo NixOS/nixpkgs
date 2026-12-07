@@ -7,6 +7,8 @@
   ocamlPackages,
   ledit,
   bash,
+  nix-update-script,
+  versionCheckHook,
 }:
 
 let
@@ -35,15 +37,15 @@ let
   ];
 in
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "hol_light";
-  version = "0-unstable-2026-09-02";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "jrh13";
     repo = "hol-light";
-    rev = "72f2059e632021b940636156925a7500a3f253fd";
-    hash = "sha256-oLIqXHwukYyJBgbglIWVcY6S5fJoWnefxMQmcwoOpek=";
+    tag = "Release-${finalAttrs.version}";
+    hash = "sha256-tDkWP0sD9akbIyiRKWfXMx/V+XX/4OYlQA2QahRkI5I=";
   };
 
   patches = [
@@ -99,6 +101,9 @@ stdenv.mkDerivation {
     sed "s^__DIR__^$out/lib/hol_light^g; s^__USE_MODULE__^1^g" hol_4.14.sh \
       > "$out/lib/hol_light/hol.sh"
     chmod +x "$out/lib/hol_light/hol.sh"
+    # Fill in the version printed by `hol_light -version`.
+    sed -i "s^__VERSION__^${finalAttrs.version}^g; s^__COMMIT__^tag ${finalAttrs.src.tag}^g" \
+      "$out/lib/hol_light/hol.sh"
     # Add the findlib site-lib so the toplevel can `#use "topfind"`.
     substituteInPlace "$out/lib/hol_light/hol.sh" \
       --replace-fail '-init ''${HOL_ML_PATH} -I ''${HOLLIGHT_DIR}' \
@@ -118,6 +123,14 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-version";
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=Release-([\\d.]+)" ];
+  };
+
   meta = {
     description = "Interactive theorem prover based on Higher-Order Logic";
     homepage = "http://www.cl.cam.ac.uk/~jrh13/hol-light/";
@@ -130,4 +143,4 @@ stdenv.mkDerivation {
       mkannwischer
     ];
   };
-}
+})
