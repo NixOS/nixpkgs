@@ -29,9 +29,9 @@ let
     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
     "23.1.5".officialRelease.sha256 = "sha256-CeCwHrT0xHr4aL+X57yYAETIkcZIoNRFXj/gF0Qkpc8=";
     "24.0.0-git".gitRelease = {
-      rev = "f7fe6f1a86f3ad5e773a22e301b844ac08938c83";
-      rev-version = "24.0.0-unstable-2026-11-29";
-      sha256 = "sha256-wF2fY6PCgLBEQZt4gjGhtvc2X6nQR77TOIPdpgUwDf0=";
+      rev = "50f5877f083e1a37a3a9f584f6b8ddeb769698c6";
+      rev-version = "24.0.0-unstable-2026-12-06";
+      sha256 = "sha256-nFBc0ApEfYWFSjVahuBZns72+cbn5emfhGMp4wO0DOQ=";
     };
   }
   // llvmVersions;
