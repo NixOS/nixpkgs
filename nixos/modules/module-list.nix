@@ -325,6 +325,7 @@
   ./programs/quark-goldleaf.nix
   ./programs/renderdoc.nix
   ./programs/rog-control-center.nix
+  ./programs/rpcs3.nix
   ./programs/rush.nix
   ./programs/rust-motd.nix
   ./programs/ryzen-monitor-ng.nix

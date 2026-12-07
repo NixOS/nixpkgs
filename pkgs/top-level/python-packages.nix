@@ -3521,6 +3521,10 @@ self: super: with self; {
 
   colcon-test-result = callPackage ../development/python-modules/colcon-test-result { };
 
+  colcon-top-level-workspace =
+    callPackage ../development/python-modules/colcon-top-level-workspace
+      { };
+
   colcon-zsh = callPackage ../development/python-modules/colcon-zsh { };
 
   collections-extended = callPackage ../development/python-modules/collections-extended { };
@@ -19805,9 +19809,9 @@ self: super: with self; {
 
   snowballstemmer = callPackage ../development/python-modules/snowballstemmer { };
 
-  snowflake-connector-python =
-    callPackage ../development/python-modules/snowflake-connector-python
-      { };
+  snowflake-connector-python = callPackage ../development/python-modules/snowflake-connector-python {
+    protoc = pkgs.protobuf;
+  };
 
   snowflake-core = callPackage ../development/python-modules/snowflake-core { };
 

@@ -10,6 +10,7 @@ from unittest.mock import ANY, Mock, call, patch
 import pytest
 
 import nixos_rebuild as nr
+import nixos_rebuild.tmpdir
 
 from .helpers import get_qualified_name
 

@@ -1794,6 +1794,7 @@ in
     imports = [ ./switch-test.nix ];
     _module.args.part = "user";
   };
+  swraid-stage2 = runTest ./swraid-stage2.nix;
   sx = runTest ./sx.nix;
   sympa = runTest ./sympa.nix;
   syncthing = runTest ./syncthing/main.nix;
@@ -2075,6 +2076,7 @@ in
   xmonad = runTest ./xmonad.nix;
   xmonad-xdg-autostart = runTest ./xmonad-xdg-autostart.nix;
   xpadneo = runTest ./xpadneo.nix;
+  xpra = runTest ./xpra.nix;
   xray = import ./xray.nix { inherit runTest; };
   xrdp = runTest ./xrdp.nix;
   xrdp-with-audio-pulseaudio = runTest ./xrdp-with-audio-pulseaudio.nix;

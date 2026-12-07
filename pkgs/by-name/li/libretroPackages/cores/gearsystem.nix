@@ -1,30 +1,39 @@
 {
   lib,
   fetchFromGitHub,
-  gitMinimal,
   mkLibretroCore,
+  nix-update-script,
 }:
 
-mkLibretroCore {
+mkLibretroCore (finalAttrs: {
   core = "gearsystem";
-  version = "3.9.12";
+  version = "3.9.27";
 
   src = fetchFromGitHub {
     owner = "drhelius";
     repo = "gearsystem";
-    tag = "3.9.12";
-    hash = "sha256-KMPhP8VHqDIGVTzmLo0a5HM84Wlef41whiXR3S9YQ0M=";
+    tag = finalAttrs.version;
+    hash = "sha256-gLlp75fJcJ5MO+VNDWze2uPTLydMmb6FgB90Ow6CMeM=";
   };
 
   sourceRoot = "source/platforms/libretro";
   makefile = "Makefile";
 
-  extraNativeBuildInputs = [ gitMinimal ];
+  # Otherwise read with git describe, the core reports "undefined"
+  makeFlags = [ "GIT_VERSION=${finalAttrs.version}" ];
 
   # The libretro Makefile writes object files outside sourceRoot.
   postPatch = ''
     chmod -R u+w ../../src ../shared/dependencies
   '';
+
+  # Old releases are tagged gearsystem-<version>
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^([0-9.]+)$"
+    ];
+  };
 
   meta = {
     description = "Sega Master System, Game Gear, and SG-1000 emulator core for libretro";
@@ -32,4 +41,4 @@ mkLibretroCore {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ kaistarkk ];
   };
-}
+})

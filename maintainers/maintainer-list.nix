@@ -3884,6 +3884,13 @@
     githubId = 28444296;
     name = "Benjamin Hougland";
   };
+  bileam = {
+    email = "foss@bileam.eu";
+    github = "bileamScheuvens";
+    githubId = 36153336;
+    name = "Bileam Scheuvens";
+    keys = [ { fingerprint = "17C7 E9F1 C1DF 5B32 2E99  E8BA 99CD 557C E98F 7B08"; } ];
+  };
   billewanick = {
     email = "bill@ewanick.com";
     github = "billewanick";
@@ -12665,6 +12672,11 @@
     matrix = "@indium114:matrix.org";
     keys = [ { fingerprint = "FEC7 A1E4 0F1A 528B 865C  A0B8 6249 5C16 5883 2CF0"; } ];
   };
+  Indra55 = {
+    name = "Hitanshu";
+    github = "Indra55";
+    githubId = 121685112;
+  };
   ineol = {
     email = "leo.stefanesco@gmail.com";
     github = "ineol";
@@ -18778,6 +18790,12 @@
     githubId = 155063357;
     name = "Matteo Bongiovanni";
   };
+  matteopacini = {
+    email = "m@matteopacini.me";
+    github = "matteo-pacini";
+    githubId = 3139724;
+    name = "Matteo Pacini";
+  };
   mattfield = {
     email = "matt@mild.systems";
     github = "mattfield";
@@ -22347,7 +22365,7 @@
   nyabinary = {
     name = "Niko Cantero";
     email = "nyanbinary@keemail.me";
-    matrix = "@niko:conduit.rs";
+    matrix = "@niko:nyanbinary.rs";
     github = "nyabinary";
     githubId = 97130632;
   };
@@ -26389,6 +26407,12 @@
     github = "rvolosatovs";
     githubId = 12877905;
     name = "Roman Volosatovs";
+  };
+  rwxae = {
+    email = "wardxela@gmail.com";
+    github = "rwxae";
+    githubId = 63157919;
+    name = "Alexander";
   };
   rwxd = {
     email = "git@rwxd.de";

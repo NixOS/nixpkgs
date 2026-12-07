@@ -27,10 +27,8 @@ flutter344.buildFlutterApplication (finalAttrs: {
   gitHashes = lib.importJSON ./git-hashes.json;
 
   flutterBuildFlags = [
-    "--dart-define"
-    "BUILD_VER=${finalAttrs.version}"
-    "--dart-define"
-    "BUILD_DATE=1980-01-01-00:00"
+    "--dart-define=BUILD_VER=${finalAttrs.version}"
+    "--dart-define=BUILD_DATE=1980-01-01-00:00"
   ];
 
   # These things are added to LD_LIBRARY_PATH, but not PATH

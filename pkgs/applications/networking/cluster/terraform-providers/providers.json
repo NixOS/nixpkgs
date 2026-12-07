@@ -236,13 +236,13 @@
     "vendorHash": "sha256-ddi9a4cI3FL53o39MAEJqcKD5nUTKsoarUdhjpmG3U4="
   },
   "cloudflare_cloudflare": {
-    "hash": "sha256-3nBbXHMC+Qk8snKL2XtzbsL54MLAVWSEzNcU3mMiBi8=",
+    "hash": "sha256-w/1x9WJJWg5cs7zlIqgd3R9vr4h1Ff+jCZ4grz0YE7k=",
     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
     "owner": "cloudflare",
     "repo": "terraform-provider-cloudflare",
-    "rev": "v5.29.0",
+    "rev": "v5.30.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-NgBumeYT25MHUANGbJ5xt6WYNFSJGk8ZfgN5z4SLuco="
+    "vendorHash": "sha256-bQzew8xrfhgQZ6hotcoyoy6b95DW77Sy3gIXk86K4nM="
   },
   "cloudposse_utils": {
     "hash": "sha256-xn06DgYwd8diLJ6rydU+ULkJiLoDeaOfzk4QxvpxvWc=",

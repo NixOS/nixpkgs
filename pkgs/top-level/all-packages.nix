@@ -1346,10 +1346,10 @@ with pkgs;
 
   androidenv = callPackage ../development/mobile/androidenv { };
 
-  androidndkPkgs = androidndkPkgs_27;
-  androidndkPkgs_27 = (callPackage ../development/androidndk-pkgs { })."27";
+  androidndkPkgs = androidndkPkgs_30;
   androidndkPkgs_28 = (callPackage ../development/androidndk-pkgs { })."28";
   androidndkPkgs_29 = (callPackage ../development/androidndk-pkgs { })."29";
+  androidndkPkgs_30 = (callPackage ../development/androidndk-pkgs { })."30";
 
   androidsdk = androidenv.androidPkgs.androidsdk;
 
@@ -1812,7 +1812,8 @@ with pkgs;
     dubCheckHook
     ;
 
-  rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
+  rocmPackages = rocmPackages_7;
+  rocmPackages_7 = recurseIntoAttrs (callPackage ../development/rocm-modules/7 { });
 
   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
 
@@ -5874,26 +5875,6 @@ with pkgs;
     ;
 
   openssl = openssl_3_5;
-
-  openssl_oqs = openssl.override {
-    providers = [
-      {
-        name = "oqsprovider";
-        package = pkgs.oqs-provider;
-      }
-    ];
-    autoloadProviders = true;
-
-    extraINIConfig = {
-      tls_system_default = {
-        Groups = "X25519MLKEM768:X25519:P-256:X448:P-521:ffdhe2048:ffdhe3072";
-      };
-    };
-  };
-
-  openssl_legacy = openssl.override {
-    conf = ../development/libraries/openssl/openssl_legacy.cnf;
-  };
 
   inherit (callPackages ../development/libraries/openssl { })
     openssl_3_5

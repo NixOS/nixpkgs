@@ -40,18 +40,18 @@ let
 
   ferriscope-wsi = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "ferriscope-wsi";
-    version = "0.2.2";
+    version = "0.4.0";
 
     src = fetchFromGitHub {
       owner = "hgaiser";
       repo = "ferriscope";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-f0yhxc3kNgnx2Iklrb+vNoGXS3WIzJEyOkxQjkAQ1Qw=";
+      hash = "sha256-TY+ylNiyZwKPeFs1tfgq2hbV72a+41gyyM5eqrx9f4k=";
     };
 
     __structuredAttrs = true;
 
-    cargoHash = "sha256-hAE3eEX59c0l+nWwhsAXtLFlkqcBCvvJFS+6Bk7aLMs=";
+    cargoHash = "sha256-ZxqfGRtFpFV2O94CpdGNuj6ROs1FSOmIuafqUbG8Wuw=";
 
     nativeBuildInputs = [
       pkg-config
@@ -96,18 +96,18 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moonshine";
-  version = "0.20.0";
+  version = "0.21.0";
 
   src = fetchFromGitHub {
     owner = "hgaiser";
     repo = "moonshine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-P0VKPqFolIStYrZtWKRH3jUZAeK51jeW1Z2v6ekQRbs=";
+    hash = "sha256-u2qT68DO14XmL37i87YlkIb/oeICV+rGlIQfuWn3Vvs=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-Qwi68mC49O40cvtr9WV5F9+Re98d0Nhxpb3/VqNSFxo=";
+  cargoHash = "sha256-vHyFOb0cR7GVIJTbVAlXkuzEkTw/PKcp95PJSkJQ/4E=";
 
   cargoBuildFlags = [
     "-p"
@@ -144,7 +144,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     }
 
     grep -q 'hgaiser/ferriscope/${ferriscope-wsi.src.tag}' flake.nix || {
-      echo "ERROR: ferriscope-wsi tag needs update (must match flake.lock)"
+      echo "ERROR: ferriscope-wsi tag needs update (must match flake.nix)"
       exit 1
     }
 

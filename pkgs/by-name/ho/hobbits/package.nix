@@ -3,51 +3,67 @@
   stdenv,
   fetchFromGitHub,
   cmake,
-  pkg-config,
-  pffft,
   libpcap,
   libusb1,
   python3,
-  qt5,
+  qt6,
+  wrapGAppsHook3,
 }:
 
+let
+  pocketfft = fetchFromGitHub {
+    owner = "mreineck";
+    repo = "pocketfft";
+    rev = "4d865cba24359b05b37da4e75aee24498c3b78e7";
+    hash = "sha256-CH+LtMNtL7cak9S16aU94YwBFa5LCbw4fHtL/LQhnfY=";
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hobbits";
-  version = "0.55.0";
+  version = "0.56.0";
 
   src = fetchFromGitHub {
     owner = "Mahlet-Inc";
     repo = "hobbits";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W6QBLj+GkmM88cOVSIc1PLiVXysjv74J7citFW6SRDM=";
+    hash = "sha256-uRZyHBDwSD70uM/9DqQgPTGaiYGHaCM9pfW0MHu46G4=";
   };
 
+  patches = [ ./cmake-no-fetchcontent.patch ];
+
   postPatch = ''
-    substituteInPlace src/hobbits-core/settingsdata.cpp \
-      --replace-warn "pythonHome = \"/usr\"" "pythonHome = \"${python3}\""
+    cp --recursive --no-preserve=mode ${pocketfft} external/pocketfft
     substituteInPlace cmake/gitversion.cmake \
-      --replace-warn "[Mystery Build]" "${finalAttrs.version}"
-    substituteInPlace CMakeLists.txt \
-      --replace-warn "SELF_CONTAINED_APP OR APPLE" "SELF_CONTAINED_APP"
+      --replace-fail "[Mystery Build]" "${finalAttrs.version}"
   '';
 
+  strictDeps = true;
+
   buildInputs = [
-    pffft
     libpcap
     libusb1
     python3
+    qt6.qtbase
   ];
 
   nativeBuildInputs = [
     cmake
-    pkg-config
-    qt5.wrapQtAppsHook
+    python3
+    qt6.wrapQtAppsHook
+    wrapGAppsHook3 # Required for org.gtk.Settings.ColorChooser
   ];
 
   cmakeFlags = [
-    (lib.cmakeBool "USE_SYSTEM_PFFFT" true)
-    (lib.cmakeFeature "PFFFT_INCLUDE_DIRS" "${pffft}/include/pffft")
+    (lib.cmakeBool "HOBBITS_SUPERBUILD" false)
+    (lib.cmakeBool "SELF_CONTAINED_APP" false)
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
   ];
+
+  dontWrapGApps = true;
+
+  preFixup = ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+  '';
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-Wno-error=narrowing";
 
