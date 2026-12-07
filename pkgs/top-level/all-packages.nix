@@ -5743,8 +5743,9 @@ with pkgs;
         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
       };
 
-  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
+  nettle = nettle_3;
 
   libnghttp2 = nghttp2.lib;
 
