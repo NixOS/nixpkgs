@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sstp-client";
-  version = "1.0.20";
+  version = "1.0.21";
 
   src = fetchFromGitLab {
     owner = "sstp-project";
     repo = "sstp-client";
     tag = finalAttrs.version;
-    hash = "sha256-6rylWUmZrQbDPPLvOth7rR0v6hu64Ia1crZhO/GcAoY=";
+    hash = "sha256-v+MzsvXJb01lTaYxzWI+v6BVZI4Eh43zNCQ8c6yN5b8=";
   };
 
   postPatch = ''

@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tgpt";
-  version = "2.16.0";
+  version = "2.17.0";
 
   src = fetchFromGitHub {
     owner = "aandrew-me";
     repo = "tgpt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pEJAdpRZIhxTMDIfEmh+el4Uq7Qm6MISqXfU3Daqx74=";
+    hash = "sha256-6+0JtR4nN9xzvwaIX0ml6NQF/H2i+HGCORurmpyI8lk=";
   };
 
-  vendorHash = "sha256-kZkOTu8a5DxifutBJz8EO+5yK9vt0HYzYtmy5Z8hFIA=";
+  vendorHash = "sha256-DgoQLgBiYaTHcpY/NscgHjUBzZ065EAdhEc3EYEAJvk=";
 
   buildInputs = [ libx11 ];
 

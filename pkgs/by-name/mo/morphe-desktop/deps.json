@@ -1,5 +1,5 @@
 {
-  "app_version": "2.5.0",
+  "app_version": "2.6.3",
   "x86_64-linux": {
     "skiko-awt": {
       "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
