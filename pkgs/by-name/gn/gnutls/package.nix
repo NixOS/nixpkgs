@@ -4,7 +4,7 @@
   fetchurl,
   zlib,
   libtasn1,
-  nettle,
+  nettle_4,
   pkg-config,
   perl,
   gmp,
@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
     util-linux
   ];
 
-  propagatedBuildInputs = [ nettle ];
+  propagatedBuildInputs = [ nettle_4 ];
 
   strictDeps = true;
 
