@@ -9437,6 +9437,12 @@
     githubId = 744962;
     keys = [ { fingerprint = "0E08 1B81 CBCA 1CF7 9568  A13F C4ED 3CA2 3211 8969"; } ];
   };
+  fatngatirbilek = {
+    name = "Fathir Bima Shabri";
+    github = "FatngatirBilek";
+    githubId = 81058978;
+    keys = [ { fingerprint = "3DBC F55E AD24 43D1 5084  D2B9 2F2D 3964 A925 49D6"; } ];
+  };
   faukah = {
     github = "faukah";
     name = "faukah";
