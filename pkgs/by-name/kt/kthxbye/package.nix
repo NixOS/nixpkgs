@@ -36,6 +36,6 @@ buildGoModule rec {
     mainProgram = "kthxbye";
     homepage = "https://github.com/prymitive/kthxbye";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ nukaduka ];
+    maintainers = [ ];
   };
 }

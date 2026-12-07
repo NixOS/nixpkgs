@@ -6,6 +6,6 @@ grafanaPlugin {
   meta = {
     description = "Connects Grafana to Druid";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ nukaduka ];
+    maintainers = [ ];
   };
 }

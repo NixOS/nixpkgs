@@ -66,7 +66,6 @@ buildGoModule (finalAttrs: {
     homepage = "https://karma-dashboard.io/";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      nukaduka
       kraftnix
     ];
   };

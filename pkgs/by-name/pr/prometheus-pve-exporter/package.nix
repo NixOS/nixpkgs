@@ -38,6 +38,6 @@ python3.pkgs.buildPythonApplication rec {
     mainProgram = "pve_exporter";
     homepage = "https://github.com/prometheus-pve/prometheus-pve-exporter";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ nukaduka ];
+    maintainers = [ ];
   };
 }

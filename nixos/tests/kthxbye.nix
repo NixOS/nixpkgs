@@ -2,8 +2,8 @@
 {
   name = "kthxbye";
 
-  meta = with lib.maintainers; {
-    maintainers = [ nukaduka ];
+  meta = {
+    maintainers = [ ];
   };
 
   nodes.server =

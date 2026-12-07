@@ -22277,12 +22277,6 @@
     githubId = 145666753;
     name = "nuexq";
   };
-  nukaduka = {
-    email = "ksgokte@gmail.com";
-    github = "NukaDuka";
-    githubId = 22592293;
-    name = "Kartik Gokte";
-  };
   nukdokplex = {
     email = "nukdokplex@nukdokplex.ru";
     github = "nukdokplex";
