@@ -366,34 +366,6 @@ def get_build_image_variants(
     return j
 
 
-def get_nixpkgs_path_from_build_attr(
-    build_attr: BuildAttr,
-    instantiate_flags: Args | None = None,
-) -> Path | None:
-    path = build_attr.resolved_path()
-    r = run_wrapper(
-        [
-            "nix-instantiate",
-            "--eval",
-            "--strict",
-            "--expr",
-            textwrap.dedent(f"""
-            let
-              value = import {path};
-              set = if builtins.isFunction value then value {{}} else value;
-            in
-              set.{build_attr.to_attr("pkgs.path")}
-            """),
-            *dict_to_flags(instantiate_flags),
-        ],
-        stdout=PIPE,
-        check=False,
-    )
-    if r.returncode:
-        return None
-    return Path(r.stdout.strip())
-
-
 def get_build_image_variants_flake(
     flake: Flake,
     specialisation: str | None,
@@ -422,41 +394,6 @@ def get_build_image_attr(specialisation: str | None) -> str:
             f"config.specialisation.{specialisation}.configuration.system.build.images"
         )
     return "config.system.build.images"
-
-
-def get_nixpkgs_rev(nixpkgs_path: Path | None) -> str | None:
-    """Get Nixpkgs path as a Git revision.
-
-    Can be used to generate `.version-suffix` file."""
-    if not nixpkgs_path:
-        return None
-
-    if not (nixpkgs_path / ".git").exists():
-        return None
-
-    try:
-        # Get current revision
-        r = run_wrapper(
-            ["git", "-C", nixpkgs_path, "rev-parse", "--short", "HEAD"],
-            check=False,
-            # https://github.com/NixOS/nixpkgs/issues/365222
-            capture_output=True,
-        )
-    except FileNotFoundError:
-        # Git is not included in the closure so we need to check
-        logger.warning(f"Git not found; cannot figure out revision of '{nixpkgs_path}'")
-        return None
-
-    if rev := r.stdout.strip():
-        # Check if repo is dirty
-        if run_wrapper(
-            ["git", "-C", nixpkgs_path, "diff", "--quiet"],
-            check=False,
-        ).returncode:
-            rev += "M"
-        return f".git.{rev}"
-    else:
-        return None
 
 
 def get_generations(profile: Profile) -> list[Generation]:
