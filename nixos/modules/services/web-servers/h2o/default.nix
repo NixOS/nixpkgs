@@ -85,17 +85,12 @@ let
         # `nixos/tests/web-servers/h2o/tls-recommendations.nix`
         # & run with `nix-build -A nixosTests.h2o.tls-recommendations`
         version = "6.0";
-        guidelinesJSON =
-          lib.pipe
-            {
-              url = "https://data.tlsref.org/guidelines/${version}.json";
-              sha256 = "sha256-1ofshHUkrbumHUa+QBgvbK/dctjTcgpTtt+5gqy1wig=";
-            }
-            [
-              pkgs.fetchurl
-              builtins.readFile
-              builtins.fromJSON
-            ];
+        guidelinesJSON = lib.importJSON (
+          pkgs.fetchurl {
+            url = "https://data.tlsref.org/guidelines/${version}.json";
+            sha256 = "sha256-1ofshHUkrbumHUa+QBgvbK/dctjTcgpTtt+5gqy1wig=";
+          }
+        );
       in
       guidelinesJSON.configurations
     else
