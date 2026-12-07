@@ -2321,8 +2321,7 @@ with haskellLib;
     ))
   ];
 
-  # Test failures on various archs
-  # https://github.com/kazu-yamamoto/crypton/issues/49
+  # stream-cipher -> ChaCha* tests fail on 1.0.6. Needs attempts on a more up-to-date release.
   crypton = dontCheckIf (
     pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
   ) super.crypton;
