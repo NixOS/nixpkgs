@@ -6,18 +6,18 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "mockoon";
-  version = "9.6.1";
+  version = "9.11.0";
   src = fetchurl {
     url = "https://github.com/mockoon/mockoon/releases/download/v${finalAttrs.version}/mockoon-${finalAttrs.version}.x86_64.AppImage";
-    hash = "sha256-Y6DmoWGvNp0cvRYgDDMHul5K6CzhiWxMxVTR+W9PE5E=";
+    hash = "sha256-rKWJwWYdnnqu4KoWoqFYjsvhNaB92UGMsjNBGeaarls=";
   };
 
   extraInstallCommands = ''
-    install -Dm 444 ${finalAttrs.contents}/${finalAttrs.pname}.desktop -t $out/share/applications
+    install -Dm 444 ${finalAttrs.contents}/com.mockoon.app.desktop -t $out/share/applications
     cp -r ${finalAttrs.contents}/usr/share/icons $out/share
 
-    substituteInPlace $out/share/applications/${finalAttrs.pname}.desktop \
-      --replace 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
+    substituteInPlace $out/share/applications/com.mockoon.app.desktop \
+      --replace-fail 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
   '';
 
   meta = {
