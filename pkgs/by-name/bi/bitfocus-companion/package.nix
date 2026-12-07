@@ -11,22 +11,18 @@
   libusb1,
   electron,
   makeWrapper,
-  nix-update-script,
 }:
 
 let
   yarn-berry = yarn-berry_4;
 
-  builtinSurfaces = {
-    elgato-stream-deck = fetchurl {
-      url = "https://developer-module-builds.s4.bitfocus.io/surface/elgato-stream-deck/v1.5.3-b7816a7b0c12-cd2da536da8d/elgato-stream-deck-v1.5.3.tgz";
-      hash = "sha256-zS2lNtqNK5u9hRNmGH4NiIFiNx2xxwa5bKfwAAZ10RE=";
-    };
-    xkeys = fetchurl {
-      url = "https://s4.bitfocus.io/developer-module-builds/surface/xkeys/v1.0.2-876f00ee194faa57ec14468b7019bbaa516a9e6d/xkeys-v1.0.2.tgz";
-      hash = "sha256-LYJD0Wb90hIIs8AIiZoqLxxKtMWko9rryPSds9ZYCac=";
-    };
-  };
+  builtinSurfaces = lib.mapAttrs (
+    _: surface:
+    fetchurl {
+      url = surface.tarUrl;
+      sha256 = surface.tarSha;
+    }
+  ) (lib.importJSON ./builtin-surface-modules.json);
 
   selectSystem =
     attrs:
@@ -52,7 +48,7 @@ stdenv.mkDerivation rec {
     hash = "sha256-drg4hvKL2yB+kg4BjOo7yg38UgOE0gUupMee4PAQD2w=";
   };
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = ./update.sh;
 
   postPatch = ''
     # patch out git calls to generate version strings.
@@ -119,10 +115,10 @@ stdenv.mkDerivation rec {
     export YARN_CACHE_FOLDER="$PWD/.yarn/cache"
 
     # pre-populate builtin surface module cache to avoid network access during build
-    mkdir -p .cache/builtin-surfaces/elgato-stream-deck
-    tar -xzf ${builtinSurfaces.elgato-stream-deck} --strip-components=1 -C .cache/builtin-surfaces/elgato-stream-deck
-    mkdir -p .cache/builtin-surfaces/xkeys
-    tar -xzf ${builtinSurfaces.xkeys} --strip-components=1 -C .cache/builtin-surfaces/xkeys
+    ${lib.concatMapAttrsStringSep "\n" (name: surface: ''
+      mkdir -p .cache/builtin-surfaces/${lib.escapeShellArg name}
+      tar -xzf ${surface} --strip-components=1 -C .cache/builtin-surfaces/${lib.escapeShellArg name}
+    '') builtinSurfaces}
     sha256sum assets/builtin-surface-modules.json | awk '{print $1}' > .cache/builtin-surfaces-checksum.txt
 
     yarn dist ${platform}
