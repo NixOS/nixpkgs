@@ -24,13 +24,13 @@ stdenvNoCC.mkDerivation (
 
     dxvk32 =
       if stdenvNoCC.hostPlatform.isDarwin then
-        pkgsMingw32.dxvk_1.override { enableMoltenVKCompat = true; }
+        pkgsMingw32.dxvk_1.override { enableDarwinCompat = true; }
       else
         pkgsMingw32.dxvk_3;
 
     dxvk64 =
       if stdenvNoCC.hostPlatform.isDarwin then
-        pkgsMingwW64.dxvk_1.override { enableMoltenVKCompat = true; }
+        pkgsMingwW64.dxvk_1.override { enableDarwinCompat = true; }
       else
         pkgsMingwW64.dxvk_3;
   in

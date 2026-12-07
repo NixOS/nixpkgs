@@ -7,7 +7,7 @@
   meson,
   ninja,
   windows,
-  enableMoltenVKCompat ? false,
+  enableDarwinCompat ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -31,7 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
     # Fixes errors building with GCC 14.
     ./patches/0001-gcc14-compat.patch
   ]
-  ++ lib.optionals enableMoltenVKCompat [
   ++ lib.optionals enableDarwinCompat [
     # Patch DXVK to work with KosmicKrisp even though it doesn’t support some required features.
     ./patches/0002-darwin-dxvk-compat.patch
