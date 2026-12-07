@@ -1698,6 +1698,13 @@ builtins.intersectAttrs super {
     '';
   }) super.ghc-typelits-natnormalise;
 
+  # Same as ghc-typelits-natnormalise
+  clash-prelude = overrideCabal (drv: {
+    preCheck = (drv.preCheck or "") + ''
+      export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
+    '';
+  }) super.clash-prelude;
+
   # The test suite spawns a fresh `ghc` subprocess that loads CheckedLiterals
   # as a plugin. Point GHC_PACKAGE_PATH at the cabal inplace db so the
   # just-built library is visible.
