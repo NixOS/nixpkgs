@@ -7,13 +7,13 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "terragrunt";
-  version = "1.2.1";
+  version = "1.2.4";
 
   src = fetchFromGitHub {
     owner = "gruntwork-io";
     repo = "terragrunt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/SCmPpso/ERvSqfuim8HvxHTIf9FtO4uIJUGzs9ZmqI=";
+    hash = "sha256-rw3Q7TDeFsLuBZzZiFswZ2QKVHtSEKF0ElNxU0uE/r4=";
   };
 
   nativeBuildInputs = [
@@ -26,7 +26,7 @@ buildGo127Module (finalAttrs: {
     make generate-mocks
   '';
 
-  vendorHash = "sha256-Ky0zyRPmbIVBQfTxtvQnerPH0nMHBmYSVy2YI3gNsxE=";
+  vendorHash = "sha256-mC+1Vll4viYsc0LVn7OJ/PmD7NX8U6UhEgvTpsO61i4=";
 
   excludedPackages = [ "test/flake" ];
 
