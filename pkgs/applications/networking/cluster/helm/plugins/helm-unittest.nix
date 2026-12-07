@@ -10,7 +10,7 @@
 }:
 
 let
-  version = "1.2.1";
+  version = "1.3.0";
 in
 buildGoModule (finalAttrs: {
   pname = "helm-unittest";
@@ -20,10 +20,10 @@ buildGoModule (finalAttrs: {
     owner = "helm-unittest";
     repo = "helm-unittest";
     tag = "v${version}";
-    hash = "sha256-avYzgTieN8nQrsBxPFvtDauQGzm02w2mk9eEW0rLbBM=";
+    hash = "sha256-EI7XQiMfCcAkfCmpx1jn5DDdS7s/SxPE67VlLRk6F+8=";
   };
 
-  vendorHash = "sha256-GbA2axwZwsytfdquZ2EqmonCW9iqmpY6U4JERPZ/zlc=";
+  vendorHash = "sha256-agnqGIxV/flYInlsEbOe03SnX2x9Ghh7EfRt3GuMd1g=";
 
   postPatch = ''
     # Remove the install and upgrade hooks.
