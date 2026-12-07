@@ -7,10 +7,10 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "telegram-mac-bin";
-  version = "13.2.0.283494";
+  version = "13.4.0.283679";
   src = fetchzip {
     url = "https://osx.telegram.org/updates/Telegram-${finalAttrs.version}.app.zip";
-    hash = "sha256-fkKpEcpQkufr2k0xDm354ii21mXYf7GeXDe0vCeAIYI=";
+    hash = "FdgyhV8sQvEzmufeEmFZAIq1o0Pxn8GvjOIpR03jOmk=";
   };
 
   strictDeps = true;
