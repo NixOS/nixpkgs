@@ -362,6 +362,13 @@ with haskellLib;
     hash = "sha256-cf5BTgDcTa8Jr+M8OvwgMvajCfAorZtNlFtH6wCQmMU=";
   }) super.lion;
 
+  # 2026-12-07: Allow clash-prelude 1.10
+  # https://github.com/strake/risc-v.hs/pull/1
+  risc-v = appendPatch (fetchpatch {
+    url = "https://github.com/strake/risc-v.hs/commit/309ff169ff4d0553edb665a9d37fc9a7a44208eb.patch";
+    hash = "sha256-LxiQAjjNcbn6AZMlHXD5F7/fQiH7UJ5fA7d9eig3MYE=";
+  }) super.risc-v;
+
   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
   # https://github.com/phadej/spdx/issues/64
   spdx = doJailbreak super.spdx;
