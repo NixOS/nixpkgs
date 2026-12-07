@@ -152067,7 +152067,8 @@
       "version": "0.3.0",
       "spdx": ["MIT"],
       "sha256": "1jb1lpj7l6m70zj7dyp8n53sqimlbfdnfwadwlln0di0hf10r8fn",
-      "depends": ["DBI", "DT", "bslib", "dplyr", "glue", "htmltools", "httr2", "jsonlite", "readxl", "rlang", "rstudioapi", "shiny"]
+      "depends": ["DBI", "DT", "bslib", "dplyr", "glue", "htmltools", "httr2", "jsonlite", "readxl", "rlang", "rstudioapi", "shiny"],
+      "broken": true
     },
     "rvkstat": {
       "name": "rvkstat",
