@@ -7,7 +7,7 @@
   libunistring,
   mbedtls_4,
   ncurses,
-  nettle,
+  nettle_4,
   nix-update-script,
   nixosTests,
   readline,
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     libunistring
     mbedtls_4
     ncurses
-    nettle
+    nettle_4
     readline
   ];
 
