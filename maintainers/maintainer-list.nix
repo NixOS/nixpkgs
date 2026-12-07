@@ -25245,6 +25245,12 @@
     name = "Roland Conybeare";
     keys = [ { fingerprint = "bw5Cr/4ul1C2UvxopphbZbFI1i5PCSnOmPID7mJ/Ogo"; } ];
   };
+  rcx2135 = {
+    email = "rcx2135@rcx2135.fyi";
+    github = "rcx2135";
+    githubId = 114155787;
+    name = "rcx2135";
+  };
   rdk31 = {
     email = "nixpkgs@rdk31.com";
     github = "rdk31";
