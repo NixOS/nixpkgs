@@ -15,17 +15,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd-notification";
-  version = "0.9.3";
+  version = "0.9.4";
 
   src = fetchFromGitHub {
     owner = "eworm-de";
     repo = "mpd-notification";
     rev = finalAttrs.version;
-    hash = "sha256-1xTIqJtTz7vfg34JvlwNe6kNZuPfd3KnAT0rI8ZYk2U=";
+    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
   };
 
   nativeBuildInputs = [
     pkg-config
+    discount
   ];
 
   buildInputs = [
@@ -34,24 +35,23 @@ stdenv.mkDerivation (finalAttrs: {
     file
     ffmpeg
     libmpdclient
-    discount
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
     systemdLibs
   ];
 
-  installPhase = ''
-    runHook preInstall
+  makeFlags = [
+    "CC=${stdenv.cc.targetPrefix}cc"
+    "DESTDIR=${placeholder "out"}"
+  ];
 
-    mkdir -p $out/bin
-    mv mpd-notification $out/bin
-
-    mkdir -p $out/lib/systemd/user
-    cp systemd/mpd-notification.service $out/lib/systemd/user
-
-    runHook postInstall
+  postInstall = ''
+    mv $out/usr/* $out
+    rmdir $out/usr
   '';
 
   postPatch = ''
-    substituteInPlace systemd/mpd-notification.service --replace /usr $out
+    substituteInPlace systemd/mpd-notification.service --replace-fail /usr $out
   '';
 
   passthru.updateScript = nix-update-script { };
