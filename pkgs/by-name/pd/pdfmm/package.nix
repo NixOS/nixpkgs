@@ -28,11 +28,8 @@ resholve.mkDerivation (finalAttrs: {
       url = "https://github.com/jpfleury/pdfmm/commit/31936e4c689ba1e10e0881f1c89bd9b201dfcf04.patch?full_index=1";
       hash = "sha256-iXEbn70X8Q7LDLeMbRAXSG3PlWSQhZS58ozDfsw0WLQ=";
     })
-    (fetchpatch2 {
-      name = "add-brazilian-portuguese.patch";
-      url = "https://github.com/jpfleury/pdfmm/commit/21cdc2167b3cd9e214d392a0f353391d19c83a71.patch?full_index=1";
-      hash = "sha256-VuSdyNYul8fewI4F2pjsYn7S0p93MYioSfXbxevVZXY=";
-    })
+    # brazilian portuguese translation, not yet merged upstream: https://github.com/jpfleury/pdfmm/pull/6
+    ./pt-br.patch
   ];
 
   dontBuild = true;
