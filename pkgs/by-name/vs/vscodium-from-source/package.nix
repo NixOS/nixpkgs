@@ -96,6 +96,9 @@ stdenv.mkDerivation (
     pname = "vscodium";
     version = "1.143.17232";
 
+    __structuredAttrs = true;
+    strictDeps = true;
+
     src = fetchFromGitHub {
       owner = "VSCodium";
       repo = "vscodium";
