@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   meson,
   ninja,
   pkg-config,
@@ -11,7 +12,7 @@
   libdrm,
   libjpeg_turbo,
   libgbm,
-  nettle,
+  nettle_4,
   pixman,
   zlib,
   python3,
@@ -29,6 +30,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-705anCyw/hta7pLNPPCGj0D706OqkiebBU1i5oYMFjs=";
   };
 
+  patches = [
+    (fetchpatch {
+      url = "https://src.fedoraproject.org/rpms/neatvnc/raw/b77378779ca6833f9d5723e79ce3cf627bdf015a/f/0001-Use-nettle-hogweed-version-4.patch";
+      hash = "sha256-X6n2hjUOhT8ChVVPwvx+AVlwFdfcqWR7gmcnhRcwlfo=";
+    })
+  ];
+
   strictDeps = true;
 
   nativeBuildInputs = [
@@ -44,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     libdrm
     libjpeg_turbo
     libgbm
-    nettle
+    nettle_4
     pixman
     zlib
   ];
