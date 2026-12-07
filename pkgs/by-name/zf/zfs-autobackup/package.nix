@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/psy0rz/zfs_autobackup";
     changelog = "https://github.com/psy0rz/zfs_autobackup/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
+    mainProgram = "zfs-autobackup";
     maintainers = [ ];
   };
 })
