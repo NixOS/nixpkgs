@@ -77,16 +77,10 @@ python3Packages.buildPythonApplication rec {
   disabledTestMarks = [
     "live"
     "e2e_recovery"
-    "allow_thread_leak"
-    "allow_lease_outside_slot"
   ];
 
   # Python 3.14 on Darwin crashes in libffi trampoline table allocation for ctypes/pypdfium2
   doCheck = !stdenv.hostPlatform.isDarwin;
-
-  disabledTests = [
-    # Requires external network / live services
-  ];
 
   pythonImportsCheck = [
     "turnstone"
