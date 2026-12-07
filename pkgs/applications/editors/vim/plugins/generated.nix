@@ -18642,6 +18642,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  treesitter-select-nvim = buildVimPlugin {
+    pname = "treesitter-select.nvim";
+    version = "0-unstable-2026-04-05";
+    src = fetchFromGitHub {
+      owner = "Lingshinx";
+      repo = "treesitter-select.nvim";
+      rev = "52df681c1d26374c52386dec3535aac4a1340d4a";
+      hash = "sha256-eszPX5Y1b49+zId7TPCX8A9pajPJjAcDQSsXbnmbT0k=";
+    };
+    meta.homepage = "https://github.com/Lingshinx/treesitter-select.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   treesj = buildVimPlugin {
     pname = "treesj";
     version = "0-unstable-2026-09-23";
