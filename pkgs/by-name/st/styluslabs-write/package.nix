@@ -23,10 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-m0Z4UI5J2ZOLx/VP/mjbVL4iJNOmHBOTdxi6PkwYo9I=";
     fetchSubmodules = true;
     deepClone = true;
-    postFetch = ''
+    leaveDotGit = false;
+    postCheckout = ''
       git --git-dir=$out/.git rev-parse --short HEAD > $out/GITREV
       git --git-dir=$out/.git rev-list --count HEAD > $out/GITCOUNT
-      find "$out" -name .git -prune -exec rm -rf {} \+
     '';
   };
 
