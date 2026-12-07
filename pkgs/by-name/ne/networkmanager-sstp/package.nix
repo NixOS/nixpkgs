@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    glib
     sstp
     networkmanager
     ppp
