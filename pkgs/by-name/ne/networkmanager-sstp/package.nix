@@ -2,8 +2,7 @@
   stdenv,
   lib,
   autoreconfHook,
-  fetchurl,
-  fetchpatch,
+  fetchFromGitLab,
   file,
   glib,
   gnome,
@@ -22,22 +21,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "NetworkManager-sstp";
-  version = "1.3.2";
+  version = "1.3.3";
   name = "${finalAttrs.pname}${lib.optionalString withGnome "-gnome"}-${finalAttrs.version}";
 
-  src = fetchurl {
-    url = "mirror://gnome/sources/${finalAttrs.pname}/${lib.versions.majorMinor finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-zd+g86cZLyibLhYLal6XzUb9wFu7kHROp0KzRM95Qng=";
+  src = fetchFromGitLab {
+    domain = "gitlab.gnome.org";
+    owner = "GNOME";
+    repo = "network-manager-sstp";
+    tag = "release-${finalAttrs.version}";
+    hash = "sha256-kndEp68rPWZsqRdkyEQk0iysORUoD5zEot8FIa6Kdug=";
   };
-
-  patches = [
-    # CVE-2026-91838: quote the profile values that reach the pppd `pty` shell command
-    # https://gitlab.gnome.org/GNOME/network-manager-sstp/-/merge_requests/60
-    (fetchpatch {
-      url = "https://gitlab.gnome.org/GNOME/network-manager-sstp/-/commit/4b61bab805b779b68918846fa7b76c6e68737f95.patch";
-      hash = "sha256-CvSAbRXQ8EGf8BTFg2CfJvnYgUoyCFkqYiteG9o7z10=";
-    })
-  ];
 
   nativeBuildInputs = [
     autoreconfHook
