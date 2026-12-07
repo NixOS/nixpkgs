@@ -1,64 +1,79 @@
 {
   lib,
-  bzip2,
-  cmake,
-  eigen,
+  stdenv,
   fetchFromGitHub,
+  cmake,
+  gettext,
+  git,
+  swig,
+
+  # build dependencies
+  arrow-cpp,
+  bzip2,
+  curl,
+  eigen,
   ffmpeg,
   fox_1_6,
   gdal,
-  git,
+  geos,
   gl2ps,
   gpp,
   gtest,
   jdk,
   libGL,
   libGLU,
-  libx11,
   libjpeg,
   libpng,
   libtiff,
+  libx11,
   libxcrypt,
-  openscenegraph,
-  proj,
-  python3,
-  python3Packages,
-  stdenv,
-  swig,
-  xercesc,
-  libxrender,
-  libxrandr,
+  libxcursor,
+  libxext,
   libxft,
   libxfixes,
-  libxext,
-  libxcursor,
+  libxrandr,
+  libxrender,
+  openscenegraph,
+  proj,
+  protobuf,
+  python3,
+  python3Packages,
+  xercesc,
   zlib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sumo";
-  version = "1.28.0";
+  version = "1.29.0";
 
   src = fetchFromGitHub {
     owner = "eclipse-sumo";
     repo = "sumo";
     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-nAQpHe6N0Wl8XeYMqvTJV8f2m9Fjq6s7HxLgYmt57ns=";
+    hash = "sha256-+6jC9DtumjNpjGdauR4CVVKD4SdcAaI3Nc3sNXB5oAM=";
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    fox_1_6 # for fox-config
+    gettext
     git
+    python3
     swig
   ];
 
   buildInputs = [
+    arrow-cpp
     bzip2
+    curl
     eigen
     ffmpeg
     fox_1_6
     gdal
+    geos
     gl2ps
     gpp
     gtest
@@ -68,20 +83,21 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libpng
     libtiff
-    libxcrypt
-    openscenegraph
-    proj
-    python3Packages.setuptools
-    xercesc
-    zlib
-    python3
     libx11
+    libxcrypt
     libxcursor
     libxext
     libxfixes
     libxft
     libxrandr
     libxrender
+    openscenegraph
+    proj
+    protobuf
+    python3
+    python3Packages.setuptools
+    xercesc
+    zlib
   ];
 
   meta = {
@@ -95,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/eclipse/sumo";
     license = lib.licenses.epl20;
-    maintainers = [ ];
     teams = [ lib.teams.geospatial ];
   };
 })
