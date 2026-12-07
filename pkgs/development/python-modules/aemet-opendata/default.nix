@@ -4,6 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   geopy,
+  pythonOlder,
   setuptools,
 }:
 
@@ -11,6 +12,8 @@ buildPythonPackage rec {
   pname = "aemet-opendata";
   version = "0.6.5";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "Noltari";
