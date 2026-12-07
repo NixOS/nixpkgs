@@ -1140,15 +1140,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "fzf-lua";
-      version = "0.0.2781-1";
+      version = "0.0.2786-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/fzf-lua-0.0.2781-1.rockspec";
-          sha256 = "19w34667jgyxvb44qnjl2klnhfhv2ksxbsgnrmmwskd1mayns2v3";
+          url = "mirror://luarocks/fzf-lua-0.0.2786-1.rockspec";
+          sha256 = "1l9b90v62vlc78w58vdf9gcz8saxbp6dmp6s8zwwgqlx9p8x8hbz";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/ibhagwan/fzf-lua/archive/a8312697c30b4d3b110fa3dc56e3699107aed9a0.zip";
-        sha256 = "0bhbn7z1g0vjp57j98b3jkc002cxk28l8dz5cw6jvrr145cvxdcv";
+        url = "https://github.com/ibhagwan/fzf-lua/archive/ab9617d6f61075aec53d648416d61aa9c0b1f8cf.zip";
+        sha256 = "04n5m10nc6xcijpqvr31p5p858wdl2wpa81lq6cy87rmczn6si2i";
       };
 
       disabled = luaOlder "5.1";
