@@ -26,72 +26,13 @@
 
   nodes.postgresql =
     { pkgs, ... }:
-    let
-      # A deterministic, lightweight fake LLM backend answering OpenAI chat completion requests
-      mockLlmServer = pkgs.writeScript "mock-llm.py" ''
-        #!${pkgs.python3}/bin/python3
-        import http.server
-        import json
-
-        class Handler(http.server.BaseHTTPRequestHandler):
-            def do_GET(self):
-                if self.path == "/health":
-                    self.send_response(200)
-                    self.end_headers()
-                    self.wfile.write(b'{"status":"ok"}')
-                else:
-                    self.send_response(404)
-                    self.end_headers()
-
-            def do_POST(self):
-                if "/chat/completions" in self.path:
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json")
-                    self.end_headers()
-                    response = {
-                        "id": "chatcmpl-mock",
-                        "object": "chat.completion",
-                        "created": 1700000000,
-                        "model": "mock-model",
-                        "choices": [{
-                            "index": 0,
-                            "message": {
-                                "role": "assistant",
-                                "content": "Hello from mock LLM!"
-                            },
-                            "finish_reason": "stop"
-                        }],
-                        "usage": {"prompt_tokens": 5, "completion_tokens": 5, "total_tokens": 10}
-                    }
-                    self.wfile.write(json.dumps(response).encode())
-                else:
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json")
-                    self.end_headers()
-                    self.wfile.write(b'{"data":[]}')
-
-            def log_message(self, format, *args):
-                pass
-
-        server = http.server.HTTPServer(("127.0.0.1", 9000), Handler)
-        server.serve_forever()
-      '';
-    in
     {
       virtualisation.cores = 4;
       virtualisation.memorySize = 4096;
 
-      systemd.services.mock-llm = {
-        description = "Mock OpenAI HTTP endpoint for VM testing";
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          ExecStart = "${mockLlmServer}";
-          Restart = "always";
-        };
-      };
-
       services.turnstone = {
         jwtSecretFile = "${pkgs.writeText "jwt-secret" "0000000000000000000000000000000000000000000000000000000000000000"}";
+        mcpEncryptionKeyFile = "${pkgs.writeText "mcp-key" "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="}";
 
         database = {
           backend = "postgresql";
@@ -133,13 +74,18 @@
     # --- PostgreSQL Shared Storage Node ---
 
     with subtest("postgresql: wait for core services"):
-        postgresql.wait_for_unit("mock-llm.service")
-        postgresql.wait_for_open_port(9000)
         postgresql.wait_for_unit("postgresql.service")
         postgresql.wait_for_unit("turnstone-server.service")
         postgresql.wait_for_open_port(8080)
         postgresql.wait_for_unit("turnstone-console.service")
         postgresql.wait_for_open_port(8090)
+
+    with subtest("postgresql: verify config permissions and secret substitution"):
+        postgresql.succeed("stat -c '%a' /var/lib/turnstone/config.toml | grep -q '600'")
+        postgresql.succeed("stat -c '%a' /var/lib/turnstone-console/console-config.toml | grep -q '600'")
+        postgresql.fail("grep -q '@MCP_ENCRYPTION_KEY@' /var/lib/turnstone/config.toml")
+        postgresql.fail("grep -q '@MCP_ENCRYPTION_KEY@' /var/lib/turnstone-console/console-config.toml")
+        postgresql.succeed("grep -q 'mcp_token_encryption_key' /var/lib/turnstone-console/console-config.toml")
 
     with subtest("postgresql: verify endpoints respond"):
         postgresql.succeed("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080 | grep -E '^(200|401|403|404)$'")
