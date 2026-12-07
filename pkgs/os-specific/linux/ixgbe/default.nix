@@ -57,7 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux;
     # ixgbe_devlink_minsrev_validate has an incompatible callback signature.
-    maintainers = [ lib.maintainers.ksio2124 ];
     broken = lib.versionAtLeast kernel.version "7.3";
   };
 })
