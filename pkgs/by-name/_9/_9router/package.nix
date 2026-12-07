@@ -46,7 +46,10 @@ buildNpmPackage (finalAttrs: {
     downloadPage = "https://www.npmjs.com/package/9router";
     changelog = "https://github.com/decolua/9router/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ imcvampire ];
+    maintainers = with lib.maintainers; [
+      imcvampire
+      fatngatirbilek
+    ];
     mainProgram = "9router";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
   };
