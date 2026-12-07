@@ -39,5 +39,9 @@ buildPythonPackage (finalAttrs: {
     description = "Python bindings to Slurm";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux;
+    # setup.py rejects any Slurm release other than the one it was written for
+    broken =
+      lib.versions.majorMinor finalAttrs.version
+      != lib.versions.majorMinor (lib.replaceStrings [ "-" ] [ "." ] slurm.version);
   };
 })
