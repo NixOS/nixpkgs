@@ -245,11 +245,10 @@ let
             ${optionalString cfg.recommendedTlsSettings ''
               # Consider https://configurator.tlsref.org/#server=nginx&config=intermediate as the lower bound
 
-              ssl_conf_command Groups "X25519MLKEM768:P-384:X25519:P-256";
+              ssl_conf_command Groups "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024 / P-384:P-521 / X25519:P-256";
 
-              # Allow clients to choose the most performant ciphersuite from our safe allowlist
-              # https://github.com/mozilla/server-side-tls/issues/260
-              ssl_prefer_server_ciphers off;
+              # While we allow EC256 key exchanges, prefer server cipher order and deprioritize them.
+              ssl_prefer_server_ciphers on;
 
               # Support TLS session resumption (cache and tickets)
               ssl_session_cache shared:SSL:10m; # ~40k sessions

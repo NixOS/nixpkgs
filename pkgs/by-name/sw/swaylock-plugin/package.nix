@@ -23,12 +23,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "swaylock-plugin";
-  version = "1.8.7";
+  version = "1.8.8";
   src = fetchFromGitHub {
     owner = "mstoeckl";
     repo = "swaylock-plugin";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-JWZ8aZeS8XXjRPhwyJXptwdMU2y/uFG1KlZh+v92/0c=";
+    hash = "sha256-a2BUwlFn/fQ+Osjr+4DACfhaGWIxTFbDYh8LfL6BkgY=";
   };
 
   strictDeps = true;
