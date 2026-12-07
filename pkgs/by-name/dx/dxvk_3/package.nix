@@ -95,15 +95,26 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p include/spirv/include include/vulkan/include
   '';
 
-  mesonFlags = lib.optionals (!hostPlatform.isWindows) [
-    (lib.mesonEnable "native_glfw" glfwSupport)
-    (lib.mesonEnable "native_sdl2" sdl2Support)
-    (lib.mesonEnable "native_sdl3" sdl3Support)
-  ];
+  mesonFlags =
+    lib.optionals (!hostPlatform.isWindows) [
+      (lib.mesonEnable "native_glfw" glfwSupport)
+      (lib.mesonEnable "native_sdl2" sdl2Support)
+      (lib.mesonEnable "native_sdl3" sdl3Support)
+    ]
+    # Build DXVK for ARM64X to support both native ARM64 and emulated x86_64 applications.
+    ++ lib.optionals (hostPlatform.isWindows && hostPlatform.isEC) [
+      (lib.mesonOption "c_args" "-marm64x")
+      (lib.mesonOption "cpp_args" "-marm64x")
+      (lib.mesonOption "c_link_args" "-marm64x")
+      (lib.mesonOption "cpp_link_args" "-marm64x")
+    ];
 
   mesonBuildType = "release";
 
   doCheck = true;
+
+  # Stripping breaks ARM64X binaries.
+  dontStrip = hostPlatform.isEC;
 
   passthru.updateScript = gitUpdater {
     rev-prefix = "v";
