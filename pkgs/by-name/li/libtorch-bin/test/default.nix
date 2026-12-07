@@ -10,7 +10,12 @@
   cudaPackages ? { },
 }:
 let
-  inherit (cudaPackages) cudatoolkit cudnn;
+  inherit (cudaPackages)
+    cuda_cudart
+    cuda_nvcc
+    cudatoolkit
+    cudnn
+    ;
 
   cudatoolkit_joined = symlinkJoin {
     name = "${cudatoolkit.name}-unsplit";
@@ -42,9 +47,15 @@ stdenv.mkDerivation {
     ];
   };
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [ cmake ] ++ lib.optionals cudaSupport [ cuda_nvcc ];
 
-  buildInputs = [ libtorch-bin ] ++ lib.optionals cudaSupport [ cudnn ];
+  buildInputs = [
+    libtorch-bin
+  ]
+  ++ lib.optionals cudaSupport [
+    cuda_cudart
+    cudnn
+  ];
 
   cmakeFlags = lib.optionals cudaSupport [ "-DCUDA_TOOLKIT_ROOT_DIR=${cudatoolkit_joined}" ];
 
