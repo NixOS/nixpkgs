@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkgsBuildHost,
+  hwdata,
   glslang,
   meson,
   ninja,
@@ -40,13 +41,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dxvk";
-  version = "3.1.1";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "doitsujin";
     repo = "dxvk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a9BWTdL1ZSA0Rsf2+N/udDPgSEEEU4idWBzXu8C0pY4=";
+    hash = "sha256-isJjFQHymgW72N4SXBoRTDSI5Nj8Ih5dCJoYVLganoc=";
     fetchSubmodules = true; # Needed for the DirectX headers, libdisplay-info, and dxbc-spirv
   };
 
@@ -69,7 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  depsBuildBuild = [ pkg-config ];
+
   nativeBuildInputs = [
+    hwdata
     glslang
     meson
     ninja
