@@ -18731,23 +18731,6 @@ with self;
     };
   };
 
-  JSONPP = buildPerlPackage {
-    pname = "JSON-PP";
-    version = "4.16";
-    src = fetchurl {
-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.16.tar.gz";
-      hash = "sha256-i8LxYrr8QmRcSJkFrXJUDw08KEs2DJYpkJUYPDDMl4k=";
-    };
-    meta = {
-      description = "JSON::XS compatible pure-Perl module";
-      license = with lib.licenses; [
-        artistic1
-        gpl1Plus
-      ];
-      mainProgram = "json_pp";
-    };
-  };
-
   JSONPPCompat5006 = buildPerlPackage {
     pname = "JSON-PP-Compat5006";
     version = "1.09";
@@ -40159,6 +40142,8 @@ with self;
   Storable = null; # part of Perl 5.30.3
   threadsshared = null; # part of Perl 5.30.3
   ThreadQueue = null; # part of Perl 5.30.3
+
+  JSONPP = null; # part of Perl 5.38
 
   ArchiveZip_1_53 = self.ArchiveZip;
   Autobox = self.autobox;
