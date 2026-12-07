@@ -2,26 +2,40 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchSwiftPMDeps,
   swift,
   swiftpm,
-  swiftpm2nix,
   sqlite,
 }:
-let
-  generated = swiftpm2nix.helpers ./nix;
-in
-stdenv.mkDerivation rec {
+
+stdenv.mkDerivation (finalAttrs: {
   pname = "needle";
-  version = "0.24.0";
+  version = "0.25.1";
 
   src = fetchFromGitHub {
     owner = "uber";
     repo = "needle";
-    rev = "v${version}";
-    hash = "sha256-vQlUcfIj+LHZ3R+XwSr9bBIjcZUWkW2k/wI6HF+sDPo=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-EHkyLT0FPq3b7v7FyPfoVSCRUwxtXl4leU0HHiPRDNI=";
   };
 
-  sourceRoot = "${src.name}/Generator";
+  sourceRoot = "${finalAttrs.src.name}/Generator";
+
+  # Upstream doesn't ship a Package.resolved (it's gitignored).
+  postPatch = ''
+    cp ${./Package.resolved} Package.resolved
+  '';
+
+  swiftpmDeps = fetchSwiftPMDeps {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      sourceRoot
+      postPatch
+      ;
+    hash = "sha256-rSMUoflldEWasRxjfpGF/sJQ7BFt2GWvq948fmZJbW4=";
+  };
 
   nativeBuildInputs = [
     swift
@@ -32,8 +46,6 @@ stdenv.mkDerivation rec {
 
   # Using Swift Build doesn’t work. It fails to build Swift Syntax when it references its SPIs.
   swiftpmFlags = [ "--build-system=native" ];
-
-  configurePhase = generated.configure;
 
   installPhase = ''
     runHook preInstall
@@ -49,4 +61,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ matteopacini ];
     platforms = lib.platforms.darwin;
   };
-}
+})
