@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ripplerx";
-  version = "1.5.19";
+  version = "1.5.20";
 
   src = fetchFromGitHub {
     owner = "tiagolr";
     repo = "ripplerx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YcrBJu7vLh8KZkds6OA48nhOHtZjRymxGrNmh7yTIxc=";
+    hash = "sha256-m+YGvcr6mEHdGYoWJRCFhgOj1okhHyah6++98JvUkmA=";
     fetchSubmodules = true;
   };
 
