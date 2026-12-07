@@ -1930,6 +1930,7 @@ in
   tlsrouter = runTest ./tlsrouter.nix;
   tlsrpt = runTest ./tlsrpt.nix;
   tmate-ssh-server = runTest ./tmate-ssh-server.nix;
+  tmpfiles = runTest ./tmpfiles.nix;
   tomcat = runTest ./tomcat.nix;
   tor = runTest ./tor.nix;
   toxvpn = runTest ./toxvpn.nix;
