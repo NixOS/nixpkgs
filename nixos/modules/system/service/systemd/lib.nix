@@ -2,6 +2,7 @@
 #
 # Callers:
 # - ./system.nix: `system.services`, system units
+# - ./user.nix: `system.userServices`, user units
 { lib }:
 
 let

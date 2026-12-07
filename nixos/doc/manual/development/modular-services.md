@@ -17,10 +17,10 @@ For NixOS this is the module wrapping [`systemd`](https://systemd.io/), on `nix-
 A *modular service* is a [module] that defines values for a core set of options declared in the service management component of a configuration management framework, including which program to run.
 Since it's a module, it can be composed with other modules via `imports` to extend its functionality.
 
-NixOS provides two options into which such modules can be plugged:
+NixOS provides these options into which such modules can be plugged:
 
-- `system.services.<name>`
-- an option for user services (TBD)
+- `system.services.<name>`: systemd system services.
+- `system.userServices.<name>`: systemd user services. The user manager of each user loads them.
 
 Crucially, these options have the type [`attrsOf`] [`submodule`].
 The name of the service is the attribute name corresponding to `attrsOf`.
