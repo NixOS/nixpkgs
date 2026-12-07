@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "djlint";
-  version = "1.44.2";
+  version = "1.54.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "djlint";
     repo = "djlint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PnTGd5/O66Yq/nP8IYUpSKiBr3ImJaL8XVUv3E/JLY8=";
+    hash = "sha256-z47Kq4MMj1PyrVfNlF47nx7O3FE7wfOf8kaIOgH6sOA=";
   };
 
   build-system = with python3.pkgs; [
