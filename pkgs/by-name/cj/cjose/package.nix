@@ -8,6 +8,7 @@
   check,
   jansson,
   openssl,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-jansson=${jansson}"
     "--with-openssl=${openssl.dev}"
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://github.com/OpenIDC/cjose";
