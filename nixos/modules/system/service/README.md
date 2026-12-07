@@ -45,11 +45,11 @@ Many services implement automatic reloading or reloading on e.g. `SIGUSR1`, but 
 
 - **Portable base**: The `configData` interface is declared in `lib/services/config-data.nix`, making it available to all service manager implementations.
 
-- **Systemd integration**: The systemd implementation (`systemd/system.nix`) maps `configData` entries to `environment.etc` entries under `/etc/system-services/`.
+- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`.
 
 - **Path computation**: `systemd/config-data-path.nix` recursively computes unique paths for services and sub-services (e.g., `/etc/system-services/webserver/` vs `/etc/system-services/webserver-api/`).
-  Fun fact: for the module system it is a completely normal module, despite its recursive definition.
-  If we parameterize `/etc/system-services`, it will have to become an `importApply` style module nonetheless (function returning module).
+  It is an `importApply` style module: a function that takes the base path, such as `/etc/system-services`, and returns the module.
+  Fun fact: for the module system the returned module is a completely normal module, despite its recursive definition.
 
 - **Simple attribute structure**: Unlike `environment.etc`, `configData` uses a simpler structure with just `enable`, `name`, `text`, `source`, and `path` attributes. Complex ownership options were omitted for simplicity and portability.
   Per-service user creation is still TBD.
@@ -68,9 +68,9 @@ The modular service infrastructure avoids exposing `pkgs` as a module argument t
 
 - **Portable layer**: Service modules in `lib/services/` do not receive `pkgs` as a module argument. Any required derivations must be provided by the caller.
 
-- **Systemd integration**: The `systemd/system.nix` module imports `config-data.nix` as a function, providing `pkgs` in lexical closure:
+- **Portable integration**: `lib/services/service.nix` imports `config-data.nix` as a function, with the `pkgs` that `systemd/lib.nix` gives to `lib.services.configure`. This provides `pkgs` in lexical closure:
   ```nix
-  (import lib/services/config-data.nix { inherit pkgs; })
+  (lib.modules.importApply ./config-data.nix { inherit pkgs; })
   ```
 
 - **Service modules**:
