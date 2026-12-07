@@ -1,0 +1,94 @@
+diff --git a/bazel/foreign_cc/luajit.bzl b/bazel/foreign_cc/luajit.bzl
+index e60afed..e9874c5 100644
+--- a/bazel/foreign_cc/luajit.bzl
++++ b/bazel/foreign_cc/luajit.bzl
+@@ -75,3 +75,3 @@ def _get_host_platform():
+         host_arch = "x64"
+-    elif "@platforms//cpu:arm64" in HOST_CONSTRAINTS:
++    elif "@platforms//cpu:arm64" in HOST_CONSTRAINTS or "@platforms//cpu:aarch64" in HOST_CONSTRAINTS:
+         host_arch = "arm64"
+diff --git a/bazel/foreign_cc/openssh/include/config_linux/config.h b/bazel/foreign_cc/openssh/include/config_linux/config.h
+index a9c6142..0209f12 100644
+--- a/bazel/foreign_cc/openssh/include/config_linux/config.h
++++ b/bazel/foreign_cc/openssh/include/config_linux/config.h
+@@ -1159,3 +1159,2 @@
+ /* Define to 1 if you have the <rpc/types.h> header file. */
+-#define HAVE_RPC_TYPES_H 1
+ 
+diff --git a/envoy.bazelrc b/envoy.bazelrc
+index e87a20e..45d53cb 100644
+--- a/envoy.bazelrc
++++ b/envoy.bazelrc
+@@ -100,4 +100,2 @@ build:macos --define tcmalloc=disabled
+ build:macos --cxxopt=-Wno-nullability-completeness
+-build:macos --@toolchains_llvm//toolchain/config:compiler-rt=false
+-build:macos --@toolchains_llvm//toolchain/config:libunwind=false
+ 
+@@ -110,7 +108,4 @@ build:macos --@toolchains_llvm//toolchain/config:libunwind=false
+ common:clang-common --linkopt=-fuse-ld=lld
+-common:clang-common --@toolchains_llvm//toolchain/config:compiler-rt=false
+-common:clang-common --@toolchains_llvm//toolchain/config:libunwind=false
+ 
+ # Clang with libc++ (default)
+-common:clang --config=clang-common
+ common:clang --config=libc++
+@@ -119,3 +114,2 @@ common:clang --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
+ # Clang installed to non-standard location (ie not /opt/llvm/)
+-common:clang-local --config=clang-common
+ common:clang-local --config=libc++
+@@ -146,3 +140,2 @@ build:gcc --action_env=BAZEL_LINKOPTS=-lm:-fuse-ld=gold
+ common:libc++ --action_env=CXXFLAGS=-stdlib=libc++
+-common:libc++ --action_env=LDFLAGS="-stdlib=libc++ -fuse-ld=lld"
+ common:libc++ --action_env=BAZEL_CXXOPTS=-stdlib=libc++
+@@ -272,3 +265,2 @@ build:asan-common --copt -fsanitize=address,undefined
+ build:asan-common --linkopt -fsanitize=address,undefined
+-# vptr and function sanitizer are enabled in asan when using --config=clang.
+ build:asan-common --copt -fno-sanitize=vptr,function
+@@ -465,3 +457,2 @@ build:docker-sandbox --experimental_enable_docker_sandbox
+ build:docker-clang --config=docker-sandbox
+-build:docker-clang --config=clang
+ 
+@@ -471,3 +462,2 @@ build:docker-gcc --config=gcc
+ build:docker-asan --config=docker-sandbox
+-build:docker-asan --config=clang
+ build:docker-asan --config=asan
+@@ -475,3 +465,2 @@ build:docker-asan --config=asan
+ build:docker-msan --config=docker-sandbox
+-build:docker-msan --config=clang
+ build:docker-msan --config=msan
+@@ -479,3 +468,2 @@ build:docker-msan --config=msan
+ build:docker-tsan --config=docker-sandbox
+-build:docker-tsan --config=clang
+ build:docker-tsan --config=tsan
+diff --git a/pomerium.bazelrc b/pomerium.bazelrc
+index 436ac10..19208e1 100644
+--- a/pomerium.bazelrc
++++ b/pomerium.bazelrc
+@@ -5,3 +5,2 @@ build --copt="-Wno-nullability-completeness"
+ build --cxxopt=-std=c++23 --host_cxxopt=-std=c++23
+-build --config=clang
+ 
+@@ -16,4 +15,2 @@ build --define=google_grpc=disabled
+ # the dependency on libgcc.
+-common:clang-common --@toolchains_llvm//toolchain/config:compiler-rt=true
+-common:clang-common --@toolchains_llvm//toolchain/config:libunwind=true
+ # Same as above, but applies to foreign_cc targets using autotools/cmake, which may not inherit the
+@@ -23,5 +20,2 @@ common:clang-common --@toolchains_llvm//toolchain/config:libunwind=true
+ # that also breaks other C targets when set due to unused compiler flag errors.
+-common:libc++ --action_env=LDFLAGS="-stdlib=libc++ -fuse-ld=lld -rtlib=compiler-rt"
+-common:sanitizer --action_env=LDFLAGS="-stdlib=libc++ -fuse-ld=lld -rtlib=compiler-rt -l:libunwind.a"
+-common:coverage --action_env=LDFLAGS="-stdlib=libc++ -fuse-ld=lld -rtlib=compiler-rt -l:libunwind.a"
+ 
+diff --git a/source/common/apple.h b/source/common/apple.h
+index 9ad5e45..771cddd 100644
+--- a/source/common/apple.h
++++ b/source/common/apple.h
+@@ -1,7 +1,2 @@
++// Nix links against its own libcxx rather than Apple's system libc++.1.dylib.
+ #include <version>
+-
+-#if defined(__APPLE__)
+-#if !_LIBCPP_HAS_VENDOR_AVAILABILITY_ANNOTATIONS
+-#error "vendor availability annotations are not enabled"
+-#endif
+-#endif
