@@ -1,11 +1,18 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchPypi,
   hatchling,
   cryptography,
   httpx2,
   idna,
+  anyio,
+  fastapi,
+  hypothesis,
+  prometheus-client,
+  pytestCheckHook,
+  starlette,
 }:
 
 buildPythonPackage rec {
@@ -26,7 +33,20 @@ buildPythonPackage rec {
     idna
   ];
 
+  nativeCheckInputs = [
+    anyio
+    fastapi
+    hypothesis
+    prometheus-client
+    pytestCheckHook
+    starlette
+  ];
+
   pythonImportsCheck = [ "lacme" ];
+
+  # Python 3.14 on Darwin crashes in libffi trampoline table allocation when
+  # truststore._macos imports ctypes.
+  doCheck = !stdenv.hostPlatform.isDarwin;
 
   meta = {
     description = "A lightweight ACME client for Python";
