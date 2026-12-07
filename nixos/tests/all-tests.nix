@@ -1249,6 +1249,7 @@ in
   netbird = runTest ./netbird.nix;
   netbird-relay = runTest ./netbird-relay.nix;
   netbox = runTest ./web-apps/netbox/default.nix;
+  netboxPlugins.netbox-vcenter-server = runTest ./web-apps/netbox/plugins/netbox-vcenter-server.nix;
   netdata = runTest ./netdata.nix;
   netfoil = runTest ./netfoil.nix;
   netplan = runTest ./netplan.nix;
