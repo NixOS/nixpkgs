@@ -10,6 +10,7 @@
   libmpdclient,
   discount,
   systemdLibs,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace systemd/mpd-notification.service --replace /usr $out
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Notifications for mpd";
