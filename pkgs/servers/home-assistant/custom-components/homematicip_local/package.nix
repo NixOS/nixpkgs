@@ -17,13 +17,13 @@
 buildHomeAssistantComponent rec {
   owner = "SukramJ";
   domain = "homematicip_local";
-  version = "2.13.1b1";
+  version = "2.13.0";
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "custom_homematic";
     tag = version;
-    hash = "sha256-1mkieDEqwuCk1ca2HoJI8RK6nBCM4/FwJemMy+Kgty4=";
+    hash = "sha256-hjPuNV/LkNj+8uthBLPkR+q/l4ubKHhInX73sM94CZo=";
   };
 
   postPatch = ''
