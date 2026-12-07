@@ -194,15 +194,13 @@ let
 
       postInstall = ''
         appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
-        if [ -e "$appEx" ]; then
-          wrapProgramShell "$appEx" \
-            --run '
-              if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
-                export GDK_BACKEND=wayland
-                set -- --ozone-platform=wayland "$@"
-              fi
-            '
-        fi
+        wrapProgramShell "$appEx" \
+          --run '
+            if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
+              export GDK_BACKEND=wayland
+              set -- --ozone-platform=wayland "$@"
+            fi
+          '
       '';
 
       meta = {
