@@ -3,6 +3,7 @@
   lib,
   ruby,
   callPackage,
+  formats,
   ...
 }:
 let
@@ -10,16 +11,15 @@ let
     { name, ... }@argSet:
     derivation {
       inherit name;
-      text = (
-        builtins.toJSON (
-          lib.filterAttrs (
-            n: v:
-            builtins.elem n [
-              "name"
-              "system"
-            ]
-          ) argSet
-        )
+      textPath = (formats.json { }).generate "text.json" (
+        lib.filterAttrs (
+          n: v:
+          builtins.elem n [
+            "name"
+            "system"
+          ]
+        ) argSet
+
       );
       builder = stdenv.shell;
       args = [
@@ -27,7 +27,6 @@ let
         "echo  $(<$textPath) > $out"
       ];
       system = stdenv.hostPlatform.system;
-      passAsFile = [ "text" ];
     };
   fetchurl =
     {
