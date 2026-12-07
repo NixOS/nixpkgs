@@ -73,14 +73,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
       --replace-fail "@EXEC_PATH/linux_support/com.yubico.yubioath.png" "com.yubico.yubioath"
   '';
 
-  # Needed for QR scanning to work
-  extraWrapProgramArgs = [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ gnome-screenshot ])
-  ];
-
   passthru = {
     helper = python3Packages.callPackage ./helper.nix { inherit (finalAttrs) src version meta; };
     pubspecSource =
