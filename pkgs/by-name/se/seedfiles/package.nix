@@ -5,6 +5,7 @@
   libcap,
   meson,
   ninja,
+  nixosTests,
   nix-update-script,
   pkg-config,
   stdenv,
@@ -36,13 +37,21 @@ stdenv.mkDerivation (finalAttrs: {
     "-Ddefault_configs=disabled"
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      inherit (nixosTests) tmpfiles;
+    };
+  };
 
   meta = {
     description = "Portable drop-in reimplementation of systemd-tmpfiles";
     homepage = "https://codeberg.org/Gardenhouse/seedfiles";
     mainProgram = "seedfiles";
-    maintainers = with lib.maintainers; [ es-sai-fi ];
+    maintainers = with lib.maintainers; [
+      es-sai-fi
+      guelakais
+    ];
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
   };
