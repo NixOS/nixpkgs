@@ -18,6 +18,7 @@
   sdl2Support ? (!stdenv.hostPlatform.isWindows),
   sdl3Support ? (!stdenv.hostPlatform.isWindows),
   glfwSupport ? (!stdenv.hostPlatform.isWindows),
+  enableDarwinCompat ? false,
 }:
 
 assert stdenv.hostPlatform.isWindows -> !glfwSupport && !sdl2Support && !sdl3Support;
@@ -50,6 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-isJjFQHymgW72N4SXBoRTDSI5Nj8Ih5dCJoYVLganoc=";
     fetchSubmodules = true; # Needed for the DirectX headers, libdisplay-info, and dxbc-spirv
   };
+
+  patches = lib.optionals enableDarwinCompat [
+    # Patch DXVK to work with KosmicKrisp even though it doesn’t support some required features.
+    ./patches/0001-darwin-dxvk-compat.patch
+  ];
 
   postPatch = ''
     substituteInPlace subprojects/libdisplay-info/tool/gen-search-table.py \
