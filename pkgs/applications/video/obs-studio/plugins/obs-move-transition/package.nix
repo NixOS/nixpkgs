@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-move-transition";
-  version = "3.2.1-unstable-2026-10-04";
+  version = "3.2.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -17,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "exeldro";
     repo = "obs-move-transition";
-    rev = "64590490d87d93cc03baf0b35b90709468d9fb03";
-    hash = "sha256-GOXNUwA2ASzDHMjsXSdUYQzqOtEBwmrr3oz5TXueKjY=";
+    tag = finalAttrs.version;
+    hash = "sha256-CIKqOhMLiDXIn4oXfbrAf8qMnvIF+zM6XAupDNTojg8=";
   };
 
   nativeBuildInputs = [ cmake ];
