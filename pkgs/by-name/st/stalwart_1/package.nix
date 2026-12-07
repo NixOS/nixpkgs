@@ -22,7 +22,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-  version = "1.2.3";
+  version = "1.2.4";
 
   __structuredAttrs = true;
 
@@ -30,14 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "stalwartlabs";
     repo = "stalwart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ulcY/6s7FC07bcAGhHRRquGmuh8Kbt8obEng/jJctfE=";
+    hash = "sha256-bppWkXSE4sbDEcv5iOP/MJfov0PP3QLcKF+wxk1sf0c=";
   };
 
-  patches = [
-    ./001-expose-foundationdb-feature-for-auditable-builds.patch
-  ];
-
-  cargoHash = "sha256-/x+DppoqNjKG2lUXRumUHYwcbfsx9Nbe1A97wc1TFv4=";
+  cargoHash = "sha256-gLD4CWx53wsktQVZ9eZ1S8XeW9CwDSXWvRkbO9J+Kck=";
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
