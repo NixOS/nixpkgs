@@ -109,6 +109,10 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Hangs forever
     "test_fit_with_data_adapter"
+
+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test_dynamic_backend_op_attribute_fallback_torch"
   ];
 
   disabledTestPaths = [
