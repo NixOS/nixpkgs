@@ -2,8 +2,6 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  gitMinimal,
-  uradvd,
   versionCheckHook,
 }:
 
