@@ -1563,7 +1563,10 @@ let
     gpg = [ pkgs.gpgme ];
     gpuMagic = [ pkgs.ocl-icd ];
     gridGraphics = [ pkgs.which ];
-    gridmicrotex = [ pkgs.freetype ];
+    gridmicrotex = with pkgs; [
+      freetype
+      fribidi
+    ];
     h5vc = with pkgs; [
       zlib
       bzip2
