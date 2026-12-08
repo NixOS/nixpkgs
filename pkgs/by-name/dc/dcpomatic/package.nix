@@ -26,7 +26,7 @@
   xercesc,
   ffmpeg-headless,
   fmt,
-  nettle,
+  nettle_4,
   libjpeg,
   sqlite,
   wxwidgets_3_2,
@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     ffmpeg-headless
     fmt
     libsub
-    nettle
+    nettle_4
     libjpeg
     sqlite
     wxwidgets_3_2
