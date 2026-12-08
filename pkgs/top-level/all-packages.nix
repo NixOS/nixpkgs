@@ -5745,7 +5745,7 @@ with pkgs;
 
   nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
-  nettle = nettle_3;
+  nettle = nettle_4;
 
   libnghttp2 = nghttp2.lib;
 
