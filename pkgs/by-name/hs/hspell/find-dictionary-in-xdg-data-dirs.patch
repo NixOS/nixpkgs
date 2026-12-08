@@ -1,0 +1,108 @@
+--- a/libhspell.c
++++ b/libhspell.c
+@@ -4,6 +4,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <limits.h>
+ 
+ #include "dict_radix.h"
+ 
+@@ -20,11 +21,66 @@
+    hspell_init() to determine where that function loads the dictionary
+    from. hspell_get_dictionary_path() queries the current setting.
+ */
+-static const char *hspell_dictionary = DICTIONARY_BASE;
++static const char *hspell_dictionary = NULL;
++
++#ifndef PATH_MAX
++#define PATH_MAX 4096
++#endif
++
++/* Return a malloc'd "<dir><sub>/hspell/hebrew.wgz" if that file exists. */
++static char *
++hspell_try_data_dir(const char *dir, const char *sub)
++{
++	char path[PATH_MAX];
++	FILE *fp;
++	int n;
++
++	if (dir[0] != '/')	/* XDG: empty and relative paths are ignored */
++		return NULL;
++	n = snprintf(path, sizeof(path), "%s%s/hspell/hebrew.wgz", dir, sub);
++	if (n < 0 || n >= (int)sizeof(path))
++		return NULL;
++	if ((fp = fopen(path, "r")) == NULL)
++		return NULL;
++	fclose(fp);
++	return strdup(path);
++}
++
++/* Look for the dictionary in $XDG_DATA_HOME, then $XDG_DATA_DIRS, so that
++   it can be installed separately from the library. Returns "" when it is
++   not found (so hspell_init() fails, and the result is still cached);
++   never returns NULL. */
++static const char *
++hspell_find_dictionary(void)
++{
++	const char *env;
++	char *dirs, *dir, *sep, *found = NULL;
++
++	if ((env = getenv("XDG_DATA_HOME")) && *env)
++		found = hspell_try_data_dir(env, "");
++	else if ((env = getenv("HOME")) && *env)
++		found = hspell_try_data_dir(env, "/.local/share");
++	if (found)
++		return found;
++
++	if (!(env = getenv("XDG_DATA_DIRS")) || !*env)
++		env = "/usr/local/share:/usr/share";
++	if ((dirs = strdup(env)) == NULL)
++		return "";
++	for (dir = dirs; dir && !found; dir = sep) {
++		if ((sep = strchr(dir, ':')) != NULL)
++			*sep++ = '\0';
++		found = hspell_try_data_dir(dir, "");
++	}
++	free(dirs);
++	return found ? found : "";
++}
+ 
+ const char *
+ hspell_get_dictionary_path(void)
+ {
++	if (hspell_dictionary == NULL)	/* first use, nothing set */
++		hspell_dictionary = hspell_find_dictionary();
+ 	return hspell_dictionary;
+ }
+ 
+@@ -46,13 +102,19 @@
+ load_data(struct dict_radix **dictp)
+ {
+ 	clock_t t1, t2;
++	const char *path = hspell_get_dictionary_path();
++	if(!*path){
++		fprintf(stderr,"Hspell: no dictionary found (looked for "
++			"hspell/hebrew.wgz in $XDG_DATA_HOME and $XDG_DATA_DIRS).\n");
++		return -1;
++	}
+ 	if(hspell_debug){
+ 		fprintf(stderr,"Loading data files... ");
+ 		t1=clock();
+ 	}
+ 
+ 	*dictp = new_dict_radix();
+-	if(!read_dict(*dictp, hspell_dictionary)){
++	if(!read_dict(*dictp, path)){
+ 		delete_dict_radix(*dictp);
+ 		return -1;
+ 	}
+@@ -467,7 +529,7 @@
+ 	build_prefix_tree(flags & HSPELL_OPT_HE_SHEELA);
+ #ifdef USE_LINGINFO
+ 	if (flags & HSPELL_OPT_LINGUISTICS) {
+-		if (!linginfo_init(hspell_dictionary)) return -1;
++		if (!linginfo_init(hspell_get_dictionary_path())) return -1;
+ 	}
+ #endif
+ 	return 0;
