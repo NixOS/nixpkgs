@@ -16004,6 +16004,10 @@ self: super: with self; {
 
   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
 
+  pyobjc-framework-LocalAuthentication =
+    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
+      { };
+
   pyobjc-framework-MediaPlayer =
     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
       { };
