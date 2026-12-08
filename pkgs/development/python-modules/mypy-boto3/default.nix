@@ -602,8 +602,8 @@ in
       "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
 
   mypy-boto3-iam =
-    buildMypyBoto3Package "iam" "1.44.17"
-      "sha256-lHQtqiRtDsPVIgBIv3qWRo3fRFEF50FQIgG+ySMoSuw=";
+    buildMypyBoto3Package "iam" "1.44.20"
+      "sha256-keqGCkc6a/f/ZnLdGwkp/qairPn42zMbp0Tvi6VvEw8=";
 
   mypy-boto3-identitystore =
     buildMypyBoto3Package "identitystore" "1.44.1"
