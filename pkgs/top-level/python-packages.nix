@@ -17649,6 +17649,8 @@ self: super: with self; {
 
   python-toolbox = callPackage ../development/python-modules/python-toolbox { };
 
+  python-toon = callPackage ../development/python-modules/python-toon { };
+
   python-transip = callPackage ../development/python-modules/python-transip { };
 
   python-troveclient = callPackage ../development/python-modules/python-troveclient { };
