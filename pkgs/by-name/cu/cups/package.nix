@@ -17,7 +17,7 @@
   gmp,
   darwin,
   libusb1 ? null,
-  gnutls ? null,
+  openssl ? null,
   avahi ? null,
   libpaper ? null,
   coreutils,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libtiff
     libusb1
-    gnutls
+    openssl
     libpaper
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -100,7 +100,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-dbusdir=${placeholder "out"}/share/dbus-1"
   ]
   ++ lib.optional (libusb1 != null) "--enable-libusb"
-  ++ lib.optional (gnutls != null) "--enable-ssl"
+  ++ lib.optionals (openssl != null) [
+    "--enable-ssl"
+    "--with-tls=openssl"
+  ]
   ++ lib.optional (avahi != null) "--enable-avahi"
   ++ lib.optional (libpaper != null) "--enable-libpaper";
 
