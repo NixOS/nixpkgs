@@ -13,7 +13,7 @@
   jq,
   moreutils,
   nodejs,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   cacert,
@@ -24,7 +24,7 @@
 
 let
   pname = "zammad";
-  version = "7.2.3";
+  version = "7.3.1";
 
   src = applyPatches {
     src = fetchFromGitHub (lib.importJSON ./source.json);
@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation {
     valkey
     postgresql
     pnpmConfigHook
-    pnpm_11
+    pnpm_12
     nodejs
     procps
     cacert
@@ -86,10 +86,10 @@ stdenvNoCC.mkDerivation {
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_12;
 
     fetcherVersion = 4;
-    hash = "sha256-ZIDcpzfVpb6rh2DVNamk2OEt/bpRQa3FPK5I+mWQ/Js=";
+    hash = "sha256-1sNzFzmpAL99KvWsmgncYz0qFWdzCuLZB7I3QHtil9E=";
   };
 
   buildPhase = ''
