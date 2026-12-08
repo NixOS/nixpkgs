@@ -11,8 +11,8 @@
   # extras: common
   argon2-cffi,
   bcrypt,
-  bleach,
   flask-mail,
+  nh3,
 
   # extras: fsqla
   flask-sqlalchemy,
@@ -31,7 +31,6 @@
   flask-login,
   flask-principal,
   flask-wtf,
-  libpass,
   markupsafe,
   passlib,
   importlib-resources,
@@ -51,14 +50,14 @@
 
 buildPythonPackage rec {
   pname = "flask-security";
-  version = "5.8.2";
+  version = "5.9.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets-eco";
     repo = "flask-security";
     tag = version;
-    hash = "sha256-WRhQqSSlPKqY/NxqPCG3izYy782vCq6JGRzReL8Qwqw=";
+    hash = "sha256-rDUOVMgW56E8XS057RYH62EiZaEXQCn6JpGNqB0LZxs=";
   };
 
   build-system = [ flit-core ];
@@ -70,7 +69,7 @@ buildPythonPackage rec {
     flask-principal
     flask-wtf
     markupsafe
-    libpass
+    passlib
     wtforms
   ];
 
@@ -82,8 +81,8 @@ buildPythonPackage rec {
     common = [
       argon2-cffi
       bcrypt
-      bleach
       flask-mail
+      nh3
     ];
     fsqla = [
       flask-sqlalchemy
@@ -114,7 +113,7 @@ buildPythonPackage rec {
   ++ optional-dependencies.mfa;
 
   preCheck = ''
-    pybabel compile --domain flask_security -d flask_security/translations
+    pybabel compile --domain flask_security -d tests/translations
   '';
 
   disabledTests = [
