@@ -17,7 +17,7 @@
   # buildInputs
   libayatana-appindicator,
 
-  # runtimeDependencies
+  # extraWrapProgramArgs
   zlib,
 
   # passthru
@@ -51,8 +51,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
   nativeBuildInputs = [ copyDesktopItems ];
 
   buildInputs = [ libayatana-appindicator ];
-
-  runtimeDependencies = [ zlib ];
 
   customSourceBuilders.rust_lib_localsend_app =
     { version, src, ... }:
@@ -90,7 +88,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "${placeholder "out"}/app/localsend/lib"
+    "${placeholder "out"}/app/localsend/lib:${lib.makeLibraryPath [ zlib ]}"
   ];
 
   desktopItems = [
