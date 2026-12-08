@@ -77,28 +77,6 @@ buildPythonPackage (finalAttrs: {
     xarray
   ];
 
-  disabledTests = [
-    # Legacy dask-expr implementation is deprecated
-    # NotImplementedError: The legacy implementation is no longer supported
-    "test_dask_dataframe_patched"
-    "test_dask_series_patched"
-  ];
-
-  disabledTestPaths = [
-    # Legacy dask-expr implementation is deprecated
-    # NotImplementedError: The legacy implementation is no longer supported
-    "hvplot/tests/plotting/testcore.py"
-    "hvplot/tests/testcharts.py"
-    "hvplot/tests/testgeowithoutgv.py"
-
-    # All of the following below require xarray.tutorial files that require
-    # downloading files from the internet (not possible in the sandbox).
-    "hvplot/tests/testgeo.py"
-    "hvplot/tests/testinteractive.py"
-    "hvplot/tests/testui.py"
-    "hvplot/tests/testutil.py"
-  ];
-
   # need to set MPLBACKEND=agg for headless matplotlib for darwin
   # https://github.com/matplotlib/matplotlib/issues/26292
   preCheck = ''
