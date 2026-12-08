@@ -876,6 +876,10 @@ let
       geos # for geos-config
     ];
     magick = [ pkgs.pkg-config ];
+    manifoldsR = with pkgs; [
+      cargo
+      rustc
+    ];
     marcxmlr = [ pkgs.pkg-config ];
     markets = [ pkgs.gsl ]; # for gsl-config
     mashr = [ pkgs.gsl ]; # for gsl-config via RcppGSL
