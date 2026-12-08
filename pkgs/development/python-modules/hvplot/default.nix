@@ -8,33 +8,41 @@
   hatchling,
 
   # dependencies
+  packaging,
+  panel,
+  param,
   bokeh,
   colorcet,
   holoviews,
   pandas,
+  numpy,
 
   # tests
-  pytestCheckHook,
-  dask,
-  xarray,
   bokeh-sampledata,
-  parameterized,
-  selenium,
+  dask,
   matplotlib,
-  scipy,
+  parameterized,
   plotly,
+  pyarrow,
+  pytest-randomly,
+  pytest-socket,
+  pytest-xdist,
+  pytestCheckHook,
+  scipy,
+  selenium,
+  xarray,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "hvplot";
-  version = "0.12.2";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "holoviz";
     repo = "hvplot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hJ9lgpM3AVyDeFxobUKDNYO39NKEejSDywOgnHPEm2c=";
+    hash = "sha256-JPGkSVQBXnzGeCqVmwad2M1qYoSLaLZOwX3fk0ZI/4A=";
   };
 
   build-system = [
@@ -46,19 +54,27 @@ buildPythonPackage (finalAttrs: {
     bokeh
     colorcet
     holoviews
+    numpy
+    packaging
     pandas
+    panel
+    param
   ];
 
   nativeCheckInputs = [
-    pytestCheckHook
-    dask
-    xarray
     bokeh-sampledata
-    parameterized
-    selenium
+    dask
     matplotlib
-    scipy
+    parameterized
     plotly
+    pyarrow
+    pytest-randomly
+    pytest-socket
+    pytest-xdist
+    pytestCheckHook
+    scipy
+    selenium
+    xarray
   ];
 
   disabledTests = [
