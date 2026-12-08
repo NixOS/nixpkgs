@@ -6,7 +6,7 @@
   makeDesktopItem,
   copyDesktopItems,
   makeWrapper,
-  electron,
+  electron_43,
   libicns,
   pkg-config,
   pixman,
@@ -21,6 +21,7 @@ let
   appName = "Filen";
   rcloneArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
   rcloneOs = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
+  electron = electron_43;
 
   desktopItem = makeDesktopItem {
     name = packageName;
