@@ -51,7 +51,7 @@ in
 
 buildNpmPackage (finalAttrs: {
   pname = "sparkle";
-  version = "1.26.10";
+  version = "1.26.11";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -60,7 +60,7 @@ buildNpmPackage (finalAttrs: {
     owner = "xishang0128";
     repo = "sparkle";
     tag = finalAttrs.version;
-    hash = "sha256-X6y6MQM90vQg0TyJnhVkclPUrloE8DfB3D3j24ZmBtw=";
+    hash = "sha256-8l2KHisX1fOi6YuciaaTgqYJaAz9V+9yovm0MZRoBIU=";
   };
 
   npmDeps = null;
@@ -68,7 +68,7 @@ buildNpmPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-5xwTeYerTRvU1nd7JHGRk1P6LNzf5zdS/VrwqBYo0Eg=";
+    hash = "sha256-hbtfoIrFMa5xwjilv9JSpMEV777Lw/fptnn6Hm46Xr8=";
   };
 
   nativeBuildInputs = [
