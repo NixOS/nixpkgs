@@ -53,5 +53,6 @@ stdenv.mkDerivation {
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ contrun ];
+    broken = kernel.kernelOlder "6.12" || kernel.kernelAtLeast "6.19";
   };
 }
