@@ -15,14 +15,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libfilezilla";
-  version = "0.59.0";
+  version = "0.60.0";
   __structuredAttrs = true;
 
   src = fetchurl {
     # Upstream download link was made unstable on purpose
     # See https://trac.filezilla-project.org/ticket/13186
     url = "https://sources.archlinux.org/other/libfilezilla/libfilezilla-${finalAttrs.version}.tar.xz";
-    hash = "sha256-kLqFg/xt+Kt9/AaQXmwSqOmGQZD3WqlMJdHaiRRb/ak=";
+    hash = "sha256-s0zfZiFQ0Pq0JYEt+ujhPOR7YZafuW2hKboYwVgbWB4=";
   };
 
   nativeBuildInputs = [
