@@ -853,7 +853,8 @@ in
           "AF_INET"
           "AF_INET6"
           "AF_UNIX"
-        ];
+        ]
+        ++ optionals withCoralUSB [ "AF_NETLINK" ];
 
         # Deny namespace creation
         RestrictNamespaces = true;

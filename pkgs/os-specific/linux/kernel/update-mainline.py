@@ -1,7 +1,6 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.beautifulsoup4 ps.lxml ps.packaging ])"
-from functools import cached_property
-from itertools import groupby
+# ruff: noqa: EXE005
 import json
 import os
 import pathlib
@@ -10,10 +9,12 @@ import sys
 import urllib.request
 from dataclasses import dataclass
 from enum import Enum
+from functools import cached_property
+from itertools import groupby
 
 from bs4 import BeautifulSoup, NavigableString, Tag
-from packaging.version import parse as parse_version, Version
-
+from packaging.version import Version
+from packaging.version import parse as parse_version
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent.parent.parent.parent
@@ -60,7 +61,7 @@ def parse_release(release: Tag) -> KernelRelease | None:
     date = columns[2].get_text()
     link = columns[3].find("a")
     if link is not None and isinstance(link, Tag):
-        link = link.attrs.get("href")
+        link = str(link.attrs.get("href"))
     assert link is not None, f"link for kernel {version} is non-existent"
     eol = bool(release.find(class_="eolkernel"))
 
@@ -79,16 +80,24 @@ def get_hash(kernel: KernelRelease):
     else:
         args = []
 
-    hash = (
-        subprocess.check_output(["nix-prefetch-url", kernel.link] + args)
-        .decode()
-        .strip()
+    hash = subprocess.check_output(
+        [
+            "nix",
+            "--extra-experimental-features",
+            "nix-command",
+            "store",
+            "prefetch-file",
+            "--json",
+            kernel.link,
+        ]
+        + args
     )
-    return f"sha256:{hash}"
+
+    return json.loads(hash)["hash"]
 
 
 def get_oldest_branch(kernels) -> Version:
-    return min(parse_version(v) for v in kernels.keys() if v != "testing")
+    return min(parse_version(v) for v in kernels if v != "testing")
 
 
 def predates_oldest_branch(oldest: Version, to_compare: str) -> bool:
@@ -113,34 +122,30 @@ def main():
 
     releases = release_table.find_all("tr")
     parsed_releases = [
-        parsed for release in releases
-        if (parsed := parse_release(release)) is not None
+        parsed for release in releases if (parsed := parse_release(release)) is not None
     ]
     all_kernels = json.load(VERSIONS_FILE.open())
     oldest_branch = get_oldest_branch(all_kernels)
 
-    for (branch, kernels) in groupby(parsed_releases, lambda kernel: kernel.branch):
+    for branch, kernels in groupby(parsed_releases, lambda kernel: kernel.branch):
         kernel = max(kernels, key=lambda kernel: kernel.parsed_version)
         nixpkgs_branch = branch.replace(".", "_")
 
         old_version = all_kernels.get(branch, {}).get("version")
-        if old_version == kernel.version:
+        if old_version == kernel.version and os.environ.get("FORCE") != "1":
             print(f"linux_{nixpkgs_branch}: {kernel.version} is latest, skipping...")
             continue
 
         if predates_oldest_branch(oldest_branch, kernel.branch):
             print(
                 f"{kernel.branch} is too old and not supported anymore, skipping...",
-                file=sys.stderr
+                file=sys.stderr,
             )
             continue
 
         if old_version is None:
             if kernel.eol:
-                print(
-                    f"{kernel.branch} is EOL, not adding...",
-                    file=sys.stderr
-                )
+                print(f"{kernel.branch} is EOL, not adding...", file=sys.stderr)
                 continue
 
             message = f"linux_{nixpkgs_branch}: init at {kernel.version}"
