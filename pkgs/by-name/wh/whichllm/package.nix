@@ -3,6 +3,7 @@
   python3Packages,
   fetchFromGitHub,
   versionCheckHook,
+  testers,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -44,6 +45,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   pythonImportsCheck = [ "whichllm" ];
+
+  passthru = {
+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+  };
 
   meta = {
     description = "Find the local LLM that actually runs and performs best on your hardware";
