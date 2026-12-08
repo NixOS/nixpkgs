@@ -6,37 +6,50 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cloudsmith-cli";
-  version = "1.9.4";
+  version = "1.32.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cloudsmith-io";
     repo = "cloudsmith-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VfP7Bu8+F1bHiwceI9s+vHq76wEkG6+hJZe5jZgVm90=";
+    hash = "sha256-1TcEclMFldAJ+id5pu271Ag6Nf6EdcKE48yg9Y4cD0s=";
   };
 
   postPatch = ''
-    # Fix compatibility with urllib3 >= 2.0 - method_whitelist renamed to allowed_methods
-    # https://github.com/cloudsmith-io/cloudsmith-cli/pull/148
-    substituteInPlace cloudsmith_cli/core/rest.py \
-      --replace-fail 'method_whitelist=False' 'allowed_methods=False'
-    substituteInPlace setup.py \
-      --replace-fail 'urllib3<2.0' 'urllib3'
+    substituteInPlace pyproject.toml \
+      --replace-fail 'setuptools==84.2.1' 'setuptools' \
+      --replace-fail 'wheel==0.48.0' 'wheel'
   '';
 
-  build-system = with python3Packages; [ setuptools ];
+  build-system = with python3Packages; [
+    setuptools
+    wheel
+  ];
 
   dependencies = with python3Packages; [
+    certifi
     click
     click-configfile
     click-didyoumean
     click-spinner
     cloudsmith-api
+    cryptography
+    json5
     keyring
+    keyrings-alt
+    keyrings-cryptfile
+    mcp
+    pydantic-settings
+    pyjwt
+    python-toon
     requests
     requests-toolbelt
+    rich
     semver
+    sentry-sdk
+    starlette
+    tomlkit
     urllib3
   ];
 
@@ -45,6 +58,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pytest-cov-stub
     freezegun
     httpretty
+    boto3
+    google-auth
   ];
 
   pythonImportsCheck = [
@@ -56,12 +71,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # and no user strings like LOGNAME or USER is set, getpass will call
     # getpwuid() which will then fail when we enable auto-allocate-uids.
     export USER=nixbld
-    # https://github.com/NixOS/nixpkgs/issues/255262
-    cd "$out"
   '';
 
   disabledTests = [
     "TestMainCommand"
+    # fail in the build sandbox
+    "test_yes_skips_the_pre_write_get_entirely"
+    "test_declining_writes_and_says_nothing"
+    "test_cli_install_docker_has_no_next_steps"
   ];
 
   meta = {
@@ -69,7 +86,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "Cloudsmith Command Line Interface";
     mainProgram = "cloudsmith";
     changelog = "https://github.com/cloudsmith-io/cloudsmith-cli/blob/v${finalAttrs.version}/CHANGELOG.md";
-    maintainers = with lib.maintainers; [ usertam ];
+    maintainers = with lib.maintainers; [
+      usertam
+    ];
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
   };
