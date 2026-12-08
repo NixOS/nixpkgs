@@ -2017,6 +2017,10 @@ mapAliases {
     first on 26.05 because Nextcloud doesn't support upgrades across multiple major versions!
   "; # Added 2026-09-19
   nextcloud32Packages = throw "Nextcloud 32 is EOL!"; # Added 2026-09-19
+  nexusmods-app = throw ''
+    nexusmods-app has been removed because nexusmods.app was discontinued upstream.
+    It is recommended to switch to an actively maintained mod manager, such as amethyst-mod-manager.''; # Added 2026-12-08
+  nexusmods-app-unfree = nexusmods-app; # Added 2026-12-08
   nfstrace = throw "nfstrace has been removed, as it was broken"; # Added 2025-08-25
   nginxQuic = throw "'nginxQuic' has been removed. QUIC support is now available in the default nginx builds.";
   nginxShibboleth = throw "'nginxShibboleth' was removed. Add the shibboleth module yourself via services.nginx.modules."; # Added 2026-10-19

@@ -4736,11 +4736,6 @@ with pkgs;
     (if stdenv.hostPlatform.isDarwin then lib.id else haskell.lib.compose.justStaticExecutables)
       haskellPackages.haskell-ci;
 
-  nexusmods-app-unfree = nexusmods-app.override {
-    pname = "nexusmods-app-unfree";
-    _7zz = _7zz-rar;
-  };
-
   nwjs-sdk = nwjs.override {
     sdk = true;
   };
