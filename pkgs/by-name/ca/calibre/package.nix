@@ -69,9 +69,7 @@ let
   # `calibre --version` drops a trailing `.0`, so check against a binary reporting the full version
   versionCheckProgram = "${placeholder "out"}/bin/ebook-convert";
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--url=https://github.com/kovidgoyal/calibre" ];
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     homepage = "https://calibre-ebook.com";
