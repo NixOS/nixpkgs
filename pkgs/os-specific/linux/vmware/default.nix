@@ -4,9 +4,13 @@
   fetchFromGitHub,
   kernel,
   kmod,
+  kernelModuleMakeFlags,
   gnugrep,
 }:
 
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation {
   pname = "vmware-modules";
   version = "workstation-25h2-20251015-${kernel.version}";
@@ -26,20 +30,30 @@ stdenv.mkDerivation {
 
   postPatch = ''
     substituteInPlace Makefile \
-      --replace '/lib/modules/$(VM_UNAME)/misc' "$out/lib/modules/${kernel.modDirVersion}/misc" \
-      --replace /sbin/modinfo "${kmod}/bin/modinfo" \
-      --replace 'test -z "$(DESTDIR)"' "0"
+      --replace-fail '/lib/modules/$(VM_UNAME)/misc' "$out/lib/modules/${kernel.modDirVersion}/misc" \
+      --replace-fail /sbin/modinfo "${kmod}/bin/modinfo" \
+      --replace-fail 'test -z "$(DESTDIR)"' "0"
 
     for module in "vmmon-only" "vmnet-only"; do
       substituteInPlace "./$module/Makefile" \
-        --replace '/lib/modules/' "${kernel.dev}/lib/modules/" \
-        --replace /bin/grep "${gnugrep}/bin/grep"
+        --replace-fail '/lib/modules/' "${kernel.dev}/lib/modules/" \
+        --replace-fail /bin/grep "${gnugrep}/bin/grep"
     done
   '';
 
-  preInstall = ''
-    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/misc"
-  '';
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KDIR=${KDIR}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=misc"
+  ];
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)/vmmon-only"
+  ];
 
   meta = {
     description = "Kernel modules needed for VMware hypervisor";
