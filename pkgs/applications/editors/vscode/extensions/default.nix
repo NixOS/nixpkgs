@@ -1229,8 +1229,8 @@ let
         mktplcRef = {
           name = "databricks";
           publisher = "databricks";
-          version = "2.23.0";
-          hash = "sha256-La8SHPcApimxH/psQ0MSYoFqhUxJxoNsfJbpqOzoI0c=";
+          version = "3.2.0";
+          hash = "sha256-ofjB5NdNr4+//aYElcOHMEkMmtNgWFV+TD+x8R25hEw=";
         };
         meta = {
           changelog = "https://marketplace.visualstudio.com/items/databricks.databricks/changelog";
