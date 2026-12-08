@@ -56,14 +56,18 @@ python3Packages.buildPythonApplication rec {
     "nitrokeyapp"
   ];
 
+  patches = [
+    ./fix-nitrokey-transport.patch
+  ];
+
   postPatch = ''
-  substituteInPlace nitrokeyapp/utils.py \
-    --replace-fail \
-      "from nitrokey.trussed import should_default_ccid" \
-      "from nitrokey.trussed import Transport, recommended_transport" \
-    --replace-fail \
-      "return should_default_ccid()" \
-      "return recommended_transport() == Transport.CCID"
+    substituteInPlace nitrokeyapp/utils.py \
+      --replace-fail \
+        "from nitrokey.trussed import should_default_ccid" \
+        "from nitrokey.trussed import Transport, recommended_transport" \
+      --replace-fail \
+        "return should_default_ccid()" \
+        "return recommended_transport() == Transport.CCID"
   '';
 
   postInstall = ''
