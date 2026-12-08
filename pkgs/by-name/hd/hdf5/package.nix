@@ -200,6 +200,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  postInstall = ''
+    moveToOutput "bin/h5cc" "''${!outputDev}"
+    moveToOutput "bin/h5c++" "''${!outputDev}"
+  '';
+
   meta = {
     description = "Data model, library, and file format for storing and managing data";
     longDescription = ''
