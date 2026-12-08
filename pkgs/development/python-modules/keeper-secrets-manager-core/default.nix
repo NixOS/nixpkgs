@@ -28,6 +28,7 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  # requires urllib3 >= 2.8.0; nixpkgs provides 2.7.0
   pythonRelaxDeps = [ "urllib3" ];
 
   dependencies = [
