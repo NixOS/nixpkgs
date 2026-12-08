@@ -16,7 +16,7 @@
 }:
 let
   packageName = "filen-desktop";
-  packageVersion = "3.0.53";
+  packageVersion = "3.0.55";
   desktopName = "Filen Desktop";
   appName = "Filen";
   rcloneArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
@@ -50,10 +50,10 @@ buildNpmPackage {
     owner = "FilenCloudDienste";
     repo = packageName;
     rev = "v${packageVersion}";
-    hash = "sha256-uWh9/HOqSlin5kgVErLjRMHBZFY+eNxkKDKk4/AGUdg=";
+    hash = "sha256-c6MUwGcE7ZZZUsGoHOc90F3iav8xHoMwF5JGhMvZHKo=";
   };
 
-  npmDepsHash = "sha256-sUQSt6e8UpipNm+BaeVbY8/v7fp3tUPhGXPbEVKH6a0";
+  npmDepsHash = "sha256-/4cBOcySnCFadJxNOgB4DOBDAh43+lvcmOIecj3z7YQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -78,7 +78,7 @@ buildNpmPackage {
   postPatch = ''
     # use electron version supplied by nixpkgs.
     substituteInPlace package.json \
-      --replace-fail '"electron": "^43.0.0"' '"electron": "*"'
+      --replace-fail '"electron": "^43.8.12"' '"electron": "*"'
 
     # only package rclone for host architecture
     substituteInPlace build/afterPack.js \
