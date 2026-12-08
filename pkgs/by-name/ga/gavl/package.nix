@@ -2,13 +2,14 @@
   autoreconfHook,
   doxygen,
   fetchFromGitHub,
+  fetchpatch,
   gnutls,
   lib,
   libdrm,
   libGL,
   libGLU,
   libpng,
-  nettle,
+  nettle_4,
   pkg-config,
   stdenv,
   zlib,
@@ -25,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nvgBsUiSF6+voMzo5XRWHig2Iq8DD2hVV5hWodGxgQo=";
   };
 
+  patches = [
+    (fetchpatch {
+      # nettle 4 compat
+      url = "https://github.com/bplaum/gavl/commit/0d2fb32914be97da389be4b693de036fd0da5b1b.patch";
+      hash = "sha256-ILs/CX8UdOyJeFJKx9LFQFFnrtXliU7bGHQHq3kU/2E=";
+    })
+  ];
+
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -40,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libGLU
     libpng
-    nettle
+    nettle_4
     zlib
   ];
 
