@@ -3,7 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
-  nettle_4,
+  nettle,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   # autoconf 2.73 fixes this, so we autoreconf to avoid this issue.
   nativeBuildInputs = [ autoreconfHook ];
 
-  buildInputs = [ nettle_4 ];
+  buildInputs = [ nettle ];
 
   meta = {
     homepage = "https://rdfind.pauldreik.se/";

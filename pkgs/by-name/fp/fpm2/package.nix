@@ -7,7 +7,7 @@
   gnupg,
   gtk3,
   libxml2,
-  nettle_4,
+  nettle,
   meson,
   ninja,
 }:
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnupg
     gtk3
     libxml2
-    nettle_4
+    nettle
   ];
 
   meta = {

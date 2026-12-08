@@ -7,7 +7,7 @@
   directoryListingUpdater,
   gettext,
   gnutls,
-  nettle_4,
+  nettle,
   pkg-config,
   libiconv,
   libxcrypt,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gettext
     gnutls
-    nettle_4
+    nettle
     libxcrypt
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

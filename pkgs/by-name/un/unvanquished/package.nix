@@ -25,7 +25,7 @@
   lua5_2_compat,
   makeDesktopItem,
   ncurses,
-  nettle_4,
+  nettle,
   openal,
   opusfile,
   zlib,
@@ -171,7 +171,7 @@ stdenv.mkDerivation rec {
     ncurses
     geoip
     lua5_2_compat
-    nettle_4
+    nettle
     curl
     sdl3
     freetype

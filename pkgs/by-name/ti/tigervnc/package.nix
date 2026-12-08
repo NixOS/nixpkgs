@@ -35,7 +35,7 @@
   gnutls,
   gawk,
   pam,
-  nettle_4,
+  nettle,
   xterm,
   openssh,
   perl,
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     (fetchpatch {
       # https://github.com/TigerVNC/tigervnc/pull/2093
-      # nettle_4 compatibility
+      # nettle compatibility
       # github patch does not cleanly apply, but we can use the rebased version from fedora instead
       url = "https://src.fedoraproject.org/rpms/tigervnc/raw/10d2f56c809d1392cd0ea92c3e9118c89b2b2dab/f/tigervnc-nettle4.patch";
       hash = "sha256-D0vJkV+2sisx6m5/uaQ3+V+co+Yxre1baQrDnjPzzrI=";
@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux (
     [
-      nettle_4
+      nettle
       pam
       perl
       xorgproto

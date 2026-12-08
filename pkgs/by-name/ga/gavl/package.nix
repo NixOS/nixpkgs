@@ -9,7 +9,7 @@
   libGL,
   libGLU,
   libpng,
-  nettle_4,
+  nettle,
   pkg-config,
   stdenv,
   zlib,
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libGLU
     libpng
-    nettle_4
+    nettle
     zlib
   ];
 

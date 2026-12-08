@@ -3,7 +3,7 @@
   stdenv,
   fetchurl,
   pkg-config,
-  nettle_4,
+  nettle,
   libidn2,
   libnetfilter_conntrack,
   nftables,
@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
-    nettle_4
+    nettle
     libidn2
   ]
   ++ lib.optionals dbusSupport [ dbus ]

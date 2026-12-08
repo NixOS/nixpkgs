@@ -12,7 +12,7 @@
   libdrm,
   libjpeg_turbo,
   libgbm,
-  nettle_4,
+  nettle,
   pixman,
   zlib,
   python3,
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     libdrm
     libjpeg_turbo
     libgbm
-    nettle_4
+    nettle
     pixman
     zlib
   ];

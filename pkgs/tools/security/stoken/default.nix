@@ -5,7 +5,7 @@
   autoreconfHook,
   pkg-config,
   libxml2,
-  nettle_4,
+  nettle,
   withGTK3 ? !stdenv.hostPlatform.isStatic,
   gtk3,
 }:
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libxml2
-    nettle_4
+    nettle
   ]
   ++ lib.optionals withGTK3 [
     gtk3

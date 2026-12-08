@@ -27,7 +27,7 @@
   isocodes,
   desktop-file-utils,
   docutils,
-  nettle_4,
+  nettle,
   gdk-pixbuf,
   gst_all_1,
   json-glib,
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsecret
     libsoup_3
     libxml2
-    nettle_4
+    nettle
     p11-kit
     sqlite
     webkitgtk_6_0

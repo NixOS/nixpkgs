@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   openssl,
-  nettle_4,
+  nettle,
   expat,
   flex,
   libevent,
@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     openssl
-    nettle_4
+    nettle
     expat
     libevent
     bashNonInteractive
@@ -216,7 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
       # Build libunbound again, but only against nettle instead of openssl.
       # This avoids gnutls.out -> unbound.lib -> lib.getLib openssl.
       ''
-        appendToVar configureFlags "--with-nettle=${nettle_4.dev}"
+        appendToVar configureFlags "--with-nettle=${nettle.dev}"
         appendToVar configureFlags "--with-libunbound-only"
         configurePhase
         buildPhase

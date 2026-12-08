@@ -7,7 +7,7 @@
   cmake,
   freefont_ttf,
   spice-protocol,
-  nettle_4,
+  nettle,
   libbfd,
   fontconfig,
   libffi,
@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     spice-protocol
     expat
     libbfd
-    nettle_4
+    nettle
     fontconfig
     libffi
     nanosvg
