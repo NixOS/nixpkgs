@@ -1,0 +1,18 @@
+--- a/bazel/antlr.bzl
++++ b/bazel/antlr.bzl
+@@ -99,6 +99,7 @@ def _antlr_library(ctx):
+             inputs = [output],
+             outputs = [header],
+             executable = executable,
++            use_default_shell_env = True,
+             arguments = [
+                 "-c",
+                 'cp "{generated}" "{out}"'.format(generated = generated + ".h", out = header.path),
+@@ -109,6 +110,7 @@ def _antlr_library(ctx):
+             inputs = [output],
+             outputs = [source],
+             executable = executable,
++            use_default_shell_env = True,
+             arguments = [
+                 "-c",
+                 'cp "{generated}" "{out}"'.format(generated = generated + ".cpp", out = source.path),
