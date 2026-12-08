@@ -13,7 +13,7 @@
 
   # buildInputs
   libgpg-error,
-  nettle,
+  nettle_3,
   openssl,
   libxcb,
 
@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     gpgme
     libgpg-error
-    nettle
+    nettle_3
     openssl
     libxcb
   ];
