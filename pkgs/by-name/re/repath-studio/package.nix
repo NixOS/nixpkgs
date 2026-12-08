@@ -148,7 +148,7 @@ buildNpmPackage (finalAttrs: {
           mkdir -p $out/Applications
           cp -r "dist/mac"*"/Repath Studio.app" "$out/Applications"
           makeWrapper "$out/Applications/Repath Studio.app/Contents/MacOS/Repath Studio" "$out/bin/repath-studio" \
-            --prefix PATH : ${lib.makeBinPath [ python3 ]} \
+            --prefix PATH : ${lib.makeBinPath [ python3 ]}
         ''
       else
         # bash
@@ -169,22 +169,8 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  nativeCheckInputs = lib.optionals finalAttrs.doCheck [
-    writableTmpDirAsHomeHook
-    xvfb-run
-  ];
-
-  # chromium package not available for darwin
-  doCheck = stdenv.hostPlatform.isLinux;
-  checkPhase = lib.optionalString finalAttrs.doCheck /* sh */ ''
-    runHook preCheck
-    export ELECTRON_OVERRIDE_DIST_PATH="$electron_dist"
-    export PUPPETEER_EXECUTABLE_PATH=${chromium}/bin/chromium
-    export CHROME_BIN=${chromium}/bin/chromium
-    npm run test
-    unset ELECTRON_OVERRIDE_DIST_PATH
-    runHook postCheck
-  '';
+  # heavy karma unit tests are moved to passthru.tests.unit
+  doCheck = false;
 
   desktopItems = [
     (makeDesktopItem {
@@ -272,7 +258,44 @@ buildNpmPackage (finalAttrs: {
 
     updateScript = ./update.sh;
     inherit jediSrc parsoSrc;
-    tests = { inherit (nixosTests) repath-studio; };
+    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
+    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
+      inherit (nixosTests) repath-studio;
+      unit = finalAttrs.finalPackage.overrideAttrs (prev: {
+        pname = "${prev.pname}-karma-tests";
+
+        nativeCheckInputs = [
+          writableTmpDirAsHomeHook
+          xvfb-run
+        ];
+
+        dontBuild = true;
+        dontInstall = true;
+        dontFixup = true;
+        doCheck = true;
+
+        checkPhase = /* sh */ ''
+          runHook preCheck
+
+          electron_dist="$(mktemp -d)"
+          cp -r ${electron.dist}/. "$electron_dist"
+          chmod -R u+w "$electron_dist"
+
+          export ELECTRON_OVERRIDE_DIST_PATH="$electron_dist"
+          export PUPPETEER_EXECUTABLE_PATH=${lib.getExe chromium}
+          export CHROME_BIN=${lib.getExe chromium}
+          npm run test
+          unset ELECTRON_OVERRIDE_DIST_PATH
+
+          mkdir -p "$out"
+          if [ -d target/junit ]; then
+            cp -r target/junit "$out/"
+          fi
+
+          runHook postCheck
+        '';
+      });
+    };
   };
 
   meta = {
