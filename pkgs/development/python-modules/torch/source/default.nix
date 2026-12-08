@@ -575,9 +575,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     AOTRITON_INSTALLED_PREFIX = "${rocmPackages.aotriton}";
     # Don't copy AOTriton to output, load from AOTriton package
     BUILD_AOTRITON_INTO_WHEEL = false;
-    # Broken HIP flag setup, fails to compile due to not finding rocthrust
-    # Only supports gfx942 so let's turn it off for now
-    USE_FBGEMM_GENAI = setBool false;
   };
 
   cmakeFlags = [
