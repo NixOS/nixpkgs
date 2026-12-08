@@ -15,7 +15,7 @@
 
 buildPythonPackage rec {
   pname = "solarlog-cli";
-  version = "0.7.3";
+  version = "0.7.4";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -24,7 +24,7 @@ buildPythonPackage rec {
     owner = "dontinelli";
     repo = "solarlog_cli";
     tag = "v${version}";
-    hash = "sha256-8dL1+Rxh1H5qhgveQqXDO4WErBfsqM9Ho2lvUyk/1ec=";
+    hash = "sha256-VOniS/1bWqhyzSZA2sE/UTFlnKpMzhHgf69dTwofy9g=";
   };
 
   build-system = [ hatchling ];

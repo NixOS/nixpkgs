@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "python-picnic-api2";
-  version = "2.0.2";
+  version = "2.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codesalatdev";
     repo = "python-picnic-api";
     tag = "v${version}";
-    hash = "sha256-K/om+IQMz5az9Aix/c0OejercbUHjE7O2sCE/y1mX7g=";
+    hash = "sha256-k84FTGUI3qtsBAALF1NEzKUK/UMWUxgLQ3accGim4kY=";
   };
 
   postPatch = lib.optionalString (pythonAtLeast "3.14") ''

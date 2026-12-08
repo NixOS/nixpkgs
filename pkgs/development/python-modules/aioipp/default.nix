@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioipp";
-  version = "0.21.2";
+  version = "0.22.0";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -27,8 +27,14 @@ buildPythonPackage (finalAttrs: {
     owner = "brianegge";
     repo = "aioipp";
     tag = finalAttrs.version;
-    hash = "sha256-9a6qPRSn8NEk7QF/nWWiku2rh053AqHbbD/aRMYFPAM=";
+    hash = "sha256-3Y++bQKioPJC8saiIPZLxCQZwcjRO4bJZwPkuPRbe4c=";
   };
+
+  postPatch = ''
+    # https://github.com/brianegge/aioipp/pull/111
+    substituteInPlace tests/test_tls_errors.py \
+      --replace-fail 'if TYPE_CHECKING:' 'if True:'
+  '';
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
