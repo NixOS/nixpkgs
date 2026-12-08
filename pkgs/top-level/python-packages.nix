@@ -9348,6 +9348,10 @@ self: super: with self; {
 
   keeper-mlkem = callPackage ../development/python-modules/keeper-mlkem { };
 
+  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs {
+    inherit (pkgs) zstd;
+  };
+
   keepkey = callPackage ../development/python-modules/keepkey { };
 
   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
