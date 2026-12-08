@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "reolink-aio";
-  version = "0.23.2";
+  version = "0.23.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "starkillerOG";
     repo = "reolink_aio";
     tag = finalAttrs.version;
-    hash = "sha256-ScOrlAkTa2yib4NDZd0vhnXdnBIZbvXKv3KY7T6WdOU=";
+    hash = "sha256-tZcGDApk4nHQZtJA0B+LcU4de9RW5+J9/mhbxYYawp8=";
   };
 
   build-system = [ setuptools ];
