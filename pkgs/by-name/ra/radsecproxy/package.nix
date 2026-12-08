@@ -4,7 +4,7 @@
   fetchFromGitHub,
   openssl,
   autoreconfHook,
-  nettle,
+  nettle_4,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     openssl
-    nettle
+    nettle_4
   ];
 
   configureFlags = [
