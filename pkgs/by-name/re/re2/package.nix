@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "re2";
-  version = "2025-11-05";
+  version = "2026-12-08";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "re2";
     tag = finalAttrs.version;
-    hash = "sha256-0J1HVk+eR7VN0ymucW9dNlT36j16XIfCzcs1EVyEIEU=";
+    hash = "sha256-Tuvh+nslBPM40lTozwyCaqgbb7lNCwgEsMfspcF1a6w=";
   };
 
   outputs = [
