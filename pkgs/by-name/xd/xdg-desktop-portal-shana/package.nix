@@ -8,6 +8,7 @@
   cargo,
   ninja,
   xdg-desktop-portal,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     xdg-desktop-portal
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Filechooser portal backend for any desktop environment";
