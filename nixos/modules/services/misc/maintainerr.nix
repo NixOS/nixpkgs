@@ -196,5 +196,6 @@ in
 
   meta.maintainers = with lib.maintainers; [
     allen-liaoo
+    kiriwalawren
   ];
 }
