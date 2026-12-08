@@ -59,6 +59,9 @@ let
       # webpki-root-certs 1.0.10 removes emSign ECC Root CA - G3.
       # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
       cargoPatches = [ ./12-bump-webpki.patch ];
+      knownVulnerabilities = [
+        "CVE-2026-145650"
+      ];
     };
   };
 
