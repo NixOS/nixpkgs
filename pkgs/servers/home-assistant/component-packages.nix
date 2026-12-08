@@ -2,7 +2,7 @@
 # Do not edit!
 
 {
-  version = "2026.12.0";
+  version = "2026.12.1";
   components = {
     "3_day_blinds" =
       ps: with ps; [
@@ -9334,6 +9334,7 @@
     "elkm1"
     "elmax"
     "elvia"
+    "emby"
     "emoncms"
     "emoncms_history"
     "emonitor"
