@@ -36,6 +36,9 @@ qtModule {
     # add version specific QML import path
     ./use-versioned-import-path.patch
 
+    # collect QML import paths from split-output prefixes without lib/cmake
+    ./collect-qml-imports-from-additional-prefixes.patch
+
     # revert codesigning change on Darwin that doesn't work with our signing tools
     (fetchpatch {
       url = "https://github.com/qt/qtdeclarative/commit/a7084abd9778b955d80e7419e82f6f7b92f7978d.diff";
