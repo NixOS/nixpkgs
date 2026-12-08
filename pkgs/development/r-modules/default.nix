@@ -1820,6 +1820,7 @@ let
     ];
     rmatio = [ pkgs.zlib ];
     rmoriebricklayer = [ pkgs.curl ];
+    rmoriedata = [ pkgs.zlib ];
     rmumps = with pkgs; [ zlib ];
     rrd = [ pkgs.rrdtool ];
     rsbml = [ pkgs.libsbml ];
