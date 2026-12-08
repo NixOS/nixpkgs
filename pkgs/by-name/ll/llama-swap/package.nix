@@ -21,7 +21,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "llama-swap";
-  version = "276";
+  version = "279";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
     owner = "mostlygeek";
     repo = "llama-swap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DP3aYg1cQ4jZKtELBTu9fO7T3mgoRdSLoclUKO9k+XE=";
+    hash = "sha256-HU121B0nnbhuFB7IPWU8k3GKDJ2FC/Y3hM9Lf+HjUHY=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -93,6 +93,8 @@ buildGo127Module (finalAttrs: {
     "misc/benchmark-chatcompletion"
     # testing tool for the performance monitoring code
     "cmd/monitor-test"
+    # debugging/testing tool that runs the performance monitors standalone
+    "cmd/perftool"
     # development tool that archives source for docbot's code__* tools
     # (run via `go tool gensource`); not a user-facing binary
     "docbot/gensource"

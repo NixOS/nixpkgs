@@ -786,13 +786,13 @@
     "vendorHash": "sha256-mnKXYT0GfIS+ODzBCS9l4rLF1ugadesmpgdOgj74nLg="
   },
   "jianyuan_sentry": {
-    "hash": "sha256-aE2tw9ofIcyy/qzUesbAtyD5nPF06vDXmNfCpBDmaOg=",
+    "hash": "sha256-GXa3sJ0Fyof0E0VJODbClo1la2yooAw7nt4vgTZgThk=",
     "homepage": "https://registry.terraform.io/providers/jianyuan/sentry",
     "owner": "jianyuan",
     "repo": "terraform-provider-sentry",
-    "rev": "v0.17.0",
+    "rev": "v0.18.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-/lZ5oYHrXG438QDz/+LcdqxcIFyNYCn7TsCuEPwhI/E="
+    "vendorHash": "sha256-8mFZ6ZPfCo6JAtE9V41SkTrsg+g0JBEYXWAkFfW1rD0="
   },
   "jkossis_garage": {
     "hash": "sha256-j9rf8ynqPl0JTv/K5ouVBitH41lIRnDiMvulx7OarZE=",
@@ -904,13 +904,13 @@
     "vendorHash": "sha256-Lfon923Fr6ih/1Iwo9kRtDs6Lyfb9stbv767nGCXjyc="
   },
   "metio_migadu": {
-    "hash": "sha256-oJlegaTk7XWjCMIzDUPmh3cRz65EtSNHY0zZST184wM=",
+    "hash": "sha256-p4gOKAeAC1Xe11vqliUgIbzXctoj0rEz5HUM/dZGNX8=",
     "homepage": "https://registry.terraform.io/providers/metio/migadu",
     "owner": "metio",
     "repo": "terraform-provider-migadu",
-    "rev": "2026.10.29",
+    "rev": "2026.12.2",
     "spdx": "0BSD",
-    "vendorHash": "sha256-Z/Z5TvhAigUDxi7zvrgmmuoPwMoztAidFChmHWQ/Vc4="
+    "vendorHash": "sha256-nSeits1N0ZTvvomI3Xu6cGE/X5S3oC5yT9SB3BLbGOA="
   },
   "mongey_kafka": {
     "hash": "sha256-fmanUq9RtjEw6BEjegtYmI3wFXTB7485G35ykW4QtwI=",
@@ -1129,13 +1129,13 @@
     "vendorHash": "sha256-ajQUpLMVI9ni34Vjk+j1bOzzw16wfgy1LoPUIvcy7aE="
   },
   "rootlyhq_rootly": {
-    "hash": "sha256-iipTDUJXJo1i5mbHbdPX9Uuog+dLvI684rTtEcrIwwM=",
+    "hash": "sha256-Bvw8sjL7sJ/cD1Ef9jgMDSJRcKMbd3x5ZEb5voakNKM=",
     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
     "owner": "rootlyhq",
     "repo": "terraform-provider-rootly",
-    "rev": "v5.27.0",
+    "rev": "v5.28.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-Gia+3GYko8qHMEBiF2Zh6gwSrVRKqqutlMnxPmK4nCs="
+    "vendorHash": "sha256-UGtvjpDraOrfLXReFOIwmdITgXnbNzvNua0E7pI+6KE="
   },
   "rundeck_rundeck": {
     "hash": "sha256-g8unbz8+UGLiAOJju6E2bLkygvZgHkv173PdMDefmrc=",

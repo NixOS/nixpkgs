@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "kepubify";
-  version = "5.0.0";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "pgaskin";
     repo = "kepubify";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-KotwzKKEgqw+B23g2JOP6CErnuvRvKDn+7/0SpgSS1o=";
+    hash = "sha256-Xqf774GNMi/WkTLUS8mWUP0yuhcAF31+4bknQBVlPfw=";
   };
 
   vendorHash = "sha256-M4mZJmh+qVTJyoHSpNgjBJFwQhQf+w3/hZ8N/Ebe8gU=";

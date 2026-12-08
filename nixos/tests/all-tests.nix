@@ -775,6 +775,11 @@ in
   gnome-flashback = runTest ./gnome-flashback.nix;
   gns3-server = runTest ./gns3-server.nix;
   gnupg = runTest ./gnupg.nix;
+  gnupg_25_experimental = runTest {
+    imports = [ ./gnupg.nix ];
+    name = lib.mkForce "gnupg_25_experimental";
+    nodes.machine.programs.gnupg.package = pkgs.gnupg_25_experimental;
+  };
   go-camo = runTest ./go-camo.nix;
   go-csp-collector = runTest ./go-csp-collector.nix;
   go-httpbin = runTest ./go-httpbin.nix;

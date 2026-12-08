@@ -4242,6 +4242,12 @@
     githubId = 144260188;
     matrix = "@boralg:matrix.org";
   };
+  borgvall = {
+    email = "joroehl@gmx.de";
+    github = "Borgvall";
+    githubId = 1449771;
+    name = "Johannes Röhl";
+  };
   borisbabic = {
     email = "boris.ivan.babic@gmail.com";
     github = "borisbabic";
@@ -6621,6 +6627,12 @@
     githubId = 1298344;
     name = "Daniel Fullmer";
   };
+  daniellaing = {
+    email = "daniel@daniellaing.com";
+    github = "daniellaing";
+    githubId = 60107449;
+    name = "Daniel Laing";
+  };
   danielrolls = {
     email = "daniel.rolls.27@googlemail.com";
     github = "danielrolls";
@@ -7552,6 +7564,12 @@
     matrix = "@dimitarnestorov:matrix.org";
     github = "DimitarNestorov";
     githubId = 8790386;
+  };
+  dimitrijer = {
+    email = "me@dimitrije.website";
+    github = "dimitrijer";
+    githubId = 7676546;
+    name = "Dimitrije Radojević";
   };
   dinckelman = {
     name = "Ivan Sosnov";
@@ -31010,12 +31028,6 @@
     matrix = "@twesterhout:matrix.org";
     github = "twesterhout";
     githubId = 14264576;
-  };
-  twey = {
-    email = "twey@twey.co.uk";
-    github = "Twey";
-    githubId = 101639;
-    name = "James ‘Twey’ Kay";
   };
   twhitehead = {
     name = "Tyson Whitehead";

@@ -1261,8 +1261,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit",
-        "ref": "484639aca5ffc754a65876c22f01dbb070225732",
-        "resolved-ref": "484639aca5ffc754a65876c22f01dbb070225732",
+        "ref": "7b5dd6cd72cf7f98def6ad8a71f67f9817b296be",
+        "resolved-ref": "7b5dd6cd72cf7f98def6ad8a71f67f9817b296be",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -1272,8 +1272,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit_video",
-        "ref": "484639aca5ffc754a65876c22f01dbb070225732",
-        "resolved-ref": "484639aca5ffc754a65876c22f01dbb070225732",
+        "ref": "7b5dd6cd72cf7f98def6ad8a71f67f9817b296be",
+        "resolved-ref": "7b5dd6cd72cf7f98def6ad8a71f67f9817b296be",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -1500,7 +1500,7 @@
       "version": "2.2.1"
     },
     "path_provider_platform_interface": {
-      "dependency": "direct dev",
+      "dependency": "direct main",
       "description": {
         "name": "path_provider_platform_interface",
         "sha256": "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334",
@@ -1510,7 +1510,7 @@
       "version": "2.1.2"
     },
     "path_provider_windows": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "path_provider_windows",
         "sha256": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
@@ -2429,6 +2429,6 @@
   },
   "sdks": {
     "dart": ">=3.13.0-0 <4.0.0",
-    "flutter": ">=3.50.1"
+    "flutter": ">=3.50.2"
   }
 }
