@@ -41,6 +41,8 @@ buildGoModule (finalAttrs: {
         --zsh  <(${emulator} $out/bin/nfpm completion zsh)
     '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Simple deb and rpm packager written in Go";
     homepage = "https://github.com/goreleaser/nfpm";

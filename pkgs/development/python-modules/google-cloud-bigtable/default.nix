@@ -31,18 +31,18 @@
   nix-update-script,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "google-cloud-bigtable";
-  version = "2.50.2";
+  version = "2.51.1";
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "google-cloud-python";
-    tag = "google-cloud-bigtable-v${version}";
-    hash = "sha256-JFfLSMoa6gxREaG25oauufAyHq53SwtqPgWlB5KVebA=";
+    tag = "google-cloud-bigtable-v${finalAttrs.version}";
+    hash = "sha256-a19pjYs296/fuCMtrm/cYjET7Z3nnmAj11BYiHQRe5U=";
   };
 
-  sourceRoot = "${src.name}/packages/google-cloud-bigtable";
+  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-bigtable";
 
   pyproject = true;
 
@@ -129,8 +129,8 @@ buildPythonPackage rec {
   meta = {
     description = "Google Cloud Bigtable API client library";
     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigtable";
-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-bigtable-v${version}/packages/google-cloud-bigtable/CHANGELOG.md";
+    changelog = "https://github.com/googleapis/google-cloud-python/blob/${finalAttrs.src.tag}/packages/google-cloud-bigtable/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = [ lib.maintainers.sarahec ];
   };
-}
+})

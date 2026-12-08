@@ -75,6 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     platforms = lib.platforms.unix;
     mainProgram = "screen";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.mattpolzin ];
   };
 })

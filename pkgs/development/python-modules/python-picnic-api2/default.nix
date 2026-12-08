@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "python-picnic-api2";
-  version = "2.0.1";
+  version = "2.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codesalatdev";
     repo = "python-picnic-api";
     tag = "v${version}";
-    hash = "sha256-Ft/OEXkiXfsX1Kyi47PzycHk19jEIwYqyG+KP8q8x0I=";
+    hash = "sha256-K/om+IQMz5az9Aix/c0OejercbUHjE7O2sCE/y1mX7g=";
   };
 
   postPatch = lib.optionalString (pythonAtLeast "3.14") ''
@@ -28,6 +28,10 @@ buildPythonPackage rec {
   '';
 
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [
+    "pydantic"
+  ];
 
   dependencies = [
     pydantic

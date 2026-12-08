@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
     command = "roxctl version";
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Command-line client of the StackRox Kubernetes Security Platform";
     mainProgram = "roxctl";
