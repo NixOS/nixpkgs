@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bumble";
-  version = "0.0.236";
+  version = "0.0.237";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "bumble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CHCzR22gxiWSePOlxwmuCo38t9FwYnz9h7MghnIHvsM=";
+    hash = "sha256-H4uDx68crOQ9mdlpKKib9LytTm2+GQe1TLPGv12fby0=";
   };
 
   build-system = [

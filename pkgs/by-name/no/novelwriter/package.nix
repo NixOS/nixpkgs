@@ -4,6 +4,7 @@
   python3,
   fetchFromGitHub,
   qt6,
+  wrapGAppsHook3,
   nix-update-script,
 }:
 let
@@ -21,8 +22,13 @@ python3.pkgs.buildPythonApplication {
     hash = "sha256-cAhqOTlwdhZpBHDxguKzdgvDjLKVIxIGGb1BOymWW5g=";
   };
 
-  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-  buildInputs = [ qt6.qtbase ];
+  nativeBuildInputs = [
+    qt6.wrapQtAppsHook
+    wrapGAppsHook3 # Required for file chooser schema
+  ];
+  buildInputs = [
+    qt6.qtbase
+  ];
 
   build-system = with python3.pkgs; [ setuptools ];
   dependencies = with python3.pkgs; [
@@ -41,9 +47,11 @@ python3.pkgs.buildPythonApplication {
   '';
 
   dontWrapQtApps = true;
+  dontWrapGApps = true;
 
-  postFixup = ''
-    wrapQtApp $out/bin/novelwriter
+  preFixup = ''
+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
   '';
 
   passthru.updateScript = nix-update-script {

@@ -19,7 +19,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openloco";
-  version = "26.11";
+  version = "26.12";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenLoco";
     repo = "OpenLoco";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kMOpyiinfvaxpBPmkuPlbtfyrMiXvV1AKgVvVYxc8hE=";
+    hash = "sha256-efC2r79NFAwSnw7IRB2KsPBY99Yc07vs5mP5LIddsfY=";
   };
 
   postPatch = ''
@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckKeepEnvironment = lib.optionals stdenv.hostPlatform.isDarwin [ "CFFIXED_USER_HOME" ];
 
   passthru = {
-    commit = "972a18d";
+    commit = "9850301";
     objects-version = "0.1.13";
     sfl-version = "2.2.0";
 

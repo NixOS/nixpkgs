@@ -10,31 +10,30 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "velero";
-  version = "1.18.4";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "velero-io";
     repo = "velero";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ftFq6F6lHzHDHRFr5Z2t08rL8t8JhrgfedpE8GiYViY=";
+    hash = "sha256-K0maG1STL61ceVRGKTgpDOYNe2s8Ct2dWTk1CobZooo=";
   };
 
   ldflags = [
     "-s"
-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.Version=v${finalAttrs.version}"
-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.ImageRegistry=velero"
-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitTreeState=clean"
-    "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
+    "-X github.com/velero-io/velero/pkg/buildinfo.Version=v${finalAttrs.version}"
+    "-X github.com/velero-io/velero/pkg/buildinfo.ImageRegistry=velero"
+    "-X github.com/velero-io/velero/pkg/buildinfo.GitTreeState=clean"
+    "-X github.com/velero-io/velero/pkg/buildinfo.GitSHA=none"
   ];
 
-  vendorHash = "sha256-mi/aiYUzyPpJIaN3XSlN+24fcpF1Lb2gtc7QBV4tyjY=";
+  vendorHash = "sha256-FhHYRbsOc4icID/JDXliVK+Df3dpdClA0YfcrGZK7oE=";
 
   # test/e2e and test/perf need a cluster. pkg/controller needs envtest.
   excludedPackages = [
     "issue-template-gen"
     "release-tools"
     "v1"
-    "velero-restic-restore-helper"
     "test/e2e"
     "test/perf"
     "pkg/controller"
