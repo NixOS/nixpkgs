@@ -17,14 +17,14 @@ in
 
 python3Packages.buildPythonApplication rec {
   pname = "nitrokey-app2";
-  version = "2.5.2";
+  version = "2.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Nitrokey";
     repo = "nitrokey-app2";
     tag = "v${version}";
-    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
+    hash = "sha256-Q6OWQ1Sb2qM72MYZy85XqcWEbD32sfvgluAaLyDzAEc=";
   };
 
   nativeBuildInputs = [
@@ -55,6 +55,16 @@ python3Packages.buildPythonApplication rec {
   pythonImportsCheck = [
     "nitrokeyapp"
   ];
+
+  postPatch = ''
+  substituteInPlace nitrokeyapp/utils.py \
+    --replace-fail \
+      "from nitrokey.trussed import should_default_ccid" \
+      "from nitrokey.trussed import Transport, recommended_transport" \
+    --replace-fail \
+      "return should_default_ccid()" \
+      "return recommended_transport() == Transport.CCID"
+  '';
 
   postInstall = ''
     install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
