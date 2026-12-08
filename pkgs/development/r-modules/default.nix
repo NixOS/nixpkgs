@@ -2219,6 +2219,7 @@ let
     "systemPipeShiny"
     "tabs"
     "teal_code"
+    "vegdata"
     "wppi"
     # keep-sorted end
   ];
