@@ -239,6 +239,12 @@ let
         hash = "sha256-0I3zO0Kit6Cu2AuEXJ7Gr1wa5tVlvS+b8kw3NUBfvns=";
         cargoHash = "sha256-yp57PHbCMy4YDXfsqdt9ZPSL5ZDYylM2DQxQYJng7fA=";
       };
+      "159" = {
+        version = "0-unstable-2026-11-04";
+        rev = "6cdbd6b427cbaf539e32c84d8df42a4830981304";
+        hash = "sha256-JTs4owGd6Jo8EjRQKubPsf7N4mGypzx1ZLw61BoZI+0=";
+        cargoHash = "sha256-TB9WL5dylPrXH8yRHGLi/CuS8fPTA04qyRIhR2il0A0=";
+      };
     }
     .${lib.versions.major upstream-info.version};
 
@@ -907,6 +913,30 @@ let
         extraPrefix = "third_party/devtools-frontend/src/";
         revert = true;
         hash = "sha256-Dip5axpXSJbdGmtS7t81nLCvjRPBSkAuJA4Lo6MFKLw=";
+      })
+    ]
+    ++ lib.optionals (versionRange "159" "160") [
+      # ERROR Unresolved dependencies.
+      # //chrome/browser/vr:xr_browser_tests_vr_required(//build/toolchain/linux/unbundle:default)
+      #   needs //device/vr:openxr_data(//build/toolchain/linux/unbundle:default)
+      (fetchpatch {
+        name = "chromium-159-backport-vr-Guard-device-vr-openxr_data-dep-with-enable_openxr.patch";
+        # https://chromium-review.googlesource.com/c/chromium/src/+/8846136
+        url = "https://chromium.googlesource.com/chromium/src/+/0f6843da2e00af0250bfebe50e83718108c9046b^!?format=TEXT";
+        decode = "base64 -d";
+        hash = "sha256-U+2qDI9CQqMPmxLmCwWfNWpN3zDksVNWUPu5MVRI0hg=";
+      })
+    ]
+    ++ lib.optionals (chromiumVersionAtLeast "159" && lib.versionOlder llvmVersion "24") [
+      # error: invalid value 'typefunchashpointersplit' in '-falloc-token-mode=typefunchashpointersplit'
+      (fetchpatch {
+        name = "chromium-159-revert-PA-Introduce-Clang-AllocToken-s-TypeFuncHash-mode.patch";
+        # https://chromium-review.googlesource.com/c/chromium/src/+/8603136
+        url = "https://chromium.googlesource.com/chromium/src/+/ae0b25bdd57f2ede7e51fe9d6eef2c4ab39f466e^!?format=TEXT";
+        decode = "base64 -d";
+        revert = true;
+        includes = [ "build/config/sanitizers/BUILD.gn" ];
+        hash = "sha256-CY1V4GpwKxjyQHqa0bEzlnDBrBhTgciSj08vN4uVMxc=";
       })
     ];
 
