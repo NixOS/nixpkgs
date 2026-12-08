@@ -84,7 +84,7 @@ let
           unzip $src
           tail -n +$(( $(grep -a -m1 -n "HERE_BE_DRAG[O]NS" devolo-cockpit-v*.run | cut -d: -f1) + 1 )) devolo-cockpit-v*.run | tar -x
           for deb in *_${arch}.deb; do dpkg -x "$deb" $out; done
-          cp -r $out/usr/* $out/
+          cp -a $out/usr/* $out/
           rm -rf $out/etc $out/usr $out/var
           substituteInPlace $out/opt/devolo/dlancockpit/bin/dlancockpit-run.sh \
             --replace-fail '.appdata/' '$HOME/.appdata/' \

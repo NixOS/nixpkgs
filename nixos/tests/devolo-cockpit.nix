@@ -24,7 +24,7 @@
     machine.wait_for_x()
 
     # Test that devolo-cockpit starts in the user desktop session
-    machine.succeed("su - alice -c 'devolo-cockpit' >&2 &")
+    machine.succeed("su - alice -c 'DISPLAY=:0 devolo-cockpit' >&2 &")
     machine.wait_until_succeeds("pgrep dlancockpit")
   '';
 }
