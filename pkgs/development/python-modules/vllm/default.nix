@@ -98,6 +98,7 @@
   flashinfer-python,
   nvidia-cudnn-frontend,
   nvidia-ml-py,
+  quack-kernels,
   tokenspeed-mla,
   # cuda or rocm only
   xformers,
@@ -584,10 +585,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     "fastsafetensors"
     "instanttensor"
 
-    # QuACK and Cutlass DSL seem to be added only for FA4
+    # Cutlass DSL seems to be added only for FA4
     # which in our case handles its own deps
     "nvidia-cutlass-dsl"
-    "quack-kernels"
 
     # Optional Humming kernels for quantization
     "humming-kernels"
@@ -672,6 +672,8 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     flashinfer-python
     nvidia-cudnn-frontend
     nvidia-ml-py
+    # Imported unconditionally by the MiniMax-M3 kernel warmup on CUDA
+    quack-kernels
     tokenspeed-mla
   ]
   ++ lib.optionals (cudaSupport || rocmSupport) [
