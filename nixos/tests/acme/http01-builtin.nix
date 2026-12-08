@@ -15,12 +15,12 @@ let
   });
   migrationTestLego = pkgs.writeShellScriptBin "lego" ''
     if [[ ''${1-} == migrate ]]; then
-      printf '1\n' >> /run/acme/test-migration-attempts
-      if ! mkdir /run/acme/test-migration-active; then
-        touch /run/acme/test-migration-collision
+      printf '1\n' >> /var/lib/acme/test-migration-attempts
+      if ! mkdir /var/lib/acme/test-migration-active; then
+        touch /var/lib/acme/test-migration-collision
         exit 99
       fi
-      trap 'rm -rf /run/acme/test-migration-active' EXIT
+      trap 'rm -rf /var/lib/acme/test-migration-active' EXIT
       sleep 2
     fi
 
@@ -286,14 +286,14 @@ in
               chown -R acme:acme /var/lib/acme/.lego/accounts "/var/lib/acme/.lego/{cert}"
               chmod -R u=rwX,g=,o= /var/lib/acme/.lego/accounts
               chmod -R u=rwX,g=rX,o= "/var/lib/acme/.lego/{cert}"
-              rm -rf /run/acme/test-migration-*
+              rm -rf /var/lib/acme/test-migration-*
               """
           )
 
           builtin.succeed(f"systemctl start {' '.join(migration_units)}")
-          builtin.succeed('test "$(wc -l < /run/acme/test-migration-attempts)" -eq 1')
-          builtin.succeed("test ! -e /run/acme/test-migration-active")
-          builtin.succeed("test ! -e /run/acme/test-migration-collision")
+          builtin.succeed('test "$(wc -l < /var/lib/acme/test-migration-attempts)" -eq 1')
+          builtin.succeed("test ! -e /var/lib/acme/test-migration-active")
+          builtin.succeed("test ! -e /var/lib/acme/test-migration-collision")
           builtin.succeed(
               f"""
               set -euo pipefail
