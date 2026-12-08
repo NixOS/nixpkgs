@@ -12,22 +12,19 @@
 
 buildPythonPackage rec {
   pname = "blake3";
-  version = "1.0.8";
+  version = "1.0.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oconnor663";
     repo = "blake3-py";
     tag = version;
-    hash = "sha256-gwPGSah9qzApDwsBNABRLPZGrpaO3WArHoK6Jj6WJzo=";
+    hash = "sha256-83sYVnVZmM5YckoNkdL3iF9cke16DwWrnNEARGxQvKg=";
   };
 
-  postPatch = ''
-    ln -s '${./Cargo.lock}' Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit pname version src;
+    hash = "sha256-qAueJovcDJgIkwY/gG/JnNjWoD4he1tBheHDM3XAI6M=";
   };
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
