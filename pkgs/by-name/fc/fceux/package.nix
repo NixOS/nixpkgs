@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # https://github.com/TASEmulators/fceux/pull/834
     ./0001-cmake-fix-qt6-build-on-linux.patch
+    ./CVE-2026-136918.patch
   ];
 
   nativeBuildInputs = [
