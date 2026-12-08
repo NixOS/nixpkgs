@@ -1169,6 +1169,10 @@ let
       pkg-config
       gdal # for gdal-config
     ];
+    walkability = with pkgs; [
+      cargo
+      rustc
+    ];
     watcher = with pkgs; [
       cmake
       which
