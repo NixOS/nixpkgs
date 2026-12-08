@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "slixmpp";
-  version = "1.17.0";
+  version = "1.18.0";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "poezio";
     repo = "slixmpp";
     tag = "slix-${finalAttrs.version}";
-    hash = "sha256-1jCKaUwWuIxTQGA0WkQMpB3xWW8XEAfAlyrqoTFIhVY=";
+    hash = "sha256-/o0l7JqR+mXXjF4MaHE+1H0CQG2Sd2bpVOGtquZZzlc=";
   };
 
   patches = [
@@ -37,10 +37,6 @@ buildPythonPackage (finalAttrs: {
       inherit gnupg;
     })
   ];
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
 
   build-system = [
     setuptools
@@ -54,8 +50,9 @@ buildPythonPackage (finalAttrs: {
     rustPlatform.cargoSetupHook
   ];
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-E9KwkT6LVeRDSL8BuvGcjHPRhO+Uz6Vz75MlFWYnSpQ=";
   };
 
   dependencies = [
@@ -88,7 +85,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Python library for XMPP";
     homepage = "https://slixmpp.readthedocs.io/";
-    changelog = "https://codeberg.org/poezio/slixmpp/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://codeberg.org/poezio/slixmpp/releases/tag/slix-${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       fab
