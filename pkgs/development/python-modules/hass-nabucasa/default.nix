@@ -19,6 +19,7 @@
   pytest-timeout,
   pytestCheckHook,
   pythonOlder,
+  requests,
   sentence-stream,
   setuptools,
   snitun,
@@ -31,7 +32,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hass-nabucasa";
-  version = "2.8.1";
+  version = "2.9.1";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -40,7 +41,7 @@ buildPythonPackage (finalAttrs: {
     owner = "nabucasa";
     repo = "hass-nabucasa";
     tag = finalAttrs.version;
-    hash = "sha256-awOFbUu2Rh/Fy6BPvUGAt2/+7UodPp0mPwNozWjw9cA=";
+    hash = "sha256-r6p63Mvv5GQHHIFcJA6V5QlqNKnbaHZUT/yNh9fu7d4=";
   };
 
   postPatch = ''
@@ -67,6 +68,7 @@ buildPythonPackage (finalAttrs: {
     josepy
     pycognito
     pyjwt
+    requests
     sentence-stream
     snitun
     voluptuous
@@ -84,8 +86,10 @@ buildPythonPackage (finalAttrs: {
     xmltodict
   ];
 
-  # Snapshot 'test_upload_exceptions_while_uploading[putmockargs7-msg7]' does not exist!
-  pytestFlags = [ "--snapshot-update" ];
+  disabledTests = [
+    # missing snapshot
+    "test_upload_exceptions_while_uploading"
+  ];
 
   pythonImportsCheck = [ "hass_nabucasa" ];
 

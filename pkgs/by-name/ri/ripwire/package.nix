@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ripwire";
-  version = "0.7.0";
+  version = "0.7.1";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "redhat-et";
     repo = "ripwire";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rY2LW3/n0IwRe+biRW1JFbMPk7qseVF8VGxFBDLyBTA=";
+    hash = "sha256-8I/+NSM3+l1ANTxVckGrEzJPbEoDBUgvJDIq0MYWH2U=";
   };
 
   # Unvendor tree-sitter

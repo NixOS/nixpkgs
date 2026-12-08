@@ -1,0 +1,38 @@
+diff --git a/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/include/compiler/utils/pass_machinery.h b/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/include/compiler/utils/pass_machinery.h
+index 671cc9baf..0a3c4733e 100644
+--- a/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/include/compiler/utils/pass_machinery.h
++++ b/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/include/compiler/utils/pass_machinery.h
+@@ -34,8 +34,6 @@ class TargetMachine;
+ 
+ namespace compiler {
+ namespace utils {
+-extern bool VerifyEachIsEnabled;
+-
+ /// @brief Mirror's LLVM's DebugLogging options in its `opt` tool. Clang has
+ /// a boolean on/off version.
+ enum class DebugLogging { None, Normal, Verbose, Quiet };
+diff --git a/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/source/pass_machinery.cpp b/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/source/pass_machinery.cpp
+index c9d66624d..113617682 100644
+--- a/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/source/pass_machinery.cpp
++++ b/llvm/lib/SYCLNativeCPUUtils/compiler_passes/compiler_pipeline/source/pass_machinery.cpp
+@@ -50,7 +50,7 @@ namespace utils {
+ // `debug-pass-manager` form.
+ DebugLogging DebugPasses;
+ static cl::opt<DebugLogging, true> DebugPM(
+-    "debug-pass-manager", cl::location(DebugPasses), cl::Hidden,
++    "vecz-debug-pass-manager", cl::location(DebugPasses), cl::Hidden,
+     cl::ValueOptional, cl::desc("Print pass management debugging information"),
+     cl::init(DebugLogging::None),
+     cl::values(
+@@ -61,11 +61,6 @@ static cl::opt<DebugLogging, true> DebugPM(
+             DebugLogging::Verbose, "verbose",
+             "Print extra information about adaptors and pass managers")));
+ 
+-bool VerifyEachIsEnabled;
+-static cl::opt<bool, true> VerifyEach("verify-each",
+-                                      cl::location(VerifyEachIsEnabled),
+-                                      cl::desc("Verify after each transform"));
+-
+ PassMachinery::PassMachinery(LLVMContext &Ctx, TargetMachine *TM,
+                              bool VerifyEach, DebugLogging debugLogLevel)
+     : TM(TM) {

@@ -9,11 +9,7 @@ GEM
     date (3.5.1)
     emk-sinatra-url-for (0.2.1)
       sinatra (>= 0.9.1.1)
-    haml (6.4.0)
-      temple (>= 0.8.2)
-      thor
-      tilt
-    htmlentities (4.4.2)
+    erubi (1.13.1)
     json (2.19.5)
     logger (1.7.0)
     multi_json (1.21.1)
@@ -48,14 +44,13 @@ GEM
     oxidized-script (0.7.0)
       oxidized (~> 0.29)
       slop (~> 4.6)
-    oxidized-web (0.18.1)
+    oxidized-web (0.19.0)
       charlock_holmes (~> 0.7)
       emk-sinatra-url-for (~> 0.2)
-      haml (>= 6, < 7)
-      htmlentities (~> 4.3)
-      json (~> 2.3)
-      oxidized (>= 0.34.1)
-      puma (>= 6.6, < 8)
+      erubi (~> 1.12)
+      json (>= 2.3, < 4.0)
+      oxidized (>= 0.38.0)
+      puma (>= 6.6, < 9)
       sinatra (~> 4.1)
       sinatra-contrib (~> 4.1)
     psych (5.3.1)
@@ -92,8 +87,6 @@ GEM
     syslog (0.4.0)
       logger
     syslog_protocol (0.9.2)
-    temple (0.10.4)
-    thor (1.5.0)
     tilt (2.7.0)
     time (0.4.2)
       date
@@ -106,7 +99,7 @@ DEPENDENCIES
   net-scp (~> 4.1)
   oxidized (= 0.38.0)
   oxidized-script (= 0.7.0)
-  oxidized-web (= 0.18.1)
+  oxidized-web (= 0.19.0)
   psych (~> 5.0)
 
 BUNDLED WITH

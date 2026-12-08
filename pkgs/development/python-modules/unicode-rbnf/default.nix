@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "unicode-rbnf";
-  version = "2.4.1";
+  version = "2.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rhasspy";
     repo = "unicode-rbnf";
     tag = "v${version}";
-    hash = "sha256-iM1Qjum7Z0b02TQZkRBh3fpm5hC46K6e+xc04lEE/FA=";
+    hash = "sha256-cOtsZv4AotnZLUrWMVjUjDkXiqzk5x5yyYQpqjLcbT0=";
   };
 
   build-system = [ setuptools ];

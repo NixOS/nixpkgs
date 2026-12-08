@@ -22,10 +22,13 @@ let
     automation = getComponentDeps "frontend" ++ getComponentDeps "mobile_app";
     axis = getComponentDeps "deconz";
     backup = getComponentDeps "homeassistant_hardware";
-    bluetooth = getComponentDeps "switchbot";
+    bluetooth = [
+      sensor-state-data
+    ];
     braviatv = getComponentDeps "ssdp";
     bthome = getComponentDeps "frontend" ++ getComponentDeps "switchbot";
     camera = getComponentDeps "stream";
+    casper_glow = getComponentDeps "kegtron";
     deconz = getComponentDeps "frontend";
     elkm1 = getComponentDeps "frontend";
     emulated_hue = [
@@ -107,6 +110,8 @@ let
       isal
     ];
     unifi_discovery = getComponentDeps "unifiprotect";
+    voice_support = getComponentDeps "homeassistant_hardware";
+    websocket_api = aiohttp-fast-zlib.optional-dependencies.isal;
     xiaomi_miio = [
       arrow
     ];
@@ -135,9 +140,10 @@ let
       "tests/components/minecraft_server/test_sensor.py"
     ];
     reolink = [
-      # [2026.11.0] fixture wants a bare path to ffmpeg
+      # [2026.12.0] fixture wants a bare path to ffmpeg
       "tests/components/reolink/test_services.py::test_snapshot_past_service"
-      "tests/components/reolink/test_views.py::test_playback_baichuan"
+      "tests/components/reolink/test_media_source.py::test_resolve"
+      "tests/components/reolink/test_views.py::test_hls_playback"
     ];
     systemmonitor = [
       # sandbox doesn't grant access to /sys/class/power_supply

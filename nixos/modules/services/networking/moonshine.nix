@@ -123,17 +123,20 @@ in
     ];
 
     boot.kernelModules = [
-      "uinput"
       "uhid"
       "cuse" # used by Moonshine's uinput proxy
     ];
 
     environment.systemPackages = [ cfg.package ];
 
-    # Make the implicit WSI Vulkan layer available to launched applications.
-    hardware.graphics = {
-      enable = true;
-      extraPackages = [ cfg.package ];
+    hardware = {
+      # Make the implicit WSI Vulkan layer available to launched applications.
+      graphics = {
+        enable = true;
+        extraPackages = [ cfg.package ];
+      };
+
+      uinput.enable = true;
     };
 
     networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
@@ -174,7 +177,10 @@ in
       groups.moonshine = { };
       users.${cfg.user} = {
         linger = true;
-        extraGroups = [ "input" ];
+        extraGroups = [
+          "input"
+          "uinput"
+        ];
       };
     };
   };

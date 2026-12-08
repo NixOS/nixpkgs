@@ -6,6 +6,7 @@
   ninja,
   pkg-config,
   wayland-scanner,
+  bashInteractive,
   wayland,
   wayland-protocols,
   wlroots_0_20,
@@ -33,7 +34,7 @@
 }:
 stdenv.mkDerivation {
   pname = "umbriel";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-07";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -42,8 +43,8 @@ stdenv.mkDerivation {
     owner = "noctalia-dev";
     repo = "umbriel";
     # No tagged releases yet
-    rev = "ec129eb511d1d46eee31a63fdc0f9f39c9e35381";
-    hash = "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=";
+    rev = "dc7e8a940a900eded161b1f20c35d73c7061d8ac";
+    hash = "sha256-ELYxvN4fSz8FS2aNHf/v6bRTSYHvo7wt8qAZ8wQal5U=";
   };
 
   nativeBuildInputs = [
@@ -52,6 +53,7 @@ stdenv.mkDerivation {
     ninja
     pkg-config
     wayland-scanner
+    bashInteractive
   ];
 
   buildInputs = [

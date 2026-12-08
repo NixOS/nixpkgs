@@ -1,13 +1,13 @@
 {
   lib,
   aiohttp,
+  aioice,
   aiointercept,
-  aioresponses,
+  aiortc,
   buildPythonPackage,
-  deepdiff,
-  fastmcp,
   fetchFromGitHub,
   hatchling,
+  mcp,
   pycognito,
   pyjwt,
   pytest-aiohttp,
@@ -20,7 +20,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylitterbot";
-  version = "2025.7.0";
+  version = "2025.9.0";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
     owner = "natekspencer";
     repo = "pylitterbot";
     tag = finalAttrs.version;
-    hash = "sha256-2TuN3pAIJDh6H++iWGcoJOjT0lHVlia74dOGiRIva40=";
+    hash = "sha256-btlTthRH38BMv64BgbxkBMZjXbc06c0cOEfkzdjCSV8=";
   };
 
   build-system = [
@@ -38,22 +38,31 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    aiointercept
     aiohttp
-    deepdiff
-    fastmcp
     pycognito
     pyjwt
   ];
 
+  optional-dependencies = {
+    camera = [
+      aioice
+      aiortc
+    ];
+    mcp = [
+      mcp
+    ]
+    ++ mcp.optional-dependencies.cli;
+  };
+
   nativeCheckInputs = [
-    aioresponses
+    aiointercept
     pytest-aiohttp
     pytest-cov-stub
     pytest-freezegun
     pytest-timeout
     pytestCheckHook
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "pylitterbot" ];
 

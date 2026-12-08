@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bluetti-modbus";
-  version = "0.52.0";
+  version = "0.79.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bluetti-community";
     repo = "bluetti-modbus";
     tag = finalAttrs.version;
-    hash = "sha256-A8A9LsqFcVRav1ANXVDuaOB0R15vn+ADexR+cwuTt2c=";
+    hash = "sha256-rvIpSsGhYUBcAFgGfJvuscLzI5w/dERTcDecDGVgEMY=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

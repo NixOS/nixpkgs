@@ -42,7 +42,8 @@
   glslang,
   hwdata,
   stb,
-  wlroots_0_19,
+  libdisplay-info,
+  wlroots_0_20,
   libdecor,
   lcms,
   lib,
@@ -157,34 +158,32 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     catch2_3
   ]
-  ++ lib.optionals enableExecutable (
-    wlroots_0_19.buildInputs
-    ++ [
-      # gamescope uses a custom wlroots branch
-      libxcomposite
-      libxcursor
-      libxdamage
-      libxext
-      libxi
-      libxmu
-      libxrender
-      libxres
-      libxtst
-      libxxf86vm
-      libavif
-      libdrm
-      libei
-      SDL2
-      libdecor
-      libinput
-      libxkbcommon
-      gbenchmark
-      pixman
-      libcap
-      lcms
-      luajit
-    ]
-  );
+  ++ lib.optionals enableExecutable [
+    libdisplay-info
+    wlroots_0_20
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxi
+    libxmu
+    libxrender
+    libxres
+    libxtst
+    libxxf86vm
+    libavif
+    libdrm
+    libei
+    SDL2
+    libdecor
+    libinput
+    libxkbcommon
+    gbenchmark
+    pixman
+    libcap
+    lcms
+    luajit
+  ];
 
   postInstall = lib.optionalString enableExecutable ''
     # using patchelf unstable because the stable version corrupts the binary
