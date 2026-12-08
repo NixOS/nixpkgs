@@ -22,6 +22,7 @@
   libpaper ? null,
   coreutils,
   nixosTests,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -184,6 +185,8 @@ stdenv.mkDerivation (finalAttrs: {
       versionCheck = true;
     };
   };
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://openprinting.github.io/cups/";
