@@ -86,6 +86,16 @@ buildNpmPackage {
       --replace-fail '[`rclone-''${osToken}-amd64''${ext}`, `rclone-''${osToken}-arm64''${ext}`]' \
         '[`rclone-''${osToken}-${rcloneArch}''${ext}`]'
 
+    # fix rclone lookup location
+    substituteInPlace src/lib/rclone/binary.ts \
+      --replace-fail \
+        'import pathModule from "path"' \
+        'import { app } from "electron"
+        import pathModule from "path"' \
+      --replace-fail \
+        'pathModule.join(process.resourcesPath, "app.asar.unpacked", "bin", "rclone")' \
+        'pathModule.join(pathModule.dirname(app.getAppPath()), "app.asar.unpacked", "bin", "rclone")'
+
     # expect externally installed FUSE drivers.
     substituteInPlace src/lib/rclone/manager.ts \
       --replace-fail 'tryInstallDependencies: true,' 'tryInstallDependencies: false,'
