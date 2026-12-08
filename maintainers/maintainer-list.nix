@@ -22926,6 +22926,12 @@
     github = "OlivierNicole";
     githubId = 14031333;
   };
+  oto = {
+    email = "ntrop@disroot.org";
+    github = "ntrop6";
+    githubId = 80453846;
+    name = "Oto";
+  };
   ottoblep = {
     name = "Severin Lochschmidt";
     email = "seviron53@gmail.com";
