@@ -178,17 +178,6 @@ lib.makeOverridable (
               default = lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
             in
             lib.defaultTo default sparseCheckout;
-          sparseCheckoutText =
-            # Changed to throw on 2023-06-04
-            assert (
-              lib.isList finalAttrs.sparseCheckout
-              || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
-            );
-            assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
-            # git-sparse-checkout(1) says:
-            # > When the --stdin option is provided, the directories or patterns are read
-            # > from standard in as a newline-delimited list instead of from the arguments.
-            builtins.concatStringsSep "\n" finalAttrs.sparseCheckout;
 
           inherit
             url
@@ -276,6 +265,29 @@ lib.makeOverridable (
                       pos = if happenToArgs then lib.unsafeGetAttrPos "leaveDotGit" args else null;
                     in
                     "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
+                    + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
+                };
+              ${
+                if finalAttrs.nonConeMode && finalAttrs.sparseCheckout == [ ] then
+                  "fetchgit-internal-nonConeMode-sparseCheckout"
+                else
+                  null
+              } =
+                {
+                  kind = "broken";
+                  message = "When opting in fetchgit's `nonConeMode`, the `sparseCheckout` list must not be empty.";
+                };
+              ${
+                if !lib.isList finalAttrs.sparseCheckout then "fetchgit-internal-sparseCheckout-isList" else null
+              } =
+                {
+                  kind = "broken";
+                  message =
+                    let
+                      happenToArgs = sparseCheckout != null && !lib.isList sparseCheckout;
+                      pos = if happenToArgs then lib.unsafeGetAttrPos "sparseCheckout" args else null;
+                    in
+                    "fetchgit's `sparseCheckout` argument must be null or a list of string. Passing a (multi-line) string is no longer supported."
                     + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
                 };
             };
