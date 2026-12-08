@@ -147,14 +147,20 @@ stdenv.mkDerivation (finalAttrs: {
     "z3"
   ];
 
-  postInstallCheck = lib.optionalString pythonBindings ''
-    PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
-      ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
-    import importlib.metadata
-    import z3
+  installCheckPhase = ''
+    runHook preInstallCheck
 
-    assert importlib.metadata.version("z3-solver") == ".".join(map(str, z3.get_version()))
-    PY
+    ${lib.optionalString pythonBindings ''
+      PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
+        ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
+      import importlib.metadata
+      import z3
+
+      assert importlib.metadata.version("z3-solver") == ".".join(map(str, z3.get_version()))
+      PY
+    ''}
+
+    runHook postInstallCheck
   '';
 
   outputs = [
