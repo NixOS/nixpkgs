@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "graphify";
-  version = "0.9.91";
+  version = "0.9.128";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Graphify-Labs";
     repo = "graphify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rVR7VNV95vrftrym4gBG6Tib4Dae4fIYnTO0X0dkZIk=";
+    hash = "sha256-dAywUilkOUHC37PUsevDgoD9ooNuE4v6AlnS09B+LEk=";
   };
 
   build-system = [
@@ -35,6 +35,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     [
       networkx
       numpy
+      pyyaml
       rapidfuzz
       tree-sitter
     ]
@@ -79,23 +80,44 @@ python3Packages.buildPythonApplication (finalAttrs: {
     commonlisp = [
       tree-sitter-grammars.tree-sitter-commonlisp
     ];
+    gemini = [
+      openai
+      tiktoken
+    ];
+    google = [
+      openpyxl
+    ];
+    kimi = [
+      openai
+      tiktoken
+    ];
     leiden = [
-      graspologic
+      graspologic-native
     ];
     mcp = [
+      anyio
       mcp
       starlette
     ];
     neo4j = [
       neo4j
     ];
+    ocaml = [
+      tree-sitter-grammars.tree-sitter-ocaml
+    ];
     office = [
       openpyxl
       python-docx
     ];
+    ollama = [
+      openai
+    ];
     openai = [
       openai
       tiktoken
+    ];
+    pascal = [
+      tree-sitter-grammars.tree-sitter-pascal
     ];
     pdf = [
       markdownify
@@ -103,9 +125,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ];
     postgres = [
       psycopg
+      tree-sitter-sql
+    ];
+    robot = [
+      robotframework
+    ];
+    sql = [
+      tree-sitter-sql
     ];
     svg = [
       matplotlib
+      pillow
+    ];
+    terraform = [
+      tree-sitter-grammars.tree-sitter-hcl
     ];
     video = [
       faster-whisper
