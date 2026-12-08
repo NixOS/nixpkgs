@@ -12,9 +12,13 @@ DARWIN_URL="$(echo "$HTML" | grep -o 'https://[^"]*devolo-cockpit[^"]*\.dmg' | h
 LATEST_VERSION="$(echo "$LINUX_URL" | sed -E 's/.*devolo-cockpit-v([0-9]+(-[0-9]+)*)(-linux)?\.zip/\1/' | tr '-' '.')"
 CURRENT_VERSION="$(nix --extra-experimental-features nix-command eval -f "$PACKAGE_DIR/sources.nix" --raw version || :)"
 
+prefetch_sri() {
+  nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$1")"
+}
+
 if [[ "$CURRENT_VERSION" != "$LATEST_VERSION" ]] || [[ "${1:-}" == "--force" ]]; then
-  LINUX_HASH="$(nix --extra-experimental-features nix-command store prefetch-file --json "$LINUX_URL" | jq -r .hash)"
-  DARWIN_HASH="$(nix --extra-experimental-features nix-command store prefetch-file --json "$DARWIN_URL" | jq -r .hash)"
+  LINUX_HASH="$(prefetch_sri "$LINUX_URL")"
+  DARWIN_HASH="$(prefetch_sri "$DARWIN_URL")"
 
   cat <<EOF > "$PACKAGE_DIR/sources.nix"
 {
