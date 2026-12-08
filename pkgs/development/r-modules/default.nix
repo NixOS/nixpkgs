@@ -651,6 +651,7 @@ let
     ];
     bioacoustics = [ pkgs.cmake ];
     blosc = [ pkgs.pkg-config ];
+    bnviewer = [ pkgs.glibcLocales ];
     cairoDevice = [ pkgs.pkg-config ];
     cartogramR = [ pkgs.pkg-config ];
     catSurv = [ pkgs.gsl ]; # for gsl-config via RcppGSL
@@ -2632,6 +2633,12 @@ let
 
       # consumes a lot of resources in parallel
       enableParallelBuilding = false;
+    });
+
+    bnviewer = old.bnviewer.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     cbq = old.cbq.overrideAttrs (attrs: {
