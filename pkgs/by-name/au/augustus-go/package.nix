@@ -7,16 +7,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "augustus-go";
-  version = "0.14.57";
+  version = "0.14.68";
 
   src = fetchFromGitHub {
     owner = "praetorian-inc";
     repo = "augustus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8U1j2sw+CVibYJwE8w9cI3P7x5YCWwpdIrDI3Hskxko=";
+    hash = "sha256-Ms+jyV9KwBavCLjHFg/3167QKBlrXFWXoZBU6/VJrzs=";
   };
 
-  vendorHash = "sha256-kbNNUx8WBe61WtnTMmKmGmAI/DUOIh+ZfMYNN4D4aHU=";
+  vendorHash = "sha256-51h+WNPJMo4GNIhrObGZ51IevENPLW/ukx1Sw7ikGH8=";
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

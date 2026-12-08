@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-deny";
-  version = "0.22.2";
+  version = "0.22.3";
 
   src = fetchFromGitHub {
     owner = "EmbarkStudios";
     repo = "cargo-deny";
     tag = finalAttrs.version;
-    hash = "sha256-4t7iRt4cNF0V1FADKJCT/GAmkIya1Zc9aV1aCxktIoU=";
+    hash = "sha256-h6nqXTrinEQ7vf+trzg9z73YSZwzNQyOGzyDxb5VCM8=";
   };
 
-  cargoHash = "sha256-XabnyVEsrJIvIYdcbLpM4t6Uqn5sHXxKLRgafuyHNs4=";
+  cargoHash = "sha256-/E5u/ya6wbpzyWHHYsDnoLqd3vyzLOPAlCLIUWHRkWg=";
 
   nativeBuildInputs = [
     pkg-config
