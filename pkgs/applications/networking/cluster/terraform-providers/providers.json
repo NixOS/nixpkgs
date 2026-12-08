@@ -525,11 +525,11 @@
     "vendorHash": null
   },
   "hashicorp_azurerm": {
-    "hash": "sha256-ztOYnSkUQbp3oXGBY7OZv8MEwz/LGElJzpP1OsC0+yk=",
+    "hash": "sha256-fOfFh0OqmN/h9gZJL1kWRbmupIoPXlVslMPAvfsGU9E=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
     "owner": "hashicorp",
     "repo": "terraform-provider-azurerm",
-    "rev": "v5.15.0",
+    "rev": "v5.16.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
