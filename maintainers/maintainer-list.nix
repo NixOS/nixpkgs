@@ -15138,6 +15138,12 @@
     github = "fractal-l";
     githubId = 99148867;
   };
+  kafu-densha = {
+    name = "elena";
+    email = "git@kafu.observer";
+    github = "kafu-densha";
+    githubId = 33404760;
+  };
   kagehisa = {
     name = "Sven Woelfel";
     email = "woelfel.pub@gmail.com";
