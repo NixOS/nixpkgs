@@ -486,6 +486,7 @@ let
     ChemmineOB = [ pkgs.pkg-config ];
     CytoML = [ pkgs.libxml2 ]; # for xml2-config
     DirichletMultinomial = [ pkgs.gsl ]; # for gsl-config
+    FeNEU = [ pkgs.glibcLocales ];
     GLAD = [ pkgs.gsl ]; # for gsl-config
     GPBayes = [ pkgs.gsl ]; # for gsl-config
     ICESat2VegR = with pkgs; [
@@ -2288,6 +2289,12 @@ let
       env = (attrs.env or { }) // {
         # needed to avoid "log limit exceeded" on Hydra
         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+    });
+
+    FeNEU = old.FeNEU.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
       };
     });
 
