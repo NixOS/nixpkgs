@@ -62,13 +62,25 @@ let
     in
     "${qemu} ${flagsStr}";
 
+  # Shell-hostile on purpose: it must reach the ISO's grub.cfg verbatim.
+  grubExtraEntries = ''
+    menuentry 'extra $x `y` "z"' {
+      echo "\$root ''${root}" '
+    EOF
+    '
+    }
+  '';
+
   iso =
     (import ../lib/eval-config.nix {
       system = null;
       modules = [
         ../modules/installer/cd-dvd/installation-cd-minimal.nix
         ../modules/testing/test-instrumentation.nix
-        { nixpkgs.pkgs = pkgs; }
+        {
+          nixpkgs.pkgs = pkgs;
+          isoImage.grubExtraEntries = grubExtraEntries;
+        }
       ];
     }).config.system.build.isoImage;
 
@@ -98,6 +110,10 @@ let
         machine.start()
         machine.wait_for_unit("multi-user.target")
         machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
+
+        with subtest("Check the extra GRUB entry in the ISO's grub.cfg"):
+            grub_cfg = machine.succeed("cat /iso/EFI/BOOT/grub.cfg")
+            assert ${builtins.toJSON grubExtraEntries} in grub_cfg
 
         with subtest("Check whether the channel got installed correctly"):
             machine.succeed("nix-instantiate --dry-run '<nixpkgs>' -A hello")
