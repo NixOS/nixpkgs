@@ -1,0 +1,58 @@
+--- a/osm/fetchOsmandIcons.ts
++++ b/osm/fetchOsmandIcons.ts
+@@ -17,18 +17,17 @@
+ 
+ import { bash, BashError } from 'https://deno.land/x/bash/mod.ts'
+ 
+-const downloadCommand = `curl -L https://github.com/osmandapp/OsmAnd-resources/tarball/master/ > osmand-resources.tar.gz`
++const osmandResources = Deno.env.get('NIX_OSMAND_RESOURCES')
++
++if (!osmandResources) {
++  console.error('NIX_OSMAND_RESOURCES must point at an OsmAnd-resources checkout')
++  Deno.exit(1)
++}
+ 
+ try {
+-  console.log('Will download Github folder as tarball')
+-  const tarball = await bash(downloadCommand)
+-  console.log('Github folder download as tarball')
+-  const extract = await bash(
+-    `rm -rf osmand-icons && mkdir osmand-icons && tar -xzvf osmand-resources.tar.gz -C osmand-icons --strip-components=1 --wildcards osman*/icons/svg/`,
++  await bash(
++    `rm -rf osmand-icons && mkdir -p osmand-icons/icons && cp -r ${osmandResources}/icons/svg osmand-icons/icons/svg`,
+   )
+-
+-  const newLastUpdateDate = new Date().toISOString().split('T')[0]
+-  await bash(`echo "${newLastUpdateDate}" > osmand-icons/last-update-date.txt`)
+ } catch (error) {
+   if (error instanceof BashError) {
+     console.error(error.message)
+@@ -36,10 +35,9 @@
+ }
+ 
+ // This scripts relies on this file that contains all icon names
+-const req = await fetch(
+-  'https://raw.githubusercontent.com/osmandapp/OsmAnd-resources/master/icons/tools/sortfiles.sh',
++const text = await Deno.readTextFile(
++  osmandResources + '/icons/tools/sortfiles.sh',
+ )
+-const text = await req.text()
+ 
+ const results = text
+   .split('\n')
+@@ -49,11 +47,10 @@
+ 
+ let iconDirectories
+ try {
+-  iconDirectories = await listDirectory(
+-    'osmandapp',
+-    'OsmAnd-resources',
+-    'icons/svg',
+-  )
++  iconDirectories = []
++  for await (const entry of Deno.readDir('osmand-icons/icons/svg')) {
++    if (entry.isDirectory) iconDirectories.push(entry.name)
++  }
+ } catch (error) {
+   console.error(
+     'Could not list OsmAnd icon directories, osmandIcons.json is left unchanged:',
