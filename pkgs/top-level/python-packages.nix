@@ -2892,6 +2892,8 @@ self: super: with self; {
 
   cadwyn = callPackage ../development/python-modules/cadwyn { };
 
+  cadwyn-core = callPackage ../development/python-modules/cadwyn-core { };
+
   caffe = toPythonModule (
     pkgs.caffe.override {
       pythonSupport = true;
