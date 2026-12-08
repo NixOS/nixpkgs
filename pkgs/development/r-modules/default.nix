@@ -1100,6 +1100,10 @@ let
       cargo
       rustc
     ];
+    tokr = with pkgs; [
+      cargo
+      rustc
+    ];
     tomledit = with pkgs; [
       cargo
       rustc
