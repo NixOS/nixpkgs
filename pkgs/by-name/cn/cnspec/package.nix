@@ -9,18 +9,18 @@
 
 buildGo127Module (finalAttrs: {
   pname = "cnspec";
-  version = "14.17.0";
+  version = "14.18.0";
 
   src = fetchFromGitHub {
     owner = "mondoohq";
     repo = "cnspec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-utd3amwczzLleVu4gLT2yQDhlau6LrehhQlOhRTmJQY=";
+    hash = "sha256-YsvfuQnfHQVqGMGOvh7INRN2UT3Y4oHe1wcJAJEtp3w=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-8bcTH53y4pal60hKbcyzYMxqJCgweU7SrrzTOKhgMVE=";
+  vendorHash = "sha256-MaXgZPkTZ+KhQGS9EYIqSGg8vVyRfKdCQljS2YTUbkE=";
 
   subPackages = [ "apps/cnspec" ];
 
