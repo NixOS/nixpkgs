@@ -9,21 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libdovi";
-  version = "3.3.1";
+  version = "3.4.0";
 
   __structuredAttrs = true;
 
   src = fetchCrate {
     pname = "dolby_vision";
     inherit (finalAttrs) version;
-    hash = "sha256-ecd+r0JWZtP/rxt4Y3Cj2TkygXIMy5KZhZpXBwJNPx4=";
+    hash = "sha256-zYCBT10l4f4TCXzDbg8Uawx06/SylNxc89Yea2WmZuE=";
   };
 
-  cargoLock.lockFile = ./Cargo.lock;
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoHash = "sha256-UL3+cJqifltgO4es8VLal48E+e7xAlks15HNEhWWDI4=";
 
   nativeBuildInputs = [ cargo-c ];
 
