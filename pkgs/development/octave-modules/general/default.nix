@@ -4,7 +4,7 @@
   fetchurl,
   pkg-config,
   autoreconfHook,
-  nettle,
+  nettle_4,
 }:
 
 buildOctavePackage rec {
@@ -22,7 +22,7 @@ buildOctavePackage rec {
   ];
 
   buildInputs = [
-    nettle
+    nettle_4
   ];
 
   # autoreconfHook provides an autoreconfPhase that is run as a

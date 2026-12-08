@@ -107,7 +107,7 @@ makeScope newScope (
     ga = callPackage ../development/octave-modules/ga { };
 
     general = callPackage ../development/octave-modules/general {
-      nettle = pkgs.nettle;
+      nettle_4 = pkgs.nettle_4;
     };
 
     generate_html = callPackage ../development/octave-modules/generate_html { };
