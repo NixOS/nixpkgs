@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     removeReferencesTo
   ]
-  ++ lib.optionals withDnstap [ protobuf ];
+  ++ lib.optionals withDnstap [
+    protobuf
+    protobufc
+  ];
 
   buildInputs = [
     libevent
