@@ -5,7 +5,7 @@
   libargon2,
   libfilezilla,
   meson,
-  nettle,
+  nettle_4,
   ninja,
   pkg-config,
   stdenv,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libargon2
     libfilezilla
-    nettle
+    nettle_4
   ];
 
   doCheck = true;
