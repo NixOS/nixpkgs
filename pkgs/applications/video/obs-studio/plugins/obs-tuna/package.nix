@@ -12,11 +12,15 @@
   libmpdclient,
   taglib,
   utf8cpp,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-tuna";
   version = "1.9.12";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -47,11 +51,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Song information plugin for obs-studio";
     homepage = "https://github.com/univrsal/tuna";
     license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ shortcord ];
-    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [
+      shortcord
+      mistyttm
+    ];
+    inherit (obs-studio.meta) platforms;
   };
 })
