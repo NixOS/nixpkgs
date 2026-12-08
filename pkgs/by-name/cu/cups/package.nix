@@ -195,6 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       nick-linux
+      kafu-densha
     ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "cups" ];
