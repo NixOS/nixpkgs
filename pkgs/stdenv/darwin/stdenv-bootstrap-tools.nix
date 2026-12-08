@@ -168,7 +168,7 @@ stdenv.mkDerivation (finalAttrs: {
       mkdir -p $out/lib/darwin
       cp -d ${getLib llvmPackages.compiler-rt}/lib/darwin/libclang_rt.{,profile_}osx.a  $out/lib/darwin
       cp -d ${getLib llvmPackages.compiler-rt}/lib/libclang_rt.{,profile_}osx.a $out/lib
-      cp -d ${getLib llvmPackages.llvm}/lib/libLLVM.dylib $out/lib
+      cp -d ${getLib llvmPackages.llvm}/lib/libLLVM*.dylib $out/lib
       cp -d ${getLib libedit}/lib/libedit*.dylib $out/lib
       cp -d ${getLib libffi}/lib/libffi*.dylib $out/lib
 

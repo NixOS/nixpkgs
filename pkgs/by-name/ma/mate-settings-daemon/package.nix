@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   doInstallCheck = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-settings-daemon";
+    url = "https://github.com/mate-desktop/mate-settings-daemon";
     odd-unstable = true;
     rev-prefix = "v";
   };
