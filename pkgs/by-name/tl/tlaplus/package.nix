@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tlaplus";
-  version = "1.7.4";
+  version = "1.8.0";
 
   src = fetchurl {
     url = "https://github.com/tlaplus/tlaplus/releases/download/v${finalAttrs.version}/tla2tools.jar";
-    sha256 = "sha256-k2omIGHJFGlN/WaaVDviRXPEXVqg/yCouWsj0B4FDog=";
+    sha256 = "sha256-KNua77gjUbdGw9h8+rWKnIKucE68ye51RLeeaEYtbxs=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
