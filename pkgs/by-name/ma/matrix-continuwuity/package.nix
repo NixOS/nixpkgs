@@ -17,17 +17,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-continuwuity";
-  version = "26.11.0";
+  version = "26.11.1";
 
   src = fetchFromGitea {
     domain = "forgejo.ellis.link";
     owner = "continuwuation";
     repo = "continuwuity";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MAPbQ+SKOIgDT7RQAVlhXSxX8/RhoZVs/CIpB9JdbKU=";
+    hash = "sha256-PLWzKJOYW1p9UcGWM8sxf2F7H7TIsIbz8ZKmB2f7yV8=";
   };
 
-  cargoHash = "sha256-PBgDIyDM4kYk/Ni0yoXfN6rxHCBWbRYU+7VyXnmFKhE=";
+  cargoHash = "sha256-QWzK8vHioKoDGaaKpbiyzZHAp30aXZXIRYJw/or72+U=";
 
   nativeBuildInputs = [
     pkg-config

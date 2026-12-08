@@ -17,9 +17,13 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-Xz8ePhvo0yikpIf9b/7DjZHYWynwNFoL0juohyflZEg=";
 
+  postInstall = ''
+    mv $out/bin/df-pv $out/bin/kubectl-df_pv
+  '';
+
   meta = {
     description = "df-like utility for persistent volumes on Kubernetes";
-    mainProgram = "df-pv";
+    mainProgram = "kubectl-df_pv";
     homepage = "https://github.com/yashbhutwala/kubectl-df-pv";
     changelog = "https://github.com/yashbhutwala/kubectl-df-pv/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
