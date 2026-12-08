@@ -12,8 +12,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     publisher = "ufo5260987423";
     name = "magic-scheme";
-    version = "0.0.17";
-    hash = "sha256-pG1TfSXdpGXrS3SG28k/p3p2/kkUezhzAqRePp6k4wA=";
+    version = "0.0.19";
+    hash = "sha256-sDmsVe0n91YTVNZULlTvJVSE9A0OLg66RU/GbjJu3a0=";
   };
 
   postInstall = ''
