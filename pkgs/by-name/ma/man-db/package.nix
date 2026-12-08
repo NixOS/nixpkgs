@@ -21,6 +21,7 @@
   pkg-config,
   stdenv,
   util-linuxMinimal,
+  zlib,
   zstd,
 }:
 
@@ -62,12 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
     gdbm
     groff # (Yes, 'groff' is both native and build input)
     libiconv'
+    zlib
   ]
   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
   nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
 
   patches = [
     ./systemwide-man-db-conf.patch
+    # Preserve unterminated final lines in the zlib reader (man-db!25).
+    # https://gitlab.com/man-db/man-db/-/merge_requests/25
+    ./preserve-unterminated-final-lines.patch
   ];
 
   postPatch = ''
