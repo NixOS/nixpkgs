@@ -7,14 +7,16 @@
   obs-studio,
 }:
 
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "obs-teleport";
   version = "0.8.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fzwoch";
     repo = "obs-teleport";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-tGVtTVk20LqTi/dzgZUeXxTAWFh0YGho8Ch4CIfCVyM=";
   };
 
@@ -53,8 +55,8 @@ buildGoModule rec {
   meta = {
     description = "OBS Studio plugin for an open NDI-like replacement";
     homepage = "https://github.com/fzwoch/obs-teleport";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ mistyttm ];
     license = lib.licenses.gpl2Plus;
     platforms = obs-studio.meta.platforms;
   };
-}
+})
