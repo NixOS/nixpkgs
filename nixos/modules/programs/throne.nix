@@ -75,6 +75,7 @@ in
                 "org.freedesktop.resolve1.flush-caches",
                 "org.freedesktop.resolve1.revert",
                 "org.freedesktop.resolve1.set-default-route",
+                "org.freedesktop.resolve1.set-dns-over-tls",
                 "org.freedesktop.resolve1.set-dns-servers",
                 "org.freedesktop.resolve1.set-domains"
               ];
