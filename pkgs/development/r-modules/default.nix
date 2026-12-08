@@ -701,6 +701,10 @@ let
     ];
     diseq = [ pkgs.gsl ]; # for gsl-config
     diversitree = [ pkgs.gsl ]; # for gsl-config
+    doubletrs = with pkgs; [
+      cargo
+      rustc
+    ];
     drogonR = [ pkgs.pkg-config ];
     dwg2geo = with pkgs; [
       cargo
