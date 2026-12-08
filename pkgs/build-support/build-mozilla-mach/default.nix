@@ -95,6 +95,7 @@ in
   nss_esr,
   nss_esr_3_125,
   nss_latest,
+  nss_3_133,
   onnxruntime,
   pango,
   libxt,
@@ -113,8 +114,6 @@ in
   pkgsBuildBuild,
 
   # Darwin
-  apple-sdk_14,
-  apple-sdk_15,
   apple-sdk_26,
   cups,
   rsync, # used when preparing .app directory
@@ -363,10 +362,37 @@ buildStdenv.mkDerivation {
       ./153-cbindgen-0.29.4-compat.patch
     ]
     ++
-      lib.optionals (lib.versionAtLeast version "153" && lib.versionOlder apple-sdk_26.version "26.5")
+      lib.optionals
+        (
+          lib.versionAtLeast version "153"
+          && lib.versionOlder version "162"
+          && lib.versionOlder apple-sdk_26.version "26.5"
+        )
         [
           (fetchpatch {
             url = "https://github.com/mozilla-firefox/firefox/commit/aeec1ac9fb000105dac8eb7b20de817c5fc231b9.patch";
+            hash = "sha256-gF4zten+A1kgt2EMXQx77Q6vO+s26ZijgkNAJEZ+aUw=";
+            revert = true;
+            includes = [
+              "build/moz.configure/toolchain.configure"
+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
+            ];
+          })
+        ]
+    ++
+      lib.optionals (lib.versionAtLeast version "162" && lib.versionOlder apple-sdk_26.version "27.2")
+        [
+          (fetchpatch {
+            url = "https://github.com/mozilla-firefox/firefox/commit/4452f4cd3bc0bcd88449b6e8a0614a0f767ec787.patch";
+            hash = "sha256-vFDji0ynMEeVIVl6ayfP2n+zoVJzGjfd8tjPMOJne4k=";
+            revert = true;
+            includes = [
+              "build/moz.configure/toolchain.configure"
+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
+            ];
+          })
+          (fetchpatch {
+            url = "https://github.com/mozilla-firefox/firefox/commit/bf2ce77127d8d2715fa26b5d8199f637c7b2c73d.patch";
             hash = "sha256-gF4zten+A1kgt2EMXQx77Q6vO+s26ZijgkNAJEZ+aUw=";
             revert = true;
             includes = [
@@ -578,14 +604,7 @@ buildStdenv.mkDerivation {
     zip
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    (
-      if lib.versionAtLeast version "145" then
-        apple-sdk_26
-      else if lib.versionAtLeast version "138" then
-        apple-sdk_15
-      else
-        apple-sdk_14
-    )
+    apple-sdk_26
     cups
   ]
   ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (
@@ -617,8 +636,10 @@ buildStdenv.mkDerivation {
       xorgproto
       zlib
       (
-        if (lib.versionAtLeast version "154") then
+        if (lib.versionAtLeast version "162") then
           nss_latest
+        else if (lib.versionAtLeast version "154") then
+          nss_3_133
         else if (lib.versionAtLeast version "144") then
           nss_esr_3_125
         else
