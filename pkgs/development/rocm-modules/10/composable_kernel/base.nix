@@ -23,6 +23,9 @@
   dlKernels ? false,
   gpuTargets ? (
     clr.localGpuTargets or [
+      "gfx900"
+      "gfx906"
+      "gfx908"
       "gfx90a"
       "gfx942"
       "gfx950"

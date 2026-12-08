@@ -244,24 +244,24 @@ stdenv.mkDerivation (finalAttrs: {
     # All known and valid general GPU targets
     # We cannot use this for each ROCm library, as each defines their own supported targets
     # See:
-    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html?fam=instinct&gpu=amd-instinct-mi355x&os=ubuntu&gfx=gfx950
-    # https://github.com/ROCm/rocm-docs/blob/docs/10.0.0/docs/data/gpus.yaml
+    # https://github.com/ROCm/TheRock/blob/therock-10.0/SUPPORTED_GPUS.md (reference list used)
+    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html (official support)
     gpuTargets = lib.forEach [
       # "9-generic" # can handle all Vega variants
-      # "900" # MI25, Vega 56/64
+      "900" # MI25, Vega 56/64
       # "902" # Vega 8
       # "909" # Renoir Vega APU
       # "90c" # Renoir Vega APU
       # Past this point cards need their own kernels for perf despite gfx9-generic compat
-      #"906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
-      #"908" # MI100 - adds MFMA (matrix fused multiply-add) ops
+      "906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
+      "908" # MI100 - adds MFMA (matrix fused multiply-add) ops
       "90a" # MI210/MI250 - additional MFMA variants
       # "9-4-generic" - since only 942 is valid for 6.4 target it directly
       # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
       "942" # MI300A/X, MI325X
       "950" # MI350X, MI355X
       # "10-1-generic" # fine for all RDNA1 cards
-      #"1010"
+      "1010"
       # "10-3-generic"
       "1030" # W6800, various Radeon cards
       # 1100 through 1103 = RDNA3
