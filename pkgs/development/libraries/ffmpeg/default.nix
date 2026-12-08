@@ -16,8 +16,8 @@ let
     );
 
   v4 = {
-    version = "4.4.8";
-    hash = "sha256-byCiCiuwrikID6hCe0CD2KyPVUYuGmas5Zs0fd6dJRQ=";
+    version = "4.4.9";
+    hash = "sha256-wFd4T7ZShEen6qC+ncGDMXtb62XJV+GlTxriT8Y/nmQ=";
   };
 
   v6 = {
