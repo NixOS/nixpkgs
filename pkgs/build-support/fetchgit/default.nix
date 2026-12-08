@@ -109,7 +109,7 @@ lib.makeOverridable (
           # It is typically for derived fetchers to pass down additional arguments,
           # and the specified arguments have lower precedence than other mkDerivation arguments.
           derivationArgs ? { },
-        }:
+        }@args:
 
         /*
           NOTE:
@@ -203,12 +203,7 @@ lib.makeOverridable (
             rootDir
             gitConfigFile
             ;
-          leaveDotGit =
-            if leaveDotGit != null then
-              assert rootDir != "" -> !leaveDotGit;
-              leaveDotGit
-            else
-              deepClone || fetchTags;
+          leaveDotGit = if leaveDotGit != null then leaveDotGit else deepClone || fetchTags;
           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
           inherit tag;
           revCustom = rev;
@@ -266,6 +261,24 @@ lib.makeOverridable (
               };
             }
             // meta.identifiers or { };
+            problems = meta.problems or { } // {
+              ${
+                if finalAttrs.leaveDotGit && finalAttrs.rootDir != "" then
+                  "fetchgit-internal-leaveDotGit-rootDir"
+                else
+                  null
+              } =
+                {
+                  kind = "broken";
+                  message =
+                    let
+                      happenToArgs = leaveDotGit && rootDir != "";
+                      pos = if happenToArgs then lib.unsafeGetAttrPos "leaveDotGit" args else null;
+                    in
+                    "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
+                    + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
+                };
+            };
           };
 
           env = derivationArgs.env or { } // {
