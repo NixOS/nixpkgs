@@ -20,10 +20,10 @@
         sourceVersion = {
           major = "3";
           minor = "14";
-          patch = "10";
+          patch = "11";
           suffix = "";
         };
-        hash = "sha256-3kFKVxGavvUnhNiZPjQdU67WNfwrBcJgfZ+YosW3IDI=";
+        hash = "sha256-cAtlRMOdq1jc3i2TWOd6NAiZWqG/n6brURBUMv5OYzU=";
       };
     };
 
