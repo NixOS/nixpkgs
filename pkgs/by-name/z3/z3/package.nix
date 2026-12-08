@@ -178,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       thoughtpolice
       numinit
+      xiaoxiangmoe
     ];
     pkgConfigModules = [ "z3" ];
   };
