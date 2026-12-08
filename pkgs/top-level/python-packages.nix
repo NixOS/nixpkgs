@@ -12328,9 +12328,9 @@ self: super: with self; {
 
   nextdns = callPackage ../development/python-modules/nextdns { };
 
-  nexusformat = callPackage ../development/python-modules/nexusformat { };
+  nexus-rpc = callPackage ../development/python-modules/nexus-rpc { };
 
-  nexusrpc = callPackage ../development/python-modules/nexusrpc { };
+  nexusformat = callPackage ../development/python-modules/nexusformat { };
 
   nfcpy = callPackage ../development/python-modules/nfcpy { };
 

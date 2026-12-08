@@ -495,6 +495,7 @@ mapAliases {
   netbox-reorder-rack = throw "'netbox-reorder-rack' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
   netbox-routing = throw "'netbox-routing' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
   netbox-topology-views = throw "'netbox-topology-views' has been moved to the 'netboxPlugins' package set"; # Added 2026-06-13
+  nexusrpc = warnAlias "'nexusrpc' has been renamed to 'nexus-rpc'" nexus-rpc; # Added 2026-12-08
   ninja-python = throw "'ninja-python' has been renamed to/replaced by 'ninja'"; # Converted to throw 2025-10-29
   nitpick = throw "'nitpick' has been removed because it was unmaintained upstream since 2017 and using python2"; # added 2025-08-25
   nixpkgs = throw "nixpkgs has been removed as its dependency pythonix was removed"; # added 2025-07-24

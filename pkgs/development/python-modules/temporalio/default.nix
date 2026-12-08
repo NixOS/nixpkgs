@@ -11,7 +11,7 @@
   maturin,
 
   # dependencies
-  nexusrpc,
+  nexus-rpc,
   protobuf,
   types-protobuf,
   typing-extensions,
@@ -57,7 +57,7 @@ buildPythonPackage rec {
   env.PROTOC = "${lib.getExe buildPackages.protobuf}";
 
   dependencies = [
-    nexusrpc
+    nexus-rpc
     protobuf
     types-protobuf
     typing-extensions
