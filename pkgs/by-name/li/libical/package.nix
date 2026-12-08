@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     ./respect-env-tzdir.patch
 
     ./static.patch
+    ./CVE-2026-136199.patch
   ];
 
   # Using install check so we do not have to manually set GI_TYPELIB_PATH
