@@ -7262,6 +7262,28 @@ with self;
     };
   };
 
+  CryptDSAGMP = buildPerlPackage {
+    pname = "Crypt-DSA-GMP";
+    version = "0.02";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/D/DA/DANAJ/Crypt-DSA-GMP-0.02.tar.gz";
+      hash = "sha256-PQ7lesF5x38PfiV4rLD/v8OAIxQIPJ6yJuXto2YiCcU=";
+    };
+    propagatedBuildInputs = [
+      CryptRandomSeed
+      DataBuffer
+      MathBigIntGMP
+      MathPrimeUtilGMP
+    ];
+    meta = {
+      description = "DSA Signatures and Key Generation";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
+    };
+  };
+
   CryptECB = buildPerlPackage {
     pname = "Crypt-ECB";
     version = "2.22";
