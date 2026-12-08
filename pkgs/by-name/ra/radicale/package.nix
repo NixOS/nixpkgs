@@ -8,22 +8,22 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "radicale";
-  version = "3.9.2";
+  version = "3.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kozea";
     repo = "Radicale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fu9ITFgxEOc/P9PicK3OPV+UD/ZLNuv1RZbktAtggOg=";
+    hash = "sha256-wqnumb/i25CWFYi2LA7YE2phosOzESHzZge7+RAQk84=";
   };
 
   build-system = with python3.pkgs; [
     setuptools
   ];
 
-  pythonRemoveDeps = [
-    "libpass" # replaced with passlib
+  pythonRelaxDeps = [
+    "passlib"
   ];
 
   dependencies =

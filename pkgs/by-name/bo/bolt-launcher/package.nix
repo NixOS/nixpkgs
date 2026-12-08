@@ -51,14 +51,14 @@ in
 let
   bolt = stdenv.mkDerivation (finalAttrs: {
     pname = "bolt-launcher";
-    version = "0.24.0";
+    version = "0.25.1";
 
     src = fetchFromCodeberg {
       owner = "AdamCake";
       repo = "Bolt";
       tag = finalAttrs.version;
       fetchSubmodules = true;
-      hash = "sha256-z/0rurPX/Om1sXkA3pGcmmbCPk8CONV70eBHGT5nuoc=";
+      hash = "sha256-bR5m178BcEwNf2Z2L5auAYJYTX5NNDwE3RqM/YArUKU=";
     };
 
     nativeBuildInputs = [

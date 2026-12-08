@@ -30,7 +30,7 @@
 
 buildPythonPackage rec {
   pname = "weaviate-client";
-  version = "4.24.1";
+  version = "4.25.1";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -39,7 +39,7 @@ buildPythonPackage rec {
     owner = "weaviate";
     repo = "weaviate-python-client";
     tag = "v${version}";
-    hash = "sha256-llA7AJ+uVOsX5uVtJEvM1B9xcPuWWhWv2LuqII7Qq+Q=";
+    hash = "sha256-Es8nr5irM+S8VMveVAIvRqm0JaMzVbFZzX06besqtxg=";
   };
 
   pythonRelaxDeps = [
