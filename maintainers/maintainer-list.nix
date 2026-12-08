@@ -9503,6 +9503,12 @@
     githubId = 62179193;
     name = "Francesco Carmelo Capria";
   };
+  fclairamb = {
+    email = "florent@solidping.io";
+    github = "fclairamb";
+    githubId = 1743394;
+    name = "Florent Clairambault";
+  };
   fd = {
     email = "simon.menke@gmail.com";
     github = "fd";
