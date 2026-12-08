@@ -496,6 +496,7 @@ let
     JMcmprsk = [ pkgs.gsl ]; # for gsl-config
     KSgeneral = with pkgs; [ pkg-config ];
     LCMCR = [ pkgs.gsl ]; # for gsl-config
+    OdysseusPathwayModule = [ pkgs.glibcLocales ];
     PEPBVS = [ pkgs.gsl ]; # for gsl-config
     PICS = [ pkgs.gsl ];
     QF = [ pkgs.gsl ]; # for gsl-config
@@ -2329,6 +2330,12 @@ let
           --replace-fail \
           "/bin/hostname" "${lib.getBin pkgs.hostname}/bin/hostname"
       '';
+    });
+
+    OdysseusPathwayModule = old.OdysseusPathwayModule.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     OpenMx = old.OpenMx.overrideAttrs (attrs: {
