@@ -27,6 +27,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nyaterm";
   version = "2.1.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "nyakang";
