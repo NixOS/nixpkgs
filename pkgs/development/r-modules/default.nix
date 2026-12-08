@@ -910,6 +910,7 @@ let
       which
     ];
     openssl = [ pkgs.pkg-config ];
+    optedr = [ pkgs.glibcLocales ];
     orbweaver = with pkgs; [
       cargo
       rustc
@@ -2899,6 +2900,12 @@ let
         substituteInPlace configure \
           --replace-fail 'PKG_LIBS="''${PKG_LIBS_VERSIONED}"' ':'
       '';
+    });
+
+    optedr = old.optedr.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     pak = old.pak.overrideAttrs (attrs: {
