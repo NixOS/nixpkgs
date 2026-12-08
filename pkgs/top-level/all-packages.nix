@@ -1543,8 +1543,6 @@ with pkgs;
     callPackage ../applications/window-managers/hyprwm/hyprland-plugins { }
   );
 
-  intensity-normalization = with python3Packages; toPythonApplication intensity-normalization;
-
   klaus = with python3Packages; toPythonApplication klaus;
 
   lexicon = with python3Packages; toPythonApplication dns-lexicon;
