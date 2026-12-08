@@ -105,6 +105,8 @@ self: super: with self; {
 
   adguardhome = callPackage ../development/python-modules/adguardhome { };
 
+  adidnsdump = callPackage ../development/python-modules/adidnsdump { };
+
   adios2 = toPythonModule (
     pkgs.adios2.override {
       python3Packages = self;
