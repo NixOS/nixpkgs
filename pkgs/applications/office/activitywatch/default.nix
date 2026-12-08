@@ -175,6 +175,7 @@ rec {
 
     pythonRelaxDeps = [
       "desktop-notifier"
+      "rubicon-objc"
     ];
 
     pythonImportsCheck = [ "aw_notify" ];
