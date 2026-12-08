@@ -748,6 +748,10 @@ let
       cargo
       rustc
     ];
+    fereg = with pkgs; [
+      cargo
+      rustc
+    ];
     fftw = [ pkgs.pkg-config ];
     fftwtools = [ pkgs.pkg-config ];
     fieldopt = with pkgs; [
