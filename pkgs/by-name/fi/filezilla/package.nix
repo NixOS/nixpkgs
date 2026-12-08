@@ -12,7 +12,7 @@
   libfilezilla,
   libidn,
   makeBinaryWrapper,
-  nettle,
+  nettle_4,
   pkg-config,
   pugixml,
   sqlite,
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnutls
     libfilezilla
     libidn
-    nettle
+    nettle_4
     pugixml
     sqlite
     tinyxml
