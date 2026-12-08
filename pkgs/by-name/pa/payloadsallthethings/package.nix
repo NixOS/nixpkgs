@@ -4,6 +4,7 @@
   stdenvNoCC,
   python3Packages,
   yq,
+  unstableGitUpdater,
 }:
 let
   inherit (python3Packages) mkdocs mkdocs-material pymdown-extensions;
@@ -52,6 +53,8 @@ stdenvNoCC.mkDerivation {
     cp -r source/* $out/share/payloadsallthethings
     runHook postInstall
   '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     homepage = "https://github.com/swisskyrepo/PayloadsAllTheThings";
