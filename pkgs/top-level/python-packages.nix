@@ -17573,6 +17573,8 @@ self: super: with self; {
 
   python-redis-lock = callPackage ../development/python-modules/python-redis-lock { };
 
+  python-redmine = callPackage ../development/python-modules/python-redmine { };
+
   python-registry = callPackage ../development/python-modules/python-registry { };
 
   python-resize-image = callPackage ../development/python-modules/python-resize-image { };
