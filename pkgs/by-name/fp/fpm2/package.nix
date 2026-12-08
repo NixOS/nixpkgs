@@ -2,32 +2,42 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   pkg-config,
   gnupg,
   gtk3,
   libxml2,
-  intltool,
-  nettle,
+  nettle_4,
+  meson,
+  ninja,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fpm2";
-  version = "0.90.1";
+  version = "0.90.2";
 
   src = fetchurl {
     url = "https://als.regnet.cz/fpm2/download/fpm2-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-G6PF5wlEc19jtqOxBTp/10dQiFYPDO/W6v9Oyzz1lZA=";
+    hash = "sha256-hbKplr2/ZQKLkqjB187tYnh1YFYjRKP2Y5fnzYXXIDA=";
   };
 
+  patches = [
+    (fetchpatch {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-nettle-digest.patch?h=fpm2&id=ab5fb15bbfa561771e3e691ad6160796c3f629c9";
+      hash = "sha256-WcR7c8SvzD92KRPcrJDlaVR672P4AFfrtc6Lg3i4z+U=";
+    })
+  ];
+
   nativeBuildInputs = [
+    meson
     pkg-config
-    intltool
+    ninja
   ];
   buildInputs = [
     gnupg
     gtk3
     libxml2
-    nettle
+    nettle_4
   ];
 
   meta = {
