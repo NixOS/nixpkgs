@@ -8,6 +8,7 @@
   pnpm_11,
   pnpmConfigHook,
   pyprojectVersionPatchHook,
+  roboto,
   setuptools,
 }:
 
@@ -38,6 +39,31 @@ buildPythonPackage (finalAttrs: {
   };
 
   build-system = [ setuptools ];
+
+  postPatch = ''
+    # The fonts cannot be downloaded in the sandbox, so we must provide them
+    substituteInPlace vite.config.ts \
+      --replace-fail 'import webfontDownload from "vite-plugin-webfont-dl";' "" \
+      --replace-fail 'webfontDownload([
+          "https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900&display=swap",
+        ]),' ""
+
+    mkdir -p src/styles/fonts
+    for font in Thin:100 Light:300 Regular:400 Medium:500 Bold:700 Black:900; do
+      name="''${font%:*}"
+      weight="''${font#*:}"
+      cp ${roboto}/share/fonts/truetype/Roboto-$name.ttf src/styles/fonts/
+      cat >> src/styles/style.css <<EOF
+    @font-face {
+      font-family: "Roboto";
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+      src: url("./fonts/Roboto-$name.ttf") format("truetype");
+    }
+    EOF
+    done
+  '';
 
   preBuild = ''
     pnpm build
