@@ -84,7 +84,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
   installCheckPhase = ''
-    $out/bin/pappl-makeresheader --help
+    # pappl-makeresheader takes filenames, not --help.
+    printf 'PAPPL resource\n' > install-check.txt
+    "$out/bin/pappl-makeresheader" install-check.txt > install-check.h
+    printf '%s\n' \
+      '/* install-check.txt */' \
+      'static const char * const install_check_txt =' \
+      '"PAPPL resource\n"' \
+      ';' | diff -u - install-check.h
   '';
 
   enableParallelBuilding = true;
