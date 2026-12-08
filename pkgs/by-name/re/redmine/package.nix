@@ -18,7 +18,7 @@
 }:
 
 let
-  version = "7.0.3";
+  version = "7.0.4";
   rubyEnv = bundlerEnv {
     name = "redmine-env-${version}";
 
@@ -77,7 +77,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://www.redmine.org/releases/redmine-${finalAttrs.version}.tar.gz";
-    hash = "sha256-C2skwDM0Gp161Sz8+nsbyRPBkcemBPdA2GPxYkndPBU=";
+    hash = "sha256-Db5ezugPaN8nGeTEb4zJVgAMFY72CeVs3kCO3e7lM6U=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
