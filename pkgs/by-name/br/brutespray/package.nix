@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "brutespray";
-  version = "2.7.9";
+  version = "2.7.10";
 
   src = fetchFromGitHub {
     owner = "x90skysn3k";
     repo = "brutespray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Unmqn/uj0MAefb90Q4D3BHz/4PayjWxEFxj3VSdzv9Y=";
+    hash = "sha256-IDaXddoepPbSxDT7JeoJed+4oIJQXfW9QTYJXEXr2ek=";
   };
 
-  vendorHash = "sha256-4+AkzV6jUCNVyZXc8ldtHi6alhuoFXaiDLPBC+bP81U=";
+  vendorHash = "sha256-KLeACZAHf/jyEXDg2jJtQuIG8J3o5PC0bQjuITY9n6c=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
