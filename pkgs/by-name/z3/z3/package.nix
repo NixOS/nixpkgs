@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  env.PYTHONDONTWRITEBYTECODE = "1";
+
   nativeBuildInputs = [
     python3Packages.python
     cmake
@@ -58,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = lib.optionals ocamlBindings [ zarith ];
   enableParallelBuilding = true;
+
+  preConfigure = ''
+    # UNREACHABLE() and NOT_IMPLEMENTED_YET() embed __FILE__ even in release builds.
+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -ffile-prefix-map=$NIX_BUILD_TOP=/build"
+  '';
 
   postPatch = ''
     substituteInPlace z3.pc.cmake.in \
