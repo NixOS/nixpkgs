@@ -1090,7 +1090,11 @@ let
     string2path = [ pkgs.cargo ];
     stringfish = [ pkgs.pkg-config ];
     stringi = [ pkgs.pkg-config ];
-    sundialr = [ pkgs.cmake ];
+    sundialr = with pkgs; [
+      cmake
+      perl
+      which
+    ];
     survSNP = [ pkgs.gsl ]; # for gsl-config
     surveyvoi = [ pkgs.pkg-config ];
     symbolicQspray = [ pkgs.pkg-config ];
