@@ -1983,6 +1983,7 @@ let
     ];
     uqsa = [ pkgs.gsl ];
     vapour = [ pkgs.proj ];
+    variplex = [ pkgs.zlib ];
     vcfR = with pkgs; [ zlib ];
     vcfppR = with pkgs; [
       bzip2
