@@ -10,7 +10,8 @@ let
   cfg = config.services.recyclarr;
   format = pkgs.formats.yaml { };
   stateDir = "/var/lib/recyclarr";
-  configPath = "${stateDir}/config.yml";
+  configsDir = "${stateDir}/configs";
+  configPath = "${configsDir}/recyclarr.yml";
   secretsReplacement = utils.genJqSecretsReplacement {
     loadCredential = true;
   } cfg.configuration configPath;
@@ -82,6 +83,17 @@ in
 
   config = lib.mkIf cfg.enable {
 
+    assertions = [
+      {
+        assertion = lib.versionAtLeast (lib.getVersion cfg.package) "9";
+        message = ''
+          services.recyclarr supports Recyclarr 9 and later: version 9 removed the
+          `--config` option and moved configuration files into a `configs` directory.
+          Remove or update the `services.recyclarr.package` override.
+        '';
+      }
+    ];
+
     users.users = lib.mkIf (cfg.user == "recyclarr") {
       recyclarr = {
         isSystemUser = true;
@@ -98,7 +110,11 @@ in
     systemd.services.recyclarr = {
       description = "Recyclarr Service";
 
-      preStart = secretsReplacement.script;
+      preStart = ''
+        mkdir -p ${configsDir}
+
+        ${secretsReplacement.script}
+      '';
 
       serviceConfig = {
         Type = "oneshot";
@@ -109,7 +125,7 @@ in
           "RECYCLARR_CONFIG_DIR=${stateDir}"
           "RECYCLARR_DATA_DIR=${stateDir}"
         ];
-        ExecStart = "${lib.getExe cfg.package} ${cfg.command} --config ${configPath}";
+        ExecStart = "${lib.getExe cfg.package} ${cfg.command}";
         LoadCredential = secretsReplacement.credentials;
 
         ProtectSystem = "strict";
