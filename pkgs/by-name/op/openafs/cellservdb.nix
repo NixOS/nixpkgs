@@ -15,6 +15,7 @@ fetchurl {
     description = "GRAND.CENTRAL.ORG Public CellServDB";
     homepage = "https://grand.central.org/csdb.html";
     maintainers = [
+      lib.maintainers.andersk
       lib.maintainers.quentin
     ];
     # As a database, CellServDB is not copywritten.
