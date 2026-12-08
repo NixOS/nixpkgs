@@ -100,7 +100,18 @@ in
       versionSuffix = mkOption {
         internal = true;
         type = types.str;
-        default = trivial.versionSuffix;
+        default =
+          let
+            suffix = trivial.versionSuffix;
+            rev = trivial.revisionWithDefault null;
+          in
+          if (suffix == "pre-git" || lib.hasPrefix ".git." suffix) && rev != null then
+            # 12 characters is sufficient for Linux kernel with 875k commits in
+            # 2019, it should be sufficient for us too.
+            # https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
+            ".git.${lib.substring 0 12 rev}"
+          else
+            suffix;
         description = "The NixOS version suffix (e.g. `1160.f2d4ee1`).";
       };
 
