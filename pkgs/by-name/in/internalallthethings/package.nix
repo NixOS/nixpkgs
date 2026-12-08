@@ -3,6 +3,7 @@
   fetchFromGitHub,
   stdenvNoCC,
   python3Packages,
+  unstableGitUpdater,
 }:
 let
   inherit (python3Packages) mkdocs mkdocs-material;
@@ -44,6 +45,8 @@ stdenvNoCC.mkDerivation {
     cp -r * $out/share/internalallthethings
     runHook postInstall
   '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     homepage = "https://github.com/swisskyrepo/InternalAllTheThings";
