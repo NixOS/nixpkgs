@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   stdenv,
-  fetchPypi,
+  fetchFromGitHub,
 
   # build-system
   hatchling,
@@ -37,12 +37,14 @@
 
 buildPythonPackage rec {
   pname = "mocket";
-  version = "3.14.4";
+  version = "3.15.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-lfEO2gUKkVDNiX4Tz8C2kIXEVdIUmMvdefh2+lHPmtA=";
+  src = fetchFromGitHub {
+    owner = "mindflayer";
+    repo = "python-mocket";
+    tag = version;
+    hash = "sha256-gMvBOQEVCgDdxH4lMpofklBCfQJz6UqHev72olbNoKg=";
   };
 
   build-system = [ hatchling ];
