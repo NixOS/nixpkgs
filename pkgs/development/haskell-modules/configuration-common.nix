@@ -2329,6 +2329,19 @@ with haskellLib;
     '';
   }) super.crypton-x509-system;
 
+  cryptostore = enableCabalFlag "use_crypton" (
+    super.cryptostore.override {
+      asn1-encoding = self.crypton-asn1-encoding;
+      asn1-types = self.crypton-asn1-types;
+      cryptonite = self.crypton;
+      hourglass = self.time-hourglass;
+      memory = self.ram;
+      pem = self.crypton-pem;
+      x509 = self.crypton-x509;
+      x509-validation = self.crypton-x509-validation;
+    }
+  );
+
   # Likely fallout from the crypton issues
   # exception: HandshakeFailed (Error_Protocol "bad PubKeyALG_Ed448 signature for ecdhparams" DecryptError)
   tls = dontCheckIf (
