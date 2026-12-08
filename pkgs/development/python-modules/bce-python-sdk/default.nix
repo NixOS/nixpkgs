@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "0.9.76";
+  version = "0.9.84";
 in
 buildPythonPackage {
   pname = "bce-python-sdk";
@@ -19,7 +19,7 @@ buildPythonPackage {
   src = fetchPypi {
     pname = "bce_python_sdk";
     inherit version;
-    hash = "sha256-AcYwzo3L+L4FY9ZfGLUgHqrGvZVLPcd2BArsJo+Btv8=";
+    hash = "sha256-iR2LqTBq62vphLyo6BpZ38eU2FhKC5VPa68GfJxw4iY=";
   };
 
   patches = [
