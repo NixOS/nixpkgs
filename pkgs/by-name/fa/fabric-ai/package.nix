@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "fabric-ai";
-  version = "1.4.585";
+  version = "1.4.595";
 
   src = fetchFromGitHub {
     owner = "danielmiessler";
     repo = "fabric";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3fsod8rgkPoaM1HHis0U5VYoMpruW9tyGS6xG/WEq+4=";
+    hash = "sha256-2JoDdFcWoSRZoTxPl6C0M5QKPwcF4ksZfyo+Skgbbfw=";
   };
 
   vendorHash = "sha256-xOX7fpvJxVvcfgWYRhA93FyXhT2lSsPLB+/MryMqv00=";
