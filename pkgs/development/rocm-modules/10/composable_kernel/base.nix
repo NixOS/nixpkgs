@@ -111,11 +111,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-    (lib.cmakeFeature "BUILD_DEV" "OFF")
-    (lib.cmakeFeature "BUILD_MHA_LIB" "ON")
-    (lib.cmakeFeature "ROCM_PATH" "${clr}")
-    (lib.cmakeFeature "ENABLE_CLANG_CPP_CHECKS" "OFF")
-    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" "${clr}")
+    (lib.cmakeBool "BUILD_DEV" false)
+    (lib.cmakeBool "BUILD_MHA_LIB" true)
+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
+    (lib.cmakeBool "ENABLE_CLANG_CPP_CHECKS" false)
+    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" clr.outPath)
 
     # FP8 can build for 908/90a but very slow build
     # and produces unusably slow kernels that are huge
@@ -132,12 +132,12 @@ stdenv.mkDerivation (finalAttrs: {
     # per readme this is required if archs are dissimilar
     # In rocm-6.3.x not setting any arch flag worked
     # but setting dissimilar arches always failed
-    (lib.cmakeFeature "GPU_ARCHS" "${lib.concatStringsSep ";" gpuTargets}")
+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
   ]
   ++ lib.optionals (buildTests || buildExamples) [
     # Flags required for tests to build
-    (lib.cmakeFeature "GPU_TARGETS" "${lib.concatStringsSep ";" gpuTargets}")
-    (lib.cmakeFeature "MIOPEN_REQ_LIBS_ONLY" "OFF")
+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" gpuTargets))
+    (lib.cmakeBool "MIOPEN_REQ_LIBS_ONLY" false)
 
     # make sure not to build the expensive target
     (lib.cmakeBool "BUILD_MHA_LIB" false)
@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_CK_TILE_ENGINE_TESTS" true)
   ]
   ++ lib.optionals buildTests [
-    (lib.cmakeFeature "BUILD_TESTING" "ON")
+    (lib.cmakeBool "BUILD_TESTING" true)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GTEST" "googletest-src")
   ];
 

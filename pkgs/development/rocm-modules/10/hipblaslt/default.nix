@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.CXX = compiler;
   env.CFLAGS = cFlags;
   env.CXXFLAGS = cFlags;
-  env.ROCM_PATH = "${clr}";
+  env.ROCM_PATH = clr.outPath;
   env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
   env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
   env.LD_PRELOAD = "${jemalloc}/lib/libjemalloc.so";

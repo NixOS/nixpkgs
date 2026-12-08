@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
     (lib.cmakeFeature "ROCM_VERSION" rocm-core.ROCM_LIBPATCH_VERSION)
-    (lib.cmakeFeature "ROCM_PATH" "${rocm-path}")
+    (lib.cmakeFeature "ROCM_PATH" rocm-path.outPath)
     (lib.cmakeBool "USE_IPC" true)
     (lib.cmakeBool "USE_RO" useReverseOffload)
     (lib.cmakeBool "USE_SINGLE_NODE" (!useMpi))

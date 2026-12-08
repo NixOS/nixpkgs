@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.CXXFLAGS = "-I${util-linuxMinimal.dev}/include";
   cmakeFlags = [
-    (lib.cmakeFeature "ROCM_PATH" "${clr}")
+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
   ];
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };

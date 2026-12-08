@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   env = lib.optionalAttrs buildTests {
     # fix missing includes in tests
-    ROCM_PATH = "${clr}";
+    ROCM_PATH = clr.outPath;
     CFLAGS = "-isystem ${clr}/include";
     CXXFLAGS = "-isystem ${clr}/include";
   };
@@ -88,17 +88,17 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
     # use system lapack
-    (lib.cmakeFeature "HIPSOLVER_INTERNAL_LAPACK_BUILD" "OFF")
-    (lib.cmakeFeature "HIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG" "OFF")
+    (lib.cmakeBool "HIPSOLVER_INTERNAL_LAPACK_BUILD" false)
+    (lib.cmakeBool "HIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG" false)
   ]
   ++ lib.optionals buildTests [
-    (lib.cmakeFeature "BUILD_CLIENTS_TESTS" "ON")
+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" true)
   ]
   ++ lib.optionals buildBenchmarks [
-    (lib.cmakeFeature "BUILD_CLIENTS_BENCHMARKS" "ON")
+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" true)
   ]
   ++ lib.optionals buildSamples [
-    (lib.cmakeFeature "BUILD_CLIENTS_SAMPLES" "ON")
+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" true)
   ];
 
   postInstall =

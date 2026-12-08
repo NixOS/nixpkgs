@@ -79,7 +79,7 @@ buildPythonPackage (finalAttrs: {
 
   env = {
     dontCheckPythonMetadata = true;
-    ROCM_PATH = "${clr}";
+    ROCM_PATH = clr.outPath;
   };
 
   pythonImportsCheck = [ "Tensile" ];
