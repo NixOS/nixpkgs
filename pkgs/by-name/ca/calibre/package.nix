@@ -86,6 +86,7 @@ let
     maintainers = with lib.maintainers; [
       pSub
       sempiternal-aurora
+      debtquity
     ];
     platforms = lib.platforms.unix;
   };
