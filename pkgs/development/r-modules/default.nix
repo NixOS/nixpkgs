@@ -686,6 +686,10 @@ let
       pkgs.which
       pkgs.cmake
     ];
+    cvxoptdes = with pkgs; [
+      cmake
+      which
+    ];
     data_table = [ pkgs.pkg-config ];
     datasusr = with pkgs; [
       cargo
