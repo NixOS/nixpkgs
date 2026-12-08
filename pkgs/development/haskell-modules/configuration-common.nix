@@ -1199,7 +1199,25 @@ with haskellLib;
   require = doJailbreak super.require;
 
   # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
-  jwt = dontCheck super.jwt;
+  jwt =
+    lib.pipe
+      (super.jwt.override {
+        cryptonite = self.crypton;
+        memory = self.ram;
+        x509 = self.crypton-x509;
+        x509-store = self.crypton-x509-store;
+      })
+      [
+        dontCheck
+        (appendPatch (fetchpatch {
+          name = "jwt-cryptostore-0.6.patch";
+          url = "https://github.com/puffnfresh/haskell-jwt/commit/5da5810a7fb8c45a3d0d275969282a0392d55969.patch";
+          includes = [ "jwt.cabal" ];
+          hash = "sha256-TyHW71AZuqrAiitNWdsxsfpQdVH6//JWe9ASajJmkFI=";
+        }))
+        (enableCabalFlag "use_crypton")
+        (enableCabalFlag "use_ram")
+      ];
 
   # 2024-03-10: Getting the test suite to run requires a correctly crafted GHC_ENVIRONMENT variable.
   graphql-client = dontCheck super.graphql-client;
