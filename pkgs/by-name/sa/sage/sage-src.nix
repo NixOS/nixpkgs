@@ -93,6 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/sagemath/sage/issues/32187
     # https://github.com/sagemath/sage/issues/37248
     ./patches/bad-perm_gps-tests.patch
+
+    # https://github.com/sagemath/sage/issues/35715
+    # Part of https://github.com/sagemath/sage/pull/43300/, but not merged yet
+    ./patches/lower-karatsuba-mult-degree.patch
   ];
 
   # Patches needed because of package updates. We could just pin the versions of
