@@ -25,7 +25,8 @@
 }:
 
 let
-  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+  inherit (stdenv.hostPlatform.parsed) cpu kernel;
+  platform = "${cpu.name}-unknown-${kernel.name}";
 in
 stdenv.mkDerivation {
   pname = "ghc";
@@ -38,12 +39,22 @@ stdenv.mkDerivation {
     ./execvpe-glibc.patch
     (replaceVars ./rts-package-conf.patch { gmp = lib.getLib gmp; })
     ./fptools-make-errors.patch
+    # Haskell source that clang preprocesses as GNU cpp does, and C that it
+    # compiles
+    ./clang-cpp.patch
+    ./lndir-varargs.patch
   ]
   # 6.2.2 predates AArch64 and RISC-V: its configure entries and the runtime's
   # heap address
   ++ lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64) [
     ./configure-aarch64-riscv64.patch
     ./rts-heap-base-aarch64-riscv64.patch
+  ]
+  # and knows FreeBSD only on Alpha and i386, and FreeBSD's mmap moves the
+  # runtime's heap address
+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+    ./configure-x86_64-freebsd.patch
+    ./rts-mmap-exact-freebsd.patch
   ];
 
   # The chain's runtime patches come first
@@ -68,10 +79,11 @@ stdenv.mkDerivation {
 
   env = boot.nonPie;
 
-  # The installed compiler runs gcc by the path given here
+  # The installed compiler runs the C compiler by the path given here.  On
+  # FreeBSD, lib.getExe stdenv.cc names a program the wrapper does not have.
   configureFlags = [
     "--with-ghc=${lib.getExe boot}"
-    "--with-gcc=${lib.getExe stdenv.cc}"
+    "--with-gcc=${stdenv.cc}/bin/cc"
     "--host=${platform}"
     "--build=${platform}"
     "--target=${platform}"
@@ -83,7 +95,7 @@ stdenv.mkDerivation {
   '';
 
   preBuild = ''
-    ulimit -s unlimited
+    ulimit -s hard
   '';
 
   doInstallCheck = true;

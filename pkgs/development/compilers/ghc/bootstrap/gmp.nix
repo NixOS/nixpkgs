@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-h7Vl6JqaaE/k6+7duDmdziWZ+ckEmFTKjA373qDiGRI=";
   };
 
+  patches = [ ./gmp-t-sqrlo-scratch.patch ];
+
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -25,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   # The K&R test programs of a 2016 configure fail under C23
   env.CFLAGS = "-O2 -std=gnu11";
+
+  # The build platform from Nixpkgs rather than from GMP's config.guess, which
+  # probes the build machine's CPU and on FreeBSD runs /usr/bin/uname, absent
+  # in the sandbox
+  configurePlatforms = [
+    "build"
+    "host"
+  ];
 
   configureFlags = [
     # Generic C, so the result does not depend on the build machine's CPU

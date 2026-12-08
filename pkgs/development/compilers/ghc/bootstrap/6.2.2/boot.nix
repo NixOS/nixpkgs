@@ -57,7 +57,7 @@ stdenv.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    ulimit -s unlimited
+    ulimit -s hard
     ghc() { ${lib.getExe stage3} -B${stage3}/topdir -v1 "$@"; }
     mkdir ghc-pkg-obj parsec-obj parsec-hi
     ghc --make -cpp -DPKG_TOOL -DWANT_PRETTY -O -I${ghcPkgSrc} -i${ghcPkgSrc} \

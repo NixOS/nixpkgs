@@ -19,7 +19,8 @@
 }:
 
 let
-  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+  inherit (stdenv.hostPlatform.parsed) cpu kernel;
+  platform = "${cpu.name}-unknown-${kernel.name}";
 
   src = fetchurl {
     url = "https://downloads.haskell.org/~ghc/6.2.2/ghc-6.2.2-src.tar.bz2";
@@ -90,10 +91,16 @@ let
     version = "6.2.2";
     inherit src;
 
-    # 6.2.2's configure predates AArch64 and RISC-V
-    patches = lib.optional (
+    # Haskell source that clang preprocesses as GNU cpp does.  6.2.2's
+    # configure predates AArch64 and RISC-V, and knows FreeBSD only on Alpha
+    # and i386.
+    patches = [
+      ./clang-cpp.patch
+    ]
+    ++ lib.optional (
       stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
-    ) ./configure-aarch64-riscv64.patch;
+    ) ./configure-aarch64-riscv64.patch
+    ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
 
     prePatch = ''
       appendToVar patches ${chainFiles}/patches/*.patch
@@ -114,15 +121,17 @@ let
       runHook postConfigure
     '';
 
-    # -no-pie: a PIE linked with unresolved symbols ignored has text relocations
-    # that the loader refuses
+    # -std=gnu89 for the 2004 C, as in the rest of the chain: under C99
+    # semantics the extern inline functions of Stg.h's headers, deRefStablePtr
+    # and GMP's, get external definitions that refer to the runtime and to GMP,
+    # which the generators do not link
     buildPhase = ''
       runHook preBuild
 
       for header in DerivedConstants:mkDerivedConstants NativeDefs:mkNativeHdr; do
         generator=''${header#*:}
-        cc -O2 -w -no-pie -include stdio.h -DNO_REGS -DUSE_MINIINTERPRETER -Ighc/includes \
-          -Wl,--unresolved-symbols=ignore-all "ghc/includes/$generator.c" -o "$generator"
+        cc -std=gnu89 -O2 -w -include stdio.h -DNO_REGS -DUSE_MINIINTERPRETER -Ighc/includes \
+          "ghc/includes/$generator.c" -o "$generator"
         "./$generator" > "ghc/includes/''${header%:*}.h"
         rm "$generator"
       done

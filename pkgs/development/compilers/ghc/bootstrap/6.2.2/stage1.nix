@@ -42,7 +42,7 @@ stdenv.mkDerivation {
     for dir in "$compilerDir"/*/; do searchPath="$searchPath -i''${dir%/}"; done
     searchPath="$searchPath -i$compilerDir -I$compilerDir -I${tree}/ghc/includes"
 
-    ulimit -s unlimited
+    ulimit -s hard
     mhs +RTS -K32M -RTS -XCPP $cppDefines -DOMIT_NATIVE_CODEGEN $searchPath Main -oghc.comb
     python3 ${chainFiles}/stage1/comb2c.py ghc.comb ghc-data.c
 

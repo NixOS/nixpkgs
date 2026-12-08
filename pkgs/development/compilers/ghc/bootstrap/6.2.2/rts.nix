@@ -48,10 +48,13 @@ stdenv.mkDerivation {
     runHook postUnpack
   '';
 
-  # The heap address of the chain's runtime patches on aarch64 and riscv64 too
-  patches = lib.optional (
-    stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
-  ) ./rts-heap-base-aarch64-riscv64.patch;
+  patches =
+    # The heap address of the chain's runtime patches on aarch64 and riscv64 too
+    lib.optional (
+      stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
+    ) ./rts-heap-base-aarch64-riscv64.patch
+    # and the heap at that address on FreeBSD, where mmap moves the hint
+    ++ lib.optional stdenv.hostPlatform.isFreeBSD ./rts-mmap-exact-freebsd.patch;
 
   # The chain's runtime patches come first
   prePatch = ''

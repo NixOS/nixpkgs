@@ -130,7 +130,7 @@ stdenv.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    ulimit -s unlimited
+    ulimit -s hard
     ${lib.getExe tree.genprimopcode} --make-haskell-wrappers \
       < ${tree}/ghc/compiler/prelude/primops.txt > GHC/PrimopWrappers.hs
     # HsBase.h has K&R definitions

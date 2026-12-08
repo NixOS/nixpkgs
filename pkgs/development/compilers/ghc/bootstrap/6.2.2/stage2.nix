@@ -2,7 +2,8 @@
 # compiler.
 #
 # The source is the pristine tarball, not the patched tree, plus the parsers,
-# primop tables, main/Config.hs and ghc/includes the tree regenerated.
+# primop tables, main/Config.hs and ghc/includes the tree regenerated, and
+# clang-cpp.patch, as for the tree.
 # Lexer.hs stays the shipped alex output, whose Addr# tables a native GHC reads.
 #
 # Stage 1 compiles the modules one by one in dependency order, all with
@@ -39,6 +40,7 @@ let
         tar xjf ${tree.src} -C "$out" --strip-components=1 \
           ghc-6.2.2/ghc ghc-6.2.2/mk ghc-6.2.2/libraries/base ghc-6.2.2/libraries/haskell98
         chmod -R u+w "$out"
+        patch -d "$out" -p1 < ${./clang-cpp.patch}
         compilerDir="$out/ghc/compiler"
         cp -r --no-preserve=mode ${tree.parsers}/. "$compilerDir/"
         cp ${tree.primops}/primops.txt "$compilerDir/prelude/"
@@ -91,7 +93,7 @@ let
     buildPhase = ''
       runHook preBuild
 
-      ulimit -s unlimited
+      ulimit -s hard
       # Dependency order, from the modules' imports of each other
       for file in *.hs; do
         module=''${file%.hs}
@@ -149,7 +151,7 @@ let
       buildPhase = ''
         runHook preBuild
 
-        ulimit -s unlimited
+        ulimit -s hard
         # The output directories, with the .hi-boot files beside the .hi files
         importDirs=
         for dir in $(cut -f2 ${order} | sed 's|/[^/]*$||' | sort -u); do
@@ -221,7 +223,7 @@ let
       buildPhase = ''
         runHook preBuild
 
-        ulimit -s unlimited
+        ulimit -s hard
         cflags="-std=gnu89 -O -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER -D__GLASGOW_HASKELL__=602
                 -Ighc/includes -Ighc/compiler/parser -Ighc/compiler -Ilibraries/base/include"
         mkdir obj bin

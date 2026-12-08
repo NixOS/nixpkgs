@@ -1,0 +1,23 @@
+lndir's message functions with the variadic prototypes of X11's original.
+GHC's copy of lndir.c does not include X11's Xfuncproto.h, which defines
+NeedVarargsPrototypes for an ANSI C compiler, so msg() and quit() are defined
+in K&R style with int arguments.  clang rejects the calls that pass them
+strings ("incompatible pointer to integer conversion", an error by default
+since clang 15), and so fails the build on FreeBSD; gcc accepts them under
+-fpermissive.
+
+--- a/glafp-utils/lndir/lndir.c
++++ b/glafp-utils/lndir/lndir.c
+@@ -73,6 +73,12 @@
+ #include <sys/cygwin.h>
+ #endif
+ 
++/* As X11's Xfuncproto.h, which this copy does not include, defines it for
++   an ANSI C compiler */
++#ifndef NeedVarargsPrototypes
++#define NeedVarargsPrototypes 1
++#endif
++
+ #if NeedVarargsPrototypes
+ #include <stdarg.h>
+ #endif
