@@ -662,6 +662,10 @@ let
       cargo
       rustc
     ];
+    ceres = with pkgs; [
+      cmake
+      which
+    ];
     chebpol = [ pkgs.pkg-config ];
     churon = with pkgs; [
       cargo
