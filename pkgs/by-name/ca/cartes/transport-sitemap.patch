@@ -1,0 +1,25 @@
+--- a/app/transport/sitemap.ts
++++ b/app/transport/sitemap.ts
+@@ -6,12 +6,18 @@
+ // Sitemap dédié aux transports : les pages réseau (?reseau=) et les vues
+ // ligne (?reseau=&ligne=), triées par URL. Séparé du sitemap racine pour
+ // garder /sitemap.xml léger ; le racine référence ce fichier.
+-export const revalidate = 3600
++export const dynamic = 'force-dynamic'
+ 
+ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+-	const agenciesRequest = await fetch(gtfsServerUrl + '/agencyAttributes', {
+-		next: { revalidate: 86400 },
+-	})
++	let agenciesRequest
++	try {
++		agenciesRequest = await fetch(gtfsServerUrl + '/agencyAttributes', {
++			next: { revalidate: 86400 },
++		})
++	} catch (e) {
++		console.error('Transport sitemap: agencyAttributes fetch failed', e)
++		return []
++	}
+ 	if (!agenciesRequest.ok) {
+ 		console.error(
+ 			'Transport sitemap: agencyAttributes failed, status',

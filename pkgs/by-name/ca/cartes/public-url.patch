@@ -1,0 +1,13 @@
+--- a/app/serverUrls.ts
++++ b/app/serverUrls.ts
+@@ -91,6 +91,10 @@
+ 
+ //function to calculate the URL of the server at which retrieve icons, fonts, glyphs, etc
+ export const getFetchUrlBase = () => {
++	const publicUrl = process.env.CARTES_PUBLIC_URL
++	if (publicUrl) return publicUrl
++
++	if (typeof window !== 'undefined') return window.location.origin
+ 	// In dev, this function will return localhost (devHostname)
+ 	// If you need something else (test on mobile, server on another computer, ...)
+ 	// you can force the url of the server by uncommenting this line

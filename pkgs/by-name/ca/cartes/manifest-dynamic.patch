@@ -1,0 +1,11 @@
+--- a/app/manifest.ts
++++ b/app/manifest.ts
+@@ -1,6 +1,8 @@
+ import { MetadataRoute } from 'next'
+ import { getFetchUrlBase } from './serverUrls'
+ 
++export const dynamic = 'force-dynamic'
++
+ // TODO: should we i18n the manifest?
+ export default function manifest(): MetadataRoute.Manifest {
+ 	return {
