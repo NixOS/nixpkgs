@@ -397,7 +397,7 @@ stdenv.mkDerivation (finalAttrs: {
     # errors.
     ./virtualenv-permissions.patch
   ]
-  ++ optionals (pythonAtLeast "3.13") [
+  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.15") [
     ./3.13/virtualenv-permissions.patch
   ]
   ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
