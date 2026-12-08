@@ -32953,6 +32953,12 @@
     githubId = 59499552;
     name = "Trayambak Rai";
   };
+  xujinhua = {
+    email = "jinhua.xu@zju.edu.cn";
+    github = "Xu-jinhua";
+    githubId = 28753193;
+    name = "Jinhua Xu";
+  };
   xurei = {
     email = "olivier.bourdoux@gmail.com";
     github = "xurei";
