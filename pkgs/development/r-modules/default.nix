@@ -2742,6 +2742,10 @@ let
     dbarts = old.dbarts.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
 
     exifr = old.exifr.overrideAttrs (attrs: {
+      propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
+        pkgs.perl
+        pkgs.exiftool
+      ];
       postPatch = ''
         for f in .onLoad .onAttach ; do
           substituteInPlace R/load_hook.R \
