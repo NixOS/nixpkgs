@@ -100,8 +100,8 @@ rec {
   thunderbird-153 = common {
     applicationName = "Thunderbird ESR";
 
-    version = "153.7.0esr";
-    sha512 = "fb963b005cfb255c607acab81762d385a0768dff2c09ce3f373f6d7f6fd04c3448bfe526aef1f772775f2a779e5d85457ec9989316fd6d82e7a620621429bef3";
+    version = "153.9.0esr";
+    sha512 = "906f3718a42eadfc6df609064bef6df3e5cde730295ef97594d83951d6579a5698e5e86b4fc09584b827a5d214ef6055bc505dd59be47999801f24becaa14568";
 
     updateScript = callPackage ./update.nix {
       attrPath = "thunderbirdPackages.thunderbird-153";
