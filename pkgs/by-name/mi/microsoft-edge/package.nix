@@ -186,11 +186,11 @@ let
 
   linux = stdenvNoCC.mkDerivation (finalAttrs: {
     inherit pname meta;
-    version = "157.0.4341.46";
+    version = "158.0.4370.61";
 
     src = fetchurl {
       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
-      hash = "sha256-siWFUA5tA2bZWcwQz1hk/BooUkuiseuX6tPrfuNRtho=";
+      hash = "sha256-K06cdvv0Ax2YFBGTkSdjo9+df1qoL+jBoQ8/WOGWjt8=";
     };
 
     # With strictDeps on, some shebangs were not being patched correctly
@@ -296,12 +296,12 @@ let
 
   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
     inherit pname meta;
-    version = "157.0.4341.46";
-    uuid = "cc6974cc-a34f-42a9-b599-b63727d33cb1";
+    version = "158.0.4370.61";
+    uuid = "982946aa-7f5f-4124-a957-c84b783c0f64";
 
     src = fetchurl {
       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
-      hash = "sha256-sPMGCtmVNpIuiI5882yWLaFJSdsR9pdfjbU7Tj5jvNE=";
+      hash = "sha256-1YWCyEgxhIRal0JJmscvyIKmOSAUca1WliWEvlaeNlE=";
     };
 
     dontPatch = true;

@@ -21,7 +21,7 @@
   python3,
   pugixml,
   protobuf_33,
-  llvm,
+  llvm_22,
   cubeb,
   opencv,
   enableDiscordRpc ? false,
@@ -49,19 +49,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rpcs3";
-  version = "0.0.43-unstable-2026-10-23";
+  version = "0.0.43-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "RPCS3";
     repo = "rpcs3";
-    rev = "1f2e2eb953eb87c548f317b16c68850ab9e4b9e1";
+    rev = "0ca5eb0efe50ec4e8aa07892ab86d57842246eb4";
     postCheckout = ''
       cd $out/3rdparty
       git submodule update --init \
         fusion/fusion asmjit/asmjit yaml-cpp/yaml-cpp SoundTouch/soundtouch stblib/stb \
         feralinteractive/feralinteractive wolfssl/wolfssl
     '';
-    hash = "sha256-aHLAap3HPQcuUyKB/AyFEOtjW8r1gEKEjsJlNQ+XUIU=";
+    hash = "sha256-kYgtZlhtC8VhNU+y/RDuaBOaPl4zewgFQd9IzsC5sqA=";
   };
 
   passthru.updateScript = nix-update-script {
@@ -135,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
     pugixml
     sdl3
     protobuf_33
-    llvm
+    llvm_22
     libsm
     opencv.cxxdev
     cubeb

@@ -19,16 +19,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart-migrate" + lib.optionalString withEnterprise "-${variant}";
-  version = "1.0.8";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "stalwart-migrate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EWMrRE41RsDeFCS9cpmqRRNWqGYYd5gqXD5WPKaoUHk=";
+    hash = "sha256-T2i50ExWmafbBa5yHbH1B3kX7ijsDmqtJfTt2JumTt0=";
   };
 
-  cargoHash = "sha256-OL4wSnAnDmuqVY2Nx9Oa1XqCP1twLDNEMeOx7mVrKfM=";
+  cargoHash = "sha256-ri8RSBoS3fYHJ5cGdfUQMjUf7PXYJz+/NThpEjsA/rY=";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -72,6 +72,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoTestFlags = finalAttrs.cargoBuildFlags;
+
+  checkFlags = map (test: "--skip=${test}") [
+    # flaky test, may fail due to:
+    #  thread 'write_slots_bound_the_account_split' (348591) panicked at crates/migrate/tests/orchestrator.rs:1620:5:
+    #  peak 1
+    "write_slots_bound_the_account_split"
+  ];
 
   nativeInstallCheckInputs = [
     versionCheckHook

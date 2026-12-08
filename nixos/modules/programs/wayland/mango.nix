@@ -28,9 +28,8 @@ in
     # Necessary Wayland plumbing
     xdg.portal = {
       enable = true;
-
+      wlr.enable = true;
       extraPortals = with pkgs; [
-        xdg-desktop-portal-wlr
         xdg-desktop-portal-gtk
       ];
 
@@ -48,9 +47,10 @@ in
       };
     };
 
-    meta.maintainers = with lib.maintainers; [ yvnth ];
-
     # Set up the session for Display Managers (GDM, SDDM, etc.)
     services.displayManager.sessionPackages = [ cfg.package ];
   };
+  meta.maintainers = with lib.maintainers; [
+    rysieko
+  ];
 }

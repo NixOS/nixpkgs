@@ -12,13 +12,13 @@
 buildHomeAssistantComponent rec {
   owner = "bcpearce";
   domain = "gtfs_realtime";
-  version = "0.4.11";
+  version = "0.4.12";
 
   src = fetchFromGitHub {
     owner = "bcpearce";
     repo = "homeassistant-gtfs-realtime";
     tag = version;
-    hash = "sha256-MQ7mHYsNkYARIpBSeqnBRh/fT3huvj7nCtCmPY5Kh2A=";
+    hash = "sha256-mIiu8uaFpEQEPGrRT2ykWe+Rj5NoDkN6OhbBEpWjsRg=";
   };
 
   dependencies = [ gtfs-station-stop ];

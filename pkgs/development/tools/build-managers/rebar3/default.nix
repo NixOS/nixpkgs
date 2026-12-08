@@ -21,7 +21,7 @@ let
   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchgit fetchHex; };
   rebar3 = stdenv.mkDerivation (finalAttrs: {
     pname = "rebar3";
-    version = "3.28.0";
+    version = "3.28.1";
 
     __structuredAttrs = true;
     strictDeps = true;
@@ -32,7 +32,7 @@ let
       owner = "erlang";
       repo = "rebar3";
       tag = finalAttrs.version;
-      sha256 = "bhNpZNBYVnM/81EERADvzUGkN9jIR7wPv/kXCC5tWO8=";
+      sha256 = "YQ1bkwddWuCbIJf8AAOpv44X431UgMtxzQQL6N71x9o=";
     };
 
     nativeBuildInputs = [

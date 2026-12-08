@@ -1533,6 +1533,33 @@ with self;
     };
   };
 
+  AuthCAS = buildPerlPackage {
+    pname = "AuthCAS";
+    version = "1.7";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/O/OS/OSALAUN/AuthCAS-1.7.tar.gz";
+      hash = "sha256-IiLrh2ZCk5I45z0X9UIRFhc78/y8TTqPnMVSCw8qL1c=";
+    };
+    propagatedBuildInputs = [
+      IOSocketSSL
+      LWP
+    ];
+    checkInputs = [
+      TestPod
+      TestPodCoverage
+    ];
+    strictDeps = true;
+    __structuredAttrs = true;
+    meta = {
+      homepage = "https://sourcesup.renater.fr/projects/perlcas/";
+      description = "Client library for JA-SIG CAS 2.0 authentication server";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
+    };
+  };
+
   ArchiveLibarchive = buildPerlPackage {
     pname = "Archive-Libarchive";
     version = "0.09";
@@ -1843,6 +1870,33 @@ with self;
         gpl1Plus
       ];
       mainProgram = "crc32";
+    };
+  };
+
+  ArchiveZipSimpleZip = buildPerlPackage {
+    pname = "Archive-Zip-SimpleZip";
+    version = "1.002";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/P/PM/PMQS/Archive-Zip-SimpleZip-1.002.tar.gz";
+      hash = "sha256-dPPy4zbEtSl3U5i70OmrP0ACCzcwtc5th6wNq6umr2Q=";
+    };
+    propagatedBuildInputs = [
+      IOCompress
+    ];
+    checkInputs = [
+      TestPod
+      TestCPANMeta
+      TestCPANMetaJSON
+    ];
+    strictDeps = true;
+    __structuredAttrs = true;
+    meta = {
+      homepage = "https://github.com/pmqs/Archive-Zip-SimpleZip";
+      description = "Read and Write Zip Archives";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
     };
   };
 
@@ -2700,13 +2754,13 @@ with self;
       # Fix out of memory error on Perl 5.19.4 and later.
       ../development/perl-modules/boost-geometry-utils-fix-oom.patch
     ];
-    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-      # Clang on Darwin defaults to a newer C++ mode where the old bundled Boost
-      # headers no longer compile.
+    postPatch = ''
+      # The old bundled Boost headers do not compile in newer default C++ modes.
       substituteInPlace Build.PL \
         --replace-fail "extra_compiler_flags => [qw(-DHAS_BOOL)]" \
           "extra_compiler_flags => [qw(-DHAS_BOOL -std=c++14)]"
-
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
       # Avoid Boost.MPL enum wrappers that modern Clang rejects as out-of-range
       # enum constant expressions.
       substituteInPlace src/boost/numeric/conversion/detail/int_float_mixture.hpp \
@@ -3756,10 +3810,10 @@ with self;
 
   CatalystPluginAuthentication = buildPerlPackage {
     pname = "Catalyst-Plugin-Authentication";
-    version = "0.10_027";
+    version = "0.10029";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/E/ET/ETHER/Catalyst-Plugin-Authentication-0.10_027.tar.gz";
-      hash = "sha256-XSnccFKKKnFGYChaHjQh8VSur4hNCXjVPyR6pKugq6w=";
+      url = "mirror://cpan/authors/id/E/ET/ETHER/Catalyst-Plugin-Authentication-0.10029.tar.gz";
+      hash = "sha256-HIxxXmLzSngayCBgvkdmv8MclbsnCeeg7+RpgPL5l7I=";
     };
     buildInputs = [
       TestException
@@ -6409,10 +6463,10 @@ with self;
 
   ConvertASN1 = buildPerlPackage {
     pname = "Convert-ASN1";
-    version = "0.34";
+    version = "0.37";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Convert-ASN1-0.34.tar.gz";
-      hash = "sha256-pijXydOQVo+3Y1mXX6A/YmzlfxDcF5gOjjWH13E+Tuc=";
+      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Convert-ASN1-0.37.tar.gz";
+      hash = "sha256-ASuQu7kx4Ek0ChFNvFEPhFMJ2cp2zGxPrXUdMXtL8Po=";
     };
     meta = {
       description = "ASN.1 Encode/Decode library";
@@ -7311,10 +7365,10 @@ with self;
 
   CryptJWT = buildPerlPackage {
     pname = "Crypt-JWT";
-    version = "0.035";
+    version = "0.038";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MI/MIK/Crypt-JWT-0.035.tar.gz";
-      hash = "sha256-XPvVX63DrtNtZ0/AU6zoZ7XT4aTOiiDPu3wmef3wlkE=";
+      url = "mirror://cpan/authors/id/M/MI/MIK/Crypt-JWT-0.038.tar.gz";
+      hash = "sha256-Fg5k4mz86BVWufN22rRTX/Che4D0TR/+P0GXenhcUcM=";
     };
     propagatedBuildInputs = [
       CryptX
@@ -7331,12 +7385,12 @@ with self;
 
   CryptPassphrase = buildPerlPackage {
     pname = "Crypt-Passphrase";
-    version = "0.016";
+    version = "0.024";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-0.016.tar.gz";
-      hash = "sha256-TOtPi1SsM/PYHJq0euTPoejDbzhJ76ghcDycMH46T8c=";
+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-0.024.tar.gz";
+      hash = "sha256-bPnN+2m+Y4KHS9A96RliPtpf1k+jpPUoeCRElzh67Qg=";
     };
-    propagatedBuildInputs = [ CryptURandom ];
+    propagatedBuildInputs = [ CryptSysRandom ];
     meta = {
       description = "Module for managing passwords in a cryptographically agile manner";
       license = with lib.licenses; [
@@ -7502,6 +7556,11 @@ with self;
       url = "mirror://cpan/authors/id/D/DA/DANAJ/Crypt-Random-TESHA2-0.01.tar.gz";
       hash = "sha256-oJErQsUr4XPaUo1VJ+QNlnMkvASseNn8LdyR/xb+ljM=";
     };
+    postInstall = ''
+      # The value should be '1.00' in the distribution as per the comment in Config.pm
+      # This also fixes reproducibility
+      sed -i 's/my $_entropy_per_byte =.*/my $_entropy_per_byte = 1.00;/' $(find $out -name Config.pm)
+    '';
     meta = {
       description = "Random numbers using timer/schedule entropy, aka userspace voodoo entropy";
       homepage = "https://github.com/danaj/Crypt-Random-TESHA2";
@@ -7659,6 +7718,40 @@ with self;
         gpl1Plus
       ];
       maintainers = [ maintainers.sgo ];
+    };
+  };
+
+  CryptSMIME = buildPerlPackage {
+    pname = "Crypt-SMIME";
+    version = "0.34";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/M/MI/MIKAGE/Crypt-SMIME-0.34.tar.gz";
+      hash = "sha256-o0DqZpNW9KAGCMbR7xQcEM4Q3OAjLpdv6Nt58W/W5TU=";
+    };
+    nativeBuildInputs = [
+      ExtUtilsCChecker
+      ExtUtilsPkgConfig
+      buildPackages.pkg-config
+    ];
+    buildInputs = [
+      pkgs.openssl
+    ];
+    checkInputs = [
+      TaintUtil
+      TestException
+      TestPod
+      TestPodCoverage
+      TestTaint
+    ];
+    strictDeps = true;
+    __structuredAttrs = true;
+    meta = {
+      description = "S/MIME message signing, verification, encryption and decryption";
+      homepage = "https://metacpan.org/pod/Crypt::SMIME";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
     };
   };
 
@@ -11949,10 +12042,10 @@ with self;
 
   EmailAddressXS = buildPerlPackage {
     pname = "Email-Address-XS";
-    version = "1.05";
+    version = "1.06";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PA/PALI/Email-Address-XS-1.05.tar.gz";
-      hash = "sha256-FRC38Q1nIBA3zVDSLJ1rJu7KVe3tpM20a7yiflmk6hY=";
+      url = "mirror://cpan/authors/id/P/PA/PALI/Email-Address-XS-1.06.tar.gz";
+      hash = "sha256-2N4U+lIrt0Z3gmFhFCZHgYdoMtvwR9448uAk7i45ar4=";
     };
     meta = {
       description = "Parse and format RFC 5322 email addresses and groups";
@@ -14650,7 +14743,7 @@ with self;
       TryTiny
       WebScraper
       XMLLibXML
-      libwwwperl
+      LWP
     ];
     meta = {
       homepage = "https://finance-quote.sourceforge.net/";
@@ -14798,11 +14891,17 @@ with self;
 
   Furl = buildPerlModule {
     pname = "Furl";
-    version = "3.14";
+    version = "3.15";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SY/SYOHEX/Furl-3.14.tar.gz";
-      hash = "sha256-Nd29iIDXHxniAkM+F2H9EXc4XmML9QaFvEi2t6y4V7k=";
+      url = "mirror://cpan/authors/id/S/SY/SYOHEX/Furl-3.15.tar.gz";
+      hash = "sha256-3HfJVVkzaza7gjjfwQ1A3YEfxjwwbzM7g/AXmwOIrjE=";
     };
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/tokuhirom/Furl/commit/aefd962428988265f687cea45511ad4942134cd9.patch";
+        hash = "sha256-wOO3b+V800wI+CzNZzaKSz3y8hweRx/u4Pra2wBdf7Q=";
+      })
+    ];
     propagatedBuildInputs = [
       ClassAccessorLite
       HTTPParserXS
@@ -17192,10 +17291,10 @@ with self;
 
   HTTPParserXS = buildPerlPackage {
     pname = "HTTP-Parser-XS";
-    version = "0.17";
+    version = "0.18";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/K/KA/KAZUHO/HTTP-Parser-XS-0.17.tar.gz";
-      hash = "sha256-eU5oM+MmsQ0kNp+c2/wWZxBe9lkej0HlYaPUGnAnqAk=";
+      url = "mirror://cpan/authors/id/K/KA/KAZUHO/HTTP-Parser-XS-0.18.tar.gz";
+      hash = "sha256-SjxAm0DsVrGOI8MCM5v/JBGmbh7WqCJBLyaOtphgCv0=";
     };
     meta = {
       description = "Fast, primitive HTTP request parser";
@@ -18732,10 +18831,10 @@ with self;
 
   JSONXS = buildPerlPackage {
     pname = "JSON-XS";
-    version = "4.04";
+    version = "4.06";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.04.tar.gz";
-      hash = "sha256-jv8enzBMViW1mre0IlhBX20+NoHB3atrclUYoBin9eA=";
+      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.06.tar.gz";
+      hash = "sha256-B/CbNp9kV1yyaafWVy+yU/50fej6sd2cG6RuWuGc0qA=";
     };
     propagatedBuildInputs = [ TypesSerialiser ];
     buildInputs = [ CanaryStability ];
@@ -19019,10 +19118,10 @@ with self;
 
   libnet = buildPerlPackage {
     pname = "libnet";
-    version = "3.15";
+    version = "3.16";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.15.tar.gz";
-      hash = "sha256-px9NtYDhp2fWk2+qW6848fpheCQ0LaB4tWEoPob49KI=";
+      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.16.tar.gz";
+      hash = "sha256-QUcrAEfLoCwgPT0CudTPcrQTRpl7JsebRZvmFZsMCHU=";
     };
     meta = {
       description = "Collection of network protocol modules";
@@ -19044,44 +19143,6 @@ with self;
       description = "Add paths relative to the current file to @INC";
       homepage = "https://github.com/Grinnz/lib-relative";
       license = lib.licenses.artistic2;
-    };
-  };
-
-  libwwwperl = buildPerlPackage {
-    pname = "libwww-perl";
-    version = "6.83";
-    src = fetchurl {
-      url = "mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz";
-      hash = "sha256-518PqdPG8Nr1pacvqfixycDSPjqEqFIsy0+DUjK5VQU=";
-    };
-    buildInputs = [
-      HTTPDaemon
-      TestFatal
-      TestNeeds
-      TestRequiresInternet
-    ];
-    propagatedBuildInputs = [
-      EncodeLocale
-      FileListing
-      HTMLParser
-      HTTPCookieJar
-      HTTPCookies
-      HTTPDate
-      HTTPMessage
-      HTTPNegotiate
-      LWPMediaTypes
-      NetHTTP
-      TryTiny
-      URI
-      WWWRobotRules
-    ];
-    meta = {
-      homepage = "https://github.com/libwww-perl/libwww-perl";
-      description = "World-Wide Web library for Perl";
-      license = with lib.licenses; [
-        artistic1
-        gpl1Plus
-      ];
     };
   };
 
@@ -22458,7 +22519,7 @@ with self;
       ParseRecDescent
       PodStrip
     ];
-    buildInputs = [
+    checkInputs = [
       TestDeep
       TestNoWarnings
     ];
@@ -22930,10 +22991,10 @@ with self;
 
   MojoDOM58 = buildPerlPackage {
     pname = "Mojo-DOM58";
-    version = "3.001";
+    version = "3.003";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-DOM58-3.001.tar.gz";
-      hash = "sha256-GLJtVB5TFEFa3d8xQ2nZQMi6BrESNMpQb9vmzyJPV5Y=";
+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-DOM58-3.003.tar.gz";
+      hash = "sha256-DH2A1biVSo4EDee2VaFTMdL6ksZtLmhQtW2w7L5PCe0=";
     };
     meta = {
       description = "Minimalistic HTML/XML DOM parser with CSS selectors";
@@ -22966,10 +23027,10 @@ with self;
 
   Mojolicious = buildPerlPackage {
     pname = "Mojolicious";
-    version = "9.48";
+    version = "9.53";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.48.tar.gz";
-      hash = "sha256-Jv8EFSgR/VsaNrR9mewhnFiZW6jnsVugKzPQdwpe7pg=";
+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.53.tar.gz";
+      hash = "sha256-ehQX1hg5KeJ0iFyB4QnjozHAWcM84YJJKcHegdn+c78=";
     };
     meta = {
       description = "Real-time web framework";
@@ -25977,10 +26038,10 @@ with self;
 
   NetIDNEncode = buildPerlModule {
     pname = "Net-IDN-Encode";
-    version = "2.590";
+    version = "2.600";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PJ/PJCJ/Net-IDN-Encode-2.590-TRIAL.tar.gz";
-      hash = "sha256-SQgTbv5V4Ov/WlU1ZezZenbao0Yn+ncs7seMjB5yTTs=";
+      url = "mirror://cpan/authors/id/P/PJ/PJCJ/Net-IDN-Encode-2.600.tar.gz";
+      hash = "sha256-EE9WwCXKfJFHQb2GDQ+u6YgkK5+lBDiF/fAk6HDfe/M=";
     };
     buildInputs = [ TestNoWarnings ];
     meta = {
@@ -26219,10 +26280,10 @@ with self;
 
   NetMQTTSimple = buildPerlPackage {
     pname = "Net-MQTT-Simple";
-    version = "1.28";
+    version = "1.33";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.28.tar.gz";
-      hash = "sha256-Sp6hB+a8IuJrUzZ4oKPMbEI7N4TsP8ROjjM5t8Vr7gM=";
+      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.33.tar.gz";
+      hash = "sha256-WFOcHCeU0lhyZS14omyf0mtie9rRuRNKFZhpwbKCKqc=";
     };
     propagatedBuildInputs = [
       IOSocketSSL
@@ -26233,6 +26294,7 @@ with self;
         artistic1
         gpl1Plus
       ];
+      maintainers = with lib.maintainers; [ polyfloyd ];
     };
   };
 
@@ -28024,10 +28086,10 @@ with self;
 
   PDFAPI2 = buildPerlPackage {
     pname = "PDF-API2";
-    version = "2.045";
+    version = "2.049";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.045.tar.gz";
-      hash = "sha256-tr204NDNZSYQP91YwXHgVgw2uEO3/jyk3cm7HkyDJAY=";
+      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.049.tar.gz";
+      hash = "sha256-aI8+fCSpfK1C651KfI8LWDAZHwKNLpTKLbxRYQcKHN8=";
     };
     buildInputs = [
       TestException
@@ -31419,10 +31481,10 @@ with self;
 
   SpreadsheetXLSX = buildPerlPackage {
     pname = "Spreadsheet-XLSX";
-    version = "0.17";
+    version = "0.20";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AS/ASB/Spreadsheet-XLSX-0.17.tar.gz";
-      hash = "sha256-M7d4knz/FjCQZbdOuMRpawNxZg0szf5FvkYFCSrO6XY=";
+      url = "mirror://cpan/authors/id/A/AS/ASB/Spreadsheet-XLSX-0.20.tar.gz";
+      hash = "sha256-Wt17kcSEWAmwZaG2HjJmJ7ABmq7JEHix76VIQsmnq10=";
     };
     buildInputs = [
       TestNoWarnings
@@ -31444,10 +31506,10 @@ with self;
 
   SQLAbstract = buildPerlPackage {
     pname = "SQL-Abstract";
-    version = "2.000001";
+    version = "2.000003";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MS/MSTROUT/SQL-Abstract-2.000001.tar.gz";
-      hash = "sha256-NaZCZiw0lCDUS+bg732HZep0PrEq0UOZqjojK7lObpo=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/SQL-Abstract-2.000003.tar.gz";
+      hash = "sha256-KXE8sZlJtCDBJmoRYwqZYVUs1QlD6q/wTIt6ykQklZI=";
     };
     buildInputs = [
       DataDumperConcise
@@ -31679,10 +31741,10 @@ with self;
 
   Starlet = buildPerlPackage {
     pname = "Starlet";
-    version = "0.32";
+    version = "0.33";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/K/KA/KAZUHO/Starlet-0.32.tar.gz";
-      hash = "sha256-gZI9OmCX3YHH4Og9SBvuof89ZejgHY0f59yziFV1vY8=";
+      url = "mirror://cpan/authors/id/K/KA/KAZUHO/Starlet-0.33.tar.gz";
+      hash = "sha256-LaabtgipqwhjCjwYm0ZvfzZoEXMnC+F6iefihA1gdPs=";
     };
     buildInputs = [
       LWP
@@ -35826,6 +35888,47 @@ with self;
     };
   };
 
+  TestTaint = buildPerlPackage {
+    pname = "Test-Taint";
+    version = "1.08";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/P/PE/PETDANCE/Test-Taint-1.08.tar.gz";
+      hash = "sha256-XVlNQlc1LJN4UCTGOqCntz2RLOypYRzZdc6DqrAhqX0=";
+    };
+    checkInputs = [
+      TestPod
+      TestPodCoverage
+    ];
+    strictDeps = true;
+    __structuredAttrs = true;
+    meta = {
+      description = "Checks for taintedness of variables";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
+    };
+  };
+
+  TaintUtil = buildPerlPackage {
+    pname = "Taint-Util";
+    version = "0.08";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/A/AV/AVAR/Taint-Util-0.08.tar.gz";
+      hash = "sha256-eAR8ZSN+5MokUb2LRJNtsJo0o5JQA+zPQlW81/3Zdow=";
+    };
+    strictDeps = true;
+    __structuredAttrs = true;
+    meta = {
+      homepage = "https://metacpan.org/pod/Taint::Util";
+      description = "Test for and flip the taint flag without regex matches or eval";
+      license = with lib.licenses; [
+        artistic1
+        gpl1Plus
+      ];
+    };
+  };
+
   TestTempDirTiny = buildPerlPackage {
     pname = "Test-TempDir-Tiny";
     version = "0.018";
@@ -39824,7 +39927,7 @@ with self;
       URI
       XMLXPathEngine
       YAML
-      libwwwperl
+      LWP
     ];
     meta = {
       homepage = "https://github.com/miyagawa/web-scraper";
@@ -40080,6 +40183,7 @@ with self;
   IOstringy = self.IOStringy;
   libintl_perl = self.libintl-perl;
   libintlperl = self.libintl-perl;
+  libwwwperl = self.LWP; # Accidental duplicate of the identical package was introduced under a different name
   LWPProtocolconnect = self.LWPProtocolConnect;
   LWPProtocolhttps = self.LWPProtocolHttps;
   LWPUserAgent = self.LWP;

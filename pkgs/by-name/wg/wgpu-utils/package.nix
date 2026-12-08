@@ -12,19 +12,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wgpu-utils";
-  version = "29.0.1";
+  version = "31.0.1";
 
   src = fetchFromGitHub {
     owner = "gfx-rs";
     repo = "wgpu";
     tag = "wgpu-v${finalAttrs.version}";
-    hash = "sha256-BLw1HnB0DghtWAe8jo6GPO54U3qNNO4yprArme1CdeE=";
+    hash = "sha256-GefudDVQ009+Q0wq5f1b8o0e3tTGGFIVbYsphf59aL8=";
   };
 
   # cargo-auditable fails on wgpu's dep:-based feature wiring.
   auditable = false;
 
-  cargoHash = "sha256-QMH5GHjOHbzYdFUQxJ6aEQ+rX6Okl1HYog0hMh6bc8w=";
+  cargoHash = "sha256-9ALZ76ixVjn/HdcryIBmt58IOCPW0u6ORjVJZmSuxs8=";
 
   nativeBuildInputs = [
     pkg-config

@@ -19,7 +19,6 @@
   # build-system
   cmake,
   ninja,
-  pybind11,
   scikit-build-core,
   torch,
 
@@ -38,7 +37,7 @@ let
   # unconditionally FetchContent-downloads a prebuilt tarball from S3.
   # Point FetchContent at our own libavif instead, which it expects to find as `include/` and
   # `lib/libavif.so.16` under a single root.
-  # https://github.com/meta-pytorch/torchcodec/blob/v0.17.0/src/torchcodec/_core/fetch_avif_from_s3.cmake
+  # https://github.com/meta-pytorch/torchcodec/blob/v1.0.0/src/torchcodec/_core/fetch_avif_from_s3.cmake
   libavif-root = symlinkJoin {
     name = "libavif-root";
     paths = [
@@ -49,14 +48,14 @@ let
 in
 buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
   pname = "torchcodec";
-  version = "0.17.0";
+  version = "1.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meta-pytorch";
     repo = "torchcodec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IvxVtbH43RpJ4HZ8r/g6/+Ab5xBRk9uQUSIi1Af78O0=";
+    hash = "sha256-CCJrx8DguVCKGHBkAb7Q0B4jm7IBBNB5puFGKcrOtAk=";
   };
 
   postPatch = ''
@@ -117,7 +116,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
   build-system = [
     cmake
     ninja
-    pybind11
     scikit-build-core
     torch
   ];

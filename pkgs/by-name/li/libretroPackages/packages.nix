@@ -48,6 +48,8 @@ lib.makeScope newScope (self: {
 
   bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
 
+  cap32 = self.callPackage ./cores/cap32.nix { };
+
   citra = self.callPackage ./cores/citra.nix { };
 
   desmume = self.callPackage ./cores/desmume.nix { };
@@ -86,6 +88,8 @@ lib.makeScope newScope (self: {
 
   gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
 
+  gearsystem = self.callPackage ./cores/gearsystem.nix { };
+
   gpsp = self.callPackage ./cores/gpsp.nix { };
 
   gw = self.callPackage ./cores/gw.nix { };
@@ -94,7 +98,11 @@ lib.makeScope newScope (self: {
 
   hatari = self.callPackage ./cores/hatari.nix { };
 
+  irogb = self.callPackage ./cores/irogb.nix { };
+
   jaxe = self.callPackage ./cores/jaxe.nix { };
+
+  jollycv = self.callPackage ./cores/jollycv.nix { };
 
   mame = self.callPackage ./cores/mame.nix { };
 

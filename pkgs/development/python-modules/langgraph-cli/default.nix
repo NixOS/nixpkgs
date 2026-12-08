@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langgraph-cli";
-  version = "0.4.42";
+  version = "0.4.45";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langgraph";
     tag = "cli==${finalAttrs.version}";
-    hash = "sha256-9NV17PJVinQVMIjvpb1R/8XZltcrOqXHK5iOZVX0ZDA=";
+    hash = "sha256-VYX7IyBWXSxvbrydrq3vs4I+X7z3raAOm/uqyzo204Q=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/cli";

@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ale";
-  version = "1.3.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "DOI-USGS";
     repo = "ale";
     tag = finalAttrs.version;
-    hash = "sha256-XoBTwTwRex8UuKfe/09FlG1zEO8dzM6yN4TJd0PPr80=";
+    hash = "sha256-YbOrsAjoOpUkSCctY5z3CYLPxOxuvngTF7VwMFpAAmE=";
   };
 
   __structuredAttrs = true;
@@ -27,16 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Both merged after 1.3.0; drop with the next release.
   patches = [
-    (fetchpatch {
-      url = "https://github.com/DOI-USGS/ale/commit/cec74858266c3057e2c1bcd99d6324a581c26d95.patch";
-      excludes = [ "CHANGELOG.md" ];
-      hash = "sha256-FRsHXzrWfpxiXtvxfNbRb6JsskbjqvWyr7iN15JH/W0=";
-    })
-    (fetchpatch {
-      url = "https://github.com/DOI-USGS/ale/commit/f4ee48bdb7598eadc8f50e05203eac6e0ae8fa9d.patch";
-      excludes = [ "CHANGELOG.md" ];
-      hash = "sha256-0A4Bbbt+KxYBTqcAIUMv6zoayuqzlV6jwGgkaYgV4kc=";
-    })
   ];
 
   postPatch = ''

@@ -92,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
     "rastertospl"
   ];
 
+  passthru.saneBackendNames = [ "smfp" ];
+
   meta = {
     description = "Samsung's Linux printing drivers; includes binaries without source code";
     homepage = "http://www.samsung.com/";

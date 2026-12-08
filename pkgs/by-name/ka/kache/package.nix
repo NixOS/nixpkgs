@@ -11,7 +11,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kache";
-  version = "2.1.1";
+  version = "2.5.0";
   __structuredAttrs = true;
 
   outputs = [ "out" ] ++ lib.optional stdenv.hostPlatform.isUnix "shims";
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "kunobi-ninja";
     repo = "kache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5461iJuvDpibacLGgx7dzA6Dix5UleDnqklgmfQ5p8w=";
+    hash = "sha256-YLsak94foZzeaSNvaCo/I9lnlxtqeyOGV65BMYhiCVk=";
   };
 
-  cargoHash = "sha256-6aGg58ikEDwCZjmtV0H9MySs0UDWMYdHE/qEZO2U0JE=";
+  cargoHash = "sha256-wMABNVIzyMgx1hhpiPd2dRTI8G8xWeIzwjli28DFFq0=";
 
   nativeBuildInputs = [ pkg-config ];
 

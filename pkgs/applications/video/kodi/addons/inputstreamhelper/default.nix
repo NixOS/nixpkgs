@@ -3,25 +3,17 @@
   rel,
   buildKodiAddon,
   fetchzip,
-  fetchpatch,
   addonUpdateScript,
 }:
 buildKodiAddon rec {
   pname = "inputstreamhelper";
   namespace = "script.module.inputstreamhelper";
-  version = "0.6.1+matrix.1";
+  version = "0.8.6";
 
   src = fetchzip {
     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
-    hash = "sha256-v5fRikswmP+KVbxYibD0NbCK8leUnFbya5EtF1FmS0I=";
+    hash = "sha256-FpJ0TDJpRgZjRexwWSSK7B7q4JO5IOljswbQD4maKvg=";
   };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/emilsvennesson/script.module.inputstreamhelper/commit/af6adc16a0bee4921a827946b004ee070406ae37.patch";
-      hash = "sha256-901EyVeZUb0EMvxsEza95qFjTOZ7PDYyqHMRawPM5Zs=";
-    })
-  ];
 
   passthru = {
     pythonPath = "lib";

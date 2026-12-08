@@ -51,13 +51,14 @@
   vulkan-loader,
   spirv-headers,
   ninja,
+  nixosTests,
 }:
 
 let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
-  buildNumber = "12359";
-  buildCommit = "b1b770d";
+  buildNumber = "12977";
+  buildCommit = "1579b02";
 
   # It's necessary to consistently use backendStdenv when building with CUDA support,
   # otherwise we get libstdc++ errors downstream.
@@ -79,6 +80,7 @@ let
 
   cudaBuildInputs = with cudaPackages; [
     cccl # <nv/target>
+    cuda_nvml_dev # nvml.h
 
     # A temporary hack for reducing the closure size, remove once cudaPackages
     # have stopped using lndir: https://github.com/NixOS/nixpkgs/issues/271792
@@ -102,7 +104,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "1.0.0";
+  version = "1.1.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -116,7 +118,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aYziwYzK9Zj7sopAEsrANhMGs4BO0F2g0cDCGmYLxDA=";
+    hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
   };
 
   nativeBuildInputs = [
@@ -160,8 +162,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "fortify3"
   ];
 
-  npmRoot = "tools/ui";
-  npmDepsHash = "sha256-0OJIueUN5oD/V2NtVcXTiRW59u2tJIG3OxW8aJ8JDBY=";
+  npmRoot = "ui/apps/chat";
+  npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
@@ -262,6 +264,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     # Tests convert_hf_to_gguf, which is not installed, and needs torch.
     "test-conversion-fp8"
     "test-kv-cache-scales"
+    # fails for sycl enabled builds because it needs access to compatible hardware
+    "test-mtmd-impl"
   ]
   # icpx DAZ/FTZ makes nlohmann treat 5e-324 as 0 and pass 0.0 to Python.
   ++ optionals syclSupport [
@@ -269,6 +273,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = ./update.sh;
+  passthru.tests.nixos = nixosTests.llama-cpp;
 
   meta = {
     description =

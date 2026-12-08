@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "twilio";
-  version = "9.13.0";
+  version = "9.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "twilio";
     repo = "twilio-python";
     tag = finalAttrs.version;
-    hash = "sha256-OsxCflgraz3QjyOAOMANaP1ss/BJEo0fDi1oMToHv2U=";
+    hash = "sha256-S+WHzNpRqrqAn2TPaRGeWNyq3T27VNbjheoOkjO2pRM=";
   };
 
   # https://github.com/twilio/twilio-python/pull/919

@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "dingtalk-workspace-cli";
-  version = "1.0.68";
+  version = "1.0.71";
 
   __structuredAttrs = true;
 
@@ -16,11 +16,17 @@ buildGoModule (finalAttrs: {
     owner = "DingTalk-Real-AI";
     repo = "dingtalk-workspace-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2YlA7MeVLuY7u+Ir7execolxwAVKHOtZKLlcrPe1/oM=";
+    hash = "sha256-/kCAcJLSroeckzE8Z1yjf8LBCcakyBURFqSNRVysYyQ=";
   };
 
   proxyVendor = true;
   vendorHash = "sha256-RYQ78aqd64YNDGBkYXpSJZ1HJZeX5MzU7KytUnRpJmo=";
+
+  patches = [
+    # Fix shell completions: let cobra's hidden `__complete` commands through pre-parse.
+    # See https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/pull/1533.
+    ./0001-fix-shell-completion-reserved-commands.patch
+  ];
 
   subPackages = [ "cmd" ];
 

@@ -58,7 +58,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vips";
-  version = "8.18.7";
+  version = "8.18.8";
 
   outputs = [
     "bin"
@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libvips";
     repo = "libvips";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6fTHAWHcOt0qhZO6xN2CEKO/5W3MEekc6rlbWUyZbeM=";
+    hash = "sha256-Phw1eTZM9JSo200buW4AWCQnWwOWtnPeK3VuCWWgfp8=";
     # Remove unicode file names which leads to different checksums on HFS+
     # vs. other filesystems because of unicode normalisation.
     postFetch = ''
@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons
     gobject-introspection
@@ -93,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDevDoc [
     gi-docgen
+    python3
   ];
 
   buildInputs = [

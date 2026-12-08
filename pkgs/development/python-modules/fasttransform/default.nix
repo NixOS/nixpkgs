@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fasttransform";
-  version = "0.0.5";
+  version = "0.0.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "fasttransform";
     tag = finalAttrs.version;
-    hash = "sha256-hGIbUzKW1HevBPUeh536nRoO2d48yPweurj4ozYxLr4=";
+    hash = "sha256-08DgFIBFRAwXSFiWeXmlDG8KeQ7xTqx9X++U8rlOvGs=";
   };
 
   build-system = [ setuptools ];

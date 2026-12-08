@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stakk";
-  version = "3.0.9";
+  version = "3.0.10";
 
   src = fetchFromGitHub {
     owner = "glennib";
     repo = "stakk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LQNerXT9bb7kcTz9oGhhOKyy43Gc3bl50Dv4IJHrfH8=";
+    hash = "sha256-gsD0Ggl/C9WTt/dyBBlqSt6LqsaAAEmKBGwICcBn7p8=";
   };
 
-  cargoHash = "sha256-+4QLwx0wn8zMjj8/ulnYJjL+cettFmkksR7oftFLkqY=";
+  cargoHash = "sha256-BEQb54EZDa7hj4opoFLauxGTwUIbxazhCYqtdBjfj8s=";
 
   useNextest = true;
   # The forgejo transport tests build a reqwest client, which needs a CA bundle.

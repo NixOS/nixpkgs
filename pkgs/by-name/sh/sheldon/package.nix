@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sheldon";
-  version = "0.8.5";
+  version = "0.8.6";
 
   src = fetchFromGitHub {
     owner = "rossmacarthur";
     repo = "sheldon";
     rev = finalAttrs.version;
-    hash = "sha256-zVwqVYaUY8LJhWENDiD89p/CzvsEVkpaPnYVyCJUf3s=";
+    hash = "sha256-abyyoUILE3HZE2236CHNXPzkrtHbgSNHSqENFiNslRY=";
   };
 
-  cargoHash = "sha256-4TDDNqlcs7LTmL9uHBjE8SHft38juUJUj8sLCimnTyc=";
+  cargoHash = "sha256-UyFKTLyHfIM0q20PD3QnDqu5pjL9/fqAcMH7lUaLbsQ=";
 
   buildInputs = [
     openssl

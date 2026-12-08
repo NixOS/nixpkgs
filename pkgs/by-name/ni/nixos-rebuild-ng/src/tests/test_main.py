@@ -10,6 +10,7 @@ from unittest.mock import ANY, Mock, call, patch
 import pytest
 
 import nixos_rebuild as nr
+import nixos_rebuild.tmpdir
 
 from .helpers import get_qualified_name
 
@@ -216,15 +217,12 @@ def test_parse_args() -> None:
 @patch("subprocess.run", autospec=True)
 def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
     nixpkgs_path = tmp_path / "nixpkgs"
-    (nixpkgs_path / ".git").mkdir(parents=True)
     config_path = tmp_path / "test"
     config_path.touch()
 
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
         if args[0] == "nix-instantiate":
             return CompletedProcess([], 0, str(nixpkgs_path))
-        elif args[0] == "git" and "rev-parse" in args:
-            return CompletedProcess([], 0, "nixpkgs-rev")
         elif args[0] == "nix-build":
             return CompletedProcess([], 0, str(config_path))
         elif "systemd-run" in args and "--version" in args:
@@ -240,23 +238,6 @@ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
         call(
             ["nix-instantiate", "--find-file", "nixos-system"],
             capture_output=True,
-            check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            ["nix-instantiate", "--find-file", "nixpkgs", "-vvv"],
-            capture_output=True,
-            check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            ["git", "-C", nixpkgs_path, "rev-parse", "--short", "HEAD"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            ["git", "-C", nixpkgs_path, "diff", "--quiet"],
             check=False,
             **DEFAULT_RUN_KWARGS,
         ),
@@ -930,7 +911,7 @@ def test_execute_nix_switch_build_target_host_custom_profile(
             return CompletedProcess([], 0, str(config_path))
         elif args[0] == "nix-instantiate" and "--find-file" in args:
             return CompletedProcess([], 1)
-        elif args[0] == "nix-instantiate":
+        elif args[0] == "nix-instantiate" and "<nixpkgs/nixos>" in args:
             return CompletedProcess([], 0, str(config_path))
         elif args[0] == "ssh" and "nix-store" in args:
             return CompletedProcess([], 0, "/tmp/tmpdir/config")
@@ -970,20 +951,6 @@ def test_execute_nix_switch_build_target_host_custom_profile(
     assert mock_run.mock_calls == [
         call(
             ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            [
-                "nix-instantiate",
-                "--find-file",
-                "nixpkgs",
-                "--include",
-                "nixos-config=./configuration.nix",
-                "--include",
-                "nixpkgs=$HOME/.nix-defexpr/channels/pinned_nixpkgs",
-            ],
             check=False,
             capture_output=True,
             **DEFAULT_RUN_KWARGS,
@@ -1474,15 +1441,10 @@ def test_execute_nix_switch_flake_build_host(
 @patch("subprocess.run", autospec=True)
 def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
     nixpkgs_path = tmp_path / "nixpkgs"
-    (nixpkgs_path / ".git").mkdir(parents=True)
 
     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
-        if args[0] == "nix-instantiate" and "nixos-system" in args:
-            return CompletedProcess([], 1)
-        elif args[0] == "nix-instantiate":
+        if args[0] == "nix-instantiate":
             return CompletedProcess([], 0, str(nixpkgs_path))
-        elif args[0] == "git":
-            return CompletedProcess([], 0, "")
         elif args[0] == "test":
             return CompletedProcess([], 1)
         else:
@@ -1506,25 +1468,6 @@ def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
             ["nix-instantiate", "--find-file", "nixos-system"],
             capture_output=True,
             check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            ["nix-instantiate", "--find-file", "nixpkgs"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
-            [
-                "git",
-                "-C",
-                nixpkgs_path,
-                "rev-parse",
-                "--short",
-                "HEAD",
-            ],
-            check=False,
-            capture_output=True,
             **DEFAULT_RUN_KWARGS,
         ),
         call(

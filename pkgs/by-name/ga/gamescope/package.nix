@@ -42,7 +42,8 @@
   glslang,
   hwdata,
   stb,
-  wlroots_0_19,
+  libdisplay-info,
+  wlroots_0_20,
   libdecor,
   lcms,
   lib,
@@ -63,14 +64,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gamescope";
-  version = "3.17.0";
+  version = "3.17.1";
 
   src = fetchFromGitHub {
     owner = "ValveSoftware";
     repo = "gamescope";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-7+KC69Ps86IkICMJdtg2x9b0A6SwE7ITKP0yibZ2bx8=";
+    hash = "sha256-+Yb96IjD21zitkviIWsoA6lycNfv9zkb2Q1Yk5xApQA=";
   };
 
   patches = [
@@ -157,34 +158,32 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     catch2_3
   ]
-  ++ lib.optionals enableExecutable (
-    wlroots_0_19.buildInputs
-    ++ [
-      # gamescope uses a custom wlroots branch
-      libxcomposite
-      libxcursor
-      libxdamage
-      libxext
-      libxi
-      libxmu
-      libxrender
-      libxres
-      libxtst
-      libxxf86vm
-      libavif
-      libdrm
-      libei
-      SDL2
-      libdecor
-      libinput
-      libxkbcommon
-      gbenchmark
-      pixman
-      libcap
-      lcms
-      luajit
-    ]
-  );
+  ++ lib.optionals enableExecutable [
+    libdisplay-info
+    wlroots_0_20
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxi
+    libxmu
+    libxrender
+    libxres
+    libxtst
+    libxxf86vm
+    libavif
+    libdrm
+    libei
+    SDL2
+    libdecor
+    libinput
+    libxkbcommon
+    gbenchmark
+    pixman
+    libcap
+    lcms
+    luajit
+  ];
 
   postInstall = lib.optionalString enableExecutable ''
     # using patchelf unstable because the stable version corrupts the binary

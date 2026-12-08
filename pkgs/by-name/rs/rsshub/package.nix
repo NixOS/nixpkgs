@@ -3,7 +3,7 @@
   fetchFromGitHub,
   makeBinaryWrapper,
   nix-update-script,
-  nodejs,
+  nodejs_26,
   pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -12,31 +12,32 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsshub";
-  version = "2026.11.03-8565.53c4e54";
+  version = "2026.12.7-8827.gfddcef3";
 
   src = fetchFromGitHub {
     owner = "DIYgod";
     repo = "RSSHub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1TUmbdmVMEZ9C9vmd5I4GiGg1RqtjDUwODxhQT27Gc0=";
+    hash = "sha256-CJg2Pyah3PY6bMMC9K2aNQFC6Ej5gkaXb8kWHs5GO9E=";
   };
 
   patches = [
     (replaceVars ./0001-fix-git-hash.patch {
-      GIT_HASH = lib.last (lib.splitString "." finalAttrs.version);
+      # Follow upstream tag format: v$(date -u +%Y.%-m.%-d)-${GITHUB_RUN_NUMBER}.g${GITHUB_SHA:0:7}
+      GIT_HASH = lib.last (lib.splitString ".g" finalAttrs.version);
     })
   ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 5;
-    hash = "sha256-uypVk5hiymS6ZBchGo9r1XceADIqSHuBnyMIGHz7vnw=";
+    hash = "sha256-VJVJlgdKWvXey/vIpi0NSBHcFkfj1fF93rDFDPyED08=";
     pnpm = pnpm_12;
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
-    nodejs
+    nodejs_26
     pnpmConfigHook
     pnpm_12
   ];
@@ -63,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preFixup = ''
-    makeWrapper ${lib.getExe nodejs} $out/bin/rsshub \
+    makeWrapper ${lib.getExe nodejs_26} $out/bin/rsshub \
       --set "NODE_ENV" "production" \
       --set "NO_LOGFILES" "true" \
       --add-flags "$out/lib/rsshub/dist/index.mjs"

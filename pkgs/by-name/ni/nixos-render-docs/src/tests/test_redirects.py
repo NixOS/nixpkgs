@@ -1,9 +1,20 @@
 import json
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 from nixos_render_docs.manual import HTMLConverter, HTMLParameters
 from nixos_render_docs.redirects import Redirects, RedirectsError
+
+
+class ScriptSources(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sources: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script":
+            self.sources += [value for name, value in attrs if name == "src" and value is not None]
 
 
 class TestRedirects(unittest.TestCase):
@@ -257,3 +268,16 @@ class TestRedirects(unittest.TestCase):
         client_redirects = md._redirects.get_client_redirects("foo.html")
         expected_redirects = {'old': 'bar.html#bar'}
         self.assertEqual(client_redirects, expected_redirects)
+
+    def test_each_page_loads_only_its_own_redirect_script(self) -> None:
+        md = self.setup_test(
+            sources={"foo.md": "# Foo {#foo}"},
+            raw_redirects={"foo": ["foo.html#foo"]},
+        )
+        self.run_test(md)
+
+        for page in ["index", "foo"]:
+            parser = ScriptSources()
+            parser.feed((Path(__file__).parent / f"{page}.html").read_text())
+            redirect_scripts = [src for src in parser.sources if src.endswith("-redirects.js")]
+            self.assertEqual(redirect_scripts, [f"./{page}-redirects.js"])

@@ -166,6 +166,8 @@ stdenv.mkDerivation {
         runHook postInstall
       '';
 
+  # nixpkgs-update: no auto update
+  # meta.downloadPage is behind a Cloudflare challenge, so update.sh fails for the bot
   passthru.updateScript = ./update.sh;
 
   desktopItems = [

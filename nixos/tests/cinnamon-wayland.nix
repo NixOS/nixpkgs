@@ -9,15 +9,17 @@
     {
       imports = [ ./common/user-account.nix ];
       services.xserver.enable = true;
-      services.xserver.desktopManager.cinnamon.enable = true;
+      services.desktopManager.cinnamon.enable = true;
       services.displayManager = {
         autoLogin.enable = true;
         autoLogin.user = nodes.machine.users.users.alice.name;
         defaultSession = "cinnamon-wayland";
       };
 
+      virtualisation.memorySize = 2047;
+
       # For the sessionPath subtest.
-      services.xserver.desktopManager.cinnamon.sessionPath = [ pkgs.gpaste ];
+      services.desktopManager.cinnamon.sessionPath = [ pkgs.gpaste ];
     };
 
   enableOCR = true;
@@ -36,6 +38,7 @@
         name: su "gdbus call --session -d org.Cinnamon -o /org/Cinnamon -m org.Cinnamon.Eval ${name}";
     in
     ''
+      import datetime
       machine.wait_for_unit("display-manager.service")
 
       with subtest("Wait for wayland server"):
@@ -52,7 +55,7 @@
 
       with subtest("Check if Cinnamon components actually start"):
           # https://unix.stackexchange.com/a/74186
-          for i in ["[c]sd-media-keys", "[x]app-sn-watcher", "[n]emo-desktop"]:
+          for i in ["[c]sd-media-keys", "[x]app-sn-watcher", "[n]emo-desktop", "[c]innamon-background-daemon"]:
             machine.wait_until_succeeds(f"pgrep -f \"{i}\"")
           machine.wait_until_succeeds("journalctl -b --grep 'Loaded applet menu@cinnamon.org'")
           machine.wait_until_succeeds("journalctl -b --grep 'calendar@cinnamon.org: Calendar events supported'")
@@ -71,19 +74,30 @@
           machine.succeed("${su "cinnamon-settings themes >&2 &"}")
           machine.wait_until_succeeds("${eval "global.display.focus_window.wm_class"} | grep -i 'cinnamon-settings'")
           machine.wait_for_text('(Style|Appearance|Color)')
-          machine.sleep(2)
+          machine.sleep(datetime.timedelta(seconds=2))
           machine.screenshot("cinnamon_settings")
 
-      with subtest("Check if screensaver works"):
-          # This is not supported at the moment.
-          # https://trello.com/b/HHs01Pab/cinnamon-wayland
-          machine.execute("${su "cinnamon-screensaver-command -l >&2 &"}")
-          machine.wait_until_succeeds("journalctl -b --grep 'cinnamon-screensaver is disabled in wayland sessions'")
+      with subtest("Take a screenshot"):
+          machine.succeed("${su "gdbus call --session --dest org.cinnamon.Screenshot --object-path /org/cinnamon/Screenshot --method org.cinnamon.Screenshot.Screenshot false /tmp/cinnamon-screenshot.png false"} | grep -q true")
+          machine.succeed("test -s /tmp/cinnamon-screenshot.png")
 
-      with subtest("Open GNOME Terminal"):
-          machine.succeed("${su "dbus-launch gnome-terminal"}")
-          machine.wait_until_succeeds("${eval "global.display.focus_window.wm_class"} | grep -i 'gnome-terminal'")
-          machine.sleep(2)
+      with subtest("Check if screensaver works"):
+          machine.execute("${su "cinnamon-screensaver-command -l >&2 &"}")
+          machine.wait_until_succeeds("${su "cinnamon-screensaver-command -q"} | grep 'The screensaver is active'")
+          machine.sleep(datetime.timedelta(seconds=2))
+          machine.send_chars("${user.password}\n", delay=datetime.timedelta(seconds=0.2))
+          machine.wait_until_succeeds("${su "cinnamon-screensaver-command -q"} | grep 'The screensaver is inactive'")
+
+      with subtest("Open Velocitty"):
+          machine.succeed("${su "velocitty >&2 &"}")
+          machine.wait_until_succeeds("${eval "global.display.focus_window.wm_class"} | grep -i 'velocitty'")
+          machine.sleep(datetime.timedelta(seconds=2))
+
+      with subtest("Open virtual keyboard"):
+          machine.succeed("${su "dbus-send --print-reply --dest=org.Cinnamon /org/Cinnamon org.Cinnamon.ToggleKeyboard"}")
+          machine.wait_for_text('(Esc|123)')
+          machine.sleep(datetime.timedelta(seconds=2))
+          machine.screenshot("cinnamon_virtual_keyboard")
 
       # Only can be tested after opening the above apps.
       with subtest("Check if x-d-p actually starts"):

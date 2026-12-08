@@ -1,10 +1,13 @@
 {
+  alsa-lib,
   lib,
   stdenv,
   bun,
   darwin,
   fetchFromGitHub,
   installShellFiles,
+  libxcb,
+  libpulseaudio,
   makeBinaryWrapper,
   models-dev,
   nodejs,
@@ -14,13 +17,19 @@
   versionCheckHook,
   wayland,
   writableTmpDirAsHomeHook,
+  zstd,
 }:
 let
-  node_modules =
-    finalAttrs:
+  fetchBunDeps =
+    {
+      pname,
+      src,
+      version,
+      hash ? lib.fakeHash,
+    }:
     stdenv.mkDerivation {
-      pname = "${finalAttrs.pname}-node_modules";
-      inherit (finalAttrs) version src;
+      pname = "${pname}-bun-deps";
+      inherit version src;
 
       __structuredAttrs = true;
       strictDeps = true;
@@ -33,6 +42,7 @@ let
       nativeBuildInputs = [
         bun
         writableTmpDirAsHomeHook
+        zstd
       ];
 
       dontConfigure = true;
@@ -40,56 +50,30 @@ let
       buildPhase = ''
         runHook preBuild
 
-        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-        bun install \
-          --cpu="*" \
-          --filter './' \
-          --filter './packages/cli' \
-          --filter './packages/desktop' \
-          --filter './packages/app' \
-          --frozen-lockfile \
-          --ignore-scripts \
-          --no-progress \
-          --os="*"
+        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)/bun-cache
+        bun pm fetch --os='*' --cpu='*' --libc='*'
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 2 -maxdepth 3 -type l -delete
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 1 -maxdepth 2 -type d -empty -delete
 
-        bun --bun ./nix/scripts/canonicalize-node-modules.ts
-        bun --bun ./nix/scripts/normalize-bun-binaries.ts
+        mkdir -p $out
+        LC_ALL=C tar \
+          --sort=name \
+          --mtime="@$SOURCE_DATE_EPOCH" \
+          --owner=0 --group=0 --numeric-owner \
+          --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime \
+          --zstd -cf $out/bun-cache.tar.zst \
+          -C "$BUN_INSTALL_CACHE_DIR" .
 
         runHook postBuild
       '';
 
-      installPhase = ''
-        runHook preInstall
-
-        mkdir -p $out
-        find . -type d -name node_modules -exec cp -R --parents {} $out \;
-
-        # opencode targets only Linux and Darwin (see meta.platforms), so the
-        # Windows executables that "bun install --os=*" fetches are never
-        # executed. Dropping them keeps the output reproducible on hosts whose
-        # security endpoint agents scan the store, and removes the vulnerable
-        # bundled 7za.exe that will be quarantined.
-        find $out -type f -name '*.exe' -delete
-
-        runHook postInstall
-      '';
-
-      # NOTE: Required else we get errors that our fixed-output derivation references store paths
-      dontFixup = true;
-
-      outputHash =
-        if stdenv.hostPlatform.isLinux then
-          "sha256-UOF9owEBSuVKX/hBhef7Wr4ymlNgTL21BiVBr+9a8Zo="
-        else if stdenv.hostPlatform.isDarwin then
-          "sha256-6VvzodSiEko+Q9UldOJ0V4eV2Gd6JelpYNUMBnI5W/c="
-        else
-          throw "Unsupported platform";
+      outputHash = hash;
       outputHashMode = "recursive";
     };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencode";
-  version = "2.2.6";
+  version = "2.4.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -98,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "anomalyco";
     repo = "opencode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6Of4/r4SKYtxMbHISu8/4yzSpCfHNGuTwfKdAKjNJnM=";
+    hash = "sha256-PnQXm5mhKi014TBzIMDoiueihZO8Sk7FoP2S3Vlqk44=";
   };
 
   postPatch =
@@ -115,7 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail 'import { format } from "prettier"' 'const format = (s: string) => JSON.stringify(JSON.parse(s), null, 2)'
     '';
 
-  node_modules = node_modules finalAttrs;
+  bunDeps = fetchBunDeps {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-7AST5zFsGU56SrbnHFiynNE1qPffuaKItPpu44npGUU=";
+  };
 
   nativeBuildInputs = [
     bun
@@ -123,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     nodejs
     writableTmpDirAsHomeHook
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook
@@ -139,7 +127,19 @@ stdenv.mkDerivation (finalAttrs: {
   configurePhase = ''
     runHook preConfigure
 
-    cp -R "$node_modules"/. .
+    export BUN_INSTALL_CACHE_DIR="$(mktemp -d)"
+    tar --zstd --no-same-owner \
+      -xf "$bunDeps/bun-cache.tar.zst" \
+      -C "$BUN_INSTALL_CACHE_DIR"
+
+    bun install \
+      --filter './' \
+      --filter './packages/app' \
+      --filter './packages/cli' \
+      --filter './packages/desktop' \
+      --offline \
+      --frozen-lockfile \
+      --ignore-scripts
     patchShebangs node_modules
     patchShebangs packages/*/node_modules
 
@@ -150,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preBuild
 
     cd ./packages/cli
-    bun --bun ./script/build.ts --single --skip-install
+    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep
     bun --bun ./script/schema.ts cli.json
     bun --bun ../schema/script/config-schema.ts config.json
 
@@ -174,6 +174,16 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeLibraryPath [
           stdenv.cc.cc
           wayland
+          # OpenTUI's audio engine enables only the ALSA and PulseAudio
+          # miniaudio backends on Linux, and both are loaded at runtime with
+          # dlopen. Without them the engine fails to initialise and every
+          # attention sound is silently dropped.
+          alsa-lib
+          libpulseaudio
+          # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
+          # Wayland compositor does not expose a data-control protocol
+          # (e.g. GNOME/Mutter).
+          libxcb
         ]
       })
     ''}
@@ -182,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     install -Dm644 cli.json $out/share/cli.json
     install -Dm644 config.json $out/share/config.json
-    install -Dm644 ../web/public/theme.json $out/share/theme.json
+    install -Dm644 ../../services/site/public/v1/docs/theme.json $out/share/theme.json
 
     runHook postInstall
   '';
@@ -216,7 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script {
       extraArgs = [
         "--subpackage"
-        "node_modules"
+        "bunDeps"
       ];
     };
   };
@@ -230,6 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
       delafthi
       DuskyElf
       graham33
+      MishowHD
       xiaoxiangmoe
     ];
     sourceProvenance = with lib.sourceTypes; [ fromSource ];

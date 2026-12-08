@@ -52,7 +52,7 @@
 
 let
   pname = "mongodb-compass";
-  version = "1.53.2";
+  version = "1.53.4";
 
   selectSystem =
     attrs:
@@ -66,8 +66,8 @@ let
       }
     }";
     hash = selectSystem {
-      x86_64-linux = "sha256-uy1akUXl773hyWRQdVpTz6a/w40zIwQ5cotkSa0JZ/U=";
-      aarch64-darwin = "sha256-PYiojAvEGbOo3+gtx2uq5s3VNyRTmE+pQJPVgkZU/eQ=";
+      x86_64-linux = "sha256-33jfWjCsN1EodwNrG/J6ny5L9Y3qTxFzBOmuS+YFVS4=";
+      aarch64-darwin = "sha256-WeggpBXEPPj/euA4sqP9O0AbDawF4U3QrLCJGjDIBdg=";
     };
   };
 

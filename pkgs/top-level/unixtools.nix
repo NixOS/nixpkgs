@@ -41,6 +41,7 @@ let
           mainProgram = cmd;
           priority = 10;
           platforms = platforms.${stdenv.hostPlatform.parsed.kernel.name} or platforms.all;
+          inherit (provider.meta) license;
         };
         inherit (provider) version pname;
         passthru = {
@@ -75,6 +76,9 @@ let
     runCommand pkgs.less.name
       {
         inherit (pkgs.less) version pname;
+        meta = {
+          inherit (pkgs.less.meta) license;
+        };
       }
       ''
         mkdir -p $out/bin
@@ -249,9 +253,9 @@ let
 
       # watch is the only command from procps that builds currently on
       # Darwin/FreeBSD. Unfortunately no other implementations exist currently!
-      darwin = pkgs.callPackage ../os-specific/linux/procps-ng { };
-      freebsd = pkgs.callPackage ../os-specific/linux/procps-ng { };
-      openbsd = pkgs.callPackage ../os-specific/linux/procps-ng { };
+      darwin = pkgs.callPackage ../by-name/pr/procps-ng/package.nix { };
+      freebsd = pkgs.callPackage ../by-name/pr/procps-ng/package.nix { };
+      openbsd = pkgs.callPackage ../by-name/pr/procps-ng/package.nix { };
     };
     write = {
       linux = pkgs.util-linux;
@@ -268,6 +272,9 @@ let
     pname: paths:
     buildEnv {
       inherit paths pname version;
+      meta = {
+        license = lib.licenses.AND (lib.unique (lib.map (x: x.meta.license) paths));
+      };
     };
 
   # Compatibility derivations

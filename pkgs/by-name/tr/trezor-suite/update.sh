@@ -6,8 +6,8 @@ target="$(dirname "$(readlink -f "$0")")/package.nix"
 host="https://data.trezor.io"
 metadata_aarch64=$(curl "$host/suite/releases/desktop/latest/latest-linux-arm64.yml")
 metadata_x64=$(curl "$host/suite/releases/desktop/latest/latest-linux.yml")
-hash_aarch64=$(echo "$metadata_aarch64" | yq .sha512 -r)
-hash_x64=$(echo "$metadata_x64" | yq .sha512 -r)
+hash_aarch64=$(echo "$metadata_aarch64" | yq .files[0].sha512 -r)
+hash_x64=$(echo "$metadata_x64" | yq .files[0].sha512 -r)
 version=$(echo "$metadata_x64" | yq .version -r)
 
 sed -i "s@version = .*;@version = \"$version\";@g" "$target"

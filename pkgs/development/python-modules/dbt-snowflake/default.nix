@@ -5,19 +5,22 @@
   fetchPypi,
   pytestCheckHook,
   hatchling,
+  keyring,
+  pycryptodome,
+  pyopenssl,
   snowflake-connector-python,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "dbt-snowflake";
-  version = "1.12.0";
+  version = "1.12.5";
   pyproject = true;
 
   # missing tags on GitHub
   src = fetchPypi {
     pname = "dbt_snowflake";
-    inherit version;
-    hash = "sha256-04TC63zLXckfnB6JqAQbkSGrhgX1gKLpD4BubvAT0F4=";
+    inherit (finalAttrs) version;
+    hash = "sha256-Ysm6Sujp3YecPBpkJwncIVripkS97fUu3zklCmdh3I0=";
   };
 
   pythonRelaxDeps = [
@@ -28,11 +31,16 @@ buildPythonPackage rec {
 
   dependencies = [
     dbt-core
+    keyring
+    pyopenssl
     snowflake-connector-python
-  ]
-  ++ snowflake-connector-python.optional-dependencies.secure-local-storage;
+  ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    # tests/unit/test_private_keys.py imports Crypto
+    pycryptodome
+    pytestCheckHook
+  ];
 
   enabledTestPaths = [ "tests/unit" ];
 
@@ -49,4 +57,4 @@ buildPythonPackage rec {
     changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-snowflake/CHANGELOG.md";
     license = lib.licenses.asl20;
   };
-}
+})

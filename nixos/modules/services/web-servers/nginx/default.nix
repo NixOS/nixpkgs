@@ -245,15 +245,18 @@ let
             ${optionalString cfg.recommendedTlsSettings ''
               # Consider https://configurator.tlsref.org/#server=nginx&config=intermediate as the lower bound
 
-              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
+              ssl_conf_command Groups "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024 / P-384:P-521 / X25519:P-256";
 
-              # Allow clients to choose the most performant ciphersuite from our safe allowlist
-              # https://github.com/mozilla/server-side-tls/issues/260
-              ssl_prefer_server_ciphers off;
+              # While we allow EC256 key exchanges, prefer server cipher order and deprioritize them.
+              ssl_prefer_server_ciphers on;
 
               # Support TLS session resumption (cache and tickets)
               ssl_session_cache shared:SSL:10m; # ~40k sessions
               ssl_session_timeout 1d;
+            ''}
+
+            ${optionalString cfg.encryptedClientHello.enable ''
+              ssl_ech_file ${cfg.encryptedClientHello.configFile};
             ''}
 
             ${optionalString cfg.recommendedBrotliSettings ''
@@ -644,6 +647,43 @@ in
         description = ''
           Enable recommended TLS settings.
         '';
+      };
+
+      encryptedClientHello = {
+        enable = mkEnableOption "Encrypted Client Hello extension for TLS 1.3";
+
+        configFile = mkOption {
+          type = types.pathWith { inStore = false; };
+          default = "/var/lib/nginx/ech.pem";
+          example = "/run/keys/nginx.ech.pem";
+          description = ''
+            Path to the file containing both private key and ECHConfig in PEM
+            format.
+
+            This file will be generated if it does not exist and
+            {option}`services.nginx.encryptedClientHello.publicName` is set.
+
+            ::: {.info}
+            The `ECHConfig` value must be published into a HTTPS resource
+            record ([RFC 9460]) so clients can retrieve it before setting up
+            the TLS socket.
+            :::
+
+            [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
+          '';
+        };
+
+        publicName = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "ech.example.com";
+          description = ''
+            Public name advertised in the ECHConfig.
+
+            This name is visible in the outer ClientHello. This is not
+            necessarily the hostname of the requested website.
+          '';
+        };
       };
 
       recommendedOptimisation = mkOption {
@@ -1578,6 +1618,28 @@ in
         stopIfChanged = false;
         preStart = ''
           ${cfg.preStart}
+
+          ${lib.optionalString cfg.encryptedClientHello.enable ''
+            if [ ! -e "${cfg.encryptedClientHello.configFile}" ]; then
+              ${
+                if (cfg.encryptedClientHello.publicName != null) then
+                  ''
+                    (
+                      umask 077
+                      ${lib.getExe pkgs.openssl_4_1} ech \
+                        -public_name "${cfg.encryptedClientHello.publicName}" \
+                        -out "${cfg.encryptedClientHello.configFile}"
+                    )
+                  ''
+                else
+                  ''
+                    echo "ECH config file at ${cfg.encryptedClientHello.configFile} is missing and cannot be generated because `publicName` is not set." >&2
+                    exit 1
+                  ''
+              }
+            fi
+          ''}
+
           ${execCommand} -t
         '';
 
@@ -1602,6 +1664,9 @@ in
           # Logs directory and mode
           LogsDirectory = "nginx";
           LogsDirectoryMode = "0750";
+          # State directory and mode
+          StateDirectory = "nginx";
+          StateDirectoryMode = "0700";
           # Proc filesystem
           ProcSubset = "pid";
           ProtectProc = "invisible";
@@ -1780,7 +1845,13 @@ in
       delaycompress = true;
       # Run postrotate script only once after rotation of all log files:
       sharedscripts = true;
-      postrotate = "[ ! -f /var/run/nginx/nginx.pid ] || kill -USR1 `cat /var/run/nginx/nginx.pid`";
+      # systemd picks the process to signal. nginx writes its PID once it handles signals,
+      # so a non-empty PID file only shows that nginx is ready (nginx -t leaves it empty).
+      postrotate = ''
+        if ${config.systemd.package}/bin/systemctl --quiet is-active nginx.service && [ -s /run/nginx/nginx.pid ]; then
+          ${config.systemd.package}/bin/systemctl kill --kill-whom=main --signal=USR1 nginx.service
+        fi
+      '';
     };
   };
   meta.maintainers = [

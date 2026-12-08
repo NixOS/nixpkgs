@@ -11,18 +11,40 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "meilisearch";
-  version = "1.56.2";
+  version = "1.59.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "meilisearch";
     repo = "meilisearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h6964Sz4vSc0wyXHF+JYpV+o6x4VotFOvjUGRMkZcn8=";
+
+    # Store Git commit information used by the build script that won't be
+    # available once the .git directory is deleted.
+    forceFetchGit = true;
+    postCheckout = ''
+      (
+          cd "$out"
+          hash="$(git rev-parse HEAD)"
+          message="$(git log -1 --pretty=format:%B)"
+          timestamp="$(git log -1 --pretty=format:%cI)"
+          describe="$(git describe --always --tags)"
+          printf 'declare -x %s=%q\n' \
+                  VERGEN_GIT_SHA "$hash" \
+                  VERGEN_GIT_COMMIT_MESSAGE "$message" \
+                  VERGEN_GIT_COMMIT_TIMESTAMP "$timestamp" \
+                  VERGEN_GIT_DESCRIBE "$describe" |
+              tee build-env
+      )
+    '';
+
+    hash = "sha256-CO3qdkYIhgmLkEz23i+Teh9kixCT3IJZHgNLsgX0Wj4=";
   };
 
   cargoBuildFlags = [ "--package=meilisearch" ];
 
-  cargoHash = "sha256-JB3T8bRgk66dzp2mecH4wVBPc5lYhpkuWDXI9MsNcB8=";
+  cargoHash = "sha256-FSZp3oHZv4JFN/qTEjlY1OXJnHJOtxRXLeEydSWRvHw=";
 
   # Default features include mini dashboard which downloads something from the internet.
   buildNoDefaultFeatures = true;
@@ -36,6 +58,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     rust-jemalloc-sys-unprefixed
   ];
+
+  # Pick up environment variables stored when fetching the git package, then
+  # delete the file for a clean build environment.
+  preBuild = ''
+    source build-env
+    rm build-env
+  '';
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };

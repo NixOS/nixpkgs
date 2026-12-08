@@ -1,7 +1,7 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.10.11";
+  version = "2.10.15";
   builtins = [
     "builtin"
     "coverartarchive"

@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "eksctl";
-  version = "0.231.0";
+  version = "0.233.0";
 
   src = fetchFromGitHub {
     owner = "eksctl-io";
     repo = "eksctl";
     rev = finalAttrs.version;
-    hash = "sha256-+YVLF4ORRzKK5c0kZDN6YFFg7ZebKGDB+LXckOzPjpU=";
+    hash = "sha256-4GiXzVMVWWNkPp9/SM2wXkQcErQaRjxtyUnLxfPYcX0=";
   };
 
-  vendorHash = "sha256-cWggtB2pv3RM67O9K/wDLczkU5SZrwGc0LJQ5emDptc=";
+  vendorHash = "sha256-XwrJI2JX5Ycot+IJC7Vb3+XFH8zygYHmV0rzvF9f+0U=";
 
   doCheck = false;
 

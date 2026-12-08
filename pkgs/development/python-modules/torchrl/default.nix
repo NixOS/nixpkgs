@@ -347,6 +347,13 @@ buildPythonPackage (finalAttrs: {
     # AssertionError: Tensor-likes are not close!
     "test/libs/test_mujoco.py::TestMujoco::test_menagerie_task_keyframes_reward_and_termination"
 
+    # ValueError: Hugging Face could not decode row 0: Needed to copy 1 chunks with 1 nulls, but
+    # zero_copy_only was True
+    "test/libs/test_datasets.py::TestHuggingFaceDatasetAdapter::test_nullable_array_features"
+
+    # AssertionError: Tensor-likes are not close!
+    "test/libs/test_mujoco.py::TestMujoco::test_menagerie_task_keyframes_reward_and_termination"
+
     # OSError: We couldn't connect to 'https://huggingface.co' to load the files,...
     "test/transforms/test_key_transforms.py::TestTokenizer::test_single_string_attention_mask_padding"
     "test/transforms/test_key_transforms.py::TestTokenizer::test_single_string_without_attention_mask"
@@ -355,8 +362,39 @@ buildPythonPackage (finalAttrs: {
     # (in other words, a sandbox issue)
     "test/services/test_python_executor_service.py::TestPythonExecutorService::test_service_execution"
 
+    # Flaky: ray.exceptions.OutOfMemoryError: worker(s) were killed due to the node running low
+    # on memory (depends on the load of the build machine)
+    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_multiple_executions"
+    "test/test_inference_server.py::TestRayTransport"
+    "test/test_loggers.py::TestRayLogger::test_csv_logger_returns_ray_logger"
+
     # Very slow, timing out under load
     "test/test_distributed.py::TestSyncCollector"
+
+    # torch._dynamo.exc.FailOnRecompileLimitHit: Hard failure due to fullgraph=True
+    "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"
+    "test/modules/test_actor.py::TestDiffusionActor::test_timestep_dtype_resolution"
+    "test/objectives/test_dreamer_v3.py::TestDreamerV3::test_dreamer_v3_two_hot_decode_half_precision_computes_in_float32"
+    "test/objectives/test_loss_module.py::TestBuffer::test_module_cast"
+    "test/objectives/test_loss_module.py::test_shared_params"
+    "test/test_specs.py::TestComposite::"
+    "test/test_specs.py::TestRanges::test_ndbounded"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_collector_compressed"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_compose_with_downstream_transform"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_nonstop_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_multi_in_keys_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_reset_between_steps"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_drop_delta_false_keeps_key"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_end_to_end_env_to_rb"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_no_boundary_nan"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_restore_dtype_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_round_trip_basic"
   ];
 
   meta = {

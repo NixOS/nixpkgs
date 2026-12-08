@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "sbomit";
-  version = "0.3.0";
+  version = "0.3.1";
 
   __structuredAttrs = true;
 
@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
     owner = "SBOMit";
     repo = "sbomit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l7lqe4yoOiu0g1d6a9b3hPVcqYLyJv6e0h3+ZLgudFg=";
+    hash = "sha256-ZKVPYzSzsw8BNX9HUJtqcN3px30aNo8Ai9/f1JX0lZ0=";
   };
 
   vendorHash = "sha256-R3WBmmoh+YJMJlo+OgSXU50YcEfLQWAxkBYHPAT3NZM=";

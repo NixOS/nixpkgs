@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "algia";
-  version = "0.0.138";
+  version = "0.0.141";
 
   src = fetchFromGitHub {
     owner = "mattn";
     repo = "algia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WkA67tkS4QsxzgUxcOLfo+0ar6pDbqO/A60Ii6G+Cjw=";
+    hash = "sha256-4kC2D144DyTr+EnC6OuBC7weBfI+AIxjF1fBWFBrlms=";
   };
 
   vendorHash = "sha256-mim8EImPFHF2vf1vCi9jgECbVAOB32oXxsPMgUwYDBA=";

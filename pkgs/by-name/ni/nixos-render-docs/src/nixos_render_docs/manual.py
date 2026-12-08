@@ -376,7 +376,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
             redirects_name = f'{toc.target.path.split('.html')[0]}-redirects.js'
             with open(self._base_path / redirects_name, 'w') as file:
                 file.write(self._redirects.get_redirect_script(toc.target.path))
-            scripts.append(f'./{redirects_name}')
+            scripts = scripts + [f'./{redirects_name}']
 
         # Register a close handler
         # Without this the popover can still be closed by clicking outside of it

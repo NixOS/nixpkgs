@@ -161,8 +161,8 @@ let
   deepgemm = fetchFromGitHub {
     owner = "vllm-project";
     repo = "DeepGEMM";
-    rev = "0820030756945b2daec208e8e8255268360f337d";
-    hash = "sha256-Qbup5RiPYdbREooAt8m2Gq5C/B8EB4ywkTJjFJIxRbU=";
+    rev = "82ca617e5879d0efb0aba5b91b1c81852588af6f";
+    hash = "sha256-t7nv2O8f+1Ur+COG7yuimV0LG+9fMXkOy0Cj8CoL7Bs=";
     fetchSubmodules = true;
   };
 
@@ -177,8 +177,8 @@ let
       name = "FlashMLA-source";
       owner = "vllm-project";
       repo = "FlashMLA";
-      rev = "e2afa5fd8c220fbd05fe03fc24c9d5e64c24641b";
-      hash = "sha256-HN0iqHMYSXYb2XZ5/5QWYdZ9/Hi6DU9XdboPwFao9LU=";
+      rev = "847ef308bb7a6828c8117301f5a5a84a095a90e8";
+      hash = "sha256-eFxa+J8gLz1sWi0aTJWNeoSu0Oco26Jeie2Xl+kvfcg=";
     };
 
     dontConfigure = true;
@@ -199,8 +199,8 @@ let
   fmha-sm100 = fetchFromGitHub {
     owner = "vllm-project";
     repo = "MSA";
-    rev = "968061ab16cb14991a5c7d4c0e8eabf531be0dcf";
-    hash = "sha256-KDDjfMXys47XeYTMS3eQC+qa257XU88PikoEsMaCO9g=";
+    rev = "51f4f5ce2d42783450579ed389d48b6028039192";
+    hash = "sha256-m0P0T+oLzWkt/XiW2vGH1JM9i+Eig9F+muf6BUcLR20=";
     fetchSubmodules = true;
   };
 
@@ -229,8 +229,8 @@ let
     name = "FlashKDA-source";
     owner = "vllm-project";
     repo = "FlashKDA";
-    rev = "17a037d98da546deb4591e967cf961a43c034d8b";
-    hash = "sha256-1IYJcMN70jY9gT/OWNhyEZswc1h1+b+HsSbZ8uLPQSQ=";
+    rev = "9d9e928edc42475a67a523dd37814540d105f51c";
+    hash = "sha256-B6YvcOxZYPudEK/WjC9/MelNUjI1bjPwNJmanvDB6d4=";
     fetchSubmodules = true;
   };
 
@@ -245,16 +245,6 @@ let
     fetchSubmodules = true;
   };
 
-  # grep for GIT_TAG in the following file
-  # https://github.com/vllm-project/vllm/blob/v${version}/cmake/external_projects/qutlass.cmake
-  qutlass = fetchFromGitHub {
-    name = "qutlass-source";
-    owner = "IST-DASLab";
-    repo = "qutlass";
-    rev = "e74319e3405ce6d71965732880f5dc1f52371f64";
-    hash = "sha256-Gzl3KuYXXLXMrVciEYrBPu1FH2cplGUPTFpWzFfUmMo=";
-  };
-
   vllm-flash-attn' = lib.defaultTo (stdenv.mkDerivation {
     pname = "vllm-flash-attn";
     # https://github.com/vllm-project/flash-attention/blob/${src.rev}/vllm_flash_attn/__init__.py
@@ -266,8 +256,8 @@ let
       name = "flash-attention-source";
       owner = "vllm-project";
       repo = "flash-attention";
-      rev = "b273a02621d3c94bc747df67204f591b67f38fae";
-      hash = "sha256-8qGtJl18nIo8Kd/jPYlDK8K83uuu4W1mZ0x0oTvXU8w=";
+      rev = "d8dca8f06c7458a0c0e79dd9400c0446a4e77b9c";
+      hash = "sha256-Zg27uUNacbyQuDdmKVgf/OgtKY95D8hW0iAik0xSG1w=";
     };
 
     patches = [
@@ -297,6 +287,30 @@ let
   }) vllm-flash-attn;
 
   cpuSupport = !cudaSupport && !rocmSupport && !emptyDevice;
+
+  # On aarch64-linux, vLLM's CPU backend builds oneDNN with the Arm Compute Library (ACL) backend.
+  # Both are pinned in cmake/cpu_extension.cmake (oneDNN v3.13 requires ACL >= 53.1).
+  useAcl = cpuSupport && stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux;
+
+  arm-compute-library-src = fetchFromGitHub {
+    name = "arm-compute-library-source";
+    owner = "ARM-software";
+    repo = "ComputeLibrary";
+    tag = "v52.6.0";
+    hash = "sha256-b2PByi5o2A/Ov9+j7bRUsVCWji8oUQz4CgACVi1isBg=";
+  };
+
+  oneDnnSrc =
+    if useAcl then
+      fetchFromGitHub {
+        name = "onednn-aarch64-source";
+        owner = "uxlfoundation";
+        repo = "oneDNN";
+        rev = "9c5be1cc59e368aebf0909e6cf20f981ea61462a";
+        hash = "sha256-1JfqHTkW03MQgujGmgGN21IgihVtM1dqlV7UZHYzY4g=";
+      }
+    else
+      onednn.src;
 
   # https://github.com/pytorch/pytorch/blob/v2.9.1/torch/utils/cpp_extension.py#L2407-L2410
   supportedTorchCudaCapabilities =
@@ -397,14 +411,14 @@ in
 
 buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   pname = "vllm";
-  version = "0.33.0";
+  version = "0.34.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vllm-project";
     repo = "vllm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I72HXJjBOCmNSwbuK/D3KB5/YGGJ0f1OY5BhWDevI/w=";
+    hash = "sha256-zuiF2fzeD6UBfd01PNdnCwVOVlI7GfAtDk6uAkxV+9U=";
   };
 
   cargoRoot = "rust";
@@ -415,7 +429,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-ZrTz69VrXIoEZLn0XAAYRuvTYi4Z8ALAkN9UG7EvPuo=";
+    hash = "sha256-XCll/r1RVMbRZtb6AV3ItIE3L0ahemx0Dvzao+NbZkM=";
   };
 
   patches = [
@@ -664,16 +678,15 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     (lib.cmakeFeature "FLASH_MLA_SRC_DIR" (lib.getDev flashmla).outPath)
     (lib.cmakeFeature "FMHA_SM100_SRC_DIR" (lib.getDev fmha-sm100).outPath)
     (lib.cmakeFeature "VLLM_FLASH_ATTN_SRC_DIR" (lib.getDev vllm-flash-attn').outPath)
-    (lib.cmakeFeature "QUTLASS_SRC_DIR" (lib.getDev qutlass).outPath)
     (lib.cmakeFeature "TORCH_CUDA_ARCH_LIST" "${gpuTargetString}")
     (lib.cmakeFeature "CUTLASS_NVCC_ARCHS_ENABLED" "${cudaPackages.flags.cmakeCudaArchitecturesString}")
     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${symlinkJoin {
       name = "cuda-merged-${cudaPackages.cudaMajorMinorVersion}";
       paths = builtins.concatMap getAllOutputs mergedCudaLibraries;
     }}")
-    (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
-    (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
-    (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
+    (lib.cmakeBool "CAFFE2_USE_CUDNN" true)
+    (lib.cmakeBool "CAFFE2_USE_CUFILE" true)
+    (lib.cmakeBool "CUTLASS_ENABLE_CUBLAS" true)
   ];
 
   env = {
@@ -698,7 +711,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   // lib.optionalAttrs cpuSupport {
     VLLM_TARGET_DEVICE = "cpu";
     VLLM_VERSION_OVERRIDE = "${finalAttrs.version}+cpu";
-    FETCHCONTENT_SOURCE_DIR_ONEDNN = "${onednn.src}";
+    FETCHCONTENT_SOURCE_DIR_ONEDNN = oneDnnSrc.outPath;
   }
   // lib.optionalAttrs emptyDevice {
     VLLM_TARGET_DEVICE = "empty";
@@ -708,6 +721,11 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     # See: https://github.com/vllm-project/vllm/blob/v0.7.1/setup.py#L75-L109
     # There's also NVCC_THREADS but Nix/Nixpkgs doesn't really have this concept.
     export MAX_JOBS="$NIX_BUILD_CORES"
+  ''
+  # ACL is built in-tree (into $ACL_ROOT_DIR/build), so it needs a writable copy
+  + lib.optionalString useAcl ''
+    cp -r --no-preserve=mode ${arm-compute-library-src} "$NIX_BUILD_TOP/arm_compute-src"
+    export ACL_ROOT_DIR="$NIX_BUILD_TOP/arm_compute-src"
   '';
 
   pythonImportsCheck = [ "vllm" ];
@@ -752,9 +770,6 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
       LunNova # esp. for ROCm
     ];
     badPlatforms = [
-      # error: could not find git for clone of arm_compute-populate
-      "aarch64-linux"
-
       # CMake Error at cmake/cpu_extension.cmake:188 (message):
       #   vLLM CPU backend requires AVX512, AVX2, Power9+ ISA, S390X ISA, ARMv8 or
       #   RISC-V support.

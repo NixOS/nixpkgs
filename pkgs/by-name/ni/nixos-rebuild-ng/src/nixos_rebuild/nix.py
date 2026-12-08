@@ -289,11 +289,7 @@ def get_build_image_name(
     specialisation: str | None,
     instantiate_flags: Args | None = None,
 ) -> str:
-    path = (
-        f'"{build_attr.path.resolve()}"'
-        if isinstance(build_attr.path, Path)
-        else build_attr.path
-    )
+    path = build_attr.resolved_path()
     r = run_wrapper(
         [
             "nix-instantiate",
@@ -347,11 +343,7 @@ def get_build_image_variants(
     specialisation: str | None,
     instantiate_flags: Args | None = None,
 ) -> ImageVariants:
-    path = (
-        f'"{build_attr.path.resolve()}"'
-        if isinstance(build_attr.path, Path)
-        else build_attr.path
-    )
+    path = build_attr.resolved_path()
     r = run_wrapper(
         [
             "nix-instantiate",
@@ -402,41 +394,6 @@ def get_build_image_attr(specialisation: str | None) -> str:
             f"config.specialisation.{specialisation}.configuration.system.build.images"
         )
     return "config.system.build.images"
-
-
-def get_nixpkgs_rev(nixpkgs_path: Path | None) -> str | None:
-    """Get Nixpkgs path as a Git revision.
-
-    Can be used to generate `.version-suffix` file."""
-    if not nixpkgs_path:
-        return None
-
-    if not (nixpkgs_path / ".git").exists():
-        return None
-
-    try:
-        # Get current revision
-        r = run_wrapper(
-            ["git", "-C", nixpkgs_path, "rev-parse", "--short", "HEAD"],
-            check=False,
-            # https://github.com/NixOS/nixpkgs/issues/365222
-            capture_output=True,
-        )
-    except FileNotFoundError:
-        # Git is not included in the closure so we need to check
-        logger.warning(f"Git not found; cannot figure out revision of '{nixpkgs_path}'")
-        return None
-
-    if rev := r.stdout.strip():
-        # Check if repo is dirty
-        if run_wrapper(
-            ["git", "-C", nixpkgs_path, "diff", "--quiet"],
-            check=False,
-        ).returncode:
-            rev += "M"
-        return f".git.{rev}"
-    else:
-        return None
 
 
 def get_generations(profile: Profile) -> list[Generation]:

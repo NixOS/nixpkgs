@@ -10,18 +10,19 @@
   yarnConfigHook,
   nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
+  enablePlugins ? false,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}";
 
   pname = "pelican-panel";
-  version = "1.0.0-rc.2";
+  version = "1.0.0-rc.5";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m2WMlQBdH3M1uBXtIzWtYx+60ho3ZFBH9ssHlEOu2vA=";
+    hash = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
   };
 
   buildInputs = [ php85 ];
@@ -39,14 +40,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pname
       src
       version
+      vendorHash
       ;
     strictDeps = true;
-    vendorHash = "sha256-5BGQX6dXv8lEIVGi5so71jmbMM5sDYFQFlX67XgkiDs=";
   };
 
-  offlineCache = fetchYarnDeps {
+  vendorHash = "sha256-tGdFsF4ONYpQH8AfVrBfBPMMzS8n6Cdm12iw9Iy9U+M=";
+
+  # Disable plugin page until support is added in NixOS module
+  patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
+
+  yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-EVbyxhZhe6rKYY65HrU0fqE6m/tzKY7mjdgYvDDj8po=";
+    hash = "sha256-y5f9zHFAtM+b//FN/soQN0adrBmDeIldK2ueub4zDf8=";
   };
 
   installPhase = ''

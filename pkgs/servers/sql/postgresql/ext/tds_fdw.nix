@@ -8,15 +8,15 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "tds_fdw";
-  version = "2.0.5";
+  version = "2.0.6";
 
   buildInputs = [ freetds ];
 
   src = fetchFromGitHub {
     owner = "tds-fdw";
     repo = "tds_fdw";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-4ecdErksaZ7SyCKzvSY5sD7rrKljq7BMn+gI9Yz49r0=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-fu2zYFPyPcCxvZNP1TNlZxXpUzDfVV3ETa8H4QXN1NI=";
   };
 
   meta = {

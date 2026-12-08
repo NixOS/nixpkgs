@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "faraday-cli";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "infobyte";
     repo = "faraday-cli";
     tag = finalAttrs.version;
-    hash = "sha256-6yVKWVzLaWlD4ZrYBhjjimp4xgkaVzzLFC51IHhvBzU=";
+    hash = "sha256-c3WwHbl7+1/Zxi/eyOr4Es+ne/qpDK9yoezSG6vdMxo=";
   };
 
   pythonRelaxDeps = [

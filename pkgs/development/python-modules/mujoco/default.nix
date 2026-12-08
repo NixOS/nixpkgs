@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-v2aflEKIA4Vxp527uYyelNS5stl+quXJjPdfdL4vHG0=";
+    hash = "sha256-pOG8m5eauvCQiQyrsUVs/mWQWG0DWeEsYQgTxsHRoHk=";
   };
 
   build-system = [ setuptools ];

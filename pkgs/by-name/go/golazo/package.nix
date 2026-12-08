@@ -9,16 +9,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "golazo";
-  version = "0.26.0";
+  version = "0.33.0";
 
   src = fetchFromGitHub {
     owner = "0xjuanma";
     repo = "golazo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g9JPPP/pZ65Jgq2hXYzRynhZebF7s2ZTNU4Ca1Iu5uc=";
+    hash = "sha256-8aP0cfVNC/F+DCWfilMpqRZ53TbA/juZrdRcufqWNXE=";
   };
 
-  vendorHash = "sha256-M2gfqU5rOfuiVSZnH/Dr8OVmDhyU2jYkgW7RuIUTd+E=";
+  vendorHash = "sha256-m0h/pgcom/P6NdHvuhhiAhw1kQqV+JHM7Tb8AJ37eD8=";
 
   patches = [ ./0001-disable-update-flag.patch ];
 

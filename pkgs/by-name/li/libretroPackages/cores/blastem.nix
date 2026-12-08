@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "blastem";
-  version = "0-unstable-2026-11-08";
+  version = "0-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "blastem";
-    rev = "ec73825ece2a134beb7825a5fd6fd21a398ff12e";
-    hash = "sha256-/tKLDecaH7uXybLRHFThmOKG/XL4oTqDGVQl3DiWAKs=";
+    rev = "1935a96634f89ff43ee43bcdbeb1d7257c70afdb";
+    hash = "sha256-gqqWFVLxDf8u9LwPDdGvQdlCYvINeEAFezokkw8r55Q=";
   };
 
   # cpu_dsl.py generates the CPU cores at build time

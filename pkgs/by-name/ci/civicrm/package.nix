@@ -6,7 +6,7 @@
 }:
 php.buildComposerProject2 (finalAttrs: {
   pname = "civicrm-core";
-  version = "6.19.4";
+  version = "6.20.1";
   __structuredAttrs = true;
   strictDeps = true;
   dontUnpack = false;
@@ -15,10 +15,10 @@ php.buildComposerProject2 (finalAttrs: {
     owner = "civicrm";
     repo = "civicrm-core";
     tag = finalAttrs.version;
-    hash = "sha256-uLVW2b+J0unvY1GcORMmwGl/77V8JwlJbmJRIaq4lbM=";
+    hash = "sha256-AaKnOxOxbLIkh/EdQTHRqHAI9AHKpN1tO+ZmBYASF1g=";
   };
 
-  vendorHash = "sha256-oDk/iLjBJA8dj+65zMU6KkoWQwCa20X2v2cY4veN+Ag=";
+  vendorHash = "sha256-/EQPRGwGOscELXTaelfgo7WjdUuiQ+k4VNqwBb/orzQ=";
 
   installPhase = ''
     runHook preInstall

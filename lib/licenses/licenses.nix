@@ -235,6 +235,11 @@ lib.mapAttrs mkLicense (
       fullName = "BSD 3-Clause Clear License";
     };
 
+    bsd3Flex = {
+      spdxId = "BSD-3-Clause-flex";
+      fullName = "BSD 3-Clause Flex variant";
+    };
+
     bsd3Lbnl = {
       spdxId = "BSD-3-Clause-LBNL";
       fullName = "Lawrence Berkeley National Labs BSD variant license";
@@ -650,6 +655,11 @@ lib.mapAttrs mkLicense (
     fraunhofer-fdk = {
       fullName = "Fraunhofer FDK AAC Codec Library";
       spdxId = "FDK-AAC";
+    };
+
+    fraunhofer-fdk-mpeg-h = {
+      fullName = "Fraunhofer FDK MPEG-H Software";
+      spdxId = "FDK-MPEG-H";
     };
 
     free = {
@@ -1602,6 +1612,11 @@ lib.mapAttrs mkLicense (
     tost = {
       spdxId = "Pixar";
       fullName = "Tomorrow Open Source Technology License 1.0";
+    };
+
+    ttyp0 = {
+      spdxId = "TTYP0";
+      fullName = "TTYP0 License";
     };
 
     ubdlException = {

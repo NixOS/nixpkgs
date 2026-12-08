@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "renode-dts2repl";
-  version = "0-unstable-2026-11-09";
+  version = "0-unstable-2026-12-01";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "antmicro";
     repo = "dts2repl";
-    rev = "e2207ce58c891dfdd5da5ea94ee85916598a2616";
-    hash = "sha256-FBjCv3Sty1xtccrJ2Ki5vGcYUVqxxHy/fUBWqbzVE54=";
+    rev = "e0c6e26ef9251635405d61b1d878fb29f3acc0eb";
+    hash = "sha256-vtGCPIAEm+PE6QN7hv7CrGkaLk/2xpFEwt1kkHy/E1k=";
   };
 
   nativeBuildInputs = [

@@ -9,14 +9,16 @@
 }:
 
 buildNpmPackage (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "snyk";
-  version = "1.1308.4";
+  version = "1.1309.1";
 
   src = fetchFromGitHub {
     owner = "snyk";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-117/peuGN5mYWBwSF9yIZpJ1QrVQjDXI4oRsq9H5voo=";
+    hash = "sha256-sWjTxATKNI30h4vbHOZ/aCaOaFxmmYG2tup9hMfqG/s=";
 
     # TODO: Remove once https://github.com/snyk/cli/pull/6924 is released.
     postFetch = ''
@@ -26,7 +28,7 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsFetcherVersion = 2;
 
-  npmDepsHash = "sha256-yytgQlbDXJQu4QqV46ESk1JI5B5QFEsqUcE2WmW22XM=";
+  npmDepsHash = "sha256-zTbYT/Xki/q7I4R1mFFd7O3HKc7N/vUdb2SR1LntHnE=";
 
   nodejs = nodejs_24;
 

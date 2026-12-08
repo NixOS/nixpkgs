@@ -4,7 +4,6 @@
   callPackage,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python314Packages,
   replaceVars,
@@ -142,7 +141,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.11.1";
+  hassVersion = "2026.12.0";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -163,13 +162,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-8/BtkmYAs4yYphZ6ERjGzb24MhM39h9yAwCSMNSYsJY=";
+    hash = "sha256-s4P23sBKoQgs8gzFFsAGaLMkN58OXoY7ihjdVS8ppUE=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-M8rGVNtQnkJPrbB7YIXIwpObCQhzJHl/Dk6lNi6tyYw=";
+    hash = "sha256-bUP2JOcuzjddhExkCk+OGhWGnyn2UhXyt1A7pwQySd8=";
   };
 
   build-system = with python3Packages; [
@@ -211,12 +210,6 @@ python3Packages.buildPythonApplication rec {
 
     (replaceVars ./patches/coreutils-path.patch {
       echo = lib.getExe' coreutils "echo";
-    })
-
-    (fetchpatch {
-      name = "aiobotocore-3.10-compat.patch";
-      url = "https://github.com/home-assistant/core/commit/6d28a711aff72057de63bb1094cc8edea5cf5057.patch";
-      hash = "sha256-J23tSnOxIvjaMq4UoVnHo1q/AeJwXJpjpp5PAYq/nqo=";
     })
   ];
 

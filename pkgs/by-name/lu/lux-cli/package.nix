@@ -21,18 +21,18 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lux-cli";
 
-  version = "0.53.1";
+  version = "0.55.4";
 
   src = fetchFromGitHub {
     owner = "lumen-oss";
     repo = "lux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wCQyeaq3TJYehI8vlGS6wiXkNgH55QmGWo6vqiKgIxs=";
+    hash = "sha256-vDuHefIIQhVw453szPx1Wlg2lmKb5zGrkM0KIUzx9Z0=";
   };
 
   buildAndTestSubdir = "lux-cli";
 
-  cargoHash = "sha256-bluEoULzXPkInTRMrxdwQI/xK3pIXL0bEbBTZKvffLw=";
+  cargoHash = "sha256-5Lp2w3mqOYX+xLvNBK43L1DaHKnLKqaVDlEKBiFjYEI=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -94,6 +94,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installManPage target/dist/*.1
       installShellCompletion target/dist/lx.{bash,fish} --zsh target/dist/_lx
   '';
+
+  # unit tests bind localhost
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Luxurious package manager for Lua";

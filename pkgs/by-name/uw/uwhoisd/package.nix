@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "uwhoisd";
-  version = "0.2.0";
+  version = "0.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kgaughan";
     repo = "uwhoisd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fYcuwypxG1woupKcttiYBjf5FWAziQWXMaSGFLdlOKM=";
+    hash = "sha256-t1Cm1Bt3o29NjVfERv5R7zFTsFuMA8LcsNjkfx73xpM=";
   };
 
   build-system = with python3.pkgs; [

@@ -5,4 +5,5 @@ rec {
   cargoHash = "sha256-eKfqPipGrrKQZLVKyHPYyeGHl8xQEIm4X5I1lfEwdxA=";
   updateScript = ./update-stable.sh;
   patches = [ ./0001-no-network-test.patch ];
+  postPatch = "";
 }

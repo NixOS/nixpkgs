@@ -38,6 +38,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    libnotify # notify-send
   ];
   buildInputs = [
     libtool
@@ -48,8 +49,9 @@ stdenv.mkDerivation {
     curl
     sqlite
     gemEnv.wrappedRuby
-    libnotify
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--enable-gmodule"
@@ -57,6 +59,8 @@ stdenv.mkDerivation {
   ];
 
   passthru.updateScript = bundlerUpdateScript "mpdcron";
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Cron like daemon for mpd";

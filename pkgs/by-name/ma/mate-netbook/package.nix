@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-netbook";
+    url = "https://github.com/mate-desktop/mate-netbook";
     odd-unstable = true;
     rev-prefix = "v";
   };

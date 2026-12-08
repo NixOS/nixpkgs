@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydelijn";
-  version = "2.0.1";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bollewolle";
     repo = "pydelijn";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-13BMHMdjnTrGGdVrrKT3zlDgiC1V7qXiD2XCX4PT+WY=";
+    hash = "sha256-k4Q4kJ2HHIRHbOVuFMk9YhimlBaPpNTSWwm+vGh1sdA=";
   };
 
   build-system = [ setuptools ];

@@ -8,17 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "slinktool";
-  version = "4.5.0";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "EarthScope";
     repo = "slinktool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4UUvjlSqtBTiO200pb4FEFXEvUAmA4OlegrgF4wZII4=";
+    hash = "sha256-C8fgTYbg9sMRppGbigAxvBt4x15bYwbrGO6z7NO4mII=";
   };
-
-  # slinktool uses K&R-style function pointers in some places; fails with modern GCC
-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
 
   installPhase = ''
     runHook preInstall

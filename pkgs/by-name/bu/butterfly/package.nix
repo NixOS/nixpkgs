@@ -1,6 +1,6 @@
 {
   lib,
-  flutter344,
+  flutter347,
   fetchFromGitHub,
   runCommand,
   yq-go,
@@ -9,23 +9,20 @@
   dart,
 }:
 
-let
-  version = "2.5.5";
+flutter347.buildFlutterApplication (finalAttrs: {
+  pname = "butterfly";
+  version = "2.6.3";
 
   src = fetchFromGitHub {
     owner = "LinwoodDev";
     repo = "Butterfly";
-    tag = "v${version}";
-    hash = "sha256-TRIchx3BK+ImF+oORU922BeOnUKG8nvyOh8luLTpi5E=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-wA2x3WB9XXWDgiuCOBPWawRBsAPdZzJhFVvGXxeibAM=";
   };
-in
-flutter344.buildFlutterApplication {
-  pname = "butterfly";
-  inherit version src;
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
-  sourceRoot = "${src.name}/app";
+  sourceRoot = "${finalAttrs.src.name}/app";
 
   gitHashes = lib.importJSON ./git-hashes.json;
 
@@ -37,7 +34,9 @@ flutter344.buildFlutterApplication {
     pubspecSource =
       runCommand "pubspec.lock.json"
         {
-          inherit src;
+          inherit (finalAttrs) src;
+          strictDeps = true;
+          __structuredAttrs = true;
           nativeBuildInputs = [ yq-go ];
         }
         ''
@@ -89,4 +88,4 @@ flutter344.buildFlutterApplication {
       "x86_64-linux"
     ];
   };
-}
+})

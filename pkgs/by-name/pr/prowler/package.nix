@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "prowler";
-  version = "5.49.0";
+  version = "5.54.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "prowler-cloud";
     repo = "prowler";
     tag = finalAttrs.version;
-    hash = "sha256-meAHj1jBGPlYSOVSJB3ZRW8eQoBdTehAiBouQUDAH4g=";
+    hash = "sha256-GnsSHuEDmrKk8tkW5YVo1et6MrziOQGaCRA/SA/sc7E=";
   };
 
   postPatch = ''

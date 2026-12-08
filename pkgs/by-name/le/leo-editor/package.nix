@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "leo-editor";
-  version = "6.8.10";
+  version = "6.9.0-4";
 
   src = fetchFromGitHub {
     owner = "leo-editor";
     repo = "leo-editor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7CFZvKjuovcLSIYUs/uRi+MCWH1aDHGL2pIQwwp7vhk=";
+    hash = "sha256-toyJdbTZVdAJMifE6o+PBvctmO4oBkPT46mOF6drP00=";
   };
 
   dontBuild = true;

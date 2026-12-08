@@ -8,13 +8,13 @@
 
 mkLibretroCore (finalAttrs: {
   core = "gearcoleco";
-  version = "1.7.6";
+  version = "1.8.2";
 
   src = fetchFromGitHub {
     owner = "drhelius";
     repo = "Gearcoleco";
     tag = finalAttrs.version;
-    hash = "sha256-UJYHk+xuOYXQ2PHQw3SOSKeG775gVU1JCC7rOlejEZM=";
+    hash = "sha256-scVvp1PlAkldPYWmluLjQFmXkYlmOCB/sKIGz95t3kY=";
   };
 
   sourceRoot = "source/platforms/libretro";
@@ -22,8 +22,8 @@ mkLibretroCore (finalAttrs: {
 
   extraNativeBuildInputs = [ gitMinimal ];
 
+  # The libretro Makefile writes object files outside sourceRoot.
   postPatch = ''
-    # The libretro Makefile writes object files outside sourceRoot.
     chmod -R u+w ../../src ../shared/dependencies/miniz
   '';
 

@@ -8,13 +8,13 @@
   setuptools,
 
   # dependencies
-  ahocorasick-rs,
-  appdirs,
   argcomplete,
+  datacache,
   matplotlib,
   mhcgnomes,
   numpy,
   pandas,
+  platformdirs,
   pyyaml,
   scikit-learn,
   threadpoolctl,
@@ -23,6 +23,7 @@
 
   # tests
   addBinToPathHook,
+  ahocorasick-rs,
   gitMinimal,
   pytestCheckHook,
   versionCheckHook,
@@ -30,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mhcflurry";
-  version = "2.3.28";
+  version = "2.5.36";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openvax";
     repo = "mhcflurry";
     tag = finalAttrs.version;
-    hash = "sha256-RnSn7DB6g/bmFYIfvpSDkhcqPyaU8rQQuiMLA05OKss=";
+    hash = "sha256-vxLy9UG2VZNGPVRju4A2q3J41XuhzyZ1RHimrpDClDs=";
   };
 
   build-system = [
@@ -45,13 +46,13 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    ahocorasick-rs
-    appdirs
     argcomplete
+    datacache
     matplotlib
     mhcgnomes
     numpy
     pandas
+    platformdirs
     pyyaml
     scikit-learn
     threadpoolctl
@@ -61,6 +62,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     addBinToPathHook # Some tests invoke the `mhcflurry` executable
+    ahocorasick-rs
     gitMinimal
     pytestCheckHook
     versionCheckHook
@@ -83,7 +85,10 @@ buildPythonPackage (finalAttrs: {
         "env['PYTHONPATH'] = root + os.pathsep + os.environ['PYTHONPATH']" \
       --replace-fail \
         "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])" \
-        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']"
+        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']" \
+      --replace-fail \
+        "env = dict(os.environ, PYTHONPATH=root)" \
+        "env = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ['PYTHONPATH'])"
   '';
 
   disabledTests = [
@@ -138,6 +143,7 @@ buildPythonPackage (finalAttrs: {
     "test_deploy_creates_draft_noninteractively_with_release_notes"
     "test_deploy_packages_only_requested_processing_variants"
     "test_deploy_rejects_artifacts_from_a_different_commit"
+    "test_deploy_trained_models_presentation_only_packages_single_tarball"
     "test_release_workflow_brev_prepare_uses_remote_postprocess"
     "test_release_workflow_ssh_preflight_is_dry_run_visible"
     "test_release_workflow_validates_selected_runplz_interpreter"

@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "mc-monitor";
-  version = "1.18.3";
+  version = "1.21.1";
 
   src = fetchFromGitHub {
     owner = "itzg";
     repo = "mc-monitor";
     tag = finalAttrs.version;
-    hash = "sha256-0BOoCgIP/T0uFZza3VBjS5FxlGQQVx1JIZiRN1Aemp4=";
+    hash = "sha256-t/kvq881EP6iID91ytfsc1clDn1+zWt82Qnfc5AXny0=";
   };
 
   __structuredAttrs = true;

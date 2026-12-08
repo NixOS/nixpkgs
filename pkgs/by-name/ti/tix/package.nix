@@ -26,13 +26,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=formatting_returns_edits"
   ];
 
+  postInstall = ''
+    install -Dm644 ${finalAttrs.src}/stubs/lib.tix $out/share/tix/lib.tix
+    install -Dm644 ${finalAttrs.src}/nix/generate-stubs-runtime.nix $out/share/tix/generate-stubs-runtime.nix
+    install -Dm644 ${finalAttrs.src}/tools/extract-options.nix $out/share/tix/extract-options.nix
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Nix type checker/lsp";
     homepage = "https://github.com/JRMurr/tix";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "tix";
   };
 })

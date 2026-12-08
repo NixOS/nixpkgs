@@ -1,6 +1,6 @@
 {
   lib,
-  python3Packages,
+  python3,
   fetchFromGitHub,
   installShellFiles,
   stdenv,
@@ -8,6 +8,59 @@
 }:
 
 let
+  python' = python3.override {
+    self = python';
+    packageOverrides = final: prev: {
+      snowflake-connector-python = final.buildPythonPackage {
+        pname = "snowflake-connector-python";
+        version = "4.8.1";
+        pyproject = true;
+
+        src = fetchFromGitHub {
+          owner = "snowflakedb";
+          repo = "snowflake-connector-python";
+          tag = "v4.8.1";
+          hash = "sha256-Jz2HzSwio1RNx5Fl7QX+1AQ43DYsnLZHnC8BJTreLiU=";
+        };
+
+        build-system = with final; [
+          cython
+          setuptools
+        ];
+
+        dependencies = with final; [
+          asn1crypto
+          boto3
+          botocore
+          certifi
+          charset-normalizer
+          cryptography
+          filelock
+          idna
+          packaging
+          platformdirs
+          pyjwt
+          pyopenssl
+          pytz
+          requests
+          sortedcontainers
+          tomlkit
+          typing-extensions
+        ];
+
+        pythonRelaxDeps = [ "pyopenssl" ];
+
+        # Only the extra pinned by snowflake-cli upstream
+        optional-dependencies = {
+          secure-local-storage = [ final.keyring ];
+        };
+
+        doCheck = false;
+      };
+    };
+  };
+  python3Packages = python'.pkgs;
+
   # RuntimeError: There is no active click context
   # Upstream pins click==8.1.8 and typer==0.17.3, see https://github.com/snowflakedb/snowflake-cli/issues/3175
   click_8_1 = python3Packages.click.overridePythonAttrs (_old: rec {
@@ -137,6 +190,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Long macOS tmpdir path gets wrapped mid-assertion
     "test_output_file_missing_parent_raises"
+
+    # AssertionError: assert 'None' == '2'
+    # (it's a race)
+    "test_executing_command_sends_project_definition_in_telemetry_data"
   ];
 
   disabledTestPaths = [
@@ -182,6 +239,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --fish <($out/bin/snow --show-completion fish) \
       --zsh <($out/bin/snow --show-completion zsh)
   '';
+
+  # Required for testing in the sandbox
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     changelog = "https://github.com/snowflakedb/snowflake-cli/blob/${finalAttrs.src.tag}/RELEASE-NOTES.md";

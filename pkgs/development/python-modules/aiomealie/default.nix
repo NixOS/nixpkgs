@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiomealie";
-  version = "2.1.3";
+  version = "2.1.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "joostlek";
     repo = "python-mealie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yf/16+Yi7Wvafl9mH5ah6SYbMtrhIXsn/4ajyjidR+M=";
+    hash = "sha256-m2AVvqGTb1hIlDzcR/jZbOGH+BVJI//lCCpg483p0HQ=";
   };
 
   build-system = [ hatchling ];

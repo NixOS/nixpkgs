@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   python3Packages,
   versionCheckHook,
@@ -56,6 +57,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
     certomancer
     aiohttp
   ]);
+
+  # oscrypto reads the macOS system trust store through the Security framework,
+  # which fails in the sandbox; like the Linux sandbox, use no system roots
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    cat > conftest.py <<EOF
+    import oscrypto.trust_list
+    oscrypto.trust_list.extract_from_system = lambda *args, **kwargs: []
+    EOF
+  '';
 
   disabledTestPaths = [
     # ImportError: cannot import name 'SOFTHSM' from 'test_utils.signing_commons'

@@ -1,6 +1,6 @@
 {
   lib,
-  libz,
+  zlib,
   pkg-config,
   rustPlatform,
   fetchFromGitHub,
@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

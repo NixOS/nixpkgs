@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ruby,
   bundlerEnv,
   udevCheckHook,
@@ -39,6 +40,7 @@ stdenv.mkDerivation {
     done
   '';
   buildInputs = [
+    bashNonInteractive
     gems
     ruby
   ];
@@ -46,6 +48,8 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     udevCheckHook
   ];
+
+  strictDeps = true;
 
   doInstallCheck = true;
 
@@ -70,6 +74,8 @@ stdenv.mkDerivation {
           chmod +x $bin
         done
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line tools to interact with Polar watches";

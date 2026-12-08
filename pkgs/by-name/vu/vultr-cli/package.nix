@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vultr-cli";
-  version = "3.11.0";
+  version = "3.12.0";
 
   src = fetchFromGitHub {
     owner = "vultr";
     repo = "vultr-cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-uHH8Rx7zxmOvW+KWycffvZDu2AoX8geqWzDlGuntPx0=";
+    hash = "sha256-Vib4dsUWfCOYY4dpCiWF9l/v325NzPMMbj9T8ox07PI=";
   };
 
-  vendorHash = "sha256-NXNFbSk62B4DfaQCc6S3k2CqT6kJE0DGxZzDWMbeBxU=";
+  vendorHash = "sha256-QqcdpVK+F8OqGsB1gg3/rwe9ipe9uqbH8IWJ+MkORbw=";
 
   nativeBuildInputs = [ installShellFiles ];
 

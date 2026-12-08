@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ricochet-refresh";
-  version = "3.0.47";
+  version = "3.0.48";
 
   src = fetchFromGitHub {
     owner = "blueprint-freespeech";
     repo = "ricochet-refresh";
     tag = "v${finalAttrs.version}-release";
     fetchSubmodules = true;
-    hash = "sha256-UFo3oz+A2/yiRx42W2KoxEtilxtZtKPW6v3gje/N9tY=";
+    hash = "sha256-L7ds1qyiS20kYSh/xrZ/m7tB2O+O0l0DNrWDqTP5OFg=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";

@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
   pname = "wuffs";
   version = "0.3.6";
 
+  __structuredAttrs = true;
+
   outputs = [
     "out"
     "dev"

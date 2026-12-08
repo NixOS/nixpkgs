@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   rustPlatform,
   python3,
   fetchFromGitHub,
@@ -40,7 +39,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Tool to compress some state in a Synapse instance's database";
     homepage = "https://github.com/matrix-org/rust-synapse-compress-state";
     license = lib.licenses.asl20;

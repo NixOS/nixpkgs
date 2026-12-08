@@ -2,38 +2,28 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   pkg-config,
   doxygen,
   cmake,
   readline,
 }:
-
 stdenv.mkDerivation (finalAttrs: {
-
   pname = "lolcode";
-  version = "0.11.2";
+  version = "1.3";
 
   src = fetchFromGitHub {
     owner = "justinmeza";
     repo = "lci";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-VMBW3/sw+1kI6iuOckSPU1TIeY6QORcSfFLFkRYw3Gs=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-0ULDfDkTz+kpWhiRR31wTYmx6I0Ac8/Jrfg5fXWtUhA=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "cmake4-fix";
-      url = "https://github.com/justinmeza/lci/commit/42ac17a22ddce737664b39a50442e6623a7e51a2.patch?full_index=1";
-      hash = "sha256-UwsR13lAkSz4gFHS28MyS9Nd7oyfQR+0BCp2lFs5UP4=";
-    })
-  ];
 
   nativeBuildInputs = [
     pkg-config
     cmake
     doxygen
   ];
+
   buildInputs = [ readline ];
 
   # Maybe it clashes with lci scientific logic software package...
@@ -47,9 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
       whose keywords are LOLspeak.
     '';
     license = lib.licenses.gpl3;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.quinnputer ];
     mainProgram = "lolcode-lci";
     platforms = lib.platforms.unix;
   };
-
 })

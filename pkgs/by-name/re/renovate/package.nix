@@ -22,7 +22,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "44.236.2";
+  version = "44.262.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-OxwVQQ+dGLIalWV1isP1WCNCTg/H2M1yYucSvuVKeqo=";
+    hash = "sha256-L3J3ATlm+kbVkX35aJjdGCzsUtZpYFCPanyu/eWpPH4=";
   };
 
   postPatch = ''
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-Z2YLkwWmrH4vLlzMz71THnDecNZZ1HpnQMuxRHovo7E=";
+    hash = "sha256-aXvcNgdIRB+0QudcJRJ6Tu9z7T8OAqupGHYxGBdpDgg=";
   };
 
   env.COREPACK_ENABLE_STRICT = 0;
@@ -72,11 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
   # new native dependencies could bloat up binary size.
   + ''
     pnpm rebuild
-    rm -rf node_modules/.pnpm/re2*/node_modules/re2/build/Release/{obj.target,.deps} \
-      node_modules/.pnpm/re2*/node_modules/re2/vendor
-
     pnpm build
     pnpm prune --prod --ignore-scripts
+
+    # re2 only needs its compiled addon at runtime, the rest of its build output
+    # and node-gyp reference python3, pnpm and nodejs-slim
+    re2=$(echo node_modules/.pnpm/re2@*/node_modules/re2)
+    find $re2/build -mindepth 1 ! -path $re2/build/Release ! -path $re2/build/Release/re2.node -delete
+    rm -r $re2/vendor $re2/../node-gyp node_modules/.pnpm/{node-gyp@*,node_modules/node-gyp}
 
     runHook postBuild
   '';
@@ -110,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     };
   };
+
+  disallowedRequisites = [
+    python3
+    pnpm
+    pnpm.nodejs-slim
+  ];
 
   meta = {
     description = "Cross-platform Dependency Automation by Mend.io";

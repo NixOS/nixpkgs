@@ -2,7 +2,7 @@
   callPackage,
   fetchFromGitHub,
   fetchpatch,
-  substitute,
+  replaceVars,
 }:
 
 callPackage ../generic.nix rec {
@@ -18,14 +18,7 @@ callPackage ../generic.nix rec {
   };
 
   patches = [
-    (substitute {
-      src = ./disable-git-version.patch;
-      substitutions = [
-        "--subst-var-by"
-        "version"
-        version
-      ];
-    })
+    (replaceVars ./disable-git-version.patch { inherit version; })
     # FIXME: Remove after next release
     (fetchpatch {
       name = "Update-desktop-build-script-for-Gradle-7.0+";

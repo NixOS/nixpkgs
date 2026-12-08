@@ -9,7 +9,7 @@
   enet,
   fetchFromGitHub,
   fmt,
-  ffmpeg_6-headless,
+  ffmpeg_7-headless,
   glslang,
   httplib,
   inih,
@@ -30,6 +30,7 @@
   SDL2,
   soundtouch,
   stdenv,
+  versionCheckHook,
   vulkan-headers,
   vulkan-memory-allocator,
   xbyak,
@@ -61,7 +62,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "azahar";
-  version = "2126.2";
+  version = "2127.1";
 
   src = fetchFromGitHub {
     owner = "azahar-emu";
@@ -70,11 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
     postCheckout = ''
       git -C "$out/externals" submodule update --init \
         teakra zstd discord-rpc spirv-headers spirv-tools sirit xxHash \
-        faad2/faad2 lodepng/lodepng dds-ktx nihstro "$out/dist/compatibility_list"
+        faad2/faad2 lodepng/lodepng dds-ktx nihstro microtar "$out/dist/compatibility_list"
       echo "${finalAttrs.version}" > "$out/GIT-TAG"
       git -C "$out" rev-parse HEAD > "$out/GIT-COMMIT"
     '';
-    hash = "sha256-wgF7n2ju8rP5jphHAj+fTLjfdhSz1OVDBHGNKJFlP2E=";
+    hash = "sha256-et6TElQwa1ZJpEOc+NYsiCMcYLohmzwxicF5EJM+TUo=";
   };
 
   patches = [ ./quartzcore.patch ];
@@ -96,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
     dynarmic
     enet
     fmt
-    ffmpeg_6-headless
+    ffmpeg_7-headless
     glslang
     httplib
     inih
@@ -149,6 +150,14 @@ stdenv.mkDerivation (finalAttrs: {
   + optionalString enableGamemode ''
     substituteInPlace externals/gamemode/include/gamemode_client.h \
       --replace-fail "libgamemode.so.0" "${getLib gamemode}/lib/libgamemode.so.0"
+  ''
+  # With Qt 6.12, include/QtGui/qwindowdefs.h is an unguarded forwarder whose
+  # #include_next resolves to itself, so #import skips the real header
+  + optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace src/citra_qt/util/metal_util.h \
+      --replace-fail '#import "qwindowdefs.h"' '#include <qwindowdefs.h>'
+    substituteInPlace src/citra_qt/util/metal_util.mm \
+      --replace-fail '#import <qwindowdefs.h>' '#include <qwindowdefs.h>'
   '';
 
   cmakeFlags = [
@@ -169,8 +178,15 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $out/Applications $out/bin
 
-    cp ./bin/Release/${finalAttrs.pname}-room $out/bin
-    cp -r ./bin/Release/${finalAttrs.pname}.app $out/Applications
+    cp ./bin/Release/azahar-room $out/bin
+    cp -r ./bin/Release/azahar.app $out/Applications
+
+    # launch through the bundle, the app warns when run directly
+    cat << EOF > $out/bin/azahar
+    #!${stdenv.shell}
+    exec open -na "$out/Applications/azahar.app" --args "\$@"
+    EOF
+    chmod +x $out/bin/azahar
 
     runHook postInstall
   '';
@@ -185,13 +201,30 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  # bin/azahar goes through `open` on darwin, which prints nothing
+  versionCheckProgram = optionalString stdenv.hostPlatform.isDarwin "${placeholder "out"}/Applications/azahar.app/Contents/MacOS/azahar";
+  versionCheckProgramArg = "-v";
+  preVersionCheck = ''
+    export QT_QPA_PLATFORM=offscreen
+  '';
+  versionCheckKeepEnvironment = [
+    "QT_QPA_PLATFORM"
+  ]
+  # asserts without HOME when the build user isn't in /etc/passwd
+  ++ optionals stdenv.hostPlatform.isDarwin [ "HOME" ];
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open-source 3DS emulator project based on Citra";
     homepage = "https://github.com/azahar-emu/azahar";
-    license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ marcin-serwin ];
+    license = lib.licenses.gpl3Plus;
+    maintainers = with lib.maintainers; [
+      iedame
+      marcin-serwin
+    ];
     mainProgram = "azahar";
     platforms = with lib.platforms; linux ++ darwin;
   };

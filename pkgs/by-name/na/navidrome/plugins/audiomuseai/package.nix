@@ -5,13 +5,13 @@
 }:
 buildNavidromeGoPlugin (finalAttrs: {
   pname = "audiomuseai";
-  version = "10";
+  version = "12";
 
   src = fetchFromGitHub {
     owner = "NeptuneHub";
     repo = "AudioMuse-AI-NV-plugin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nsutpiatfjwg3cruzz8Np6xEFm78Ea64B2e3zmaZu40=";
+    hash = "sha256-T+41xeeX4ioz8320cM4ccdjVoORX68cKX1U7jpAB5ao=";
   };
 
   vendorHash = "sha256-mXes+doBSa5kcfHp1cuzTz30wnyyPN7NLC0iOSL8FDo=";

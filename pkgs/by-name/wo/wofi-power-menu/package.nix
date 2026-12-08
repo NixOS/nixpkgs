@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wofi-power-menu";
-  version = "0.3.5";
+  version = "0.3.8";
 
   src = fetchFromGitHub {
     owner = "szaffarano";
     repo = "wofi-power-menu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5aWlTtFlflj1Ts0NU/afP9dp3+G6Vqgp220YD3q9sps=";
+    hash = "sha256-pB0X9UUqAjBrwLTSLxwr5y8TcFHtYWzvr01SDJtX5mc=";
   };
 
-  cargoHash = "sha256-wTDam0bBFss1DqdJNQ+lFwJUmVCQaIYtgC2wIMFO6sk=";
+  cargoHash = "sha256-MjrSOt/fvbdSOppqUeStEMBomKqLd8p3LmIfl9DVphw=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 

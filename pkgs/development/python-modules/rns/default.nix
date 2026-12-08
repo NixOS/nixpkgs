@@ -14,13 +14,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rns";
-  version = "1.6.0";
+  version = "1.6.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "rns";
     version = finalAttrs.version;
-    hash = "sha256-qpnVUNrNDIldgcrG0HQPvY6JvbPUUsVVpR7yMFpuXk0=";
+    hash = "sha256-WYxPUh+TS5eiHYVjV6jjQGNiXBXIAQSG7FR5jX6OX3A=";
   };
 
   patches = [
@@ -50,7 +50,6 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/markqvist/Reticulum/blob/${finalAttrs.version}/Changelog.md";
     license = lib.licenses.reticulum;
     maintainers = with lib.maintainers; [
-      drupol
       fab
       qbit
     ];

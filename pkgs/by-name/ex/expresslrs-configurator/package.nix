@@ -8,11 +8,12 @@
   electron,
   asar,
   git,
+  python3,
 }:
 
 let
   pname = "expresslrs-configurator";
-  version = "1.8.4";
+  version = "1.8.5";
   installPath = "share/${pname}";
   resourcesPath = "${installPath}/resources";
 in
@@ -22,7 +23,7 @@ stdenv.mkDerivation {
   src = fetchzip {
     url = "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/download/v${version}/${pname}-${version}.zip";
     stripRoot = false;
-    hash = "sha256-aP706aSHVdZlk+9tcIKrtmalQxDbobh4UFLXD3ItrEI=";
+    hash = "sha256-Eqg0kUBoedG04npLkWPkQFRIp07bNSowOvanG+DT/8w=";
   };
 
   nativeBuildInputs = [
@@ -65,7 +66,12 @@ stdenv.mkDerivation {
 
     makeWrapper '${lib.getExe electron}' "$out/bin/${pname}" \
       --add-flags "$out/${resourcesPath}/app.asar" \
-      --prefix PATH : ${lib.makeBinPath [ git ]} \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          git
+          python3
+        ]
+      } \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]} \
       --set ELECTRON_OVERRIDE_DIST_PATH "${electron}/lib/electron" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"

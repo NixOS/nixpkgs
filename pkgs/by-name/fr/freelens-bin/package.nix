@@ -16,20 +16,20 @@
 let
 
   pname = "freelens-bin";
-  version = "2.0.0";
+  version = "2.1.0";
 
   sources = {
     x86_64-linux = {
       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-amd64.AppImage";
-      hash = "sha256-NyoBl2UXCtQgsCJNZT1Ijr68QfqpcgUvo98TN8LLEdE=";
+      hash = "sha256-D3xaJA7e5mTSXxwYKDp6Z62Y3PM/TQPMMZv1gb/tG9I=";
     };
     aarch64-linux = {
       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-arm64.AppImage";
-      hash = "sha256-1JFCwg/+e004G6frTULh8aCuYVzkNXIPQbS4MJyborw=";
+      hash = "sha256-yrYLSKDR/SryOLGfAXzALi/Oe/14M/b4dLWQxvsJ9gY=";
     };
     aarch64-darwin = {
       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-arm64.dmg";
-      hash = "sha256-WEErbbNnxOfwgbHuFLhM7PDZ7QDLWFP+erz0DqBiA7U=";
+      hash = "sha256-1OAVXEKego7dXA/dER4N/SGBDmONK6rJUaZ399ieYwA=";
     };
   };
 

@@ -9,12 +9,6 @@ let
   cfg = config.services.moonshine;
   tomlFormat = pkgs.formats.toml { };
   configFile = tomlFormat.generate "moonshine-config.toml" cfg.settings;
-
-  runScript = pkgs.writeShellScriptBin "moonshine-server" ''
-    export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(${lib.getExe' pkgs.coreutils "id"} -u)}"
-    export DBUS_SESSION_BUS_ADDRESS="''${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
-    exec ${lib.getExe cfg.package} ${configFile} "$@"
-  '';
 in
 {
   options.services.moonshine = {
@@ -35,21 +29,22 @@ in
     settings = lib.mkOption {
       type = tomlFormat.type;
       default = { };
-      example = lib.literalExpression ''
+      example = lib.literalExpression /* nix */ ''
         {
           name = "my-desktop";
           address = "0.0.0.0";
           application = [
             {
               title = "Steam";
-              command = [ "steam" "steam://open/bigpicture" ];
+              command = [ "steam" "-steamos3" "steam://open/bigpicture" ];
+              steam_integration = true;
             }
           ];
           application_scanner = [
             {
               type = "steam";
               library = "$HOME/.local/share/Steam";
-              command = [ "steam" "-bigpicture" "steam://rungameid/{game_id}" ];
+              command = [ "steam" "-steamos3" "-bigpicture" "steam://rungameid/{game_id}" ];
             }
           ];
         }
@@ -121,19 +116,27 @@ in
         assertion = lib.hasAttr cfg.user config.users.users;
         message = "services.moonshine.user refers to undeclared user '${cfg.user}'.";
       }
+      {
+        assertion = config.security.allowUserNamespaces;
+        message = "moonshine requires unprivileged user namespaces for bubblewrap.";
+      }
     ];
 
     boot.kernelModules = [
-      "uinput"
       "uhid"
+      "cuse" # used by Moonshine's uinput proxy
     ];
 
     environment.systemPackages = [ cfg.package ];
 
-    # Make the implicit WSI Vulkan layer available to launched applications.
-    hardware.graphics = {
-      enable = true;
-      extraPackages = [ cfg.package ];
+    hardware = {
+      # Make the implicit WSI Vulkan layer available to launched applications.
+      graphics = {
+        enable = true;
+        extraPackages = [ cfg.package ];
+      };
+
+      uinput.enable = true;
     };
 
     networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
@@ -144,35 +147,28 @@ in
       ];
       allowedUDPPorts = [
         5353 # moonshine has an embedded mDNS responder that does not conflict with avahi
+        47990 # browser streaming
         (cfg.settings.stream.video.port or 47998)
         (cfg.settings.stream.control.port or 47999)
         (cfg.settings.stream.audio.port or 48000)
       ];
     });
 
+    security.polkit.enable = true;
+
     services.udev.packages = [ cfg.package ];
 
-    systemd.services.moonshine = {
-      description = "Streaming server using the NVIDIA GameStream / Moonlight protocol.";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-      path = [ pkgs.xwayland ] ++ cfg.extraPackages;
-      environment = {
-        MOONSHINE_LOG = "moonshine=info";
-      }
-      // cfg.environment;
-      serviceConfig = {
-        User = cfg.user;
-        SupplementaryGroups = [ "moonshine" ];
-        ExecStart = lib.getExe runScript;
-        Restart = "on-failure";
-        RestartSec = 5;
-        DeviceAllow = [
-          "/dev/uinput rw"
-          "/dev/uhid rw"
-          "char-drm rw"
-          "char-nvidia rw"
-          "char-nvidia-uvm rw"
+    systemd = {
+      packages = [ cfg.package ];
+
+      services."moonshine@${cfg.user}" = {
+        overrideStrategy = "asDropin";
+        wantedBy = [ "default.target" ];
+        path = cfg.extraPackages;
+        environment = cfg.environment;
+        serviceConfig.ExecStart = [
+          ""
+          "${lib.getExe' cfg.package "start-moonshine.sh"} ${configFile}"
         ];
       };
     };
@@ -181,7 +177,10 @@ in
       groups.moonshine = { };
       users.${cfg.user} = {
         linger = true;
-        extraGroups = [ "input" ];
+        extraGroups = [
+          "input"
+          "uinput"
+        ];
       };
     };
   };

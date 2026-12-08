@@ -19,6 +19,7 @@
   # tests
   av,
   datafusion,
+  gitMinimal,
   inline-snapshot,
   polars,
   pytestCheckHook,
@@ -106,6 +107,7 @@ buildPythonPackage {
   nativeCheckInputs = [
     av
     datafusion
+    gitMinimal
     inline-snapshot
     polars
     pytestCheckHook
@@ -142,6 +144,7 @@ buildPythonPackage {
     # ConnectionError: Connection: connecting to server: transport error
     "test_batch_shape"
     "test_catalog_client_accepts_http_url"
+    "test_default_storage_directory"
     "test_isolated_streams"
     "test_roundtrip_parity"
     "test_send_dataframe_roundtrip"
@@ -151,6 +154,7 @@ buildPythonPackage {
     "test_server_with_dataset_files"
     "test_server_with_dataset_prefix"
     "test_server_with_multiple_datasets"
+    "test_span_table_to_curation_loads_images_and_skips_missing_values"
 
     # AttributeError: 'datetime.datetime' object has no attribute 'value'
     "test_lenses_time_extraction"
@@ -163,6 +167,14 @@ buildPythonPackage {
     # expected "FFmpeg executable not found" error can be raised, so the
     # pytest.raises regex does not match (rerun.src is fetched without fetchLFS).
     "test_b_frames_without_ffmpeg_reports_missing_ffmpeg"
+
+    # RuntimeError: MP4 error: MP4 demux: MP4 error: ftyp not found. The mp4 asset is a Git LFS
+    # pointer, not the real video (rerun.src is fetched without fetchLFS).
+    "test_info_counts_gops"
+    "test_info_describes_the_source_file"
+    "test_info_ignores_the_reader_configuration"
+    "test_info_keyframes_match_the_stream"
+    "test_info_of_a_b_frame_source_needs_no_ffmpeg"
   ];
 
   disabledTestPaths = [
@@ -191,9 +203,11 @@ buildPythonPackage {
     # real binaries (rerun.src is fetched without fetchLFS).
     "rerun_py/tests/integration/test_hdf5_reader.py"
 
-    # ModuleNotFoundError: No module named 'mdlint'. It sits next to the test file, which is
+    # ModuleNotFoundError: No module named '...'. The module sits next to the test file, which is
     # not on `sys.path` as `scripts/ci` has no `__init__.py`.
+    "scripts/ci/check_test_targets_test.py"
     "scripts/ci/mdlint_test.py"
+    "scripts/ci/test_numpy1.py"
 
     # "fixture 'benchmark' not found"
     "tests/python/log_benchmark/test_log_benchmark.py"
@@ -202,8 +216,8 @@ buildPythonPackage {
     # ValueError: Failed to start Rerun server: Error loading RRD: couldn't decode "/build/source/tests/assets/rrd/dataset/file4.rrd"
     "rerun_py/tests/e2e_redap_tests"
 
-    # ConnectionError: Connection: connecting to server: transport error
-    "rerun_py/tests/api_sandbox/"
+    # ConnectionError: connecting to server: transport error (Connection)
+    "rerun_py/tests/unit/test_dataloader_source.py"
 
     # RuntimeError: Failed to load URDF file: No elements found. `so100.urdf` is a Git LFS
     # pointer file, not the real model (rerun.src is fetched without fetchLFS).

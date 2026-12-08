@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libhx";
-  version = "5.5";
+  version = "5.7";
 
   src = fetchFromCodeberg {
     tag = "v${finalAttrs.version}";
     owner = "jengelh";
     repo = "libhx";
-    hash = "sha256-P/npMEjQi81AVAIMjnPgGrm8bwJEWdCbWDuL3uPnRQs=";
+    hash = "sha256-F3uRbM5MHZscA0bQWZ3TzidTVjXoKaaR+7lqnbnsDiU=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];

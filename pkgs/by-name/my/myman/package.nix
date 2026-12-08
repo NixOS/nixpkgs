@@ -5,7 +5,6 @@
   groff,
   mandoc,
   ncurses,
-  nix-update-script,
   util-linux,
   versionCheckHook,
 }:
@@ -46,13 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
 
-  passthru.updateScript = nix-update-script { };
-
   meta = {
     description = "Text-mode videogame inspired by Namco's Pac-Man";
     homepage = "https://myman.sourceforge.io/";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ silverhadch ];
+    maintainers = with lib.maintainers; [ silver-zxy ];
     platforms = lib.platforms.unix;
     mainProgram = "myman";
   };

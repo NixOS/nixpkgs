@@ -1,0 +1,12 @@
+--- a/buf/internal/toolchain.bzl
++++ b/buf/internal/toolchain.bzl
+@@ -102,6 +102,9 @@
+     return goos, goarch
+ 
+ def _buf_download_releases_impl(ctx):
++    ctx.file("BUILD", "")
++    return
++
+     version = ctx.attr.version
+     repository_url = ctx.attr.repository_url
+     sha256 = ctx.attr.sha256

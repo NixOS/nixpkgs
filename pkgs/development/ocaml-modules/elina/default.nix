@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
 
   createFindlibDestdir = true;
 
+  env.CFLAGS = "-Wno-error=incompatible-pointer-types";
+
   meta = {
     description = "ETH LIbrary for Numerical Analysis";
     homepage = "https://elina.ethz.ch/";

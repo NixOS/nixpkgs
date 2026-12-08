@@ -35,7 +35,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gridcraft";
-  version = "0.17.0";
+  version = "0.20.0";
 
   __structuredAttrs = true;
 
@@ -43,10 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "gridcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-95YijEgD9A5DJpBTuPWpM8q3PasnLFChJOSICmtpRC4=";
+    hash = "sha256-rNTqRih+U5uqQX71btA+6i3mD0lDBv5WS8zBfq7VYXw=";
   };
 
-  cargoHash = "sha256-Mb3HBd3fquTqMYkJ6m+j/+V7Yx5zg2a2LU3b98QEab4=";
+  cargoHash = "sha256-MY7wXgsN56KZfD17jvzUGlhUirce83R1KZp/VmsyOoo=";
 
   env = {
     CRAFT_FONTS_DIR = craft-fonts;
@@ -58,6 +58,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # sandbox ("required built-in appearance SystemAppearance not found").
   postPatch = ''
     sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
+    substituteInPlace apps/gridcraft/src/main.rs \
+      --replace-fail 'app.start_update_check();' '// app.start_update_check();'
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     rm apps/gridcraft/tests/mac_menu_appkit.rs
@@ -73,6 +77,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # The gridcraft crate runs live GPU tests. MCP tests talk over loopback.
   cargoTestFlags = [
     "--package=gridcraft-cli"
+  ];
+
+  # apps/gridcraft-cli/tests/it/sandbox.rs (new in 0.19.x): confined-launcher tests
+  # hardcode FHS paths (/usr/bin/cat, …) and need host Landlock outside the Nix sandbox.
+  checkFlags = [
+    "--skip=sandbox::"
   ];
 
   __darwinAllowLocalNetworking = true;
@@ -111,7 +121,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       lib.licenses.mit
       lib.licenses.asl20
     ];
-    maintainers = with lib.maintainers; [ sophronesis ];
+    maintainers = with lib.maintainers; [
+      cleboost
+      sophronesis
+    ];
     mainProgram = "gridcraft";
   };
 })

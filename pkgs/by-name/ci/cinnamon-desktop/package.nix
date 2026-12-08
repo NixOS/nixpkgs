@@ -1,16 +1,20 @@
 {
   fetchFromGitHub,
+  bubblewrap,
+  fontconfig,
   gdk-pixbuf,
+  gettext,
   gobject-introspection,
   gtk3,
-  intltool,
   isocodes,
+  libseccomp,
   meson,
   ninja,
   pkg-config,
   pulseaudio,
   python3,
   lib,
+  replaceVars,
   stdenv,
   systemdLibs,
   xkeyboard_config,
@@ -19,18 +23,28 @@
   libxkbfile,
   wrapGAppsHook3,
   glib,
+  # bubblewrap sandbox is only supported on x86_64 and aarch64
+  # https://github.com/linuxmint/cinnamon-desktop/blob/e8066dc2bfb7d115636516f3ec2ed76be4ecc088/meson.build#L53
+  enableBubblewrap ? stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-desktop";
-  version = "6.6.2";
+  version = "6.8.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-desktop";
     tag = finalAttrs.version;
-    hash = "sha256-AcUJ9anKuvUAJKaQVHbkYShmrlSHG35gV/NIkPgJojk=";
+    hash = "sha256-queTutRSY/VLOOMvw5sylfDQKpMfpXfh7sPAfPreRtc=";
   };
+
+  patches = [
+    (replaceVars ./bubblewrap-paths.patch {
+      bubblewrap_bin = "${bubblewrap}/bin/bwrap";
+      inherit (builtins) storeDir;
+    })
+  ];
 
   outputs = [
     "out"
@@ -44,10 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bubblewrap
+    fontconfig
     gdk-pixbuf
     isocodes
     systemdLibs
     xkeyboard_config
+    libseccomp
     libxkbfile
     libxext
     libxrandr
@@ -58,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     python3
     wrapGAppsHook3
-    intltool
+    gettext
     pkg-config
     gobject-introspection
   ];
@@ -68,6 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs install-scripts/meson_install_schemas.py
     sed "s|/usr/share|/run/current-system/sw/share|g" -i ./schemas/* # NOTE: unless this causes a circular dependency, we could link it to cinnamon/share/cinnamon
   '';
+
+  mesonFlags = [
+    (lib.mesonEnable "bubblewrap" enableBubblewrap)
+  ];
 
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-desktop";

@@ -133,6 +133,15 @@ buildPythonPackage (finalAttrs: {
     "test_ts_fetch_requests"
   ];
 
+  # oscrypto reads the macOS system trust store through the Security framework,
+  # which fails in the sandbox; like the Linux sandbox, use no system roots
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    cat > conftest.py <<EOF
+    import oscrypto.trust_list
+    oscrypto.trust_list.extract_from_system = lambda *args, **kwargs: []
+    EOF
+  '';
+
   __darwinAllowLocalNetworking = true;
 
   pythonImportsCheck = [ "pyhanko" ];
@@ -172,7 +181,5 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/${finalAttrs.src.tag}/docs/changelog.rst#pyhanko";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.antonmosich ];
-    # OSError: One or more parameters passed to a function were not valid.
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

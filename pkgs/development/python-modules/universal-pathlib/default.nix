@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "universal-pathlib";
-  version = "0.3.10";
+  version = "0.3.11";
   pyproject = true;
 
   src = fetchPypi {
     pname = "universal_pathlib";
     inherit version;
-    hash = "sha256-RIfLyQcwpIz7ZPgR2Z4UtvrtbXOEIM1fk/WfSOaTC/s=";
+    hash = "sha256-CXw1QllqVePf72+XwMkKBmUoDDeMNcTu7W+JF8iBnrc=";
   };
 
   build-system = [

@@ -20,20 +20,23 @@
   pam,
   util-linux,
   json_c,
+  jq,
+  makeWrapper,
   nixosTests,
   ncurses,
+  openssl,
   zlib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snapper";
-  version = "0.13.1";
+  version = "0.13.2";
 
   src = fetchFromGitHub {
     owner = "openSUSE";
     repo = "snapper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oPIIEReHWkWSj4K/mi1VD3Ukaltquzqh8UVBPc4q+vw=";
+    hash = "sha256-1IeNSWedh3s9ACAKmN5rUhVWorDCE5tGjHZifmBZzUM=";
   };
 
   strictDeps = true;
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xsl
     libxslt
     docbook_xml_dtd_45
+    makeWrapper
   ];
   buildInputs = [
     acl
@@ -59,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     util-linux
     json_c
     ncurses
+    openssl
     zlib
   ];
 
@@ -74,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-ext4" # requires patched kernel & e2fsprogs
+    "BTRFS_BIN=${btrfs-progs}/bin/btrfs"
     "DIFFBIN=${diffutils}/bin/diff"
     "RMBIN=${coreutils}/bin/rm"
   ];
@@ -83,13 +89,21 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     rm -r $out/etc/cron.*
     patchShebangs $out/lib/zypp/plugins/commit/*
-    for file in \
-      $out/lib/pam_snapper/* \
-      $out/lib/systemd/system/* \
-      $out/share/dbus-1/system-services/* \
-    ; do
-      substituteInPlace $file --replace-warn "/usr" "$out"
-    done
+    substituteInPlace \
+      "$out"/lib/pam_snapper/*.sh \
+      "$out"/lib/systemd/system/*.service \
+      "$out"/share/dbus-1/system-services/*.service \
+      --replace-fail "/usr" "$out"
+  '';
+
+  postFixup = ''
+    wrapProgram $out/bin/snapper-sync \
+      --prefix PATH : "$out/bin:${
+        lib.makeBinPath [
+          coreutils
+          jq
+        ]
+      }"
   '';
 
   passthru.tests.snapper = nixosTests.snapper;

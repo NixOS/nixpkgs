@@ -204,6 +204,14 @@ rec {
         version = "8";
         arch = "armv8-a";
       };
+      arm64ec = {
+        bits = 64;
+        significantByte = littleEndian;
+        family = "arm"; # Per https://learn.microsoft.com/en-us/windows/arm/arm64ec, Windows treats ARM64EC as x86_64.
+        version = "8";
+        arch = "armv8-a";
+        subArch = "arm64ec";
+      };
       aarch64_be = {
         bits = 64;
         significantByte = bigEndian;

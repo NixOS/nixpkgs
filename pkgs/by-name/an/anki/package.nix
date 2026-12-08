@@ -14,6 +14,8 @@
   zstd,
   callPackage,
   nixosTests,
+  nix-update-script,
+  _experimental-update-script-combinators,
   nodejs,
   jq,
   protobuf_31,
@@ -26,7 +28,7 @@
   yarn,
   yarn-berry_4,
   runCommand,
-  substitute,
+  replaceVars,
 
   wrapGAppsHook3,
 
@@ -162,13 +164,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/ankitects/anki/blob/main/package.json#L103
-    (substitute {
-      src = ./patches/yarn-fix.patch;
-      substitutions = [
-        "--replace-fail"
-        "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-        yarn-berry.lockfileVersion
-      ];
+    (replaceVars ./patches/yarn-fix.patch {
+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
     })
   ];
 
@@ -360,6 +357,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     inherit python;
     withAddons = ankiAddons: callPackage ./with-addons.nix { inherit ankiAddons; };
     tests.anki-sync-server = nixosTests.anki-sync-server;
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script { })
+      python.pkgs.anki-mac-helper.updateScript
+    ];
   };
 
   meta = {

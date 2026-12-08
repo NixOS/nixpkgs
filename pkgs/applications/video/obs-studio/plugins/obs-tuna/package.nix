@@ -9,11 +9,14 @@
   dbus,
   pkg-config,
   qt6,
+  libmpdclient,
+  taglib,
+  utf8cpp,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-tuna";
-  version = "1.9.11";
+  version = "1.9.12";
 
   nativeBuildInputs = [
     cmake
@@ -26,15 +29,21 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     curl
     dbus
+    libmpdclient
+    utf8cpp
   ];
 
   src = fetchFromGitHub {
     owner = "univrsal";
     repo = "tuna";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-XB2qQ96HhZRpONE8EOYHbKWvI52EZwkNCyfBv6UkRjU=";
-    fetchSubmodules = true;
+    tag = finalAttrs.version;
+    hash = "sha256-Y7jU3toJgDWf4vvqCmrDGm7q0VL43oTI7ZTlN64CRrM=";
   };
+
+  cmakeFlags = [
+    # deps/CMakeLists.txt fetches taglib at configure time and links it statically
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TAGLIB" "${taglib.src}")
+  ];
 
   dontWrapQtApps = true;
 

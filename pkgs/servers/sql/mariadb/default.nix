@@ -310,8 +310,15 @@ let
         propagatedBuildInputs = lib.optional withNuma numactl;
 
         postPatch = ''
-          substituteInPlace scripts/galera_new_cluster.sh \
-            --replace ":-mariadb" ":-mysql"
+          # Pass the bootstrap flag through systemd's manager environment.
+          sed -i '/^# INSTALL_RUNDIR/,$d; /^echo _WSREP_NEW_CLUSTER/,$d' scripts/galera_new_cluster.sh
+          cat >> scripts/galera_new_cluster.sh <<'EOF'
+          trap 'systemctl unset-environment _WSREP_NEW_CLUSTER' EXIT
+          trap 'exit 1' HUP INT TERM
+
+          systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
+              systemctl restart "''${1:-mysql.service}"
+          EOF
         '';
 
         cmakeFlags =
@@ -410,8 +417,8 @@ self: {
   # see https://mariadb.org/about/#maintenance-policy for EOLs
   mariadb_1011 = self.callPackage generic {
     # Supported until 2028-02-16
-    version = "10.11.18";
-    hash = "sha256-pGhSxoB1vnwxx7M/7iM8W1oAyMKBF/UgTRJOTy/Vb6g=";
+    version = "10.11.19";
+    hash = "sha256-uOVD7mnTgPsc/VYyJvSeD+luTWfnt6kEXuUUoWjtIGY=";
   };
   mariadb_114 = self.callPackage generic {
     # Supported until 2029-05-29

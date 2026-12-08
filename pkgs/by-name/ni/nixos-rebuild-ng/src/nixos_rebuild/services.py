@@ -406,16 +406,3 @@ def repl(
         )
     else:
         nix.repl(build_attr, grouped_nix_args.build_flags)
-
-
-def write_version_suffix(grouped_nix_args: GroupedNixArgs) -> None:
-    nixpkgs_path = nix.find_file("nixpkgs", grouped_nix_args.build_flags)
-    rev = nix.get_nixpkgs_rev(nixpkgs_path)
-    if nixpkgs_path and rev:
-        try:
-            (nixpkgs_path / ".version-suffix").write_text(rev)
-        except OSError as error:
-            logger.debug(
-                "ignoring error while writing '.version-suffix' to nixpkgs: %s",
-                error,
-            )
