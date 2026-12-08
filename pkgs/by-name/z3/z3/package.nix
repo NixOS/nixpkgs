@@ -150,6 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
   installCheckPhase = ''
     runHook preInstallCheck
 
+    [[ "$("$out/bin/z3" ${./tests/hello.smt2})" == $'sat\n1' ]]
+
     ${lib.optionalString pythonBindings ''
       PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
         ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
