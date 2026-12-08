@@ -6,7 +6,6 @@
 ### - Run the unit test by running: python3 -m unittest pkgs/desktops/gnome/extensions/update-extensions.py
 ### - Run the type checking by running: nix run nixpkgs#mypy pkgs/desktops/gnome/extensions/update-extensions.py
 
-import base64
 import json
 import logging
 import argparse
@@ -48,7 +47,7 @@ updater_dir_path = Path(__file__).resolve().parent
 def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
     """
     Download the extension and hash it. We use `nix-prefetch-url` for this for efficiency reasons.
-    Returns a tuple with the hash (Nix-compatible) of the zip file's content and the base64-encoded content of its metadata.json.
+    Returns a tuple with the hash (Nix-compatible) of the zip file's content and the content of its metadata.json.
     """
 
     # The download URLs follow this schema
@@ -85,8 +84,8 @@ def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
     path = Path(lines[1].strip())
 
     # Get metadata.json content from nix-store
-    with open(path / "metadata.json", "r") as out:
-        metadata = base64.b64encode(out.read().encode("ascii")).decode()
+    with open(path / "metadata.json", "r", encoding="utf-8", newline="") as out:
+        metadata = out.read()
 
     return hash, metadata
 
@@ -187,7 +186,7 @@ def process_extension(extension: dict[str, Any]) -> dict[str, Any] | None:
                 "description": str,
                 "link": str,
                 "shell_version_map": {
-                    str: { "version": int, "sha256": str, "metadata": <hex> },
+                    str: { "version": int, "sha256": str, "metadata": str },
                     …
                 }
             }
@@ -331,26 +330,22 @@ def serialize_extensions(processed_extensions: list[dict[str, Any]]) -> None:
                 out.write("[ ")
             else:
                 out.write(", ")
-            # Dump each extension into a single-line string first
-            serialized_extension = json.dumps(extension, ensure_ascii=False)
-            # Inject line breaks for each supported version
-            for version in supported_versions:
-                # This one only matches the first entry
-                serialized_extension = serialized_extension.replace(
-                    f'{{"{version}": {{',
-                    f'{{\n    "{version}": {{',
-                )
-                # All other entries
-                serialized_extension = serialized_extension.replace(
-                    f', "{version}": {{',
-                    f',\n    "{version}": {{',
-                )
-            # One last line break around the closing braces
-            serialized_extension = serialized_extension.replace("}}}", "}\n  }}")
-
-            out.write(serialized_extension)
+            out.write(serialize_extension(extension))
             out.write("\n")
         out.write("]\n")
+
+
+def serialize_extension(extension: dict[str, Any]) -> str:
+    extension = dict(extension)
+    shell_version_map = extension.pop("shell_version_map")
+    # Dump everything except the supported versions into a single line, dropping the closing brace
+    serialized = json.dumps(extension, ensure_ascii=False)[:-1]
+    # Put each supported version on its own line
+    versions = ",\n".join(
+        f"    {json.dumps(shell_version)}: {json.dumps(info, ensure_ascii=False)}"
+        for shell_version, info in shell_version_map.items()
+    )
+    return f'{serialized}, "shell_version_map": {{\n{versions}\n  }}}}'
 
 
 def find_collisions(

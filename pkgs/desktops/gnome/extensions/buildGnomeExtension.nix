@@ -21,7 +21,7 @@ let
       # Extension version numbers are integers
       version,
       sha256,
-      # Hex-encoded string of JSON bytes
+      # Contents of the extension's metadata.json at the time of the last update
       metadata,
     }:
 
@@ -40,7 +40,7 @@ let
         # with their content from when we last updated, and thus get a deterministic output
         # hash.
         postFetch = ''
-          echo "${metadata}" | base64 --decode > $out/metadata.json
+          printf '%s' ${lib.escapeShellArg metadata} > $out/metadata.json
         '';
       };
       nativeBuildInputs = with pkgs; [ buildPackages.glib ];
