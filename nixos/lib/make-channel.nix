@@ -35,6 +35,7 @@ pkgs.releaseTools.makeSourceTarball {
     NIX_STATE_DIR=$TMPDIR nix-env -f ../$releaseName/default.nix -qaP --meta --show-trace --xml \* > /dev/null
     cd ..
     chmod -R u+w $releaseName
+    ${pkgs.python3Minimal.interpreter} ${../../pkgs/top-level/tarball-file-list.py} $releaseName > tarball-files
 
     # The compression tasks are shortlived; use all available CPUs (-T0) to
     # prioritize fast channel advancement.
@@ -47,10 +48,11 @@ pkgs.releaseTools.makeSourceTarball {
       --group=0 \
       --numeric-owner \
       --format=gnu \
-      --sort=name \
       --mtime="@$SOURCE_DATE_EPOCH" \
       --hard-dereference \
-      $releaseName
+      --no-recursion \
+      --null \
+      --files-from=tarball-files
 
     tar \
       --create \
@@ -61,9 +63,10 @@ pkgs.releaseTools.makeSourceTarball {
       --group=0 \
       --numeric-owner \
       --format=gnu \
-      --sort=name \
       --mtime="@$SOURCE_DATE_EPOCH" \
       --hard-dereference \
-      $releaseName
+      --no-recursion \
+      --null \
+      --files-from=tarball-files
   '';
 }
