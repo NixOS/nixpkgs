@@ -3761,8 +3761,11 @@ with pkgs;
     prefetch-swiftpm-deps
     sourcekit-lsp
     swift
+    swift-corelibs-foundation
     swift-corelibs-libdispatch
     swift-format
+    swift-foundation
+    swift-foundation-icu
     swiftpm
     swiftpm2nix
     swiftpmDepsUpdater
