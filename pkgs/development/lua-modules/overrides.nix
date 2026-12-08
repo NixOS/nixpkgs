@@ -562,7 +562,7 @@ in
   lua-resty-openidc = prev.lua-resty-openidc.overrideAttrs (old: {
     postConfigure = (old.postConfigure or "") + ''
       substituteInPlace "$rockspecFilename" \
-        --replace-fail 'lua-resty-session == 4.2.0-1' 'lua-resty-session >= 4.2.0, < 5.0'
+        --replace-fail 'lua-resty-session == 4.3.0-1' 'lua-resty-session >= 4.3.0, < 5.0'
     '';
   });
 
