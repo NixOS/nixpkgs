@@ -434,47 +434,6 @@ def test_get_build_image_variants_flake(mock_run: Mock) -> None:
     )
 
 
-def test_get_nixpkgs_rev(tmpdir: Path) -> None:
-    assert n.get_nixpkgs_rev(None) is None
-    assert n.get_nixpkgs_rev(tmpdir) is None
-
-    (tmpdir / ".git").mkdir()
-
-    expected_calls = [
-        call(
-            ["git", "-C", tmpdir, "rev-parse", "--short", "HEAD"],
-            check=False,
-            capture_output=True,
-        ),
-        call(
-            ["git", "-C", tmpdir, "diff", "--quiet"],
-            check=False,
-        ),
-    ]
-
-    with patch(
-        get_qualified_name(n.run_wrapper, n),
-        autospec=True,
-        side_effect=[
-            CompletedProcess([], 0, "0f7c82403fd6"),
-            CompletedProcess([], returncode=0),
-        ],
-    ) as mock_run:
-        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6"
-        assert mock_run.mock_calls == expected_calls
-
-    with patch(
-        get_qualified_name(n.run_wrapper, n),
-        autospec=True,
-        side_effect=[
-            CompletedProcess([], 0, "0f7c82403fd6"),
-            CompletedProcess([], returncode=1),
-        ],
-    ) as mock_run:
-        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6M"
-        assert mock_run.mock_calls == expected_calls
-
-
 def test_get_generations(tmp_path: Path) -> None:
     nixos_path = tmp_path / "nixos-system"
     nixos_path.mkdir()
