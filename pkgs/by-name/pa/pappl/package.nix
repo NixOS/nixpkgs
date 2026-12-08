@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   avahi,
   cups,
   gnutls,
@@ -13,7 +14,6 @@
   pam,
   zlib,
 }:
-
 stdenv.mkDerivation (finalAttrs: {
   pname = "pappl";
   version = "1.4.13";
@@ -24,6 +24,23 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-ph3QiyVphcv6FRLXZ2uTXelOmzxDLtHGGYcJaDFNxiI=";
   };
+
+  patches = [
+    # <https://github.com/NixOS/nixpkgs/issues/599327>
+    (fetchpatch {
+      name = "CVE-2026-144438.patch";
+      url = "https://github.com/michaelrsweet/pappl/commit/3f647f7cadb59083d714d122182ca52da4165d18.patch";
+      includes = [ "pappl/job-filter.c" ];
+      hash = "sha256-wkfsCJoFc5RRZMHpl4i59tgsqjHyX3vrOyKcV1A8Kyo=";
+    })
+
+    # Required for images without resolution metadata.
+    (fetchpatch {
+      name = "pappl-nonzero-ppi.patch";
+      url = "https://github.com/michaelrsweet/pappl/commit/ecd8285d899c54766e35b2ae9a98a38c05e3ba2a.patch";
+      hash = "sha256-ujXgWd+J7TYoR9V/Hf3aSM6CoyVNHSpozy8yXe8v9nA=";
+    })
+  ];
 
   outputs = [
     "out"
@@ -68,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/michaelrsweet/pappl";
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux; # should also work for darwin, but requires additional work
+    # FIXME: The upstream CVE fix requires long to be wider than int.
+    broken = stdenv.hostPlatform.is32bit;
     maintainers = [ lib.maintainers.NotAShelf ];
   };
 })
