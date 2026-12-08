@@ -2669,6 +2669,12 @@
     githubId = 21687187;
     name = "Mirza Arnaut";
   };
+  aryan007h = {
+    email = "humon.dev@gmail.com";
+    github = "ARYAN007H";
+    githubId = 148761936;
+    name = "Aryan";
+  };
   asakura = {
     email = "mikalai.seva+nixpkgs@gmail.com";
     github = "asakura";
