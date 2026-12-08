@@ -31114,6 +31114,13 @@
     matrix = "@ty:tjll.net";
     name = "Tyler Langlois";
   };
+  tylerstyle = {
+    email = "tylerstyle@tergelius.de";
+    github = "tylerstyle";
+    githubId = 57803;
+    matrix = "@tylerstyle:tergelius.de";
+    name = "Ronny Terhuerne";
+  };
   tylervick = {
     email = "nix@tylervick.com";
     github = "tylervick";
