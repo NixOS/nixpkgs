@@ -1190,6 +1190,10 @@ let
     xml2 = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.perl ];
     xmlrectr = [ pkgs.pkg-config ];
     xslt = [ pkgs.pkg-config ];
+    yamaa = with pkgs; [
+      cargo
+      rustc
+    ];
     yaml12 = with pkgs; [
       cargo
       rustc
