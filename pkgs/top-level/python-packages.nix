@@ -17647,6 +17647,8 @@ self: super: with self; {
 
   python-telegram-bot = callPackage ../development/python-modules/python-telegram-bot { };
 
+  python-toon = callPackage ../development/python-modules/python-toon { };
+
   python-toolbox = callPackage ../development/python-modules/python-toolbox { };
 
   python-transip = callPackage ../development/python-modules/python-transip { };
