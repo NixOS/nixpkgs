@@ -1152,6 +1152,7 @@ let
       cargo
       rustc
     ];
+    zuhttp = [ pkgs.pkg-config ];
     # keep-sorted end
   };
 
@@ -1985,6 +1986,10 @@ let
       ++ lib.optionals stdenv.hostPlatform.isDarwin [ xz ];
     yyjsonr = [ pkgs.zlib ];
     zlib = [ pkgs.zlib ];
+    zuhttp = with pkgs; [
+      openssl
+      zlib
+    ];
     # keep-sorted end
   };
 
