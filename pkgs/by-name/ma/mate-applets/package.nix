@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-applets";
+    url = "https://github.com/mate-desktop/mate-applets";
     odd-unstable = true;
     rev-prefix = "v";
   };
