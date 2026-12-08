@@ -60,29 +60,29 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "repath-studio";
-  version = "0.4.29";
+  version = "0.4.31";
 
   src = fetchFromGitHub {
     owner = "repath-studio";
     repo = "repath-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DRlJ0Bjz02C9J/IDaMhb9f67Lh0c5mdtLMVFSJ3tfX8=";
+    hash = "sha256-DUbsojE+Q1RzbpTUEHH5yzuE3aDoszndN3+irdOEzTk=";
   };
 
   patches = [
+    ./0001-disable-auto-update-check.patch
     # outputHash of clojureHome changes each time `clojure` is updated
     # https://github.com/ngi-nix/ngipkgs/pull/1727#discussion_r2470180998
-    ./pin-clojure.patch
+    ./0002-pin-clojure.patch
     # checks have become flaky in nix build sandbox, increase timeout and disable dev/shm for chrome
-    ./fix-karma-sandbox.patch
-    ./0001-disable-auto-update-check.patch
+    ./0003-fix-karma-sandbox.patch
     # pyodide wheels are built locally from source
-    ./use-local-pyodide-wheels.patch
+    ./0004-use-local-pyodide-wheels.patch
   ];
 
   makeCacheWritable = true;
 
-  npmDepsHash = "sha256-BSM/iQH70EVBk1N4824yZEVT9gAxH0W0HKYMQjl7KdI=";
+  npmDepsHash = "sha256-/vtryek9CtSJBo6Eby+/LNKAgD0GYZ3oEbMhuvOnA9Q=";
 
   nativeBuildInputs = [
     finalAttrs.passthru.clojureWithHome
@@ -259,7 +259,7 @@ buildNpmPackage (finalAttrs: {
 
       dontFixup = true;
 
-      outputHash = "sha256-27DpHr8HxXU4QrGe1k09qiPNm3FsC9g5gkqn2Dqdv0U=";
+      outputHash = "sha256-Koybf/uQZ6KEvrSO0h/AFA6B430WKAkng9p/2xsHmhM=";
       outputHashMode = "recursive";
       outputHashAlgo = "sha256";
     };

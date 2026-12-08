@@ -1,15 +1,15 @@
-From 399263410c5edfb6bf1e359db6b9539e86687911 Mon Sep 17 00:00:00 2001
+From 1f5ad7dc190b6b17e09a9d75a0768f92687fd83c Mon Sep 17 00:00:00 2001
 From: phanirithvij <phanirithvij2000@gmail.com>
 Date: Thu, 30 Jul 2026 12:18:28 +0530
-Subject: [PATCH] disable auto update check
+Subject: [PATCH 1/4] disable auto update check
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- src/electron/main.cljs | 10 ----------
- 1 file changed, 10 deletions(-)
+ src/electron/main.cljs | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/src/electron/main.cljs b/src/electron/main.cljs
-index 716dc5a..7383798 100644
+index 716dc5a3..73837980 100644
 --- a/src/electron/main.cljs
 +++ b/src/electron/main.cljs
 @@ -5,7 +5,6 @@
@@ -45,5 +45,3 @@ index 716dc5a..7383798 100644
      (.handle ipcMain e #(f %2))))
  
  (defn register-window-events []
--- 
-2.55.0
