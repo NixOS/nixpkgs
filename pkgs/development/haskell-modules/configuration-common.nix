@@ -1198,7 +1198,7 @@ with haskellLib;
   # https://github.com/theam/require/pull/31
   require = doJailbreak super.require;
 
-  # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
+  # doctests runs cabal, which isn't available in the build
   jwt =
     lib.pipe
       (super.jwt.override {
@@ -1208,7 +1208,7 @@ with haskellLib;
         x509-store = self.crypton-x509-store;
       })
       [
-        dontCheck
+        (overrideCabal { testTargets = [ "testsuite" ]; })
         (appendPatch (fetchpatch {
           name = "jwt-cryptostore-0.6.patch";
           url = "https://github.com/puffnfresh/haskell-jwt/commit/5da5810a7fb8c45a3d0d275969282a0392d55969.patch";
