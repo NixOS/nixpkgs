@@ -1,0 +1,12 @@
+diff --git a/src/gui/tray/asyncimageresponse.cpp b/src/gui/tray/asyncimageresponse.cpp
+index 53b9990609..27211bb56d 100644
+--- a/src/gui/tray/asyncimageresponse.cpp
++++ b/src/gui/tray/asyncimageresponse.cpp
+@@ -6,6 +6,7 @@
+ #include "asyncimageresponse.h"
+ #include "trayimageutils.h"
+ 
++#include <QFileInfo>
+ #include <QIcon>
+ #include <QMimeDatabase>
+ #include <QPainter>

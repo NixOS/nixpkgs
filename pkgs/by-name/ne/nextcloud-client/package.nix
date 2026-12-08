@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+    ./0002-Fix-missing-QFileInfo-include.patch # https://github.com/nextcloud/desktop/pull/11432
   ];
 
   postPatch = ''
