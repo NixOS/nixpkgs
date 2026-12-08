@@ -742,6 +742,10 @@ let
     ];
     fftw = [ pkgs.pkg-config ];
     fftwtools = [ pkgs.pkg-config ];
+    fieldopt = with pkgs; [
+      cargo
+      rustc
+    ];
     fingerPro = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     fio = with pkgs; [
       cargo
