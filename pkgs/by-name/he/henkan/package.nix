@@ -6,16 +6,17 @@
 
 let
   pname = "henkan";
-  version = "1.6.1";
+  version = "1.9.0";
   src = fetchurl {
     url = "https://github.com/kaanreal/henkan/releases/download/v${version}/Henkan-v${version}-linux.AppImage";
-    hash = "sha256-T3zOuSM8daRFW3I/kVIDRuGHo02AP+Fn9axWrNi54cQ=";
+    hash = "sha256-CHLGh4lfhfSVFVepIcuj8b8nEwQdpPKbzoOWb3FJK1M=";
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
 in
 appimageTools.wrapType2 {
   inherit pname version src;
 
+  extraPkgs = pkgs: [ pkgs.ffmpeg-headless ];
   extraInstallCommands = ''
     install -Dm644 ${appimageContents}/usr/share/applications/Henkan.desktop \
       $out/share/applications/henkan.desktop
@@ -30,7 +31,7 @@ appimageTools.wrapType2 {
 
   meta = {
     description = "osu!mania to Etterna and StepMania converter";
-    homepage = "https://henkan.kaanreal.me/";
+    homepage = "https://henkan.kaan.moe/";
     downloadPage = "https://github.com/kaanreal/henkan/releases";
     license = lib.licenses.mit;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
