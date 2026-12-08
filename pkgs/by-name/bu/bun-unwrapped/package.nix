@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildPackages,
   pkgsBuildBuild,
   callPackage,
@@ -15,7 +14,6 @@
   perl,
   gitMinimal,
   nasm,
-  rustPlatform,
   llvmPackages_23,
   icu,
   sqlite,
@@ -28,11 +26,12 @@
 }:
 
 let
-  inherit (buildPackages.rustPackages_1_100) rustc;
-  inherit (buildPackages.rustPackages_1_100.rustPlatform) rustLibSrc;
-  inherit (pkgsBuildBuild.rustPackages_1_100) cargo;
-  llvmPackages = buildPackages.llvmPackages_23;
-  clangPrefix = llvmPackages.clang.targetPrefix;
+  inherit (llvmPackages_23) stdenv;
+  inherit (stdenv) buildPlatform hostPlatform;
+  inherit (pkgsBuildBuild.rustPackages_1_100) cargo rustc rustPlatform;
+  inherit (rustPlatform) rustLibSrc;
+  buildLlvmPackages = buildPackages.llvmPackages_23;
+  clangPrefix = buildLlvmPackages.clang.targetPrefix;
   sources = lib.importJSON ./sources.json;
   inherit (sources)
     bootstrapAssets
@@ -41,7 +40,6 @@ let
     version
     ;
 
-  inherit (stdenv) buildPlatform hostPlatform;
   inherit (hostPlatform) isDarwin isLinux isMusl;
   isCross = buildPlatform != hostPlatform;
   bootstrapPlatformKey = buildPlatform.system + lib.optionalString buildPlatform.isMusl "-musl";
@@ -63,9 +61,9 @@ let
   llvmToolchain = buildPackages.symlinkJoin {
     name = "bun-llvm-toolchain";
     paths = [
-      llvmPackages.clang
-      llvmPackages.llvm
-      llvmPackages.lld
+      buildLlvmPackages.clang
+      buildLlvmPackages.llvm
+      buildLlvmPackages.lld
     ];
     # Bun looks up unprefixed Clang tools in this directory.
     postBuild = lib.optionalString (clangPrefix != "") ''
@@ -250,7 +248,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   depsBuildBuild = lib.optionals (isLinux && isCross) [
-    pkgsBuildBuild.stdenv.cc
     buildClang
   ];
 
@@ -262,9 +259,8 @@ stdenv.mkDerivation (finalAttrs: {
     go
     perl
     gitMinimal
-    llvmPackages.clang
-    llvmPackages.llvm
-    llvmPackages.lld
+    buildLlvmPackages.llvm
+    buildLlvmPackages.lld
     rustcWithLibSrc
     cargo
   ]
@@ -315,7 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
         "--disable-new-dtags"
         "-rpath"
         (lib.makeLibraryPath [
-          stdenv.cc.cc
+          buildPackages.gcc.cc
           icu
         ])
       ]
@@ -328,8 +324,6 @@ stdenv.mkDerivation (finalAttrs: {
       if buildPlatform.isMusl then "musl" else "gnu"
     );
     BUN_NIX_CROSS = lib.optionalString (isLinux && isCross) "1";
-    BUN_NIX_HOST_CC = lib.optionalString isCross "${buildClang}/bin/clang";
-    BUN_NIX_HOST_CXX = lib.optionalString isCross "${buildClang}/bin/clang++";
 
     # Upstream uses nightly-only Rust compiler options.
     RUSTC_BOOTSTRAP = 1;
