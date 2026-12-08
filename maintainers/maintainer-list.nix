@@ -20041,6 +20041,12 @@
     githubId = 34742358;
     name = "Maximilian Kapra";
   };
+  mkdir700 = {
+    email = "mkdir700@gmail.com";
+    github = "mkdir700";
+    githubId = 56359329;
+    name = "Mark";
+  };
   mkez = {
     email = "matias+nix@zwinger.fi";
     github = "mk3z";
