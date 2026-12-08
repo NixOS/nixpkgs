@@ -5,7 +5,7 @@
   cmake,
 }:
 
-clangStdenv.mkDerivation rec {
+clangStdenv.mkDerivation (finalAttrs: {
   pname = "libdivide";
   version = "5.4.0";
 
@@ -15,7 +15,7 @@ clangStdenv.mkDerivation rec {
   src = pkgs.fetchFromGitHub {
     owner = "ridiculousfish";
     repo = "libdivide";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-caEHdgSW3I0onp/XErXtduckpFCXwrcCvMctdtJKfh8=";
   };
 
@@ -24,11 +24,12 @@ clangStdenv.mkDerivation rec {
   meta = {
     description = "Fast integer division by constants";
     homepage = "https://github.com/ridiculousfish/libdivide";
+    changelog = "https://github.com/ridiculousfish/libdivide/releases/tag/${finalAttrs.src.tag}";
     license = [
       lib.licenses.boost
       lib.licenses.zlib
     ];
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    teams = [ lib.teams.rocm ];
   };
-}
+})
