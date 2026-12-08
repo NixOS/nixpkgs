@@ -20,6 +20,7 @@ let
     3 # Build a reproducible tarball. See https://github.com/NixOS/nixpkgs/pull/469950
     4 # Dump SQLite database to an SQL file. See https://github.com/NixOS/nixpkgs/pull/522703
     5 # Keep virtual store materializations out of the archived store. See https://github.com/NixOS/nixpkgs/pull/565315
+    6 # No changes to fetcher, allows newer pnpm 12 versions to work
   ];
 in
 {
@@ -69,6 +70,10 @@ in
     assert
       !(fetcherVersion == 3 && lib.versionAtLeast pnpm.version "11.0.0")
       || throw "fetchPnpmDeps `fetcherVersion = 3` is no longer supported for `pnpm_11` or newer. Please upgrade to the latest, see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.";
+
+    assert
+      (lib.versionAtLeast pnpm.version "12.10.0" -> fetcherVersion >= 6)
+      || throw "fetchPnpmDeps `fetcherVersion = ${toString fetcherVersion}` is not supported for pnpm ${pnpm.version}. Please upgrade to the latest, see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.";
 
     stdenvNoCC.mkDerivation (
       finalAttrs:
