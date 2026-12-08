@@ -10,13 +10,13 @@ let
 in
 stdenvNoCC.mkDerivation {
   pname = "internalallthethings";
-  version = "0-unstable-2025-11-27";
+  version = "0-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "swisskyrepo";
     repo = "InternalAllTheThings";
-    rev = "9a97b9d16e5f9834b4ef2276b6cd1b98a0748b6e";
-    hash = "sha256-NaQeRmO1JtKYZyTAhKXovDi7pZ9Zbu7Yi4iHORCU67A=";
+    rev = "67e02bd4242cca5bcd6ec7cf182a5ddb2e152f39";
+    hash = "sha256-q9Lylkki0kMBPN4zMhcrXOChArM682z11R0zRDRbfcY=";
   };
 
   patches = [ ./mkdocs.patch ];
