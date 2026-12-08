@@ -19,19 +19,22 @@ buildDartApplication (finalAttrs: {
     ./add-generic-main.patch
   ];
 
-  pubspecLock = lib.importJSON ./pubspec.lock.json;
-
   # hard code the path to the melos templates
-  preBuild = ''
+  postPatch = ''
     substituteInPlace packages/melos/lib/src/common/utils.dart \
       --replace-fail "final melosPackageFileUri = await Isolate.resolvePackageUri(melosPackageUri);" "return \"$out\";"
     substituteInPlace packages/melos/lib/src/common/utils.dart \
       --replace-fail "return p.normalize('\''${melosPackageFileUri!.toFilePath()}/../..');" " "
     substituteInPlace packages/melos/bin/melos.dart \
       --replace-fail "__NIX_MELOS_PACKAGE_ROOT__" "$out"
+  '';
+
+  preInstall = ''
     mkdir --parents $out
     cp --recursive packages/melos/templates $out/
   '';
+
+  pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   passthru = {
     updateScript = {

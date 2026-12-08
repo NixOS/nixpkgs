@@ -20,6 +20,13 @@ buildDartApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/webdev";
 
+  # Remove the dev_dependencies section.
+  # Relative path overrides in the monorepo break the Nix build which expects
+  # all dependencies to be resolved via the lockfile.
+  postPatch = ''
+    yq -i 'del(.dev_dependencies)' pubspec.yaml
+  '';
+
   dartEntryPoints = {
     "bin/webdev" = "bin/webdev.dart";
   };
@@ -33,13 +40,6 @@ buildDartApplication (finalAttrs: {
   ];
 
   doInstallCheck = true;
-
-  # Remove the dev_dependencies section.
-  # Relative path overrides in the monorepo break the Nix build which expects
-  # all dependencies to be resolved via the lockfile.
-  preBuild = ''
-    yq -i 'del(.dev_dependencies)' pubspec.yaml
-  '';
 
   passthru = {
     updateScript = lib.getExe (callPackage ./update.nix { });
