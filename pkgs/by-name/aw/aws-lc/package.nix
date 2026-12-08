@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
   # but we disable symbol versioning ourselves.
   postPatch = ''
+    rm -r generated-src
+
     substituteInPlace CMakeLists.txt \
       --replace-fail "if(NOT UNIX OR APPLE)" "if(NOT UNIX)"
   '';
