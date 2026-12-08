@@ -687,6 +687,10 @@ let
       pkgs.cmake
     ];
     data_table = [ pkgs.pkg-config ];
+    datasusr = with pkgs; [
+      cargo
+      rustc
+    ];
     datefixR = with pkgs; [
       cargo
       rustc
