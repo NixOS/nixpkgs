@@ -528,8 +528,8 @@ stdenv.mkDerivation (
           hash = "sha256-TxBJ8tZUILIbfcpt8PnRYj5uVFO3ZYafOx7PiV3fiuU=";
         })
       ]
-      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "9.1") [
-        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
+      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "8.1.4") [
+        # compatibility with openapv 1.1. Fixed in 8.1.4 and 9.1
         # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24663
         (fetchpatch2 {
           name = "openapv-1.1-compat.patch";
