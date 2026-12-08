@@ -78,6 +78,9 @@ in
   # The configuration attribute set
   config,
 
+  # A key to uniquely identify this stage.
+  stageId,
+
   # A list of overlays (Additional `self: super: { .. }` customization
   # functions) to be fixed together in the produced package set
   overlays,
@@ -138,7 +141,7 @@ let
       pkgs = self.pkgsHostTarget;
       targetPackages = self.pkgsTargetTarget;
 
-      inherit stdenv stdenvNoCC;
+      inherit stdenv stdenvNoCC stageId;
     };
 
   splice = self: super: import ./splice.nix lib self (adjacentPackages != null);

@@ -87,7 +87,14 @@ let
     # So true by default for only the first element because one
     # 1-indexing. Since we reverse the list, this means this is true
     # for the final stage.
-    { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+    {
+      allowCustomOverrides = index == 1;
+      # Identifies the stage within this boot chain. No guarantees are made
+      # regarding its value, and it should only be used as a unique key to
+      # reliably tell stages apart.
+      stageId = index;
+    }
+    // (stageFun prevStage)
   ) (lib.lists.reverseList stageFuns);
 
   # Adds the stdenv to the arguments, and sticks in it the previous stage for
