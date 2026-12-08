@@ -12082,6 +12082,8 @@ self: super: with self; {
 
   myst-parser = callPackage ../development/python-modules/myst-parser { };
 
+  mythic = callPackage ../development/python-modules/mythic { };
+
   myuplink = callPackage ../development/python-modules/myuplink { };
 
   nab = callPackage ../development/python-modules/nab { };
