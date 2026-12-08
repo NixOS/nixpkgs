@@ -12,6 +12,22 @@
 }:
 let
   pythonForIDA = pkgs.python313.withPackages (ps: with ps; [ rpyc ]);
+
+  # stdenv's patchelf corrupts the bundled Shiboken library, and 0.19.2 leaves
+  # git-ida crashing after its interpreter and RPATH are rewritten.
+  # Drop this override once patchelfUnstable includes the 0.19.3 fixes.
+  patchelf = pkgs.patchelfUnstable.overrideAttrs (
+    finalAttrs: _: {
+      version = "0.19.3";
+      src = pkgs.fetchFromGitHub {
+        owner = "NixOS";
+        repo = "patchelf";
+        tag = finalAttrs.version;
+        hash = "sha256-jeHuH5wi8yEs148ApY636xkVhp4jT5tRZHTluW4AQtY=";
+      };
+    }
+  );
+
   patchScript = lib.concatMapStringsSep "\n" (
     p:
     let
@@ -24,14 +40,14 @@ let
 in
 pkgs.stdenv.mkDerivation rec {
   pname = "ida-pro";
-  version = "9.2.250908";
+  version = "9.5.261026";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = pkgs.requireFile {
-    name = "ida-pro_92_x64linux.run";
+    name = "ida-pro_95_x64linux.run";
     url = "https://my.hex-rays.com/";
-    sha256 = "aadd0f8ae972b84f94f2a974834abf1619f3bd933b3b4d8275f9c50008d05ae1";
+    hash = "sha256-+LvHkEq3qxuGS7qmmDdDltUq+s08OUA9tt/y0M81UHU=";
   };
 
   desktopItem = pkgs.makeDesktopItem {
@@ -46,6 +62,7 @@ pkgs.stdenv.mkDerivation rec {
   desktopItems = [ desktopItem ];
 
   nativeBuildInputs = with pkgs; [
+    patchelf
     makeWrapper
     copyDesktopItems
     autoPatchelfHook
@@ -143,7 +160,7 @@ pkgs.stdenv.mkDerivation rec {
     # Also, hack the PATH so that pythonForIDA is used over the system python.
     for bb in ida; do
       wrapProgram $IDADIR/$bb \
-        --prefix IDADIR : $IDADIR \
+        --set IDADIR $IDADIR \
         --prefix QT_PLUGIN_PATH : $IDADIR/plugins/platforms \
         --prefix PYTHONPATH : $out/bin/idalib/python \
         --prefix PATH : ${pythonForIDA}/bin:$IDADIR \
