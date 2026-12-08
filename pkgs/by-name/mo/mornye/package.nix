@@ -58,6 +58,8 @@ appimageTools.wrapType2 (finalAttrs: {
     fi
   '';
 
+  passthru.updateScript = ./update.sh;
+
   meta = {
     description = "Desktop music player and library manager";
     homepage = "https://desktop.mornye.com";
