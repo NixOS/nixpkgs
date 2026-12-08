@@ -685,6 +685,10 @@ let
     clustermq = [ pkgs.pkg-config ];
     coga = [ pkgs.gsl ]; # for gsl-config
     coinclp = [ pkgs.pkg-config ];
+    connectivity = with pkgs; [
+      cargo
+      rustc
+    ];
     cpp11bigwig = [ pkgs.curl ]; # for curl-config
     crc32c = [
       pkgs.which
