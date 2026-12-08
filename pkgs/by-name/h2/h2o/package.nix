@@ -28,13 +28,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "h2o";
-  version = "2.3.0-rolling-2026-11-14";
+  version = "2.3.0-rolling-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "h2o";
     repo = "h2o";
-    rev = "d3e43fcf00c3e6b17826b95d2d362d646185918a";
-    hash = "sha256-XUiAVTLavgv7uJef9c/zYUzG9DzNdTD4epmaTdF1FPs=";
+    rev = "52a347613224200d184b8272815bc5fa8cdd5878";
+    hash = "sha256-iYJ+85C5moBdq97QjY6Wd3xEh+/p9FwBUaZtI+I+ITU=";
   };
 
   outputs = [
