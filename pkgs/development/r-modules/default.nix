@@ -650,6 +650,7 @@ let
       which
     ];
     bioacoustics = [ pkgs.cmake ];
+    blisa = [ pkgs.glibcLocales ];
     blosc = [ pkgs.pkg-config ];
     cairoDevice = [ pkgs.pkg-config ];
     cartogramR = [ pkgs.pkg-config ];
@@ -2632,6 +2633,12 @@ let
 
       # consumes a lot of resources in parallel
       enableParallelBuilding = false;
+    });
+
+    blisa = old.blisa.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     cbq = old.cbq.overrideAttrs (attrs: {
