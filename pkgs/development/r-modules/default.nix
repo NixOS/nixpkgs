@@ -966,6 +966,12 @@ let
     ];
     rcontroll = [ pkgs.gsl ]; # for gsl-config
     redux = [ pkgs.pkg-config ];
+    relm = with pkgs; [
+      cargo
+      cmake
+      rustc
+      which
+    ];
     reprex = [ pkgs.which ];
     resultant = [ pkgs.pkg-config ];
     rgdal = [ pkgs.gdal ]; # for gdal-config
