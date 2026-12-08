@@ -5,7 +5,7 @@
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
-  testers,
+  versionCheckHook,
 }:
 buildDotnetModule (finalAttrs: {
   pname = "recyclarr";
@@ -39,6 +39,9 @@ buildDotnetModule (finalAttrs: {
   '';
 
   doCheck = false;
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
 
   dotnetBuildFlags = [
     "-p:DisableGitVersionTask=true"
@@ -63,11 +66,6 @@ buildDotnetModule (finalAttrs: {
 
   passthru = {
     updateScript = ./update.sh;
-    tests.version = testers.testVersion {
-      package = finalAttrs.finalPackage;
-      command = ''RECYCLARR_CONFIG_DIR="$TMPDIR/recyclarr" recyclarr --version'';
-      version = "v${finalAttrs.version}";
-    };
   };
 
   meta = {
