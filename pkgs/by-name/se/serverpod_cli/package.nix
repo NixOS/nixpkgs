@@ -20,6 +20,17 @@ buildDartApplication rec {
 
   sourceRoot = "${src.name}/tools/serverpod_cli";
 
+  postPatch = ''
+    # Set productionMode to true.
+    substituteInPlace lib/src/generated/version.dart \
+      --replace-fail "const productionMode = false;" "const productionMode = true;"
+
+    # Remove the dependency_overrides section.
+    # Relative path overrides in the monorepo break the Nix build which expects
+    # all dependencies to be resolved via the lockfile.
+    yq -i 'del(.dependency_overrides)' pubspec.yaml
+  '';
+
   dartEntryPoints = {
     "bin/serverpod" = "bin/serverpod_cli.dart";
   };
@@ -36,17 +47,6 @@ buildDartApplication rec {
   doInstallCheck = true;
 
   versionCheckKeepEnvironment = "HOME";
-
-  preBuild = ''
-    # Set productionMode to true.
-    substituteInPlace lib/src/generated/version.dart \
-      --replace-fail "const productionMode = false;" "const productionMode = true;"
-
-    # Remove the dependency_overrides section.
-    # Relative path overrides in the monorepo break the Nix build which expects
-    # all dependencies to be resolved via the lockfile.
-    yq -i 'del(.dependency_overrides)' pubspec.yaml
-  '';
 
   passthru.updateScript = ./update.sh;
 

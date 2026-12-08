@@ -3,9 +3,8 @@
   stdenvNoCC,
   dart,
   dartHooks,
-  jq,
-  yq,
   cacert,
+  buildPackages,
 }:
 
 {
@@ -58,13 +57,7 @@ let
       // {
         name = "${name}-package-config-with-root.json";
 
-        nativeBuildInputs =
-          drvArgs.nativeBuildInputs or [ ]
-          ++ args.nativeBuildInputs or [ ]
-          ++ [
-            jq
-            yq
-          ];
+        nativeBuildInputs = drvArgs.nativeBuildInputs or [ ] ++ args.nativeBuildInputs or [ ];
 
         strictDeps = true;
 
@@ -85,8 +78,8 @@ let
           ''
             runHook preInstall
 
-            packageName="$(yq --raw-output .name pubspec.yaml)"
-            jq --arg name "$packageName" --arg languageVersion ${languageVersion} '.packages |= . + [{ name: $name, rootUri: "../", packageUri: "lib/", languageVersion: (if $languageVersion == "null" then null else $languageVersion end) }]' '${packageConfig}' > "$out"
+            packageName="$(${lib.getExe buildPackages.yq} --raw-output .name pubspec.yaml)"
+            ${lib.getExe buildPackages.jq} --arg name "$packageName" --arg languageVersion ${languageVersion} '.packages |= . + [{ name: $name, rootUri: "../", packageUri: "lib/", languageVersion: (if $languageVersion == "null" then null else $languageVersion end) }]' '${packageConfig}' > "$out"
             ${extraSetupCommands}
 
             runHook postInstall

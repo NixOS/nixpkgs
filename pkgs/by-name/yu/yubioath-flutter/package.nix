@@ -31,8 +31,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
   gitHashes.window_manager = "sha256-WKcNwEOthXj1S2lKlpdhy+r8JZslVqhwY2ywXeTSBEs=";
 
   postPatch = ''
-    rm -f pubspec.lock
-
     substituteInPlace linux/CMakeLists.txt \
       --replace-fail "../build/linux/helper" "${finalAttrs.passthru.helper}/libexec/helper"
   '';

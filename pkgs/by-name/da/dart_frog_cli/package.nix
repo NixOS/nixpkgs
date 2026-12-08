@@ -18,6 +18,10 @@ buildDartApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/packages/dart_frog_cli";
 
+  postPatch = ''
+    rm pubspec_overrides.yaml
+  '';
+
   dartEntryPoints = {
     "bin/dart_frog" = "bin/dart_frog.dart";
   };
@@ -29,10 +33,6 @@ buildDartApplication (finalAttrs: {
   ];
 
   doInstallCheck = true;
-
-  preBuild = ''
-    rm pubspec_overrides.yaml
-  '';
 
   passthru = {
     updateScript = lib.getExe (callPackage ./update.nix { });
