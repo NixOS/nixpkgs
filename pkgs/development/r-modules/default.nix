@@ -1970,6 +1970,7 @@ let
       zlib
     ];
     vdiffr = [ pkgs.libpng ];
+    volumr = [ pkgs.zlib ];
     webp = [ pkgs.libwebp ];
     websocket = [ pkgs.openssl ];
     writexl = with pkgs; [ zlib ];
