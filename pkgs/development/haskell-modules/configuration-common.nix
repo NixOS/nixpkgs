@@ -767,8 +767,6 @@ with haskellLib;
             # TODO(@sternenseemann): submit upstreamable patch resolving this
             # (this should be possible by also taking PREFIX into account).
             ./patches/git-annex-no-usr-prefix.patch
-            # Allow building with crypton >= 1.1 until upstream adds support
-            ./patches/git-annex-crypton-1.1.patch
           ];
 
           postPatch = ''
@@ -777,6 +775,8 @@ with haskellLib;
                              'InstallDesktopFile git-annex'
           '';
         }))
+        (disableCabalFlag "Memory")
+        (addBuildDepend self.ram)
       ];
 
   # Fix test trying to access /home directory
