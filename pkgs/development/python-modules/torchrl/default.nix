@@ -366,6 +366,28 @@ buildPythonPackage (finalAttrs: {
 
     # torch._dynamo.exc.FailOnRecompileLimitHit: Hard failure due to fullgraph=True
     "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"
+    "test/modules/test_actor.py::TestDiffusionActor::test_timestep_dtype_resolution"
+    "test/objectives/test_dreamer_v3.py::TestDreamerV3::test_dreamer_v3_two_hot_decode_half_precision_computes_in_float32"
+    "test/objectives/test_loss_module.py::TestBuffer::test_module_cast"
+    "test/objectives/test_loss_module.py::test_shared_params"
+    "test/test_specs.py::TestComposite::"
+    "test/test_specs.py::TestRanges::test_ndbounded"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_collector_compressed"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_compose_with_downstream_transform"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_nonstop_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_multi_in_keys_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_reset_between_steps"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_drop_delta_false_keeps_key"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_end_to_end_env_to_rb"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_no_boundary_nan"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_restore_dtype_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_round_trip_basic"
   ];
 
   meta = {
