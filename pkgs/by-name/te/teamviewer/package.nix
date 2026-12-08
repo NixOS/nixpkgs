@@ -15,6 +15,8 @@
   libxtst,
   libsm,
   libxfixes,
+  libxkbfile,
+  libxshmfence,
   coreutils,
   libsForQt5,
   icu63,
@@ -30,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
     "dev"
   ];
-  version = "15.82.6";
+  version = "15.84.7";
 
   src =
     let
@@ -39,11 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
     {
       x86_64-linux = fetchurl {
         url = "${base_url}/teamviewer_${finalAttrs.version}_amd64.deb";
-        hash = "sha256-e4SVSyiOqRXcROnQUGrrcMYqFsG3uRnNGFqxHF8zRRI=";
+        hash = "sha256-k9y6KcCTCxzlsLM14OCBUPsuDaI/T5nCHENGwOzIF8o=";
       };
       aarch64-linux = fetchurl {
         url = "${base_url}/teamviewer_${finalAttrs.version}_arm64.deb";
-        hash = "sha256-o92OwxdK+CuKxm3zY15rXg29wZLxfAYWCP+UhAH6LMY=";
+        hash = "sha256-hXxVseYjJYd4NiRIIm1JOHy6WfK8cvmplANZBtT22vI=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
@@ -62,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     minizip
     icu63
     nss
+    libxkbfile
+    libxshmfence
   ];
 
   installPhase = ''
@@ -71,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
       $out/share/teamviewer/logfiles \
       $out/share/teamviewer/config \
       $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,tv-delayed-start.sh}
+
+    # The legacy wl-shell plugin needs libQt6WlShellIntegration.so.6, which TeamViewer omits.
+    rm "$out/share/teamviewer/tv_bin/RTlib/qt/plugins/wayland-shell-integration/libwl-shell-plugin.so"
 
     # Teamviewer packages its own qt library files. So do not use nixpkgs qt files. These will cause issues
     # See https://github.com/NixOS/nixpkgs/issues/321333
