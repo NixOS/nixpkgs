@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "bitarray";
-  version = "3.10.1";
+  version = "3.12.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-wz5IkGQHqz0O25bMWrKlmb2l3QRwTrzZs+Du3OcxDgo=";
+    hash = "sha256-sDgxWNfLv1JotaHuwpnIYzPosLsOccyb6AinVwKUL2E=";
   };
 
   build-system = [ setuptools ];
