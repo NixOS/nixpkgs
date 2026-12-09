@@ -17,7 +17,6 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "TREE=$(out)"
     "MANTREE=$(TREE)/share/man"
-    "CC=${stdenv.cc.targetPrefix}cc"
   ];
 
   preBuild = ''
