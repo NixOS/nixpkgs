@@ -58,23 +58,46 @@ turingstdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  patches = [
+    # Fix build with GCC 15: 'uint8_t' does not name a type
+    ./gcc15-cstdint.patch
+  ];
+
   postPatch = ''
     substituteInPlace storage/dump/DumpConfig.h \
-      --replace-fail HEAD_COMMIT_TIMESTAMP "$(cat $src/HEAD_COMMIT_TIMESTAMP)"
+      --replace-fail \
+        HEAD_COMMIT_TIMESTAMP \
+        "$(cat $src/HEAD_COMMIT_TIMESTAMP)"
 
     substituteInPlace io/parquet/CMakeLists.txt \
-      --replace-fail "Parquet::parquet_static" "Parquet::parquet_shared"
+      --replace-fail \
+        "Parquet::parquet_static" \
+        "Parquet::parquet_shared"
 
     substituteInPlace CMakeLists.txt \
-      --replace-fail 'COMMAND git rev-parse HEAD' 'COMMAND cat HEAD_COMMIT_HASH' \
-      --replace-fail 'COMMAND git show --no-patch --format=%at' 'COMMAND cat HEAD_COMMIT_TIMESTAMP'
+      --replace-fail \
+        'COMMAND git rev-parse HEAD' \
+        'COMMAND cat HEAD_COMMIT_HASH' \
+      --replace-fail \
+        'COMMAND git show --no-patch --format=%at' \
+        'COMMAND cat HEAD_COMMIT_TIMESTAMP'
 
     substituteInPlace tools/turingdb/TuringDBTool.cpp \
-      --replace-fail '"turingdb", "1.0"' '"turingdb", "${finalAttrs.version}"'
+      --replace-fail \
+        '"turingdb", "1.0"' \
+        '"turingdb", "${finalAttrs.version}"'
 
     for dir in test samples regress fuzz examples; do
-      substituteInPlace CMakeLists.txt --replace-fail "add_subdirectory($dir)" ""
+      substituteInPlace CMakeLists.txt \
+        --replace-fail "add_subdirectory($dir)" ""
     done
+  ''
+  # Python 3.14's pyconfig.h redefines _POSIX_C_SOURCE/_XOPEN_SOURCE, which fails with -Werror
+  + ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail \
+        '-Wall -Werror' \
+        '-Wall'
   '';
 
   strictDeps = true;
