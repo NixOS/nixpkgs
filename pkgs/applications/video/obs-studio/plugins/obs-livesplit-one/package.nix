@@ -51,6 +51,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
       Bauke
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

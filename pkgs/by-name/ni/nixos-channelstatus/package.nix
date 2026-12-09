@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sTZW9M76+NXcChIDFRygvmWz9El+A6+sIYpqRYOCB50=";
   };
 
+  sourceRoot = "${finalAttrs.src.name}/src";
+
   dontBuild = true;
 
   installPhase = ''
