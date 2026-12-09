@@ -1,19 +1,12 @@
-{
-  hostPkgs,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 {
   name = "zoom-us";
   meta = { inherit (pkgs.zoom-us.meta) maintainers; };
 
-  nodes.machine =
-    { pkgs, ... }:
-    {
-      imports = [ ./common/x11.nix ];
-      programs.zoom-us.enable = true;
-    };
+  nodes.machine = {
+    imports = [ ./common/x11.nix ];
+    programs.zoom-us.enable = true;
+  };
 
   testScript = ''
     import time
