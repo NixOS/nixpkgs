@@ -109,7 +109,7 @@ lib.makeOverridable (
           # It is typically for derived fetchers to pass down additional arguments,
           # and the specified arguments have lower precedence than other mkDerivation arguments.
           derivationArgs ? { },
-        }:
+        }@args:
 
         /*
           NOTE:
@@ -205,10 +205,28 @@ lib.makeOverridable (
             ;
           leaveDotGit =
             if leaveDotGit != null then
-              assert rootDir != "" -> !leaveDotGit;
               leaveDotGit
+            else if deepClone || fetchTags then
+              # For historical reasons (before the introduction of `postCheckout`),
+              # leaveDotGit defaults to `deepClone || fetchTags` if not explicitly specified.
+              if postCheckout != "" then
+                lib.warn ''
+                  ${name} ${url}@${(lib.revOrTag rev tag)}:
+                  `leaveDotGit`'s default value may become `false` when `postCheckout` isn't empty in future releases.
+                  The current default value is `deepClone || fetchTags`.
+                  Specify leaveDotGit explicitly to remediate this warning:
+                  * `leaveDotGit = false` for the future behaviour (more reproducible).
+                  * `leaveDotGit = true` for the legacy behaviour.
+                '' true
+              else
+                lib.warn ''
+                  ${name} ${url}@${(lib.revOrTag rev tag)}:
+                  `leaveDotGit` is implicitly switched on when switching on `deepClone` or `fetchTags` without a non-empty `postCheckout`, which makes the result FOD less reproducible.
+                  * Set `leaveDotGit = false` and place extra Git commands inside `postCheckout` to enhance reproducibility, or
+                  * Set `leaveDotGit = true` explicitly to silence this warning.
+                '' true
             else
-              deepClone || fetchTags;
+              false;
           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
           inherit tag;
           revCustom = rev;
@@ -266,6 +284,24 @@ lib.makeOverridable (
               };
             }
             // meta.identifiers or { };
+            problems = meta.problems or { } // {
+              ${
+                if finalAttrs.leaveDotGit && finalAttrs.rootDir != "" then
+                  "fetchgit-internal-leaveDotGit-rootDir"
+                else
+                  null
+              } =
+                {
+                  kind = "broken";
+                  message =
+                    let
+                      happenToArgs = leaveDotGit && rootDir != "";
+                      pos = if happenToArgs then lib.unsafeGetAttrPos "leaveDotGit" args else null;
+                    in
+                    "fetchgit's `leaveDotGit` argument must be `false` when `rootDir` is not empty."
+                    + lib.optionalString (pos != null) " At ${pos.file}:${toString pos.line}";
+                };
+            };
           };
 
           env = derivationArgs.env or { } // {

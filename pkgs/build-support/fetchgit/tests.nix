@@ -62,6 +62,7 @@
     url = "https://github.com/NixOS/nix";
     rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
     deepClone = true;
+    leaveDotGit = true;
     hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
     postFetch = ''
       rm -r $out/.git
@@ -82,6 +83,7 @@
     url = "https://github.com/NixOS/nix";
     rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
     deepClone = true;
+    leaveDotGit = true;
     postFetch = ''
       { git -C "$out" rev-parse HEAD~1 || echo "git rev-parse HEAD~1 failed"; } | tee "$out"/parent_commit.txt
       rm -r $out/.git
@@ -106,6 +108,7 @@
     url = "https://github.com/NixOS/nix";
     tag = "2.3.15";
     deepClone = true;
+    leaveDotGit = true;
     postFetch = ''
       rm -r "$out"/.git
     '';
@@ -200,9 +203,8 @@
     rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
     sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
     deepClone = true;
+    leaveDotGit = true;
     fetchSubmodules = true;
-    # deepClone implies leaveDotGit, so delete the .git directory after
-    # fetching to distinguish from the submodule-leave-git-deep test.
     postFetch = "rm -r $out/.git";
   };
 

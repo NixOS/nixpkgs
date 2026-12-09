@@ -87,9 +87,8 @@
     rev = "26473335b84ead88ee0a3b649b1c7fa4a91cfd4a";
     sha256 = "sha256-3zWogs6EZBnzUfz6gBnigETTKGYl9KFKFgsy6Bl4DME=";
     deepClone = true;
+    leaveDotGit = true;
     fetchSubmodules = true;
-    # deepClone implies leaveDotGit, so delete the .git directory after
-    # fetching to distinguish from the submodule-leave-git-deep test.
     postFetch = "rm -r $out/.git";
   };
 
