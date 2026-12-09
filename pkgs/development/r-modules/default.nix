@@ -2203,6 +2203,7 @@ let
     "gasanalyzer"
     "ggiraph"
     "iemisc"
+    "igblastr"
     "immuneSIM"
     "margaret"
     "mastif"
