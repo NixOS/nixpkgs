@@ -1,7 +1,6 @@
 {
   lib,
   makeWrapper,
-  gawk,
   perl,
   runtimeShellPackage,
   stdenv,
@@ -24,8 +23,6 @@ python3Packages.buildPythonApplication {
     patchShebangs common
     cd utils
 
-    substituteInPlace aa-remove-unknown \
-      --replace-fail "/lib/apparmor/rc.apparmor.functions" "${apparmor-init}/lib/apparmor/rc.apparmor.functions"
     substituteInPlace Makefile \
       --replace-fail "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
     sed -i -E 's/^(DESTDIR|BINDIR|PYPREFIX)=.*//g' Makefile
@@ -70,9 +67,9 @@ python3Packages.buildPythonApplication {
     "PYPREFIX="
   ];
 
+  # aa-remove-unknown is installed by apparmor-init.
   postInstall = ''
-    wrapProgram $out/bin/aa-remove-unknown \
-     --prefix PATH : ${lib.makeBinPath [ gawk ]}
+    ln -sf ${lib.getExe' apparmor-init "aa-remove-unknown"} $out/bin/aa-remove-unknown
   '';
 
   meta = libapparmor.meta // {
