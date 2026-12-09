@@ -38,8 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Tests requires network access
   doCheck = false;
   cargoBuildFlags = [
-    "--bin proto"
-    "--bin proto-shim"
+    "--bin=proto"
+    "--bin=proto-shim"
   ];
 
   postInstall = ''
@@ -47,6 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapProgram $out/bin/proto \
       --set PROTO_LOOKUP_DIR $out/bin
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Pluggable multi-language version manager";
