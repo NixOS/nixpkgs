@@ -1,30 +1,43 @@
 {
   stdenv,
   lib,
-  fetchurl,
+  fetchFromGitHub,
+  cmake,
+  pkg-config,
   curl,
   icu,
 }:
-
 stdenv.mkDerivation (finalAttrs: {
   pname = "xerces-c";
   version = "3.3.0";
 
-  src = fetchurl {
-    url = "mirror://apache/xerces/c/3/sources/xerces-c-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-lVXx0G+CmH+7RliGJwVRV0BBT9NLTbatLtdqLcCNO94=";
+  src = fetchFromGitHub {
+    owner = "apache";
+    repo = "xerces-c";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-zdyA3+4TjE3oDZcWHBH7PyUXY2Z0sxoXEM0F8wrMxko=";
   };
+
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "set(CMAKE_CXX_STANDARD 14)" "set(CMAKE_CXX_STANDARD 17)"
+  '';
+
+  nativeBuildInputs = [
+    cmake
+    pkg-config
+  ];
 
   buildInputs = [
     curl
     icu
   ];
 
-  configureFlags = [
+  cmakeFlags = [
     # Disable SSE2 extensions on platforms for which they are not enabled by default
-    "--disable-sse2"
-    "--enable-netaccessor-curl"
-    "--enable-transcoder-icu"
+    (lib.cmakeBool "sse2" false)
+    (lib.cmakeFeature "network-accessor" "curl")
+    (lib.cmakeFeature "transcoder" "icu")
   ];
 
   enableParallelBuilding = true;
