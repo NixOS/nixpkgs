@@ -26163,6 +26163,12 @@
     githubId = 1942810;
     name = "Christian Ulrich";
   };
+  rozodru = {
+    email = "rozodru@andmc.ca";
+    github = "rozoandmc";
+    githubId = 223504707;
+    name = "Andrew McManus";
+  };
   rpearce = {
     email = "me@robertwpearce.com";
     github = "rpearce";
