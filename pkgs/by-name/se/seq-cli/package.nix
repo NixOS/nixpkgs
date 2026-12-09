@@ -9,13 +9,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "seq-cli";
-  version = "2026.2.02674";
+  version = "2026.2.02708";
 
   src = fetchFromGitHub {
     owner = "datalust";
     repo = "seqcli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WTXC4+Fuv8gxgkq1zHWPwSeEzr762IeVbg0HgmsZqrA=";
+    hash = "sha256-37UZbt+jakvnO/H9UnSLzbe3sJ5qTDALwAlyEO1ktTI=";
   };
 
   projectFile = "src/SeqCli/SeqCli.csproj";
