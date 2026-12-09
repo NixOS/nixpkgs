@@ -1,6 +1,12 @@
-{ hostPkgs, lib, ... }:
+{
+  hostPkgs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   name = "zoom-us";
+  meta = { inherit (pkgs.zoom-us.meta) maintainers; };
 
   nodes.machine =
     { pkgs, ... }:
