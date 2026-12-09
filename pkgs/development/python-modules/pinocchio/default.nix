@@ -34,7 +34,7 @@ toPythonModule (
     ++ super.propagatedBuildInputs
     ++ lib.optional buildStandalone pinocchio;
 
-    checkInputs = super.checkInputs ++ [
+    checkInputs = (super.checkInputs or [ ]) ++ [
       matplotlib
       pybind11
     ];
