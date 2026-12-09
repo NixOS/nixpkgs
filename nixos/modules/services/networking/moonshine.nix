@@ -141,13 +141,14 @@ in
 
     networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
       allowedTCPPorts = [
+        (cfg.settings.ui.port or 47990) # web ui
         (cfg.settings.webserver.port_https or 47984)
         (cfg.settings.webserver.port or 47989)
         (cfg.settings.stream.port or 48010)
       ];
       allowedUDPPorts = [
         5353 # moonshine has an embedded mDNS responder that does not conflict with avahi
-        47990 # browser streaming
+        (cfg.settings.ui.port or 47990) # browser streaming
         (cfg.settings.stream.video.port or 47998)
         (cfg.settings.stream.control.port or 47999)
         (cfg.settings.stream.audio.port or 48000)
