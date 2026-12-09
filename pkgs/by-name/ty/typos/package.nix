@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "typos";
-  version = "1.52.2";
+  version = "1.53.0";
 
   src = fetchFromGitHub {
     owner = "crate-ci";
     repo = "typos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3Esl98ZWK8bppTBpWsJ24DB4C+pjAfSLb1p+f5N9e8k=";
+    hash = "sha256-brEwzHO53L/v0hWup6APZmIIK0bBY5u4qfXXCVaVM7U=";
   };
 
-  cargoHash = "sha256-WwKhoGaa/lsJnt48quDB/Jen8EWdFJel0L3anykOVZs=";
+  cargoHash = "sha256-SK4XMI8EVgvyJPU0u3kT4quV/WlwZKA+zcKu6Bzy7mU=";
 
   passthru.updateScript = nix-update-script { };
 
