@@ -9,12 +9,12 @@
   nixosTests,
 }:
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.8.0";
+  version = "1.8.1";
   pname = "hitch";
 
   src = fetchurl {
     url = "https://hitch-tls.org/source/hitch-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-38mUhLx//qJ6MWnoTWwheYjtpHsgirLlUk3Cpd0Vj04=";
+    sha256 = "sha256-1kMhL9cI2uI5EInlrSdBXrE03li17plnNIB44+ywEZY=";
   };
 
   nativeBuildInputs = [ pkg-config ];

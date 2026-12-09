@@ -48,6 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
       pschmitt
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

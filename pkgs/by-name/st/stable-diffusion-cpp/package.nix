@@ -44,7 +44,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "stable-diffusion-cpp";
-  version = "1141-e637c7b";
+  version = "1203-da1c031";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -58,7 +58,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "leejet";
     repo = "stable-diffusion.cpp";
     tag = "master-${finalAttrs.version}";
-    hash = "sha256-sOX5MOl7XvVL+PYuSM97azKtfZkthPJNuYQdt5nm72o=";
+    hash = "sha256-GCpGnp7HBDQB0H6TP7NdgOsHXykCSwceBYaA8G4N9sk=";
     fetchSubmodules = true;
   };
 

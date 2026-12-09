@@ -39,7 +39,9 @@ buildPythonPackage (finalAttrs: {
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools_scm==8.2.0" "setuptools_scm"
+      --replace-fail \
+        "setuptools_scm==8.2.0" \
+        "setuptools_scm"
   '';
 
   build-system = [
@@ -145,6 +147,12 @@ buildPythonPackage (finalAttrs: {
     "tests/test_compressors/distributed/test_module_parallel.py"
     "tests/test_compressors/model_compressors/test_model_compressor_distributed.py"
     "tests/test_offload"
+  ]
+  ++ lib.optionals torch.cudaSupport [
+    # Need a GPU
+    # RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU
+    "tests/test_compressors/test_compress_decompress_module.py"
+    "tests/test_transform/factory/test_serialization.py"
   ]
   ++ lib.optionals (!torch.cudaSupport) [
     # AssertionError: Torch not compiled with CUDA enabled

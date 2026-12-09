@@ -99,6 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
       patrickdag
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })
