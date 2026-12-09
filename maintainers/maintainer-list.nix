@@ -10351,6 +10351,12 @@
     githubId = 606000;
     name = "Gabriel Adomnicai";
   };
+  GabeVenberg = {
+    email = "gabevenberg@gmail.com";
+    github = "gabevenberg";
+    githubId = 7350077;
+    name = "Gabe Venberg";
+  };
   GabrielDougherty = {
     email = "contact@gabrieldougherty.com";
     github = "GabrielDougherty";
