@@ -2627,6 +2627,12 @@ let
       };
     });
 
+    VectrixDB = old.VectrixDB.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     XLConnect =
       let
         poi-ooxml-full = fetchurl {
