@@ -158,7 +158,7 @@ let
       description = "zoom.us video conferencing application";
       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
       license = lib.licenses.unfree;
-      platforms = builtins.attrNames srcs;
+      platforms = lib.attrNames srcs;
       maintainers = with lib.maintainers; [
         philiptaron
         ryan4yin
