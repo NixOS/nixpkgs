@@ -26,10 +26,10 @@ let
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.260";
+        version = "1.1.261";
 
         src = oldAttrs.src.override {
-          hash = "sha256-ucTI/efzPjyY5QOtKnnm3m8ZDR0ph9y3blTltQUm3XM=";
+          hash = "sha256-Obm7pc+gRoMm65fnO8YdfaJUBA/vvDh2j4w/TsAMbZg=";
         };
       });
 
@@ -53,14 +53,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.11.0rc4";
+  version = "2.11.0rc5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-zvmLJOKR1dreoLITfLaxiZjUpbberMd2Ga3FLNe9Ha4=";
+    hash = "sha256-2FGUuX2iNrhWnhBROMR84Ml/uccy7lHT0atGm7iQtqM=";
   };
 
   patches = [

@@ -1,7 +1,7 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.11.0rc4";
+  version = "2.11.0rc5";
   builtinProviders = [
     "builtin"
     "coverartarchive"
