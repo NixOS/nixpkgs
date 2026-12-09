@@ -130,7 +130,7 @@ let
     dontPatchELF = true;
 
     passthru.updateScript = ./update.sh;
-    passthru.tests.nixos-module = nixosTests.zoom-us;
+    passthru.tests = nixosTests.zoom-us;
 
     meta = {
       homepage = "https://zoom.us/";
