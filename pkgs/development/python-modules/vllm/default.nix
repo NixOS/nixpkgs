@@ -429,6 +429,35 @@ let
     (lib.getDev p)
   ];
 
+  # Minimal CUDA toolkit for the kernels JIT-compiled at runtime (vendored DeepGEMM, FlashInfer
+  # fallback, fmha_sm100), which look for $CUDA_HOME/bin/{nvcc,cuobjdump}, $CUDA_HOME/include and
+  # $CUDA_HOME/lib64.
+  cudaHome = symlinkJoin {
+    name = "vllm-cuda-home";
+    paths = lib.concatMap (p: map (o: p.${o}) (lib.remove "static" p.outputs)) (
+      with cudaPackages;
+      [
+        cccl # include/cuda/std/*, include/cub, include/thrust (libcu++)
+        cuda_crt # include/crt/host_config.h, required by nvcc
+        cuda_cudart # include/cuda_runtime.h, cuda_bf16.h, cuda_fp8.h, -lcudart
+        cuda_cuobjdump # bin/cuobjdump, used by DeepGEMM to check the generated SASS
+        cuda_nvcc # bin/nvcc, bin/ptxas, nvvm/
+      ]
+    );
+    # nvcc reads nvcc.profile next to its resolved binary, and the profile from cuda_nvcc only adds
+    # its own include directories. Copy both and add $CUDA_HOME/include so that the JIT compilers,
+    # which do not pass it themselves, find cuda_runtime.h and friends.
+    postBuild = ''
+      ln -s lib $out/lib64
+
+      rm $out/bin/nvcc $out/bin/nvcc.profile
+      cp ${lib.getBin cudaPackages.cuda_nvcc}/bin/nvcc $out/bin/nvcc
+      cp ${lib.getBin cudaPackages.cuda_nvcc}/bin/nvcc.profile $out/bin/nvcc.profile
+      chmod u+w $out/bin/nvcc.profile
+      echo 'INCLUDES += "-I$(TOP)/include" $(_SPACE_)' >> $out/bin/nvcc.profile
+    '';
+  };
+
 in
 
 buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
@@ -777,11 +806,11 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     ++ lib.optionals cudaSupport [
       "--set"
       "CUDA_HOME"
-      "${cudaPackages.cudatoolkit}"
+      "${cudaHome}"
 
       "--set"
       "CUDA_PATH"
-      "${cudaPackages.cudatoolkit}"
+      "${cudaHome}"
     ]
     ++ lib.optionals rocmSupport [
       "--set"
@@ -797,6 +826,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   passthru = {
     # make internal dependency available to overlays
     vllm-flash-attn = vllm-flash-attn';
+    inherit cudaHome;
     # updates the cutlass fetcher instead
     skipBulkUpdate = true;
   };
