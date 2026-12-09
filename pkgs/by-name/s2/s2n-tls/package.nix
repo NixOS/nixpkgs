@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   ninja,
-  openssl,
+  aws-lc,
   nix,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -30,11 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
   ];
 
-  buildInputs = [ openssl ];
+  propagatedBuildInputs = [ aws-lc ]; # s2n-config has find_dependency(LibCrypto).
 
-  propagatedBuildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
-
-  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
+  cmakeFlags = [
+    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
+    (lib.cmakeBool "S2N_AWSLC_DIST_PKG" true)
+  ];
 
   doCheck = true;
   preCheck = "unset NIX_SSL_CERT_FILE";
