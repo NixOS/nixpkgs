@@ -19,7 +19,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   # linearmouse is apfs for some reason and undmg doesnt support that lol
   nativeBuildInputs = [ _7zz ];
-  unpackCmd = "7zz x $curSrc";
   sourceRoot = "LinearMouse.app";
 
   dontPatch = true;
