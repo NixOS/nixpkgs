@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   stdenv,
-  fetchPypi,
+  fetchFromGitHub,
 
   # build-system
   hatchling,
@@ -35,14 +35,16 @@
 
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "mocket";
-  version = "3.14.4";
+  version = "3.15.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-lfEO2gUKkVDNiX4Tz8C2kIXEVdIUmMvdefh2+lHPmtA=";
+  src = fetchFromGitHub {
+    owner = "mindflayer";
+    repo = "python-mocket";
+    tag = finalAttrs.version;
+    hash = "sha256-gMvBOQEVCgDdxH4lMpofklBCfQJz6UqHev72olbNoKg=";
   };
 
   build-system = [ hatchling ];
@@ -75,7 +77,7 @@ buildPythonPackage rec {
     requests
     sure
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   # Skip http tests, they require network access
   env.SKIP_TRUE_HTTP = true;
@@ -100,10 +102,10 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "mocket" ];
 
   meta = {
-    changelog = "https://github.com/mindflayer/python-mocket/releases/tag/${version}";
+    changelog = "https://github.com/mindflayer/python-mocket/releases/tag/${finalAttrs.src.tag}";
     description = "Socket mock framework for all kinds of sockets including web-clients";
     homepage = "https://github.com/mindflayer/python-mocket";
     license = lib.licenses.bsd3;
     maintainers = [ ];
   };
-}
+})
