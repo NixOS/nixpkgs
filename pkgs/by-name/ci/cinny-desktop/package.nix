@@ -21,18 +21,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cinny-desktop";
-  version = "5.0.1";
+  version = "5.0.2";
 
   src = fetchFromGitHub {
     owner = "cinnyapp";
     repo = "cinny-desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VuFYyUWVj6c3xzAfOkgpWcO+3cnu38/P3mIGtw1uFQ4=";
+    hash = "sha256-3Dsi7SC09hVovv/VX4OJ97pXvge15Gevnfg+0uQTBa4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src-tauri";
 
-  cargoHash = "sha256-oT8zrQIG2AoYWXz1STx6KFKWU+GS+N3YXyx37FbCp6c=";
+  cargoHash = "sha256-3FGOkBq+gZdWqqckvM7uAygX202KMXLjJrnvmgW+ns4=";
 
   postPatch =
     let
