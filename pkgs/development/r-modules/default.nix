@@ -2928,6 +2928,12 @@ let
       '';
     });
 
+    lisat = old.lisat.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     littler = old.littler.overrideAttrs (attrs: {
       postInstall = ''
         install -d $out/bin $out/share/man/man1
