@@ -9,7 +9,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "smithy-language-server";
-  version = "0.9.0";
+  version = "0.10.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "smithy-lang";
     repo = "smithy-language-server";
     tag = finalAttrs.version;
-    hash = "sha256-BnnZKADY9HiSy8mlwuh+e7g6Zz422l/rx1NTSRgexIU=";
+    hash = "sha256-YxaOiT5cLVyCnFCa48eHydn1OYqiZ7Xg/kCvX3uCkUY=";
   };
 
   nativeBuildInputs = [
