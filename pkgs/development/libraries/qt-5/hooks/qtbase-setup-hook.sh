@@ -57,6 +57,9 @@ qmakePathHook() {
     fi
 }
 envBuildHostHooks+=(qmakePathHook)
+# With strictDeps, the hook above only sees nativeBuildInputs.  The Qt modules
+# that qmake builds against are in buildInputs, so look at those too.
+envHostTargetHooks+=(qmakePathHook)
 
 # Propagate any runtime dependency of the building package.
 # Each dependency is propagated to the user environment and as a build

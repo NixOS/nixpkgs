@@ -34,6 +34,9 @@ else # Only set up Qt once.
         fi
     }
     envBuildHostHooks+=(qmakePathHook)
+    # With strictDeps, the hook above only sees nativeBuildInputs.  The Qt
+    # modules that qmake builds against are in buildInputs, so look at those too.
+    envHostTargetHooks+=(qmakePathHook)
 
     declare -g qttoolsPathSeen=
     qtToolsHook() {
