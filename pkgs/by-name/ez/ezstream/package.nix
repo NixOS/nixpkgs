@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ezstream";
-  version = "1.0.2";
+  version = "1.1.0";
 
   src = fetchurl {
     url = "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-${finalAttrs.version}.tar.gz";
-    hash = "sha256-Ed6Jf0ValbpYVGvc1AqV072mmGbsX3h5qDsCQSbFTCo=";
+    hash = "sha256-O2sikjOaSFfOLbZYbxWx9ih1+GKkOtVADFN2ZXi4wQw=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
