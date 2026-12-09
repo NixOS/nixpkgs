@@ -164,7 +164,7 @@ in
 
       services."moonshine@${cfg.user}" = {
         overrideStrategy = "asDropin";
-        wantedBy = [ "default.target" ];
+        wantedBy = [ "multi-user.target" ];
         path = cfg.extraPackages;
         environment = cfg.environment;
         serviceConfig.ExecStart = [
