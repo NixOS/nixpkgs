@@ -11,6 +11,7 @@
   libidn2,
   libiconv,
   texinfo,
+  withDane ? false,
   unbound,
   dns-root-data,
   gettext,
@@ -118,12 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
       "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
       "--with-default-trust-store-pkcs11=pkcs11:"
     ]
+    ++ lib.optionals withDane [
+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
+    ]
     ++ [
       "--disable-dependency-tracking"
       "--enable-fast-install"
-      "--with-unbound-root-key-file=${dns-root-data}/root.key"
       (lib.withFeature withP11-kit "p11-kit")
       (lib.enableFeature cxxBindings "cxx")
+      (lib.enableFeature withDane "libdane")
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       "--enable-ktls"
@@ -153,12 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     gmp
     libunistring
-    unbound
     gettext
     libiconv
   ]
   ++ lib.optional withP11-kit p11-kit
-  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers;
+  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
+  ++ lib.optionals withDane [ unbound ];
 
   nativeBuildInputs = [
     perl
