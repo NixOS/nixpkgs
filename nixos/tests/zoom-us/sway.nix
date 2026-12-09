@@ -60,6 +60,14 @@
             raise Exception(f"expected the {ZOOM_WINDOW} window to use {expected_shell}, not {shell}")
 
 
+    check_fhsenv(
+        present=[
+            "usr/lib64/libpulse.so.0",
+            "usr/share/xdg-desktop-portal/portals/gtk.portal",
+            "usr/share/xdg-desktop-portal/portals/wlr.portal",
+        ]
+    )
+
     machine.wait_for_unit("multi-user.target")
     machine.wait_for_file("/run/user/1000/wayland-1")
     machine.wait_for_file("/tmp/sway-ipc.sock")

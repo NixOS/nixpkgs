@@ -5,6 +5,7 @@ ZOOM_LOG = "/tmp/zoom-us.log"
 ZOOM_PID = "/tmp/zoom-us.pid"
 ZOOM_WINDOW = "Zoom Workplace"
 ZOOM_COMMAND = f"zoom > {ZOOM_LOG} 2>&1 & echo $! > {ZOOM_PID}"
+ZOOM_FHSENV = "@zoomFhsenv@"
 
 
 def zoom_failure(message):
@@ -38,3 +39,10 @@ def stop_zoom():
     # Anchored so that it doesn't match this shell.
     machine.succeed("pkill -f '^/opt/zoom/' || true")
     machine.wait_until_fails(f"kill -0 $(cat {ZOOM_PID})")
+
+
+def check_fhsenv(present=(), absent=()):
+    for path in present:
+        machine.succeed(f"test -e {ZOOM_FHSENV}/{path}")
+    for path in absent:
+        machine.fail(f"test -e {ZOOM_FHSENV}/{path}")
