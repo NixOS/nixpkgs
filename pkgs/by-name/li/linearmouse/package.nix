@@ -10,11 +10,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   pname = "linearmouse";
 
-  version = "0.12.0";
+  version = "0.13.0";
 
   src = fetchurl {
     url = "https://github.com/linearmouse/linearmouse/releases/download/v${finalAttrs.version}/LinearMouse.dmg";
-    hash = "sha256-r/UPPIGM7VpOIqYXTIcuMiN5fUMmP+ZH1/lV+b4Pzzw=";
+    hash = "sha256-YJJ21dt5h0A0yUaaTrVszebtb9AcUkBPQf1LSTBCeJs=";
   };
 
   # linearmouse is apfs for some reason and undmg doesnt support that lol
