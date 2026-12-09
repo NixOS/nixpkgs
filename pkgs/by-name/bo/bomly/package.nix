@@ -11,7 +11,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "bomly";
-  version = "0.30.1";
+  version = "0.30.2";
 
   __structuredAttrs = true;
 
@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
     owner = "bomly-dev";
     repo = "bomly-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iXL6LXUj9RGkmaPj9hzJjfqPF1ED6j84mTeuYY6uXuY=";
+    hash = "sha256-Kr/YkBh4jNvgGckuqpGMLSBmqRFH/nfmv+Yl+aW0aqU=";
   };
 
-  vendorHash = "sha256-qhpTpuBRuxU+U+ZfBNnGPPazdDF6O9NcV2QoB2Atl+4=";
+  vendorHash = "sha256-kihiOYHLzuEQ8zvokfec0byphislP2XtWo6nH4y55j0=";
 
   # .gitattributes excludes all testdata from the GitHub tarball
   postPatch = ''
