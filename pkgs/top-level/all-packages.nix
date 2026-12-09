@@ -9785,6 +9785,7 @@ with pkgs;
     wordpress_6_9
     wordpress_7_0
     wordpress_7_1
+    wordpress_7_2
     ;
 
   wordpressPackages = recurseIntoAttrs (
