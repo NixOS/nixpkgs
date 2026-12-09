@@ -6,6 +6,8 @@
 }:
 
 {
+  meta = { inherit (pkgs.zoom-us.meta) maintainers; };
+
   options.programs.zoom-us = {
     enable = lib.mkEnableOption "zoom.us video conferencing application";
     package = lib.mkPackageOption pkgs "zoom-us" { };
