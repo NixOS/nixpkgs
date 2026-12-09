@@ -5,7 +5,7 @@
   cmake,
   aws-c-common,
   nix,
-  openssl,
+  aws-lc,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,16 +22,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
-  buildInputs = [
-    aws-c-common
-    openssl
-  ];
+  buildInputs = [ aws-c-common ];
+
+  propagatedBuildInputs = [ aws-lc ]; # aws-c-cal-config has find_dependency(crypto).
 
   strictDeps = true;
 
   cmakeFlags = [
-    "-DBUILD_SHARED_LIBS=ON"
+    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
   ];
+
+  postPatch = ''
+    # Force consumers to look up aws-lc in config mode, lookup would fail otherwise
+    substituteInPlace cmake/aws-c-cal-config.cmake \
+      --replace-fail 'find_dependency(crypto)' 'find_dependency(crypto CONFIG)'
+  '';
 
   passthru.tests = {
     inherit nix;
