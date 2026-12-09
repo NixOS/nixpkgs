@@ -1557,6 +1557,10 @@ let
       zlib
     ];
     devEMF = [ pkgs.zlib ];
+    dicomr = with pkgs; [
+      libjpeg
+      zlib
+    ];
     diffHic = with pkgs; [
       xz
       bzip2
