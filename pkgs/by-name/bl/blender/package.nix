@@ -188,7 +188,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "blender";
-  version = "5.3.0";
+  version = "5.3.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -200,7 +200,7 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     forceFetchGit = true; # tarball downloads are behind anti-bot protection
     fetchLFS = true;
-    hash = "sha256-1EGWzQcr9dhApXm/tHWQ6mGO7Ehu2shHIGD7n2f/LEA=";
+    hash = "sha256-37JmUMN7UTOAbGas4btrMRYHBJJfb+dQrX+hHn1qxJE=";
   };
 
   patches = [
