@@ -15,6 +15,7 @@
   matplotlib,
   mpfr,
   numpy,
+  onetbb,
   pkg-config,
   pycairo,
   pygobject3,
@@ -35,12 +36,12 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "graph-tool";
-  version = "3.9";
+  version = "4.2";
   pyproject = false;
 
   src = fetchurl {
     url = "https://downloads.skewed.de/graph-tool/graph-tool-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-gSqzV1yuE91vqtluTZMnl6enGoRICh6su4dPLrr8fGk=";
+    hash = "sha256-jSJzRQX326kj6tn9jSewMhkOZCQyBv+VvOcn5ZCTd9U=";
   };
 
   postPatch =
@@ -85,6 +86,7 @@ buildPythonPackage (finalAttrs: {
     cgal
     expat
     mpfr
+    onetbb
   ]
   ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
 
