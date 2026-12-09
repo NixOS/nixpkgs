@@ -429,6 +429,7 @@ mapAliases {
   belle-sip = throw "'belle-sip' has been moved to 'linphonePackages.belle-sip'"; # Added 2025-09-20
   belr = throw "'belr' has been moved to 'linphonePackages.belr'"; # Added 2025-09-20
   bencode = throw "'bencode' has been removed because it is unmaintained upstream"; # Added 2026-04-09
+  betaflight-configurator = warnAlias "'betaflight-configurator' has been renamed to 'betaflight-app'" betaflight-app; # Added 2026-12-08
   bfc = throw "bfc has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
   bfr = throw "bfr has been removed, did not update since 2004, fails to build on gcc-15, no homepage"; # Added 2026-01-28
   biff = throw "biff has been renamed to/replaced by 'bttf'"; # Added 2026-06-04
