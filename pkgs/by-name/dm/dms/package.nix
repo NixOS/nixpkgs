@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "dms";
-  version = "1.9.0";
+  version = "1.9.1";
 
   src = fetchFromGitHub {
     owner = "anacrolix";
     repo = "dms";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n7H83WL9Z3FB7hG+vncGyB2YL6Vp6n4C6PImnLLvuY0=";
+    hash = "sha256-0VYpy1iFdUOPMCiSnpA/HWRy0kH30DG+dNWD/Lwi2b8=";
   };
 
   vendorHash = "sha256-4UqPdHDej9KWhwaAsxr5989X6DkNimXbnhLvqgRgKhI=";
