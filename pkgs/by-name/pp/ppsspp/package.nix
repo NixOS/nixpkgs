@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
       not run those.
     '';
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ Gliczy ];
     mainProgram = "ppsspp";
     platforms = lib.platforms.linux;
   };
