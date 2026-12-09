@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ pciutils ];
 
+  strictDeps = true;
+
   hardeningDisable = [ "stackprotector" ];
 
   makeFlags = [
