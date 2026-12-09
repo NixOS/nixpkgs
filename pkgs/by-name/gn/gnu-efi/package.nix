@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace Make.defaults \
-      --replace "-Werror" ""
+      --replace-fail "-Werror" ""
   '';
 
   passthru.tests = {
