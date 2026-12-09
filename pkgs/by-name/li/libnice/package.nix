@@ -58,14 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace docs/reference/libnice/meson.build \
       --replace-fail "version: '<1.30', " ""
-  ''
-  # Manually remove failing tests until we have disabledTests for meson
-  # The failures are due to the sandbox restricting network sockets
-  + ''
-    substituteInPlace tests/meson.build \
-      --replace-fail "'test-slow-resolving'," "" \
-      --replace-fail "'test-set-port-range'," ""
   '';
+
+  # The failures are due to the sandbox restricting network sockets
+  disabledTests = [
+    "test-slow-resolving"
+    "test-set-port-range"
+  ];
 
   nativeBuildInputs = [
     meson
