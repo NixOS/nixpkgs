@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
     '';
     homepage = "https://ctags.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
+    maintainers = [ lib.maintainers.mattpolzin ];
     platforms = lib.platforms.unix;
 
     # So that Exuberant ctags is preferred over emacs's ctags
