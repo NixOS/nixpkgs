@@ -11,8 +11,8 @@
     package = lib.mkPackageOption pkgs "zoom-us" { };
   };
 
-  config.environment.systemPackages = lib.mkIf config.programs.zoom-us.enable (
-    lib.singleton (
+  config.environment.systemPackages = lib.mkIf config.programs.zoom-us.enable [
+    (
       # The pattern here is to use the already-overridden value, or provide a default based on the
       # configuration elsewhere.
       config.programs.zoom-us.package.override (prev: {
@@ -33,5 +33,5 @@
           );
       })
     )
-  );
+  ];
 }
