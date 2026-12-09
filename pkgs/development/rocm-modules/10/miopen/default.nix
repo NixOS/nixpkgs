@@ -58,21 +58,6 @@ let
   ];
   version = "10.0";
 
-  # https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/miopen/CMakeLists.txt#L729
-  supportedTargets = lib.intersectLists [
-    "gfx803"
-    "gfx900"
-    "gfx906"
-    "gfx908"
-    "gfx90a"
-    "gfx942"
-    "gfx950"
-    "gfx1030"
-    "gfx1100"
-    "gfx1102"
-    "gfx1201"
-  ] gpuTargets;
-
   latex = lib.optionalAttrs buildDocs (
     texliveSmall.withPackages (
       ps: with ps; [
@@ -113,7 +98,7 @@ let
     '';
 
   kdbs = lib.mapAttrs fetchKdb (
-    lib.filterAttrs (name: _: lib.elem name supportedTargets) (import ./kdbs.nix)
+    lib.filterAttrs (name: _: lib.elem name gpuTargets) (import ./kdbs.nix)
   );
 
   linkKDBsTo =
@@ -204,8 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
-    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" supportedTargets))
-    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" supportedTargets))
+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" gpuTargets))
+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
     (lib.cmakeFeature "CMAKE_VERBOSE_MAKEFILE" "ON")
     (lib.cmakeFeature "CMAKE_MODULE_PATH" "${clr}/hip/cmake")
 
@@ -330,7 +315,6 @@ stdenv.mkDerivation (finalAttrs: {
     miopenTested = miopen.override { buildTests = true; };
   };
   passthru.updateScript = ./update.sh;
-  passthru.supportedTargets = supportedTargets;
 
   meta = {
     description = "Machine intelligence library for ROCm";
