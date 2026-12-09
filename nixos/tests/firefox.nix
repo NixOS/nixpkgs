@@ -92,7 +92,7 @@
               )
               if status == 1:
                   break
-              machine.sleep(2)
+              machine.sleep(duration=timedelta(seconds=2))
 
 
       machine.wait_for_x()
@@ -102,7 +102,7 @@
               "xterm -e '${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &"
           )
           machine.wait_for_window("Valgrind")
-          machine.sleep(40)
+          machine.sleep(duration=timedelta(seconds=40))
 
       with subtest("Check whether Firefox can play sound"):
           with record_audio(machine):
@@ -119,7 +119,7 @@
           machine.send_key("spc")
 
       with subtest("Wait until Firefox draws the developer tool panel"):
-          machine.sleep(10)
+          machine.sleep(duration=timedelta(seconds=10))
           machine.succeed("xwininfo -root -tree | grep Valgrind")
           machine.screenshot("screen")
     '';
