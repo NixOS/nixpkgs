@@ -55,5 +55,7 @@ lib.makeScope newScope (
     janetHooks = self.callPackage ./hooks { };
 
     buildJanetBundle = self.callPackage ./bundle.nix { };
+
+    spork = self.callPackage ./spork.nix { };
   }
 )
