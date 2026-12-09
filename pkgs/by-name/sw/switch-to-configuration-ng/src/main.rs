@@ -1895,7 +1895,9 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
         != "1"
     {
         check_switch_inhibitors(&old_toplevel, &toplevel, action)?;
-        do_pre_switch_check(&pre_switch_check, &toplevel, action)?;
+        if !pre_switch_check.is_empty() {
+            do_pre_switch_check(&pre_switch_check, &toplevel, action)?;
+        }
         log::debug!("Done performing pre-switch checks");
     }
 

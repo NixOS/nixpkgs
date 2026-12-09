@@ -57,7 +57,11 @@
             --set TOPLEVEL ''${!toplevelVar} \
             --set DISTRO_ID ${lib.escapeShellArg config.system.nixos.distroId} \
             --set INSTALL_BOOTLOADER ${lib.escapeShellArg config.system.build.installBootLoader} \
-            --set PRE_SWITCH_CHECK ${lib.escapeShellArg config.system.preSwitchChecksScript} \
+            --set PRE_SWITCH_CHECK ${
+              lib.escapeShellArg (
+                lib.optionalString (config.system.preSwitchChecks != { }) config.system.preSwitchChecksScript
+              )
+            } \
             ${
               lib.optionalString (
                 config.i18n.glibcLocales != null
