@@ -1,16 +1,17 @@
 diff --git a/build.rs b/build.rs
-index 970e88bb..afb92e8a 100644
+index d777ae27..b2cace39 100644
 --- a/build.rs
 +++ b/build.rs
-@@ -251,7 +251,6 @@ fn build_v8(is_asan: bool) {
+@@ -393,8 +393,6 @@ fn build_v8(is_asan: bool) {
      download_ninja_gn_binaries();
    }
  
 -  download_rust_toolchain();
+-  download_gcs_dep("third_party/llvm-libclang");
  
    // `#[cfg(...)]` attributes don't work as expected from build.rs -- they refer to the configuration
    // of the host system which the build.rs script will be running on. In short, `cfg!(target_<os/arch>)`
-@@ -461,17 +460,6 @@ fn maybe_clone_repo(dest: &str, repo: &str) {
+@@ -727,17 +725,6 @@ fn maybe_clone_repo(dest: &str, repo: &str) {
  }
  
  fn maybe_install_sysroot(arch: &str) {
