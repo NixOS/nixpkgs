@@ -275,9 +275,6 @@ stdenv.mkDerivation rec {
         --replace "gmake" "make" \
         --replace "ggrep" "grep"
 
-      substituteInPlace src/util/virpolkit.h \
-        --replace '"/usr/bin/pkttyagent"' '"${if isLinux then polkit.bin else "/usr"}/bin/pkttyagent"'
-
       substituteInPlace src/util/virpci.c \
          --replace '/lib/modules' '${
            if isLinux then "/run/booted-system/kernel-modules" else ""
