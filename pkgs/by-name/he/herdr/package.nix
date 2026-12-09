@@ -7,10 +7,13 @@
   installAgentSkills,
   installShellFiles,
   libnotify,
+  makeBinaryWrapper,
+  python3Minimal,
   cctools,
   xcbuild,
   versionCheckHook,
   nix-update-script,
+  withPython ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "herdr";
@@ -39,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installAgentSkills
     installShellFiles
   ]
+  ++ lib.optional withPython makeBinaryWrapper
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cctools
     xcbuild
@@ -95,6 +99,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       install -d "$out/share/herdr"
       cp -r src/integration/assets "$out/share/herdr/integrations"
       find "$out/share/herdr/integrations" -name '*.test.ts' -delete
+    ''
+    # The agent integration hooks silently exit when python3 is not on PATH.
+    # They are written into $HOME by `herdr integration install`, so a store
+    # path substituted into them would dangle after an update and GC; wrap instead.
+    # https://github.com/herdrdev/herdr/issues/5348
+    + lib.optionalString withPython ''
+      wrapProgram "$out/bin/herdr" --suffix PATH : ${lib.makeBinPath [ python3Minimal ]}
     '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
