@@ -9,17 +9,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "aliyun-cli";
-  version = "3.5.2";
+  version = "3.6.1";
 
   src = fetchFromGitHub {
     owner = "aliyun";
     repo = "aliyun-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZvHldYiUNNNIoEdoJvqUSs2ZLQAIm5Mt9/EMxbMM/2A=";
+    hash = "sha256-TkqOKrXp+qfyNjTO/WakCrZv/SSvn44ga1+VzPbYOoo=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-xxbA3fpOetotYcmc3ntRqYkCyHRTzqupCoPm/8FYW1Y=";
+  vendorHash = "sha256-9rtCj+9FX6nlEXuSgwBxZKOmJCIgyseHqN2VL/hm0Cw=";
 
   subPackages = [ "main" ];
 
