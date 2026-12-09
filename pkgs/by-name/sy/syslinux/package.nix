@@ -78,6 +78,8 @@ stdenv.mkDerivation {
     gnu-efi
   ];
 
+  strictDeps = true;
+
   # Fails very rarely with 'No rule to make target: ...'
   enableParallelBuilding = false;
 
@@ -139,6 +141,8 @@ stdenv.mkDerivation {
   '';
 
   passthru.tests.biosCdrom = nixosTests.boot.biosCdrom;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.syslinux.org/";
