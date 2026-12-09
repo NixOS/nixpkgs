@@ -1765,6 +1765,7 @@ let
       zlib
     ];
     pak = [ pkgs.curl ];
+    panpathAudit = [ pkgs.zlib ];
     parseLatex = [ pkgs.icu ];
     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
     pcaL1 = [ pkgs.clp ];
