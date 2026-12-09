@@ -1,64 +1,54 @@
 {
   lib,
   stdenv,
-
-  fetchFromGitHub,
-  fetchYarnDeps,
-  makeDesktopItem,
-  nix-update-script,
-
   copyDesktopItems,
   dart-sass,
-  makeWrapper,
-  nodejs-slim_24,
-  pkg-config,
-  yarnConfigHook,
-
-  electron_41,
+  electron_43,
+  fetchFromGitHub,
+  fetchNpmDeps,
   libsecret,
-  sqlite,
+  makeDesktopItem,
+  makeWrapper,
+  nix-update-script,
+  nodejs-slim_24,
+  node-gyp,
+  npmHooks,
+  pkg-config,
 }:
 
 let
-  electron = electron_41;
+  electron = electron_43;
   nodejs = nodejs-slim_24;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "redisinsight";
-  version = "3.6.0";
+  version = "3.12.0";
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "RedisInsight";
-    rev = finalAttrs.version;
-    hash = "sha256-YnBy++KshDVNw3p1gf7gHydQyyh03fkSULhnZsqZMxs=";
+    tag = finalAttrs.version;
+    hash = "sha256-Nf5tlVjyuPmAPms7HVKcklCgeDDtXSuEGF3lx82IJd0=";
   };
 
-  patches = [
-    # the `file:` specifier doesn't seem to be supported with fetchYarnDeps
-    # upstream uses it to point the cpu-features dependency to a stub package
-    # so it's safe to remove
-    ./remove-cpu-features.patch
-  ];
-
-  baseOfflineCache = fetchYarnDeps {
+  npmDeps = fetchNpmDeps {
     name = "redisinsight-${finalAttrs.version}-base-offline-cache";
-    inherit (finalAttrs) src patches;
-    hash = "sha256-lfCasq3C0jD4wNpguxSOxwrR0Sx3ZfwK95Ib31TShSQ=";
+    inherit (finalAttrs) src;
+    hash = "sha256-vsMjiwI3cxf5y+VPotGrv5/osUdTLa+VKmwLaemJFsE=";
   };
 
-  innerOfflineCache = fetchYarnDeps {
+  innerOfflineCache = fetchNpmDeps {
     name = "redisinsight-${finalAttrs.version}-inner-offline-cache";
-    inherit (finalAttrs) src patches;
+    inherit (finalAttrs) src;
     postPatch = "cd redisinsight";
-    hash = "sha256-vdBSquVsIeMh5eZMRxYdVz3iuhM27RgEtI6FZqjCP74=";
+    hash = "sha256-7odaUAKwfZ6c23qEYhP7uyJLci/eBNJZPONGFKP7lXU=";
   };
 
-  apiOfflineCache = fetchYarnDeps {
+  apiOfflineCache = fetchNpmDeps {
     name = "redisinsight-${finalAttrs.version}-api-offline-cache";
-    inherit (finalAttrs) src patches;
+    inherit (finalAttrs) src;
     postPatch = "cd redisinsight/api";
-    hash = "sha256-8u4igcegknwydNsVLcPv6E5/uwQJpwNWhIpCujfoXqk=";
+    hash = "sha256-/SHJg2+O02hm7IjyvxwjyHgBpT0bvV9kLU8wQGxkRQs=";
   };
 
   nativeBuildInputs = [
@@ -67,14 +57,16 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     nodejs.npm
     (nodejs.python.withPackages (ps: [ ps.setuptools ]))
+    node-gyp
+    npmHooks.npmConfigHook
     pkg-config
-    yarnConfigHook
   ];
 
   buildInputs = [
-    sqlite # for `sqlite3` node module
     libsecret # for `keytar` node module
   ];
+
+  makeCacheWritable = true;
 
   postPatch = ''
     substituteInPlace redisinsight/api/config/default.ts \
@@ -84,28 +76,21 @@ stdenv.mkDerivation (finalAttrs: {
     rm -r resources/app
   '';
 
-  # will run yarnConfigHook manually later
-  dontYarnInstallDeps = true;
-
   configurePhase = ''
     runHook preConfigure
 
-    yarnOfflineCache="$baseOfflineCache" yarnConfigHook
+    rm -r "$npm_config_cache"
     cd redisinsight
-    yarnOfflineCache="$innerOfflineCache" yarnConfigHook
-    cd api
-    yarnOfflineCache="$apiOfflineCache" yarnConfigHook
-    cd ../..
+    npmDeps="$innerOfflineCache" npmConfigHook
+    npm run postinstall
 
-    export npm_config_nodedir=${electron.headers}
-    export npm_config_sqlite=${lib.getDev sqlite}
-    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-    npm rebuild --verbose --no-progress
-    cd redisinsight
-    npm rebuild --verbose --no-progress
-    export npm_config_nodedir=${nodejs}
+    rm -r node_modules/better-sqlite3/prebuilds
+    (cd node_modules/better-sqlite3 && node-gyp rebuild)
+
+    rm -r "$npm_config_cache"
     cd api
-    npm rebuild --verbose --no-progress
+    npmDeps="$apiOfflineCache" npmConfigHook
+    npm run postinstall
     cd ../..
 
     runHook postConfigure
@@ -118,8 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace node_modules/sass/dist/lib/src/compiler-path.js \
       --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
 
-    yarn --cwd redisinsight/api generate:api-client
-    yarn --offline build:prod
+    npm run --offline build:prod
 
     # TODO: Generate defaults. Currently broken because it requires network access.
     # yarn --offline --cwd=redisinsight/api build:defaults
@@ -128,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ${electron.dist} electron-dist
     chmod -R u+w electron-dist
 
-    yarn --offline electron-builder \
+    npm exec electron-builder -- \
       --dir \
       -c.electronDist=electron-dist \
       -c.electronVersion=${electron.version} \
@@ -175,8 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
-      "--custom-dep"
-      "baseOfflineCache"
       "--custom-dep"
       "innerOfflineCache"
       "--custom-dep"
