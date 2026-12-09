@@ -4,8 +4,8 @@
 
 use std::{
     cell::RefCell,
-    collections::HashMap,
-    io::{BufRead, Read, Write},
+    collections::{BTreeMap, HashMap},
+    io::{BufRead, ErrorKind, Read, Write},
     os::unix::fs::{MetadataExt, PermissionsExt},
     os::unix::process::CommandExt,
     path::{Path, PathBuf},
@@ -228,6 +228,69 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
 
         acc
     }))
+}
+
+fn read_inhibitors(toplevel: &Path) -> Result<BTreeMap<String, String>> {
+    let path = toplevel.join("switch-inhibitors");
+    let display = path.display();
+
+    let contents = match std::fs::read_to_string(&path) {
+        Ok(contents) => contents,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(BTreeMap::new()),
+        Err(error) => return Err(error).with_context(|| format!("Failed to read {display}")),
+    };
+
+    serde_json::from_str(&contents).with_context(|| format!("Failed to parse {display}"))
+}
+
+fn check_switch_inhibitors(
+    old_toplevel: &Path,
+    new_toplevel: &Path,
+    action: &Action,
+) -> Result<()> {
+    if matches!(action, Action::Boot | Action::DryActivate) {
+        let action: &str = action.into();
+        eprintln!("Not checking switch inhibitors (action = {action})");
+        return Ok(());
+    }
+
+    let old = read_inhibitors(old_toplevel)?;
+    let new = read_inhibitors(new_toplevel)?;
+
+    eprint!("Checking switch inhibitors...");
+
+    let diff = old
+        .iter()
+        .filter_map(|(key, old)| {
+            new.get(key)
+                .filter(|new| *new != old)
+                .map(|new| format!("{key} : {old} -> {new}"))
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    if diff.is_empty() {
+        eprintln!(" done");
+        return Ok(());
+    }
+
+    eprintln!(
+        r#"
+There are changes to critical components of the system:
+
+{diff}
+
+Switching into this system is not recommended.
+You probably want to run 'nixos-rebuild boot' and reboot your system instead.
+
+If you really want to switch into this configuration directly, then
+you can set NIXOS_NO_CHECK=1 to ignore pre-switch checks.
+
+WARNING: doing so might cause the switch to fail or your system to become unstable.
+"#
+    );
+
+    std::process::exit(1);
 }
 
 fn do_pre_switch_check(command: &str, toplevel: &Path, action: &Action) -> Result<()> {
@@ -1831,6 +1894,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
         .unwrap_or_default()
         != "1"
     {
+        check_switch_inhibitors(&old_toplevel, &toplevel, action)?;
         do_pre_switch_check(&pre_switch_check, &toplevel, action)?;
         log::debug!("Done performing pre-switch checks");
     }
