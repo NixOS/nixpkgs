@@ -1,0 +1,17 @@
+diff --git a/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java b/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
+index 8c844d0..a849ef8 100644
+--- a/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
++++ b/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java
+@@ -79,7 +79,11 @@ final class DarwinSandboxedSpawnRunner extends AbstractSandboxSpawnRunner {
+   private static boolean computeIsSupported(ImmutableMap<String, String> clientEnv)
+       throws InterruptedException {
+     ImmutableList<String> args =
+-        ImmutableList.of(sandboxExecBinary, "-p", "(version 1) (allow default)", "/usr/bin/true");
++        ImmutableList.of(
++            sandboxExecBinary,
++            "-p",
++            "(version 1) (allow default) (deny file-write*)",
++            "/usr/bin/true");
+ 
+     ImmutableMap<String, String> env = ImmutableMap.of();
+     File cwd = new File("/usr/bin");
