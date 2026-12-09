@@ -1127,6 +1127,10 @@ let
       rustc
     ];
     telegramR = [ pkgs.pkg-config ];
+    tera = with pkgs; [
+      cargo
+      rustc
+    ];
     tergo = with pkgs; [
       cargo
       rustc
