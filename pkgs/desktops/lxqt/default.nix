@@ -54,6 +54,7 @@ let
       qps = callPackage ./qps { };
       screengrab = callPackage ./screengrab { };
       qlipper = callPackage ./qlipper { };
+      lxqt-clip = callPackage ./lxqt-clip { };
       lxqt-archiver = callPackage ./lxqt-archiver { };
       xdg-desktop-portal-lxqt = callPackage ./xdg-desktop-portal-lxqt { };
 
@@ -107,6 +108,7 @@ let
         qterminal
         obconf-qt
         lximage-qt
+        lxqt-clip
         lxqt-archiver
 
         ### QtDesktop project
