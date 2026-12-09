@@ -28,9 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   gradleBuildTask = "installDist";
 
-  # NOTE: in 0.9.0, test ProjectLoaderTest.loadsProjectWithMavenDep() is failing.
-  # Once the test is fixed, checking should be re-enabled.
-  # doCheck = true;
+  # `ProjectLoaderTest.loadsProjectWithMavenDep() resolves dependencies from
+  # Maven Central at test time, which is impossible in the build sandbox.
+  postPatch = ''
+    substituteInPlace src/test/java/software/amazon/smithy/lsp/project/ProjectLoaderTest.java \
+      --replace-fail \
+        "public void loadsProjectWithMavenDep()" \
+        "@org.junit.jupiter.api.Disabled(\"requires network access\") public void loadsProjectWithMavenDep()"
+  '';
+  doCheck = true;
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
