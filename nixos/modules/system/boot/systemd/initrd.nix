@@ -544,10 +544,12 @@ in
         pkgs.bashInteractive
       ];
       extraBin = {
-        less = "${pkgs.less}/bin/less";
         mount = "${cfg.package.util-linux}/bin/mount";
         umount = "${cfg.package.util-linux}/bin/umount";
         fsck = "${cfg.package.util-linux}/bin/fsck";
+      }
+      // lib.optionalAttrs (cfg.shell.enable && config.programs.less.enable) {
+        less = lib.getExe config.programs.less.package;
       };
 
       managerEnvironment.PATH = "/bin:/sbin";
