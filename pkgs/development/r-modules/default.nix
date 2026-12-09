@@ -1763,6 +1763,7 @@ let
     odbc = [ pkgs.unixodbc ];
     oligo = [ pkgs.zlib ];
     openssl = [ pkgs.openssl ];
+    opentimsr = [ pkgs.zstd ];
     otelsdk = with pkgs; [
       curl
       protobuf
