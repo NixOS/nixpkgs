@@ -13522,6 +13522,12 @@
     name = "Jichao Ouyang";
     keys = [ { fingerprint = "A506 C38D 5CC8 47D0 DF01  134A DA8B 833B 5260 4E63"; } ];
   };
+  jcpsimmons = {
+    email = "josh@drjoshcsimmons.com";
+    github = "jcpsimmons";
+    githubId = 6600962;
+    name = "Josh Simmons";
+  };
   jcs090218 = {
     email = "jcs090218@gmail.com";
     github = "jcs090218";
