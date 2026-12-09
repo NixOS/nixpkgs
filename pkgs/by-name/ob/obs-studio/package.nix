@@ -352,6 +352,7 @@ stdenv.mkDerivation (finalAttrs: {
       fpletz
       moeleak
     ];
+    teams = with lib.teams; [ obs ];
     license = with lib.licenses; [ gpl2Plus ] ++ optional withFdk fraunhofer-fdk;
     platforms = [
       "x86_64-linux"
@@ -360,6 +361,5 @@ stdenv.mkDerivation (finalAttrs: {
       "aarch64-darwin"
     ];
     mainProgram = "obs";
-    teams = [ lib.teams.obs ];
   };
 })
