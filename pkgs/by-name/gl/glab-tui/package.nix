@@ -1,6 +1,7 @@
 {
   fetchFromGitHub,
   gh,
+  git,
   glab,
   lib,
   makeWrapper,
@@ -25,6 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  nativeCheckInputs = [
+    git
   ];
 
   postInstall = ''
