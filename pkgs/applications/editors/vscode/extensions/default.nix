@@ -2231,8 +2231,8 @@ let
         mktplcRef = {
           name = "vscode-drawio";
           publisher = "hediet";
-          version = "1.18.0";
-          hash = "sha256-vP9nr3xdBGTzm0RXWkkl50qlt0iUGIa58VCgG3l/ctc=";
+          version = "1.23.0";
+          hash = "sha256-la+3AhO2AKCciVR3AvVJriPTM3Hn3bQ6Nh69wMomytc=";
         };
         meta = {
           description = "This unofficial extension integrates Draw.io into VS Code";
