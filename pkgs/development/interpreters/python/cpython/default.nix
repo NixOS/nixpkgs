@@ -89,6 +89,8 @@
     !withMinimalDeps
     && (stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.is64bit && stdenv.hostPlatform.isLinux)),
 
+  remapLibpythonDebugPaths ? stdenv.hostPlatform.isDarwin && stdenv.cc.isClang && enableLTO,
+
   # enable asserts to ensure the build remains reproducible
   reproducibleBuild ? false,
 
@@ -595,6 +597,13 @@ stdenv.mkDerivation (finalAttrs: {
     export PYTHON_DECIMAL_WITH_MACHINE=${if stdenv.hostPlatform.isAarch64 then "uint128" else "x64"}
     # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
     sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
+  ''
+  + optionalString remapLibpythonDebugPaths ''
+    # SDK and wrapper header paths in the LLVM archive retain the toolchain.
+    export NIX_CFLAGS_COMPILE+=" -fdebug-prefix-map=${stdenv.cc}=/usr/src/clang-wrapper"
+    if [[ -n "''${DEVELOPER_DIR:-}" ]]; then
+      export NIX_CFLAGS_COMPILE+=" -fdebug-prefix-map=$DEVELOPER_DIR=/usr/src/apple-sdk"
+    fi
   ''
   + optionalString (pythonAtLeast "3.11" && pythonOlder "3.16") ''
     # Also override the auto-detection in `configure`.
