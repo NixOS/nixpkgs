@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromCodeberg,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
@@ -11,8 +12,8 @@ buildGoModule (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "emersion";
     repo = "hydroxide";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-HwnF2Q1380GldXAKMupfqC8y+rlW109cy9dQPJBFPGc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-HwnF2Q1380GldXAKMupfqC8y+rlW109cy9dQPJBFPGc=";
   };
 
   vendorHash = "sha256-wLkdLcaXuE/LdoF6V2STB1Mv4nfmgIwXVH7bmOvUWNY=";
@@ -21,10 +22,13 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/hydroxide" ];
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Third-party, open-source ProtonMail bridge";
     homepage = "https://codeberg.org/emersion/hydroxide";
     license = lib.licenses.mit;
     mainProgram = "hydroxide";
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 })
