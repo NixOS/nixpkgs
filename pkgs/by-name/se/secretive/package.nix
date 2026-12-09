@@ -6,11 +6,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "secretive";
-  version = "4.0.0";
+  version = "4.1.0";
 
   src = fetchzip {
     url = "https://github.com/maxgoedjen/secretive/releases/download/v${finalAttrs.version}/Secretive.zip";
-    hash = "sha256-AP/ubwV9h/9EYj7J6psSUAkzBjee3QB3a4/7hv7nWYk=";
+    hash = "sha256-SSt0KKqCiyMJfBRaBTBfQKteoJiQoRus4B0u4AMoImk=";
     stripRoot = false;
   };
 
