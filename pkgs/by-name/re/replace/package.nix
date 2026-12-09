@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Tool to replace verbatim strings";
     homepage = "https://replace.richardlloyd.org.uk/";
     mainProgram = "replace-literal";
+    maintainers = [ lib.maintainers.me-and ];
     platforms = lib.platforms.unix;
     license = lib.licenses.unfree;
   };
