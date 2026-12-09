@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchPypi,
   setuptools,
@@ -96,7 +95,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "http://www.tryton.org/";
     changelog = "https://foss.heptapod.net/tryton/tryton/-/blob/trytond-${finalAttrs.version}/trytond/CHANGELOG?ref_type=tags";
     license = lib.licenses.gpl3Plus;
-    broken = stdenv.hostPlatform.isDarwin;
     maintainers = with lib.maintainers; [
       udono
       johbo

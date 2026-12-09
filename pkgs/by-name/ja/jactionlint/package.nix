@@ -11,14 +11,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "jactionlint";
-  version = "2.7.0";
+  version = "2.7.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "jactionlint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ku42Rxirskrh/LYlBa8IubmfXwt/zuRqQJjtyfJ4v1c=";
+    hash = "sha256-8WiRyVDq8LoYrEos6hpOpL+8ym3QMnIYzW5BnwaNveg=";
   };
 
   vendorHash = "sha256-jf7hKPnaSl4iTYT0mtRRAEmgLKAA/lj0vSVoO9+iOvw=";
