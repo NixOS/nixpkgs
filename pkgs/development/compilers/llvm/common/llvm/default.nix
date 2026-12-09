@@ -75,7 +75,7 @@ stdenv.mkDerivation (
         # platform here; the splicing that would ordinarily take care of this for
         # us does not seem to work once we use `withPackages`.
         let
-          checkDeps = ps: [ ps.psutil ];
+          checkDeps = ps: [ ];
         in
         pkgsBuildBuild.targetPackages.python3.withPackages checkDeps
       else
