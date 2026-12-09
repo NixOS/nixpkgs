@@ -87,13 +87,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "transmission";
-    version = "4.1.4";
+    version = "4.1.5";
 
     src = fetchFromGitHub {
       owner = "transmission";
       repo = "transmission";
       tag = finalAttrs.version;
-      hash = "sha256-gkb0Hl+ZVBhQCQSMapllRhoz4uK/lSv6o+Abpvxpyrs=";
+      hash = "sha256-DyRR1UFCGYBfuA/TCTh79m/hylfQLTmDM1j04chCQR0=";
       fetchSubmodules = true;
     };
 

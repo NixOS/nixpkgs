@@ -136,12 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
   # Note: do not run ninja separately, due to the limit of the current build system,
   # ninja install will run the whole build process unconditionally.
   dontBuild = true;
-  # This builds+installs
-  installPhase = ''
-    runHook preInstall
-    ninja install -j$NIX_BUILD_CORES
-    runHook postInstall
-  '';
   # tests are intended to be ran manually as test/ python scripts and need accelerator
   doCheck = false;
   doInstallCheck = false;
