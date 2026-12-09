@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   postPatch = ''
-    substituteInPlace git-version.cmake --replace unknown ${finalAttrs.src.tag}
-    substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
+    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.tag}
+    substituteInPlace UI/NativeApp.cpp --replace-fail /usr/share $out/share
   '';
 
   nativeBuildInputs = [
