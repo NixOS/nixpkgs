@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://mixingstation.app/backend/api/web/download/update/mixing-station-pc/release";
     name = "mixing-station-pc-${finalAttrs.version}.zip";
     extension = "zip";
-    hash = "sha256-HxP6m/nF2Sc0Im3fZutrWwUu36RVFjX7xPps7WT7s2Q=";
+    hash = "sha256-NGoH8c809QkZQ+vSLT+7CCa4YWi1v0OYqMBX7zbse+Q=";
     stripRoot = false;
   };
 
