@@ -207,6 +207,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # chmods setuid, which the sandbox refuses
     "--skip"
     "system_install::tests::archive_boundary"
+    # ownership checks want every path component up to / owned by root or the
+    # build user, which the sandbox's user namespace does not show
+    "--skip"
+    "plugins::system_plugins::tests::"
+    "--skip"
+    "config::config_file::typed_consent::tests::ownership_checks_each_link_on_the_way"
+    "--skip"
+    "config::config_file::typed_consent::tests::ownership_checks_the_directories_a_link_leads_through"
+    "--skip"
+    "sandbox::landlock::tests::test_network_only_sandbox_keeps_reparenting_an_outer_sandbox_allows"
   ];
 
   # every test process resets the same fixed $HOME/cwd
@@ -261,7 +271,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
             for shl in bash fish zsh; do
               echo "testing $shl"
-              usage complete-word --shell $shl --file <(mise usage)
+              usage complete-word --shell $shl --file <(mise usage) -- mise ""
             done
 
             touch $out
