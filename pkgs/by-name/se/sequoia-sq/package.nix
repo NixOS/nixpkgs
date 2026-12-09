@@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
     sqlite
-    nettle
+  ];
+
+  # dev-dependencies force crypto-nettle for tests
+  checkInputs = [ nettle ];
+
+  # OpenSSL backend for PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "crypto-openssl"
+    "dane-client"
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory

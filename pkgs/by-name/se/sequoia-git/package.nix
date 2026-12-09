@@ -1,13 +1,16 @@
 {
   lib,
+  aws-lc,
   libgit2,
   rustPlatform,
   fetchFromGitLab,
   openssl,
-  nettle,
   sqlite,
   pkg-config,
   installShellFiles,
+  nix-update-script,
+  versionCheckHook,
+  cacert,
   gnupg,
   gitMinimal,
   libfaketime,
@@ -15,21 +18,24 @@
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "sequoia-git";
-  version = "0.6.0";
+  version = "0.6.1";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-git";
-    rev = "v${final.version}";
-    hash = "sha256-1nSFzpz0Rl9uoE59teP3o7PduSmA20QEhe+fvTM6JGA=";
+    tag = "v${final.version}";
+    hash = "sha256-5NLzT0l/yCYcOIcI9Eu3CFgSzGriTzwqxFCGoRIRvlE=";
   };
 
-  cargoHash = "sha256-/9/nTqCRi74TMToWQjtnnzQ8en+nqKT8gUipNcHTxvs=";
+  cargoHash = "sha256-tINrQwhwfvitTaZg9BQY83ZyKWn05nHxnQdVZlSl3gY=";
+
+  # no backend features upstream, use OpenSSL for PQC support
+  cargoPatches = [ ./openssl-backend.patch ];
 
   buildInputs = [
+    aws-lc
     libgit2
     openssl.dev
-    nettle.dev
     sqlite.dev
   ];
 
@@ -40,6 +46,7 @@ rustPlatform.buildRustPackage (final: {
   ];
 
   nativeCheckInputs = [
+    cacert
     gnupg
     gitMinimal
     libfaketime
@@ -55,6 +62,12 @@ rustPlatform.buildRustPackage (final: {
   '';
 
   __structuredAttrs = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://sequoia-pgp.gitlab.io/sequoia-git";
