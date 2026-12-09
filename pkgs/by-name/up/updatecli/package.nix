@@ -12,17 +12,17 @@
 
 buildGoLatestModule (finalAttrs: {
   pname = "updatecli";
-  version = "0.125.0";
+  version = "0.126.0";
 
   src = fetchFromGitHub {
     owner = "updatecli";
     repo = "updatecli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ijtTHFfoIspdqO7gIVM4dAZd9vZO3yA9VYF7hUE7Eko=";
+    hash = "sha256-U+ud63358XF0tPI4mJE6MknFrJzDK9M7DPmgySrkkOM=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-ZQjJRUjmxFfwdpqqcEGhv8G/YLLHvK+zvSrsh3AYOHc=";
+  vendorHash = "sha256-h5CIJXYhHOKJRzKIR1oE8m9m9C8NevkQDxjnZJ5nHaI=";
 
   # tests require network access
   doCheck = false;
