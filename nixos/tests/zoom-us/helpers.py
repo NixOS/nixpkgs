@@ -32,3 +32,9 @@ def check_zoom_stays_up(find_window):
     machine.sleep(duration=timedelta(seconds=20))
     if find_window() is None:
         raise zoom_failure(f"the {ZOOM_WINDOW} window disappeared shortly after startup")
+
+
+def stop_zoom():
+    # Anchored so that it doesn't match this shell.
+    machine.succeed("pkill -f '^/opt/zoom/' || true")
+    machine.wait_until_fails(f"kill -0 $(cat {ZOOM_PID})")
