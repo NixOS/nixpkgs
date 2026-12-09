@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-J04XE/62Ih+ZnYkl3cMEAAKRnFhPmOynMbZUbozk/gY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -126,6 +129,11 @@ stdenv.mkDerivation (finalAttrs: {
       withPrivateFonts
       ;
   };
+
+  # wx-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/lib/wx/config
+  '';
 
   meta = {
     homepage = "https://www.wxwidgets.org/";

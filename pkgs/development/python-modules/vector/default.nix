@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vector";
-  version = "1.9.0";
+  version = "1.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
     repo = "vector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7LssN38bnxZDc1lUp0Tq+6oNjJcA5pTkR3UHAizKvoc=";
+    hash = "sha256-+9h7RoSUSL33MFyehPI1Lq6Ku7Tv9N0GKM8KozYCAA8=";
   };
 
   build-system = [

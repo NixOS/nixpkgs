@@ -106,6 +106,10 @@ buildPythonPackage (finalAttrs: {
     # https://github.com/scikit-hep/coffea/issues/1246
     "test_packed_selection_cutflow_dak" # cutflow.npz
     "test_packed_selection_nminusone_dak" # nminusone.npz
+
+    # vector>=1.9.1 no longer "overtouches" phi columns (scikit-hep/vector#773),
+    # but the expected column list still includes Electron_phi and Muon_phi
+    "test_tracing_nanoevents"
   ];
 
   __darwinAllowLocalNetworking = true;

@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "roxctl";
-  version = "5.0.0";
+  version = "5.0.1";
 
   src = fetchFromGitHub {
     owner = "stackrox";
     repo = "stackrox";
     rev = finalAttrs.version;
-    sha256 = "sha256-rE0VSb0Lup1/rNtX9IGeMMUmIusq/09CtbYXRljZPHA=";
+    sha256 = "sha256-1gbXxImDeGbfNVKTmWLmzQ6ooDeU4MDpiJMlUCaw9Ls=";
   };
 
-  vendorHash = "sha256-FrWS34jFV8NFvcWga6o8wA3US+e6TQKxSio5pp7H21E=";
+  vendorHash = "sha256-I1CuRYTojqe6zBcfy1JyXVHBTJ+sK4Nt/93s13Z2VWw=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -42,6 +42,8 @@ buildGoModule (finalAttrs: {
     package = roxctl;
     command = "roxctl version";
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line client of the StackRox Kubernetes Security Platform";

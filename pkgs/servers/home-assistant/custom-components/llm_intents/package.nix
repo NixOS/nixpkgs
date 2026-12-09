@@ -3,23 +3,24 @@
   buildHomeAssistantComponent,
   fetchFromGitHub,
   wikipedia-api,
+  homeassistant,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytestCheckHook,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
   owner = "skye-harris";
   domain = "llm_intents";
-  version = "1.12.0";
+  version = "1.13.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "llm_intents";
     tag = finalAttrs.version;
-    hash = "sha256-nYGgIdKLMGiUtmy24q5tJoTKORKW71qjakyjzjw4o4E=";
+    hash = "sha256-aY292BcnqySV/nzwLBq66Rkksfk/Ooh7LNtlvi7gARs=";
   };
 
   dependencies = [
@@ -27,17 +28,12 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    homeassistant
     pytest-asyncio
     pytest-cov-stub
     pytest-freezer
-    pytest-homeassistant-custom-component
+    pytest-homeassistant
     pytestCheckHook
-  ];
-
-  disabledTestPaths = [
-    # API break
-    # HomeControlAPI._async_get_api_prompt() takes 2 positional arguments but 3 were given
-    "tests/test_home_control.py"
   ];
 
   meta = {

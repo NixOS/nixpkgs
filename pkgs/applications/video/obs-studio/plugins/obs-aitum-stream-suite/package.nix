@@ -35,12 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
+    (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
-
-  postInstall = ''
-    rm -rf $out/data
-    rm -rf $out/obs-plugins
-  '';
 
   passthru.updateScript = nix-update-script { };
 

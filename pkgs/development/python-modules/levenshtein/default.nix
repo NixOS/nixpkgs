@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAtts: {
   pname = "levenshtein";
-  version = "0.27.5";
+  version = "0.27.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "Levenshtein";
     tag = "v${finalAtts.version}";
-    hash = "sha256-W21aC2/dJ7IoK9SnGSqXsJx9/1lF4ymnPGOdMU+T7O4=";
+    hash = "sha256-2bfoIs0ar3yzZ+m6uSRq0jg4VsOd+hxXuRARNO2/jTg=";
   };
 
   build-system = [

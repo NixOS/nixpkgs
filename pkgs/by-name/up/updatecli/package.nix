@@ -57,6 +57,8 @@ buildGoLatestModule (finalAttrs: {
     installManPage updatecli.1
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Declarative Dependency Management tool";
     longDescription = ''

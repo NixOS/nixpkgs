@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cspell";
-  version = "10.5.2";
+  version = "10.7.0";
 
   src = fetchFromGitHub {
     owner = "streetsidesoftware";
     repo = "cspell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HA1I1cJRhCIm0EwHG4v2NuCZC68gwKDyRlJdE3CiZwc=";
+    hash = "sha256-ocG1/yt1+T9bbAnuG3h5TRjLW8R10V/ynt1kTa+jIXw=";
   };
 
   pnpmWorkspaces = [
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-pBTR3WJzky/aEDAv2bD51JXGbpt6ZW+8MLKegB6gEZ4=";
+    hash = "sha256-aC5I9sI4i7Da+eDOCYadGo1C/JJS0gem4d4gZ5GyuAk=";
   };
 
   nativeBuildInputs = [

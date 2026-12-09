@@ -28,7 +28,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "redumper-gui";
-  version = "1.2.0";
+  version = "1.2.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Deterous";
     repo = "Redumper-GUI";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s9HPnfuUYcvyWrccq8Z1MZBw2FketnvTeOi0Ltukjfc=";
+    hash = "sha256-XG7JmHiLQ5nwYybDDFIdrd81jyZbzgkSJwsEh121xSc=";
   };
 
   postPatch = ''
@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ zstd ];
 
-  cargoHash = "sha256-r8AvSP2BRTDJL7QbV1JiFdm9n4lcmqa6JC3rAtuhbOU=";
+  cargoHash = "sha256-6fDL9Odm2E011MTZeiUhDrdE/sAJv1Mdto/9rFbA1b0=";
 
   env.ZSTD_SYS_USE_PKG_CONFIG = true;
 

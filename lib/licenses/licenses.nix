@@ -235,6 +235,11 @@ lib.mapAttrs mkLicense (
       fullName = "BSD 3-Clause Clear License";
     };
 
+    bsd3Flex = {
+      spdxId = "BSD-3-Clause-flex";
+      fullName = "BSD 3-Clause Flex variant";
+    };
+
     bsd3Lbnl = {
       spdxId = "BSD-3-Clause-LBNL";
       fullName = "Lawrence Berkeley National Labs BSD variant license";
@@ -990,6 +995,11 @@ lib.mapAttrs mkLicense (
       fullName = "GNU Lesser General Public License v2.1 or later";
     };
 
+    lgpl3LinkingException = {
+      spdxId = "LGPL-3.0-linking-exception";
+      fullName = "LGPL-3.0 Linking Exception";
+    };
+
     lgpl3Only = {
       spdxId = "LGPL-3.0-only";
       fullName = "GNU Lesser General Public License v3.0 only";
@@ -1739,6 +1749,11 @@ lib.mapAttrs mkLicense (
     w3c-20150513 = {
       spdxId = "W3C-20150513";
       fullName = "W3C Software Notice and Document License (2015-05-13)";
+    };
+
+    w3m = {
+      spdxId = "w3m";
+      fullName = "w3m License";
     };
 
     wadalab = {

@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  pymodbus,
+  modbus-connection,
   pytest-asyncio,
   pytest-mock,
   pytestCheckHook,
@@ -12,22 +12,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-qube-heatpump";
-  version = "1.17.0";
+  version = "1.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MattieGit";
     repo = "python-qube-heatpump";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-83eYbL2mS+821f9hDQe/ladPK+ThFawp+Ij7eI8mtng=";
+    hash = "sha256-tIh7h/B28b0m6NmfyUM4iHnzJ6HfUMDGIlekY9wwZ0o=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
-    pymodbus
+    modbus-connection
     zeroconf
-  ];
+  ]
+  ++ modbus-connection.optional-dependencies.tmodbus;
 
   nativeCheckInputs = [
     pytest-asyncio

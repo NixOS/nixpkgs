@@ -18,16 +18,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "elan";
-  version = "4.4.0";
+  version = "4.5.0";
 
   src = fetchFromGitHub {
     owner = "leanprover";
     repo = "elan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PvxX6Ob+MLFVZYuDM1cPSDOVKyDXN0mPHJicdu3KhHM=";
+    hash = "sha256-NlFy+Xjabi9MTN7EMQKYf8dqLj2nLajv0+kMXY0sraI=";
   };
 
-  cargoHash = "sha256-n831U4SwgeZqc3GQvpsuHrnPMwIYdDvGg2aR6PclDC8=";
+  cargoHash = "sha256-/x4giXlTCQg4gRZAMyfdQq+pcHmeBW5qq3gk//jwRXk=";
 
   nativeBuildInputs = [
     pkg-config

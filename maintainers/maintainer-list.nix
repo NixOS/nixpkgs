@@ -191,10 +191,10 @@
     email = "salehdiaaahmed@gmail.com";
   };
   _1000101 = {
-    email = "b1000101@pm.me";
+    name = "1000101";
+    email = "euai@euoi.eu";
     github = "1000101";
     githubId = 791309;
-    name = "Jan Hrnko";
   };
   _13621 = {
     name = "13621";
@@ -5001,7 +5001,7 @@
   };
   castorNova2 = {
     email = "solemnsquire@gmail.com";
-    github = "castorNova2";
+    github = "yet-another-npc";
     githubId = 84083897;
     name = "Nidhish Chauhan";
   };
@@ -7755,6 +7755,11 @@
     github = "dmytrokyrychuk";
     githubId = 699961;
     name = "Dmytro Kyrychuk";
+  };
+  dnncha = {
+    github = "dnncha";
+    githubId = 5190258;
+    name = "Donncha O'Toole";
   };
   dnr = {
     email = "dnr@dnr.im";
@@ -13553,6 +13558,13 @@
     githubId = 17877663;
     keys = [ { fingerprint = "D4A6 F051 AD58 2E7C BCED  5439 6927 5CAD F15D 872E"; } ];
     name = "Jiri Daněk";
+  };
+  jdannenberg = {
+    email = "julian@juhefa.de";
+    matrix = "@julian:juhefa.de";
+    github = "jdannenberg";
+    githubId = 1724043;
+    name = "Julian Dannenberg";
   };
   jdbaldry = {
     email = "jack.baldry@grafana.com";
@@ -26548,6 +26560,12 @@
     githubId = 1411504;
     name = "rypervenche";
     keys = [ { fingerprint = "1198 7A9F 03AE 47F0 4919  E334 6A41 2C4A ECE1 66EF"; } ];
+  };
+  rysieko = {
+    matrix = "@rysieko:rysieko.pl";
+    github = "rysieko";
+    githubId = 170887746;
+    name = "rysieko";
   };
   rytone = {
     email = "max@ryt.one";

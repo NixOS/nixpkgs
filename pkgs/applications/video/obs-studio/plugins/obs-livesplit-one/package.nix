@@ -6,16 +6,19 @@
   fontconfig,
   obs-studio,
   pkg-config,
+  nix-update-script,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "obs-livesplit-one";
   version = "0.4.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "LiveSplit";
     repo = "obs-livesplit-one";
-    rev = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-4Ar4ChSl226BVFyAnqpWDLxsZF63bxl++sWD+6aENW8=";
   };
 
@@ -35,6 +38,8 @@ rustPlatform.buildRustPackage rec {
     mv $out/lib/libobs_livesplit_one.so $out/lib/obs-plugins/obs-livesplit-one.so
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "OBS Studio plugin for adding LiveSplit One as a source";
     homepage = "https://github.com/LiveSplit/obs-livesplit-one";
@@ -42,7 +47,10 @@ rustPlatform.buildRustPackage rec {
       asl20
       mit
     ];
-    maintainers = [ lib.maintainers.Bauke ];
+    maintainers = with lib.maintainers; [
+      Bauke
+      mistyttm
+    ];
     inherit (obs-studio.meta) platforms;
   };
-}
+})

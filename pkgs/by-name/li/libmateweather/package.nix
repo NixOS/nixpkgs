@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/libmateweather";
+    url = "https://github.com/mate-desktop/libmateweather";
     odd-unstable = true;
     rev-prefix = "v";
   };
