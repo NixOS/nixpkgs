@@ -47,9 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    bash
+    bash # must be full interactive bash because bash completions are tested
     ctestCheckHook
   ];
+
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
@@ -62,7 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs qtest/bin/qtest-driver
     patchShebangs run-qtest
     # qtest needs to know where the source code is
-    substituteInPlace CMakeLists.txt --replace "run-qtest" "run-qtest --top $src --code $src --bin $out"
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "run-qtest" "run-qtest --top $src --code $src --bin $out"
   '';
 
   doCheck = true;
@@ -79,12 +82,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+
     inherit (python3.pkgs) pikepdf;
     inherit
       cups-filters
       pdfmixtool
       ;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://qpdf.sourceforge.io/";
@@ -95,5 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     changelog = "https://qpdf.readthedocs.io/en/${lib.versions.majorMinor finalAttrs.version}/release-notes.html";
     pkgConfigModules = [ "libqpdf" ];
+    cmakeConfigModules = [ "qpdf" ];
   };
 })
