@@ -56,12 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
     clp
     ipopt
     lapack
-    libamplsolver
     osi
     zlib
-  ];
+  ]
+  ++ lib.optional (!libamplsolver.meta.broken) libamplsolver;
 
-  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+  configureFlags = lib.optionals (stdenv.hostPlatform.isDarwin && !libamplsolver.meta.broken) [
     "--with-asl-lib=-lipoptamplinterface -lamplsolver"
   ];
 
