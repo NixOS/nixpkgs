@@ -6,6 +6,8 @@
   jre,
   gradle,
   runCommand,
+  writeShellScript,
+  nix-update,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "smithy-language-server";
@@ -56,6 +58,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --add-flags "software.amazon.smithy.lsp.Main"
 
     runHook postInstall
+  '';
+
+  passthru.updateScript = writeShellScript "update-smithy-language-server" ''
+    ${lib.getExe nix-update} smithy-language-server
+    $(nix-build -A smithy-language-server.mitmCache.updateScript --no-out-link)
   '';
 
   passthru.tests = {
