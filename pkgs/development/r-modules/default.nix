@@ -2417,6 +2417,12 @@ let
       };
     });
 
+    MosaiClusteR = old.MosaiClusteR.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     NGCHM = old.NGCHM.overrideAttrs (attrs: {
       postPatch = ''
         substituteInPlace "inst/base.config/conf.d/01-server-protocol-scl.R" \
