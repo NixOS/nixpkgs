@@ -1,79 +1,99 @@
 {
   lib,
   stdenv,
-  buildNpmPackage,
   fetchFromGitHub,
+  fetchPnpmDeps,
+  pnpm_11,
+  pnpmConfigHook,
   makeDesktopItem,
   copyDesktopItems,
   makeWrapper,
   nix-update-script,
-  electron_43,
+  electron,
   python3,
   nodejs,
-  vips,
+  jq,
   gitMinimal,
   removeReferencesTo,
   xcodebuild,
+  cctools,
   zip,
 }:
 let
-  electron = electron_43;
+  pnpm = pnpm_11;
 in
-buildNpmPackage (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "musicfree-desktop";
-  version = "0.0.8";
-
-  inherit nodejs;
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "maotoumao";
     repo = "MusicFreeDesktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gGGlWzd6LRrB5EbkXZWqg2cwMyZ5OMQm6otpnZFUbvo=";
+    hash = "sha256-oJm1i4Htg1U8m/CKWkzJBWwwsCrQNaVq0H42x3K1n6U=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [
-    # update sharp to recognize SHARP_FORCE_GLOBAL_LIBVIPS
-    # update node-abi to support newer Electron
-    # update nan to fix build with newer Electron (https://github.com/nodejs/nan/issues/921)
-    # update better-sqlite3 to fix build with newer Electron
-    # see update.sh for how this patch was generated
-    ./bump-deps.patch
-
-    # tell electron-packager to look for Electron zips in a local dir
-    # instead of downloading them from the internet
-    ./electron-zip-dir.patch
-
-    # Do not open devtools on startup.
-    # ELECTRON_FORCE_IS_PACKAGED=1 should also do the trick,
-    # but it causes weird problem of being unable to look up the resource dir
-    ./no-startup-dev-tools.patch
+    # Use a local placeholder Electron archive. Fuses and signing apply to the
+    # discarded executable, so disable them and use Nixpkgs' Electron at runtime.
+    ./electron-packaging.patch
   ];
 
+  postPatch = ''
+    # The npm lockfile is obsolete; upstream builds with pnpm.
+    rm package-lock.json
+
+    # Electron's resourcesPath points to the shared Electron installation.
+    substituteInPlace src/infra/globalContext/main.ts \
+      --replace-fail "path.resolve(process.resourcesPath, 'res')" \
+        "path.resolve(app.getAppPath(), '../res')"
+  '';
+
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs) pname version src;
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = "sha256-t+aULr16SopOyjI2bYpbBA9TevMCRoyFqPdJ3CM0O0M=";
+  };
+
   nativeBuildInputs = [
+    nodejs
+    jq
+    pnpm
+    pnpmConfigHook
     copyDesktopItems
     makeWrapper
-    (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
+    python3
     gitMinimal # Used by electron-forge
     zip
     removeReferencesTo
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ]; # Used by better-sqlite3
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    xcodebuild
+    cctools.libtool # node-gyp invokes Apple's libtool with -static
+  ];
 
-  npmDepsHash = "sha256-8NI4aFL8D3SO71DnknjbkBqSEgNIhHrMSgFWn8Jesfs=";
+  env = {
+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+    # Forge expects a flat node_modules tree; pnpm 11 no longer reads .npmrc.
+    pnpm_config_node_linker = "hoisted";
+    # Build native modules against Electron rather than the build-time Node.js.
+    npm_config_nodedir = electron.headers;
+    # Prevent electron-forge's fancy UI from spamming the build logs.
+    DEBUG = "electron-forge:*,electron-packager,@electron/get:*";
+  };
 
-  postConfigure = ''
-    # use Electron's headers to make node-gyp compile against the Electron ABI
-    export npm_config_nodedir="${electron.headers}"
+  preBuild = ''
+    # Override the version detected from the upstream Electron dependency.
+    jq '.devDependencies.electron = "${electron.version}"' package.json > package.json.tmp
+    mv package.json.tmp package.json
 
-    # override the detected electron version
-    substituteInPlace node_modules/@electron-forge/core-utils/dist/electron-version.js \
-      --replace-fail "return version" "return '${electron.version}'"
-
-    # create the electron archive to be used by electron-packager
-    # the contents do not matter, but some files must be present, such as a file named "electron" intended to be the executable
-    electron_zip=$(pwd)/.electron-packager/electron-zips/electron-v${electron.version}-${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}.zip
-    mkdir -p $(dirname $electron_zip)
+    # electron-packager only needs a placeholder executable and bundle metadata.
+    electron_zip="$PWD/.electron-packager/electron-zips/electron-v${electron.version}-${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}.zip"
+    mkdir -p "$(dirname "$electron_zip")"
     ${
       if stdenv.hostPlatform.isDarwin then
         ''
@@ -83,33 +103,30 @@ buildNpmPackage (finalAttrs: {
             chmod +w "$app/Contents/Info.plist"
             echo dummy > "$app/Contents/MacOS/$(basename "$app" .app)"
           done
-          zip -r $electron_zip Electron.app
+          zip -r "$electron_zip" Electron.app
           rm -r Electron.app
         ''
       else
         ''
           echo dummy > electron
-          zip $electron_zip electron
+          zip "$electron_zip" electron
           rm electron
         ''
     }
   '';
 
-  buildInputs = [
-    vips # for sharp
-  ];
+  buildPhase = ''
+    runHook preBuild
 
-  # sharp tries to write to npm-deps/_libvips when compiling
-  makeCacheWritable = true;
+    # better-sqlite3 makes its build a no-op when bundled prebuilds exist.
+    # Remove them so Forge compiles the addon against our Electron headers.
+    rm -r node_modules/better-sqlite3/prebuilds
 
-  npmBuildScript = "package";
+    # Avoid pnpm reinstalling dependencies after the Electron version override.
+    NODE_ENV=production node_modules/.bin/electron-forge package
 
-  env = {
-    SHARP_FORCE_GLOBAL_LIBVIPS = "1";
-    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-    # Have more info in build logs and also prevent the fancy UI of electron-forge spamming the build logs
-    DEBUG = "electron-forge:*,electron-packager,@electron/get:*";
-  };
+    runHook postBuild
+  '';
 
   desktopItems = [
     (makeDesktopItem {
@@ -117,52 +134,65 @@ buildNpmPackage (finalAttrs: {
       desktopName = "MusicFree";
       exec = "MusicFree %U";
       icon = "musicfree-desktop";
-      type = "Application";
       comment = finalAttrs.meta.description;
-      categories = [ "Utility" ];
-      mimeTypes = [ "x-scheme-handler/musicfree" ];
+      categories = [
+        "AudioVideo"
+        "Audio"
+        "Player"
+      ];
+      mimeTypes = [
+        "x-scheme-handler/musicfree"
+        "audio/mpeg"
+        "audio/mp4"
+        "audio/flac"
+        "audio/x-flac"
+        "audio/wav"
+        "audio/x-wav"
+        "audio/ogg"
+        "audio/aac"
+        "audio/x-ms-wma"
+        "audio/x-ape"
+        "audio/opus"
+      ];
     })
   ];
 
   installPhase = ''
     runHook preInstall
 
-    # the output of electron-forge is here
-    build_dir=$(find out -type d -maxdepth 1 -mindepth 1 | head -n1)
-    build_dir=$build_dir/${
+    build_dir="out/MusicFree-${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}/${
       if stdenv.hostPlatform.isDarwin then "MusicFree.app/Contents/Resources" else "resources"
-    }
+    }"
+    app_dir="$out/share/musicfree-desktop"
+    mkdir -p "$app_dir"
+    cp -r "$build_dir"/{app.asar,app.asar.unpacked,res} "$app_dir/"
+    find "$app_dir/app.asar.unpacked" -name '*.node' \
+      -exec remove-references-to -t ${nodejs} '{}' \;
 
-    phome=$out/lib/node_modules/musicfree-desktop
-    mkdir -p $(dirname $phome)
-    cp -ar $build_dir/app $phome
-    cp -ar $build_dir/res $phome
-    find $phome/node_modules -type f -executable -exec remove-references-to -t ${nodejs} '{}' \;
-
-    makeWrapper ${lib.getExe electron} $out/bin/MusicFree \
-      --add-flags $phome \
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+    makeWrapper ${lib.getExe electron} "$out/bin/MusicFree" \
+      --add-flags "$app_dir/app.asar" \
+      --set ELECTRON_FORCE_IS_PACKAGED 1 \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=auto --enable-wayland-ime=true}}" \
       --inherit-argv0
 
-    mkdir -p $out/share/pixmaps
-    ln -s $phome/res/logo.png $out/share/pixmaps/musicfree-desktop.png
+    install -Dm644 "$app_dir/res/logo.png" "$out/share/icons/hicolor/512x512/apps/musicfree-desktop.png"
 
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-      mkdir -p $out/Applications/MusicFree.app/Contents/{MacOS,Resources}
-      cp $build_dir/../Info.plist $out/Applications/MusicFree.app/Contents
-      ln -s $out/bin/MusicFree $out/Applications/MusicFree.app/Contents/MacOS/MusicFree
-      ln -s $phome/res/logo.icns $out/Applications/MusicFree.app/Contents/Resources/electron.icns
+      mkdir -p "$out/Applications/MusicFree.app/Contents/"{MacOS,Resources}
+      cp "$build_dir/../Info.plist" "$out/Applications/MusicFree.app/Contents/"
+      ln -s "$out/bin/MusicFree" "$out/Applications/MusicFree.app/Contents/MacOS/MusicFree"
+      ln -s "$app_dir/res/logo.icns" "$out/Applications/MusicFree.app/Contents/Resources/electron.icns"
     ''}
 
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Customizable music player with plugin support";
     homepage = "https://musicfree.catcat.work";
-    changelog = "https://github.com/maotoumao/MusicFreeDesktop/blob/${finalAttrs.src.tag}/changelog.md";
+    changelog = "https://github.com/maotoumao/MusicFreeDesktop/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ ulysseszhan ];
     mainProgram = "MusicFree";
