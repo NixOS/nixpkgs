@@ -3030,6 +3030,12 @@ let
       '';
     });
 
+    optedr = old.optedr.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     pak = old.pak.overrideAttrs (attrs: {
       preConfigure = ''
         patchShebangs src/library/*/configure
