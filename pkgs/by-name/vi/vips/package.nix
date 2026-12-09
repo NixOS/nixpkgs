@@ -7,6 +7,7 @@
   docbook-xsl-nons,
   gi-docgen,
   gobject-introspection,
+  installShellFiles,
   meson,
   ninja,
   pkg-config,
@@ -47,18 +48,24 @@
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withDevDoc ?
-    !stdenv.hostPlatform.isDarwin
+    withIntrospection
     && !stdenv.hostPlatform.isFreeBSD
     && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
+
+  # Check inputs
+  bc,
 
   # passthru
   testers,
   nix-update-script,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vips";
   version = "8.18.8";
+
+  __structuredAttrs = true;
 
   outputs = [
     "bin"
@@ -72,12 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libvips";
     repo = "libvips";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Phw1eTZM9JSo200buW4AWCQnWwOWtnPeK3VuCWWgfp8=";
-    # Remove unicode file names which leads to different checksums on HFS+
-    # vs. other filesystems because of unicode normalisation.
-    postFetch = ''
-      rm -r $out/test/test-suite/images/
-    '';
+    hash = "sha256-/5EcYcDuqZt8WXL5934o9ajdfD7E3tBGr+MYsvHM8sM=";
   };
 
   postPatch = ''
@@ -88,10 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook-xsl-nons
-    gobject-introspection
+    installShellFiles
     meson
     ninja
     pkg-config
+  ]
+  ++ lib.optionals withIntrospection [
+    gobject-introspection
   ]
   ++ lib.optionals withDevDoc [
     gi-docgen
@@ -140,24 +145,29 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "pdfium" false)
     (lib.mesonEnable "nifti" false)
     (lib.mesonEnable "spng" false) # we want to use libpng
+    (lib.mesonBool "examples" false)
     (lib.mesonEnable "introspection" withIntrospection)
   ]
   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
   ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
 
+  doCheck = true;
+  nativeCheckInputs = [ bc ];
+
+  postInstall = ''
+    installShellCompletion --bash --name vips ../completions/vips-completion.bash
+  '';
+
   postFixup = ''
     moveToOutput "share/doc" "$devdoc"
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   passthru = {
-    tests = {
-      pkg-config = testers.hasPkgConfigModules {
-        package = finalAttrs.finalPackage;
-      };
-      version = testers.testVersion {
-        package = finalAttrs.finalPackage;
-        command = "vips --version";
-      };
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
     };
     updateScript = nix-update-script {
       extraArgs = [
@@ -168,10 +178,10 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   meta = {
-    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.rev}/ChangeLog";
+    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.tag}/ChangeLog";
     homepage = "https://www.libvips.org/";
     description = "Image processing system for large images";
-    license = lib.licenses.lgpl2Plus;
+    license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [
       kovirobi
       anthonyroussel
