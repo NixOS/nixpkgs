@@ -9469,6 +9469,8 @@ self: super: with self; {
 
   kotsu = callPackage ../development/python-modules/kotsu { };
 
+  kovidgoyal-langtool = callPackage ../development/python-modules/kovidgoyal-langtool { };
+
   krakenex = callPackage ../development/python-modules/krakenex { };
 
   krb5 = callPackage ../development/python-modules/krb5 { krb5-c = pkgs.krb5; };
