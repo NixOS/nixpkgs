@@ -8,33 +8,37 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "radicale";
-  version = "3.9.2";
+  version = "3.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kozea";
     repo = "Radicale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fu9ITFgxEOc/P9PicK3OPV+UD/ZLNuv1RZbktAtggOg=";
+    hash = "sha256-wqnumb/i25CWFYi2LA7YE2phosOzESHzZge7+RAQk84=";
   };
 
   build-system = with python3.pkgs; [
     setuptools
   ];
 
+  pythonRelaxDeps = [
+    "passlib"
+  ];
+
   dependencies =
     with python3.pkgs;
     [
       defusedxml
-      libpass
+      passlib
       vobject
       pika
       requests
       ldap3
       python-pam
     ]
-    ++ libpass.optional-dependencies.argon2
-    ++ libpass.optional-dependencies.bcrypt;
+    ++ passlib.optional-dependencies.argon2
+    ++ passlib.optional-dependencies.bcrypt;
 
   optional-dependencies = {
     h2 = [ python3.pkgs.hypercorn ];
