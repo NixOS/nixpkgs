@@ -3859,6 +3859,8 @@ self: super: with self; {
 
   crcmod = callPackage ../development/python-modules/crcmod { };
 
+  crcmod-plus = callPackage ../development/python-modules/crcmod-plus { };
+
   credstash = callPackage ../development/python-modules/credstash { };
 
   credsweeper = callPackage ../development/python-modules/credsweeper { };
