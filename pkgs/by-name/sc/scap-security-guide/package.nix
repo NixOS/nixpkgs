@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "scap-security-guide";
-  version = "0.1.82";
+  version = "0.1.83";
 
   src = fetchFromGitHub {
     owner = "ComplianceAsCode";
     repo = "content";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vr5z576hfYW4EUl2dTiJZ9vunzn0XVHDDLdqxaIQCCs=";
+    hash = "sha256-UWLhWsfnmEV5s32GzC6hHp7QFEsxcIrMWm91eK8CEsg=";
   };
 
   postPatch = ''
