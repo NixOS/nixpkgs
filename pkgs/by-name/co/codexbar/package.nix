@@ -19,7 +19,7 @@
 
 let
   pname = "codexbar";
-  version = "0.76.0";
+  version = "0.85.0";
 
   passthru.updateScript = writeShellScript "update-codexbar" ''
     set -euo pipefail
@@ -54,7 +54,7 @@ if stdenvNoCC.hostPlatform.isDarwin then
 
     src = fetchurl {
       url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
-      hash = "sha256-abKC78odg8FNhK1nzsW55PmM/qHORuAO+QJ5LsWCp6Q=";
+      hash = "sha256-haVVuXsdmN1Dr0rhtTy0DkCq7xF4J6S+5V56FQVniug=";
     };
 
     sourceRoot = ".";
@@ -88,12 +88,12 @@ else
       owner = "steipete";
       repo = "CodexBar";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-8zRvGTtxMxzz3Pkj4FWtJWAIAPV3auCKxaWC9ITqwhI=";
+      hash = "sha256-2v/sHIRMg13E3gUvGdCcqZnuYXDm2JVat+hcCBnvQok=";
     };
 
     swiftpmDeps = fetchSwiftPMDeps {
       inherit (finalAttrs) pname version src;
-      hash = "sha256-VqleMLzhrt/1zNcx29YpRx1746zJJScW6Wnx3B+xors=";
+      hash = "sha256-2otVZ3y+ZM0pSaeesp3SeWLTJPEzR1R79S9LydB76UU=";
     };
 
     postPatch = ''
