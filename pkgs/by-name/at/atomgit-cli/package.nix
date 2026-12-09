@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/ag-cli" ];
 
+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
   preCheck = ''
     # Test all packages, not only cmd/ag-cli.
     unset subPackages
