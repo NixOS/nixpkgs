@@ -797,6 +797,7 @@ let
       pkg-config
       gdal # for gdal-config
     ];
+    gdscloud = [ pkgs.curl ];
     gdtools = [ pkgs.pkg-config ];
     gert = [ pkgs.pkg-config ];
     gglinedensity = [ pkgs.cargo ];
@@ -1597,6 +1598,10 @@ let
       sqlite
     ];
     gdalraster = [ pkgs.proj ];
+    gdscloud = with pkgs; [
+      curl
+      openssl
+    ];
     gdtools =
       with pkgs;
       [
