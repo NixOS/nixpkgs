@@ -268,15 +268,15 @@ stdenv.mkDerivation rec {
       # the path to qemu-kvm will be stored in VM's .xml and .save files
       # do not use "''${qemu_kvm}/bin/qemu-kvm" to avoid bound VMs to particular qemu derivations
       substituteInPlace src/lxc/lxc_conf.c \
-        --replace 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
+        --replace-fail 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
 
       substituteInPlace build-aux/meson.build \
-        --replace "gsed" "sed" \
-        --replace "gmake" "make" \
-        --replace "ggrep" "grep"
+        --replace-fail "gsed" "sed" \
+        --replace-fail "gmake" "make" \
+        --replace-fail "ggrep" "grep"
 
       substituteInPlace src/util/virpci.c \
-         --replace '/lib/modules' '${
+         --replace-fail '/lib/modules' '${
            if isLinux then "/run/booted-system/kernel-modules" else ""
          }/lib/modules'
 
