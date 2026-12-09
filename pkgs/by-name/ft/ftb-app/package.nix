@@ -7,7 +7,7 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "ftb-app";
-  version = "1.30.0";
+  version = "1.30.2";
 
   src =
     let
@@ -15,11 +15,11 @@ appimageTools.wrapType2 (finalAttrs: {
         {
           aarch64-linux = {
             url = "https://piston.feed-the-beast.com/app/ftb-app-linux-${finalAttrs.version}-arm64.AppImage";
-            hash = "sha256-ldH3LhdXwS3vhiUYA/DdO2l7tRpRMs0EC70eeNNHcSc=";
+            hash = "sha256-1Hb2Db57hDdysOFtPfZ0V6HTuIQ6Ozf5IyBfx9/rZd4=";
           };
           x86_64-linux = {
             url = "https://piston.feed-the-beast.com/app/ftb-app-linux-${finalAttrs.version}-x86_64.AppImage";
-            hash = "sha256-NsZXfQj6exU2JWHCT+/NQJ/ivjVrIWVU7lajeS4bDrY=";
+            hash = "sha256-WNNQCslo37hhtuijDTpDm3fiaeIfvrJ9eUUWK11iA3E=";
           };
         }
         .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
