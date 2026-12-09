@@ -10,6 +10,7 @@
 
   testScript = ''
     import time
+    from datetime import timedelta
 
     machine.succeed("which zoom")  # fail early if this is missing
     machine.wait_for_x()
@@ -36,7 +37,7 @@
         time.sleep(1)
 
     # The window should stay open for a while instead of crashing on startup.
-    machine.sleep(20)
+    machine.sleep(duration=timedelta(seconds=20))
     if not has_zoom_window():
         raise Exception(
             "the Zoom Workplace window disappeared shortly after startup:\n"
