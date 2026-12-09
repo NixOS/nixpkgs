@@ -1450,6 +1450,7 @@ let
       # See: pkgs/development/web/nodejs/nodejs.nix
       icu
     ];
+    VCFArrow = [ pkgs.zlib ];
     VariantAnnotation = with pkgs; [
       zlib
       curl
