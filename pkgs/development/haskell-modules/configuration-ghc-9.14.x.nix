@@ -128,6 +128,15 @@ with haskellLib;
   ormolu = doDistribute self.ormolu_0_9_0_0;
   fourmolu = doDistribute self.fourmolu_0_21_0_0;
 
+  # With containers 0.8, Data.Sequence and Data.Foldable both export toList.
+  skeletest = overrideCabal (drv: {
+    postPatch = drv.postPatch or "" + ''
+      substituteInPlace src/Skeletest/Internal/{CLI,Snapshot,Spec/Tree}.hs \
+        --replace-fail 'import Data.Sequence qualified as Seq' \
+          'import Data.Sequence qualified as Seq hiding (toList)'
+    '';
+  }) super.skeletest;
+
   inherit
     (
       let
