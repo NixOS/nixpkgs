@@ -9746,7 +9746,6 @@ with pkgs;
 
   inherit (callPackage ../servers/web-apps/wordpress { })
     wordpress
-    wordpress_6_9
     wordpress_7_0
     wordpress_7_1
     ;
