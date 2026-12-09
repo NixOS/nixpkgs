@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  coreutils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,7 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   preBuild = ''
-    sed -e "s@/bin/mv@$(type -P mv)@" -i replace.h
+    substituteInPlace replace.h \
+        --replace-fail '/bin/mv' ${lib.getExe' coreutils "mv"}
   '';
 
   preInstall = "mkdir -p $out/share/man";
