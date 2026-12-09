@@ -109,6 +109,35 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.unlicense;
     maintainers = with lib.maintainers; [ OPNA2608 ];
     platforms = lib.platforms.all;
+    broken = stdenv.hostPlatform.isLinux; # GCC bump borked smth in vendored assimp
+    knownVulnerabilities = [
+      # vendored assimp 6.0.4
+      "CVE-2026-10197"
+      "CVE-2026-10198"
+      "CVE-2026-10199"
+      "CVE-2026-10200"
+      "CVE-2026-10201"
+      "CVE-2026-10229"
+      "CVE-2026-10230"
+      "CVE-2026-10231"
+      "CVE-2026-10232"
+      "CVE-2026-10233"
+      "CVE-2026-108573"
+      "CVE-2026-111128"
+      "CVE-2026-129477"
+      "CVE-2026-129478"
+      "CVE-2026-129479"
+      "CVE-2026-129480"
+      "CVE-2026-134779"
+      "CVE-2026-134781"
+      "CVE-2026-134782"
+      "CVE-2026-136172"
+      "CVE-2026-136197"
+      "CVE-2026-136198"
+      "CVE-2026-136909"
+      "CVE-2026-137092"
+      "CVE-2026-138382"
+    ];
     mainProgram = "Foxotron";
   };
 })
