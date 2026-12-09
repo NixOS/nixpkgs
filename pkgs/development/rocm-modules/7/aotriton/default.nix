@@ -1,9 +1,10 @@
 {
   lib,
   stdenv,
+  callPackage,
   fetchFromGitHub,
-  fetchpatch2,
   cmake,
+  gitMinimal,
   rocm-cmake,
   clr,
   python3,
@@ -43,10 +44,13 @@ let
     if anySupportedTargets then lib.concatStringsSep ";" supportedTargets else "gfx1200";
   sourceRoot = "aotriton";
   suffix = if !anySupportedTargets then "-shim" else "${clr.gpuArchSuffix}";
+
+  flydsl-llvm = callPackage ./flydsl-llvm.nix { inherit python3; };
+  flydsl = python3.pkgs.callPackage ./flydsl { inherit clr flydsl-llvm; };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aotriton${suffix}";
-  version = "0.13b";
+  version = "0.15b";
   inherit sourceRoot;
 
   srcs = [
@@ -54,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
       owner = "ROCm";
       repo = "aotriton";
       tag = finalAttrs.version;
-      hash = "sha256-yFOZ0DwpHZo26IxNO5izZlkfBfE0KNd5mYOdmts8Mg8=";
+      hash = "sha256-ekc1ROs+gLOxlUU0+lK2mVTD3B8HkYb9nZrixi5f8p4=";
       # for reference false is the default, setting it here to document upstream has an unused triton submodule that is ~500MB we don't want to download.
       fetchSubmodules = false;
       name = sourceRoot;
@@ -62,28 +66,17 @@ stdenv.mkDerivation (finalAttrs: {
     (fetchFromGitHub {
       owner = "ROCm";
       repo = "aiter";
-      tag = "v0.1.11";
-      hash = "sha256-e1C/baFYkm1/iuLUCcCLyiHfivRgBb96lnVGH9mOmM0=";
+      # See third_party/aiter.txt
+      tag = "v0.1.22";
+      hash = "sha256-jR0RWJSkHV9i0UIad4GVk+XoeU4EqAtQfj11Jh5gLgU=";
       name = "aiter";
     })
   ];
-
-  # link aiter source where build would normally put it via git checkout
-  postUnpack = ''
-    ln -s aiter ${sourceRoot}/third_party/aiter
-  '';
 
   patches = [
     ./aiter-no-git-checkout.patch
     ./pip.patch
     ./use-response-file.patch
-    # Backport of "flash: make empty composed offsets one-element tensors for
-    # Triton 3.9" (merged upstream as part of fb3d390, the 0.15b release).
-    (fetchpatch2 {
-      name = "triton-3.9-composed-tensors.patch";
-      url = "https://github.com/ROCm/aotriton/commit/ab24ced82e999dfaf05dfee46f6da50ca2c0561f.patch?full_index=1";
-      hash = "sha256-63cd9xeoD9UnHmJEef0cfTqrF7wW05tDyqckkvdfJFY=";
-    })
   ];
 
   cmakeBuildType = "RelWithDebInfo";
@@ -99,12 +92,14 @@ stdenv.mkDerivation (finalAttrs: {
     CFLAGS = "-w -g1 -gz -Wno-c++11-narrowing";
     CXXFLAGS = finalAttrs.env.CFLAGS;
     TRITON_STORE_BINARY_ONLY = 1; # reduce triton disk space usage
-    AOTRITON_GIT_TREESHA1 = "0a9c220761603465c794bc6522564452d43ebc23"; # git rev-parse 'HEAD^{tree}'
+    AOTRITON_GIT_TREESHA1 = "162eacc0555cea7afd748764d51d474b84797f61"; # git rev-parse 'HEAD^{tree}'
     TRITON_DEFAULT_FP_FUSION = "1"; # Silence warning introduced in triton 3.9 https://github.com/triton-lang/triton/pull/12479
   };
 
   nativeBuildInputs = [
     cmake
+    # find_package(Git REQUIRED) runs even though AOTRITON_FLYDSL_KERNEL_ROOT skips the clone
+    gitMinimal
     rocm-cmake
     pkg-config
     python3
@@ -156,6 +151,18 @@ stdenv.mkDerivation (finalAttrs: {
       "-DVENV_DIR=$(pwd)/build/venv/"
       "-DVENV_BIN_PYTHON=$(pwd)/build/venv/bin/python"
     )
+  ''
+  # The kernel generator looks for AITER's prebuilt .co files under <build>/v3src/aiter,
+  # where upstream would `git clone` it
+  + lib.optionalString anySupportedTargets ''
+    mkdir -p build/v3src
+    ln -s $NIX_BUILD_TOP/aiter build/v3src/aiter
+  ''
+  # Upstream builds this wheel against the LLVM pinned in third_party/flydsl-llvm.txt
+  + lib.optionalString anySupportedTargets ''
+    cmakeFlagsArray+=(
+      "-DAOTRITON_USE_LOCAL_FLYDSL_WHEEL=$(echo ${flydsl.dist}/*.whl)"
+    )
   '';
 
   cmakeFlags = [
@@ -178,7 +185,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Note: build will warn "AMDGPU_TARGETS was not set, and system GPU detection was unsuccsesful."
     # but this can safely be ignored, aotriton uses a different approach to pass targets
     (lib.cmakeFeature "AOTRITON_TARGET_ARCH" supportedTargets')
+    # FlyDSL kernel sources (third_party/flydsl-kernel.txt), same commit as the compiler
+    (lib.cmakeFeature "AOTRITON_FLYDSL_KERNEL_ROOT" "${flydsl.src}")
   ];
+
+  passthru.flydsl = flydsl;
+  passthru.flydsl-llvm = flydsl-llvm;
 
   passthru.tests = {
     # regression test that aotriton so doesn't crash in static constructor

@@ -1,9 +1,9 @@
 diff --git a/v3src/CMakeLists.txt b/v3src/CMakeLists.txt
-index 8d2f62e..f7eb928 100644
+index a66aae5..ffbaf97 100644
 --- a/v3src/CMakeLists.txt
 +++ b/v3src/CMakeLists.txt
-@@ -90,52 +90,6 @@ else()
-   set(AOTRITON_ENABLE_FP32 0)
+@@ -127,52 +127,6 @@ else()
+   set(AOTRITON_DEBUG_SKIP_TRITON_KERNELS_ENV 0)
  endif()
  
 -if(NOT AOTRITON_NOIMAGE_MODE)
@@ -53,5 +53,5 @@ index 8d2f62e..f7eb928 100644
 -endif()
 -
  ## Generate Bare.* files and shim files
- execute_process(
- COMMAND ${CMAKE_COMMAND}
+ # AOTRITON_DEBUG_SKIP_TRITON_KERNELS is passed to the generator rather than acted on
+ # here: it makes the generator omit Triton image rules from Bare.compile/Bare.cluster,
