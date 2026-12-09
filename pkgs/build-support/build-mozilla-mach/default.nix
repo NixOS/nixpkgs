@@ -401,6 +401,14 @@ buildStdenv.mkDerivation {
             ];
           })
         ]
+    ++ lib.optionals (lib.versionAtLeast version "162") [
+      # This patch uses SDK 27 API to fix a bug that is only present when built with SDK 27.
+      (fetchpatch {
+        url = "https://github.com/mozilla-firefox/firefox/commit/0ac748d4e5b7fa048f165f8abfcb2aefe2b099e8.patch";
+        hash = "sha256-c5ISr4UUYaYBjNKV98nxXPztpr+p7/HdE+8nVZqU8Kw=";
+        revert = true;
+      })
+    ]
     ++ extraPatches;
 
   postPatch = ''
