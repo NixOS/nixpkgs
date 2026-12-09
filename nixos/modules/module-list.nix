@@ -390,6 +390,7 @@
   ./programs/wayland/wayfire.nix
   ./programs/wayland/wayvnc.nix
   ./programs/weylus.nix
+  ./programs/wezterm.nix
   ./programs/whois.nix
   ./programs/winbox.nix
   ./programs/wireshark.nix
