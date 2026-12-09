@@ -1232,6 +1232,7 @@ let
       which
     ];
     BNSP = [ pkgs.gsl ];
+    BamScale = [ pkgs.zlib ];
     BayesChange = [ pkgs.gsl ];
     BayesSAE = [ pkgs.gsl ];
     BayesVarSel = [ pkgs.gsl ];
