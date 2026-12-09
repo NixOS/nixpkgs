@@ -1,5 +1,4 @@
 {
-  buildGo127Module,
   callPackage,
   fetchurl,
 }:
@@ -18,7 +17,6 @@ mkGoDerivation (finalAttrs: {
     # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
     ./go_no_vendor_checks-1.27.patch
   ];
-  buildGoModule = buildGo127Module;
   internalPIESupport = {
     android = [ "arm64" ];
     darwin = [

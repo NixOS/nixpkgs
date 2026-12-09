@@ -9,19 +9,18 @@
   targetPackages,
   # for testing
   callPackage,
+  buildGoModule,
 }:
 
 lib.extendMkDerivation {
   constructDrv = stdenv.mkDerivation;
   excludeDrvArgNames = [
-    "buildGoModule"
     "internalPIESupport"
   ];
   extendDrvArgs =
     finalAttrs:
     {
       patches ? [ ],
-      buildGoModule,
       # An attrset representing the platforms the toolchain supports
       # PIE with internal linking for. The key is the GOOS; the value
       # is a list of GOARCHes.
@@ -182,7 +181,9 @@ lib.extendMkDerivation {
         inherit goBootstrap;
         tests = callPackage ./tests.nix {
           go = finalAttrs.finalPackage;
-          inherit buildGoModule;
+          buildGoModule = buildGoModule.override {
+            go = finalAttrs.finalPackage;
+          };
         };
 
         # Tests whether this version of Go supports PIE when internally linking.
