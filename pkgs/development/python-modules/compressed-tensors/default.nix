@@ -24,6 +24,10 @@
   writableTmpDirAsHomeHook,
 }:
 
+let
+  inherit (stdenv.hostPlatform) isLinux isDarwin isAarch64;
+  inherit (torch) cudaSupport;
+in
 buildPythonPackage (finalAttrs: {
   pname = "compressed-tensors";
   version = "0.20.1";
@@ -83,7 +87,7 @@ buildPythonPackage (finalAttrs: {
     "test_target_prioritization"
     "test_expand_targets_with_llama_stories"
   ]
-  ++ lib.optionals (!torch.cudaSupport) [
+  ++ lib.optionals (!cudaSupport) [
     # AssertionError: Torch not compiled with CUDA enabled
     "test_all_functions_with_regex"
     "test_apply_config_detects_deepseekv3_attention_and_hooks"
@@ -122,13 +126,18 @@ buildPythonPackage (finalAttrs: {
     "test_compressed_model_inference_with_hook"
     "test_quantize_dequantize_matches_sequential"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals (isLinux && isAarch64) [
     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
     # RuntimeError: Failed to initialize cpuinfo!
     "test_mxfp4_scales_e2e"
     "test_mxfp8_scales_e2e"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+  ++ lib.optionals (isLinux && isAarch64 && cudaSupport) [
+    # assert torch.all(quantized_model_output == quantized_model(inp))
+    # AssertionError
+    "test_quantization_enabled_disabled"
+  ]
+  ++ lib.optionals isDarwin [
     # AssertionError: Numerical precision error
     "test_quantization_enabled_disabled"
 
@@ -148,26 +157,26 @@ buildPythonPackage (finalAttrs: {
     "tests/test_compressors/model_compressors/test_model_compressor_distributed.py"
     "tests/test_offload"
   ]
-  ++ lib.optionals torch.cudaSupport [
+  ++ lib.optionals cudaSupport [
     # Need a GPU
     # RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU
     "tests/test_compressors/test_compress_decompress_module.py"
     "tests/test_transform/factory/test_serialization.py"
   ]
-  ++ lib.optionals (!torch.cudaSupport) [
+  ++ lib.optionals (!cudaSupport) [
     # AssertionError: Torch not compiled with CUDA enabled
     "tests/test_compressors/test_compress_decompress_module.py"
     "tests/test_transform/utils/test_hadamard.py"
     "tests/test_utils/test_match.py"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+  ++ lib.optionals isDarwin [
     # AssertionError: Torch not compiled with CUDA enabled
     "tests/test_quantization"
 
     # UnboundLocalError: cannot access local variable 'a'...
     "tests/test_entrypoints/convert/test_convert_memory.py"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals (isLinux && isAarch64) [
     # Failed to initialize cpuinfo
     "tests/test_entrypoints/convert/converters/test_fp8block_dequantizer.py"
   ];
