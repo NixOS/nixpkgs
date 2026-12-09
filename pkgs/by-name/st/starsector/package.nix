@@ -17,11 +17,11 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "starsector";
-  version = "0.98.5a-RC9";
+  version = "0.98.5a-RC10";
 
   src = fetchzip {
     url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
-    sha256 = "sha256-9OevINVphu5ZKcOPFxiXVYo5uqfsgO1bRBYUau5BH2c=";
+    sha256 = "sha256-7s20fYGcgBFtH8uaNxyvZYtkt9Dz66brcpbkI/nnrqw=";
   };
 
   nativeBuildInputs = [
