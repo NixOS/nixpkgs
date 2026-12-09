@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  nix-update-script,
   extras ? [
     "hjson"
     "json5"
@@ -53,6 +54,8 @@ python3Packages.buildPythonApplication rec {
     xml = [ xmltodict ];
     yaml = [ pyyaml ];
   };
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "CLI for Jinja2";
