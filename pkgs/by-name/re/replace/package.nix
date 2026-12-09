@@ -13,11 +13,6 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "18hkwhaz25s6209n5mpx9hmkyznlzygqj488p2l7nvp9zrlxb9sf";
   };
 
-  outputs = [
-    "out"
-    "man"
-  ];
-
   makeFlags = [
     "TREE=$(out)"
     "MANTREE=$(TREE)/share/man"
