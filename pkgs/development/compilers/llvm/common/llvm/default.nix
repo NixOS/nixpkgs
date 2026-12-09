@@ -51,36 +51,6 @@ in
 
 stdenv.mkDerivation (
   finalAttrs:
-  let
-    # Ordinarily we would just the `doCheck` and `checkDeps` functionality
-    # `mkDerivation` gives us to manage our test dependencies (instead of breaking
-    # out `doCheck` as a package level attribute).
-    #
-    # Unfortunately `lit` does not forward `$PYTHONPATH` to children processes, in
-    # particular the children it uses to do feature detection.
-    #
-    # This means that python deps we add to `checkDeps` (which the python
-    # interpreter is made aware of via `$PYTHONPATH` – populated by the python
-    # setup hook) are not picked up by `lit` which causes it to skip tests.
-    #
-    # Adding `python3.withPackages (ps: [ ... ])` to `checkDeps` also doesn't work
-    # because this package is shadowed in `$PATH` by the regular `python3`
-    # package.
-    #
-    # So, we "manually" assemble one python derivation for the package to depend
-    # on, taking into account whether checks are enabled or not:
-    python =
-      if finalAttrs.finalPackage.doCheck && !isDarwinBootstrap then
-        # Note that we _explicitly_ ask for a python interpreter for our host
-        # platform here; the splicing that would ordinarily take care of this for
-        # us does not seem to work once we use `withPackages`.
-        let
-          checkDeps = ps: [ ps.psutil ];
-        in
-        pkgsBuildBuild.targetPackages.python3.withPackages checkDeps
-      else
-        python3;
-  in
   {
     pname = "llvm";
     inherit version;
@@ -259,7 +229,7 @@ stdenv.mkDerivation (
       # while this is not an autotools build, it still includes a config.guess
       # this is needed until scripts are updated to not use /usr/bin/uname on FreeBSD native
       updateAutotoolsGnuConfigScriptsHook
-      python
+      python3
       ninja
     ]
     ++ optionals enableManpages [
