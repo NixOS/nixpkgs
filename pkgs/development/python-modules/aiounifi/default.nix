@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiounifi";
-  version = "102";
+  version = "103";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
     owner = "Kane610";
     repo = "aiounifi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iFt+eJD2Np9/GiJVJFpr+pY7rZFvNwY1e/j7PHUDKVg=";
+    hash = "sha256-AgV0/V5sEqg2QDic857UluWyeB1h+mnQNXBhItPxsS0=";
   };
 
   postPatch = ''

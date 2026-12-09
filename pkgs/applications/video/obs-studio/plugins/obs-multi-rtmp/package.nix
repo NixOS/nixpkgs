@@ -6,16 +6,20 @@
   cmake,
   qt6,
   fetchpatch,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "obs-multi-rtmp";
   version = "0.6.0.1";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "sorayuki";
     repo = "obs-multi-rtmp";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-MRBQY9m6rj8HVdn58mK/Vh07FSm0EglRUaP20P3FFO4=";
   };
 
@@ -50,12 +54,17 @@ stdenv.mkDerivation rec {
     rm -rf $out/dist
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     homepage = "https://github.com/sorayuki/obs-multi-rtmp/";
-    changelog = "https://github.com/sorayuki/obs-multi-rtmp/releases/tag/${version}";
+    changelog = "https://github.com/sorayuki/obs-multi-rtmp/releases/tag/${finalAttrs.version}";
     description = "Multi-site simultaneous broadcast plugin for OBS Studio";
     license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ jk ];
-    inherit (obs-studio.meta) platforms;
+    maintainers = with lib.maintainers; [
+      jk
+      mistyttm
+    ];
+    platforms = lib.platforms.linux;
   };
-}
+})

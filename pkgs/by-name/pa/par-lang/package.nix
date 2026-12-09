@@ -21,13 +21,13 @@
 
 rustPlatform.buildRustPackage {
   pname = "par-lang";
-  version = "0-unstable-2026-11-15";
+  version = "0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "par-team";
     repo = "par-lang";
-    rev = "df2a3641f8cef6f7cc01757e7dbc548391268083";
-    hash = "sha256-8Z7KHyqVwahzHCqecV96dY2Gx1yq7L/sidVu2kMsEy8=";
+    rev = "78f58f8627b3f390e1250759d1bfc1fc52a5acea";
+    hash = "sha256-EyYTqvLL/uJ+CfvBTAqfl6KpBqbtvOXru8/6oboqark=";
   };
 
   cargoHash = "sha256-9+iNzC+1n3UT5NBo8ZuutAr0Z7iQPqIKgLD2FWwC10g=";

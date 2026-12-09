@@ -10,12 +10,12 @@
 
 buildPythonPackage rec {
   pname = "preshed";
-  version = "3.0.15";
+  version = "3.0.16";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-R8bM2eK1Y59Zg6FkW7Jw6IEpZMA/I+mJ7nmWxkaR/cg=";
+    hash = "sha256-VLEG6FCkDdHiqbA/GR4dxxmNza/KzcCPvCxwjbatFP0=";
   };
 
   nativeBuildInputs = [ cython_3_2 ];

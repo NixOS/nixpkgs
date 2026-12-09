@@ -15,19 +15,19 @@ let
 
   channels = {
     stable = {
-      version = "2.38.11";
-      hash = {
-        x86_64-linux = "sha256-ZLcLT9GnJqx3squxcTlRrxpC0LNTimGZk+Zu236zxSw=";
-        aarch64-linux = "sha256-wyQ9NhMnDg331/8FaG8ASWqv2N6TRuoUU9GEmvmYHQY=";
-        aarch64-darwin = "sha256-PeayO3fgNDNh0Fv/miqFwxbtWaXRV2+Yjsr/GiTL7lA=";
-      };
-    };
-    mainline = {
       version = "2.39.5";
       hash = {
         x86_64-linux = "sha256-vied4H/SJbisl7ayNq+1GhCMnTISLNS5dXaZMPZUZVY=";
         aarch64-linux = "sha256-oam9fyUN21SLtmO5JQ+T4W0mM1NhyPLvQ0aJaavjK5Y=";
         aarch64-darwin = "sha256-mxT/f0UqsEneDjTTgmwwHbgVYRz0oc8Ho/hWVO1OIqI=";
+      };
+    };
+    mainline = {
+      version = "2.40.0";
+      hash = {
+        x86_64-linux = "sha256-nAbbSiImDss86mqs5JDsG/sakk1zwqC76OsIXWl68wo=";
+        aarch64-linux = "sha256-xAr6SD8oU82vz3OlodHUDwykNDpf/fI90UWu0KX1XOo=";
+        aarch64-darwin = "sha256-ehUGlejJuJ76SNvp9IMHYLkEfl1+NrYAowQnTS8yuQs=";
       };
     };
   };

@@ -42,8 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Plugin to stream everywhere from a single instance of OBS";
     homepage = "https://github.com/Aitum/obs-aitum-multistream";
-    maintainers = with lib.maintainers; [ flexiondotorg ];
+    maintainers = with lib.maintainers; [
+      flexiondotorg
+      mistyttm
+    ];
     license = lib.licenses.gpl2Plus;
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

@@ -125,12 +125,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shipwright";
-  version = "9.3.1";
+  version = "9.3.2";
   src = fetchFromGitHub {
     owner = "harbourmasters";
     repo = "shipwright";
     tag = finalAttrs.version;
-    hash = "sha256-ORMsS32vJ3sfiwZHkIKPzuhO4ienKtFoEfCy1LjIAic=";
+    hash = "sha256-d41k9njFy1NoSdSNRYYbhFWxv7m7MkL4bY0YsVkZh9M=";
     fetchSubmodules = true;
     branchName = "develop-dewey";
     postCheckout = ''

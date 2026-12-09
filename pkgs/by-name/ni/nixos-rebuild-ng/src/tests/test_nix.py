@@ -255,8 +255,27 @@ def test_copy_closure(monkeypatch: MonkeyPatch) -> None:
                 "--extra-experimental-features",
                 "nix-command flakes",
                 "copy",
+                "--no-check-sigs",
                 "--to",
                 "ssh-ng://user@target.host",
+                closure,
+            ],
+            append_local_env={"NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS)},
+        )
+
+    with patch(get_qualified_name(n.run_wrapper, n), autospec=True) as mock_run:
+        n.copy_closure(closure, target_host, target_host_ng)
+        mock_run.assert_called_with(
+            [
+                "nix",
+                "--extra-experimental-features",
+                "nix-command flakes",
+                "copy",
+                "--no-check-sigs",
+                "--from",
+                "ssh-ng://user@target.host",
+                "--to",
+                "ssh://user@target.host",
                 closure,
             ],
             append_local_env={"NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS)},
@@ -298,6 +317,25 @@ def test_copy_closure(monkeypatch: MonkeyPatch) -> None:
                 "ssh://user@build.host",
                 "--to",
                 "ssh://user@target.host",
+                closure,
+            ],
+            append_local_env=env,
+        )
+
+    with patch(get_qualified_name(n.run_wrapper, n), autospec=True) as mock_run:
+        n.copy_closure(closure, target_host_ng, build_host, {"copy_flag": True})
+        mock_run.assert_called_with(
+            [
+                "nix",
+                "--extra-experimental-features",
+                "nix-command flakes",
+                "copy",
+                "--no-check-sigs",
+                "--copy-flag",
+                "--from",
+                "ssh://user@build.host",
+                "--to",
+                "ssh-ng://user@target.host",
                 closure,
             ],
             append_local_env=env,
@@ -432,47 +470,6 @@ def test_get_build_image_variants_flake(mock_run: Mock) -> None:
         ],
         stdout=PIPE,
     )
-
-
-def test_get_nixpkgs_rev(tmpdir: Path) -> None:
-    assert n.get_nixpkgs_rev(None) is None
-    assert n.get_nixpkgs_rev(tmpdir) is None
-
-    (tmpdir / ".git").mkdir()
-
-    expected_calls = [
-        call(
-            ["git", "-C", tmpdir, "rev-parse", "--short", "HEAD"],
-            check=False,
-            capture_output=True,
-        ),
-        call(
-            ["git", "-C", tmpdir, "diff", "--quiet"],
-            check=False,
-        ),
-    ]
-
-    with patch(
-        get_qualified_name(n.run_wrapper, n),
-        autospec=True,
-        side_effect=[
-            CompletedProcess([], 0, "0f7c82403fd6"),
-            CompletedProcess([], returncode=0),
-        ],
-    ) as mock_run:
-        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6"
-        assert mock_run.mock_calls == expected_calls
-
-    with patch(
-        get_qualified_name(n.run_wrapper, n),
-        autospec=True,
-        side_effect=[
-            CompletedProcess([], 0, "0f7c82403fd6"),
-            CompletedProcess([], returncode=1),
-        ],
-    ) as mock_run:
-        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6M"
-        assert mock_run.mock_calls == expected_calls
 
 
 def test_get_generations(tmp_path: Path) -> None:

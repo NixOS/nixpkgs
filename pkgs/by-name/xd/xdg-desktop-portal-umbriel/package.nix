@@ -27,11 +27,11 @@
   libei,
   dbus,
   autoAddDriverRunpath,
-  unstableGitUpdater,
+  nix-update-script,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-umbriel";
-  version = "0-unstable-2026-12-01";
+  version = "1.0.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -39,9 +39,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "xdg-desktop-portal-umbriel";
-    # No tagged releases yet
-    rev = "f3803323d16fb61b64784444e7c97047c50cd718";
-    hash = "sha256-gizUcoVrTjY6rUauXpWc6PecS1LgZ/eOv2N1OWsOLkQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-j74BuybejIxsnURWtjN0Ja6hZTaa3dRNfVlPfgvVl0g=";
   };
 
   nativeBuildInputs = [
@@ -79,9 +78,10 @@ stdenv.mkDerivation {
   checkInputs = [ libei ];
   nativeCheckInputs = [ dbus ];
 
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
+    changelog = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/releases/tag/v${finalAttrs.version}";
     homepage = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel";
     description = "xdg-desktop-portal backend for the Umbriel compositor";
     license = lib.licenses.mit;
@@ -91,4 +91,4 @@ stdenv.mkDerivation {
       samiser
     ];
   };
-}
+})

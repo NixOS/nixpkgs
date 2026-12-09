@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "juju";
-  version = "4.0.16";
+  version = "4.0.17";
 
   src = fetchFromGitHub {
     owner = "juju";
     repo = "juju";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-JS/hLd6s5L8H78aj+ROZtjHuPysxO8kd/QmrrEPxsls=";
+    hash = "sha256-D1NoAnuldtLccByBbyp69uxWWy+8ggvphJJ9msbLKb0=";
   };
 
-  vendorHash = "sha256-PVatDTls9w4K3+ilSGO0JK4Cr6/1497GdJ3nYlIEZvE=";
+  vendorHash = "sha256-xMmuzFEgujiWOOnVrJmj9k/VUG/Oobbe8gNrPrdqCK4=";
 
   subPackages = [
     "cmd/juju"

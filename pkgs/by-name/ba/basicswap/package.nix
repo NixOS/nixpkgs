@@ -16,8 +16,8 @@ let
     src = fetchFromGitHub {
       owner = "basicswap";
       repo = "secp256k1";
-      rev = "98679b41ab5f03bcc87a0849405de7dc34be04c4";
-      hash = "sha256-09sL1lNMCDM3OfV9oBLubfgUdomhNJ5/pNjeEMViJsI=";
+      rev = "e3b48368345594ab0417cac614ec2e8ef4c12a9f";
+      hash = "sha256-RvEUMgqQTWYwrSKptT5n1JwIIS1MekKDimAVNgIGn4U=";
     };
     configureFlags = old.configureFlags ++ [
       "--enable-build-tests=no"
@@ -34,12 +34,12 @@ let
       secp256k1 = secp256k1_basicswap;
     }).overrideAttrs
       {
-        version = "21.0.4";
+        version = "21.0.6";
         src = fetchFromGitHub {
           owner = "basicswap";
           repo = "coincurve";
-          tag = "basicswap_v0.4";
-          hash = "sha256-Aq/Ni6clM/OtbDK0ALwOTOZBit2bWNzVLfzkBku+X1A=";
+          tag = "basicswap_v0.6";
+          hash = "sha256-KaDXZhPVsv5BHBRcEQ0gcDPndpZCX2rUGzNoQmaILXg=";
         };
         patches = [ ];
       };
@@ -50,20 +50,19 @@ let
       namecoin = namecoind;
       monero = monero-cli;
       wownero = wownero;
-      #TODO: add pivx after it's not broken
     }
   );
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "basicswap";
-  version = "0.19.2";
+  version = "0.19.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "basicswap";
     repo = "basicswap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4bXZ6TE2+dpSLS1DtaxrkwHnUyZ9CmRZXD7jLhF5M7U=";
+    hash = "sha256-RyRgYUOg9U/A8xvuU4naSvmZMuACjiIXpgE8StvdPZQ=";
   };
 
   postPatch = ''

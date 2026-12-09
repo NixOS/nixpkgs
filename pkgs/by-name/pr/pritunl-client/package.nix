@@ -21,12 +21,12 @@
   withWireguard ? stdenv.hostPlatform.isLinux,
 }:
 let
-  version = "1.4.4752.50";
+  version = "1.4.4823.50";
   src = fetchFromGitHub {
     owner = "pritunl";
     repo = "pritunl-client";
     rev = version;
-    sha256 = "sha256-BJWm+nuqt9+wqmFsYqJap9vHvMQIusCnH4k8UzBjfbs=";
+    sha256 = "sha256-YrgMP+7mXF5Sm4MPOgDqjNwG8JI9jQhi1fQszwIsGYg=";
   };
 
   cli = buildGoModule {
@@ -47,7 +47,7 @@ let
     inherit version src;
 
     modRoot = "service";
-    vendorHash = "sha256-Zdu3Sx/YIEPOohVgkRaT2cnLmY+96Lu8kl1ZC91e/xU=";
+    vendorHash = "sha256-hmsajoaz1s1zDnhFQ91M+LotkotLr7ON3haclDakjko=";
 
     nativeBuildInputs = [ makeWrapper ];
 

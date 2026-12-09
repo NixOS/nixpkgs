@@ -16,7 +16,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cashu-cdk";
-  version = "0.18.4";
+  version = "0.18.7";
 
   __structuredAttrs = true;
 
@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "cashubtc";
     repo = "cdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Wh68ptBdgUD9Lyxq0wPQtJDlU1kWv2z207U/P8n2BIo=";
+    hash = "sha256-pdigSS2S0Z1yh5pYzO5+Fgn1xNcA5WKq2hRqENXoroA=";
   };
 
-  cargoHash = "sha256-eqPKG3TRy1o/fhHA61m8fZUFLjqmWYsCFJu7gWrZGCw=";
+  cargoHash = "sha256-uYK+KhoDEzZVkleoUvtc17f3QOiLZ1zUkXwDDp3Ga7M=";
 
   cargoBuildFlags = [
     "--package=cdk-cli"

@@ -35,12 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
+    (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
-
-  postInstall = ''
-    rm -rf $out/data
-    rm -rf $out/obs-plugins
-  '';
 
   passthru.updateScript = nix-update-script { };
 
@@ -49,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/Aitum/obs-aitum-stream-suite";
     maintainers = with lib.maintainers; [ mistyttm ];
     license = lib.licenses.gpl2Plus;
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ecpdap";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "adamgreig";
     repo = "ecpdap";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8YmdwhRYNOSAAa0hTC9f5nm+TDg2GiMbML+qNxJP3lw=";
+    sha256 = "sha256-/sv/6oZBqnq/dgS5zz52PbBc9rqRVYZim+3rf5wn+NU=";
   };
 
-  cargoHash = "sha256-Qz5yc3skpItCdoK4ffLbcT99YcOkvGfm3A/+QZ6FbBw=";
+  cargoHash = "sha256-qdc6nuvjjyEOwQ5tM0vz+BptLkyIBqNhxEFED0XHUwM=";
 
   nativeBuildInputs = [ pkg-config ];
 

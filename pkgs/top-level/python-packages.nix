@@ -500,8 +500,6 @@ self: super: with self; {
 
   aiopnsense = callPackage ../development/python-modules/aiopnsense { };
 
-  aiopowerwall = callPackage ../development/python-modules/aiopowerwall { };
-
   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
 
   aioprometheus = callPackage ../development/python-modules/aioprometheus { };
@@ -10680,6 +10678,8 @@ self: super: with self; {
 
   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
 
+  mailmerge = callPackage ../development/python-modules/mailmerge { };
+
   mailsuite = callPackage ../development/python-modules/mailsuite { };
 
   maison = callPackage ../development/python-modules/maison { };
@@ -14381,6 +14381,12 @@ self: super: with self; {
   propcache = callPackage ../development/python-modules/propcache { };
 
   properdocs = callPackage ../development/python-modules/properdocs { };
+
+  properdocs-theme-mkdocs = callPackage ../development/python-modules/properdocs-theme-mkdocs { };
+
+  properdocs-theme-readthedocs =
+    callPackage ../development/python-modules/properdocs-theme-readthedocs
+      { };
 
   property-cached = callPackage ../development/python-modules/property-cached { };
 
@@ -20803,9 +20809,7 @@ self: super: with self; {
 
   systembridgeconnector = callPackage ../development/python-modules/systembridgeconnector { };
 
-  systemd-python = callPackage ../development/python-modules/systemd-python {
-    inherit (pkgs) systemd;
-  };
+  systemd-python = callPackage ../development/python-modules/systemd-python { };
 
   systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
 
@@ -21157,6 +21161,10 @@ self: super: with self; {
   thttp = callPackage ../development/python-modules/thttp { };
 
   tianshou = callPackage ../development/python-modules/tianshou { };
+
+  tibs = callPackage ../development/python-modules/tibs {
+    inherit (pkgs) zstd;
+  };
 
   tidalapi = callPackage ../development/python-modules/tidalapi { };
 

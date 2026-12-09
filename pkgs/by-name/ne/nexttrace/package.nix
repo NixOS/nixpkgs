@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nexttrace";
-  version = "1.7.6";
+  version = "1.7.7";
 
   src = fetchFromGitHub {
     owner = "nxtrace";
     repo = "NTrace-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wcS/HgErLkP3YhWeHujtjJU3c/5GrW0vl2IrnYuWAPs=";
+    hash = "sha256-8AQ85OUMAxZWThcPjw082on4wmZqxK/cGa60A8iLxyc=";
   };
 
-  vendorHash = "sha256-SRrWYyv8aDOBtGPSHat8umNArrIn+henPwb1l5JRN3s=";
+  vendorHash = "sha256-po4yen3LHner7He7xiB2DImG6TedOCFdQLx+Zri7koE=";
 
   buildInputs = [ libpcap ];
 
