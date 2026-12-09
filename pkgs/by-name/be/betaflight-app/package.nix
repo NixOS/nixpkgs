@@ -12,6 +12,7 @@
   glib-networking,
   udev,
   nix-update-script,
+  udevCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -65,6 +66,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Some tests can take a while to run on resource-constrained machines
     npx vitest run --testTimeout=30000
     runHook postCheck
+  '';
+
+  # include udev rules that allow usb flashing to flight controllers. usable as:
+  # services.udev.packages = [ pkgs.betaflight-app ];
+  nativeInstallCheckInputs = [ udevCheckHook ];
+  doInstallCheck = true;
+  postInstall = ''
+    install -Dm444 ${./72-betaflight.rules} $out/lib/udev/rules.d/72-betaflight.rules
   '';
 
   passthru.updateScript = nix-update-script { };
