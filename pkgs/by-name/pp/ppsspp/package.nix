@@ -1,23 +1,23 @@
 {
   lib,
-  sdl3,
-  sdl3-ttf,
+  stdenv,
+  fetchFromGitHub,
   cmake,
   copyDesktopItems,
   curl,
-  fetchFromGitHub,
   fontconfig,
   fribidi,
   glew,
   libffi,
-  libzip,
   libx11,
+  libzip,
   makeDesktopItem,
   makeWrapper,
   pkg-config,
   python3,
+  sdl3,
+  sdl3-ttf,
   snappy,
-  stdenv,
   vulkan-loader,
   wayland,
   zlib,
@@ -37,11 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-xRaFRH1BvMO3gMxl6u0Baa0wDX4CUI2L+XsWSmB8oTE=";
   };
 
-  postPatch = ''
-    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.tag}
-    substituteInPlace UI/NativeApp.cpp --replace-fail /usr/share $out/share
-  '';
-
   nativeBuildInputs = [
     cmake
     copyDesktopItems
@@ -54,15 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     fontconfig
     fribidi
-    sdl3
-    sdl3-ttf
+    glew
     libffi
     libx11
-    glew
     libzip
-    zlib
+    sdl3
+    sdl3-ttf
     vulkan-loader
     wayland
+    zlib
   ]
   ++ lib.optionals useSystemSnappy [
     snappy
@@ -88,6 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     })
   ];
+
+  postPatch = ''
+    substituteInPlace git-version.cmake --replace-fail unknown ${finalAttrs.src.tag}
+    substituteInPlace UI/NativeApp.cpp --replace-fail /usr/share $out/share
+  '';
 
   installPhase = ''
     runHook preInstall
