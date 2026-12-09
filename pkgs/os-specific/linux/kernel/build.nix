@@ -338,7 +338,7 @@ lib.makeOverridable (
 
     makeFlags = [
       "O=$(buildRoot)"
-      "KBUILD_BUILD_TIMESTAMP=@$(SOURCE_DATE_EPOCH)"
+      "KBUILD_BUILD_TIMESTAMP=$(shell date -ud @$(SOURCE_DATE_EPOCH))"
       "KBUILD_BUILD_VERSION=1-NixOS"
 
       "DTC_FLAGS=-@"
