@@ -704,7 +704,7 @@ def test_repl(mock_run: Mock) -> None:
 )
 def test_repl_flake(mock_run: Mock) -> None:
     n.repl_flake(m.Flake("flake.nix", "myAttr"), {"nix_flag": True})
-    # See nixos-rebuild-ng.tests.repl for a better test,
+    # See nixos-rebuild.tests.repl for a better test,
     # this is mostly for sanity check
     assert mock_run.call_count == 2
 

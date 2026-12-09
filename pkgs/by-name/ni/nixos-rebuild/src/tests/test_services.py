@@ -159,8 +159,8 @@ def test_reexec(
 ) -> None:
     mock_run.return_value = CompletedProcess([], 0, stdout="")
 
-    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild-ng")
-    argv = ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"]
+    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild")
+    argv = ["/path/bin/nixos-rebuild", "switch", "--no-flake"]
     args, _ = n.parse_args(argv)
     mock_build.return_value = Path("/path")
 
@@ -180,8 +180,8 @@ def test_reexec(
     s.reexec(argv, args, grouped_nix_args)
     # exec in the new version successfully
     mock_execve.assert_called_once_with(
-        Path("/path/new/bin/nixos-rebuild-ng"),
-        ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"],
+        Path("/path/new/bin/nixos-rebuild"),
+        ["/path/bin/nixos-rebuild", "switch", "--no-flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
@@ -191,8 +191,8 @@ def test_reexec(
     s.reexec(argv, args, grouped_nix_args)
     # exec in the previous version if the new version fails
     mock_execve.assert_any_call(
-        Path("/path/bin/nixos-rebuild-ng"),
-        ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"],
+        Path("/path/bin/nixos-rebuild"),
+        ["/path/bin/nixos-rebuild", "switch", "--no-flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
@@ -203,8 +203,8 @@ def test_reexec(
 def test_reexec_flake(
     mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild-ng")
-    argv = ["/path/bin/nixos-rebuild-ng", "switch", "--flake"]
+    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild")
+    argv = ["/path/bin/nixos-rebuild", "switch", "--flake"]
     args, _ = n.parse_args(argv)
     mock_build.return_value = Path("/path")
 
@@ -222,8 +222,8 @@ def test_reexec_flake(
     s.reexec(argv, args, grouped_nix_args)
     # exec in the new version successfully
     mock_execve.assert_called_once_with(
-        Path("/path/new/bin/nixos-rebuild-ng"),
-        ["/path/bin/nixos-rebuild-ng", "switch", "--flake"],
+        Path("/path/new/bin/nixos-rebuild"),
+        ["/path/bin/nixos-rebuild", "switch", "--flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
@@ -233,8 +233,8 @@ def test_reexec_flake(
     s.reexec(argv, args, grouped_nix_args)
     # exec in the previous version if the new version fails
     mock_execve.assert_any_call(
-        Path("/path/bin/nixos-rebuild-ng"),
-        ["/path/bin/nixos-rebuild-ng", "switch", "--flake"],
+        Path("/path/bin/nixos-rebuild"),
+        ["/path/bin/nixos-rebuild", "switch", "--flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
@@ -243,7 +243,7 @@ def test_reexec_flake(
 @patch("os.execve", autospec=True)
 @patch(get_qualified_name(s.nix.build_flake), autospec=True)
 def test_reexec_skip_if_already_reexec(mock_build: Mock, mock_execve: Mock) -> None:
-    argv = ["/path/bin/nixos-rebuild-ng", "switch", "--flake"]
+    argv = ["/path/bin/nixos-rebuild", "switch", "--flake"]
     args, _ = n.parse_args(argv)
     mock_build.return_value = Path("/path")
 
