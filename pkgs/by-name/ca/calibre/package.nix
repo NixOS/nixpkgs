@@ -4,7 +4,7 @@
   fetchurl,
   cmake,
   espeak-ng,
-  fetchpatch,
+  fetchDebianPatch,
   ffmpeg,
   fontconfig,
   hunspell,
@@ -28,7 +28,7 @@
   pkg-config,
   podofo,
   poppler-utils,
-  python314Packages,
+  python3Packages,
   qt6,
   speechd-minimal,
   sqlite,
@@ -39,36 +39,36 @@
   speechSupport ? true,
   unrarSupport ? false,
 }:
-let
-  python3Packages = python314Packages; # Calibre 9.0+ requires python3.14+
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "calibre";
-  version = "9.17.0";
+  version = "9.19.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
-    hash = "sha256-B1B+qKzl+KD3aME6/beZrWhaY2wc29ixEWLdtBl0O+U=";
+    hash = "sha256-FeTk4w4W/tDCquilndU2y5Bkizd4n1ABG6sdGJd5b/8=";
   };
 
   patches =
     let
-      debian-source = "ds+_1.1.2-1";
-      debian-tag = "${finalAttrs.version}+${debian-source}";
+      version = "${finalAttrs.version}+ds+~${podofo.version}";
+      debianRevision = "3";
     in
     [
       #  allow for plugin update check, but no calibre version check
-      (fetchpatch {
-        name = "0001-only-plugin-update-${debian-tag}.patch";
-        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/0001-only-plugin-update.patch";
+      (fetchDebianPatch {
+        inherit (finalAttrs) pname;
+        inherit version debianRevision;
+        patch = "0001-only-plugin-update.patch";
         hash = "sha256-2QhNf9CBxvoMiK9ZqBWnA/zdcIYpY+HGG0uguUZbinw=";
       })
-      (fetchpatch {
-        name = "0007-Hardening-Qt-code-${debian-tag}.patch";
-        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
+      (fetchDebianPatch {
+        inherit (finalAttrs) pname;
+        inherit version debianRevision;
+        patch = "hardening/0007-Hardening-Qt-code.patch";
+        name = "0007-Hardening-Qt-code.patch";
         hash = "sha256-IMrk//WCn3rvriBuivnYrurRdLc7R7XBCpaWgHmMcHY=";
       })
     ];
@@ -170,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
         jeepney
         pycryptodome
         xxhash
+        kovidgoyal-langtool
         # the following are distributed with calibre, but we use upstream instead
         odfpy
       ]
@@ -206,6 +207,12 @@ stdenv.mkDerivation (finalAttrs: {
   // lib.optionalAttrs speechSupport {
     PIPER_TTS_DIR = "${lib.getBin piper-tts}/bin";
   };
+
+  buildPhase = ''
+    runHook preBuild
+    python setup.py build
+    runHook postBuild
+  '';
 
   installPhase = ''
     runHook preInstall
