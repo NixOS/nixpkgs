@@ -8,18 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ols";
-  version = "dev-2026-11";
+  version = "dev-2026-12";
 
   src = fetchFromGitHub {
     owner = "DanielGavin";
     repo = "ols";
     tag = finalAttrs.version;
-    hash = "sha256-D4Dpg9dQXb27zivEsgg/sjukfcfLaZC7XpCpNMMZoe8=";
+    hash = "sha256-sJmmpjAgw2+W3uBAcfOXyqaNmBX/vMIRmFdh3HkwJAM=";
   };
-
-  patches = [
-    ./odin-2026-12-compat.patch
-  ];
 
   postPatch = ''
     substituteInPlace build.sh \
