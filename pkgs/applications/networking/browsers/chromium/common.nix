@@ -1285,6 +1285,10 @@ let
         # [...]
         libyuv_use_sme = false;
       }
+      // lib.optionalAttrs (chromiumVersionAtLeast "159") {
+        # clang diagnosed error: error: unsupported argument 'alloc-token' to option '-fsanitize='
+        use_alloc_token = false;
+      }
       // lib.optionalAttrs ungoogled (lib.importTOML ./ungoogled-flags.toml)
       // (extraAttrs.gnFlags or { })
     );
