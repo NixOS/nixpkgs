@@ -14,7 +14,7 @@ lib.makeScope newScope (
       packagesFn:
       let
         janet = self.janet;
-        packages = lib.toList (packagesFn self);
+        packages = packagesFn self;
         paths = map (p: "${p}/lib/janet") packages ++ [ "${janet}/lib/janet" ];
         janetPath = lib.concatStringsSep ":" paths;
       in
@@ -36,7 +36,12 @@ lib.makeScope newScope (
           for pkg in ${lib.escapeShellArgs packages}; do
             for bin in "$pkg/lib/janet/bin/"*; do
               [ -e "$bin" ] || continue
-              makeWrapper "$bin" "$out/bin/$(basename "$bin")" \
+              destination="$out/bin/$(basename "$bin")"
+              if [[ -e "$destination" || -L "$destination" ]]; then
+                echo "Conflicting Janet executable: $bin and $destination" >&2
+                exit 1
+              fi
+              makeWrapper "$bin" "$destination" \
                 --prefix JANET_PATH : "${janetPath}"
             done
           done

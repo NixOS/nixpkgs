@@ -13,7 +13,7 @@ lib.extendMkDerivation {
   ];
 
   extendDrvArgs =
-    finalAttrs:
+    _finalAttrs:
     {
       shimJPM ? false,
       bundleName ? attrs.pname,
@@ -25,7 +25,10 @@ lib.extendMkDerivation {
       buildInputs = buildInputs ++ [ janet ];
       nativeBuildInputs =
         nativeBuildInputs
-        ++ [ janetHooks.bundleInstallHook ]
+        ++ [
+          janet
+          janetHooks.bundleInstallHook
+        ]
         ++ lib.optionals shimJPM [ janetHooks.bundleShimJpmHook ];
 
       doInstallCheck = true;
