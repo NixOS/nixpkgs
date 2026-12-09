@@ -193,6 +193,9 @@ let
   ++ optionals cfg.package.withNspawn [
     "systemd-nspawn@.service"
   ]
+  ++ optionals cfg.package.withVmspawn [
+    "systemd-vmspawn@.service"
+  ]
   ++ [
     # Misc.
     "systemd-sysctl.service"
