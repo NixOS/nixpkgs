@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation rec {
   pname = "urxvt-tabbedex";
-  version = "26.16.1";
+  version = "26.50";
 
   src = fetchFromGitHub {
     owner = "mina86";
     repo = "urxvt-tabbedex";
     rev = "v${version}";
-    hash = "sha256-e/t7AnP7nXkkazK6Oe6mw2Adf5wxR31/nFKeSaCpy/4";
+    hash = "sha256-MWrJceMJ65Q/GR1JEgt/mMlpTTtZD0gYhbMZjEdpymc=";
   };
 
   nativeBuildInputs = [ perl ];
@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
   installFlags = [ "PREFIX=$(out)" ];
 
   meta = {
-    description = "Tabbed plugin for rxvt-unicode with many enhancements (mina86's fork)";
+    description = "Tabbed plugin for rxvt-unicode with many enhancements";
     homepage = "https://github.com/mina86/urxvt-tabbedex";
     maintainers = [ ];
     platforms = with lib.platforms; unix;
