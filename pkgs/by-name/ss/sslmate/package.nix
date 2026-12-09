@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sslmate";
-  version = "1.10.0";
+  version = "1.10.1";
 
   src = fetchurl {
     url = "https://packages.sslmate.com/other/sslmate-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-yjeK/CjFSjjymriVb41AWy0SSJ5mwPp6T+asyHaeX5E=";
+    sha256 = "sha256-k0+iqDq10oWR94/aJjvNu4cKKkCrq1a9zUJ8YaEuzWU=";
   };
 
   makeFlags = [ "PREFIX=$(out)" ];
