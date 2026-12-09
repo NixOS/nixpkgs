@@ -29,7 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preInstall = "mkdir -p $out/share/man";
-  postInstall = "mv $out/bin/replace $out/bin/replace-literal";
+  postInstall = ''
+    mv $out/bin/replace $out/bin/replace-literal
+
+    # Required for license compliance
+    mkdir -p $out/share/doc/replace
+    cp README $out/share/doc/replace/README
+  '';
 
   patches = [ ./malloc.patch ];
 
@@ -39,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "replace-literal";
     maintainers = [ lib.maintainers.me-and ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.unfree;
+    # From HPUX.Install in the source package:
+    #
+    #     This software is freely modifiable and re-distributable, providing
+    #     the original unmodified text of the README is supplied with any
+    #     re-distribution.
+    license = lib.licenses.free;
   };
 })
