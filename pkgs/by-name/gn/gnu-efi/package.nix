@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   hardeningDisable = [ "stackprotector" ];
 
   makeFlags = [
-    "PREFIX=\${out}"
+    "PREFIX=$(out)"
     "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"
     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
   ];
@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
       syslinux
       ;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "GNU EFI development toolchain";
