@@ -407,6 +407,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests.libvirtd = nixosTests.libvirtd;
 
+  structuredAttrs = true;
+
   meta = {
     description = "Toolkit to interact with the virtualization capabilities of recent versions of Linux and other OSes";
     homepage = "https://libvirt.org/";
