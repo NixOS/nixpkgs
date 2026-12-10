@@ -1079,12 +1079,12 @@ final: prev: {
 
   astrocore = buildVimPlugin {
     pname = "astrocore";
-    version = "4.0.0";
+    version = "4.0.1";
     src = fetchFromGitHub {
       owner = "AstroNvim";
       repo = "astrocore";
-      tag = "v4.0.0";
-      hash = "sha256-yAN6+gB4xwKnzqRZ6dsyXYM+wiiReOtyxgQ45T9AYw0=";
+      tag = "v4.0.1";
+      hash = "sha256-p62VQeReyPM2nqZ78yuCPVdDGcS2N4a3tUDyOdC3xb4=";
     };
     meta.homepage = "https://github.com/AstroNvim/astrocore/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
