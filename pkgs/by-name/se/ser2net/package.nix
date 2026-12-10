@@ -5,20 +5,23 @@
   lib,
   libyaml,
   libxcrypt,
+  meson,
+  ninja,
   nix-update-script,
+  pam,
   pkg-config,
   stdenv,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ser2net";
-  version = "4.6.10";
+  version = "4.6.11";
 
   src = fetchFromGitHub {
     owner = "cminyard";
     repo = "ser2net";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-cUbrb2x2qg3n8sLiZziaFlvHe02q7OIiAUOz7WWcK90=";
+    hash = "sha256-q7uhQbmirsB5JyvxZTG3QG1J9zypNwCH+RRtrGD9M3o=";
   };
 
   passthru = {
@@ -27,13 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
-    autoreconfHook
+    meson
+    ninja
   ];
 
   buildInputs = [
     gensio
     libyaml
     libxcrypt
+    pam
+  ];
+
+  mesonFlags = [
+    "--buildtype=release"
   ];
 
   meta = {
