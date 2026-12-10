@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
     lvm2
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
@@ -52,8 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   doCheck = !stdenv.hostPlatform.isMusl; # translation test
-  nativeCheckInputs = [
+  checkInputs = [
     check
+  ];
+  nativeCheckInputs = [
     dosfstools
     e2fsprogs
     perl
