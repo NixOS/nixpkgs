@@ -20412,6 +20412,12 @@
     githubId = 72991726;
     name = "Mr-Stoneman";
   };
+  mra = {
+    email = "morgan.arnold@proton.me";
+    github = "CrashAndSideburns";
+    githubId = 62062835;
+    name = "Morgan Arnold";
+  };
   MrAbhi19 = {
     email = "abhilashmaddineni2006@gmail.com";
     github = "MrAbhi19";
