@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   autoreconfHook,
   pkg-config,
   libtasn1,
@@ -37,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "90bf06667ef5de2446da604c08a8baa93f8824ed";
     hash = "sha256-5DeOZRIDvjhdP9d/7Ttp1sdYqxwQ03srswhAtC8A2gM=";
   };
+
+  # https://github.com/stefanberger/swtpm/pull/1206
+  patches = [ ./openssl4.1-compat.patch ];
 
   nativeBuildInputs = [
     pkg-config
