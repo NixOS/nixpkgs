@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "okteto";
-  version = "3.25.0";
+  version = "3.26.0";
 
   src = fetchFromGitHub {
     owner = "okteto";
     repo = "okteto";
     tag = finalAttrs.version;
-    hash = "sha256-zXjaYUevyzwkQI1Xd4j6dZJigg+D+KuMExrmxS15a5w=";
+    hash = "sha256-UghXNUZO6UPKM/fiLwFVZYWGTuiHDw5dx6dGoedma9k=";
   };
 
-  vendorHash = "sha256-CroivLnXbHU1oqytgpKsuOHG0mbGn0DUSXslUpmndiA=";
+  vendorHash = "sha256-wyio/31qaJew0AYgGMaeI2kPc68oDruRl0TX1HqrSFU=";
 
   __darwinAllowLocalNetworking = true;
 
