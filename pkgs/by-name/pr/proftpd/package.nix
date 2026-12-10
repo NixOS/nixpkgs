@@ -10,6 +10,7 @@
   ncurses,
   libxcrypt-legacy,
   removeReferencesTo,
+  nix-update-script,
 }:
 
 let
@@ -77,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Strip away configure flags from proftpd that point to $dev.
     remove-references-to -t $dev $out/bin/*
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "http://www.proftpd.org/";
