@@ -546,6 +546,30 @@ builtins.intersectAttrs super {
     ];
   }) super.esqueleto-postgis;
 
+  secretspec = overrideCabal (drv: {
+    # cabal2nix selects the CLI for extra-libraries: secretspec.
+    librarySystemDepends = [ ];
+    libraryPkgconfigDepends = [ pkgs.libsecretspec ];
+    configureFlags = (drv.configureFlags or [ ]) ++ [ "-fuse-pkg-config" ];
+
+    preCheck =
+      let
+        testSource = pkgs.fetchFromGitHub {
+          owner = "cachix";
+          repo = "secretspec";
+          tag = "v${drv.version}";
+          hash = "sha256-ECk5iqtTnXzitbf8XMMNKZQ7MnbvcSAGd1IZImojWPA=";
+        };
+      in
+      (drv.preCheck or "")
+      + ''
+        # The Hackage tarball omits the conformance fixtures.
+        export HOME="$TMPDIR"
+        mkdir -p ../conformance
+        ln -s ${testSource}/conformance/fixtures ../conformance/fixtures
+      '';
+  }) super.secretspec;
+
   shelly = overrideCabal (drv: {
     # /usr/bin/env is unavailable in the sandbox
     preCheck = drv.preCheck or "" + ''
