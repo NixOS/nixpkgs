@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "pa-notify";
-  version = "1.6.3";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "ikrivosheev";
     repo = "pa-notify";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gFF4DdQc/B6RyPe8M3p9gL/cdjF9gv2Lvn7Wpy0KwFk=";
+    hash = "sha256-pVZtOjOemM3SQHCrO/F28xsI2ErAsmTxTWgdzIGbLvc=";
   };
 
   nativeBuildInputs = [
