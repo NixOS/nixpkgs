@@ -193,9 +193,9 @@
 
   confcom = mkAzExtension rec {
     pname = "confcom";
-    version = "2.4.1";
+    version = "2.5.0";
     url = "https://azcliprod.blob.core.windows.net/cli-extensions/confcom-${version}-py3-none-any.whl";
-    hash = "sha256-TZZWBFIEmudV6rGdPuIOcnO5jpVfxF0hTOVoNtBs9tA=";
+    hash = "sha256-1r0+V1b9Cf9IilQZzsGCJFbHlqZYJFLyJp7We/CtuOY=";
     description = "Microsoft Azure Command-Line Tools Confidential Container Security Policy Generator Extension";
     nativeBuildInputs = [ autoPatchelfHook ];
     buildInputs = [ openssl ];
