@@ -48,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     pnpm run build
 
+    # Reinstall production dependencies cleanly from the offline store rather than
+    # using `pnpm prune`, avoiding dangling symlinks and build-time nodejs shebangs
+    # in the runtime closure.
+    rm -rf node_modules
+    CI=true pnpm install --offline --frozen-lockfile --ignore-scripts --prod
+
     runHook postBuild
   '';
 
