@@ -187,11 +187,15 @@ To add a package to Nixpkgs:
 
   Examples:
 
-  - nginx: init at 2.0.1
-  - qt6Packages.qtdeclarative: fix build
-  - firefox: 54.0.1 -> 55.0
+  - `nginx: init at 2.0.1`
+
+  - `qt6Packages.qtdeclarative: fix build`
+
+  - ```text
+    firefox: 54.0.1 -> 55.0
 
     https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
+    ```
 
 (using "→" instead of "->" is also accepted)
 

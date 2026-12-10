@@ -14,4 +14,4 @@ versions.dat was produced during an impure build of this same code; the build co
 
 Finally, we set ELM_HOME to point to these pre-fetched artifacts so that the default of ~/.elm isn't used.
 
-More: https://blog.hercules-ci.com/elm/2019/01/03/elm2nix-0.1/
+See [HerculesCI's announcement of `elm2nix` 0.1](https://blog.hercules-ci.com/elm/2019/01/03/elm2nix-0.1/) for more.

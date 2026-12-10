@@ -50,7 +50,7 @@ In this section we create the PR for merging `haskell-updates` into `staging`.
 ## Notify Maintainers and Fix Broken Packages
 
 After you've done the previous steps, Hydra will start building the new and updated Haskell packages.
-You can see the progress Hydra is making at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+You can see the progress Hydra is making on the [`haskell-updates` status page](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates).
 This Hydra jobset is defined in the file [release-haskell.nix](../../top-level/release-haskell.nix).
 
 ### Notify Maintainers
@@ -178,7 +178,7 @@ When you want to merge the currently open `haskell-updates` PR, you can run the 
    ./maintainers/scripts/haskell/mark-broken.sh --do-commit
    ```
 
-1. Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
+1. Force an evaluation of the [`haskell-updates` jobset on Hydra](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates).
    See one of the following sections for how to do this.
    Make sure there are no evaluation errors.
    If there are remaining evaluation errors, fix them before continuing with this merge.
@@ -249,11 +249,11 @@ Here are some additional tips that didn't fit in above.
      This gives the new member access to the GitHub repos like [cabal2nix](https://github.com/NixOS/cabal2nix).
 
   1. Add the person as a maintainer for the following packages on Hackage:
-     - https://hackage.haskell.org/package/cabal2nix
-     - https://hackage.haskell.org/package/distribution-nixpkgs
-     - https://hackage.haskell.org/package/hackage-db
-     - https://hackage.haskell.org/package/jailbreak-cabal
-     - https://hackage.haskell.org/package/language-nix
+     - [`cabal2nix`](https://hackage.haskell.org/package/cabal2nix)
+     - [`distribution-nixpkgs`](https://hackage.haskell.org/package/distribution-nixpkgs)
+     - [`hackage-db`](https://hackage.haskell.org/package/hackage-db)
+     - [`jailbreak-cabal`](https://hackage.haskell.org/package/jailbreak-cabal)
+     - [`language-nix`](https://hackage.haskell.org/package/language-nix)
 
   1. Add the person to the `haskell` team in [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
      This team is responsible for some important packages in [release-haskell.nix](../../top-level/release-haskell.nix).

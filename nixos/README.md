@@ -1,7 +1,7 @@
 # NixOS
 
 NixOS is a Linux distribution based on the purely functional package management system Nix.
-More information can be found at https://nixos.org/nixos and in the manual in doc/manual.
+More information can be found on [NixOS.org](https://nixos.org/) and in the manual in doc/manual.
 
 ## Testing changes
 

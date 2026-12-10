@@ -4,7 +4,7 @@
 It manages project dependencies and environments, with support for lockfiles, workspaces, and more.
 
 Due to `uv` being unaware that it is running on a NixOS system, by default, it will fetch dynamically-linked Python executables that will fail to run, as NixOS cannot run executables intended for generic Linux environments out of the box.
-To learn more on this, please visit https://nix.dev/guides/faq.html#how-to-run-non-nix-executables
+To learn more about this, see ["How to run non-nix executables?" on Nix.dev](https://nix.dev/guides/faq.html#how-to-run-non-nix-executables).
 
 There are two ways to mitigate this:
 

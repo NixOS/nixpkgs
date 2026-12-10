@@ -85,7 +85,8 @@ Tip: Use Ansible to automate reset routine, like this.
 
 ### Raspberry Pi not working
 
-If the k3s.service/k3s server does not start and gives you the error FATA[0000] failed to find memory cgroup (v2) Here's the GitHub issue: https://github.com/k3s-io/k3s/issues/2067 .
+If the k3s.service/k3s server does not start and gives you the error FATA[0000] failed to find memory cgroup (v2).
+See [k3s-io/k3s#2067](https://github.com/k3s-io/k3s/issues/2067).
 
 To fix the problem, you can add these things to your configuration.nix.
 
@@ -99,4 +100,4 @@ To fix the problem, you can add these things to your configuration.nix.
 
 > KillPodSandboxError: failed to get network "cbr0" cached result: decoding version from network config: unexpected end of JSON input
 
-Workaround: https://github.com/k3s-io/k3s/issues/6185#issuecomment-1581245331
+See the workaround in [@wenerme's comment on k3s-io/k3s#6185](https://github.com/k3s-io/k3s/issues/6185#issuecomment-1581245331).

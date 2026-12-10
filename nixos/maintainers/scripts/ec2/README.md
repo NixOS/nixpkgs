@@ -1,7 +1,7 @@
 # Amazon images
 
 AMIs are regularly uploaded from Hydra.
-This automation lives in https://github.com/NixOS/amis
+This automation lives in [github.com/NixOS/amis](https://github.com/NixOS/amis).
 
 ## How to upload an AMI for testing
 
