@@ -51,6 +51,7 @@ Notably we do not make the assumption that we can turn paths into strings using 
 Each subsection here contains a decision along with arguments and counter-arguments for (+) and against (-) that decision.
 
 ### Leading dots for relative paths
+
 [leading-dots]: #leading-dots-for-relative-paths
 
 Observing: Since subpaths are a form of relative paths, they can have a leading `./` to indicate it being a relative path, this is generally not necessary for tools though.
@@ -86,6 +87,7 @@ Decision: Returned subpaths should always have a leading `./`.
 </details>
 
 ### Representation of the current directory
+
 [curdir]: #representation-of-the-current-directory
 
 Observing: The subpath that produces the base directory can be represented with `.` or `./` or `./.`.
@@ -112,6 +114,7 @@ Decision: It should be `./.`.
 </details>
 
 ### Subpath representation
+
 [relrepr]: #subpath-representation
 
 Observing: Subpaths such as `foo/bar` can be represented in various ways:
@@ -139,6 +142,7 @@ Decision: Paths are represented as strings.
 </details>
 
 ### Parent directory
+
 [parents]: #parent-directory
 
 Observing: Relative paths can have `..` components, which refer to the parent directory.
@@ -176,6 +180,7 @@ Hence, string paths are called subpaths, rather than relative paths.
 </details>
 
 ### Trailing slashes
+
 [trailing-slashes]: #trailing-slashes
 
 Observing: Subpaths can contain trailing slashes, like `foo/`, indicating that the path points to a directory and not a file.
@@ -213,6 +218,7 @@ Decision: All functions remove trailing slashes in their results.
 </details>
 
 ### Prefer returning subpaths over components
+
 [subpath-preference]: #prefer-returning-subpaths-over-components
 
 Observing: Functions could return subpaths or lists of path component strings.

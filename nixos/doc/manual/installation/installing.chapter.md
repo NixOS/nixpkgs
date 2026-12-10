@@ -125,6 +125,7 @@ To install over a serial port connect with `115200n8` (e.g. `picocom -b 115200 /
 When the bootloader lists boot entries, select the serial console boot entry.
 
 ### Networking in the installer {#sec-installation-manual-networking}
+
 []{#sec-installation-booting-networking} <!-- legacy anchor -->
 
 The boot process should have brought up networking (check `ip a`).
@@ -141,6 +142,7 @@ You need to copy your ssh key to either `/home/nixos/.ssh/authorized_keys` or `/
 Alternatively you must set a password for either `root` or `nixos` with `passwd` to be able to login.
 
 ### Partitioning and formatting {#sec-installation-manual-partitioning}
+
 []{#sec-installation-partitioning} <!-- legacy anchor -->
 
 The NixOS installer doesn't do any partitioning or formatting, so you need to do that yourself.
@@ -153,6 +155,7 @@ Use the command 'lsblk' to find the name of your 'disk' device.
 The recommended partition scheme differs depending if the computer uses *Legacy Boot* or *UEFI*.
 
 #### UEFI (GPT) {#sec-installation-manual-partitioning-UEFI}
+
 []{#sec-installation-partitioning-UEFI} <!-- legacy anchor -->
 
 Here's an example partition scheme for UEFI, using `/dev/sda` as the device.
@@ -202,6 +205,7 @@ Once complete, you can follow with
 [](#sec-installation-manual-partitioning-formatting).
 
 #### Legacy Boot (MBR) {#sec-installation-manual-partitioning-MBR}
+
 []{#sec-installation-partitioning-MBR} <!-- legacy anchor -->
 
 Here's an example partition scheme for Legacy Boot, using `/dev/sda` as the device.
@@ -245,6 +249,7 @@ Once complete, you can follow with
 [](#sec-installation-manual-partitioning-formatting).
 
 #### Formatting {#sec-installation-manual-partitioning-formatting}
+
 []{#sec-installation-partitioning-formatting} <!-- legacy anchor -->
 
 ::: {.note}
@@ -291,6 +296,7 @@ Use the following commands:
     The `-F 32` flag selects the FAT32 filesystem and `-n` assigns the "boot" label to the partition.
 
 ### Installing {#sec-installation-manual-installing}
+
 []{#sec-installation-installing} <!-- legacy anchor -->
 
 1.  Mount the target file system on which NixOS should be installed on `/mnt`, e.g.
@@ -433,6 +439,7 @@ Use the following commands:
     This will be covered in [](#sec-package-management).
 
 ### Installation summary {#sec-installation-manual-summary}
+
 []{#sec-installation-summary} <!-- legacy anchor -->
 
 To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install-sequence) shows a typical sequence of commands for installing NixOS on an empty hard drive (here `/dev/sda`).
