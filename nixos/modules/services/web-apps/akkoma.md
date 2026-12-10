@@ -149,7 +149,7 @@ Akkoma can generate previews for media.
 Akkoma will be deployed with the `akkoma-fe` and `admin-fe` frontends by default.
 These can be modified by setting [{option}`services.akkoma.frontends`](options.html#opt-services.akkoma.frontends).
 
-The following example overrides the primary frontend’s default configuration using a custom derivation.
+The following example overrides the primary frontend's default configuration using a custom derivation.
 
 ```nix
 {

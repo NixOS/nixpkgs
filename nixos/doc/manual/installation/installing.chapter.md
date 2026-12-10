@@ -422,7 +422,7 @@ Use the following commands:
     This allows you to easily roll back to a previous configuration if something goes wrong.
 
     Use your declared user account to log in.
-    If you didn’t declare one, you should still be able to log in using the `root` user.
+    If you didn't declare one, you should still be able to log in using the `root` user.
 
     ::: {.note}
     Some graphical display managers such as SDDM do not allow `root` login by default, so you might need to switch to TTY.

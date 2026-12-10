@@ -324,7 +324,7 @@ These literal kinds are used mostly in NixOS option documentation.
 
 Set off from the text to bring attention to something.
 
-It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
+It uses pandoc's [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
 
 ```markdown
 ::: {.warning}

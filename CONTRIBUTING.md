@@ -169,13 +169,13 @@ Please enable sandboxing **before** building the package by adding the following
 #### Built on platform(s)
 
 Many Nix packages are designed to run on multiple platforms.
-As such, it’s important to let the maintainer know which platforms you have tested on.
-It’s not always practical to test all platforms, and it’s not required for a pull request to be merged.
+As such, it's important to let the maintainer know which platforms you have tested on.
+It's not always practical to test all platforms, and it's not required for a pull request to be merged.
 Only check the platforms you tested the build on in this section.
 
 #### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
 
-Packages with automated tests are likely merged quicker, because they don’t require as much manual testing.
+Packages with automated tests are likely merged quicker, because they don't require as much manual testing.
 If there are existing tests for the package, they should be run.
 NixOS tests can only be run on linux.
 For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
@@ -936,7 +936,7 @@ Before submission, they must establish a reasonable level of understanding of th
 A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
 
 When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
-This can be achieved by establishing confidence in the correctness of the tooling’s logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
+This can be achieved by establishing confidence in the correctness of the tooling's logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
 As the inner workings of LLM‐based AI tools cannot be sufficiently understood at present, only the latter two options are available when those are used; vibe coding without review is not permitted.
 When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
 
@@ -966,7 +966,7 @@ Pull request summaries and review comments must be disclosed separately to commi
 
 The following situations are fully or partially exempt:
 
-- Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline “auto‐completion” (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
+- Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline "auto‐completion" (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
 
 - Use of standard community automation is exempt, such as `nix-update`, the official Nixpkgs CI bots, the @r-ryantm update bot, other maintainer‐approved bots that run update scripts, and the Nixpkgs security tracker bot.
 
@@ -991,11 +991,11 @@ The following situations are fully or partially exempt:
 
 ## Enforcement
 
-If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that’s the case and point them to this policy as appropriate.
-Please assume good faith and remain civil; it’s not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
+If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that's the case and point them to this policy as appropriate.
+Please assume good faith and remain civil; it's not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
 
 If a contribution is clearly in violation of the policy (e.g. the contributor admits it was not followed, or there are AI tool attributions that do not meet our required format), it can be closed or hidden, preferably after informing the contributor of the policy and giving them a chance to address the violations.
-Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against “Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam”.
+Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against "Wasting other people's time with low quality contributions, including but not limited to LLM and bot spam".
 Repeated violations are grounds for further moderation action.
 
 ## Credits

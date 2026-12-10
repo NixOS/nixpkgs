@@ -24,7 +24,7 @@ The default applications used in NixOS are very minimal, inspired by the default
 
 ### GNOME without the apps {#sec-gnome-without-the-apps}
 
-If you’d like to only use the GNOME desktop and not the apps, you can disable them with:
+If you'd like to only use the GNOME desktop and not the apps, you can disable them with:
 
 ```nix
 { services.gnome.core-apps.enable = false; }
@@ -32,7 +32,7 @@ If you’d like to only use the GNOME desktop and not the apps, you can disable 
 
 and none of them will be installed.
 
-If you’d only like to omit a subset of the core utilities, you can use
+If you'd only like to omit a subset of the core utilities, you can use
 [](#opt-environment.gnome.excludePackages).
 Note that this mechanism can only exclude core utilities, games and core developer tools.
 
@@ -95,10 +95,10 @@ The following example uses `xmonad` window manager:
 
 ## Icons and GTK Themes {#sec-gnome-icons-and-gtk-themes}
 
-Icon themes and GTK themes don’t require any special option to install in NixOS.
+Icon themes and GTK themes don't require any special option to install in NixOS.
 
 You can add them to [](#opt-environment.systemPackages) and switch to them with GNOME Tweaks.
-If you’d like to do this manually in dconf, change the values of the following keys:
+If you'd like to do this manually in dconf, change the values of the following keys:
 
 ```
 /org/gnome/desktop/interface/gtk-theme
@@ -110,7 +110,7 @@ in `dconf-editor`
 ## Shell Extensions {#sec-gnome-shell-extensions}
 
 Most Shell extensions are packaged under the `gnomeExtensions` attribute.
-Some packages that include Shell extensions, like `gpaste`, don’t have their extension decoupled under this attribute.
+Some packages that include Shell extensions, like `gpaste`, don't have their extension decoupled under this attribute.
 
 You can install them like any other package:
 
@@ -130,7 +130,7 @@ It is possible to use a [GSettings override](#sec-gnome-gsettings-overrides) for
 
 ## GSettings Overrides {#sec-gnome-gsettings-overrides}
 
-Majority of software building on the GNOME platform use GLib’s [GSettings](https://developer.gnome.org/gio/unstable/GSettings.html) system to manage runtime configuration.
+Majority of software building on the GNOME platform use GLib's [GSettings](https://developer.gnome.org/gio/unstable/GSettings.html) system to manage runtime configuration.
 For our purposes, the system consists of XML schemas describing the individual configuration options, stored in the package, and a settings backend, where the values of the settings are stored.
 On NixOS, like on most Linux distributions, dconf database is used as the backend.
 
@@ -139,7 +139,7 @@ Using overrides will allow you to pre-seed user settings before you even start t
 
 ::: {.warning}
 Overrides really only change the default values for GSettings keys so if you or an application changes the setting value, the value set by the override will be ignored.
-Until [NixOS’s dconf module implements changing values](https://github.com/NixOS/nixpkgs/issues/54150), you will either need to keep that in mind and clear the setting from the backend using `dconf reset` command when that happens, or use the [module from home-manager](https://nix-community.github.io/home-manager/options.html#opt-dconf.settings).
+Until [NixOS's dconf module implements changing values](https://github.com/NixOS/nixpkgs/issues/54150), you will either need to keep that in mind and clear the setting from the backend using `dconf reset` command when that happens, or use the [module from home-manager](https://nix-community.github.io/home-manager/options.html#opt-dconf.settings).
 :::
 
 You can override the default GSettings values using the
@@ -179,6 +179,6 @@ You can use `dconf-editor` tool to explore which GSettings you can set.
 
 Yes you can, and any other display-manager in NixOS.
 
-However, it doesn’t work correctly for the Wayland session of GNOME Shell yet, and won’t be able to lock your screen.
+However, it doesn't work correctly for the Wayland session of GNOME Shell yet, and won't be able to lock your screen.
 
 See [this issue.](https://github.com/NixOS/nixpkgs/issues/56342)

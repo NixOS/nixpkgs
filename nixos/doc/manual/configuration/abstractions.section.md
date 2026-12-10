@@ -1,6 +1,6 @@
 # Abstractions {#sec-module-abstractions}
 
-If you find yourself repeating yourself over and over, it’s time to abstract.
+If you find yourself repeating yourself over and over, it's time to abstract.
 Take, for instance, this Apache HTTP Server configuration:
 
 ```nix

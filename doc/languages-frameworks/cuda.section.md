@@ -373,7 +373,7 @@ Feedback is welcome in GitHub Issues tagging @NixOS/cuda-maintainers or on [Matr
 
 The CUDA Toolkit is a suite of CUDA libraries and software meant to provide a development environment for CUDA-accelerated applications.
 Until the release of CUDA 11.4, NVIDIA had only made the CUDA Toolkit available as a multi-gigabyte runfile installer.
-From CUDA 11.4 and onwards, NVIDIA has also provided CUDA redistributables (“CUDA-redist”): individually packaged CUDA Toolkit components meant to facilitate redistribution and inclusion in downstream projects.
+From CUDA 11.4 and onwards, NVIDIA has also provided CUDA redistributables ("CUDA-redist"): individually packaged CUDA Toolkit components meant to facilitate redistribution and inclusion in downstream projects.
 These packages are available in the [`cudaPackages`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages) package set.
 
 While the monolithic CUDA Toolkit runfile installer is no longer provided, [`cudaPackages.cudatoolkit`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages.cudatoolkit) provides a `symlinkJoin`-ed approximation which common libraries.

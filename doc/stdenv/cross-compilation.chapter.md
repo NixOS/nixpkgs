@@ -148,7 +148,7 @@ Only nine dependency types matter in practice:
 
 #### Possible dependency types {#possible-dependency-types}
 
-| Dependency type   | Dependency’s host platform | Dependency’s target platform |
+| Dependency type   | Dependency's host platform | Dependency's target platform |
 |-------------------|----------------------------|------------------------------|
 | `build → *`       | `build`                    | (none)                       |
 | `build → build`   | `build`                    | `build`                      |
@@ -270,7 +270,7 @@ For instance, the following invocation fetches the pre-built cross-compiled GCC 
 $ nix-build '<nixpkgs>' -A pkgsCross.raspberryPi.hello
 ```
 
-#### What if my package’s build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
+#### What if my package's build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
 
 Add the following to your `mkDerivation` invocation.
 
@@ -278,7 +278,7 @@ Add the following to your `mkDerivation` invocation.
 { depsBuildBuild = [ buildPackages.stdenv.cc ]; }
 ```
 
-#### My package’s testsuite needs to run host platform code. {#cross-testsuite-runs-host-code}
+#### My package's testsuite needs to run host platform code. {#cross-testsuite-runs-host-code}
 
 Add the following to your `mkDerivation` invocation.
 
@@ -457,7 +457,7 @@ Conversely if one wishes to cross compile "faster", with a "Canadian Cross" boot
 
 
 ::: {.note}
-It is much better to refer to `buildPackages` than `targetPackages`, or more broadly package sets that do not mention “target”.
+It is much better to refer to `buildPackages` than `targetPackages`, or more broadly package sets that do not mention "target".
 There are three reasons for this.
 
 First, it is because bootstrapping stages do not have a unique `targetPackages`.
@@ -478,5 +478,5 @@ Because of the other problems, and because of these innate disadvantages, compil
 
 ::: {.note}
 If one explores Nixpkgs, they will see derivations with names like `gccCross`.
-Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`.
+Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with "Cross" in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`.
 :::

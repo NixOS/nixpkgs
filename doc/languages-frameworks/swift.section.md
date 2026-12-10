@@ -19,7 +19,7 @@ The `swift` package also provides the `swift` command, with some caveats:
 ## Module search paths {#ssec-swift-module-search-paths}
 
 The Swift compiler executables are patched to find the C and C++ standard libraries associated with its target platform, but they are not wrapped.
-They will not find your application’s dependencies automatically in the Nix store.
+They will not find your application's dependencies automatically in the Nix store.
 Your build system is expected to handle this for you.
 
 SwiftPM provides a hook that scans the `buildInputs` of your package derivation for specific directories where the Swift modules are placed by convention.
@@ -238,7 +238,7 @@ This essentially runs: `swift test -c release`
 
 ### Installing packages {#ssec-swiftpm-install-phase}
 
-SwiftPM provides a default install phase that installs any products specified in your package’s `Package.swift`.
+SwiftPM provides a default install phase that installs any products specified in your package's `Package.swift`.
 If your package does not specify any products, which is not uncommon, you will have to manually install them to `out`.
 To disable the SwiftPM install phase, include the following in your derivation:
 

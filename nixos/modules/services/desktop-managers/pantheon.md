@@ -66,7 +66,7 @@ this could be most useful for testing a particular plug-in in isolation.
 
 ## FAQ {#sec-pantheon-faq}
 
-[I have switched from a different desktop and Pantheon’s theming looks messed up.]{#sec-pantheon-faq-messed-up-theme}
+[I have switched from a different desktop and Pantheon's theming looks messed up.]{#sec-pantheon-faq-messed-up-theme}
   : Open Switchboard and go to: Administration → About → Restore Default Settings → Restore Settings.
     This will reset any dconf settings to their Pantheon defaults.
     Note this could reset certain GNOME specific preferences if that desktop was used prior.
