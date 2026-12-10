@@ -166,8 +166,8 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
 /nixos/modules/services/monitoring/fluent-bit.nix @arianvp
 /nixos/tests/fluent-bit.nix                       @arianvp
 
-# nixos-rebuild-ng
-/pkgs/by-name/ni/nixos-rebuild-ng                 @thiagokokada
+# nixos-rebuild
+/pkgs/by-name/ni/nixos-rebuild                 @thiagokokada
 
 # Updaters
 ## update.nix
