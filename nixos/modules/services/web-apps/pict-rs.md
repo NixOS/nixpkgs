@@ -78,7 +78,7 @@ pict-rs offers the following endpoints:
 
     An example of usage could be
 
-    ```
+    ```text
     GET /image/process.jpg?src=asdf.png&thumbnail=256&blur=3.0
     ```
 

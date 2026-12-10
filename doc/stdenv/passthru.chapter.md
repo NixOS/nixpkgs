@@ -35,7 +35,7 @@ in
 hello.baz.value1
 ```
 
-```
+```text
 4
 ```
 :::

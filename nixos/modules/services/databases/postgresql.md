@@ -165,7 +165,7 @@ Major PostgreSQL upgrades require a downtime and a few imperative steps to be ca
 This is the case because each major version has some internal changes in the databases' state.
 Because of that, NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema` can be obtained like this:
 
-```
+```shellsession
 $ nix-instantiate --eval -A postgresql_15.psqlSchema
 "15"
 ```

@@ -158,7 +158,7 @@ Instead it's recommended to deploy the secret in an additional file like this:
 
   - Create a file with the following contents:
 
-    ```
+    ```yaml
     registration_shared_secret: your-very-secret-secret
     ```
 

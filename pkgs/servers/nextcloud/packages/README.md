@@ -2,7 +2,7 @@
 
 To regenerate the nixpkgs nextcloudPackages set, run:
 
-```
+```bash
 ./generate.sh
 ```
 
@@ -21,7 +21,7 @@ The id corresponds to the last part in the app url, for example `breezedark` for
 
 Then regenerate the nixpkgs nextcloudPackages set by running:
 
-```
+```bash
 ./generate.sh
 ```
 
@@ -34,7 +34,7 @@ After that you can commit and submit the changes in a pull request.
 The apps will be available in the namespace `nextcloud31Packages.apps` (and for older versions of Nextcloud similarly).
 Using it together with the Nextcloud module could look like this:
 
-```
+```nix
 {
   services.nextcloud = {
     enable = true;

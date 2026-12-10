@@ -211,13 +211,13 @@ The updater script accepts plugin arguments in different formats:
 
 You can use the updater script to generate basic packages out of a custom vim plugin list:
 
-```
+```sh
 nix-shell -p vimPluginsUpdater --run vim-plugins-updater -i vim-plugin-names -o generated.nix --no-commit
 ```
 
 with the contents of `vim-plugin-names` being for example:
 
-```
+```text
 repo,branch,alias
 pwntester/octo.nvim,,
 ```

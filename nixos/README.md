@@ -14,7 +14,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
 
 - Format the commit messages in the following way:
 
-  ```
+  ```text
   nixos/(module): (init module | add setting | refactor | etc)
 
   (Motivation for change. Link to release notes. Additional information.)

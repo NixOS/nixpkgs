@@ -84,13 +84,13 @@ This section describes how changes can be proposed with a pull request (PR).
 
 5. Push your commits to your fork of Nixpkgs:
 
-   ```
+   ```bash
    git push --set-upstream origin HEAD
    ```
 
    The above command will output a link to directly do the next step:
 
-   ```
+   ```text
    remote: Create a pull request for 'update-hello' on GitHub by visiting:
    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
    ```
@@ -110,7 +110,7 @@ This section describes how changes can be proposed with a pull request (PR).
 
    - To add new commits, repeat steps 3-4 and push the result:
 
-     ```
+     ```bash
      git push
      ```
 
@@ -118,7 +118,7 @@ This section describes how changes can be proposed with a pull request (PR).
      Useful Git commands for this are `git commit --patch --amend` and `git rebase --interactive`.
      With a rewritten history you need to force-push the commits:
 
-     ```
+     ```bash
      git push --force-with-lease
      ```
 
@@ -510,7 +510,7 @@ See [this section][staging] for how such changes propagate between the branches.
 Only changes to *supported* releases may be accepted.
 The oldest supported release (`YYMM`) can be found using
 
-```
+```bash
 nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
 ```
 
@@ -631,7 +631,7 @@ CI [enforces](./.github/workflows/lint.yml) all Nix files to be formatted using 
 
 You can ensure this locally using either of these commands:
 
-```
+```bash
 nix fmt
 nix develop --command treefmt
 nix-shell --run treefmt

@@ -38,7 +38,7 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
   - Steam ships statically linked with a version of `libcrypto` that conflicts with the one dynamically loaded by radeonsi_dri.so.
     If you get the error:
 
-    ```
+    ```text
     steam.sh: line 713: 7842 Segmentation fault (core dumped)
     ```
 
@@ -49,6 +49,6 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
 The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment.
 To use it, install the `steam-run` package and run the game with:
 
-```
+```bash
 steam-run ./foo
 ```

@@ -94,7 +94,7 @@ Secrets must be moved into a file pointed by [](#opt-services.pleroma.secretConf
 This file can be created copying the previously generated `config.exs` file and then removing all the settings, except the secrets.
 This is an example
 
-```
+```elixir
 # Pleroma instance passwords
 
 import Config

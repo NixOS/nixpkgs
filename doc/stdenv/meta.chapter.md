@@ -392,7 +392,7 @@ It is used to identify software in National Vulnerabilities Database (NVD, https
 
 Current version of CPE 2.3 consists of 13 parts:
 
-```
+```text
 cpe:2.3:a:<vendor>:<product>:<version>:<update>:<edition>:<language>:<sw_edition>:<target_sw>:<target_hw>:<other>
 ```
 

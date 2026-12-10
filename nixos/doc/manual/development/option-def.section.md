@@ -187,7 +187,7 @@ The following shows an example configuration that yields an error with the custo
 
 evaluating the module yields the following error:
 
-```
+```text
 error: Cannot merge definitions of `foo'. Definition values:
 - In `file.nix': 13
 - In `custom place': 42

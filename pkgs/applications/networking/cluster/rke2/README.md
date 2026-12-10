@@ -40,7 +40,7 @@ In order to update an RKE2 package, you call the update script and pass it the m
 
 For example, to update `rke2_1_34`:
 
-```
+```bash
 ./pkgs/applications/networking/cluster/rke2/update-script.sh 34
 ```
 

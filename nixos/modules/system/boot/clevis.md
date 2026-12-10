@@ -13,7 +13,7 @@ JWE files have to be created through the clevis command line.
 
 Secrets are pinned against the presence of a TPM2 device, for example:
 
-```
+```bash
 echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
 ```
 
@@ -21,7 +21,7 @@ echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
 
 Secrets are pinned against the presence of a Tang server, for example:
 
-```
+```bash
 echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
 ```
 
@@ -30,7 +30,7 @@ echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
 Using Shamir's Secret Sharing ([sss](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)), secrets are pinned using a combination of the two preceding policies.
 For example:
 
-```
+```bash
 echo -n hi | clevis encrypt sss \
 '{"t": 2, "pins": {"tpm2": {"pcr_ids": "0"}, "tang": {"url": "http://tang.local"}}}' \
 > hi.jwe
