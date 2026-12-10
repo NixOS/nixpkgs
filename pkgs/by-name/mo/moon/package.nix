@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moon";
-  version = "2.6.7";
+  version = "2.6.9";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "moon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GVrf3+tCMBNriMBtYpA8TS7dNDvQB5PLjHO/ZqHSCUY=";
+    hash = "sha256-7fJQdBC4GcBY1CeDmF9LaRx8/QNd7APRlOeCHpy9VGY=";
   };
 
-  cargoHash = "sha256-lz4afjYvvR1JAQXQn3xMw3vO5foO44zGRuW7gtwcvko=";
+  cargoHash = "sha256-iJAncoKmZY5AjighyHtbmLR0KL2yLmlJWx8cOgVhhJc=";
 
   env = {
     RUSTFLAGS = "-C strip=symbols";
