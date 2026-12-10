@@ -739,7 +739,7 @@ A final layer will be created only with symlinks for the `hello` package.
 
 The image generated will have the following directory structure (some directories were collapsed for readability):
 
-```
+```text
 ├── bin
 │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
 ├── nix
@@ -774,7 +774,7 @@ dockerTools.streamLayeredImage {
 
 After building this package, the image will have the following directory structure:
 
-```
+```text
 ├── bin
 │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
 └── share

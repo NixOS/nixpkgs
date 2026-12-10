@@ -436,7 +436,7 @@ If `sourceRoot` is different between the parent derivation and `fetchPnpmDeps`, 
 
 Assuming the directory structure below, you can define `sourceRoot` and `pnpmRoot`:
 
-```
+```text
 .
 ├── frontend
 │   ├── ...

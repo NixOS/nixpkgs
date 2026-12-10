@@ -147,7 +147,7 @@ fileset/tests.sh
 
 - Format the commit messages in the following way:
 
-  ```
+  ```text
   lib.(section): (init | add additional argument | refactor | etc)
 
   (Motivation for change. Additional information.)

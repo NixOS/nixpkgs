@@ -14,7 +14,7 @@ For available translations and language codes see the [upstream translation repo
 
 To regenerate the nixpkgs wordpressPackages set, run:
 
-```
+```bash
 ./generate.sh
 ```
 

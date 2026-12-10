@@ -99,7 +99,7 @@ To tell Agda to use a library we have some options:
 
 - Write a `my-library.agda-lib` file for the project you are working on which may look like:
 
-  ```
+  ```text
   name: my-library
   include: .
   depend: standard-library
@@ -237,7 +237,7 @@ See [https://github.com/agda/agda/issues/4613](https://githcub.com/agda/agda/iss
 
 In the pull request adding this library, you can test whether it builds correctly by writing in a comment:
 
-```
+```text
 @ofborg build agdaPackages.my-library
 ```
 
@@ -250,7 +250,7 @@ In `nixpkgs` we are typically among the first to notice this, since we have buil
 
 In a pull request updating e.g. the standard library, you should write the following comment:
 
-```
+```text
 @ofborg build agdaPackages.standard-library.passthru.tests
 ```
 
@@ -259,7 +259,7 @@ This will build all reverse dependencies of the standard library, for example `a
 In some cases it is useful to build *all* Agda packages.
 This can be done with the following Github comment:
 
-```
+```text
 @ofborg build agda.passthru.tests.allPackages
 ```
 

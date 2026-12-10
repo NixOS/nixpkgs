@@ -394,7 +394,7 @@ This probably seems a bit obtuse, but so is the bash code that actually implemen
 
 <!-- This is written as an ascii art table because the CSS was introducing so much space it was unreadable and doesn't support double lines -->
 
-```
+```text
   h |   t  || i=-1 |  i=0 |  i=1
 ----|------||------|------|-----
  -1 |  -1  ||   x  |  -1  |  -1
@@ -407,7 +407,7 @@ This probably seems a bit obtuse, but so is the bash code that actually implemen
 
 :::
 
-```
+```text
 let mapOffset(h, t, i) = i + (if i <= 0 then h else t - 1)
 
 propagated-dep(h0, t0, A, B)
@@ -420,7 +420,7 @@ propagated-dep(mapOffset(h0, t0, h1),
                A, C)
 ```
 
-```
+```text
 let mapOffset(h, t, i) = i + (if i <= 0 then h else t - 1)
 
 dep(h0, t0, A, B)
@@ -433,7 +433,7 @@ propagated-dep(mapOffset(h0, t0, h1),
                A, C)
 ```
 
-```
+```text
 propagated-dep(h, t, A, B)
 ----------------------------- Propagated dependencies count as dependencies
 dep(h, t, A, B)
@@ -443,7 +443,7 @@ Some explanation of this monstrosity is in order.
 In the common case of `nativeBuildInputs` or `buildInputs`, the target offset of a dependency is one greater than the host offset: `t = h + 1`.
 That means that:
 
-```
+```text
 let f(h, t, i) = i + (if i <= 0 then h else t - 1)
 let f(h, h + 1, i) = i + (if i <= 0 then h else (h + 1) - 1)
 let f(h, h + 1, i) = i + (if i <= 0 then h else h)
@@ -1624,7 +1624,7 @@ The [generic builder][generic-builder] populates `PATH` from inputs of the deriv
 
 Multiple paths can be specified.
 
-```
+```text
 patchShebangs [--build | --host] PATH...
 ```
 
@@ -1843,7 +1843,7 @@ This may be a security hole if the format string came from untrusted input and c
 
 This needs to be turned off or fixed for errors similar to:
 
-```
+```text
 /tmp/nix-build-zynaddsubfx-2.5.2.drv-0/zynaddsubfx-2.5.2/src/UI/guimain.cpp:571:28: error: format not a string literal and no format arguments [-Werror=format-security]
          printf(help_message);
                             ^
@@ -1858,7 +1858,7 @@ In the best case this turns code injection vulnerabilities into denial of servic
 
 This needs to be turned off or fixed for errors similar to:
 
-```
+```text
 bin/blib.a(bios_console.o): In function `bios_handle_cup':
 /tmp/nix-build-ipxe-20141124-5cbdc41.drv-0/ipxe-5cbdc41/src/arch/i386/firmware/pcbios/bios_console.c:86: undefined reference to `__stack_chk_fail'
 ```
@@ -1876,7 +1876,7 @@ In this case, set `env.NIX_CFLAGS_COMPILE` to `-Wno-error=warning-type`.
 
 This needs to be turned off or fixed for errors similar to:
 
-```
+```text
 malloc.c:404:15: error: return type is an incomplete type
 malloc.c:410:19: error: storage size of 'ms' isn't known
 
@@ -1911,7 +1911,7 @@ The compiler will is most cases complain that PIC is not supported for a specifi
 
 This needs to be turned off or fixed for assembler errors similar to:
 
-```
+```text
 ccbLfRgg.s: Assembler messages:
 ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_len@GOTOFF'
 ```
@@ -1946,7 +1946,7 @@ This flag can break dynamic shared object loading.
 For instance, the module systems of Xorg and PHP are incompatible with this flag.
 Programs incompatible with this flag often fail at runtime due to missing symbols, like:
 
-```
+```text
 intel_drv.so: undefined symbol: vgaHWFreeHWRec
 ```
 
@@ -2023,7 +2023,7 @@ Use of this flag is controversial as it can prevent tools that detect uninitiali
 
 This should be turned off or fixed for build errors such as:
 
-```
+```text
 sorry, unimplemented: __builtin_clear_padding not supported for variable length aggregates
 ```
 

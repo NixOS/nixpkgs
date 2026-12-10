@@ -27,7 +27,7 @@ Disable K3s instances on **all** hosts:
 
 In NixOS configuration, set:
 
-```
+```nix
  services.k3s.enable = false;
 ```
 
@@ -39,14 +39,14 @@ To delete K3s files:
 
 Dismount kubelet:
 
-```
+```bash
  KUBELET_PATH=$(mount | grep kubelet | cut -d' ' -f3);
  ${KUBELET_PATH:+umount $KUBELET_PATH}
 ```
 
 Delete k3s data:
 
-```
+```bash
  rm -rf /etc/rancher/{k3s,node};
  rm -rf /var/lib/{rancher/k3s,kubelet,longhorn,etcd,cni}
 ```
@@ -57,7 +57,7 @@ Ensure **all** K3s instances are stopped, because a single instance can re-seed 
 
 Disable etcd database in NixOS configuration:
 
-```
+```nix
  services.etcd.enable = false;
 ```
 
@@ -65,7 +65,7 @@ Rebuild NixOS.
 
 Delete etcd files:
 
-```
+```bash
  rm -rf /var/lib/etcd/
 ```
 
@@ -73,7 +73,7 @@ Reboot the hosts.
 
 In NixOS configuration:
 
-```
+```text
  Re-enable Etcd first. Rebuild NixOS. Verify service health. (systemctl status etcd)
  Re-enable K3s second. Rebuild NixOS. Verify service health. (systemctl status k3s)
 ```
@@ -89,7 +89,7 @@ If the k3s.service/k3s server does not start and gives you the error FATA[0000] 
 
 To fix the problem, you can add these things to your configuration.nix.
 
-```
+```nix
   boot.kernelParams = [
     "cgroup_enable=cpuset" "cgroup_memory=1" "cgroup_enable=memory"
   ];

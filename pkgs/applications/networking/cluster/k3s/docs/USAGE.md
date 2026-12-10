@@ -2,7 +2,7 @@
 
 ## Single Node
 
-```
+```nix
 {
   networking.firewall.allowedTCPPorts = [
     6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
@@ -29,7 +29,7 @@ It is simple to create a cluster of multiple nodes in a highly available setup (
 
 The first node is configured like this:
 
-```
+```nix
 {
   services.k3s = {
     enable = true;
@@ -42,7 +42,7 @@ The first node is configured like this:
 
 Any other subsequent nodes can be added with a slightly different config:
 
-```
+```nix
 {
   services.k3s = {
     enable = true;

@@ -11,7 +11,7 @@ This happens automatically when required.
 
 This way it is possible to decide what to let dnset manage and what parts you want to keep declaratively.
 
-```
+```nix
 services.dsnet = {
   enable = true;
   settings = {

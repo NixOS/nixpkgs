@@ -25,7 +25,7 @@ The most common way to use the library is to run ad-hoc wrappers like this:
 
 Then, in a shell:
 
-```
+```shellsession
 $ sbcl
 * (load (sb-ext:posix-getenv "ASDF"))
 * (asdf:load-system 'alexandria)
@@ -62,7 +62,7 @@ This works by parsing its `releases.txt` and `systems.txt` files, which are publ
 The import process is implemented in the `import` directory as Common Lisp code in the `org.lispbuilds.nix` ASDF system.
 To run the script, one can execute `ql-import.lisp`:
 
-```
+```bash
 cd pkgs/development/lisp-modules
 nix-shell --run 'sbcl --script ql-import.lisp'
 ```
@@ -206,13 +206,13 @@ Unfortunately, in this case an ad-hoc solution becomes necessary.
 
 Wrappers can be built using the `withPackages` function of Common Lisp implementations (`abcl`, `ecl`, `sbcl` etc.):
 
-```
+```bash
 nix-shell -p 'sbcl.withPackages (ps: [ ps.alexandria ps.bordeaux-threads ])'
 ```
 
 Such a wrapper can then be used like this:
 
-```
+```shellsession
 $ sbcl
 * (load (sb-ext:posix-getenv "ASDF"))
 * (asdf:load-system 'alexandria)

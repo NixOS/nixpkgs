@@ -18,7 +18,7 @@ See the [example](#sec-darwin-builder-example-flake).
 You will also need to be a trusted user for your Nix installation.
 In other words, your `/etc/nix/nix.conf` should have something like:
 
-```
+```ini
 extra-trusted-users = <your username goes here>
 ```
 
@@ -30,7 +30,7 @@ $ nix run nixpkgs#darwin.linux-builder
 
 That will prompt you to enter your `sudo` password:
 
-```
+```ShellSession
 + sudo --reset-timestamp /nix/store/…-install-credentials.sh ./keys
 Password:
 ```
@@ -38,7 +38,7 @@ Password:
 … so that it can install a private key used to `ssh` into the build server.
 After that the script will launch the virtual machine and automatically log you in as the `builder` user:
 
-```
+```text
 <<< Welcome to NixOS 22.11.20220901.1bd8d11 (aarch64) - ttyAMA0 >>>
 
 Run 'nixos-help' for the NixOS manual.
@@ -54,7 +54,7 @@ nixos login: builder (automatic login)
 To delegate builds to the remote builder, add the following options to your
 `nix.conf` file:
 
-```
+```ini
 # - Replace ${ARCH} with either aarch64 or x86_64 to match your host machine
 # - Replace ${MAX_JOBS} with the maximum number of builds (pick 4 if you're not sure)
 builders = ssh-ng://builder@linux-builder ${ARCH}-linux /etc/nix/builder_ed25519 ${MAX_JOBS} - - - c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=
@@ -65,7 +65,7 @@ builders-use-substitutes = true
 
 To allow Nix to connect to the default remote builder, which does not run on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
 
-```
+```ssh
 Host linux-builder
   Hostname localhost
   HostKeyAlias linux-builder
@@ -238,7 +238,7 @@ For example, you could enable Docker or X11 forwarding to your Darwin host.
 The `linux-builder` package exposes the attributes `nixosConfig` and `nixosOptions` that allow you to inspect the generated NixOS configuration in the `nix repl`.
 For example:
 
-```
+```text
 $ nix repl --file ~/src/nixpkgs --argstr system aarch64-darwin
 
 nix-repl> darwin.linux-builder.nixosConfig.nix.package

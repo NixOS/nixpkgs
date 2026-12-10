@@ -761,7 +761,7 @@ for this to work.
 
   Importing the `Paths_*` module may cause builds to fail with this message:
 
-  ```
+  ```text
   error: output '/nix/store/64k8iw0ryz76qpijsnl9v87fb26v28z8-my-haskell-package-1.0.0.0' is not allowed to refer to the following paths:
            /nix/store/5q5s4a07gaz50h04zpfbda8xjs8wrnhg-ghc-9.6.3
   ```
@@ -776,7 +776,7 @@ for this to work.
 
   Then use `strings` to determine which libraries are responsible:
 
-  ```
+  ```shellsession
   $ nix-build ...
   $ strings result/bin/my-haskell-binary | grep /nix/store/
   ...

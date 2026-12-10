@@ -25,17 +25,17 @@ If the build broke as a result of a package update, try those solutions in order
 - fix the problem yourself.
   First clone the sagemath source and then check out the sage version you want to patch:
 
-```
-[user@localhost ~]$ git clone https://github.com/sagemath/sage.git
-[user@localhost ~]$ cd sage
-[user@localhost sage]$ git checkout 9.8 # substitute the relevant version here
+```bash
+git clone https://github.com/sagemath/sage.git
+cd sage
+git checkout 9.8 # substitute the relevant version here
 ```
 
 Then make the needed changes and generate a patch with `git diff`:
 
-```
-[user@localhost ~]$ <make changes>
-[user@localhost ~]$ git diff -u > /path/to/nixpkgs/pkgs/by-name/sa/sage/patches/name-of-patch.patch
+```bash
+# make changes
+git diff -u > /path/to/nixpkgs/pkgs/by-name/sa/sage/patches/name-of-patch.patch
 ```
 
 Now just add the patch to `sage-src.nix` and test your changes.

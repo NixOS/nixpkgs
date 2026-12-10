@@ -75,7 +75,7 @@ network={
 Other wpa_supplicant configuration can be set using the {option}`extraConfig` option, either globally or per-network.
 For example:
 
-```
+```nix
 {
   networking.wireless.extraConfig = ''
     # Enable MAC address randomization by default
@@ -118,7 +118,7 @@ For example:
 
 where `/run/secrets/wireless.conf` contains
 
-```
+```ini
 psk_home=mypassword
 pass_work=myworkpassword
 ```
@@ -174,7 +174,7 @@ if [](#opt-networking.wireless.interfaces) has been set.
 
 Networks with more sophisticated authentication protocols can be configured using the free-form `auth` option, for example:
 
-```
+```nix
 {
   networking.wireless.networks = {
     eduroam.auth = ''

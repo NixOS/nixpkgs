@@ -34,7 +34,7 @@ To explicitly allow your another user to attach to this session, the `screenrc` 
 
 Now, the session can be re-attached like this:
 
-```
+```bash
 screen -x weechat/weechat-screen
 ```
 
