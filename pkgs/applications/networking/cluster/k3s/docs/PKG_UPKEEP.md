@@ -39,7 +39,7 @@ If the script should fail, the first goal would be to fix the script.
 If you are unable to fix the script, open an issue reporting the update script failure with the exact command used and the failure observed.
 
 RyanTM bot can automatically do patch upgrades.
-Update logs are available at versioned urls, e.g. for 1.30.x: https://r.ryantm.com/log/k3s_1_30
+Update logs are available at versioned urls, e.g. for 1.30.x: [r.ryantm.com/log/k3s_1_30](https://r.ryantm.com/log/k3s_1_30).
 
 ## Package Removal Process
 

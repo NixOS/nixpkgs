@@ -1,6 +1,6 @@
 # Rocmpackages version split
 
-To introduce `rocmPackages_10` as part of https://github.com/NixOS/nixpkgs/issues/563157 existing code in `pkgs/development/rocm-modules/` is duplicated into `pkgs/development/rocm-modules/7` and `pkgs/development/rocm-modules/10`.
+To introduce `rocmPackages_10` as part of [Nixpkgs PR #563157](https://github.com/NixOS/nixpkgs/issues/563157), existing code in `pkgs/development/rocm-modules/` is duplicated into `pkgs/development/rocm-modules/7` and `pkgs/development/rocm-modules/10`.
 All code in `7` remains unchanged from the `7.2.4` release.
 The new code in `10` starts as a duplicate of `7` to work around GitHub's generally poor support for rename/move in PR's.
 There is one exception: to start `pkgs/development/rocm-modules/10/default.nix` is emptied of contents so `7.2.4` packages cannot be accidentally built via the top level `rocmPackages_10` reference.

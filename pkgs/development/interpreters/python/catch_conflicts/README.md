@@ -5,6 +5,6 @@ The file `catch_conflicts.py` is in a subdirectory because, if it isn't, the `/n
 
 Pointers:
 
-- https://docs.python.org/3/library/sys.html#sys.path
+- [Python documentation for `sys.path`](https://docs.python.org/3/library/sys.html#sys.path)
 
-- https://github.com/NixOS/nixpkgs/pull/23600
+- [Nixpkgs PR #23600: "Move catch_conflicts.py into subdirectory"](https://github.com/NixOS/nixpkgs/pull/23600)

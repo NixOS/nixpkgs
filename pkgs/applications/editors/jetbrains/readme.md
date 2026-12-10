@@ -87,14 +87,14 @@ Other than `maven_artefacts.json`, which is passed directly to `mkJetBrainsSourc
 ### TODO
 
  - get rid of remaining `overrideAttrs` in IDE drvs:
-   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886
-   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961
+   - see [@MattSturgeon's comment on PR #475183 (`r2655348886`)](https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886)
+   - see [@MattSturgeon's comment on PR #475183 (`r2655305961`)](https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961)
  - cleanup this TODO list, especially the following points, which (mostly) have been here since 2023
  - replace `libxcrypt-legacy` with `libxcrypt` when supported
  - make `jetbrains-remote-dev.patch` cleaner
  - is extraLdPath needed for IDEA?
  - from source builds:
-   - switch to Bazel builds, see https://github.com/NixOS/nixpkgs/pull/531637
+   - switch to Bazel builds, see [PR #531637](https://github.com/NixOS/nixpkgs/pull/531637)
    - remove timestamps in output `.jar` of `jps-bootstrap`
    - automated update scripts
    - fetch `.jar`s from stuff built in nixpkgs when available

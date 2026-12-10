@@ -13,13 +13,13 @@ See the [Modular Services chapter] in the manual [[source]](../../doc/manual/dev
   Alternatives considered
   - `systemServices`: similar to does not allow importing a composition of services into `system`.
     Not sure if that's a good idea in the first place, but I've kept the possibility open.
-  - `services.abstract`: used in https://github.com/NixOS/nixpkgs/pull/267111, but too weird.
+  - `services.abstract`: used in [PR #267111](https://github.com/NixOS/nixpkgs/pull/267111), but too weird.
     Service modules should fit naturally into the configuration system.
     Also "abstract" is wrong, because it has submodules - in other words, evalModules results, concrete services - not abstract at all.
   - `services.modular`: only slightly better than `services.abstract`, but still weird
 
 - No `daemon.*` options.
-  https://github.com/NixOS/nixpkgs/pull/267111/files#r1723206521
+  [See @SuperSandro2000's comment on PR #267111](https://github.com/NixOS/nixpkgs/pull/267111/files#r1723206521).
 
 - For now, do not add an `enable` option, because it's ambiguous.
   Does it disable at the Nix level (not generate anything) or at the systemd level (generate a service that is disabled)?
