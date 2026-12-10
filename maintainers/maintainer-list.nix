@@ -30822,6 +30822,12 @@
     githubId = 5623227;
     name = "Quentin Boyer";
   };
+  trbn1 = {
+    email = "github.gd7px@trbn.me";
+    github = "trbn1";
+    githubId = 12391889;
+    name = "trbn";
+  };
   tree-sapii = {
     email = "supersapiiiiii@gmail.com";
     github = "tree-sapii";
