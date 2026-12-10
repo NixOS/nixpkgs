@@ -9,5 +9,6 @@ let
 in
 mapAliases {
   # keep-sorted start block=yes
+  restore = throw "'yaziPlugins.restore' has been removed as the upstream project was deprecated on 2026-09-08"; # added 2026-12-10
   # keep-sorted end
 }
