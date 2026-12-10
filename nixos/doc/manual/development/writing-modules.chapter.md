@@ -26,6 +26,7 @@ The structure of full NixOS modules is shown in [Example: Structure of NixOS Mod
 
 ::: {#ex-module-syntax .example}
 ### Structure of NixOS Modules
+
 ```nix
 { config, pkgs, ... }:
 
@@ -71,6 +72,7 @@ When using these functions system environment substitution should *not* be disab
 
 ::: {#locate-example .example}
 ### NixOS Module for the "locate" Service
+
 ```nix
 {
   config,
@@ -143,6 +145,7 @@ in
 
 ::: {#exec-escaping-example .example}
 ### Escaping in Exec directives
+
 ```nix
 {
   config,

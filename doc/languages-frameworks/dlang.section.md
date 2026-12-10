@@ -6,6 +6,7 @@ These can be used like any other package during build time.
 However, Nixpkgs provides a build helper for compiling packages using the `dub` package manager.
 
 Here's an example:
+
 ```nix
 {
   lib,

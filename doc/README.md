@@ -157,6 +157,7 @@ dockerTools.buildLayeredImage {
 
 When showing inputs/outputs of any [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), such as a shell or the Nix REPL, use a format as you'd see in the REPL, while trying to visually separate inputs from outputs.
 This means that for a shell, you should use a format like the following:
+
 ```shell
 $ nix-build -A hello '<nixpkgs>' \
   --option require-sigs false \
@@ -164,13 +165,16 @@ $ nix-build -A hello '<nixpkgs>' \
   --option substituters file:///tmp/hello-cache
 /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1
 ```
+
 Note how the input is preceded by `$` on the first line and indented on subsequent lines, and how the output is provided as you'd see on the shell.
 
 For the Nix REPL, you should use a format like the following:
+
 ```shell
 nix-repl> builtins.attrNames { a = 1; b = 2; }
 [ "a" "b" ]
 ```
+
 Note how the input is preceded by `nix-repl>` and the output is provided as you'd see on the Nix REPL.
 
 ### Headings for inputs, outputs and examples
@@ -180,6 +184,7 @@ Keep examples as the last nested heading, and link to the examples wherever appl
 
 The purpose of this convention is to provide a familiar structure for navigating the manual, so any reader can expect to find content related to inputs in an "inputs" heading, examples in an "examples" heading, and so on.
 An example:
+
 ```
 ## buildImage
 

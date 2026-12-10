@@ -29,6 +29,7 @@ Following [RFC 172], the merge bot was originally implemented as a [python webap
 ### Using the merge bot
 
 To merge a PR, maintainers can simply comment:
+
 ```gfm
 @NixOS/nixpkgs-merge-bot merge
 ```

@@ -130,11 +130,14 @@ For more detail about managing the `deps.json` file, see [Generating and updatin
  ```xml
      <ProjectReference Include="../foo/bar.fsproj" />
  ```
+
  To enable discovery through `buildInputs` you would need to add:
+
  ```xml
      <ProjectReference Include="../foo/bar.fsproj" />
      <PackageReference Include="bar" Version="*" Condition=" '$(ContinuousIntegrationBuild)'=='true' "/>
   ```
+
 - `executables` is used to specify which executables get wrapped to `$out/bin`, relative to `$out/lib/$pname`.
   If this is unset, all executables generated will get installed.
   If you do not want to install any, set this to `[]`.
@@ -178,6 +181,7 @@ When packaging a new application, you need to fetch its dependencies.
 Create an empty `deps.json`, set `nugetDeps = ./deps.json`, then run `nix-build -A package.fetch-deps` to generate a script that will build the lockfile for you.
 
 Here is an example `default.nix`, using some of the previously discussed arguments:
+
 ```nix
 {
   lib,
@@ -255,6 +259,7 @@ This helper has the same arguments as `buildDotnetModule`, with a few difference
   When changing this, remember that .NET tools fetched from NuGet require an SDK.
 
 Here is an example of packaging `pbm`, an unfree binary without source available:
+
 ```nix
 { buildDotnetGlobalTool, lib }:
 
@@ -272,6 +277,7 @@ buildDotnetGlobalTool {
   };
 }
 ```
+
 ## Generating and updating NuGet dependencies {#generating-and-updating-nuget-dependencies}
 
 When writing a new expression, you can use the generated `fetch-deps` script to initialise the lockfile.
@@ -292,7 +298,9 @@ Next, use the `nuget-to-json` tool provided in Nixpkgs to generate a lockfile to
 ```bash
 $ nuget-to-json out > deps.json
 ```
+
 The `nuget-to-json` tool will generate an output similar to the one below
+
 ```json
 [
   {

@@ -288,6 +288,7 @@ Until this is solved, you can tell bundler to not use platform-specific gems and
 ```shell
 $ bundle config set force_ruby_platform true
 ```
+
 - locally (will be set in `<project-root>/.bundle/config`):
 
 ```shell

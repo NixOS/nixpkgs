@@ -440,6 +440,7 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
 
 ::: {#ex-partition-scheme-MBR .example}
 ### Example partition schemes for NixOS on `/dev/sda` (MBR)
+
 ```ShellSession
 # parted /dev/sda -- mklabel msdos
 # parted /dev/sda -- mkpart primary 1MB -8GB
@@ -449,6 +450,7 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
 
 ::: {#ex-partition-scheme-UEFI .example}
 ### Example partition schemes for NixOS on `/dev/sda` (UEFI)
+
 ```ShellSession
 # parted /dev/sda -- mklabel gpt
 # parted /dev/sda -- mkpart root ext4 512MB -8GB
@@ -480,6 +482,7 @@ With a partitioned disk.
 
 ::: {#ex-config .example}
 ### Example: NixOS Configuration
+
 ```ShellSession
 { config, pkgs, ... }: {
   imports = [

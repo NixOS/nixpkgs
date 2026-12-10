@@ -64,6 +64,7 @@ For example:
 
 ::: {#ex-options-declarations-util-mkEnableOption-magic .example}
 ### `mkEnableOption` usage
+
 ```nix
 lib.mkEnableOption "magic"
   # is like
@@ -115,6 +116,7 @@ Examples:
 
 ::: {#ex-options-declarations-util-mkPackageOption-hello .example}
 ### Simple `mkPackageOption` usage
+
 ```nix
 lib.mkPackageOption pkgs "hello" { }
   # is like
@@ -130,6 +132,7 @@ lib.mkPackageOption pkgs "hello" { }
 
 ::: {#ex-options-declarations-util-mkPackageOption-ghc .example}
 ### `mkPackageOption` with explicit default and example
+
 ```nix
 lib.mkPackageOption pkgs "GHC"
   {
@@ -150,6 +153,7 @@ lib.mkPackageOption pkgs "GHC"
 
 ::: {#ex-options-declarations-util-mkPackageOption-extraDescription .example}
 ### `mkPackageOption` with additional description text
+
 ```nix
 mkPackageOption pkgs [ "python312Packages" "torch" ]
   {
@@ -201,6 +205,7 @@ As a result, `displayManager.enable` option values can be added without changing
 
 ::: {#ex-option-declaration-eot-service .example}
 ### Extensible type placeholder in the service module
+
 ```nix
 {
   services.xserver.displayManager.enable = mkOption {
@@ -213,6 +218,7 @@ As a result, `displayManager.enable` option values can be added without changing
 
 ::: {#ex-option-declaration-eot-backend-gdm .example}
 ### Extending `services.xserver.displayManager.enable` in the `gdm` module
+
 ```nix
 {
   services.xserver.displayManager.enable = mkOption { type = with types; nullOr (enum [ "gdm" ]); };
@@ -222,6 +228,7 @@ As a result, `displayManager.enable` option values can be added without changing
 
 ::: {#ex-option-declaration-eot-backend-sddm .example}
 ### Extending `services.xserver.displayManager.enable` in the `sddm` module
+
 ```nix
 {
   services.xserver.displayManager.enable = mkOption { type = with types; nullOr (enum [ "sddm" ]); };

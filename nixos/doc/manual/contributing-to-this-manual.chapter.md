@@ -100,6 +100,7 @@ In any manpage, commands, flags and arguments to the *current* executable should
 - Mutually exclusive groups of arguments should be enclosed in curly brackets, preferably created with `Bro`/`Brc` blocks.
 
 When an argument is used in an example it should be marked up with `Ar` again to differentiate it from a constant. For example, a command with a `--host name` option that calls ssh to retrieve the host's local time would signify this thusly:
+
 ```
 This will run
 .Ic ssh Ar name Ic time

@@ -13,6 +13,7 @@ Notable exceptions are build tools that must be built with the same compiler ver
 
 To open a shell able to build a typical OCaml project, put the dependencies in `buildInputs` and add `ocamlPackages.ocaml` and `ocamlPackages.findlib` to `nativeBuildInputs` at least.
 For example:
+
 ```nix
 let
   pkgs = import <nixpkgs> { };

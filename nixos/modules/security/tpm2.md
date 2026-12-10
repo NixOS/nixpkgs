@@ -81,6 +81,7 @@ They include:
 ## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}
 
 A typical configuration is:
+
 ```
 security.tpm2 = {
     enable = true;
@@ -91,6 +92,7 @@ security.tpm2 = {
 ```
 
 Or to use the `tpm2-abrmd` resource manager:
+
 ```
 security.tpm2 = {
     enable = true;
@@ -101,6 +103,7 @@ security.tpm2 = {
     tctiEnvironment.interface = "tabrmd";
 }
 ```
+
 `enable = true;` is required for any tpm functionality other than the raw character device and kernel resource manager to be available.
 
 `abrmd.enable = true;` causes the tpm2-abrmd program (the user-space resource manager) to run as a systemd service.

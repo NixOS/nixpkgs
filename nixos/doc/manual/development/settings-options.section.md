@@ -538,6 +538,7 @@ We extend above example using freeform modules to declare an option for the port
 
 ::: {#ex-settings-typed-attrs .example}
 ### Declaring a type-checked `settings` attribute
+
 ```nix
 {
   settings = lib.mkOption {

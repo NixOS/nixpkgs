@@ -5,6 +5,7 @@ With Jitsi Meet on NixOS you can quickly configure a complete, private, self-hos
 ## Basic usage {#module-services-jitsi-basic-usage}
 
 A minimal configuration using Let's Encrypt for TLS certificates looks like this:
+
 ```nix
 {
   services.jitsi-meet = {
@@ -27,6 +28,7 @@ If you only use Prosody as a backend for Jitsi Meet it is therefore recommended 
 ## Configuration {#module-services-jitsi-configuration}
 
 Here is the minimal configuration with additional configurations:
+
 ```nix
 {
   services.jitsi-meet = {

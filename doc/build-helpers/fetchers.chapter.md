@@ -1042,7 +1042,9 @@ requireFile {
   hash = "sha256-lL00+F7jjT71nlKJ7HRQuUQ7kkxVYlZh//5msD8sjeI=";
 }
 ```
+
 results in this error message:
+
 ```
 ***
 Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.

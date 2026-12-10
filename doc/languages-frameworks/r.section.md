@@ -46,6 +46,7 @@ with import <nixpkgs> { };
   };
 }
 ```
+
 and then run `nix-shell .` to be dropped into a shell with those packages available.
 
 ## RStudio {#rstudio}

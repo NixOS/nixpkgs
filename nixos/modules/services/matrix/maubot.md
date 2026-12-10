@@ -14,6 +14,7 @@
 
    If the PostgreSQL connection requires a password, you will have to add it later on step 8.
 3. If you plan to expose your Maubot interface to the web, do something like this:
+
    ```nix
    {
      services.nginx.virtualHosts."matrix.example.org".locations = {
@@ -27,8 +28,10 @@
      services.maubot.settings.server.ui_base_path = "/another/base/path";
    }
    ```
+
 4. Optionally, set `services.maubot.pythonPackages` to a list of python3 packages to make available for Maubot plugins.
 5. Optionally, set `services.maubot.plugins` to a list of Maubot plugins (full list available at <https://plugins.maubot.xyz/>):
+
    ```nix
    {
      services.maubot.plugins = with config.services.maubot.package.plugins; [
@@ -66,6 +69,7 @@
      ];
    }
    ```
+
 6. Start Maubot at least once before doing the following steps (it's necessary to generate the initial config).
 7. If your PostgreSQL connection requires a password, add `database: postgresql://user:password@localhost/maubot` to `/var/lib/maubot/config.yaml`.
    This overrides the Nix-provided config.
@@ -86,5 +90,6 @@
            url: https://matrix.example.org
            secret: your-very-secret-key
    ```
+
 10. Restart Maubot after editing `/var/lib/maubot/config.yaml`, and Maubot will be available at `https://matrix.example.org/_matrix/maubot`.
     If you want to use the `mbc` CLI, it's available using the `maubot` package (`nix-shell -p maubot`).

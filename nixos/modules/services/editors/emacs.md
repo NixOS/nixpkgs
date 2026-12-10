@@ -131,10 +131,12 @@ emacsWithPackages (
 The result of this configuration will be an {command}`emacs` command which launches Emacs with all of your chosen packages in the {var}`load-path`.
 
 You can check that it works by executing this in a terminal:
+
 ```ShellSession
 $ nix-build emacs.nix
 $ ./result/bin/emacs -q
 ```
+
 and then typing `M-x package-initialize`.
 Check that you can use all the packages you want in this Emacs instance.
 For example, try switching to the zerodark theme through `M-x load-theme <RET> zerodark <RET> y`.
@@ -240,6 +242,7 @@ NixOS provides an optional {command}`systemd` service which launches [Emacs daem
 ### Enabling the Service {#module-services-emacs-enabling}
 
 To install and enable the {command}`systemd` user service for Emacs daemon, add the following to your {file}`configuration.nix`:
+
 ```nix
 { services.emacs.enable = true; }
 ```
@@ -249,11 +252,13 @@ The {var}`services.emacs.package` option allows a custom derivation to be used, 
 Ensure that the Emacs server is enabled for your user's Emacs configuration, either by customizing the {var}`server-mode` variable, or by adding `(server-start)` to {file}`~/.emacs.d/init.el`.
 
 To start the daemon, execute the following:
+
 ```ShellSession
 $ nixos-rebuild switch  # to activate the new configuration.nix
 $ systemctl --user daemon-reload        # to force systemd reload
 $ systemctl --user start emacs.service  # to start the Emacs daemon
 ```
+
 The server should now be ready to serve Emacs clients.
 
 ### Starting the client {#module-services-emacs-starting-client}
@@ -261,6 +266,7 @@ The server should now be ready to serve Emacs clients.
 Ensure that the Emacs server is enabled, either by customizing the {var}`server-mode` variable, or by adding `(server-start)` to {file}`~/.emacs`.
 
 To connect to the Emacs daemon, run one of the following:
+
 ```
 emacsclient FILENAME
 emacsclient --create-frame  # opens a new frame (window)
@@ -277,6 +283,7 @@ Any setting of {var}`EDITOR` in the shell config files will override {var}`servi
 To make sure {var}`EDITOR` refers to the Emacs wrapper script, remove any existing {var}`EDITOR` assignment from {file}`.profile`, {file}`.bashrc`, {file}`.zshenv` or any other shell config file.
 
 If you have formed certain bad habits when editing files, these can be corrected with a shell alias to the wrapper script:
+
 ```
 alias vi=$EDITOR
 ```
@@ -285,6 +292,7 @@ alias vi=$EDITOR
 
 In general, {command}`systemd` user services are globally enabled by symlinks in {file}`/etc/systemd/user`.
 In the case where Emacs daemon is not wanted for all users, it is possible to install the service but not globally enable it:
+
 ```nix
 {
   services.emacs.enable = false;
@@ -293,9 +301,11 @@ In the case where Emacs daemon is not wanted for all users, it is possible to in
 ```
 
 To enable the {command}`systemd` user service for just the currently logged in user, run:
+
 ```
 systemctl --user enable emacs
 ```
+
 This will add the symlink {file}`~/.config/systemd/user/emacs.service`.
 
 ## Configuring Emacs {#module-services-emacs-configuring}

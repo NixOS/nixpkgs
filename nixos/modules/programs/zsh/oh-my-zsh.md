@@ -6,6 +6,7 @@
 
 The module uses the `oh-my-zsh` package with all available features.
 The initial setup using Nix expressions is fairly similar to the configuration format of `oh-my-zsh`.
+
 ```nix
 {
   programs.zsh.ohMyZsh = {
@@ -19,6 +20,7 @@ The initial setup using Nix expressions is fairly similar to the configuration f
   };
 }
 ```
+
 For a detailed explanation of these arguments please refer to the
 [`oh-my-zsh` docs](https://github.com/robbyrussell/oh-my-zsh/wiki).
 
@@ -31,6 +33,7 @@ Sometimes third-party or custom scripts such as a modified theme may be needed.
 environment variable for this which points to a directory with additional scripts.
 
 The module can do this as well:
+
 ```nix
 { programs.zsh.ohMyZsh.custom = "~/path/to/custom/scripts"; }
 ```
@@ -42,6 +45,7 @@ One of them is [nix-zsh-completions](https://github.com/spwhitt/nix-zsh-completi
 which bundles completion scripts and a plugin for `oh-my-zsh`.
 
 Rather than using a single mutable path for `ZSH_CUSTOM`, it's also possible to generate this path from a list of Nix packages:
+
 ```nix
 { pkgs, ... }:
 {
@@ -51,6 +55,7 @@ Rather than using a single mutable path for `ZSH_CUSTOM`, it's also possible to 
   ];
 }
 ```
+
 Internally a single store path will be created using `buildEnv`.
 Please refer to the docs of
 [`buildEnv`](https://nixos.org/nixpkgs/manual/#sec-building-environment)
@@ -72,6 +77,7 @@ If third-party customizations (e.g. new themes) are supposed to be added to `oh-
     [upstream repo.](https://github.com/robbyrussell/oh-my-zsh/tree/91b771914bc7c43dd7c7a43b586c5de2c225ceb7/plugins)
 
 A derivation for `oh-my-zsh` may look like this:
+
 ```nix
 { stdenv, fetchFromGitHub }:
 

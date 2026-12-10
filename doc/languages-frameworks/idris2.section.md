@@ -12,6 +12,7 @@ pkgs.mkShell {
   packages = [ (idris2.withPackages (p: [ p.idris2Api ])) ];
 }
 ```
+
 or, alternatively if Nix is used to build the Idris2 project:
 
 ```nix
@@ -40,7 +41,9 @@ pkgs.mkShell {
   '';
 }
 ```
+
 The following snippet will allow the Idris2 to run `idris2 --install` successfully:
+
 ```nix
 {
   pkgs ? import <nixpkgs> { },
@@ -65,6 +68,7 @@ The `executable` property is a derivation and the `library` property is a functi
 Source code need not be included unless you are aiming to use IDE or LSP features that are able to jump to definitions within an editor.
 
 A simple example of a fully packaged library would be the [`LSP-lib`](https://github.com/idris-community/LSP-lib) found in the `idris-community` GitHub organization.
+
 ```nix
 { fetchFromGitHub, idris2Packages }:
 let
@@ -85,6 +89,7 @@ lspLibPkg.library { withSource = true; }
 The above results in a derivation with the installed library results (with source code).
 
 A slightly more involved example of a fully packaged executable would be the [`idris2-lsp`](https://github.com/idris-community/idris2-lsp) which is an Idris2 language server that uses the `LSP-lib` found above.
+
 ```nix
 {
   callPackage,

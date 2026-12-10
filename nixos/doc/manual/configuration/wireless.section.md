@@ -74,6 +74,7 @@ network={
 
 Other wpa_supplicant configuration can be set using the {option}`extraConfig` option, either globally or per-network.
 For example:
+
 ```
 {
   networking.wireless.extraConfig = ''
@@ -133,6 +134,7 @@ It can be useful to add a new network without rebuilding the NixOS configuration
 Setting [](#opt-networking.wireless.userControlled) to `true` will allow users of the `wpa_supplicant` group to configure wpa_supplicant imperatively.
 
 For example, using `wpa_cli` you can add a new network and connect to it as:
+
 ```console
 # wpa_cli
 Selected interface 'wlan0'
@@ -154,13 +156,17 @@ To make them persistent, the option [](#opt-networking.wireless.allowAuxiliaryIm
 
 ::: {.note}
 Remember that after manually editing `imperative.conf` the wpa_supplicant daemon needs to be restarted:
+
 ```console
 # systemctl restart wpa_supplicant.service
 ```
+
 or
+
 ```console
 # systemctl restart wpa_supplicant-<interface>.service
 ```
+
 if [](#opt-networking.wireless.interfaces) has been set.
 :::
 
@@ -191,11 +197,13 @@ Certificates and other files supplied here need to be readable by the `wpa_suppl
 
 With [](#opt-networking.wireless.pkcs11.enable), the default tpm2-pkcs11 database directory `/etc/tpm2_pkcs11` is available inside the sandbox.
 A database in another location must be added explicitly:
+
 ```nix
 { systemd.services.wpa_supplicant.serviceConfig.BindPaths = [ "/var/lib/tpm2_pkcs11" ]; }
 ```
 
 If your network authentication protocol requires other access that cannot be granted explicitly, you may have to disable security hardening with
+
 ```nix
 { networking.wireless.enableHardening = false; }
 ```

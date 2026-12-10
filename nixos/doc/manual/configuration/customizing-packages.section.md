@@ -38,6 +38,7 @@ Examples include:
 - [`python312Packages.requests`](https://search.nixos.org/packages?query=python312Packages.requests)
 
 You can use them like this:
+
 ```nix
 {
   environment.systemPackages = with pkgs; [

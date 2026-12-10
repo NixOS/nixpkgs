@@ -136,6 +136,7 @@ The change gets submitted like this:
 - When running `./pkgs/os-specific/linux/kernel/update.sh`, new kernel majors get discovered automatically.
 - Prepare all Nix expressions for the new kernel
   - Instantiate the new kernel in `pkgs/top-level/linux-kernels.nix` in the `kernels`-section.
+
     ```nix
     {
       linux_X_Y = callPackage ../os-specific/linux/kernel/mainline.nix {
@@ -146,12 +147,15 @@ The change gets submitted like this:
       };
     }
     ```
+
   - Instantiate the package-set in `vanillaPackages`:
+
     ```nix
     {
       linux_X_Y = recurseIntoAttrs (packagesFor kernels.linux_X_Y);
     }
     ```
+
   - Update `linux_latest` to the new attribute.
 - __SQUASH__ the changes into the `linux: init at …` commit.
 

@@ -16,6 +16,7 @@ You'll need to create a DNS subdomain for each of those.
 The current convention is to name your MUC endpoint `conference.example.org` and your HTTP upload domain `upload.example.org`.
 
 A good configuration to start with, including a [Multi User Chat (MUC)](https://xmpp.org/extensions/xep-0045.html) endpoint as well as a [HTTP File Upload](https://xmpp.org/extensions/xep-0363.html) endpoint will look like this:
+
 ```nix
 {
   services.prosody = {
@@ -43,6 +44,7 @@ As you can see in the code snippet from the [previous section](#module-services-
 We can generate such a certificate by leveraging the ACME [extraDomainNames](#opt-security.acme.certs._name_.extraDomainNames) module option.
 
 Provided the setup detailed in the previous section, you'll need the following acme configuration to generate a TLS certificate for the three endpoints:
+
 ```nix
 {
   security.acme = {

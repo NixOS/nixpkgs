@@ -225,6 +225,7 @@ This makes `broken` strictly more powerful than `meta.badPlatforms`.
 However `meta.availableOn` currently examines only `meta.platforms` and `meta.badPlatforms`, so `meta.broken` does not influence the default values for optional dependencies.
 
 Underneath, `meta.broken = true;` is the same as
+
 ```nix
 {
   meta.problems.broken.message = "This package is broken.";

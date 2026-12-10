@@ -10,6 +10,7 @@ The back-end consists of a module that is loaded into the language runtime (call
 
 To use it, you will need to enable the agent and the probe on your server.
 The exact method will depend on the way you use PHP but here is an example of NixOS configuration for PHP-FPM:
+
 ```nix
 let
   php = pkgs.php.withExtensions ({ enabled, all }: enabled ++ (with all; [ blackfire ]));

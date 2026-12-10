@@ -60,6 +60,7 @@ This section describes how changes can be proposed with a pull request (PR).
    - If you're using NixOS, the commit of your NixOS installation, available with `nixos-version --revision`.
 
    You can use this commit instead of `upstream/master` in the above command:
+
    ```bash
    # Here, b9c03fbb is an example commit from nixpkgs-unstable
    git switch --create update-hello b9c03fbb
@@ -80,11 +81,13 @@ This section describes how changes can be proposed with a pull request (PR).
    You can view your commits with `git log`.
 
 5. Push your commits to your fork of Nixpkgs:
+
    ```
    git push --set-upstream origin HEAD
    ```
 
    The above command will output a link to directly do the next step:
+
    ```
    remote: Create a pull request for 'update-hello' on GitHub by visiting:
    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
@@ -104,6 +107,7 @@ This section describes how changes can be proposed with a pull request (PR).
    See [the ofborg Readme](https://github.com/NixOS/ofborg#readme) for more details.
 
    - To add new commits, repeat steps 3-4 and push the result:
+
      ```
      git push
      ```
@@ -111,6 +115,7 @@ This section describes how changes can be proposed with a pull request (PR).
    - To change existing commits, [rewrite the Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
      Useful Git commands for this are `git commit --patch --amend` and `git rebase --interactive`.
      With a rewritten history you need to force-push the commits:
+
      ```
      git push --force-with-lease
      ```
@@ -401,6 +406,7 @@ This is implemented using GitHub workflows [here](.github/workflows/periodic-mer
 > Hydra builds should not be used as a testing platform.
 
 Here is a Git history diagram showing the flow of commits between the three branches:
+
 ```mermaid
 %%{init: {
     'theme': 'base',
@@ -494,6 +500,7 @@ See [this section][staging] for how such changes propagate between the branches.
 
 Only changes to *supported* releases may be accepted.
 The oldest supported release (`YYMM`) can be found using
+
 ```
 nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
 ```
@@ -609,6 +616,7 @@ For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPack
 CI [enforces](./.github/workflows/lint.yml) all Nix files to be formatted using the [official Nix formatter](https://github.com/NixOS/nixfmt).
 
 You can ensure this locally using either of these commands:
+
 ```
 nix fmt
 nix develop --command treefmt

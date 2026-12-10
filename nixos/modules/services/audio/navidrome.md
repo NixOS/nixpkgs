@@ -5,6 +5,7 @@
 ## Basic usage {#module-services-navidrome-basic-usage}
 
 A minimal configuration with an existing music directory looks like this:
+
 ```nix
 {
   services.navidrome = {
@@ -37,6 +38,7 @@ Navidrome supports externally created [plugins](https://www.navidrome.org/docs/u
 Some of these already exist in Nixpkgs and builders exist for Rust (`pkgs.buildNavidromeRustPlugin`) and Go (`pkgs.buildNavidromeGoPlugin`).
 Plugins are compiled to WASM so you must reference them using `pkgsCross` instead of directly from `pkgs`, like so: `pkgs.pkgsCross.wasi32.navidromePlugins.<name>`.
 An example of adding plugins to a Navidrome configuration is as follows:
+
 ```nix
 {
   services.navidrome = {

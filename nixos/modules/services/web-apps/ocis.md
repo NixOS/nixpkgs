@@ -18,6 +18,7 @@ It is recommended to familiarize yourself with upstream's available configuratio
 - [Basic Setup](https://owncloud.dev/ocis/deployment/basic-remote-setup/)
 
 A very basic configuration may look like this:
+
 ```
 { pkgs, ... }:
 {

@@ -142,6 +142,7 @@ phases="${preConfigurePhases[*]:-} configurePhase ${preBuildPhases[*]:-} buildPh
 ```
 
 Use this command to run all install phases:
+
 ```bash
 phases="${preInstallPhases[*]:-} installPhase ${preFixupPhases[*]:-} fixupPhase installCheckPhase" genericBuild
 ```
@@ -237,6 +238,7 @@ These dependencies are only injected when [`doCheck`](#var-stdenv-doCheck) is se
 #### Example {#ssec-stdenv-dependencies-overview-example}
 
 Consider for example this simplified derivation for `solo5`, a sandboxing tool:
+
 ```nix
 stdenv.mkDerivation (finalAttrs: {
   pname = "solo5";
@@ -1412,6 +1414,7 @@ To use this, add `removeReferencesTo` to `nativeBuildInputs`.
 
 As `remove-references-to` is an actual executable and not a shell function, it can be used with `find`.
 Example removing all references to the compiler in the output:
+
 ```nix
 {
   postInstall = ''

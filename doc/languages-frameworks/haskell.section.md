@@ -618,6 +618,7 @@ pkgs.haskell-language-server.override {
   ];
 }
 ```
+
 Where all strings `version` are allowed such that `haskell.packages.ghc${version}` is an existing package set.
 
 When you run `haskell-language-server-wrapper` it will detect the GHC version used by the project you are working on (by asking e.g. cabal or stack) and pick the appropriate versioned binary from your path.

@@ -19,6 +19,7 @@ For the last two, you can easily create a local database by setting
 to `true`, Nextcloud will automatically be configured to connect to it through socket.
 
 A very basic configuration may look like this:
+
 ```nix
 { pkgs, ... }:
 {
@@ -235,6 +236,7 @@ After that, the versioning-warning in the `nextcloud`-module should be updated t
 If major-releases will be abandoned by upstream, we should check first if those are needed in NixOS for a safe upgrade-path before removing those.
 In that case we should keep those packages, but mark them as insecure in an expression like this (in
 `<nixpkgs/pkgs/servers/nextcloud/default.nix>`):
+
 ```nix
 # ...
 {

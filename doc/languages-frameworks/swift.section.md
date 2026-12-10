@@ -258,6 +258,7 @@ Add the appropriate package to `buildInputs`.
 If you need to manually specify the path for a package because it or its build system invokes `swiftc` directly:
 
 ### `open-apple-macros` {#ssec-swift-macros-open-apple-macros}
+
 ```nix
 {
   buildPhase = ''
@@ -273,6 +274,7 @@ If you need to manually specify the path for a package because it or its build s
 ```
 
 ### `darwin.xcode-macros` {#ssec-swift-macros-xcode-macros}
+
 ```nix
 {
   # For `darwin.xcode-macros`

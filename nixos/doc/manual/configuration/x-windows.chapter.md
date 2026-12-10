@@ -100,6 +100,7 @@ Every display manager in NixOS supports auto-login, here is an example using lig
 
 It is possible to avoid a display manager entirely and starting the X server manually from a virtual terminal.
 Add to your configuration:
+
 ```nix
 {
   services.xserver.displayManager.startx = {
@@ -108,10 +109,12 @@ Add to your configuration:
   };
 }
 ```
+
 then you can start the X server with the `startx` command.
 
 The second option will generate a base `xinitrc` script that will run your window manager and set up the systemd user session.
 You can extend the script using the [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) option, for example:
+
 ```nix
 {
   services.xserver.displayManager.startx = {
@@ -124,14 +127,18 @@ You can extend the script using the [extraCommands](#opt-services.xserver.displa
   };
 }
 ```
+
 or, alternatively, you can write your own from scratch in `~/.xinitrc`.
 
 In this case, remember you're responsible for starting the window manager, for example:
+
 ```shell
 sxhkd &
 bspwm &
 ```
+
 and if you have enabled some systemd user service, you will probably want to also add these lines too:
+
 ```shell
 # import required env variables from the current shell
 systemctl --user import-environment DISPLAY XDG_SESSION_ID

@@ -5,6 +5,7 @@
 ## Basic usage {#module-services-discourse-basic-usage}
 
 A minimal configuration using Let's Encrypt for TLS certificates looks like this:
+
 ```nix
 {
   services.discourse = {
@@ -130,6 +131,7 @@ Empty parameters can be defined by setting them to `null`.
 ### Example {#module-services-discourse-settings-example}
 
 The following example sets the title and description of the Discourse instance and enables GitHub login in the site settings, and changes a few request limits in the backend settings:
+
 ```nix
 {
   services.discourse = {
@@ -187,6 +189,7 @@ A plugin's Ruby dependencies are listed in its {file}`plugin.rb` file as functio
 To construct the corresponding {file}`Gemfile` manually, run {command}`bundle init`, then add the `gem` lines to it verbatim.
 
 Much of the packaging can be done automatically by the {file}`nixpkgs/pkgs/servers/web-apps/discourse/update.py` script - just add the plugin to the `plugins` list in the `update_plugins` function and run the script:
+
 ```bash
 ./update.py update-plugins
 ```

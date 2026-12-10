@@ -1201,6 +1201,7 @@ Reviewing process:
     ```ShellSession
     $ nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
     ```
+
 - Run every binary.
 
 Sample template for a package update review is provided below.

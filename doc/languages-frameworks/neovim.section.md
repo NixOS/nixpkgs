@@ -36,6 +36,7 @@ neovim.override {
   };
 }
 ```
+
 `myVimPackage` is an arbitrary name for the generated package.
 You can choose any name you like.
 
@@ -123,6 +124,7 @@ wrapNeovimUnstable neovim-unwrapped {
 
 You can explore the configuration with `nix repl` to discover these options and override them.
 For instance:
+
 ```nix
 neovim.override {
   autowrapRuntimeDeps = false;
@@ -164,11 +166,13 @@ This means several Neovim plugins are first packaged as nixpkgs [lua packages](#
 This conversion is necessary because Neovim expects lua folders to be top-level while LuaRocks installs them in various subfolders by default.
 
 For instance:
+
 ```nix
 {
   rtp-nvim = neovimUtils.buildNeovimPlugin { luaAttr = luaPackages.rtp-nvim; };
 }
 ```
+
 To update these packages, you should use the lua updater rather than vim's.
 
 To add a lua package to the `vimPlugins` set, add it to the `luarocksPackageNames` list in [luaPackagePlugins.nix](https://github.com/nixos/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix).
@@ -380,6 +384,7 @@ To only check a specific module, add it manually to the plugin definition [overr
   };
 }
 ```
+
 Some plugins will have lua modules that require a user configuration to function properly or can contain optional lua modules that we don't want to test by requiring.
 We can skip specific modules using `nvimSkipModules`.
 Similar to `nvimRequireCheck`, it accepts a list of strings.
@@ -402,6 +407,7 @@ In rare cases, we might not want to actually test loading lua modules for a plug
 In those cases, we can disable `neovimRequireCheck` with `doCheck = false;`.
 
 This can be manually added through plugin definition overrides in the [overrides.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/overrides.nix).
+
 ```nix
 {
   vim-test = super.vim-test.overrideAttrs {

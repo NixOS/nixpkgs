@@ -9,11 +9,13 @@ However, we can tell Nix explicitly what the previous build state was, by repres
 This allows the passed build state to be used for an incremental build.
 
 To change a normal derivation to a checkpoint-based build, these steps must be taken:
+
   ```nix
   {
     checkpointArtifacts = (pkgs.checkpointBuildTools.prepareCheckpointBuild pkgs.virtualbox);
   }
   ```
+
   ```nix
   {
     changedVBox = pkgs.virtualbox.overrideAttrs (old: {
@@ -21,10 +23,12 @@ To change a normal derivation to a checkpoint-based build, these steps must be t
     });
   }
   ```
+
   - use `mkCheckpointBuild changedVBox checkpointArtifacts`
   - enjoy shorter build times
 
 ## Example {#sec-checkpoint-build-example}
+
 ```nix
 {
   pkgs ? import <nixpkgs> { },
