@@ -309,11 +309,11 @@
     "vendorHash": "sha256-kPx/SicGbmkAu7L11WgWK3PO8M2AkUP4sdUCHOwdKbY="
   },
   "digitalocean_digitalocean": {
-    "hash": "sha256-xaxFFLK64bMnRyKONWEPwO5omv9L5+ocS3JRkrtUuvU=",
+    "hash": "sha256-bUuILOgQGXPyrO4mo8JRt6XgzbCCg4KPT4FQFHYaKBs=",
     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
     "owner": "digitalocean",
     "repo": "terraform-provider-digitalocean",
-    "rev": "v2.109.0",
+    "rev": "v2.111.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
