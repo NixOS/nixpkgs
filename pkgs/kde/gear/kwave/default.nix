@@ -15,6 +15,7 @@
   libpulseaudio,
   libsamplerate,
   libvorbis,
+  taglib,
 }:
 mkKdeDerivation {
   pname = "kwave";
@@ -34,5 +35,6 @@ mkKdeDerivation {
     libpulseaudio
     libsamplerate
     libvorbis
+    taglib
   ];
 }
