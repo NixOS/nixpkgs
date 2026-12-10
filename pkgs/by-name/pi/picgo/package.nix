@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  nodejs_22,
+  nodejs,
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -10,7 +10,6 @@
   makeWrapper,
   copyDesktopItems,
   makeDesktopItem,
-  writableTmpDirAsHomeHook,
   nix-update-script,
 }:
 let
@@ -18,49 +17,42 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "picgo";
-  version = "3.0.3";
+  version = "3.0.5";
+
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Molunerfinn";
     repo = "PicGo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jbmhufj7GwwpSrYiO54SSD3gz0sOjiKIMffSlspyyUY=";
+    hash = "sha256-8n3Xg6ddFBeBPBfpAHMp7NmuV62utHRf9DLU53d0VE4=";
   };
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) version src;
+    inherit (finalAttrs) pname version src;
     inherit pnpm;
-    pname = "picgo";
-    hash = "sha256-x7q1vqWGzSLjy92lCyyGF4AGBlEu3FiINTLvakpVTH0=";
-    fetcherVersion = 3; # lockfileVersion 9.0 corresponds to fetcherVersion 3
+    hash = "sha256-Lh4Goa7zeV53UqvA2a4hrrnHaJ2LxWt+G7+K/YsMDdo=";
+    fetcherVersion = 5;
   };
 
   nativeBuildInputs = [
-    nodejs_22
+    nodejs
     pnpm
     pnpmConfigHook
     makeWrapper
     copyDesktopItems
-    writableTmpDirAsHomeHook
   ];
-
-  env = {
-    NODE_ENV = "development";
-  };
-
-  postPatch = ''
-    # Maximizing a hidden BrowserWindow makes it visible on Linux. Defer restoring
-    # the maximized state until the main window is explicitly shown.
-    # https://github.com/Molunerfinn/PicGo/blob/4676326eb88d087432989366d71e61e17a039e98/src/main/apis/app/window/windowList.ts#L83-L94
-    substituteInPlace src/main/apis/app/window/windowList.ts \
-      --replace-fail "      window.maximize()" \
-        "      window.once('show', () => window.maximize())"
-  '';
 
   buildPhase = ''
     runHook preBuild
 
     pnpm run build
+
+    # Reinstall production dependencies cleanly from the offline store rather than
+    # using `pnpm prune`, avoiding dangling symlinks and build-time nodejs shebangs
+    # in the runtime closure.
+    rm -rf node_modules
+    CI=true pnpm install --offline --frozen-lockfile --ignore-scripts --prod
 
     runHook postBuild
   '';
@@ -139,11 +131,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Simple tool for uploading pictures";
     longDescription = ''
-      PicGo is a simple & beautiful tool for uploading pictures built by `electron-vue`.
+      PicGo is a simple & beautiful tool for uploading pictures.
       It supports uploading images to various cloud storage services and clipboard management.
       The application features a plugin system for extending functionality.
     '';
     homepage = "https://picgo.app";
+    changelog = "https://github.com/Molunerfinn/PicGo/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
     mainProgram = "picgo";
