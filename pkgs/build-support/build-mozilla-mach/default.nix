@@ -114,6 +114,7 @@ in
   pkgsBuildBuild,
 
   # Darwin
+  apple-sdk_15,
   apple-sdk_26,
   cups,
   rsync, # used when preparing .app directory
@@ -612,7 +613,7 @@ buildStdenv.mkDerivation {
     zip
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    apple-sdk_26
+    (if lib.versionAtLeast version "145" then apple-sdk_26 else apple-sdk_15)
     cups
   ]
   ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (
