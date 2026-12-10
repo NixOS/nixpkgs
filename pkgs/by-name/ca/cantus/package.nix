@@ -1,49 +1,72 @@
 {
-  fetchFromGitHub,
   lib,
+  fetchFromGitHub,
   rustPlatform,
-  pkg-config,
   autoPatchelfHook,
-  stdenv,
-  wayland,
-  vulkan-loader,
+  aws-lc,
+  cacert,
+  dav1d,
   libxkbcommon,
+  makeBinaryWrapper,
   nix-update-script,
+  pipewire,
+  pkg-config,
+  vulkan-loader,
+  wayland,
+  wireplumber,
+  xdg-utils,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cantus";
-  version = "0.6.8";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "CodedNil";
-    repo = "cantus";
+    repo = "isthmus";
     tag = finalAttrs.version;
-    hash = "sha256-TRqWhoRlinNzLdxODs4bR5IgJR6ELKs4SOOpvtoFNFA=";
+    hash = "sha256-kfSeD/N/ANBBuUpQkhYfT5kNMzNMBc9jLHvKGnzInag=";
   };
 
-  cargoHash = "sha256-YUXEgeZn0UXh34RnCaqLhhK0QSPz3Y8XJuR2oMa4rIU=";
+  cargoHash = "sha256-A03D6tmb0VvmP/f9m62UjEk2d6KkmE67C/1X9RYrLpk=";
+  buildAndTestSubdir = "crates/cantus";
 
   nativeBuildInputs = [
-    pkg-config
     autoPatchelfHook
+    makeBinaryWrapper
+    pkg-config
   ];
 
-  runtimeDependencies = [
+  nativeCheckInputs = [ cacert ];
+
+  buildInputs = [
+    aws-lc
+    dav1d
     libxkbcommon
-    vulkan-loader
     wayland
   ];
 
-  buildInputs = [
-    stdenv.cc.cc.lib
-  ];
+  runtimeDependencies = [ vulkan-loader ];
+
+  postInstall = ''
+    wrapProgram "$out/bin/cantus" --prefix PATH : "${
+      lib.makeBinPath [
+        pipewire
+        wireplumber
+        xdg-utils
+      ]
+    }"
+  '';
 
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Beautiful interactive music widget for Wayland";
-    homepage = "https://github.com/CodedNil/cantus";
-    license = lib.licenses.mit;
+    description = "Interactive music widget for Wayland";
+    homepage = "https://github.com/CodedNil/isthmus/tree/main/crates/cantus";
+    license = with lib.licenses; [ gpl3Plus ];
+    sourceProvenance = with lib.sourceTypes; [
+      binaryBytecode
+      fromSource
+    ];
     mainProgram = "cantus";
     maintainers = with lib.maintainers; [ CodedNil ];
     platforms = lib.platforms.linux;
