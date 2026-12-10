@@ -9,12 +9,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pixinsight";
-  version = "1.9.6-20261119";
+  version = "1.9.6-20261207";
 
   src = requireFile {
     name = "PI-linux-x64-gpu-${finalAttrs.version}-c.tar.xz";
     url = "http://pixinsight.com";
-    hash = "sha256-ObpOms9uXwyC2ANZADEZ6kCWoHdgySfwkqdAUwTmmOA=";
+    hash = "sha256-QFJloNE3LIgO372AxmCXYtxldXsT7ULR/pbtRrkuu1w=";
   };
 
   nativeBuildInputs = [
