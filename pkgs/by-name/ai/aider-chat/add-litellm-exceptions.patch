@@ -1,14 +1,6 @@
 --- a/aider/exceptions.py
 +++ b/aider/exceptions.py
-@@ -20,6 +20,7 @@
-         "The API provider is not able to authenticate you. Check your API key.",
-     ),
-     ExInfo("AzureOpenAIError", True, None),
-+    ExInfo("BadGatewayError", True, None),
-     ExInfo("BadRequestError", False, None),
-     ExInfo("BudgetExceededError", True, None),
-     ExInfo(
-@@ -27,10 +28,18 @@
+@@ -28,11 +28,17 @@
          True,
          "The API provider has refused the request due to a safety policy about the content.",
      ),
@@ -16,8 +8,7 @@
 +    ExInfo("CallerCredentialRateLimitError", True, None),
      ExInfo("ContextWindowExceededError", False, None),  # special case handled in base_coder
 +    ExInfo("DocumentFetchError", False, None),
-+    ExInfo("ErrorEventError", False, None),
-+    ExInfo("ImageFetchError", False, None),
+     ExInfo("ImageFetchError", False, None),
      ExInfo("InternalServerError", True, "The API provider's servers are down or overloaded."),
      ExInfo("InvalidRequestError", True, None),
      ExInfo("JSONSchemaValidationError", True, None),
@@ -25,14 +16,13 @@
 +    ExInfo("MissingMessageRoleError", False, None),
 +    ExInfo("ModelNotMappedError", False, None),
      ExInfo("NotFoundError", False, None),
-     ExInfo("OpenAIError", True, None),
      ExInfo(
-@@ -38,9 +47,13 @@
+         "PermissionDeniedError",
+@@ -45,15 +51,21 @@
          True,
          "The API provider has rate limited you. Try again later or check your quotas.",
      ),
 +    ExInfo("PaymentRequiredError", False, None),
-+    ExInfo("PermissionDeniedError", False, None),
 +    ExInfo("RequestOverDeploymentTpmError", True, None),
      ExInfo("RouterRateLimitError", True, None),
      ExInfo("ServiceUnavailableError", True, "The API provider's servers are down or overloaded."),
@@ -41,10 +31,12 @@
      ExInfo("UnsupportedParamsError", True, None),
      ExInfo(
          "Timeout",
-@@ -105,3 +118,6 @@
-             # Fall through to default APIError handling if not the specific credits error
- 
-         return self.exceptions.get(ex.__class__, ExInfo(None, None, None))
+         True,
+         "The API provider timed out without returning a response. They may be down or overloaded.",
+     ),
 +    ExInfo("ValidationError", False, None),
 +    ExInfo("VectorStoreSearchError", False, None),
 +    ExInfo("ZoneInfoNotFoundError", False, None),
+ ]
+ 
+ 

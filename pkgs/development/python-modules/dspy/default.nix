@@ -112,6 +112,9 @@ buildPythonPackage (finalAttrs: {
     "test_streamify_yields_expected_response_chunks"
     "test_streaming_response_yields_expected_response_chunks"
     "test_text_lms_can_be_queried"
+    # litellm 1.113 adds a `refusal` field to responses; this test asserts on
+    # the exact key set of the dependency response, not on dspy behaviour.
+    "test_logprobs_included_when_requested"
 
     # mocked response has no content
     "test_retry_made_on_system_errors"
