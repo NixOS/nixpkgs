@@ -5,6 +5,7 @@
   fetchFromGitHub,
   installShellFiles,
   buildPackages,
+  fetchpatch2,
 }:
 
 buildGoModule (finalAttrs: {
@@ -18,7 +19,21 @@ buildGoModule (finalAttrs: {
     hash = "sha256-1gp6OfFe3wxuZD1NgDTJnoAktfIX/ohMJ8u+gOTL9T8=";
   };
 
-  vendorHash = "sha256-J9PdbngHNgnhv+s53/E5hY41Cn9BQzv1jAAO33+8rTA=";
+  vendorHash = "sha256-WgRhuAUXEwjOKlfjUQTIch+UJQ/bXS8rvXrA5eL3O28=";
+
+  overrideModAttrs = {
+    postBuild = ''
+      patch -p1 < ${
+        fetchpatch2 {
+          url = "https://github.com/c-tonneslan/mango/commit/ed7b1494e457c0c5e3d99e0630b519b42d6a45dd.patch?full_index=1";
+          name = "mango-use-SOURCE_DATE_EPOCH.patch";
+          hash = "sha256-CwhfwXaw7LYxEPh4VNs+6Qm8CV1JLKKIwbAOdsYo+xI=";
+          extraPrefix = "vendor/github.com/muesli/mango/";
+          stripLen = 1;
+        }
+      }
+    '';
+  };
 
   ldflags = [
     "-s"
