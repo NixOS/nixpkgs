@@ -9235,6 +9235,12 @@
     githubId = 159288204;
     name = "evey";
   };
+  evilboi123 = {
+    name = "Alif Husaini";
+    github = "EvilBoi123";
+    githubId = 102599991;
+    email = "muhammadalif3003@gmail.com";
+  };
   evilbulgarian = {
     email = "vladi@aresgate.net";
     github = "evilbulgarian";
