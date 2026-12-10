@@ -8445,6 +8445,12 @@
     githubId = 8173116;
     name = "Dean Eckert";
   };
+  Efon845939 = {
+    email = "proturkgamerefe@gmail.com";
+    github = "Efon845939";
+    githubId = 190920931;
+    name = "Efe Küçükvardar";
+  };
   ehegnes = {
     email = "eric.hegnes@gmail.com";
     github = "ehegnes";
