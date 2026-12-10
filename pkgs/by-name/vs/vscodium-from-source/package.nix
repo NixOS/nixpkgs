@@ -507,7 +507,7 @@ stdenv.mkDerivation (
       cp -R -T "VSCode-linux-${vsBuildArch}/resources" "$out/share/vscodium/resources"
       mkdir -p "$out/bin"
       cat > "$out/bin/codium" <<'VSCODIUM_EOF'
-      #!/bin/sh
+      #!${stdenv.shell}
     ''
     # ELECTRON_RUN_AS_NODE runs Electron as plain node, so the CLI (out/cli.js)
     # can parse the arguments and then re-exec Electron for the GUI (cli.ts
@@ -517,8 +517,8 @@ stdenv.mkDerivation (
       exec ${electron}/bin/electron "${placeholder "out"}/share/vscodium/resources/app/out/cli.js" "$@"
       VSCODIUM_EOF
       chmod +x "$out/bin/codium"
-      patchShebangs "$out/bin"
       mkdir -p "$web"
+      patchShebangs "vscode-reh-web-linux-${vsBuildArch}/bin"
       cp -R -T "vscode-reh-web-linux-${vsBuildArch}" "$web"
       ln -sf "${nodejs}/bin/node" "$web/node"
       runHook postInstall
