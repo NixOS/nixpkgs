@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "aiowebdav2";
-  version = "1.0.3";
+  version = "1.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jpbede";
     repo = "aiowebdav2";
     tag = "v${version}";
-    hash = "sha256-nhQmbONNgvpjnVpRDrgMldlscmn9f/lkB+rlaY/NPpY=";
+    hash = "sha256-AyU0THuwD9yPDtQMWyA6V5iRoGQ6QJKfPPWth7eW2sM=";
   };
 
   nativeBuildInputs = [
