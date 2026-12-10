@@ -17,13 +17,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-c-s3";
   # nixpkgs-update: no auto update
-  version = "1.1.2";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
     owner = "awslabs";
     repo = "aws-c-s3";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s3oH2Z7pctiH00W2TN6WTDrTX1dLhZ/mes1JmPemIGw=";
+    hash = "sha256-p7VHV4I8EFhJn2qs0vf7H1o3SRY+gE7BfoDNXlDaKjY=";
   };
 
   nativeBuildInputs = [
