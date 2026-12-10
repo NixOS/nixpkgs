@@ -62,8 +62,8 @@ let
 in
 {
   nextcloud33 = generic {
-    version = "33.0.11";
-    hash = "sha256-MmDtP7wtJV/1tBZCfBUyBlHrfrwfpsBg6RbtkHUiEgU=";
+    version = "33.0.12";
+    hash = "sha256-J+lk9NKw5wnLN3pl4KnuN14D+5Z1IhWlkxqmvDGLHlE=";
     packages = nextcloud33Packages;
   };
 
