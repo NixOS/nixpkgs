@@ -23378,6 +23378,12 @@
     githubId = 116740;
     name = "Paweł Pacana";
   };
+  paymos-dev = {
+    email = "alex@paymos.io";
+    github = "paymos-dev";
+    githubId = 289010789;
+    name = "Alex Volkov";
+  };
   pb- = {
     email = "pbaecher@gmail.com";
     github = "pb-";
