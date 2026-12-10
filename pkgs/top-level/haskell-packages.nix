@@ -117,7 +117,11 @@ in
         bootPkgs =
           # Building with 9.2 is broken due to
           # https://gitlab.haskell.org/ghc/ghc/-/issues/21914 krank:ignore-line
-          bb.packages.ghc902Binary;
+          if pkgs.lib.meta.availableOn stdenv.buildPlatform bb.compiler.ghc902Bootstrap then
+            # Built from source, without a binary GHC
+            bb.packages.ghc902Bootstrap
+          else
+            bb.packages.ghc902Binary;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
