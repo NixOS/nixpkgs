@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Final
 
 from . import nix, tmpdir
-from .constants import EXECUTABLE
 from .models import (
     Action,
     BuildAttr,
@@ -52,7 +51,7 @@ def reexec(
         )
 
     if drv:
-        new = drv / f"bin/{EXECUTABLE}"
+        new = drv / "bin/nixos-rebuild"
         current = Path(argv[0])
         if new != current:
             logger.debug(
