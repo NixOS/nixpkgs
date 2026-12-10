@@ -10,7 +10,88 @@ let
   defaultGroup = "tuwunel";
 
   format = pkgs.formats.toml { };
-  configFile = format.generate "tuwunel.toml" cfg.settings;
+  # renamed top-level options (tuwunel 1.x) to the nested options (tuwunel 2.x, see https://matrix-construct.github.io/tuwunel/configuration/examples.html)
+  # for each item of `renames`, settings.global.${item.name} will override the default of settings.global.<${item.value}...>. If both are set to different values, there will be an error. The old options will be removed, so that there aren't both options at the same time
+  renames = {
+    address = [
+      "http"
+      "listen"
+      "address"
+    ];
+    port = [
+      "http"
+      "listen"
+      "port"
+    ];
+    unix_socket_path = [
+      "http"
+      "listen"
+      "unix_socket_path"
+    ];
+    unix_socket_perms = [
+      "http"
+      "listen"
+      "unix_socket_perms"
+    ];
+    max_request_size = [
+      "http"
+      "max_request_size"
+    ];
+    allow_encryption = [
+      "encryption"
+      "allow"
+    ];
+    allow_federation = [
+      "federation"
+      "enable"
+    ];
+    allow_registration = [
+      "registration"
+      "enable"
+    ];
+    trusted_servers = [
+      "federation"
+      "keys"
+      "trusted_servers"
+    ];
+  };
+  renamedSettings =
+    builtins.foldl'
+      (
+        state@{ settings, warnings }:
+        rename:
+        if lib.hasAttr rename.name settings.global then
+          {
+            settings = lib.updateManyAttrsByPath [
+              {
+                path = [ "global" ] ++ rename.value;
+                update = _: settings.global.${rename.name};
+              }
+              {
+                path = [
+                  "global"
+                  rename.name
+                ];
+                update = _: null;
+              }
+            ] settings;
+            warnings = warnings ++ [
+              "Option `services.matrix-tuwunel.settings.global.${rename.name}` has been moved upstream to `<...>`.global.${builtins.concatStringsSep "." rename.value}"
+            ];
+          }
+        else
+          state
+      )
+      {
+        settings = cfg.settings;
+        warnings = [ ];
+      }
+      (lib.attrsToList renames);
+
+  configFile = format.generate "tuwunel.toml" (
+    # TOML does not allow null values, so we use null to omit those fields
+    lib.filterAttrsRecursive (_: v: v != null) renamedSettings.settings
+  );
 in
 {
   meta.maintainers = with lib.maintainers; [
@@ -84,7 +165,7 @@ in
             example = "example.com";
             description = "The server_name is the name of this server. It is used as a suffix for user and room ids.";
           };
-          global.address = lib.mkOption {
+          global.http.listen.address = lib.mkOption {
             type = lib.types.nullOr (lib.types.listOf lib.types.nonEmptyStr);
             default = null;
             example = [
@@ -96,8 +177,8 @@ in
               If set to `null`, tuwunel will listen on IPv4 and IPv6 localhost.
             '';
           };
-          global.port = lib.mkOption {
-            type = lib.types.listOf lib.types.port;
+          global.http.listen.port = lib.mkOption {
+            type = lib.types.either lib.types.port (lib.types.listOf lib.types.port);
             default = [ 6167 ];
             description = ''
               The port(s) tuwunel will be running on.
@@ -106,7 +187,7 @@ in
               instance running on this port.
             '';
           };
-          global.unix_socket_path = lib.mkOption {
+          global.http.listen.unix_socket_path = lib.mkOption {
             type = lib.types.nullOr lib.types.path;
             default = null;
             description = ''
@@ -116,17 +197,17 @@ in
               be set to a group your reverse proxy is part of.
             '';
           };
-          global.unix_socket_perms = lib.mkOption {
+          global.http.listen.unix_socket_perms = lib.mkOption {
             type = lib.types.ints.positive;
             default = 660;
             description = "The default permissions (in octal) to create the UNIX socket with.";
           };
-          global.max_request_size = lib.mkOption {
+          global.http.max_request_size = lib.mkOption {
             type = lib.types.ints.positive;
             default = 20000000;
             description = "Max request size in bytes. Don't forget to also change it in the proxy.";
           };
-          global.allow_registration = lib.mkOption {
+          global.registration.enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
             description = ''
@@ -139,19 +220,19 @@ in
               is set to true, users can freely register.
             '';
           };
-          global.allow_encryption = lib.mkOption {
+          global.encryption.allow = lib.mkOption {
             type = lib.types.bool;
             default = true;
             description = "Whether new encrypted rooms can be created. Note: existing rooms will continue to work.";
           };
-          global.allow_federation = lib.mkOption {
+          global.federation.enable = lib.mkOption {
             type = lib.types.bool;
             default = true;
             description = ''
               Whether this server federates with other servers.
             '';
           };
-          global.trusted_servers = lib.mkOption {
+          global.federation.keys.trusted_servers = lib.mkOption {
             type = lib.types.listOf lib.types.nonEmptyStr;
             default = [ "matrix.org" ];
             description = ''
@@ -167,8 +248,7 @@ in
         };
       };
       default = { };
-      # TOML does not allow null values, so we use null to omit those fields
-      apply = lib.filterAttrsRecursive (_: v: v != null);
+
       description = ''
         Generates the tuwunel.toml configuration file. Refer to
         <https://matrix-construct.github.io/tuwunel/configuration.html>
@@ -192,6 +272,8 @@ in
         message = "The `services.matrix-tuwunel.stateDirectory` and `services.matrix-tuwunel.settings.global.database_path` options must match.";
       }
     ];
+
+    warnings = renamedSettings.warnings;
 
     users.users = lib.mkIf (cfg.user == defaultUser) {
       ${defaultUser} = {

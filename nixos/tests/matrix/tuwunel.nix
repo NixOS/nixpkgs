@@ -12,9 +12,9 @@ in
         enable = true;
         settings.global = {
           server_name = name;
-          address = [ "0.0.0.0" ];
-          allow_registration = true;
-          yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse = true;
+          http.listen.address = [ "0.0.0.0" ];
+          registration.enable = true;
+          registration.yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse = true;
         };
         extraEnvironment.RUST_BACKTRACE = "yes";
       };
@@ -35,6 +35,7 @@ in
         group = "conduit";
         stateDirectory = "matrix-conduit";
         settings.global = {
+          # test if legacy 1.* options are still read correctly by tuwunel 2.* and no options are doubled
           server_name = name;
           address = [ "0.0.0.0" ];
           allow_registration = true;
@@ -121,8 +122,8 @@ in
           host1.wait_for_open_port(6167)
 
     with subtest("start tuwunel on host2"):
-          host1.wait_for_unit("tuwunel.service")
-          host1.wait_for_open_port(6167)
+          host2.wait_for_unit("tuwunel.service")
+          host2.wait_for_open_port(6167)
 
     with subtest("ensure messages can be sent to servers"):
           client.succeed("do_test host1 >&2")
