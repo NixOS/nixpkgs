@@ -203,6 +203,7 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     moveToOutput "bin/h5cc" "''${!outputDev}"
     moveToOutput "bin/h5c++" "''${!outputDev}"
+    moveToOutput "bin/h5fc" "''${!outputDev}"
   '';
 
   meta = {
