@@ -1,46 +1,40 @@
 {
   lib,
   stdenv,
-  buildGoModule,
-  fetchFromGitHub,
+  mkMautrixBridge,
   libsignal-ffi,
   zlib,
-  versionCheckHook,
+  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
+  # encryption. goolm is the default upstream since December 2026; set this to
+  # false to use libolm instead.
+  withGoolm ? true,
 }:
 
 let
   cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
 in
-buildGoModule (finalAttrs: {
+mkMautrixBridge (finalAttrs: {
   pname = "mautrix-signal";
   version = "26.12";
   tag = "v0.2612.0";
+  hash = "sha256-aJYdf83/r3vX4Nmc5U6LfeZtggXzq0ohBhLOkQDTVnc=";
+  vendorHash = "sha256-/mpB28RxsxtQqOB+5PlPV4/6QLLVdIGaTIows5RL2OM=";
 
-  src = fetchFromGitHub {
-    owner = "mautrix";
-    repo = "signal";
-    inherit (finalAttrs) tag;
-    hash = "sha256-aJYdf83/r3vX4Nmc5U6LfeZtggXzq0ohBhLOkQDTVnc=";
-  };
+  inherit withGoolm;
 
-  buildInputs = [
-    stdenv.cc.cc.lib
+  buildInputs = (lib.optional withGoolm stdenv.cc.cc.lib) ++ [
     # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
     # see https://github.com/mautrix/signal/issues/401
     libsignal-ffi
     zlib
   ];
 
-  env.CGO_LDFLAGS = toString [ cppStdLib ];
-
-  vendorHash = "sha256-/mpB28RxsxtQqOB+5PlPV4/6QLLVdIGaTIows5RL2OM=";
-
-  ldflags = [
-    "-X"
-    "main.Tag=${finalAttrs.tag}"
-  ];
+  env = lib.optionalAttrs withGoolm {
+    CGO_LDFLAGS = toString [ cppStdLib ];
+  };
 
   doCheck = true;
+
   preCheck = ''
     # Needed by the tests to be able to find libstdc++
     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
@@ -50,11 +44,7 @@ buildGoModule (finalAttrs: {
     unset LD_LIBRARY_PATH
   '';
 
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
   meta = {
-    homepage = "https://github.com/mautrix/signal";
     description = "Matrix-Signal puppeting bridge";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
@@ -63,6 +53,5 @@ buildGoModule (finalAttrs: {
       SchweGELBin
       logn
     ];
-    mainProgram = "mautrix-signal";
   };
 })
