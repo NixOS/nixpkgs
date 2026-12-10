@@ -14,14 +14,14 @@ let
   src = fetchFromGitHub {
     owner = "TheEssem";
     repo = "mastodon";
-    rev = "61828a5da22bddfeaab0f70612544323946a9c56";
-    hash = "sha256-MjXD1DheYgeneh/XHCVlQ9ea0wjhe3+I/zvLePN4C3k=";
+    rev = "c13f19b9e197a8227fe8f323878af28073e0f353";
+    hash = "sha256-xBrSS1fruccud4ygFB/2Lel6w4aP4EE0YQMWuOLQmHs=";
   };
 in
 
 (mastodon.override {
   pname = "chuckya";
-  version = "0-unstable-2026-12-07";
+  version = "0-unstable-2026-12-08";
 
   srcOverride = applyPatches { inherit src patches; };
 
