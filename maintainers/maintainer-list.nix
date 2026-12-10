@@ -3134,12 +3134,6 @@
     githubId = 114652332;
     email = "git@leon-hubrich.de";
   };
-  axertheaxe = {
-    email = "axertheaxe@proton.me";
-    github = "AxerTheAxe";
-    githubId = 99703210;
-    name = "Katherine Jamison";
-  };
   axka = {
     name = "Axel Karjalainen";
     email = "axel@axka.fi";

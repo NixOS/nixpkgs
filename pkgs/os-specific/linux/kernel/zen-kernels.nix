@@ -90,7 +90,6 @@ buildLinux (
       maintainers = with lib.maintainers; [
         thiagokokada
         jerrysm64
-        axertheaxe
         eljamm
       ];
       teams = [ ];
