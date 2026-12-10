@@ -9504,9 +9504,9 @@
     },
     "celda": {
       "name": "celda",
-      "version": "1.30.0",
+      "version": "1.30.1",
       "spdx": ["MIT"],
-      "sha256": "04g9rijcda5n2xpz3agci2map7k3jla9vzmwfsbxkcy0rgsfiyki",
+      "sha256": "0jl01p2i2c28s2r222sax71nm4vsglxidfm89sbjmf2bgnsq3igy",
       "depends": ["ComplexHeatmap", "Matrix", "RColorBrewer", "Rcpp", "RcppEigen", "Rtsne", "S4Vectors", "SingleCellExperiment", "SummarizedExperiment", "circlize", "data_table", "dbscan", "dendextend", "digest", "doParallel", "enrichR", "foreach", "ggdendro", "ggplot2", "ggrepel", "gridExtra", "gtable", "matrixStats", "pROC", "plyr", "reshape2", "scales", "stringr", "uwot", "withr"]
     },
     "cellNexus": {
