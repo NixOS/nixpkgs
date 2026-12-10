@@ -167,22 +167,22 @@ in
         wantedBy = [ "multi-user.target" ];
         path = cfg.extraPackages;
         environment = cfg.environment;
-        serviceConfig.ExecStart = [
-          ""
-          "${lib.getExe' cfg.package "start-moonshine.sh"} ${configFile}"
-        ];
+        serviceConfig = {
+          ExecStart = [
+            ""
+            "${lib.getExe' cfg.package "start-moonshine.sh"} ${configFile}"
+          ];
+          SupplementaryGroups = [
+            "input"
+            "uinput"
+          ];
+        };
       };
     };
 
     users = {
       groups.moonshine = { };
-      users.${cfg.user} = {
-        linger = true;
-        extraGroups = [
-          "input"
-          "uinput"
-        ];
-      };
+      users.${cfg.user}.linger = true;
     };
   };
 }
