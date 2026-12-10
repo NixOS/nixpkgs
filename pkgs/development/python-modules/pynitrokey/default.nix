@@ -25,7 +25,7 @@
 
 let
   pname = "pynitrokey";
-  version = "0.15.0";
+  version = "0.15.1";
   mainProgram = "nitropy";
 in
 
@@ -35,7 +35,7 @@ buildPythonPackage {
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-mjglOjjCLPZGBkBqpfcbSsxbrniwf81OEKFYWed5EWI=";
+    hash = "sha256-AFzpLi0LkUgb2jbyBXFgVu7atUkKLPtld+GesepVWPc=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
