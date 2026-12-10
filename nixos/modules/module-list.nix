@@ -70,6 +70,7 @@
   ./hardware/device-tree.nix
   ./hardware/digitalbitbox.nix
   ./hardware/facter
+  ./hardware/fiio-k7.nix
   ./hardware/flipperzero.nix
   ./hardware/flirc.nix
   ./hardware/fw-fanctrl.nix
