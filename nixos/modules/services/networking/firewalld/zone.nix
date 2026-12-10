@@ -93,13 +93,13 @@ in
           default = null;
         };
         target = mkOption {
-          type = enum [
+          type = nullOr (enum [
             "ACCEPT"
             "%%REJECT%%"
             "DROP"
-          ];
-          description = "Action for packets that doesn't match any rules.";
-          default = "%%REJECT%%";
+          ]);
+          description = "Action for packets that doesn't match any rules. If null, ICMP are accepted and all other packets are rejected (default behavior).";
+          default = null;
         };
         ingressPriority = mkOption {
           type = nullOr ints.s16;
@@ -235,6 +235,7 @@ in
         forward = true;
       };
       block = {
+        target = "%%REJECT%%";
         forward = true;
       };
       trusted = {
