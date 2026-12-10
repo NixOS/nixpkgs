@@ -58,7 +58,7 @@ gen-goo file-4
 
 These operations are not difficult to implement in the easy case of managing a single machine. One thing to note is that backends might want to share secrets across multiple machines. The aforementioned `list` command must then only return secrets related to the given machine/configuration! (otherwise the CLI will ask the backend to delete every one of the files it finds in the list but not in the given machine/configuration).
 
-### Performing automatic updates
+### Performing automatic updates {#fixup}
 
 Backends might need to perform maintenance work on the secret files on disk. Think re-keying when using `age` keys and a new recipient is added, or perhaps rotating API keys when storing the secrets remotely. A backend can provide a `fixup` script, which is to be run after each `generate` command. This script runs regardless of whether any of the files involved got updated/regenerated.
 

@@ -33,3 +33,7 @@ A very simple prompt backend would look something like this:
 ```
 
 Prompt (and by extension, store) backends are not sandboxed (unlike generator scripts).
+
+### Fixup
+
+Prompt backends can optionally provide a `fixup` script that will be called at the end of every `generate` command. This is an advanced feature that most prompt backends are not expected to reach for. For more details, see the documentation for [the store backends' `fixup` script](./03-store-backends#fixup).

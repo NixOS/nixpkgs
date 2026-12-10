@@ -14,7 +14,7 @@ def import_from_file(args: SecretsArgs, config: SecretsConfig):
         raise SecretsError(f"Secret '{args.secret_name}' has no file '{args.secret_file}'.")
     file = secret.files[args.secret_file]
 
-    print(f"Importing '{args.secret_name}'/'{args.secret_file}' from {args.secret_path}")
+    print(f"Importing '{args.secret_name}/{args.secret_file}' from {args.secret_path}")
     if args.dry_run:
         return
 

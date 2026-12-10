@@ -136,24 +136,12 @@ per-file basis. For example:
 
 ### Importing secrets from files
 
-Secrets can also be imported from files on disk. The files must be arranged in a directory that matches the structure of the files declared in the user's config:
+Secrets can also be imported from files on disk.
 
 ```
 $ mkdir manual
-$ echo "Per aspera ad astra" > manual/greeting
-```
-
-We can now use the `--set` flag to import the directory we've just created:
-
-```
-$ nixos-secrets generate --file /path/to/config.nix --set user=manual
-Updating 'user' (forced)
-Importing 'user' from disk
-Updating 'derived' (dependencies changed: user)
-Generating 'derived'
-Successfully updated 2 secret(s)
-Running fixup scripts:
-- Skipping 'plain' (no fixup script)
+$ echo "Per aspera ad astra" > /tmp/greeting
+$ nixos-secrets from-file  user greeting /tmp/greeting --file /path/to/config.nix
 ```
 
 Note that the CLI has automatically detected the need for `derived` to also be regenerated!
@@ -163,10 +151,13 @@ When a secret holds a single file, `--set` also accepts a direct path to said fi
 ```
 $ echo "Per aspera ad astra" > greeting
 $ nixos-secrets generate --file /path/to/config.nix --set user=greeting
-Updating 'user' (forced)
-Importing 'user' from disk
-...
+Importing 'user/greeting' from /tmp/greeting
+Updated 'user/greeting'
 ```
+
+### Editing secrets interactively
+
+TODO
 
 ## Prompts
 
