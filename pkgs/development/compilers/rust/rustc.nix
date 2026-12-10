@@ -67,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   allowBinaryBlobPaths = [
     "src/llvm-project/*/test"
     "src/llvm-project/*/unittests"
+    "vendor"
   ];
 
   __darwinAllowLocalNetworking = true;
