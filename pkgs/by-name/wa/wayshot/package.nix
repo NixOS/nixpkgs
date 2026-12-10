@@ -63,7 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd wayshot \
       --bash <($out/bin/wayshot --completions bash) \
       --fish <($out/bin/wayshot --completions fish) \
-      --zsh <($out/bin/wayshot --completions zsh)
+      --zsh <($out/bin/wayshot --completions zsh) \
+      --nushell <($out/bin/wayshot --completions nushell)
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -75,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       id3v1669
       Subserial
+      otakutyrant
     ];
     platforms = lib.platforms.linux;
     mainProgram = "wayshot";
