@@ -25,6 +25,7 @@
   yajl,
   fribidi,
   which,
+  mold,
   openssl,
   gperf,
   tinyxml,
@@ -411,6 +412,7 @@ stdenv.mkDerivation (
       cmake
       doxygen
       makeWrapper
+      mold
       which
       pkg-config
       autoconf
@@ -447,6 +449,7 @@ stdenv.mkDerivation (
       # LibreElec (minimal distro for kodi) uses the equivalent to this.
       "-DGIT_VERSION=${finalAttrs.version}-${finalAttrs.kodiReleaseName}"
       "-DENABLE_EVENTCLIENTS=ON"
+      "-DENABLE_MOLD=ON"
       "-DENABLE_INTERNAL_CROSSGUID=OFF"
       "-DENABLE_INTERNAL_RapidJSON=OFF"
       "-DENABLE_OPTICAL=${if opticalSupport then "ON" else "OFF"}"
