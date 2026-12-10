@@ -31,6 +31,12 @@ let
     text = "qux";
   };
 
+  buzz = writeTextFile {
+    name = "buzz";
+    text = "buzz";
+    destination = "/te st/etc/test.d/buzz";
+  };
+
   emulatedSymlinkJoinFooBarStrip = runCommandLocal "symlinkJoin-strip-foo-bar" { } ''
     mkdir $out
     ln -s ${foo}/etc/test.d/foo $out/
@@ -112,6 +118,24 @@ in
       stripPrefix = "/etc/test.d";
     };
     expected = emulatedSymlinkJoinFooBarStrip;
+  };
+
+  symlinkJoin-with-spaces = testEqualContents {
+    assertion = "symlinkJoin-with-spaces";
+    actual = symlinkJoin {
+      name = "symlinkJoinSpaces";
+      __structuredAttrs = true;
+      paths = [
+        foo
+        "${buzz}/te st"
+      ];
+      stripPrefix = "/etc/test.d/";
+    };
+    expected = runCommandLocal "symlinkJoin-expect-space" { } ''
+      mkdir "$out"
+      ln -s "${foo}/etc/test.d/foo" $out/
+      ln -s "${buzz}/te st/etc/test.d/buzz" $out/
+    '';
   };
 
   symlinkJoin-fails-on-missing =
