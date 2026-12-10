@@ -46,6 +46,7 @@ buildDotnetModule {
   ];
 
   nugetDeps = ./deps.json;
+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
   projectFile = "sharp/Olympus.Sharp.csproj";
   executables = [ ];
   installPath = "${placeholder "out"}/lib/olympus/sharp";

@@ -2,6 +2,7 @@
   lib,
   buildDotnetModule,
   fetchFromGitHub,
+  dotnet-sdk_8,
 }:
 
 buildDotnetModule rec {
@@ -14,6 +15,8 @@ buildDotnetModule rec {
     tag = "v${version}";
     hash = "sha256-nzCuKCntqYVhjSHljPkY5ziAjYH/qGUqukRPrHzhOzo=";
   };
+
+  dotnet-sdk = dotnet-sdk_8;
 
   projectFile = [ "cp2/cp2.csproj" ];
 
