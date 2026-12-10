@@ -1,27 +1,31 @@
 {
   lib,
-  bleak,
   bleak-retry-connector,
+  bleak,
   buildPythonPackage,
   fetchFromGitHub,
+  hatchling,
   pytest-mock,
   pytestCheckHook,
-  setuptools,
+  uv-dynamic-versioning,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "fjaraskupan";
-  version = "2.3.4";
+  version = "2.3.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elupus";
     repo = "fjaraskupan";
     tag = finalAttrs.version;
-    hash = "sha256-0rJoUQYexB+4ehOXKa1aca401E7opDtdoBmIW/2uOOE=";
+    hash = "sha256-iXYUSFuHubMhUz0xS5cH44dGWee9t7qLlCGc54IDTIg=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    hatchling
+    uv-dynamic-versioning
+  ];
 
   dependencies = [
     bleak
