@@ -4,6 +4,7 @@
   fetchFromGitHub,
   hatch-vcs,
   hatchling,
+  home-assistant,
   unittestCheckHook,
 }:
 
@@ -27,6 +28,10 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [ unittestCheckHook ];
 
   pythonImportsCheck = [ "pyotp" ];
+
+  passthru.tests = {
+    home-assistant = home-assistant.tests.components.otp;
+  };
 
   meta = {
     changelog = "https://github.com/pyauth/pyotp/blob/v${finalAttrs.version}/Changes.rst";
