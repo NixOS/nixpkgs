@@ -44,7 +44,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   dependencies = with python3Packages; [
     apscheduler
     babel
-    bleach
     chardet
     cryptography
     flask
@@ -53,7 +52,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     flask-limiter
     flask-principal
     flask-wtf
-    iso-639
     lxml
     netifaces-plus
     nh3
