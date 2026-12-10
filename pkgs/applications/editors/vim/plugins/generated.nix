@@ -14673,12 +14673,12 @@ final: prev: {
 
   onedark-nvim = buildVimPlugin {
     pname = "onedark.nvim";
-    version = "1.2.3";
+    version = "1.3.0";
     src = fetchFromGitHub {
       owner = "navarasu";
       repo = "onedark.nvim";
-      tag = "v1.2.3";
-      hash = "sha256-9fdUxzthCuUwXO8qfKGazPvqgOyBeUUYZ0x8WkbE20A=";
+      tag = "v1.3.0";
+      hash = "sha256-ifhbh8n/dKfwdMNvc5prPDdLjJZadfp1BGLw1/YQgrc=";
     };
     meta.homepage = "https://github.com/navarasu/onedark.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
