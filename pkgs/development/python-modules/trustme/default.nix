@@ -22,6 +22,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-frHFg6/gAzopJNKOkdF8K13YQnt9cK8oqmFsov90GQM=";
   };
 
+  # fixes tests with crytography 51
+  # https://github.com/python-trio/trustme/pull/732
+  patches = [ ./only-subjectaltname-with-identities.patch ];
+
   build-system = [ hatchling ];
 
   dependencies = [
