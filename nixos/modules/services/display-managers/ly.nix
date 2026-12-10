@@ -207,7 +207,7 @@ in
 
         # Set this here instead of 'defaultConfig' so users get eval
         # errors when they change it.
-        ly.settings.tty = 1;
+        ly.settings.x_vt = 1;
       };
 
       xserver = {
