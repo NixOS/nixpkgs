@@ -66,11 +66,11 @@ in
   );
   julia_113-bin = wrapJulia (
     callPackage (import ./generic-bin.nix {
-      version = "1.13.4";
+      version = "1.13.5";
       sha256 = {
-        x86_64-linux = "0c21xka08bakf4nhcjagsahlh3js2bbn856laz6wryli7gqmh5ng";
-        aarch64-linux = "1rad4x05xmb6v39fxxail2mxviby4snf9w2zr78fr8a93sslr0fi";
-        aarch64-darwin = "1zm8p63k5s85rh4rcd30hm53cjs89vxfx1x9cakvkbfb7scs2n4f";
+        x86_64-linux = "1lfaibndc8gcl34xijga4ii131qgk2vfx0fi27vjqk8pwh8bahry";
+        aarch64-linux = "07d255ligi840isxv0gvs04mskxhwadcli3lw9pxjakqck9kp9pb";
+        aarch64-darwin = "13xrzkviqlz5p6nvi3zsjcr18z0vj2r6875c0mwmb4w46csczj2f";
       };
     }) { }
   );
