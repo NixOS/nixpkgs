@@ -3861,6 +3861,8 @@ self: super: with self; {
 
   crcmod = callPackage ../development/python-modules/crcmod { };
 
+  crcmod-plus = callPackage ../development/python-modules/crcmod-plus { };
+
   credstash = callPackage ../development/python-modules/credstash { };
 
   credsweeper = callPackage ../development/python-modules/credsweeper { };
@@ -18406,6 +18408,8 @@ self: super: with self; {
   regress = callPackage ../development/python-modules/regress { };
 
   reikna = callPackage ../development/python-modules/reikna { };
+
+  reinkpy = callPackage ../development/python-modules/reinkpy { };
 
   related = callPackage ../development/python-modules/related { };
 

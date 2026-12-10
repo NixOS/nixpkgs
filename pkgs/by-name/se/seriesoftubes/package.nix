@@ -7,17 +7,17 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "seriesoftubes";
-  version = "5.12.0";
+  version = "5.13.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fjaeckel";
     repo = "seriesoftubes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ctML5DaNRxJVlw5I1ZsVxb2f7OWmast0rCUZgLZEZIo=";
+    hash = "sha256-Cj8LbST00q7nNE5mv7nU8TaiaiRFYc28lZkQIWMXHUA=";
   };
 
-  npmDepsHash = "sha256-z5xUa5gNUNxxonw70eaCcvV+Qaqg6YroR8gCGwpEe70=";
+  npmDepsHash = "sha256-zQWwnfDi8J/7jnlQBi0Nli8V3sGAYu8XlAwP7eX0SU8=";
 
   installPhase = ''
     runHook preInstall
