@@ -1,13 +1,13 @@
 diff --git a/tests/conftest.py b/tests/conftest.py
-index 6cbec0ec..48a08e7c 100644
+index dcfa730c..288449fb 100644
 --- a/tests/conftest.py
 +++ b/tests/conftest.py
-@@ -95,9 +95,20 @@ def _skip_proxy_port_preflight_unless_exercised(
+@@ -149,9 +149,20 @@ def _ccr_store_path(tmp_path_factory):
  
  
  @pytest.fixture(autouse=True)
--def _scrub_developer_headroom_env(monkeypatch, tmp_path, tmp_path_factory):
-+def _scrub_developer_headroom_env(request, monkeypatch, tmp_path, tmp_path_factory):
+-def _scrub_developer_headroom_env(monkeypatch, tmp_path, tmp_path_factory, _ccr_store_path):
++def _scrub_developer_headroom_env(request, monkeypatch, tmp_path, tmp_path_factory, _ccr_store_path):
 +    sandbox_proxy_tests = (
 +        "tests/test_hermes_passthrough_compression.py",
 +        "tests/test_proxy/test_anthropic_upstream_header.py",
