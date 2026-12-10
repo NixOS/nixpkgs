@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   setuptools,
   aws-c-auth,
   aws-c-cal,
@@ -19,15 +19,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "awscrt";
-  version = "0.38.1";
+  version = "0.38.3";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
+  src = fetchFromGitHub {
+    owner = "awslabs";
+    repo = "aws-crt-python";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-FdVbYVs+fMLFo8y/MKnxoMaizCHUm8Tn1wku84NvGFE=";
   };
 
   postPatch = ''
+    substituteInPlace awscrt/__init__.py \
+      --replace-fail "__version__ = '1.0.0.dev0'" "__version__ = '${finalAttrs.version}'"
+
     substituteInPlace setup.py \
       --replace-fail "libname='crypto'" "libname='crypto-awslc'"
   '';
