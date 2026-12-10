@@ -17,13 +17,13 @@
 let
   self = stdenv.mkDerivation rec {
     pname = "kcov";
-    version = "43";
+    version = "44";
 
     src = fetchFromGitHub {
       owner = "SimonKagstrom";
       repo = "kcov";
       rev = "v${version}";
-      sha256 = "sha256-hRJYuHNSXyRoUDBF/yIPXPcBBxZoTO5cgoB2tBhKPwY=";
+      sha256 = "sha256-t3LKh2WVKbqS6GUnD3Uij+XEOHHwRWc/NpVGs1Q4HPE=";
     };
 
     preConfigure = "patchShebangs src/bin-to-c-source.py";
