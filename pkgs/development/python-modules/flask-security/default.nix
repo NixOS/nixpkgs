@@ -117,6 +117,9 @@ buildPythonPackage rec {
     pybabel compile --domain flask_security -d flask_security/translations
   '';
 
+  pytestFlags = [
+    "-Wignore::DeprecationWarning"
+  ];
   disabledTests = [
     # needs /etc/resolv.conf
     "test_login_email_whatever"
