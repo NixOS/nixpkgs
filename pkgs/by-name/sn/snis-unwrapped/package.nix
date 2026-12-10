@@ -13,6 +13,7 @@
   makeWrapper,
   lua5_2,
   glew,
+  ncurses,
   openssl,
   picotts,
   alsa-utils,
@@ -27,13 +28,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snis";
-  version = "1.1.1";
+  version = "1.1.2";
 
   src = fetchFromGitHub {
     owner = "smcameron";
     repo = "space-nerds-in-space";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WRynZgJV++Jajt0vLUSGuJJ5A8IPxc7idp/g4W30Hy0=";
+    hash = "sha256-NVvA4c4IlNOwAEChmoV/ghxWllEQWCRWkqIuG4q64qo=";
   };
 
   enableParallelBuilding = true;
@@ -73,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     libopus
     libxcrypt-legacy
     curlMinimal
+    ncurses
   ];
 
   makeFlags = [ "PREFIX=$(out)" ];
