@@ -17,6 +17,7 @@
   withMixer ? false,
   qt5,
   udevCheckHook,
+  testers,
 }:
 
 let
@@ -34,7 +35,7 @@ let
     )
   );
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ffado";
   version = "2.5.0";
 
@@ -45,13 +46,13 @@ stdenv.mkDerivation rec {
   ];
 
   src = fetchurl {
-    url = "https://www.ffado.org/files/libffado-${version}.tgz";
+    url = "https://www.ffado.org/files/libffado-${finalAttrs.version}.tgz";
     hash = "sha256-JcEtk9U5iPPK+ZZSNu03nxZ6vePqTMYzsTTuYlTYfKE=";
   };
 
   prePatch = ''
     substituteInPlace ./support/tools/ffado-diag.in \
-      --replace /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
+      --replace-fail /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"
 
     # prevent build tools from leaking into closure
     substituteInPlace support/tools/SConscript --replace-fail \
@@ -117,10 +118,13 @@ stdenv.mkDerivation rec {
   dontWrapQtApps = true;
   strictDeps = true;
   doInstallCheck = true;
+  __structuredAttrs = true;
 
   preFixup = lib.optionalString withMixer ''
     wrapQtApp "$bin/bin/ffado-mixer"
   '';
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     homepage = "http://www.ffado.org";
@@ -130,5 +134,6 @@ stdenv.mkDerivation rec {
       michojel
     ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libffado" ];
   };
-}
+})
