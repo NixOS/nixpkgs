@@ -55,7 +55,7 @@ If the problem is not obvious, you can try to first update sage to an intermedia
 You can even use `git-bisect` for that (it will only be a bit tricky to keep track of which patches to apply).
 Hopefully after that the issue will be obvious.
 
-## Well, that didn't help!
+## Well, that didn't help
 
 If you couldn't fix the problem, create a GitHub issue on the nixpkgs repo and ping the sage maintainers (as listed in the sage package).
 Describe what you did and why it didn't work.

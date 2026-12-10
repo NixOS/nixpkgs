@@ -821,7 +821,7 @@ This parameter implies `leaveDotGit`, as tags are stored in the `.git` directory
 
   ::: {.example #ex-fetchgit-sparseCheckout}
 
-  # Use `sparseCheckout` to only include some directories:
+  # Use `sparseCheckout` to only include some directories
 
   ```nix
   { stdenv, fetchgit }:
