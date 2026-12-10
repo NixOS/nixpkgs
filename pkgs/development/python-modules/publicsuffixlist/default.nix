@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "publicsuffixlist";
-  version = "1.1.2.20261208";
+  version = "1.1.2.20261209";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-0KO1j9MEwyqwXSdB/6KygvJ4xkb+BMp3q3JDXbSZo6g=";
+    hash = "sha256-dxOVCOv48wKJhQ7xET9FS26jfHcMLdOeqrCwqXg5T+k=";
   };
 
   postPatch = ''
