@@ -93,6 +93,10 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # linters
     "src/trio/_tests/tools/test_gen_exports.py"
+    # upstream hasn't figured out the cause yet
+    # https://github.com/python-trio/trio/pull/3606
+    # https://github.com/python-trio/trio/issues/3608
+    "src/trio/_tests/test_dtls.py"
   ];
 
   meta = {
