@@ -27772,6 +27772,11 @@
     github = "shr3yas-k";
     githubId = 71091209;
   };
+  shrub24 = {
+    name = "Saurabh";
+    github = "Shrub24";
+    githubId = 20262061;
+  };
   shunueda = {
     name = "Shun Ueda";
     github = "shunueda";
