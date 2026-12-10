@@ -708,8 +708,8 @@ For git dependencies, it creates a checkout at `${offlineCache}/checkouts/<40-ch
 
 To produce the `hash` argument for the `fetchYarnBerryDeps` call, run `yarn-berry-fetcher prefetch`:
 
-```console
-$ yarn-berry-fetcher prefetch </path/to/yarn.lock> [/path/to/missing-hashes.json]
+```bash
+yarn-berry-fetcher prefetch </path/to/yarn.lock> [/path/to/missing-hashes.json]
 ```
 
 This prints the hash to stdout.

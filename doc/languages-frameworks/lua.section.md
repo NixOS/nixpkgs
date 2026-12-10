@@ -117,7 +117,7 @@ The first and recommended method is to create an environment with `lua.buildEnv`
 E.g.
 
 ```sh
-$ nix-shell -p 'lua.withPackages(ps: with ps; [ busted luafilesystem ])'
+nix-shell -p 'lua.withPackages(ps: with ps; [ busted luafilesystem ])'
 ```
 
 opens a shell from which you can launch the interpreter
@@ -129,7 +129,7 @@ opens a shell from which you can launch the interpreter
 The other method, which is not recommended, does not create an environment and requires you to list the packages directly,
 
 ```sh
-$ nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
+nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
 ```
 
 Again, it is possible to launch the interpreter from the shell.

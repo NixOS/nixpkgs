@@ -12,11 +12,11 @@ It can be [declared](#module-garm-provision) as well, or set up imperatively wit
 GARM requires `jwt_auth.secret` and `database.passphrase` to be set, and validates both: the passphrase must be exactly 32 characters, the secret has no length requirement, and both values have to pass a password strength check.
 The commands below generate a 48 character secret and a 32 character passphrase.
 
-```ShellSession
-# install -d -m 0700 /var/lib/secrets
-# tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 48 > /var/lib/secrets/garm-jwt-secret
-# tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32 > /var/lib/secrets/garm-db-passphrase
-# chmod 0400 /var/lib/secrets/garm-*
+```bash
+install -d -m 0700 /var/lib/secrets
+tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 48 > /var/lib/secrets/garm-jwt-secret
+tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32 > /var/lib/secrets/garm-db-passphrase
+chmod 0400 /var/lib/secrets/garm-*
 ```
 
 ::: {.warning}
@@ -163,6 +163,6 @@ Pools and scale sets are disabled first and deleted once the jobs on their runne
 Without [](#opt-services.garm.provision.enable), initialize the controller once the service runs and add credentials, an entity and a pool as described in the [upstream documentation](https://github.com/cloudbase/garm/blob/main/doc/first-steps.md).
 Pass `garm-cli init` the address the runners use, not `localhost`:
 
-```ShellSession
-$ garm-cli init --name garm --url http://10.0.10.1:9997
+```bash
+garm-cli init --name garm --url http://10.0.10.1:9997
 ```
