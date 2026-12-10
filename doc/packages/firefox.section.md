@@ -53,6 +53,7 @@ Also, make sure that the `name` field of `fetchFirefoxAddon` is unique.
 If you remove an add-on from the `nixExtensions` array, rebuild and start Firefox: the removed add-on will be completely removed with all of its settings.
 
 ## Troubleshooting {#sec-firefox-troubleshooting}
+
 If add-ons are marked as broken or the signature is invalid, make sure you have Firefox ESR installed.
 Normal Firefox does not provide the ability anymore to disable signature verification for add-ons; thus, Nix add-ons get disabled by the normal Firefox binary.
 

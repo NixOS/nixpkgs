@@ -1,4 +1,5 @@
 # Generators {#sec-generators}
+
 Generators are functions that create file formats from Nix data structures, e.g. for configuration files.
 There are generators available for: `INI`, `JSON` and `YAML`.
 

@@ -47,6 +47,7 @@ The following parameters are specific to `buildNimPackage`:
 - `nimDoc` ? false`: Build and install HTML documentation.
 
 ### Lockfiles {#nim-lockfiles}
+
 Nim lockfiles are created with the `nim_lk` utility.
 Run `nim_lk` with the source directory as an argument and it will print a lockfile to stdout.
 

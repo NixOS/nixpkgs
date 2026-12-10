@@ -1,4 +1,5 @@
 # Using resholve's Nix API
+
 resholve replaces bare references (subject to a PATH search at runtime) to external commands and scripts with absolute paths.
 
 This small super-power helps ensure script dependencies are declared, present, and don't unexpectedly shift when the PATH changes.

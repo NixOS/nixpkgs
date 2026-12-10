@@ -147,6 +147,7 @@ A few popular extensions worth checking out are: auctex, company, edit-server, f
 
 The list of available packages in the various ELPA repositories can be seen with the following commands:
 ::: {.example #module-services-emacs-querying-packages}
+
 ### Querying Emacs packages
 
 ```
@@ -160,6 +161,7 @@ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.orgPackages
 If you are on NixOS, you can install this particular Emacs for all users by putting the `emacs.nix` file in `/etc/nixos` and adding it to the list of system packages (see [](#sec-declarative-package-mgmt)).
 Simply modify your file {file}`configuration.nix` to make it contain:
 ::: {.example #module-services-emacs-configuration-nix}
+
 ### Custom Emacs in `configuration.nix`
 
 ```nix
@@ -180,6 +182,7 @@ https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
 
 If you are not on NixOS or want to install this particular Emacs only for yourself, you can do so by putting `emacs.nix` in `~/.config/nixpkgs` and adding it to your {file}`~/.config/nixpkgs/config.nix` (see [Nixpkgs manual](https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides)):
 ::: {.example #module-services-emacs-config-nix}
+
 ### Custom Emacs in `~/.config/nixpkgs/config.nix`
 
 ```nix

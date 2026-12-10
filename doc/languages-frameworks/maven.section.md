@@ -230,6 +230,7 @@ maven_4.buildMavenPackage (finalAttrs: {
 Note that the Maven dependencies resolved by Maven 4 differ from those resolved by Maven 3, so `mvnHash` must be recomputed when switching between the two.
 
 ## Manually using `mvn2nix` {#maven-mvn2nix}
+
 ::: {.warning}
 This way is no longer recommended; see [](#maven-buildmavenpackage) for the simpler and preferred way.
 :::
@@ -276,6 +277,7 @@ You find this demo project at [https://github.com/fzakaria/nixos-maven-example](
 ### Solving for dependencies {#solving-for-dependencies}
 
 #### buildMaven with NixOS/mvn2nix-maven-plugin {#buildmaven-with-nixosmvn2nix-maven-plugin}
+
 `buildMaven` is an alternative method that tries to follow similar patterns of other programming languages by generating a lock file.
 It relies on the maven plugin [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin).
 
@@ -336,6 +338,7 @@ The benefit over the *double invocation* as we will see below, is that the */nix
 ```
 
 #### Double Invocation {#double-invocation}
+
 ::: {.note}
 This pattern is the simplest but may cause unnecessary rebuilds due to the output hash changing.
 :::

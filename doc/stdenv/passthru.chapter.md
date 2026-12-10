@@ -1,4 +1,5 @@
 # Passthru-attributes {#chap-passthru}
+
 []{#var-stdenv-passthru} []{#special-variables} <!-- legacy anchors -->
 
 As opposed to most other `mkDerivation` input attributes, `passthru` is not passed to the derivation's [`builder` executable](https://nixos.org/manual/nix/stable/expressions/derivations.html#attr-builder).
@@ -58,6 +59,7 @@ They fall in one of these categories:
 Attributes that apply only to particular [build helpers](#part-builders) or [language ecosystems](#chap-language-support) are documented there.
 
 ### `passthru.tests` {#var-passthru-tests}
+
 []{#var-meta-tests} <!-- legacy anchor -->
 
 An attribute set with tests as values.
@@ -75,6 +77,7 @@ The Nixpkgs systems for continuous integration [Hydra](https://hydra.nixos.org/)
 :::
 
 #### Package tests {#var-passthru-tests-packages}
+
 []{#var-meta-tests-packages} <!-- legacy anchor -->
 
 Besides tests provided by upstream, that you run in the [`checkPhase`](#ssec-check-phase), you may want to define tests derivations in the `passthru.tests` attribute, which won't change the build.
@@ -96,6 +99,7 @@ It is also possible to use `passthru.tests` to test the version with [`testVersi
 For more on how to write and run package tests for Nixpkgs, see the [testing section in the package contributor guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests).
 
 #### NixOS tests {#var-passthru-tests-nixos}
+
 []{#var-meta-tests-nixos} <!-- legacy anchor -->
 
 Tests written for NixOS are available as the `nixosTests` argument to package recipes.

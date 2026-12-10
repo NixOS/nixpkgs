@@ -10,6 +10,7 @@ This document assumes that you already know how to use GitHub and Git.
 If that's not the case, we recommend learning about it [here](https://docs.github.com/en/get-started/quickstart/hello-world).
 
 ## Overview
+
 [overview]: #overview
 
 This file contains general contributing information.
@@ -24,6 +25,7 @@ More specific information about individual parts of Nixpkgs can be found here:
 # How to's
 
 ## How to create pull requests
+
 [pr-create]: #how-to-create-pull-requests
 
 This section describes how changes can be proposed with a pull request (PR).
@@ -137,6 +139,7 @@ This section describes how changes can be proposed with a pull request (PR).
 8. If your PR is merged and [acceptable for releases][release-acceptable], you may [backport][pr-backport] it.
 
 ### Pull request template
+
 [pr-template]: #pull-request-template
 
 The pull request template helps to determine which steps have been taken so far.
@@ -232,6 +235,7 @@ This document details our standards for commit messages, reviews, licensing of c
 Everyone should read and understand these standards before submitting a pull request.
 
 ### Rebasing between branches (i.e. from `master` to `staging`)
+
 [rebase]: #rebasing-between-branches-ie-from-master-to-staging
 
 Sometimes, changes must be rebased between branches.
@@ -262,6 +266,7 @@ git push origin feature --force-with-lease
 ```
 
 ## How to backport pull requests
+
 [pr-backport]: #how-to-backport-pull-requests
 
 Once a PR has been merged, a backport to the corresponding `release-YY.MM` branch can be created.
@@ -298,6 +303,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
   The pull request title should include `[YY.MM]` matching the release you're backporting to.
 
 ## How to review pull requests
+
 [pr-review]: #how-to-review-pull-requests
 
 The Nixpkgs project receives a high number of pull requests.
@@ -346,6 +352,7 @@ If you have enough knowledge and experience in a topic and would like to be a lo
 The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests or git-blaming the code can give some hints.
 
 ## How to merge pull requests yourself
+
 [pr-merge]: #how-to-merge-pull-requests
 
 You can invoke the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge`.
@@ -386,6 +393,7 @@ Nixpkgs is tied to the NixOS release process, which is documented in the [NixOS 
 See [this section][branch] to know when to use the release branches.
 
 ## Staging
+
 [staging]: #staging
 
 The staging workflow exists to batch Hydra builds of many packages together.
@@ -496,6 +504,7 @@ If the change causes a [mass rebuild][mass-rebuild], use the `staging` branch in
 See [this section][staging] for how such changes propagate between the branches.
 
 ### Changes acceptable for releases
+
 [release-acceptable]: #changes-acceptable-for-releases
 
 Only changes to *supported* releases may be accepted.
@@ -520,6 +529,7 @@ In addition, major package version updates with breaking changes are also accept
 - ✔️ Security critical applications, such as `firefox` and `chromium`
 
 ### Changes causing mass rebuilds
+
 [mass-rebuild]: #changes-causing-mass-rebuilds
 
 Which changes cause mass rebuilds is not formally defined.
@@ -531,6 +541,7 @@ Please note that changes to the Linux kernel are an exception to this rule.
 These PRs go to `staging-nixos`, see [the next section for more context](#changes-rebuilding-all-tests).
 
 ### Changes rebuilding all NixOS tests
+
 [test-driver-rebuild]: #changes-rebuilding-all-nixos-tests
 
 Changes causing a rebuild of all NixOS tests get a special [`10.rebuild-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
@@ -548,6 +559,7 @@ Backports are not handled by such a branch.
 The relevant PRs from this branch must be backported manually.
 
 ## Commit conventions
+
 [commit-conventions]: #commit-conventions
 
 - Create one commit for each logical unit.
@@ -570,6 +582,7 @@ The relevant PRs from this branch must be backported manually.
   - [Commit conventions](./pkgs/README.md#commit-conventions) for changes to `pkgs`.
 
 ### Writing good commit messages
+
 [writing-good-commit-messages]: #writing-good-commit-messages
 
 It's important to include relevant information in the *commit message*, so others can later understand *why* a change was made.
@@ -597,6 +610,7 @@ If a contributor does not want committers to push to their branch, they must unc
 > Committers: Branches created via `gh pr checkout` can't be pushed with `--force-with-lease`, so do a sanity check before pushing.
 
 ## Code conventions
+
 [code-conventions]: #code-conventions
 
 ### Release notes
@@ -729,6 +743,7 @@ To contribute effectively and efficiently, you need to be aware of how the proce
 This section aims to document the process as we live it in Nixpkgs to set the right expectations and give practical tips on how to work with it.
 
 ## I opened a PR, how do I get it merged?
+
 [i-opened-a-pr-how-do-i-get-it-merged]:#i-opened-a-pr-how-do-i-get-it-merged
 
 In order for your PR to be merged, a committer needs to review and merge it.
@@ -955,6 +970,7 @@ It is not permitted to submit automated contributions without any manual review 
 Automation without any manual review must not be used as the sole arbiter of whether to merge a change.
 
 ## Use of LLM output in prose
+
 [use-of-llm-output-in-prose]: #use-of-llm-output-in-prose
 
 In general, and subject to the exemptions below, prose in comments, issues, pull request descriptions, and reviews, as well as in commit message bodies (after the first line), must not contain LLM output.

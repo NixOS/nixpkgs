@@ -222,6 +222,7 @@ For PRs with multiple commits, the PR title should be a general summary of these
 > Marking a PR as a draft does not prevent automatic builds.
 
 ## Category Hierarchy
+
 [categories]: #category-hierarchy
 
 Most top-level packages are organised in a loosely-categorised directory hierarchy in this directory.
@@ -465,6 +466,7 @@ Follow these guidelines:
     See also [versioning][versioning].
 
 ## Versioning
+
 [versioning]: #versioning
 
 These are the guidelines for the `version` attribute of a package:
@@ -820,6 +822,7 @@ runCommand "my-package-test"
 ```
 
 ### Writing larger package tests
+
 [larger-package-tests]: #writing-larger-package-tests
 
 This is an example using the `phoronix-test-suite` package with the current best practices.
@@ -919,6 +922,7 @@ stdenv.mkDerivation {
 ```
 
 ## Automatic package updates
+
 [automatic-package-updates]: #automatic-package-updates
 
 The [community bot `r-ryantm`](https://github.com/NixOS/infra/blob/main/non-critical-infra/modules/nixpkgs-update/README.md), periodically tries to update all packages in Nixpkgs.
@@ -1286,6 +1290,7 @@ Sample template for a new package review is provided below.
 ## Security
 
 ### Submitting security fixes
+
 [security-fixes]: #submitting-security-fixes
 
 Security fixes are submitted in the same way as other changes and thus the same guidelines apply.

@@ -812,6 +812,7 @@ dockerTools.streamLayeredImage {
 :::
 
 []{#ssec-pkgs-dockerTools-fetchFromRegistry}
+
 ## pullImage {#ssec-pkgs-dockerTools-pullImage}
 
 This function is similar to the `docker image pull` command, which means it can be used to pull a Docker image from a registry that implements the [Docker Registry HTTP API V2](https://distribution.github.io/distribution/spec/api/).
@@ -1216,6 +1217,7 @@ The locations currently used are:
 - `/etc/pki/tls/certs/ca-bundle.crt`
 
 []{#ssec-pkgs-dockerTools-fakeNss}
+
 ### fakeNss {#sssec-pkgs-dockerTools-helpers-fakeNss}
 
 This is a re-export of the `fakeNss` package from Nixpkgs.
@@ -1383,6 +1385,7 @@ dockerTools.buildLayeredImage {
 :::
 
 []{#ssec-pkgs-dockerTools-buildNixShellImage-arguments}
+
 ## buildNixShellImage {#ssec-pkgs-dockerTools-buildNixShellImage}
 
 `buildNixShellImage` uses [`streamNixShellImage`](#ssec-pkgs-dockerTools-streamNixShellImage) underneath to build a compressed Docker-compatible repository tarball of an image that sets up an environment similar to that of running `nix-shell` on a derivation.
@@ -1391,6 +1394,7 @@ Basically, `buildNixShellImage` runs the script created by `streamNixShellImage`
 `buildNixShellImage` supports the same options as `streamNixShellImage`, see [`streamNixShellImage`](#ssec-pkgs-dockerTools-streamNixShellImage) for details.
 
 []{#ssec-pkgs-dockerTools-buildNixShellImage-example}
+
 ### Examples {#ssec-pkgs-dockerTools-buildNixShellImage-examples}
 
 :::{.example #ex-dockerTools-buildNixShellImage-hello}
