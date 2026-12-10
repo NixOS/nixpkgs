@@ -50,7 +50,7 @@ Nixpkgs and NixOS are built and tested by our continuous integration system, [Hy
 - [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
 - [Tests for the NixOS 26.05 release](https://hydra.nixos.org/job/nixos/release-26.05/tested#tabs-constituents)
 
-Artifacts successfully built with Hydra are published to cache at https://cache.nixos.org/.
+Artifacts successfully built with Hydra are published to cache at [cache.nixos.org](https://cache.nixos.org/).
 When successful build and test criteria are met, the Nixpkgs expressions are distributed via [Nix channels](https://nix.dev/manual/nix/stable/command-ref/nix-channel.html).
 
 # Contributing

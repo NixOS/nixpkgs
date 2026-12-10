@@ -388,7 +388,7 @@ Right now it contains copies of all other attributes in `meta.identifiers`.
 ### CPE {#sec-meta-identifiers-cpe}
 
 Common Platform Enumeration (CPE) is a specification maintained by NIST as part of the Security Content Automation Protocol (SCAP).
-It is used to identify software in National Vulnerabilities Database (NVD, https://nvd.nist.gov) and other vulnerability databases.
+It is used to identify software in the [National Vulnerabilities Database (NVD)](https://nvd.nist.gov) and other vulnerability databases.
 
 Current version of CPE 2.3 consists of 13 parts:
 
