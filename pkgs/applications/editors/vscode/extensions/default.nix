@@ -2119,8 +2119,8 @@ let
         mktplcRef = {
           name = "vscode-graphql";
           publisher = "GraphQL";
-          version = "0.13.4";
-          hash = "sha256-zPc+jNbXfuXMWXxbKhaOpjgDu96jg5C+CCQ3HXEQ7fw=";
+          version = "2.0.0";
+          hash = "sha256-m+ntLh+/teVzyX+Bsx6q03KvzNrvkmTq7c5N59HHLQA=";
         };
         meta = {
           description = "GraphQL extension for VSCode built with the aim to tightly integrate the GraphQL Ecosystem with VSCode for an awesome developer experience";
