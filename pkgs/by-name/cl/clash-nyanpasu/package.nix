@@ -31,6 +31,9 @@
   dbip-country-lite,
   v2ray-geoip,
   v2ray-domain-list-community,
+
+  withMihomo ? true,
+  withClashRs ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "clash-nyanpasu";
@@ -168,8 +171,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # Add the binary files required at runtime to replace the include binary files previously prohibited in preBuild
     ln -s ${lib.getExe finalAttrs.passthru.nyanpasu-service} "$out/bin/nyanpasu-service"
+  ''
+  + lib.optionalString withMihomo ''
     ln -s ${mihomo}/bin/mihomo $out/bin/mihomo
+  ''
+  + lib.optionalString withClashRs ''
     ln -s ${clash-rs}/bin/clash-rs $out/bin/clash-rs
+  ''
+  + ''
     mkdir -p $out/lib/Clash\ Nyanpasu/resources
     ln -s ${dbip-country-lite.mmdb} $out/lib/Clash\ Nyanpasu/resources/Country.mmdb
     ln -s ${v2ray-geoip}/share/v2ray/geoip.dat $out/lib/Clash\ Nyanpasu/resources/geoip.dat
