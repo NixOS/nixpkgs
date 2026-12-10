@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mistral-vibe";
-  version = "3.1.5";
+  version = "3.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mistralai";
     repo = "mistral-vibe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yGJHCg4R9zOiY+tfxyOSCUOtqr7dBna59zcGSwp0WkI=";
+    hash = "sha256-GQWnuzgEtdEdzGSpnZteVR+63TtqzeEYU5dBrKxcFqg=";
   };
 
   patches = [
@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-    hash = "sha256-HGYTsDY9XOprkaJfPM7ECzyeugBGiGCwyYXr1UFvVxc=";
+    hash = "sha256-pE6+SVwQRCcanW3gmPYaHtx/CVXggglNuAIE+ZlPTwc=";
   };
 
   nativeBuildInputs = [
@@ -74,6 +74,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRemoveDeps = [
     # Not packaged in nixpkgs, and not imported by vibe
     "opentelemetry-exporter-otlp-common"
+    # Not packaged in nixpkgs, and not imported by vibe
+    "mistralai-otel-observability"
     # Not packaged in nixpkgs. Provides the `mistralai.vibe.harness` target runtime,
     # which vibe itself does not import (only tests/app_server/test_session_api_rename.py)
     "mistralai-vibe-harness"
@@ -96,6 +98,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       croniter
       cryptography
       eval-type-backport
+      filelock
       gitdb
       gitpython
       giturlparse
@@ -160,7 +163,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       starlette
       structlog
       tenacity
-      tomli-w
+      tomlkit
       tree-sitter
       tree-sitter-bash
       truststore
@@ -188,7 +191,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     python3Packages.pytestCheckHook
     python3Packages.respx
     python3Packages.rich
-    python3Packages.tomlkit
+    python3Packages.tomli-w
     uv
     versionCheckHook
     writableTmpDirAsHomeHook
@@ -198,6 +201,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   # Make sure that the installed runtime, which ships the native extension, is imported
   preCheck = ''
     rm -rf mistralai_vibe_local_harness
+  ''
+  # Vibe logs an extra "Loaded custom SSL certificates" warning that the OIDC tests do not expect
+  + ''
+    unset SSL_CERT_FILE
   '';
 
   disabledTests = [
@@ -215,6 +222,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # The killed shell's stdout does not close in time (TimeoutError)
     "test_killing_a_shell_right_after_its_first_output_kills_its_next_command"
+
+    # The macOS trust store rejects the tests' self-signed CAs in the sandbox
+    # ssl.SSLCertVerificationError: ('OSStatus -26276',)
+    "test_a_trusted_intermediate_anchors_the_server_chain"
+    "test_handshakes_verify_with_cached_anchors"
+    "test_oidc_full_flow_routes_through_https_proxy_with_custom_ca"
+    "test_the_configured_client_certificate_passes_a_server_that_requires_one"
   ];
 
   disabledTestPaths = [
@@ -240,6 +254,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # The installer is run with a PATH restricted to /usr/bin:/bin, where the
     # sandbox provides no `bash`
     "tests/test_install_script.py"
+
+    # Perf tooling: needs `ps` and the unpackaged mistralai-vibe-harness
+    "tests/scripts/perf"
+
+    # Release and build tooling, irrelevant for us
+    # ModuleNotFoundError: No module named 'maturin'
+    "tests/test_maturin_backend.py"
+    "tests/test_release_wheel_tags.py"
+    "tests/test_setup_linux_pyinstaller_build.py"
   ];
 
   __darwinAllowLocalNetworking = true;
