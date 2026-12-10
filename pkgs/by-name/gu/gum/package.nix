@@ -17,11 +17,18 @@ buildGoModule (finalAttrs: {
     hash = "sha256-KTRoxYeAT3t4GLWrgmJ6AUD5jnmB3iWBRtqSRzd3z0U=";
   };
 
-  vendorHash = "sha256-HkBg28oJw5wkK221T79D2shQ+ZdK+EJFemYU2xNhBA0=";
+  vendorHash = "sha256-vq34yfdW9phrnsHwWNoLB9+35pZP4o7AUuPcs9oAtbs=";
 
   nativeBuildInputs = [
     installShellFiles
   ];
+
+  overrideModAttrs = {
+    postBuild = ''
+      substituteInPlace vendor/github.com/muesli/mango/mango.go \
+        --replace-fail "time.Now()" "time.Date(1970, 1, 1, 0, 0, 0, 0, time.UTC)"
+    '';
+  };
 
   ldflags = [
     "-s"
