@@ -2,8 +2,11 @@
   lib,
   a2a-sdk,
   aiohttp,
+  alembic,
   anthropic,
+  anyio,
   apscheduler,
+  audioop-lts,
   aws-lc,
   azure-ai-contentsafety,
   azure-identity,
@@ -37,6 +40,7 @@
   jinja2,
   jsonschema,
   langfuse,
+  ldap3,
   litellm-proxy-extras,
   llm-sandbox,
   mcp,
@@ -44,6 +48,7 @@
   openai,
   opentelemetry-api,
   opentelemetry-exporter-otlp,
+  opentelemetry-instrumentation-fastapi,
   opentelemetry-sdk,
   orjson,
   packaging,
@@ -52,6 +57,7 @@
   prisma,
   prometheus-client,
   psycopg,
+  pycasbin,
   pydantic,
   pydantic-settings,
   pyjwt,
@@ -66,12 +72,15 @@
   rich,
   rq,
   rustPlatform,
+  semver,
   sentry-sdk,
   soundfile,
+  sqlalchemy,
   tiktoken,
   tokenizers,
   tomlkit,
   typing-extensions,
+  tzdata,
   uvicorn,
   uvloop,
   websockets,
@@ -81,14 +90,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "litellm";
-  version = "1.108.0";
+  version = "1.113.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BerriAI";
     repo = "litellm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n30jJ/pDhCAhLTJuDOS+z8cXnvvVYkn4ETxVVR5uZuI=";
+    hash = "sha256-rowg4U3Si1Z5mTiuEhYn5w3us7yE0kT5t42rB2Kv+Hs=";
   };
 
   nativeBuildInputs = with rustPlatform; [
@@ -102,7 +111,8 @@ buildPythonPackage (finalAttrs: {
     oniguruma
   ];
 
-  cargoRoot = "litellm-rust";
+  # upstream moved the pyo3 bridge (pyproject [tool.maturin] manifest-path)
+  cargoRoot = "litellm/rust";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs)
@@ -111,20 +121,24 @@ buildPythonPackage (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-2Hok5ZKrpeyW/KuXdOuVB/vAdxdk4R6bamcqVQoCRmA=";
+    hash = "sha256-OslTc/HFWWtlmZCUoWpzCtVuC157OKtCpaiuUVgktUE=";
   };
-
-  patches = [
-    # fix import race when offline
-    ./model-cost-map-retry-wait-for-import.patch
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "maturin==1.15.0" "maturin>=1.0,<2.0"
+
+    # The release pipeline renames litellm/cli to the top-level `litellm_cli`
+    # package while building the wheel (.github/packaging/cli_package.py), so the
+    # sdist declares console scripts that point at a module it does not contain.
+    # Both functions are identical; point the scripts at the shipped module
+    # instead of adding a second copy.
+    substituteInPlace pyproject.toml \
+      --replace-fail "litellm_cli.main:" "litellm.cli.main:"
   '';
 
   dependencies = [
+    anyio
     aiohttp
     boto3
     certifi
@@ -150,10 +164,14 @@ buildPythonPackage (finalAttrs: {
 
   optional-dependencies = {
     proxy = [
+      alembic
+      # litellm-proxy is an opt-in Rust gateway binary wheel (no Python modules).
+      audioop-lts
       apscheduler
       azure-identity
       azure-storage-blob
       backoff
+      pycasbin
       cryptography
       expression
       fastapi
@@ -161,11 +179,17 @@ buildPythonPackage (finalAttrs: {
       gunicorn
       httpx2
       inquirerpy
+      ldap3
       # FIXME package litellm-enterprise
       litellm-proxy-extras
       mcp
+      opentelemetry-api
+      opentelemetry-exporter-otlp
+      opentelemetry-instrumentation-fastapi
+      opentelemetry-sdk
       orjson
       polars
+      psycopg
       pyjwt
       pynacl
       python-multipart
@@ -173,8 +197,11 @@ buildPythonPackage (finalAttrs: {
       restrictedpython
       rich
       rq
+      semver
       soundfile
+      sqlalchemy
       tomlkit
+      tzdata
       uvloop
       uvicorn
       websockets
