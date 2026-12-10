@@ -1,7 +1,7 @@
 # Fetchers {#chap-pkgs-fetchers}
 
 Building software with Nix often requires downloading source code and other files from the internet.
-To this end, we use functions that we call _fetchers_, which obtain remote sources via various protocols and services.
+To this end, we use functions that we call *fetchers*, which obtain remote sources via various protocols and services.
 
 Nix provides built-in fetchers such as [`fetchTarball`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-fetchTarball).
 Nixpkgs provides its own fetchers, which work differently:
@@ -24,7 +24,7 @@ The following table summarises the differences:
 | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
 
 :::{.tip}
-`pkgs.fetchFrom*` helpers retrieve _snapshots_ of version-controlled sources, as opposed to the entire version history, which is more efficient.
+`pkgs.fetchFrom*` helpers retrieve *snapshots* of version-controlled sources, as opposed to the entire version history, which is more efficient.
 `pkgs.fetchgit` by default also has the same behaviour, but can be changed through specific attributes given to it.
 :::
 
@@ -189,7 +189,7 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
 
 `fetchurl` requires an attribute set with the following attributes:
 
-`url` (String; _optional_)
+`url` (String; *optional*)
 : The URL to download from.
 
   :::{.note}
@@ -198,9 +198,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
 
   All URLs of the format [specified here](https://curl.se/docs/url-syntax.html#rfc-3986-plus) are supported.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`urls` (List of String; _optional_)
+`urls` (List of String; *optional*)
 : A list of URLs, specifying download locations for the same content.
   Each URL will be tried in order until one of them succeeds with some content or all of them fail.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-multiple-urls) to understand how this attribute affects the behaviour of `fetchurl`.
@@ -209,9 +209,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   Either `url` or `urls` must be specified, but not both.
   :::
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`hash` (String; _optional_)
+`hash` (String; *optional*)
 : Hash of the derivation output of `fetchurl`, following the format for integrity metadata as defined by [SRI](https://www.w3.org/TR/SRI/).
   For more information, see [](#chap-pkgs-fetchers-caveats).
 
@@ -221,9 +221,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `hash` is not specified, you must specify `outputHash` and `outputHashAlgo`, or one of `sha512`, `sha256`, or `sha1`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`outputHash` (String; _optional_)
+`outputHash` (String; *optional*)
 : Hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -233,9 +233,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `outputHash` is specified, you must also specify `outputHashAlgo`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`outputHashAlgo` (String; _optional_)
+`outputHashAlgo` (String; *optional*)
 : Algorithm used to generate the value specified in `outputHash`.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashAlgo) for more information about the values it supports.
 
@@ -245,9 +245,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   The value specified in `outputHashAlgo` will be ignored if `outputHash` isn't also specified.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha1` (String; _optional_)
+`sha1` (String; *optional*)
 : SHA-1 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -255,9 +255,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha256` (String; _optional_)
+`sha256` (String; *optional*)
 : SHA-256 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -265,9 +265,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha512` (String; _optional_)
+`sha512` (String; *optional*)
 : SHA-512 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -275,15 +275,15 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 : The symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`pname` (String; _optional_)
+`pname` (String; *optional*)
 : A base name, which will be combined with `version` to form the symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
@@ -291,44 +291,44 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `pname` is specified, you must also specify `version`, otherwise `fetchurl` will ignore the value of `pname`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`version` (String; _optional_)
+`version` (String; *optional*)
 : A version, which will be combined with `pname` to form the symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`recursiveHash` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
+`recursiveHash` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
 : If set to `true`, will signal to Nix that the hash given to `fetchurl` was calculated using the `"recursive"` mode.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashMode) for more information about the existing modes.
 
   By default, `fetchurl` uses `"recursive"` mode when the `executable` attribute is set to `true`, so you don't need to specify `recursiveHash` in this case.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`executable` (Boolean; _optional_)
+`executable` (Boolean; *optional*)
 : If `true`, sets the executable bit on the downloaded file.
 
-  _Default value_: `false`.
+  *Default value*: `false`.
 
-`downloadToTemp` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
+`downloadToTemp` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
 : If `true`, saves the downloaded file to a temporary location instead of the expected Nix store location.
   This is useful when used in conjunction with `postFetch` attribute, otherwise `fetchurl` will not produce any meaningful output.
 
   The location of the downloaded file will be set in the `$downloadedFile` variable, which should be used by the script in the `postFetch` attribute.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`postFetch` (String; _optional_)
+`postFetch` (String; *optional*)
 : Script executed after the file has been downloaded successfully, and before `fetchurl` finishes running.
   Useful for post-processing, to check or transform the file in some way.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`netrcPhase` (String or Null; _optional_)
+`netrcPhase` (String or Null; *optional*)
 : Script executed to create a {manpage}`netrc(5)` file to be used with {manpage}`curl(1)`.
   The script should create the `netrc` file (note that it does not begin with a ".") in the directory it's currently running in (`$PWD`).
 
@@ -344,62 +344,62 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If you want to avoid this behaviour, see the documentation of `netrcImpureEnvVars` for an alternative way of dealing with these secrets.
   :::
 
-  _Default value_: `null`.
+  *Default value*: `null`.
 
-`netrcImpureEnvVars` (List of String; _optional_)
+`netrcImpureEnvVars` (List of String; *optional*)
 : If specified, `fetchurl` will add these environment variable names to the list of [impure environment variables](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-impureEnvVars), which will be passed from the environment of the calling user to the builder running the `fetchurl` code.
 
   This is useful when used with `netrcPhase` to hide any secrets that are used in it, because the script in `netrcPhase` only needs to reference the environment variables with the secrets in them instead.
-  However, note that these are called _impure_ variables for a reason:
+  However, note that these are called *impure* variables for a reason:
   the environment that starts the build needs to have these variables declared for everything to work properly, which means that additional setup is required outside what Nix controls.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`curlOpts` (String; _optional_)
+`curlOpts` (String; *optional*)
 : If specified, this value will be appended to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
   Multiple arguments can be separated by spaces normally, but values with whitespaces will be interpreted as multiple arguments (instead of a single value), even if the value is escaped.
   See `curlOptsList` for a way to pass values with whitespaces in them.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`curlOptsList` (List of String; _optional_)
+`curlOptsList` (List of String; *optional*)
 : If specified, each element of this list will be passed as an argument to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
   This allows passing values that contain spaces, with no escaping needed.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`showURLs` (Boolean; _optional_)
+`showURLs` (Boolean; *optional*)
 : If set to `true`, this will stop `fetchurl` from downloading anything at all.
   Instead, it will output a list of all the URLs it would've used to download the content (after resolving `mirror://` URLs, for example).
   This is useful for debugging.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`meta` (Attribute Set; _optional_)
+`meta` (Attribute Set; *optional*)
 : Specifies any [meta-attributes](#chap-meta) for the derivation returned by `fetchurl`.
 
-  _Default value:_ `{}`.
+  *Default value:* `{}`.
 
-`passthru` (Attribute Set; _optional_)
+`passthru` (Attribute Set; *optional*)
 : Specifies any extra [`passthru`](#chap-passthru) attributes for the derivation returned by `fetchurl`.
   Note that `fetchurl` defines [`passthru` attributes of its own](#ssec-pkgs-fetchers-fetchurl-passthru-outputs).
   Attributes specified in `passthru` can override the default attributes returned by `fetchurl`.
 
-  _Default value:_ `{}`.
+  *Default value:* `{}`.
 
-`preferLocalBuild` (Boolean; _optional_)
+`preferLocalBuild` (Boolean; *optional*)
 : This is the same attribute as [defined in the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-preferLocalBuild).
   It is `true` by default because making a remote machine download the content just duplicates network traffic (since the local machine might download the results from the derivation anyway), but this could be useful in cases where network access is restricted on local machines.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`nativeBuildInputs` (List of Attribute Set; _optional_)
+`nativeBuildInputs` (List of Attribute Set; *optional*)
 : Additional packages needed to download the content.
   This is useful if you need extra packages for `postFetch` or `netrcPhase`, for example.
   Has the same semantics as in [](#var-stdenv-nativeBuildInputs).
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how this can be used with `postFetch`.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
 ### Passthru outputs {#ssec-pkgs-fetchers-fetchurl-passthru-outputs}
 
@@ -550,17 +550,17 @@ This can be extended by specifying additional attributes, see [](#ex-fetchers-fe
 
 The attributes below are treated differently by `fetchzip` when compared to what `fetchurl` expects:
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 : Works as defined in `fetchurl`, but has a different default value than `fetchurl`.
 
-  _Default value:_ `"source"`.
+  *Default value:* `"source"`.
 
-`nativeBuildInputs` (List of Attribute Set; _optional_)
+`nativeBuildInputs` (List of Attribute Set; *optional*)
 : Works as defined in `fetchurl`, but it is also augmented by `fetchzip` to include packages to deal with additional archives (such as `.zip`).
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`postFetch` (String; _optional_)
+`postFetch` (String; *optional*)
 : Works as defined in `fetchurl`, but it is also augmented with the code needed to make `fetchzip` work.
 
   :::{.caution}
@@ -568,9 +568,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
   Consult the implementation of `fetchzip` for anything more involved.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`stripRoot` (Boolean; _optional_)
+`stripRoot` (Boolean; *optional*)
 : If `true`, the decompressed contents are moved one level up the directory tree.
 
   This is useful for archives that decompress into a single directory which commonly includes some values that change with time, such as version numbers.
@@ -580,9 +580,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
 
   This attribute is **not** passed through to `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`extension` (String or Null; _optional_)
+`extension` (String or Null; *optional*)
 : If set, the archive downloaded by `fetchzip` will be renamed to a filename with the extension specified in this attribute.
 
   This is useful when making `fetchzip` support additional types of archives, because the implementation may use the extension of an archive to determine whether they can decompress it.
@@ -590,17 +590,17 @@ The attributes below are treated differently by `fetchzip` when compared to what
 
   This attribute is **not** passed through to `fetchurl`.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`recursiveHash` (Boolean; _optional_)
+`recursiveHash` (Boolean; *optional*)
 : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash), but its default value is different than for `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`downloadToTemp` (Boolean; _optional_)
+`downloadToTemp` (Boolean; *optional*)
 : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp), but its default value is different than for `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
 `extraPostFetch` **DEPRECATED**
 : This attribute is deprecated.

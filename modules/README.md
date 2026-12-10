@@ -7,4 +7,4 @@ Exceptions:
 - `_class = "nixos";` modules go in the `<nixpkgs>/nixos/modules` tree
 - modules whose only purpose is to test code in this repository
 
-The emphasis is on _importable_ modules, i.e. ones that aren't inherent to and built into the Module System application.
+The emphasis is on *importable* modules, i.e. ones that aren't inherent to and built into the Module System application.

@@ -29,9 +29,9 @@ Each "solution" (k=v pair) in this attrset describes one resholve invocation.
 > - Packages with multiple scripts can still use one solution if the scripts don't require conflicting directives.
 > - Packages with scripts that require conflicting directives can use multiple solutions to resolve the scripts separately, but produce a single package.
 
-`resholve.writeScript` and `resholve.writeScriptBin` support a _single_ `solution` attrset.
+`resholve.writeScript` and `resholve.writeScriptBin` support a *single* `solution` attrset.
 This is basically the same as any single solution in `resholve.mkDerivation`, except that it doesn't need a `scripts` attr (it is automatically added).
-`resholve.phraseSolution` also only accepts a single solution, but it _does_ still require the `scripts` attr.
+`resholve.phraseSolution` also only accepts a single solution, but it *does* still require the `scripts` attr.
 
 ## Basic `resholve.mkDerivation` Example
 
@@ -264,7 +264,7 @@ Here are CLI examples from the manpage, and the Nix equivalents:
 Initially, resolution of commands in the arguments to command-executing commands was limited to one level for a hard-coded list of builtins and external commands.
 resholve can now resolve these recursively.
 
-This feature combines information (_lore_) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
+This feature combines information (*lore*) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
 
 - "execer" lore identifies whether an executable can, cannot, or might execute its arguments.
   Every "can" or "might" verdict requires:

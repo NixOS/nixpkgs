@@ -21,8 +21,8 @@ It is described at the end of this document.
 
 In this section we create the PR for merging `haskell-updates` into `staging`.
 
-1.  Make sure the `haskell-updates` branch is up-to-date with a _merge base_ of `staging` and `master`.
-    `haskell-updates` is not based _on_ `staging`, so that it can share binary cache with `master`.
+1.  Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
+    `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
 
 1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
 

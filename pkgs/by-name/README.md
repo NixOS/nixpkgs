@@ -84,7 +84,7 @@ That is a backwards-incompatible change because it changes the `.override` inter
 Such packages may still be moved to `pkgs/by-name` however, in order to avoid the slightly superficial choice of directory / category in which the `default.nix` file was placed, but please keep the definition in `all-packages.nix` using `callPackage`.
 See also [changing implicit attribute defaults](#changing-implicit-attribute-defaults).
 
-Definitions like the following however, _can_ be transitioned:
+Definitions like the following however, *can* be transitioned:
 
 ```nix
 # all-packages.nix

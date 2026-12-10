@@ -14,7 +14,7 @@ Once an Eclipse variant is installed, it can be run using the `eclipse` command,
 From within Eclipse, it is then possible to install plugins in the usual manner by either manually specifying an Eclipse update site or by installing the Marketplace Client plugin and using it to discover and install other plugins.
 This installation method provides an Eclipse installation that closely resembles a manually installed Eclipse.
 
-If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an _Eclipse environment_.
+If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an *Eclipse environment*.
 This type of environment is created using the function `eclipseWithPlugins` found inside the `nixpkgs.eclipses` attribute set.
 This function takes as an argument `{ eclipse, plugins ? [], jvmArgs ? [] }` where `eclipse` is one of the Eclipse packages described above, `plugins` is a list of plugin derivations, and `jvmArgs` is a list of arguments given to the JVM running Eclipse.
 For example, say you wish to install the latest Eclipse Platform with the popular Eclipse Color Theme plugin and also allow Eclipse to use more RAM.
