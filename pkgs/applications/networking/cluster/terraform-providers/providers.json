@@ -146,13 +146,13 @@
     "vendorHash": "sha256-BlyVFfzbTolUDXVI2zYpvXT1WwaJGTIlcNIOs7MkOB4="
   },
   "bunnyway_bunnynet": {
-    "hash": "sha256-Hf803LUbDdPkz5ECSJWXFkOv7qPmtgGXfS8DlhA76is=",
+    "hash": "sha256-xc+7sUi7sKcMZyNeXM39eY8zHxivM6+mbOaT8K0VLgk=",
     "homepage": "https://registry.terraform.io/providers/BunnyWay/bunnynet",
     "owner": "BunnyWay",
     "repo": "terraform-provider-bunnynet",
-    "rev": "v0.20.3",
+    "rev": "v0.21.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-w9nhRhHBrKUw1cbdcUytzK3GCSoEyv+gTz6o14u1O2k="
+    "vendorHash": "sha256-tblBqs1kOzE9D0NsrphFO1Sf9xjmv39QL3FYyIcCUqo="
   },
   "camptocamp_pass": {
     "hash": "sha256-GQ2g7VyK+eeBqW3LMR4U0gMYsvQnG3y+KEKKkvnmfsk=",
