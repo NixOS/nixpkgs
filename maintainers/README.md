@@ -105,22 +105,26 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
 
   First receive their key from a keyserver:
 
-      $ gpg --recv-keys 0xF04F7A19AAA63AFE
-      gpg: key 0xF04F7A19AAA63AFE: public key "Example <user@example.com>" imported
-      gpg: Total number processed: 1
-      gpg:               imported: 1
+  ```shellsession
+  $ gpg --recv-keys 0xF04F7A19AAA63AFE
+  gpg: key 0xF04F7A19AAA63AFE: public key "Example <user@example.com>" imported
+  gpg: Total number processed: 1
+  gpg:               imported: 1
+  ```
 
   Then check the commit is signed by that key:
 
-      $ git log --show-signature
-      commit b87862a4f7d32319b1de428adb6cdbdd3a960153
-      gpg: Signature made Wed Mar 12 13:32:24 2003 +0000
-      gpg:                using RSA key 000000002A7064230AED3C11F04F7A19AAA63AFE
-      gpg: Good signature from "Example User <user@example.com>
-      Author: Example User <user@example.com>
-      Date:   Wed Mar 12 13:32:24 2003 +0000
+  ```shellsession
+  $ git log --show-signature
+  commit b87862a4f7d32319b1de428adb6cdbdd3a960153
+  gpg: Signature made Wed Mar 12 13:32:24 2003 +0000
+  gpg:                using RSA key 000000002A7064230AED3C11F04F7A19AAA63AFE
+  gpg: Good signature from "Example User <user@example.com>"
+  Author: Example User <user@example.com>
+  Date:   Wed Mar 12 13:32:24 2003 +0000
 
-          maintainers: adding example
+      maintainers: adding example
+  ```
 
   and validate that there is a `Good signature` and the printed key matches the user's submitted key.
 

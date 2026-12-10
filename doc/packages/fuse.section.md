@@ -9,15 +9,19 @@ macFUSE currently isn't packaged in Nixpkgs, mainly because it includes a kernel
 
 If a package fails to run on macOS with an error message similar to the following, it's a likely sign that you need to have macFUSE installed.
 
-    dyld: Library not loaded: /usr/local/lib/libfuse.2.dylib
-    Referenced from: /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
-    Reason: image not found
-    [1]    92299 abort      /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
+```text
+dyld: Library not loaded: /usr/local/lib/libfuse.2.dylib
+Referenced from: /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
+Reason: image not found
+[1]    92299 abort      /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
+```
 
 Package maintainers may often encounter the following error when building FUSE packages on macOS:
 
-    checking for fuse.h... no
-    configure: error: No fuse.h found.
+```text
+checking for fuse.h... no
+configure: error: No fuse.h found.
+```
 
 This happens on autoconf-based projects that use `AC_CHECK_HEADERS` or `AC_CHECK_LIBS` to detect libfuse, and will occur even when the `fuse` package is included in `buildInputs`.
 It happens because libfuse headers throw an error on macOS if the `FUSE_USE_VERSION` macro is undefined.
