@@ -1311,6 +1311,7 @@
   ./services/networking/inspircd.nix
   ./services/networking/iocaine.nix
   ./services/networking/iodine.nix
+  ./services/networking/iperf2.nix
   ./services/networking/iperf3.nix
   ./services/networking/ircd-hybrid/default.nix
   ./services/networking/iscsi/initiator.nix
