@@ -174,6 +174,7 @@ This is usually required for a https proxy to work without certificate validatio
 To use a temporary Tor instance as a proxy for fetching from `.onion` addresses, add `nativeBuildInputs = [ tor.proxyHook ];` to the fetcher parameters.
 
 []{#fetchurl}
+
 ## `fetchurl` {#sec-pkgs-fetchers-fetchurl}
 
 `fetchurl` returns a [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary.html#gloss-fixed-output-derivation) which downloads content from a given URL and stores the unaltered contents within the Nix store.

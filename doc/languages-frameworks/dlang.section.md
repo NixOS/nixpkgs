@@ -49,6 +49,7 @@ Also note that running `dub test` is disabled by default.
 You can enable it by setting `doCheck = true`.
 
 ## Lockfiles {#dub-lockfiles}
+
 Nixpkgs has its own lockfile format for `dub` dependencies, because `dub`'s official "lockfile" format (`dub.selections.json`) is not hash-based.
 
 A lockfile can be generated using the `dub-to-nix` helper package.
