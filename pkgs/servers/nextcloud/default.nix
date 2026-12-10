@@ -61,8 +61,8 @@ in
   };
 
   nextcloud34 = generic {
-    version = "34.0.6";
-    hash = "sha256-Hs7eBue+iTiMjBF+srf+J6i1Fx0vWlfGvDJHKBpWY4k=";
+    version = "34.0.7";
+    hash = "sha256-d3Y2VR3TMYwL5bMGNXcKpMrJLRIrc+z78LcDz37GbC8=";
     packages = nextcloud34Packages;
   };
 
