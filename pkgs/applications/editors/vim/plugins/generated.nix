@@ -16678,12 +16678,12 @@ final: prev: {
 
   snacks-nvim = buildVimPlugin {
     pname = "snacks.nvim";
-    version = "2.31.0-unstable-2026-05-25";
+    version = "2.32.0";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "snacks.nvim";
-      rev = "882c996cf28183f4d63640de0b4c02ec886d01f2";
-      hash = "sha256-gU0XjCcnmZNwZ/erukA8miBiMKaSsSiInLtiv+OyEJI=";
+      tag = "v2.32.0";
+      hash = "sha256-N51wrhRFnQRDo7f99I8kY/8E6yOdNIq1Q0HRPjnc2gU=";
     };
     meta.homepage = "https://github.com/folke/snacks.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
