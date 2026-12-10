@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rapidfuzz-cpp";
-  version = "3.3.5";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "rapidfuzz-cpp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Q6VwRqPErsYyiApc6qhqWIKOAq9tkQcqmP8LEq2QKqo=";
+    hash = "sha256-7VM3rPkPdKQsTZfu5y3M+5sp3MWcLMpz3YrZfPTByzY=";
   };
 
   nativeBuildInputs = [
