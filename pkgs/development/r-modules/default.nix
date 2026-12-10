@@ -643,6 +643,7 @@ let
       cargo
       rustc
     ];
+    beautils = [ pkgs.glibcLocales ];
     bigGP = [ pkgs.mpi ];
     bigrquerystorage = with pkgs; [
       grpc
@@ -2756,6 +2757,12 @@ let
 
       # consumes a lot of resources in parallel
       enableParallelBuilding = false;
+    });
+
+    beautils = old.beautils.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     cbq = old.cbq.overrideAttrs (attrs: {
