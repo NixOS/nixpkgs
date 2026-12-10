@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "NEO_DISABLE_MITIGATIONS" true)
     # install ocloc without a version suffix
     (lib.cmakeBool "NEO_BUILD_UNVERSIONED_OCLOC" true)
+    # Don't try to use GNU gold
+    (lib.cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   # causes redefinition of _FORTIFY_SOURCE
