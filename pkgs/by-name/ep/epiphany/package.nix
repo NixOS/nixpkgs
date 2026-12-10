@@ -40,11 +40,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "epiphany";
-  version = "51.2";
+  version = "51.3";
 
   src = fetchurl {
     url = "mirror://gnome/sources/epiphany/${lib.versions.major finalAttrs.version}/epiphany-${finalAttrs.version}.tar.xz";
-    hash = "sha256-5F2TSD1ivusms2s5/i+MtVEf/m3czH/t/1Wx48wKXDA=";
+    hash = "sha256-i49GA/BRwMvruj85TlQQ0skBH4DJzaFW2kDYAp4DCWQ=";
   };
 
   nativeBuildInputs = [
