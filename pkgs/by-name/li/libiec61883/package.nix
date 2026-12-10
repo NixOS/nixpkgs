@@ -4,6 +4,7 @@
   fetchurl,
   pkg-config,
   libraw1394,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,9 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ libraw1394 ];
 
+  strictDeps = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.linux1394.org";
     license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libiec61883" ];
   };
 })
