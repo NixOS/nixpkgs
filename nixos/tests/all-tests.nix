@@ -544,6 +544,8 @@ in
   dashy = runTest ./web-apps/dashy.nix;
   davis = runTest ./davis.nix;
   dawarich = runTest ./web-apps/dawarich.nix;
+  dbus-activation = runTest ./dbus-activation.nix;
+  dbus-config = pkgsLinux.callPackage ./dbus-config.nix { inherit evalSystem; };
   dconf = runTest ./dconf.nix;
   ddns-updater = runTest ./ddns-updater.nix;
   deconz = runTest ./deconz.nix;
