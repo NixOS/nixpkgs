@@ -7,22 +7,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quill-log";
-  version = "14.0.0";
+  version = "14.1.0";
 
   src = fetchFromGitHub {
     owner = "odygrd";
     repo = "quill";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PGEjbONnAckZb6tg+CylLTMJhdrxEce48UgRZ6Ntr2I=";
+    hash = "sha256-pCnaCzNggjIpm/UIBZ5X/p7HB59yaujaKwUPaBakWGA=";
   };
 
   nativeBuildInputs = [ cmake ];
 
   meta = {
     homepage = "https://github.com/odygrd/quill";
-    changelog = "https://github.com/odygrd/quill/blob/master/CHANGELOG.md";
+    changelog = "https://github.com/odygrd/quill/releases/tag/v${finalAttrs.version}";
     downloadPage = "https://github.com/odygrd/quill";
-    description = "Asynchronous Low Latency C++17 Logging Library";
+    description = "Easy-to-use, low-latency asynchronous C++17 logging and metrics library";
     platforms = lib.platforms.all;
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.odygrd ];
