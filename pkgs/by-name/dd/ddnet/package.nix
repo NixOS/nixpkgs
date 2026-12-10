@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cargo,
   cmake,
+  mold,
   ninja,
   pkg-config,
   rustPlatform,
@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [
     cmake
+    mold
     ninja
     pkg-config
     rustc
