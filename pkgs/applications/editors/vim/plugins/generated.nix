@@ -19108,12 +19108,12 @@ final: prev: {
 
   url-open = buildVimPlugin {
     pname = "url-open";
-    version = "2.9.0";
+    version = "2.11.0";
     src = fetchFromGitHub {
       owner = "sontungexpt";
       repo = "url-open";
-      tag = "v2.9.0";
-      hash = "sha256-wX0onelA7MRfLa4NpZTyaEJOnLs/gS9xZqbNLvrgdz8=";
+      tag = "v2.11.0";
+      hash = "sha256-Z9DLcg1uNiYe7xqbUOIB50Vp3DAoVm9mws9G4xFVnpc=";
     };
     meta.homepage = "https://github.com/sontungexpt/url-open/";
     meta.license = getLicenseFromSpdxId "MIT";
