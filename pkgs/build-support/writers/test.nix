@@ -1,5 +1,6 @@
 {
   haskellPackages,
+  hello,
   lib,
   guile-lib,
   akkuPackages,
@@ -668,6 +669,35 @@ recurseIntoAttrs {
             }
           }
         ''
+    );
+
+    runtime-inputs = expectSuccess (
+      writeBash "test-writers-wrapping-runtime-inputs" { runtimeInputs = [ hello ]; } ''
+        if command -v hello > /dev/null && command -v ls > /dev/null; then
+          echo "success"
+        fi
+      ''
+    );
+
+    no-inherit-path = expectSuccess (
+      writeBash "test-writers-wrapping-no-inherit-path"
+        {
+          runtimeInputs = [ hello ];
+          inheritPath = false;
+        }
+        ''
+          if command -v hello > /dev/null && ! command -v ls > /dev/null; then
+            echo "success"
+          fi
+        ''
+    );
+
+    no-inherit-path-no-runtime-inputs = expectSuccess (
+      writeBash "test-writers-wrapping-no-inherit-path-no-runtime-inputs" { inheritPath = false; } ''
+        if ! command -v ls > /dev/null; then
+          echo "success"
+        fi
+      ''
     );
 
     no-empty-wrapper =
