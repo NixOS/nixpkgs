@@ -122,7 +122,7 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/cython/cython/blob/${finalAttrs.src.tag}/CHANGES.rst";
     license = lib.licenses.asl20;
     mainProgram = "cython";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ sarahec ];
   };
 })
 # TODO: investigate recursive loop when doCheck is true
