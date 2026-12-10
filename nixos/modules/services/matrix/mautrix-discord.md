@@ -136,7 +136,7 @@ See the [bridge encryption documentation](https://docs.mau.fi/bridges/general/en
 }
 ```
 
-where  `/run/secrets/mautrix-discord-env` contains
+where `/run/secrets/mautrix-discord-env` contains
 
 ```env
 SHARED_SECRET=aProtectedSecret

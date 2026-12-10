@@ -96,7 +96,7 @@ Every display manager in NixOS supports auto-login, here is an example using lig
 }
 ```
 
-## Running X without a display manager  {#sec-x11-startx}
+## Running X without a display manager {#sec-x11-startx}
 
 It is possible to avoid a display manager entirely and starting the X server manually from a virtual terminal.
 Add to your configuration:

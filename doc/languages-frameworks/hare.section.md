@@ -5,7 +5,7 @@
 The `hareHook` package sets up the environment for building Hare programs by doing the following:
 
 1. Setting the `HARECACHE`, `HAREPATH` and `NIX_HAREFLAGS` environment variables;
-1. Propagating `harec`, `qbe` and two wrapper scripts  for the hare binary.
+1. Propagating `harec`, `qbe` and two wrapper scripts for the hare binary.
 
 It is not a function as is the case for some other languages --- *e. g.*, Go or Rust ---, but a package to be added to `nativeBuildInputs`.
 

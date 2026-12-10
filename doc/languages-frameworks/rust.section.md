@@ -1025,7 +1025,8 @@ Sometimes an upgrade of the Rust compiler (`rustc`) will break a downstream pack
 In these situations, being able to `git bisect` the `rustc` version history to find the offending commit is quite useful.
 Nixpkgs makes it easy to do this.
 
-First, roll back your nixpkgs to a commit in which its `rustc` used *the most recent one which doesn't have the problem.*  You'll need to do this because of `rustc`'s extremely aggressive version-pinning.
+First, roll back your nixpkgs to a commit in which its `rustc` used *the most recent one which doesn't have the problem*.
+You'll need to do this because of `rustc`'s extremely aggressive version-pinning.
 
 Next, add the following overlay, updating the Rust version to the one in your rolled-back nixpkgs, and replacing `/git/scratch/rust` with the path into which you have `git clone`d the `rustc` git repository:
 
@@ -1058,7 +1059,8 @@ If the problem you're troubleshooting only manifests when cross-compiling you ca
  This will speed up your bisect quite a bit, since the host compiler won't need to be rebuilt.
 
 Now, you can start a `git bisect` in the directory where you checked out the `rustc` source code.
- It is recommended to select the endpoint commits by searching backwards from `origin/master` for the *commits which added the release notes for the versions in question.*  If you set the endpoints to commits on the release branches (i.e. the release tags), git-bisect will often get confused by the complex merge-commit structures it will need to traverse.
+ It is recommended to select the endpoint commits by searching backwards from `origin/master` for the *commits which added the release notes for the versions in question*.
+If you set the endpoints to commits on the release branches (i.e. the release tags), git-bisect will often get confused by the complex merge-commit structures it will need to traverse.
 
 The command loop you'll want to use for bisecting looks like this:
 
