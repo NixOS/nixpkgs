@@ -13,8 +13,8 @@ What follows is a (very incomplete) overview of available scripts.
 
 This allows looking up a maintainer's attrset (including GitHub and Matrix handles, email address etc.) based on any of their handles, more correctly and robustly than text search through `maintainer-list.nix`.
 
-```
-❯ ./get-maintainer.sh nicoo
+```shellsession
+$ ./get-maintainer.sh nicoo
 {
   "email": "nicoo@debian.org",
   "github": "nicoonoclaste",

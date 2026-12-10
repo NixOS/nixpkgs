@@ -114,7 +114,7 @@ The `libcosmicAppHook` automatically sets up the `VERGEN_GIT_COMMIT_DATE` enviro
 However, some applications may explicitly require additional Vergen environment variables.
 Without these properly set, you may encounter build failures with errors like:
 
-```
+```text
 >   cargo:rerun-if-env-changed=VERGEN_GIT_COMMIT_DATE
 >   cargo:rerun-if-env-changed=VERGEN_GIT_SHA
 >

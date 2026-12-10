@@ -82,7 +82,7 @@ They include:
 
 A typical configuration is:
 
-```
+```nix
 security.tpm2 = {
     enable = true;
     pkcs11.enable = true;
@@ -93,7 +93,7 @@ security.tpm2 = {
 
 Or to use the `tpm2-abrmd` resource manager:
 
-```
+```nix
 security.tpm2 = {
     enable = true;
     abrmd.enable = true;
@@ -120,7 +120,7 @@ A reasonable FAPI config file is shipped by default and available in `/etc/tpm2-
 The `tss2` command line utility in `tpm2-tools` will use this file by default.
 If you wish to customize it, you can do so like this:
 
-```
+```nix
 security.tpm2.fapi = {
     profileName = "P_RSA2048SHA256";
 };

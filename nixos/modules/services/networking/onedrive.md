@@ -14,7 +14,7 @@ Follow the steps in documentation of the onedrive client to setup your accounts.
 To use the service with multiple accounts, create a file named `onedrive-launcher` in `~/.config` and add the filename of the config directory, relative to `~/.config`.
 For example, if you have two OneDrive accounts with configs in `~/.config/onedrive_bob_work` and `~/.config/onedrive_bob_personal`, add the following lines:
 
-```
+```text
 onedrive_bob_work
 # Not in use:
 # onedrive_bob_office365

@@ -30,7 +30,7 @@ To load the development utilities automatically when entering that directory, [s
 
 Make sure that your local files aren't added to Git history by adding the following lines to `.git/info/exclude` at the root of the Nixpkgs repository:
 
-```
+```text
 /**/.envrc
 /**/.direnv
 ```
@@ -101,7 +101,7 @@ In any manpage, commands, flags and arguments to the *current* executable should
 
 When an argument is used in an example it should be marked up with `Ar` again to differentiate it from a constant. For example, a command with a `--host name` option that calls ssh to retrieve the host's local time would signify this thusly:
 
-```
+```man
 This will run
 .Ic ssh Ar name Ic time
 to retrieve the remote time.
@@ -122,7 +122,7 @@ In free text names and complete invocations of other commands (e.g. `ssh` or `ta
 
 Larger code blocks or those that cannot be shown inline should use indented literal display block markup for their contents, i.e.
 
-```
+```man
 .Bd -literal -offset indent
 ...
 .Ed
@@ -130,7 +130,7 @@ Larger code blocks or those that cannot be shown inline should use indented lite
 
 Contents of code blocks may be marked up further, e.g. if they refer to arguments that will be substituted into them:
 
-```
+```man
 .Bd -literal -offset indent
 {
   config.networking.hostname = "\c

@@ -135,7 +135,7 @@ factorPackages.buildFactorApplication (finalAttrs: {
 
 The `buildFactorApplication` function expects the following source structure for a package `foo-1.0` and produces a `/bin/foo` application:
 
-```
+```text
 foo-1.0/
   foo/
     foo.factor

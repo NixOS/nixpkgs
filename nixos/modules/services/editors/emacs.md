@@ -150,7 +150,7 @@ The list of available packages in the various ELPA repositories can be seen with
 
 ### Querying Emacs packages
 
-```
+```bash
 nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.elpaPackages
 nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.melpaPackages
 nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.melpaStablePackages
@@ -270,7 +270,7 @@ Ensure that the Emacs server is enabled, either by customizing the {var}`server-
 
 To connect to the Emacs daemon, run one of the following:
 
-```
+```bash
 emacsclient FILENAME
 emacsclient --create-frame  # opens a new frame (window)
 emacsclient --create-frame --tty  # opens a new frame on the current terminal
@@ -287,7 +287,7 @@ To make sure {var}`EDITOR` refers to the Emacs wrapper script, remove any existi
 
 If you have formed certain bad habits when editing files, these can be corrected with a shell alias to the wrapper script:
 
-```
+```bash
 alias vi=$EDITOR
 ```
 
@@ -305,7 +305,7 @@ In the case where Emacs daemon is not wanted for all users, it is possible to in
 
 To enable the {command}`systemd` user service for just the currently logged in user, run:
 
-```
+```bash
 systemctl --user enable emacs
 ```
 

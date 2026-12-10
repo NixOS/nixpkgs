@@ -94,8 +94,8 @@ Beware that the first created account will be considered to be the admin account
 
 If you have configured smtp, you will get a mail with a verification code, otherwise you can find the code in the server logs.
 
-```
-journalctl -eu ente
+```shellsession
+$ journalctl -eu ente
 [...]
 ente # [  157.145165] ente[982]: INFO[0141]email.go:130 sendViaTransmail Skipping sending email to a@a.a: Verification code: 134033
 ```

@@ -10,7 +10,7 @@ An automatic setup is not supported by Matomo, so you need to configure Matomo i
 You also need to configure a MariaDB or MySQL database and -user for Matomo yourself, and enter those credentials in your browser.
 You can use passwordless database authentication via the UNIX_SOCKET authentication plugin with the following SQL commands:
 
-```
+```mariadb
 # For MariaDB
 INSTALL PLUGIN unix_socket SONAME 'auth_socket';
 CREATE DATABASE matomo;

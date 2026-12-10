@@ -445,13 +445,13 @@ This is why the bootstrapping stages leading up to the final stages are ignored 
 
 If one looks at the 3 platform triples, one can see that they overlap such that one could put them together into a chain like:
 
-```
+```text
 (native, native, native, foreign, foreign)
 ```
 
 If one imagines the saturating self references at the end being replaced with infinite stages, and then overlays those platform triples, one ends up with the infinite tuple:
 
-```
+```text
 (native..., native, native, native, foreign, foreign, foreign...)
 ```
 

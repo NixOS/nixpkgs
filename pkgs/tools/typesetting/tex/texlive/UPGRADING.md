@@ -79,7 +79,7 @@ In case of a mismatch, copy the "correct" license lists reported by the test int
 There are some other useful tests that haven't been mentioned before.
 Build them with
 
-```
+```bash
 nix-build ../../../../.. -A tests.texlive --no-out-link
 ```
 
@@ -103,13 +103,13 @@ Since the tests cannot catch all runtime dependencies, you should grep the `$TEX
 
 - Calls to `exec $interpreter`
 
-  ```
+  ```bash
   grep -IRS 'exec ' "$TEXMFDIST/scripts" | cut -d: -f2 | sort -u | less -S
   ```
 
 - Calls to Ghostscripts (see `needsGhostscript` in `combine.nix`)
 
-  ```
+  ```bash
   grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts
   grep -IR 'rungs' "$TEXMFDIST"
   ```

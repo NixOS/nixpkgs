@@ -45,7 +45,7 @@ The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and 
 
 ### Type {#trivial-builder-runCommandWith-Type}
 
-```
+```text
 runCommandWith :: {
   name :: name;
   stdenv? :: Derivation;
@@ -125,7 +125,7 @@ See the note on [`runCommandWith`] about `runLocal`.
 
 ### Type {#trivial-builder-runCommand-Type}
 
-```
+```text
 runCommand      :: String -> AttrSet -> String -> Derivation
 runCommandCC    :: String -> AttrSet -> String -> Derivation
 runCommandLocal :: String -> AttrSet -> String -> Derivation
@@ -885,7 +885,7 @@ symlinkJoin {
 
 This creates a derivation with a directory structure like the following:
 
-```
+```text
 /nix/store/sglsr5g079a5235hy29da3mq3hv8sjmm-myexample
 |-- bin
 |   |-- hello -> /nix/store/qy93dp4a3rqyn2mz63fbxjg228hffwyw-hello-2.10/bin/hello
@@ -914,7 +914,7 @@ writeClosure [ (writeScriptBin "hi" (lib.getExe hello)) ]
 
 produces an output path `/nix/store/<hash>-runtime-deps` containing
 
-```
+```text
 /nix/store/<hash>-hello-2.10
 /nix/store/<hash>-hi
 /nix/store/<hash>-libidn2-2.3.0
@@ -938,7 +938,7 @@ writeDirectReferencesToFile (writeScriptBin "hi" (lib.getExe hello))
 
 produces an output path `/nix/store/<hash>-runtime-references` containing
 
-```
+```text
 /nix/store/<hash>-hello-2.10
 ```
 

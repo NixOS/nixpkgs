@@ -13,7 +13,7 @@ $ ./result/bin/nixos-test-driver
 ::: {.note}
 Tests using `systemd-nspawn` container machines require root privileges to run interactively, since the driver calls `systemd-nspawn` directly to start the containers:
 
-```
+```shellsession
 $ sudo ./result/bin/nixos-test-driver
 [...]
 >>>
@@ -113,13 +113,13 @@ On the host-side a UNIX domain-socket is used with
 [vhost-device-vsock](https://github.com/rust-vmm/vhost-device/blob/main/vhost-device-vsock/README.md).
 That way, it's not necessary to assign system-wide unique vsock numbers.
 
-```
+```shellsession
 $ ssh vsock-mux//tmp/path/to/host -o User=root
 ```
 
 The socket paths are printed when starting the test driver:
 
-```
+```text
 Note: this requires systemd-ssh-proxy(1) to be enabled (default on NixOS 25.05 and newer).
     machine:  ssh -o User=root vsock-mux//tmp/tmpg1rp9nti/machine_host.socket
 ```
@@ -128,7 +128,7 @@ On non-NixOS systems you'll probably need to enable the SSH config from {manpage
 
 During a test-run, it's possible to print the SSH commands again by running
 
-```
+```text
 In [2]: dump_machine_ssh()
 SSH backdoor enabled, the machines can be accessed like this:
 Note: this requires systemd-ssh-proxy(1) to be enabled (default on NixOS 25.05 and newer).

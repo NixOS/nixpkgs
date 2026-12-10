@@ -332,13 +332,13 @@ Put each sentence in its own line.
 
 **Don't:**
 
-```
+```markdown
 Write short sentences. One per unit of thought.
 ```
 
 **Do:**
 
-```
+```markdown
 Write short sentences.
 One per unit of thought.
 ```

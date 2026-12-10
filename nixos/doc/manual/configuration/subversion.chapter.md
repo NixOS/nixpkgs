@@ -87,7 +87,7 @@ $ htpasswd -s PASSWORD_FILE USER_NAME
 
 The file describing access permissions `ACCESS_FILE` will look something like the following:
 
-```
+```text
 [/]
 * = r
 

@@ -102,7 +102,7 @@ We assume that you have stored a secret passphrasse in the file {file}`/run/keys
 
 The following few commands (run as root) let you test your backup.
 
-```
+```shellsession
 > nixos-rebuild switch
 ...restarting the following units: polkit.service
 > systemctl restart borgbackup-job-backupToLocalServer

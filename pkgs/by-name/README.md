@@ -10,7 +10,7 @@ However if the implicit attribute defaults need to be changed for a package, thi
 
 The top-level package `pkgs.some-package` may be declared by setting up this file structure:
 
-```
+```text
 pkgs
 └── by-name
    ├── so
@@ -46,7 +46,7 @@ You can also split up the package definition into more files in the same directo
 
 Once defined, the package can be built from the Nixpkgs root directory using:
 
-```
+```bash
 nix-build -A some-package
 ```
 
@@ -125,7 +125,7 @@ This is done using the [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet
 
 You can locally emulate the CI check using
 
-```
+```shellsession
 $ ./ci/nixpkgs-vet.sh master
 ```
 

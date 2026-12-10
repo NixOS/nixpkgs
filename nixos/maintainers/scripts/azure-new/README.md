@@ -26,7 +26,7 @@ $ ./upload-image.sh ./examples/basic/image.nix
 
 Take the output, boot an Azure VM:
 
-```
+```text
 img="/subscriptions/.../..." # use output from last command
 ./boot-vm.sh "${img}"
 ...

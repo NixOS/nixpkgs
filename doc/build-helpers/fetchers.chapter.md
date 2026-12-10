@@ -1046,7 +1046,7 @@ requireFile {
 
 results in this error message:
 
-```
+```text
 ***
 Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
 Please go to https://www.oracle.com/java/technologies/javase-jdk11-downloads.html to download it yourself, and add it to the Nix store

@@ -243,7 +243,7 @@ As a first example, we are going to create a layout based on the basic US layout
 
 Create a file called `us-greek` with the following content (under a directory called `symbols`; it's an XKB peculiarity that will help with testing):
 
-```
+```text
 xkb_symbols "us-greek"
 {
   include "us(basic)"            // includes the base US keys
@@ -295,7 +295,7 @@ A layout can have several other components besides `xkb_symbols`, for example we
 
 Use the *xev* utility from `pkgs.xev` to find the codes of the keys of interest, then create a `media-key` file to hold the keycodes definitions
 
-```
+```text
 xkb_keycodes "media"
 {
  <volUp>   = 123;
@@ -305,7 +305,7 @@ xkb_keycodes "media"
 
 Now use the newly define keycodes in `media-sym`:
 
-```
+```text
 xkb_symbols "media"
 {
  key.type = "ONE_LEVEL";

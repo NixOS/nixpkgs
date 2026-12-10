@@ -178,7 +178,7 @@ After you have a key and certificate file in place, it is not enough to simply s
 This is as simple as adding the suffix {command}`:tls` to your cluster coordinator configuration, after the port number.
 For example, assuming you have a coordinator on localhost with the default configuration, simply specifying:
 
-```
+```text
 XXXXXX:XXXXXX@127.0.0.1:4500:tls
 ```
 

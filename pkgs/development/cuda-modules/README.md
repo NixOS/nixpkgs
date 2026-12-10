@@ -52,7 +52,7 @@ It must be enabled with `config.enableCudaDriverCompat = true`.
 Up to CUDA 13.3, `cuda_compat` is part of the CUDA manifest.
 Starting with CUDA 13.4, NVIDIA only lists `cuda_compat_orin` (Jetson) there, and publishes `cuda_compat` under the `nvidia-driver` redistributable directory instead:
 
-```
+```text
 https://developer.download.nvidia.com/compute/nvidia-driver/redist/cuda_compat/<redistSystem>/cuda_compat-<redistSystem>-<driverVersion>_cuda<major.minor>-archive.tar.xz
 ```
 

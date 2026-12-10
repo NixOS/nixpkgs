@@ -58,7 +58,7 @@ Thus, it is important how to construct the group keys:
 
 This results in a key with the following semantics:
 
-```
+```text
 <running-workflow>-<triggering-workflow>-<triggered-event>-<pull-request/fallback>
 ```
 

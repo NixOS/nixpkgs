@@ -4,7 +4,7 @@ The code in this directory is used by the [eval.yml](../../.github/workflows/eva
 
 Furthermore it also allows local evaluation using:
 
-```
+```bash
 nix-build ci -A eval.baseline
 ```
 
@@ -34,13 +34,13 @@ Note that 16GB memory is the recommended minimum, while with less than 8GB memor
 
 To compare two commits locally, first run the following on the baseline commit:
 
-```
+```bash
 nix-build ci -A eval.baseline --out-link baseline
 ```
 
 Then, on the commit with your changes:
 
-```
+```bash
 nix-build ci -A eval.full --arg baseline ./baseline
 ```
 

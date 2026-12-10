@@ -89,7 +89,7 @@ We can use this argument to set up multipage rendering of the manuals.
 
 For example
 
-~~~
+~~~markdown
 ```{=include=} appendix html:into-file=//release-notes.html
 release-notes/release-notes.md
 ```

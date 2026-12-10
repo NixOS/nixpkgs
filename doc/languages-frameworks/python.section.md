@@ -529,7 +529,7 @@ python3.buildEnv.override {
 
 and running `nix-build` will create
 
-```
+```text
 /nix/store/cf1xhjwzmdki7fasgr4kz6di72ykicl5-python-2.7.8-env
 ```
 
@@ -1426,7 +1426,7 @@ This can be done by either removing the package version range or by removing the
 This can be done using the `pythonRelaxDepsHook` hook.
 For example, given the following `requirements.txt` file:
 
-```
+```text
 pkg1<1.0
 pkg2
 pkg3>=1.0,<=2.0
@@ -1446,7 +1446,7 @@ we can do:
 
 which would result in the following `requirements.txt` file:
 
-```
+```text
 pkg1
 pkg3
 ```
@@ -1459,7 +1459,7 @@ Another option is to pass `true`, that will relax/remove all dependencies, for e
 
 which would result in the following `requirements.txt` file:
 
-```
+```text
 pkg1
 pkg2
 pkg3
@@ -1712,7 +1712,7 @@ newpkgs.inkscape
 
 Executing `python setup.py bdist_wheel` in a `nix-shell`fails with
 
-```
+```text
 ValueError: ZIP does not support timestamps before 1980
 ```
 
@@ -1743,7 +1743,7 @@ nix-shell --run "unset SOURCE_DATE_EPOCH; python3 setup.py bdist_wheel"
 
 If you get the following error:
 
-```
+```text
 could not create '/nix/store/6l1bvljpy8gazlsw2aw9skwwp4pmvyxw-python-2.7.8/etc':
 Permission denied
 ```

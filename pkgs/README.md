@@ -179,7 +179,7 @@ To add a package to Nixpkgs:
 
 - Format the commit messages in the following way:
 
-  ```
+  ```text
   (pkg-name): (from -> to | init at version | refactor | etc)
 
   (Motivation for change. Link to release notes. Additional information.)
@@ -727,7 +727,7 @@ We use jbidwatcher as an example for a discontinued project here.
 
     Example commit message:
 
-    ```
+    ```text
     jbidwatcher: remove
 
     project was discontinued in march 2021. the program does not work anymore because ebay changed the login.

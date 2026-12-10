@@ -19,7 +19,7 @@ It is recommended to familiarize yourself with upstream's available configuratio
 
 A very basic configuration may look like this:
 
-```
+```nix
 { pkgs, ... }:
 {
   services.ocis = {

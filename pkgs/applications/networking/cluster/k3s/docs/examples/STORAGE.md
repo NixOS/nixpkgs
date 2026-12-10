@@ -6,7 +6,7 @@ The following are some NixOS specific considerations for specific storage mechan
 
 NixOS configuration required for Longhorn:
 
-```
+```nix
 environment.systemPackages = [ pkgs.nfs-utils ];
 services.openiscsi = {
   enable = true;
@@ -17,13 +17,13 @@ services.openiscsi = {
 The Longhorn container has trouble with the NixOS path.
 Solution is to override PATH environment variable, such as:
 
-```
+```yaml
 PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
 ```
 
 **Kyverno Policy for Fixing Longhorn Container for NixOS**
 
-```
+```yaml
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -75,7 +75,7 @@ spec:
 
 NixOS configuration required for NFS:
 
-```
+```nix
 boot.supportedFilesystems = [ "nfs" ];
 services.rpcbind.enable = true;
 ```
@@ -84,7 +84,7 @@ services.rpcbind.enable = true;
 
 In order to support Rook/Ceph, the following NixOS kernelModule configuration is required:
 
-```
+```nix
   boot.kernelModules = [ "rbd" ];
 ```
 
@@ -94,13 +94,13 @@ The [ZFS snapshotter](https://github.com/containerd/zfs) can be enabled for k3s'
 
 For example:
 
-```bash
+```shellsession
 $ zfs create -o mountpoint=/var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.zfs <zpool name>/containerd
 ```
 
 You can now configure k3s to use zfs by passing the `--snapshotter` flag.
 
-```
+```nix
 services.k3s = {
   ...
   extraFlags = [

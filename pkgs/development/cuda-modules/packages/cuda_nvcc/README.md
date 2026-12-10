@@ -14,7 +14,7 @@ Without the wrapper, these paths in the Nix store make `cuda_nvcc` and the build
 
 `cuobjdump -elf` shows the note (abridged):
 
-```
+```text
 .section .note.nv.tkinfo
     Tool Name: nvlink
     Tool Version: Cuda compilation tools, release 13.4, V13.4.92

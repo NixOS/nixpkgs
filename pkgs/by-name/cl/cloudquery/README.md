@@ -5,7 +5,7 @@ The architecture makes it easy to add, maintain, and version CloudQuery plugins 
 
 ## Directory Structure
 
-```
+```text
 cloudquery/
 ├── package.nix             # Main CLI package with plugin builders and withPlugins function
 ├── plugins/
