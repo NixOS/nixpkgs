@@ -328,6 +328,7 @@
   ./programs/rpcs3.nix
   ./programs/rush.nix
   ./programs/rust-motd.nix
+  ./programs/rustdesk.nix
   ./programs/ryzen-monitor-ng.nix
   ./programs/schroot.nix
   ./programs/screen.nix
