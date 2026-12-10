@@ -23317,6 +23317,12 @@
     githubId = 1215497;
     name = "Patrick José Pereira";
   };
+  patrickshaw = {
+    email = "mail@patrickshaw.me";
+    github = "PatrickShaw";
+    githubId = 5153619;
+    name = "Patrick Shaw";
+  };
   patryk27 = {
     email = "pwychowaniec@pm.me";
     github = "Patryk27";
