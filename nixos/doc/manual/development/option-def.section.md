@@ -141,7 +141,7 @@ The module system internally transforms module syntax into definitions.
 This always happens internally.
 :::
 
-It is possible to create first class definitions which are not transformed _again_ into definitions by the module system.
+It is possible to create first class definitions which are not transformed *again* into definitions by the module system.
 
 Usually the file location of a definition is implicit and equal to the file it came from.
 However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").

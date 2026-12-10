@@ -755,7 +755,7 @@ for this to work.
   Note that the executables are only statically linked against their Haskell dependencies, but will still link dynamically against libc, GMP and other system library dependencies.
 
   If a library or its dependencies use their Cabal-generated `Paths_*` module, this may not work as well if GHC's dead code elimination is unable to remove the references to the dependency's store path that module contains.
-  As a consequence, an unused reference may be created from the static binary to such a _library_ store path.
+  As a consequence, an unused reference may be created from the static binary to such a *library* store path.
   (See [nixpkgs#164630][164630] for more information.)
 
   Importing the `Paths_*` module may cause builds to fail with this message:
@@ -1089,7 +1089,7 @@ If your choices differ from Nixpkgs' default for your (host) platform, you will 
 If you are concerned about build times and thus want to disable profiling, it probably makes sense to use `haskell.lib.compose.disableLibraryProfiling` (see [](#haskell-trivial-helpers)) on the packages you are building locally while continuing to substitute their dependencies and GHC.
 :::
 
-Since we need to change the profiling settings for the desired Haskell package set _and_ GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
+Since we need to change the profiling settings for the desired Haskell package set *and* GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
 Since the interrelated parts, i.e. the package set and GHC, are connected via the Nixpkgs fixpoint, we need to modify them both in a way that preserves their connection (or else we'd have to wire it up again manually).
 This is achieved by changing GHC and the package set in separate overlays to prevent the package set from pulling in GHC from `prev`.
 

@@ -233,7 +233,7 @@ Sometimes, changes must be rebased between branches.
 One example is, if the number of rebuilds caused is too large for the original target branch.
 
 In the following example, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
-We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
+We rebase on the *merge base* between `master` and `staging` to avoid too many local rebuilds.
 
 ```console
 # Rebase your commits onto the common merge base
@@ -278,7 +278,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
 
 > [!Warning]
 > Do not use the `nixos-YY.MM` branch.
-> It points to the latest _tested_ release channel commit.
+> It points to the latest *tested* release channel commit.
 
 - Instead of manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit.
   Use `git cherry-pick -x <commit>` when the reason is obvious, for example for minor version bumps and fixes.
@@ -387,13 +387,13 @@ The staging workflow exists to batch Hydra builds of many packages together.
 It is coordinated in the [Staging room](https://matrix.to/#/#staging:nixos.org) on Matrix.
 
 It works by directing commits that cause [mass rebuilds][mass-rebuild] to a separate `staging` branch that isn't directly built by Hydra.
-Regularly, the `staging` branch is _manually_ merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
+Regularly, the `staging` branch is *manually* merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
 The `staging-next` branch should then only receive changes that fix Hydra builds; **for anything else, ask the [Staging room](https://matrix.to/#/#staging:nixos.org) first**.
 Once it is verified that there are no major regressions, `staging-next` is merged into `master` using [a pull request](https://github.com/NixOS/nixpkgs/issues?q=label%3A%224.workflow%3A+staging%22).
 This is done manually to ensure it's a good use of Hydra's computing resources.
 Since `staging-next` is separate from `staging`, you may merge changes into `staging` at any time.
 
-In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular _automated_ merges from `master` into `staging-next`, and from `staging-next` into `staging`.
+In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular *automated* merges from `master` into `staging-next`, and from `staging-next` into `staging`.
 This is implemented using GitHub workflows [here](.github/workflows/periodic-merge-6h.yml) and [here](.github/workflows/periodic-merge-24h.yml).
 
 > [!Note]
@@ -492,7 +492,7 @@ See [this section][staging] for how such changes propagate between the branches.
 ### Changes acceptable for releases
 [release-acceptable]: #changes-acceptable-for-releases
 
-Only changes to _supported_ releases may be accepted.
+Only changes to *supported* releases may be accepted.
 The oldest supported release (`YYMM`) can be found using
 ```
 nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
@@ -694,7 +694,7 @@ If you have any problems with formatting, please ping the [formatting team](http
   { tag = "${version}"; }
   ```
 
-- Building lists conditionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
+- Building lists conditionally *should* be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
 
   ```nix
   { buildInputs = lib.optional stdenv.hostPlatform.isDarwin iconv; }
@@ -707,9 +707,9 @@ If you have any problems with formatting, please ping the [formatting team](http
   ```
 
   As an exception, an explicit conditional expression with null can be used when fixing an important bug without triggering a mass rebuild.
-  If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
+  If this is done a follow up pull request *should* be created to change the code to `lib.optional(s)`.
 
-- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
+- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and *not* commented in reviews.
   The purpose of this is:
    - to avoid churn as contributors with different style preferences undo each other's changes,
    - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
@@ -795,7 +795,7 @@ Ask them nicely whether they still intend to review your PR and find yourself an
 
 ### How can I get a committer to look at my PR?
 
-- Improve skimmability: use a simple descriptive PR title outlining _what_ is done and _why_.
+- Improve skimmability: use a simple descriptive PR title outlining *what* is done and *why*.
   Details go in commit messages.
 - Improve discoverability: apply all relevant labels, tick all relevant PR body checkboxes.
 - Wait.
@@ -846,7 +846,7 @@ There are some further pitfalls and realities to be aware of:
 
 Be prepared for it to take a while for the reviewer to get back to you after you respond.
 This is simply the reality of projects at the scale of Nixpkgs.
-As such, make sure to respond to _all_ feedback at once.
+As such, make sure to respond to *all* feedback at once.
 It wastes everyone's time to wait for a couple of days just to have the reviewer need to remind you to address something they asked for.
 
 ### A reviewer requested a bunch of insubstantial changes
@@ -857,7 +857,7 @@ Therefore, you will likely be asked to do something different or adhere to a sta
 
 Sometimes however, they also care a bit too much and may ask you to adhere to a personal preference of theirs.
 It's not always easy to tell whether or not the requested changes must be addressed.
-Sometimes, another reviewer may even have a _conflicting_ opinion on some points.
+Sometimes, another reviewer may even have a *conflicting* opinion on some points.
 
 It is convention to mark review comments that are not required to merge as nitpicks, but this is not always followed.
 As the author, you should still take a look at these, as they will often reveal best practices and unwritten rules.

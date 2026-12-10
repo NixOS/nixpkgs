@@ -117,7 +117,7 @@ To use one or more CUDA packages in an expression, give the expression a `cudaPa
 <package-expression>
 ```
 
-In your package's derivation arguments, it is _strongly_ recommended that the following are set:
+In your package's derivation arguments, it is *strongly* recommended that the following are set:
 
 ```nix
 {

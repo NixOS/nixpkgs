@@ -239,7 +239,7 @@ The following fields are either required, are of a different type than in the sp
 
 : The name of the desktop file in the Nix store.
 
-`type` (String; _optional_)
+`type` (String; *optional*)
 
 : Default value: `"Application"`
 
@@ -247,12 +247,12 @@ The following fields are either required, are of a different type than in the sp
 
 : Corresponds to the "Name" field of the specification.
 
-`actions` (Attribute set; _optional_)
+`actions` (Attribute set; *optional*)
 
 : An attribute set keyed by action ID.
   Each action requires `name` and can also specify `exec` and `icon`.
 
-`extraConfig` (Attribute set; _optional_)
+`extraConfig` (Attribute set; *optional*)
 
 : Additional key/value pairs to be added verbatim to the desktop file.
   Attributes need to be prefixed with 'X-'.
@@ -341,13 +341,13 @@ Write a text file to the Nix store.
 
 : The contents of the file.
 
-`executable` (Bool, _optional_)
+`executable` (Bool, *optional*)
 
 : Make this file have the executable bit set.
 
   Default: `false`
 
-`destination` (String, _optional_)
+`destination` (String, *optional*)
 
 : A subpath under the derivation's output path into which to put the file.
   Subdirectories are created automatically when the derivation is realised.
@@ -356,19 +356,19 @@ Write a text file to the Nix store.
 
   Default: `""`
 
-`checkPhase` (String, _optional_)
+`checkPhase` (String, *optional*)
 
 : Commands to run after generating the file.
 
   Default: `""`
 
-`meta` (Attribute set, _optional_)
+`meta` (Attribute set, *optional*)
 
 : Additional metadata for the derivation.
 
   Default: `{}`
 
-`allowSubstitutes` (Bool, _optional_)
+`allowSubstitutes` (Bool, *optional*)
 
 : Whether to allow substituting from a binary cache.
   Passed through to [`allowSubstitutes`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-allowSubstitutes) of the underlying call to `derivation`.
@@ -378,7 +378,7 @@ Write a text file to the Nix store.
 
   Default: `false`
 
-`preferLocalBuild` (Bool, _optional_)
+`preferLocalBuild` (Bool, *optional*)
 
 : Whether to prefer building locally, even if faster [remote build machines](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-substituters) are available.
 
@@ -388,7 +388,7 @@ Write a text file to the Nix store.
 
   Default: `true`
 
-`derivationArgs` (Attribute set, _optional_)
+`derivationArgs` (Attribute set, *optional*)
 
 : Extra arguments to pass to the underlying call to `stdenv.mkDerivation`.
 
@@ -763,7 +763,7 @@ concatTextFile
 Writes an executable shell script to `/nix/store/<store path>/bin/<name>` and checks its syntax with [`shellcheck`](https://github.com/koalaman/shellcheck) and the `bash`'s `-n` option.
 Some basic Bash options are set by default (`errexit`, `nounset`, and `pipefail`), but can be overridden with `bashOptions`.
 
-Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is _built,_ not when it's run.
+Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is *built,* not when it's run.
 Runtime environment variables can be set with the `runtimeEnv` argument.
 
 `writeShellApplication` has the following arguments:
@@ -776,25 +776,25 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
 
 : The shell script's text, not including a shebang.
 
-`runtimeInputs` (List of derivations or strings, _optional_)
+`runtimeInputs` (List of derivations or strings, *optional*)
 
 : Inputs to add to the shell script's `$PATH` at runtime.
 
   Each elements can either be a normal derivation, or a string containing a path, in which case it will be suffixed with `/bin` to create a `PATH` expression (see [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath) for more information).
 
-`runtimeEnv` (Attribute set, _optional_)
+`runtimeEnv` (Attribute set, *optional*)
 
 : Extra environment variables to set at runtime.
 
-`checkPhase` (String, _optional_)
+`checkPhase` (String, *optional*)
 
 : The `checkPhase` to run.
 
   The script path will be given as `$target` in the `checkPhase`
 
-  _Default behavior:_ run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
+  *Default behavior:* run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
 
-`excludeShellChecks` (List of strings, _optional_)
+`excludeShellChecks` (List of strings, *optional*)
 
 : Checks to exclude when running `shellcheck`.
 
@@ -802,33 +802,33 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
 
   See [the `shellcheck` wiki](https://www.shellcheck.net/wiki/) for a list of checks.
 
-`extraShellCheckFlags` (List of strings, _optional_)
+`extraShellCheckFlags` (List of strings, *optional*)
 
 : Extra command-line flags to pass to `shellcheck`.
 
-`bashOptions` (List of strings, _optional_)
+`bashOptions` (List of strings, *optional*)
 
 : Bash options to activate with `set -o` at the start of the script
 
-  _Default:_ `[ "errexit" "nounset" "pipefail" ]`, which means:
+  *Default:* `[ "errexit" "nounset" "pipefail" ]`, which means:
   1. A failing command inside of a command list or pipeline will make the script exit, except if used as a conditional (inside a `while`, `if`, `&&`, `||`, etc.);
   2. Any attempt to expand an undefined variable will make the script exit.
 
-`inheritPath` (Bool, _optional_)
+`inheritPath` (Bool, *optional*)
 
 : Whether the script will inherit the PATH from its parent environment.
 
-  _Default:_ `true`
+  *Default:* `true`
 
-`meta` (Attribute set, _optional_)
+`meta` (Attribute set, *optional*)
 
 : `stdenv.mkDerivation`'s [`meta`](#chap-meta) argument
 
-`passthru` (Attribute set, _optional_)
+`passthru` (Attribute set, *optional*)
 
 : `stdenv.mkDerivation`'s [`passthru`](#chap-passthru) argument
 
-`derivationArgs` (Attribute set, _optional_)
+`derivationArgs` (Attribute set, *optional*)
 
 : Extra arguments to pass to [`stdenv.mkDerivation`](#chap-stdenv)
 
