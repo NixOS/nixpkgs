@@ -37,8 +37,8 @@ let
   #   (pre-Thor Jetson) builds, so those use CUDA's. As of writing:
   #   - CUDA 12.8 (cuBLAS 12.8.5.5), 12.9 (12.9.2.10), 13.0 (13.1.1.3), 13.2 (13.4.1.3), 13.3 (13.6.0.2), and 13.4
   #     (13.8.0.4): standalone 12.8.5.7, 12.9.3.13, 13.1.2.11, 13.4.3.11, 13.6.3.23, and 13.8.2.12.
-  #   - CUDA 13.5 (13.10.0.20): standalone 13.10.1.6.
-  #   - CUDA 12.6 and 13.1: no newer standalone release (13.2.2.2 is the same as CUDA 13.1's).
+  #   - CUDA 12.6, 13.1, and 13.5: no newer standalone release (13.2.2.2 is the same as CUDA 13.1's, and CUDA 13.5
+  #     Update 1 ships 13.11.0.59).
   # - cublasdx (MathDx): 25.06.1 is the last release for CUDA 12, and 26.x requires CUDA 13.
   # - cudnn:
   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
@@ -223,10 +223,9 @@ let
   };
 
   cudaPackages_13_5 = mkCudaPackages {
-    cublas = "13.10.1";
     cublasdx = "26.10.0";
     cublasmp = "0.11.0";
-    cuda = "13.5.0";
+    cuda = "13.5.1";
     cudnn = "9.28.1";
     cudss = "1.0.0";
     cuquantum = "26.11.0";
