@@ -1107,6 +1107,7 @@ let
       cargo
       rustc
     ];
+    statuser = [ pkgs.glibcLocales ];
     stpphawkes = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     string2path = [ pkgs.cargo ];
     stringfish = [ pkgs.pkg-config ];
@@ -3274,6 +3275,12 @@ let
         }
         EOF
       '';
+    });
+
+    statuser = old.statuser.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        LC_ALL = "en_US.UTF-8";
+      };
     });
 
     symengine = old.symengine.overrideAttrs (_: {
