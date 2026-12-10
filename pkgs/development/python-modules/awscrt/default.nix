@@ -13,6 +13,7 @@
   aws-c-mqtt,
   aws-c-s3,
   aws-checksums,
+  aws-lc,
   s2n-tls,
 }:
 
@@ -25,6 +26,11 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version;
     hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
   };
+
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "libname='crypto'" "libname='crypto-awslc'"
+  '';
 
   build-system = [ setuptools ];
 
@@ -39,6 +45,7 @@ buildPythonPackage (finalAttrs: {
     aws-c-mqtt
     aws-c-s3
     aws-checksums
+    aws-lc
     s2n-tls
   ];
 
