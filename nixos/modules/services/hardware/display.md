@@ -97,7 +97,6 @@ Under the hood it adds `drm.edid_firmware` entry to `boot.kernelParams` NixOS op
 }
 ```
 
-
 ## Using XFree86 Modeline definitions {#module-hardware-display-edid-modelines}
 
 `hardware.display.edid.modelines` utilizes `pkgs.edid-generator` package allowing you to conveniently use [`XFree86 Modeline`](https://en.wikipedia.org/wiki/XFree86_Modeline) entries as EDID binaries:

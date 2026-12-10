@@ -17,7 +17,6 @@ NixOS needs the entirety of `/nix` to be persistent, as it includes:
 - the kernel and initrd which the bootloader loads,
 - the bootloader's configuration, including the kernel's command-line which determines the store path to use as system environment.
 
-
 ## Users and groups {#sec-state-users}
 
 - `/var/lib/nixos` should persist: it holds state needed to generate stable uids and gids for declaratively-managed users and groups, etc.

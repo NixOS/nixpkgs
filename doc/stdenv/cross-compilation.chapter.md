@@ -309,7 +309,6 @@ Example of an error which this fixes.
 
 Add `stdenv.cc.libc.static` (static output of glibc) to `buildInputs` conditionally on if `hostPlatform` uses `glibc`.
 
-
 e.g.
 
 ```nix

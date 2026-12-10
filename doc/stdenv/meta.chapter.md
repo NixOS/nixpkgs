@@ -46,7 +46,6 @@ The general requirements of a description are:
 - Provide factual information.
   - Avoid subjective language.
 
-
 Wrong: `"libpng is a library that allows you to decode PNG images."`
 
 Right: `"Library for decoding PNG images"`

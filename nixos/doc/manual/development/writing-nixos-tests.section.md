@@ -182,7 +182,6 @@ Some options are specific to QEMU virtual machines:
 
 :   The memory of the VM in MiB (1024×1024 bytes).
 
-
 `virtualisation.writableStore`
 
 :   By default, the Nix store in the VM is not writable.
@@ -484,7 +483,6 @@ For debugging with SSH access into the machines, it's recommended to try using
 
 This feature is mostly intended to debug flaky test failures that aren't reproducible elsewhere.
 :::
-
 
 If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option, QEMU virtual machines will open an SSH backdoor based on AF_VSOCK (see [](#sec-nixos-test-ssh-access)).
 Once you are in the sandbox shell, you can access the VMs (for example, `machine`) with SSH over vsock:

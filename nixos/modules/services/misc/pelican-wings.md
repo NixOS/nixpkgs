@@ -123,4 +123,3 @@ For example, this could look like this if you're using Traefik:
   };
 }
 ```
-

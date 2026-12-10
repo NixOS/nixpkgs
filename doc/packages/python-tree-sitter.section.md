@@ -56,4 +56,3 @@ print(tree.root_node)
 
 The `tree_sitter_rust.language()` function references the Rust grammar loaded in the Nix shell.
 Use the resulting tree to inspect the structure of the code programmatically.
-

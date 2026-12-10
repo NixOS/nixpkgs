@@ -78,7 +78,6 @@ They include:
   See the `tpm2-pkcs11`, `tpm2-pkcs11-esapi` and `tpm2-pkcs11-fapi` packages.
 - TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
 
-
 ## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}
 
 A typical configuration is:

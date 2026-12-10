@@ -3,7 +3,6 @@
 [Clevis](https://github.com/latchset/clevis) is a framework for automated decryption of resources.
 Clevis allows for secure unattended disk decryption during boot, using decryption policies that must be satisfied for the data to decrypt.
 
-
 ## Create a JWE file containing your secret {#module-boot-clevis-create-secret}
 
 The first step is to embed your secret in a [JWE](https://en.wikipedia.org/wiki/JSON_Web_Encryption) file.
@@ -34,7 +33,6 @@ echo -n hi | clevis encrypt sss \
 ```
 
 For more complete documentation on how to generate a secret with clevis, see the [clevis documentation](https://github.com/latchset/clevis).
-
 
 ## Activate unattended decryption of a resource at boot {#module-boot-clevis-activate}
 

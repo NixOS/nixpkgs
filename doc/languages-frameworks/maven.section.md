@@ -304,7 +304,6 @@ This file is then given to the `buildMaven` function, and it returns 2 attribute
 **`repo`**:
     A Maven repository that is a symlink farm of all the dependencies found in the `project-info.json`
 
-
 **`build`**:
     A simple derivation that runs through `mvn compile` & `mvn package` to build the JAR.
     You may use this as inspiration for more complicated derivations.

@@ -138,7 +138,6 @@ Generally, only the last SDK release for a major version is packaged.
 | 26.0          | 26.0        | `apple-sdk_26`               |
 | 27.0+         | 27.0+       | `apple-sdk_27`, etc          |
 
-
 #### Darwin Default SDK versions {#sec-darwin-troubleshooting-darwin-defaults}
 
 The current default version of the SDK and deployment target (minimum supported version) are indicated by the Darwin-specific platform attributes `darwinSdkVersion` and `darwinMinVersion`.
@@ -146,7 +145,6 @@ Because of the ways that minimum version and SDK can be changed that are not vis
 If you need to parameterize over a specific version, create a function that takes the version as a parameter instead of relying on these attributes.
 
 On macOS, the `darwinMinVersion` is 14.0, and the `darwinSdkVersion` is 14.4.
-
 
 #### `xcrun` cannot find a binary {#sec-darwin-troubleshooting-xcrun}
 

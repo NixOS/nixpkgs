@@ -93,7 +93,6 @@ resholve.mkDerivation rec {
 }
 ```
 
-
 ## Basic `resholve.writeScript` and `resholve.writeScriptBin` examples
 
 Both of these functions have the same basic API.
@@ -125,7 +124,6 @@ The examples are a little trivial, so I'll also link to some real-world examples
       '';
 }
 ```
-
 
 ## Basic `resholve.phraseSolution` example
 
@@ -164,7 +162,6 @@ stdenv.mkDerivation {
   '';
 }
 ```
-
 
 ## Options
 
@@ -260,7 +257,6 @@ Here are CLI examples from the manpage, and the Nix equivalents:
 }
 ```
 
-
 > **Note:** For now, at least, you'll need to reference the manpage to completely understand these examples.
 
 ## Controlling nested resolution with lore
@@ -311,6 +307,5 @@ This is how you'd do it piecemeal:
   ];
 }
 ```
-
 
 The format is fairly simple to generate--you can script your own generator if you need to modify the lore.

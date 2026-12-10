@@ -278,7 +278,6 @@ This approach is done for the following reasons:
 
   With the current approach it's now explicit that this is needed.
 
-
 ## Options {#module-services-postgres-options}
 
 A complete list of options for the PostgreSQL module may be found [here](#opt-services.postgresql.enable).

@@ -2,14 +2,12 @@
 
 Fish is a "smart and user-friendly command line shell" with support for plugins.
 
-
 ## Vendor Fish scripts {#sec-fish-vendor}
 
 Any package may ship its own Fish completions, configuration snippets, and functions.
 Those should be installed to `$out/share/fish/vendor_{completions,conf,functions}.d` respectively.
 
 When the `programs.fish.enable` and `programs.fish.vendor.{completions,config,functions}.enable` options from the NixOS Fish module are set to true, those paths are symlinked in the current system environment and are automatically loaded by Fish.
-
 
 ## Packaging Fish plugins {#sec-fish-plugins-pkg}
 
@@ -19,7 +17,6 @@ The `buildFishPlugin` utility function can be used to automatically copy Fish sc
 It also sets up the test environment so that the optional `checkPhase` is executed in a Fish shell with other already packaged plugins and package-local Fish functions specified in `checkPlugins` and `checkFunctionDirs` respectively.
 
 See `pkgs/shells/fish/plugins/pure.nix` for an example of Fish plugin package using `buildFishPlugin` and running unit tests with the `fishtape` test runner.
-
 
 ## Fish wrapper {#sec-fish-wrapper}
 

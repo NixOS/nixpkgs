@@ -25,7 +25,6 @@ If multiple interfaces are set, NixOS will create a separate systemd service for
 
 results in `wpa_supplicant-wlan0.service` and `wpa_supplicant-wlan1.service`.
 
-
 ## Declarative configuration {#sec-wireless-declarative}
 
 NixOS lets you specify networks declaratively:
@@ -96,7 +95,6 @@ The generated wpa_supplicant configuration file is linked to
 `/etc/wpa_supplicant/nixos.conf` for easier inspection.
 :::
 
-
 Be aware that in the previous examples the keys would be written to the Nix store in plain text and readable to every local user.
 It is recommended to specify secrets (PSKs, passwords, etc.) in a safe way using [](#opt-networking.wireless.secretsFile) and the `ext:` syntax.
 For example:
@@ -128,7 +126,6 @@ pass_work=myworkpassword
 The secrets file should be owned and placed in a location accessible (only) by the `wpa_supplicant` user.
 Only certain fields support the `ext:` syntax, for example `psk`, `sae_password` and `password`, but not `ssid`.
 :::
-
 
 ## Imperative configuration  {#sec-wireless-imperative}
 
@@ -166,7 +163,6 @@ or
 ```
 if [](#opt-networking.wireless.interfaces) has been set.
 :::
-
 
 ## Enterprise networks {#sec-wireless-enterprise}
 

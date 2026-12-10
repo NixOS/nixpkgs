@@ -201,4 +201,3 @@ None of the other firewall options are used.
 [1]: https://github.com/bol-van/zapret2/blob/master/docs/manual.en.md
 [2]: https://github.com/bol-van/zapret2/blob/master/docs/manual.en.md#traffic-processing-scheme
 [3]: https://github.com/bol-van/zapret2/tree/master/lua
-
