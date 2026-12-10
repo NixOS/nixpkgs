@@ -8123,6 +8123,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  intellij-lsp-nvim = buildVimPlugin {
+    pname = "intellij-lsp.nvim";
+    version = "0-unstable-2026-12-10";
+    src = fetchFromGitHub {
+      owner = "jetbrains";
+      repo = "intellij-lsp.nvim";
+      rev = "095fc241a2bd2345588066465fad129f117758c4";
+      hash = "sha256-+/+Kha0s/IAh4Z+NwS961H0lW5By9bpku03RmkwxnGU=";
+    };
+    meta.homepage = "https://github.com/jetbrains/intellij-lsp.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   intellitab-nvim = buildVimPlugin {
     pname = "intellitab.nvim";
     version = "1.0-unstable-2025-03-18";
