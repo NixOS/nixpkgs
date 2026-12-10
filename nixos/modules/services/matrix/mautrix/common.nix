@@ -239,6 +239,18 @@ let
         description = "Generated application-service registration file to install on the homeserver.";
       };
 
+      legacySenderLocalpart = lib.mkOption {
+        type = lib.types.nullOr (lib.types.strMatching "[a-zA-Z0-9._~/-]+");
+        default = null;
+        description = ''
+          A verified `sender_localpart` to retain when importing a legacy
+          appservice registration. Set this only if you know the original
+          sender from a trusted copy of the registration. The import fails if
+          the legacy value does not match. By default, the first generated
+          registration has a fresh sender; subsequent generations retain it.
+        '';
+      };
+
       serviceUnit = lib.mkOption {
         type = lib.types.str;
         readOnly = true;
@@ -305,6 +317,9 @@ let
           distinct prefix such as `"BRIDGECFG_"`. For example,
           `BRIDGECFG_APPSERVICE__PORT` then sets `appservice.port`. The bridge
           interprets every variable with that prefix as a configuration key.
+          Native overrides for `appservice.as_token` and `appservice.hs_token`
+          (including the `_FILE` form) are not supported. Use substitution for
+          these tokens so Synapse and the bridge use the same credentials.
           This opt-in also loads the entire environment file into the bridge
           process, where its children can inherit it. Prefer substitution if you
           do not need native overrides.
@@ -450,13 +465,15 @@ let
         }
         {
           assertion =
-            !(bridgeCfg.settings.public_media.enabled or false)
+            useNativeEnvironment
+            || !(bridgeCfg.settings.public_media.enabled or false)
             || (bridgeCfg.settings.public_media.signing_key or "") != "";
           message = "${optionPath}.settings.public_media.signing_key must be configured when public_media is enabled.";
         }
         {
           assertion =
-            !(bridgeCfg.settings.direct_media.enabled or false)
+            useNativeEnvironment
+            || !(bridgeCfg.settings.direct_media.enabled or false)
             || (bridgeCfg.settings.direct_media.server_key or "") != "";
           message = "${optionPath}.settings.direct_media.server_key must be configured when direct_media is enabled.";
         }
@@ -568,6 +585,7 @@ let
               (lib.boolToString bridgeCfg.rateLimited)
               "/run/${importUnit}/registration.yaml"
               registrar
+              (if bridgeCfg.legacySenderLocalpart == null then "" else bridgeCfg.legacySenderLocalpart)
             ];
           };
         };
@@ -596,6 +614,12 @@ let
               printf '%s\n' ${lib.escapeShellArg "Use a real directory owned by ${unit} for dataDir: ${dataDir}"} >&2
               exit 1
             fi
+          ''
+          + lib.optionalString useNativeEnvironment ''
+            ${lib.getExe pkgs.yq} -c . ${lib.escapeShellArg "${registrationDir}/config.yaml"} \
+              | ${lib.getExe substituteConfig} --validate ${lib.escapeShellArg schema}
+          ''
+          + ''
             install -m0600 ${lib.escapeShellArg "${registrationDir}/config.yaml"} config.yaml.new
             mv -T config.yaml.new config.yaml
           '';

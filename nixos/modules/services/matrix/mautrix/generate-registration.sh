@@ -6,6 +6,7 @@ secret_prefix="$5"
 rate_limited="$6"
 legacy_registration="$7"
 registration_group="$8"
+legacy_sender="$9"
 
 umask 0077
 state_dir=$PWD
@@ -29,11 +30,22 @@ mv config.yaml.tmp config.yaml
 
 # Explicit tokens take precedence; otherwise retain the existing registration.
 previous_registration=$registration_file
+keep_sender=true
 if [ ! -f "$previous_registration" ]; then
   previous_registration=$legacy_registration
+  # A daemon-writable legacy file is not authoritative for Matrix identity.
+  keep_sender=false
 fi
 if [ -f "$previous_registration" ]; then
   cp "$previous_registration" registration.yaml.old
+  if [ "$keep_sender" = false ] && [ -n "$legacy_sender" ]; then
+    # shellcheck disable=SC2016
+    if ! yq -se --arg sender "$legacy_sender" 'length == 1 and .[0].sender_localpart == $sender' registration.yaml.old >/dev/null; then
+      echo "Legacy registration sender does not match legacySenderLocalpart" >&2
+      exit 1
+    fi
+    keep_sender=true
+  fi
   # shellcheck disable=SC2016
   yq -sY '
     def configured: . != null and . != "" and . != "generate"
@@ -53,13 +65,14 @@ cp config.yaml config-registration.yaml
   --config=config-registration.yaml --registration=registration.yaml.new
 # shellcheck disable=SC2016
 yq -sY \
+  --argjson keep_sender "$keep_sender" \
   --argjson rate_limited "$rate_limited" '
   def configured: . != null and . != "" and . != "generate"
     and . != "This value is generated when generating the registration";
   .[0] as $config | .[1] as $new_reg | .[2] as $old_reg | $new_reg
   | if ($config.appservice.as_token | configured) then .as_token = $config.appservice.as_token else . end
   | if ($config.appservice.hs_token | configured) then .hs_token = $config.appservice.hs_token else . end
-  | if ($old_reg | type == "object" and has("sender_localpart")) then .sender_localpart = $old_reg.sender_localpart else . end
+  | if $keep_sender and ($old_reg.sender_localpart | type == "string" and length > 0) then .sender_localpart = $old_reg.sender_localpart else . end
   | .rate_limited = $rate_limited
 ' config.yaml registration.yaml.new registration.yaml.old > registration.yaml.tmp
 yq -sY '

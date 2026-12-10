@@ -7,6 +7,7 @@ let
   dataDir = "/var/lib/${unit}";
   rotationEnv = "/run/${unit}-tokens.env";
   failureEnv = "/run/${unit}-registration-failure.env";
+  nativeEnv = "/run/${unit}-native.env";
   encryption = {
     allow = false;
     default = false;
@@ -63,10 +64,13 @@ in
           TELEGRAM_API_ID=123456
           TELEGRAM_API_HASH=0123456789abcdef0123456789abcdef
           TGCFG_APPSERVICE__PORT_FILE=${pkgs.writeText "mautrix-test-port" "29317\n"}
+          MEDIA_KEY=
         '')
       ]
       ++ lib.optional (bridgeType == "whatsapp") rotationEnv
+      ++ lib.optional (bridgeType == "telegram") nativeEnv
       ++ [ failureEnv ];
+      legacySenderLocalpart = lib.mkIf (bridgeType == "signal") "legacy_sender";
       settings = {
         inherit encryption;
         logging.writers = [
@@ -79,6 +83,10 @@ in
         appservice.as_token = lib.mkIf (bridgeType == "whatsapp") "$AS_TOKEN";
         appservice.hs_token = lib.mkIf (bridgeType == "whatsapp") "$HS_TOKEN";
         env_config_prefix = lib.mkIf (bridgeType == "telegram") "TGCFG_";
+        public_media = lib.mkIf (bridgeType == "telegram") {
+          enabled = "json::$MEDIA_ENABLED";
+          signing_key = "$MEDIA_KEY";
+        };
         # A successful ping to 29317 requires the upstream env override.
         appservice.port = lib.mkIf (bridgeType == "telegram") 29316;
         appservice.address = lib.mkIf (bridgeType == "telegram") "http://127.0.0.1:29317";
@@ -125,6 +133,8 @@ in
       lib.optionals (bridgeType == "signal") [
         "d ${dataDir} 0750 ${unit} ${unit} -"
         ''f ${dataDir}/signal-registration.yaml 0600 ${unit} ${unit} - {"as_token":"legacy-as-token","hs_token":"legacy-hs-token","sender_localpart":"legacy_sender"}''
+        "d /var/lib/mautrix-whatsapp 0750 mautrix-whatsapp mautrix-whatsapp -"
+        ''f /var/lib/mautrix-whatsapp/whatsapp-registration.yaml 0600 mautrix-whatsapp mautrix-whatsapp - {"as_token":"legacy-whatsapp-as","hs_token":"legacy-whatsapp-hs","sender_localpart":"unverified_sender"}''
       ]
       ++ lib.optional (bridgeType == "whatsapp") (
         "C ${rotationEnv} 0600 root root - "
@@ -133,6 +143,7 @@ in
           HS_TOKEN=
         ''
       )
+      ++ lib.optional (bridgeType == "telegram") "f ${nativeEnv} 0600 root root - MEDIA_ENABLED=false"
       ++ [
         "f ${failureEnv} 0600 root root - FAILURE_SECRET=pretty-colored"
       ];
@@ -234,6 +245,9 @@ in
           if "${bridgeType}" == "signal":
               assert (as_token, hs_token) == ("legacy-as-token", "legacy-hs-token")
               assert registration["sender_localpart"] == "legacy_sender"
+              second_registration = json.loads(machine.succeed("yq . ${whatsappRegistration}"))
+              assert second_registration["sender_localpart"] != "unverified_sender"
+              assert second_registration["as_token"] == "legacy-whatsapp-as"
           assert registration["rate_limited"] is False
           assert config_value(".homeserver.domain") == "homeserver"
           assert config_value(".homeserver.address") == "http://127.0.0.1:8008"
@@ -328,6 +342,39 @@ in
     ''
     + lib.optionalString (bridgeType == "telegram") ''
 
+      with subtest("reject token overrides and empty media keys without publishing"):
+          checksum = "sha256sum ${registrationFile} ${dirOf registrationFile}/config.yaml"
+          previous = machine.succeed(checksum)
+          machine.succeed("systemctl stop ${unit}.service")
+          for assignment in [
+              "TGCFG_APPSERVICE__AS_TOKEN=wrong-token",
+              "TGCFG_APPSERVICE__HS_TOKEN_FILE=/unused",
+          ]:
+              # Each iteration deliberately fails two units. Clear their start
+              # counters so a fast VM exercises the validator, not rate limits.
+              machine.succeed("systemctl stop ${unit}.service")
+              machine.succeed("systemctl reset-failed ${unit}.service ${unit}-registration.service")
+              machine.succeed(shlex.join(["printf", "%s\\n", "MEDIA_ENABLED=false", assignment]) + " > ${nativeEnv}")
+              # Starting the daemon alone must also fail against a previously
+              # generated registration if the environment file changed.
+              machine.fail("systemctl start ${unit}.service")
+              machine.fail("systemctl restart ${unit}-registration.service")
+              expected = shlex.quote(f"Native override {assignment.split('=', 1)[0]} is not supported")
+              for service in ("${unit}.service", "${unit}-registration.service"):
+                  machine.succeed(f"journalctl -u {service} -n 25 --no-pager | grep -Fq {expected}")
+              assert machine.succeed(checksum) == previous
+              machine.succeed("printf 'MEDIA_ENABLED=false\\n' > ${nativeEnv}")
+              machine.succeed("systemctl start ${unit}-registration.service")
+          machine.succeed("printf 'MEDIA_ENABLED=true\\n' > ${nativeEnv}")
+          machine.succeed("systemctl reset-failed ${unit}-registration.service")
+          machine.fail("systemctl restart ${unit}-registration.service")
+          machine.succeed("journalctl -u ${unit}-registration.service -n 25 --no-pager | grep -q 'Set a persistent public_media.signing_key'")
+          assert machine.succeed(checksum) == previous
+          machine.succeed("printf 'MEDIA_ENABLED=false\\n' > ${nativeEnv}")
+          machine.succeed("systemctl start ${unit}-registration.service")
+          machine.succeed("systemctl start ${unit}.service")
+          ping_bridge()
+
       with subtest("a legacy NixOS installation is stopped before opening the database"):
           machine.succeed("systemctl stop ${unit}.service")
           before = machine.succeed("sha256sum ${dataDir}/${unit}.db")
@@ -356,6 +403,14 @@ in
               "| grep -Fq 'Mautrix registration file ${registrationFile} is missing, empty, or unreadable.'"
           )
           machine.succeed("printf 'FAILURE_SECRET=pretty-colored\\n' > ${failureEnv}")
+          if "${bridgeType}" == "signal":
+              imported = "/run/${unit}-import-registration/registration.yaml"
+              machine.succeed(f"cp -p {imported} {imported}.verified")
+              machine.succeed(f"""yq -Y '.sender_localpart = "different_sender"' {imported}.verified > {imported}""")
+              machine.fail("systemctl restart ${unit}-registration.service")
+              machine.fail("test -e ${registrationFile}")
+              machine.succeed("journalctl -u ${unit}-registration.service -n 25 --no-pager | grep -q 'does not match legacySenderLocalpart'")
+              machine.succeed(f"mv {imported}.verified {imported}")
           machine.succeed("systemctl restart ${unit}-registration.service")
           machine.succeed("systemctl start matrix-synapse.service")
           machine.succeed("systemctl start ${unit}.service")
