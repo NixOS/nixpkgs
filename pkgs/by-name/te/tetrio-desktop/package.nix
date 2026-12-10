@@ -15,17 +15,17 @@
 let
   inherit (stdenv.hostPlatform) isDarwin system;
 
-  version = "10";
+  version = "11";
 
   srcs = {
     x86_64-linux = fetchzip {
       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup.deb";
-      hash = "sha256-2FtFCajNEj7O8DGangDecs2yeKbufYLx1aZb3ShnYvw=";
+      hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
       nativeBuildInputs = [ dpkg ];
     };
     aarch64-darwin = fetchurl {
       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
-      hash = "sha256-PbK9XEynpii35p6DQYiPbaRM4guPazWd5N4Dr2O4H24=";
+      hash = "sha256-muqL1GUM27XdPzeFpYfOjXvuD7V0i5RsIMcxb3nmwm8=";
     };
   };
 in
