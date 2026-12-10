@@ -86,6 +86,7 @@
 # Nixpkgs build-support
 /pkgs/build-support/writers @lassulus
 /pkgs/build-support/proton @Mistyttm
+/pkgs/build-support/mautrix-bridge @Mistyttm @thetayloredman
 
 # Nix, the package manager
 # @raitobezarius is not "code owner", but is listed here to be notified of changes
