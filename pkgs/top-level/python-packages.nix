@@ -3859,6 +3859,8 @@ self: super: with self; {
 
   crcmod = callPackage ../development/python-modules/crcmod { };
 
+  crcmod-plus = callPackage ../development/python-modules/crcmod-plus { };
+
   credstash = callPackage ../development/python-modules/credstash { };
 
   credsweeper = callPackage ../development/python-modules/credsweeper { };
@@ -18403,6 +18405,8 @@ self: super: with self; {
 
   reikna = callPackage ../development/python-modules/reikna { };
 
+  reinkpy = callPackage ../development/python-modules/reinkpy { };
+
   related = callPackage ../development/python-modules/related { };
 
   relatorio = callPackage ../development/python-modules/relatorio { };
@@ -20809,9 +20813,7 @@ self: super: with self; {
 
   systembridgeconnector = callPackage ../development/python-modules/systembridgeconnector { };
 
-  systemd-python = callPackage ../development/python-modules/systemd-python {
-    inherit (pkgs) systemd;
-  };
+  systemd-python = callPackage ../development/python-modules/systemd-python { };
 
   systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
 

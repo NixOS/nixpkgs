@@ -62,6 +62,7 @@
     in
     ''
       from contextlib import contextmanager
+      from datetime import timedelta
 
 
       @contextmanager

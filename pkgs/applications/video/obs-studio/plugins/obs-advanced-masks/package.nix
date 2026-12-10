@@ -55,6 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     mainProgram = "obs-advanced-masks";
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

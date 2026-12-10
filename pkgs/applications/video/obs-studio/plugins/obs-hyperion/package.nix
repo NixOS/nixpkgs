@@ -64,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
       algram
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

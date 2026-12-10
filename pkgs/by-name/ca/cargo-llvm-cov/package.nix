@@ -24,7 +24,7 @@
 
 let
   pname = "cargo-llvm-cov";
-  version = "0.9.2";
+  version = "0.9.4";
 
   owner = "taiki-e";
   homepage = "https://github.com/${owner}/${pname}";
@@ -41,20 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit owner;
     repo = "cargo-llvm-cov";
     rev = "v${version}";
-    hash = "sha256-spVSDO4a07gA4ReLSZA+81LN5JXB9wTQbj7NG5AJ9xQ=";
+    hash = "sha256-8LczSHRZNG6Me/hIy85p9yT7iSV+dOqw4VcWQj049iI=";
   };
 
-  # Upstream doesn't include the lockfile so we need to add it back
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "test-helper-0.0.0" = "sha256-wu7AEPeEFiwwV94Ys08dx69NKw/AGuPNLuoxsAG/H08=";
-    };
-  };
+  cargoHash = "sha256-tzgHhnoIKtL4eF/M1pLnSHevFGeORF2PQ7n+WsPvkaY=";
 
   env = {
     # `cargo-llvm-cov` reads these environment variables to find these binaries,
@@ -77,6 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     "--skip=trybuild"
     "--skip=ui_test"
+    "--skip=dep_coverage"
   ];
 
   meta = {

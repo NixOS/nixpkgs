@@ -15489,6 +15489,11 @@
     githubId = 10122937;
     name = "ketzacoatl";
   };
+  kevinastone = {
+    github = "kevinastone";
+    githubId = 1234915;
+    name = "Kevin Stone";
+  };
   kevincox = {
     email = "kevincox@kevincox.ca";
     matrix = "@kevincox:kevincox.ca";
@@ -20218,6 +20223,12 @@
     github = "milomg";
     githubId = 14153763;
     name = "modderme123";
+  };
+  moeleak = {
+    email = "i@leak.moe";
+    github = "moeleak";
+    githubId = 52288096;
+    name = "moeleak";
   };
   mofrim = {
     email = "mofrim@posteo.de";

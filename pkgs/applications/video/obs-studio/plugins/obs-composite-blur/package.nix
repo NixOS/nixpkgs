@@ -40,6 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
       GaetanLepage
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

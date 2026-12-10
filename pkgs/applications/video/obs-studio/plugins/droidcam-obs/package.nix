@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
       NotAShelf
       mistyttm
     ];
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })
