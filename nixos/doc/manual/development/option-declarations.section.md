@@ -182,9 +182,9 @@ There is a central display manager module for generic display manager options an
 
 There are two approaches we could take with this module structure:
 
--   Configuring the display managers independently by adding an enable option to every display manager module backend. (NixOS)
+- Configuring the display managers independently by adding an enable option to every display manager module backend. (NixOS)
 
--   Configuring the display managers in the central module by adding an option to select which display manager backend to use.
+- Configuring the display managers in the central module by adding an option to select which display manager backend to use.
 
 Both approaches have problems.
 

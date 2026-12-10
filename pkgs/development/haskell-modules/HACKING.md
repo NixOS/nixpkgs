@@ -21,31 +21,31 @@ It is described at the end of this document.
 
 In this section we create the PR for merging `haskell-updates` into `staging`.
 
-1.  Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
-    `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
+1. Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
+   `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
 
-1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
+1. Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
 
-    ```bash
-    ./maintainers/scripts/haskell/update-stackage.sh --do-commit
-    ```
+   ```bash
+   ./maintainers/scripts/haskell/update-stackage.sh --do-commit
+   ```
 
-1.  Update the Hackage package set used by Nixpkgs and create a commit:
+1. Update the Hackage package set used by Nixpkgs and create a commit:
 
-    ```bash
-    ./maintainers/scripts/haskell/update-hackage.sh --do-commit
-    ```
+   ```bash
+   ./maintainers/scripts/haskell/update-hackage.sh --do-commit
+   ```
 
-1.  Regenerate the Haskell package set used in Nixpkgs and create a commit:
+1. Regenerate the Haskell package set used in Nixpkgs and create a commit:
 
-    ```bash
-    ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
-    ```
+   ```bash
+   ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
+   ```
 
-1.  Push these commits to the `haskell-updates` branch of the NixOS/nixpkgs repository.
+1. Push these commits to the `haskell-updates` branch of the NixOS/nixpkgs repository.
 
-1.  Open a PR on Nixpkgs for merging `haskell-updates` into `staging`.
-    The recommended PR title and body text are described in the `merge-and-open-pr.sh` section.
+1. Open a PR on Nixpkgs for merging `haskell-updates` into `staging`.
+   The recommended PR title and body text are described in the `merge-and-open-pr.sh` section.
 
 ## Notify Maintainers and Fix Broken Packages
 
@@ -115,20 +115,20 @@ Some of these packages may have a maintainer in Nixpkgs.
 If these maintainers have not been given 7 days to fix up their package, then make sure to remove those packages from the list before continuing.
 After saving and exiting the editor, the following will happen:
 
--   Packages from the list will be added to [`configuration-hackage2nix/broken.yaml`](configuration-hackage2nix/broken.yaml).
-    This is a list of Haskell packages that are known to be broken.
+- Packages from the list will be added to [`configuration-hackage2nix/broken.yaml`](configuration-hackage2nix/broken.yaml).
+  This is a list of Haskell packages that are known to be broken.
 
--   [`hackage-packages.nix`](hackage-packages.nix) will be regenerated.
-    This will mark all Haskell packages in `configuration-hackage2nix/broken.yaml` as `broken`.
+- [`hackage-packages.nix`](hackage-packages.nix) will be regenerated.
+  This will mark all Haskell packages in `configuration-hackage2nix/broken.yaml` as `broken`.
 
--   The [`configuration-hackage2nix/transitive-broken.yaml`](configuration-hackage2nix/transitive-broken.yaml) file will be updated.
-    This is a list of Haskell packages that depend on a package in `configuration-hackage2nix/broken.yaml` or `configuration-hackage2nix/transitive-broken.yaml`
+- The [`configuration-hackage2nix/transitive-broken.yaml`](configuration-hackage2nix/transitive-broken.yaml) file will be updated.
+  This is a list of Haskell packages that depend on a package in `configuration-hackage2nix/broken.yaml` or `configuration-hackage2nix/transitive-broken.yaml`
 
--   `hackage-packages.nix` will be regenerated again.
-    This will set `hydraPlatforms = none` for all the packages in `configuration-hackage2nix/transitive-broken.yaml`.
-    This makes sure that Hydra does not try to build any of these packages.
+- `hackage-packages.nix` will be regenerated again.
+  This will set `hydraPlatforms = none` for all the packages in `configuration-hackage2nix/transitive-broken.yaml`.
+  This makes sure that Hydra does not try to build any of these packages.
 
--   All updated files will be committed.
+- All updated files will be committed.
 
 ## Merge `haskell-updates` into `staging`
 
@@ -136,72 +136,72 @@ Now it is time to merge the `haskell-updates` PR you opened above.
 
 Before doing this, make sure of the following:
 
--   All Haskell packages that fail to build are correctly marked broken or transitively broken.
+- All Haskell packages that fail to build are correctly marked broken or transitively broken.
 
--   The `maintained` and `mergeable` jobs are passing on Hydra.
+- The `maintained` and `mergeable` jobs are passing on Hydra.
 
--   The maintainers for any maintained Haskell packages that are newly broken have been pinged on GitHub and given at least a week to fix their packages.
-    This is especially important for widely-used packages like `cachix`.
+- The maintainers for any maintained Haskell packages that are newly broken have been pinged on GitHub and given at least a week to fix their packages.
+  This is especially important for widely-used packages like `cachix`.
 
--   Keep an eye on the next `staging-next` iteration (which is branched off from `staging`) to confirm that there are no show stopping issues stemming from interactions between changes on `staging` and `haskell-updates`.
-    Also be aware that build or eval regressions from a `haskell-updates` iteration may only become apparent on `staging-next`, especially when the `haskell-updates` jobset had e.g. Darwin builds disabled.
+- Keep an eye on the next `staging-next` iteration (which is branched off from `staging`) to confirm that there are no show stopping issues stemming from interactions between changes on `staging` and `haskell-updates`.
+  Also be aware that build or eval regressions from a `haskell-updates` iteration may only become apparent on `staging-next`, especially when the `haskell-updates` jobset had e.g. Darwin builds disabled.
 
 ## Script for Merging `haskell-updates` and Opening a New PR
 
 There is a script that automates merging the current `haskell-updates` PR and opening the next one.
 When you want to merge the currently open `haskell-updates` PR, you can run the script with the following steps:
 
-1.  Make sure you have previously authenticated with the `gh` command.
-    The script uses the `gh` command to merge the current PR and open a new one.
-    You should only need to do this once.
+1. Make sure you have previously authenticated with the `gh` command.
+   The script uses the `gh` command to merge the current PR and open a new one.
+   You should only need to do this once.
 
-    This command can be used to authenticate:
+   This command can be used to authenticate:
 
-    ```bash
-    gh auth login
-    ```
+   ```bash
+   gh auth login
+   ```
 
-    This command can be used to confirm that you have already authenticated:
+   This command can be used to confirm that you have already authenticated:
 
-    ```bash
-    gh auth status
-    ```
+   ```bash
+   gh auth status
+   ```
 
-1.  Make sure you have correctly marked packages broken.
-    One of the previous sections explains how to do this.
+1. Make sure you have correctly marked packages broken.
+   One of the previous sections explains how to do this.
 
-    In short:
+   In short:
 
-    ```bash
-    ./maintainers/scripts/haskell/hydra-report.hs get-report
-    ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
-    ./maintainers/scripts/haskell/mark-broken.sh --do-commit
-    ```
+   ```bash
+   ./maintainers/scripts/haskell/hydra-report.hs get-report
+   ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
+   ./maintainers/scripts/haskell/mark-broken.sh --do-commit
+   ```
 
-1.  Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
-    See one of the following sections for how to do this.
-    Make sure there are no evaluation errors.
-    If there are remaining evaluation errors, fix them before continuing with this merge.
+1. Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
+   See one of the following sections for how to do this.
+   Make sure there are no evaluation errors.
+   If there are remaining evaluation errors, fix them before continuing with this merge.
 
-1.  Run the script to merge `haskell-updates`:
+1. Run the script to merge `haskell-updates`:
 
-    ```bash
-    ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
-    ```
+   ```bash
+   ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
+   ```
 
-    Find the PR number easily [here](https://github.com/nixos/nixpkgs/pulls?q=is%3Apr+is%3Aopen+head%3Ahaskell-updates)
+   Find the PR number easily [here](https://github.com/nixos/nixpkgs/pulls?q=is%3Apr+is%3Aopen+head%3Ahaskell-updates)
 
-    This does the following things:
+   This does the following things:
 
-    1.  Fetches `origin`, makes sure you currently have the `haskell-updates` branch checked out, and makes sure your currently checked-out `haskell-updates` branch is on the same commit as `origin/haskell-updates`.
+   1. Fetches `origin`, makes sure you currently have the `haskell-updates` branch checked out, and makes sure your currently checked-out `haskell-updates` branch is on the same commit as `origin/haskell-updates`.
 
-    1.  Merges the currently open `haskell-updates` PR.
+   1. Merges the currently open `haskell-updates` PR.
 
-    1.  Updates Stackage and Hackage snapshots.
-        Regenerates the Haskell package set.
+   1. Updates Stackage and Hackage snapshots.
+      Regenerates the Haskell package set.
 
-    1.  Pushes the commits updating Stackage and Hackage and opens a new `haskell-updates` PR on Nixpkgs.
-        If you'd like to do this by hand, look in the script for the recommended PR title and body text.
+   1. Pushes the commits updating Stackage and Hackage and opens a new `haskell-updates` PR on Nixpkgs.
+      If you'd like to do this by hand, look in the script for the recommended PR title and body text.
 
 ## Update Hackage Version Information
 
@@ -216,49 +216,49 @@ The best time to do this is after `staging-next` has been merged since this is t
 
 Here are some additional tips that didn't fit in above.
 
--   Hydra tries to evaluate the `haskell-updates` branch (in the [`nixpkgs:haskell-updates`](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset) every 4 hours.
-    It is possible to force a new Hydra evaluation without waiting 4 hours by the following steps:
+- Hydra tries to evaluate the `haskell-updates` branch (in the [`nixpkgs:haskell-updates`](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset) every 4 hours.
+  It is possible to force a new Hydra evaluation without waiting 4 hours by the following steps:
 
-    1. Log into Hydra with your GitHub or Google account.
-    1. Go to the [nixpkgs:haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset.
-    1. Click the `Actions` button.
-    1. Select `Evaluate this jobset`.
-    1. If you refresh the page, there should be a new `Evaluation running since:` line.
-    1. Evaluations take about 10 minutes to finish.
+  1. Log into Hydra with your GitHub or Google account.
+  1. Go to the [nixpkgs:haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) jobset.
+  1. Click the `Actions` button.
+  1. Select `Evaluate this jobset`.
+  1. If you refresh the page, there should be a new `Evaluation running since:` line.
+  1. Evaluations take about 10 minutes to finish.
 
--   It is sometimes helpful to update the version of [`cabal2nix` / `hackage2nix`](https://github.com/NixOS/cabal2nix) that our maintainer scripts use.
-    This can be done with the [`maintainers/scripts/haskell/update-cabal2nix-unstable.sh`](../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh) script.
+- It is sometimes helpful to update the version of [`cabal2nix` / `hackage2nix`](https://github.com/NixOS/cabal2nix) that our maintainer scripts use.
+  This can be done with the [`maintainers/scripts/haskell/update-cabal2nix-unstable.sh`](../../../maintainers/scripts/haskell/update-cabal2nix-unstable.sh) script.
 
-    You might want to do this if a user contributes a fix to `cabal2nix` that will immediately fix a Haskell package in Nixpkgs.
-    First, merge in the PR to `cabal2nix`, then run `update-cabal2nix-unstable.sh`.
-    Finally, run [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) to regenerate the Hackage package set with the updated version of `hackage2nix`.
+  You might want to do this if a user contributes a fix to `cabal2nix` that will immediately fix a Haskell package in Nixpkgs.
+  First, merge in the PR to `cabal2nix`, then run `update-cabal2nix-unstable.sh`.
+  Finally, run [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) to regenerate the Hackage package set with the updated version of `hackage2nix`.
 
--   Make sure never to update the Hackage package hashes in [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the pinned Stackage Nightly versions on the release branches (like `release-21.05`).
+- Make sure never to update the Hackage package hashes in [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the pinned Stackage Nightly versions on the release branches (like `release-21.05`).
 
-    This means that the [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh) and [`update-stackage.sh`](../../../maintainers/scripts/haskell/update-stackage.sh) scripts should never be used on the release branches.
+  This means that the [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh) and [`update-stackage.sh`](../../../maintainers/scripts/haskell/update-stackage.sh) scripts should never be used on the release branches.
 
-    However, changing other files in `./.` and regenerating the package set is encouraged.
-    This can be done with [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) as described above.
+  However, changing other files in `./.` and regenerating the package set is encouraged.
+  This can be done with [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh) as described above.
 
--   The Haskell team members generally hang out in the Matrix room [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org).
+- The Haskell team members generally hang out in the Matrix room [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org).
 
--   This is a checklist for things that need to happen when a new member is added to the Nixpkgs Haskell team.
+- This is a checklist for things that need to happen when a new member is added to the Nixpkgs Haskell team.
 
-    1.  Add the person to the [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell) team.
-        You may need to ask someone in the NixOS organization to do this, like [@domenkozar](https://github.com/domenkozar).
-        This gives the new member access to the GitHub repos like [cabal2nix](https://github.com/NixOS/cabal2nix).
+  1. Add the person to the [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell) team.
+     You may need to ask someone in the NixOS organization to do this, like [@domenkozar](https://github.com/domenkozar).
+     This gives the new member access to the GitHub repos like [cabal2nix](https://github.com/NixOS/cabal2nix).
 
-    1.  Add the person as a maintainer for the following packages on Hackage:
-        - https://hackage.haskell.org/package/cabal2nix
-        - https://hackage.haskell.org/package/distribution-nixpkgs
-        - https://hackage.haskell.org/package/hackage-db
-        - https://hackage.haskell.org/package/jailbreak-cabal
-        - https://hackage.haskell.org/package/language-nix
+  1. Add the person as a maintainer for the following packages on Hackage:
+     - https://hackage.haskell.org/package/cabal2nix
+     - https://hackage.haskell.org/package/distribution-nixpkgs
+     - https://hackage.haskell.org/package/hackage-db
+     - https://hackage.haskell.org/package/jailbreak-cabal
+     - https://hackage.haskell.org/package/language-nix
 
-    1.  Add the person to the `haskell` team in [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
-        This team is responsible for some important packages in [release-haskell.nix](../../top-level/release-haskell.nix).
+  1. Add the person to the `haskell` team in [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
+     This team is responsible for some important packages in [release-haskell.nix](../../top-level/release-haskell.nix).
 
-    1.  Update the [Nextcloud Calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) and work the new member into the `haskell-updates` rotation.
+  1. Update the [Nextcloud Calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) and work the new member into the `haskell-updates` rotation.
 
-    1.  Optionally, have the new member add themselves to the Haskell section in [`OWNERS`](../../../ci/OWNERS).
-        This will cause them to get pinged on most Haskell-related PRs.
+  1. Optionally, have the new member add themselves to the Haskell section in [`OWNERS`](../../../ci/OWNERS).
+     This will cause them to get pinged on most Haskell-related PRs.
