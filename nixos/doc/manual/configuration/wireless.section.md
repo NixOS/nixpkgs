@@ -128,7 +128,7 @@ The secrets file should be owned and placed in a location accessible (only) by t
 Only certain fields support the `ext:` syntax, for example `psk`, `sae_password` and `password`, but not `ssid`.
 :::
 
-## Imperative configuration  {#sec-wireless-imperative}
+## Imperative configuration {#sec-wireless-imperative}
 
 It can be useful to add a new network without rebuilding the NixOS configuration, particularly if you don't yet have Internet access.
 Setting [](#opt-networking.wireless.userControlled) to `true` will allow users of the `wpa_supplicant` group to configure wpa_supplicant imperatively.
