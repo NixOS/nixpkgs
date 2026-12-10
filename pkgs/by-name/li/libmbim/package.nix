@@ -9,7 +9,7 @@
   python3,
   help2man,
   bash-completion,
-  bash,
+  bashNonInteractive,
   buildPackages,
   withIntrospection ?
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     bash-completion
-    bash
+    bashNonInteractive # for shebangs
   ];
 
   doCheck = true;
