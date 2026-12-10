@@ -100,6 +100,7 @@ At each upgrade, please run the tests `tests.texlive.shebangs` to verify that al
 Please review manually all binaries in the `broken` and `ignored` lists of `tests.texlive.binaries` at least once for each major TeX Live release.
 
 Since the tests cannot catch all runtime dependencies, you should grep the `$TEXMFDIST/scripts` folder for common cases, for instance (where `$scripts` points to the relevant folder of `scheme-full`):
+
 - Calls to `exec $interpreter`
   ```
   grep -IRS 'exec ' "$TEXMFDIST/scripts" | cut -d: -f2 | sort -u | less -S

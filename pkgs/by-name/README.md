@@ -130,6 +130,7 @@ $ ./ci/nixpkgs-vet.sh master
 ## Recommendation for new packages with multiple versions
 
 These checks of the `pkgs/by-name` structure can cause problems in combination:
+
 1. New top-level packages using `callPackage` must be defined via `pkgs/by-name`.
 2. Packages in `pkgs/by-name` cannot refer to files outside their own directory.
 

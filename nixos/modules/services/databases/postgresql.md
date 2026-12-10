@@ -93,6 +93,7 @@ Until `services.postgresql.ensureUsers.*.ensurePermissions` has been re-thought,
 Make sure to run this service after `postgresql.target`, not `postgresql.service`.
 
 They differ in two aspects:
+
 - `postgresql.target` includes `postgresql-setup`, so users managed via `ensureUsers` are already created.
 - `postgresql.target` will wait until PostgreSQL is in read-write mode after restoring from backup, while `postgresql.service` will already be ready when PostgreSQL is still recovering in read-only mode.
 
@@ -422,6 +423,7 @@ For example, to make `python3Packages.base58` available:
 ```
 
 This currently works for:
+
 - `plperl` by re-using `perl.withPackages`
 - `plpython3` by re-using `python3.withPackages`
 - `plr` by exposing `rPackages`

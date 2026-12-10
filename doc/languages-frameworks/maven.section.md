@@ -67,6 +67,7 @@ overrideMavenAttrs :: (AttrSet -> Derivation) | ((AttrSet -> Attrset) -> Derivat
 ```
 
 The output of `buildMavenPackage` has an `overrideMavenAttrs` attribute, which is a function that takes either
+
 - any subset of the attributes that can be passed to `buildMavenPackage`
 
   or
@@ -118,6 +119,7 @@ This also means that a failing test will trigger a new attempt to realise the fi
 For bigger Maven projects, this might lead to a long feedback cycle.
 
 Use `buildOffline = true` to change the behaviour of `buildMavenPackage to the following:
+
 1. Run `mvn de.qaware.maven:go-offline-maven-plugin:1.2.8:resolve-dependencies -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}` in the fixed-output derivation.
 2. Run `mvn package -o -nsu "-Dmaven.repo.local=$mvnDeps/.m2" ${mvnParameters}` in the main derivation.
 

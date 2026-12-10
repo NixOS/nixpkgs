@@ -1,6 +1,7 @@
 # Intel GPU Support in k3s
 
 This article makes the following assumptions:
+
 1. `services.k3s.enable` is already set to true
 2. The Linux kernel running is modern enough to support your GPU out of the box
 3. The desired driver is `i915` -- modify as needed for other drivers

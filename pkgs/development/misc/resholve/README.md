@@ -8,6 +8,7 @@ resholve is developed to enable the Nix package manager to package and integrate
 <!-- generated from resholve's repo; best to suggest edits there (or at least notify me) -->
 
 This will hopefully make its way into the Nixpkgs manual soon, but until then I'll outline how to use the functions:
+
 - `resholve.mkDerivation` (formerly `resholvePackage`)
 - `resholve.writeScript` (formerly `resholveScript`)
 - `resholve.writeScriptBin` (formerly `resholveScriptBin`)
@@ -23,6 +24,7 @@ The main difference between `resholve.mkDerivation` and other builder functions 
 Each "solution" (k=v pair) in this attrset describes one resholve invocation.
 
 > NOTE: For most shell packages, one invocation will probably be enough:
+>
 > - Packages with a single script will only need one solution.
 > - Packages with multiple scripts can still use one solution if the scripts don't require conflicting directives.
 > - Packages with scripts that require conflicting directives can use multiple solutions to resolve the scripts separately, but produce a single package.
@@ -96,6 +98,7 @@ resholve.mkDerivation rec {
 
 Both of these functions have the same basic API.
 The examples are a little trivial, so I'll also link to some real-world examples:
+
 - [shell.nix from abathur/tdverpy](https://github.com/abathur/tdverpy/blob/e1f956df3ed1c7097a5164e0c85b178772e277f5/shell.nix#L6-L13)
 
 ```nix
@@ -188,6 +191,7 @@ Here's an overview:
 
 In order to resolve a script, resholve will make you disambiguate how it should handle any potential problems it encounters with directives.
 There are currently 3 types:
+
 1. `fake` directives tell resholve to pretend it knows about an identifier such as a function, builtin, external command, etc. if there's a good reason it doesn't already know about it.
    Common examples:
    - builtins for a non-bash shell
@@ -209,6 +213,7 @@ There are currently 3 types:
 
 Each of these 3 types is represented by its own attrset, where you can think of the key as a scope.
 The value should be:
+
 - `true` for any directives that the resholve CLI accepts as a single word
 - a list of strings for all other options
 <!--

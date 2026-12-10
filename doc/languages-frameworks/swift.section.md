@@ -250,6 +250,7 @@ To disable the SwiftPM install phase, include the following in your derivation:
 
 Nixpkgs includes the stdlib macros (ObservationMacros and SwiftMacros) and FoundationMacros in the toolchain.
 Packages that need macros for Apple frameworks on Darwin have two options:
+
 - `open-apple-macros` provides open-source implementations of FoundationModelsMacros and SwiftUIMacros; or
 - `darwin.xcode-macros` provides macro libraries from Xcode not otherwise included in the toolchain, but they are unfree.
 

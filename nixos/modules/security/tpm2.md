@@ -67,6 +67,7 @@ The kernel resource manager has seen more active development and is the resource
 
 As alluded to previously, there are a number of ways of speaking the client side TCTI that all amount to wrappers around ESAPI.
 They include:
+
 * FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
 * pytss - a python library that wraps ESAPI and FAPI.
   Contained in the `tpm2-pytss` package.

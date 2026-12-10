@@ -8,6 +8,7 @@ A conventional NixOS service is a module that defines options under `systemd.ser
 The resulting configuration is non-modular, which leads to problems with composability, reuse, and portability.
 
 A *modular service* splits the conventional service into two parts:
+
 - the modular service itself, which is a module that defines values for a core set of the service's options, like processes and config files, in a service manager-agnostic way;
 - a configuration management framework, which consumes the modular service and turns those "abstract" options into service-manager specific ones.
 
@@ -29,6 +30,7 @@ Crucially, these options have the type [`attrsOf`] [`submodule`].
 The name of the service is the attribute name corresponding to `attrsOf`.
 <!-- ^ This is how composition is *always* provided, instead of a difficult thing (but this is reference docs, not a changelog) -->
 The `submodule` is pre-loaded with two modules:
+
 - a generic module that is intended to be portable
 - a module with systemd-specific options, whose values or defaults derive from the generic module's option values.
 
@@ -79,6 +81,7 @@ Similarly, other configuration managers can declare their own options for servic
 Compared to traditional services, modular services are inherently more composable, by virtue of being modules and receiving a user-provided name when imported.
 However, composition can not end there, because services need to be able to interact with each other.
 This can be achieved in two ways:
+
 1. Users can link services together by providing the necessary NixOS configuration.
 2. Services can be compositions of other services.
 

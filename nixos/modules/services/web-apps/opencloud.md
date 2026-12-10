@@ -11,6 +11,7 @@ OpenCloud is configured using a combination of YAML and environment variables.
 The full documentation can be found at [OpenCloud Admin Docs](https://docs.opencloud.eu/docs/admin/intro).
 
 The general flow of configuring OpenCloud is:
+
 - configure services with `services.opencloud.settings.<service>` when possible
 - configure global settings that affect multiple services via `services.opencloud.environment`
 - allow NixOS to provision a default `opencloud.yaml` for you, containing default credentials for communication between the microservices

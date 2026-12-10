@@ -20,6 +20,7 @@ There are a lot of nuances that can be controlled by the units which are explain
 
 After calculating what should be done, the actions are carried out.
 The order of actions is always the same:
+
 - Stop units (`systemctl stop`)
 - Run activation script (`$out/activate`)
 - See if the activation script requested more units to restart

@@ -1259,6 +1259,7 @@ A trivial test run would be:
 However, many repositories' test suites do not translate well to nix's build sandbox, and will generally need many tests to be disabled.
 
 This is achievable by
+
 - Including paths or test items (`path/to/file.py::MyClass` or `path/to/file.py::MyClass::test_method`) with positional arguments.
 - Excluding paths with `--ignore` or globbed paths with `--ignore-glob`.
 - Excluding test items using the `--deselect` flag.

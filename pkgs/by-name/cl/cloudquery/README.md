@@ -150,6 +150,7 @@ pkgs.mkShell {
 #### How withPlugins Works
 
 The `withPlugins` function:
+
 1. Takes a list of plugin derivations
 2. Creates a symlink tree combining all plugins in a single directory
 3. Wraps the cloudquery binary with the `NIX_CQ_PLUGINS` environment variable pointing to this directory
@@ -172,6 +173,7 @@ registry: local
 ```
 
 Where:
+
 - `{type}` is either `source` or `destination`
 - `{name}` is the plugin name (e.g., `aws`, `postgresql`)
 

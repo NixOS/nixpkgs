@@ -243,6 +243,7 @@ Otherwise, just describe the single argument or start the arguments' definition 
 ```
 
 Checklist:
+
 - Start with a synopsis, to show the order of positional arguments.
 - Metavariables are in emphasized code spans: ``` *`arg1`* ```.
   Metavariables are placeholders where users may write arbitrary expressions.

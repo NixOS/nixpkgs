@@ -67,6 +67,7 @@ Unless you understand how the fetcher you're using calculates the hash from the 
    :::
 
    :::{.example #ex-fetchers-update-fod-hash}
+
    # Update source hash with the fake hash method
 
    Consider the following recipe that produces a plain file:
@@ -721,6 +722,7 @@ Most other fetchers return a directory rather than a single file.
 ## `fetchDebianPatch` {#fetchdebianpatch}
 
 A wrapper around `fetchpatch`, which takes:
+
 - `patch` and `hash`: the patch's filename, and its hash after normalization by `fetchpatch`;
 - `pname`: the Debian source package's name;
 - `version`: the upstream version number;

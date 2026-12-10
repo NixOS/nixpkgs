@@ -89,6 +89,7 @@ Add the nixpkgs dependency to `extrabuildInputs`.
 ## Strategy: nixpkgs FindPackage
 
 A compatible nixpkgs package exists but either:
+
 - CPM uses a different `NAME` than the cmake package name
 - cmake target names differ from what tracy expects
 

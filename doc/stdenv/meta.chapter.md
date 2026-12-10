@@ -374,6 +374,7 @@ Code which is intentionally obfuscated by a third party, for example by using a 
 
 Package's `meta.identifiers` attribute specifies information about software identifiers associated with this package.
 Software identifiers are used, for example:
+
 * to generate Software Bill of Materials (SBOM) that lists all components used to build the software, which can later be used to perform vulnerability or license analysis of the resulting software;
 * to lookup software in different vulnerability databases or report new vulnerabilities to them.
 

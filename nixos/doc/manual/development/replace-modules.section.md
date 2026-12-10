@@ -7,6 +7,7 @@ This can be used to import a set of modules from another channel while keeping t
 `disabledModules` is a top level attribute like `imports`, `options` and `config`.
 It contains a list of modules that will be disabled.
 This can either be:
+
  - the full path to the module,
  - or a string with the filename relative to the modules path (eg. \<nixpkgs/nixos/modules> for nixos),
  - or an attribute set containing a specific `key` attribute.

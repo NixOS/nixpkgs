@@ -126,6 +126,7 @@ For more detail about managing the `deps.json` file, see [Generating and updatin
   Referenced projects can be packed with `buildDotnetModule` by setting the `packNupkg = true` attribute and passing a list of derivations to `buildInputs`.
   Since we are sharing referenced projects as NuGets they must be added to csproj/fsproj files as `PackageReference` as well.
  For example, your project has a local dependency:
+
  ```xml
      <ProjectReference Include="../foo/bar.fsproj" />
  ```

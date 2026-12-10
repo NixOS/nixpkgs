@@ -4,6 +4,7 @@ This hook defaults a variety of environment variables known to control thread co
 Many of these otherwise default to `$(nproc)`, which causes massive overloads on build machines if nix build jobs and build cores are already tuned to fully use compute capacity of a builder without additional parallelism.
 
 Currently sets the following environment variables:
+
 - [`OMP_NUM_THREADS`](https://www.openmp.org/spec-html/5.0/openmpse50.html)
 - [`OPENBLAS_NUM_THREADS`](https://github.com/OpenMathLib/OpenBLAS/blob/e7b45174355edec1f04de1cabcf5ca6a98ea7fbc/USAGE.md#how-can-i-use-openblas-in-multi-threaded-applications)
 - [`MKL_NUM_THREADS`](https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2023-0/mkl-domain-num-threads.html)

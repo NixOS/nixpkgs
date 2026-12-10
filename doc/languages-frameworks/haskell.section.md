@@ -119,6 +119,7 @@ We remove GHC versions according to the following policy:
 #### Major GHC versions {#major-ghc-deprecation}
 
 We keep the following GHC major versions:
+
 1. The current Stackage LTS as the default and all later major versions.
 2. The two latest major versions older than our default.
 3. The currently recommended GHCup version and all later major versions.
