@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   patches = [
-    ./reproducible-build.patch
+    ./clear-buildtime-info.patch
   ];
 
   # https://github.com/HDFGroup/hdf5/issues/6791
