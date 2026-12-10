@@ -17,12 +17,12 @@ Furthermore, the automatically generated names are dumped in `collisions.json` f
 
 ### Extensions updates
 
-#### For everyday updates:
+#### For everyday updates
 
 1. Run `update-extensions.py`.
 2. Update `extensionRenames.nix` according to the comment at the top.
 
-#### To package the extensions for a new GNOME version:
+#### To package the extensions for a new GNOME version
 
 1. Add a new `gnomeXYExtensions` set in `default.nix`.
 2. Update `all-packages.nix` accordingly.
@@ -30,7 +30,7 @@ Furthermore, the automatically generated names are dumped in `collisions.json` f
 3. Update `supported_versions` in `update-extensions.py`.
 4. Follow the [For everyday updates](#for-everyday-updates) section.
 
-#### For GNOME updates:
+#### For GNOME updates
 
 1. Follow the [To package the extensions for new GNOME version](#to-package-the-extensions-for-new-gnome-version) section, if required.
 2. Update `versions_to_merge` variable in `./update-extensions.py`.
