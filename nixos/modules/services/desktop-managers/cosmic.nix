@@ -77,6 +77,7 @@ in
       "/share/cosmic"
       "/share/cosmic-layouts"
       "/share/cosmic-themes"
+      "/share/icons"
     ];
     environment.systemPackages = utils.removePackagesByName (
       corePkgs
@@ -94,6 +95,7 @@ in
           cosmic-reader
           cosmic-screenshot
           cosmic-term
+          cosmic-theme-bundles
           cosmic-viewer
           cosmic-wallpapers
           cosmic-sound-theme
