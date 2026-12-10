@@ -2109,7 +2109,7 @@ in
   zipline = runTest ./zipline.nix;
   zoneminder = runTest ./zoneminder.nix;
   zookeeper = runTest ./zookeeper.nix;
-  zoom-us = runTest ./zoom-us.nix;
+  zoom-us = import ./zoom-us { inherit runTest; };
   zram-generator = runTest ./zram-generator.nix;
   zrepl = runTest ./zrepl.nix;
   zwave-js = runTest ./zwave-js.nix;
