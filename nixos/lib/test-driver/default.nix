@@ -111,9 +111,13 @@ buildPythonApplication {
   checkPhase = ''
     echo -e "\x1b[32m## run tests\x1b[0m"
     pytest --doctest-modules -p no:cacheprovider test_driver tests
-    echo -e "\x1b[32m## run ty\x1b[0m"
-    # Installation adds the driver to PYTHONPATH; keep ty imports in the source tree.
-    PYTHONPATH=".:$PYTHONPATH" ty check --error-on-warning test_driver extract-docstrings.py
+    # Check both host platforms so platform guards cannot hide errors on the builder.
+    for platform in linux darwin; do
+      echo -e "\x1b[32m## run ty ($platform)\x1b[0m"
+      # Installation adds the driver to PYTHONPATH; keep ty imports in the source tree.
+      PYTHONPATH=".:$PYTHONPATH" ty check --python-platform "$platform" \
+        --error-on-warning test_driver extract-docstrings.py
+    done
     echo -e "\x1b[32m## run ruff check\x1b[0m"
     ruff check .
     echo -e "\x1b[32m## run ruff format\x1b[0m"
