@@ -23,11 +23,11 @@ A one-time manual update is required:
 
 1. Before you update take a backup of your YouTrack instance!
 2. Migrate the options you set in `services.youtrack.extraParams` and `services.youtrack.jvmOpts` to `services.youtrack.generalParameters` and `services.youtrack.environmentalParameters` (see the examples and [the YouTrack docs](https://www.jetbrains.com/help/youtrack/server/2023.3/YouTrack-Java-Start-Parameters.html))
-2. To start the upgrade set `services.youtrack.package = pkgs.youtrack`
-3. YouTrack then starts in upgrade mode, meaning you need to obtain the wizard token as above
-4. Select you want to **Upgrade** YouTrack
-5. As source you select `/var/lib/youtrack/2022_3/teamsysdata/` (adopt if you have a different state path)
-6. Change the data directory location to `/var/lib/youtrack/data/`.
-  The other paths should already be right.
+3. To start the upgrade set `services.youtrack.package = pkgs.youtrack`
+4. YouTrack then starts in upgrade mode, meaning you need to obtain the wizard token as above
+5. Select you want to **Upgrade** YouTrack
+6. As source you select `/var/lib/youtrack/2022_3/teamsysdata/` (adopt if you have a different state path)
+7. Change the data directory location to `/var/lib/youtrack/data/`.
+   The other paths should already be right.
 
 If you migrate a larger YouTrack instance, it might be useful to set `-Dexodus.entityStore.refactoring.forceAll=true` in `services.youtrack.generalParameters` for the first startup of YouTrack 2023.x.
