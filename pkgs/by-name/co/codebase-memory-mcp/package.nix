@@ -28,11 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile.cbm \
       --replace-fail "npm ci &&" ""
 
-    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+    ${
       # Keep mimalloc available through its direct API, without interposing on libc.
-      substituteInPlace Makefile.cbm \
-        --replace-fail 'ifneq ($(filter yes,$(IS_MINGW) $(IS_LINUX)),)' 'ifneq ($(filter yes,$(IS_MINGW)),)'
-    ''}
+      lib.optionalString stdenv.hostPlatform.isLinux ''
+        substituteInPlace Makefile.cbm \
+          --replace-fail 'ifneq ($(filter yes,$(IS_MINGW) $(IS_LINUX)),)' 'ifneq ($(filter yes,$(IS_MINGW)),)'
+      ''
+    }
 
     patchShebangs scripts/embed-frontend.sh
   '';
