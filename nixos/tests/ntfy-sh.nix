@@ -7,6 +7,7 @@
     {
       services.ntfy-sh.enable = true;
       services.ntfy-sh.settings.base-url = "http://localhost:2586";
+      services.ntfy-sh.database.type = "sqlite";
 
       # Create a user with user:123
       services.ntfy-sh.environmentFile = pkgs.writeText "ntfy.env" ''
