@@ -6,11 +6,13 @@
 
 At first, a secret key is needed to be generated.
 This can be done with e.g.
+
 ```ShellSession
 $ openssl rand -base64 64
 ```
 
 After that, `plausible` can be deployed like this:
+
 ```nix
 {
   services.plausible = {

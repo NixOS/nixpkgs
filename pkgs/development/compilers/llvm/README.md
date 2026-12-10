@@ -14,6 +14,7 @@
      debugging patch errors easy, e.g., `nix build .#llvmPackages_git.clang -L --keep-failed`
 
   2. The build will error out with something similar to this:
+
      ```sh
      ...
      clang-unstable> patching sources

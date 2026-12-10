@@ -23,6 +23,7 @@ Non-goals are:
 ## Tests
 
 Tests are declared in [`tests.sh`](./tests.sh) and can be run using
+
 ```
 ./tests.sh
 ```
@@ -30,6 +31,7 @@ Tests are declared in [`tests.sh`](./tests.sh) and can be run using
 ## Benchmark
 
 A simple benchmark against the HEAD commit can be run using
+
 ```
 ./benchmark.sh HEAD
 ```

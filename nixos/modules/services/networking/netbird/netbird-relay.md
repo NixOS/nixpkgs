@@ -78,6 +78,7 @@ Finally, you must let `netbird.server` know about the new relay:
   };
 }
 ```
+
 Done!
 
 ## TLS with Let's Encrypt {#module-services-netbird-relay-tls}

@@ -30,11 +30,13 @@ If the build fails and Nix is run with the `-K/--keep-failed` option, a script `
 ### Examples {#vm-tools-runInLinuxVM-examples}
 
 Build the derivation hello inside a VM:
+
 ```nix
 { pkgs }: with pkgs; with vmTools; runInLinuxVM hello
 ```
 
 Build inside a VM with extra memory:
+
 ```nix
 { pkgs }:
 with pkgs;
@@ -47,6 +49,7 @@ runInLinuxVM (
 ```
 
 Use VM with a disk image (implicitly sets `diskImage`, see [`vmTools.createEmptyImage`](#vm-tools-createEmptyImage)):
+
 ```nix
 { pkgs }:
 with pkgs;
@@ -74,6 +77,7 @@ Takes a file, such as an ISO, and extracts its contents into the store.
 ### Examples {#vm-tools-extractFs-examples}
 
 Extract the contents of an ISO file:
+
 ```nix
 { pkgs }: with pkgs; with vmTools; extractFs { file = ./image.iso; }
 ```
@@ -93,11 +97,13 @@ Generate a script that can be used to run an interactive session in the given im
 ### Examples {#vm-tools-makeImageTestScript-examples}
 
 Create a script for running a Fedora 43 VM:
+
 ```nix
 { pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.fedora43x86_64
 ```
 
 Create a script for running an Ubuntu 24.04 VM:
+
 ```nix
 { pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.ubuntu2404x86_64
 ```
@@ -143,6 +149,7 @@ A set of functions that build a predefined set of minimal Linux distributions im
 ### Examples {#vm-tools-diskImageFuns-examples}
 
 8GiB image containing Firefox in addition to the default packages:
+
 ```nix
 { pkgs }:
 pkgs.vmTools.diskImageFuns.ubuntu2404x86_64 {

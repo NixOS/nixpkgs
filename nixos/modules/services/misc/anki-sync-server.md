@@ -10,6 +10,7 @@ This module is compatible only with Anki versions >=2.1.66, due to [recent enhan
 By default, the module creates a [`systemd`](https://www.freedesktop.org/wiki/Software/systemd/) unit which runs the sync server with an isolated user using the systemd `DynamicUser` option.
 
 This can be done by enabling the `anki-sync-server` service:
+
 ```nix
 { ... }:
 

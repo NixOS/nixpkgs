@@ -39,6 +39,7 @@ and install it in your profile with
 ```shell
 nix-env -if build.nix
 ```
+
 Now you can use the Lua interpreter, as well as the extra packages (`busted`, `luafilesystem`) that you added to the environment.
 
 #### Lua environment defined in `~/.config/nixpkgs/config.nix` {#lua-environment-defined-in-.confignixpkgsconfig.nix}
@@ -66,6 +67,7 @@ and install it in your profile with
 ```shell
 nix-env -iA nixpkgs.myLuaEnv
 ```
+
 The environment is installed by referring to the attribute, and considering the `nixpkgs` channel was used.
 
 #### Lua environment defined in `/etc/nixos/configuration.nix` {#lua-environment-defined-in-etcnixosconfiguration.nix}
@@ -129,6 +131,7 @@ The other method, which is not recommended, does not create an environment and r
 ```sh
 $ nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
 ```
+
 Again, it is possible to launch the interpreter from the shell.
 The Lua interpreter has the attribute `pkgs` which contains all Lua libraries for that specific interpreter.
 
@@ -208,6 +211,7 @@ Each interpreter has the following attributes:
 
 The `buildLuarocksPackage` function is implemented in `pkgs/development/interpreters/lua-5/build-luarocks-package.nix`
 The following is an example:
+
 ```nix
 {
   luaposix = buildLuarocksPackage {

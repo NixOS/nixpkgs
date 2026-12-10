@@ -13,6 +13,7 @@ FoundationDB (or "FDB") is an open source, distributed, transactional key-value 
 ## Configuring and basic setup {#module-services-foundationdb-configuring}
 
 To enable FoundationDB, add the following to your {file}`configuration.nix`:
+
 ```nix
 {
   services.foundationdb.enable = true;
@@ -25,6 +26,7 @@ Due to the fact FoundationDB network protocols and on-disk storage formats may c
 Note that minor, bugfix releases are always compatible.
 
 After running {command}`nixos-rebuild`, you can verify whether FoundationDB is running by executing {command}`fdbcli` (which is added to {option}`environment.systemPackages`):
+
 ```ShellSession
 $ sudo -u foundationdb fdbcli
 Using cluster file `/etc/foundationdb/fdb.cluster'.
@@ -56,6 +58,7 @@ fdb>
 You can also write programs using the available client libraries.
 For example, the following Python program can be run in order to grab the cluster status, as a quick example.
 (This example uses {command}`nix-shell` shebang support to automatically supply the necessary Python modules).
+
 ```ShellSession
 a@link> cat fdb-status.py
 #! /usr/bin/env nix-shell
@@ -95,6 +98,7 @@ See below for more on scaling to increase this.
 
 FoundationDB stores all data for all server processes under {file}`/var/lib/foundationdb`.
 You can override this using {option}`services.foundationdb.dataDir`, e.g.
+
 ```nix
 { services.foundationdb.dataDir = "/data/fdb"; }
 ```
