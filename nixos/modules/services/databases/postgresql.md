@@ -516,8 +516,8 @@ See also {manpage}`systemd.unit(5)`.
 
 It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
 
-- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
-- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
+- `postgresql.service` is `active` if the database is **at least** in read-only mode.
+- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
 
 This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
 
