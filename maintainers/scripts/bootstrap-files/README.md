@@ -106,19 +106,19 @@ There are two types of bootstrap files:
 - natively built `stdenvBootstrapTools.build` Hydra jobs in [`nixpkgs:trunk`](https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs) jobset.
   Incomplete list of examples is:
 
-  * `aarch64-unknown-linux-musl.nix`
-  * `i686-unknown-linux-gnu.nix`
+  - `aarch64-unknown-linux-musl.nix`
+  - `i686-unknown-linux-gnu.nix`
 
   These are Tier 1 Hydra platforms.
 
 - cross-built by `bootstrapTools.build` Hydra jobs in [`nixpkgs:cross-trunk`](https://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs) jobset.
   Incomplete list of examples is:
 
-  * `mips64el-unknown-linux-gnuabi64.nix`
-  * `mips64el-unknown-linux-gnuabin32.nix`
-  * `mipsel-unknown-linux-gnu.nix`
-  * `powerpc64le-unknown-linux-gnu.nix`
-  * `riscv64-unknown-linux-gnu.nix`
+  - `mips64el-unknown-linux-gnuabi64.nix`
+  - `mips64el-unknown-linux-gnuabin32.nix`
+  - `mipsel-unknown-linux-gnu.nix`
+  - `powerpc64le-unknown-linux-gnu.nix`
+  - `riscv64-unknown-linux-gnu.nix`
 
   These are usually Tier 2 and lower targets.
 

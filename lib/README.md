@@ -155,8 +155,8 @@ fileset/tests.sh
 
   Examples:
 
-  * lib.getExe': check arguments
-  * lib.fileset: Add an additional argument in the design docs
+  - lib.getExe': check arguments
+  - lib.fileset: Add an additional argument in the design docs
 
     Closes #264537
 

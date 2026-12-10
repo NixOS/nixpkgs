@@ -242,15 +242,15 @@ The following is an example:
 
 The `buildLuarocksPackage` delegates most tasks to luarocks:
 
-* it adds `luarocks` as an unpacker for `src.rock` files (zip files really).
-* `configurePhase` writes a temporary luarocks configuration file which location is exported via the environment variable `LUAROCKS_CONFIG`.
-* the `buildPhase` does nothing.
-* `installPhase` calls `luarocks make --deps-mode=none --tree $out` to build and install the package
-* In the `postFixup` phase, the `wrapLuaPrograms` bash function is called to wrap all programs in the `$out/bin/*` directory to include `$PATH` environment variable and add dependent libraries to script's `LUA_PATH` and `LUA_CPATH`.
+- it adds `luarocks` as an unpacker for `src.rock` files (zip files really).
+- `configurePhase` writes a temporary luarocks configuration file which location is exported via the environment variable `LUAROCKS_CONFIG`.
+- the `buildPhase` does nothing.
+- `installPhase` calls `luarocks make --deps-mode=none --tree $out` to build and install the package
+- In the `postFixup` phase, the `wrapLuaPrograms` bash function is called to wrap all programs in the `$out/bin/*` directory to include `$PATH` environment variable and add dependent libraries to script's `LUA_PATH` and `LUA_CPATH`.
 
 It accepts as arguments:
 
-* 'luarocksConfig': a nix value that directly maps to the luarocks config used during the installation
+- 'luarocksConfig': a nix value that directly maps to the luarocks config used during the installation
 
 By default `meta.platforms` is set to the same value as the interpreter unless overridden otherwise.
 
@@ -283,6 +283,6 @@ Now, `ps` is set to `lua5_1.pkgs`, matching the version of the interpreter.
 
 Following rules should be respected:
 
-* Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
-* Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases.
+- Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
+- Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases.
   Depend on an explicit version instead, e.g. `lua5_4` or `lua54Packages`.

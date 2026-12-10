@@ -304,8 +304,8 @@ This can only be worked around by patching the affected tests accordingly.
 
 In some instances, it may be necessary to disable testing altogether (with `doCheck = false;`):
 
-* If no tests exist -- the `checkPhase` should be explicitly disabled to skip unnecessary build steps to speed up the build.
-* If tests are highly impure (e.g. due to network usage).
+- If no tests exist -- the `checkPhase` should be explicitly disabled to skip unnecessary build steps to speed up the build.
+- If tests are highly impure (e.g. due to network usage).
 
 There will be some corner-cases not listed above where it's sensible to disable tests.
 The above are just guidelines, and exceptions may be granted on a case-by-case basis.
@@ -406,10 +406,10 @@ For example, given a source path `src` containing `Cargo.toml` and `Cargo.lock`,
 The `src` attribute is required, as well as a hash specified through one of the `hash` attribute.
 The following optional attributes can also be used:
 
-* `name`: the name that is used for the dependencies tarball.
+- `name`: the name that is used for the dependencies tarball.
   If `name` is not specified, then the name `cargo-deps` will be used.
-* `sourceRoot`: when the `Cargo.lock`/`Cargo.toml` are in a subdirectory, `sourceRoot` specifies the relative path to these files.
-* `patches`: patches to apply before vendoring.
+- `sourceRoot`: when the `Cargo.lock`/`Cargo.toml` are in a subdirectory, `sourceRoot` specifies the relative path to these files.
+- `patches`: patches to apply before vendoring.
   This is useful when the `Cargo.lock`/`Cargo.toml` files need to be patched before vendoring.
 
 If a `Cargo.lock` file is available, you can alternatively use the `importCargoLock` function.
@@ -442,27 +442,27 @@ Building `cargoDeps` will then inform you of the correct hash.
 
 `rustPlatform` provides the following hooks to automate Cargo builds:
 
-* `cargoSetupHook`: configure Cargo to use dependencies vendored through `fetchCargoVendor` or `importCargoLock`.
+- `cargoSetupHook`: configure Cargo to use dependencies vendored through `fetchCargoVendor` or `importCargoLock`.
   This hook uses the `cargoDeps` environment variable to find the vendored dependencies.
   If a project already vendors its dependencies, the variable `cargoVendorDir` can be used instead.
   When the `Cargo.toml`/`Cargo.lock` files are not in `sourceRoot`, then the optional `cargoRoot` is used to specify the Cargo root directory relative to `sourceRoot`.
-* `cargoBuildHook`: use Cargo to build a crate.
+- `cargoBuildHook`: use Cargo to build a crate.
   If the crate to be built is a crate in e.g. a Cargo workspace, the relative path to the crate to build can be set through the optional `buildAndTestSubdir` environment variable.
   Features can be specified with `cargoBuildNoDefaultFeatures` and `cargoBuildFeatures`.
   Additional Cargo build flags can be passed through `cargoBuildFlags`.
-* `maturinBuildHook`: use [Maturin](https://github.com/PyO3/maturin) to build a Python wheel.
+- `maturinBuildHook`: use [Maturin](https://github.com/PyO3/maturin) to build a Python wheel.
   Similar to `cargoBuildHook`, the optional variable `buildAndTestSubdir` can be used to build a crate in a Cargo workspace.
   Additional Maturin flags can be passed through `maturinBuildFlags`.
-* `cargoCheckHook`: run tests using Cargo.
+- `cargoCheckHook`: run tests using Cargo.
   The build type for checks can be set using `cargoCheckType`.
   Features can be specified with `cargoCheckNoDefaultFeatures` and `cargoCheckFeatures`.
   Additional flags can be passed to the tests using `checkFlags` and `checkFlagsArray`.
   By default, tests are run in parallel.
   This can be disabled by setting `dontUseCargoParallelTests`.
-* `cargoNextestHook`: run tests using [cargo-nextest](https://github.com/nextest-rs/nextest).
+- `cargoNextestHook`: run tests using [cargo-nextest](https://github.com/nextest-rs/nextest).
   The same options for `cargoCheckHook` also applies to `cargoNextestHook`.
-* `cargoInstallHook`: install binaries and static/shared libraries that were built using `cargoBuildHook`.
-* `bindgenHook`: for crates which use `bindgen` as a build dependency, lets `bindgen` find `libclang` and `libclang` find the libraries in `buildInputs`.
+- `cargoInstallHook`: install binaries and static/shared libraries that were built using `cargoBuildHook`.
+- `bindgenHook`: for crates which use `bindgen` as a build dependency, lets `bindgen` find `libclang` and `libclang` find the libraries in `buildInputs`.
 
 #### Examples {#examples}
 

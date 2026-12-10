@@ -76,8 +76,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
   Examples:
 
-  * doc/stdenv: update the kernel config documentation to use `nix-shell`
-  * doc/getting-started: add information about `nix-update-script`
+  - doc/stdenv: update the kernel config documentation to use `nix-shell`
+  - doc/getting-started: add information about `nix-update-script`
 
     Closes #216321.
 
@@ -87,8 +87,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 The Nixpkgs repository documentation follows a set of conventions.
 
-* prose and technical writing follows the [style guide](./styleguide.md);
-* source files can use the [supported markdown features](#syntax);
+- prose and technical writing follows the [style guide](./styleguide.md);
+- source files can use the [supported markdown features](#syntax);
 
 ### Writing Function Documentation
 

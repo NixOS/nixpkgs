@@ -22,10 +22,10 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
 
   Examples:
 
-  * nixos/hydra: add bazBaz option
+  - nixos/hydra: add bazBaz option
 
     Dual baz behavior is needed to do foo.
-  * nixos/nginx: refactor config generation
+  - nixos/nginx: refactor config generation
 
     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
 

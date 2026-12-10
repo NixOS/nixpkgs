@@ -46,22 +46,22 @@ It is important that these packages are called from `pkgs/top-level/python-packa
 Based on the packages defined in `pkgs/top-level/python-packages.nix` an attribute set is created for each available Python interpreter.
 The available sets are
 
-* `pkgs.python3Packages`
-* `pkgs.python311Packages`
-* `pkgs.python312Packages`
-* `pkgs.python313Packages`
-* `pkgs.python314Packages`
-* `pkgs.python315Packages`
-* `pkgs.python316Packages`
-* `pkgs.pypy27Packages`
-* `pkgs.pypy310Packages`
+- `pkgs.python3Packages`
+- `pkgs.python311Packages`
+- `pkgs.python312Packages`
+- `pkgs.python313Packages`
+- `pkgs.python314Packages`
+- `pkgs.python315Packages`
+- `pkgs.python316Packages`
+- `pkgs.pypy27Packages`
+- `pkgs.pypy310Packages`
 
 and the aliases
 
-* `pkgs.python3Packages` pointing to `pkgs.python313Packages`
-* `pkgs.pypy2Packages` pointing to `pkgs.pypy27Packages`
-* `pkgs.pypy3Packages` pointing to `pkgs.pypy310Packages`
-* `pkgs.pypyPackages` pointing to `pkgs.pypy2Packages`
+- `pkgs.python3Packages` pointing to `pkgs.python313Packages`
+- `pkgs.pypy2Packages` pointing to `pkgs.pypy27Packages`
+- `pkgs.pypy3Packages` pointing to `pkgs.pypy310Packages`
+- `pkgs.pypyPackages` pointing to `pkgs.pypy2Packages`
 
 
 #### `buildPythonPackage` function {#buildpythonpackage-function}
@@ -138,10 +138,10 @@ buildPythonPackage (finalAttrs: {
 
 The `buildPythonPackage` mainly does four things:
 
-* In the [`buildPhase`](#build-phase), it calls `${python.pythonOnBuildForHost.interpreter} -m build --wheel` to build a wheel binary zipfile.
-* In the [`installPhase`](#ssec-install-phase), it installs the wheel file using `${python.pythonOnBuildForHost.interpreter} -m installer *.whl`.
-* In the [`postFixup`](#var-stdenv-postFixup) phase, the `wrapPythonPrograms` bash function is called to wrap all programs in the `$out/bin/*` directory to include `$PATH` environment variable and add dependent libraries to script's `sys.path`.
-* In the [`installCheck`](#ssec-installCheck-phase) phase, `${python.interpreter} -m pytest` is run.
+- In the [`buildPhase`](#build-phase), it calls `${python.pythonOnBuildForHost.interpreter} -m build --wheel` to build a wheel binary zipfile.
+- In the [`installPhase`](#ssec-install-phase), it installs the wheel file using `${python.pythonOnBuildForHost.interpreter} -m installer *.whl`.
+- In the [`postFixup`](#var-stdenv-postFixup) phase, the `wrapPythonPrograms` bash function is called to wrap all programs in the `$out/bin/*` directory to include `$PATH` environment variable and add dependent libraries to script's `sys.path`.
+- In the [`installCheck`](#ssec-installCheck-phase) phase, `${python.interpreter} -m pytest` is run.
 
 By default tests are run because [`doCheck = true`](#var-stdenv-doCheck).
 Test dependencies, like e.g. the test runner, should be added to [`nativeCheckInputs`](#var-stdenv-nativeCheckInputs).
@@ -153,9 +153,9 @@ By default `meta.platforms` is set to the same value as the interpreter unless o
 All parameters from [`stdenv.mkDerivation`](#sec-using-stdenv) function are still supported.
 The following are specific to `buildPythonPackage`:
 
-* `catchConflicts ? true`: If `true`, abort package build if a package name appears more than once in dependency tree.
+- `catchConflicts ? true`: If `true`, abort package build if a package name appears more than once in dependency tree.
 Default is `true`.
-* `disabled ? false`: If set to `true` for a particular Python interpreter version or implementation, the package is marked with `meta.problems.unsupportedPython`, and will throw an error message complaining the Python interpreter being unsupported during package instantiation.
+- `disabled ? false`: If set to `true` for a particular Python interpreter version or implementation, the package is marked with `meta.problems.unsupportedPython`, and will throw an error message complaining the Python interpreter being unsupported during package instantiation.
 
   ```nix
   {
@@ -233,16 +233,16 @@ Default is `true`.
   Use `<pkg> ? meta.problems.unsupportedPython` instead (the same goes with `finalAttrs`).
   :::
 
-* `dontWrapPythonPrograms ? false`: Skip wrapping of Python programs.
-* `permitUserSite ? false`: Skip setting the `PYTHONNOUSERSITE` environment variable in wrapped programs.
-* `pyproject`: Whether the pyproject format should be used.
+- `dontWrapPythonPrograms ? false`: Skip wrapping of Python programs.
+- `permitUserSite ? false`: Skip setting the `PYTHONNOUSERSITE` environment variable in wrapped programs.
+- `pyproject`: Whether the pyproject format should be used.
   As all other formats are deprecated, you are recommended to set this to `true`.
   When you do so, `pypaBuildHook` will be used, and you can add the required build dependencies from `build-system.requires` to `build-system`.
   Note that the pyproject format falls back to using `setuptools`, so you can use `pyproject = true` even if the package only has a `setup.py`.
   When set to `false`, you can use the existing [hooks](#setup-hooks) or provide your own logic to build the package.
   This can be useful for packages that don't support the pyproject format.
   When unset, the legacy `setuptools` hooks are used for backwards compatibility.
-* `makeWrapperArgs ? []`: A list of strings.
+- `makeWrapperArgs ? []`: A list of strings.
   Arguments to be passed to [`makeWrapper`](#fun-makeWrapper), which wraps generated binaries.
   By default, the arguments to [`makeWrapper`](#fun-makeWrapper) set `PATH` and `PYTHONPATH` environment variables before calling the binary.
   Additional arguments here can allow a developer to set environment variables which will be available when the binary is run.
@@ -256,18 +256,18 @@ Default is `true`.
   Still, developers should not rely on such behaviours, but use `__structuredAttrs = true` to specify flags containing spaces (e.g. `makeWrapperArgs = [ "--set" "GREETING" "Hello, world!" ]`), or use -pre and -post phases to specify flags with Bash-expansions (e.g. `preFixup = ''makeWrapperArgs+=(--prefix PATH : "$SOME_PATH")''`).
   :::
 
-* `namePrefix`: Prepends text to `${name}` parameter.
+- `namePrefix`: Prepends text to `${name}` parameter.
   In case of libraries, this defaults to `"python3.8-"` for Python 3.8, etc., and in case of applications to `""`.
-* `pypaBuildFlags ? []`: A list of strings.
+- `pypaBuildFlags ? []`: A list of strings.
   Arguments to be passed to `python -m build --wheel`.
-* `pythonPath ? []`: List of packages to be added into `$PYTHONPATH`.
+- `pythonPath ? []`: List of packages to be added into `$PYTHONPATH`.
   Packages in `pythonPath` are not propagated (contrary to [`propagatedBuildInputs`](#var-stdenv-propagatedBuildInputs)).
-* `preShellHook`: Hook to execute commands before `shellHook`.
-* `postShellHook`: Hook to execute commands after `shellHook`.
-* `removeBinByteCode ? true`: Remove bytecode from `/bin`.
+- `preShellHook`: Hook to execute commands before `shellHook`.
+- `postShellHook`: Hook to execute commands after `shellHook`.
+- `removeBinByteCode ? true`: Remove bytecode from `/bin`.
   Bytecode is only created when the filenames end with `.py`.
-* `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
-* `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+- `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
+- `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
 
 ##### Writing override-compatible packages {#buildpythonpackage-fixed-point-arguments}
 
@@ -314,18 +314,18 @@ TODO(@doronbehar): When `.overridePythonAttrs` will be removed, the above text m
 The [`stdenv.mkDerivation`](#sec-using-stdenv) function accepts various parameters for describing build inputs (see "Specifying dependencies").
 The following are of special interest for Python packages, either because these are primarily used, or because their behaviour is different:
 
-* `nativeBuildInputs ? []`: Build-time only dependencies.
+- `nativeBuildInputs ? []`: Build-time only dependencies.
   Typically executables.
-* `build-system ? []`: Build-time only Python dependencies.
+- `build-system ? []`: Build-time only Python dependencies.
   Items listed in `build-system.requires`/`setup_requires`.
-* `buildInputs ? []`: Build and/or run-time dependencies that need to be compiled for the host machine.
+- `buildInputs ? []`: Build and/or run-time dependencies that need to be compiled for the host machine.
   Typically non-Python libraries which are being linked.
-* `nativeCheckInputs ? []`: Dependencies needed for running the [`checkPhase`](#ssec-check-phase).
+- `nativeCheckInputs ? []`: Dependencies needed for running the [`checkPhase`](#ssec-check-phase).
   These are added to [`nativeBuildInputs`](#var-stdenv-nativeBuildInputs) when [`doCheck = true`](#var-stdenv-doCheck).
   Items listed in `tests_require` go here.
-* `dependencies ? []`: Aside from propagating dependencies, `buildPythonPackage` also injects code into and wraps executables with the paths included in this list.
+- `dependencies ? []`: Aside from propagating dependencies, `buildPythonPackage` also injects code into and wraps executables with the paths included in this list.
   Items listed in `install_requires` go here.
-* `optional-dependencies ? { }`: Optional feature flagged dependencies.
+- `optional-dependencies ? { }`: Optional feature flagged dependencies.
   Items listed in `extras_require` go here.
 
 
@@ -556,10 +556,10 @@ will drop you into a shell where Python will have the specified packages in its 
 ##### `python.buildEnv` arguments {#python.buildenv-arguments}
 
 
-* `extraLibs`: List of packages installed inside the environment.
-* `postBuild`: Shell command executed after the build of environment.
-* `ignoreCollisions`: Ignore file collisions inside the environment (default is `false`).
-* `permitUserSite`: Skip setting the `PYTHONNOUSERSITE` environment variable in wrapped binaries in the environment.
+- `extraLibs`: List of packages installed inside the environment.
+- `postBuild`: Shell command executed after the build of environment.
+- `ignoreCollisions`: Ignore file collisions inside the environment (default is `false`).
+- `permitUserSite`: Skip setting the `PYTHONNOUSERSITE` environment variable in wrapped binaries in the environment.
 
 #### `python.withPackages` function {#python.withpackages-function}
 
@@ -1952,9 +1952,9 @@ See the section "[Using overlays to configure alternatives](#sec-overlays-altern
 
 In a `setup.py` or `setup.cfg` it is common to declare dependencies:
 
-* `setup_requires` corresponds to `build-system`
-* `install_requires` corresponds to `dependencies`
-* `tests_require` corresponds to [`nativeCheckInputs`](#var-stdenv-nativeCheckInputs)
+- `setup_requires` corresponds to `build-system`
+- `install_requires` corresponds to `dependencies`
+- `tests_require` corresponds to [`nativeCheckInputs`](#var-stdenv-nativeCheckInputs)
 
 ### How to enable interpreter optimizations? {#optimizations}
 
@@ -2037,9 +2037,9 @@ Occasionally packages don't make use of a common test framework, which may then 
 
 #### Common issues {#common-issues}
 
-* Tests that attempt to access `$HOME` can be fixed by using `writableTmpDirAsHomeHook` in `nativeCheckInputs`, which sets up a writable temporary directory as the home directory.
+- Tests that attempt to access `$HOME` can be fixed by using `writableTmpDirAsHomeHook` in `nativeCheckInputs`, which sets up a writable temporary directory as the home directory.
   Alternatively, you can achieve the same effect manually (e.g. in `preCheck`) with: `export HOME=$(mktemp -d)`.
-* Compiling with Cython causes tests to fail with a `ModuleNotLoadedError`.
+- Compiling with Cython causes tests to fail with a `ModuleNotLoadedError`.
   This can be fixed with two changes in the derivation: 1) replacing `pytest` with `pytestCheckHook` and 2) adding a `preCheck` containing `cd $out` to run tests within the built output.
 
 ## Contributing {#contributing}
@@ -2048,34 +2048,34 @@ Occasionally packages don't make use of a common test framework, which may then 
 
 The following rules are desired to be respected:
 
-* Python libraries are called from `python-packages.nix` and packaged with [`buildPythonPackage`](#buildpythonpackage-function).
+- Python libraries are called from `python-packages.nix` and packaged with [`buildPythonPackage`](#buildpythonpackage-function).
   The expression of a library should be in `pkgs/development/python-modules/<name>/default.nix`.
-* Python applications live outside of `python-packages.nix` and are packaged with [`buildPythonApplication`](#buildpythonapplication-function).
-* Make sure libraries build for all Python interpreters.
+- Python applications live outside of `python-packages.nix` and are packaged with [`buildPythonApplication`](#buildpythonapplication-function).
+- Make sure libraries build for all Python interpreters.
   If it fails to build on some Python versions, consider disabling them by setting `disable = pythonAtLeast "3.x"` along with a comment.
-* The two parameters, `pyproject` and `build-system` are set to avoid the legacy setuptools/distutils build.
-* Only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) can be included in `dependencies`, since due to `PYTHONPATH` limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
+- The two parameters, `pyproject` and `build-system` are set to avoid the legacy setuptools/distutils build.
+- Only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) can be included in `dependencies`, since due to `PYTHONPATH` limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
   Python applications may instead use `python3Packages.overrideScope` to [override Python packages](#overriding-python-packages) and their versions for the whole Python package set.
-* The version restrictions of `dependencies` can be relaxed by [`pythonRelaxDepsHook`](#using-pythonrelaxdepshook).
-* Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters.
+- The version restrictions of `dependencies` can be relaxed by [`pythonRelaxDepsHook`](#using-pythonrelaxdepshook).
+- Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters.
   If certain tests fail they can be disabled individually.
   Try to avoid disabling the tests altogether.
   In any case, when you disable tests, leave a comment explaining not only _what_ the failure is but _why_ the test failure can be ignored for safe distribution with nixpkgs.
-* `pythonImportsCheck` is set.
+- `pythonImportsCheck` is set.
   This is still a good smoke test even if `pytestCheckHook` is set.
-* `meta.platforms` takes the default value in many cases.
+- `meta.platforms` takes the default value in many cases.
   It does not need to be set explicitly unless the package requires a specific platform.
-* Commit names of Python libraries must reflect that they are Python libraries (e.g.
+- Commit names of Python libraries must reflect that they are Python libraries (e.g.
   `python3Packages.numpy: 1.11 -> 1.12` rather than `numpy: 1.11 -> 1.12`).
   See also [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
-* Attribute names in `python-packages.nix` as well as `pname`s should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names).
+- Attribute names in `python-packages.nix` as well as `pname`s should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names).
   This means that characters should be converted to lowercase and `.` and `_` should be replaced by a single `-` (foo-bar-baz instead of Foo__Bar.baz).
   If necessary, `pname` has to be given a different value within `fetchPypi`.
-* It's generally preferable to fetch `src` directly from the repo and not from PyPI.
+- It's generally preferable to fetch `src` directly from the repo and not from PyPI.
   Use `fetchPypi` when there's a clear technical reason to do so.
-* Packages from sources such as GitHub and GitLab that do not exist on PyPI should not use a name that is already used on PyPI.
+- Packages from sources such as GitHub and GitLab that do not exist on PyPI should not use a name that is already used on PyPI.
   When possible, they should use the package repository name prefixed with the owner (e.g. organization) name and using a `-` as delimiter.
-* Non-python runtime dependencies should be added via explicit wrapping or patching (using e.g. `substituteInPlace`), rather than through propagation via `dependencies`/`propagatedBuildInputs`, to reduce clutter in `$PATH`.
+- Non-python runtime dependencies should be added via explicit wrapping or patching (using e.g. `substituteInPlace`), rather than through propagation via `dependencies`/`propagatedBuildInputs`, to reduce clutter in `$PATH`.
 
 This list is useful for reviewers as well as for self-checking when submitting packages.
 

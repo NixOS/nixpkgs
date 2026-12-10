@@ -10,8 +10,8 @@ However, in this area sacrifices have been made due to self-imposed restrictions
 
 The compiler and most build tools are exposed at the top level:
 
-* `ghc` is the default version of GHC
-* Language specific tools: `cabal-install`, `stack`, `hpack`, …
+- `ghc` is the default version of GHC
+- Language specific tools: `cabal-install`, `stack`, `hpack`, …
 
 Many “normal” user-facing packages written in Haskell, like `niv` or `cachix`, are also exposed at the top level, and there is nothing Haskell specific to installing and using them.
 
@@ -95,9 +95,9 @@ While this is the default behavior, it is possible to override the dependencies 
 Our main objective with `haskellPackages` is to package Haskell software in Nixpkgs.
 This entails some limitations, partially due to self-imposed restrictions of Nixpkgs, partially in the name of maintainability:
 
-* Only the packages built with the default compiler see extensive testing of the whole package set.
+- Only the packages built with the default compiler see extensive testing of the whole package set.
   For other GHC versions only a few essential packages are tested and cached.
-* As described above we only build one version of most packages.
+- As described above we only build one version of most packages.
 
 The experience using an older or newer packaged compiler or using different versions may be worse, because builds will not be cached on `cache.nixos.org` or may fail.
 
@@ -404,16 +404,16 @@ However, it is recommended to use the more accurate ones listed above when possi
 `haskellPackages.mkDerivation` accepts the following attributes as direct arguments which are transparently set in `meta` of the resulting derivation.
 See the [Meta-attributes section](#chap-meta) for their documentation.
 
-* These attributes are populated with a default value if omitted:
-    * `homepage`: defaults to the Hackage page for `pname`.
-    * `platforms`: defaults to `lib.platforms.all` (since GHC can cross-compile)
-* These attributes are only set if given:
-    * `description`
-    * `license`
-    * `changelog`
-    * `maintainers`
-    * `broken`
-    * `hydraPlatforms`
+- These attributes are populated with a default value if omitted:
+    - `homepage`: defaults to the Hackage page for `pname`.
+    - `platforms`: defaults to `lib.platforms.all` (since GHC can cross-compile)
+- These attributes are only set if given:
+    - `description`
+    - `license`
+    - `changelog`
+    - `maintainers`
+    - `broken`
+    - `hydraPlatforms`
 
 ### Incremental builds {#haskell-incremental-builds}
 
@@ -1078,9 +1078,9 @@ By default, Nixpkgs builds a profiling version of each Haskell library.
 The exception to this rule are some platforms where it is disabled due to concerns over output size.
 You may want to…
 
-* …enable profiling globally so that you can build a project you are working on with profiling ability giving you insight in the time spent across your code and code you depend on using [GHC's profiling feature][profiling].
+- …enable profiling globally so that you can build a project you are working on with profiling ability giving you insight in the time spent across your code and code you depend on using [GHC's profiling feature][profiling].
 
-* …disable profiling (globally) to reduce the time spent building the profiling versions of libraries which a significant amount of build time is spent on (although they are not as expensive as the “normal” build of a Haskell library).
+- …disable profiling (globally) to reduce the time spent building the profiling versions of libraries which a significant amount of build time is spent on (although they are not as expensive as the “normal” build of a Haskell library).
 
 ::: {.note}
 The method described below affects the build of all libraries in the respective Haskell package set as well as GHC.

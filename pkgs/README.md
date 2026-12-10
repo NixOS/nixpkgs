@@ -29,23 +29,23 @@ However, each new package comes with a cost for the maintainers, Continuous Inte
 
 Before adding a new package, please consider the following questions:
 
-* Is the package ready for general use?
+- Is the package ready for general use?
   We don't want to include projects that are too immature or are going to be abandoned immediately.
   In case of doubt, check with upstream.
-* Does the project have a clear license statement?
+- Does the project have a clear license statement?
   Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution.
   In case of doubt, ask upstream.
-* How realistic is it that it will be used by other people?
+- How realistic is it that it will be used by other people?
   It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
   A good estimate is checking upstream issues and pull requests, or other software repositories.
-    * Library packages should have at least one dependent.
+    - Library packages should have at least one dependent.
       If possible, that dependent should be packaged in the same PR the library is added in, as a sanity check.
       If it is not possible to package the dependent, a minimal test program should be added to `passthru.tests`.
-* Is the software actively maintained upstream?
+- Is the software actively maintained upstream?
   Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
-* Are you willing to maintain the package?
+- Are you willing to maintain the package?
   You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle.
-  * In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
+  - In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
 
 If any of these questions' answer is no, then you should probably not add the package.
 
@@ -57,25 +57,25 @@ If any of these questions' answer is no, then you should probably not add the pa
 Special care has to be taken with security-critical software components.
 Because entries in the Nix store are inert and do nothing by themselves, packages should be considered by their intended use, e.g. when used together with a NixOS module.
 
-* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
-* Any package depending on a known-vulnerable library should be considered carefully.
-* Packages typically used with untrusted data should have a maintained and responsible upstream.
+- Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
+- Any package depending on a known-vulnerable library should be considered carefully.
+- Packages typically used with untrusted data should have a maintained and responsible upstream.
   For example:
-  * Any package which does not follow upstream security policies should be considered vulnerable.
+  - Any package which does not follow upstream security policies should be considered vulnerable.
     In particular, packages that vendor or fork web engines like Blink, Gecko or Webkit need to keep up with the frequent updates of those projects.
-  * Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
+  - Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
     This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
-  * Services which typically work on web traffic are working on untrusted input.
-  * Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
-* Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
-* Encryption libraries should have a maintained and responsible upstream.
-* Security-critical components that are part of larger packages should be unvendored (=use the nixpkgs package as dependency, instead of vendored and pinned sources).
-* A "responsible upstream" includes various aspects, such as:
-  * channels to disclose security concerns
-  * being responsive to security concerns, providing fixes or workarounds
-  * transparent public disclosure of security issues when they are found or fixed
-  * These aspects are sometimes hard to verify, in which case an upstream that is not known to be irresponsible should be considered as responsible.
-* Source-available software should be built from source where possible.
+  - Services which typically work on web traffic are working on untrusted input.
+  - Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
+- Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
+- Encryption libraries should have a maintained and responsible upstream.
+- Security-critical components that are part of larger packages should be unvendored (=use the nixpkgs package as dependency, instead of vendored and pinned sources).
+- A "responsible upstream" includes various aspects, such as:
+  - channels to disclose security concerns
+  - being responsive to security concerns, providing fixes or workarounds
+  - transparent public disclosure of security issues when they are found or fixed
+  - These aspects are sometimes hard to verify, in which case an upstream that is not known to be irresponsible should be considered as responsible.
+- Source-available software should be built from source where possible.
   Binary blobs risk supply chain attacks and vendored outdated libraries.
 
 This section describes a general framework of understanding and exceptions might apply.
@@ -187,9 +187,9 @@ To add a package to Nixpkgs:
 
   Examples:
 
-  * nginx: init at 2.0.1
-  * qt6Packages.qtdeclarative: fix build
-  * firefox: 54.0.1 -> 55.0
+  - nginx: init at 2.0.1
+  - qt6Packages.qtdeclarative: fix build
+  - firefox: 54.0.1 -> 55.0
 
     https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
 
@@ -496,29 +496,29 @@ See also [`pkgs/by-name/README.md`'s section on this topic](https://github.com/N
 
 The `meta` attribute set should always be placed last in the derivation and any other "meta"-like attribute sets like `passthru` should be written before it.
 
-* `meta.description` must:
-  * Be short, just one sentence.
-  * Be capitalized.
-  * Not start with the definite or an indefinite article.
-  * Not start with the package name.
-    * More generally, it should not refer to the package name.
-  * Not end with a period (or any punctuation for that matter).
-  * Provide factual information.
-    * Avoid subjective language.
-* `meta.license` must be set and match the upstream license.
-  * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
-  * If in doubt, try to contact the upstream developers for clarification.
-* `meta.sourceProvenance` must be set if the package is not built from source.
-  * If you are repackaging a `.deb`, `.rpm`, `.whl`, or any other format provided by your upstream, this should almost always be set to `lib.sourceTypes.binaryNativeCode`.
-* `meta.mainProgram` must be set to the name of the executable which facilitates the primary function or purpose of the package, if there is such an executable in `$bin/bin/` (or `$out/bin/`, if there is no `"bin"` output).
-  * Packages that only have a single executable in the applicable directory above should set `meta.mainProgram`.
+- `meta.description` must:
+  - Be short, just one sentence.
+  - Be capitalized.
+  - Not start with the definite or an indefinite article.
+  - Not start with the package name.
+    - More generally, it should not refer to the package name.
+  - Not end with a period (or any punctuation for that matter).
+  - Provide factual information.
+    - Avoid subjective language.
+- `meta.license` must be set and match the upstream license.
+  - If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+  - If in doubt, try to contact the upstream developers for clarification.
+- `meta.sourceProvenance` must be set if the package is not built from source.
+  - If you are repackaging a `.deb`, `.rpm`, `.whl`, or any other format provided by your upstream, this should almost always be set to `lib.sourceTypes.binaryNativeCode`.
+- `meta.mainProgram` must be set to the name of the executable which facilitates the primary function or purpose of the package, if there is such an executable in `$bin/bin/` (or `$out/bin/`, if there is no `"bin"` output).
+  - Packages that only have a single executable in the applicable directory above should set `meta.mainProgram`.
     For example, the package `ripgrep` only has a single executable `rg` under `$out/bin/`, so `ripgrep.meta.mainProgram` is set to `"rg"`.
-  * Packages like `polkit_gnome` that have no executables in the applicable directory should not set `meta.mainProgram`.
-  * Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
-  * Packages which are not primarily used for a single executable do not need to set `meta.mainProgram`.
-  * Always prefer using a hardcoded string (don't use `pname`, for example).
-  * When in doubt, ask for reviewer input.
-* `meta.maintainers` must be set for new packages.
+  - Packages like `polkit_gnome` that have no executables in the applicable directory should not set `meta.mainProgram`.
+  - Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
+  - Packages which are not primarily used for a single executable do not need to set `meta.mainProgram`.
+  - Always prefer using a hardcoded string (don't use `pname`, for example).
+  - When in doubt, ask for reviewer input.
+- `meta.maintainers` must be set for new packages.
 
 See the Nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
 
@@ -535,11 +535,11 @@ Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in 
 These functions are useful for out-of-tree code because they allow easy overriding a package without changing its source in Nixpkgs, but when contributing to Nixpkgs you *can* change the source of other packages. So instead of using the escape hatch that is overriding, you should try to provide proper support for the functionality you need, in ways that are visible and can be understood and accounted for by the maintainers of the patched package.
 Using `overrideAttrs` and `overridePythonAttrs` in Nixpkgs causes maintainability problems:
 
-* It's easy for multiple packages to end up duplicating basically the same override without noticing.
-* It's not clear when working on an overridden package that it's being overridden elsewhere in Nixpkgs, so `overrideAttrs` and `overridePythonAttrs` are fragile and can break accidentally when the overridden package is changed.
-* Package maintainers will not be requested for review of overrides, even though they are likely to have important knowledge about the package.
-* It is easy for overridden packages to be forgotten and remain around long after they are no longer necessary.
-* Dependency closures end up being bigger than necessary due to unnecessarily including multiple versions of the same package.
+- It's easy for multiple packages to end up duplicating basically the same override without noticing.
+- It's not clear when working on an overridden package that it's being overridden elsewhere in Nixpkgs, so `overrideAttrs` and `overridePythonAttrs` are fragile and can break accidentally when the overridden package is changed.
+- Package maintainers will not be requested for review of overrides, even though they are likely to have important knowledge about the package.
+- It is easy for overridden packages to be forgotten and remain around long after they are no longer necessary.
+- Dependency closures end up being bigger than necessary due to unnecessarily including multiple versions of the same package.
 
 Instead, keep all instances of the same package next to each other, and try to minimize how many different instances of a package are in Nixpkgs.
 If you need a patch applied to a dependency, discuss with the maintainer of that dependency whether it would be acceptable to apply to the main version of the package.
@@ -752,12 +752,12 @@ Tests are important to ensure quality and make reviews and automatic updates eas
 
 The following types of tests exist:
 
-* [NixOS **module tests**](https://nixos.org/manual/nixos/stable/#sec-nixos-tests), which spawn one or more NixOS VMs.
+- [NixOS **module tests**](https://nixos.org/manual/nixos/stable/#sec-nixos-tests), which spawn one or more NixOS VMs.
   They exercise both NixOS modules and the packaged programs used within them.
   For example, a NixOS module test can start a web server VM running the `nginx` module, and a client VM running `curl` or a graphical `firefox`, and test that they can talk to each other and display the correct content.
-* Nix **package tests** are a lightweight alternative to NixOS module tests.
+- Nix **package tests** are a lightweight alternative to NixOS module tests.
   They should be used to create simple integration tests for packages, but cannot test NixOS services, and some programs with graphical user interfaces may also be difficult to test with them.
-* The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
+- The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
 
 Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
 

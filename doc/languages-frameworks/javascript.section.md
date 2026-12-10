@@ -144,31 +144,31 @@ If these are not defined, `npm pack` may miss some files, and no binaries are pr
 
 #### Arguments {#javascript-buildNpmPackage-arguments}
 
-* `npmDepsHash`: The output hash of the dependencies for this project.
+- `npmDepsHash`: The output hash of the dependencies for this project.
   Can be calculated in advance with [`prefetch-npm-deps`](#javascript-buildNpmPackage-prefetch-npm-deps).
-* `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies.
+- `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies.
   Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
-* `npmBuildScript`: The script to run to build the project.
+- `npmBuildScript`: The script to run to build the project.
   Defaults to `"build"`.
-* []{#javascript-buildNpmPackage-npmWorkspace} `npmWorkspace`: The workspace directory within the project to build and install.
-* `dontNpmBuild`: Option to disable running the build script.
+- []{#javascript-buildNpmPackage-npmWorkspace} `npmWorkspace`: The workspace directory within the project to build and install.
+- `dontNpmBuild`: Option to disable running the build script.
   Set to `true` if the package does not have a build script.
   Defaults to `false`.
   Alternatively, setting `buildPhase` explicitly also disables this.
-* `dontNpmInstall`: Option to disable running `npm install`.
+- `dontNpmInstall`: Option to disable running `npm install`.
   Defaults to `false`.
   Alternatively, setting `installPhase` explicitly also disables this.
-* []{#javascript-buildNpmPackage-npmFlags} `npmFlags`: Flags to pass to all npm commands.
-* `npmInstallFlags`: Flags to pass to `npm ci`.
-* `npmBuildFlags`: Flags to pass to `npm run ${npmBuildScript}`.
-* `npmPackFlags`: Flags to pass to `npm pack`.
-* `npmPruneFlags`: Flags to pass to `npm prune`.
+- []{#javascript-buildNpmPackage-npmFlags} `npmFlags`: Flags to pass to all npm commands.
+- `npmInstallFlags`: Flags to pass to `npm ci`.
+- `npmBuildFlags`: Flags to pass to `npm run ${npmBuildScript}`.
+- `npmPackFlags`: Flags to pass to `npm pack`.
+- `npmPruneFlags`: Flags to pass to `npm prune`.
   Defaults to the value of `npmInstallFlags`.
-* `makeWrapperArgs`: Flags to pass to `makeWrapper`, added to executable calling the generated `.js` with `node` as an interpreter.
+- `makeWrapperArgs`: Flags to pass to `makeWrapper`, added to executable calling the generated `.js` with `node` as an interpreter.
   These scripts are defined in `package.json`.
-* `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`.
+- `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`.
   Defaults to `pkgs.nodejs`.
-* `npmDeps`: The dependencies used to build the npm package.
+- `npmDeps`: The dependencies used to build the npm package.
   Especially useful to not have to recompute workspace dependencies.
 
 #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}

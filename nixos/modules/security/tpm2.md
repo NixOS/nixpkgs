@@ -68,15 +68,15 @@ The kernel resource manager has seen more active development and is the resource
 As alluded to previously, there are a number of ways of speaking the client side TCTI that all amount to wrappers around ESAPI.
 They include:
 
-* FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
-* pytss - a python library that wraps ESAPI and FAPI.
+- FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
+- pytss - a python library that wraps ESAPI and FAPI.
   Contained in the `tpm2-pytss` package.
-* tpm2 tools - a command line interface exposed through the programs `tpm2`, which roughly corresponds to the ESAPI, and `tss2` which roughly corresponds to FAPI.
+- tpm2 tools - a command line interface exposed through the programs `tpm2`, which roughly corresponds to the ESAPI, and `tss2` which roughly corresponds to FAPI.
   Contained in the `tpm2-tools` package.
-* pkcs11 - libraries that wrap TPM functionality into a pkcs11 interface.
+- pkcs11 - libraries that wrap TPM functionality into a pkcs11 interface.
   There are variants for the ESAPI, and the FAPI.
   See the `tpm2-pkcs11`, `tpm2-pkcs11-esapi` and `tpm2-pkcs11-fapi` packages.
-* TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
+- TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
 
 
 ## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}

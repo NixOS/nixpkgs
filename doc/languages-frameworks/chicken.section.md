@@ -8,10 +8,10 @@ CHICKEN 5 is [R⁵RS](https://schemers.org/Documents/Standards/R5RS/HTML/)-compl
 
 Each major release of CHICKEN has its own package set, because eggs are compiled against a specific binary version of the compiler and cannot be shared between releases:
 
-* `chickenPackages_5` — CHICKEN 5, and the set the unversioned attributes
+- `chickenPackages_5` — CHICKEN 5, and the set the unversioned attributes
   (`chicken`, `chickenPackages`, `eggDerivation`, `fetchegg`) point at.
-* `chickenPackages_6` — CHICKEN 6.
-* `chickenPackages_4` — CHICKEN 4; kept for the few packages that still need
+- `chickenPackages_6` — CHICKEN 6.
+- `chickenPackages_4` — CHICKEN 4; kept for the few packages that still need
   it and maintained on a best-effort basis.
 
 Each set provides `chicken`, `eggDerivation`, `fetchegg` and an `chickenEggs` attrset of eggs published for that release.

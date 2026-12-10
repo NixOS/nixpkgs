@@ -763,10 +763,10 @@ A derivation that runs the VM test.
 
 Notable attributes:
 
-* `nodes`: the evaluated NixOS configurations.
+- `nodes`: the evaluated NixOS configurations.
   Useful for debugging and exploring the configuration.
 
-* `driverInteractive`: a script that launches an interactive Python session in the context of the `testScript`.
+- `driverInteractive`: a script that launches an interactive Python session in the context of the `testScript`.
 
 ## `modularServiceCompliance` {#tester-modularServiceCompliance}
 

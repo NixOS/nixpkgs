@@ -267,13 +267,13 @@ Also, `pg_config` is a shell-script that replicates the behavior of the upstream
 
 This approach is done for the following reasons:
 
-* By using a shell script, cross compilation of extensions is made easier.
+- By using a shell script, cross compilation of extensions is made easier.
 
-* The separation allowed a massive reduction of the runtime closure's size.
+- The separation allowed a massive reduction of the runtime closure's size.
   Any attempts to move `pg_config` into `$dev` resulted in brittle and more complex solutions
   (see commits [`0c47767`](https://github.com/NixOS/nixpkgs/commit/0c477676412564bd2d5dadc37cf245fe4259f4d9), [`435f51c`](https://github.com/NixOS/nixpkgs/commit/435f51c37faf74375134dfbd7c5a4560da2a9ea7)).
 
-* `pg_config` is only needed to build extensions or in some exceptions for building client libraries linking to `libpq.so`.
+- `pg_config` is only needed to build extensions or in some exceptions for building client libraries linking to `libpq.so`.
   If such a build works without `pg_config`, this is strictly preferable over adding `pg_config` to the build environment.
 
   With the current approach it's now explicit that this is needed.
@@ -465,12 +465,12 @@ evaluates to `"foobar"`.
 
 The service created by the [`postgresql`-module](#opt-services.postgresql.enable) uses several common hardening options from `systemd`, most notably:
 
-* Memory pages must not be both writable and executable (this only applies to non-JIT setups).
-* A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
-* A stricter default UMask (`0027`).
-* Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
-* Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
-  * When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
+- Memory pages must not be both writable and executable (this only applies to non-JIT setups).
+- A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
+- A stricter default UMask (`0027`).
+- Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
+- Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
+  - When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
     ```nix
     {
       systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/path/to/tablespace/location" ];
@@ -504,8 +504,8 @@ See also {manpage}`systemd.unit(5)`.
 
 It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
 
-* `postgresql.service` is `active` if the database is __at least__ in read-only mode.
-* `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
+- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
+- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
 
 This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
 

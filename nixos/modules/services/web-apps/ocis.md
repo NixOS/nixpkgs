@@ -13,9 +13,9 @@ oCIS is a golang application and does not require an HTTP server (such as nginx)
 oCIS is configured using a combination of yaml and environment variables.
 It is recommended to familiarize yourself with upstream's available configuration options and deployment instructions:
 
-* [Getting Started](https://owncloud.dev/ocis/getting-started/)
-* [Configuration](https://owncloud.dev/ocis/config/)
-* [Basic Setup](https://owncloud.dev/ocis/deployment/basic-remote-setup/)
+- [Getting Started](https://owncloud.dev/ocis/getting-started/)
+- [Configuration](https://owncloud.dev/ocis/config/)
+- [Basic Setup](https://owncloud.dev/ocis/deployment/basic-remote-setup/)
 
 A very basic configuration may look like this:
 ```
