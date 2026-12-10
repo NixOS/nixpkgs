@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  nixosTests,
 }:
 
 buildGoModule (finalAttrs: {
@@ -18,6 +19,8 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-CBNyrCmE1gGzG+z9HvkLl9vbpQm85IO6hbA1BjHIKxg=";
 
   __darwinAllowLocalNetworking = true;
+
+  passthru.tests.nixos = nixosTests.webdav;
 
   meta = {
     description = "Simple WebDAV server";
