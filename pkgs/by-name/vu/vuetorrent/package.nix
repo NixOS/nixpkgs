@@ -35,6 +35,9 @@ buildNpmPackage rec {
     changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.all;
-    maintainers = with lib.maintainers; [ redxtech ];
+    maintainers = with lib.maintainers; [
+      redxtech
+      yarn
+    ];
   };
 }
