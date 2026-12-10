@@ -136,28 +136,32 @@ per-file basis. For example:
 
 ### Importing secrets from files
 
-Secrets can also be imported from files on disk.
+Secrets can also be imported from files on disk. For example, consider the following secret, and its distinctive lack of a `generate` script:
+
+```nix
+{
+  secrets.store.phrase = {
+    files.content = { };
+  };
+}
+```
+
+Said secret can be imported using the `from-file` command:
 
 ```
-$ mkdir manual
-$ echo "Per aspera ad astra" > /tmp/greeting
-$ nixos-secrets from-file  user greeting /tmp/greeting --file /path/to/config.nix
+$ echo "Per aspera ad astra" > /tmp/saying
+$ nixos-secrets from-file phrase content /tmp/saying --file /path/to/config.nix
 ```
 
-Note that the CLI has automatically detected the need for `derived` to also be regenerated!
-
-When a secret holds a single file, `--set` also accepts a direct path to said file. Indeed, the previous example could be simplified to:
-
-```
-$ echo "Per aspera ad astra" > greeting
-$ nixos-secrets generate --file /path/to/config.nix --set user=greeting
-Importing 'user/greeting' from /tmp/greeting
-Updated 'user/greeting'
-```
+Derived secrets will be updated automatically the next time `generate` is run.
 
 ### Editing secrets interactively
 
-TODO
+The `edit` command allows the user to interactively tinker with the contents of a secret's files. While one might expect the CLI to open said files inside `$EDITOR`, this was decided against, as most modern editors would end up leaking the edited secrets through undo history, swap files, or other similar features. Instead, the CLI will open the given secret in `$SECRETEDITOR` (defaulting to `nano`).
+
+For example, one can edit the file from the previous snippet like this:
+
+$ nixos-secrets edit phrase content --file /path/to/config.nix
 
 ## Prompts
 
@@ -193,15 +197,6 @@ Running the above through the CLI (with the `--generate` flag!) will ask the use
 
 ```
 $ nixos-secrets generate --file /path/to/config.nix --generate user
-Updating 'user' (forced)
-Evaluating prompts for 'user':
-- 'name'
-Generating 'user'
-Updating 'derived' (dependencies changed: user)
-Generating 'derived'
-Successfully updated 2 secret(s)
-Running fixup scripts:
-- Skipping 'plain' (no fixup script)
 ```
 
 Note that a prompt backend could choose to return data from any external source, be it a hard-coded string (for testing) or some kind of GUI.
