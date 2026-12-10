@@ -1,0 +1,11 @@
+--- a/setup.py
++++ b/setup.py
+@@ -13,7 +13,7 @@
+     sys.exit(1)
+ 
+ if 'BUILD_DEBIAN_PACKAGE' not in os.environ:
+-    from pkg_resources import parse_version
++    parse_version = lambda s: tuple(int(x) for x in __import__('re').findall(r'\d+', s))
+     from setuptools import __version__ as setuptools_version
+     minimum_version = '40.5.0'
+     if parse_version(setuptools_version) < parse_version(minimum_version):
