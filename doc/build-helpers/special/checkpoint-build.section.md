@@ -1,4 +1,4 @@
-# pkgs.checkpointBuildTools  {#sec-checkpoint-build}
+# pkgs.checkpointBuildTools {#sec-checkpoint-build}
 
 `pkgs.checkpointBuildTools` provides a way to build derivations incrementally.
 It consists of two functions to make checkpoint builds using Nix possible.

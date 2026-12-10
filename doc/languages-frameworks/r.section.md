@@ -51,7 +51,8 @@ and then run `nix-shell .` to be dropped into a shell with those packages availa
 
 ## RStudio {#rstudio}
 
-RStudio uses a standard set of packages and ignores any custom R environments or installed packages you may have.  To create a custom environment, see `rstudioWrapper`, which functions similarly to `rWrapper`:
+RStudio uses a standard set of packages and ignores any custom R environments or installed packages you may have.
+To create a custom environment, see `rstudioWrapper`, which functions similarly to `rWrapper`:
 
 ```nix
 {
@@ -113,7 +114,7 @@ Rscript generate-r-packages.R bioc-experiment > bioc-experiment-packages.json.ne
 mv bioc-experiment-packages.json.new bioc-experiment-packages.json
 ```
 
-`generate-r-packages.R <repo>` reads  `<repo>-packages.json`, therefore the renaming.
+`generate-r-packages.R <repo>` reads `<repo>-packages.json`, therefore the renaming.
 
 The contents of a generated `*-packages.json` file will be used to create a package derivation for each R package listed in the file.
 
