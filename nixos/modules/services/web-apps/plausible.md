@@ -1,11 +1,11 @@
 # Plausible {#module-services-plausible}
 
-[Plausible](https://plausible.io/) is a privacy-friendly alternative to
-Google analytics.
+[Plausible](https://plausible.io/) is a privacy-friendly alternative to Google analytics.
 
 ## Basic Usage {#module-services-plausible-basic-usage}
 
-At first, a secret key is needed to be generated. This can be done with e.g.
+At first, a secret key is needed to be generated.
+This can be done with e.g.
 ```ShellSession
 $ openssl rand -base64 64
 ```

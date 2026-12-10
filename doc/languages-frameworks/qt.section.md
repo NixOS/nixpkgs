@@ -6,8 +6,7 @@ This section assumes some knowledge of the latter.
 The major caveat with Qt applications is that Qt uses a plugin system to load additional modules at runtime.
 In Nixpkgs, we wrap Qt applications to inject environment variables telling Qt where to discover the required plugins and QML modules.
 
-This effectively makes the runtime dependencies pure and explicit at build-time, at the cost of introducing
-an extra indirection.
+This effectively makes the runtime dependencies pure and explicit at build-time, at the cost of introducing an extra indirection.
 
 ## Nix expression for a Qt package (default.nix) {#qt-default-nix}
 
@@ -55,8 +54,7 @@ stdenv.mkDerivation {
 
 The entries are passed as arguments to [wrapProgram](#fun-wrapProgram).
 
-If you need more control over the wrapping process, set `dontWrapQtApps` to disable automatic wrapper generation,
-and then create wrappers manually in `fixupPhase`, using `wrapQtApp`, which itself is a small wrapper over [wrapProgram](#fun-wrapProgram):
+If you need more control over the wrapping process, set `dontWrapQtApps` to disable automatic wrapper generation, and then create wrappers manually in `fixupPhase`, using `wrapQtApp`, which itself is a small wrapper over [wrapProgram](#fun-wrapProgram):
 
 The `makeWrapper` arguments required for Qt are also exposed in the environment as `$qtWrapperArgs`.
 

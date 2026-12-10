@@ -1,7 +1,6 @@
 # cargo-tauri.hook {#tauri-hook}
 
-[Tauri](https://tauri.app/) is a framework for building smaller, faster, and
-more secure desktop applications with a web frontend.
+[Tauri](https://tauri.app/) is a framework for building smaller, faster, and more secure desktop applications with a web frontend.
 
 In Nixpkgs, `cargo-tauri.hook` overrides the default build and install phases.
 
@@ -89,9 +88,7 @@ Disables using `tauriInstallPostBuildHook` and `tauriInstallHook`.
 
 ### Honored Variables {#tauri-hook-honored-variables}
 
-Along with those found in [](#compiling-rust-applications-with-cargo), the
-following variables used by `cargoBuildHook` and `cargoInstallHook` are honored
-by the cargo-tauri setup hook.
+Along with those found in [](#compiling-rust-applications-with-cargo), the following variables used by `cargoBuildHook` and `cargoInstallHook` are honored by the cargo-tauri setup hook.
 
 - `buildAndTestSubdir`
 - `cargoBuildType`

@@ -29,8 +29,7 @@ There are two sets of extensions:
 ### Adding an extension to `extensions-manual.nix`
 
 To manually add a missing extension, first query its metadata from the extension index.
-Use the following command, use the current version of azure-cli in nixpkgs as `cli-version`
-and the name of the extension you want to package as `extension`:
+Use the following command, use the current version of azure-cli in nixpkgs as `cli-version` and the name of the extension you want to package as `extension`:
 
 ```sh
 nix run .#azure-cli.extension-tool -- \
@@ -110,9 +109,8 @@ The output should show the extension like this:
 
 ### Removing an extension
 
-If extensions are removed upstream, an alias is added to the end of `extensions-manual.nix`
-(see `# Removed extensions`). This alias should throw an error and be of similar structure as
-this example:
+If extensions are removed upstream, an alias is added to the end of `extensions-manual.nix` (see `# Removed extensions`).
+This alias should throw an error and be of similar structure as this example:
 
 ```nix
 {

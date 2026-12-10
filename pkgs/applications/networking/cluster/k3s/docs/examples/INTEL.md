@@ -5,7 +5,8 @@ This article makes the following assumptions:
 2. The Linux kernel running is modern enough to support your GPU out of the box
 3. The desired driver is `i915` -- modify as needed for other drivers
 
-> Note: at the time of writing, the author was using an Intel Arc A770 in k3s. The majority of this guide should work on other Kubernetes distributions, and will likely work identically for integrated graphics capabilities.
+> Note: at the time of writing, the author was using an Intel Arc A770 in k3s.
+> The majority of this guide should work on other Kubernetes distributions, and will likely work identically for integrated graphics capabilities.
 
 ### Enable the Intel driver in NixOS
 
@@ -15,7 +16,8 @@ Add the following NixOS configuration to enable the Intel driver (necessary on h
 services.xserver.videoDrivers = [ "i915" ];
 ```
 
-After rebuilding the configuration, reboot the host for the driver to be assigned to the GPU. Use the following command to ensure the GPU is using the i915 kernel:
+After rebuilding the configuration, reboot the host for the driver to be assigned to the GPU.
+Use the following command to ensure the GPU is using the i915 kernel:
 
 ```
 sudo lspci -k
@@ -33,7 +35,8 @@ For example, the output looks like this on a host with the Intel Arc A770:
 
 ## Install Intel Node Feature Discovery (NFD) in k3s
 
-Intel's device plugin for kubernetes provides Node Feature Discovery (NFD). NFD allows for GPU capabilities on a node to be automatically discovered if a discrete GPU is installed and the Intel drivers have been properly assigned.
+Intel's device plugin for kubernetes provides Node Feature Discovery (NFD).
+NFD allows for GPU capabilities on a node to be automatically discovered if a discrete GPU is installed and the Intel drivers have been properly assigned.
 
 > Documentation for Intel NFD installation is here for reference: [Install with NFD](https://intel.github.io/intel-device-plugins-for-kubernetes/cmd/gpu_plugin/README.html#install-with-nfd)
 
@@ -49,7 +52,8 @@ kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/d
 kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/gpu_plugin/overlays/nfd_labeled_nodes?ref=$LATEST_RELEASE"
 ```
 
-NFD should automatically apply relevant labels to your node. This can be verified with the following command:
+NFD should automatically apply relevant labels to your node.
+This can be verified with the following command:
 
 ```
 kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
@@ -83,7 +87,8 @@ spec:
 
 ### Allowing more than one pod to use the GPU
 
-In the default configuration, only one pod can use the GPU. To enable multiple pods to use the GPU, apply the following Kustomize patch:
+In the default configuration, only one pod can use the GPU.
+To enable multiple pods to use the GPU, apply the following Kustomize patch:
 
 ```
 patches:

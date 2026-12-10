@@ -1,20 +1,17 @@
 # ownCloud Infinite Scale {#module-services-ocis}
 
-[ownCloud Infinite Scale](https://owncloud.dev/ocis/) (oCIS) is an open-source,
-modern file-sync and sharing platform. It is a ground-up rewrite of the well-known PHP based ownCloud server.
+[ownCloud Infinite Scale](https://owncloud.dev/ocis/) (oCIS) is an open-source, modern file-sync and sharing platform.
+It is a ground-up rewrite of the well-known PHP based ownCloud server.
 
-The server setup can be automated using
-[services.ocis](#opt-services.ocis.enable). The desktop client is packaged at
-`pkgs.owncloud-client`.
+The server setup can be automated using [services.ocis](#opt-services.ocis.enable).
+The desktop client is packaged at `pkgs.owncloud-client`.
 
 ## Basic usage {#module-services-ocis-basic-usage}
 
-oCIS is a golang application and does not require an HTTP server (such as nginx)
-in front of it, though you may optionally use one if you will.
+oCIS is a golang application and does not require an HTTP server (such as nginx) in front of it, though you may optionally use one if you will.
 
-oCIS is configured using a combination of yaml and environment variables. It is
-recommended to familiarize yourself with upstream's available configuration
-options and deployment instructions:
+oCIS is configured using a combination of yaml and environment variables.
+It is recommended to familiarize yourself with upstream's available configuration options and deployment instructions:
 
 * [Getting Started](https://owncloud.dev/ocis/getting-started/)
 * [Configuration](https://owncloud.dev/ocis/config/)
@@ -43,19 +40,14 @@ $ cd scratch/
 $ ocis init --config-path . --admin-password "changeme"
 ```
 
-You may need to pass `--insecure true` or provide the `OCIS_INSECURE = true;` to
-[`services.ocis.environment`][mod-envFile], if TLS certificates are generated
-and managed externally (e.g. if you are using oCIS behind reverse proxy).
+You may need to pass `--insecure true` or provide the `OCIS_INSECURE = true;` to [`services.ocis.environment`][mod-envFile], if TLS certificates are generated and managed externally (e.g. if you are using oCIS behind reverse proxy).
 
-If you want to manage the config file in your nix configuration, then it is
-encouraged to use a secrets manager like sops-nix or agenix.
+If you want to manage the config file in your nix configuration, then it is encouraged to use a secrets manager like sops-nix or agenix.
 
-Be careful not to write files containing secrets to the globally readable nix
-store.
+Be careful not to write files containing secrets to the globally readable nix store.
 
-Please note that current NixOS module for oCIS is configured to run in `fullstack`
-mode, which starts all the services for owncloud on single instance. This will
-start multiple ocis services and listen on multiple other ports.
+Please note that current NixOS module for oCIS is configured to run in `fullstack` mode, which starts all the services for owncloud on single instance.
+This will start multiple ocis services and listen on multiple other ports.
 
 Current known services and their ports are as below:
 
@@ -97,16 +89,10 @@ Current known services and their ports are as below:
 
 ## Configuration via environment variables
 
-You can also eschew the config file entirely and pass everything to oCIS via
-environment variables. For this make use of
-[`services.ocis.environment`][mod-env] for non-sensitive
-values, and
-[`services.ocis.environmentFile`][mod-envFile] for
-sensitive values.
+You can also eschew the config file entirely and pass everything to oCIS via environment variables.
+For this make use of [`services.ocis.environment`][mod-env] for non-sensitive values, and [`services.ocis.environmentFile`][mod-envFile] for sensitive values.
 
-Configuration in [`services.ocis.environment`][mod-env] overrides those from
-[`services.ocis.environmentFile`][mod-envFile] and will have highest
-precedence
+Configuration in [`services.ocis.environment`][mod-env] overrides those from [`services.ocis.environmentFile`][mod-envFile] and will have highest precedence
 
 
 [mod-env]: #opt-services.ocis.environment

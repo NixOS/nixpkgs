@@ -8,9 +8,9 @@ A bash script fragment that produces a disk image at `destination`.
 
 ### Attributes {#vm-tools-createEmptyImage-attributes}
 
-* `size`. The disk size, in MiB.
-* `fullName`. Name that will be written to `${destination}/nix-support/full-name`.
-* `destination` (optional, default `$out`). Where to write the image files.
+* `size`: the disk size, in MiB.
+* `fullName`: name that will be written to `${destination}/nix-support/full-name`.
+* `destination` (optional, default `$out`): where to write the image files.
 
 ## `vmTools.runInLinuxVM` {#vm-tools-runInLinuxVM}
 
@@ -22,9 +22,9 @@ If the build fails and Nix is run with the `-K/--keep-failed` option, a script `
 
 ### Attributes {#vm-tools-runInLinuxVM-attributes}
 
-* `preVM` (optional). Shell command to be evaluated *before* the VM is started (i.e., on the host).
-* `memSize` (optional, default `512`). The memory size of the VM in MiB (1024×1024 bytes).
-* `diskImage` (optional). A file system image to be attached to `/dev/sda`.
+* `preVM` (optional): shell command to be evaluated *before* the VM is started (i.e., on the host).
+* `memSize` (optional, default `512`): the memory size of the VM in MiB (1024×1024 bytes).
+* `diskImage` (optional): a file system image to be attached to `/dev/sda`.
   Note that currently we expect the image to contain a filesystem, not a full disk image with a partition table etc.
 
 ### Examples {#vm-tools-runInLinuxVM-examples}
@@ -67,9 +67,9 @@ Takes a file, such as an ISO, and extracts its contents into the store.
 
 ### Attributes {#vm-tools-extractFs-attributes}
 
-* `file`. Path to the file to be extracted.
+* `file`: path to the file to be extracted.
   Note that currently we expect the image to contain a filesystem, not a full disk image with a partition table etc.
-* `fs` (optional). Filesystem of the contents of the file.
+* `fs` (optional): filesystem of the contents of the file.
 
 ### Examples {#vm-tools-extractFs-examples}
 
@@ -135,8 +135,10 @@ A set of functions that build a predefined set of minimal Linux distributions im
 
 ### Attributes {#vm-tools-diskImageFuns-attributes}
 
-* `size` (optional, defaults to `4096`). The size of the image, in MiB.
-* `extraPackages` (optional). A list of names of additional packages from the distribution that should be included in the image.
+* `size` (optional, defaults to `4096`).
+  The size of the image, in MiB.
+* `extraPackages` (optional).
+  A list of names of additional packages from the distribution that should be included in the image.
 
 ### Examples {#vm-tools-diskImageFuns-examples}
 

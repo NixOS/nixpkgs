@@ -144,11 +144,8 @@ Entries that cannot apply to your change may be left unchecked, or removed if yo
 Neither leaving such an entry unchecked nor removing it is a merge requirement, and [reviewers][pr-review] are asked not to make it one.
 Keep the section headings and the template itself in place, so that summaries stay comparable between pull requests.
 
-You are also welcome to add entries that are specific to your change: an `stdenv`
-change may warrant a note on the compilers and bootstrapping stages exercised,
-a bootloader change on the machines it was actually booted on. Keep such
-entries short and checkable, and explain anything longer in the summary at the
-top.
+You are also welcome to add entries that are specific to your change: an `stdenv` change may warrant a note on the compilers and bootstrapping stages exercised, a bootloader change on the machines it was actually booted on.
+Keep such entries short and checkable, and explain anything longer in the summary at the top.
 
 #### Tested using sandboxing
 
@@ -351,7 +348,8 @@ The bot will verify the following conditions, refusing to merge otherwise:
 - the invoker should be among the package maintainers on the targeted branch;
 - the package should reside in `pkgs/by-name`.
 
-Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged. Ofborg is not required by the checks.
+Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged.
+Ofborg is not required by the checks.
 
 For other pull requests, please see [I opened a PR, how do I get it merged?](#i-opened-a-pr-how-do-i-get-it-merged).
 

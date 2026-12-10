@@ -18,8 +18,7 @@ Samba configuration is located in the `/etc/samba/smb.conf` file.
 
 ### File share {#module-services-samba-configuring-file-share}
 
-This configuration will configure Samba to serve a `public` file share
-which is read-only and accessible without authentication:
+This configuration will configure Samba to serve a `public` file share which is read-only and accessible without authentication:
 
 ```nix
 {

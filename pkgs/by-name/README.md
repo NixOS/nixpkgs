@@ -3,7 +3,8 @@
 The structure of this directory maps almost directly to top-level package attributes.
 Add new top-level packages to Nixpkgs using this mechanism [whenever possible](#limitations).
 
-Packages found in the name-based structure are automatically included, without needing to be added to `all-packages.nix`. However if the implicit attribute defaults need to be changed for a package, this [must still be declared in `all-packages.nix`](#changing-implicit-attribute-defaults).
+Packages found in the name-based structure are automatically included, without needing to be added to `all-packages.nix`.
+However if the implicit attribute defaults need to be changed for a package, this [must still be declared in `all-packages.nix`](#changing-implicit-attribute-defaults).
 
 ## Example
 
@@ -72,16 +73,11 @@ This is comparable to a merge conflict in git: It's much better to be forced to 
 ## Manual migration guidelines
 
 Most packages are still defined in `all-packages.nix` and the [category hierarchy](../README.md#category-hierarchy).
-Since it would take a lot of contributor and reviewer time to migrate all packages manually,
-an [automated migration is planned](https://github.com/NixOS/nixpkgs/pull/211832),
-though it is expected to still take some time to get done.
-If you're interested in helping out with this effort,
-please see [this ticket](https://github.com/NixOS/nixpkgs-vet/issues/56).
+Since it would take a lot of contributor and reviewer time to migrate all packages manually, an [automated migration is planned](https://github.com/NixOS/nixpkgs/pull/211832), though it is expected to still take some time to get done.
+If you're interested in helping out with this effort, please see [this ticket](https://github.com/NixOS/nixpkgs-vet/issues/56).
 
-Since [only PRs to packages in `pkgs/by-name` can be automatically merged](../../CONTRIBUTING.md#how-to-merge-pull-requests-yourself),
-if package maintainers would like to use this feature, they are welcome to migrate their packages to `pkgs/by-name`.
-To lessen PR traffic, they're encouraged to also perform some more general maintenance on the package in the same PR,
-though this is not required and must not be expected.
+Since [only PRs to packages in `pkgs/by-name` can be automatically merged](../../CONTRIBUTING.md#how-to-merge-pull-requests-yourself), if package maintainers would like to use this feature, they are welcome to migrate their packages to `pkgs/by-name`.
+To lessen PR traffic, they're encouraged to also perform some more general maintenance on the package in the same PR, though this is not required and must not be expected.
 
 Note that `callPackage` definitions in `all-packages.nix` with custom arguments should not be removed.
 That is a backwards-incompatible change because it changes the `.override` interface.
@@ -138,8 +134,7 @@ These checks of the `pkgs/by-name` structure can cause problems in combination:
 2. Packages in `pkgs/by-name` cannot refer to files outside their own directory.
 
 This means that outside `pkgs/by-name`, multiple already-present top-level packages can refer to some common file.
-If you open a PR to another instance of such a package, CI will fail check 1,
-but if you try to move the package to `pkgs/by-name`, it will fail check 2.
+If you open a PR to another instance of such a package, CI will fail check 1, but if you try to move the package to `pkgs/by-name`, it will fail check 2.
 
 This is often the case for packages with multiple versions, such as
 
@@ -165,8 +160,7 @@ This can be done by using `inherit` on a local package set:
 }
 ```
 
-While this may seem pointless, this can in fact help with future package set refactorings,
-because it establishes a clear connection between related attributes.
+While this may seem pointless, this can in fact help with future package set refactorings, because it establishes a clear connection between related attributes.
 
 ### Further possible refactorings
 

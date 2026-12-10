@@ -8,11 +8,9 @@ You have two options:
 - Use any of those default configurations as is
 - Combine them with (any of) your host config(s)
 
-System images, such as the live installer ones, know how to enforce configuration settings
-on which they immediately depend in order to work correctly.
+System images, such as the live installer ones, know how to enforce configuration settings on which they immediately depend in order to work correctly.
 
-However, if you are confident, you can opt to override those
-enforced values with `mkForce`.
+However, if you are confident, you can opt to override those enforced values with `mkForce`.
 
 ## Practical Instructions {#sec-building-image-instructions}
 
@@ -33,12 +31,9 @@ To check the content of an ISO image, mount it like so:
 
 ## Additional drivers or firmware {#sec-building-image-drivers}
 
-If you need additional (non-distributable) drivers or firmware in the
-installer, you might want to extend these configurations.
+If you need additional (non-distributable) drivers or firmware in the installer, you might want to extend these configurations.
 
-For example, to build the GNOME graphical installer ISO, but with support for
-certain WiFi adapters present in some MacBooks, you can create the following
-file at `modules/installer/cd-dvd/installation-cd-graphical-gnome-macbook.nix`:
+For example, to build the GNOME graphical installer ISO, but with support for certain WiFi adapters present in some MacBooks, you can create the following file at `modules/installer/cd-dvd/installation-cd-graphical-gnome-macbook.nix`:
 
 ```nix
 { config, ... }:
@@ -67,15 +62,10 @@ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd
 
 ## Technical Notes {#sec-building-image-tech-notes}
 
-The config value enforcement is implemented via `mkImageMediaOverride = mkOverride 60;`
-and therefore primes over simple value assignments, but also yields to `mkForce`.
+The config value enforcement is implemented via `mkImageMediaOverride = mkOverride 60;` and therefore primes over simple value assignments, but also yields to `mkForce`.
 
-This property allows image designers to implement in semantically correct ways those
-configuration values upon which the correct functioning of the image depends.
+This property allows image designers to implement in semantically correct ways those configuration values upon which the correct functioning of the image depends.
 
-For example, the iso base image overrides those file systems which it needs at a minimum
-for correct functioning, while the installer base image overrides the entire file system
-layout because there can't be any other guarantees on a live medium than those given
-by the live medium itself. The latter is especially true before formatting the target
-block device(s). On the other hand, the netboot iso only overrides its minimum dependencies
-since netboot images are always made-to-target.
+For example, the iso base image overrides those file systems which it needs at a minimum for correct functioning, while the installer base image overrides the entire file system layout because there can't be any other guarantees on a live medium than those given by the live medium itself.
+The latter is especially true before formatting the target block device(s).
+On the other hand, the netboot iso only overrides its minimum dependencies since netboot images are always made-to-target.

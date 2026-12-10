@@ -1,7 +1,7 @@
-
 # `postgresqlTestHook` {#sec-postgresqlTestHook}
 
-This hook starts a PostgreSQL server during the `checkPhase`. Example:
+This hook starts a PostgreSQL server during the `checkPhase`.
+Example:
 
 ```nix
 {
@@ -44,10 +44,12 @@ Exported variables:
 
 Bash-only variables:
 
- - `postgresqlTestUserOptions`: SQL options to use when creating the `$PGUSER` role, default: `"LOGIN"`. Example: `"LOGIN SUPERUSER"`
+ - `postgresqlTestUserOptions`: SQL options to use when creating the `$PGUSER` role, default: `"LOGIN"`.
+   Example: `"LOGIN SUPERUSER"`
  - `postgresqlTestSetupSQL`: SQL commands to run as database administrator after startup, default: statements that create `$PGUSER` and `$PGDATABASE`.
  - `postgresqlTestSetupCommands`: bash commands to run after database start, defaults to running `$postgresqlTestSetupSQL` as database administrator.
- - `postgresqlEnableTCP`: set to `1` to enable TCP listening. Flaky; not recommended.
+ - `postgresqlEnableTCP`: set to `1` to enable TCP listening.
+   Flaky; not recommended.
  - `postgresqlStartCommands`: defaults to `pg_ctl start`.
  - `postgresqlExtraSettings`: Additional configuration to add to `postgresql.conf`
 
@@ -62,8 +64,11 @@ A number of additional hooks are run in postgresqlTestHook
 `postgresqlEnableTCP` relies on network sandboxing, which is not available on macOS and some custom Nix installations, resulting in flaky tests.
 For this reason, it is disabled by default.
 
-The preferred solution is to make the test suite use a UNIX domain socket connection. This is the default behavior when no `host` connection parameter is provided.
-Some test suites hardcode a value for `host` though, so a patch may be required. If you can upstream the patch, you can make `host` default to the `PGHOST` environment variable when set. Otherwise, you can patch it locally to omit the `host` connection string parameter altogether.
+The preferred solution is to make the test suite use a UNIX domain socket connection.
+This is the default behavior when no `host` connection parameter is provided.
+Some test suites hardcode a value for `host` though, so a patch may be required.
+If you can upstream the patch, you can make `host` default to the `PGHOST` environment variable when set.
+Otherwise, you can patch it locally to omit the `host` connection string parameter altogether.
 
 ::: {.note}
 The error `libpq: failed (could not receive data from server: Connection refused` is generally an indication that the test suite is trying to connect through TCP.

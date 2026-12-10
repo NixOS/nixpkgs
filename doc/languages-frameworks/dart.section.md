@@ -4,30 +4,33 @@
 
 The function `buildDartApplication` builds Dart applications managed with pub.
 
-It fetches its Dart dependencies automatically through `pub2nix`, and (through a series of hooks) builds and installs the executables specified in the pubspec file. The hooks can be used in other derivations, if needed. The phases can also be overridden to do something different from installing binaries.
+It fetches its Dart dependencies automatically through `pub2nix`, and (through a series of hooks) builds and installs the executables specified in the pubspec file.
+The hooks can be used in other derivations, if needed.
+The phases can also be overridden to do something different from installing binaries.
 
 If you are packaging a Flutter desktop application, use [`buildFlutterApplication`](#ssec-dart-flutter) instead.
 
-`pubspecLock` is the parsed pubspec.lock file. pub2nix uses this to download required packages.
+`pubspecLock` is the parsed pubspec.lock file.
+pub2nix uses this to download required packages.
 This can be converted to JSON from YAML with something like `yq . pubspec.lock`, and then read by Nix.
 
-Alternatively, `autoPubspecLock` can be used instead, and set to a path to a regular `pubspec.lock` file. This relies on import-from-derivation, and is not permitted in Nixpkgs, but can be useful at other times.
+Alternatively, `autoPubspecLock` can be used instead, and set to a path to a regular `pubspec.lock` file.
+This relies on import-from-derivation, and is not permitted in Nixpkgs, but can be useful at other times.
 
 ::: {.warning}
-When using `autoPubspecLock` with a local source directory, make sure to use a
-concatenation operator (e.g. `autoPubspecLock = src + "/pubspec.lock";`), and
-not string interpolation.
+When using `autoPubspecLock` with a local source directory, make sure to use a concatenation operator (e.g. `autoPubspecLock = src + "/pubspec.lock";`), and not string interpolation.
 
-String interpolation will copy your entire source directory to the Nix store and
-use its store path, meaning that unrelated changes to your source tree will
-cause the generated `pubspec.lock` derivation to rebuild!
+String interpolation will copy your entire source directory to the Nix store and use its store path, meaning that unrelated changes to your source tree will cause the generated `pubspec.lock` derivation to rebuild!
 :::
 
-If the package has Git package dependencies, the hashes must be provided in the `gitHashes` set. If a hash is missing, an error message prompting you to add it will be shown.
+If the package has Git package dependencies, the hashes must be provided in the `gitHashes` set.
+If a hash is missing, an error message prompting you to add it will be shown.
 
 The `dart` commands run can be overridden through `pubGetScript` and `dartCompileCommand`; you can also add flags using `dartCompileFlags` or `dartJitFlags`.
 
-Dart supports multiple [outputs types](https://dart.dev/tools/dart-compile#types-of-output); you can choose between them using `dartOutputType` (defaults to `exe`). If you want to override the binaries path or the source path they come from, you can use `dartEntryPoints`. Outputs that require a runtime will automatically be wrapped with the relevant runtime (`dartaotruntime` for `aot-snapshot`, `dart run` for `jit-snapshot` and `kernel`, `node` for `js`); this can be overridden through `dartRuntimeCommand`.
+Dart supports multiple [outputs types](https://dart.dev/tools/dart-compile#types-of-output); you can choose between them using `dartOutputType` (defaults to `exe`).
+If you want to override the binaries path or the source path they come from, you can use `dartEntryPoints`.
+Outputs that require a runtime will automatically be wrapped with the relevant runtime (`dartaotruntime` for `aot-snapshot`, `dart run` for `jit-snapshot` and `kernel`, `node` for `js`); this can be overridden through `dartRuntimeCommand`.
 
 ```nix
 {
@@ -53,11 +56,13 @@ buildDartApplication (finalAttrs: {
 
 ### Patching dependencies {#ssec-dart-applications-patching-dependencies}
 
-Some Dart packages require patches or build environment changes. Package derivations can be customised with the `customSourceBuilders` argument.
+Some Dart packages require patches or build environment changes.
+Package derivations can be customised with the `customSourceBuilders` argument.
 
 A collection of such customisations can be found in Nixpkgs, in the `development/compilers/dart/package-source-builders` directory.
 
-This allows fixes for packages to be shared between all applications that use them. It is strongly recommended to add to this collection instead of including fixes in your application derivation itself.
+This allows fixes for packages to be shared between all applications that use them.
+It is strongly recommended to add to this collection instead of including fixes in your application derivation itself.
 
 ### Running executables from dev_dependencies {#ssec-dart-applications-build-tools}
 
@@ -102,7 +107,8 @@ The function `buildFlutterApplication` builds Flutter applications.
 
 See the [Dart documentation](#ssec-dart-applications) for more details on required files and arguments.
 
-`flutter` in Nixpkgs always points to `flutterPackages.stable`, which is the latest packaged version. To avoid unforeseen breakage during upgrade, packages in Nixpkgs should use a specific flutter version, such as `flutter335` and `flutter338`, instead of using `flutter` directly.
+`flutter` in Nixpkgs always points to `flutterPackages.stable`, which is the latest packaged version.
+To avoid unforeseen breakage during upgrade, packages in Nixpkgs should use a specific flutter version, such as `flutter335` and `flutter338`, instead of using `flutter` directly.
 
 ```nix
 { flutter335, fetchFromGitHub }:
@@ -132,14 +138,14 @@ flutter335.buildFlutterApplication (finalAttrs: {
 
 ### Usage with nix-shell {#ssec-dart-flutter-nix-shell}
 
-Flutter-specific `nix-shell` usage notes are included here. See the [Dart documentation](#ssec-dart-applications-nix-shell) for general `nix-shell` instructions.
+Flutter-specific `nix-shell` usage notes are included here.
+See the [Dart documentation](#ssec-dart-applications-nix-shell) for general `nix-shell` instructions.
 
 #### Entering the shell {#ssec-dart-flutter-nix-shell-enter}
 
-By default, dependencies for only the `targetFlutterPlatform` are available in the
-build environment. This is useful for keeping closures small but can be problematic
-during development. It's common, for example, to build Web apps for Linux during
-development to take advantage of native features such as stateful hot reload.
+By default, dependencies for only the `targetFlutterPlatform` are available in the build environment.
+This is useful for keeping closures small but can be problematic during development.
+It's common, for example, to build Web apps for Linux during development to take advantage of native features such as stateful hot reload.
 
 To enter a shell with all the usual target platforms available, use the `multiShell` attribute.
 

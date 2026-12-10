@@ -1,4 +1,3 @@
-
 # K3s Upkeep for Users
 
 General documentation for the K3s user for cluster tasks and troubleshooting steps.
@@ -7,15 +6,18 @@ General documentation for the K3s user for cluster tasks and troubleshooting ste
 
 ### Changing K3s Token
 
-Changing the K3s token requires resetting the cluster. To reset the cluster, you must do the following:
+Changing the K3s token requires resetting the cluster.
+To reset the cluster, you must do the following:
 
 #### Stopping K3s
 
-Disabling the K3s NixOS module won't stop K3s related dependencies, such as containerd or networking. To stop everything, either run "k3s-killall.sh" script (available on $PATH under `/run/current-system/sw/bin/k3s-killall.sh`) or reboot the host.
+Disabling the K3s NixOS module won't stop K3s related dependencies, such as containerd or networking.
+To stop everything, either run "k3s-killall.sh" script (available on $PATH under `/run/current-system/sw/bin/k3s-killall.sh`) or reboot the host.
 
 ### Syncing K3s in multiple hosts
 
-Nix automatically syncs hosts to `configuration.nix`. To sync `configuration.nix`'s git repository and trigger `nixos-rebuild switch` on multiple hosts, `ansible` is commonly used, which enables automation of cluster provisioning, upgrade and reset.
+Nix automatically syncs hosts to `configuration.nix`.
+To sync `configuration.nix`'s git repository and trigger `nixos-rebuild switch` on multiple hosts, `ansible` is commonly used, which enables automation of cluster provisioning, upgrade and reset.
 
 ### Cluster Reset
 
@@ -27,7 +29,9 @@ In NixOS configuration, set:
 ```
  services.k3s.enable = false;
 ```
-Rebuild the NixOS configuration. This is going to remove K3s service files. But it won't delete K3s data.
+Rebuild the NixOS configuration.
+This is going to remove K3s service files.
+But it won't delete K3s data.
 
 To delete K3s files:
 

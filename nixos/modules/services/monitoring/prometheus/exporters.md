@@ -1,14 +1,11 @@
 # Prometheus exporters {#module-services-prometheus-exporters}
 
-Prometheus exporters provide metrics for the
-[prometheus monitoring system](https://prometheus.io).
+Prometheus exporters provide metrics for the [prometheus monitoring system](https://prometheus.io).
 
 ## Configuration {#module-services-prometheus-exporters-configuration}
 
-One of the most common exporters is the
-[node exporter](https://github.com/prometheus/node_exporter),
-it provides hardware and OS metrics from the host it's
-running on. The exporter could be configured as follows:
+One of the most common exporters is the [node exporter](https://github.com/prometheus/node_exporter), it provides hardware and OS metrics from the host it's running on.
+The exporter could be configured as follows:
 ```nix
 {
   services.prometheus.exporters.node = {
@@ -24,15 +21,9 @@ running on. The exporter could be configured as follows:
   };
 }
 ```
-It should now serve all metrics from the collectors that are explicitly
-enabled and the ones that are
-[enabled by default](https://github.com/prometheus/node_exporter#enabled-by-default),
-via http under `/metrics`. In this
-example the firewall should just allow incoming connections to the
-exporter's port on the bridge interface `br0` (this would
-have to be configured separately of course). For more information about
-configuration see `man configuration.nix` or search through
-the [available options](https://nixos.org/nixos/options.html#prometheus.exporters).
+It should now serve all metrics from the collectors that are explicitly enabled and the ones that are [enabled by default](https://github.com/prometheus/node_exporter#enabled-by-default), via http under `/metrics`.
+In this example the firewall should just allow incoming connections to the exporter's port on the bridge interface `br0` (this would have to be configured separately of course).
+For more information about configuration see `man configuration.nix` or search through the [available options](https://nixos.org/nixos/options.html#prometheus.exporters).
 
 Prometheus can now be configured to consume the metrics produced by the exporter:
 ```nix
@@ -60,13 +51,10 @@ Prometheus can now be configured to consume the metrics produced by the exporter
 
 ## Adding a new exporter {#module-services-prometheus-exporters-new-exporter}
 
-To add a new exporter, it has to be packaged first (see
-`nixpkgs/pkgs/servers/monitoring/prometheus/` for
-examples), then a module can be added. The postfix exporter is used in this
-example:
+To add a new exporter, it has to be packaged first (see `nixpkgs/pkgs/servers/monitoring/prometheus/` for examples), then a module can be added.
+The postfix exporter is used in this example:
 
-  - Some default options for all exporters are provided by
-    `nixpkgs/nixos/modules/services/monitoring/prometheus/exporters.nix`:
+  - Some default options for all exporters are provided by `nixpkgs/nixos/modules/services/monitoring/prometheus/exporters.nix`:
 
       - `enable`
       - `port`
@@ -77,11 +65,8 @@ example:
       - `firewallRules`
       - `user`
       - `group`
-  - As there is already a package available, the module can now be added. This
-    is accomplished by adding a new file to the
-    `nixos/modules/services/monitoring/prometheus/exporters/`
-    directory, which will be called postfix.nix and contains all exporter
-    specific options and configuration:
+  - As there is already a package available, the module can now be added.
+    This is accomplished by adding a new file to the `nixos/modules/services/monitoring/prometheus/exporters/` directory, which will be called postfix.nix and contains all exporter specific options and configuration:
     ```nix
     # nixpkgs/nixos/modules/services/prometheus/exporters/postfix.nix
     {
@@ -146,17 +131,13 @@ example:
       };
     }
     ```
-  - This should already be enough for the postfix exporter. Additionally one
-    could now add assertions and conditional default values. This can be done
-    in the 'meta-module' that combines all exporter definitions and generates
-    the submodules:
-    `nixpkgs/nixos/modules/services/prometheus/exporters.nix`
+  - This should already be enough for the postfix exporter.
+    Additionally one could now add assertions and conditional default values.
+    This can be done in the 'meta-module' that combines all exporter definitions and generates the submodules: `nixpkgs/nixos/modules/services/prometheus/exporters.nix`
 
 ## Updating an exporter module {#module-services-prometheus-exporters-update-exporter-module}
 
-Should an exporter option change at some point, it is possible to add
-information about the change to the exporter definition similar to
-`nixpkgs/nixos/modules/rename.nix`:
+Should an exporter option change at some point, it is possible to add information about the change to the exporter definition similar to `nixpkgs/nixos/modules/rename.nix`:
 ```nix
 {
   config,

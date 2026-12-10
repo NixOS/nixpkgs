@@ -5,8 +5,7 @@ Like [`stdenv.mkDerivation`](#sec-using-stdenv), each of these build helpers cre
 
 ## Arguments with finalAttrs {#trivial-builder-finalAttrs}
 
-In parameters that reference this section, you may either pass the value itself,
-or a function that produces it.
+In parameters that reference this section, you may either pass the value itself, or a function that produces it.
 When it's a function the argument value is [`finalAttrs`] from [`mkDerivation`].
 
 Typically both the *attributes* and *script* arguments support this, simultaneously if needed.
@@ -21,8 +20,7 @@ runCommand "hi" (finalAttrs: { passthru.exe = lib.getExe' finalAttrs.finalPackag
 ''
 ```
 
-This creates a package with an executable script that's in the standard `bin/` directory,
-but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
+This creates a package with an executable script that's in the standard `bin/` directory, but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
 ```nix
 ''
   echo START_GREETING
@@ -38,8 +36,7 @@ but also convenient to interpolate without reliance on `$PATH`, e.g assuming the
 The function `runCommandWith` returns a derivation built using the specified command(s), in a specified environment.
 
 It is the underlying base function of all [`runCommand*` variants].
-The general behavior is controlled via a single attribute set passed
-as the first argument, and allows specifying `stdenv` freely.
+The general behavior is controlled via a single attribute set passed as the first argument, and allows specifying `stdenv` freely.
 
 The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and `runCommandLocal`.
 
@@ -70,7 +67,8 @@ runCommandWith :: {
 
    ::: {.note}
    This prevents the use of [substituters][substituter], so only set `runLocal` (or use `runCommandLocal`) when certain the user will
-   always have a builder for the `system` of the derivation. This should be true for most trivial use cases
+   always have a builder for the `system` of the derivation.
+   This should be true for most trivial use cases
    (e.g., just copying some files to a different location or adding symlinks) because there the `system`
    is usually the same as `builtins.currentSystem`.
    :::
@@ -117,8 +115,8 @@ runCommandWith
 
 The function `runCommand` returns a derivation built using the specified command(s), in the `stdenvNoCC` environment.
 
-`runCommandCC` is similar but uses the default compiler environment. To minimize dependencies, `runCommandCC`
-should only be used when the build command needs a C compiler.
+`runCommandCC` is similar but uses the default compiler environment.
+To minimize dependencies, `runCommandCC` should only be used when the build command needs a C compiler.
 
 `runCommandLocal` is also similar to `runCommand`, but forces the derivation to be built locally.
 See the note on [`runCommandWith`] about `runLocal`.
@@ -259,7 +257,8 @@ The following fields are either required, are of a different type than in the sp
 
 `extraConfig` (Attribute set; _optional_)
 
-: Additional key/value pairs to be added verbatim to the desktop file. Attributes need to be prefixed with 'X-'.
+: Additional key/value pairs to be added verbatim to the desktop file.
+  Attributes need to be prefixed with 'X-'.
 
 #### Examples {#trivial-builder-makeDesktopItem-examples}
 
@@ -712,7 +711,12 @@ writeTextFile {
 
 ## `concatTextFile`, `concatText`, `concatScript` {#trivial-builder-concatText}
 
-These functions concatenate `files` to the Nix store in a single file. This is useful for configuration files structured in lines of text. `concatTextFile` takes an attribute set and expects two arguments, `name` and `files`. `name` corresponds to the name used in the Nix store path. `files` will be the files to be concatenated. You can also set `executable` to true to make this file have the executable bit set.
+These functions concatenate `files` to the Nix store in a single file.
+This is useful for configuration files structured in lines of text.
+`concatTextFile` takes an attribute set and expects two arguments, `name` and `files`.
+`name` corresponds to the name used in the Nix store path.
+`files` will be the files to be concatenated.
+You can also set `executable` to true to make this file have the executable bit set.
 `concatText` and `concatScript` are simple wrappers over `concatTextFile`.
 
 Here are a few examples:
@@ -858,7 +862,12 @@ writeShellApplication {
 
 ## `symlinkJoin` {#trivial-builder-symlinkJoin}
 
-This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
+This can be used to put many derivations into the same directory structure.
+It works by creating a new derivation and adding symlinks to each of the paths listed.
+It expects two arguments, `name`, and `paths`.
+`name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation.
+`paths` is a list of paths that will be symlinked.
+These paths can be to Nix store derivations or any other subdirectory contained within.
 Here is an example:
 ```nix
 # adds symlinks of hello and stack to current build and prints "links added"
@@ -909,9 +918,7 @@ produces an output path `/nix/store/<hash>-runtime-deps` containing
 /nix/store/<hash>-glibc-2.32-40
 ```
 
-You can see that this includes `hi`, the original input path,
-`hello`, which is a direct reference, but also
-the other paths that are indirectly required to run `hello`.
+You can see that this includes `hi`, the original input path, `hello`, which is a direct reference, but also the other paths that are indirectly required to run `hello`.
 
 ## `writeDirectReferencesToFile` {#trivial-builder-writeDirectReferencesToFile}
 
@@ -931,8 +938,7 @@ produces an output path `/nix/store/<hash>-runtime-references` containing
 /nix/store/<hash>-hello-2.10
 ```
 
-but none of `hello`'s dependencies because those are not referenced directly
-by `hi`'s output.
+but none of `hello`'s dependencies because those are not referenced directly by `hi`'s output.
 
 [`finalAttrs`]: #mkderivation-recursive-attributes
 [`mkDerivation`]: #sec-using-stdenv

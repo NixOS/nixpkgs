@@ -47,7 +47,8 @@ Unless otherwise noted, arguments can be overridden directly using [`<pkg>.overr
     Don't fail the build upon single-file outputs.
 
 -   `manifest` (default: `""`):
-    The manifest file (if any). A symlink `$out/manifest` will be created to it.
+    The manifest file (if any).
+    A symlink `$out/manifest` will be created to it.
 
 -   `pathsToLink` (default: `[ "/" ]`):
     The paths (relative to each element of `paths`) that we want to symlink (e.g., `["/bin"]`).

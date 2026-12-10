@@ -7,32 +7,29 @@ resholve is developed to enable the Nix package manager to package and integrate
 
 <!-- generated from resholve's repo; best to suggest edits there (or at least notify me) -->
 
-This will hopefully make its way into the Nixpkgs manual soon, but
-until then I'll outline how to use the functions:
+This will hopefully make its way into the Nixpkgs manual soon, but until then I'll outline how to use the functions:
 - `resholve.mkDerivation` (formerly `resholvePackage`)
 - `resholve.writeScript` (formerly `resholveScript`)
 - `resholve.writeScriptBin` (formerly `resholveScriptBin`)
 - `resholve.phraseSolution` (new in resholve 0.8.0)
 
-> Fair warning: resholve does *not* aspire to resolving all valid Shell
-> scripts. It depends on the OSH/Oil parser, which aims to support most (but
-> not all) Bash. resholve aims to be a ~90% sort of solution.
+> Fair warning: resholve does *not* aspire to resolving all valid Shell scripts.
+> It depends on the OSH/Oil parser, which aims to support most (but not all) Bash.
+> resholve aims to be a ~90% sort of solution.
 
 ## API Concepts
 
-The main difference between `resholve.mkDerivation` and other builder functions
-is the `solutions` attrset, which describes which scripts to resolve and how.
+The main difference between `resholve.mkDerivation` and other builder functions is the `solutions` attrset, which describes which scripts to resolve and how.
 Each "solution" (k=v pair) in this attrset describes one resholve invocation.
 
 > NOTE: For most shell packages, one invocation will probably be enough:
 > - Packages with a single script will only need one solution.
-> - Packages with multiple scripts can still use one solution if the scripts
->   don't require conflicting directives.
-> - Packages with scripts that require conflicting directives can use multiple
->   solutions to resolve the scripts separately, but produce a single package.
+> - Packages with multiple scripts can still use one solution if the scripts don't require conflicting directives.
+> - Packages with scripts that require conflicting directives can use multiple solutions to resolve the scripts separately, but produce a single package.
 
-`resholve.writeScript` and `resholve.writeScriptBin` support a _single_
-`solution` attrset. This is basically the same as any single solution in `resholve.mkDerivation`, except that it doesn't need a `scripts` attr (it is automatically added). `resholve.phraseSolution` also only accepts a single solution, but it _does_ still require the `scripts` attr.
+`resholve.writeScript` and `resholve.writeScriptBin` support a _single_ `solution` attrset.
+This is basically the same as any single solution in `resholve.mkDerivation`, except that it doesn't need a `scripts` attr (it is automatically added).
+`resholve.phraseSolution` also only accepts a single solution, but it _does_ still require the `scripts` attr.
 
 ## Basic `resholve.mkDerivation` Example
 
@@ -97,8 +94,8 @@ resholve.mkDerivation rec {
 
 ## Basic `resholve.writeScript` and `resholve.writeScriptBin` examples
 
-Both of these functions have the same basic API. The examples are a little
-trivial, so I'll also link to some real-world examples:
+Both of these functions have the same basic API.
+The examples are a little trivial, so I'll also link to some real-world examples:
 - [shell.nix from abathur/tdverpy](https://github.com/abathur/tdverpy/blob/e1f956df3ed1c7097a5164e0c85b178772e277f5/shell.nix#L6-L13)
 
 ```nix
@@ -129,8 +126,10 @@ trivial, so I'll also link to some real-world examples:
 
 ## Basic `resholve.phraseSolution` example
 
-This function has a similar API to `writeScript` and `writeScriptBin`, except it does require a `scripts` attr. It is intended to make resholve a little easier to mix into more types of build. This example is a little
-trivial for now. If you have a real usage that you find helpful, please PR it.
+This function has a similar API to `writeScript` and `writeScriptBin`, except it does require a `scripts` attr.
+It is intended to make resholve a little easier to mix into more types of build.
+This example is a little trivial for now.
+If you have a real usage that you find helpful, please PR it.
 
 ```nix
 {
@@ -166,8 +165,8 @@ stdenv.mkDerivation {
 
 ## Options
 
-`resholve.mkDerivation` maps Nix types/idioms into the flags and environment variables
-that the `resholve` CLI expects. Here's an overview:
+`resholve.mkDerivation` maps Nix types/idioms into the flags and environment variables that the `resholve` CLI expects.
+Here's an overview:
 
 | Option | Type | Containing |
 |--------|------|------------|
@@ -187,34 +186,29 @@ that the `resholve` CLI expects. Here's an overview:
 
 ## Controlling resolution with directives
 
-In order to resolve a script, resholve will make you disambiguate how it should
-handle any potential problems it encounters with directives. There are currently
-3 types:
-1. `fake` directives tell resholve to pretend it knows about an identifier
-   such as a function, builtin, external command, etc. if there's a good reason
-   it doesn't already know about it. Common examples:
+In order to resolve a script, resholve will make you disambiguate how it should handle any potential problems it encounters with directives.
+There are currently 3 types:
+1. `fake` directives tell resholve to pretend it knows about an identifier such as a function, builtin, external command, etc. if there's a good reason it doesn't already know about it.
+   Common examples:
    - builtins for a non-bash shell
    - loadable builtins
    - platform-specific external commands in cross-platform conditionals
-2. `fix` directives give resholve permission to fix something that it can't
-   safely fix automatically. Common examples:
-   - resolving commands in aliases (this is appropriate for standalone scripts
-     that use aliases non-interactively--but it would prevent profile/rc
-     scripts from using the latest current-system symlinks.)
+2. `fix` directives give resholve permission to fix something that it can't safely fix automatically.
+   Common examples:
+   - resolving commands in aliases (this is appropriate for standalone scripts that use aliases non-interactively--but it would prevent profile/rc scripts from using the latest current-system symlinks.)
    - resolve commands in a variable definition
    - resolve an absolute command path from inputs as if it were a bare reference
    - force resholve to resolve known security wrappers
-3. `keep` directives tell resholve not to raise an error (i.e., ignore)
-   something it would usually object to. Common examples:
+3. `keep` directives tell resholve not to raise an error (i.e., ignore) something it would usually object to.
+   Common examples:
    - variables used as/within the first word of a command
    - pre-existing absolute or user-relative (~) command paths
    - dynamic (variable) arguments to commands known to accept/run other commands
 
-> NOTE: resholve has a (growing) number of directives detailed in `man resholve`
-> via `nixpkgs.resholve` (though protections against run-time use of Python 2 in Nixpkgs mean you'll have to set `NIXPKGS_ALLOW_INSECURE=1` to pull resholve into `nix-shell`).
+> NOTE: resholve has a (growing) number of directives detailed in `man resholve` via `nixpkgs.resholve` (though protections against run-time use of Python 2 in Nixpkgs mean you'll have to set `NIXPKGS_ALLOW_INSECURE=1` to pull resholve into `nix-shell`).
 
-Each of these 3 types is represented by its own attrset, where you can think
-of the key as a scope. The value should be:
+Each of these 3 types is represented by its own attrset, where you can think of the key as a scope.
+The value should be:
 - `true` for any directives that the resholve CLI accepts as a single word
 - a list of strings for all other options
 <!--
@@ -227,8 +221,8 @@ Full documentation may be greatly accelerated if someone can help me sort out
 single-sourcing. See: https://github.com/abathur/resholve/issues/19
 -->
 
-This will hopefully make more sense when you see it. Here are CLI examples
-from the manpage, and the Nix equivalents:
+This will hopefully make more sense when you see it.
+Here are CLI examples from the manpage, and the Nix equivalents:
 
 ```nix
 {
@@ -266,45 +260,26 @@ from the manpage, and the Nix equivalents:
 
 ## Controlling nested resolution with lore
 
-Initially, resolution of commands in the arguments to command-executing
-commands was limited to one level for a hard-coded list of builtins and
-external commands. resholve can now resolve these recursively.
+Initially, resolution of commands in the arguments to command-executing commands was limited to one level for a hard-coded list of builtins and external commands.
+resholve can now resolve these recursively.
 
-This feature combines information (_lore_) that the resholve Nix API
-obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)),
-with some rules (internal to resholve) for locating sub-executions in
-some of the more common commands.
+This feature combines information (_lore_) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
 
-- "execer" lore identifies whether an executable can, cannot,
-  or might execute its arguments. Every "can" or "might" verdict requires:
-  - an update to the matching rules in [binlore](https://github.com/abathur/binlore)
-    if there's absolutely no exec in the executable and binlore just lacks
-    rules for understanding this
-  - an override in [binlore](https://github.com/abathur/binlore) if there is
-    exec but it isn't actually under user control
-  - a parser in [resholve](https://github.com/abathur/resholve) capable of
-    isolating the exec'd words if the command does have exec under user
-    control
-  - overriding the execer lore for the executable if manual triage indicates
-    that all of the invocations in the current package don't include any
-    commands that the executable would exec
-  - if manual triage turns up any commands that would be exec'd, use some
-    non-resholve tool to patch/substitute/replace them before or after you
-    run resholve on them (if before, you may need to also add keep directives
-    for these absolute paths)
+- "execer" lore identifies whether an executable can, cannot, or might execute its arguments.
+  Every "can" or "might" verdict requires:
+  - an update to the matching rules in [binlore](https://github.com/abathur/binlore) if there's absolutely no exec in the executable and binlore just lacks rules for understanding this
+  - an override in [binlore](https://github.com/abathur/binlore) if there is exec but it isn't actually under user control
+  - a parser in [resholve](https://github.com/abathur/resholve) capable of isolating the exec'd words if the command does have exec under user control
+  - overriding the execer lore for the executable if manual triage indicates that all of the invocations in the current package don't include any commands that the executable would exec
+  - if manual triage turns up any commands that would be exec'd, use some non-resholve tool to patch/substitute/replace them before or after you run resholve on them (if before, you may need to also add keep directives for these absolute paths)
 
-- "wrapper" lore maps shell exec wrappers to the programs they exec so
-  that resholve can substitute an executable's verdict for its wrapper's.
+- "wrapper" lore maps shell exec wrappers to the programs they exec so that resholve can substitute an executable's verdict for its wrapper's.
 
-> **Caution:** At least when it comes to common utilities, it's best to treat
-> overrides as a stopgap until they can be properly handled in resholve and/or
-> binlore. Please report things you have to override and, if possible, help
-> get them sorted.
+> **Caution:** At least when it comes to common utilities, it's best to treat overrides as a stopgap until they can be properly handled in resholve and/or binlore.
+> Please report things you have to override and, if possible, help get them sorted.
 
-There will be more mechanisms for controlling this process in the future
-(and your reports/experiences will play a role in shaping them...) For now,
-the main lever is the ability to substitute your own lore. This is how you'd
-do it piecemeal:
+There will be more mechanisms for controlling this process in the future (and your reports/experiences will play a role in shaping them...) For now, the main lever is the ability to substitute your own lore.
+This is how you'd do it piecemeal:
 
 ```nix
 {
@@ -333,5 +308,4 @@ do it piecemeal:
 ```
 
 
-The format is fairly simple to generate--you can script your own generator if
-you need to modify the lore.
+The format is fairly simple to generate--you can script your own generator if you need to modify the lore.
