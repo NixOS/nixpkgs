@@ -1,15 +1,18 @@
-
 # Modular Services {#modular-services}
 
-Status: in development. This functionality is new in NixOS 25.11, and significant changes should be expected. We'd love to hear your feedback in <https://github.com/NixOS/nixpkgs/pull/372170>
+Status: in development.
+This functionality is new in NixOS 25.11, and significant changes should be expected.
+We'd love to hear your feedback in <https://github.com/NixOS/nixpkgs/pull/372170>
 
-A conventional NixOS service is a module that defines options under `systemd.services.*`. The resulting configuration is non-modular, which leads to problems with composability, reuse, and portability.
+A conventional NixOS service is a module that defines options under `systemd.services.*`.
+The resulting configuration is non-modular, which leads to problems with composability, reuse, and portability.
 
 A *modular service* splits the conventional service into two parts:
 - the modular service itself, which is a module that defines values for a core set of the service's options, like processes and config files, in a service manager-agnostic way;
 - a configuration management framework, which consumes the modular service and turns those "abstract" options into service-manager specific ones.
 
-A configuration management framework is an application of `evalModules` with the `class` and `specialArgs` input attribute set to particular values. NixOS is such a configuration management framework, and so are [Home Manager](https://github.com/nix-community/home-manager) and [nix-darwin](https://github.com/nix-darwin/nix-darwin).
+A configuration management framework is an application of `evalModules` with the `class` and `specialArgs` input attribute set to particular values.
+NixOS is such a configuration management framework, and so are [Home Manager](https://github.com/nix-community/home-manager) and [nix-darwin](https://github.com/nix-darwin/nix-darwin).
 
 The service management component of a configuration management framework is the set of module options that connects Nix expressions with the underlying service (or process) manager.
 For NixOS this is the module wrapping [`systemd`](https://systemd.io/), on `nix-darwin` this is the module wrapping [`launchd`](https://en.wikipedia.org/wiki/Launchd).
@@ -29,7 +32,9 @@ The `submodule` is pre-loaded with two modules:
 - a generic module that is intended to be portable
 - a module with systemd-specific options, whose values or defaults derive from the generic module's option values.
 
-So note that the default value of `system.services.<name>` is not a complete service. It requires that the user provide a value, and this is typically done by importing a module. For example:
+So note that the default value of `system.services.<name>` is not a complete service.
+It requires that the user provide a value, and this is typically done by importing a module.
+For example:
 
 <!-- Not using typical example syntax, because reading this is *not* optional, and should it should not be folded closed. -->
 ```nix
@@ -45,7 +50,8 @@ So note that the default value of `system.services.<name>` is not a complete ser
 
 ## Portability {#modular-service-portability}
 
-It is possible to write service modules that are portable. This is done by either avoiding the `systemd` option tree, or by defining process-manager-specific definitions in an optional way:
+It is possible to write service modules that are portable.
+This is done by either avoiding the `systemd` option tree, or by defining process-manager-specific definitions in an optional way:
 
 ```nix
 {
@@ -76,7 +82,9 @@ This can be achieved in two ways:
 1. Users can link services together by providing the necessary NixOS configuration.
 2. Services can be compositions of other services.
 
-These aren't mutually exclusive. In fact, it is a good practice when developing services to first write them as individual services, and then compose them into a higher-level composition. Each of these services is a valid modular service, including their composition.
+These aren't mutually exclusive.
+In fact, it is a good practice when developing services to first write them as individual services, and then compose them into a higher-level composition.
+Each of these services is a valid modular service, including their composition.
 
 ## Migration {#modular-service-migration}
 

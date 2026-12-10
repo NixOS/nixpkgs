@@ -20,7 +20,8 @@ All this is checked during evaluation already, and the check includes any packag
 In particular, all build-time dependencies are checked.
 :::
 
-A user's Nixpkgs configuration is stored in a user-specific configuration file located at `~/.config/nixpkgs/config.nix`. For example:
+A user's Nixpkgs configuration is stored in a user-specific configuration file located at `~/.config/nixpkgs/config.nix`.
+For example:
 
 ```nix
 { allowUnfree = true; }
@@ -88,7 +89,10 @@ There are also two ways to try compiling a package which has been marked as unsu
     { allowUnsupportedSystem = true; }
     ```
 
-The difference between a package being unsupported on some system and being broken is admittedly a bit fuzzy. If a program *ought* to work on a certain platform, but doesn't, the platform should be included in `meta.platforms`, but marked as broken with e.g.  `meta.broken = !hostPlatform.isWindows`. Of course, this begs the question of what "ought" means exactly. That is left to the package maintainer.
+The difference between a package being unsupported on some system and being broken is admittedly a bit fuzzy.
+If a program *ought* to work on a certain platform, but doesn't, the platform should be included in `meta.platforms`, but marked as broken with e.g.  `meta.broken = !hostPlatform.isWindows`.
+Of course, this begs the question of what "ought" means exactly.
+That is left to the package maintainer.
 
 ## Installing unfree packages {#sec-allow-unfree}
 
@@ -119,7 +123,8 @@ There are several ways to tweak how Nix handles a package which has been marked 
 
     `allowUnfreePackages` permits the listed unfree packages.
 
-    In NixOS modules, lists set through `nixpkgs.config.allowUnfreePackages` merge additively across modules. Declare your unfree exceptions in the same modules that triggered them.
+    In NixOS modules, lists set through `nixpkgs.config.allowUnfreePackages` merge additively across modules.
+    Declare your unfree exceptions in the same modules that triggered them.
 
     To allow unfree packages programmatically:
 
@@ -171,7 +176,9 @@ There are several ways to tweak how Nix handles a package which has been marked 
     }
     ```
 
-    Note that `allowlistedLicenses` only applies to unfree licenses unless `allowUnfree` is enabled. It is not a generic allowlist for all types of licenses. `blocklistedLicenses` applies to all licenses.
+    Note that `allowlistedLicenses` only applies to unfree licenses unless `allowUnfree` is enabled.
+    It is not a generic allowlist for all types of licenses.
+    `blocklistedLicenses` applies to all licenses.
 
 A complete list of licenses can be found in the file [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix) of the nixpkgs tree.
 
@@ -213,9 +220,11 @@ Each problem has a name, a "kind", a message, and optionally a list of URLs.
 Not all kinds can be manually specified in `meta.problems`, and some kinds can exist only up to once per package.
 Currently, the following problem kinds are known (with more reserved to be added in the future):
 
-- "removal": The package is planned to be removed some time in the future. Unique.
+- "removal": The package is planned to be removed some time in the future.
+  Unique.
 - "deprecated": The package relies on software which has reached its end of life.
-- "maintainerless": Automatically generated for packages with `meta.maintainers == []`. Unique, not manually specifiable.
+- "maintainerless": Automatically generated for packages with `meta.maintainers == []`.
+  Unique, not manually specifiable.
 - "broken": Automatically generated for packages with `meta.broken = true`.
 
 Each problem has a handler that deals with it, which can be one of "error", "warn" or "ignore".
@@ -259,7 +268,8 @@ Package names for both `problems.handlers` and `problems.matchers` are taken fro
 
 ## Modify packages via `packageOverrides` {#sec-modify-via-packageOverrides}
 
-You can define a function called `packageOverrides` in your local `~/.config/nixpkgs/config.nix` to override Nix packages. It must be a function that takes pkgs as an argument and returns a modified set of packages.
+You can define a function called `packageOverrides` in your local `~/.config/nixpkgs/config.nix` to override Nix packages.
+It must be a function that takes pkgs as an argument and returns a modified set of packages.
 
 ```nix
 {
@@ -286,7 +296,9 @@ source: ../config-options.json
 
 ### Build an environment {#sec-building-environment}
 
-Using `packageOverrides`, it is possible to manage packages declaratively. This means that we can list all of our desired packages within a declarative Nix expression. For example, to have `aspell`, `bc`, `ffmpeg`, `coreutils`, `gdb`, `nix`, `emscripten`, `jq`, `nox`, and `silver-searcher`, we could use the following in `~/.config/nixpkgs/config.nix`:
+Using `packageOverrides`, it is possible to manage packages declaratively.
+This means that we can list all of our desired packages within a declarative Nix expression.
+For example, to have `aspell`, `bc`, `ffmpeg`, `coreutils`, `gdb`, `nix`, `emscripten`, `jq`, `nox`, and `silver-searcher`, we could use the following in `~/.config/nixpkgs/config.nix`:
 
 ```nix
 {
@@ -311,7 +323,12 @@ Using `packageOverrides`, it is possible to manage packages declaratively. This 
 }
 ```
 
-To install it into our environment, you can just run `nix-env -iA nixpkgs.myPackages`. If you want to load the packages to be built from a working copy of `nixpkgs` you just run `nix-env -f. -iA myPackages`. To explore what's been installed, just look through `~/.nix-profile/`. You can see that a lot of stuff has been installed. Some of this stuff is useful some of it isn't. Let's tell Nixpkgs to only link the stuff that we want:
+To install it into our environment, you can just run `nix-env -iA nixpkgs.myPackages`.
+If you want to load the packages to be built from a working copy of `nixpkgs` you just run `nix-env -f. -iA myPackages`.
+To explore what's been installed, just look through `~/.nix-profile/`.
+You can see that a lot of stuff has been installed.
+Some of this stuff is useful some of it isn't.
+Let's tell Nixpkgs to only link the stuff that we want:
 
 ```nix
 {
@@ -340,11 +357,17 @@ To install it into our environment, you can just run `nix-env -iA nixpkgs.myPack
 }
 ```
 
-`pathsToLink` tells Nixpkgs to only link the paths listed which gets rid of the extra stuff in the profile. `/bin` and `/share` are good defaults for a user environment, getting rid of the clutter. If you are running on Nix on macOS, you may want to add another path as well, `/Applications`, that makes GUI apps available.
+`pathsToLink` tells Nixpkgs to only link the paths listed which gets rid of the extra stuff in the profile.
+`/bin` and `/share` are good defaults for a user environment, getting rid of the clutter.
+If you are running on Nix on macOS, you may want to add another path as well, `/Applications`, that makes GUI apps available.
 
 ### Getting documentation {#sec-getting-documentation}
 
-After building that new environment, look through `~/.nix-profile` to make sure everything is there that we wanted. Discerning readers will note that some files are missing. Look inside `~/.nix-profile/share/man/man1/` to verify this. There are no man pages for any of the Nix tools! This is because some packages like Nix have multiple outputs for things like documentation (see section 4). Let's make Nix install those as well.
+After building that new environment, look through `~/.nix-profile` to make sure everything is there that we wanted.
+Discerning readers will note that some files are missing.
+Look inside `~/.nix-profile/share/man/man1/` to verify this.
+There are no man pages for any of the Nix tools! This is because some packages like Nix have multiple outputs for things like documentation (see section 4).
+Let's make Nix install those as well.
 
 ```nix
 {
@@ -377,7 +400,9 @@ After building that new environment, look through `~/.nix-profile` to make sure 
 }
 ```
 
-This provides us with some useful documentation for using our packages.  However, if we actually want those manpages to be detected by man, we need to set up our environment. This can also be managed within Nix expressions.
+This provides us with some useful documentation for using our packages.
+However, if we actually want those manpages to be detected by man, we need to set up our environment.
+This can also be managed within Nix expressions.
 
 ```nix
 {
@@ -419,7 +444,8 @@ This provides us with some useful documentation for using our packages.  However
 }
 ```
 
-For this to work fully, you must also have this script sourced when you are logged in. Try adding something like this to your `~/.profile` file:
+For this to work fully, you must also have this script sourced when you are logged in.
+Try adding something like this to your `~/.profile` file:
 
 ```ShellSession
 #!/bin/sh
@@ -436,7 +462,9 @@ Now just run `. "${HOME}/.profile"` and you can start loading man pages from you
 
 ### GNU info setup {#sec-gnu-info-setup}
 
-Configuring GNU info is a little bit trickier than man pages. To work correctly, info needs a database to be generated. This can be done with some small modifications to our environment scripts.
+Configuring GNU info is a little bit trickier than man pages.
+To work correctly, info needs a database to be generated.
+This can be done with some small modifications to our environment scripts.
 
 ```nix
 {
@@ -490,4 +518,6 @@ Configuring GNU info is a little bit trickier than man pages. To work correctly,
 }
 ```
 
-`postBuild` tells Nixpkgs to run a command after building the environment. In this case, `install-info` adds the installed info pages to `dir` which is GNU info's default root node. Note that `texinfoInteractive` is added to the environment to give the `install-info` command.
+`postBuild` tells Nixpkgs to run a command after building the environment.
+In this case, `install-info` adds the installed info pages to `dir` which is GNU info's default root node.
+Note that `texinfoInteractive` is added to the environment to give the `install-info` command.

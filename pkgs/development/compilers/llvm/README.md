@@ -40,14 +40,11 @@
      Notice the `Hunk #1 Failed at 487` line.
      The lines above show us that the `purity.patch` failed on `lib/Driver/ToolChains/Gnu.cpp` when compiling `clang`.
 
- 3. The task now is to cross reference the hunks in the purity patch with
-    `lib/Driver/ToolChains/Gnu.cpp.orig` to see why the patch failed.
-    The `.orig` file will be in the build directory referenced in the line `note: keeping build directory ...`;
-    this message results from the `--keep-failed` flag.
+ 3. The task now is to cross reference the hunks in the purity patch with `lib/Driver/ToolChains/Gnu.cpp.orig` to see why the patch failed.
+    The `.orig` file will be in the build directory referenced in the line `note: keeping build directory ...`; this message results from the `--keep-failed` flag.
 
  4. Now you should be able to open whichever patch failed, and the `foo.orig` file that it failed on.
-    Correct the patch by adapting it to the new code and be mindful of whitespace,
-    which can be an easily missed reason for failures.
+    Correct the patch by adapting it to the new code and be mindful of whitespace, which can be an easily missed reason for failures.
     For cases where the hunk is no longer needed you can simply remove it from the patch.
 
  This is fine for small corrections, but when more serious changes are needed, it's better to use git.
@@ -74,9 +71,7 @@ We are making it use these variables.
 For the older LLVM versions, these patches live in https://github.com/Ericson2314/llvm-project branches `split-prefix`.
 Instead of applying the patches to the worktree per the above instructions, one can checkout those directly and rebase those instead.
 
-For newer LLVM versions, enough has been upstreamed,
-(see https://reviews.llvm.org/differential/query/5UAfpj_9zHwY/ for my progress upstreaming),
-that I have just assembled new gnu-install-dirs patches from the remaining unmerged patches instead of rebasing from the prior LLVM's gnu install dirs patch.
+For newer LLVM versions, enough has been upstreamed, (see https://reviews.llvm.org/differential/query/5UAfpj_9zHwY/ for my progress upstreaming), that I have just assembled new gnu-install-dirs patches from the remaining unmerged patches instead of rebasing from the prior LLVM's gnu install dirs patch.
 
 ## Adding a patch
 

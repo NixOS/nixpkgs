@@ -81,7 +81,8 @@ In case this identifier is renamed, the mapping would change into:
 
 ## Rendering multiple pages
 
-The `include` directive accepts an argument `into-file` to specify the file into which the imported markdown should be rendered. We can use this argument to set up multipage rendering of the manuals.
+The `include` directive accepts an argument `into-file` to specify the file into which the imported markdown should be rendered.
+We can use this argument to set up multipage rendering of the manuals.
 
 For example
 

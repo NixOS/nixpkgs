@@ -292,7 +292,8 @@ Swift provides the following hooks to automate builds and unpack dependencies:
 
 - `swiftpmHook`: Propagated by `swiftpm`.
   Also propagates `swiftpmUnpackHook`.
-  Provides build, install, and check phases. It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
+  Provides build, install, and check phases.
+  It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
 - `swiftpmUnpackHook`: Sets up `workspace-state.json` and links vendored dependencies to the top-level `Packages` directory in the build environment.
 
 Swift also provides a hook with the toolchain to replace rpath references to  the toolchain with references to the stdlib package.
