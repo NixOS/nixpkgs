@@ -7,7 +7,7 @@ For more information on what happens during a switch, see [what-happens-during-a
 
 ## Build in a devshell
 
-```
+```bash
 cd ./pkgs/by-name/sw/switch-to-configuration-ng
 nix-shell ../../../.. -A switch-to-configuration-ng
 cargo build

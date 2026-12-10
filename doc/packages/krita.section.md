@@ -26,7 +26,7 @@ If you want to add plugins instead of replacing, you can read the list of previo
 
 ### Example structure of a binary plugin {#krita-binary-plugin-structure}
 
-```
+```text
 /nix/store/00000000000000000000000000000000-krita-plugin-example-1.2.3
 └── lib
    └── kritaplugins

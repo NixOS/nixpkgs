@@ -37,7 +37,7 @@ NB: passing a SKILL.md file directly as the first argument will fail as skills o
 
 Where `skills/skill-xyz` may look like:
 
-```
+```yaml
 skills/skill-xyz:
   - SKILL.md
   - scripts/

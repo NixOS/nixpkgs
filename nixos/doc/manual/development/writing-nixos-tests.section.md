@@ -454,20 +454,20 @@ Suppose you have the following test module:
 
 The test will fail with an output like this:
 
-```
+```text
 vm-test-run-foo> !!! Breakpoint reached, run 'sudo /nix/store/eeeee-attach/bin/attach <PID>'
 ```
 
 You can then enter the sandbox shell:
 
-```
+```text
 $ sudo /nix/store/eeeee-attach/bin/attach <PID>
 bash#
 ```
 
 There, you can attach to a [`pdb`](https://docs.python.org/3/library/pdb.html) session to step through the Python test script:
 
-```
+```text
 bash# socat readline tcp:127.0.0.1:4444
 pdb$
 ```
@@ -487,7 +487,7 @@ This feature is mostly intended to debug flaky test failures that aren't reprodu
 If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option, QEMU virtual machines will open an SSH backdoor based on AF_VSOCK (see [](#sec-nixos-test-ssh-access)).
 Once you are in the sandbox shell, you can access the VMs (for example, `machine`) with SSH over vsock:
 
-```
+```text
 bash# ssh -F ./ssh_config -o User=root vsock-mux//tmp/.../machine_host.socket
 ```
 
@@ -501,7 +501,7 @@ Once the container starts, it will print instructions on how to log into the con
 If the test fails, attach to the sandbox as described above, and then use the provided SSH command to log into the container.
 For example:
 
-```
+```text
 $ sudo /nix/store/eeeee-attach <PID>
 bash# ssh -o User=root -o ProxyCommand="socat - UNIX-CLIENT:/run/systemd/nspawn/unix-export/machine/ssh" bash
 [root@machine:~]# hostname

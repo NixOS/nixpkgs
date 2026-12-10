@@ -6,7 +6,7 @@
 - Check out the changes made to the azure-cli [setup.py](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/setup.py) since the last release
 - Try to build the CLI, will likely fail with `ModuleNotFoundError`, for example
 
-  ```
+  ```text
    ModuleNotFoundError: No module named 'azure.mgmt.storage.v2023_05_01'
   ```
 
@@ -14,7 +14,7 @@
 - Check the referenced module (`azure-mgmt-storage`) in the setup.py
 - Find the actual version required, for example
 
-  ```
+  ```text
     'azure-mgmt-storage==21.2.0',
   ```
 
