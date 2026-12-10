@@ -93,6 +93,9 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # linters
     "src/trio/_tests/tools/test_gen_exports.py"
+    # tests fail with openssl 4.1, upstream considers this a bug in the tests
+    # https://github.com/python-trio/trio/issues/3608
+    "src/trio/_tests/test_dtls.py"
   ];
 
   meta = {
