@@ -29,13 +29,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "swtpm";
-  version = "0.10.1-unstable-2026-05-21"; # fuse3 support, switch to openssl
+  version = "0.10.2-unstable-2026-12-04"; # fuse3 support, switch to openssl
 
   src = fetchFromGitHub {
     owner = "stefanberger";
     repo = "swtpm";
-    rev = "89a67f3d4070887a1ab86ca641f8da13529c54b7";
-    hash = "sha256-ebVfzKloJGmiaguxtcPC/MUuOQYzxIZDdi/0oEGXJ64=";
+    rev = "90bf06667ef5de2446da604c08a8baa93f8824ed";
+    hash = "sha256-5DeOZRIDvjhdP9d/7Ttp1sdYqxwQ03srswhAtC8A2gM=";
   };
 
   nativeBuildInputs = [
