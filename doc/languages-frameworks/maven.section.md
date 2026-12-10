@@ -130,6 +130,7 @@ A failing test only triggers a rebuild of step 2 as it can reuse the dependencie
 Test dependencies are not downloaded in step 1 and are therefore missing in step 2 which will most probably fail the build.
 The `go-offline` plugin cannot handle these so-called [dynamic dependencies](https://github.com/qaware/go-offline-maven-plugin?tab=readme-ov-file#dynamic-dependencies).
 In that case you must add these dynamic dependencies manually with:
+
 ```nix
 maven.buildMavenPackage {
   manualMvnArtifacts = [

@@ -11,6 +11,7 @@ Pelican Panel plugins are currently not supported on NixOS.
 
 This is because while some plugins work out of the box, some require a manual panel restart, and others do not function at all.
 If you want to use them (regardless of the risk that they may break something) you can enable them by setting [](#opt-services.pelican-panel.package) to the following:
+
 ```nix
 { pkgs, ... }:
 {

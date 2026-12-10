@@ -968,6 +968,7 @@ It is important to supply the `--arch` and `--os` arguments to `nix-prefetch-doc
 By default, `nix-prefetch-docker` will set `os` to `linux` and `arch` to `amd64`.
 
 Run `nix-prefetch-docker --help` for a list of all supported arguments:
+
 ```shell
 $ nix run nixpkgs#nix-prefetch-docker -- --help
 (output removed for clarity)

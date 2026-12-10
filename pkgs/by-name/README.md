@@ -45,6 +45,7 @@ stdenv.mkDerivation {
 You can also split up the package definition into more files in the same directory if necessary.
 
 Once defined, the package can be built from the Nixpkgs root directory using:
+
 ```
 nix-build -A some-package
 ```
@@ -54,6 +55,7 @@ See the [general package conventions](../README.md#conventions) for more informa
 ### Changing implicit attribute defaults
 
 The above expression is called using these arguments by default:
+
 ```nix
 {
   lib = pkgs.lib;
@@ -148,6 +150,7 @@ This is often the case for packages with multiple versions, such as
 
 The best way to resolve this is to not use `callPackage` directly, such that check 1 doesn't trigger.
 This can be done by using `inherit` on a local package set:
+
 ```nix
 {
   inherit

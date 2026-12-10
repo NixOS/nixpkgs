@@ -84,6 +84,7 @@ The function understands several forms of source directory trees:
    All directories in `lib/factor` are copied to `out/`.
 
 For instance, packaging the Bresenham algorithm for line interpolation looks like this, see `pkgs/development/compilers/factor-lang/vocabs/bresenham` for the complete file:
+
 ```nix
 { factorPackages, fetchFromGitHub }:
 
@@ -114,6 +115,7 @@ Factor applications are built using Factor's `deploy` facility with the help of 
 
 When packaging a Factor application with [`buildFactorApplication`](#ssec-factor-buildFactorApplication-func), its [`override`](#sec-pkg-override) interface should contain the `factorPackages` argument.
 For example:
+
 ```nix
 {
   lib,
@@ -132,6 +134,7 @@ factorPackages.buildFactorApplication (finalAttrs: {
 ```
 
 The `buildFactorApplication` function expects the following source structure for a package `foo-1.0` and produces a `/bin/foo` application:
+
 ```
 foo-1.0/
   foo/
@@ -147,6 +150,7 @@ Use the `preInstall` or `postInstall` hooks to copy additional files and directo
 The function itself only builds the application in `/lib/factor/` and a wrapper in `/bin/`.
 
 A more complex example shows how to specify runtime dependencies and additional Factor vocabularies at the example of the `painter` Factor application:
+
 ```nix
 {
   lib,

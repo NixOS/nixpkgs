@@ -4,6 +4,7 @@ The `udevCheckHook` derivation adds `udevCheckPhase` to the [`preInstallCheckHoo
 It should be used in any package that has udev rules outputs to ensure the rules are and remain valid.
 
 The hook runs in `installCheckPhase`, requiring `doInstallCheck` is enabled for the hook to take effect:
+
 ```nix
 {
   lib,
@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   # ...
 })
 ```
+
 Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
 
 All outputs are scanned for their `/{etc,lib}/udev/rules.d` paths.

@@ -15,6 +15,7 @@ PostgreSQL is an advanced, free, relational database.
 ## Configuring {#module-services-postgres-configuring}
 
 To enable PostgreSQL, add the following to your {file}`configuration.nix`:
+
 ```nix
 {
   services.postgresql.enable = true;
@@ -41,6 +42,7 @@ alice=>
 
 By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlSchema`.
 You can override this using [](#opt-services.postgresql.dataDir), e.g.
+
 ```nix
 { services.postgresql.dataDir = "/data/postgresql"; }
 ```
@@ -162,11 +164,14 @@ These instructions are also applicable to other versions.
 Major PostgreSQL upgrades require a downtime and a few imperative steps to be called.
 This is the case because each major version has some internal changes in the databases' state.
 Because of that, NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema` can be obtained like this:
+
 ```
 $ nix-instantiate --eval -A postgresql_15.psqlSchema
 "15"
 ```
+
 For an upgrade, a script like this can be used to simplify the process:
+
 ```nix
 {
   config,
@@ -286,6 +291,7 @@ A complete list of options for the PostgreSQL module may be found [here](#opt-se
 
 The collection of plugins for each PostgreSQL version can be accessed with `.pkgs`
 For example, for the `pkgs.postgresql_15` package, its plugin collection is accessed by `pkgs.postgresql_15.pkgs`:
+
 ```ShellSession
 $ nix repl -f '<nixpkgs>'
 
@@ -303,6 +309,7 @@ postgresql_15.pkgs.pg_partman        postgresql_15.pkgs.pgroonga
 ```
 
 To add plugins via NixOS configuration, set `services.postgresql.extensions`:
+
 ```nix
 {
   services.postgresql.package = pkgs.postgresql_17;
@@ -316,6 +323,7 @@ To add plugins via NixOS configuration, set `services.postgresql.extensions`:
 
 You can build a custom `postgresql-with-plugins` (to be used outside of NixOS) using the function `.withPackages`
 For example, creating a custom PostgreSQL package in an overlay can look like this:
+
 ```nix
 self: super: {
   postgresql_custom = self.postgresql_17.withPackages (ps: [
@@ -326,6 +334,7 @@ self: super: {
 ```
 
 Here's a recipe on how to override a particular plugin through an overlay:
+
 ```nix
 self: super: {
   postgresql_15 = super.postgresql_15 // {
@@ -384,6 +393,7 @@ We can then build it with `callPackage`, for instance in a NixOS config:
     ];
 }
 ```
+
 Or to include it in a shell environment:
 
 ```nix
@@ -400,6 +410,7 @@ Or to include it in a shell environment:
 
 PostgreSQL ships the additional procedural languages PL/Perl, PL/Python and PL/Tcl as extensions.
 They are packaged as plugins and can be made available in the same way as external extensions:
+
 ```nix
 {
   services.postgresql.extensions =
@@ -414,6 +425,7 @@ They are packaged as plugins and can be made available in the same way as extern
 Each procedural language plugin provides a `.withPackages` helper to make language specific packages available at run-time.
 
 For example, to make `python3Packages.base58` available:
+
 ```nix
 {
   services.postgresql.extensions =
@@ -470,6 +482,7 @@ The service created by the [`postgresql`-module](#opt-services.postgresql.enable
 - Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
 - Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
   - When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
+
     ```nix
     {
       systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/path/to/tablespace/location" ];

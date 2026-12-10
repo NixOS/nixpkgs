@@ -28,6 +28,7 @@ Please make sure to set a different password.
 The following configuration example will set up a
 synapse server for the `example.org` domain, served from the host `myhostname.example.org`.
 For more information, please refer to the [installation instructions of Synapse](https://element-hq.github.io/synapse/latest/setup/installation.html).
+
 ```nix
 {
   pkgs,
@@ -138,6 +139,7 @@ If you want to run a server with public registration by anybody, you can then en
 Otherwise, or you can generate a registration secret with {command}`pwgen -s 64 1` and set it with [](#opt-services.matrix-synapse.settings.registration_shared_secret).
 To create a new user or admin from the terminal your client listener must be configured to use TCP sockets.
 Then you can run the following after you have set the secret and have rebuilt NixOS:
+
 ```ShellSession
 $ nix-shell -p matrix-synapse
 $ register_new_matrix_user -k your-registration-shared-secret http://localhost:8008
@@ -147,6 +149,7 @@ Confirm password:
 Make admin [no]:
 Success!
 ```
+
 In the example, this would create a user with the Matrix Identifier `@your-username:example.org`.
 
 ::: {.warning}
@@ -158,6 +161,7 @@ Instead it's recommended to deploy the secret in an additional file like this:
     ```
     registration_shared_secret: your-very-secret-secret
     ```
+
   - Deploy the file with a secret-manager such as [{option}`deployment.keys`](https://nixops.readthedocs.io/en/latest/overview.html#managing-keys) from {manpage}`nixops(1)` or [sops-nix](https://github.com/Mic92/sops-nix/) to e.g. {file}`/run/secrets/matrix-shared-secret` and ensure that it's readable by `matrix-synapse`.
   - Include the file like this in your configuration:
 
@@ -180,6 +184,7 @@ The following snippet can be optionally added to the code before to complete the
 Alternatively, you can use the hosted copy at <https://app.element.io/>, or use other web clients or native client applications.
 Due to the `/.well-known` urls set up done above, many clients should fill in the required connection details automatically when you enter your Matrix Identifier.
 See [Try Matrix Now!](https://matrix.org/docs/projects/try-matrix-now.html) for a list of existing clients and their supported featureset.
+
 ```nix
 {
   services.nginx.virtualHosts."element.${fqdn}" = {

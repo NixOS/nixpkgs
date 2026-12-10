@@ -92,15 +92,19 @@ Agda will not by default use these libraries.
 To tell Agda to use a library we have some options:
 
 - Call `agda` with the library flag:
+
   ```ShellSession
   $ agda -l standard-library -i . MyFile.agda
   ```
+
 - Write a `my-library.agda-lib` file for the project you are working on which may look like:
+
   ```
   name: my-library
   include: .
   depend: standard-library
   ```
+
 - Create the file `~/.agda/defaults` and add any libraries you want to use by default.
 
 More information can be found in the [official Agda documentation on library management](https://agda.readthedocs.io/en/v2.6.1/tools/package-system.html).

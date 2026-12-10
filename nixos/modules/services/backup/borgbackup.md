@@ -19,6 +19,7 @@ A complete list of options for the Borgbase module may be found
 ## Basic usage for a local backup {#opt-services-backup-borgbackup-local-directory}
 
 A very basic configuration for backing up to a locally accessible directory is:
+
 ```nix
 {
   services.borgbackup.jobs = {
@@ -59,6 +60,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID78zmOyA+5uPG4Ot0hfAy+sLDPU1L4AiIoRYEIVbbQ/
 ```
 
 Add the following snippet to your NixOS configuration:
+
 ```nix
 {
   services.borgbackup.repos = {
@@ -99,6 +101,7 @@ We assume that you have stored a secret passphrasse in the file {file}`/run/keys
 ```
 
 The following few commands (run as root) let you test your backup.
+
 ```
 > nixos-rebuild switch
 ...restarting the following units: polkit.service

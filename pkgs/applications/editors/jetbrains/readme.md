@@ -49,6 +49,7 @@ fetchzip {
   hash = "sha256-JShheBoOBiWM9HubMUJvBn4H3DnWykvqPyrmetaCZiM=";
 }
 ```
+
 #### "Single JAR file" plugin
 
 ```nix

@@ -366,6 +366,7 @@ The next example shows a non trivial overriding of the `blas` implementation to 
   );
 }
 ```
+
 This will create a new Python package set with the blas and lapack implementation set to Intel MKL.
 
 This is particularly useful for numpy and scipy users who want to gain speed with other blas implementations.

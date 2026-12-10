@@ -84,12 +84,14 @@ Instead, derivations and builder functions are provided through lexical closure,
   Any required derivations must be provided by the caller.
 
 - **Systemd integration**: The `systemd/system.nix` module imports `config-data.nix` as a function, providing `pkgs` in lexical closure:
+
   ```nix
   (import lib/services/config-data.nix { inherit pkgs; })
   ```
 
 - **Service modules**:
   1. Should explicitly declare their package dependencies as options rather than using `pkgs` defaults:
+
     ```nix
     {
       # Bad: uses pkgs module argument
@@ -114,6 +116,7 @@ Instead, derivations and builder functions are provided through lexical closure,
   2. `passthru.services` can still provide a complete module using the package's lexical scope, making the module truly self-contained:
 
     **Package (`package.nix`):**
+
     ```nix
     {
       lib,
@@ -136,6 +139,7 @@ Instead, derivations and builder functions are provided through lexical closure,
     ```
 
     **Service module (`service.nix`):**
+
     ```nix
     # Non-module dependencies (importApply)
     { writeScript, runtimeShell }:

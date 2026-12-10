@@ -220,6 +220,7 @@ Use `importNpmLock.npmConfigHook` instead.
 :::{.example}
 
 ##### `pkgs.importNpmLock` usage example {#javascript-buildNpmPackage-example}
+
 ```nix
 { buildNpmPackage, importNpmLock }:
 
@@ -306,6 +307,7 @@ pkgs.mkShell {
   };
 }
 ```
+
 creates a development shell where a `node_modules` directory is created and packages are symlinked to the Nix store when activated.
 
 :::{.note}

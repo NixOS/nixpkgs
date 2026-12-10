@@ -6,6 +6,7 @@ Nim programs are built using a lockfile and either `buildNimPackage` or `buildNi
 ## buildNimPackage {#buildNimPackage}
 
 The following example shows a Nim program that depends only on Nim libraries:
+
 ```nix
 {
   lib,
@@ -48,6 +49,7 @@ The following parameters are specific to `buildNimPackage`:
 ### Lockfiles {#nim-lockfiles}
 Nim lockfiles are created with the `nim_lk` utility.
 Run `nim_lk` with the source directory as an argument and it will print a lockfile to stdout.
+
 ```sh
 $ cd nixpkgs
 $ nix build -f . ttop.src
@@ -61,6 +63,7 @@ An alternative to `buildNimPackage` is `buildNimSbom` which builds packages from
 
 In the following minimal example only the source code checkout and a `buildInput` are specified.
 The SBOM file provides metadata such as `pname` and `version` as well as the sources to Nim dependencies.
+
 ```nix
 # pkgs/by-name/ni/nim_lk/package.nix
 {
@@ -109,6 +112,7 @@ The `buildNimPackage` function matches the libraries specified by `lockFile` to 
 The default overrides are maintained as the top-level `nimOverrides` attrset at `pkgs/top-level/nim-overrides.nix`.
 
 For example, to propagate a dependency on SDL2 for lockfiles that select the Nim `sdl2` library, an overlay is added to the set in the `nim-overrides.nix` file:
+
 ```nix
 {
   lib,
@@ -143,6 +147,7 @@ The annotations in the `nim-overrides.nix` set are functions that take two argum
 The `nimOverrides` attrset makes it possible to modify overrides in a few different ways.
 
 Override a package internal to its definition:
+
 ```nix
 {
   lib,
@@ -163,6 +168,7 @@ buildNimPackage' (finalAttrs: {
 ```
 
 Override a package externally:
+
 ```nix
 { pkgs }:
 {

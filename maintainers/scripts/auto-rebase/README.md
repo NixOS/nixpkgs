@@ -8,6 +8,7 @@ This is convenient for resolving merge conflicts for pull requests after e.g. tr
 ## Testing
 
 To run the tests in the [test directory](./test):
+
 ```
 $ cd test
 $ nix-shell

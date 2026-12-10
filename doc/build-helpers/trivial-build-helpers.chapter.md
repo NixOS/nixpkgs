@@ -21,6 +21,7 @@ runCommand "hi" (finalAttrs: { passthru.exe = lib.getExe' finalAttrs.finalPackag
 ```
 
 This creates a package with an executable script that's in the standard `bin/` directory, but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
+
 ```nix
 ''
   echo START_GREETING
@@ -170,6 +171,7 @@ runCommand "my-example" { } ''
 
 ::: {.note}
 `runCommand name derivationArgs buildCommand` is equivalent to
+
 ```nix
 runCommandWith {
   inherit name derivationArgs;
@@ -178,6 +180,7 @@ runCommandWith {
 ```
 
 Likewise, `runCommandCC name derivationArgs buildCommand` is equivalent to
+
 ```nix
 runCommandWith { inherit name derivationArgs; } buildCommand
 ```
@@ -717,6 +720,7 @@ You can also set `executable` to true to make this file have the executable bit 
 `concatText` and `concatScript` are simple wrappers over `concatTextFile`.
 
 Here are a few examples:
+
 ```nix
 # Writes my-file to /nix/store/<store path>
 concatTextFile
@@ -866,6 +870,7 @@ It expects two arguments, `name`, and `paths`.
 `paths` is a list of paths that will be symlinked.
 These paths can be to Nix store derivations or any other subdirectory contained within.
 Here is an example:
+
 ```nix
 # adds symlinks of hello and stack to current build and prints "links added"
 symlinkJoin {
@@ -877,7 +882,9 @@ symlinkJoin {
   postBuild = "echo links added";
 }
 ```
+
 This creates a derivation with a directory structure like the following:
+
 ```
 /nix/store/sglsr5g079a5235hy29da3mq3hv8sjmm-myexample
 |-- bin

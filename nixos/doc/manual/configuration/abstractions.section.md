@@ -24,6 +24,7 @@ Take, for instance, this Apache HTTP Server configuration:
 
 It defines two virtual hosts with nearly identical configuration; the only difference is the document root directories.
 To prevent this duplication, we can use a `let`:
+
 ```nix
 let
   commonConfig = {

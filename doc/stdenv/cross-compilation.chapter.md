@@ -442,14 +442,17 @@ This is why the bootstrapping stages leading up to the final stages are ignored 
 :::
 
 If one looks at the 3 platform triples, one can see that they overlap such that one could put them together into a chain like:
+
 ```
 (native, native, native, foreign, foreign)
 ```
 
 If one imagines the saturating self references at the end being replaced with infinite stages, and then overlays those platform triples, one ends up with the infinite tuple:
+
 ```
 (native..., native, native, native, foreign, foreign, foreign...)
 ```
+
 One can then imagine any sequence of platforms such that there are bootstrap stages with their 3 platforms determined by "sliding a window" that is the 3 tuple through the sequence.
 This was the original model for bootstrapping.
 Without a target platform (assume a better world where all compilers are multi-target and all standard libraries are built in their own derivation), this is sufficient.

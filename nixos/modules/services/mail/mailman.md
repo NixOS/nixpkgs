@@ -7,6 +7,7 @@ Note that this service is best used with an existing, securely configured Postfi
 ## Basic usage with Postfix {#module-services-mailman-basic-usage}
 
 For a basic configuration with Postfix as the MTA, the following settings are suggested:
+
 ```nix
 { config, ... }:
 {
@@ -50,6 +51,7 @@ Note that this setup is not sufficient to deliver emails to most email providers
 
 Mailman also supports other MTA, though with a little bit more configuration.
 For example, to use Mailman with Exim, you can use the following settings:
+
 ```nix
 { config, ... }:
 {
