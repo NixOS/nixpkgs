@@ -9350,6 +9350,16 @@ self: super: with self; {
 
   keepalive = callPackage ../development/python-modules/keepalive { };
 
+  keeper-mlkem = callPackage ../development/python-modules/keeper-mlkem { };
+
+  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs {
+    inherit (pkgs) zstd;
+  };
+
+  keeper-secrets-manager-core =
+    callPackage ../development/python-modules/keeper-secrets-manager-core
+      { };
+
   keepkey = callPackage ../development/python-modules/keepkey { };
 
   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
@@ -16067,6 +16077,10 @@ self: super: with self; {
       { };
 
   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
+
+  pyobjc-framework-LocalAuthentication =
+    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
+      { };
 
   pyobjc-framework-MediaPlayer =
     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
