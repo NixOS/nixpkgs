@@ -22927,6 +22927,11 @@
     name = "Gabriel Ostrolucký";
     keys = [ { fingerprint = "6611 22A7 B778 6E4A E99A  9D6E C79A D015 19EF B134"; } ];
   };
+  otakutyrant = {
+    github = "otakutyrant";
+    githubId = 64188229;
+    name = "otakutyrant";
+  };
   otavio = {
     email = "otavio.salvador@ossystems.com.br";
     github = "otavio";
