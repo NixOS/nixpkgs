@@ -12,15 +12,15 @@ You can fix the script by changing the first line to:
 
 to take the Perl installation from the `PATH` environment variable, or invoke Perl directly with:
 
-```ShellSession
-$ perl ./myscript.pl
+```bash
+perl ./myscript.pl
 ```
 
 When the script is using a Perl library that is not installed globally, you might get an error such as `Can't locate DB_File.pm in @INC (you may need to install the DB_File module)`.
 In that case, you can use `nix-shell` to start an ad-hoc shell with that library installed, for instance:
 
-```ShellSession
-$ nix-shell -p perl perlPackages.DBFile --run ./myscript.pl
+```bash
+nix-shell -p perl perlPackages.DBFile --run ./myscript.pl
 ```
 
 If you are always using the script in places where `nix-shell` is available, you can embed the `nix-shell` invocation in the shebang like this:
@@ -72,8 +72,8 @@ For instance, if you have a package that needs `ClassC3`, you would typically wr
 in `all-packages.nix`.
 You can test building a Perl package as follows:
 
-```ShellSession
-$ nix-build -A perlPackages.ClassC3
+```bash
+nix-build -A perlPackages.ClassC3
 ```
 
 To install it with `nix-env` instead: `nix-env -f. -iA perlPackages.ClassC3`.
@@ -142,8 +142,8 @@ For instance, this builds a Perl module that has runtime dependencies on a bunch
 Nix expressions for Perl packages can be generated (almost) automatically from CPAN.
 This is done by the program `nix-generate-from-cpan`, which can be installed as follows:
 
-```ShellSession.
-$ nix-env -f "<nixpkgs>" -iA nix-generate-from-cpan
+```bash
+nix-env -f "<nixpkgs>" -iA nix-generate-from-cpan
 ```
 
 Substitute `<nixpkgs>` by the path of a nixpkgs clone to use the latest version.

@@ -60,8 +60,8 @@ Please refer to [](#module-security-acme) for details on how to provision an SSL
 
 After the GoToSocial service is running, the `gotosocial-admin` utility can be used to manage users. In particular an administrative user can be created with
 
-```ShellSession
-$ sudo gotosocial-admin account create --username <nickname> --email <email> --password <password>
-$ sudo gotosocial-admin account confirm --username <nickname>
-$ sudo gotosocial-admin account promote --username <nickname>
+```bash
+sudo gotosocial-admin account create --username <nickname> --email <email> --password <password>
+sudo gotosocial-admin account confirm --username <nickname>
+sudo gotosocial-admin account promote --username <nickname>
 ```

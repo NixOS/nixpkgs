@@ -27,14 +27,14 @@ Rather than having a single Ruby environment shared by all Ruby development proj
 There are two methods for loading a shell with Ruby packages.
 The first and recommended method is to create an environment with `ruby.withPackages` and load that.
 
-```ShellSession
-$ nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])"
+```bash
+nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])"
 ```
 
 The other method, which is not recommended, is to create an environment and list all the packages directly.
 
-```ShellSession
-$ nix-shell -p ruby.gems.nokogiri ruby.gems.pry
+```bash
+nix-shell -p ruby.gems.nokogiri ruby.gems.pry
 ```
 
 Again, it's possible to launch the interpreter from the shell.
@@ -71,20 +71,20 @@ A convenient flag for `nix-shell` is `--run`.
 It executes a command in the `nix-shell`.
 We can e.g. directly open a `pry` REPL:
 
-```ShellSession
-$ nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "pry"
+```bash
+nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "pry"
 ```
 
 Or immediately require `nokogiri` in pry:
 
-```ShellSession
-$ nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "pry -rnokogiri"
+```bash
+nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "pry -rnokogiri"
 ```
 
 Or run a script using this environment:
 
-```ShellSession
-$ nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "ruby example.rb"
+```bash
+nix-shell -p "ruby.withPackages (ps: with ps; [ nokogiri pry ])" --run "ruby example.rb"
 ```
 
 #### Using `nix-shell` as shebang {#using-nix-shell-as-shebang}
@@ -115,9 +115,9 @@ Since the `Gemfile.lock` that `bundler` generates doesn't provide us with checks
 
 So the steps from having just a `Gemfile` to a `gemset.nix` are:
 
-```ShellSession
-$ bundle lock
-$ bundix
+```bash
+bundle lock
+bundix
 ```
 
 If you already have a `Gemfile.lock`, you can run `bundix` and it will work the same.
@@ -285,14 +285,14 @@ Until this is solved, you can tell bundler to not use platform-specific gems and
 
 - globally (will be set in `~/.config/.bundle/config`):
 
-```shell
-$ bundle config set force_ruby_platform true
+```bash
+bundle config set force_ruby_platform true
 ```
 
 - locally (will be set in `<project-root>/.bundle/config`):
 
-```shell
-$ bundle config set --local force_ruby_platform true
+```bash
+bundle config set --local force_ruby_platform true
 ```
 
 ### Adding a gem to the default gemset {#adding-a-gem-to-the-default-gemset}

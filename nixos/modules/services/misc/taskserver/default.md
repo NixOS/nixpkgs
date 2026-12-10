@@ -36,7 +36,7 @@ This is done using {command}`nixos-taskserver user export $orgname $username` wh
 
 For example, let's say you have the following configuration:
 
-```ShellSession
+```nix
 {
   services.taskserver.enable = true;
   services.taskserver.fqdn = "server";
@@ -49,8 +49,8 @@ This creates an organisation called `my-company` with the user `alice`.
 
 Now in order to import the `alice` user to another machine `alicebox`, all we need to do is something like this:
 
-```ShellSession
-$ ssh server nixos-taskserver user export my-company alice | sh
+```bash
+ssh server nixos-taskserver user export my-company alice | sh
 ```
 
 Of course, if no SSH daemon is available on the server you can also copy &amp; paste it directly into a shell.

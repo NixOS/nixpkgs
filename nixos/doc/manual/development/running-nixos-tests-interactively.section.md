@@ -45,15 +45,15 @@ Closing the viewer leaves the container running.
 Because the nspawn driver runs as root, preserve the host graphical-session variables when starting it.
 For X11, use:
 
-```ShellSession
-$ sudo --preserve-env=DISPLAY,XAUTHORITY \
+```bash
+sudo --preserve-env=DISPLAY,XAUTHORITY \
     ./result/bin/nixos-test-driver
 ```
 
 For a Wayland host session, use:
 
-```ShellSession
-$ sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR \
+```bash
+sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR \
     ./result/bin/nixos-test-driver
 ```
 
@@ -80,8 +80,8 @@ This configures root login with an empty password.
 On the host-side a UNIX domain-socket is used with [vhost-device-vsock](https://github.com/rust-vmm/vhost-device/blob/main/vhost-device-vsock/README.md).
 That way, it's not necessary to assign system-wide unique vsock numbers.
 
-```shellsession
-$ ssh vsock-mux//tmp/path/to/host -o User=root
+```bash
+ssh vsock-mux//tmp/path/to/host -o User=root
 ```
 
 The socket paths are printed when starting the test driver:
@@ -106,8 +106,8 @@ Note: this requires systemd-ssh-proxy(1) to be enabled (default on NixOS 25.05 a
 
 If your test has only a single VM, you may use e.g.
 
-```ShellSession
-$ QEMU_NET_OPTS="hostfwd=tcp:127.0.0.1:2222-:22" ./result/bin/nixos-test-driver
+```bash
+QEMU_NET_OPTS="hostfwd=tcp:127.0.0.1:2222-:22" ./result/bin/nixos-test-driver
 ```
 
 to port-forward a port in the VM (here `22`) to the host machine (here port `2222`).
@@ -123,8 +123,8 @@ Thus they cannot connect to ports that are only bound to the VM's loopback inter
 
 You can re-use the VM states coming from a previous run by setting the `--keep-machine-state` flag.
 
-```ShellSession
-$ ./result/bin/nixos-test-driver --keep-machine-state
+```bash
+./result/bin/nixos-test-driver --keep-machine-state
 ```
 
 The machine state is stored in the `$TMPDIR/vm-state-machinename` directory.

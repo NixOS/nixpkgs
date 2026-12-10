@@ -5,10 +5,10 @@ This manual uses the [Nixpkgs manual syntax](https://github.com/NixOS/nixpkgs/bl
 
 You can quickly check your edits with the following:
 
-```ShellSession
-$ cd /path/to/nixpkgs
-$ $EDITOR nixos/doc/manual/... # edit the manual
-$ nix-build nixos/release.nix -A manual.x86_64-linux
+```bash
+cd /path/to/nixpkgs
+$EDITOR nixos/doc/manual/... # edit the manual
+nix-build nixos/release.nix -A manual.x86_64-linux
 ```
 
 If the build succeeds, the manual will be in `./result/share/doc/nixos/index.html`.
@@ -21,9 +21,9 @@ In order to reduce repetition, consider using tools from the provided developmen
 
 Load it from the NixOS documentation directory with
 
-```ShellSession
-$ cd /path/to/nixpkgs/nixos/doc/manual
-$ nix-shell
+```bash
+cd /path/to/nixpkgs/nixos/doc/manual
+nix-shell
 ```
 
 To load the development utilities automatically when entering that directory, [set up `nix-direnv`](https://nix.dev/guides/recipes/direnv).
@@ -53,23 +53,23 @@ The documentation for all the different `configuration.nix` options is automatic
 
 To see how your changes render on the web, run again:
 
-```ShellSession
-$ nix-build nixos/release.nix -A manual.x86_64-linux
+```bash
+nix-build nixos/release.nix -A manual.x86_64-linux
 ```
 
 And you'll see the changes to the appendix in the path `result/share/doc/nixos/options.html`.
 
 You can also build only the `configuration.nix(5)` manual page, via:
 
-```ShellSession
-$ cd /path/to/nixpkgs
-$ nix-build nixos/release.nix -A nixos-configuration-reference-manpage.x86_64-linux
+```bash
+cd /path/to/nixpkgs
+nix-build nixos/release.nix -A nixos-configuration-reference-manpage.x86_64-linux
 ```
 
 And observe the result via:
 
-```ShellSession
-$ man --local-file result/share/man/man5/configuration.nix.5
+```bash
+man --local-file result/share/man/man5/configuration.nix.5
 ```
 
 If you're on a different architecture that's supported by NixOS (check file `nixos/release.nix` on Nixpkgs' repository) then replace `x86_64-linux` with the architecture. `nix-build` will complain otherwise, but should also tell you which architecture you have + the supported ones.
@@ -78,8 +78,8 @@ If you're on a different architecture that's supported by NixOS (check file `nix
 
 The manual pages for the tools available in the installation image can be found in Nixpkgs by running (e.g for `nixos-rebuild`):
 
-```ShellSession
-$ git ls | grep nixos-rebuild.8
+```bash
+git ls | grep nixos-rebuild.8
 ```
 
 Man pages are written in [`mdoc(7)` format](https://mandoc.bsd.lv/man/mdoc.7.html) and should be portable between mandoc and groff for rendering (except for minor differences, notably different spacing rules.)

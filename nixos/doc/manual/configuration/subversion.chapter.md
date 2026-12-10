@@ -63,26 +63,26 @@ This boils down to the following:
 
 Underneath `REPO_PARENT` repositories can be set up as follows:
 
-```ShellSession
-$ svn create REPO_NAME
+```bash
+svn create REPO_NAME
 ```
 
 Repository files need to be accessible by `wwwrun`:
 
-```ShellSession
-$ chown -R wwwrun:wwwrun REPO_PARENT
+```bash
+chown -R wwwrun:wwwrun REPO_PARENT
 ```
 
 The password file `PASSWORD_FILE` can be created as follows:
 
-```ShellSession
-$ htpasswd -cs PASSWORD_FILE USER_NAME
+```bash
+htpasswd -cs PASSWORD_FILE USER_NAME
 ```
 
 Additional users can be set up similarly, omitting the `c` flag:
 
-```ShellSession
-$ htpasswd -s PASSWORD_FILE USER_NAME
+```bash
+htpasswd -s PASSWORD_FILE USER_NAME
 ```
 
 The file describing access permissions `ACCESS_FILE` will look something like the following:

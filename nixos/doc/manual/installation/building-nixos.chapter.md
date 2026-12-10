@@ -16,17 +16,17 @@ However, if you are confident, you can opt to override those enforced values wit
 
 To build an ISO image for the channel `nixos-unstable`:
 
-```ShellSession
-$ git clone https://github.com/NixOS/nixpkgs.git
-$ cd nixpkgs/nixos
-$ git switch nixos-unstable
-$ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
+```bash
+git clone https://github.com/NixOS/nixpkgs.git
+cd nixpkgs/nixos
+git switch nixos-unstable
+nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
 ```
 
 To check the content of an ISO image, mount it like so:
 
-```ShellSession
-# mount -o loop -t iso9660 ./result/iso/nixos-image-25.05pre-git-x86_64-linux.iso /mnt/iso
+```bash
+mount -o loop -t iso9660 ./result/iso/nixos-image-25.05pre-git-x86_64-linux.iso /mnt/iso
 ```
 
 ## Additional drivers or firmware {#sec-building-image-drivers}
@@ -53,11 +53,11 @@ For example, to build the GNOME graphical installer ISO, but with support for ce
 
 Then build it like in the example above:
 
-```ShellSession
-$ git clone https://github.com/NixOS/nixpkgs.git
-$ cd nixpkgs/nixos
-$ export NIXPKGS_ALLOW_UNFREE=1
-$ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-graphical-gnome-macbook.nix default.nix
+```bash
+git clone https://github.com/NixOS/nixpkgs.git
+cd nixpkgs/nixos
+export NIXPKGS_ALLOW_UNFREE=1
+nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-graphical-gnome-macbook.nix default.nix
 ```
 
 ## Technical Notes {#sec-building-image-tech-notes}

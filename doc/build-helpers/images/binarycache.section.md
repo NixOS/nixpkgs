@@ -46,8 +46,8 @@ $ nix-build -E 'let pkgs = import <nixpkgs> {}; in pkgs.callPackage ({ mkBinaryC
 
 Copy the resulting directory to another machine, which we'll call `host2`:
 
-```shellSession
-$ scp result host2:/tmp/hello-cache
+```bash
+scp result host2:/tmp/hello-cache
 ```
 
 At this point, the cache can be used as a substituter when building derivations on `host2`:

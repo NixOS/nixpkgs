@@ -11,14 +11,14 @@ It means that if you have SSH access to a machine, no additional setup is needed
 In NixOS, SSHFS is packaged as `sshfs`.
 Once installed, mounting a directory interactively is simple as running:
 
-```ShellSession
-$ sshfs my-user@example.com:/my-dir /mnt/my-dir
+```bash
+sshfs my-user@example.com:/my-dir /mnt/my-dir
 ```
 
 Like any other FUSE file system, the directory is unmounted using:
 
-```ShellSession
-$ fusermount -u /mnt/my-dir
+```bash
+fusermount -u /mnt/my-dir
 ```
 
 ## Non-interactive mounting {#sec-sshfs-non-interactive}

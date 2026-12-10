@@ -22,20 +22,20 @@ Infra team members with S3 access can upload as follows:
 
 1. Clone or navigate to the [nixos-infra](https://github.com/NixOS/nixos-infra) repository and enter the `terraform` directory:
 
-   ```shellsession
-   $ cd nixos-infra/terraform
+   ```bash
+   cd nixos-infra/terraform
    ```
 
 2. Authenticate with AWS SSO:
 
-   ```shellsession
-   $ aws sso login
+   ```bash
+   aws sso login
    ```
 
 3. Realize the build output locally (fetch from hydra cache):
 
-   ```shellsession
-   $ nix-store --realize /nix/store/<hash>-stdenv-bootstrap-tools
+   ```bash
+   nix-store --realize /nix/store/<hash>-stdenv-bootstrap-tools
    ```
 
 4. Upload to S3 with public-read ACL:
@@ -48,10 +48,10 @@ Infra team members with S3 access can upload as follows:
 
 5. Verify the upload by downloading and checking hashes:
 
-   ```shellsession
-   $ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/ ./
-   $ sha256sum bootstrap-tools.tar.xz busybox
-   $ sha256sum /nix/store/<hash>-stdenv-bootstrap-tools/on-server/*
+   ```bash
+   aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/ ./
+   sha256sum bootstrap-tools.tar.xz busybox
+   sha256sum /nix/store/<hash>-stdenv-bootstrap-tools/on-server/*
    ```
 
    Compare these hashes with those shown in the PR's commit message.
@@ -64,14 +64,14 @@ To get the tarballs updated let's use an example `i686-unknown-linux-gnu` target
 
 1. Create a local update:
 
-   ```shellsession
-   $ maintainers/scripts/bootstrap-files/refresh-tarballs.bash --commit --targets=i686-unknown-linux-gnu
+   ```bash
+   maintainers/scripts/bootstrap-files/refresh-tarballs.bash --commit --targets=i686-unknown-linux-gnu
    ```
 
 2. Test the update locally. I'll build local `hello` derivation with the result:
 
-   ```shellsession
-   $ nix-build -A hello --argstr system i686-linux
+   ```bash
+   nix-build -A hello --argstr system i686-linux
    ```
 
    To validate cross-targets `binfmt` `NixOS` helper can be useful.

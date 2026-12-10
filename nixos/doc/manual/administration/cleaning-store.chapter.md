@@ -5,14 +5,14 @@ Instead new versions of packages end up in a different location in the Nix store
 You should periodically run Nix's *garbage collector* to remove old, unreferenced packages.
 This is easy:
 
-```ShellSession
-$ nix-collect-garbage
+```bash
+nix-collect-garbage
 ```
 
 Alternatively, you can use a systemd unit that does the same in the background:
 
-```ShellSession
-# systemctl start nix-gc.service
+```bash
+systemctl start nix-gc.service
 ```
 
 You can tell NixOS in `configuration.nix` to run this unit automatically at certain points in time, for instance, every night at 03:15:
@@ -28,14 +28,14 @@ The commands above do not remove garbage collector roots, such as old system con
 Thus they do not remove the ability to roll back to previous configurations.
 The following command deletes old roots, removing the ability to roll back to them:
 
-```ShellSession
-$ nix-collect-garbage -d
+```bash
+nix-collect-garbage -d
 ```
 
 You can also do this for specific profiles, e.g.
 
-```ShellSession
-$ nix-env -p /nix/var/nix/profiles/per-user/eelco/profile --delete-generations old
+```bash
+nix-env -p /nix/var/nix/profiles/per-user/eelco/profile --delete-generations old
 ```
 
 Note that NixOS system configurations are stored in the profile
@@ -43,8 +43,8 @@ Note that NixOS system configurations are stored in the profile
 
 Another way to reclaim disk space (often as much as 40% of the size of the Nix store) is to run Nix's store optimiser, which seeks out identical files in the store and replaces them with hard links to a single copy.
 
-```ShellSession
-$ nix-store --optimise
+```bash
+nix-store --optimise
 ```
 
 Since this command needs to read the entire Nix store, it can take quite a while to finish.

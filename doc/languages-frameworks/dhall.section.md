@@ -38,8 +38,8 @@ in  Prelude.Bool.not False
 
 As written, this expression cannot be built using Nixpkgs because the expression does not protect the Prelude import with a semantic integrity check, so the first step is to freeze the expression using `dhall freeze`, like this:
 
-```ShellSession
-$ dhall freeze --inplace ./true.dhall
+```bash
+dhall freeze --inplace ./true.dhall
 ```
 
 … which gives us:
@@ -99,8 +99,8 @@ pkgs
 
 … which we can then build using this command:
 
-```ShellSession
-$ nix build --file ./example.nix dhallPackages.true
+```bash
+nix build --file ./example.nix dhallPackages.true
 ```
 
 ## Contents of a Dhall package {#ssec-dhall-package-contents}

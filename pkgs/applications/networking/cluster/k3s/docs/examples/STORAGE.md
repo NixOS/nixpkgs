@@ -94,8 +94,8 @@ The [ZFS snapshotter](https://github.com/containerd/zfs) can be enabled for k3s'
 
 For example:
 
-```shellsession
-$ zfs create -o mountpoint=/var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.zfs <zpool name>/containerd
+```bash
+zfs create -o mountpoint=/var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.zfs <zpool name>/containerd
 ```
 
 You can now configure k3s to use zfs by passing the `--snapshotter` flag.

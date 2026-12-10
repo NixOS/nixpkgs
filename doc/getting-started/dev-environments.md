@@ -32,7 +32,7 @@ Welcome in your nix shell
 python3 is available
 
 ```sh
-$ python3 --version
+python3 --version
 ```
 
 To leave the shell

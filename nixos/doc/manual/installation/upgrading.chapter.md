@@ -29,14 +29,14 @@ For instance, if you installed from a 26.11 ISO, you will be subscribed to the `
 
 Commands below are prefixed with `#` and have to be run as root in a login shell:
 
-```ShellSession
-$ sudo -i
+```bash
+sudo -i
 ```
 
 Without `sudo`:
 
-```ShellSession
-$ su -
+```bash
+su -
 ```
 
 To see which NixOS channel you're subscribed to, run:
@@ -48,32 +48,32 @@ nixos https://channels.nixos.org/nixos-unstable
 
 To switch to a different NixOS channel, do
 
-```ShellSession
-# nix-channel --add https://channels.nixos.org/channel-name nixos
+```bash
+nix-channel --add https://channels.nixos.org/channel-name nixos
 ```
 
 (Be sure to include the `nixos` parameter at the end.) For instance, to use the NixOS 26.11 stable channel:
 
-```ShellSession
-# nix-channel --add https://channels.nixos.org/nixos-26.11 nixos
+```bash
+nix-channel --add https://channels.nixos.org/nixos-26.11 nixos
 ```
 
 If you have a server, you may want to use the "small" channel instead:
 
-```ShellSession
-# nix-channel --add https://channels.nixos.org/nixos-26.11-small nixos
+```bash
+nix-channel --add https://channels.nixos.org/nixos-26.11-small nixos
 ```
 
 And if you want to live on the bleeding edge:
 
-```ShellSession
-# nix-channel --add https://channels.nixos.org/nixos-unstable nixos
+```bash
+nix-channel --add https://channels.nixos.org/nixos-unstable nixos
 ```
 
 You can then upgrade NixOS to the latest version in your chosen channel by running
 
-```ShellSession
-# nixos-rebuild switch --upgrade
+```bash
+nixos-rebuild switch --upgrade
 ```
 
 which is equivalent to the more verbose `nix-channel --update nixos; nixos-rebuild switch`.
