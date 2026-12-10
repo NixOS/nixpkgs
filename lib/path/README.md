@@ -10,12 +10,14 @@ It exists to support the native Nix [path value type] with extra functionality.
 [path value type]: https://nixos.org/manual/nix/stable/language/values.html#type-path
 
 As an extension of the path value type, it inherits the same intended use cases and limitations:
+
 - Only use paths to access files at evaluation time, such as the local project source.
 - Paths cannot point to derivations, so they are unfit to represent dependencies.
 - A path implicitly imports the referenced files into the Nix store when interpolated to a string.
   Therefore paths are not suitable to access files at build- or run-time, as you risk importing the path from the evaluation system instead.
 
 Overall, this library works with two types of paths:
+
 - Absolute paths are represented with the Nix [path value type].
   Nix automatically normalises these paths.
 - Subpaths are represented with the [string value type] since path value types don't support relative paths.
@@ -33,6 +35,7 @@ This library is designed to work well as a dependency for the `lib.filesystem` a
 Contrary to these library components, `lib.path` does not read any paths from the filesystem.
 
 This library makes only these assumptions about paths and no others:
+
 - `dirOf path` returns the path to the parent directory of `path`, unless `path` is the filesystem root, in which case `path` is returned.
   - There can be multiple filesystem roots: `p == dirOf p` and `q == dirOf q` does not imply `p == q`.
     - While there's only a single filesystem root in stable Nix, the [lazy trees feature](https://github.com/NixOS/nix/pull/6530) introduces [additional filesystem roots](https://github.com/NixOS/nix/pull/6530#discussion_r1041442173).
@@ -112,6 +115,7 @@ Decision: It should be `./.`.
 [relrepr]: #subpath-representation
 
 Observing: Subpaths such as `foo/bar` can be represented in various ways:
+
 - string: `"foo/bar"`
 - list with all the components: `[ "foo" "bar" ]`
 - attribute set: `{ type = "relative-path"; components = [ "foo" "bar" ]; }`
@@ -229,6 +233,7 @@ Decision: Subpaths should be preferred over list of path component strings.
   Only `lib.path.subpath.components` can be used to get a list of components.
   And once we have a list of component strings, `lib.lists` and `lib.strings` can be used to operate on them.
   For completeness, `lib.path.subpath.join` allows converting the list of components back to a subpath.
+
 </details>
 
 ## Other implementations and references

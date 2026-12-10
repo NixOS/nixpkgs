@@ -3,6 +3,7 @@
 This directory hosts subdirectories representing each module [class](https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-class) for which the `nixpkgs` repository has user-importable modules.
 
 Exceptions:
+
 - `_class = "nixos";` modules go in the `<nixpkgs>/nixos/modules` tree
 - modules whose only purpose is to test code in this repository
 

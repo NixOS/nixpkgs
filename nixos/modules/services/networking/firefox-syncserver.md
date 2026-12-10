@@ -76,6 +76,7 @@ To configure a desktop version of Firefox to use your server, navigate to `about
 
 ### Firefox Android {#module-services-firefox-syncserver-clients-android}
 To configure an Android version of Firefox to use your server:
+
 * First ensure that you are disconnected from you Mozilla account.
 * Go to App Menu > Settings > About Firefox and click the logo 5 times.
   You should see a “debug menu enabled” notification.

@@ -3,6 +3,7 @@
 ## `/nix` {#sec-state-nix}
 
 NixOS needs the entirety of `/nix` to be persistent, as it includes:
+
 - `/nix/store`, which contains all the system's executables, libraries, and supporting data;
 - `/nix/var/nix`, which contains:
   - the Nix daemon's database;
@@ -12,6 +13,7 @@ NixOS needs the entirety of `/nix` to be persistent, as it includes:
 ## `/boot` {#sec-state-boot}
 
 `/boot` should also be persistent, as it contains:
+
 - the kernel and initrd which the bootloader loads,
 - the bootloader's configuration, including the kernel's command-line which determines the store path to use as system environment.
 

@@ -1,10 +1,12 @@
 # Customizing display configuration {#module-hardware-display}
 
 This section describes how to customize display configuration using:
+
 - kernel modes
 - EDID files
 
 Example situations it can help you with:
+
 - display controllers (external hardware) not advertising EDID at all,
 - misbehaving graphics drivers,
 - loading custom display configuration before the Display Manager is running,
@@ -51,6 +53,7 @@ To make custom EDID binaries discoverable you should first create a derivation s
 ```
 
 There are 2 options significantly easing preparation of EDID files:
+
 - `hardware.display.edid.linuxhw`
 - `hardware.display.edid.modelines`
 

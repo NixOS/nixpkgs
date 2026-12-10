@@ -210,11 +210,13 @@ A full reference of the different kinds of dependencies is provided in [](#ssec-
 It should cover most use cases.
 
 Add dependencies to `nativeBuildInputs` if they are executed during the build:
+
 - those which are needed on `$PATH` during the build, for example `cmake` and `pkg-config`
 - [setup hooks](#ssec-setup-hooks), for example [`makeWrapper`](#fun-makeWrapper)
 - interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for build scripts (with the `--build` flag), which can be the case for e.g. `perl`
 
 Add dependencies to `buildInputs` if they will end up copied or linked into the final output or otherwise used at runtime:
+
 - libraries used by compilers, for example `zlib`,
 - interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for scripts which are installed, which can be the case for e.g. `perl`
 
@@ -226,6 +228,7 @@ But it also executes the `wayland-scanner` program as part of the build to gener
 :::
 
 Dependencies needed only to run tests are similarly classified between native (executed during build) and non-native (executed at runtime):
+
 - `nativeCheckInputs` for test tools needed on `$PATH` (such as `ctest`) and [setup hooks](#ssec-setup-hooks) (for example [`pytestCheckHook`](#python))
 - `checkInputs` for libraries linked into test executables (for example the `qcheck` OCaml package)
 
@@ -611,6 +614,7 @@ All new top level packages must enable `__structuredAttrs`.
 :::
 
 See the upstream nix documentation for more detail:
+
   - [Advanced Derivation Attributes](https://nix.dev/manual/nix/2.34/language/advanced-attributes.html#adv-attr-structuredAttrs)
   - [Builder Execution](https://nix.dev/manual/nix/2.34/store/building.html#builder-execution)
   - [Structured Attributes](https://nix.dev/manual/nix/2.34/store/derivation/#structured-attrs)
@@ -1248,6 +1252,7 @@ pkgs.mkShell {
 ```
 
 This setup works as follows:
+
 - Add [`overlays`](#chap-overlays) to the package set, since debug symbols are disabled for `ncurses` and `readline` by default.
 - Set the environment variable `NIX_DEBUG_INFO_DIRS` in the shell.
   Nixpkgs patches `gdb` to use this variable for looking up debug symbols.

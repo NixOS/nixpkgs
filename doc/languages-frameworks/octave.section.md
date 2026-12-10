@@ -8,6 +8,7 @@ A majority of the packages supported by Octave from their [website](https://gnu-
 ## Structure {#ssec-octave-structure}
 
 All Octave add-on packages are available in two ways:
+
 1. Under the top-level `Octave` attribute, `octave.pkgs`.
 2. As a top-level attribute, `octavePackages`.
 

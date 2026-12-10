@@ -7,6 +7,7 @@ A [CommonMark](https://commonmark.org/) and [`man-pages`](https://www.man7.org/l
 `nixos-render-docs` implements [RFC 72](https://github.com/NixOS/rfcs/pull/72) and has enabled a lossless port of Nixpkgs and NixOS documentation, which was originally written in the [DocBook](https://docbook.org/whatis) format, to [CommonMark](https://commonmark.org/) with [custom extensions](../../../../doc/README.md#syntax).
 
 Maintaining our own documentation rendering framework may appear extreme but has practical advantages:
+
 - We never have to work around existing tools made under different assumptions
 - We don't have to deal with unexpected breakage
 - We can grow the framework with our evolving requirements without relying on external support or approval or the need to maintain a small diff to upstream
@@ -24,6 +25,7 @@ The [mechanism for checking correctness of redirects](./src/nixos_render_docs/re
 It validates them against a set of rules, and creates a client-side redirect mapping for each output file, as well as a `_redirects` file for server-side redirects in [Netlify syntax](https://docs.netlify.com/routing/redirects/#syntax-for-the-redirects-file).
 
 This allows us to catch:
+
 - Identifiers that were removed or renamed
 - Content that was moved from one location to another
 - Various consistency errors in the redirects mapping
@@ -37,6 +39,7 @@ The creation, movement, and removal of every identifier is captured in the Git h
 However, analysing hundreds of thousands of commits during the build process is impractical.
 
 The chosen design is a trade-off between speed, repository size, and contributor friction:
+
 - Stricter checks always require more attention from contributors
     - Checks should be reasonably fast and ideally happen locally, e.g. as part of the build, as anything else will substantially lengthen the feedback cycle.
 - Computing redirects against previous revisions of the repository would be more space-efficient, but impractically slow.

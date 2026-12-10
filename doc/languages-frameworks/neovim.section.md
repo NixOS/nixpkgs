@@ -10,6 +10,7 @@ See the next section for more details.
 ## Custom configuration {#neovim-custom-configuration}
 
 There are two wrappers available to provide additional configuration around the vanilla package `pkgs.neovim-unwrapped`:
+
 1. `wrapNeovim`: the historical one you should use
 2. `wrapNeovimUnstable` intended to replace the former.
    It has more features but the interface is not stable yet.
@@ -53,6 +54,7 @@ neovim-qt.override {
 ```
 
 You can use the new unstable wrapper but the interface may change:
+
 - `autoconfigure`: certain plugins need a custom configuration to work with Nix.
   For instance, `sqlite-lua` needs `g:sqlite_clib_path` to be set to work.
   Nixpkgs historically patched these in the plugins with several drawbacks: harder maintenance and making upstream work harder.
@@ -222,6 +224,7 @@ For how to configure `nvim-treesitter` and set up syntax highlighting, indentati
 ::: {.note}
 When using Nix-managed grammars, `:checkhealth nvim-treesitter` will report no installed languages.
 This is expected behavior because:
+
 - The `nvim-treesitter` health check searches its configured install directory.
 - Nix installs grammars to the Nix store and adds them to the `runtimepath` instead.
 
@@ -232,6 +235,7 @@ This is expected behavior because:
 
 ::: {.tip}
 Choose this approach if you
+
 - Want minimal dependencies.
 - Don't need `nvim-treesitter`'s custom indentation expression.
 :::
@@ -330,6 +334,7 @@ Some plugin READMEs may suggest that they depend on `nvim-treesitter`.
 
 `nvim-treesitter` no longer provides a Lua module API for other plugins to use.
 In the vast majority of cases, these plugins:
+
 - **Depend on parsers** (not on `nvim-treesitter` or its queries).
 - **Bundle their own queries** (either as `*.scm` files or hardcoded in the Lua sources).
 :::
@@ -356,6 +361,7 @@ To add grammars as a plugin dependency, add an [override](https://github.com/Nix
 This is often enough to catch missing dependencies.
 
 It accepts a single string for a module, or a list of module strings to test.
+
 - `nvimRequireCheck = MODULE;`
 - `nvimRequireCheck = [ MODULE1 MODULE2 ];`
 
@@ -377,6 +383,7 @@ To only check a specific module, add it manually to the plugin definition [overr
 Some plugins will have lua modules that require a user configuration to function properly or can contain optional lua modules that we don't want to test by requiring.
 We can skip specific modules using `nvimSkipModules`.
 Similar to `nvimRequireCheck`, it accepts a list of strings.
+
 - `nvimSkipModules = [ MODULE1 MODULE2 ];`
 
 ```nix

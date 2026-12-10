@@ -51,6 +51,7 @@ You can enable it by setting `doCheck = true`.
 Nixpkgs has its own lockfile format for `dub` dependencies, because `dub`'s official "lockfile" format (`dub.selections.json`) is not hash-based.
 
 A lockfile can be generated using the `dub-to-nix` helper package.
+
 * Firstly, install `dub-to-nix` into your shell session by running `nix-shell -p dub-to-nix`.
 * Then navigate to the root of the source of the program you want to package.
 * Finally, run `dub-to-nix`, and it will print the lockfile to stdout.

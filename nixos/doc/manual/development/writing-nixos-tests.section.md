@@ -84,6 +84,7 @@ nix-build -A nixosTests.hostname
 ```
 
 In-tree tests run with a few changes to defaults, notably
+
 - The `pkgs.*` are read only by default.
 You can opt out with `node.pkgsReadOnly = false;` at the test level.
 - `nix.enable` defaults to `false` to reduce build closure size; in particular the reverse build closure of `nix` and its dependencies.

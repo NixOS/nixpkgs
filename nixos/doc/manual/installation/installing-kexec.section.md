@@ -16,6 +16,7 @@ nix-build -A kexec.x86_64-linux '<nixpkgs/nixos/release.nix>'
 ```
 
 This will create a `result` directory containing the following:
+
  - `bzImage` (the Linux kernel)
  - `initrd` (the initrd file)
  - `kexec-boot` (a shellscript invoking `kexec`)

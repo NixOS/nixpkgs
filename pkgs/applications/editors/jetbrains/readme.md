@@ -24,10 +24,12 @@ The IDEs live in by-name/:
 | WebStorm                       | pkgs/by-name/we/webstorm/package.nix          |
 
 ## Tests:
+
 - To test the build process of every IDE (as well as the process for adding plugins), build `jetbrains.plugins.tests.empty`.
 - To test that plugins are correctly stored in the plugins directory, build `jetbrains.plugins.tests.stored-correctly`.
 
 ## How to use plugins:
+
  - Pass your IDE package and a list of plugin packages to `jetbrains.plugins.addPlugins`.
    E.g. `pkgs.jetbrains.plugins.addPlugins pkgs.intellij-idea [ ideavim ]`
  - The list has to contain drvs giving the directory contents of the plugin or a single `.jar` (executable).
@@ -58,6 +60,7 @@ fetchurl {
 ```
 
 ## How to update IDEs:
+
  - Run `./updater/main.py`.
    This will update binary and source IDEs.
    After this you can commit them.
@@ -66,6 +69,7 @@ fetchurl {
      The script then uses the `UPDATE_NIX_*` environment variables as documented.
 
 To keep things simple, the update script generates files within the package directory:
+
 - `version.json`: version information for binary packages, and `urls` for the package source.
 - `source_args.json`: arguments to pass to `mkJetBrainsSource` in source packages.
 - `maven_artefacts.json`: maven artefacts used by source packages.
@@ -74,11 +78,13 @@ Packages are responsible for importing these files, using `lib.importJSON`.
 Other than `maven_artefacts.json`, which is passed directly to `mkJetBrainsSource` as `mvnDeps`.
 
 ## How to add an IDE:
+
  - Add a new derivation in `/pkgs/by-name/...`
  - Add an entry to the URL templates in `updater/updateInfo.json`
  - Add it to the table at the top ("IDE packages")
 
 ### TODO:
+
  - get rid of remaining `overrideAttrs` in IDE drvs:
    - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886
    - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961

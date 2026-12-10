@@ -5,6 +5,7 @@
 ## Quickstart {#module-services-ente-quickstart}
 
 To host ente, you need the following things:
+
 - An S3-compatible object storage server (either an external provider or a self-hosted one such as [garage](#module-services-garage)).
   From your storage provider you will need:
   - the S3 endpoint URL

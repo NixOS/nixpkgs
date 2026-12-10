@@ -45,6 +45,7 @@ This allows looking up a maintainer's attrset (including GitHub and Matrix handl
 ```
 
 The maintainer is designated by a `selector` which must be one of:
+
 - `handle` (default): the maintainer's attribute name in `lib.maintainers`;
 - `email`, `name`, `github`, `githubId`, `matrix`:
   attributes of the maintainer's object, matched exactly; see [`maintainer-list.nix`] for the fields' definition.

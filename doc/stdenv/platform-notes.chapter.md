@@ -54,6 +54,7 @@ To make them available, set the deployment target to 13.3 using `darwinMinVersio
 #### Package fails to build due to missing API availability checks {#sec-darwin-availability-checks}
 
 This is normally a bug in the package or a misconfigured deployment target.
+
 * If it is using an API from a newer release (e.g., from macOS 26.0 while targeting macOS 14.0), it needs to use an availability check.
   The code should be patched to use [`__builtin_available`](https://clang.llvm.org/docs/LanguageExtensions.html#objective-c-available).
   Note that while the linked documentation is for Objective-C, it is applicable to C and C++ except that you use `__builtin_available` in place of `@available`.
