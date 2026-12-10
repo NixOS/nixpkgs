@@ -43,6 +43,7 @@ buildPythonPackage (finalAttrs: {
     lazy
     requests
     tomli
+    packaging-legacy
   ];
 
   nativeCheckInputs = [
