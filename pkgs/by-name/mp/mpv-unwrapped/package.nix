@@ -145,6 +145,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "sdl2-video" sdl2Support)
   ];
 
+  # Without `-target`, `swiftc` targets the build machine's version of macOS instead of the deployment target
+  preConfigure =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        mesonFlagsArray+=("-Dswift-flags=-target ${stdenv.hostPlatform.swift.triple}")
+      ''
+    else
+      null;
+
   mesonAutoFeatures = "auto";
 
   nativeBuildInputs = [
