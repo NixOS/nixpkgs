@@ -13,6 +13,7 @@
   libzip,
   makeDesktopItem,
   makeWrapper,
+  nix-update-script,
   pkg-config,
   python3,
   sdl3,
@@ -107,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://www.ppsspp.org/";
