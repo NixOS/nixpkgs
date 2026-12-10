@@ -4,6 +4,7 @@
   gensio,
   lib,
   libyaml,
+  libxcrypt,
   nix-update-script,
   pkg-config,
   stdenv,
@@ -11,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ser2net";
-  version = "4.6.7";
+  version = "4.6.10";
 
   src = fetchFromGitHub {
     owner = "cminyard";
     repo = "ser2net";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Axo3qa+QoBqFOLkxA6ZnEYu0M1p9LSM9h/oS8JsdwOY=";
+    hash = "sha256-cUbrb2x2qg3n8sLiZziaFlvHe02q7OIiAUOz7WWcK90=";
   };
 
   passthru = {
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gensio
     libyaml
+    libxcrypt
   ];
 
   meta = {
