@@ -103,8 +103,8 @@ The version in nixpkgs is built to search the opengl driver path, so drivers can
 
 VA-API can be tested using:
 
-```ShellSession
-$ nix-shell -p libva-utils --run vainfo
+```bash
+nix-shell -p libva-utils --run vainfo
 ```
 
 ### Intel {#sec-gpu-accel-va-api-intel}

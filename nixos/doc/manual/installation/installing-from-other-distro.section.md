@@ -13,9 +13,9 @@ The steps for these are the same:
 
     Short version:
 
-    ```ShellSession
-    $ curl -L https://nixos.org/nix/install | sh
-    $ . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
+    ```bash
+    curl -L https://nixos.org/nix/install | sh
+    . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
     ```
 
     More details in the [Nix manual](https://nixos.org/nix/manual/#chap-quick-start)
@@ -31,8 +31,8 @@ The steps for these are the same:
 
     As that channel gets released without running the NixOS tests, it will be safer to use the `nixos-*` channels instead:
 
-    ```ShellSession
-    $ nix-channel --add https://channels.nixos.org/nixos-<version> nixpkgs
+    ```bash
+    nix-channel --add https://channels.nixos.org/nixos-<version> nixpkgs
     ```
 
     Where `<version>` corresponds to the latest version available on [channels.nixos.org](https://channels.nixos.org/).
@@ -44,8 +44,8 @@ The steps for these are the same:
     You'll need `nixos-generate-config` and `nixos-install`, but this also makes some man pages and `nixos-enter` available, just in case you want to chroot into your NixOS partition.
     NixOS installs these by default, but you don't have NixOS yet..
 
-    ```ShellSession
-    $ nix-env -f '<nixpkgs>' -iA nixos-install-tools
+    ```bash
+    nix-env -f '<nixpkgs>' -iA nixos-install-tools
     ```
 
 1.  Prepare your target partition:
@@ -56,8 +56,8 @@ The steps for these are the same:
 
 1.  Generate your NixOS configuration:
 
-    ```ShellSession
-    $ sudo `which nixos-generate-config` --root /mnt
+    ```bash
+    sudo `which nixos-generate-config` --root /mnt
     ```
 
     You'll probably want to edit the configuration files.
@@ -81,9 +81,9 @@ The steps for these are the same:
 
 1.  Create the `nixbld` group and user on your original distribution:
 
-    ```ShellSession
-    $ sudo groupadd -g 30000 nixbld
-    $ sudo useradd -u 30000 -g nixbld -G nixbld nixbld
+    ```bash
+    sudo groupadd -g 30000 nixbld
+    sudo useradd -u 30000 -g nixbld -G nixbld nixbld
     ```
 
 1.  Download/build/install NixOS:
@@ -97,8 +97,8 @@ The steps for these are the same:
     In order for the installation to succeed, you might have to use `PATH="$PATH:/usr/sbin:/sbin"` in the following command.
     :::
 
-    ```ShellSession
-    $ sudo PATH="$PATH" `which nixos-install` --root /mnt
+    ```bash
+    sudo PATH="$PATH" `which nixos-install` --root /mnt
     ```
 
     Again, please refer to the `nixos-install` step in [](#sec-installation) for more information.
@@ -107,9 +107,9 @@ The steps for these are the same:
 
 1.  Optionally, you may want to clean up your non-NixOS distribution:
 
-    ```ShellSession
-    $ sudo userdel nixbld
-    $ sudo groupdel nixbld
+    ```bash
+    sudo userdel nixbld
+    sudo groupdel nixbld
     ```
 
     If you do not wish to keep the Nix package manager installed either, run something like `sudo rm -rv ~/.nix-* /nix` and remove the line that the Nix installer added to your `~/.profile`.

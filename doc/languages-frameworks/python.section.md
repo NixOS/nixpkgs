@@ -686,7 +686,7 @@ These environments create a temporary shell session with a Python and a *precise
 To create a Python 3.13 session with `numpy` and `toolz` available, run:
 
 ```sh
-$ nix-shell -p 'python313.withPackages(ps: with ps; [ numpy toolz ])'
+nix-shell -p 'python313.withPackages(ps: with ps; [ numpy toolz ])'
 ```
 
 By default `nix-shell` will start a `bash` session with this interpreter in our `PATH`, so if we then run:
@@ -2097,8 +2097,8 @@ Once the branch is sufficiently stable it should normally be merged into the `st
 
 An exemplary call to update all python libraries between minor versions would be:
 
-```ShellSession
-$ maintainers/scripts/update-python-libraries --target minor --commit --use-pkgs-prefix pkgs/development/python-modules/**/default.nix
+```bash
+maintainers/scripts/update-python-libraries --target minor --commit --use-pkgs-prefix pkgs/development/python-modules/**/default.nix
 ```
 
 ## CPython Update Schedule {#python-cpython-update-schedule}

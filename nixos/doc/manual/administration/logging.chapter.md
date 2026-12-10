@@ -5,8 +5,8 @@ Log entries are kept in binary files in `/var/log/journal/`.
 The command `journalctl` allows you to see the contents of the journal.
 For example,
 
-```ShellSession
-$ journalctl -b
+```bash
+journalctl -b
 ```
 
 shows all journal entries since the last reboot.

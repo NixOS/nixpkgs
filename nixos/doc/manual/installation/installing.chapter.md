@@ -112,8 +112,8 @@ To have access to the command line on the graphical images, open Terminal (GNOME
 You are logged-in automatically as `nixos`.
 The `nixos` user account has an empty password so you can use `sudo` without a password:
 
-```ShellSession
-$ sudo -i
+```bash
+sudo -i
 ```
 
 You can use `loadkeys` to switch to your preferred keyboard layout.
@@ -166,22 +166,22 @@ You can safely ignore `parted`'s informational message about needing to update /
 
 1.  Create a *GPT* partition table.
 
-    ```ShellSession
-    # parted /dev/sda -- mklabel gpt
+    ```bash
+    parted /dev/sda -- mklabel gpt
     ```
 
 2.  Add the *root* partition.
     This will fill the disk except for the end part, where the swap will live, and the space left in front (512MiB) which will be used by the boot partition.
 
-    ```ShellSession
-    # parted /dev/sda -- mkpart root ext4 512MB -8GB
+    ```bash
+    parted /dev/sda -- mkpart root ext4 512MB -8GB
     ```
 
 3.  Next, add a *swap* partition.
     The size required will vary according to needs, here a 8GB one is created.
 
-    ```ShellSession
-    # parted /dev/sda -- mkpart swap linux-swap -8GB 100%
+    ```bash
+    parted /dev/sda -- mkpart swap linux-swap -8GB 100%
     ```
 
     ::: {.note}
@@ -192,9 +192,9 @@ You can safely ignore `parted`'s informational message about needing to update /
     NixOS by default uses the ESP (EFI system partition) as its */boot* partition.
     It uses the initially reserved 512MiB at the start of the disk.
 
-    ```ShellSession
-    # parted /dev/sda -- mkpart ESP fat32 1MB 512MB
-    # parted /dev/sda -- set 3 esp on
+    ```bash
+    parted /dev/sda -- mkpart ESP fat32 1MB 512MB
+    parted /dev/sda -- set 3 esp on
     ```
     ::: {.note}
     In case you decided to not create a swap partition, replace `3` by `2`.
@@ -216,29 +216,29 @@ You can safely ignore `parted`'s informational message about needing to update /
 
 1.  Create a *MBR* partition table.
 
-    ```ShellSession
-    # parted /dev/sda -- mklabel msdos
+    ```bash
+    parted /dev/sda -- mklabel msdos
     ```
 
 2.  Add the *root* partition.
     This will fill the disk except for the end part, where the swap will live.
 
-    ```ShellSession
-    # parted /dev/sda -- mkpart primary 1MB -8GB
+    ```bash
+    parted /dev/sda -- mkpart primary 1MB -8GB
     ```
 
 3.  Set the root partition's boot flag to on.
     This allows the disk to be booted from.
 
-    ```ShellSession
-    # parted /dev/sda -- set 1 boot on
+    ```bash
+    parted /dev/sda -- set 1 boot on
     ```
 
 4.  Finally, add a *swap* partition.
     The size required will vary according to needs, here a 8GB one is created.
 
-    ```ShellSession
-    # parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+    ```bash
+    parted /dev/sda -- mkpart primary linux-swap -8GB 100%
     ```
 
     ::: {.note}
@@ -266,8 +266,8 @@ Use the following commands:
 
 -   For creating an ext4 partition:
 
-    ```ShellSession
-    # mkfs.ext4 -L nixos -i 8192 /dev/sda1
+    ```bash
+    mkfs.ext4 -L nixos -i 8192 /dev/sda1
     ```
 
     This creates an ext4 partition at `/dev/sda1`, adds the label "nixos" and `-i` configures our recommended bytes-per-inode ratio.
@@ -279,8 +279,8 @@ Use the following commands:
 
 -   For creating swap partitions:
 
-    ```ShellSession
-    # mkswap -L swap /dev/sda2
+    ```bash
+    mkswap -L swap /dev/sda2
     ```
 
     Again `-L` is used to add the "swap" Label to the partition.
@@ -289,8 +289,8 @@ Use the following commands:
 
     For creating boot partitions:
 
-    ```ShellSession
-    # mkfs.fat -F 32 -n boot /dev/sda3
+    ```bash
+    mkfs.fat -F 32 -n boot /dev/sda3
     ```
 
     The `-F 32` flag selects the FAT32 filesystem and `-n` assigns the "boot" label to the partition.
@@ -301,24 +301,24 @@ Use the following commands:
 
 1.  Mount the target file system on which NixOS should be installed on `/mnt`, e.g.
 
-    ```ShellSession
-    # mount /dev/disk/by-label/nixos /mnt
+    ```bash
+    mount /dev/disk/by-label/nixos /mnt
     ```
 
 2.  **UEFI systems**
 
     Mount the boot file system on `/mnt/boot`, e.g.
 
-    ```ShellSession
-    # mkdir -p /mnt/boot
-    # mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
+    ```bash
+    mkdir -p /mnt/boot
+    mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
     ```
 
 3.  If your machine has a limited amount of memory, you may want to activate swap devices now (`swapon device`).
     The installer (or rather, the build actions that it may spawn) may need quite a bit of RAM, depending on your configuration.
 
-    ```ShellSession
-    # swapon /dev/sda2
+    ```bash
+    swapon /dev/sda2
     ```
 
 4.  You now need to create a file `/mnt/etc/nixos/configuration.nix` that specifies the intended configuration of the system.
@@ -330,14 +330,14 @@ Use the following commands:
 
     The command `nixos-generate-config` can generate an initial configuration file for you:
 
-    ```ShellSession
-    # nixos-generate-config --root /mnt
+    ```bash
+    nixos-generate-config --root /mnt
     ```
 
     You should then edit `/mnt/etc/nixos/configuration.nix` to suit your needs:
 
-    ```ShellSession
-    # nano /mnt/etc/nixos/configuration.nix
+    ```bash
+    nano /mnt/etc/nixos/configuration.nix
     ```
 
     If you're using the graphical ISO image, other editors may be available (such as `vim`).
@@ -384,8 +384,8 @@ Use the following commands:
 
 5.  Do the installation:
 
-    ```ShellSession
-    # nixos-install
+    ```bash
+    nixos-install
     ```
 
     This will install your system based on the configuration you provided.
@@ -394,8 +394,8 @@ Use the following commands:
     If you opted for a flake-based configuration, you will need to pass the `--flake` here as well and specify the name of the configuration as used in the `flake.nix` file.
     For the default generated flake, this is `nixos`.
 
-    ```ShellSession
-    # nixos-install --flake 'path/to/flake.nix#nixos'
+    ```bash
+    nixos-install --flake 'path/to/flake.nix#nixos'
     ```
 
     As the last step, `nixos-install` will ask you to set the password for the `root` user, e.g.
@@ -408,8 +408,8 @@ Use the following commands:
 
     If you have a user account declared in your `configuration.nix` and plan to log in using this user, set a password before rebooting, e.g. for the `alice` user:
 
-    ```ShellSession
-    # nixos-enter --root /mnt -c 'passwd alice'
+    ```bash
+    nixos-enter --root /mnt -c 'passwd alice'
     ```
 
     ::: {.note}
@@ -418,8 +418,8 @@ Use the following commands:
 
 6.  If everything went well:
 
-    ```ShellSession
-    # reboot
+    ```bash
+    reboot
     ```
 
 7.  You should now be able to boot into the installed NixOS.
@@ -448,22 +448,22 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
 ::: {#ex-partition-scheme-MBR .example}
 ### Example partition schemes for NixOS on `/dev/sda` (MBR)
 
-```ShellSession
-# parted /dev/sda -- mklabel msdos
-# parted /dev/sda -- mkpart primary 1MB -8GB
-# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+```bash
+parted /dev/sda -- mklabel msdos
+parted /dev/sda -- mkpart primary 1MB -8GB
+parted /dev/sda -- mkpart primary linux-swap -8GB 100%
 ```
 :::
 
 ::: {#ex-partition-scheme-UEFI .example}
 ### Example partition schemes for NixOS on `/dev/sda` (UEFI)
 
-```ShellSession
-# parted /dev/sda -- mklabel gpt
-# parted /dev/sda -- mkpart root ext4 512MB -8GB
-# parted /dev/sda -- mkpart swap linux-swap -8GB 100%
-# parted /dev/sda -- mkpart ESP fat32 1MB 512MB
-# parted /dev/sda -- set 3 esp on
+```bash
+parted /dev/sda -- mklabel gpt
+parted /dev/sda -- mkpart root ext4 512MB -8GB
+parted /dev/sda -- mkpart swap linux-swap -8GB 100%
+parted /dev/sda -- mkpart ESP fat32 1MB 512MB
+parted /dev/sda -- set 3 esp on
 ```
 :::
 
@@ -472,25 +472,25 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
 
 With a partitioned disk.
 
-```ShellSession
-# mkfs.ext4 -L nixos -i 8192 /dev/sda1
-# mkswap -L swap /dev/sda2
-# swapon /dev/sda2
-# mkfs.fat -F 32 -n boot /dev/sda3        # (for UEFI systems only)
-# mount /dev/disk/by-label/nixos /mnt
-# mkdir -p /mnt/boot                      # (for UEFI systems only)
-# mount -o umask=077 /dev/disk/by-label/boot /mnt/boot # (for UEFI systems only)
-# nixos-generate-config --root /mnt
-# nano /mnt/etc/nixos/configuration.nix
-# nixos-install
-# reboot
+```bash
+mkfs.ext4 -L nixos -i 8192 /dev/sda1
+mkswap -L swap /dev/sda2
+swapon /dev/sda2
+mkfs.fat -F 32 -n boot /dev/sda3        # (for UEFI systems only)
+mount /dev/disk/by-label/nixos /mnt
+mkdir -p /mnt/boot                      # (for UEFI systems only)
+mount -o umask=077 /dev/disk/by-label/boot /mnt/boot # (for UEFI systems only)
+nixos-generate-config --root /mnt
+nano /mnt/etc/nixos/configuration.nix
+nixos-install
+reboot
 ```
 :::
 
 ::: {#ex-config .example}
 ### Example: NixOS Configuration
 
-```ShellSession
+```nix
 { config, pkgs, ... }: {
   imports = [
     # Include the results of the hardware scan.

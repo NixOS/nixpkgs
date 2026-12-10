@@ -39,8 +39,8 @@ Please refer to the [configuration cheat sheet](https://docs.akkoma.dev/stable/c
 After the Akkoma service is running, the administration utility can be used to [manage users](https://docs.akkoma.dev/stable/administration/CLI_tasks/user/).
 In particular an administrative user can be created with
 
-```ShellSession
-$ pleroma_ctl user new <nickname> <email> --admin --moderator --password <password>
+```bash
+pleroma_ctl user new <nickname> <email> --admin --moderator --password <password>
 ```
 
 ## Proxy configuration {#modules-services-akkoma-proxy-configuration}
@@ -252,7 +252,7 @@ The configuration has to be copy‐edited manually.
 Depending on the size of the database, the initial migration may take a long time and exceed the startup timeout of the system manager.
 To work around this issue one may adjust the startup timeout {option}`systemd.services.akkoma.serviceConfig.TimeoutStartSec` or simply run the migrations manually:
 
-```ShellSession
+```bash
 pleroma_ctl migrate
 ```
 
@@ -262,7 +262,7 @@ Copying the Pleroma data instead of re‐using it in place may permit easier rev
 
 First disable Pleroma and then copy its database and upload data:
 
-```ShellSession
+```bash
 # Create a copy of the database
 nix-shell -p postgresql --run 'createdb -T pleroma akkoma'
 
@@ -274,7 +274,7 @@ cp -R --reflink=auto /var/lib/pleroma/uploads /var/lib/akkoma/
 After the data has been copied, enable the Akkoma service and verify that the migration has been successful.
 If no longer required, the original data may then be deleted:
 
-```ShellSession
+```bash
 # Delete original database
 nix-shell -p postgresql --run 'dropdb pleroma'
 

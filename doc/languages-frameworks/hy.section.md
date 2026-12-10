@@ -16,8 +16,8 @@ Creating a `hy` derivation with custom `python` packages is really simple and si
 
 For example, if you want to create a shell with `matplotlib` and `numpy`, you can do it like so:
 
-```ShellSession
-$ nix-shell -p "hy.withPackages (ps: with ps; [ numpy matplotlib ])"
+```bash
+nix-shell -p "hy.withPackages (ps: with ps; [ numpy matplotlib ])"
 ```
 
 Or if you want to extend your `configuration.nix`:

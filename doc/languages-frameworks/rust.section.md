@@ -888,10 +888,10 @@ stdenv.mkDerivation {
 
 You should now be able to run the following:
 
-```ShellSession
-$ nix-shell --pure
-$ cargo build
-$ cargo test
+```bash
+nix-shell --pure
+cargo build
+cargo test
 ```
 
 ## Using community maintained Rust toolchains {#using-community-maintained-rust-toolchains}

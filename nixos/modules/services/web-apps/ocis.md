@@ -34,11 +34,11 @@ This will start the oCIS server and make it available at `https://localhost:9200
 However, to make this configuration work, you will need to generate a configuration.
 You can do this with:
 
-```console
-$ nix-shell -p ocis_5-bin
-$ mkdir scratch/
-$ cd scratch/
-$ ocis init --config-path . --admin-password "changeme"
+```bash
+nix-shell -p ocis_5-bin
+mkdir scratch/
+cd scratch/
+ocis init --config-path . --admin-password "changeme"
 ```
 
 You may need to pass `--insecure true` or provide the `OCIS_INSECURE = true;` to [`services.ocis.environment`][mod-envFile], if TLS certificates are generated and managed externally (e.g. if you are using oCIS behind reverse proxy).

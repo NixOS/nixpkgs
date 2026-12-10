@@ -144,7 +144,7 @@ Additionally, you can override the repositories that composeAndroidPackages will
 When building the above expression with:
 
 ```bash
-$ nix-build
+nix-build
 ```
 
 The Android SDK gets deployed with all desired plugin versions.

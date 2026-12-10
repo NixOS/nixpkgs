@@ -272,8 +272,8 @@ The NVIDIA Container Toolkit can be enabled in NixOS like follows:
 This will automatically enable a service that generates a CDI specification (located at `/var/run/cdi/nvidia-container-toolkit.json`) based on the auto-detected hardware of your machine.
 You can check this service by running:
 
-```ShellSession
-$ systemctl status nvidia-container-toolkit-cdi-generator.service
+```bash
+systemctl status nvidia-container-toolkit-cdi-generator.service
 ```
 
 ::: {.note}

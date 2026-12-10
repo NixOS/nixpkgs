@@ -67,9 +67,9 @@ A test is a derivation that builds when the test passes and fails to build other
 
 Run these tests with:
 
-```ShellSession
-$ cd path/to/nixpkgs
-$ nix-build -A your-package.tests
+```bash
+cd path/to/nixpkgs
+nix-build -A your-package.tests
 ```
 
 :::{.note}

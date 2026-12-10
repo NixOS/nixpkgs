@@ -229,8 +229,8 @@ stdenv.mkDerivation {
 To run a cross-compiled binary outside the Nix sandbox, build it and invoke the emulator from a shell.
 This is also a quick way to verify the dispatch table above:
 
-```ShellSession
-$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.hello # Should be available in cache.nixos.org
+```bash
+nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.hello # Should be available in cache.nixos.org
 ```
 
 To get a path for an emulator, given a `crossSystem.config` (e.g with `aarch64-linux`):
@@ -268,8 +268,8 @@ Nixpkgs maintains a limited [cross-related jobset on Hydra](https://hydra.nixos.
 See `pkgs/top-level/release-cross.nix` for the full list of target platforms and packages.
 For instance, the following invocation fetches the pre-built cross-compiled GCC for `armv6l-unknown-linux-gnueabihf` and builds GNU Hello from source.
 
-```ShellSession
-$ nix-build '<nixpkgs>' -A pkgsCross.raspberryPi.hello
+```bash
+nix-build '<nixpkgs>' -A pkgsCross.raspberryPi.hello
 ```
 
 #### What if my package's build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
@@ -338,15 +338,15 @@ Both parameters take the same schema as the 3 (build, host, and target) platform
 As mentioned above, `lib.systems.examples` has some platforms which are used as arguments for these parameters in practice.
 You can use them programmatically, or on the command line:
 
-```ShellSession
-$ nix-build '<nixpkgs>' --arg crossSystem '(import <nixpkgs/lib>).systems.examples.fooBarBaz' -A whatever
+```bash
+nix-build '<nixpkgs>' --arg crossSystem '(import <nixpkgs/lib>).systems.examples.fooBarBaz' -A whatever
 ```
 
 ::: {.note}
 Eventually we would like to make these platform examples an unnecessary convenience so that
 
-```ShellSession
-$ nix-build '<nixpkgs>' --arg crossSystem '{ config = "<arch>-<os>-<vendor>-<abi>"; }' -A whatever
+```bash
+nix-build '<nixpkgs>' --arg crossSystem '{ config = "<arch>-<os>-<vendor>-<abi>"; }' -A whatever
 ```
 
 works in the vast majority of cases.

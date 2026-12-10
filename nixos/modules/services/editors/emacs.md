@@ -132,9 +132,9 @@ The result of this configuration will be an {command}`emacs` command which launc
 
 You can check that it works by executing this in a terminal:
 
-```ShellSession
-$ nix-build emacs.nix
-$ ./result/bin/emacs -q
+```bash
+nix-build emacs.nix
+./result/bin/emacs -q
 ```
 
 and then typing `M-x package-initialize`.
@@ -256,10 +256,10 @@ Ensure that the Emacs server is enabled for your user's Emacs configuration, eit
 
 To start the daemon, execute the following:
 
-```ShellSession
-$ nixos-rebuild switch  # to activate the new configuration.nix
-$ systemctl --user daemon-reload        # to force systemd reload
-$ systemctl --user start emacs.service  # to start the Emacs daemon
+```bash
+nixos-rebuild switch  # to activate the new configuration.nix
+systemctl --user daemon-reload        # to force systemd reload
+systemctl --user start emacs.service  # to start the Emacs daemon
 ```
 
 The server should now be ready to serve Emacs clients.

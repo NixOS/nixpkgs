@@ -79,11 +79,11 @@ In case the service is simple enough, the above method should work, and start th
 Given a package that has a systemd unit file at `#pkg-out#/lib/systemd/user/`, using [](#opt-systemd.packages) will make you able to start the service via `systemctl --user start`, but it won't start automatically on login.
 However, You can imperatively enable it by adding the package's attribute to [](#opt-systemd.packages) and then do this (e.g):
 
-```ShellSession
-$ mkdir -p ~/.config/systemd/user/default.target.wants
-$ ln -s /run/current-system/sw/lib/systemd/user/syncthing.service ~/.config/systemd/user/default.target.wants/
-$ systemctl --user daemon-reload
-$ systemctl --user enable syncthing.service
+```bash
+mkdir -p ~/.config/systemd/user/default.target.wants
+ln -s /run/current-system/sw/lib/systemd/user/syncthing.service ~/.config/systemd/user/default.target.wants/
+systemctl --user daemon-reload
+systemctl --user enable syncthing.service
 ```
 
 If you are interested in a timer file, use `timers.target.wants` instead of `default.target.wants` in the 1st and 2nd command.

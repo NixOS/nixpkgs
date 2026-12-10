@@ -89,15 +89,15 @@ To add a package to Nixpkgs:
 
 1. Checkout the Nixpkgs source tree:
 
-   ```ShellSession
-   $ git clone https://github.com/NixOS/nixpkgs
-   $ cd nixpkgs
+   ```bash
+   git clone https://github.com/NixOS/nixpkgs
+   cd nixpkgs
    ```
 
 2. Create a package directory `pkgs/by-name/so/some-package` where `some-package` is the package name and `so` is the lowercased 2-letter prefix of the package name:
 
-   ```ShellSession
-   $ mkdir -p pkgs/by-name/so/some-package
+   ```bash
+   mkdir -p pkgs/by-name/so/some-package
    ```
 
    For more detailed information, see [here](./by-name/README.md).
@@ -105,9 +105,9 @@ To add a package to Nixpkgs:
 3. Create a `package.nix` file in the package directory, containing a Nix expression — a piece of code that describes how to build the package.
    In this case, it should be a *function* that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
 
-   ```ShellSession
-   $ emacs pkgs/by-name/so/some-package/package.nix
-   $ git add pkgs/by-name/so/some-package/package.nix
+   ```bash
+   emacs pkgs/by-name/so/some-package/package.nix
+   git add pkgs/by-name/so/some-package/package.nix
    ```
 
    If the package is written in a language other than C, you should use [the corresponding language framework](https://nixos.org/manual/nixpkgs/stable/#chap-language-support).
@@ -157,8 +157,8 @@ To add a package to Nixpkgs:
 
 5. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
 
-   ```ShellSession
-   $ nix-build -A some-package
+   ```bash
+   nix-build -A some-package
    ```
 
    where `some-package` should be the package name.
@@ -167,8 +167,8 @@ To add a package to Nixpkgs:
 
 6. If you want to install the package into your profile (optional), do
 
-   ```ShellSession
-   $ nix-env -f . -iA libfoo
+   ```bash
+   nix-env -f . -iA libfoo
    ```
 
 7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
@@ -668,23 +668,23 @@ If you do need to create this sort of patch file, one way to do so is with git:
 
 1. Move to the root directory of the source code you're patching.
 
-    ```ShellSession
-    $ cd the/program/source
+    ```bash
+    cd the/program/source
     ```
 
 2. If a git repository is not already present, create one and stage all of the source files.
 
-    ```ShellSession
-    $ git init
-    $ git add -A
+    ```bash
+    git init
+    git add -A
     ```
 
 3. Edit some files to make whatever changes need to be included in the patch.
 
 4. Use git to create a diff, and pipe the output to a patch file:
 
-    ```ShellSession
-    $ git diff -a > nixpkgs/pkgs/the/package/0001-changes.patch
+    ```bash
+    git diff -a > nixpkgs/pkgs/the/package/0001-changes.patch
     ```
 
 ## Deprecating/removing packages
@@ -720,9 +720,9 @@ We use jbidwatcher as an example for a discontinued project here.
    Explain again why the package was removed.
    If it was declared discontinued upstream, add a link to the source.
 
-    ```ShellSession
-    $ git add pkgs/applications/misc/jbidwatcher/default.nix pkgs/top-level/all-packages.nix pkgs/top-level/aliases.nix
-    $ git commit
+    ```bash
+    git add pkgs/applications/misc/jbidwatcher/default.nix pkgs/top-level/all-packages.nix pkgs/top-level/aliases.nix
+    git commit
     ```
 
     Example commit message:
@@ -882,9 +882,9 @@ runCommand "${pname}-tests" { meta.timeout = 60; } ''
 
 You can run these tests with:
 
-```ShellSession
-$ cd path/to/nixpkgs
-$ nix-build -A phoronix-test-suite.tests
+```bash
+cd path/to/nixpkgs
+nix-build -A phoronix-test-suite.tests
 ```
 
 ### Examples of package tests
@@ -1189,10 +1189,10 @@ Reviewing process:
   - Pull requests are often targeted to the master or staging branch, and building the pull request locally when it is submitted can trigger many source builds.
   - It is possible to rebase the changes on nixos-unstable or nixpkgs-unstable for easier review by running the following commands from a nixpkgs clone.
 
-    ```ShellSession
-    $ git fetch origin nixos-unstable
-    $ git fetch origin pull/PRNUMBER/head
-    $ git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD
+    ```bash
+    git fetch origin nixos-unstable
+    git fetch origin pull/PRNUMBER/head
+    git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD
     ```
 
     - The first command fetches the nixos-unstable branch.
@@ -1202,8 +1202,8 @@ Reviewing process:
     `PRNUMBER` should be replaced by the number at the end of the pull request title.
     You can also provide the full github pull request url.
 
-    ```ShellSession
-    $ nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
+    ```bash
+    nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
     ```
 
 - Run every binary.

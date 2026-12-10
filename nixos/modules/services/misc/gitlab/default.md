@@ -94,8 +94,8 @@ Use the [services.gitlab.backup.startAt](#opt-services.gitlab.backup.startAt) op
 
 To run a manual backup, start the `gitlab-backup` service:
 
-```ShellSession
-$ systemctl start gitlab-backup.service
+```bash
+systemctl start gitlab-backup.service
 ```
 
 ### Rake tasks {#module-services-gitlab-maintenance-rake}
@@ -105,8 +105,8 @@ You will have to run the command as the user that you configured to run GitLab w
 
 A list of all available rake tasks can be obtained by running:
 
-```ShellSession
-$ sudo -u git -H gitlab-rake -T
+```bash
+sudo -u git -H gitlab-rake -T
 ```
 
 ## GitLab Container Registry Migration to database metadata store {#module-services-gitlab-registry-database-migration}

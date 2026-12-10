@@ -38,8 +38,8 @@ Each of the meta-attributes must be defined at most once per module file.
     Its contents is automatically added to [](#ch-services).
     Changes to a module documentation have to be checked to not break building the NixOS manual:
 
-    ```ShellSession
-    $ nix-build nixos/release.nix -A manual.x86_64-linux
+    ```bash
+    nix-build nixos/release.nix -A manual.x86_64-linux
     ```
 
 -  `buildDocsInSandbox` indicates whether the option documentation for the module can be built in a derivation sandbox.

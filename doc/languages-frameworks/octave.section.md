@@ -21,20 +21,20 @@ Each package is defined in its own file in the [pkgs/development/octave-modules]
 Octave packages are made available through `all-packages.nix` through both the attribute `octavePackages` and `octave.pkgs`.
 You can test building an Octave package as follows:
 
-```ShellSession
-$ nix-build -A octavePackages.symbolic
+```bash
+nix-build -A octavePackages.symbolic
 ```
 
 To install it into your user profile, run this command from the root of the repository:
 
-```ShellSession
-$ nix-env -f. -iA octavePackages.symbolic
+```bash
+nix-env -f. -iA octavePackages.symbolic
 ```
 
 You can build Octave with packages by using the `withPackages` passed-through function.
 
-```ShellSession
-$ nix-shell -p 'octave.withPackages (ps: with ps; [ symbolic ])'
+```bash
+nix-shell -p 'octave.withPackages (ps: with ps; [ symbolic ])'
 ```
 
 This will also work in a `shell.nix` file.

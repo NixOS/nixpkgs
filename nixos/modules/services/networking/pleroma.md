@@ -7,11 +7,11 @@
 The `pleroma_ctl` CLI utility will prompt you some questions and it will generate an initial config file.
 This is an example of usage
 
-```ShellSession
-$ mkdir tmp-pleroma
-$ cd tmp-pleroma
-$ nix-shell -p pleroma-otp
-$ pleroma_ctl instance gen --output config.exs --output-psql setup.psql
+```bash
+mkdir tmp-pleroma
+cd tmp-pleroma
+nix-shell -p pleroma-otp
+pleroma_ctl instance gen --output config.exs --output-psql setup.psql
 ```
 
 The `config.exs` file can be further customized following the instructions on the [upstream documentation](https://docs-develop.pleroma.social/backend/configuration/cheatsheet/).
@@ -32,14 +32,14 @@ First, the Postgresql service must be enabled in the NixOS configuration
 
 and activated with the usual
 
-```ShellSession
-$ nixos-rebuild switch
+```bash
+nixos-rebuild switch
 ```
 
 Then you can create and seed the database, using the `setup.psql` file that you generated in the previous section, by running
 
-```ShellSession
-$ sudo -u postgres psql -f setup.psql
+```bash
+sudo -u postgres psql -f setup.psql
 ```
 
 ## Enabling the Pleroma service locally {#module-services-pleroma-enable}
@@ -118,15 +118,15 @@ Note that the lines of the same configuration group are comma separated (i.e. al
 
 The service can be enabled with the usual
 
-```ShellSession
-$ nixos-rebuild switch
+```bash
+nixos-rebuild switch
 ```
 
 The service is accessible only from the local `127.0.0.1:4000` port.
 It can be tested using a port forwarding like this
 
-```ShellSession
-$ ssh -L 4000:localhost:4000 myuser@example.net
+```bash
+ssh -L 4000:localhost:4000 myuser@example.net
 ```
 
 and then accessing <http://localhost:4000> from a web browser.
@@ -136,8 +136,8 @@ and then accessing <http://localhost:4000> from a web browser.
 After Pleroma service is running, all [Pleroma administration utilities](https://docs-develop.pleroma.social/) can be used.
 In particular an admin user can be created with
 
-```ShellSession
-$ pleroma_ctl user new <nickname> <email>  --admin --moderator --password <password>
+```bash
+pleroma_ctl user new <nickname> <email>  --admin --moderator --password <password>
 ```
 
 ## Configuring Nginx {#module-services-pleroma-nginx}

@@ -10,11 +10,11 @@ Executable projects should usually commit the `shard.lock` file, but sometimes t
 With an existing `shard.lock` file, `crystal2nix` can be run.
 
 ```bash
-$ git clone https://github.com/mint-lang/mint
-$ cd mint
-$ git checkout 0.5.0
-$ if [ ! -f shard.lock ]; then nix-shell -p shards --run "shards lock"; fi
-$ nix-shell -p crystal2nix --run crystal2nix
+git clone https://github.com/mint-lang/mint
+cd mint
+git checkout 0.5.0
+if [ ! -f shard.lock ]; then nix-shell -p shards --run "shards lock"; fi
+nix-shell -p crystal2nix --run crystal2nix
 ```
 
 This should have generated a `shards.nix` file.

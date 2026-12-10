@@ -26,20 +26,20 @@ In this section we create the PR for merging `haskell-updates` into `staging`.
 
 1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
 
-    ```console
-    $ ./maintainers/scripts/haskell/update-stackage.sh --do-commit
+    ```bash
+    ./maintainers/scripts/haskell/update-stackage.sh --do-commit
     ```
 
 1.  Update the Hackage package set used by Nixpkgs and create a commit:
 
-    ```console
-    $ ./maintainers/scripts/haskell/update-hackage.sh --do-commit
+    ```bash
+    ./maintainers/scripts/haskell/update-hackage.sh --do-commit
     ```
 
 1.  Regenerate the Haskell package set used in Nixpkgs and create a commit:
 
-    ```console
-    $ ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
+    ```bash
+    ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
     ```
 
 1.  Push these commits to the `haskell-updates` branch of the NixOS/nixpkgs repository.
@@ -58,9 +58,9 @@ This Hydra jobset is defined in the file [release-haskell.nix](../../top-level/r
 When Hydra finishes building all the updated packages for the `haskell-updates` jobset, you should generate a build report to notify maintainers of their newly broken packages.
 You can do that with the following commands:
 
-```console
-$ ./maintainers/scripts/haskell/hydra-report.hs get-report
-$ ./maintainers/scripts/haskell/hydra-report.hs ping-maintainers
+```bash
+./maintainers/scripts/haskell/hydra-report.hs get-report
+./maintainers/scripts/haskell/hydra-report.hs ping-maintainers
 ```
 
 The `hydra-report.hs ping-maintainers` command generates a Markdown document that you can paste in a GitHub comment on the PR opened above.
@@ -97,17 +97,17 @@ Steps to fix Haskell packages that are failing to build are out of scope for thi
 Packages that do not get fixed can be marked broken with the following commands.
 First check which packages are broken:
 
-```console
-$ ./maintainers/scripts/haskell/hydra-report.hs get-report
-$ ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
+```bash
+./maintainers/scripts/haskell/hydra-report.hs get-report
+./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
 ```
 
 This shows a list of packages that reported a build failure on `x86_64-linux` on Hydra.
 
 Next, run the following command:
 
-```console
-$ ./maintainers/scripts/haskell/mark-broken.sh --do-commit
+```bash
+./maintainers/scripts/haskell/mark-broken.sh --do-commit
 ```
 
 This first opens up an editor with the broken package list.
@@ -157,14 +157,14 @@ When you want to merge the currently open `haskell-updates` PR, you can run the 
 
     This command can be used to authenticate:
 
-    ```console
-    $ gh auth login
+    ```bash
+    gh auth login
     ```
 
     This command can be used to confirm that you have already authenticated:
 
-    ```console
-    $ gh auth status
+    ```bash
+    gh auth status
     ```
 
 1.  Make sure you have correctly marked packages broken.
@@ -172,10 +172,10 @@ When you want to merge the currently open `haskell-updates` PR, you can run the 
 
     In short:
 
-    ```console
-    $ ./maintainers/scripts/haskell/hydra-report.hs get-report
-    $ ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
-    $ ./maintainers/scripts/haskell/mark-broken.sh --do-commit
+    ```bash
+    ./maintainers/scripts/haskell/hydra-report.hs get-report
+    ./maintainers/scripts/haskell/hydra-report.hs mark-broken-list
+    ./maintainers/scripts/haskell/mark-broken.sh --do-commit
     ```
 
 1.  Go to https://hydra.nixos.org/jobset/nixpkgs/haskell-updates and force an evaluation of the `haskell-updates` jobset.
@@ -185,8 +185,8 @@ When you want to merge the currently open `haskell-updates` PR, you can run the 
 
 1.  Run the script to merge `haskell-updates`:
 
-    ```console
-    $ ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
+    ```bash
+    ./maintainers/scripts/haskell/merge-and-open-pr.sh PR_NUM_OF_CURRENT_HASKELL_UPDATES_PR
     ```
 
     Find the PR number easily [here](https://github.com/nixos/nixpkgs/pulls?q=is%3Apr+is%3Aopen+head%3Ahaskell-updates)

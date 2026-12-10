@@ -94,6 +94,6 @@ this could be most useful for testing a particular plug-in in isolation.
     If you are using Pantheon, AppCenter should be installed by default if you have [Flatpak support](#module-services-flatpak) enabled.
     If you also wish to add the `appcenter` Flatpak remote:
 
-    ```ShellSession
-    $ flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
+    ```bash
+    flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
     ```

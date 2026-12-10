@@ -9,8 +9,8 @@ Each release supports a single CUDA major version with one archive for all platf
 
 Construct an entry from the archive's relative path, e.g. `cublasdx/cuda13/nvidia-mathdx-26.10.0-cuda13.tar.gz`:
 
-```console
-$ url=https://developer.download.nvidia.com/compute/cublasdx/redist/cublasdx/cuda13/nvidia-mathdx-26.10.0-cuda13.tar.gz
-$ path="$(nix store prefetch-file --json "$url" | jq -r .storePath)"
-$ sha256sum "$path"; md5sum "$path"; stat -c %s "$path"
+```bash
+url=https://developer.download.nvidia.com/compute/cublasdx/redist/cublasdx/cuda13/nvidia-mathdx-26.10.0-cuda13.tar.gz
+path="$(nix store prefetch-file --json "$url" | jq -r .storePath)"
+sha256sum "$path"; md5sum "$path"; stat -c %s "$path"
 ```

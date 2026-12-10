@@ -16,14 +16,14 @@ The kernel module and the legacy eBPF probe are not supported.
 This starts `falco.service` with the stock rules from [falcosecurity/rules](https://github.com/falcosecurity/rules), which are pinned by the package, and with the `container` plugin, which adds the container and image to every event.
 Alerts are written to the journal:
 
-```ShellSession
-$ journalctl -u falco -f
+```bash
+journalctl -u falco -f
 ```
 
 The `falco` command is installed as well, to list what is being checked:
 
-```ShellSession
-$ falco -c /etc/falco/falco.yaml --list
+```bash
+falco -c /etc/falco/falco.yaml --list
 ```
 
 ## Configuration {#module-services-falco-configuration}
@@ -157,9 +157,9 @@ It serves a health endpoint, and Prometheus metrics when asked:
 }
 ```
 
-```ShellSession
-$ curl http://127.0.0.1:8765/healthz
-$ curl http://127.0.0.1:8765/metrics
+```bash
+curl http://127.0.0.1:8765/healthz
+curl http://127.0.0.1:8765/metrics
 ```
 
 ## Best practices {#module-services-falco-best-practices}

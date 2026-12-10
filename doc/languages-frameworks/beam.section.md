@@ -89,8 +89,8 @@ To use any of these builders in your environment, refer to them by their attribu
 ::: {.example #ex-beam-ephemeral-shell}
 # Ephemeral shell
 
-```ShellSession
-$ nix-shell -p beamPackages.rebar3
+```bash
+nix-shell -p beamPackages.rebar3
 ```
 :::
 

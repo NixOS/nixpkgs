@@ -12,9 +12,9 @@ For an in-tree build, you can clone the Nixpkgs repository, add the package to y
 This is described in detail in the [Nixpkgs manual](https://nixos.org/nixpkgs/manual).
 In short, you clone Nixpkgs:
 
-```ShellSession
-$ git clone https://github.com/NixOS/nixpkgs
-$ cd nixpkgs
+```bash
+git clone https://github.com/NixOS/nixpkgs
+cd nixpkgs
 ```
 
 Then you write and test the package as described in the Nixpkgs manual.
@@ -26,8 +26,8 @@ Finally, you add it to [](#opt-environment.systemPackages), e.g.
 
 and you run `nixos-rebuild`, specifying your own Nixpkgs tree:
 
-```ShellSession
-# nixos-rebuild switch -I nixpkgs=/path/to/my/nixpkgs
+```bash
+nixos-rebuild switch -I nixpkgs=/path/to/my/nixpkgs
 ```
 
 The second possibility is to add the package outside of the Nixpkgs tree.

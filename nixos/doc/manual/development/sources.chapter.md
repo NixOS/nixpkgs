@@ -4,10 +4,10 @@ By default, NixOS's `nixos-rebuild` command uses the NixOS and Nixpkgs sources p
 To modify NixOS, however, you should check out the latest sources from Git.
 This is as follows:
 
-```ShellSession
-$ git clone https://github.com/NixOS/nixpkgs
-$ cd nixpkgs
-$ git remote update origin
+```bash
+git clone https://github.com/NixOS/nixpkgs
+cd nixpkgs
+git remote update origin
 ```
 
 This will check out the latest Nixpkgs sources to `./nixpkgs` the NixOS sources to `./nixpkgs/nixos`.
@@ -27,17 +27,17 @@ $ git checkout -b local 6e0b727
 
 Or, to base your local branch on the latest version available in a NixOS channel:
 
-```ShellSession
-$ git remote update origin
-$ git checkout -b local origin/nixos-17.03
+```bash
+git remote update origin
+git checkout -b local origin/nixos-17.03
 ```
 
 (Replace `nixos-17.03` with the name of the channel you want to use.)
 You can use `git merge` or `git rebase` to keep your local branch in sync with the channel, e.g.
 
-```ShellSession
-$ git remote update origin
-$ git merge origin/nixos-17.03
+```bash
+git remote update origin
+git merge origin/nixos-17.03
 ```
 
 You can use `git cherry-pick` to copy commits from your local branch to the upstream branch.
@@ -51,8 +51,8 @@ If you want to rebuild your system using your (modified) sources, you need to te
 If you want `nix-env` to use the expressions in `/my/sources`, use `nix-env -f
   /my/sources/nixpkgs`, or change the default by adding a symlink in `~/.nix-defexpr`:
 
-```ShellSession
-$ ln -s /my/sources/nixpkgs ~/.nix-defexpr/nixpkgs
+```bash
+ln -s /my/sources/nixpkgs ~/.nix-defexpr/nixpkgs
 ```
 
 You may want to delete the symlink `~/.nix-defexpr/channels_root` to prevent root's NixOS channel from clashing with your own tree (this may break the command-not-found utility though).

@@ -125,8 +125,8 @@ This is done using the [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet
 
 You can locally emulate the CI check using
 
-```shellsession
-$ ./ci/nixpkgs-vet.sh master
+```bash
+./ci/nixpkgs-vet.sh master
 ```
 
 ## Recommendation for new packages with multiple versions

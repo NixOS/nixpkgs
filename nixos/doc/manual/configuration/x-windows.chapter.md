@@ -276,15 +276,15 @@ The name (after `extraLayouts.`) should match the one given to the `xkb_symbols`
 Applying this customization requires rebuilding several packages, and a broken XKB file can lead to the X session crashing at login.
 Therefore, you're strongly advised to **test your layout before applying it**:
 
-```ShellSession
-$ nix-shell -p xkbcomp
-$ setxkbmap -I/yourpath us-greek -print | xkbcomp -I/yourpath - $DISPLAY
+```bash
+nix-shell -p xkbcomp
+setxkbmap -I/yourpath us-greek -print | xkbcomp -I/yourpath - $DISPLAY
 ```
 
 You can inspect the predefined XKB files for examples:
 
-```ShellSession
-$ echo "$(nix-build --no-out-link '<nixpkgs>' -A xkeyboard-config)/etc/X11/xkb/"
+```bash
+echo "$(nix-build --no-out-link '<nixpkgs>' -A xkeyboard-config)/etc/X11/xkb/"
 ```
 
 Once the configuration is applied, and you did a logout/login cycle, the layout should be ready to use.
@@ -344,8 +344,8 @@ As a workaround, you can set the keymap using `setxkbmap` at the start of the se
 If you are manually starting the X server, you should set the argument `-xkbdir /etc/X11/xkb`, otherwise X won't find your layout files.
 For example with `xinit` run
 
-```ShellSession
-$ xinit -- -xkbdir /etc/X11/xkb
+```bash
+xinit -- -xkbdir /etc/X11/xkb
 ```
 
 To learn how to write layouts take a look at the XKB [documentation](https://www.x.org/releases/current/doc/xorg-docs/input/XKB-Enhancing.html#Defining_New_Layouts).

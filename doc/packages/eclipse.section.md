@@ -6,8 +6,8 @@ Nixpkgs provides several packages that will install Eclipse in its various forms
 These range from the bare-bones Eclipse Platform to the more fully featured Eclipse SDK or Scala-IDE packages, and multiple versions are often available.
 It is possible to list available Eclipse packages by issuing the command:
 
-```ShellSession
-$ nix-env -f '<nixpkgs>' -qaP -A eclipses --description
+```bash
+nix-env -f '<nixpkgs>' -qaP -A eclipses --description
 ```
 
 Once an Eclipse variant is installed, it can be run using the `eclipse` command, as expected.
@@ -37,8 +37,8 @@ You could then add:
 to your Nixpkgs configuration (`~/.config/nixpkgs/config.nix`) and install it by running `nix-env -f '<nixpkgs>' -iA myEclipse` and afterward running Eclipse as usual.
 It is possible to find out which plugins are available for installation using `eclipseWithPlugins` by running:
 
-```ShellSession
-$ nix-env -f '<nixpkgs>' -qaP -A eclipses.plugins --description
+```bash
+nix-env -f '<nixpkgs>' -qaP -A eclipses.plugins --description
 ```
 
 If there is a need to install plugins that are not available in Nixpkgs then it may be possible to define these plugins outside Nixpkgs using the `buildEclipseUpdateSite` and `buildEclipsePlugin` functions found in the `nixpkgs.eclipses.plugins` attribute set.

@@ -207,9 +207,9 @@ Otherwise, systemd will not include it in the private FoundationDB namespace (an
 
 You can now perform a backup:
 
-```ShellSession
-$ sudo -u foundationdb fdbbackup start  -t default -d file:///opt/fdb-backups
-$ sudo -u foundationdb fdbbackup status -t default
+```bash
+sudo -u foundationdb fdbbackup start  -t default -d file:///opt/fdb-backups
+sudo -u foundationdb fdbbackup status -t default
 ```
 
 ## Known limitations {#module-services-foundationdb-limitations}
