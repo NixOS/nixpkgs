@@ -24,24 +24,24 @@ Further overlays can be added by calling the `pkgs.extend` or `pkgs.appendOverla
 
 The list of overlays is determined as follows.
 
-1.  First, if an [`overlays` argument](#sec-overlays-argument) to the Nixpkgs function itself is given, then that is used and no path lookup will be performed.
+1. First, if an [`overlays` argument](#sec-overlays-argument) to the Nixpkgs function itself is given, then that is used and no path lookup will be performed.
 
-2.  Otherwise, if the Nix path entry `<nixpkgs-overlays>` exists, we look for overlays at that path, as described below.
+2. Otherwise, if the Nix path entry `<nixpkgs-overlays>` exists, we look for overlays at that path, as described below.
 
-    See the [section on `NIX_PATH`](https://nixos.org/manual/nix/stable/command-ref/env-common.html#env-NIX_PATH) in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
+   See the [section on `NIX_PATH`](https://nixos.org/manual/nix/stable/command-ref/env-common.html#env-NIX_PATH) in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
 
-3.  If one of `~/.config/nixpkgs/overlays.nix` and `~/.config/nixpkgs/overlays/` exists, then we look for overlays at that path, as described below.
+3. If one of `~/.config/nixpkgs/overlays.nix` and `~/.config/nixpkgs/overlays/` exists, then we look for overlays at that path, as described below.
    It is an error if both exist.
 
 If we are looking for overlays at a path, then there are two cases:
 
--   If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
+- If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
 
--   If the path is a directory, then we take the content of the directory, order it lexicographically, and attempt to interpret each as an overlay by:
+- If the path is a directory, then we take the content of the directory, order it lexicographically, and attempt to interpret each as an overlay by:
 
-    -   Importing the file, if it is a `.nix` file.
+  - Importing the file, if it is a `.nix` file.
 
-    -   Importing a top-level `default.nix` file, if it is a directory.
+  - Importing a top-level `default.nix` file, if it is a directory.
 
 Because overlays that are set in NixOS configuration do not affect non-NixOS operations such as `nix-env`, the `overlays.nix` option provides a convenient way to use the same overlays for a NixOS system configuration and user configuration: the same file can be used as `overlays.nix` and imported as the value of `nixpkgs.overlays`.
 
@@ -86,30 +86,30 @@ Nixpkgs has what we call `alternatives`, which are configured through overlays.
 In Nixpkgs, we have multiple implementations of the BLAS/LAPACK numerical linear algebra interfaces.
 They are:
 
--   [OpenBLAS](https://www.openblas.net/)
+- [OpenBLAS](https://www.openblas.net/)
 
-    The Nixpkgs attribute is `openblas` for ILP64 (integer width = 64 bits) and `openblasCompat` for LP64 (integer width = 32 bits).
-    `openblasCompat` is the default.
+  The Nixpkgs attribute is `openblas` for ILP64 (integer width = 64 bits) and `openblasCompat` for LP64 (integer width = 32 bits).
+  `openblasCompat` is the default.
 
--   [LAPACK reference](https://www.netlib.org/lapack/) (also provides BLAS and CBLAS)
+- [LAPACK reference](https://www.netlib.org/lapack/) (also provides BLAS and CBLAS)
 
-    The Nixpkgs attribute is `lapack-reference`.
+  The Nixpkgs attribute is `lapack-reference`.
 
--   [Intel MKL](https://software.intel.com/en-us/mkl) (only works on the x86_64 architecture, unfree)
+- [Intel MKL](https://software.intel.com/en-us/mkl) (only works on the x86_64 architecture, unfree)
 
-    The Nixpkgs attribute is `mkl`.
+  The Nixpkgs attribute is `mkl`.
 
--   [BLIS](https://github.com/flame/blis)
+- [BLIS](https://github.com/flame/blis)
 
-    BLIS, available through the attribute `blis`, is a framework for linear algebra kernels.
-    In addition, it implements the BLAS interface.
+  BLIS, available through the attribute `blis`, is a framework for linear algebra kernels.
+  In addition, it implements the BLAS interface.
 
--   [AMD BLIS/LIBFLAME](https://developer.amd.com/amd-aocl/blas-library/) (optimized for modern AMD x86_64 CPUs)
+- [AMD BLIS/LIBFLAME](https://developer.amd.com/amd-aocl/blas-library/) (optimized for modern AMD x86_64 CPUs)
 
-    The AMD fork of the BLIS library, with attribute `amd-blis`, extends BLIS with optimizations for modern AMD CPUs.
-    The changes are usually submitted to the upstream BLIS project after some time.
-    However, AMD BLIS typically provides some performance improvements on AMD Zen CPUs.
-    The complementary AMD LIBFLAME library, with attribute `amd-libflame`, provides a LAPACK implementation.
+  The AMD fork of the BLIS library, with attribute `amd-blis`, extends BLIS with optimizations for modern AMD CPUs.
+  The changes are usually submitted to the upstream BLIS project after some time.
+  However, AMD BLIS typically provides some performance improvements on AMD Zen CPUs.
+  The complementary AMD LIBFLAME library, with attribute `amd-libflame`, provides a LAPACK implementation.
 
 Introduced in [PR #83888](https://github.com/NixOS/nixpkgs/pull/83888), we are able to override the `blas` and `lapack` packages to use different implementations, through the `blasProvider` and `lapackProvider` argument.
 This can be used to select a different provider.
@@ -184,12 +184,12 @@ stdenv.mkDerivation {
 All programs that are built with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) support use the generic attribute `mpi` as an input.
 At the moment Nixpkgs natively provides the following MPI implementations:
 
--   [Open MPI](https://www.open-mpi.org/) (default), attribute name
-    `openmpi`
+- [Open MPI](https://www.open-mpi.org/) (default), attribute name
+  `openmpi`
 
--   [MPICH](https://www.mpich.org/), attribute name `mpich`
+- [MPICH](https://www.mpich.org/), attribute name `mpich`
 
--   [MVAPICH](https://mvapich.cse.ohio-state.edu/), attribute name `mvapich`
+- [MVAPICH](https://mvapich.cse.ohio-state.edu/), attribute name `mvapich`
 
 To provide MPI enabled applications that use `MPICH`, instead of the default `Open MPI`, use the following overlay:
 

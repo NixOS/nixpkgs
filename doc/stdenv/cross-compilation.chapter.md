@@ -425,11 +425,11 @@ In other words, many of the edges are redundant as far as connectivity is concer
 This hinges on the type of bootstrapping we do.
 Currently for cross it is:
 
-1.  `(native, native, native)`
+1. `(native, native, native)`
 
-2.  `(native, native, foreign)`
+2. `(native, native, foreign)`
 
-3.  `(native, foreign, foreign)`
+3. `(native, foreign, foreign)`
 
 In each stage, `pkgsBuildHost` refers to the previous stage, `pkgsBuildBuild` refers to the one before that, and `pkgsHostTarget` refers to the current one, and `pkgsTargetTarget` refers to the next one.
 When there is no previous or next stage, they instead refer to the current stage.

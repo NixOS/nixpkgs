@@ -48,17 +48,17 @@ The structure of full NixOS modules is shown in [Example: Structure of NixOS Mod
 
 The meaning of each part is as follows.
 
--   The first line makes the current Nix expression a function.
+- The first line makes the current Nix expression a function.
 The variable `pkgs` contains Nixpkgs (by default, it takes the `nixpkgs` entry of `NIX_PATH`, see the [Nix manual](https://nixos.org/manual/nix/stable/#sec-common-env) for further details), while `config` contains the full system configuration.
 This line can be omitted if there is no reference to `pkgs` and `config` inside the module.
 
--   This `imports` list enumerates the paths to other NixOS modules that should be included in the evaluation of the system configuration.
+- This `imports` list enumerates the paths to other NixOS modules that should be included in the evaluation of the system configuration.
 A default set of modules is defined in the file `modules/module-list.nix`.
 These don't need to be added in the import list.
 
--   The attribute `options` is a nested set of *option declarations* (described below).
+- The attribute `options` is a nested set of *option declarations* (described below).
 
--   The attribute `config` is a nested set of *option definitions* (also described below).
+- The attribute `config` is a nested set of *option definitions* (also described below).
 
 [Example: NixOS Module for the "locate" Service](#locate-example) shows a module that handles the regular update of the "locate" database, an index of all files in the file system.
 This module declares two options that can be defined by other modules (typically the user's `configuration.nix`): `services.locate.enable` (whether the database should be updated) and `services.locate.interval` (when the update should be done).

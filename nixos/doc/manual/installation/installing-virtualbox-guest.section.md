@@ -3,21 +3,21 @@
 Installing NixOS into a VirtualBox guest is convenient for users who want to try NixOS without installing it on bare metal.
 If you want to set up a VirtualBox guest, follow these instructions:
 
-1.  Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
+1. Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
 
-1.  Base Memory Size: 768 MB or higher.
+1. Base Memory Size: 768 MB or higher.
 
-1.  New Hard Disk of 10 GB or higher.
+1. New Hard Disk of 10 GB or higher.
 
-1.  Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
+1. Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
 
-1.  Click on Settings / System / Processor and enable PAE/NX
+1. Click on Settings / System / Processor and enable PAE/NX
 
-1.  Click on Settings / System / Acceleration and enable "VT-x/AMD-V" acceleration
+1. Click on Settings / System / Acceleration and enable "VT-x/AMD-V" acceleration
 
-1.  Click on Settings / Display / Screen and select VMSVGA as Graphics Controller
+1. Click on Settings / Display / Screen and select VMSVGA as Graphics Controller
 
-1.  Save the settings, start the virtual machine, and continue installation like normal
+1. Save the settings, start the virtual machine, and continue installation like normal
 
 There are a few modifications you should make in configuration.nix.
 Enable booting:
