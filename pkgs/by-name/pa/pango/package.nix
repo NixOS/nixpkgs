@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch2,
+  fetchpatch,
   pkg-config,
   cairo,
   harfbuzz,
@@ -30,7 +30,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pango";
-  version = "1.58.2";
+  version = "1.58.3";
 
   outputs = [
     "bin"
@@ -41,17 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
-    hash = "sha256-NCOFtso7fHNFXXyAoTt9vkSJ4AvDvUxb1u1NzkIeN0o=";
+    hash = "sha256-urJBHii/qSaZe+mEZ2HKZ/brMz9X071u8n/Fdvmjiqw=";
   };
 
   patches = [
     # Fix incompatible pointer type error with Clang 22 when building CoreText support.
     # Upstream MR: https://gitlab.gnome.org/GNOME/pango/-/merge_requests/947
-    ./coretext-fix-incompatible-pointer-type-error-with-clang.patch
-    # Fix build failure with Clang 23.
-    (fetchpatch2 {
-      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/919d0b32c02a7d0aa9739473349c73ac5f63ec10.diff";
-      hash = "sha256-AIXWouZauj9ETjsbnY7jBPszkcT3mZOMxP2Q/2GyNsU=";
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/b6d0ab7ab3ad6d9a44375f19934a6cf7f88d89df.patch";
+      hash = "sha256-KcH0EwcKNMOVOOhXKHKttEtzDLBh4HB4RN/w4fZgbmg=";
     })
   ];
 
