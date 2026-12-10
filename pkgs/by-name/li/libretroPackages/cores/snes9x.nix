@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "snes9x";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-07";
 
   src = fetchFromGitHub {
     owner = "snes9xgit";
     repo = "snes9x";
-    rev = "b7fb5914329fe95fa2231915b56e71a4c65e6ae3";
-    hash = "sha256-oLcWie5BovEYve3fkRr3ejQAlALBZV6JI1tkP2GWmxk=";
+    rev = "3144537a2355fb85c26b94142dedc0754bbb8e7c";
+    hash = "sha256-e+Ej0PWETWt76Haz2TDwSdX9ScoK69MiIxjukQ/SBfA=";
   };
 
   makefile = "Makefile";
