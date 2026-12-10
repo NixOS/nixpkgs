@@ -34,14 +34,14 @@ in
 
 buildPythonApplication (finalAttrs: {
   pname = "s3ql";
-  version = "6.3.0";
+  version = "6.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "s3ql";
     repo = "s3ql";
     tag = "s3ql-${finalAttrs.version}";
-    hash = "sha256-YPp/QN5oYyTzYLfb7KJGsvEF7wTt94XwuYCjCOF3cos=";
+    hash = "sha256-EMeXoEu9dmL3Fb9r/Lj5Lg2/DWZJLQDfO98WMK/DLR4=";
   };
 
   build-system = [

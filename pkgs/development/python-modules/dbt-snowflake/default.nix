@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dbt-snowflake";
-  version = "1.12.5";
+  version = "1.12.6";
   pyproject = true;
 
   # missing tags on GitHub
   src = fetchPypi {
     pname = "dbt_snowflake";
     inherit (finalAttrs) version;
-    hash = "sha256-Ysm6Sujp3YecPBpkJwncIVripkS97fUu3zklCmdh3I0=";
+    hash = "sha256-SADOKq/yz9fggSCufxq8GTYkRoGmJJPqgy2k6GAjwzo=";
   };
 
   pythonRelaxDeps = [

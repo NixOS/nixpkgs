@@ -33,7 +33,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "herdr-desktop";
-  version = "0.1.20";
+  version = "0.1.21";
 
   __structuredAttrs = true;
 
@@ -42,10 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "herdr-app";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-8W9n2DqsIWNDKSKEl9UyW1g81nLw/O4UgGqODqffLk0=";
+    hash = "sha256-u9E+FTT43D1nOgHU1htZbwM8xqe7VrI2iyqVLNSBNlc=";
   };
 
-  cargoHash = "sha256-ppyJ74xOUZKgyooWfIycTFKfdXcWMFebrvklCYjLw3I=";
+  cargoHash = "sha256-o+FGd+1LlDLYLSI7ijxaXsqexUElvsDk0S8OSzGzXyo=";
 
   # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
   # Zig reads its root certificates from the system keychains, which the
@@ -118,7 +118,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # Settings tells a Nix build to update with git; drop this once
       # https://github.com/herdrdev/herdr-app/issues/136 is fixed.
       substituteInPlace defaults/frame/settings/main.js \
-        --replace-fail '"A build from source: it updates with git, not here."' \
+        --replace-fail '"This build updates with git."' \
           '"Managed by nix: update it there."'
     '';
 
