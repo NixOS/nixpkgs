@@ -52,7 +52,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "evolution-data-server";
-  version = "3.62.1";
+  version = "3.62.2";
 
   outputs = [
     "out"
@@ -61,20 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor finalAttrs.version}/evolution-data-server-${finalAttrs.version}.tar.xz";
-    hash = "sha256-t1yCNEXX0wvKeX7ukpgJ6NOJq7uNRx9orir2CXJ3nyY=";
+    hash = "sha256-eHL8IGtoLo/YiZuyUa2HkHBPe4Tzut5IcABRMzVzJT0=";
   };
 
   patches = [
     # Avoid using wrapper function, which the hardcode gsettings
     # patch generator cannot handle.
     ./drop-tentative-settings-constructor.patch
-
-    # Follow-up patch for CVE-2026-110777 fix
-    # https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/672
-    (fetchpatch {
-      url = "https://gitlab.gnome.org/GNOME/evolution-data-server/-/commit/15b3c521dd16d6b6f822332291b33f4b4cbb2db9.patch";
-      hash = "sha256-1wicY4s6jyRcLynRSPYHIXLlE2qxHbCQi61rokJKgzU=";
-    })
   ];
 
   prePatch = ''
