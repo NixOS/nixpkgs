@@ -40,7 +40,7 @@ Here you find how to write a derivation that produces multiple outputs.
 
 In nixpkgs there is a framework supporting multiple-output derivations.
 It tries to cover most cases by default behavior.
-You can find the source separated in `<nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh>`; it’s relatively well-readable.
+You can find the source separated in `<nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh>`; it's relatively well-readable.
 The whole machinery is triggered by defining the `outputs` attribute to contain the list of desired output names (strings).
 
 ```nix
@@ -56,19 +56,19 @@ The whole machinery is triggered by defining the `outputs` attribute to contain 
 
 Often such a single line is enough.
 For each output an equally named environment variable is passed to the builder and contains the path in nix store for that output.
-Typically you also want to have the main `out` output, as it catches any files that didn’t get elsewhere.
+Typically you also want to have the main `out` output, as it catches any files that didn't get elsewhere.
 
 ::: {.note}
 There is a special handling of the `debug` output, described at [](#stdenv-separateDebugInfo).
 :::
 
-### “Binaries first” {#multiple-output-file-binaries-first-convention}
+### "Binaries first" {#multiple-output-file-binaries-first-convention}
 
 A commonly adopted convention in `nixpkgs` is that executables provided by the package are contained within its first output.
 This convention allows the dependent packages to reference the executables provided by packages in a uniform manner.
 For instance, provided with the knowledge that the `perl` package contains a `perl` executable it can be referenced as `lib.getExe pkgs.perl` (which points to `${pkgs.perl}/bin/perl`) within a Nix derivation that needs to execute a Perl script.
 
-The `glibc` package is a deliberate single exception to the “binaries first” convention.
+The `glibc` package is a deliberate single exception to the "binaries first" convention.
 The `glibc` has `libs` as its first output allowing the libraries provided by `glibc` to be referenced directly (e.g. `${glibc}/lib/ld-linux-x86-64.so.2`).
 The executables provided by `glibc` can be accessed via `lib.getExe' stdenv.cc.libc "ldd"` (which points to `${lib.getBin stdenv.cc.libc}/bin/ldd`).
 
@@ -79,7 +79,7 @@ For instance, third-party executables packaged by Nix are typically patched and 
 
 The support code currently recognizes some particular kinds of outputs and either instructs the build system of the package to put files into their desired outputs or it moves the files during the fixup phase.
 Each group of file types has an `outputFoo` variable specifying the output name where they should go.
-If that variable isn’t defined by the derivation writer, it is guessed – a default output name is defined, falling back to other possibilities if the output isn’t defined.
+If that variable isn't defined by the derivation writer, it is guessed – a default output name is defined, falling back to other possibilities if the output isn't defined.
 
 #### `$outputDev` {#outputdev}
 
@@ -126,7 +126,7 @@ They go to `info` or `$outputBin` by default.
 
 ### Common caveats {#sec-multiple-outputs-caveats}
 
-- Some configure scripts don’t like some of the parameters passed by default by the framework, e.g. `--docdir=/foo/bar`.
+- Some configure scripts don't like some of the parameters passed by default by the framework, e.g. `--docdir=/foo/bar`.
   You can disable this by setting `setOutputFlags = false;`.
 
 - The outputs of a single derivation can retain references to each other, but note that circular references are not allowed.

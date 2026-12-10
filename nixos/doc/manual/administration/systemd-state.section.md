@@ -19,7 +19,7 @@ Such a `machine-id(5)` can be set by writing it to `/etc/machine-id` or through 
 
 Moreover, `systemd` expects its state directory — `/var/lib/systemd` — to persist, for:
 
-- {manpage}`systemd-random-seed(8)`, which loads a 256b “seed” into the kernel's RNG at boot time, and saves a fresh one during shutdown;
+- {manpage}`systemd-random-seed(8)`, which loads a 256b "seed" into the kernel's RNG at boot time, and saves a fresh one during shutdown;
 - {manpage}`systemd.timer(5)` with `Persistent=yes`, which are then run after boot if the timer would have triggered during the time the system was shut down;
 - {manpage}`systemd-coredump(8)` to store core dumps there by default; (see {manpage}`coredump.conf(5)`)
 - {manpage}`systemd-timesyncd(8)`;

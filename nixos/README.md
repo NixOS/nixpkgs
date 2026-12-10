@@ -5,7 +5,7 @@ More information can be found at https://nixos.org/nixos and in the manual in do
 
 ## Testing changes
 
-You can add new module to your NixOS configuration file (usually it’s `/etc/nixos/configuration.nix`).
+You can add new module to your NixOS configuration file (usually it's `/etc/nixos/configuration.nix`).
 And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast`.
 
 ## Commit conventions
@@ -32,7 +32,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
 ## Reviewing contributions
 
 When changing the bootloader installation process, extra care must be taken.
-Grub installations cannot be rolled back, hence changes may break people’s installations forever.
+Grub installations cannot be rolled back, hence changes may break people's installations forever.
 For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
 
 ### Module updates

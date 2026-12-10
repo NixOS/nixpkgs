@@ -112,7 +112,7 @@ To add a package to Nixpkgs:
 
    If the package is written in a language other than C, you should use [the corresponding language framework](https://nixos.org/manual/nixpkgs/stable/#chap-language-support).
 
-   You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done, some of which are also using the [category hierarchy](#category-hierarchy).
+   You can have a look at the existing Nix expressions under `pkgs/` to see how it's done, some of which are also using the [category hierarchy](#category-hierarchy).
    Here are some good ones:
 
    - GNU Hello: [`pkgs/by-name/he/hello/package.nix`](./by-name/he/hello/package.nix).
@@ -136,7 +136,7 @@ To add a package to Nixpkgs:
      A reusable build function for Firefox, Thunderbird and Librewolf.
 
    - JDiskReport, a Java utility: [`pkgs/by-name/jd/jdiskreport/package.nix`](./by-name/jd/jdiskreport/package.nix).
-     Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
+     Nixpkgs doesn't have a decent `stdenv` for Java yet so this is pretty ad-hoc.
 
    - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](top-level/perl-packages.nix) (search for the `XMLSimple` attribute).
      Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
@@ -151,7 +151,7 @@ To add a package to Nixpkgs:
 
      - If this is your first time contributing (welcome!), [add yourself to the maintainers list](../maintainers/README.md#how-to-become-a-maintainer) in a separate commit.
 
-   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
+   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it's still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
 
    - The exact syntax and semantics of the Nix expression language, including the built-in functions, can be found in the [Nix language reference](https://nixos.org/manual/nix/stable/language/).
 
@@ -233,36 +233,36 @@ The category hierarchy may still be used for packages that should be imported us
 
 If that is the case for a new package, here are some rules for picking the right category.
 Many packages fall under several categories; what matters is the _primary_ purpose of a package.
-For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
+For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
 
 <details>
 <summary>Categories</summary>
 
-**If it’s used to support _software development_:**
+**If it's used to support _software development_:**
 
-- **If it’s a _library_ used by other packages:**
+- **If it's a _library_ used by other packages:**
 
   - `development/libraries` (e.g. `libxml2`)
 
-- **If it’s a _compiler_:**
+- **If it's a _compiler_:**
 
   - `development/compilers` (e.g. `gcc`)
 
-- **If it’s an _interpreter_:**
+- **If it's an _interpreter_:**
 
   - `development/interpreters` (e.g. `guile`)
 
-- **If it’s a (set of) development _tool(s)_:**
+- **If it's a (set of) development _tool(s)_:**
 
-  - **If it’s a _parser generator_ (including lexers):**
+  - **If it's a _parser generator_ (including lexers):**
 
     - `development/tools/parsing` (e.g. `bison`, `flex`)
 
-  - **If it’s a _build manager_:**
+  - **If it's a _build manager_:**
 
     - `development/tools/build-managers` (e.g. `gnumake`)
 
-  - **If it’s a _language server_:**
+  - **If it's a _language server_:**
 
     - `development/tools/language-servers` (e.g. `ccls` or `nil`)
 
@@ -274,31 +274,31 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `development/misc`
 
-**If it’s a (set of) _tool(s)_:**
+**If it's a (set of) _tool(s)_:**
 
 (A tool is a relatively small program, especially one intended to be used non-interactively.)
 
-- **If it’s for _networking_:**
+- **If it's for _networking_:**
 
   - `tools/networking` (e.g. `wget`)
 
-- **If it’s for _text processing_:**
+- **If it's for _text processing_:**
 
   - `tools/text` (e.g. `diffutils`)
 
-- **If it’s a _system utility_, i.e., something related or essential to the operation of a system:**
+- **If it's a _system utility_, i.e., something related or essential to the operation of a system:**
 
   - `tools/system` (e.g. `cron`)
 
-- **If it’s an _archiver_ (which may include a compression function):**
+- **If it's an _archiver_ (which may include a compression function):**
 
   - `tools/archivers` (e.g. `zip`, `tar`)
 
-- **If it’s a _compression_ program:**
+- **If it's a _compression_ program:**
 
   - `tools/compression` (e.g. `gzip`, `bzip2`)
 
-- **If it’s a _security_-related program:**
+- **If it's a _security_-related program:**
 
   - `tools/security` (e.g. `nmap`, `gnupg`)
 
@@ -306,13 +306,13 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `tools/misc`
 
-**If it’s a _shell_:**
+**If it's a _shell_:**
 
 - `shells` (e.g. `bash`)
 
-**If it’s a _server_:**
+**If it's a _server_:**
 
-- **If it’s a web server:**
+- **If it's a web server:**
 
   - `servers/http` (e.g. `apache-httpd`)
 
@@ -320,49 +320,49 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `servers/misc`
 
-**If it’s a _desktop environment_:**
+**If it's a _desktop environment_:**
 
 - `desktops` (e.g. `kde`, `gnome`, `enlightenment`)
 
-**If it’s a _window manager_:**
+**If it's a _window manager_:**
 
 - `applications/window-managers` (e.g. `awesome`, `stumpwm`)
 
-**If it’s an _application_:**
+**If it's an _application_:**
 
 A (typically large) program with a distinct user interface, primarily used interactively.
 
-- **If it’s a _version management system_:**
+- **If it's a _version management system_:**
 
   - `applications/version-management` (e.g. `subversion`)
 
-- **If it’s a _terminal emulator_:**
+- **If it's a _terminal emulator_:**
 
   - `applications/terminal-emulators` (e.g. `alacritty` or `rxvt`)
 
-- **If it’s a _file manager_:**
+- **If it's a _file manager_:**
 
   - `applications/file-managers` (e.g. `mc` or `ranger` or `pcmanfm`)
 
-- **If it’s for _video playback / editing_:**
+- **If it's for _video playback / editing_:**
 
   - `applications/video` (e.g. `vlc`)
 
-- **If it’s for _graphics viewing / editing_:**
+- **If it's for _graphics viewing / editing_:**
 
   - `applications/graphics` (e.g. `gimp`)
 
-- **If it’s for _networking_:**
+- **If it's for _networking_:**
 
-  - **If it’s a _mailreader_:**
+  - **If it's a _mailreader_:**
 
     - `applications/networking/mailreaders` (e.g. `thunderbird`)
 
-  - **If it’s a _newsreader_:**
+  - **If it's a _newsreader_:**
 
     - `applications/networking/newsreaders` (e.g. `pan`)
 
-  - **If it’s a _web browser_:**
+  - **If it's a _web browser_:**
 
     - `applications/networking/browsers` (e.g. `firefox`)
 
@@ -374,33 +374,33 @@ A (typically large) program with a distinct user interface, primarily used inter
 
   - `applications/misc`
 
-**If it’s _data_ (i.e., does not have a straight-forward executable semantics):**
+**If it's _data_ (i.e., does not have a straight-forward executable semantics):**
 
-- **If it’s a _font_:**
+- **If it's a _font_:**
 
   - `data/fonts`
 
-- **If it’s an _icon theme_:**
+- **If it's an _icon theme_:**
 
   - `data/icons`
 
-- **If it’s related to _SGML/XML processing_:**
+- **If it's related to _SGML/XML processing_:**
 
-  - **If it’s an _XML DTD_:**
+  - **If it's an _XML DTD_:**
 
     - `data/sgml+xml/schemas/xml-dtd` (e.g. `docbook`)
 
-  - **If it’s an _XSLT stylesheet_:**
+  - **If it's an _XSLT stylesheet_:**
 
     (Okay, these are executable...)
 
     - `data/sgml+xml/stylesheets/xslt` (e.g. `docbook-xsl`)
 
-- **If it’s a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
+- **If it's a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
 
   - `data/themes`
 
-**If it’s a _game_:**
+**If it's a _game_:**
 
 - `games`
 
@@ -458,7 +458,7 @@ Follow these guidelines:
 
     Example: `json-c_0_9` and `json-c_0_11`
 
-    If there is an obvious “default” version, make an extra attribute.
+    If there is an obvious "default" version, make an extra attribute.
 
     Example: `json-c = json-c_0_9;`
 
@@ -484,7 +484,7 @@ These are the guidelines for the `version` attribute of a package:
   Example: Given a project that has no tags or released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
 
 Because every version of a package in Nixpkgs creates a potential maintenance burden, old versions of a package should not be kept unless there is a good reason to do so.
-For instance, Nixpkgs contains several versions of GCC because other packages don’t build with the latest version of GCC.
+For instance, Nixpkgs contains several versions of GCC because other packages don't build with the latest version of GCC.
 Other examples are having both the latest stable and latest pre-release version of a package, or to keep several major releases of an application that differ significantly in functionality.
 
 If there is only one version of a package, its Nix expression should be named (e.g) `pkgs/by-name/xy/xyz/package.nix`.

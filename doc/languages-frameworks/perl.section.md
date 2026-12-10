@@ -33,7 +33,7 @@ If you are always using the script in places where `nix-shell` is available, you
 ## Packaging Perl programs {#ssec-perl-packaging}
 
 Nixpkgs provides a function `buildPerlPackage`, a generic package builder function for any Perl package that has a standard `Makefile.PL`.
-It’s implemented in [pkgs/development/perl-modules/generic](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic).
+It's implemented in [pkgs/development/perl-modules/generic](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic).
 
 Perl packages from CPAN are defined in [pkgs/top-level/perl-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix) rather than `pkgs/all-packages.nix`.
 Most Perl packages are so straight-forward to build that they are defined here directly, rather than having a separate function for each package called from `perl-packages.nix`.
@@ -53,7 +53,7 @@ Here is an example of the former:
 }
 ```
 
-Note the use of `mirror://cpan/`, and the `pname` and `version` in the URL definition to ensure that the `pname` attribute is consistent with the source that we’re actually downloading.
+Note the use of `mirror://cpan/`, and the `pname` and `version` in the URL definition to ensure that the `pname` attribute is consistent with the source that we're actually downloading.
 Perl packages are made available in `all-packages.nix` through the variable `perlPackages`.
 For instance, if you have a package that needs `ClassC3`, you would typically write
 
@@ -115,7 +115,7 @@ buildPerlPackage rec {
 ```
 
 Dependencies on other Perl packages can be specified in the `buildInputs` and `propagatedBuildInputs` attributes.
-If something is exclusively a build-time dependency, use `buildInputs`; if it’s (also) a runtime dependency, use `propagatedBuildInputs`.
+If something is exclusively a build-time dependency, use `buildInputs`; if it's (also) a runtime dependency, use `propagatedBuildInputs`.
 For instance, this builds a Perl module that has runtime dependencies on a bunch of other modules:
 
 ```nix

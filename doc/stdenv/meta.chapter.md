@@ -20,7 +20,7 @@ For instance, the GNU Hello package has a `meta` declaration like this:
 ```
 
 Meta-attributes are not passed to the builder of the package.
-Thus, a change to a meta-attribute doesn’t trigger a recompilation of the package.
+Thus, a change to a meta-attribute doesn't trigger a recompilation of the package.
 
 ## Standard meta-attributes {#sec-standard-meta-attributes}
 
@@ -61,7 +61,7 @@ Used to specify that a package is not going to receive updates that are not in t
 
 ### `homepage` {#var-meta-homepage}
 
-The package’s homepage.
+The package's homepage.
 Example: `https://www.gnu.org/software/hello/manual/`
 
 ### `donationPage` {#var-meta-donationPage}
@@ -110,7 +110,7 @@ For details, see [Source provenance](#sec-meta-sourceProvenance).
 
 A list of the maintainers of this Nix expression.
 Maintainers are defined in [`nixpkgs/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix).
-There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled “maintainers: add alice” in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
+There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled "maintainers: add alice" in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
 
 ### `teams` {#var-meta-teams}
 
@@ -196,7 +196,7 @@ Note that this does not affect whether reverse dependencies of the package are b
 
 ### `broken` {#var-meta-broken}
 
-If set to `true`, the package is marked as "broken", meaning that it won’t show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless [explicitly allowed](#sec-allow-broken).
+If set to `true`, the package is marked as "broken", meaning that it won't show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless [explicitly allowed](#sec-allow-broken).
 Such unconditionally-broken packages should be removed from Nixpkgs eventually unless they are fixed.
 
 The value of this attribute can depend on a package's arguments, including `stdenv`.
@@ -306,7 +306,7 @@ lib.licenses.PLUS lib.licenses.cddl
 
 ### Generic Licenses {#sec-meta-license-generic}
 
-Although it’s typically better to indicate the specific license, the following generic options are also available.
+Although it's typically better to indicate the specific license, the following generic options are also available.
 
 #### `lib.licenses.free`, `"free"` {#lib.licenses.free-free}
 
@@ -315,11 +315,11 @@ Catch-all for free software licenses not listed above.
 #### `lib.licenses.unfreeRedistributable`, `"unfree-redistributable"` {#lib.licenses.unfreeredistributable-unfree-redistributable}
 
 Unfree package that can be redistributed in binary form.
-That is, it’s legal to redistribute the *output* of the derivation.
+That is, it's legal to redistribute the *output* of the derivation.
 This means that the package can be included in the Nixpkgs channel.
 
 Sometimes proprietary software can only be redistributed unmodified.
-Make sure the builder doesn’t actually modify the original binaries; otherwise we’re breaking the license.
+Make sure the builder doesn't actually modify the original binaries; otherwise we're breaking the license.
 For instance, the NVIDIA X11 drivers can be redistributed unmodified, but our builder applies `patchelf` to make them work.
 Thus, its license is `"unfree"` and it cannot be included in the Nixpkgs channel.
 

@@ -46,4 +46,4 @@ All available configuration directives are documented in the
 [standard Meshtastic configuration file](https://github.com/meshtastic/firmware/blob/develop/bin/config-dist.yaml).
 
 The service uses a dedicated user and group account (`meshtasticd`) by default.
-If you override the service user, ensure it is a member of the `spi` and `gpio` groups so it can access the required hardware devices, as mandated by Meshtastic’s default `udev` rules.
+If you override the service user, ensure it is a member of the `spi` and `gpio` groups so it can access the required hardware devices, as mandated by Meshtastic's default `udev` rules.

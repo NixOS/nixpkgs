@@ -4,7 +4,7 @@
 
 Programs in the GNOME universe are written in various languages but they all use GObject-based libraries like GLib, GTK or GStreamer.
 These libraries are often modular, relying on looking into certain directories to find their modules.
-However, due to Nix’s specific file system organization, this will fail without our intervention.
+However, due to Nix's specific file system organization, this will fail without our intervention.
 Fortunately, the libraries usually allow overriding the directories through environment variables, either natively or thanks to a patch in nixpkgs.
 [Wrapping](#fun-wrapProgram) the executables to ensure correct paths are available to the application constitutes a significant part of packaging a modern desktop application.
 In this section, we will describe various modules needed by such applications, environment variables needed to make the modules load, and finally a script that will do the work for us.
@@ -26,7 +26,7 @@ This dependency is often not mentioned by upstream, you should grep for `org.gno
 
 ### GIO modules {#ssec-gnome-gio-modules}
 
-GLib’s [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html).
+GLib's [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html).
 Notably, they allow:
 
 - implementing settings backends (already [mentioned](#ssec-gnome-settings))
@@ -38,7 +38,7 @@ The modules are typically installed to `lib/gio/modules/` directory of a package
 
 In particular, we recommend:
 
-- adding `dconf.lib` for any software on Linux that reads [GSettings](#ssec-gnome-settings) (even transitively through e.g. GTK’s file manager)
+- adding `dconf.lib` for any software on Linux that reads [GSettings](#ssec-gnome-settings) (even transitively through e.g. GTK's file manager)
 - adding `glib-networking` for any software that accesses network using GIO or libsoup – glib-networking contains a module that implements TLS support and loads system-wide proxy settings
 
 To allow software to use various virtual file systems, `gvfs` package can be also added.
@@ -155,7 +155,7 @@ Same as the above but does not bring `gtk3` and `librsvg` into the closure.
 
 The hooks do the following:
 
-- `wrapGApps*` hook itself will add the package’s `share` directory to `XDG_DATA_DIRS`.
+- `wrapGApps*` hook itself will add the package's `share` directory to `XDG_DATA_DIRS`.
 
 - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
 
@@ -165,12 +165,12 @@ But when there are more than two loader packages, this logic will break.
 One possible solution would be constructing a custom cache file for each package containing a program like `services/x11/gdk-pixbuf.nix` NixOS module does.
 `wrapGApps*` hook copies the `GDK_PIXBUF_MODULE_FILE` environment variable into the produced wrapper.
 
-- []{#ssec-gnome-hooks-gtk-drop-icon-theme-cache} One of `gtk3`’s setup hooks will remove `icon-theme.cache` files from package’s icon theme directories to avoid conflicts.
+- []{#ssec-gnome-hooks-gtk-drop-icon-theme-cache} One of `gtk3`'s setup hooks will remove `icon-theme.cache` files from package's icon theme directories to avoid conflicts.
   Icon theme packages should prevent this with `dontDropIconThemeCache = true;`.
 
 - []{#ssec-gnome-hooks-dconf} `dconf.lib` is a dependency of `wrapGApps*` hook, which then also adds it to the `GIO_EXTRA_MODULES` variable.
 
-- []{#ssec-gnome-hooks-hicolor-icon-theme} `hicolor-icon-theme`’s setup hook will add icon themes to `XDG_ICON_DIRS`.
+- []{#ssec-gnome-hooks-hicolor-icon-theme} `hicolor-icon-theme`'s setup hook will add icon themes to `XDG_ICON_DIRS`.
 
 - []{#ssec-gnome-hooks-gobject-introspection} `gobject-introspection` setup hook populates `GI_TYPELIB_PATH` variable with `lib/girepository-1.0` directories of dependencies, which is then added to wrapper by `wrapGApps*` hook.
   It also adds `share` directories of dependencies to `XDG_DATA_DIRS`, which is intended to promote GIR files but it also [pollutes the closures](https://github.com/NixOS/nixpkgs/issues/32790) of packages using `wrapGApps*` hook.
@@ -197,7 +197,7 @@ You can also pass additional arguments to `makeWrapper` using `gappsWrapperArgs`
 ## Updating GNOME packages {#ssec-gnome-updating}
 
 Most GNOME package offer [`updateScript`](#var-passthru-updateScript), it is therefore possible to update to latest source tarball by running `nix-shell maintainers/scripts/update.nix --argstr package nautilus` or even en masse with `nix-shell maintainers/scripts/update.nix --argstr path gnome`.
-Read the package’s `NEWS` file to see what changed.
+Read the package's `NEWS` file to see what changed.
 
 ## Frequently encountered issues {#ssec-gnome-common-issues}
 

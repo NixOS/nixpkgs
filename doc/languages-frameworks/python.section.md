@@ -1940,7 +1940,7 @@ final: prev: {
 }
 ```
 
-### How to use Intel’s MKL with numpy and scipy? {#how-to-use-intels-mkl-with-numpy-and-scipy}
+### How to use Intel's MKL with numpy and scipy? {#how-to-use-intels-mkl-with-numpy-and-scipy}
 
 MKL can be configured using an overlay.
 See the section "[Using overlays to configure alternatives](#sec-overlays-alternatives-blas-lapack)".

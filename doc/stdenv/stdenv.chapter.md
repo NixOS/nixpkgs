@@ -1,8 +1,8 @@
 # The Standard Environment {#chap-stdenv}
 
 The standard build environment in the Nix Packages collection provides an environment for building Unix packages that does a lot of common build tasks automatically.
-In fact, for Unix packages that use the standard `./configure; make; make install` build interface, you don’t need to write a build script at all; the standard environment does everything automatically.
-If `stdenv` doesn’t do what you need automatically, you can easily customise or override the various build phases.
+In fact, for Unix packages that use the standard `./configure; make; make install` build interface, you don't need to write a build script at all; the standard environment does everything automatically.
+If `stdenv` doesn't do what you need automatically, you can easily customise or override the various build phases.
 
 ## Using `stdenv` {#sec-using-stdenv}
 
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
 ```
 
 Many packages have dependencies that are not provided in the standard environment.
-It’s usually sufficient to specify those dependencies in the `buildInputs` attribute:
+It's usually sufficient to specify those dependencies in the `buildInputs` attribute:
 
 ```nix
 stdenv.mkDerivation {
@@ -54,7 +54,7 @@ This attribute ensures that the `bin` subdirectories of these packages appear in
 
 Often it is necessary to override or modify some aspect of the build.
 To make this easier, the standard environment breaks the package build into a number of *phases*, all of which can be overridden or modified individually: unpacking the sources, applying patches, configuring, building, and installing.
-(There are some others; see [](#sec-stdenv-phases).) For instance, a package that doesn’t supply a makefile but instead has to be compiled "manually" could be handled like this:
+(There are some others; see [](#sec-stdenv-phases).) For instance, a package that doesn't supply a makefile but instead has to be compiled "manually" could be handled like this:
 
 ```nix
 stdenv.mkDerivation {
@@ -82,7 +82,7 @@ stdenv.mkDerivation {
 }
 ```
 
-(Note the use of `''`-style string literals, which are very convenient for large multi-line script fragments because they don’t need escaping of `"` and `\`, and because indentation is intelligently removed.)
+(Note the use of `''`-style string literals, which are very convenient for large multi-line script fragments because they don't need escaping of `"` and `\`, and because indentation is intelligently removed.)
 
 There are many other attributes to customise the build.
 These are listed in [](#ssec-stdenv-attributes).
@@ -99,7 +99,7 @@ stdenv.mkDerivation {
 ```
 
 where `stdenv` sets up the environment automatically (e.g. by resetting `PATH` and populating it from build inputs).
-If you want, you can use `stdenv`’s generic builder:
+If you want, you can use `stdenv`'s generic builder:
 
 ```bash
 buildPhase() {
@@ -295,19 +295,19 @@ For more complex cases, like libraries linked into an executable which is then e
 
 ### Reference {#ssec-stdenv-dependencies-reference}
 
-As described in the Nix manual, almost any `*.drv` store path in a derivation’s attribute set will induce a dependency on that derivation.
+As described in the Nix manual, almost any `*.drv` store path in a derivation's attribute set will induce a dependency on that derivation.
 `mkDerivation`, however, takes a few attributes intended to include all the dependencies of a package.
 This is done both for structure and consistency, but also so that certain other setup can take place.
 For example, certain dependencies need their bin directories added to the `PATH`.
 That is built-in, but other setup is done via a pluggable mechanism that works in conjunction with these dependency attributes.
 See [](#ssec-setup-hooks) for details.
 
-Dependencies can be broken down along these axes: their host and target platforms relative to the new derivation’s.
+Dependencies can be broken down along these axes: their host and target platforms relative to the new derivation's.
 The platform distinctions are motivated by cross compilation; see [](#chap-cross) for exactly what each platform means.
 [^footnote-stdenv-ignored-build-platform] But even if one is not cross compiling, the platforms imply whether a dependency is needed at run-time or build-time.
 
 The extension of `PATH` with dependencies, alluded to above, proceeds according to the relative platforms alone.
-The process is carried out only for dependencies whose host platform matches the new derivation’s build platform i.e. dependencies which run on the platform where the new derivation will be built.[^footnote-stdenv-native-dependencies-in-path]
+The process is carried out only for dependencies whose host platform matches the new derivation's build platform i.e. dependencies which run on the platform where the new derivation will be built.[^footnote-stdenv-native-dependencies-in-path]
 For each dependency \<dep\> of those dependencies, `dep/bin`, if present, is added to the `PATH` environment variable.
 
 ### Dependency propagation {#ssec-stdenv-dependencies-propagated}
@@ -349,7 +349,7 @@ foo
 
 Dependency propagation takes cross compilation into account, meaning that dependencies that cross platform boundaries are properly adjusted.
 
-To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation’s host and target platforms.
+To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation's host and target platforms.
 The following table summarize the different combinations that can be obtained:
 
 | Dependency type   | attribute name      | offset   | typical purpose                               |
@@ -361,12 +361,12 @@ The following table summarize the different combinations that can be obtained:
 | `host → target`   | `buildInputs`       | `0, 1`   | libraries                                     |
 | `target → target` | `depsTargetTarget`  | `1, 1`   | stdlibs to run on target                      |
 
-Algorithmically, we traverse propagated inputs, accumulating every propagated dependency’s propagated dependencies and adjusting them to account for the “shift in perspective” described by the current dependency’s platform offsets.
+Algorithmically, we traverse propagated inputs, accumulating every propagated dependency's propagated dependencies and adjusting them to account for the "shift in perspective" described by the current dependency's platform offsets.
 This results in a sort of transitive closure of the dependency relation, with the offsets being approximately summed when two dependency links are combined.
 We also prune transitive dependencies whose combined offsets go out-of-bounds, which can be viewed as a filter over that transitive closure removing dependencies that are blatantly absurd.
 
 We can define the process precisely with [Natural Deduction](https://en.wikipedia.org/wiki/Natural_deduction) using the inference rules below.
-This probably seems a bit obtuse, but so is the bash code that actually implements it! [^footnote-stdenv-find-inputs-location] They’re confusing in very different ways so… hopefully if something doesn’t make sense in one presentation, it will in the other!
+This probably seems a bit obtuse, but so is the bash code that actually implements it! [^footnote-stdenv-find-inputs-location] They're confusing in very different ways so… hopefully if something doesn't make sense in one presentation, it will in the other!
 
 **Definitions:**
 
@@ -446,88 +446,88 @@ let f(h, h + 1, i) = i + (if i <= 0 then h else h)
 let f(h, h + 1, i) = i + h
 ```
 
-This is where “sum-like” comes in from above: We can just sum all of the host offsets to get the host offset of the transitive dependency.
-The target offset is the transitive dependency is the host offset + 1, just as it was with the dependencies composed to make this transitive one; it can be ignored as it doesn’t add any new information.
+This is where "sum-like" comes in from above: We can just sum all of the host offsets to get the host offset of the transitive dependency.
+The target offset is the transitive dependency is the host offset + 1, just as it was with the dependencies composed to make this transitive one; it can be ignored as it doesn't add any new information.
 
 Because of the bounds checks, the uncommon cases are `h = t` (`depsBuildBuild`, etc) and `h + 2 = t` (`depsBuildTarget`).
 
-In the former case, the motivation for `mapOffset` is that since its host and target platforms are the same, no transitive dependency of it should be able to “discover” an offset greater than its reduced target offsets.
-`mapOffset` effectively “squashes” all its transitive dependencies’ offsets so that none will ever be greater than the target offset of the original `h = t` package.
+In the former case, the motivation for `mapOffset` is that since its host and target platforms are the same, no transitive dependency of it should be able to "discover" an offset greater than its reduced target offsets.
+`mapOffset` effectively "squashes" all its transitive dependencies' offsets so that none will ever be greater than the target offset of the original `h = t` package.
 
 In the other case, `h + 1` (0) is skipped over between the host (-1) and target (1) offsets.
-Instead of squashing the offsets, we need to “rip” them apart so no transitive dependency’s offset is 0.
+Instead of squashing the offsets, we need to "rip" them apart so no transitive dependency's offset is 0.
 
-Overall, the unifying theme here is that propagation shouldn’t be introducing transitive dependencies involving platforms the depending package is unaware of.
-\[One can imagine the depending package asking for dependencies with the platforms it knows about; other platforms it doesn’t know how to ask for.
+Overall, the unifying theme here is that propagation shouldn't be introducing transitive dependencies involving platforms the depending package is unaware of.
+\[One can imagine the depending package asking for dependencies with the platforms it knows about; other platforms it doesn't know how to ask for.
 The platform description in that scenario is a kind of unforgeable capability.\]
 The offset bounds checking and definition of `mapOffset` together ensure that this is the case.
-Discovering a new offset is discovering a new platform, and since those platforms weren’t in the derivation “spec” of the needing package, they cannot be relevant.
+Discovering a new offset is discovering a new platform, and since those platforms weren't in the derivation "spec" of the needing package, they cannot be relevant.
 From a capability perspective, we can imagine that the host and target platforms of a package are the capabilities a package requires, and the depending package must provide the capability to the dependency.
 
 #### Variables specifying dependencies {#variables-specifying-dependencies}
 
 ##### `depsBuildBuild` {#var-stdenv-depsBuildBuild}
 
-A list of dependencies whose host and target platforms are the new derivation’s build platform.
+A list of dependencies whose host and target platforms are the new derivation's build platform.
 These are programs and libraries used at build time that produce programs and libraries also used at build time.
-If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it in `nativeBuildInputs` instead.
+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it in `nativeBuildInputs` instead.
 The most common use of this `buildPackages.stdenv.cc` (the compiler for `buildPackages`, which means that it's from the package set `buildPackages.buildPackages = pkgsBuildBuild`), the default C compiler for this role.
 That example crops up more than one might think in old commonly used C libraries.
 
 Since these packages are able to be run at build-time, they are always added to the `PATH`, as described above.
-But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
-This isn’t currently enforced, but could be in the future.
+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
+This isn't currently enforced, but could be in the future.
 
 ##### `nativeBuildInputs` {#var-stdenv-nativeBuildInputs}
 
-A list of dependencies whose host platform is the new derivation’s build platform, and target platform is the new derivation’s host platform.
+A list of dependencies whose host platform is the new derivation's build platform, and target platform is the new derivation's host platform.
 These are programs and libraries used at build-time that, if they are a compiler or similar tool, produce code to run at run-time—i.e. tools used to build the new derivation.
-If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it here, rather than in `depsBuildBuild` or `depsBuildTarget`.
+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it here, rather than in `depsBuildBuild` or `depsBuildTarget`.
 This could be called `depsBuildHost`, but `nativeBuildInputs` is used for historical continuity.
 
 Since these packages are able to be run at build-time, they are added to the `PATH`, as described above.
-But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
-This isn’t currently enforced, but could be in the future.
+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
+This isn't currently enforced, but could be in the future.
 
 ##### `depsBuildTarget` {#var-stdenv-depsBuildTarget}
 
-A list of dependencies whose host platform is the new derivation’s build platform, and target platform is the new derivation’s target platform.
+A list of dependencies whose host platform is the new derivation's build platform, and target platform is the new derivation's target platform.
 These are programs used at build time that produce code to run with code produced by the depending package.
 Most commonly, these are tools used to build the runtime or standard library that the currently-being-built compiler will inject into any code it compiles.
-In many cases, the currently-being-built-compiler is itself employed for that task, but when that compiler won’t run (i.e. its build and host platform differ) this is not possible.
+In many cases, the currently-being-built-compiler is itself employed for that task, but when that compiler won't run (i.e. its build and host platform differ) this is not possible.
 Other times, the compiler relies on some other tool, like binutils, that is always built separately so that the dependency is unconditional.
 
-This is a somewhat confusing concept to wrap one’s head around, and for good reason.
+This is a somewhat confusing concept to wrap one's head around, and for good reason.
 As the only dependency type where the platform offsets, `-1` and `1`, are not adjacent integers, it requires thinking of a bootstrapping stage *two* away from the current one.
 It and its use-case go hand in hand and are both considered poor form: try to not need this sort of dependency, and try to avoid building standard libraries and runtimes in the same derivation as the compiler produces code using them.
 Instead strive to build those like a normal library, using the newly-built compiler just as a normal library would.
 In short, do not use this attribute unless you are packaging a compiler and are sure it is needed.
 
 Since these packages are able to run at build time, they are added to the `PATH`, as described above.
-But since these packages are only guaranteed to be able to run then, they shouldn’t persist as run-time dependencies.
-This isn’t currently enforced, but could be in the future.
+But since these packages are only guaranteed to be able to run then, they shouldn't persist as run-time dependencies.
+This isn't currently enforced, but could be in the future.
 
 ##### `depsHostHost` {#var-stdenv-depsHostHost}
 
-A list of dependencies whose host and target platforms match the new derivation’s host platform.
+A list of dependencies whose host and target platforms match the new derivation's host platform.
 In practice, this would usually be tools used by compilers for macros or a metaprogramming system, or libraries used by the macros or metaprogramming code itself.
-It’s always preferable to use a `depsBuildBuild` dependency in the derivation being built over a `depsHostHost` on the tool doing the building for this purpose.
+It's always preferable to use a `depsBuildBuild` dependency in the derivation being built over a `depsHostHost` on the tool doing the building for this purpose.
 
 ##### `buildInputs` {#var-stdenv-buildInputs}
 
-A list of dependencies whose host platform and target platform match the new derivation’s.
+A list of dependencies whose host platform and target platform match the new derivation's.
 This would be called `depsHostTarget` but for historical continuity.
-If the dependency doesn’t care about the target platform (i.e. isn’t a compiler or similar tool), put it here, rather than in `depsBuildBuild`.
+If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it here, rather than in `depsBuildBuild`.
 
-These are often programs and libraries used by the new derivation at *run*-time, but that isn’t always the case.
+These are often programs and libraries used by the new derivation at *run*-time, but that isn't always the case.
 For example, the machine code in a statically-linked library is only used at run-time, but the derivation containing the library is only needed at build-time.
 Even in the dynamic case, the library may also be needed at build-time to appease the linker.
 
 ##### `depsTargetTarget` {#var-stdenv-depsTargetTarget}
 
-A list of dependencies whose host platform matches the new derivation’s target platform.
+A list of dependencies whose host platform matches the new derivation's target platform.
 These are packages that run on the target platform, e.g. the standard library or run-time deps of standard library that a compiler insists on knowing about.
-It’s poor form in almost all cases for a package to depend on another from a future stage \[future stage corresponding to positive offset\].
+It's poor form in almost all cases for a package to depend on another from a future stage \[future stage corresponding to positive offset\].
 Do not use this attribute unless you are packaging a compiler and are sure it is needed.
 
 ##### `depsBuildBuildPropagated` {#var-stdenv-depsBuildBuildPropagated}
@@ -701,14 +701,14 @@ There are a number of variables that control what phases are executed and in wha
 
 Specifies the phases.
 You can change the order in which phases are executed, or add new phases, by setting this variable.
-If it’s not set, the default value is used, which is `$prePhases unpackPhase patchPhase $preConfigurePhases configurePhase $preBuildPhases buildPhase checkPhase $preInstallPhases installPhase fixupPhase installCheckPhase $preDistPhases distPhase $postPhases`.
+If it's not set, the default value is used, which is `$prePhases unpackPhase patchPhase $preConfigurePhases configurePhase $preBuildPhases buildPhase checkPhase $preInstallPhases installPhase fixupPhase installCheckPhase $preDistPhases distPhase $postPhases`.
 
 The elements of `phases` must not contain spaces.
 If `phases` is specified as a Nix Language attribute, it should be specified as lists instead of strings.
 The same rules apply to the `*Phases` variables.
 
 It is discouraged to set this variable, as it is easy to miss some important functionality hidden in some of the less obvious phases (like `fixupPhase` which patches the shebang of scripts).
-Usually, if you just want to add a few phases, it’s more convenient to set one of the `*Phases` variables below.
+Usually, if you just want to add a few phases, it's more convenient to set one of the `*Phases` variables below.
 
 ##### `prePhases` {#var-stdenv-prePhases}
 
@@ -1005,7 +1005,7 @@ Thus you should set
 
 in the derivation to enable checks.
 The exception is cross compilation.
-Cross compiled builds never run tests, no matter how `doCheck` is set, as the newly-built program won’t run on the platform used to build it.
+Cross compiled builds never run tests, no matter how `doCheck` is set, as the newly-built program won't run on the platform used to build it.
 
 ##### `makeFlags` / `makeFlagsArray` / `makefile` {#makeflags-makeflagsarray-makefile}
 
@@ -1104,12 +1104,12 @@ By default, they are.
 
 ##### `dontStripHost` {#var-stdenv-dontStripHost}
 
-Like `dontStrip`, but only affects the `strip` command targeting the package’s host platform.
+Like `dontStrip`, but only affects the `strip` command targeting the package's host platform.
 Useful when supporting cross compilation, but otherwise feel free to ignore.
 
 ##### `dontStripTarget` {#var-stdenv-dontStripTarget}
 
-Like `dontStrip`, but only affects the `strip` command targeting the packages’ target platform.
+Like `dontStrip`, but only affects the `strip` command targeting the packages' target platform.
 Useful when supporting cross compilation, but otherwise feel free to ignore.
 
 ##### `dontMoveSbin` {#var-stdenv-dontMoveSbin}
@@ -1120,13 +1120,13 @@ By default, they are.
 ##### `stripAllList` {#var-stdenv-stripAllList}
 
 List of directories to search for libraries and executables from which *all* symbols should be stripped.
-By default, it’s empty.
+By default, it's empty.
 Stripping all symbols is risky, since it may remove not just debug symbols but also ELF information necessary for normal execution.
 
 ##### `stripAllListTarget` {#var-stdenv-stripAllListTarget}
 
-Like `stripAllList`, but only applies to packages’ target platform.
-By default, it’s empty.
+Like `stripAllList`, but only applies to packages' target platform.
+By default, it's empty.
 Useful when supporting cross compilation.
 
 ##### `stripAllFlags` {#var-stdenv-stripAllFlags}
@@ -1141,8 +1141,8 @@ It defaults to `lib lib32 lib64 libexec bin sbin`.
 
 ##### `stripDebugListTarget` {#var-stdenv-stripDebugListTarget}
 
-Like `stripDebugList`, but only applies to packages’ target platform.
-By default, it’s empty.
+Like `stripDebugList`, but only applies to packages' target platform.
+By default, it's empty.
 Useful when supporting cross compilation.
 
 ##### `stripDebugFlags` {#var-stdenv-stripDebugFlags}
@@ -1185,7 +1185,7 @@ See [](#patch-shebangs.sh) on how patching shebangs works.
 
 ##### `dontPruneLibtoolFiles` {#var-stdenv-dontPruneLibtoolFiles}
 
-If set, libtool `.la` files associated with shared libraries won’t have their `dependency_libs` field cleared.
+If set, libtool `.la` files associated with shared libraries won't have their `dependency_libs` field cleared.
 
 ##### `forceShare` {#var-stdenv-forceShare}
 
@@ -1210,7 +1210,7 @@ Hook executed at the end of the fixup phase.
 
 If set to `true`, the standard environment will enable debug information in C/C++ builds.
 After installation, the debug information will be separated from the executables and stored in the output named `debug`.
-(This output is enabled automatically; you don’t need to set the `outputs` attribute explicitly.) To be precise, the debug information is stored in `debug/lib/debug/.build-id/XX/YYYY…`, where \<XXYYYY…\> is the \<build ID\> of the binary — a SHA-1 hash of the contents of the binary.
+(This output is enabled automatically; you don't need to set the `outputs` attribute explicitly.) To be precise, the debug information is stored in `debug/lib/debug/.build-id/XX/YYYY…`, where \<XXYYYY…\> is the \<build ID\> of the binary — a SHA-1 hash of the contents of the binary.
 Debuggers like GDB use the build ID to look up the separated debug information.
 
 :::{.example #ex-gdb-debug-symbols-socat}
@@ -1282,7 +1282,7 @@ Thus you should set
 
 in the derivation to enable install checks.
 The exception is cross compilation.
-Cross compiled builds never run tests, no matter how `doInstallCheck` is set, as the newly-built program won’t run on the platform used to build it.
+Cross compiled builds never run tests, no matter how `doInstallCheck` is set, as the newly-built program won't run on the platform used to build it.
 
 ##### `installCheckTarget` {#var-stdenv-installCheckTarget}
 
@@ -1390,7 +1390,7 @@ If dependencies should be resolved at runtime, use `--suffix` to append fallback
 `makeBinaryWrapper` refuses a `--prefix` or `--suffix` value that would introduce an empty segment (an empty value, or a leading, trailing or doubled separator), because many `PATH`-like variables interpret an empty segment as the current directory.
 For variables where an empty segment is useful and safe, such as `LUA_PATH` where `;;` stands for the default search path, use `--prefix-unchecked` or `--suffix-unchecked` instead.
 
-There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
+There's many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
 
 `wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
 
@@ -1558,21 +1558,21 @@ That allows the downstream dependency to merely specify its dependencies, and le
 No boilerplate mirroring the list of dependencies is needed.
 
 The setup hook mechanism is a bit of a sledgehammer though: a powerful feature with a broad and indiscriminate area of effect.
-The combination of its power and implicit use may be expedient, but isn’t without costs.
-Nix itself is unchanged, but the spirit of added dependencies being effect-free is violated even if the latter isn’t.
-For example, if a derivation path is mentioned more than once, Nix itself doesn’t care and makes sure the dependency derivation is already built just the same—depending is just needing something to exist, and needing is idempotent.
+The combination of its power and implicit use may be expedient, but isn't without costs.
+Nix itself is unchanged, but the spirit of added dependencies being effect-free is violated even if the latter isn't.
+For example, if a derivation path is mentioned more than once, Nix itself doesn't care and makes sure the dependency derivation is already built just the same—depending is just needing something to exist, and needing is idempotent.
 However, a dependency specified twice will have its setup hook run twice, and that could easily change the build environment (though a well-written setup hook will therefore strive to be idempotent so this is in fact not observable).
 More broadly, setup hooks are anti-modular in that multiple dependencies, whether the same or different, should not interfere and yet their setup hooks may well do so.
 
 The most typical use of the setup hook is actually to add other hooks which are then run (i.e. after all the setup hooks) on each dependency.
-For example, the C compiler wrapper’s setup hook feeds itself flags for each dependency that contains relevant libraries and headers.
+For example, the C compiler wrapper's setup hook feeds itself flags for each dependency that contains relevant libraries and headers.
 This is done by defining a bash function, and appending its name to one of `envBuildBuildHooks`, `envBuildHostHooks`, `envBuildTargetHooks`, `envHostHostHooks`, `envHostTargetHooks`, or `envTargetTargetHooks`.
-These 6 bash variables correspond to the 6 sorts of dependencies by platform (there’s 12 total but we ignore the propagated/non-propagated axis).
+These 6 bash variables correspond to the 6 sorts of dependencies by platform (there's 12 total but we ignore the propagated/non-propagated axis).
 
 Packages adding a hook should not hard code a specific hook, but rather choose a variable *relative* to how they are included.
-Returning to the C compiler wrapper example, if the wrapper itself is an `n` dependency, then it only wants to accumulate flags from `n + 1` dependencies, as only those ones match the compiler’s target platform.
-The `hostOffset` variable is defined with the current dependency’s host offset `targetOffset` with its target offset, before its setup hook is sourced.
-Additionally, since most environment hooks don’t care about the target platform, that means the setup hook can append to the right bash array by doing something like
+Returning to the C compiler wrapper example, if the wrapper itself is an `n` dependency, then it only wants to accumulate flags from `n + 1` dependencies, as only those ones match the compiler's target platform.
+The `hostOffset` variable is defined with the current dependency's host offset `targetOffset` with its target offset, before its setup hook is sourced.
+Additionally, since most environment hooks don't care about the target platform, that means the setup hook can append to the right bash array by doing something like
 
 ```bash
 addEnvHooks "$hostOffset" myBashFunction
@@ -1580,9 +1580,9 @@ addEnvHooks "$hostOffset" myBashFunction
 
 The *existence* of setups hooks has long been documented and packages inside Nixpkgs are free to use this mechanism.
 Other packages, however, should not rely on these mechanisms not changing between Nixpkgs versions.
-Because of the existing issues with this system, there’s little benefit from mandating it be stable for any period of time.
+Because of the existing issues with this system, there's little benefit from mandating it be stable for any period of time.
 
-First, let’s cover some setup hooks that are part of Nixpkgs default `stdenv`.
+First, let's cover some setup hooks that are part of Nixpkgs default `stdenv`.
 This means that they are run for every package built using `stdenv.mkDerivation`, even with custom builders.
 Some of these are platform specific, so they may run on Linux but not Darwin or vice-versa.
 
@@ -1745,35 +1745,35 @@ By setting `HOME` to a writable directory, this setup hook prevents failures in 
 
 The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes.
 These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin.
-\[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\]
-Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper.
+\[The "Bintools" name is supposed to be a compromise between "Binutils" and "cctools" not denoting any specific implementation.\]
+Specifically, the underlying bintools package, and a C standard library (glibc or Darwin's libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper.
 Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
 
 The Bintools Wrapper was only just recently split off from CC Wrapper, so the division of labor is still being worked out.
-For example, it shouldn’t care about the C standard library, but just take a derivation with the dynamic loader (which happens to be the glibc on linux).
+For example, it shouldn't care about the C standard library, but just take a derivation with the dynamic loader (which happens to be the glibc on linux).
 Dependency finding however is a task both wrappers will continue to need to share, and probably the most important to understand.
 It is currently accomplished by collecting directories of host-platform dependencies (i.e. `buildInputs` and `nativeBuildInputs`) in environment variables.
-The Bintools Wrapper’s setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`.
+The Bintools Wrapper's setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`.
 Since the CC Wrapper and the Bintools Wrapper use the same strategy, most of the Bintools Wrapper code is sparsely commented and refers to the CC Wrapper.
-But the CC Wrapper’s code, by contrast, has quite lengthy comments.
+But the CC Wrapper's code, by contrast, has quite lengthy comments.
 The Bintools Wrapper merely cites those, rather than repeating them, to avoid falling out of sync.
 
 A final task of the setup hook is defining a number of standard environment variables to tell build systems which executables fulfill which purpose.
-They are defined to just be the base name of the tools, under the assumption that the Bintools Wrapper’s binaries will be on the path.
-Firstly, this helps poorly-written packages, e.g. ones that look for just `gcc` when `CC` isn’t defined yet `clang` is to be used.
+They are defined to just be the base name of the tools, under the assumption that the Bintools Wrapper's binaries will be on the path.
+Firstly, this helps poorly-written packages, e.g. ones that look for just `gcc` when `CC` isn't defined yet `clang` is to be used.
 Secondly, this helps packages not get confused when cross-compiling, in which case multiple Bintools Wrappers may simultaneously be in use.[^footnote-stdenv-per-platform-wrapper]
 `BUILD_`- and `TARGET_`-prefixed versions of the normal environment variable are defined for additional Bintools Wrappers, properly disambiguating them.
 
 A problem with this final task is that the Bintools Wrapper is honest and defines `LD` as `ld`.
 Most packages, however, firstly use the C compiler for linking, secondly use `LD` anyways, defining it as the C compiler, and thirdly, only so define `LD` when it is undefined as a fallback.
-This triple-threat means Bintools Wrapper will break those packages, as LD is already defined as the actual linker which the package won’t override yet doesn’t want to use.
+This triple-threat means Bintools Wrapper will break those packages, as LD is already defined as the actual linker which the package won't override yet doesn't want to use.
 The workaround is to define, just for the problematic package, `LD` as the C compiler.
 A good way to do this would be `preConfigure = "LD=$CC"`.
 
 ### CC Wrapper and hook {#cc-wrapper}
 
 The CC Wrapper wraps a C toolchain for a bunch of miscellaneous purposes.
-Specifically, a C compiler (GCC or Clang), wrapped binary tools, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the CC Wrapper.
+Specifically, a C compiler (GCC or Clang), wrapped binary tools, and a C standard library (glibc or Darwin's libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the CC Wrapper.
 Packages typically depend on the CC Wrapper, which in turn (at run-time) depends on the Bintools Wrapper.
 
 Dependency finding is undoubtedly the main task of the CC Wrapper.
@@ -1781,7 +1781,7 @@ This works just like the Bintools Wrapper, except that any `include` subdirector
 The setup hook itself contains elaborate comments describing the exact mechanism by which this is accomplished.
 
 Similarly, the CC Wrapper follows the Bintools Wrapper in defining standard environment variables with the names of the tools it wraps, for the same reasons described above.
-Importantly, while it includes a `cc` symlink to the c compiler for portability, the `CC` will be defined using the compiler’s “real name” (i.e. `gcc` or `clang`).
+Importantly, while it includes a `cc` symlink to the c compiler for portability, the `CC` will be defined using the compiler's "real name" (i.e. `gcc` or `clang`).
 This helps lousy build systems that inspect on the name of the compiler rather than run it.
 
 Here are some more packages that provide a setup hook.
@@ -1805,10 +1805,10 @@ As an example, these hooks can be used to extract `extraBefore`, `params` and `e
 
 *Measures taken to prevent dependencies on packages outside the store, and what you can do to prevent them.*
 
-GCC doesn’t search in locations such as `/usr/include`.
+GCC doesn't search in locations such as `/usr/include`.
 In fact, attempts to add such directories through the `-I` flag are filtered out.
-Likewise, the linker (from GNU binutils) doesn’t search in standard locations such as `/usr/lib`.
-Programs built on Linux are linked against a GNU C Library that likewise doesn’t search in the default system locations.
+Likewise, the linker (from GNU binutils) doesn't search in standard locations such as `/usr/lib`.
+Programs built on Linux are linked against a GNU C Library that likewise doesn't search in the default system locations.
 
 ## Hardening in Nixpkgs {#sec-hardening-in-nixpkgs}
 
@@ -1900,7 +1900,7 @@ This flag can sometimes conflict with a build-system's own attempts at enabling 
 Adds the `-fPIC` compiler options.
 This options adds support for position independent code in shared libraries and thus making ASLR possible.
 
-Most notably, the Linux kernel, kernel modules and other code not running in an operating system environment like boot loaders won’t build with PIC enabled.
+Most notably, the Linux kernel, kernel modules and other code not running in an operating system environment like boot loaders won't build with PIC enabled.
 The compiler will is most cases complain that PIC is not supported for a specific build.
 
 This needs to be turned off or fixed for assembler errors similar to:
@@ -1934,7 +1934,7 @@ In almost all cases the `bindnow` flag must also be disabled and incompatible pr
 Adds the `-z now` linker option.
 During program load, all dynamic symbols are resolved, allowing for the complete GOT to be marked read-only (due to `relro`).
 This prevents GOT overwrite attacks.
-For very large applications, this can incur some performance loss during initial load while symbols are resolved, but this shouldn’t be an issue for daemons.
+For very large applications, this can incur some performance loss during initial load while symbols are resolved, but this shouldn't be an issue for daemons.
 
 This flag can break dynamic shared object loading.
 For instance, the module systems of Xorg and PHP are incompatible with this flag.
@@ -2032,7 +2032,7 @@ These checks may have an impact on performance in some cases.
 
 Adds the `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE` compiler flag.
 This flag only has an effect on libc++ targets, and when defined, enables a set of assertions that prevent undefined behavior caused by violating preconditions of the standard library.
-libc++ provides several hardening modes, and this "extensive" mode adds checks for undefined behavior that incur relatively little overhead but aren’t security-critical.
+libc++ provides several hardening modes, and this "extensive" mode adds checks for undefined behavior that incur relatively little overhead but aren't security-critical.
 The additional rigour impacts performance more than fast mode: benchmarking is recommended to determine if it is acceptable for a particular application.
 
 Enabling this flag implies enablement of checks from `libcxxhardeningfast`.
@@ -2052,7 +2052,7 @@ If enabling this flag, it is recommended to ensure the resultant packages are te
 
 [^footnote-stdenv-ignored-build-platform]: The build platform is ignored because it is a mere implementation detail of the package satisfying the dependency: As a general programming principle, dependencies are always *specified* as interfaces, not concrete implementation.
 [^footnote-stdenv-native-dependencies-in-path]: Currently, this means for native builds all dependencies are put on the `PATH`. But in the future that may not be the case for sake of matching cross: the platforms would be assumed to be unique for native and cross builds alike, so only the `depsBuild*` and `nativeBuildInputs` would be added to the `PATH`.
-[^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package’s transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.
+[^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package's transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.
 [^footnote-stdenv-find-inputs-location]: The `findInputs` function, currently residing in `pkgs/stdenv/generic/setup.sh`, implements the propagation logic.
 [^footnote-stdenv-sys-lib-search-path]: It clears the `sys_lib_*search_path` variables in the Libtool script to prevent Libtool from using libraries in `/usr/lib` and such.
 [^footnote-stdenv-build-time-guessing-impurity]: Eventually these will be passed building natively as well, to improve determinism: build-time guessing, as is done today, is a risk of impurity.

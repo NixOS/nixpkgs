@@ -10,7 +10,7 @@ Some additional flags are passed in to give similar behavior to configure-based 
 
 By default, parallel building is enabled as CMake supports parallel building almost everywhere.
 
-You can disable this hook’s behavior by setting `configurePhase` to a custom value, or by setting `dontUseCmakeConfigure`.
+You can disable this hook's behavior by setting `configurePhase` to a custom value, or by setting `dontUseCmakeConfigure`.
 
 ## Variables controlling CMake {#cmake-variables-controlling}
 
