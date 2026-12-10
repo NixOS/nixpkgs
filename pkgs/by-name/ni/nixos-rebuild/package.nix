@@ -16,7 +16,7 @@ let
   executable = "nixos-rebuild";
 in
 python3Packages.buildPythonApplication rec {
-  pname = "nixos-rebuild-ng";
+  pname = "nixos-rebuild";
   version = lib.trivial.release;
   src = ./src;
   pyproject = true;
@@ -75,7 +75,7 @@ python3Packages.buildPythonApplication rec {
       devShell = mkShell {
         packages = [ python-with-pkgs ];
         shellHook = ''
-          cd pkgs/by-name/ni/nixos-rebuild-ng/src || true
+          cd pkgs/by-name/ni/nixos-rebuild/src || true
         '';
       };
 
@@ -109,7 +109,7 @@ python3Packages.buildPythonApplication rec {
 
   meta = {
     description = "Rebuild your NixOS configuration and switch to it, on local hosts and remote";
-    homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ni/nixos-rebuild-ng";
+    homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ni/nixos-rebuild";
     license = lib.licenses.mit;
     maintainers = [ ];
     teams = [ lib.teams.nixos-rebuild ];

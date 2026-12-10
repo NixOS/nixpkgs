@@ -2,7 +2,7 @@
   lib,
   expect,
   nix,
-  nixos-rebuild-ng,
+  nixos-rebuild,
   path,
   runCommand,
   stdenv,
@@ -37,7 +37,7 @@ runCommand "test-nixos-rebuild-repl"
     nativeBuildInputs = [
       expect
       nix
-      nixos-rebuild-ng
+      nixos-rebuild
     ];
 
     nixpkgs = if builtins.pathExists (path + "/.git") then lib.cleanSource path else path;
