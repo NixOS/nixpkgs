@@ -1,8 +1,8 @@
-# To update Elm:
+# To update Elm
 
 Modify revision in ./update.sh and run it
 
-# Notes about the build process:
+# Notes about the build process
 
 The elm binary embeds a piece of pre-compiled elm code, used by 'elm reactor'.
 This means that the build process for 'elm' effectively executes 'elm make'.

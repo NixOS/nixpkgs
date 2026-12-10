@@ -280,7 +280,7 @@ Add the following to your `mkDerivation` invocation.
 { depsBuildBuild = [ buildPackages.stdenv.cc ]; }
 ```
 
-#### My package's testsuite needs to run host platform code. {#cross-testsuite-runs-host-code}
+#### My package's testsuite needs to run host platform code {#cross-testsuite-runs-host-code}
 
 Add the following to your `mkDerivation` invocation.
 
@@ -288,7 +288,7 @@ Add the following to your `mkDerivation` invocation.
 { doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform; }
 ```
 
-#### Package using Meson needs to run binaries for the host platform during build. {#cross-meson-runs-host-code}
+#### Package using Meson needs to run binaries for the host platform during build {#cross-meson-runs-host-code}
 
 Add `mesonEmulatorHook` to `nativeBuildInputs` conditionally on if the target binaries can be executed.
 
@@ -307,7 +307,7 @@ Example of an error which this fixes.
 
 `[Errno 8] Exec format error: './gdk3-scan'`
 
-#### Using `-static` outside a `isStatic` platform. {#cross-static-on-non-static-platform}
+#### Using `-static` outside a `isStatic` platform {#cross-static-on-non-static-platform}
 
 Add `stdenv.cc.libc.static` (static output of glibc) to `buildInputs` conditionally on if `hostPlatform` uses `glibc`.
 
