@@ -4,17 +4,16 @@
   litellm,
   uv-build,
   psycopg,
-  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "litellm-proxy-extras";
-  version = "0.4.110";
+  version = "0.4.123";
   pyproject = true;
 
   inherit (litellm) src;
 
-  sourceRoot = "${finalAttrs.src.name}/litellm-proxy-extras";
+  sourceRoot = "${finalAttrs.src.name}/litellm/proxy-extras";
 
   postPatch = ''
     substituteInPlace pyproject.toml \
@@ -30,7 +29,9 @@ buildPythonPackage (finalAttrs: {
 
   pythonRemoveDeps = [ "psycopg-binary" ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  # the tests import the surrounding litellm package, which is not part of this
+  # derivation's inputs; they are not runnable here
+  doCheck = false;
 
   pythonImportsCheck = [ "litellm_proxy_extras" ];
 
