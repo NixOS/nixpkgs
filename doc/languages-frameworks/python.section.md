@@ -478,7 +478,7 @@ This means that a shell hook setting up something like a `$REPO_ROOT` variable c
 As an implementation detail, the [PEP-518](https://peps.python.org/pep-0518/) `build-system` specified won't be used, but instead the editable package will be built using [hatchling](https://pypi.org/project/hatchling/).
 The `build-system`'s provided will instead become runtime dependencies of the editable package.
 
-Note that overriding packages deeper in the dependency graph _can_ work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
+Note that overriding packages deeper in the dependency graph *can* work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
 
 ```nix
 {
@@ -2057,7 +2057,7 @@ The following rules are desired to be respected:
 - Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters.
   If certain tests fail they can be disabled individually.
   Try to avoid disabling the tests altogether.
-  In any case, when you disable tests, leave a comment explaining not only _what_ the failure is but _why_ the test failure can be ignored for safe distribution with nixpkgs.
+  In any case, when you disable tests, leave a comment explaining not only *what* the failure is but *why* the test failure can be ignored for safe distribution with nixpkgs.
 - `pythonImportsCheck` is set.
   This is still a good smoke test even if `pytestCheckHook` is set.
 - `meta.platforms` takes the default value in many cases.

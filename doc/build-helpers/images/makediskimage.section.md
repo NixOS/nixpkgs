@@ -1,6 +1,6 @@
 # `<nixpkgs/nixos/lib/make-disk-image.nix>` {#sec-make-disk-image}
 
-`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk images_ in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
+`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create *disk images* in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
 
 This function can create images in two ways:
 

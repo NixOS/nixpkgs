@@ -32,7 +32,7 @@ Note that no user namespace is created, which means that you won't be able to ru
 : Specifies a set of arguments to run inside the container.
   Any packages referenced by `args` will be made available inside the container.
 
-`mounts` (Attribute Set; _optional_)
+`mounts` (Attribute Set; *optional*)
 
 : Would specify additional mounts that the runtime must make available to the container.
 
@@ -44,13 +44,13 @@ Note that no user namespace is created, which means that you won't be able to ru
   `buildContainer` includes a minimal set of necessary filesystems to be mounted into the container, and this set can't be changed with the `mounts` attribute.
   :::
 
-  _Default value:_ `{}`.
+  *Default value:* `{}`.
 
-`readonly` (Boolean; _optional_)
+`readonly` (Boolean; *optional*)
 
 : If `true`, sets the container's root filesystem as read-only.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
 `os` **DEPRECATED**
 
@@ -58,7 +58,7 @@ Note that no user namespace is created, which means that you won't be able to ru
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
 
-  _Default value:_ `"linux"`.
+  *Default value:* `"linux"`.
 
 `arch` **DEPRECATED**
 
@@ -66,7 +66,7 @@ Note that no user namespace is created, which means that you won't be able to ru
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
 
-  _Default value:_ `x86_64`.
+  *Default value:* `x86_64`.
 
 ### Examples {#ssec-pkgs-ociTools-buildContainer-examples}
 

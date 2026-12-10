@@ -18,7 +18,7 @@ Let `$major` be the new major version number, e.g. `5.10`.
 3. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major` from the top of the Nixpkgs tree.
 4. Add a top-level attribute in `pkgs/top-level/all-packages.nix` for the new major version.
 5. Change the `qt5` top-level attribute to point to the new major version.
-6. If the previous major version is _not_ a long-term support release, remove it from Nixpkgs.
+6. If the previous major version is *not* a long-term support release, remove it from Nixpkgs.
 
 See below if it is necessary to update any patches.
 

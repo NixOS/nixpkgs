@@ -10,7 +10,7 @@ This generally involves extracting the extension to `~/.local/share/krita/pykrit
 
 Binary plugins are Dynamically Linked Libraries to be loaded by Krita.
 
-_Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default._
+*Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default.*
 
 ### Installing binary plugins {#krita-install-binary-plugins}
 

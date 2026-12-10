@@ -33,7 +33,7 @@ See the [Modular Services chapter] in the manual [[source]](../../doc/manual/dev
   Not great, but
   - they have different meanings
     1. These are system-provided modules, provided by the configuration manager
-    2. `systemd/system` configures SystemD _system units_.
+    2. `systemd/system` configures SystemD *system units*.
   - This reserves `modules/service` for actual service modules, at least until those are lifted out of NixOS, potentially
 
 ## Configuration Data (`configData`) Design

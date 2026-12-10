@@ -85,7 +85,7 @@ e.g., for `build_runner`:
 packageRun build_runner build
 ```
 
-Do _not_ use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
+Do *not* use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
 
 ### Usage with nix-shell {#ssec-dart-applications-nix-shell}
 

@@ -90,7 +90,7 @@ If the package needs environment variables to be set to successfully run the tes
 
 ### Installing Octave Packages {#sssec-installing-octave-packages}
 
-By default, the `buildOctavePackage` function does _not_ install the requested package into Octave for use.
+By default, the `buildOctavePackage` function does *not* install the requested package into Octave for use.
 The function will only build the requested package.
 This is due to Octave maintaining a text-based database about which packages are installed where.
 To this end, when all the requested packages have been built, the Octave package and all its add-on packages are put together into an environment, similar to Python.

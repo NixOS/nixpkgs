@@ -16,7 +16,7 @@ Please note that the current convention in NixOS is to only keep actively mainta
 This means that a non-longterm kernel will be removed after it's abandoned by the kernel developers, even on stable NixOS versions.
 If you pin your kernel onto a non-longterm version, expect your evaluation to fail as soon as the version is out of maintenance.
 
-A kernel will be removed from nixpkgs when the first batch of stable kernels _after_ the final release is published.
+A kernel will be removed from nixpkgs when the first batch of stable kernels *after* the final release is published.
 E.g. when 6.15.11 is the final release of the 6.15 series and is released together with 6.16.3 and 6.12.43, it will be removed on the release of 6.16.4 and 6.12.44.
 Custom kernel variants such as linux-hardened are also affected by this.
 

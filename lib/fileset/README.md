@@ -173,7 +173,7 @@ Meanwhile `intersection ./foo ./bar` returns the empty file set without a base p
 Arguments:
 
 - Alternative: Use the common prefix of all base paths as the resulting base path
-  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files _could_ be in the file set.
+  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files *could* be in the file set.
     It should be as long as possible.
     All files contained in `intersection ./foo ./foo/bar` will be under `./foo/bar` (never just under `./foo`), and `intersection ./foo ./bar` will never contain any files (never under `./.`).
     This would lead to `toSource` having to unexpectedly throw errors for cases such as `toSource { root = ./foo; fileset = intersect ./foo base; }`, where `base` may be `./bar` or `./.`.
@@ -181,14 +181,14 @@ Arguments:
 
 ### Empty directories
 
-File sets can only represent a _set_ of local files.
+File sets can only represent a *set* of local files.
 Directories on their own are not representable.
 
 Arguments:
 
 - (+) There does not seem to be a sensible set of combinators when directories can be represented on their own.
   Here's some possibilities:
-  - `./.` represents the files in `./.` _and_ the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
+  - `./.` represents the files in `./.` *and* the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
 
     In that case, what should `fileFilter (file: false) ./.` return?
     It could return the entire directory structure unchanged, but with all files removed, which would not be what one would expect.
@@ -197,7 +197,7 @@ Arguments:
     What should the behavior be if `./foo` itself is excluded but all of its contents are included?
     It leads to having to define when directories are recursed into, but then we're effectively back at how the `builtins.path`-based filters work.
 
-  - `./.` represents all files in `./.` _and_ the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
+  - `./.` represents all files in `./.` *and* the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
 
     In that case, `intersection ./. ./foo` should only include files and no directories themselves, since `./.` includes only `./.` as a directory, and same for `./foo`, so there's no overlap in directories.
     But intuitively this operation should result in the same as `./foo` – everything else is just confusing.

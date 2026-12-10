@@ -12,7 +12,7 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the 
 
 ## Inputs {#sec-pkgs-mkProtonBinDerivation-inputs}
 
-`variants` (Attribute set; _required_)
+`variants` (Attribute set; *required*)
 
 : The release for each supported system, as an attribute set mapping a system to `{ src; toolName; }`:
 
@@ -24,21 +24,21 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the 
 
   `meta.platforms` defaults to the systems listed in `variants`.
 
-`steamDisplayName` (String; _optional_)
+`steamDisplayName` (String; *optional*)
 
 : The name shown in Steam.
   Can be changed with `overrideAttrs`, which is useful to install several versions of a tool side by side.
 
-  _Default value:_ `pname`.
+  *Default value:* `pname`.
 
-`userSettings` (Attribute set of strings; _optional_)
+`userSettings` (Attribute set of strings; *optional*)
 
 : Environment variables written to the tool's `user_settings.py`, which Proton applies to every game run with it.
   Variables already set in the environment, for example in a game's launch options, take precedence.
   Only has an effect on tools that ship a `proton` script.
   Can be changed with `overrideAttrs`.
 
-  _Default value:_ `{ }`, which writes no `user_settings.py`.
+  *Default value:* `{ }`, which writes no `user_settings.py`.
 
 ## Update script {#sec-pkgs-mkProtonBinDerivation-update-script}
 

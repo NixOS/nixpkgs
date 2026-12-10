@@ -37,7 +37,7 @@ ibus-engines.typing-booster.override {
 }
 ```
 
-_Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`._
+*Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`.*
 
 ## Built-in emoji picker {#sec-ibus-typing-booster-emoji-picker}
 

@@ -860,7 +860,7 @@ Unfortunately `buildRustCrate` does not support common `nix-shell` operations di
 Using the example `hello` project above, we want to do the following:
 
 - Have access to `cargo` and `rustc`
-- Have the `openssl` library available to a crate through it's _normal_ compilation mechanism (`pkg-config`).
+- Have the `openssl` library available to a crate through it's *normal* compilation mechanism (`pkg-config`).
 
 A typical `shell.nix` might look like:
 

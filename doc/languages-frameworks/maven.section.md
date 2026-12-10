@@ -318,7 +318,7 @@ with pkgs;
 (buildMaven ./project-info.json).repo
 ```
 
-The benefit over the _double invocation_ as we will see below, is that the _/nix/store_ entry is a _linkFarm_ of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
+The benefit over the *double invocation* as we will see below, is that the */nix/store* entry is a *linkFarm* of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
 
 ```bash
 ❯ tree $(nix-build --no-out-link build-maven-repository.nix) | head
@@ -339,7 +339,7 @@ The benefit over the _double invocation_ as we will see below, is that the _/nix
 This pattern is the simplest but may cause unnecessary rebuilds due to the output hash changing.
 :::
 
-The double invocation is a _simple_ way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
+The double invocation is a *simple* way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
 
 It treats the entire Maven repository as a single source to be downloaded, relying on Maven's dependency resolution to satisfy the output hash.
 This is similar to fetchers like `fetchgit`, except it has to run a Maven build to determine what to download.
@@ -412,7 +412,7 @@ Some additional files are deleted that would cause the output hash to change pot
 │       │   ├── classworlds-1.1.jar
 ```
 
-If your package uses _SNAPSHOT_ dependencies or _version ranges_; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
+If your package uses *SNAPSHOT* dependencies or *version ranges*; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
 Hence this method is less recommended than using `buildMaven`.
 
 ### Building a JAR {#building-a-jar}
@@ -456,7 +456,7 @@ stdenv.mkDerivation (finalAttrs: {
 ```
 
 ::: {.tip}
-We place the library in `$out/share/java` since JDK package has a _stdenv setup hook_ that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
+We place the library in `$out/share/java` since JDK package has a *stdenv setup hook* that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
 :::
 
 ```bash
@@ -477,16 +477,16 @@ You need to use it with `java -jar $out/share/java/output.jar` and make sure to 
 
 The following explains how to use `makeWrapper` to make the derivation produce an executable that will run the JAR file you created.
 
-We will use the same repository we built above (either _double invocation_ or _buildMaven_) to setup a CLASSPATH for our JAR.
+We will use the same repository we built above (either *double invocation* or *buildMaven*) to setup a CLASSPATH for our JAR.
 
 The following two methods are more suited to Nix then building an [UberJar](https://imagej.net/Uber-JAR) which may be the more traditional approach.
 
 #### CLASSPATH {#classpath}
 
-This method is ideal if you are providing a derivation for _nixpkgs_ and don't want to patch the project's `pom.xml`.
+This method is ideal if you are providing a derivation for *nixpkgs* and don't want to patch the project's `pom.xml`.
 
 We will read the Maven repository and flatten it to a single list.
-This list will then be concatenated with the _CLASSPATH_ separator to create the full classpath.
+This list will then be concatenated with the *CLASSPATH* separator to create the full classpath.
 
 We make sure to provide this classpath to the `makeWrapper`.
 
@@ -567,7 +567,7 @@ Augment the `pom.xml` to create a JAR with the following manifest:
 ```
 
 The above plugin instructs the JAR to look for the necessary dependencies in the `lib/` relative folder.
-The layout of the folder is also in the _maven repository_ style.
+The layout of the folder is also in the *maven repository* style.
 
 ```bash
 ❯ unzip -q -c $(nix-build --no-out-link runnable-jar.nix)/share/java/maven-demo-1.0.jar META-INF/MANIFEST.MF

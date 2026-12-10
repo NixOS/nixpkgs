@@ -18,9 +18,9 @@ Third, it will describe the internal infrastructure supporting cross-compilation
 ### Platform parameters {#ssec-cross-platform-parameters}
 
 Nixpkgs follows the [conventions of GNU autoconf](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html).
-We distinguish between 3 types of platforms when building a derivation: _build_, _host_, and _target_.
-In summary, _build_ is the platform on which a package is being built, _host_ is the platform on which it will run.
-The third attribute, _target_, is relevant only for certain specific compilers and build tools.
+We distinguish between 3 types of platforms when building a derivation: *build*, *host*, and *target*.
+In summary, *build* is the platform on which a package is being built, *host* is the platform on which it will run.
+The third attribute, *target*, is relevant only for certain specific compilers and build tools.
 
 In Nixpkgs, these three platforms are defined as attribute sets under the names `buildPlatform`, `hostPlatform`, and `targetPlatform`.
 They are always defined as attributes in the standard environment.
@@ -356,7 +356,7 @@ Issue [\#34274](https://github.com/NixOS/nixpkgs/issues/34274) tracks this incon
 While one is free to pass both parameters in full, there's a lot of logic to fill in missing fields.
 As discussed in the previous section, only one of `system`, `config`, and `parsed` is needed to infer the other two.
 Additionally, `libc` will be inferred from `parse`.
-Finally, `localSystem.system` is also _impurely_ inferred based on the platform evaluation occurs.
+Finally, `localSystem.system` is also *impurely* inferred based on the platform evaluation occurs.
 This means it is often not necessary to pass `localSystem` at all, as in the command-line example in the previous paragraph.
 
 ::: {.note}
@@ -403,7 +403,7 @@ That is, use `buildPackages` where any of `pkgsBuild*` would do, and `targetPack
 But before that, there was just `pkgs`, even though both `buildInputs` and `nativeBuildInputs` existed.
 (Cross barely worked, and those were implemented with some hacks on `mkDerivation` to override dependencies.)
 What this means is the vast majority of packages do not use any explicit package set to populate their dependencies, just using whatever `callPackage` gives them even if they do correctly sort their dependencies into the multiple lists described above.
-And indeed, asking that users both sort their dependencies, _and_ take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
+And indeed, asking that users both sort their dependencies, *and* take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
 
 To make this work, we "splice" together the six `pkgs<theirHost><theirTarget>` package sets and have `callPackage` actually take its arguments from that.
 This is currently implemented in `pkgs/top-level/splice.nix`.

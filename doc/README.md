@@ -249,11 +249,11 @@ Checklist:
   Metavariables are placeholders where users may write arbitrary expressions.
   This includes positional arguments.
 - Attribute names are regular code spans: ``` `attr1` ```.
-  These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
-- _optional_ attributes have a _`Default:`_ if it's easily described as a value.
-- _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
+  These identifiers can *not* be picked freely by users, so they are *not* metavariables.
+- *optional* attributes have a *`Default:`* if it's easily described as a value.
+- *optional* attributes have a *`Default behavior:`* if it's not easily described using a value.
 - Nix types aren't in code spans, because they are not code
-- Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
+- Nix types are capitalized, to distinguish them from the camelCase Module System types, which *are* code and behave like functions.
 
 ## Syntax
 

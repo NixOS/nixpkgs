@@ -191,41 +191,41 @@ Additional attributes that are understood by `buildFactorApplication`:
 
 : A build description similar to `stdenv.mkDerivation` with the following attributes:
 
-  `vocabName` (String; _optional_)
+  `vocabName` (String; *optional*)
 
   : is the path to the vocabulary to be deployed relative to the source root.
     So, directory `foo/` from the example above could be `extra/deep/down/foo`.
     Use this to maintain Factor's vocabulary hierarchy and distribute the same source tree as a stand-alone application and as a library in the Factor development environment via the `extraVocabs` attribute.
 
-  `binName` (String; _optional_)
+  `binName` (String; *optional*)
 
   : is the name of the resulting binary in `/bin/`.
     It defaults to the last directory component in `vocabName`.
     It is also added as the `meta.mainProgram` attribute to facilitate `nix run`.
 
-  `enableUI` (Boolean; _optional_)
+  `enableUI` (Boolean; *optional*)
 
   : is `false` by default.
     Set this to `true` when you ship a graphical application.
 
-  `extraLibs` (List; _optional_)
+  `extraLibs` (List; *optional*)
 
   : adds additional libraries as runtime dependencies.
     Defaults to `[]` and is concatenated with `runtimeLibs` from the used factor-lang package.
     Use `factor-minimal` to minimize the closure of runtime libraries.
 
-  `extraPaths` (List; _optional_)
+  `extraPaths` (List; *optional*)
 
   : adds additional binaries to the runtime PATH environment variable (without adding their libraries, as well).
     Defaults to `[]` and is concatenated with `defaultBins` and `binPackages` from the used factor-lang package.
     Use `factor-minimal` to minimize the closure of runtime libraries.
 
-  `deployScriptText` (String; _optional_)
+  `deployScriptText` (String; *optional*)
 
   : is the actual deploy Factor file that is executed to deploy the application.
     You can change it if you need to perform additional computation during deployment.
 
-  `factor-lang` (Package; _optional_)
+  `factor-lang` (Package; *optional*)
 
   : overrides the Factor package to use to deploy this application, which also affects the default library bindings and programs in the runtime PATH.
     It defaults to `factor-lang` when `enableUI` is turned on and `factor-no-gui` when it is turned off.

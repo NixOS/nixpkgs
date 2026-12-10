@@ -103,7 +103,7 @@ To add a package to Nixpkgs:
    For more detailed information, see [here](./by-name/README.md).
 
 3. Create a `package.nix` file in the package directory, containing a Nix expression — a piece of code that describes how to build the package.
-   In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
+   In this case, it should be a *function* that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
 
    ```ShellSession
    $ emacs pkgs/by-name/so/some-package/package.nix
@@ -213,7 +213,7 @@ More sophisticated prefixes are also possible:
 When opening a PR with multiple commits, CI creates a single build job for all detected packages.
 If `passthru.tests` attributes are available, these will be built as well.
 
-If the title of the _PR_ begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
+If the title of the *PR* begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
 Other than that, PR titles have meaning only for humans.
 It is recommended to keep the PR title in sync with the commit title, to make it easier to find.
 For PRs with multiple commits, the PR title should be a general summary of these commits.
@@ -232,37 +232,37 @@ The new `pkgs/by-name` directory ([docs](./by-name/README.md)) should be preferr
 The category hierarchy may still be used for packages that should be imported using an alternate `callPackage`, such as `python3Packages.callPackage` or `libsForQt5.callPackage`.
 
 If that is the case for a new package, here are some rules for picking the right category.
-Many packages fall under several categories; what matters is the _primary_ purpose of a package.
+Many packages fall under several categories; what matters is the *primary* purpose of a package.
 For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
 
 <details>
 <summary>Categories</summary>
 
-**If it's used to support _software development_:**
+**If it's used to support *software development*:**
 
-- **If it's a _library_ used by other packages:**
+- **If it's a *library* used by other packages:**
 
   - `development/libraries` (e.g. `libxml2`)
 
-- **If it's a _compiler_:**
+- **If it's a *compiler*:**
 
   - `development/compilers` (e.g. `gcc`)
 
-- **If it's an _interpreter_:**
+- **If it's an *interpreter*:**
 
   - `development/interpreters` (e.g. `guile`)
 
-- **If it's a (set of) development _tool(s)_:**
+- **If it's a (set of) development *tool(s)*:**
 
-  - **If it's a _parser generator_ (including lexers):**
+  - **If it's a *parser generator* (including lexers):**
 
     - `development/tools/parsing` (e.g. `bison`, `flex`)
 
-  - **If it's a _build manager_:**
+  - **If it's a *build manager*:**
 
     - `development/tools/build-managers` (e.g. `gnumake`)
 
-  - **If it's a _language server_:**
+  - **If it's a *language server*:**
 
     - `development/tools/language-servers` (e.g. `ccls` or `nil`)
 
@@ -274,27 +274,27 @@ For example, the `libxml2` package builds both a library and some tools; but it'
 
   - `development/misc`
 
-**If it's a (set of) _tool(s)_:**
+**If it's a (set of) *tool(s)*:**
 
 (A tool is a relatively small program, especially one intended to be used non-interactively.)
 
-- **If it's for _networking_:**
+- **If it's for *networking*:**
 
   - `tools/networking` (e.g. `wget`)
 
-- **If it's for _text processing_:**
+- **If it's for *text processing*:**
 
   - `tools/text` (e.g. `diffutils`)
 
-- **If it's a _system utility_, i.e., something related or essential to the operation of a system:**
+- **If it's a *system utility*, i.e., something related or essential to the operation of a system:**
 
   - `tools/system` (e.g. `cron`)
 
-- **If it's an _archiver_ (which may include a compression function):**
+- **If it's an *archiver* (which may include a compression function):**
 
   - `tools/archivers` (e.g. `zip`, `tar`)
 
-- **If it's a _compression_ program:**
+- **If it's a *compression* program:**
 
   - `tools/compression` (e.g. `gzip`, `bzip2`)
 
@@ -306,11 +306,11 @@ For example, the `libxml2` package builds both a library and some tools; but it'
 
   - `tools/misc`
 
-**If it's a _shell_:**
+**If it's a *shell*:**
 
 - `shells` (e.g. `bash`)
 
-**If it's a _server_:**
+**If it's a *server*:**
 
 - **If it's a web server:**
 
@@ -320,49 +320,49 @@ For example, the `libxml2` package builds both a library and some tools; but it'
 
   - `servers/misc`
 
-**If it's a _desktop environment_:**
+**If it's a *desktop environment*:**
 
 - `desktops` (e.g. `kde`, `gnome`, `enlightenment`)
 
-**If it's a _window manager_:**
+**If it's a *window manager*:**
 
 - `applications/window-managers` (e.g. `awesome`, `stumpwm`)
 
-**If it's an _application_:**
+**If it's an *application*:**
 
 A (typically large) program with a distinct user interface, primarily used interactively.
 
-- **If it's a _version management system_:**
+- **If it's a *version management system*:**
 
   - `applications/version-management` (e.g. `subversion`)
 
-- **If it's a _terminal emulator_:**
+- **If it's a *terminal emulator*:**
 
   - `applications/terminal-emulators` (e.g. `alacritty` or `rxvt`)
 
-- **If it's a _file manager_:**
+- **If it's a *file manager*:**
 
   - `applications/file-managers` (e.g. `mc` or `ranger` or `pcmanfm`)
 
-- **If it's for _video playback / editing_:**
+- **If it's for *video playback / editing*:**
 
   - `applications/video` (e.g. `vlc`)
 
-- **If it's for _graphics viewing / editing_:**
+- **If it's for *graphics viewing / editing*:**
 
   - `applications/graphics` (e.g. `gimp`)
 
-- **If it's for _networking_:**
+- **If it's for *networking*:**
 
-  - **If it's a _mailreader_:**
+  - **If it's a *mailreader*:**
 
     - `applications/networking/mailreaders` (e.g. `thunderbird`)
 
-  - **If it's a _newsreader_:**
+  - **If it's a *newsreader*:**
 
     - `applications/networking/newsreaders` (e.g. `pan`)
 
-  - **If it's a _web browser_:**
+  - **If it's a *web browser*:**
 
     - `applications/networking/browsers` (e.g. `firefox`)
 
@@ -374,33 +374,33 @@ A (typically large) program with a distinct user interface, primarily used inter
 
   - `applications/misc`
 
-**If it's _data_ (i.e., does not have a straight-forward executable semantics):**
+**If it's *data* (i.e., does not have a straight-forward executable semantics):**
 
-- **If it's a _font_:**
+- **If it's a *font*:**
 
   - `data/fonts`
 
-- **If it's an _icon theme_:**
+- **If it's an *icon theme*:**
 
   - `data/icons`
 
-- **If it's related to _SGML/XML processing_:**
+- **If it's related to *SGML/XML processing*:**
 
-  - **If it's an _XML DTD_:**
+  - **If it's an *XML DTD*:**
 
     - `data/sgml+xml/schemas/xml-dtd` (e.g. `docbook`)
 
-  - **If it's an _XSLT stylesheet_:**
+  - **If it's an *XSLT stylesheet*:**
 
     (Okay, these are executable...)
 
     - `data/sgml+xml/stylesheets/xslt` (e.g. `docbook-xsl`)
 
-- **If it's a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
+- **If it's a *theme* for a *desktop environment*, a *window manager* or a *display manager*:**
 
   - `data/themes`
 
-**If it's a _game_:**
+**If it's a *game*:**
 
 - `games`
 
@@ -412,8 +412,8 @@ A (typically large) program with a distinct user interface, primarily used inter
 
 # Conventions
 
-The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_, and _optional_ in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
-Only _emphasized_ words are to be interpreted in this way.
+The key words *must*, *must not*, *required*, *shall*, *shall not*, *should*, *should not*, *recommended*, *may*, and *optional* in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
+Only *emphasized* words are to be interpreted in this way.
 
 ## Package naming
 
@@ -433,28 +433,28 @@ Follow these guidelines:
 
 - For the `pname` attribute:
 
-  - It _should_ be identical to the upstream package name.
+  - It *should* be identical to the upstream package name.
 
-  - It _must not_ contain uppercase letters.
+  - It *must not* contain uppercase letters.
 
     Example: Use `"mplayer"` instead of `"MPlayer"`
 
 - For the package attribute name:
 
-  - It _must_ be a valid identifier in Nix.
+  - It *must* be a valid identifier in Nix.
 
-  - If the `pname` starts with a digit, the attribute name _should_ be prefixed with an underscore.
-    Otherwise the attribute name _should not_ be prefixed with an underscore.
+  - If the `pname` starts with a digit, the attribute name *should* be prefixed with an underscore.
+    Otherwise the attribute name *should not* be prefixed with an underscore.
 
     Example: The corresponding attribute name for `0ad` should be `_0ad`.
 
-  - New attribute names _should_ be the same as the value in `pname`.
+  - New attribute names *should* be the same as the value in `pname`.
 
-    Hyphenated names _should not_ be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
+    Hyphenated names *should not* be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
     This was done historically, but is not necessary any more.
     [The Nix language allows dashes in identifiers since 2012](https://github.com/NixOS/nix/commit/95c74eae269b2b9e4bc514581b5caa1d80b54acc).
 
-  - If there are multiple versions of a package, this _should_ be reflected in the attribute names in `all-packages.nix`.
+  - If there are multiple versions of a package, this *should* be reflected in the attribute names in `all-packages.nix`.
 
     Example: `json-c_0_9` and `json-c_0_11`
 
@@ -469,13 +469,13 @@ Follow these guidelines:
 
 These are the guidelines for the `version` attribute of a package:
 
-- It _must_ start with a digit.
+- It *must* start with a digit.
   This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
 
   Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
 
-- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
-  The date _must_ be in `"YYYY-MM-DD"` format.
+- If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
+  The date *must* be in `"YYYY-MM-DD"` format.
 
   Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
 
@@ -615,15 +615,15 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
 > See [Versioning](#versioning) for details on package versioning.
 
 The following describes two ways to include the patch.
-Regardless of how the patch is included, you _must_ ensure its purpose is clear and obvious.
+Regardless of how the patch is included, you *must* ensure its purpose is clear and obvious.
 This enables other maintainers to more easily determine when old patches are no longer required.
-Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's _intention_.
-Additionally, it may sometimes be helpful to clarify _how_ it resolves the issue.
-For example: _"fix gcc14 build by adding missing include"_.
+Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's *intention*.
+Additionally, it may sometimes be helpful to clarify *how* it resolves the issue.
+For example: *"fix gcc14 build by adding missing include"*.
 
 ### Fetching patches
 
-In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere _should_ be retrieved using `fetchpatch2`:
+In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere *should* be retrieved using `fetchpatch2`:
 
 ```nix
 {
@@ -650,7 +650,7 @@ Patches referencing open pull requests will change when the PR is updated and co
 
 ### Vendoring patches
 
-In the following cases, a `.patch` file _should_ be added to Nixpkgs repository, instead of retrieved:
+In the following cases, a `.patch` file *should* be added to Nixpkgs repository, instead of retrieved:
 
 - solves problems unique to packaging in Nixpkgs
 - cannot be fetched easily
@@ -759,7 +759,7 @@ The following types of tests exist:
   They should be used to create simple integration tests for packages, but cannot test NixOS services, and some programs with graphical user interfaces may also be difficult to test with them.
 - The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
 
-Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
+Here in the nixpkgs manual we describe mostly *package tests*; for *module tests* head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
 
 ### Writing inline package tests
 

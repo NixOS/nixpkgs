@@ -1,4 +1,4 @@
-# Tests _for the testers_
+# Tests *for the testers*
 
     cd nixpkgs
     nix-build -A tests.testers
