@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     protobufc
   ];
 
+  strictDeps = true;
   enableParallelBuilding = true;
 
   # Prevent the install script from copying nsd.conf.sample into /etc/nsd.
