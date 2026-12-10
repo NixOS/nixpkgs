@@ -7,6 +7,7 @@
   installShellFiles,
   versionCheckHook,
   buildPackages,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
@@ -111,6 +112,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://apko.dev/";
