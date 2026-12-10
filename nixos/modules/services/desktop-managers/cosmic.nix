@@ -26,7 +26,6 @@ let
       cosmic-files
       config.services.displayManager.cosmic-greeter.package
       cosmic-idle
-      cosmic-initial-setup
       cosmic-launcher
       cosmic-notifications
       cosmic-osd
@@ -88,6 +87,7 @@ in
           alsa-utils
           cosmic-edit
           cosmic-icons
+          cosmic-initial-setup
           cosmic-monitor
           cosmic-player
           cosmic-randr

@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "zircolite";
-  version = "4.9.0";
+  version = "4.10.2";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "wagga40";
     repo = "Zircolite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-03vXExGRQLbcQLLBlG8OKocv3DFHd5xv8ZB2cYIfJfU=";
+    hash = "sha256-gJIWKXRx28v8/iZjfCLvEgRcGclQ5aQJ3njSljrauh8=";
   };
 
   __darwinAllowLocalNetworking = true;

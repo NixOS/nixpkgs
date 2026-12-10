@@ -2,13 +2,16 @@
   lib,
   stdenv,
   rustPlatform,
+  autoPatchelfHook,
   pkg-config,
   alsa-lib,
+  libpulseaudio,
   aws-lc,
   oniguruma,
   cacert,
   coreutils,
   gitMinimal,
+  python3,
 
   version,
   src,
@@ -21,42 +24,45 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/vibe/cli-rust";
 
-  cargoHash = "sha256-DQIkrj/grVTh/4K5iSgqGd9gcWfcPhRKFqigmdlHv4s=";
+  cargoHash = "sha256-RDXhp7Mgg6YT2OlPzLSqW0AhjM/JMqZRwvFqKwePG08=";
 
   nativeBuildInputs = [
     pkg-config
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Needed to build `coreaudio-sys` (pulled by `cpal`)
-    rustPlatform.bindgenHook
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    autoPatchelfHook
   ];
 
   buildInputs = [
     aws-lc
     oniguruma
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    alsa-lib
   ];
 
   env.RUSTONIG_SYSTEM_LIBONIG = true;
 
-  # Fake clipboard tools in the tests call `/bin/cat`, which is absent from the sandbox
+  # Fake tools in the tests call `/bin/cat` and `/bin/sleep`, which are absent from the sandbox
   postPatch = ''
     substituteInPlace \
       tests/isolated/clipboard_linux.rs \
       tests/isolated/clipboard_tmux.rs \
+      tests/isolated/tmux_keys_hint.rs \
       tests/isolated/tmux_mouse.rs \
       tests/isolated/tmux_mouse_hint.rs \
       --replace-fail \
         "/bin/cat" \
         "${lib.getExe' coreutils "cat"}"
+    substituteInPlace tests/isolated/shared_server_force.rs \
+      --replace-fail \
+        "/bin/sleep" \
+        "${lib.getExe' coreutils "sleep"}"
   '';
 
   nativeCheckInputs = [
     # reqwest (sentry) fails to build without CA certificates
     cacert
     gitMinimal
+    # Fake app-server backends in tests/isolated/program_resume.rs
+    python3
   ];
 
   # The `isolated` test target needs one process per test
@@ -97,6 +103,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoBuildFlags = [
     "--bin"
     "vibe-rs"
+  ];
+
+  # The vendored miniaudio (voice mode) dlopen()s ALSA or PulseAudio at runtime
+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
+    alsa-lib
+    libpulseaudio
   ];
 
   meta = {

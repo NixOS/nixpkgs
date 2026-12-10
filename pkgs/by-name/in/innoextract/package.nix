@@ -7,6 +7,7 @@
   boost188,
   xz,
   libiconv,
+  mold,
   withGog ? false,
   unar ? null,
   unstableGitUpdater,
@@ -37,7 +38,10 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     makeWrapper
+    mold
   ];
+
+  cmakeFlags = [ (lib.cmakeFeature "USE_LD" "mold") ];
 
   strictDeps = true;
 

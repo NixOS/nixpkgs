@@ -21,6 +21,7 @@
   libx11,
   libsm,
   libice,
+  directoryListingUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -176,6 +177,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     dbus-launch = "${dbus.lib}/bin/dbus-launch";
+
+    updateScript = directoryListingUpdater {
+      odd-unstable = true;
+    };
   };
 
   meta = {

@@ -17,6 +17,7 @@
   opentimelineio,
   frei0r,
   qtimageformats,
+  fetchpatch,
 }:
 mkKdeDerivation {
   pname = "kdenlive";
@@ -25,6 +26,13 @@ mkKdeDerivation {
     (replaceVars ./dependency-paths.patch {
       inherit mlt glaxnimate;
       ffmpeg = ffmpeg-full;
+    })
+
+    # Restore change from 26.08 that allows skipping qmllint
+    # FIXME: why did it disappear?
+    (fetchpatch {
+      url = "https://invent.kde.org/multimedia/kdenlive/-/commit/ef54398259f2af1d29095a798cab48ca4c52f141.diff";
+      hash = "sha256-/h7LfMBackdbWPNc10Baaa1gWg2LjnHfMwal26AVTtU=";
     })
   ];
 
