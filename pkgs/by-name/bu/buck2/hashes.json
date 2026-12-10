@@ -1,0 +1,20 @@
+{
+  "aarch64-darwin": {
+    "buck2": "sha256-S8XMu5u1NiORtQCXNeavsw9Zs7IkB92vWBm1ZtZ4+Tc=",
+    "rust-project": "sha256-TfEIqTpZUVmEaBxMW5H/D4ZozWenwqpmmSaHTzmogD8=",
+    "starlark_fmt": "sha256-bW4n3P2n/BaemOjiXEj1ZqHvJj6///V4OGMZkgf5QMM="
+  },
+  "aarch64-linux": {
+    "buck2": "sha256-Zaymrfrm1WZC6rWe7x9c1p8Ujo+L7y62AaCWNnR4Kh8=",
+    "rust-project": "sha256-5tFAHbDBNG3AKqxaRF/SkC29SDHkR969YDPpVjApDrA=",
+    "starlark_fmt": "sha256-bCKCCiMJHe4yQNr3aM4A2jSWMrne+qFdpov0vtRZvb8="
+  },
+  "x86_64-linux": {
+    "buck2": "sha256-vugRe3kLa/OfbJSuLE46EQXblAwv1O3i6GJLNKyw2Og=",
+    "rust-project": "sha256-5UVQi7nYj2FLQHhEEumv+YQEhpcDvL69XK9/LyEm48E=",
+    "starlark_fmt": "sha256-wu88gItm2nK+hbhopos9J8/W0/1z330UEIIuPA32T7g="
+  },
+  "version": "2026-12-01",
+  "preludeGit": "7547a6bb9c369e3bfb4cafc2b33be7e9b70a4506",
+  "preludeFod": "sha256-kclKvOFKhj/kjOD88peLn4CsJjwJpO8xDtWBo3rqBck="
+}
