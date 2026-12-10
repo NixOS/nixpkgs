@@ -8,6 +8,7 @@ let
     cmake
     fetchFromGitHub
     fetchzip
+    mimalloc
     srcOnly
     stdenv
     unzip
@@ -15,18 +16,26 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "wibo";
-  version = "0.6.14";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "decompals";
     repo = "wibo";
     rev = finalAttrs.version;
-    hash = "sha256-6YcraHBFWmm8TBfuFHbM9jGvUm9KvTOplJrFSTQkt70=";
+    hash = "sha256-PEqfvpS3p8Zooee7k59SN2UiSZWfITuB/VULIrfup4w=";
   };
 
   nativeBuildInputs = [
     cmake
     unzip
+  ];
+
+  buildInputs = [
+    mimalloc
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
   ];
 
   doCheck = false;

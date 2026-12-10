@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lorawan-connection";
-  version = "1.3.2";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "lorawan-connection";
     tag = finalAttrs.version;
-    hash = "sha256-Q3E0YEAf5169+URxVpeicObuY6CNuWnDMrg8F8oYKCw=";
+    hash = "sha256-NwEiguxm94IGjhCBfiJ/5ETJeWNI8+j9kty6+6kdSAQ=";
   };
 
   build-system = [ hatchling ];

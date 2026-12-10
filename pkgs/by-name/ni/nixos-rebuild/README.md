@@ -1,6 +1,6 @@
-# nixos-rebuild-ng
+# nixos-rebuild
 
-`nixos-rebuild-ng` is a command-line tool that builds and switches your NixOS
+`nixos-rebuild` is a command-line tool that builds and switches your NixOS
 system to a new configuration based on your `configuration.nix` and related Nix
 files.
 
@@ -9,7 +9,7 @@ files.
 Run:
 
 ```console
-nix-build -A nixos-rebuild-ng -A nixos-rebuild-ng.tests.linters
+nix-build -A nixos-rebuild -A nixos-rebuild.tests.linters
 ```
 
 The command above will build, run the unit tests and linters, and also check if
@@ -17,7 +17,7 @@ the code is formatted. However, sometimes it's more convenient to run just a few
 tests to debug, in this case you can run:
 
 ```console
-nix-shell -A nixos-rebuild-ng.devShell
+nix-shell -A nixos-rebuild.devShell
 ```
 
 The command above should automatically put you inside `src` directory, and you
