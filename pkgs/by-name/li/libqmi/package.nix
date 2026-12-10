@@ -23,6 +23,7 @@
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "mobile-broadband";
     repo = "libqmi";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
   };
 
@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   mesonFlags = [
-    "-Dudevdir=${placeholder "out"}/lib/udev"
+    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
     (lib.mesonBool "gtk_doc" withIntrospection)
     (lib.mesonBool "introspection" withIntrospection)
     (lib.mesonBool "man" withMan)
@@ -100,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
       build-aux/qmi-codegen/qmi-codegen
   '';
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
     description = "Modem protocol helper library";
@@ -112,5 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
       gpl2Plus
     ];
     changelog = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/blob/${finalAttrs.version}/NEWS";
+    pkgConfigModules = [ "qmi-glib" ];
   };
 })
