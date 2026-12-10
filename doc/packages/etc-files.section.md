@@ -7,7 +7,6 @@ This can cause non-reproducibility for code if they rely on these files being pr
 
 If [iana-etc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iana-etc.x86_64-linux) is part of your `buildInputs`, then it will set the environment variables `NIX_ETC_PROTOCOLS` and `NIX_ETC_SERVICES` to the corresponding files in the package through a setup hook.
 
-
 ```bash
 > nix-shell -p iana-etc
 

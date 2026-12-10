@@ -72,7 +72,6 @@ There are several ways to try compiling a package which has been marked as broke
     { allowBroken = true; }
     ```
 
-
 ## Installing packages on unsupported systems {#sec-allow-unsupported-system}
 
 There are also two ways to try compiling a package which has been marked as unsupported for the given system.
@@ -290,7 +289,6 @@ id-prefix: opt-
 list-id: configuration-variable-list
 source: ../config-options.json
 ```
-
 
 ## Declarative Package Management {#sec-declarative-package-management}
 

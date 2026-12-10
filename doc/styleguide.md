@@ -165,7 +165,6 @@ sudo nixos-rebuild switch
 
 ### Teach Nix through examples, not theory
 
-
 Users learn the NixOS module system by seeing patterns first.
 
 - Start with a working example

@@ -12,7 +12,6 @@ For the mandatory configuration settings these secrets will be generated automat
 
 The following configuration binds Akkoma to the Unix socket `/run/akkoma/socket`, expecting to be run behind a HTTP proxy on `fediverse.example.com`.
 
-
 ```nix
 {
   services.akkoma.enable = true;
@@ -192,7 +191,6 @@ The most valuable for typical users is the [`:mrf_simple`](https://docs.akkoma.d
 
 This configuration snippet provides an example on how these can be used.
 Choosing an adequate federation policy is not trivial and entails finding a balance between connectivity to the rest of the fediverse and providing a pleasant experience to the users of an instance.
-
 
 ```nix
 {

@@ -82,7 +82,6 @@ Build them with
 nix-build ../../../../.. -A tests.texlive --no-out-link
 ```
 
-
 ### Commit changes
 
 Commit the updated `tlpdb.nix` and `fixed-hashes.nix` to the repository with a message like

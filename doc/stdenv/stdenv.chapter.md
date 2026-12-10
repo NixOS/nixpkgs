@@ -383,7 +383,6 @@ This probably seems a bit obtuse, but so is the bash code that actually implemen
 `mapOffset(h, t, i) = offs`
 :    In a package X with a dependency on Y in a position with host offset `h` and target offset `t`, Y's transitive dependency Z in a position with offset `i` is mapped to offset `offs` in X.
 
-
 ::: {.example}
 # Truth table of `mapOffset(h, t, i)`
 

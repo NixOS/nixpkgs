@@ -36,4 +36,3 @@ Hydra job sets should also be updated using:
 cd <nixpkgs-src-root>
 pkgs/development/rocm-modules/release-attrPaths-gen.sh
 ```
-

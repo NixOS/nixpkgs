@@ -255,7 +255,6 @@ Checklist:
 - Nix types aren't in code spans, because they are not code
 - Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
 
-
 ## Syntax
 
 As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is written in [CommonMark](https://commonmark.org/) Markdown dialect.
@@ -297,7 +296,6 @@ If you **omit a link text** for a link pointing to a section, the text will be s
 For example `[](#chap-contributing)`.
 
 This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
-
 
 #### HTML
 

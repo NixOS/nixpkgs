@@ -108,7 +108,6 @@ Some branches also have a version component, which is either `unstable` or `YY.M
 This classification will then be used to skip certain jobs.
 This script can also be run locally to print basic test cases.
 
-
 [@NixOS/nixpkgs-maintainers]: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers
 [@NixOS/nixpkgs-committers]: https://github.com/orgs/NixOS/teams/nixpkgs-committers
 [@NixOS/nixpkgs-ci]: https://github.com/orgs/NixOS/teams/nixpkgs-ci

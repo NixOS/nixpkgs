@@ -9,7 +9,6 @@ It also comes with privacy friendly default logging settings.
 ## Configuration {#module-services-crab-hole-configuration}
 As an example config file using Cloudflare as DoT upstream, you can use this [crab-hole.toml](https://github.com/LuckyTurtleDev/crab-hole/blob/main/example-config.toml)
 
-
 The following is a basic nix config using UDP as a downstream and Cloudflare as upstream.
 
 ```nix

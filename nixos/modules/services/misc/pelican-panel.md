@@ -58,7 +58,6 @@ You can configure Caddy to serve via https by setting [](#opt-services.pelican-p
 
 All changes to `.env` will be stored in `/var/lib/pelican`, but it is recommended to configure everything through Nix where possible; make changes with [](#opt-services.pelican-panel.environment) or [](#opt-services.pelican-panel.secretEnvironmentFile).
 
-
 ## Reverse proxying {#module-pelican-panel-reverse-proxy}
 
 Currently, only Caddy is supported as the webserver.
@@ -132,4 +131,3 @@ The default is MariaDB, but can be changed by setting [](#opt-services.pelican-p
 ### Remote Database {#module-pelican-panel-database-remote-database}
 If you don't want to create the database locally, you can simply set [](#opt-services.pelican-panel.database.createLocally) to `false` and set the environments under [](#opt-services.pelican-panel.environment) accordingly.
 As there is no official documentation from the Pelican team, the database config definition may help, see [here](https://github.com/pelican/panel/blob/main/config/database.php).
-

@@ -3,7 +3,6 @@
 AMIs are regularly uploaded from Hydra.
 This automation lives in https://github.com/NixOS/amis
 
-
 ## How to upload an AMI for testing
 
 If you want to upload an AMI from changes in a local nixpkgs checkout.

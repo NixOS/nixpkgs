@@ -14,12 +14,10 @@ Names and values are case-sensitive.
 |------------------|-------------|
 | `nix:store_path` | A Nix store path for the given component. This property should be contextualized by additional properties that describe the production of the store path, such as those from the `nix:narinfo:` and `nix:fod` namespaces. |
 
-
 | Namespace     | Description |
 |---------------|-------------|
 | [`nix:narinfo`](#sec-interop.cylonedx-narinfo) | Namespace for properties that are specific to how a component is stored as a [Nix archive](https://nixos.org/manual/nix/stable/glossary#gloss-nar) (NAR) in a [binary cache](https://nixos.org/manual/nix/stable/glossary#gloss-binary-cache). |
 | [`nix:fod`](#sec-interop.cylonedx-fod) | Namespace for properties that describe a [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary#gloss-fixed-output-derivation). |
-
 
 ### `nix:narinfo` {#sec-interop.cylonedx-narinfo}
 
@@ -58,7 +56,6 @@ For example, the `fetchFromGitHub` is commonly used within Nixpkgs but should be
 | `nix:fod:rev`    | [Git rev](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefrevisionarevision), present when method is `"fetchgit"` |
 | `nix:fod:sha256` | FOD hash |
 | `nix:fod:url`    | URL to fetch |
-
 
 `nix:fod` properties may be extracted and evaluated to a derivation using code similar to the following, assuming a fictitious function `filterPropertiesToAttrs`:
 

@@ -5,7 +5,6 @@
 `pkgs.substitute` is a wrapper around [the `substitute` Bash function](#fun-substitute) in the standard environment.
 It replaces strings in `src` as specified by the `substitutions` argument.
 
-
 :::{.example #ex-pkgs-substitute}
 # Usage of `pkgs.substitute`
 

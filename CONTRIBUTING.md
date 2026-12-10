@@ -235,7 +235,6 @@ One example is, if the number of rebuilds caused is too large for the original t
 In the following example, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
 We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
 
-
 ```console
 # Rebase your commits onto the common merge base
 git rebase --onto upstream/staging... upstream/master
@@ -445,7 +444,6 @@ gitGraph
     checkout master
     merge staging-next type:HIGHLIGHT id:"manual (PR)"
 ```
-
 
 Here's an overview of the different branches:
 

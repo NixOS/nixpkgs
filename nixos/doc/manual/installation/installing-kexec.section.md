@@ -39,7 +39,6 @@ In case you want to describe your own system closure to kexec into, instead of t
 }
 ```
 
-
 ```ShellSession
 nix-build '<nixpkgs/nixos>' \
   --arg configuration ./configuration.nix

@@ -110,7 +110,6 @@ final: prev: {
 
 ### Temporary Lua environment with `nix-shell` {#temporary-lua-environment-with-nix-shell}
 
-
 There are two methods for loading a shell with Lua packages.
 The first and recommended method is to create an environment with `lua.buildEnv` or `lua.withPackages` and load that.
 E.g.
@@ -132,7 +131,6 @@ $ nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
 ```
 Again, it is possible to launch the interpreter from the shell.
 The Lua interpreter has the attribute `pkgs` which contains all Lua libraries for that specific interpreter.
-
 
 ## Developing with lua {#lua-developing}
 

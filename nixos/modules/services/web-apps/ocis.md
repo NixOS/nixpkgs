@@ -94,6 +94,5 @@ For this make use of [`services.ocis.environment`][mod-env] for non-sensitive va
 
 Configuration in [`services.ocis.environment`][mod-env] overrides those from [`services.ocis.environmentFile`][mod-envFile] and will have highest precedence
 
-
 [mod-env]: #opt-services.ocis.environment
 [mod-envFile]: #opt-services.ocis.environmentFile

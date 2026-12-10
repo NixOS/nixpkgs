@@ -15,7 +15,6 @@ Such a `machine-id(5)` can be set by writing it to `/etc/machine-id` or through 
 [UUIDv4]: https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random)
 [discourage]: https://github.com/NixOS/nixpkgs/pull/268995
 
-
 ## `/var/lib/systemd` {#sec-var-systemd}
 
 Moreover, `systemd` expects its state directory — `/var/lib/systemd` — to persist, for:
@@ -28,7 +27,6 @@ Moreover, `systemd` expects its state directory — `/var/lib/systemd` — to pe
 - possibly other things, this list is not meant to be exhaustive.
 
 In any case, making `/var/lib/systemd` persistent is recommended.
-
 
 ## `/var/log/journal/{machine-id}` {#sec-var-journal}
 

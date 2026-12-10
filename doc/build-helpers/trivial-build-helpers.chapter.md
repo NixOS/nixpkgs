@@ -110,7 +110,6 @@ runCommandWith
 
 :::
 
-
 ## `runCommand` and `runCommandCC` {#trivial-builder-runCommand}
 
 The function `runCommand` returns a derivation built using the specified command(s), in the `stdenvNoCC` environment.
@@ -143,7 +142,6 @@ While the type signature(s) differ from [`runCommandWith`], individual arguments
 
 `buildCommand` (String *or* [function from `finalAttrs`](#trivial-builder-finalAttrs))
 :   The command(s) run to build the derivation.
-
 
 ::: {.example #ex-runcommand-simple}
 # Invocation of `runCommand`
@@ -184,7 +182,6 @@ Likewise, `runCommandCC name derivationArgs buildCommand` is equivalent to
 runCommandWith { inherit name derivationArgs; } buildCommand
 ```
 :::
-
 
 ## Writing text files {#trivial-builder-text-writing}
 

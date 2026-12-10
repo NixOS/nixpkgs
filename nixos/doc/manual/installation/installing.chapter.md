@@ -247,7 +247,6 @@ Once complete, you can follow with
 #### Formatting {#sec-installation-manual-partitioning-formatting}
 []{#sec-installation-partitioning-formatting} <!-- legacy anchor -->
 
-
 ::: {.note}
 If you want to create LVM volumes, encrypted filesystem, or RAID devices, do it now before formatting.
 

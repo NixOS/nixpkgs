@@ -10,7 +10,6 @@ Pass them into `dependencies` for them to be available to Home Assistant.
 
 Out-of-tree components need to use Python packages from `home-assistant.python3Packages` as to not introduce conflicting package versions into the Python environment.
 
-
 **Example Boilerplate:**
 
 ```nix

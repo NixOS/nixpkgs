@@ -36,7 +36,6 @@ You can also omit `name` to customize Vim itself.
 See the [definition of `vimUtils.makeCustomizable`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/vim-utils.nix#L408)
 for all supported options.
 
-
 ## Managing plugins with Vim packages {#managing-plugins-with-vim-packages}
 
 To store your plugins in Vim packages (the native Vim plugin manager, see `:help packages`) the following example can be used:
@@ -61,7 +60,6 @@ vim-full.customize {
   };
 }
 ```
-
 
 The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.nix` to make it installable:
 
@@ -142,7 +140,6 @@ vim-full.customize {
 ```
 
 Note: this is not possible anymore for Neovim.
-
 
 ## Adding new plugins to nixpkgs {#adding-new-plugins-to-nixpkgs}
 
@@ -232,4 +229,3 @@ You can then reference the generated vim plugins via:
   myVimPlugins = pkgs.vimPlugins.extend ((pkgs.callPackage ./generated.nix { }));
 }
 ```
-

@@ -63,7 +63,6 @@ and the aliases
 - `pkgs.pypy3Packages` pointing to `pkgs.pypy310Packages`
 - `pkgs.pypyPackages` pointing to `pkgs.pypy2Packages`
 
-
 #### `buildPythonPackage` function {#buildpythonpackage-function}
 
 The `buildPythonPackage` function has its name binding in `pkgs/development/interpreters/python/python-packages-base.nix` and is implemented in `pkgs/development/interpreters/python/mk-python-derivation.nix` using setup hooks.
@@ -328,7 +327,6 @@ The following are of special interest for Python packages, either because these 
 - `optional-dependencies ? { }`: Optional feature flagged dependencies.
   Items listed in `extras_require` go here.
 
-
 ##### Overriding Python packages {#overriding-python-packages}
 
 The `buildPythonPackage` function has a `overridePythonAttrs` method that can be used to override the package.
@@ -554,7 +552,6 @@ with import <nixpkgs> { };
 will drop you into a shell where Python will have the specified packages in its path.
 
 ##### `python.buildEnv` arguments {#python.buildenv-arguments}
-
 
 - `extraLibs`: List of packages installed inside the environment.
 - `postBuild`: Shell command executed after the build of environment.

@@ -74,7 +74,6 @@ To obtain the hash, set `vendorHash = lib.fakeHash;` and run the build.
 Another way is to use `nix-prefetch` to obtain the hash.
 The following command gets the value of `vendorHash` for package `pet`:
 
-
 ```sh
 cd path/to/nixpkgs
 nix-prefetch -E "{ sha256 }: ((import ./. { }).my-package.overrideAttrs { vendorHash = sha256; }).goModules"
@@ -110,12 +109,10 @@ It may also be needed if the module targets language version 1.16 or earlier, si
 
 Defaults to `false`.
 
-
 ### `modPostBuild` {#var-go-modPostBuild}
 
 Shell commands to run after the build of the goModules executes `go mod vendor`, and before calculating fixed output derivation's `vendorHash`.
 Note that if you change this attribute, you need to update the `vendorHash` attribute.
-
 
 ### `modRoot` {#var-go-modRoot}
 
