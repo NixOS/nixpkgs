@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  nodejs_22,
+  nodejs,
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -10,7 +10,6 @@
   makeWrapper,
   copyDesktopItems,
   makeDesktopItem,
-  writableTmpDirAsHomeHook,
   nix-update-script,
 }:
 let
@@ -19,6 +18,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "picgo";
   version = "3.0.5";
+
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Molunerfinn";
@@ -35,17 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    nodejs_22
+    nodejs
     pnpm
     pnpmConfigHook
     makeWrapper
     copyDesktopItems
-    writableTmpDirAsHomeHook
   ];
-
-  env = {
-    NODE_ENV = "development";
-  };
 
   buildPhase = ''
     runHook preBuild
