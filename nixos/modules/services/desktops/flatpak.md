@@ -28,9 +28,9 @@ Then, you will need to add a repository, for example,
 [Flathub](https://github.com/flatpak/flatpak/wiki),
 either using the following commands:
 
-```ShellSession
-$ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-$ flatpak update
+```bash
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak update
 ```
 
 or by opening the
@@ -39,10 +39,10 @@ in GNOME Software.
 
 Finally, you can search and install programs:
 
-```ShellSession
-$ flatpak search bustle
-$ flatpak install flathub org.freedesktop.Bustle
-$ flatpak run org.freedesktop.Bustle
+```bash
+flatpak search bustle
+flatpak install flathub org.freedesktop.Bustle
+flatpak run org.freedesktop.Bustle
 ```
 
 Again, GNOME Software offers graphical interface for these tasks.

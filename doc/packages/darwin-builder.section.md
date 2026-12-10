@@ -24,8 +24,8 @@ extra-trusted-users = <your username goes here>
 
 To launch the remote builder, run the following flake:
 
-```ShellSession
-$ nix run nixpkgs#darwin.linux-builder
+```bash
+nix run nixpkgs#darwin.linux-builder
 ```
 
 That will prompt you to enter your `sudo` password:
@@ -76,8 +76,8 @@ Host linux-builder
 
 … and then restart your Nix daemon to apply the change:
 
-```ShellSession
-$ sudo launchctl kickstart -k system/org.nixos.nix-daemon
+```bash
+sudo launchctl kickstart -k system/org.nixos.nix-daemon
 ```
 
 Note that if the builder is running and you have created the above ssh conf file, you can ssh into the builder with `sudo ssh builder@linux-builder`.
@@ -88,8 +88,8 @@ Note that if the builder is running and you have created the above ssh conf file
 Instead of emulating x86_64, it exposes Rosetta to the guest, so `x86_64-linux` builds are translated rather than emulated, which is substantially faster.
 It requires an Apple silicon host (`aarch64-darwin`) running macOS 13 or newer, with Rosetta installed:
 
-```ShellSession
-$ softwareupdate --install-rosetta --agree-to-license
+```bash
+softwareupdate --install-rosetta --agree-to-license
 ```
 
 The builder refuses to start when Rosetta is missing, rather than silently dropping `x86_64-linux` support; set `virtualisation.vz.rosetta.enable = false` to run without it.
@@ -120,8 +120,8 @@ Set `virtualisation.vz.idleTimeout` to a number of seconds, or to `null` to keep
 
 The guest console goes to the macOS unified log by default; read it with:
 
-```ShellSession
-$ /usr/bin/log show --last 5m --predicate 'subsystem == "systems.applicative.vzvm"'
+```bash
+/usr/bin/log show --last 5m --predicate 'subsystem == "systems.applicative.vzvm"'
 ```
 
 The `virtualisation.vz.*` NixOS options configure the backend further, e.g. `virtualisation.vz.nestedVirtualization` gives the guest a working `/dev/kvm` for running NixOS integration tests on the builder (macOS 15+, M3 or newer).

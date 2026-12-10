@@ -85,11 +85,11 @@ You're encouraged to read [the `pkgs.linuxManualConfig` source code](https://git
 
 To edit the `.config` file for Linux X.Y from within Nix, proceed as follows:
 
-```ShellSession
-$ nix-shell '<nixpkgs>' -A linuxKernel.kernels.linux_X_Y.configEnv
-$ unpackPhase
-$ cd linux-*
-$ make nconfig
+```bash
+nix-shell '<nixpkgs>' -A linuxKernel.kernels.linux_X_Y.configEnv
+unpackPhase
+cd linux-*
+make nconfig
 ```
 
 ## Developing kernel modules {#sec-linux-kernel-developing-modules}
@@ -101,13 +101,13 @@ See the snippet below as an example.
 
 # Edit-compile-run loop when developing `mellanox` drivers
 
-```ShellSession
-$ nix-build '<nixpkgs>' -A linuxPackages.kernel.dev
-$ nix-shell '<nixpkgs>' -A linuxPackages.kernel
-$ unpackPhase
-$ cd linux-*
-$ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox modules
-# insmod ./drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
+```bash
+nix-build '<nixpkgs>' -A linuxPackages.kernel.dev
+nix-shell '<nixpkgs>' -A linuxPackages.kernel
+unpackPhase
+cd linux-*
+make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox modules
+sudo insmod ./drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
 ```
 
 :::
@@ -118,8 +118,8 @@ $ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox module
 
 Updating all kernels can be done with the following script:
 
-```ShellSession
-$ pkgs/os-specific/linux/kernel/update.sh
+```bash
+pkgs/os-specific/linux/kernel/update.sh
 ```
 
 The change gets submitted like this:

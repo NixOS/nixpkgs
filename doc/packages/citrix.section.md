@@ -36,9 +36,9 @@ Please note that this feature only works with at least `citrix_workspace_20_06_0
 To set this up, you first have to [download the `.cr` file from the Netscaler Gateway](https://its.uiowa.edu/support/article/102186).
 After that, you can configure the `selfservice` like this:
 
-```ShellSession
-$ storebrowse -C ~/Downloads/receiverconfig.cr
-$ selfservice
+```bash
+storebrowse -C ~/Downloads/receiverconfig.cr
+selfservice
 ```
 
 ## Custom certificates {#sec-citrix-custom-certs}

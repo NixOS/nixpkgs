@@ -93,8 +93,8 @@ To tell Agda to use a library we have some options:
 
 - Call `agda` with the library flag:
 
-  ```ShellSession
-  $ agda -l standard-library -i . MyFile.agda
+  ```bash
+  agda -l standard-library -i . MyFile.agda
   ```
 
 - Write a `my-library.agda-lib` file for the project you are working on which may look like:

@@ -26,9 +26,9 @@ Its index is [`nav.json`](./nav.json).
 
 Consider using the tooling in the documentation development environment.
 
-```ShellSession
-$ cd /path/to/nixpkgs/doc
-$ nix-shell
+```bash
+cd /path/to/nixpkgs/doc
+nix-shell
 ```
 
 ### Live preview
