@@ -50,6 +50,15 @@
   "module-services-netbird-relay-tls": [
     "index.html#module-services-netbird-relay-tls"
   ],
+  "module-services-opentodo": [
+    "index.html#module-services-opentodo"
+  ],
+  "module-services-opentodo-administration": [
+    "index.html#module-services-opentodo-administration"
+  ],
+  "module-services-opentodo-configuration": [
+    "index.html#module-services-opentodo-configuration"
+  ],
   "module-services-portmaster": [
     "index.html#module-services-portmaster"
   ],
