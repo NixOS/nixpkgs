@@ -14,14 +14,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "matrix-synapse";
-  version = "1.165.0";
+  version = "1.167.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "synapse";
     rev = "v${version}";
-    hash = "sha256-9ued/q+FbdXyf/P41Mx/JkKNrpyPSAvmGLydOn8F2ig=";
+    hash = "sha256-T8VxGB4sRgyBqidCXGJmQBFWgUzNuHHb4z9WAdUMTtA=";
   };
 
   patches = [
@@ -42,7 +42,7 @@ python3Packages.buildPythonApplication rec {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-zs6nvOvCh45GDyEIsqMn9PwqibjEx2f91sXqqmQVZRQ=";
+    hash = "sha256-y+wJCnLT1o8m0ZZvtEZcdMxXgTkXD6wHTeCPJPlDGUA=";
   };
 
   build-system =
