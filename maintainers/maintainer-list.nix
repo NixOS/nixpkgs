@@ -8097,6 +8097,11 @@
     name = "Louis Orleans";
     keys = [ { fingerprint = "llSOkL8Tn5+LOmWa4PDci+dQXZIRy11NSumDiFzNkAM"; } ];
   };
+  duhubz = {
+    github = "duhubz";
+    githubId = 225219368;
+    name = "Hubz";
+  };
   dukc = {
     email = "ajieskola@gmail.com";
     github = "dukc";
