@@ -113,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://www.ppsspp.org/";
+    changelog = "https://www.ppsspp.org/news/release-${finalAttrs.version}/";
     description = "HLE Playstation Portable emulator, written in C++";
     longDescription = ''
       PPSSPP is a PSP emulator, which means that it can run games and other
