@@ -2,6 +2,7 @@
   lib,
   gcc16Stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   pkg-config,
   libxkbcommon,
@@ -29,6 +30,19 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-P8pBEk0fKsYlWfYe/Qrt1ovGa5fPSFlqRPn2D3nMV6w=";
   };
+
+  patches = [
+    # Fix compatibility with hyprgraphics 0.8.0.
+    (fetchpatch {
+      name = "hyprgraphics-0.8.0-compatibility.patch";
+      url = "https://github.com/hyprwm/hyprlock/commit/5a8cc099d6aa.patch";
+      hash = "sha256-b8fm8sy6BbsDVKN4Wj+0koVS3et2J4e/UqMw8XKoPR8=";
+      includes = [
+        "src/defines.hpp"
+        "src/renderer/AsyncResourceManager.hpp"
+      ];
+    })
+  ];
 
   nativeBuildInputs = [
     cmake

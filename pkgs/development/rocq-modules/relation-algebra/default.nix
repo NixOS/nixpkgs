@@ -3,8 +3,6 @@
   mkRocqDerivation,
   rocq-core,
   stdlib,
-  aac-tactics,
-  mathcomp-boot,
   version ? null,
 }:
 
@@ -19,6 +17,7 @@ mkRocqDerivation {
     in
     with lib.versions;
     lib.switch rocq-core.rocq-version [
+      (case (isEq "9.3") "1.9.2")
       (case (isEq "9.2") "1.9.1")
       (case (isEq "9.2") "1.9.0")
       (case (range "9.0" "9.2") "1.8.1")
@@ -37,6 +36,7 @@ mkRocqDerivation {
 
   releaseRev = v: if lib.versions.range "1.7.6" "1.7.9" v then "v.${v}" else "v${v}";
 
+  release."1.9.2".hash = "sha256-CXkIQbXsfpnZ43GQ3THZkQcEkwMiTdzdqpdPnbNaj9M=";
   release."1.9.1".hash = "sha256-SnSEdPajAcIgUzL0VKERXg6i+Lg2yJbNQYoJGNyfVYE=";
   release."1.9.0".hash = "sha256-VxeyxOhvyZzvJss93IFsoU/k6QinpepFUdIf8PG4V9A=";
   release."1.8.1".hash = "sha256-pVeoPt8z1StOfFu5ALCAAxKHecxVNTn9dBXt+nL5d2s=";
@@ -54,8 +54,6 @@ mkRocqDerivation {
   release."1.7.1".hash = "sha256-WWVMcR6z8rT4wzZPb8SlaVWGe7NC8gScPqawd7bltQA=";
 
   propagatedBuildInputs = [
-    aac-tactics
-    mathcomp-boot
     stdlib
   ];
 
