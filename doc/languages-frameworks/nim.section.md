@@ -36,14 +36,14 @@ The `buildNimPackage` function takes an attrset of parameters that are passed on
 
 The following parameters are specific to `buildNimPackage`:
 
-* `lockFile`: JSON formatted lockfile.
-* `nimbleFile`: Specify the Nimble file location of the package being built rather than discover the file at build-time.
-* `nimRelease ? true`: Build the package in *release* mode.
-* `nimDefines ? []`: A list of Nim defines.
+- `lockFile`: JSON formatted lockfile.
+- `nimbleFile`: Specify the Nimble file location of the package being built rather than discover the file at build-time.
+- `nimRelease ? true`: Build the package in *release* mode.
+- `nimDefines ? []`: A list of Nim defines.
   Key-value tuples are not supported.
-* `nimFlags ? []`: A list of command line arguments to pass to the Nim compiler.
+- `nimFlags ? []`: A list of command line arguments to pass to the Nim compiler.
   Use this to specify defines with arguments in the form of `-d:${name}=${value}`.
-* `nimDoc` ? false`: Build and install HTML documentation.
+- `nimDoc` ? false`: Build and install HTML documentation.
 
 ### Lockfiles {#nim-lockfiles}
 Nim lockfiles are created with the `nim_lk` utility.

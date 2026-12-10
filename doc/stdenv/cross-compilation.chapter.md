@@ -165,35 +165,35 @@ Let's use `g++` as an example to make this table clearer.
 Suppose we are building `g++` with a `(build, host, target)` platform triple of `(foo, bar, baz)`.
 This means we are using a `foo`-machine to build a copy of `g++` which will run on a `bar`-machine and emit binaries for the `baz`-machine.
 
-* `g++` links against the host platform's `glibc` C library, which is a "host→ *" dependency with a triple of `(bar, bar, *)`.
+- `g++` links against the host platform's `glibc` C library, which is a "host→ *" dependency with a triple of `(bar, bar, *)`.
   Since it is a library, not a compiler, it has no "target".
 
-* Since `g++` is written in C, the `gcc` compiler used to compile it is a "build→ host" dependency of `g++` with a triple of `(foo, foo, bar)`.
+- Since `g++` is written in C, the `gcc` compiler used to compile it is a "build→ host" dependency of `g++` with a triple of `(foo, foo, bar)`.
   This compiler runs on the build platform and emits code for the host platform.
 
-* `gcc` links against the build platform's `glibc` C library, which is a "build→ *" dependency with a triple of `(foo, foo, *)`.
+- `gcc` links against the build platform's `glibc` C library, which is a "build→ *" dependency with a triple of `(foo, foo, *)`.
   Since it is a library, not a compiler, it has no "target".
 
-* This `gcc` is itself compiled by an *earlier* copy of `gcc`.
+- This `gcc` is itself compiled by an *earlier* copy of `gcc`.
   This earlier copy of `gcc` is a "build→ build" dependency of `g++` with a triple of `(foo, foo, foo)`.
   This "early `gcc`" runs on the build platform and emits code for the build platform.
 
-* `g++` is bundled with `libgcc`, which includes a collection of target-machine routines for exception handling and software floating point emulation.
+- `g++` is bundled with `libgcc`, which includes a collection of target-machine routines for exception handling and software floating point emulation.
   `libgcc` would be a "target→ *" dependency with triple `(foo, baz, *)`, because it consists of machine code which gets linked against the output of the compiler that we are building.
   It is a library, not a compiler, so it has no target of its own.
 
-* `libgcc` is written in C and compiled with `gcc`.
+- `libgcc` is written in C and compiled with `gcc`.
   The `gcc` that compiles it will be a "build→ target" dependency with triple `(foo, foo, baz)`.
   It gets compiled *and run* at `g++`-build-time (on platform `foo`), but must emit code for the `baz`-platform.
 
-* `g++` allows inline assembler code, so it depends on access to a copy of the `gas` assembler.
+- `g++` allows inline assembler code, so it depends on access to a copy of the `gas` assembler.
   This would be a "host→ target" dependency with triple `(foo, bar, baz)`.
 
-* `g++` (and `gcc`) include a library `libgccjit.so`, which wrap the compiler in a library to create a just-in-time compiler.
+- `g++` (and `gcc`) include a library `libgccjit.so`, which wrap the compiler in a library to create a just-in-time compiler.
   In nixpkgs, this library is in the `libgccjit` package; if C++ required that programs have access to a JIT, `g++` would need to add a "target→ target" dependency for `libgccjit` with triple `(foo, baz, baz)`.
   This would ensure that the compiler ships with a copy of `libgccjit` which both executes on and generates code for the `baz`-platform.
 
-* If `g++` itself linked against `libgccjit.so` (for example, to allow compile-time-evaluated C++ expressions), then the `libgccjit` package used to provide this functionality would be a "host→ host" dependency of `g++`: it is code which runs on the `host` and emits code for execution on the `host`.
+- If `g++` itself linked against `libgccjit.so` (for example, to allow compile-time-evaluated C++ expressions), then the `libgccjit` package used to provide this functionality would be a "host→ host" dependency of `g++`: it is code which runs on the `host` and emits code for execution on the `host`.
 
 ### Cross packaging cookbook {#ssec-cross-cookbook}
 

@@ -134,18 +134,18 @@ Please make sure to read the release notes when upgrading.
 
     {manpage}`systemd-tmpfiles(8)` makes sure that the paths for
 
-    * configuration (including declarative config)
-    * data
-    * app store
-    * home directory itself (usually `/var/lib/nextcloud`)
+    - configuration (including declarative config)
+    - data
+    - app store
+    - home directory itself (usually `/var/lib/nextcloud`)
 
     are properly set up.
     However, `systemd-tmpfiles` will refuse to do so if it detects an unsafe path transition, i.e. creating files/directories within a directory that is neither owned by `root` nor by `nextcloud`, the owning user of the files/directories to be created.
 
     Symptoms of that include
 
-    * `config/override.config.php` not being updated (and the config file eventually being garbage-collected).
-    * failure to read from application data.
+    - `config/override.config.php` not being updated (and the config file eventually being garbage-collected).
+    - failure to read from application data.
 
     To work around that, please make sure that all directories in question are owned by `nextcloud:nextcloud`.
 
@@ -214,8 +214,8 @@ If you want automatic updates it is recommended that you use web interface to in
 
 This is because
 
-* our module writes logs into the journal (`journalctl -t Nextcloud`)
-* the Logreader application that allows reading logs in the admin panel is enabled by default and requires logs written to a file.
+- our module writes logs into the journal (`journalctl -t Nextcloud`)
+- the Logreader application that allows reading logs in the admin panel is enabled by default and requires logs written to a file.
 
 If you want to view logs in the admin panel, set [](#opt-services.nextcloud.settings.log_type) to "file".
 

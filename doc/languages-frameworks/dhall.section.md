@@ -2,7 +2,7 @@
 
 The Nixpkgs support for Dhall assumes some familiarity with Dhall's language support for importing Dhall expressions, which is documented here:
 
-* [`dhall-lang.org` - Installing packages](https://docs.dhall-lang.org/tutorials/Language-Tour.html#installing-packages)
+- [`dhall-lang.org` - Installing packages](https://docs.dhall-lang.org/tutorials/Language-Tour.html#installing-packages)
 
 ## Remote imports {#ssec-dhall-remote-imports}
 
@@ -119,21 +119,21 @@ result
 
 … where:
 
-* `source.dhall` contains the result of interpreting our Dhall package:
+- `source.dhall` contains the result of interpreting our Dhall package:
 
   ```ShellSession
   $ cat ./result/source.dhall
   True
   ```
 
-* The `.cache` subdirectory contains one binary cache product encoding the same result as `source.dhall`:
+- The `.cache` subdirectory contains one binary cache product encoding the same result as `source.dhall`:
 
   ```ShellSession
   $ dhall decode < ./result/.cache/dhall/122027abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70
   True
   ```
 
-* `binary.dhall` contains a Dhall expression which handles fetching and decoding the same cache product:
+- `binary.dhall` contains a Dhall expression which handles fetching and decoding the same cache product:
 
   ```ShellSession
   $ cat ./result/binary.dhall
@@ -208,58 +208,58 @@ $ cat ./result/source.dhall
 
 We already saw an example of using `buildDhallPackage` to create a Dhall package from a single file, but most Dhall packages consist of more than one file and there are two derived utilities that you may find more useful when packaging multiple files:
 
-* `buildDhallDirectoryPackage` - build a Dhall package from a local directory
+- `buildDhallDirectoryPackage` - build a Dhall package from a local directory
 
-* `buildDhallGitHubPackage` - build a Dhall package from a GitHub repository
+- `buildDhallGitHubPackage` - build a Dhall package from a GitHub repository
 
 The `buildDhallPackage` is the lowest-level function and accepts the following arguments:
 
-* `name`: The name of the derivation
+- `name`: The name of the derivation
 
-* `dependencies`: Dhall dependencies to build and cache ahead of time
+- `dependencies`: Dhall dependencies to build and cache ahead of time
 
-* `code`: The top-level expression to build for this package
+- `code`: The top-level expression to build for this package
 
   Note that the `code` field accepts an arbitrary Dhall expression.
   You're not limited to just a file.
 
-* `source`: Set to `true` to include the decoded result as `source.dhall` in the build product, at the expense of requiring more disk space
+- `source`: Set to `true` to include the decoded result as `source.dhall` in the build product, at the expense of requiring more disk space
 
-* `documentationRoot`: Set to the root directory of the package if you want `dhall-docs` to generate documentation underneath the `docs` subdirectory of the build product
+- `documentationRoot`: Set to the root directory of the package if you want `dhall-docs` to generate documentation underneath the `docs` subdirectory of the build product
 
 The `buildDhallDirectoryPackage` is a higher-level function implemented in terms of `buildDhallPackage` that accepts the following arguments:
 
-* `name`: Same as `buildDhallPackage`
+- `name`: Same as `buildDhallPackage`
 
-* `dependencies`: Same as `buildDhallPackage`
+- `dependencies`: Same as `buildDhallPackage`
 
-* `source`: Same as `buildDhallPackage`
+- `source`: Same as `buildDhallPackage`
 
-* `src`: The directory containing Dhall code that you want to turn into a Dhall package
+- `src`: The directory containing Dhall code that you want to turn into a Dhall package
 
-* `file`: The top-level file (`package.dhall` by default) that is the entry point to the rest of the package
+- `file`: The top-level file (`package.dhall` by default) that is the entry point to the rest of the package
 
-* `document`: Set to `true` to generate documentation for the package
+- `document`: Set to `true` to generate documentation for the package
 
 The `buildDhallGitHubPackage` is another higher-level function implemented in terms of `buildDhallPackage` that accepts the following arguments:
 
-* `name`: Same as `buildDhallPackage`
+- `name`: Same as `buildDhallPackage`
 
-* `dependencies`: Same as `buildDhallPackage`
+- `dependencies`: Same as `buildDhallPackage`
 
-* `source`: Same as `buildDhallPackage`
+- `source`: Same as `buildDhallPackage`
 
-* `owner`: The owner of the repository
+- `owner`: The owner of the repository
 
-* `repo`: The repository name
+- `repo`: The repository name
 
-* `rev`: The desired revision (or branch, or tag)
+- `rev`: The desired revision (or branch, or tag)
 
-* `directory`: The subdirectory of the Git repository to package (if a directory other than the root of the repository)
+- `directory`: The subdirectory of the Git repository to package (if a directory other than the root of the repository)
 
-* `file`: The top-level file (`${directory}/package.dhall` by default) that is the entry point to the rest of the package
+- `file`: The top-level file (`${directory}/package.dhall` by default) that is the entry point to the rest of the package
 
-* `document`: Set to `true` to generate documentation for the package
+- `document`: Set to `true` to generate documentation for the package
 
 Additionally, `buildDhallGitHubPackage` accepts the same arguments as `fetchFromGitHub`, such as `hash` or `fetchSubmodules`.
 
