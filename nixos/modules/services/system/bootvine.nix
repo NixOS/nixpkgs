@@ -7,61 +7,29 @@
 let
   cfg = config.services.bootvine;
 
-  bootvineExe = lib.getExe cfg.package;
   settingsFormat = pkgs.formats.toml { };
+  hasSettings = cfg.settings != { };
+
+  buildPlatformBootvine =
+    if cfg.package == pkgs.bootvine then
+      pkgs.buildPackages.bootvine # works in cross-compilation scenarios
+    else if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
+      cfg.package # only works in non-cross-compilation scenarios
+    else
+      null;
 
   configFile =
     let
       uncheckedConfigFile = settingsFormat.generate "bootvine-unchecked.toml" cfg.settings;
-      configChecker =
-        if cfg.package == pkgs.bootvine then
-          pkgs.buildPackages.bootvine # works in cross-compilation scenarios
-        else if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
-          cfg.package # only works in non-cross-compilation scenarios
-        else
-          null;
     in
-    if configChecker != null then
+    if buildPlatformBootvine != null then
       pkgs.runCommand "bootvine.toml" { } ''
-        ${lib.getExe configChecker} check ${uncheckedConfigFile}
+        ${lib.getExe buildPlatformBootvine} check ${uncheckedConfigFile}
         cp ${uncheckedConfigFile} $out
       ''
     else
       uncheckedConfigFile;
 
-  configArgs = lib.optionalString (cfg.settings != { }) "--config ${configFile}";
-
-  # Draws on its own virtual terminal and switches the console to it.
-  consoleServiceConfig = {
-    Type = "simple";
-    StandardInput = "tty";
-    StandardOutput = "tty";
-    StandardError = "journal";
-    TTYPath = "/dev/tty12";
-    TTYReset = true;
-    TTYVTDisallocate = false;
-  };
-
-  bootService = {
-    description = "Live dependency tree of boot jobs";
-    wantedBy = [ "sysinit.target" ];
-    before = [
-      "display-manager.service"
-      "shutdown.target"
-    ];
-    conflicts = [ "shutdown.target" ];
-    unitConfig = {
-      DefaultDependencies = false;
-      IgnoreOnIsolate = true;
-    };
-    serviceConfig = consoleServiceConfig // {
-      # bootvine starts in the initrd and keeps running in the real root.
-      # When leaving the initrd, systemd kills all remaining processes except
-      # those whose argv[0] starts with `@`. `ExecStart=@<path> <argv0> ...`
-      # is how systemd sets argv[0], so this runs bootvine as `@bootvine`.
-      ExecStart = "@${bootvineExe} @bootvine ${configArgs}";
-    };
-  };
 in
 {
   options.services.bootvine = {
@@ -80,53 +48,41 @@ in
       inherit (settingsFormat) type;
       default = { };
       example = {
-        colors.tree.running-marker = "light-yellow";
+        colors.tree.running-marker = 11;
         timing.keep-final-frame-for = "500ms";
       };
       description = ''
-        Configuration for bootvine. `bootvine defaults --format nix` prints
-        every key with its default. The build fails if `bootvine check`
-        rejects the result (disabled if cfg.package is non-default and
-        cross-compiling).
+        Written to {file}`/etc/bootvine.toml`, in the real root and the
+        initrd. Colours are indices into the palette of the terminal that
+        bootvine draws on. `nix run nixpkgs#bootvine -- defaults --format nix`
+        prints every key with its default. The build fails if `bootvine check` rejects the
+        result (disabled if cfg.package is non-default and cross-compiling).
       '';
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    systemd.services = {
-      bootvine = bootService;
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
+      {
+        environment.etc."bootvine.toml" = lib.mkIf hasSettings { source = configFile; };
 
-      bootvine-shutdown = {
-        description = "Live dependency tree of shutdown jobs";
-        wantedBy = [ "shutdown.target" ];
-        before = [ "shutdown.target" ];
-        after = [
-          "bootvine.service"
-          "display-manager.service"
-        ];
-        unitConfig.DefaultDependencies = false;
-        serviceConfig = consoleServiceConfig // {
-          ExecStart = "${bootvineExe} --shutdown ${configArgs}";
+        boot.kernelParams = [ "systemd.show_status=auto" ];
+
+        systemd = {
+          packages = [ cfg.package ];
+          services.bootvine.wantedBy = [ "sysinit.target" ];
+          services.bootvine-shutdown.wantedBy = [ "shutdown.target" ];
         };
-      };
-    };
 
-    boot.initrd.systemd = {
-      storePaths = [ bootvineExe ] ++ lib.optional (cfg.settings != { }) configFile;
-
-      services = {
-        bootvine = bootService;
-
-        systemd-hibernate-resume = {
-          after = [ "systemd-vconsole-setup.service" ];
-          serviceConfig = {
-            ExecStartPre = "-${bootvineExe} open-resume-console";
-            ExecStopPost = "-${bootvineExe} close-resume-console";
-          };
+        boot.initrd.systemd = {
+          packages = [ cfg.package ];
+          storePaths = [ (lib.getExe cfg.package) ];
+          services.bootvine.wantedBy = [ "sysinit.target" ];
+          contents."/etc/bootvine.toml" = lib.mkIf hasSettings { source = configFile; };
         };
-      };
-    };
-  };
+      }
+    ]
+  );
 
   meta.maintainers = with lib.maintainers; [
     tfc
