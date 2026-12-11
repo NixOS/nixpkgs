@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   libxcb-util,
   util-macros,
@@ -24,15 +25,19 @@ stdenv.mkDerivation {
     hash = "sha256-6N0eIKBMSLdn6R0cr4+wgANsOMybI/xSgQzbTUKPRW0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    util-macros
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of x11spice_connected_gnome and x11spice_disconnected_gnome
     libxcb
     libxcb-util
-    util-macros
     gtk3
     spice
     spice-protocol
