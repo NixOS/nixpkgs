@@ -5,14 +5,11 @@
   lib,
   nodejs,
   php85,
-  php85Packages,
-  stdenvNoCC,
   yarnConfigHook,
-  nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
   enablePlugins ? false,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
+php85.buildComposerProject2 (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}";
 
   pname = "pelican-panel";
@@ -25,25 +22,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
   };
 
-  buildInputs = [ php85 ];
-
   nativeBuildInputs = [
     nodejs
-    php85.composerHooks2.composerInstallHook
-    php85Packages.composer
     yarnConfigHook
   ];
-
-  composerVendor = php85.mkComposerVendor {
-    inherit (finalAttrs)
-      name
-      pname
-      src
-      version
-      vendorHash
-      ;
-    strictDeps = true;
-  };
 
   vendorHash = "sha256-tGdFsF4ONYpQH8AfVrBfBPMMzS8n6Cdm12iw9Iy9U+M=";
 
@@ -79,10 +61,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     php = php85;
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
-    };
-
     tests = {
       inherit (nixosTests) pelican-panel;
     };
