@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   gfortran,
   blas,
   lapack,
@@ -43,14 +44,20 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     ninja
     gfortran
     cmake
     pkg-config
-  ];
+  ]
+  # MPI compiler wrappers for FindMPI
+  ++ lib.optional useMpi mpi;
 
   buildInputs = [
+    bashNonInteractive # Shebang of ionplot.sh
     blas
     lapack
     readline
