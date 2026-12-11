@@ -5,6 +5,7 @@
   fetchzip,
   alsa-lib,
   aubio,
+  bashNonInteractive,
   boost,
   cairomm_1_0,
   cppunit,
@@ -16,6 +17,7 @@
   fftwSinglePrec,
   flac,
   fluidsynth,
+  gettext,
   glibc,
   glibmm_2_4,
   graphviz,
@@ -105,8 +107,11 @@ stdenv.mkDerivation (
         --replace-fail 'ffprobe_exe = X_("");' 'ffprobe_exe = X_("${ffmpeg}/bin/ffprobe");'
     '';
 
+    strictDeps = true;
+    __structuredAttrs = true;
     nativeBuildInputs = [
       doxygen
+      gettext # msgfmt
       graphviz # for dot
       itstool
       makeWrapper
@@ -119,6 +124,7 @@ stdenv.mkDerivation (
     buildInputs = [
       alsa-lib
       aubio
+      bashNonInteractive # Shebangs of ardour8-lua and lib/ardour8 scripts
       boost
       cairomm_1_0
       cppunit
