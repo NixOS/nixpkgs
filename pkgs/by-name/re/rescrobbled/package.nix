@@ -1,15 +1,12 @@
 {
   lib,
-  dash,
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
   openssl,
   dbus,
 }:
-
 rustPlatform.buildRustPackage (finalAttrs: {
-
   pname = "rescrobbled";
   version = "0.10.0";
 
@@ -31,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postPatch = ''
     # Required for tests
-    substituteInPlace src/filter.rs --replace-fail '#!/usr/bin/env sh' '#!${dash}/bin/dash'
+    substituteInPlace src/filter.rs --replace-warn '#!/usr/bin/env sh' '#!/bin/sh'
   '';
 
   postInstall = ''
