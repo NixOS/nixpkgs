@@ -1968,10 +1968,6 @@ assertNoAdditions {
     };
   });
 
-  iswap-nvim = super.iswap-nvim.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   jdaddy-vim = super.jdaddy-vim.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.vim;
