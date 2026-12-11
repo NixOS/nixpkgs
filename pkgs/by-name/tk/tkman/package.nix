@@ -3,6 +3,7 @@
   stdenv,
   fetchzip,
   fetchpatch,
+  bashNonInteractive,
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
@@ -20,10 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-S4ffz+7zmVy9+isz/8q+FV4wF5Rw2iL1ftY8RsJjRLs=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
   ];
+
+  # Shebang of tkman
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     (fetchpatch {
