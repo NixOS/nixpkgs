@@ -251,7 +251,9 @@ let
         default = [ ];
         description = ''
           Files containing systemd environment assignments, loaded in order
-          for both registration and the bridge. Used for secret substitution:
+          by the registration service. Supply these files yourself or use paths
+          provided by your secret manager. The module does not create the files
+          or require a particular directory. Used for secret substitution:
           references such as `$VARIABLE` and `''${VARIABLE}` inside string values
           of `settings` are expanded (`$$` produces a literal `$`, and a `json::`
           prefix parses the substituted value as JSON).
@@ -267,6 +269,9 @@ let
           distinct prefix such as `"BRIDGECFG_"`. For example,
           `BRIDGECFG_APPSERVICE__PORT` then sets `appservice.port`. The bridge
           interprets every variable with that prefix as a configuration key.
+          This opt-in also loads the entire environment file into the bridge
+          process, where its children can inherit it. Prefer substitution if you
+          do not need native overrides.
         '';
       };
 
@@ -335,6 +340,8 @@ let
       envFiles =
         lib.optional (bridgeCfg.environmentFile != null) bridgeCfg.environmentFile
         ++ bridgeCfg.environmentFiles;
+      envConfigPrefix = bridgeCfg.settings.env_config_prefix or null;
+      useNativeEnvironment = schema == "bridgev2" && envConfigPrefix != null && envConfigPrefix != "";
       executablePath = lib.getExe' bridgeCfg.package executable;
       commonServiceConfig =
         sandbox
@@ -342,7 +349,6 @@ let
           User = unit;
           Group = unit;
           WorkingDirectory = dataDir;
-          EnvironmentFile = envFiles;
         }
         // (
           if isUnderVarLib then
@@ -521,6 +527,7 @@ let
           '';
           restartTriggers = [ configFile ];
           serviceConfig = commonServiceConfig // {
+            EnvironmentFile = lib.mkIf useNativeEnvironment envFiles;
             Type = "simple";
             PrivateUsers = true;
             MemoryDenyWriteExecute = lib.mkIf memoryDenyWriteExecute true;

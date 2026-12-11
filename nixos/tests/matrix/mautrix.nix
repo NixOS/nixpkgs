@@ -148,6 +148,13 @@ in
           assert config_value(".appservice.bot.displayname") == "Test bridge bot"
           assert json.loads(config_value(".bridge.permissions")) == {"@alice:homeserver": "user"}
           assert config_value(".double_puppet.secrets[\"homeserver\"]") == "as_token:double-puppet-test-secret"
+          pid = machine.succeed("systemctl show -p MainPID --value ${unit}.service").strip()
+          env_entries = f"tr '\\0' '\\n' </proc/{pid}/environ"
+          if "${bridgeType}" == "telegram":
+              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT=29317$'")
+          else:
+              machine.fail(env_entries + " | grep -q '^BOT_DISPLAYNAME='")
+              machine.fail(env_entries + " | grep -q '^MAUTRIX_.*BRIDGE_LOGIN_SHARED_SECRET='")
           assert machine.succeed("stat -c %a ${dataDir}/config.yaml").strip() == "600"
           assert machine.succeed("stat -c %a ${registrationFile}").strip() == "640"
           machine.succeed("su matrix-synapse -s /bin/sh -c 'test -r ${registrationFile}'")
