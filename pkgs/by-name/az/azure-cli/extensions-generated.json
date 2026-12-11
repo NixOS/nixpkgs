@@ -540,9 +540,9 @@
   },
   "fileshare": {
     "pname": "fileshare",
-    "version": "1.0.2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fileshare-1.0.2-py3-none-any.whl",
-    "hash": "sha256-Oxrgvsm6K2msHxNUZ5S4FUz7BPucrxHpyLdGf5ucKkA=",
+    "version": "1.1.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fileshare-1.1.0b1-py3-none-any.whl",
+    "hash": "sha256-kBXXIwVmYB5xjVYhcER3r6ju95Ew5obzLMgcFC9xU3c=",
     "description": "Microsoft Azure Command-Line Tools Fileshare Extension"
   },
   "firmwareanalysis": {
