@@ -3614,10 +3614,6 @@ assertNoAdditions {
     else
       drv;
 
-  nvim-treesitter-pyfold = super.nvim-treesitter-pyfold.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   nvim-treesitter-refactor = super.nvim-treesitter-refactor.overrideAttrs {
     dependencies = [ self.nvim-treesitter-legacy ];
   };

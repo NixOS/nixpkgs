@@ -14083,20 +14083,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-treesitter-pyfold = buildVimPlugin {
-    pname = "nvim-treesitter-pyfold";
-    version = "0-unstable-2023-04-11";
-    src = fetchFromGitHub {
-      owner = "eddiebergman";
-      repo = "nvim-treesitter-pyfold";
-      rev = "f0d31fc70e8f8fed43ef745814317eab653454de";
-      hash = "sha256-kjFizTo+DHCi29PTrANfleiQDXDnitbW32a50FU380s=";
-    };
-    meta.homepage = "https://github.com/eddiebergman/nvim-treesitter-pyfold/";
-    meta.license = unfree;
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-treesitter-refactor = buildVimPlugin {
     pname = "nvim-treesitter-refactor";
     version = "0-unstable-2025-11-28";
