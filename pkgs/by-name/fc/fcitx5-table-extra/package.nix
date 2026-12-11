@@ -22,17 +22,21 @@ stdenv.mkDerivation rec {
     hash = "sha256-xEWLzLzhsK+nuHJ+qDs5AENqMMV2IyyHA/giQTmQgro=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    kdePackages.extra-cmake-modules
     gettext
-    libime
-    fcitx5
+    libime # libime_tabledict
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     boost
+    libime
+    fcitx5
   ];
 
   meta = {
