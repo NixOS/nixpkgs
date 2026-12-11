@@ -26,11 +26,11 @@ let
   archives = {
     x86_64-linux = {
       name = "BombSquad_Linux_x86_64";
-      hash = "sha256-7Y29LfPD5xbnmtCscfo7i03QgAnSPGI9WSR1pwBb8kg=";
+      hash = "sha256-djIwSkib3jU+w3yO4vRkQ+J0gcjEnRmDc9Z0B8aPFkU=";
     };
     aarch64-linux = {
       name = "BombSquad_Linux_Arm64";
-      hash = "sha256-wToTflonUCtZrP5/zYB/6axTBzTkx1W2ZsW9dRtIJ94=";
+      hash = "sha256-pFQBDQVxGvrS7WbANxtvNkzfU2rf6PPymIo5EiwS3RM=";
     };
   };
 
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Note: This version trails behind the latest version by one since the latest
   # version sometimes gets replaced for minor updates. The builds in /old/ are
   # stable.
-  version = "1.8.6";
+  version = "1.8.10";
 
   src = fetchurl {
     url = archiveUrl archive.name finalAttrs.version;
