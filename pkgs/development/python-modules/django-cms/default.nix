@@ -11,7 +11,7 @@
   djangocms-admin-style,
   python,
   dj-database-url,
-  djangocms-text-ckeditor,
+  djangocms-text,
   fetchpatch,
   django-cms,
   gettext,
@@ -58,7 +58,7 @@ buildPythonPackage rec {
 
   checkInputs = [
     dj-database-url
-    djangocms-text-ckeditor
+    djangocms-text
     iptools
   ];
 
@@ -73,7 +73,7 @@ buildPythonPackage rec {
     runHook postCheck
   '';
 
-  # Tests depend on djangocms-text-ckeditor and djangocms-admin-style,
+  # Tests depend on djangocms-text and djangocms-admin-style,
   # which depends on this package.
   # To avoid infinite recursion, we only enable tests when building passthru.tests.
   doCheck = false;
