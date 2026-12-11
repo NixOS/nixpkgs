@@ -22,6 +22,7 @@
   polkitSupport ? false,
   nixosTests,
   runCommand,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -103,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the installed share/doc/pcsc-lite/setup_spy.sh
     python3
   ]
   ++ lib.optionals systemdSupport [ systemdLibs ]
