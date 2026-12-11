@@ -162,7 +162,6 @@ in
             executable = executableForMode instanceCfg.settings.network.mode;
             description = "Mautrix-Meta bridge (${name})";
             optionPath = "services.mautrix-meta.instances.${name}";
-            memoryDenyWriteExecute = true;
             extraAssertions = [
               {
                 assertion = builtins.elem instanceCfg.settings.network.mode [

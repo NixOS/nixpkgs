@@ -14,10 +14,12 @@ let
   };
 
   sandbox = {
+    CapabilityBoundingSet = "";
     LockPersonality = true;
     NoNewPrivileges = true;
     PrivateDevices = true;
     PrivateTmp = true;
+    ProcSubset = "pid";
     ProtectClock = true;
     ProtectControlGroups = true;
     ProtectHome = true;
@@ -25,7 +27,11 @@ let
     ProtectKernelLogs = true;
     ProtectKernelModules = true;
     ProtectKernelTunables = true;
+    ProtectProc = "invisible";
     ProtectSystem = "strict";
+    RemoveIPC = true;
+    RestrictAddressFamilies = [ "AF_UNIX" ];
+    RestrictNamespaces = true;
     RestrictRealtime = true;
     RestrictSUIDSGID = true;
     SystemCallArchitectures = "native";
@@ -352,7 +358,6 @@ let
       description,
       optionPath ? "services.${serviceName}",
       extraPackages ? [ ],
-      memoryDenyWriteExecute ? false,
       extraAssertions ? [ ],
       extraWarnings ? [ ],
     }:
@@ -379,6 +384,16 @@ let
           User = unit;
           Group = unit;
           WorkingDirectory = dataDir;
+          RestrictAddressFamilies = [
+            "AF_UNIX"
+            "AF_INET"
+            "AF_INET6"
+          ];
+          SystemCallFilter = [
+            "@system-service"
+            "~@resources"
+            "~@privileged"
+          ];
         }
         // (
           if managedDataDir then
@@ -541,6 +556,7 @@ let
             EnvironmentFile = envFiles;
             Type = "oneshot";
             RemainAfterExit = true;
+            PrivateNetwork = true;
             ExecStart = lib.escapeShellArgs [
               (lib.getExe generateRegistration)
               configFile
@@ -587,7 +603,7 @@ let
             EnvironmentFile = lib.mkIf useNativeEnvironment envFiles;
             Type = "simple";
             PrivateUsers = true;
-            MemoryDenyWriteExecute = lib.mkIf memoryDenyWriteExecute true;
+            MemoryDenyWriteExecute = true;
             Restart = "on-failure";
             RestartSec = "30s";
             ExecStart = lib.escapeShellArgs [
@@ -650,7 +666,6 @@ let
       settingsExample ? null,
       settingsDefaultText ? null,
       extraPackages ? [ ],
-      memoryDenyWriteExecute ? false,
       extraAssertions ? [ ],
       extraWarnings ? [ ],
       meta,
@@ -698,7 +713,6 @@ let
                 executable
                 description
                 extraPackages
-                memoryDenyWriteExecute
                 extraAssertions
                 extraWarnings
                 ;

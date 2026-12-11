@@ -52,7 +52,7 @@ in
           MAUTRIX_${lib.toUpper bridgeType}_BRIDGE_LOGIN_SHARED_SECRET=as_token:double-puppet-test-secret
           TELEGRAM_API_ID=123456
           TELEGRAM_API_HASH=0123456789abcdef0123456789abcdef
-          TGCFG_APPSERVICE__PORT=29317
+          TGCFG_APPSERVICE__PORT_FILE=${pkgs.writeText "mautrix-test-port" "29317\n"}
         '')
       ]
       ++ lib.optional (bridgeType == "whatsapp") rotationEnv;
@@ -75,6 +75,33 @@ in
         };
       };
     };
+
+    systemd.services.${unit}.serviceConfig.ExecStartPost = [
+      (lib.escapeShellArgs [
+        "${pkgs.ffmpeg-headless}/bin/ffmpeg"
+        "-v"
+        "error"
+        "-f"
+        "lavfi"
+        "-i"
+        "color=size=16x16:duration=0.1"
+        "-frames:v"
+        "1"
+        "-f"
+        "null"
+        "-"
+      ])
+    ]
+    ++ lib.optional (bridgeType == "telegram") (
+      lib.escapeShellArgs [
+        "${lib.getExe pkgs.lottieconverter}"
+        "${pkgs.writeText "mautrix-test.lottie.json" ''{"v":"5.7.4","fr":30,"ip":0,"op":10,"w":16,"h":16,"nm":"Comp 1","ddd":0,"assets":[],"layers":[]}''}"
+        "-"
+        "gif"
+        "16x16"
+        "10"
+      ]
+    );
 
     systemd.tmpfiles.rules =
       lib.optionals (bridgeType == "signal") [
@@ -147,6 +174,36 @@ in
           assert as_token and hs_token
           ping_bridge()
 
+      with subtest("systemd sandboxing"):
+          assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}-registration.service").strip() == "yes"
+          assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}.service").strip() == "no"
+          registration_hardening = machine.succeed(
+              "systemctl show ${unit}-registration.service -p CapabilityBoundingSet -p ProtectProc "
+              "-p ProcSubset -p RemoveIPC -p RestrictAddressFamilies -p RestrictNamespaces"
+          ).splitlines()
+          expected_registration_hardening = [
+              "CapabilityBoundingSet=",
+              "ProtectProc=invisible",
+              "ProcSubset=pid",
+              "RemoveIPC=yes",
+              "RestrictAddressFamilies=AF_UNIX",
+              "RestrictNamespaces=yes",
+          ]
+          assert all(line in registration_hardening for line in expected_registration_hardening), registration_hardening
+          daemon_hardening = machine.succeed(
+              "systemctl show ${unit}.service -p MemoryDenyWriteExecute -p ProtectProc -p ProcSubset -p RemoveIPC "
+              "-p RestrictAddressFamilies -p RestrictNamespaces"
+          ).splitlines()
+          expected_daemon_hardening = [
+              "MemoryDenyWriteExecute=yes",
+              "ProtectProc=invisible",
+              "ProcSubset=pid",
+              "RemoveIPC=yes",
+              "RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX",
+              "RestrictNamespaces=yes",
+          ]
+          assert all(line in daemon_hardening for line in expected_daemon_hardening), daemon_hardening
+
       with subtest("tokens, environment files, and registration permissions"):
           registration = json.loads(machine.succeed("yq . ${registrationFile}"))
           assert registration["as_token"] == as_token
@@ -163,7 +220,7 @@ in
           pid = machine.succeed("systemctl show -p MainPID --value ${unit}.service").strip()
           env_entries = f"tr '\\0' '\\n' </proc/{pid}/environ"
           if "${bridgeType}" == "telegram":
-              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT=29317$'")
+              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT_FILE='")
           else:
               machine.fail(env_entries + " | grep -q '^BOT_DISPLAYNAME='")
               machine.fail(env_entries + " | grep -q '^MAUTRIX_.*BRIDGE_LOGIN_SHARED_SECRET='")
