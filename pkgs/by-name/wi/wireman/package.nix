@@ -10,6 +10,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.6.0";
 
   __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "preiter93";
