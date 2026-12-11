@@ -23,6 +23,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "pygments"
+    "pycryptodomex"
     "pymysql"
     "wcwidth"
     "sqlglot"
