@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   stdenv,
   gcc_meta,
   release_version,
@@ -313,6 +314,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libbacktrace
+    bashNonInteractive # Shebang of libexec/gcc/*/*/install-tools/mkinstalldirs
     gmp
     libmpc
     mpfr
