@@ -3274,7 +3274,7 @@ assertNoAdditions {
 
   nvim-biscuits = super.nvim-biscuits.overrideAttrs {
     dependencies = with self; [
-      nvim-treesitter-legacy
+      nvim-treesitter
       plenary-nvim
     ];
   };
