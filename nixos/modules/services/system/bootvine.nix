@@ -80,7 +80,7 @@ in
       inherit (settingsFormat) type;
       default = { };
       example = {
-        colors.tree.running-marker = "light-yellow";
+        console-palette.running = "light-yellow";
         timing.keep-final-frame-for = "500ms";
       };
       description = ''

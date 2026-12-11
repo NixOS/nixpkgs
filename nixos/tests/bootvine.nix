@@ -33,7 +33,7 @@
     services.bootvine = {
       enable = true;
       settings = {
-        colors.tree.running-marker = "light-yellow";
+        console-palette.running = "light-yellow";
         timing.keep-final-frame-for = "500ms";
       };
     };
