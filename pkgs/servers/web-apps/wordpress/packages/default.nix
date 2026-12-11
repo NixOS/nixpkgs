@@ -96,6 +96,7 @@ let
             "pname"
             "version"
             "passthru"
+            "meta"
           ]
         )
       ) { };
