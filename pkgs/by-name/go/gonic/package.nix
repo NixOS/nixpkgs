@@ -15,6 +15,7 @@
   # but avoids the dependency on mpv at least.
   jukeboxSupport ? true,
   mpv,
+  fetchpatch2,
 }:
 
 buildGo127Module (finalAttrs: {
@@ -28,6 +29,14 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-W/9BD/s+OUteXPIFm3ZJ+Eh+W6VfS8stgx98MLLk2ys=";
+
+  patches = [
+    (fetchpatch2 {
+      name = "cve-2026-142316.patch";
+      url = "https://github.com/sentriz/gonic/commit/3294de97e583ce3254120a68911684a095322911.patch?full_index=1";
+      hash = "sha256-+l0VBLpSqXKAJAmVIuA2UzdHeTSyamk4EjUXpxRD84o=";
+    })
+  ];
 
   # TODO(Profpatsch): write a test for transcoding support,
   # since it is prone to break
