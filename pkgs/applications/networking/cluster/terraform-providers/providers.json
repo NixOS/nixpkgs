@@ -507,11 +507,11 @@
     "vendorHash": "sha256-iYTTeHpAtr4OIpeyFpJ+n8Wi9RdIXx20ZlGjHduS/7Q="
   },
   "hashicorp_awscc": {
-    "hash": "sha256-pdPz6LvcgJwOudMlOP8eQaEH7SCVYWQ/UTHE8AlVl6Q=",
+    "hash": "sha256-2ifHrxiB28WFCvEadOPV4isNfWi1mtUeO7GWw2kdZaA=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
     "owner": "hashicorp",
     "repo": "terraform-provider-awscc",
-    "rev": "v1.111.0",
+    "rev": "v1.112.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-L9N0Fb5CAFeP5tNPYbhe0ZFbWZrhU1o2b1ePLg9KtE0="
   },
