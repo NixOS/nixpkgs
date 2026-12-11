@@ -18,9 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-2nU/zoOQWm2z/Y6mXHDFfWYjYshsQp1saVRBcUT5Q+g=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    SDL # sdl.m4
   ];
 
   buildInputs = [
@@ -32,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
   preConfigure = ''
     ./bootstrap
   '';
+
+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 
   installFlags = [
     # Default is $(out)/games
