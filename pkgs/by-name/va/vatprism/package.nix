@@ -71,9 +71,9 @@ maven.buildMavenPackage rec {
 
   mvnHash = # OpenJFX artifacts are platform dependent
     if (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) then
-      "sha256-ZsEppL26eMoZr7DohbfrV57qRFDl+3UiTf4XyGLr3a4="
+      "sha256-PAEQoJ4e1mRoieydP79tTNy+rfVUn7McKJ24ikvXdWc="
     else
-      "sha256-mA2rBKDp3V3xfsrnAwJn5m7+h+2azu6SPczSsO75u4g=";
+      "sha256-5kstIM8lkm+JjPq8vZ29cWCT/GHcAEQQFWt/63xylRc=";
 
   installPhase = ''
     runHook preInstall

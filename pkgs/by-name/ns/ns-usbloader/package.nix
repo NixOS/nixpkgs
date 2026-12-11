@@ -47,9 +47,9 @@ maven.buildMavenPackage (finalAttrs: {
   # JavaFX pulls in architecture dependent jar dependencies. :(
   # May be possible to unify these, but could lead to huge closure sizes.
   mvnHash = selectSystem {
-    x86_64-linux = "sha256-W6VIvpb1rkiIru24D2CqBdydlxl6bur+ZjkazATlUQ4=";
-    aarch64-linux = "sha256-US8a9IPRg16zGPPgU9Xy21I/fTsmX+jYCXbL12hwOMw=";
-    aarch64-darwin = "sha256-QtHDI2cnYzbCdjURu+/MX/k5YAMZ9WanqdL/wdbCDEE=";
+    x86_64-linux = "sha256-rwskSCxocEUv205x5xC8yJTQIXTcNOqdRj17T+Ej2zE=";
+    aarch64-linux = "sha256-CEXKFQyu2A7+zrBFsrtPSvV8gSAaXvuMpU7n3IfRYoA=";
+    aarch64-darwin = "sha256-xJiTi0PFS2t5GLtA5YYOSMsGPxd0hfEFyqMgGF9jEM4=";
   };
 
   nativeBuildInputs = [

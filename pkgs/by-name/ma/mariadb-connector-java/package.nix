@@ -16,7 +16,7 @@ maven.buildMavenPackage rec {
     hash = "sha256-ov/v/0MX+5Pvh8PbPNhDATksULCjgnvw867HXs1X+8U=";
   };
 
-  mvnHash = "sha256-tcUNqPNJQ61ZCesC6R3lEN4vnw4eqqHl17l1Nbw90uI=";
+  mvnHash = "sha256-LCaOL226UW1JOj4l6NWRRmsRRvYemz1dgQ2H4CES4i8=";
 
   mvnParameters = lib.escapeShellArgs [
     # Skip enrich-sbom: it needs the SBOM from makeBom, which Maven skips when offline

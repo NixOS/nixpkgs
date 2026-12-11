@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
   };
 
   mvnJdk = jdk11;
-  mvnHash = "sha256-/M8hWBDjtHkCetFB3ZuJrU23OOUsHi+MdqGRdwk4uRs=";
+  mvnHash = "sha256-hpMZzkZ0CmauOSXAt7Ie9E/9tpoJVEFC8wjAhAN3M/Y=";
 
   patches = [
     # Pin built-in Maven plugins to avoid checksum variations on Maven updates

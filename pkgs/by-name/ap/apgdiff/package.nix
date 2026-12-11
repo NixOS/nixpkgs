@@ -23,7 +23,7 @@ maven.buildMavenPackage rec {
       src/main/resources/cz/startnet/utils/pgdiff/Resources.properties
   '';
 
-  mvnHash = "sha256-xfXD/YnK3v++YJA6EJC/F7xz6G4J65gyB1Kf50Jsug4=";
+  mvnHash = "sha256-e0NkdkGRcgMmwFC0LM9/KLOLBh8y8x8EIj/f1+xbfOs=";
 
   nativeBuildInputs = [ makeWrapper ];
 

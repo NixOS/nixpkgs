@@ -50,7 +50,7 @@ maven.buildMavenPackage rec {
   pname = "tinyMediaManager";
   version = "5.3.4";
 
-  mvnHash = "sha256-9fKSIDQ5MJAeyqzm1SM8vJ2LjPsNW8j6yJUL9U4jtZ4=";
+  mvnHash = "sha256-3A88nsafPamXsgeV12zLNNKcgE355LHweBDf49cjg6E=";
 
   src = fetchFromGitLab {
     owner = "tinyMediaManager";

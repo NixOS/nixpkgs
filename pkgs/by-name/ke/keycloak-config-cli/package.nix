@@ -18,7 +18,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-dSeLn9YaT0k6Mg8cxmoDoEtvjrzkyETvI4dt+q/Wj3A=";
   };
 
-  mvnHash = "sha256-8ZRh4cLYOD3V5ccv+Iv9ND7ctMhniGK4bAVeRriOqb8=";
+  mvnHash = "sha256-sFJxmV10sfrVf8LcIS0UVNIJyQH/4yBW5qfseR1xfhM=";
 
   # The pom.xml declares org.yaml:snakeyaml twice: once with a version and
   # once without. Maven >= 3.10 rejects duplicate dependencies as a model

@@ -18,7 +18,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-ZJFuY2QYB8eUS3y3VRMGGwklCS93HHVkNe/dhyIx0SY=";
   };
 
-  mvnHash = "sha256-kcur8Va+krmZ99RJ8UJWl7/1YiiitaXvjwyDq5II7Wc=";
+  mvnHash = "sha256-PXrrd3FmVJ3QVmARvAjK6xZfjOq44z0UGM1WAmNl7vY=";
 
   # GraphLayoutImageTests need AWT, missing from maven's default jdk_headless
   mvnJdk = jdk;

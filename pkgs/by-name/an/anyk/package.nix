@@ -36,7 +36,7 @@ let
 
     src = lib.sources.sourceFilesBySuffices ./. [ "pom.xml" ];
 
-    mvnHash = "sha256-LuCWlC/0l0cOIZ17cVjROHZGInYxrTKzIqIWXQkTHy8=";
+    mvnHash = "sha256-qlh7YtePODuOa9l/57MDyNVNp7kacdYha22ocWXbla0=";
 
     installPhase = ''
       mkdir -p $out/share/java

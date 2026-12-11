@@ -80,7 +80,7 @@ maven.buildMavenPackage rec {
   '';
 
   mvnJdk = jre_headless;
-  mvnHash = "sha256-+/He+ZWDIlvQ+Bp8H8VTWbliCRcZqMmNsE3mGYY36T0=";
+  mvnHash = "sha256-X2z8373nb7myuuJW8naX9jtFybLcAmczptbzMyr1amw=";
   manualMvnArtifacts = [
     "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1"
     # added to saticfy protobuf compiler plugin dependency resolving

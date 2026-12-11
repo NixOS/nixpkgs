@@ -17,7 +17,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-3DTyo7rPswpEVzFkcprT6FD+ITGJ+qCXFKXEGoCK+oE=";
   };
 
-  mvnHash = "sha256-gTHydUMQMQ0vuPteeXc42Rp25lO6uwNu73c1R/5SxVI=";
+  mvnHash = "sha256-AEHnfBqGUqwDsjOTZCx7Lp2i8MW2GAT+GWj2G2x2sCU=";
   mvnParameters = "compile";
 
   nativeBuildInputs = [ makeWrapper ];

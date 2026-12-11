@@ -93,7 +93,7 @@ maven.buildMavenPackage {
 
   mvnJdk = jdk;
 
-  mvnHash = "sha256-RGUxSR2pKhBBjHF7Num5KIK+anXg+v94L1Vqeuim9kU=";
+  mvnHash = "sha256-1krxRQ5+VWq2X7Bt6aDU6Phd3yGAYibCQbwQ2oarCaw=";
 
   mvnParameters = mvnParams;
   mvnDepsParameters = mvnParams;

@@ -33,8 +33,8 @@ maven.buildMavenPackage rec {
 
   mvnHash =
     {
-      aarch64-linux = "sha256-dqPZ8rl8pThORywkOS8iWyPJJgwT7RdKcxeQEg94xk8=";
-      x86_64-linux = "sha256-gIN2NqyttMlkJnTyxnVjwza0injEhWA9HtvkMBhlESI=";
+      aarch64-linux = "sha256-J/y84X+Xht90eNvezqiM6nw/K1z1dxAWqUxg/NtYZOU=";
+      x86_64-linux = "sha256-gyATo7Mygq5Vlfrsy2YsyEOrDioB9wUzSOm/j7JGHII=";
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   mvnFetchExtraArgs.env = {

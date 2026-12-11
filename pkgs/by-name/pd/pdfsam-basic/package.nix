@@ -122,7 +122,7 @@ maven.buildMavenPackage rec {
   };
 
   mvnParameters = "-Drelease -Dmaven.test.skip";
-  mvnHash = "sha256-W0RDSDcUYG2Pd11rf68o7X1BjMWk4SMwH1fFwWqd1Lg=";
+  mvnHash = "sha256-JloBa+JSvgfHOP5olwB6g9DOxe0Rm2XBlrbiKNlj6as=";
 
   # The mac profile declares exec-maven-plugin twice (jpackage and
   # notarize-dmg executions). Maven >= 3.10 rejects duplicate plugins as a

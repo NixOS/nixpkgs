@@ -25,7 +25,7 @@ maven.buildMavenPackage rec {
   };
 
   mvnJdk = jdk17;
-  mvnHash = "sha256-PUCdkIfnRPD4xF9bZ4irP3o5UHxSB7bDupuvf+bIciE=";
+  mvnHash = "sha256-5dBBm9o2bOFnl8gKQuPUV3+nh7qqF9EsCotEMPbqyM0=";
 
   # Disables failing tests which either need network access or are flaky.
   mvnParameters = lib.escapeShellArgs [

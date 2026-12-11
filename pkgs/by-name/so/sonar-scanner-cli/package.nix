@@ -20,7 +20,7 @@ maven.buildMavenPackage rec {
     hash = "sha256-sVaw5DbUI5EzNL5I4zWCHR7KFJIcbf6+6ca0cqIJDRk=";
   };
 
-  mvnHash = "sha256-Sz3v3i5nqZGtEPZAEv5GKq7iMu3QaYrGW+cipsQHvgA=";
+  mvnHash = "sha256-u1zzOsS7OmKTeKCTk4YjIWsfloxoZsD1xRDsqbVMPZE=";
 
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
 

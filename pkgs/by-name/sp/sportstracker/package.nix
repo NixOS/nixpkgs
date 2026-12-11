@@ -39,7 +39,7 @@ maven.buildMavenPackage rec {
   ];
 
   mvnJdk = jdkWithJFX;
-  mvnHash = "sha256-Lm97XKv/AQuz9NSysgGJ5TpuLiFbx41oVdSgFy/YsgQ=";
+  mvnHash = "sha256-fSE8j++l5W5M32E8AbqA3q0sIR/RZEeHTeIgfKHlvxs=";
 
   mvnParameters = toString [
     "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z" # set fixed build timestamp for deterministic jar

@@ -23,7 +23,7 @@ maven.buildMavenPackage (finalAttrs: {
     ./drop-nexus-codehaus-snapshot-plugin-repository.patch
   ];
 
-  mvnHash = "sha256-BYIFzshUGsQ+GD3EvTc6j9uZQ/8I3cPrlicCVYhSNrs=";
+  mvnHash = "sha256-z2yJkm+t3FLsMRrlF+pe/ZxwYZPGQ+ZP+q8cybqAbD0=";
 
   nativeBuildInputs = [
     maven

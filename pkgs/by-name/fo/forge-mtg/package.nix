@@ -33,7 +33,7 @@ maven.buildMavenPackage {
   pname = "forge-mtg";
   inherit version src patches;
 
-  mvnHash = "sha256-Dek7HJ89eOx7Yu+X76uAddyd2v7Y0Lre767F5gWTuIY=";
+  mvnHash = "sha256-DFGH6wDM4Ki4zpL21ruWSASgj6Qd+UFHvoVOfAswWDU=";
 
   doCheck = false; # Needs a running Xorg
 

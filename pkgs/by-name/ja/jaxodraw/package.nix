@@ -31,7 +31,7 @@ maven.buildMavenPackage {
 
   mvnJdk = jdk;
   mvnParameters = "-PskipTests"; # Tests fail
-  mvnHash = "sha256-E2DRl3GZLc0PB6EzW4trk8pZilhJhinX8jXw8Z1oXbk=";
+  mvnHash = "sha256-NJYmzUrWBIUqSwBnhkASkae/cSErUh5p/znxTL5Gj0A=";
 
   nativeBuildInputs = [
     makeWrapper

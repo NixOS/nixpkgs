@@ -19,7 +19,7 @@ maven.buildMavenPackage (finalAttrs: {
   };
 
   mvnJdk = jdk;
-  mvnHash = "sha256-z7i71feg66BEM1w8KcZrucQDi0sO2E2DrTS8OKF1yoA=";
+  mvnHash = "sha256-Jdcj7XIvi7562X7cpoIHOblDeVoGkdRZTdKPI9/ERro=";
 
   nativeBuildInputs = [ jdk ];
 

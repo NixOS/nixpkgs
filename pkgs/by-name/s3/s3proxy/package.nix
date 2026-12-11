@@ -13,7 +13,7 @@ let
 in
 maven.buildMavenPackage {
   inherit pname version;
-  mvnHash = "sha256-hcfuLtYWEs1WFCpsM1q+axMlCgi04/McQl6nQBNkqyw=";
+  mvnHash = "sha256-4t2QXBrU74Zia435Ge9ncIvLef2TR72jDMk2oL4gwPY=";
 
   src = fetchFromGitHub {
     owner = "gaul";

@@ -46,7 +46,7 @@ maven.buildMavenPackage rec {
     "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z"
   ];
 
-  mvnHash = "sha256-2UbjYbnMzVNplS+GPau+rzUMwc/X56esFkbs7GOosrw=";
+  mvnHash = "sha256-NPbD2nrGhP2MoV/EGbn8me9odIspFOpAce1OQHDySKE=";
 
   nativeBuildInputs = [
     copyDesktopItems

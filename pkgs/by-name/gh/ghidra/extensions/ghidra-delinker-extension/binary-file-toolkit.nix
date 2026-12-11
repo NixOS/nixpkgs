@@ -14,7 +14,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-dhWBnieXVsFyBoaCBzQIVo7iLWrO6l5y0v1KK1xC/es=";
   };
 
-  mvnHash = "sha256-kMOrmkzLfe/V/boTkFKHcsom3A9GHWk5cuQ/AQ3f760=";
+  mvnHash = "sha256-CexBhTm00JVHchn9vz08QDd8VgeEiQJ5LFuo0wd6CEc=";
 
   installPhase = ''
     runHook preInstall

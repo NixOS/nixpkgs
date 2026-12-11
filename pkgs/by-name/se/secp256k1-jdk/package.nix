@@ -22,7 +22,7 @@ maven.buildMavenPackage (finalAttrs: {
   mvnOffline = false; # We need actions not allowed in Maven offline mode, but Nix sandboxing will still be enforced
   # make snapshot builds reproducible, disable Kotlin compiler daemon
   mvnParameters = "-Drevision=${finalAttrs.version} -Dkotlin.compiler.daemon=false";
-  mvnHash = "sha256-RedwILMEz1UKkzNugcUvlzRojV7Mdx0Wbf58hxxANpA=";
+  mvnHash = "sha256-Yo2OY/6wvtEcu0BbEd/CxKaNxYNo5MookVibzvFhMJg=";
 
   strictDeps = true;
   __structuredAttrs = true;

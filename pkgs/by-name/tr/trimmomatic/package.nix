@@ -60,5 +60,8 @@ maven.buildMavenPackage rec {
     ];
     mainProgram = "trimmomatic";
     maintainers = [ lib.maintainers.kupac ];
+    # trying to update the mvnHash results in HTTP status 403 for one of the
+    # dependencies
+    broken = true;
   };
 }

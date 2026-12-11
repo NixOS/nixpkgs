@@ -55,7 +55,7 @@ maven.buildMavenPackage {
 
   pname = "commafeed";
 
-  mvnHash = "sha256-HxQaFyRngXYq9WaPCSgeTiuAcxwSuZS/9o3HLrDaIsg=";
+  mvnHash = "sha256-t+13J+LVBZcs8R/HCNwVg0/XD3OgW8iSHubU90/3hR0=";
   mvnJdk = jdk25;
 
   mvnParameters = lib.escapeShellArgs [
