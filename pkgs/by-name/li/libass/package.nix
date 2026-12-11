@@ -7,6 +7,8 @@
   freetype,
   fribidi,
   harfbuzz,
+  libunibreak,
+  libunibreakSupport ? true, # Ensure proper Unicode/CJK line-breaking support
   fontconfigSupport ? true,
   fontconfig ? null, # fontconfig support
   largeTilesSupport ? false, # Use larger tiles in the rasterizer
@@ -30,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   configureFlags = [
+    (lib.enableFeature libunibreakSupport "libunibreak")
     (lib.enableFeature fontconfigSupport "fontconfig")
     (lib.enableFeature largeTilesSupport "large-tiles")
   ];
@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     fribidi
     harfbuzz
+    libunibreak
   ]
   ++ lib.optional fontconfigSupport fontconfig;
 
