@@ -113,7 +113,11 @@ let
 
       rocfft = self.callPackage ./rocfft { };
 
-      mscclpp = self.callPackage ./mscclpp { };
+      # Added 2026-12-11
+      mscclpp =
+        lib.warnOnInstantiate
+          "'rocmPackages.mscclpp' is deprecated and will be removed, rccl now builds its own vendored MSCCL++"
+          (self.callPackage ./mscclpp { });
 
       rccl = self.callPackage ./rccl { };
 
