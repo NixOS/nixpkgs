@@ -282,6 +282,15 @@ let
           Setting `MAUTRIX_${secretPrefix}_BRIDGE_LOGIN_SHARED_SECRET` (or
           `MAUTRIX_BRIDGE_LOGIN_SHARED_SECRET` as a fallback) configures the
           double-puppeting shared secret for `settings.homeserver.domain`.
+
+          To rotate application-service tokens, reference variables from
+          `settings.appservice.as_token` and `settings.appservice.hs_token`.
+          After updating the environment file, stop `${serviceName}.service`
+          and restart `${serviceName}-registration.service`. Once registration
+          succeeds, restart the homeserver to load the new tokens, then start
+          the bridge. For Synapse with workers, restart `matrix-synapse.target`.
+          For an external homeserver, install the new `registrationFile` there
+          before restarting it.
         ''
         + lib.optionalString (schema == "bridgev2") ''
 
