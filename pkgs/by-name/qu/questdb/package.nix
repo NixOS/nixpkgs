@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "questdb";
-  version = "10.2.0";
+  version = "10.3.0";
 
   src = fetchurl {
     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
-    hash = "sha256-BJmHgfvfP7lvERLj++j9IoQ/SQvKRqts4rNRxIIjVJg=";
+    hash = "sha256-XfWUAXkoViSdLbGjFUXhq+FjcNhN/oWePktR7FSC8xQ=";
   };
 
   nativeBuildInputs = [
