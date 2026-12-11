@@ -976,11 +976,11 @@
     "vendorHash": "sha256-anDXIahFYXpKQtrKIUeq1WzKdqHssTzcOM79LdUAYPE="
   },
   "newrelic_newrelic": {
-    "hash": "sha256-v+gxpswsk1IpyV2/ulQ+I31kP/qL7oZ66yrrI4J6A4g=",
+    "hash": "sha256-MZ5f0l2PoyClazNZAOlaVTcw/ffRK9fvkXtG+Dg1LaA=",
     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
     "owner": "newrelic",
     "repo": "terraform-provider-newrelic",
-    "rev": "v3.102.2",
+    "rev": "v3.102.4",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-dfv1yokhbfdG6ikpPNKcqZXzmdyOTN14XAWULPTffZU="
   },
