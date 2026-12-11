@@ -1393,6 +1393,12 @@
     githubId = 117545308;
     name = "Alex";
   };
+  alex-bartleynees = {
+    email = "alex@alexbartleynees.com";
+    github = "alex-bartleynees";
+    githubId = 73970031;
+    name = "Alex Bartley Nees";
+  };
   alex-fu27 = {
     email = "alex.fu27@gmail.com";
     github = "alex-fu27";
