@@ -4,10 +4,10 @@
   fetchFromGitHub,
   python3Packages,
   qt6,
-  snagboot,
   testers,
   gitUpdater,
   udevCheckHook,
+  withGui ? true,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -31,35 +31,42 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    qt6.wrapQtAppsHook
     udevCheckHook
-  ];
-
-  buildInputs = [
-    qt6.qtbase
-    qt6.qtdeclarative
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    qt6.qtwayland
+  ++ lib.optionals withGui [
+    qt6.wrapQtAppsHook
   ];
 
-  dependencies = with python3Packages; [
-    pyyaml
-    pyusb
-    pyserial
-    tftpy
-    crccheck
-    libfdt
-    packaging
-    pyside6
-    xmodem
-  ];
+  buildInputs =
+    lib.optionals withGui [
+      qt6.qtbase
+      qt6.qtdeclarative
+    ]
+    ++ lib.optionals (withGui && stdenv.hostPlatform.isLinux) [
+      qt6.qtwayland
+    ];
+
+  dependencies =
+    with python3Packages;
+    [
+      pyyaml
+      pyusb
+      pyserial
+      tftpy
+      crccheck
+      libfdt
+      packaging
+      xmodem
+    ]
+    ++ lib.optionals withGui [
+      pyside6
+    ];
 
   pythonRemoveDeps = [ "pylibfdt" ];
 
   dontWrapQtApps = true;
 
-  preFixup = ''
+  preFixup = lib.optionalString withGui ''
     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
   '';
 
@@ -78,16 +85,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "snagflash"
   ];
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-    rules="src/snagrecover/50-snagboot.rules"
-    if [ ! -f "$rules" ]; then
-        echo "$rules is missing, must update the Nix file."
-        exit 1
-    fi
+  postInstall =
+    lib.optionalString (!withGui) ''
+      rm $out/bin/snagfactory
+    ''
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      rules="src/snagrecover/50-snagboot.rules"
+      if [ ! -f "$rules" ]; then
+          echo "$rules is missing, must update the Nix file."
+          exit 1
+      fi
 
-    mkdir -p "$out/lib/udev/rules.d"
-    cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
-  '';
+      mkdir -p "$out/lib/udev/rules.d"
+      cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
+    '';
 
   passthru = {
     updateScript = gitUpdater {
@@ -96,7 +107,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     };
 
     tests.version = testers.testVersion {
-      package = snagboot;
+      package = finalAttrs.finalPackage;
       command = "snagrecover --version";
       version = "v${finalAttrs.version}";
     };
