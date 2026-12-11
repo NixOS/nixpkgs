@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-gateway-pop";
-  version = "0.1.7";
+  version = "0.1.8";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_gateway_pop";
     inherit (finalAttrs) version;
-    hash = "sha256-bqhnZm7MmcTPrtu/poVAzxCtMR8oOnpuUiFCWkaT6lk=";
+    hash = "sha256-rlSrTaxY9jqo1gE8b0sHGLxF8pkwkgahrUWFHgCkeWk=";
   };
 
   build-system = [ setuptools ];
