@@ -553,10 +553,8 @@ in
                     ln -s ${cfg.logDir} ${appDir}/log
                     ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
                     # Expose PHP Composer for scripts
-                    mkdir -p $out/bin
-                    echo "#!${lib.getExe pkgs.dash}" >"$out/bin/movim-composer"
-                    echo "${finalAttrs.php.packages.composer}/bin/composer --working-dir="${appDir}" \"\$@\"" >>"$out/bin/movim-composer"
-                    chmod +x "$out/bin/movim-composer"
+                    makeBinaryWrapper "${lib.getBin finalAttrs.php.packages.composer}/bin/composer" "$out/bin/movim-composer" \
+                      --add-flags "--working-dir=${appDir}"
                   ''
                   + lib.optionalString (podConfigFlags != "") (
                     lib.concatStringsSep "\n" (
