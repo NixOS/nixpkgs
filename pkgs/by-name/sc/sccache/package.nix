@@ -22,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
 
+  __structuredAttrs = true;
+
   buildFeatures = lib.optionals distributed [
     "dist-client"
     "dist-server"
