@@ -355,7 +355,10 @@ stdenv.mkDerivation (
         homepage = "https://revolutionarygamesstudio.com/";
         changelog = "https://github.com/Revolutionary-Games/Thrive/releases/tag/v${finalAttrs.version}";
         license = lib.licenses.gpl3Plus;
-        maintainers = with lib.maintainers; [ philocalyst ];
+        maintainers = with lib.maintainers; [
+          gamedungeon
+          philocalyst
+        ];
         mainProgram = "thrive";
         platforms = with lib.platforms; darwin ++ linux;
       };
