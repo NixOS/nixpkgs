@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   bison,
   gcc,
@@ -30,8 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-drvQXfDZCZRycBZt/VNngy8zs4XVJg+d1b4dQXVcyFU=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ bison ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    bison
+  ];
+  buildInputs = [ bashNonInteractive ]; # Shebang of ispin.tcl
 
   sourceRoot = "${finalAttrs.src.name}/Src";
 
