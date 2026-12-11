@@ -16,27 +16,40 @@
   django-cms,
   gettext,
   iptools,
+  setuptools-scm,
 }:
 
+let
+  # django-cms requires django-treebeard<6
+  django-treebeard' = django-treebeard.overridePythonAttrs (old: {
+    version = "5.3.1";
+    src = old.src.override {
+      hash = "sha256-s2s/cN1daeST9YxvjwJSH4mbT/gg5/J3n4F6g+S15Rc=";
+    };
+  });
+in
 buildPythonPackage rec {
   pname = "django-cms";
-  version = "5.0.6";
+  version = "5.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-cms";
     repo = "django-cms";
     tag = version;
-    hash = "sha256-pYxIW/GGBIKzsQs2QJiRkScDPzSf3YXC+HkDsfAgg/w=";
+    hash = "sha256-CIP1tlo4dtbWiBYbw6PYCTGwC0s2kPp9XZSv9jCg/pA=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
 
   dependencies = [
     django
     django-classy-tags
     django-formtools
-    django-treebeard
+    django-treebeard'
     django-sekizai
     djangocms-admin-style
   ];
