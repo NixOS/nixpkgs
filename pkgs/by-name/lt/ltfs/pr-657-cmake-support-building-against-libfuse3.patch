@@ -1,0 +1,2094 @@
+From 472a85664503013daab6194a10d5659f2527bb5b Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Fri, 12 Jun 2026 12:09:15 +0200
+Subject: [PATCH 1/9] Add libfuse 3 support, default on Linux
+
+configure prefers fuse3 on Linux and falls back to fuse2; --with-fuse2 forces
+the libfuse 2 API and stays the default on macOS and the BSDs.
+---
+ README.md                       |  20 +++-
+ configure.ac                    |  38 +++++++-
+ src/libltfs/ltfs_fuse_version.h |   6 ++
+ src/ltfs_fuse.c                 | 162 +++++++++++++++++++++++++++++---
+ src/main.c                      |  28 +++++-
+ 5 files changed, 238 insertions(+), 16 deletions(-)
+
+diff --git a/README.md b/README.md
+index ca8ef1f9..046a0eea 100644
+--- a/README.md
++++ b/README.md
+@@ -38,7 +38,7 @@ These instructions will get you a copy of the project up and running on your loc
+   * automake 1.13.4 or later
+   * autoconf 2.69 or later
+   * libtool 2.4.2 or later
+-  * fuse 2.6.0 or later
++  * fuse3 3.4.0 or later (default), or fuse 2.6.0 or later with `--with-fuse2`
+   * uuid 1.36 or later (Linux)
+   * libxml-2.0 2.6.16 or later
+   * net-snmp 5.3 or later
+@@ -199,8 +199,26 @@ make install
+ 
+ `./configure --help` shows various options for build and install.
+ 
++On Linux the build uses libfuse 3 (package `libfuse3-dev` on Debian/Ubuntu,
++`fuse3-devel` on Fedora/RHEL). Pass `--with-fuse2` to build against the
++legacy libfuse 2 API instead; macOS, FreeBSD, and NetBSD currently use the
++libfuse 2 API by default.
++
++FUSE 3 builds negotiate request sizes up to 1 MiB (tunable with
++`-o max_write=<bytes>`), serve directory listings through readdirplus, and
++support `-o direct_io` to bypass the kernel page cache entirely so large
++archive jobs do not fill it (mmap does not work on files opened this way).
++
+ In some systems, you might need `sudo ldconfig -v` after `make install` to load the shared libraries correctly.
+ 
++## Running the test suite
++
++`make check` runs integration tests against a tape emulated in a local
++directory by the file backend; no tape hardware is required. The tests need
++a Linux host with `/dev/fuse` and are skipped elsewhere. On macOS,
++`tests/run-in-docker.sh [configure-options...]` builds and runs the suite
++inside an Ubuntu container.
++
+ #### Parameter settings of the sg driver
+ 
+ LTFS uses the sg driver by default. You can improve reliability to change parameters of the sg driver below.
+diff --git a/configure.ac b/configure.ac
+index 3e4ec856..3c329f9a 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -294,7 +294,39 @@ fi
+ dnl
+ dnl Check for FUSE, libuuid, and libxml2
+ dnl
+-PKG_CHECK_MODULES([FUSE_MODULE], [fuse >= 2.6.0])
++dnl libfuse 3 is preferred on Linux, falling back to libfuse 2 when the
++dnl fuse3 development files are not installed. --with-fuse2 forces the
++dnl legacy libfuse 2 API; it is also the default on the other platforms
++dnl until their fuse3 stacks are verified.
++dnl
++AC_ARG_WITH([fuse2],
++    [AS_HELP_STRING([--with-fuse2],
++        [build against libfuse 2 instead of libfuse 3])],
++    [with_fuse2=$withval],
++    [with_fuse2=default])
++if test "x${with_fuse2}" = "xdefault" && test "x${host_linux}" != "xyes"
++then
++    with_fuse2=yes
++fi
++
++if test "x${with_fuse2}" = "xyes"
++then
++    PKG_CHECK_MODULES([FUSE_MODULE], [fuse >= 2.6.0])
++elif test "x${with_fuse2}" = "xno"
++then
++    PKG_CHECK_MODULES([FUSE_MODULE], [fuse3 >= 3.4.0])
++else
++    PKG_CHECK_MODULES([FUSE_MODULE], [fuse3 >= 3.4.0],
++        [with_fuse2=no],
++        [PKG_CHECK_MODULES([FUSE_MODULE], [fuse >= 2.6.0], [with_fuse2=yes])])
++fi
++AC_MSG_CHECKING([for the FUSE API version to use])
++if test "x${with_fuse2}" = "xyes"
++then
++    AC_MSG_RESULT([2])
++else
++    AC_MSG_RESULT([3])
++fi
+ PKG_CHECK_MODULES([LIBXML2_MODULE], [libxml-2.0 >= 2.6.16])
+ 
+ if test "x${host_mac}" = "xyes"
+@@ -474,6 +506,10 @@ dnl Update flags
+ dnl Sets CFLAGS to force optimization and debugging options, which isn't quite kosher
+ dnl
+ AM_CPPFLAGS="-D_GNU_SOURCE -I\$(top_srcdir)/src -DLTFS_CONFIG_FILE='\"${sysconfdir}/ltfs.conf\"' -DLTFS_BASE_DIR='\"${prefix}\"'"
++if test "x${with_fuse2}" != "xyes"
++then
++    AM_CPPFLAGS="${AM_CPPFLAGS} -DHAVE_FUSE3"
++fi
+ AM_CFLAGS="-Wall -Wsign-compare -fsigned-char ${FUSE_MODULE_CFLAGS} ${UUID_MODULE_CFLAGS} ${LIBXML2_MODULE_CFLAGS} ${ICU_MODULE_CFLAGS} ${SNMP_ENABLE} ${SNMP_MODULE_CFLAGS}"
+ 
+ if test "x$use_fast" = "xyes"
+diff --git a/src/libltfs/ltfs_fuse_version.h b/src/libltfs/ltfs_fuse_version.h
+index 0b11382c..44e1cabf 100644
+--- a/src/libltfs/ltfs_fuse_version.h
++++ b/src/libltfs/ltfs_fuse_version.h
+@@ -50,6 +50,12 @@
+ #ifndef __ltfs_fuse_version_h__
+ #define __ltfs_fuse_version_h__
+ 
++/* HAVE_FUSE3 is set on the compiler command line by configure
++ * (default on Linux; --with-fuse2 selects the libfuse 2 API). */
++#ifdef HAVE_FUSE3
++#define FUSE_USE_VERSION 31
++#else
+ #define FUSE_USE_VERSION 26
++#endif
+ 
+ #endif /* __ltfs_fuse_version_h__ */
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index db4d3a5c..a0f83d6d 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -84,6 +84,26 @@ static struct fuse_context *context;
+ #define FUSE_REQ_ENTER(r)   REQ_NUMBER(REQ_STAT_ENTER, REQ_FUSE, r)
+ #define FUSE_REQ_EXIT(r)    REQ_NUMBER(REQ_STAT_EXIT,  REQ_FUSE, r)
+ 
++/* The FUSE 3 directory filler takes an extra flags argument. */
++#ifdef HAVE_FUSE3
++#define LTFS_FILL(filler, buf, name, st, off) (filler)(buf, name, st, off, 0)
++#else
++#define LTFS_FILL(filler, buf, name, st, off) (filler)(buf, name, st, off)
++#endif
++
++#ifdef HAVE_FUSE3
++#ifndef RENAME_NOREPLACE
++#define RENAME_NOREPLACE (1 << 0)
++#endif
++#ifndef RENAME_EXCHANGE
++#define RENAME_EXCHANGE  (1 << 1)
++#endif
++#endif
++
++/* Handle-based variants; on FUSE 3 they are reached through getattr/truncate. */
++int ltfs_fuse_fgetattr(const char *path, struct stat *stbuf, struct fuse_file_info *fi);
++int ltfs_fuse_ftruncate(const char *path, off_t length, struct fuse_file_info *fi);
++
+ struct ltfs_file_handle *_new_ltfs_file_handle(struct file_info *fi)
+ {
+ 	int ret;
+@@ -278,7 +298,7 @@ int ltfs_fuse_fgetattr(const char *path, struct stat *stbuf, struct fuse_file_in
+ 	return errormap_fuse_error(ret);
+ }
+ 
+-int ltfs_fuse_getattr(const char *path, struct stat *stbuf)
++static int _ltfs_fuse_getattr_path(const char *path, struct stat *stbuf)
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	struct dentry_attr attr;
+@@ -299,6 +319,20 @@ int ltfs_fuse_getattr(const char *path, struct stat *stbuf)
+ 	return errormap_fuse_error(ret);
+ }
+ 
++#ifdef HAVE_FUSE3
++int ltfs_fuse_getattr(const char *path, struct stat *stbuf, struct fuse_file_info *fi)
++{
++	if (fi)
++		return ltfs_fuse_fgetattr(path, stbuf, fi);
++	return _ltfs_fuse_getattr_path(path, stbuf);
++}
++#else
++int ltfs_fuse_getattr(const char *path, struct stat *stbuf)
++{
++	return _ltfs_fuse_getattr_path(path, stbuf);
++}
++#endif
++
+ 
+ int ltfs_fuse_access(const char *path, int mode)
+ {
+@@ -591,7 +625,11 @@ int ltfs_fuse_flush(const char *path, struct fuse_file_info *fi)
+ 	return errormap_fuse_error(ret);
+ }
+ 
++#ifdef HAVE_FUSE3
++int ltfs_fuse_utimens(const char *path, const struct timespec ts[2], struct fuse_file_info *fi)
++#else
+ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
++#endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	struct ltfs_timespec tsTmp[2];
+@@ -603,13 +641,28 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ 	tsTmp[0] = ltfs_timespec_from_timespec(&ts[0]);
+ 	tsTmp[1] = ltfs_timespec_from_timespec(&ts[1]);
+ 
+-	ltfsmsg(LTFS_DEBUG, 14038D, path);
+-	ret = ltfs_fsops_utimens_path(path, tsTmp, &id, priv->data);
++	id.uid = 0;
++	id.ino = 0;
++
++#ifdef HAVE_FUSE3
++	/* With nullpath_ok set, FUSE 3 may pass a NULL path for a handle-based
++	 * call on an open (possibly unlinked) file; operate on the handle. */
++	if (fi) {
++		struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
++		ltfsmsg(LTFS_DEBUG, 14038D, _dentry_name(path, file->file_info));
++		ret = ltfs_fsops_utimens(file->file_info->dentry_handle, tsTmp, priv->data);
++		id.uid = ((struct dentry *)(file->file_info->dentry_handle))->uid;
++	} else
++#endif
++	{
++		ltfsmsg(LTFS_DEBUG, 14038D, path);
++		ret = ltfs_fsops_utimens_path(path, tsTmp, &id, priv->data);
++	}
+ 
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_UTIMENS), ret, id.uid);
+ 
+ 	if (ret)
+-		ltfsmsg(LTFS_ERR, 10020E, "utimens", path, 0, 0);
++		ltfsmsg(LTFS_ERR, 10020E, "utimens", path ? path : "(fh)", 0, 0);
+ 
+ 	return errormap_fuse_error(ret);
+ }
+@@ -618,7 +671,11 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+  * Change the mode of a file or directory. Since LTFS does not support full Unix permissions,
+  * this function just sets or clears the read-only flag.
+  */
++#ifdef HAVE_FUSE3
++int ltfs_fuse_chmod(const char *path, mode_t mode, struct fuse_file_info *fi)
++#else
+ int ltfs_fuse_chmod(const char *path, mode_t mode)
++#endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
+@@ -627,13 +684,28 @@ int ltfs_fuse_chmod(const char *path, mode_t mode)
+ 
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_CHMOD), (uint64_t)mode, 0);
+ 
+-	ltfsmsg(LTFS_DEBUG, 14039D, path);
+-	ret = ltfs_fsops_set_readonly_path(path, new_readonly, &id, priv->data);
++	id.uid = 0;
++	id.ino = 0;
++
++#ifdef HAVE_FUSE3
++	/* With nullpath_ok set, FUSE 3 may pass a NULL path for a handle-based
++	 * call on an open (possibly unlinked) file; operate on the handle. */
++	if (fi) {
++		struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
++		ltfsmsg(LTFS_DEBUG, 14039D, _dentry_name(path, file->file_info));
++		ret = ltfs_fsops_set_readonly(file->file_info->dentry_handle, new_readonly, priv->data);
++		id.uid = ((struct dentry *)(file->file_info->dentry_handle))->uid;
++	} else
++#endif
++	{
++		ltfsmsg(LTFS_DEBUG, 14039D, path);
++		ret = ltfs_fsops_set_readonly_path(path, new_readonly, &id, priv->data);
++	}
+ 
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_CHMOD), ret, id.uid);
+ 
+ 	if (ret)
+-		ltfsmsg(LTFS_ERR, 10020E, "chmod", path, mode, 0);
++		ltfsmsg(LTFS_ERR, 10020E, "chmod", path ? path : "(fh)", mode, 0);
+ 
+ 	return errormap_fuse_error(ret);
+ }
+@@ -642,7 +714,11 @@ int ltfs_fuse_chmod(const char *path, mode_t mode)
+  * Set ownership of a file or directory. Succeeds, but has no effect: user/group are
+  * controlled by mount-time options uid and gid.
+  */
++#ifdef HAVE_FUSE3
++int ltfs_fuse_chown(const char *path, uid_t user, gid_t group, struct fuse_file_info *fi)
++#else
+ int ltfs_fuse_chown(const char *path, uid_t user, gid_t group)
++#endif
+ {
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_CHOWN), ((uint64_t)user << 32) + group, 0);
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_CHOWN), 0, 0);
+@@ -746,7 +822,7 @@ int ltfs_fuse_mkdir(const char *path, mode_t mode)
+ 	return errormap_fuse_error(ret);
+ }
+ 
+-int ltfs_fuse_truncate(const char *path, off_t length)
++static int _ltfs_fuse_truncate_path(const char *path, off_t length)
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
+@@ -763,6 +839,20 @@ int ltfs_fuse_truncate(const char *path, off_t length)
+ 	return errormap_fuse_error(ret);
+ }
+ 
++#ifdef HAVE_FUSE3
++int ltfs_fuse_truncate(const char *path, off_t length, struct fuse_file_info *fi)
++{
++	if (fi)
++		return ltfs_fuse_ftruncate(path, length, fi);
++	return _ltfs_fuse_truncate_path(path, length);
++}
++#else
++int ltfs_fuse_truncate(const char *path, off_t length)
++{
++	return _ltfs_fuse_truncate_path(path, length);
++}
++#endif
++
+ int ltfs_fuse_ftruncate(const char *path, off_t length, struct fuse_file_info *fi)
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+@@ -815,12 +905,30 @@ int ltfs_fuse_rmdir(const char *path)
+ 	return errormap_fuse_error(ret);
+ }
+ 
++#ifdef HAVE_FUSE3
++int ltfs_fuse_rename(const char *from, const char *to, unsigned int flags)
++#else
+ int ltfs_fuse_rename(const char *from, const char *to)
++#endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
+ 	int ret;
+ 
++#ifdef HAVE_FUSE3
++	/* LTFS cannot swap two dentries atomically, and unknown flags
++	 * must be rejected rather than ignored. */
++	if (flags & ~(unsigned int)RENAME_NOREPLACE)
++		return -EINVAL;
++	if (flags & RENAME_NOREPLACE) {
++		struct dentry_attr attr;
++		ltfs_file_id existing_id;
++
++		if (ltfs_fsops_getattr_path(to, &attr, &existing_id, priv->data) == 0)
++			return -EEXIST;
++	}
++#endif
++
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_RENAME), 0, 0);
+ 
+ 	ltfsmsg(LTFS_DEBUG, 14046D, from, to);
+@@ -853,9 +961,9 @@ int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
+ 		return ret;
+ 	}
+ 
+-	ret = filler(buf, new_name, NULL, 0);
++	ret = LTFS_FILL(filler, buf, new_name, NULL, 0);
+ #else
+-	ret = filler(buf, name, NULL, 0);
++	ret = LTFS_FILL(filler, buf, name, NULL, 0);
+ #endif
+ 
+ 	free(new_name);
+@@ -864,8 +972,13 @@ int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
+ 	return 0;
+ }
+ 
++#ifdef HAVE_FUSE3
++int ltfs_fuse_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
++	off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags flags)
++#else
+ int ltfs_fuse_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
+ 	off_t offset, struct fuse_file_info *fi)
++#endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
+@@ -875,12 +988,12 @@ int ltfs_fuse_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
+ 
+ 	ltfsmsg(LTFS_DEBUG, 14047D, _dentry_name(path, file->file_info));
+ 
+-	if (filler(buf, ".",  NULL, 0)) {
++	if (LTFS_FILL(filler, buf, ".",  NULL, 0)) {
+ 		/* No buffer space */
+ 		ltfsmsg(LTFS_DEBUG, 14026D);
+ 		return -ENOBUFS;
+ 	}
+-	if (filler(buf, "..", NULL, 0)) {
++	if (LTFS_FILL(filler, buf, "..", NULL, 0)) {
+ 		/* No buffer space */
+ 		ltfsmsg(LTFS_DEBUG, 14026D);
+ 		return -ENOBUFS;
+@@ -1061,13 +1174,32 @@ int ltfs_fuse_removexattr(const char *path, const char *name)
+  * Mount the filesystem. This function assumes a volume has been
+  * allocated and ltfs_mount has been called; it just does some secondary setup.
+  */
++#ifdef HAVE_FUSE3
++void * ltfs_fuse_mount(struct fuse_conn_info *conn, struct fuse_config *cfg)
++#else
+ void * ltfs_fuse_mount(struct fuse_conn_info *conn)
++#endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	struct statvfs *stats = &priv->fs_stats;
+ 
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_MOUNT), 0, 0);
+ 
++#ifdef HAVE_FUSE3
++	/* Options that were passed as -o arguments on FUSE 2.
++	 * use_ino: pass LTFS UIDs through as inode numbers (needs 64-bit ino_t).
++	 * hard_remove: unlink files instead of renaming them to .fuse_hidden.
++	 * nullpath_ok: handle-based operations may receive a NULL path. */
++	if (sizeof(ino_t) >= 8)
++		cfg->use_ino = 1;
++	cfg->hard_remove = 1;
++	cfg->nullpath_ok = 1;
++
++	/* Tape reads must stay ordered; FUSE 3 enables asynchronous reads by
++	 * default (the -o sync_read mount option was removed). */
++	conn->want &= ~FUSE_CAP_ASYNC_READ;
++#endif
++
+ 	if (priv->pid_orig != getpid()) {
+ 		/*
+ 		 * Reopen device when LTFS was forked in fuse_main().
+@@ -1206,7 +1338,9 @@ struct fuse_operations ltfs_ops = {
+ 	.init        = ltfs_fuse_mount,
+ 	.destroy     = ltfs_fuse_umount,
+ 	.getattr     = ltfs_fuse_getattr,
++#ifndef HAVE_FUSE3
+ 	.fgetattr    = ltfs_fuse_fgetattr,
++#endif
+ 	.access      = ltfs_fuse_access,
+ 	.statfs      = ltfs_fuse_statfs,
+ 	.open        = ltfs_fuse_open,
+@@ -1218,7 +1352,9 @@ struct fuse_operations ltfs_ops = {
+ 	.chown       = ltfs_fuse_chown,
+ 	.create      = ltfs_fuse_create,
+ 	.truncate    = ltfs_fuse_truncate,
++#ifndef HAVE_FUSE3
+ 	.ftruncate   = ltfs_fuse_ftruncate,
++#endif
+ 	.unlink      = ltfs_fuse_unlink,
+ 	.rename      = ltfs_fuse_rename,
+ 	.mkdir       = ltfs_fuse_mkdir,
+@@ -1235,7 +1371,9 @@ struct fuse_operations ltfs_ops = {
+ 	.removexattr = ltfs_fuse_removexattr,
+ 	.symlink     = ltfs_fuse_symlink,
+ 	.readlink    = ltfs_fuse_readlink,
++#ifndef HAVE_FUSE3
+ #if FUSE_VERSION >= 28
+ 	.flag_nullpath_ok = 1,
+ #endif
++#endif
+ };
+diff --git a/src/main.c b/src/main.c
+index 05696035..d084e7ff 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -60,6 +60,9 @@
+ #include <grp.h>
+ 
+ #include "ltfs_fuse.h"
++#ifdef HAVE_FUSE3
++#include <fuse_lowlevel.h>   /* fuse_parse_cmdline, struct fuse_cmdline_opts */
++#endif
+ #include "libltfs/ltfs.h"
+ #include "ltfs_copyright.h"
+ #include "libltfs/pathname.h"
+@@ -746,6 +749,10 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
++#ifndef HAVE_FUSE3
++	/* On FUSE 3 these are set through struct fuse_config in the init
++	 * callback (ltfs_fuse_mount); the mount options no longer exist. */
++
+ 	/* Unlink objects from the file system instead of having them renamed to .fuse_hidden */
+ 	ret = fuse_opt_add_arg(&args, "-ohard_remove");
+ 	if (ret < 0) {
+@@ -761,6 +768,7 @@ int main(int argc, char **argv)
+ 		ltfsmsg(LTFS_ERR, 14001E, "sync_read", ret);
+ 		return 1;
+ 	}
++#endif
+ 
+ #ifdef __APPLE__
+     /* Change MacFUSE timeout from 60 secs to 3100 secs (41mins) */
+@@ -787,14 +795,17 @@ int main(int argc, char **argv)
+ 	}
+ #endif
+ 
++#ifndef HAVE_FUSE3
+ #if FUSE_VERSION >= 28
+-	/* For FUSE 2.8 or higher, automatically enable big_writes */
++	/* For FUSE 2.8 or higher, automatically enable big_writes.
++	 * FUSE 3 removed the option; large writes are always enabled. */
+ 	ret = fuse_opt_add_arg(&args, "-obig_writes");
+ 	if (ret < 0) {
+ 		/* Could not enable FUSE option */
+ 		ltfsmsg(LTFS_ERR, 14001E, "big_writes", ret);
+ 		return 1;
+ 	}
++#endif
+ #endif
+ 
+ 	/* Set up permissions based on mount options and current user information */
+@@ -971,8 +982,10 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 		ltfsmsg(LTFS_INFO, 14095I);
+ 	}
+ 
++#ifndef HAVE_FUSE3
+ 	/* If the local inode space is big enough, have FUSE pass through our UIDs as inode
+-	 * numbers instead of generating its own. */
++	 * numbers instead of generating its own. On FUSE 3 this is set through
++	 * struct fuse_config in the init callback. */
+ 	if (sizeof(ino_t) >= 8) {
+ 		ret = fuse_opt_add_arg(args, "-ouse_ino");
+ 		if (ret < 0) {
+@@ -981,6 +994,7 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 			return 1;
+ 		}
+ 	}
++#endif
+ 
+ 	/* Set file system name to "ltfs:devname" in case FUSE doesn't pick it up */
+ 	snprintf(fsname, sizeof(fsname), "-ofsname=ltfs:%s", priv->devname);
+@@ -1223,7 +1237,17 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 	for ( i=0; i<args->argc; i++) {
+ 		fuse_opt_add_arg(&tmpa, args->argv[i]);
+ 	}
++#ifdef HAVE_FUSE3
++	{
++		struct fuse_cmdline_opts cmdline_opts;
++
++		ret = fuse_parse_cmdline(&tmpa, &cmdline_opts);
++		if (ret == 0)
++			mountpoint = cmdline_opts.mountpoint;
++	}
++#else
+ 	ret = fuse_parse_cmdline( &tmpa, &mountpoint, NULL, NULL);
++#endif
+ 	fuse_opt_free_args(&tmpa);
+ 	if (ret < 0 || mountpoint == NULL) {
+ 		ltfsmsg(LTFS_ERR, 14094E, ret);
+
+From b19a31be0bf05a9d8106f7305f3dfced8ccd6cfd Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Fri, 12 Jun 2026 12:09:38 +0200
+Subject: [PATCH 2/9] Enable the FUSE 3 performance features
+
+1 MiB requests, -o direct_io and readdirplus. parallel_direct_writes is
+detected at configure time; libfuse 3.14 lacks it.
+---
+ configure.ac               |  16 ++++++
+ messages/bin_ltfs/root.txt |   6 ++-
+ src/libltfs/ltfs.h         |   5 ++
+ src/libltfs/ltfs_fsops.c   |  90 ++++++++++++++++++++++++++++++++
+ src/libltfs/ltfs_fsops.h   |   7 +++
+ src/ltfs_fuse.c            | 104 ++++++++++++++++++++++++++++++++++---
+ src/ltfs_fuse.h            |   6 +++
+ src/main.c                 |  17 ++++++
+ 8 files changed, 242 insertions(+), 9 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 3c329f9a..23e1ffc8 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -327,6 +327,22 @@ then
+ else
+     AC_MSG_RESULT([3])
+ fi
++
++dnl
++dnl struct fuse_file_info.parallel_direct_writes appeared in libfuse 3.15;
++dnl detect the member instead of relying on version numbers.
++dnl
++if test "x${with_fuse2}" != "xyes"
++then
++    SAVE_CFLAGS=$CFLAGS
++    CFLAGS="$CFLAGS ${FUSE_MODULE_CFLAGS} -DFUSE_USE_VERSION=31"
++    AC_CHECK_MEMBER([struct fuse_file_info.parallel_direct_writes],
++        [AC_DEFINE([HAVE_FUSE_PARALLEL_DIRECT_WRITES], [1],
++            [Define to 1 if struct fuse_file_info has parallel_direct_writes])],
++        [],
++        [[#include <fuse.h>]])
++    CFLAGS="$SAVE_CFLAGS"
++fi
+ PKG_CHECK_MODULES([LIBXML2_MODULE], [libxml-2.0 >= 2.6.16])
+ 
+ if test "x${host_mac}" = "xyes"
+diff --git a/messages/bin_ltfs/root.txt b/messages/bin_ltfs/root.txt
+index 3a9cd000..e42105d7 100644
+--- a/messages/bin_ltfs/root.txt
++++ b/messages/bin_ltfs/root.txt
+@@ -154,7 +154,9 @@ root:table {
+ 		14115E:string { "Invalid scsi_append_only_mode option: %s." }
+                 14116E:string { "This medium is not supported (%d)." }
+ 		14123W:string { "The main function of FUSE returned error (%d)." }
+-		
++		14124I:string { "FUSE maximum request size is %u KiB." }
++		14125W:string { "The max_write option is ignored when built against FUSE 2." }
++
+ 		// 14150 - 14199 are reserved for LE+
+ 
+ 		// Help messages
+@@ -244,5 +246,7 @@ root:table {
+ 		// Reserved 14466I
+ 		14467I:string { "    -o syslogtrace            Enable diagnostic output to stderr and syslog(same as verbose=303)" }
+ 		// Reserved 14468I
++		14469I:string { "    -o max_write=<num>        Maximum size of a FUSE request in bytes (FUSE 3 builds only, default: 1048576)" }
++		14470I:string { "    -o direct_io              Bypass the kernel page cache for all file I/O (disables mmap)" }
+ 	}
+ }
+diff --git a/src/libltfs/ltfs.h b/src/libltfs/ltfs.h
+index 5a792f55..53226ccd 100644
+--- a/src/libltfs/ltfs.h
++++ b/src/libltfs/ltfs.h
+@@ -210,6 +210,11 @@ struct device_data;
+  * or a negative value on error. */
+ typedef int (*ltfs_dir_filler) (void *buf, const char *name, void *priv);
+ 
++/* Directory listing callback that also receives the entry's attributes.
++ * attr may be NULL when the backing store yields names only. */
++typedef int (*ltfs_dir_filler_attr) (void *buf, const char *name,
++	const struct dentry_attr *attr, void *priv);
++
+ /**
+  * All capacities are relative to filesystem block size.
+  */
+diff --git a/src/libltfs/ltfs_fsops.c b/src/libltfs/ltfs_fsops.c
+index 3b7f57d6..68a68379 100644
+--- a/src/libltfs/ltfs_fsops.c
++++ b/src/libltfs/ltfs_fsops.c
+@@ -1414,6 +1414,96 @@ int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void
+ 	return ret;
+ }
+ 
++/* Copy a child's attributes without taking the volume lock again;
++ * the caller already holds it (same fields as ltfs_fsops_getattr). */
++static void _fsops_child_attr(struct dentry *child, struct dentry_attr *attr,
++	struct ltfs_volume *vol)
++{
++	acquireread_mrsw(&child->meta_lock);
++
++	if (child->isslink)
++		attr->size = strlen(child->target.name);
++	else
++		attr->size = child->size;
++
++	attr->alloc_size = child->realsize;
++	attr->blocksize = vol->label->blocksize;
++	attr->uid = child->uid;
++	attr->nlink = child->link_count;
++	attr->create_time = child->creation_time;
++	attr->access_time = child->access_time;
++	attr->modify_time = child->modify_time;
++	attr->change_time = child->change_time;
++	attr->backup_time = child->backup_time;
++	attr->readonly = child->readonly;
++	attr->isdir = child->isdir;
++	attr->isslink = child->isslink;
++
++	releaseread_mrsw(&child->meta_lock);
++
++	if (! child->isdir && ! child->isslink && iosched_initialized(vol))
++		attr->size = iosched_get_filesize(child, vol);
++}
++
++int ltfs_fsops_readdir_attr(struct dentry *d, void *buf, ltfs_dir_filler_attr filler,
++	void *filler_priv, struct ltfs_volume *vol)
++{
++	int ret = 0;
++	struct name_list *entry, *tmp;
++	struct dentry_attr attr;
++
++	CHECK_ARG_NULL(d, -LTFS_NULL_ARG);
++	CHECK_ARG_NULL(filler, -LTFS_NULL_ARG);
++	CHECK_ARG_NULL(vol, -LTFS_NULL_ARG);
++
++	if (! d->isdir)
++		return -LTFS_ISFILE;
++
++	ret = ltfs_get_volume_lock(false, vol);
++	if (ret < 0)
++		return ret;
++
++	acquireread_mrsw(&d->contents_lock);
++	if (dcache_initialized(vol)) {
++		/* The dentry cache yields names only */
++		int i;
++		char **namelist = NULL;
++		ret = dcache_readdir(d, false, (void ***) &namelist, vol);
++		if (ret == 0 && namelist) {
++			for (i=0; namelist[i]; ++i) {
++				ret = filler(buf, namelist[i], NULL, filler_priv);
++				if (ret < 0)
++					break;
++			}
++			for (i=0; namelist[i]; ++i)
++				free(namelist[i]);
++			free(namelist);
++		}
++	} else {
++		if (HASH_COUNT(d->child_list) != 0) {
++			HASH_SORT(d->child_list, fs_hash_sort_by_uid);
++			HASH_ITER(hh, d->child_list, entry, tmp) {
++				_fsops_child_attr(entry->d, &attr, vol);
++				ret = filler(buf, entry->d->platform_safe_name, &attr, filler_priv);
++				if (ret < 0)
++					break;
++			}
++		}
++	}
++	releaseread_mrsw(&d->contents_lock);
++
++	/* Update access time */
++	if (ret == 0) {
++		acquirewrite_mrsw(&d->meta_lock);
++		get_current_timespec(&d->access_time);
++		releasewrite_mrsw(&d->meta_lock);
++		ltfs_set_index_dirty(true, true, vol->index);
++	}
++
++	releaseread_mrsw(&vol->lock);
++	return ret;
++}
++
+ int _ltfs_fsops_read_direntry(struct dentry *d, struct ltfs_direntry *dirent,
+ 							  unsigned long index, bool root, struct ltfs_volume *vol)
+ {
+diff --git a/src/libltfs/ltfs_fsops.h b/src/libltfs/ltfs_fsops.h
+index cfdea5f3..25b1663e 100644
+--- a/src/libltfs/ltfs_fsops.h
++++ b/src/libltfs/ltfs_fsops.h
+@@ -324,6 +324,13 @@ int ltfs_fsops_removexattr(const char *path, const char *name, ltfs_file_id *id,
+ int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void *filler_priv,
+ 	struct ltfs_volume *vol);
+ 
++/**
++ * List a directory like ltfs_fsops_readdir, passing each entry's attributes
++ * to the filler as well. attr is NULL when the backing store yields names only.
++ */
++int ltfs_fsops_readdir_attr(struct dentry *d, void *buf, ltfs_dir_filler_attr filler,
++	void *filler_priv, struct ltfs_volume *vol);
++
+ /**
+  * Get an entry in the directory.
+  * It does get the "." and ".." entries only when d is specified non volume root directory.
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index a0f83d6d..8a6b84a6 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -104,6 +104,31 @@ static struct fuse_context *context;
+ int ltfs_fuse_fgetattr(const char *path, struct stat *stbuf, struct fuse_file_info *fi);
+ int ltfs_fuse_ftruncate(const char *path, off_t length, struct fuse_file_info *fi);
+ 
++#if !defined(__APPLE__) && FUSE_VERSION > 27
++/* Per-open cache policy. With -o direct_io every read and write bypasses
++ * the kernel page cache: requests arrive at the application's I/O size
++ * (up to the negotiated maximum) and stream straight to the daemon, at
++ * the cost of mmap support and kernel readahead. Otherwise the page
++ * cache is used and kept across opens (the daemon is the only writer).
++ * keep_cache must never be set while another open of the same file uses
++ * direct_io; the policy is mount-wide, so the modes cannot mix. */
++static void _ltfs_fuse_set_cache_flags(struct fuse_file_info *fi, struct ltfs_fuse_data *priv)
++{
++	if (priv->direct_io) {
++		fi->direct_io = 1;
++		fi->keep_cache = 0;
++#ifdef HAVE_FUSE_PARALLEL_DIRECT_WRITES
++		/* Writes are serialized further down; this only removes the
++		 * kernel-side exclusive lock for non-extending direct writes. */
++		fi->parallel_direct_writes = 1;
++#endif
++	} else {
++		fi->direct_io = 0;
++		fi->keep_cache = 1;
++	}
++}
++#endif
++
+ struct ltfs_file_handle *_new_ltfs_file_handle(struct file_info *fi)
+ {
+ 	int ret;
+@@ -442,10 +467,7 @@ int ltfs_fuse_open(const char *path, struct fuse_file_info *fi)
+ 		fi->direct_io = 1;
+ 	fi->keep_cache = 0;
+ #else
+-	/* cannot set keep cache if any process has the file open with direct_io set! so only
+-	 * set it on newer FUSE versions, where we don't use direct_io. */
+-	fi->direct_io = 0;
+-	fi->keep_cache = 1;
++	_ltfs_fuse_set_cache_flags(fi, priv);
+ #endif
+ #endif
+ 
+@@ -787,10 +809,7 @@ int ltfs_fuse_create(const char *path, mode_t mode, struct fuse_file_info *fi)
+ 	fi->direct_io = 1;
+ 	fi->keep_cache = 0;
+ #else
+-	/* cannot set keep cache if any process has the file open with direct_io set! so only
+-	 * set it on newer FUSE versions, where we don't use direct_io. */
+-	fi->direct_io = 0;
+-	fi->keep_cache = 1;
++	_ltfs_fuse_set_cache_flags(fi, priv);
+ #endif
+ #endif
+ 
+@@ -972,6 +991,56 @@ int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
+ 	return 0;
+ }
+ 
++#ifdef HAVE_FUSE3
++/* Context for _ltfs_fuse_filldir_plus */
++struct ltfs_fuse_fill_plus {
++	fuse_fill_dir_t filler;
++	struct ltfs_fuse_data *priv;
++};
++
++/* readdirplus filler: hand the entry's attributes to the kernel so it can
++ * prefill its inode cache and no getattr round trip is needed per entry. */
++static int _ltfs_fuse_filldir_plus(void *buf, const char *name,
++	const struct dentry_attr *attr, void *vpriv)
++{
++	struct ltfs_fuse_fill_plus *fill = vpriv;
++	struct stat st;
++	char *new_name;
++	int ret;
++
++	if (! attr)
++		return _ltfs_fuse_filldir(buf, name, fill->filler);
++
++	memset(&st, 0, sizeof(st));
++	_ltfs_fuse_attr_to_stat(&st, (struct dentry_attr *)attr, fill->priv);
++
++	ret = pathname_unformat(name, &new_name);
++	if (ret < 0) {
++		ltfsmsg(LTFS_ERR, 14027E, "unformat", ret);
++		return ret;
++	}
++
++#ifdef __APPLE__
++	free(new_name);
++
++	ret = pathname_nfd_normalize(name, &new_name);
++	if (ret < 0) {
++		ltfsmsg(LTFS_ERR, 14027E, "nfd", ret);
++		return ret;
++	}
++
++	ret = fill->filler(buf, new_name, &st, 0, FUSE_FILL_DIR_PLUS);
++#else
++	ret = fill->filler(buf, name, &st, 0, FUSE_FILL_DIR_PLUS);
++#endif
++
++	free(new_name);
++	if (ret)
++		return -ENOBUFS;
++	return 0;
++}
++#endif /* HAVE_FUSE3 */
++
+ #ifdef HAVE_FUSE3
+ int ltfs_fuse_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
+ 	off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags flags)
+@@ -999,6 +1068,14 @@ int ltfs_fuse_readdir(const char *path, void *buf, fuse_fill_dir_t filler,
+ 		return -ENOBUFS;
+ 	}
+ 
++#ifdef HAVE_FUSE3
++	if (flags & FUSE_READDIR_PLUS) {
++		struct ltfs_fuse_fill_plus fill = { .filler = filler, .priv = priv };
++
++		ret = ltfs_fsops_readdir_attr(file->file_info->dentry_handle, buf,
++									  _ltfs_fuse_filldir_plus, &fill, priv->data);
++	} else
++#endif
+ 	ret = ltfs_fsops_readdir(file->file_info->dentry_handle, buf, _ltfs_fuse_filldir,
+ 							 filler, priv->data);
+ 
+@@ -1198,6 +1275,17 @@ void * ltfs_fuse_mount(struct fuse_conn_info *conn)
+ 	/* Tape reads must stay ordered; FUSE 3 enables asynchronous reads by
+ 	 * default (the -o sync_read mount option was removed). */
+ 	conn->want &= ~FUSE_CAP_ASYNC_READ;
++
++	/* Request sizes up to max_write (libfuse >= 3.6 negotiates the
++	 * matching max_pages with the kernel). Read requests are bounded by
++	 * the same page limit. */
++	conn->max_write = priv->fuse_max_write;
++	ltfsmsg(LTFS_INFO, 14124I, (unsigned int)(conn->max_write / 1024));
++
++	/* Always use readdirplus, not only when the kernel heuristic asks
++	 * for it: attributes come from the in-memory index, so handing them
++	 * out with the listing is free and avoids a getattr per entry. */
++	conn->want &= ~FUSE_CAP_READDIRPLUS_AUTO;
+ #endif
+ 
+ 	if (priv->pid_orig != getpid()) {
+diff --git a/src/ltfs_fuse.h b/src/ltfs_fuse.h
+index 3cf79f17..5de0bd36 100644
+--- a/src/ltfs_fuse.h
++++ b/src/ltfs_fuse.h
+@@ -68,6 +68,10 @@ extern "C" {
+ #include "libltfs/plugin.h"
+ #include "libltfs/uthash.h"
+ 
++/* Default and minimum for the -o max_write option (FUSE 3 builds) */
++#define LTFS_FUSE_MAX_WRITE_DEFAULT (1UL << 20)
++#define LTFS_FUSE_MAX_WRITE_MIN     (128UL << 10)
++
+ struct ltfs_fuse_data {
+ 	bool first_parsing_pass;       /**< Just looking for a config file? If so, don't print help */
+ 
+@@ -131,6 +135,8 @@ struct ltfs_fuse_data {
+ 	char *symlink_str;             /**< Symbolic Link type fetched by option (live or posix)*/
+ 	char *str_append_only_mode;    /**< option sting of scsi_append_only_mode */
+ 	int append_only_mode;          /**< Use append-only mode */
++	unsigned long fuse_max_write;  /**< Maximum size of a FUSE request in bytes (FUSE 3) */
++	int direct_io;                 /**< Bypass the kernel page cache for all file I/O */
+ 
+ 	bool advanced_help;            /**< Include standard FUSE options on --help? */
+ 
+diff --git a/src/main.c b/src/main.c
+index d084e7ff..39b5f0e7 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -139,6 +139,9 @@ static struct fuse_opt ltfs_options[] = {
+ 	LTFS_OPT("capture_index",          capture_index, 1),
+ 	LTFS_OPT("symlink_type=%s",        symlink_str, 0),
+ 	LTFS_OPT("scsi_append_only_mode=%s", str_append_only_mode, 0),
++	LTFS_OPT("max_write=%lu",          fuse_max_write, 0),
++	LTFS_OPT("direct_io",              direct_io, 1),
++	LTFS_OPT("nodirect_io",            direct_io, 0),
+ 	LTFS_OPT_KEY("-a",                 KEY_ADVANCED_HELP),
+ 	FUSE_OPT_KEY("-h",                 KEY_HELP),
+ 	FUSE_OPT_KEY("--help",             KEY_HELP),
+@@ -177,6 +180,8 @@ void single_drive_advanced_usage(const char *default_driver, struct ltfs_fuse_da
+ 	ltfsresult(14448I); /* -o release_device */
+ 	ltfsresult(14456I); /* -o capture_index */
+ 	ltfsresult(14463I); /* -o scsi_append_only_mode=<on|off> */
++	ltfsresult(14469I); /* -o max_write=<num> */
++	ltfsresult(14470I); /* -o direct_io */
+ 	ltfsresult(14406I); /* -a */
+ 	/* TODO: future use for WORM */
+ 	/* set worm rollback flag and rollback_str by this option */
+@@ -982,6 +987,18 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 		ltfsmsg(LTFS_INFO, 14095I);
+ 	}
+ 
++#ifdef HAVE_FUSE3
++	/* Maximum FUSE request size; the kernel rounds it to whole pages and
++	 * caps it (1 MiB unless raised via fs.fuse.max_pages_limit). */
++	if (priv->fuse_max_write == 0)
++		priv->fuse_max_write = LTFS_FUSE_MAX_WRITE_DEFAULT;
++	else if (priv->fuse_max_write < LTFS_FUSE_MAX_WRITE_MIN)
++		priv->fuse_max_write = LTFS_FUSE_MAX_WRITE_MIN;
++#else
++	if (priv->fuse_max_write != 0)
++		ltfsmsg(LTFS_WARN, 14125W);
++#endif
++
+ #ifndef HAVE_FUSE3
+ 	/* If the local inode space is big enough, have FUSE pass through our UIDs as inode
+ 	 * numbers instead of generating its own. On FUSE 3 this is set through
+
+From 16c593ce1a023536b85ec6d3aa4517bf4051ddc5 Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Fri, 12 Jun 2026 09:10:47 +0200
+Subject: [PATCH 3/9] Support the FUSE 3 build on macOS with macFUSE 5
+
+FUSE_DARWIN_ENABLE_EXTENSIONS=0 selects the upstream operation signatures
+that macFUSE's libfuse 3 also exports.
+---
+ README.md                       |  4 +++-
+ src/libltfs/ltfs_fuse_version.h |  6 ++++++
+ src/ltfs_fuse.c                 | 23 +++++++++++++++--------
+ 3 files changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/README.md b/README.md
+index 046a0eea..70c6a9ba 100644
+--- a/README.md
++++ b/README.md
+@@ -202,7 +202,9 @@ make install
+ On Linux the build uses libfuse 3 (package `libfuse3-dev` on Debian/Ubuntu,
+ `fuse3-devel` on Fedora/RHEL). Pass `--with-fuse2` to build against the
+ legacy libfuse 2 API instead; macOS, FreeBSD, and NetBSD currently use the
+-libfuse 2 API by default.
++libfuse 2 API by default. On macOS with macFUSE 5 or later, which ships a
++libfuse 3, the FUSE 3 build can be selected with `--with-fuse2=no`
++(autotools) or `-DLTFS_WITH_FUSE2=OFF` (CMake).
+ 
+ FUSE 3 builds negotiate request sizes up to 1 MiB (tunable with
+ `-o max_write=<bytes>`), serve directory listings through readdirplus, and
+diff --git a/src/libltfs/ltfs_fuse_version.h b/src/libltfs/ltfs_fuse_version.h
+index 44e1cabf..46240510 100644
+--- a/src/libltfs/ltfs_fuse_version.h
++++ b/src/libltfs/ltfs_fuse_version.h
+@@ -54,6 +54,12 @@
+  * (default on Linux; --with-fuse2 selects the libfuse 2 API). */
+ #ifdef HAVE_FUSE3
+ #define FUSE_USE_VERSION 31
++/* macFUSE 5's libfuse3 defaults to Darwin-specific operation signatures
++ * (struct fuse_darwin_attr, struct statfs, ...). Request the upstream-
++ * compatible API instead; the library exports both symbol flavors. */
++#ifdef __APPLE__
++#define FUSE_DARWIN_ENABLE_EXTENSIONS 0
++#endif
+ #else
+ #define FUSE_USE_VERSION 26
+ #endif
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index 8a6b84a6..c3d72b97 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -104,6 +104,13 @@ static struct fuse_context *context;
+ int ltfs_fuse_fgetattr(const char *path, struct stat *stbuf, struct fuse_file_info *fi);
+ int ltfs_fuse_ftruncate(const char *path, off_t length, struct fuse_file_info *fi);
+ 
++/* The fuse2 macFUSE API adds a position argument to the xattr handlers; the
++ * fuse3 build uses the upstream signatures (Darwin extensions disabled in
++ * ltfs_fuse_version.h). */
++#if defined(__APPLE__) && !defined(HAVE_FUSE3)
++#define LTFS_XATTR_POSITION 1
++#endif
++
+ #if !defined(__APPLE__) && FUSE_VERSION > 27
+ /* Per-open cache policy. With -o direct_io every read and write bypasses
+  * the kernel page cache: requests arrive at the application's I/O size
+@@ -1135,13 +1142,13 @@ int ltfs_fuse_read(const char *path, char *buf, size_t size, off_t offset, struc
+ 	return errormap_fuse_error(ret);
+ }
+ 
+-#ifdef __APPLE__
++#ifdef LTFS_XATTR_POSITION
+ int ltfs_fuse_setxattr(const char *path, const char *name, const char *value, size_t size,
+ 	int flags, uint32_t position)
+ #else
+ int ltfs_fuse_setxattr(const char *path, const char *name, const char *value, size_t size,
+ 	int flags)
+-#endif /* __APPLE__ */
++#endif /* LTFS_XATTR_POSITION */
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
+@@ -1155,14 +1162,14 @@ int ltfs_fuse_setxattr(const char *path, const char *name, const char *value, si
+ 	 * on OS X, and we have no resource forks
+ 	 * TODO: is it correct to behave this way?
+ 	 */
+-#ifdef __APPLE__
++#ifdef LTFS_XATTR_POSITION
+ 	if (position) {
+ 		/* Position argument must be zero */
+ 		ltfsmsg(LTFS_ERR, 14023E);
+ 		ltfs_request_trace(FUSE_REQ_EXIT(REQ_SETXATTR), -EINVAL, 0);
+ 		return -EINVAL;
+ 	}
+-#endif /* __APPLE__ */
++#endif /* LTFS_XATTR_POSITION */
+ 
+ 	ret = ltfs_fsops_setxattr(path, name, value, size, flags, &id, priv->data);
+ 
+@@ -1171,12 +1178,12 @@ int ltfs_fuse_setxattr(const char *path, const char *name, const char *value, si
+ 	return errormap_fuse_error(ret);
+ }
+ 
+-#ifdef __APPLE__
++#ifdef LTFS_XATTR_POSITION
+ int ltfs_fuse_getxattr(const char *path, const char *name, char *value, size_t size,
+ 	uint32_t position)
+ #else
+ int ltfs_fuse_getxattr(const char *path, const char *name, char *value, size_t size)
+-#endif /* __APPLE__ */
++#endif /* LTFS_XATTR_POSITION */
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
+@@ -1190,7 +1197,7 @@ int ltfs_fuse_getxattr(const char *path, const char *name, char *value, size_t s
+ 	 * on OS X, and we have no resource forks
+ 	 * TODO: is it correct to behave this way?
+ 	 */
+-#ifdef __APPLE__
++#ifdef LTFS_XATTR_POSITION
+ 	if (position) {
+ 		/* Position argument must be zero */
+ 		ltfsmsg(LTFS_ERR, 14024E);
+@@ -1204,7 +1211,7 @@ int ltfs_fuse_getxattr(const char *path, const char *name, char *value, size_t s
+ 		ltfs_request_trace(FUSE_REQ_EXIT(REQ_GETXATTR), -LTFS_NO_XATTR, 0);
+ 		return errormap_fuse_error(-LTFS_NO_XATTR);
+ 	}
+-#endif /* __APPLE__ */
++#endif /* LTFS_XATTR_POSITION */
+ 
+ 	ret = ltfs_fsops_getxattr(path, name, value, size, &id, priv->data);
+ 
+
+From 7e3088da39b3871ed68187163040531ee17b21c0 Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Tue, 13 Oct 2026 13:45:55 +0200
+Subject: [PATCH 4/9] Keep the FUSE 2 truncate, ordering and timestamp
+ semantics
+
+libfuse 3 enables atomic O_TRUNC, async direct I/O and parallel
+directory operations, and passes UTIME_NOW and UTIME_OMIT through.
+---
+ src/ltfs_fuse.c | 56 +++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 47 insertions(+), 9 deletions(-)
+
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index c3d72b97..7d3174b2 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -654,6 +654,21 @@ int ltfs_fuse_flush(const char *path, struct fuse_file_info *fi)
+ 	return errormap_fuse_error(ret);
+ }
+ 
++static struct ltfs_timespec _ltfs_fuse_utime(const struct timespec *ts,
++	const struct ltfs_timespec *now, const struct ltfs_timespec *current)
++{
++	struct ltfs_timespec ret;
++
++	if (ts->tv_nsec == UTIME_NOW)
++		ret = *now;
++	else if (ts->tv_nsec == UTIME_OMIT)
++		ret = *current;
++	else
++		ret = ltfs_timespec_from_timespec(ts);
++
++	return ret;
++}
++
+ #ifdef HAVE_FUSE3
+ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2], struct fuse_file_info *fi)
+ #else
+@@ -661,14 +676,19 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ #endif
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
++	struct dentry *d = NULL;
++	struct dentry_attr attr;
+ 	struct ltfs_timespec tsTmp[2];
++	struct ltfs_timespec now;
+ 	ltfs_file_id id;
+-	int ret;
++	int ret = 0;
+ 
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_UTIMENS), 0, 0);
+ 
+-	tsTmp[0] = ltfs_timespec_from_timespec(&ts[0]);
+-	tsTmp[1] = ltfs_timespec_from_timespec(&ts[1]);
++	if (ts[0].tv_nsec == UTIME_OMIT && ts[1].tv_nsec == UTIME_OMIT) {
++		ltfs_request_trace(FUSE_REQ_EXIT(REQ_UTIMENS), 0, 0);
++		return 0;
++	}
+ 
+ 	id.uid = 0;
+ 	id.ino = 0;
+@@ -679,13 +699,29 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ 	if (fi) {
+ 		struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
+ 		ltfsmsg(LTFS_DEBUG, 14038D, _dentry_name(path, file->file_info));
+-		ret = ltfs_fsops_utimens(file->file_info->dentry_handle, tsTmp, priv->data);
+-		id.uid = ((struct dentry *)(file->file_info->dentry_handle))->uid;
++		d = file->file_info->dentry_handle;
++		id.uid = d->uid;
+ 	} else
+ #endif
+ 	{
+ 		ltfsmsg(LTFS_DEBUG, 14038D, path);
+-		ret = ltfs_fsops_utimens_path(path, tsTmp, &id, priv->data);
++	}
++
++	if (ts[0].tv_nsec == UTIME_OMIT || ts[1].tv_nsec == UTIME_OMIT) {
++		if (d)
++			ret = ltfs_fsops_getattr(d, &attr, priv->data);
++		else
++			ret = ltfs_fsops_getattr_path(path, &attr, &id, priv->data);
++	}
++
++	if (ret == 0) {
++		get_current_timespec(&now);
++		tsTmp[0] = _ltfs_fuse_utime(&ts[0], &now, &attr.access_time);
++		tsTmp[1] = _ltfs_fuse_utime(&ts[1], &now, &attr.modify_time);
++		if (d)
++			ret = ltfs_fsops_utimens(d, tsTmp, priv->data);
++		else
++			ret = ltfs_fsops_utimens_path(path, tsTmp, &id, priv->data);
+ 	}
+ 
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_UTIMENS), ret, id.uid);
+@@ -1279,9 +1315,11 @@ void * ltfs_fuse_mount(struct fuse_conn_info *conn)
+ 	cfg->hard_remove = 1;
+ 	cfg->nullpath_ok = 1;
+ 
+-	/* Tape reads must stay ordered; FUSE 3 enables asynchronous reads by
+-	 * default (the -o sync_read mount option was removed). */
+-	conn->want &= ~FUSE_CAP_ASYNC_READ;
++	/* Keep the FUSE 2 behaviour: reads and direct I/O reach the daemon in
++	 * order (tape), the kernel truncates through setattr instead of passing
++	 * O_TRUNC to open(), and operations on one directory are serialized. */
++	conn->want &= ~(FUSE_CAP_ASYNC_READ | FUSE_CAP_ASYNC_DIO | FUSE_CAP_ATOMIC_O_TRUNC
++		| FUSE_CAP_PARALLEL_DIROPS);
+ 
+ 	/* Request sizes up to max_write (libfuse >= 3.6 negotiates the
+ 	 * matching max_pages with the kernel). Read requests are bounded by
+
+From 8d4812af99e145575e542c8fbf48d65e664dd363 Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Tue, 13 Oct 2026 13:54:32 +0200
+Subject: [PATCH 5/9] Fix a deadlock between readdirplus and flush
+
+Get the attributes after the volume lock is released, as getattr does.
+---
+ src/libltfs/ltfs_fsops.c | 153 +++++++++++++++++----------------------
+ src/ltfs_fuse.c          |  48 ++++--------
+ 2 files changed, 80 insertions(+), 121 deletions(-)
+
+diff --git a/src/libltfs/ltfs_fsops.c b/src/libltfs/ltfs_fsops.c
+index 68a68379..8f29ab49 100644
+--- a/src/libltfs/ltfs_fsops.c
++++ b/src/libltfs/ltfs_fsops.c
+@@ -1358,14 +1358,19 @@ int ltfs_fsops_removexattr(const char *path, const char *name, ltfs_file_id *id,
+ 	return ret;
+ }
+ 
+-int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void *filler_priv,
+-	struct ltfs_volume *vol)
++static int _ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler,
++	ltfs_dir_filler_attr filler_attr, void *filler_priv, struct ltfs_volume *vol)
+ {
+ 	int ret = 0;
+ 	struct name_list *entry, *tmp;
++	struct dentry_attr attr;
++	struct readdir_child {
++		struct dentry *d;
++		char *name;
++	} *children = NULL;
++	size_t count = 0, n;
+ 
+ 	CHECK_ARG_NULL(d, -LTFS_NULL_ARG);
+-	CHECK_ARG_NULL(filler, -LTFS_NULL_ARG);
+ 	CHECK_ARG_NULL(vol, -LTFS_NULL_ARG);
+ 
+ 	if (! d->isdir)
+@@ -1377,12 +1382,16 @@ int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void
+ 
+ 	acquireread_mrsw(&d->contents_lock);
+ 	if (dcache_initialized(vol)) {
++		/* The dentry cache yields names only */
+ 		int i;
+ 		char **namelist = NULL;
+ 		ret = dcache_readdir(d, false, (void ***) &namelist, vol);
+ 		if (ret == 0 && namelist) {
+ 			for (i=0; namelist[i]; ++i) {
+-				ret = filler(buf, namelist[i], filler_priv);
++				if (filler_attr)
++					ret = filler_attr(buf, namelist[i], NULL, filler_priv);
++				else
++					ret = filler(buf, namelist[i], filler_priv);
+ 				if (ret < 0)
+ 					break;
+ 			}
+@@ -1393,15 +1402,59 @@ int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void
+ 	} else {
+ 		if (HASH_COUNT(d->child_list) != 0) {
+ 			HASH_SORT(d->child_list, fs_hash_sort_by_uid);
+-			HASH_ITER(hh, d->child_list, entry, tmp) {
+-				ret = filler(buf, entry->d->platform_safe_name, filler_priv);
+-				if (ret < 0)
+-					break;
++			if (filler_attr) {
++				/* Take references and get the attributes after the locks are released:
++				 * the file size comes from the I/O scheduler, which must not be called
++				 * with the volume lock held. */
++				children = calloc(HASH_COUNT(d->child_list), sizeof(*children));
++				if (! children) {
++					ltfsmsg(LTFS_ERR, 10001E, "_ltfs_fsops_readdir: children");
++					ret = -LTFS_NO_MEMORY;
++				} else {
++					HASH_ITER(hh, d->child_list, entry, tmp) {
++						children[count].name = arch_strdup(entry->d->platform_safe_name);
++						if (! children[count].name) {
++							ltfsmsg(LTFS_ERR, 10001E, "_ltfs_fsops_readdir: name");
++							ret = -LTFS_NO_MEMORY;
++							break;
++						}
++						acquirewrite_mrsw(&entry->d->meta_lock);
++						++entry->d->numhandles;
++						releasewrite_mrsw(&entry->d->meta_lock);
++						children[count++].d = entry->d;
++					}
++				}
++			} else {
++				HASH_ITER(hh, d->child_list, entry, tmp) {
++					ret = filler(buf, entry->d->platform_safe_name, filler_priv);
++					if (ret < 0)
++						break;
++				}
+ 			}
+ 		}
+ 	}
+ 	releaseread_mrsw(&d->contents_lock);
+ 
++	if (children) {
++		releaseread_mrsw(&vol->lock);
++		for (n = 0; n < count; ++n) {
++			if (ret >= 0) {
++				ret = ltfs_fsops_getattr(children[n].d, &attr, vol);
++				if (ret == 0)
++					ret = filler_attr(buf, children[n].name, &attr, filler_priv);
++			}
++			fs_release_dentry(children[n].d);
++			free(children[n].name);
++		}
++		free(children);
++		if (ret != 0)
++			return ret;
++
++		ret = ltfs_get_volume_lock(false, vol);
++		if (ret < 0)
++			return ret;
++	}
++
+ 	/* Update access time */
+ 	if (ret == 0) {
+ 		acquirewrite_mrsw(&d->meta_lock);
+@@ -1414,94 +1467,18 @@ int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void
+ 	return ret;
+ }
+ 
+-/* Copy a child's attributes without taking the volume lock again;
+- * the caller already holds it (same fields as ltfs_fsops_getattr). */
+-static void _fsops_child_attr(struct dentry *child, struct dentry_attr *attr,
++int ltfs_fsops_readdir(struct dentry *d, void *buf, ltfs_dir_filler filler, void *filler_priv,
+ 	struct ltfs_volume *vol)
+ {
+-	acquireread_mrsw(&child->meta_lock);
+-
+-	if (child->isslink)
+-		attr->size = strlen(child->target.name);
+-	else
+-		attr->size = child->size;
+-
+-	attr->alloc_size = child->realsize;
+-	attr->blocksize = vol->label->blocksize;
+-	attr->uid = child->uid;
+-	attr->nlink = child->link_count;
+-	attr->create_time = child->creation_time;
+-	attr->access_time = child->access_time;
+-	attr->modify_time = child->modify_time;
+-	attr->change_time = child->change_time;
+-	attr->backup_time = child->backup_time;
+-	attr->readonly = child->readonly;
+-	attr->isdir = child->isdir;
+-	attr->isslink = child->isslink;
+-
+-	releaseread_mrsw(&child->meta_lock);
+-
+-	if (! child->isdir && ! child->isslink && iosched_initialized(vol))
+-		attr->size = iosched_get_filesize(child, vol);
++	CHECK_ARG_NULL(filler, -LTFS_NULL_ARG);
++	return _ltfs_fsops_readdir(d, buf, filler, NULL, filler_priv, vol);
+ }
+ 
+ int ltfs_fsops_readdir_attr(struct dentry *d, void *buf, ltfs_dir_filler_attr filler,
+ 	void *filler_priv, struct ltfs_volume *vol)
+ {
+-	int ret = 0;
+-	struct name_list *entry, *tmp;
+-	struct dentry_attr attr;
+-
+-	CHECK_ARG_NULL(d, -LTFS_NULL_ARG);
+ 	CHECK_ARG_NULL(filler, -LTFS_NULL_ARG);
+-	CHECK_ARG_NULL(vol, -LTFS_NULL_ARG);
+-
+-	if (! d->isdir)
+-		return -LTFS_ISFILE;
+-
+-	ret = ltfs_get_volume_lock(false, vol);
+-	if (ret < 0)
+-		return ret;
+-
+-	acquireread_mrsw(&d->contents_lock);
+-	if (dcache_initialized(vol)) {
+-		/* The dentry cache yields names only */
+-		int i;
+-		char **namelist = NULL;
+-		ret = dcache_readdir(d, false, (void ***) &namelist, vol);
+-		if (ret == 0 && namelist) {
+-			for (i=0; namelist[i]; ++i) {
+-				ret = filler(buf, namelist[i], NULL, filler_priv);
+-				if (ret < 0)
+-					break;
+-			}
+-			for (i=0; namelist[i]; ++i)
+-				free(namelist[i]);
+-			free(namelist);
+-		}
+-	} else {
+-		if (HASH_COUNT(d->child_list) != 0) {
+-			HASH_SORT(d->child_list, fs_hash_sort_by_uid);
+-			HASH_ITER(hh, d->child_list, entry, tmp) {
+-				_fsops_child_attr(entry->d, &attr, vol);
+-				ret = filler(buf, entry->d->platform_safe_name, &attr, filler_priv);
+-				if (ret < 0)
+-					break;
+-			}
+-		}
+-	}
+-	releaseread_mrsw(&d->contents_lock);
+-
+-	/* Update access time */
+-	if (ret == 0) {
+-		acquirewrite_mrsw(&d->meta_lock);
+-		get_current_timespec(&d->access_time);
+-		releasewrite_mrsw(&d->meta_lock);
+-		ltfs_set_index_dirty(true, true, vol->index);
+-	}
+-
+-	releaseread_mrsw(&vol->lock);
+-	return ret;
++	return _ltfs_fsops_readdir(d, buf, NULL, filler, filler_priv, vol);
+ }
+ 
+ int _ltfs_fsops_read_direntry(struct dentry *d, struct ltfs_direntry *dirent,
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index 7d3174b2..dc092efa 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -270,7 +270,7 @@ const char *_dentry_name(const char *path, struct file_info *fi)
+ 		return "(unnamed)";
+ }
+ 
+-static void _ltfs_fuse_attr_to_stat(struct stat *stbuf, struct dentry_attr *attr,
++static void _ltfs_fuse_attr_to_stat(struct stat *stbuf, const struct dentry_attr *attr,
+ 	struct ltfs_fuse_data *priv)
+ {
+ 	stbuf->st_dev = LTFS_SUPER_MAGIC;
+@@ -1002,11 +1002,11 @@ int ltfs_fuse_rename(const char *from, const char *to)
+ 	return errormap_fuse_error(ret);
+ }
+ 
+-int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
++static int _ltfs_fuse_fill_entry(fuse_fill_dir_t filler, void *buf, const char *name,
++	const struct stat *st)
+ {
+ 	int ret;
+ 	char *new_name;
+-	fuse_fill_dir_t filler = priv;
+ 
+ 	ret = pathname_unformat(name, &new_name);
+ 	if (ret < 0) {
+@@ -1022,10 +1022,13 @@ int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
+ 		ltfsmsg(LTFS_ERR, 14027E, "nfd", ret);
+ 		return ret;
+ 	}
++	name = new_name;
++#endif
+ 
+-	ret = LTFS_FILL(filler, buf, new_name, NULL, 0);
++#ifdef HAVE_FUSE3
++	ret = filler(buf, name, st, 0, st ? FUSE_FILL_DIR_PLUS : 0);
+ #else
+-	ret = LTFS_FILL(filler, buf, name, NULL, 0);
++	ret = LTFS_FILL(filler, buf, name, st, 0);
+ #endif
+ 
+ 	free(new_name);
+@@ -1034,6 +1037,11 @@ int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
+ 	return 0;
+ }
+ 
++int _ltfs_fuse_filldir(void *buf, const char *name, void *priv)
++{
++	return _ltfs_fuse_fill_entry(priv, buf, name, NULL);
++}
++
+ #ifdef HAVE_FUSE3
+ /* Context for _ltfs_fuse_filldir_plus */
+ struct ltfs_fuse_fill_plus {
+@@ -1048,39 +1056,13 @@ static int _ltfs_fuse_filldir_plus(void *buf, const char *name,
+ {
+ 	struct ltfs_fuse_fill_plus *fill = vpriv;
+ 	struct stat st;
+-	char *new_name;
+-	int ret;
+ 
+ 	if (! attr)
+ 		return _ltfs_fuse_filldir(buf, name, fill->filler);
+ 
+ 	memset(&st, 0, sizeof(st));
+-	_ltfs_fuse_attr_to_stat(&st, (struct dentry_attr *)attr, fill->priv);
+-
+-	ret = pathname_unformat(name, &new_name);
+-	if (ret < 0) {
+-		ltfsmsg(LTFS_ERR, 14027E, "unformat", ret);
+-		return ret;
+-	}
+-
+-#ifdef __APPLE__
+-	free(new_name);
+-
+-	ret = pathname_nfd_normalize(name, &new_name);
+-	if (ret < 0) {
+-		ltfsmsg(LTFS_ERR, 14027E, "nfd", ret);
+-		return ret;
+-	}
+-
+-	ret = fill->filler(buf, new_name, &st, 0, FUSE_FILL_DIR_PLUS);
+-#else
+-	ret = fill->filler(buf, name, &st, 0, FUSE_FILL_DIR_PLUS);
+-#endif
+-
+-	free(new_name);
+-	if (ret)
+-		return -ENOBUFS;
+-	return 0;
++	_ltfs_fuse_attr_to_stat(&st, attr, fill->priv);
++	return _ltfs_fuse_fill_entry(fill->filler, buf, name, &st);
+ }
+ #endif /* HAVE_FUSE3 */
+ 
+
+From 7e5011ed2a0015581f4ef7b7582cea578b53c43f Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Tue, 13 Oct 2026 14:03:17 +0200
+Subject: [PATCH 6/9] Accept FUSE 2 options, keep max_read and report start
+ failures
+
+Clamp max_write for libfuse before 3.17, which sizes its receive
+buffer before init().
+---
+ messages/bin_ltfs/root.txt |  6 +--
+ src/ltfs_fuse.c            | 11 ++++++
+ src/ltfs_fuse.h            |  1 +
+ src/main.c                 | 76 +++++++++++++++++++++++++++++++++-----
+ 4 files changed, 82 insertions(+), 12 deletions(-)
+
+diff --git a/messages/bin_ltfs/root.txt b/messages/bin_ltfs/root.txt
+index e42105d7..3f37a80e 100644
+--- a/messages/bin_ltfs/root.txt
++++ b/messages/bin_ltfs/root.txt
+@@ -154,8 +154,8 @@ root:table {
+ 		14115E:string { "Invalid scsi_append_only_mode option: %s." }
+                 14116E:string { "This medium is not supported (%d)." }
+ 		14123W:string { "The main function of FUSE returned error (%d)." }
+-		14124I:string { "FUSE maximum request size is %u KiB." }
+-		14125W:string { "The max_write option is ignored when built against FUSE 2." }
++		14124I:string { "FUSE request size limit set to %u KiB." }
++		14125W:string { "Option %s has no effect with FUSE 3 and is ignored." }
+ 
+ 		// 14150 - 14199 are reserved for LE+
+ 
+@@ -246,7 +246,7 @@ root:table {
+ 		// Reserved 14466I
+ 		14467I:string { "    -o syslogtrace            Enable diagnostic output to stderr and syslog(same as verbose=303)" }
+ 		// Reserved 14468I
+-		14469I:string { "    -o max_write=<num>        Maximum size of a FUSE request in bytes (FUSE 3 builds only, default: 1048576)" }
++		14469I:string { "    -o max_write=<num>        Maximum size of a FUSE request in bytes (default: 1048576)" }
+ 		14470I:string { "    -o direct_io              Bypass the kernel page cache for all file I/O (disables mmap)" }
+ 	}
+ }
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index dc092efa..8fd3a9e5 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -1306,9 +1306,20 @@ void * ltfs_fuse_mount(struct fuse_conn_info *conn)
+ 	/* Request sizes up to max_write (libfuse >= 3.6 negotiates the
+ 	 * matching max_pages with the kernel). Read requests are bounded by
+ 	 * the same page limit. */
++#if FUSE_VERSION < FUSE_MAKE_VERSION(3, 17)
++	/* libfuse < 3.17 sizes its receive buffer before init() and passes
++	 * max_write limited to it; larger requests would not fit. */
++	if (conn->max_write > priv->fuse_max_write)
++		conn->max_write = priv->fuse_max_write;
++#else
+ 	conn->max_write = priv->fuse_max_write;
++#endif
+ 	ltfsmsg(LTFS_INFO, 14124I, (unsigned int)(conn->max_write / 1024));
+ 
++	/* libfuse 3 fails the mount unless init() keeps the max_read option. */
++	if (priv->fuse_max_read)
++		conn->max_read = priv->fuse_max_read;
++
+ 	/* Always use readdirplus, not only when the kernel heuristic asks
+ 	 * for it: attributes come from the in-memory index, so handing them
+ 	 * out with the listing is free and avoids a getattr per entry. */
+diff --git a/src/ltfs_fuse.h b/src/ltfs_fuse.h
+index 5de0bd36..0629afdf 100644
+--- a/src/ltfs_fuse.h
++++ b/src/ltfs_fuse.h
+@@ -136,6 +136,7 @@ struct ltfs_fuse_data {
+ 	char *str_append_only_mode;    /**< option sting of scsi_append_only_mode */
+ 	int append_only_mode;          /**< Use append-only mode */
+ 	unsigned long fuse_max_write;  /**< Maximum size of a FUSE request in bytes (FUSE 3) */
++	unsigned int fuse_max_read;    /**< Value of the max_read option, 0 if not set (FUSE 3) */
+ 	int direct_io;                 /**< Bypass the kernel page cache for all file I/O */
+ 
+ 	bool advanced_help;            /**< Include standard FUSE options on --help? */
+diff --git a/src/main.c b/src/main.c
+index 39b5f0e7..9d4645ea 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -88,11 +88,24 @@ enum {
+ 	KEY_VERSION,
+ 	KEY_VERBOSE,
+ 	KEY_ADVANCED_HELP,
++#ifdef HAVE_FUSE3
++	KEY_FUSE2_OPTION,
++#endif
+ };
+ 
+ #define LTFS_OPT(templ,offset,value) { templ, offsetof(struct ltfs_fuse_data, offset), value }
+ #define LTFS_OPT_KEY(templ, key)     { templ, -1U, key }
+ 
++#ifdef HAVE_FUSE3
++/* fuse_main() result when the session loop ended, also by a signal. Lower
++ * non-zero values mean that the file system did not start. */
++#if FUSE_VERSION >= FUSE_MAKE_VERSION(3, 12)
++#define LTFS_FUSE_LOOP_ENDED 8
++#else
++#define LTFS_FUSE_LOOP_ENDED 7
++#endif
++#endif
++
+ /* Forward declarations */
+ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv);
+ 
+@@ -139,9 +152,43 @@ static struct fuse_opt ltfs_options[] = {
+ 	LTFS_OPT("capture_index",          capture_index, 1),
+ 	LTFS_OPT("symlink_type=%s",        symlink_str, 0),
+ 	LTFS_OPT("scsi_append_only_mode=%s", str_append_only_mode, 0),
++#ifdef HAVE_FUSE3
+ 	LTFS_OPT("max_write=%lu",          fuse_max_write, 0),
++	LTFS_OPT("max_read=%u",            fuse_max_read, 0),
++	FUSE_OPT_KEY("max_read=",          FUSE_OPT_KEY_KEEP),
++	/* FUSE 2 options that libfuse 3 rejects */
++	LTFS_OPT_KEY("big_writes",         KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("sync_read",          KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("async_read",         KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("nonempty",           KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("large_read",         KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("use_ino",            KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("hard_remove",        KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("atomic_o_trunc",     KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("max_readahead=",     KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("readdir_ino",        KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("nopath",             KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("intr",               KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("intr_signal=",       KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_remote_lock",     KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_remote_flock",    KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_remote_posix_lock", KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("splice_read",        KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_splice_read",     KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("splice_write",       KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_splice_write",    KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("splice_move",        KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("no_splice_move",     KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("max_background=",    KEY_FUSE2_OPTION),
++	LTFS_OPT_KEY("congestion_threshold=", KEY_FUSE2_OPTION),
++#ifdef __APPLE__
++	LTFS_OPT_KEY("direct_io",          KEY_FUSE2_OPTION),
++#endif
++#endif
++#ifndef __APPLE__
+ 	LTFS_OPT("direct_io",              direct_io, 1),
+ 	LTFS_OPT("nodirect_io",            direct_io, 0),
++#endif
+ 	LTFS_OPT_KEY("-a",                 KEY_ADVANCED_HELP),
+ 	FUSE_OPT_KEY("-h",                 KEY_HELP),
+ 	FUSE_OPT_KEY("--help",             KEY_HELP),
+@@ -180,8 +227,12 @@ void single_drive_advanced_usage(const char *default_driver, struct ltfs_fuse_da
+ 	ltfsresult(14448I); /* -o release_device */
+ 	ltfsresult(14456I); /* -o capture_index */
+ 	ltfsresult(14463I); /* -o scsi_append_only_mode=<on|off> */
++#ifdef HAVE_FUSE3
+ 	ltfsresult(14469I); /* -o max_write=<num> */
++#endif
++#ifndef __APPLE__
+ 	ltfsresult(14470I); /* -o direct_io */
++#endif
+ 	ltfsresult(14406I); /* -a */
+ 	/* TODO: future use for WORM */
+ 	/* set worm rollback flag and rollback_str by this option */
+@@ -389,6 +440,11 @@ int ltfs_parse_options(void *priv_data, const char *arg, int key, struct fuse_ar
+ 	int i;
+ 
+ 	switch(key) {
++#ifdef HAVE_FUSE3
++		case KEY_FUSE2_OPTION:
++			ltfsmsg(LTFS_WARN, 14125W, arg);
++			return 0;
++#endif
+ 		case KEY_VERSION:
+ 			ltfsresult(14058I, PACKAGE_NAME, PACKAGE_VERSION);
+ 			ltfsresult(14058I, "LTFS Format Specification", LTFS_INDEX_VERSION_STR);
+@@ -938,7 +994,8 @@ int main(int argc, char **argv)
+ 
+ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ {
+-	int ret, altret;
++	int ret, altret, fuse_ret;
++	bool fuse_failed;
+ 	char *index_rules_utf8;
+ 	char fsname[strlen(priv->devname) + 16];
+ 	char *invalid_start;
+@@ -994,9 +1051,6 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 		priv->fuse_max_write = LTFS_FUSE_MAX_WRITE_DEFAULT;
+ 	else if (priv->fuse_max_write < LTFS_FUSE_MAX_WRITE_MIN)
+ 		priv->fuse_max_write = LTFS_FUSE_MAX_WRITE_MIN;
+-#else
+-	if (priv->fuse_max_write != 0)
+-		ltfsmsg(LTFS_WARN, 14125W);
+ #endif
+ 
+ #ifndef HAVE_FUSE3
+@@ -1284,10 +1338,14 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 	ltfsmsg(LTFS_INFO, 14113I);
+ 	/* Set handlers for signals that need to be caught while fuse main is running*/
+ 	ltfs_extra_signal_handlers();
+-	ret = fuse_main(args->argc, args->argv, &ltfs_ops, priv);
+-	if (ret != 0) {
+-		ltfsmsg(LTFS_WARN, 14123W, ret);
+-	}
++	fuse_ret = fuse_main(args->argc, args->argv, &ltfs_ops, priv);
++#ifdef HAVE_FUSE3
++	fuse_failed = fuse_ret != 0 && fuse_ret != LTFS_FUSE_LOOP_ENDED;
++#else
++	fuse_failed = fuse_ret != 0;
++#endif
++	if (fuse_failed)
++		ltfsmsg(LTFS_WARN, 14123W, fuse_ret);
+ 	/* Unset extra handlers once fuse main exits */
+ 	ltfs_unset_extra_signal_handler();
+ 
+@@ -1310,5 +1368,5 @@ int single_drive_main(struct fuse_args *args, struct ltfs_fuse_data *priv)
+ 	ltfs_volume_free(&priv->data);
+ 	ltfs_unset_signal_handlers();
+ 
+-	return ret;
++	return fuse_failed ? 1 : ret;
+ }
+
+From 1a45baddcdbc94ae5cdd564c743414b6fd5545f7 Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Tue, 13 Oct 2026 14:46:13 +0200
+Subject: [PATCH 7/9] Check WORM in chmod by handle and log file names in chmod
+ and utimens
+
+---
+ src/libltfs/ltfs_fsops.c | 10 +++++-----
+ src/ltfs_fuse.c          | 20 ++++++++++++--------
+ 2 files changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/src/libltfs/ltfs_fsops.c b/src/libltfs/ltfs_fsops.c
+index 8f29ab49..7a173a00 100644
+--- a/src/libltfs/ltfs_fsops.c
++++ b/src/libltfs/ltfs_fsops.c
+@@ -1759,6 +1759,11 @@ int ltfs_fsops_set_readonly(struct dentry *d, bool readonly, struct ltfs_volume
+ 	CHECK_ARG_NULL(d, -LTFS_NULL_ARG);
+ 	CHECK_ARG_NULL(vol, -LTFS_NULL_ARG);
+ 
++	if (d->is_appendonly || d->is_immutable) {
++		ltfsmsg(LTFS_ERR, 17237E, "chmod");
++		return -LTFS_WORM_ENABLED;
++	}
++
+ 	/* Make sure the device is online and writable */
+ 	ret = ltfs_get_tape_readonly(vol);
+ 	if (ret < 0 && ret != -LTFS_LESS_SPACE)
+@@ -1801,11 +1806,6 @@ int ltfs_fsops_set_readonly_path(const char *path, bool readonly, ltfs_file_id *
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (d->is_appendonly || d->is_immutable) {
+-		ltfsmsg(LTFS_ERR, 17237E, "chmod");
+-		return -LTFS_WORM_ENABLED;
+-	}
+-
+ 	ret = ltfs_fsops_set_readonly(d, readonly, vol);
+ 	id->uid = d->uid;
+ 	id->ino = d->ino;
+diff --git a/src/ltfs_fuse.c b/src/ltfs_fuse.c
+index 8fd3a9e5..80521e2e 100644
+--- a/src/ltfs_fuse.c
++++ b/src/ltfs_fuse.c
+@@ -681,6 +681,7 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ 	struct ltfs_timespec tsTmp[2];
+ 	struct ltfs_timespec now;
+ 	ltfs_file_id id;
++	const char *name = path;
+ 	int ret = 0;
+ 
+ 	ltfs_request_trace(FUSE_REQ_ENTER(REQ_UTIMENS), 0, 0);
+@@ -694,11 +695,12 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ 	id.ino = 0;
+ 
+ #ifdef HAVE_FUSE3
+-	/* With nullpath_ok set, FUSE 3 may pass a NULL path for a handle-based
+-	 * call on an open (possibly unlinked) file; operate on the handle. */
++	/* With nullpath_ok set, FUSE 3 passes a NULL path with a file handle;
++	 * operate on the handle. */
+ 	if (fi) {
+ 		struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
+-		ltfsmsg(LTFS_DEBUG, 14038D, _dentry_name(path, file->file_info));
++		name = _dentry_name(path, file->file_info);
++		ltfsmsg(LTFS_DEBUG, 14038D, name);
+ 		d = file->file_info->dentry_handle;
+ 		id.uid = d->uid;
+ 	} else
+@@ -727,7 +729,7 @@ int ltfs_fuse_utimens(const char *path, const struct timespec ts[2])
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_UTIMENS), ret, id.uid);
+ 
+ 	if (ret)
+-		ltfsmsg(LTFS_ERR, 10020E, "utimens", path ? path : "(fh)", 0, 0);
++		ltfsmsg(LTFS_ERR, 10020E, "utimens", name, 0, 0);
+ 
+ 	return errormap_fuse_error(ret);
+ }
+@@ -744,6 +746,7 @@ int ltfs_fuse_chmod(const char *path, mode_t mode)
+ {
+ 	struct ltfs_fuse_data *priv = fuse_get_context()->private_data;
+ 	ltfs_file_id id;
++	const char *name = path;
+ 	int ret;
+ 	bool new_readonly = (mode & 0222) ? false : true;
+ 
+@@ -753,11 +756,12 @@ int ltfs_fuse_chmod(const char *path, mode_t mode)
+ 	id.ino = 0;
+ 
+ #ifdef HAVE_FUSE3
+-	/* With nullpath_ok set, FUSE 3 may pass a NULL path for a handle-based
+-	 * call on an open (possibly unlinked) file; operate on the handle. */
++	/* With nullpath_ok set, FUSE 3 passes a NULL path with a file handle;
++	 * operate on the handle. */
+ 	if (fi) {
+ 		struct ltfs_file_handle *file = FILEHANDLE_TO_STRUCT(fi->fh);
+-		ltfsmsg(LTFS_DEBUG, 14039D, _dentry_name(path, file->file_info));
++		name = _dentry_name(path, file->file_info);
++		ltfsmsg(LTFS_DEBUG, 14039D, name);
+ 		ret = ltfs_fsops_set_readonly(file->file_info->dentry_handle, new_readonly, priv->data);
+ 		id.uid = ((struct dentry *)(file->file_info->dentry_handle))->uid;
+ 	} else
+@@ -770,7 +774,7 @@ int ltfs_fuse_chmod(const char *path, mode_t mode)
+ 	ltfs_request_trace(FUSE_REQ_EXIT(REQ_CHMOD), ret, id.uid);
+ 
+ 	if (ret)
+-		ltfsmsg(LTFS_ERR, 10020E, "chmod", path ? path : "(fh)", mode, 0);
++		ltfsmsg(LTFS_ERR, 10020E, "chmod", name, mode, 0);
+ 
+ 	return errormap_fuse_error(ret);
+ }
+
+From efdd519f2b47956baf146702edf61a47424c3df1 Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Tue, 13 Oct 2026 14:46:13 +0200
+Subject: [PATCH 8/9] Add the 64-bit off_t define and update configure and
+ README
+
+The test suite notes move to #611.
+---
+ README.md    | 22 +++++++---------------
+ configure.ac | 10 +++++++---
+ 2 files changed, 14 insertions(+), 18 deletions(-)
+
+diff --git a/README.md b/README.md
+index 70c6a9ba..5cd7b14e 100644
+--- a/README.md
++++ b/README.md
+@@ -201,26 +201,18 @@ make install
+ 
+ On Linux the build uses libfuse 3 (package `libfuse3-dev` on Debian/Ubuntu,
+ `fuse3-devel` on Fedora/RHEL). Pass `--with-fuse2` to build against the
+-legacy libfuse 2 API instead; macOS, FreeBSD, and NetBSD currently use the
++legacy libfuse 2 API instead; macOS, FreeBSD, and NetBSD use the
+ libfuse 2 API by default. On macOS with macFUSE 5 or later, which ships a
+-libfuse 3, the FUSE 3 build can be selected with `--with-fuse2=no`
+-(autotools) or `-DLTFS_WITH_FUSE2=OFF` (CMake).
++libfuse 3, the FUSE 3 build can be selected with `--with-fuse2=no`.
+ 
+-FUSE 3 builds negotiate request sizes up to 1 MiB (tunable with
+-`-o max_write=<bytes>`), serve directory listings through readdirplus, and
+-support `-o direct_io` to bypass the kernel page cache entirely so large
+-archive jobs do not fill it (mmap does not work on files opened this way).
++FUSE 3 builds negotiate request sizes up to 1 MiB (128 KiB with libfuse 3.4
++and 3.5; tunable with `-o max_write=<bytes>`), serve directory listings
++through readdirplus, and support `-o direct_io` to bypass the kernel page
++cache entirely so large archive jobs do not fill it (mmap does not work on
++files opened this way).
+ 
+ In some systems, you might need `sudo ldconfig -v` after `make install` to load the shared libraries correctly.
+ 
+-## Running the test suite
+-
+-`make check` runs integration tests against a tape emulated in a local
+-directory by the file backend; no tape hardware is required. The tests need
+-a Linux host with `/dev/fuse` and are skipped elsewhere. On macOS,
+-`tests/run-in-docker.sh [configure-options...]` builds and runs the suite
+-inside an Ubuntu container.
+-
+ #### Parameter settings of the sg driver
+ 
+ LTFS uses the sg driver by default. You can improve reliability to change parameters of the sg driver below.
+diff --git a/configure.ac b/configure.ac
+index 23e1ffc8..32efe7ef 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -318,7 +318,9 @@ then
+ else
+     PKG_CHECK_MODULES([FUSE_MODULE], [fuse3 >= 3.4.0],
+         [with_fuse2=no],
+-        [PKG_CHECK_MODULES([FUSE_MODULE], [fuse >= 2.6.0], [with_fuse2=yes])])
++        [PKG_CHECK_MODULES([FUSE_MODULE], [fuse >= 2.6.0],
++            [with_fuse2=yes],
++            [AC_MSG_ERROR([neither fuse3 >= 3.4.0 nor fuse >= 2.6.0 was found. Install the libfuse 3 development package (libfuse3-dev or fuse3-devel) or the libfuse 2 one (libfuse-dev or fuse-devel)])])])
+ fi
+ AC_MSG_CHECKING([for the FUSE API version to use])
+ if test "x${with_fuse2}" = "xyes"
+@@ -522,11 +524,13 @@ dnl Update flags
+ dnl Sets CFLAGS to force optimization and debugging options, which isn't quite kosher
+ dnl
+ AM_CPPFLAGS="-D_GNU_SOURCE -I\$(top_srcdir)/src -DLTFS_CONFIG_FILE='\"${sysconfdir}/ltfs.conf\"' -DLTFS_BASE_DIR='\"${prefix}\"'"
++AM_CFLAGS="-Wall -Wsign-compare -fsigned-char ${FUSE_MODULE_CFLAGS} ${UUID_MODULE_CFLAGS} ${LIBXML2_MODULE_CFLAGS} ${ICU_MODULE_CFLAGS} ${SNMP_ENABLE} ${SNMP_MODULE_CFLAGS}"
++
+ if test "x${with_fuse2}" != "xyes"
+ then
+-    AM_CPPFLAGS="${AM_CPPFLAGS} -DHAVE_FUSE3"
++    dnl fuse3.pc does not add the 64-bit off_t define that fuse.pc adds
++    AM_CPPFLAGS="${AM_CPPFLAGS} -DHAVE_FUSE3 -D_FILE_OFFSET_BITS=64"
+ fi
+-AM_CFLAGS="-Wall -Wsign-compare -fsigned-char ${FUSE_MODULE_CFLAGS} ${UUID_MODULE_CFLAGS} ${LIBXML2_MODULE_CFLAGS} ${ICU_MODULE_CFLAGS} ${SNMP_ENABLE} ${SNMP_MODULE_CFLAGS}"
+ 
+ if test "x$use_fast" = "xyes"
+ then
+
+From b14334218501f18e476307c97b6b1d0a54e3d8cf Mon Sep 17 00:00:00 2001
+From: Matej Kenda <matejken@gmail.com>
+Date: Wed, 14 Oct 2026 14:19:26 +0200
+Subject: [PATCH 9/9] cmake: support building against libfuse 3
+
+-DLTFS_WITH_FUSE2=AUTO/ON/OFF selects the API as configure does; FUSE 3
+builds define HAVE_FUSE3 and the 64-bit off_t and detect
+parallel_direct_writes. The CMake CI job builds both APIs.
+---
+ .github/workflows/cmake.yml | 10 ++++---
+ CMakeLists.txt              | 53 ++++++++++++++++++++++++++++++++++++-
+ README.md                   |  4 ++-
+ cmake/config.h.in           |  1 +
+ 4 files changed, 63 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/cmake.yml b/.github/workflows/cmake.yml
+index e067d0c6..06fdfe4b 100644
+--- a/.github/workflows/cmake.yml
++++ b/.github/workflows/cmake.yml
+@@ -4,8 +4,12 @@ on: [push, pull_request]
+ 
+ jobs:
+   build:
+-    name: Build and test with CMake
++    name: Build and test with CMake (${{ matrix.fuse }})
+     runs-on: ubuntu-latest
++    strategy:
++      fail-fast: false
++      matrix:
++        fuse: [fuse3, fuse2]
+ 
+     steps:
+       - name: Set up Git repository
+@@ -19,11 +23,11 @@ jobs:
+           sudo apt-get -q -y install --no-install-recommends \
+             build-essential cmake pkg-config \
+             icu-devtools libicu-dev libxml2-dev uuid-dev libsnmp-dev \
+-            libfuse-dev attr
++            libfuse-dev fuse3 libfuse3-dev attr
+ 
+       - name: Build
+         run: |
+-          cmake -S . -B build
++          cmake -S . -B build ${{ matrix.fuse == 'fuse2' && '-DLTFS_WITH_FUSE2=ON' || '' }}
+           cmake --build build -j"$(nproc)"
+ 
+       - name: Run tests
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8ea38ae0..9b54de3e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -59,6 +59,8 @@ include(CheckTypeSize)
+ include(CheckCCompilerFlag)
+ 
+ # --- Options (mirror the autotools --enable/--with switches) ------------------
++set(LTFS_WITH_FUSE2 "AUTO" CACHE STRING "Use libfuse 2 instead of 3 (ON/OFF/AUTO)")
++set_property(CACHE LTFS_WITH_FUSE2 PROPERTY STRINGS AUTO ON OFF)
+ # SNMP is not supported on macOS (README: configure --disable-snmp there).
+ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+     set(_ltfs_snmp_default OFF)
+@@ -103,7 +105,36 @@ set(DEFAULT_KMI "none" CACHE STRING "Default key manager plugin")
+ # canonical interface, wrapped as IMPORTED_TARGETs (PkgConfig::*).
+ find_package(PkgConfig REQUIRED)
+ 
+-pkg_check_modules(FUSE REQUIRED IMPORTED_TARGET fuse>=2.6.0)
++set(LTFS_HAVE_FUSE3 OFF)
++if(LTFS_WITH_FUSE2 STREQUAL "ON")
++    pkg_check_modules(FUSE REQUIRED IMPORTED_TARGET fuse>=2.6.0)
++elseif(LTFS_WITH_FUSE2 STREQUAL "OFF")
++    pkg_check_modules(FUSE REQUIRED IMPORTED_TARGET fuse3>=3.4.0)
++    set(LTFS_HAVE_FUSE3 ON)
++elseif(LTFS_WITH_FUSE2 STREQUAL "AUTO")
++    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++        pkg_check_modules(FUSE IMPORTED_TARGET fuse3>=3.4.0)
++        if(FUSE_FOUND)
++            set(LTFS_HAVE_FUSE3 ON)
++        else()
++            pkg_check_modules(FUSE IMPORTED_TARGET fuse>=2.6.0)
++            if(NOT FUSE_FOUND)
++                message(FATAL_ERROR "neither fuse3 >= 3.4.0 nor fuse >= 2.6.0 was found. "
++                    "Install the libfuse 3 development package (libfuse3-dev or fuse3-devel) "
++                    "or the libfuse 2 one (libfuse-dev or fuse-devel)")
++            endif()
++        endif()
++    else()
++        pkg_check_modules(FUSE REQUIRED IMPORTED_TARGET fuse>=2.6.0)
++    endif()
++else()
++    message(FATAL_ERROR "LTFS_WITH_FUSE2 must be AUTO, ON or OFF, not '${LTFS_WITH_FUSE2}'")
++endif()
++if(LTFS_HAVE_FUSE3)
++    message(STATUS "LTFS: building against FUSE 3 (${FUSE_VERSION})")
++else()
++    message(STATUS "LTFS: building against FUSE 2 (${FUSE_VERSION})")
++endif()
+ 
+ find_package(LibXml2 2.6.16 REQUIRED)
+ 
+@@ -199,6 +230,22 @@ int main(void) { int foo = XML_PARSE_HUGE; (void)foo; return 0; }"
+ unset(CMAKE_REQUIRED_INCLUDES)
+ unset(CMAKE_REQUIRED_LIBRARIES)
+ 
++# struct fuse_file_info.parallel_direct_writes appeared in libfuse 3.15;
++# detect the member instead of relying on version numbers. It is a bitfield,
++# so sizeof-based probes (check_struct_has_member) cannot be used. The cached
++# result is dropped so that a switch of LTFS_WITH_FUSE2 probes again.
++unset(HAVE_FUSE_PARALLEL_DIRECT_WRITES CACHE)
++if(LTFS_HAVE_FUSE3)
++    set(CMAKE_REQUIRED_INCLUDES ${FUSE_INCLUDE_DIRS})
++    set(CMAKE_REQUIRED_DEFINITIONS -DFUSE_USE_VERSION=31 -D_FILE_OFFSET_BITS=64)
++    check_c_source_compiles("
++#include <fuse.h>
++int main(void) { struct fuse_file_info fi = {0}; fi.parallel_direct_writes = 1; return 0; }"
++        HAVE_FUSE_PARALLEL_DIRECT_WRITES)
++    unset(CMAKE_REQUIRED_INCLUDES)
++    unset(CMAKE_REQUIRED_DEFINITIONS)
++endif()
++
+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmake/config.h.in
+                ${CMAKE_CURRENT_BINARY_DIR}/config.h @ONLY)
+ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/config.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/ltfs")
+@@ -210,6 +257,10 @@ add_compile_definitions(
+     LTFS_CONFIG_FILE="${CMAKE_INSTALL_FULL_SYSCONFDIR}/ltfs.conf"
+     LTFS_BASE_DIR="${CMAKE_INSTALL_PREFIX}"
+ )
++if(LTFS_HAVE_FUSE3)
++    # fuse3.pc does not add the 64-bit off_t define that fuse.pc adds
++    add_compile_definitions(HAVE_FUSE3 _FILE_OFFSET_BITS=64)
++endif()
+ if(LTFS_ENABLE_SNMP)
+     add_compile_definitions(ENABLE_SNMP)
+ endif()
+diff --git a/README.md b/README.md
+index 5cd7b14e..f35eb88e 100644
+--- a/README.md
++++ b/README.md
+@@ -203,7 +203,9 @@ On Linux the build uses libfuse 3 (package `libfuse3-dev` on Debian/Ubuntu,
+ `fuse3-devel` on Fedora/RHEL). Pass `--with-fuse2` to build against the
+ legacy libfuse 2 API instead; macOS, FreeBSD, and NetBSD use the
+ libfuse 2 API by default. On macOS with macFUSE 5 or later, which ships a
+-libfuse 3, the FUSE 3 build can be selected with `--with-fuse2=no`.
++libfuse 3, the FUSE 3 build can be selected with `--with-fuse2=no`. The
++CMake build selects the API with `-DLTFS_WITH_FUSE2=ON` or `OFF`; the
++default `AUTO` behaves as configure does.
+ 
+ FUSE 3 builds negotiate request sizes up to 1 MiB (128 KiB with libfuse 3.4
+ and 3.5; tunable with `-o max_write=<bytes>`), serve directory listings
+diff --git a/cmake/config.h.in b/cmake/config.h.in
+index 5ecdcb35..3e84122c 100644
+--- a/cmake/config.h.in
++++ b/cmake/config.h.in
+@@ -16,6 +16,7 @@
+ #cmakedefine HAVE_SYS_SYSCTL_H 1
+ #cmakedefine HAVE_XML_PARSE_HUGE 1
+ #cmakedefine HAVE_XML_READER_SETUP 1
++#cmakedefine HAVE_FUSE_PARALLEL_DIRECT_WRITES 1
+ #define SIZEOF_TIME_T @SIZEOF_TIME_T@
+ 
+ /* Header availability (parity with autotools; mostly unreferenced) */
