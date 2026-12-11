@@ -563,6 +563,9 @@ lib.recurseIntoAttrs rec {
       else
         deployAndroidPackage {
           inherit package;
+
+          # Some source archives hold paths that differ only in case, which collide on a case-insensitive file system
+          env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { UNZIP = "-o"; };
         }
     ) platformVersions'
   );
