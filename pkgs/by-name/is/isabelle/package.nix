@@ -3,6 +3,7 @@
   stdenv,
   callPackage,
   fetchurl,
+  fetchpatch,
   fetchFromGitHub,
   gcc14Stdenv,
   coreutils,
@@ -126,7 +127,7 @@ let
         __intentionallyOverridingVersion = true;
       };
     }).overrideAttrs
-      {
+      (old: {
         version = "1.2.0";
         src = fetchFromGitHub {
           owner = "cvc5";
@@ -134,7 +135,13 @@ let
           tag = "cvc5-1.2.0";
           hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
         };
-      };
+        patches = (old.patches or [ ]) ++ [
+          (fetchpatch {
+            url = "https://github.com/cvc5/cvc5/commit/afabed488b81710676fa81df408989d550779988.patch";
+            hash = "sha256-uNq9sUD/46RtprCRby1UqRQwHXNJNR1wc0uTSiE5yDQ=";
+          })
+        ];
+      });
 
 in
 stdenv.mkDerivation (finalAttrs: {
