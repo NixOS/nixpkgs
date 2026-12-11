@@ -3,6 +3,8 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
+  libintl,
   perl,
 }:
 
@@ -26,9 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
     NIX_CFLAGS_COMPILE = "-std=gnu17";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perl # for pod2man in order to get a manpage
     autoreconfHook # for the patch
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of wol-bootptab and wol-dhcpdconf
+    libintl # NLS where libc has no gettext
   ];
 
   enableParallelBuilding = true;
