@@ -6,6 +6,7 @@
   gnustep-base,
   icu,
   installShellFiles,
+  nix-update-script,
   runCommand,
   wavpack,
   xcbuildHook,
@@ -13,7 +14,7 @@
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "unar";
-  version = "1.10.8";
+  version = "1.10.8-unstable-2026-12-11";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,8 +22,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "MacPaw";
     repo = "XADMaster";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-dmIyxpa3pq4ls4Grp0gy/6ZjcaA7rmobMn4h1inVgns=";
+    rev = "347adbcb3bd1936280afd99bc33d18e6bfe4837c";
+    hash = "sha256-bpKsVakFVdss1MB0kjx/L1lBZrqZJHLQccx0X1twQng=";
   };
 
   postPatch = ''
@@ -61,6 +62,18 @@ clangStdenv.mkDerivation (finalAttrs: {
     "CXX=${clangStdenv.cc.targetPrefix}c++"
     "AR=${clangStdenv.cc.targetPrefix}ar"
   ];
+
+  doCheck = clangStdenv.hostPlatform.isLinux;
+
+  checkPhase = ''
+    runHook preCheck
+
+    $CC -std=gnu99 -I. -fobjc-runtime=gnustep-2.0 -fconstant-string-class=NSConstantString \
+      CRC.m Tests/CRCFastRegression.m -o crc-fast-regression -lgnustep-base -lobjc
+    ./crc-fast-regression
+
+    runHook postCheck
+  '';
 
   installPhase = ''
     runHook preInstall
@@ -113,6 +126,15 @@ clangStdenv.mkDerivation (finalAttrs: {
       repo = "universal-detector";
       tag = "1.1";
       hash = "sha256-6X1HtXhRuRwBOq5TAtL1I/vBBZokZOXIQ+oaRFigtv8=";
+    };
+    updateScript = nix-update-script {
+      extraArgs = [
+        # skip the stray "v" release tag
+        "--version-regex"
+        "v(\\d.*)"
+        "--version"
+        "branch"
+      ];
     };
   };
 
