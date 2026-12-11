@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0ckjqw5kz5m30srqi87idj7xhpw6bpki43mj07bazjm2qmh3cdbj";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   preConfigure =
     lib.optionalString stdenv.hostPlatform.isAarch32 ''
       configureFlagsArray=("CFLAGS=-DJB_SP=8 -DJB_PC=9")
@@ -27,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
   #     ./libtool --mode=compile --quiet gcc -c -I. -O2 -pipe pth_uctx.c
   #     pth_uctx.c:31:10: fatal error: pth_p.h: No such file
   enableParallelBuilding = false;
+
+  # pth-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/pth-config
+  '';
 
   meta = {
     description = "GNU Portable Threads library";
