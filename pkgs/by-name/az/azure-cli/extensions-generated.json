@@ -253,9 +253,9 @@
   },
   "cloudhsm": {
     "pname": "cloudhsm",
-    "version": "1.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cloudhsm-1.0.0b1-py3-none-any.whl",
-    "hash": "sha256-GOcr3wcJ+FE/UUcvaoB90bWmdthmYZpDznaAtLr48LU=",
+    "version": "1.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cloudhsm-1.0.0b2-py3-none-any.whl",
+    "hash": "sha256-mq/jIky9spvlVbi5EAoQqyfxxh5f0GW3DffKUuu3yyo=",
     "description": "Microsoft Azure Command-Line Tools Cloudhsm Extension"
   },
   "computelimit": {
