@@ -165,7 +165,7 @@ in
         ''
       ) secretPaths;
       serviceConfig = {
-        ExecStart = "${lib.getExe cfg.package} -config %t/garm/config.toml";
+        ExecStart = "${lib.getExe cfg.package} --config %t/garm/config.toml";
         DynamicUser = true;
         StateDirectory = "garm";
         RuntimeDirectory = "garm";
