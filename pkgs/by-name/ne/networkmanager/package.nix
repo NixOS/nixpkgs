@@ -24,6 +24,7 @@
 
   # libs
   audit,
+  bashNonInteractive,
   curl,
   dbus,
   gnutls,
@@ -178,6 +179,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     bpftools
     clang
@@ -206,6 +210,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     audit
+    bashNonInteractive # Shebangs of nm-initrd-generator.sh and 90-nm-cloud-setup.sh
     bluez5
     curl
     dbus # used to get directory paths with pkg-config during configuration
