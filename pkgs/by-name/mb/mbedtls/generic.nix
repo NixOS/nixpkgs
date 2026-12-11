@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   version,
   hash,
   patches ? [ ],
@@ -44,6 +45,10 @@ stdenv.mkDerivation rec {
   ];
 
   strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/key_ladder_demo.sh
+  ];
 
   # trivialautovarinit on clang causes test failures
   hardeningDisable = lib.optional stdenv.cc.isClang "trivialautovarinit";
