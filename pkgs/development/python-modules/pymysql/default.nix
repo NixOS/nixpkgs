@@ -1,20 +1,20 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   setuptools,
   cryptography,
 }:
-
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pymysql";
   version = "1.2.4";
   pyproject = true;
 
-  src = fetchPypi {
-    pname = "pymysql";
-    inherit version;
-    hash = "sha256-SRVYFluOEfNkTF+c+zDMnJER/9VOU9OqkbmgogviKU8=";
+  src = fetchFromGitHub {
+    owner = "PyMySQL";
+    repo = "PyMySQL";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-cvM8ykSu0z5QyA8YgrxSB9+HBjH9qsVV5TE36fYfjXg=";
   };
 
   build-system = [ setuptools ];
@@ -30,4 +30,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.kalbasit ];
   };
-}
+})
