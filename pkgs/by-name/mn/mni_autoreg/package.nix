@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   makeWrapper,
   perlPackages,
@@ -19,11 +20,16 @@ stdenv.mkDerivation {
     hash = "sha256-tKCDrIHlkArF5Xv6NlSkvmNMIMDsxEf5O3ATzm6DabQ=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     cmake
     makeWrapper
   ];
-  buildInputs = [ libminc ];
+  buildInputs = [
+    bashNonInteractive # Shebang of make_model
+    libminc
+  ];
   propagatedBuildInputs = with perlPackages; [
     perl
     GetoptTabular
