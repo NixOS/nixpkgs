@@ -1,0 +1,17 @@
+{
+  "aarch64-darwin": {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101321/full.distro",
+    "hash": "sha256:ba983368bb65394683e5b7fcad5e15800ddbc1ef2a480c165199131518e33e93"
+  },
+  "aarch64-linux": {
+    "version": "2.0.2",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro",
+    "hash": "sha256:86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403"
+  },
+  "x86_64-linux": {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "hash": "sha256:50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577"
+  }
+}
