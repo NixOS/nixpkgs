@@ -64,9 +64,9 @@
   },
   "aimanager": {
     "pname": "aimanager",
-    "version": "2.0.1b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aimanager-2.0.1b1-py3-none-any.whl",
-    "hash": "sha256-o4G81vISdETEnCNmW7jNuEYZTrZXox6Sss3cYNmvtgI=",
+    "version": "2.0.1b4",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aimanager-2.0.1b4-py3-none-any.whl",
+    "hash": "sha256-E+wnYkIAxqzcPvt2gesVQbxe6PJ9dI2X1Gg90fg+lRs=",
     "description": "Manage AI Manager resources, namespaces, and GPU-backed model deployments for Azure Kubernetes Service (AKS)"
   },
   "aks-preview": {
