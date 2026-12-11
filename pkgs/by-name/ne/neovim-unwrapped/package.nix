@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   gettext,
@@ -152,6 +153,7 @@ stdenv.mkDerivation (
         );
 
     buildInputs = [
+      bashNonInteractive # Shebang of share/nvim/runtime/scripts/less.sh
       libuv
       # This is actually a c library, hence it's not included in neovimLuaEnv,
       # see:
