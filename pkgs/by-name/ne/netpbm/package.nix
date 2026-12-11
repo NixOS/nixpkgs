@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchsvn,
+  bashNonInteractive,
   pkg-config,
   libjpeg,
   libpng,
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libtiff
     jbigkit
+    bashNonInteractive # Shebang of bin/ppmquant
   ]
   ++ lib.optional enableX11 libx11;
 
