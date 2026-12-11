@@ -15,6 +15,8 @@ in
     {
       imports = [
         ./stalwart-config.nix
+        ../spam-filter.nix
+        ../webui.nix
       ];
 
       environment.systemPackages = [
@@ -72,6 +74,18 @@ in
 
       machine.succeed("test-smtp-submission")
 
+      with subtest("packaged web interface"):
+        for path in ["admin", "account"]:
+          machine.wait_until_succeeds(f"curl --fail --silent --location http://localhost:8080/{path}/ | grep '<title>Portal</title>'", timeout=60)
+
+      stalwart_cli = "STALWART_URL=http://localhost:8080 STALWART_USER=fallback_admin STALWART_PASSWORD=hunter2 stalwart-cli"
+
+      def wait_for_rule_priority(priority):
+        machine.wait_until_succeeds(f"{stalwart_cli} query SpamRule --json | jq --slurp --exit-status 'flatten | any(.name == \"STWT_SHORT_BAD_HEADERS\" and .priority == {priority})'", timeout=300)
+
+      with subtest("packaged spam filter rules"):
+        wait_for_rule_priority(1000)
+
       # restart stalwart to test rocksdb compaction of existing database
       machine.succeed("systemctl restart stalwart.service")
       wait_for_ports()
@@ -79,6 +93,17 @@ in
       machine.succeed("test-imap-read")
 
       machine.succeed("curl --fail http://localhost:8080")
+
+      with subtest("changed web interface"):
+        machine.succeed("/run/current-system/specialisation/changed-webui/bin/switch-to-configuration test")
+        machine.wait_until_succeeds("curl --fail --silent --location http://localhost:8080/admin/ | grep '<title>Changed</title>'", timeout=60)
+
+      with subtest("changed spam filter rules"):
+        tag = machine.succeed(f"{stalwart_cli} query SpamTag --json | jq --slurp --raw-output 'flatten | map(select(.tag == \"ABUSE_FROM_INJECTOR\"))[0].id'").strip()
+        machine.succeed(f"{stalwart_cli} update SpamTag {tag} --field score=7.5")
+        machine.succeed("/run/booted-system/specialisation/changed-spam-filter/bin/switch-to-configuration test")
+        wait_for_rule_priority(1234)
+        machine.succeed(f"{stalwart_cli} get SpamTag {tag} --json | jq --exit-status '.score == 7.5'")
     '';
 
   meta = {

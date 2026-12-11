@@ -218,6 +218,9 @@
   "module-services-stalwart": [
     "index.html#module-services-stalwart"
   ],
+  "module-services-stalwart-bundled-files": [
+    "index.html#module-services-stalwart-bundled-files"
+  ],
   "module-services-stalwart-databases": [
     "index.html#module-services-stalwart-databases"
   ],

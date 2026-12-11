@@ -184,7 +184,23 @@ in
         }
       ];
 
-      services.stalwart.provision.result = sorted;
+      services.stalwart.provision = {
+        result = sorted;
+
+        # use the statically packaged web interface and spam filter rules
+        singletons.SpamSettings.spamFilterRulesUrl = lib.mkDefault "file://${stalwart.package.spam-filter}/spam-filter-rules.json.gz";
+        objects.Application = {
+          match = lib.mkDefault [ "description" ];
+          objects.webui = {
+            description = lib.mkDefault "Stalwart Web Interface";
+            resourceUrl = lib.mkDefault "file://${stalwart.package.webui}/webui.zip";
+            urlPrefix = lib.mkDefault [
+              "/admin"
+              "/account"
+            ];
+          };
+        };
+      };
 
       systemd.services.stalwart-provision = {
         description = "Stalwart Configuration Provisioning";

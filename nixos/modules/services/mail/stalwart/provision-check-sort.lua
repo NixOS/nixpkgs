@@ -369,6 +369,35 @@ if should_reload then
 			},
 		},
 	})
+
+	-- pack changed applications
+	if instances.Application then
+		table.insert(result, {
+			["@type"] = "create",
+			object = "Action",
+			value = {
+				updateApps = {
+					["@type"] = "UpdateApps",
+				},
+			},
+		})
+	end
+
+	-- after the reload, load spam filter rules from the configured URL
+	local spam_settings = instances.SpamSettings and instances.SpamSettings[1].value
+	if spam_settings and type(spam_settings.spamFilterRulesUrl) == "string" then
+		table.insert(result, {
+			["@type"] = "create",
+			object = "Task",
+			value = {
+				updateSpamRules = {
+					["@type"] = "SpamFilterMaintenance",
+					maintenanceType = "updateRules",
+				},
+			},
+		})
+	end
+
 	print("plan will reload stalwart")
 else print("plan will not reload stalwart") end
 

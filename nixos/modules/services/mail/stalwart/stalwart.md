@@ -211,6 +211,45 @@ Consider {option}`services.stalwart.provision.objects.<name>.scope` if you need 
 
 A list of every object/singleton and their properties may be found [here](https://stalw.art/docs/ref/).
 
+### Web interface and spam filter rules {#module-services-stalwart-bundled-files}
+
+When {option}`services.stalwart.provision` is enabled, Stalwart gets its web interface and its spam filter rules from {option}`services.stalwart.package`.
+Without it, Stalwart uses the URLs in its own settings, which by default download these files from GitHub.
+
+To use the upstream downloads with {option}`services.stalwart.provision`, set the URLs to the defaults of Stalwart:
+
+```nix
+{
+  services.stalwart.provision = {
+    # for Stalwart 0.16, use `v1.0.11` instead of `v2`
+    objects.Application.objects.webui.resourceUrl =
+      "https://github.com/stalwartlabs/webui/releases/download/v2/webui.zip";
+    singletons.SpamSettings.spamFilterRulesUrl = "https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz";
+  };
+}
+```
+
+You can also set only one of the two URLs, for example to get the latest spam filter rules but keep the packaged web interface.
+
+Each time the configuration is provisioned, Stalwart gets the files of all enabled web applications and the spam filter rules again, unless {option}`services.stalwart.provision.reloadSettings` is `false`.
+If `spamFilterRulesUrl` is `null`, Stalwart does not get spam filter rules.
+
+An update of the spam filter rules has these effects on your own changes:
+
+- Stalwart keeps the scores of existing spam tags, and keeps disabled rules, DNSBL servers and HTTP lookups disabled.
+- Stalwart replaces all other changes to objects from the rules file, also if you declare these objects in {option}`services.stalwart.provision.objects`.
+- Stalwart adds objects from the rules file again if you deleted them. Disable a rule instead of deleting it.
+- Stalwart does not change objects that are not in the rules file.
+
+Stalwart does not get new rules between two provisioning runs.
+To get them, for example if you use the URL of the latest upstream rules, use `stalwart-cli` as an administrator:
+
+```ShellSession
+$ stalwart-cli --url http://localhost:8080 --user admin create Task/SpamFilterMaintenance --field maintenanceType=updateRules
+```
+
+Stalwart starts before its configuration is provisioned, so on the first start it tries to download the upstream files from GitHub, also if the URLs are set to the packaged files.
+
 ### Enterprise {#module-services-stalwart-enterprise}
 
 To configure Stalwart with an enterprise license, enable enterprise mode and put your license information in the Enterprise singleton:
