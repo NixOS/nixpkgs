@@ -13,6 +13,7 @@
   version,
   srcHash,
   cargoHash,
+  patches ? [ ],
   cargoPatches ? [ ],
   knownVulnerabilities ? [ ],
 }:
@@ -21,7 +22,12 @@ let
 in
 rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pnpm";
-  inherit version cargoHash cargoPatches;
+  inherit
+    version
+    cargoHash
+    cargoPatches
+    patches
+    ;
 
   src = fetchFromGitHub {
     owner = "pnpm";
