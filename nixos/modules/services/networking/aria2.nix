@@ -70,8 +70,8 @@ in
         type = lib.types.bool;
         default = false;
         description = ''
-          Open listen and RPC ports found in `settings.listen-port` and
-          `settings.rpc-listen-port` options in the firewall.
+          Open TCP, DHT/UDP, and RPC ports configured by `settings.listen-port`,
+          `settings.dht-listen-port`, and `settings.rpc-listen-port`.
         '';
       };
       rpcSecretFile = lib.mkOption {
@@ -156,6 +156,16 @@ in
                   to = 6999;
                 }
               ];
+              description = "Set TCP port number for BitTorrent downloads.";
+            };
+            dht-listen-port = lib.mkOption {
+              type = with lib.types; listOf (attrsOf port);
+              default = [
+                {
+                  from = 6881;
+                  to = 6999;
+                }
+              ];
               description = "Set UDP listening port range used by DHT(IPv4, IPv6) and UDP tracker.";
             };
             rpc-listen-port = lib.mkOption {
@@ -183,7 +193,8 @@ in
 
     # Need to open ports for proper functioning
     networking.firewall = lib.mkIf cfg.openPorts {
-      allowedUDPPortRanges = config.services.aria2.settings.listen-port;
+      allowedTCPPortRanges = config.services.aria2.settings.listen-port;
+      allowedUDPPortRanges = config.services.aria2.settings.dht-listen-port;
       allowedTCPPorts = [ config.services.aria2.settings.rpc-listen-port ];
     };
 
