@@ -20,6 +20,9 @@ stdenv.mkDerivation {
     hash = "sha256-iA2dMOc+dlraT44zITrvOLIaJ3iH4a/fU5aS/YzIEGQ=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper
@@ -39,6 +42,7 @@ stdenv.mkDerivation {
     "-DLIBMINC_DIR=${libminc}/lib/cmake"
     "-DEBTKS_DIR=${ebtks}/lib/"
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+    "-DPERL_EXECUTABLE=${lib.getExe perlPackages.perl}"
   ];
 
   postFixup = ''
