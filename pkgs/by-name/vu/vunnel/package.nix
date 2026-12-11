@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "vunnel";
-  version = "0.68.0";
+  version = "0.69.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "anchore";
     repo = "vunnel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-osNF3BH1T4VGmDuJ+m/zkmET+REp1LcoScZYw/Mh+lg=";
+    hash = "sha256-czPMG7aFHHmkIb3Mk+nhC2KXmEQ2nDMuNG9KLVogjro=";
     leaveDotGit = true;
   };
 

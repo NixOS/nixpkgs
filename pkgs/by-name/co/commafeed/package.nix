@@ -13,13 +13,13 @@
   nix-update-script,
 }:
 let
-  version = "7.4.1";
+  version = "7.6.2";
 
   src = fetchFromGitHub {
     owner = "Athou";
     repo = "commafeed";
     tag = version;
-    hash = "sha256-r0JQ07Aa8TPclBEOznCEuH6QvvVbgdIO5GWIwPFv0Hs=";
+    hash = "sha256-H4VVEGOUWaxAtki0dYYfszfLNUpdy8NMRDxFLYFDlCc=";
   };
 
   frontend = buildNpmPackage {
@@ -29,9 +29,11 @@ let
 
     sourceRoot = "${src.name}/commafeed-client";
 
-    npmDepsHash = "sha256-CHb84GlbbUq7hH8SbfC4eN2a90Xuc1RUsVSf4lMVSss=";
+    npmDepsHash = "sha256-Zr9d5VmVL8k3VyonBxEa7a8C2o8G6L+Pu1ZeICAd0vo=";
 
     nativeBuildInputs = [ biome ];
+
+    env.BIOME_BINARY = lib.getExe biome;
 
     installPhase = ''
       runHook preInstall
@@ -55,7 +57,7 @@ maven.buildMavenPackage {
 
   pname = "commafeed";
 
-  mvnHash = "sha256-HxQaFyRngXYq9WaPCSgeTiuAcxwSuZS/9o3HLrDaIsg=";
+  mvnHash = "sha256-j9OMYq6GPZ/A0XSR4CIGXkkOGIUTCcOrcmnQWdX0CIw=";
   mvnJdk = jdk25;
 
   mvnParameters = lib.escapeShellArgs [

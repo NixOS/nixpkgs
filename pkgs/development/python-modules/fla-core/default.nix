@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fla-core";
-  version = "0.6.0";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fla-org";
     repo = "flash-linear-attention";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S09FoA3t1xnFKLimzqqcUKOJpuWHLXwq6dk3SIO1q9c=";
+    hash = "sha256-5zYE0KZyCcJ8oMTC7JM7O8SfGHquI14sjoobFtDplXo=";
   };
 
   # Upstream publishes two packages from the same repo: fla-core (fla/{ops,modules,utils}) and
@@ -93,5 +93,9 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ GaetanLepage ];
     teams = [ lib.teams.cuda ];
+    badPlatforms = [
+      # fla.ops unconditionally imports triton, which is not available on darwin
+      lib.systems.inspect.patterns.isDarwin
+    ];
   };
 })

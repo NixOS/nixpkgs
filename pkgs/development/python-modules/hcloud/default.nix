@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hcloud";
-  version = "2.27.0";
+  version = "2.28.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-djbRJDHu0V3lH/rDe8PucNNqfhuStnHOOEvhCKcPZp8=";
+    hash = "sha256-5bVAIaMBNpgYwp48gemYFQ+CbD8hQ1eq8MjXfilnMjk=";
   };
 
   build-system = [ setuptools ];

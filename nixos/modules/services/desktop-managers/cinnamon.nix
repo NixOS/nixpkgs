@@ -286,11 +286,9 @@ in
       environment.systemPackages =
         with pkgs;
         utils.removePackagesByName [
-          # cinnamon team apps
+          # Cinnamon XApps
           bulky
           warpinator
-
-          # cinnamon xapp
           clockenstein
           xepub
           xviewer
@@ -299,12 +297,12 @@ in
           pix
           superlight
           unfold
+          velocitty
 
-          # external apps shipped with linux-mint
+          # External apps shipped with Linux Mint
           celluloid
           gnome-calculator
           gucharmap
-          velocitty
         ] config.environment.cinnamon.excludePackages;
     })
   ];
