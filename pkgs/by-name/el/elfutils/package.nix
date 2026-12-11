@@ -10,6 +10,7 @@
   zlib,
   zstd,
   bzip2,
+  bashNonInteractive,
   bison,
   flex,
   gettext,
@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of bin/eu-make-debug-archive
     zlib
     zstd
     bzip2
