@@ -1196,6 +1196,13 @@
     "hash": "sha256-w66GnBNxSTGAue1x2wvcOEK61UyIMr62AHEY0mvtceg=",
     "description": "Microsoft Azure Command-Line Tools Trustedsigning Extension"
   },
+  "validate": {
+    "pname": "validate",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/validate-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-M7gCpHbAx2shZZMNujLAtbsPouBKydwbaBm/ESHAlmw=",
+    "description": "Support for checking the syntax and parameters of commands and scripts without running them"
+  },
   "virtual-network-manager": {
     "pname": "virtual-network-manager",
     "version": "3.0.2",
