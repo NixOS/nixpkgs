@@ -2180,13 +2180,6 @@ assertNoAdditions {
     ];
   };
 
-  leap-ast-nvim = super.leap-ast-nvim.overrideAttrs {
-    dependencies = with self; [
-      leap-nvim
-      nvim-treesitter-legacy
-    ];
-  };
-
   leap-nvim = super.leap-nvim.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.mit;

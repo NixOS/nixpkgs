@@ -8853,20 +8853,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  leap-ast-nvim = buildVimPlugin {
-    pname = "leap-ast.nvim";
-    version = "0-unstable-2022-10-10";
-    src = fetchFromGitHub {
-      owner = "ggandor";
-      repo = "leap-ast.nvim";
-      rev = "1a21b70505ebb868a1e196c0d63797e1426b53a5";
-      hash = "sha256-6ZbO0ND/JSoJVXSLNCfQzWgXoiUYJut2OGtAcpvPaMk=";
-    };
-    meta.homepage = "https://github.com/ggandor/leap-ast.nvim/";
-    meta.license = getLicenseFromSpdxId "Unlicense";
-    meta.hydraPlatforms = [ ];
-  };
-
   leap-nvim = buildVimPlugin {
     pname = "leap.nvim";
     version = "0-unstable-2026-11-27";
