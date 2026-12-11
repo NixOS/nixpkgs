@@ -92,9 +92,9 @@
   },
   "amg": {
     "pname": "amg",
-    "version": "3.1.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-3.1.0-py3-none-any.whl",
-    "hash": "sha256-JDopF+tYVBE7su7Z2KDSN+f6Pe9gZlqJzpuBGmhITWM=",
+    "version": "3.1.1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-3.1.1-py3-none-any.whl",
+    "hash": "sha256-DTBllvp77b1w5RfvzYiqFp71TRHFTy1eftiR0VxijrE=",
     "description": "Microsoft Azure Command-Line Tools Azure Managed Grafana Extension"
   },
   "amlfs": {
