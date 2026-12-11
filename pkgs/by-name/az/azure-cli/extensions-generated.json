@@ -1184,9 +1184,9 @@
   },
   "storagesync": {
     "pname": "storagesync",
-    "version": "1.0.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storagesync-1.0.1-py2.py3-none-any.whl",
-    "hash": "sha256-fyupGnpEdB9DhLRLp86nOooDtdOFtDQEy0lR3S6l3Fo=",
+    "version": "1.0.2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storagesync-1.0.2-py2.py3-none-any.whl",
+    "hash": "sha256-w1g1gSzTvThPMVevk7z98OxXfXv1QbVLRHUpg8ROF6I=",
     "description": "Microsoft Azure Command-Line Tools MicrosoftStorageSync Extension"
   },
   "stream-analytics": {
