@@ -80,15 +80,17 @@ in
             ];
             ExecStartPre = [
               "${pkgs.coreutils}/bin/mkdir -p \"${cfg.mountPoint}\""
-              "-${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\""
+              "-${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\""
             ];
             ExecStart = "${pkgs.kbfs}/bin/kbfsfuse ${toString cfg.extraFlags} \"${cfg.mountPoint}\"";
-            ExecStop = "${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\"";
+            ExecStop = "${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\"";
             Restart = "on-failure";
             PrivateTmp = true;
           };
           wantedBy = [ "default.target" ];
         };
+
+        programs.fuse.enable = true;
 
         services.keybase.enable = true;
 
