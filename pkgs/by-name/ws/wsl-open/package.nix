@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -16,7 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-amqkDXdgIqGjRZMkltwco0UAI++G0RY/MxLXwtlxogE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of wsl-open
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -m0755 -D wsl-open.sh $out/bin/wsl-open
