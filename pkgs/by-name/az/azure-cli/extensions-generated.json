@@ -820,9 +820,9 @@
   },
   "migrate": {
     "pname": "migrate",
-    "version": "3.0.0b6",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/migrate-3.0.0b6-py3-none-any.whl",
-    "hash": "sha256-OYiwr56HGAwhOe3mCEgHrbNVGQjN5FiRuKglX2xOQGY=",
+    "version": "3.0.0b7",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/migrate-3.0.0b7-py3-none-any.whl",
+    "hash": "sha256-Cbjw0c8vhN4cPLxdNPmmBssi4Yg94AqdwPdhu/o4n/o=",
     "description": "Support for Azure Migrate preview"
   },
   "mission": {
