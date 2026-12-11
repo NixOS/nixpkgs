@@ -467,8 +467,8 @@ in
       "sha256-j0g+9OE1tK38IyptINdZ2V/UK8uOnfpBmq/j0pGhhSo=";
 
   mypy-boto3-eks =
-    buildMypyBoto3Package "eks" "1.44.17"
-      "sha256-rfgQCHEh7yhsevbPQ/+EHIsZx431IGOzUOdS31Pxu8E=";
+    buildMypyBoto3Package "eks" "1.44.22"
+      "sha256-D9li2MyTd1t3rLxFi+mlE98TBad2V/J+I597DSo84so=";
 
   mypy-boto3-elastic-inference =
     buildMypyBoto3Package "elastic-inference" "1.36.0"
