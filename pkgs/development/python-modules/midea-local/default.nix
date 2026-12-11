@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "midea-local";
-  version = "15.4.0";
+  version = "15.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "midea-lan";
     repo = "midea-local";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7ztyoImYJBpmt17IuljjsNa+hunM0rDcJC8ESZrSinE=";
+    hash = "sha256-ywbCwvpSBd2+RoAYrgM1/9Aury5YgRRX+Wsgic9s+pI=";
   };
 
   postPatch = ''
@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "pycryptodome"
+    "anyio"
     "platformdirs"
   ];
 

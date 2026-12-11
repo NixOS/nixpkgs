@@ -170,13 +170,13 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "koboldcpp";
-  version = "1.126.1";
+  version = "1.126.2";
 
   src = fetchFromGitHub {
     owner = "LostRuins";
     repo = "koboldcpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GDiyf+S2Eho3jKl6DNDPe46rBfGLVj9tppBLb91kDWs=";
+    hash = "sha256-wEfv330fyqcRu9InDhIimYvRvkAZOs5qiuax/GovVmE=";
   };
 
   __structuredAttrs = true;
