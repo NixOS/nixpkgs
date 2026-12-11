@@ -24,5 +24,5 @@ if [[ -z ${version:-} ]]; then
   exit 1
 fi
 
-hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$sha256")
+hash=$(nix-hash --to-sri --type sha256 "$sha256")
 update-source-version speedify "$version" "$hash"
