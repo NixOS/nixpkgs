@@ -104,6 +104,13 @@
     "hash": "sha256-ATO7B3Dzzk8nswan5Tvym7eloe3OD9ZO+yrfkpTWZns=",
     "description": "Microsoft Azure Command-Line Tools ApicExtension Extension"
   },
+  "appnet": {
+    "pname": "appnet",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet-1.0.0-py3-none-any.whl",
+    "hash": "sha256-5A1t9XqpCDyfCZiPGgYVvNzrCLyZyczJvrxJDcYDVCY=",
+    "description": "Manage Azure Kubernetes Application Networks and their cluster members"
+  },
   "appnet-preview": {
     "pname": "appnet-preview",
     "version": "1.0.0b4",
