@@ -19,6 +19,7 @@
   nixosTests,
   pkgsCross,
   gitUpdater,
+  bashNonInteractive,
   enableDecLocator ? true,
 }:
 
@@ -42,9 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     pkg-config
     fontconfig
+    # configure probes for luit on PATH and bakes its path into the locale
+    # converter resource; luit stays in buildInputs for the run-time feature
+    luit
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/uxterm and bin/koi8rxterm
     libxaw
     xorgproto
     libxt
