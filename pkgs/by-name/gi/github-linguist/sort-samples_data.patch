@@ -1,0 +1,13 @@
+diff --git a/Rakefile b/Rakefile
+index e9a417e3..dd2e1397 100644
+--- a/Rakefile
++++ b/Rakefile
+@@ -44,7 +44,7 @@ end
+ task :samples => :compile do
+   require 'linguist/samples'
+   require 'pp'
+-  File.write 'lib/linguist/samples_data.rb', "#frozen_string_literal: true\nDATA = #{PP.pp(Linguist::Samples.data, +'')}"
++  File.write 'lib/linguist/samples_data.rb', "#frozen_string_literal: true\nDATA = #{PP.pp(Marshal.load(Marshal.dump(Linguist::Samples.data)), +'')}"
+ end
+ 
+ task :flex do

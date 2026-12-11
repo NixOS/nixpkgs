@@ -36,6 +36,10 @@ buildRubyGem rec {
     ruby
     ;
 
+  patches = [
+    ./sort-samples_data.patch
+  ];
+
   doInstallCheck = true;
   dontBuild = false;
 
