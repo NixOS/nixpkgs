@@ -10,6 +10,7 @@
   cacert,
   versionCheckHook,
   nix-update-script,
+  # Also build the sccache-dist server; distributed client support is always built
   distributed ? false,
 }:
 
@@ -52,10 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     })
   ];
 
-  buildFeatures = lib.optionals distributed [
-    "dist-client"
-    "dist-server"
-  ];
+  buildFeatures = lib.optionals distributed [ "dist-server" ];
 
   nativeBuildInputs = [
     pkg-config
