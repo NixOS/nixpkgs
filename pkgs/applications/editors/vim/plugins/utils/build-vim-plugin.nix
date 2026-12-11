@@ -23,7 +23,7 @@
       ...
     }@attrs:
     let
-      pos = builtins.unsafeGetAttrPos "src" attrs;
+      pos = attrs.pos or builtins.unsafeGetAttrPos "src" attrs;
       drv = stdenv.mkDerivation (
         attrs
         // {
