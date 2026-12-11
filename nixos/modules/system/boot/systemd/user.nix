@@ -299,7 +299,7 @@ in
       });
     }) cfg.tmpfiles.users;
 
-    system.userActivationScripts.tmpfiles = ''
+    system.userActivationScripts.tmpfiles = lib.mkIf cfg.tmpfiles.enable ''
       ${config.systemd.package}/bin/systemd-tmpfiles --user --create --remove
     '';
   };
