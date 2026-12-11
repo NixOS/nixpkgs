@@ -42,9 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i configure.ac -e '/git describe/c ${finalAttrs.version})'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    lua # AX_PROG_LUA
   ];
 
   buildInputs = [
