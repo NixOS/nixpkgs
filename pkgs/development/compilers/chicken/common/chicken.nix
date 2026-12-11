@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   makeWrapper,
   darwin,
@@ -261,6 +262,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals isCrossChicken [ buildChicken ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
 
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/feathers
+  ];
+
   # The libraries to link programs for the target with depend on the target's
   # PLATFORM, so they are taken from the runtime built with it rather than
   # from the cross chicken's own, as the manual does for Windows.
@@ -292,6 +297,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   __structuredAttrs = true;
+  strictDeps = true;
   enableParallelBuilding = true;
   # On platforms that need relinking, the install-bin target deletes
   # libchicken.so and relinks it, racing with install-libs, which installs it.
