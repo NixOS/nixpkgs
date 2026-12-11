@@ -54,9 +54,13 @@ stdenv'.mkDerivation (finalAttrs: {
   postInstall = ''
     cd ../../..
     chmod +w .
-    python3 setup.py egg_info --build-type=shiboken6
+    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
+    python3 setup.py egg_info --build-type=shiboken6 \
+      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
     cp -r shiboken6.egg-info $out/${python.sitePackages}/
   '';
+
+  strictDeps = true;
 
   dontWrapQtApps = true;
 
