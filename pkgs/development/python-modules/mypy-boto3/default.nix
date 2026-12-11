@@ -962,8 +962,8 @@ in
       "sha256-ROzgOlpPC8J/c/LB+KX8K51ejz+llRXupUVeIHm+iaQ=";
 
   mypy-boto3-omics =
-    buildMypyBoto3Package "omics" "1.44.8"
-      "sha256-aayMSJLVM6nYM56RpFTPjPf1A6b9eBV3Eo++jXevBn8=";
+    buildMypyBoto3Package "omics" "1.44.23"
+      "sha256-yaIaous4FESkWBRwcaDifcwuxYUHE3WMRoV8ZSNwheE=";
 
   mypy-boto3-opensearch =
     buildMypyBoto3Package "opensearch" "1.44.13"
