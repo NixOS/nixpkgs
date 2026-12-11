@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
     hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     libtool
     autoconf
@@ -84,6 +87,11 @@ stdenv.mkDerivation rec {
         cc.bintools.bintools # for ar
       ]
     }"
+  '';
+
+  # ecl-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/ecl-config
   '';
 
   # ECL is used as a bootstrap compiler for SBCL.
