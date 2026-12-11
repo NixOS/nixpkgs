@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "meshcore";
-  version = "2.3.22";
+  version = "2.3.24";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meshcore-dev";
     repo = "meshcore_py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jtnafKh5vJLPN51ygPNKIFioEEL5YLTIJpsBYiyn9Vg=";
+    hash = "sha256-gMVL+tJJ8ZNi1j1WlU12ohosC7D0fQvqINbAw7dFVsU=";
   };
 
   build-system = [ hatchling ];
