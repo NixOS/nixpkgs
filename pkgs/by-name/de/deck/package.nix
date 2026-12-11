@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true; # darwin/linux hash mismatch
   vendorHash = "sha256-s+Myezmm1nvnmxX8cz4Uv5IAK3TVN+L+Yi9EF6bsps0=";
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd deck \
