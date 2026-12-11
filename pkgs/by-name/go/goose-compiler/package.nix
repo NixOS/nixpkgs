@@ -14,6 +14,8 @@
 stdenv.mkDerivation rec {
   pname = "goose-compiler";
   version = "2026.6";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "aardappel";
