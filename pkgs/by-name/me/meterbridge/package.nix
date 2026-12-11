@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix_build_with_gcc-5.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libGL
@@ -30,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     SDL_image
     libjack2
   ];
+
+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 
   meta = {
     description = "Various meters (VU, PPM, DPM, JF, SCO) for Jack Audio Connection Kit";
