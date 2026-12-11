@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "groonga";
-  version = "16.1.5";
+  version = "16.1.8";
 
   src = fetchurl {
     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
-    hash = "sha256-966EPoCuxKi4N0O1cMD4L/5Ek5QF2whD8G7NYZCAFHY=";
+    hash = "sha256-GqQmblSPuv1l1eSBtuU2dVye9IyPa27XJAGS7dAVoMs=";
   };
 
   patches = [
