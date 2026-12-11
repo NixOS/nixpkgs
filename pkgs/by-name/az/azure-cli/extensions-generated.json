@@ -631,9 +631,9 @@
   },
   "health-models": {
     "pname": "health-models",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/health_models-1.0.0b2-py3-none-any.whl",
-    "hash": "sha256-VNI/jJwfS0iaEYDW+jOZx8t/Os6mbZ1O017Amuo/d5E=",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/health_models-1.0.0-py3-none-any.whl",
+    "hash": "sha256-cUnP43j6IIWYqVDy/YS5ZjbLoj+Q1/Ilw8AD4D8mdfQ=",
     "description": "Support for managing Azure Monitor health models, including entities, signals, relationships, authentication settings, and discovery rules"
   },
   "healthbot": {
