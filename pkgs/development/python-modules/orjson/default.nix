@@ -84,5 +84,10 @@ buildPythonPackage (finalAttrs: {
     ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ misuzu ];
+    knownVulnerabilities = [
+      "CVE-2026-111182: JSON Key Substitution Through Hash Collisions"
+      "CVE-2026-111186: Heap Buffer Overflow When Serializing Mixed Arrays"
+      "CVE-2026-111189: Use-After-Free Read When Decoding a Released Memoryview"
+    ];
   };
 })
