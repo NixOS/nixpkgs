@@ -217,22 +217,22 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
 
   buildFlags =
     # IPv6 has no reason to be disabled.
-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
+    [ "-DNETWORK_IP6_ENABLE=TRUE" ]
+    ++ lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ]
+    ++ lib.optionals sourceDebug [ "-DSOURCE_DEBUG_ENABLE=TRUE" ]
+    ++ lib.optionals secureBoot [ "-DSECURE_BOOT_ENABLE=TRUE" ]
+    ++ lib.optionals systemManagementModeRequired [ "-DSMM_REQUIRE=TRUE" ]
+    ++ lib.optionals fdSize2MB [ "-DFD_SIZE_2MB" ]
+    ++ lib.optionals fdSize4MB [ "-DFD_SIZE_4MB" ]
     ++ lib.optionals httpSupport [
-      "-D NETWORK_HTTP_ENABLE=TRUE"
-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
+      "-DNETWORK_HTTP_ENABLE=TRUE"
+      "-DNETWORK_HTTP_BOOT_ENABLE=TRUE"
     ]
-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
+    ++ lib.optionals tlsSupport [ "-DNETWORK_TLS_ENABLE=TRUE" ]
     ++ lib.optionals tpmSupport [
-      "-D TPM_ENABLE"
-      "-D TPM2_ENABLE"
-      "-D TPM2_CONFIG_ENABLE"
+      "-DTPM_ENABLE"
+      "-DTPM2_ENABLE"
+      "-DTPM2_CONFIG_ENABLE"
     ];
 
   buildConfig = if debug then "DEBUG" else "RELEASE";

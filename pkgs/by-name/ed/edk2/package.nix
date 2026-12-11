@@ -219,7 +219,9 @@ stdenv.mkDerivation (finalAttrs: {
 
           buildPhase = ''
             runHook preBuild
-            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES $buildFlags
+            local -a flagsArray=()
+            concatTo flagsArray buildFlags buildFlagsArray
+            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES "''${flagsArray[@]}"
             runHook postBuild
           '';
 

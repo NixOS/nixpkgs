@@ -31,7 +31,7 @@ edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
     "fortify"
   ];
 
-  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
+  buildFlags = lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ];
   buildConfig = if debug then "DEBUG" else "RELEASE";
 
   # Only ship the unified firmware image: TDX attests the initial guest
