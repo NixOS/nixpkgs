@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
   # redact configure flags from version output to reduce closure size
   patches = [ ./version.patch ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cargo
     rustc
@@ -59,8 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-reproducible"
     "--enable-systemd"
+    "ac_cv_path_SYSTEMCTL=${lib.getExe' systemd "systemctl"}"
     "--enable-dns-over-tls"
     "--with-boost=${boost.dev}"
+    "ac_cv_path__libcurl_config=${lib.getExe' (lib.getDev curl) "curl-config"}"
     "sysconfdir=/etc/pdns-recursor"
   ];
 
