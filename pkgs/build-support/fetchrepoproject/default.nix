@@ -75,7 +75,7 @@ lib.fetchers.withNormalizedHash { } (
     ];
 
     nativeBuildInputs = [
-      gitRepo
+      (gitRepo.override { openssh = null; })
       cacert
     ];
 
