@@ -12563,20 +12563,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-FeMaco-lua = buildVimPlugin {
-    pname = "nvim-FeMaco.lua";
-    version = "0-unstable-2024-04-21";
-    src = fetchFromGitHub {
-      owner = "AckslD";
-      repo = "nvim-FeMaco.lua";
-      rev = "96bbf843595dbe865838b3f2484b73557f34700c";
-      hash = "sha256-eDPdCU1ZBoSiMkdreExsW3AzynQjSfFFCbZQ7f+XGFM=";
-    };
-    meta.homepage = "https://github.com/AckslD/nvim-FeMaco.lua/";
-    meta.license = unfree;
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-ale-diagnostic = buildVimPlugin {
     pname = "nvim-ale-diagnostic";
     version = "0-unstable-2021-11-06";

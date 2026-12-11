@@ -3357,13 +3357,6 @@ assertNoAdditions {
     dependencies = [ self.nvim-dap ];
   };
 
-  nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs (old: {
-    dependencies = [ self.nvim-treesitter-legacy ];
-    meta = old.meta // {
-      license = lib.licenses.vim;
-    };
-  });
-
   nvim-fzf-commands = super.nvim-fzf-commands.overrideAttrs {
     dependencies = [ self.nvim-fzf ];
     # Requires global variable setup nvim_fzf_directory
