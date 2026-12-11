@@ -69,6 +69,7 @@ in
     maintainers = with lib.maintainers; [
       euxane
       vskilet
+      eymeric
     ];
   };
 }
