@@ -14083,20 +14083,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-treesitter-pairs = buildVimPlugin {
-    pname = "nvim-treesitter-pairs";
-    version = "0-unstable-2023-07-23";
-    src = fetchFromGitHub {
-      owner = "theHamsta";
-      repo = "nvim-treesitter-pairs";
-      rev = "f8c195d4d8464cba6971bf8de2d6a5c8c109b37a";
-      hash = "sha256-VHq7ohBDThkBwqUIEVBb4RujBkftu96DQe/y6l7egzM=";
-    };
-    meta.homepage = "https://github.com/theHamsta/nvim-treesitter-pairs/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-treesitter-pyfold = buildVimPlugin {
     pname = "nvim-treesitter-pyfold";
     version = "0-unstable-2023-04-11";
