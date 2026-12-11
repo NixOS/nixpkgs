@@ -232,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
   # fails tests on glibc with this enabled
   hardeningDisable = [ "glibcxxassertions" ];
 
+  strictDeps = true;
+
   preConfigure = ''
     patchShebangs build-support/
     substituteInPlace "src/arrow/vendored/datetime/tz.cpp" \
