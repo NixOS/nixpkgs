@@ -1,0 +1,36 @@
+diff --git a/requirements/rocm.txt b/requirements/rocm.txt
+--- a/requirements/rocm.txt
++++ b/requirements/rocm.txt
+@@ -10,14 +10,8 @@
+ # Dependencies for AMD GPUs
+ datasets
+ peft
+-pytest-asyncio
+<<<<<<< HEAD
+<<<<<<< HEAD
+-tensorizer==2.10.1
+=======
+<<<<<<< HEAD
+-tensorizer==2.10.1
+=======
+-tensorizer==2.12.1
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+-tensorizer==2.12.1
+=======
+-tensorizer==2.10.1
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+ packaging>=24.2
+-setuptools>=78.1.1,<80.0.0
+-setuptools-scm>=8
+ setuptools-rust>=1.9.0
+-runai-model-streamer[s3,gcs,azure]==0.17.1
+-conch-triton-kernels==1.2.1
+ timm>=1.0.30
+ # amd-quark: required for Quark quantization on ROCm
+ # To be consistent with test_quark.py

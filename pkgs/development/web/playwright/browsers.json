@@ -1,0 +1,83 @@
+{
+  "comment": "This file is kept up to date via update.sh",
+  "browsers": {
+    "chromium": {
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "revision": "1248",
+      "browserVersion": "156.0.8078.4",
+      "title": "Chrome for Testing"
+    },
+    "chromium-headless-shell": {
+      "revision": "1248",
+      "browserVersion": "156.0.8078.4",
+      "title": "Chrome Headless Shell"
+    },
+    "firefox": {
+      "revision": "1555",
+      "browserVersion": "157.0",
+      "title": "Firefox"
+    },
+    "webkit": {
+      "revision": "2370",
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "title": "Chrome for Testing"
+    },
+    "chromium-headless-shell": {
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "title": "Chrome Headless Shell"
+    },
+    "firefox": {
+      "revision": "1572",
+      "browserVersion": "159.0",
+      "title": "Firefox"
+    },
+    "webkit": {
+      "revision": "2388",
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+      "revision": "1248",
+      "browserVersion": "156.0.8078.4",
+      "title": "Chrome for Testing"
+    },
+    "chromium-headless-shell": {
+      "revision": "1248",
+      "browserVersion": "156.0.8078.4",
+      "title": "Chrome Headless Shell"
+    },
+    "firefox": {
+      "revision": "1555",
+      "browserVersion": "157.0",
+      "title": "Firefox"
+    },
+    "webkit": {
+      "revision": "2370",
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "browserVersion": "27.2",
+      "title": "WebKit"
+    },
+    "ffmpeg": {
+      "revision": "1013"
+    }
+  }
+}

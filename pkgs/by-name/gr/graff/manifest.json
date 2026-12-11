@@ -1,0 +1,78 @@
+{
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "0.302.74.92",
+  "assets": {
+    "x86_64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-linux.tar.gz",
+      "hash": "sha256-51/AdULbfmIq11M+dx+ny9bNagsruZKv6x7mQQJrKM0="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-linux.tar.gz",
+      "hash": "sha256-vSg+VH0RohXWcMA9Ia+5fC9s2rn0iB509vLPfeUYC3A="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-macos.tar.gz",
+      "hash": "sha256-ijxzxro5pIsAOvHEehxEib/gprrFR6rZPc4sI7xMN4k="
+    },
+    "x86_64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-macos.tar.gz",
+      "hash": "sha256-Kjibd1eVZap+I6NNuCXSg9nkYURPbFFh0aiQiY0j9m4="
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "0.302.74.109",
+  "assets": {
+    "x86_64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-x86_64-linux.tar.gz",
+      "hash": "sha256-yDwvNbYJeC3eeHTq2TIjZEYq2wQ+tgwbKtOV2XsvpeQ="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-aarch64-linux.tar.gz",
+      "hash": "sha256-ddkjRQMfvvm+ayTQ71OfmaR0if5FePljM0fWaX2Zj4A="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-aarch64-macos.tar.gz",
+      "hash": "sha256-OB6G4kH0SWlF3hUtGSdoZbmWZn6i8nO41ykyDerAUxA="
+    },
+    "x86_64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-x86_64-macos.tar.gz",
+      "hash": "sha256-O5731mYmHYejV7JR34PmIzoXOah2H3MmsdKnRvgXQ/4="
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+  "version": "0.302.74.92",
+  "assets": {
+    "x86_64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-linux.tar.gz",
+      "hash": "sha256-51/AdULbfmIq11M+dx+ny9bNagsruZKv6x7mQQJrKM0="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-linux.tar.gz",
+      "hash": "sha256-vSg+VH0RohXWcMA9Ia+5fC9s2rn0iB509vLPfeUYC3A="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-macos.tar.gz",
+      "hash": "sha256-ijxzxro5pIsAOvHEehxEib/gprrFR6rZPc4sI7xMN4k="
+    },
+    "x86_64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-macos.tar.gz",
+      "hash": "sha256-Kjibd1eVZap+I6NNuCXSg9nkYURPbFFh0aiQiY0j9m4="
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    }
+  }
+}

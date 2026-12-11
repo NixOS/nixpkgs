@@ -1,0 +1,301 @@
+{
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "2.1.337",
+  "manifestSignatureEnforcement": "flag",
+  "commit": "880a43ce831a9c306f0191847d8afc895dd017e8",
+  "buildDate": "2026-12-04T05:08:27Z",
+  "platforms": {
+    "darwin-arm64": {
+      "binary": "claude.zst",
+      "checksum": "84368621dcb97a94a811160bd2b00dbe890f14e96251c51d115d9a15e3655eea",
+      "size": 139368897,
+      "bundle": {
+        "checksum": "f5064fa63cce3c1c8672d1043f0581b1f655cf3b6e4b90898ebd01ac8c9a5984",
+        "size": 139372412
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "2.1.347",
+  "manifestSignatureEnforcement": "flag",
+  "commit": "e75e57a3b8cb34ede2e5d10fdf37139a7a05b283",
+  "buildDate": "2026-12-14T08:09:13Z",
+  "platforms": {
+    "darwin-arm64": {
+      "binary": "claude.zst",
+      "checksum": "c4ec190a8a0307c0c5424f43b307c87c73b557823bfc115c98791170ca160fa1",
+      "size": 115292218,
+      "bundle": {
+        "checksum": "868551ef31b577c9bef60e540e8a5ee0f9ef13dd54b6ed5fe020964ec35fd927",
+        "size": 115295390
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+  "version": "2.1.337",
+  "manifestSignatureEnforcement": "flag",
+  "commit": "880a43ce831a9c306f0191847d8afc895dd017e8",
+  "buildDate": "2026-12-04T05:08:27Z",
+  "platforms": {
+    "darwin-arm64": {
+      "binary": "claude.zst",
+      "checksum": "84368621dcb97a94a811160bd2b00dbe890f14e96251c51d115d9a15e3655eea",
+      "size": 139368897,
+      "bundle": {
+        "checksum": "f5064fa63cce3c1c8672d1043f0581b1f655cf3b6e4b90898ebd01ac8c9a5984",
+        "size": 139372412
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      }
+    },
+    "darwin-x64": {
+      "binary": "claude.zst",
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "checksum": "73cb73726ce7c0ab53b969a0c143dd26224ecbe859f08493edab13acc7d2358a",
+      "size": 147105616,
+      "bundle": {
+        "checksum": "56ff900bf913a3edb2ae331edd40f2c4371529513768aa803eb614ec5c9e7d05",
+        "size": 147100681
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "checksum": "1d1d78bc9aeb73894ff3b5bdad62881d50e134db4ccc09a72b446fecad036ee7",
+      "size": 119686965,
+      "bundle": {
+        "checksum": "ba14fac200d8facfe32ed8f7f3eb6192f4a35b204ccd4d3be822c48417318497",
+        "size": 119708839
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+      "checksum": "73cb73726ce7c0ab53b969a0c143dd26224ecbe859f08493edab13acc7d2358a",
+      "size": 147105616,
+      "bundle": {
+        "checksum": "56ff900bf913a3edb2ae331edd40f2c4371529513768aa803eb614ec5c9e7d05",
+        "size": 147100681
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      }
+    },
+    "linux-arm64": {
+      "binary": "claude.zst",
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "checksum": "7f5746dff209ed41aa3fdd20c65b1f33b85e77e3748f393d681e846583001523",
+      "size": 147719810
+    },
+    "linux-x64": {
+      "binary": "claude.zst",
+      "checksum": "ed9c665a03a0c26f0fb42e8b7a1d50772ed0f38bebcbecaf15960b54e5f5c3ca",
+      "size": 150951829
+    },
+    "linux-arm64-musl": {
+      "binary": "claude.zst",
+      "checksum": "a93bcdc4b275d574e85e8231e40563dc2126051b5270586c457a6b0cd36ce3a9",
+      "size": 141541527
+    },
+    "linux-x64-musl": {
+      "binary": "claude.zst",
+      "checksum": "2499d9d6c86d64d96bc9306c562981d5c6b597f7685262b92b9b092adb63c63d",
+      "size": 144348366
+    },
+    "win32-x64": {
+      "binary": "claude.exe.zst",
+      "checksum": "898e4a1935aea454a0c3f14cdf70b359403f554cdd2e3dad66d6a0aa712de375",
+      "size": 133164633
+    },
+    "win32-arm64": {
+      "binary": "claude.exe.zst",
+      "checksum": "3e6610f872eb5c4039a3b391150903496edfbc3df8cea5bcf4a837decbd14e4d",
+      "size": 148401051
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "checksum": "a7792592f3c407095f8cc9688b03d409557550914275e3634b29977086727a4a",
+      "size": 124392335
+    },
+    "linux-x64": {
+      "binary": "claude.zst",
+      "checksum": "48a3a2dc5d2e38468a07bbde2590b043c185aa99a8168c808eb84373208d533e",
+      "size": 125582780
+    },
+    "linux-arm64-musl": {
+      "binary": "claude.zst",
+      "checksum": "d201032b388ebf1d4771e976e2ac65b6edbb7ac47258a48696afa1f7c79bd016",
+      "size": 120458909
+    },
+    "linux-x64-musl": {
+      "binary": "claude.zst",
+      "checksum": "8dbc3d1cbbdcea1e7d94366b38f3090c1f4d2fe7673161c603485a91ccce973a",
+      "size": 121530198
+    },
+    "win32-x64": {
+      "binary": "claude.exe.zst",
+      "checksum": "e269f208bade5db17d0f6aa5d4e48db6b1ebba296c8a83904975c56f81911af2",
+      "size": 127577164
+    },
+    "win32-arm64": {
+      "binary": "claude.exe.zst",
+      "checksum": "aba59836142d165fc7e3d72cc50ca2651b9faaa0512d6c6408f5bf31d3f49ea9",
+      "size": 124112504
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+      "checksum": "7f5746dff209ed41aa3fdd20c65b1f33b85e77e3748f393d681e846583001523",
+      "size": 147719810
+    },
+    "linux-x64": {
+      "binary": "claude.zst",
+      "checksum": "ed9c665a03a0c26f0fb42e8b7a1d50772ed0f38bebcbecaf15960b54e5f5c3ca",
+      "size": 150951829
+    },
+    "linux-arm64-musl": {
+      "binary": "claude.zst",
+      "checksum": "a93bcdc4b275d574e85e8231e40563dc2126051b5270586c457a6b0cd36ce3a9",
+      "size": 141541527
+    },
+    "linux-x64-musl": {
+      "binary": "claude.zst",
+      "checksum": "2499d9d6c86d64d96bc9306c562981d5c6b597f7685262b92b9b092adb63c63d",
+      "size": 144348366
+    },
+    "win32-x64": {
+      "binary": "claude.exe.zst",
+      "checksum": "898e4a1935aea454a0c3f14cdf70b359403f554cdd2e3dad66d6a0aa712de375",
+      "size": 133164633
+    },
+    "win32-arm64": {
+      "binary": "claude.exe.zst",
+      "checksum": "3e6610f872eb5c4039a3b391150903496edfbc3df8cea5bcf4a837decbd14e4d",
+      "size": 148401051
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    }
+  },
+  "sdkCompat": {
+    "testedWrapperVersions": [
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "0.3.305",
+      "0.3.306",
+      "0.3.307",
+      "0.3.308",
+      "0.3.309",
+      "0.3.310",
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+=======
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "0.3.311",
+      "0.3.312",
+      "0.3.314",
+      "0.3.315",
+      "0.3.316",
+      "0.3.317",
+      "0.3.318",
+      "0.3.319",
+      "0.3.321",
+      "0.3.322",
+      "0.3.323",
+      "0.3.324",
+      "0.3.325",
+      "0.3.326",
+      "0.3.327",
+      "0.3.328",
+      "0.3.329",
+      "0.3.330",
+      "0.3.331",
+      "0.3.332",
+      "0.3.333",
+      "0.3.334",
+      "0.3.335",
+<<<<<<< HEAD
+<<<<<<< HEAD
+      "0.3.336"
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+      "0.3.336"
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+      "0.3.336",
+      "0.3.337",
+      "0.3.339",
+      "0.3.340",
+      "0.3.341",
+      "0.3.345",
+      "0.3.346"
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+      "0.3.336"
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    ],
+    "harnessSchema": 1
+  }
+}

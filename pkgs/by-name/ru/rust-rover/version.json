@@ -1,0 +1,69 @@
+{
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "2026.3.1.1",
+  "buildNumber": "263.7307.349",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1.tar.gz",
+      "hash": "sha256-/cR5QSkrzaVv9uHxZa4fi6tws+NIA9Og6asUShUhatY="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.tar.gz",
+      "hash": "sha256-eth6wlpKyfQebSqzTgjUCWvWmtUSXV7NBeZyKQYOD9w="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.dmg",
+      "hash": "sha256-vg3RgmTycelPfyyNXKJi+2+Hxw21PrQIKFLLUD/SzqM="
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  "version": "2026.3.2",
+  "buildNumber": "263.8311.220",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2.tar.gz",
+      "hash": "sha256-ataH1iCkiaanze1w8DWBGJZ5YCjgNaBVnCPnMOnhKAw="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-5AMzj22dD0QIR5vRg3r3lHsYqMDh9qBtDbRSBPap8To="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.dmg",
+      "hash": "sha256-AABOROtuGIiMdaBWmKHJG/S2dQVoeqqUdWNLBdYiixw="
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+  "version": "2026.3.1.1",
+  "buildNumber": "263.7307.349",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1.tar.gz",
+      "hash": "sha256-/cR5QSkrzaVv9uHxZa4fi6tws+NIA9Og6asUShUhatY="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.tar.gz",
+      "hash": "sha256-eth6wlpKyfQebSqzTgjUCWvWmtUSXV7NBeZyKQYOD9w="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.dmg",
+      "hash": "sha256-vg3RgmTycelPfyyNXKJi+2+Hxw21PrQIKFLLUD/SzqM="
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    }
+  }
+}

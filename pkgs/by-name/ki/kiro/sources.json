@@ -1,0 +1,45 @@
+{
+  "x86_64-linux": {
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/tar/kiro-ide-1.6.42-stable-linux-x64.tar.gz",
+    "hash": "sha256-fgGJLwo5C/I3jS5dtDfmD7VsGiljbYGYI/2CGVcYUK8="
+  },
+  "aarch64-darwin": {
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.6.42/kiro-ide-1.6.42-stable-darwin-arm64.dmg",
+    "hash": "sha256-kC3L65cMNYWywq6k4KivosgHHQkaAYYmDB30jAZtkRo="
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.7.25/tar/kiro-ide-1.7.25-stable-linux-x64.tar.gz",
+    "hash": "sha256-HiCoYEQ7G7etkPtFUBqn3gnRcEVE9S6r7ygKxsn8FKE="
+  },
+  "aarch64-darwin": {
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
+    "hash": "sha256-pSpO3Z/nWwhQNXeZS5V318bstn3Lo4dAvNI+vnX0gzY="
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/tar/kiro-ide-1.6.42-stable-linux-x64.tar.gz",
+    "hash": "sha256-fgGJLwo5C/I3jS5dtDfmD7VsGiljbYGYI/2CGVcYUK8="
+  },
+  "aarch64-darwin": {
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.6.42/kiro-ide-1.6.42-stable-darwin-arm64.dmg",
+    "hash": "sha256-kC3L65cMNYWywq6k4KivosgHHQkaAYYmDB30jAZtkRo="
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  }
+}

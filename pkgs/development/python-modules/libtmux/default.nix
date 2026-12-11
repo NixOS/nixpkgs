@@ -1,0 +1,77 @@
+{
+  lib,
+  stdenv,
+  buildPythonPackage,
+  fetchFromGitHub,
+  hatchling,
+  ncurses,
+  procps,
+  pytest-rerunfailures,
+  pytest-xdist,
+  pytestCheckHook,
+  tmux,
+}:
+
+buildPythonPackage (finalAttrs: {
+  pname = "libtmux";
+  version = "0.70.0";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "tmux-python";
+    repo = "libtmux";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-ogJ5ssBL0xU7GX+sw03L1i2DwDGJWaBrAVHz3iuNFCw=";
+  };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"--doctest-docutils-modules",' ""
+    substituteInPlace tests/test_session.py \
+      --replace-fail '"exec /bin/cat"' '"exec cat"'
+  '';
+
+  build-system = [ hatchling ];
+
+  nativeCheckInputs = [
+    ncurses
+    procps
+    pytestCheckHook
+    pytest-rerunfailures
+    pytest-xdist
+    tmux
+  ];
+
+  enabledTestPaths = [ "tests" ];
+
+  disabledTestPaths = [
+    "tests/test_docs_capabilities.py"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    # basename for sleep is coreutils, not sleep
+    "test_break_pane_no_name_uses_natural_name"
+    # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
+    "test_new_session_width_height"
+    # AssertionError: assert '' == '$'
+    "test_capture_pane"
+    # AssertionError: assert '' == '$'
+    "test_capture_pane_start"
+    # AssertionError: assert '' == '$'
+    "test_capture_pane_end"
+    # IndexError: list index out of range
+    "test_new_window_with_environment"
+  ];
+
+  pythonImportsCheck = [ "libtmux" ];
+
+  __darwinAllowLocalNetworking = true;
+
+  meta = {
+    description = "Typed scripting library / ORM / API wrapper for tmux";
+    homepage = "https://libtmux.git-pull.com/";
+    changelog = "https://github.com/tmux-python/libtmux/raw/${finalAttrs.src.tag}/CHANGES";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ otavio ];
+  };
+})

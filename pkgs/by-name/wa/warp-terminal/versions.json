@@ -1,0 +1,57 @@
+{
+  "darwin": {
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+<<<<<<< HEAD
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    "hash": "sha256-KyG5CjAQpyS6+fWjof+X40xTjFBdCYtvlDnnVbf1T7E=",
+    "version": "0.2026.11.18.08.17.stable_06"
+  },
+  "linux_x86_64": {
+    "hash": "sha256-wcMwKpnd9F3w6yQNulh0Hh9awTO5apQ5lXfnfokphK0=",
+    "version": "0.2026.11.18.08.17.stable_06"
+  },
+  "linux_aarch64": {
+    "hash": "sha256-H+UR7f2GeoWsU7LDlAXbFK8m7H5JslbxQ3jbSQyzTLM=",
+    "version": "0.2026.11.18.08.17.stable_06"
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+    "hash": "sha256-cnpzKXMSHz0jwcdmtzQY5SkKwAZy65UgHPvwh3mdDJQ=",
+    "version": "0.2026.12.09.08.19.stable_01"
+  },
+  "linux_x86_64": {
+    "hash": "sha256-EEfX6SzWHtmTy7VAilN3gyzk7utX9jOTp4JnKkg7lu0=",
+    "version": "0.2026.12.09.08.19.stable_01"
+  },
+  "linux_aarch64": {
+    "hash": "sha256-xc8gtNYDrsrY2/S2Qgl1NOwpK3aQEFIWRnSxyUqzDGk=",
+    "version": "0.2026.12.09.08.19.stable_01"
+<<<<<<< HEAD
+>>>>>>> 157bc1a4c1 (fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758 (#603328))
+<<<<<<< HEAD
+>>>>>>> e66ed1b40d (fosrl-pangolin: 1.27.1 -> 1.28.3)
+=======
+=======
+=======
+    "hash": "sha256-KyG5CjAQpyS6+fWjof+X40xTjFBdCYtvlDnnVbf1T7E=",
+    "version": "0.2026.11.18.08.17.stable_06"
+  },
+  "linux_x86_64": {
+    "hash": "sha256-wcMwKpnd9F3w6yQNulh0Hh9awTO5apQ5lXfnfokphK0=",
+    "version": "0.2026.11.18.08.17.stable_06"
+  },
+  "linux_aarch64": {
+    "hash": "sha256-H+UR7f2GeoWsU7LDlAXbFK8m7H5JslbxQ3jbSQyzTLM=",
+    "version": "0.2026.11.18.08.17.stable_06"
+>>>>>>> f9646b2ab2 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 8e64950670 (fosrl-pangolin: 1.27.1 -> 1.28.3)
+>>>>>>> 9349bdffaf (fosrl-pangolin: 1.27.1 -> 1.28.3)
+  }
+}
