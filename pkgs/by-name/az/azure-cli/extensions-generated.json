@@ -295,9 +295,9 @@
   },
   "connectedvmware": {
     "pname": "connectedvmware",
-    "version": "1.2.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedvmware-1.2.1-py2.py3-none-any.whl",
-    "hash": "sha256-zEljltE9NdxAg2KUbDYJ4D9NMb1fGhQ0SmPdM6OhXvo=",
+    "version": "1.2.2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedvmware-1.2.2-py2.py3-none-any.whl",
+    "hash": "sha256-kKSAsUggtjYLbnE78o5UZG7YkrUicT6CzZNotmFDydo=",
     "description": "Microsoft Azure Command-Line Tools Connectedvmware Extension"
   },
   "cosmosdb-preview": {
