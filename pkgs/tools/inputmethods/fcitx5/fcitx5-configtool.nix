@@ -27,13 +27,13 @@
 
 stdenv.mkDerivation rec {
   pname = "fcitx5-configtool";
-  version = "5.1.16";
+  version = "5.1.18";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = pname;
     rev = version;
-    hash = "sha256-d+BQgULy6X3GP5/DqQtY+QzNPYyKy8z1N1yiw7jaicY=";
+    hash = "sha256-kOmZbNbfOVFTxzbKDP4nMfbgmGVqdL8K7EJehdK3Ty0=";
   };
 
   cmakeFlags = [
