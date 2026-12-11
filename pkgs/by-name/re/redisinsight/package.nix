@@ -174,7 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Developer GUI for Redis";
-    homepage = "https://github.com/redis/RedisInsight";
+    downloadPage = "https://github.com/redis/RedisInsight";
+    homepage = "https://redis.io/insight";
     license = lib.licenses.sspl;
     maintainers = with lib.maintainers; [
       tomasajt
