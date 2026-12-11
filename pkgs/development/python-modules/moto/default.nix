@@ -37,14 +37,14 @@
 
 buildPythonPackage rec {
   pname = "moto";
-  version = "5.2.3";
+  version = "5.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getmoto";
     repo = "moto";
     tag = version;
-    hash = "sha256-7wE44MYdRf9p3/ac2qOPpLaS0bkpoh84R+rdJp5oycU=";
+    hash = "sha256-52nWVGRa7S07MAB3yfV4PBMXOWl3WeS0UaSRvDwzvbE=";
   };
 
   build-system = [
