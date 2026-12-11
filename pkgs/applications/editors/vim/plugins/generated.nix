@@ -14097,20 +14097,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-treesitter-textsubjects = buildVimPlugin {
-    pname = "nvim-treesitter-textsubjects";
-    version = "0-unstable-2025-08-14";
-    src = fetchFromGitHub {
-      owner = "RRethy";
-      repo = "nvim-treesitter-textsubjects";
-      rev = "9e3edd38e44c8f3af5634c5e30a33ebd79227f11";
-      hash = "sha256-drFqgzbg1FY7h6ie01GJ9nvppkjd3LG5yyhYKtL54xY=";
-    };
-    meta.homepage = "https://github.com/RRethy/nvim-treesitter-textsubjects/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-trevJ-lua = buildVimPlugin {
     pname = "nvim-trevJ.lua";
     version = "0-unstable-2025-07-21";
