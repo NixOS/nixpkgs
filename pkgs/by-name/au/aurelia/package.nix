@@ -15,7 +15,7 @@
 
 rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aurelia";
-  version = "0.5.7";
+  version = "0.5.8";
 
   __structuredAttrs = true;
 
@@ -23,7 +23,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Drackrath";
     repo = "Aurelia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9qgTdFaGWKDVGnhFx0dJqJnoEQJvC88V8uy8uSgIaeA=";
+    hash = "sha256-I38yMaHmzlpRcjJfTh2a1VUkvvA2Zqfjjs8KiJXvOeU=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -34,7 +34,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     xz
   ];
 
-  cargoHash = "sha256-eNpYSVqWdFI/Lt6ys+ttVtN6oPRz+Dg0NUekZ4oGHFQ=";
+  cargoHash = "sha256-hbOwKdSpLnkVuO/lzW+xvk2r3nFiRejNNQtUbl2FAU4=";
 
   nativeCheckInputs = [
     cacert
