@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   fetchFromGitHub,
   testers,
@@ -20,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/geos-config
+  ];
 
   strictDeps = true;
 
