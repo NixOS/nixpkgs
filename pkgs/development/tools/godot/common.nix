@@ -483,9 +483,7 @@ let
 
         strictDeps = true;
 
-        propagatedSandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
-          (allow file-read* (subpath "/System/Library/CoreServices/SystemAppearance.bundle"))
-        '';
+        __propagatedImpureHostDeps = [ "/System/Library/CoreServices/SystemAppearance.bundle" ];
 
         patches =
           lib.optionals (lib.versionOlder version "4.6") [
