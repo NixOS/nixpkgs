@@ -9747,20 +9747,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  markid = buildVimPlugin {
-    pname = "markid";
-    version = "0-unstable-2023-10-18";
-    src = fetchFromGitHub {
-      owner = "David-Kunz";
-      repo = "markid";
-      rev = "9b249e4d2ad0767a1091017cd52264590e41a274";
-      hash = "sha256-xTEKyc3+BadA0q0Kx9MMSdkzApEEYYZMtQqSCbt42Rs=";
-    };
-    meta.homepage = "https://github.com/David-Kunz/markid/";
-    meta.license = getLicenseFromSpdxId "MIT";
-    meta.hydraPlatforms = [ ];
-  };
-
   marks-nvim = buildVimPlugin {
     pname = "marks.nvim";
     version = "0-unstable-2025-05-13";

@@ -2517,10 +2517,6 @@ assertNoAdditions {
       '';
     };
 
-  markid = super.markid.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   mason-lspconfig-nvim = super.mason-lspconfig-nvim.overrideAttrs {
     dependencies = with self; [
       mason-nvim
