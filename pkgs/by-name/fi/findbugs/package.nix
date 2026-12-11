@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/findbugs/findbugs-${finalAttrs.version}.tar.gz";
     sha256 = "06b46fz4nid7qvm36r66zw01fr87y4jyz21ixw27b8hkqah0s3p8";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of the scripts in libexec/findbugs/bin
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     substituteInPlace bin/findbugs --replace /bin/pwd pwd
