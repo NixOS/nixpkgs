@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   bison,
   lzo,
@@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4HFIsMOW+owsVCOZt5pq2q+oRoS5fAmR/R2sx/dKgCc=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ bison ];
+
   buildInputs = [
-    bison
+    bashNonInteractive # Shebang of lib/netboot/instdrv
     lzo
     db4
   ];
