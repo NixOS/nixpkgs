@@ -1819,6 +1819,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  blender-nvim = buildVimPlugin {
+    pname = "blender.nvim";
+    version = "0-unstable-2026-05-07";
+    src = fetchFromGitHub {
+      owner = "b0o";
+      repo = "blender.nvim";
+      rev = "7017462b01a286c3297d4119ac383f05adf3d1b6";
+      hash = "sha256-ifPYymKr9VSuQPpLmpt/1tbbDsmTP7N3RulNWL+mb+Q=";
+    };
+    meta.homepage = "https://github.com/b0o/blender.nvim/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   blink-calc = buildVimPlugin {
     pname = "blink-calc";
     version = "0-unstable-2026-06-22";
