@@ -18,6 +18,7 @@
   fetchurl,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   withAudit ? false,
   audit,
   libcap_ng,
@@ -101,6 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withKerberos pkgs.krb5
   ++ extraNativeBuildInputs;
   buildInputs = [
+    bashNonInteractive # Shebang of bin/ssh-copy-id
     zlib
     libedit
   ]
