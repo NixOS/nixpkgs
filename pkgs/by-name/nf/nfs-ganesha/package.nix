@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DUSE_NFS_RDMA=ON"
     "-DUSE_TLS=ON"
     "-DUSE_QOS=ON"
+    "-DKRB5_C_CONFIG=${lib.getExe' (lib.getDev krb5) "krb5-config"}"
   ]
   ++ lib.optionals useCeph [
     "-DUSE_RADOS_RECOV=ON"
@@ -73,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     "-DDBUS_INCLUDE_DIRS=${lib.getDev dbus}/include/dbus-1.0\\;${lib.getLib dbus}/lib/dbus-1.0/include"
     "-DDBUS_LIBRARIES=dbus-1"
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
