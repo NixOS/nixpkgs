@@ -20,14 +20,14 @@
 
 python313Packages.buildPythonApplication (finalAttrs: {
   pname = "high-tide";
-  version = "1.7.0";
+  version = "1.16.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Nokse22";
     repo = "high-tide";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DL0SNxaJefc4167ntX9C08A2bcPfTaN9Ioi1z1Nwf3M=";
+    hash = "sha256-RD5p00QVPLqXMlr4nzlXE2XYT+gcVPSbLUYRWyPhGEI=";
   };
 
   nativeBuildInputs = [
