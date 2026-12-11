@@ -3735,6 +3735,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  coerce-nvim = buildVimPlugin {
+    pname = "coerce.nvim";
+    version = "5.1.1";
+    src = fetchFromGitHub {
+      owner = "gregorias";
+      repo = "coerce.nvim";
+      tag = "v5.1.1";
+      hash = "sha256-FcLTf48sk6i1dZjS6kRsUXM8oP43Y1Ch8L83BqYERxE=";
+    };
+    meta.homepage = "https://github.com/gregorias/coerce.nvim/";
+    meta.license = getLicenseFromSpdxId "GPL-3.0-only";
+    meta.hydraPlatforms = [ ];
+  };
+
   cole-nvim = buildVimPlugin {
     pname = "cole.nvim";
     version = "0-unstable-2026-07-14";
@@ -18639,6 +18653,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/MeanderingProgrammer/treesitter-modules.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
+  treesitter-select-nvim = buildVimPlugin {
+    pname = "treesitter-select.nvim";
+    version = "0-unstable-2026-04-05";
+    src = fetchFromGitHub {
+      owner = "Lingshinx";
+      repo = "treesitter-select.nvim";
+      rev = "52df681c1d26374c52386dec3535aac4a1340d4a";
+      hash = "sha256-eszPX5Y1b49+zId7TPCX8A9pajPJjAcDQSsXbnmbT0k=";
+    };
+    meta.homepage = "https://github.com/Lingshinx/treesitter-select.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
 
