@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bngblaster";
-  version = "1.0.2";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "rtbrick";
     repo = "bngblaster";
     rev = finalAttrs.version;
-    hash = "sha256-IRcVykwrYZealNUzRYR8RF5JgJFbata1Ck0xUCp9xhw=";
+    hash = "sha256-dHP5xtoVdtzkpWhG6B6Aa5livYFu5ylUzKBxQ9elWB0=";
   };
 
   nativeBuildInputs = [ cmake ];
