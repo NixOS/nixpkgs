@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   curl,
   dialog,
   installShellFiles,
@@ -30,11 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "curl" "${curl}/bin/curl"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the shell scripts
     perl
     python3
   ];
