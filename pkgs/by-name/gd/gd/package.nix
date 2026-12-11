@@ -6,6 +6,7 @@
   autoconf,
   automake,
   pkg-config,
+  perl,
   zlib,
   libpng,
   libjpeg,
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    perl # Shebang of bin/bdftogd
     zlib
     freetype
     libpng
