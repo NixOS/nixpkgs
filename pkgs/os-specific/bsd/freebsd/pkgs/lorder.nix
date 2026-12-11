@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   mkDerivation,
   bsdSetupHook,
   freebsdSetupHook,
@@ -18,7 +19,7 @@ mkDerivation {
     bsdSetupHook
     freebsdSetupHook
   ];
-  buildInputs = [ ];
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
   outputs = [
     "out"
     "man"
