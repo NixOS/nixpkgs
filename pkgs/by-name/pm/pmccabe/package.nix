@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://http.debian.net/debian/pool/main/p/pmccabe/pmccabe_${finalAttrs.version}.tar.gz";
     sha256 = "0a3h1b9fb87c82d5fbql5lc4gp338pa5s9i66dhw7zk8jdygx474";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/codechanges and bin/vifn
+  buildInputs = [ bashNonInteractive ];
 
   patches = [ ./getopt_on_darwin.patch ];
 
