@@ -104,7 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "ROCM_PATCH_VERSION" rocm-core.ROCM_LIBPATCH_VERSION)
     (lib.cmakeFeature "ROCM_VERSION" rocm-core.ROCM_LIBPATCH_VERSION)
     (lib.cmakeBool "BUILD_BFD" false) # Can't get it to detect bfd.h
-    (lib.cmakeBool "ENABLE_MSCCL_KERNEL" true)
+    # Not cmakeBool: src/device/generate.py only generates the MSCCL kernels for the literal "ON"
+    (lib.cmakeFeature "ENABLE_MSCCL_KERNEL" "ON")
 
     # Only built for gfx942/gfx950 (dropped with a warning otherwise), opt-in at runtime with RCCL_MSCCLPP_ENABLE=1
     (lib.cmakeBool "ENABLE_MSCCLPP" true)
