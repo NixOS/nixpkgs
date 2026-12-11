@@ -139,8 +139,8 @@ in
       "sha256-FyldpLYeUMJe3YMXdhgffb8he0jkE2RQqNDZEbqSM5A=";
 
   mypy-boto3-athena =
-    buildMypyBoto3Package "athena" "1.44.17"
-      "sha256-DZjuYDCmDkszNhsrvWApCTiUcOH0YzqNorV4ZG2NVos=";
+    buildMypyBoto3Package "athena" "1.44.23"
+      "sha256-ORHOHu/3NsJKketF1TmfqGlvoDeUnAD08aBp/RHnHFY=";
 
   mypy-boto3-auditmanager =
     buildMypyBoto3Package "auditmanager" "1.44.0"
@@ -223,8 +223,8 @@ in
       "sha256-sxA5hor4KNpFidS/POwwYnN+gC4XdKTCS6DkpPicatg=";
 
   mypy-boto3-cloudformation =
-    buildMypyBoto3Package "cloudformation" "1.44.15"
-      "sha256-JAbPngFL3n99WIwsDe1CX6hMH1bNSUlaaEEcKh2JFpw=";
+    buildMypyBoto3Package "cloudformation" "1.44.22"
+      "sha256-Vb/ofcr256cXcjcNjxsGw/HzTEww1vk2BCJiZZhnjNA=";
 
   mypy-boto3-cloudfront =
     buildMypyBoto3Package "cloudfront" "1.44.10"
@@ -335,8 +335,8 @@ in
       "sha256-/2LcLw4BMuZiq3tkMOhBYreupKRyPKW9p2clPd9cPL8=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.44.20"
-      "sha256-n0520kYnWaSloBpS7Ep6cryzR8WWZOeeQjefv/45a5E=";
+    buildMypyBoto3Package "connect" "1.44.22"
+      "sha256-n3VYa/is+FaAnoM64+q186jU3IaMo4zWwT/qRfZjOvQ=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.44.21"
@@ -443,8 +443,8 @@ in
       "sha256-8bU5bePN3fhzl37c+bCBBST10W5YVatCle+ckcXV74I=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.44.16"
-      "sha256-0Py7E/hJ9WdWM8cV0G51grczA0DT/AzRLFpRlC7fZec=";
+    buildMypyBoto3Package "ec2" "1.44.23"
+      "sha256-ax108u7+Q3mJM4auDtlQfSk/7d8/ZNRriwoM11ZQpRw=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.44.0"
@@ -467,8 +467,8 @@ in
       "sha256-j0g+9OE1tK38IyptINdZ2V/UK8uOnfpBmq/j0pGhhSo=";
 
   mypy-boto3-eks =
-    buildMypyBoto3Package "eks" "1.44.17"
-      "sha256-rfgQCHEh7yhsevbPQ/+EHIsZx431IGOzUOdS31Pxu8E=";
+    buildMypyBoto3Package "eks" "1.44.22"
+      "sha256-D9li2MyTd1t3rLxFi+mlE98TBad2V/J+I597DSo84so=";
 
   mypy-boto3-elastic-inference =
     buildMypyBoto3Package "elastic-inference" "1.36.0"
@@ -491,8 +491,8 @@ in
       "sha256-8RIRHfVRtNpwN4FGXFPZ1eVgBIAHsRdEpSoxhHa1kWQ=";
 
   mypy-boto3-elbv2 =
-    buildMypyBoto3Package "elbv2" "1.44.7"
-      "sha256-NmQrphPzX2O3gcqVOzJLXK4pjvDP+8U1zzehG/P0b7k=";
+    buildMypyBoto3Package "elbv2" "1.44.23"
+      "sha256-ap8M4jItva0Tk/LYuy26YR7g1gUgq2EAN5ezJuN7egc=";
 
   mypy-boto3-emr =
     buildMypyBoto3Package "emr" "1.44.14"
@@ -598,8 +598,8 @@ in
       "sha256-2nLBQuAO8n7pyEOwC8TtVJavmTleykKJS0w+DSSG+qk=";
 
   mypy-boto3-healthlake =
-    buildMypyBoto3Package "healthlake" "1.44.0"
-      "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
+    buildMypyBoto3Package "healthlake" "1.44.22"
+      "sha256-k2WkqEhGnJ+8umCwAg/JM86R7WBLNfKkA/x8LLXU34Y=";
 
   mypy-boto3-iam =
     buildMypyBoto3Package "iam" "1.44.20"
@@ -622,8 +622,8 @@ in
       "sha256-vb/GJXHTedWJecZWILJzAObi5GCpLRnSuu0MmQcx51o=";
 
   mypy-boto3-inspector2 =
-    buildMypyBoto3Package "inspector2" "1.44.8"
-      "sha256-zVgAHQ9l8LTWigC+dBR2LwTddjMRzuBs7VX3NB5ymL8=";
+    buildMypyBoto3Package "inspector2" "1.44.23"
+      "sha256-7LzXb6T/SM8ks0PAQU4bJ91t3rAjio6jVOB237+8xM0=";
 
   mypy-boto3-internetmonitor =
     buildMypyBoto3Package "internetmonitor" "1.44.0"
@@ -678,8 +678,8 @@ in
       "sha256-uK54/ED/f+CGQkBSAlesSVsPHfKjTjmYtVSF1eEK4lU=";
 
   mypy-boto3-iotsitewise =
-    buildMypyBoto3Package "iotsitewise" "1.44.0"
-      "sha256-RGuzTArAl0bILr5L8Szwt38Co9FPVl7z4cXiCIbXPrU=";
+    buildMypyBoto3Package "iotsitewise" "1.44.22"
+      "sha256-SCEt18aGUqw3MyuvuEqHn1SDIQPRmU+Pn2rVspVjMro=";
 
   mypy-boto3-iotthingsgraph =
     buildMypyBoto3Package "iotthingsgraph" "1.44.0"
@@ -766,8 +766,8 @@ in
       "sha256-t/vtn0eeQUYkb4mbZdPFsa7E5ke67gv46dxsvZahqVc=";
 
   mypy-boto3-lambda =
-    buildMypyBoto3Package "lambda" "1.44.21"
-      "sha256-kzxHT9ChVArNqwRs+M2FBkCGRL05heY29nCVhaTE9pg=";
+    buildMypyBoto3Package "lambda" "1.44.22"
+      "sha256-rHYAF53wUEwRbErVyRm+WhsnyY+AlOHKgXi2MybQR5Q=";
 
   mypy-boto3-lex-models =
     buildMypyBoto3Package "lex-models" "1.44.0"
@@ -886,8 +886,8 @@ in
       "sha256-a4BR8AK7ZnI1EOtu2Jstq+53e7z+LvYb5oJRQfV2mqQ=";
 
   mypy-boto3-mediatailor =
-    buildMypyBoto3Package "mediatailor" "1.44.2"
-      "sha256-zjNA1ftNr49t6SSEzTWTH0A6ILIkQ8TpiVSsXEbbbZA=";
+    buildMypyBoto3Package "mediatailor" "1.44.22"
+      "sha256-Acwr3kiCiXcabe+hjjar2Dowo41tNhNZjseOLPanVKY=";
 
   mypy-boto3-medical-imaging =
     buildMypyBoto3Package "medical-imaging" "1.44.19"
@@ -962,12 +962,12 @@ in
       "sha256-ROzgOlpPC8J/c/LB+KX8K51ejz+llRXupUVeIHm+iaQ=";
 
   mypy-boto3-omics =
-    buildMypyBoto3Package "omics" "1.44.8"
-      "sha256-aayMSJLVM6nYM56RpFTPjPf1A6b9eBV3Eo++jXevBn8=";
+    buildMypyBoto3Package "omics" "1.44.23"
+      "sha256-yaIaous4FESkWBRwcaDifcwuxYUHE3WMRoV8ZSNwheE=";
 
   mypy-boto3-opensearch =
-    buildMypyBoto3Package "opensearch" "1.44.13"
-      "sha256-FI2gjU1yY5/9avDso7Ist13RabFZYr4dnf+nw02zdv4=";
+    buildMypyBoto3Package "opensearch" "1.44.23"
+      "sha256-sjybNS97/vV/1L9Qte0iv20tu1opIfY58ugvueYooXE=";
 
   mypy-boto3-opensearchserverless =
     buildMypyBoto3Package "opensearchserverless" "1.44.0"
@@ -1006,8 +1006,8 @@ in
       "sha256-2WSVlCn1MMY6ISe5WRyc4Pi9I/i0LgfriADISbtXGOA=";
 
   mypy-boto3-pca-connector-ad =
-    buildMypyBoto3Package "pca-connector-ad" "1.44.0"
-      "sha256-tF8hJ/SRQxdpW9UdaSzzHW71FOUb+t9sQzFpFLfk/wY=";
+    buildMypyBoto3Package "pca-connector-ad" "1.44.23"
+      "sha256-eC+bYUoydddw23tgjiR71g01zuDGEhpmCPowImWrK+c=";
 
   mypy-boto3-personalize =
     buildMypyBoto3Package "personalize" "1.44.0"
@@ -1250,8 +1250,8 @@ in
       "sha256-2FLaNkeV7GzVh9cV/kwhpb668Cxg49Gk5pqt1XT5lg8=";
 
   mypy-boto3-sesv2 =
-    buildMypyBoto3Package "sesv2" "1.44.6"
-      "sha256-+TFNHICGYAYVX+c4SBCADW2XT3vPNCcFnqAo+5YhS7M=";
+    buildMypyBoto3Package "sesv2" "1.44.22"
+      "sha256-uUnFU6XPHOWSykntv7E1xYZF/VJ540bEfMlitCeEDi4=";
 
   mypy-boto3-shield =
     buildMypyBoto3Package "shield" "1.44.1"
