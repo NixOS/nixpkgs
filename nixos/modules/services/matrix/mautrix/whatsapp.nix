@@ -82,6 +82,7 @@ common.mkBridge {
     maintainers = with lib.maintainers; [
       pentane
       frederictobiasc
+      eymeric
     ];
   };
 }

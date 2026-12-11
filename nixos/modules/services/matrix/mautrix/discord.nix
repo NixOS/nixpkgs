@@ -58,6 +58,7 @@ common.mkBridge {
     doc = ./discord.md;
     maintainers = with lib.maintainers; [
       mistyttm
+      eymeric
     ];
   };
 }
