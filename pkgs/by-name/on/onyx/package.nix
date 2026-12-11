@@ -1,4 +1,5 @@
 {
+  copyDesktopItems,
   fetchFromGitHub,
   flutter335,
   lib,
@@ -21,6 +22,10 @@ flutter335.buildFlutterApplication rec {
 
   buildInputs = [
     libsecret
+  ];
+
+  nativeBuildInputs = [
+    copyDesktopItems
   ];
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
