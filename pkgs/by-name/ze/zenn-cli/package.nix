@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nodejs,
   pnpm_10,
@@ -24,12 +25,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-U5rKmDi1FSWA/QBeKkVOIJYYeySjDwT9yvEWgPD6YsA=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm_10
     makeWrapper
   ];
+
+  # Shebangs of the node_modules/.bin shims and of xdg-open in open
+  buildInputs = [ bashNonInteractive ];
 
   pnpmWorkspaces = [ "zenn-cli..." ];
 
