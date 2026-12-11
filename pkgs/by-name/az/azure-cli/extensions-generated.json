@@ -1247,9 +1247,9 @@
   },
   "virtual-network-manager": {
     "pname": "virtual-network-manager",
-    "version": "3.0.2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/virtual_network_manager-3.0.2-py3-none-any.whl",
-    "hash": "sha256-FfMTkG6sisvkyhQGYcROhaeZtbzcftMUwpQVf7q25kQ=",
+    "version": "3.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/virtual_network_manager-3.1.0-py3-none-any.whl",
+    "hash": "sha256-b8M6RekafRLKX1QeiBD8an9QzEMASq83OTueS4N6PVk=",
     "description": "Microsoft Azure Command-Line Tools NetworkManagementClient Extension"
   },
   "virtual-network-tap": {
