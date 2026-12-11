@@ -15,6 +15,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-XTkrNk2lwDwHFMjhWfron80nRxIn5XSEIjz570o81Fg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   dontBuild = true;
