@@ -10130,6 +10130,12 @@
     githubId = 609279;
     name = "Isaac Shapira";
   };
+  FreyaAX400 = {
+    email = "freya@th3borg.org";
+    github = "FreyaAX400";
+    githubId = 170581470;
+    name = "FreyaAX400";
+  };
   freyacodes = {
     email = "freya@arbjerg.dev";
     github = "freyacodes";
