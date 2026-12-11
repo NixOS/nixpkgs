@@ -30,13 +30,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = if stdenv.cc.isClang then "${perl}/bin/perl ./nomacro.pl" else null;
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    curl # libcurl.m4
+  ];
   buildInputs = [
     curl
     jansson
   ];
 
-  configureFlags = [ "CFLAGS=-O3" ];
+  configureFlags = [
+    "CFLAGS=-O3"
+    "--with-libcurl=${lib.getDev curl}"
+  ];
 
   meta = {
     homepage = "https://github.com/pooler/cpuminer";
