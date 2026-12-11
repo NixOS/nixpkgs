@@ -6,6 +6,7 @@
   boehmgc,
   gettext,
   zlib,
+  bashNonInteractive,
   sslSupport ? true,
   openssl,
   graphicsSupport ? !stdenv.hostPlatform.isDarwin,
@@ -87,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateAutotoolsGnuConfigScriptsHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/w3m/cgi-bin/w3mdict.cgi
     ncurses
     boehmgc
     zlib
