@@ -1006,8 +1006,8 @@ in
       "sha256-2WSVlCn1MMY6ISe5WRyc4Pi9I/i0LgfriADISbtXGOA=";
 
   mypy-boto3-pca-connector-ad =
-    buildMypyBoto3Package "pca-connector-ad" "1.44.0"
-      "sha256-tF8hJ/SRQxdpW9UdaSzzHW71FOUb+t9sQzFpFLfk/wY=";
+    buildMypyBoto3Package "pca-connector-ad" "1.44.23"
+      "sha256-eC+bYUoydddw23tgjiR71g01zuDGEhpmCPowImWrK+c=";
 
   mypy-boto3-personalize =
     buildMypyBoto3Package "personalize" "1.44.0"
