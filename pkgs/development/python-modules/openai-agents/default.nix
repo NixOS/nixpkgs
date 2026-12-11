@@ -42,13 +42,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openai-agents";
-  version = "0.26.1";
+  version = "0.27.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "openai_agents";
-    hash = "sha256-Krt/nq0A88oD2tFskTZbplMlKnLvrJjNC639rNLJSjU=";
+    hash = "sha256-AVbNso82Owl7E/yXUyMybTn6FcEDDHtdD70BQN8YnsM=";
   };
 
   pythonRelaxDeps = [
