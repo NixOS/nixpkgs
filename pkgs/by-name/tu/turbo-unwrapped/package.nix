@@ -17,7 +17,7 @@
 }:
 let
   pname = "turbo-unwrapped";
-  version = "2.11.13";
+  version = "2.11.14";
 
   ghostty-src = fetchFromGitHub {
     owner = "ghostty-org";
@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "vercel";
     repo = "turborepo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OoQfMDSp1EE9J2M9Yel1FsXuQwxTLFqR02NQQ6PkYF4=";
+    hash = "sha256-RuDgSFgTS4Ahi4MRQX5802HWHDHaAlZajxyMlgvw+tw=";
   };
 
-  cargoHash = "sha256-SxMcMDWrIqwVFJWTXCFVYlKmtm8kQMtCq3BNpEI4wxE=";
+  cargoHash = "sha256-9chjITucKCVIY+WFDOwKKSbsaZFRyGvZ4EoYYvzX7xI=";
 
   nativeBuildInputs = [
     capnproto

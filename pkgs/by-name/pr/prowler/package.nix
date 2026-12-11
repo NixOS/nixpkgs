@@ -21,6 +21,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "hatchling==1.32.0" "hatchling"
+    substituteInPlace prowler/providers/azure/azure_provider.py \
+      --replace-fail \
+        "from azure.mgmt.resource import ResourceManagementClient" \
+        "from azure.mgmt.resource.resources import ResourceManagementClient"
   '';
 
   pythonRelaxDeps = true;

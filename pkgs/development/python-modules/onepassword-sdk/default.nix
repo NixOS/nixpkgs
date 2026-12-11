@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "onepassword-sdk";
-  version = "0.4.0";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "1Password";
     repo = "onepassword-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mMmHC5zBY1w+Y+NAZJkP7m1CqErwCv2bMNAo1TTNm6E=";
+    hash = "sha256-+8JH4TSIDasJzmFootoolNpMCSPS/yM2vm7GuDthnrw=";
   };
 
   build-system = [

@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "goawk";
-  version = "1.32.0";
+  version = "1.33.0";
 
   src = fetchFromGitHub {
     owner = "benhoyt";
     repo = "goawk";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-eYybVWqaN9iSoMe2HG0dOyzaYZOmYJsV8RN1Q2w2L6w=";
+    hash = "sha256-3vBijQE2ZxJyUYnbmk0h/qn0NVN0+p5QUj9KreLrIq8=";
   };
 
   vendorHash = null;

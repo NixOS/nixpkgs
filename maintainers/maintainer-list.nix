@@ -3134,12 +3134,6 @@
     githubId = 114652332;
     email = "git@leon-hubrich.de";
   };
-  axertheaxe = {
-    email = "axertheaxe@proton.me";
-    github = "AxerTheAxe";
-    githubId = 99703210;
-    name = "Katherine Jamison";
-  };
   axka = {
     name = "Axel Karjalainen";
     email = "axel@axka.fi";
@@ -5547,11 +5541,6 @@
     github = "Ciznia";
     githubId = 114656678;
     name = "Gabriel Hosquet";
-  };
-  cizordj = {
-    github = "cizordj";
-    githubId = 32869222;
-    name = "Cézar Augusto";
   };
   cizra = {
     email = "todurov+nix@gmail.com";
@@ -15277,6 +15266,13 @@
     githubId = 32744028;
     keys = [ { fingerprint = "7577 13A4 9609 0C2F 51C4  018C B5C8 89A2 F195 28F6"; } ];
   };
+  karol-broda = {
+    name = "Karol Broda";
+    email = "me@karolbroda.com";
+    matrix = "@karolbroda:matrix.karolbroda.com";
+    github = "karol-broda";
+    githubId = 122811026;
+  };
   karpfediem = {
     name = "Karpfen";
     github = "karpfediem";
@@ -23462,6 +23458,11 @@
     email = "peat@peat-network.xyz";
     github = "peat-psuwit";
     githubId = 6771175;
+  };
+  pedorich-n = {
+    name = "Nikita Pedorich";
+    github = "pedorich-n";
+    githubId = 15573098;
   };
   pedrohlc = {
     email = "root@pedrohlc.com";

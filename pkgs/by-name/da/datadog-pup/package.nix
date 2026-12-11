@@ -15,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "datadog-pup";
-  version = "2.7.3";
+  version = "3.2.0";
 
   __structuredAttrs = true;
 
@@ -23,14 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DataDog";
     repo = "pup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZM3z9pWpbLewqrBdWCp4+myailrJf4NOo7QT4hGHH9Y=";
+    hash = "sha256-B2GdEYgqOFNG5BrBI8PDFB4IWFv9fSCqqKUYrjSjvFE=";
   };
 
-  cargoHash = "sha256-VYYkwZ4bOoSUWr7XFFpc/485VUuNg4ABtr1te5bWiNA=";
+  cargoHash = "sha256-zZV93LAnP6uuiLWWN0sFevth8ytIBuxJbzpc+9L+3Ug=";
 
   postPatch = ''
-    # Set SSL_CERT_FILE again after clearing the environment in this test, otherwise it fails
-    substituteInPlace tests/governance_cli.rs \
+    # Set SSL_CERT_FILE again after clearing the environment in these test, otherwise they fail
+    substituteInPlace tests/governance_cli.rs tests/local_discovery_cli.rs \
       --replace-fail '.env_clear()' '.env_clear().env("SSL_CERT_FILE", std::env::var("SSL_CERT_FILE").unwrap_or_default())'
   '';
 

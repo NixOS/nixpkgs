@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://fuse-emulator.sourceforge.net/libspectrum.php";
     changelog = "https://sourceforge.net/p/fuse-emulator/libspectrum/ci/libspectrum-${finalAttrs.version}/tree/ChangeLog";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "libspectrum" ];
   };

@@ -10,20 +10,14 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "mtheli";
   domain = "philips_sonicare_ble";
-  version = "0.38.0";
+  version = "0.38.1";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "philips_sonicare_ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cRH8l7DXed8quxbT/71IgJPuTVdl6pjKw2SlwEVzkyE=";
+    hash = "sha256-QOx6HqJ7hrSgs0XV1L8f/u+h0Mmxz8IYdqL9BIq81b4=";
   };
-
-  patches = [
-    # Fix device registry tests on Home Assistant 2026.12
-    # https://github.com/mtheli/philips_sonicare_ble/pull/59
-    ./ha-2026.12-tests.patch
-  ];
 
   nativeCheckInputs = [
     pytest-homeassistant-custom-component
