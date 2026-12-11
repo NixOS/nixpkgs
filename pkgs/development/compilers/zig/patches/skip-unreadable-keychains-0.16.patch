@@ -1,0 +1,12 @@
+--- a/lib/std/crypto/Certificate/Bundle/macos.zig
++++ b/lib/std/crypto/Certificate/Bundle/macos.zig
+@@ -19,6 +19,9 @@
+ 
+     for (keychain_paths) |keychain_path| {
+         const bytes = Io.Dir.cwd().readFileAlloc(io, keychain_path, gpa, .limited(std.math.maxInt(u32))) catch |err| switch (err) {
++            // Skip keychains that cannot be read, such as
++            // /Library/Keychains/System.keychain in the Nix sandbox.
++            error.FileNotFound, error.AccessDenied, error.PermissionDenied => continue,
+             error.StreamTooLong => return error.FileTooBig,
+             else => |e| return e,
+         };

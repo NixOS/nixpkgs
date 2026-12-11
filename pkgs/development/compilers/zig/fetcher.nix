@@ -17,6 +17,9 @@ runCommand "${name}-zig-deps"
 
     nativeBuildInputs = [ zig ];
 
+    # Zig reads the root certificates from this keychain on Darwin
+    __impureHostDeps = [ "/System/Library/Keychains/SystemRootCertificates.keychain" ];
+
     outputHashAlgo = if hash == "" then "sha256" else null;
     outputHashMode = "recursive";
     outputHash = hash;

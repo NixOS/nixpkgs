@@ -1,0 +1,13 @@
+--- a/lib/std/crypto/Certificate/Bundle/macos.zig
++++ b/lib/std/crypto/Certificate/Bundle/macos.zig
+@@ -17,7 +17,9 @@
+     };
+ 
+     for (keychainPaths) |keychainPath| {
+-        const file = try fs.openFileAbsolute(keychainPath, .{});
++        // Skip keychains that cannot be opened, such as
++        // /Library/Keychains/System.keychain in the Nix sandbox.
++        const file = fs.openFileAbsolute(keychainPath, .{}) catch continue;
+         defer file.close();
+ 
+         const bytes = try file.readToEndAlloc(gpa, std.math.maxInt(u32));
