@@ -8,7 +8,7 @@
   unar,
   versionCheckHook,
   xz,
-  withGog ? false,
+  withGog ? !stdenv.hostPlatform.isStatic,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
