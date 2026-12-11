@@ -554,9 +554,9 @@
   },
   "fleet": {
     "pname": "fleet",
-    "version": "1.11.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.11.1-py3-none-any.whl",
-    "hash": "sha256-blM0Ktshix812rp7pXALB/uyPhu0RJL9aBLbwzOBIgk=",
+    "version": "1.13.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.13.0-py3-none-any.whl",
+    "hash": "sha256-83PhsZLhApbFcHYrsSqrdZu+JeX9CXDz1mt19tXBzGc=",
     "description": "Microsoft Azure Command-Line Tools Fleet Extension"
   },
   "fluid-relay": {
