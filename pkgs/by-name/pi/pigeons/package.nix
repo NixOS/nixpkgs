@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
   nix-update-script,
@@ -23,6 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preCheck = ''
     export HOME="$NIX_BUILD_TOP"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Looks up the home directory in the user database but compares it with $HOME
+    appendToVar checkFlags --skip=config::tests::config_path_for_user_lands_in_that_users_home
   '';
 
   doInstallCheck = true;
