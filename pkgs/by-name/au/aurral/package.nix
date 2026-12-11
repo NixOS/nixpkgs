@@ -33,7 +33,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aurral";
-  version = "3.2.0";
+  version = "3.3.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -42,17 +42,29 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lklynet";
     repo = "aurral";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
+    hash = "sha256-h4NAuIJuEVSEJH/4t0CnRVOrLuQy/mqDdp+lOABPm7w=";
   };
 
-  postPatch = relaxNodeVersion;
+  postPatch = relaxNodeVersion + ''
+    # These executable fixtures are generated from strings during the tests.
+    substituteInPlace .tests/download/managed-slskd.test.ts \
+      --replace-fail '#!/usr/bin/env node' '#!${lib.getExe nodejs_26}'
+  '';
+
+  # The server does not need Electron or the desktop application's installers.
+  pnpmWorkspaces = [ "!aurral-desktop" ];
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      pnpmWorkspaces
+      ;
     inherit pnpm;
     postPatch = relaxNodeVersion;
     fetcherVersion = 5;
-    hash = "sha256-4x70UJyASgVsSnN354ACRIuNCh2+4yyU8HqJ22YDI7w=";
+    hash = "sha256-Y+M9HQ3n5dkLMdzDGlrurSPCCME0QXSXcrt8NGqjEBg=";
   };
 
   nativeBuildInputs = [
@@ -63,12 +75,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    pnpm rebuild
+    pnpm --filter='!aurral-desktop' rebuild
     pnpm --filter aurral-frontend run build
+    pnpm run build:backend
     runHook postBuild
   '';
 
   env.VITE_APP_VERSION = finalAttrs.version;
+  # Prevent scripts from fetching the omitted desktop dependencies.
+  env.pnpm_config_verify_deps_before_run = "false";
   env.LD_LIBRARY_PATH = lib.makeLibraryPath [ sqlite ];
   env.FONTCONFIG_FILE = makeFontsConf {
     fontDirectories = [
@@ -117,7 +132,11 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir $out/bin
     cat > $out/bin/aurral <<EOL
     #!${runtimeShell} -e
+
+    # Match upstream Dockerfile malloc settings.
     export LD_PRELOAD=${lib.getLib jemalloc}/lib/libjemalloc.so
+    export MALLOC_CONF="\''${MALLOC_CONF:-narenas:2,background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0}"
+
     export LD_LIBRARY_PATH=${
       lib.makeLibraryPath [
         sqlite
@@ -139,7 +158,7 @@ stdenv.mkDerivation (finalAttrs: {
         exec node $out/lib/aurral/backend/scripts/resetAdminPassword.ts "\$@"
         ;;
         server|"")
-        exec node --max-semi-space-size=4 $out/lib/aurral/backend/server.ts
+        exec node --max-semi-space-size=4 --optimize-for-size $out/lib/aurral/backend/dist/server.mjs
         ;;
         -h|--help|*)
         echo "Usage: (server|resetAdminPassword)"
