@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   imagemagick,
   libpng,
 }:
@@ -15,7 +16,13 @@ stdenv.mkDerivation {
     sha256 = "10lr31k3xfcpa6vxkbl3abph7j3gks2210489khnnzmhmfdnm1a4";
   };
 
-  buildInputs = [ libpng ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of pgm2ps
+    libpng
+  ];
 
   enableParallelBuilding = true;
 
