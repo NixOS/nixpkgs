@@ -5,6 +5,7 @@
   stdenv,
   libtool,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   ctags,
   ncurses,
@@ -34,12 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     libtool
     makeWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of globash, htags-server and the gtags scripts
     ncurses
     sqlite
   ];
