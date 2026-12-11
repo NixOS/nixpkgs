@@ -47,12 +47,16 @@ stdenv'.mkDerivation (finalAttrs: {
     "-Dis_pyside6_superproject_build=1"
   ];
 
+  strictDeps = true;
+
   dontWrapQtApps = true;
 
   postInstall = ''
     cd ../../..
     chmod +w .
-    python3 setup.py egg_info --build-type=shiboken6-generator
+    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
+    python3 setup.py egg_info --build-type=shiboken6-generator \
+      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
     cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
   '';
 
