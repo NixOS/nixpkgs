@@ -84,5 +84,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       anish
     ];
     license = lib.licenses.asl20;
+  }
+  // lib.optionalAttrs distributed {
+    # sccache-dist only builds on these platforms
+    # https://github.com/mozilla/sccache/blob/v0.21.0/src/bin/sccache-dist/main.rs#L38-L53
+    platforms =
+      lib.intersectLists lib.platforms.linux (lib.platforms.x86_64 ++ lib.platforms.aarch64)
+      ++ lib.platforms.freebsd;
   };
 })
