@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   mkDerivation,
   bsdSetupHook,
   netbsdSetupHook,
@@ -18,4 +19,6 @@ mkDerivation {
     mandoc
     groff
   ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
 }
