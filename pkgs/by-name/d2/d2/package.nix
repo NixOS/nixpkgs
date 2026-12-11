@@ -67,6 +67,7 @@ buildGo127Module (finalAttrs: {
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [
       kashw2
+      terlar
     ];
   };
 })
