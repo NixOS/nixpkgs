@@ -3190,7 +3190,7 @@ assertNoAdditions {
       notmuch
     ];
 
-    # NOTE: for best user experience, consider installing optional handlers to display attachements within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
+    # NOTE: for best user experience, consider installing optional handlers to display attachments within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
     # See https://github.com/yousefakbar/notmuch.nvim/blob/v0.4.0/lua/notmuch/handlers.lua for supported handlers.
     runtimeDeps = [
       file
@@ -3232,7 +3232,7 @@ assertNoAdditions {
       nvim-cmp
       nvim-lspconfig
       telescope-nvim
-      nvim-treesitter-legacy
+      nvim-treesitter
       nvchad-ui
     ];
     nvimSkipModules = [
