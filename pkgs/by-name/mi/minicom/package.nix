@@ -3,11 +3,13 @@
   stdenv,
   fetchFromGitLab,
   autoreconfHook,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   lrzsz,
   ncurses,
   libiconv,
+  libintl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Gj7inEj630krn2IU/XTWql11vIRh3Pl5U73J3BcGYpY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of xminicom
+    libintl # NLS where libc has no gettext
     ncurses
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
