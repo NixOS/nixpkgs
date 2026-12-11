@@ -288,9 +288,9 @@
   },
   "connectedmachine": {
     "pname": "connectedmachine",
-    "version": "3.0.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedmachine-3.0.0-py3-none-any.whl",
-    "hash": "sha256-F/Jgi51l3LOI2XVOpyDvrN96IkLfYa7PtXnb6U/Lbag=",
+    "version": "3.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedmachine-3.1.0-py3-none-any.whl",
+    "hash": "sha256-BhPKoeA1JFVpKLXwgCfBJOHpxD7C/LVBAA9JjzJyns4=",
     "description": "Microsoft Azure Command-Line Tools ConnectedMachine Extension"
   },
   "connectedvmware": {
