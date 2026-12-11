@@ -3614,10 +3614,6 @@ assertNoAdditions {
     else
       drv;
 
-  nvim-treesitter-refactor = super.nvim-treesitter-refactor.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   nvim-treesitter-sexp = super.nvim-treesitter-sexp.overrideAttrs {
     dependencies = [ self.nvim-treesitter-legacy ];
   };

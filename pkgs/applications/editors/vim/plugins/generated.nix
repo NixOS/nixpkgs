@@ -14083,20 +14083,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-treesitter-refactor = buildVimPlugin {
-    pname = "nvim-treesitter-refactor";
-    version = "0-unstable-2025-11-28";
-    src = fetchFromGitHub {
-      owner = "nvim-treesitter";
-      repo = "nvim-treesitter-refactor";
-      rev = "9cc0d22becf72e18808208cd0ce85032a2b19c6f";
-      hash = "sha256-RrhTSBTPveHw4DNQTi3CP16LMtQUnGBQIYv7NKWZ69w=";
-    };
-    meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-refactor/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-treesitter-sexp = buildVimPlugin {
     pname = "nvim-treesitter-sexp";
     version = "0-unstable-2024-06-07";
