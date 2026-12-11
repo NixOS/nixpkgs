@@ -713,6 +713,13 @@
     "hash": "sha256-2O5Pzvs7z/So+CqgiLe+BOJuvClJIhQABGM4Cxsfmu0=",
     "description": "Microsoft Azure Command-Line Tools Keyvault-preview Extension"
   },
+  "koreai-artemis": {
+    "pname": "koreai-artemis",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/koreai_artemis-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-hKkou8XJfPdGmUd3+2erw9MarHnuudzLzUx8SB7D/+4=",
+    "description": "Microsoft Azure Command-Line Tools Kore.ai Artemis Extension"
+  },
   "kusto": {
     "pname": "kusto",
     "version": "0.5.0",
