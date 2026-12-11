@@ -4547,7 +4547,7 @@ with pkgs;
           };
         }).overrideAttrs
           (old: {
-            meta = old.meta or {} // ccache.meta;
+            meta = old.meta or { } // ccache.meta;
           })
       )
       {
