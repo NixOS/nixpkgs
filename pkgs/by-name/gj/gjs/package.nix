@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   meson,
   mesonEmulatorHook,
   ninja,
@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed-tests shell scripts
     cairo
     readline
     libsysprof-capture
