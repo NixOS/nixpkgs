@@ -14373,6 +14373,11 @@
     githubId = 46931073;
     name = "Josefine Katzke";
   };
+  jokergaming = {
+    name = "jokergaming";
+    github = "jokergaming";
+    githubId = 25496577;
+  };
   joko = {
     email = "ioannis.koutras@gmail.com";
     github = "jokogr";
