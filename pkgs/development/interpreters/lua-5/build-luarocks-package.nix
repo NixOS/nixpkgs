@@ -2,6 +2,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   lua,
   wrapLua,
   luarocks_bootstrap,
@@ -123,7 +124,14 @@ let
             # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
             externalDeps' = lib.filter (dep: !lib.isDerivation dep) self.externalDeps;
           in
-          [ luarocks_bootstrap ] ++ buildInputs ++ (map (d: d.dep) externalDeps');
+          [ luarocks_bootstrap ]
+          # luarocks writes a "#!/bin/sh" launcher for every program of a rock,
+          # and patchShebangs can only resolve it with a shell in the host inputs.
+          ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+            bashNonInteractive
+          ]
+          ++ buildInputs
+          ++ (map (d: d.dep) externalDeps');
 
         # propagate lua to active setup-hook in nix-shell
         propagatedBuildInputs = propagatedBuildInputs ++ [ lua ];
@@ -146,7 +154,9 @@ let
         # TODO make it the default variable
         luarocksConfig =
           let
-            externalDepsGenerated = lib.filter (drv: !drv ? luaModule) (
+            # bashNonInteractive is a host input for the shebangs only; keep it
+            # out of the luarocks external dependency search path.
+            externalDepsGenerated = lib.filter (drv: !drv ? luaModule && drv != bashNonInteractive) (
               self.finalPackage.nativeBuildInputs ++ self.propagatedBuildInputs ++ self.buildInputs
             );
 
