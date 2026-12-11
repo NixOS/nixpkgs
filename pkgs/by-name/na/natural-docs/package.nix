@@ -33,6 +33,10 @@ buildDotnetModule (finalAttrs: {
       .${stdenv.hostPlatform.system}
     }"
   ];
+  postFixup = ''
+    # symlink to the old wrapped binary name
+    ln -s $out/bin/naturaldocs $out/bin/NaturalDocs
+  '';
 
   meta = {
     description = "Documentation generator for multiple programming languages";
