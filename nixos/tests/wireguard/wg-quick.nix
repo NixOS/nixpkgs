@@ -51,6 +51,14 @@ in
             "wg0"
           ];
         };
+
+        networking.wg-quick.interfaces.wg1.configFile = toString (
+          builtins.toFile "wg1.conf" ''
+            [Interface]
+            PrivateKey = ${wg-snakeoil-keys.peer0.privateKey}
+            Address = 10.23.43.1/32
+          ''
+        );
       };
     };
 
@@ -97,5 +105,14 @@ in
 
     peer1.succeed("ping -c5 fc00::1")
     peer1.succeed("ping -c5 10.23.42.1")
+
+    with subtest("configFile interface stops after /tmp cleanup (#584414)"):
+        peer0.wait_for_unit("wg-quick-wg1.service")
+        # emulate the 10d tmpfiles aging of /tmp
+        peer0.succeed("rm -f /tmp/systemd-private-*-wg-quick-wg1.service-*/tmp/wg1.conf")
+        peer0.succeed("systemctl stop wg-quick-wg1.service")
+        peer0.fail("ip link show wg1")
+        peer0.succeed("systemctl start wg-quick-wg1.service")
+        peer0.succeed("ip link show wg1")
   '';
 }
