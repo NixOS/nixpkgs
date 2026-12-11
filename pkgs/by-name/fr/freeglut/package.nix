@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxxf86vm
     libGLU
   ];
+  strictDeps = true;
 
   cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "-DOPENGL_INCLUDE_DIR=${lib.getInclude libGLX}/include"
