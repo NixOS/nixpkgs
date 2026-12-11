@@ -515,18 +515,16 @@ in
           let
             appDir = "$out/share/php/movim";
 
-            findTextFileNames = lib.concatStringsSep " -o " (
-              map (n: ''-iname "*.${n}"'') [
-                "css"
-                "ini"
-                "js"
-                "json"
-                "manifest"
-                "mjs"
-                "svg"
-                "webmanifest"
-              ]
-            );
+            findTextFileNames = lib.concatMapStringsSep " -o " (n: ''-iname "*.${n}"'') [
+              "css"
+              "ini"
+              "js"
+              "json"
+              "manifest"
+              "mjs"
+              "svg"
+              "webmanifest"
+            ];
           in
           (cfg.package.override (
             {
