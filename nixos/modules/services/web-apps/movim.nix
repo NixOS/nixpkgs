@@ -470,6 +470,10 @@ in
   };
 
   config = mkIf cfg.enable {
+    warnings = lib.optional (
+      cfg.verbose && cfg.debug
+    ) "Both verbose & debug options are on for the Movim service. Debug will take priority.";
+
     assertions = [
       (
         let
