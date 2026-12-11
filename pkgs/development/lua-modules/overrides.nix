@@ -1194,13 +1194,6 @@ in
   };
 
   rustaceanvim = prev.rustaceanvim.overrideAttrs {
-    patches = [
-      (fetchpatch {
-        name = "rustaceanvim-macos-tests.patch";
-        url = "https://github.com/mrcjkb/rustaceanvim/commit/1d19d8112db57f376e70b24780fb7d15612f4669.patch";
-        hash = "sha256-7Gw4QgVBm7dIMiznGDejQ+aNq+DQEdsxkJ35T5A/EN4=";
-      })
-    ];
     doCheck = lua.luaversion == "5.1";
     nativeCheckInputs = [
       final.nlua
