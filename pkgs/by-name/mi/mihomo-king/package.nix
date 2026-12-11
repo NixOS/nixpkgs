@@ -10,6 +10,8 @@ buildGoModule (finalAttrs: {
   pname = "mihomo-king";
   version = "2.7.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "jokergaming";
     repo = "mihomo-king";
