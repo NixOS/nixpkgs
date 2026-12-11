@@ -888,6 +888,13 @@
     "hash": "sha256-+/An+D0INb8udjy8p2PbRTsW1nsDTQATEIwwnDbZq5I=",
     "description": "Support for Azure Operator Nexus network cloud commands based on 2026-08-01-preview API version"
   },
+  "neuroshield": {
+    "pname": "neuroshield",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/neuroshield-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-3EGAuYx5XmQogCo2dmVcVVl2dHdZfkOpHGdvPUqWzSw=",
+    "description": "Microsoft Azure Command-Line Tools Neuroshield Extension"
+  },
   "new-relic": {
     "pname": "new-relic",
     "version": "1.2.0",
