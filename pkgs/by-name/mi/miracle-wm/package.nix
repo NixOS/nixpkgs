@@ -154,5 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "miracle-wm";
     maintainers = [ ];
     platforms = lib.platforms.linux;
+    # With Mir 2.32.0: src/renderer.h:67:10: error: invalid covariant return type for 'virtual std::unique_ptr<mir::graphics::Framebuffer> miracle::Renderer::render(const mir::graphics::RenderableList&) const'
+    broken = true;
   };
 })
