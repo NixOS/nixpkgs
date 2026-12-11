@@ -18,6 +18,7 @@ buildGoModule rec {
   __darwinAllowLocalNetworking = true;
 
   vendorHash = "sha256-rTN8omPTfSVfp/ythGWxVyq6rR7tJCN2znwMGixiw90=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"
