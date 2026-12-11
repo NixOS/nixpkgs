@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   replaceVars,
   fetchFromGitHub,
   fetchpatch,
@@ -188,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/ibus-setup
     dbus
     dconf
     isocodes
