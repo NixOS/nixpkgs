@@ -129,7 +129,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd2;
     teams = [ lib.teams.rocm ];
     platforms = lib.platforms.linux;
-    timeout = 14400; # 4 hours
-    maxSilent = 14400; # 4 hours
   };
 })

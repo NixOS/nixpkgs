@@ -40,12 +40,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bitwig-studio6";
-  version = "6.1.7";
+  version = "6.1.10";
 
   src = fetchurl {
     name = "bitwig-studio-${finalAttrs.version}.deb";
     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
-    hash = "sha256-wuqS79fO4w73tslFrNhVB5fYHlEzKpdhzAlFPg8R16s=";
+    hash = "sha256-nw9YWDZ4ZJWQmT2DFHFyi4zf6nDglYCinod3mzLrEOg=";
   };
 
   strictDeps = true;

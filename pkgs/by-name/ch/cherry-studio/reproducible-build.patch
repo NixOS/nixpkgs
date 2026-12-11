@@ -1,16 +1,18 @@
 --- a/electron.vite.config.ts
 +++ b/electron.vite.config.ts
-@@ -224,6 +224,7 @@
-       },
+@@ -289,7 +289,8 @@ const allConfigs: UserConfig = {
        lib: { entry: resolve(__dirname, 'src/main/main.ts') },
        rolldownOptions: {
-+        experimental: { attachDebugInfo: 'none' },
+         experimental: {
+-          nativeMagicString: true
++          nativeMagicString: true,
++          attachDebugInfo: 'none'
+         },
          output: {
            manualChunks: (id) => {
-             // conf removes its containing file from require.cache; isolate it so the app entry stays cached.
 --- a/native/selection-panel/build.js
 +++ b/native/selection-panel/build.js
-@@ -12,12 +12,13 @@
+@@ -12,12 +12,13 @@ function buildSelectionPanel({ platform = process.platform, arch = process.arch
  
    const destination = path.join(projectRoot, 'resources/binaries', `darwin-${arch}`, 'selection-panel.node')
    mkdirSync(path.dirname(destination), { recursive: true })
@@ -27,7 +29,7 @@
          '-std=c++17',
 --- a/native/system-speech/scripts/build-native.cjs
 +++ b/native/system-speech/scripts/build-native.cjs
-@@ -6,7 +6,7 @@
+@@ -6,7 +6,7 @@ function buildAppleHelper(arch) {
    const triple = { arm64: 'arm64-apple-macosx13.0', x64: 'x86_64-apple-macosx13.0' }[arch]
    if (!triple) throw new Error('Unsupported Apple speech helper architecture')
    const packageRoot = resolve(__dirname, '..')

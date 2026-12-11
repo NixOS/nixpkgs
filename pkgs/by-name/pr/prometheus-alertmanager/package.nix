@@ -108,6 +108,7 @@ buildGoModule (finalAttrs: {
       fpletz
       globin
       Frostman
+      zowoq
     ];
   };
 })
