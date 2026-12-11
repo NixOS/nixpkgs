@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   nix-update-script,
@@ -39,6 +40,11 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+
+  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
+    # Fail on aarch64 (Linux and Darwin) because of numerical differences in the cannot-link constraints
+    "test_cannot_link_knn_graph_path and plscan_matrix"
+  ];
 
   preCheck = ''
     export NUMBA_CACHE_DIR=$(mktemp -d)
