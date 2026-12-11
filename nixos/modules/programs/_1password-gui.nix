@@ -19,6 +19,10 @@ in
     programs._1password-gui = {
       enable = lib.mkEnableOption "the 1Password GUI application";
 
+      mcpServer.enable = lib.mkEnableOption "the 1Password Environments local MCP server" // {
+        default = true;
+      };
+
       customAllowedBrowsers = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [ ];
@@ -55,6 +59,11 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
     users.groups.onepassword.gid = config.ids.gids.onepassword;
+    # 1password-mcp only accepts peers whose effective GID is the
+    # onepassword-mcp group, so mirror upstream's setgid install with a wrapper.
+    users.groups."onepassword-mcp" = lib.mkIf cfg.mcpServer.enable {
+      gid = config.ids.gids.onepassword-mcp;
+    };
 
     environment.etc."1password/custom_allowed_browsers" = lib.mkIf (cfg.customAllowedBrowsers != [ ]) {
       text = lib.concatStringsSep "\n" cfg.customAllowedBrowsers;
@@ -66,6 +75,13 @@ in
         source = "${cfg.package}/share/1password/1Password-BrowserSupport";
         owner = "root";
         group = "onepassword";
+        setuid = false;
+        setgid = true;
+      };
+      "1password-mcp" = lib.mkIf cfg.mcpServer.enable {
+        source = "${cfg.package}/share/1password/1password-mcp";
+        owner = "root";
+        group = "onepassword-mcp";
         setuid = false;
         setgid = true;
       };
