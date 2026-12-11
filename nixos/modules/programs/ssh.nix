@@ -77,6 +77,10 @@ in
 
     programs.ssh = {
 
+      enable = lib.mkEnableOption "the system-wide OpenSSH client and configuration" // {
+        default = true;
+      };
+
       enableAskPassword = lib.mkOption {
         type = lib.types.bool;
         default = config.services.xserver.enable;
@@ -416,7 +420,7 @@ in
 
   };
 
-  config = {
+  config = lib.mkIf cfg.enable {
 
     programs.ssh.setXAuthLocation = lib.mkDefault (
       config.services.xserver.enable
