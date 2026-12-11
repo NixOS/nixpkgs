@@ -5964,9 +5964,7 @@ with pkgs;
     }
   );
 
-  readline70 = callPackage ../development/libraries/readline/7.0.nix { };
-
-  readline = callPackage ../development/libraries/readline/8.3.nix { };
+  readline70 = callPackage ../by-name/re/readline/7.0.nix { };
 
   readmdict = with python3Packages; toPythonApplication readmdict;
 
