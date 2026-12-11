@@ -12966,6 +12966,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  nvim-dap-repl-highlights = buildVimPlugin {
+    pname = "nvim-dap-repl-highlights";
+    version = "0-unstable-2025-10-07";
+    src = fetchFromGitHub {
+      owner = "LiadOz";
+      repo = "nvim-dap-repl-highlights";
+      rev = "f31deba47fe3ee6ff8d2f13d9dbd06b2d1ae06b5";
+      hash = "sha256-1QjmDy4v1AvNs5F4V8C3Lu7CVQH+uOV8gU855oz2IjY=";
+    };
+    meta.homepage = "https://github.com/LiadOz/nvim-dap-repl-highlights/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   nvim-dap-rr = buildVimPlugin {
     pname = "nvim-dap-rr";
     version = "0.1.1-unstable-2025-03-20";

@@ -3362,6 +3362,19 @@ assertNoAdditions {
     dependencies = [ self.nvim-dap ];
   };
 
+  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs {
+    dependencies = with self; [
+      nvim-dap
+      nvim-treesitter
+    ];
+    buildPhase = ''
+      runHook preBuild
+      mkdir -p parser
+      $CC -shared -fPIC -O2 -I src src/parser.c -o parser/dap_repl.so
+      runHook postBuild
+    '';
+  };
+
   nvim-dap-rr = super.nvim-dap-rr.overrideAttrs {
     dependencies = [ self.nvim-dap ];
   };
