@@ -1030,9 +1030,9 @@
   },
   "relationship": {
     "pname": "relationship",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b2-py2.py3-none-any.whl",
-    "hash": "sha256-jvSRgRxlqG+oD9xTx+5xemfL1WJa2H1SOgUp9MVdX8E=",
+    "version": "1.0.0b3",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b3-py2.py3-none-any.whl",
+    "hash": "sha256-TkBeSYZlehDly+BuPOV0UnJgOuTp+y0Tcptn3xJ3vVQ=",
     "description": "Microsoft Azure Command-Line Tools Relationship Extension"
   },
   "reservation": {
