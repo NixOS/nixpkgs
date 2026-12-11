@@ -2664,7 +2664,6 @@ self: super: with self; {
   booleanoperations = callPackage ../development/python-modules/booleanoperations { };
 
   # Build boost for this specific Python version
-  # TODO: use separate output for libboost_python.so
   boost = toPythonModule (
     pkgs.boost.override {
       inherit (self) python numpy;
