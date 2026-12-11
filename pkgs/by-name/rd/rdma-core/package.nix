@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   gitUpdater,
   cmake,
@@ -47,8 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # Shebangs of the installed RDMA scripts and init scripts, among them
+    # srp_daemon.sh, ibhosts, ibnodes, ibrouters, ibstatus,
+    # ibswitches, dump_lfts.sh and dump_mfts.sh
+    bashNonInteractive
     libnl
     perl
+    python3 # Shebang of rdma_topo, moved to the scripts output
     udev
   ];
 
@@ -80,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail "${perl}/bin/perl" "${perl}/bin/perl -I $scripts/${perl.libPrefix}"
       moveToOutput bin/$pls "$scripts"
     done
+    # Keep python3 out of the closure of out
+    moveToOutput bin/rdma_topo "$scripts"
   '';
 
   doInstallCheck = true;
