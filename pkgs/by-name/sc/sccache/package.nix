@@ -7,6 +7,7 @@
   openssl,
   zstd,
   versionCheckHook,
+  nix-update-script,
   distributed ? false,
 }:
 
@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Ccache with Cloud Storage";
