@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ aws-lc ];
 
+  __darwinAllowLocalNetworking = true;
+
   # The crw-cli journeys drive the built binary against local mock servers, but
   # rustls still refuses to construct a client without a system trust store.
   nativeCheckInputs = [ cacert ];
