@@ -41,7 +41,8 @@ let
           mkdir __fasls
           export ASDF_OUTPUT_TRANSLATIONS="$(pwd):$(pwd)/__fasls:${storeDir}:${storeDir}"
           export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:$(pwd)//
-          ${o.pkg}/bin/${o.program} ${toString (o.flags or [ ])} < ${o.buildScript}
+          # builder.lisp reads the systems to build from the environment
+          systems="''${systems[*]}" ${o.pkg}/bin/${o.program} ${toString (o.flags or [ ])} < ${o.buildScript}
 
           runHook postBuild
         '';

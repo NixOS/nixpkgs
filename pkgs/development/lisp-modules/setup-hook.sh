@@ -2,7 +2,9 @@
 
 buildAsdfPath () {
     declare -A seen=()
-    for dep in $propagatedBuildInputs; do
+    local -a deps=()
+    concatTo deps propagatedBuildInputs
+    for dep in "${deps[@]}"; do
         _addToAsdfPath $dep
     done
 }

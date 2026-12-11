@@ -227,7 +227,8 @@ let
 
             export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:$src//
             export ASDF_OUTPUT_TRANSLATIONS="$src:$(pwd):${storeDir}:${storeDir}"
-            ${pkg}/bin/${program} ${toString flags} < $buildScript
+            # builder.lisp reads the systems to build from the environment
+            systems="''${systems[*]}" ${pkg}/bin/${program} ${toString flags} < $buildScript
 
             runHook postBuild
           '';
