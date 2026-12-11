@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
       power-efficient CPUs and disabling the rest, and restores the system from
       Low Power Mode by activating all CPUs.
     '';
-    platforms = lib.platforms.linux;
+    platforms = [ "x86_64-linux" ];
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.merrkry ];
     mainProgram = "intel_lpmd";
