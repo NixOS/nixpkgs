@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Minimal IRC server bridge to Mattermost";
     mainProgram = "matterircd";
