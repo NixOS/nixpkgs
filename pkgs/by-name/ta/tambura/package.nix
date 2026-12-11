@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1w80cmiyzca1wirf5gypg3hcix1ky777id8wnd3k92mn1jf4a24y";
   };
 
-  buildInputs = [
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     faust2jaqt
     faust2lv2
   ];
