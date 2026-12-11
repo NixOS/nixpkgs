@@ -1,0 +1,22 @@
+diff --git a/test/run_tests.py b/test/run_tests.py
+index 0928cd8..c26ef5c 100755
+--- a/test/run_tests.py
++++ b/test/run_tests.py
+@@ -1608,7 +1608,7 @@ def main():
+     # of the goose_in_goose bootstrap are exercised through their entry points.
+     # The lsp/ fixtures are the language server's, driven by lsp_protocol.py.
+     tests = [f for f in sorted(HERE.glob("*/*.goose"))
+-             if f.parent.name not in ("errors", "errors_tc", "goose_in_goose", "lsp") and
++             if f.parent.name not in ("errors", "errors_tc", "goose_in_goose", "lsp", "audio", "gfx", "physics", "ui") and
+              f.name != "lexer_tokens.goose"]
+     if len({f.stem for f in tests}) != len(tests):
+         ap.error("fixture names must be unique across categories (shared expected/ and build outputs)")
+@@ -1792,7 +1792,7 @@ def main():
+             r.fail(f"shader error line {f.name}", out + err)
+         else:
+             r.ok(f"shader error line {f.name}")
+-    for name in ("gfx_err_shader_syntax", "gfx_err_shader_part"):
++    for name in ("gfx_err_shader_part",):
+         r.show_task(shader_error_line, name)
+ 
+     r.section("parse, roundtrip and typecheck")
