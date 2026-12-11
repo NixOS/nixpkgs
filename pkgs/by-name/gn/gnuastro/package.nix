@@ -12,6 +12,7 @@
   libtiff,
   lzlib,
   wcslib,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,9 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-xOZAHu5dgWGbgtjRimRHhRs24HVBGOv1vfrHoDGU+YE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ libtool ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the astscript-* scripts
     cfitsio
     curl
     ghostscript
