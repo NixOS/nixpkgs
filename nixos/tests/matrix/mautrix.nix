@@ -246,5 +246,17 @@ in
           assert ping_status(bridge_ping, hs_token) == "200"
           assert ping_status(bridge_ping, old_hs) in ("401", "403")
     ''
+    + lib.optionalString (bridgeType == "telegram") ''
+
+      with subtest("a legacy NixOS installation is stopped before opening the database"):
+          machine.succeed("systemctl stop ${unit}.service")
+          before = machine.succeed("sha256sum ${dataDir}/${unit}.db")
+          machine.succeed("install -m0600 -o ${unit} /dev/null ${dataDir}/config.json")
+          machine.succeed("systemctl start ${unit}.service")
+          assert machine.succeed("systemctl show -p Result --value ${unit}.service").strip() == "exec-condition"
+          assert machine.succeed("sha256sum ${dataDir}/${unit}.db") == before
+          # A migrated DB with the old config archived starts normally.
+          machine.succeed("mv ${dataDir}/config.json /root/ && systemctl start ${unit}.service")
+          ping_bridge()
     '';
 }

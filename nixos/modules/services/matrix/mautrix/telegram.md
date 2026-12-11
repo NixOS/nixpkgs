@@ -32,9 +32,10 @@ Go releases starting with 26.10 cannot migrate the Python database.
 
 Port the migrated settings to NixOS: use `settings.network` for MTProto
 credentials and `settings.database` for the database connection. Preserve the
-original encryption pickle key if encryption was enabled. The Go module uses
-`config.yaml`, not the old `config.json`. Archive the old configuration
-securely after verifying the migration; moving it does not migrate the database.
+original encryption pickle key if encryption was enabled. Archive the old
+`config.json` outside the bridge's data directory after verifying the migration;
+the module refuses to start the Go bridge while that file remains. Moving the
+file alone does not migrate the database.
 
 Existing Telegram and Matrix messages are not erased by migration. In a
 multi-user bridge, only one user keeps the original portal for a Telegram group
