@@ -4,7 +4,7 @@ let
 in
 {
   name = "mautrix-discord";
-  meta.maintainers = pkgs.mautrix-discord.meta.maintainers;
+  meta.maintainers = pkgs.mautrix-discord.meta.maintainers ++ [ pkgs.lib.maintainers.eymeric ];
 
   nodes = {
     homeserver =
@@ -62,10 +62,6 @@ in
                 avatar = "mxc://maunium.net/nIdEykemnwdisvHbpxflpDlC";
               };
 
-              database = {
-                type = "sqlite3";
-                uri = "file:/var/lib/mautrix-discord/mautrix-discord.db?_txlock=immediate";
-              };
             };
 
             bridge = {
@@ -86,6 +82,11 @@ in
               ];
             };
           };
+        };
+
+        specialisation.custom-data-dir.configuration = {
+          services.mautrix-discord.dataDir = "/srv/discord";
+          systemd.tmpfiles.rules = [ "d /srv/discord 0750 mautrix-discord mautrix-discord -" ];
         };
 
         networking.firewall.allowedTCPPorts = [
@@ -267,5 +268,21 @@ in
 
     with subtest("test basic matrix functionality"):
         client.succeed("do_test ${homeserverUrl} >&2")
+
+    with subtest("changing dataDir keeps the existing SQLite database"):
+        db = "/var/lib/mautrix-discord/mautrix-discord.db"
+        inode = homeserver.succeed(f"stat -c '%d:%i' {db}").strip()
+        homeserver.succeed("/run/booted-system/specialisation/custom-data-dir/bin/switch-to-configuration test >&2")
+        homeserver.wait_for_open_port(8009)
+        homeserver.succeed("test -s /srv/discord/config.yaml && test ! -e /srv/discord/mautrix-discord.db")
+        pid = homeserver.succeed("systemctl show -p MainPID --value mautrix-discord").strip()
+        homeserver.succeed(f"stat -Lc '%d:%i' /proc/{pid}/fd/* | grep -Fx {inode}")
+
+    with subtest("the bridge does not take ownership of a custom data directory"):
+        homeserver.succeed("systemctl stop mautrix-discord.service")
+        # A root-owned, writable directory must not pass the ownership check.
+        homeserver.succeed("chown root:mautrix-discord /srv/discord && chmod 0770 /srv/discord")
+        homeserver.fail("systemctl start mautrix-discord.service")
+        assert homeserver.succeed("stat -c '%U:%a' /srv/discord").strip() == "root:770"
   '';
 }

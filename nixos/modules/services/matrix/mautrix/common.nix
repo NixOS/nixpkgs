@@ -52,6 +52,22 @@ let
     dataDir:
     lib.removeSuffix "/" (if lib.hasPrefix "/" dataDir then dataDir else "/var/lib/${dataDir}");
 
+  pathsOverlap = a: b: lib.hasPrefix "${a}/" "${b}/" || lib.hasPrefix "${b}/" "${a}/";
+
+  enabledDataDirs =
+    services:
+    let
+      bridges = [
+        "discord"
+        "signal"
+        "telegram"
+        "whatsapp"
+      ];
+      dirs = cfg: lib.optional cfg.enable (resolveDataDir cfg.dataDir);
+    in
+    lib.concatMap (name: dirs services."mautrix-${name}") bridges
+    ++ lib.concatMap dirs (lib.attrValues services.mautrix-meta.instances);
+
   formatHost = host: if lib.hasInfix ":" host && !(lib.hasPrefix "[" host) then "[${host}]" else host;
 
   connectHost =
@@ -201,6 +217,11 @@ let
         description = ''
           Absolute path to the directory where the bridge stores its database
           and runtime configuration.
+
+          If you override the default path, create a dedicated directory owned
+          by the bridge user (`${serviceName}`) before starting the service.
+          The module does not change the owner or permissions of a custom path.
+          Do not use symlinks, whitespace, or systemd specifiers in this path.
         '';
       };
 
@@ -334,7 +355,7 @@ let
       legacyRegistration = "${dataDir}/${registrationName}-registration.yaml";
       importUnit = "${unit}-import-registration";
       dataDir = resolveDataDir bridgeCfg.dataDir;
-      isUnderVarLib = lib.hasPrefix "/var/lib/" dataDir;
+      managedDataDir = dataDir == "/var/lib/${unit}";
       settingsFile = "${dataDir}/config.yaml";
       configFile = format.generate "${unit}.json" bridgeCfg.settings;
       envFiles =
@@ -351,9 +372,9 @@ let
           WorkingDirectory = dataDir;
         }
         // (
-          if isUnderVarLib then
+          if managedDataDir then
             {
-              StateDirectory = lib.removePrefix "/var/lib/" dataDir;
+              StateDirectory = unit;
               StateDirectoryMode = "0750";
             }
           else
@@ -400,11 +421,9 @@ let
         }
         {
           assertion =
-            dataDir != ""
-            && dataDir != "/var/lib"
-            && !(lib.hasPrefix "${dataDir}/" "/var/lib/mautrix-registrations/")
-            && !(lib.hasPrefix "/var/lib/mautrix-registrations/" "${dataDir}/")
-            && !lib.hasInfix "//" dataDir
+            builtins.match "/([-a-zA-Z0-9._]+/)+[-a-zA-Z0-9._]+" dataDir != null
+            && !(pathsOverlap dataDir "/var/lib/mautrix-registrations")
+            && (unit == "mautrix-discord" || !(pathsOverlap dataDir "/var/lib/mautrix-discord"))
             && !lib.any (
               part:
               lib.elem part [
@@ -412,7 +431,12 @@ let
                 ".."
               ]
             ) (lib.splitString "/" dataDir);
-          message = "${optionPath}.dataDir must be a dedicated directory outside the registration tree without '.', '..', or empty path segments.";
+          message = "${optionPath}.dataDir must be a dedicated absolute path with at least two components, using letters, digits, dots, underscores or hyphens, outside other bridges' reserved state.";
+        }
+        {
+          assertion =
+            lib.length (lib.filter (pathsOverlap dataDir) (enabledDataDirs nixosConfig.services)) == 1;
+          message = "${optionPath}.dataDir must not coincide with or contain another enabled Mautrix bridge's data directory, or be contained in one.";
         }
       ]
       ++ extraAssertions;
@@ -444,8 +468,6 @@ let
         ${unit} = { };
         ${registrar} = { };
       };
-
-      tmpfilesRules = lib.optional (!isUnderVarLib) "d ${dataDir} 0750 ${unit} ${unit} -";
 
       services = {
         # Read old files as their original owner, never as root. On subsequent
@@ -522,6 +544,11 @@ let
           ++ extraPackages;
           environment.HOME = dataDir;
           preStart = ''
+            if [ "$(realpath -e -- ${lib.escapeShellArg dataDir})" != ${lib.escapeShellArg dataDir} ] \
+              || [ ! -O . ]; then
+              printf '%s\n' ${lib.escapeShellArg "Use a real directory owned by ${unit} for dataDir: ${dataDir}"} >&2
+              exit 1
+            fi
             install -m0600 ${lib.escapeShellArg "${registrationDir}/config.yaml"} config.yaml.new
             mv -T config.yaml.new config.yaml
           '';
@@ -557,7 +584,6 @@ let
           matrix-synapse.extraGroups = map (b: b.registrar) registered;
         };
       users.groups = lib.foldl' (acc: b: acc // b.group) { } built;
-      systemd.tmpfiles.rules = lib.concatMap (b: b.tmpfilesRules) built;
       services.matrix-synapse = lib.mkIf (registered != [ ]) {
         settings.app_service_config_files = map (b: b.registrationFile) registered;
       };

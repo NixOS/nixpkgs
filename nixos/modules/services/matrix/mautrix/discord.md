@@ -11,7 +11,7 @@
 The common setup is to enable the bridge, point it at your homeserver, and set the permissions you want to allow:
 
 1. Set `services.mautrix-discord.enable` to `true`.
-2. Set `services.mautrix-discord.settings.homeserver.address` and `services.mautrix-discord.settings.homeserver.domain` (auto-detected when a local Synapse or Conduit is enabled).
+2. Set `services.mautrix-discord.settings.homeserver.address` to the client API URL and `services.mautrix-discord.settings.homeserver.domain` to the Matrix server name. Both are detected for a default local Synapse or Conduit installation.
 3. Override `services.mautrix-discord.settings.bridge.permissions` if the default relay permissions do not fit your deployment.
 
 The module provides sensible defaults for the appservice listener, registration tokens, and relay permissions.
@@ -39,9 +39,11 @@ The module provides sensible defaults for the appservice listener, registration 
 
 ### Server Defaults {#module-services-mautrix-discord-server-defaults}
 
-By default, the bridge listens on `0.0.0.0:29334` (advertised as `http://127.0.0.1:29334`) and generates its appservice tokens automatically.
+By default, the bridge listens on `127.0.0.1:29334` and generates its appservice tokens automatically. If Synapse runs on another host, set `settings.appservice.hostname` to the bridge interface it can reach and `settings.appservice.address` to the URL Synapse should use.
 
-## Authentication {#module-services-mautrix-discord-authentication}
+## Database {#module-services-mautrix-discord-authentication}
+
+The default SQLite file is `/var/lib/mautrix-discord/mautrix-discord.db`, even when `dataDir` is set elsewhere. To move it, stop the bridge, back up and migrate the database, and set `settings.appservice.database.uri` to the new location.
 
 If you want to store the bridge database outside the default SQLite file, set `settings.appservice.database` to use PostgreSQL instead of SQLite:
 
