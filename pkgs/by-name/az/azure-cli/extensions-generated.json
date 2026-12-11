@@ -1289,9 +1289,9 @@
   },
   "workload-manager": {
     "pname": "workload-manager",
-    "version": "0.1.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-0.1.0-py3-none-any.whl",
-    "hash": "sha256-ERCAVJfJXKoSNGNLzhJKVjsqVLxD3lv1EpqJfb3ObkY=",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-jESvd7JxLiSzkRxKsWZuQTaC1ci37MNCcrz+/8NlefA=",
     "description": "Microsoft Azure Command-Line Tools Workload Manager Extension"
   },
   "workloads": {
