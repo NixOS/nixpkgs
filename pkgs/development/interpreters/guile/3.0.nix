@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   boehmgc,
   buildPackages,
   gawk,
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (!lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform) autoreconfHook;
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/guild
     libffi
     libtool
     libunistring
@@ -127,6 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+  ''
+  # guile-config and guile-snarf run on the build platform
+  + ''
+    patchShebangs --build $out/bin/guile-config $out/bin/.guile-snarf-wrapped
   ''
   # XXX: See http://thread.gmane.org/gmane.comp.lib.gnulib.bugs/18903 for
   # why `--with-libunistring-prefix' and similar options coming from
