@@ -47,7 +47,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     thefuzz
   ];
 
-  pytestImportsCheck = [ "inventree_part_import" ];
+  pythonImportsCheck = [ "inventree_part_import" ];
 
   nativeCheckInputs = [
     versionCheckHook
