@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-F/TQ1QwfQfum1DOY2xrzpTlm7jvuJQUjtBLY6pZfTh8=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/func" ];
 
