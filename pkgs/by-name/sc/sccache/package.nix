@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.21.0";
   pname = "sccache";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "sccache";
