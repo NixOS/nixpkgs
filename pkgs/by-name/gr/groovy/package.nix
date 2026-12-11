@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   which,
   makeWrapper,
@@ -22,12 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VKsah38B2i7RbtQ8Hteo1sNrEicUxpWXEnAOiebv3nw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
     installShellFiles
     copyDesktopItems
   ];
+
+  # Shebangs of startGroovy and the groovy scripts
+  buildInputs = [ bashNonInteractive ];
 
   desktopItems = [
     (makeDesktopItem {
