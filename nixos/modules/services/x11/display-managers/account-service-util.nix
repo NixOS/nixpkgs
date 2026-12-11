@@ -16,8 +16,6 @@ python3.pkgs.buildPythonApplication {
 
   dontUnpack = true;
 
-  strictDeps = true;
-
   nativeBuildInputs = [
     wrapGAppsNoGuiHook
     gobject-introspection
