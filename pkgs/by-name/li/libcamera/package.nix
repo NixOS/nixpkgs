@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   fetchFromGitLab,
   testers,
   nix-update-script,
@@ -77,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/libcamerify
     # IPA and signing
     openssl
 
