@@ -13,6 +13,7 @@
   glib,
   autoconf-archive,
   autoreconfHook,
+  bashNonInteractive,
   libiconv,
   libevent,
   libeventSupport ? true,
@@ -210,6 +211,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed etc/avahi action scripts
     libdaemon
     dbus
     expat
