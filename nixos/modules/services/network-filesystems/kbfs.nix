@@ -85,7 +85,6 @@ in
             ExecStart = "${pkgs.kbfs}/bin/kbfsfuse ${toString cfg.extraFlags} \"${cfg.mountPoint}\"";
             ExecStop = "${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\"";
             Restart = "on-failure";
-            PrivateTmp = true;
           };
           wantedBy = [ "default.target" ];
         };
@@ -121,7 +120,6 @@ in
             # Note: The /keybase mount point is not currently configurable upstream.
             ExecStart = "${wrapperDir}/keybase-redirector /keybase";
             Restart = "on-failure";
-            PrivateTmp = true;
           };
 
           wantedBy = [ "default.target" ];
