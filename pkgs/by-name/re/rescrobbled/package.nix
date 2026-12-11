@@ -45,6 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     mainProgram = "rescrobbled";
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ negatethis ];
+    maintainers = with lib.maintainers; [
+      negatethis
+      coca
+    ];
   };
 })
