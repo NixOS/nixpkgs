@@ -20,10 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     ./missing-includes.patch
   ];
 
+  postPatch = ''
+    substituteInPlace src/Makefile.in \
+      --replace-fail "libpng-config" "${lib.getExe' (lib.getDev libpng) "libpng-config"}"
+  '';
+
   env.NIX_CFLAGS_COMPILE = toString [
     "-Wno-error=incompatible-pointer-types"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libpng
