@@ -372,9 +372,9 @@
   },
   "dataprotection": {
     "pname": "dataprotection",
-    "version": "1.13.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.13.0-py3-none-any.whl",
-    "hash": "sha256-hZw/knIRh4E/snnCWcN8eUH4NUINBt86lkMbsSlMyUQ=",
+    "version": "1.14.1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.14.1-py3-none-any.whl",
+    "hash": "sha256-6cXVu80HLxZLsmet+p5hlgT7aBJVZqBklOx26sXaUBs=",
     "description": "Microsoft Azure Command-Line Tools DataProtectionClient Extension"
   },
   "datashare": {
