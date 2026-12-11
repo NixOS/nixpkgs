@@ -6,6 +6,7 @@
   SDL2_gfx,
   SDL2_image,
   SDL2_ttf,
+  bashNonInteractive,
   busybox,
   curl,
   geoclue2-with-demo-agent,
@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1NE8lADvcxWGi01kxYW2tCOhnVee+T76ITvwSj6M5DM=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     pkg-config
     zig_0_14
@@ -39,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of mepo_*.sh scripts
     curl
     SDL2
     SDL2_gfx
