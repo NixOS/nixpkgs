@@ -146,6 +146,7 @@ in
           assert config_value(".homeserver.domain") == "homeserver"
           assert config_value(".homeserver.address") == "http://127.0.0.1:8008"
           assert config_value(".appservice.bot.displayname") == "Test bridge bot"
+          assert json.loads(config_value(".bridge.permissions")) == {"@alice:homeserver": "user"}
           assert config_value(".double_puppet.secrets[\"homeserver\"]") == "as_token:double-puppet-test-secret"
           assert machine.succeed("stat -c %a ${dataDir}/config.yaml").strip() == "600"
           assert machine.succeed("stat -c %a ${registrationFile}").strip() == "640"

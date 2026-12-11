@@ -230,7 +230,16 @@ let
         {
           type = format.type;
           default = { };
-          apply = lib.recursiveUpdate defaults;
+          # An explicit access policy replaces the default as a whole; merging
+          # individual entries would silently retain the wildcard relay grant.
+          apply = lib.recursiveUpdateUntil (
+            path: lhs: rhs:
+            path == [
+              "bridge"
+              "permissions"
+            ]
+            || !(builtins.isAttrs lhs && builtins.isAttrs rhs)
+          ) defaults;
           description = settingsDescription;
         }
         // lib.optionalAttrs (settingsDefaultText != null) { defaultText = settingsDefaultText; }
