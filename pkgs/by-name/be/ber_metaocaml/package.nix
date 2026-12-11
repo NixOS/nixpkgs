@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses,
   libx11,
   xorgproto,
@@ -46,7 +47,13 @@ stdenv.mkDerivation rec {
   configureFlags = optionals useX11 [ "--enable-flambda" ];
 
   dontStrip = true;
-  buildInputs = [ ncurses ] ++ optionals useX11 x11deps;
+  strictDeps = true;
+  __structuredAttrs = true;
+  buildInputs = [
+    bashNonInteractive # Shebang of metaocamlmktop
+    ncurses
+  ]
+  ++ optionals useX11 x11deps;
 
   postConfigure = ''
     tar -xvzf $metaocaml
