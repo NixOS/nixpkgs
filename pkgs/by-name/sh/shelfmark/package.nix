@@ -39,6 +39,7 @@ let
     httpx
     h2
     publicsuffixlist
+    socksio
   ];
 
   version = "1.8.0";
