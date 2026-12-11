@@ -28,6 +28,7 @@
   syrupy,
   tomli,
   torch,
+  torchcodec,
   torchvision,
 }:
 
@@ -87,6 +88,7 @@ buildPythonPackage {
   ];
 
   buildInputs = [
+    pkgs.aws-lc
     # zstd-sys is told to use the system zstd by the cargo setup hook (`ZSTD_SYS_USE_PKG_CONFIG`)
     pkgs.zstd
   ];
@@ -116,6 +118,7 @@ buildPythonPackage {
     syrupy
     tomli
     torch
+    torchcodec
     torchvision
   ];
 
@@ -144,8 +147,12 @@ buildPythonPackage {
     # ConnectionError: Connection: connecting to server: transport error
     "test_batch_shape"
     "test_catalog_client_accepts_http_url"
+    "test_chunk_iterator_failure_does_not_register"
+    "test_dataloader_samples_curated_spans"
     "test_default_storage_directory"
     "test_isolated_streams"
+    "test_kept_and_excluded_spans_narrow_a_curation"
+    "test_optimized_chunks_embed_segment_id"
     "test_roundtrip_parity"
     "test_send_dataframe_roundtrip"
     "test_server_ephemeral_port"
@@ -154,7 +161,10 @@ buildPythonPackage {
     "test_server_with_dataset_files"
     "test_server_with_dataset_prefix"
     "test_server_with_multiple_datasets"
+    "test_span_inputs_match_the_curation_timeline_and_type"
     "test_span_table_to_curation_loads_images_and_skips_missing_values"
+    "test_write_chunk_store_kind"
+    "test_write_chunks_requires_id_and_rejects_empty_stream"
 
     # AttributeError: 'datetime.datetime' object has no attribute 'value'
     "test_lenses_time_extraction"
@@ -207,7 +217,8 @@ buildPythonPackage {
     # not on `sys.path` as `scripts/ci` has no `__init__.py`.
     "scripts/ci/check_test_targets_test.py"
     "scripts/ci/mdlint_test.py"
-    "scripts/ci/test_numpy1.py"
+    "scripts/ci/test_lerobot.py"
+    "scripts/ci/test_wheel_extra.py"
 
     # "fixture 'benchmark' not found"
     "tests/python/log_benchmark/test_log_benchmark.py"
