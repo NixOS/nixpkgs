@@ -16,7 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0nhpgz0kg8r00z54q5i96pjk7s57krq3fvdypq496c7fmlv9kdap";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    dbus-glib # dbus-binding-tool
+  ];
   buildInputs = [
     glib
     dbus-glib
