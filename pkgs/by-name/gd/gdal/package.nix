@@ -83,27 +83,16 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
-  version = "3.13.3";
+  version = "3.13.4";
 
   src = fetchFromGitHub {
     owner = "OSGeo";
     repo = "gdal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8rTCv0Nsb+BhRypwXDY5SWP7Bo1vqJBlm7y6YCOMa2M=";
+    hash = "sha256-1UQUyYGMa7jPqYelIljo7qFHBO4GFIj1IrieDhsyF8c=";
   };
 
-  patches = [
-    # https://github.com/OSGeo/gdal/pull/15259
-    ./proj-9.9.0-compat.patch
-
-    (fetchpatch {
-      name = "test_ogr_gml_billion_laugh-expat-2.10.patch";
-      url = "https://github.com/OSGeo/gdal/commit/7cf7bb5976130bb065cfc05f5ba9aedee77b62c1.diff";
-      hash = "sha256-cRYW+OkXLWpEXnomkG1Ojm/wF1CjeCrwHVpc2u6hS7k=";
-    })
-  ]
-  # https://github.com/OSGeo/gdal/pull/15471#issuecomment-6845965799
-  ++ lib.optional stdenv.hostPlatform.isDarwin ./test_ogr_gml_billion_laugh-expat-2.10-fixup.patch;
+  patches = lib.optional stdenv.hostPlatform.isDarwin ./test_ogr_gml_billion_laugh-expat-2.10-fixup.patch;
 
   nativeBuildInputs = [
     bison
