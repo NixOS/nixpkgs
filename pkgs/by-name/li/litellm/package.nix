@@ -6,6 +6,7 @@ python3Packages.toPythonApplication (
       (oldAttrs.dependencies or [ ])
       ++ lib.concatAttrValues (
         lib.getAttrs [
+          "cli"
           "proxy"
           "extra_proxy"
           "proxy-runtime"
