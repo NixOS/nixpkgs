@@ -3,6 +3,7 @@
   buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
+  installAgentSkills,
   git,
   testers,
   d2,
@@ -37,7 +38,10 @@ buildGo127Module (finalAttrs: {
     "-X github.com/d2lang/d2/lib/version.Version=v${finalAttrs.version}"
   ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    installAgentSkills
+  ];
 
   nativeCheckInputs = [ git ];
 
