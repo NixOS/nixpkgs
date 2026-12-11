@@ -43,6 +43,18 @@
 
 assert (!blas.isILP64) && (!lapack.isILP64);
 
+let
+  texlive = texliveSmall.withPackages (
+    ps: with ps; [
+      inconsolata
+      helvetic
+      ps.texinfo
+      fancyvrb
+      cm-super
+      rsfs
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "R";
   version = "4.6.1";
@@ -68,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     tzdata
     which
+    # makeinfo and texi2dvi build the info and PDF manuals (install-info and
+    # install-pdf); strictDeps keeps buildInputs off the build PATH
+    texinfo
+    texlive
   ];
   buildInputs = [
     bzip2
@@ -83,16 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     pcre2
     readline
-    (texliveSmall.withPackages (
-      ps: with ps; [
-        inconsolata
-        helvetic
-        ps.texinfo
-        fancyvrb
-        cm-super
-        rsfs
-      ]
-    ))
+    texlive
     xz
     zlib
     less
