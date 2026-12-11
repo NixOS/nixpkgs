@@ -56,7 +56,7 @@ buildPythonPackage (finalAttrs: {
     pyyaml
   ];
 
-  pythonCheckImports = [ "ga4gh.vrs" ];
+  pythonImportsCheck = [ "ga4gh.vrs" ];
 
   meta = {
     changelog = "https://github.com/ga4gh/vrs-python/releases/tag/${finalAttrs.src.tag}";
