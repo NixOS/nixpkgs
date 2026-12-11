@@ -75,6 +75,7 @@ maven_4.buildMavenPackage (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ britter ];
     mainProgram = "jfmt";
-    platforms = lib.platforms.linux;
+    # musl libc used by graalvm-ce-musl is only supported for target architecture 'x86_64-linux'.
+    platforms = lib.lists.intersectLists lib.platforms.linux lib.platforms.x86_64;
   };
 })
