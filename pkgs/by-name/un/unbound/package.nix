@@ -42,7 +42,7 @@
   withRedis ? false,
   # Avoid .lib depending on lib.getLib openssl
   # The build gets a little hacky, so in some cases we disable this approach.
-  withSlimLib ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl && !withDNSTAP && !withDoQ,
+  withSlimLib ? false,
   # enable support for python plugins in unbound: note this is distinct from pyunbound
   # see https://unbound.docs.nlnetlabs.nl/en/latest/developer/python-modules.html
   withPythonModule ? false,
@@ -50,6 +50,7 @@
   withDynlibModule ? false,
   withLto ? !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMinGW,
   withMakeWrapper ? !stdenv.hostPlatform.isMinGW,
+  slimLibOnly ? false, # used by gnutls to avoid openssl
   libnghttp2,
   ngtcp2,
 
@@ -63,6 +64,8 @@
 assert lib.assertMsg (
   !withDoQ || lib.versionAtLeast openssl.version "3.5.0"
 ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
+assert lib.assertMsg (!withSlimLib)
+  "unbound: withSlimLib is not supported anymore. Use slimLibOnly for a library-only build that doesn't pull in openssl";
 stdenv.mkDerivation (finalAttrs: {
   pname = "unbound";
   version = "1.26.3";
@@ -104,12 +107,12 @@ stdenv.mkDerivation (finalAttrs: {
     ];
 
   buildInputs = [
-    openssl
-    nettle
     expat
     libevent
     bashNonInteractive
   ]
+  ++ lib.optionals (!slimLibOnly) [ openssl ]
+  ++ lib.optionals slimLibOnly [ nettle ]
   ++ lib.optionals withSystemd [ systemdLibs ]
   ++ lib.optionals withDNSTAP [ protobufc ]
   ++ lib.optionals withDoH [ libnghttp2 ]
@@ -121,7 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   configureFlags = [
-    "--with-ssl=${openssl.dev}"
     "--with-libexpat=${expat.dev}"
     "--with-libevent=${libevent.dev}"
     "--localstatedir=/var"
@@ -133,6 +135,13 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (!withLto) [
     "--disable-flto"
+  ]
+  ++ lib.optionals (!slimLibOnly) [
+    "--with-ssl=${openssl.dev}"
+  ]
+  ++ lib.optionals slimLibOnly [
+    "--with-nettle=${nettle.dev}"
+    "--with-libunbound-only"
   ]
   ++ lib.optionals withSystemd [
     "--enable-systemd"
@@ -187,7 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
       sed -E '/CONFCMDLINE/ s;${storeDir}/[a-z0-9]{32}-;${storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-;g' -i config.h
     '';
 
-  doCheck = true;
+  doCheck = !slimLibOnly;
 
   postPatch = lib.optionalString withPythonModule ''
     substituteInPlace Makefile.in \
@@ -196,35 +205,24 @@ stdenv.mkDerivation (finalAttrs: {
 
   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
 
-  postInstall = ''
-    make unbound-event-install
-  ''
-  + lib.optionalString withMakeWrapper ''
-    wrapProgram $out/bin/unbound-control-setup \
-      --prefix PATH : ${lib.makeBinPath [ openssl ]}
-  ''
-  + lib.optionalString (withMakeWrapper && withPythonModule) ''
-    wrapProgram $out/bin/unbound \
-      --prefix PYTHONPATH : "$out/${python.sitePackages}" \
-      --argv0 $out/bin/unbound
-  '';
+  postInstall = lib.optionalString (!slimLibOnly) (
+    ''
+      make unbound-event-install
+    ''
+    + lib.optionalString withMakeWrapper ''
+      wrapProgram $out/bin/unbound-control-setup \
+        --prefix PATH : ${lib.makeBinPath [ openssl ]}
+    ''
+    + lib.optionalString (withMakeWrapper && withPythonModule) ''
+      wrapProgram $out/bin/unbound \
+        --prefix PYTHONPATH : "$out/${python.sitePackages}" \
+        --argv0 $out/bin/unbound
+    ''
+  );
 
+  # get rid of runtime dependencies on $dev outputs
   preFixup =
-    lib.optionalString withSlimLib
-      # Build libunbound again, but only against nettle instead of openssl.
-      # This avoids gnutls.out -> unbound.lib -> lib.getLib openssl.
-      ''
-        appendToVar configureFlags "--with-nettle=${nettle.dev}"
-        appendToVar configureFlags "--with-libunbound-only"
-        configurePhase
-        buildPhase
-        if [ -n "$doCheck" ]; then
-            checkPhase
-        fi
-        installPhase
-      ''
-    # get rid of runtime dependencies on $dev outputs
-    + ''substituteInPlace "$lib/lib/libunbound.la" ''
+    ''substituteInPlace "$lib/lib/libunbound.la" ''
     + lib.concatMapStrings (
       pkg:
       lib.optionalString (
@@ -236,7 +234,7 @@ stdenv.mkDerivation (finalAttrs: {
     versionCheckHook
   ];
   versionCheckProgramArg = "-V";
-  doInstallCheck = true;
+  doInstallCheck = !slimLibOnly;
 
   passthru = {
     updateScript = nix-update-script {

@@ -12,7 +12,7 @@
   libiconv,
   texinfo,
   withDane ? false,
-  unbound,
+  unboundSlimLib,
   dns-root-data,
   gettext,
   util-linuxMinimal,
@@ -162,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withP11-kit p11-kit
   ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
-  ++ lib.optionals withDane [ unbound ];
+  ++ lib.optionals withDane [ unboundSlimLib ];
 
   nativeBuildInputs = [
     perl
