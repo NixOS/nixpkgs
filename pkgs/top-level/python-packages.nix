@@ -5086,6 +5086,8 @@ self: super: with self; {
 
   djangocms-alias = callPackage ../development/python-modules/djangocms-alias { };
 
+  djangocms-text = callPackage ../development/python-modules/djangocms-text { };
+
   djangocms-text-ckeditor = callPackage ../development/python-modules/djangocms-text-ckeditor { };
 
   djangoql = callPackage ../development/python-modules/djangoql { };
