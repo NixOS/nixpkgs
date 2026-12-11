@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) version;
     format = "wheel";
     python = "py2.py3";
-    hash = "sha256-xVXk322VMEPthmSr1me2q2HxJc2esfXgclt9jz6KDFU=";
+    hash = "sha256-KypVfJmtGw6HtRBi83+ujZQslKngE1N29iTsShb3Qh4=";
   };
 
   pythonRelaxDeps = [
