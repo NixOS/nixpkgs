@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     readline
     udev
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
