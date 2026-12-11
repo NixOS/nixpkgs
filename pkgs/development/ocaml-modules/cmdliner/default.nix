@@ -22,6 +22,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ ocaml ];
+  strictDeps = true;
 
   makeFlags = [ "PREFIX=$(out)" ];
   installTargets = "install install-doc";
