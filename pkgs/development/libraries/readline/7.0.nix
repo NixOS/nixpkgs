@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     license = lib.licenses.gpl3Plus;
 
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.aleksi ];
 
     platforms = lib.platforms.unix;
     branch = "7.0";
