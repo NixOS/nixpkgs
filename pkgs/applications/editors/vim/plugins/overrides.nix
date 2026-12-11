@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  config,
   # nixpkgs functions
   buildGoModule,
   callPackage,
@@ -3601,18 +3600,6 @@ assertNoAdditions {
   nvim-treesitter = super.nvim-treesitter.overrideAttrs (
     callPackage ./nvim-treesitter/overrides.nix { } self super
   );
-
-  # TODO: raise warning at 26.05; drop at 26.11
-  nvim-treesitter-legacy =
-    let
-      drv = super.nvim-treesitter-legacy.overrideAttrs (
-        callPackage ./nvim-treesitter-legacy/overrides.nix { } self super
-      );
-    in
-    if config.allowAliases then
-      lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv
-    else
-      drv;
 
   nvim-treesitter-textobjects = super.nvim-treesitter-textobjects.overrideAttrs {
     dependencies = [ self.nvim-treesitter ];
