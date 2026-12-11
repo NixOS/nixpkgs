@@ -652,9 +652,9 @@
   },
   "horizondb": {
     "pname": "horizondb",
-    "version": "1.0.0b8",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/horizondb-1.0.0b8-py2.py3-none-any.whl",
-    "hash": "sha256-xBLL+0r7I3+X8ZUPWXFT7CD2meWbL2bx/Gq5uRAxVxE=",
+    "version": "1.0.0b14",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/horizondb-1.0.0b14-py2.py3-none-any.whl",
+    "hash": "sha256-7RiMkO4jEgeJ3jzJxapFhG+bBXyuRkUSbDCfsud6c6E=",
     "description": "Microsoft Azure Command-Line Tools HorizonDB Extension"
   },
   "hpc-cache": {
