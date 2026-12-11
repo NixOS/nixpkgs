@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nxv";
-  version = "0.7.3";
+  version = "0.7.5";
 
   src = fetchFromGitHub {
     owner = "utensils";
     repo = "nxv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PJs+qvzLKBa3b5a4ZWGU02BVAqyoZj3+mhphBTSmpS0=";
+    hash = "sha256-+OEklzTw5dCPyk0qFSih2qs18mpqe72RsGN6XfBUTsY=";
   };
 
-  cargoHash = "sha256-2nZpwkaVedkH3dHkaB/QSTthylwMw6S08JhgiZaBX7M=";
+  cargoHash = "sha256-HpK1nyfPsOPD3Bh9Yvrp0p2OlJw9qRin3SQEyFIoSrc=";
 
   nativeBuildInputs = [ pkg-config ];
 
