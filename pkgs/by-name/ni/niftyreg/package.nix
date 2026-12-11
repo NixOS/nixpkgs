@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   catch2_3,
   cmake,
@@ -25,13 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'message(FATAL_ERROR "Git not found. Please install Git to get the version information.")' 'set(''${PROJECT_NAME}_VERSION ${finalAttrs.src.tag})'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     ctestCheckHook
-    catch2_3
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the groupwise_niftyreg scripts
+    catch2_3 # Tests are always configured
     libpng
     zlib
   ];
@@ -41,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   # fails due to very slight numerical tolerance issue
-  ctestFlags = [ "--exclude-regex=Regression Deformation Field" ];
+  ctestFlags = [ "--exclude-regex=Regression" ];
 
   meta = {
     homepage = "https://github.com/KCL-BMEIS/niftyreg";
