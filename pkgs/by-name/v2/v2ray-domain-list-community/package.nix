@@ -9,12 +9,12 @@
 let
   generator = pkgsBuildBuild.buildGoModule rec {
     pname = "v2ray-domain-list-community";
-    version = "20261205032744";
+    version = "20261210040053";
     src = fetchFromGitHub {
       owner = "v2fly";
       repo = "domain-list-community";
       rev = version;
-      hash = "sha256-IqxBAi5CkVnYrEoBo3q611r1u5lAy7yrREq1iZ/ur30=";
+      hash = "sha256-4bMrM9v4KIKomkNFwGM5JoJGdKB/8/X+Kb2eM6MMv2I=";
     };
     vendorHash = "sha256-sxmdef7HYrzwDRRkrazYatODKU1KM7Te1HXKN+IrHV0=";
     __structuredAttrs = true;

@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "apkscope";
-  version = "0.13.0";
+  version = "0.14.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "suffixing";
     repo = "apkscope";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-81Rm0VIrIA7D+AlPddez3drbEcK869H56Twh5ehcmYA=";
+    hash = "sha256-M2dsJ7xjI0TbofKFnrg9oRCYfPIrtZuYvjf41lKywzo=";
   };
 
-  cargoHash = "sha256-ka/Qca7Xps/XqR8uP65TmLJw+kG7X2yXIeftsJgUaAs=";
+  cargoHash = "sha256-yDXa9Yf02kT4bSEby9IIy6DrJ9BqldWrRfrWEFmBsac=";
 
   # The upstream vendor was generated on a non-Linux platform
   buildNoDefaultFeatures = true;
