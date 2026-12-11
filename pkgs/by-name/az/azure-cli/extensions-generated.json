@@ -55,6 +55,13 @@
     "hash": "sha256-z5G04SBrhpBQHYR8vkbD7BP2We96TTZ63XTtXo+X1pw=",
     "description": "Add AI powered examples to help content"
   },
+  "aiinfraoptimization": {
+    "pname": "aiinfraoptimization",
+    "version": "1.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aiinfraoptimization-1.0.0b2-py3-none-any.whl",
+    "hash": "sha256-RFYtYyqpGmpwKi1NSZuhJoZTt0D6bzio+PZ8LPpiJH8=",
+    "description": "Recommend Azure virtual machine sizes for AI inference workloads"
+  },
   "aimanager": {
     "pname": "aimanager",
     "version": "2.0.1b1",
