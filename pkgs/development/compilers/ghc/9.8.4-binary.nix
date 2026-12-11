@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   perl,
   gcc,
@@ -204,7 +205,13 @@ stdenv.mkDerivation {
 
   src = fetchurl binDistUsed.src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ perl ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+  ];
 
   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
   # of the bindist installer can find the libraries they expect.
