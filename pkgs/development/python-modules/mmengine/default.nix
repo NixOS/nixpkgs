@@ -124,6 +124,9 @@ buildPythonPackage (finalAttrs: {
 
     # AttributeError: type object 'MagicMock' has no attribute ...
     "tests/test_fileio/test_backends/test_petrel_backend.py::TestPetrelBackend"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpmy8vhw43...
+    "tests/test_runner/test_runner.py::TestRunner::test_test"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # RuntimeError: attempt to insert nil object from objects[1]
