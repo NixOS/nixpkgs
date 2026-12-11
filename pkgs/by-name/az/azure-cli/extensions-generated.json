@@ -225,9 +225,9 @@
   },
   "cdn": {
     "pname": "cdn",
-    "version": "1.0.0b3",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0b3-py2.py3-none-any.whl",
-    "hash": "sha256-junur3SkoIUJTe+sEst6EuUM7DPXLezy49fMn1lGv9c=",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0-py2.py3-none-any.whl",
+    "hash": "sha256-dY5IfURIJcap0iSZh+hh/fcmGeeJCYpkhi/+uEoq59M=",
     "description": "Microsoft Azure Command-Line Tools CDN and AFD Extension"
   },
   "change-analysis": {
