@@ -19,11 +19,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "morphe-desktop";
-  version = "2.6.3";
+  version = "2.8.0";
 
   src = fetchurl {
     url = "https://github.com/MorpheApp/morphe-desktop/releases/download/v${finalAttrs.version}/morphe-desktop-${finalAttrs.version}-all.jar";
-    hash = "sha256-IfjHo/kqgJ0dDxkn5s0TLrPAtcwEQ0H1WjiSrpAlRig=";
+    hash = "sha256-dVU6k+j+jhIDKg4M4RKRkais1ugZg2LkPcJhEhTl6tA=";
   };
 
   __structuredAttrs = true;
