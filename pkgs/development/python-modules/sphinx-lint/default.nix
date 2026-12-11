@@ -6,20 +6,21 @@
   hatchling,
   polib,
   regex,
+  pytest-codspeed,
   pytestCheckHook,
   pytest-cov-stub,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "sphinx-lint";
-  version = "1.0.2";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sphinx-contrib";
     repo = "sphinx-lint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Cg/14asXB1ivKSoGuLghne7kmQiXuimYTUqmdVqba6M=";
+    hash = "sha256-kUERAsEZMV0rFNTaqdaiVKabMTKyXiOQ8io6ayIGLTU=";
   };
 
   build-system = [
@@ -33,6 +34,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    pytest-codspeed
     pytestCheckHook
     pytest-cov-stub
   ];
