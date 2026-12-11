@@ -4,6 +4,7 @@
   fetchgit,
   fetchpatch,
   fftwFloat,
+  glib,
   gtk3,
   ladspaPlugins,
   libjack2,
@@ -46,9 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = "./autogen.sh";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    glib # glib-gettextize and AM_GLIB_GNU_GETTEXT
     intltool
     libtool
     pkg-config
