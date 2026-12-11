@@ -1,0 +1,37 @@
+diff --git a/release/app/package-lock.json b/release/app/package-lock.json
+--- a/release/app/package-lock.json
++++ b/release/app/package-lock.json
+@@ -10,7 +10,7 @@
+       "hasInstallScript": true,
+       "license": "GPL-3.0",
+       "dependencies": {
+-        "better-sqlite3": "^11.8.1",
++        "better-sqlite3": "^12.11.1",
+         "kysely": "^0.28.17",
+         "kysely-sqlite-worker": "^1.2.1",
+         "threads": "^1.6.5",
+@@ -38,9 +38,9 @@
+       "license": "MIT"
+     },
+     "node_modules/better-sqlite3": {
+-      "version": "11.10.0",
+-      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-11.10.0.tgz",
+-      "integrity": "sha512-EwhOpyXiOEL/lKzHz9AW1msWFNzGc/z+LzeB3/jnFJpxu+th2yqvzsSWas1v9jgs9+xiXJcD5A8CJxAG2TaghQ==",
++      "version": "12.11.1",
++      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
++      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
+       "hasInstallScript": true,
+       "license": "MIT",
+       "dependencies": {
+diff --git a/release/app/package.json b/release/app/package.json
+--- a/release/app/package.json
++++ b/release/app/package.json
+@@ -15,7 +15,7 @@
+     "postinstall": "npm run electron-rebuild && npm run link-modules"
+   },
+   "dependencies": {
+-    "better-sqlite3": "^11.8.1",
++    "better-sqlite3": "^12.11.1",
+     "kysely": "^0.28.17",
+     "kysely-sqlite-worker": "^1.2.1",
+     "threads": "^1.6.5",

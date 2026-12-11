@@ -1,0 +1,206 @@
+diff --git a/src/dolphin/install/system_installation.ts b/src/dolphin/install/system_installation.ts
+new file mode 100644
+index 0000000..c16069e
+--- /dev/null
++++ b/src/dolphin/install/system_installation.ts
+@@ -0,0 +1,104 @@
++import { rm } from "node:fs/promises";
++
++import type { DolphinInstallation } from "../types";
++import { DolphinLaunchType } from "../types";
++import type { DolphinVersionResponse } from "./fetch_latest_version";
++import { IshiirukaDolphinInstallation } from "./ishiiruka_installation";
++import { MainlineDolphinInstallation } from "./mainline_installation";
++
++// Dolphins supplied by the system (e.g. a distribution package) instead of downloaded
++// by the launcher. Each one is enabled by a pair of environment variables:
++//
++//   SLIPPI_NETPLAY_DOLPHIN_{PATH,SYS_DIR}       Ishiiruka netplay (stable channel)
++//   SLIPPI_NETPLAY_BETA_DOLPHIN_{PATH,SYS_DIR}  mainline netplay (beta channel)
++//   SLIPPI_PLAYBACK_DOLPHIN_{PATH,SYS_DIR}      Ishiiruka playback (both channels)
++//
++// The launcher picks between them exactly as it picks downloads, following the user's
++// beta setting, but only manages their user folders: it never downloads, updates or
++// deletes the binaries. Unset variables leave that channel to the upstream downloader.
++
++// Must match NETPLAY_USER_DIR in the mainline Dolphin's Source/Core/Common/CommonPaths.h.
++const MAINLINE_BETA_SUFFIX = "-beta";
++
++type ValidateOptions = Parameters<DolphinInstallation["validate"]>[0];
++type DownloadAndInstallOptions = Parameters<DolphinInstallation["downloadAndInstall"]>[0];
++
++async function resetUserFolder(installation: DolphinInstallation, cleanInstall?: boolean) {
++  if (cleanInstall) {
++    await rm(installation.userFolder, { recursive: true, force: true });
++  } else {
++    await installation.clearCache();
++  }
++}
++
++class SystemMainlineDolphinInstallation extends MainlineDolphinInstallation {
++  constructor(
++    launchType: DolphinLaunchType,
++    private readonly executablePath: string,
++    private readonly systemSysFolder: string,
++  ) {
++    super(launchType, MAINLINE_BETA_SUFFIX);
++  }
++
++  get sysFolder(): string {
++    return this.systemSysFolder;
++  }
++
++  async findDolphinExecutable(): Promise<string> {
++    return this.executablePath;
++  }
++
++  async validate({ onComplete }: ValidateOptions): Promise<void> {
++    onComplete();
++  }
++
++  async downloadAndInstall({ onComplete, cleanInstall }: DownloadAndInstallOptions): Promise<void> {
++    await resetUserFolder(this, cleanInstall);
++    onComplete?.();
++  }
++}
++
++class SystemIshiirukaDolphinInstallation extends IshiirukaDolphinInstallation {
++  constructor(
++    launchType: DolphinLaunchType,
++    private readonly executablePath: string,
++    private readonly systemSysFolder: string,
++  ) {
++    super(launchType);
++  }
++
++  get sysFolder(): string {
++    return this.systemSysFolder;
++  }
++
++  async findDolphinExecutable(): Promise<string> {
++    return this.executablePath;
++  }
++
++  async validate({ onComplete }: ValidateOptions): Promise<void> {
++    onComplete();
++  }
++
++  async downloadAndInstall({ onComplete, cleanInstall }: DownloadAndInstallOptions): Promise<void> {
++    await resetUserFolder(this, cleanInstall);
++    onComplete?.();
++  }
++}
++
++function fromEnv(prefix: string): { executablePath: string; sysFolder: string } | undefined {
++  const executablePath = process.env[`${prefix}_PATH`];
++  const sysFolder = process.env[`${prefix}_SYS_DIR`];
++  if (!executablePath || !sysFolder) {
++    return undefined;
++  }
++  return { executablePath, sysFolder };
++}
++
++export function getSystemDolphin(launchType: DolphinLaunchType, useBeta: boolean): DolphinInstallation | undefined {
++  if (launchType === DolphinLaunchType.NETPLAY && useBeta) {
++    const env = fromEnv("SLIPPI_NETPLAY_BETA_DOLPHIN");
++    return env && new SystemMainlineDolphinInstallation(launchType, env.executablePath, env.sysFolder);
++  }
++  const env = fromEnv(launchType === DolphinLaunchType.NETPLAY ? "SLIPPI_NETPLAY_DOLPHIN" : "SLIPPI_PLAYBACK_DOLPHIN");
++  return env && new SystemIshiirukaDolphinInstallation(launchType, env.executablePath, env.sysFolder);
++}
+diff --git a/src/dolphin/manager.ts b/src/dolphin/manager.ts
+index fb8ded5..31dbf0c 100644
+--- a/src/dolphin/manager.ts
++++ b/src/dolphin/manager.ts
+@@ -12,6 +12,7 @@ import { fileExists } from "utils/file_exists";
+ import { type DolphinVersionResponse, fetchLatestVersion } from "./install/fetch_latest_version";
+ import { IshiirukaDolphinInstallation } from "./install/ishiiruka_installation";
+ import { MainlineDolphinInstallation } from "./install/mainline_installation";
++import { getSystemDolphin } from "./install/system_installation";
+ import { DolphinInstance, MacOsRosettaRequiredError, PlaybackDolphinInstance } from "./instance";
+ import type { DolphinEvent, DolphinInstallation, ReplayCommunication } from "./types";
+ import { DolphinErrorType, DolphinEventType, DolphinLaunchType } from "./types";
+@@ -47,6 +48,10 @@ export class DolphinManager {
+   }
+ 
+   getInstallation(launchType: DolphinLaunchType): DolphinInstallation {
++    const systemDolphin = getSystemDolphin(launchType, this.settingsManager.getUseDolphinBeta(launchType));
++    if (systemDolphin) {
++      return systemDolphin;
++    }
+     const { betaAvailable, promotedToStable } = this.betaFlags[launchType];
+     if (betaAvailable || promotedToStable) {
+       const betaSuffix = promotedToStable ? "" : "-beta";
+@@ -57,13 +62,8 @@ export class DolphinManager {
+ 
+   async installDolphin(dolphinType: DolphinLaunchType): Promise<void> {
+     const useBeta = this.settingsManager.getUseDolphinBeta(dolphinType);
+-    let dolphinDownloadInfo: DolphinVersionResponse | undefined = undefined;
+-    try {
+-      dolphinDownloadInfo = await fetchLatestVersion(dolphinType, useBeta);
+-      await this._updateDolphinFlags(dolphinDownloadInfo, dolphinType);
+-    } catch (err) {
+-      log.error(`Failed to fetch latest Dolphin version: ${err}`);
+-      this._onOffline(dolphinType);
++    const dolphinDownloadInfo = await this._fetchDownloadInfo(dolphinType, useBeta);
++    if (!dolphinDownloadInfo) {
+       return;
+     }
+ 
+@@ -249,13 +249,8 @@ export class DolphinManager {
+     }
+ 
+     const useBeta = this.settingsManager.getUseDolphinBeta(launchType);
+-    let dolphinDownloadInfo: DolphinVersionResponse | undefined = undefined;
+-    try {
+-      dolphinDownloadInfo = await fetchLatestVersion(launchType, useBeta);
+-      await this._updateDolphinFlags(dolphinDownloadInfo, launchType);
+-    } catch (err) {
+-      log.error(`Failed to fetch latest Dolphin version: ${err}`);
+-      this._onOffline(launchType);
++    const dolphinDownloadInfo = await this._fetchDownloadInfo(launchType, useBeta);
++    if (!dolphinDownloadInfo) {
+       return;
+     }
+     const installation = this.getInstallation(launchType);
+@@ -368,6 +363,25 @@ export class DolphinManager {
+     });
+   }
+ 
++  // A system-provided Dolphin is never updated, so skip the network round trip and beta/promotion handling.
++  private async _fetchDownloadInfo(
++    dolphinType: DolphinLaunchType,
++    useBeta: boolean,
++  ): Promise<DolphinVersionResponse | undefined> {
++    if (getSystemDolphin(dolphinType, useBeta)) {
++      return { version: "", downloadUrls: { darwin: "", linux: "", win32: "" } };
++    }
++    try {
++      const dolphinDownloadInfo = await fetchLatestVersion(dolphinType, useBeta);
++      await this._updateDolphinFlags(dolphinDownloadInfo, dolphinType);
++      return dolphinDownloadInfo;
++    } catch (err) {
++      log.error(`Failed to fetch latest Dolphin version: ${err}`);
++      this._onOffline(dolphinType);
++      return undefined;
++    }
++  }
++
+   // Run after fetchLatestVersion to update the necessary flags
+   private async _updateDolphinFlags(downloadInfo: DolphinVersionResponse, dolphinType: DolphinLaunchType) {
+     const isBeta = (downloadInfo.version as string).includes("-beta");
+diff --git a/src/main/setup.ts b/src/main/setup.ts
+index e678a9f..dfddb68 100644
+--- a/src/main/setup.ts
++++ b/src/main/setup.ts
+@@ -155,6 +155,10 @@ export default function setupMainIpc({
+   });
+ 
+   ipc_checkForUpdate.main!.handle(async () => {
++    // Set when the launcher is updated by a package manager instead of electron-updater.
++    if (process.env.SLIPPI_LAUNCHER_DISABLE_UPDATES) {
++      return { updateAvailable: false };
++    }
+     const result = await autoUpdater.checkForUpdatesAndNotify();
+     return { updateAvailable: result != null };
+   });

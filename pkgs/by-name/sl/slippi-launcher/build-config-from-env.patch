@@ -1,0 +1,25 @@
+diff --git a/.erb/configs/webpack.config.base.ts b/.erb/configs/webpack.config.base.ts
+--- a/.erb/configs/webpack.config.base.ts
++++ b/.erb/configs/webpack.config.base.ts
+@@ -73,6 +73,21 @@
+       DEBUG_REPLAY_DATABASE: null,
+     }),
+ 
++    // Build-time configuration, normally supplied via .env. Listed without
++    // defaults so the build fails if any of them are missing.
++    new webpack.EnvironmentPlugin([
++      "FIREBASE_API_KEY",
++      "FIREBASE_AUTH_DOMAIN",
++      "FIREBASE_DATABASE_URL",
++      "FIREBASE_PROJECT_ID",
++      "FIREBASE_STORAGE_BUCKET",
++      "FIREBASE_MESSAGING_SENDER_ID",
++      "FIREBASE_APP_ID",
++      "FIREBASE_MEASUREMENT_ID",
++      "SLIPPI_WS_SERVER",
++      "SLIPPI_GRAPHQL_ENDPOINT",
++    ]),
++
+     new webpack.DefinePlugin({
+       __VERSION__: JSON.stringify(pkg.version),
+       __DATE__: JSON.stringify(buildDate),
