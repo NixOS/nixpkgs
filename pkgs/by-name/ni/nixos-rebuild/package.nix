@@ -12,9 +12,6 @@
   # passthru.tests
   nixosTests,
 }:
-let
-  executable = "nixos-rebuild";
-in
 python3Packages.buildPythonApplication rec {
   pname = "nixos-rebuild";
   version = lib.trivial.release;
@@ -38,15 +35,14 @@ python3Packages.buildPythonApplication rec {
 
   postPatch = ''
     substituteInPlace nixos_rebuild/constants.py \
-      --subst-var-by executable ${executable} \
       --subst-var-by withShellFiles ${lib.boolToString withShellFiles}
   '';
 
   postInstall = lib.optionalString withShellFiles ''
-    scdoc < ${./nixos-rebuild.8.scd} > ${executable}.8
-    installManPage ${executable}.8
+    scdoc < ${./nixos-rebuild.8.scd} > nixos-rebuild.8
+    installManPage nixos-rebuild.8
 
-    installShellCompletion --cmd ${executable} \
+    installShellCompletion --cmd nixos-rebuild \
       --bash <(shtab --shell bash nixos_rebuild.get_main_parser) \
       --fish <(shtab --shell fish nixos_rebuild.get_main_parser) \
       --zsh <(shtab --shell zsh nixos_rebuild.get_main_parser)
@@ -64,7 +60,7 @@ python3Packages.buildPythonApplication rec {
         ps: with ps; [
           pytest
           # this is to help development (e.g.: better diffs) inside devShell
-          # only, do not use its helpers like `mocker`
+          # only; do not use its helpers like `mocker`
           pytest-mock
           ruff
           ty
@@ -113,6 +109,6 @@ python3Packages.buildPythonApplication rec {
     license = lib.licenses.mit;
     maintainers = [ ];
     teams = [ lib.teams.nixos-rebuild ];
-    mainProgram = executable;
+    mainProgram = "nixos-rebuild";
   };
 }

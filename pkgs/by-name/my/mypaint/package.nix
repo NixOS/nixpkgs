@@ -106,6 +106,10 @@ buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace lib/glib.py gui/device.py gui/inputtestwindow.py \
       --replace-fail .value_name .name
+
+    # SWIG 4.5 no longer provides Python 2 compatibility macros.
+    substituteInPlace lib/tiledsurface.hpp \
+      --replace-fail PyString_FromString PyUnicode_FromString
   '';
 
   nativeBuildInputs = [

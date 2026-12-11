@@ -5,7 +5,7 @@ from subprocess import CalledProcessError, run
 from typing import Final, assert_never
 
 from . import nix, services
-from .constants import EXECUTABLE, WITH_SHELL_FILES
+from .constants import WITH_SHELL_FILES
 from .elevate import NO_ELEVATOR, ElevatorKind
 from .models import Action, BuildAttr, Flake, GroupedNixArgs, Profile
 from .process import Remote
@@ -242,7 +242,7 @@ def parse_args(
 
     if args.help:
         if WITH_SHELL_FILES:
-            r = run(["man", "8", EXECUTABLE], check=False)
+            r = run(["man", "8", "nixos-rebuild"], check=False)
             parser.exit(r.returncode)
         else:
             parser.print_help()

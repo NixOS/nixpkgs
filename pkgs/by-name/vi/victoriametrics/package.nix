@@ -98,6 +98,7 @@ buildGo127Module (finalAttrs: {
       leona
       shawn8901
       ryan4yin
+      zowoq
     ];
     changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v${finalAttrs.version}";
     mainProgram = "victoria-metrics";
