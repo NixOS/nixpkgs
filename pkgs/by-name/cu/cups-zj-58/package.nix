@@ -18,9 +18,13 @@ stdenv.mkDerivation {
     hash = "sha256-4l9NRfp0hiPDC6dtFsq7jLf0Gn9tktGy6oZ4GHxSfbw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    cups # ppdc
   ];
 
   buildInputs = [ cups ];
