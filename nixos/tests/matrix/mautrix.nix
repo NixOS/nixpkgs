@@ -6,6 +6,7 @@ let
   unit = "mautrix-${bridgeType}";
   dataDir = "/var/lib/${unit}";
   rotationEnv = "/run/${unit}-tokens.env";
+  failureEnv = "/run/${unit}-registration-failure.env";
   encryption = {
     allow = false;
     default = false;
@@ -17,6 +18,15 @@ in
   meta.maintainers = pkgs.${unit}.meta.maintainers;
 
   nodes.machine = {
+    # Signal also runs alongside a second bridge to exercise how their
+    # independent Synapse unit definitions compose.
+    imports = lib.optional (bridgeType == "signal") {
+      services.mautrix-whatsapp = {
+        enable = true;
+        settings.bridge.permissions."@alice:homeserver" = "user";
+      };
+    };
+
     services.matrix-synapse = {
       enable = true;
       settings = {
@@ -55,9 +65,17 @@ in
           TGCFG_APPSERVICE__PORT_FILE=${pkgs.writeText "mautrix-test-port" "29317\n"}
         '')
       ]
-      ++ lib.optional (bridgeType == "whatsapp") rotationEnv;
+      ++ lib.optional (bridgeType == "whatsapp") rotationEnv
+      ++ [ failureEnv ];
       settings = {
         inherit encryption;
+        logging.writers = [
+          {
+            type = "stdout";
+            format = "$FAILURE_SECRET";
+            time_format = " ";
+          }
+        ];
         appservice.as_token = lib.mkIf (bridgeType == "whatsapp") "$AS_TOKEN";
         appservice.hs_token = lib.mkIf (bridgeType == "whatsapp") "$HS_TOKEN";
         env_config_prefix = lib.mkIf (bridgeType == "telegram") "TGCFG_";
@@ -114,7 +132,10 @@ in
           AS_TOKEN=
           HS_TOKEN=
         ''
-      );
+      )
+      ++ [
+        "f ${failureEnv} 0600 root root - FAILURE_SECRET=pretty-colored"
+      ];
 
     environment.systemPackages = [
       pkgs.curl
@@ -132,6 +153,7 @@ in
         else
           toString nodes.machine.services.${unit}.settings.appservice.port;
       registrationFile = nodes.machine.services.${unit}.registrationFile;
+      whatsappRegistration = nodes.machine.services.mautrix-whatsapp.registrationFile;
     in
     ''
       import json
@@ -176,6 +198,7 @@ in
 
       with subtest("systemd sandboxing"):
           assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}-registration.service").strip() == "yes"
+          machine.succeed("systemctl cat ${unit}-registration.service | grep -q '^PrivateUsers=full$'")
           assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}.service").strip() == "no"
           registration_hardening = machine.succeed(
               "systemctl show ${unit}-registration.service -p CapabilityBoundingSet -p ProtectProc "
@@ -315,5 +338,48 @@ in
           # A migrated DB with the old config archived starts normally.
           machine.succeed("mv ${dataDir}/config.json /root/ && systemctl start ${unit}.service")
           ping_bridge()
+    ''
+    + ''
+
+      with subtest("a missing first registration fails cleanly"):
+          machine.succeed("systemctl stop ${unit}.service")
+          machine.succeed("systemctl stop matrix-synapse.service")
+          machine.succeed("rm ${registrationFile}")
+          machine.succeed("printf 'UNRELATED=1\\n' > ${failureEnv}")
+          machine.fail("systemctl restart ${unit}-registration.service")
+          machine.fail("test -e ${registrationFile}")
+          machine.succeed("systemctl start matrix-synapse.service")
+          machine.fail("systemctl is-active --quiet matrix-synapse.service")
+          assert machine.succeed("systemctl show -p Result --value matrix-synapse.service").strip() == "exec-condition"
+          machine.succeed(
+              "journalctl -u matrix-synapse.service --no-pager -n 50 "
+              "| grep -Fq 'Mautrix registration file ${registrationFile} is missing, empty, or unreadable.'"
+          )
+          machine.succeed("printf 'FAILURE_SECRET=pretty-colored\\n' > ${failureEnv}")
+          machine.succeed("systemctl restart ${unit}-registration.service")
+          machine.succeed("systemctl start matrix-synapse.service")
+          machine.succeed("systemctl start ${unit}.service")
+          as_token = config_value(".appservice.as_token")
+          ping_bridge()
+    ''
+    + lib.optionalString (bridgeType == "signal") ''
+
+      with subtest("Synapse checks registrations from both bridge modules"):
+          machine.succeed("systemctl stop matrix-synapse.service")
+          machine.succeed("mv ${whatsappRegistration} ${whatsappRegistration}.bak")
+          machine.succeed("systemctl start matrix-synapse.service")
+          assert machine.succeed("systemctl show -p Result --value matrix-synapse.service").strip() == "exec-condition"
+          machine.succeed(
+              "journalctl -u matrix-synapse.service --no-pager -n 50 "
+              "| grep -Fq 'Mautrix registration file ${whatsappRegistration} is missing, empty, or unreadable.'"
+          )
+          machine.succeed("mv ${whatsappRegistration}.bak ${whatsappRegistration}")
+          machine.succeed("systemctl start matrix-synapse.service")
+          ping_bridge()
+          whatsapp_token = machine.succeed("yq -r .as_token ${whatsappRegistration}").strip()
+          machine.wait_until_succeeds(api_command(
+              "POST", "v1/appservice/whatsapp/ping?user_id=" + quote("@whatsappbot:homeserver", safe=""),
+              {}, whatsapp_token,
+          ))
     '';
 }

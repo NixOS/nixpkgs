@@ -557,6 +557,7 @@ let
             Type = "oneshot";
             RemainAfterExit = true;
             PrivateNetwork = true;
+            PrivateUsers = "full";
             ExecStart = lib.escapeShellArgs [
               (lib.getExe generateRegistration)
               configFile
@@ -640,6 +641,17 @@ let
             matrix-synapse = lib.mkIf (registered != [ ]) {
               wants = map (b: b.registrationUnit) registered;
               after = map (b: b.registrationUnit) registered;
+              # Each bridge module contributes its own condition.
+              serviceConfig.ExecCondition = [
+                (pkgs.writeShellScript "mautrix-check-registrations" ''
+                  for registration in ${lib.escapeShellArgs (map (b: b.registrationFile) registered)}; do
+                    if [ ! -r "$registration" ] || [ ! -s "$registration" ]; then
+                      printf 'Mautrix registration file %s is missing, empty, or unreadable. Check the corresponding registration service before starting Synapse.\n' "$registration" >&2
+                      exit 1
+                    fi
+                  done
+                '')
+              ];
             };
           }
         ]
