@@ -53,6 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/koverstreet/bcachefs-tools/commit/81ccf018e0d863447d43362e63a9be96eff081a3.diff";
       hash = "sha256-82/jWfLM0weBExWD9gcM9lMbMJ3gtkitBkcN20zlRrc=";
     })
+    # Fix build on riscv64
+    (fetchpatch {
+      url = "https://github.com/koverstreet/bcachefs-tools/commit/d19234c43081b1a2fa6d3a730d378645dff65b8d.diff";
+      hash = "sha256-n/ywzcV0JQiYiGvyynMXVn5p/u34yoHPY4iS5M0g35M=";
+    })
   ];
 
   cargoDeps = rustPlatform.fetchCargoVendor {

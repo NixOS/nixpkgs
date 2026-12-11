@@ -15,7 +15,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohpprinter";
-  version = "3.7.1";
+  version = "3.9.0";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
     owner = "chemelli74";
     repo = "aiohpprinter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w3OHqXU3qT8qfOgTj9QNrnHAIJ7r20XmCYAm2sGuPk0=";
+    hash = "sha256-Gyp52L7R04Av9qLmqC8w6gaT8SiVOhpk7bn59NCcNkg=";
   };
 
   postPatch = ''

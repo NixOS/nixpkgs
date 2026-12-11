@@ -16,7 +16,6 @@
   libxml2,
   libyaml,
   libffi,
-  llvmPackages_19,
   llvmPackages_20,
   llvmPackages_21,
   llvmPackages_22,
@@ -300,22 +299,6 @@ rec {
       aarch64-darwin = "sha256-5kkObQl0VIO6zqQ8TYl0JzYyUmwfmPE9targpfwseSQ=";
       aarch64-linux = "sha256-AzFz+nrU/HJmCL1hbCKXf5ej/uypqV1GJPVLQ4J3778=";
     };
-  };
-
-  crystal_1_14 = generic {
-    version = "1.14.1";
-    sha256 = "sha256-cQWK92BfksOW8GmoXn4BmPGJ7CLyLAeKccOffQMh5UU=";
-    binary = binaryCrystal_1_10;
-    llvmPackages = llvmPackages_19;
-    doCheck = false; # Some compiler spec problems on x86-64_linux with the .0 release
-  };
-
-  crystal_1_15 = generic {
-    version = "1.15.1";
-    sha256 = "sha256-L/Q8yZdDq/wn4kJ+zpLfi4pxznAtgjxTCbLnEiCC2K0=";
-    binary = binaryCrystal_1_10;
-    llvmPackages = llvmPackages_19;
-    doCheck = false;
   };
 
   crystal_1_16 = generic {

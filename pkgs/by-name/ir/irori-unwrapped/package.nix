@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   aria2,
+  aurelia,
   bubblewrap,
   cabextract,
   cacert,
@@ -127,6 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         lib.makeBinPath (
           [
             aria2 # BitTorrent downloads
+            aurelia # Steam installs and Workshop, opt-in
             bubblewrap # per-game sandbox
             cabextract # winetricks
             curl # winetricks

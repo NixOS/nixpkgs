@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   # If jdk is null, require JAVA_HOME in runtime environment, else store
   # JAVA_HOME=${jdk.home} into grails.
@@ -32,7 +33,13 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-BM3fxmf86o+Ob63bE9aSCBh2MlkIS4AsYj7CZr/PVWU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ unzip ];
+
+  # Shebang of grails
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 
