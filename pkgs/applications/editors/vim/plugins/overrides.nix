@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  config,
   # nixpkgs functions
   buildGoModule,
   callPackage,
@@ -941,10 +940,6 @@ assertNoAdditions {
   codesettings-nvim = super.codesettings-nvim.overrideAttrs {
     # This module is a build CLI and should not be `require`d directly!
     nvimSkipModules = [ "codesettings.build.cli" ];
-  };
-
-  codewindow-nvim = super.codewindow-nvim.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
   };
 
   colorful-menu-nvim = super.colorful-menu-nvim.overrideAttrs {
@@ -1972,10 +1967,6 @@ assertNoAdditions {
     };
   });
 
-  iswap-nvim = super.iswap-nvim.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   jdaddy-vim = super.jdaddy-vim.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.vim;
@@ -2185,13 +2176,6 @@ assertNoAdditions {
   lean-nvim = super.lean-nvim.overrideAttrs {
     dependencies = with self; [
       plenary-nvim
-    ];
-  };
-
-  leap-ast-nvim = super.leap-ast-nvim.overrideAttrs {
-    dependencies = with self; [
-      leap-nvim
-      nvim-treesitter-legacy
     ];
   };
 
@@ -2531,10 +2515,6 @@ assertNoAdditions {
         node $out/app/index.js --version
       '';
     };
-
-  markid = super.markid.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
 
   mason-lspconfig-nvim = super.mason-lspconfig-nvim.overrideAttrs {
     dependencies = with self; [
@@ -3209,7 +3189,7 @@ assertNoAdditions {
       notmuch
     ];
 
-    # NOTE: for best user experience, consider installing optional handlers to display attachements within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
+    # NOTE: for best user experience, consider installing optional handlers to display attachments within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
     # See https://github.com/yousefakbar/notmuch.nvim/blob/v0.4.0/lua/notmuch/handlers.lua for supported handlers.
     runtimeDeps = [
       file
@@ -3251,7 +3231,7 @@ assertNoAdditions {
       nvim-cmp
       nvim-lspconfig
       telescope-nvim
-      nvim-treesitter-legacy
+      nvim-treesitter
       nvchad-ui
     ];
     nvimSkipModules = [
@@ -3293,7 +3273,7 @@ assertNoAdditions {
 
   nvim-biscuits = super.nvim-biscuits.overrideAttrs {
     dependencies = with self; [
-      nvim-treesitter-legacy
+      nvim-treesitter
       plenary-nvim
     ];
   };
@@ -3375,13 +3355,6 @@ assertNoAdditions {
   nvim-dap-vscode-js = super.nvim-dap-vscode-js.overrideAttrs {
     dependencies = [ self.nvim-dap ];
   };
-
-  nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs (old: {
-    dependencies = [ self.nvim-treesitter-legacy ];
-    meta = old.meta // {
-      license = lib.licenses.vim;
-    };
-  });
 
   nvim-fzf-commands = super.nvim-fzf-commands.overrideAttrs {
     dependencies = [ self.nvim-fzf ];
@@ -3628,44 +3601,8 @@ assertNoAdditions {
     callPackage ./nvim-treesitter/overrides.nix { } self super
   );
 
-  # TODO: raise warning at 26.05; drop at 26.11
-  nvim-treesitter-legacy =
-    let
-      drv = super.nvim-treesitter-legacy.overrideAttrs (
-        callPackage ./nvim-treesitter-legacy/overrides.nix { } self super
-      );
-    in
-    if config.allowAliases then
-      lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv
-    else
-      drv;
-
-  nvim-treesitter-pairs = super.nvim-treesitter-pairs.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-pyfold = super.nvim-treesitter-pyfold.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-refactor = super.nvim-treesitter-refactor.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-sexp = super.nvim-treesitter-sexp.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   nvim-treesitter-textobjects = super.nvim-treesitter-textobjects.overrideAttrs {
     dependencies = [ self.nvim-treesitter ];
-  };
-
-  nvim-treesitter-textobjects-legacy = super.nvim-treesitter-textobjects-legacy.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-textsubjects = super.nvim-treesitter-textsubjects.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
   };
 
   nvim-ufo = super.nvim-ufo.overrideAttrs {
