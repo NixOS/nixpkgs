@@ -1,0 +1,36 @@
+diff --git a/Source/Core/Common/FileUtil.cpp b/Source/Core/Common/FileUtil.cpp
+index 10abba8..dc21c64 100644
+--- a/Source/Core/Common/FileUtil.cpp
++++ b/Source/Core/Common/FileUtil.cpp
+@@ -863,30 +863,21 @@ static std::string CreateSysDirectoryPath()
+ #endif
+ 
+ #if defined(__APPLE__)
+   const std::string sys_directory = GetBundleDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
+ #elif defined(_WIN32) || defined(LINUX_LOCAL_DEV)
+   const std::string sys_directory = GetExeDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
+ #elif defined ANDROID
+   const std::string sys_directory = s_android_sys_directory + DIR_SEP;
+   ASSERT_MSG(COMMON, !s_android_sys_directory.empty(), "Sys directory has not been set");
+ #else
+-  const char* home = getenv("HOME");
+-  if (!home)
+-    home = getenv("PWD");
+-  if (!home)
+-    home = "";
+-  std::string home_path = std::string(home) + DIR_SEP;
+-  const char* config_home = getenv("XDG_CONFIG_HOME");
+-  const std::string sys_directory =
+-      std::string(config_home && config_home[0] == '/' ? config_home : (home_path + ".config")) +
+-      DIR_SEP DOLPHIN_DATA_DIR DIR_SEP "Sys" DIR_SEP;
++  const std::string sys_directory = SYSDATA_DIR DIR_SEP;
+ #endif
+ 
+   INFO_LOG_FMT(COMMON, "CreateSysDirectoryPath: Setting to {}", sys_directory);
+   return sys_directory;
+ }
+ 
+ const std::string& GetSysDirectory()
+ {
+   static const std::string sys_directory = CreateSysDirectoryPath();
+   return sys_directory;
