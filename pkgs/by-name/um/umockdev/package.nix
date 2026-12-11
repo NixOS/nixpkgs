@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   docbook-xsl-nons,
   fetchurl,
   glib,
@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/umockdev-wrapper
     glib
     systemdMinimal
     libpcap
@@ -79,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   mesonFlags = [
     "-Dgtk_doc=true"
