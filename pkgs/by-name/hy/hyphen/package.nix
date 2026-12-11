@@ -15,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
     perl
   ];
 
+  buildInputs = [
+    perl # Shebangs of bin/substrings.pl
+  ];
+
   strictDeps = true;
 
   src = fetchFromGitHub {
