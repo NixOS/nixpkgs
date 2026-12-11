@@ -519,7 +519,12 @@ with self;
     version = "0.17.1";
     hash = "sha256-xJoBW6TBBnzR5n38E5LHBFYO2CRIsME7OTdEZKn8EqU=";
     meta.description = "Unix-specific portions of Core";
-    buildInputs = [ jst-config ];
+    # Providing bash here also lets patchShebangs fix the shebangs of
+    # bin/corebuild and bin/coretop.
+    buildInputs = [
+      jst-config
+      bash
+    ];
     propagatedBuildInputs = [
       core_kernel
       expect_test_helpers_core
