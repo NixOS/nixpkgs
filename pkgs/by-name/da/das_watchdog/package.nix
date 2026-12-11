@@ -4,7 +4,6 @@
   fetchFromGitHub,
   libgtop,
   xmessage,
-  which,
   pkg-config,
 }:
 
@@ -19,11 +18,18 @@ stdenv.mkDerivation {
     sha256 = "sha256-eacUn/gYCEHtHdQf3lBPYvY3kfN3Bik7AolAPpbbwQs=";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail 'which xmessage' 'echo ${lib.getExe xmessage}'
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libgtop
     xmessage
-    which
   ];
 
   installPhase = ''
