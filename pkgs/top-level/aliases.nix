@@ -2483,6 +2483,8 @@ mapAliases {
   remodel = throw "'remodel' has been removed because it was unmaintained upstream, deprecated in favor of 'lune'"; # Added 2026-05-08
   remotebox = throw "remotebox has been removed because it was unmaintained and broken for a long time"; # Added 2025-09-11
   renderizer = throw "'renderizer' has been removed as its upstream repository was deleted."; # Added 2026-09-04
+  renode-bin = warnAlias "'renode-bin' has been removed in favor of 'renode', which is built from source" renode; # Added 2026-12-10
+  renode-unstable-bin = warnAlias "'renode-unstable-bin' has been removed in favor of 'renode-unstable', which is built from source" renode-unstable; # Added 2026-12-10
   rep-gtk = throw "'rep-gtk' has been removed because it depended on the deprecated GTK2 engine."; # Added 2026-08-03
   resp-app = throw "'resp-app' has been replaced by 'redisinsight'"; # Added 2025-12-17
   responsively-app = throw "'responsively-app' has been removed due to lack of maintenance upstream."; # Added 2025-06-25
