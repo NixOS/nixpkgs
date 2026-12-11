@@ -71,9 +71,9 @@
   },
   "aks-preview": {
     "pname": "aks-preview",
-    "version": "22.0.0b10",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-22.0.0b10-py2.py3-none-any.whl",
-    "hash": "sha256-brZJxSpRcAJdYT0SFty7kcVv074WwzLc8vhFPZapugc=",
+    "version": "22.0.0b17",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-22.0.0b17-py2.py3-none-any.whl",
+    "hash": "sha256-RvaGqu+PDDY3SCzk5WvF+8Dhu07j8k1kcjU6sAJ3mU0=",
     "description": "Provides a preview for upcoming AKS features"
   },
   "alb": {
