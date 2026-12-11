@@ -2,10 +2,12 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   callPackage,
   fetchFromGitHub,
   ncurses,
   nix-update-script,
+  perl,
   readline,
   testers,
   validatePkgConfig,
@@ -41,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # Shebangs of bin/affixcompress, bin/makealias, bin/wordforms and
+    # bin/wordlist2hunspell
+    bashNonInteractive
+    perl # Shebang of bin/ispellaff2myspell
     ncurses
     readline
   ];
