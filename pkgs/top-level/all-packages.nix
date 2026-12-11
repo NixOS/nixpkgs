@@ -2817,8 +2817,6 @@ with pkgs;
   corretto25 = javaPackages.compiler.corretto25;
 
   inherit (callPackage ../development/compilers/crystal { })
-    crystal_1_14
-    crystal_1_15
     crystal_1_16
     crystal_1_17
     crystal_1_18
