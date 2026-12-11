@@ -9,6 +9,7 @@
   util-linux,
   coreutils,
   bash,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -53,7 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
       }
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of lib/udev/usb_modeswitch
     libusb1
     tcl
   ];
