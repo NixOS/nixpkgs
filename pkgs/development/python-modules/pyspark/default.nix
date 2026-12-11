@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   fetchPypi,
 
@@ -47,6 +48,9 @@ buildPythonPackage (finalAttrs: {
         --replace 'export PYTHONPATH="''${SPARK_HOME}/python/:$PYTHONPATH"' \
                   'export PYTHONPATH="''${SPARK_HOME}/..:''${SPARK_HOME}/python/:$PYTHONPATH"'
   '';
+
+  # Shebangs of bin/beeline, bin/pyspark, bin/spark-* and bin/load-spark-env.sh
+  buildInputs = [ bashNonInteractive ];
 
   dependencies = [ py4j ];
 
