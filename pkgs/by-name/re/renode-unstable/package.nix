@@ -13,6 +13,7 @@ renode.overrideAttrs (
   finalAttrs: old: {
     pname = "renode-unstable";
     version = "1.17.1-unstable-2026-12-23";
+    pos = __curPos;
 
     src = fetchFromGitHub {
       owner = "renode";
