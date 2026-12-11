@@ -8365,6 +8365,12 @@
     github = "edoars";
     githubId = 44139791;
   };
+  edouard-lopez = {
+    name = "Édouard Lopez";
+    github = "edouard-lopez";
+    githubId = 1212392;
+    email = "list+nix@edouard-lopez.com";
+  };
   edrex = {
     email = "ericdrex@gmail.com";
     github = "edrex";
