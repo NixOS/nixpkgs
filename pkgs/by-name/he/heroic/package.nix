@@ -25,6 +25,7 @@ steam.buildRuntimeEnv {
       heroic-unwrapped
       pkgs.cabextract
       pkgs.curl
+      pkgs.dpkg
       pkgs.rsync
       pkgs.unzip
       # winetricks and heroic look for `7z`
