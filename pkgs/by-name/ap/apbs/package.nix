@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   blas,
@@ -77,15 +78,19 @@ stdenv.mkDerivation (finalAttrs: {
       --replace '"rU"' '"r"'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
+    python3 # Test runner
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of example scripts
     fetk
     suitesparse
     blas
-    python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libintl
