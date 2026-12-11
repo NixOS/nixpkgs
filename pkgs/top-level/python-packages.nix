@@ -22738,6 +22738,8 @@ self: super: with self; {
 
   velbus-aio = callPackage ../development/python-modules/velbus-aio { };
 
+  venngram = callPackage ../development/python-modules/venngram { };
+
   venstarcolortouch = callPackage ../development/python-modules/venstarcolortouch { };
 
   venusian = callPackage ../development/python-modules/venusian { };
