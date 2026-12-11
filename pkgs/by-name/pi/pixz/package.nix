@@ -19,14 +19,17 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "pixz";
   version = "1.0.7";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    asciidoc
   ];
   buildInputs = [
     libtool
-    asciidoc
     libxslt
     libxml2
     docbook_xml_dtd_45
