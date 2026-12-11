@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   ant,
+  bashNonInteractive,
   jdk,
   jre,
   xmlstarlet,
@@ -67,12 +68,18 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail "public class MiscUtilitiesTest" "@org.junit.Ignore public class MiscUtilitiesTest"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     ant
     jdk
     makeWrapper
     stripJavaArchivesHook
   ];
+
+  # Shebang of jedit
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild
