@@ -470,9 +470,9 @@
   },
   "durabletask": {
     "pname": "durabletask",
-    "version": "1.0.0b8",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/durabletask-1.0.0b8-py3-none-any.whl",
-    "hash": "sha256-ntQnvbQ9GemjMaN6Id2MWWqFxdGUXBC2P30E6r7zn38=",
+    "version": "1.0.0b9",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/durabletask-1.0.0b9-py3-none-any.whl",
+    "hash": "sha256-wvnk3Bvsgt26J1FyPIXHo4JW6hOz9RakDxne0y2Y+r0=",
     "description": "Microsoft Azure Command-Line Tools Durabletask Extension"
   },
   "dynatrace": {
