@@ -15,11 +15,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "neo4j";
-  version = "2026.10.2";
+  version = "2026.11.0";
 
   src = fetchurl {
     url = "https://neo4j.com/artifact.php?name=neo4j-community-${finalAttrs.version}-unix.tar.gz";
-    hash = "sha256-/LzO6DIXX9i4c8p9gijb3ky1zOQ/kFODPMdRfcTdbzE=";
+    hash = "sha256-rZuo2qp0JY59fUHg3ILjiOkPgCgp7hxxIb/zcJFBiPs=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
