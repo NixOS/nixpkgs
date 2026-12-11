@@ -22,7 +22,7 @@ let
     automation = getComponentDeps "frontend" ++ getComponentDeps "mobile_app";
     axis = getComponentDeps "deconz";
     backup = getComponentDeps "homeassistant_hardware";
-    bluetooth = [
+    bluetooth = getComponentDeps "switchbot" ++ [
       sensor-state-data
     ];
     braviatv = getComponentDeps "ssdp";
