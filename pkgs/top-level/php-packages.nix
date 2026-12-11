@@ -116,7 +116,7 @@ lib.makeScope pkgs.newScope (
       stdenv.mkDerivation (
         (removeAttrs args [ "name" ])
         // {
-          pos = builtins.unsafeGetAttrPos "name" args;
+          pos = args.pos or builtins.unsafeGetAttrPos "name" args;
           pname = "php-${name}";
           extensionName = extName;
 
