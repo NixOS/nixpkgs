@@ -1035,6 +1035,13 @@
     "hash": "sha256-ZJ8IawIwXRQvLwjqlvUqMioWWm8qlY8yh/U1UJOKuRI=",
     "description": "Microsoft Azure Command-Line Tools Reservation Extension"
   },
+  "resiliency": {
+    "pname": "resiliency",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/resiliency-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-VbmFecpZQlcvkqDIJzND15Dj208AfNi07eK9xpwGd2Y=",
+    "description": "Microsoft Azure Command-Line Tools Resiliency Extension"
+  },
   "resource-graph": {
     "pname": "resource-graph",
     "version": "2.1.1",
