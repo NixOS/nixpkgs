@@ -1100,9 +1100,9 @@
   },
   "servicegroup": {
     "pname": "servicegroup",
-    "version": "1.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/servicegroup-1.0.0b1-py3-none-any.whl",
-    "hash": "sha256-6vOfQdjX+/4Sba1qswxVcDBy+xLCgNOEG01wLL10GvQ=",
+    "version": "2.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/servicegroup-2.0.0b1-py3-none-any.whl",
+    "hash": "sha256-wPpbRNRer0yjNZwyhNLhUe0j2rwRw2LRKnRLqvPzlD4=",
     "description": "Microsoft Azure Command-Line Tools ServiceGroup Extension"
   },
   "sftp": {
