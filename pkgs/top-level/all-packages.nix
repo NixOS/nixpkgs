@@ -7035,7 +7035,7 @@ with pkgs;
 
   zabbix74 = recurseIntoAttrs (zabbixFor "v74");
   zabbix70 = recurseIntoAttrs (zabbixFor "v70");
-  zabbix60 = recurseIntoAttrs (zabbixFor "v60");
+  zabbix60 = lib.warn "Zabbix 6.0 will be deprecated on February 28, 2027. Please upgrade: https://www.zabbix.com/documentation/current/en/manual/installation/upgrade" (recurseIntoAttrs (zabbixFor "v60"));
 
   zabbix = zabbix74;
 
