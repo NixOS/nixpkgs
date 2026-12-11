@@ -10994,6 +10994,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  namu-nvim = buildVimPlugin {
+    pname = "namu.nvim";
+    version = "0.8.0";
+    src = fetchFromGitHub {
+      owner = "bassamsdata";
+      repo = "namu.nvim";
+      tag = "v0.8.0";
+      hash = "sha256-EnFB35HF/rG1i3faAJmTXxsuORWDQYFJlOXBxUgoznc=";
+    };
+    meta.homepage = "https://github.com/bassamsdata/namu.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   ncm2 = buildVimPlugin {
     pname = "ncm2";
     version = "0-unstable-2025-06-07";
