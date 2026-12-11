@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     ministream
     fribidi
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     gtk4
