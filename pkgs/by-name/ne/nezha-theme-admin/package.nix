@@ -2,6 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
+  nix-update-script,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -15,12 +16,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-6McHZVGKkBGH0xjS2tUYq2Cd/gHqnmcc+85Uyo2IpO0=";
   };
 
-  # TODO: Remove after upstream fixes resolved missing.
-  postPatch = ''
-    cp ${./package-lock.json} package-lock.json
-  '';
-
-  npmDepsHash = "sha256-mMrm09xZ+UnHvHroHRJrHWzwjkE5NhklLJub04sX8tI=";
+  npmDepsHash = "sha256-vjiE5lSe9CKZEywfYwu70be9U+XP78ENQ+84dJYbKqE=";
   npmFlags = [ "--legacy-peer-deps" ];
   npmPackFlags = [ "--ignore-scripts" ];
   npmBuildScript = "build-ignore-error";
@@ -34,7 +30,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Nezha monitoring admin frontend";
