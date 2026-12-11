@@ -20,6 +20,7 @@
   odbcSupport ? false,
   parallelBuild ? true,
 
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   gawk,
@@ -61,7 +62,6 @@ let
         libGLU
         wxwidgets_3_2
         libx11
-        wrapGAppsHook3
       ];
 
   major = builtins.head (builtins.splitVersion version);
@@ -95,15 +95,22 @@ stdenv.mkDerivation {
     LANG = "C.UTF-8";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     perl
     gnum4
     libxslt
     libxml2
-  ];
+  ]
+  # Wraps the programs with the GSettings and GTK paths of the wx GUI
+  ++ optionals (wxSupport && !stdenv.hostPlatform.isDarwin) [ wrapGAppsHook3 ]
+  # javac builds jinterface
+  ++ optionals javacSupport [ openjdk11 ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of erl, start and the other installed scripts
     ncurses
     openssl
     zlib
@@ -134,6 +141,8 @@ stdenv.mkDerivation {
   ++ optional javacSupport "--with-javac"
   ++ optional odbcSupport "--with-odbc=${unixodbc}"
   ++ optional wxSupport "--enable-wx"
+  # lib/wx/configure looks for wx-config on PATH and only warns when it is missing
+  ++ optional wxSupport "--with-wx-config=${lib.getExe' wxwidgets_3_2 "wx-config"}"
   ++ optional enableSystemd "--enable-systemd"
   ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
 
