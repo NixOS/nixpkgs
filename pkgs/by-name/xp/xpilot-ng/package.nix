@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/xpilot/xpilot_ng/xpilot-ng-${finalAttrs.version}/xpilot-ng-${finalAttrs.version}.tar.gz";
     hash = "sha256-8ocJPHV6cSMgAPIQ7kpO3szJ6K8IF9W+QwhOhK69Rwk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
   buildInputs = [
     libx11
     libsm
@@ -33,6 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
     expat
     zlib
     libxxf86misc
+  ];
+
+  configureFlags = [
+    "ac_cv_path_SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   ];
 
   patches = [
