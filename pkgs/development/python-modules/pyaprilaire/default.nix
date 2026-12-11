@@ -5,6 +5,7 @@
   pytestCheckHook,
   crc,
   setuptools,
+  pythonOlder,
   pytest-asyncio_0,
 }:
 
@@ -12,6 +13,8 @@ buildPythonPackage rec {
   pname = "pyaprilaire";
   version = "0.10.0";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "chamberlain2007";
