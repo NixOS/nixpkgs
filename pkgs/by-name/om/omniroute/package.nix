@@ -20,7 +20,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "omniroute";
-  version = "3.8.54-hotfix.1";
+  version = "3.8.55";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
     owner = "cheaper-inference";
     repo = "OmniRoute";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HQ3T9D36Ln7uhqI+3Ne7ltUzA7SIRAowVg1Nk71Touc=";
+    hash = "sha256-ULyE2q7+6APWARF1CQC5l96l+NwVx0P7mAKI69cR4j0=";
   };
 
   patches = [
@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
   ];
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-d2vCtoU8RF3ctDsE6i3WgJSSVVfkAKNT8xRsrQOQ8A8=";
+  npmDepsHash = "sha256-uJKnbCggiV2EJHNdFLZfVTtlglfmThgSAD/JrmZghBU=";
 
   env = {
     # Prevent onnxruntime-node to download GPU support files

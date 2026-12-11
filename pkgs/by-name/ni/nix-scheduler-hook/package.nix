@@ -66,6 +66,12 @@ clangStdenv.mkDerivation rec {
     cp -r ${restclient-cpp} $sourceRoot/subprojects/restclient-cpp
   '';
 
+  # Slurm 26.11 moved the job exit code into job_exit_rc
+  postPatch = ''
+    substituteInPlace src/slurm-native.cc \
+      --replace-fail "resp->job_array->exit_code" "resp->job_array->job_exit_rc.exit_code"
+  '';
+
   installPhase = ''
     mkdir -p $out/bin
     mv src/nsh $out/bin

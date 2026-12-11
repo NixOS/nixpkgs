@@ -19,18 +19,17 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nextflow";
-  version = "26.10.5";
+  version = "26.10.7";
 
   __structuredAttrs = true;
 
-  # Suggested as an improvement, but currently breaks nix-build -A nextflow.tests
-  # strictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "nextflow-io";
     repo = "nextflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xpDp6SkZTUyDXwWEpMkdWhBMLsDbNtYEXdldqyTT7i8=";
+    hash = "sha256-5Grujc91Q5q2aU9xX0hxQt02d6h4auDq5GS+vEmxR4M=";
   };
 
   buildInputs = [

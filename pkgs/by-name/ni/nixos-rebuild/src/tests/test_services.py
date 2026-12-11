@@ -151,20 +151,16 @@ def test__get_system_attr__build_image(
 @patch("os.execve", autospec=True)
 @patch(get_qualified_name(n.nix.run_wrapper, n.nix), autospec=True)
 @patch(get_qualified_name(s.nix.build), autospec=True)
-def test_reexec(
-    mock_build: Mock,
-    mock_run: Mock,
-    mock_execve: Mock,
-    monkeypatch: MonkeyPatch,
-) -> None:
+def test_reexec(mock_build: Mock, mock_run: Mock, mock_execve: Mock) -> None:
     mock_run.return_value = CompletedProcess([], 0, stdout="")
 
-    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild")
     argv = ["/path/bin/nixos-rebuild", "switch", "--no-flake"]
     args, _ = n.parse_args(argv)
     mock_build.return_value = Path("/path")
 
+    # do not exec if there is no new version
     s.reexec(argv, args, grouped_nix_args)
+
     assert mock_build.mock_calls == [
         call(
             s.NIXOS_REBUILD_ATTR,
@@ -172,24 +168,25 @@ def test_reexec(
             {"build": True, "no_out_link": True},
         )
     ]
-    # do not exec if there is no new version
     mock_execve.assert_not_called()
 
+    # exec in the new version successfully
     mock_build.return_value = Path("/path/new")
 
     s.reexec(argv, args, grouped_nix_args)
-    # exec in the new version successfully
+
     mock_execve.assert_called_once_with(
         Path("/path/new/bin/nixos-rebuild"),
         ["/path/bin/nixos-rebuild", "switch", "--no-flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
+    # exec in the previous version if the new version fails
     mock_execve.reset_mock()
     mock_execve.side_effect = [OSError("BOOM"), None]
 
     s.reexec(argv, args, grouped_nix_args)
-    # exec in the previous version if the new version fails
+
     mock_execve.assert_any_call(
         Path("/path/bin/nixos-rebuild"),
         ["/path/bin/nixos-rebuild", "switch", "--no-flake"],
@@ -200,38 +197,36 @@ def test_reexec(
 @patch.dict(os.environ, {}, clear=True)
 @patch("os.execve", autospec=True)
 @patch(get_qualified_name(s.nix.build_flake), autospec=True)
-def test_reexec_flake(
-    mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch
-) -> None:
-    monkeypatch.setattr(s, "EXECUTABLE", "nixos-rebuild")
+def test_reexec_flake(mock_build: Mock, mock_execve: Mock) -> None:
     argv = ["/path/bin/nixos-rebuild", "switch", "--flake"]
     args, _ = n.parse_args(argv)
     mock_build.return_value = Path("/path")
 
+    # do not exec if there is no new version
     s.reexec(argv, args, grouped_nix_args)
     mock_build.assert_called_once_with(
         s.NIXOS_REBUILD_ATTR,
         n.models.Flake(ANY, ANY),
         {"flake_build": True, "flake_eval": True, "no_link": True},
     )
-    # do not exec if there is no new version
     mock_execve.assert_not_called()
 
+    # exec in the new version successfully
     mock_build.return_value = Path("/path/new")
 
     s.reexec(argv, args, grouped_nix_args)
-    # exec in the new version successfully
+
     mock_execve.assert_called_once_with(
         Path("/path/new/bin/nixos-rebuild"),
         ["/path/bin/nixos-rebuild", "switch", "--flake"],
         {s.NIXOS_REBUILD_REEXEC_ENV: "1"},
     )
 
+    # exec in the previous version if the new version fails
     mock_execve.reset_mock()
     mock_execve.side_effect = [OSError("BOOM"), None]
 
     s.reexec(argv, args, grouped_nix_args)
-    # exec in the previous version if the new version fails
     mock_execve.assert_any_call(
         Path("/path/bin/nixos-rebuild"),
         ["/path/bin/nixos-rebuild", "switch", "--flake"],
