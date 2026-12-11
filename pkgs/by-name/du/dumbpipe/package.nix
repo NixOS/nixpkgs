@@ -2,21 +2,22 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
+  versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dumbpipe";
-  version = "0.39.0";
+  version = "0.40.3";
 
   src = fetchFromGitHub {
     owner = "n0-computer";
     repo = "dumbpipe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AoWWFlMjo1bZUq5RY4gjpEMydULHaCKSSxBh45a7pdI=";
+    hash = "sha256-YeHU9zOJNP/dA9/YACPupUtKf1Am5oLrBldrlCCuE14=";
   };
 
-  cargoHash = "sha256-je2/GjCCDymYGhho6yf7SNQ3YkLCLQ5nEqHPNdDXjbQ=";
+  cargoHash = "sha256-2Mj6ZABF0NaSKb4E4O08tqK4i+JQXJPx0+KFTr95nT8=";
 
   __darwinAllowLocalNetworking = true;
 
@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=connect_tcp_happy"
     "--skip=unix_socket_tests::unix_socket_roundtrip"
   ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru = {
     updateScript = nix-update-script { };
