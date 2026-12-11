@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Ccache with Cloud Storage";
+    description = "Compilation cache with local and cloud storage backends";
     mainProgram = "sccache";
     homepage = "https://github.com/mozilla/sccache";
     changelog = "https://github.com/mozilla/sccache/releases/tag/${finalAttrs.src.tag}";
