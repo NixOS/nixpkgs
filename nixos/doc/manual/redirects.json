@@ -1659,6 +1659,9 @@
   "module-services-mjolnir-matrix-synapse-antispam": [
     "index.html#module-services-mjolnir-matrix-synapse-antispam"
   ],
+  "module-services-mautrix-meta": [
+    "index.html#module-services-mautrix-meta"
+  ],
   "module-services-mautrix-signal": [
     "index.html#module-services-mautrix-signal"
   ],

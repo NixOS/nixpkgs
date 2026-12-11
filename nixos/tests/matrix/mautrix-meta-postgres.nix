@@ -10,7 +10,7 @@ let
 in
 {
   name = "mautrix-meta-postgres";
-  meta.maintainers = pkgs.mautrix-meta.meta.maintainers;
+  meta.maintainers = pkgs.mautrix-meta.meta.maintainers ++ [ pkgs.lib.maintainers.eymeric ];
 
   nodes = {
     server =
@@ -32,8 +32,9 @@ in
         };
 
         systemd.services.mautrix-meta-instagram = {
-          wants = [ "postgres.service" ];
-          after = [ "postgres.service" ];
+          # The test database and its owner are created by the setup unit.
+          requires = [ "postgresql-setup.service" ];
+          after = [ "postgresql-setup.service" ];
         };
 
         services.matrix-synapse = {

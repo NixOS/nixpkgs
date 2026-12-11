@@ -58,9 +58,6 @@ in
                     allow = true;
                     default = true;
                     require = true;
-                    # Retain the legacy migration key: changing it makes existing databases unreadable.
-                    # For new installations, override this with a random key via environmentFiles.
-                    pickle_key = "mautrix.bridge.e2ee";
                     delete_keys = {
                       dont_store_outbound = true;
                       ratchet_on_decrypt = true;
@@ -86,6 +83,10 @@ in
 
                   Secret tokens should be specified using {option}`environmentFiles`
                   instead of this world-readable attribute set.
+                  For a new encrypted instance, supply a random, persistent
+                  `encryption.pickle_key` and back it up with the database.
+                  For an existing instance, reuse its exact key: the old module
+                  defaulted to `mautrix.bridge.e2ee` unless overridden.
                 '';
                 settingsDefaultText = lib.literalMD ''
                   Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
@@ -109,7 +110,9 @@ in
         {
           facebook = {
             enable = true;
+            environmentFiles = [ "/run/secrets/facebook-bridge.env" ];
             settings = {
+              encryption.pickle_key = "$PICKLE_KEY";
               homeserver.domain = "example.com";
               bridge.permissions."@admin:example.com" = "admin";
             };
@@ -117,7 +120,9 @@ in
 
           instagram = {
             enable = true;
+            environmentFiles = [ "/run/secrets/instagram-bridge.env" ];
             settings = {
+              encryption.pickle_key = "$PICKLE_KEY";
               homeserver.domain = "example.com";
               bridge.permissions."@admin:example.com" = "admin";
             };
@@ -125,7 +130,9 @@ in
 
           messenger = {
             enable = true;
+            environmentFiles = [ "/run/secrets/messenger-bridge.env" ];
             settings = {
+              encryption.pickle_key = "$PICKLE_KEY";
               network.mode = "messenger";
               homeserver.domain = "example.com";
               bridge.permissions."@admin:example.com" = "admin";
@@ -146,66 +153,53 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf (enabledInstances != { }) (
-      lib.mkMerge [
-        (common.mkBridgesConfig (
-          lib.mapAttrsToList (
-            name: instanceCfg:
-            instanceBase name
-            // {
-              bridgeCfg = instanceCfg;
-              executable = executableForMode instanceCfg.settings.network.mode;
-              description = "Mautrix-Meta bridge (${name})";
-              optionPath = "services.mautrix-meta.instances.${name}";
-              memoryDenyWriteExecute = true;
-              extraAssertions = [
-                {
-                  assertion = builtins.elem instanceCfg.settings.network.mode [
-                    "facebook"
-                    "facebook-tor"
-                    "messenger"
-                    "instagram"
-                  ];
-                  message = ''
-                    The option `services.mautrix-meta.instances.${name}.settings.network.mode` has to be set
-                    to one of: facebook, facebook-tor, messenger, instagram.
-                  '';
-                }
-                {
-                  assertion = instanceCfg.settings.appservice.id or "" != "";
-                  message = "The option `services.mautrix-meta.instances.${name}.settings.appservice.id` has to be set.";
-                }
-                {
-                  assertion = instanceCfg.settings.appservice.bot.username or "" != "";
-                  message = "The option `services.mautrix-meta.instances.${name}.settings.appservice.bot.username` has to be set.";
-                }
-                {
-                  assertion = !(instanceCfg.settings ? bridge.disable_xma);
-                  message = "services.mautrix-meta.instances.${name}: 'bridge.disable_xma' has been moved to 'network.disable_xma_always'.";
-                }
-                {
-                  assertion = !(instanceCfg.settings ? bridge.displayname_template);
-                  message = "services.mautrix-meta.instances.${name}: 'bridge.displayname_template' has been moved to 'network.displayname_template'.";
-                }
-                {
-                  assertion = !(instanceCfg.settings ? meta);
-                  message = "services.mautrix-meta.instances.${name}: 'meta' has been moved to 'network'.";
-                }
-              ];
-            }
-          ) enabledInstances
-        ))
-        {
-          assertions = [
-            {
-              assertion =
-                lib.length (
-                  lib.unique (lib.mapAttrsToList (_: i: common.resolveDataDir i.dataDir) enabledInstances)
-                ) == lib.length (builtins.attrNames enabledInstances);
-              message = "services.mautrix-meta.instances must have separate data directories.";
-            }
-          ];
-        }
-      ]
+      common.mkBridgesConfig (
+        lib.mapAttrsToList (
+          name: instanceCfg:
+          instanceBase name
+          // {
+            bridgeCfg = instanceCfg;
+            executable = executableForMode instanceCfg.settings.network.mode;
+            description = "Mautrix-Meta bridge (${name})";
+            optionPath = "services.mautrix-meta.instances.${name}";
+            memoryDenyWriteExecute = true;
+            extraAssertions = [
+              {
+                assertion = builtins.elem instanceCfg.settings.network.mode [
+                  "facebook"
+                  "facebook-tor"
+                  "messenger"
+                  "instagram"
+                ];
+                message = ''
+                  The option `services.mautrix-meta.instances.${name}.settings.network.mode` has to be set
+                  to one of: facebook, facebook-tor, messenger, instagram.
+                '';
+              }
+              {
+                assertion = instanceCfg.settings.appservice.id or "" != "";
+                message = "The option `services.mautrix-meta.instances.${name}.settings.appservice.id` has to be set.";
+              }
+              {
+                assertion = instanceCfg.settings.appservice.bot.username or "" != "";
+                message = "The option `services.mautrix-meta.instances.${name}.settings.appservice.bot.username` has to be set.";
+              }
+              {
+                assertion = !(instanceCfg.settings ? bridge.disable_xma);
+                message = "services.mautrix-meta.instances.${name}: 'bridge.disable_xma' has been moved to 'network.disable_xma_always'.";
+              }
+              {
+                assertion = !(instanceCfg.settings ? bridge.displayname_template);
+                message = "services.mautrix-meta.instances.${name}: 'bridge.displayname_template' has been moved to 'network.displayname_template'.";
+              }
+              {
+                assertion = !(instanceCfg.settings ? meta);
+                message = "services.mautrix-meta.instances.${name}: 'meta' has been moved to 'network'.";
+              }
+            ];
+          }
+        ) enabledInstances
+      )
     ))
     {
       services.mautrix-meta.instances =
@@ -243,5 +237,8 @@ in
     }
   ];
 
-  meta.maintainers = [ ];
+  meta = {
+    doc = ./meta.md;
+    maintainers = [ lib.maintainers.eymeric ];
+  };
 }

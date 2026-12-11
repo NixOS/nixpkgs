@@ -12,7 +12,7 @@ state_dir=$PWD
 stage=$(mktemp -d "$state_dir/.stage.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 cd "$stage"
-mautrix-substitute-config "$config_template" config.yaml.tmp
+mautrix-substitute-config "$config_template" config.yaml.tmp "$schema"
 mv config.yaml.tmp config.yaml
 
 # Keep the common secret interface independent of the upstream schema.

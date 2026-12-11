@@ -8,7 +8,7 @@ let
 in
 {
   name = "mautrix-meta-sqlite";
-  meta.maintainers = pkgs.mautrix-meta.meta.maintainers;
+  meta.maintainers = pkgs.mautrix-meta.meta.maintainers ++ [ pkgs.lib.maintainers.eymeric ];
 
   nodes = {
     server =
@@ -50,6 +50,11 @@ in
 
         services.mautrix-meta.instances.facebook = {
           enable = true;
+          environmentFiles = [
+            (pkgs.writeText "facebook-test.env" ''
+              PICKLE_KEY=json::test-only-facebook-key
+            '')
+          ];
 
           settings = {
             homeserver = {
@@ -67,7 +72,8 @@ in
             };
 
             encryption = {
-              allow = false;
+              allow = true;
+              pickle_key = "$PICKLE_KEY";
               default = false;
               require = false;
             };
@@ -251,11 +257,13 @@ in
         assert generated_as_token_facebook == generated_as_token_facebook_registration, f"as_token should be the same in registration ({generated_as_token_facebook_registration}) and configuration ({generated_as_token_facebook}) files"
         assert generated_hs_token_facebook == generated_hs_token_facebook_registration, f"hs_token should be the same in registration ({generated_hs_token_facebook_registration}) and configuration ({generated_hs_token_facebook}) files"
 
+        server.systemctl("restart mautrix-meta-facebook-registration")
         server.systemctl("restart mautrix-meta-facebook")
         server.systemctl("restart mautrix-meta-instagram")
 
         server.wait_for_open_port(8009)
         server.wait_for_open_port(8010)
+        server.succeed(f"""${pkgs.yq}/bin/yq -e '.encryption.pickle_key == "json::test-only-facebook-key"' {config_yaml}""")
 
         new_as_token_facebook = get_as_token_from(config_yaml)
         new_hs_token_facebook = get_hs_token_from(config_yaml)

@@ -390,6 +390,27 @@ let
 
       assertions = [
         {
+          assertion =
+            schema != "bridgev2"
+            || (bridgeCfg.settings.encryption.allow or false) != true
+            || useNativeEnvironment
+            || (
+              builtins.isString bridgeCfg.settings.encryption.pickle_key
+              && !(lib.elem bridgeCfg.settings.encryption.pickle_key [
+                ""
+                "generate"
+              ])
+            );
+          message =
+            "${optionPath}: encrypted bridges require a persistent settings.encryption.pickle_key. Reference a secret from environmentFiles; for an existing database, reuse the original key."
+            +
+              lib.optionalString (registrationName == "meta")
+                " If this instance used the old Meta module default, reuse \"mautrix.bridge.e2ee\" for that existing database only."
+            +
+              lib.optionalString (registrationName == "telegram")
+                " If you migrated from Python, use the key in the configuration written by the intermediate Go release.";
+        }
+        {
           assertion = builtins.match "[a-zA-Z0-9_-]+" unit != null && builtins.stringLength unit <= 31;
           message = "${optionPath}: service/user name '${unit}' must be a valid system user name (at most 31 characters).";
         }
