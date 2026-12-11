@@ -4,6 +4,7 @@
   fetchFromGitLab,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   libcap,
   nix-update-script,
   versionCheckHook,
@@ -22,7 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-um5D6d/fzKynfa1kA/VbdnKvAlZ7jQs+pmOgWQMpwgM=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ autoreconfHook ];
+
+  # Shebang of bin/torsocks
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     # tsocks_libc_accept4 only exists on Linux, use tsocks_libc_accept on other platforms
