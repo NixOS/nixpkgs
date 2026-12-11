@@ -3,6 +3,7 @@
   lib,
   src,
   version,
+  bashNonInteractive,
   bison,
   flex,
   gperf,
@@ -176,15 +177,17 @@ stdenv.mkDerivation {
     wayland-scanner
   ];
 
-  buildInputs =
-    lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
-      at-spi2-core
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
-    ++ lib.optional withGtk3 gtk3
-    ++ lib.optional withLibinput libinput
-    ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
-    ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/qt-cmake, bin/qt-cmake-create, bin/qt-configure-module and libexec/qt-cmake-*
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
+    at-spi2-core
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
+  ++ lib.optional withGtk3 gtk3
+  ++ lib.optional withLibinput libinput
+  ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
+  ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
 
   nativeBuildInputs = [
     bison
