@@ -68,6 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/Kc6dHcjPkqWPBQZXca78bcSANC2BXY+Jcw3/pM4H9M=";
   };
 
+  patches = [
+    ./telegram-desktop-macos-widget-helper.patch
+  ];
+
   cargoRoot = "Telegram/ThirdParty/twidget/rust";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -163,6 +167,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [
+    "TelegramWidgetHelper"
+  ];
 
   passthru = {
     inherit tg_owt;

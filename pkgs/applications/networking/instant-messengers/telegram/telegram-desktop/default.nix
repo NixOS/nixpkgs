@@ -20,7 +20,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
-  inherit (finalAttrs.unwrapped) version meta passthru;
+  inherit (finalAttrs.unwrapped)
+    version
+    meta
+    passthru
+    stripExclude
+    ;
 
   inherit unwrapped;
 
