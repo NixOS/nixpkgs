@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   docbook_xml_dtd_412,
   docbook_xsl,
   perl,
@@ -21,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ZFxBY/QrKlRC7glEGWpB/79Jup0e4RCnS82Ct6lhK4Y=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     docbook_xml_dtd_412
     docbook_xsl
@@ -29,7 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     xmlto
   ];
 
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of cdiff
+    perl # Shebang of colordiff
+  ];
 
   postPatch = ''
     substituteInPlace Makefile \
