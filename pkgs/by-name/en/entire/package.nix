@@ -2,6 +2,7 @@
   lib,
   buildGo127Module,
   fetchFromGitHub,
+  fetchurl,
   installShellFiles,
   git,
   stdenv,
@@ -9,20 +10,37 @@
   nix-update-script,
 }:
 
-buildGo127Module (finalAttrs: {
+let
+  # Entire requires Go 1.27.5 or newer.
+  buildGoModule = buildGo127Module.override (
+    { go, ... }:
+    lib.optionalAttrs (lib.versionOlder go.version "1.27.5") {
+      go = go.overrideAttrs (
+        finalAttrs: _: {
+          version = "1.27.5";
+          src = fetchurl {
+            url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+            hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+          };
+        }
+      );
+    }
+  );
+in
+buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "entire";
-  version = "0.13.6";
+  version = "0.13.7";
 
   src = fetchFromGitHub {
     owner = "entireio";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YISMBcYgKR1AKDUbvSgDPlUz6yJYnSoApS16NdI9PrQ=";
+    hash = "sha256-EkhD+vXPY2zzaBk6DMuhOrT9xSL41egYYHD0XRMMop4=";
   };
 
-  vendorHash = "sha256-cN2Qr6SMR6eUlF108QKQyf7KMMRcxDJSFwATSj9iMUo=";
+  vendorHash = "sha256-3ZK6+QVRwDMqW+0a9YFsxbNDYay3zRJ7o7hXE9MjYgs=";
 
   subPackages = [
     "cmd/entire"
