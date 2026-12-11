@@ -76,44 +76,37 @@ let
     nixosConfig:
     if nixosConfig.services.matrix-synapse.enable then
       let
-        listeners =
-          (nixosConfig.services.matrix-synapse.settings.listeners or [ ])
-          ++ lib.concatMap (w: w.worker_listeners or [ ]) (
-            lib.attrValues (nixosConfig.services.matrix-synapse.workers or { })
-          );
-        clientListener = lib.findFirst (
-          l: (l.port or null) != null && lib.any (r: lib.elem "client" (r.names or [ ])) (l.resources or [ ])
-        ) null listeners;
-        scheme = if clientListener != null && (clientListener.tls or false) then "https" else "http";
-        port = if clientListener != null then clientListener.port else 8008;
-        bindAddresses =
-          if clientListener != null && (clientListener.bind_addresses or null) != null then
-            clientListener.bind_addresses
-          else
-            [ ];
-        host =
-          if lib.elem "127.0.0.1" bindAddresses || lib.elem "0.0.0.0" bindAddresses then
-            "127.0.0.1"
-          else if
-            lib.any (
-              a:
-              lib.elem a [
-                "::1"
-                "::"
-                "[::1]"
-                "[::]"
-              ]
-            ) bindAddresses
-          then
-            "[::1]"
-          else if bindAddresses != [ ] then
-            connectHost (lib.head bindAddresses)
-          else
-            "127.0.0.1";
+        synapse = nixosConfig.services.matrix-synapse;
+        # A worker may serve only some client routes. TLS endpoints need a
+        # certificate name and UNIX sockets generally sit behind a proxy.
+        localUrls = lib.unique (
+          lib.concatMap (
+            l:
+            if
+              l.type != "http"
+              || l.port == null
+              || l.bind_addresses == null
+              || l.tls == true
+              || !lib.any (r: lib.elem "client" r.names) l.resources
+            then
+              [ ]
+            else
+              let
+                hosts = map connectHost l.bind_addresses;
+                host = lib.findFirst (h: lib.elem h hosts) null [
+                  "127.0.0.1"
+                  "[::1]"
+                ];
+              in
+              lib.optional (host != null) "http://${host}:${toString l.port}"
+          ) synapse.settings.listeners
+        );
       in
       {
-        domain = lib.mkDefault nixosConfig.services.matrix-synapse.settings.server_name;
-        address = lib.mkDefault "${scheme}://${host}:${toString port}";
+        domain = lib.mkDefault synapse.settings.server_name;
+      }
+      // lib.optionalAttrs (synapse.workers == { } && lib.length localUrls == 1) {
+        address = lib.mkDefault (lib.head localUrls);
       }
     else
       lib.optionalAttrs nixosConfig.services.matrix-conduit.enable {
@@ -368,7 +361,7 @@ let
           assertion =
             bridgeCfg.settings.homeserver.domain or "" != ""
             && bridgeCfg.settings.homeserver.address or "" != "";
-          message = "${optionPath}.settings.homeserver.{address,domain} must be set.";
+          message = "${optionPath}.settings.homeserver.{address,domain} must be set. For Synapse with workers, TLS, a UNIX socket or multiple local client endpoints, set address to the client API URL.";
         }
         {
           assertion = bridgeCfg.settings.bridge.permissions or { } != { };

@@ -128,6 +128,8 @@ in
           machine.wait_for_unit("${unit}-registration.service")
           machine.wait_for_unit("${unit}.service")
           machine.wait_for_open_port(${appservicePort})
+          listeners = machine.succeed("ss -H -ltn 'sport = :${appservicePort}'").splitlines()
+          assert [line.split()[3] for line in listeners] == ["127.0.0.1:${appservicePort}"]
           as_token = config_value(".appservice.as_token")
           hs_token = config_value(".appservice.hs_token")
           assert as_token and hs_token

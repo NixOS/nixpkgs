@@ -19,7 +19,6 @@ common.mkBridge {
       permissions."*" = "relay";
     };
     appservice = {
-      hostname = "[::]";
       port = 29328;
       id = "signal";
       bot = {
@@ -70,12 +69,13 @@ common.mkBridge {
   '';
   settingsDefaultText = lib.literalMD ''
     Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
-    `[::]:29328` (`http://127.0.0.1:<port>`), stdout logging, and
+    `127.0.0.1:29328`, stdout logging, and
     `bridge.permissions."*" = "relay"`.
   '';
   meta = {
     doc = ./signal.md;
     maintainers = with lib.maintainers; [
+      eymeric
       pentane
       frederictobiasc
     ];
