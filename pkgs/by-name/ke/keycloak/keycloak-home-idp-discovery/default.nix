@@ -15,7 +15,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-EshNZ7COraluW7zyj6BB0yo390ms2nBbB7mCnKcOPtw=";
   };
 
-  mvnHash = "sha256-UcLHMd/AieezdJewXXMsd4ToZaNncHoeCt5ZU3BzF7w=";
+  mvnHash = "sha256-lQCR06gYKHmKJ76h77ZAF0DQvdnNyQgRs6Og+R8myhA=";
 
   # e2e tests need docker (testcontainers/selenium)
   mvnParameters = "-DskipTests";

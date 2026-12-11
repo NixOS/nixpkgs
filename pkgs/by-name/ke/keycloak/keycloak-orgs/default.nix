@@ -15,7 +15,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-/JYoZG7YZUCLi+ZTyRC0dtWt4EtfbqO4gTup/vXZphA=";
   };
 
-  mvnHash = "sha256-tNEH593YoDR7ZY6DPOIFFzTeY/hCXEzluv3ejle8VRw=";
+  mvnHash = "sha256-MkWeN4hdies6Vps4Zz6XIvBu3QouEQgKzdbSQV+0LXU=";
 
   # no .git present, so give buildnumber a fallback and skip the spotless check
   mvnParameters = "-Dmaven.buildNumber.revisionOnScmFailure=v${finalAttrs.version} -DskipTests -Dspotless.check.skip=true";

@@ -17,7 +17,7 @@ maven.buildMavenPackage rec {
     hash = "sha256-XrlZQf2BamYw8u1S2qQ6jV9mgyCEjBxKqPZCXMJzXmc=";
   };
 
-  mvnHash = "sha256-H2W0+2mcxmf27apiyXFBxCt/p3t9eG0U276hxvTWwFs=";
+  mvnHash = "sha256-AFzLwsn9B/Ebjs7VWfjo5OC8jlTF0PmnYei4b+feGtk=";
 
   mvnParameters = "package assembly:single -Dmaven.test.skip=true";
 

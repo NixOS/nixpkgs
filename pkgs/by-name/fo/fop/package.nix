@@ -30,7 +30,7 @@ maven.buildMavenPackage (finalAttrs: {
 
   patches = [ ./fix-maven-plugin-versions.patch ];
 
-  mvnHash = "sha256-Mhp9/i80NlaQYcEOOxkOyXUGEsGDnQISyaXg9kfW+Sc=";
+  mvnHash = "sha256-GtagrN/B/SBosg0FPoc3c6q9cjlyZP/1He9H3bsfgfw=";
 
   buildOffline = true;
   doCheck = false;

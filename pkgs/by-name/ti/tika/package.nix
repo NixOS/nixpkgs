@@ -17,9 +17,9 @@
 
 let
   mvnDepsHashes = {
-    "x86_64-linux" = "sha256-ZlGOxVXU63AKzfWeOLGPa2l8v+Rv8Bzr4H/Er62cxk8=";
-    "aarch64-linux" = "sha256-CrOYBEnp8cVpdF2PrpGQjmdYH8ZKupm9Jf1LVyNoObk=";
-    "aarch64-darwin" = "sha256-zvvko6wSJoc2cgMLl7XVmypq0vVTirrIpJiEdypPlrU=";
+    "x86_64-linux" = "sha256-XA5/pHelU4nRxBWKdUTXiYy99xd/M9qOBAHeLR2htpI=";
+    "aarch64-linux" = "sha256-9/uwrlFgz1aKwzG+YLNF1P7b02T9M/lbpvr6DMr/+6Y=";
+    "aarch64-darwin" = "sha256-oUhrTbMRcZDnFiThoDG0uQa0yoURfxAry+yADkY43o8=";
   };
 
   knownMvnDepsHash =

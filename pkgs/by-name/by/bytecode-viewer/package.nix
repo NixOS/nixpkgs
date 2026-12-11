@@ -37,7 +37,7 @@ maven.buildMavenPackage rec {
     ./make-deterministic.patch
   ];
 
-  mvnHash = "sha256-+WiBXQXHEj64RqMoH6pp8c5dHQYx61W3/BbJdWl+CFI=";
+  mvnHash = "sha256-WIBs8bBL78JKoRlbV/D68/G8ztdBjWWizdC4TbWQgiA=";
 
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
 

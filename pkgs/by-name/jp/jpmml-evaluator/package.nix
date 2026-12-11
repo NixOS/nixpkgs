@@ -37,7 +37,7 @@ maven.buildMavenPackage (finalAttrs: {
         '<guava.version>33.5.0-jre</guava.version>'
   '';
 
-  mvnHash = "sha256-60qxDP2otbUxi0SQH9UxQRxAAK/RbUVgLmbrO/XqSz4=";
+  mvnHash = "sha256-2KKBrMtfQH1TEerBH04QhsOmcc+C/2rG9fgYN4LyozQ=";
 
   nativeBuildInputs = [
     makeBinaryWrapper

@@ -27,7 +27,7 @@ maven.buildMavenPackage rec {
 
   mvnJdk = jdk;
   mvnParameters = "-Dmaven.test.skip=true";
-  mvnHash = "sha256-ktG/y+m63Yb75X1RlOt1WjmyyWlu88YGta5cdUtNvIE=";
+  mvnHash = "sha256-1/xjSNZf/UVjJc35MClOMxYOhA46SDXecsplMlOX+kw=";
 
   env = {
     APP_VERSION = version;

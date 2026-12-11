@@ -47,7 +47,7 @@ maven.buildMavenPackage (finalAttrs: {
   };
 
   mvnParameters = "assembly:single";
-  mvnHash = "sha256-Zkw9kHMe2VNyHW/X6Xy0qvlibKPTV7pArA5M1YgnVLA=";
+  mvnHash = "sha256-aZwhtfwrEdtD81W8m06q9mDpSi6Cw/q/InqK3IA6yLo=";
 
   # UI tests need AWT, missing from maven's default jdk_headless
   mvnJdk = jdk;

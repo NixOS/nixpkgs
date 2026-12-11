@@ -52,7 +52,7 @@ let
       })
     ];
 
-    mvnHash = "sha256-Ww7ir2YSARXAWiHzW+UZttjeMylCILkhLFFAwuhjB00=";
+    mvnHash = "sha256-saIG0mYUubDXCftEJuHgU7jl6WWcaH6/Sk5ja3uX9LY=";
     mvnParameters = "-Duser.home=$TMPDIR";
     doCheck = false;
 

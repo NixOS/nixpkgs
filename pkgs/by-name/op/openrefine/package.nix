@@ -54,7 +54,7 @@ maven.buildMavenPackage rec {
 
   mvnJdk = jdk;
   mvnParameters = "-pl !packaging";
-  mvnHash = "sha256-ub2ETaZ06tflEO1CI1phNydfM9VZrk1iaBB3eqJ62TY=";
+  mvnHash = "sha256-6SXWUC5qzO6rYh6YjongZHzMW6juCzqbJCKsnHECkqk=";
   mvnFetchExtraArgs.env = {
     inherit (env) SOURCE_DATE_EPOCH;
   };

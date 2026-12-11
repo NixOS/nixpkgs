@@ -31,7 +31,7 @@ maven.buildMavenPackage (finalAttrs: {
 
   # need graalvm at build-time for the `native-image` tool
   mvnJdk = graalvmPackages.graalvm-ce;
-  mvnHash = "sha256-HjpNumhGLz83YIzpjkodgtj74FkqLSEPZJ/4qCaMkgw=";
+  mvnHash = "sha256-2RhtK/WzIcKP35B0Wj+6HxGQwuW5yjmqmy/VPXGozHM=";
 
   nativeBuildInputs = [
     graalvmPackages.graalvm-ce

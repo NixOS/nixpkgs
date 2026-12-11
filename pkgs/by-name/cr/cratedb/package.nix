@@ -33,7 +33,7 @@ maven.buildMavenPackage {
     (replaceVars ./fix-poms.patch { inherit jdk; })
   ];
 
-  mvnHash = "sha256-HK0eYYbdaM3ur/oFSaBO9B7+pgcINdkXANwb018gg5M=";
+  mvnHash = "sha256-fYZKKuy4T6tdv3Go6DmpGVOiAmsa3F7qv8S1MdHOqoI=";
   mvnJdk = jdk;
   mvnParameters = "-DskipTests";
 

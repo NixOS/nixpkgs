@@ -23,7 +23,7 @@ maven.buildMavenPackage rec {
     hash = "sha256-HfZSE5scIdzF0rIUaNpo+o2zTQCgEHisLv95pz/kLsU=";
   };
 
-  mvnHash = "sha256-Qo6bww4ZzqmntMQDo2jJGnGZ9pfvjq48Yv7phi3TCCs=";
+  mvnHash = "sha256-zxGkMfMlU+lrJzIcIBFBx9u/TVEeLG8t6wKQTFECLTA=";
   mvnJdk = jdk25;
 
   # date 1980-01-01T00:00:00Z is not within the valid range 1980-01-01T00:00:02Z to 2099-12-31T23:59:59Z

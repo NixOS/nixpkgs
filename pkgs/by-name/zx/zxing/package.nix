@@ -17,7 +17,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-D+ZKfDa406RIaTRhH9yXxgP8EpGe0iQU9CqkOMC4UdE=";
   };
 
-  mvnHash = "sha256-n5Q/EbWlKsKwDkCDrZPlHB8QVWECSPClxevhsZBjNDU=";
+  mvnHash = "sha256-CGwI2edVdDwGTOBNcKowG0hSjmhRaHLVhYKCPrW1Fhs=";
 
   sourceRoot = "${finalAttrs.src.name}/javase";
 

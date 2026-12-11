@@ -37,7 +37,7 @@ maven.buildMavenPackage rec {
 
   patches = [ ./stable-maven-plugins.patch ];
 
-  mvnHash = "sha256-Go5+7AtLkGkrympN6jNkc8zQcktyBhRNaOZpHOSBsgE=";
+  mvnHash = "sha256-Sb0pZ2uWwWoK0n7wisQ+P74aXbSpRyMoTAX8I1KusTQ=";
 
   strictDeps = true;
 

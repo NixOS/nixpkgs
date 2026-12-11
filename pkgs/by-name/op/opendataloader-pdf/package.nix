@@ -22,7 +22,7 @@ maven.buildMavenPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/java";
 
-  mvnHash = "sha256-U3B8KxCna0V/WMbygd0BYoDcMTBhTHvVlDuISUwIdes=";
+  mvnHash = "sha256-l1U0bqvBsdD3WP5RneS4rLCaZ1ESle8OxTn9YMujmL4=";
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
 
   nativeBuildInputs = [
