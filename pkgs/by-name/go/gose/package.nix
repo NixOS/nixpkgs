@@ -38,6 +38,7 @@ buildGoModule {
   inherit src;
 
   vendorHash = "sha256-GgkHdeZUIaQH0dyVqgoBZ80qpL4zfg7paivOw/2Uw7Y=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 
