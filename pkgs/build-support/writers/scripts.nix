@@ -33,6 +33,10 @@ rec {
       : the [interpreter](https://en.wikipedia.org/wiki/Shebang_(Unix)) to use for the script.
     : `check` (String)
       : A command to check the script. For example, this could be a linting check.
+    : `runtimeInputs` (Optional, [Derivation or String], Default: [])
+      : Inputs to add to the script's `$PATH` at runtime, as in [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath).
+    : `inheritPath` (Optional, Boolean, Default: true)
+      : Whether the script will inherit the `PATH` from its parent environment.
     : `makeWrapperArgs` (Optional, [String], Default: [])
       : Arguments forwarded to (`makeWrapper`)[#fun-makeWrapper].
 
@@ -94,6 +98,8 @@ rec {
     {
       interpreter,
       check ? "",
+      runtimeInputs ? [ ],
+      inheritPath ? true,
       makeWrapperArgs ? [ ],
     }:
     nameOrPath: content:
@@ -105,6 +111,21 @@ rec {
       nameIsPath = types.path.check nameOrPath;
       name = last (builtins.split "/" nameOrPath);
       path = if nameIsPath then nameOrPath else "/bin/${name}";
+      pathWrapperArgs =
+        if inheritPath then
+          lib.optionals (runtimeInputs != [ ]) [
+            "--prefix"
+            "PATH"
+            ":"
+            (lib.makeBinPath runtimeInputs)
+          ]
+        else
+          [
+            "--set"
+            "PATH"
+            # An empty value would be lost when makeWrapperArgs is split into words.
+            (if runtimeInputs == [ ] then "${pkgs.emptyDirectory}" else lib.makeBinPath runtimeInputs)
+          ];
       # The inner derivation which creates the executable under $out/bin (never at $out directly)
       # This is required in order to support wrapping, as wrapped programs consist of
       # at least two files: the executable and the wrapper.
@@ -112,7 +133,7 @@ rec {
         pkgs.runCommandLocal name
           (
             {
-              inherit makeWrapperArgs;
+              makeWrapperArgs = pathWrapperArgs ++ makeWrapperArgs;
               nativeBuildInputs = [ makeBinaryWrapper ];
               meta.mainProgram = name;
             }
