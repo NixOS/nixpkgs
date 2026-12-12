@@ -14,7 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1v0s5x81jzwnnl7hr254d4nkyc8qcv983pzr6vqmbr9l9q553a0g";
   };
 
-  buildInputs = [ lynx ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ lynx ];
 
   patches = [
     # Fixes an issue related to the netlink API.
