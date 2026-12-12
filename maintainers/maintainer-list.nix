@@ -11202,6 +11202,12 @@
     githubId = 11212268;
     name = "gruve-p";
   };
+  gruvery-systems = {
+    email = "dg@gruvery.systems";
+    github = "gruvery-systems";
+    githubId = 68113246;
+    name = "Gruvery.Systems";
+  };
   gs-101 = {
     email = "gabrielsantosdesouza@disroot.org";
     github = "gs-101";
