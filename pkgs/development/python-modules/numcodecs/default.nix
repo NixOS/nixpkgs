@@ -28,13 +28,13 @@
   zstd,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "numcodecs";
   version = "0.16.5";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
+    inherit (finalAttrs) pname version;
     hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
   };
 
@@ -70,7 +70,7 @@ buildPythonPackage rec {
     pyzstd
     zstd
   ]
-  ++ lib.concatAttrValues passthru.optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.finalPackage.passthru.optional-dependencies;
 
   disabledTestPaths = [
     # https://github.com/zarr-developers/numcodecs/issues/815
@@ -87,4 +87,4 @@ buildPythonPackage rec {
     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
     maintainers = with lib.maintainers; [ doronbehar ];
   };
-}
+})
