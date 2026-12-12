@@ -4,9 +4,10 @@
   stdenv,
   makeWrapper,
   openjdk11,
+  openjdk17,
 }:
 let
-  openjdk = openjdk11;
+  openjdk = if lib.meta.availableOn stdenv.hostPlatform openjdk11 then openjdk11 else openjdk17;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gremlin-server";
