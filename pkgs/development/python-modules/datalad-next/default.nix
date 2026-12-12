@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   annexremote,
   buildPythonPackage,
   datalad-core,
@@ -65,6 +66,9 @@ buildPythonPackage {
       requests-toolbelt
     ];
   };
+
+  # Tests use ports on localhost
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
     datalad-core
@@ -133,6 +137,14 @@ buildPythonPackage {
   ++ lib.optionals (pythonAtLeast "3.13") [
     # RuntimeError
     "test_tree_with_broken_symlinks"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Sandbox denies access to /etc/passwd
+    "test_download_error"
+    "test_download_length_error"
+    "test_download_local_bash"
+    "test_upload_local_bash"
+    "test_upload_local_bash_error"
   ];
 
   pythonImportsCheck = [ "datalad_next" ];
