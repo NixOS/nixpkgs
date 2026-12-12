@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch2,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   kronosnet,
@@ -41,12 +42,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of corosync-blackbox
     kronosnet
     nss
     nspr
