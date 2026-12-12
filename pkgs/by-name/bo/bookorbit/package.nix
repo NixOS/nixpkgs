@@ -4,7 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   nodejs,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   ffmpeg,
@@ -12,11 +12,11 @@
   nixosTests,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_12;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bookorbit";
-  version = "3.10.0";
+  version = "3.12.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "bookorbit";
     repo = "bookorbit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0d+fJxLQMy14RrivcZA4R7jIEh9lNzdieGtgxS61L7Y=";
+    hash = "sha256-lZmF4uto8s2kSk/d0bHTTguOIoO3wbtrY3nLdY/qdNY=";
   };
 
   pnpmWorkspaces = [
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-fWCueR/zAj2v7j2idRwyyCMNNQT6KkbC0EsdOifid+I=";
+    hash = "sha256-EI9TouGwh/+fv5COhS5gAJkvdzwpn5ntvjx7OgzyJqk=";
   };
 
   nativeBuildInputs = [
@@ -58,10 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     # ora's spinner hangs in the non-TTY sandbox without CI set.
     export CI=1
-    pnpm --filter client run build-only
-    pnpm --filter server run build
 
     pnpm --filter @bookorbit/types build
+    pnpm --filter client run build-only
+    pnpm --filter server run build
 
     export ONNXRUNTIME_NODE_INSTALL="skip"
     pnpm --filter @bookorbit/read-aloud-worker build
@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     makeWrapper ${nodejs}/bin/node $out/bin/bookorbit \
       --run "cd $out/lib/bookorbit" \
+      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]} \
       --set NODE_ENV production \
       --set APP_VERSION ${finalAttrs.version} \
       --add-flags "$out/lib/bookorbit/dist/main.js"
@@ -101,6 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     makeWrapper ${nodejs}/bin/node $out/bin/bookorbit-read-aloud-worker \
       --run "cd $out/lib/bookorbit-read-aloud-worker" \
+      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]} \
       --set NODE_ENV production \
       --add-flags "$out/lib/bookorbit-read-aloud-worker/dist/main.js"
 
