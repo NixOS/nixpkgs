@@ -33,16 +33,16 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "psst";
-  version = "0-unstable-2026-08-18";
+  version = "0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "jpochyla";
     repo = "psst";
-    rev = "3c3621aa79f820c737dd899e7e359b1359292466";
-    hash = "sha256-+Wh4dhlfF/hQhDoe/ixoYvA2yVlgUygEgMbeUgWVAG4=";
+    rev = "acc7cf891dafa6441e481d6134f6bddd63777e37";
+    hash = "sha256-0hXHgU68ZiGe3O8Ay2MZCYCtOjIoXBMUO2mJ5ee/Tfg=";
   };
 
-  cargoHash = "sha256-sJX5iMPXsKE9UmD+WOAYqWTTouSzmiDbZppPtMoGue8=";
+  cargoHash = "sha256-EKX8DDcS3ndNmGSSIb8NPZVgxQx02MtSjWdTDRYdiVY=";
 
   # specify the subdirectory of the binary crate to build from the workspace
   buildAndTestSubdir = "psst-gui";
