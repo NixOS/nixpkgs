@@ -98,7 +98,7 @@ in
             "%%REJECT%%"
             "DROP"
           ]);
-          description = "Action for packets that doesn't match any rules. If null, ICMP are accepted and all other packets are rejected (default behavior).";
+          description = "Action for packets that doesn't match any rules. If null, ICMP packets are accepted and others are rejected.";
           default = null;
         };
         ingressPriority = mkOption {
