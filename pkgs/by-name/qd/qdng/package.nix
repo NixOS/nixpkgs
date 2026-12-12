@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
   gfortran,
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-openmp"
     "--disable-gccopt"
+    "LIBXML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
   ];
 
   enableParallelBuilding = true;
@@ -43,14 +45,19 @@ stdenv.mkDerivation (finalAttrs: {
     rm -r $out/lib
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
     flex
     gfortran
+    protobuf_21 # protoc
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of qdng_cmdsrv and xml2simple
     blas
     bzip2
     fftw

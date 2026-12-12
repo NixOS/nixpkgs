@@ -3,6 +3,7 @@
   stdenv,
   nixosTests,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   asciidoctor,
   pkg-config,
@@ -42,12 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     asciidoctor
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of leil-restoremaster and leil-uraft-helper
     db
     curl
     fmt
