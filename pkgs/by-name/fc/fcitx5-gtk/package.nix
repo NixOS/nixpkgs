@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
   ++ lib.optional (!withGTK2) "-DENABLE_GTK2_IM_MODULE=off";
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     glib
     gtk3
     gtk4
@@ -68,10 +69,12 @@ stdenv.mkDerivation rec {
   ]
   ++ lib.optional withGTK2 gtk2;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    kdePackages.extra-cmake-modules
     gobject-introspection
   ];
 
