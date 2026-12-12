@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  cacert,
   pkg-config,
   cmake,
   makeWrapper,
@@ -37,7 +38,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zapfast";
-  version = "0.21.3";
+  version = "0.22.0";
 
   __structuredAttrs = true;
 
@@ -45,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "crmne";
     repo = "zapfast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eDXn2wSXK7zYx+6ZUBP2r2ovjsGzHxR3G7REq+ermQY=";
+    hash = "sha256-/wfit1WGcPruCcWzogRw9c3SYb/6FPFWBqEQWaWOLCo=";
   };
 
-  cargoHash = "sha256-dL+TQNzkk3iQt4GvCotqgA3QBO4gXDZGLpxQ6mond0Q=";
+  cargoHash = "sha256-JbQCDL6pceUhM0cjRvZFH7qlwnEbCpGQ6T7Lfebuz4c=";
 
   nativeBuildInputs = [
     pkg-config
@@ -74,6 +75,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
+
+  nativeCheckInputs = [ cacert ];
 
   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--lib"
