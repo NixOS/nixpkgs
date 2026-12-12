@@ -43,6 +43,8 @@ buildPythonPackage (finalAttrs: {
     orjson
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytest-asyncio
