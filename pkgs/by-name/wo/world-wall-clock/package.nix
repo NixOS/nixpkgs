@@ -16,6 +16,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-gwJvoXSq8H+sMTyBEA1N+KxnkGxyt5Ev+V3awCBiILg=";
   };
 
+  postPatch = ''
+    substituteInPlace tests/test_wwclock.py \
+      --replace-fail "import urwid.html_fragment" "import urwid.display.html_fragment"
+  '';
+
   build-system = with python3.pkgs; [ poetry-core ];
 
   dependencies = with python3.pkgs; [
