@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -14,6 +15,12 @@ stdenv.mkDerivation {
     rev = "97efaedb79c9de62b6a19b04649fd8c00b85973f";
     sha256 = "sha256-NwRUx7WVvexrCdPtckq4Szf5ISy7NVBHX8uAsRtbE+0=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/vul
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
