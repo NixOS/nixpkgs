@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
   meta = {
     homepage = "https://github.com/westes/flex";
     description = "Fast lexical analyser generator";
-    license = lib.licenses.bsd2;
+    license = lib.licenses.bsd3Flex;
     platforms = lib.platforms.unix;
   };
 }
