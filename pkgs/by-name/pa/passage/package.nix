@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeBinaryWrapper,
+  bashNonInteractive,
   replaceVars,
   pass,
   passage,
@@ -58,7 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebang of passage
+  buildInputs = [ bashNonInteractive ];
 
   extraPath = lib.makeBinPath (
     [
