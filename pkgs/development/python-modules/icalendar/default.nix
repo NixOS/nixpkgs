@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  gitUpdater,
   pyprojectVersionPatchHook,
   pythonOlder,
   hatch-vcs,
@@ -19,7 +20,7 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "collective";
+    owner = "PyCalendar";
     repo = "icalendar";
     tag = "v${finalAttrs.version}";
     hash = "sha256-6fvSrE1P4wMT8eJH5I7rcE3P7tGlBVNHaYwfvCPEJ6c=";
@@ -57,6 +58,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   enabledTestPaths = [ "src/icalendar" ];
+
+  passthru.updateScript = gitUpdater {
+    rev-prefix = "v";
+    allowedVersions = "^[0-9.]+$";
+  };
 
   meta = {
     description = "Parser/generator of iCalendar files";

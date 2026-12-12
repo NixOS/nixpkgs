@@ -6,12 +6,12 @@
   cmake,
   ninja,
   python3,
+  dav1d,
   libjpeg,
   openssl,
   libopus,
   ffmpeg,
   openh264,
-  crc32c,
   libvpx,
   libx11,
   libxtst,
@@ -33,13 +33,13 @@
 
 stdenv.mkDerivation {
   pname = "tg_owt";
-  version = "0-unstable-2026-11-11";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "desktop-app";
     repo = "tg_owt";
-    rev = "c309069c2e70e2e149d600f72e86c37bb1f8b492";
-    hash = "sha256-uh0H9HVUuS8Lu1KQWgqSXEdcU2Rzs6beByJ14A7nOEg=";
+    rev = "b0f60203a4348eb4062346a18276170a499f9234";
+    hash = "sha256-5Br3actWZQGU/CRjB41oi7piGkJpUqspjk3Rrw73FjY=";
     fetchSubmodules = true;
   };
 
@@ -64,12 +64,12 @@ stdenv.mkDerivation {
   ];
 
   propagatedBuildInputs = [
+    dav1d
     libjpeg
     openssl
     libopus
     ffmpeg
     openh264
-    crc32c
     libvpx
     abseil-cpp
   ]
