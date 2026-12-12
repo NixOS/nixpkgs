@@ -8,7 +8,7 @@
 
 let
   pname = "postman";
-  version = "12.20.1";
+  version = "11.119.1";
   src =
     let
       selectSystem =
@@ -25,9 +25,9 @@ let
       name = "postman-${version}.${if stdenvNoCC.hostPlatform.isLinux then "tar.gz" else "zip"}";
       url = "https://dl.pstmn.io/download/version/${version}/${system}";
       hash = selectSystem {
-        aarch64-darwin = "sha256-OmZDcsLxDzFg6k+6LKKGGL2wKXFw2Ak7ftoGcQ60osA=";
-        aarch64-linux = "sha256-0nLRlduJH4uygVIk98GH6PHY+NO0Hi21ES/6lxQxOsI=";
-        x86_64-linux = "sha256-azqnz3sTdxzDrycYAtpmgLxadEmHD2yrY0GufbcjbL8=";
+        aarch64-darwin = "sha256-EJiALiMB9xKdIrSppLaNN60g8YHoiwDAM7RgDbciwMM=";
+        aarch64-linux = "sha256-XknnklE5j/PStLF7J6RkQX+M3hbQXE/w5KVqkLzoBn0=";
+        x86_64-linux = "sha256-m6tM7jceB2jhMUDHcG2R28OruLIaQUM9wmww/7vlv6w=";
       };
     };
 
