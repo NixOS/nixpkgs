@@ -17,6 +17,9 @@ stdenvNoCC.mkDerivation {
     stripRoot = false;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ installFonts ];
 
   outputs = [
