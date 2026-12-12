@@ -27,16 +27,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RFGjL31o+aiy7O7UgZWjGSMBqG97b5BtwVr6HQD3Ioo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     kdePackages.wrapQtAppsHook
     installShellFiles
+    librsvg # rsvg-convert
+    libxslt # xsltproc
   ];
 
   buildInputs = [
-    librsvg
     libusb1
-    libxslt
     kdePackages.qtlocation
     kdePackages.qtmultimedia
     kdePackages.qtserialport
