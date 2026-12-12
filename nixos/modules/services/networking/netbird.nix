@@ -202,6 +202,7 @@ in
                     NB_LOG_LEVEL = client.logLevel;
                     NB_SERVICE = client.service.name;
                     NB_WIREGUARD_PORT = toString client.port;
+                    NB_DISABLE_UPDATE_SETTINGS = toString true;
                   } // optionalAttrs (client.dns-resolver.address != null) {
                     NB_DNS_RESOLVER_ADDRESS = "''${client.dns-resolver.address}:''${toString client.dns-resolver.port}";
                   }
