@@ -22,10 +22,6 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
   };
 
-  patches = [
-    ./pytest-9.2-compat.patch
-  ];
-
   build-system = [ hatchling ];
 
   buildInputs = [ pytest ];
