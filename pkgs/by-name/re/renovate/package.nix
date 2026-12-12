@@ -14,6 +14,7 @@
   nix-update-script,
   yq-go,
   cctools,
+  versionCheckHook,
 }:
 
 let
@@ -22,7 +23,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "44.262.1";
+  version = "45.16.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,12 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-L3J3ATlm+kbVkX35aJjdGCzsUtZpYFCPanyu/eWpPH4=";
+    hash = "sha256-Do7K4XbGIzXHbP5ZGZe4cQQHd0xGk8d3SSz2us6I7vA=";
   };
 
   postPatch = ''
     substituteInPlace package.json \
       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
+
+    # relax nodejs version
+    yq '.engines.node = "${nodejs.version}"' -i package.json
   '';
 
   nativeBuildInputs = [
@@ -52,25 +56,22 @@ stdenv.mkDerivation (finalAttrs: {
     cctools # contains libtool, required by better-sqlite3
   ];
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-aXvcNgdIRB+0QudcJRJ6Tu9z7T8OAqupGHYxGBdpDgg=";
+    hash = "sha256-ZUS8rJuSSRXzSbg9PWmYT72VuUCUQ1mcXmZgrB8hX48=";
   };
 
-  env.COREPACK_ENABLE_STRICT = 0;
-
-  buildPhase = ''
-    runHook preBuild
-
-    # relax nodejs version
-    yq '.engines.node = "${nodejs.version}"' -i package.json
-  ''
   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
   # new native dependencies could bloat up binary size.
-  + ''
+  buildPhase = ''
+    runHook preBuild
+
     pnpm rebuild
     pnpm build
     pnpm prune --prod --ignore-scripts
