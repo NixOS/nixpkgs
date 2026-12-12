@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   expat,
+  gettext,
   gpgme,
   libgcrypt,
   libxml2,
@@ -22,6 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--with-gpgme-prefix=${lib.getDev gpgme}"
+    "--with-libcurl=${lib.getDev curl}"
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
+    "XML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
+  ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    gettext
+    libxslt # xsltproc
   ];
 
   buildInputs = [
@@ -29,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     gpgme
     libgcrypt
     libxml2
-    libxslt
     curl
     docbook_xsl
   ];
