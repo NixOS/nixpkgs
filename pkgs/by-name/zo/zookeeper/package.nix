@@ -11,18 +11,18 @@
 }:
 let
   # Latest supported LTS JDK for Zookeeper 3.9:
-  # https://zookeeper.apache.org/doc/r3.9.5/zookeeperAdmin.html#sc_requiredSoftware
+  # https://zookeeper.apache.org/doc/r3.10.0/zookeeperAdmin.html#sc_requiredSoftware
   # JDK 11 has no riscv64 port.
   jre =
     if lib.meta.availableOn stdenv.hostPlatform jdk11_headless then jdk11_headless else jdk17_headless;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zookeeper";
-  version = "3.9.5"; # Don't forget to update zookeeper_mt's hash!
+  version = "3.10.0"; # Don't forget to update zookeeper_mt's hash!
 
   src = fetchurl {
     url = "mirror://apache/zookeeper/zookeeper-${finalAttrs.version}/apache-zookeeper-${finalAttrs.version}-bin.tar.gz";
-    hash = "sha512-uqHCHdpNVyOPynUeT6K78dr/mihhKxJeSX3M1cGI7mRJ4veZR+R0wt1NGZknidTTayexui/rgMKwxF598OIqqA==";
+    hash = "sha512-QdxBVMqUai/MjDBzJlXiHa0cnlbwkRM8a9AUNDRuAz/gzYsahDCdbu8cXNYlcOPa4gMYta7srd9IOrs/3Zl7sg==";
   };
 
   nativeBuildInputs = [ makeWrapper ];
