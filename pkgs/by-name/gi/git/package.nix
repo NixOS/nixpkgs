@@ -165,11 +165,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     deterministic-host-uname
-    gettext
     perlPackages.perl
     makeWrapper
     pkg-config
   ]
+  ++ lib.optional withGettext gettext
   ++ lib.optionals withManual [
     asciidoc
     texinfo
