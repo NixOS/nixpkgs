@@ -24,6 +24,9 @@
   darwin,
   versionCheckHook,
   zlib,
+
+  withDefaultFeatures ? true,
+  features ? [ ],
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -79,6 +82,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     coreutils
     zlib
   ];
+
+  buildNoDefaultFeatures = !withDefaultFeatures;
+  buildFeatures = features;
 
   env = {
     # Fix build with gcc 15
