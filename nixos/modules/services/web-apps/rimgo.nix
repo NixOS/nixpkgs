@@ -10,6 +10,7 @@ let
     mkOption
     mkEnableOption
     mkPackageOption
+    mkRenamedOptionModule
     mkIf
     types
     literalExpression
@@ -24,6 +25,9 @@ in
     package = mkPackageOption pkgs "rimgo" { };
     settings = mkOption {
       type = types.submodule {
+        imports = [
+          (mkRenamedOptionModule [ "ADDRESS" ] [ "ADDR" ])
+        ];
         freeformType = with types; attrsOf str;
         options = {
           PORT = mkOption {
@@ -32,7 +36,7 @@ in
             example = 69420;
             description = "The port to use.";
           };
-          ADDRESS = mkOption {
+          ADDR = mkOption {
             type = types.str;
             default = "127.0.0.1";
             example = "1.1.1.1";
