@@ -103,6 +103,8 @@ let
       # TODO: deprecate args.rustc in favour of args.rust after 23.05 is EOL.
       rust = args.rust or args.rustc or { };
 
+      accelerators = args.accelerators or { };
+
       selectEmulator =
         pkgs:
         let
@@ -456,6 +458,35 @@ let
                 final.config;
             abi = if hasPpc64UnsupportedGnuSuffix then final.parsed.abi.abi else "";
           };
+
+        accelerators = accelerators // {
+          cuda =
+            if accelerators ? cuda && accelerators.cuda != null then
+              {
+                # CUDA compute capability: https://developer.nvidia.com/cuda/gpus
+                capabilities = [ ];
+              }
+              // accelerators.cuda
+            else
+              null;
+          rocm =
+            if accelerators ? rocm && accelerators.rocm != null then
+              {
+                # https://rocm.docs.amd.com/projects/AMDMIGraphX/en/latest/dev/targets.html
+                targets = [ ];
+              }
+              // accelerators.rocm
+            else
+              null;
+          levelZero = if accelerators ? levelZero && accelerators.levelZero != null then { } else null;
+          metal =
+            if (accelerators ? metal && accelerators.metal != null) || final.isDarwin then { } else null;
+
+          hasCuda = final.accelerators.cuda != null;
+          hasRocm = final.accelerators.rocm != null;
+          hasLevelZero = final.accelerators.levelZero != null;
+          hasMetal = final.accelerators.metal != null;
+        };
 
         rust = rust // {
           platform =
