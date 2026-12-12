@@ -39,13 +39,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "art";
-  version = "1.26.11";
+  version = "1.26.12";
 
   src = fetchFromGitHub {
     owner = "artraweditor";
     repo = "ART";
     tag = finalAttrs.version;
-    hash = "sha256-K8cnAnYbRKzEIoo98QsWn4Z4Sstnr2rAsB5+OZoTb+8=";
+    hash = "sha256-KmqKyHoDW5lFHpAs4AgddOmxjQyVTGYhzH8yr531xDY=";
   };
 
   # Fix the build with CMake 4.
