@@ -190,6 +190,12 @@ let
           "-DCMAKE_CROSSCOMPILING_EMULATOR=${stdenv.hostPlatform.emulator buildPackages}"
         ];
 
+        # FindGSSAPI.cmake gets these from krb5-config, which it cannot find under strictDeps and
+        # cannot run when cross compiling.  It skips krb5-config when they are set.
+        preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
+          appendToVar cmakeFlags "-DGSSAPI_FLAVOR=MIT" "-DGSSAPI_LIBS=$($PKG_CONFIG --libs krb5-gssapi krb5)"
+        '';
+
         postInstall = lib.optionalString (!withEmbedded) ''
           # Remove Development components. Need to use libmysqlclient.
           rm "$out"/lib/mysql/plugin/daemon_example.ini
@@ -371,9 +377,11 @@ let
             "-DWITHOUT_PLUGIN_S3=1"
           ];
 
-        preConfigure = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-          patchShebangs scripts/mytop.sh
-        '';
+        preConfigure =
+          common'.preConfigure
+          + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+            patchShebangs scripts/mytop.sh
+          '';
 
         postInstall =
           common'.postInstall
