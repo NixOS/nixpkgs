@@ -5843,7 +5843,7 @@ with pkgs;
     libressl_4_4
     ;
 
-  openssl = openssl_3_5;
+  openssl = openssl_4_1;
 
   inherit (callPackages ../development/libraries/openssl { })
     openssl_3_5

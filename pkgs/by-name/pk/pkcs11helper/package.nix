@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   pkg-config,
   openssl,
   autoreconfHook,
@@ -17,6 +18,17 @@ stdenv.mkDerivation rec {
     rev = "${pname}-${version}";
     hash = "sha256-0U3HK/6JmdNwus9fs6g86YrTAFVjgK/o7dQb69A5zlU=";
   };
+
+  patches = [
+    # openssl 4 makes ASN1_TIME opaque, so accessor functions are required
+    # instead of doing arithmetic on raw structure fields.
+    (fetchpatch {
+      name = "openssl4-compat.patch";
+      url = "https://github.com/OpenSC/pkcs11-helper/commit/59cc22b8d65669da599f1c435fdfe35d4e07db0e.patch";
+      excludes = [ "ChangeLog" ];
+      hash = "sha256-0iDn3zzF/EoX8iJ220rL20+psdLZK4diqdwsy8p7Oc4=";
+    })
+  ];
 
   nativeBuildInputs = [
     autoreconfHook
