@@ -25,6 +25,7 @@ let
     optionalString
     types
     versionAtLeast
+    mkForce
     ;
 
   cfg = config.lix;
@@ -215,6 +216,6 @@ in
         }
       ];
 
-    nix.settings.builders = "@${configFile}";
+    nix.settings.builders = mkForce "@${configFile}";
   };
 }
