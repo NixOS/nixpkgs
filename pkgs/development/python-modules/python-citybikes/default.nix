@@ -34,6 +34,8 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "citybikes" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytest-asyncio
