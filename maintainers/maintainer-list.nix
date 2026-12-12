@@ -10910,6 +10910,12 @@
     github = "gmacon";
     githubId = 238853;
   };
+  gncnpk = {
+    email = "me@gnpk.zip";
+    github = "gncnpk";
+    githubId = 37220586;
+    name = "Gavin Phratsachack";
+  };
   gnxlxnxx = {
     email = "gnxlxnxx@web.de";
     github = "gnxlxnxx";
