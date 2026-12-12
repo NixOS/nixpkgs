@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   writeShellApplication,
   common-updater-scripts,
@@ -44,6 +45,12 @@ let
         url = "https://github.com/${owner}/${repo}/releases/download/${version}/${scalaVersion}-${version}";
         inherit hash;
       };
+
+      strictDeps = true;
+      __structuredAttrs = true;
+
+      # Shebang of bin/amm
+      buildInputs = [ bashNonInteractive ];
 
       dontUnpack = true;
 
