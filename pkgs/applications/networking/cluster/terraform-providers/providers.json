@@ -119,13 +119,13 @@
     "vendorHash": null
   },
   "bpg_proxmox": {
-    "hash": "sha256-bgOalx7dB7jobu48CPxCx5crrFidKxgiDcnaJitiEAs=",
+    "hash": "sha256-7b93vzsFWLxIbnPwDFCLYzrHEsGR4H1JVwa94YAVgAE=",
     "homepage": "https://registry.terraform.io/providers/bpg/proxmox",
     "owner": "bpg",
     "repo": "terraform-provider-proxmox",
-    "rev": "v0.124.0",
+    "rev": "v0.125.2",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-+vOyzIZ1JgOdOR4ZTD/anCr4Qx3urMvpFACzetKaV2I="
+    "vendorHash": "sha256-agtpkmhiQ/7KBMB98UcwiWFjgaYT6KJLB6OiNe+b3mY="
   },
   "brightbox_brightbox": {
     "hash": "sha256-bvwdtiwzXElhsXLmftXZQ567ExcC0E0L/5OeqIdp1SQ=",
