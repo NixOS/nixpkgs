@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-inDLCRiFTLhZTbxBN4/6WCoDvkqgfhlarhtRy17Zdw4=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -44,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-all-tools"
     "--with-foma-upstream=true"
+    # Host icu-config, which is not on PATH; the pkg-config fallback misses libicuuc
+    "ICU_CONFIG=${lib.getDev icu}/bin/icu-config"
   ];
 
   meta = {

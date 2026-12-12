@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   cg3,
   fetchFromGitHub,
   fetchpatch,
@@ -41,17 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/share/omorfi/{omorfi.hyphenate-rules.hfst,omorfi.hyphenate.hfst}
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     cg3
+    hfst # hfst-lexc and other tools
     makeWrapper
     pkg-config
     python3
+    python3.pkgs.hfst # AX_PYTHON_MODULE([libhfst])
     zip
     python3.pkgs.wrapPython
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed bash scripts
     python3.pkgs.hfst
     hfst-ospell
     libvoikko
@@ -80,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-lemmatiser"
     "--enable-segmenter"
     "--enable-hyphenator"
+    "ac_cv_path_HOSPELL=${lib.getExe' hfst-ospell "hfst-ospell"}"
   ];
 
   meta = {
