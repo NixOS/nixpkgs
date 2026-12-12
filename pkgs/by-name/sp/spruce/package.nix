@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "spruce";
-  version = "1.35.28";
+  version = "1.35.29";
 
   src = fetchFromGitHub {
     owner = "geofffranks";
     repo = "spruce";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-t3F+unqHXqck90tNipj6feje7ouk/AvXpbWqLNRi+Js=";
+    hash = "sha256-OWdOOZGgYafNF75iAU5mHfm86Nm50udJ28ecod5HJsE=";
   };
 
   vendorHash = null;
