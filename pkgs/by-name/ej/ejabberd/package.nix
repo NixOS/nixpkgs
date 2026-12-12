@@ -146,9 +146,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "ejabberd";
   version = "26.09";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     autoreconfHook
+    beamPackages.erlang # erl, erlc and epmd
     (rebar3WithPlugins {
       plugins = [
         provider_asn1
