@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
 
   optional-dependencies.webhook = [ cryptography ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     cryptography
     pytest-aiohttp
