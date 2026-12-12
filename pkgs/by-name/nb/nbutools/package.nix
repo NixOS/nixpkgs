@@ -6,7 +6,7 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "nbutools";
-  version = "0-unstable-2023-06-06";
+  version = "1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
