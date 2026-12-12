@@ -77,7 +77,7 @@
   srt,
   stdenv,
   systemdLibs,
-  taglib_1,
+  taglib,
   unzip,
   wayland,
   wayland-protocols,
@@ -193,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
     speex
     srt
     systemdLibs
-    taglib_1
+    taglib
     libxcb-keysyms
     zlib
   ]
