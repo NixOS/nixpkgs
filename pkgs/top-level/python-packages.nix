@@ -13225,8 +13225,6 @@ self: super: with self; {
 
   opower = callPackage ../development/python-modules/opower { };
 
-  opsdroid-get-image-size = callPackage ../development/python-modules/opsdroid-get-image-size { };
-
   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
 
   opt-einsum-fx = callPackage ../development/python-modules/opt-einsum-fx { };
