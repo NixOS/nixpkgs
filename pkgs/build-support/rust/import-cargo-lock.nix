@@ -2,9 +2,9 @@
   fetchgit,
   fetchurl,
   lib,
-  writers,
   python3Packages,
   runCommand,
+  callPackage,
   cargo,
   jq,
 }:
@@ -61,17 +61,7 @@ let
     };
 
   # Replaces values inherited by workspace members.
-  replaceWorkspaceValues = writers.writePython3 "replace-workspace-values" {
-    libraries = with python3Packages; [
-      tomli
-      tomli-w
-    ];
-    flakeIgnore = [
-      "E501"
-      "W503"
-    ];
-  } (readFile ./replace-workspace-values.py);
-
+  replaceWorkspaceValues = callPackage ./replace-workspace-values.nix { };
 in
 {
   # Cargo lock file
@@ -271,7 +261,7 @@ let
 
           if grep -q workspace "$out/Cargo.toml"; then
             chmod u+w "$out/Cargo.toml"
-            ${replaceWorkspaceValues} "$out/Cargo.toml" "$(cd "$tree" && ${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $crateCargoTOML | ${jq}/bin/jq -r .workspace_root)/Cargo.toml"
+            ${lib.getExe replaceWorkspaceValues} "$out/Cargo.toml" "$(cd "$tree" && ${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $crateCargoTOML | ${jq}/bin/jq -r .workspace_root)/Cargo.toml"
           fi
 
           # Cargo is happy with empty metadata.
