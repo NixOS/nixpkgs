@@ -178,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
       printing-socket
       printing-service-notcp
       printing-socket-notcp
+      printing-firefox-remote
       ;
 
     pkg-config = testers.hasPkgConfigModules {

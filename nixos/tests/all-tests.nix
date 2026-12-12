@@ -1552,6 +1552,7 @@ in
   prefect = runTest ./prefect.nix;
   pretalx = runTest ./web-apps/pretalx.nix;
   pretix = runTest ./web-apps/pretix.nix;
+  printing-firefox-remote = runTest ./printing-firefox-remote.nix;
   printing-service = runTest {
     imports = [ ./printing.nix ];
     _module.args.testName = "printing-service";
