@@ -21,6 +21,8 @@ buildGoModule (finalAttrs: {
   pname = "tracee";
   version = "0.23.2";
 
+  __structuredAttrs = true;
+
   # src = /home/tim/repos/tracee;
   src = fetchFromGitHub {
     owner = "aquasecurity";
@@ -63,7 +65,9 @@ buildGoModule (finalAttrs: {
   buildPhase = ''
     runHook preBuild
     mkdir -p ./dist
-    make $makeFlags ''${enableParallelBuilding:+-j$NIX_BUILD_CORES} bpf all
+    local flagsArray=()
+    concatTo flagsArray makeFlags
+    make "''${flagsArray[@]}" ''${enableParallelBuilding:+-j$NIX_BUILD_CORES} bpf all
     runHook postBuild
   '';
 
