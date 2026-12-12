@@ -4,6 +4,7 @@
   fetchurl,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   libGLU,
   libGL,
   SDL2,
@@ -76,8 +77,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "RM087H6VabQRettNd/FSKJCXJWYmc5GuCWMUhdIx2Lk=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    # sdl2-config and libmikmod-config, which build/unix/config_proginfo_host runs
+    SDL2
+    libmikmod
+  ];
   buildInputs = [
+    bashNonInteractive # Shebang of uqm
     SDL2
     libpng
     libvorbis
