@@ -11,7 +11,7 @@
           name: default:
           lib.mkOption {
             type = lib.types.str;
-            default = "$HOME/${default}/";
+            default = "$HOME/${default}";
             description = "Value of `$XDG_${name}_HOME` environment variable";
           };
       in
