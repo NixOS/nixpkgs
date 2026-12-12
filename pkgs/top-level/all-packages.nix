@@ -8827,9 +8827,7 @@ with pkgs;
     withLibglut = false;
   };
 
-  crawlTiles = callPackage ../by-name/cr/crawl/package.nix {
-    tileMode = true;
-  };
+  crawlTiles = crawl.override { tileMode = true; };
 
   curseofwar-sdl = curseofwar.override {
     withSDL = true;
