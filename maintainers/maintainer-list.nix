@@ -22854,6 +22854,12 @@
     githubId = 9121811;
     name = "Eric Bell";
   };
+  orbsa = {
+    email = "mail@ericbell.dev";
+    github = "orbsa";
+    githubId = 9121811;
+    name = "Eric Bell";
+  };
   orhun = {
     email = "orhunparmaksiz@gmail.com";
     github = "orhun";
