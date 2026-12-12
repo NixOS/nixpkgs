@@ -6,7 +6,6 @@
 ### - Run the unit test by running: python3 -m unittest pkgs/desktops/gnome/extensions/update-extensions.py
 ### - Run the type checking by running: nix run nixpkgs#mypy pkgs/desktops/gnome/extensions/update-extensions.py
 
-import base64
 import json
 import logging
 import argparse
@@ -45,10 +44,10 @@ ExtensionVersion = int
 updater_dir_path = Path(__file__).resolve().parent
 
 
-def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
+def fetch_extension_data(uuid: str, version: str) -> str:
     """
     Download the extension and hash it. We use `nix-prefetch-url` for this for efficiency reasons.
-    Returns a tuple with the hash (Nix-compatible) of the zip file's content and the base64-encoded content of its metadata.json.
+    Returns the hash (Nix-compatible) of the zip file's content.
     """
 
     # The download URLs follow this schema
@@ -60,7 +59,7 @@ def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
     # Download extension and add the zip content to nix-store
     for _ in range(0, 10):
         process = subprocess.run(
-            ["nix-prefetch-url", "--unpack", "--print-path", url],
+            ["nix-prefetch-url", "--unpack", url],
             capture_output=True,
             text=True,
         )
@@ -76,19 +75,7 @@ def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
             "Retried 10 times, but still failed to download the extension. Exiting."
         )
 
-    lines = process.stdout.splitlines()
-
-    # Get hash from first line of nix-prefetch-url output
-    hash = lines[0].strip()
-
-    # Get path from second line of nix-prefetch-url output
-    path = Path(lines[1].strip())
-
-    # Get metadata.json content from nix-store
-    with open(path / "metadata.json", "r") as out:
-        metadata = base64.b64encode(out.read().encode("ascii")).decode()
-
-    return hash, metadata
+    return process.stdout.strip()
 
 
 def generate_extension_versions(
@@ -121,7 +108,7 @@ def generate_extension_versions(
         extension_versions[shell_version] = extension_version
 
     # Download information once for all extension versions chosen above
-    extension_info_cache: dict[ExtensionVersion, tuple[str, str]] = {}
+    extension_info_cache: dict[ExtensionVersion, str] = {}
     for extension_version in sorted(set(extension_versions.values())):
         logging.debug(f"[{uuid}] Downloading v{extension_version}")
         extension_info_cache[extension_version] = fetch_extension_data(
@@ -132,15 +119,9 @@ def generate_extension_versions(
     # Fill map
     extension_versions_full: dict[ShellVersion, dict[str, str]] = {}
     for shell_version, extension_version in extension_versions.items():
-        sha256, metadata = extension_info_cache[extension_version]
-
         extension_versions_full[shell_version] = {
             "version": str(extension_version),
-            "sha256": sha256,
-            # The downloads are impure, their metadata.json may change at any time.
-            # Thus, we back it up / pin it to remain deterministic
-            # Upstream issue: https://gitlab.gnome.org/Infrastructure/extensions-web/-/issues/137
-            "metadata": metadata,
+            "sha256": extension_info_cache[extension_version],
         }
     return extension_versions_full
 
@@ -187,7 +168,7 @@ def process_extension(extension: dict[str, Any]) -> dict[str, Any] | None:
                 "description": str,
                 "link": str,
                 "shell_version_map": {
-                    str: { "version": int, "sha256": str, "metadata": <hex> },
+                    str: { "version": int, "sha256": str },
                     …
                 }
             }
@@ -323,7 +304,7 @@ def fetch_extensions() -> list[dict[str, Any]]:
 def serialize_extensions(processed_extensions: list[dict[str, Any]]) -> None:
     # We micro-manage a lot of the serialization process to keep the diffs optimal.
     # We generally want most of the attributes of an extension on one line,
-    # but then each of its supported versions with metadata on a new line.
+    # but then each of its supported versions on a new line.
     with open(updater_dir_path / "extensions.json", "w") as out:
         for index, extension in enumerate(processed_extensions):
             # Manually pretty-print the outermost array level
