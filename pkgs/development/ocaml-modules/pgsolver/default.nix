@@ -9,13 +9,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "pgsolver";
-  version = "4.4";
+  version = "4.5";
 
   src = fetchFromGitHub {
     owner = "tcsprojects";
     repo = "pgsolver";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VQWXvZXfGHCfzz46aARyFXO/xlJ/7s39HFIfisEamXw=";
+    hash = "sha256-S4NKMKisgcdmhS8XeN7TLPPnwB/EPB9YduIt/iUpZEY=";
   };
 
   # upstream missing `public_names` within `executables` stanza
