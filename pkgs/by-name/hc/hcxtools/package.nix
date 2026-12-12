@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hcxtools";
-  version = "7.1.2";
+  version = "8.1.0";
 
   src = fetchFromGitHub {
     owner = "ZerBea";
     repo = "hcxtools";
     tag = finalAttrs.version;
-    hash = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
+    hash = "sha256-oFbUaf07/6re4aoJy+feuBRq6WBkZdhfPzv2WD/SWdw=";
   };
 
   nativeBuildInputs = [ pkg-config ];
