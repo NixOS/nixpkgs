@@ -20,7 +20,7 @@ let
     "x86_64-linux" = "linux_x86_64";
     "i686-linux" = "linux_x86";
     "aarch64-linux" = "linux_arm64";
-    "armv7l-linux" = "arm_armhf_raspberry_pi";
+    "armv7l-linux" = "linux_arm";
     "aarch64-darwin" = "macos";
   };
   bindir =
@@ -89,10 +89,10 @@ stdenv.mkDerivation (finalAttrs: {
       [
         (sunvoxDesktop null)
       ]
-      ++ lib.optionals (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64) [
+      ++ lib.optionals (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch) [
         (sunvoxDesktop "OpenGL")
       ]
-      ++ lib.optionals (stdenv.hostPlatform.isi686) [
+      ++ lib.optionals (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isAarch32) [
         (sunvoxDesktop "LoFi")
       ]
     );
@@ -111,6 +111,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # linux_arm also carries a soft-float build for old devices, which wants
+    # SDL 1.2, and its Maemo package
+    rm -f $out/share/sunvox/sunvox/${bindir}/{sunvox_armel,sunvox_*_armel.deb}
+
     for binary in $(find $out/share/sunvox/sunvox/${bindir}/ -type f -executable); do
       mv $binary $out/bin/$(basename $binary)
     done
