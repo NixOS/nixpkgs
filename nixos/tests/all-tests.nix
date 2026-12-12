@@ -545,6 +545,7 @@ in
   davis = runTest ./davis.nix;
   dawarich = runTest ./web-apps/dawarich.nix;
   dconf = runTest ./dconf.nix;
+  dcpomatic-server = runTest ./dcpomatic-server.nix;
   ddns-updater = runTest ./ddns-updater.nix;
   deconz = runTest ./deconz.nix;
   deluge = runTest ./deluge.nix;
