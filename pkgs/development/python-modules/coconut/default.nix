@@ -20,21 +20,21 @@
 
 buildPythonPackage rec {
   pname = "coconut";
-  version = "3.2.0";
+  version = "3.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "evhub";
     repo = "coconut";
     tag = "v${version}";
-    hash = "sha256-3L5n0nOE8NMXw2tPWjxDCWnHH94yecdnjQ+GBsxt08c=";
+    hash = "sha256-OluLd1kGZCo6oNlCnvKxBM7YpK09kDMVq0ZiWoGTANE=";
   };
 
-  disabled = pythonAtLeast "3.13";
+  disabled = pythonAtLeast "3.14";
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
-  propagatedBuildInputs = [
+  dependencies = [
     anyio
     async-generator
     cpyparsing
