@@ -1,43 +1,73 @@
-{ pkgs, ... }:
 let
   forwardedPort = 19000;
   internalPort = 9000;
+  forwardedPort2 = 19001;
+  internalPort2 = 9001;
 in
 {
   name = "webhook";
 
-  nodes = {
-    webhookMachine =
-      { pkgs, ... }:
+  # test binding to inet socket
+  nodes.webhookMachine1 = {
+    virtualisation.forwardPorts = [
       {
-        virtualisation.forwardPorts = [
-          {
-            host.port = forwardedPort;
-            guest.port = internalPort;
-          }
-        ];
-        services.webhook = {
-          enable = true;
-          port = internalPort;
-          openFirewall = true;
-          hooks = {
-            echo = {
-              execute-command = "echo";
-              response-message = "Webhook is reachable!";
-            };
-          };
-          hooksTemplated = {
-            echoTemplate = ''
-              {
-                "id": "echo-template",
-                "execute-command": "echo",
-                "response-message": "{{ getenv "WEBHOOK_MESSAGE" }}"
-              }
-            '';
-          };
-          environment.WEBHOOK_MESSAGE = "Templates are working!";
+        host.port = forwardedPort;
+        guest.port = internalPort;
+      }
+    ];
+
+    services.webhook = {
+      enable = true;
+      ip = "0.0.0.0";
+      port = internalPort;
+      openFirewall = true;
+      hardening.enable = true;
+      hooks = {
+        echo = {
+          execute-command = "echo";
+          response-message = "Webhook is reachable!";
         };
       };
+      hooksTemplated = {
+        echoTemplate = ''
+          {
+            "id": "echo-template",
+            "execute-command": "echo",
+            "response-message": "{{ getenv "WEBHOOK_MESSAGE" }}"
+          }
+        '';
+      };
+      environment.WEBHOOK_MESSAGE = "Templates are working!";
+    };
+  };
+
+  # test unix sockets behind caddy
+  nodes.webhookMachine2 = {
+    virtualisation.forwardPorts = [
+      {
+        host.port = forwardedPort2;
+        guest.port = internalPort2;
+      }
+    ];
+
+    services.webhook = {
+      enable = true;
+      listenStream = "/run/webhook/socket";
+      hardening.enable = true;
+      hooks.echo = {
+        execute-command = "echo";
+        response-message = "Webhook is reachable!";
+      };
+    };
+
+    services.caddy = {
+      enable = true;
+      virtualHosts.":${toString internalPort2}".extraConfig = ''
+        reverse_proxy unix/run/webhook/socket
+      '';
+    };
+
+    networking.firewall.allowedTCPPorts = [ internalPort2 ];
   };
 
   extraPythonPackages = p: [
@@ -45,27 +75,28 @@ in
     p.types-requests
   ];
 
-  testScript =
-    { nodes, ... }:
-    ''
-      import requests
-      webhookMachine.wait_for_unit("webhook")
-      webhookMachine.wait_for_open_port(${toString internalPort})
+  testScript = ''
+    import requests
+    webhookMachine1.start()
+    webhookMachine2.start()
 
-      with subtest("Check that webhooks can be called externally"):
-        response = requests.get("http://localhost:${toString forwardedPort}/hooks/echo")
-        print(f"Response code: {response.status_code}")
-        print("Response: %r" % response.content)
+    webhookMachine1.wait_for_open_port(${toString internalPort})
 
-        assert response.status_code == 200
-        assert response.content == b"Webhook is reachable!"
+    with subtest("Check that webhooks can be called externally"):
+      response = requests.get("http://localhost:${toString forwardedPort}/hooks/echo")
+      assert response.status_code == 200
+      assert response.content == b"Webhook is reachable!"
 
-      with subtest("Check that templated webhooks can be called externally"):
-        response = requests.get("http://localhost:${toString forwardedPort}/hooks/echo-template")
-        print(f"Response code: {response.status_code}")
-        print("Response: %r" % response.content)
+    with subtest("Check that templated webhooks can be called externally"):
+      response = requests.get("http://localhost:${toString forwardedPort}/hooks/echo-template")
+      assert response.status_code == 200
+      assert response.content == b"Templates are working!"
 
-        assert response.status_code == 200
-        assert response.content == b"Templates are working!"
-    '';
+    webhookMachine2.wait_for_open_port(${toString internalPort2})
+
+    with subtest("Check that webhooks can be called externally through a reverse proxy via unix sockets"):
+      response = requests.get("http://localhost:${toString forwardedPort2}/hooks/echo")
+      assert response.status_code == 200
+      assert response.content == b"Webhook is reachable!"
+  '';
 }
