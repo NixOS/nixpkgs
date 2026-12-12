@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "athens";
-  version = "0.19.2";
+  version = "0.20.0";
 
   src = applyPatches {
     src = fetchFromGitHub {
