@@ -5,6 +5,7 @@
   fetchpatch,
   makeWrapper,
   imagemagick,
+  libjpeg,
   libxpm,
   libxmu,
   libxi,
@@ -24,12 +25,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-vFcqGIHl4gmHrFkBWLBBq3gDhFqWkQNtO6XpgvZtnKM=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     imagemagick
     makeWrapper
   ];
 
   buildInputs = [
+    libjpeg
     libxpm
     libxmu
     libxi
