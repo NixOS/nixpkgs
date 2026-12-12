@@ -32,14 +32,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "debian-devscripts";
-  version = "2.26.8";
+  version = "2.26.16";
 
   src = fetchFromGitLab {
     domain = "salsa.debian.org";
     owner = "debian";
     repo = "devscripts";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MlBofpMoNQffZXUQnaqv0blRwHOIhmVuHWYsttoPP5M=";
+    hash = "sha256-XqcoFWJ57JMthvYvnlgrulHb/HRdda7H0N1V/qKi2t0=";
   };
 
   patches = [
@@ -47,9 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/Debian/devscripts/pull/2
     ./hardening-check-obey-binutils-env-vars.patch
 
-    # Write to stdout and exit 0 for --help, --version
-    # https://salsa.debian.org/debian/devscripts/-/merge_requests/637
-    ./write-to-stdout-and-exit-0.patch
   ];
 
   postPatch = ''
