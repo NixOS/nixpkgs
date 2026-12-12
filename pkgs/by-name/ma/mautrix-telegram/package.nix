@@ -50,6 +50,7 @@ buildGoModule (finalAttrs: {
       bartoostveen
       nyanloutre
       nickcao
+      logn
     ];
     mainProgram = "mautrix-telegram";
   };
