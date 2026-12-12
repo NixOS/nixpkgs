@@ -18,10 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1ghvfa5ifa68b6imh85bkmy00r93c5f9hs6d039axb73gmma580p";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   buildInputs = [ perlPackages.perl ];
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
+    perlPackages.perl # Runs repo-generate and pod2man
   ];
 
   preBuild = ''

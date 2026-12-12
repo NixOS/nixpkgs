@@ -5,6 +5,7 @@
   openssl,
   python3,
   pkg-config,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,11 +20,19 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     openssl
     python3
+    bashNonInteractive # Shebang of fetchmailconf
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ pkg-config ];
 
-  configureFlags = [ "--with-ssl=${openssl.dev}" ];
+  configureFlags = [
+    "--with-ssl=${openssl.dev}"
+    # Python for fetchmailconf, otherwise searched in PATH
+    "PYTHON=${python3.interpreter}"
+  ];
 
   meta = {
     homepage = "https://www.fetchmail.info/";

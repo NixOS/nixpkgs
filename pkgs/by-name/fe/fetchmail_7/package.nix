@@ -4,6 +4,8 @@
   fetchFromGitLab,
   openssl,
   python3,
+  bashNonInteractive,
+  libintl,
   autoreconfHook,
   pkg-config,
   bison,
@@ -24,7 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     openssl
     python3
+    bashNonInteractive # Shebang of fetchmailconf
+    libintl # NLS where libc has no gettext
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -32,7 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
     flex
   ];
 
-  configureFlags = [ "--with-ssl=${openssl.dev}" ];
+  configureFlags = [
+    "--with-ssl=${openssl.dev}"
+    "PYTHON=${lib.getExe python3}"
+  ];
 
   postInstall = ''
     cp -a contrib/. $out/share/fetchmail-contrib
