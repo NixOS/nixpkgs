@@ -20,11 +20,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lunacy";
-  version = "14.1";
+  version = "15.0";
 
   src = fetchurl {
     url = "https://lcdn.icons8.com/setup/Lunacy_${finalAttrs.version}.deb";
-    hash = "sha256-riOlvd3ZxdCw5pe5v0R0jqVMpOFOiVfqxmgh8YqnPd0=";
+    hash = "sha256-y/18N27qzRUV2UDUJQmXIzgGXuCE6UhCIQrQ0epoWfI=";
   };
 
   buildInputs = [
