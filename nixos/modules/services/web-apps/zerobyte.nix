@@ -80,6 +80,12 @@ in
         directly to the internet; bind `HOST` to localhost and use a secure
         tunnel or an authenticating reverse proxy instead.
 
+        If you use a reverse proxy, preserve the browser's `Origin` and
+        `Sec-Fetch-Site` headers for CSRF protection. The origin of
+        `BASE_URL` is trusted automatically. If users also access Zerobyte
+        through other addresses, list their complete origins in
+        `TRUSTED_ORIGINS` as a comma-separated string.
+
         Do not put secrets here; use
         [](#opt-services.zerobyte.environmentFile) instead.
       '';
