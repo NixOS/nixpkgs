@@ -22,14 +22,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "SG-323";
-  version = "1.2.0";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "greyboxaudio";
     repo = "SG-323";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-rh39WakJbDjSJCE/RBAmJrSlJgR6sD5e8SNkbsFCdek=";
+    hash = "sha256-bmsoyZ445KQApNpoMMnf35yxKGBULhbTHYbIVK0lB7E=";
   };
 
   nativeBuildInputs = [
