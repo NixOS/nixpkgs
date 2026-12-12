@@ -247,8 +247,12 @@ lib.extendMkDerivation {
 
       inherit enableParallelBuilding;
 
-      # If not set to an explicit value, set the buildid empty for reproducibility.
-      ldflags = ldflags ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid=";
+      ldflags =
+        ldflags
+        # If not set to an explicit value, set the buildid empty for reproducibility.
+        ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid="
+        # Enables full RELRO: "mark a dynamically linked ELF object for immediate function binding"
+        ++ lib.optional (!stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isElf) "-bindnow";
 
       configurePhase =
         args.configurePhase or (
