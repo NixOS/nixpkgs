@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FBBkUbyHuzvkw0aD/Fy50n/RoIarru7mS3eU8TWk/Q0=";
   };
 
-  nativeBuildInputs = [ zstd ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [ zstd ];
 
   installPhase = ''
     mkdir -p $out/{bin,man}
