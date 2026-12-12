@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   nodejs-slim,
   pnpm_11,
@@ -25,11 +26,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-qRc67tvgncERh6FDJdydN6aL/a5bVSsQQir3KPp1cFk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     nodejs-slim
     pnpmConfigHook
     pnpmBuildHook
     pnpm
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
+    nodejs-slim # Shebang of dist/index.js
   ];
 
   pnpmDeps = fetchPnpmDeps {
