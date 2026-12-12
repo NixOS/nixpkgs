@@ -55,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     freetype
     libxft
-    luit
   ];
 
   configureFlags = [
@@ -74,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enableDecLocator "--enable-dec-locator";
 
   env = {
+    # Configure embeds the path to the host's locale converter.
+    LUIT = lib.getExe luit;
+
     # Work around broken "plink.sh".
     NIX_LDFLAGS = "-lXmu -lXt -lICE -lX11 -lfontconfig";
   }
