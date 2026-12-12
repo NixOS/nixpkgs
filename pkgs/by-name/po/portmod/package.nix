@@ -2,6 +2,7 @@
   lib,
   bubblewrap,
   cacert,
+  cctools,
   fetchFromGitLab,
   git,
   imagemagick,
@@ -9,6 +10,7 @@
   pkg-config,
   python3Packages,
   rustPlatform,
+  stdenv,
   tes3cmd,
   tr-patcher,
   zstd,
@@ -20,15 +22,15 @@ let
   src = fetchFromGitLab {
     owner = "portmod";
     repo = "Portmod";
-    rev = "aa454a8ed943758a2f73efa82766d5f627bb3ccd"; # Release 2.9.2 has no upstream tag
-    hash = "sha256-bnCyjHy3I5ETnfvkTGPEwVD5LtrvavU9AisFvQ942l8=";
+    tag = "v${version}";
+    hash = "sha256-/cO+NrGJwHj0S6Ubo8uXaIx/Qw+6V71mhLPLYIcscZI=";
   };
 
   portmod-rust = rustPlatform.buildRustPackage {
     inherit src version;
     pname = "portmod-rust";
 
-    cargoHash = "sha256-KVs1LqwsfWaQb91mhlyKMAh0uDEDDAJHsUSLMIfJq18=";
+    cargoHash = "sha256-WT1jn0j47SgCorrR5Rak16nkqF56YuYpLYW2/xZkNfk=";
 
     nativeBuildInputs = [
       pkg-config
@@ -37,18 +39,23 @@ let
 
     buildInputs = [ zstd ];
 
+    # PyO3 extension modules resolve Python symbols at load time
+    env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-arg=-undefined -C link-arg=dynamic_lookup";
+
     doCheck = false;
   };
 
   bin-programs = [
-    bubblewrap
     git
     python3Packages.virtualenv
     tr-patcher
     tes3cmd
     imagemagick
     openmw
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
+  # portmod runs otool to find the libraries the sandbox must allow
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
 
 in
 python3Packages.buildPythonApplication {
@@ -65,6 +72,12 @@ python3Packages.buildPythonApplication {
 
     substituteInPlace pyproject.toml \
       --replace '"setuptools-rust"' ""
+  '';
+
+  # let sandboxed pybuilds read the Nix store, where python and its libraries live
+  postPatch = ''
+    substituteInPlace portmod/execute.py \
+      --replace-fail '"/opt",' '"/opt", "/nix/store",'
   '';
 
   nativeBuildInputs = with python3Packages; [
@@ -97,10 +110,18 @@ python3Packages.buildPythonApplication {
     ]
     ++ bin-programs;
 
+  # The tests run portmod's sandbox (sandbox-exec on darwin), which cannot run inside the Nix build sandbox there
+  doCheck = !stdenv.hostPlatform.isDarwin;
+
   preCheck = ''
-    cp ${portmod-rust}/lib/libportmod.so portmodlib/portmod.so
+    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} portmodlib/portmod.so
     export HOME=$(mktemp -d)
   '';
+
+  pythonImportsCheck = [
+    "portmod"
+    "portmodlib.portmod"
+  ];
 
   # some test require network access
   disabledTests = [
@@ -119,10 +140,14 @@ python3Packages.buildPythonApplication {
 
   # for some reason, installPhase doesn't copy the compiled binary
   postInstall = ''
-    cp ${portmod-rust}/lib/libportmod.so $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
+    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
 
     makeWrapperArgs+=("--prefix" "GIT_SSL_CAINFO" ":" "${cacert}/etc/ssl/certs/ca-bundle.crt" \
       "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs}")
+  ''
+  # openmw-mods only looks for /Applications/OpenMW.app on darwin
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    makeWrapperArgs+=("--set-default" "OPENMW_VERSION_FILE" "${openmw}/Applications/OpenMW.app/Contents/Resources/resources/version")
   '';
 
   meta = {
