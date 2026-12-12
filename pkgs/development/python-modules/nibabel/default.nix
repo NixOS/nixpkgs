@@ -66,6 +66,8 @@ buildPythonPackage (finalAttrs: {
     zstd = lib.optionals (pythonOlder "3.14") [ backports-zstd ];
   });
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     addBinToPathHook
     gitMinimal
