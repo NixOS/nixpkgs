@@ -9,6 +9,7 @@
   meson-python,
   cython,
   cysignals,
+  pytest,
 
   # Reverse dependency
   sage,
@@ -17,18 +18,13 @@
 buildPythonPackage rec {
   pname = "cypari2";
   # upgrade may break sage, please test the sage build or ping the sage team on upgrade
-  version = "2.2.4";
+  version = "2.2.9";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-+fDplKmgsGRhkyBBHh2cMDFYhH4FW1gILv2t5ayX9hM=";
+    hash = "sha256-kvWvcR/AcP7IT96KQlFnAFqD4OoHaGw2xNKsjK/gic8=";
   };
-
-  preConfigure = ''
-    substituteInPlace cypari2/meson.build \
-       --replace-fail "'cypari2.py'" "'cypari2.pc'"
-  '';
 
   build-system = [
     meson-python
@@ -39,6 +35,10 @@ buildPythonPackage rec {
   nativeBuildInputs = [
     pari
     pkg-config
+  ];
+
+  nativeCheckInputs = [
+    pytest
   ];
 
   buildInputs = [
@@ -59,6 +59,6 @@ buildPythonPackage rec {
     description = "Cython bindings for PARI";
     license = lib.licenses.gpl2Plus;
     teams = [ lib.teams.sage ];
-    homepage = "https://github.com/defeo/cypari2";
+    homepage = "https://github.com/sagemath/cypari2";
   };
 }

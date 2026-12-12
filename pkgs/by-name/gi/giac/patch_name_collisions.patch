@@ -1,0 +1,12 @@
+--- a/src/optimization.cc
++++ b/src/optimization.cc
+@@ -1271,7 +1271,7 @@
+     vector<ulong> sets(comb(n,m).val);
+     int i=0;
+     for (ulong k=1;k<N;++k) {
+-        bitset<32> b(k);
++        std::bitset<32> b(k);
+         if (b.count()==(size_t)m)
+             sets[i++]=k;
+     }
+
