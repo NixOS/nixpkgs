@@ -61,6 +61,8 @@ buildPythonPackage rec {
     sqlite = [ aiosqlite ];
   };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     faker
     pytest-asyncio
