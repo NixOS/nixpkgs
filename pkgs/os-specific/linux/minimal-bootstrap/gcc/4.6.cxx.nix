@@ -53,6 +53,11 @@ let
   patches = [
     # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
     ./no-system-headers.patch
+
+    # libtool 2.2.7a links the archive members of a convenience library in the
+    # order find lists them, which depends on the file system, so
+    # libstdc++.a differs between builders
+    ./libtool-sort-archive-members.patch
   ];
 
   # config.sub was generated with outdated autotools, which get confused by
