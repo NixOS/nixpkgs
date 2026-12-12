@@ -5,6 +5,7 @@
   autoconf,
   automake,
   makeWrapper,
+  bashNonInteractive,
   python3,
   perl,
   perlPackages,
@@ -69,14 +70,19 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace springgraph/Makefile --replace '$(DESTDIR)/usr' "$out"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   # Perl is required for it's pod2man.
   # Python and Perl are required for patching the script interpreter paths.
   nativeBuildInputs = [
     autoconf
     automake
     makeWrapper
+    perl
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of gpg-mailkeys and gpgparticipants
     python3
     perl
     perlPackages.GnuPGInterface

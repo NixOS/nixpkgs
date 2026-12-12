@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   perl,
 }:
 
@@ -16,7 +17,13 @@ stdenv.mkDerivation {
     sha256 = "09qnss9pd4kr6qadvp62m2g8sfrj86fksi1rr8m8w4314pzfb93c";
   };
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the tools
+    perl
+  ];
 
   patchPhase = ''
     for i in execsnoop iolatency iosnoop kernel/funcslower killsnoop opensnoop; do

@@ -15,10 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1gkbm9ahj2mgqrkrfpibzclsriqgsbsvjh19fr815vpd9f6snkxv";
   };
 
-  buildInputs = [
-    perl
-    ronn
-  ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ ronn ];
+
+  buildInputs = [ perl ];
 
   unpackCmd = "";
   dontBuild = true;
