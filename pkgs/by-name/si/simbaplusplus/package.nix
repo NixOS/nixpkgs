@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
   # llvm-config --cxxflags exports -fno-exceptions, but z3's C++ headers require exception support.
   env.NIX_CFLAGS_COMPILE = "-fexceptions";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
   ];
@@ -37,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     z3
   ];
 
-  checkInputs = [
+  nativeCheckInputs = [
     python3
   ];
 
