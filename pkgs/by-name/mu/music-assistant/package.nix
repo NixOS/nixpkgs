@@ -82,14 +82,14 @@ assert
 
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.10.15";
+  version = "2.10.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-qbF/zTb3GYAMmGb9jQ6EAvT4zbgVQsnR3qvh7ngIaaA=";
+    hash = "sha256-Xz9WqN4bT9Tv5ULIDfDkrZnI5AK3aqC8VRxFhw4Zh6A=";
   };
 
   patches = [
@@ -196,6 +196,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       librosa
       markdownify
       mashumaro
+      meteorjson
+      meteorjson-orjson
       modern-colorthief
       music-assistant-frontend
       music-assistant-models
