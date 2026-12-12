@@ -19,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-eIYey7N3CWomEDYQ8OVdx/f6vZN+TavYhNMiYh5KJPo=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     autoreconfHook
+    pkg-config
   ];
 
   configureFlags = [

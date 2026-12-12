@@ -15,11 +15,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-iBhM8Mht/XncWU75cd485WK5GZtJNv78yMsFsD0eKWQ=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ cups ];
 
   configureFlags = [
     "--datarootdir=${placeholder "out"}/share"
     "PPDDIR=${placeholder "out"}/share/cups/model"
+    "CUPS_CONFIG=${lib.getExe' (lib.getDev cups) "cups-config"}"
   ];
 
   postInstall = ''
