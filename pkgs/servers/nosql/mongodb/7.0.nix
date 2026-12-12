@@ -21,16 +21,13 @@ let
 in
 buildMongoDB {
   inherit avxSupport;
-  version = "7.0.48";
-  hash = "sha256-2+MDQxXBR+yj89TCH9vX8WXpIWzHye9QhLGsdVXdUbo=";
+  version = "7.0.50";
+  hash = "sha256-yM4RU6Ylbh5US0T6YLrx8KOZI7KL74sBN8m9Wtr7low=";
   patches = [
     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
     # NameError: name 'SConsToolingMetrics' is not defined:
     # The recommended linker 'lld' is not supported with the current compiler configuration, you can try the 'gold' linker with '--linker=gold'.
     ./mongodb7-SConstruct.patch
-
-    # Fix building with python 3.12 since the imp module was removed
-    ./mongodb-python312.patch
 
     # mongodb-7_0's mozjs uses avx2 instructions
     # https://github.com/GermanAizek/mongodb-without-avx/issues/16
