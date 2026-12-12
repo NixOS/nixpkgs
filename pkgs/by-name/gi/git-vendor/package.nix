@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   writeShellScriptBin,
   skawarePackages,
 }:
@@ -35,10 +36,16 @@ stdenv.mkDerivation {
     MANPREFIX = "${placeholder "man"}/share/man/man1";
   };
 
-  buildInputs = [
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     # stubbing out a `git config` check that `make install` tries to do
     (writeShellScriptBin "git" "")
   ];
+
+  # Shebang of git-vendor
+  buildInputs = [ bashNonInteractive ];
 
   postInstall = ''
     ${
