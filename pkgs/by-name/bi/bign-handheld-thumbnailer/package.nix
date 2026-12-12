@@ -1,8 +1,8 @@
 {
   lib,
-  bign-handheld-thumbnailer,
-  cargo,
+  stdenv,
   fetchFromGitHub,
+  cargo,
   glib,
   meson,
   ninja,
@@ -10,13 +10,15 @@
   pkg-config,
   rustPlatform,
   rustc,
-  stdenv,
-  testers,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bign-handheld-thumbnailer";
   version = "1.2.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "MateusRodCosta";
@@ -30,8 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
   };
 
-  strictDeps = true;
-
   nativeBuildInputs = [
     cargo
     meson
@@ -44,26 +44,22 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ glib ];
 
   mesonFlags = [
-    "-Dupdate_mime_database=false"
+    (lib.mesonBool "generate_metainfo" true)
+    (lib.mesonBool "update_mime_database" false)
   ];
 
-  passthru = {
-    tests.version = testers.testVersion {
-      package = bign-handheld-thumbnailer;
-      version = "v${finalAttrs.version}";
-    };
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
-    updateScript = nix-update-script { };
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Thumbnailer for Nintendo handheld systems (Nintendo DS and 3DS) roms and files";
     homepage = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer";
-    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [ getchoo ];
+    platforms = lib.platforms.unix;
     mainProgram = "bign-handheld-thumbnailer";
-    # This is based on GIO
-    inherit (glib.meta) platforms;
   };
 })
