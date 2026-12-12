@@ -5,10 +5,13 @@
   colcon,
   setuptools,
   argcomplete,
+  flake8,
   pytestCheckHook,
   pytest-cov-stub,
+  scspell,
+  writableTmpDirAsHomeHook,
 }:
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "colcon-argcomplete";
   version = "0.3.3";
   pyproject = true;
@@ -16,9 +19,14 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "colcon";
     repo = "colcon-argcomplete";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-A6ia9OVZa+DwChVwCmkjvDtUloiFQyqtmhlaApbD7iI=";
   };
+
+  patches = [
+    # pkg_resources was removed in setuptools >= 82
+    ./no-pkg-resources.patch
+  ];
 
   build-system = [ setuptools ];
 
@@ -28,13 +36,20 @@ buildPythonPackage rec {
   ];
 
   nativeCheckInputs = [
+    flake8
     pytestCheckHook
     pytest-cov-stub
+    scspell
+    writableTmpDirAsHomeHook
   ];
 
-  disabledTestPaths = [
-    "test/test_flake8.py"
-    "test/test_spell_check.py"
+  enabledTestPaths = [ "test/" ];
+
+  enabledTests = [ "test" ];
+
+  disabledTests = [
+    # Fails with newer flake8 rules
+    "flake8"
   ];
 
   pythonImportsCheck = [
@@ -43,8 +58,10 @@ buildPythonPackage rec {
 
   meta = {
     description = "Extension for colcon-core to provide command line completion using argcomplete";
-    homepage = "https://github.com/colcon/colcon-argcomplete";
+    homepage = "https://colcon.readthedocs.io/en/released/";
+    downloadPage = "https://github.com/colcon/colcon-argcomplete";
+    changelog = "https://github.com/colcon/colcon-argcomplete/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ guelakais ];
   };
-}
+})
