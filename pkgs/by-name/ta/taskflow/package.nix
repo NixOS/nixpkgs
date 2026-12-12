@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # replace this with the native TF_USE_SYSTEM_DOCTEST once
+    # https://github.com/taskflow/taskflow/pull/820 is released.
     (replaceVars ./unvendor-doctest.patch {
       inherit doctest;
     })
@@ -54,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     # building the tests implies running them in the buildPhase
     (lib.cmakeBool "TF_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+
+    # taskflow registers many tests in one macro, which breaks with newer
+    # doctest versions which try to accomodate for clang 22+. use the opt-out
+    # described in https://github.com/doctest/doctest/pull/1079.
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DDOCTEST_COUNTER=__COUNTER__")
   ];
 
   doCheck = true;
