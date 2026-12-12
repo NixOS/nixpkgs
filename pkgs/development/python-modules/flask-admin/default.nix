@@ -52,14 +52,14 @@
 
 buildPythonPackage rec {
   pname = "flask-admin";
-  version = "2.2.1";
+  version = "2.2.1-unstable-2026-11-28";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets-eco";
     repo = "flask-admin";
-    tag = "v${version}";
-    hash = "sha256-Bxcj/BwEMd/Qzhs9cI2sAPzmQ0Ge/Gw2LztS7IrSCA4=";
+    rev = "691752ba6700f5befbf77dc45137d3acd161352f";
+    hash = "sha256-r9CvKLlucZw7vdCNYceJueGsOCKwpWd5uEEjTm5+1ZM=";
   };
 
   build-system = [ flit-core ];
