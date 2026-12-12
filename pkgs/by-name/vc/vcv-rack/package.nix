@@ -7,6 +7,7 @@
   fetchFromBitbucket,
   fetchFromGitHub,
   fetchpatch,
+  fetchzip,
   ghc_filesystem,
   glew,
   glfw,
@@ -76,10 +77,8 @@ let
     rev = "2fc6405883f8451944ed080547d073c8f9f31898";
     hash = "sha256-/QZFZuI5kSsEvSfMJlcqB1HiZ9Vcf3vqLqWIMEgxQK8=";
   };
-  pffft-source = fetchFromBitbucket {
-    owner = "jpommier";
-    repo = "pffft";
-    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+  pffft-source = fetchzip {
+    url = "https://vcvrack.com/downloads/dep/pffft.zip";
     hash = "sha256-gYaumUeXYf3axAexGqWI/tYBs1dyebjAESo4o/DTjCA=";
   };
   simde-source = fetchFromGitHub {
