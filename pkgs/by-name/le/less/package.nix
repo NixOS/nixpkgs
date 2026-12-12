@@ -1,6 +1,7 @@
 {
   lib,
   fetchurl,
+  bashNonInteractive,
   ncurses,
   pcre2,
   stdenv,
@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # shebang of libexec/less-osc8-open
     ncurses
     pcre2
   ];
