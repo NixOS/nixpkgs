@@ -15,13 +15,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "panel-material-ui";
-  version = "0.16.7";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "panel_material_ui";
     inherit (finalAttrs) version;
-    hash = "sha256-LrP7If6+EXP3K9fbU32IiikUBvpZ558zUZNy7EFdqZU=";
+    hash = "sha256-jec1Zs472mB3hw3Dk1VzQeF39VpFaTTTXL1rI6kfZ2w=";
   };
 
   # The sdist already ships the compiled JS bundle; compiling it would
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
   postPatch = ''
     # panel is only needed at build time to compile the JS bundle
     substituteInPlace pyproject.toml \
-      --replace-fail '"panel >=1.9.0", ' ""
+      --replace-fail "'panel >=1.10.0', " ""
   '';
 
   build-system = [
