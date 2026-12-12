@@ -14,7 +14,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pikpaktui";
-  version = "0.0.69";
+  version = "0.0.71";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Bengerthelorf";
     repo = "pikpaktui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sik2x/DkvQ2TKK4q7o4Md52G940Q5xbzxzEnFCbHMC4=";
+    hash = "sha256-ZAvmHJ/vyN6qjb+Lq2VTQbkzojyXsrKBCFoHnbhguOY=";
   };
 
-  cargoHash = "sha256-uAdszC084Q9wHwScnkQ057Ieeni13/n94inAYE+zWnY=";
+  cargoHash = "sha256-gX0Uxt0/9NoAN+rzRQEcYZRkjXxYNkATidzSn2xVRZQ=";
 
   nativeBuildInputs = [
     installShellFiles
