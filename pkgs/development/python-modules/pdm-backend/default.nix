@@ -6,7 +6,6 @@
   # tests
   editables,
   gitMinimal,
-  mercurial,
   pytestCheckHook,
   setuptools,
 }:
@@ -30,7 +29,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     editables
     gitMinimal
-    mercurial
+    #mercurial  # tested through mercurial.passthru.tests.pdm-backend instead
     pytestCheckHook
     setuptools
   ];
