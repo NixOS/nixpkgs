@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hishel";
-  version = "1.4.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "karpetrosyan";
     repo = "hishel";
     tag = finalAttrs.version;
-    hash = "sha256-55hoTxa8rQB4ZPQQ7dwTk0t3juUU2QJ0bjieXj9+MM4=";
+    hash = "sha256-H3OO4ekI2eLl8b6Gx7lS5qsxD69nW9t2afAapMjcWz4=";
   };
 
   postPatch = ''
