@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
     hash = "sha256-QPRyySqUu3ZYcuhoJ7g49di66ZhVqYJacDP3wJgDEtY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     automake
     autoconf
@@ -30,11 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     pkg-config
   ]
-  ++ lib.optional withTLS gnutls
   ++ lib.optionals withDocs [
     doxygen
     asciidoc
   ];
+  buildInputs = lib.optional withTLS gnutls;
   preConfigure = "./autogen.sh";
   configureFlags = [
     "--disable-shared"

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   gawk,
   git,
@@ -22,7 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-QWWIRhQ7OYtNoaApb+6B80NASngsjcZL7whpQF2Lpus=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-quick-stats
+  buildInputs = [ bashNonInteractive ];
 
   installFlags = [
     "PREFIX=${placeholder "out"}"
