@@ -112,12 +112,12 @@ in
 # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
 python.pkgs.buildPythonApplication rec {
   pname = "diffoscope";
-  version = "341";
+  version = "342";
   pyproject = true;
 
   src = fetchurl {
     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
-    hash = "sha256-wcta4UMCqE4IB7smgPYfg6S4Z3UiRqpCZ/i8F/zVQro=";
+    hash = "sha256-BOP6fM8nlTwkCqh6Elod5TggTIgM5nBHaQFuBDOd3ls=";
   };
 
   outputs = [
