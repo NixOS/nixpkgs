@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-xylIU2GY/1t9mA8zJzEjHwAIlvVxZmUAUdQ/IXEy+Wg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     ghostscript
     netpbm
@@ -28,13 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
+  # Host perl, gs and netpbm tools, which are not on PATH
   configurePhase = ''
     runHook preConfigure
 
     ./configure \
       --prefix="$out" \
       --without-mktexlsr \
-      --with-texpath=$out/share/texmf/tex/latex/html
+      --with-texpath=$out/share/texmf/tex/latex/html \
+      --with-perl=${lib.getExe perl} \
+      --with-extrapath=${lib.getBin ghostscript}/bin:${lib.getBin netpbm}/bin
 
     runHook postConfigure
   '';
