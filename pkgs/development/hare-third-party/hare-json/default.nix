@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hare-json";
-  version = "0.26.0.0";
+  version = "0.26.3.0";
 
   src = fetchFromSourcehut {
     owner = "~sircmpwn";
     repo = "hare-json";
     tag = finalAttrs.version;
-    hash = "sha256-vAT10QGFwazM5PYLQpW0ebFGa2sScXWM87jzI+m4/eM=";
+    hash = "sha256-A7jV567blSRtljeKhwiwf5Veu/oXn6CmRXUCbrap2Ww=";
   };
 
   nativeBuildInputs = [ hareHook ];
