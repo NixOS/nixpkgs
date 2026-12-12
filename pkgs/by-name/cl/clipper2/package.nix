@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clipper2";
-  version = "2.0.1";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
-    owner = "AngusJohnson";
+    owner = "PolyClipping";
     repo = "Clipper2";
     tag = "Clipper2_${finalAttrs.version}";
-    hash = "sha256-Pqmrj9SDooM+VU4ObQrtaU9+GN//FsD+Brp+OsN0cPM=";
+    hash = "sha256-B1iGhYSrgJ2NdO1iz8ly3s1iigHiF3ih2k4al1mrXJs=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/CPP";
@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_SHARED_LIBS=ON"
   ];
 
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-const-int-float-conversion";
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
@@ -37,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
       The Clipper2 library performs intersection, union, difference and XOR boolean operations on both simple and
       complex polygons. It also performs polygon offsetting.
     '';
-    homepage = "https://github.com/AngusJohnson/Clipper2";
+    homepage = "https://github.com/PolyClipping/Clipper2";
     license = lib.licenses.boost;
     maintainers = [ lib.maintainers.cadkin ];
     platforms = lib.platforms.all;
