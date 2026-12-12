@@ -48,6 +48,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/ukBaz/python-bluezero";
     changelog = "https://github.com/ukBaz/python-bluezero/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })
