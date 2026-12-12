@@ -5,7 +5,7 @@
 
   nodes = {
     machine =
-      { pkgs, ... }:
+      { config, pkgs, ... }:
       {
         environment.systemPackages = [
           pkgs.curl
@@ -15,7 +15,7 @@
         ];
 
         system.services.trailbase = {
-          imports = [ pkgs.trailbase.services.default ];
+          imports = [ config.modularServices.trailbase.default ];
           trailbase.address = "127.0.0.1:4000";
         };
       };

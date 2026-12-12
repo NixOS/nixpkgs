@@ -201,22 +201,40 @@ in
         Notification protocol that this service supports with the underlying service manager.
       '';
     };
+
+    meta.unsupported = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "binds privileged ports";
+      description = ''
+        Why this service cannot work in the environment that provides this module.
+
+        An environment registers a service it cannot support, and states the reason
+        here, rather than leaving it out: leaving it out means only that nobody has
+        tried. Importing such a service fails with this message.
+      '';
+    };
   };
 
   config = {
-    assertions = [
-      {
-        # `reloadSignal` derives `reloadCommand` at `mkDefault` priority below, so a
-        # conflict only exists when the user *also* set `reloadCommand` explicitly.
-        # An explicit (non-`mkDefault`) definition has `defaultOverridePriority`.
-        assertion =
-          !(
-            config.process.reloadSignal != null
-            && options.process.reloadCommand.highestPrio <= lib.modules.defaultOverridePriority
-          );
-        message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
+    assertions =
+      lib.optional (config.meta.unsupported != null) {
+        assertion = false;
+        message = config.meta.unsupported;
       }
-    ];
+      ++ [
+        {
+          # `reloadSignal` derives `reloadCommand` at `mkDefault` priority below, so a
+          # conflict only exists when the user *also* set `reloadCommand` explicitly.
+          # An explicit (non-`mkDefault`) definition has `defaultOverridePriority`.
+          assertion =
+            !(
+              config.process.reloadSignal != null
+              && options.process.reloadCommand.highestPrio <= lib.modules.defaultOverridePriority
+            );
+          message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
+        }
+      ];
 
     process.reloadCommand = lib.mkIf (config.process.reloadSignal != null) (
       lib.mkDefault "${pkgs.coreutils}/bin/kill -${config.process.reloadSignal} $MAINPID"

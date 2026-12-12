@@ -2,11 +2,11 @@
 {
   name = "git-pages-modular-service";
 
-  nodes.machine = { pkgs, ... }: {
+  nodes.machine = { config, pkgs, ... }: {
     environment.systemPackages = [ pkgs.curl ];
 
     system.services.git-pages = {
-      imports = [ pkgs.git-pages.services.default ];
+      imports = [ config.modularServices.git-pages.default ];
       git-pages = {
         settings.server = {
           pages = "tcp/:3000";
