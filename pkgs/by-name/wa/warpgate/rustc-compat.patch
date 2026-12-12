@@ -1,0 +1,310 @@
+diff --git a/warpgate-admin/src/api/cluster_proxy.rs b/warpgate-admin/src/api/cluster_proxy.rs
+index a962103..14053b4 100644
+--- a/warpgate-admin/src/api/cluster_proxy.rs
++++ b/warpgate-admin/src/api/cluster_proxy.rs
+@@ -306,7 +306,7 @@ pub async fn forward_websocket(
+ fn path_and_query(req: &Request) -> String {
+     req.original_uri()
+         .path_and_query()
+-        .map_or_default(|p| p.as_str().to_string())
++        .map(|p| p.as_str().to_string()).unwrap_or_default()
+ }
+ 
+ /// Cluster-hop header filter: everything the general proxy deny-list blocks
+diff --git a/warpgate-admin/src/api/gitops.rs b/warpgate-admin/src/api/gitops.rs
+index 005f53f..42c6030 100644
+--- a/warpgate-admin/src/api/gitops.rs
++++ b/warpgate-admin/src/api/gitops.rs
+@@ -262,7 +262,7 @@ impl Api {
+             return Ok(GetGitopsSyncPlanResponse::NotFound);
+         };
+         Ok(GetGitopsSyncPlanResponse::Ok(Json(
+-            row.plan.map_or_default(|plan| plan.0),
++            row.plan.map(|plan| plan.0).unwrap_or_default(),
+         )))
+     }
+ 
+diff --git a/warpgate-common/src/config/warnings.rs b/warpgate-common/src/config/warnings.rs
+index ec2cae6..42e179b 100644
+--- a/warpgate-common/src/config/warnings.rs
++++ b/warpgate-common/src/config/warnings.rs
+@@ -27,8 +27,8 @@ pub fn emit_runtime_warning(message: String) {
+ }
+ 
+ pub fn warnings() -> Vec<String> {
+-    let mut warnings = CONFIG_WARNINGS.lock().map_or_default(|w| w.clone());
+-    warnings.extend(RUNTIME_WARNINGS.lock().map_or_default(|w| w.clone()));
++    let mut warnings = CONFIG_WARNINGS.lock().map(|w| w.clone()).unwrap_or_default();
++    warnings.extend(RUNTIME_WARNINGS.lock().map(|w| w.clone()).unwrap_or_default());
+     warnings
+ }
+ 
+diff --git a/warpgate-common/src/helpers/websocket.rs b/warpgate-common/src/helpers/websocket.rs
+index cab04a2..d375c93 100644
+--- a/warpgate-common/src/helpers/websocket.rs
++++ b/warpgate-common/src/helpers/websocket.rs
+@@ -67,7 +67,7 @@ impl TungsteniteCompatibleWebsocketMessage for reqwest_websocket::Message {
+                     .map_or(reqwest_websocket::CloseCode::Normal, |data| {
+                         u16::from(data.code).into()
+                     }),
+-                reason: data.map_or_default(|data| data.reason.to_string()),
++                reason: data.map(|data| data.reason.to_string()).unwrap_or_default(),
+             },
+             tungstenite::Message::Frame(_) => unreachable!(),
+         }
+diff --git a/warpgate-core/src/config_providers/sso_user.rs b/warpgate-core/src/config_providers/sso_user.rs
+index fdf2136..fd69c35 100644
+--- a/warpgate-core/src/config_providers/sso_user.rs
++++ b/warpgate-core/src/config_providers/sso_user.rs
+@@ -47,7 +47,7 @@ pub async fn resolve_and_map_sso_user<C: ConfigProvider + Send + ?Sized>(
+             let mut roles: Vec<String> = if remote_groups.is_empty() {
+                 Vec::new()
+             } else {
+-                mappings.get("*").map_or_default(RoleMapping::roles)
++                mappings.get("*").map(RoleMapping::roles).unwrap_or_default()
+             };
+             for group in &remote_groups {
+                 if let Some(mapping) = mappings.get(group) {
+diff --git a/warpgate-core/src/ticket_requests.rs b/warpgate-core/src/ticket_requests.rs
+index c697b44..f728cc4 100644
+--- a/warpgate-core/src/ticket_requests.rs
++++ b/warpgate-core/src/ticket_requests.rs
+@@ -389,7 +389,7 @@ pub async fn activate_ticket_request(
+     let username = warpgate_db_entities::User::Entity::find_by_id(user_id)
+         .one(db_conn)
+         .await?
+-        .map_or_default(|user| user.username);
++        .map(|user| user.username).unwrap_or_default();
+ 
+     let txn = begin_write(db_conn).await?;
+ 
+diff --git a/warpgate-db-entities/src/Target.rs b/warpgate-db-entities/src/Target.rs
+index 2074082..a59004c 100644
+--- a/warpgate-db-entities/src/Target.rs
++++ b/warpgate-db-entities/src/Target.rs
+@@ -134,7 +134,7 @@ where
+         [
+             t.name.as_str(),
+             t.description.as_str(),
+-            group.map_or_default(|g| g.name.as_str()),
++            group.map(|g| g.name.as_str()).unwrap_or_default(),
+         ]
+     })
+     .iter()
+diff --git a/warpgate-desktop-ui/src/lib.rs b/warpgate-desktop-ui/src/lib.rs
+index 2388fd1..5cf89df 100644
+--- a/warpgate-desktop-ui/src/lib.rs
++++ b/warpgate-desktop-ui/src/lib.rs
+@@ -135,19 +135,19 @@ fn render(screen: Screen, tick: u64, text: &str, boxes: Option<CharBoxes>) -> Ve
+         .max(0);
+     Image::new(image, Point::new(x0, logo_y))
+         .draw(&mut fb)
+-        .into_ok();
++        .unwrap_or_else(|e| match e {});
+ 
+     bouncy_ball::bouncy_ball(tick, cx, cy)
+         .into_styled(PrimitiveStyle::with_fill(FG))
+         .draw(&mut fb)
+-        .into_ok();
++        .unwrap_or_else(|e| match e {});
+ 
+     let style = MonoTextStyle::new(&FONT_10X20, FG);
+     let mut y = cy + 88;
+     for line in text.split('\n') {
+         Text::with_alignment(line, Point::new(cx, y), style, Alignment::Center)
+             .draw(&mut fb)
+-            .into_ok();
++            .unwrap_or_else(|e| match e {});
+         y += 26;
+     }
+ 
+diff --git a/warpgate-gitops/src/plan.rs b/warpgate-gitops/src/plan.rs
+index 22d4b4e..fdf44ef 100644
+--- a/warpgate-gitops/src/plan.rs
++++ b/warpgate-gitops/src/plan.rs
+@@ -220,7 +220,7 @@ pub fn plan(provider: ProviderId, desired: &[Resource], current: &Current, prune
+     for resource in desired {
+         let kind = ResourceKind::from(resource);
+         let name = &resource.metadata().name;
+-        let candidates = rows.get(&kind).map_or_default(Vec::as_slice);
++        let candidates = rows.get(&kind).map(Vec::as_slice).unwrap_or_default();
+         let row = references
+             .row(kind, name)
+             .and_then(|(id, _)| candidates.iter().find(|row| row.id == id))
+diff --git a/warpgate-gitops/src/source.rs b/warpgate-gitops/src/source.rs
+index ad7a50a..d5800e3 100644
+--- a/warpgate-gitops/src/source.rs
++++ b/warpgate-gitops/src/source.rs
+@@ -110,7 +110,7 @@ fn account(username: Option<&str>, password: Option<Secret<String>>) -> Option<A
+     }
+     Some(Account {
+         username: username.unwrap_or(TOKEN_USERNAME).to_owned(),
+-        password: password.map_or_default(|password| password.expose_secret().clone()),
++        password: password.map(|password| password.expose_secret().clone()).unwrap_or_default(),
+         oauth_refresh_token: None,
+     })
+ }
+diff --git a/warpgate-gitops/src/types.rs b/warpgate-gitops/src/types.rs
+index d6eb266..37a8737 100644
+--- a/warpgate-gitops/src/types.rs
++++ b/warpgate-gitops/src/types.rs
+@@ -38,7 +38,7 @@ impl Resource {
+         Ok(match kind {
+             ResourceKind::Target => {
+                 let mut value = value.clone();
+-                let references = value.get_mut("spec").map_or_default(OptionReferences::take);
++                let references = value.get_mut("spec").map(OptionReferences::take).unwrap_or_default();
+                 let mut manifest: Manifest<TargetSpec> = serde_path_to_error::deserialize(&value)?;
+                 manifest.spec.references = references;
+                 Self::Target(manifest)
+diff --git a/warpgate-protocol-http/src/api/ticket_requests.rs b/warpgate-protocol-http/src/api/ticket_requests.rs
+index aeffdec..bef341f 100644
+--- a/warpgate-protocol-http/src/api/ticket_requests.rs
++++ b/warpgate-protocol-http/src/api/ticket_requests.rs
+@@ -242,7 +242,7 @@ impl Api {
+                 .find_related(Target::Entity)
+                 .one(db)
+                 .await?
+-                .map_or_default(|t| t.name);
++                .map(|t| t.name).unwrap_or_default();
+             views.push(TicketRequestModel {
+                 id: req.id,
+                 user_id: req.user_id,
+@@ -345,7 +345,7 @@ impl Api {
+                 .find_related(Target::Entity)
+                 .one(db)
+                 .await?
+-                .map_or_default(|t| t.name);
++                .map(|t| t.name).unwrap_or_default();
+             result.push(MyTicketModel {
+                 id: ticket.id,
+                 target_name,
+diff --git a/warpgate-protocol-kubernetes/src/audit.rs b/warpgate-protocol-kubernetes/src/audit.rs
+index c8080d2..38bf3dd 100644
+--- a/warpgate-protocol-kubernetes/src/audit.rs
++++ b/warpgate-protocol-kubernetes/src/audit.rs
+@@ -354,7 +354,7 @@ pub fn classify_node_run(
+     // The kubelet runs the first `cmd`, split on single spaces with no quoting.
+     let cmd = query_pairs(query)
+         .find(|(key, _)| key == "cmd")
+-        .map_or_default(|(_, value)| value);
++        .map(|(_, value)| value).unwrap_or_default();
+ 
+     Some(StreamOperation {
+         pod: PodRef {
+diff --git a/warpgate-protocol-kubernetes/src/server/handlers.rs b/warpgate-protocol-kubernetes/src/server/handlers.rs
+index 461091c..e573799 100644
+--- a/warpgate-protocol-kubernetes/src/server/handlers.rs
++++ b/warpgate-protocol-kubernetes/src/server/handlers.rs
+@@ -1005,14 +1005,14 @@ fn requested_websocket_protocols(headers: &http::HeaderMap) -> Vec<String> {
+     headers
+         .get(http::header::SEC_WEBSOCKET_PROTOCOL)
+         .and_then(|value| value.to_str().ok())
+-        .map_or_default(|value| {
++        .map(|value| {
+             value
+                 .split(',')
+                 .map(str::trim)
+                 .filter(|protocol| !protocol.is_empty())
+                 .map(ToOwned::to_owned)
+                 .collect()
+-        })
++        }).unwrap_or_default()
+ }
+ 
+ #[cfg(test)]
+diff --git a/warpgate-protocol-ssh/src/server/russh_handler.rs b/warpgate-protocol-ssh/src/server/russh_handler.rs
+index ac1997b..67cc423 100644
+--- a/warpgate-protocol-ssh/src/server/russh_handler.rs
++++ b/warpgate-protocol-ssh/src/server/russh_handler.rs
+@@ -283,12 +283,12 @@ impl russh::server::Handler for ServerHandler {
+         response: Option<russh::server::Response<'a>>,
+     ) -> Result<Auth, Self::Error> {
+         let user = Secret::new(user.to_string());
+-        let response = response.map_or_default(|response| {
++        let response = response.map(|response| {
+             response
+                 .filter_map(|b| String::from_utf8(b.to_vec()).ok())
+                 .map(Secret::new)
+                 .collect::<Vec<_>>()
+-        });
++        }).unwrap_or_default();
+ 
+         let (tx, rx) = oneshot::channel();
+ 
+diff --git a/warpgate-protocol-ssh/src/server/service_output.rs b/warpgate-protocol-ssh/src/server/service_output.rs
+index 4d2662e..b59c990 100644
+--- a/warpgate-protocol-ssh/src/server/service_output.rs
++++ b/warpgate-protocol-ssh/src/server/service_output.rs
+@@ -26,7 +26,7 @@ pub(super) fn paint_fg<S: Display>(fg: Color, dimmed: bool, text: S) -> String {
+     let _ = buf.set_color(ColorSpec::new().set_fg(Some(fg)).set_dimmed(dimmed));
+     let _ = write!(buf, "{text}");
+     let _ = buf.reset();
+-    String::from_utf8_lossy_owned(buf.into_inner())
++    String::from_utf8_lossy(&buf.into_inner()).into_owned()
+ }
+ 
+ #[derive(Clone)]
+diff --git a/warpgate-protocol-ssh/src/server/session.rs b/warpgate-protocol-ssh/src/server/session.rs
+index 7c4f162..bcff538 100644
+--- a/warpgate-protocol-ssh/src/server/session.rs
++++ b/warpgate-protocol-ssh/src/server/session.rs
+@@ -211,7 +211,7 @@ fn format_web_auth_instructions(login_url: Option<Url>, identification_string: &
+         .map(|c| c.to_string())
+         .collect::<Vec<_>>()
+         .join(" ");
+-    let url_line = login_url.map_or_default(|u| format!("{u}\n"));
++    let url_line = login_url.map(|u| format!("{u}\n")).unwrap_or_default();
+     format!(
+         "-----------------------------------------------------------------------\n\
+          Please verify the SSH authentication request in your browser.\n\
+diff --git a/warpgate-protocol-vnc/src/lib.rs b/warpgate-protocol-vnc/src/lib.rs
+index 047e7c6..20ed69c 100644
+--- a/warpgate-protocol-vnc/src/lib.rs
++++ b/warpgate-protocol-vnc/src/lib.rs
+@@ -1,3 +1,4 @@
++#![feature(slice_split_once)]
+ #![recursion_limit = "256"]
+ use std::fmt::Debug;
+ 
+diff --git a/warpgate-protocol-vnc/src/server/protocol.rs b/warpgate-protocol-vnc/src/server/protocol.rs
+index e793707..920c9a3 100644
+--- a/warpgate-protocol-vnc/src/server/protocol.rs
++++ b/warpgate-protocol-vnc/src/server/protocol.rs
+@@ -377,7 +377,7 @@ where
+                 }
+                 let mut text = vec![0u8; len];
+                 reader.read_exact(&mut text).await?;
+-                ClientEvent::Clipboard(String::from_utf8_lossy_owned(text))
++                ClientEvent::Clipboard(String::from_utf8_lossy(&text).into_owned())
+             }
+             150 => {
+                 // EnableContinuousUpdates: enable + x + y + w + h.
+diff --git a/warpgate-protocol-vnc/src/server/rfb.rs b/warpgate-protocol-vnc/src/server/rfb.rs
+index 76a4f02..4530e86 100644
+--- a/warpgate-protocol-vnc/src/server/rfb.rs
++++ b/warpgate-protocol-vnc/src/server/rfb.rs
+@@ -268,8 +268,8 @@ where
+     let mut pass = vec![0u8; pass_len];
+     stream.read_exact(&mut pass).await?;
+     Ok((
+-        String::from_utf8_lossy_owned(user),
+-        String::from_utf8_lossy_owned(pass),
++        String::from_utf8_lossy(&user).into_owned(),
++        String::from_utf8_lossy(&pass).into_owned(),
+     ))
+ }
+ 
+diff --git a/warpgate/src/commands/client_keys.rs b/warpgate/src/commands/client_keys.rs
+index cffb9b3..f6b5123 100644
+--- a/warpgate/src/commands/client_keys.rs
++++ b/warpgate/src/commands/client_keys.rs
+@@ -20,7 +20,7 @@ pub async fn command(params: &GlobalParams) -> Result<()> {
+         let backend = key
+             .secret_key
+             .as_reference()
+-            .map_or_default(|r| format!(" (from secret backend '{}')", r.backend));
++            .map(|r| format!(" (from secret backend '{}')", r.backend)).unwrap_or_default();
+         println!("{} {}{default}{backend}", key.public_key, key.label);
+     }
+     Ok(())
