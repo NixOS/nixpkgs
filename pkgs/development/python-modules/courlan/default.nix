@@ -3,13 +3,10 @@
   buildPythonPackage,
   fetchFromGitHub,
 
-  # build-system,
+  # build-system
   setuptools,
 
   # dependencies
-  babel,
-  langcodes,
-  tld,
   urllib3,
 
   # tests
@@ -19,37 +16,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "courlan";
-  version = "1.4.0";
+  version = "1.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "adbar";
     repo = "courlan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hDbeAd/gil6S8zggBjmrDmnW3DMMdRvG1vULuhYA1zc=";
+    hash = "sha256-9noxPEbIV+ZlPwqriAzV0DxpxsYfTQ8prRvxBxsoHgg=";
   };
-
-  # Tests try to write to /tmp directly. use $TMPDIR instead.
-  postPatch =
-    let
-      courlanBinPath = "${placeholder "out"}/bin/courlan";
-    in
-    ''
-      substituteInPlace tests/unit_tests.py \
-        --replace-fail \
-          'assert os.system("courlan --help") == 0' \
-          'assert subprocess.run(["${courlanBinPath}", "--help"]).returncode == 0' \
-        --replace-fail \
-          'courlan_bin = "courlan"' \
-          'courlan_bin = "${courlanBinPath}"'
-    '';
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [
+    "urllib3"
+  ];
   dependencies = [
-    babel
-    langcodes
-    tld
     urllib3
   ];
 
@@ -57,9 +39,6 @@ buildPythonPackage (finalAttrs: {
     pytest-httpserver
     pytestCheckHook
   ];
-
-  # disable tests that require an internet connection
-  disabledTests = [ "test_urlcheck" ];
 
   pythonImportsCheck = [ "courlan" ];
 

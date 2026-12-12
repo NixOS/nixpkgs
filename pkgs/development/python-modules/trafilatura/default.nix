@@ -11,7 +11,6 @@
   charset-normalizer,
   courlan,
   htmldate,
-  justext,
   lxml,
   urllib3,
 
@@ -23,21 +22,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trafilatura";
-  version = "2.3.1";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "adbar";
     repo = "trafilatura";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VcS0x7lU7bHIyJJm+tQVa8Eypyu5cvXjZ+i3tG/N7z0=";
+    hash = "sha256-jsBq/8P1fZ3s/fTgUa8VokaQRHPuEucaRqEK5mOYv8g=";
   };
 
   build-system = [ setuptools ];
 
   pythonRelaxDeps = [
-    "charset_normalizer"
-    "lxml"
     "urllib3"
   ];
   dependencies = [
@@ -45,7 +42,6 @@ buildPythonPackage (finalAttrs: {
     charset-normalizer
     courlan
     htmldate
-    justext
     lxml
     urllib3
   ];
