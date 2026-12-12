@@ -16,6 +16,9 @@ stdenv.mkDerivation rec {
     sha256 = "11d5f98cjafiv9h9zzzrw2s06s2fvdg8gp64km7mdprd2xmy6dih";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [ ./default_path.patch ];
 
   prePatch = ''

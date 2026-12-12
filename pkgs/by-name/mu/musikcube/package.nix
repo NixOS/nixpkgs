@@ -1,5 +1,6 @@
 {
   asio,
+  bashNonInteractive,
   cmake,
   curl,
   fetchFromGitHub,
@@ -47,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -73,7 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
     pulseaudio
   ]
   ++ lib.optionals sndioSupport [ sndio ]
-  ++ lib.optionals pipewireSupport [ pipewire ];
+  ++ lib.optionals pipewireSupport [ pipewire ]
+  # Shebangs of the musikcube and musikcubed launchers
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   cmakeFlags = [ "-DDISABLE_STRIP=true" ];
 
