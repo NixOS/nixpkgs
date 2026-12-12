@@ -21,8 +21,6 @@ let
       # Extension version numbers are integers
       version,
       sha256,
-      # Hex-encoded string of JSON bytes
-      metadata,
     }:
 
     stdenv.mkDerivation {
@@ -34,14 +32,6 @@ let
         }.v${toString version}.shell-extension.zip";
         inherit sha256;
         stripRoot = false;
-        # The download URL may change content over time. This is because the
-        # metadata.json is automatically generated, and parts of it can be changed
-        # without making a new release. We simply substitute the possibly changed fields
-        # with their content from when we last updated, and thus get a deterministic output
-        # hash.
-        postFetch = ''
-          echo "${metadata}" | base64 --decode > $out/metadata.json
-        '';
       };
       nativeBuildInputs = with pkgs; [ buildPackages.glib ];
       buildPhase = ''
