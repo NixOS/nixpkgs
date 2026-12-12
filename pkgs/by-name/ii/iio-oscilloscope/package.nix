@@ -16,6 +16,7 @@
   libxml2,
   curl,
   jansson,
+  bashNonInteractive,
   enable9361 ? true,
   libad9361,
   # enable9166 ? true,
@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '${"\${CMAKE_SYSTEM_NAME} MATCHES \"Linux\""}' 'TRUE'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -62,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the osc-wrapper script
     libiio
     glib
     gtk3
