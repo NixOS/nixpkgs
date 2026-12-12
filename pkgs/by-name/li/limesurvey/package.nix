@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation rec {
   pname = "limesurvey";
-  version = "6.17.19+260832";
+  version = "7.12.1+261125";
 
   src = fetchFromGitHub {
     owner = "LimeSurvey";
     repo = "LimeSurvey";
     tag = version;
-    hash = "sha256-N+JODjMfWa7Z4mjvL8zAoXWwDAbqtNpHTWUV1o0hl2I=";
+    hash = "sha256-SBwWovDiPNnseCk3Qxj8pC9X5epMwf0r5FsuJ70J69I=";
   };
 
   phpConfig = writeText "config.php" ''
