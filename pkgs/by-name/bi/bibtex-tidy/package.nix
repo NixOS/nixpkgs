@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "bibtex-tidy";
-  version = "1.15.1";
+  version = "1.16.0";
 
   src = fetchFromGitHub {
     owner = "FlamingTempura";
     repo = "bibtex-tidy";
     rev = "v${version}";
-    hash = "sha256-iCdLxQJZsMPRzEAB1uiuxNWu+urrP88Z6qhHQj/xSFs=";
+    hash = "sha256-0a3yyC7FQBNQeIyFitb/Afs0MPz7PWofphqDJiST+0k=";
   };
 
-  npmDepsHash = "sha256-0nxqPpKM54MApd6X9/U7Eo/qnr0ya4BXi8OnsWDXha8=";
+  npmDepsHash = "sha256-NdqMYbmXwyjac5QOSgzbizefvEOb6EFg4kobnRL0Hf0=";
 
   passthru.tests = {
     version = testers.testVersion {
