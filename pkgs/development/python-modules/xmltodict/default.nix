@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xmltodict";
-  version = "1.0.5";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "martinblech";
     repo = "xmltodict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZUkmRjbQ7+bmJqg3yNqvTW+RJcIJ8kMTDPuT13LRSwg=";
+    hash = "sha256-5BPk3kP+JAGq0NxFq57+J6pqVUd8Vf7gUiVKTv3W4W8=";
   };
 
   build-system = [ setuptools ];
