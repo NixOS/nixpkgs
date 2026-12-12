@@ -23,11 +23,11 @@ stdenvNoCC.mkDerivation (
     sources = {
       aarch64-darwin = {
         name = "Aptakube_${finalAttrs.version}_universal.dmg";
-        hash = "sha256-rlQehd722iXHiHD7lKz+4+BoXbo433/dcxNuVfLB+sw=";
+        hash = "sha256-ncbyl3sJ1xiNSIqBGMk7JCvbbRsJTFaEONkW3QQSKic=";
       };
       x86_64-linux = {
         name = "aptakube_${finalAttrs.version}_amd64.deb";
-        hash = "sha256-p/XK89f97KUM6ubIpEoHXwv6mWmK6rUcGuxPNJ7YWRc=";
+        hash = "sha256-9IPIguYIfGYeF4lNTFmzZCTFG4lS3SBgEBkvI1puIRY=";
       };
     };
 
@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (
   in
   {
     pname = "aptakube";
-    version = "1.23.0";
+    version = "1.23.1";
 
     __structuredAttrs = true;
     strictDeps = true;
