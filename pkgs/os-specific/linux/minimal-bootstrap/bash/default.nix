@@ -124,6 +124,15 @@ bootBash.runCommand "${pname}-${version}"
       --disable-dependency-tracking \
       --without-bash-malloc
 
+    # builtins/psize.sh reads the pipe capacity from a file right after the
+    # pipeline that runs psize.aux.  Bash 2.05b returns from a pipeline when its
+    # last command exits, so the read can come before psize.aux has written, and
+    # the probe then falls back to 512.  Use the capacity of a Linux pipe with
+    # 4 KiB pages, 16 pages.  The empty psize.aux keeps make from running the
+    # probe, since pipesize.h is newer than it.
+    touch builtins/psize.aux
+    echo '#define PIPESIZE 65536' > builtins/pipesize.h
+
     # Build
     make -j $NIX_BUILD_CORES SHELL=bash
 
