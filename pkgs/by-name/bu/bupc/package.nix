@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
   coreutils,
 }:
@@ -25,7 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
   # Used during the configure phase
   env.ENVCMD = "${coreutils}/bin/env";
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    perl # Runs multiconf.pl in configure
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of upcc, upcrun and other scripts
+    perl
+  ];
 
   meta = {
     description = "Compiler for the Berkely Unified Parallel C language";
