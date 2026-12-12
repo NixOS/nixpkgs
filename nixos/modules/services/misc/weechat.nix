@@ -20,9 +20,18 @@ in
       default = "/var/lib/weechat";
     };
 
+    terminal = lib.mkOption {
+      description = "Which terminal multiplexer to use for weechat.";
+      default = "screen";
+      type = lib.types.enum [
+        "screen"
+        "tmux"
+      ];
+    };
+
     sessionName = lib.mkOption {
-      description = "Name of the `screen` session for weechat.";
-      default = "weechat-screen";
+      description = "Name of the `screen` or `tmux` session for weechat.";
+      default = "weechat";
       type = lib.types.str;
     };
 
@@ -75,14 +84,21 @@ in
         StateDirectoryMode = 750;
         RemainAfterExit = "yes";
       };
-      script =
-        lib.mkIf (!cfg.headless)
-          "exec ${config.security.wrapperDir}/screen -Dm -S ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}";
+      script = lib.mkIf (!cfg.headless) (
+        lib.mkMerge [
+          (lib.mkIf (cfg.terminal == "screen")
+            "exec ${config.security.wrapperDir}/screen -Dm -S ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}"
+          )
+          (lib.mkIf (cfg.terminal == "tmux")
+            "exec ${lib.getExe pkgs.tmux} new-session -d -s ${cfg.sessionName} ${cfg.binary} --dir ${cfg.root}"
+          )
+        ]
+      );
       wantedBy = [ "multi-user.target" ];
       wants = [ "network.target" ];
     };
 
-    security.wrappers.screen = lib.mkIf (!cfg.headless) {
+    security.wrappers.screen = lib.mkIf (!cfg.headless || cfg.terminal == "screen") {
       setuid = true;
       owner = "root";
       group = "root";
