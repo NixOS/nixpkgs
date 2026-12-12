@@ -5,6 +5,7 @@
   python3Packages,
   installShellFiles,
   procps,
+  udevCheckHook,
 
   buildPackages,
 }:
@@ -28,6 +29,9 @@ python3Packages.buildPythonPackage rec {
 
   nativeBuildInputs = [
     installShellFiles
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    udevCheckHook
   ];
 
   build-system = with python3Packages; [
@@ -49,6 +53,12 @@ python3Packages.buildPythonPackage rec {
 
   postInstall = ''
     installManPage man/ykman.1
+  ''
+  # Grants the logged-in user access to the keyboard (OTP) interface, which
+  # systemd's default rules don't cover. Taken from the archived
+  # yubikey-personalization, as recommended by upstream's doc/Device_Permissions.adoc.
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 ${./69-yubikey.rules} $out/lib/udev/rules.d/69-yubikey.rules
   ''
   + (
     let

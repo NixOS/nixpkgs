@@ -23,9 +23,7 @@ in
     services = {
       pcscd.enable = true;
 
-      # The udev rules we want aren't included in the yubikey-manager package, but
-      # we can get them from yubikey-personalization.
-      udev.packages = [ pkgs.yubikey-personalization ];
+      udev.packages = [ cfg.package ];
     };
   };
 }
