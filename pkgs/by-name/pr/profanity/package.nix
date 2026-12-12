@@ -60,10 +60,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     meson
     pkg-config
     ninja
+  ]
+  # Checked by find_program in meson.build; profanity runs it from PATH
+  ++ lib.optionals (notifySupport && stdenv.hostPlatform.isDarwin) [
+    terminal-notifier
   ];
 
   buildInputs = [
@@ -84,9 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals pluginSupport [
     lua5_5
-  ]
-  ++ lib.optionals (notifySupport && stdenv.hostPlatform.isDarwin) [
-    terminal-notifier
   ]
   ++ lib.optionals omemoSupport [
     libsignal-protocol-c
