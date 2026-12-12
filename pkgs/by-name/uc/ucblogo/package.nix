@@ -21,16 +21,24 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QofC7G6IS5TNxwRm23uhuThLou05etGuG/S3Wm29yUI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf-archive
     texinfo
     texliveTeTeX
     wrapGAppsHook3
+    wxwidgets_3_2 # WX_CONFIG_CHECK
   ];
 
   buildInputs = [
-    wxwidgets_3_2
+    wxwidgets_3_2 # Linked library
+  ];
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   meta = {
