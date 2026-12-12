@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   curl,
   whois,
@@ -25,8 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-d1DlPX1FZNBh1u55DN3S/7/8Q0RElJ6os5J9XlH+EOU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of asn
   ];
 
   installPhase = ''
