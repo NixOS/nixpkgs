@@ -36,6 +36,8 @@ buildPythonPackage rec {
 
   dependencies = [ scim2-models ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     portpicker
