@@ -1097,6 +1097,9 @@ builtins.intersectAttrs super {
   splitmix = dontCheck super.splitmix;
   splitmix_0_1_1 = dontCheck super.splitmix_0_1_1;
 
+  # Break infinite recursion cycle between QuickCheck and split
+  split = dontCheck super.split;
+
   # Break infinite recursion
   # hedgehog (dep)→ async (dep)→ unordered-containers (test)→ nothunks (test)→ hedgehog
   nothunks = dontCheck super.nothunks;
@@ -1708,6 +1711,23 @@ builtins.intersectAttrs super {
       export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
     '';
   }) super.ghc-typelits-natnormalise;
+
+  # Same as ghc-typelits-natnormalise
+  clash-prelude = overrideCabal (drv: {
+    preCheck = (drv.preCheck or "") + ''
+      export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
+    '';
+  }) super.clash-prelude;
+
+  # The test suite spawns a fresh `ghc` subprocess that loads CheckedLiterals
+  # as a plugin. Point GHC_PACKAGE_PATH at the cabal inplace db so the
+  # just-built library is visible.
+  # https://hydra.nixos.org/build/326308168
+  checked-literals = overrideCabal (drv: {
+    preCheck = (drv.preCheck or "") + ''
+      export NIX_GHC_PACKAGE_PATH_FOR_TEST="$PWD/dist/package.conf.inplace/:$packageConfDir:"
+    '';
+  }) super.checked-literals;
 
   # based on https://github.com/gibiansky/IHaskell/blob/aafeabef786154d81ab7d9d1882bbcd06fc8c6c4/release.nix
   ihaskell = overrideCabal (drv: {
@@ -2360,6 +2380,10 @@ builtins.intersectAttrs super {
       "--skip=/Cabal.Paths/paths"
       "--skip=/Cabal.ReplOptions" # >= 0.23
     ];
+
+    # https://github.com/sol/doctest/issues/494
+    editedCabalFile = null;
+    revision = null;
   }) super.doctest;
 
   # tracked upstream: https://github.com/snapframework/openssl-streams/pull/11
