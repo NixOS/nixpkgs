@@ -33,7 +33,6 @@ lib:
   ethtool,
   socat,
   iptables,
-  bridge-utils,
   iproute2,
   kmod,
   lvm2,
@@ -91,7 +90,6 @@ buildGoModule (finalAttrs: {
     ethtool # ethtool
     socat # socat
     iptables # iptables iptables-restore iptables-save
-    bridge-utils # brctl
     iproute2 # ip tc
     kmod # modprobe
     lvm2 # dmsetup
