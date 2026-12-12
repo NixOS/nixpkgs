@@ -27,6 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace build.gradle \
       --replace "git = grgit.open(dir: project.rootDir)" "" \
       --replace "revision = git.head().id" "revision = '${finalAttrs.version}'"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # macAppBundle requires /usr/libexec/java_home (unavailable in sandbox)
+    substituteInPlace build.gradle \
+      --replace-fail "apply plugin: 'edu.sc.seis.macAppBundle'" ""
+    sed -i '/^macAppBundle {/,/^}/d' build.gradle
+    sed -i '/^copyToResourcesJava\.dependsOn/,/^}/d' build.gradle
   '';
 
   nativeBuildInputs = [
@@ -41,6 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
+  # Fix Gradle daemon connection inside the Darwin sandbox
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
+  };
+
   gradleBuildTask = "tgz";
 
   installPhase = ''
@@ -53,8 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    # last successful hydra build on darwin was in 2024
-    broken = stdenv.hostPlatform.isDarwin;
     homepage = "https://www.mucommander.com/";
     description = "Cross-platform file manager";
     license = lib.licenses.gpl3;
