@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation {
   pname = "libchdr";
-  version = "0-unstable-2025-12-27";
+  version = "0-unstable-2026-11-28";
 
   src = fetchFromGitHub {
     owner = "rtissera";
     repo = "libchdr";
-    rev = "07a7dad23378b001f4ab174ef51bd6553f883edd";
-    hash = "sha256-FCZ442mDF/pO5sNHNcPtWxSOB8o3I0YwwNXzu1B2vVQ=";
+    rev = "72db197125ab29f1ef3bec4066884ec0e10851c8";
+    hash = "sha256-acBxiUhEc/PAaXzXCCBXuwUR3AN3Zh0innN3vyksXac=";
   };
 
   nativeBuildInputs = [
