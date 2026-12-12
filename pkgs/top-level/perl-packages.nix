@@ -21649,6 +21649,26 @@ with self;
     };
   };
 
+  MediaWikiAPI = buildPerlPackage {
+    pname = "MediaWiki-API";
+    version = "0.52";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/E/EX/EXOBUZZ/MediaWiki-API-0.52.tar.gz";
+      hash = "sha256-L1Cp2F6/bxK6yeCfUrz+rSz0GYAsFRkbFyck7i9J0MI=";
+    };
+    propagatedBuildInputs = [
+      JSON
+      LWP
+    ];
+    preCheck = "rm t/10-api.t"; # Edits a public test wiki when the network is reachable
+    meta = {
+      description = "Perl interface to the MediaWiki API";
+      homepage = "https://github.com/joolswills/mediawikiapi";
+      license = lib.licenses.gpl3Plus;
+      maintainers = with lib.maintainers; [ yiyu ];
+    };
+  };
+
   Memoize = buildPerlPackage {
     pname = "Memoize";
     version = "1.16";
