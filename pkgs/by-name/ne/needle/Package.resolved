@@ -1,0 +1,51 @@
+{
+  "originHash" : "e1800a4cc05b60f01a0ef78a7b3d41f61721ad3e303198dad33b10603b00c0b9",
+  "pins" : [
+    {
+      "identity" : "swift-common",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/uber/swift-common.git",
+      "state" : {
+        "revision" : "32c4757e0702686df12c32e06b9bbf815ec4e641",
+        "version" : "0.5.0"
+      }
+    },
+    {
+      "identity" : "swift-concurrency",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/uber/swift-concurrency.git",
+      "state" : {
+        "revision" : "e29e42c41c47c82ec32d3a2b2695719c32415ca9",
+        "version" : "0.7.1"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-syntax.git",
+      "state" : {
+        "branch" : "0e85cf7",
+        "revision" : "0e85cf739b10103190a2d7e6de0c0532a0514981"
+      }
+    },
+    {
+      "identity" : "swift-system",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-system.git",
+      "state" : {
+        "revision" : "836bc4557b74fe6d2660218d56e3ce96aff76574",
+        "version" : "1.1.1"
+      }
+    },
+    {
+      "identity" : "swift-tools-support-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-tools-support-core",
+      "state" : {
+        "revision" : "4f07be3dc201f6e2ee85b6942d0c220a16926811",
+        "version" : "0.2.7"
+      }
+    }
+  ],
+  "version" : 3
+}
