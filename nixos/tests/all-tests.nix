@@ -733,6 +733,7 @@ in
   ft2-clone = runTest ./ft2-clone.nix;
   galene = import ./galene.nix { inherit runTest; };
   gancio = runTest ./gancio.nix;
+  garage-ui = runTest ./garage-ui.nix;
   garage_2 = import ./garage {
     inherit runTest;
     package = pkgsLinux.garage_2;
