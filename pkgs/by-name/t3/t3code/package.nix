@@ -1,12 +1,24 @@
 {
   lib,
+  stdenv,
   callPackage,
+  chromium,
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
+  browser ?
+    if
+      lib.elem stdenv.hostPlatform.system [
+        "x86_64-linux"
+        "aarch64-linux"
+      ]
+    then
+      chromium
+    else
+      null,
   enableBitbucket ? false,
   bitbucket-cli,
   enableClaude ? false,
@@ -34,6 +46,10 @@
 }:
 
 let
+  withBrowser = browser != null;
+  browserAppArmorPath =
+    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
+
   runtimePackages =
     lib.optionals enableAzureDevOps [
       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
@@ -77,10 +93,18 @@ let
       "--set-default"
       "T3CODE_RESOURCE_MONITOR_PATH"
       (lib.getExe t3code-resource-monitor)
+    ]
+    ++ lib.optionals withBrowser [
+      "--set-default"
+      "T3CODE_BROWSER_PATH"
+      (lib.getExe browser)
+      "--set-default"
+      "T3CODE_BROWSER_APPARMOR_PATH"
+      browserAppArmorPath
     ];
 
 in
-symlinkJoin {
+symlinkJoin (finalAttrs: {
   pname = "t3code";
   inherit (t3code-unwrapped) version;
   __structuredAttrs = true;
@@ -100,6 +124,13 @@ symlinkJoin {
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
   }
+  // lib.optionalAttrs withBrowser {
+    inherit browser;
+    tests.browser = callPackage ./browser-test.nix {
+      inherit browser;
+      t3code = finalAttrs.finalPackage;
+    };
+  }
   // t3code-unwrapped.passthru;
 
   meta = {
@@ -115,4 +146,4 @@ symlinkJoin {
       platforms
       ;
   };
-}
+})
