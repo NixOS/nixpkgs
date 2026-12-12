@@ -45,6 +45,7 @@ buildGoModule rec {
   src = gitSrc;
 
   vendorHash = "sha256-0cTW01f9yputdqLvpfISaS50Jeolh12OTP+NjsgXncA=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
 
   vendorHash = "sha256-Yin8hNavlcANY8ynmzceLVHUfgk/MbH9Xx9MfW12E+0=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"
