@@ -102,6 +102,9 @@
         with subtest("/bin/sh comes from the image"):
           machine.succeed("/bin/sh -c true")
 
+        with subtest("systemd is not tainted"):
+          assert "Tainted" not in machine.succeed("systemctl status")
+
       tmp_disk_machine = create_disk_image(
         "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img",
         "${nodes.machine.system.build.image}/${nodes.machine.image.filePath}",
