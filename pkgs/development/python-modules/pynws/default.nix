@@ -38,6 +38,8 @@ buildPythonPackage rec {
 
   optional-dependencies.retry = [ tenacity ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     freezegun
     pytest-aiohttp
