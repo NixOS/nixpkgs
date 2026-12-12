@@ -14,6 +14,8 @@ let
 
   mingw64 = pkgsCross.mingw-ucrt-x86_64;
 
+  dll-build = mkVkd3dProton mingw64.stdenv;
+
   mkVkd3dProton =
     stdenv':
     let
@@ -32,7 +34,10 @@ let
         meson
         ninja
         wine
-      ];
+      ]
+      # The dll-build is not used to build the Linux library. This is added, so
+      # that Hydra builds and caches it.
+      ++ lib.optionals (!isWindows) [ dll-build ];
 
       buildInputs = lib.optionals isWindows [ mingw64.windows.pthreads ];
 
@@ -53,7 +58,7 @@ let
       }
       // lib.optionalAttrs (!isWindows) {
         # Real d3d12.dll / d3d12core.dll PE binaries
-        dll = mkVkd3dProton mingw64.stdenv;
+        dll = dll-build;
       };
 
       meta = {
