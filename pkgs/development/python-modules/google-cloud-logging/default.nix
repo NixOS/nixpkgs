@@ -23,13 +23,13 @@
 
 buildPythonPackage rec {
   pname = "google-cloud-logging";
-  version = "3.17.0";
+  version = "3.17.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_logging";
     inherit version;
-    hash = "sha256-1zQ/K4K0+ekkS/yKunrQNMQV+bu0Be0o0RJao30nC3I=";
+    hash = "sha256-UjuUC1LV8riEtaGJmBaOrcCgLAhVqb5YD2DYJNHKFzU=";
   };
 
   build-system = [ setuptools ];
