@@ -19,10 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   postUnpack = ''sourceRoot+="/sdk/cpp/build/autotools"'';
 
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail "curl-config --" "${lib.getExe' (lib.getDev curl) "curl-config"} --"
+  '';
+
   propagatedBuildInputs = [
     zlib
     curl
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     autoreconfHook
