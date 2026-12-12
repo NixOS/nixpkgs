@@ -63,8 +63,7 @@ Exceptions to this rule are:
   {
     patchedPackageJSON = final.runCommand "package.json" { } ''
       ${lib.getExe jq} '.version = "0.4.0" |
-        .devDependencies."@jsdoc/cli" = "^0.2.5"
-        ${sonar-src}/package.json > $out
+        .devDependencies."@jsdoc/cli" = "^0.2.5"' ${sonar-src}/package.json > $out
     '';
   }
   ```
@@ -142,6 +141,24 @@ If these are not defined, `npm pack` may miss some files, and no binaries are pr
 * `makeWrapperArgs`: Flags to pass to `makeWrapper`, added to executable calling the generated `.js` with `node` as an interpreter. These scripts are defined in `package.json`.
 * `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`. Defaults to `pkgs.nodejs`.
 * `npmDeps`: The dependencies used to build the npm package. Especially useful to not have to recompute workspace dependencies.
+
+#### Patching the project's `package.json` or `package-lock.json` files {#javascript-buildNpmPackage-patching}
+
+In `prePatch` and `postPatch`, refer to tools from `nativeBuildInputs` by their store path:
+
+```nix
+{
+  postPatch = ''
+    ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json > package.json.tmp
+    mv package.json.tmp package.json
+  '';
+}
+```
+
+`buildNpmPackage` passes `prePatch`, `patches` and `postPatch` to `fetchNpmDeps` unless you set `npmDeps`.
+`fetchNpmDeps` then fetches the dependencies from the patched `package-lock.json`.
+The patch phase therefore also runs in the `npmDeps` derivation.
+That derivation uses `stdenvNoCC` and does not get the package's `nativeBuildInputs`.
 
 #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
 
