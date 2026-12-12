@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
+  bashNonInteractive,
   makeWrapper,
   networkmanager,
   rofi-unwrapped,
@@ -34,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rofi-vpn
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Rofi-based interface to enable VPN connections with NetworkManager";

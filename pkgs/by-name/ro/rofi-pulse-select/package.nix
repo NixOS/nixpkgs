@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitLab,
   lib,
+  bashNonInteractive,
   makeWrapper,
   ponymix,
   rofi-unwrapped,
@@ -34,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rofi-pulse-select
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Rofi-based interface to select source/sink (aka input/output) with PulseAudio";
