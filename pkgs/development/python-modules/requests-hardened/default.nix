@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
   build-system = [ uv-build ];
   dependencies = [ requests ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pproxy
     pytest-socket
