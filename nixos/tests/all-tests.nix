@@ -520,6 +520,7 @@ in
     _module.args.enableXWayland = false;
   };
   coturn = runTest ./coturn.nix;
+  coturn-modular = runTest ./coturn-modular.nix;
   couchdb = runTest ./couchdb.nix;
   credentials-fwcfg = runTest {
     imports = [ ./credentials.nix ];
