@@ -20,5 +20,5 @@ update-source-version mochi "$latestVersion" --system=x86_64-linux
 # Update hash for aarch64-darwin
 url=$(nix-instantiate --eval --json -E "with import ./. { system = \"aarch64-darwin\"; }; mochi.src.url" | tr -d '"')
 hash=$(nix-prefetch-url "$url")
-sriHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$hash")
+sriHash=$(nix-hash --to-sri --type sha256 "$hash")
 update-source-version mochi "$latestVersion" "$sriHash" --system=aarch64-darwin  --ignore-same-version

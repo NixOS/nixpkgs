@@ -30,7 +30,7 @@ for platform in "${!platforms[@]}"; do
     url="https://github.com/realm/SwiftLint/releases/download/${version}/${filename}"
     echo "Fetching hash for $platform ($filename)..."
     sha256hash="$(nix-prefetch-url --type sha256 "$url")"
-    hash="$(nix hash convert --to sri --hash-algo sha256 "$sha256hash")"
+    hash="$(nix-hash --to-sri --type sha256 "$sha256hash")"
     jq --arg platform "$platform" \
        --arg filename "$filename" \
        --arg hash "$hash" \

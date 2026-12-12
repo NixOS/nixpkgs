@@ -37,7 +37,7 @@ fi
 
 url="https://github.com/${repo}/releases/download/${tag}/${filename}"
 sha256hash="$(nix-prefetch-url --type sha256 "$url")"
-hash="$(nix hash convert --to sri --hash-algo sha256 "$sha256hash")"
+hash="$(nix-hash --to-sri --type sha256 "$sha256hash")"
 
 sources_tmp="$(mktemp)"
 jq -n --arg v "$version" --arg t "$tag" '{version: $v, tag: $t, platforms: {}}' > "$sources_tmp"

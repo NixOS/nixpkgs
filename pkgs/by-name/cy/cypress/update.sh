@@ -25,7 +25,7 @@ update_hash() {
   echo "Fetching hash for $nix_system ($platform)..."
   local hash sri_hash old_hash
   hash=$(nix-prefetch-url --unpack --type sha256 "$url" 2>/dev/null)
-  sri_hash=$(nix hash convert --hash-algo sha256 --to sri "$hash")
+  sri_hash=$(nix-hash --to-sri --type sha256 "$hash")
 
   old_hash=$(sed -n "/${nix_system}/,/hash/s/.*hash = \"\(.*\)\";/\1/p" "$package_nix")
 

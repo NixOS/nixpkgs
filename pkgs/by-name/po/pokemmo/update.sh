@@ -51,13 +51,11 @@ if [ "$zip_revision" != "$revision" ]; then
   exit 1
 fi
 
-zip_hash="$(nix --extra-experimental-features nix-command hash convert \
-  --hash-algo sha256 --to sri "$zip_hash")"
+zip_hash="$(nix-hash --to-sri --type sha256 "$zip_hash")"
 
 dmg_hash="$(nix-prefetch-url --quiet \
   "https://dl.pokemmo.com/PokeMMO-v${launcher_version}.dmg")"
-dmg_hash="$(nix --extra-experimental-features nix-command hash convert \
-  --hash-algo sha256 --to sri "$dmg_hash")"
+dmg_hash="$(nix-hash --to-sri --type sha256 "$dmg_hash")"
 
 sed -i \
   -e "s|  version = \"[0-9][0-9]*\";|  version = \"$revision\";|" \

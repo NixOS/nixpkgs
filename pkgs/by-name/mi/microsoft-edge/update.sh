@@ -125,11 +125,7 @@ update_linux() {
     fi
 
     new_hash="$(
-        nix --extra-experimental-features nix-command \
-            hash convert \
-            --hash-algo sha256 \
-            --to sri \
-            "$(nix-prefetch-url "$download_url")"
+        nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$download_url")"
     )"
 
     sed -i \
@@ -165,11 +161,7 @@ update_darwin() {
     fi
 
     new_hash="$(
-        nix --extra-experimental-features nix-command \
-            hash convert \
-            --hash-algo sha256 \
-            --to sri \
-            "$(nix-prefetch-url "$url")"
+        nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")"
     )"
 
     sed -i \
@@ -239,11 +231,7 @@ update_msedgedriver() {
         url="https://msedgedriver.microsoft.com/${version}/edgedriver_${driver_arch}.zip"
 
         new_hash="$(
-            nix --extra-experimental-features nix-command \
-                hash convert \
-                --hash-algo sha256 \
-                --to sri \
-                "$(nix-prefetch-url --unpack "$url")"
+            nix-hash --to-sri --type sha256 "$(nix-prefetch-url --unpack "$url")"
         )"
 
         hashes["$driver_arch"]="$new_hash"

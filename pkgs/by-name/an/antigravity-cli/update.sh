@@ -29,8 +29,7 @@ sources=$(jq -n --arg version "$latestVersion" '{version: $version, platforms: {
 for platform in "${!platforms[@]}"; do
     entry=$(jq -e --arg p "${platforms[$platform]}" '.platforms[$p]' <<<"$manifest")
     url=$(jq -r .url <<<"$entry")
-    hash=$(nix --extra-experimental-features nix-command hash convert \
-        --hash-algo sha512 --to sri "$(jq -r .sha512 <<<"$entry")")
+    hash=$(nix-hash --to-sri --type sha512 "$(jq -r .sha512 <<<"$entry")")
     sources=$(jq --arg system "${platform%.*}" --arg libc "${platform#*.}" \
         --arg url "$url" --arg hash "$hash" \
         '.platforms[$system][$libc] = {url: $url, hash: $hash}' <<<"$sources")

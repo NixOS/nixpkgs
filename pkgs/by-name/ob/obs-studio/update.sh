@@ -21,8 +21,7 @@ systems=(
 
 for entry in "${systems[@]}"; do
   read -r system key name <<<"$entry"
-  hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
-    "$(jq -r --arg key "$key" '.hashes[$key]' <<<"$cef")")
+  hash=$(nix-hash --to-sri --type sha256 "$(jq -r --arg key "$key" '.hashes[$key]' <<<"$cef")")
   jq -n --arg system "$system" --arg name "$name" --arg hash "$hash" \
     --argjson revision "$(jq --arg key "$key" '.revision[$key]' <<<"$cef")" \
     '{key: $system, value: {name: $name, revision: $revision, hash: $hash}}'
