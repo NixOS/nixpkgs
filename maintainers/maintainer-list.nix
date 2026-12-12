@@ -30438,6 +30438,11 @@
     github = "tingerrr";
     githubId = 137803093;
   };
+  tioan = {
+    github = "tioan";
+    githubId = 259990;
+    name = "Mattheus Happe";
+  };
   tiptenbrink = {
     email = "tip@tenbrinkmeijs.com";
     github = "tiptenbrink";
