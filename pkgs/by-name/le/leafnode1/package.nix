@@ -16,7 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-ipv6"
+    "PCRE2CONFIG=${lib.getExe' (lib.getDev pcre2) "pcre2-config"}"
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [ pcre2 ];
 
