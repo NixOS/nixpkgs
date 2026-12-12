@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-O94qItpOhLyWxdj7TXljacMbufbYGZw4F5FRS/o7qME=";
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [
     # This test requires external network access
     "--skip=resolve_domain"
