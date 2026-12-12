@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   replaceVars,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -65,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "run-dir" "/run/gdm")
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dconf
     glib # for glib-compile-schemas
@@ -79,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     accountsservice
     audit
+    bashNonInteractive # Shebang of Xsession
     glib
     json-glib
     keyutils
