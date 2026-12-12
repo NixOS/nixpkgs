@@ -4,6 +4,7 @@
   _experimental-update-script-combinators,
   audacious-plugins,
   fetchFromGitHub,
+  gettext,
   meson,
   ninja,
   nix-update-script,
@@ -23,7 +24,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-+WzKbPtY9LuuT8INH4A6fiCoK0Z4RG1drmintQ7Lh5A=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    gettext
     meson
     ninja
     pkg-config
