@@ -3,7 +3,6 @@
   fetchFromGitHub,
   buildGoModule,
   versionCheckHook,
-  makeWrapper,
 }:
 
 buildGoModule (finalAttrs: {
@@ -19,8 +18,6 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-B4ocfZFvRQIy3+Ve301HIbUFPSxdzvp+t/lSALc6gUU=";
 
-  nativeBuildInputs = [ makeWrapper ];
-
   proxyVendor = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
@@ -31,13 +28,17 @@ buildGoModule (finalAttrs: {
     "-X=github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=${finalAttrs.version}"
   ];
 
+  # Disable self-update without a wrapper flag, which breaks callers passing --no-update
+  postPatch = ''
+    substituteInPlace main.go \
+      --replace-fail 'if !*noUpdate {' 'if false {'
+  '';
+
   # Test cases run git clone and require network access
   doCheck = false;
 
   postInstall = ''
     rm $out/bin/{generate,snifftest}
-
-    wrapProgram $out/bin/trufflehog --add-flags --no-update
   '';
 
   doInstallCheck = true;
