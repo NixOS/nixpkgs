@@ -1,6 +1,6 @@
 {
   addDriverRunpath,
-  alsa-lib,
+  alsa-lib-with-plugins,
   flite,
   gamemode,
   glfw3-minecraft,
@@ -96,7 +96,7 @@ symlinkJoin {
         sdl3
 
         ## openal
-        alsa-lib
+        alsa-lib-with-plugins
         libjack2
         libpulseaudio
         pipewire
