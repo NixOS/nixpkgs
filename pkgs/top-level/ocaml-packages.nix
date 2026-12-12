@@ -755,13 +755,21 @@ let
 
         gendarme = callPackage ../development/ocaml-modules/gendarme { };
 
+        gendarme-cbor = callPackage ../development/ocaml-modules/gendarme/encoders { type = "cbor"; };
+
         gendarme-csv = callPackage ../development/ocaml-modules/gendarme/encoders { type = "csv"; };
 
         gendarme-ezjsonm = callPackage ../development/ocaml-modules/gendarme/encoders { type = "ezjsonm"; };
 
         gendarme-json = callPackage ../development/ocaml-modules/gendarme/encoders { type = "json"; };
 
+        gendarme-msgpack = callPackage ../development/ocaml-modules/gendarme/encoders { type = "msgpack"; };
+
+        gendarme-otoml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "otoml"; };
+
         gendarme-toml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "toml"; };
+
+        gendarme-to-ml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "to-ml"; };
 
         gendarme-yaml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "yaml"; };
 

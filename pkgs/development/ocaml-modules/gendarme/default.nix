@@ -8,7 +8,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "gendarme";
-  version = "0.6";
+  version = "0.7";
 
   minimalOCamlVersion = "4.13";
 
@@ -16,7 +16,7 @@ buildDunePackage (finalAttrs: {
     owner = "bensmrs";
     repo = "gendarme";
     tag = finalAttrs.version;
-    hash = "sha256-oXJq2lG8XcF/yGtIsomqYDG5sGRPvAiG2ZtKmLaZgN0=";
+    hash = "sha256-iAR/yfWP4NZ65EjPPBNEOqmJ80Yl5+/NzNs9LAUsR0Y=";
   };
 
   propagatedBuildInputs = [
