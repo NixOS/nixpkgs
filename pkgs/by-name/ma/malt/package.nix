@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cmake,
   nodejs,
+  bashNonInteractive,
   libelf,
   libunwind,
 }:
@@ -30,8 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_JEMALLOC" false)
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [
+    bashNonInteractive # Shebang of malt
     libelf
     libunwind
   ];
