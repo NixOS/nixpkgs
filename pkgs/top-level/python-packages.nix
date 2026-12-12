@@ -7075,6 +7075,8 @@ self: super: with self; {
 
   gitlike-commands = callPackage ../development/python-modules/gitlike-commands { };
 
+  gitlint-core = callPackage ../development/python-modules/gitlint-core { };
+
   gitpython = callPackage ../development/python-modules/gitpython { };
 
   giturlparse = callPackage ../development/python-modules/giturlparse { };
