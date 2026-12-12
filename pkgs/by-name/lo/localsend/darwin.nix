@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/localsend/localsend/releases/download/v${finalAttrs.version}/LocalSend-${finalAttrs.version}.dmg";
-    hash = "sha256-k6uITCcDoPq9cmEQl7JhbA3vhsQlbOoq3XoP823Xazo=";
+    hash = "sha256-VkV4nMl2KYuJMmfAJfCUXYZzuu07swKiAeuLlpkeQ9Q=";
   };
 
   nativeBuildInputs = [
