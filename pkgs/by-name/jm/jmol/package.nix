@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   unzip,
   makeDesktopItem,
   jre8,
@@ -42,6 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
       url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${finalAttrs.version}/Jmol-${finalAttrs.version}-binary.tar.gz";
       hash = "sha256-eZuRhI8r2I1kud6EG9aakWiFI6R40VDTfdQ7z/n5sJ8=";
     };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/jmol and share/jmol/jmol.sh
+  buildInputs = [ bashNonInteractive ];
 
   patchPhase = ''
     sed -i -e "4s:.*:command=${jre8}/bin/java:" -e "10s:.*:jarpath=$out/share/jmol/Jmol.jar:" -e "11,21d" jmol
