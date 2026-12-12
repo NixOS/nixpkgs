@@ -18,6 +18,7 @@
   which,
   libuuid,
   libtpms,
+  testers,
 }:
 let
   # Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
@@ -30,13 +31,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tpm2-tss";
-  version = "4.2.2";
+  version = "4.2.3";
 
   src = fetchFromGitHub {
     owner = "tpm2-software";
     repo = "tpm2-tss";
     tag = finalAttrs.version;
-    hash = "sha256-+/eAa1yJZlwrkhVyZ4pFklAK1dW6LdbPOZB7XVtJVT0=";
+    hash = "sha256-+d1HDD+UVM0ULcARJ2E2eBtUYe127CmHN4FAyTh7VT0=";
   };
 
   outputs = [
@@ -160,6 +161,10 @@ stdenv.mkDerivation (finalAttrs: {
   # before we could run tests, so we make turn checkPhase into installCheckPhase
   installCheckTarget = "check";
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "OSS implementation of the TCG TPM2 Software Stack (TSS2)";
     homepage = "https://github.com/tpm2-software/tpm2-tss";
@@ -168,6 +173,25 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       baloo
       scottstephens
+    ];
+    pkgConfigModules = [
+      "tss2-esys"
+      "tss2-fapi"
+      "tss2-mu"
+      "tss2-policy"
+      "tss2-rc"
+      "tss2-sys"
+      "tss2-tctildr"
+      "tss2-tcti-cmd"
+      "tss2-tcti-device"
+      "tss2-tcti-i2c-helper"
+      "tss2-tcti-libtpms"
+      "tss2-tcti-mssim"
+      "tss2-tcti-null"
+      "tss2-tcti-pcap"
+      "tss2-tcti-spidev"
+      "tss2-tcti-spi-helper"
+      "tss2-tcti-swtpm"
     ];
   };
 })

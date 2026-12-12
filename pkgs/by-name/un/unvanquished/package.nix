@@ -3,6 +3,7 @@
   stdenv,
   fetchzip,
   fetchFromGitHub,
+  fetchpatch,
   sdl3,
   buildFHSEnv,
   cmake,
@@ -150,6 +151,17 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     cmake
     copyDesktopItems
+  ];
+
+  patches = [
+    (fetchpatch {
+      # nettle 4 compat
+      # https://github.com/DaemonEngine/Daemon/pull/1973
+      url = "https://github.com/DaemonEngine/Daemon/commit/379d88a0687995b6cb6074368fcc68c163e5242d.patch";
+      hash = "sha256-E6Uu9k+w5FifUSE4M5LYODJwKDPWCGSfOmFvSLmAFiI=";
+      stripLen = 1;
+      extraPrefix = "daemon/";
+    })
   ];
 
   buildInputs = [

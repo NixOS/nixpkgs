@@ -15,12 +15,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8TofYbwsnenv5GuC6FjkUt9rBTULEb5nhknuxr2ckQg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   postPatch = ''
     patchShebangs harness
 
     # Makefile is too optimistic, gcc is too smart
     substituteInPlace harness/Makefile \
-      --replace "-Werror" ""
+      --replace-fail "-Werror" ""
   '';
 
   makeFlags = [

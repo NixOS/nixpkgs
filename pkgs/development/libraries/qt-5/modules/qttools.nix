@@ -60,6 +60,9 @@ qtModule {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "bin/macdeployqt" ];
 
+  # Location of llvm-config for qdoc, otherwise looked up in PATH
+  env.LLVM_INSTALL_DIR = "${lib.getDev llvmPackages.libllvm}";
+
   env.NIX_CFLAGS_COMPILE = lib.optionalString (
     stdenv.hostPlatform.isDarwin && qtdeclarative != null
   ) ''-DNIXPKGS_QMLIMPORTSCANNER="${qtdeclarative.dev}/bin/qmlimportscanner"'';

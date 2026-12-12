@@ -5,7 +5,7 @@
   fetchFromGitLab,
   installShellFiles,
   pkg-config,
-  nettle,
+  nettle_3,
   openssl,
   sqlite,
   gnupg,
@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
   ]
   ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
-    nettle
+    nettle_3
   ];
 
   buildFeatures = [

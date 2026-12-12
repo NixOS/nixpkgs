@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  testers,
   pkg-config,
   openssl,
   libvorbis,
@@ -18,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://downloads.xiph.org/releases/libshout/libshout-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-OcvU8O/f3cl1XYghfkf48tcQj6dn+dWKK6JqFtj3yRA=";
+    hash = "sha256-OcvU8O/f3cl1XYghfkf48tcQj6dn+dWKK6JqFtj3yRA=";
   };
 
   patches = [
@@ -49,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
     speex
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Icecast C language bindings";
 
@@ -62,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2;
     maintainers = with lib.maintainers; [ jcumming ];
     mainProgram = "shout";
+    pkgConfigModules = [ "shout" ];
     platforms = with lib.platforms; unix;
   };
 })

@@ -25,7 +25,7 @@ let
   inherit (localSystem) system;
   genericStdenv = import ../generic { defaultConfig = config; };
 
-  llvmVersion = "21"; # This needs to be updated when the default LLVM version is changed.
+  llvmVersion = "23"; # This needs to be updated when the default LLVM version is changed.
   sdkMajorVersion = lib.versions.major localSystem.darwinSdkVersion;
 
   commonImpureHostDeps = [
@@ -199,7 +199,6 @@ let
       groff
       jq
       kyua
-      libedit
       libtool
       m4
       meson
@@ -264,7 +263,12 @@ let
       ;
   };
 
-  llvmToolsDeps = prevStage: { inherit (prevStage) libffi; };
+  llvmToolsDeps = prevStage: {
+    inherit (prevStage)
+      libedit
+      libffi
+      ;
+  };
 
   # SDK packages include propagated packages and source release packages built during the bootstrap.
   sdkPackages = prevStage: {
@@ -1038,6 +1042,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
               gzip
               ld64.lib
               ld64.out
+              libedit.out
               libffi.out
               libxml2.out
               ncurses.dev

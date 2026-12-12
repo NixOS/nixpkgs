@@ -38,13 +38,12 @@ in
   withCudaLLVM = false;
   withCuvid = false;
   withDrm = false;
-  withGmp = false;
   withNetwork = false;
   withNvcodec = false;
   withFontconfig = false;
   withFreetype = false;
   withFribidi = false;
-  withGnutls = false;
+  withOpenssl = false;
   withIconv = false;
   withLzma = false;
   withMp3lame = false;

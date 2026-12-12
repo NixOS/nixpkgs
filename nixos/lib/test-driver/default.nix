@@ -10,6 +10,7 @@
   junit-xml,
   ptpython,
   pydantic,
+  pyprojectVersionPatchHook,
   pytest,
   python,
   ovmfvartool,
@@ -38,6 +39,10 @@ buildPythonApplication {
   pyproject = true;
 
   src = ./src;
+
+  nativeBuildInputs = [
+    pyprojectVersionPatchHook
+  ];
 
   build-system = [
     setuptools

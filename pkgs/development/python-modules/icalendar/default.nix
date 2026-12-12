@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch2,
   gitUpdater,
   pyprojectVersionPatchHook,
   pythonOlder,
@@ -26,15 +25,6 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-6fvSrE1P4wMT8eJH5I7rcE3P7tGlBVNHaYwfvCPEJ6c=";
   };
-
-  patches = [
-    # https://github.com/PyCalendar/icalendar/pull/1661
-    (fetchpatch2 {
-      name = "warn-on-cached-tzid-guess.patch";
-      url = "https://github.com/PyCalendar/icalendar/commit/0213619845d5ff2525de409d70dd40c0fe1d5f1f.patch?full_index=1";
-      hash = "sha256-dkzQp3nsKqdDR2sACe8imYvJyNVJzBfFXpE4gXv5oiY=";
-    })
-  ];
 
   build-system = [
     hatch-vcs

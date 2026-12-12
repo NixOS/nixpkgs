@@ -296,9 +296,6 @@ stdenv.mkDerivation {
             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
       '';
 
-  # fix for `configure: error: Your linker is affected by binutils #16177`
-  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
-
   # Patch shebangs in mk/ scripts that are executed during install.
   # Without this, they may invoke the host /bin/sh, which is impurely
   # mounted into the build environment by Nix.

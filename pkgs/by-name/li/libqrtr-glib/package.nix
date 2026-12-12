@@ -11,6 +11,7 @@
   docbook-xsl-nons,
   docbook_xml_dtd_43,
   glib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "mobile-broadband";
     repo = "libqrtr-glib";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-1zsGwZogsI0QvIvvQy5FhcRSq2Q75/J724OcM+K/QBo=";
   };
 
@@ -53,11 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib";
     description = "Qualcomm IPC Router protocol helper library";
     teams = [ lib.teams.freedesktop ];
     platforms = lib.platforms.linux;
     license = lib.licenses.lgpl2Plus;
+    pkgConfigModules = [ "qrtr-glib" ];
   };
 })

@@ -17,7 +17,6 @@
   pkg-config,
   callPackage,
   linkFarm,
-  substitute,
   installShellFiles,
   buildPackages,
   cmake,
@@ -198,9 +197,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   patches = lib.optionals (!webUISupport) [
-    (substitute {
-      src = ./remove-web-interface.patch;
-    })
+    ./remove-web-interface.patch
     (fetchpatch {
       name = "feat: allow `-` in grammar names";
       url = "https://github.com/tree-sitter/tree-sitter/commit/7d3c32125379c1dc02f47277bcd4eceaac299bdb.diff";
@@ -279,12 +276,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd tree-sitter \
       --bash <("$out/bin/tree-sitter" complete --shell bash) \
       --zsh <("$out/bin/tree-sitter" complete --shell zsh) \
+      --nushell <("$out/bin/tree-sitter" complete --shell nushell) \
       --fish <("$out/bin/tree-sitter" complete --shell fish)
   ''
   + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd tree-sitter \
       --bash "${buildPackages.tree-sitter}"/share/bash-completion/completions/*.bash \
       --zsh "${buildPackages.tree-sitter}"/share/zsh/site-functions/* \
+      --nushell "${buildPackages.tree-sitter}"/share/nushell/vendor/autoload/* \
       --fish "${buildPackages.tree-sitter}"/share/fish/*/*
   '';
 
