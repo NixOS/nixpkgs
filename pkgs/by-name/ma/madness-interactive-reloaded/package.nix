@@ -62,6 +62,9 @@ buildDotnetModule rec {
   pname = "madness-interactive-reloaded";
   version = "0.51.1-beta";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "studio-minus";
     repo = "madness-interactive-reloaded";
@@ -83,7 +86,7 @@ buildDotnetModule rec {
     })
   ];
 
-  # Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
+# Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
   # SkiaSharp 2.88.9, causing SkiaSharp.SKData to fail initialization (ABI 116 vs 88).
   # Pin the Linux native assets to 2.88.9 to match the managed assembly.
   postPatch = ''
@@ -97,10 +100,13 @@ buildDotnetModule rec {
   executables = [ "MIR" ];
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+  dotnet-sdk = dotnetCorePackages.combinePackages [
+    dotnetCorePackages.sdk_9_0
+    dotnetCorePackages.sdk_8_0
+  ];
   dotnet-runtime = dotnetCorePackages.runtime_9_0;
 
-  DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
+  env.DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
 
   dotnetFlags = [
     "-p:PublishTrimmed=true"
