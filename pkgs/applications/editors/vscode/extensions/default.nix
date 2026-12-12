@@ -1982,6 +1982,8 @@ let
         };
       };
 
+      github.copilot-chat_vscodium = callPackage ./github.copilot-chat_vscodium { };
+
       github.github-vscode-theme = buildVscodeMarketplaceExtension {
         mktplcRef = {
           name = "github-vscode-theme";
