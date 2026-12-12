@@ -8,7 +8,7 @@
 
 makeImpureTest {
   name = "rocm-smi";
-  testedPackage = "rocmPackages.clr";
+  testedPackage = "rocmPackages_10.clr";
   nativeBuildInputs = [
     clinfo
     rocm-smi

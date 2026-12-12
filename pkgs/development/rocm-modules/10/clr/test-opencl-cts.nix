@@ -7,7 +7,7 @@
 
 makeImpureTest {
   name = "opencl-cts";
-  testedPackage = "rocmPackages.clr";
+  testedPackage = "rocmPackages_10.clr";
 
   sandboxPaths = [
     "/sys"
