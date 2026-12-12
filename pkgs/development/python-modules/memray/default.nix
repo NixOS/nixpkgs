@@ -1,12 +1,13 @@
 {
   lib,
   buildPythonPackage,
+  cmake,
   cython,
-  distutils,
   fetchFromGitHub,
   greenlet,
   ipython,
   jinja2,
+  ninja,
   pkg-config,
   pkgconfig,
   pkgs,
@@ -15,34 +16,37 @@
   pytestCheckHook,
   pythonOlder,
   rich,
-  setuptools,
+  scikit-build-core,
   stdenv,
   textual,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "memray";
-  version = "1.19.3";
+  version = "1.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bloomberg";
     repo = "memray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-A9XbVpuW/MlMNdFq5bbpg90GFh5c1aEWQOvGAOXyUgc=";
+    hash = "sha256-epA2LqHwmOX6Rqi7xAvpSmgdC6OqgYBdf41iS/3yWEg=";
   };
 
   build-system = [
-    distutils
-    setuptools
+    cmake
+    cython
+    ninja
+    scikit-build-core
   ];
+
+  dontUseCmakeConfigure = true;
 
   __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    cython
     pkgs.libunwind
     pkgs.lz4
   ]
@@ -84,6 +88,10 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # Very time-consuming and some tests fails (performance-related?)
     "tests/integration/test_main.py"
+    # Try to compile native C extensions via setup.py at test time, which
+    # requires a build environment not available in the Nix sandbox
+    "tests/integration/test_extensions.py"
+    "tests/integration/test_native_tracking.py"
   ];
 
   meta = {
