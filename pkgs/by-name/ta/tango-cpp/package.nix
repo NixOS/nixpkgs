@@ -16,14 +16,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "tango-cpp";
-  version = "10.3.4.1";
+  version = "10.3.5";
 
   src = fetchFromGitLab {
     owner = "tango-controls";
     repo = "cppTango";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-bxP3UH2efUyrOSIHs5SgXWsm+ZvL1lUVJeYxUZT92GQ=";
+    hash = "sha256-NhVnXcNkFXAxEwdDun5qm4/BVTqbzs4SCiMiijNEEJw=";
   };
 
   nativeBuildInputs = [
