@@ -10,7 +10,7 @@ let
   sources = {
     "x86_64-linux" = {
       suffix = "linux_amd64";
-      hash = "sha256-pSiV0Ue7HXb2KD0yJx3o2JB1aXXR4lIU1GUUSwbmNew=";
+      hash = "sha256-dEKRgyvMHGbCAhQ9oWTVOf8EuT+3tmgS+DNAb6zItSE=";
     };
     "aarch64-linux" = {
       suffix = "linux_arm64";
@@ -22,7 +22,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "pipekit";
-  version = "8.6.1";
+  version = "8.11.2";
 
   __structuredAttrs = true;
   strictDeps = true;
