@@ -11049,6 +11049,12 @@
     github = "HolgerPeters";
     githubId = 4097049;
   };
+  Holiu618 = {
+    email = "zvttt9db@anonaddy.me";
+    github = "Holiu618";
+    githubId = 165534185;
+    name = "Holiu";
+  };
   hollowman6 = {
     email = "hollowman@hollowman.ml";
     github = "HollowMan6";
@@ -27313,11 +27319,6 @@
     github = "techknowlogick";
     githubId = 164197;
     name = "techknowlogick";
-  };
-  Technical27 = {
-    github = "Technical27";
-    githubId = 38222826;
-    name = "Aamaruvi Yogamani";
   };
   technobaboo = {
     github = "technobaboo";
