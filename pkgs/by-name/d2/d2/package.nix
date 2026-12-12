@@ -26,6 +26,9 @@ buildGo127Module (finalAttrs: {
   proxyVendor = true;
   vendorHash = "sha256-eX1yjG2AyaCPJkXTtIQtWQGykgutPCU17MMzqkpaf50=";
 
+  # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
+  __darwinAllowLocalNetworking = true;
+
   excludedPackages = [
     "./ci"
     "./e2etests"
