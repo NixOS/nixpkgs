@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
     beautifulsoup4
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytest-httpserver
