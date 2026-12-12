@@ -11,6 +11,7 @@
   xxhash,
   zlib,
   zstd,
+  llmman,
   versionCheckHook,
 }:
 let
@@ -78,6 +79,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
         wrapProgram $out/bin/sbx \
           --prefix PATH : ${lib.makeBinPath [ e2fsprogs ]}
+
+        ln -s ${lib.getExe llmman} $out/bin/llmman
 
         ${lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
           export HOME=$TMPDIR
