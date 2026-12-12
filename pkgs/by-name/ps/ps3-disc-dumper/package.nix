@@ -2,10 +2,12 @@
   lib,
   fetchFromGitHub,
   buildDotnetModule,
+  copyDesktopItems,
   dbus,
   dotnetCorePackages,
   libGL,
   libxkbcommon,
+  makeDesktopItem,
   nix-update-script,
   wayland,
 }:
@@ -24,9 +26,26 @@ buildDotnetModule (finalAttrs: {
     hash = "sha256-GAqZNecXgvW7N5sdS/PNH7R0qa4ufJUOplu79HLXIpg=";
   };
 
+  nativeBuildInputs = [ copyDesktopItems ];
+
   doCheck = true;
 
+  postInstall = ''
+    install -Dm644 UI.Avalonia/Assets/icon.svg $out/share/icons/hicolor/scalable/apps/ps3-disc-dumper.svg
+  '';
+
   buildType = "Linux";
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "ps3-disc-dumper";
+      categories = [ "Utility" ];
+      comment = finalAttrs.meta.description;
+      desktopName = "PS3 Disc Dumper";
+      exec = "ps3-disc-dumper";
+      icon = "ps3-disc-dumper";
+    })
+  ];
 
   # needs network
   disabledTests = [
