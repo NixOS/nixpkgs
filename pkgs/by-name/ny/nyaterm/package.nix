@@ -1,6 +1,6 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   aws-lc,
   cmake,
@@ -24,19 +24,20 @@
   xdg-utils,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# GPUI uses std::mem::DropGuard, stabilized in Rust 1.100.
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nyaterm";
-  version = "2.1.0";
+  version = "2.1.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "nyakang";
     repo = "nyaterm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XbUy5A3voZKWaC0ehg4+S/78wIfw8ovwvOJ65hFk4o0=";
+    hash = "sha256-dc3kowDZohYZU/50TMtD4R/afzyxXSuxsgt9SWnfTkI=";
   };
 
-  cargoHash = "sha256-pOGJdOcezljhAzKHkbEDdPvQU9HE4YX6hskMzzWLlTo=";
+  cargoHash = "sha256-z6zRiS8+2Ye8OpqcXGnTZwrEJ6FJ0KIKroGf9AYG1mo=";
 
   nativeBuildInputs = [
     cmake
