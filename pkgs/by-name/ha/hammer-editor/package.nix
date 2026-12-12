@@ -52,6 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "hammer";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
