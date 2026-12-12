@@ -144,6 +144,7 @@ in
           immediately after the upgrade finishes.
 
           This option only has an effect when {option}`allowReboot` is enabled.
+          When it takes effect, the lower and upper bounds must be different.
           The default value of `null` means that reboots are allowed at any time.
 
           If the system should be rebooted but the time window is missed,
@@ -220,6 +221,14 @@ in
         assertion = (cfg.runGarbageCollection -> config.nix.enable);
         message = ''
           The option 'system.autoUpgrade.runGarbageCollection = true' requires 'nix.enable = true'.
+        '';
+      }
+      {
+        assertion =
+          (cfg.allowReboot && cfg.rebootWindow != null) -> cfg.rebootWindow.lower != cfg.rebootWindow.upper;
+        message = ''
+          The lower and upper bounds of 'system.autoUpgrade.rebootWindow' must be different.
+          To allow reboots at any time, set 'system.autoUpgrade.rebootWindow' to null.
         '';
       }
     ];
