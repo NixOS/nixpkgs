@@ -3039,6 +3039,14 @@ with haskellLib;
   # https://github.com/hedgehogqa/haskell-hedgehog-classes/pull/65
   hedgehog-classes = doJailbreak super.hedgehog-classes;
 
+  # 2026-12-07: Allow hedgehog 1.6 and 1.7
+  # https://github.com/clash-lang/clash-protocols/pull/208
+  clash-protocols = appendPatch (fetchpatch {
+    url = "https://github.com/clash-lang/clash-protocols/commit/99a612b190bb1692f3750d130ffce66f5dcf0163.patch";
+    relative = "clash-protocols";
+    hash = "sha256-XOHQhyqyMMXA+w7e5FqI8BHRKJ1skpkrbh+qRM3irK8=";
+  }) super.clash-protocols;
+
   # Missing test files in sdist
   # https://github.com/vmchale/lzlib/issues/1
   lzlib = dontCheck super.lzlib;
