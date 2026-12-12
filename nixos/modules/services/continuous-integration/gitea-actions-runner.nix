@@ -252,6 +252,8 @@ in
               with pkgs;
               [
                 coreutils
+                # Needed by the runner to fetch actions
+                gitMinimal
               ]
               ++ lib.optionals wantsHost instance.hostPackages;
             serviceConfig = {
