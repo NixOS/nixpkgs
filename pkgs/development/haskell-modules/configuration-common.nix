@@ -2501,6 +2501,13 @@ with haskellLib;
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
 
+  # 2026-12-06: Compile-time infinite loop on exponentiation with a type family application as base
+  # https://github.com/clash-lang/ghc-typelits-natnormalise/issues/131
+  ghc-typelits-natnormalise = appendPatch (fetchpatch {
+    url = "https://github.com/clash-lang/ghc-typelits-natnormalise/commit/3564bafcf9265ed8b4b41a5ea46cf1b0a126d13a.patch";
+    hash = "sha256-5BDh1ri2eNSmnrzhUgMifiaMzzACyaMvIBc6fJ9UuzY=";
+  }) super.ghc-typelits-natnormalise;
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
