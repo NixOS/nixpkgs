@@ -5,6 +5,7 @@
   fetchFromGitHub,
   lib,
   postgresqlTestExtension,
+  nix-update-script,
 }:
 
 buildPgrxExtension (finalAttrs: {
@@ -20,10 +21,11 @@ buildPgrxExtension (finalAttrs: {
 
   doCheck = false;
 
-  cargoHash = "sha256-2QmOxRKVkC/WBz6BRnxD57hH2E5ANHtNKrp/ytBaILI=";
-  cargoPatches = [
-    ./add-Cargo.lock.patch
-  ];
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
 
   cargoPgrxFlags = [
     "-p"
@@ -32,6 +34,8 @@ buildPgrxExtension (finalAttrs: {
 
   inherit postgresql;
   cargo-pgrx = cargo-pgrx_0_16_1;
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   passthru.tests.extension = postgresqlTestExtension {
     inherit (finalAttrs) finalPackage;
