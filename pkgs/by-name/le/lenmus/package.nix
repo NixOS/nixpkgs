@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i 's/fixup_bundle.*")/")/g' CMakeLists.txt
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -74,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
     "-DLENMUS_INSTALL_SOUNDFONT=ON"
     "-DMAN_INSTALL_DIR=${placeholder "out"}/share/man"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
