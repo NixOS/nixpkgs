@@ -7,14 +7,14 @@
 }:
 buildDartApplication (finalAttrs: {
   pname = "mono_repo";
-  version = "6.6.3";
+  version = "6.9.0";
 
   # Fetch the whole monorepo
   src = fetchFromGitHub {
     owner = "google";
     repo = "mono_repo.dart";
     tag = "mono_repo-v${finalAttrs.version}";
-    hash = "sha256-2/YJ2S3I9K5Xzje787HdJ/KxfbiBEGKU8feuHnOizn8=";
+    hash = "sha256-/P9z7e9h/irFD9uE644QztaPNjHk8FVWQimF+nXPqhM=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/mono_repo";
