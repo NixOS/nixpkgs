@@ -9,6 +9,7 @@
   installShellFiles,
   which,
   python3,
+  bashNonInteractive,
 }:
 
 # Make a custom wrapper. If `wrapProgram` is used, arcanist thinks .arc-wrapped is being
@@ -48,7 +49,11 @@ stdenv.mkDerivation {
 
   # python3 stays in buildInputs so patchShebangs resolves the
   # arcanoid.py shebang; php also runs at build time (xhpast codegen).
-  buildInputs = [ python3 ];
+  buildInputs = [
+    python3
+    php
+    bashNonInteractive
+  ];
 
   nativeBuildInputs = [
     bison
