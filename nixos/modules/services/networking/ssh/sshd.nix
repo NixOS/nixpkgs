@@ -384,6 +384,11 @@ in
             type = "mldsa44-ed25519";
             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
           }
+          {
+            type = "ecdsa";
+            bits = 384;
+            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
+          }
         ];
         example = [
           {
