@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre_headless,
   makeWrapper,
 }:
@@ -12,7 +13,13 @@ stdenv.mkDerivation rec {
 
   jarfilename = "${pname}-${version}-executable.jar";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the shell stub at the start of the executable jar
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchurl {
     url = "mirror://maven/io/trino/${pname}/${version}/${jarfilename}";
