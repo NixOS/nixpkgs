@@ -27,14 +27,14 @@
 
 buildPythonPackage rec {
   pname = "google-auth";
-  version = "2.57.0";
+  version = "2.63.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "google-cloud-python";
     tag = "google-auth-v${version}";
-    hash = "sha256-0g0uTpt03BrFLJ7vGptrUy3pVx8EAOKYV+uB2bJTJNQ=";
+    hash = "sha256-iaNJMB875H9LC2JZoA3G7uAwKxZO+YzV8pmwVhFMboI=";
   };
 
   sourceRoot = "${src.name}/packages/google-auth";
@@ -87,9 +87,6 @@ buildPythonPackage rec {
 
   disabledTestPaths = [
     "system_tests/"
-
-    # cryptography 44 compat issue
-    "tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
   ];
 
   pythonImportsCheck = [
