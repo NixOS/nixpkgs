@@ -4493,12 +4493,15 @@ with pkgs;
     makeOverridable
       (
         { extraConfig, cc }:
-        cc.override {
+        (cc.override {
           cc = ccache.links {
             inherit extraConfig;
             unwrappedCC = cc.cc;
           };
-        }
+        }).overrideAttrs
+          (old: {
+            meta = old.meta or { } // ccache.meta;
+          })
       )
       {
         extraConfig = "";
