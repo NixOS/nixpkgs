@@ -22,6 +22,7 @@ let
       "aarch64-darwin"
     ];
     mainProgram = "spotify";
+    mainDarwinApp = "Spotify.app";
   };
 
 in
