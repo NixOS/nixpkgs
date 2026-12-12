@@ -28,11 +28,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tdb";
-  version = "1.4.15";
+  version = "1.4.16";
 
   src = fetchurl {
     url = "mirror://samba/tdb/tdb-${finalAttrs.version}.tar.gz";
-    hash = "sha256-+6CdjfHxuQcq6ujniyvUPFr+8gsvbe76YzqhSjd6jdI=";
+    hash = "sha256-LgSCxMhXjwt0C/9rhJ2+igx55gHtv0+P4l8r7li5jsg=";
   };
 
   nativeBuildInputs = [
