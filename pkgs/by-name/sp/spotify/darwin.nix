@@ -37,6 +37,7 @@ stdenv.mkDerivation {
   passthru = { inherit updateScript; };
 
   meta = meta // {
+    mainDarwinApp = "Spotify.app";
     maintainers = with lib.maintainers; [
       matteopacini
       Enzime
