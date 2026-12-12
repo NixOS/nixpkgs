@@ -20,19 +20,20 @@
   libsoup_3,
   openssl,
   curl,
+  sqlite,
 
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "insulator2";
-  version = "2.14.0";
+  version = "2.14.1";
 
   src = fetchFromGitHub {
     owner = "andrewinci";
     repo = "insulator2";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QCoDiFEgVuF/+MqgzcMTXqjC/nDA+A2v3l01kZyviDs=";
+    hash = "sha256-hxyElTqkifPSliJMm6fqKTbi0q01n8Bi41Pu05B892M=";
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/andrewinci/insulator2/blob/main/package.json#L105
@@ -84,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     webkitgtk_4_1
     curl
+    sqlite
   ];
 
   env.OPENSSL_NO_VENDOR = 1;
