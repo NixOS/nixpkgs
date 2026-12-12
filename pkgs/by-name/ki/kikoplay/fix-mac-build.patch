@@ -1,0 +1,14 @@
+diff --git a/KikoPlay.pro b/KikoPlay.pro
+index e3f57f5..9e0508e 100644
+--- a/KikoPlay.pro
++++ b/KikoPlay.pro
+@@ -726,6 +726,8 @@ win32 {
+ 
+ # UNIX related settings
+ macx {
++    CONFIG += link_pkgconfig
++    PKGCONFIG += lua libonnxruntime
++
+     LIBS += -L/usr/lib -L/usr/local/lib -L/opt/local/lib -L$$PWD/lib/mac
+-    LIBS += -llua5.3
+ }
