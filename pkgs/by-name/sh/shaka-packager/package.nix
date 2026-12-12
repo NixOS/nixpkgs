@@ -31,6 +31,12 @@ let
   protobuf' = protobuf.override {
     abseil-cpp = abseil-cpp';
   };
+  pythonEnv = python3.withPackages (ps: [
+    # As we remove the vendored protobuf in our patch,
+    # we must re-add it to the python package used for
+    # pssh_box.py.
+    ps.protobuf
+  ]);
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shaka-packager";
@@ -43,18 +49,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jQ+xY4j/k3ucmKnRxvj0R5h+lWux1/AyZwKe1+XQXvk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     ninja
+    pythonEnv # Build scripts and google.protobuf check
   ];
 
   buildInputs = [
-    (python3.withPackages (ps: [
-      # As we remove the vendored protobuf in our patch,
-      # we must re-add it to the python package used for
-      # pssh_box.py.
-      ps.protobuf
-    ]))
+    pythonEnv # Shebang of pssh-box.py
     abseil-cpp'
     curl
     gtest
