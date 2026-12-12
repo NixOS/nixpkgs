@@ -14,16 +14,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ymuse";
-  version = "0.22";
+  version = "0.23";
 
   src = fetchFromGitHub {
     owner = "yktoo";
     repo = "ymuse";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WbIeqOAhdqxU8EvHEsG7ASwy5xZG1domZKT5ccOggHg=";
+    hash = "sha256-RGqp+O3OnLKCGsdh6Hx6PnT+IW9a5mFWbWU7qo4y1mo=";
   };
 
-  vendorHash = "sha256-YT4JiieVI6/t4inezE3K2WQBI51W+/MoWr7R/uBzn+8=";
+  vendorHash = "sha256-BopxkndkJGCauHnUUoW3MCb+EX2aOVcFqp8w1YPWStA=";
 
   nativeBuildInputs = [
     pkg-config
