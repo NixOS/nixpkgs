@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   pkg-config,
   allegro5,
   libGL,
@@ -19,11 +20,15 @@ stdenv.mkDerivation {
     hash = "sha256-zIwjh4CBSmKz7pF7GM5af+VslWho5jHOLsulbW4C8TY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook3
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of launcher.sh
     allegro5
     libGL
   ];
