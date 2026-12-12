@@ -44,6 +44,8 @@ buildPythonPackage (finalAttrs: {
     zeroconf
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook
