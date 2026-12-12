@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
     sanic
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     sanic-testing
