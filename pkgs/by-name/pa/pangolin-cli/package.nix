@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "pangolin-cli";
-  version = "0.23.0";
+  version = "0.24.2";
 
   src = fetchFromGitHub {
     owner = "fosrl";
     repo = "cli";
     tag = finalAttrs.version;
-    hash = "sha256-7qsVrbgBPk68ZzBn8v1AJqp9X3puPlglvRRGzVSUsWU=";
+    hash = "sha256-FH16l95S+b78LISb9rpH8rj5TLLOq1HtjyqVzY7y934=";
   };
 
   ldflags = [
@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
     "-X github.com/fosrl/cli/internal/config.ManagedBy=nix"
   ];
 
-  vendorHash = "sha256-ngnCnF3svk5kPuACn+oM6fTjQQr/9EEMLnW+kAQTOlY=";
+  vendorHash = "sha256-9G03J61FuZQn8sh8tzGcd+qZXjU3yQ2js2qgD1S7e3s=";
 
   nativeBuildInputs = [ installShellFiles ];
 
