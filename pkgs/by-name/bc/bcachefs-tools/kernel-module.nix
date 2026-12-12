@@ -1,7 +1,7 @@
 bcachefs-tools:
 {
-  lib,
   stdenv,
+  cargo,
   kernelModuleMakeFlags,
   kernel,
   rustPlatform,
@@ -16,20 +16,10 @@ stdenv.mkDerivation {
 
   src = bcachefs-tools.dkms;
 
-  patches = [
-    ./compat-6.18.64.patch
-  ]
-  ++ lib.optionals (lib.versionAtLeast kernel.version "7.3.6") [
-    # needs a version gate because the new API doesn't exist in older versions
-    ./compat-7.3.6.patch
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
+    cargo
+    rustPlatform.bindgenHook
   ];
-
-  postPatch = ''
-    substituteInPlace src/fs/bcachefs/Makefile \
-      --replace-fail '$(objtree)/vmlinux' '${kernel.dev}/vmlinux'
-  '';
-
-  nativeBuildInputs = kernel.moduleBuildDependencies;
 
   enableParallelBuilding = true;
 
@@ -67,6 +57,6 @@ stdenv.mkDerivation {
       platforms
       ;
 
-    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.4");
+    broken = kernel.kernelOlder "6.16" || kernel.kernelAtLeast "7.5";
   };
 }

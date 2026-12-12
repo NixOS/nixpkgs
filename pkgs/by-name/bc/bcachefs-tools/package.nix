@@ -2,25 +2,16 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   pkg-config,
-  libuuid,
-  libsodium,
-  libunwind,
-  keyutils,
   kmod,
   liburcu,
+  util-linuxMinimal,
   zlib,
-  libaio,
   zstd,
   lz4,
-  attr,
-  udev,
-  fuse3,
   cargo,
   rustc,
   rustPlatform,
-  rust-bindgen,
   systemd,
   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
   jq,
@@ -29,50 +20,30 @@
   versionCheckHook,
   nixosTests,
   installShellFiles,
-  fuseSupport ? false,
   udevCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bcachefs-tools";
-  version = "1.39.7";
+  version = "1.40.2";
 
   src = fetchFromGitHub {
     owner = "koverstreet";
     repo = "bcachefs-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H8uzTohV30NU1wYhr/WXN76g1zDqGEzRE5QZcmcM7Jc=";
+    hash = "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo=";
   };
-
-  patches = [
-    # Fix build with linux-headers 7.3
-    (fetchpatch {
-      url = "https://github.com/koverstreet/bcachefs-tools/commit/adef3bf68249ac674ddc2cbdfe8c7d0d153e15a8.diff";
-      hash = "sha256-nQsL+1fTQ4ltVyTIwIpO9z9nS66Dtr6WTepBZQ0phL8=";
-    })
-    # Fix build on musl
-    (fetchpatch {
-      url = "https://github.com/koverstreet/bcachefs-tools/commit/81ccf018e0d863447d43362e63a9be96eff081a3.diff";
-      hash = "sha256-82/jWfLM0weBExWD9gcM9lMbMJ3gtkitBkcN20zlRrc=";
-    })
-    # Fix build on riscv64
-    (fetchpatch {
-      url = "https://github.com/koverstreet/bcachefs-tools/commit/d19234c43081b1a2fa6d3a730d378645dff65b8d.diff";
-      hash = "sha256-n/ywzcV0JQiYiGvyynMXVn5p/u34yoHPY4iS5M0g35M=";
-    })
-  ];
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-4ZStyYaT+6Suup1ue2wFFCTAlnsnEO9WaUJHe47BKXY=";
+    hash = "sha256-GyrJmoLKAa/OImk4ARmBbVXXTqlJrBfDyERXagm8A50=";
   };
 
   postPatch = ''
-    substituteInPlace Makefile \
-      --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
-
-    substituteInPlace src/commands/mount.rs \
+    substituteInPlace src/commands/mount.rs src/commands/format_util.rs \
       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
+    substituteInPlace Makefile \
+      --replace-fail '$(CARGO) run' '$(CARGO) run --target ${stdenv.buildPlatform.rust.rustcTarget}'
   ''
   + lib.optionalString systemdSupport ''
     substituteInPlace src/commands/fusemount.rs \
@@ -85,26 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
     rustc
     rustPlatform.cargoSetupHook
     rustPlatform.bindgenHook
-    rust-bindgen
     jq
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
-    libaio
-    keyutils
     lz4
-    libsodium
-    libunwind
     liburcu
-    libuuid
+    util-linuxMinimal
     zstd
     zlib
-    attr
-    udev
-  ]
-  ++ lib.optional fuseSupport fuse3;
+  ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
@@ -118,8 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     "PKGCONFIG_GENERATORDIR=$(out)/lib/systemd/system-generators"
     "PKGCONFIG_SERVICEDIR=$(out)/lib/systemd/system"
     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
-  ]
-  ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
+  ];
 
   enableParallelBuilding = true;
 
@@ -131,6 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
   env = {
     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
     "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
+  }
+  // lib.optionalAttrs systemdSupport {
+    SYSTEMD_ASK_PASSWORD = lib.getExe' systemd "systemd-ask-password";
   };
 
   doInstallCheck = true;
