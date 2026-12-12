@@ -21,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parla";
-  version = "0.10.10";
+  version = "0.12.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "trufae";
     repo = "parla";
     tag = finalAttrs.version;
-    hash = "sha256-+7NWucxV00bcdDMAsiOUM74ALYyICFD+7dArDdmhdxc=";
+    hash = "sha256-n4T+roz+vNfY0yP/xBQkmq2M9xJQsYvkFdzkGUoh0Tg=";
   };
 
   nativeBuildInputs = [

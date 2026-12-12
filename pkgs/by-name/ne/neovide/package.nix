@@ -127,6 +127,11 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
       install -m444 -Dt $out/share/applications assets/neovide.desktop
     '';
 
+  checkFlags = [
+    # https://github.com/NixOS/nixpkgs/issues/600285
+    "--skip=failed_restart_clears_exitreason_on_surviving_server"
+  ];
+
   # bridge::session tests bind a local TCP listener on 127.0.0.1:0
   __darwinAllowLocalNetworking = true;
 

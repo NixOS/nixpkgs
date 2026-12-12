@@ -98,6 +98,13 @@ beamPackages.mixRelease rec {
           glib.dev
         ];
         env.VIX_COMPILATION_MODE = "PLATFORM_PROVIDED_LIBVIPS";
+        # libvips 8.19 exposes raw C callback arguments; Vix already skips
+        # unsupported optional types once their metadata can be read.
+        postPatch = ''
+          substituteInPlace c_src/g_object/g_param_spec.c \
+            --replace-fail 'G_IS_PARAM_SPEC_OBJECT(pspec)) {' \
+                           'G_IS_PARAM_SPEC_OBJECT(pspec) || G_IS_PARAM_SPEC_POINTER(pspec)) {'
+        '';
       };
 
       # This needs a different version (1.0.14 -> 1.0.18) to build properly with

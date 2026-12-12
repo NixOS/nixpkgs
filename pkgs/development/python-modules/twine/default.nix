@@ -58,6 +58,8 @@ buildPythonPackage rec {
   disabledTests = [
     # docutils 0.23 string changes
     "test_fails_rst_syntax_error"
+    # https://github.com/pypa/twine/issues/1385
+    "test_fails_rst_no_content"
   ];
 
   pythonImportsCheck = [ "twine" ];

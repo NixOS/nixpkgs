@@ -11,7 +11,7 @@
 
   # dependencies
   boltons,
-  orjson,
+  meteorjson,
   pyrsistent,
   zope-interface,
 
@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "eliot";
-  version = "1.18.0";
+  version = "1.18.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "itamarst";
     repo = "eliot";
     tag = finalAttrs.version;
-    hash = "sha256-YUvHdnpWtsy2NlrVLaaewcUPKGLfdfX/zvowV0jcXuw=";
+    hash = "sha256-szp/ACR9F9pENOGdwPtuOkGrws5PyFMMBkcKho78kyU=";
   };
 
   build-system = [
@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     boltons
-    orjson
+    meteorjson
     pyrsistent
     zope-interface
   ];

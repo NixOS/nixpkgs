@@ -4,7 +4,6 @@
   python3Packages,
   writableTmpDirAsHomeHook,
 }:
-
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mycli";
   version = "2.32.0";
@@ -22,6 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "pycryptodomex"
     "pygments"
     "pymysql"
     "wcwidth"

@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  fetchpatch,
   lib,
   stdenv,
   rustPlatform,
@@ -22,6 +23,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
   };
+
+  patches = [
+    # Support neovim 0.13 (vim.lsp.util._get_line_byte_from_position was removed)
+    # https://github.com/teamtype/teamtype/pull/671
+    (fetchpatch {
+      name = "support-neovim-0.13.patch";
+      url = "https://github.com/teamtype/teamtype/commit/243de392936882a89e6e1f9632e621ce06073ed2.patch";
+      hash = "sha256-DHIb2jKEh295wpjpr1Bpjvw/b/NYL+cJm8NmI0sZzLA=";
+    })
+  ];
 
   cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
 

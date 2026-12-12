@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   perl,
@@ -23,12 +24,16 @@ stdenv.mkDerivation {
     sha256 = "0yd2hs9d03gfvwm1vywpg2qga6x5c74zrj665wf9aa8gmn96hv8r";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     perl
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of ttbin2mysports
     openssl
     curl
     libusb1

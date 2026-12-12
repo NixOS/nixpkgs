@@ -14,14 +14,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "copybara";
-  version = "20261123";
+  version = "20261207";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
-    hash = "sha256-EZUpn848uhWafJhd+wibVZmV16pv0hgg+Grpaw57CQQ=";
+    hash = "sha256-GPqsXxlZJ856aqe4MANuVEDS7ypHhT+JDBnqd11lryM=";
   };
 
   nativeBuildInputs = [

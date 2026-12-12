@@ -74,7 +74,12 @@ buildGoModule (finalAttrs: {
     done
   '';
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--use-github-releases"
+      "--version-regex=v(3\\.\\d+\\.\\d+)"
+    ];
+  };
 
   meta = {
     description = "GitOps delivery tool";
