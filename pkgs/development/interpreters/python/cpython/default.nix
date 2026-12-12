@@ -819,6 +819,12 @@ stdenv.mkDerivation (finalAttrs: {
       buildPackages.bashNonInteractive
     ];
 
+  disallowedRequisites = optionals (isStripped finalAttrs) (
+    [ stdenv.cc ]
+    # Referring to apple-sdk directly creates a cycle during Darwin bootstrap.
+    ++ lib.optional (stdenv.cc ? fallback_sdk) stdenv.cc.fallback_sdk
+  );
+
   # Optionally set allowedReferences to guarantee minimal dependencies
   # Allows python3Minimal to stay minimal and not have deps added by accident
   # Doesn't do anything if allowedReferenceNames is empty (was not set)
