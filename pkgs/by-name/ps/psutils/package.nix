@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   perl,
 }:
@@ -13,6 +14,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://knackered.knackered.org/angus/download/psutils/psutils-p${finalAttrs.version}.tar.gz";
     hash = "sha256-OFPreVhLqPvieoFUJbZan38Vsljg1DoFqFa9t11YiuQ=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of getafm and showchar
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     sed -i 's/void main/int main/' *.c
