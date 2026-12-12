@@ -1,0 +1,49 @@
+version = "18.4.3"
+
+[sources.base]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-base.zip"
+sha256 = "c9c599ea24ae3e1711784d0e11ea77f1d8d541bde147e868e29909a635135439"
+
+[sources.flypy-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-flypy-fuzhu.zip"
+sha256 = "b8ac24f2bc6d4ca57986e432490de72d6444e45b1aa6ea8bea61e310d6eb4be1"
+
+[sources.hanxin-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-hanxin-fuzhu.zip"
+sha256 = "985b83c7f69f091a7d33a793d6b00ee705c05ed3c5467f2132d72303014fda61"
+
+[sources.lite]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-lite.zip"
+sha256 = "b4312108977121a785bac9f8407450ccc54b2cdaf61df210dcdddd53a318dff2"
+
+[sources.moqi-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-moqi-fuzhu.zip"
+sha256 = "87bb85c71d856a601878c79f76f9423efc49bd4b4bfa62d4947ef9d923f55c4d"
+
+[sources.pure]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-pure.zip"
+sha256 = "3d02b514bf07d6ed3a67b12d9e8d338f712d00155a94fc86271756897e67241e"
+
+[sources.shouyou-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-shouyou-fuzhu.zip"
+sha256 = "aa2590e7b0a63990d1b96d8648b9cf9b092ac0ab403eda4cf3905dde33906fb6"
+
+[sources.shyplus-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-shyplus-fuzhu.zip"
+sha256 = "529026a4fa87f2da084c10e7e2f4a437a126842e2f2f19be65f218a7dd78a87e"
+
+[sources.tiger-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-tiger-fuzhu.zip"
+sha256 = "0626b451fd112ea627b25bbe79a24eef245e0b5c4564effe74d06f5ea424326c"
+
+[sources.wubi-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-wubi-fuzhu.zip"
+sha256 = "9f749055aa307dc62eb6e24709d536fd7612a02531aa0c74009337082374e2be"
+
+[sources.wx-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-wx-fuzhu.zip"
+sha256 = "6e3060e5c459720e16db9fa6844b0daa09383f8ec0d2df966fd8886bf61b5f8b"
+
+[sources.zrm-fuzhu]
+url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v18.4.3/rime-wanxiang-zrm-fuzhu.zip"
+sha256 = "1944b1181fe97b38840ad3f515b6557045a4bafbe5423ad5232a6052726230fe"
