@@ -101,6 +101,12 @@ buildPythonPackage rec {
           "FileObserverTests.test_getTimezoneOffsetWestOfUTC"
           "FileObserverTests.test_getTimezoneOffsetWithoutDaylightSavingTime"
         ];
+        "src/twisted/conch/test/test_conch.py" = [
+          # ConchServerSetupMixin.skip = None overrides the "no ssh client"
+          # skip of OpenSSHClientMixin through the MRO
+          "OpenSSHClientForwardingTests"
+          "OpenSSHClientRekeyTests"
+        ];
         "src/twisted/test/test_udp.py" = [
           # "No such device" (No multicast support in the build sandbox)
           "MulticastTests.test_joinLeave"
