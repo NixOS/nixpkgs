@@ -379,6 +379,13 @@ assertNoAdditions {
     };
   });
 
+  blender-nvim = super.blender-nvim.overrideAttrs {
+    dependencies = with self; [
+      nui-nvim
+      nui-components-nvim
+    ];
+  };
+
   blink-calc = super.blink-calc.overrideAttrs {
     dependencies = [ self.blink-cmp ];
   };
@@ -3222,6 +3229,10 @@ assertNoAdditions {
     dependencies = [ self.aniseed ];
   };
 
+  nui-components-nvim = super.nui-components-nvim.overrideAttrs {
+    dependencies = [ self.nui-nvim ];
+  };
+
   nvchad = super.nvchad.overrideAttrs {
     # You've signed up for a distro, providing dependencies.
     dependencies = with self; [
@@ -3329,6 +3340,19 @@ assertNoAdditions {
 
   nvim-dap-rego = super.nvim-dap-rego.overrideAttrs {
     dependencies = [ self.nvim-dap ];
+  };
+
+  nvim-dap-repl-highlights = super.nvim-dap-repl-highlights.overrideAttrs {
+    dependencies = with self; [
+      nvim-dap
+      nvim-treesitter
+    ];
+    buildPhase = ''
+      runHook preBuild
+      mkdir -p parser
+      $CC -shared -fPIC -O2 -I src src/parser.c -o parser/dap_repl.so
+      runHook postBuild
+    '';
   };
 
   nvim-dap-rr = super.nvim-dap-rr.overrideAttrs {

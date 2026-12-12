@@ -1819,6 +1819,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  blender-nvim = buildVimPlugin {
+    pname = "blender.nvim";
+    version = "0-unstable-2026-05-07";
+    src = fetchFromGitHub {
+      owner = "b0o";
+      repo = "blender.nvim";
+      rev = "7017462b01a286c3297d4119ac383f05adf3d1b6";
+      hash = "sha256-ifPYymKr9VSuQPpLmpt/1tbbDsmTP7N3RulNWL+mb+Q=";
+    };
+    meta.homepage = "https://github.com/b0o/blender.nvim/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   blink-calc = buildVimPlugin {
     pname = "blink-calc";
     version = "0-unstable-2026-06-22";
@@ -12521,6 +12535,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  nui-components-nvim = buildVimPlugin {
+    pname = "nui-components.nvim";
+    version = "1.5.3";
+    src = fetchFromGitHub {
+      owner = "grapp-dev";
+      repo = "nui-components.nvim";
+      tag = "v1.5.3";
+      hash = "sha256-7XGgwjZdpVNNoZlbU00V3fyrTmpzP8/FGhmwew43ZIs=";
+    };
+    meta.homepage = "https://github.com/grapp-dev/nui-components.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   numb-nvim = buildVimPlugin {
     pname = "numb.nvim";
     version = "1.3.0";
@@ -12907,6 +12935,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/rinx/nvim-dap-rego/";
     meta.license = getLicenseFromSpdxId "Unlicense";
+    meta.hydraPlatforms = [ ];
+  };
+
+  nvim-dap-repl-highlights = buildVimPlugin {
+    pname = "nvim-dap-repl-highlights";
+    version = "0-unstable-2025-10-07";
+    src = fetchFromGitHub {
+      owner = "LiadOz";
+      repo = "nvim-dap-repl-highlights";
+      rev = "f31deba47fe3ee6ff8d2f13d9dbd06b2d1ae06b5";
+      hash = "sha256-1QjmDy4v1AvNs5F4V8C3Lu7CVQH+uOV8gU855oz2IjY=";
+    };
+    meta.homepage = "https://github.com/LiadOz/nvim-dap-repl-highlights/";
+    meta.license = unfree;
     meta.hydraPlatforms = [ ];
   };
 
