@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "automate-home";
-  version = "0.9.1-unstable-2026-11-15";
+  version = "0.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
