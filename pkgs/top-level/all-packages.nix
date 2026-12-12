@@ -6947,11 +6947,6 @@ with pkgs;
 
   inherit (libapparmor.passthru) apparmorRulesFromClosure;
 
-  ath9k-htc-blobless-firmware = callPackage ../os-specific/linux/firmware/ath9k { };
-  ath9k-htc-blobless-firmware-unstable = callPackage ../os-specific/linux/firmware/ath9k {
-    enableUnstable = true;
-  };
-
   batctl = callPackage ../os-specific/linux/batman-adv/batctl.nix { };
 
   bluez5 = bluez;
