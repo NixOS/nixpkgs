@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses6,
   libxcrypt-legacy,
   xz,
@@ -32,6 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of the gdb-add-index and install-tools scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;
