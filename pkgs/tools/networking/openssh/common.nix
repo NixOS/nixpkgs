@@ -34,6 +34,7 @@
   withLdns ? false,
   withSelinux ? false,
   libselinux,
+  bashNonInteractive,
   krb5,
   libfido2,
   libxcrypt,
@@ -110,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withLdns ldns
   ++ lib.optional withPAM pam
   ++ lib.optional withSelinux libselinux
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
   ++ lib.optionals withAudit [
     audit
     libcap_ng
