@@ -27,7 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "kronosnet";
     repo = "kronosnet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mLpHV54BqYmWNjkoNt2v/lu/QfMwkHeMgMUCDEGeUPI=";
+    # Upstream uses `export-subst` to inject the ref names into
+    # `.gitarchivever`, and were previously observed removing published tags.
+    # We write our own .gitarchivever so that FODs remain stable.
+    postFetch = ''
+      echo "ref names: (tag: v${finalAttrs.version})" > "$out/.gitarchivever"
+    '';
+    hash = "sha256-lo+zM6qS+0m3Umtu3MY2hKk5kXkeEioG7fMDa6hpUog=";
   };
 
   nativeBuildInputs = [
