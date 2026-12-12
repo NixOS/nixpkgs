@@ -490,6 +490,7 @@ let
 
     buildInputs = [
       bashNonInteractive
+      nodejs-slim_22
       rubyEnv
       rubyEnv.wrappedRuby
       rubyEnv.bundler
