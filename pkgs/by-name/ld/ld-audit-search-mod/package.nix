@@ -27,9 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
-    (lib.cmakeFeature "NIX_RTLD_NAME" (baseNameOf stdenv.cc.bintools.dynamicLinker))
     (lib.cmakeFeature "NIX_STORE_DIR" storeDir)
   ];
+
+  # dynamicLinker can be a shell glob; use the path the wrapper expanded.
+  preConfigure = ''
+    cmakeFlagsArray+=("-DNIX_RTLD_NAME=$(basename "$(< ${stdenv.cc.bintools}/nix-support/dynamic-linker)")")
+  '';
 
   meta = {
     inherit (finalAttrs.src.meta) homepage;
