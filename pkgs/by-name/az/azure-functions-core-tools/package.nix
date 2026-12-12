@@ -5,17 +5,16 @@
   fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
-  go,
 }:
 let
-  version = "4.8.0";
+  version = "4.17.0";
   templatesVersion = "3.1.1648";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-functions-core-tools";
     tag = version;
-    hash = "sha256-OY2FPzST1ejU+OPccv7Qvd8cM3gtiiL2CQNj2APDIx0=";
+    hash = "sha256-LWwdwMR9C0rwGpXUJ3EHb2psbzqBFNSgdjbaFglIZL0=";
   };
 
   templates = fetchurl {
@@ -30,17 +29,8 @@ buildDotnetModule {
   executables = [ "func" ];
 
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_10_0 // {
-    inherit
-      (dotnetCorePackages.combinePackages [
-        dotnetCorePackages.sdk_9_0
-        dotnetCorePackages.sdk_8_0
-      ])
-      packages
-      targetPackages
-      ;
-  };
-  nativeBuildInputs = [ go ];
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   linkNuGetPackagesAndSources = true;
   useDotnetFromEnv = true;
