@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "aperture";
-  version = "0.5.0";
+  version = "0.6.4";
 
   src = fetchFromGitHub {
     owner = "lightninglabs";
     repo = "aperture";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XVLpIuBCavCbHcSMPFmxNxtdkr+jYy/AYjffzyKSYOg=";
+    hash = "sha256-x9mGOe40jPBnKWaU+T9adfDP4CIoEkQGn++5gIWtK4Y=";
   };
 
-  vendorHash = "sha256-I7StCuL8UifVXBvchG0VRWA5nZc+nwIpK6+PQfkVGGo=";
+  vendorHash = "sha256-7popjCZqTsWk3VnKv6DFW+Ri7ty3+8MGlI2VuH+eTjw=";
 
   subPackages = [ "cmd/aperture" ];
 
