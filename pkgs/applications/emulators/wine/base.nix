@@ -14,6 +14,7 @@
   flex,
   fontforge,
   gettext,
+  llvm-mingw,
   makeBinaryWrapper,
   pkg-config,
   nixosTests,
@@ -59,7 +60,8 @@
   vulkanSupport ? false,
   sdlSupport ? false,
   usbSupport ? false,
-  mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+  llvmSupport ? stdenv.hostPlatform.isAarch64,
+  mingwSupport ? stdenv.hostPlatform.isAarch64,
   waylandSupport ? false,
   x11Support ? false,
   ffmpegSupport ? false,
@@ -84,22 +86,24 @@ let
 
   # Building Wine with these flags isn't supported on Darwin. Using any of them will result in an evaluation failures
   # because they will put Darwin in `meta.badPlatforms`.
-  badPlatforms = lib.optional (
-    !mingwSupport
-    || alsaSupport
-    || cairoSupport
-    || dbusSupport
-    || fontconfigSupport
-    || gtkSupport
-    || netapiSupport
-    || pulseaudioSupport
-    || udevSupport
-    || v4lSupport
-    || vaSupport
-    || waylandSupport
-    || x11Support
-    || xineramaSupport
-  ) "x86_64-darwin";
+  badPlatforms =
+    lib.optional (
+      !mingwSupport
+      || alsaSupport
+      || cairoSupport
+      || dbusSupport
+      || fontconfigSupport
+      || gtkSupport
+      || netapiSupport
+      || pulseaudioSupport
+      || udevSupport
+      || v4lSupport
+      || vaSupport
+      || waylandSupport
+      || x11Support
+      || xineramaSupport
+    ) "x86_64-darwin"
+    ++ lib.optional (!mingwSupport || !llvmSupport) "aarch64-linux";
 
   # Staging patches (from src.staging when useStaging is true)
   stagingPatches = src.staging or null;
@@ -149,7 +153,10 @@ stdenv.mkDerivation (
       ]
       ++ lib.optional gettextSupport gettext
       ++ lib.optionals mingwSupport (
-        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
+        if llvmSupport then
+          [ llvm-mingw ]
+        else
+          mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
       );
 
     buildInputs =
@@ -301,6 +308,9 @@ stdenv.mkDerivation (
     );
     # Just here to avoid rebuilds for now.
     env.NIX_CFLAGS_COMPILE = "";
+
+    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
+    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = llvmSupport;
 
     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
     # elements specified above.

@@ -59,6 +59,7 @@ in
         ;
       pkgArches = [ pkgsi686Linux ];
       geckos = [ gecko32 ];
+      inherit llvm-mingw;
       mingwGccs = with pkgsCross; [ mingw-msvcrt-i686.buildPackages.gcc ];
       monos = [ mono ];
       platforms = [
@@ -73,15 +74,15 @@ in
       pname = "wine64";
       inherit version patches;
       pkgArches = [ pkgs ];
-      mingwGccs =
-        if pkgs.stdenv.hostPlatform.isAarch64 then
-          [ llvm-mingw ]
-        else
-          with pkgsCross; [ mingw-msvcrt-x86_64.buildPackages.gcc ];
       geckos = [ gecko64 ];
+      inherit llvm-mingw;
+      mingwGccs = with pkgsCross; [ mingw-msvcrt-x86_64.buildPackages.gcc ];
       monos = [ mono ];
       configureFlags =
-        if pkgs.stdenv.hostPlatform.isAarch64 then [ "--enable-archs=aarch64" ] else [ "--enable-win64" ];
+        if pkgs.stdenv.hostPlatform.isAarch64 then
+          [ "--enable-archs=arm64ec,aarch64" ]
+        else
+          [ "--enable-win64" ];
       platforms = [
         "x86_64-linux"
         "aarch64-linux"
@@ -103,6 +104,7 @@ in
         gecko32
         gecko64
       ];
+      inherit llvm-mingw;
       mingwGccs = with pkgsCross; [
         mingw-msvcrt-i686.buildPackages.gcc
         mingw-msvcrt-x86_64.buildPackages.gcc
@@ -126,20 +128,16 @@ in
       inherit version patches;
       mingwSupport = true; # Required because we request "--enable-archs=x86_64"
       pkgArches = [ pkgs ];
-      mingwGccs =
-        if pkgs.stdenv.hostPlatform.isAarch64 then
-          [ llvm-mingw ]
-        else
-          with pkgsCross;
-          [
-            mingw-msvcrt-i686.buildPackages.gcc
-            mingw-msvcrt-x86_64.buildPackages.gcc
-          ];
       geckos = [ gecko64 ];
+      inherit llvm-mingw;
+      mingwGccs = with pkgsCross; [
+        mingw-msvcrt-i686.buildPackages.gcc
+        mingw-msvcrt-x86_64.buildPackages.gcc
+      ];
       monos = [ mono ];
       configureFlags =
         if pkgs.stdenv.hostPlatform.isAarch64 then
-          [ "--enable-archs=aarch64,x86_64,i386" ]
+          [ "--enable-archs=arm64ec,aarch64,x86_64,i386" ]
         else
           [ "--enable-archs=x86_64,i386" ];
       platforms = [
