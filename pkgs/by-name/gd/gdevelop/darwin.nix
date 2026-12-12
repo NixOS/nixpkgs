@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}-universal-mac.zip";
-    hash = "sha256-eWxAC/OEhhRihvHAnSYF9NwcwAYn4e56BjRJGawv99s=";
+    hash = "sha256-R5qXxBoA4E39vQdaU6m8Efk8eUoJ05crYwk6aHlE9Ho=";
   };
 
   sourceRoot = ".";

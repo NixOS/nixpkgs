@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Fast, simple, and flexible, file-based web platform";
-    homepage = "https://getgrav.com";
+    homepage = "https://getgrav.org";
     maintainers = with lib.maintainers; [ rycee ];
     license = lib.licenses.mit;
   };
