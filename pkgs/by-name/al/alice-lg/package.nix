@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-OkOUgW6BHJKIdY1soMqTXhL6RYy3567iL1/VZasIdvQ=";
+  __structuredAttrs = true;
 
   passthru.ui = stdenv.mkDerivation {
     pname = "alice-lg-ui";

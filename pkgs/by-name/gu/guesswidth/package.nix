@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-pjGuBDiUPQpgxpCSnt0r2vueO7HzHrI0AvUKaL/fDUc=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/noborus/guesswidth.version=v${finalAttrs.version}"
