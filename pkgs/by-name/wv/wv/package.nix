@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   zlib,
   imagemagick,
   libpng,
@@ -25,11 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-xcC+/M1EzFqQFeF5Dw9qd8VIy7r8JdKMp2X/GHkFiPA=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of wvHtml, wvText and other scripts
     zlib
     imagemagick
     libpng
