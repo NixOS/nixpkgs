@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
   unzip,
@@ -16,10 +17,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-7nxF6zwdJHSmFF2NRH5lGnNqItlmS209O+WlqBfdojo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
   ];
+
+  # Shebangs of the d2j scripts
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     rm *.bat
