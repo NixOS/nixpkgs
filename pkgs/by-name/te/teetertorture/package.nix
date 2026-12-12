@@ -15,6 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "175gdbkx3m82icyzvwpyzs4v2fd69c695k5n8ca0lnjv81wnw2hr";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     SDL
     SDL_image
@@ -31,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patchPhase = ''
     sed -i '/free(home)/d' src/teetertorture.c
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   '';
 
   installPhase = ''
