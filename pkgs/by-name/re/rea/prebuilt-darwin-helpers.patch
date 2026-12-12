@@ -1,0 +1,77 @@
+diff --git a/src/native/NativeUiHelperRuntime.ts b/src/native/NativeUiHelperRuntime.ts
+index 454a4267b084..e07389fe5c49 100644
+--- a/src/native/NativeUiHelperRuntime.ts
++++ b/src/native/NativeUiHelperRuntime.ts
+@@ -4,6 +4,7 @@ import {
+ } from "../resources/index.js";
+ import { HOST_PLATFORM } from "../platform/HostPlatform.js";
+ import { snapshotEnvironment } from "../process/snapshotEnvironment.js";
++import { lstatSync } from "node:fs";
+ import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+@@ -25,7 +26,11 @@ export interface NativeUiHelperRuntime {
+   resources(): readonly string[];
+ }
+
+-/** Lazily compile one owned helper per observation/scenario and remove its compiler cache. */
++const packagedHelperPath = fileURLToPath(
++  new URL("../../bridge/native/rea-native-ui", import.meta.url),
++);
++
++/** Use the installed helper or lazily compile one in an owned temporary root. */
+ export const createNativeUiHelperRuntime = (
+   environment: Readonly<NodeJS.ProcessEnv>,
+   deadlineMs = DEFAULT_NATIVE_UI_DEADLINE_MS,
+@@ -49,6 +54,10 @@ export const createNativeUiHelperRuntime = (
+     }
+   });
+   const prepare = async (signal: AbortSignal): Promise<string> => {
++    signal.throwIfAborted();
++    if (lstatSync(packagedHelperPath, { throwIfNoEntry: false }) !== undefined)
++      return packagedHelperPath;
++
+     root = await mkdtemp(join(tmpdir(), "rea-native-ui-"));
+     const output = join(root, "observer");
+     const main = join(root, "main.swift");
+diff --git a/src/process/DarwinProcessRunTokenReader.ts b/src/process/DarwinProcessRunTokenReader.ts
+index ad9cc0965d5b..e79d12739fb1 100644
+--- a/src/process/DarwinProcessRunTokenReader.ts
++++ b/src/process/DarwinProcessRunTokenReader.ts
+@@ -8,7 +8,7 @@ import {
+ } from "./ProcessInspectionCancellation.js";
+ import { ProcessAdmissionError } from "./ProcessAdmissionError.js";
+ import { mkdir, mkdtemp, rm } from "node:fs/promises";
+-import { rmSync, writeSync } from "node:fs";
++import { lstatSync, rmSync, writeSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { isAbsolute, join } from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -121,6 +121,10 @@ const identityResponseSchema = z.strictObject({
+   ),
+ });
+
++const packagedHelperPath = fileURLToPath(
++  new URL("../../bridge/process/rea-process-token-reader", import.meta.url),
++);
++
+ const sourceFiles = [
+   fileURLToPath(
+     new URL(
+@@ -600,6 +604,16 @@ export const createDarwinProcessRunTokenReader = (
+     const signal = operation.controller.signal;
+     let operationRoot: ProcessReaderRoot | undefined;
+     try {
++      // An installed helper belongs to the package, outside the cache and
++      // the per-run root. Explicit toolchain selections still compile.
++      if (
++        options.compiler === undefined &&
++        moduleCachePath === "" &&
++        lstatSync(packagedHelperPath, { throwIfNoEntry: false }) !== undefined
++      ) {
++        executable = packagedHelperPath;
++        return packagedHelperPath;
++      }
+       if (
+         compiler.kind === "swiftc" &&
+         (!isAbsolute(compiler.executable) || !isAbsolute(compiler.sdkRoot))
