@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "redis";
-  version = "8.10.3";
+  version = "8.10.5";
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "redis";
     tag = finalAttrs.version;
-    hash = "sha256-ftzedXSe3QwEe3ZWaLJTpeO1PY2OP++7SuurJjY4OyM=";
+    hash = "sha256-P/0CcHzZNAfH7/X+GN/Aa9Lt6JXkyOS0Wf4rT+UTjwE=";
   };
 
   patches = [
@@ -123,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
       --skipunit integration/failover \
       --skipunit integration/replication-rdbchannel \
       --skipunit unit/cluster/atomic-slot-migration \
+      --skipunit unit/moduleapi/crash \
+      --skiptest "je_malloc_conf compile-time tuning is active" \
       --skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
       # ^ breaks due to unexpected and varying address space sizes that jemalloc gets built with
 

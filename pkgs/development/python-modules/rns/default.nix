@@ -50,7 +50,6 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/markqvist/Reticulum/blob/${finalAttrs.version}/Changelog.md";
     license = lib.licenses.reticulum;
     maintainers = with lib.maintainers; [
-      drupol
       fab
       qbit
     ];

@@ -20,11 +20,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logisim-evolution";
-  version = "5.0.0";
+  version = "5.1.0";
 
   src = fetchurl {
     url = "${repourl}/releases/download/v${finalAttrs.version}/logisim-evolution-${finalAttrs.version}-all.jar";
-    hash = "sha256-azaOiUdCwEzIOqmDD4abyrAZDt5N9DrW/s24mzojpBw=";
+    hash = "sha256-H1kWvrt5JgAjYSfY3jRw71+7Gli2aYQ+Y/S1KhbfSPU=";
   };
   dontUnpack = true;
 
