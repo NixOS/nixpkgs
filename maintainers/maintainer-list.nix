@@ -4800,6 +4800,15 @@
     githubId = 1516457;
     name = "Christian Albrecht";
   };
+  calliecameron = {
+    email = "callie@calliecameron.com";
+    github = "calliecameron";
+    githubId = 1798307;
+    name = "Callie Cameron";
+    keys = [
+      { fingerprint = "265F 51F7 CC6C 70DA C9A3  C996 A45F 0E71 2345 0001"; }
+    ];
+  };
   callumio = {
     email = "git@cleslie.uk";
     github = "callumio";
