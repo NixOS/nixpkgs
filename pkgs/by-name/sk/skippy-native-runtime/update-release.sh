@@ -4,17 +4,16 @@
 
 # Usage: update-release.sh VERSION
 #
-# Points skippy-native-runtime's `release` at MeshLLM VERSION and the llama.cpp
-# release (bNNNNN tag) that VERSION pins, then lets nix-update refresh the
-# source hashes and the cargo vendor hash (shared with mesh-llm). Run from the
-# nixpkgs root.
+# Points skippy-native-runtime's `release` at Skippy VERSION, the llama.cpp
+# release (bNNNNN tag) and the whisper.cpp commit that VERSION pins, then lets
+# nix-update refresh the source hashes. Run from the nixpkgs root.
 
 set -euo pipefail
 
 version="$1"
 attr="skippy-native-runtime"
 file="$(dirname "${BASH_SOURCE[0]}")/package.nix"
-repo="Mesh-LLM/mesh-llm"
+repo="Mesh-LLM/skippy"
 
 value() {
   nix-instantiate --eval -E "with import ./. { }; $attr.$1" | tr -d '"'
@@ -30,13 +29,17 @@ replace() {
 
 old_version="$(value version)"
 if [[ "$version" == "$old_version" ]]; then
-  echo "$attr already uses MeshLLM $version"
+  echo "$attr already uses Skippy $version"
   exit 0
 fi
 
-llama_rev="$(curl -sSfL "https://raw.githubusercontent.com/$repo/v$version/skippy/llama_cpp/upstream.txt" | tr -d '[:space:]')" || true
-if [[ -z "$llama_rev" ]]; then
-  echo "MeshLLM $version has no llama.cpp upstream.txt" >&2
+pin() {
+  curl -sSfL "https://raw.githubusercontent.com/$repo/v$version/llama_cpp/$1" | tr -d '[:space:]'
+}
+llama_rev="$(pin upstream.txt)" || true
+whisper_rev="$(pin whisper-upstream.txt)" || true
+if [[ -z "$llama_rev" || -z "$whisper_rev" ]]; then
+  echo "Skippy $version has no llama.cpp or whisper.cpp pin" >&2
   exit 1
 fi
 # llama.cpp reports its release number (the bNNNNN tag), which the source tarball does not carry.
@@ -48,5 +51,6 @@ if [[ -z "$llama_build" ]]; then
 fi
 
 replace "$(value llamaCppBuild)" "$llama_build"
+replace "$(value whisperCppSrc.rev)" "$whisper_rev"
 replace "$old_version" "$version"
-nix-update "$attr" --version skip --override-filename "$file" --subpackage meshLlmSrc --subpackage automation
+nix-update "$attr" --version skip --override-filename "$file" --subpackage skippySrc --subpackage whisperCppSrc
