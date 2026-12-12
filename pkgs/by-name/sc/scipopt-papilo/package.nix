@@ -21,12 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YDaahgsE7NqTNE1WvkSp5DwyvfJrP19IcytTkM8VKZo=";
   };
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    cmake
+    gfortran
+  ];
 
   buildInputs = [
     blas
     gmp
-    gfortran
     boost
     onetbb
   ];
