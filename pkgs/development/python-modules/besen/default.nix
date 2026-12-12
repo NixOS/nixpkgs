@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "besen";
-  version = "0.6.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "moryoav";
     repo = "py-besen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wj525BEtN/1nG7hKzGBQB1v+npgPg4FSTPvWNMN5mFw=";
+    hash = "sha256-qrRdADqIaqnisSqm6E5NLEcJVW8/bDEZwVGCKw7K5OU=";
   };
 
   build-system = [ setuptools ];
