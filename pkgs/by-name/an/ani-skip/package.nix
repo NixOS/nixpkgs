@@ -1,6 +1,7 @@
 {
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   gnugrep,
   gnused,
@@ -19,7 +20,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-8EXJIY/YqTe2H0JDX/feMISCnHl2zs1LnvBkEk7Sss0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebang of ani-skip
+  ];
   runtimeInputs = [
     gnugrep
     gnused

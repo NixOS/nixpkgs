@@ -2,9 +2,11 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   patsh,
   coreutils,
+  gnused,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -18,13 +20,20 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-X5RWCJQUqDnG2umcCk5KS6HQinTJVapBHp6szEmbc4U=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     patsh
   ];
 
   # needed for cross
-  buildInputs = [ coreutils ];
+  buildInputs = [
+    bashNonInteractive # Shebang of sd
+    coreutils
+    gnused
+  ];
 
   installPhase = ''
     runHook preInstall

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   coreutils,
   gawk,
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-zDw8WGBzO4/HRCgN7yoUxT49ibTz+QkRa5WpBQbl1nI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of theme.sh
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 
