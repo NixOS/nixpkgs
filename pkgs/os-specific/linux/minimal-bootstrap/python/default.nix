@@ -78,6 +78,9 @@ bash.runCommand "${pname}-${version}"
     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
 
     # Configure
+    # GCC takes __DATE__ and __TIME__, which Python embeds in its build
+    # information, from SOURCE_DATE_EPOCH.  The value is the one stdenv sets.
+    export SOURCE_DATE_EPOCH=315532800
     export C_INCLUDE_PATH="${zlib}/include"
     export LIBRARY_PATH="${zlib}/lib"
     export LDFLAGS="-L${zlib}/lib"
