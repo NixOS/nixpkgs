@@ -12,6 +12,7 @@
   python3Packages,
 
   # runtime
+  bashNonInteractive,
   boost,
   log4cplus,
   openssl,
@@ -73,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -84,9 +88,13 @@ stdenv.mkDerivation (finalAttrs: {
   ++ (with python3Packages; [
     sphinx
     sphinx-rtd-theme
-  ]);
+  ])
+  ++ lib.optionals withMysql [
+    libmysqlclient # mariadb_config
+  ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of keactrl, kea-admin and database scripts
     boost
     log4cplus
     openssl

@@ -35,10 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
+    gettext # msgfmt
   ];
 
   buildInputs = [
