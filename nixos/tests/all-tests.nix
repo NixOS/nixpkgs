@@ -1162,6 +1162,7 @@ in
   modularService = pkgsLinux.callPackage ../modules/system/service/systemd/test.nix {
     inherit evalSystem;
   };
+  modularServiceOpenrc = runTest ../modules/system/service/openrc/test.nix;
   moduleStateRevisions = pkgs.callPackage ./moduleStateRevisions.nix { };
   molly-brown = runTest ./molly-brown.nix;
   mollysocket = runTest ./mollysocket.nix;

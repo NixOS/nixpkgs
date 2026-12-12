@@ -1,0 +1,18 @@
+--- a/runlevels/meson.build
++++ b/runlevels/meson.build
+@@ -87,13 +87,13 @@
+   foreach service: runlevels[runlevel]
+     install_symlink(service,
+       install_dir: runlevel_dir / runlevel,
+-      pointing_to: init_d_dir / service) 
++      pointing_to: '../../init.d' / service) 
+   endforeach
+   if get_option('sysvinit') == true and os == 'linux' and runlevel == 'default'
+     foreach tty : get_option('agetty')
+       install_symlink('agetty.' + tty,
+         install_dir: runlevel_dir / runlevel,
+-        pointing_to: init_d_dir / 'agetty.' + tty)
++        pointing_to: '../../init.d' / 'agetty.' + tty)
+     endforeach
+   endif
+ endforeach

@@ -2075,6 +2075,7 @@
   ./system/boot/zram-as-tmp.nix
   ./system/boot/zswap.nix
   ./system/etc/etc-activation.nix
+  ./system/service/openrc/system.nix
   ./system/service/systemd/system.nix
   ./system/service/systemd/user.nix
   ./tasks/auto-upgrade.nix
