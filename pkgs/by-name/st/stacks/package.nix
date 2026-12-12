@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   zlib,
 }:
 
@@ -13,7 +14,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ncUeo1bWDrRVewstGohUqvrkkq7Yf5dOAknMCapedlA=";
   };
 
-  buildInputs = [ zlib ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the stacks-* bash scripts
+    zlib
+  ];
 
   meta = {
     description = "Software pipeline for building loci from short-read sequences";
