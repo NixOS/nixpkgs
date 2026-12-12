@@ -18,6 +18,8 @@
   libxxf86dga,
   libxt,
   libxscrnsaver,
+  libsm,
+  libice,
   libxext,
   libx11,
   alsa-lib,
@@ -112,6 +114,8 @@ let
             libnotify
             libdbusmenu-gtk3
             libxscrnsaver
+            libsm
+            libice
             cups
             pciutils
             vulkan-loader
