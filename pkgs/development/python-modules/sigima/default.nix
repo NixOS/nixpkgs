@@ -46,7 +46,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sigima";
-  version = "1.4.1";
+  version = "1.4.2";
   pyproject = true;
   __darwinAllowLocalNetworking = true;
 
@@ -54,7 +54,7 @@ buildPythonPackage (finalAttrs: {
     owner = "DataLab-Platform";
     repo = "Sigima";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hrkGBSWtKuLXVHi0RXyUWf66XkhLPgdOHaUTrNtBrVU=";
+    hash = "sha256-NuU704oGCZY8smXA2mzlsFg1VaWdyZrGaxGnFy1t1SM=";
   };
 
   build-system = [
