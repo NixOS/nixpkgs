@@ -7,7 +7,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "testkube";
-  version = "2.14.0";
+  version = "2.16.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
     owner = "kubeshop";
     repo = "testkube";
     tag = finalAttrs.version;
-    hash = "sha256-M4yqT9qhV4SRowEpbaOcd+iJWOwO+lrgs7Qh1Dk8+Qo=";
+    hash = "sha256-uJ++//WcSMeyz5FNeiYsJ12mm/miq54nJ1pq271hLC8=";
   };
 
-  vendorHash = "sha256-ju7qZlXjuskgK0hn/hbSGKrXCn8n5Y9VzB5o0X0JwdM=";
+  vendorHash = "sha256-/kYqo1kEMd4Q+Z5PTOOm4/IqWbCjWA00DRsHsMeYnbQ=";
 
   ldflags = [
     "-X main.version=${finalAttrs.version}"
