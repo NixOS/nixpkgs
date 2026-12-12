@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   python3,
 }:
@@ -15,8 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1j6kp9axhgna47cfnmk1m7vnqn01hwh7pf1fp76aid60yhjwgdvi";
   };
 
-  buildInputs = [ python3 ];
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of lemon-0.x-to-1.x.sh
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+  nativeBuildInputs = [
+    cmake
+    python3
+  ];
 
   # error: no viable conversion from ...
   doCheck = !stdenv.hostPlatform.isDarwin;
