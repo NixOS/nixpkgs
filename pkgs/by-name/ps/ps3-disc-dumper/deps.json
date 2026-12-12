@@ -95,6 +95,11 @@
     "hash": "sha256-jLS1vo6V+fHsJs80HYT77oJE6IEC68fIgkLpYODjWAU="
   },
   {
+    "pname": "coverlet.collector",
+    "version": "10.1.1",
+    "hash": "sha256-F0O0zDHnAzm6egECpM/PG2MPuVIaVdpgOTUZVyRh1cI="
+  },
+  {
     "pname": "FluentAvaloniaUI",
     "version": "3.1.0",
     "hash": "sha256-ETh0jQX+KS9VxR3ZZiU9T0QlZzFiVGF8g7X29bGrPZs="
@@ -165,9 +170,74 @@
     "hash": "sha256-W5x47+GfRnDDJOnfEgG2743ONPMHhvfXdleFZba0auQ="
   },
   {
+    "pname": "Microsoft.ApplicationInsights",
+    "version": "2.23.0",
+    "hash": "sha256-5sf3bg7CZZjHseK+F3foOchEhmVeioePxMZVvS6Rjb0="
+  },
+  {
     "pname": "Microsoft.AspNet.WebApi.Client",
     "version": "6.0.0",
     "hash": "sha256-lNL5C4W7/p8homWooO/3ZKDZQ2M0FUTDixJwqWBPVbo="
+  },
+  {
+    "pname": "Microsoft.CodeCoverage",
+    "version": "18.12.0",
+    "hash": "sha256-hxJgGyot2CRVmTcJfuLGyRWRK3Yx5GhzeTs01nxJC0E="
+  },
+  {
+    "pname": "Microsoft.Extensions.DependencyModel",
+    "version": "8.0.2",
+    "hash": "sha256-PyuO/MyCR9JtYqpA1l/nXGh+WLKCq34QuAXN9qNza9Q="
+  },
+  {
+    "pname": "Microsoft.NET.Test.Sdk",
+    "version": "18.12.0",
+    "hash": "sha256-+/p7jwNpB8kPe+YqYR0RCh7sI9gcG+n+sVXpQBj2Rc0="
+  },
+  {
+    "pname": "Microsoft.Testing.Extensions.Telemetry",
+    "version": "2.5.3",
+    "hash": "sha256-PMQT8dhmfWkVem/2SwEKVb0gjoJ9ygkKxC0ad8BcwAQ="
+  },
+  {
+    "pname": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+    "version": "2.5.3",
+    "hash": "sha256-3CFwlo6L+s7S7SPmrX+9Xr2Igq+vaYo5xVSPztNLkoo="
+  },
+  {
+    "pname": "Microsoft.Testing.Extensions.VSTestBridge",
+    "version": "2.5.3",
+    "hash": "sha256-6DwABBUdUu+BRdy9aScG8w+JPTmP1d1gjQgWgM7jfYw="
+  },
+  {
+    "pname": "Microsoft.Testing.Platform",
+    "version": "2.5.3",
+    "hash": "sha256-vvPP/WbbB0szNkju8xrbigVr9/IvlaG5JOdkJBMf2kI="
+  },
+  {
+    "pname": "Microsoft.Testing.Platform.MSBuild",
+    "version": "2.5.3",
+    "hash": "sha256-clELU2sqBqavkYXMp6+gMHfAuOFmXprdcJwL8bYwOck="
+  },
+  {
+    "pname": "Microsoft.TestPlatform.AdapterUtilities",
+    "version": "18.12.0",
+    "hash": "sha256-tw0IPVaYSZfP6o76Tx4BIo+AksGpil4+ftgTnkvl5wA="
+  },
+  {
+    "pname": "Microsoft.TestPlatform.ObjectModel",
+    "version": "18.10.2",
+    "hash": "sha256-8Q/X5Qs8O64Tiy10JWtmiVMUjKI/pj3NW3Tl3DQF4ZY="
+  },
+  {
+    "pname": "Microsoft.TestPlatform.ObjectModel",
+    "version": "18.12.0",
+    "hash": "sha256-g59ntYgZlrIjzepT2cFoaUomPOPZw1SnxP8Lb6ovK0A="
+  },
+  {
+    "pname": "Microsoft.TestPlatform.TestHost",
+    "version": "18.12.0",
+    "hash": "sha256-aeHpahHkSJx5ccno2u6jGdo07qNLfqaB3+OEFTP9bpg="
   },
   {
     "pname": "Newtonsoft.Json",
@@ -183,6 +253,21 @@
     "pname": "Newtonsoft.Json.Bson",
     "version": "1.0.2",
     "hash": "sha256-ZUj6YFSMZp5CZtXiamw49eZmbp1iYBuNsIKNnjxcRzA="
+  },
+  {
+    "pname": "NUnit",
+    "version": "5.0.0",
+    "hash": "sha256-POJYqkUBYtVVWfYDNVJSOPA65AtndfYFwoW6g0/CjsM="
+  },
+  {
+    "pname": "NUnit.Analyzers",
+    "version": "4.15.0",
+    "hash": "sha256-OAadYZQErUw9VKw9gPnR2kSBzhtTPr+jx7Y+T0NmrKo="
+  },
+  {
+    "pname": "NUnit3TestAdapter",
+    "version": "6.4.0",
+    "hash": "sha256-c9qzlOQpgLKHzDs6tz652pGUnJB46YS3Nf1VRaqhJTY="
   },
   {
     "pname": "NWayland",
