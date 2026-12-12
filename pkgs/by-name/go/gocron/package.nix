@@ -14,14 +14,14 @@
 buildGo127Module (finalAttrs: {
 
   pname = "gocron";
-  version = "0.14.3";
+  version = "0.15.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "flohoss";
     repo = "gocron";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UV30DSjMRNXWacJ1Vcj4Nb2yhZ0Wn9xjWtQ5w8gIRzc=";
+    hash = "sha256-z1iIzbaCx8rcAYIzytRecPOa2DEXIVEksiVSDa7yzy0=";
   };
 
   gocron-web = buildNpmPackage (finalAttrsWebassets: {
@@ -43,7 +43,7 @@ buildGo127Module (finalAttrs: {
 
   });
 
-  vendorHash = "sha256-1aLtT5/YDCbCqbyVHHcKxQyJvN6U1OnV4gx4xH9Aq3U=";
+  vendorHash = "sha256-dk2PT9dfJ0UFpauN67ByePhUnqL8H7FSyf1r68g8X/o=";
 
   postPatch = ''
     substituteInPlace handlers/web.go \
