@@ -4,7 +4,6 @@
   rustPlatform,
   openssl,
   pkg-config,
-  stdenv,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -31,7 +30,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       genofire
     ];
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "gotify-desktop";
   };
 })
