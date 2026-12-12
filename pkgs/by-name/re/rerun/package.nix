@@ -16,6 +16,7 @@
   wasm-bindgen-cli_0_2_130,
 
   # buildInputs
+  aws-lc,
   freetype,
   glib,
   gtk3,
@@ -42,7 +43,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rerun";
-  version = "0.45.0";
+  version = "0.46.0";
 
   __structuredAttrs = true;
 
@@ -55,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "rerun-io";
     repo = "rerun";
     tag = finalAttrs.version;
-    hash = "sha256-3bOyKw0vo4G6yEnfhIYxI+G6Gyhz1EpcjstuBzpEoiw=";
+    hash = "sha256-mwiQymMTAyxiJ9+62UzWh4Tjlg69DWnSvEX+vPKtSA4=";
   };
 
   postPatch =
@@ -75,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
           'f"--config={WORKSPACE_ROOT / '"'"'.cargo/config.toml'"'"'}",'
     '';
 
-  cargoHash = "sha256-xEgsFnhyCKn3h29Enu9bjShXS3e0+WOmOfhJNYfFY/E=";
+  cargoHash = "sha256-loD6oTxTwK7yWpnU1siMDImckSM13Yq/iLTujfGdAFM=";
 
   cargoBuildFlags = [
     "--package"
@@ -154,6 +155,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
 
   buildInputs = [
+    aws-lc
     freetype
     glib
     gtk3

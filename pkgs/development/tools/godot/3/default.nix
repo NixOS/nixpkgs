@@ -8,7 +8,6 @@
   fetchFromGitHub,
   freetype,
   installShellFiles,
-  libGL,
   libGLU,
   libpulseaudio,
   libx11,
@@ -190,22 +189,9 @@ stdenv.mkDerivation (finalAttrs: {
       ./mono/update-glue-version.sh
     ];
 
-    patch-godot-bin =
-      let
-        libPath = lib.makeLibraryPath [
-          libxcursor
-          libxinerama
-          libxext
-          libxrandr
-          libxrender
-          libx11
-          libxi
-          libGL
-        ];
-      in
-      writeScriptBin "patch-godot-bin" ''
-        patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath "${libPath}" "$1"
-      '';
+    patch-godot-bin = writeScriptBin "patch-godot-bin" ''
+      patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" "$1"
+    '';
   };
 
   meta = {
