@@ -19,14 +19,14 @@
 
 buildDunePackage (finalAttrs: {
   pname = "charon";
-  version = "2026.12.06";
+  version = "2026.12.11";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "AeneasVerif";
     repo = "charon";
     tag = "nightly-${finalAttrs.version}";
-    hash = "sha256-5UTpmGmFgsDZyP0LtpBZfgGsGHpuprT27xPMeS3v/xE=";
+    hash = "sha256-bqhBrsLWrhmLm8mKv5XI/DwQZ58traNLFAbaVuYAMq0=";
   };
 
   propagatedBuildInputs = [
