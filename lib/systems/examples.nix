@@ -241,6 +241,22 @@ rec {
     config = "s390x-unknown-linux-gnu";
   };
 
+  e2k = {
+    config = "e2k-unknown-linux-gnu";
+  };
+  e2kv3 = e2k // {
+    gcc.arch = "elbrus-v3";
+  };
+  e2kv4 = e2k // {
+    gcc.arch = "elbrus-v4";
+  };
+  e2kv5 = e2k // {
+    gcc.arch = "elbrus-v5";
+  };
+  e2kv6 = e2k // {
+    gcc.arch = "elbrus-v6";
+  };
+
   arm-embedded = {
     config = "arm-none-eabi";
   };

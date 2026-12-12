@@ -132,6 +132,11 @@ lib.warnIf (withDocs != null)
       # /dev/fd is optional on FreeBSD. we need it to work when built on a system
       # with it and transferred to a system without it! This includes linux cross.
       "bash_cv_dev_fd=absent"
+    ]
+    # This is similar to the FreeBSD situation above, but here we force both
+    # compiler to use the older C standard, as lcc doesn't support c23
+    ++ lib.optionals stdenv.hostPlatform.isElbrus [
+      "CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc -std=gnu17"
     ];
 
     strictDeps = true;

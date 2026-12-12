@@ -373,6 +373,13 @@ rec {
       "lamcas"
       "ld-seq-sa"
     ];
+    # Elbrus 2000
+    e2k = [ ];
+    elbrus-v2 = [ ];
+    elbrus-v3 = [ ];
+    elbrus-v4 = [ ];
+    elbrus-v5 = [ ];
+    elbrus-v6 = [ ];
     # other
     armv5te = [ ];
     armv6 = [ ];
@@ -543,6 +550,14 @@ rec {
         "la464"
         "la64v1.1"
       ];
+
+      # Elbrus 2000
+      e2k = [ ];
+      elbrus-v2 = [ "e2k" ];
+      elbrus-v3 = [ "elbrus-v2" ] ++ inferiors.elbrus-v2;
+      elbrus-v4 = [ "elbrus-v3" ] ++ inferiors.elbrus-v3;
+      elbrus-v5 = [ "elbrus-v4" ] ++ inferiors.elbrus-v4;
+      elbrus-v6 = [ "elbrus-v5" ] ++ inferiors.elbrus-v5;
 
       # other
       armv5te = [ ];
