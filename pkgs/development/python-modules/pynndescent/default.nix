@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pynndescent";
-  version = "0.7.0";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lmcinnes";
     repo = "pynndescent";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-1mYBYnugMyHomNb4QAykClG6lDz9CxMSRceQ/GJwbek=";
+    hash = "sha256-jLK9VsuTI5AhLeS8RghGO3Fv0PnohMiGiJ36s5n+qmU=";
   };
 
   build-system = [ setuptools ];
