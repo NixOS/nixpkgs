@@ -6,7 +6,7 @@
   makeDesktopItem,
   copyDesktopItems,
   makeWrapper,
-  electron,
+  electron_43,
   libicns,
   pkg-config,
   pixman,
@@ -16,11 +16,12 @@
 }:
 let
   packageName = "filen-desktop";
-  packageVersion = "3.0.53";
+  packageVersion = "3.0.55";
   desktopName = "Filen Desktop";
   appName = "Filen";
   rcloneArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
   rcloneOs = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
+  electron = electron_43;
 
   desktopItem = makeDesktopItem {
     name = packageName;
@@ -50,10 +51,10 @@ buildNpmPackage {
     owner = "FilenCloudDienste";
     repo = packageName;
     rev = "v${packageVersion}";
-    hash = "sha256-uWh9/HOqSlin5kgVErLjRMHBZFY+eNxkKDKk4/AGUdg=";
+    hash = "sha256-c6MUwGcE7ZZZUsGoHOc90F3iav8xHoMwF5JGhMvZHKo=";
   };
 
-  npmDepsHash = "sha256-sUQSt6e8UpipNm+BaeVbY8/v7fp3tUPhGXPbEVKH6a0";
+  npmDepsHash = "sha256-/4cBOcySnCFadJxNOgB4DOBDAh43+lvcmOIecj3z7YQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -78,12 +79,22 @@ buildNpmPackage {
   postPatch = ''
     # use electron version supplied by nixpkgs.
     substituteInPlace package.json \
-      --replace-fail '"electron": "^43.0.0"' '"electron": "*"'
+      --replace-fail '"electron": "^43.8.12"' '"electron": "*"'
 
     # only package rclone for host architecture
     substituteInPlace build/afterPack.js \
       --replace-fail '[`rclone-''${osToken}-amd64''${ext}`, `rclone-''${osToken}-arm64''${ext}`]' \
         '[`rclone-''${osToken}-${rcloneArch}''${ext}`]'
+
+    # fix rclone lookup location
+    substituteInPlace src/lib/rclone/binary.ts \
+      --replace-fail \
+        'import pathModule from "path"' \
+        'import { app } from "electron"
+        import pathModule from "path"' \
+      --replace-fail \
+        'pathModule.join(process.resourcesPath, "app.asar.unpacked", "bin", "rclone")' \
+        'pathModule.join(pathModule.dirname(app.getAppPath()), "app.asar.unpacked", "bin", "rclone")'
 
     # expect externally installed FUSE drivers.
     substituteInPlace src/lib/rclone/manager.ts \
