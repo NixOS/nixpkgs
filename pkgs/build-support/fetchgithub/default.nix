@@ -87,8 +87,9 @@ decorate (
   }@args:
 
   assert
-    (tag == null) != (rev == null)
-    || throw "${functionName} requires one of either `rev` or `tag` to be provided (not both).";
+    tag != null
+    || rev != null
+    || throw "${functionName} requires at least one of `rev` or `tag` to be provided.";
 
   let
     useFetchZip = all (

@@ -120,6 +120,12 @@
   "ex-build-helpers-extendMkDerivation-transformDrv-wrapper": [
     "index.html#ex-build-helpers-extendMkDerivation-transformDrv-wrapper"
   ],
+  "ex-fetchgit-both-tag-and-rev": [
+    "index.html#ex-fetchgit-both-tag-and-rev"
+  ],
+  "ex-fetchgit-fetchTags-attrs": [
+    "index.html#ex-fetchgit-fetchTags-attrs"
+  ],
   "ex-first-package-go": [
     "index.html#ex-first-package-go"
   ],
