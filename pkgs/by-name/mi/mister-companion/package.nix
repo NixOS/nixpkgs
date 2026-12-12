@@ -91,13 +91,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     websocket-client
   ];
 
-  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ libsecret ])
-  ];
-
   installPhase = ''
     runHook preInstall
 
@@ -114,16 +107,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
   # Doesn't work
   disabledTests = [ "test_private_repository_and_network_failure" ];
 
-  dontWrapPythonPrograms = true;
   dontWrapQtApps = true;
 
-  preFixup = ''
-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-  '';
+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ libsecret ])
+  ];
 
   postFixup = ''
-    makeWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
-      "''${makeWrapperArgs[@]}" \
+    makeQtWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
       --add-flags $out/share/mister-companion/main.py
   '';
