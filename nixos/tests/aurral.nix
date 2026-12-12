@@ -29,6 +29,7 @@
     machine.wait_for_open_port(3001)
 
     machine.succeed('curl --fail http://localhost:3001/api/health')
+    machine.succeed('curl --fail http://localhost:3001/')
 
     api = "http://localhost:3001/api"
     credentials = json.dumps({"authUser": "admin", "authPassword": "test-password"})
