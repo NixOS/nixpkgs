@@ -5,10 +5,7 @@
   pkg-config,
   gtk4,
   libadwaita,
-  pango,
   gnome,
-  gdk-pixbuf,
-  librsvg,
   libmanette,
   blueprint-compiler,
   wrapGAppsHook4,
@@ -22,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quadrapassel";
-  version = "50.2";
+  version = "51.1";
 
   src = fetchurl {
     url = "mirror://gnome/sources/quadrapassel/${lib.versions.major finalAttrs.version}/quadrapassel-${finalAttrs.version}.tar.xz";
-    hash = "sha256-z5mB/WbOy9jsWz5i9SXRTy/OXkd7xdkTqKy+7j/6FH0=";
+    hash = "sha256-g3O0zgG6dS5xbd0pAlicSgGWV8105Pd60fSI30c12VQ=";
   };
 
   nativeBuildInputs = [
@@ -42,9 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk4
     libadwaita
-    pango
-    gdk-pixbuf
-    librsvg
     libmanette
     # for libgnome-games-support + sound feature
     libsndfile
