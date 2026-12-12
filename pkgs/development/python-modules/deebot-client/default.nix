@@ -5,6 +5,7 @@
   buildPythonPackage,
   cachetools,
   cryptography,
+  darwin,
   defusedxml,
   docker,
   fetchFromGitHub,
@@ -20,6 +21,7 @@
   syrupy,
   testfixtures,
   pkgsHostTarget,
+  stdenv,
   xz,
 }:
 
@@ -47,6 +49,10 @@ buildPythonPackage (finalAttrs: {
     pyprojectVersionPatchHook
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # maturin signs copied shared libraries
+    darwin.sigtool
   ];
 
   buildInputs = [
@@ -66,6 +72,8 @@ buildPythonPackage (finalAttrs: {
     defusedxml
     orjson
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
     docker
