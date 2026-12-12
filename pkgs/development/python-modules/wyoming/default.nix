@@ -44,6 +44,8 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "wyoming" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytestCheckHook
