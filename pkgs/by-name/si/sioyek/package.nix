@@ -16,13 +16,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "sioyek";
-  version = "2.0.0-unstable-2026-11-04";
+  version = "2.0.0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "ahrm";
     repo = "sioyek";
-    rev = "1e2f8037353724a83ccb10a697e28e295383e017";
-    hash = "sha256-wfV4Mwpj1WE00UMTE+8OzVTf3IwF5+ReM4NlBbsy5Ec=";
+    rev = "80efed2c373d7428da7a39a3d2dd1c78ec6a50d8";
+    hash = "sha256-IWisQOPyyolesboGV7ZyDk8Bn2x4YXldHCoy0rBSRC8=";
   };
 
   buildInputs = [
