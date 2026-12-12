@@ -8,20 +8,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "styx-cli";
-  version = "4.0.0";
+  version = "5.0.0-rc.0";
 
   src = fetchFromGitHub {
     owner = "bearcove";
     repo = "styx";
     tag = "styx-cli-v${finalAttrs.version}";
-    hash = "sha256-uvOUKbJUTDy9ejJI47Zl3JYi8YNISWWeC/IBjxRK47U=";
+    hash = "sha256-ogxqiKXdVuWZuMrVObGOLfV0t7snhRXtQhiGggvyvWY=";
   };
 
   postPatch = ''
     patchShebangs ./scripts
   '';
 
-  cargoHash = "sha256-9HJ6snG4+naBa2c0j+hAXUNnaEfzTaLZ7eU/XYCiCSQ=";
+  cargoHash = "sha256-G9uymThlNbKI+QZa0/sXMUK0a7dK3I2iEYbojiZYdp4=";
 
   cargoBuildFlags = [
     "--package"
