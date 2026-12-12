@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   which,
@@ -40,15 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Idh/moq+OjD3VpZKJ3blO1JAK7PPX42z15rQz/JZb84=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perl
     pkg-config
     which
-    systemdLibs
     makeWrapper
+    gdk-pixbuf # Setup hook for GDK_PIXBUF_MODULE_FILE
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of dunstctl
+    systemdLibs # systemd.pc enables the user service
     cairo
     dbus
     gdk-pixbuf
@@ -76,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     "PREFIX=$(out)"
-    "VERSION=$(version)"
+    "VERSION=${finalAttrs.version}"
     "SYSCONFDIR=/etc/xdg"
     "SYSCONF_FORCE_NEW=0"
     "SERVICEDIR_DBUS=$(out)/share/dbus-1/services"
