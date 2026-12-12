@@ -12,7 +12,7 @@
 }:
 
 let
-  version = "26.08.28";
+  version = "26.12.04";
 in
 
 rustPlatform.buildRustPackage {
@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage {
     owner = "josh-project";
     repo = "josh";
     rev = "r${version}";
-    hash = "sha256-9n4SO275NK3ioQVOW+mhTLr9UXnjsmqxjYV2trmlOp4=";
+    hash = "sha256-SWIR6HYU7dU0eEYJXfcUo+x1bMHX6Ub8rhI2hE1kC9Q=";
   };
 
-  cargoHash = "sha256-rUL7GJmHTmOGAybSSoWFPeulDds/9GgYoEDg3nJ5O48=";
+  cargoHash = "sha256-hA25aFoE5905uS8gJctvK8gickXxrw/VoQNTSGwOpbQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -43,6 +43,8 @@ rustPlatform.buildRustPackage {
     cacert
     git
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   cargoBuildFlags = [ "--workspace" ];
   # hyperlink_is_plain_text_when_not_a_tty assumes stderr is not a tty, which
