@@ -12,7 +12,6 @@
 
   # tests
   ale-py,
-  bsuite,
   dm-control,
   gym,
   imageio,
@@ -22,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "shimmy";
-  version = "2.0.1";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Farama-Foundation";
     repo = "Shimmy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vMVvD/UNzGs6igYskQ/L+yt0v5kdjOVal0sfaTkirsU=";
+    hash = "sha256-wpsF9hBFW3Vk4moVvpg8IRo1AV8OWOF3osxRymPHJUM=";
   };
 
   build-system = [
@@ -45,7 +44,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     ale-py
-    bsuite
     dm-control
     gym
     imageio
@@ -62,25 +60,13 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
-    # Require network access
-    "test_check_env[bsuite/mnist_noise-v0]"
-    "test_check_env[bsuite/mnist_scale-v0]"
-    "test_check_env[bsuite/mnist-v0]"
-    "test_existing_env"
-    "test_loading_env"
-    "test_pickle[bsuite/mnist-v0]"
-    "test_seeding[bsuite/mnist_noise-v0]"
-    "test_seeding[bsuite/mnist_scale-v0]"
-    "test_seeding[bsuite/mnist-v0]"
-    "test_seeding"
-
-    # RuntimeError: std::exception
+    # dm_control tests crash (RuntimeError: std::exception) or hang in the sandbox
     "test_check_env"
-    "test_seeding[dm_control/quadruped-escape-v0]"
-    "test_rendering_camera_id"
-    "test_rendering_multiple_cameras"
-    "test_rendering_depth"
     "test_render_height_widths"
+    "test_rendering_camera_id"
+    "test_rendering_depth"
+    "test_rendering_multiple_cameras"
+    "test_seeding"
   ];
 
   meta = {
