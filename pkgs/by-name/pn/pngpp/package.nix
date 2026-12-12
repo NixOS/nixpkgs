@@ -26,9 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   postCheck = "cat test/test.log";
 
-  buildInputs = lib.optional docSupport doxygen;
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = lib.optional docSupport doxygen;
 
   propagatedBuildInputs = [ libpng ];
+
+  env.LIBPNG_CONFIG = "${lib.getDev libpng}/bin/libpng-config";
 
   preConfigure =
     lib.optionalString stdenv.hostPlatform.isDarwin ''
