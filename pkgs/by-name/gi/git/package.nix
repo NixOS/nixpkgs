@@ -256,6 +256,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (if stdenv.hostPlatform.isDarwin then [ "NO_APPLE_COMMON_CRYPTO=1" ] else [ "sysconfdir=/etc" ])
   ++ lib.optional (!withGettext) "NO_GETTEXT=YesPlease"
+  ++ lib.optional (!guiSupport) "NO_TCLTK=YesPlease"
   ++ lib.optional withpcre2 "USE_LIBPCRE2=1"
   # git-gui refuses to start with the version of tk distributed with
   # macOS Catalina. We can prevent git from building the .app bundle
@@ -447,25 +448,15 @@ stdenv.mkDerivation (finalAttrs: {
     make "''${flagsArray[@]}" install install-html \
       -C Documentation
   ''
-
-  + (
-    if guiSupport then
-      ''
-        # Wrap Tcl/Tk programs
-        for prog in bin/gitk libexec/git-core/{git-gui,git-citool,git-gui--askpass}; do
-          sed -i -e "s|exec 'wish'|exec '${tk}/bin/wish'|g" \
-                 -e "s|exec wish|exec '${tk}/bin/wish'|g" \
-                 "$out/$prog"
-        done
-        ln -s $out/share/git/contrib/completion/git-completion.bash $out/share/bash-completion/completions/gitk
-      ''
-    else
-      ''
-        for prog in bin/gitk libexec/git-core/git-gui; do
-          rm "$out/$prog"
-        done
-      ''
-  )
+  + lib.optionalString guiSupport ''
+    # Wrap Tcl/Tk programs
+    for prog in bin/gitk libexec/git-core/{git-gui,git-citool,git-gui--askpass}; do
+      sed -i -e "s|exec 'wish'|exec '${tk}/bin/wish'|g" \
+             -e "s|exec wish|exec '${tk}/bin/wish'|g" \
+             "$out/$prog"
+    done
+    ln -s $out/share/git/contrib/completion/git-completion.bash $out/share/bash-completion/completions/gitk
+  ''
   + lib.optionalString osxkeychainSupport ''
     # enable git-credential-osxkeychain on darwin if desired (default)
     mkdir -p $out/etc
