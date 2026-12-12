@@ -21,6 +21,7 @@
   makeWrapper,
   enableCrypt ? true,
   libxcrypt ? null,
+  enableZlib ? true,
   overrides ? config.perlPackageOverrides or (p: { }), # TODO: (self: super: {}) like in python
 }@inputs:
 
@@ -220,7 +221,8 @@ stdenv.mkDerivation (
         # https://github.com/Perl/perl5/issues/22295
         # configure cannot figure out that we have crypt automatically, but we really do
         "-Dd_crypt"
-      ];
+      ]
+      ++ lib.optionals (!enableZlib) [ "-Dnoextensions=Compress/Raw/Zlib" ];
 
     configureScript = lib.optionalString (!crossCompiling) "${stdenv.shell} ./Configure";
 
@@ -258,7 +260,8 @@ stdenv.mkDerivation (
       cf_by="nixpkgs"
       cf_time="$(date -d "@$SOURCE_DATE_EPOCH")"
       EOF
-
+    ''
+    + lib.optionalString enableZlib ''
       # Compress::Raw::Zlib should use our zlib package instead of the one
       # included with the distribution
       cat > ./cpan/Compress-Raw-Zlib/config.in <<EOF

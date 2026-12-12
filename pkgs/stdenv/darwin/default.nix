@@ -554,6 +554,11 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
         # Use this stage’s CF to build CMake. It’s required but can’t be included in the stdenv.
         cmake = self.cmakeMinimal;
 
+        cmakeMinimal = super.cmakeMinimal.override {
+          patchDarwinToolPaths = false;
+          iconv = super.libiconvReal;
+        };
+
         # Use libiconvReal with gettext to break an infinite recursion.
         gettext = super.gettext.override { libiconv = super.libiconvReal; };
 
@@ -575,6 +580,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
           buildDocs = false;
           re2c = null; # Not needed to build Ninja.
         };
+
+        perl = super.perl.override { enableZlib = false; };
 
         # pkg-config builds glib, which checks for `arpa/nameser.h` and fails to build if it can’t find it.
         # libresolv is normally propagated by the SDK, but propagation is disabled early in the bootstrap.
