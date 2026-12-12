@@ -333,6 +333,42 @@ with haskellLib;
   # https://codeberg.org/fgaz/changelog-d/pulls/27
   changelog-d = doJailbreak super.changelog-d;
 
+  # 2026-12-07: Allow clash-prelude 1.10, GHC 9.12 and the current typelits plugins
+  # https://github.com/kleinreact/clash-finite/pull/1
+  clash-finite = appendPatch (fetchpatch {
+    url = "https://github.com/kleinreact/clash-finite/commit/9adee8bcb1c0d16e855ee8b20c4da23e329193be.patch";
+    hash = "sha256-7QNYLNSeuz34TvXJ2D1l/xLxyX2eqJvG2qZ1AR1h2hc=";
+  }) super.clash-finite;
+
+  # 2026-12-07: Allow clash-prelude 1.10 (unreleased upstream) and base 4.21
+  # https://github.com/standardsemiconductor/ice40-prim/pull/16
+  ice40-prim = appendPatches [
+    (fetchpatch {
+      name = "ice40-prim-update-bounds.patch";
+      url = "https://github.com/standardsemiconductor/ice40-prim/commit/44eba523d1fdb4e823750fc05625d65ac4687c03.patch";
+      hash = "sha256-VQnAlzLE68NB7h69vKBQbfMSeaVGEa0ZWzf5V8xWyw8=";
+    })
+    (fetchpatch {
+      name = "ice40-prim-base-4.21.patch";
+      url = "https://github.com/standardsemiconductor/ice40-prim/commit/14730b5d27d0be3ea6c7e1b6cf2962b57494e052.patch";
+      hash = "sha256-CPQbJ6/AY0vbDVat638I+1uk5g3FeUKV5zg/QYTYuyc=";
+    })
+  ] super.ice40-prim;
+
+  # 2026-12-07: Allow base 4.21 and clash-prelude 1.10
+  # https://github.com/standardsemiconductor/lion/pull/26
+  lion = appendPatch (fetchpatch {
+    url = "https://github.com/standardsemiconductor/lion/commit/2bc87c69f4706a45e8b6af8542f88b90d8c27473.patch";
+    hash = "sha256-cf5BTgDcTa8Jr+M8OvwgMvajCfAorZtNlFtH6wCQmMU=";
+  }) super.lion;
+
+  # 2026-12-07: Allow clash-prelude 1.10
+  # https://github.com/strake/risc-v.hs/pull/1
+  risc-v = appendPatch (fetchpatch {
+    url = "https://github.com/strake/risc-v.hs/commit/309ff169ff4d0553edb665a9d37fc9a7a44208eb.patch";
+    hash = "sha256-LxiQAjjNcbn6AZMlHXD5F7/fQiH7UJ5fA7d9eig3MYE=";
+  }) super.risc-v;
+
   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
   # https://github.com/phadej/spdx/issues/64
   spdx = doJailbreak super.spdx;
@@ -490,6 +526,22 @@ with haskellLib;
   # Allow QuickCheck >= 2.16
   # https://github.com/int-e/QuickCheck-safe/issues/3
   QuickCheck-safe = doJailbreak super.QuickCheck-safe;
+
+  # 2026-12-06: Allow QuickCheck 2.16 and 2.17
+  # https://github.com/hiratara/hs-string-random/pull/30
+  quickcheck-string-random = appendPatch (fetchpatch {
+    url = "https://github.com/hiratara/hs-string-random/commit/31445074ed113abc3d05759712c31f124a6c918a.patch";
+    relative = "quickcheck";
+    hash = "sha256-E6vgfcUU+cJp38H0GBFaeF7+MWz/AQw4hhrnrNhrfKw=";
+  }) super.quickcheck-string-random;
+
+  # 2026-12-06: Switch the tests from pcre-heavy, whose pcre-light depends on pcre, which has been dropped from Nixpkgs, to pcre2
+  # https://github.com/hiratara/hs-string-random/pull/29
+  string-random = appendPatch (fetchpatch {
+    url = "https://github.com/hiratara/hs-string-random/commit/94abe71fd38c809c71de7aefa467ee7fb875fd9b.patch";
+    relative = "core";
+    hash = "sha256-xn2OpYXI8hRRqOqcHoDfw1PZi33uhKVKZbp4duDewXk=";
+  }) (super.string-random.override { pcre-heavy = self.pcre2; });
 
   # Work around -Werror failures until a more permanent solution is released
   # https://github.com/haskell-cryptography/HsOpenSSL/issues/88
@@ -2501,6 +2553,41 @@ with haskellLib;
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
 
+  # 2026-12-06: Compile-time infinite loop on exponentiation with a type family application as base
+  # https://github.com/clash-lang/ghc-typelits-natnormalise/issues/131
+  ghc-typelits-natnormalise = appendPatch (fetchpatch {
+    url = "https://github.com/clash-lang/ghc-typelits-natnormalise/commit/3564bafcf9265ed8b4b41a5ea46cf1b0a126d13a.patch";
+    hash = "sha256-5BDh1ri2eNSmnrzhUgMifiaMzzACyaMvIBc6fJ9UuzY=";
+  }) super.ghc-typelits-natnormalise;
+
+  # 2026-12-07: Cabal >= 3.14 support is merged upstream, but not released on Hackage yet
+  # https://github.com/gergoerdi/clashilator/pull/3
+  clashilator = lib.pipe super.clashilator [
+    (appendPatches [
+      (fetchpatch {
+        name = "clashilator-cabal-compat-prep.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/b4c3f92c92323371459742910269fa83e64b4741.patch";
+        excludes = [ "package.yaml" ];
+        hash = "sha256-i40K75Fy7RW4jCcUjbdEvp9JAlyPkNVlv0D/ytWrFd0=";
+      })
+      (fetchpatch {
+        name = "clashilator-cabal-3.14.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/4c5537fa04638b6939bf8eb3fc7d4c540137da9d.patch";
+        hash = "sha256-sG07hsvkHGY4WnMFPE76aqwbsaK61BG8xJwkiB8xAAQ=";
+      })
+    ])
+    # The sdist has no package.yaml, only the clashilator.cabal generated from it, so apply the
+    # package.yaml changes of the first patch and of
+    # https://github.com/gergoerdi/clashilator/commit/d6119a3d6b4a3df2ce9bd796cce6a6a6b661fd87
+    # to it. This fails once a release has them.
+    (overrideCabal (drv: {
+      prePatch = (drv.prePatch or "") + ''
+        substituteInPlace clashilator.cabal \
+          --replace-fail "Cabal >=3.2.1 && <3.9" "Cabal >=3.2.1 && <4.0, directory"
+      '';
+    }))
+  ];
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
@@ -3038,6 +3125,14 @@ with haskellLib;
   # 2026-05-17: allow hedgehog 1.6
   # https://github.com/hedgehogqa/haskell-hedgehog-classes/pull/65
   hedgehog-classes = doJailbreak super.hedgehog-classes;
+
+  # 2026-12-07: Allow hedgehog 1.6 and 1.7
+  # https://github.com/clash-lang/clash-protocols/pull/208
+  clash-protocols = appendPatch (fetchpatch {
+    url = "https://github.com/clash-lang/clash-protocols/commit/99a612b190bb1692f3750d130ffce66f5dcf0163.patch";
+    relative = "clash-protocols";
+    hash = "sha256-XOHQhyqyMMXA+w7e5FqI8BHRKJ1skpkrbh+qRM3irK8=";
+  }) super.clash-protocols;
 
   # Missing test files in sdist
   # https://github.com/vmchale/lzlib/issues/1
