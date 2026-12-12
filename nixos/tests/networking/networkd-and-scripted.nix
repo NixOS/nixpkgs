@@ -1210,9 +1210,7 @@ let
       + lib.optionalString (!networkd) ''
         with subtest("Test interfaces' addresses clean up"):
             machine.succeed("systemctl stop network-addresses-tap0")
-            machine.sleep(10)
             machine.succeed("systemctl stop network-addresses-tun0")
-            machine.sleep(10)
             residue = machine.succeed("ip tuntap list | sort").strip()
             assert (
                 residue == targetList
@@ -1222,11 +1220,8 @@ let
 
         with subtest("Test interfaces clean up"):
             machine.succeed("systemctl stop tap0-netdev")
-            machine.sleep(10)
             machine.succeed("systemctl stop tun0-netdev")
-            machine.sleep(10)
             machine.succeed("systemctl stop tun1-netdev")
-            machine.sleep(10)
             residue = machine.succeed("ip tuntap list")
             assert (
                 residue == ""
