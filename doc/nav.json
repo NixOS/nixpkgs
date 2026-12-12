@@ -372,6 +372,10 @@
                 {
                   "id": "mkprotonbinderivation",
                   "file": "build-helpers/special/mkprotonbinderivation.section.md"
+                },
+                {
+                  "id": "mkmautrixbridge",
+                  "file": "build-helpers/special/mkmautrixbridge.section.md"
                 }
               ]
             },

@@ -2591,6 +2591,21 @@
   "ex-pkgs-mkProtonBinDerivation-userSettings": [
     "index.html#ex-pkgs-mkProtonBinDerivation-userSettings"
   ],
+  "sec-pkgs-mkMautrixBridge": [
+    "index.html#sec-pkgs-mkMautrixBridge"
+  ],
+  "sec-pkgs-mkMautrixBridge-inputs": [
+    "index.html#sec-pkgs-mkMautrixBridge-inputs"
+  ],
+  "sec-pkgs-mkMautrixBridge-examples": [
+    "index.html#sec-pkgs-mkMautrixBridge-examples"
+  ],
+  "ex-pkgs-mkMautrixBridge": [
+    "index.html#ex-pkgs-mkMautrixBridge"
+  ],
+  "ex-pkgs-mkMautrixBridge-goolm": [
+    "index.html#ex-pkgs-mkMautrixBridge-goolm"
+  ],
   "sec-redisTestHook": [
     "index.html#sec-redisTestHook"
   ],
