@@ -1263,6 +1263,7 @@ in
   # TODO: put in networking.nix after the test becomes more complete
   networkingProxy = runTest ./networking-proxy.nix;
   nextcloud = import ./nextcloud { inherit runTest lib; };
+  nextcloud-state-migrations = runTest ./nextcloud/state-migrations.nix;
   nextflow = runTestOn [ "x86_64-linux" ] ./nextflow.nix;
   nextjs-ollama-llm-ui = runTest ./web-apps/nextjs-ollama-llm-ui.nix;
   nexus = runTest ./nexus.nix;
@@ -1760,6 +1761,7 @@ in
   starship = runTest ./starship.nix;
   startx = import ./startx.nix { inherit pkgs runTest; };
   stash = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./stash.nix { };
+  state-migrations = runTest ./state-migrations.nix;
   static-web-server = runTest ./web-servers/static-web-server.nix;
   step-ca = handleTestOn [ "x86_64-linux" ] ./step-ca.nix { };
   steve = runTest ./steve;
