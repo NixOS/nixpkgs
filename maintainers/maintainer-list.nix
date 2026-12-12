@@ -15358,6 +15358,12 @@
     githubId = 299534864;
     name = "Kayoubi13";
   };
+  kaypes = {
+    email = "kayquesousa02004@gmail.com";
+    github = "kaypes";
+    githubId = 114672278;
+    name = "Kayque Pereira";
+  };
   kazcw = {
     email = "kaz@lambdaverse.org";
     github = "kazcw";
