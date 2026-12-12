@@ -5,6 +5,7 @@
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpm_10,
+  bashNonInteractive,
   faketty,
   nodejs-slim_26,
   versionCheckHook,
@@ -35,12 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-F1xFVJtJM+UltOJO/6GT2bn4DUquEBTyjMc3flkxgc8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     faketty
     nodejs-slim
     pnpmConfigHook
     pnpm'
     makeBinaryWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of node_modules/.bin shims and scripts
   ];
 
   # workaround for https://github.com/nrwl/nx/issues/22445
