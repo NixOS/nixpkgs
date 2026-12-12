@@ -21,14 +21,24 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KAe9E1C68afnwKYyvPJubcKHNhJiIAqPH4/hQxk9Ugw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
     pkg-config
+  ];
+
+  buildInputs = [
     libev
     libunwind
     curlWithGnuTls
     sqlite
+  ];
+
+  configureFlags = [
+    "CURL_CONFIG=${lib.getExe' (lib.getDev curlWithGnuTls) "curl-config"}"
   ];
 
   enableParallelBuilding = true;
