@@ -35,9 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
   # /build/source/toppra/toppra/cpp/toppra_int.cpython-313-x86_64-linux-gnu.so:
   # No such file or directory
   postPatch = ''
-    substituteInPlace bindings/CMakeLists.txt --replace-fail \
-      "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
-      "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
+    substituteInPlace bindings/CMakeLists.txt \
+      --replace-fail \
+        "python$""{PYTHON_VERSION}" \
+        "python" \
+      --replace-fail \
+        "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
+        "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
   '';
 
   nativeBuildInputs = [
@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (lib.cmakeBool "OPT_MSGPACK" true)
     (lib.cmakeBool "PYTHON_BINDINGS" true)
+    (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
     (lib.cmakeFeature "PYTHON_VERSION" (lib.versions.majorMinor python3Packages.python.version))
   ];
 
