@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   _7zz,
   bash,
@@ -25,6 +26,8 @@
   winetricks,
   xdg-utils,
   withLoot ? true,
+  withMe3 ? !stdenv.hostPlatform.isAarch64,
+  withUmu ? !stdenv.hostPlatform.isAarch64,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -139,12 +142,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     fuse-overlayfs # non-nixos
     glib # gio, gdbus
     libarchive # bsdtar
-    me3
-    umu-launcher # umu-run
     util-linux # flock, ionice, mountpoint
     vgmstream # vgmstream-cli
     xdg-utils # xdg-open, xdg-mime, xdg-settings
-  ];
+  ]
+  ++ lib.optional withMe3 me3
+  ++ lib.optional withUmu umu-launcher; # umu-run
 
   versionCheckProgram = "${placeholder "out"}/bin/amethyst-mod-manager-cli";
   versionCheckProgramArg = "--version";
