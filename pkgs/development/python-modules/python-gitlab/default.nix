@@ -12,13 +12,13 @@
 
 buildPythonPackage rec {
   pname = "python-gitlab";
-  version = "8.5.0";
+  version = "9.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "python_gitlab";
     inherit version;
-    hash = "sha256-YoUp7Ezh+ae6LBRbLPXk7sowFUGOUEsub7pwFxtrG1k=";
+    hash = "sha256-5JTTtyfPbKSjmOZbcSK4Z8dpu9LQoq5dy+MzFRHFjII=";
   };
 
   build-system = [ setuptools ];
