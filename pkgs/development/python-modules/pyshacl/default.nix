@@ -51,6 +51,8 @@ buildPythonPackage (finalAttrs: {
     oxigraph = [ pyoxigraph ];
   };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-cov-stub
     pytestCheckHook
