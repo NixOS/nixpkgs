@@ -2,8 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  runCommandCC,
   cmake,
   vulkan-headers,
+  vulkan-loader,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,10 +19,31 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bewo8ZLkNrM9ja5QdXzfdcPaakKtDH0uV8TtGSTv/Q8=";
   };
 
+  postPatch = ''
+    substituteInPlace volk.c \
+      --replace-fail 'dlopen("libvulkan.' 'dlopen("${lib.getLib vulkan-loader}/lib/libvulkan.'
+  '';
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [ vulkan-headers ];
 
   cmakeFlags = [ "-DVOLK_INSTALL=1" ];
+
+  passthru.tests = {
+    initialize =
+      runCommandCC "vulkan-volk-initialize-test"
+        {
+          buildInputs = [
+            finalAttrs.finalPackage
+            vulkan-headers
+          ];
+        }
+        ''
+          $CC ${./test.c} -lvolk -o test
+          ./test
+          touch $out
+        '';
+  };
 
   meta = {
     description = "Meta loader for Vulkan API";
