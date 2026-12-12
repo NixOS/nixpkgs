@@ -7,15 +7,7 @@ let
       include <abstractions/base>
     }
   '';
-in
-{
-  name = "apparmor";
-  meta.maintainers = with lib.maintainers; [
-    julm
-    grimmauld
-  ];
-
-  nodes.machine =
+  machineModule =
     {
       lib,
       ...
@@ -56,16 +48,51 @@ in
         '';
       };
     };
+in
+{
+  name = "apparmor";
+  meta.maintainers = with lib.maintainers; [
+    julm
+    grimmauld
+  ];
+
+  nodes.machine = machineModule;
+
+  # The same policies without apparmor-utils: loading, reloading and
+  # removing policies must still work.
+  nodes.noUtils = {
+    imports = [ machineModule ];
+    security.apparmor.utils.enable = false;
+  };
 
   testScript =
     let
       inherit (lib) getExe getExe';
     in
     ''
+      start_all()
       machine.wait_for_unit("multi-user.target")
+      noUtils.wait_for_unit("multi-user.target")
 
       with subtest("AppArmor profiles are loaded"):
           machine.succeed("systemctl status apparmor.service")
+          noUtils.succeed("systemctl status apparmor.service")
+
+      # ExecReload runs aa-remove-unknown, which unloads profiles that are
+      # not in /etc/apparmor.d.
+      with subtest("Reloading removes unknown profiles"):
+          for m in (machine, noUtils):
+              m.succeed("echo 'profile stale /nonexistent { }' | ${getExe' pkgs.apparmor-parser "apparmor_parser"} --add")
+              m.succeed("grep -q '^stale ' /sys/kernel/security/apparmor/profiles")
+              m.succeed("systemctl reload apparmor.service")
+              m.fail("grep -q '^stale ' /sys/kernel/security/apparmor/profiles")
+              m.succeed("grep -q '^hello ' /sys/kernel/security/apparmor/profiles")
+
+      with subtest("utils.enable = false leaves out apparmor-utils"):
+          machine.succeed("command -v aa-logprof")
+          noUtils.fail("command -v aa-logprof")
+          noUtils.fail("test -e /etc/apparmor/logprof.conf")
+          noUtils.succeed("command -v aa-status")
 
       # AppArmor securityfs
       with subtest("AppArmor securityfs is mounted"):
