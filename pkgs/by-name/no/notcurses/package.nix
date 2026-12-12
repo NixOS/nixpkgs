@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "notcurses";
-  version = "3.0.17";
+  version = "3.0.18";
 
   src = fetchFromGitHub {
     owner = "dankamongmen";
     repo = "notcurses";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-HbyQmuxwfEWlSe/y6w0ZRui0NCFYb0SJh7YA6PC3jdY=";
+    sha256 = "sha256-S6YOVKPTetUolGYRSz+iDGyZiGan8DGp0f+cLWo6YdM=";
   };
 
   outputs = [
