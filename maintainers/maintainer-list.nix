@@ -16671,6 +16671,13 @@
     githubId = 5946707;
     name = "Luis Santos";
   };
+  lashakamadadze = {
+    email = "lasha@kamadadze.com";
+    matrix = "@lasha:kamadadze.com";
+    github = "LashaKamadadze";
+    githubId = 254714490;
+    name = "Lasha Kamadadze";
+  };
   lassulus = {
     email = "lassulus@gmail.com";
     matrix = "@lassulus:lassul.us";
