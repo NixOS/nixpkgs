@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "phrase-cli";
-  version = "2.76.0";
+  version = "2.79.0";
 
   src = fetchFromGitHub {
     owner = "phrase";
     repo = "phrase-cli";
     rev = finalAttrs.version;
-    sha256 = "sha256-e6zhWISV6Imp+300qofaF4zcO53fXbs30B2peOQbrl8=";
+    sha256 = "sha256-4h5IJb1UUuz+03QUSuVOo6mSJn2re8hZF/2Gdz58gzU=";
   };
 
-  vendorHash = "sha256-7ji8wAuS+4pVifJ/DJqeXrN/aTFkVIswoHiw+NxF+nI=";
+  vendorHash = "sha256-6zNnjd2t13vrxGI+0+ghpdQE6ze3tgfJbUI5nPxrNRw=";
 
   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${finalAttrs.version}" ];
 
