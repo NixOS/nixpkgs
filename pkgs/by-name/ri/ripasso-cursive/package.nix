@@ -10,34 +10,37 @@
   pkg-config,
   python3,
   writableTmpDirAsHomeHook,
+  capnproto,
 
   # buildInputs
   libgpg-error,
   nettle,
   openssl,
   libxcb,
+  libgit2,
+  aws-lc,
+
+  # gtk GUI
+  gdk-pixbuf,
+  pango,
+  gtk4,
+  libadwaita,
 
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
-  version = "0.7.0";
+  version = "0.8.0-unstable-2026-07-27";
   pname = "ripasso-cursive";
 
   src = fetchFromGitHub {
     owner = "cortex";
     repo = "ripasso";
-    tag = "release-${finalAttrs.version}";
-    hash = "sha256-j98X/+UTea4lCtFfMpClnfcKlvxm4DpOujLc0xc3VUY=";
+    rev = "25f855dfc3232e6e2a641896b5f9773d76311004";
+    hash = "sha256-otWQwwLbh+OuVOrzGlzDed+z+KEhLDRQoZpG5hH4HCE=";
   };
 
-  cargoHash = "sha256-4/87+SOUXLoOxd3a4Kptxa98mh/BWlEhK55uu7+Jrec=";
-
-  patches = [
-    ./fix-tests.patch
-  ];
-
-  cargoBuildFlags = [ "-p ripasso-cursive" ];
+  cargoHash = "sha256-7LDncvj5jhH/69ghNCo2KzS4J6PHG82ks7ybPlHeL48=";
 
   nativeBuildInputs = [
     gpgme
@@ -46,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     python3
     rustPlatform.bindgenHook
     writableTmpDirAsHomeHook
+    capnproto
   ];
 
   buildInputs = [
@@ -54,6 +58,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nettle
     openssl
     libxcb
+    libgit2
+    aws-lc
+
+    # gtk GUI
+    gdk-pixbuf
+    pango
+    gtk4
+    libadwaita
   ];
 
   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
