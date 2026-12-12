@@ -29,6 +29,8 @@ buildPythonPackage rec {
     uvicorn
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     gunicorn
     httpx
