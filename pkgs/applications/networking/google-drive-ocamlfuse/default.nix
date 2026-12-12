@@ -36,6 +36,7 @@ buildDunePackage (finalAttrs: {
     otoml
     tiny_httpd
   ];
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/astrada/google-drive-ocamlfuse/";
