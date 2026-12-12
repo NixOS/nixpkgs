@@ -85,6 +85,7 @@ stdenv.mkDerivation rec {
       ];
     maintainers = with lib.maintainers; [
       solomonv
+      vcunat
     ];
     platforms = lib.platforms.all;
   };
