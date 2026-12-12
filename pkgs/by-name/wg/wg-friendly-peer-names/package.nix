@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   wireguard-tools,
 }:
 
@@ -15,6 +16,12 @@ stdenv.mkDerivation {
     rev = "b0c3e1a95c843dc9c6432895105b839ef9b362fc";
     hash = "sha256-aGxrABmR+aQO35RYo/zI2037clnGOW0Tr16p7M1fQqc=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/wgg
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -D wgg.sh $out/bin/wgg
