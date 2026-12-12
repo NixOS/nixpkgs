@@ -38,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./icm_bootstrap x
   '';
 
+  postFixup = ''
+    HOST_PATH=$out/bin patchShebangs --host $out/share/doc/icmake-doc/examples
+  '';
+
   installPhase = ''
     ./icm_install all /
 
