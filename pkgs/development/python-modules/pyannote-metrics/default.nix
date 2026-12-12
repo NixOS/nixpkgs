@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyannote-metrics";
-  version = "4.2.0";
+  version = "4.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyannote";
     repo = "pyannote-metrics";
     tag = finalAttrs.version;
-    hash = "sha256-q2ScNFy0D2XZAri5xWPpBmBZswicUOtzIokBAxTuu9M=";
+    hash = "sha256-XmD78mV+K+eRXnKXhsqDv/Xr+/6r6ZGHyXCgHd7mb6A=";
   };
 
   postPatch = ''
