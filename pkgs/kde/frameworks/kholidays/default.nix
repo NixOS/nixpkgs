@@ -14,5 +14,9 @@ mkKdeDerivation {
     bison
     flex
   ];
-  extraBuildInputs = [ qtdeclarative ];
+  extraBuildInputs = [
+    qtdeclarative
+
+    flex
+  ];
 }

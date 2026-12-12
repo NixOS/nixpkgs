@@ -5,7 +5,7 @@
   fetchurl,
   undmg,
   makeWrapper,
-  openjdk21,
+  openjdk25,
   gnused,
   autoPatchelfHook,
   darwin,
@@ -88,8 +88,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         mkdir -p $out/opt/dbeaver $out/bin
         cp -r * $out/opt/dbeaver
         makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
-          --prefix PATH : "${openjdk21}/bin" \
-          --set JAVA_HOME "${openjdk21.home}" \
+          --prefix PATH : "${openjdk25}/bin" \
+          --set JAVA_HOME "${openjdk25.home}" \
           --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
           --prefix LD_LIBRARY_PATH : "$out/lib:${
             lib.makeLibraryPath [
@@ -121,8 +121,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         mkdir -p $out/{Applications/dbeaver.app,bin}
         cp -R . $out/Applications/dbeaver.app
         wrapProgram $out/Applications/dbeaver.app/Contents/MacOS/dbeaver \
-          --prefix PATH : "${openjdk21}/bin" \
-          --set JAVA_HOME "${openjdk21.home}"
+          --prefix PATH : "${openjdk25}/bin" \
+          --set JAVA_HOME "${openjdk25.home}"
         makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS/dbeaver,bin/dbeaver}
 
         runHook postInstall
