@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-Rg2T1li/aGKL5Ai7+v/b5hrnYgP0wRp7f8yCjUrJdzM=";
 
   env.CGO_ENABLED = true;
-  ldFlags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Attempts to access internet
   doCheck = false;
