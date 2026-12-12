@@ -1198,8 +1198,26 @@ with haskellLib;
   # https://github.com/theam/require/pull/31
   require = doJailbreak super.require;
 
-  # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
-  jwt = dontCheck super.jwt;
+  # doctests runs cabal, which isn't available in the build
+  jwt =
+    lib.pipe
+      (super.jwt.override {
+        cryptonite = self.crypton;
+        memory = self.ram;
+        x509 = self.crypton-x509;
+        x509-store = self.crypton-x509-store;
+      })
+      [
+        (overrideCabal { testTargets = [ "testsuite" ]; })
+        (appendPatch (fetchpatch {
+          name = "jwt-cryptostore-0.6.patch";
+          url = "https://github.com/puffnfresh/haskell-jwt/commit/5da5810a7fb8c45a3d0d275969282a0392d55969.patch";
+          includes = [ "jwt.cabal" ];
+          hash = "sha256-TyHW71AZuqrAiitNWdsxsfpQdVH6//JWe9ASajJmkFI=";
+        }))
+        (enableCabalFlag "use_crypton")
+        (enableCabalFlag "use_ram")
+      ];
 
   # 2024-03-10: Getting the test suite to run requires a correctly crafted GHC_ENVIRONMENT variable.
   graphql-client = dontCheck super.graphql-client;
@@ -2328,6 +2346,19 @@ with haskellLib;
       substituteInPlace crypton-x509-system.cabal --replace-fail "Crypt32" "crypt32"
     '';
   }) super.crypton-x509-system;
+
+  cryptostore = enableCabalFlag "use_crypton" (
+    super.cryptostore.override {
+      asn1-encoding = self.crypton-asn1-encoding;
+      asn1-types = self.crypton-asn1-types;
+      cryptonite = self.crypton;
+      hourglass = self.time-hourglass;
+      memory = self.ram;
+      pem = self.crypton-pem;
+      x509 = self.crypton-x509;
+      x509-validation = self.crypton-x509-validation;
+    }
+  );
 
   # Likely fallout from the crypton issues
   # exception: HandshakeFailed (Error_Protocol "bad PubKeyALG_Ed448 signature for ecdhparams" DecryptError)
