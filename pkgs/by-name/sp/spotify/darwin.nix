@@ -25,6 +25,8 @@ stdenv.mkDerivation {
 
   sourceRoot = ".";
 
+  dontStrip = true;
+
   installPhase = ''
     runHook preInstall
 
