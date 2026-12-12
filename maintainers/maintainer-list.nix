@@ -30316,6 +30316,12 @@
     github = "thunze";
     githubId = 22795263;
   };
+  tiagoflopes = {
+    name = "Tiago Lopes";
+    github = "tiagoflopes";
+    githubId = 120393752;
+    email = "tiago.jflopes@gmail.com";
+  };
   tiagolobocastro = {
     email = "tiagolobocastro@gmail.com";
     github = "tiagolobocastro";
