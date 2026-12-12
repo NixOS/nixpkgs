@@ -11,13 +11,14 @@
   dbus,
   udev,
   cacert,
+  gitMinimal,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fnox";
-  version = "1.42.1";
+  version = "1.51.0";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -26,10 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "jdx";
     repo = "fnox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hsl0MYwRkZpixeeyWFB7MY9c93Z/FuHQqCWfG06C0go=";
+    hash = "sha256-rbv8yGCTKhWk1qIurnaGGNzkeMDYtk6DH1SRHJDWTnI=";
   };
 
-  cargoHash = "sha256-pqkwjWftAP8K7vEopAcPiauUro8XsEwHZS2DcPHgR9c=";
+  cargoHash = "sha256-ivzL0GCeZq7IMn3UCeGH296cZf3hwqeoFLEm9M2jveQ=";
 
   nativeBuildInputs = [
     perl
@@ -46,7 +47,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     udev
   ];
 
-  nativeCheckInputs = [ cacert ];
+  nativeCheckInputs = [
+    cacert
+    gitMinimal
+  ];
 
   env = {
     SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
