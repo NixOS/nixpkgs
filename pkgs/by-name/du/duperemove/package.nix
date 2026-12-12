@@ -3,11 +3,9 @@
   stdenv,
   fetchFromGitHub,
   libbsd,
-  libgcrypt,
   xxhash,
   pkg-config,
   glib,
-  linuxHeaders ? stdenv.cc.libc.linuxHeaders,
   sqlite,
   util-linux,
   versionCheckHook,
@@ -42,18 +40,19 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libbsd
-    libgcrypt
     glib
-    linuxHeaders
     sqlite
     util-linux
     xxhash
   ];
 
-  makeFlags = [
-    "PREFIX=${placeholder "out"}"
-    "VERSION=v${finalAttrs.version}"
-  ];
+  env = {
+    PREFIX = placeholder "out";
+    VERSION = finalAttrs.version;
+    IS_RELEASE = 1;
+  };
+
+  doCheck = true;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [
