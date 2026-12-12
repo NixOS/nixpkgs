@@ -12,14 +12,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "garm";
-  version = "0.2.1";
+  version = "0.2.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cloudbase";
     repo = "garm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UAyS01NrvmTHWo603ICbsyxHpqWyLqPf8kppVrtwQPI=";
+    hash = "sha256-vkYwkrOTcaUSqyjzKtTaTGAqKRuiud4ddDiAmewd3UU=";
     # Add missing hashes to the lockfile, required by fetchNpmDeps.
     postFetch = ''
       ${lib.getExe npm-lockfile-fix} $out/webapp/package-lock.json
@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
       pname = "garm-webapp";
       inherit (finalAttrs) version;
       src = "${finalAttrs.src}/webapp";
-      npmDepsHash = "sha256-tWMkfK4k+kOv0OEyxNkxNln08fXEyQdNmpetKm55wFE=";
+      npmDepsHash = "sha256-6gB1pPiwv6X/95OxKUbQcfvsC6tqBYKSwXYHvnrL+bo=";
       installPhase = ''
         runHook preInstall
         cp -r build $out
