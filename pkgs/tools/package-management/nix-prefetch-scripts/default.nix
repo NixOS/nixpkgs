@@ -19,7 +19,9 @@
   jq,
   mercurial,
   pijul,
+  rqbit,
   subversion,
+  transmission_4,
 }:
 
 let
@@ -98,6 +100,15 @@ rec {
     cacert
     jq
   ];
+  nix-prefetch-torrent =
+    mkPrefetchScript "torrent" ../../../build-support/fetchtorrent/nix-prefetch-torrent
+      [
+        cacert
+        gnused
+        jq
+        rqbit
+        transmission_4
+      ];
 
   nix-prefetch-scripts = buildEnv {
     name = "nix-prefetch-scripts";
@@ -111,6 +122,7 @@ rec {
       nix-prefetch-hg
       nix-prefetch-svn
       nix-prefetch-pijul
+      nix-prefetch-torrent
     ];
 
     meta = {
