@@ -2,6 +2,7 @@
   lib,
   buildDotnetModule,
   fetchFromGitHub,
+  dotnet-sdk_8,
 }:
 buildDotnetModule {
   pname = "liborbispkg-pkgtool";
@@ -13,6 +14,8 @@ buildDotnetModule {
     rev = "c1caa3ba25097fe602c0d842a0357bf7037b0838";
     hash = "sha256-bCnaWooLHmUK5Say4fQINUuzTAmXr8qULmkD8bVVUjU=";
   };
+
+  dotnet-sdk = dotnet-sdk_8;
 
   projectFile = "PkgTool.Core/PkgTool.Core.csproj";
 
