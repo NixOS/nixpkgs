@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   fuse3,
   xz,
@@ -16,9 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-B81p1MDH7QgOgP8EDZgChkBa04pEP9xS3Dle/vEcRLE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of davpass, ftppass, mountavfs, umountavfs and the extfs scripts
     fuse3
     xz
     zlib
@@ -33,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-fuse"
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin "--with-system-zlib";
+
+  # avfs-config runs on the build platform, so patch it before the fixup
+  # phase patches the other scripts for the host.
+  postInstall = ''
+    patchShebangs --build $out/bin/avfs-config
+  '';
 
   meta = {
     homepage = "https://avf.sourceforge.net/";

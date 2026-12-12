@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   perlPackages,
   makeWrapper,
   installShellFiles,
@@ -17,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-jMbVJ35f1uPNQ7xmBnOhBMmh+u4Ewpd5GJFMg8ZKIxw=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Nikto searches its configuration file based on its current path
   # This fixes the current path regex for the wrapped executable.
@@ -39,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of utils/nikto-bulk.sh
     perlPackages.perl
     perlPackages.NetSSLeay
     perlPackages.JSON
