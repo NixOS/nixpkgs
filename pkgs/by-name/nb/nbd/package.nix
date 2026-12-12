@@ -67,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
     which
   ];
 
+  strictDeps = true;
+
   configureFlags = [
     "--sysconfdir=/etc"
   ];
@@ -81,6 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     test = nixosTests.nbd;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://nbd.sourceforge.io/";
