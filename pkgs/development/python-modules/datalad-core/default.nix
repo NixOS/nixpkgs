@@ -47,6 +47,9 @@ buildPythonPackage (finalAttrs: {
     annex = [ git-annex ];
   };
 
+  # Tests use ports on localhost
+  __darwinAllowLocalNetworking = true;
+
   disabledTests = [
     "test_call_annex_json_lines"
     "test_call_git_oneline"
