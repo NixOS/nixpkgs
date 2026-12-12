@@ -64,6 +64,10 @@ stdenv.mkDerivation {
     # fix tests
     substituteInPlace tests/unittest/include/unittest/unittest.h \
       --replace-fail /usr/include/ ""
+
+    # gnu-efi 4.0.4 renamed setjmp/longjmp symbols to base_setjmp/base_longjmp
+    substituteInPlace efi/Makefile \
+      --replace-fail "-zmuldefs" "-zmuldefs --defsym=setjmp=base_setjmp --defsym=longjmp=base_longjmp"
   '';
 
   nativeBuildInputs = [
