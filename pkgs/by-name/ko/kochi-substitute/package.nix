@@ -48,6 +48,6 @@ stdenv.mkDerivation {
       from the naga10 font.
     '';
     license = lib.licenses.wadalab;
-    maintainers = [ lib.maintainers.auntie ];
+    maintainers = [ ];
   };
 }

@@ -2968,12 +2968,6 @@
     githubId = 52001167;
     name = "Auguste Baum";
   };
-  auntie = {
-    email = "auntieNeo@gmail.com";
-    github = "auntieNeo";
-    githubId = 574938;
-    name = "Jonathan Glines";
-  };
   AureliusGemini = {
     github = "AureliusGemini";
     githubId = 93374856;
