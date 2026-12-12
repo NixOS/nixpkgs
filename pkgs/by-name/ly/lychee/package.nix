@@ -40,6 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [ cacert ];
 
   postFixup = lib.optionalString canRun ''
