@@ -69,10 +69,16 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace $out/share/applications/reqable.desktop \
       --replace-fail "/usr/share/reqable/" ""
 
+    # Dart AOT executables locate their snapshot through a trailer at the end of the file.
+    # patchelf appends data after it, so save it here and restore it after patching.
+    tail -c 16 $out/share/reqable/mcp-server > $NIX_BUILD_TOP/mcp-server-trailer
+
     runHook postInstall
   '';
 
   dontWrapGApps = true;
+
+  dontAutoPatchelf = true;
 
   preFixup = ''
     makeWrapper $out/share/reqable/reqable $out/bin/reqable \
@@ -80,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
       ''${gappsWrapperArgs[@]}
 
     rm -r $out/share/pixmaps
+  '';
+
+  postFixup = ''
+    autoPatchelf $out
+    cat $NIX_BUILD_TOP/mcp-server-trailer >> $out/share/reqable/mcp-server
   '';
 
   passthru.updateScript = nix-update-script { };
