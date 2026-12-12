@@ -150,6 +150,21 @@ expandResponseParams() {
     done
 }
 
+# Write the arguments to the response file $1, one per line, double-quoted,
+# with backslash and double-quotes escaped. This is the syntax that is
+# understood by response file parsers.
+writeResponseFile() {
+    local file="$1"
+    shift
+    if (( $# == 0 )); then
+        : > "$file"
+        return
+    fi
+    local -a args=("$@")
+    args=("${args[@]//\\/\\\\}")
+    printf '"%s"\n' "${args[@]//\"/\\\"}" > "$file"
+}
+
 # Resolve the path $1 of a library directory, which like the linker
 # takes a relative path from the working directory, to the directory the
 # linker searches, as far as needed to tell whether it is in the store,
