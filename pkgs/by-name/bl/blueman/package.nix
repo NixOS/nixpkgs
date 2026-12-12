@@ -17,9 +17,11 @@
   wrapGAppsHook3,
   gobject-introspection,
   networkmanager,
+  procps,
   withPulseAudio ? stdenv.hostPlatform.isLinux,
   libpulseaudio,
-  procps,
+  withPolkit ? true,
+  polkit,
 }:
 
 let
@@ -54,6 +56,7 @@ stdenv.mkDerivation rec {
     procps
   ]
   ++ pythonPath
+  ++ lib.optional withPolkit polkit
   ++ lib.optional withPulseAudio libpulseaudio;
 
   postPatch = ''
@@ -81,6 +84,7 @@ stdenv.mkDerivation rec {
     # Don't check for runtime dependency `ip` during the configure
     "--disable-runtime-deps-check"
     (lib.enableFeature withPulseAudio "pulseaudio")
+    (lib.enableFeature withPolkit "polkit")
   ];
 
   dontWrapGApps = true;
