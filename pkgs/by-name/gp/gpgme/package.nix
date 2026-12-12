@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./LFS64.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gnupg
@@ -73,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-fixed-path=${gnupg}/bin"
     "--with-libgpg-error-prefix=${libgpg-error.dev}"
     "--with-libassuan-prefix=${libassuan.dev}"
+    # Man page generator, which configure does not find in PATH
+    "YAT2M=${buildPackages.libgpg-error.dev}/bin/yat2m"
   ]
   # Tests will try to communicate with gpg-agent instance via a UNIX socket
   # which has a path length limit. Nix on darwin is using a build directory
