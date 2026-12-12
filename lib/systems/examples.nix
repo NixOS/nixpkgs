@@ -281,6 +281,7 @@ rec {
 
   x86_64-embedded = {
     config = "x86_64-elf";
+    rust.rustcTarget = "x86_64-unknown-none";
   };
 
   microblaze-embedded = {
