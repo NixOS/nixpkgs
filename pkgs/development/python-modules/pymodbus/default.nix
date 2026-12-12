@@ -27,6 +27,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-0SP9Dm2Kedm6ozjlqydHGNi1O/DwIOTXk6WQUQcLtzo=";
   };
 
+  postPatch = ''
+    # Bind the test server to a free port so concurrent builds do not collide
+    substituteInPlace test/server/test_startstop.py \
+      --replace-fail '("127.0.0.1", 9118)' '("127.0.0.1", 0)'
+  '';
+
   __darwinAllowLocalNetworking = true;
 
   build-system = [ setuptools ];
