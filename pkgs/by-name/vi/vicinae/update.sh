@@ -45,7 +45,7 @@ mathTextRev=${mathTextRev%.tar.gz}
 oldMathTextRev=$(nix-instantiate --eval --strict -A vicinae.mathText.src.rev | tr -d '"')
 if [[ "$oldMathTextRev" != "$mathTextRev" ]]; then
   mathTextHash=$(nix-prefetch-url --unpack "$mathTextUrl")
-  mathTextHash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$mathTextHash")
+  mathTextHash=$(nix-hash --to-sri --type sha256 "$mathTextHash")
   update-source-version vicinae "$version" "$mathTextHash" \
     --source-key=mathText.src --rev="$mathTextRev" --ignore-same-version --ignore-same-hash
 fi
@@ -55,7 +55,7 @@ mediaRemoteRev=${mediaRemoteRev%.tar.gz}
 oldMediaRemoteRev=$(nix-instantiate --eval --strict -A vicinae.mediaRemoteAdapter.src.rev | tr -d '"')
 if [[ "$oldMediaRemoteRev" != "$mediaRemoteRev" ]]; then
   mediaRemoteHash=$(nix-prefetch-url --unpack "$mediaRemoteUrl")
-  mediaRemoteHash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$mediaRemoteHash")
+  mediaRemoteHash=$(nix-hash --to-sri --type sha256 "$mediaRemoteHash")
   update-source-version vicinae "$version" "$mediaRemoteHash" \
     --source-key=mediaRemoteAdapter.src --rev="$mediaRemoteRev" --ignore-same-version --ignore-same-hash
 fi
