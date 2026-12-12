@@ -35,6 +35,8 @@ buildPythonPackage rec {
     scim2-models
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-scim2-server
