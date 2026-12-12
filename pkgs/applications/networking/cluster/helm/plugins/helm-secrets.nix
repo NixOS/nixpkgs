@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   makeWrapper,
   coreutils,
@@ -22,8 +23,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-gCsXnZCvQqc5PIQGheOdzZ1YSUNDhbMvJIROMGA65Jg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
     getopt
     sops
   ];
