@@ -127,7 +127,7 @@ for package in "${packages[@]}"; do
     curl -OL "https://github.com/apple-oss-distributions/$package/archive/$packageTag.tar.gz" &> /dev/null
     tar axf "$packageTag.tar.gz"
 
-    packageHash=$(nix --extra-experimental-features nix-command hash path "$package-$packageTag")
+    packageHash=$(nix-hash --sri --type sha256 "$package-$packageTag")
 
     pkgsjson="{\"$package\": {\"version\": \"$packageVersion\", \"hash\": \"$packageHash\"}}"
 
