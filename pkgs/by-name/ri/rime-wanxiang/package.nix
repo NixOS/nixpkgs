@@ -1,69 +1,92 @@
 {
   lib,
-  fetchFromGitHub,
+  fetchurl,
   stdenvNoCC,
-  nix-update-script,
+
+  unzip,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "rime-wanxiang";
-  version = "18.2.4";
+let
 
-  src = fetchFromGitHub {
-    owner = "amzxyz";
-    repo = "rime-wanxiang";
-    tag = "v" + finalAttrs.version;
-    hash = "sha256-HFtGqkCpMKOYXCDWrf3HoOr41GZboewzDsYYGtr4NkI=";
-  };
+  manifest = lib.importTOML ./manifest.toml;
 
-  installPhase = ''
-    runHook preInstall
+  packScheme =
+    variantName: srcSpec:
+    stdenvNoCC.mkDerivation (finalAttrs: {
+      pname = "rime-wanxiang-${variantName}";
+      inherit (manifest) version;
 
-    rm -rf README.md .git* custom LICENSE
+      src = fetchurl srcSpec;
 
-    mv default.yaml wanxiang_suggested_default.yaml
+      nativeBuildInputs = [
+        unzip
+      ];
 
-    mkdir -p $out/share
-    cp -r . $out/share/rime-data
+      sourceRoot = ".";
 
-    runHook postInstall
-  '';
+      installPhase = ''
+        runHook preInstall
 
-  passthru.updateScript = nix-update-script { };
+        rm -rf AGENTS.md README.md custom
 
-  meta = {
-    description = "Feature-rich pinyin schema for Rime";
-    longDescription = ''
-      万象拼音 is a quanpin and shuangpin input schema for Rime based on
-      [万象 dictionaries and grammar models](https://github.com/amzxyz/RIME-LMDG),
-      supporting traditional shuangpin as well as tonal schemata such as 自然龙 and
-      龙码.
+        mv default.yaml wanxiang_suggested_default.yaml
 
-      This package is built from the upstream repository snapshots, and includes
-      all the auxiliary encodings.
+        mkdir -p $out/share
+        cp -r . $out/share/rime-data
 
-      The schema requires to work the grammar model `wanxiang-lts-zh-hans.gram`.
-      However, this file is
-      [released](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS) by
-      carelessly overriding the old versions
-      (see the [discussion](https://github.com/amzxyz/RIME-LMDG/issues/22)). So
-      we can't pack it into Nixpkgs, which demands reproducibility. You have to
-      download it yourself and place it in the user directory of Rime.
+        runHook postInstall
+      '';
 
-      The upstream `default.yaml` is included as
-      `wanxiang_suggested_default.yaml`. To enable it, please modify your
-      `default.custom.yaml` as such:
+      passthru.variants = variants;
 
-      ```yaml
-      patch:
-        __include: wanxiang_suggested_default:/
-      ```
-    '';
-    homepage = "https://github.com/amzxyz/rime-wanxiang";
-    downloadPage = "https://github.com/amzxyz/rime-wanxiang/releases";
-    changelog = "https://github.com/amzxyz/rime-wanxiang/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.cc-by-40;
-    maintainers = with lib.maintainers; [ rc-zb ];
-    platforms = lib.platforms.all;
-  };
-})
+      meta = {
+        description = "Feature-rich pinyin schema for Rime (variant `${variantName}`)";
+        longDescription = ''
+          万象拼音 is a 全拼 and 双拼 input schema for Rime based on
+          [万象 dictionaries and grammar models](https://github.com/amzxyz/RIME-LMDG),
+          supporting traditional shuangpin as well as tonal schemata such as 自然龙 and 龙码.
+
+          This package builds for the `${variantName}` variant of 万象拼音.
+          Access the `variants` attribute for other variants.
+
+          The schema requires to work the grammar model `wanxiang-lts-zh-hans.gram`.
+          However, this file is
+          [released](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)
+          by carelessly overriding the old versions (see the
+          [discussion](https://github.com/amzxyz/RIME-LMDG/issues/22)).
+          So we can't pack it into Nixpkgs, which demands reproducibility.
+          You have to download it yourself and place it in the user directory of Rime.
+
+          The upstream `default.yaml` is included as `wanxiang_suggested_default.yaml`.
+          To enable it, please modify your `default.custom.yaml` as such:
+
+          ```yaml
+          patch:
+            __include: wanxiang_suggested_default:/
+          ```
+        '';
+        homepage = "https://github.com/amzxyz/rime-wanxiang";
+        downloadPage = "https://github.com/amzxyz/rime-wanxiang/releases";
+        changelog = "https://github.com/amzxyz/rime-wanxiang/releases/tag/v${finalAttrs.version}";
+        license = lib.licenses.cc-by-40;
+        maintainers = with lib.maintainers; [ rc-zb ];
+        platforms = lib.platforms.all;
+      };
+    });
+
+  variants = builtins.mapAttrs packScheme manifest.sources;
+
+in
+
+variants.base.overrideAttrs (
+  final: prev: {
+    passthru = prev.passthru // {
+      tests = variants;
+      updateScript = {
+        command = ./update.py;
+        attrPath = "rime-wanxiang";
+        supportedFeatures = [ "commit" ];
+      };
+    };
+  }
+)
