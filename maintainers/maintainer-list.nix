@@ -25681,9 +25681,9 @@
     ];
   };
   richardscharf = {
-      github = "RichardScharf";
-      githubId = 72913455;
-      name = "Richard Scharf";
+    github = "RichardScharf";
+    githubId = 72913455;
+    name = "Richard Scharf";
   };
   richiejp = {
     email = "io@richiejp.com";
