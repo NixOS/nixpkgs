@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "rain";
-  version = "2.4.5";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "cenkalti";
     repo = "rain";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZU++Ue/KrLorsXBvnEBzOl/P+D1V6/zMEVZ1m4pCY0A=";
+    hash = "sha256-ukQkC5lBrDIACvVZ25PFtYhMqD17YrRyQuTEmMDoN1o=";
   };
 
   vendorHash = "sha256-JVsi3Wb7n+D9A4VmwbO8bYwWNsc6nmcKVhk/qzU14Gw=";
