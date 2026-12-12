@@ -54,6 +54,14 @@ buildGoModule (finalAttrs: {
     rm cmd/restic/cmd_mount_integration_test.go
   '';
 
+  postConfigure = ''
+    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
+                      vendor/github.com/anacrolix/fuse/unmount_linux.go \
+      --replace-fail '"fusermount"' '"fusermount3"'
+    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
+      --replace-fail '`fusermount: ' '`fusermount3: '
+  '';
+
   postInstall = ''
     wrapProgram $out/bin/restic \
       --prefix PATH : "${
