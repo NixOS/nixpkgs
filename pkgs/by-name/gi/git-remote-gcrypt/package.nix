@@ -4,6 +4,7 @@
   fetchFromGitHub,
   docutils,
   makeWrapper,
+  bashNonInteractive,
   gnupg,
   curl,
   rsync,
@@ -30,10 +31,16 @@ stdenv.mkDerivation rec {
     "man"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     docutils
     makeWrapper
   ];
+
+  # Shebang of git-remote-gcrypt
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     prefix="$out" ./install.sh
