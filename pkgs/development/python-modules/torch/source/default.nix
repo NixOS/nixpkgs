@@ -456,6 +456,19 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     + lib.optionalString cudaSupport ''
       rm cmake/Modules/FindCUDAToolkit.cmake
     ''
+    # NVSHMEM 3.9 moved host/nvshmem{,x}_api.h to c_api/.
+    # Use nvshmem_host.h instead, which exists since NVSHMEM 3.3.9.
+    + lib.optionalString withNvshmem ''
+      for f in torch/csrc/distributed/c10d/symm_mem/{NVSHMEMSymmetricMemory.cpp,nvshmem_team_manager.hpp}; do
+        substituteInPlace "$f" \
+          --replace-fail \
+            "#include <host/nvshmem_api.h>" \
+            "#include <nvshmem_host.h>" \
+          --replace-fail \
+            "#include <host/nvshmemx_api.h>" \
+            ""
+      done
+    ''
     # Otherwise, torch compile will fail at runtime if openmp is not available
     #   torch._inductor.exc.InductorError: CppCompileError: C++ compile error
     #   fatal error: 'omp.h' file not found
