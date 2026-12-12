@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7j5AOgecdcrRPOnkUcGvARWwZHFCdlu9heYNep8/P9I=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     flex
     bison
@@ -31,7 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
     tcp_wrappers
   ];
 
-  configureFlags = lib.optionals (!withLibWrap) [
+  configureFlags = [
+    # Interpreter of tac_convert
+    "ac_cv_path_PERLV_PATH=${lib.getExe perl}"
+  ]
+  ++ lib.optionals (!withLibWrap) [
     "--with-libwrap=no"
   ];
 

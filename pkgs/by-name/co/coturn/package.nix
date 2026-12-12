@@ -22,8 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YbAa3sRYqnREVcI//vIFedScXuvxAhKlej/MnFxgm5c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
+    sqlite # sqlite3 creates the empty turndb
   ];
 
   buildInputs = [
