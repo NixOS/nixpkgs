@@ -22,10 +22,7 @@ buildGoModule {
     pinentry-tty
   ];
 
-  ldFlags = [
-    "-s "
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "WebAuthn/U2F token protected by a TPM";
