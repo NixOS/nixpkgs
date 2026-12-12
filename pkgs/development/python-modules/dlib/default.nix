@@ -1,4 +1,5 @@
 {
+  lib,
   buildPythonPackage,
   cmake,
   dlib,
@@ -13,7 +14,6 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
     src
     nativeBuildInputs
     buildInputs
-    cmakeFlags
     passthru
     meta
     ;
@@ -26,14 +26,16 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
     setuptools
   ];
 
-  # Pass CMake flags through to the build script
-  preConfigure = ''
-    for flag in $cmakeFlags; do
-      if [[ "$flag" == -D* ]]; then
-        setupPyBuildFlags+=" --set ''${flag#-D}"
-      fi
-    done
+  # setup.py only forwards DLIB_* environment variables to CMake and rejects
+  # its own --set option, so make it read the flags from CMAKE_ARGS
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail \
+        "cmake_args += cmake_extra_options" \
+        "cmake_args += cmake_extra_options + os.environ.get('CMAKE_ARGS', ' ').split()"
   '';
+
+  env.CMAKE_ARGS = toString dlib.cmakeFlags;
 
   dontUseCmakeConfigure = true;
 
