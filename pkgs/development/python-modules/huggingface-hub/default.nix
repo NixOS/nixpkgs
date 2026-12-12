@@ -22,7 +22,6 @@
   torch,
   safetensors,
   # fastai
-  toml,
   fastai,
   fastcore,
   # gradio
@@ -35,6 +34,9 @@
   # mcp
   mcp,
 
+  # passthru
+  nix-update-script,
+
   # tests
   versionCheckHook,
   writableTmpDirAsHomeHook,
@@ -42,14 +44,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "huggingface-hub";
-  version = "2.4.0";
+  version = "2.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "huggingface_hub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EbKvIHuUUUcA24dfB4pFJlrAo6Q4WCIPbJps/KUZxXY=";
+    hash = "sha256-2cojXJ+PnZuazQ/IgPOZJZwxUzZbIYZSwaGHZ1PS5c0=";
   };
 
   build-system = [ setuptools ];
@@ -70,7 +72,6 @@ buildPythonPackage (finalAttrs: {
     all = [
     ];
     fastai = [
-      toml
       fastai
       fastcore
     ];
@@ -108,6 +109,9 @@ buildPythonPackage (finalAttrs: {
   passthru = {
     # bulk updater uses wrong tag
     skipBulkUpdate = true;
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=^v([0-9]+(?:\\.[0-9]+)+)$" ];
+    };
   };
 
   meta = {
