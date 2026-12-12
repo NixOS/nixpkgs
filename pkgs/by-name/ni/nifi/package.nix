@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   makeWrapper,
   jdk11,
   nixosTests,
@@ -16,8 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YFQIV2/B+8/fBmrWPs7Q3FkqaIxBqNBP0BIkIm4M7Zo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jdk11 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of nifi-env.sh
+    jdk11
+  ];
 
   installPhase = ''
     cp -r ../$sourceRoot $out
