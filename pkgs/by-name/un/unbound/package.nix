@@ -74,14 +74,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BX+5+lZGgFFhGVGW8hAvSjrpT2jc8yOwhlSSTfqjgB4=";
   };
 
-  # Fix build with SWIG 4.5
-  # FIXME: remove after update
   patches = [
+    # Fix build with SWIG 4.5
+    # FIXME: remove after update
     (fetchpatch {
       url = "https://github.com/NLnetLabs/unbound/commit/93a56205cfa6b9a6d34db7245aa71e5ca67d1fd7.diff";
       includes = [ "pythonmod/*" ];
       hash = "sha256-hHCFnoDgXUItZPSqP3pmdBz3GC/tujQrVND9LmMAf/8=";
     })
+    # https://github.com/NLnetLabs/unbound/pull/1509
+    ./nettle-4-compatibility.patch
   ];
 
   outputs = [
