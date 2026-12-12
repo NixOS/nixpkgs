@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "alembic";
-  version = "1.8.12";
+  version = "1.8.13";
 
   src = fetchFromGitHub {
     owner = "alembic";
     repo = "alembic";
     tag = finalAttrs.version;
-    hash = "sha256-cH/hfGnl037Q2kWzGz68RZW9MOqU/M2I+/osyyGlN/s=";
+    hash = "sha256-sKn/DT+zwBPV/g3xckl1yx3DOjv2GHLXcB7DGJi+xE8=";
   };
 
   # note: out is unused (but required for outputDoc anyway)
