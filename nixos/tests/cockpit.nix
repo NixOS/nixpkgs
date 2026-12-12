@@ -225,6 +225,11 @@ in
     # Port open is not enough: cockpit-ws may still be finishing startup.
     server.wait_until_succeeds("curl -k https://127.0.0.1:7890 -o /dev/null")
 
+    with subtest("certificates in /etc/cockpit/ws-certs.d are not cleaned up"):
+        server.succeed("touch /etc/cockpit/ws-certs.d/0-test.cert")
+        server.succeed("systemd-tmpfiles --clean")
+        server.succeed("test -e /etc/cockpit/ws-certs.d/0-test.cert")
+
     client.wait_until_succeeds("curl -k https://server:7890 -o /dev/stderr")
     print(client.succeed("whoami"))
     client.succeed('PYTHONUNBUFFERED=1 selenium-script')
