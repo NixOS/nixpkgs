@@ -49,13 +49,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "nezha";
-  version = "2.8.4";
+  version = "2.11.2";
 
   src = fetchFromGitHub {
     owner = "nezhahq";
     repo = "nezha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DoUjJug+gNZpDSmectMVp0xwkLcs9UcdWqXpQgpcvFE=";
+    hash = "sha256-p4BqEWHqjtFNhMDPu16LPPrGk6FwQUjq9PBuztrenFE=";
   };
 
   proxyVendor = true;
