@@ -1,9 +1,11 @@
 {
   lib,
+  stdenv,
   buildGoModule,
   fetchFromGitHub,
+  iana-etc,
   installShellFiles,
-  stdenv,
+  libredirect,
 }:
 
 buildGoModule (finalAttrs: {
@@ -22,19 +24,26 @@ buildGoModule (finalAttrs: {
     ./go-testdeps-modulepath.patch
   ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin libredirect.hook;
 
   vendorHash = "sha256-mLOWnHzKw/B+jFNuswejEnYbPxFkk95I/BWeHRTH55I=";
 
   subPackages = [ "./cmd/hof" ];
 
-  postInstall = ''
-    local INSTALL="$out/bin/hof"
-    installShellCompletion --cmd hof \
-      --bash <($out/bin/hof completion bash) \
-      --fish <($out/bin/hof completion fish) \
-      --zsh <($out/bin/hof completion zsh)
-  '';
+  postInstall =
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
+    ''
+    + ''
+      local INSTALL="$out/bin/hof"
+      installShellCompletion --cmd hof \
+        --bash <($out/bin/hof completion bash) \
+        --fish <($out/bin/hof completion fish) \
+        --zsh <($out/bin/hof completion zsh)
+    '';
 
   meta = {
     homepage = "https://github.com/hofstadter-io/hof";
@@ -42,8 +51,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ jfvillablanca ];
     mainProgram = "hof";
-    # Broken on darwin for Go toolchain > 1.22, with error:
-    # 'panic: open /etc/protocols: operation not permitted'
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

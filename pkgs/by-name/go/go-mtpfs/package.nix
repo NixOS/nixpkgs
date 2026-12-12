@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
   pkg-config,
@@ -39,7 +38,6 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/hanwen/go-mtpfs";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ kamadorueda ];
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "go-mtpfs";
   };
 })
