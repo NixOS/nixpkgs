@@ -44,6 +44,10 @@ buildGoModule {
 
   subPackages = [
     "runsc"
+    "runsc/cmd/sentry"
+    "runsc/checkpointgofer"
+    "runsc/cmd/netgofer"
+    "runsc/cmd/metricserver"
     "shim"
   ];
 
@@ -58,6 +62,21 @@ buildGoModule {
         ]
       }
     mv $out/bin/shim $out/bin/containerd-shim-runsc-v1
+
+    mkdir -p $out/bin/gvisor-bin
+
+    mv $out/bin/sentry $out/bin/gvisor-bin/gvisor_sentry
+    mv $out/bin/checkpointgofer $out/bin/gvisor-bin/checkpointgofer
+    mv $out/bin/netgofer $out/bin/gvisor-bin/runsc-netgofer
+    mv $out/bin/metricserver $out/bin/gvisor-bin/runsc-metric-server
+
+    freestanding="-Os -ffreestanding -fno-sanitize=all -fno-stack-protector \
+      -fno-asynchronous-unwind-tables -fno-unwind-tables -static -nostdlib \
+      -nostartfiles -Wl,--build-id=none -Wl,--gc-sections -Wl,-n -Wl,-s \
+      -fno-pie -no-pie"
+    $CC $freestanding -o $out/bin/gvisor-bin/gvisor-sentry-prewarmer runsc/prewarmer/prewarmer.c
+    $CC $freestanding -o $out/bin/gvisor-bin/runsc-fd-parking runsc/fdparking/fdparking.c
+    $CC $freestanding -o $out/bin/gvisor-bin/gvisor-proc-umounter runsc/procumounter/procumounter.c
   '';
 
   # The go.mod that gVisor publishes is not `go mod tidy`-clean: it still
@@ -87,7 +106,7 @@ buildGoModule {
   '';
 
   passthru = {
-    tests = { inherit (nixosTests) gvisor; };
+    tests = { inherit (nixosTests) gvisor grist; };
     updateScript = ./update.sh;
   };
 
