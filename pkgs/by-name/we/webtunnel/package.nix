@@ -8,6 +8,8 @@ buildGoModule (finalAttrs: {
   pname = "webtunnel";
   version = "0.0.7";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitLab {
     domain = "gitlab.torproject.org";
     group = "tpo";
