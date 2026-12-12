@@ -2321,19 +2321,10 @@ with haskellLib;
     ))
   ];
 
-  # Test failures on various archs
-  # https://github.com/kazu-yamamoto/crypton/issues/49
+  # stream-cipher -> ChaCha* tests fail on 1.0.6. Needs attempts on a more up-to-date release.
   crypton = dontCheckIf (
     pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
   ) super.crypton;
-
-  # Test failures on at least ppc64
-  # https://github.com/kazu-yamamoto/crypton-certificate/issues/25
-  # Likely related to the issues in crypton
-  # https://github.com/kazu-yamamoto/crypton/issues/49
-  crypton-x509-validation = dontCheckIf (
-    pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
-  ) super.crypton-x509-validation;
 
   crypton-x509-system = overrideCabal (drv: {
     # Case sensitive when doing cross-compilation to windows
@@ -2341,12 +2332,6 @@ with haskellLib;
       substituteInPlace crypton-x509-system.cabal --replace-fail "Crypt32" "crypt32"
     '';
   }) super.crypton-x509-system;
-
-  # Likely fallout from the crypton issues
-  # exception: HandshakeFailed (Error_Protocol "bad PubKeyALG_Ed448 signature for ecdhparams" DecryptError)
-  tls = dontCheckIf (
-    pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
-  ) super.tls;
 
   # Too strict bounds on text and tls
   # https://github.com/barrucadu/irc-conduit/issues/54
