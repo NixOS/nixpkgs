@@ -11,7 +11,6 @@
 # This negates the need for a DNS server for most testing. You can still specify
 # a custom nameserver/resolver if necessary for other reasons.
 {
-  config,
   pkgs,
   lib,
   nodes ? { },
@@ -30,7 +29,6 @@ let
     httpPort = 80;
     tlsPort = 443;
     ocspResponderURL = "http://${domain}:4002";
-    strict = true;
   };
 
   pebbleConfFile = pkgs.writeText "pebble.conf" (builtins.toJSON pebbleConf);
@@ -121,7 +119,12 @@ in
           # Required to bind on privileged ports.
           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
 
-          ExecStart = "${pkgs.pebble}/bin/pebble -config ${pebbleConfFile}";
+          ExecStart = lib.escapeShellArgs [
+            (lib.getExe pkgs.pebble)
+            "-strict"
+            "-config"
+            pebbleConfFile
+          ];
         };
       };
     };
