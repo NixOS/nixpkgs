@@ -8,7 +8,6 @@
   killall,
   libcosmicAppHook,
   libinput,
-  openssl,
   udev,
   zstd,
   nixosTests,
@@ -61,9 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     aws-lc
-    killall
     libinput
-    openssl
     udev
     zstd
   ];
