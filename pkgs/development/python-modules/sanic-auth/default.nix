@@ -23,6 +23,8 @@ buildPythonPackage rec {
 
   dependencies = [ sanic ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     sanic-testing
