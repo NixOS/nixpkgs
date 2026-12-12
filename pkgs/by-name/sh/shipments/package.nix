@@ -13,6 +13,14 @@
   wrapGAppsHook3,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      pygobject3
+      requests
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shipments";
   version = "0.3.0";
@@ -24,11 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8wX1s5mPCdMINIQP4m5q5StKqxY6CGBBxIxyQAvU7Pc=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     meson
     ninja
     pkg-config
+    pythonEnv # Shebang of shipments from python.find_installation
     wrapGAppsHook3
     gobject-introspection
   ];
@@ -36,12 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk3
     libhandy
-    (python3.withPackages (
-      ps: with ps; [
-        pygobject3
-        requests
-      ]
-    ))
+    pythonEnv
   ];
 
   meta = {

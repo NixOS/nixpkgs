@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   zlib,
   curl,
   xz,
@@ -31,6 +32,12 @@ stdenv.mkDerivation {
   inherit version;
   pname = "meteor";
   src = srcs.${system} or (throw "unsupported system ${system}");
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of npm, node-gyp and the other scripts in the packages
+  buildInputs = [ bashNonInteractive ];
 
   #dontStrip = true;
 
