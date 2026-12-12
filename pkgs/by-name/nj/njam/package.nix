@@ -17,9 +17,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0ysvqw017xkvddj957pdfmbmji7qi20nyr7f0zxvcvm6c7d3cc7s";
   };
 
+  postPatch = ''
+    # Configure runs sdl-config by name
+    substituteInPlace configure \
+      --replace-fail '`sdl-config' '`${lib.getExe' (lib.getDev SDL) "sdl-config"}'
+  '';
+
   preBuild = ''
     rm src/*.o
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [
     SDL
@@ -27,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     SDL_mixer
     SDL_net
   ];
+
+  # Skip the PATH check for sdl-config, which postPatch calls by full path
+  configureFlags = [ "ac_cv_prog_SDL_CONFIG=yes" ];
 
   hardeningDisable = [ "format" ];
 
