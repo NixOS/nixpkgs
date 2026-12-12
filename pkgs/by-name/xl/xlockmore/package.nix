@@ -13,11 +13,11 @@
 
 stdenv.mkDerivation rec {
   pname = "xlockmore";
-  version = "5.89";
+  version = "5.91";
 
   src = fetchurl {
     url = "http://sillycycle.com/xlock/xlockmore-${version}.tar.xz";
-    sha256 = "sha256-UlWXrKCgZIZ5i+kltvBBRrtZVkMkhpD0WAe2+joN7V0=";
+    sha256 = "sha256-JB6oEKxxlXeDkzMCNXPO8y6crryJpjouSALpb1XuYhE=";
     curlOpts = "--user-agent 'Mozilla/5.0'";
   };
 
