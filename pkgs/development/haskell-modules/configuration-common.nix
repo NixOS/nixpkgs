@@ -2501,6 +2501,34 @@ with haskellLib;
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
 
+  # 2026-12-07: Cabal >= 3.14 support is merged upstream, but not released on Hackage yet
+  # https://github.com/gergoerdi/clashilator/pull/3
+  clashilator = lib.pipe super.clashilator [
+    (appendPatches [
+      (fetchpatch {
+        name = "clashilator-cabal-compat-prep.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/b4c3f92c92323371459742910269fa83e64b4741.patch";
+        excludes = [ "package.yaml" ];
+        hash = "sha256-i40K75Fy7RW4jCcUjbdEvp9JAlyPkNVlv0D/ytWrFd0=";
+      })
+      (fetchpatch {
+        name = "clashilator-cabal-3.14.patch";
+        url = "https://github.com/gergoerdi/clashilator/commit/4c5537fa04638b6939bf8eb3fc7d4c540137da9d.patch";
+        hash = "sha256-sG07hsvkHGY4WnMFPE76aqwbsaK61BG8xJwkiB8xAAQ=";
+      })
+    ])
+    # The sdist has no package.yaml, only the clashilator.cabal generated from it, so apply the
+    # package.yaml changes of the first patch and of
+    # https://github.com/gergoerdi/clashilator/commit/d6119a3d6b4a3df2ce9bd796cce6a6a6b661fd87
+    # to it. This fails once a release has them.
+    (overrideCabal (drv: {
+      prePatch = (drv.prePatch or "") + ''
+        substituteInPlace clashilator.cabal \
+          --replace-fail "Cabal >=3.2.1 && <3.9" "Cabal >=3.2.1 && <4.0, directory"
+      '';
+    }))
+  ];
+
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
 
