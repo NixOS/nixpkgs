@@ -16,12 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Ob9MCfWpfUwlBD3gs9JiqJ+JVsVByaTlSfawmQrnvSw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [ "-DBUILD_TESTS=ON" ];
 
   doCheck = true;
-  nativeCheckInputs = [ doctest ];
+  checkInputs = [ doctest ];
   checkTarget = "xtest";
 
   meta = {
