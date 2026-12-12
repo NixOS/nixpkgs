@@ -6,6 +6,7 @@
   libzip,
   qt6,
   cmake,
+  gettext,
   nix-update-script,
 }:
 
@@ -20,8 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y2ya2HjwC/TEdWrJ/o9lMgbWNenXQ2qK0TNkpSgDgls=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
+    gettext
     qt6.wrapQtAppsHook
   ];
 
