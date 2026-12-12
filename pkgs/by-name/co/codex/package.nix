@@ -23,7 +23,6 @@
   },
   linkFarm,
   lld,
-  nix-update-script,
   oniguruma,
   pkg-config,
   openssl,
@@ -275,13 +274,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
     ./update-build-commit.sh
-    (nix-update-script {
-      extraArgs = [
-        "--use-github-releases"
-        "--version-regex"
-        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
-      ];
-    })
     ./update-librusty.sh
   ];
 
