@@ -306,6 +306,22 @@ stdenv.mkDerivation (
     # elements specified above.
     dontPatchELF = true;
 
+    # GNU `strip` in fixupPhase re-lays out ARM64X PE DLLs with e_lfanew shifted
+    # from 0x78 to 0x80 without updating the ARM64X DVRT fixup offsets, causing
+    # Wine's update_arm64x_mapping() to miss FileHeader.Machine and reject AMD64
+    # processes with STATUS_NOT_SUPPORTED (0xc00000bb).
+    stripExclude = lib.optionals (
+      stdenv.hostPlatform.isAarch64 && lib.any (lib.hasInfix "arm64ec") prevConfigFlags
+    ) [ "lib/wine/aarch64-windows/*" ];
+
+    postConfigure =
+      lib.optionalString
+        (stdenv.hostPlatform.isAarch64 && lib.any (lib.hasInfix "arm64ec") prevConfigFlags)
+        ''
+          sed -i -E 's/^(aarch64|arm64ec)_STRIP[[:space:]]*=.*/\1_STRIP = true/' Makefile
+          sed -i -E 's/--strip-cmd=(aarch64|arm64ec)-w64-mingw32-strip/--strip-cmd=true/g' Makefile
+        '';
+
     ## FIXME
     # Add capability to ignore known failing tests
     # and enable doCheck
