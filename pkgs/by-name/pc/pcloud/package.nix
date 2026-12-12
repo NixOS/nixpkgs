@@ -41,13 +41,13 @@
 
 let
   pname = "pcloud";
-  version = "2.3.1";
-  code = "XZtJmbJZp6YyRQOCSjbAwPVct6fTXJloyHhy";
+  version = "2.4.0";
+  code = "XZxnkBJZl1Cu2pLVUPL944b0yzLvRfTxgQy7";
 
   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
   src = fetchzip {
     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
-    hash = "sha256-MrEuAwKsGXHwTr7garKLN0OQYkqRji/RxN/DACKcLa0=";
+    hash = "sha256-+k9gh/FxQ/f8UL2g0STT/oG6DN9flwCjrk24HSQGydY=";
   };
 
 in
@@ -93,8 +93,7 @@ stdenv.mkDerivation {
     # Remove random stuff that causes patchelf to complain about missing deps
     # that are not, in fact, missing deps, because those files don't get
     # executed in the first place
-    rm app/resources/app.asar.unpacked/node_modules/koffi/build/koffi/musl_x64/koffi.node
-    rm app/resources/app.asar.unpacked/node_modules/koffi/build/koffi/openbsd_x64/koffi.node
+    rm app/resources/app.asar.unpacked/node_modules/@koromix/koffi-linux-x64/musl_x64/koffi.node
 
     # Adjust the directory structure, so that `.desktop` etc. files are detected
     mkdir bin
