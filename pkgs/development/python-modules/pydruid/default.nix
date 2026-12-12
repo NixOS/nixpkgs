@@ -35,6 +35,8 @@ buildPythonPackage rec {
 
   propagatedBuildInputs = [ requests ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     pycurl
