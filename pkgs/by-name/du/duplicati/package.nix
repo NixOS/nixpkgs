@@ -137,7 +137,12 @@ buildDotnetModule {
   meta = {
     description = "Free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers";
     homepage = "https://www.duplicati.com/";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        unfree
+      ];
     maintainers = with lib.maintainers; [
       nyanloutre
       bot-wxt1221
