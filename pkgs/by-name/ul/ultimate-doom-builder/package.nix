@@ -27,10 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tG2tg0j0J/lnX6CFTX27zuPf2HMCdXOqrhCzcTwznK0=";
     # The build embeds the commit count and short hash, which upstream reads from git
     deepClone = true;
-    postFetch = ''
+    leaveDotGit = false;
+    postCheckout = ''
       git -C "$out" rev-list --count HEAD > "$out/COMMIT_COUNT"
       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT_HASH"
-      rm -rf "$out/.git"
     '';
   };
 
