@@ -26,6 +26,8 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pyemoncms" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook
