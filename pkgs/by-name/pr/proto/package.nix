@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proto";
   version = "0.64.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "proto";
