@@ -8,6 +8,7 @@
   makeWrapper,
   stripJavaArchivesHook,
 
+  bashNonInteractive,
   coreutils,
   jre,
   which,
@@ -23,12 +24,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eGoPtHy1XfPLnJXNDOMcek4spNKkNyZdby0IsZFZfME=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     ant
     jdk
     makeWrapper
     stripJavaArchivesHook
   ];
+
+  # Shebang of projectlibre
+  buildInputs = [ bashNonInteractive ];
 
   runtimeDeps = [
     jre
