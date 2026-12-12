@@ -13,11 +13,10 @@ stdenv.mkDerivation {
 
   version = "1.2.98.301";
 
-  # WARNING: This Wayback Machine URL redirects to the closest timestamp.
-  # Future maintainers must manually check the timestamp exists and exactly matches at:
-  # https://web.archive.org/web/*/https://download.scdn.co/SpotifyARM64.dmg
+  # Spotify's ARM64 DMG URL serves the latest release. Use update.sh to find and
+  # verify a Wayback capture before changing this pin.
   src = fetchurl {
-    url = "https://web.archive.org/web/20260829115632/https://download.scdn.co/SpotifyARM64.dmg";
+    url = "https://web.archive.org/web/20260829115632id_/https://download.scdn.co/SpotifyARM64.dmg";
     hash = "sha256-iFLqFQXKPkeCHfzB6hshbZDWjumKN2u4Bj7lvl8waUY=";
   };
 
