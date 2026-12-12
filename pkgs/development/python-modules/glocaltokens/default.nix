@@ -8,28 +8,29 @@
   hatch-vcs,
 
   # dependencies
+  aiohttp,
   ghome-foyer-api,
   gpsoauth,
   grpcio,
   requests,
-  simplejson,
   zeroconf,
 
   # test dependencies
   pytestCheckHook,
   faker,
+  trustme,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "glocaltokens";
-  version = "0.7.6";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "leikoilja";
     repo = "glocaltokens";
-    tag = "v${version}";
-    hash = "sha256-+7HpyZUumu1r/UXM4awckjTkpVbCz7MsAJOp2JiJzho=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-u8ebqiafuf+4xq4GyMpvcH6yAEE8Ui/gmgrQ6TzpEd0=";
   };
 
   build-system = [
@@ -37,33 +38,35 @@ buildPythonPackage rec {
     hatch-vcs
   ];
 
-  dependencies = [
+  propagatedBuildInputs = [
+    aiohttp
     ghome-foyer-api
     gpsoauth
     grpcio
     requests
-    simplejson
     zeroconf
   ];
 
   nativeCheckInputs = [
     pytestCheckHook
     faker
+    trustme
   ];
 
   pythonImportsCheck = [
     "glocaltokens"
     "glocaltokens.client"
+    "glocaltokens.exceptions"
     "glocaltokens.scanner"
   ];
 
   meta = {
     description = "Library to extract google home devices local authentication tokens from google servers";
     homepage = "https://github.com/leikoilja/glocaltokens";
-    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/${src.tag}";
+    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       hensoko
     ];
   };
-}
+})
