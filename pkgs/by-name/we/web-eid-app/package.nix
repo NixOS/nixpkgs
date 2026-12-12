@@ -21,6 +21,9 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -31,6 +34,8 @@ stdenv.mkDerivation rec {
   buildInputs = [
     gtest # required during build of lib/libelectronic-id/lib/libpcsc-cpp
     pcsclite
+    qt6.qtbase
+    qt6.qtsvg
   ];
 
   meta = {
