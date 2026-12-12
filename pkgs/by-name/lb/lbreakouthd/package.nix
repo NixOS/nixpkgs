@@ -18,13 +18,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RzLDhSugAw/symVolZGsWCyGr0axohsnRkD/xs2PyCY=";
   };
 
+  postPatch = ''
+    # Host sdl2-config, which is not on PATH with strictDeps
+    substituteInPlace configure \
+      --replace-fail '$(sdl2-config' '$(${lib.getExe' (lib.getDev SDL2) "sdl2-config"}'
+  ''
   # On macOS with a case-insensitive filesystem, "sdl.h" shadows <SDL.h>
-  postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
+  + lib.optionalString stdenv.buildPlatform.isDarwin ''
     mv src/sdl.h src/lbhd_sdl.h
     for file in src/*.cpp src/*.h; do
       substituteInPlace "$file" --replace-quiet 'sdl.h' 'lbhd_sdl.h'
     done
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [
     SDL2
