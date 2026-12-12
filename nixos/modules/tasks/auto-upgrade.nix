@@ -6,7 +6,13 @@
 }:
 let
   cfg = config.system.autoUpgrade;
-
+  upgradeEnv =
+    config.nix.envVars
+    // {
+      inherit (config.environment.sessionVariables) NIX_PATH;
+      HOME = "/root";
+    }
+    // config.networking.proxy.envVars;
 in
 {
 
@@ -203,6 +209,60 @@ in
         '';
       };
 
+      rollback = lib.mkOption {
+        default = { };
+        description = ''
+          Configuration for automatic rollback of failed upgrades.
+        '';
+        type = lib.types.submodule {
+          options = {
+            enable = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+              description = ''
+                Whether to enable automatic rollback of failed live upgrades.
+
+                When {option}`system.autoUpgrade.allowReboot` is enabled and a
+                kernel, initrd or kernel-modules change requires a reboot, the
+                upgrade commits the boot profile and reboots without running
+                the live-switch {option}`system.autoUpgrade.rollback.healthCheck`
+                or live-switch rollback.
+              '';
+            };
+
+            timeout = lib.mkOption {
+              type = lib.types.str;
+              default = "60s";
+              example = "5min";
+              description = ''
+                Time span to wait for live-switch activation and
+                {option}`system.autoUpgrade.rollback.healthCheck` to succeed
+                before automatically rolling back to the previous generation.
+
+                This value must be a time span in the format specified by
+                {manpage}`systemd.time(7)`.
+              '';
+            };
+
+            healthCheck = lib.mkOption {
+              type = lib.types.nullOr lib.types.lines;
+              default = null;
+              example = ''
+                systemctl is-system-running --wait
+                curl -fsS http://127.0.0.1:8080/healthz
+              '';
+              description = ''
+                Shell script run after activating the new generation to verify
+                system health before committing it to the system profile and
+                bootloader. Must exit with status 0 before
+                {option}`system.autoUpgrade.rollback.timeout` elapses,
+                otherwise the upgrade is rolled back to the previous generation.
+              '';
+            };
+          };
+        };
+      };
+
     };
 
   };
@@ -220,6 +280,12 @@ in
         assertion = (cfg.runGarbageCollection -> config.nix.enable);
         message = ''
           The option 'system.autoUpgrade.runGarbageCollection = true' requires 'nix.enable = true'.
+        '';
+      }
+      {
+        assertion = (cfg.rollback.enable -> cfg.operation == "switch");
+        message = ''
+          The option 'system.autoUpgrade.rollback.enable = true' requires 'system.autoUpgrade.operation = "switch"'.
         '';
       }
     ];
@@ -249,13 +315,7 @@ in
 
       serviceConfig.Type = "oneshot";
 
-      environment =
-        config.nix.envVars
-        // {
-          inherit (config.environment.sessionVariables) NIX_PATH;
-          HOME = "/root";
-        }
-        // config.networking.proxy.envVars;
+      environment = upgradeEnv;
 
       path = with pkgs; [
         coreutils
@@ -271,48 +331,240 @@ in
         let
           nixos-rebuild = "${config.system.build.nixos-rebuild}/bin/nixos-rebuild";
           date = "${pkgs.coreutils}/bin/date";
+          ln = "${pkgs.coreutils}/bin/ln";
+          mktemp = "${pkgs.coreutils}/bin/mktemp";
           readlink = "${pkgs.coreutils}/bin/readlink";
+          rm = "${pkgs.coreutils}/bin/rm";
+          nix-env = "${config.nix.package.out}/bin/nix-env";
           shutdown = "${config.systemd.package}/bin/shutdown";
+          systemctl = "${config.systemd.package}/bin/systemctl";
+          systemd-run = "${config.systemd.package}/bin/systemd-run";
           upgradeFlag = lib.optional (cfg.channel == null && cfg.upgrade) "--upgrade";
-        in
-        if cfg.allowReboot then
-          ''
-            ${nixos-rebuild} boot ${toString (cfg.flags ++ upgradeFlag)}
-            booted="$(${readlink} /run/booted-system/{initrd,kernel,kernel-modules})"
-            built="$(${readlink} /nix/var/nix/profiles/system/{initrd,kernel,kernel-modules})"
 
-            ${lib.optionalString (cfg.rebootWindow != null) ''
-              current_time="$(${date} +%H:%M)"
+          activateEnvFlags = lib.concatMapStringsSep " " (name: "-E ${lib.escapeShellArg name}") (
+            [
+              "PATH"
+              "LOCALE_ARCHIVE"
+            ]
+            ++ builtins.attrNames upgradeEnv
+          );
 
-              lower="${cfg.rebootWindow.lower}"
-              upper="${cfg.rebootWindow.upper}"
+          rebootWindowCheck = lib.optionalString (cfg.rebootWindow != null) ''
+            current_time="$(${date} +%H:%M)"
 
-              if [[ "''${lower}" < "''${upper}" ]]; then
-                if [[ "''${current_time}" > "''${lower}" ]] && \
-                   [[ "''${current_time}" < "''${upper}" ]]; then
-                  do_reboot="true"
-                else
-                  do_reboot="false"
-                fi
+            lower="${cfg.rebootWindow.lower}"
+            upper="${cfg.rebootWindow.upper}"
+
+            if [[ "''${lower}" < "''${upper}" ]]; then
+              if [[ "''${current_time}" > "''${lower}" ]] && \
+                 [[ "''${current_time}" < "''${upper}" ]]; then
+                do_reboot="true"
               else
-                # lower > upper, so we are crossing midnight (e.g. lower=23h, upper=6h)
-                # we want to reboot if cur > 23h or cur < 6h
-                if [[ "''${current_time}" < "''${upper}" ]] || \
-                   [[ "''${current_time}" > "''${lower}" ]]; then
-                  do_reboot="true"
-                else
-                  do_reboot="false"
-                fi
+                do_reboot="false"
+              fi
+            else
+              # lower > upper, so we are crossing midnight (e.g. lower=23h, upper=6h)
+              # we want to reboot if cur > 23h or cur < 6h
+              if [[ "''${current_time}" < "''${upper}" ]] || \
+                 [[ "''${current_time}" > "''${lower}" ]]; then
+                do_reboot="true"
+              else
+                do_reboot="false"
+              fi
+            fi
+          '';
+
+          # Kernel triple of the booted system, for allowReboot comparison.
+          bootedKernelTriple = ''
+            booted_kernel="$(${readlink} /run/booted-system/{initrd,kernel,kernel-modules})"
+          '';
+
+          # Reboot-window gate shared by both allowReboot paths: sets
+          # do_reboot via rebootWindowCheck and exits 0 (skipping the
+          # upgrade) when outside the configured window. Callers follow
+          # with the reboot itself once the gate passes.
+          rebootGate = ''
+            ${rebootWindowCheck}
+            ${lib.optionalString (cfg.rebootWindow != null) ''
+              if [ "''${do_reboot}" != true ]; then
+                echo "Outside of configured reboot window, skipping."
+                exit 0
+              fi
+            ''}
+          '';
+
+          healthCheckScript = pkgs.writeShellScript "nixos-upgrade-health-check" ''
+            set -e
+            export PATH="$PATH:/run/current-system/sw/bin"
+            ${cfg.rollback.healthCheck}
+          '';
+
+          activateScript = pkgs.writeShellScript "nixos-upgrade-activate" ''
+            set -e
+            built="$1"
+            "$built/bin/switch-to-configuration" test
+            ${lib.optionalString (cfg.rollback.healthCheck != null) ''
+              ${healthCheckScript}
+            ''}
+          '';
+
+          rollbackHelper = pkgs.writeShellScript "nixos-upgrade-rollback" ''
+            set -e
+            prev="$1"
+            state_file="$2"
+            activate_unit="$3"
+
+            # Symlink creation publishes the entire decision atomically.
+            if ! ${ln} -sT rollback "$state_file" 2>/dev/null; then
+              exit 0
+            fi
+
+            echo "NixOS upgrade rollback triggered; reverting to $prev" >&2
+            # Stopping the isolated activation unit lets systemd quiesce its
+            # entire cgroup (SIGTERM -> SIGKILL) and release the activation
+            # lock before reverting.
+            ${systemctl} stop "''${activate_unit}.service" 2>/dev/null || true
+            "$prev/bin/switch-to-configuration" test
+          '';
+        in
+        if cfg.rollback.enable then
+          ''
+            prev="$(${readlink} -f /run/current-system)"
+            tmpdir="$(${mktemp} -d /run/nixos-upgrade-rollback.XXXXXX)"
+            state_file="$tmpdir/state"
+            activate_unit="nixos-upgrade-activate"
+            rollback_unit="nixos-upgrade-rollback"
+            trap '${rm} -rf "$tmpdir"' EXIT
+
+            # Stream build output to the journal; nixos-rebuild build
+            # leaves its result as $tmpdir/result.
+            (cd "$tmpdir" && ${nixos-rebuild} build ${toString (cfg.flags ++ upgradeFlag)})
+            if [ ! -L "$tmpdir/result" ]; then
+              echo "nixos-rebuild build did not produce $tmpdir/result" >&2
+              exit 1
+            fi
+            built="$(${readlink} -f "$tmpdir/result")"
+
+            if [ -z "$built" ] || [ ! -x "$built/bin/switch-to-configuration" ]; then
+              echo "Failed to determine built system closure: '$built'" >&2
+              exit 1
+            fi
+
+            profile=/nix/var/nix/profiles/system
+            profile_current="$(${readlink} -f "$profile" 2>/dev/null || true)"
+
+            # A staged boot generation can differ from the live one.
+            restore_boot() {
+              [ -x "$profile_current/bin/switch-to-configuration" ] &&
+                ${nix-env} -p "$profile" --set "$profile_current" &&
+                "$profile_current/bin/switch-to-configuration" boot
+            }
+
+            install_boot_generation() {
+              local target="$1"
+              if ! ${nix-env} -p "$profile" --set "$target"; then
+                echo "Failed to update system profile to $target" >&2
+                return 1
+              fi
+              if ! "$target/bin/switch-to-configuration" boot; then
+                echo "Failed to install bootloader entries for $target" >&2
+                restore_boot || echo "Failed to restore previous boot configuration" >&2
+                return 1
+              fi
+            }
+
+            ${lib.optionalString cfg.allowReboot ''
+              ${bootedKernelTriple}
+              built_kernel="$(${readlink} "$built"/{initrd,kernel,kernel-modules})"
+
+              if [ "$booted_kernel" != "$built_kernel" ]; then
+                install_boot_generation "$built" || exit 1
+                ${rebootGate}
+                ${shutdown} -r +1
+                exit 0
               fi
             ''}
 
-            if [ "''${booted}" = "''${built}" ]; then
-              ${nixos-rebuild} ${cfg.operation} ${toString cfg.flags}
-            ${lib.optionalString (cfg.rebootWindow != null) ''
-              elif [ "''${do_reboot}" != true ]; then
-                echo "Outside of configured reboot window, skipping."
-            ''}
+            if [ "$built" = "$prev" ]; then
+              # The live system already is the target. Never report success
+              # while the system profile disagrees with it (e.g. after a
+              # previous commit failed after activation): repair the
+              # profile and bootloader entries, or fail loudly.
+              if [ "$profile_current" != "$built" ]; then
+                echo "Live system is $built but system profile is '$profile_current'; repairing profile and bootloader." >&2
+                install_boot_generation "$built" || exit 1
+              fi
+              exit 0
+            fi
+
+            run_rollback() {
+              # Start the oneshot rollback unit before stopping its timer so
+              # --collect cannot unload it early; if the timer already fired,
+              # systemctl start joins and waits for the in-flight rollback.
+              ${systemctl} start "''${rollback_unit}.service" || true
+              ${systemctl} stop "''${rollback_unit}.timer" 2>/dev/null || true
+              trap '${rm} -rf "$tmpdir"' EXIT
+            }
+
+            ${systemctl} stop "''${rollback_unit}.timer" "''${rollback_unit}.service" "''${activate_unit}.service" 2>/dev/null || true
+            ${systemctl} reset-failed "''${rollback_unit}.timer" "''${rollback_unit}.service" "''${activate_unit}.service" 2>/dev/null || true
+
+            # Transient units live in /run/systemd/transient, so switch-to-configuration's
+            # daemon-reload and unit reconciliation never cancel this guard timer.
+            ${systemd-run} \
+              --on-active=${lib.escapeShellArg cfg.rollback.timeout} \
+              --timer-property=AccuracySec=1s \
+              --service-type=oneshot \
+              --unit="$rollback_unit" \
+              --collect \
+              --description="Automatic rollback of NixOS upgrade" \
+              -- ${rollbackHelper} "$prev" "$state_file" "$activate_unit"
+
+            # Once armed, the timer unit needs the claim directory even if
+            # this script exits unexpectedly.
+            trap - EXIT
+
+            if ! ${systemd-run} \
+              --wait \
+              --pipe \
+              --quiet \
+              --collect \
+              --service-type=exec \
+              --unit="$activate_unit" \
+              --property=TimeoutStopSec=5s \
+              --description="Activation and health check for NixOS upgrade" \
+              ${activateEnvFlags} \
+              -- ${activateScript} "$built"; then
+              echo "Upgrade activation or health check failed for $built; rolling back to $prev" >&2
+              run_rollback
+              exit 1
+            fi
+
+            if ${ln} -sT commit "$state_file" 2>/dev/null; then
+              ${systemctl} stop "''${rollback_unit}.timer" 2>/dev/null || true
+              trap '${rm} -rf "$tmpdir"' EXIT
+              if ! install_boot_generation "$built"; then
+                echo "Commit of $built failed; rolling back live system to $prev" >&2
+                "$prev/bin/switch-to-configuration" test ||
+                  echo "Warning: live rollback to $prev failed during commit compensation" >&2
+                exit 1
+              fi
             else
+              echo "Rollback timer already triggered before upgrade could commit." >&2
+              run_rollback
+              exit 1
+            fi
+          ''
+        else if cfg.allowReboot then
+          ''
+            ${nixos-rebuild} boot ${toString (cfg.flags ++ upgradeFlag)}
+            ${bootedKernelTriple}
+            built_kernel="$(${readlink} /nix/var/nix/profiles/system/{initrd,kernel,kernel-modules})"
+
+            if [ "$booted_kernel" = "$built_kernel" ]; then
+              ${nixos-rebuild} ${cfg.operation} ${toString cfg.flags}
+            else
+              ${rebootGate}
               ${shutdown} -r +1
             fi
           ''
