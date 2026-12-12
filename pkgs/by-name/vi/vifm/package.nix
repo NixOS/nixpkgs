@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   fetchurl,
   makeWrapper,
   perl, # used to generate help tags
@@ -30,17 +31,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XeM/1mN86Rzc4WI1jsOT9v5elzTesYM+oWd21hmWBCI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perl
     pkg-config
     makeWrapper
+    groff
+    which
   ];
   buildInputs = [
     ncurses
     libx11
     file
-    which
-    groff
+    bashNonInteractive # Shebangs of vifm-pause, vifm-screen-split and vifm-media
   ];
 
   postPatch = ''
