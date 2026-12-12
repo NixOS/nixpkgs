@@ -11,13 +11,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "ocsigen-toolkit";
-  version = "4.3.0+git-2026-11-01";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "ocsigen";
     repo = "ocsigen-toolkit";
-    rev = "3866538e5b23e40cb4bcfb4ca180bc27e4194ce1";
-    hash = "sha256-+wSpkNputuWwOS/RKvzqNRNlByxqqWZ+2G4o+CpSvtk=";
+    tag = finalAttrs.version;
+    hash = "sha256-r1Lfc1XNgTntVswFC98vqWY+1AF9/Fj7ETFN7mTrsZM=";
   };
 
   nativeBuildInputs = [
