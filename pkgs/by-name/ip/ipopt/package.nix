@@ -6,7 +6,7 @@
   blas,
   lapack,
   gfortran,
-  enableAMPL ? true,
+  enableAMPL ? !libamplsolver.meta.broken,
   libamplsolver,
   enableMUMPS ? true,
   mumps,
