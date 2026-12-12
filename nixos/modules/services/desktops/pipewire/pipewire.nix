@@ -108,6 +108,35 @@ let
     LV2_PATH = "${lv2Plugins}/lib/lv2";
     LADSPA_PATH = "${ladspaPlugins}/lib/ladspa";
   };
+
+  serviceHardeningOpts = {
+    # Upstream service sets `AmbientCapabilities=CAP_SYS_NICE`
+    CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
+    PrivateTmp = true;
+    ProtectClock = true;
+    ProtectControlGroups = true;
+    ProtectHome = true;
+    ProtectHostname = true;
+    ProtectKernelLogs = true;
+    ProtectKernelModules = true;
+    ProtectKernelTunables = true;
+    ProtectSystem = "strict";
+    ReadWritePaths = [ "-/var/lib/pipewire" ];
+    RestrictAddressFamilies = [
+      "AF_BLUETOOTH"
+      "AF_NETLINK"
+      "AF_UNIX"
+    ]
+    # Since IP isolation is very important for hardening, we require the user
+    # to explicitly enable Internet connectivity or override `RestrictAddressFamilies`.
+    ++ optionals cfg.raopOpenFirewall [
+      "AF_INET"
+      "AF_INET6"
+    ];
+    RestrictNamespaces = true;
+    RestrictSUIDSGID = true;
+    UMask = "0007";
+  };
 in
 {
   meta.teams = [ teams.freedesktop ];
@@ -411,6 +440,7 @@ in
     systemd.user.services.pipewire.enable = !cfg.systemWide;
 
     systemd.services.pipewire.environment = mkIf cfg.systemWide pluginsEnv;
+    systemd.services.pipewire.serviceConfig = mkIf cfg.systemWide serviceHardeningOpts;
     systemd.user.services.pipewire.environment = mkIf (!cfg.systemWide) pluginsEnv;
     systemd.user.services.filter-chain.environment = pluginsEnv;
 
@@ -419,6 +449,10 @@ in
     systemd.sockets.pipewire-pulse.enable = cfg.pulse.enable && cfg.systemWide;
     systemd.user.services.pipewire-pulse.enable = cfg.pulse.enable && !cfg.systemWide;
     systemd.user.sockets.pipewire-pulse.enable = cfg.pulse.enable && !cfg.systemWide;
+
+    systemd.services.pipewire-pulse.serviceConfig = mkIf (
+      cfg.pulse.enable && cfg.systemWide
+    ) serviceHardeningOpts;
 
     systemd.sockets.pipewire.wantedBy = mkIf cfg.socketActivation [ "sockets.target" ];
     systemd.sockets.pipewire-pulse.wantedBy = mkIf cfg.socketActivation [ "sockets.target" ];
