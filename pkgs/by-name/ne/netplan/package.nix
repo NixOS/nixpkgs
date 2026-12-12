@@ -29,13 +29,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "netplan";
-  version = "1.2.2";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "canonical";
     repo = "netplan";
     rev = finalAttrs.version;
-    hash = "sha256-3gvTQGQxQoQWfrcsVEF0ekdCjldRL6gh3k23NIXXZCQ=";
+    hash = "sha256-mtbumlY0thd8Cs3SIVPPcfNjK5T6oxHGqO8mwAyUjxg=";
   };
 
   strictDeps = true;
