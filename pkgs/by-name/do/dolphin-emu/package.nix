@@ -1,8 +1,6 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
-  fetchpatch,
 
   # nativeBuildInputs
   cmake,
@@ -52,26 +50,20 @@
   # passthru
   testers,
   nix-update-script,
-  xvfb-run,
+
+  callPackage,
+  fetchFromGitHub,
 
   dolphinVariant ? "normal",
 }:
 
 let
-  variantTable = {
-    "normal" = finalAttrs: {
-      pname = "dolphin-emu";
-      version = "2609b"; # Please backport to stable for netplay compat
-      updateScriptArgs = [
-        "--version-regex"
-        "^([0-9]{4}[a-z]*)$"
-      ];
-
-      src = fetchFromGitHub {
-        owner = "dolphin-emu";
-        repo = "dolphin";
-        tag = finalAttrs.version;
-        hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
+  # Fetches a Dolphin source tree, recording the commit hash in COMMIT
+  # (consumed in preConfigure) before stripping .git for reproducibility.
+  fetchDolphinSrc =
+    args:
+    fetchFromGitHub (
+      {
         fetchSubmodules = true;
         leaveDotGit = true;
         postFetch = ''
@@ -80,82 +72,21 @@ let
           find $out -name .git -print0 | xargs -0 rm -rf
           popd
         '';
-      };
+      }
+      // args
+    );
 
-      darwinAppName = "Dolphin";
-
-      patches = [ ];
-
-      versionTestAttrs = {
-        command = "${lib.getExe xvfb-run} dolphin-emu --version";
-        version = finalAttrs.version;
-      };
-
-      meta = {
-        homepage = "https://dolphin-emu.org";
-        description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
-        mainProgram = if stdenv.hostPlatform.isDarwin then "Dolphin" else "dolphin-emu";
-        branch = "master";
-        license = lib.licenses.gpl2Plus;
-        platforms = lib.platforms.unix;
-        maintainers = with lib.maintainers; [ pbsds ];
-      };
-    };
-
-    "primehack" = finalAttrs: {
-      pname = "dolphin-emu-primehack";
-      version = "1.0.9";
-
-      src = fetchFromGitHub {
-        owner = "shiiion";
-        repo = "dolphin";
-        tag = finalAttrs.version;
-        hash = "sha256-SLTsDHDhBa1d5XOxQRNKBiBpIIntir9D4rhQtQz4w44=";
-        fetchSubmodules = true;
-        leaveDotGit = true;
-        postFetch = ''
-          pushd $out
-          git rev-parse HEAD 2>/dev/null >$out/COMMIT
-          find $out -name .git -print0 | xargs -0 rm -rf
-          popd
-        '';
-      };
-
-      patches = [
-        (fetchpatch {
-          name = "fmt12.patch"; # https://github.com/dolphin-emu/dolphin/pull/14694
-          url = "https://github.com/dolphin-emu/dolphin/commit/8328469f5e48ba455d97ad15ebb9289170a662aa.patch";
-          hash = "sha256-Ua5UVOczVtovhJ2g9UdSq93jXEeP968wlaXBWaYwi/s=";
-        })
-
-        # Rename everything that would collide with dolphin-emu
-        ./primehack-rename-files.patch
-      ];
-
-      darwinAppName = "PrimeHack";
-
-      versionTestAttrs = {
-        command = "dolphin-emu-primehack-nogui --version";
-        version = "PrimeHack";
-      };
-
-      meta = {
-        homepage = "https://github.com/shiiion/dolphin";
-        changelog = "https://github.com/shiiion/dolphin/releases/tag/${finalAttrs.version}";
-        description = "Dolphin fork with Metroid Prime Trilogy mouse and keyboard controls";
-        mainProgram = if stdenv.hostPlatform.isDarwin then "PrimeHack" else "dolphin-emu-primehack";
-        maintainers = with lib.maintainers; [ mistyttm ];
-        teams = with lib.teams; [ gaming ];
-      };
-    };
-  };
-
-  isPrimehack = dolphinVariant == "primehack";
+  # Each directory in ./variants is a variant, selected by its name.
+  variantFile = ./variants + "/${dolphinVariant}/package.nix";
+  mkVariant =
+    assert lib.assertMsg (builtins.pathExists variantFile)
+      "dolphin-emu: unknown variant '${dolphinVariant}'";
+    callPackage variantFile { inherit fetchDolphinSrc; };
 in
 stdenv.mkDerivation (
   finalAttrs:
   let
-    variantInfo = variantTable.${dolphinVariant} finalAttrs;
+    variantInfo = mkVariant finalAttrs;
   in
   {
     __structuredAttrs = true;
@@ -164,21 +95,16 @@ stdenv.mkDerivation (
       pname
       version
       src
-      meta
-      patches
       ;
+
+    patches = variantInfo.patches or [ ];
 
     postPatch = ''
       # use PlistBuddy from PATH
       substituteInPlace CMake/DolphinInjectVersionInfo.cmake \
         --replace-fail "/usr/libexec/PlistBuddy" "PlistBuddy"
     ''
-    + lib.optionalString isPrimehack ''
-      # the NSView type from AppKit is not being found
-      substituteInPlace Source/Core/InputCommon/ControllerInterface/Quartz/QuartzKeyboardAndMouse.h --replace-fail \
-        '#include <QuartzCore/QuartzCore.h>' \
-        $'#include <QuartzCore/QuartzCore.h>\n#include <AppKit/AppKit.h>'
-    '';
+    + variantInfo.extraPostPatch or "";
 
     strictDeps = true;
 
@@ -301,5 +227,12 @@ stdenv.mkDerivation (
         }
       );
     };
+
+    meta = {
+      license = lib.licenses.gpl2Plus;
+      platforms = lib.platforms.unix;
+      teams = with lib.teams; [ gaming ];
+    }
+    // variantInfo.meta;
   }
 )
