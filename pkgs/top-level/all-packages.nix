@@ -3370,14 +3370,6 @@ with pkgs;
 
   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix { });
 
-  idrisPackages = recurseIntoAttrs (
-    callPackage ../development/idris-modules {
-      idris-no-deps = haskellPackages.idris;
-    }
-  );
-
-  idris = idrisPackages.with-packages [ idrisPackages.base ];
-
   idris2Packages = recurseIntoAttrs (callPackage ../development/compilers/idris2 { });
 
   inherit (callPackage ../development/tools/database/indradb { })

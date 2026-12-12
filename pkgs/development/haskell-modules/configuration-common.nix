@@ -1241,25 +1241,30 @@ with haskellLib;
   # * We need a few patches from master to fix compilation with
   #   updated dependencies which can be
   #   removed when the next idris release comes around.
-  idris = lib.pipe super.idris [
-    dontCheck
-    doJailbreak
-    (appendPatches (
-      [
-        (fetchpatch {
-          name = "idris-bumps.patch";
-          url = "https://github.com/idris-lang/Idris-dev/compare/c99bc9e4af4ea32d2172f873152b76122ee4ee14...cf78f0fb337d50f4f0dba235b6bbe67030f1ff47.patch";
-          hash = "sha256-RCMIRHIAK1PCm4B7v+5gXNd2buHXIqyAxei4bU8+eCk=";
-        })
-      ]
-      ++ lib.optionals (lib.versionAtLeast self.ghc.version "9.12") [
-        ./patches/idris-Setup-symbolic-paths.patch
-      ]
-    ))
-    (lib.warnIf (pkgs.config.allowAliases or false)
-      "'idris' is unmaintained upstream and will be removed in NixOS 27.05. Consider using 'idris2' instead."
-    )
-  ];
+  # Throw added 2026-12-03. Idris 1 was superseded by Idris 2 and is
+  # unmaintained upstream; the package cannot be excluded from the generated
+  # Hackage set yet (cabal2nix#667).
+  idris =
+    lib.throwIf pkgs.config.allowAliases
+      "'idris' has been removed, as Idris 1 was superseded by Idris 2. Consider using 'idris2' instead."
+      (
+        lib.pipe super.idris [
+          dontCheck
+          doJailbreak
+          (appendPatches (
+            [
+              (fetchpatch {
+                name = "idris-bumps.patch";
+                url = "https://github.com/idris-lang/Idris-dev/compare/c99bc9e4af4ea32d2172f873152b76122ee4ee14...cf78f0fb337d50f4f0dba235b6bbe67030f1ff47.patch";
+                hash = "sha256-RCMIRHIAK1PCm4B7v+5gXNd2buHXIqyAxei4bU8+eCk=";
+              })
+            ]
+            ++ lib.optionals (lib.versionAtLeast self.ghc.version "9.12") [
+              ./patches/idris-Setup-symbolic-paths.patch
+            ]
+          ))
+        ]
+      );
 
   # https://hydra.nixos.org/build/42769611/nixlog/1/raw
   # note: the library is unmaintained, no upstream issue
