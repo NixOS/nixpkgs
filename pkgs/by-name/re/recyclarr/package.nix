@@ -5,20 +5,23 @@
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
-  testers,
+  versionCheckHook,
 }:
 buildDotnetModule (finalAttrs: {
   pname = "recyclarr";
-  version = "8.8.1";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "recyclarr";
     repo = "recyclarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dPVcpEp7grWDdYYRvK/TZrFXx8FycaZWunG7dZ3d5iI=";
+    hash = "sha256-i8BZwkehqdZ1Sm/2YK/kLrE4IusmOauRnPwSS9R0FvQ=";
   };
 
-  projectFile = "src/Recyclarr.Cli/Recyclarr.Cli.csproj";
+  projectFile = [
+    "src/Recyclarr.Cli/Recyclarr.Cli.csproj"
+    "src/Recyclarr.Server/Recyclarr.Server.csproj"
+  ];
   nugetDeps = ./deps.json;
 
   postPatch = ''
@@ -36,15 +39,21 @@ buildDotnetModule (finalAttrs: {
   '';
 
   doCheck = false;
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
 
   dotnetBuildFlags = [
     "-p:DisableGitVersionTask=true"
   ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_11_0;
 
-  executables = [ "recyclarr" ];
+  executables = [
+    "recyclarr"
+    "recyclarr-server"
+  ];
   makeWrapperArgs = [
     "--prefix"
     "PATH"
@@ -57,11 +66,6 @@ buildDotnetModule (finalAttrs: {
 
   passthru = {
     updateScript = ./update.sh;
-    tests.version = testers.testVersion {
-      package = finalAttrs.finalPackage;
-      command = ''RECYCLARR_CONFIG_DIR="$TMPDIR/recyclarr" recyclarr --version'';
-      version = "v${finalAttrs.version}";
-    };
   };
 
   meta = {
