@@ -10,6 +10,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "pdisk";
   version = "0.10";
 
+  __structuredAttrs = true;
+
   # Official source upload
   src = fetchFromGitHub {
     owner = "apple-oss-distributions";
