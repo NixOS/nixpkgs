@@ -43,6 +43,8 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ twisted.optional-dependencies.tls;
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     httpbin
     twisted
