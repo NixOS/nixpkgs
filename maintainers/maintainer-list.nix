@@ -33092,6 +33092,11 @@
     githubId = 41838844;
     name = "Yarny";
   };
+  YaroslavKupriyanov = {
+    github = "YaroslavKupriyanov";
+    githubId = 152147059;
+    name = "Yaroslav Kupriyanov";
+  };
   yarr = {
     email = "savraz@gmail.com";
     github = "Eternity-Yarr";
