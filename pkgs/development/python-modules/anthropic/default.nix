@@ -83,6 +83,8 @@ buildPythonPackage (finalAttrs: {
     vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     dirty-equals
     http-snapshot
