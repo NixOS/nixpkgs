@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  bitstring,
+  bitstring_4,
   buildPackages,
   buildPythonPackage,
   cffi,
@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    bitstring
+    bitstring_4
     cffi
   ];
 
@@ -70,6 +70,7 @@ buildPythonPackage (finalAttrs: {
       lgpl21Plus
     ];
     maintainers = with lib.maintainers; [
+      MishowHD
       connornelson
       fab
     ];
