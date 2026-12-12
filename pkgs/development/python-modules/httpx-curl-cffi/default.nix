@@ -2,25 +2,27 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  pdm-backend,
+  hatchling,
   curl-cffi,
   httpx,
   typing-extensions,
+  uv-dynamic-versioning,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "httpx-curl-cffi";
-  version = "0.1.5";
+  version = "0.1.7";
   pyproject = true;
 
   src = fetchPypi {
     pname = "httpx_curl_cffi";
     inherit (finalAttrs) version;
-    hash = "sha256-F37plo6doUJAcBeBbMP7CKsoGxNPdzqTWbakZQpsgfM=";
+    hash = "sha256-h+nnMT7qobfRfRBNkpL5WtF95zFmqbZKUjzs5qdYPA4=";
   };
 
   build-system = [
-    pdm-backend
+    hatchling
+    uv-dynamic-versioning
   ];
 
   dependencies = [
