@@ -165,7 +165,7 @@ stdenv.mkDerivation (
       yarn config --offline set yarn-offline-mirror ${enterprise.offlineCache}
       fixup-yarn-lock yarn.lock
 
-      yarn install $yarnInstallFlags \
+      yarn install "''${yarnInstallFlags[@]}" \
         --production=false
 
       patchShebangs node_modules
@@ -185,7 +185,7 @@ stdenv.mkDerivation (
 
     postBuild = ''
       rm -r ./node_modules
-      yarn install $yarnInstallFlags \
+      yarn install "''${yarnInstallFlags[@]}" \
         --production=true
     '';
 
