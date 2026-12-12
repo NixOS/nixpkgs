@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "throttled";
-  version = "0.13";
+  version = "0.14";
 
   src = fetchFromGitHub {
     owner = "erpalma";
     repo = "throttled";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k3Lp9FusGA+VPnRBM4ObhXNf6l7JDJaLyJPDeLla0r8=";
+    hash = "sha256-zeGmj9TyefMxsmpniMU/bqIzHKKhHz8QriVvo7D2pn8=";
   };
 
   nativeBuildInputs = [ python3Packages.wrapPython ];
