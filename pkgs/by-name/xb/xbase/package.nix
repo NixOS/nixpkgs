@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "17287kz1nmmm64y7zp9nhhl7slzlba09h6cc83w4mvsqwd9w882r";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   prePatch = "find . -type f -not -name configure -print0 | xargs -0 chmod -x";
   patches = [
     ./xbase-fixes.patch
@@ -32,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     sed -i '1i#include <cstdarg>' xbase64/xbstring.cpp
+  '';
+
+  # xbase64-config runs on the build platform
+  postInstall = ''
+    patchShebangs --build $out/bin/xbase64-config
   '';
 
   meta = {
