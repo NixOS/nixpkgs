@@ -14,6 +14,15 @@ let
   recommendFormat = pkgs.formats.ini { };
   settingsFormat = pkgs.formats.iniWithGlobalSection { };
 
+  # Both daemons read their configuration only at start.
+  # Restart them on switch when a generated file changes.
+  etcSource = name: config.environment.etc.${name}.source;
+  tunedConfigFiles = [
+    "tuned/tuned-main.conf"
+  ]
+  ++ lib.optional (cfg.settings.recommend_command && cfg.recommend != { }) "tuned/recommend.conf"
+  ++ lib.mapAttrsToList (name: _: "tuned/profiles/${name}/tuned.conf") cfg.profiles;
+
   ppdSettingsSubmodule = {
     freeformType = ppdSettingsFormat.type;
 
@@ -270,10 +279,12 @@ in
       services = {
         tuned = {
           wantedBy = [ "multi-user.target" ];
+          restartTriggers = map etcSource tunedConfigFiles;
         };
 
         tuned-ppd = lib.mkIf cfg.ppdSupport {
           wantedBy = [ "graphical.target" ];
+          restartTriggers = [ (etcSource "tuned/ppd.conf") ];
         };
       };
 
