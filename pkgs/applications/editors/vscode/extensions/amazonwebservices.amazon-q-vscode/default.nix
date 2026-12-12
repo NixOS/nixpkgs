@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
   mktplcRef = {
     name = "amazon-q-vscode";
     publisher = "AmazonWebServices";
-    version = "2.9.0";
-    hash = "sha256-i+cHw7DPkxPhWpCsqcrF5L2xX6/DwS/k3cYBSYWIyvg=";
+    version = "2.12.0";
+    hash = "sha256-OqBZVcwH8cAdONvWUBxhOymaQ5LHTQb+xv9me/kwlhs=";
   };
 
   meta = {
