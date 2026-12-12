@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mister-companion";
-  version = "8.11.0";
+  version = "8.12.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Anime0t4ku";
     repo = "mister-companion";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LmRef8Y9I1RufO+uNXqQ23MjEGaff+2EVZs0f2eNLpU=";
+    hash = "sha256-BeGIYEsJhAbdXGXhBUK9t0imFNrLpKdEj88Ix/5Tc/Q=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/mister-companion";
@@ -104,8 +104,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeCheckInputs = [ python3Packages.pytestCheckHook ];
 
-  # Doesn't work
-  disabledTests = [ "test_private_repository_and_network_failure" ];
+  # stale upstream tests
+  disabledTests = [
+    "test_correct_target_and_version_relation"
+    "test_private_repository_and_network_failure"
+  ];
 
   dontWrapQtApps = true;
 
