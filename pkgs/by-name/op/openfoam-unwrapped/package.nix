@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  fetchurl,
   cmake,
   cgal_5,
   zlib,
@@ -11,6 +12,7 @@
   fftw,
   flex,
   openmpi,
+  python3,
   scotch,
   symlinkJoin,
 }:
@@ -19,11 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "openfoam-unwrapped";
   version = "2512";
 
-  src = fetchFromGitLab {
+  src = (fetchFromGitLab.override { fetchzip = fetchurl; }) {
     owner = "OpenFOAM/core";
     repo = "openfoam";
     tag = "OpenFOAM-v${finalAttrs.version}";
-    hash = "sha256-uaXA0sFso6W+1jE2/2G0ckQlqRGnP/QBk0aHzP7xTWw=";
+    name = "OpenFOAM-v${finalAttrs.version}.tar.gz";
+    hash = "sha256-3aw9Tx5MvQPm3HKWsLLeauP04aMZ9I6bY+1e9ojLlTw=";
   };
 
   sourceRoot = ".";
@@ -49,7 +52,38 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     gnum4
     openmpi.dev
-  ];
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin python3;
+
+  # Rename colliding files before they can overwrite each other during unpack.
+  unpackPhase =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        runHook preUnpack
+        python3 ${./unpack-darwin.py} "$src" source
+        runHook postUnpack
+      ''
+    else
+      null;
+
+  # Put the source tree where patchPhase expects it.
+  unpackCmd =
+    if stdenv.hostPlatform.isDarwin then
+      null
+    else
+      ''
+        tar xf "$curSrc" --strip-components=1 --one-top-level=source --mode=+w --warning=no-timestamp
+      '';
+
+  # Prevent system header shadowing and forward the queued wmake target to addr2line.
+  prePatch =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        patch -d source -p1 < ${./darwin-include-paths.patch}
+        patch -d source -p1 < ${./darwin-addr2line-target.patch}
+      ''
+    else
+      null;
 
   patchPhase =
     let
