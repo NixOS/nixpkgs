@@ -138,17 +138,13 @@ buildGoModule (finalAttrs: {
     runHook postBuild
   '';
 
-  # Add getGoDirs to checkPhase since it is not being provided by the buildPhase
-  preCheck = ''
-    getGoDirs() {
-      local type;
-      type="$1"
-      if [ -n "$subPackages" ]; then
-        echo "$subPackages" | sed "s,\(^\| \),\1./,g"
-      else
-        find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique | grep -v "$exclude"
-      fi
-    }
+  # The default checkPhase needs getGoDirs and $exclude, which only the default buildPhase defines
+  checkPhase = ''
+    runHook preCheck
+
+    GOFLAGS=''${GOFLAGS//-trimpath/} go test ./...
+
+    runHook postCheck
   '';
 
   installPhase = ''
