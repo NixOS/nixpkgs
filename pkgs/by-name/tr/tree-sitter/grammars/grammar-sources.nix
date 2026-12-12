@@ -8,9 +8,9 @@
 {
 
   ada = {
-    version = "0.9.0";
-    url = "github:briot/tree-sitter-ada/0a4c27dc1308a9d2742de22e5fcfc0c137b3d3f3";
-    hash = "sha256-K5JJjDQwHuHZ6oQaLwJHYJxmFpR+4ENEeiZO2Q0gsk4=";
+    version = "0.9.2";
+    url = "github:briot/tree-sitter-ada/b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0";
+    hash = "sha256-/LApgZi83buTd5mHiSv1nejk9yVA2dNtT5DB21g1LtQ=";
     meta = {
       license = lib.licenses.mit;
     };
