@@ -24,6 +24,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-Ry42MfXRII3mSXqpVekTdaUFPmk93rwlOXey8DZMARY=";
   };
 
+  patches = [
+    ./slixmpp-1.18.0-compat.patch
+  ];
+
   build-system = [ setuptools ];
 
   dependencies = [
