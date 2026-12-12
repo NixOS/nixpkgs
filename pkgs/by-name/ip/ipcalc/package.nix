@@ -11,10 +11,10 @@
   withGeo ? null,
 }:
 assert
-  withGeo == null || throw "withGeo is no longer supported as libGeoIP support was removed upstream"; # Added v1.2.0
+  withGeo == null || throw "withGeo is no longer supported as libGeoIP support was removed upstream"; # Added v1.2.1
 stdenv.mkDerivation (finalAttrs: {
   pname = "ipcalc";
-  version = "1.2.0";
+  version = "1.2.1";
 
   __darwinAllowLocalNetworking = true;
   __structuredAttrs = true;
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ipcalc";
     repo = "ipcalc";
     rev = finalAttrs.version;
-    hash = "sha256-MiXdqgW5yGQWY0bPYQzAfWB6KN5KjXCJCT5PB/+o3NM=";
+    hash = "sha256-PqrVfWgB1xsx/x6btkak+7rdb+r4bRydExn2n+qWOZU=";
   };
 
   postPatch = ''
