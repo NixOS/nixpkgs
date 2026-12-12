@@ -40,12 +40,16 @@ stdenv.mkDerivation (finalAttrs: {
     libadwaita
   ];
 
+  strictDeps = true;
+
   passthru = {
     updateScript = gnome.updateScript {
       packageName = "zenity";
       versionPolicy = "odd-unstable";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     mainProgram = "zenity";
