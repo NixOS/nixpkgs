@@ -16,6 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-SM1cJYNnZlGl3eWaYd8DlPrV4AL9nck1tjdOn0CHVUw=";
   };
 
+  postPatch = ''
+    # Host ncursesw6-config, which is not on PATH with strictDeps
+    substituteInPlace Makefile \
+      --replace-fail "ncursesw6-config" "${lib.getExe' (lib.getDev ncurses) "ncursesw6-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ ncurses ];
 
   makeFlags = [
