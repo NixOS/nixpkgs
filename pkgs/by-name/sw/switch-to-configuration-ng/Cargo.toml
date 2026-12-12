@@ -20,6 +20,7 @@ log = "0.4.21"
 nix = { version = "0.31.1", features = ["fs", "signal"] }
 regex = "1.12.3"
 rust-ini = { version = "0.21.3", features = ["inline-comment"] }
+serde_json = "1.0.157"
 syslog = "7.0.0"
 
 [build-dependencies]
