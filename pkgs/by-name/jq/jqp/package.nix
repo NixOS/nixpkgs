@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "jqp";
-  version = "0.8.0";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "noahgorstein";
     repo = "jqp";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-pCWvmX6VvcKlPoMkVGfVkPTOx+sE+v2ey39/jOhgtsg=";
+    sha256 = "sha256-UUqwd3K2yzKIgjsWI8/jz9ZXWkTiBebTyR199h4NLMY=";
   };
 
-  vendorHash = "sha256-FBAf+np/8Zy+p1mPyP1O8md2sAkkeiFu60UYtkszG8g=";
+  vendorHash = "sha256-xBabPXz2rp30RV5VdgPKauay0P2wxDesGkedyYbNy7U=";
 
   subPackages = [ "." ];
 
