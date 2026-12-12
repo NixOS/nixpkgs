@@ -4,6 +4,7 @@
   runCommand,
   patchelf,
   fetchFromGitHub,
+  fetchpatch,
   rustPlatform,
   makeBinaryWrapper,
   pkg-config,
@@ -57,7 +58,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   checkFeatures = [ "test" ];
 
-  patches = lib.optionals stdenv.hostPlatform.isLinux [
+  patches = [
+    # fix tests with cargo 1.100's build dir layout v2
+    # remove in 1.29.4
+    (fetchpatch {
+      name = "build-dir-layout-v2.patch";
+      url = "https://github.com/rust-lang/rustup/commit/d1d8be200f5639cc8a79067b2d53f5285c6483e7.patch";
+      hash = "sha256-F+1v7X6Qy7gYaraS/ScobkbExbSsPCRCi7j3zb7Q1ng=";
+    })
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     (runCommand "0001-dynamically-patchelf-binaries.patch"
       {
         CC = stdenv.cc;
