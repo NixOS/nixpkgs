@@ -138,6 +138,14 @@ in
               };
             };
 
+            automountNoauto.configuration = {
+              virtualisation.fileSystems."/testauto" = {
+                device = "tmpfs";
+                fsType = "tmpfs";
+                options = [ "noauto" ];
+              };
+            };
+
             swap.configuration.swapDevices = lib.mkVMOverride [
               {
                 device = "/swapfile";
@@ -1100,6 +1108,16 @@ in
           assert_lacks(out, "stopping the following units:")
           assert_lacks(out, "\nrestarting the following units:")
           assert_lacks(out, "\nstarting the following units:")
+          assert_contains(out, "the following new units were started: testauto.automount\n")
+          # turn the automount into a noauto mount
+          out = switch_to_specialisation("${machine}", "automountNoauto")
+          assert_contains(out, "stopping the following units: testauto.automount\n")
+          assert_lacks(out, "reloading the following units:")
+          assert_lacks(out, "\nrestarting the following units:")
+          assert_lacks(out, "\nstarting the following units:")
+          assert_lacks(out, "the following new units were started:")
+          # and back into an automount
+          out = switch_to_specialisation("${machine}", "automount")
           assert_contains(out, "the following new units were started: testauto.automount\n")
           # remove the automount
           out = switch_to_specialisation("${machine}", "")
