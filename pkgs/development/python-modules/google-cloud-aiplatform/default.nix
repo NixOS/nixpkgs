@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   aiohttp,
   buildPythonPackage,
   cloudpickle,
@@ -165,6 +166,10 @@ buildPythonPackage (finalAttrs: {
     # PIL (Pillow) not available as a check dep
     "test_partstype_prompt_constructor"
     "test_partstype_prompt_assemble_contents"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Real-time sleep granularity makes the timing assertion fail
+    "test_admit"
   ];
 
   pythonImportsCheck = [ "google.cloud.aiplatform" ];
