@@ -31,6 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     versionCheckHook
   ];
   buildInputs = [ aws-lc ];
+
+  __darwinAllowLocalNetworking = true;
+
   doInstallCheck = true;
 
   checkFlags = [
