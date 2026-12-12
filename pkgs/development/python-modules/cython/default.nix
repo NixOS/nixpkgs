@@ -6,11 +6,11 @@
   ncurses,
   numpy,
   pkg-config,
-  pygame-ce,
   python,
-  sage, # Reverse dependency
+  runCommandLocal,
   setuptools,
   stdenv,
+  writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -83,7 +83,19 @@ buildPythonPackage (finalAttrs: {
     # bulk updater uses wrong tag
     skipBulkUpdate = true;
     tests = {
-      inherit pygame-ce sage;
+      # See https://github.com/cython/cython/blob/3.3.2/pyproject.toml#L15-L21
+      smoke =
+        runCommandLocal "cython-smoke-test"
+          {
+            nativeBuildInputs = [
+              finalAttrs.finalPackage
+              writableTmpDirAsHomeHook
+            ];
+          }
+          ''
+            set -eu -o pipefail
+            cython ${finalAttrs.src}/Cython/Compiler/{Visitor.py,Scanning.py,Parsing.py} -o $out
+          '';
     };
   };
 
