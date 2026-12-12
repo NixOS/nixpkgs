@@ -9,13 +9,13 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "dblab";
-  version = "0.55.2";
+  version = "0.55.3";
 
   src = fetchFromGitHub {
     owner = "danvergara";
     repo = "dblab";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-d7yz33ROUuYdLwUMo4JNUT+zSjBmRBgtiRrVJw+XoN0=";
+    hash = "sha256-V4xcwqw5bYnDC52rFWnfmmUXA2LjS7P0uhVOxBRsOYY=";
   };
 
   vendorHash = "sha256-7hVOl14LB2kZYoog82ZpKrd3/3fW0rzdtr53NlwnTjQ=";

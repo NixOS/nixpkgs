@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   m4,
   acl,
   libcap,
@@ -16,9 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qihDj0WO8/MUt58gKdsnZ52uHV/+FWm23ld0JRGRXoE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ m4 ];
 
-  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+  buildInputs = [
+    bashNonInteractive # Shebangs of cdda2mp3 and cdda2ogg
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     acl
     libcap
   ];

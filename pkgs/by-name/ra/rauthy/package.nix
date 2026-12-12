@@ -19,13 +19,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rauthy";
-  version = "0.38.0";
+  version = "0.38.2";
 
   src = fetchFromGitHub {
     owner = "sebadob";
     repo = "rauthy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dgrr5kQb7cnvn1udOb+x23Cxt87Ci9edm3hli+mkvyo=";
+    hash = "sha256-tLIMasWYufv8k4xCct0I2Gsa+hQZZKrGHfcKqxSITDQ=";
   };
 
   nativeBuildInputs = [
@@ -49,10 +49,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/frontend";
-    hash = "sha256-nPGCXSOFe0lMYBxHTKTy+3RI7Klbo//vdRVbET6QU/A=";
+    hash = "sha256-WbZRLzf/Z53dY9BlY4GMLF+O5KNPQsf34XVlxZOEQ1Q=";
   };
 
-  cargoHash = "sha256-T+VIcAlU0Udb24kr9YOmAYuouEbZkW9H5wV6D232tiA=";
+  cargoHash = "sha256-kGvofa7AW7dM2yEr5j62U71wVINkMjsyhpIwhjFbVZ8=";
 
   # Fetch the FIDO MDS blob from archive.org as it's otherwise unversioned and heavily ratelimited.
   fidoMdsBlob = fetchurl {

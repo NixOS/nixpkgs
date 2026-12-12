@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.25.907";
+  version = "2.25.910";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-lTFZu6JCMCiaBpl3qXxPiLIYeHzcJoyTKIatIzq74OU=";
+    hash = "sha256-VBrnwXnvC2aEjF/m0UAm0oLapP+q3YN1CC32lo5FiF8=";
   };
 
   postPatch = ''

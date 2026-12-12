@@ -4,7 +4,6 @@
   callPackage,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python314Packages,
   replaceVars,
@@ -142,7 +141,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.11.3";
+  hassVersion = "2026.12.2";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -163,13 +162,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-IhQ9dUWwVinkgikWaEDBx23nQ5BNqxwE5g9hPOCPmP0=";
+    hash = "sha256-UjdTBNb6KIELFHvDXJpu2EZuXNJU+Q3036s6MO2KBGM=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-i0NxchIdSJGelIfy+5Gnjk4EZvLlL2jgqYou5yocVdE=";
+    hash = "sha256-njEyEe2n9sUbglUNEyoiVW3rQQ23y55XJ6c2Kijf5Rc=";
   };
 
   build-system = with python3Packages; [
@@ -211,23 +210,6 @@ python3Packages.buildPythonApplication rec {
 
     (replaceVars ./patches/coreutils-path.patch {
       echo = lib.getExe' coreutils "echo";
-    })
-
-    (fetchpatch {
-      name = "aiobotocore-3.10-compat.patch";
-      url = "https://github.com/home-assistant/core/commit/6d28a711aff72057de63bb1094cc8edea5cf5057.patch";
-      hash = "sha256-J23tSnOxIvjaMq4UoVnHo1q/AeJwXJpjpp5PAYq/nqo=";
-    })
-
-    (fetchpatch {
-      name = "anthropic-translation-entry_name.patch";
-      url = "https://github.com/home-assistant/core/commit/267390cae8efbe587312e092b8eb755634c72743.patch";
-      hash = "sha256-a5BLoiIvlfHXFyPlGeouDLpmfzcY7j5HcJ6NZ/Lg9bA=";
-    })
-    (fetchpatch {
-      name = "lamarzocco-translation_name.patch";
-      url = "https://github.com/home-assistant/core/commit/adfc64b934f9bc206134abc84bea40c683185365.patch";
-      hash = "sha256-DogsbOmzvJnVD+ewcwr0ZmP4+RWujMWtcT4fFPaICYo=";
     })
   ];
 
@@ -279,6 +261,8 @@ python3Packages.buildPythonApplication rec {
     infrared-protocols
     jinja2
     lru-dict
+    meteorjson
+    meteorjson-orjson
     mutagen
     orjson
     packaging

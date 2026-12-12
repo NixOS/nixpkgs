@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-ci-verify";
-  version = "2.12.0";
+  version = "3.0.0";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
     owner = "timo-reymann";
     repo = "gitlab-ci-verify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0qizXhmKAn2G6DQogfJXjmnpqJaVHT/t875/ATT01ho=";
+    hash = "sha256-7Q0yO3/MOjz/aA/fAL4B9K+2Cw5xAxuldDjarlDEhOI=";
     fetchSubmodules = true;
     leaveDotGit = true;
     postFetch = ''
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-RVliyRO9r1qz8y8a8hNIKW546ntw6wg3uRfskIzHmCU=";
+  vendorHash = "sha256-Ie/IgbFlz838KfBi7Teqy6V0Mpl8b6PnBL8GzM9juHI=";
 
   ldflags = [
     "-s"

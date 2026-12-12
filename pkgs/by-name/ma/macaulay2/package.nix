@@ -31,7 +31,7 @@
   jansson,
   libffi,
   libxml2,
-  libz,
+  zlib,
   lrs,
   mathic,
   mathicgb,
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     jansson
     libffi
     libxml2
-    libz
+    zlib
     mathic
     mathicgb
     memtailor

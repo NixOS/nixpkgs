@@ -22,7 +22,7 @@
   nix-fast-build,
   haskell,
   nix-serve-ng,
-  nixos-rebuild-ng,
+  nixos-rebuild,
   colmena,
   nix-update,
   nix-update-script,
@@ -143,7 +143,7 @@ let
             }))
           ];
 
-          nixos-rebuild-ng = nixos-rebuild-ng.override {
+          nixos-rebuild = nixos-rebuild.override {
             nix = self.lix;
           };
 

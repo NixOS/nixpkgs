@@ -1,4 +1,5 @@
 {
+  alsa-lib,
   lib,
   stdenv,
   bun,
@@ -6,6 +7,7 @@
   fetchFromGitHub,
   installShellFiles,
   libxcb,
+  libpulseaudio,
   makeBinaryWrapper,
   models-dev,
   nodejs,
@@ -15,25 +17,19 @@
   versionCheckHook,
   wayland,
   writableTmpDirAsHomeHook,
+  zstd,
 }:
 let
-  node_modules =
-    finalAttrs:
-    let
-      # opencode runs on Linux and Darwin only (see meta.platforms), but
-      # "--os=*" installs every other platform's prebuilts as well: 1.61 GiB of
-      # them on Linux (Darwin binaries plus win32/android/freebsd/aix/...) and
-      # 2.68 GiB on Darwin at 2.4.1. That is what put the 2.2.6 output over
-      # Hydra's ~4 GiB limit, which is why it reached no binary cache at all
-      # (NixOS/nixpkgs#585600). Every CPU variant is still installed, so the
-      # output stays byte-identical across architectures of one OS and the
-      # per-OS outputHash below still covers all of them; a cross build of
-      # either OS gets the target's prebuilts from --cpu="*" too.
-      installOs = if stdenv.hostPlatform.isDarwin then "darwin" else "linux";
-    in
+  fetchBunDeps =
+    {
+      pname,
+      src,
+      version,
+      hash ? lib.fakeHash,
+    }:
     stdenv.mkDerivation {
-      pname = "${finalAttrs.pname}-node_modules";
-      inherit (finalAttrs) version src;
+      pname = "${pname}-bun-deps";
+      inherit version src;
 
       __structuredAttrs = true;
       strictDeps = true;
@@ -46,6 +42,7 @@ let
       nativeBuildInputs = [
         bun
         writableTmpDirAsHomeHook
+        zstd
       ];
 
       dontConfigure = true;
@@ -53,57 +50,30 @@ let
       buildPhase = ''
         runHook preBuild
 
-        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-        bun install \
-          --cpu="*" \
-          --filter './' \
-          --filter './packages/cli' \
-          --filter './packages/desktop' \
-          --filter './packages/app' \
-          --frozen-lockfile \
-          --ignore-scripts \
-          --no-progress \
-          --os="${installOs}"
+        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)/bun-cache
+        bun pm fetch --os='*' --cpu='*' --libc='*'
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 2 -maxdepth 3 -type l -delete
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 1 -maxdepth 2 -type d -empty -delete
 
-        bun --bun ./nix/scripts/canonicalize-node-modules.ts
-        bun --bun ./nix/scripts/normalize-bun-binaries.ts
+        mkdir -p $out
+        LC_ALL=C tar \
+          --sort=name \
+          --mtime="@$SOURCE_DATE_EPOCH" \
+          --owner=0 --group=0 --numeric-owner \
+          --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime \
+          --zstd -cf $out/bun-cache.tar.zst \
+          -C "$BUN_INSTALL_CACHE_DIR" .
 
         runHook postBuild
       '';
 
-      installPhase = ''
-        runHook preInstall
-
-        mkdir -p $out
-        find . -type d -name node_modules -exec cp -R --parents {} $out \;
-
-        # electron-winstaller and @electron/windows-sign vendor Windows
-        # executables in their tarballs, so --os does not drop them. opencode
-        # targets Linux and Darwin only (see meta.platforms) and never executes
-        # them, so dropping them keeps the output reproducible on hosts whose
-        # security endpoint agents scan the store, and removes the vulnerable
-        # 7z-*.exe that will be quarantined.
-        find $out -type f -name '*.exe' -delete
-
-        runHook postInstall
-      '';
-
-      # NOTE: Required else we get errors that our fixed-output derivation references store paths
-      dontFixup = true;
-
-      outputHash =
-        if stdenv.hostPlatform.isLinux then
-          "sha256-q3pemJYjyP+n7zkOZt7jPHy5or7G4uutAvBjjD3lKw8="
-        else if stdenv.hostPlatform.isDarwin then
-          "sha256-o6JmQHo0vPUBdTmC4Fg/VdF+ao+J6Y85ynQQjxYF0a8="
-        else
-          throw "Unsupported platform";
+      outputHash = hash;
       outputHashMode = "recursive";
     };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencode";
-  version = "2.4.4";
+  version = "2.5.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -112,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "anomalyco";
     repo = "opencode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EmFXHFviCxOLNTcOCof6dlLUsSCjni2cu1Ecf21TR5g=";
+    hash = "sha256-HhubMIgxMr+1YcE5hbUoVdty13DTB0igYtnf0bSzfnc=";
   };
 
   postPatch =
@@ -129,7 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail 'import { format } from "prettier"' 'const format = (s: string) => JSON.stringify(JSON.parse(s), null, 2)'
     '';
 
-  node_modules = node_modules finalAttrs;
+  bunDeps = fetchBunDeps {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-6eGoLxuDWXzMIkQnjrVOuhZpIYGApTuR6gcFs9UKXf0=";
+  };
 
   nativeBuildInputs = [
     bun
@@ -137,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     nodejs
     writableTmpDirAsHomeHook
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook
@@ -153,7 +127,19 @@ stdenv.mkDerivation (finalAttrs: {
   configurePhase = ''
     runHook preConfigure
 
-    cp -R "$node_modules"/. .
+    export BUN_INSTALL_CACHE_DIR="$(mktemp -d)"
+    tar --zstd --no-same-owner \
+      -xf "$bunDeps/bun-cache.tar.zst" \
+      -C "$BUN_INSTALL_CACHE_DIR"
+
+    bun install \
+      --filter './' \
+      --filter './packages/app' \
+      --filter './packages/cli' \
+      --filter './packages/desktop' \
+      --offline \
+      --frozen-lockfile \
+      --ignore-scripts
     patchShebangs node_modules
     patchShebangs packages/*/node_modules
 
@@ -164,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preBuild
 
     cd ./packages/cli
-    bun --bun ./script/build.ts --single --skip-install
+    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep
     bun --bun ./script/schema.ts cli.json
     bun --bun ../schema/script/config-schema.ts config.json
 
@@ -188,6 +174,12 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeLibraryPath [
           stdenv.cc.cc
           wayland
+          # OpenTUI's audio engine enables only the ALSA and PulseAudio
+          # miniaudio backends on Linux, and both are loaded at runtime with
+          # dlopen. Without them the engine fails to initialise and every
+          # attention sound is silently dropped.
+          alsa-lib
+          libpulseaudio
           # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
           # Wayland compositor does not expose a data-control protocol
           # (e.g. GNOME/Mutter).
@@ -234,7 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script {
       extraArgs = [
         "--subpackage"
-        "node_modules"
+        "bunDeps"
       ];
     };
   };

@@ -62,27 +62,15 @@ body:
       description: |
         A reproducer that another person can run is the fastest way to get this fixed.
 
-        Please paste a `flake.nix` that triggers the bug, pinned to the Nixpkgs revision you tested, and say which command triggers it.
+        Please paste a `nix-build` command line that triggers the bug, with the pinned Nixpkgs revision.
 
-        ```nix
-        {
-          inputs.nixpkgs.url = "github:NixOS/nixpkgs/REVISION";
-
-          outputs =
-            { nixpkgs, ... }:
-            let
-              system = "x86_64-linux";
-              pkgs = nixpkgs.legacyPackages.${system};
-            in
-            {
-              packages.${system}.default = pkgs.PACKAGENAME;
-            };
-        }
+        ```bash
+        nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/REVISION.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.PACKAGENAME'
         ```
 
-        If the reproducer needs more files than `flake.nix`, link to them in **Steps to reproduce**.
+        If the Nix expression is too big for a simple command line, put it in one or more files and link to them in **Steps to reproduce**.
 
-        If this bug cannot be reduced to a flake, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
+        If this bug cannot be reduced to a Nix expression, leave this empty and make sure **Steps to reproduce** gives a reviewer everything they need to see it themselves.
       render: "nix"
     validations:
       required: false

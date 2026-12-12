@@ -1,9 +1,9 @@
 {
   # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
   gwenhywfar = {
-    version = "5.14.1";
-    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
-    releaseId = "630";
+    version = "5.14.4";
+    hash = "sha256-VbrYPnPpFEaxv7kxp9CYjZYwcmMb4/KZV6XU3Jsx4M8=";
+    releaseId = "664";
   };
 
   # https://www.aquamaniac.de/rdm/projects/libchipcard/files

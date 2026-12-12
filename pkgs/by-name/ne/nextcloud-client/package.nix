@@ -2,6 +2,7 @@
   lib,
   gitUpdater,
   fetchFromGitHub,
+  fetchpatch2,
   qt6Packages,
   stdenv,
   cmake,
@@ -24,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nextcloud-client";
-  version = "35.0.4";
+  version = "35.0.5";
 
   outputs = [
     "out"
@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nextcloud-releases";
     repo = "desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AhnFN2I/fJES84X1++U7D5uQQho/81AaxDmIoeogz40=";
+    hash = "sha256-fs3vNxlAPYbTdxBJ6ECF3le8oyMQqB/hZi1LmjljmyI=";
   };
 
   __structuredAttrs = true;
@@ -43,6 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+    # https://github.com/nextcloud/desktop/pull/11432
+    (fetchpatch2 {
+      name = "nextcloud-qt6.12.1-support.patch";
+      url = "https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.diff?full_index=1";
+      hash = "sha256-jYsh5+1kuWnPPVi0B1kOnjEGIAdiod1/shb8nFb4SB0=";
+    })
   ];
 
   postPatch = ''

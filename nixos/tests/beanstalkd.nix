@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 let
   pythonEnv = pkgs.python3.withPackages (p: [ p.beanstalkc ]);
@@ -26,7 +26,6 @@ let
 in
 {
   name = "beanstalkd";
-  meta.maintainers = [ lib.maintainers.aanderse ];
 
   nodes.machine =
     { ... }:

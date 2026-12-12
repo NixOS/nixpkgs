@@ -59,6 +59,8 @@
   vulkanSupport ? true,
   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+  # to enable private/undocumented features
+  extraDefines ? { },
 }:
 
 assert lib.assertMsg (
@@ -206,6 +208,10 @@ stdenv.mkDerivation (finalAttrs: {
       && !(x11Support || waylandSupport)
     ))
   ];
+
+  env = lib.optionalAttrs (extraDefines != { }) {
+    NIX_CFLAGS_COMPILE = toString (lib.mapAttrsToList (n: v: "-D${n}=${toString v}") extraDefines);
+  };
 
   doCheck = true;
 

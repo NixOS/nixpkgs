@@ -56,7 +56,7 @@ let
   davinci = (
     stdenv.mkDerivation rec {
       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-      version = "21.1.2";
+      version = "21.2.1";
 
       nativeBuildInputs = [
         appimageTools.appimage-exec
@@ -78,9 +78,9 @@ let
             outputHashAlgo = "sha256";
             outputHash =
               if studioVariant then
-                "sha256-65cKds8/Sf9OcLIvgoX8mDSUIv2wjq/bicgS7RdEapY="
+                "sha256-/6CFl4cybpEnJ6sCkXOZsmEXn3ccJRQZDD7O6iBo44I="
               else
-                "sha256-NBLM7UyaVEwG4801p9fXWpeKgPPaG/p1pFJZFhXQnq0=";
+                "sha256-sIL8Mb2Yemggn48zX92YbUsm1McwVWfdXK9tSgoJ5Ec=";
 
             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
 

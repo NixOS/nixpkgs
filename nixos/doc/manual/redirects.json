@@ -535,6 +535,9 @@
   "sec-mattermost-plugins-build": [
     "index.html#sec-mattermost-plugins-build"
   ],
+  "sec-mattermost-plugins-lockfile": [
+    "index.html#sec-mattermost-plugins-lockfile"
+  ],
   "sec-nixos-test-wifi": [
     "index.html#sec-nixos-test-wifi"
   ],
@@ -3079,6 +3082,9 @@
   ],
   "module-garm-providers": [
     "index.html#module-garm-providers"
+  ],
+  "module-garm-provision": [
+    "index.html#module-garm-provision"
   ],
   "module-garm-reachability": [
     "index.html#module-garm-reachability"

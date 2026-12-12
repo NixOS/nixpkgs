@@ -34,14 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
+    (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
 
   dontWrapQtApps = true;
-
-  postInstall = ''
-    rm -rf $out/data
-    rm -rf $out/obs-plugins
-  '';
 
   passthru.updateScript = nix-update-script { };
 
@@ -51,8 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       flexiondotorg
       jonhermansen
+      mistyttm
     ];
     license = lib.licenses.gpl2Plus;
-    inherit (obs-studio.meta) platforms;
+    platforms = lib.platforms.linux;
   };
 })

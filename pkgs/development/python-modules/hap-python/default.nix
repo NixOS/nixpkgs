@@ -6,7 +6,10 @@
   cryptography,
   fetchFromGitHub,
   h11,
+  ifaddr,
   orjson,
+  pylibsrtp,
+  pyopenssl,
   pyqrcode,
   pytest-asyncio,
   pytest-timeout,
@@ -18,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hap-python";
-  version = "5.0.0";
+  version = "5.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ikalchev";
     repo = "HAP-python";
-    tag = finalAttrs.version;
-    hash = "sha256-+EhxoO5X/ANGh008WE0sJeBsu8SRnuds3hXGxNWpKnk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-ZCsiTps8fjVGV4tRUIN4Ue+opB4B0mRgvmvmm1CzOHQ=";
   };
 
   build-system = [ setuptools ];
@@ -35,13 +38,21 @@ buildPythonPackage (finalAttrs: {
     cryptography
     h11
     orjson
+    pylibsrtp
     zeroconf
   ];
 
-  optional-dependencies.QRCode = [
-    base36
-    pyqrcode
-  ];
+  optional-dependencies = {
+    QRCode = [
+      base36
+      pyqrcode
+    ];
+    Talkback = [ ];
+    WebRTC = [
+      ifaddr
+      pyopenssl
+    ];
+  };
 
   nativeCheckInputs = [
     pytest-asyncio
@@ -51,11 +62,6 @@ buildPythonPackage (finalAttrs: {
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 
   pythonImportsCheck = [ "pyhap" ];
-
-  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-    # https://github.com/ikalchev/HAP-python/issues/490
-    "test_start_from_sync"
-  ];
 
   meta = {
     description = "HomeKit Accessory Protocol implementation";

@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioswitcher";
-  version = "6.7.0";
+  version = "6.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "TomerFi";
     repo = "aioswitcher";
     tag = finalAttrs.version;
-    hash = "sha256-4bKqqR/6qcSNz3LvowteUr/5ns1hb5Nm1/1VEF59gis=";
+    hash = "sha256-zt2Re0+5beD9PYHhPKgREWlPX97amhenhuIsNRO4WU0=";
   };
 
   __darwinAllowLocalNetworking = true;

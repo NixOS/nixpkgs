@@ -33,6 +33,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/humioctl completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/humio/cli";
     description = "CLI for managing and sending data to Humio";

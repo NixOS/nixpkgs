@@ -49,12 +49,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dcpomatic";
-  version = "2.18.52";
+  version = "2.18.53";
 
   src = fetchgit {
     url = "https://git.carlh.net/git/dcpomatic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cO6DDtVpjOl9yzaP1YFvfFcIP5gg5LlVXxOMtQNBgwA=";
+    hash = "sha256-G+Rtun4Yd6rXa5XACl1WU54D5RMcIBNWgTYZeiV4cTI=";
   };
 
   nativeBuildInputs = [

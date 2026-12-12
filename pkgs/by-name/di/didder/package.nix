@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ pandoc ];
 
   postBuild = ''
-    make man
+    make man DATE="January 01, 1970"
   '';
 
   postInstall = ''

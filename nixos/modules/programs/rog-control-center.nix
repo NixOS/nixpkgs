@@ -26,7 +26,7 @@ in
       pkgs.asusctl
       (lib.mkIf cfg.autoStart (
         pkgs.makeAutostartItem {
-          name = "rog-control-center";
+          name = "org.opengamingcollective.rog-control-center";
           package = pkgs.asusctl;
         }
       ))

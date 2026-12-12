@@ -129,7 +129,7 @@ update_linux() {
             hash convert \
             --hash-algo sha256 \
             --to sri \
-            "$(nix-prefetch-url "$download_url" 2>/dev/null)"
+            "$(nix-prefetch-url "$download_url")"
     )"
 
     sed -i \
@@ -169,7 +169,7 @@ update_darwin() {
             hash convert \
             --hash-algo sha256 \
             --to sri \
-            "$(nix-prefetch-url "$url" 2>/dev/null)"
+            "$(nix-prefetch-url "$url")"
     )"
 
     sed -i \
@@ -185,6 +185,22 @@ update_darwin() {
         "$DEFAULT_NIX"
 
     echo "[Nix] Darwin microsoft-edge: $current_version -> $version with hash $new_hash"
+}
+
+# The driver archives can be published later than the browser
+check_msedgedriver() {
+    local version="$1"
+    local driver_arch
+    local url
+
+    for driver_arch in mac64_m1 mac64 linux64; do
+        url="https://msedgedriver.microsoft.com/${version}/edgedriver_${driver_arch}.zip"
+
+        if ! curl --silent --show-error --fail --head --output /dev/null "$url"; then
+            echo "msedgedriver ${version} is not available yet: $url" >&2
+            exit 1
+        fi
+    done
 }
 
 update_msedgedriver() {
@@ -227,7 +243,7 @@ update_msedgedriver() {
                 hash convert \
                 --hash-algo sha256 \
                 --to sri \
-                "$(nix-prefetch-url --unpack "$url" 2>/dev/null)"
+                "$(nix-prefetch-url --unpack "$url")"
         )"
 
         hashes["$driver_arch"]="$new_hash"
@@ -248,11 +264,12 @@ update_msedgedriver() {
     echo "[Nix] msedgedriver: $current_version -> $version"
 }
 
-update_linux
-update_darwin
-
 # Linux is the canonical platform for the shared msedgedriver version
 linux_version_info="$(get_linux_version_info)"
 read -r linux_version _ _ <<< "$linux_version_info"
 
+check_msedgedriver "$linux_version"
+
+update_linux
+update_darwin
 update_msedgedriver "$linux_version"

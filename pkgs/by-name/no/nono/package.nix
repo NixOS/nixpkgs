@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nono";
-  version = "0.82.0";
+  version = "0.83.0";
 
   __darwinAllowLocalNetworking = true; # required for tests
 
@@ -25,9 +25,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "nolabs-ai";
     repo = "nono";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ilU6U1CPLda1vLNqX48jek31Ql53s7CHEbuVcmD9Rd4=";
+    hash = "sha256-YSCMlB8Nnas+yk7hNN7FOs/yy3BCAR1jlV2y6yvyZT4=";
   };
-  cargoHash = "sha256-7JQfdy1d4fUi5T10/5NY/LwyT2bpiyyTqBEuGTBEWPs=";
+  cargoHash = "sha256-2qkodJHG7quyeenznJ95az9ieDzrJ8VHXwycNfQbFjE=";
 
   nativeBuildInputs = [
     pkg-config

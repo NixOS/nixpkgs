@@ -1624,6 +1624,10 @@ with haskellLib;
   # Patch from https://github.com/gtk2hs/gtk2hs/pull/349
   glib = appendPatches [ ./patches/glib-support-rts-at-least-9.12.3-and-9.14.patch ] super.glib;
 
+  # Too strict upper bound on optparse-applicative (<0.19)
+  # https://github.com/Gabriella439/bench/pull/55
+  bench = doJailbreak super.bench;
+
   # Too strict upper bound on tasty-hedgehog (<1.5)
   # https://github.com/typeclasses/ascii-predicates/pull/1
   ascii-predicates = doJailbreak super.ascii-predicates;

@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lifx-emulator-core";
-  version = "3.15.0";
+  version = "3.15.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Djelibeybi";
     repo = "lifx-emulator";
     tag = "core-v${finalAttrs.version}";
-    hash = "sha256-hAVFssX6rTTW99C0v/C3WBOZq5xkhAq0MEGIZwwH4bk=";
+    hash = "sha256-tmBFtsfK0nwFkogvylyHSAyROp88E3MokMdUwWhBhZ4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/lifx-emulator-core";

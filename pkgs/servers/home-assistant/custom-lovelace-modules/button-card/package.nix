@@ -10,18 +10,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "button-card";
-  version = "7.1.0-dev.2";
+  version = "7.1.1";
 
   src = fetchFromGitHub {
     owner = "custom-cards";
     repo = "button-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qq45D/rsYG3uNCLFW4qZbGMbYQHhqan4evkCf7LSTio=";
+    hash = "sha256-EvUCMuZY0Cae5UWu40kgNYbggtuanA4g2p/oUrzK6es=";
   };
 
   offlineCache = fetchYarnDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-di+vFgqbtBDRbevvFLcbUrraTfzgesKIsA08Hp0owcc=";
+    hash = "sha256-A5/8au3Olb1QJpc5JhXiCAshAROWpbM2mEup/UZMhHw=";
   };
 
   nativeBuildInputs = [

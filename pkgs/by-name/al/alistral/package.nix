@@ -15,16 +15,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "alistral";
-  version = "0.6.10";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "RustyNova016";
     repo = "Alistral";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G/DC2JtdnElm1iQf2TLWroej8eNsRAb9ZoeDYrEMdJg=";
+    hash = "sha256-ttvcZCicR4qa9RBQimTMKXYjc4ULhtmgJR9g18VlW9I=";
   };
 
-  cargoHash = "sha256-77NF6t1WMHi7wtbJf1NjyYoj4amXh69/AJvFT/aEsQY=";
+  cargoHash = "sha256-yjvEhbDm19qSsHUotvYRx5cw2nmpZTusOc4vO8hBjEo=";
 
   buildNoDefaultFeatures = true;
   # Would be cleaner with an "--all-features" option

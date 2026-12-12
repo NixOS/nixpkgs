@@ -1,0 +1,14 @@
+diff --git i/external/CMakeLists.txt w/external/CMakeLists.txt
+index 7f34458..3ab9931 100644
+--- i/external/CMakeLists.txt
++++ w/external/CMakeLists.txt
+@@ -1,8 +1,4 @@
+-include(FetchContent)
+-FetchContent_Declare(pocketfft
+-    URL https://codeload.github.com/mreineck/pocketfft/tar.gz/4d865cba24359b05b37da4e75aee24498c3b78e7
+-    URL_HASH SHA256=db236e44b1020dd0b415e5040ce10d8be604fefb7ce83ec0b32bc0f78975aa2f)
+-FetchContent_MakeAvailable(pocketfft)
++set(pocketfft_SOURCE_DIR ${CMAKE_SOURCE_DIR}/external/pocketfft)
+ add_library(hobbits-pocketfft INTERFACE)
+ add_library(PocketFFT::PocketFFT ALIAS hobbits-pocketfft)
+ target_include_directories(hobbits-pocketfft SYSTEM INTERFACE "${pocketfft_SOURCE_DIR}")

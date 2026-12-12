@@ -8,6 +8,7 @@
   zlib,
   dotnetCorePackages,
   lib,
+  nix-update-script,
 }:
 let
   version = "3.1.0";
@@ -45,6 +46,10 @@ buildDotnetModule {
     "--property:OpenApiGenerateDocuments=false"
   ];
   executables = [ "sockseek" ];
+
+  passthru = {
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Advanced download tool for Soulseek, soon a client";

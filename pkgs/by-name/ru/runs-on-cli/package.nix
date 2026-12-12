@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "runs-on-cli";
-  version = "3.7.0";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     owner = "runs-on";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yDp191Jm0VVSypQunraPkt+DT6eNZmDk1+1iz2kkguI=";
+    hash = "sha256-K93WLzpniAD/YBd4R/hcPcFfoy1IS3ffrttmdDygZzM=";
   };
 
   __structuredAttrs = true;
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
     sed -i -E 's/^(go [0-9]+\.[0-9]+)\.[0-9]+$/\1/' go.mod
   '';
 
-  vendorHash = "sha256-8S/peKk4MjBAWz+S24Y/2hXTjQXt2c0hxfG2FOK0iXQ=";
+  vendorHash = "sha256-UzuBmzRHFDDC97VE5NmbKaQMPGzm296rrffmKPOAduk=";
 
   # Test spins up an httptest server, which needs a loopback bind
   __darwinAllowLocalNetworking = true;

@@ -121,9 +121,12 @@ stdenv.mkDerivation (finalAttrs: {
 
       # Sync its bundled plugins at startup like the read-only Windows runtime, from a writable copy.
       replaceInBundle 1 '.resolve()))return()=>void 0;' '.resolve())&&!1)return()=>void 0;'
-      replaceInBundle 1 '"framework"===(0,' '!0||"framework"===(0,'
-      replaceInBundle -E 1 '\.rename\(([A-Za-z0-9_$]+),([A-Za-z0-9_$]+)\),\2\}finally\{' \
-        '.rename(\1,\2),require("node:child_process").execFileSync("${lib.getExe' coreutils "chmod"}",["-R","u+w",\2]),\2}finally{'
+      replaceInBundle -E 1 '(sync_plugins",await [A-Za-z0-9_$]+\([^,]+,[^,]+,)"framework"===' '\1!0||"framework"==='
+      replaceInBundle -E 1 '\.rename\(([A-Za-z0-9_$]+),([A-Za-z0-9_$]+)\);return ([A-Za-z0-9_$]+)\.throwIfAborted\(\),\2\}catch' \
+        '.rename(\1,\2),require("node:child_process").execFileSync("${lib.getExe' coreutils "chmod"}",["-R","u+w",\2]);return \3.throwIfAborted(),\2}catch'
+      # Match codex's dirs::cache_dir() lookup so custom XDG_CACHE_HOME does not fail reserved-marketplace validation.
+      replaceInBundle -E 1 'cacheRoot:([A-Za-z0-9_$]+)\(\)\.join\(([A-Za-z0-9_$]+\(\)\.homedir\(\)),"\.cache","codex-runtimes",([A-Za-z0-9_$.]+),"plugins"\)' \
+        'cacheRoot:\1().join(\1().isAbsolute(process.env.XDG_CACHE_HOME||"")?process.env.XDG_CACHE_HOME:\1().join(\2,".cache"),"codex-runtimes",\3,"plugins")'
 
       for js in app/.vite/build/*.js; do node --check "$js"; done
     ''

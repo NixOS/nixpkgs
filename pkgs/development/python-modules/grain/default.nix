@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ZP08rQM9zUvShb2Gvz3V/lcOj2Yi3qx/JRYXF7Tvt8U=";
   };
 
+  # On case-insensitive filesystems, the bazel BUILD file prevents setuptools from creating `build/`
+  postPatch = ''
+    rm BUILD
+  '';
+
   build-system = [
     grpcio-tools
     pybind11
@@ -99,6 +104,9 @@ buildPythonPackage (finalAttrs: {
     "test_execution_summary_with_no_logging"
   ];
 
+  # profiler_test binds local ports
+  __darwinAllowLocalNetworking = true;
+
   # Upstream sets these per bazel test target
   env = {
     EXPECTED_FRAMEWORK = "jax";
@@ -106,6 +114,9 @@ buildPythonPackage (finalAttrs: {
   };
 
   pytestFlags = [
+    # Otherwise, rootdir defaults to the common ancestor of the build dir and $out, and pytest may
+    # crawl /nix/store (not permitted by the darwin sandbox)
+    "--rootdir=${placeholder "out"}/${python.sitePackages}"
     "-pno:cacheprovider"
     "-opython_files=*_test.py"
     # Prevent test dirs from being prepended to sys.path: grain/_src/python/ipc/queue.py would

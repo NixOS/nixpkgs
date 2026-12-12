@@ -2,7 +2,7 @@
   lib,
   stdenv,
   rustPlatform,
-  fetchzip,
+  fetchFromGitHub,
   openssl,
   pkg-config,
   installShellFiles,
@@ -21,14 +21,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rbw";
-  version = "1.15.0";
+  version = "1.20.0";
 
-  src = fetchzip {
-    url = "https://git.tozt.net/rbw/snapshot/rbw-${finalAttrs.version}.tar.gz";
-    hash = "sha256-N/s1flB+s2HwEeLsf7YlJG+5TJgP8Wu7PHNPWmVfpIo=";
+  src = fetchFromGitHub {
+    owner = "TimotheFCN";
+    repo = "rbw-ng";
+    rev = finalAttrs.version;
+    hash = "sha256-q2ackTZ+YGkiH3DIAHe2WSBxwYtBGCBgWSsm5pAUQiw=";
   };
 
-  cargoHash = "sha256-N4IxnAXDvD+vp3LUB9CKYM+1C5i1Flihk+Pfb2c5IWY=";
+  cargoHash = "sha256-0sTDFBICWTucpUQqWUT1G6lFL8eH+n23aY1lKjmxRAk=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -72,8 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Unofficial command line client for Bitwarden";
-    homepage = "https://crates.io/crates/rbw";
-    changelog = "https://git.tozt.net/rbw/plain/CHANGELOG.md?id=${finalAttrs.version}";
+    homepage = "https://github.com/TimotheFCN/rbw-ng";
+    changelog = "https://github.com/TimotheFCN/rbw-ng/blob/${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       albakham

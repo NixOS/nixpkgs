@@ -264,6 +264,7 @@
               - nixos/tests/kernel-generic/**/*
               - pkgs/build-support/kernel/**/*
               - pkgs/os-specific/linux/kernel/**/*
+              - pkgs/os-specific/linux/kmod/**/*
               - pkgs/top-level/linux-kernels.nix
 
 "6.topic: lib":

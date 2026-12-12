@@ -14,19 +14,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "multi-demangle";
-  version = "2.1.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AppThreat";
     repo = "multi-demangle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zzTgBfOR+GblrRNmTKgFMcY/rT4Dds5aszXblEhc428=";
+    hash = "sha256-96KCPD796iXp+OZVW8DM7Twf0AibLfKMO6Tf4jC46e8=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-YTNsnrb6ev9mWE8WcSRZa1337ex2hjzm4QkJPdV3NPQ=";
+    hash = "sha256-c/pFyeAZmmB4RaK3zs9AqMnQdQuoa7iy5AGT4U/HT7M=";
   };
 
   build-system = [

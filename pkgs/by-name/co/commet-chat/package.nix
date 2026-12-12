@@ -125,7 +125,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
   ];
 
   preBuild = ''
-    export flutterBuildFlags="$flutterBuildFlags --dart-define=GIT_HASH=$(cat ../GIT_HASH)"
+    flutterBuildFlags+=("--dart-define=GIT_HASH=$(cat ../GIT_HASH)")
 
     packageRun intl_utils -e generate
     dart run --packages=.dart_tool/package_config.json scripts/codegen.dart

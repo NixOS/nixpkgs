@@ -22,7 +22,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-  version = "1.2.2";
+  version = "1.2.4";
 
   __structuredAttrs = true;
 
@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "stalwartlabs";
     repo = "stalwart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FVIOEftgj4lLESkYRrcEqFTkPUZAgGU8jD8D6itPFZg=";
+    hash = "sha256-bppWkXSE4sbDEcv5iOP/MJfov0PP3QLcKF+wxk1sf0c=";
   };
 
-  cargoHash = "sha256-OtyYiYoRRyxQ1zuWei0ELlaprg+QfQtEUGEB9tcKhqo=";
+  cargoHash = "sha256-gLD4CWx53wsktQVZ9eZ1S8XeW9CwDSXWvRkbO9J+Kck=";
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
@@ -87,7 +87,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "-p"
     "stalwart"
   ];
-  cargoTestFlags = finalAttrs.cargoBuildFlags;
 
   # Since 0.16.27 -> 1.0.0, tests have been deleted from upstream and only accessible in a private repository [1].
   # Therefore, removing all code related to setting up test infra to clean up module, and disable doCheck.

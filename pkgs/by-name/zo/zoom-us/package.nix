@@ -12,33 +12,14 @@
   # Support pulseaudio by default
   pulseaudioSupport ? true,
 
-  # Whether to support XDG portals at all
-  xdgDesktopPortalSupport ? (
-    plasma6XdgDesktopPortalSupport
-    || lxqtXdgDesktopPortalSupport
-    || gnomeXdgDesktopPortalSupport
-    || hyprlandXdgDesktopPortalSupport
-    || wlrXdgDesktopPortalSupport
-    || xappXdgDesktopPortalSupport
-  ),
-
-  # This is Plasma 6 (KDE) XDG portal support
-  plasma6XdgDesktopPortalSupport ? false,
-
-  # This is LXQT XDG portal support
-  lxqtXdgDesktopPortalSupport ? false,
-
-  # This is GNOME XDG portal support
-  gnomeXdgDesktopPortalSupport ? false,
-
-  # This is Hyprland XDG portal support
-  hyprlandXdgDesktopPortalSupport ? false,
-
-  # This is `wlroots` XDG portal support
-  wlrXdgDesktopPortalSupport ? false,
-
-  # This is Xapp XDG portal support, used for GTK and various Cinnamon/MATE/Xfce4 infrastructure.
-  xappXdgDesktopPortalSupport ? false,
+  # Deprecated in favor of `targetPkgs`.
+  xdgDesktopPortalSupport ? null,
+  plasma6XdgDesktopPortalSupport ? null,
+  lxqtXdgDesktopPortalSupport ? null,
+  gnomeXdgDesktopPortalSupport ? null,
+  hyprlandXdgDesktopPortalSupport ? null,
+  wlrXdgDesktopPortalSupport ? null,
+  xappXdgDesktopPortalSupport ? null,
 
   # This function can be overridden to add in extra packages
   targetPkgs ? pkgs: [ ],
@@ -46,10 +27,49 @@
   # This list can be overridden to add in extra packages
   # that are independent of the underlying package attrset
   targetPkgsFixed ? [ ],
-}:
+}@args:
 
 let
   inherit (stdenv.hostPlatform) system;
+
+  desktopPortals = {
+    gnomeXdgDesktopPortalSupport = [
+      "xdg-desktop-portal-gnome"
+      "xdg-desktop-portal-gtk"
+    ];
+    hyprlandXdgDesktopPortalSupport = [ "xdg-desktop-portal-hyprland" ];
+    lxqtXdgDesktopPortalSupport = [ "lxqt.xdg-desktop-portal-lxqt" ];
+    plasma6XdgDesktopPortalSupport = [ "kdePackages.xdg-desktop-portal-kde" ];
+    wlrXdgDesktopPortalSupport = [ "xdg-desktop-portal-wlr" ];
+    xappXdgDesktopPortalSupport = [ "xdg-desktop-portal-xapp" ];
+  };
+
+  usedPortalArgs = lib.intersectAttrs (desktopPortals // { xdgDesktopPortalSupport = null; }) args;
+
+  enabledPortalArgs = lib.filterAttrs (_: enabled: enabled == true) usedPortalArgs;
+
+  enabledDesktopPortals = lib.concatLists (
+    lib.attrValues (lib.intersectAttrs enabledPortalArgs desktopPortals)
+  );
+
+  # Keeps the old default of `xdgDesktopPortalSupport`.
+  enabledPortals =
+    lib.optional (
+      if xdgDesktopPortalSupport != null then xdgDesktopPortalSupport else enabledDesktopPortals != [ ]
+    ) "xdg-desktop-portal"
+    ++ enabledDesktopPortals;
+
+  warnAboutPortalArgs =
+    let
+      names = lib.concatStringsSep ", " (lib.attrNames usedPortalArgs);
+      portals = lib.concatMapStringsSep " " (portal: "pkgs.${portal}") enabledPortals;
+    in
+    lib.warnIf (usedPortalArgs != { }) (
+      if enabledPortals == [ ] then
+        "zoom-us: drop ${names}, which will be removed in 27.11"
+      else
+        "zoom-us: replace ${names}, which will be removed in 27.11, with targetPkgs = pkgs: [ ${portals} ];"
+    );
 
   # Zoom versions are released at different times per platform and often with different versions.
   # We write them on three lines like this (rather than using {}) so that the updater script can
@@ -130,7 +150,7 @@ let
     dontPatchELF = true;
 
     passthru.updateScript = ./update.sh;
-    passthru.tests.nixos-module = nixosTests.zoom-us;
+    passthru.tests = nixosTests.zoom-us;
 
     meta = {
       homepage = "https://zoom.us/";
@@ -138,7 +158,7 @@ let
       description = "zoom.us video conferencing application";
       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
       license = lib.licenses.unfree;
-      platforms = builtins.attrNames srcs;
+      platforms = lib.attrNames srcs;
       maintainers = with lib.maintainers; [
         philiptaron
         ryan4yin
@@ -208,16 +228,9 @@ let
       pkgs.libpulseaudio
       pkgs.pulseaudio
     ]
-    ++ lib.optional xdgDesktopPortalSupport pkgs.xdg-desktop-portal
-    ++ lib.optional plasma6XdgDesktopPortalSupport pkgs.kdePackages.xdg-desktop-portal-kde
-    ++ lib.optional lxqtXdgDesktopPortalSupport pkgs.lxqt.xdg-desktop-portal-lxqt
-    ++ lib.optionals gnomeXdgDesktopPortalSupport [
-      pkgs.xdg-desktop-portal-gnome
-      pkgs.xdg-desktop-portal-gtk
-    ]
-    ++ lib.optional hyprlandXdgDesktopPortalSupport pkgs.xdg-desktop-portal-hyprland
-    ++ lib.optional wlrXdgDesktopPortalSupport pkgs.xdg-desktop-portal-wlr
-    ++ lib.optional xappXdgDesktopPortalSupport pkgs.xdg-desktop-portal-xapp
+    ++ warnAboutPortalArgs (
+      map (portal: lib.getAttrFromPath (lib.splitString "." portal) pkgs) enabledPortals
+    )
     ++ targetPkgs pkgs
     ++ targetPkgsFixed;
 

@@ -11,6 +11,8 @@ let
     pname = "v2ray-geoip";
     version = "202501190004";
 
+    __structuredAttrs = true;
+
     src = fetchFromGitHub {
       owner = "v2fly";
       repo = "geoip";
@@ -32,6 +34,9 @@ in
 stdenvNoCC.mkDerivation {
   inherit (generator) pname src;
   inherit (dbip-country-lite) version;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ generator ];
 

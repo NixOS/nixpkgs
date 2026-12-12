@@ -11,6 +11,6 @@ index 717bc39..0f354cf 100644
 -			} catch (e) {
 -				log.error(`failed to delete env file (${t})`, e.toString());
 -			}
- 			return log.info(`Env vars loaded from file. (${t}) `), { url: e, id: n };
- 		} catch (e) {
- 			log.error("failed to read from env file", e.toString());
+ 			return (
+ 				log.info(`Env vars loaded from file. (${t}) `), { url: e, id: n };
+ 			)

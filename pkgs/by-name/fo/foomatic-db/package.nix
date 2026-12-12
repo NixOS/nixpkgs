@@ -15,15 +15,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "foomatic-db";
-  version = "0-unstable-2026-09-04";
+  version = "0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     # there is also a daily snapshot at the `downloadPage`,
     # but it gets deleted quickly and would provoke 404 errors
     owner = "OpenPrinting";
     repo = "foomatic-db";
-    rev = "76dd1e31354c189b2edd9ae8201285d622c89395";
-    hash = "sha256-rTowiKV4alVAw9qrqSARVL2Fl+soIzhwQYlANiRXI74=";
+    rev = "3029033f170819f788e06c4eb063fa67930f776b";
+    hash = "sha256-BFz6PPafa6Ot6A8xr36NG4qCmrZ0WjbJCxHQVAsuqEA=";
   };
 
   strictDeps = true;

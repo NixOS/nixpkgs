@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://download.netsurf-browser.org/libs/releases/buildsystem-${finalAttrs.version}.tar.gz";
     hash = "sha256-PT451WnkRnfEsXkSm95hTGV5jis+YlMWAjnR/W6uTXk=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of citools/jenkins-build.sh
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "PREFIX=$(out)"

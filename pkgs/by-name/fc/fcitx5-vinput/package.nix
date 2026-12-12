@@ -12,10 +12,7 @@
   systemdLibs,
   curl,
   libarchive,
-  openssl,
-  pipewire,
-  cli11,
-  nlohmann_json,
+  libpulseaudio,
   clang,
   mold,
   onnxruntime,
@@ -28,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-vinput" + lib.optionalString (!enableLocalAsr) "-lite";
-  version = "2.4.2";
+  version = "2.5.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -37,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fcitx5-vinput";
     repo = "fcitx5-vinput";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jZxyxDEUYuGDh7c27yiGYn6BW0KzfgwX+HW9nXmvCoo=";
+    hash = "sha256-T1DI9WXTWJ8pNbCa1JHbLyvbpt4oqaGtDb48cBsq89U=";
   };
 
   nativeBuildInputs = [
@@ -57,11 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     systemdLibs
     curl
     libarchive
-    openssl
-    pipewire
+    libpulseaudio
     qt6.qtbase
-    cli11
-    nlohmann_json
   ]
   ++ lib.optionals enableLocalAsr [
     onnxruntime
@@ -74,8 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     # that directory. "system" links against the store copies instead and installs nothing.
     (lib.cmakeFeature "VINPUT_RUNTIME_MODE" "system")
     (lib.cmakeBool "VINPUT_ENABLE_LOCAL_ASR" enableLocalAsr)
-    (lib.cmakeBool "VINPUT_FETCH_CLI11" false)
-    (lib.cmakeBool "VINPUT_FETCH_NLOHMANN_JSON" false)
     (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
     (lib.cmakeFeature "CMAKE_C_COMPILER" "clang")
     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "clang++")

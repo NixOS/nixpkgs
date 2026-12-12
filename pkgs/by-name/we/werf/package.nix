@@ -10,18 +10,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "werf";
-  version = "3.12.2";
+  version = "3.14.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "werf";
     repo = "werf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rcBfXiLF4TY3x07beLEzaujw8HFSs4L/3JaXTXZac+s=";
+    hash = "sha256-wWBaLg7HcGSB7mSGf4JdrIb17MNh2RYkoFHY3iG4dF4=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-YiH2bvMg1IF4xWj7WZKVO0md2oLsS+EuZmqZ9GJDWUs=";
+  vendorHash = "sha256-Krw4efReYCZAF4nOtogtkcyaVr5IRLDSjLRnSpmK43I=";
 
   strictDeps = true;
   nativeBuildInputs = [ installShellFiles ];
@@ -74,7 +74,12 @@ buildGoModule (finalAttrs: {
     done
   '';
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--use-github-releases"
+      "--version-regex=v(3\\.\\d+\\.\\d+)"
+    ];
+  };
 
   meta = {
     description = "GitOps delivery tool";

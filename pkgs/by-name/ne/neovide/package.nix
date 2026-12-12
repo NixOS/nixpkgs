@@ -30,16 +30,16 @@
 
 rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
   pname = "neovide";
-  version = "0.17.3";
+  version = "0.17.7";
 
   src = fetchFromGitHub {
     owner = "neovide";
     repo = "neovide";
     tag = finalAttrs.version;
-    hash = "sha256-F2Z3NsbEaDyfIH27XsI62AgYKsySJUgcx4wtSP0RCKw=";
+    hash = "sha256-FUVwCja8XZlkt9YrDsWzWv48dIJFfYyk6YxlCoBvS8s=";
   };
 
-  cargoHash = "sha256-AplCrgM4iVZr/7rsy425weroxywgptl5nIFr6zS39vk=";
+  cargoHash = "sha256-SJ7CFUMZSpXj1j1wjwQDI6Qrzr6Yw5eMIZkvasZibu4=";
 
   env = {
     SKIA_SOURCE_DIR =
@@ -48,8 +48,8 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
           owner = "rust-skia";
           repo = "skia";
           # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
-          tag = "m156.5";
-          hash = "sha256-ahqSduR4sCkcEmoo++PpxfcH0SZH4o6k/n8ZZmB1aA0=";
+          tag = "m158.4";
+          hash = "sha256-kVjgrO1FbJScLVgNIvKsSWVq5PAPjTaIf039lofE/7U=";
         };
         # The externals for skia are taken from skia/DEPS
         externals = linkFarm "skia-externals" (
@@ -126,6 +126,14 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
       install -m444 -Dt $out/share/icons/hicolor/scalable/apps assets/neovide.svg
       install -m444 -Dt $out/share/applications assets/neovide.desktop
     '';
+
+  checkFlags = [
+    # https://github.com/NixOS/nixpkgs/issues/600285
+    "--skip=failed_restart_clears_exitreason_on_surviving_server"
+  ];
+
+  # bridge::session tests bind a local TCP listener on 127.0.0.1:0
+  __darwinAllowLocalNetworking = true;
 
   disallowedReferences = [ finalAttrs.env.SKIA_SOURCE_DIR ];
 

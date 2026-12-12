@@ -48,6 +48,31 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-I3zy0FpOV38S0ZdmIT2FKEMTkfzcAuVmzP7MZ5HILdE=";
   };
 
+  # attn-gym 0.0.21 renamed its cudnn GDN/KDA backend to warpdrive
+  # https://github.com/meta-pytorch/attention-gym/pull/871
+  postPatch = ''
+    substituteInPlace torchtitan/models/common/attn_gym.py \
+      --replace-fail \
+        "impl.cudnn" \
+        "impl.warpdrive" \
+      --replace-fail \
+        "ChunkGdnCudnnPacked" \
+        "ChunkGdnWarpdrivePacked" \
+      --replace-fail \
+        "ChunkKdaCudnn" \
+        "ChunkKdaWarpdrive"
+
+    substituteInPlace torchtitan/models/common/attention/gdn.py \
+      --replace-fail \
+        "ChunkGdnCudnnPacked" \
+        "ChunkGdnWarpdrivePacked"
+
+    substituteInPlace torchtitan/models/common/attention/kda.py \
+      --replace-fail \
+        "ChunkKdaCudnn" \
+        "ChunkKdaWarpdrive"
+  '';
+
   build-system = [
     setuptools
   ];
@@ -114,6 +139,12 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # torch._inductor.exc.InductorError: LoweringException: NotImplementedError: torch.compile on current platform is not supported for CPU.
     "test_lora_forward"
+    "TestQwen35MRoPEPositions"
+
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test_compute_logprobs_entropy_with_masked_logits"
+    "test_export_dtype_is_applied_without_losing_the_ema"
+    "test_upcast_queries_and_keys_use_value_dtype"
   ];
 
   disabledTestPaths = [

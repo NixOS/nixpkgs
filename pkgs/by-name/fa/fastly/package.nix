@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "fastly";
-  version = "17.2.0";
+  version = "18.0.0";
 
   src = fetchFromGitHub {
     owner = "fastly";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fw4O1GhU+5ESNO9kEwWdZMV+Ho+g/NlKmKKliocyPxA=";
+    hash = "sha256-7Fq/8Zxfc3oLTAMK9/kPGiXadj1IG1GfjyQl0uFdWTM=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/fastly" ];
 
-  vendorHash = "sha256-0pY87lieJWDeeb4wo1lpU+1P+cH/wUMEh0QNVB+FpRw=";
+  vendorHash = "sha256-zSThlJRSgj43ljl/nwYl22CigK48aymuKs7Mzrk2sd0=";
 
   nativeBuildInputs = [
     installShellFiles

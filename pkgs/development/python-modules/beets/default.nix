@@ -93,6 +93,7 @@
   pytest-cov-stub,
   pytest-factoryboy,
   pytest-flask,
+  pytest-xdist,
   mock,
   py7zr,
   rarfile,
@@ -115,12 +116,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "beets";
-  version = "2.14.1";
+  version = "2.15.0";
   src = fetchFromGitHub {
     owner = "beetbox";
     repo = "beets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-elKifMiy0uYPkoIVedqpL7QSjLBKIHz5CIEylVmsTxk=";
+    hash = "sha256-HXhlgqSxJOYYCSfBBByvay8lQEDj1gdDirVR0f0P4Pw=";
   };
   pyproject = true;
 
@@ -191,6 +192,7 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-factoryboy
     pytest-flask
+    pytest-xdist
     mock
     py7zr
     rarfile
@@ -202,6 +204,11 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ finalAttrs.finalPackage.passthru.plugins.wrapperBins;
 
+  # The test suite is not safe to run in parallel, see:
+  # https://github.com/beetbox/beets/issues/7251
+  dontUsePytestXdist = true;
+  pytestFlags = [ "--numprocesses=0" ];
+
   inherit doCheck;
 
   __darwinAllowLocalNetworking = true;
@@ -212,6 +219,9 @@ buildPythonPackage (finalAttrs: {
     #   raise Empty
     #   _queue.Empty
     "test/plugins/test_bpd.py"
+    # Requires sphinx, which we don't want to add until upstream will support
+    # sphinx 9, see: https://github.com/beetbox/beets/issues/6406
+    "test/extra/test_release.py"
   ];
   disabledTests = extraDisabledTests ++ [
     # touches network

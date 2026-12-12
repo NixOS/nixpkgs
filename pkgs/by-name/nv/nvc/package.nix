@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   check,
   flex,
   pkg-config,
@@ -25,15 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-J049HgwmBG9CqQNiP8sjf4/Yyvtngx2S4cqHBnveSVY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
-    check
     flex
     pkg-config
     which
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in libexec/nvc
     libffi
     llvm
     zlib
@@ -53,7 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-vhpi"
     "--disable-lto"
+    "--with-llvm=${lib.getExe' (lib.getDev llvm) "llvm-config"}"
   ];
+
+  checkInputs = [ check ];
 
   doCheck = true;
 

@@ -29,19 +29,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioesphomeapi";
-  version = "46.27.0"; # must track the major version that home-assistant pins
+  version = "46.33.0"; # must track the major version that home-assistant pins
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "aioesphomeapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IRV6yZqP56+3JiY84BQHFsuyj+gOO9gCOvj63uzo+IE=";
+    hash = "sha256-Nm0q6WHjGSHOv5pwtjF+F9SE9jxStOwIYYck1+NxcwE=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'setuptools>=84.2.0' setuptools
+      --replace-fail 'setuptools>=84.2.1' setuptools
   '';
 
   build-system = [

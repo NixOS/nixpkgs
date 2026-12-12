@@ -5,7 +5,7 @@
   autoPatchelfHook,
   dpkg,
   libseccomp,
-  libz,
+  zlib,
   openssl,
   python313,
   nixosTests,
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     (lib.getLib stdenv.cc.cc)
     libseccomp
-    libz
+    zlib
     openssl
     python313
   ];
