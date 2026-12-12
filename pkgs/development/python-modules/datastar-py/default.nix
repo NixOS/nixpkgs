@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "datastar_py" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     anyio
     django
