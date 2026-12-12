@@ -7,23 +7,24 @@
   libcosmicAppHook,
   glib,
   zstd,
+  shared-mime-info,
   nix-update-script,
   nixosTests,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosmic-files";
-  version = "1.11.0";
+  version = "1.12.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "cosmic-files";
     tag = "epoch-${finalAttrs.version}";
-    hash = "sha256-kPiOaFkOqZxy2De3ln3T/chtKLQWkT4469flb62AOoE=";
+    hash = "sha256-9xl49ICrC+tDcNvvJa4YZxF120Iq0KT2HGBz/qOzHY0=";
   };
 
-  cargoHash = "sha256-W9J736EyQ5o8WlQDYwmE1B4uD0/TgnF+OL5M/oidbnE=";
+  cargoHash = "sha256-V+bbFnOkaxviQNwMKLpF8taZWjDc9NYfqSyAKdDVYO0=";
 
   separateDebugInfo = true;
   __structuredAttrs = true;
@@ -40,6 +41,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     glib
     zstd
   ];
+
+  nativeCheckInputs = [ shared-mime-info ];
+
+  preCheck = ''
+    addToSearchPath "XDG_DATA_DIRS" "${shared-mime-info}/share"
+  '';
 
   dontUseJustBuild = true;
   dontUseJustCheck = true;
