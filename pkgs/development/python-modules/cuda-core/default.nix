@@ -151,6 +151,9 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     setuptools
   ];
 
+  # Don't collect the tests of the vendored CCCL submodule (third_party/cccl)
+  enabledTestPaths = [ "tests" ];
+
   disabledTests = [
     # Fail inside the sandbox:
     #   cuda.bindings.nvml.UnknownError: Unknown Error
