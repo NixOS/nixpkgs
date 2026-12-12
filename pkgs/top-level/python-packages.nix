@@ -8894,6 +8894,8 @@ self: super: with self; {
 
   jamo = callPackage ../development/python-modules/jamo { };
 
+  janome = callPackage ../development/python-modules/janome { };
+
   janus = callPackage ../development/python-modules/janus { };
 
   jaraco-abode = callPackage ../development/python-modules/jaraco-abode { };
