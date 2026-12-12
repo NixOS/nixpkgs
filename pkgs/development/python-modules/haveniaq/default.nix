@@ -25,6 +25,8 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [ aiohttp ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytest-asyncio
