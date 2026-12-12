@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch2,
   gitUpdater,
   testers,
   autoconf,
@@ -18,22 +17,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sofia-sip";
-  version = "1.13.17";
+  version = "1.13.19";
 
   src = fetchFromGitHub {
     owner = "freeswitch";
     repo = "sofia-sip";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-7QmK2UxEO5lC0KBDWB3bwKTy0Nc7WrdTLjoQYzezoaY=";
+    hash = "sha256-xiKlwZol+TaXhYXGm4AY8mO9hMIs6LZCX+ottDTz7IM=";
   };
 
   patches = [
-    # Fix build with gcc 14 from https://github.com/freeswitch/sofia-sip/pull/249
-    (fetchpatch2 {
-      name = "sofia-sip-fix-incompatible-pointer-type.patch";
-      url = "https://github.com/freeswitch/sofia-sip/commit/46b02f0655af0a9594e805f09a8ee99278f84777.patch?full_index=1";
-      hash = "sha256-bZzjg7GBxR2wSlPH81krZRCK43OirGLWH/lrLRZ0L0k=";
-    })
+    # Fix build of the tests with gcc 14 and later
+    # https://github.com/freeswitch/sofia-sip/pull/295
+    ./fix-incompatible-pointer-type-in-tests.patch
 
     # Disable some failing tests
     # https://github.com/freeswitch/sofia-sip/issues/234
@@ -47,9 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   # This actually breaks these tests, leading to bash trying to execute itself
   # https://github.com/freeswitch/sofia-sip/issues/234
+  #
+  # check_nta, test_nta_api and test_nta fail to link, because nta.c calls
+  # nua_client_intercept_query_results since https://github.com/freeswitch/sofia-sip/pull/290
   postPatch = ''
     substituteInPlace libsofia-sip-ua/nta/Makefile.am \
-      --replace-fail 'TESTS_ENVIRONMENT =' '#TESTS_ENVIRONMENT ='
+      --replace-fail 'TESTS_ENVIRONMENT =' '#TESTS_ENVIRONMENT =' \
+      --replace-fail 'check_nta test_nta_api test_nta portbind' 'portbind' \
+      --replace-fail 'run_test_nta_api' ""
   '';
 
   strictDeps = true;
