@@ -28,13 +28,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "media-downloader";
-  version = "5.6.8";
+  version = "5.6.9";
 
   src = fetchFromGitHub {
     owner = "mhogomchungu";
     repo = "media-downloader";
     rev = finalAttrs.version;
-    hash = "sha256-IgA+RZp20GXAboNJrJPPKIZvSMEl7Zf1EJ8aIroU9Vo=";
+    hash = "sha256-vkE76JuuB18c2Cf0K65s8Fi0o1GbkjQQAQgeCwzWoc4=";
   };
 
   postPatch = ''
