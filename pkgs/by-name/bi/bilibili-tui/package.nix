@@ -16,17 +16,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bilibili-tui";
-  version = "1.1.0";
+  version = "1.1.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "MareDevi";
     repo = "bilibili-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K9l+ScWACmlaWaQS1dDs9ia5lHVLZ/GssqttTyla91Q=";
+    hash = "sha256-FS2m/zqECDEiYnKMIqeugFrZKyLSPg83eUiHCr/114M=";
   };
 
-  cargoHash = "sha256-F5zxa4euSZUnLBNvtyct3aHKNyWTig9k7diNG52zEw0=";
+  cargoHash = "sha256-Z0m7qEM2AvJRL9TXmC7vDzYE9O0hLFbwwwry/MFBYUA=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
