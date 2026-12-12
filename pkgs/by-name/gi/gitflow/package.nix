@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   getopt,
   git,
   coreutils,
@@ -19,7 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-kHirHG/bfsU6tKyQ0khNSTyChhzHfzib+HyA3LOtBI8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-flow
+  buildInputs = [ bashNonInteractive ];
 
   preBuild = ''
     makeFlagsArray+=(prefix="$out")

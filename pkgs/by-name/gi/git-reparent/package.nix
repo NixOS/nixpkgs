@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   git,
   gnused,
 }:
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0v0yxydpw6r4awy0hb7sbnh520zsk86ibzh1xjf3983yhsvkfk5v";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-reparent
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 
