@@ -34,6 +34,8 @@ buildPythonPackage rec {
 
   dependencies = [ aiohttp ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     aioresponses
     pytest-aiohttp
