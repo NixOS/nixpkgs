@@ -27,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ sqlite ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [ versionCheckHook ];
 
   doInstallCheck = true;
