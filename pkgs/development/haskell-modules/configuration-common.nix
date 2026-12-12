@@ -1646,9 +1646,14 @@ with haskellLib;
   # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
   prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
 
-  # 2026-05-18: allow QuickCheck 2.16
-  # Already updated upstream, but not released on hackage, yet.
-  finite-typelits = warnAfterVersion "0.2.1.0" (doJailbreak super.finite-typelits);
+  # 2026-12-07: allow QuickCheck 2.17, which now provides the tests' Arbitrary Natural instance
+  # https://github.com/mniip/finite-typelits/pull/28
+  finite-typelits = warnAfterVersion "0.2.1.0" (
+    appendPatch (fetchpatch {
+      url = "https://github.com/mniip/finite-typelits/commit/32a3db13378a93266eff1bbe4b8c2a348d715463.patch";
+      hash = "sha256-t0TtwW1e7ch7LoGBn/VkskwNUFETAJgx4JKDXsRViQA=";
+    }) super.finite-typelits
+  );
 
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/fizruk/http-api-data/issues/157
