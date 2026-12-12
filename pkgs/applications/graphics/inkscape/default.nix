@@ -113,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-build-poppler-26.06.0.patch
     # https://gitlab.com/inkscape/inkscape/-/merge_requests/8034
     ./fix-build-poppler-26.07.0.patch
+    # https://gitlab.com/inkscape/inkscape/-/merge_requests/7996
+    (fetchpatch {
+      name = "fix-drag-crash";
+      url = "https://gitlab.com/inkscape/inkscape/-/commit/b69bac78bccaa1c9199ca95fc148db42fecaa710.patch";
+      hash = "sha256-5z7XgO3rdvQREcTSg1v/AWke3ZyuDgVRPqm5kU5z6ls=";
+    })
   ];
 
   postPatch = ''
