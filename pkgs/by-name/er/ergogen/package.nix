@@ -8,7 +8,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "ergogen";
-  version = "4.2.1";
+  version = "4.3.0";
 
   forceGitDeps = true;
 
@@ -16,10 +16,10 @@ buildNpmPackage (finalAttrs: {
     owner = "ergogen";
     repo = "ergogen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pddohqq08w/PpU3ZF3tCGSjUMLKnhCn/Db6WLKytjo0=";
+    hash = "sha256-FDwVzzjqOT9r/9yo4+0sXxiGxsFDs/12Q2loor4w4Jk=";
   };
 
-  npmDepsHash = "sha256-gSF4L4QiScW3ZaAm8QFCBGhbw7NhFe4gHWitN/OuQi4=";
+  npmDepsHash = "sha256-7fsoxRecgBGsxNRFwzN8hIq0HKbP5RvdEjYCrQFEeXg=";
 
   makeCacheWritable = true;
   dontNpmBuild = true;
