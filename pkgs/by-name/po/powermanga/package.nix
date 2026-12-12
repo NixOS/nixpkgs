@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./bootstrap
   '';
 
+  configureFlags = [
+    "--disable-sdltest"
+  ];
+
   installFlags = [
     # Default is $(out)/games
     "gamesdir=$(out)/bin"
@@ -56,6 +60,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
