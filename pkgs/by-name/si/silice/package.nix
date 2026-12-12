@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   cmake,
@@ -29,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -37,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs = [
     libuuid
+    bashNonInteractive # Shebangs of the board scripts under frameworks
   ];
   propagatedBuildInputs = [
     (python3.withPackages (p: [
