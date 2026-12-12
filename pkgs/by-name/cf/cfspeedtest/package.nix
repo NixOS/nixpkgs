@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cfspeedtest";
-  version = "2.3.0";
+  version = "2.3.1";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "code-inflation";
     repo = "cfspeedtest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ut3o5vSd4kiEQ2ymFEHj3SNmHKJTpbm0Dzh9XFCeOP8=";
+    hash = "sha256-IN/f2WY1TwyS601LE6fZccCOIvBthSsTStv/qr8E7/Y=";
   };
 
-  cargoHash = "sha256-Rxp0JS6Y8XqSp0dQBzK8KOgIwQm0+TbofInnU2uzpVk=";
+  cargoHash = "sha256-HUhAS183cWb33Pf4LJrpQ2BLyk3+03FSYTgBlTOaQ6E=";
 
   buildInputs = [ aws-lc ];
 
