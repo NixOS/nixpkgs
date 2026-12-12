@@ -120,6 +120,9 @@
           # Verify encoding.xml exists
           machineWithForceConfig.succeed("test -f /var/lib/jellyfin/config/encoding.xml")
 
+          # Verify transcoding.deleteSegments (default true) is written
+          machineWithForceConfig.succeed("grep -q '<EnableSegmentDeletion>true</EnableSegmentDeletion>' /var/lib/jellyfin/config/encoding.xml")
+
           # Stop service before modifying config
           machineWithForceConfig.succeed("systemctl stop jellyfin.service")
 
