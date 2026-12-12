@@ -1,0 +1,134 @@
+glibc has had execvpe since 2.11, with a declaration that clashes with the
+ones in libraries/unix and hslibs/posix.  The libraries' own execvpe goes;
+pPrPr_disableITimers, in the same file, stays for System.Posix.Process, which
+calls it before exec.
+
+--- a/libraries/unix/include/HsUnix.h
++++ b/libraries/unix/include/HsUnix.h
+@@ -67,7 +67,6 @@
+ #include <dlfcn.h>
+ #endif
+ 
+-extern int execvpe(char *name, char **argv, char **envp);
+ extern void pPrPr_disableITimers (void);
+ extern char **environ;
+ 
+--- a/libraries/unix/cbits/execvpe.c
++++ b/libraries/unix/cbits/execvpe.c
+@@ -52,106 +52,6 @@
+  * SUCH DAMAGE.
+  */
+ 
+-int
+-execvpe(char *name, char **argv, char **envp)
+-{
+-    register int lp, ln;
+-    register char *p;
+-    int eacces=0, etxtbsy=0;
+-    char *bp, *cur, *path, *buf = 0;
+-
+-    /* If it's an absolute or relative path name, it's easy. */
+-    if (strchr(name, '/')) {
+-	bp = (char *) name;
+-	cur = path = buf = NULL;
+-	goto retry;
+-    }
+-
+-    /* Get the path we're searching. */
+-    if (!(path = getenv("PATH"))) {
+-#ifdef HAVE_CONFSTR
+-        ln = confstr(_CS_PATH, NULL, 0);
+-        if ((cur = path = malloc(ln + 1)) != NULL) {
+-	    path[0] = ':';
+-	    (void) confstr (_CS_PATH, path + 1, ln);
+-	}
+-#else
+-        if ((cur = path = malloc(1 + 1)) != NULL) {
+-	    path[0] = ':';
+-	    path[1] = '\0';
+-	}
+-#endif
+-    } else
+-	cur = path = strdup(path);
+-
+-    if (path == NULL || (bp = buf = malloc(strlen(path)+strlen(name)+2)) == NULL)
+-	goto done;
+-
+-    while (cur != NULL) {
+-	p = cur;
+-        if ((cur = strchr(cur, ':')) != NULL)
+-	    *cur++ = '\0';
+-
+-	/*
+-	 * It's a SHELL path -- double, leading and trailing colons mean the current
+-	 * directory.
+-	 */
+-	if (!*p) {
+-	    p = ".";
+-	    lp = 1;
+-	} else
+-	    lp = strlen(p);
+-	ln = strlen(name);
+-
+-	memcpy(buf, p, lp);
+-	buf[lp] = '/';
+-	memcpy(buf + lp + 1, name, ln);
+-	buf[lp + ln + 1] = '\0';
+-
+-      retry:
+-        (void) execve(bp, argv, envp);
+-	switch (errno) {
+-	case EACCES:
+-	    eacces = 1;
+-	    break;
+-	case ENOENT:
+-	    break;
+-	case ENOEXEC:
+-	    {
+-		register size_t cnt;
+-		register char **ap;
+-
+-		for (cnt = 0, ap = (char **) argv; *ap; ++ap, ++cnt)
+-		    ;
+-		if ((ap = malloc((cnt + 2) * sizeof(char *))) != NULL) {
+-		    memcpy(ap + 2, argv + 1, cnt * sizeof(char *));
+-
+-		    ap[0] = "sh";
+-		    ap[1] = bp;
+-		    (void) execve("/bin/sh", ap, envp);
+-		    free(ap);
+-		}
+-		goto done;
+-	    }
+-	case ETXTBSY:
+-	    if (etxtbsy < 3)
+-		(void) sleep(++etxtbsy);
+-	    goto retry;
+-	default:
+-	    goto done;
+-	}
+-    }
+-    if (eacces)
+-	errno = EACCES;
+-    else if (!errno)
+-	errno = ENOENT;
+-  done:
+-    if (path)
+-	free(path);
+-    if (buf)
+-	free(buf);
+-    return (-1);
+-}
+ 
+ 
+ /* Copied verbatim from ghc/lib/std/cbits/system.c. */
+--- a/hslibs/posix/cbits/HsPosix.h
++++ b/hslibs/posix/cbits/HsPosix.h
+@@ -85,7 +85,6 @@
+ extern int  copyenv(void);
+ extern int  _setenv(char *);
+ extern int  delenv(char *);
+-extern int  execvpe(char *, char **, char **);
+ extern void stg_sigaddset(StgByteArray newset, StgByteArray oldset, int signum);
+ extern void stg_sigdelset(StgByteArray newset, StgByteArray oldset, int signum);
+ extern void pPrPr_disableITimers(void);

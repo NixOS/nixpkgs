@@ -16,6 +16,8 @@ let
     "ghc902Binary"
     "ghc966DebianBinary"
     "ghc984Binary"
+    "ghc622Bootstrap" # GHCs bootstrapped from source
+    "ghc902Bootstrap"
   ];
 
   haskellLibUncomposable = import ../development/haskell-modules/lib {
@@ -92,6 +94,10 @@ in
   compiler = pkgs.lib.recurseIntoAttrs (
     let
       bb = pkgsBuildBuild.haskell;
+      # The chain of GHCs built from source through Hugs and MicroHs
+      ghcBootstrap = callPackage ../development/compilers/ghc/bootstrap {
+        inherit (bb.compiler) microhs;
+      };
     in
     {
       # Required to bootstrap 9.4.8.
@@ -103,11 +109,19 @@ in
 
       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
 
+      # Built from source through Hugs and MicroHs, without a GHC binary
+      ghc622Bootstrap = ghcBootstrap.ghc622;
+      ghc902Bootstrap = ghcBootstrap.ghc902;
+
       ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
         bootPkgs =
           # Building with 9.2 is broken due to
           # https://gitlab.haskell.org/ghc/ghc/-/issues/21914 krank:ignore-line
-          bb.packages.ghc902Binary;
+          if pkgs.lib.meta.availableOn stdenv.buildPlatform bb.compiler.ghc902Bootstrap then
+            # Built from source, without a binary GHC
+            bb.packages.ghc902Bootstrap
+          else
+            bb.packages.ghc902Binary;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
@@ -267,6 +281,12 @@ in
       ghc902Binary = callPackage ../development/haskell-modules {
         buildHaskellPackages = bh.packages.ghc902Binary;
         ghc = bh.compiler.ghc902Binary;
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
+        packageSetConfig = bootstrapPackageSet;
+      };
+      ghc902Bootstrap = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.ghc902Bootstrap;
+        ghc = bh.compiler.ghc902Bootstrap;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
         packageSetConfig = bootstrapPackageSet;
       };
