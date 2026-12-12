@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   python3,
   perl,
   blast,
@@ -36,9 +37,13 @@ in
 stdenv.mkDerivation {
   inherit pname version src;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of get_species_taxids.sh
     python3
     perl
   ]
