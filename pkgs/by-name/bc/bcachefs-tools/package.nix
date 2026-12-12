@@ -92,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   env = {
     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
   }
   // lib.optionalAttrs systemdSupport {
     SYSTEMD_ASK_PASSWORD = lib.getExe' systemd "systemd-ask-password";
