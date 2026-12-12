@@ -7,9 +7,13 @@
   installShellFiles,
   alsa-lib,
   aws-lc,
+  bash,
   bubblewrap,
+  cacert,
   clang,
   cmake,
+  coreutils,
+  curl,
   gitMinimal,
   gst_all_1,
   libcap,
@@ -120,7 +124,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package"
     "codex-voice-host"
   ];
-  cargoCheckFlags = [
+  cargoTestFlags = [
     "--package"
     "codex-cli"
     "--package"
@@ -131,12 +135,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "codex-voice-host"
   ];
 
+  checkType = "ci-test";
+  checkFlags = [
+    # WebRTC peer tests require multicast.
+    "--skip=transport::tests::negotiates_real_ordered_channel_over_udp_and_tcp"
+    "--skip=transport::tests::negotiates_after_early_packet_loss_and_slow_tcp_connect"
+    "--skip=transport::tests::rejects_excess_or_invalid_candidates_before_mutating_peer"
+    "--skip=transport::tests::invalid_answer_is_redacted_and_peer_can_close"
+    "--skip=devices::capture_worker::tests::capture_reaches_remote_rtp_and_mute_discards_queued_and_partial_audio"
+
+    # Assume a development build.
+    "--skip=packaged_daemon_"
+  ];
+
   patches = [
     # Allow declared store links through daemon package validation.
     (replaceVars ./nix-package-layout.patch {
-      ps = lib.getExe ps;
       packageLinkRoots = lib.concatStringsSep ":" (
-        [ (toString (lib.getBin ripgrep)) ]
+        [
+          (toString (lib.getBin ps))
+          (toString (lib.getBin ripgrep))
+        ]
         ++ lib.optionals stdenv.hostPlatform.isLinux [ (toString (lib.getBin bubblewrap)) ]
         ++ lib.optionals supportsVoice (map toString voiceRuntimeRoots)
       );
@@ -157,6 +176,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace Cargo.toml \
       --replace-fail 'lto = "thin"' "" \
       --replace-fail 'codegen-units = 4' ""
+
+    substituteInPlace utils/cargo-bin/src/executable.rs \
+      --replace-fail '/bin/cp' '${lib.getExe' coreutils "cp"}'
+    substituteInPlace cli/tests/exec_server.rs \
+      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}'
+    substituteInPlace cli/tests/exec_server/pid_namespace_tests.rs \
+      --replace-fail '/bin/true' '${lib.getExe' coreutils "true"}' \
+      --replace-fail '/bin/bash' '${lib.getExe bash}'
+    substituteInPlace cli/tests/shared_sandbox_launcher.rs \
+      --replace-fail '/usr/bin/true' '${lib.getExe' coreutils "true"}' \
+      --replace-fail '/usr/bin/yes' '${lib.getExe' coreutils "yes"}'
+    substituteInPlace cli/tests/app_server_daemon.rs \
+      --replace-fail '/bin/false' '${lib.getExe' coreutils "false"}'
+    substituteInPlace cli/tests/app_server_daemon{,/support}.rs \
+      --replace-fail '/bin/ps' '${lib.getExe ps}'
+
+    # Upstream Doctor snapshots were recorded with version 0.0.0.
+    substituteInPlace cli/tests/snapshots/doctor_enterprise_network__network_only{,_config_failure}_human_output.snap \
+      --replace-fail 'Codex Doctor v0.0.0' 'Codex Doctor v${finalAttrs.version}'
   '';
 
   nativeBuildInputs = [
@@ -216,13 +254,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     NIX_CFLAGS_LINK = "-fuse-ld=${lib.getExe' lld "ld64.lld"}";
   };
 
-  # NOTE: part of the test suite requires access to networking, local shells,
-  # apple system configuration, etc. since this is a very fast moving target
-  # (for now), with releases happening every other day, constantly figuring out
-  # which tests need to be skipped, or finding workarounds, was too burdensome,
-  # and in practice not adding any real value. this decision may be reversed in
-  # the future once this software stabilizes.
-  doCheck = false;
+  doCheck = stdenv.hostPlatform.isLinux;
+
+  preCheck = ''
+    # Match upstream CI's thread stack size.
+    export RUST_MIN_STACK=8388608
+
+    # Reduce memory use peak due to excessive parallel linking.
+    export NIX_BUILD_CORES=$(( NIX_BUILD_CORES > 2 ? 2 : NIX_BUILD_CORES ))
+  '';
+
+  nativeCheckInputs = [
+    bubblewrap
+    # HTTP clients validate SSL_CERT_FILE even when talking to local test servers.
+    cacert
+    curl
+    ps
+  ];
 
   # codex-voice-host is moved out of bin/ before fixup; strip it too, or its
   # debug info keeps gcc and glibc.dev in the runtime closure.
@@ -231,9 +279,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "codex-resources"
   ];
 
-  # Metadata enables voice package discovery even without a daemon.
-  # Patch ps and package rg/bwrap directly: a wrapper fails the daemon's
-  # staged-vs-running executable content check.
+  # Keep the entrypoint unwrapped for daemon executable identity checks.
+  # Metadata also enables voice package discovery without a daemon.
   postInstall = ''
     install -Dm444 \
       ${
@@ -250,8 +297,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       } \
       $out/codex-package.json
 
-    # Daemon validation requires packaged rg/bwrap despite their PATH fallback.
+    # Codex prepends this directory to PATH during startup.
     install -d $out/codex-path
+    ln -s ${lib.getExe ps} $out/codex-path/ps
     ln -s ${lib.getExe ripgrep} $out/codex-path/rg
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
