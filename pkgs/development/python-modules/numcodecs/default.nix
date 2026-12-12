@@ -5,14 +5,22 @@
   fetchFromGitHub,
 
   # build-system
-  setuptools,
   setuptools-scm,
   cython,
+  meson-python,
   py-cpuinfo,
+
+  # nativeBuildInputs
+  pkg-config,
 
   # dependencies
   numpy,
   typing-extensions,
+
+  # buildInputs
+  c-blosc,
+  lz4,
+  zstd,
 
   # optional-dependencies
   crc32c,
@@ -22,15 +30,14 @@
 
   # tests
   msgpack,
-  python,
   pytestCheckHook,
+  pytest-cov-stub,
   importlib-metadata,
-  zstd,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "numcodecs";
-  version = "0.16.5";
+  version = "0.17.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -38,19 +45,37 @@ buildPythonPackage (finalAttrs: {
     repo = "numcodecs";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-H/sds2Unnk0MSORFPY5ye2ASx4ub0w522BikCxeYbwo=";
+    hash = "sha256-IuZDwXsXDPW48doJutemsyNRgjBI5Cy7U6KKKlX0YXA=";
   };
 
   build-system = [
-    setuptools
     setuptools-scm
     cython
+    meson-python
     py-cpuinfo
+  ];
+
+  nativeBuildInputs = [
+    pkg-config
   ];
 
   dependencies = [
     numpy
     typing-extensions
+  ];
+
+  buildInputs = [
+    c-blosc
+    lz4
+    zstd
+  ];
+  mesonFlags = [
+    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
+  ]
+  ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
+    "blosc"
+    "lz4"
+    "zstd"
   ];
 
   passthru = {
@@ -63,26 +88,18 @@ buildPythonPackage (finalAttrs: {
     };
   };
 
-  preBuild = lib.optionalString (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) ''
-    export DISABLE_NUMCODECS_AVX2=1
+  preBuild = ''
+    patchShebangs src/numcodecs/_build_utils/
   '';
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-cov-stub
     importlib-metadata
     pyzstd
     zstd
   ]
   ++ lib.concatAttrValues finalAttrs.finalPackage.passthru.optional-dependencies;
-
-  disabledTestPaths = [
-    # https://github.com/zarr-developers/numcodecs/issues/815
-    "numcodecs/tests/test_pcodec.py"
-  ];
-
-  # https://github.com/NixOS/nixpkgs/issues/255262
-  preCheck = "pushd $out/${python.sitePackages}";
-  postCheck = "popd";
 
   meta = {
     homepage = "https://github.com/zarr-developers/numcodecs";
