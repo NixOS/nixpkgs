@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (
   in
   {
     pname = "pitchfork";
-    version = "2.35.0";
+    version = "2.38.0";
 
     __structuredAttrs = true;
 
@@ -60,10 +60,10 @@ rustPlatform.buildRustPackage (
       owner = "jdx";
       repo = "pitchfork";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-SH56vOVNY7So5+9D3ua4h59obm7cXtCA3FZ7vZNBXl8=";
+      hash = "sha256-26fnVfSpFLRsW0LBrirctA1RwaMgq5etzf8qQNyS7Q8=";
     };
 
-    cargoHash = "sha256-7qHMYaCugXLoGhv1a8TO7qjiqgW9R8Y6haRiD0WQIzg=";
+    cargoHash = "sha256-TvNe7H4Q10a11ekxcQpTzQ/1O8TSfHrO8wCEzIokGeU=";
 
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (finalAttrs) pname src version;
@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage (
       inherit pnpm;
       sourceRoot = "${finalAttrs.src.name}/ui";
       fetcherVersion = 3;
-      hash = "sha256-9BlYgqms+apXzsvHROJVoPn1Rf4cc4AS/LarLTvvRSk=";
+      hash = "sha256-jtN56AWxOa6VAaDQPMTvp2LSR/b264llJV/92i8r780=";
     };
 
     nativeBuildInputs = [ pkg-config ];
