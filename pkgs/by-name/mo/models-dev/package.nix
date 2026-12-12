@@ -60,7 +60,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "models-dev";
-  version = "sdk-v0.0.5-unstable-2026-11-29";
+  version = "sdk-v0.0.5-unstable-2026-12-09";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -68,8 +68,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "anomalyco";
     repo = "models.dev";
-    rev = "93b1802ef1d74da53cb167b970319e0c87d6f5a4";
-    hash = "sha256-oSMNoaSsZkpJ/RUJf6+kD51mjV1PmwE7qKWFSzocasI=";
+    rev = "07f5eb44f95d468ba004f6250a4ae7e4e316a63c";
+    hash = "sha256-XTNJc6rTHAVl4NJQ+JgFwVKlDqZCkjQvUiF/oqOueqI=";
   };
 
   node_modules = node_modules finalAttrs;
