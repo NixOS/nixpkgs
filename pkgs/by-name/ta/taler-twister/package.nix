@@ -22,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ir+kU9bCWwhqR88hmNHB5cm1DXOQowI5y6GdhWpX/L0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -34,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
     libgcrypt
     libmicrohttpd
     libsodium
+  ];
+
+  # Paths of curl-config and libgcrypt-config, which strictDeps keeps off PATH
+  configureFlags = [
+    "--with-libcurl=${lib.getDev curl}"
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
   ];
 
   doInstallCheck = true;

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  coreutils,
   esbuild,
   buildGoModule,
   fetchFromGitHub,
@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZoxAZ5f3Szz2goGOE5yn/aCZ5fuhDt1owZ/o1kvX7d0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     customPython
     nodejs-slim_24
@@ -71,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    coreutils # Shebang of taler-harness.mjs (env -S)
     nodejs-slim_24
   ];
 

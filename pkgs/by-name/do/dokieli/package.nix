@@ -10,6 +10,7 @@
   stdenv,
   xsel,
   yarn-berry_4,
+  bashNonInteractive,
 }:
 let
   yarn-berry = yarn-berry_4;
@@ -59,10 +60,17 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     yarn-berry
     yarn-berry.yarnBerryConfigHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of scripts/package-extension.sh
   ];
 
   postFixup = ''

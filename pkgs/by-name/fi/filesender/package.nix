@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   php,
   nixosTests,
   nix-update-script,
@@ -16,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-IK8r0wqP2tEo1gtH4fPF5/hfXtR7rSwVUJ/Yci98kiY=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of the scripts, such as StorageFilesystemForward/pREST/pREST
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     # /nix/store is read-only, but filesender searches config and logs inside
