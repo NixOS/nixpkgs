@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "async-tkinter-loop";
-  version = "0.10.4";
+  version = "0.10.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit version;
     pname = "async_tkinter_loop";
-    hash = "sha256-y4gDOXXk4z1gAQVeB+/gOzia4SfICJiXV47pdaEQRp4=";
+    hash = "sha256-o5p6duah7hJiYmGxTN0LalFDE5aK744aZ8RZi8VLAI8=";
   };
 
   nativeBuildInputs = [
