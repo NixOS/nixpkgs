@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
 }:
 
@@ -13,6 +14,12 @@ stdenv.mkDerivation rec {
     url = "https://jflex.de/release/jflex-${version}.tar.gz";
     sha256 = "sha256-4MHp7vkf9t8E1z+l6v8T86ArZ5/uFHTlzK4AciTfbfY=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/jflex
+  buildInputs = [ bashNonInteractive ];
 
   sourceRoot = "${pname}-${version}";
 

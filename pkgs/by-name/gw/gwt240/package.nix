@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   unzip,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -14,7 +15,13 @@ stdenv.mkDerivation rec {
     sha256 = "1gvyg00vx7fdqgfl2w7nhql78clg3abs6fxxy7m03pprdm5qmm17";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ unzip ];
+
+  # Shebangs of benchmarkViewer, i18nCreator and webAppCreator
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out

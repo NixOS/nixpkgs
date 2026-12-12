@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   jre,
 }:
 
@@ -13,6 +14,7 @@ stdenvNoCC.mkDerivation {
   pname = "aspectj";
   inherit version;
 
+  strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
@@ -23,6 +25,10 @@ stdenvNoCC.mkDerivation {
   dontUnpack = true;
 
   nativeBuildInputs = [ jre ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of aj, aj5, ajc and ajdoc
+  ];
 
   installPhase = ''
     runHook preInstall

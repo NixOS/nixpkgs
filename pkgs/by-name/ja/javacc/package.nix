@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   ant,
+  bashNonInteractive,
   jdk8,
   jre8,
   makeWrapper,
@@ -25,12 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nDJvKIbJc23Tvfn7Zqvt5tDDffNf4KQ0juGQQCZ+i1c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     ant
     jdk
     makeWrapper
     stripJavaArchivesHook
   ];
+
+  # Shebangs of javacc, jjdoc, jjtree and jjrun
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

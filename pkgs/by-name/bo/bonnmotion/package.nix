@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "16bjgr0hy6an892m5r3x9yq6rqrl11n91f9rambq5ik1cxjqarxw";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [
     # The software has a non-standard install bash script which kind of works.
     # However, to make it fully functional, the automatically detection of the
