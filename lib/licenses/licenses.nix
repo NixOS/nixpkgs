@@ -990,6 +990,11 @@ lib.mapAttrs mkLicense (
       fullName = "GNU Lesser General Public License v2.1 or later";
     };
 
+    lgpl3LinkingException = {
+      spdxId = "LGPL-3.0-linking-exception";
+      fullName = "LGPL-3.0 Linking Exception";
+    };
+
     lgpl3Only = {
       spdxId = "LGPL-3.0-only";
       fullName = "GNU Lesser General Public License v3.0 only";
