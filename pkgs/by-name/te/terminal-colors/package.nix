@@ -21,8 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KRoP/Reo5nDKJYG9zVTVpoYL7soAGMNk46vDoaLfnv4=";
   };
 
-  buildInputs = [ python3 ];
-  nativeBuildInputs = [ help2man ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    python3 # Shebang of terminal-colors
+  ];
+  nativeBuildInputs = [
+    help2man
+    python3 # Runs terminal-colors for help2man
+  ];
 
   postPatch =
     # This sed command modifies output of --version command in way that
