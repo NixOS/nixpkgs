@@ -3,7 +3,7 @@
   lib,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_10,
+  pnpm_11,
   nodejs,
   node-gyp,
   pkg-config,
@@ -16,7 +16,7 @@
   buildPackages,
 }:
 let
-  pnpm = pnpm_10;
+  pnpm = pnpm_11;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "paperless-ngx-frontend";
@@ -27,8 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit pnpm;
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 4;
-    hash = "sha256-E+LGBtLTJ8LllIalNtZta7dSWhqBTIU1Pm/jLQpfSJw=";
+    fetcherVersion = 5;
+    hash = "sha256-3+vSotft2SK8TMl9WplakSQOljj1pAoJjNW9fM6h01w=";
   };
 
   nativeBuildInputs = [
