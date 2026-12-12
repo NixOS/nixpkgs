@@ -76,6 +76,7 @@
   noldconfigPatch ? ./. + "/${sourceVersion.major}.${sourceVersion.minor}/no-ldconfig.patch",
   enableGIL ? true,
   enableDebug ? false,
+  extraConfigureFlags ? [ ],
 
   # pgo (not reproducible) + -fno-semantic-interposition
   # https://docs.python.org/3/using/configure.html#cmdoption-enable-optimizations
@@ -190,6 +191,7 @@ let
           "null"
         ])
         || n == "packageOverrides"
+        || n == "extraConfigureFlags"
       ) inputs;
       override =
         attr:
@@ -573,7 +575,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMusl) [
     # dlopen is a no-op in static musl builds, and since we build everything without -fPIC it's better not to pretend.
     "ac_cv_func_dlopen=no"
-  ];
+  ]
+  ++ extraConfigureFlags;
 
   preConfigure = ''
     # Attempt to purify some of the host info collection
