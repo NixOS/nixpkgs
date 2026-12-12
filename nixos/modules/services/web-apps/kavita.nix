@@ -133,8 +133,8 @@ in
       + lib.concatStringsSep "\n" (
         lib.mapAttrsToList (key: val: ''
           ${lib.getExe pkgs.replace-secret} '@${key}@' \
-            ''${CREDENTIALS_DIRECTORY}/${key} \
-            ${cfg.dataDir}/config/appsettings.json'') cfg.credentials
+            "''${CREDENTIALS_DIRECTORY}/${key}" \
+            "${cfg.dataDir}/config/appsettings.json"'') cfg.credentials
       );
       serviceConfig = {
         WorkingDirectory = cfg.dataDir;
