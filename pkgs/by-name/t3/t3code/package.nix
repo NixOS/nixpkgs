@@ -141,6 +141,7 @@ symlinkJoin (finalAttrs: {
       downloadPage
       changelog
       license
+      sourceProvenance
       maintainers
       mainProgram
       platforms
