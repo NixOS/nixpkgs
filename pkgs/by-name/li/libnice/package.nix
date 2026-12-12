@@ -10,7 +10,7 @@
   glib,
   gupnp-igd,
   gst_all_1,
-  gnutls,
+  openssl,
   enableDocumentation ? stdenv.buildPlatform == stdenv.hostPlatform,
   gtk-doc,
   docbook_xsl,
@@ -58,14 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace docs/reference/libnice/meson.build \
       --replace-fail "version: '<1.30', " ""
-  ''
-  # Manually remove failing tests until we have disabledTests for meson
-  # The failures are due to the sandbox restricting network sockets
-  + ''
-    substituteInPlace tests/meson.build \
-      --replace-fail "'test-slow-resolving'," "" \
-      --replace-fail "'test-set-port-range'," ""
   '';
+
+  # The failures are due to the sandbox restricting network sockets
+  disabledTests = [
+    "test-slow-resolving"
+    "test-set-port-range"
+  ];
 
   nativeBuildInputs = [
     meson
@@ -86,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
-    gnutls
+    openssl
     gupnp-igd
   ];
 
@@ -94,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
-  mesonFlags = lib.mapAttrsToList lib.mesonEnable {
+  mesonFlags = [
+    (lib.mesonOption "crypto-library" "openssl")
+  ]
+  ++ lib.mapAttrsToList lib.mesonEnable {
     gtk_doc = enableDocumentation;
     introspection = withIntrospection;
 
