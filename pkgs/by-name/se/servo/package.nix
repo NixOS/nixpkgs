@@ -187,6 +187,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     );
   };
 
+  postInstall = ''
+    install -Dm644 resources/org.servo.Servo.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/org.servo.Servo.desktop \
+      --replace-fail "Exec=SERVO_SRC_PATH/target/release/servoshell" "Exec=servoshell"
+    install -Dm644 resources/servo.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   # copy resources into `$out` to be used during runtime
   postFixup = ''
     mkdir -p $out/resources

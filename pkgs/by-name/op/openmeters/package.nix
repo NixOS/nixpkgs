@@ -39,6 +39,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxkbcommon
   ];
 
+  postInstall = ''
+    install -Dm644 misc/openmeters.desktop -t $out/share/applications
+    install -Dm644 misc/openmeters.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   postFixup = ''
     patchelf --add-rpath '${
       lib.makeLibraryPath [
