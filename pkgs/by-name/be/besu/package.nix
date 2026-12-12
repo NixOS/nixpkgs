@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   jemalloc,
   jre,
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-CC24z0+2dSeqDddX5dJUs7SX9QJ8Iyh/nAp0pqdDvwg=";
   };
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ jemalloc ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of besu, besu-untuned and evmtool
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ jemalloc ];
   nativeBuildInputs = [ makeWrapper ];
 
   installPhase = ''
@@ -30,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
       --set JAVA_HOME "${jre}" \
       --suffix ${
         if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH"
-      } : ${lib.makeLibraryPath finalAttrs.buildInputs}
+      } : ${lib.makeLibraryPath (lib.optional stdenv.hostPlatform.isLinux jemalloc)}
   '';
 
   passthru.tests = {
