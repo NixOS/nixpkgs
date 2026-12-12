@@ -1,45 +1,97 @@
 {
   lib,
   stdenv,
-  fetchurl,
-  autoconf,
-  automake,
-  SDL,
-  SDL_mixer,
-  libpng,
+  fetchFromGitHub,
+  cmake,
+  desktopToDarwinBundle,
+  SDL2,
+  SDL2_mixer,
+  unstableGitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "powermanga";
-  version = "0.93.1";
+  version = "0.93.1-unstable-2022-02-22";
 
-  src = fetchurl {
-    url = "https://linux.tlk.fr/games/Powermanga/download/powermanga-${finalAttrs.version}.tgz";
-    sha256 = "sha256-2nU/zoOQWm2z/Y6mXHDFfWYjYshsQp1saVRBcUT5Q+g=";
+  src = fetchFromGitHub {
+    owner = "brunonymous";
+    repo = "Powermanga";
+    rev = "da3de33822d02b6c9f8850e630da0401f65344e4";
+    hash = "sha256-MKm+vzoZHS8Iu2bFxBHFUtRlFlXJJQli4gFI3ugpJh0=";
   };
 
+  patches = [
+    ./config-dir-size.patch
+    ./scores-in-config-dir.patch
+  ];
+
+  # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace cmake/sdl2/FindSDL2.cmake \
+      --replace-fail 'set(SDL2_LIBRARIES ''${SDL2_LIBRARIES} -framework Cocoa)' \
+        'set(SDL2_LIBRARIES ''${SDL2_LIBRARIES} "-framework Cocoa")'
+  '';
+
   nativeBuildInputs = [
-    autoconf
-    automake
+    cmake
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
   ];
 
   buildInputs = [
-    SDL
-    SDL_mixer
-    libpng
+    SDL2
+    SDL2_mixer
   ];
 
-  preConfigure = ''
-    ./bootstrap
+  cmakeFlags = [
+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+    (lib.cmakeBool "POWERMANGA_SDL2" true)
+    (lib.cmakeBool "USE_SDLMIXER" true)
+  ];
+
+  # The game looks for its data in $PREFIX/share/games/powermanga
+  env.NIX_CFLAGS_COMPILE = ''-DPREFIX="${placeholder "out"}"'';
+
+  # The CMake build has no install rules
+  installPhase = ''
+    runHook preInstall
+
+    install -Dm755 powermanga -t $out/bin
+
+    cd ..
+    data=$out/share/games/powermanga
+    mkdir -p $data
+    cp -r data graphics sounds texts $data/
+    find $data -name 'Makefile*' -delete
+    rm $data/texts/config.ini
+
+    install -Dm644 powermanga.6 -t $out/share/man/man6
+    install -Dm644 man/powermanga.fr.6 $out/share/man/fr/man6/powermanga.6
+
+    install -Dm644 powermanga.desktop -t $out/share/applications
+    install -Dm644 powermanga.xpm -t $out/share/icons/hicolor/32x32/apps
+
+    runHook postInstall
   '';
 
-  installFlags = [
-    # Default is $(out)/games
-    "gamesdir=$(out)/bin"
-    # We set the scoredir to $TMPDIR.
-    # Otherwise it will try to write in /var/games at install time
-    "scoredir=$(TMPDIR)"
-  ];
+  # desktopToDarwinBundle skips scaling once it finds the 32x32 icon, so give
+  # it every size; point filtering keeps the pixel art sharp
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    for size in 16 32 128 256 512; do
+      for scale in 1 2; do
+        [[ $size$scale == 321 ]] && continue
+        dir=''${size}x''${size}
+        [[ $scale == 2 ]] && dir+=@2
+        px=$((size * scale))
+        mkdir -p $out/share/icons/hicolor/$dir/apps
+        magick powermanga.xpm -filter point -resize ''${px}x''${px} \
+          $out/share/icons/hicolor/$dir/apps/powermanga.png
+      done
+    done
+  '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     homepage = "https://linux.tlk.fr/games/Powermanga/";
@@ -54,8 +106,10 @@ stdenv.mkDerivation (finalAttrs: {
       power up your ship and get special powers, helpers and weapons.
     '';
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ fgaz ];
+    maintainers = with lib.maintainers; [
+      fgaz
+      iedame
+    ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
