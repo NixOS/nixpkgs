@@ -7,7 +7,6 @@
   meson,
   cmake,
   ninja,
-  boost,
   pkg-config,
   nlohmann_json,
   curl,
@@ -51,7 +50,6 @@ clangStdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    boost
     curl
     nix.libs.nix-util
     nix.libs.nix-store
