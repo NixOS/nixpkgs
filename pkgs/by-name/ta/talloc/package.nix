@@ -23,10 +23,14 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-kSr6I3UQrlQqdzOZjrGKErzaNatnKcji3bQ+jQ66sAc=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     python3
     wafHook
+    libxslt
     docbook-xsl-nons
     docbook_xml_dtd_42
   ]
@@ -37,7 +41,6 @@ stdenv.mkDerivation rec {
   buildInputs = [
     python3
     readline
-    libxslt
     libxcrypt
   ];
 
