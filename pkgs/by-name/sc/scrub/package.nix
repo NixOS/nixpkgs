@@ -18,11 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0ndcri2ddzqlsxvy1b607ajyd4dxpiagzx331yyi7hf3ijph129f";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     autoconf
     automake
+    libtool
   ];
-  buildInputs = [ libtool ];
 
   preConfigure = "./autogen.sh";
 

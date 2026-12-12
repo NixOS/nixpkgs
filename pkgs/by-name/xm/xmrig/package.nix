@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
-    substituteAllInPlace src/donate.h
+    substituteInPlace src/donate.h --subst-var donateLevel
   ''
   + lib.optionalString withTls ''
     substituteInPlace cmake/OpenSSL.cmake \
@@ -64,6 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/hw/msr/Msr_linux.cpp \
       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake

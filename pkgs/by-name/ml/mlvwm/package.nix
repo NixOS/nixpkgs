@@ -27,14 +27,18 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "void (*action)();" "void (*action)(char *);"
   '';
 
-  nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
+  __structuredAttrs = true;
+  nativeBuildInputs = [
+    gccmakedep
+    imake
+    installShellFiles
+  ];
 
   buildInputs = [
-    gccmakedep
     libx11
     libxext
     libxpm
-    imake
   ];
 
   buildPhase = ''
