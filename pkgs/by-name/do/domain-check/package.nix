@@ -20,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-eoSxZa7GS8nSzDVLwP6b/Dd0ZSWwme9iXPj/kUOZnk4=";
 
+  __darwinAllowLocalNetworking = true;
+
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   checkFlags = [
