@@ -1,0 +1,14 @@
+diff --git a/web/packages/shared/libs/ironrdp/pkg/package.json b/web/packages/shared/libs/ironrdp/pkg/package.json
+new file mode 100644
+index 00000000000..e33750fc5d5
+--- /dev/null
++++ b/web/packages/shared/libs/ironrdp/pkg/package.json
+@@ -0,0 +1,8 @@
++{
++  "name": "ironrdp",
++  "version": "0.1.0",
++  "module": "ironrdp.js",
++  "types": "ironrdp.d.ts",
++  "files": ["ironrdp_bg.wasm","ironrdp.js","ironrdp.d.ts"],
++  "sideEffects": ["./snippets/*"]
++}
