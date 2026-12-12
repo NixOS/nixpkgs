@@ -16,14 +16,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "nomm";
-  version = "0.15.2";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NOMM-Team";
     repo = "nomm-app";
     tag = "${finalAttrs.version}";
-    hash = "sha256-o9S6Eg2WRzlp6wMnlvM/8jsT7KtoSuwZXZJYRV91iGU=";
+    hash = "sha256-RTggA+qDvaTzbb9gkKqxbDWI/vCRPPeTSgHXuLEc7XA=";
   };
 
   postPatch = ''
