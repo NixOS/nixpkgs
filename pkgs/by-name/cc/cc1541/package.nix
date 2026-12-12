@@ -25,15 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ asciidoc ];
 
-  doInstallCheck = true;
-
-  checkPhase = ''
-    runHook preCheck
-
-    make test
-
-    runHook postCheck
-  '';
+  doCheck = true;
 
   meta = {
     description = "Tool for creating Commodore 1541 Floppy disk images in D64, D71 or D81 format";
