@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Tool to do brute-forcing from Nmap output";
     homepage = "https://github.com/x90skysn3k/brutespray";

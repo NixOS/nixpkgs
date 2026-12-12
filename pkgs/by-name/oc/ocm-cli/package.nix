@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
       --fish <($out/bin/ocm completion fish)
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Open Component Model (OCM) is an open standard to describe software bills of delivery (SBOD)";
     longDescription = ''
