@@ -22,7 +22,7 @@
 
 # NOTICE: AHK_X11 from this package does not support compiling scripts into portable executables.
 let
-  pname = "ahk_x11";
+  pname = "ahk-x11";
   version = "1.0.7";
   # Pinning to Crystal 1.19.x since ahk_x11 crashes with segmentation
   # fault when built using >=1.20.0
@@ -39,6 +39,9 @@ crystal.buildCrystalPackage {
     hash = "sha256-VuqLlRgNyF6/4aVq1sNlVjOMih0TdHXbr0CqhA4QT6Y=";
     fetchSubmodules = true;
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix build problems and the following UX problem:
   # Without this patch, the binary launches a graphical installer GUI that is useless with system-wide installation.
