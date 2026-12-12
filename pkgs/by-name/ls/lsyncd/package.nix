@@ -45,8 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontUseCmakeBuildDir = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
+    lua5_2_compat # luac
     pkg-config
   ];
 

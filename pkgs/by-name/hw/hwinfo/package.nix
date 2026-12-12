@@ -16,6 +16,7 @@
   gitUpdater,
   buildPackages,
   perlPackages,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YuSwIF5JwI3NLpn3hCM2x6rGNH+sNN9lz5sQ8sdQOBw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     flex
     validatePkgConfig
@@ -39,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of getsysinfo
     libuuid
     libx86emu
   ];
