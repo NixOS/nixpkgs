@@ -235,8 +235,8 @@ lib.makeExtensible (
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;
-        }).overrideScope
-          (_: _: { boost = pkgs.boost193; });
+        }).appendPatches
+          [ ];
 
       git = addTests "git" self.nixComponents_git.nix-everything;
 

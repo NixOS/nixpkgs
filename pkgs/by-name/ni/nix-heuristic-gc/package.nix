@@ -5,7 +5,6 @@
   fetchFromGitHub,
   nixVersions,
   pkg-config,
-  boost,
   python3Packages,
 }:
 python3Packages.buildPythonPackage rec {
@@ -24,7 +23,6 @@ python3Packages.buildPythonPackage rec {
   env.NIX_SYSTEM = nixVersions.nixComponents_2_35.nix-store.stdenv.hostPlatform.system;
 
   buildInputs = [
-    boost
     nixVersions.nixComponents_2_35.nix-store
     nixVersions.nixComponents_2_35.nix-main
     python3Packages.pybind11
