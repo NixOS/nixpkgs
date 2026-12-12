@@ -317,6 +317,7 @@ let
         pinboard-notes-backup
         pretty-simple
         purenix
+        qaic
         shake
         shellcheck
         shellcheck-minimal
