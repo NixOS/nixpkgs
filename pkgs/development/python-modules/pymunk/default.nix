@@ -10,12 +10,12 @@
 
 buildPythonPackage rec {
   pname = "pymunk";
-  version = "7.3.0";
+  version = "7.4.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Ed50/c5o9HUUwubljvVQKgu2i6HDx35ONZuqRm6dTBY=";
+    hash = "sha256-VcrjPGBSPpEgrJAEoHTqRyrzb3oL5yvE9Lk7JXh8Vok=";
   };
 
   nativeBuildInputs = [ cffi ];
