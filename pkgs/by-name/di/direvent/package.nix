@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  libintl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,10 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     ./use-nonosleep-if-clock-nanosleep-not-available.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     # The nanosleep patch about modifies configure.ac so we use autoreconfHook.
     # We should be able to remove this when we drop the nanosleep patch.
     autoreconfHook
+  ];
+
+  buildInputs = [
+    libintl # NLS where libc has no gettext
   ];
 
   meta = {
