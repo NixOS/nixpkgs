@@ -64,6 +64,15 @@ buildGoModule (finalAttrs: {
     ''
   ) bins;
 
+  # Serving a file with sendfile(2) truncates the response after 512 bytes in
+  # the Darwin sandbox, which makes the registry tests retry until they time out
+  ${if stdenv.hostPlatform.isDarwin then "preCheck" else null} = ''
+    store=vendor/github.com/olareg/olareg/internal/store
+    chmod -R u+w $store
+    substituteInPlace $store/mem.go $store/dir.go \
+      --replace-fail 'return fh, nil' 'return struct{ io.ReadSeeker; io.Closer }{fh, fh}, nil'
+  '';
+
   checkFlags =
     let
       skip = [
