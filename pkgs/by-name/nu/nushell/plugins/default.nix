@@ -17,6 +17,7 @@
   query = callPackage ./query/package.nix { };
   skim = callPackage ./skim/package.nix { };
   units = callPackage ./units/package.nix { };
+  xdg = callPackage ./xdg/package.nix { };
 }
 // lib.optionalAttrs config.allowAliases {
   semver = throw "nushellPlugins.semver is EOL as starting with 0.114.0, nushell natively supports semver values."; # Added 2026-08-27
