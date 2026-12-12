@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QaWdDz+cjceIKDJTZLEbPspClZKtP02YiMtu6mwI6/o=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     gobject-introspection
@@ -44,6 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     libxml2 # for xmllints
+    # Runs make_icon_texture_atlas.py
+    (python3.withPackages (pp: [
+      pp.pygobject3
+    ]))
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
 
@@ -58,9 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
     libspnav
     (if stdenv.hostPlatform.isLinux then libuuid else libossp_uuid)
     opencascade-occt
-    (python3.withPackages (pp: [
-      pp.pygobject3
-    ]))
   ];
 
   env.CASROOT = opencascade-occt;
