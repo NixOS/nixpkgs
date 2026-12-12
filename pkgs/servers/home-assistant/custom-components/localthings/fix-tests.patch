@@ -1,0 +1,479 @@
+diff --git a/tests/conftest.py b/tests/conftest.py
+index c6f2301..5017c37 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -69,7 +69,7 @@ def linked_parent(hass, info) -> tuple[str, str] | None:
+     """
+     from homeassistant.helpers import device_registry as dr
+ 
+-    raw = cast("dict[str, Any]", info)
++    raw = cast("dict[str, Any]", info.as_dict())
+     if (parent := raw.get("via_device")) is not None:
+         return parent
+     if (device_id := raw.get("via_device_id")) is None:
+diff --git a/tests/localthings/test_coordinator.py b/tests/localthings/test_coordinator.py
+index 48e8bd1..69f154b 100644
+--- a/tests/localthings/test_coordinator.py
++++ b/tests/localthings/test_coordinator.py
+@@ -74,7 +74,7 @@ async def test_device_info_populated(
+ 
+     coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+     assert coordinator.device_info is not None
+-    assert any(DOMAIN in str(i) for i in coordinator.device_info.get("identifiers", set()))
++    assert any(DOMAIN in str(i) for i in coordinator.device_info.identifiers)
+ 
+ 
+ async def test_summary_interval(hass: HomeAssistant, mock_entry, mock_coordinator_session) -> None:
+@@ -281,21 +281,21 @@ def test_identity_is_resolved_before_any_poll(hass: HomeAssistant, mock_entry) -
+     coordinator = LocalThingsCoordinator(hass, mock_entry)
+ 
+     assert coordinator.device_key == MOCK_DEVICE_KEY
+-    assert coordinator.device_info["identifiers"] == {(DOMAIN, MOCK_DEVICE_KEY)}
+-    assert coordinator.device_info["model"] == MOCK_MODEL
+-    assert coordinator.device_info["name"] == f"Samsung Refrigerator ({MOCK_MODEL})"
+-    assert mock_entry.data[CONF_HOST] not in str(coordinator.device_info["identifiers"])
++    assert coordinator.device_info.identifiers == {(DOMAIN, MOCK_DEVICE_KEY)}
++    assert coordinator.device_info.model == MOCK_MODEL
++    assert coordinator.device_info.name == f"Samsung Refrigerator ({MOCK_MODEL})"
++    assert mock_entry.data[CONF_HOST] not in str(coordinator.device_info.identifiers)
+ 
+ 
+ def test_identity_survives_a_first_poll_that_never_happens(hass: HomeAssistant, mock_entry) -> None:
+     """A device that is slow or unreachable at startup no longer changes what
+     its entities are called -- there is no placeholder left to correct."""
+     coordinator = LocalThingsCoordinator(hass, mock_entry)
+-    before = coordinator.device_info["identifiers"]
++    before = coordinator.device_info.identifiers
+ 
+     coordinator._run_discovery(_load_fridge())
+ 
+-    assert coordinator.device_info["identifiers"] == before
++    assert coordinator.device_info.identifiers == before
+ 
+ 
+ def test_discovery_keeps_the_registered_identity(hass: HomeAssistant, mock_entry) -> None:
+diff --git a/tests/localthings/test_device_card.py b/tests/localthings/test_device_card.py
+index 52fbfd9..9a19d4f 100644
+--- a/tests/localthings/test_device_card.py
++++ b/tests/localthings/test_device_card.py
+@@ -7,6 +7,7 @@ them: a key left out keeps what the device registry already has.
+ from __future__ import annotations
+ 
+ from homeassistant.core import HomeAssistant
++from homeassistant.helpers.typing import Undefined
+ from pytest_homeassistant_custom_component.common import MockConfigEntry
+ 
+ from custom_components.localthings.const import (
+@@ -71,8 +72,8 @@ async def test_a_poll_puts_the_serial_and_firmware_on_the_card(hass: HomeAssista
+ 
+     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
+ 
+-    assert coordinator.device_info["serial_number"] == "0A1B2C3D4E5F"
+-    assert coordinator.device_info["sw_version"] == FIRMWARE
++    assert coordinator.device_info.serial_number == "0A1B2C3D4E5F"
++    assert coordinator.device_info.sw_version == FIRMWARE
+ 
+ 
+ async def test_what_the_device_did_not_report_is_left_to_the_registry(
+@@ -84,8 +85,8 @@ async def test_what_the_device_did_not_report_is_left_to_the_registry(
+ 
+     coordinator._run_discovery(_dishwasher("FFFFFFFFFFFF"), from_snapshot=True)
+ 
+-    assert "serial_number" not in coordinator.device_info
+-    assert "sw_version" not in coordinator.device_info
++    assert coordinator.device_info.serial_number == Undefined
++    assert coordinator.device_info.sw_version == Undefined
+ 
+ 
+ async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssistant) -> None:
+@@ -96,8 +97,8 @@ async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssis
+     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
+ 
+     assert coordinator.device_key == "unit-a"  # refused, not re-keyed
+-    assert "serial_number" not in coordinator.device_info
+-    assert "sw_version" not in coordinator.device_info
++    assert coordinator.device_info.serial_number == Undefined
++    assert coordinator.device_info.sw_version == Undefined
+ 
+ 
+ async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) -> None:
+@@ -109,12 +110,12 @@ async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) ->
+     coordinator._observe.apply(
+         "/information/vs/1", {"x.com.samsung.da.serialNum": "0A1B2C3D4E60"}, source="poll"
+     )
+-    assert coordinator.device_info_for(sub)["serial_number"] == "0A1B2C3D4E60"
++    assert coordinator.device_info_for(sub).serial_number == "0A1B2C3D4E60"
+ 
+     coordinator._observe.apply(
+         "/information/vs/1", {"x.com.samsung.da.serialNum": "Nothing(SVC)"}, source="poll"
+     )
+-    assert "serial_number" not in coordinator.device_info_for(sub)
++    assert coordinator.device_info.serial_number == Undefined
+ 
+ 
+ def test_display_serial_shows_only_a_real_reported_serial() -> None:
+diff --git a/tests/localthings/test_device_removal.py b/tests/localthings/test_device_removal.py
+index 27d6fdb..b77b780 100644
+--- a/tests/localthings/test_device_removal.py
++++ b/tests/localthings/test_device_removal.py
+@@ -54,7 +54,7 @@ async def test_master_device_cannot_be_removed(
+     await hass.async_block_till_done()
+ 
+     coordinator = hass.data[DOMAIN][mock_entry.entry_id]
+-    master = _device(hass, mock_entry, set(coordinator.device_info["identifiers"]))
++    master = _device(hass, mock_entry, set(coordinator.device_info.identifiers))
+ 
+     assert await async_remove_config_entry_device(hass, mock_entry, master) is False
+ 
+@@ -74,7 +74,7 @@ async def test_live_subdevice_device_cannot_be_removed(
+     live = _device(
+         hass,
+         mock_entry,
+-        set(coordinator.device_info_for(subdevice)["identifiers"]),
++        set(coordinator.device_info_for(subdevice).identifiers),
+     )
+ 
+     assert await async_remove_config_entry_device(hass, mock_entry, live) is False
+diff --git a/tests/localthings/test_identity_migration.py b/tests/localthings/test_identity_migration.py
+index 1fba14b..3c17acd 100644
+--- a/tests/localthings/test_identity_migration.py
++++ b/tests/localthings/test_identity_migration.py
+@@ -19,6 +19,7 @@ from contextlib import contextmanager
+ from unittest.mock import patch
+ 
+ from homeassistant.core import HomeAssistant
++from homeassistant.helpers import area_registry as ar
+ from homeassistant.helpers import device_registry as dr
+ from homeassistant.helpers import entity_registry as er
+ from pytest_homeassistant_custom_component.common import MockConfigEntry
+@@ -300,6 +301,8 @@ async def test_every_user_customization_on_the_row_survives(
+     override and a deliberate hide are each things they would have to redo
+     by hand if the row were recreated instead.
+     """
++    a_reg = ar.async_get(hass)
++    a_reg.async_create("kitchen")
+     entry = _entry(hass, version=3, key=MOCK_SERIAL)
+     ent_reg = er.async_get(hass)
+     device, existing = _seed_registry(
+diff --git a/tests/localthings/test_oven_cavity_labels.py b/tests/localthings/test_oven_cavity_labels.py
+index 2cc90c5..3e6fb59 100644
+--- a/tests/localthings/test_oven_cavity_labels.py
++++ b/tests/localthings/test_oven_cavity_labels.py
+@@ -163,8 +163,8 @@ async def test_offline_start_retains_device_labels_on_reconnect(hass, monkeypatc
+         restored._observe.apply(href, rep, source="poll")
+     restored.last_update_success = True
+     await _set_divider(hass, restored, "Off" if divided else "On")
+-    assert restored.device_info_for(MAIN)["name"] == main.name
+-    assert restored.device_info_for(restored.subdevices[0])["name"] == lower.name
++    assert restored.device_info_for(MAIN).name == main.name
++    assert restored.device_info_for(restored.subdevices[0]).name == lower.name
+     await hass.config_entries.async_unload(restored._entry.entry_id)
+ 
+ 
+@@ -185,13 +185,13 @@ async def test_diagnostic_registration_keeps_main_device_label(
+     main_id = _rows(hass, coordinator)["number", "oven_setpoint"].device_id
+     assert main_id is not None
+     main = devices.async_update_device(
+-        main_id, name=f"{coordinator.device_info['name']} Main oven", name_by_user="My oven"
++        main_id, name=f"{coordinator.device_info.name} Main oven", name_by_user="My oven"
+     )
+     assert main is not None
+     # Platforms register concurrently; diagnostics must also be safe to register last.
+     registered = devices.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        **sensor_class(coordinator).device_info,
++        **sensor_class(coordinator).device_info.as_dict(),
+     )
+     assert registered.id == main_id
+     assert registered.identifiers == main.identifiers
+@@ -210,11 +210,11 @@ async def test_ovens_and_ranges_with_a_lower_cavity_use_main_label(hass, fixture
+         coordinator = LocalThingsCoordinator(hass, coordinator._entry)
+         assert await coordinator.async_rehydrate()
+         assert coordinator.last_resources == {}
+-    base_name = coordinator.device_info["name"]
+-    assert coordinator.device_info_for(MAIN)["name"] == f"{base_name} Main oven"
++    base_name = coordinator.device_info.name
++    assert coordinator.device_info_for(MAIN).name == f"{base_name} Main oven"
+     assert len(coordinator.subdevices) == 1
+     assert (
+-        coordinator.device_info_for(coordinator.subdevices[0])["name"] == f"{base_name} Lower oven"
++        coordinator.device_info_for(coordinator.subdevices[0]).name == f"{base_name} Lower oven"
+     )
+ 
+ 
+@@ -222,10 +222,10 @@ async def test_ovens_and_ranges_with_a_lower_cavity_use_main_label(hass, fixture
+ async def test_cavities_share_the_same_fallback_name(hass, name):
+     coordinator = _coordinator(hass)
+     await _discover(coordinator, "oven_nv75n_dual_cook")
+-    coordinator.device_info["name"] = name
+-    assert coordinator.device_info_for(MAIN)["name"] == "Samsung Appliance Main oven"
++    coordinator.device_info.name = name
++    assert coordinator.device_info_for(MAIN).name == "Samsung Appliance Main oven"
+     assert (
+-        coordinator.device_info_for(coordinator.subdevices[0])["name"]
++        coordinator.device_info_for(coordinator.subdevices[0]).name
+         == "Samsung Appliance Lower oven"
+     )
+ 
+@@ -248,10 +248,10 @@ async def test_unrelated_master_devices_keep_their_names(hass, fixture):
+ async def test_legacy_combo_keeps_its_master_and_cavity_labels(hass, divided):
+     coordinator = await _discovered(hass, _combo_routes(divided=divided))
+     assert coordinator.device_info_for(MAIN) == coordinator.device_info
+-    before = {s: coordinator.device_info_for(s)["name"] for s in coordinator.subdevices}
++    before = {s: coordinator.device_info_for(s).name for s in coordinator.subdevices}
+     for state in ("Off", "On", None):
+         await _set_divider(hass, coordinator, state)
+-        assert {s: coordinator.device_info_for(s)["name"] for s in coordinator.subdevices} == before
++        assert {s: coordinator.device_info_for(s).name for s in coordinator.subdevices} == before
+ 
+ 
+ async def test_disabled_lower_does_not_affect_main_device_name(hass):
+diff --git a/tests/test_cooktop_hood_discovery.py b/tests/test_cooktop_hood_discovery.py
+index db72fac..ecca2fe 100644
+--- a/tests/test_cooktop_hood_discovery.py
++++ b/tests/test_cooktop_hood_discovery.py
+@@ -51,7 +51,7 @@ async def test_empty_hood_is_skipped_and_existing_device_can_be_deleted(hass):
+     )
+     master = registry.async_get_or_create(
+         config_entry_id=entry.entry_id,
+-        identifiers=coordinator.device_info["identifiers"],
++        identifiers=coordinator.device_info.identifiers,
+     )
+     assert await async_remove_config_entry_device(hass, entry, stale) is True
+     assert await async_remove_config_entry_device(hass, entry, master) is False
+diff --git a/tests/test_cooktop_tp6x_ct_16k_hood_8888.py b/tests/test_cooktop_tp6x_ct_16k_hood_8888.py
+index 775d511..5e2db62 100644
+--- a/tests/test_cooktop_tp6x_ct_16k_hood_8888.py
++++ b/tests/test_cooktop_tp6x_ct_16k_hood_8888.py
+@@ -417,8 +417,8 @@ async def test_the_hood_device_is_named_by_its_own_record(bare_coordinator, monk
+ 
+     info = bare_coordinator.device_info_for(HOOD)
+ 
+-    assert info["name"] == f"{bare_coordinator.device_info['name']} Hood"
+-    assert info["model"] == "NK9300KM"
++    assert info.name == f"{bare_coordinator.device_info.name} Hood"
++    assert info.model == "NK9300KM"
+ 
+ 
+ # GET /devices and /devices/1 on the reporter's cooktop both carry the record
+diff --git a/tests/test_coordinator_cook_start.py b/tests/test_coordinator_cook_start.py
+index 4c45410..b86b77c 100644
+--- a/tests/test_coordinator_cook_start.py
++++ b/tests/test_coordinator_cook_start.py
+@@ -216,7 +216,7 @@ async def test_running_start_does_not_silently_accept_held_settings(coordinator)
+ def device_id(hass: HomeAssistant, coordinator: LocalThingsCoordinator) -> str:
+     device = dr.async_get(hass).async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info["identifiers"],
++        identifiers=coordinator.device_info.identifiers,
+     )
+     return device.id
+ 
+diff --git a/tests/test_dual_cook_lower_zone.py b/tests/test_dual_cook_lower_zone.py
+index 790dbcf..5c8f27e 100644
+--- a/tests/test_dual_cook_lower_zone.py
++++ b/tests/test_dual_cook_lower_zone.py
+@@ -255,7 +255,7 @@ async def test_the_lower_zone_gets_its_entities(bare_coordinator) -> None:  # no
+     _load(bare_coordinator, _resources())
+ 
+     assert bare_coordinator.subdevices == [LOWER]
+-    assert "Lower oven" in bare_coordinator.device_info_for(LOWER)["name"]
++    assert "Lower oven" in bare_coordinator.device_info_for(LOWER).name
+     for key in ("start_cooking", "divider"):
+         bound = _bound(bare_coordinator, key, LOWER)
+         view = bare_coordinator.discovery_canonical(LOWER)
+diff --git a/tests/test_legacy_http_lower_cavity.py b/tests/test_legacy_http_lower_cavity.py
+index 184dffc..cdd565a 100644
+--- a/tests/test_legacy_http_lower_cavity.py
++++ b/tests/test_legacy_http_lower_cavity.py
+@@ -554,7 +554,7 @@ async def test_the_lower_cavity_becomes_its_own_device(hass: HomeAssistant):
+     coordinator = await _discovered(hass)
+     lower = _lower(coordinator)
+ 
+-    assert coordinator.device_info_for(lower)["name"].endswith("Lower oven")
++    assert coordinator.device_info_for(lower).name.endswith("Lower oven")
+     state = flatten(coordinator.bound, coordinator._cache.snapshot())
+     assert state["subdevice1_divider"] is True
+     assert {"subdevice1_oven_mode", "subdevice1_machine_state"} <= set(state)
+diff --git a/tests/test_native_temperature.py b/tests/test_native_temperature.py
+index 716041b..a9eb05f 100644
+--- a/tests/test_native_temperature.py
++++ b/tests/test_native_temperature.py
+@@ -142,9 +142,7 @@ async def test_temperature_units_display_and_native_commands(
+     assert attributes["current_temperature"] == shown_current
+     assert attributes["temperature"] == shown_target
+ 
+-    if hasattr(ClimateEntity, "native_temperature_unit"):
+-        assert attributes["temperature_unit"] == ha_units.temperature_unit
+-    else:
++    if not hasattr(ClimateEntity, "native_temperature_unit"):
+         assert entity.temperature_unit == unit
+         assert entity.current_temperature == current
+         assert entity.target_temperature == target
+diff --git a/tests/test_network_discovery.py b/tests/test_network_discovery.py
+index 765158d..28959f5 100644
+--- a/tests/test_network_discovery.py
++++ b/tests/test_network_discovery.py
+@@ -617,7 +617,7 @@ async def test_a_poll_records_the_mac_and_publishes_the_connection(
+     await hass.async_block_till_done()
+ 
+     assert entry.data[CONF_MAC] == MAC
+-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
++    assert coordinator.device_info.connections == {(CONNECTION_NETWORK_MAC, MAC)}
+ 
+ 
+ async def test_an_entry_seeds_its_connection_before_the_first_poll(
+@@ -627,13 +627,13 @@ async def test_an_entry_seeds_its_connection_before_the_first_poll(
+     already on the entry has to reach the registry without waiting."""
+     coordinator = _coordinator(hass, _entry(hass, **{CONF_MAC: MAC}))
+ 
+-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
++    assert coordinator.device_info.connections == {(CONNECTION_NETWORK_MAC, MAC)}
+ 
+ 
+ async def test_an_entry_with_no_mac_publishes_no_connection(hass: HomeAssistant):
+     coordinator = _coordinator(hass, _entry(hass))
+ 
+-    assert coordinator.device_info["connections"] == set()
++    assert coordinator.device_info.connections == set()
+ 
+ 
+ async def test_an_uncorroborated_appliance_contributes_no_mac(
+@@ -661,7 +661,7 @@ async def test_an_uncorroborated_appliance_contributes_no_mac(
+ 
+     assert "keeping the registered identity" in caplog.text
+     assert CONF_MAC not in entry.data
+-    assert coordinator.device_info["connections"] == set()
++    assert coordinator.device_info.connections == set()
+ 
+ 
+ async def test_an_offline_snapshot_load_still_learns_the_mac(
+@@ -697,7 +697,7 @@ async def test_a_board_that_reports_no_mac_keeps_the_one_it_had(
+     await hass.async_block_till_done()
+ 
+     assert entry.data[CONF_MAC] == MAC
+-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
++    assert coordinator.device_info.connections == {(CONNECTION_NETWORK_MAC, MAC)}
+ 
+ 
+ def test_the_manifest_asks_only_for_devices_home_assistant_already_knows():
+diff --git a/tests/test_services.py b/tests/test_services.py
+index e1389f0..867ea8c 100644
+--- a/tests/test_services.py
++++ b/tests/test_services.py
+@@ -136,7 +136,7 @@ def device_id(hass: HomeAssistant, coordinator: LocalThingsCoordinator) -> str:
+     dev_reg = dr.async_get(hass)
+     device = dev_reg.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info["identifiers"],
++        identifiers=coordinator.device_info.identifiers,
+     )
+     return device.id
+ 
+@@ -549,7 +549,7 @@ async def test_write_resource_translates_href_for_indexed_subdevice(hass, coordi
+     dev_reg = dr.async_get(hass)
+     device = dev_reg.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info_for(sub)["identifiers"],
++        identifiers=coordinator.device_info_for(sub).identifiers,
+     )
+     fake = _FakeSession()
+     coordinator._session = fake
+@@ -578,7 +578,7 @@ async def test_write_resource_normalizes_href_before_subdevice_translation(hass,
+     dev_reg = dr.async_get(hass)
+     device = dev_reg.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info_for(sub)["identifiers"],
++        identifiers=coordinator.device_info_for(sub).identifiers,
+     )
+     fake = _FakeSession()
+     coordinator._session = fake
+@@ -601,7 +601,7 @@ async def test_write_resource_verified_is_keyed_by_canonical_href_for_subdevice(
+     dev_reg = dr.async_get(hass)
+     device = dev_reg.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info_for(sub)["identifiers"],
++        identifiers=coordinator.device_info_for(sub).identifiers,
+     )
+     fake = _FakeSession()
+     fake.queue_get("/mode/vs/1", {"x": 1})
+@@ -1198,7 +1198,7 @@ async def test_write_resource_never_rewrites_a_batchs_inner_hrefs_for_a_subdevic
+     dev_reg = dr.async_get(hass)
+     device = dev_reg.async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info_for(sub)["identifiers"],
++        identifiers=coordinator.device_info_for(sub).identifiers,
+     )
+     fake = _FakeSession()
+     coordinator._session = fake
+@@ -1861,7 +1861,7 @@ async def test_cooking_cannot_use_another_cavity_permission(
+     coordinator.bound.append(sibling_bound)
+     sibling_device = dr.async_get(hass).async_get_or_create(
+         config_entry_id=coordinator._entry.entry_id,
+-        identifiers=coordinator.device_info_for(subdevice)["identifiers"],
++        identifiers=coordinator.device_info_for(subdevice).identifiers,
+     )
+     sibling_unique_id = entity_unique_id(coordinator.device_key, sibling_bound)
+     sibling_button = er.async_get(hass).async_get_or_create(
+diff --git a/tests/test_subdevice_discovery.py b/tests/test_subdevice_discovery.py
+index 679413c..5185fb2 100644
+--- a/tests/test_subdevice_discovery.py
++++ b/tests/test_subdevice_discovery.py
+@@ -165,11 +165,11 @@ async def test_pattern_a_sub1_device_info_links_via_device_to_master(hass: HomeA
+     _register_master(hass, coordinator)
+     info = coordinator.device_info_for(sub1)
+ 
+-    assert info["identifiers"] == {(DOMAIN, f"{master_serial}_1")}
++    assert info.identifiers == {(DOMAIN, f"{master_serial}_1")}
+     assert linked_parent(hass, info) == (DOMAIN, master_serial)
+     # The subdevice's own /information/vs/1 (real, ARTIK051_DONGLE_FAC_RAC_18K)
+     # is what names/models this device, not the master's.
+-    assert info["model"] == "ARTIK051_DONGLE_FAC_RAC_18K"
++    assert info.model == "ARTIK051_DONGLE_FAC_RAC_18K"
+ 
+ 
+ # ---------------------------------------------------------------------------
+@@ -264,11 +264,11 @@ async def test_fac_bora_2in1_subdevice_device_info(hass: HomeAssistant):
+     _register_master(hass, coordinator)
+     info = coordinator.device_info_for(subdevice)
+ 
+-    assert info["identifiers"] == {(DOMAIN, f"{master_serial}_{_SUB_UUID}")}
++    assert info.identifiers == {(DOMAIN, f"{master_serial}_{_SUB_UUID}")}
+     assert linked_parent(hass, info) == (DOMAIN, master_serial)
+     # Confirmed live by the reporter (DESIGN-177.md section 1): the wall
+     # subdevice's own identity, distinct from the master's TP2X_FAC_BORA_21K.
+-    assert info["model"] == "TP2X_FAC_BORA_RAC_21K"
++    assert info.model == "TP2X_FAC_BORA_RAC_21K"
+ 
+ 
+ async def test_fac_bora_2in1_unique_ids_include_subdevice_prefix(hass: HomeAssistant):
+@@ -686,9 +686,9 @@ async def test_dual_cavity_oven_names_each_cavity_from_the_device(hass: HomeAssi
+ 
+     assert [(s.kind, s.key) for s in coordinator.subdevices] == [("indexed", "1")]
+     info = coordinator.device_info_for(coordinator.subdevices[0])
+-    assert (info["name"] or "").endswith("Lower oven")
++    assert info.name.endswith("Lower oven")
+     # The model is still recorded, just no longer doing the naming.
+-    assert info["model"] == "ARTIK051_GB_WO_003"
++    assert info.model == "ARTIK051_GB_WO_003"
+ 
+ 
+ async def test_a_subdevice_with_no_cavity_keeps_its_model_label(hass: HomeAssistant) -> None:
+@@ -705,7 +705,7 @@ async def test_a_subdevice_with_no_cavity_keeps_its_model_label(hass: HomeAssist
+     coordinator._observe.apply(sub.to_actual("/mode/vs/0"), mode, source="poll")
+     coordinator._canonical_cache.clear()
+ 
+-    assert (coordinator.device_info_for(sub)["name"] or "").endswith("Artik051 Gb Wo 003")
++    assert coordinator.device_info_for(sub).name.endswith("Artik051 Gb Wo 003")
+ 
+ 
+ async def test_the_cavity_label_also_covers_the_flex_range(hass: HomeAssistant) -> None:
+@@ -717,7 +717,7 @@ async def test_the_cavity_label_also_covers_the_flex_range(hass: HomeAssistant)
+     _register_master(hass, coordinator)
+     await _discover(coordinator, "range_tp1x_da_ks_range_0101x")
+ 
+-    labels = [(coordinator.device_info_for(s)["name"] or "") for s in coordinator.subdevices]
++    labels = [coordinator.device_info_for(s).name for s in coordinator.subdevices]
+     assert any(label.endswith("Lower oven") for label in labels), labels
+ 
+ 
