@@ -44,6 +44,8 @@ buildPythonPackage rec {
     webtest
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio_0
     pytest-aiohttp
