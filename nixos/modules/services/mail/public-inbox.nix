@@ -368,7 +368,8 @@ in
             types.submodule {
               freeformType = types.attrsOf iniAtom;
               options.cgitUrl = mkOption {
-                type = types.str;
+                type = with types; nullOr str;
+                default = null;
                 description = "URL of a cgit instance";
               };
               options.dir = mkOption {
