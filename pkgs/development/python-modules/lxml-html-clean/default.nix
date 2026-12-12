@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lxml-html-clean";
-  version = "0.4.5";
+  version = "0.4.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fedora-python";
     repo = "lxml_html_clean";
     tag = finalAttrs.version;
-    hash = "sha256-R2FRaIgO0n9hNbKY4HYeqO0THXrXYokQekqers/Q1ao=";
+    hash = "sha256-z2bm8dFAkAqHYov/y3pTt129pV79CGd9wY7LL4Z282A=";
   };
 
   build-system = [ setuptools ];
