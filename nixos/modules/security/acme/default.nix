@@ -39,37 +39,6 @@ let
 
   isDomainName = name: !isIP name;
 
-  # Lockdir is acme-setup.service's RuntimeDirectory.
-  # Since that service is a oneshot with RemainAfterExit,
-  # the folder will exist during all renewal services.
-  lockdir = "/run/acme/";
-
-  wrapInFlock =
-    script:
-    # explainer: https://stackoverflow.com/a/60896531
-    ''
-      maxConcurrentRenewals=${toString cfg.maxConcurrentRenewals}
-
-      acquireLock() {
-        echo "Waiting to acquire lock in ${lockdir}"
-        while true; do
-          for i in $(seq 1 $maxConcurrentRenewals); do
-            exec {LOCKFD}> "${lockdir}/$i.lock"
-            if ${pkgs.flock}/bin/flock -n ''${LOCKFD}; then
-              return 0
-            fi
-            exec {LOCKFD}>&-
-          done
-          sleep 1;
-        done
-      }
-
-      if [ "$maxConcurrentRenewals" -gt "0" ]; then
-        acquireLock
-      fi
-    ''
-    + script;
-
   # We need to collect all the ACME webroots to grant them write
   # access in the systemd service.
   webroots = lib.remove null (
@@ -99,7 +68,6 @@ let
     ProtectSystem = "strict";
     ReadWritePaths = [
       "/var/lib/acme"
-      lockdir
     ]
     # Prevent runtime breakage by only adding non-overlapping paths.
     ++ (lib.filter (x: !(lib.strings.hasPrefix "/var/lib/acme/" x)) webroots);
@@ -200,11 +168,6 @@ let
       ];
       BindPaths = "/var/lib/acme/.minica:/tmp/ca";
       StateDirectoryMode = "0755";
-
-      # Creates ${lockdir}. Earlier RemainAfterExit=true means
-      # it does not get deleted immediately.
-      RuntimeDirectory = "acme";
-      RuntimeDirectoryMode = "0700";
 
       # Generally, we don't write anything that should be group accessible.
       # Group varies for most ACME units, and setup files are only used
@@ -402,6 +365,7 @@ let
         };
 
         serviceConfig = commonServiceConfig // {
+          Slice = "system-acme-certs.slice";
           Group = data.group;
           UMask = "0027";
 
@@ -418,7 +382,7 @@ let
         # Working directory will be /tmp
         # minica will output to a folder sharing the name of the first domain
         # in the list, which will be ${data.domain}
-        script = wrapInFlock ''
+        script = ''
           set -ex
 
           # Regenerate self-signed certificates (in case the SANs change) until we
@@ -489,6 +453,7 @@ let
         serviceConfig =
           commonServiceConfig
           // {
+            Slice = "system-acme-certs.slice";
             Group = data.group;
 
             RestartSec = data.renewIntervalFailed;
@@ -541,7 +506,7 @@ let
               };
 
         # Working directory will be /tmp
-        script = wrapInFlock ''
+        script = ''
           ${lib.optionalString data.enableDebugLogs "set -x"}
           set -euo pipefail
 
@@ -1365,6 +1330,10 @@ in
       systemd.timers = lib.mapAttrs' (
         cert: conf: lib.nameValuePair "acme-renew-${cert}" conf.renewTimer
       ) certConfigs;
+
+      systemd.slices."system-acme-certs".sliceConfig = {
+        ConcurrencySoftMax = cfg.maxConcurrentRenewals;
+      };
 
       systemd.tmpfiles.settings."10-acme" =
         lib.genAttrs
