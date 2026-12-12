@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   coreutils,
   findutils,
@@ -21,7 +22,14 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-JSy6bI6XHW4JkXwffbfSFJj46BUqJvRG83sfOi8AcHM=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of helm-git and helm-git-plugin.sh
+  ];
 
   # NOTE: helm-git is comprised of shell scripts.
   dontBuild = true;
