@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   installShellFiles,
 }:
@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0670a5sghvqx32c9gfsird15mg9nqcvwxsrfcjrwc0sj7br9bd2g";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of zfsnap
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     # Use zfs binaries from PATH, because often the zfs package from nixpkgs is
