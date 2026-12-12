@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchpatch,
   fetchurl,
   ghostscript,
@@ -35,8 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ libpng ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of fig2ps2tex and pic2tpic
+    libpng
+  ];
 
   env.GSEXE = "${ghostscript}/bin/gs";
 
