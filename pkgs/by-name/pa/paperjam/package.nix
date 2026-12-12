@@ -17,10 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ooGRLQCpNfSQziCHPoe4LVIDu2GAMmvhvsYBhKyrMPw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ asciidoc ];
+
   buildInputs = [
     qpdf
     libpaper
-    asciidoc
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
 
