@@ -6,6 +6,7 @@
   curl,
   libpq,
   yajl,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -54,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   );
 
   enableParallelBuilding = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
+  };
 
   meta = {
     # last successful hydra build on darwin was in 2025
