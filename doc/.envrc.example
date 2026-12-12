@@ -1,0 +1,3 @@
+use nix
+# alternatively, unpinned:
+#use nix --arg nixpkgs ../.
