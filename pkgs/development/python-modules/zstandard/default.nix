@@ -1,35 +1,38 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   isPyPy,
   cffi,
+  packaging,
   setuptools,
   hypothesis,
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "zstandard";
-  version = "0.25.0";
+  version = "0.26.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-dxPhF50WLPXHkG2oduwsy5w6ncvf/vDMf3DDZnogXws=";
+  src = fetchFromGitHub {
+    owner = "indygreg";
+    repo = "python-zstandard";
+    tag = finalAttrs.version;
+    hash = "sha256-5Iswxb0k2i7Yx9GEk7Z312/CDJK/G8ZxZz/DCeLSFkI=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "cffi~=" "cffi>="
-  '';
-
   build-system = [
-    cffi
+    packaging
     setuptools
+  ]
+  ++ lib.optionals (!isPyPy) [
+    cffi
   ];
 
-  dependencies = lib.optionals isPyPy [ cffi ];
+  optional-dependencies = {
+    cffi = lib.optionals (!isPyPy) [ cffi ];
+  };
 
   # python-zstandard depends on unstable zstd C APIs and may break with version mismatches,
   # so we don't provide system zstd for this package
@@ -47,9 +50,10 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "zstandard" ];
 
   meta = {
+    changelog = "https://github.com/indygreg/python-zstandard/releases/tag/${finalAttrs.src.tag}";
     description = "Zstandard bindings for Python";
     homepage = "https://github.com/indygreg/python-zstandard";
     license = lib.licenses.bsd3;
     maintainers = [ ];
   };
-}
+})
