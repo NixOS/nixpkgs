@@ -10,15 +10,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sftool";
-  version = "0.2.5";
+  version = "0.2.8";
   src = fetchFromGitHub {
     owner = "OpenSiFli";
     repo = "sftool";
     tag = finalAttrs.version;
-    hash = "sha256-ty95ZIFztbYOzdNfWNiDbPNbY3Jqyz2e2PZphPWE1mA=";
+    hash = "sha256-uwQq68G8H6hKyT3YoP1zwMKP5l3z3Q0L5+SS9XI78lk=";
   };
 
-  cargoHash = "sha256-0V+n6QhKfzQVy6emzNX6178PtYTaHVSWL5tW5BvqEpU=";
+  cargoHash = "sha256-DZ2CsPl/ax2Ak88Va4tZxOnyS++pQs6zHw2uYfWFGdU=";
 
   nativeBuildInputs = [
     pkg-config
