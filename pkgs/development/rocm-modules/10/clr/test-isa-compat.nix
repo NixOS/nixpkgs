@@ -49,7 +49,7 @@ let
 in
 makeImpureTest {
   inherit name;
-  testedPackage = "rocmPackages.clr";
+  testedPackage = "rocmPackages_10.clr";
 
   sandboxPaths = [
     "/sys"

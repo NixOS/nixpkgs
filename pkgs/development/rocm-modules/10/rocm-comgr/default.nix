@@ -59,13 +59,15 @@ stdenv.mkDerivation (finalAttrs: {
     llvm.llvm
     llvm.clang-unwrapped
     llvm.lld
+    llvm.spirv-llvm-translator
     rocm-device-libs
     zlib
     zstd
   ];
 
   cmakeFlags = [
-    "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}"
+    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "AMDGPU;SPIRV;${llvmNativeTarget}")
+    (lib.cmakeFeature "LLVM_EXTERNAL_SPIRV_LLVM_TRANSLATOR_SOURCE_DIR" llvm.spirv-llvm-translator.src.outPath)
   ];
 
   meta = {
