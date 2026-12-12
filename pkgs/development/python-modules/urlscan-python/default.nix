@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [ httpx ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-freezer
     pytest-httpserver
