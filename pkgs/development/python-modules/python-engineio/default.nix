@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "python-engineio";
-  version = "4.15.1";
+  version = "4.15.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "miguelgrinberg";
     repo = "python-engineio";
     tag = "v${version}";
-    hash = "sha256-eGpTAzOKuaCT+oj88RIkxXAQceNFnBG/9s6ht6GBNbw=";
+    hash = "sha256-6FGULDhFfge/SZIgseh/AUJ9qkutSotOgRIeZZfG7II=";
   };
 
   build-system = [ setuptools ];
