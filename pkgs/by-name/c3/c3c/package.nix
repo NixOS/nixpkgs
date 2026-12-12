@@ -8,6 +8,8 @@
   libxml2,
   libffi,
   xar,
+  apple-sdk,
+  linkFarm,
   versionCheckHook,
   rev ? "unknown",
   debug ? false,
@@ -55,6 +57,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals llvmPackages.stdenv.hostPlatform.isDarwin [ xar ];
 
   nativeCheckInputs = [ python3 ];
+
+  # c3c looks for a macOS SDK in Xcode or the Command Line Tools, which the
+  # build sandbox hides, and then in $XDG_CACHE_HOME/c3/MacOSX.sdk
+  env = lib.optionalAttrs llvmPackages.stdenv.hostPlatform.isDarwin {
+    XDG_CACHE_HOME = linkFarm "c3c-sdk-cache" { "c3/MacOSX.sdk" = apple-sdk.sdkroot; };
+  };
 
   doCheck =
     lib.elem llvmPackages.stdenv.system [
