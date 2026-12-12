@@ -28,6 +28,8 @@ buildPythonPackage rec {
     mkdocs-material-extensions
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     aiosmtpd
     pytestCheckHook
