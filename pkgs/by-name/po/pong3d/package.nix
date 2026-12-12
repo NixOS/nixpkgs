@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
 
+  bashNonInteractive,
   libx11,
 }:
 
@@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
        #include <string.h>"
   '';
 
-  buildInputs = [ libx11 ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the 3dpong-*.sh scripts
+    libx11
+  ];
 
   makeFlags = [
     "PREFIX=$(out)"
