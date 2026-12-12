@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   cacert,
   cmake,
   fetchFromGitHub,
@@ -48,6 +49,9 @@ stdenvNoCC.mkDerivation rec {
     ./Remove-git-reset.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     git
@@ -57,6 +61,10 @@ stdenvNoCC.mkDerivation rec {
     autoPatchelfHook
     jq
     removeReferencesTo
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of osqueryctl
   ];
 
   postPatch = ''
