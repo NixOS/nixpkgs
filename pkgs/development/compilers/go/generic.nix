@@ -124,8 +124,6 @@ lib.extendMkDerivation {
           export GO_LDSO=$(cat $NIX_CC/nix-support/dynamic-linker)
         fi
 
-        export PATH=$(pwd)/bin:$PATH
-
         ${lib.optionalString isCross ''
           # "Command line to run to compile C code for GOHOSTARCH."
           # Go's "host" is our buildPlatform.
@@ -134,7 +132,7 @@ lib.extendMkDerivation {
         ulimit -a
 
         pushd src
-        ./make.bash
+        ./make.bash -no-banner
         popd
         runHook postBuild
       '';
@@ -169,7 +167,7 @@ lib.extendMkDerivation {
       installPhase = ''
         runHook preInstall
         mkdir -p $out/share/go
-        cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
+        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE PATENTS $out/share/go
         mkdir -p $out/bin
         ln -s $out/share/go/bin/* $out/bin
         runHook postInstall

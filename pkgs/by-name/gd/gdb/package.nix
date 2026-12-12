@@ -67,11 +67,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
-  version = "17.2";
+  version = "18.1";
 
   src = fetchurl {
     url = "mirror://gnu/gdb/gdb-${finalAttrs.version}.tar.xz";
-    hash = "sha256-HANsDXLks9H7XJTIhjKt1vnXb018TS6nk8EqnxmjIow=";
+    hash = "sha256-zZ/D/itHdDhA5CwVktPYf4MC6xhjnAuLS6CJgALiNI8=";
   };
 
   postPatch =
@@ -196,7 +196,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     # Remove Info files already provided by Binutils and other packages.
     rm -v $out/share/info/bfd.info
-
+  ''
+  + optionalString pythonSupport ''
     # Make sure pyc files are generated before fixup
     python3 -m compileall $out/share/gdb/python/gdb
   '';
@@ -217,6 +218,8 @@ stdenv.mkDerivation (finalAttrs: {
       update-source-version ${pname} "$new_version"
     '';
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "GNU Project debugger";

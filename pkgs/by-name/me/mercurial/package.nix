@@ -37,27 +37,26 @@ let
     pygments
     setuptools
     setuptools-scm
-    pip
     ;
 
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mercurial${lib.optionalString fullBuild "-full"}";
-  version = "7.2.2";
+  version = "7.2.6";
 
   src = fetchurl {
     url = "https://mercurial-scm.org/release/mercurial-${finalAttrs.version}.tar.gz";
-    hash = "sha256-8uyOfu7wUAWRcG03RVXwzrEYgiBo51+jsyvgfdIYT2w=";
+    hash = "sha256-klyuDdoal0Bu+ZnlPJKh0Y7zda3ULi01QVv0gRWjF5k=";
   };
 
-  pyproject = false;
+  pyproject = true;
 
   cargoDeps =
     if rustSupport then
       rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) src;
         name = "mercurial-${finalAttrs.version}";
-        hash = "sha256-OGsHK3Bh47V4n+7HYpVp/jymCz1QY45rkWlAW0Hob7g=";
+        hash = "sha256-DOorUsdqr8vO2z5oucgiygpeeS1pxlir5cH6lqw0PHw=";
         sourceRoot = "mercurial-${finalAttrs.version}/rust";
       }
     else
@@ -78,7 +77,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     installShellFiles
     setuptools
     setuptools-scm
-    pip
   ]
   ++ lib.optionals rustSupport [
     rustPlatform.cargoSetupHook
@@ -93,7 +91,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     zstd
   ];
 
-  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional rustSupport "PURE=--rust";
+  pypaBuildFlags = lib.optional rustSupport "--config-setting=--global-option=--rust";
 
   postInstall =
     (lib.optionalString guiSupport ''
@@ -148,9 +146,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
         pname = "${finalAttrs.pname}-with-extensions";
 
         inherit (finalAttrs) src version meta;
-
-        buildInputs = finalAttrs.buildInputs ++ finalAttrs.propagatedBuildInputs;
-        nativeBuildInputs = finalAttrs.nativeBuildInputs;
 
         dontUnpack = true;
         dontPatch = true;

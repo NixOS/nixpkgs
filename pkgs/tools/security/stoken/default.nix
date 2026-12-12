@@ -21,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8N7TXdBu37eXWIKCBdaXVW0pvN094oRWrdlcy9raddI=";
   };
 
+  patches = [
+    # https://github.com/stoken-dev/stoken/pull/83
+    ./nettle-4-compat.patch
+  ];
+
   strictDeps = true;
 
   nativeBuildInputs = [

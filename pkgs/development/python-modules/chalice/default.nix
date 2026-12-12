@@ -102,6 +102,8 @@ buildPythonPackage (finalAttrs: {
     "test_can_update_lambda_event_source"
     # racy
     "test_can_reload_when_file_created"
+    # UserWarning: pkg_resources is deprecated as an API.
+    "test_can_invoke_pip"
   ];
 
   pythonImportsCheck = [ "chalice" ];

@@ -6,6 +6,7 @@
   gtest,
   fetchFromGitHub,
   fetchpatch,
+  replaceVars,
   testers,
   nix-update-script,
 }:
@@ -31,6 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./move-contrib-to-its-own-output.patch
 
+    # EMU128 still seems busted w/ GCC16 on at least powerpc64-linux
+    # https://github.com/google/highway/pull/3024
+    # https://github.com/google/highway/pull/3027
+    # Having it as the fallback w/ GCC16 causes >140 failures in libjxl test suite, all goes away with SCALAR
+    (replaceVars ./extend-broken-emu128-check.patch {
+      gccMajorVersionWithBorkedEmu128 =
+        if (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isBigEndian) then "17" else "16";
+    })
+
     # backport GCC 16/aarch64 fix
     (fetchpatch {
       url = "https://github.com/google/highway/commit/8a0da774fe6b3f9ab02f5f33e763b8c2133f38fc.patch";
@@ -52,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
   checkInputs = [
     gtest
   ];
+
+  strictDeps = true;
 
   # Required for case-insensitive filesystems ("BUILD" exists)
   dontUseCmakeBuildDir = true;
@@ -102,6 +114,9 @@ stdenv.mkDerivation (finalAttrs: {
     tests.pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
     };
+    tests.cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
 
   meta = {
@@ -116,6 +131,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkgConfigModules = [
       "libhwy"
       "libhwy-contrib"
+    ];
+    cmakeConfigModules = [
+      "hwy"
     ];
   };
 })

@@ -4,10 +4,11 @@
   fetchFromGitHub,
   meson,
   ninja,
+  testers,
   unstableGitUpdater,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mutest";
   version = "0-unstable-2023-02-24";
 
@@ -20,7 +21,7 @@ stdenv.mkDerivation {
     owner = "ebassi";
     repo = "mutest";
     rev = "18a20071773f7c4b75e82a931ef9b916b273b3e5";
-    sha256 = "z0kASte0/I48Fgxhblu24MjGHidWomhfFOhfStGtPn4=";
+    hash = "sha256-z0kASte0/I48Fgxhblu24MjGHidWomhfFOhfStGtPn4=";
   };
 
   nativeBuildInputs = [
@@ -30,8 +31,12 @@ stdenv.mkDerivation {
 
   doCheck = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru = {
     updateScript = unstableGitUpdater { };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   meta = {
@@ -40,5 +45,6 @@ stdenv.mkDerivation {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ jtojnar ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "mutest-1" ];
   };
-}
+})

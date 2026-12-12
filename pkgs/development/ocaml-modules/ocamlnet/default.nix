@@ -9,7 +9,6 @@
   findlib,
   camlzip,
   gnutls,
-  nettle,
 }:
 
 stdenv.mkDerivation rec {
@@ -31,7 +30,6 @@ stdenv.mkDerivation rec {
     ncurses
     camlzip
     gnutls
-    nettle
   ];
 
   strictDeps = true;
