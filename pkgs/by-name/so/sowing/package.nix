@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromBitbucket,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-ol0xNAnL7ULU1CiGCFZrV37IAV4z1bcWa0f+tuMhQC8=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/bib2html, bin/pstogif and bin/pstoxbm
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Tools for documenting and improving portability";
