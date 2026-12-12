@@ -7,30 +7,30 @@
   "fetchurlAttrSet": {
     "docker-credential-up": {
       "aarch64-darwin": {
-        "hash": "sha256-5RSGurfqTB33V4b0XJRzGvOIhIO858MZScmelDWACjg=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/darwin_arm64/docker-credential-up.tar.gz"
+        "hash": "sha256-ZjE2enRYlOjRCZdvH5bt6cUMG2uKwCwXv8l05LJ3PZ0=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/darwin_arm64/docker-credential-up.tar.gz"
       },
       "aarch64-linux": {
-        "hash": "sha256-KpaqFie2yYbBzM+3IykfhZtBLKTEnjjlcDnCsB2jVKc=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/linux_arm64/docker-credential-up.tar.gz"
+        "hash": "sha256-aGxAxu/i1WRI6PSzRBnQdedap2ma4RK3mRtRtfe0t40=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/linux_arm64/docker-credential-up.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-wt5KKXZPTfcCOU5PfszSnq8X6Nsy4oBPIyLGLK3o3EE=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/linux_amd64/docker-credential-up.tar.gz"
+        "hash": "sha256-7Xx4anrgs+78UJi0xNpsy457hZSqlfuKVssPAmXy9rY=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/linux_amd64/docker-credential-up.tar.gz"
       }
     },
     "up": {
       "aarch64-darwin": {
-        "hash": "sha256-vsX8aLJJ7dzM1+J/OCvT0DaXzWmWpBrFYmpY8VdO/l0=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/darwin_arm64/up.tar.gz"
+        "hash": "sha256-+zwXewtbqUAfvkLZEV9QgcS3TQNjFGh9QogswSQv6Ek=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/darwin_arm64/up.tar.gz"
       },
       "aarch64-linux": {
-        "hash": "sha256-btMoNB/alxU5W+gBmyWGdhW/yJxyf1Fv5L/WQ5dN7O4=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/linux_arm64/up.tar.gz"
+        "hash": "sha256-dUbVuopRDtgHovsXvkw+Asfsz+49TYaXrkyq5B+RygQ=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/linux_arm64/up.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-uDBNApTESvOQYsbtUTpGclIkFzFenKEoDMYZL6IGrw0=",
-        "url": "https://cli.upbound.io/main/v0.57.0-9-g82577d52/bundle/linux_amd64/up.tar.gz"
+        "hash": "sha256-5vklK69E5bwYeIh2AAXYoYDmkQne+PmhbQ0OX0NDhuo=",
+        "url": "https://cli.upbound.io/main/v1.1.0-rc.1-17-g081f27f9/bundle/linux_amd64/up.tar.gz"
       }
     }
   },
@@ -39,5 +39,5 @@
     "aarch64-linux",
     "x86_64-linux"
   ],
-  "version": "0.57.0-9-g82577d52"
+  "version": "1.1.0-rc.1-17-g081f27f9"
 }
