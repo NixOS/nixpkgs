@@ -108,7 +108,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${finalAttrs.version}"
     "-X 'main.Tags=${lib.concatStringsSep " " finalAttrs.tags}'"
   ];

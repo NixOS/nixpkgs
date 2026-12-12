@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dshearer/jobber/common.jobberVersion=${finalAttrs.version}"
     "-X github.com/dshearer/jobber/common.etcDirPath=${placeholder "out"}/etc"
   ];

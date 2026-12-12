@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-2boC0tN0kXvbSbIrhGNUNh5FYR0tazDQgS+Hu6WeZRw=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # "dagger" directory contains its own go module, which should be excluded from the build
   excludedPackages = [ "dagger" ];

@@ -33,7 +33,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=main.version=${finalAttrs.version}"
     "-X=main.buildTime=1970-01-01T00:00:00Z"
     "-X=main.gitCommit=${finalAttrs.src.rev}"

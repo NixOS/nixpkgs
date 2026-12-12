@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/AdguardTeam/dnsproxy/internal/version.version=${finalAttrs.version}"
   ];

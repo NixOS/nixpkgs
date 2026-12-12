@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/goodwithtech/dockle/pkg.version=${finalAttrs.version}"
   ];
 

@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
   # See .goreleaser.yml
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/minio/warp/pkg.ReleaseTag=v${finalAttrs.version}"
     "-X github.com/minio/warp/pkg.CommitID=${finalAttrs.src.rev}"
     "-X github.com/minio/warp/pkg.Version=${finalAttrs.version}"

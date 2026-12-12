@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/crossplane-contrib/xprin/internal/version.version=v${finalAttrs.version}"
   ];
 

@@ -70,10 +70,7 @@ buildGoModule (finalAttrs: {
     libtrace
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   tags = lib.optionals (!withDpi) [
     "nodpi"

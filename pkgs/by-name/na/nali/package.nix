@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/zu1k/nali/internal/constant.Version=${finalAttrs.version}"
   ];
 

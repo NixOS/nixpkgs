@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/budimanjojo/talhelper/v3/cmd.version=v${finalAttrs.version}"
   ];
 

@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/zrepl/zrepl/internal/version.zreplVersion=${finalAttrs.version}"
   ];
 

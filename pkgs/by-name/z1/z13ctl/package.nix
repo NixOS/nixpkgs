@@ -31,7 +31,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dahui/z13ctl/cmd.Version=${finalAttrs.version}"
   ];
 

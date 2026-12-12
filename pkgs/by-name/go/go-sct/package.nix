@@ -33,10 +33,7 @@ buildGoModule {
     wayland.dev
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Color temperature setting library and CLI that operates in a similar way to f.lux and Redshift";

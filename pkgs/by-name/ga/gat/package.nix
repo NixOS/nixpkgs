@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/koki-develop/gat/cmd.version=v${finalAttrs.version}"
   ];
 

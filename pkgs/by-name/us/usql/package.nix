@@ -54,7 +54,6 @@ buildGo126Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/xo/usql/text.CommandVersion=${finalAttrs.version}"
   ];
 

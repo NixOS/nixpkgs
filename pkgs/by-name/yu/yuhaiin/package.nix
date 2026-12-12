@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       # pkg/net/proxy/websocket/x uses //go:linkname to access net/http.putBufioWriter,
       # which Go 1.23+ restricts without a matching linkname on the stdlib side.
       "-checklinkname=0"

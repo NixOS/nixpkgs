@@ -32,10 +32,7 @@ buildGoModule (finalAttrs: {
     openssl
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags =
     let

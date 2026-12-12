@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/numtide/treefmt/v2/build.Name=treefmt"
     "-X github.com/numtide/treefmt/v2/build.Version=v${finalAttrs.version}"
   ];

@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/go-task/task/v3/internal/version.version=${finalAttrs.version}"
   ];
 

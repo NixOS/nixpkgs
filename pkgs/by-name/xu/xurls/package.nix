@@ -26,10 +26,7 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Extract urls from text";

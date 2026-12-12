@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
   # Build flags based on the project's Makefile
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${finalAttrs.version}"
   ];
   env.CGO_ENABLED = 0;

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/pulumi/pulumictl/pkg/version.Version=${finalAttrs.src.rev}"
   ];
 

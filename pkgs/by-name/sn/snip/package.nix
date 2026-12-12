@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [ gitMinimal ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "CLI proxy that reduces LLM token consumption by filtering verbose shell output";

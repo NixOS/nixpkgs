@@ -82,7 +82,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X github.com/getAlby/hub/version.Tag=v${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   postInstall = ''

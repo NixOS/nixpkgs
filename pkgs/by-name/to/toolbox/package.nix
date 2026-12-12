@@ -35,7 +35,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/containers/toolbox/pkg/version.currentVersion=${finalAttrs.version}"
   ];
 

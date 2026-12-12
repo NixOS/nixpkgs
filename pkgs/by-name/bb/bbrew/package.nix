@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X bbrew/internal/services.AppVersion=${finalAttrs.version}"
   ];
 

@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/slurdge/goeland/version.GitCommit=${finalAttrs.version}"
   ];
 

@@ -17,10 +17,7 @@ buildGoModule {
 
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/oem/lnch";

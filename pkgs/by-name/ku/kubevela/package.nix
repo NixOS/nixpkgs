@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/oam-dev/kubevela/version.VelaVersion=${finalAttrs.version}"
   ];
 

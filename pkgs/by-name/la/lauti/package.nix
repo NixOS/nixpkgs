@@ -25,7 +25,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${version}"
     "-X main.revision=${src.rev}"
   ];

@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=main.Build=${finalAttrs.version}"
     "-X=main.Version=${finalAttrs.version}"
   ];

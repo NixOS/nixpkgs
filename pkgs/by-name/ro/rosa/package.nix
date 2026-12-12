@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
   };
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   __darwinAllowLocalNetworking = true;
 

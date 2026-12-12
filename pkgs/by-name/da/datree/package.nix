@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/datreeio/datree/cmd.CliVersion=${finalAttrs.version}"
   ];
 

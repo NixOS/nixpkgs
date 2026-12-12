@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/supabase/auth/internal/utilities.Version=${finalAttrs.version}"
   ];
 

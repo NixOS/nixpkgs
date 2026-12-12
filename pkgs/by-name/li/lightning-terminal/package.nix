@@ -57,7 +57,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/lightningnetwork/lnd/build.GoVersion=${go.version}"
     "-X github.com/lightningnetwork/lnd/build.RawTags=${lib.concatStringsSep "," tags}"
     "-X github.com/lightninglabs/lightning-terminal.appFilesPrefix="

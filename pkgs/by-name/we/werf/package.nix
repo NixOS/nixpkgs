@@ -35,7 +35,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/werf/werf/v3/pkg/werf.Version=v${finalAttrs.version}"
   ]
   ++ lib.optionals (finalAttrs.env.CGO_ENABLED == 1) [

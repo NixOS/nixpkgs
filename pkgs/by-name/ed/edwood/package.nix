@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mkdir -p $out/share

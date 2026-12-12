@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/opcr-io/policy/pkg/version.ver=${finalAttrs.version}"
   ];
 

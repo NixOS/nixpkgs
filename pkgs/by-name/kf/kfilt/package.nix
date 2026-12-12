@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/ryane/kfilt/cmd.Version=${finalAttrs.version}"
     "-X github.com/ryane/kfilt/cmd.GitCommit=${finalAttrs.src.rev}"
   ];

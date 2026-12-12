@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${finalAttrs.version}"
   ];
 

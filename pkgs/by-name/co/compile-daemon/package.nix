@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Very simple compile daemon for Go";

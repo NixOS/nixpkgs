@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.gcsfuseVersion=${finalAttrs.version}"
   ];
 

@@ -90,7 +90,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X 'wox/util.ProdEnv=true'"
   ];
 

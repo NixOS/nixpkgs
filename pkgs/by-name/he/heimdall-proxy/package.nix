@@ -29,7 +29,6 @@ buildGoModule {
   # Pass versioning information via ldflags
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dadrus/heimdall/version.Version=${version}"
   ];
 

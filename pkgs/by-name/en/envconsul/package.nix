@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/hashicorp/envconsul/version.Name=envconsul"
   ];
 

@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
   proxyVendor = true;
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ installShellFiles ];
 

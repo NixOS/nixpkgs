@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   ldflags = [
-    "-w"
     "-s"
     "-X=main.version=${finalAttrs.version}"
   ];

@@ -30,10 +30,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-yMPL4taVdF7PYaJIvprM8UCQ4t0UMnxt6nPGrYuuq6c=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Using -X github.com/timo-reymann/gitlab-ci-verify/internal/buildinfo.Version does not work
   preBuild = ''

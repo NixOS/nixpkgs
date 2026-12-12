@@ -41,10 +41,7 @@ buildGoModule (finalAttrs: {
 
   buildInputs = [ containerd ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://www.github.com/Roblox/nomad-driver-containerd";

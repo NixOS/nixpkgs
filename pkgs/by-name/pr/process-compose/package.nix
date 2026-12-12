@@ -39,7 +39,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X ${config-module}.Version=v${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   nativeBuildInputs = [

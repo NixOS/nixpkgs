@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/manojkarthick/expenses/cmd.Version=${finalAttrs.version}"
   ];
 

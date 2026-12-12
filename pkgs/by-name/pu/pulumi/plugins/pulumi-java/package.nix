@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   __structuredAttrs = true;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags = [
     "-skip=^${

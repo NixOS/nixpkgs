@@ -47,10 +47,7 @@ buildGoModule (finalAttrs: {
     xbitmaps
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preCheck = ''
     export XDG_RUNTIME_DIR=$(mktemp -d)

@@ -43,7 +43,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/d2lang/d2/lib/version.Version=v${finalAttrs.version}"
   ];
 

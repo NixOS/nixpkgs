@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/d-kuro/gwq/internal/cmd.version=v${finalAttrs.version}"
   ];
 

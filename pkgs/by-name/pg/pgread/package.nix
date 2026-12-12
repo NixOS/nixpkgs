@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/Chocapikk/pgread/pgdump.Version=${finalAttrs.version}"
   ];
 

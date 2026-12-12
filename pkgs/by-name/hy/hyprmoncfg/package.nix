@@ -31,7 +31,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/crmne/hyprmoncfg/internal/buildinfo.Version=${finalAttrs.version}"
     "-X github.com/crmne/hyprmoncfg/internal/buildinfo.Commit=0000000"
     "-X github.com/crmne/hyprmoncfg/internal/buildinfo.Date=unknown"

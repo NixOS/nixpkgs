@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/drive" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/odeke-em/drive";

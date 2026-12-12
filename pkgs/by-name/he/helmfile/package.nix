@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X go.szostok.io/version.version=v${finalAttrs.version}"
   ];
 

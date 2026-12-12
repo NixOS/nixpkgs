@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
 
   ldflags = [
-    "-w"
     "-s"
     "-X main.VERSION=${finalAttrs.version}"
     "-extldflags"

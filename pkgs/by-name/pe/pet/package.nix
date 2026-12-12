@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/knqyf263/pet/cmd.version=${finalAttrs.version}"
   ];
 

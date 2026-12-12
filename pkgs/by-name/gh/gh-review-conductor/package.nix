@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/gh-tui-tools/gh-review-conductor/cmd.version=${finalAttrs.version}"
   ];
 

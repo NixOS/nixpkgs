@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "entproto/cmd/protoc-gen-entgrpc" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Generator of an implementation of the service interface for ent protobuff";

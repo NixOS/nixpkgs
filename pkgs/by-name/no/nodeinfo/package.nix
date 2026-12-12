@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   modRoot = "./cli";
   tags = [ "extension" ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.CGO_ENABLED = 0;
 

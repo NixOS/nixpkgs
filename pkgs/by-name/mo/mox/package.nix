@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/mjl-/mox/moxvar.Version=${finalAttrs.version}"
     "-X github.com/mjl-/mox/moxvar.VersionBare=${finalAttrs.version}"
   ];

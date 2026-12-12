@@ -35,7 +35,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/Azure/aks-mcp/internal/version.GitVersion=${finalAttrs.version}"
     "-X github.com/Azure/aks-mcp/internal/version.GitCommit=${finalAttrs.src.rev}"
     "-X github.com/Azure/aks-mcp/internal/version.GitTreeState=clean"

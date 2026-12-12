@@ -21,10 +21,7 @@ buildGoModule rec {
 
   proxyVendor = true;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doInstallCheck = true;
   doCheck = false;

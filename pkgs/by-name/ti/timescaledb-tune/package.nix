@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-S48WxFXxuKz7gp+a7I8l2UKBxQ1AAs9VAxv6l0YnRhg=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool for tuning your TimescaleDB for better performance";

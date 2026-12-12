@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${t}.Version=${finalAttrs.version}"
       "-X ${t}.Revision=${finalAttrs.src.rev}"
       "-X ${t}.Branch=unknown"

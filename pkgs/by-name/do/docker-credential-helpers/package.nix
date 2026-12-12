@@ -30,7 +30,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/docker/docker-credential-helpers/credentials.Version=${version}"
   ];
 

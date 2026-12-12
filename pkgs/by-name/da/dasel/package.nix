@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/tomwright/dasel/v3/internal.Version=v${finalAttrs.version}"
   ];
 

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X 'github.com/transifex/cli/internal/txlib.Version=${finalAttrs.version}'"
   ];
 

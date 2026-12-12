@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Let the app find Roboto-*.ttf files (hard-coded file names).
   postFixup = ''

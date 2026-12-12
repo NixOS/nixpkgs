@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/1broseidon/ketch/cmd.version=${finalAttrs.version}"
   ];
 

@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
   # https://github.com/Mic92/nix-update/pull/95
   vendorHash = "sha256-A45fCy9Ytm/zVLQEn1QbUumBYZVG+jbmSFWkS/yAJn4=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   subPackages = [ "main" ];
 

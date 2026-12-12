@@ -27,10 +27,7 @@ buildGoLatestModule {
   # Fix up reported version
   postPatch = "echo ${version} > version.txt";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # <https://github.com/muety/wakapi/blob/8c9442b348e4280b388e1073d805058a951ae78e/.github/workflows/release.yml#L60>
   env.GOEXPERIMENT = "greenteagc,jsonv2";

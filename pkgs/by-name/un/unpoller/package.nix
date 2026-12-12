@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
 
   ldflags = [
-    "-w"
     "-s"
     "-X golift.io/version.Version=${finalAttrs.version}"
   ];

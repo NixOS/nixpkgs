@@ -26,7 +26,6 @@ buildGoModule rec {
     in
     [
       "-s"
-      "-w"
       "-X ${basename}.Version=${src.rev}"
       "-X ${basename}.GitHash=${rev}"
     ];

@@ -104,10 +104,7 @@ buildGoModule (finalAttrs: {
     udev.dev
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   tags = [ "libsqlite3" ];
 
   # required for go-cowsql.

@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-fh6IoeCpYn8bzdh7oeRlm02WQMEPf1VEjAjtI8bpDys=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool to uncover security misconfigurations on popular third-party services";

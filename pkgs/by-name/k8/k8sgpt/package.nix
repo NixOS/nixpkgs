@@ -32,7 +32,6 @@ buildGoModule (finalAttrs: {
   # https://nixos.org/manual/nixpkgs/stable/#ssec-skip-go-tests
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=v${finalAttrs.version}"
     "-X main.commit=${finalAttrs.src.rev}"
     "-X main.date=1970-01-01-00:00:01"

@@ -64,7 +64,6 @@ buildGoModule rec {
   # ref: https://github.com/telepresenceio/telepresence/blob/v2.33.3/build-aux/main.mk#L240-L243
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/telepresenceio/telepresence/v2/pkg/version.Version=${src.rev}"
   ];
 

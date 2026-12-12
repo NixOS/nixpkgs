@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/google/cadvisor/lib/version.Version=${finalAttrs.version}"
   ];
 

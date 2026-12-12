@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "go-bindata" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/kevinburke/go-bindata";

@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/werf/nelm/v2/pkg/common.Brand=Nelm"
     "-X github.com/werf/nelm/v2/pkg/common.Version=${finalAttrs.version}"
   ];

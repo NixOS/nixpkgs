@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
   # make sure version gets set at compile time
   ldflags = [
     "-s"
-    "-w"
     "-X main.vshVersion=v${finalAttrs.version}"
   ];
 

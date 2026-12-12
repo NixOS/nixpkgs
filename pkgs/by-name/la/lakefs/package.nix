@@ -45,7 +45,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/treeverse/lakefs/pkg/version.Version=${finalAttrs.version}"
   ];
 

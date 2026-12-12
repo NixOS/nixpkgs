@@ -38,10 +38,7 @@ buildGoModule (finalAttrs: {
     libadwaita
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   tags = [ "wayland" ];
 

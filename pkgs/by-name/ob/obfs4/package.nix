@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.lyrebirdVersion=${finalAttrs.version}"
   ];
 

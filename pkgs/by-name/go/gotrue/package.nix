@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/netlify/gotrue/cmd.Version=${finalAttrs.version}"
   ];
 

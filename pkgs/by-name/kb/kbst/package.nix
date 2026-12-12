@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${package_url}.version=${finalAttrs.version}"
       "-X ${package_url}.buildDate=unknown"
       "-X ${package_url}.gitCommit=${finalAttrs.src.rev}"

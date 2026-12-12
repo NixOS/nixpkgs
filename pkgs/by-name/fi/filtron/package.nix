@@ -31,10 +31,7 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Reverse HTTP proxy to filter requests by different rules";

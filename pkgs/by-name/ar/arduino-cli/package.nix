@@ -68,7 +68,6 @@ let
 
     ldflags = [
       "-s"
-      "-w"
       "-X github.com/arduino/arduino-cli/internal/version.versionString=${finalAttrs.version}"
       "-X github.com/arduino/arduino-cli/internal/version.commit=unknown"
     ]

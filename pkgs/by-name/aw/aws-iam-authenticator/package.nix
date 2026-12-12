@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X=${PKG}/pkg.Version=${finalAttrs.version}"
       "-X=${PKG}/pkg.BuildDate=1970-01-01T01:01:01Z"
       "-X ?${PKG}/pkg.CommitID=${finalAttrs.version}"

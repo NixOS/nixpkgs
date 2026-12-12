@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X zgo.at/zli.version=${finalAttrs.version}"
   ];
 

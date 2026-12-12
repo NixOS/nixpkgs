@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/kptdev/kpt/run.version=${finalAttrs.version}"
   ];
 

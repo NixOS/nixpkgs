@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${finalAttrs.version}"
     "-X github.com/esnet/gdg/version.GitCommit=${finalAttrs.src.rev}"
   ];

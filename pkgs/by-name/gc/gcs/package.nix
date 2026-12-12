@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
   flags = [ "-a" ];
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/richardwilkes/toolbox/v2/xos.AppVersion=${finalAttrs.version}"
   ];
 

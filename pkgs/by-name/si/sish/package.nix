@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/antoniomika/sish/cmd.Commit=${finalAttrs.src.rev}"
     "-X=github.com/antoniomika/sish/cmd.Date=1970-01-01"
     "-X=github.com/antoniomika/sish/cmd.Version=${finalAttrs.version}"

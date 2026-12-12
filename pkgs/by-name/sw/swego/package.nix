@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
     mv $out/bin/src $out/bin/$pname
   '';
 
-  ldflags = [
-    "-w"
-    "-s"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Simple Webserver";

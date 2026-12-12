@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/flarectl" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "CLI application for interacting with a Cloudflare account";

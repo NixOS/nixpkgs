@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X golang.stackrox.io/kube-linter/internal/version.version=${finalAttrs.version}"
   ];
 

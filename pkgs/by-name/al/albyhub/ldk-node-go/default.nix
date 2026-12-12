@@ -18,10 +18,7 @@ buildGoModule {
 
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs = [
     ldkNode

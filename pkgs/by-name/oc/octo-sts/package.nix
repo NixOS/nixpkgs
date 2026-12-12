@@ -25,10 +25,7 @@ buildGo127Module (finalAttrs: {
     "cmd/webhook"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preCheck = ''
     # unset to run all tests

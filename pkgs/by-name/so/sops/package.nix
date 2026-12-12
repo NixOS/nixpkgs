@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/getsops/sops/v3/version.Version=${finalAttrs.version}"
   ];
 

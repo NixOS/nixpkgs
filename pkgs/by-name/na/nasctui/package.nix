@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
     libqalculate
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Do maths like a normal person - A terminal calculator";

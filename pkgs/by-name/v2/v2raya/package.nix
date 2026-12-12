@@ -65,7 +65,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/v2rayA/v2rayA/conf.Version=${version}"
   ];
 

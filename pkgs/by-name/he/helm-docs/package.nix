@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/helm-docs" ];
   ldflags = [
-    "-w"
     "-s"
     "-X main.version=${finalAttrs.version}"
   ];

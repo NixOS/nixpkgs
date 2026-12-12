@@ -21,10 +21,7 @@ buildGoModule rec {
 
   subPackages = [ "cmd/esbuild" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Extremely fast JavaScript bundler";

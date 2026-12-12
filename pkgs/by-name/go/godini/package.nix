@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/bilbilak/godini/config.Version=${finalAttrs.version}"
   ];
 
