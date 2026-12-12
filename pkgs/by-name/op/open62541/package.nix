@@ -34,13 +34,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open62541";
-  version = "1.5.10";
+  version = "1.5.11";
 
   src = fetchFromGitHub {
     owner = "open62541";
     repo = "open62541";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-R6v8tCtrqrrUcqs9/ZN0uV85IUA13csIoxUazvJ1+xo=";
+    hash = "sha256-cCCWQFBtYfqdPtGdAwme53xOnItdCoGVs4ZCHWRESbQ=";
     fetchSubmodules = true;
   };
 
