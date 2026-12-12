@@ -139,6 +139,7 @@ symlinkJoin (finalAttrs: {
       sourceProvenance
       maintainers
       mainProgram
+      mainDarwinApp
       platforms
       ;
   };
