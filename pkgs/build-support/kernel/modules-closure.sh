@@ -1,7 +1,13 @@
-# When no modules are built, the $out/lib/modules directory will not
-# exist. Because the rest of the script assumes it does exist, we
-# handle this special case first.
-if ! test -d "$kernel/lib/modules"; then
+# No modules are built with `CONFIG_MODULES=n`, and buildEnv always creates
+# $kernel/lib/modules, so detect actual module version directories instead of
+# checking whether the directory exists. A trailing slash would require each
+# entry to resolve to a directory, which fails for broken symlinks during
+# builds, so match plain entries instead.
+shopt -s nullglob
+kernelVersions=("$kernel"/lib/modules/*)
+shopt -u nullglob
+
+if [ ${#kernelVersions[@]} -eq 0 ]; then
     if test -z "$rootModules" || test -n "$allowMissing"; then
         mkdir -p "$out"
         exit 0
@@ -12,7 +18,16 @@ if ! test -d "$kernel/lib/modules"; then
     fi
 fi
 
-version=$(cd $kernel/lib/modules && ls -d *)
+if [ ${#kernelVersions[@]} -gt 1 ]; then
+    echo "Fatal: multiple kernel module versions found in $kernel/lib/modules:" >&2
+    printf '  %s\n' "${kernelVersions[@]}" >&2
+    exit 1
+fi
+
+# Strip the leading path and trailing slash to get the bare version.
+version=${kernelVersions[0]}
+version=${version%/}
+version=${version##*/}
 
 echo "kernel version is $version"
 
