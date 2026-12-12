@@ -16,6 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1h6rv2zcp84ycmd0kv1pbpqjgwx57dw42x7878d2c2vnpi5jn8qi";
   };
 
+  # Host sdl-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace src/Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     SDL

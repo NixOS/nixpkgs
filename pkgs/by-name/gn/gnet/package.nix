@@ -21,14 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-B2H8s1JWNrvVR8qn6UFfAaCXQd0zEpNaLUPET99Ex7M=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    libtool
   ];
   buildInputs = [
     glib
-    libtool
   ];
 
   preConfigure = "./autogen.sh";

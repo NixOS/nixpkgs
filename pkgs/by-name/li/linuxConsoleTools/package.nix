@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
+  gawk,
   pkg-config,
   SDL2,
   udevCheckHook,
@@ -16,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-TaKXRceCt9sY9fN8Sed78WMSHdN2Hi/HY2+gy/NcJFY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     udevCheckHook
   ];
   buildInputs = [
     SDL2
+    bashNonInteractive # Shebangs of jscal-store, jscal-restore and js-set-enum-leds
+    gawk # Shebangs of share/joystick scripts
   ];
 
   makeFlags = [ "DESTDIR=$(out)" ];

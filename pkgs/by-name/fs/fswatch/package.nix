@@ -21,14 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-vzTegBbAgwscFuHbMKlXOmw6PuDRGeJiUciFxF55pKE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper
+    texinfo # makeinfo
   ];
   buildInputs = [
     gettext
     libtool
-    texinfo
   ];
 
   enableParallelBuilding = true;
