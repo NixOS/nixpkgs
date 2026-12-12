@@ -6,8 +6,10 @@
 
 stdenv.mkDerivation rec {
   pname = "numworks-udev-rules";
-  version = "unstable-2020-08-31";
+  version = "0-unstable-2026-12-06";
 
+  # Updated rules can be found here (requires logging in):
+  # https://my.numworks.com/devices/upgrade
   udevRules = ./50-numworks-calculator.rules;
   dontUnpack = true;
 
