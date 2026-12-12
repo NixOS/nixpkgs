@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ogen";
-  version = "1.24.0";
+  version = "1.27.0";
 
   src = fetchFromGitHub {
     owner = "ogen-go";
     repo = "ogen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ytiUYD4mL+6kwZlhFAT/W9RnWro88PjKOlXquwEA4jE=";
+    hash = "sha256-tTyH0YkpBVWakNcax8HhJG9JHxSaVHHq7XZwG8Ka0s8=";
   };
 
-  vendorHash = "sha256-9wTMFs8pD79cqTHVZJP9wDxQxLC9T+1oMAuXmO9KZzo=";
+  vendorHash = "sha256-mYWPUH0QcuX8FCcoAH0zO380ubquSPcBHV290iMKhdY=";
 
   patches = [ ./modify-version-handling.patch ];
 
