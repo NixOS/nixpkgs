@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   flex,
   tk,
@@ -33,13 +34,27 @@ stdenv.mkDerivation {
     ./0004-configure-use-cc.patch
   ];
 
-  nativeBuildInputs = [ unzip ];
-  buildInputs = [
+  postPatch = ''
+    # Host wish for lc3sim-tk, which configure would look up in PATH
+    substituteInPlace configure \
+      --replace-fail ":wish:" ":" \
+      --replace-fail '$wish' '${lib.getExe' tk "wish"}'
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     flex
+    unzip
+  ];
+  buildInputs = [
     tk
     ncurses
     readline
-  ];
+  ]
+  # Shebang of lc3sim-tk
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   env = {
     # lumetta published this a while ago but handrolled his configure
