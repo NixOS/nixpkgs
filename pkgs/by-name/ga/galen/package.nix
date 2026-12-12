@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre8,
   unzip,
 }:
@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "13dq8cf0yy24vym6z7p8hb0mybgpcl4j5crsaq8a6pjfxz6d17mq";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ unzip ];
+
+  # Shebang of galen
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     mkdir -p $out/bin
