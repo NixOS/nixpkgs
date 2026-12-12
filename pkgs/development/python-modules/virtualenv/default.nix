@@ -14,6 +14,7 @@
   pytest-freezer,
   pytest-mock,
   pytestCheckHook,
+  python,
   python-discovery,
   time-machine,
   versionCheckHook,
@@ -30,6 +31,18 @@ buildPythonPackage rec {
     tag = version;
     hash = "sha256-7oxYkJE4/OlJMMym7D5WhEXsWvvCohVog3OQzNVov1c=";
   };
+
+  # Make the pip seeded into each venv prefer the system CA bundle over its vendored certifi.
+  # virtualenv checks each bundled wheel against BUNDLE_SHA256, so update the hash too.
+  postPatch = ''
+    for whl in src/virtualenv/seed/wheels/embed/pip-*.whl; do
+      old=$(sha256sum "$whl" | cut -d' ' -f1)
+      ${python.pythonOnBuildForHost.interpreter} ${../../interpreters/python/cpython/ensurepip-certifi.py} \
+        ${../../interpreters/python/pip-certifi-override.py} "$whl"
+      substituteInPlace src/virtualenv/seed/wheels/embed/__init__.py \
+        --replace-fail "$old" "$(sha256sum "$whl" | cut -d' ' -f1)"
+    done
+  '';
 
   build-system = [
     hatch-fancy-pypi-readme
