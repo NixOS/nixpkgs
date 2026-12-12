@@ -1,29 +1,48 @@
 {
   lib,
   stdenv,
+  meson,
+  ninja,
+  pkg-config,
   fetchFromGitHub,
+  libcap_ng,
+  systemd,
   zlib,
-  net-tools,
+  check,
   nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "iodine";
-  version = "0.8.0";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "yarrick";
     repo = "iodine";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-0vDl/F/57puugrEdOtdlpNPMF9ugO7TP3KLWo/7bP2k=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vXxQqXr2qgU6eQeYjByrpG0H925yZoMfrOklqYKprXo=";
   };
 
-  buildInputs = [ zlib ];
+  buildInputs = [
+    zlib
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libcap_ng
+    systemd
+  ];
 
-  env.NIX_CFLAGS_COMPILE = ''-DIFCONFIGPATH="${net-tools}/bin/" -DROUTEPATH="${net-tools}/bin/"'';
+  mesonFlags = lib.optionals stdenv.hostPlatform.isLinux [
+    (lib.mesonEnable "selinux" false)
+  ];
 
-  installFlags = [ "prefix=\${out}" ];
+  nativeBuildInputs = [
+    meson
+    ninja
+    pkg-config
+  ];
 
+  checkInputs = [ check ];
+  doCheck = true;
   passthru.tests = {
     inherit (nixosTests) iodine;
   };
