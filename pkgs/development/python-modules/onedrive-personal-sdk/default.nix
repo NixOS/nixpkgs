@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "onedrive-personal-sdk";
-  version = "0.2.0";
+  version = "0.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zweckj";
     repo = "onedrive-personal-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fWD0GxGSNQZyVZoQRDP3KD3VS716BnptYmDxkmNw0Bs=";
+    hash = "sha256-lzQY3ttaERHKeORXzn5ohY6lSLT6wrAxIoAjVk+UxqQ=";
   };
 
   build-system = [ setuptools ];

@@ -58,5 +58,10 @@ buildGoModule (finalAttrs: {
     # Apache 2.0 because we use only build "oss"
     license = lib.licenses.asl20;
     mainProgram = "dgraph";
+
+    knownVulnerabilities = [
+      # https://github.com/nixos/nixpkgs/issues/599312
+      "CVE-2026-142181"
+    ];
   };
 })

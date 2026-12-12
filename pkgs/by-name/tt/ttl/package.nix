@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ttl";
-  version = "0.26.0";
+  version = "0.27.2";
 
   src = fetchFromGitHub {
     owner = "lance0";
     repo = "ttl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j8KKCkL99VjoWQCV3C1I3ntSlhb3fh2XncnVcQSbH6c=";
+    hash = "sha256-aIpR8bcorYQUOGSDu51rzxO+6nyniDKOe1g3KLGo2aA=";
   };
 
-  cargoHash = "sha256-UV6CFxtnVbAKu0bbz0mZg8QxJqblJEp6ZnqKTj0qo7o=";
+  cargoHash = "sha256-k0OA0W2KseQt6rztE9Sbx8XImNuVcjGgTUFOaKZ9l98=";
 
   nativeBuildInputs = [
     installShellFiles

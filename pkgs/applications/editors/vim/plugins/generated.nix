@@ -3693,20 +3693,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  codewindow-nvim = buildVimPlugin {
-    pname = "codewindow.nvim";
-    version = "0-unstable-2025-05-22";
-    src = fetchFromGitHub {
-      owner = "gorbit99";
-      repo = "codewindow.nvim";
-      rev = "a8e175043ce3baaa89e0a6b5171bcd920aab3dad";
-      hash = "sha256-eT6AU8kSgMFyDllcbShQd1WRO/z0S44TdSVUf61v2oo=";
-    };
-    meta.homepage = "https://github.com/gorbit99/codewindow.nvim/";
-    meta.license = getLicenseFromSpdxId "MIT";
-    meta.hydraPlatforms = [ ];
-  };
-
   codex-nvim = buildVimPlugin {
     pname = "codex.nvim";
     version = "1.1.0";
@@ -8867,20 +8853,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  leap-ast-nvim = buildVimPlugin {
-    pname = "leap-ast.nvim";
-    version = "0-unstable-2022-10-10";
-    src = fetchFromGitHub {
-      owner = "ggandor";
-      repo = "leap-ast.nvim";
-      rev = "1a21b70505ebb868a1e196c0d63797e1426b53a5";
-      hash = "sha256-6ZbO0ND/JSoJVXSLNCfQzWgXoiUYJut2OGtAcpvPaMk=";
-    };
-    meta.homepage = "https://github.com/ggandor/leap-ast.nvim/";
-    meta.license = getLicenseFromSpdxId "Unlicense";
-    meta.hydraPlatforms = [ ];
-  };
-
   leap-nvim = buildVimPlugin {
     pname = "leap.nvim";
     version = "0-unstable-2026-11-27";
@@ -9771,20 +9743,6 @@ final: prev: {
       hash = "sha256-TBXdG/Ih5DusAYZJyn37zVqHcMD85VkjrCoLyTo/KBg=";
     };
     meta.homepage = "https://github.com/iamcco/markdown-preview.nvim/";
-    meta.license = getLicenseFromSpdxId "MIT";
-    meta.hydraPlatforms = [ ];
-  };
-
-  markid = buildVimPlugin {
-    pname = "markid";
-    version = "0-unstable-2023-10-18";
-    src = fetchFromGitHub {
-      owner = "David-Kunz";
-      repo = "markid";
-      rev = "9b249e4d2ad0767a1091017cd52264590e41a274";
-      hash = "sha256-xTEKyc3+BadA0q0Kx9MMSdkzApEEYYZMtQqSCbt42Rs=";
-    };
-    meta.homepage = "https://github.com/David-Kunz/markid/";
     meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
@@ -10990,6 +10948,20 @@ final: prev: {
       hash = "sha256-Q+ZKbL1gqJ9mq3oFuay+Omei/r2OekeH3AmYAU+2VPQ=";
     };
     meta.homepage = "https://github.com/jbyuki/nabla.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
+  namu-nvim = buildVimPlugin {
+    pname = "namu.nvim";
+    version = "0.8.0";
+    src = fetchFromGitHub {
+      owner = "bassamsdata";
+      repo = "namu.nvim";
+      tag = "v0.8.0";
+      hash = "sha256-EnFB35HF/rG1i3faAJmTXxsuORWDQYFJlOXBxUgoznc=";
+    };
+    meta.homepage = "https://github.com/bassamsdata/namu.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
@@ -12605,20 +12577,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-FeMaco-lua = buildVimPlugin {
-    pname = "nvim-FeMaco.lua";
-    version = "0-unstable-2024-04-21";
-    src = fetchFromGitHub {
-      owner = "AckslD";
-      repo = "nvim-FeMaco.lua";
-      rev = "96bbf843595dbe865838b3f2484b73557f34700c";
-      hash = "sha256-eDPdCU1ZBoSiMkdreExsW3AzynQjSfFFCbZQ7f+XGFM=";
-    };
-    meta.homepage = "https://github.com/AckslD/nvim-FeMaco.lua/";
-    meta.license = unfree;
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-ale-diagnostic = buildVimPlugin {
     pname = "nvim-ale-diagnostic";
     version = "0-unstable-2021-11-06";
@@ -14139,62 +14097,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  nvim-treesitter-pairs = buildVimPlugin {
-    pname = "nvim-treesitter-pairs";
-    version = "0-unstable-2023-07-23";
-    src = fetchFromGitHub {
-      owner = "theHamsta";
-      repo = "nvim-treesitter-pairs";
-      rev = "f8c195d4d8464cba6971bf8de2d6a5c8c109b37a";
-      hash = "sha256-VHq7ohBDThkBwqUIEVBb4RujBkftu96DQe/y6l7egzM=";
-    };
-    meta.homepage = "https://github.com/theHamsta/nvim-treesitter-pairs/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
-  nvim-treesitter-pyfold = buildVimPlugin {
-    pname = "nvim-treesitter-pyfold";
-    version = "0-unstable-2023-04-11";
-    src = fetchFromGitHub {
-      owner = "eddiebergman";
-      repo = "nvim-treesitter-pyfold";
-      rev = "f0d31fc70e8f8fed43ef745814317eab653454de";
-      hash = "sha256-kjFizTo+DHCi29PTrANfleiQDXDnitbW32a50FU380s=";
-    };
-    meta.homepage = "https://github.com/eddiebergman/nvim-treesitter-pyfold/";
-    meta.license = unfree;
-    meta.hydraPlatforms = [ ];
-  };
-
-  nvim-treesitter-refactor = buildVimPlugin {
-    pname = "nvim-treesitter-refactor";
-    version = "0-unstable-2025-11-28";
-    src = fetchFromGitHub {
-      owner = "nvim-treesitter";
-      repo = "nvim-treesitter-refactor";
-      rev = "9cc0d22becf72e18808208cd0ce85032a2b19c6f";
-      hash = "sha256-RrhTSBTPveHw4DNQTi3CP16LMtQUnGBQIYv7NKWZ69w=";
-    };
-    meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-refactor/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
-  nvim-treesitter-sexp = buildVimPlugin {
-    pname = "nvim-treesitter-sexp";
-    version = "0-unstable-2024-06-07";
-    src = fetchFromGitHub {
-      owner = "PaterJason";
-      repo = "nvim-treesitter-sexp";
-      rev = "32509f4071f9c8ba5655bf2e1ccf1f1cd8447da0";
-      hash = "sha256-ehpGvHnY28Ym55B7ituwcvZmGmLt1x92J5M+m8j1ytU=";
-    };
-    meta.homepage = "https://github.com/PaterJason/nvim-treesitter-sexp/";
-    meta.license = getLicenseFromSpdxId "MIT";
-    meta.hydraPlatforms = [ ];
-  };
-
   nvim-treesitter-textobjects = buildVimPlugin {
     pname = "nvim-treesitter-textobjects";
     version = "0-unstable-2026-09-03";
@@ -14205,34 +14107,6 @@ final: prev: {
       hash = "sha256-5f2oiz/c/7/cIj+AUaFuB+sm7ZAfwoQeY4r3+XfUDrI=";
     };
     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
-  nvim-treesitter-textobjects-legacy = buildVimPlugin {
-    pname = "nvim-treesitter-textobjects-legacy";
-    version = "0-unstable-2025-10-31";
-    src = fetchFromGitHub {
-      owner = "nvim-treesitter";
-      repo = "nvim-treesitter-textobjects";
-      rev = "5ca4aaa6efdcc59be46b95a3e876300cfead05ef";
-      hash = "sha256-lf+AwSu96iKO1vWWU2D7jWHGfjXkbX9R2CX3gMZaD4M=";
-    };
-    meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
-  nvim-treesitter-textsubjects = buildVimPlugin {
-    pname = "nvim-treesitter-textsubjects";
-    version = "0-unstable-2025-08-14";
-    src = fetchFromGitHub {
-      owner = "RRethy";
-      repo = "nvim-treesitter-textsubjects";
-      rev = "9e3edd38e44c8f3af5634c5e30a33ebd79227f11";
-      hash = "sha256-drFqgzbg1FY7h6ie01GJ9nvppkjd3LG5yyhYKtL54xY=";
-    };
-    meta.homepage = "https://github.com/RRethy/nvim-treesitter-textsubjects/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
     meta.hydraPlatforms = [ ];
   };

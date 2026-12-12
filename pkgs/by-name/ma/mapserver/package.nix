@@ -39,9 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Mur8yflPhegMxuq10yygT/a0TfFjdV20D4UM4m8Ffpk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    protobufc # protoc-c
   ]
   ++ lib.optionals withPython [
     swig

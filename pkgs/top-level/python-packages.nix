@@ -11046,6 +11046,10 @@ self: super: with self; {
 
   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
 
+  meteorjson = callPackage ../development/python-modules/meteorjson { };
+
+  meteorjson-orjson = callPackage ../development/python-modules/meteorjson-orjson { };
+
   meteoswiss-async = callPackage ../development/python-modules/meteoswiss-async { };
 
   methodtools = callPackage ../development/python-modules/methodtools { };
@@ -22737,6 +22741,8 @@ self: super: with self; {
   vehicle = callPackage ../development/python-modules/vehicle { };
 
   velbus-aio = callPackage ../development/python-modules/velbus-aio { };
+
+  venngram = callPackage ../development/python-modules/venngram { };
 
   venstarcolortouch = callPackage ../development/python-modules/venstarcolortouch { };
 

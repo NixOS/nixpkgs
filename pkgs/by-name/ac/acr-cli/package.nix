@@ -8,13 +8,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "acr-cli";
-  version = "0.21";
+  version = "0.22";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "acr-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lJd1Q0LzJDqmfnf78xLTvLrO797hm35A8WmSE+TH62U=";
+    hash = "sha256-byiG1HwSqgX0lKg929eNVQ5BBDpbN20MGBC0Qjpotic=";
   };
 
   vendorHash = null;

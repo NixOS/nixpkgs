@@ -16,11 +16,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "080vnwcciqblfrbfyz9gjhl2lqw1hkdpbgr5qfrlyglkd4ynjd84";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     qt5.qmake
     qt5.qttools
     qt5.wrapQtAppsHook
   ];
+
+  buildInputs = [ qt5.qtbase ];
 
   preConfigure = ''
     lrelease GPXLab/locale/*.ts

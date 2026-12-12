@@ -30,13 +30,13 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "frankenphp";
-  version = "1.14.0";
+  version = "1.14.1";
 
   src = fetchFromGitHub {
     owner = "php";
     repo = "frankenphp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-drHX7P3xmnYSVWf29oV5fm5iJwsvlSqrAh/Wth65mP4=";
+    hash = "sha256-PQo39S+oc35raF3P+jZwVWPKTsKFUKB7vnFMntMCkVc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/caddy";
@@ -44,7 +44,7 @@ buildGo127Module (finalAttrs: {
   # frankenphp requires C code that would be removed with `go mod tidy`
   # https://github.com/golang/go/issues/26366
   proxyVendor = true;
-  vendorHash = "sha256-Kzntw2a7YnkKFP9xe/mSG6v5LwisiAWKwSurSvPdbkw=";
+  vendorHash = "sha256-cXuJ+SBK8AidJ0yeHt/cVmrYPckM2x0xo/iesAx+vvY=";
 
   buildInputs = [
     phpUnwrapped

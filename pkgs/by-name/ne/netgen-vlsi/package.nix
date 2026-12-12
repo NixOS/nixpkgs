@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "netgen";
-  version = "1.5.334";
+  version = "1.5.336";
 
   src = fetchFromGitHub {
     owner = "RTimothyEdwards";
     repo = "netgen";
     tag = finalAttrs.version;
-    hash = "sha256-TA2RlLC1AHciZXn16r4RTwH8EDq7jlx5ZklcO6bWTF4=";
+    hash = "sha256-qcNrLn9+nGjQYxCNRYlO4X/5Kkfyadl6vXNhNn5ANrw=";
   };
 
   strictDeps = true;
