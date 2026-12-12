@@ -50,7 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
+      # Darwin and looks helpers such as sed up in a system path the sandbox hides
+      find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
+        while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
+    ''}
     # Build the internal tsdown config first, upstream does it in a postinstall script
     pnpm --filter "@internal/tsdown" build
     pnpm --filter "cspell..." build
