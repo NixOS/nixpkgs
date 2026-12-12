@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-U+Sk7ubBr1ZD1GLQXlxrx0NQdhV/WpVBbnLcc94Tjcw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     gettext
     perl
@@ -47,7 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
     vala # vala bindings require GObject introspection
   ];
 
-  buildInputs = [ libxfce4util ];
+  buildInputs = [
+    libxfce4util
+  ]
+  ++ lib.optionals withIntrospection [
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
+  ];
 
   propagatedBuildInputs = [ glib ];
 
