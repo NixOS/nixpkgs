@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flac,
   flex,
@@ -21,15 +22,22 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "02ksv1ahf1v4cr2xbclsfv5x17m9ivzbssb5r8xjm97yh8a7spa3";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    bison
+    flex
+  ];
 
   buildInputs = [
-    bison
     flac
-    flex
     id3v2
     vorbis-tools
-  ];
+  ]
+  # Shebang of cuetag.sh
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   postInstall = ''
     # add link for compatibility with Debian-based distros, which package `cuetag.sh` as `cuetag`

@@ -26,8 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   prePatch = ''
     additional_patches=$(grep -v '#' ./debian/patches/series | while read patch; do echo "./debian/patches/$patch"; done | tr '\n' ' ')
-    patches="$patches $additional_patches"
+    appendToVar patches $additional_patches
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [
     flac

@@ -4,6 +4,7 @@
   fetchurl,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   libGLU,
   libGL,
   SDL2,
@@ -76,8 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "RM087H6VabQRettNd/FSKJCXJWYmc5GuCWMUhdIx2Lk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebang of uqm
     SDL2
     libpng
     libvorbis
@@ -108,6 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i -e '/^#/s/_STRINGS_H/_UQM_STRINGS_H/g' src/uqm/comm/*/strings.h
     # See https://github.com/NixOS/nixpkgs/pull/93560
     sed -i -e 's,/tmp/,$TMPDIR/,' build/unix/config_functions
+    # Host sdl2-config, which is not on PATH with strictDeps
+    substituteInPlace build/unix/config_proginfo_host \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
 
   # uqm has a 'unique' build system with a root script incidentally called
