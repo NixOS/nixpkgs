@@ -20,16 +20,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oklch-color-picker";
-  version = "2.4.3";
+  version = "2.4.4";
 
   src = fetchFromGitHub {
     owner = "eero-lehtinen";
     repo = "oklch-color-picker";
     tag = finalAttrs.version;
-    hash = "sha256-ktgxOEg+Za9930bUjmapYR449q6f+bq+EpeKvjRVN8M=";
+    hash = "sha256-ty1zv6E9vBnG2QedbdZQcEcOPwKFCUlGCYXFxrTK/bY=";
   };
 
-  cargoHash = "sha256-EtPJ+TPQvpifIzYDgoyfw2yYFZ/USmCd1bh2//9r08c=";
+  cargoHash = "sha256-A8fu+hqA+sTuyqLXZI97RKLZciRAnjA8/WwPBDKune0=";
 
   nativeBuildInputs = [
     copyDesktopItems
