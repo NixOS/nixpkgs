@@ -3,6 +3,7 @@
   lib,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   jre,
   gnugrep,
   coreutils,
@@ -44,9 +45,14 @@ stdenv.mkDerivation rec {
     url = "https://www.scala-lang.org/files/archive/scala-${version}.tgz";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [ jre ];
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebangs of the scripts in bin
 
   installPhase = ''
     runHook preInstall
