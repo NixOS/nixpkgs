@@ -15,14 +15,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "buildstream-plugins-community";
-  version = "2.5.0";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "buildstream";
     repo = "buildstream-plugins-community";
     tag = finalAttrs.version;
-    hash = "sha256-Ti77M9S4QzOBrENl4jRufwiqWLLdbr/w4ZQaJc7JEDA=";
+    hash = "sha256-5B85yn4eti6sUtozfPaxK0y0tfF5KOvS2XvMPidrJT4=";
   };
 
   build-system = [
