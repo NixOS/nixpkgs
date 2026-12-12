@@ -30,14 +30,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "turbohtml";
-  version = "1.16.5";
+  version = "1.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "turbohtml";
     tag = finalAttrs.version;
-    hash = "sha256-UhGdE/hX5djJunYsUHXdt+KjJnESmbcWTwI0DGRqbC0=";
+    hash = "sha256-R8eQ8J1I+Z2hzzuUhfqe/HMwaGacpv3eJ/fEbChPFPk=";
   };
 
   postPatch = ''
