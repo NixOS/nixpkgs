@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   cyrus_sasl,
   db,
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
       ln -sf ${stdenv}/bin/true test/cleanup
     '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     autoreconfHook
     flex
@@ -49,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of mhmail, sendfiles, spost and other scripts
     cyrus_sasl
     db
     gdbm
