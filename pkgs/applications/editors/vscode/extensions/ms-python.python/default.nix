@@ -54,7 +54,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
     rm -r python_files/lib
     mkdir -p python_files/lib/python/
     ln -s ${python3.pkgs.debugpy}/lib/*/site-packages/debugpy python_files/lib/python/
-    buildPythonPath "$propagatedBuildInputs"
+    buildPythonPath "''${propagatedBuildInputs[*]}"
     for i in python_files/*.py; do
       patchPythonScript "$i"
     done
