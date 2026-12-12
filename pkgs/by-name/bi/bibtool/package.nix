@@ -14,8 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1ymq901ckaysq2n1bplk1064rb2njq9n30pii15w157y0lxcwd3i";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   # Perl for running test suite.
-  buildInputs = [ perl ];
+  nativeCheckInputs = [ perl ];
 
   # Uses K&R function definitions, which are not supported by GCC >= 14.
   # https://github.com/ge-ne/bibtool/pull/96

@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   vendorHash = null;
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = ''
     installManPage debian/hd-idle.8
