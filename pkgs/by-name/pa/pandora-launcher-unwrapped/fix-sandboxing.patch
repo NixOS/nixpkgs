@@ -1,0 +1,35 @@
+From 2d89dbe8c270f846ad11a3b9c3acba1853c8dce1 Mon Sep 17 00:00:00 2001
+From: indium114 <indium114@tuta.io>
+Date: Sun, 6 Dec 2026 17:59:04 +0200
+Subject: [PATCH] make bwrap work under nixos
+
+---
+ crates/command/src/unix/linux/bwrap.rs | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/crates/command/src/unix/linux/bwrap.rs b/crates/command/src/unix/linux/bwrap.rs
+index 0ed38f0bf..c48338f26 100644
+--- a/crates/command/src/unix/linux/bwrap.rs
++++ b/crates/command/src/unix/linux/bwrap.rs
+@@ -62,6 +62,9 @@ const SYSTEM_FILES_RO: &[&str] = &[
+     "/sys/class/hwmon",
+     "/sys/class/thermal",
+     "/sys/class/drm",
++    "/nix/store",
++    "/run/opengl-driver",
++    "/run/opengl-driver-32",
+     // NVIDIA kernel module state (needed for driver init in user ns)
+     "/sys/module/nvidia",
+     "/sys/module/nvidia_drm",
+@@ -83,7 +86,8 @@ static ALLOWED_ENV_VARS: Lazy<FxHashSet<&'static OsStr>> = Lazy::new(|| {
+         "DISPLAY",
+         "XAUTHORITY",
+         "WAYLAND_DISPLAY",
+-        "PULSE_SERVER"
++        "PULSE_SERVER",
++        "LD_LIBRARY_PATH",
+     ].iter().map(OsStr::new).collect()
+ });
+
+--
+2.56.1
