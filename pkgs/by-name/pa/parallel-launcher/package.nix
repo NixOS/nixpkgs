@@ -61,7 +61,7 @@ stdenv.mkDerivation (
       owner = "parallel-launcher";
       repo = "parallel-launcher";
       tag = reformatVersion finalAttrs.version;
-      hash = "sha256-v6xZWWEVfJO+6xycLECab6njK3pwZtFO7Gg5hoxXQ5s=";
+      hash = "sha256-BEUVIdWvvlygokuZ9/OCY+EFFXCmY1WE1yJqeytfliw=";
     };
 
     patches =
