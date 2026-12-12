@@ -29,6 +29,8 @@ buildPythonPackage rec {
     python-status
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytest-cov-stub
