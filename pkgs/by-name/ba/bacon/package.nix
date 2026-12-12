@@ -27,17 +27,17 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bacon";
-  version = "3.26.0";
+  version = "3.27.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Canop";
     repo = "bacon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PFPHGY8akIZntz/LHUyQph6c+YD4OlppAPd3ols8Htg=";
+    hash = "sha256-G7eqk/KLM9qNnd6EeETovcpFxlHoDJrkdl8uAZpEVFY=";
   };
 
-  cargoHash = "sha256-Sl7122Z8irYPVTGUlkwTyrt/f3ZCPlLJG6GP+C7ENGM=";
+  cargoHash = "sha256-LdGgAoz7HpO901NYqgHUxH1nwmFe1H8Dyo3a9M+kIQk=";
 
   buildFeatures = lib.optionals withSound [
     "sound"
