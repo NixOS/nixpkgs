@@ -4936,7 +4936,6 @@ with pkgs;
     boost178
     boost179
     boost181
-    boost182
     boost183
     boost186
     boost187
