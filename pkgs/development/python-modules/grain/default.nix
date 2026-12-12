@@ -99,9 +99,14 @@ buildPythonPackage (finalAttrs: {
     # Requires tensorflow
     "${placeholder "out"}/${python.sitePackages}/grain/_src/core/tf_import_smoke_test.py"
   ];
+  # https://github.com/google/grain/blob/v0.2.19/grain/_src/python/dataset/dataset_test.py#L1431
+  # these tests should fail when run via pytest:
+  # AssertionError: no logs of level INFO or higher triggered on root
   disabledTests = [
-    # AssertionError: no logs of level INFO or higher triggered on root
+    "test_execution_summary_with_logging"
     "test_execution_summary_with_no_logging"
+    "test_message_is_kept"
+    "test_prefix_is_part_of_message"
   ];
 
   # profiler_test binds local ports
