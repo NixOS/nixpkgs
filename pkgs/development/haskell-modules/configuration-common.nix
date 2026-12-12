@@ -333,6 +333,13 @@ with haskellLib;
   # https://codeberg.org/fgaz/changelog-d/pulls/27
   changelog-d = doJailbreak super.changelog-d;
 
+  # 2026-12-07: Allow clash-prelude 1.10, GHC 9.12 and the current typelits plugins
+  # https://github.com/kleinreact/clash-finite/pull/1
+  clash-finite = appendPatch (fetchpatch {
+    url = "https://github.com/kleinreact/clash-finite/commit/9adee8bcb1c0d16e855ee8b20c4da23e329193be.patch";
+    hash = "sha256-7QNYLNSeuz34TvXJ2D1l/xLxyX2eqJvG2qZ1AR1h2hc=";
+  }) super.clash-finite;
+
   # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
   # https://github.com/phadej/spdx/issues/64
   spdx = doJailbreak super.spdx;
@@ -2500,6 +2507,13 @@ with haskellLib;
   #
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
+
+  # 2026-12-06: Compile-time infinite loop on exponentiation with a type family application as base
+  # https://github.com/clash-lang/ghc-typelits-natnormalise/issues/131
+  ghc-typelits-natnormalise = appendPatch (fetchpatch {
+    url = "https://github.com/clash-lang/ghc-typelits-natnormalise/commit/3564bafcf9265ed8b4b41a5ea46cf1b0a126d13a.patch";
+    hash = "sha256-5BDh1ri2eNSmnrzhUgMifiaMzzACyaMvIBc6fJ9UuzY=";
+  }) super.ghc-typelits-natnormalise;
 
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
