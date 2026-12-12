@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
 
   __structuredAttrs = true;
 
+  # Force static linking to optimize closure; see gnutls.
+  postInstall = ''
+    rm "$out"/lib/*.so*
+  '';
+
   meta = {
     homepage = "https://leancrypto.org/";
     description = "Lean cryptographic library usable for bare-metal environments";

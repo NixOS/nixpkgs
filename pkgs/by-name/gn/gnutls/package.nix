@@ -181,6 +181,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ nettle ];
 
+  # We use static linking, as it leads to smaller runtime closure in a simple way.
+  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
+  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
+  disallowedReferences = lib.optional withLeancrypto leancrypto;
+
   strictDeps = true;
 
   inherit doCheck;
