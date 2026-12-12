@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "vulncheck";
-  version = "1.4.0";
+  version = "1.4.1";
 
   __structuredAttrs = true;
 
@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
     owner = "vulncheck-oss";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lZj6g+RJTs1aPYCFAjFPG/pREsBe9mnzUFTuQuKfjzs=";
+    hash = "sha256-KlhwAw0FpYsmaBmfA7Y0K62INMBWCKOVMUS9S1/D254=";
   };
 
   subPackages = [ "cmd/vulncheck/" ];
