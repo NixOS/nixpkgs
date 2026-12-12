@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # newer rustc releases than the code was written against
   env.RUSTFLAGS = "--cap-lints warn";
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [ "--skip=test_http2" ]; # this test tries `curl` and fails
 
   meta = {
