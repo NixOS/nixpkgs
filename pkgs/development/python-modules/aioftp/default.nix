@@ -29,6 +29,8 @@ buildPythonPackage rec {
     socks = [ siosocks ];
   };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     async-timeout
     pytest-asyncio
