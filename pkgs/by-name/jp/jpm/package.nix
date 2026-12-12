@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
 
   dontConfigure = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ janet ];
+
   buildInputs = [ janet ];
 
   dontBuild = true;

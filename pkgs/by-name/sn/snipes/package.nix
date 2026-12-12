@@ -28,9 +28,14 @@ stdenv.mkDerivation {
   postPatch = ''
     substitute config-sample.h config.h \
       --replace SnipesConsole.ttf $out/share/snipes/SnipesConsole.ttf
+    substituteInPlace GNUmakefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
 
   enableParallelBuilding = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [
     SDL2

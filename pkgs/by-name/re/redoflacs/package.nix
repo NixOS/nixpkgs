@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   installShellFiles,
   flac,
@@ -21,10 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontBuild = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
+
+  # Shebang of the wrapped redoflacs
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

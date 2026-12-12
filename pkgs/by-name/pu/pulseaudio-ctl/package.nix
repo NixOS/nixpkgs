@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   bc,
   dbus,
   gawk,
@@ -41,7 +42,13 @@ stdenv.mkDerivation {
       --replace '$0' ${pname}
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped pulseaudio-ctl
+  buildInputs = [ bashNonInteractive ];
 
   postFixup = ''
     wrapProgram $out/bin/${pname} \
