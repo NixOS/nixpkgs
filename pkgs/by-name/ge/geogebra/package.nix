@@ -12,7 +12,7 @@
 }:
 let
   pname = "geogebra";
-  version = "5-0-785-0";
+  version = "5-4-938-0";
 
   srcIcon = fetchurl {
     url = "https://web.archive.org/web/20200227000442if_/https://static.geogebra.org/images/geogebra-logo.svg";
@@ -75,10 +75,10 @@ let
 
     src = fetchurl {
       urls = [
-        "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-        "https://web.archive.org/web/20230627211902/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
+        "https://download.geogebra.org/installers/5.4/GeoGebra-Linux-Portable-${version}.tar.bz2"
+        "https://web.archive.org/web/20261207235741/https://download.geogebra.org/installers/5.4/GeoGebra-Linux-Portable-${version}.tar.bz2"
       ];
-      hash = "sha256-cL4ERKZpE9Y6IdOjvYiX3nIIW3E2qoqkpMyTszvFseM=";
+      hash = "sha256-nwqIs41anLIDMpYnORySIijZLWiadbzXmWb7um7Qy2I=";
     };
 
     nativeBuildInputs = [ makeWrapper ];
@@ -115,10 +115,10 @@ let
 
     src = fetchurl {
       urls = [
-        "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}-x64.zip"
-        "https://web.archive.org/web/20230627211427/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}-x64.zip"
+        "https://download.geogebra.org/installers/5.4/GeoGebra-MacOS-Installer-withJava-${version}.zip"
+        "https://web.archive.org/web/20261207235932/https://download.geogebra.org/installers/5.4/GeoGebra-MacOS-Installer-withJava-${version}.zip"
       ];
-      hash = "sha256-KHjNH8c3/aMJ5CcwCwW9z0QRxJwqYU5I610zpMMruBQ=";
+      hash = "sha256-6y/9edpgVnSW8XBnyVQoAeBKQnsR1J0vltGBXy2dD1w=";
     };
 
     dontUnpack = true;
