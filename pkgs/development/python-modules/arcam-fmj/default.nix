@@ -39,6 +39,8 @@ buildPythonPackage rec {
     serialx
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytest-aiohttp
