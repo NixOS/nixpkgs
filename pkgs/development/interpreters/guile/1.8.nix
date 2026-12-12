@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   buildPackages,
+  bashNonInteractive,
   gawk,
   gmp,
   libtool,
@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     buildPackages.stdenv.cc
   ]
   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) pkgsBuildBuild.guile_1_8;
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -48,7 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libtool
     readline
-  ];
+  ]
+  # Shebangs of guile-snarf, guile-tools and share/guile/1.8/scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
   propagatedBuildInputs = [
     gmp
 
