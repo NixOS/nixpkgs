@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   enableVTK ? true,
   vtk,
@@ -27,6 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-cRMou+b+kA++ZFEKK1aX6ihfs9HH6iHU0NPbaDzrZoo=";
   };
+
+  # Only the Python wrapping uses these files; keeping the patch conditional avoids rebuilding C++ gdcm
+  patches = lib.optionals enablePython [
+    # Fix Python bindings with SWIG >= 4.5, which dropped the Python 2 compat macros
+    # https://github.com/malaterre/GDCM/pull/232
+    (fetchpatch {
+      url = "https://github.com/malaterre/GDCM/commit/5ebde0b55256142fbfe1b86f010109144ed35251.patch";
+      hash = "sha256-O/Qtf8hhTS5cLOmDrZlhJI1XE8Edvsjr114mRHctrxQ=";
+    })
+  ];
 
   cmakeFlags = [
     "-DGDCM_BUILD_APPLICATIONS=ON"
