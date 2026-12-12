@@ -222,9 +222,9 @@ let
             "lld"
           else if final.isDarwin then
             "cctools"
-          # "bfd" and "gold" both come from GNU binutils. The existence of Gold
-          # is why we use the more obscure "bfd" and not "binutils" for this
-          # choice.
+          # "bfd" is the linker from GNU binutils. We use the more obscure
+          # "bfd" and not "binutils" for this choice because GNU binutils used
+          # to also provide the Gold linker.
           else
             "bfd";
         # The standard lib directory name that non-nixpkgs binaries distributed

@@ -488,7 +488,7 @@ let
 
           # strip on darwin is wrapped to enable deterministic mode.
           strip =
-            # TODO(@sternenseemann): also use wrapper if linker == "bfd" or "gold"
+            # TODO(@sternenseemann): also use wrapper if linker == "bfd"
             if stdenv.targetPlatform.isDarwin then cc.bintools else cc.bintools.bintools;
 
           # clang is used as an assembler on darwin with the LLVM backend
