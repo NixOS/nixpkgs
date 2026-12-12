@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   makeWrapper,
   gawk,
@@ -27,7 +28,13 @@ stdenv.mkDerivation rec {
     chmod +x $out/lib/cfs-zen-tweaks/set-cfs-zen-tweaks.sh
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
+
+  # Shebang of set-cfs-zen-tweaks.sh
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Tweak Linux CPU scheduler for desktop responsiveness";
