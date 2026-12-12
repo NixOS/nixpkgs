@@ -47,6 +47,10 @@ makeScopeWithSplicing' {
       # BEAM-based languages.
       elixir = self.elixir_1_18;
 
+      elixir_1_21 = callPackage ../interpreters/elixir/1.21.nix {
+        debugInfo = true;
+      };
+
       elixir_1_20 = callPackage ../interpreters/elixir/1.20.nix {
         debugInfo = true;
       };
