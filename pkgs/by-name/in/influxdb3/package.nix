@@ -66,6 +66,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         lib.makeLibraryPath [
           rust-jemalloc-sys-unprefixed
           python3
+          zstd
         ]
       }
   '';
