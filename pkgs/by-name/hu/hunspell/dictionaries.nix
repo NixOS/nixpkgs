@@ -290,7 +290,7 @@ let
         description = shortDescription;
         longDescription = longDescription;
         license = lib.licenses.gpl2;
-        maintainers = with lib.maintainers; [ zalakain ];
+        maintainers = [ ];
         platforms = lib.platforms.all;
       };
     };
