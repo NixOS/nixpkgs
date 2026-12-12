@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
 }:
@@ -16,7 +17,13 @@ stdenv.mkDerivation {
     sha256 = "06b86qy2fpzdd81n2mscc2njkrxx0dyzxpgnm1xk6ldn17c853lc";
   };
 
-  buildInputs = [ coreutils ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of pokemon-colorscripts.sh
+    coreutils
+  ];
 
   preBuild = ''
     patchShebangs ./install.sh
