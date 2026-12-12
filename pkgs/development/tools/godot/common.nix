@@ -95,8 +95,20 @@ let
 
   arch = stdenv.hostPlatform.linuxArch;
 
-  dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
-  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
+  dotnet-sdk =
+    if !withMono then
+      null
+    else if lib.versionAtLeast version "4.8" then
+      dotnetCorePackages.sdk_10_0-source
+    else
+      dotnetCorePackages.sdk_8_0-source;
+  dotnet-sdk_alt =
+    if !withMono then
+      null
+    else if lib.versionAtLeast version "4.8" then
+      dotnetCorePackages.sdk_11_0-source
+    else
+      dotnetCorePackages.sdk_9_0-source;
 
   dottedVersion = lib.replaceStrings [ "-" ] [ "." ] version + lib.optionalString withMono ".mono";
 
