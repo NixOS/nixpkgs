@@ -51,9 +51,11 @@ in
         default = 41678;
         example = 21035;
       };
-      openFirewall = mkEnableOption ''
-        Opens the specified port in the firewall.
-      '';
+      openFirewall = mkEnableOption "" // {
+        description = ''
+          Opens the specified port in the firewall
+        '';
+      };
     };
   };
 
