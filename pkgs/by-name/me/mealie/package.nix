@@ -165,6 +165,8 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
     finalAttrs.passthru.frontend
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = with pythonpkgs; [
     freezegun
     httpx2
