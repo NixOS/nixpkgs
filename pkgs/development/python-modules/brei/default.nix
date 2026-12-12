@@ -2,10 +2,11 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
-  argh,
+  hatchling,
+  click,
+  msgspec,
   rich,
-  rich-argparse,
+  rich-click,
   pytestCheckHook,
   hypothesis,
   pytest-asyncio,
@@ -14,22 +15,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "brei";
-  version = "0.2.4";
+  version = "0.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "entangled";
     repo = "brei";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6AwveNt+HUc/lRjKhdoxGLee8AqzIUePHfEK46nLuJY=";
+    hash = "sha256-VyIv0MP9RtikBDg50mZKcz7qfRotYIV9jsCV5WsQtrM=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [ hatchling ];
 
   dependencies = [
-    argh
+    click
+    msgspec
     rich
-    rich-argparse
+    rich-click
   ];
 
   nativeCheckInputs = [
@@ -37,11 +39,6 @@ buildPythonPackage (finalAttrs: {
     hypothesis
     pytest-asyncio
     pytest-timeout
-  ];
-
-  pythonRelaxDeps = [
-    "argh"
-    "rich"
   ];
 
   pythonImportsCheck = [
