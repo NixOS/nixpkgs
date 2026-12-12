@@ -3,6 +3,7 @@
   stdenv,
   gettext,
   fetchurl,
+  gobject-introspection,
   wrapGAppsHook3,
   gnome-video-effects,
   libcanberra-gtk3,
@@ -47,11 +48,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XyGFxMmeVN3yuLr2DIKBmVDlSVLhMuhjmHXz7cv49o4=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     appstream-glib
     docbook_xml_dtd_43
     docbook-xsl-nons
     gettext
+    gobject-introspection
     gtk-doc
     itstool
     libxml2
