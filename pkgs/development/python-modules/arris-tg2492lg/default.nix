@@ -24,6 +24,8 @@ buildPythonPackage rec {
 
   propagatedBuildInputs = [ aiohttp ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook
