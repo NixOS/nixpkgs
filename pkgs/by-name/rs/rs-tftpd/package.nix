@@ -20,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildFeatures = [ "client" ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
