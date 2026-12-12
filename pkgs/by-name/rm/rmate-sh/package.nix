@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   patsh,
   hostname,
   coreutils,
@@ -18,10 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fmK6h9bqZ0zO3HWfZvPdYuZ6i/0HZ1CA3FUnkS+E9ns=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ patsh ];
 
   # needed for cross
-  buildInputs = [ coreutils ];
+  buildInputs = [
+    bashNonInteractive # Shebang of rmate
+    coreutils
+  ];
 
   buildPhase = ''
     runHook preBuild

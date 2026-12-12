@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,6 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/cim/cim-${finalAttrs.version}.tar.gz";
     hash = "sha256-uQcXtm7EAFA73WnlN+i38+ip0QbDupoIoErlc2mgaak=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/cim2latex, bin/cim2ps and bin/cimindent
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     for fname in lib/{simulation,simset}.c; do
