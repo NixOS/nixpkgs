@@ -7,17 +7,18 @@
   installShellFiles,
   versionCheckHook,
   buildPackages,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "apko";
-  version = "1.2.37";
+  version = "1.5.13";
 
   src = fetchFromGitHub {
     owner = "chainguard-dev";
     repo = "apko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sdupa5t+YrTiPsqb1fLz/OuaNVGZ2+gSHobcV8YhVbk=";
+    hash = "sha256-9Yu+gjuVAJ+NoUKBrJ3nJDpS//VL9PEqd35YdCn8rqo=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -29,7 +30,7 @@ buildGoModule (finalAttrs: {
       find "$out" -name .git -print0 | xargs -0 rm -rf
     '';
   };
-  vendorHash = "sha256-l0vecLj11UA2WLiZ2hbNOFDOu3StjMCBND/fEk5ewSI=";
+  vendorHash = "sha256-tl/tRpqeYU3oMFJOnaubLqYLAbv44ioYPDnhJ52TFlQ=";
 
   excludedPackages = [
     "internal/gen-jsonschema"
@@ -63,11 +64,35 @@ buildGoModule (finalAttrs: {
     unset ldflags
   '';
 
-  checkFlags = [
-    # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
-    # TestSpecialModeBits fails because of sandbox setuid/setgid restrictions
-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover|TestSpecialModeBits"
-  ];
+  checkFlags =
+    let
+      skippedTests = [
+        # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+        "TestInitDB_ChainguardDiscovery"
+        "TestFetchPackage"
+        "TestLock/apko-discover"
+        # sandbox setuid/setgid restrictions
+        "TestSpecialModeBits"
+        "TestSeedOverride_SpecialModeBits"
+        # chown to root fails with EINVAL in the sandbox, where uid 0 is unmapped
+        "TestBuildCPIOCmd"
+        "TestInstallRejectsControlCharactersInEntryName"
+        "TestInstallRejectsControlCharactersByEntryType"
+        "TestInstallAcceptsLegitimateEntryNames"
+        "TestInstallFailureMakesTheInstanceRefuseFurtherInstalls"
+        "TestSuccessfulInstallsDoNotPoisonTheInstance"
+        "TestInstallAPKFilesModesOnDisk"
+        "TestInstallSetuidBinary"
+        "TestInstallPathRejectsUnrepresentableRootPermissions"
+        "TestLchownDoesNotFollowSymlink"
+        "TestLchownTrailingSlash"
+        "TestMutatePermissionsRecursiveDoesNotFollowSymlinks"
+        "TestMutatePermissionsRecursiveDanglingSymlink"
+        "TestMutatePermissionsNonRecursiveFollowsSymlink"
+        "TestMutatePermissionsRecursiveSymlinkPathIsFollowed"
+      ];
+    in
+    [ "-skip=${lib.concatStringsSep "|" skippedTests}" ];
 
   postInstall =
     let
@@ -87,6 +112,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://apko.dev/";
