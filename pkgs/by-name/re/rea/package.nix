@@ -45,6 +45,13 @@ buildNpmPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace scripts/run-typescript.mjs \
       --replace-fail '? "tsrs"' '? "typescript"'
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # Setup registers Node and the REA script directly. Resolve ps for both entry points.
+    substituteInPlace src/process/systemPs.ts \
+      --replace-fail '  "/run/current-system/sw/bin/ps",' \
+      '  "/run/current-system/sw/bin/ps",
+        "${lib.getExe' procps "ps"}",'
   '';
 
   npmBuildScript = "compile";
@@ -61,13 +68,6 @@ buildNpmPackage (finalAttrs: {
 
   # A skills-only install is documentation and has no runtime closure.
   outputChecks.skills.allowedReferences = [ ];
-
-  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ procps ])
-  ];
 
   postInstall = ''
     packageRoot="$out/lib/node_modules/rea-agents"

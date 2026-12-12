@@ -6,12 +6,13 @@ import { join } from "node:path";
 
 const [output, skills] = process.argv.slice(2);
 const packageRoot = join(output, "lib/node_modules/rea-agents");
+const rea = join(output, "bin/rea");
 const requireFromRea = createRequire(join(packageRoot, "package.json"));
 const { version } = requireFromRea("./package.json");
 const env = { ...process.env, PATH: "", REA_MCP_INPUT_SCHEMA_PROFILE: "compact" };
 
-function run(name, args) {
-  const result = spawnSync(join(output, "bin", name), args, {
+function run(executable, args) {
+  const result = spawnSync(executable, args, {
     env,
     encoding: "utf8",
     timeout: 30_000,
@@ -22,13 +23,14 @@ function run(name, args) {
   return result.stdout;
 }
 
-for (const name of ["rea", "rea-agents"]) assert.equal(run(name, ["--version"]).trim(), version);
+for (const name of ["rea", "rea-agents"])
+  assert.equal(run(join(output, "bin", name), ["--version"]).trim(), version);
 
 const { Client } = requireFromRea("@modelcontextprotocol/client");
 const { StdioClientTransport } = requireFromRea("@modelcontextprotocol/client/stdio");
 const client = new Client({ name: "nixpkgs-smoke", version: "1" });
 const transport = new StdioClientTransport({
-  command: join(output, "bin/rea"),
+  command: rea,
   args: ["mcp"],
   env,
 });
@@ -51,7 +53,7 @@ accessSync(join(skills, skill, "references"));
 accessSync(join(skills, "share/licenses/rea/LICENSE"));
 assert.throws(() => requireFromRea.resolve("frida"), { code: "MODULE_NOT_FOUND" });
 
-const setup = JSON.parse(run("rea", ["setup", "--client", "codex", "--dry-run", "--json"]));
+const setup = JSON.parse(run(rea, ["setup", "--client", "codex", "--dry-run", "--json"]));
 assert.ok(setup.plannedActions.some(({ kind }) => kind === "install_skill"));
 
 const { compressSync, decompressSync } = requireFromRea("@napi-rs/lzma/xz");
@@ -75,8 +77,14 @@ writeFileSync(
     timeout_ms: 10_000,
   }),
 );
+// Exercise the same direct Node entry point that setup puts in MCP registrations.
 const { normalized_result: capture } = JSON.parse(
-  run("rea", ["capture-process", scenario, "--json"]),
+  run(process.execPath, [
+    join(packageRoot, "scripts/rea.mjs"),
+    "capture-process",
+    scenario,
+    "--json",
+  ]),
 );
 assert.equal(capture.manifest.pty_backend, "node-pty");
 assert.equal(capture.exit.code, 0);
