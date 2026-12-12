@@ -8,7 +8,9 @@
   nix-update-script,
   testers,
   validatePkgConfig,
-  withPython ? true,
+  # nanobind needs to run the target Python interpreter, which CMake's
+  # FindPython refuses to do when cross-compiling. Request explicitly if needed.
+  withPython ? stdenv.hostPlatform == stdenv.buildPlatform,
   withRust ? true,
 }:
 
