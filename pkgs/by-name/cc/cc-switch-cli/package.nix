@@ -121,7 +121,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/SaladDay/cc-switch-cli";
     changelog = "https://github.com/SaladDay/cc-switch-cli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ bryango ];
+    maintainers = with lib.maintainers; [
+      bryango
+      yiyu
+    ];
     mainProgram = "cc-switch";
     platforms = lib.platforms.unix;
   };
