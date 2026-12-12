@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tt-perf-report";
-  version = "1.2.4";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tenstorrent";
     repo = "tt-perf-report";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cSlQ9Byv9LzKc4gS3QLeq3bHdmIVpl8AeK3Gh0mNDAQ=";
+    hash = "sha256-sX5I3/OiENo9WEHwL4Cdv+1TivsssO9jthFjcn5rveg=";
   };
 
   build-system = [
