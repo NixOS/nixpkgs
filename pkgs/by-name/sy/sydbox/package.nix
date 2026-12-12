@@ -109,7 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     mkdir -p $out/share/man/man{1,2,5,7}
 
-    make $makeFlags install-{man,vim}
+    make "''${makeFlags[@]}" install-{man,vim}
   '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
