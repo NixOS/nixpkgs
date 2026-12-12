@@ -24,13 +24,13 @@
 }:
 stdenv.mkDerivation {
   pname = "vanilla-wiiu";
-  version = "0-unstable-2026-11-30";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "vanilla-wiiu";
     repo = "vanilla";
-    rev = "dd448ec4b85a97e055b8ede3c5df799dd5ce9f0f";
-    hash = "sha256-vyARuyUPwxWXisQYqEXWlyLtpPLJgdKQFBGTCdyxM5c=";
+    rev = "9f205694e2f940278ae335adb370c8b660aa7195";
+    hash = "sha256-Ca/6R/1WLD44ArWhnPJ3CcPDyIihe32FUSpW4DgUES8=";
   };
 
   strictDeps = true;

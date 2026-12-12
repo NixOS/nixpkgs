@@ -5,6 +5,7 @@
   fetchFromGitHub,
   replaceVars,
   file, # for libmagic
+  libpng,
   ncurses,
   openssl,
   readline,
@@ -66,6 +67,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     file # for libmagic
+    libpng
     ncurses
     openssl
     readline
