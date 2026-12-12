@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -14,6 +15,12 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     sha256 = "sha256-1/+awwoAqD8Xm3hULcbpeTaLOHVuYRA4PPr3cq5Gy20=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/mw, bin/mailsync and lib/mutt-wizard/openfile
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 
