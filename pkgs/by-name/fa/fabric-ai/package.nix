@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  testers,
   nix-update-script,
 }:
 
@@ -36,7 +37,13 @@ buildGoModule (finalAttrs: {
       --fish ./completions/fabric.fish
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      version = finalAttrs.src.tag;
+    };
+  };
 
   meta = {
     description = "Fabric is an open-source framework for augmenting humans using AI. It provides a modular framework for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere";

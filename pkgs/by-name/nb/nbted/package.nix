@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   libgit2,
+  testers,
   nix-update-script,
 }:
 
@@ -26,7 +27,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.VERGEN_GIT_SHA = finalAttrs.src.rev;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      version = ''
+        ${finalAttrs.meta.mainProgram} ${finalAttrs.version} ${finalAttrs.src.rev}
+        ${finalAttrs.meta.homepage}
+      '';
+    };
+  };
 
   meta = {
     description = "Command-line NBT editor";
