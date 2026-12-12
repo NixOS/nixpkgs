@@ -33,6 +33,8 @@ buildPythonPackage rec {
     meteocalc
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook
