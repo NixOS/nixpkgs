@@ -44,12 +44,18 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     taglib
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     # See comment on locale above
     glibcLocales
     pkg-config
   ];
+
+  configureFlags = [ "CURL_CONFIG=${lib.getExe' (lib.getDev curl) "curl-config"}" ];
 
   meta = {
     description = "Simple, command-line based RSS enclosure downloader";
