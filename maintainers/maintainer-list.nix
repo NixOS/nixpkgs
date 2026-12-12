@@ -28935,6 +28935,11 @@
     keys = [ { fingerprint = "4E2D9B26940E0DABF376B7AF76762421D45837DE"; } ];
     matrix = "@qe7ftcyrpg:matrix.org";
   };
+  stinmark = {
+    github = "stinmark";
+    githubId = 167645394;
+    name = "Austine Mark";
+  };
   stites = {
     email = "sam@stites.io";
     github = "stites";
