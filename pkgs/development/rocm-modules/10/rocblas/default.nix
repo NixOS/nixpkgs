@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   rocmUpdateScript,
   cmake,
   rocm-cmake,
@@ -23,16 +22,18 @@
   hipblas-common,
   hipblaslt,
   python3Packages,
-  rocm-smi,
+  amdsmi,
   pkg-config,
   removeReferencesTo,
   buildTensile ? true,
-  buildTests ? true,
-  buildBenchmarks ? true,
+  buildTests ? false,
+  buildBenchmarks ? false,
   tensileSepArch ? true,
   tensileLazyLib ? true,
   withHipBlasLt ? true,
   gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
+  # for tests
+  rocblas,
 }:
 
 let
@@ -40,17 +41,17 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rocblas${clr.gpuArchSuffix}";
-  version = "7.2.4";
+  version = "10.0";
 
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocblas"
       "shared"
     ];
-    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
+    hash = "sha256-8LdII9gSFxuBeJwfQgOW+1/M33nbuR6TwcrD4k6W0Oo=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
 
@@ -89,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (buildTests || buildBenchmarks) [
     gtest
     gfortran
-    rocm-smi
+    amdsmi
   ]
   ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
     python3Packages.pyyaml
@@ -139,15 +140,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
   ];
 
-  patches = [
-    (fetchpatch {
-      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
-      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
-      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
-      relative = "projects/rocblas";
-    })
-  ];
-
   # Pass $NIX_BUILD_CORES to Tensile
   postPatch = ''
     substituteInPlace cmake/build-options.cmake \
@@ -181,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
     ''
     + lib.optionalString buildTests ''
       moveToOutput "bin/*test*" "$test"
+      moveToOutput "bin/rocblas" "$test"
       cp "$out/bin/"*.{yaml,txt} "$test/bin"
     ''
     + ''
@@ -193,6 +186,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     amdgpu_targets = gpuTargets';
     updateScript = rocmUpdateScript { inherit finalAttrs; };
+    tests.roblasTested = rocblas.override {
+      buildTests = true;
+      buildBenchmarks = true;
+    };
   };
 
   enableParallelBuilding = true;

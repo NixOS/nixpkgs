@@ -14,6 +14,7 @@
   hipblas,
   hipblaslt,
   rocmlir,
+  rocm-docs-core,
   miopen,
   protobuf,
   abseil-cpp,
@@ -24,6 +25,7 @@
   sqlite,
   # TODO(@LunNova): Swap to `onednn` once v3 is supported
   # Upstream issue: https://github.com/ROCm/AMDMIGraphX/issues/4351
+  # Upstream PR: https://github.com/ROCm/AMDMIGraphX/pull/5489
   onednn_2,
   blaze,
   texliveSmall,
@@ -33,9 +35,11 @@
   ghostscript,
   python3Packages,
   writableTmpDirAsHomeHook,
-  buildDocs ? false,
+  buildDocs ? false, # TODO: requires sphinx_collapse which is currently not packaged
   buildTests ? false,
   gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
+  # for tests
+  migraphx,
 }:
 
 let
@@ -64,8 +68,8 @@ let
   );
 in
 stdenv.mkDerivation (finalAttrs: {
-  pname = "migraphx";
-  version = "7.2.4";
+  pname = "migraphx${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -81,8 +85,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ROCm";
     repo = "AMDMIGraphX";
     tag = "rocm-${finalAttrs.version}";
-    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
+    hash = "sha256-1mpNIW2uENv++vwfqR8qTXvti5pogwv5MVeWqlyMwzo=";
   };
+
+  patches = [
+    # rocm_add_version_resource does not exist in rocm-cmake until after 10.1+
+    ./fix-missing-cmake-function.patch
+  ];
 
   nativeBuildInputs = [
     pkg-config
@@ -100,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.sphinx-rtd-theme
     python3Packages.breathe
     writableTmpDirAsHomeHook
+    rocm-docs-core
   ];
 
   buildInputs = [
@@ -186,8 +196,9 @@ stdenv.mkDerivation (finalAttrs: {
     ''
     + lib.optionalString buildTests ''
       mkdir -p $test/bin
-      mv bin/test_* $test/bin
-      patchelf $test/bin/test_* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
+      mv $out/bin/migraphx-* $test/bin
+      patchelf $test/bin/migraphx-* --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE"
+      rmdir $out/bin
     '';
 
   passthru.impureTests = {
@@ -197,6 +208,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.migraphxTested = migraphx.override {
+    buildTests = true;
+    buildDocs = false;
+  };
 
   meta = {
     description = "AMD's graph optimization engine";

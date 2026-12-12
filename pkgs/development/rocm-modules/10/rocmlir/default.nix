@@ -17,6 +17,8 @@
   python3Packages,
   buildRockCompiler ? false,
   buildTests ? false, # `argument of type 'NoneType' is not iterable`
+  # for tests
+  rocmlir,
 }:
 
 # FIXME: rocmlir has an entire separate LLVM build in a subdirectory this is silly
@@ -89,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "LLVM_ENABLE_ZLIB" "FORCE_ON")
     (lib.cmakeBool "LLVM_ENABLE_LIBCXX" true)
     (lib.cmakeBool "LLVM_ENABLE_TERMINFO" true)
-    (lib.cmakeFeature "ROCM_PATH" "${clr}")
+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
     # Manually define CMAKE_INSTALL_<DIR>
     # See: https://github.com/NixOS/nixpkgs/pull/197838
     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
@@ -149,6 +151,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.updateScript = rocmUpdateScript {
     inherit finalAttrs;
     page = "tags";
+  };
+  passthru.tests.rocmlirTested = rocmlir.override {
+    buildRockCompiler = false;
+    buildTests = true;
   };
 
   meta = {

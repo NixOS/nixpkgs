@@ -1,0 +1,25 @@
+From f32e4b311fb7e7a711c525cfc06aaaf3a92a79bc Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Mon, 7 Dec 2026 13:12:46 +1100
+Subject: [PATCH 9/9] silence test warning
+
+---
+ tests/CMakeLists.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 8e6d800dd18..939965c1f38 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -9,6 +9,8 @@ endif()
+ 
+ project(rocprofiler-sdk-tests LANGUAGES C CXX)
+ 
++add_compile_options(-Wno-gnu-anonymous-struct -Wno-nested-anon-types)
++
+ set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "tests")
+ set(ROCPROFILER_SDK_TESTS_SOURCE_DIR "${PROJECT_SOURCE_DIR}")
+ set(ROCPROFILER_SDK_TESTS_BINARY_DIR "${PROJECT_BINARY_DIR}")
+-- 
+2.56.1
+

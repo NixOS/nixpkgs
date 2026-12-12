@@ -1,0 +1,26 @@
+From f51da9a40ddcdd0d3c2595e44e53f3a13517e96c Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Tue, 1 Dec 2026 11:50:18 +1100
+Subject: [PATCH] fix cpp imports
+
+---
+ tests/rdc_tests/test_base.cc | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tests/rdc_tests/test_base.cc b/tests/rdc_tests/test_base.cc
+index cfa34f56b28..f9e4485cc52 100644
+--- a/tests/rdc_tests/test_base.cc
++++ b/tests/rdc_tests/test_base.cc
+@@ -27,6 +27,9 @@ THE SOFTWARE.
+ #include "amd_smi/amdsmi.h"
+ #include "rdc_tests/test_common.h"
+ 
++#include <iomanip>
++#include <iostream>
++
+ static const int kOutputLineLength = 80;
+ static const char kLabelDelimiter[] = "####";
+ static const char kDescriptionLabel[] = "TEST DESCRIPTION";
+-- 
+2.56.1
+

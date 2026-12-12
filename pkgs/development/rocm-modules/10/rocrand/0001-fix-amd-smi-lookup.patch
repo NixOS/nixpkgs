@@ -1,0 +1,27 @@
+From 0ce6f10ad75d0f3cb0e08ea8ed6af05ba659207d Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Wed, 2 Dec 2026 15:12:52 +1100
+Subject: [PATCH] fix amd-smi lookup
+
+---
+ benchmark/CMakeLists.txt | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/benchmark/CMakeLists.txt b/benchmark/CMakeLists.txt
+index f3cea0ad533..2c6544f314a 100644
+--- a/benchmark/CMakeLists.txt
++++ b/benchmark/CMakeLists.txt
+@@ -63,7 +63,9 @@ function(add_benchmark benchmark_src)
+   target_compile_definitions(${BENCHMARK_TARGET} PUBLIC BRANCH_NAME="${BRANCH_NAME}")
+   target_compile_definitions(${BENCHMARK_TARGET} PUBLIC COMMIT_HASH="${COMMIT_HASH}")
+ 
+-  if(WIN32)
++  find_package(amd_smi CONFIG QUIET)
++
++  if(WIN32 OR NOT TARGET amd_smi)
+     target_compile_definitions(${BENCHMARK_TARGET} PRIVATE PRIMBENCH_NO_MONITORING)
+   elseif(HIP_COMPILER STREQUAL "nvcc")
+     target_link_libraries(${BENCHMARK_TARGET} PRIVATE nvidia-ml)
+-- 
+2.56.0
+
