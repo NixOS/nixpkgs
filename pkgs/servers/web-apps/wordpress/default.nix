@@ -13,4 +13,8 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
     version = "7.1.5";
     hash = "sha256-BThX2YDq7ocCxhfGhZSL7Lm+JSO6DcvJjk27IwA2fHk=";
   };
+  wordpress_7_2 = {
+    version = "7.2";
+    hash = "sha256-rKz3o6gkVJhj4IFa0Payczr45XSDlX1EFEvxug+o/EA=";
+  };
 }
