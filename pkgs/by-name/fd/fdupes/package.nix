@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fdupes";
-  version = "2.4.0";
+  version = "2.5.2";
 
   src = fetchFromGitHub {
     owner = "adrianlopezroche";
     repo = "fdupes";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-epregz+i2mML5zCQErQDJFUFUxnUoqcBlUPGPJ4tcmc=";
+    hash = "sha256-tRy0yE+VUtF+osW/7Km3ghMq4WIevwgBRowK0hcu2+8=";
   };
 
   nativeBuildInputs = [
