@@ -6,20 +6,21 @@
   installShellFiles,
   lld,
   makeWrapper,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bear";
-  version = "4.2.4";
+  version = "4.3.1";
 
   src = fetchFromGitHub {
     owner = "rizsotto";
     repo = "bear";
     rev = finalAttrs.version;
-    hash = "sha256-5aiJHO9O7PMDtUpajRrpod5qDiMQPC5zhWxzXgeKb3g=";
+    hash = "sha256-UTs8urDKiSSgLji3wTZMIxlBZgbwZp6TPc4hQ3K2jso=";
   };
 
-  cargoHash = "sha256-nV+exH84tvHOUmzxytAK/rINNKc0u7tBONPVAJRphZo=";
+  cargoHash = "sha256-RKfnfzdFazDxmYHoLe0alJJFSaeQacTVRF1ObE66kjQ=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -48,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --bash completions/bear.bash \
         --fish completions/bear.fish \
         --zsh completions/_bear
+      install -Dm644 completions/bear.elv $out/share/elvish/lib/bear.elv
     ''}
 
     rm $out/bin/generate-completions $out/bin/cdb-compare
@@ -57,6 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # Functional tests use loopback networking.
   __darwinAllowLocalNetworking = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Tool that generates a compilation database for clang tooling";
