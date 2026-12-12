@@ -59,14 +59,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "paperless-ngx";
-  version = "3.5.1";
+  version = "3.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paperless-ngx";
     repo = "paperless-ngx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sb3gg7Jla5OErT5iz6DP45IqfithmRMPTjqTiMwvHYw=";
+    hash = "sha256-2mSAyslUvXKHHLRF077abemIE6pY+fQZTM87y9ZlHAE=";
   };
 
   postPatch = ''
@@ -83,16 +83,17 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "django-allauth"
+    "celery"
+    "django"
     "python-ipware"
     "redis"
-    "regex"
-    "torch"
     "turbohtml"
+    # We do not use the upstream fork and instead applied the one commit it contains to sqlite-vec
+    "sqlite-vec"
     # requested by maintainer
+    "filelock"
     "imap-tools"
     "ocrmypdf"
-    "filelock"
   ];
 
   dependencies =
