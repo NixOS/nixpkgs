@@ -21,7 +21,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "agentaps";
-  version = "0.7.0";
+  version = "0.8.0";
 
   __structuredAttrs = true;
 
@@ -29,10 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "cachix";
     repo = "agentaps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5221voW4impMuIoOaNi7xhFU0tb3JlnxwP5E99ZX0O4=";
+    hash = "sha256-g4HvqcqrO5LYVGfhbvsLRF83v4DuxK8X3cWaJKX4ueY=";
   };
 
-  cargoHash = "sha256-E0jX6wQDqwPm25pOXza2L3JJ75PkjXDzgeSFNEInjHg=";
+  cargoHash = "sha256-bUR3Mz2Z7R20BOqdAiq96SMQSwQpFNeA4LmN8pAN/Ds=";
 
   nativeBuildInputs = [
     makeWrapper
