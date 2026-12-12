@@ -22,6 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-GWdP3R36YGZeu///XEHLuRMT6jqgH5ogWk4/tLzDJY4=";
 
+  outputs = [
+    "out"
+    "dev"
+  ];
+
   cargoBuildFlags = [
     "--package=resvg"
     "--package=resvg-capi"
@@ -39,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --frozen \
       --release \
       --prefix=$out \
+      --includedir=$dev/include \
       --target=${stdenv.hostPlatform.rust.rustcTarget}
   '';
 
@@ -48,9 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --frozen \
       --release \
       --prefix=$out \
+      --includedir=$dev/include \
       --target=${stdenv.hostPlatform.rust.rustcTarget}
 
-    install -Dm644 -t $out/include crates/c-api/*.h
+    moveToOutput "lib/libresvg.a" "$dev"
   '';
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
