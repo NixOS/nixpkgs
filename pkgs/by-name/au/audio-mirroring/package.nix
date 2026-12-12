@@ -32,7 +32,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-kiDGCl3De5dhDwwCf1F38gnGtfNpAVot0G0+Gxmyyp0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    desktop-file-utils
     meson
     ninja
     pkg-config
@@ -44,7 +48,6 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    desktop-file-utils
     glib
     gtk4
     libadwaita
