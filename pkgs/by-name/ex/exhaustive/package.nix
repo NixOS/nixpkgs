@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "exhaustive";
-  version = "0.17.1";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "nishanths";
     repo = "exhaustive";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-fjvr4eCXnDrePqSZ30FzkR8fOatev2J54t6b936+O54=";
+    hash = "sha256-LI148NpQcPmjqIgV2/JTPB8ZVX7Lqb+wfaz7IQxDMz4=";
   };
 
-  vendorHash = "sha256-RSM6tV5mMwL69bsC/vlP8iq2AR71pkY6MjBcUnAYW8I=";
+  vendorHash = "sha256-ROrDSliu4iypRrDl+B+9b0tNDEYgQ2z7bmEL3O1P2Ro=";
 
   # Script tests expect the binary next to them, and -mod=vendor from GOFLAGS
   # breaks the testdata modules, which have no vendor directories.
