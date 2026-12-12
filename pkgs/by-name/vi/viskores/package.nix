@@ -22,10 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fD0L+offvoeYa2yuJ828VRa4GA9/PiyXmxrFAei7u2w=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     ninja
-  ];
+  ]
+  # mpicc and mpiexec for CMake FindMPI
+  ++ lib.optional mpiSupport mpi;
 
   propagatedBuildInputs = [
     onetbb
