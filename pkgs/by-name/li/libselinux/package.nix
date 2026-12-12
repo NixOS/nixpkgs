@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  fetchpatch,
   fetchurl,
   pcre2,
   pkg-config,
@@ -32,6 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
     url = "${finalAttrs.se_url}/${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
     hash = "sha256-c9QZxuIOh0rapAGTcsvQl+7PTSduE/J+xeZ9NcC9IDw=";
   };
+
+  patches = [
+    # Python bindings build with SWIG 4.5.0
+    (fetchpatch {
+      name = "pyunicode.patch";
+      url = "https://github.com/SELinuxProject/selinux/commit/fb518ff492cd6a286f35b415cbd7fd0f6e3faedb.patch";
+      stripLen = 1;
+      hash = "sha256-Y/I7DZ6YXL+YvakVgXkOPJILNxBEn0coacwSQwFRFxY=";
+    })
+  ];
 
   nativeBuildInputs = [
     pkg-config
