@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
       toastal
     ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.mit;
+    license = lib.licenses.w3m;
     mainProgram = "w3m";
   };
 })
