@@ -124,6 +124,8 @@ let
           pname = "ruby";
           inherit version;
 
+          __structuredAttrs = lib.versionAtLeast ver.majMin "4.1";
+
           src = fetchurl {
             url = "https://cache.ruby-lang.org/pub/ruby/${ver.majMin}/ruby-${ver}.tar.gz";
             inherit hash;
@@ -216,10 +218,14 @@ let
           '';
 
           # Ruby >= 2.1.0 tries to download config.{guess,sub}; copy it from autoconf instead.
-          postPatch = ''
-            sed -i configure.ac -e '/config.guess/d'
-            cp --remove-destination ${autoconf}/share/autoconf/build-aux/config.{guess,sub} tool/
-          '';
+          # Ruby >= 4.1 only downloads them when missing.
+          postPatch =
+            lib.optionalString (lib.versionOlder ver.majMin "4.1") ''
+              sed -i configure.ac -e '/config.guess/d'
+            ''
+            + ''
+              cp --remove-destination ${autoconf}/share/autoconf/build-aux/config.{guess,sub} tool/
+            '';
 
           configureFlags = [
             (lib.enableFeature (!stdenv.hostPlatform.isStatic) "shared")
@@ -408,6 +414,12 @@ in
     version = rubyVersion "4" "0" "10" "";
     hash = "sha256-tT7vM3H6XT47dDQO3NAV8G1diFOWjU5TmlJk/OQe2fE=";
     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+  };
+
+  ruby_4_1 = generic {
+    version = rubyVersion "4" "1" "0" "preview2";
+    hash = "sha256-Gn5rX3TdQfTq1Lelg0p72CTbudzMRMIJqU2JCHLuzkw=";
+    cargoHash = "sha256-r1G5JdMJHhDb9U9z4xvWNQAshquRyTMHQhHa/GBo2zg=";
   };
 
 }
