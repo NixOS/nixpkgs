@@ -57,6 +57,7 @@ let
         consoleMode
         graceful
         editor
+        keepBooted
         rebootForBitlocker
         ;
 
@@ -241,6 +242,16 @@ in
 
         `null` means no limit i.e. all generations
         that have not been garbage collected yet.
+      '';
+    };
+
+    keepBooted = mkOption {
+      default = true;
+      type = types.bool;
+      description = ''
+        Whether to always keep the currently booted generation (`/run/booted-system`)
+        in the boot menu when `configurationLimit` is greater than 1, even if newer
+        generations would otherwise push it out of the limit.
       '';
     };
 
