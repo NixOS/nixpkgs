@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qucs-s";
-  version = "25.2.0";
+  version = "26.2.0";
 
   src = fetchFromGitHub {
     owner = "ra3xdh";
     repo = "qucs_s";
     tag = finalAttrs.version;
-    hash = "sha256-U5XLjWKOXNjgYtlccNsPT1nUnEGi3NhkJ36jan2OSAw=";
+    hash = "sha256-k/zQcpovKqbC7upGDHJH7zgf4FjlkGbEuOpjlU2laho=";
   };
 
   postPatch = ''
@@ -40,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
       qucs/CMakeLists.txt \
       qucs-transcalc/CMakeLists.txt \
       qucs-attenuator/CMakeLists.txt \
-      qucs-s-spar-viewer/CMakeLists.txt \
       ; do
       substituteInPlace "$filename" \
         --replace-fail 'fixup_bundle(' 'message(\"nixpkgs will not fixup_bundle: \" '
