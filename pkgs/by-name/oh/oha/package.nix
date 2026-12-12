@@ -46,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rust-jemalloc-sys
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   checkInputs = [ cacert ];
   nativeCheckInputs = [
     libredirect.hook
