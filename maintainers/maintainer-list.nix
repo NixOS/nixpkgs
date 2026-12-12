@@ -32684,6 +32684,11 @@
     github = "wrvsrx";
     githubId = 42770726;
   };
+  wslyvh = {
+    name = "Wesley";
+    github = "wslyvh";
+    githubId = 25974464;
+  };
   wucke13 = {
     email = "wucke13@gmail.com";
     github = "wucke13";
