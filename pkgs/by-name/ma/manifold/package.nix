@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "manifold";
-  version = "3.5.5";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "elalish";
     repo = "manifold";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zhnpJExiHnKSUVNwAZuYwOJHaL+g3tgGp72oHG/Jy0E=";
+    hash = "sha256-YY23KZNF4xT//RcO8Mp/r7IDf95frtY21TdXU6ClO+g=";
   };
 
   nativeBuildInputs = [ cmake ];
