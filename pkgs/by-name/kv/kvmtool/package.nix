@@ -21,9 +21,6 @@ stdenv.mkDerivation {
 
   buildInputs = lib.optionals withLibfdt [ dtc ];
 
-  # glibc 2.43 C23 const-preserving strchr/strstr macros
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-
   enableParallelBuilding = true;
 
   makeFlags = [
