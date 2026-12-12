@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  fetchurl,
   versionCheckHook,
   nix-update-script,
 
@@ -25,9 +26,17 @@
   nodejs,
 }:
 
+let
+  serverVersion = "v4.23.0";
+
+  serverJs = fetchurl {
+    url = "https://dl.strem.io/server/${serverVersion}/desktop/server.js";
+    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
+  };
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stremio-linux-shell";
-  version = "1.3.0";
+  version = "1.3.1";
 
   __structuredAttrs = true;
 
@@ -35,10 +44,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Stremio";
     repo = "stremio-linux-shell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+LVpDLb5hhOvwluuywQXTm9IH79+bgOAsFd/oZZsdAg=";
+    hash = "sha256-Yl1drUvBNkW8Wrqf222Mt+IX+ID56pxAmTOJLOEibXk=";
   };
 
-  cargoHash = "sha256-LA9nfAG4dROlfvjYvkyQZap5L/HVVq/Kvl/0D8NvNzI=";
+  cargoHash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
 
   patches = [
     ./out-path.patch
@@ -47,6 +56,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace .cargo/config.toml data/com.stremio.Stremio.service data/stremio.sh \
       --subst-var out
+
+    # Since 1.3.1, server.js is downloaded by build.rs instead of being
+    # vendored. Install the pinned copy and make build.rs skip the download.
+    cp ${serverJs} data/server.js
+    mkdir -p target/server
+    cp ${serverJs} target/server/server.js
+    echo ${serverVersion} > target/server/server.version
   '';
 
   nativeBuildInputs = [
