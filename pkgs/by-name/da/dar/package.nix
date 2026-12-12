@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ which ];
 
   buildInputs = [
@@ -62,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-dar-static"
     "--disable-build-html"
     "--enable-threadar"
+    "--with-gpgme-prefix=${lib.getDev gpgme}"
   ];
 
   hardeningDisable = [ "format" ];
