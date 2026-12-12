@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  fetchpatch2,
   versionCheckHook,
   stdenv,
   installShellFiles,
@@ -26,6 +27,35 @@ rustPlatform.buildRustPackage (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/src-tauri";
 
   cargoHash = "sha256-2shi1FVCTmVY/9oJuXWj9QX/ATGG9Fs4T1TmNLMgb8o=";
+
+  patches = [
+    # fixes a flaky test: daily_model_buckets_match_usage_detail_source_and_ignore_rollups
+    (fetchpatch2 {
+      # https://github.com/SaladDay/cc-switch-cli/pull/611 (not yet merged)
+      name = "cc-switch-cli-anchor-usage-bucket-rows-to-local-day-boundaries.patch";
+      url = "https://github.com/SaladDay/cc-switch-cli/commit/85656940f59998adfcc334c4f574a49a0708a119.patch?full_index=1";
+      relative = "src-tauri";
+      hash = "sha256-izmIyb0nlP6V6+t7rwyJ1k4cn5fFujXhP9ArUgK/Nv0=";
+    })
+
+    # fixes init_rejects_unsafe_config_dir, which fails on any macOS (/tmp is a symlink)
+    (fetchpatch2 {
+      # https://github.com/SaladDay/cc-switch-cli/pull/632 (not yet merged)
+      name = "cc-switch-cli-report-macos-symlinked-system-dirs.patch";
+      url = "https://github.com/SaladDay/cc-switch-cli/commit/cffefd063bbf2e91edb72fef4ac88dd2cbca6edd.patch?full_index=1";
+      relative = "src-tauri";
+      hash = "sha256-rL3uzSbQOLOYt00JZSkr2NUyqF38XRKFCeb2DZXRuaI=";
+    })
+
+    # fixes the two chflags-based tests, which fail in the darwin nix sandbox (/usr/bin is not mounted)
+    (fetchpatch2 {
+      # https://github.com/SaladDay/cc-switch-cli/pull/631 (not yet merged)
+      name = "cc-switch-cli-set-immutable-flag-with-chflags.patch";
+      url = "https://github.com/SaladDay/cc-switch-cli/commit/a143fb1a949786f77826e888534cf287f08bad51.patch?full_index=1";
+      relative = "src-tauri";
+      hash = "sha256-46FooC7A50RN9Q8RgtVlc0/KPHbhgif72j5ISbVvLhg=";
+    })
+  ];
 
   nativeBuildInputs = [
     installShellFiles
