@@ -102,6 +102,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "openai" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     griffe
     inline-snapshot
