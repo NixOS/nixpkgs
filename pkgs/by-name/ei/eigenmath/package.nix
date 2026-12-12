@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eigenmath";
-  version = "351";
+  version = "352";
 
   src = fetchFromGitHub {
     owner = "georgeweigt";
     repo = "eigenmath";
     tag = finalAttrs.version;
-    hash = "sha256-V8HNzbNg/YfE9KPPBEeXw5oOkG97AgQcBKDzAAjFvnA=";
+    hash = "sha256-VG6LnQltsj0/kHXp8SqEiQQ5WgrLEJ4+9hZIaEocnWE=";
   };
 
   checkPhase =
