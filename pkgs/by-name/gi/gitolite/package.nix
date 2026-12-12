@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromCodeberg,
   git,
@@ -21,11 +22,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TgpSP7s1iFbI2F9bZ0fEwYvl+qXggC9NjDUXejV+uJ0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the shell commands, triggers and VREFs
     net-tools
     perl
   ];
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    perl # ./install
+  ];
   propagatedBuildInputs = [ git ];
 
   dontBuild = true;
