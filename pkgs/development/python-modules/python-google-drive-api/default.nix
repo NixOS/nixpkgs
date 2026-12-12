@@ -31,6 +31,8 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "google_drive_api" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytest-cov-stub
