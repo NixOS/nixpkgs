@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/limitcpu/cpulimit-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-Wf/rGjUXr+RZmHFL6EGSYKQ2MvfOwI8LAmwezN/1fPw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = with stdenv.hostPlatform; [
     (
