@@ -2169,6 +2169,12 @@ class NspawnMachine(BaseMachine):
         self.machine_sock = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_DGRAM)
         self.machine_sock.bind(str(self.machine_sock_path))
 
+        # clear state of the previous start, in case of a restart
+        with self._notify_lock:
+            self._notify_ready = False
+            self._notify_leader_pid = None
+        self.__dict__.pop("get_systemd_process", None)
+
         self.process = subprocess.Popen(
             [self.start_command],
             cwd=self.state_dir,
