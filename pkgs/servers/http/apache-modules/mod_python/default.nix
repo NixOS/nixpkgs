@@ -58,6 +58,5 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.unix;
     license = lib.licenses.asl20;
     maintainers = [ ];
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

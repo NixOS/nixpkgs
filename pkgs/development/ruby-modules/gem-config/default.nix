@@ -885,7 +885,6 @@ in
       "-Wno-int-conversion"
     ];
     dontBuild = false;
-    meta.broken = stdenv.hostPlatform.isDarwin; # At least until releasing https://github.com/oVirt/ovirt-engine-sdk-ruby/pull/17
   };
 
   pango = attrs: {
