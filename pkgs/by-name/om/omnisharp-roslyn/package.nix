@@ -24,13 +24,19 @@ let
 
     projectFile = "src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj";
     nugetDeps = ./deps.json;
+    strictDeps = true;
+    __structuredAttrs = true;
 
     dotnet-sdk = sdk_10_0;
     dotnet-runtime = sdk_10_0;
 
-    dotnetInstallFlags = [ "--framework net10.0" ];
+    dotnetInstallFlags = [
+      "--framework"
+      "net10.0"
+    ];
     dotnetBuildFlags = [
-      "--framework net10.0"
+      "--framework"
+      "net10.0"
       "--no-self-contained"
     ];
     dotnetFlags = [
