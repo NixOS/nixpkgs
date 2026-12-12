@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   patches = [
-    ./reproducible-build.patch
+    ./clear-buildtime-info.patch
   ];
 
   # https://github.com/HDFGroup/hdf5/issues/6791
@@ -203,6 +203,7 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     moveToOutput "bin/h5cc" "''${!outputDev}"
     moveToOutput "bin/h5c++" "''${!outputDev}"
+    moveToOutput "bin/h5fc" "''${!outputDev}"
   '';
 
   meta = {
