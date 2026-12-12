@@ -8,6 +8,11 @@ finalAttrs: {
   pname = "dolphin-emu-primehack";
   version = "1.0.9";
 
+  updateScriptArgs = [
+    "--version-regex"
+    "^(1\\.[0-9]+\\.[0-9]+[a-z]?)$"
+  ];
+
   src = fetchDolphinSrc {
     owner = "shiiion";
     repo = "dolphin";
