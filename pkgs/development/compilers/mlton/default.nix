@@ -19,6 +19,8 @@ rec {
     version = "20210117";
     rev = "on-20210117-release";
     hash = "sha256-rqL8lnzVVR+5Hc7sWXK8dCXN92dU76qSoii3/4StODM=";
+    # https://github.com/MLton/mlton/issues/631
+    doCheck = !stdenv.hostPlatform.isDarwin;
   };
 
   mlton20241230Binary = callPackage ./20241230-binary.nix { };
