@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation rec {
 
   installPhase = ''
     runHook preInstall
-    APP_DIR="$out/Applications/iTerm2.app"
+    APP_DIR="$out/Applications/iTerm.app"
     mkdir -p "$APP_DIR"
     cp -r . "$APP_DIR"
     mkdir -p "$out/bin"
