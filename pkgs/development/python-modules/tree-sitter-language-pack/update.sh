@@ -30,7 +30,7 @@ prefetch_sri() {
   local url="$1"
   local hash
   hash="$(nix-prefetch-url --type sha256 "$url")"
-  nix hash convert --hash-algo sha256 --to sri "$hash"
+  nix-hash --to-sri --type sha256 "$hash"
 }
 
 version="${1:-$(latest_version)}"

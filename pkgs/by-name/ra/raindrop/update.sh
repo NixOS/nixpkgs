@@ -17,7 +17,7 @@ prefetch() {
   this="$(nix-prefetch-url --unpack --print-path --type sha256 "$1" 2>/dev/null)"
   hash="$(head -1 <<< "$this")"
   path="$(tail -1 <<< "$this")"
-  nix hash convert --hash-algo sha256 "$hash"
+  nix-hash --to-sri --type sha256 "$hash"
   prefetch-npm-deps "${path}/package-lock.json" 2>/dev/null | tail -1
 }
 

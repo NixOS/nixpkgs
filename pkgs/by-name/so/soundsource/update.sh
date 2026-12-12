@@ -45,8 +45,7 @@ echo "$attr: snapshot = $snapshotUrl"
 prefetch=$(nix-prefetch-url --unpack --print-path "$snapshotUrl")
 rawHash=$(echo "$prefetch" | head -n1)
 storePath=$(echo "$prefetch" | tail -n1)
-hash=$(nix --extra-experimental-features nix-command hash convert \
-  --hash-algo sha256 --to sri "$rawHash")
+hash=$(nix-hash --to-sri --type sha256 "$rawHash")
 
 # Verify the archived build is really $latest
 zipVersion=$(grep -A1 CFBundleShortVersionString "$storePath/Contents/Info.plist" \

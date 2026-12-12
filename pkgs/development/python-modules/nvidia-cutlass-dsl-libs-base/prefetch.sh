@@ -21,7 +21,7 @@ prefetch() {
   url=$(echo "$url" | sed "s/nvidia_cutlass_dsl_libs_base/nvidia_cutlass_dsl_libs_$3/g")
 
   sha256=$(nix-prefetch-url "$url")
-  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$sha256")
+  hash=$(nix-hash --to-sri --type sha256 "$sha256")
 
   echo -e "  cp${1} = \"${hash}\";" >>$outfile
   echo
@@ -45,5 +45,5 @@ version=$(NIX_PATH=.. nix-instantiate --eval -E \
   "(import <nixpkgs> { }).python3Packages.${pname}.version" | jq -r)
 sha256=$(nix-prefetch-url \
   "https://files.pythonhosted.org/packages/py3/n/nvidia_cutlass_dsl_libs_core/nvidia_cutlass_dsl_libs_core-${version}-py3-none-any.whl")
-hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$sha256")
+hash=$(nix-hash --to-sri --type sha256 "$sha256")
 echo "core = \"${hash}\";" >>$outfile

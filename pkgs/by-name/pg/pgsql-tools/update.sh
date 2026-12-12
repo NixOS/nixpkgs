@@ -27,6 +27,6 @@ for system in "${!platforms[@]}"; do
   url="https://github.com/microsoft/pgsql-tools/releases/download/v${latestVersion}/${filename}"
 
   echo "Updating hash for $system..."
-  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url "$url"))
+  hash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url "$url"))
   update-source-version pgsql-tools "$latestVersion" "$hash" --system="$system" --ignore-same-version --ignore-same-hash
 done
