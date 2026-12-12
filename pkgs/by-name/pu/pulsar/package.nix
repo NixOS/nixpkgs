@@ -45,6 +45,7 @@
   copyDesktopItems,
   asar,
   python3,
+  bashNonInteractive,
 }:
 
 let
@@ -147,7 +148,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk3
     libxkbfile
+    bashNonInteractive # Shebangs of pulsar.sh and the bundled node_modules and dugite scripts
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontBuild = true;
   dontConfigure = true;
