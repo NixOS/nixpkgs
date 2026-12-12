@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lifeograph";
-  version = "3.1.4";
+  version = "3.1.5";
 
   src = fetchFromGitLab {
     owner = "bilheps";
     repo = "lifeograph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Tsvuc6s8D45WKCTWSqRBIVu1zOjx43edBlAw/TLOGV0=";
+    hash = "sha256-mE3NQOQcP0yLSMcnAiyhvaw1xrqg/7eETWZFB8+BKvs=";
   };
 
   nativeBuildInputs = [
