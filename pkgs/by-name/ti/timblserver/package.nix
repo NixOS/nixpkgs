@@ -26,16 +26,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GNHPr8l+j1HNDyb6ZrfeBgd2kN5oUN6M9a8Gs+7v79w=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    libtool
+    autoconf-archive
   ];
   buildInputs = [
     bzip2
     icu
     libtar
-    libtool
-    autoconf-archive
     libxml2
     ticcutils
     timbl

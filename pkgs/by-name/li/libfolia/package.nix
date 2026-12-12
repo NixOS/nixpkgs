@@ -26,14 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6GkySWGw5bJQkIRaYnrCch7ave3A8j2aY4GG79PwyrU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    libtool
+    autoconf-archive
   ];
   buildInputs = [
     bzip2
-    libtool
-    autoconf-archive
     libtar
     libxml2
     icu
