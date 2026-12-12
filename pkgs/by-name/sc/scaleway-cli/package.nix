@@ -25,7 +25,6 @@ buildGo126Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${finalAttrs.src.tag}"
     "-X main.GitCommit=${finalAttrs.src.rev}"
     "-X main.GitBranch=HEAD"

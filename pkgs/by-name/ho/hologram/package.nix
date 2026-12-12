@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-HI5+02qSQVLy6ZKaFjy1bWtvVk5bqMBg1umu2ic5HuY=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/AdRoll/hologram/";

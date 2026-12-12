@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${finalAttrs.version}"
     "-X main.commit=${finalAttrs.src.rev}"
     "-X main.date=unknown"

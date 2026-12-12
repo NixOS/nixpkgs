@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-rSg4YFLZdtyC/tm/EULyt7r0O9PXI72W8y6/ltDSbj4=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool to parse, deduplicate, and query multiple port scans";

@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
 
   doCheck = true;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "CLI handcuffle of go-zero, a cloud-native Go microservices framework";

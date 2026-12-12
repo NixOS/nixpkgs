@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X cuelang.org/go/cmd/cue/cmd.version=v${finalAttrs.version}"
   ];
 

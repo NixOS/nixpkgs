@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/yonahd/kor/pkg/utils.Version=${finalAttrs.version}"
   ];
 

@@ -23,7 +23,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X ${modulePath}/server.Version=${version}"
     "-X ${modulePath}/server.Commit=${rev}"
   ];

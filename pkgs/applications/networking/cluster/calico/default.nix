@@ -27,10 +27,7 @@ builtins.mapAttrs
 
       inherit doCheck subPackages;
 
-      ldflags = [
-        "-s"
-        "-w"
-      ];
+      ldflags = [ "-s" ];
 
       meta = {
         homepage = "https://projectcalico.docs.tigera.io";

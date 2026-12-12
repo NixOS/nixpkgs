@@ -67,7 +67,6 @@ buildGo127Module (finalAttrs: {
   ];
 
   ldflags = [
-    "-w"
     "-s"
     "-X tailscale.com/version.longStamp=${finalAttrs.version}"
     "-X tailscale.com/version.shortStamp=${finalAttrs.version}"

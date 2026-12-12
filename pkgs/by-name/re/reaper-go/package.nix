@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/ghostsecurity/reaper/version.Date=1970-01-01T00:00:00Z"
     "-X=github.com/ghostsecurity/reaper/version.Version=${finalAttrs.version}"
   ];

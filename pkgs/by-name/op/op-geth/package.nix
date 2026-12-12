@@ -33,10 +33,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-pcIydpKWZt3vwShwzGlPKGq+disdxYFOB8gxHou3mVU=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.

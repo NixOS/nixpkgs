@@ -38,7 +38,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/alexellis/arkade/pkg.GitCommit=ref/tags/${finalAttrs.version}"
     "-X github.com/alexellis/arkade/pkg.Version=${finalAttrs.version}"
   ];

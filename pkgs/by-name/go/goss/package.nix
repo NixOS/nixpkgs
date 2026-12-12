@@ -30,7 +30,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/goss-org/goss/util.Version=v${version}"
   ];
 

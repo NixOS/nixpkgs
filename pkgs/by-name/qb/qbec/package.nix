@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/splunk/qbec/internal/commands.version=${finalAttrs.version}"
     "-X github.com/splunk/qbec/internal/commands.commit=${finalAttrs.src.rev}"
     "-X github.com/splunk/qbec/internal/commands.goVersion=${lib.getVersion go}"

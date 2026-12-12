@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/weaveworks/flintlock/internal/version.Version=v${finalAttrs.version}"
   ];
 

@@ -23,10 +23,7 @@ buildGoModule {
     makeBinaryWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mkdir -p $out/share

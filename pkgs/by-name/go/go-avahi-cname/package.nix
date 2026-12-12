@@ -20,7 +20,6 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-4ZHzgYjwg8ye94hoEMmQibEzbGQb/lilq2PbYPCHyhY=";
 
   ldflags = [
-    "-w"
     "-s"
     "-X=main.version=${finalAttrs.version}"
     "-X=main.commit=${finalAttrs.src.rev}"

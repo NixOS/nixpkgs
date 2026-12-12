@@ -20,10 +20,7 @@ buildGoModule {
   subPackages = [ "cmd/nilaway" ];
   excludedPackages = [ "tools" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preCheck = ''
     # test all paths

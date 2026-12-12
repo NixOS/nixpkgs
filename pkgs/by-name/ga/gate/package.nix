@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X go.minekube.com/gate/pkg/version.Version=${finalAttrs.version}"
   ];
 

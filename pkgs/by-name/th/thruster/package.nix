@@ -20,10 +20,7 @@ buildGo126Module (finalAttrs: {
 
   subPackages = [ "cmd/thrust" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.updateScript = nix-update-script { };
 

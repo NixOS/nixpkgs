@@ -37,7 +37,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/slimtoolkit/slim/pkg/version.appVersionTag=${finalAttrs.version}"
     "-X github.com/slimtoolkit/slim/pkg/version.appVersionRev=${finalAttrs.src.rev}"
   ];

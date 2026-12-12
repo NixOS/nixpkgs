@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/chainguard-dev/kaniko/pkg/version.version=${finalAttrs.version}"
   ];
 

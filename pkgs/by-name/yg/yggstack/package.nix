@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
     "-X github.com/yggdrasil-network/yggdrasil-go/src/version.buildVersion=${finalAttrs.version}"
     "-X github.com/yggdrasil-network/yggdrasil-go/src/version.buildName=yggstack"
     "-s"
-    "-w"
   ];
 
   doCheck = false;

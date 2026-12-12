@@ -29,11 +29,7 @@ buildGoModule (finalAttrs: {
         "istio.io/istio/pkg/version.buildHub=docker.io/istio"
       ];
     in
-    [
-      "-s"
-      "-w"
-    ]
-    ++ map (attr: "-X ${attr}") attrs;
+    [ "-s" ] ++ map (attr: "-X ${attr}") attrs;
 
   subPackages = [ "istioctl/cmd/istioctl" ];
 

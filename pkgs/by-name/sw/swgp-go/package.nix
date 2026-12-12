@@ -19,10 +19,7 @@ buildGo126Module (finalAttrs: {
 
   vendorHash = "sha256-r6h3s84n6sbsyNwF5dX9c/vl9p355SYPNg1pEVu8adU=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   tags = lib.optionals (!withPprof) [
     "swgpgo_nopprof"

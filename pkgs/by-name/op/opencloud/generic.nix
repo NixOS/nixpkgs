@@ -180,7 +180,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/opencloud-eu/opencloud/pkg/version.String=nixos"
     "-X"

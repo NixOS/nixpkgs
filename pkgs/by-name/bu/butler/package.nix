@@ -73,7 +73,6 @@ buildGoModule (finalAttrs: {
   # Otherwise version is 'head'
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/itchio/butler/buildinfo.Version=${finalAttrs.src.tag}"
   ];
 

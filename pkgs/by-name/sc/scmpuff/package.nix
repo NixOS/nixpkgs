@@ -28,9 +28,7 @@ buildGoModule (finalAttrs: {
   '';
 
   ldflags = [
-    "-s"
-    "-w"
-    # see .goreleaser.yml in the repository
+    "-s" # see .goreleaser.yml in the repository
     "-X main.version=${finalAttrs.version}"
     "-X main.commit=${finalAttrs.src.rev}"
     "-X main.date=1970-01-01T00:00:00Z"

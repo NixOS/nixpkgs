@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/kriuchkov/tock/internal/app/commands.version=${finalAttrs.version}"
     "-X=github.com/kriuchkov/tock/internal/app/commands.commit=${finalAttrs.src.rev}"
     "-X=github.com/kriuchkov/tock/internal/app/commands.date=1970-01-01T00:00:00Z"

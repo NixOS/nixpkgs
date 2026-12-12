@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/Azure/acr-cli/version.Version=${finalAttrs.version}"
     "-X=github.com/Azure/acr-cli/version.Revision=${finalAttrs.src.rev}"
   ];

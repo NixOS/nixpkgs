@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/derailed/popeye/cmd.version=${finalAttrs.version}"
     "-X github.com/derailed/popeye/cmd.commit=${finalAttrs.version}"
   ];

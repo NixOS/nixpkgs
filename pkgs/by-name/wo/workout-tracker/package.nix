@@ -44,7 +44,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.buildTime=1970-01-01T00:00:00Z"
     "-X main.gitCommit=v${version}"
     "-X main.gitRef=v${version}"

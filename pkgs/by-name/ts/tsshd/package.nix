@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-45UmfPskyoamoFV+gXnHvqakH0g3C5nRFS80HfXiR2Q=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   patches = [
     (fetchpatch {

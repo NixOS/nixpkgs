@@ -57,10 +57,7 @@ buildGoModule (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # As Wails calls a compiler, certain apps and libraries need to be made available.
   postFixup = ''

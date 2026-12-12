@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postFixup = ''
     wrapProgram $out/bin/easyeasm \

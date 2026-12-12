@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/komari-monitor/komari-agent/update.CurrentVersion=${finalAttrs.version}"
   ];
 

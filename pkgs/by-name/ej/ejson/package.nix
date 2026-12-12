@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-/CN29g4MWLr7C4hFoJEt2CzSoU5lja90brZTkmUITaE=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Small library to manage encrypted secrets using asymmetric encryption";

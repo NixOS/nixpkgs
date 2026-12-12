@@ -17,10 +17,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-O/3y3FwFp4gUFN8OmVeoHU6yJZYng7rU9VeDcCwWayI=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags = [
     # Disable flaky tests on Darwin

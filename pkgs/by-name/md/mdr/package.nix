@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.GitCommit=${finalAttrs.src.rev}"
     "-X main.GitLastTag=${finalAttrs.version}"
     "-X main.GitExactTag=${finalAttrs.version}"

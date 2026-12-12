@@ -17,7 +17,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/cycloidio/inframap/cmd.Version=${finalAttrs.version}"
   ];
 

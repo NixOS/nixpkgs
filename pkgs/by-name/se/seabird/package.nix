@@ -41,10 +41,7 @@ buildGoModule (finalAttrs: {
     vte-gtk4
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   enableParallelBuilding = true;
 

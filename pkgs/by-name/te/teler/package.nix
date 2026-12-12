@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=ktbs.dev/teler/common.Version=${finalAttrs.version}"
   ];
 

@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-+V+/TK60V8NYUDfF5/EgSZg4CLBn6Mt57diiyXm179k=";
 
   ldflags = [
-    "-w"
     "-s"
     "-X main.version=v${finalAttrs.version}"
   ];

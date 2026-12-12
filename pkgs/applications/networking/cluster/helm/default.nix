@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/helm" ];
   ldflags = [
-    "-w"
     "-s"
     "-X helm.sh/helm/v4/internal/version.version=v${finalAttrs.version}"
     "-X helm.sh/helm/v4/internal/version.metadata="

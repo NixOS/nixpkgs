@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/larksuite/cli/internal/build.Version=v${finalAttrs.version}"
     "-X github.com/larksuite/cli/internal/build.Date=2026-06-01"
   ];

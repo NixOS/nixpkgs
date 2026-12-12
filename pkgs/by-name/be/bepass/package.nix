@@ -42,10 +42,7 @@ buildGoModule (finalAttrs: {
     libxxf86vm
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/cli $out/bin/bepass

@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/infracost/infracost/internal/version.Version=v${finalAttrs.version}"
   ];
 

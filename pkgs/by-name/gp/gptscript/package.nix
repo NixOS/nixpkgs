@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/gptscript-ai/gptscript/pkg/version.Tag=v${finalAttrs.version}"
   ];
 

@@ -57,7 +57,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X git.numtide.com/numtide/nixos-facter/build.Name=nixos-facter"
     "-X git.numtide.com/numtide/nixos-facter/build.Version=v${finalAttrs.version}"
     "-X github.com/numtide/nixos-facter/pkg/build.System=${stdenv.hostPlatform.system}"

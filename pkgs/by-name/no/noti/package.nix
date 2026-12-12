@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/variadico/noti/internal/command.Version=${finalAttrs.version}"
   ];
 

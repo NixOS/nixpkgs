@@ -19,7 +19,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/databus23/helm-diff/v3/cmd.Version=${version}"
   ];
 

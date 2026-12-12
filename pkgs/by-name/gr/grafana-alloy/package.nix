@@ -86,7 +86,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/grafana/alloy/internal/build.Version=${finalAttrs.version}"
     "-X github.com/grafana/alloy/internal/build.Branch=v${finalAttrs.version}"
     "-X github.com/grafana/alloy/internal/build.Revision=v${finalAttrs.version}"

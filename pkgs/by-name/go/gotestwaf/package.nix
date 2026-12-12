@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   ldflags = [
-    "-w"
     "-s"
     "-X=github.com/wallarm/gotestwaf/internal/version.Version=v${finalAttrs.version}"
   ];

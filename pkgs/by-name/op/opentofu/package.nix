@@ -28,7 +28,6 @@ let
     vendorHash = "sha256-NwHu+t6GFPCGMLt9PHdz+PMAzcrUBGXwmi5vvl2NsEw=";
     ldflags = [
       "-s"
-      "-w"
       "-X"
       "github.com/opentofu/opentofu/version.dev=no"
     ];

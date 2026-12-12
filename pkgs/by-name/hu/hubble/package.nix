@@ -26,7 +26,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/cilium/cilium/hubble/pkg.GitBranch=none"
     "-X=github.com/cilium/cilium/hubble/pkg.GitHash=none"
     "-X=github.com/cilium/cilium/hubble/pkg.Version=${version}"

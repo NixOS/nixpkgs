@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/cloudposse/atmos/pkg/version.Version=v${finalAttrs.version}"
   ];
 

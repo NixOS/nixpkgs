@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/alexellis/kubetrim/pkg.Version=${finalAttrs.version}"
   ];
 

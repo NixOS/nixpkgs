@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
     git
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags = [ "-short" ];
 

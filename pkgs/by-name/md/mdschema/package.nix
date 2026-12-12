@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/jackchuka/mdschema/internal/version.Version=${finalAttrs.version}"
     "-X=github.com/jackchuka/mdschema/internal/version.Commit=${finalAttrs.src.rev}"
     "-X=github.com/jackchuka/mdschema/internal/version.Date=1970-01-01T00:00:00Z"

@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/knight42/krelay/pkg/constants.ClientVersion=${finalAttrs.version}"
   ];
 

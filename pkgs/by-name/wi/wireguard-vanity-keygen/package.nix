@@ -19,7 +19,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.appVersion=${version}"
   ];
 

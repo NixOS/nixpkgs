@@ -25,10 +25,7 @@ buildGoModule {
 
   buildInputs = [ libwebp ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "YouTube traffic proxy for video playback and images";

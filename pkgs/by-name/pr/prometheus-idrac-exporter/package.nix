@@ -20,10 +20,7 @@ buildGoModule rec {
 
   patches = [ ./config-from-environment.patch ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = true;
 

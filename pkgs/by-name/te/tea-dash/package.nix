@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/gbarany/tea-dash/internal/build.Version=${finalAttrs.version}"
     "-X=github.com/gbarany/tea-dash/internal/build.Commit=${finalAttrs.src.rev}"
     "-X=github.com/gbarany/tea-dash/internal/build.Date=1970-01-01T00:00:00Z"

@@ -32,7 +32,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/metal-stack/v.Version=${finalAttrs.version}"
     "-X github.com/metal-stack/v.Revision=${finalAttrs.src.tag}"
   ];

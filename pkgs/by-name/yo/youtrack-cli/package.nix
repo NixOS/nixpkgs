@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/JetBrains/youtrack-cli/internal.Version=${finalAttrs.version}"
   ];
 

@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/llehouerou/waves/internal/version.Version=${finalAttrs.version}"
   ];
 

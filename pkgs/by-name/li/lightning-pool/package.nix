@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
     "cmd/poold"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Lightning Pool Client";

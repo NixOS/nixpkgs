@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/bflad/tfproviderdocs/version.Version=${finalAttrs.version}"
     "-X github.com/bflad/tfproviderdocs/version.VersionPrerelease="
   ];
