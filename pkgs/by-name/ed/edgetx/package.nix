@@ -60,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LTvqy9J7isSyyqxUTiy3zxnWl3hgbQDTgVHCz/35l5Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
