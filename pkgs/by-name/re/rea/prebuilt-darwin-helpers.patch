@@ -1,0 +1,396 @@
+diff --git a/src/native/NativeUiHelperRuntime.ts b/src/native/NativeUiHelperRuntime.ts
+index 454a4267b084..8e85c1d62ab1 100644
+--- a/src/native/NativeUiHelperRuntime.ts
++++ b/src/native/NativeUiHelperRuntime.ts
+@@ -9,7 +9,16 @@ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { SWIFTC_INTERRUPT } from "../process/DarwinProcessRunTokenReader.js";
+-import { execFileOutput } from "../process/ExecFileOutput.js";
++import {
++  ExecFileOutputCancelledError,
++  execFileOutput,
++  execFileOutputFailure,
++  spawnCapacityExhausted,
++} from "../process/ExecFileOutput.js";
++import {
++  findPackagedDarwinHelper,
++  PackagedDarwinHelperError,
++} from "../process/packagedDarwinHelper.js";
+ import { safeParseJson } from "../domain/safeJson.js";
+ import { malformedInput } from "../domain/parseFailure.js";
+ import { DEFAULT_NATIVE_UI_DEADLINE_MS } from "../domain/native/nativeDeadlines.js";
+@@ -25,7 +34,55 @@ export interface NativeUiHelperRuntime {
+   resources(): readonly string[];
+ }
+
+-/** Lazily compile one owned helper per observation/scenario and remove its compiler cache. */
++const packagedHelperPath = fileURLToPath(
++  new URL("../../bridge/native/rea-native-ui", import.meta.url),
++);
++
++const compileNativeUiHelper = async (
++  root: string,
++  environment: Readonly<NodeJS.ProcessEnv>,
++  deadlineMs: number,
++  signal: AbortSignal,
++): Promise<string> => {
++  const output = join(root, "observer");
++  const main = join(root, "main.swift");
++  await symlink(
++    fileURLToPath(
++      new URL("../../bridge/native/ReaNativeUI.swift", import.meta.url),
++    ),
++    main,
++  );
++  // Keep swiftc's intermediate objects inside the removable root.
++  const compilerTemporary = join(root, "tmp");
++  await mkdir(compilerTemporary);
++  await execFileOutput(
++    "/usr/bin/xcrun",
++    [
++      "swiftc",
++      "-module-cache-path",
++      join(root, "modules"),
++      fileURLToPath(
++        new URL("../../bridge/native/NativeUIChildren.swift", import.meta.url),
++      ),
++      fileURLToPath(
++        new URL("../../bridge/native/NativeUIValues.swift", import.meta.url),
++      ),
++      main,
++      "-o",
++      output,
++    ],
++    {
++      timeout: deadlineMs,
++      maxBuffer: 1024 * 1024,
++      stopSignal: SWIFTC_INTERRUPT,
++      env: { ...environment, TMPDIR: compilerTemporary },
++      signal,
++    },
++  );
++  return output;
++};
++
++/** Use the installed helper or lazily compile one in an owned temporary root. */
+ export const createNativeUiHelperRuntime = (
+   environment: Readonly<NodeJS.ProcessEnv>,
+   deadlineMs = DEFAULT_NATIVE_UI_DEADLINE_MS,
+@@ -49,46 +106,11 @@ export const createNativeUiHelperRuntime = (
+     }
+   });
+   const prepare = async (signal: AbortSignal): Promise<string> => {
++    const packaged = findPackagedDarwinHelper(packagedHelperPath);
++    if (packaged !== undefined) return packaged;
++
+     root = await mkdtemp(join(tmpdir(), "rea-native-ui-"));
+-    const output = join(root, "observer");
+-    const main = join(root, "main.swift");
+-    await symlink(
+-      fileURLToPath(
+-        new URL("../../bridge/native/ReaNativeUI.swift", import.meta.url),
+-      ),
+-      main,
+-    );
+-    // Keep swiftc's intermediate objects inside the removable root.
+-    const compilerTemporary = join(root, "tmp");
+-    await mkdir(compilerTemporary);
+-    await execFileOutput(
+-      "/usr/bin/xcrun",
+-      [
+-        "swiftc",
+-        "-module-cache-path",
+-        join(root, "modules"),
+-        fileURLToPath(
+-          new URL(
+-            "../../bridge/native/NativeUIChildren.swift",
+-            import.meta.url,
+-          ),
+-        ),
+-        fileURLToPath(
+-          new URL("../../bridge/native/NativeUIValues.swift", import.meta.url),
+-        ),
+-        main,
+-        "-o",
+-        output,
+-      ],
+-      {
+-        timeout: deadlineMs,
+-        maxBuffer: 1024 * 1024,
+-        stopSignal: SWIFTC_INTERRUPT,
+-        env: { ...selectedEnvironment, TMPDIR: compilerTemporary },
+-        signal,
+-      },
+-    );
+-    return output;
++    return compileNativeUiHelper(root, selectedEnvironment, deadlineMs, signal);
+   };
+   const invoke: NativeUiHelper = (parameters, callerSignal) =>
+     operations.run(async () => {
+@@ -96,6 +118,7 @@ export const createNativeUiHelperRuntime = (
+         callerSignal === undefined
+           ? deadlineSignal
+           : AbortSignal.any([callerSignal, deadlineSignal]);
++      if (signal.aborted) throw new ExecFileOutputCancelledError(signal.reason);
+       preparation ??= prepare(signal);
+       const executable = await preparation;
+       const output = await execFileOutput(
+@@ -108,7 +131,22 @@ export const createNativeUiHelperRuntime = (
+           env: selectedEnvironment,
+           signal,
+         },
+-      );
++      ).catch((cause: unknown) => {
++        if (
++          executable !== packagedHelperPath ||
++          cause instanceof ExecFileOutputCancelledError
++        )
++          throw cause;
++        const failure = execFileOutputFailure(cause);
++        if (failure === undefined || failure.code === "ETIMEDOUT") throw cause;
++        if (failure.spawnFailed === true && !spawnCapacityExhausted(failure))
++          throw new PackagedDarwinHelperError(executable, cause);
++        throw new PackagedDarwinHelperError(
++          executable,
++          cause,
++          "Check the reported helper error, host resources, and macOS permissions.",
++        );
++      });
+       const parsed = safeParseJson(output.stdout);
+       if (!parsed.ok)
+         throw malformedInput(
+diff --git a/src/native/NativeUiObservation.ts b/src/native/NativeUiObservation.ts
+index 829b1112a545..e848e66e1ab3 100644
+--- a/src/native/NativeUiObservation.ts
++++ b/src/native/NativeUiObservation.ts
+@@ -27,6 +27,7 @@ import { ProviderAdapterError } from "../domain/providerAdapterError.js";
+ import { AnalysisError } from "../domain/analysisErrorBase.js";
+ import { analysisErrorWithCleanupDependencies } from "../domain/analysisErrorCleanup.js";
+ import { ExecFileOutputCancelledError } from "../process/ExecFileOutput.js";
++import { PackagedDarwinHelperError } from "../process/packagedDarwinHelper.js";
+ import { NativeUiCleanupError } from "./NativeUiCleanupError.js";
+ import { err, ok, type Result } from "../domain/result.js";
+ import {
+@@ -234,6 +235,29 @@ export const observeNativeUi = async (
+   }
+ };
+
++const nativeUiHelperDiagnostics = (
++  backend: NativeUiBackend,
++  cause: unknown,
++) => {
++  if (cause instanceof PackagedDarwinHelperError)
++    return {
++      helper_path: cause.path,
++      reason: errorMessage(cause.cause),
++      remediation: cause.remediation,
++    };
++  return {
++    helper_path:
++      backend === "windows"
++        ? "native/windows/build/rea-windows-x64.node"
++        : helper,
++    reason: errorMessage(cause),
++    remediation:
++      backend === "windows"
++        ? "Windows native UI observation failed, timed out, or returned malformed capture data; verify bundled Windows native controls, UI Automation availability, and matching target privileges"
++        : "Native helper failed, timed out, or returned malformed capture data; install compatible Xcode command-line tools and inspect local OS permissions",
++  };
++};
++
+ const observeWithHelper = async (
+   target: BinaryTarget,
+   operation: NativeUiToolName,
+@@ -407,31 +431,23 @@ const observeWithHelper = async (
+         cause.code === "ETIMEDOUT"
+       )
+         return err({ error: interruption.deadlineFailure(operation) });
++      if (cause instanceof ExecFileOutputCancelledError)
++        return err({
++          error:
++            (signal.aborted && cause.cause === signal.reason
++              ? interruption.error(operation)
++              : undefined) ??
++            cancelledBy(operation, carriedReason(cause.cause)),
++        });
+       return err({
+-        error:
+-          cause instanceof ExecFileOutputCancelledError
+-            ? ((signal.aborted && cause.cause === signal.reason
+-                ? interruption.error(operation)
+-                : undefined) ??
+-              cancelledBy(operation, carriedReason(cause.cause)))
+-            : new ProviderAdapterError(
+-                NATIVE_UI_PROVIDER_IDENTITY.id,
+-                operation,
+-                {
+-                  cause,
+-                  diagnostics: {
+-                    helper_path:
+-                      backend === "windows"
+-                        ? "native/windows/build/rea-windows-x64.node"
+-                        : helper,
+-                    reason: errorMessage(cause),
+-                    remediation:
+-                      backend === "windows"
+-                        ? "Windows native UI observation failed, timed out, or returned malformed capture data; verify bundled Windows native controls, UI Automation availability, and matching target privileges"
+-                        : "Native helper failed, timed out, or returned malformed capture data; install compatible Xcode command-line tools and inspect local OS permissions",
+-                  },
+-                },
+-              ),
++        error: new ProviderAdapterError(
++          NATIVE_UI_PROVIDER_IDENTITY.id,
++          operation,
++          {
++            cause,
++            diagnostics: nativeUiHelperDiagnostics(backend, cause),
++          },
++        ),
+       });
+     }
+   };
+diff --git a/src/process/DarwinProcessRunTokenReader.ts b/src/process/DarwinProcessRunTokenReader.ts
+index ad9cc0965d5b..4d2219d41060 100644
+--- a/src/process/DarwinProcessRunTokenReader.ts
++++ b/src/process/DarwinProcessRunTokenReader.ts
+@@ -9,6 +9,10 @@ import {
+ import { ProcessAdmissionError } from "./ProcessAdmissionError.js";
+ import { mkdir, mkdtemp, rm } from "node:fs/promises";
+ import { rmSync, writeSync } from "node:fs";
++import {
++  findPackagedDarwinHelper,
++  PackagedDarwinHelperError,
++} from "./packagedDarwinHelper.js";
+ import { tmpdir } from "node:os";
+ import { isAbsolute, join } from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -121,6 +125,10 @@ const identityResponseSchema = z.strictObject({
+   ),
+ });
+
++const packagedHelperPath = fileURLToPath(
++  new URL("../../bridge/process/rea-process-token-reader", import.meta.url),
++);
++
+ const sourceFiles = [
+   fileURLToPath(
+     new URL(
+@@ -594,12 +602,27 @@ export const createDarwinProcessRunTokenReader = (
+       throw primary.withCleanupFailure(cleanup, target);
+     }
+   };
++  const assertCompilationActive = (signal: AbortSignal): void => {
++    if (signal.aborted || closed)
++      throw new ProcessOwnershipInspectionCancelled(signal.reason);
++  };
++
+   const runCompilation = async (
+     operation: ProcessReaderCompilation,
+   ): Promise<string> => {
+     const signal = operation.controller.signal;
+     let operationRoot: ProcessReaderRoot | undefined;
+     try {
++      assertCompilationActive(signal);
++      // An installed helper belongs to the package, outside the cache and
++      // the per-run root. Explicit toolchain selections still compile.
++      if (options.compiler === undefined && moduleCachePath === "") {
++        const packaged = findPackagedDarwinHelper(packagedHelperPath);
++        if (packaged !== undefined) {
++          executable = packaged;
++          return packaged;
++        }
++      }
+       if (
+         compiler.kind === "swiftc" &&
+         (!isAbsolute(compiler.executable) || !isAbsolute(compiler.sdkRoot))
+@@ -611,8 +634,7 @@ export const createDarwinProcessRunTokenReader = (
+       const cached = bypassCache
+         ? undefined
+         : await helperCache?.lookup(signal);
+-      if (signal.aborted || closed)
+-        throw new ProcessOwnershipInspectionCancelled(signal.reason);
++      assertCompilationActive(signal);
+       // A verified shared entry needs no per-run root and is never removed.
+       if (cached?.kind === "hit") {
+         sharedExecutable = cached.executable;
+@@ -627,8 +649,7 @@ export const createDarwinProcessRunTokenReader = (
+       root = allocatedRoot;
+       process.once("exit", cleanupAtExit);
+       exitCleanupInstalled = true;
+-      if (signal.aborted || closed)
+-        throw new ProcessOwnershipInspectionCancelled(signal.reason);
++      assertCompilationActive(signal);
+       const output = join(operationRoot.path, "reader");
+       // swiftc keeps intermediate objects under TMPDIR, so keep them inside
+       // the root that cleanup removes.
+@@ -664,15 +685,13 @@ export const createDarwinProcessRunTokenReader = (
+         rethrowProcessOwnershipInspectionFailure(cause);
+         throw compilerInspectionError(cause, compilerTimeoutMs, compiler);
+       }
+-      if (signal.aborted || closed)
+-        throw new ProcessOwnershipInspectionCancelled(signal.reason);
++      assertCompilationActive(signal);
+       // The per-run root stays owned until close even when the shared copy runs.
+       const shared =
+         cached?.kind === "miss"
+           ? await helperCache?.publish(cached.key, output, signal)
+           : undefined;
+-      if (signal.aborted || closed)
+-        throw new ProcessOwnershipInspectionCancelled(signal.reason);
++      assertCompilationActive(signal);
+       perRunExecutable = output;
+       sharedExecutable = shared;
+       executable = shared ?? output;
+@@ -783,6 +802,10 @@ export const createDarwinProcessRunTokenReader = (
+     if (closed)
+       return Promise.reject(new ProcessAdmissionError("reader_closed"));
+     const execute = async (binary: string) => {
++      if (closed)
++        throw new ProcessOwnershipInspectionCancelled(
++          OwnerCancellation.ownerClosed,
++        );
+       const { stdout } = await execFileOutput(binary, arguments_, {
+         env: environment,
+         timeout: 15_000,
+@@ -799,6 +822,8 @@ export const createDarwinProcessRunTokenReader = (
+       try {
+         return await execute(binary);
+       } catch (cause: unknown) {
++        if (binary === packagedHelperPath && helperLaunchFailed(cause))
++          throw new PackagedDarwinHelperError(binary, cause);
+         if (!usedShared || !helperLaunchFailed(cause)) throw cause;
+         // The shared copy cannot run here, for example from a noexec home
+         // volume; this reader keeps its own helper from now on.
+diff --git a/src/process/packagedDarwinHelper.ts b/src/process/packagedDarwinHelper.ts
+new file mode 100644
+index 000000000000..8e6628cf3acb
+--- /dev/null
++++ b/src/process/packagedDarwinHelper.ts
+@@ -0,0 +1,26 @@
++import { accessSync, constants, statSync } from "node:fs";
++
++export class PackagedDarwinHelperError extends Error {
++  constructor(
++    readonly path: string,
++    cause: unknown,
++    readonly remediation = "Reinstall REA for this host.",
++  ) {
++    super(`Cannot use the packaged macOS helper at ${path}. ${remediation}`, {
++      cause,
++    });
++  }
++}
++
++/** An absent optional helper leaves preparation to the compiler or cache. */
++export const findPackagedDarwinHelper = (path: string): string | undefined => {
++  try {
++    const file = statSync(path, { throwIfNoEntry: false });
++    if (file === undefined) return undefined;
++    if (!file.isFile()) throw new Error("Expected a regular executable file");
++    accessSync(path, constants.X_OK);
++    return path;
++  } catch (cause: unknown) {
++    throw new PackagedDarwinHelperError(path, cause);
++  }
++};
