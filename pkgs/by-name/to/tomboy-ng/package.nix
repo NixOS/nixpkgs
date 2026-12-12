@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fpc,
+  gettext,
   lazarus-qt6,
   autoPatchelfHook,
 
@@ -32,8 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
     name = "kcontrols";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     fpc
+    gettext
     lazarus-qt6
     qt6Packages.wrapQtAppsHook
   ]
