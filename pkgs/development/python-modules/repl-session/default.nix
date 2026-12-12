@@ -3,37 +3,41 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
-  argh,
+  click,
   msgspec,
   pexpect,
+  pyyaml,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "repl-session";
-  version = "0.2.0";
+  version = "0.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "entangled";
     repo = "repl-session";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U3BiPyspDG0cSo6/3PvZ7++FNObWYVj/BHoT+f7CNXg=";
+    hash = "sha256-8Uz2hj/WcMQYKGYk/UobiMVwG4TPPWlp9PsavTRA5Bs=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    argh
+    click
     msgspec
     pexpect
+    pyyaml
+  ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [
     "repl_session"
   ];
-
-  # upstream has no tests
-  doCheck = false;
 
   meta = {
     description = "Runs a session with a Read-Eval-Print-Loop (REPL)";
