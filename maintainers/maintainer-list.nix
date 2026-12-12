@@ -5129,6 +5129,13 @@
     githubId = 118519066;
     name = "Ceridwen Weaving";
   };
+  cfinn = {
+    email = "cfinn68916@proton.me";
+    github = "cfinn68916";
+    githubId = 56322557;
+    name = "Claire Finn";
+    keys = [ { fingerprint = "5D9D 5FE3 FE6F 4369 EC34 A2CD E2FD 6535 70DC 48E1"; } ];
+  };
   cfouche = {
     email = "chaddai.fouche@gmail.com";
     github = "Chaddai";
