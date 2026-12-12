@@ -9,6 +9,16 @@
   versionCheckHook,
   nix-update-script,
   vscode-extensions,
+  fontconfig,
+  libGL,
+  libx11,
+  libxcb,
+  libxcursor,
+  libxi,
+  libxinerama,
+  libxkbcommon,
+  vulkan-loader,
+  wayland,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -79,6 +89,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --zsh <(${emulator} $out/bin/tinymist completion zsh)
     ''
   );
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath ${
+      lib.makeLibraryPath [
+        fontconfig
+        libGL
+        libx11
+        libxcb
+        libxcursor
+        libxi
+        libxinerama
+        libxkbcommon
+        vulkan-loader
+        wayland
+      ]
+    } $out/bin/tinymist-viewer
+  '';
 
   nativeInstallCheckInputs = [
     versionCheckHook
