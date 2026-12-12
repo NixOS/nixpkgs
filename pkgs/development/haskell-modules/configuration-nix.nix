@@ -1043,11 +1043,6 @@ builtins.intersectAttrs super {
   # https://github.com/plow-technologies/servant-streaming/issues/12
   servant-streaming-server = dontCheck super.servant-streaming-server;
 
-  # testsuite (namely Tasty tests) uses built package as a GHC plugin
-  # which does not work on Nix
-  # since the path hasn't been established yet
-  ghc-typelits-extra = dontCheck super.ghc-typelits-extra;
-
   reanimate = overrideCabal (drv: {
     buildTools = (drv.buildTools or [ ]) ++ [
       # needed for testsuite
@@ -1728,6 +1723,13 @@ builtins.intersectAttrs super {
       export NIX_GHC_PACKAGE_PATH_FOR_TEST="$PWD/dist/package.conf.inplace/:$packageConfDir:"
     '';
   }) super.checked-literals;
+
+  # Same as ghc-typelits-natnormalise
+  ghc-typelits-extra = overrideCabal (drv: {
+    preCheck = (drv.preCheck or "") + ''
+      export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
+    '';
+  }) super.ghc-typelits-extra;
 
   # based on https://github.com/gibiansky/IHaskell/blob/aafeabef786154d81ab7d9d1882bbcd06fc8c6c4/release.nix
   ihaskell = overrideCabal (drv: {
