@@ -1,3 +1,16 @@
+From fa7893bb96b5f1c820a8d05d72088deaa86ea94a Mon Sep 17 00:00:00 2001
+From: phanirithvij <phanirithvij2000@gmail.com>
+Date: Tue, 8 Dec 2026 19:23:49 +0530
+Subject: [PATCH 4/4] use local pyodide wheels
+
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ src/build/fetch-pyodide-wheels.mjs  | 8 +++++++-
+ src/renderer/shell/impl/python.cljs | 2 +-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/src/build/fetch-pyodide-wheels.mjs b/src/build/fetch-pyodide-wheels.mjs
+index c952c722..1c4f7e50 100644
 --- a/src/build/fetch-pyodide-wheels.mjs
 +++ b/src/build/fetch-pyodide-wheels.mjs
 @@ -39,7 +39,8 @@ const wheelNames = new Set([...needed.values()].map((p) => p.file_name));
@@ -22,6 +35,8 @@
  // Drop wheels left over from older pyodide versions.
  for (const file of await readdir(pyodideDir)) {
    if (file.endsWith(".whl") && !wheelNames.has(file)) {
+diff --git a/src/renderer/shell/impl/python.cljs b/src/renderer/shell/impl/python.cljs
+index 50336888..b6b9824e 100644
 --- a/src/renderer/shell/impl/python.cljs
 +++ b/src/renderer/shell/impl/python.cljs
 @@ -151,7 +151,7 @@
@@ -32,3 +47,4 @@
 +  (-> (js/loadPyodide #js {:indexURL "pyodide/"})
        (.then (fn [^js pyodide]
                 (aset js/window "pyodide" pyodide)
+
