@@ -7,16 +7,16 @@
 
 buildGoModule rec {
   pname = "fastly-exporter";
-  version = "10.4.0";
+  version = "10.5.0";
 
   src = fetchFromGitHub {
     owner = "fastly";
     repo = "fastly-exporter";
     rev = "v${version}";
-    hash = "sha256-oqrCqT067lx6RbIBOHsKTJVzHyrCHI1dJmmOO8GgqGg=";
+    hash = "sha256-ISBlNsyVUK46qL7gZ8w5uAq3HnggEEiVjIwBKmg5vWI=";
   };
 
-  vendorHash = "sha256-O5FDjG01YozioA7EXfqY1q1DMmUuHQIkdp+egoJNg3A=";
+  vendorHash = "sha256-2B/40aDmXc1SEDOCYjxd3dCKDe68gguNQYJhlEn2J+0=";
 
   passthru.tests = {
     inherit (nixosTests.prometheus-exporters) fastly;

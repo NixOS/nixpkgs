@@ -129,6 +129,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "humanbound" ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
