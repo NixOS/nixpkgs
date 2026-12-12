@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # Make the launcher find java from PATH, instead of downloading its own, which is not going to work on NixOS.
     ./java-from-path.patch
+
+    # Make the launcher not update itself, as it would try to install a .deb package with dpkg.
+    ./disable-self-update.patch
   ];
 
   postPatch = ''
