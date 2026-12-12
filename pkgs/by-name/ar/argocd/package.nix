@@ -110,6 +110,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Declarative continuous deployment for Kubernetes";
     mainProgram = "argocd";

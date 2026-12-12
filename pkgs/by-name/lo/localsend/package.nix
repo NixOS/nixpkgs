@@ -24,7 +24,7 @@
 }:
 let
   pname = "localsend";
-  version = "1.18.0";
+  version = "1.19.0";
 
   meta = {
     description = "Open source cross-platform alternative to AirDrop";
@@ -38,6 +38,7 @@ let
       linsui
       pandapip1
       prince213
+      sachin-sankar
     ];
   };
 in
