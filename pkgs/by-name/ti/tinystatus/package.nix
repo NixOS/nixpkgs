@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeBinaryWrapper,
   coreutils,
   curl,
@@ -25,7 +26,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-nPrABKKIDP1n1rhcojFJJ15kqa5b4s7F/wMAgD/eVBw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of tinystatus
 
   installPhase = ''
     runHook preInstall
