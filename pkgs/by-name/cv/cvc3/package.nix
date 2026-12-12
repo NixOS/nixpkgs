@@ -22,12 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1VsdYAbPusP21MCGlkVYkCw+0O+masSZz7IZPz7krPc=";
   };
 
-  buildInputs = [
-    gmp'
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     flex
     bison
     perl
   ];
+
+  buildInputs = [ gmp' ];
 
   patches = [ ./cvc3-2.4.1-gccv6-fix.patch ];
 

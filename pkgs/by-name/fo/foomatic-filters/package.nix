@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ouLlPlAlceiO65AQxFoNVGcfFXB+4QT1ycIrWep6M+M=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     perl
@@ -43,6 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace foomaticrip.c \
       --replace-fail /bin/bash ${stdenv.shell}
   '';
+
+  configureFlags = [
+    # Shebang of beh
+    "ac_cv_path_PERL=${lib.getExe perl}"
+    # Configure needs at least one text to PostScript converter
+    "ac_cv_path_ENSCRIPT=${lib.getExe enscript}"
+    # Backend directory in beh, otherwise read from cups-config in PATH
+    "CUPS_SERVERBIN=${cups}/lib/cups"
+  ];
 
   # Workaround build failure on -fno-common toolchains like upstream
   # gcc-10. Otherwise build fails as:

@@ -26,13 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0msvqrq7x36p76a2n5bzkadh95z954ayqa08wxd017g4jpa1a4jd";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perlenv
     bdftopcf
     fontforge
+    SDL # sdl-config
+    mkfontscale
+  ];
+
+  # Libraries of bm2uns, which the build compiles with the host compiler
+  buildInputs = [
     SDL
     SDL_image
-    mkfontscale
   ];
 
   # Fixes shebang -> wrapper problem on Darwin
