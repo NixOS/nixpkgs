@@ -18,6 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y4eRLWhfI4XMBtGCqdM/l69pftGGIbVjVEkz/v5ytZI=";
   };
 
+  postPatch = ''
+    # Host sdl2-config, which is not on PATH with strictDeps
+    substituteInPlace configure \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     SDL2
     SDL2_image
