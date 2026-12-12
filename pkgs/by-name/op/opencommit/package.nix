@@ -2,6 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
+  gitMinimal,
   nix-update-script,
   npm-lockfile-fix,
 }:
@@ -10,22 +11,27 @@ buildNpmPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "opencommit";
-  version = "3.3.12";
+  version = "4.0.1";
 
   src = fetchFromGitHub {
     owner = "di-sukharev";
     repo = "opencommit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5mI7D+KUXkLLuRi18IqI+xOiW49YKNbvG6MkAzbfl6I=";
+    hash = "sha256-kdzXBTTWVa/lc9kyqzuu74eKbBrUYS9ywzjSmnTg3xY=";
     postFetch = ''
       # Fix lockfile issues with bundled dependencies
       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
     '';
   };
 
-  npmDepsHash = "sha256-m4TtvXOffgJV6ZlhGLslnllOdRTl4Q5EriE6r24QYVI=";
+  npmDepsHash = "sha256-utR+6h+H49oJeGPi/RncqCBor6pcmGVdnf/uhIvoFo4=";
 
   doCheck = true;
+
+  # The tests start HTTP servers on 127.0.0.1.
+  __darwinAllowLocalNetworking = true;
+
+  nativeCheckInputs = [ gitMinimal ];
 
   checkPhase = ''
     runHook preCheck
