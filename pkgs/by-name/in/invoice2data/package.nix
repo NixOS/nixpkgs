@@ -11,14 +11,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "invoice2data";
-  version = "1.0.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "invoice-x";
     repo = "invoice2data";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-tbPl23r8j+LdlzOvP37D9SBAdeFVTx1+rAflSo+XqRM=";
+    hash = "sha256-Sj2RZ4QT+0SSl3up9pO+XG3qFotlAM3TkCYvS2HHZAk=";
   };
 
   build-system = with python3.pkgs; [
