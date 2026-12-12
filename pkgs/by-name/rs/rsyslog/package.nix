@@ -65,11 +65,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsyslog";
-  version = "8.2610.0";
+  version = "8.2612.1";
 
   src = fetchurl {
     url = "https://www.rsyslog.com/files/download/rsyslog/rsyslog-${finalAttrs.version}.tar.gz";
-    hash = "sha256-e9+V6B6mwO5dWGNC1X0qbjlbCJ+zxnMYoNxVWBbeQEs=";
+    hash = "sha256-ueWzVQQjbZroEHJ5GPFYAYoRwwXKp7OQtAL9ev9kol4=";
   };
 
   nativeBuildInputs = [
