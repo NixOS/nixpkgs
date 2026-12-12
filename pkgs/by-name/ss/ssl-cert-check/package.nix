@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   findutils,
@@ -24,11 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "07k2n4l68hykraxvy030djc208z8rqff3kc7wy4ib9g6qj7s4mif";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of ssl-cert-check
     coreutils
     findutils
     gawk
