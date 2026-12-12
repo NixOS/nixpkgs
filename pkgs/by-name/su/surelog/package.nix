@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = false; # we use all dependencies from nix
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -37,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
         orderedmultidict
       ]
     ))
-    gtest
     antlr4
   ];
 
@@ -47,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     capnproto
     antlr4.runtime.cpp
     nlohmann_json
+    gtest
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ gperftools ];
 
