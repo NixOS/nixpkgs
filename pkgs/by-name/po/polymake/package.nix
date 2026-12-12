@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gmp,
   mpfr,
   flint,
@@ -36,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-MOCo+JATz3qaRO2Q2y9pxJvxgQUGZMfmvbhhxhCxvbk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     ninja
@@ -44,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the host-agent scripts in share/polymake/resources
     perl
     gmp
     mpfr
@@ -67,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-mongoc=${mongoc}"
+    "--with-singular=${singular}"
   ];
 
   ninjaFlags = [
