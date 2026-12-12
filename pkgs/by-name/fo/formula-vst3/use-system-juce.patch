@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,7 +48,7 @@
+ 
+ # Configure JUCE
+ 
+-add_subdirectory(JUCE)
++find_package(JUCE CONFIG REQUIRED)
+ 
+ IF (FORMULA_VST2_SDK_DIR)
+     juce_set_vst2_sdk_path(${FORMULA_VST2_SDK_DIR})
