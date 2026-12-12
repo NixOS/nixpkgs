@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   ninja,
   pkg-config,
@@ -37,6 +38,7 @@
   json-glib,
   libsodium,
   harfbuzz,
+  hicolor-icon-theme,
   wayland,
   # The themes here are soft dependencies; only icons are missing without them.
   adwaita-icon-theme,
@@ -62,15 +64,22 @@ stdenv.mkDerivation (finalAttrs: {
     ./darwin-no-gdk-wayland-display.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
     wrapGAppsHook3
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
+  ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of remmina-file-wrapper and the external tools
     curl
     gsettings-desktop-schemas
     glib
