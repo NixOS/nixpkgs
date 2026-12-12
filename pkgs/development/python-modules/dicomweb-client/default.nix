@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
     retrying
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-localserver
