@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
     webkitgtk_4_1
   ];
   pname = "paretosecurity";
-  version = "0.3.26";
+  version = "0.3.27";
 
   src = fetchFromGitHub {
     owner = "ParetoSecurity";
     repo = "agent";
     rev = finalAttrs.version;
-    hash = "sha256-6oTGto6/GarCdl+BmUR1iLlpgRXsQS3gEEe7WXJcVBE=";
+    hash = "sha256-EPx8ne4GueGuKGH7tIEa4LTvaIBeCMST09rRBi0ES4A=";
   };
 
   vendorHash = "sha256-tQkiAVrV1Tjv1VlBJWtfP9vBiiK845EBqM7QvJVsVB8=";
