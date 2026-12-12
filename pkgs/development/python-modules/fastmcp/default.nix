@@ -148,6 +148,9 @@ buildPythonPackage (finalAttrs: {
     "test_convert_single_image_content_to_anthropic_message"
     "test_convert_list_content_with_image_and_text"
     "test_convert_messages_with_tool_result_content"
+
+    # Snapshot predates mcp 1.30, which added fields to OAuthClientInformationFull
+    "test_storage_data_structure"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
     # floating point error

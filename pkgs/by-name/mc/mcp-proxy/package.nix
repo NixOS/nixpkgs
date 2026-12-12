@@ -14,22 +14,39 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "mcp-proxy";
-  version = "0.13.0";
+  version = "0.13.3";
 
   src = fetchFromGitHub {
     owner = "sparfenyuk";
     repo = "mcp-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o2qQX1GnU6sxYCxhb0absGrgTq4fYRV4rFZExm/BwvU=";
+    hash = "sha256-qOloniYy2f64iHnpJyTrhwVYWoItacpQmzwyBGE3Fbk=";
   };
 
   pyproject = true;
 
+  # The stdio client passes a filtered environment to the spawned backend, which
+  # drops PYTHONPATH, so `sys.executable` cannot import mcp from the test env.
+  postPatch = ''
+    sed -i 's/^import sys$/import os\nimport sys/' tests/test_mcp_server.py
+    substituteInPlace tests/test_mcp_server.py \
+      --replace-fail 'StdioServerParameters(command=sys.executable, args=["-c", _LOGGING_STDIO_SERVER])' \
+      'StdioServerParameters(command=sys.executable, args=["-c", _LOGGING_STDIO_SERVER], env=dict(os.environ))'
+  '';
+
   build-system = [ pythonPackages.setuptools ];
 
   dependencies = with pythonPackages; [
+    anyio
+    certifi
+    cryptography
+    httpx
     httpx-auth
     mcp
+    pydantic-settings
+    pyjwt
+    python-multipart
+    starlette
     uvicorn
   ];
 
@@ -50,6 +67,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "test_call_tool[proxy-AsyncMock]"
     "test_complete[server-AsyncMock]"
     "test_complete[proxy-AsyncMock]"
+    # Only the DEBUG variant hits this in the build sandbox: uvicorn aborts the SSE
+    # route with "Expected ASGI message 'http.response.body'" and the test then
+    # runs into its internal timeout. The INFO variant asserts the same thing.
+    "test_run_mcp_server_keeps_transport_secrets_out_of_logs[DEBUG-True]"
   ];
 
   __darwinAllowLocalNetworking = true;
