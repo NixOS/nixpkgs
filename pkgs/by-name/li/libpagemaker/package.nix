@@ -17,11 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fAtCNbP0fI2LxTOPPh5zbdF50wWhsrfSoNFPVU9tBas=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    doxygen
+    pkg-config
+  ];
 
   buildInputs = [
     boost
-    doxygen
     librevenge
   ];
 
