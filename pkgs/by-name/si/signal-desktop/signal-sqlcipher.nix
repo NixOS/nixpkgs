@@ -79,12 +79,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Fast N-API-based Node.js addon wrapping sqlcipher and FTS5 segmenting APIs";
     homepage = "https://github.com/signalapp/node-sqlcipher/tree/main";
-    license = with lib.licenses; [
-      agpl3Only
-
-      # deps/sqlcipher
-      bsd3
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        agpl3Only
+        bsd3 # deps/sqlcipher
+      ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })
