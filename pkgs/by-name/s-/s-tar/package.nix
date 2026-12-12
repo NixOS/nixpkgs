@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -11,6 +12,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/s-tar/star-${finalAttrs.version}.tar.bz2";
     sha256 = "0xpp8gf0ghwdgncdwx17fpadxislwrj48gcm42851hz6p8p6c60v";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of share/doc/star/testscripts/mk and mk2
+  buildInputs = [ bashNonInteractive ];
 
   preConfigure = "rm configure";
   preBuild = "sed 's_/bin/__g' -i RULES/*";
