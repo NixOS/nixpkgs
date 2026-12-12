@@ -180,7 +180,12 @@ stdenv.mkDerivation {
         sha256 = "sha256-O1dH8H1kPZvj4ol47TvlW7+MIejy7uggcIOnZ2t8/UI=";
       })
     ]
-
+    # Fix musl builds.
+    ++ lib.optional (version == "1.93.0") (fetchpatch {
+      url = "https://github.com/boostorg/serialization/commit/3e4f164ed226215bf2772a4f04a621a516d7978c.patch";
+      relative = "include";
+      hash = "sha256-p9Zn8If+ZmWqS1FyaRSv8NaclRZtcq3f9QWAYbWuqww=";
+    })
     ++ lib.optional (lib.versionAtLeast version "1.88") ./cmake-paths-188.patch
     # Fixes ABI detection
     ++ lib.optional (version == "1.83.0") (fetchpatch {
