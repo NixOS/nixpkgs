@@ -57,6 +57,8 @@ buildPythonPackage rec {
     "inflate64"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     py-cpuinfo
     pytest-benchmark
