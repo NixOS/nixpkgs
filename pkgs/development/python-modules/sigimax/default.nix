@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sigimax";
-  version = "1.1.1";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "DataLab-Platform";
     repo = "SigimaX";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OrbAjw4wS9Fcg34ViO1bwWtZinipPIC50L9QYDr0iNs=";
+    hash = "sha256-xmnHPlXoOw58TD9IRJOfAO9V+Q26Ei4GC3zuBTln2uo=";
   };
 
   build-system = [
