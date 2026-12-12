@@ -128,5 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
       nrabulinski
     ];
     platforms = libkrunfw'.meta.platforms;
+    badPlatforms = lib.platforms.darwin;
   };
 })
