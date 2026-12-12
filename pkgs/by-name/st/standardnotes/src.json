@@ -1,13 +1,13 @@
 {
-  "version": "3.195.13",
+  "version": "3.203.7",
   "deb": {
     "x86_64-linux": {
-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-amd64.deb",
-      "hash": "sha512-z7tZkOvzYzEPhu3rz8PG7mWdEua1z2ToVoj6l2wmvZUx/nS6lQ3yIFhEvpnMyXRZ2qDn4ihnBT20fyZttvkjMQ=="
+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.7/standard-notes-3.203.7-linux-amd64.deb",
+      "hash": "sha512-Phtntii5TSZCteatAHPVfolSJGuwUZbJ78Fk++N7EfqM4WXHnXMgyKkhkbCYZISxWPWgniwprl17vByjYFljgw=="
     },
     "aarch64-linux": {
-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-arm64.deb",
-      "hash": "sha512-c9p7aLCkcqdtx/X2vrmb5GCyc7JtR9O9GVwrkgGPJpZ0FdSR5zhX0nI9sJFHBIA/GuPuDYOM4fimyfpQzy0Nfw=="
+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.7/standard-notes-3.203.7-linux-arm64.deb",
+      "hash": "sha512-GI5+jLrg+FLXO5Jmy6jM3W+9CHMCiwSyOj4reXSh84qTpGKi2Fw1g9oR9BWlh+OCMX2dTD4mL3DjLjHtdgWwMA=="
     }
   }
 }
