@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kuna";
-  version = "1.1010";
+  version = "1.1017";
 
   __structuredAttrs = true;
 
@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Noelo-Lab";
     repo = "kuna";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JFe4+5u/RDOiH+8UBXMVqUWMyXTP/TPpfGtpp6Bw9io=";
+    hash = "sha256-2+LSrL+lU8+mdqsGp0lW5h6bZq3fKiHILLdKjjqsgVY=";
   };
 
-  cargoHash = "sha256-z22PrtMo5z3uZAe3+Qc//mjxHEoOrfk1TpXZuARaYSg=";
+  cargoHash = "sha256-EgCUP8J3NopinFx2NzvtGbH1eJ0vbVYRQIs72s7MIko=";
   cargoRoot = "decompiler";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
