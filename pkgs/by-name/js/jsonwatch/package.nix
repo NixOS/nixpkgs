@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-D29pmt97DYfpYa9EwK+IlggR3zQFGzOy/Ky01UGI3tg=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Like watch -d but for JSON";
