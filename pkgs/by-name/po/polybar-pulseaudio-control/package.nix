@@ -1,6 +1,7 @@
 {
   lib,
   bash,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   gnused,
@@ -24,7 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontConfigure = true;
   dontBuild = true;
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of pulseaudio-control
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall
