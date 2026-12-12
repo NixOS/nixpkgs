@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
     "USE_SYSTEM_LIB_UTF8PROC=1"
     "USE_SYSTEM_LIB_SQLITE3=1"
     "USE_SYSTEM_LIB_ZLIB=1"
+    # Qt debugger runs qmake6 from PATH otherwise
+    "QT_HOME=${qt6.qtbase}"
   ];
 
   # https://docs.mamedev.org/initialsetup/compilingmame.html
@@ -100,6 +102,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libpcap
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     copyDesktopItems
