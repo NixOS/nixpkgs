@@ -130,6 +130,8 @@ in
               virtualisation.fileSystems."/".device = lib.mkForce "auto";
             };
 
+            runSizeModified.configuration.boot.runSize = "64m";
+
             automount.configuration = {
               virtualisation.fileSystems."/testauto" = {
                 device = "tmpfs";
@@ -1095,6 +1097,10 @@ in
           assert_lacks(out, "\nrestarting the following units:")
           assert_lacks(out, "\nstarting the following units:")
           assert_lacks(out, "the following new units were started:")
+          # API file systems have no mount unit to reload
+          switch_to_specialisation("${machine}", "")
+          out = switch_to_specialisation("${machine}", "runSizeModified")
+          assert_lacks(out, "reloading the following units:")
           # add an automount
           out = switch_to_specialisation("${machine}", "automount")
           assert_lacks(out, "stopping the following units:")
