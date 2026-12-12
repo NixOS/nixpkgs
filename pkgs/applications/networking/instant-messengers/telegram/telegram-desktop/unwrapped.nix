@@ -3,6 +3,9 @@
   stdenv,
   fetchFromGitHub,
   callPackage,
+  rustPlatform,
+  cargo,
+  rustc,
   pkg-config,
   cmake,
   ninja,
@@ -27,9 +30,13 @@
   rnnoise,
   microsoft-gsl,
   boost,
-  ada,
   pango,
+  libpulseaudio,
   tlottie,
+  tinyasr,
+  tinylid,
+  tmath,
+  tmarkdown,
   libfido2,
   libavif,
   libheif,
@@ -38,6 +45,7 @@
   wallet-engine,
   apple-sdk_15,
   swift,
+  darwin,
   nix-update-script,
 }:
 
@@ -50,14 +58,30 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "telegram-desktop-unwrapped";
-  version = "7.4.4";
+  version = "7.5.3";
 
   src = fetchFromGitHub {
     owner = "telegramdesktop";
     repo = "tdesktop";
     rev = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-qZx3zNIc1sehz1zi4lnDHB/9rO8SJ3Ovjhog2aXTbgg=";
+    hash = "sha256-/Kc6dHcjPkqWPBQZXca78bcSANC2BXY+Jcw3/pM4H9M=";
+  };
+
+  patches = [
+    ./telegram-desktop-macos-widget-helper.patch
+  ];
+
+  cargoRoot = "Telegram/ThirdParty/twidget/rust";
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-NAjFvRuwebJ3sWVNhnEfyzBa3i8MTFG3lHJ7f3Keqb4=";
   };
 
   postPatch = ''
@@ -68,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
+    cargo
+    rustc
+    rustPlatform.cargoSetupHook
     cmake
     ninja
     python3
@@ -78,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     swift
+    darwin.sigtool
   ];
 
   buildInputs = [
@@ -94,10 +122,13 @@ stdenv.mkDerivation (finalAttrs: {
     tg_owt
     microsoft-gsl
     boost
-    ada
     libfido2
     (tdlib.override { tde2eOnly = true; })
     tlottie
+    tinyasr
+    tinylid
+    tmath
+    tmarkdown
     wallet-engine
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -106,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
     kcoreaddons
     hunspell
     pango
+    libpulseaudio
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     apple-sdk_15
@@ -136,6 +168,10 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [
+    "TelegramWidgetHelper"
+  ];
+
   passthru = {
     inherit tg_owt;
     updateScript = nix-update-script { };
@@ -148,7 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
       the MTProto secure protocol.
     '';
     license = lib.licenses.gpl3Only;
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     homepage = "https://desktop.telegram.org/";
     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${finalAttrs.version}";
     maintainers = with lib.maintainers; [ nickcao ];

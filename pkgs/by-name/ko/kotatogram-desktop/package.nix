@@ -2,17 +2,17 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  telegram-desktop,
+  materialgram,
   withWebkit ? true,
 }:
 
 let
   version = "1.4.9";
 in
-telegram-desktop.override {
+materialgram.override {
   pname = "kotatogram-desktop";
   inherit withWebkit;
-  unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: {
+  unwrapped = materialgram.unwrapped.overrideAttrs (old: {
     pname = "kotatogram-desktop-unwrapped";
     version = "${version}-unstable-2026-10-06";
 
@@ -23,6 +23,8 @@ telegram-desktop.override {
       hash = "sha256-P+EDqXzRokgBmf6xbu9g/2wgKfUPKps/GQSXUXojlNI=";
       fetchSubmodules = true;
     };
+
+    patches = [ ];
 
     # Find the Swift SDK overlays needed by the translation provider.
     # Remove after next release

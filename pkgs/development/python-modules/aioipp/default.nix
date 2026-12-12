@@ -1,7 +1,7 @@
 {
   lib,
   aiohttp,
-  aresponses,
+  aiointercept,
   awesomeversion,
   buildPythonPackage,
   deepmerge,
@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioipp";
-  version = "0.22.0";
+  version = "0.22.1";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -27,14 +27,8 @@ buildPythonPackage (finalAttrs: {
     owner = "brianegge";
     repo = "aioipp";
     tag = finalAttrs.version;
-    hash = "sha256-3Y++bQKioPJC8saiIPZLxCQZwcjRO4bJZwPkuPRbe4c=";
+    hash = "sha256-Mq5tf2js67l2tQHvjieY9SIPJiDsL2cD9BDzGEohs9E=";
   };
-
-  postPatch = ''
-    # https://github.com/brianegge/aioipp/pull/111
-    substituteInPlace tests/test_tls_errors.py \
-      --replace-fail 'if TYPE_CHECKING:' 'if True:'
-  '';
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
@@ -48,7 +42,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    aresponses
+    aiointercept
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
