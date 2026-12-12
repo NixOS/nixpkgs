@@ -6,19 +6,26 @@
   ninja,
   pkg-config,
   libhighscore,
+  flac,
+  libchdr,
+  libvorbis,
+  zlib,
+  zstd,
   unstableGitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "highscore-gearsystem";
-  version = "0-unstable-2026-01-02";
+  pname = "highscore-genesis-plus-gx";
+  version = "0-unstable-2026-11-16";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
-    repo = "gearsystem";
-    rev = "7a2cd21c54f1487ec255b71eaf629d1e48d4bbf1";
-    hash = "sha256-y4ZSw2yXBNg49X4aB1TE79ydu3EVqvtb73eB2QBKLEk=";
+    repo = "Genesis-Plus-GX";
+    rev = "633b735bd52fb6d9cef4c146dc8fee3bcbab2454";
+    hash = "sha256-5czhWPmbb84ZNRLakq//kj1RjY3tCdksI6Gp3XmhW1s=";
   };
+
+  sourceRoot = "${finalAttrs.src.name}/highscore";
 
   postPatch = ''
     substituteInPlace meson.build \
@@ -26,7 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
         "'${finalAttrs.src.rev}'"
   '';
 
-  sourceRoot = "${finalAttrs.src.name}/platforms/highscore";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     meson
@@ -36,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libhighscore
+    flac
+    libchdr
+    libvorbis
+    zlib
+    zstd
   ];
 
   passthru.updateScript = unstableGitUpdater {
@@ -43,9 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   meta = {
-    description = "Port of Gearsystem to Highscore";
-    homepage = "https://github.com/highscore-emu/Gearsystem";
-    license = lib.licenses.gpl3Plus;
+    description = "Port of Genesis Plus GX to Highscore";
+    homepage = "https://github.com/highscore-emu/Genesis-Plus-GX";
+    license = lib.licenses.unfreeRedistributable; # Non-commercial
     inherit (libhighscore.meta) maintainers platforms;
   };
 })
