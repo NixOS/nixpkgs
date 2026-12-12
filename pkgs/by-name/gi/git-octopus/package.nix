@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   git,
   perl,
   makeWrapper,
@@ -13,7 +14,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   installFlags = [ "prefix=$(out)" ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of git-octopus, git-conflict and git-apply-conflict-resolution
+  buildInputs = [ bashNonInteractive ];
 
   # perl provides shasum
   postInstall = ''

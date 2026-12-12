@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   nix,
   jq,
   fetchFromGitHub,
@@ -19,7 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-sVlbbhRVpAJ8fcjdwJFXlw9MOpb9aqFmAzDCzDi0jqo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of nixos-shell
+  buildInputs = [ bashNonInteractive ];
 
   postInstall = ''
     wrapProgram $out/bin/nixos-shell \

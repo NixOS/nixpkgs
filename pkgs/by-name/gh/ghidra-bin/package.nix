@@ -9,6 +9,7 @@
   makeDesktopItem,
   copyDesktopItems,
   icoutils,
+  bashNonInteractive,
 
   writeShellApplication,
   nix-update,
@@ -30,6 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ueJ5zUytJsXR6S3o/s/Qgp+MBWKFKsu3jhWQstTpqeI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     icoutils
@@ -40,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     (lib.getLib stdenv.cc.cc)
     pam
+    bashNonInteractive # Shebangs of ghidraRun and the support and debugger launcher scripts
   ];
 
   dontStrip = true;
