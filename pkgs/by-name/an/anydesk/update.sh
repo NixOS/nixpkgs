@@ -20,13 +20,11 @@ fi
 
 echo "Updating anydesk: $old_version -> $new_version"
 
-hash_amd64=$(nix hash to-sri --type sha256 \
-  "$(nix-prefetch-url --type sha256 \
-    "https://download.anydesk.com/linux/anydesk-${new_version}-amd64.tar.gz")")
+hash_amd64=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 \
+  "https://download.anydesk.com/linux/anydesk-${new_version}-amd64.tar.gz")")
 
-hash_arm64=$(nix hash to-sri --type sha256 \
-  "$(nix-prefetch-url --type sha256 \
-    "https://download.anydesk.com/rpi/anydesk-${new_version}-arm64.tar.gz")")
+hash_arm64=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 \
+  "https://download.anydesk.com/rpi/anydesk-${new_version}-arm64.tar.gz")")
 
 cat > "$directory/pin.json" << EOF
 {

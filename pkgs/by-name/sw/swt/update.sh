@@ -47,7 +47,7 @@ for item in "${PLATFORMS[@]}"; do
     rm -rf "$TMP_DIR"
   else
     HASH=$(nix-prefetch-url --type sha256 --unpack "$URL" 2>/dev/null)
-    HASH=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$HASH")
+    HASH=$(nix-hash --to-sri --type sha256 "$HASH")
   fi
 
   sed -i "s|$NIX_PLAT.hash = \".*\";|$NIX_PLAT.hash = \"$HASH\";|" "$PACKAGE_NIX"
