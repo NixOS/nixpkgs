@@ -47,7 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    NODE_ENV="production" pnpm run build:etherpad
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
+      # Darwin and looks helpers such as sed up in a system path the sandbox hides
+      find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
+        while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
+    ''}NODE_ENV="production" pnpm run build:etherpad
     runHook postBuild
   '';
 
