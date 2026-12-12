@@ -166,7 +166,7 @@ in
       wants = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
       path = [
-        (dirOf config.security.wrapperDir) # for `su` to use taildrive with correct access rights
+        pkgs.su # Taildrive requires `su`. Since tailscale runs as root, it does not need the wrapper dir.
         pkgs.procps # for collecting running services (opt-in feature)
         pkgs.getent # for `getent` to look up user shells
         pkgs.kmod # required to pass tailscale's v6nat check
