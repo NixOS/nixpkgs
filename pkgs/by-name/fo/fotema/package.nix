@@ -1,6 +1,5 @@
 {
   lib,
-  applyPatches,
   clangStdenv,
   fetchFromGitHub,
   rustPlatform,
@@ -18,6 +17,7 @@
   wrapGAppsHook4,
 
   libadwaita,
+  aws-lc,
   openssl,
   ffmpeg_8,
   onnxruntime,
@@ -33,26 +33,18 @@
 # opencv-binding-generator *really* wants to execute `clang` itself...
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "fotema";
-  version = "2.4.2";
+  version = "2.5.2";
 
   src = fetchFromGitHub {
     owner = "blissd";
     repo = "fotema";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g1CxgK8gaX24TFnlGUons3ve8Ow9YaiMh1kMwlcP/F8=";
+    hash = "sha256-9tO8RTnUUGlTnlGCYftr9xMhILXO4SXciNCYvORK4fE=";
   };
 
-  patches = [
-    # Bump ffmpeg-next 8.0.0 -> 8.1.0 in Cargo.lock for ffmpeg 8.1 compatibility.
-    ./cargo-lock-bump-ffmpeg-next.patch
-  ];
-
   cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit (finalAttrs) pname version;
-    src = applyPatches {
-      inherit (finalAttrs) src patches;
-    };
-    hash = "sha256-AEZY1QODq4F+CTrJce14qA6XSZjv29wSwIqUjZPWJo4=";
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-LhSeLoB/0JE4u6Q5W6LQmBexKHFWSmHfoVlih0zSA2g=";
   };
 
   nativeBuildInputs = [
@@ -73,6 +65,7 @@ clangStdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libadwaita
+    aws-lc
     openssl
     ffmpeg_8
     onnxruntime
