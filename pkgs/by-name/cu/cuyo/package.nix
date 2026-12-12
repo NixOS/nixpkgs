@@ -16,11 +16,16 @@ stdenv.mkDerivation {
     sha256 = "17yqv924x7yvwix7yz9jdhgyar8lzdhqvmpvv0any8rdkajhj23c";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     SDL
     SDL_mixer
     zlib
   ];
+
+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 
   meta = {
     homepage = "http://karimmi.de/cuyo";
