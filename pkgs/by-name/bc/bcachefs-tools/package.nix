@@ -21,6 +21,8 @@
   rustc,
   rustPlatform,
   rust-bindgen,
+  systemd,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
   jq,
   makeWrapper,
   nix-update-script,
@@ -71,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace src/commands/mount.rs \
       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
+  ''
+  + lib.optionalString systemdSupport ''
+    substituteInPlace src/commands/fusemount.rs \
+      --replace-fail 'c"libsystemd.so.0"' 'c"${lib.getLib systemd}/lib/libsystemd.so.0"'
   '';
 
   nativeBuildInputs = [
