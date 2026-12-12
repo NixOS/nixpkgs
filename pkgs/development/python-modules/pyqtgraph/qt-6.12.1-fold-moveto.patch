@@ -1,0 +1,14 @@
+Qt 6.12.1 (qt/qtbase@1d3fb34c6966) folds consecutive MoveTo elements when
+deserializing a QPainterPath from a QDataStream, so the leading MoveTo is
+no longer present. Test-only subset of pyqtgraph/pyqtgraph#3642.
+
+--- a/tests/test_functions.py
++++ b/tests/test_functions.py
+@@ -389,7 +389,6 @@
+             (
+                 np.arange(5, dtype=dtype), np.arange(0, -5, step=-1).astype(dtype), np.array([0, 1, 0, 1, 0]),
+                 _handle_underflow(dtype,
+-                                  (MoveToElement, 0.0, 0.0),
+                                   (MoveToElement, 1.0, -1.0),
+                                   (LineToElement, 2.0, -2.0),
+                                   (MoveToElement, 3.0, -3.0),

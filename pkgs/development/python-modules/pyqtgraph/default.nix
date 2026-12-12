@@ -38,6 +38,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-T5rhaBtcKP/sYjCmYNMYR0BGttkiLhWTfEbZNeAdJJ0=";
   };
 
+  patches = [
+    # Qt 6.12.1 folds consecutive MoveTo elements when reading a QPainterPath
+    # from a QDataStream; adjust the test expectation accordingly.
+    # Remove once a release includes https://github.com/pyqtgraph/pyqtgraph/pull/3642
+    ./qt-6.12.1-fold-moveto.patch
+  ];
+
   build-system = [
     setuptools
   ];
