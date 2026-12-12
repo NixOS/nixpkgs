@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  fetchpatch,
   nix-update-script,
 
   # nativeBuildInputs
@@ -32,6 +33,25 @@ python3Packages.buildPythonApplication (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-/vJzgyBtaBqN2pfTz7gt+a6eXma09one5wZdN30sa3I=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "openroad-26Q4.patch";
+      url = "https://github.com/librelane/librelane/commit/750a6cf15bfc.patch";
+      excludes = [
+        ".github/*"
+        ".gitignore"
+        "Changelog.md"
+        "flake.nix"
+        "nix/*"
+        "pyproject.toml"
+        "test/*"
+        # only cosmetic changes, and does not apply
+        "librelane/scripts/odbpy/power_utils.py"
+      ];
+      hash = "sha256-8yb6d9z+zULEAGKG336vfaecQilFrBddSnp6ttHDjk8=";
+    })
+  ];
 
   build-system = [
     python3Packages.poetry-core

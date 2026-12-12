@@ -18,11 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1qk75q0k5vzmm3932q9hqz2gp8n9rrdfjacsswxc02656f3l3929";
   };
 
-  buildInputs = [
-    boost
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     libtool
     groff
-    ghostscript
+    ghostscript # ps2pdf
+  ];
+
+  buildInputs = [
+    boost
     libgcrypt
   ];
 
