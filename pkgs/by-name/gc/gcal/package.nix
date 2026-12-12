@@ -31,11 +31,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  buildInputs = [ ncurses ] ++ lib.optional stdenv.hostPlatform.isDarwin gettext;
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    ncurses
+    check # Required by configure, not only by the tests
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin gettext;
 
   nativeBuildInputs = [
     pkg-config
-    check
   ];
 
   doCheck = true;
