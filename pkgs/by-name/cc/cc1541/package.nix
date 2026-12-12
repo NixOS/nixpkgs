@@ -9,10 +9,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "cc1541";
   version = "4.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromBitbucket {
     owner = "ptv_claus";
     repo = "cc1541";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-+9ri3fUmxLHXxq9vNMjeNXfHula3PZpjewHO6z7pIhc=";
   };
 
