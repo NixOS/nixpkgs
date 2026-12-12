@@ -22,7 +22,6 @@ in
 {
   boost178 = makeBoost ./1.78.nix;
   boost179 = makeBoost ./1.79.nix;
-  boost180 = makeBoost ./1.80.nix;
   boost181 = makeBoost ./1.81.nix;
   boost182 = makeBoost ./1.82.nix;
   boost183 = makeBoost ./1.83.nix;

@@ -4935,7 +4935,6 @@ with pkgs;
   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
     boost178
     boost179
-    boost180
     boost181
     boost182
     boost183
