@@ -26,6 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   prePatch = ''
     sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service
   '';
+
+  # Fix compilation with Linux 7.3+ headers on aarch64.
+  # Remove when the vendored libbpf is updated to 1.8.0 or later.
+  postPatch = ''
+    patch -p1 -d "$cargoDepsCopy"/source-registry-*/libbpf-sys-*/libbpf \
+      < ${./libbpf-128-bit-types.patch}
+  '';
+
   postInstall = ''
     install -d $out/lib/systemd/system
     install -t $out/lib/systemd/system etc/below.service
