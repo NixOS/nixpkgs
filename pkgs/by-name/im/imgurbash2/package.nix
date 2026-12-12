@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  bash,
+  bashNonInteractive,
   curl,
   xsel,
 }:
@@ -18,10 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-7J3LquzcYX0wBR6kshz7VuPv/TftTzKFdWcgsML2DnI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   installPhase = ''
     mkdir -p $out/bin
     cat <<EOF >$out/bin/imgurbash2
-    #!${bash}/bin/bash
+    #!${bashNonInteractive}/bin/bash
     PATH=${
       lib.makeBinPath [
         curl
