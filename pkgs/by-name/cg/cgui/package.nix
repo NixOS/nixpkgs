@@ -21,10 +21,21 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-gcc15.patch
   ];
 
-  buildInputs = [
+  postPatch = ''
+    substituteInPlace misc/makefile.uni \
+      --replace-fail "allegro-config" "${lib.getExe' allegro "allegro-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     texinfo
-    allegro
     perl
+  ];
+
+  buildInputs = [
+    allegro
     libx11
   ];
 
