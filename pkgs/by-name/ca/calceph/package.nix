@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
       cecill-b
       cecill-c
     ];
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     platforms = lib.platforms.all;
   };
 })
