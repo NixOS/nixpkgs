@@ -38,6 +38,8 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "fitbit_web_api" ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook
