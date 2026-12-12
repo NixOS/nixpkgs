@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "virtnbdbackup";
-  version = "2.53";
+  version = "2.55";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abbbi";
     repo = "virtnbdbackup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+VMomIOHlwthKhQq5NCnOjs5Ak6iPLLhD0Hxk84FC1o=";
+    hash = "sha256-QTsvYtGjNKlZy5KAFoCtDK8QjggCrczp5TWcQJEZUVQ=";
   };
 
   build-system = with python3Packages; [
