@@ -280,11 +280,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "claws-mail";
-  version = "4.4.0";
+  version = "4.4.1";
 
   src = fetchurl {
     url = "https://claws-mail.org/download.php?file=releases/claws-mail-${finalAttrs.version}.tar.xz";
-    hash = "sha256-A+BUnV8PzXpZgEGGUkEF0F67XlNNQqS4apqQ9ynKJVs=";
+    hash = "sha256-gOyooHl6FRKIqEVxbWHd/0O1OFr+eYkUDX7WERKJrVI=";
   };
 
   outputs = [
