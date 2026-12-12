@@ -13,6 +13,7 @@
   intltool,
   autoreconfHook,
   wrapGAppsHook3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -36,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
@@ -43,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of latex_dvi.sh
     glib
     gtksourceview3
     gtk3
