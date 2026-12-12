@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-neuronx";
-  version = "2.31.8.0";
+  version = "2.32.6.0";
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
 
   __structuredAttrs = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "aws-neuron";
     repo = "aws-neuron-driver";
     tag = finalAttrs.version;
-    hash = "sha256-GZzaL4jma/UwDbMmx+3yEMpRivXcXvZiAT+PI9DxovM=";
+    hash = "sha256-HbmO5aTCGkNRyWU1aG2u167pjBrc9ADstjTVLaKYtvM=";
   };
 
   hardeningDisable = [ "pic" ];
