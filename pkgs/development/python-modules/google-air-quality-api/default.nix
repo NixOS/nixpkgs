@@ -40,6 +40,8 @@ buildPythonPackage (finalAttrs: {
     mashumaro
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     aioresponses
     pytest-aiohttp
