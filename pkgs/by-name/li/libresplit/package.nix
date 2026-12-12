@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   hardeningDisable = [ "strictoverflow" ];
 
   meta = {
-    homepage = "https://github.com/LibreSplitDev/LibreSplit";
+    homepage = "https://libresplit.org";
     description = "Speedrun timer with auto splitting and load removal for Linux";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
