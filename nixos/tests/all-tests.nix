@@ -1332,6 +1332,7 @@ in
   nsd = runTest ./nsd.nix;
   ntfy-sh = runTest ./ntfy-sh.nix;
   ntfy-sh-migration = handleTest ./ntfy-sh-migration.nix { };
+  ntfy-sh-postgres = runTest ./ntfy-sh-postgres.nix;
   ntpd = runTest ./ntpd.nix;
   ntpd-rs = runTest ./ntpd-rs.nix;
   nullmailer = runTest ./nullmailer.nix;
