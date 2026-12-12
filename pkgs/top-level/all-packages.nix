@@ -9587,6 +9587,7 @@ with pkgs;
     nix-prefetch-hg
     nix-prefetch-pijul
     nix-prefetch-svn
+    nix-prefetch-torrent
     nix-prefetch-scripts
     ;
 
