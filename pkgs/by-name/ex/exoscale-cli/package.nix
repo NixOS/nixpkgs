@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "exoscale-cli";
-  version = "1.104.1";
+  version = "1.106.0";
 
   src = fetchFromGitHub {
     owner = "exoscale";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-Xp1GZYAyez6PkpX2lVXmUktGpw9IOEkUF6m1lQLcC7c=";
+    sha256 = "sha256-v5Hrqba4VqooQu7CJJKrWa6P8OCMdAbcBNiY3grow3Y=";
   };
 
   vendorHash = null;
