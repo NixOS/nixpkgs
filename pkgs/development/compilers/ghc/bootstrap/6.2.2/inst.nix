@@ -1,0 +1,91 @@
+# GHC 6.2.2 built by its own configure and make, with stage 3 as the
+# bootstrapping compiler: unregisterised via C, without GHCi, the native code
+# generator or profiling (build.mk).
+#
+# A current toolchain still needs the runtime patches, the HTYPE_* block that
+# configure no longer produces, C flags for 2004 C, -D_GNU_SOURCE for struct
+# ucred, glibc's execvpe in place of the libraries' own, and GMP 6.1.2.  The
+# tarball's generated parsers are newer than their grammars, so happy is not
+# needed.
+#
+# The installed runtime system also gets GHC 6.4's fix for the compacting
+# collector on x86-64 (rts-compact-x86_64.patch), which the chain itself
+# never runs.
+{
+  lib,
+  stdenv,
+  perl,
+  replaceVars,
+  versionCheckHook,
+  chainFiles,
+  gmp,
+  tree,
+  boot,
+  chainMeta,
+}:
+
+stdenv.mkDerivation {
+  pname = "ghc";
+  version = "6.2.2";
+
+  inherit (tree) src;
+
+  patches = [
+    ./rts-compact-x86_64.patch
+    ./execvpe-glibc.patch
+    (replaceVars ./rts-package-conf.patch { gmp = lib.getLib gmp; })
+    ./fptools-make-errors.patch
+  ];
+
+  # The chain's runtime patches come first
+  prePatch = ''
+    prependToVar patches ${chainFiles}/rts/patches/*.patch
+  '';
+
+  postPatch = ''
+    patchShebangs .
+    cp ${./build.mk} mk/build.mk
+  '';
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl
+    boot
+  ];
+  buildInputs = [ gmp ];
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  env = boot.nonPie;
+
+  # The installed compiler runs gcc by the path given here
+  configureFlags = [
+    "--with-ghc=${lib.getExe boot}"
+    "--with-gcc=${lib.getExe stdenv.cc}"
+    "--host=x86_64-unknown-linux"
+    "--build=x86_64-unknown-linux"
+    "--target=x86_64-unknown-linux"
+  ];
+
+  postConfigure = ''
+    cc -O -w -o gen-htypes ${chainFiles}/tools/gen-htypes.c
+    ./gen-htypes >> mk/config.h
+  '';
+
+  preBuild = ''
+    ulimit -s unlimited
+  '';
+
+  doInstallCheck = true;
+
+  versionCheckProgramArg = "--numeric-version";
+
+  passthru = { inherit (boot) nonPie; };
+
+  meta = chainMeta // {
+    description = "Glasgow Haskell Compiler 6.2.2, bootstrapped from source through Hugs and MicroHs";
+    license = lib.licenses.bsd3;
+    mainProgram = "ghc";
+  };
+}

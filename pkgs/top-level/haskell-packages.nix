@@ -16,6 +16,8 @@ let
     "ghc902Binary"
     "ghc966DebianBinary"
     "ghc984Binary"
+    "ghc622Bootstrap" # GHCs bootstrapped from source
+    "ghc902Bootstrap"
   ];
 
   haskellLibUncomposable = import ../development/haskell-modules/lib {
@@ -92,6 +94,10 @@ in
   compiler = pkgs.lib.recurseIntoAttrs (
     let
       bb = pkgsBuildBuild.haskell;
+      # The chain of GHCs built from source through Hugs and MicroHs
+      ghcBootstrap = callPackage ../development/compilers/ghc/bootstrap {
+        inherit (bb.compiler) microhs;
+      };
     in
     {
       # Required to bootstrap 9.4.8.
@@ -102,6 +108,10 @@ in
       ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix { };
 
       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
+
+      # Built from source through Hugs and MicroHs, without a GHC binary
+      ghc622Bootstrap = ghcBootstrap.ghc622;
+      ghc902Bootstrap = ghcBootstrap.ghc902;
 
       ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
         bootPkgs =
@@ -267,6 +277,12 @@ in
       ghc902Binary = callPackage ../development/haskell-modules {
         buildHaskellPackages = bh.packages.ghc902Binary;
         ghc = bh.compiler.ghc902Binary;
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
+        packageSetConfig = bootstrapPackageSet;
+      };
+      ghc902Bootstrap = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.ghc902Bootstrap;
+        ghc = bh.compiler.ghc902Bootstrap;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
         packageSetConfig = bootstrapPackageSet;
       };
