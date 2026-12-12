@@ -40,6 +40,8 @@ buildPythonPackage rec {
     siobrultech-protocols
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-socket
     pytestCheckHook
