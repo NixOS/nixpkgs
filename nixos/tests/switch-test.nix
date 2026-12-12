@@ -818,6 +818,48 @@ in
               systemd.user.services.migrated.restartIfChanged = false;
             };
 
+            # systemd adds the resolved path of every unit directory to its search
+            # path, so a profile whose share/systemd/user is a symlink adds that
+            # store path. A unit symlink in /etc/systemd/user that resolves to a file
+            # of the same name in such a directory is ignored as a self-alias.
+            # systemd then loads the unit from the profile, with a FragmentPath
+            # outside /etc/systemd/user. This happens for any package that is the
+            # only one with user units in a profile, since buildEnv then symlinks
+            # share/systemd/user to that package instead of creating a directory.
+            linkedUserUnit.configuration =
+              let
+                pkg = pkgs.stdenvNoCC.mkDerivation {
+                  name = "linked-user-unit";
+                  dontUnpack = true;
+                  installPhase = ''
+                    mkdir -p $out/lib/systemd/user
+                    cat > $out/lib/systemd/user/linked.service <<EOF
+                    [Service]
+                    Type=oneshot
+                    RemainAfterExit=true
+                    ExecStart=${pkgs.coreutils}/bin/true
+                    EOF
+                  '';
+                };
+              in
+              {
+                # /etc/systemd/user/linked.service -> $pkg/lib/systemd/user/linked.service,
+                # which resolves to $pkg/share/systemd/user/linked.service.
+                systemd.packages = [ pkg ];
+
+                # As the only package in this profile, buildEnv links share/systemd/user
+                # as a whole. The profile is in XDG_DATA_DIRS, so the search path now
+                # contains a directory that resolves to $pkg/share/systemd/user.
+                users.users.usertest.packages = [ pkg ];
+              };
+
+            # Adds a drop-in in /etc/systemd/user so the unit changes and stc has to
+            # stop and start it.
+            linkedUserUnitModified.configuration = {
+              imports = [ linkedUserUnit.configuration ];
+              systemd.user.services.linked.serviceConfig.X-Test = "1";
+            };
+
           }
           // forPart "basics" {
             no_inhibitors.configuration.system.switch.inhibitors = lib.mkForce { };
@@ -2042,5 +2084,23 @@ in
           user_systemctl("daemon-reload")
           user_systemctl("stop migrated.service")
           switch_to_specialisation("${machine}", "")
+
+      with subtest("user unit loaded from outside /etc/systemd/user"):
+          switch_to_specialisation("${machine}", "linkedUserUnit")
+          user_systemctl("start linked.service")
+
+          # systemd dropped the /etc link and loaded the unit from the profile.
+          assert_contains(
+              user_systemctl("show -p FragmentPath linked.service"),
+              "FragmentPath=/etc/profiles/per-user/usertest/share/systemd/user/linked.service",
+          )
+
+          # stc must still treat it as a NixOS-managed unit.
+          out = switch_to_specialisation("${machine}", "linkedUserUnitModified")
+          assert_contains(out, "stopping the following user units: linked.service")
+
+          out = switch_to_specialisation("${machine}", "")
+          assert_contains(out, "stopping the following user units: linked.service")
+          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active linked.service")
     '';
 }
