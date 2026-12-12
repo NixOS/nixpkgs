@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
 }:
 
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-opensearch"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ perl ];
+
+  # Shebangs of surfraw and the elvi
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Provides a fast unix command line interface to a variety of popular WWW search engines and other artifacts of power";
