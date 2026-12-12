@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_LIB_ONLY" (
       stdenv.hostPlatform.isStatic
       || stdenv.hostPlatform.isFreeBSD
+      || stdenv.hostPlatform.isNetBSD
       || stdenv.hostPlatform.isCygwin
       || stdenv.hostPlatform.isWindows
     ))
