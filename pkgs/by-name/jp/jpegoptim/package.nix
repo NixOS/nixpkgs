@@ -6,14 +6,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.5.6";
+  version = "1.5.7";
   pname = "jpegoptim";
 
   src = fetchFromGitHub {
     owner = "tjko";
     repo = "jpegoptim";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-Nw9mz5zefkRwqkTIyBQyDlANHEx4dztiIiTuXUnuCKM=";
+    sha256 = "sha256-ahu2zuLkzhDZn4H9u6ySIfK09DrvQxUY0nFtoZjlcrc=";
   };
 
   # There are no checks, it seems.
