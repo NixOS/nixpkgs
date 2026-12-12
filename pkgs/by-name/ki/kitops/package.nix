@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
   checkPhase = ''
     runHook preCheck
     export GOFLAGS=''${GOFLAGS//-trimpath/}
-    go test ./... "$checkFlags"
+    go test ./... "''${checkFlags[@]}"
     runHook postCheck
   '';
 
