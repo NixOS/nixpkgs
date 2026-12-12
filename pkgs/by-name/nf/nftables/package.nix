@@ -78,6 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (!withDebugSymbols) "--disable-debug"
   ++ lib.optional withXtables "--with-xtables";
 
+  postFixup = ''
+    HOST_PATH=$out/bin patchShebangs --host $out/share/doc/nftables/examples
+  '';
+
   enableParallelBuilding = true;
 
   passthru.tests = {
