@@ -17,9 +17,15 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-OLhgu0kmMZhjv/VST8AXvIH+ysMq72m4TEOypdnatlU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    perl # pod2man
+  ];
+
   buildInputs = [
     libxcb
-    perl
   ];
 
   installFlags = [
