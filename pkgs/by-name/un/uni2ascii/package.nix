@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://billposer.org/Software/Downloads/uni2ascii-${finalAttrs.version}.tar.gz";
     hash = "sha256-7tjYOpwdLb0NfKTFJRmYg9cxfWiLQhtXjQmKJ7b/cFY=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/u2a
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     (fetchurl {

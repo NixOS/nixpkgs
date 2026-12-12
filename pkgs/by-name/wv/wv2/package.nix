@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     export NIX_LDFLAGS+=" $(pkg-config gobject-2.0 --libs)"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -48,6 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
+  '';
+
+  # wv2-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/wv2-config
   '';
 
   meta = {
