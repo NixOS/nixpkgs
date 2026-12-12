@@ -3,6 +3,7 @@
   lib,
   docbook-xsl-nons,
   fetchurl,
+  bashNonInteractive,
   glib,
   gobject-introspection,
   gtk-doc,
@@ -64,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     glib
     systemdMinimal
     libpcap
