@@ -1,0 +1,26 @@
+diff --git a/configure.ac b/configure.ac
+--- a/configure.ac
++++ b/configure.ac
+@@ -21,11 +21,11 @@
+ AC_SUBST(docdir)
+ 
+ dnl Checks for programs.
+-jade_bindirs="/usr/bin /usr/local/bin"
++jade_bindirs="`echo $PATH | tr ':' ' '` /usr/bin /usr/local/bin"
+ AC_FIND_PROGRAM(nsgmls, $jade_bindirs, jade_bindir)
+ AC_SUBST(jade_bindir)
+ 
+-perl_bindirs="/usr/bin /usr/local/bin"
++perl_bindirs="`echo $PATH | tr ':' ' '` /usr/bin /usr/local/bin"
+ AC_FIND_PROGRAM(perl, $perl_bindirs, perl_bindir)
+ AC_SUBST(perl_bindir)
+ 
+diff --git a/Makefile.am b/Makefile.am
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -1,4 +1,4 @@
+-SUBDIRS = backends bin doc frontends helpers
++SUBDIRS = backends bin frontends helpers
+ 
+ sgmldudir = $(prefix)/share/sgml/docbook/utils-@VERSION@
+ sgmldu_DATA = docbook-utils.dsl
