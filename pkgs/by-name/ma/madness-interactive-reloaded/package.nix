@@ -86,7 +86,7 @@ buildDotnetModule rec {
     })
   ];
 
-# Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
+  # Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
   # SkiaSharp 2.88.9, causing SkiaSharp.SKData to fail initialization (ABI 116 vs 88).
   # Pin the Linux native assets to 2.88.9 to match the managed assembly.
   postPatch = ''
