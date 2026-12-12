@@ -90,6 +90,8 @@ in
 {
   pname,
   dontStrip ? stdenv.hostPlatform.isGhcjs,
+  strictDeps ? false,
+  __structuredAttrs ? false,
   version,
   revision ? null,
   sha256 ? null,
@@ -643,7 +645,12 @@ lib.fix (
 
   stdenv.mkDerivation (
     {
-      inherit pname version;
+      inherit
+        pname
+        version
+        strictDeps
+        __structuredAttrs
+        ;
 
       outputs = [
         "out"
