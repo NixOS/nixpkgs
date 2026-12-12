@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "benthos";
-  version = "4.84.0";
+  version = "4.86.0";
 
   src = fetchFromGitHub {
     owner = "redpanda-data";
     repo = "benthos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Tt4xXaILGCKfSrRi0oY90OfJhroaBrgR68EIO6UKHM0=";
+    hash = "sha256-TNFtvU+YgBq+wVcec5uTJB6US+Fn5xK2E3DN35KMUIg=";
   };
 
   proxyVendor = true;
@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
     "cmd/benthos"
   ];
 
-  vendorHash = "sha256-qE6D6PwTr+AD90N2yBArrMaV+VX0s92VAloxeolraPE=";
+  vendorHash = "sha256-LnyIQv19/ITcYEoUK5LoBX2qQKqbeMdcCmwwhlKqrPo=";
 
   #  doCheck = false;
 
