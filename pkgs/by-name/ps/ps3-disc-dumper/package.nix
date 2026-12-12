@@ -2,33 +2,42 @@
   lib,
   buildDotnetModule,
   fetchFromGitHub,
-  zlib,
-  openssl,
+  dbus,
   dotnetCorePackages,
+  libGL,
+  libxkbcommon,
   nix-update-script,
+  openssl,
+  wayland,
+  zlib,
 }:
 
 buildDotnetModule rec {
   pname = "ps3-disc-dumper";
-  version = "4.5.2";
+  version = "4.6.0";
 
   src = fetchFromGitHub {
     owner = "13xforever";
     repo = "ps3-disc-dumper";
     tag = "v${version}";
-    hash = "sha256-Lf/8Lk8T4qVfgOMXpa7uVm4bjm7sJHFHVty3xIwStOc=";
+    hash = "sha256-GAqZNecXgvW7N5sdS/PNH7R0qa4ufJUOplu79HLXIpg=";
   };
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.sdk_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.sdk_11_0;
   dotnetRestoreFlags = [ "-p:Configuration=${buildType}" ];
   buildType = "Linux";
   projectFile = "UI.Avalonia/UI.Avalonia.csproj";
   nugetDeps = ./deps.json;
 
+  # dlopen'd by Avalonia
   runtimeDeps = [
-    zlib
+    dbus
+    libGL
+    libxkbcommon
     openssl
+    wayland
+    zlib
   ];
 
   passthru.updateScript = nix-update-script {
