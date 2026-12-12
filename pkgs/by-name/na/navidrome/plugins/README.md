@@ -29,3 +29,20 @@ wasi arch's `callPackage`).
 
 This builder uses the standard `buildRustPackage` under the hood (from within the
 wasi arch's `callPackage`).
+
+### AudioMuse-AI HTTP hosts
+
+The AudioMuse-AI plugin can connect to a user-configured API host. For
+deployments with a fixed endpoint, set the package's `httpHosts` argument to
+limit the hosts authorized by its manifest. For a loopback API, configure the
+plugin's API URL with the IP address and select the package as follows.
+
+```nix
+{
+  services.navidrome.withPlugins = plugins: [
+    (plugins.audiomuseai.override {
+      httpHosts = [ "127.0.0.1" ];
+    })
+  ];
+}
+```
