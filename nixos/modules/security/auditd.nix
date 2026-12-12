@@ -261,7 +261,11 @@ in
     systemd.services.auditd = {
       wantedBy = [ "multi-user.target" ];
 
+      # The upstream unit refuses manual stops, so reload when configuration changes.
+      reloadTriggers = [ (builtins.toJSON { inherit (cfg) settings plugins; }) ];
+
       serviceConfig = {
+        ExecReload = "${lib.getExe' cfg.package "auditctl"} --signal reload";
         # https://github.com/linux-audit/audit-userspace/pull/501
         # set up audit directories using systemd service instead of tmpfiles
         LogsDirectory = "audit";
