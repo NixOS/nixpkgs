@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
   ''
   + lib.optionalString isDarwin ''
     # create the Gearboy.app bundle
-    make $makeFlags bundle
+    make "''${makeFlags[@]}" bundle
 
     mkdir -p $out/{bin,Applications}
     cp -r platforms/macos/Gearboy.app $out/Applications/Gearboy.app
