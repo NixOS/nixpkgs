@@ -16,9 +16,11 @@ buildGoModule (finalAttrs: {
     hash = "sha256-KL0eTYnDIbdA+z97mSt3Lo+EUbVDsn66yWQDXHuYYgk=";
   };
 
-  vendorHash = "sha256-UdFPKwRd5nBJ8TS3EnDdPA6YGhHdAFznUyAcxgc5NUc=";
+  postPatch = ''
+    patchShebangs cmd/internal/hook/testdata/*.sh
+  '';
 
-  doCheck = false;
+  vendorHash = "sha256-UdFPKwRd5nBJ8TS3EnDdPA6YGhHdAFznUyAcxgc5NUc=";
 
   subPackages = [ "." ];
 
@@ -27,6 +29,55 @@ buildGoModule (finalAttrs: {
     "-w"
     "-X main.version=${finalAttrs.version}"
   ];
+
+  checkFlags =
+    let
+      skippedTests = [
+        # Network access
+        "TestDNSProvider_addAndCleanupRecords"
+        "TestDNSProvider_Cleanup"
+        "TestDNSProvider_CleanUp"
+        "TestDNSProvider_CleanUp_delete"
+        "TestDNSProvider_Cleanup_emptyRecordset"
+        "TestDNSProvider_CleanUp_error"
+        "TestDNSProvider_CleanUp_multi"
+        "TestDNSProvider_Cleanup_private"
+        "TestDNSProvider_CleanUp_running"
+        "TestDNSProvider_CleanUp_update"
+        "TestDNSProvider_concurrentAddAndCleanupRecords"
+        "TestDNSProvider_FindZoneAndRecordName"
+        "TestDNSProvider_Present"
+        "TestDNSProvider_Present_add"
+        "TestDNSProvider_Present_compatibility"
+        "TestDNSProvider_Present_create"
+        "TestDNSProvider_Present_emptyZone"
+        "TestDNSProvider_Present_error"
+        "TestDNSProvider_Present_existing_TXT"
+        "TestDNSProvider_Present_multi"
+        "TestDNSProvider_Present_private"
+        "TestDNSProvider_Present_running"
+        "TestDNSProvider_Present_update"
+        "Test_findZone"
+        "TestNewNonceSource_notHoldingLockWhileMakingHTTPRequests"
+        "TestPresentNoExistingRR"
+        "TestPresentSkipExistingRR"
+        "TestPresentWithExistingRR"
+        "TestRESTProvider_CleanUp"
+        "TestRESTProvider_Present"
+        "TestSOAPProvider_CleanUp"
+        "TestSOAPProvider_Present"
+        "TestTokenTransport_RoundTrip"
+
+        # Requires interactive terminal input
+        "TestDNSProvider_manual"
+      ];
+    in
+    [
+      "-v"
+      "-cover"
+      "./..."
+      "-skip=^(${lib.concatStringsSep "|" (map (test: "${test}($|/)") skippedTests)})"
+    ];
 
   meta = {
     description = "Let's Encrypt client and ACME library written in Go";
