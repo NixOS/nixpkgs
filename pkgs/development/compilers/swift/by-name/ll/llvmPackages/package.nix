@@ -8,6 +8,7 @@
   darwin,
   fetchFromGitHub,
   generateSplicesForMkScope,
+  libedit,
   libuuid,
   lld,
   llvmPackages,
@@ -121,6 +122,9 @@ let
           libclang =
             let
               clangWithLauncher = prev.libclang.overrideAttrs (old: {
+                buildInputs =
+                  (old.buildInputs or [ ])
+                  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libedit) [ libedit ];
                 separateDebugInfo = false; # Otherwise, the debug output is huge (too large for Hydra).
                 postInstall = (old.postInstall or "") + ''
                   moveToOutput bin/clang-deps-launcher.py "$python"
