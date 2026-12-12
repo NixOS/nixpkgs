@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   libxml2,
@@ -19,12 +20,18 @@ stdenv.mkDerivation {
     sha256 = "0s15xxgdx8lnka7vi8llbf6b0j4rhbjl6yp0qxaihysf890xj73s";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     udevCheckHook
   ];
-  buildInputs = [ libxml2 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of the udev helper script lib/udev/uvcdynctrl
+    libxml2
+  ];
 
   prePatch = ''
     local fixup_list=(
