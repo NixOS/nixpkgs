@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "devpi-ldap";
-  version = "2.1.1-unstable-2026-01-22";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "devpi";
     repo = "devpi-ldap";
-    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
-    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
+    tag = finalAttrs.version;
+    hash = "sha256-N9N6ipG05mUBuIi89t41FDJIi7KQ9fUigU/XsAnI1Rs=";
   };
 
   postPatch = ''
@@ -55,8 +55,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "devpi_ldap" ];
-
-  passthru.skipBulkUpdate = true; # avoid reversion to previous stable version
 
   meta = {
     description = "LDAP authentication for devpi-server";

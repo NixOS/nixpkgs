@@ -15,6 +15,8 @@
   execnet,
   httpx,
   itsdangerous,
+  lazy,
+  legacy-cgi,
   packaging,
   packaging-legacy,
   passlib,
@@ -23,6 +25,7 @@
   py,
   pyramid,
   repoze-lru,
+  ruamel-yaml,
   strictyaml,
   waitress,
 
@@ -42,14 +45,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "devpi-server";
-  version = "6.20.3";
+  version = "6.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "devpi";
     repo = "devpi";
     tag = "server-${finalAttrs.version}";
-    hash = "sha256-6OoINJu8DoDCZzu/umdINH0UQXh19pQ2e6XQjJpdAYc=";
+    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
   };
 
   postPatch = ''
@@ -69,6 +72,8 @@ buildPythonPackage (finalAttrs: {
     execnet
     httpx
     itsdangerous
+    lazy
+    legacy-cgi
     packaging
     packaging-legacy
     passlib
@@ -77,6 +82,7 @@ buildPythonPackage (finalAttrs: {
     py
     pyramid
     repoze-lru
+    ruamel-yaml
     setuptools_80
     strictyaml
     waitress
@@ -107,16 +113,6 @@ buildPythonPackage (finalAttrs: {
 
   enabledTestPaths = [
     "./test_devpi_server"
-  ];
-
-  disabledTestPaths = [
-    "test_devpi_server/test_nginx_replica.py"
-    "test_devpi_server/test_streaming_nginx.py"
-    "test_devpi_server/test_streaming_replica_nginx.py"
-  ];
-
-  disabledTests = [
-    "test_fetch_later_deleted" # incompatible with newer pytest
   ];
 
   __darwinAllowLocalNetworking = true;
