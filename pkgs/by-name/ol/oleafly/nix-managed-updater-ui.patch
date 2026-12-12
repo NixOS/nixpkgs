@@ -1,0 +1,240 @@
+--- a/src/components/layout/ChangelogDialog.tsx
++++ b/src/components/layout/ChangelogDialog.tsx
+@@ -10,6 +10,7 @@
+ import { compareVersions, tauriReleasePageFetcher, useReleaseHistory } from "@/lib/release-history";
+ import { appVersion } from "@/lib/tauri";
+ import { openUpdateWindow } from "@/lib/updater";
++import { NIX_UPDATE_LABEL, updatesManagedByNix } from "@/lib/distribution-updates";
+ 
+ export function ChangelogView({
+   titleId,
+@@ -65,7 +66,7 @@
+         {behind && (
+           <Button size="sm" onClick={onUpdate} className="shrink-0">
+             <Download aria-hidden="true" className="size-3.5" />
+-            {t(($) => $.shell.updateChecker.updateNow)}
++            {updatesManagedByNix() ? NIX_UPDATE_LABEL : t(($) => $.shell.updateChecker.updateNow)}
+           </Button>
+         )}
+         <button
+--- a/src/components/layout/UpdateChecker.tsx
++++ b/src/components/layout/UpdateChecker.tsx
+@@ -7,6 +7,7 @@
+ import { Button } from "@/components/ui/button";
+ import { Markdown } from "@/components/ui/markdown";
+ import { installUpdate, runUpdateCheck } from "@/lib/updater";
++import { NIX_UPDATE_MESSAGE, updatesManagedByNix } from "@/lib/distribution-updates";
+ import { logError } from "@/lib/log";
+ import { useUpdatesStore } from "@/store/updates";
+ import { Progress } from "@/components/ui/progress";
+@@ -52,6 +53,10 @@
+     }
+   };
+ 
++  if (updatesManagedByNix()) {
++    return <p className={cn("text-xs text-muted-foreground", className)}>{NIX_UPDATE_MESSAGE}</p>;
++  }
++
+   if (!supported) {
+     return (
+       <p className={cn("text-xs text-muted-foreground", className)}>
+--- a/src/components/layout/UpdateChecker.test.tsx
++++ b/src/components/layout/UpdateChecker.test.tsx
+@@ -36,6 +36,18 @@
+ });
+ 
+ describe("UpdateChecker", () => {
++  it("shows Nix update guidance instead of vendor controls", () => {
++    vi.stubEnv("VITE_OLEAFLY_NIX_MANAGED_UPDATES", "1");
++    try {
++      render(<UpdateChecker />);
++      expect(screen.getByText(/Update Oleafly through Nix/)).toBeInTheDocument();
++      expect(screen.queryByRole("button")).not.toBeInTheDocument();
++      expect(mocks.runUpdateCheck).not.toHaveBeenCalled();
++    } finally {
++      vi.unstubAllEnvs();
++    }
++  });
++
+   it("says nothing can be checked outside the desktop app", () => {
+     mocks.isTauri.mockReturnValue(false);
+     render(<UpdateChecker />);
+--- a/src/components/layout/UpdateWindow.tsx
++++ b/src/components/layout/UpdateWindow.tsx
+@@ -6,6 +6,8 @@
+ import { UpdateDialog, type UpdatePhase } from "@/components/layout/UpdateDialog";
+ import { loadReleaseNotesRenderer, openableReleaseLink } from "@/components/layout/ReleaseNotes";
+ import { findUpdate, installUpdate } from "@/lib/updater";
++import { NIX_UPDATE_LABEL, NIX_UPDATE_MESSAGE, updatesManagedByNix } from "@/lib/distribution-updates";
++import { Button } from "@/components/ui/button";
+ import { tauriReleasePageFetcher, useReleaseHistory } from "@/lib/release-history";
+ import { decodeAppError, describeError } from "@/lib/app-error";
+ import { logError } from "@/lib/log";
+@@ -24,6 +26,21 @@
+ // (from the menu) keeps the window open to report "up to date"; the automatic
+ // path closes silently when there is nothing to install.
+ export function UpdateWindow() {
++  if (updatesManagedByNix()) {
++    return (
++      <section className="grid h-screen place-content-center gap-4 rounded-xl bg-popover p-8 text-center text-popover-foreground">
++        <h1 className="text-lg font-semibold">{NIX_UPDATE_LABEL}</h1>
++        <p>{NIX_UPDATE_MESSAGE}</p>
++        <Button className="justify-self-center" onClick={() => void getCurrentWindow().close()}>
++          {i18n.t(($) => $.common.actions.close)}
++        </Button>
++      </section>
++    );
++  }
++  return <VendorUpdateWindow />;
++}
++
++function VendorUpdateWindow() {
+   const manual = new URLSearchParams(window.location.search).get("manual") === "1";
+   const [phase, setPhase] = useState<UpdatePhase>("checking");
+   const [update, setUpdate] = useState<Update | null>(null);
+--- a/src/components/layout/UpdateWindow.test.tsx
++++ b/src/components/layout/UpdateWindow.test.tsx
+@@ -33,6 +33,21 @@
+ });
+ afterEach(() => { cleanup(); window.history.replaceState({}, "", "/"); });
+ 
++it("shows Nix update guidance in the manual window without invoking the updater", () => {
++  vi.stubEnv("VITE_OLEAFLY_NIX_MANAGED_UPDATES", "1");
++  try {
++    render(<UpdateWindow />);
++    expect(screen.getByText(/Update Oleafly through Nix/)).toBeInTheDocument();
++    expect(screen.queryByRole("button", { name: enShell.updateChecker.updateNow })).not.toBeInTheDocument();
++    expect(mocks.invoke).not.toHaveBeenCalled();
++    expect(mocks.findUpdate).not.toHaveBeenCalled();
++    fireEvent.click(screen.getByRole("button", { name: enCommon.actions.close }));
++    expect(mocks.close).toHaveBeenCalledOnce();
++  } finally {
++    vi.unstubAllEnvs();
++  }
++});
++
+ it("keeps installation single-flight and restores close controls after failure", async () => {
+   let fail!: (error: Error) => void;
+   let progress!: (percent: number) => void;
+--- a/src/features/collab/sharing/CollabPane.tsx
++++ b/src/features/collab/sharing/CollabPane.tsx
+@@ -57,6 +57,7 @@
+ import { logError } from "@/lib/log";
+ import { requestRestart } from "@/lib/quit-flush";
+ import { openUpdateWindow } from "@/lib/updater";
++import { NIX_UPDATE_LABEL, updatesManagedByNix } from "@/lib/distribution-updates";
+ import { useNow } from "@/hooks/use-now";
+ import { useSidebarViewMemory } from "@/hooks/use-sidebar-view-memory";
+ import { useFilesStore } from "@/store/files";
+@@ -469,7 +470,7 @@
+           ) : null}
+           {entry.kind === "clientTooOld" ? (
+             <Button type="button" variant="ghost" size="sm" className="h-6 px-1.5 text-xs" onClick={checkForUpdates}>
+-              {t(($) => $.shell.updateChecker.check)}
++              {updatesManagedByNix() ? NIX_UPDATE_LABEL : t(($) => $.shell.updateChecker.check)}
+             </Button>
+           ) : null}
+           {entry.kind === "serverChanged" ? (
+@@ -593,7 +594,7 @@
+         <p className="text-muted-foreground">{t(($) => $.collab.activity.clientTooOld, { server })}</p>
+         <PopoverClose asChild>
+           <Button type="button" variant="outline" size="sm" className={button} onClick={checkForUpdates}>
+-            {t(($) => $.shell.updateChecker.check)}
++            {updatesManagedByNix() ? NIX_UPDATE_LABEL : t(($) => $.shell.updateChecker.check)}
+           </Button>
+         </PopoverClose>
+       </>
+--- a/src/lib/distribution-updates.ts
++++ b/src/lib/distribution-updates.ts
+@@ -0,0 +1,6 @@
++export const NIX_UPDATE_MESSAGE = "Update Oleafly through Nix using your usual system, profile, or flake update workflow.";
++export const NIX_UPDATE_LABEL = "Update through Nix";
++
++export function updatesManagedByNix(): boolean {
++  return import.meta.env.VITE_OLEAFLY_NIX_MANAGED_UPDATES === "1";
++}
+--- a/src/lib/updater.ts
++++ b/src/lib/updater.ts
+@@ -5,6 +5,8 @@
+ import { logError } from "@/lib/log";
+ import { useUpdatesStore } from "@/store/updates";
+ 
++import { NIX_UPDATE_MESSAGE, updatesManagedByNix } from "@/lib/distribution-updates";
++
+ const UPDATE_WINDOW_LABEL = "update";
+ 
+ // Talks to the GitHub Releases `latest.json` (configured in tauri.conf.json),
+@@ -24,7 +26,7 @@
+ let checking: Promise<Update | null> | null = null;
+ 
+ export async function findUpdate(): Promise<Update | null> {
+-  if (!isTauri()) return null;
++  if (updatesManagedByNix() || !isTauri()) return null;
+   checking ??= check({ timeout: 15000 }).then((update) => update ?? null).finally(() => { checking = null; });
+   return checking;
+ }
+@@ -33,6 +35,7 @@
+   update: Update,
+   onProgress?: (percent: number) => void,
+ ): Promise<void> {
++  if (updatesManagedByNix()) throw new Error(NIX_UPDATE_MESSAGE);
+   let total = 0;
+   let downloaded = 0;
+   const channel = new Channel<DownloadEvent>();
+@@ -60,6 +63,7 @@
+ }
+ 
+ export async function runUpdateCheck({ rethrow = false }: { rethrow?: boolean } = {}): Promise<Update | null> {
++  if (updatesManagedByNix()) return null;
+   inFlight ??= (async () => {
+     const store = useUpdatesStore.getState();
+     try {
+@@ -82,7 +86,7 @@
+ }
+ 
+ export async function openUpdateWindow(opts: { manual?: boolean } = {}): Promise<void> {
+-  if (!isTauri()) return;
++  if (!isTauri() || (updatesManagedByNix() && !opts.manual)) return;
+   const existing = await WebviewWindow.getByLabel(UPDATE_WINDOW_LABEL);
+   if (existing) {
+     await existing.setFocus();
+@@ -107,7 +111,7 @@
+ }
+ 
+ export function checkForUpdatesOnStartup(): void {
+-  if (import.meta.env.DEV || import.meta.env.VITE_E2E_HOOKS === "1") return;
++  if (updatesManagedByNix() || import.meta.env.DEV || import.meta.env.VITE_E2E_HOOKS === "1") return;
+   void (async () => {
+     const update = await runUpdateCheck();
+     if (update) await openUpdateWindow();
+--- a/src/lib/updater.test.ts
++++ b/src/lib/updater.test.ts
+@@ -300,6 +300,28 @@
+   });
+ });
+ 
++describe("Nix-managed updates", () => {
++  it("never calls the vendor plugin or updater IPC, even after a manual check", async () => {
++    vi.stubEnv("VITE_OLEAFLY_NIX_MANAGED_UPDATES", "1");
++    vi.stubEnv("VITE_E2E_HOOKS", "0");
++    vi.stubEnv("DEV", false);
++    try {
++      checkForUpdatesOnStartup();
++      expect(await findUpdate()).toBeNull();
++      expect(await runUpdateCheck({ rethrow: true })).toBeNull();
++      await expect(installUpdate({ rid: 5 } as Update)).rejects.toThrow("through Nix");
++      await openUpdateWindow();
++      expect(WebviewWindow).not.toHaveBeenCalled();
++      await openUpdateWindow({ manual: true });
++      expect(WebviewWindow).toHaveBeenCalledOnce();
++      expect(check).not.toHaveBeenCalled();
++      expect(invoke).not.toHaveBeenCalled();
++    } finally {
++      vi.unstubAllEnvs();
++    }
++  });
++});
++
+ describe("checkForUpdatesOnStartup", () => {
+   it("opens the update window when a release build finds an update", async () => {
+     vi.stubEnv("DEV", false);
