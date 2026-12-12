@@ -25,6 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+  nativeBuildInputs = [
+    perlPackages.perl # Run by configure to check for Mail::DKIM and Net::Server
+  ];
   buildInputs = [ perlPackages.perl ];
   propagatedBuildInputs = with perlPackages; [
     CryptX
