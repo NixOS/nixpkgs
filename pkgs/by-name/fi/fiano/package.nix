@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-00ZSAVEmk2pNjv6fo++gnpIheK8lo4AVWf+ghXappnI=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Go-based tools for modifying UEFI firmware";

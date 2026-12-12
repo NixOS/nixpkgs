@@ -37,7 +37,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/zarf-dev/zarf/src/config.CLIVersion=${finalAttrs.src.tag}"
     "-X"

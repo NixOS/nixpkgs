@@ -31,10 +31,7 @@ buildGoModule (finalAttrs: {
     "cmd/gokapi"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/cli-uploader $out/bin/gokapi-cli

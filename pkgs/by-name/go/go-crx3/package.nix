@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-00NpGn0moeDhP8oP7hueRyVnB1enS8iN2fTDfTckIqY=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags = [
     # requires network access

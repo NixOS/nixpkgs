@@ -21,7 +21,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.toolVersion=${tag}"
     "-X main.builtBy=nixpkgs"
   ];

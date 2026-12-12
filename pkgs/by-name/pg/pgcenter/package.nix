@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd" ];
 
   ldflags = [
-    "-w"
     "-s"
     "-X main.gitTag=${finalAttrs.src.rev}"
     "-X main.gitCommit=${finalAttrs.src.rev}"

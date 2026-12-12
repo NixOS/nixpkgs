@@ -20,10 +20,7 @@ buildGoModule {
 
   propagatedBuildInputs = [ libpcap ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Parse and display HTTP traffic from network device or pcap file";

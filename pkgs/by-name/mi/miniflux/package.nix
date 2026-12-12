@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X miniflux.app/v2/internal/version.Version=${finalAttrs.version}"
   ];
 

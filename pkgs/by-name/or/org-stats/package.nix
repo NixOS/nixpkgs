@@ -33,10 +33,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     $out/bin/org-stats man > org-stats.1

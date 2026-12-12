@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/corneliusweig/rakkess/internal/version.version=v${finalAttrs.version}"
   ];
 

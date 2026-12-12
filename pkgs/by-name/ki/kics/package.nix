@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/Checkmarx/kics/v2/internal/constants.SCMCommit=${finalAttrs.version}"
     "-X=github.com/Checkmarx/kics/v2/internal/constants.Version=${finalAttrs.version}"
   ];

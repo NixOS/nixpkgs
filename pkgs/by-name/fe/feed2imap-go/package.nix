@@ -17,7 +17,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/Necoro/feed2imap-go/pkg/version.version=${finalAttrs.version}"
     "-X github.com/Necoro/feed2imap-go/pkg/version.commit=nixpkgs"
   ];

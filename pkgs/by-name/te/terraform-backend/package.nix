@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/nimbolus/terraform-backend/pkg/version.Version=v${finalAttrs.version}"
   ];
 

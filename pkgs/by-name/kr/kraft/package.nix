@@ -43,7 +43,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X kraftkit.sh/internal/cli/kraft.sentryDsn="
     "-X kraftkit.sh/internal/version.buildTime=1970-01-01T00:00:00Z"
     "-X kraftkit.sh/internal/version.commit=nixpkgs"

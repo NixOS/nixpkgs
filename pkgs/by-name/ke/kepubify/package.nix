@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/pgaskin/kepubify/v${lib.versions.major finalAttrs.version}/internal.Version=${finalAttrs.version}"
   ];
 

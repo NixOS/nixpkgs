@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dubeyKartikay/lazyspotify/buildinfo.Version=${finalAttrs.version}"
     "-X github.com/dubeyKartikay/lazyspotify/buildinfo.PackagedDaemonPath=${
       lib.getExe (callPackage ./go-librespot.nix { })

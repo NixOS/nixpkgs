@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
   # Fabric introduced plugin tests that fail in the nix build sandbox.
   doCheck = false;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ installShellFiles ];
 

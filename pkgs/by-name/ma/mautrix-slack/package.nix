@@ -42,7 +42,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "main.Tag=${finalAttrs.tag}"
   ];

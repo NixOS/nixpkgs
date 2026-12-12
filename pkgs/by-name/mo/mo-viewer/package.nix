@@ -84,7 +84,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/k1LoW/mo/version.Revision=v${finalAttrs.version}"
   ];
 

@@ -107,7 +107,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${version}"
     "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
   ];

@@ -19,10 +19,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-bSsdV1GF17THim1MJmLpbeA9gsIvOrDKJdvKirh8XCM=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = true;
 

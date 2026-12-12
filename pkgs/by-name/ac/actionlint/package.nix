@@ -44,7 +44,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/rhysd/actionlint.version=${finalAttrs.version}"
   ];
 

@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
     "main"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/{main,cel-go}

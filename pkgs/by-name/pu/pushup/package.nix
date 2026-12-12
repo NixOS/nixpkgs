@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
   subPackages = ".";
   # Pushup doesn't need CGO so disable it.
   env.CGO_ENABLED = 0;
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   nativeBuildInputs = [ makeWrapper ];
   # The Go compiler is a runtime dependency of Pushup.
   allowGoReference = true;

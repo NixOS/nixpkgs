@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/werf/trdl/client/pkg/trdl.Version=${finalAttrs.src.rev}"
   ];
 

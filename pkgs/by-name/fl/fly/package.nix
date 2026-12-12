@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/concourse/concourse.Version=${finalAttrs.version}"
   ];
 

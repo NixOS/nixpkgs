@@ -24,7 +24,6 @@ buildGoModule rec {
     in
     [
       "-s"
-      "-w"
       "-X ${t}.Version=${version}"
       "-X ${t}.Branch=unknown"
       "-X ${t}.BuildUser=nix@nixpkgs"

@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
     mupdf
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Lightweight, fast and responsive terminal PDF/EPUB viewer with image support";

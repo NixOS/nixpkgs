@@ -119,10 +119,7 @@ let
         # https://github.com/open-telemetry/opentelemetry-collector/blob/main/CONTRIBUTING.md#using-cgo
         env.CGO_ENABLED = 0;
 
-        ldflags = [
-          "-s"
-          "-w"
-        ];
+        ldflags = [ "-s" ];
 
         postInstall = ''
           # Fix binary name

@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/redhat-developer/app-services-cli/internal/build.Version=${finalAttrs.version}"
   ];
 

@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "." ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/robpike/ivy";

@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/open-policy-agent/regal/pkg/version.Version=${finalAttrs.version}"
     "-X github.com/open-policy-agent/regal/pkg/version.Commit=${finalAttrs.version}"
   ];

@@ -16,10 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-RA3+S5Pad+4mNUgcZ2Z0K0FKA3Za5o1ko049GM4yQQ8=";
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   meta = {
     description = "Command supervisor for coordinated Kubernetes pod container termination";
     mainProgram = "kubexit";

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
   vendorHash = null;
 
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/jessfraz/dockfmt/version.VERSION=${finalAttrs.version}"
   ];

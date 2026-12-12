@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = false;
 

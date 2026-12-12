@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/mmdbinspect" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Look up records for one or more IPs/networks in one or more .mmdb databases";

@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/grimoire/" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool to generate datasets of cloud audit logs for common attacks";

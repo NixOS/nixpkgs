@@ -31,7 +31,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/CrunchyData/pg_featureserv/conf.setVersion=${finalAttrs.version}"
   ];
 

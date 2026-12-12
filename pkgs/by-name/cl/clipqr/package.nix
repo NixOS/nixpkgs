@@ -36,10 +36,7 @@ buildGoModule (finalAttrs: {
 
   tags = [ "wayland" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs = [
     libGL

@@ -17,10 +17,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-gFWUxC2pTMx3QVbIkqpCrsA2ZTQpal89pEJv11uCMJ8=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   subPackages = [ "cmd/eigenlayer" ];
 
   passthru.updateScript = nix-update-script { };

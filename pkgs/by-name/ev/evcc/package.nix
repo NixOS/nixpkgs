@@ -70,7 +70,6 @@ buildGo127Module rec {
   ldflags = [
     "-X github.com/evcc-io/evcc/util.Version=${version}"
     "-s"
-    "-w"
   ];
 
   preBuild = ''

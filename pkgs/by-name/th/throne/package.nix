@@ -148,7 +148,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # ldflags and tags are taken from script/build_go.sh
     ldflags = [
-      "-w"
       "-s"
       "-X"
       "internal/godebug.defaultGODEBUG=multipathtcp=0"

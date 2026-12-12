@@ -17,10 +17,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-eeVj0nU+cs1cZNVvwu4LgtQkpddtyYAYS91ANHyOjcY=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preCheck = ''
     # Test fails with invalid memory address or nil pointer dereference

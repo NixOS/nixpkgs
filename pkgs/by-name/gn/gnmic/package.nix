@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/openconfig/gnmic/pkg/version.Version=${finalAttrs.version}"
     "-X"

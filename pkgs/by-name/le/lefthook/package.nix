@@ -21,10 +21,7 @@ buildGo127Module (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = false;
 

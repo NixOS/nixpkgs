@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   excludedPackages = [ "bench" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://nsq.io/";

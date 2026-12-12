@@ -36,7 +36,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/hashicorp/vault/sdk/version.GitCommit=${finalAttrs.src.rev}"
     "-X github.com/hashicorp/vault/sdk/version.Version=${finalAttrs.version}"
     "-X github.com/hashicorp/vault/sdk/version.VersionPrerelease="

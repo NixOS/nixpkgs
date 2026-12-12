@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/davrodpin/mole/cmd.version=${finalAttrs.version}"
   ];
 

@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/zyedidia/knit/info.Version=${finalAttrs.version}"
   ];
 

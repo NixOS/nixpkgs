@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   buildInputs = [ libpcap ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Merge multiple pcap files together, gracefully";

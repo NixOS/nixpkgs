@@ -21,7 +21,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/p4gefau1t/trojan-go/constant.Version=v${version}"
     "-X github.com/p4gefau1t/trojan-go/constant.Commit=v${version}"
   ];

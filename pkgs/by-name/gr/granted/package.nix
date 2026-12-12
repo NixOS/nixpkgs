@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/fwdcloudsec/granted/internal/build.Version=v${finalAttrs.version}"
     "-X github.com/fwdcloudsec/granted/internal/build.Commit=${finalAttrs.src.rev}"
     "-X github.com/fwdcloudsec/granted/internal/build.Date=1970-01-01-00:00:01"

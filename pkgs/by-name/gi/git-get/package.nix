@@ -40,7 +40,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X ${config-module}.version=v${finalAttrs.version}"
   ];
 

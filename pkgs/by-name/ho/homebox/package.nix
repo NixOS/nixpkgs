@@ -74,7 +74,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-extldflags=-static"
     "-X main.version=${src.tag}"
     "-X main.commit=${src.tag}"

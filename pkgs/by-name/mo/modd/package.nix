@@ -17,10 +17,7 @@ buildGoModule {
 
   vendorHash = "sha256-O+hJRMSwV/9NHxbaLjloCWnfPugfRYaXNve098wjbqQ=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Flexible developer tool that runs processes and responds to filesystem changes";

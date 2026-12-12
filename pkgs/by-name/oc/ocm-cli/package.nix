@@ -36,7 +36,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/open-component-model/ocm/pkg/version.version=${finalAttrs.version}"
   ];
 

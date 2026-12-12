@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/app" ];
   ldflags = [
     "-s"
-    "-w"
     "-X main.appVersion=${finalAttrs.version}"
     "-X main.commit=${finalAttrs.version}"
     "-X main.buildDate=1970-01-01T00:00:00Z"

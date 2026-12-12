@@ -19,10 +19,7 @@ buildGoModule rec {
 
   modRoot = "server";
   subPackages = [ "cmd" ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ makeWrapper ];
 

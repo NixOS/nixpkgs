@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/folbricht/routedns.BuildVersion=v${finalAttrs.version}"
   ];
 

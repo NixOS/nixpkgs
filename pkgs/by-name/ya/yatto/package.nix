@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-XpS/iQWALoPBncVneCQfLY+oJqTlr6xrYTqsNnnAANc=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeCheckInputs = [
     gitMinimal

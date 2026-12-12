@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/yusukebe/gh-markdown-preview/cmd.Version=${finalAttrs.version}"
   ];
 

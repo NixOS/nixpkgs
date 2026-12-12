@@ -57,7 +57,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/flohoss/gocron/internal/buildinfo.Version=${finalAttrs.version}"
   ];
 

@@ -21,10 +21,7 @@ buildGoModule rec {
     "./cnitool"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Container Network Interface - networking for Linux containers";

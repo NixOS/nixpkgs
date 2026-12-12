@@ -304,10 +304,7 @@ stdenv.mkDerivation (
 
           subPackages = [ "." ];
 
-          ldflags = [
-            "-s"
-            "-w"
-          ];
+          ldflags = [ "-s" ];
 
           meta = finalAttrs.meta // {
             description = "Netdata Model Context Protocol (MCP) Integration";
@@ -328,7 +325,6 @@ stdenv.mkDerivation (
 
           ldflags = [
             "-s"
-            "-w"
             "-X main.version=${finalAttrs.version}"
           ];
 

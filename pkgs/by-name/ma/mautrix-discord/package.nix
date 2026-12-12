@@ -21,10 +21,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-mCOnIKFt0sEB/vR94j8oo2feIsRcpQ4w9rEchR6lLG8=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs = [ olm ];
 

@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
         'var version = "${finalAttrs.version}"'
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ makeWrapper ];
 

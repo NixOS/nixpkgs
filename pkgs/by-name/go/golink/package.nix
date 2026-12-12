@@ -25,10 +25,7 @@ buildGoModule {
     '';
   };
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.updateScript = unstableGitUpdater { };
 

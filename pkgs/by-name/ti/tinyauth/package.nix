@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/tinyauthapp/tinyauth/internal/model.Version=v${finalAttrs.version}"
     "-X github.com/tinyauthapp/tinyauth/internal/model.CommitHash=${finalAttrs.src.rev}"
   ];

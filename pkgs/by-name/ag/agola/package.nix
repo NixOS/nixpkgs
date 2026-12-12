@@ -23,7 +23,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X agola.io/agola/cmd.Version=${version}"
   ];
 

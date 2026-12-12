@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = "0";
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/pgplex/pgschema/cmd.GitCommit=${finalAttrs.src.rev}"
     "-X"

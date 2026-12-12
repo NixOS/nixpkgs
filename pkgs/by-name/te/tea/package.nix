@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X gitea.dev/tea/modules/version.Version=${finalAttrs.version}"
     "-X gitea.dev/tea/modules/version.Tags=nixpkgs"
     "-X gitea.dev/tea/modules/version.SDK=1.2.0"

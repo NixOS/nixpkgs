@@ -41,7 +41,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/argoproj/argo-workflows/v4.buildDate=unknown"
     "-X github.com/argoproj/argo-workflows/v4.gitCommit=${finalAttrs.src.rev}"
     "-X github.com/argoproj/argo-workflows/v4.gitTag=${finalAttrs.src.rev}"

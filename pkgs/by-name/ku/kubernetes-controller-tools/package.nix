@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X sigs.k8s.io/controller-tools/pkg/version.version=v${finalAttrs.version}"
   ];
 

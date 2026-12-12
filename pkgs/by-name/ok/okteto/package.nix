@@ -39,7 +39,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/okteto/okteto/pkg/config.VersionString=${finalAttrs.version}"
   ];
 

@@ -32,7 +32,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/spiffe/spire/pkg/common/version.gittag=${finalAttrs.version}"
   ];
 

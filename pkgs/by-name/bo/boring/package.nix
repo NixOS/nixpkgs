@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/alebeck/boring/internal/buildinfo.Version=${finalAttrs.version}"
     "-X github.com/alebeck/boring/internal/buildinfo.Commit=${
       builtins.substring 0 5 finalAttrs.src.rev

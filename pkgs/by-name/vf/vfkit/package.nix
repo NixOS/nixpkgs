@@ -27,7 +27,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/crc-org/vfkit/pkg/cmdline.gitVersion=${src.rev}"
   ];
 

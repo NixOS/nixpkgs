@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/jaxxstorm/proxyt/cmd.Version=${finalAttrs.version}"
   ];
 

@@ -59,7 +59,6 @@ buildGo127Module (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${t}.Version=${versionToTimestamp finalAttrs.version}"
       "-X ${t}.ReleaseTag=RELEASE.${finalAttrs.version}"
       "-X ${t}.CommitID=${finalAttrs.src.rev}"

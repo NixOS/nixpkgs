@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/kyverno/kyverno/pkg/version.BuildVersion=v${finalAttrs.version}"
     "-X github.com/kyverno/kyverno/pkg/version.BuildHash=${finalAttrs.version}"
     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
