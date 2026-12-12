@@ -42,13 +42,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "clockenstein";
-  version = "2.0.6";
+  version = "2.0.8";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "clockenstein";
     tag = finalAttrs.version;
-    hash = "sha256-0GVIWLWZvE5w/HMAdYpkt0/lcUig61DwffvbySvvOgQ=";
+    hash = "sha256-9mW6LvmD+V9GVdSnOaKYVT3tu6Fq+/MOR992lEUR0WQ=";
   };
 
   strictDeps = true;
