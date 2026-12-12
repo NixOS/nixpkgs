@@ -3511,6 +3511,8 @@ self: super: with self; {
 
   colcon-pkg-config = callPackage ../development/python-modules/colcon-pkg-config { };
 
+  colcon-powershell = callPackage ../development/python-modules/colcon-powershell { };
+
   colcon-python-setup-py = callPackage ../development/python-modules/colcon-python-setup-py { };
 
   colcon-recursive-crawl = callPackage ../development/python-modules/colcon-recursive-crawl { };
