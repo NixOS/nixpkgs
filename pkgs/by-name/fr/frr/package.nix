@@ -17,9 +17,11 @@
   which,
 
   # runtime
+  bashNonInteractive,
   c-ares,
   json_c,
   libcap,
+  libxcrypt,
   elfutils,
   libunwind,
   libyang,
@@ -107,6 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
   # compilation errors.
   env.CXXFLAGS = "-std=gnu++23";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -122,9 +127,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of frr, frrinit.sh and others
     c-ares
     json_c
     libunwind
+    libxcrypt # Otherwise configure falls back to DES_crypt from OpenSSL
     libyang
     openssl
     pam
