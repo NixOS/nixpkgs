@@ -22,7 +22,14 @@ buildGo127Module (finalAttrs: {
     hash = "sha256-IWe/MJ1msbb9E2N2afHGif9B1FS5eH6GfWeJ4RRVtEQ=";
   };
 
-  vendorHash = "sha256-oaPXv/GEJqnAza6+wZAXwQ02Qh/LhkzEAA7Bj9BRhig=";
+  vendorHash = "sha256-VLp2ojMM+hHAi7oh/+3gUdfiRh+qE9yLl+5ArD7Vcjs=";
+
+  overrideModAttrs = {
+    postBuild = ''
+      substituteInPlace vendor/github.com/muesli/mango/mango.go \
+        --replace-fail "time.Now()" "time.Date(1970, 1, 1, 0, 0, 0, 0, time.UTC)"
+    '';
+  };
 
   ldflags = [
     "-s"
