@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   curl,
   gperf,
   libiconv,
@@ -18,9 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./gcc15.patch ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ gperf ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of hxcite-mkbib
     curl
     libiconv
   ];
