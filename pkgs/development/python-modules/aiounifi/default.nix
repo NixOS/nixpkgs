@@ -34,6 +34,12 @@ buildPythonPackage (finalAttrs: {
     substituteInPlace pyproject.toml \
       --replace-fail "setuptools==84.2.1" "setuptools" \
       --replace-fail "wheel==0.48.0" "wheel"
+
+    # Bind the test server to a free port so concurrent builds do not collide
+    substituteInPlace tests/test_controller.py \
+      --replace-fail "await aiohttp_server(app, port=8443, ssl=ssl_context)" "server = await aiohttp_server(app, ssl=ssl_context)" \
+      --replace-fail 'ClientSession(), "0.0.0.0", username="user", password="pass", ssl_context=False' \
+        'ClientSession(), "0.0.0.0", username="user", password="pass", port=server.port, ssl_context=False'
   '';
 
   build-system = [ setuptools ];
