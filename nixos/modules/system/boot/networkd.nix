@@ -1171,6 +1171,7 @@ let
           "IPv4ProxyARP"
           "IPv4ProxyARPPrivateVLAN"
           "IPv6ProxyNDP"
+          "ProxyNeighbor"
           "IPv6ProxyNDPAddress"
           "IPv6SendRA"
           "DHCPPrefixDelegation"
