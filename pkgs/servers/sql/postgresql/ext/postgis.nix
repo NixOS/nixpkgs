@@ -6,6 +6,7 @@
   fetchFromGitHub,
   gdalMinimal,
   geos,
+  gmp,
   jitSupport,
   json_c,
   lib,
@@ -14,7 +15,6 @@
   libxml2,
   libxslt,
   llvm,
-  pcre2,
   perl,
   pkg-config,
   postgresql,
@@ -35,7 +35,7 @@ let
 in
 postgresqlBuildExtension (finalAttrs: {
   pname = "postgis";
-  version = "3.6.4";
+  version = "3.7.0";
 
   outputs = [
     "out"
@@ -46,16 +46,16 @@ postgresqlBuildExtension (finalAttrs: {
     owner = "postgis";
     repo = "postgis";
     tag = finalAttrs.version;
-    hash = "sha256-ZRBrZ23s0w3noFU6L3Ke9G/Z8d7xGGg3qo/2GPDpbK4=";
+    hash = "sha256-38bL4TdzciqOtwCH3Lbxuz9ZTb6qEmLBrDXujgJ/A5s=";
   };
 
   buildInputs = [
     geos
+    gmp
     proj
     gdal
     json_c
     protobufc
-    pcre2.dev
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin libiconv
   ++ lib.optional withSfcgal sfcgal;
