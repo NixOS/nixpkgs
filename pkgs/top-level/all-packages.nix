@@ -5810,7 +5810,6 @@ with pkgs;
 
   inherit (callPackages ../by-name/li/libressl { })
     # When you remove a version here, add a notice in aliases.nix.
-    libressl_4_3
     libressl_4_4
     ;
 
