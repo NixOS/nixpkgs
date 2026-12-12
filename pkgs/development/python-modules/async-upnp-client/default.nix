@@ -40,6 +40,8 @@ buildPythonPackage rec {
     voluptuous
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-aiohttp
