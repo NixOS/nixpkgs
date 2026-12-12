@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pari,
   perl,
 }:
@@ -15,9 +16,14 @@ stdenv.mkDerivation rec {
     hash = "sha256-Zav0CBYF2Rua780Nit0WGMeZvRH9ckB4DNBkLuwYnm0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
+    bashNonInteractive # Shebang of gp2c-run
     pari
-    perl
   ];
 
   configureFlags = [
