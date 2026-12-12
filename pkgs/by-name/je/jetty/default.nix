@@ -52,7 +52,7 @@ let
 in
 {
   jetty_12 = generic {
-    version = "12.1.14";
-    hash = "sha256-8mm3uYaRpIZH5UylvOnRBCwOtfEqCIeHmXT0GPcLqiM=";
+    version = "12.1.16";
+    hash = "sha256-5F2S8/3mnp8ElkHF0mhKeAv9vH9ngoArQl0SwaPhYDc=";
   };
 }
