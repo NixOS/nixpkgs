@@ -8,52 +8,53 @@
   libxext,
   python3,
   imagemagick,
-  gcc-arm-embedded,
   pkg-config,
   python3Packages,
   makeDesktopItem,
   copyDesktopItems,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "numworks-epsilon";
-  version = "23.2.3";
+  version = "26.1.0";
 
   src = fetchFromGitHub {
     owner = "numworks";
     repo = "epsilon";
-    rev = version;
-    hash = "sha256-w9ddcULE1MrGnYcXA0qOg1elQv/eBhcXqhMSjWT3Bkk=";
+    rev = "c2c8d18d1c656ae2b8c058a0ff75dd61c1c201cf";
+    hash = "sha256-bJZi1GG31mfd0NUp+ERth/gAi/qSCNrTU7xsXdufUKA=";
   };
 
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
+    python3
+    python3Packages.lz4
+    freetype
+    imagemagick
   ];
 
   buildInputs = [
     libpng
     libjpeg
-    freetype
     libxext
-    python3
-    imagemagick
-    gcc-arm-embedded
-    python3Packages.lz4
   ];
 
   makeFlags = [
     "PLATFORM=simulator"
+    "epsilon.bin"
   ];
+
+  enableParallelBuilding = true;
 
   installPhase = ''
     runHook preInstall
 
     mkdir -p $out/bin
-    cp ./output/release/simulator/linux/epsilon.bin $out/bin/epsilon
+    cp ./epsilon/output/release/linux/epsilon.bin $out/bin/epsilon
 
     # Build the logo
-    assets="$src/ion/src/simulator/assets"
+    assets="$src/shared/ion/src/simulator/assets"
     logo_dir="$out/share/icons/hicolor/scalable/apps"
     logo="$logo_dir/numworks.svg"
     mkdir -p "$logo_dir"
@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
     grep '<svg' "$assets/logo.svg" > "$logo"
 
     # Insert path from logo mask and change color
-    grep path "$assets/icon_mask.svg" | sed 's/fill="[^"]*"/fill="#edb14b"/' >> "$logo"
+    grep path "$assets/icon_mask.svg" | sed 's/fill="[^"]*"/fill="#ffb734"/' >> "$logo"
 
     # Add remainder of logo
     grep -v '<svg' "$assets/logo.svg" >> "$logo"
@@ -87,8 +88,12 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Simulator for Epsilon, a High-performance graphing calculator operating system";
     homepage = "https://numworks.com/";
-    license = lib.licenses.cc-by-nc-sa-40;
-    maintainers = with lib.maintainers; [ erikbackman ];
+    license = lib.licenses.unfree;
+    maintainers = with lib.maintainers; [
+      erikbackman
+      nyan
+    ];
     platforms = [ "x86_64-linux" ];
+    mainProgram = "epsilon";
   };
 }
