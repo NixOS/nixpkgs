@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.1.9";
 
   __structuredAttrs = true;
-  __strictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Snaipe";
