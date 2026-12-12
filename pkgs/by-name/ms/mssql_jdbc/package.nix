@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation rec {
   pname = "mssql-jdbc";
-  version = "13.6.2";
+  version = "13.6.3";
 
   src = fetchurl {
     url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${version}/mssql-jdbc-${version}.jre8.jar";
-    sha256 = "sha256-hOLrcTeK8muu5FfLPHXxLSJ4x2mOqX8ELgzDUX4jQOs=";
+    sha256 = "sha256-dDQq3sfuUhOCEapcOCmYplNBYe3HtDP0QtmxO4RpJZs=";
   };
 
   dontUnpack = true;
