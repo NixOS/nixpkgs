@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     "CFLAGS=-D_FORTIFY_SOURCE=0"
   ];
 
+  allowBinaryBlobPaths = [ "gettext-tools/m4/csharpexec-test.exe" ];
+
   postPatch = ''
     # Older versions of gettext come with a copy of `extern-inline.m4` that is not compatible with clang 18.
     # When a project uses gettext + autoreconfPhase, autoreconfPhase will invoke `autopoint -f`, which will

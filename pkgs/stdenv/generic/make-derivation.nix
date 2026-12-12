@@ -961,7 +961,19 @@ let
 
     let
       env' =
-        if attrs ? meta.mainProgram then env // { NIX_MAIN_PROGRAM = attrs.meta.mainProgram; } else env;
+        let
+          dontRemoveBinaryBlobs =
+            attrs ? meta.sourceProvenance
+            && (
+              (elem lib.sourceTypes.binaryBytecode meta.sourceProvenance)
+              || (elem lib.sourceTypes.binaryNativeCode meta.sourceProvenance)
+            );
+        in
+        env
+        // {
+          ${if attrs ? meta.mainProgram then "NIX_MAIN_PROGRAM" else null} = attrs.meta.mainProgram;
+          ${if dontRemoveBinaryBlobs then "dontRemoveBinaryBlobs" else null} = true;
+        };
 
       derivationArg = makeDerivationArgument (
         removeAttrs attrs argumentAttrsToRemove

@@ -63,6 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
     passthru.isReleaseTarball = true;
   };
 
+  allowBinaryBlobPaths = [
+    "src/llvm-project/*/test"
+    "src/llvm-project/*/unittests"
+    "vendor"
+  ];
+
   __darwinAllowLocalNetworking = true;
 
   # rustc complains about modified source files otherwise
