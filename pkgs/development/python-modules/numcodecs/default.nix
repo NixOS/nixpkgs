@@ -50,12 +50,14 @@ buildPythonPackage rec {
     typing-extensions
   ];
 
-  optional-dependencies = {
-    crc32c = [ crc32c ];
-    google_crc32c = [ google-crc32c ];
-    msgpack = [ msgpack ];
-    pcodec = [ pcodec ];
-    # zfpy = [ zfpy ];
+  passthru = {
+    optional-dependencies = {
+      crc32c = [ crc32c ];
+      google_crc32c = [ google-crc32c ];
+      msgpack = [ msgpack ];
+      pcodec = [ pcodec ];
+      # zfpy = [ zfpy ];
+    };
   };
 
   preBuild = lib.optionalString (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) ''
@@ -68,7 +70,7 @@ buildPythonPackage rec {
     pyzstd
     zstd
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues passthru.optional-dependencies;
 
   disabledTestPaths = [
     # https://github.com/zarr-developers/numcodecs/issues/815
