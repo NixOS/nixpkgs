@@ -15,11 +15,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tixati";
-  version = "3.44";
+  version = "3.45";
 
   src = fetchurl {
     url = "https://download.tixati.com/tixati-${finalAttrs.version}-1.x86_64.manualinstall.tar.gz";
-    hash = "sha256-OwYAGaSOt6m3vQFGCszrxAeeGjEF6nfsZszXvJX4kR8=";
+    hash = "sha256-+qM3J6E9UW679Vfvl3jzrrCdtH1Dh+brA5gNGvmILQM=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
