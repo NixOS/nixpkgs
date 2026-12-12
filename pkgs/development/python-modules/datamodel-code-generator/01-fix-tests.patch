@@ -1,0 +1,87 @@
+diff --git a/tests/test_resolver.py b/tests/test_resolver.py
+index 2ed3ab7..adae63f 100644
+--- a/tests/test_resolver.py
++++ b/tests/test_resolver.py
+@@ -320,7 +320,7 @@ def test_model_resolver_pickles_are_compatible_across_the_resolver_state_rename(
+             [sys.executable, str(MODEL_RESOLVER_PICKLE_HELPER), direction, str(pickle_path)],
+             check=True,
+             capture_output=True,
+-            env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)},
++            env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).parent.parent)}"},
+             text=True,
+         )
+         outputs.append(result.stdout)
+diff --git a/tests/main/test_main_watch.py b/tests/main/test_main_watch.py
+index 350eaf8..c8090a9 100644
+--- a/tests/main/test_main_watch.py
++++ b/tests/main/test_main_watch.py
+@@ -2829,7 +2829,7 @@ def test_regular_generation_does_not_load_watch_dependency_collector(tmp_path: P
+         WATCH_DATA_PATH.parent / "python/custom_formatters/reloadable_watch.py",
+         formatter_directory / "normal_formatter.py",
+     )
+-    environment = {**os.environ, "PYTHONPATH": f"{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
++    environment = {**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
+     formatter_script = """\
+ import sys
+ from datamodel_code_generator.format import CodeFormatter, Formatter, PythonVersionMin
+diff --git a/tests/main/test_inflect_isolation.py b/tests/main/test_inflect_isolation.py
+index 9739cb3..a369fcb 100644
+--- a/tests/main/test_inflect_isolation.py
++++ b/tests/main/test_inflect_isolation.py
+@@ -66,7 +66,7 @@ def test_inflect_independent_callers_preserve_checks_and_names(
+         capture_output=True,
+         text=True,
+         cwd=root,
+-        env={**os.environ, **CHILD_COVERAGE_ENV, "PYTHONPATH": str(root / "src")},
++        env={**os.environ, **CHILD_COVERAGE_ENV, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(root / 'src')}"},
+         timeout=60,
+     )
+     assert_output(result.stdout)
+diff --git a/tests/main/jsonschema/test_main_jsonschema.py b/tests/main/jsonschema/test_main_jsonschema.py
+index 58403340..ef1bd6bd 100644
+--- a/tests/main/jsonschema/test_main_jsonschema.py
++++ b/tests/main/jsonschema/test_main_jsonschema.py
+@@ -33616,7 +33616,7 @@ def test_main_nesting_within_recursion_limit(
+         check=True,
+         capture_output=True,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
+         text=True,
+         timeout=120,
+     )
+@@ -33652,7 +33652,7 @@ def test_main_name_allof_union_members_after_branches_of_a_root_in_a_fresh_proce
+         check=True,
+         capture_output=True,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
+         text=True,
+         timeout=120,
+     )
+diff --git a/tests/main/test_error_messages.py b/tests/main/test_error_messages.py
+index 61973931..86e23b69 100644
+--- a/tests/main/test_error_messages.py
++++ b/tests/main/test_error_messages.py
+@@ -2204,7 +2204,7 @@ def test_dangling_local_ref_warning_is_filtered_as_the_package(tmp_path: Path) -
+         capture_output=True,
+         check=False,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(package.parent), "PYTHONWARNINGS": "error:::datamodel_code_generator"},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}", "PYTHONWARNINGS": "error:::datamodel_code_generator"},
+         text=True,
+         timeout=120,
+     )
+diff --git a/tests/main/test_migration_warnings.py b/tests/main/test_migration_warnings.py
+index e1fd991a..8aba37c4 100644
+--- a/tests/main/test_migration_warnings.py
++++ b/tests/main/test_migration_warnings.py
+@@ -278,7 +278,7 @@ def test_cli_notices_name_the_package(tmp_path: Path) -> None:
+     notice = next(item for item in recorded if "--use-annotated is recommended" in str(item.message))
+     env = {
+         **{key: value for key, value in os.environ.items() if key != "PYTHONWARNINGS"},
+-        "PYTHONPATH": str(package.parent),
++        "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}",
+     }
+     entry_points = {
+         "console script": ["-c", "import sys; from datamodel_code_generator.__main__ import main; sys.exit(main())"],
