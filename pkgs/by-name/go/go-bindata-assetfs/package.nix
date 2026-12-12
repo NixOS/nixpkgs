@@ -19,10 +19,7 @@ buildGoModule {
 
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Serve embedded files from jteeuwen/go-bindata";

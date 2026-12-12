@@ -84,7 +84,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/gotenberg/gotenberg/v9/cmd.Version=${finalAttrs.version}"
   ];
 

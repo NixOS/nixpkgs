@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/dlv" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   hardeningDisable = [ "fortify" ];
 

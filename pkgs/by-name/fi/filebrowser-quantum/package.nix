@@ -72,7 +72,6 @@ buildGo127Module {
   '';
 
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/gtsteffaniak/filebrowser/backend/internal/version.CommitSHA=testingCommit"
     "-X github.com/gtsteffaniak/filebrowser/backend/internal/version.Version=testing"

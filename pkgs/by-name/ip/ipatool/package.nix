@@ -33,7 +33,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/majd/ipatool/v2/cmd.version=${finalAttrs.version}"
   ];
 

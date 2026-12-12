@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
   '';
 
   # Strip debug symbols and DWARF tables to reduce binary size
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "TUI (Terminal User Interface) tool for monitoring Docker containers and Docker Compose applications";

@@ -36,7 +36,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/etix/mirrorbits/core.VERSION=${finalAttrs.version}"
   ];
 

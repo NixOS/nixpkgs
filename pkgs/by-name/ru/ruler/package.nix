@@ -17,10 +17,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-ITd3cvZmRBWK3922dDRvNHNH8KzHoVfIQI6S318ibxA=";
 
-  ldflags = [
-    "-w"
-    "-s"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool to abuse Exchange services";

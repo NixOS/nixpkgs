@@ -17,10 +17,7 @@ buildGoModule {
   ];
 
   tags = [ "production" ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://keybase.io/docs/kbfs";

@@ -24,7 +24,6 @@ buildGoModule rec {
     [
       "${varFlags}"
       "-s"
-      "-w"
     ];
 
   src = fetchFromGitHub {

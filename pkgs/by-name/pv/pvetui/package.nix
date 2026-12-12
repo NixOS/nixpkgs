@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/devnullvoid/pvetui/internal/version.version=${finalAttrs.version}"
     "-X github.com/devnullvoid/pvetui/internal/version.commit=${finalAttrs.src.tag}"
     "-X github.com/devnullvoid/pvetui/internal/version.buildDate=1970-01-01T00:00:00Z"

@@ -37,7 +37,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/wal-g/wal-g/cmd/pg.walgVersion=${finalAttrs.version}"
     "-X github.com/wal-g/wal-g/cmd/pg.gitRevision=${finalAttrs.src.rev}"
   ];

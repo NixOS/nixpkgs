@@ -20,10 +20,7 @@ buildGoModule {
 
   vendorHash = "sha256-aZc8UVxOcQnHJbCooAVv5x97joTWrddBFX7zY4x+ilo=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # All checks expect a FHS environment with e.g. log files present,
   # which is evidently not possible in a build environment

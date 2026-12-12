@@ -79,7 +79,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/inngest/inngest/pkg/inngest/version.Version=${version}"
   ];
 

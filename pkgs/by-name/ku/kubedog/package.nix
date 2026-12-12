@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/werf/kubedog.Version=${finalAttrs.src.rev}"
   ];
 

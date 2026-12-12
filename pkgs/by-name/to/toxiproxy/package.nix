@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/Shopify/toxiproxy/v2.Version=${finalAttrs.version}"
   ];
 

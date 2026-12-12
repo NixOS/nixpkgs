@@ -21,10 +21,7 @@ buildGo127Module (finalAttrs: {
 
   vendorHash = "sha256-SLCo6ctAJglg0T0hBN63fJQZFuc0RcK2rDLJn0I5S3o=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # for case-insensitive filesystems
   postInstall = ''

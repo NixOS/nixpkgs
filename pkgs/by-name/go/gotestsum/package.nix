@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X gotest.tools/gotestsum/cmd.version=${finalAttrs.version}"
   ];
 

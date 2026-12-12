@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     libx11
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "802.11 broadcast analyzer & injector";

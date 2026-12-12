@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "." ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

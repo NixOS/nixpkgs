@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/kudobuilder/kuttl/internal/version.gitVersion=${finalAttrs.version}"
   ];
 

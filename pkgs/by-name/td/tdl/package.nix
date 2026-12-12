@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/iyear/tdl/pkg/consts.Version=${finalAttrs.version}"
   ];
 

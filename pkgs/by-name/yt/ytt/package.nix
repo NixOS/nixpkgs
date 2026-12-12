@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X carvel.dev/ytt/pkg/version.Version=${finalAttrs.version}"
   ];
 

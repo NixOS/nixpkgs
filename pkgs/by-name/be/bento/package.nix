@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/warpstreamlabs/bento/internal/cli.Version=${finalAttrs.version}"
     "-X main.Version=${finalAttrs.version}"
   ];

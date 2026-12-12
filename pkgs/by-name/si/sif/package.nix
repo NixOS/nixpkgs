@@ -26,9 +26,7 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
 
   ldflags = [
-    "-s"
-    "-w"
-    # upstream stamps the lowercase main.version, see cmd/sif/main.go
+    "-s" # upstream stamps the lowercase main.version, see cmd/sif/main.go
     "-X main.version=${finalAttrs.version}"
   ];
 

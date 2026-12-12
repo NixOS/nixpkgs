@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/weaveworks/weave-gitops/cmd/gitops/version.Version=${finalAttrs.version}"
   ];
 

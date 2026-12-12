@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/timescale/promscale/pkg/version.Version=${finalAttrs.version}"
     "-X github.com/timescale/promscale/pkg/version.CommitHash=${finalAttrs.src.rev}"
   ];

@@ -17,10 +17,7 @@ buildGoModule {
 
   vendorHash = "sha256-u4E+b/vChXArovtaZ4LODaINWit86i5K4GyHLR0JSyU=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool for extracting URLs, paths, secrets, and other data from JavaScript source code";

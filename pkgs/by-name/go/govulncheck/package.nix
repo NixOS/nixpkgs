@@ -33,10 +33,7 @@ buildGoLatestModule (finalAttrs: {
   # Vendoring breaks tests
   doCheck = false;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

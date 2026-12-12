@@ -24,10 +24,7 @@ buildGoModule (finalAttrs: {
     "cmd/faraday"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests.version = testers.testVersion {
     package = faraday;

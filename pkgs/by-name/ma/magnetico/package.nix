@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
     "fts5"
     "libsqlite3"
   ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = !stdenv.hostPlatform.isStatic;
 

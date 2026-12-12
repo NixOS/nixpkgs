@@ -40,7 +40,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.githash=${commit}"
   ];
 

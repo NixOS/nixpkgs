@@ -59,7 +59,6 @@ buildGo127Module rec {
     in
     [
       "-s"
-      "-w"
       "-X ${prefix}.version=${version}"
       "-X ${prefix}.gitTag=v${version}"
       "-X ${prefix}.gitCommit=${version}"

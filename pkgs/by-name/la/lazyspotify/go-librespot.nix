@@ -41,7 +41,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/devgianlu/go-librespot.version=v${finalAttrs.version}"
   ];
 

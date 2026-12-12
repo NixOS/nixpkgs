@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/mightymoud/sidekick/cmd.version=${finalAttrs.version}"
   ];
 

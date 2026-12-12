@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/plexsystems/konstraint/internal/commands.version=${finalAttrs.version}"
   ];
 

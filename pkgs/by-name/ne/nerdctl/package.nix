@@ -37,7 +37,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${t}.Version=v${finalAttrs.version}"
       "-X ${t}.Revision=<unknown>"
     ];

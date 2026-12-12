@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/foxboron/sbctl.DatabasePath=${databasePath}"
     "-X github.com/foxboron/sbctl.Version=${finalAttrs.version}"
   ];

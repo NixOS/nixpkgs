@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/apache/skywalking-eyes/commands.version=${finalAttrs.version}"
   ];
 

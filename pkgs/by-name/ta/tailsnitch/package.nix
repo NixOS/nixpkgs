@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-4K3I714F6gIG26W1Z7CpBNIGiJVg2VNfBuUbEN1+R2E=";
 
   ldflags = [
-    "-w"
     "-s"
     "-X=github.com/Adversis/tailsnitch/cmd.Version=${finalAttrs.version}"
     "-X=github.com/Adversis/tailsnitch/cmd.BuildID=${finalAttrs.version}"

@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z"
     "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
     "-X github.com/prometheus/common/version.Branch=master"

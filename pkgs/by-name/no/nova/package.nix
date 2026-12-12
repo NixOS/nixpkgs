@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X main.version=${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   meta = {

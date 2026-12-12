@@ -87,7 +87,6 @@ buildGo127Module (finalAttrs: {
   # set the version string in the built binary.
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "main.revision=v${version}"
   ];

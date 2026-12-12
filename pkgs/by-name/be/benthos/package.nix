@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/redpanda-data/benthos/v4/internal/cli.Version=${finalAttrs.version}"
   ];
 
