@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromRepoOrCz,
+  coreutils,
   gnu-efi,
   fetchpatch,
   libuuid,
@@ -58,8 +59,8 @@ stdenv.mkDerivation {
     ];
 
   postPatch = ''
-    substituteInPlace Makefile --replace-fail /bin/pwd $(type -P pwd)
-    substituteInPlace utils/ppmtolss16 --replace-fail /usr/bin/perl $(type -P perl)
+    substituteInPlace Makefile --replace-fail /bin/pwd ${lib.getExe' coreutils "pwd"}
+    substituteInPlace utils/ppmtolss16 --replace-fail /usr/bin/perl ${perl.interpreter}
 
     # fix tests
     substituteInPlace tests/unittest/include/unittest/unittest.h \
@@ -68,7 +69,6 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [
     nasm
-    perl
     python3
     makeWrapper
   ];
@@ -76,6 +76,7 @@ stdenv.mkDerivation {
   buildInputs = [
     libuuid
     gnu-efi
+    perl
   ];
 
   strictDeps = true;
@@ -106,7 +107,7 @@ stdenv.mkDerivation {
     "SBINDIR=$(out)/sbin"
     "DATADIR=$(out)/share"
     "MANDIR=$(out)/share/man"
-    "PERL=perl"
+    "PERL=${perl.interpreter}"
     "HEXDATE=0x00000000"
     # Works around confusing (unrelated) error messages when upx is not made available
     "UPX=false"
@@ -134,7 +135,7 @@ stdenv.mkDerivation {
 
   postInstall = ''
     wrapProgram $out/bin/syslinux \
-      --prefix PATH : "${mtools}/bin"
+      --prefix PATH : "${lib.getBin mtools}"
 
     # Delete com32 headers to save space, nobody seems to be using them
     rm -rf $out/share/syslinux/com32
