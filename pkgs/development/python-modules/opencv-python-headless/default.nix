@@ -11,6 +11,6 @@ mkPythonMetaPackage {
   # No src of its own, the version comes from opencv4
   passthru.updateScript = null;
   meta = {
-    inherit (opencv4.meta) description homepage;
+    inherit (opencv4.meta) description homepage license;
   };
 }
