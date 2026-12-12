@@ -19,6 +19,8 @@ stdenv.mkDerivation {
   };
 
   patches = [
+    # https://github.com/mattkeenan/zenpower5/pull/8
+    ./clang-comp.patch
     # https://github.com/mattkeenan/zenpower5/pull/16
     ./kernel-7.2-comp.patch
   ];

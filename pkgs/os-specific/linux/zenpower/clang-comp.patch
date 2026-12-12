@@ -1,0 +1,34 @@
+From 0ba5635620082047f61bc9663de2d4dd5fc98c56 Mon Sep 17 00:00:00 2001
+From: TheGreatMcPain <james@thegreatmcpain.xyz>
+Date: Fri, 20 Mar 2026 12:54:27 -0500
+Subject: [PATCH] Drop '=3' from '-Wimplicit-fallthrough=3' if compiler is
+ clang
+
+Fixes #1
+---
+ Makefile | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index e2b4252..e5e077c 100644
+--- a/Makefile
++++ b/Makefile
+@@ -2,8 +2,6 @@ VERSION         := 0.5.0
+ TARGET          := $(shell uname -r)
+ DKMS_ROOT_PATH  := /usr/src/zenpower-$(VERSION)
+ 
+-KBUILD_CFLAGS   += -Wimplicit-fallthrough=3
+-
+ KERNEL_MODULES	:= /lib/modules/$(TARGET)
+ 
+ ifneq ("","$(wildcard /usr/src/linux-headers-$(TARGET)/*)")
+@@ -22,6 +20,9 @@ KERNEL_AUTO_CONF := $(KERNEL_BUILD)/include/config/auto.conf
+ VMLINUX_CC_IS_CLANG := $(shell grep -qs '^CONFIG_CC_IS_CLANG=y' $(KERNEL_AUTO_CONF) && echo 1)
+ ifeq ($(VMLINUX_CC_IS_CLANG),1)
+ LLVM ?= 1
++KBUILD_CFLAGS   += -Wimplicit-fallthrough
++else
++KBUILD_CFLAGS   += -Wimplicit-fallthrough=3
+ endif
+ 
+ obj-m	:= $(patsubst %,%.o,zenpower)
