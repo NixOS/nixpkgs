@@ -73,30 +73,30 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   installPhase = ''
-    runHook preInstall
+     runHook preInstall
 
-    mkdir -p $out/lib/hammer
-    cp -r . $out/lib/hammer
+     mkdir -p $out/lib/hammer
+     cp -r . $out/lib/hammer
 
-    install -Dm644 lib/hammer.png \
-      $out/share/icons/hicolor/256x256/apps/studio.darkrock.hammer.png
+     install -Dm644 lib/hammer.png \
+       $out/share/icons/hicolor/256x256/apps/studio.darkrock.hammer.png
 
-   makeWrapper $out/lib/hammer/bin/hammer $out/bin/hammer \
-      --prefix LD_LIBRARY_PATH : ${
-        lib.makeLibraryPath [
-          cairo
-          dbus
-          gdk-pixbuf
-          glib
-          gtk3
-          libGL
-          libxkbcommon
-          pango
-          wayland
-        ]
-      }
+    makeWrapper $out/lib/hammer/bin/hammer $out/bin/hammer \
+       --prefix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           cairo
+           dbus
+           gdk-pixbuf
+           glib
+           gtk3
+           libGL
+           libxkbcommon
+           pango
+           wayland
+         ]
+       }
 
-    runHook postInstall
+     runHook postInstall
   '';
 
   desktopItems = [
