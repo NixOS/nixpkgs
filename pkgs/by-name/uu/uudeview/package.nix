@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   tcl,
   tk,
   autoreconfHook,
@@ -18,9 +19,13 @@ stdenv.mkDerivation {
     hash = "sha256-IdHxkrXe+2I+aJpZ0bhimXq4xEXE9HDXrL5DtCs7MKk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     tcl
     tk
+    bashNonInteractive # Shebang of xdeview
   ];
 
   nativeBuildInputs = [ autoreconfHook ];
@@ -28,6 +33,8 @@ stdenv.mkDerivation {
   configureFlags = [
     "--enable-tk=${tk.dev}"
     "--enable-tcl=${tcl}"
+    # tkConfig.sh, otherwise only found next to wish in PATH
+    "--with-libs=${tk}/lib"
   ];
 
   postPatch = ''
