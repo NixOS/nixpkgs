@@ -13,6 +13,8 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ makeWrapper ];
 
+  strictDeps = true;
+
   dontUnpack = true;
 
   installPhase = ''
@@ -30,6 +32,8 @@ stdenv.mkDerivation {
   '';
 
   preferLocalBuild = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Script used to obtain source hashes for dockerTools.pullImage";
