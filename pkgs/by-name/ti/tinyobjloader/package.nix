@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tinyobjloader";
-  version = "1.0.7";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "tinyobjloader";
     repo = "tinyobjloader";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-BNffbicnLTGK2GQ2/bB328LFU9fqHxrpAVj2hJaekWc=";
+    sha256 = "sha256-s6SqphnZlVEp+J5GEYQzI7c+/ZxfbthXBqV+2t84Ghs=";
   };
 
   nativeBuildInputs = [ cmake ];
