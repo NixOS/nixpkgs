@@ -3,6 +3,7 @@
   dotnetCorePackages,
   fontconfig,
   lib,
+  libGL,
   libice,
   libsm,
   libx11,
@@ -10,8 +11,10 @@
   libxext,
   libxfixes,
   libxi,
+  libxkbcommon,
   libxrandr,
   stdenv,
+  wayland,
   writeText,
   allowSdkPackages ? false,
 }:
@@ -70,6 +73,20 @@
             "${lib.getLib libxfixes}" \
             "${lib.getLib libxi}" \
             "${lib.getLib libxrandr}"
+        '';
+      }
+    );
+
+  "Avalonia.Wayland" =
+    package:
+    package.overrideAttrs (
+      old:
+      lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+        setupHook = writeText "setupHook.sh" ''
+          prependToVar dotnetRuntimeDeps \
+            "${lib.getLib libGL}" \
+            "${lib.getLib libxkbcommon}" \
+            "${lib.getLib wayland}"
         '';
       }
     );
