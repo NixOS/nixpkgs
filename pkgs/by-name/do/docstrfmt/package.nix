@@ -40,6 +40,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     types-docutils
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = with python3Packages; [
     pytestCheckHook
     pytest-aiohttp
