@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
     urllib3
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     aiohttp
     mock
