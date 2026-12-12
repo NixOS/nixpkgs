@@ -1,5 +1,7 @@
 # Tests in: ../../tests/modular-service-etc/test.nix
-# This module sets the path for configData entries in systemd services
+# This module sets the path for configData entries in systemd services.
+# It takes the base directory as argument, for example `"/etc/system-services"`.
+basePath:
 let
   setPathsModule =
     prefix:
@@ -18,7 +20,7 @@ let
               { config, ... }:
               {
                 config = {
-                  path = lib.mkDefault "/etc/system-services/${servicePrefix}/${config.name}";
+                  path = lib.mkDefault "${basePath}/${servicePrefix}/${config.name}";
                 };
               }
             )
