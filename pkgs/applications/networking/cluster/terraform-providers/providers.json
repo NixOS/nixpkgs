@@ -1380,6 +1380,15 @@
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-8pva3cc8ur/Ojufevdn64dtTxt/Hi+QL928ZRVTIFC4="
   },
+  "timofurrer_desec": {
+    "hash": "sha256-ko04UMXGzholQhTQ4y/kKp0m+Y94TKPRxDSCZUcmllY=",
+    "homepage": "https://registry.terraform.io/providers/timofurrer/desec",
+    "owner": "timofurrer",
+    "repo": "terraform-provider-desec",
+    "rev": "v0.6.4",
+    "spdx": "MPL-2.0",
+    "vendorHash": "sha256-Qgm97rmsDVz7nxHSoJtUeUkKLBsuJtO8Bz1eNfDgpPw="
+  },
   "timohirt_hetznerdns": {
     "hash": "sha256-wmXZ6+5Ex3G2JUdw2is2VIo/X1X0V1Auw5KmYpGllug=",
     "homepage": "https://registry.terraform.io/providers/timohirt/hetznerdns",
