@@ -13,6 +13,7 @@ let
   wrapGradle =
     {
       lib,
+      stdenv,
       callPackage,
       mitm-cache,
       replaceVars,
@@ -45,7 +46,12 @@ let
                 inherit (gradle) jdk;
                 init_script = "${./init-build.gradle}";
               })
-            ];
+            ]
+            ++ lib.optional stdenv.hostPlatform.isDarwin (
+              replaceVars ./setup-hook-darwin.sh {
+                init_script_darwin = "${./init-darwin.gradle}";
+              }
+            );
           })
         )
         gradle
