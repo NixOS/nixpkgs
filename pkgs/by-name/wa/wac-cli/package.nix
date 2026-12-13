@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wac-cli";
-  version = "0.12.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "bytecodealliance";
     repo = "wac";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XfUi+ANWhgxKVFpx+7iPxivB9/H8xuCdFde4wppJlUg=";
+    hash = "sha256-cwNvT0/IpzzMbiTDjjWJqOP5PO8WYcdGVxXkWoEjv+E=";
   };
 
-  cargoHash = "sha256-qaf3Kc7bBnqE+ecap5yUuLdQ8gXaRaIPE+uA8Hq9wDQ=";
+  cargoHash = "sha256-bYn9tZC99aOw0CoPrGQHlV3LhYtLq/zlw2c9EcQ11Wc=";
 
   passthru.updateScript = nix-update-script { };
 
