@@ -19,6 +19,8 @@ buildGoModule (finalAttrs: {
 
   passthru.tests = { inherit (nixosTests.prometheus-exporters) elasticsearch; };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Elasticsearch stats exporter for Prometheus";
     mainProgram = "elasticsearch_exporter";
