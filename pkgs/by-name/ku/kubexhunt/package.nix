@@ -38,8 +38,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "kubexhunt" ];
 
-  doInstallCheck = true;
-
   passthru.updateScript = nix-update-script { };
 
   meta = {
