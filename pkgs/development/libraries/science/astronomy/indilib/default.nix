@@ -12,12 +12,16 @@
   zlib,
   boost,
   libev,
+  liberfa,
   libnova,
   libtheora,
   libxisf,
   libjpeg,
   gsl,
+  hidapi,
+  httplib,
   fftw,
+  nlohmann_json,
   rtl-sdr-librtlsdr,
   gtest,
   udevCheckHook,
@@ -27,13 +31,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "indilib";
-  version = "2.2.5";
+  version = "2.2.6.1";
 
   src = fetchFromGitHub {
     owner = "indilib";
     repo = "indi";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-3MA1+KfsxO5aV06/dRrPF/5u0p58vq6czX3Brtvd/AU=";
+    hash = "sha256-BWD6797ci0HXoNdCFD1IEe+L4cDJt0tA9GBYKdFzNVA=";
   };
 
   nativeBuildInputs = [
@@ -51,12 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     fftw
     gsl
+    hidapi
+    httplib
     libev
+    liberfa
     libjpeg
     libnova
     libtheora
     libusb1
     libxisf
+    nlohmann_json
     rtl-sdr-librtlsdr
     zlib
   ];
@@ -64,9 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DFIX_WARNINGS=OFF" # disable Werror, which can break the build on newer compilers
     "-DCMAKE_INSTALL_LIBDIR=lib"
+    "-DINDI_SYSTEM_HIDAPILIB=ON"
+    "-DINDI_SYSTEM_HTTPLIB=ON"
+    "-DINDI_SYSTEM_JSONLIB=ON"
     "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
   ]
   ++ lib.optionals finalAttrs.finalPackage.doCheck [
+    "-DINDI_SYSTEM_GTEST=ON"
     "-DINDI_BUILD_UNITTESTS=ON"
     "-DINDI_BUILD_INTEGTESTS=ON"
   ];
@@ -76,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
   # tests seem to be broken on darwin
   doCheck = !stdenv.hostPlatform.isDarwin;
   doInstallCheck = true;
+
+  # tests want to write to $HOME, create a temp home
+  preCheck = ''
+    export HOME=$(mktemp -d)
+  '';
 
   # Socket address collisions between tests
   enableParallelChecking = false;
