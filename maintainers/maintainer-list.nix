@@ -751,6 +751,12 @@
     githubId = 749381;
     name = "Adam Tulinius";
   };
+  adasjusk = {
+    email = "adasjusk@oranges.lt";
+    github = "adasjusk";
+    githubId = 100019532;
+    name = "Adas";
+  };
   adda = {
     email = "chocholaty.david@protonmail.com";
     matrix = "@adda0:matrix.org";
