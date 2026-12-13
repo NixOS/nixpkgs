@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Grafana Cloud CLI";
     homepage = "https://github.com/grafana/gcx";
