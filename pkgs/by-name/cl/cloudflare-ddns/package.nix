@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
     "cmd/ddns"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Dynamic DNS (DDNS) client for Cloudflare";
     longDescription = ''
