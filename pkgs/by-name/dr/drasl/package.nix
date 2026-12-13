@@ -50,6 +50,8 @@ buildGoModule (finalAttrs: {
     cp -R ./{assets,view,public,locales} "$out/share/drasl"
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     updateScript = nix-update-script { };
   };
