@@ -36,8 +36,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     vulners
   ];
 
-  doInstallCheck = true;
-
   pythonImportsCheck = [ "getsploit" ];
 
   passthru.updateScript = nix-update-script { };
