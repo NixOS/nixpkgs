@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
     };
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Modular, pluggable DNS forwarder";
     homepage = "https://github.com/IrineSistiana/mosdns";
