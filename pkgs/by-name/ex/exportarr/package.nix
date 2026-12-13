@@ -29,6 +29,8 @@ buildGoModule (finalAttrs: {
 
   tags = lib.optionals stdenv.hostPlatform.isLinux [ "netgo" ];
 
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
     # Run all tests.
     unset subPackages
