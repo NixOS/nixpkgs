@@ -24,9 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
     ./gcc15.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     libmcrypt
     libmhash
+  ];
+
+  configureFlags = [
+    "LIBMCRYPT_CONFIG=${lib.getExe' (lib.getDev libmcrypt) "libmcrypt-config"}"
   ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
