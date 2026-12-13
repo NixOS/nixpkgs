@@ -12,6 +12,8 @@
   electron,
   makeWrapper,
   nix-update-script,
+
+  moduleLibraries ? [ ],
 }:
 
 let
@@ -27,6 +29,11 @@ let
       hash = "sha256-LYJD0Wb90hIIs8AIiZoqLxxKtMWko9rryPSds9ZYCac=";
     };
   };
+
+  defaultLibs = [
+    udev
+    libusb1
+  ];
 
   selectSystem =
     attrs:
@@ -85,10 +92,8 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    libusb1
     nodejs_26
     electron
-    udev
   ];
 
   missingHashes = ./missing-hashes.json;
@@ -144,12 +149,7 @@ stdenv.mkDerivation rec {
 
     makeWrapper ${lib.getExe nodejs_26} $out/bin/bitfocus-companion \
       --add-flags $out/share/bitfocus-companion/dist/main.js \
-      --set LD_LIBRARY_PATH "${
-        lib.makeLibraryPath [
-          libusb1
-          udev
-        ]
-      }" \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath (moduleLibraries ++ defaultLibs)}" \
       --set NODE_PATH $out/share/bitfocus-companion/node_modules
 
     runHook postInstall
