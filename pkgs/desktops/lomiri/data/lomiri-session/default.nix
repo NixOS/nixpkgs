@@ -44,8 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail '@CMAKE_INSTALL_FULL_LIBEXECDIR@/lomiri-session/run-systemd-session' '${lib.getExe' xdg-user-dirs "xdg-user-dirs-update"} && @CMAKE_INSTALL_FULL_LIBEXECDIR@/lomiri-session/run-systemd-session'
   '';
 
-  # Checks for run-time tools at configure-time
-  strictDeps = false;
+  strictDeps = true;
 
   __structuredAttrs = true;
 
@@ -72,10 +71,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   cmakeFlags = [
     # Requires lomiri-system-compositor -> not ported to Mir 2.x yet
     (lib.cmakeBool "ENABLE_TOUCH_SESSION" false)
+    (lib.cmakeFeature "DUAE_BIN" (lib.getExe' dbus "dbus-update-activation-environment"))
   ];
 
   postInstall = ''
-    patchShebangs $out/bin/lomiri-session
+    patchShebangs --host $out/bin/lomiri-session
   '';
 
   preFixup = ''
