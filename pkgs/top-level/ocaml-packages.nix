@@ -2497,7 +2497,8 @@ rec {
 
   ocamlPackages_oxcaml = (mkOcamlPackages pkgs.oxcaml).overrideScope (
     import ../development/ocaml-modules/oxcaml/overrides.nix {
-      inherit (pkgs) fetchFromGitHub;
+      inherit lib;
+      inherit (pkgs) fetchFromGitHub nodejs;
     }
   );
 }

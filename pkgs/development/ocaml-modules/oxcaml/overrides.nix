@@ -1,5 +1,9 @@
 # OxCaml-specific changes to the OCaml package scope. See ./README.md.
-{ fetchFromGitHub }:
+{
+  lib,
+  fetchFromGitHub,
+  nodejs,
+}:
 
 final: prev:
 
@@ -8,11 +12,32 @@ let
   inherit (oxOpam) patchesFor;
   patchSets = import ./patch-sets.nix;
 
+  janeStreet = lib.recurseIntoAttrs (
+    import ../janestreet/0.18-oxcaml.nix {
+      self = final;
+      inherit
+        lib
+        patchesFor
+        patchSets
+        nodejs
+        ;
+    }
+  );
+
   withPatches =
     pkg: set:
     pkg.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ patchesFor set;
     });
+
+  # ppxlib_ast is split out of ppxlib so that ppxlib_jane, which ppxlib links,
+  # can depend on it without a cycle.
+  ppxlibSrc = fetchFromGitHub {
+    owner = "ocaml-ppx";
+    repo = "ppxlib";
+    rev = "1f788de67fd04d7e608376ac26ee57deeeb93fdd";
+    hash = "sha256-gryEqVTmTMnTYb1bPlGdWhCpoDUyrs4O3zEYkaau2rw=";
+  };
 
   # Fetches one directory under external/ in the OxCaml repository. Non-cone
   # mode leaves out the top-level files, which dune would take as the project.
@@ -29,9 +54,54 @@ let
       sparseCheckout = [ "/${dir}/" ];
       nonConeMode = true;
     };
+
+  jsOfOCamlSrc = oxcamlSubtree {
+    rev = "a66ab3de9bd2d7a79db19fc8f680857f9458c424";
+    dir = "external/js_of_ocaml";
+    hash = "sha256-49XzIv+sMuGZVSw+RGW0nIdQBk5h6niJsRaDxY1OiE0=";
+  };
+
+  jsOfOCamlPackage =
+    args:
+    final.buildDunePackage (
+      {
+        version = "6.4.1+ox";
+        src = jsOfOCamlSrc;
+        sourceRoot = "${jsOfOCamlSrc.name}/external/js_of_ocaml";
+      }
+      // args
+    );
 in
 
 {
+  ppxlib_ast = final.buildDunePackage {
+    pname = "ppxlib_ast";
+    version = "0.39.0+ox";
+    src = ppxlibSrc;
+    patches = patchesFor patchSets.ppxlib_ast;
+    propagatedBuildInputs = [
+      final.ocaml-compiler-libs
+      final.ppx_derivers
+      final.sexplib0
+      final.stdlib-shims
+    ];
+  };
+
+  ppxlib = final.buildDunePackage {
+    pname = "ppxlib";
+    version = "0.39.0+ox";
+    src = ppxlibSrc;
+    patches = patchesFor patchSets.ppxlib;
+    propagatedBuildInputs = [
+      final.ppxlib_ast
+      final.ppxlib_jane
+      final.ocaml-compiler-libs
+      final.ppx_derivers
+      final.sexplib0
+      final.stdlib-shims
+    ];
+  };
+
   re = final.buildDunePackage {
     pname = "re";
     version = "1.14.0+ox1";
@@ -45,6 +115,57 @@ in
     doCheck = false; # requires ounit2, not in the dune -p closure
     propagatedBuildInputs = [ final.seq ];
   };
+
+  js_of_ocaml-runtime = jsOfOCamlPackage {
+    pname = "js_of_ocaml-runtime";
+  };
+
+  js_of_ocaml-compiler = jsOfOCamlPackage {
+    pname = "js_of_ocaml-compiler";
+    patches = patchesFor patchSets.js_of_ocaml_compiler;
+    nativeBuildInputs = [ final.menhir ];
+    buildInputs = [
+      final.cmdliner
+      final.ppxlib
+    ];
+    propagatedBuildInputs = [
+      final.js_of_ocaml-runtime
+      final.menhirLib
+      final.yojson
+      final.findlib
+      final.sedlex
+    ];
+  };
+
+  js_of_ocaml = jsOfOCamlPackage {
+    pname = "js_of_ocaml";
+    buildInputs = [ final.ppxlib ];
+    propagatedBuildInputs = [
+      final.js_of_ocaml-compiler
+      final.js_of_ocaml-runtime
+    ];
+  };
+
+  js_of_ocaml-ppx = jsOfOCamlPackage {
+    pname = "js_of_ocaml-ppx";
+    propagatedBuildInputs = [
+      final.js_of_ocaml
+      final.ppxlib
+    ];
+  };
+
+  gen_js_api = withPatches (prev.gen_js_api.overrideAttrs (old: {
+    version = "1.1.7";
+    src = fetchFromGitHub {
+      owner = "LexiFi";
+      repo = "gen_js_api";
+      tag = "v1.1.7";
+      hash = "sha256-84NeiaVR3aZZ7akIJnW3gqKWxR7tmJFqJBJOlj/19wY=";
+    };
+    propagatedBuildInputs = old.propagatedBuildInputs ++ [ final.ppxlib_jane ];
+  })) patchSets.gen_js_api;
+
+  ojs = withPatches prev.ojs patchSets.ojs;
 
   # OxCaml keeps its own ocaml-compiler-libs, matching its compiler-libs.
   ocaml-compiler-libs = prev.ocaml-compiler-libs.overrideAttrs (
@@ -64,6 +185,26 @@ in
     }
   );
 
+  # The patch does not apply to later releases.
+  sedlex = withPatches (prev.sedlex.overrideAttrs {
+    version = "3.7";
+    src = fetchFromGitHub {
+      owner = "ocaml-community";
+      repo = "sedlex";
+      tag = "v3.7";
+      hash = "sha256-ucqrJkzS6cVogGUf1vU8oBpSryneMBqTjzxwsOi6Egs=";
+    };
+  }) patchSets.sedlex;
+
+  notty-community = (withPatches prev.notty-community patchSets.notty_community).overrideAttrs (old: {
+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
+      final.base
+      final.portable
+      final.portable_lockfree_htbl
+      final.ppx_jane
+    ];
+  });
+
   uutf = withPatches prev.uutf patchSets.uutf;
   zarith = withPatches prev.zarith patchSets.zarith;
   findlib = withPatches prev.findlib patchSets.findlib;
@@ -81,6 +222,12 @@ in
 
   bigstringaf = withPatches prev.bigstringaf patchSets.bigstringaf;
   faraday = withPatches prev.faraday patchSets.faraday;
+  angstrom = (withPatches prev.angstrom patchSets.angstrom).overrideAttrs (old: {
+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
+      final.base
+      final.ppx_template
+    ];
+  });
 
   # The group-domains test needs an OxCaml built with multidomain.
   alcotest = prev.alcotest.overrideAttrs {
@@ -89,4 +236,8 @@ in
 
   # The tests partially apply functions, which local_ mode rejects.
   qcheck-core = prev.qcheck-core.overrideAttrs { doCheck = false; };
+
+  janePackage = prev.janePackage.override { defaultVersion = "0.18.0-unstable-2026-11-03"; };
+  inherit janeStreet;
 }
+// janeStreet
