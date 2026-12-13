@@ -26,8 +26,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [ pytestCheckHook ];
 
-  doInstallCheck = true;
-
   nativeInstallCheckInputs = [
     versionCheckHook
     which
