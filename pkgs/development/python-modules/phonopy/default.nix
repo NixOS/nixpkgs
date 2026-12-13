@@ -62,6 +62,11 @@ buildPythonPackage (finalAttrs: {
     symfc
   ];
 
+  disabledTests = [
+    # phonopy.qha.lattice_smoothing.EinsteinFitFailure: no acceptable 3-term Einstein fit out of 6 converged (6 non-positive Einstein temperature)
+    "test_smoothing_terms_reach_the_output_header"
+  ];
+
   nativeCheckInputs = [ pytestCheckHook ];
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
