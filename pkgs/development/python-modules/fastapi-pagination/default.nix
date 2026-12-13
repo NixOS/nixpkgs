@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastapi-pagination";
-  version = "0.16.4";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "uriyyo";
     repo = "fastapi-pagination";
     tag = finalAttrs.version;
-    hash = "sha256-NOAIR3LGG+YLZV+0pSQOm0zsicPE4fdq4+GRgc7Q3OE=";
+    hash = "sha256-fw+gSzXXjOSPU+mzch8agDomZReZfr5RNwTeW/kpSyE=";
   };
 
   build-system = [

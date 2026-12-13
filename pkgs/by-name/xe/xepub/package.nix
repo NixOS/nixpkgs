@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xepub";
-  version = "1.0.7";
+  version = "1.0.8";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "xepub";
     tag = finalAttrs.version;
-    hash = "sha256-mXcg4+hdGdGkGXDG/hgKhHONorNUSSRYRKKWL7Yqghg=";
+    hash = "sha256-X80QAR6+JQzxuzcCQO1YKVZJastGZMvaExYsOcdwcvI=";
   };
 
   strictDeps = true;

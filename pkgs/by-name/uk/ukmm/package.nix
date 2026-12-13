@@ -27,7 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-6oScJDuxEfYNfrWL2kakTs3wKNju8mcGb7SozR9berc=";
   };
 
-  cargoHash = "sha256-L55bxQLoeaPELhDhxyYSQBtNs4IYlNPebryhy6SgH6E=";
+  cargoPatches = [
+    # Update zstd-safe to fix the build with zstd 1.6, remove with the next release
+    ./zstd-1.6.patch
+  ];
+
+  cargoHash = "sha256-6gecf7fbA2L5VN3TfRY7YmEA6mdZX4RSAVb3VU6bvyc=";
 
   nativeBuildInputs = [
     cmake

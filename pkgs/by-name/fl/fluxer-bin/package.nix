@@ -9,16 +9,16 @@
 
 let
   pname = "fluxer-bin";
-  version = "2026.1206.41017";
+  version = "2026.1213.22759";
 
   sources = {
     x86_64-linux = {
       arch = "x64";
-      hash = "sha256-ITPctJfYit8gY6al/NiEZHQfD2d2fcqbOpz57QUh5Do=";
+      hash = "sha256-0mFveV3gSR+9mhuLIMYpCB8/1hWtEhVEH+euWmxhYzc=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-o2euLqeNabmgOiJRPvlEv+9EtUvuBhh6jQ30xeCoNwE=";
+      hash = "sha256-ZesrH1Jr8fQ5raQkf4uLMDr3UTLLwXgJphdTOZ3qzy8=";
     };
   };
 
