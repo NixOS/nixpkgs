@@ -101,6 +101,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "fex";
   version = "2612.1";
 
+  # The update bot builds on x86_64-linux, where this package is unavailable
+  # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "FEX-Emu";
     repo = "FEX";
