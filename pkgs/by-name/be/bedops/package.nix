@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   zlib,
   bzip2,
   jansson,
@@ -19,7 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-IF2MWGpdnP8PKwLRboe5bxu8N+gV4qZ82BemJE/JCU0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the bam2bed, bam2starch and other scripts
     zlib
     bzip2
     jansson
