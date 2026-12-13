@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   python3,
   binutils-unwrapped,
@@ -23,7 +24,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-ZxOZRNi9zYQA/zbM1i8qphl3PkucDvwoMwHfgsBEwTk=";
   };
 
-  buildInputs = [ python3 ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of rpi-eeprom-update and rpi-eeprom-digest
+    python3
+  ];
   nativeBuildInputs = [ makeWrapper ];
 
   postPatch = ''
