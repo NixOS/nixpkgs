@@ -21,6 +21,8 @@ buildGoModule (finalAttrs: {
     "cmd/protoc-gen-connect-go"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
     # test all paths
     unset subPackages
