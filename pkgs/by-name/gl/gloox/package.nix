@@ -43,11 +43,19 @@ stdenv.mkDerivation (finalAttrs: {
         $'#include <ctime>\n#include <stdio.h>'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = lib.flatten [
     (lib.optional zlibSupport zlib)
     (lib.optional sslSupport openssl)
     (lib.optional idnSupport libidn)
   ];
+
+  # Config script runs on the build platform when other packages are built
+  postFixup = ''
+    patchShebangs --build $out/bin/gloox-config
+  '';
 
   meta = {
     description = "Portable high-level Jabber/XMPP library for C++";
