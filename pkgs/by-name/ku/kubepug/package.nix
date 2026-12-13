@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
     "-X sigs.k8s.io/release-utils/version.gitVersion=${finalAttrs.version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Checks a Kubernetes cluster for objects using deprecated API versions";
     homepage = "https://github.com/kubepug/kubepug";
