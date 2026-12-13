@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6N6lD63JL9xAtALn9URjYiCEhMZBC9TfIsrdalyY3YY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
@@ -51,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     libwnck
     gtk-layer-shell
     gtk3
+    libxml2
     mate-desktop
     mate-panel
   ];
