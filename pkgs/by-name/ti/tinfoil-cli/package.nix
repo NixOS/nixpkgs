@@ -18,6 +18,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-VyZfBhmbH8PiY4RE7e6XFrYztSRzFo3BzFFcf4QcU34=";
 
+  __darwinAllowLocalNetworking = true;
+
   # The attestation test requires internet access
   checkFlags = [ "-skip=TestAttestationVerifySEV" ];
 
