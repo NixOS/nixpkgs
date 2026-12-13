@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.restic = nixosTests.restic-rest-server;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     changelog = "https://github.com/restic/rest-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     description = "High performance HTTP server that implements restic's REST backend API";
