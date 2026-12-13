@@ -8,13 +8,13 @@
 
 buildPecl (finalAttrs: {
   pname = "amqp";
-  version = "2.2.0";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "php-amqp";
     repo = "php-amqp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HgwuQWxJFno24yo26qM30Qb8s3L9mYVntvMxC2MYxTk=";
+    hash = "sha256-domsiwS5teMayeNqYfLNaAH84RtesQZzvgG90aRt4jE=";
   };
 
   buildInputs = [ rabbitmq-c ];
