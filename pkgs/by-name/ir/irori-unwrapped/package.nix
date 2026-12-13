@@ -9,7 +9,6 @@
   cacert,
   curl,
   desktop-file-utils,
-  fetchpatch2,
   ffmpeg,
   fontconfig,
   freetype,
@@ -52,7 +51,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irori-unwrapped";
-  version = "1.6.0";
+  version = "1.6.5";
 
   __structuredAttrs = true;
 
@@ -60,17 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "irori-app";
     repo = "irori";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i2DNwg7CjmHlh1pfRBxrsRGw32Krsbl+dIM1CksWIx0=";
+    hash = "sha256-W/l3E7ccP+wu7z8Dqo29ZOBHJNAhmR02gImLrLWc6tw=";
   };
-
-  patches = [
-    # fixes launching during setup, remove on next release
-    (fetchpatch2 {
-      url = "https://github.com/irori-app/irori/commit/91209bebb214b729ebe9388902271f847336e420.patch?full_index=1";
-      hash = "sha256-ZAKlVTdq5BbhwHlM02X6ekAeaq6G/IIdc1Z7GssiSOU=";
-      name = "fix-launch-during-prepare.patch";
-    })
-  ];
 
   nativeBuildInputs = [
     makeBinaryWrapper
@@ -93,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-bO6hULHI1tu8QJAuFRqn/7ie0S0/5vYwhCSvV1byC3c=";
+  cargoHash = "sha256-TWZwo3cxGHxm1/Fo0/UYWV8VJ6w9UDmqllElyVtcKWo=";
 
   env = {
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
