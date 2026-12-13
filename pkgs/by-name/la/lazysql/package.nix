@@ -38,6 +38,8 @@ buildGoModule (
     versionCheckKeepEnvironment = [ "HOME" ];
     doInstallCheck = true;
 
+    __darwinAllowLocalNetworking = true;
+
     meta = {
       description = "Cross-platform TUI database management tool written in Go";
       homepage = "https://github.com/jorgerojas26/lazysql";
