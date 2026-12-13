@@ -147,6 +147,7 @@ nvim-cmp,https://raw.githubusercontent.com/hrsh7th/nvim-cmp/main/nvim-cmp-scm-1.
 nvim-nio,,,,,5.1,mrcjkb
 nvim-web-devicons,,,,,5.1,
 oil.nvim,,,,,5.1,
+optparse,,,,,,
 orgmode,,,,,5.1,
 papis.nvim,,,,,5.1,GaetanLepage
 pathlib.nvim,,,,,5.1,

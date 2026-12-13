@@ -5413,6 +5413,46 @@ final: prev: {
     }
   ) { };
 
+  optparse = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+    }:
+    buildLuarocksPackage {
+      pname = "optparse";
+      version = "3-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/optparse-3-1.rockspec";
+          sha256 = "1fnhbklp7mmxnj4c851qcbbyf9j5jxng407ybf10hap0cjn46r7r";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/gvvaughan/optparse/archive/v3.zip";
+        sha256 = "0ndkwfc5la516b6wgrdxvwhjjmv14zgq4i1qry47iqg5y0dbcgx9";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+
+      meta = {
+        homepage = "https://gvvaughan.github.io/optparse";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Parse and process command-line options";
+        longDescription = ''
+          Automatically generate a custom command-line option parser from
+                just the long-form help text for your program.
+        '';
+      };
+    }
+  ) { };
+
   orgmode = callPackage (
     {
       buildLuarocksPackage,
