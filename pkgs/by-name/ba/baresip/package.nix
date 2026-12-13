@@ -34,10 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
   version = "4.13.0";
   pname = "baresip";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "baresip";
     repo = "baresip";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-cwNlErJjG0XlvRHQ6v14/tttjBfsbS+iR0NxFKIlQhc=";
   };
 
@@ -57,13 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
-  ];
+  ]
+  ++ lib.optional dbusSupport glib; # gdbus-codegen
   buildInputs = [
     SDL2
     alsa-lib
     cairo
     celt
     ffmpeg
+    glib
     gsm
     gtk3
     libre
