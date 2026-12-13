@@ -46,14 +46,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "credsweeper";
-  version = "1.20.1";
+  version = "1.20.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Samsung";
     repo = "CredSweeper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EgpoeqEvBFZ4DaouancipPuCIVr9+kFvApzGYOMSP1c=";
+    hash = "sha256-T1YCbplO9LlU9HjYVyvGYSrWdEoSOOdz/nx7Go6KhRg=";
   };
 
   build-system = [ hatchling ];

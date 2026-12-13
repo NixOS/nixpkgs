@@ -39,13 +39,13 @@ assert withRest -> withJson;
 
 stdenv.mkDerivation rec {
   pname = "freeradius";
-  version = "3.2.10";
+  version = "3.2.11";
 
   src = fetchFromGitHub {
     owner = "FreeRADIUS";
     repo = "freeradius-server";
     tag = "release_${lib.replaceStrings [ "." ] [ "_" ] version}";
-    hash = "sha256-+pFV6dDnL7T5G309cLACa+/0vGppCEdk3ghOQhgSjTs=";
+    hash = "sha256-Hhm8ne9ZY8K+mGNSzA3Gs4j7QBcaUxPPpleaJqfDcuU=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];

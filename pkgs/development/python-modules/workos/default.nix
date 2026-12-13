@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "workos";
-  version = "10.9.0";
+  version = "11.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "workos";
     repo = "workos-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NF7D93EhquwdnPd2mQpgRhXnaT5lLoTJx+CGMMKAkXc=";
+    hash = "sha256-rJb/faj38HNA1tzqZ0MJsl04Ke/L1P+zjLAduCx1njc=";
   };
 
   build-system = [ uv-build ];

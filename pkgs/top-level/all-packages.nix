@@ -8436,9 +8436,7 @@ with pkgs;
     timeshift-minimal
     ;
 
-  tlp = callPackage ../tools/misc/tlp {
-    inherit (linuxPackages) x86_energy_perf_policy;
-  };
+  tlp = callPackage ../tools/misc/tlp { };
 
   trustedqsl = tqsl; # Alias added 2019-02-10
 

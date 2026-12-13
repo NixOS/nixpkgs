@@ -1,14 +1,16 @@
 {
   lib,
   stdenv,
-  kernel,
+  linux_latest,
 }:
 
 stdenv.mkDerivation {
   pname = "x86_energy_perf_policy";
-  version = kernel.version;
 
-  src = kernel.src;
+  inherit (linux_latest) src version;
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   postPatch = ''
     cd tools/power/x86/x86_energy_perf_policy

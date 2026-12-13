@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Override defaults.
     (lib.cmakeFeature "LLVM_BC_GENERATOR" "${clang}/bin/clang++")
     (lib.cmakeFeature "LLVM_DIRECTORY" "${llvm}")
+    (lib.cmakeFeature "LLVM_CONFIG" "${lib.getDev llvm}/bin/llvm-config")
   ];
 
   postPatch = ''
@@ -52,10 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs src/liboslexec/serialize-bc.bash
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     bison
     cmake
     flex
+    python3Packages.python
   ];
 
   buildInputs = [
