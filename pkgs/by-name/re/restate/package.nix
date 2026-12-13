@@ -8,13 +8,16 @@
   # nativeBuildInputs
   cmake,
   darwin,
-  openssl,
   perl,
   pkg-config,
 
   # buildInputs
+  aws-lc,
+  openssl,
   rdkafka,
   rust-jemalloc-sys-unprefixed,
+  zlib,
+  zstd,
 
   # tests
   cacert,
@@ -94,7 +97,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
-    openssl
     perl
     pkg-config
     rustPlatform.bindgenHook
@@ -105,9 +107,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
+    openssl
     rdkafka
     # tikv-jemalloc-sys's vendored jemalloc configure breaks under gcc 15.
     rust-jemalloc-sys-unprefixed
+    zlib
+    zstd
   ];
 
   nativeCheckInputs = [
