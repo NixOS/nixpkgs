@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-PdNv9/DzLNwIvHReyJkqc6ZjgfXNuMAsuw+7LjllfsA=";
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Generic gRPC command line client";
     mainProgram = "grpc-client-cli";
