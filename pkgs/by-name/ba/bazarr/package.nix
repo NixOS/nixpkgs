@@ -120,6 +120,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       connor-grady
       diogotcorreia
+      staticdev
     ];
     mainProgram = "bazarr";
     platforms = lib.platforms.unix;
