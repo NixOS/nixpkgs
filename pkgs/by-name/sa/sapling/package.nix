@@ -180,7 +180,6 @@ python312Packages.buildPythonApplication {
     versionCheckHook
   ];
   versionCheckProgramArg = "version";
-  doInstallCheck = true;
 
   passthru = {
     # Expose isl to nix repl as sapling.isl.
