@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = 0;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Minimal implementation of the Docker API that will orchestrate containers on a Kubernetes cluster";
     homepage = "https://github.com/joyrex2001/kubedock";
