@@ -45,8 +45,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     installManPage joystickwake.1
   '';
 
-  doInstallCheck = true;
-
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
