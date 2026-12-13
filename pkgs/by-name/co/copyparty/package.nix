@@ -71,11 +71,11 @@ in
 
 python3Packages.buildPythonApplication rec {
   pname = "copyparty${nameSuffix}";
-  version = "1.20.28";
+  version = "1.20.29";
 
   src = fetchurl {
     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
-    hash = "sha256-0CidlUsY8DP3+SQCIegf3Kktix4aqdb+btbA/wt2K28=";
+    hash = "sha256-1p29BgkS9t/5LMyG8vL6zS4ycsz/rxgZavNefWIMnwE=";
   };
 
   pyproject = true;
