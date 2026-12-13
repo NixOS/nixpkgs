@@ -6,13 +6,13 @@
 }:
 buildNpmPackage rec {
   pname = "i18next-cli";
-  version = "1.96.1";
+  version = "1.98.0";
 
   src = fetchFromGitHub {
     owner = "i18next";
     repo = "i18next-cli";
     tag = "v${version}";
-    hash = "sha256-E1cDH4FP6qpTGeV1I1IhTYxk1LZRzm/gAE93juV5KX0=";
+    hash = "sha256-ucLXZl7QoySXT4TIhiO/w6+kIIBRvKRN4n1RVK2wFyw=";
   };
 
   # NOTE: Generating lock-file
@@ -21,7 +21,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-neDZzMi6OBUhlm7BbkPW6wgoCHkdEvm0IjoCTyzBP9E=";
+  npmDepsHash = "sha256-3JkqGx8WHuqrWXNQcIFw/upEmdXvo4Nm8H3ENAIbYGQ=";
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--generate-lockfile" ];
