@@ -369,6 +369,19 @@ stdenv.mkDerivation rec {
 
   doCheck = true;
 
+  # The tests interpose symbols of libvirt.0.dylib, which needs -flat_namespace.  Flat lookup binds the
+  # installed library to the first image that defines a symbol, so a process that has already loaded
+  # /usr/lib/libcurl.4.dylib (as Python does) runs its curl_global_init instead of that of Nixpkgs curl.
+  # Relink without the flag once the tests have passed.
+  preInstall =
+    if isDarwin then
+      ''
+        sed -i 's/-Wl,-flat_namespace//g' build.ninja
+        ninja -j"$NIX_BUILD_CORES"
+      ''
+    else
+      null;
+
   postInstall = ''
     substituteInPlace $out/bin/virt-xml-validate \
       --replace xmllint ${libxml2}/bin/xmllint
