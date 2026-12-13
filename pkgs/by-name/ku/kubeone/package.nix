@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
     command = "kubeone version";
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Automate cluster operations on all your cloud, on-prem, edge, and IoT environments";
     homepage = "https://kubeone.io/";
