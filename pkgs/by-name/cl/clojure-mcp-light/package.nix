@@ -10,7 +10,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "clojure-mcp-light";
-  version = "0.2.2";
+  version = "0.2.3";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "bhauman";
     repo = "clojure-mcp-light";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PzYQ6WBlApjGbiAy+FS7QC+Mriqr9Jq6d5cr0LZ2Unk=";
+    hash = "sha256-799QXYhvhFRtKCEKqItY7BwRLQYXgHJT8ZlL4e1DpJI=";
   };
 
   buildInputs = [
