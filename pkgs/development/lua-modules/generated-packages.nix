@@ -6224,6 +6224,48 @@ final: prev: {
     }
   ) { };
 
+  std-functional = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.functional";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.functional-2.1-1.rockspec";
+          sha256 = "08a697lqn1jp4vm4z2pkwxvrh96q83gmsaam4vgrri5vvx7va8a2";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/functional/archive/v2.1.zip";
+        sha256 = "1nvmczfwi47wx599mr6nwh44vw6pwz9497f6nmcrdn2s1yhwr4d4";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/functional";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Functional Programming with Lua";
+        longDescription = ''
+          An immutable tuple object, and many higher-order functions to help
+                program in a functional style using tuples and Lua tables.
+        '';
+      };
+    }
+  ) { };
+
   std-normalize = callPackage (
     {
       buildLuarocksPackage,

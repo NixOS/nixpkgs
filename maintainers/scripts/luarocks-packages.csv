@@ -168,6 +168,7 @@ serpent,,,,,,lockejan
 sofa,,,,,,f4z3r
 sqlite,,,,,,
 std._debug,,,,,,
+std.functional,,,,,,
 std.normalize,,,,,,
 stdlib,,,,41.2.2,,
 teal-language-server,,,,,,
