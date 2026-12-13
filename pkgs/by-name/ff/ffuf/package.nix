@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
 
   versionCheckProgramArg = "-V";
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [
     # These integration tests require a local server
     "-skip=^(TestE2E_JSONOutput|TestE2E_DefaultMatcher|TestE2E_MatcherSuppressesDefault)$"
