@@ -263,5 +263,6 @@ stdenv.mkDerivation (finalAttrs: {
       "aarch64-linux"
     ];
     mainProgram = "obs";
+    teams = [ lib.teams.obs ];
   };
 })
