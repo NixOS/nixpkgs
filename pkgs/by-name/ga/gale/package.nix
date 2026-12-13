@@ -17,9 +17,11 @@
   aws-lc,
   glib-networking,
   libsoup_3,
+  libssh2,
   openssl,
   sqlite,
   webkitgtk_4_1,
+  zlib,
 
   nix-update-script,
 }:
@@ -93,9 +95,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     glib-networking # needed to load icons
     libsoup_3
+    libssh2
     openssl
     sqlite
     webkitgtk_4_1
+    zlib
   ];
 
   passthru.updateScript = nix-update-script { };
