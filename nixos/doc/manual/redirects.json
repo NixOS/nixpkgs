@@ -8,6 +8,9 @@
   "module-services-jellystat-external-database": [
     "index.html#module-services-jellystat-external-database"
   ],
+  "module-services-jellystat-migrating": [
+    "index.html#module-services-jellystat-migrating"
+  ],
   "module-services-jellystat-paths": [
     "index.html#module-services-jellystat-paths"
   ],
@@ -19,6 +22,9 @@
   ],
   "module-services-jellystat-troubleshooting": [
     "index.html#module-services-jellystat-troubleshooting"
+  ],
+  "module-services-jellystat-updates": [
+    "index.html#module-services-jellystat-updates"
   ],
   "module-services-mesh-llm": [
     "index.html#module-services-mesh-llm"
