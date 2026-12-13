@@ -24,6 +24,8 @@
   '';
 
   patches = [
+    # https://mail-index.netbsd.org/netbsd-bugs/2026/08/18/msg094514.html
+    ./max_align_t.patch
     # multiple header dirs, see above
     ./sys-headers-incsdir.patch
   ];
