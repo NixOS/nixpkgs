@@ -25,12 +25,18 @@ stdenv.mkDerivation rec {
     sed -i 's/fonts_directories=".*"/fonts_directories="$inconsolata $migu"/' ricty_generator.sh
   '';
 
-  buildInputs = [
-    google-fonts
-    migu
+  nativeBuildInputs = [
     fontforge
     which
   ];
+
+  buildInputs = [
+    google-fonts
+    migu
+  ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     inconsolata=${google-fonts} migu=${migu} ./ricty_generator.sh auto
