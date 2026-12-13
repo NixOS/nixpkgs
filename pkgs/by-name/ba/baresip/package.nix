@@ -119,70 +119,86 @@ stdenv.mkDerivation (finalAttrs: {
 
   # CMake feature detection is prone to breakage between upgrades:
   # spot-check that the optional modules we care about were compiled
-  installCheckPhase = ''
-    runHook preInstallCheck
-    ${lib.concatMapStringsSep "\n" (m: "test -x $out/lib/baresip/modules/${m}.so") [
-      "account"
-      "alsa"
-      "aubridge"
-      "auconv"
-      "aufile"
-      "auresamp"
-      "ausine"
-      "avcodec"
-      "avfilter"
-      "avformat"
-      "cons"
-      "contact"
-      "ctrl_dbus"
-      "ctrl_tcp"
-      "debug_cmd"
-      "dtls_srtp"
-      "echo"
-      "evdev"
-      "fakevideo"
-      "g711"
-      "g722"
-      "gst"
-      "gtk"
-      "httpd"
-      "httpreq"
-      "ice"
-      "l16"
-      "menu"
-      "mixausrc"
-      "mixminus"
-      "mwi"
-      "natpmp"
-      "netroam"
-      "pcp"
-      "pipewire"
-      "plc"
-      "portaudio"
-      "presence"
-      "rtcpsummary"
-      "sdl"
-      "selfview"
-      "serreg"
-      "snapshot"
-      "sndfile"
-      "srtp"
-      "stdio"
-      "stun"
-      "swscale"
-      "syslog"
-      "turn"
-      "uuid"
-      "v4l2"
-      "vidbridge"
-      "vidinfo"
-      "vp8"
-      "vp9"
-      "vumeter"
-      "x11"
-    ]}
-    runHook postInstallCheck
-  '';
+  installCheckPhase =
+    let
+      expectedModules = [
+        "account"
+        "alsa"
+        "aubridge"
+        "auconv"
+        "aufile"
+        "auresamp"
+        "ausine"
+        "avcodec"
+        "avfilter"
+        "avformat"
+        "cons"
+        "contact"
+        "ctrl_dbus"
+        "ctrl_tcp"
+        "debug_cmd"
+        "dtls_srtp"
+        "echo"
+        "evdev"
+        "fakevideo"
+        "g711"
+        "g722"
+        "gst"
+        "gtk"
+        "httpd"
+        "httpreq"
+        "ice"
+        "l16"
+        "menu"
+        "mixausrc"
+        "mixminus"
+        "mwi"
+        "natpmp"
+        "netroam"
+        "pcp"
+        "pipewire"
+        "plc"
+        "portaudio"
+        "presence"
+        "rtcpsummary"
+        "sdl"
+        "selfview"
+        "serreg"
+        "snapshot"
+        "sndfile"
+        "srtp"
+        "stdio"
+        "stun"
+        "swscale"
+        "syslog"
+        "turn"
+        "uuid"
+        "v4l2"
+        "vidbridge"
+        "vidinfo"
+        "vp8"
+        "vp9"
+        "vumeter"
+        "x11"
+      ];
+    in
+    ''
+      runHook preInstallCheck
+
+      missing=0
+      for module in ${lib.escapeShellArgs expectedModules}; do
+        if [[ ! -f "$out/lib/baresip/modules/$module.so" ]]; then
+          echo "Missing Baresip module: $module" >&2
+          missing=1
+        fi
+      done
+
+      if (( missing )); then
+        exit 1
+      fi
+
+      runHook postInstallCheck
+    '';
 
   meta = {
     description = "Modular SIP User-Agent with audio and video support";
