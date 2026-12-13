@@ -22,6 +22,8 @@ buildGoModule rec {
     inherit (nixosTests) gs1200-exporter;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Prometheus exporter for Zyxel GS1200 switches";
     homepage = "https://github.com/robinelfrink/gs1200-exporter";
