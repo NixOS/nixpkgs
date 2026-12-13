@@ -7,6 +7,10 @@
 
 buildGoModule (finalAttrs: {
   __structuredAttrs = true;
+
+  # The tests start local HTTP servers through httptest.
+  __darwinAllowLocalNetworking = true;
+
   pname = "kitops";
   version = "1.16.0";
 
