@@ -13,7 +13,9 @@ yarnBuildHook() {
             for Nodejs related tools.
     fi
 
-    yarn --offline "$yarnBuildScript" $yarnBuildFlags
+    local -a flagsArray=()
+    concatTo flagsArray yarnBuildFlags
+    yarn --offline "$yarnBuildScript" "${flagsArray[@]}"
 
     echo "finished yarnBuildHook"
     runHook postBuild
