@@ -4,11 +4,8 @@
   stdenv,
   libiconv,
   ncurses,
-  lua5_2_compat,
+  lua5_3,
 }:
-let
-  lua = lua5_2_compat;
-in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dit";
@@ -21,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     ncurses
-    lua
+    lua5_3
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
 
