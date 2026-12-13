@@ -61,6 +61,8 @@ buildGoModule (finalAttrs: {
     inherit (nixosTests) broadcast-box;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "WebRTC broadcast server";
     homepage = "https://github.com/Glimesh/broadcast-box";
