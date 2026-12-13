@@ -51,6 +51,8 @@ buildGoModule (finalAttrs: {
     installShellCompletion --cmd exo --bash bash_completion --zsh zsh_completion
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Command-line tool for everything at Exoscale: compute, storage, dns";
     homepage = "https://github.com/exoscale/cli";
