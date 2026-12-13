@@ -88,12 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   nativeCheckInputs = [
     # test/run requires the compgen function which is available in
     # bashInteractive, but not bash.
     bashInteractive
     ctestCheckHook
-    versionCheckHook
     writableTmpDirAsHomeHook
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux elfutils # eu-elfcmp
