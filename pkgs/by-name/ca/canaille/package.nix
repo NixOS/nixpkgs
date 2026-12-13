@@ -3,6 +3,7 @@
   stdenvNoCC,
   python3,
   fetchFromGitLab,
+  fetchpatch,
   cacert,
   openldap,
   nixosTests,
@@ -10,12 +11,7 @@
 }:
 
 let
-  python = python3.override {
-    self = python;
-    packageOverrides = _final: prev: {
-      wtforms = prev.wtforms_3_3;
-    };
-  };
+  python = python3;
   version = "0.4.3";
   src = fetchFromGitLab {
     owner = "yaal";
@@ -53,6 +49,15 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   pyproject = true;
 
   inherit version src;
+
+  patches = [
+    (fetchpatch {
+      name = "fix-build-with-wtforms-3-3-2.patch";
+      url = "https://gitlab.com/yaal/canaille/-/commit/0d399bb96bf3b5fdb37ade8583ac4c267b4fffc6.patch";
+      hash = "sha256-awuEd28Dd72pA0fBm1zukC8WVdb1w5RSM0oBm2umjNs=";
+      excludes = [ "CHANGES.rst" ];
+    })
+  ];
 
   postPatch = ''
     ln -s ${frontendDependencies} canaille/static/vendor
