@@ -5,6 +5,7 @@
   makeWrapper,
   nix-update-script,
   nixosTests,
+  stdenv,
   xz,
 }:
 
@@ -47,9 +48,17 @@ buildGoModule (finalAttrs: {
     wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${lib.getExe' xz "xz"}
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   doCheck = true;
 
-  checkFlags = [ "-race" ];
+  checkFlags = [
+    "-race"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Dialing an unreachable address fails at once instead of timing out
+    "-skip=^TestNewWithOptions/DialerTimeout_fires_on_unreachable_host$"
+  ];
 
   passthru = {
     tests = {
