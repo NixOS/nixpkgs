@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/tscli -k XXX completion zsh)
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "CLI tool to interact with the Tailscale API";
     homepage = "https://github.com/jaxxstorm/tscli";
