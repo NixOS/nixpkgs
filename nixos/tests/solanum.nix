@@ -12,7 +12,7 @@ in
 { pkgs, lib, ... }:
 {
   name = "solanum";
-  nodes = {
+  containers = {
     "${server}" = {
       networking.firewall.allowedTCPPorts = [ ircPort ];
       services.solanum = {
