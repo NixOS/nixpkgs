@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "125aqq1sfrm0c9cm6gyylwdmc8xrb0rjf563xvw7q28sdbl6ayp7";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     fltk-minimal
     libjpeg
@@ -25,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     unzip
     which
   ];
+
+  configureFlags = [ "--with-fltk-dir=${lib.getDev fltk-minimal}/bin" ];
 
   postPatch = ''
     substituteInPlace src/fltrator.cxx\
