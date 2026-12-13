@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
       mit
       asl20
     ]; # see LICENSE
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ evanwporter ];
     mainProgram = "samu";
     platforms = lib.platforms.all;
   };
