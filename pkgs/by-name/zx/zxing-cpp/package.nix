@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
   ];
 
+  postFixup = ''
+    substituteInPlace $dev/lib/cmake/ZXing/ZXingTargets.cmake \
+      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
+  '';
+
   passthru = {
     tests = {
       inherit (python3.pkgs) zxing-cpp;
