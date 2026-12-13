@@ -22,9 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./darwin-dont-vendor-dependencies.patch ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
-    readline
     pkg-config
     qt6.wrapQtAppsHook
   ];
@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     fuse3
     qt6.qtbase
     qt6.qttools
+    readline
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
