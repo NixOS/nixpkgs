@@ -33,6 +33,8 @@ buildGo127Module (finalAttrs: {
 
   passthru.tests = { inherit (nixosTests) dnscrypt-proxy; };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Tool that provides secure DNS resolution";
 
