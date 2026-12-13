@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/adrianlopezroche/fdupes";
     license = lib.licenses.mit;
+    maintainers = [ lib.maintainers.ameer ];
     platforms = lib.platforms.all;
     mainProgram = "fdupes";
   };
