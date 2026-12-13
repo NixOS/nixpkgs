@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
 
   ldflags = [ "-s" ];
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags =
     let
       skippedTests = [
