@@ -14,13 +14,13 @@
   pkg-config,
   libgcrypt,
   cmake,
-  libresolv,
+  darwin,
   libiconv,
   asciidoctor, # manpages
   enableTests ? !stdenv.hostPlatform.isDarwin,
   cpputest,
   guileSupport ? true,
-  guile,
+  guile_3_0,
   luaSupport ? true,
   lua5_3,
   perlSupport ? true,
@@ -43,6 +43,8 @@
 }:
 
 let
+  inherit (darwin) libresolv;
+  guile = guile_3_0;
   inherit (python3Packages) python;
   php-embed = php.override {
     embedSupport = true;
