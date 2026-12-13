@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "highdicom";
-  version = "0.29.0";
+  version = "0.29.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ImagingDataCommons";
     repo = "highdicom";
     tag = "v${version}";
-    hash = "sha256-m1Es8kKM7Mjv0mJAxUsXHqbGt3sxRaJ7jOto/s0jhQg=";
+    hash = "sha256-UINrEL5QuGS+H07fVMVvm1AlyXJK+ie9OI4Zwl6UCaE=";
   };
 
   build-system = [
