@@ -51,8 +51,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = true;
-
   versionCheckProgramArg = [ "-h" ];
 
   passthru.updateScript = nix-update-script { };
