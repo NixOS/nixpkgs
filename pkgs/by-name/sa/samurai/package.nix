@@ -48,6 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     ]; # see LICENSE
     maintainers = with lib.maintainers; [ evanwporter ];
     mainProgram = "samu";
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.unix;
   };
 })
