@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
     alsa-lib
     (lib.getLib stdenv.cc.cc)
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontConfigure = true;
   dontBuild = true;
