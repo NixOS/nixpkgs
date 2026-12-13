@@ -47,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "src";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     unzip
@@ -60,6 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
   # The zip contains some build artifacts.
   prePatch = ''
     make clean
+  '';
+
+  postPatch = ''
+    substituteInPlace makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   '';
 
   # The destination does not get created automatically.
