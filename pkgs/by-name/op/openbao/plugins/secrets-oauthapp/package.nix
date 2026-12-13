@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "openbao-plugin-secrets-oauthapp";
-  version = "3.4.1";
+  version = "3.4.2";
 
   src = fetchFromGitHub {
     owner = "openbao";
     repo = "openbao-plugin-secrets-oauthapp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/ww6SpHxPWiChbiU1J7b8pd3pxSCUplj7ncju6Dg1ow=";
+    hash = "sha256-qzlxsEtbUQNOqA7yBsPunTACtPVb0yu2mr9hlT6jxc4=";
   };
 
-  vendorHash = "sha256-NpB/ZlXDZ9TRKIK5m5o2QMrjduvR9n2CFc3DKndcNoU=";
+  vendorHash = "sha256-O/0kHlcMtBxk+QgVEW/WUGgfp0Vz3haOnoxSGH9fD0A=";
 
   subPackages = [ "cmd/openbao-plugin-secrets-oauthapp" ];
 
