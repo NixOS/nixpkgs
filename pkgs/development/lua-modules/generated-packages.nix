@@ -6359,30 +6359,45 @@ final: prev: {
       fetchzip,
       luaAtLeast,
       luaOlder,
+      optparse,
+      std-_debug,
+      std-functional,
+      std-normalize,
+      std-prototype,
     }:
     buildLuarocksPackage {
       pname = "stdlib";
-      version = "41.2.2-1";
+      version = "42-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/stdlib-41.2.2-1.rockspec";
-          sha256 = "0rscb4cm8s8bb8fk8rknc269y7bjqpslspsaxgs91i8bvabja6f6";
+          url = "mirror://luarocks/stdlib-42-1.rockspec";
+          sha256 = "15sjq294dhxgmfkjvp6xdadbggmx5wh4hfbwn5x9gz976qwj4rr8";
         }).outPath;
       src = fetchzip {
-        url = "http://github.com/lua-stdlib/lua-stdlib/archive/release-v41.2.2.zip";
-        sha256 = "0ry6k0wh4vyar1z68s0qmqzkdkfn9lcznsl8av7x78qz6l16wfw4";
+        url = "https://github.com/lua-stdlib/lua-stdlib/archive/v42.zip";
+        sha256 = "042r8406c6lxpl4jzfmjz3xcy6y5w6hf97sm8kqxjx4a1zwdgdr4";
       };
 
-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      propagatedBuildInputs = [
+        optparse
+        std-_debug
+        std-functional
+        std-normalize
+        std-prototype
+      ];
 
       meta = {
-        homepage = "http://lua-stdlib.github.io/lua-stdlib";
+        homepage = "https://lua-stdlib.github.io/lua-stdlib";
         license = lib.licenses.AND [
           lib.licenses.mit
           lib.licenses.x11
         ];
         description = "General Lua Libraries";
-        longDescription = "stdlib is a library of modules for common programming tasks, including list, table and functional operations, objects, pickling, pretty-printing and command-line option parsing.";
+        longDescription = ''
+          stdlib is a library of modules for common programming tasks,
+                including list and table operations, and pretty-printing.
+        '';
       };
     }
   ) { };
