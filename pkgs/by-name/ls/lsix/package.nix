@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   imagemagick,
 }:
 
@@ -17,7 +18,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sha256 = "sha256-msTG7otjzksg/2XyPDy31LEb7uGXSgB8fzfHvad9nPA=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of lsix
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall
