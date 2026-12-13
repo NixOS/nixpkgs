@@ -27,6 +27,8 @@ buildGoModule (finalAttrs: {
     mv $out/bin/alpaca $out/bin/alpaca-proxy
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "HTTP forward proxy with PAC and NTLM authentication support";
     homepage = "https://github.com/samuong/alpaca";
