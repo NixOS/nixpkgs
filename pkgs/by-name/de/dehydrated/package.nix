@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   curl,
   diffutils,
@@ -24,10 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-xDDYqP6oxJt0NPgHtHV1xQKUxVc8JQxWekXwxezggtE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebangs of dehydrated and the example hook
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     installManPage docs/man/dehydrated.1
