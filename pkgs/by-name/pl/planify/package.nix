@@ -25,6 +25,7 @@
   libspelling,
   sqlite,
   icu,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -74,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
     icu
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Task manager with Todoist support designed for GNU/Linux";
