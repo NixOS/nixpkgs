@@ -18,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-SCFQSV+dh7sTnVrxq+xwMDg8N/2z51pF6brWfq15jto=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     sdl2-compat
     SDL2_mixer
     SDL2_image
     SDL2_ttf
   ];
+
+  configureFlags = [ "SDL2_CONFIG=${lib.getExe' (lib.getDev sdl2-compat) "sdl2-config"}" ];
 
   hardeningDisable = [ "format" ];
 
