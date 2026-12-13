@@ -5,7 +5,7 @@
   just,
   imagemagick,
   makeWrapper,
-  bash,
+  bashNonInteractive,
   dialog,
 }:
 
@@ -20,12 +20,17 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-yZHDnzNTdDXHR+Pi3NODqw4npzuthHgOJYnTmIvGyUE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   # Inkscape is needed in a just recipe where it is used to export the SVG icon to several different sized PNGs.
   nativeBuildInputs = [
     just
     imagemagick
     makeWrapper
   ];
+  # Shebang of kabeljau
+  buildInputs = [ bashNonInteractive ];
   postPatch = ''
     patchShebangs --host ${pname}
   '';
