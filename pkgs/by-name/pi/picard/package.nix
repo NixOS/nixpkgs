@@ -3,6 +3,7 @@
   stdenv,
   python3Packages,
   fetchFromGitHub,
+  fetchpatch,
 
   gettext,
   qt6,
@@ -26,6 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     tag = "release-${finalAttrs.version}";
     hash = "sha256-vm4YUEF9CekhbHImKx9sYvVSQsEm0Iuq+MyV2uRdUJE=";
   };
+  patches = [
+    # A manual backport of:
+    # https://github.com/metabrainz/picard/pull/3634
+    ./pyobjc-13.patch
+  ];
 
   nativeBuildInputs = [
     gettext
