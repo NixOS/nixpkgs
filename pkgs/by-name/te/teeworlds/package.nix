@@ -68,16 +68,19 @@ stdenv.mkDerivation (finalAttrs: {
     # don't seem to be packaged in Nixpkgs, so don't unbundle them.
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
   ]
   ++ lib.optionals (buildClient && stdenv.hostPlatform.isLinux) [
     icoutils
   ];
 
   buildInputs = [
-    python3
     lua5_3
     zlib
     wavpack
