@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
     "./internal/gen/api"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     updateScript = nix-update-script { };
     tests = {
