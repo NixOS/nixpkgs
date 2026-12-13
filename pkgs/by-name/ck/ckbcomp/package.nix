@@ -8,14 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ckbcomp";
-  version = "1.242";
+  version = "1.250";
 
   src = fetchFromGitLab {
     domain = "salsa.debian.org";
     owner = "installer-team";
     repo = "console-setup";
     rev = finalAttrs.version;
-    hash = "sha256-5PV1Mbg7ZGQsotwnBVz8DI77Y8ULCnoTANqBLlP3YrE=";
+    hash = "sha256-W39sfmpexUFVtPzZurmOsxVzuYoWr3tXEx7Yc6aquaA=";
   };
 
   buildInputs = [ perl ];
