@@ -21,6 +21,8 @@ buildGo127Module (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     changelog = "https://github.com/SukramJ/godevccu/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Virtual HomeMatic CCU with XML-RPC & JSON-RPC servers";
