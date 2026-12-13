@@ -55,6 +55,13 @@ buildPythonPackage (finalAttrs: {
     pytz
   ];
 
+  disabledTestPaths = [
+    # Segfaults at import time. A stack size limit of 96K seems very low for
+    # running Python in general, and the actual stack usage can vary depending
+    # on various factors.
+    "test/test_issue19.py::test_deep_loads_with_small_stack"
+  ];
+
   meta = {
     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Fast Python JSON library";
