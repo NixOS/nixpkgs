@@ -87,7 +87,6 @@ python3Packages.buildPythonPackage rec {
     "test_parse_args_noopts"
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
