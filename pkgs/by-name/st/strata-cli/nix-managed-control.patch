@@ -1,0 +1,19 @@
+--- a/terminal/strata_control/updater.py
++++ b/terminal/strata_control/updater.py
+@@ -2261,13 +2261 @@
+-    here = ctx.hardware["platform"]
+-    pkg = next((p for p in feed.control if p.platform == here), None)
+-    installed = (active_control(ctx.components) or {}).get("version") or ec.runtime_version()
+-    report = {"installed": installed, "offered": pkg.version if pkg else None, "status": "not-in-feed", "download_bytes": 0}
+-    if pkg is None:
+-        return report
+-    report["download_bytes"] = pkg.size
+-    if not installed:
+-        report["status"] = "available"
+-    else:
+-        have, want = feedmod.version_key(installed), feedmod.version_key(pkg.version)
+-        report["status"] = "available" if want > have else "current"
+-    return report
++    return {"installed": ec.runtime_version(), "offered": None, "status": "managed by Nix", "download_bytes": 0}
+@@ -2557,0 +2546 @@
++    control = False
