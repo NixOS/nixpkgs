@@ -9,7 +9,6 @@
   cacert,
   curl,
   desktop-file-utils,
-  fetchpatch2,
   ffmpeg,
   fontconfig,
   freetype,
@@ -22,6 +21,7 @@
   libarchive,
   libxcb,
   libxkbcommon,
+  llvmPackages,
   ludusavi,
   makeBinaryWrapper,
   nix-update-script,
@@ -52,7 +52,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irori-unwrapped";
-  version = "1.6.0";
+  version = "1.6.5";
 
   __structuredAttrs = true;
 
@@ -60,19 +60,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "irori-app";
     repo = "irori";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i2DNwg7CjmHlh1pfRBxrsRGw32Krsbl+dIM1CksWIx0=";
+    hash = "sha256-W/l3E7ccP+wu7z8Dqo29ZOBHJNAhmR02gImLrLWc6tw=";
   };
 
-  patches = [
-    # fixes launching during setup, remove on next release
-    (fetchpatch2 {
-      url = "https://github.com/irori-app/irori/commit/91209bebb214b729ebe9388902271f847336e420.patch?full_index=1";
-      hash = "sha256-ZAKlVTdq5BbhwHlM02X6ekAeaq6G/IIdc1Z7GssiSOU=";
-      name = "fix-launch-during-prepare.patch";
-    })
-  ];
-
   nativeBuildInputs = [
+    llvmPackages.bintools
     makeBinaryWrapper
     pkg-config
   ]
@@ -93,11 +85,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-bO6hULHI1tu8QJAuFRqn/7ie0S0/5vYwhCSvV1byC3c=";
+  cargoHash = "sha256-TWZwo3cxGHxm1/Fo0/UYWV8VJ6w9UDmqllElyVtcKWo=";
 
   env = {
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
     CARGO_PROFILE_RELEASE_LTO = "thin";
+    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs";
   };
 
   nativeCheckInputs = [
@@ -119,6 +112,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     install -Dm644 packaging/irori.desktop -t $out/share/applications
+    install -Dm644 packaging/session/irori-session.desktop -t $out/share/wayland-sessions
+    substituteInPlace $out/share/wayland-sessions/irori-session.desktop \
+      --replace-fail "Exec=irori-session" "Exec=$out/bin/irori-session"
     install -Dm644 packaging/irori.svg -t $out/share/icons/hicolor/scalable/apps
     install -Dm644 packaging/irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
     install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml -t $out/share/metainfo
@@ -167,17 +163,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
           ]
         )
       }
+    wrapProgram $out/bin/irori-session --set-default IRORI_BIN $out/bin/irori
     ${lib.optionalString withWebLogin "wrapGApp $out/bin/irori-sign-in"}
   '';
 
-  cargoBuildFlags = [ "--package=irori" ] ++ lib.optionals withWebLogin [ "--package=irori-sign-in" ];
+  cargoBuildFlags = [
+    "--package=irori"
+    "--package=irori-session"
+  ]
+  ++ lib.optionals withWebLogin [ "--package=irori-sign-in" ];
+
   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
 
   checkType = "ci";
   dontUseCargoParallelTests = true;
   dontWrapGApps = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    providedSessions = [ "irori-session" ];
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
