@@ -17,10 +17,15 @@
   fontconfig,
   pkg-config,
   makeWrapper,
+  patsh,
   nixosTests,
   pkgsCross,
   gitUpdater,
   enableDecLocator ? true,
+  glibc,
+  gnused,
+  xmessage,
+  gawk,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -43,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     pkg-config
     fontconfig
+    patsh
   ];
 
   buildInputs = [
@@ -59,6 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
     luit
     # for `patchShebangs`
     bashNonInteractive
+    # for patsh
+    gnused
+    gawk
+    xmessage
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isGnu [
+    glibc
   ];
 
   configureFlags = [
@@ -97,6 +110,15 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   postInstall = ''
+    for wrapper in $out/bin/{u,koi8r}xterm; do
+      patsh -f $wrapper -s ${builtins.storeDir} --path "$HOST_PATH"
+      substituteInPlace $wrapper \
+        --replace-fail "XTERM_PROGRAM=xterm" "XTERM_PROGRAM=$out/bin/xterm" \
+      ${lib.optionalString stdenv.hostPlatform.isGnu ''
+        --replace-fail "locale >/dev/null" "${lib.getExe' glibc "locale"} >/dev/null"
+      ''}
+    done
+
     for bin in $out/bin/*; do
       wrapProgram $bin --set XAPPLRESDIR $out/lib/X11/app-defaults/
     done
