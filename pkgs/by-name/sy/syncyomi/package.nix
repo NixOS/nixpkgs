@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   stdenvNoCC,
   fetchFromGitHub,
   iana-etc,
@@ -24,18 +25,24 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-fk7/fx4C2WC2QQtOxtEs6o7E9z1ADshY9fB8rwG2DR8=";
 
-  subPackages = [ "." ];
+  excludedPackages = [
+    "./e2e"
+    "./internal/backup/cmd/scrub"
+    "./tools/changes"
+  ];
 
   preConfigure = ''
     mkdir -p web/dist
     cp -r ${finalAttrs.passthru.web}/* web/dist
   '';
 
-  nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libredirect.hook ];
 
-  preCheck = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
     export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
   '';
+
+  __darwinAllowLocalNetworking = true;
 
   ldflags = [
     "-s"
@@ -43,7 +50,7 @@ buildGoModule (finalAttrs: {
     "-X main.version=v${finalAttrs.version}"
   ];
 
-  postInstall = lib.optionalString (!stdenvNoCC.hostPlatform.isDarwin) ''
+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
     mv $out/bin/SyncYomi $out/bin/syncyomi
   '';
 
@@ -95,7 +102,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
     homepage = "https://github.com/syncyomi/syncyomi";
-    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [
       eriedaberrie
