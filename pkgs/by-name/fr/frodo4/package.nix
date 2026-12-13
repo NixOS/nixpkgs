@@ -20,10 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-C9WniyzSGpfs5fZOqqDlFz0je0K5VEpcND5QCaXm9K0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     pkg-config
+    SDL2 # AM_PATH_SDL2 macro
     wrapGAppsHook3
   ];
 
