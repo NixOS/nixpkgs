@@ -95,7 +95,13 @@ stdenv.mkDerivation {
     "local=1"
   ];
 
-  env.VC = vc;
+  env = {
+    VC = vc;
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    # V reads the unreadable Homebrew sqlite3.pc before the one in the store
+    PKG_CONFIG_PATH_DEFAULTS = "/var/empty";
+  };
 
   preBuild = ''
     export HOME=$(mktemp -d)
