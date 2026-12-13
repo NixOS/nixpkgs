@@ -128,6 +128,10 @@ buildPythonPackage (finalAttrs: {
     "test_notification_triggering_with_in_message_config_e2e"
     "test_notification_triggering_after_config_change_e2e"
     "test_trace_function_sync_attribute_extractor_error_logged"
+
+    # gRPC cannot connect to a local server in the sandbox
+    "test_grpc_error_metadata"
+    "test_cli_against_sample_agent"
   ];
 
   meta = {
