@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "." ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     tests = { inherit (nixosTests) webhook; };
     updateScript = nix-update-script { };
