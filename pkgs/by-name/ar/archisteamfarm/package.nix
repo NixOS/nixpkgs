@@ -21,13 +21,13 @@ in
 buildDotnetModule rec {
   pname = "archisteamfarm";
   # nixpkgs-update: no auto update
-  version = "7.0.0.11";
+  version = "7.0.1.2";
 
   src = fetchFromGitHub {
     owner = "JustArchiNET";
     repo = "ArchiSteamFarm";
     tag = version;
-    hash = "sha256-h8ovTyLB0qBQYcGZxAjJqFdRRGHHFUklqgWZIfRrBhc=";
+    hash = "sha256-6fxQrJKUt9VWeWSvrpRk2o8yWMV30nCDY7sr9czhl8s=";
   };
 
   dotnet-runtime = dotnetCorePackages.aspnetcore_11_0;

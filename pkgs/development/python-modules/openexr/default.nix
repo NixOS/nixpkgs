@@ -16,9 +16,9 @@ buildPythonPackage {
   inherit (pkgs.openexr) version src;
   pyproject = true;
 
+  # pythonRelaxDeps does not work here, because the problematic dependencies are in build-system
   postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "==" ">="
+    sed -i 's/==[^"]*"/"/g' pyproject.toml
   '';
 
   cmakeFlags = [

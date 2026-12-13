@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "slack-bolt";
-  version = "1.30.0";
+  version = "1.31.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "slackapi";
     repo = "bolt-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B9yE2nZ+GF2s2pj5mCaVUiV2rSr6ilaXgQUiLB0XVRQ=";
+    hash = "sha256-+P3SlsQmH9O7q7GEPUtJcKMJFWfrWJ0LQZTkcbEwgE8=";
   };
 
   build-system = [ setuptools ];
