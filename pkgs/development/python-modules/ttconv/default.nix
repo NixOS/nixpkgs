@@ -21,7 +21,6 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "ttconv" ];
 
   # No version is embedded, but we still check if the executable can run
-  doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
 
