@@ -32,6 +32,8 @@ buildGoModule {
     "-X=main.Version=${version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
     # Tries to connect to smallstep.com
     rm command/certificate/remote_test.go
