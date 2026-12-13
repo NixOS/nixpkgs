@@ -8625,14 +8625,9 @@ with pkgs;
 
   webssh = with python3Packages; toPythonApplication webssh;
 
-  wrapWeechat = callPackage ../applications/networking/irc/weechat/wrapper.nix { };
+  wrapWeechat = callPackage ../by-name/we/weechat-unwrapped/wrapper.nix { };
 
-  weechat-unwrapped = callPackage ../applications/networking/irc/weechat {
-    inherit (darwin) libresolv;
-    guile = guile_3_0;
-  };
-
-  weechatScripts = recurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
+  weechatScripts = recurseIntoAttrs (callPackage ../by-name/we/weechat-unwrapped/scripts { });
 
   westonLite = weston.override {
     demoSupport = false;
