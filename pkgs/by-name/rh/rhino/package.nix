@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s "js-$pkgver.jar" "$out/share/java/js.jar"
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Implementation of JavaScript written in Java";
 
