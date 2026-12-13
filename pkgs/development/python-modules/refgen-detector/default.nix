@@ -58,8 +58,6 @@ buildPythonPackage (finalAttrs: {
 
   dontVersionCheck = true;
 
-  doInstallCheck = true;
-
   meta = {
     homepage = "https://github.com/EGA-archive/refgenDetector";
     license = lib.licenses.gpl3Only;
