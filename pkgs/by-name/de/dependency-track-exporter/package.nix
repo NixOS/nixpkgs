@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
     "-X=github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Helper to export Prometheus metrics for Dependency-Track";
     homepage = "https://github.com/jetstack/dependency-track-exporter";
