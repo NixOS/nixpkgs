@@ -14,7 +14,7 @@
 
 let
   # Some plugins needs extra environment, see obs-gstreamer for an example.
-  pluginArguments = lib.lists.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
+  pluginArguments = lib.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
 in
 if stdenv.hostPlatform.isDarwin then
   # OBS.app, which starts OBS with the plugins' bundles
@@ -53,7 +53,7 @@ if stdenv.hostPlatform.isDarwin then
         $original/Contents/Info.plist > $app/Contents/Info.plist
       makeBinaryWrapper $app/Contents/MacOS/OBS "$app/Contents/MacOS/OBS Studio" \
         ${lib.concatStringsSep " " (
-          [ "--set OBS_PLUGINS_PATH $out/lib/obs-plugins" ] ++ lib.lists.unique pluginArguments
+          [ "--set OBS_PLUGINS_PATH $out/lib/obs-plugins" ] ++ lib.unique pluginArguments
         )}
       ln -s "../Applications/OBS.app/Contents/MacOS/OBS Studio" $out/bin/obs
 
@@ -88,7 +88,7 @@ else
           ''--set OBS_LEGACY_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
           ''--set OBS_LEGACY_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
         ]
-        ++ lib.lists.unique pluginArguments;
+        ++ lib.unique pluginArguments;
       in
       # Plugins in the new layout install lib/obs-modules/plugins/<plugin>.so
       # and share/obs/obs-modules/plugins/<plugin>, but OBS_PLUGINS_PATH
