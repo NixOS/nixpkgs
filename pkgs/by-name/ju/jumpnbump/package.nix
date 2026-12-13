@@ -33,6 +33,15 @@ stdenv.mkDerivation {
 
   makeFlags = [ "PREFIX=$(out)" ];
 
+  # Host sdl2-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     python3Packages.wrapPython
     wrapGAppsHook3
@@ -43,6 +52,7 @@ stdenv.mkDerivation {
     SDL2_mixer
     SDL2_net
     gtk3
+    python3Packages.python # Shebang of bin/.jumpnbump-menu-wrapped
   ];
 
   postInstall = ''
