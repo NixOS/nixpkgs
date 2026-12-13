@@ -90,6 +90,9 @@ buildPythonPackage (finalAttrs: {
     # fails on darwin
     # _pickle.PicklingError: logger cannot be pickled
     "test_iterate_empty_psml_capture"
+    # dumpcap -D segfaults in the sandbox: SCNetworkInterfaceGetLocalizedDisplayName
+    # needs the ICU data in /usr/share/icu
+    "test_get_dumpcap_interface_parameter"
   ];
 
   pythonImportsCheck = [ "pyshark" ];
