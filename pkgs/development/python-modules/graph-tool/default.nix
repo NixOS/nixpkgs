@@ -16,6 +16,7 @@
   mpfr,
   numpy,
   pkg-config,
+  pkgs,
   pycairo,
   pygobject3,
   python,
@@ -27,12 +28,6 @@
   gitUpdater,
 }:
 
-let
-  boost' = boost.override {
-    enablePython = true;
-    inherit python;
-  };
-in
 buildPythonPackage (finalAttrs: {
   pname = "graph-tool";
   version = "3.9";
@@ -53,7 +48,11 @@ buildPythonPackage (finalAttrs: {
 
   configureFlags =
     lib.mapAttrsToList (lib.withFeatureAs true) {
-      boost-libdir = "${lib.getLib boost'}/lib";
+      boost-context = "boost_context";
+      boost-coroutine = "boost_coroutine";
+      boost-graph = "boost_graph";
+      boost-iostreams = "boost_iostreams";
+      boost-regex = "boost_regex";
       cgal = lib.getDev cgal;
       python-module-path = "$(out)/${python.sitePackages}";
     }
@@ -80,7 +79,8 @@ buildPythonPackage (finalAttrs: {
 
   # https://graph-tool.skewed.de/installation.html#manual-compilation
   buildInputs = [
-    boost'
+    pkgs.boost
+    boost
     cairomm_1_16
     cgal
     expat
