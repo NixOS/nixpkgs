@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Reimplementation of OpenVR, translating calls to OpenXR";
     homepage = "https://gitlab.com/znixian/OpenOVR";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ Scrumplex ];
+    teams = with lib.teams; [ xr ];
     # Upstream supports Windows and Linux only
     platforms = lib.platforms.linux;
   };

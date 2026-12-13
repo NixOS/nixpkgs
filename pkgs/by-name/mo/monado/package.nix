@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Open source XR runtime";
     homepage = "https://monado.freedesktop.org/";
     license = lib.licenses.boost;
-    maintainers = with lib.maintainers; [ Scrumplex ];
+    teams = with lib.teams; [ xr ];
     platforms = lib.platforms.linux;
     mainProgram = "monado-cli";
   };

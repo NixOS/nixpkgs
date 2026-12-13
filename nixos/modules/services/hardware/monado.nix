@@ -138,5 +138,5 @@ in
     };
   };
 
-  meta.maintainers = with lib.maintainers; [ Scrumplex ];
+  meta.teams = with lib.teams; [ xr ];
 }
