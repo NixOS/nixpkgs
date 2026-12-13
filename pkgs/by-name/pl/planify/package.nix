@@ -83,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/alainm23/planify";
     license = lib.licenses.gpl3Plus;
     teams = [ lib.teams.pantheon ];
+    maintainers = [ lib.maintainers.MrSom3body ];
     platforms = lib.platforms.linux;
     mainProgram = "io.github.alainm23.planify";
   };
