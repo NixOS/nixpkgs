@@ -33,7 +33,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mailcraft";
-  version = "0.12.0";
+  version = "0.17.1";
 
   __structuredAttrs = true;
 
@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "UCS-Care-Group";
     repo = "mailcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iaG5B8NiTFTHt4OGOKNugweC55ctQoGFHukGmuVZkJ8=";
+    hash = "sha256-PIZQs+PaNnEcSjnCrU17/r3uU5wDMQayW/dBAqfSpI0=";
   };
 
-  cargoHash = "sha256-dUtr1uZJsXIlc2dnh6ZLHgku2w3v7IelAshP94uUsVs=";
+  cargoHash = "sha256-slKNznLACCQR4okVq8U29ckwb2KUVLqxFqM9/Zie+0c=";
 
   cargoBuildFlags = [
     "--package=mailcraft"
