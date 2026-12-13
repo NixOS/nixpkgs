@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gitMinimal,
   mercurial,
   makeWrapper,
@@ -20,11 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8bZXTW0dKdkd49KGUyHl+cdmYqUtppzkwV1cLJsUzWE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     gitMinimal
     makeWrapper
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of hg-fast-export.sh and hg-reset.sh
     mercurial.python
     mercurial
   ];
@@ -50,10 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doInstallCheck = true;
-  # deliberately not adding git or hg into nativeInstallCheckInputs - package should
-  # be able to work without them in runtime env
+  # git and hg only set up the test repositories - package should be able to
+  # work without them in runtime env
 
-  nativeCheckInputs = [
+  nativeInstallCheckInputs = [
     gitMinimal
     mercurial
   ];
