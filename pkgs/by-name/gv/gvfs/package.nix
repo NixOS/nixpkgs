@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dfuse=false"
     "-Dcdda=false"
     "-Dsmb=false"
+    "-Dwsdd=false" # wsdd backend links discovered hosts as smb:// URIs
     "-Dmtp=false"
     "-Dadmin=false"
     "-Dgphoto2=false"
