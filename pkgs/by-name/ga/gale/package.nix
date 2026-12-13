@@ -76,10 +76,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-wSXCed5CK+GxxDIXmWcSwwFJesAKVJ550CNADkdjWcg=";
 
-  checkFlags = [
-    "--skip=config::bepinex::tests::check_from_string" # Fails a left == right check, even with left and right data being identical
-  ];
-
   nativeBuildInputs = [
     jq
     moreutils
