@@ -8839,7 +8839,6 @@ with pkgs;
   dfhack = dwarf-fortress-packages.dwarf-fortress-full;
 
   inherit (callPackages ../by-name/dx/dxx-rebirth/assets.nix { })
-    descent1-assets
     descent2-assets
     ;
 
