@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QnEjMHuZHj+iPlmiPsAcaNF8RRd/Ld59PA1neuzo1Go=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   setSourceRoot = ''
     sourceRoot=$(echo */yodl)
   '';
