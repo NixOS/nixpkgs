@@ -19,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-X6W6IXZUMBTZJTzpAk7FmoEhSPELTmhYv68dZmqUJ2g=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
+  ];
+
+  buildInputs = [
     openexr
     libtiff
     aces-container
