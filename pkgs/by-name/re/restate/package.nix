@@ -41,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-vE91IfxBA5PtoGAijzslpYrg5+MHR+mK4rm+e/3Grkw=";
 
+  __structuredAttrs = true;
+
   env = {
     PROTOC = lib.getExe protobuf;
     PROTOC_INCLUDE = "${protobuf}/include";
