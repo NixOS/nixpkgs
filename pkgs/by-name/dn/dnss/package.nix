@@ -16,6 +16,8 @@ buildGoModule {
 
   vendorHash = "sha256-d9aGSBRblkvH5Ixw3jpbgC8lMW/qEYNJfLTVeUlos7A=";
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Daemon for using DNS over HTTPS";
     homepage = "https://blitiri.com.ar/git/r/dnss/";
