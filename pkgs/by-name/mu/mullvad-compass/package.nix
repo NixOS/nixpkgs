@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Find the best Mullvad VPN server to connect to";
     homepage = "https://github.com/Ch00k/mullvad-compass";
