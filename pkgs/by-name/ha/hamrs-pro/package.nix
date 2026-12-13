@@ -8,23 +8,23 @@
 
 let
   pname = "hamrs-pro";
-  version = "2.52.0";
+  version = "2.54.0";
 
   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
 
   srcs = {
     x86_64-linux = fetchurl {
       url = "https://hamrs-dist.s3.amazonaws.com/hamrs-pro-${version}-linux-x86_64.AppImage";
-      hash = "sha256-Zh/6F2vHGz8Aih4ld34ylKT5y5IuPbgnoAj8V6Z5lsk=";
+      hash = "sha256-2NCO9ueVt0+slVP44p3ZkPt7Uppm4FeCc47fu8df3JU=";
     };
 
     aarch64-linux = fetchurl {
       url = "https://hamrs-dist.s3.amazonaws.com/hamrs-pro-${version}-linux-arm64.AppImage";
-      hash = "sha256-beOod63aKwfd1NrS7Or1p4KH5+KMdJ4AGo0mqIGDq9g=";
+      hash = "sha256-gD/MILXW8gRXfHIOtb9LjlvFiDV7VY/NCRhDkpQTQIw=";
     };
     aarch64-darwin = fetchurl {
       url = "https://hamrs-dist.s3.amazonaws.com/hamrs-pro-${version}-mac-arm64.dmg";
-      hash = "sha256-M8JohJkY1U5NQHCiMg82pPhSH/bf1Hah+9jye9P8EzE=";
+      hash = "sha256-cculeonfLvf1P5310FCUD2+uM1w/d8WzenZIYirLxcg=";
     };
   };
 
