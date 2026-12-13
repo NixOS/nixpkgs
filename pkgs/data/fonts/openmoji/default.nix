@@ -56,6 +56,9 @@ stdenvNoCC.mkDerivation rec {
     ./build.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     fonttools
     nanoemoji
@@ -80,7 +83,8 @@ stdenvNoCC.mkDerivation rec {
   buildPhase = ''
     runHook preBuild
 
-    bash helpers/generate-fonts-runner.sh "$(pwd)/build" "${version}"
+    # Sourced in a subshell to see the format lists, which structuredAttrs does not export
+    (source helpers/generate-fonts-runner.sh "$(pwd)/build" "${version}")
 
     runHook postBuild
   '';
