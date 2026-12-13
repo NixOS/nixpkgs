@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -9,7 +10,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "rbenv";
   version = "1.3.2";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ installShellFiles ];
+  # Shebangs of the libexec scripts
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchFromGitHub {
     owner = "rbenv";
