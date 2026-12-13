@@ -32,7 +32,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "beangrep"
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
