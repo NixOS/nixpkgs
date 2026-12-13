@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ jre ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 
