@@ -22,6 +22,8 @@ buildGoModule rec {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "HAProxy Exporter for the Prometheus monitoring system";
     mainProgram = "haproxy_exporter";
