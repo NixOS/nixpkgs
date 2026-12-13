@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   bash,
+  bashNonInteractive,
   openssh,
   procps,
   makeWrapper,
@@ -19,7 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BJYXXyj3RmmKG6pficPbsqhDmBwcrHlvQhEK5Ptv1qo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of cmc
+  buildInputs = [ bashNonInteractive ];
   installPhase = ''
     mkdir -p $out/bin
     cp cmc $out/bin/cmc
