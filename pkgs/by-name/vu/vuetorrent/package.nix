@@ -5,18 +5,18 @@
   nix-update-script,
 }:
 
-buildNpmPackage rec {
+buildNpmPackage (finalAttrs: {
   pname = "vuetorrent";
-  version = "2.37.0";
+  version = "2.38.0";
 
   src = fetchFromGitHub {
     owner = "VueTorrent";
     repo = "VueTorrent";
-    tag = "v${version}";
-    hash = "sha256-Z34k5GrNF5ybhWSngWzJ8zAT/3v/wj2KmDa3FqyqmxM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-KNTHLXYixJRt2GAIWj4dDD3GPnkMMXAm49kJtBT0I7E=";
   };
 
-  npmDepsHash = "sha256-kOq1ocM9OwjDTs38WjrGIpfl5o9REWyChwfBcKJZ/40=";
+  npmDepsHash = "sha256-wg+sr4e0F5vczUKPQlU2Md4smpFxtoTBSRMrDTzqkAQ=";
 
   installPhase = ''
     runHook preInstall
@@ -32,7 +32,7 @@ buildNpmPackage rec {
   meta = {
     description = "Full-featured BitTorrent client written in Vue";
     homepage = "https://github.com/VueTorrent/VueTorrent";
-    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
+    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
@@ -40,4 +40,4 @@ buildNpmPackage rec {
       yarn
     ];
   };
-}
+})
