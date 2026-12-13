@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Bridge between Prometheus AlertManager and a Gotify server";
     homepage = "https://github.com/DRuggeri/alertmanager_gotify_bridge";
