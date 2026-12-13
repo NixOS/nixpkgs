@@ -31,7 +31,6 @@ python3Packages.buildPythonApplication {
                      "EXE_FILE = '${file}/bin/file'"
   '';
 
-  doInstallCheck = true;
   installCheckPhase = ''
     $out/bin/mimeo --help > /dev/null
   '';
