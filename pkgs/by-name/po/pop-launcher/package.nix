@@ -6,6 +6,7 @@
   just,
   pkg-config,
   fd,
+  aws-lc,
   libqalculate,
   libxkbcommon,
   nixosTests,
@@ -14,13 +15,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pop-launcher";
-  version = "1.11.0";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "launcher";
     tag = "epoch-${finalAttrs.version}";
-    hash = "sha256-K2g/aPkC3EK+ew33oqFdJm/pK7Wzzljrz78c5UC6+Qk=";
+    hash = "sha256-x1QhMVlVvGA+S4LVlk0rPYSUcXV5w3DHGu3nzFaFnfA=";
   };
 
   __structuredAttrs = true;
@@ -29,16 +30,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     just
     pkg-config
   ];
+
   buildInputs = [
+    aws-lc
     libxkbcommon
   ];
 
-  cargoHash = "sha256-k57ondlF1xu5/GU9QzKkT5F2caFNNPC6/Bj2HWwzzGI=";
+  cargoHash = "sha256-hNDmj31bjdz1UgUiyEzyg1yr8zVwTqtJKDEzh30I3zw=";
 
   cargoBuildFlags = [
     "--package"
     "pop-launcher-bin"
   ];
+
   cargoTestFlags = [
     "--package"
     "pop-launcher-bin"
