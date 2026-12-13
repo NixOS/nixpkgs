@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [ git ];
 
   meta = {
