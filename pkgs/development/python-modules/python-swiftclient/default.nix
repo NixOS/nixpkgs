@@ -65,7 +65,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   postInstall = ''
     installShellCompletion --cmd swift --bash tools/swift.bash_completion
