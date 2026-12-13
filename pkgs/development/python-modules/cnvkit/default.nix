@@ -121,8 +121,6 @@ buildPythonPackage (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  doInstallCheck = true;
-
   pythonImportsCheck = [ "cnvlib" ];
 
   nativeCheckInputs = [
