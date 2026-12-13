@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hyprwhspr-rs";
-  version = "0.3.34";
+  version = "0.3.35";
 
   src = fetchFromGitHub {
     owner = "better-slop";
     repo = "hyprwhspr-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EYY7ojo4LBct6osLpzI1YY1Ad5RY3svX9MnPzEeHQcg=";
+    hash = "sha256-BlCVHu8YGYlH43RcriOmV31AhrN8v6DqmzbYi6wddaQ=";
   };
 
-  cargoHash = "sha256-pCtPeIuFrT1aqOHjgsCOM4nEbPPPU1a+Uj0igXRSquI=";
+  cargoHash = "sha256-9S3meDp1C+2qAN51sO6d5cRgdj1XiFD0GdHdYlhx5/4=";
 
   nativeBuildInputs = [
     pkg-config
