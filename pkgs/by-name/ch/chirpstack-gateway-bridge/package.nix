@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
 
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [
     "-skip=TestMQTTBackend" # Depends on external MQTT broker
   ];
