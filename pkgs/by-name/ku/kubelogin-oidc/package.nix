@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-gXQ63DExnVwcQDaC3jZOHasmbkD8Vkb6w4hW7zQMU+Q=";
 
+  __darwinAllowLocalNetworking = true;
+
   # test all packages
   preCheck = ''
     unset subPackages
