@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cloup";
-  version = "4.0.0";
+  version = "4.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "janluke";
     repo = "cloup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sXJvGVw6TZoZ/tnalRDPyX9WN9GJg6PdiRYYRJYVMOE=";
+    hash = "sha256-dnIIJlI4pbjWhMm54FcOizyzCYNI6sII5hWkJKvQS9I=";
   };
 
   build-system = [
