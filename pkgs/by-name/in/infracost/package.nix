@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
     # Feed in all tests for testing
     # This is because subPackages above limits what is built to just what we
