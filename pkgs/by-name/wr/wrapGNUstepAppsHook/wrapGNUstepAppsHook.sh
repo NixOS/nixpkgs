@@ -68,7 +68,7 @@ if [[ -z "${__nix_wrapGNUstepAppsHook-}" ]]; then
 
         gnustepRuntimePrefixes=()
 
-        for output in ${outputs:-out}; do
+        for output in $(getAllOutputNames); do
             gnustepRuntimePrefixes+=("${!output}")
         done
 
