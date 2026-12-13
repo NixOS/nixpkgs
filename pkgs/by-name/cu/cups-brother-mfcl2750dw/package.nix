@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -35,12 +36,18 @@ stdenv.mkDerivation rec {
   pname = "cups-brother-mfcl2750dw";
   version = "4.0.0-1";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
     autoPatchelfHook
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
+    perl
+  ];
 
   dontUnpack = true;
 
