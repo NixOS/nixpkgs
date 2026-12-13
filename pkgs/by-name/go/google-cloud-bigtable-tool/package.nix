@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-kwvEfvHs6XF84bB3Ss1307OjId0nh/0Imih1fRFdY0M=";
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [
     "-short"
   ];
