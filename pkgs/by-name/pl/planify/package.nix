@@ -30,13 +30,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "planify";
-  version = "4.21.2";
+  version = "4.21.3";
 
   src = fetchFromGitHub {
     owner = "alainm23";
     repo = "planify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2YNTodQHgSBbvrETESPBkWb7zoinHowz27eE8HjCkQE=";
+    hash = "sha256-iKbwMcsYWrTWLN8ykdG2Urbuj8VS4ON2QjiwQAwI2Y8=";
     fetchSubmodules = true;
   };
 
