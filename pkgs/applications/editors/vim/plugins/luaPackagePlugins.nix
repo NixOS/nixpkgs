@@ -10,6 +10,7 @@ let
   luarocksPackageNames = [
     # # keep-sorted start case=no
     "canola-nvim"
+    "coop-nvim"
     "fidget-nvim"
     "fzf-lua"
     "gitsigns-nvim"
