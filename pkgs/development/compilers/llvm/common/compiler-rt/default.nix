@@ -16,6 +16,7 @@
   bionic,
   freebsd,
   openbsd,
+  lua5_5,
 
   # Some platforms have switched to using compiler-rt, but still want a
   # libgcc.a for ABI compat purposes. The use case would be old code that
@@ -148,7 +149,8 @@ stdenv.mkDerivation (finalAttrs: {
         python3
       ]
     ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
-    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
+    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include
+    ++ lib.optional (stdenv.hostPlatform.isNetBSD) lua5_5;
 
   strictDeps = true;
 
