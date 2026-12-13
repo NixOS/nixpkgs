@@ -29,11 +29,18 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     ncurses
     libvorbis
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin SDL;
+
+  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    "ac_cv_path_SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  ];
 
   env.NIX_CFLAGS_COMPILE = toString (
     [
