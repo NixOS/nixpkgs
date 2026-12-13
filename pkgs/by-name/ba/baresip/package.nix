@@ -115,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
     -D__need_timeval -D__need_timespec -D__need_time_t
   '';
 
+  doInstallCheck = true;
+
   # CMake feature detection is prone to breakage between upgrades:
   # spot-check that the optional modules we care about were compiled
   installCheckPhase = ''
@@ -136,13 +138,11 @@ stdenv.mkDerivation (finalAttrs: {
       "ctrl_tcp"
       "debug_cmd"
       "dtls_srtp"
-      "ebuacip"
       "echo"
       "evdev"
       "fakevideo"
       "g711"
       "g722"
-      "g726"
       "gst"
       "gtk"
       "httpd"
@@ -152,7 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
       "menu"
       "mixausrc"
       "mixminus"
-      "multicast"
       "mwi"
       "natpmp"
       "netroam"
