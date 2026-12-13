@@ -121,7 +121,6 @@ buildPythonPackage (finalAttrs: {
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
-  doInstallCheck = true;
 
   meta = {
     description = "OpenStack Heat Client and bindings";
