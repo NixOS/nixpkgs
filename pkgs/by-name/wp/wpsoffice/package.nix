@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   dpkg,
   autoPatchelfHook,
   alsa-lib,
@@ -59,12 +60,16 @@ stdenv.mkDerivation rec {
   unpackCmd = "dpkg -x $src .";
   sourceRoot = ".";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     autoPatchelfHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the wps launchers and helper scripts
     alsa-lib
     at-spi2-core
     libtool
