@@ -5,6 +5,7 @@
   makeWrapper,
   curl,
   bash,
+  bashNonInteractive,
   jq,
   yt-dlp,
   zenity,
@@ -21,7 +22,12 @@ stdenv.mkDerivation rec {
     sha256 = "0f9wdq2fg8hlpk3qbjfkb3imprxkvdrhxfkcvr3dwfma0j2yfwam";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of kodi-cli and playlist_to_kodi
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin
