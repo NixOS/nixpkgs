@@ -4,6 +4,7 @@
   fetchFromGitHub,
   meson,
   ninja,
+  bashNonInteractive,
   cairo,
   pango,
   pkg-config,
@@ -33,6 +34,8 @@ stdenv.mkDerivation {
   ];
 
   depsBuildBuild = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     meson
     ninja
@@ -41,6 +44,7 @@ stdenv.mkDerivation {
     wayland-scanner
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of dmenu-wl_run
     cairo
     pango
     wayland-protocols
