@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "crossplane-cli";
-  version = "2.5.0";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "crossplane";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ksym0FzurF2fkpKtIiTJ184Wzj4Xz48uCUPSBUeSgbg=";
+    hash = "sha256-kdgFWGBiknkeMVyBdJyiGbgHN5YYe8hYM6C3HQTOOtc=";
   };
 
-  vendorHash = "sha256-FUzdO47z53XVQ3DLUKXe9TF2LogsSzobz13bzEmkH1U=";
+  vendorHash = "sha256-gtTfHKB5I457Szm6IdF+8PT6v89GPjpKEkUQbCDtiyM=";
 
   ldflags = [
     "-s"
