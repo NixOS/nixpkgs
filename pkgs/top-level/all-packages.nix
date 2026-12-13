@@ -8632,8 +8632,6 @@ with pkgs;
     guile = guile_3_0;
   };
 
-  weechat = wrapWeechat weechat-unwrapped { };
-
   weechatScripts = recurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
 
   westonLite = weston.override {
