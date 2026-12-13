@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "solanum";
-  version = "0-unstable-2026-09-22";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "solanum-ircd";
     repo = "solanum";
-    rev = "03503ff488ea5757a0fdfd62b7509b02b41904ab";
-    hash = "sha256-Z6ujkb4VzgoMdUKnKoUdDpX8DDjxcb06YqrbojNXfFc=";
+    rev = "bf174f6e80c828a6019d5c2c0f35d93c95ad6b02";
+    hash = "sha256-LCqVLmM3W34fl8vDBavhmyLWxp4LE/F4etdrW6RRH+k=";
   };
 
   postPatch = ''
