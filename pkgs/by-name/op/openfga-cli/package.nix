@@ -41,6 +41,8 @@ buildGoModule (finalAttrs: {
     installShellCompletion $completions_dir/*
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Cross-platform CLI to interact with an OpenFGA server";
     homepage = "https://github.com/openfga/cli";
