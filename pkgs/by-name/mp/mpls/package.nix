@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Live preview of markdown using Language Server Protocol";
     homepage = "https://github.com/mhersson/mpls";
