@@ -24,8 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm644 fish/conf.d/reef.fish -t $out/share/fish/vendor_conf.d/
   '';
 
-  nativeCheckInputs = [ versionCheckHook ];
   doCheck = true;
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
 
