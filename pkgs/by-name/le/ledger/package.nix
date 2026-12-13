@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals usePython [ "py" ];
 
   buildInputs = [
+    boost
     gmp
     mpfr
     libedit
@@ -51,18 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals gpgmeSupport [
     gpgme
   ]
-  ++ (
-    if usePython then
-      [
-        python3
-        (boost.override {
-          enablePython = true;
-          python = python3;
-        })
-      ]
-    else
-      [ boost ]
-  );
+  ++ lib.optionals usePython [
+    python3
+    python3.pkgs.boost
+  ];
 
   nativeBuildInputs = [
     cmake
