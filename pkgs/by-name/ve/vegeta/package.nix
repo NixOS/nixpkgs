@@ -32,6 +32,8 @@ buildGoModule rec {
       "-extldflags '-static'"
     ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Versatile HTTP load testing tool";
     longDescription = ''
