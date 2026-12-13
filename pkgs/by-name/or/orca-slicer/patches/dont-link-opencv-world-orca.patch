@@ -1,0 +1,15 @@
+diff --git a/src/libslic3r/CMakeLists.txt b/src/libslic3r/CMakeLists.txt
+index 034f8b577..329c8c950 100644
+--- a/src/libslic3r/CMakeLists.txt
++++ b/src/libslic3r/CMakeLists.txt
+@@ -763,7 +763,9 @@ target_link_libraries(libslic3r
+         libigl
+         libnest2d
+         miniz
+-        opencv_world
++        opencv_core
++        opencv_imgproc
++        opencv_imgcodecs
+         assimp::assimp
+     PRIVATE
+         ${CMAKE_DL_LIBS}

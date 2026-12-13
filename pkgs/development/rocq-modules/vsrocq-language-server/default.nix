@@ -1,0 +1,80 @@
+{
+  metaFetch,
+  coq,
+  rocq-core,
+  lib,
+  glib,
+  adwaita-icon-theme,
+  wrapGAppsHook3,
+  version ? null,
+}:
+
+let
+  ocamlPackages = rocq-core.ocamlPackages;
+  defaultVersion =
+    let
+      case = case: out: { inherit case out; };
+    in
+    lib.switch rocq-core.rocq-version [
+      # When updating the default version here, also update the VsRocq VS Code extension
+      (case (lib.versions.range "8.18" "9.3") "2.5.1")
+    ] null;
+  location = {
+    domain = "github.com";
+    owner = "rocq-prover";
+    repo = "vsrocq";
+  };
+  fetch = metaFetch {
+    release."2.3.0".sha256 = "sha256-BZLxcCmSGFf04eUmlJXnyxmg4hTwpFaPaIik4VD444M=";
+    release."2.3.3".sha256 = "sha256-wgn28wqWhZS4UOLUblkgXQISgLV+XdSIIEMx9uMT/ig=";
+    release."2.3.4".sha256 = "sha256-v1hQjE8U1o2VYOlUjH0seIsNG+NrMNZ8ixt4bQNyGvI=";
+    release."2.4.3".sha256 = "sha256-R/fpTiYZ9uvtKQcWD4jwUZPvUrcdvHc/wpoTrdkEQoQ=";
+    release."2.5.0".sha256 = "sha256-TJO5RLPqWETqYZ9qxWMVi787nFdyuI2yqK3lVZR65xI=";
+    release."2.5.1".sha256 = "sha256-4s0L0JHUR7u5wvhexIG7SduJlq4LKejjX2bkIipvNXw=";
+    releaseRev = v: "v" + v;
+    inherit location;
+  };
+  fetched = fetch (if version != null then version else defaultVersion);
+in
+ocamlPackages.buildDunePackage {
+  pname = "vsrocq-language-server";
+  inherit (fetched) version;
+  src = "${fetched.src}/language-server";
+  nativeBuildInputs = [ coq ];
+  buildInputs = [
+    coq
+    glib
+    adwaita-icon-theme
+    wrapGAppsHook3
+  ]
+  ++ (with ocamlPackages; [
+    findlib
+    lablgtk3-sourceview3
+    zarith
+    ppx_inline_test
+    ppx_assert
+    ppx_sexp_conv
+    ppx_deriving
+    ppx_import
+    sexplib
+    ppx_yojson_conv
+    lsp
+    sel
+    ppx_optcomp
+    ppx_blob
+    memprof-limits
+  ]);
+  preBuild = ''
+    make dune-files
+  '';
+
+  meta = {
+    description = "Language server for the vsrocq vscode/codium extension";
+    homepage = "https://github.com/rocq-prover/vsrocq";
+    maintainers = with lib.maintainers; [ cohencyril ];
+    license = lib.licenses.mit;
+  }
+  // lib.optionalAttrs (fetched.broken or false) {
+    broken = true;
+  };
+}

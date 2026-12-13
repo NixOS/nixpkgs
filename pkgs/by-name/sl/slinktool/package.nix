@@ -1,0 +1,43 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  versionCheckHook,
+  nix-update-script,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "slinktool";
+  version = "5.1.0";
+
+  src = fetchFromGitHub {
+    owner = "EarthScope";
+    repo = "slinktool";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-C8fgTYbg9sMRppGbigAxvBt4x15bYwbrGO6z7NO4mII=";
+  };
+
+  installPhase = ''
+    runHook preInstall
+
+    install -D slinktool $out/bin/slinktool
+
+    runHook postInstall
+  '';
+
+  versionCheckProgramArg = "-V";
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
+
+  meta = {
+    description = "SeedLink client for data stream inspection, data collection and server testing";
+    homepage = "https://github.com/EarthScope/slinktool";
+    changelog = "https://github.com/EarthScope/slinktool/releases/tag/${finalAttrs.src.tag}";
+    license = lib.licenses.lgpl3Only;
+    maintainers = with lib.maintainers; [ BIOS9 ];
+    platforms = lib.platforms.all;
+    mainProgram = "slinktool";
+  };
+})

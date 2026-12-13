@@ -1,0 +1,40 @@
+--- a/electron.vite.config.ts
++++ b/electron.vite.config.ts
+@@ -289,7 +289,8 @@ const allConfigs: UserConfig = {
+       lib: { entry: resolve(__dirname, 'src/main/main.ts') },
+       rolldownOptions: {
+         experimental: {
+-          nativeMagicString: true
++          nativeMagicString: true,
++          attachDebugInfo: 'none'
+         },
+         output: {
+           manualChunks: (id) => {
+--- a/native/selection-panel/build.js
++++ b/native/selection-panel/build.js
+@@ -12,12 +12,13 @@ function buildSelectionPanel({ platform = process.platform, arch = process.arch
+ 
+   const destination = path.join(projectRoot, 'resources/binaries', `darwin-${arch}`, 'selection-panel.node')
+   mkdirSync(path.dirname(destination), { recursive: true })
+-  const temporary = `${destination}.${process.pid}.tmp`
++  const temporary = `${destination}.tmp`
+   try {
+     execFileSync(
+       'xcrun',
+       [
+         'clang++',
++        '-fno-modules',
+         '-arch',
+         arch === 'x64' ? 'x86_64' : 'arm64',
+         '-std=c++17',
+--- a/native/system-speech/scripts/build-native.cjs
++++ b/native/system-speech/scripts/build-native.cjs
+@@ -6,7 +6,7 @@ function buildAppleHelper(arch) {
+   const triple = { arm64: 'arm64-apple-macosx13.0', x64: 'x86_64-apple-macosx13.0' }[arch]
+   if (!triple) throw new Error('Unsupported Apple speech helper architecture')
+   const packageRoot = resolve(__dirname, '..')
+-  const args = ['swift', 'build', '--package-path', join(packageRoot, 'native'), '-c', 'release', '--triple', triple]
++  const args = ['swift', 'build', '--package-path', join(packageRoot, 'native'), '-c', 'release', '--triple', triple, '-Xlinker', '-S']
+   const build = spawnSync('xcrun', args, { stdio: 'inherit' })
+   if (build.status !== 0) throw new Error('Apple speech helper compilation failed')
+   const binPath = spawnSync('xcrun', [...args, '--show-bin-path'], { encoding: 'utf8' })
