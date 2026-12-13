@@ -2936,6 +2936,13 @@
     matrix = "@atomicptr:matrix.org";
     keys = [ { fingerprint = "C461 E985 FBF3 4215 A43B  25D0 7930 ECC1 7FA0 A9FC"; } ];
   };
+  atraphaxiae = {
+    name = "Nile Jocson";
+    email = "atraphaxiae@gmail.com";
+    github = "atraphaxiae";
+    githubId = 310799981;
+    keys = [ { fingerprint = "EF99 A55D FD82 B97A 0664  B66D 07CE 2301 AB14 BC88"; } ];
+  };
   atry = {
     name = "Bo Yang";
     email = "yang-bo@yang-bo.com";
