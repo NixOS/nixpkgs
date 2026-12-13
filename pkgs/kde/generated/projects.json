@@ -404,8 +404,8 @@
   "aura-browser": {
     "description": "Browser for a fully immersed Big Screen experience allowing you to navigate the world wide web using just your remote control",
     "name": "aura-browser",
-    "project_path": "workspace/aura-browser",
-    "repo_path": "plasma/aura-browser"
+    "project_path": "plasma-bigscreen/aura-browser",
+    "repo_path": "plasma-bigscreen/aura-browser"
   },
   "aurorae": {
     "description": "Aurorae is a themeable window decoration for KWin",
@@ -478,6 +478,12 @@
     "name": "bigscreen-platform-skill",
     "project_path": "utils/bigscreen-platform-skill",
     "repo_path": "plasma-bigscreen/bigscreen-platform-skill"
+  },
+  "bigscreen-ui": {
+    "description": "Bigscreen UI provides reusable Qt Quick components designed for applications targeting Bigscreen platforms",
+    "name": "bigscreen-ui",
+    "project_path": "libraries/bigscreen-ui",
+    "repo_path": "libraries/bigscreen-ui"
   },
   "binschema": {
     "description": "Code generator that produces code to read Microsoft Office files",
@@ -959,6 +965,12 @@
     "project_path": "kdemultimedia/dragon",
     "repo_path": "multimedia/dragon"
   },
+  "dragon-media-backend": {
+    "description": "Qt C++ library intended for desktop music players",
+    "name": "dragon-media-backend",
+    "project_path": "libraries/dragon-media-backend",
+    "repo_path": "libraries/dragon-media-backend"
+  },
   "drawy": {
     "description": "Your handy, infinite brainstorming tool!",
     "name": "drawy",
@@ -982,6 +994,12 @@
     "name": "dummy",
     "project_path": "sysadmin/dummy",
     "repo_path": "sysadmin/dummy"
+  },
+  "ebook-tools": {
+    "description": "Tooling to handle ebook files",
+    "name": "ebook-tools",
+    "project_path": "libs/ebook-tools",
+    "repo_path": "libraries/ebook-tools"
   },
   "ebookreader": {
     "description": "This project aims at providing a cross-platform e-book reader adapted for touch screens by using Qt/QML for its frontend and okular core library for its backend",
@@ -1019,11 +1037,23 @@
     "project_path": "kdesupport/emerge-history",
     "repo_path": "unmaintained/emerge-history"
   },
+  "encore-music": {
+    "description": "Music player for Plasma Bigscreen",
+    "name": "encore-music",
+    "project_path": "plasma-bigscreen/encore-music",
+    "repo_path": "plasma-bigscreen/encore-music"
+  },
   "etc-factory": {
     "description": "Tool for ensuring factory supplied changes apply to /etc",
     "name": "etc-factory",
     "project_path": "kde-linux/etc-factory",
     "repo_path": "kde-linux/etc-factory"
+  },
+  "etc-mstack": {
+    "description": "Tools to construct and manage the /etc mstack on KDE Linux",
+    "name": "etc-mstack",
+    "project_path": "kde-linux/etc-mstack",
+    "repo_path": "kde-linux/etc-mstack"
   },
   "eventviews": {
     "description": "Library for displaying and creating events and calendars",
@@ -1066,6 +1096,18 @@
     "name": "filelight",
     "project_path": "kdeutils/filelight",
     "repo_path": "utilities/filelight"
+  },
+  "flake8-kde-craft-blueprints": {
+    "description": "Collection of rules that check for common mistakes and best practice in blueprints for KDE Craft",
+    "name": "flake8-kde-craft-blueprints",
+    "project_path": "sdk/flake8-kde-craft-blueprints",
+    "repo_path": "sdk/flake8-kde-craft-blueprints"
+  },
+  "flatpak-installer-tooling": {
+    "description": "Tool for installing a set of Flatpaks from a declarative specification",
+    "name": "flatpak-installer-tooling",
+    "project_path": "sysadmin/flatpak-installer-tooling",
+    "repo_path": "system/flatpak-installer-tooling"
   },
   "flatpak-kcm": {
     "description": "Flatpak Permissions Management KCM",
@@ -1330,6 +1372,12 @@
     "name": "kaccessible",
     "project_path": "unmaintained/kaccessible",
     "repo_path": "unmaintained/kaccessible"
+  },
+  "kaccountautoconfig": {
+    "description": "KAccountAutoconfig - A library that automatically discovers and validates mail and calendar server configurations.",
+    "name": "kaccountautoconfig",
+    "project_path": "frameworks/kaccountautoconfig",
+    "repo_path": "frameworks/kaccountautoconfig"
   },
   "kaccounts-integration": {
     "description": "Online account management system and its Plasma integration components",
@@ -3563,6 +3611,12 @@
     "project_path": "kdebindings/ruby/korundum",
     "repo_path": "unmaintained/korundum"
   },
+  "korvus": {
+    "description": "Korvus allows you to share your location and displays you and your friends on a map",
+    "name": "korvus",
+    "project_path": "kdeutils/korvus",
+    "repo_path": "utilities/korvus"
+  },
   "kosmindoormap": {
     "description": "OSM multi-floor indoor map renderer",
     "name": "kosmindoormap",
@@ -3732,7 +3786,7 @@
     "repo_path": "network/krdc"
   },
   "krdp": {
-    "description": "Library and examples for creating an RDP server.",
+    "description": "A Remote Desktop Protocol server for the KDE Plasma desktop.",
     "name": "krdp",
     "project_path": "workspace/krdp",
     "repo_path": "plasma/krdp"
@@ -4469,6 +4523,12 @@
     "project_path": "unmaintained/kwhiteboard",
     "repo_path": "unmaintained/kwhiteboard"
   },
+  "kwi": {
+    "description": "Modern and fast terminal for KDE Plasma and other desktops",
+    "name": "kwi",
+    "project_path": "utilities/kwi",
+    "repo_path": "utilities/kwi"
+  },
   "kwidgetsaddons": {
     "description": "KWidgetsAddons",
     "name": "kwidgetsaddons",
@@ -4565,17 +4625,773 @@
     "project_path": "graphics/kxstitch",
     "repo_path": "graphics/kxstitch"
   },
+  "l10n-af": {
+    "description": "Internationalization and Localization for Afrikaans",
+    "name": "l10n-af",
+    "project_path": "localization/l10n-af",
+    "repo_path": "localization/l10n-af"
+  },
+  "l10n-am": {
+    "description": "Internationalization and Localization for Amharic",
+    "name": "l10n-am",
+    "project_path": "localization/l10n-am",
+    "repo_path": "localization/l10n-am"
+  },
+  "l10n-ar": {
+    "description": "Internationalization and Localization for Arabic",
+    "name": "l10n-ar",
+    "project_path": "localization/l10n-ar",
+    "repo_path": "localization/l10n-ar"
+  },
+  "l10n-as": {
+    "description": "Internationalization and Localization for Assamese",
+    "name": "l10n-as",
+    "project_path": "localization/l10n-as",
+    "repo_path": "localization/l10n-as"
+  },
+  "l10n-ast": {
+    "description": "Internationalization and Localization for Asturian",
+    "name": "l10n-ast",
+    "project_path": "localization/l10n-ast",
+    "repo_path": "localization/l10n-ast"
+  },
+  "l10n-az": {
+    "description": "Internationalization and Localization for Azerbaijani",
+    "name": "l10n-az",
+    "project_path": "localization/l10n-az",
+    "repo_path": "localization/l10n-az"
+  },
+  "l10n-be": {
+    "description": "Internationalization and Localization for Belarusian",
+    "name": "l10n-be",
+    "project_path": "localization/l10n-be",
+    "repo_path": "localization/l10n-be"
+  },
+  "l10n-be-latin": {
+    "description": "Internationalization and Localization for Belarusian Latin",
+    "name": "l10n-be-latin",
+    "project_path": "localization/l10n-be-latin",
+    "repo_path": "localization/l10n-be-latin"
+  },
+  "l10n-bg": {
+    "description": "Internationalization and Localization for Bulgarian",
+    "name": "l10n-bg",
+    "project_path": "localization/l10n-bg",
+    "repo_path": "localization/l10n-bg"
+  },
+  "l10n-bn": {
+    "description": "Internationalization and Localization for Bengali",
+    "name": "l10n-bn",
+    "project_path": "localization/l10n-bn",
+    "repo_path": "localization/l10n-bn"
+  },
+  "l10n-bn_IN": {
+    "description": "Internationalization and Localization for Bengali - India",
+    "name": "l10n-bn_IN",
+    "project_path": "localization/l10n-bn_IN",
+    "repo_path": "localization/l10n-bn_IN"
+  },
+  "l10n-br": {
+    "description": "Internationalization and Localization for Breton",
+    "name": "l10n-br",
+    "project_path": "localization/l10n-br",
+    "repo_path": "localization/l10n-br"
+  },
+  "l10n-bs": {
+    "description": "Internationalization and Localization for Bosnian",
+    "name": "l10n-bs",
+    "project_path": "localization/l10n-bs",
+    "repo_path": "localization/l10n-bs"
+  },
+  "l10n-ca": {
+    "description": "Internationalization and Localization for Catalan",
+    "name": "l10n-ca",
+    "project_path": "localization/l10n-ca",
+    "repo_path": "localization/l10n-ca"
+  },
+  "l10n-ca-valencia": {
+    "description": "Internationalization and Localization for Catalan Valencian",
+    "name": "l10n-ca-valencia",
+    "project_path": "localization/l10n-ca-valencia",
+    "repo_path": "localization/l10n-ca-valencia"
+  },
+  "l10n-crh": {
+    "description": "Internationalization and Localization for Crimean Tatar - Turkish",
+    "name": "l10n-crh",
+    "project_path": "localization/l10n-crh",
+    "repo_path": "localization/l10n-crh"
+  },
+  "l10n-cs": {
+    "description": "Internationalization and Localization for Czech",
+    "name": "l10n-cs",
+    "project_path": "localization/l10n-cs",
+    "repo_path": "localization/l10n-cs"
+  },
+  "l10n-csb": {
+    "description": "Internationalization and Localization for Kashubian",
+    "name": "l10n-csb",
+    "project_path": "localization/l10n-csb",
+    "repo_path": "localization/l10n-csb"
+  },
+  "l10n-cy": {
+    "description": "Internationalization and Localization for Welsh",
+    "name": "l10n-cy",
+    "project_path": "localization/l10n-cy",
+    "repo_path": "localization/l10n-cy"
+  },
+  "l10n-da": {
+    "description": "Internationalization and Localization for Danish",
+    "name": "l10n-da",
+    "project_path": "localization/l10n-da",
+    "repo_path": "localization/l10n-da"
+  },
+  "l10n-de": {
+    "description": "Internationalization and Localization for German",
+    "name": "l10n-de",
+    "project_path": "localization/l10n-de",
+    "repo_path": "localization/l10n-de"
+  },
+  "l10n-el": {
+    "description": "Internationalization and Localization for Greek",
+    "name": "l10n-el",
+    "project_path": "localization/l10n-el",
+    "repo_path": "localization/l10n-el"
+  },
+  "l10n-en": {
+    "description": "Internationalization and Localization for English",
+    "name": "l10n-en",
+    "project_path": "localization/l10n-en",
+    "repo_path": "localization/l10n-en"
+  },
+  "l10n-en_GB": {
+    "description": "Internationalization and Localization for British English",
+    "name": "l10n-en_GB",
+    "project_path": "localization/l10n-en_GB",
+    "repo_path": "localization/l10n-en_GB"
+  },
+  "l10n-eo": {
+    "description": "Internationalization and Localization for Esperanto",
+    "name": "l10n-eo",
+    "project_path": "localization/l10n-eo",
+    "repo_path": "localization/l10n-eo"
+  },
+  "l10n-es": {
+    "description": "Internationalization and Localization for Spanish",
+    "name": "l10n-es",
+    "project_path": "localization/l10n-es",
+    "repo_path": "localization/l10n-es"
+  },
+  "l10n-et": {
+    "description": "Internationalization and Localization for Estonian",
+    "name": "l10n-et",
+    "project_path": "localization/l10n-et",
+    "repo_path": "localization/l10n-et"
+  },
+  "l10n-eu": {
+    "description": "Internationalization and Localization for Basque",
+    "name": "l10n-eu",
+    "project_path": "localization/l10n-eu",
+    "repo_path": "localization/l10n-eu"
+  },
+  "l10n-fa": {
+    "description": "Internationalization and Localization for Persian",
+    "name": "l10n-fa",
+    "project_path": "localization/l10n-fa",
+    "repo_path": "localization/l10n-fa"
+  },
+  "l10n-fi": {
+    "description": "Internationalization and Localization for Finnish",
+    "name": "l10n-fi",
+    "project_path": "localization/l10n-fi",
+    "repo_path": "localization/l10n-fi"
+  },
+  "l10n-fo": {
+    "description": "Internationalization and Localization for Faroese",
+    "name": "l10n-fo",
+    "project_path": "localization/l10n-fo",
+    "repo_path": "localization/l10n-fo"
+  },
+  "l10n-fr": {
+    "description": "Internationalization and Localization for French",
+    "name": "l10n-fr",
+    "project_path": "localization/l10n-fr",
+    "repo_path": "localization/l10n-fr"
+  },
+  "l10n-fy": {
+    "description": "Internationalization and Localization for Frisian",
+    "name": "l10n-fy",
+    "project_path": "localization/l10n-fy",
+    "repo_path": "localization/l10n-fy"
+  },
+  "l10n-ga": {
+    "description": "Internationalization and Localization for Irish",
+    "name": "l10n-ga",
+    "project_path": "localization/l10n-ga",
+    "repo_path": "localization/l10n-ga"
+  },
+  "l10n-gd": {
+    "description": "Internationalization and Localization for Scottish Gaelic",
+    "name": "l10n-gd",
+    "project_path": "localization/l10n-gd",
+    "repo_path": "localization/l10n-gd"
+  },
+  "l10n-gl": {
+    "description": "Internationalization and Localization for Galician",
+    "name": "l10n-gl",
+    "project_path": "localization/l10n-gl",
+    "repo_path": "localization/l10n-gl"
+  },
+  "l10n-gu": {
+    "description": "Internationalization and Localization for Gujarati",
+    "name": "l10n-gu",
+    "project_path": "localization/l10n-gu",
+    "repo_path": "localization/l10n-gu"
+  },
+  "l10n-ha": {
+    "description": "Internationalization and Localization for Hausa",
+    "name": "l10n-ha",
+    "project_path": "localization/l10n-ha",
+    "repo_path": "localization/l10n-ha"
+  },
+  "l10n-he": {
+    "description": "Internationalization and Localization for Hebrew",
+    "name": "l10n-he",
+    "project_path": "localization/l10n-he",
+    "repo_path": "localization/l10n-he"
+  },
+  "l10n-hi": {
+    "description": "Internationalization and Localization for Hindi \u0939\u093f\u0928\u094d\u0926\u0940",
+    "name": "l10n-hi",
+    "project_path": "localization/l10n-hi",
+    "repo_path": "localization/l10n-hi"
+  },
+  "l10n-hne": {
+    "description": "Internationalization and Localization for Chhattisgarhi",
+    "name": "l10n-hne",
+    "project_path": "localization/l10n-hne",
+    "repo_path": "localization/l10n-hne"
+  },
+  "l10n-hr": {
+    "description": "Internationalization and Localization for Croatian Hrvatski",
+    "name": "l10n-hr",
+    "project_path": "localization/l10n-hr",
+    "repo_path": "localization/l10n-hr"
+  },
+  "l10n-hsb": {
+    "description": "Internationalization and Localization for Upper Sorbian",
+    "name": "l10n-hsb",
+    "project_path": "localization/l10n-hsb",
+    "repo_path": "localization/l10n-hsb"
+  },
+  "l10n-hu": {
+    "description": "Internationalization and Localization for Hungarian",
+    "name": "l10n-hu",
+    "project_path": "localization/l10n-hu",
+    "repo_path": "localization/l10n-hu"
+  },
+  "l10n-hy": {
+    "description": "Internationalization and Localization for Armenian",
+    "name": "l10n-hy",
+    "project_path": "localization/l10n-hy",
+    "repo_path": "localization/l10n-hy"
+  },
+  "l10n-ia": {
+    "description": "Internationalization and Localization for Interlingua",
+    "name": "l10n-ia",
+    "project_path": "localization/l10n-ia",
+    "repo_path": "localization/l10n-ia"
+  },
+  "l10n-id": {
+    "description": "Internationalization and Localization for Indonesian",
+    "name": "l10n-id",
+    "project_path": "localization/l10n-id",
+    "repo_path": "localization/l10n-id"
+  },
+  "l10n-ie": {
+    "description": "Internationalization and Localization for Interlingue",
+    "name": "l10n-ie",
+    "project_path": "localization/l10n-ie",
+    "repo_path": "localization/l10n-ie"
+  },
+  "l10n-is": {
+    "description": "Internationalization and Localization for Icelandic",
+    "name": "l10n-is",
+    "project_path": "localization/l10n-is",
+    "repo_path": "localization/l10n-is"
+  },
+  "l10n-it": {
+    "description": "Internationalization and Localization for Italian",
+    "name": "l10n-it",
+    "project_path": "localization/l10n-it",
+    "repo_path": "localization/l10n-it"
+  },
+  "l10n-ja": {
+    "description": "Internationalization and Localization for Japanese",
+    "name": "l10n-ja",
+    "project_path": "localization/l10n-ja",
+    "repo_path": "localization/l10n-ja"
+  },
+  "l10n-ka": {
+    "description": "Internationalization and Localization for Georgian",
+    "name": "l10n-ka",
+    "project_path": "localization/l10n-ka",
+    "repo_path": "localization/l10n-ka"
+  },
+  "l10n-kab": {
+    "description": "Internationalization and Localization for Kabyle",
+    "name": "l10n-kab",
+    "project_path": "localization/l10n-kab",
+    "repo_path": "localization/l10n-kab"
+  },
+  "l10n-kk": {
+    "description": "Internationalization and Localization for Kazakh",
+    "name": "l10n-kk",
+    "project_path": "localization/l10n-kk",
+    "repo_path": "localization/l10n-kk"
+  },
+  "l10n-km": {
+    "description": "Internationalization and Localization for Khmer",
+    "name": "l10n-km",
+    "project_path": "localization/l10n-km",
+    "repo_path": "localization/l10n-km"
+  },
+  "l10n-kn": {
+    "description": "Internationalization and Localization for Kannada",
+    "name": "l10n-kn",
+    "project_path": "localization/l10n-kn",
+    "repo_path": "localization/l10n-kn"
+  },
+  "l10n-ko": {
+    "description": "Internationalization and Localization for Korean \ud55c\uad6d\uc5b4",
+    "name": "l10n-ko",
+    "project_path": "localization/l10n-ko",
+    "repo_path": "localization/l10n-ko"
+  },
+  "l10n-ku": {
+    "description": "Internationalization and Localization for Kurdish",
+    "name": "l10n-ku",
+    "project_path": "localization/l10n-ku",
+    "repo_path": "localization/l10n-ku"
+  },
+  "l10n-ky": {
+    "description": "Internationalization and Localization for Kirghiz",
+    "name": "l10n-ky",
+    "project_path": "localization/l10n-ky",
+    "repo_path": "localization/l10n-ky"
+  },
+  "l10n-lb": {
+    "description": "Internationalization and Localization for Luxembourgish",
+    "name": "l10n-lb",
+    "project_path": "localization/l10n-lb",
+    "repo_path": "localization/l10n-lb"
+  },
+  "l10n-lg": {
+    "description": "Internationalization and Localization for Luganda",
+    "name": "l10n-lg",
+    "project_path": "localization/l10n-lg",
+    "repo_path": "localization/l10n-lg"
+  },
+  "l10n-lo": {
+    "description": "Internationalization and Localization for Lao",
+    "name": "l10n-lo",
+    "project_path": "localization/l10n-lo",
+    "repo_path": "localization/l10n-lo"
+  },
+  "l10n-lt": {
+    "description": "Internationalization and Localization for Lithuanian",
+    "name": "l10n-lt",
+    "project_path": "localization/l10n-lt",
+    "repo_path": "localization/l10n-lt"
+  },
+  "l10n-lv": {
+    "description": "Internationalization and Localization for Latvian",
+    "name": "l10n-lv",
+    "project_path": "localization/l10n-lv",
+    "repo_path": "localization/l10n-lv"
+  },
+  "l10n-mai": {
+    "description": "Internationalization and Localization for Maithili",
+    "name": "l10n-mai",
+    "project_path": "localization/l10n-mai",
+    "repo_path": "localization/l10n-mai"
+  },
+  "l10n-mi": {
+    "description": "Internationalization and Localization for Maori",
+    "name": "l10n-mi",
+    "project_path": "localization/l10n-mi",
+    "repo_path": "localization/l10n-mi"
+  },
+  "l10n-mk": {
+    "description": "Internationalization and Localization for Macedonian",
+    "name": "l10n-mk",
+    "project_path": "localization/l10n-mk",
+    "repo_path": "localization/l10n-mk"
+  },
+  "l10n-ml": {
+    "description": "Internationalization and Localization for Malayalam",
+    "name": "l10n-ml",
+    "project_path": "localization/l10n-ml",
+    "repo_path": "localization/l10n-ml"
+  },
+  "l10n-mn": {
+    "description": "Internationalization and Localization for Mongolian",
+    "name": "l10n-mn",
+    "project_path": "localization/l10n-mn",
+    "repo_path": "localization/l10n-mn"
+  },
+  "l10n-mr": {
+    "description": "Internationalization and Localization for Marathi",
+    "name": "l10n-mr",
+    "project_path": "localization/l10n-mr",
+    "repo_path": "localization/l10n-mr"
+  },
+  "l10n-ms": {
+    "description": "Internationalization and Localization for Malay",
+    "name": "l10n-ms",
+    "project_path": "localization/l10n-ms",
+    "repo_path": "localization/l10n-ms"
+  },
+  "l10n-mt": {
+    "description": "Internationalization and Localization for Maltese",
+    "name": "l10n-mt",
+    "project_path": "localization/l10n-mt",
+    "repo_path": "localization/l10n-mt"
+  },
+  "l10n-my": {
+    "description": "Internationalization and Localization for Burmese",
+    "name": "l10n-my",
+    "project_path": "localization/l10n-my",
+    "repo_path": "localization/l10n-my"
+  },
+  "l10n-nan_TW": {
+    "description": "Internationalization and Localization for Min Nan - Taiwan",
+    "name": "l10n-nan_TW",
+    "project_path": "localization/l10n-nan_TW",
+    "repo_path": "localization/l10n-nan_TW"
+  },
+  "l10n-nan_TW-latin": {
+    "description": "Internationalization and Localization for Min Nan - Taiwan Latin",
+    "name": "l10n-nan_TW-latin",
+    "project_path": "localization/l10n-nan_TW-latin",
+    "repo_path": "localization/l10n-nan_TW-latin"
+  },
+  "l10n-nb": {
+    "description": "Internationalization and Localization for Norwegian Bokm\u00e5l",
+    "name": "l10n-nb",
+    "project_path": "localization/l10n-nb",
+    "repo_path": "localization/l10n-nb"
+  },
+  "l10n-nds": {
+    "description": "Internationalization and Localization for Low Saxon",
+    "name": "l10n-nds",
+    "project_path": "localization/l10n-nds",
+    "repo_path": "localization/l10n-nds"
+  },
+  "l10n-ne": {
+    "description": "Internationalization and Localization for Nepali",
+    "name": "l10n-ne",
+    "project_path": "localization/l10n-ne",
+    "repo_path": "localization/l10n-ne"
+  },
+  "l10n-nl": {
+    "description": "Internationalization and Localization for Dutch",
+    "name": "l10n-nl",
+    "project_path": "localization/l10n-nl",
+    "repo_path": "localization/l10n-nl"
+  },
+  "l10n-nn": {
+    "description": "Internationalization and Localization for Norwegian Nynorsk",
+    "name": "l10n-nn",
+    "project_path": "localization/l10n-nn",
+    "repo_path": "localization/l10n-nn"
+  },
+  "l10n-nso": {
+    "description": "Internationalization and Localization for Northern Sotho",
+    "name": "l10n-nso",
+    "project_path": "localization/l10n-nso",
+    "repo_path": "localization/l10n-nso"
+  },
+  "l10n-oc": {
+    "description": "Internationalization and Localization for Occitan",
+    "name": "l10n-oc",
+    "project_path": "localization/l10n-oc",
+    "repo_path": "localization/l10n-oc"
+  },
+  "l10n-or": {
+    "description": "Internationalization and Localization for Oriya",
+    "name": "l10n-or",
+    "project_path": "localization/l10n-or",
+    "repo_path": "localization/l10n-or"
+  },
+  "l10n-pa": {
+    "description": "Internationalization and Localization for Punjabi",
+    "name": "l10n-pa",
+    "project_path": "localization/l10n-pa",
+    "repo_path": "localization/l10n-pa"
+  },
+  "l10n-pl": {
+    "description": "Internationalization and Localization for Polish",
+    "name": "l10n-pl",
+    "project_path": "localization/l10n-pl",
+    "repo_path": "localization/l10n-pl"
+  },
+  "l10n-ps": {
+    "description": "Internationalization and Localization for Pashto",
+    "name": "l10n-ps",
+    "project_path": "localization/l10n-ps",
+    "repo_path": "localization/l10n-ps"
+  },
+  "l10n-pt": {
+    "description": "Internationalization and Localization for Portuguese",
+    "name": "l10n-pt",
+    "project_path": "localization/l10n-pt",
+    "repo_path": "localization/l10n-pt"
+  },
+  "l10n-pt_BR": {
+    "description": "Internationalization and Localization for Brazilian Portuguese",
+    "name": "l10n-pt_BR",
+    "project_path": "localization/l10n-pt_BR",
+    "repo_path": "localization/l10n-pt_BR"
+  },
+  "l10n-ro": {
+    "description": "Internationalization and Localization for Romanian",
+    "name": "l10n-ro",
+    "project_path": "localization/l10n-ro",
+    "repo_path": "localization/l10n-ro"
+  },
+  "l10n-ru": {
+    "description": "Internationalization and Localization for Russian",
+    "name": "l10n-ru",
+    "project_path": "localization/l10n-ru",
+    "repo_path": "localization/l10n-ru"
+  },
+  "l10n-rw": {
+    "description": "Internationalization and Localization for Kinyarwanda",
+    "name": "l10n-rw",
+    "project_path": "localization/l10n-rw",
+    "repo_path": "localization/l10n-rw"
+  },
+  "l10n-sa": {
+    "description": "Internationalization and Localization for Sanskrit",
+    "name": "l10n-sa",
+    "project_path": "localization/l10n-sa",
+    "repo_path": "localization/l10n-sa"
+  },
+  "l10n-se": {
+    "description": "Internationalization and Localization for Northern Sami",
+    "name": "l10n-se",
+    "project_path": "localization/l10n-se",
+    "repo_path": "localization/l10n-se"
+  },
+  "l10n-si": {
+    "description": "Internationalization and Localization for Sinhala",
+    "name": "l10n-si",
+    "project_path": "localization/l10n-si",
+    "repo_path": "localization/l10n-si"
+  },
+  "l10n-sk": {
+    "description": "Internationalization and Localization for Slovak",
+    "name": "l10n-sk",
+    "project_path": "localization/l10n-sk",
+    "repo_path": "localization/l10n-sk"
+  },
+  "l10n-sl": {
+    "description": "Internationalization and Localization for Slovenian",
+    "name": "l10n-sl",
+    "project_path": "localization/l10n-sl",
+    "repo_path": "localization/l10n-sl"
+  },
+  "l10n-sq": {
+    "description": "Internationalization and Localization for Albanian",
+    "name": "l10n-sq",
+    "project_path": "localization/l10n-sq",
+    "repo_path": "localization/l10n-sq"
+  },
+  "l10n-sr": {
+    "description": "Internationalization and Localization for Serbian",
+    "name": "l10n-sr",
+    "project_path": "localization/l10n-sr",
+    "repo_path": "localization/l10n-sr"
+  },
+  "l10n-sr-ijekavian": {
+    "description": "Internationalization and Localization for Serbian Ijekavian",
+    "name": "l10n-sr-ijekavian",
+    "project_path": "localization/l10n-sr-ijekavian",
+    "repo_path": "localization/l10n-sr-ijekavian"
+  },
+  "l10n-sr-ijekavianlatin": {
+    "description": "Internationalization and Localization for Serbian Ijekavian Latin",
+    "name": "l10n-sr-ijekavianlatin",
+    "project_path": "localization/l10n-sr-ijekavianlatin",
+    "repo_path": "localization/l10n-sr-ijekavianlatin"
+  },
+  "l10n-sr-latin": {
+    "description": "Internationalization and Localization for Serbian Latin",
+    "name": "l10n-sr-latin",
+    "project_path": "localization/l10n-sr-latin",
+    "repo_path": "localization/l10n-sr-latin"
+  },
+  "l10n-ss": {
+    "description": "Internationalization and Localization for Swati",
+    "name": "l10n-ss",
+    "project_path": "localization/l10n-ss",
+    "repo_path": "localization/l10n-ss"
+  },
+  "l10n-summit": {
+    "description": "Utilities and other configuration necessary to run summit based localization for a given language",
+    "name": "l10n-summit",
+    "project_path": "localization/l10n-summit",
+    "repo_path": "localization/l10n-summit"
+  },
+  "l10n-sv": {
+    "description": "Internationalization and Localization for Swedish",
+    "name": "l10n-sv",
+    "project_path": "localization/l10n-sv",
+    "repo_path": "localization/l10n-sv"
+  },
+  "l10n-sw": {
+    "description": "Internationalization and Localization for Swahili",
+    "name": "l10n-sw",
+    "project_path": "localization/l10n-sw",
+    "repo_path": "localization/l10n-sw"
+  },
+  "l10n-ta": {
+    "description": "Internationalization and Localization for Tamil",
+    "name": "l10n-ta",
+    "project_path": "localization/l10n-ta",
+    "repo_path": "localization/l10n-ta"
+  },
+  "l10n-te": {
+    "description": "Internationalization and Localization for Telugu",
+    "name": "l10n-te",
+    "project_path": "localization/l10n-te",
+    "repo_path": "localization/l10n-te"
+  },
   "l10n-templates": {
     "description": "Templates for localization of KDE software",
     "name": "l10n-templates",
     "project_path": "localization/l10n-templates",
     "repo_path": "localization/l10n-templates"
   },
+  "l10n-templates-history": {
+    "description": "Templates for localization of KDE software",
+    "name": "l10n-templates-history",
+    "project_path": "localization/l10n-templates-history",
+    "repo_path": "localization/l10n-templates-history"
+  },
+  "l10n-tg": {
+    "description": "Internationalization and Localization for Tajik",
+    "name": "l10n-tg",
+    "project_path": "localization/l10n-tg",
+    "repo_path": "localization/l10n-tg"
+  },
+  "l10n-th": {
+    "description": "Internationalization and Localization for Thai",
+    "name": "l10n-th",
+    "project_path": "localization/l10n-th",
+    "repo_path": "localization/l10n-th"
+  },
+  "l10n-tn": {
+    "description": "Internationalization and Localization for Tswana",
+    "name": "l10n-tn",
+    "project_path": "localization/l10n-tn",
+    "repo_path": "localization/l10n-tn"
+  },
+  "l10n-tok": {
+    "description": "Internationalization and Localization for Toki Pona",
+    "name": "l10n-tok",
+    "project_path": "localization/l10n-tok",
+    "repo_path": "localization/l10n-tok"
+  },
+  "l10n-tr": {
+    "description": "Internationalization and Localization for Turkish",
+    "name": "l10n-tr",
+    "project_path": "localization/l10n-tr",
+    "repo_path": "localization/l10n-tr"
+  },
+  "l10n-tt": {
+    "description": "Internationalization and Localization for Tatar",
+    "name": "l10n-tt",
+    "project_path": "localization/l10n-tt",
+    "repo_path": "localization/l10n-tt"
+  },
+  "l10n-ug": {
+    "description": "Internationalization and Localization for Uyghur",
+    "name": "l10n-ug",
+    "project_path": "localization/l10n-ug",
+    "repo_path": "localization/l10n-ug"
+  },
+  "l10n-uk": {
+    "description": "Internationalization and Localization for Ukrainian",
+    "name": "l10n-uk",
+    "project_path": "localization/l10n-uk",
+    "repo_path": "localization/l10n-uk"
+  },
   "l10n-umbrella": {
     "description": "Umbrella repository to allow checking out the most current version of all languages",
     "name": "l10n-umbrella",
     "project_path": "localization/l10n-umbrella",
     "repo_path": "localization/l10n-umbrella"
+  },
+  "l10n-uz": {
+    "description": "Internationalization and Localization for Uzbek",
+    "name": "l10n-uz",
+    "project_path": "localization/l10n-uz",
+    "repo_path": "localization/l10n-uz"
+  },
+  "l10n-uz-cyrillic": {
+    "description": "Internationalization and Localization for Uzbek Cyrillic",
+    "name": "l10n-uz-cyrillic",
+    "project_path": "localization/l10n-uz-cyrillic",
+    "repo_path": "localization/l10n-uz-cyrillic"
+  },
+  "l10n-ven": {
+    "description": "Internationalization and Localization for Venda",
+    "name": "l10n-ven",
+    "project_path": "localization/l10n-ven",
+    "repo_path": "localization/l10n-ven"
+  },
+  "l10n-vi": {
+    "description": "Internationalization and Localization for Vietnamese",
+    "name": "l10n-vi",
+    "project_path": "localization/l10n-vi",
+    "repo_path": "localization/l10n-vi"
+  },
+  "l10n-wa": {
+    "description": "Internationalization and Localization for Walloon",
+    "name": "l10n-wa",
+    "project_path": "localization/l10n-wa",
+    "repo_path": "localization/l10n-wa"
+  },
+  "l10n-xh": {
+    "description": "Internationalization and Localization for Xhosa",
+    "name": "l10n-xh",
+    "project_path": "localization/l10n-xh",
+    "repo_path": "localization/l10n-xh"
+  },
+  "l10n-zh_CN": {
+    "description": "Internationalization and Localization for Chinese Simplified",
+    "name": "l10n-zh_CN",
+    "project_path": "localization/l10n-zh_CN",
+    "repo_path": "localization/l10n-zh_CN"
+  },
+  "l10n-zh_HK": {
+    "description": "Internationalization and Localization for Chinese Hong Kong",
+    "name": "l10n-zh_HK",
+    "project_path": "localization/l10n-zh_HK",
+    "repo_path": "localization/l10n-zh_HK"
+  },
+  "l10n-zh_TW": {
+    "description": "Internationalization and Localization for Chinese Traditional",
+    "name": "l10n-zh_TW",
+    "project_path": "localization/l10n-zh_TW",
+    "repo_path": "localization/l10n-zh_TW"
+  },
+  "l10n-zu": {
+    "description": "Internationalization and Localization for Zulu",
+    "name": "l10n-zu",
+    "project_path": "localization/l10n-zu",
+    "repo_path": "localization/l10n-zu"
   },
   "labplot": {
     "description": "LabPlot is a FREE, open source and cross-platform Data Visualization and Analysis software accessible to everyone.",
@@ -4930,6 +5746,12 @@
     "name": "mailimporter",
     "project_path": "pim/mailimporter",
     "repo_path": "pim/mailimporter"
+  },
+  "maki": {
+    "description": "Standing for \"Maki is A KDE Inspector\", Maki is a Quick File Previewer for KDE Plasma.",
+    "name": "maki",
+    "project_path": "system/maki",
+    "repo_path": "system/maki"
   },
   "mangonel": {
     "description": "Simple and pretty application launcher",
@@ -5465,6 +6287,12 @@
     "project_path": "kdegraphics/okular",
     "repo_path": "graphics/okular"
   },
+  "openqa-needler": {
+    "description": "Utility to create and edit needles for openQA test suites.",
+    "name": "openqa-needler",
+    "project_path": "sdk/openqa-needler",
+    "repo_path": "sdk/openqa-needler"
+  },
   "optiimage": {
     "description": "Optimize your images with OptiImage, a useful image compressor that supports PNG, JPEG, WebP and SVG file types.",
     "name": "optiimage",
@@ -5506,6 +6334,12 @@
     "name": "oxygen-icons",
     "project_path": "frameworks/oxygen-icons",
     "repo_path": "frameworks/oxygen-icons"
+  },
+  "oxygen-labs": {
+    "description": "Oxygen-Labs is an umbrella project for experimental Oxygen-related desktop work",
+    "name": "oxygen-labs",
+    "project_path": "libraries/oxygen-labs",
+    "repo_path": "libraries/oxygen-labs"
   },
   "oxygen-sounds": {
     "description": "The Oxygen Sound Theme",
@@ -5714,8 +6548,8 @@
   "plank-player": {
     "description": "Multimedia Player for playing local files on Plasma Bigscreen allowing navigation with just a remote control",
     "name": "plank-player",
-    "project_path": "workspace/plank-player",
-    "repo_path": "plasma/plank-player"
+    "project_path": "plasma-bigscreen/plank-player",
+    "repo_path": "plasma-bigscreen/plank-player"
   },
   "plasma-active-kickstart": {
     "description": "Repository of Kickstart and Yaml files used to create filesystem images of Plasma Active device adaptations",
@@ -5880,13 +6714,13 @@
     "repo_path": "plasma/plasma-nano"
   },
   "plasma-nm": {
-    "description": "Plasma applet written in QML for managing network connections",
+    "description": "Plasma integration for NetworkManager",
     "name": "plasma-nm",
     "project_path": "workspace/plasma-nm",
     "repo_path": "plasma/plasma-nm"
   },
   "plasma-pa": {
-    "description": "Plasma applet for audio volume management using PulseAudio",
+    "description": "Plasma integration for PulseAudio",
     "name": "plasma-pa",
     "project_path": "workspace/plasma-pa",
     "repo_path": "plasma/plasma-pa"
@@ -6245,6 +7079,12 @@
     "project_path": "libraries/qrtfreader",
     "repo_path": "libraries/qrtfreader"
   },
+  "qt-flatpak-integration": {
+    "description": "Plugins for integrating Qt into a Flatpak environment",
+    "name": "qt-flatpak-integration",
+    "project_path": "libraries/qt-flatpak-integration",
+    "repo_path": "libraries/qt-flatpak-integration"
+  },
   "qt1": {
     "description": "Historical copy of Qt 1, adapted to compile on modern systems (circa. 2016)",
     "name": "qt1",
@@ -6448,6 +7288,12 @@
     "name": "sddm-kcm",
     "project_path": "workspace/sddm-kcm",
     "repo_path": "plasma/sddm-kcm"
+  },
+  "seabass": {
+    "description": "DJ Toolbox",
+    "name": "seabass",
+    "project_path": "multimedia/seabass",
+    "repo_path": "multimedia/seabass"
   },
   "selenium-webdriver-at-spi": {
     "description": "Selenium/Appium WebDriver implementation based on AT-SPI Accessibility",
@@ -7043,6 +7889,12 @@
     "project_path": "sysadmin/neon-tooling",
     "repo_path": "sysadmin/neon-tooling"
   },
+  "sysadmin-oss-fuzz-watcher": {
+    "description": "Repository to perform monitoring of KDE projects on oss-fuzz",
+    "name": "sysadmin-oss-fuzz-watcher",
+    "project_path": "sysadmin/oss-fuzz-watcher",
+    "repo_path": "sysadmin/oss-fuzz-watcher"
+  },
   "sysadmin-projects-api": {
     "description": "API for Projects",
     "name": "sysadmin-projects-api",
@@ -7066,6 +7918,12 @@
     "name": "sysadmin-release-tools",
     "project_path": "sysadmin/release-tools",
     "repo_path": "sysadmin/release-tools"
+  },
+  "sysadmin-renovate-bot": {
+    "description": "Runner and KDE specific customisations for renovatebot - keeping dependencies up to date",
+    "name": "sysadmin-renovate-bot",
+    "project_path": "sysadmin/renovate-bot",
+    "repo_path": "sysadmin/renovate-bot"
   },
   "sysadmin-replicant": {
     "description": "Agent to mirror all repositories, and changes in them, from a Gitlab instance",
@@ -8662,6 +9520,18 @@
     "name": "wikitolearn-translation",
     "project_path": "www/wikitolearn-translation",
     "repo_path": "unmaintained/wikitolearn-translation"
+  },
+  "workspace-mcp-server": {
+    "description": "MCP server for the KDE Plasma workspace",
+    "name": "workspace-mcp-server",
+    "project_path": "system/workspace-mcp-server",
+    "repo_path": "system/workspace-mcp-server"
+  },
+  "workspace-recovery-assistant": {
+    "description": "Assistant which helps to diagnose and fix common problems on KDE Plasma desktop",
+    "name": "workspace-recovery-assistant",
+    "project_path": "system/workspace-recovery-assistant",
+    "repo_path": "system/workspace-recovery-assistant"
   },
   "xbuilder": {
     "description": "SDK allowing creation of packages for Plasma Mobile",

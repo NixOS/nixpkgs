@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "airthings-cloud";
-  version = "0.3.1";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Danielhiversen";
     repo = "pyAirthings";
     tag = finalAttrs.version;
-    hash = "sha256-HOhzMKYrKk3OvcfGc9/1Jrend/sjW0ZOmgNVr57jr7k=";
+    hash = "sha256-LVYzPAo84ZW1bdkKZ0Es6Rzb+yC1Ui6AIbkcdfuIMlo=";
   };
 
   build-system = [ setuptools ];

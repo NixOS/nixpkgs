@@ -2,48 +2,47 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  SDL2,
+  sdl3,
   libGL,
   cmake,
   makeWrapper,
+  unstableGitUpdater,
+  xcbuild,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bugdom";
-  version = "1.3.4";
+  version = "1.3.4-unstable-2025-03-08";
 
   src = fetchFromGitHub {
     owner = "jorio";
     repo = "bugdom";
-    tag = finalAttrs.version;
-    hash = "sha256-0c7v5tSqYuqtLOFl4sqD7+naJNqX/wlKHVntkZQGJ8A=";
+    rev = "7d7ad9979a86a7a149a85611bb01b06a339f4805";
+    hash = "sha256-DGOKb2k4j6fuykQnLdys4knPf1hWxp3Q1yqS8jFoX3c=";
     fetchSubmodules = true;
   };
 
+  # CMake generates Info.plist read-only, plutil rewrites it in place
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    # Expects SDL2.framework in specific location, which we don't have
-    # Passing this in cmakeFlags doesn't work because the path is hard-coded for Darwin
-    substituteInPlace cmake/FindSDL2.cmake \
-      --replace 'set(SDL2_LIBRARIES' 'set(SDL2_LIBRARIES "${SDL2}/lib/libSDL2.dylib") #'
-    # Expects plutil, which we don't have
-    sed -i '/plutil/d' CMakeLists.txt
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'COMMAND plutil' 'COMMAND chmod u+w ''${INFO_PLIST} COMMAND plutil'
   '';
 
   buildInputs = [
 
-    SDL2
+    sdl3
     libGL
   ];
 
   nativeBuildInputs = [
     cmake
     makeWrapper
-  ];
+  ]
+  # for plutil, which sets Info.plist keys after linking
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
 
   cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
-    # Expects SDL2.framework in specific location, which we don't have
-    "-DSDL2_INCLUDE_DIRS=${lib.getInclude SDL2}/include/SDL2"
   ];
 
   # The game data has nothing to strip, and strip segfaults on some of its textures
@@ -77,11 +76,16 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = unstableGitUpdater { };
+
   meta = {
     description = "Port of Bugdom, a 1999 Macintosh game by Pangea Software, for modern operating systems";
     homepage = "https://github.com/jorio/Bugdom";
     license = lib.licenses.cc-by-sa-40;
-    maintainers = with lib.maintainers; [ lux ];
+    maintainers = with lib.maintainers; [
+      iedame
+      lux
+    ];
     mainProgram = "Bugdom";
     platforms = lib.platforms.unix;
   };

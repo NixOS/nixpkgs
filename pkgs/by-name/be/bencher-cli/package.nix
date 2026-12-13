@@ -11,17 +11,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bencher-cli";
-  version = "0.6.16";
+  version = "0.6.19";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bencherdev";
     repo = "bencher";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-00ciVT9j50DAf+W7h2uSeb9KOErrzzLtal2qMvxYzzw=";
+    hash = "sha256-BpqTP4NBj9U2Sn50C7P3fVnZsAk16Vv0zp2jJrPQ/1I=";
   };
 
-  cargoHash = "sha256-nXP175Ix8YOEAgHBJzq+QvandMcN1AMgdNpt+5MRqi4=";
+  cargoHash = "sha256-BnBT+XWRseltUhWW8kzwfzUPIM/VbPx1FQ7y7Rezz4o=";
 
   nativeBuildInputs = [
     pkg-config
@@ -46,6 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # This is just a safeguard, the build shouldn't touch these files anyways
     echo "find . -path '*/plus/*' -type f ! -name Cargo.toml -exec truncate -s 0 {} +"
     find . -path '*/plus/*' -type f ! -name Cargo.toml -exec truncate -s 0 {} +
+
+    # The CLI's integration tests only exist with the "plus" feature, but their
+    # dev-dependency, bencher_api_tests, enables "plus" by default
+    substituteInPlace services/cli/Cargo.toml \
+      --replace-fail 'bencher_api_tests.workspace = true' ""
+    substituteInPlace services/cli/src/lib.rs \
+      --replace-fail $'#[cfg(test)]\nuse bencher_api_tests as _;' ""
   '';
 
   passthru.updateScript = nix-update-script { };

@@ -25,16 +25,13 @@
   pipewireSupport ? stdenv.hostPlatform.isLinux,
 }:
 let
-  addonName =
-    let
-      inherit (stdenv.hostPlatform) node isx86_64;
-      arch = if isx86_64 then "x64-baseline" else node.arch;
-    in
-    "pi_natives.${node.platform}-${arch}.node";
+  inherit (stdenv.hostPlatform) node;
+
+  addonName = "pi_natives.${node.platform}-${node.arch}.node";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "18.20.3";
+  version = "19.5.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -43,27 +40,34 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q7qwPTNm9C/UGZYjV542Svitp7srtlbNRFcXhkA8SE8=";
+    hash = "sha256-EIqEQER7HAUi4mpBvoUUlnqxxy1TnQ20adB76kC5CwI=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-a6WXHYSzSySdY3ctrvpGDerMn9OklyCHQgbWQrecXnk=";
+    hash = "sha256-eD35KVa4glv3mLJieO30ZRQCC3EXgPPvuSL0huUhTas=";
   };
 
   postPatch = ''
     substituteInPlace packages/coding-agent/src/cli.ts \
       --replace-fail 'if (Bun.semver.order(Bun.version, MIN_BUN_VERSION) < 0)' 'if (false)'
-
+  ''
+  # Cargo 1.102 stabilizes profile.trim-paths.
+  + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.102") ''
+    substituteInPlace .cargo/config.toml \
+      --replace-fail 'embed-metadata = false' "" \
+      --replace-fail 'checksum-freshness = true' "" \
+      --replace-fail 'fingerprint = "content"' "" \
+      --replace-fail 'trim-paths = "all"' ""
   ''
   + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
     substituteInPlace Cargo.toml \
       --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
 
-    substituteInPlace crates/pi-shell/src/bash/vm/proc.rs \
+    substituteInPlace crates/shell/src/bash/vm/proc.rs \
       --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)'
 
-    substituteInPlace crates/pi-natives/src/desktop/macos/session.rs \
+    substituteInPlace crates/natives/src/desktop/macos/session.rs \
       --replace-fail \
         'displays_asleep(selector, &online_displays(), CGDisplayIsAsleep)' \
         'displays_asleep(selector, &online_displays(), |id| CGDisplayIsAsleep(id))'
@@ -84,12 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
     buildPhase = ''
       runHook preBuild
 
+      # ensure node_modules is system agnostic
       bun install \
         --cpu="*" \
+        --libc="*" \
+        --os="*" \
         --frozen-lockfile \
         --ignore-scripts \
-        --no-progress \
-        --os="*"
+        --no-progress
 
       runHook postBuild
     '';
@@ -106,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-d2iDq5qn//H+0trNyvuIXCuAbgzUY5viVCFXtee5QiI=";
+    outputHash = "sha256-aPUsOs+XL4T9HQLUL+XSbh1oh0l7/8YyCCYvZZdS1CU=";
     outputHashMode = "recursive";
   };
 
@@ -131,8 +137,15 @@ stdenv.mkDerivation (finalAttrs: {
     oniguruma
     zstd
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ]
-  ++ lib.optionals pipewireSupport [ pipewire ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
+
+  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux (
+    [
+      "${lib.getLib libpulseaudio}/lib"
+      "${lib.getLib alsa-lib}/lib"
+    ]
+    ++ lib.optionals pipewireSupport [ "${lib.getLib pipewire}/lib" ]
+  );
 
   dontStrip = true;
 
@@ -152,8 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    echo "Building pi-natives"
-    cargo build --release -p pi-natives ${lib.optionalString pipewireSupport "--features wayland-pipewire"}
+    echo "Building omp-natives"
+    cargo build --release -p omp-natives
     install -Dm755 "target/release/libpi_natives${stdenv.hostPlatform.extensions.sharedLibrary}" \
       "packages/natives/native/${addonName}"
     bun scripts/stamp-native-version.ts \
@@ -163,13 +176,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     ${lib.optionalString stdenv.hostPlatform.isLinux ''
       autoPatchelf -- "packages/natives/native/${addonName}"
-      patchelf --add-rpath "${
-        lib.makeLibraryPath [
-          libpulseaudio
-          alsa-lib
-        ]
-      }" \
-        "packages/natives/native/${addonName}"
     ''}
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       signIfRequired "packages/natives/native/${addonName}"

@@ -1,30 +1,40 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i bash -p gnugrep gnused nix jq
+#!nix-shell -i bash -p curl gnugrep gnused coreutils
 # shellcheck shell=bash
 
 set -eu -o pipefail
 
 echo "librusty_v8: UPDATING"
 
-# ASSUMES; The Cargo.lock file is located at <REPO>/codex-rs/Cargo.toml
-
-CODEX_LATEST_VERSION=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location "https://api.github.com/repos/openai/codex/releases/latest" | jq --raw-output .tag_name)
-CARGO_LOCK=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location "https://github.com/openai/codex/raw/$CODEX_LATEST_VERSION/codex-rs/Cargo.lock")
-
 PACKAGE_DIR=$(dirname "$(readlink --canonicalize-existing "${BASH_SOURCE[0]}")")
-OUTPUT_FILE="$PACKAGE_DIR/librusty_v8.nix"
+CODEX_VERSION=$(sed -nE 's/^  version = "([^"]+)";/\1/p' "$PACKAGE_DIR/package.nix")
+SOURCE_URL="https://raw.githubusercontent.com/openai/codex/rust-v$CODEX_VERSION"
+CARGO_LOCK=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location "$SOURCE_URL/codex-rs/Cargo.lock")
 NEW_VERSION=$(echo "$CARGO_LOCK" | grep --after-context 5 'name = "v8"' | grep 'version =' | sed -E 's/version = "//;s/"//')
 
-CURRENT_VERSION=""
-if [ -f "$OUTPUT_FILE" ]; then
-  CURRENT_VERSION="$(grep 'version =' "$OUTPUT_FILE" | sed -E 's/version = "//;s/"//')"
-fi
+# Codex publishes its own sandbox-enabled V8 archives and bindings. Refresh
+# their hashes even when the V8 crate version has not changed.
+CHECKSUMS=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
+  "$SOURCE_URL/third_party/v8/rusty_v8_${NEW_VERSION//./_}.sha256")
 
-if [ "$CURRENT_VERSION" == "$NEW_VERSION" ]; then
-  echo "No update needed, $CURRENT_VERSION is already latest"
-  exit 0
-fi
+write_hashes() {
+  local prefix="$1" suffix="$2" hash filename target
+  while read -r hash filename; do
+    case "$filename" in
+      "$prefix"*"$suffix")
+        target=${filename#"$prefix"}
+        target=${target%"$suffix"}
+        case "$target" in
+          *-unknown-linux-*|*-apple-darwin)
+            printf '    %s = "%s";\n' "$target" "$hash"
+            ;;
+        esac
+        ;;
+    esac
+  done <<< "$CHECKSUMS"
+}
 
+OUTPUT_FILE="$PACKAGE_DIR/librusty_v8.nix"
 TEMP_FILE="$OUTPUT_FILE.tmp"
 cat >"$TEMP_FILE" <<EOF
 # auto-generated file -- DO NOT EDIT!
@@ -33,10 +43,7 @@ cat >"$TEMP_FILE" <<EOF
 fetchLibrustyV8 {
   version = "$NEW_VERSION";
   shas = {
-    x86_64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz)";
-    aarch64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_aarch64-unknown-linux-gnu.a.gz)";
-    riscv64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_riscv64gc-unknown-linux-gnu.a.gz)";
-    aarch64-darwin = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_aarch64-apple-darwin.a.gz)";
+$(write_hashes librusty_v8_ptrcomp_sandbox_release_ .a.gz)
   };
 }
 EOF
@@ -52,10 +59,7 @@ cat >"$TEMP_FILE" <<EOF
 fetchLibrustyV8SrcBinding {
   version = "$NEW_VERSION";
   shas = {
-    x86_64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/src_binding_release_x86_64-unknown-linux-gnu.rs)";
-    aarch64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/src_binding_release_aarch64-unknown-linux-gnu.rs)";
-    riscv64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/src_binding_release_riscv64gc-unknown-linux-gnu.rs)";
-    aarch64-darwin = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/src_binding_release_aarch64-apple-darwin.rs)";
+$(write_hashes src_binding_ptrcomp_sandbox_release_ .rs)
   };
 }
 EOF

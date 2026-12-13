@@ -1,24 +1,24 @@
 {
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
-  gitUpdater,
+  nix-update-script,
   versionCheckHook,
 }:
-# Temporary until buildGoModule updates to 1.27
-buildGo127Module (finalAttrs: {
+
+buildGoModule (finalAttrs: {
   pname = "gopodder";
-  version = "1.4.3";
+  version = "1.4.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cbrgm";
     repo = "gopodder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bOxLXvT9vb0aOFHZuBEse2KwSRw03dg2QguTudODDas=";
+    hash = "sha256-MCC1jehLvh1Vy9VwM/Qc7KbW7XPZLQwobYfuII0zuYU=";
   };
 
-  vendorHash = "sha256-KMDgJHAjvYr2P991jGYx9gNIx2GU3d7eYhO/RlvYGZI=";
+  vendorHash = "sha256-I4setuCnEKSiyN2uObyHGeHU5YQfOJWWOQe7KifXypQ=";
 
   dontPatchELF = true;
 
@@ -38,9 +38,7 @@ buildGo127Module (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  passthru.updateScript = gitUpdater {
-    rev-prefix = "v";
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Self-hostable podcast synchronization server compatible with the gPodder API";

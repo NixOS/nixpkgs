@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gatekeeper";
-  version = "3.23.1";
+  version = "3.24.0";
 
   src = fetchFromGitHub {
     owner = "open-policy-agent";
     repo = "gatekeeper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fLhZzmblWBMFvrrcVl/GI0z+wcbyTMnQnz9+ySoqOyU=";
+    hash = "sha256-FwoFeJMybvfebRmyTIarngErc1ecncTfps7r7HlfK8g=";
   };
 
-  vendorHash = "sha256-9AhVxJmZsekAR4M0xWYMYBCP1Ue9OWS4lGVa89zqnN4=";
+  vendorHash = "sha256-tkwFk8Bv19CYgnNh9TOXhLpPGZOOWoYU2jeT/ZIoYn8=";
 
   nativeBuildInputs = [
     installShellFiles

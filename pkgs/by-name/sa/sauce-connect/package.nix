@@ -2,28 +2,26 @@
   stdenv,
   lib,
   fetchurl,
-  zlib,
   unzip,
   installShellFiles,
 }:
-
 stdenv.mkDerivation rec {
   pname = "sauce-connect";
-  version = "5.5.3";
+  version = "5.5.7";
 
   passthru = {
     sources = {
       x86_64-linux = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.x86_64.tar.gz";
-        hash = "sha256-s71/6EA5H9Tp5FFDQZRnoWa1DVALhUnLnhMOEQOvqIs=";
+        hash = "sha256-nONHHSvgIxInHMNguUTVj/yo/jKsW8K4InSXDmk6Bpg=";
       };
       aarch64-linux = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
-        hash = "sha256-VZ+hBomcFzXs+iJ0mdnvAH1LBI3V497L9qE8Yn+jKpI=";
+        hash = "sha256-txxE9hZ53CnoPbP8Oi1xA7zf7mjAQRV5fAbpw6yX9fE=";
       };
       aarch64-darwin = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
-        hash = "sha256-O0ixRKJiwlTPuGSDVX2AR01pZBFWPWmyqQxMEr7X4zk=";
+        hash = "sha256-Gd36I2NipLdw/u4Y8Xpk32Jh+1uHpErFXBhbOt0rugw=";
       };
     };
     updateScript = ./update.sh;
@@ -70,7 +68,8 @@ stdenv.mkDerivation rec {
     description = "Secure tunneling app for executing tests securely when testing behind firewalls";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    homepage = "https://docs.saucelabs.com/reference/sauce-connect/";
+    homepage = "https://docs.saucelabs.com/secure-connections/sauce-connect-5/";
+    changelog = "https://changelog.saucelabs.com/en";
     maintainers = [ ];
     platforms = builtins.attrNames passthru.sources;
   };

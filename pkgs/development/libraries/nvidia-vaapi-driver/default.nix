@@ -15,7 +15,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nvidia-vaapi-driver";
-  version = "0.0.18";
+  version = "0.0.19";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "elFarto";
     repo = "nvidia-vaapi-driver";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cEEPRKoWtNXk8LsDbkhNjnIY7UD1rfYbv2Q6ThG0YLg=";
+    hash = "sha256-UBrQMVqATt/T/gNuPcZN/Z6ftFHIV/WmlQ8Ug43TAo0=";
   };
 
   patches = [

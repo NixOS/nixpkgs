@@ -12,8 +12,8 @@ let
   param =
     if lib.versionAtLeast ppxlib.version "0.36" then
       {
-        version = "0.1.4";
-        hash = "sha256-5EYz9DwAdFW+KmE+9B+iTpsBvHJ9sMt3Dhamgz6oLUU=";
+        version = "0.1.5";
+        hash = "sha256-zpHpRd54yzMvVb5C5buMXnW8LhP3L4LE2rTkWwmaaU8=";
       }
     else
       {
@@ -30,6 +30,14 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/sim642/ppx_deriving_hash/releases/download/${finalAttrs.version}/ppx_deriving_hash-${finalAttrs.version}.tbz";
     inherit (param) hash;
   };
+
+  # OCaml 5.5 allocates in these two polymorphic recursive list tests.
+  postPatch = lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.4") ''
+    sed -i '/"list2" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/alloc.ml
+    sed -i '/"list2" >::/a #endif' test/alloc.ml
+    sed -i '/"list" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/giltho/alloc.ml
+    sed -i '/"list" >::/a #endif' test/giltho/alloc.ml
+  '';
 
   propagatedBuildInputs = [
     ppxlib

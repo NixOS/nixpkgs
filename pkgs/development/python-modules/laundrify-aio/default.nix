@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "laundrify-aio";
-  version = "1.2.2";
+  version = "1.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "laundrify";
     repo = "laundrify-pypi";
     tag = "v${version}";
-    hash = "sha256-iFQ0396BkGWM7Ma/I0gbXucd2/yPmEVF4IC3/bMK2SA=";
+    hash = "sha256-qGF8wcFomTI2dht6Cy77rojw+x9Tf63kzDS7XA+KTNs=";
   };
 
   build-system = [ setuptools ];

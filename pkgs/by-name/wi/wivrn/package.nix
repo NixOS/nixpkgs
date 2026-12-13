@@ -55,13 +55,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "wivrn";
-  version = "26.9";
+  version = "26.11";
 
   src = fetchFromGitHub {
     owner = "wivrn";
     repo = "wivrn";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-/kXgbku/4EeYY5YTwtY71csgxOP8bRACLqOvKXolg5g=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-eJZPjkQE+8+4pgpxsih61uTZ0IhVb+BGtPw8deR2C/I=";
   };
 
   monado = applyPatches {
@@ -69,8 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
       domain = "gitlab.freedesktop.org";
       owner = "monado";
       repo = "monado";
-      rev = "f037264d23e2472a444a157370647fcd601ed81b";
-      hash = "sha256-exHbecudAy57szL7kut7/fBYCoekEs3riZzhMtFWS/c=";
+      rev = "8b259763fdd23c46592fd4cdd30b4eea997d4b70";
+      hash = "sha256-yGkuD2jAG/ACSGkH1Cz8o23wHLtEqtNCUe2kS5OyC68=";
     };
 
     postPatch = ''
@@ -79,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Let's make sure our monado source revision matches what is used by WiVRn upstream
   postUnpack = ''
@@ -207,7 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "OpenXR streaming application to a standalone headset";
     homepage = "https://github.com/WiVRn/WiVRn/";
     changelog = "https://github.com/WiVRn/WiVRn/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       ImSapphire
       passivelemon

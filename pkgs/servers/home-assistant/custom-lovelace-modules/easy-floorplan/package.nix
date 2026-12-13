@@ -7,13 +7,13 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "easy-floorplan";
-  version = "3.2.0";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "nicosandller";
     repo = "easy-floorplan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Rx7FiIufLGE5zRZFoCQPQByYzs4LvH6XZSKlMlsxlZ0=";
+    hash = "sha256-Nvj0DcPXt5fJ3+jZS3TCBf4PRuvyP/Rbow808w8UZss=";
   };
 
   npmDepsHash = "sha256-hY9YRAac/gr2iOQD5ionYKh1mCh4tgXGIpXjFPjcHeE=";

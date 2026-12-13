@@ -11,6 +11,7 @@
   libxi,
   libxkbcommon,
   pkg-config,
+  aws-lc,
   curl,
   libssh2,
   openssl,
@@ -19,33 +20,31 @@
   writableTmpDirAsHomeHook,
   versionCheckHook,
   nix-update-script,
+  withTerminal ? !stdenv.hostPlatform.isStatic,
   withWebServer ? true,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zellij-unwrapped";
-  version = "0.46.0";
+  version = "0.46.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "zellij-org";
     repo = "zellij";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JpSNWC6jHahirUmnWRZKiVRonFjjIZx9j0V//6t1+iM=";
+    hash = "sha256-sLH3ox4DY6JkrQAaI8IxnA7or1458gF4nEKBuPuQPI8=";
   };
 
-  # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-  # the vendored one
-  postPatch = ''
-    substituteInPlace Cargo.toml \
-      --replace-fail ', "vendored_curl"' ""
-  ''
-  + lib.optionalString (!withWebServer) ''
-    substituteInPlace Cargo.toml \
-      --replace-fail ', "web_server_capability"' ""
-  '';
+  cargoHash = "sha256-qkXg4Vt+x3r1zka5htPtlO28B6bh+oiKGsinCdBASFA=";
 
-  cargoHash = "sha256-i3Vh7w9YeGUkGIsbqA2UIiLtMqsSC+/ehdSDIfTckM8=";
+  # Omit vendored_curl to link against libcurl from nixpkgs.
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "plugins_from_target"
+  ]
+  ++ lib.optional withTerminal "terminal"
+  ++ lib.optional withWebServer "web_server_capability";
 
   env.LIBSSH2_SYS_USE_PKG_CONFIG = 1;
   env.OPENSSL_NO_VENDOR = 1;
@@ -57,6 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     curl
     libssh2
     openssl
@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   postInstall =
-    lib.optionalString stdenv.hostPlatform.isLinux ''
+    lib.optionalString (withTerminal && stdenv.hostPlatform.isLinux) ''
       install -Dm644 assets/dev.zellij.Zellij.desktop -t $out/share/applications
       install -Dm644 assets/dev.zellij.Zellij.metainfo.xml -t $out/share/metainfo
 
@@ -98,7 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --zsh <($out/bin/zellij setup --generate-completion zsh)
     '';
 
-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+  postFixup = lib.optionalString (withTerminal && stdenv.hostPlatform.isLinux) ''
     # winit/glutin and system font discovery load these libraries with dlopen.
     patchelf --add-rpath ${
       lib.makeLibraryPath [

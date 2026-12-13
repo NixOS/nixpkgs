@@ -39,8 +39,8 @@ The `secretConfigurationFile` option has to be set to the absolute path of a fil
 To use Podman instead of Docker as container backend you can simply change [](#opt-services.pelican-wings.containerBackend) to `"podman"`.
 
 :::note
-If you do so, keep the OOM killer enabled on every server.
-Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
+If you do so, keep the OOM killer enabled on every server. Podman uses cgroup v2, which can't disable it.
+From pelican-wings version 1.0.0-rc.4 onward the OOM killer is automatically enabled internally if Podman is used as the container backend.
 :::
 
 More information to this topic can be found [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).

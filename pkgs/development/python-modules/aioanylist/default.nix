@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioanylist";
-  version = "1.0.2";
+  version = "1.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BookCatKid";
     repo = "aioanylist";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LaDnPsjYbIumGmTBvh4TgwjDa7uA/BflP6bflOoGCg4=";
+    hash = "sha256-G/rFYhjNVSZHjy7C0vPWhkEYvi8zwbOXpVsOVGJEFO0=";
   };
 
   build-system = [ setuptools ];

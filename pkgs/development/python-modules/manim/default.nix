@@ -287,6 +287,7 @@ buildPythonPackage (finalAttrs: {
     typst
     versionCheckHook
   ];
+  versionCheckKeepEnvironment = [ "HOME" ];
 
   # about 45 of ~1050 tests failing mostly due to demand for display
   disabledTests = import ./failing_tests.nix;

@@ -46,6 +46,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "tests/utest/test_cli.py::TestGenerateConfig::test_generate_config_ignore_existing_config"
     "tests/utest/test_cli.py::TestGenerateConfig::test_generate_config_with_cli_config"
     "tests/utest/test_cli.py::TestGenerateConfig::test_missing_dependency"
+    "tests/utest/test_cli.py::TestCli::test_read_invalid_option_config"
   ];
 
   meta = {

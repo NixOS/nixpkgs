@@ -59,7 +59,10 @@ in
   release."2.8".hash = "sha256-cyK88uzorRfjapNQ6XgQEmlbWnDsiyLve5po1VG52q0=";
   releaseRev = v: "v${v}";
   buildInputs = [ ITree ];
-  propagatedBuildInputs = [ compcert ];
+  propagatedBuildInputs = [
+    compcert
+    compcert.lib
+  ];
 
   preConfigure = ''
     patchShebangs util

@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonBool "udev_rules" (lib.elem "udev" udev.meta.pkgConfigModules))
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook_xml_dtd_412
     docbook_xsl

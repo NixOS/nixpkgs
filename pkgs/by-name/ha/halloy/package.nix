@@ -7,7 +7,6 @@
   libxkbcommon,
   makeBinaryWrapper,
   nix-update-script,
-  openssl,
   sqlite,
   pkg-config,
   rustPlatform,
@@ -18,20 +17,28 @@
   libx11,
   libxcb,
   alsa-lib,
+  zstd,
+  aws-lc,
+
+  # Halloy comes with native support for a Tor proxy using Arti
+  # https://halloy.chat/configuration/proxy#tor
+  withTor ? true,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "halloy";
-  version = "2026.10";
+  version = "2026.10.1";
 
   src = fetchFromGitHub {
     owner = "squidowl";
     repo = "halloy";
     tag = finalAttrs.version;
-    hash = "sha256-DgyS7uoLxXoH7NkcEohW9xbuWnm6VBbjIODBW3IGSUA=";
+    hash = "sha256-A+Nu/5mQtUAdPoyZVN2+9gvt9qaPC9GZ7F8/GHHocQg=";
   };
 
-  cargoHash = "sha256-S/6JHaAbT6aylj9qx40YEiMpN7Am8RFy2EpoYkbaWl4=";
+  cargoHash = "sha256-ug4NNP9DcS5mRvv19qsiwcHBYeNpJcGvr60pYklF+gU=";
+
+  buildFeatures = lib.optional withTor "tor";
 
   nativeBuildInputs = [
     copyDesktopItems
@@ -40,8 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    openssl
     sqlite
+    aws-lc
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
@@ -52,6 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxcursor
     libxi
     libxcb
+  ]
+  ++ lib.optionals withTor [
+    zstd
   ];
 
   desktopItems = [
@@ -96,6 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm644 assets/linux/icons/hicolor/128x128/apps/org.squidowl.halloy.png \
       $out/share/icons/hicolor/128x128/apps/org.squidowl.halloy.png
+    install -Dm644 assets/linux/org.squidowl.halloy.appdata.xml -t $out/share/metainfo
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     APP_DIR="$out/Applications/Halloy.app/Contents"

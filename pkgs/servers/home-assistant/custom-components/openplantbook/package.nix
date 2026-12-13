@@ -13,19 +13,14 @@
 buildHomeAssistantComponent rec {
   owner = "olen";
   domain = "openplantbook";
-  version = "1.8.0";
+  version = "2026.12.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "home-assistant-openplantbook";
     tag = "v${version}";
-    hash = "sha256-oEnPIpekFs8b9iOaKIghYN8LI90hcb2kZE0D0C2pL0k=";
+    hash = "sha256-Aaxb6N8U9YLrPi/BeoHl7G4JyMAucZbUf1sYIKxtsog=";
   };
-
-  ignoreVersionRequirement = [
-    "json-timeseries"
-    "openplantbook-sdk"
-  ];
 
   dependencies = [
     json-timeseries

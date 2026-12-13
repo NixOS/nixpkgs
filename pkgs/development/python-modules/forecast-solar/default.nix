@@ -2,39 +2,37 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  aiodns,
   aiohttp,
   aresponses,
-  poetry-core,
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
   pytestCheckHook,
   syrupy,
+  uv-build,
   yarl,
 }:
 
 buildPythonPackage rec {
   pname = "forecast-solar";
-  version = "5.0.1";
+  version = "6.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "forecast_solar";
     tag = "v${version}";
-    hash = "sha256-fvmi5kwVAScVlGpxutjH8nl0lJx/VnQEVoj9a1UY7r4=";
+    hash = "sha256-7UOkk4u4fSRyNEH9dA0qQxNZQjIIVqrnOnNOEQB1mYc=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [ uv-build ];
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook
   ];
 
   dependencies = [
-    aiodns
     aiohttp
     yarl
   ];

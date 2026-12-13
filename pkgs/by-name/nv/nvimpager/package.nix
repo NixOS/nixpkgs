@@ -54,10 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   # filter out one test that fails in the sandbox of nix or with neovim v0.10
   # or on macOS
+  # Also, "parent detection detects git correctly" fails since neovim 0.13.0
   preCheck = ''
     checkFlagsArray+=('BUSTED=busted --output TAP --exclude-tags=${
       "nix,v10" + lib.optionalString stdenv.hostPlatform.isDarwin ",mac"
-    }')
+    } --filter-out=parent%sdetection%sdetects')
   '';
 
   postFixup = ''

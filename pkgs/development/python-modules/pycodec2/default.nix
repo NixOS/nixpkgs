@@ -62,6 +62,6 @@ buildPythonPackage (finalAttrs: {
     description = "Python's interface to codec 2";
     homepage = "https://github.com/gregorias/pycodec2";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   name = "crowdsec-full";
   meta.maintainers = with lib.maintainers; [ tornax ];
@@ -7,12 +7,29 @@
     let
       hub-addr = "127.0.0.1";
       branch = "nixos-test";
+      hub-dir = pkgs.stdenv.mkDerivation {
+        pname = "crowdsec-hub-index";
+        version = "0";
+        src = pkgs.fetchurl {
+          # This is a custom fork of the crowdsecurity/hub that has changed URLs for cloudflare, GeoDB and various other URLs
+          # We could migrate to do this replacement ourself in a derivation.
+          url = "https://raw.githubusercontent.com/TornaxO7/hub/d8de539627ce0f9fd318ec3cde645eab2c054d6c/.index.json";
+          hash = "sha256-6dotUcIZRzGcNKo6FWpJ7UOOoQ6y5ZDQ3jgVx03dsjk=";
+        };
+        dontUnpack = true;
+        dontBuild = true;
+
+        installPhase = ''
+          mkdir -p $out
+          cp $src $out/.index.json
+        '';
+      };
     in
     {
       attacker = { ... }: { };
 
       crowdsec =
-        { pkgs, ... }:
+        { ... }:
         {
           # crowdsec needs the files from caddy
           systemd.services.crowdsec.after = [ "caddy.service" ];
@@ -33,7 +50,7 @@
               virtualHosts = {
                 "http://${hub-addr}".extraConfig = ''
                   handle_path /${branch}/* {
-                    root ${./data/hub}
+                    root ${hub-dir}
                     file_server
                   }
 

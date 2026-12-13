@@ -38,7 +38,7 @@
   nspr,
   nss,
   pango,
-  systemd,
+  systemdLibs,
 
   # runtime dependencies
   libappindicator,
@@ -95,7 +95,7 @@ stdenv.mkDerivation {
     nspr
     nss
     pango
-    systemd
+    systemdLibs
     (lib.getLib stdenv.cc.cc)
   ];
 
@@ -157,5 +157,8 @@ stdenv.mkDerivation {
       --add-flags "\''${NIXOS_OZONE_WL:+--ozone-platform-hint=auto}"
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = {
+    command = [ ./update.sh ];
+    supportedFeatures = [ "commit" ];
+  };
 }

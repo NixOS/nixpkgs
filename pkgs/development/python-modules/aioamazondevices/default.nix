@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioamazondevices";
-  version = "17.2.12";
+  version = "18.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aioamazondevices";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RSUg7izsLcnadT3zBjV+8s8sxytzT8eLV7Vi7gbypHc=";
+    hash = "sha256-P8YZFInfnz6UMH+o3/E7qX9AQPNVQDAL4jyWezXrsDg=";
   };
 
   postPatch = ''
@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
   '';
 
   pythonRelaxDeps = [
-    "orjson"
+    "anyio"
   ];
 
   build-system = [ poetry-core ];

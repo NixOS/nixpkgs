@@ -10,18 +10,19 @@
   yarnConfigHook,
   nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
+  enablePlugins ? false,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}";
 
   pname = "pelican-panel";
-  version = "1.0.0-rc.3";
+  version = "1.0.0-rc.5";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/MBgoWFM1PIs+cXz+QIaFkqMr91k4cONRiSsXpDSmAw=";
+    hash = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
   };
 
   buildInputs = [ php85 ];
@@ -39,22 +40,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pname
       src
       version
+      vendorHash
       ;
     strictDeps = true;
-    vendorHash = "sha256-XDchcBj915MTru1fYB2anxApufnbV2UVtjMic+Gx2Pg=";
   };
 
-  patches = [
-    # Disable panel one-click update button as it is not possible within NixOS
-    ./disable-panel-update-button.patch
+  vendorHash = "sha256-tGdFsF4ONYpQH8AfVrBfBPMMzS8n6Cdm12iw9Iy9U+M=";
 
-    # Disable plugin page until support was added in NixOS module
-    ./disable-plugin-page.patch
-  ];
+  # Disable plugin page until support is added in NixOS module
+  patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
 
-  offlineCache = fetchYarnDeps {
+  yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-SJInvbGjDg3Ook8HDTBoiJqfRN1rN2pi9YBSGgDfv58=";
+    hash = "sha256-y5f9zHFAtM+b//FN/soQN0adrBmDeIldK2ueub4zDf8=";
   };
 
   installPhase = ''

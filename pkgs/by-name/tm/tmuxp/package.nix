@@ -7,12 +7,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tmuxp";
-  version = "1.76.0";
+  version = "1.84.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-rtrTKcWTTpOA7s9D5Kk3L0+HyrZAyWlRBeHpHJ2uyW8=";
+    hash = "sha256-6uXrkz4QnYKfnwem66ENujoX5jh9o/5dzjKbWlsCHoM=";
   };
 
   build-system = with python3Packages; [
@@ -21,8 +21,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
-
-  pythonRelaxDeps = [ "libtmux" ];
 
   dependencies = with python3Packages; [
     colorama

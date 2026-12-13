@@ -271,8 +271,6 @@ let
 
         chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
 
-        cil = callPackage ../development/ocaml-modules/cil { };
-
         clap = callPackage ../development/ocaml-modules/clap { };
 
         class_group_vdf = callPackage ../development/ocaml-modules/class_group_vdf { };
@@ -585,9 +583,7 @@ let
 
         either = callPackage ../development/ocaml-modules/either { };
 
-        elina = callPackage ../development/ocaml-modules/elina {
-          stdenv = pkgs.gcc13Stdenv;
-        };
+        elina = callPackage ../development/ocaml-modules/elina { };
 
         eliom = callPackage ../development/ocaml-modules/eliom { };
 
@@ -758,6 +754,18 @@ let
         gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
 
         gendarme = callPackage ../development/ocaml-modules/gendarme { };
+
+        gendarme-csv = callPackage ../development/ocaml-modules/gendarme/encoders { type = "csv"; };
+
+        gendarme-ezjsonm = callPackage ../development/ocaml-modules/gendarme/encoders { type = "ezjsonm"; };
+
+        gendarme-json = callPackage ../development/ocaml-modules/gendarme/encoders { type = "json"; };
+
+        gendarme-toml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "toml"; };
+
+        gendarme-yaml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "yaml"; };
+
+        gendarme-yojson = callPackage ../development/ocaml-modules/gendarme/encoders { type = "yojson"; };
 
         genspio = callPackage ../development/ocaml-modules/genspio { };
 
@@ -1298,8 +1306,6 @@ let
 
         mew_vi = callPackage ../development/ocaml-modules/mew_vi { };
 
-        mezzo = callPackage ../development/compilers/mezzo { };
-
         middleware = callPackage ../development/ocaml-modules/middleware { };
 
         mimic = callPackage ../development/ocaml-modules/mimic { };
@@ -1489,10 +1495,6 @@ let
 
         ### O ###
 
-        ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
-
-        ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
-
         ocaml_expat = callPackage ../development/ocaml-modules/expat { };
 
         ocaml_gettext = callPackage ../development/ocaml-modules/ocaml-gettext { };
@@ -1558,6 +1560,7 @@ let
         ocamlformat_0_27_0 = ocamlformat.override { version = "0.27.0"; };
         ocamlformat_0_28_1 = ocamlformat.override { version = "0.28.1"; };
         ocamlformat_0_29_0 = ocamlformat.override { version = "0.29.0"; };
+        ocamlformat_0_30_0 = ocamlformat.override { version = "0.30.0"; };
 
         ocamlformat = callPackage ../development/ocaml-modules/ocamlformat/ocamlformat.nix { };
 
@@ -1613,6 +1616,8 @@ let
 
         ocplib_stuff = callPackage ../development/ocaml-modules/ocplib_stuff { };
 
+        ocsigen-dune-rules = callPackage ../development/ocaml-modules/ocsigen-dune-rules { };
+
         ocsigen-ppx-rpc = callPackage ../development/ocaml-modules/ocsigen-ppx-rpc { };
 
         ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
@@ -1660,6 +1665,10 @@ let
         ojs = callPackage ../development/ocaml-modules/gen_js_api/ojs.nix { };
 
         omd = callPackage ../development/ocaml-modules/omd { };
+
+        omd_2 = callPackage ../development/ocaml-modules/omd {
+          version = "2.0.0.alpha4";
+        };
 
         opam-0install-cudf = callPackage ../development/ocaml-modules/opam-0install-cudf { };
 
@@ -1824,8 +1833,6 @@ let
 
         ppx_cstruct = callPackage ../development/ocaml-modules/cstruct/ppx.nix { };
 
-        ppx_cstubs = callPackage ../development/ocaml-modules/ppx_cstubs { };
-
         ppx_derivers = callPackage ../development/ocaml-modules/ppx_derivers { };
 
         ppx_deriving = callPackage ../development/ocaml-modules/ppx_deriving { };
@@ -1865,6 +1872,10 @@ let
         ppx_irmin = callPackage ../development/ocaml-modules/irmin/ppx.nix { };
 
         ppx_lun = callPackage ../development/ocaml-modules/lun/ppx.nix { };
+
+        ppx_marshal = callPackage ../development/ocaml-modules/ppx_marshal { };
+
+        ppx_marshal_ext = callPackage ../development/ocaml-modules/ppx_marshal_ext { };
 
         ppx_mikmatch = callPackage ../development/ocaml-modules/ppx_mikmatch { };
 
@@ -2173,6 +2184,8 @@ let
 
         thread-table = callPackage ../development/ocaml-modules/thread-table { };
 
+        thumper = callPackage ../development/ocaml-modules/thumper { };
+
         timed = callPackage ../development/ocaml-modules/timed { };
 
         timedesc = callPackage ../development/ocaml-modules/timedesc { };
@@ -2413,6 +2426,7 @@ let
           version = "0.5.12";
           __intentionallyOverridingVersion = true;
         });
+        mezzo = throw "mezzo has been removed because it is incompatible with OCaml >= 4.06 since 2018"; # Added 2026-12-01
         mirage-bootvar-unix = throw "ocamlPackages.mirage-bootvar-unix has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         mirage-bootvar-xen = throw "ocamlPackages.mirage-bootvar-xen has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         notty = throw "2026-05-05: notty is no longer maintained, use notty-community instead";

@@ -7,13 +7,13 @@
 
 buildMix (finalAttrs: {
   name = "hex";
-  version = "2.7.0";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "hexpm";
     repo = "hex";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-6KZCiU+Loypar3z/Iy5A1FDxuvtqlXUKtC7Iy54wUTU=";
+    hash = "sha256-5wS9BasmD+L5AVIzy8V3mZQnwgtzrxq+gEwz3S8VGh4=";
   };
 
   # Hex must bootstrap without depending on itself.

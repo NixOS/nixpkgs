@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sqlcipher";
-  version = "4.20.0";
+  version = "4.21.0";
 
   src = fetchFromGitHub {
     owner = "sqlcipher";
     repo = "sqlcipher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F93Irl8vn2TaznbpoRfqcFYOuXV7G/NvAjwdlCmKsY8=";
+    hash = "sha256-5UPj4v3xNFapi2GI1GQCFNEBAtGY3h+lbEySum0RH7E=";
   };
 
   nativeBuildInputs = [

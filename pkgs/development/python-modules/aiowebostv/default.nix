@@ -4,18 +4,21 @@
   fetchFromGitHub,
   setuptools,
   aiohttp,
+  wakeonlan,
+  pytest-asyncio,
+  pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "aiowebostv";
-  version = "1.0.2";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aiowebostv";
     tag = "v${version}";
-    hash = "sha256-0DaKK7Y9iTiwno1+GNh2dmHuNSywBcvSN1b0KiFXsps=";
+    hash = "sha256-Q4lGLFhfVvlALOh/BNVsLvQ9N0n97RsLp30pi7T55tE=";
   };
 
   postPatch = ''
@@ -25,10 +28,15 @@ buildPythonPackage rec {
 
   build-system = [ setuptools ];
 
-  dependencies = [ aiohttp ];
+  dependencies = [
+    aiohttp
+    wakeonlan
+  ];
 
-  # Module doesn't have tests
-  doCheck = false;
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytestCheckHook
+  ];
 
   pythonImportsCheck = [ "aiowebostv" ];
 

@@ -56,7 +56,15 @@ stdenv.mkDerivation rec {
   ++ pythonPath
   ++ lib.optional withPulseAudio libpulseaudio;
 
-  postPatch = lib.optionalString withPulseAudio ''
+  postPatch = ''
+    substituteInPlace apps/blueman-mechanism.in \
+      --replace-fail 'os.environ["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"' ""
+
+    substituteInPlace blueman/plugins/mechanism/Rfcomm.py \
+      --replace-fail 'if f"blueman-rfcomm-watcher /dev/rfcomm{port_id:d}" in cmdline:' \
+                     'if f"/dev/rfcomm{port_id:d}" in cmdline and "blueman-rfcomm-watcher" in cmdline:'
+  ''
+  + lib.optionalString withPulseAudio ''
     sed -i 's,CDLL(",CDLL("${libpulseaudio.out}/lib/,g' blueman/main/PulseAudioUtils.py
   '';
 
@@ -83,6 +91,7 @@ stdenv.mkDerivation rec {
         dnsmasq
         dhcpcd
         iproute2
+        procps
       ]
     }"
     "--suffix PATH ':' ${lib.makeBinPath [ xdg-utils ]}"

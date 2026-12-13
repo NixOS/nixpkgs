@@ -352,25 +352,6 @@ To add grammars as a plugin dependency, add an [override](https://github.com/Nix
 }
 ```
 
-If a plugin actually does depend on the `nvim-treesitter` legacy module API, you can add
-`nvim-treesitter-legacy` as a dependency:
-
-```nix
-{
-  foo-legacy-nvim = super.foo-legacy-nvim.overrideAttrs {
-    dependencies = with self; [
-      nvim-treesitter-legacy
-      nvim-treesitter-parsers.nix
-    ];
-  };
-}
-```
-
-::: {.caution}
-`nvim-treesitter-legacy` exists for the purpose of easing transition and will be removed in 26.11.
-If a Neovim configuration contains both `nvim-treesitter` and `nvim-treesitter-legacy`, it will fail to evaluate.
-:::
-
 ## Testing Neovim plugins {#testing-neovim-plugins}
 
 ### neovimRequireCheck {#testing-neovim-plugins-neovim-require-check}

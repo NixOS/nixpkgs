@@ -15,12 +15,11 @@
   pytest-mock,
   pytestCheckHook,
   requests-mock,
-  stdenv, # for meta.broken
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "kestra";
-  version = "2.0.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -57,7 +56,5 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/kestra-io/libs";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ DataHearth ];
-    # last successful hydra build on darwin was in 2025
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

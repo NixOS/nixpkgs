@@ -8,14 +8,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "homeassistant-cli";
-  version = "1.0.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-ecosystem";
     repo = "home-assistant-cli";
     tag = finalAttrs.version;
-    hash = "sha256-LF6JXELAP3Mvta3RuDUs4UiQ7ptNFh0vZmPh3ICJFRY=";
+    hash = "sha256-9INnEcDmskrHPCr+awtHmlM3Wc2iIHZqKZHDKFAwcvE=";
   };
 
   pythonRelaxDeps = true;
@@ -30,10 +30,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     jinja2
     jsonpath-ng
     netdisco
-    regex
+    packaging
     requests
     ruamel-yaml
     tabulate
+    zeroconf
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

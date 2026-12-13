@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "linode-api4";
-  version = "5.49.0";
+  version = "5.50.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "linode";
     repo = "linode_api4-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VQ8G9ouuvrGR3CqjuA84xjo80f8k84a/LsXPDoi4V6M=";
+    hash = "sha256-PjOShJd7A1Sw/Du/g1ApO8RUgbK3mCO0BfkDGhMvcKk=";
   };
 
   build-system = [ setuptools ];

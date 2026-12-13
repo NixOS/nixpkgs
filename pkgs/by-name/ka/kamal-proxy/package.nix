@@ -7,16 +7,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "kamal-proxy";
-  version = "0.10.2";
+  version = "0.10.4";
 
   src = fetchFromGitHub {
     owner = "basecamp";
     repo = "kamal-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2hVmQnFZ5HftoPU8ELoi76QqnZwP+deIWWImcmcOGh8=";
+    hash = "sha256-DCRtFCqDTBP5TGuFDkXAw5GTZcHg50bZDo+VtkMUTEc=";
   };
 
-  vendorHash = "sha256-82a2r5zKZu3Yh+9Vl9NroVxIP2T0KR7Vdn2GjuS3Uy0=";
+  vendorHash = "sha256-rsbYqhG6fbdYVtPZ8/xOwod1hUAZyL9gplFwlcOF0fs=";
 
   subPackages = [ "cmd/kamal-proxy" ];
 

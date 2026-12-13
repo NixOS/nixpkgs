@@ -152,6 +152,7 @@ in
       router.wait_for_unit("miniupnpd")
 
       # Create the torrent.
+      tracker.wait_for_unit("transmission")
       tracker.succeed("mkdir ${download-dir}/data")
       tracker.succeed(
           "cp ${file} ${download-dir}/data/test.tar.bz2"
@@ -176,7 +177,9 @@ in
       tracker.wait_for_unit("httpd")
       client1.systemctl("start network-online.target")
       client1.wait_for_unit("network-online.target")
-      client1.succeed("transmission-remote --add http://${externalTrackerAddress}/test.torrent >&2 &")
+      client1.wait_for_unit("transmission")
+      client1.succeed("curl -fsSL http://${externalTrackerAddress}/test.torrent -o /tmp/test.torrent")
+      client1.succeed("transmission-remote --add /tmp/test.torrent")
       client1.wait_for_file("${download-dir}/test.tar.bz2")
       client1.succeed(
           "cmp ${download-dir}/test.tar.bz2 ${file}"
@@ -189,8 +192,10 @@ in
       # the first client created a NAT hole in the router.
       client2.systemctl("start network-online.target")
       client2.wait_for_unit("network-online.target")
+      client2.wait_for_unit("transmission")
+      client2.succeed("curl -fsSL http://${externalTrackerAddress}/test.torrent -o /tmp/test.torrent")
       client2.succeed(
-          "transmission-remote --add http://${externalTrackerAddress}/test.torrent --no-portmap --no-dht >&2 &"
+          "transmission-remote --add /tmp/test.torrent --no-portmap --no-dht"
       )
       client2.wait_for_file("${download-dir}/test.tar.bz2")
       client2.succeed(

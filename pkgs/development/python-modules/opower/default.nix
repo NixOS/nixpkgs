@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "opower";
-  version = "0.23.1";
+  version = "0.25.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tronikos";
     repo = "opower";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4ziPs2ewGuYBG1NQfCY7B9n666TWJB/zyfSResnn56E=";
+    hash = "sha256-YHNgRnXw8K+ruiIEnrB5KnX1KZrM+NX25Yzk3ctfRS0=";
   };
 
   build-system = [ setuptools ];

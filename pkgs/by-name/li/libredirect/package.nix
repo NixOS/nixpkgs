@@ -130,6 +130,7 @@ else
 
     meta = {
       platforms = lib.platforms.unix;
+      license = lib.licenses.mit;
       description = "LD_PRELOAD library to intercept and rewrite the paths in glibc calls";
       longDescription = ''
         libredirect is an LD_PRELOAD library to intercept and rewrite the paths in

@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart-cli";
-  version = "1.0.14";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3SotRkEDIrI3hgYFjAkkKhCZoD/woXreLshBaLr0Y2c=";
+    hash = "sha256-3fUyS4uTi7xrfW26DO+v9UsEDA7+dWdOmRC2QeS6kIM=";
   };
 
-  cargoHash = "sha256-/vYb083UVPDZQpDWh16XkMWk+n9081OiV9S1i1om5zQ=";
+  cargoHash = "sha256-5EpmoKzQxxgTp6D9WZ0ObAIEozYZCX4LQZSgHOwspAU=";
 
   __structuredAttrs = true;
 

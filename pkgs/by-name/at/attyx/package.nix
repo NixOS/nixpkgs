@@ -18,13 +18,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "attyx";
-  version = "0.4.16";
+  version = "0.4.17";
 
   src = fetchFromGitHub {
     owner = "semos-labs";
     repo = "attyx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j6VahzpBZFd6lOtBlqrjK5oZ7sPwet6+FZcZ2fn3STE=";
+    hash = "sha256-8jQGNSAydiT/1CFnCOxLfesjo/4nIpMhSU+PAUgs49I=";
   };
 
   deps = callPackage ./build.zig.zon.nix { };

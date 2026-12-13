@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "speechrecognition";
-  version = "3.17.0";
+  version = "3.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Uberi";
     repo = "speech_recognition";
     tag = finalAttrs.version;
-    hash = "sha256-rzCBOQ0dIfreMRDHMSgMYspJ5KyOSxN18B3mf+n9v2w=";
+    hash = "sha256-lMvKK1NRwbvvDH5ShXreNqnwLFQKQ3xH5YWhYwYGh94=";
   };
 
   # Remove Bundled binaries

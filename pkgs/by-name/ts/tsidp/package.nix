@@ -6,16 +6,16 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "tsidp";
-  version = "0.0.18";
+  version = "0.0.21";
 
   src = fetchFromGitHub {
     owner = "tailscale";
     repo = "tsidp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oL+WH5iFVRd0erh3KfJrvUMIpZraomHoRzo5sh3duu0=";
+    hash = "sha256-1tWxqV+V4jbdhVVMQ+oxmIArs6puEK9UNAdLlT38pE0=";
   };
 
-  vendorHash = "sha256-X3o71xgGBFJM3Sspb+223NYsDwJ3jf+9lCWQxS6JDA8=";
+  vendorHash = "sha256-jbAFoiM/bhVkuxzCeUzgVCPt1Z3vNVEqtpW02Z5TaSo=";
 
   passthru.updateScript = nix-update-script { };
 

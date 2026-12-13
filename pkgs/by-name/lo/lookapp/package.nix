@@ -26,7 +26,7 @@
 }:
 
 let
-  version = "0.7.5";
+  version = "0.7.6";
 
   meta = {
     description = "Keyboard-first, local-first desktop launcher";
@@ -62,13 +62,13 @@ let
       owner = "kunkka19xx";
       repo = "look";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-5qQAsNjgBkmhFgdNh40TLBWOcywu4wnE0cE4t2XFbQQ=";
+      hash = "sha256-aGd/+Z+e3qcTD9sj7bkSFtLNy4PoFLFhTj9nX1xNEJk=";
     };
 
     cargoRoot = "apps/linows";
     buildAndTestSubdir = "apps/linows/gpui";
 
-    cargoHash = "sha256-HjbaMHNkbCJNNT7HTBt/Wxv8HP1kb92HwPcb82PSq7U=";
+    cargoHash = "sha256-Cqo86OEU2nyiX9h4saaU0UZ+GShlKF+TWWy+S+PMpSQ=";
 
     # The workspace version lags the tag; a release takes it from here.
     env.LOOK_VERSION = finalAttrs.version;
@@ -133,7 +133,7 @@ let
 
     src = fetchurl {
       url = "https://github.com/kunkka19xx/look/releases/download/v${finalAttrs.version}/Look-${finalAttrs.version}-macOS.zip";
-      hash = "sha256-IQOPEYVAaCvUodtKShW0CyteRTRXMxc3tEB7YcusAD0=";
+      hash = "sha256-agECStDNpAmGRVAN6+bBRItT8Y/pTYhqtOeDgLZrnFA=";
     };
 
     nativeBuildInputs = [ unzip ];

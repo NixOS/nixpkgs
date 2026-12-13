@@ -1,30 +1,25 @@
 {
   buildPecl,
   lib,
-  php,
   fetchFromGitHub,
 }:
 
-let
-  version = "1.2.6";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
+  version = "1.2.8";
   pname = "excimer";
 
   src = fetchFromGitHub {
     owner = "wikimedia";
     repo = "mediawiki-php-excimer";
-    tag = version;
-    hash = "sha256-LnmhItq7OpxXXE6EnTOXZVdfo+MTa2Ud9j16rs8dTBo=";
+    tag = finalAttrs.version;
+    hash = "sha256-+s7zKwxHkKSnoDpdIAGpjSR+7pZ5s27bSso67ZdxzxU=";
   };
 
   meta = {
-    broken = lib.versionAtLeast php.version "8.6";
-    changelog = "https://pecl.php.net/package-changelog.php?package=excimer&release=${version}";
+    changelog = "https://github.com/wikimedia/mediawiki-php-excimer/blob/${finalAttrs.version}/HISTORY.md";
     description = "PHP extension that provides an interrupting timer and a low-overhead sampling profiler";
     license = lib.licenses.asl20;
     homepage = "https://mediawiki.org/wiki/Excimer";
     teams = [ lib.teams.php ];
   };
-}
+})

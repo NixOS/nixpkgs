@@ -14,13 +14,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyramid-jinja2";
-  version = "2.10.1";
+  version = "2.11";
   pyproject = true;
 
   src = fetchPypi {
     pname = "pyramid_jinja2";
     inherit (finalAttrs) version;
-    hash = "sha256-jFCMs1wTX5UUnKI2EQ+ciHU0NXV0DRbFy3OlDvHCFnc=";
+    hash = "sha256-hnire85s4LR8RwR2gKG2AAst5yA4lQt4yMUICGhtfRk=";
   };
 
   build-system = [ setuptools_80 ];

@@ -29,12 +29,10 @@
   ./ghc-9.4-llvm-fix-version-detection.patch
 ]
 
-++ lib.optionals (lib.versionOlder version "9.8") [
-  (
-    # The upstream backport of !13763 in 9.6.7 removed an unused import
-    # that is required by the next series.
-    if lib.versionOlder version "9.6" then null else ./ghc-9.6-llvm-restore-import.patch
-  )
+# The upstream backport of !13763 in 9.6.7 removed an unused import
+# that is required by the next series.
+++ lib.optionals (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8") [
+  ./ghc-9.6-llvm-restore-import.patch
 ]
 
 ++ lib.optionals (lib.versionOlder version "9.10") [
@@ -59,19 +57,20 @@
         hash = "sha256-NDMGNc0PYpWJUW+nI2YvMsBOWRIfNix4oWHQZAIxrVY=";
       }
   )
-  (
-    # `GHC.Driver.DynFlags` was not split out until 9.8, so this can be
-    # omitted with no functional effect on the rest of the series on
-    # earlier versions.
-    if lib.versionOlder version "9.8" then
-      null
-    else
-      fetchpatch {
-        name = "ghc-9.8-move-feature-predicates-to-dynflags.patch";
-        url = "https://gitlab.haskell.org/ghc/ghc/-/commit/86ce92a2f81a04aa980da2891d0e300cb3cb7efd.patch";
-        hash = "sha256-SzJgzq4b5wAMPz+/QSa67iSOxB2enqejvV0lsF0+9L8=";
-      }
-  )
+]
+
+# `GHC.Driver.DynFlags` was not split out until 9.8, so this can be
+# omitted with no functional effect on the rest of the series on
+# earlier versions.
+++ lib.optionals (lib.versionAtLeast version "9.8" && lib.versionOlder version "9.10") [
+  (fetchpatch {
+    name = "ghc-9.8-move-feature-predicates-to-dynflags.patch";
+    url = "https://gitlab.haskell.org/ghc/ghc/-/commit/86ce92a2f81a04aa980da2891d0e300cb3cb7efd.patch";
+    hash = "sha256-SzJgzq4b5wAMPz+/QSa67iSOxB2enqejvV0lsF0+9L8=";
+  })
+]
+
+++ lib.optionals (lib.versionOlder version "9.10") [
   (fetchpatch {
     name = "ghc-9.4-llvm-add-module-flag-metadata-infra.patch";
     url = "https://gitlab.haskell.org/ghc/ghc/-/commit/a6a3874276ced1b037365c059dcd0a758e813a5b.patch";

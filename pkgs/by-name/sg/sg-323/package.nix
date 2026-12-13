@@ -12,21 +12,24 @@
   libxcursor,
   libxdmcp,
   libxext,
+  libxi,
   libxinerama,
   libxrandr,
   libxtst,
+  xinput,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "SG-323";
-  version = "1.1.1";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "greyboxaudio";
     repo = "SG-323";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-7zqIWLF9gcqHFg2LYauvF+6qUTIohYC5vZEn76siS7o=";
+    hash = "sha256-rh39WakJbDjSJCE/RBAmJrSlJgR6sD5e8SNkbsFCdek=";
   };
 
   nativeBuildInputs = [
@@ -45,9 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
     libxcursor
     libxdmcp
     libxext
+    libxi
     libxinerama
     libxrandr
     libxtst
+    xinput
   ];
 
   enableParallelBuilding = true;
@@ -62,6 +67,24 @@ stdenv.mkDerivation (finalAttrs: {
     # Git Submodule.
     "-ffat-lto-objects"
   ]);
+
+  # JUCE dlopens these rather than linking them, so nothing lands in the
+  # RUNPATH otherwise. -lXi is essential: JUCE requests the unversioned
+  # "libXi.so", which no host has already loaded, and when that dlopen fails
+  # JUCE still believes XInput2 is present (the stub for the missing
+  # XIQueryVersion returns 0, which equals Success), so it discards all core
+  # pointer events and the GUI stops responding to the mouse entirely.
+  env.NIX_LDFLAGS = toString [
+    "-lX11"
+    "-lXcursor"
+    "-lXext"
+    "-lXi"
+    "-lXinerama"
+    "-lXrandr"
+  ];
+
+  # Fontconfig error: Cannot load default config file: No such file: (null)
+  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
 
   installPhase =
     let
@@ -95,6 +118,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       runHook postInstall
     '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Ursa Major Stargate 323 reverb plugin";

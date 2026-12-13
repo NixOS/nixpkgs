@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-aSTJrGVwvSQalmn4O0Z8cooyJHC/NPSy2k9pSSzP2Xw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -39,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     # That check is broken, checking the pkg-config ourselves is a good replacement.
     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  # rasqal-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/rasqal-config
+  '';
 
   meta = {
     description = "Library that handles Resource Description Framework (RDF)";

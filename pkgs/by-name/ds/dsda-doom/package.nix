@@ -20,13 +20,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsda-doom";
-  version = "0.30.1";
+  version = "0.30.2";
 
   src = fetchFromGitHub {
     owner = "dsda-org";
     repo = "dsda-doom";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vnjXLYjWZyaBKQxrLdNgSi5ojONYKaF0O+u173/T2ug=";
+    hash = "sha256-r+TTULOTHuW65OCVFheRbI6pWhVEJp7vtUu9yrubgu0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/prboom2";

@@ -20,6 +20,7 @@
   withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb,
   tcb,
   cmocka,
+  binlore,
 }:
 let
   glibc' =
@@ -33,13 +34,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shadow";
-  version = "4.20.3";
+  version = "4.20.4";
 
   src = fetchFromGitHub {
     owner = "shadow-maint";
     repo = "shadow";
     tag = finalAttrs.version;
-    hash = "sha256-BD0EWOhpFyNeb4WDcLQNmUYWcXthe4o7WV4sG8kJB7E=";
+    hash = "sha256-GQEKnH3un4TYhmyDBdBKTw2gry62tmG/M6l4j8N6PR0=";
   };
 
   outputs = [
@@ -133,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://github.com/shadow-maint/shadow";
+    changelog = "https://github.com/shadow-maint/shadow/releases/tag/${finalAttrs.src.tag}";
     description = "Suite containing authentication-related tools such as passwd and su";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ mdaniels5757 ];
@@ -142,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   passthru = {
+    # Nothing in passwd --help or passwd’s man page mentions anything about
+    # passwd executing its arguments.
+    binlore.out = binlore.synthesize finalAttrs.finalPackage ''
+      execer cannot bin/passwd
+    '';
     shellPath = "/bin/nologin";
     tests = { inherit (nixosTests) shadow; };
     # Package the upstream system test framework for use in nixosTests

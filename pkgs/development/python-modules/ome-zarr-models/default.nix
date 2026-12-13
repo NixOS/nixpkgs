@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ome-zarr-models";
-  version = "1.9.0";
+  version = "1.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ome-zarr-py";
     repo = "ome-zarr-models-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vDGXnDFbvXllfSb4SO1h4ubG//UvOboQ0AwCuPUF9Xs=";
+    hash = "sha256-kJA8vIb7eyQJuq0WDhJn7Z3gRzTL/KT4DU3/7YtNj9Q=";
   };
 
   pythonRelaxDeps = [ "pydantic" ];

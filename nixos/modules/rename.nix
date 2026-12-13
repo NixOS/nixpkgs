@@ -205,6 +205,10 @@ in
     )
     (mkRemovedOptionModule [
       "services"
+      "db-rest"
+    ] "The corresponding package was removed from nixpkgs.") # Added 2026-11-28
+    (mkRemovedOptionModule [
+      "services"
       "dd-agent"
     ] "dd-agent was removed from nixpkgs in favor of the newer datadog-agent.")
     (mkRemovedOptionModule [
@@ -615,6 +619,9 @@ in
     '')
     (mkRemovedOptionModule [ "services" "sharkey" ] ''
       services.sharkey has been removed together with pkgs.sharkey.
+    '')
+    (mkRemovedOptionModule [ "boot" "loader" "refind" ] ''
+      boot.loader.refind has been removed together with pkgs.refind because rEFInd was unmaintained.
     '')
     # Do NOT add any option renames here, see top of the file
   ];

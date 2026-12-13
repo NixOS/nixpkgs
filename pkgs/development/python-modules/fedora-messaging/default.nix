@@ -28,14 +28,14 @@
 
 buildPythonPackage rec {
   pname = "fedora-messaging";
-  version = "3.9.1";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fedora-infra";
     repo = "fedora-messaging";
     tag = "v${version}";
-    hash = "sha256-384pvF/MgOReA52bfifa4Fuo79b9zUe+AK7vfIkFSf8=";
+    hash = "sha256-m87EYiau4ulViUBfcrDZyZmr7nVYnRxt7o9Z5DuV/6w=";
   };
 
   build-system = [ poetry-core ];

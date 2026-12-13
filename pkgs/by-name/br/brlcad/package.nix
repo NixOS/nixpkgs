@@ -39,9 +39,14 @@
   writableTmpDirAsHomeHook,
 
   # build options
+  config,
   enableQt ? false,
+  cudaSupport ? config.cudaSupport,
+  cudaPackages,
 }:
 let
+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+
   bext = fetchFromGitHub {
     owner = "BRL-CAD";
     repo = "bext";
@@ -107,7 +112,7 @@ let
   };
 in
 
-stdenv.mkDerivation (finalAttrs: {
+effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "brlcad";
   version = "7.44.0";
 
@@ -188,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
         build/bext/tkhtml/tkhtml/CMake/FindTCL.cmake
     ''
     # remove failing tests
-    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+    + lib.optionalString effectiveStdenv.hostPlatform.isAarch64 ''
       substituteInPlace src/libbu/tests/CMakeLists.txt \
         --replace-fail \
           "brlcad_add_test(NAME bu_color_to_rgb_floats_1 COMMAND bu_test test_color 4 192,78,214)" \
@@ -197,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
     # This test opens 16k mapped files from every CPU, each open being a linear scan
     # under one global semaphore, so its runtime explodes on many-core machines and
     # blows past ctest's 1500s default timeout on our 80-core aarch64 builders.
-    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+    + lib.optionalString effectiveStdenv.hostPlatform.isAarch64 ''
       substituteInPlace src/libbu/tests/CMakeLists.txt \
         --replace-fail \
           "brlcad_add_test(NAME bu_mappedfile_parallel_16384 COMMAND bu_test test_mappedfile 2 16384)" \
@@ -213,6 +218,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals enableQt [
     qt6.wrapQtAppsHook
+  ]
+  ++ lib.optionals cudaSupport [
+    cudaPackages.cuda_nvcc
   ];
 
   buildInputs = [
@@ -240,6 +248,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enableQt [
     qt6.qtbase
     qt6.qtsvg
+  ]
+  ++ lib.optionals cudaSupport [
+    cudaPackages.cuda_cudart
   ];
 
   cmakeFlags = [
@@ -250,7 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
     # target does not pull in its libbu dependency); we only ship the shared libs
     (lib.cmakeBool "BRLCAD_VALIDATE_STATIC_LINKS" false)
     (lib.cmakeFeature "GTE_INCLUDE_DIR" "${gtmathematics}/include/gtmathematics")
-    (lib.cmakeFeature "LMDB_LIBRARY" "${lmdb.out}/lib/liblmdb${stdenv.hostPlatform.extensions.sharedLibrary}")
+    (lib.cmakeFeature "LMDB_LIBRARY" "${lmdb.out}/lib/liblmdb${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
     (lib.cmakeFeature "LMDB_INCLUDE_DIR" "${lmdb.dev}/include")
     (lib.cmakeFeature "OpenCV_DIR" "${opencv}/lib/cmake/opencv4")
     (lib.cmakeFeature "STEPCODE_ROOT" "${stepcode}")

@@ -8,10 +8,10 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "halo";
-  version = "2.27.2";
+  version = "2.27.4";
   src = fetchurl {
     url = "https://github.com/halo-dev/halo/releases/download/v${finalAttrs.version}/halo-${finalAttrs.version}.jar";
-    hash = "sha256-qoby6ZsEML16g9quJK0zdg9xYhVMFHtv84fph4c0jRQ=";
+    hash = "sha256-7g8ShMPbJ9CbeXcDX7Cotch4q6RuH5AXJ8fdz9gKA9w=";
   };
 
   nativeBuildInputs = [

@@ -5,21 +5,20 @@
   pkg-config,
   protobuf,
   bzip2,
-  stdenv,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "avbroot";
-  version = "3.39.1";
+  version = "3.41.0";
 
   src = fetchFromGitHub {
     owner = "chenxiaolong";
     repo = "avbroot";
-    tag = "v${version}";
-    hash = "sha256-n4BI0GkUc8tF1nDO8NYtbi376wEHN08FNC7D/ew6D7w=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RPNOztqMxs2g9D82+Xa3CoiMSnSCBpbU/HKDCGUXjXQ=";
   };
 
-  cargoHash = "sha256-IfIzGfpH0xYLW3MpWoM91zQldL6M6YQnzh9zuOVsnIs=";
+  cargoHash = "sha256-+hH5gfYq/Sr6D2Gze2eo5m3I22xdLhXHH3N48wZam6I=";
 
   nativeBuildInputs = [
     pkg-config
@@ -31,9 +30,9 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Sign (and root) Android A/B OTAs with custom keys while preserving Android Verified Boot";
     homepage = "https://github.com/chenxiaolong/avbroot";
-    changelog = "https://github.com/chenxiaolong/avbroot/blob/${src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/chenxiaolong/avbroot/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ oluceps ];
     mainProgram = "avbroot";
   };
-}
+})

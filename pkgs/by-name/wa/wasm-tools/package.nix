@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wasm-tools";
-  version = "1.263.0";
+  version = "1.264.0";
 
   __structuredAttrs = true;
 
@@ -16,14 +16,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "bytecodealliance";
     repo = "wasm-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MKmtn55REBz67dHpVMoQ0fSLjgjYVGWqqt4xSKzYO/Q=";
+    hash = "sha256-Kn7vDaS4SECCvm4oz2DAr0y1jiJG++BihViyC4FDAiY=";
     fetchSubmodules = true;
   };
 
   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
   auditable = false;
 
-  cargoHash = "sha256-mN72YRWZA9O9szFbbqpBIMCYgwvBN6AT834tGIJWqPk=";
+  cargoHash = "sha256-RernDyWPSZF8fqwgx4/2VkvU1mHsTZngehQAOQEJlOc=";
   cargoBuildFlags = [
     "--package"
     "wasm-tools"

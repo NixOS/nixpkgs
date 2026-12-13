@@ -1,5 +1,6 @@
 {
   buildDotnetModule,
+  dotnet-sdk_8,
   copyDesktopItems,
   fetchFromGitHub,
   lib,
@@ -32,6 +33,7 @@ let
     inherit version src;
     pname = "crosspatch-parser";
     sourceRoot = "${src.name}/tools/CrossPatchParser";
+    dotnet-sdk = dotnet-sdk_8;
     nugetDeps = ./dependencies.json;
     meta.mainProgram = "CrossPatchParser";
   };

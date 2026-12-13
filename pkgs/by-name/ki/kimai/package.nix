@@ -7,13 +7,13 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "kimai";
-  version = "2.70.2";
+  version = "2.73.0";
 
   src = fetchFromGitHub {
     owner = "kimai";
     repo = "kimai";
     tag = finalAttrs.version;
-    hash = "sha256-u5NjSChVD4iWQ4E3sFvAOCr45Laz5hAPdwXQ6TrTNR0=";
+    hash = "sha256-Gvxh1cSLLCrna3eY+PmvDDMa23PL4Dq6vaOXT4TAyek=";
   };
 
   php = php.buildEnv {
@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-PvUUh0aUusmZdLsrRylU4et2WH9fFa4+cmq9efnh858=";
+  vendorHash = "sha256-co/waQKe8Se5k8r+MovxkeIfampQIsdxcj28dfTUE8k=";
 
   composerNoPlugins = false;
   postInstall = ''

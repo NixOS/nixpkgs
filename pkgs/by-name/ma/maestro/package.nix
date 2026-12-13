@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maestro";
-  version = "2.12.1";
+  version = "2.13.0";
 
   src = fetchurl {
     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${finalAttrs.version}/maestro.zip";
-    hash = "sha256-VNuwcWQlYmYElzy7N0xYXKMCcjddnOFRd6EVJ2Xd2dc=";
+    hash = "sha256-zMU2Z57TXjqEt+nlw2TyNxIEwpH7Mx/sjADj5Jbdpf8=";
   };
 
   dontUnpack = true;

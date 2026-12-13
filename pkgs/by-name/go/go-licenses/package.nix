@@ -3,9 +3,7 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
-  go,
   installShellFiles,
-  makeWrapper,
 }:
 
 buildGoModule (finalAttrs: {
@@ -19,11 +17,13 @@ buildGoModule (finalAttrs: {
     hash = "sha256-byKuUf8XMyXjAHZUANaBVAc6c2Jz9mEEdRxAy69P2QM=";
   };
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   vendorHash = "sha256-AYbx/DmYnbjJ2iqx34t/dUsthTjJ+YDvfxxCl/cJenI=";
 
   nativeBuildInputs = [
     installShellFiles
-    makeWrapper
   ];
 
   subPackages = [ "." ];
@@ -35,11 +35,6 @@ buildGoModule (finalAttrs: {
       --bash <("$out/bin/go-licenses" completion bash) \
       --fish <("$out/bin/go-licenses" completion fish) \
       --zsh  <("$out/bin/go-licenses" completion zsh)
-
-    # workaround empty output when GOROOT differs from built environment
-    # see https://github.com/google/go-licenses/issues/149
-    wrapProgram "$out/bin/go-licenses" \
-      --set GOROOT '${go}/share/go'
   '';
 
   # Tests require internet connection

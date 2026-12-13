@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "mgba";
-  version = "0-unstable-2026-09-16";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "mgba";
-    rev = "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6";
-    hash = "sha256-wjoiZnAIG1L6Sox8HLCPLwrAm2c3XJNNoPn3aftUEBw=";
+    rev = "1cf9aba08f86ce07e855cb255bfc254c56e24cd8";
+    hash = "sha256-AOzEKC47/ogD1s+brPIKTDwL4ZxXRHJxK0unrjGbSB0=";
   };
 
   extraNativeBuildInputs = [ cmake ];

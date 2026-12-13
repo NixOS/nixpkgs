@@ -31,7 +31,6 @@
       "akonadi-mime",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kcontacts",
       "kcrash",
       "kdbusaddons",
@@ -86,6 +85,7 @@
       "knotifications",
       "knotifyconfig",
       "ktextaddons",
+      "kunifiedpush",
       "kwallet",
       "kwindowsystem",
       "libkgapi",
@@ -155,7 +155,8 @@
       "libkdepim",
       "messagelib",
       "pimcommon",
-      "plasma-activities"
+      "plasma-activities",
+      "qtkeychain"
     ],
     "alkimia": [
       "extra-cmake-modules",
@@ -346,8 +347,6 @@
     ],
     "aura-browser": [
       "kcmutils",
-      "kcodecs",
-      "kcompletion",
       "kconfig",
       "kconfigwidgets",
       "kcoreaddons",
@@ -357,12 +356,7 @@
       "kjobwidgets",
       "knotifications",
       "kpackage",
-      "kservice",
-      "kwidgetsaddons",
-      "kwindowsystem",
-      "libplasma",
-      "plasma-workspace",
-      "solid"
+      "kservice"
     ],
     "aurorae": [
       "extra-cmake-modules",
@@ -426,6 +420,14 @@
       "kwindowsystem",
       "kxmlgui"
     ],
+    "bigscreen-ui": [
+      "extra-cmake-modules",
+      "kcolorscheme",
+      "kcoreaddons",
+      "ki18n",
+      "kirigami",
+      "qqc2-desktop-style"
+    ],
     "blinken": [
       "extra-cmake-modules",
       "kcrash",
@@ -445,6 +447,7 @@
       "kconfig",
       "kconfigwidgets",
       "kcoreaddons",
+      "kcrash",
       "kdbusaddons",
       "kdoctools",
       "ki18n",
@@ -517,11 +520,11 @@
       "akonadi-calendar",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kholidays",
+      "kiconthemes",
       "kidentitymanagement",
       "kmime",
-      "ktextaddons"
+      "ktexttemplate"
     ],
     "calindori": [
       "extra-cmake-modules",
@@ -558,6 +561,7 @@
       "kwidgetsaddons",
       "kwindowsystem",
       "kxmlgui",
+      "qrtfreader",
       "sonnet",
       "threadweaver"
     ],
@@ -636,7 +640,7 @@
     "crow-translate": [
       "extra-cmake-modules",
       "kiconthemes",
-      "kwayland"
+      "kwindowsystem"
     ],
     "cxx-kde-frameworks": [
       "extra-cmake-modules",
@@ -744,10 +748,16 @@
       "kconfig",
       "kcoreaddons",
       "kcrash",
+      "kdeclarative",
       "kdoctools",
       "ki18n",
       "kio",
       "kirigami"
+    ],
+    "dragon-media-backend": [
+      "kio",
+      "libkcddb",
+      "qcoro"
     ],
     "drawy": [
       "extra-cmake-modules",
@@ -796,6 +806,7 @@
       "extra-cmake-modules"
     ],
     "elisa": [
+      "dragon-media-backend",
       "extra-cmake-modules",
       "kcodecs",
       "kcolorscheme",
@@ -821,13 +832,23 @@
       "ki18n",
       "kirigami"
     ],
+    "encore-music": [
+      "bigscreen-ui",
+      "extra-cmake-modules",
+      "kconfig",
+      "kcoreaddons",
+      "kcrash",
+      "kdbusaddons",
+      "kfilemetadata",
+      "ki18n",
+      "kirigami"
+    ],
     "eventviews": [
       "akonadi",
       "akonadi-calendar",
       "calendarsupport",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kcolorscheme",
       "kdiagram",
       "libkdepim"
@@ -951,6 +972,7 @@
     "grantleetheme": [
       "extra-cmake-modules",
       "kcolorscheme",
+      "kcoreaddons",
       "kguiaddons",
       "ki18n",
       "kiconthemes",
@@ -1034,7 +1056,6 @@
       "eventviews",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kdiagram",
       "kguiaddons",
       "kidentitymanagement",
@@ -1138,6 +1159,10 @@
       "libkcddb",
       "solid"
     ],
+    "kaccountautoconfig": [
+      "extra-cmake-modules",
+      "kcoreaddons"
+    ],
     "kaccounts-integration": [
       "accounts-qt",
       "extra-cmake-modules",
@@ -1208,6 +1233,7 @@
       "kcrash",
       "kdbusaddons",
       "kdoctools",
+      "kglobalaccel",
       "ki18n",
       "kiconthemes",
       "kio",
@@ -1256,7 +1282,6 @@
       "akonadi-mime",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kcodecs",
       "kcompletion",
       "kconfig",
@@ -1602,11 +1627,9 @@
       "extra-cmake-modules"
     ],
     "kcalutils": [
-      "breeze-icons",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kidentitymanagement",
-      "ktexttemplate"
+      "ki18n"
     ],
     "kcgroups": [
       "extra-cmake-modules"
@@ -1677,8 +1700,14 @@
     ],
     "kconfigeditor": [
       "extra-cmake-modules",
+      "kcmutils",
       "kconfig",
+      "kconfigwidgets",
       "kcoreaddons",
+      "kcrash",
+      "kdeclarative",
+      "ki18n",
+      "kiconthemes",
       "kirigami"
     ],
     "kconfigwidgets": [
@@ -1795,6 +1824,7 @@
       "kcoreaddons",
       "kcrash",
       "kdbusaddons",
+      "kdoctools",
       "ki18n",
       "kiconthemes",
       "kitemviews",
@@ -1913,7 +1943,6 @@
       "incidenceeditor",
       "kaddressbook",
       "kcalendarcore",
-      "kcalutils",
       "kcmutils",
       "kcolorscheme",
       "kconfig",
@@ -1929,12 +1958,12 @@
       "kio",
       "kitinerary",
       "kmailtransport",
+      "knotifications",
       "kparts",
       "kpimtextedit",
       "kpkpass",
       "ktextaddons",
       "ktexttemplate",
-      "ktnef",
       "kxmlgui",
       "libgravatar",
       "libkdepim",
@@ -1954,7 +1983,6 @@
       "akonadi-mime",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kcalutils",
       "kcmutils",
       "kcodecs",
       "kconfig",
@@ -2724,13 +2752,18 @@
     ],
     "kirigami-gallery": [
       "extra-cmake-modules",
+      "kcoreaddons",
+      "ki18n",
       "kirigami",
       "kitemmodels"
     ],
     "kirigami-workbench": [
       "extra-cmake-modules",
+      "karchive",
       "kcoreaddons",
       "ki18n",
+      "kiconthemes",
+      "kpackage",
       "ktexteditor",
       "kxmlgui"
     ],
@@ -2822,6 +2855,7 @@
       "qtkeychain"
     ],
     "kleopatra": [
+      "akonadi-mime",
       "extra-cmake-modules",
       "kcmutils",
       "kcodecs",
@@ -2931,7 +2965,6 @@
       "extra-cmake-modules",
       "kbookmarks",
       "kcalendarcore",
-      "kcalutils",
       "kcmutils",
       "kconfig",
       "kconfigwidgets",
@@ -3001,9 +3034,12 @@
       "kdoctools",
       "ki18n",
       "kiconthemes",
+      "kitemviews",
+      "knotifications",
       "knotifyconfig",
       "ktextaddons",
-      "kxmlgui"
+      "kxmlgui",
+      "syntax-highlighting"
     ],
     "kmenuedit": [
       "extra-cmake-modules",
@@ -3339,6 +3375,7 @@
       "ki18n",
       "kirigami",
       "kirigami-addons",
+      "kitemmodels",
       "knotifications",
       "kosmindoormap",
       "qqc2-desktop-style"
@@ -3502,7 +3539,6 @@
       "extra-cmake-modules",
       "incidenceeditor",
       "kcalendarcore",
-      "kcalutils",
       "kcmutils",
       "kconfig",
       "kcontacts",
@@ -3579,7 +3615,6 @@
       "kxmlgui",
       "libkdcraw",
       "marble",
-      "phonon",
       "purpose"
     ],
     "kpimtextedit": [
@@ -3802,6 +3837,7 @@
       "kconfig",
       "kcoreaddons",
       "kdoctools",
+      "kglobalaccel",
       "kguiaddons",
       "ki18n",
       "kiconthemes",
@@ -3971,6 +4007,7 @@
       "extra-cmake-modules",
       "kconfig",
       "kcrash",
+      "kdbusaddons",
       "kguiaddons",
       "ki18n",
       "knewstuff",
@@ -4061,8 +4098,10 @@
       "kiconthemes",
       "kio",
       "kitemviews",
+      "knotifications",
       "kservice",
       "ktextwidgets",
+      "kwidgetsaddons",
       "qtkeychain",
       "sonnet",
       "syntax-highlighting"
@@ -4149,7 +4188,6 @@
       "kparts",
       "kplotting",
       "kstatusnotifieritem",
-      "ktextwidgets",
       "kxmlgui",
       "libktorrent",
       "syndication"
@@ -4342,6 +4380,26 @@
       "kholidays",
       "ki18n"
     ],
+    "kwi": [
+      "extra-cmake-modules",
+      "kconfig",
+      "kcoreaddons",
+      "kdbusaddons",
+      "kguiaddons",
+      "ki18n",
+      "kio",
+      "kirigami",
+      "kirigami-addons",
+      "kirigami-app-components",
+      "kitemmodels",
+      "knotifications",
+      "kparts",
+      "kpty",
+      "kwidgetsaddons",
+      "kwindowsystem",
+      "kxmlgui",
+      "qqc2-desktop-style"
+    ],
     "kwidgetsaddons": [
       "extra-cmake-modules"
     ],
@@ -4531,7 +4589,6 @@
       "extra-cmake-modules",
       "kcodecs",
       "kcolorscheme",
-      "kcompletion",
       "kconfig",
       "kcoreaddons",
       "ki18n",
@@ -4689,6 +4746,7 @@
       "kmailtransport",
       "kmime",
       "libkdepim",
+      "libkleo",
       "mailimporter",
       "messagelib",
       "pimcommon",
@@ -4700,6 +4758,19 @@
       "extra-cmake-modules",
       "kmime",
       "pimcommon"
+    ],
+    "maki": [
+      "extra-cmake-modules",
+      "kcoreaddons",
+      "kdbusaddons",
+      "kfilemetadata",
+      "ki18n",
+      "kiconthemes",
+      "kio",
+      "kirigami",
+      "kirigami-addons",
+      "mpvqt",
+      "syntax-highlighting"
     ],
     "mankalaengine": [
       "extra-cmake-modules",
@@ -4840,11 +4911,11 @@
       "akonadi-calendar",
       "extra-cmake-modules",
       "kcalendarcore",
-      "kconfigwidgets",
       "kcontacts",
       "kcrash",
       "kdepim-runtime",
       "kholidays",
+      "ki18n",
       "kirigami",
       "kirigami-addons",
       "kmime",
@@ -4852,6 +4923,7 @@
       "kxmlgui",
       "mailcommon",
       "mimetreeparser",
+      "purpose",
       "qqc2-desktop-style"
     ],
     "messagelib": [
@@ -4886,6 +4958,7 @@
     "mimetreeparser": [
       "extra-cmake-modules",
       "kcalendarcore",
+      "kcoreaddons",
       "kio",
       "kirigami",
       "kmbox",
@@ -4915,12 +4988,14 @@
       "kcolorscheme",
       "kconfig",
       "kcoreaddons",
+      "kcrash",
       "kdbusaddons",
       "ki18n",
       "kiconthemes",
       "kio",
       "kirigami",
       "kirigami-addons",
+      "kirigami-app-components",
       "kitemmodels",
       "knotifications",
       "kquickcharts",
@@ -4984,6 +5059,7 @@
       "karchive",
       "kbookmarks",
       "kcolorscheme",
+      "kcrash",
       "kdegraphics-mobipocket",
       "ki18n",
       "kio",
@@ -4995,6 +5071,12 @@
       "phonon",
       "purpose",
       "threadweaver"
+    ],
+    "openqa-needler": [
+      "extra-cmake-modules",
+      "ki18n",
+      "kirigami",
+      "kirigami-addons"
     ],
     "optiimage": [
       "extra-cmake-modules",
@@ -5189,23 +5271,12 @@
       "sonnet"
     ],
     "plank-player": [
-      "kcmutils",
-      "kcodecs",
-      "kcompletion",
+      "bigscreen-ui",
+      "extra-cmake-modules",
       "kconfig",
-      "kconfigwidgets",
-      "kcoreaddons",
-      "kdeclarative",
       "ki18n",
       "kio",
-      "kjobwidgets",
-      "knotifications",
-      "kservice",
-      "kwidgetsaddons",
-      "kwindowsystem",
-      "libplasma",
-      "plasma-workspace",
-      "solid"
+      "kirigami"
     ],
     "plasma-activities": [
       "extra-cmake-modules",
@@ -5851,6 +5922,7 @@
       "kiconthemes",
       "kirigami",
       "kirigami-addons",
+      "purpose",
       "qqc2-desktop-style"
     ],
     "purpose": [
@@ -5901,6 +5973,7 @@
     ],
     "qrca": [
       "extra-cmake-modules",
+      "kconfig",
       "kcontacts",
       "kcoreaddons",
       "kcrash",
@@ -5916,6 +5989,13 @@
     ],
     "qrtfreader": [
       "extra-cmake-modules"
+    ],
+    "qt-flatpak-integration": [
+      "extra-cmake-modules"
+    ],
+    "qtcurve": [
+      "extra-cmake-modules",
+      "ki18n"
     ],
     "qxmpp": [
       "extra-cmake-modules"
@@ -6092,6 +6172,8 @@
       "ki18n",
       "kiconthemes",
       "kio",
+      "kirigami",
+      "kirigami-addons",
       "kitemviews",
       "knewstuff",
       "knotifyconfig",
@@ -6197,6 +6279,10 @@
       "kplotting",
       "ktextwidgets",
       "kxmlgui"
+    ],
+    "stopmotion": [
+      "extra-cmake-modules",
+      "karchive"
     ],
     "subtitlecomposer": [
       "breeze-icons",
@@ -6426,6 +6512,29 @@
       "ki18n",
       "kirigami"
     ],
+    "workspace-mcp-server": [
+      "extra-cmake-modules",
+      "kcmutils",
+      "kconfig",
+      "kcoreaddons",
+      "kcrash",
+      "kdbusaddons",
+      "ki18n",
+      "ktextaddons"
+    ],
+    "workspace-recovery-assistant": [
+      "kconfig",
+      "kcoreaddons",
+      "kdoctools",
+      "ki18n",
+      "knotifications",
+      "ktextaddons",
+      "libkscreen",
+      "libplasma",
+      "networkmanager-qt",
+      "pulseaudio-qt",
+      "solid"
+    ],
     "xdg-desktop-portal-kde": [
       "extra-cmake-modules",
       "kauth",
@@ -6504,5 +6613,5 @@
       "kwindowsystem"
     ]
   },
-  "version": "8d0272c8"
+  "version": "4e61d41d"
 }

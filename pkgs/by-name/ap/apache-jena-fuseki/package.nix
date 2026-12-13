@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   coreutils,
   which,
@@ -19,8 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GcwXcLVM2txPC+kkHjEIpqK9dTkQEN9Jkka0EaJRO7Q=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of fuseki, fuseki-backup and fuseki-server
   ];
 
   installPhase = ''

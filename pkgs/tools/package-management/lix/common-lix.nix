@@ -188,12 +188,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
-  disallowedReferences = lib.optionals isLLVMOnly [
-    # We don't want the Clang.
-    stdenv.cc.cc
-    # We don't want the underlying GCC neither!
-    stdenv.cc.cc.stdenv.cc.cc
-  ];
+  disallowedReferences =
+    lib.optionals isLLVMOnly [
+      # We don't want the Clang.
+      stdenv.cc.cc
+      # We don't want the underlying GCC neither!
+      stdenv.cc.cc.stdenv.cc.cc
+    ]
+    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
   __structuredAttrs = true;
 
   # dep closure for builtin builders in meson array form for immediate use
@@ -290,7 +292,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (withPlugins && finalAttrs.doInstallCheck) [
     curl
   ]
-  ++ lib.optionals useLicxxbridge [ licxxbridge ];
+  ++ lib.optionals useLicxxbridge [ licxxbridge ]
+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
 
   buildInputs = [
     boost

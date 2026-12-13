@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "geonkick";
-  version = "3.9.0";
+  version = "3.9.1";
 
   src = fetchFromGitLab {
     owner = "Geonkick-Synthesizer";
     repo = "geonkick";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ihTj17r1hIWBT5yyOHycXYefaYdDs8jN5rTF0iy88GE=";
+    hash = "sha256-hvkj2fUNqn2ZR0rt19pvd5H/HHh+9ZNfvbhjxGR1WNM=";
   };
 
   nativeBuildInputs = [

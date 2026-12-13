@@ -7,7 +7,10 @@
   xidel,
   jq,
   nix-prefetch-github,
-  yarn,
+  curl,
+  gnutar,
+  gzip,
+  nixfmt,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -27,7 +30,10 @@ stdenvNoCC.mkDerivation rec {
     xidel
     jq
     nix-prefetch-github
-    yarn
+    curl
+    gnutar
+    gzip
+    nixfmt
   ];
 
   meta = {

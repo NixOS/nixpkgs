@@ -18,11 +18,11 @@
 
 buildDunePackage (finalAttrs: {
   pname = "httpcats";
-  version = "0.3.4";
+  version = "0.3.5";
 
   src = fetchurl {
     url = "https://github.com/robur-coop/httpcats/releases/download/v${finalAttrs.version}/httpcats-${finalAttrs.version}.tbz";
-    hash = "sha256-lYHXFn3E+c7ljuXaqptzRWFQSkhmgWnr71xu1bADE2Y=";
+    hash = "sha256-PePooqQNvBOWuh386FOH++UFmdVFsXuTsYUvKNGwXfE=";
   };
 
   propagatedBuildInputs = [

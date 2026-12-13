@@ -15,7 +15,7 @@ mkDerivation {
 
   libcMinimal = true;
 
-  NIX_CFLAGS_COMPILE = "-Wno-error";
+  env.NIX_CFLAGS_COMPILE = "-Wno-error";
 
   makeFlags = [ "STACK_PROTECTOR=1" ];
 

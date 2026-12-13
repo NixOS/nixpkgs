@@ -5,28 +5,30 @@
   fetchFromGitHub,
   setuptools,
   bidict,
+  immutabledict,
   packaging,
   typing-extensions,
   dbus-fast,
   rubicon-objc,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "desktop-notifier";
-  version = "6.2.0";
+  version = "6.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SamSchott";
     repo = "desktop-notifier";
-    tag = "v${version}";
-    hash = "sha256-VVbBKhGCtdsNOfRJPpDk9wwsTtdEwbTSZjheXLydO70=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-b4y3o49eWqynhf3+dyWOzsBkg0ukJf1BQZ+bVRigCkk=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     bidict
+    immutabledict
     packaging
     typing-extensions
   ]
@@ -41,8 +43,8 @@ buildPythonPackage rec {
   meta = {
     description = "Python library for cross-platform desktop notifications";
     homepage = "https://github.com/samschott/desktop-notifier";
-    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/${src.tag}";
+    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ sfrijters ];
   };
-}
+})

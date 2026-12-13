@@ -6,6 +6,7 @@
   json-glib,
   lib,
   libadwaita,
+  libseccomp,
   libzip,
   meson,
   ninja,
@@ -20,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parla";
-  version = "0.10.8";
+  version = "0.12.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "trufae";
     repo = "parla";
     tag = finalAttrs.version;
-    hash = "sha256-PkGeisBPDiXsomRYQ6Qf3ECPy7JVON5nBMYamcgouBg=";
+    hash = "sha256-n4T+roz+vNfY0yP/xBQkmq2M9xJQsYvkFdzkGUoh0Tg=";
   };
 
   nativeBuildInputs = [
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk4
     json-glib
     libadwaita
+    libseccomp
     libzip
     webkitgtk_6_0
   ]

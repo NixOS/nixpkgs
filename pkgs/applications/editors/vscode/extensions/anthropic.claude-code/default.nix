@@ -21,22 +21,22 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
       sources = {
         "x86_64-linux" = {
           arch = "linux-x64";
-          hash = "sha256-HWTE3RYa+Blsbh2BrN8V5n6qD6Oeno0F5t50mP+/+60=";
+          hash = "sha256-sTLLoe9u+8qYo+ZRyEHC6M4/hP6XGXnlh8LGeb8vkeM=";
         };
         "aarch64-linux" = {
           arch = "linux-arm64";
-          hash = "sha256-Tlw9tQOVWfyyQlcY1rQKTntPSozUpZ8tCqTBNBHeMPg=";
+          hash = "sha256-PyKwx3QIZuXj4y/ErBto9Ge+DCzA9WhrW2N2X/TQrps=";
         };
         "aarch64-darwin" = {
           arch = "darwin-arm64";
-          hash = "sha256-BhbW/VVWk0vpjp1oTeSnIH352J1uedACh8/jfDmPDuI=";
+          hash = "sha256-XXaYF+0hz+azPiVXoa/IjO2Wr0nHL6FGNUnP+QY/dHU=";
         };
       };
     in
     {
       name = "claude-code";
       publisher = "anthropic";
-      version = "2.1.325";
+      version = "2.1.345";
     }
     // sources.${stdenvNoCC.hostPlatform.system}
       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");

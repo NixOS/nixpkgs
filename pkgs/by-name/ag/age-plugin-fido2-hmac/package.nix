@@ -24,13 +24,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "age-plugin-fido2-hmac";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "olastor";
     repo = "age-plugin-fido2-hmac";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3lhGGw7QI1aij6IU7AeoxwgcVsCNKyrmsKBockb0kRw=";
+    hash = "sha256-v4BT4zv9Q/R7flY5e9L5dgzMqFGzTWx7r6XLBlKOq50=";
   };
 
   vendorHash = "sha256-kHv5epwaiBE69rcblICofGoVULuLQT1h0sK4jWwtX9w=";

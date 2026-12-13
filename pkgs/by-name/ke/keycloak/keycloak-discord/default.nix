@@ -6,16 +6,16 @@
 }:
 maven.buildMavenPackage (finalAttrs: {
   pname = "keycloak-discord";
-  version = "1.3.1";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "iForged";
     repo = "keycloak-discord";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xTGXETkE5Ct+h3mYbj3VUoQhi5Wx5oZqz3G1uN0pDns=";
+    hash = "sha256-z9+sHdAMyhTioygaa3Jduq5ZwRmGE/zX+fsO5c5gX5A=";
   };
 
-  mvnHash = "sha256-GNLCvYnFXmnU3qGdUE6tDXLUSe8H3p+ABTO5lm5gxfs=";
+  mvnHash = "sha256-BQ4R9q04KQnE4cPIJWbbCKzg/SSTyKGwZLAgr5wtato=";
 
   strictDeps = true;
   __structuredAttrs = true;

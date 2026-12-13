@@ -5,7 +5,7 @@
   nix-update-script,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
   openssl,
 }:
 
@@ -24,16 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-q/JbaFr1ISe0OiKeGBQQlZ2TaMTJkLABilibcp98svM=";
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    LIBZ_SYS_STATIC = 0;
-  };
-
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
     libgit2
-    libz
+    zlib
     openssl
   ];
 

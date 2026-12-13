@@ -2,36 +2,47 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch2,
+  gitUpdater,
+  pyprojectVersionPatchHook,
   pythonOlder,
   hatch-vcs,
   hatchling,
   python-dateutil,
   typing-extensions,
   tzdata,
-  hypothesis,
-  pyprojectVersionPatchHook,
   pytestCheckHook,
+  pytz,
 }:
 
 buildPythonPackage (finalAttrs: {
-  version = "7.2.2";
   pname = "icalendar";
+  version = "7.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "collective";
+    owner = "PyCalendar";
     repo = "icalendar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QDxyMotlG50khBP9luRwoXa9YyZ5qOA/vbdHMwFXv3g=";
+    hash = "sha256-6fvSrE1P4wMT8eJH5I7rcE3P7tGlBVNHaYwfvCPEJ6c=";
   };
 
-  nativeBuildInputs = [
-    pyprojectVersionPatchHook
+  patches = [
+    # https://github.com/PyCalendar/icalendar/pull/1661
+    (fetchpatch2 {
+      name = "warn-on-cached-tzid-guess.patch";
+      url = "https://github.com/PyCalendar/icalendar/commit/0213619845d5ff2525de409d70dd40c0fe1d5f1f.patch?full_index=1";
+      hash = "sha256-dkzQp3nsKqdDR2sACe8imYvJyNVJzBfFXpE4gXv5oiY=";
+    })
   ];
 
   build-system = [
     hatch-vcs
     hatchling
+  ];
+
+  nativeBuildInputs = [
+    pyprojectVersionPatchHook
   ];
 
   dependencies = [
@@ -44,9 +55,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    hypothesis
     pytestCheckHook
+    pytz
   ];
+
+  pythonImportsCheck = [ "icalendar" ];
 
   disabledTests = [
     # AssertionError: assert {'Atlantic/Jan_Mayen'} == {'Arctic/Longyearbyen'}
@@ -56,12 +69,18 @@ buildPythonPackage (finalAttrs: {
 
   enabledTestPaths = [ "src/icalendar" ];
 
+  passthru.updateScript = gitUpdater {
+    rev-prefix = "v";
+    allowedVersions = "^[0-9.]+$";
+  };
+
   meta = {
-    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.tag}/CHANGES.rst";
     description = "Parser/generator of iCalendar files";
-    mainProgram = "icalendar";
     homepage = "https://github.com/collective/icalendar";
+    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.rev}/CHANGES.rst";
     license = lib.licenses.bsd2;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iamanaws ];
+    teams = with lib.teams; [ ngi ];
+    mainProgram = "icalendar";
   };
 })

@@ -177,6 +177,13 @@ let
       # Map newer litellm exceptions so test_litellm_exceptions (_load(strict=True)) passes;
       # upstream tracks a non-strict fallback in https://github.com/Aider-AI/aider/pull/5945
       ./add-litellm-exceptions.patch
+
+      # https://github.com/Aider-AI/aider/pull/5957
+      (fetchpatch {
+        name = "CVE-2026-138386.patch";
+        url = "https://github.com/Aider-AI/aider/commit/c46d68f03f46e910eca71ba8d52a38a6a722fdb7.patch";
+        hash = "sha256-jZZTb3XKn1rtEtDyPG6VYeQPbz0DL9geRTvAvcTFVhY=";
+      })
     ];
 
     disabledTestPaths = [

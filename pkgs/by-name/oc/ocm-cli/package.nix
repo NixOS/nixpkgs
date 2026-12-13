@@ -10,16 +10,16 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "ocm-cli";
-  version = "0.53.0";
+  version = "0.56.0";
 
   src = fetchFromGitHub {
     owner = "open-component-model";
     repo = "ocm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BJ1tbAM/+78sx/ihJ4T8C8eNEQBtm53uZ6TTYxMcJD4=";
+    hash = "sha256-7/ATxD7K4+iHwlh1xRvyQbGljJbXauc9Mec2UVV3BLY=";
   };
 
-  vendorHash = "sha256-+rAOvHUq/E8d38iSce/9yW8esKD4Q/4EZ33+3JW9YcM=";
+  vendorHash = "sha256-nTIB/j45M7JfznGb1chHEucYbA7qFtNyBFNATTy5McQ=";
 
   subPackages = [
     "cmds/ocm"

@@ -205,26 +205,42 @@ lib.makeExtensible (
 
       nix_2_35 = addTests "nix_2_35" self.nixComponents_2_35.nix-everything;
 
+      nixComponents_2_36 =
+        (nixDependencies.callPackage ./modular/packages.nix rec {
+          version = "2.36.0";
+          inherit teams;
+          otherSplices = generateSplicesForNixComponents "nixComponents_2_36";
+          src = removeFunctionalTests commonDisabledTests (fetchFromGitHub {
+            owner = "NixOS";
+            repo = "nix";
+            tag = version;
+            hash = "sha256-dAZ9r19Uly7v21BFV4oZvHo3cLCXIRlkDCzVhQJ+M+A=";
+          });
+        }).appendPatches
+          [ ];
+
+      nix_2_36 = addTests "nix_2_36" self.nixComponents_2_36.nix-everything;
+
       nixComponents_git =
         let
           src = fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
-            rev = "eb1c34815a4699baba92ffdc7cfbfd82196ca56e";
-            hash = "sha256-nWOxmBRHfjNO71DTno+Jky5V5pMBQT9TIgyjcp1rBaw=";
+            rev = "edcb73734cd2cbecca76dff7c4db28f06cc0522e";
+            hash = "sha256-AmIYNNhX6FcVksjI4yqMOrkAL4w91MN/jfYdJvGHhIc=";
           };
         in
         (nixDependencies.callPackage ./modular/packages.nix {
-          version = "2.36pre20261112_${lib.substring 0 8 src.rev}";
+          version = "2.37pre20261202_${lib.substring 0 8 src.rev}";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;
-        }).appendPatches
-          [ ];
+        }).overrideScope
+          (_: _: { boost = pkgs.boost193; });
 
       git = addTests "git" self.nixComponents_git.nix-everything;
 
-      latest = self.nix_2_35;
+      latest = self.nix_2_36;
 
       # Read ./README.md before bumping a major release
       stable = addFallbackPathsCheck self.nix_2_35;

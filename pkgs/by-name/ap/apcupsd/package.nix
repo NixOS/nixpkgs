@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   systemd,
   unixtools,
@@ -26,17 +27,22 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0rwqiyzlg9p0szf3x6q1ppvrw6f6dbpn2rc5z623fk3bkdalhxyv";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     man
     unixtools.col
   ];
 
-  buildInputs =
-    lib.optional enableCgiScripts gd
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      libusb-compat-0_1
-    ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the event scripts in etc/apcupsd
+  ]
+  ++ lib.optional enableCgiScripts gd
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    libusb-compat-0_1
+  ];
 
   prePatch = ''
     sed -e "s,\$(INSTALL_PROGRAM) \$(STRIP),\$(INSTALL_PROGRAM)," \

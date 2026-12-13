@@ -14,13 +14,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "sub-store-frontend";
-  version = "2.34.2";
+  version = "2.34.6";
 
   src = fetchFromGitHub {
     owner = "sub-store-org";
     repo = "Sub-Store-Front-End";
     tag = finalAttrs.version;
-    hash = "sha256-nrUtfYMbbNjGNllL56NogJb2wsvAR46uBkSl7S2SHYI=";
+    hash = "sha256-RnYM7Rh2m+O0Syk5CECZ14pq1PKkzQpn38EQj0xAdsM=";
   };
 
   nativeBuildInputs = [

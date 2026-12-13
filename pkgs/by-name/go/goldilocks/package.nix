@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "goldilocks";
-  version = "4.15.1";
+  version = "4.16.6";
 
   src = fetchFromGitHub {
     owner = "FairwindsOps";
     repo = "goldilocks";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ubfhj9pYSFpfWkYO1LkA+sW8wwh/dDgQnH91GhKMwKA=";
+    hash = "sha256-bRw9f5U52o9GtrUP094hyGOONb8l32q86dMQxjWMmsA=";
   };
 
-  vendorHash = "sha256-dtVNxumYkzWihfI42R7LuXLGtELg5EnxH9FUMCL4u/4=";
+  vendorHash = "sha256-yNF2IsoXF+WG2qKVQrmOlA8wjbEvcEheLLhDcLk2hVU=";
 
   __structuredAttrs = true;
 

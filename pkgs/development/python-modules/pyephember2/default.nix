@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pyephember2";
-  version = "0.4.12";
+  version = "0.4.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "roberty99";
     repo = "pyephember2";
     tag = version;
-    hash = "sha256-R63Ts+1620QQOFF8o2/6CFNZi5jAeWTQkElgqZhNA7c=";
+    hash = "sha256-SfTiQ3lfVPNGMcLY+O68q9fFcFgFAvJs9DQHEwvHQIc=";
   };
 
   build-system = [ setuptools ];

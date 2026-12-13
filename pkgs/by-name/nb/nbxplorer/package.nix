@@ -7,13 +7,13 @@
 
 buildDotnetModule rec {
   pname = "nbxplorer";
-  version = "2.6.17";
+  version = "2.6.25";
 
   src = fetchFromGitHub {
     owner = "btcpayserver";
     repo = "NBXplorer";
     tag = "v${version}";
-    hash = "sha256-HdTNHtmFsjhqfzYxBqob31NHJ10sdIqc6Iaqxe59IJI=";
+    hash = "sha256-lAd9eYaL1+7FBulpxGwsacY/6ntOnlSnOzbnXzfpix8=";
   };
 
   projectFile = "NBXplorer/NBXplorer.csproj";
@@ -26,6 +26,8 @@ buildDotnetModule rec {
   postFixup = ''
     mv $out/bin/{NBXplorer,nbxplorer} || :
   '';
+
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Minimalist UTXO tracker for HD Cryptocurrency Wallets";

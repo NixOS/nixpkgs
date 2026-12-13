@@ -1,6 +1,7 @@
 {
   buildHomeAssistantComponent,
   fetchFromGitHub,
+  home-assistant,
   lib,
 
   # dependencies
@@ -11,7 +12,7 @@
   aioresponses,
   polyfactory,
   pytest-cov-stub,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytest-xdist,
   pytestCheckHook,
 }:
@@ -19,13 +20,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "signalkraft";
   domain = "mypyllant";
-  version = "0.9.19";
+  version = "0.9.21";
 
   src = fetchFromGitHub {
     owner = "signalkraft";
     repo = "mypyllant-component";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7+KHmsgfGPIIWu+TTumswcaEoyQF9KvBVAKNGtNhZuQ=";
+    hash = "sha256-GLNO1ParujXuLfRBaLnPUUFiU2DFSuw8pdW7KomULvg=";
   };
 
   dependencies = [
@@ -35,9 +36,10 @@ buildHomeAssistantComponent (finalAttrs: {
 
   nativeCheckInputs = [
     aioresponses
+    home-assistant
     polyfactory
     pytest-cov-stub
-    pytest-homeassistant-custom-component
+    pytest-homeassistant
     pytest-xdist
     pytestCheckHook
   ];

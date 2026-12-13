@@ -54,6 +54,6 @@ buildPythonPackage (finalAttrs: {
     description = "Data types for NI Python APIs";
     homepage = "https://github.com/ni/nitypes-python";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ zehuajun ];
+    maintainers = [ ];
   };
 })

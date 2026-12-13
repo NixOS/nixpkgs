@@ -13,7 +13,7 @@
 
 buildPythonPackage rec {
   pname = "jsonschema-rs";
-  version = "0.61.2";
+  version = "0.63.2";
 
   pyproject = true;
 
@@ -21,12 +21,12 @@ buildPythonPackage rec {
   src = fetchPypi {
     inherit version;
     pname = "jsonschema_rs";
-    hash = "sha256-jqI2STRQwBPwldXU2dO45W+gFT+zBRB/mnE06ha89Ws=";
+    hash = "sha256-lYJX9ISBasDCL8Git79eGfFyR7aHt+kBkRFJlZYOl2g=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-nNu8ZJGRXyQ6I0INfKDWo7u/t9O0qrb//TRk0rfr0dQ=";
+    hash = "sha256-jRP4HoSLetcfHc2L4AQU6/cTbothoM0cJqKAhmk9U78=";
   };
 
   nativeBuildInputs = with rustPlatform; [

@@ -7,13 +7,13 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "yarnspinner-console";
-  version = "3.2.2";
+  version = "3.3.4";
 
   src = fetchFromGitHub {
     owner = "YarnSpinnerTool";
     repo = "YarnSpinner-Console";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2MEJAdg08wmseiXnA66oSyuZn8s6l6sE/3qxm7Zd50s=";
+    hash = "sha256-L2v3mhnJaf6jbZnrYz9HGqJEBKt6RNGDnaNrFhG9Yus=";
   };
 
   __structuredAttrs = true;

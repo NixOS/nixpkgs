@@ -8,19 +8,19 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "ggshield";
-  version = "1.56.1";
+  version = "1.57.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "GitGuardian";
     repo = "ggshield";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ytFRk86W34fhhJVgpbBF6Sbc6mTw0OmWjwBVpZIr6RQ=";
+    hash = "sha256-5fLgn2XnvwIlKskI0w/5yFWTDrE7cPwXBDxXjqrCY1I=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "hatchling==1.32.0" "hatchling"
+      --replace-fail "hatchling==1.33.0" "hatchling"
   '';
 
   pythonRelaxDeps = true;

@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   hatchling,
@@ -51,6 +52,15 @@ buildPythonPackage (finalAttrs: {
     # AttributeError: jax.device_put_replicated is deprecated; use jax.device_put instead.
     # See https://docs.jax.dev/en/latest/migrate_pmap.html#drop-in-replacements for a drop-in replacement.
     ./dont-use-device_put_replicated-compat.patch
+
+    # Fix compatibility with mujoco >= 4.1.0, which removed `geom_solmix`
+    # Merged upstream (no associated PR), not in a release yet
+    # https://github.com/google/brax/commit/0edcab0d58b4551875e78b33d81ecb52b09ef8ef
+    (fetchpatch {
+      name = "remove-solmix.patch";
+      url = "https://github.com/google/brax/commit/0edcab0d58b4551875e78b33d81ecb52b09ef8ef.patch";
+      hash = "sha256-KPP93Qf364f6RfLxtfWUHGaR6O43wedP130HIuKLXNQ=";
+    })
   ];
 
   postPatch =

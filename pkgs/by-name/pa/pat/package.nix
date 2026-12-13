@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pat";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "la5nta";
     repo = "pat";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-5pWah0l/JuSh6ZmqPOLXFGkFwzY3avmo2fjHf2N1O6U=";
+    hash = "sha256-ziD+cUZiq5ClkIwVUqgHPm7KxnM13nULTvbReB95Vl0=";
   };
 
-  vendorHash = "sha256-NOqfU58+8ty3xHcwoMd7xRlbHdS11eioAfmBhWMz6cw=";
+  vendorHash = "sha256-tJq0ujAJT8/EJG5thyr5ascvG2qse5bD2u+vl52t7IU=";
 
   ldflags = [
     "-s"

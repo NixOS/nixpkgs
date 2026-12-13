@@ -86,8 +86,8 @@ rec {
   thunderbird = thunderbird-latest;
 
   thunderbird-latest = common {
-    version = "160.0";
-    sha512 = "994992c3f3a82ae07a15142cc1dbdc410b71261df02b9b3d5db41dab7100225bed257f0211f0f87cf29c63bacee3d4bb861eab32dde80483c574a131fa3cbad0";
+    version = "162.0";
+    sha512 = "f67bf77d376073a8026a5af581d2bc4cba077c5bab2b560d2c02b2cc7709ec550ad5ef5f3f8efd08ff22094a69b2c1cb79437d442ff71aaea654b2f098021205";
 
     updateScript = callPackage ./update.nix {
       attrPath = "thunderbirdPackages.thunderbird-latest";
@@ -100,8 +100,8 @@ rec {
   thunderbird-153 = common {
     applicationName = "Thunderbird ESR";
 
-    version = "153.7.0esr";
-    sha512 = "fb963b005cfb255c607acab81762d385a0768dff2c09ce3f373f6d7f6fd04c3448bfe526aef1f772775f2a779e5d85457ec9989316fd6d82e7a620621429bef3";
+    version = "153.9.0esr";
+    sha512 = "906f3718a42eadfc6df609064bef6df3e5cde730295ef97594d83951d6579a5698e5e86b4fc09584b827a5d214ef6055bc505dd59be47999801f24becaa14568";
 
     updateScript = callPackage ./update.nix {
       attrPath = "thunderbirdPackages.thunderbird-153";

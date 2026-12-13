@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "bc-python-hcl2";
-  version = "0.4.3";
+  version = "0.4.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bridgecrewio";
     repo = "python-hcl2";
     tag = version;
-    hash = "sha256-Auk5xDLw2UhMzWa7YMKzwUSjhD9s6xHt8RcXMzzL8M0=";
+    hash = "sha256-4cpJHnqJuDOsiGTQjI/H7mx5mFHRPC3cAe6HF8lD4m4=";
   };
 
   build-system = [ setuptools ];

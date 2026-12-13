@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "desync";
-  version = "1.1.5";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "desync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WPhxXHB4d+yGX/94GwEJa3HEYZhIq7ncDEMd+NeY7bQ=";
+    hash = "sha256-63W7Zz9xA/GYKqCNtuB9ZWZ0dMzfMdACZGJxPwRwEeI=";
   };
 
-  vendorHash = "sha256-08LGC+N0NjUAjo9b5JhKNr46CuIXMz/erw2RPRU17xo=";
+  vendorHash = "sha256-gsUOg8CfvxcKFrBMgCc9UImbhyGiB/XCwK5QDri7hiM=";
 
   ldflags = [ "-X main.version=${finalAttrs.src.tag}" ];
 
@@ -28,7 +28,11 @@ buildGoModule (finalAttrs: {
 
   checkFlags =
     let
-      skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
+      skippedTests = [
+        # "An error is expected but got nil" on btrfs/XFS, see folbricht/desync#469
+        "TestExtractWithInvalidSeeds/extract_with_corrupted_blob1_seed_and_a_valid_seed"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
         # sendfile(2) does not work with __darwinAllowLocalNetworking, see NixOS/nix#16632
         "TestExtractAdaptiveConcurrency"
         "TestExtractAdaptiveNextToFixedStore"

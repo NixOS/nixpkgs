@@ -2,115 +2,96 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  buildDotnetModule,
-  desktopToDarwinBundle,
-  dotnetCorePackages,
+  bzip2,
+  cargo-tauri,
+  cmake,
+  dbus,
+  fetchPnpmDeps,
   flatpak,
-  glib,
-  libGL,
-  libxext,
-  libxi,
-  libxrandr,
+  glib-networking,
+  libayatana-appindicator,
   nix-update-script,
-  procps,
-  sdl3,
-  util-linux,
-  versionCheckHook,
-  which,
-  writableTmpDirAsHomeHook,
+  nodejs,
+  pkg-config,
+  pnpmConfigHook,
+  pnpm_10,
+  rustPlatform,
+  webkitgtk_4_1,
+  wrapGAppsHook3,
   withFlatpak ? stdenv.hostPlatform.isLinux,
 }:
 
-buildDotnetModule (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "quiver-launcher-unwrapped";
-  version = "3.5.1";
+  version = "4.2.1";
 
   __structuredAttrs = true;
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "tgeorgiadis";
     repo = "quiver-launcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nk/lVJyps2az8yLOqihZd0I44Hkrdl70+FSfSGTQSYI=";
+    hash = "sha256-ss+xJzFCZuAfe+4Hu0yEGW4T+3fc/7BO8Q03bPPHcbc=";
   };
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  nativeBuildInputs = [
+    cargo-tauri.hook
+    cmake
+    nodejs
+    pkg-config
+    pnpmConfigHook
+    pnpm_10
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ];
 
-  projectFile = "QuiverLauncher.Desktop/QuiverLauncher.Desktop.csproj";
-  testProjectFile = "QuiverLauncher.Tests/QuiverLauncher.Tests.csproj";
-  nugetDeps = ./deps.json;
-
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-
-  doCheck = stdenv.hostPlatform.isLinux;
-  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    # For test: HostGameSessionTests.Host_session_waits_for_remaining_children_and_preserves_literal_arguments
-    procps
-    util-linux
-  ];
-
-  disabledTests = [
-    # reads the .csproj files
-    "QuiverLauncher.Tests.ReleasePackagingTests.Project_references_velopack_and_does_not_copy_apps_json"
-    # runs dotnet publish on the desktop .csproj
-    "QuiverLauncher.Tests.ReleasePackagingTests.Publish_output_does_not_include_apps_json"
-    # reads upstream .github/workflows/dotnet-desktop.yml file
-    "QuiverLauncher.Tests.ReleasePackagingTests.Release_workflow_does_not_bundle_apps_json_in_platform_archives"
-    # copies /bin/sh to run a script
-    "QuiverLauncher.Tests.LinuxLauncherScriptTests.Linux_launch_and_shortcuts_use_saved_wrapper_natively"
-    # flaky: reads progress before Progress<T> has posted the last report
-    "QuiverLauncher.Tests.GameInstallationServiceSevenZipTests.InstallOrUpdateGameAsync_extracts_generated_solid_7z_and_reports_progress"
-  ];
-
-  runtimeDeps =
-    lib.optionals stdenv.hostPlatform.isLinux [
-      glib # needed by Linux_desktop_launcher_runs_the_game_with_literal_arguments_and_working_directory
-      libGL
-      libxext
-      libxi
-      libxrandr
-      sdl3
-    ]
-    ++ lib.optional withFlatpak flatpak;
-
-  executables = [ "QuiverLauncher" ];
-
-  makeWrapperArgs = [
-    "--set"
-    "QuiverLauncher_SKIP_UPDATES"
-    "1"
+  buildInputs = [
+    bzip2
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    "--suffix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [
-      procps
-      util-linux
-      which
-    ])
+    dbus
+    glib-networking
+    libayatana-appindicator
+    webkitgtk_4_1
   ];
 
-  postInstall = ''
-    ln -sf ${lib.getLib sdl3}/lib/libSDL3${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/${finalAttrs.pname}
+  cargoHash = "sha256-is7HvnctRkEGlqNFswb/zSoguVl/6JuCUCQU4lrW73Q=";
 
-    install -Dm644 packaging/flatpak/io.github.tgeorgiadis.QuiverLauncher.desktop -t $out/share/applications
-    install -Dm644 packaging/flatpak/io.github.tgeorgiadis.QuiverLauncher.metainfo.xml -t $out/share/metainfo
-    install -Dm644 Assets/quiver-icon.png $out/share/icons/hicolor/256x256/apps/io.github.tgeorgiadis.QuiverLauncher.png
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    "--skip=install::tests::installs_the_app_in_a_real_disk_image"
+    "--skip=port_prepare::tests::picks_a_program_for_this_system_and_finds_a_renamed_appimage"
+  ];
 
-    substituteInPlace $out/share/applications/io.github.tgeorgiadis.QuiverLauncher.desktop \
-      --replace-fail "Exec=quiver-launcher" "Exec=QuiverLauncher"
+  postCheck = ''
+    pnpm test
   '';
 
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [
-    versionCheckHook
-    writableTmpDirAsHomeHook
-  ];
-  versionCheckProgramArg = "--help";
-  versionCheckKeepEnvironment = [ "HOME" ];
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    rm -r $out/share/applications $out/share/icons
+    install -Dm644 apps/launcher/flatpak/com.quiverlauncher.QuiverLauncher.desktop -t $out/share/applications
+    install -Dm644 apps/launcher/flatpak/com.quiverlauncher.QuiverLauncher.metainfo.xml -t $out/share/metainfo
+    install -Dm644 apps/launcher/src-tauri/icons/32x32.png $out/share/icons/hicolor/32x32/apps/com.quiverlauncher.QuiverLauncher.png
+    install -Dm644 apps/launcher/src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/com.quiverlauncher.QuiverLauncher.png
+    install -Dm644 apps/launcher/src-tauri/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/com.quiverlauncher.QuiverLauncher.png
+  '';
+
+  preFixup = lib.optionalString withFlatpak ''
+    gappsWrapperArgs+=(
+      --suffix PATH : ${lib.makeBinPath [ flatpak ]}
+    )
+  '';
+
+  __darwinAllowLocalNetworking = true;
+  buildAndTestSubdir = finalAttrs.cargoRoot;
+  cargoRoot = "apps/launcher/src-tauri";
+  checkType = "debug";
+  dontUseCmakeConfigure = true;
+
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs) pname version src;
+    fetcherVersion = 5;
+    hash = "sha256-3Jxq6fdpfG5r5tExEgBpKxYRhiJVIOHdQHbzTxU20T8=";
+    pnpm = pnpm_10;
+  };
 
   passthru.updateScript = nix-update-script { };
 
@@ -129,9 +110,14 @@ buildDotnetModule (finalAttrs: {
     '';
     homepage = "https://quiverlauncher.com";
     changelog = "https://github.com/tgeorgiadis/quiver-launcher/releases/tag/${finalAttrs.src.tag}";
-    license = lib.licenses.mit;
+    license =
+      with lib.licenses;
+      AND [
+        bsl11
+        unfreeRedistributable
+      ];
     maintainers = with lib.maintainers; [ keenanweaver ];
     platforms = lib.platforms.unix;
-    mainProgram = "QuiverLauncher";
+    mainProgram = "quiver-launcher";
   };
 })

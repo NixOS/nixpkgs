@@ -7,6 +7,7 @@
   defaultGemConfig,
   fetchFromGitHub,
   fetchNpmDeps,
+  bashNonInteractive,
   nixosTests,
   nodejs,
   npmHooks,
@@ -46,6 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
+    # TODO: remove SprocketsGzipExt when dawarich is using sprockets 4.3.0+
+    ./0002-reproducible-assets.diff
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp
@@ -116,8 +123,11 @@ stdenv.mkDerivation (finalAttrs: {
     finalAttrs.dawarichGems.wrappedRuby
   ];
   buildInputs = [
+    bashNonInteractive
     finalAttrs.dawarichGems
   ];
+
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild
@@ -165,6 +175,8 @@ stdenv.mkDerivation (finalAttrs: {
     # run with: nix-shell ./maintainers/scripts/update.nix --argstr package dawarich
     updateScript = ./update.sh;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/Freika/dawarich/blob/${finalAttrs.version}/CHANGELOG.md";

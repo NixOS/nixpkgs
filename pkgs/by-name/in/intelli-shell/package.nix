@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "intelli-shell";
-  version = "3.4.8";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "lasantosr";
     repo = "intelli-shell";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-qCeNXobiI3KVZaRMWkEoVRBrk7Bjc+udp/ZDv+tGUMQ=";
+    hash = "sha256-rn97yA6iIktwupBXN5MezR05VidOGISXQZndFmgsb54=";
   };
 
-  cargoHash = "sha256-O0u+VF0flYGO2xw8oxfZYbeHFOB6MqiAoiBIlEneMpg=";
+  cargoHash = "sha256-3yZUaXwX9iqVwI7mwLRbtIuglvMCs9vYs34QXQs/BVQ=";
 
   nativeBuildInputs = [
     pkg-config

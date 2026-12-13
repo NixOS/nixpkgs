@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-types";
-  version = "0.24.0";
+  version = "0.25.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "django_types";
     inherit (finalAttrs) version;
-    hash = "sha256-r5A96Lnuljt1lEWaeiDLjqqrF2risyROyqCJ4MVwsNE=";
+    hash = "sha256-kD3hkhTzTiz6IG72Xj4zuTC7ltXNErf+0eyXYJOXSdE=";
   };
 
   build-system = [ hatchling ];

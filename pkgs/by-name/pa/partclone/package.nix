@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "partclone";
-  version = "0.3.54";
+  version = "0.3.56";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Thomas-Tsai";
     repo = "partclone";
-    rev = finalAttrs.version;
-    hash = "sha256-6ahyj5kGDsnBNDIhCmW0uwySeyh+uvtbf2nljtZ9Dqg=";
+    tag = finalAttrs.version;
+    hash = "sha256-sNEAUspGsbNsKgauqcZWnr88rPNT48taG5USl41bL5g=";
   };
 
   nativeBuildInputs = [

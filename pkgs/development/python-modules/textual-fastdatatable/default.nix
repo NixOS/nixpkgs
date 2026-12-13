@@ -15,6 +15,7 @@
   polars,
 
   # tests
+  pandas,
   pytest-asyncio,
   pytest-textual-snapshot,
   pytestCheckHook,
@@ -22,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "textual-fastdatatable";
-  version = "0.19.3";
+  version = "0.19.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tconbeer";
     repo = "textual-fastdatatable";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7joocouG80vyGvGMOw09vgvzex0+38PBZA+6kDrORIY=";
+    hash = "sha256-krAvzN2XJ1PYbKH4Ds6v7Im7mmC4YHmVven/OmDyNIU=";
   };
 
   build-system = [ hatchling ];
@@ -46,6 +47,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeCheckInputs = [
+    pandas
     pytest-asyncio
     pytest-textual-snapshot
     pytestCheckHook

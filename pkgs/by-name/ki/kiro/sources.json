@@ -1,10 +1,10 @@
 {
   "x86_64-linux": {
-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.4.154/tar/kiro-ide-1.4.154-stable-linux-x64.tar.gz",
-    "hash": "sha256-uzIWUEtPSCpn4GI7n45yKAhTrFTUGfACsdetQDkxPGk="
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/tar/kiro-ide-1.6.42-stable-linux-x64.tar.gz",
+    "hash": "sha256-fgGJLwo5C/I3jS5dtDfmD7VsGiljbYGYI/2CGVcYUK8="
   },
   "aarch64-darwin": {
-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.4.154/kiro-ide-1.4.154-stable-darwin-arm64.dmg",
-    "hash": "sha256-SquqaRnumauUbUQ++fIjbBpDedJ7/RGBB3VXhmjkpyQ="
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.6.42/kiro-ide-1.6.42-stable-darwin-arm64.dmg",
+    "hash": "sha256-kC3L65cMNYWywq6k4KivosgHHQkaAYYmDB30jAZtkRo="
   }
 }

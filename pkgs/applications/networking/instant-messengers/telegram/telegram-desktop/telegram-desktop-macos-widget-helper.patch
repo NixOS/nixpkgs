@@ -1,0 +1,249 @@
+From 2076fb3173ca7727f5394338827fdfca3c034790 Mon Sep 17 00:00:00 2001
+From: Ilya Fedin <fedin-ilja2010@ya.ru>
+Date: Mon, 7 Dec 2026 10:33:36 +0400
+Subject: [PATCH] Read the macOS widget helper signature from the Mach-O
+
+nixpkgs' codesign is sigtool, it can only sign and has no --display
+---
+ Telegram/cmake/widget_helper_identity.py | 170 +++++++++++++++++++----
+ 1 file changed, 142 insertions(+), 28 deletions(-)
+
+diff --git a/Telegram/cmake/widget_helper_identity.py b/Telegram/cmake/widget_helper_identity.py
+index e169d5476ab10a..75b2af4628f76c 100644
+--- a/Telegram/cmake/widget_helper_identity.py
++++ b/Telegram/cmake/widget_helper_identity.py
+@@ -25,6 +25,20 @@
+ LOAD_LIBRARY_SEARCH_SYSTEM32 = 0x00000800
+ SHA256_SIZE = 32
+ ELF_MACHINES = {62: 'x86_64', 183: 'aarch64'}
++MACHO_ARCHITECTURES = {
++    (0x01000007, 3): 'x86_64',
++    (0x0100000c, 0): 'arm64',
++}
++LC_CODE_SIGNATURE = 0x1d
++CSMAGIC_EMBEDDED_SIGNATURE = 0xfade0cc0
++CSMAGIC_CODEDIRECTORY = 0xfade0c02
++CSMAGIC_EMBEDDED_ENTITLEMENTS = 0xfade7171
++CSSLOT_CODEDIRECTORIES = (0, 0x1000, 0x1001, 0x1002, 0x1003, 0x1004)
++CSSLOT_ENTITLEMENTS = 5
++CS_HASH_PRIORITIES = ((4, 'sha384'), (2, 'sha256'), (3, 'sha256'), (1, 'sha1'))
++CS_ADHOC = 0x2
++CS_RUNTIME = 0x10000
++CDHASH_SIZE = 20
+ LITERAL_ESCAPES = {
+     ord('\\'): '\\\\',
+     ord('"'): '\\"',
+@@ -54,6 +68,18 @@ def display(helper, arch=None):
+     return codesign(arguments + [str(helper)]).stderr
+ 
+ 
++def parsed_entitlements(data, arch):
++    try:
++        parsed = plistlib.loads(data)
++    except (ValueError, xml.parsers.expat.ExpatError) as error:
++        raise RuntimeError(
++            'the ' + arch + ' slice has unreadable entitlements: '
++            + str(error))
++    if not isinstance(parsed, dict):
++        raise RuntimeError('the ' + arch + ' slice has unreadable entitlements')
++    return parsed
++
++
+ def entitlements(helper, arch):
+     text = codesign([
+         '--display',
+@@ -64,17 +90,7 @@ def entitlements(helper, arch):
+         arch,
+         str(helper),
+     ]).stdout.strip()
+-    if not text:
+-        return {}
+-    try:
+-        parsed = plistlib.loads(text.encode())
+-    except (ValueError, xml.parsers.expat.ExpatError) as error:
+-        raise RuntimeError(
+-            'the ' + arch + ' slice has unreadable entitlements: '
+-            + str(error))
+-    if not isinstance(parsed, dict):
+-        raise RuntimeError('the ' + arch + ' slice has unreadable entitlements')
+-    return parsed
++    return parsed_entitlements(text.encode(), arch) if text else {}
+ 
+ 
+ def expected_entitlements(path):
+@@ -133,8 +149,8 @@ def differences(keys, expected):
+     return found
+ 
+ 
+-def check_entitlements(helper, arch, expected, entitlements_file):
+-    found = differences(entitlements(helper, arch), expected)
++def check_entitlements(arch, keys, expected, entitlements_file):
++    found = differences(keys, expected)
+     if found:
+         name = 'the ' + arch + ' slice'
+         listed = ', '.join(found)
+@@ -153,14 +169,22 @@ def check_slice(helper, arch, info, expected, entitlements_file):
+         name + ' has no code directory flags')
+     if 'runtime' not in flags.split(','):
+         raise RuntimeError(name + ' has no hardened runtime flag')
+-    check_entitlements(helper, arch, expected, entitlements_file)
++    check_entitlements(
++        arch,
++        entitlements(helper, arch),
++        expected,
++        entitlements_file)
+ 
+ 
+ def check_staged(helper, entitlements_file):
+     expected = expected_entitlements(entitlements_file)
+     found = architectures(helper)
+     for arch in found:
+-        check_entitlements(helper, arch, expected, entitlements_file)
++        check_entitlements(
++            arch,
++            entitlements(helper, arch),
++            expected,
++            entitlements_file)
+     return found
+ 
+ 
+@@ -178,23 +202,113 @@ def check(helper, entitlements_file):
+     return found
+ 
+ 
++def macho_slices(image):
++    if image[:4] == b'\xca\xfe\xba\xbe':
++        count, = unpack(image, 4, '>I', 'universal header')
++        found = [
++            unpack(image, 8 + 20 * index, '>IIII', 'universal header')
++            for index in range(count)
++        ]
++    elif image[:4] == b'\xcf\xfa\xed\xfe':
++        found = [unpack(image, 4, '<II', 'Mach-O header') + (0, len(image))]
++    else:
++        raise RuntimeError('the helper is not a 64-bit Mach-O executable')
++    if not found:
++        raise RuntimeError('the helper has no architectures')
++    result = []
++    for cpu, subtype, offset, size in found:
++        arch = MACHO_ARCHITECTURES.get((cpu, subtype & 0xffffff))
++        if arch is None:
++            raise RuntimeError(
++                'the helper has unsupported CPU type 0x%x subtype 0x%x'
++                % (cpu, subtype))
++        elif offset + size > len(image):
++            raise RuntimeError(
++                'the helper is truncated in its ' + arch + ' slice')
++        result.append((arch, image[offset:offset + size]))
++    return result
++
++
++def signature_blobs(image, name):
++    count, = unpack(image, 16, '<I', 'Mach-O header')
++    command = 32
++    for _ in range(count):
++        kind, length = unpack(image, command, '<II', 'load commands')
++        if kind == LC_CODE_SIGNATURE:
++            break
++        command += length
++    else:
++        raise RuntimeError(name + ' is not signed')
++    start, size = unpack(image, command + 8, '<II', 'load commands')
++    signature = image[start:start + size]
++    magic, _, count = unpack(signature, 0, '>III', 'code signature')
++    if magic != CSMAGIC_EMBEDDED_SIGNATURE:
++        raise RuntimeError(name + ' has no embedded signature')
++    blobs = {}
++    for index in range(count):
++        slot, offset = unpack(
++            signature,
++            12 + 8 * index,
++            '>II',
++            'code signature')
++        magic, length = unpack(signature, offset, '>II', 'code signature')
++        if offset + length > len(signature):
++            raise RuntimeError('the helper is truncated in its code signature')
++        blobs[slot] = (magic, signature[offset:offset + length])
++    return blobs
++
++
++def signatures(helper):
++    result = []
++    for arch, image in macho_slices(helper.read_bytes()):
++        name = 'the ' + arch + ' slice'
++        blobs = signature_blobs(image, name)
++        directories = {}
++        for slot in CSSLOT_CODEDIRECTORIES:
++            magic, blob = blobs.get(slot, (None, None))
++            if magic == CSMAGIC_CODEDIRECTORY:
++                kind, = unpack(blob, 37, 'B', 'code directory')
++                directories[kind] = blob
++        viable = [
++            (kind, algorithm)
++            for kind, algorithm in CS_HASH_PRIORITIES
++            if kind in directories
++        ]
++        if not viable:
++            raise RuntimeError(name + ' has no code directory')
++        kind, algorithm = viable[0]
++        directory = directories[kind]
++        flags, _, ident = unpack(directory, 12, '>III', 'code directory')
++        end = directory.find(b'\0', ident)
++        if end < 0:
++            raise RuntimeError(name + ' has an unterminated identifier')
++        magic, blob = blobs.get(CSSLOT_ENTITLEMENTS, (None, None))
++        if blob is None:
++            keys = {}
++        elif magic != CSMAGIC_EMBEDDED_ENTITLEMENTS:
++            raise RuntimeError(name + ' has unreadable entitlements')
++        else:
++            keys = parsed_entitlements(blob[8:], arch)
++        result.append((
++            arch,
++            directory[ident:end].decode('utf-8', 'replace'),
++            flags,
++            hashlib.new(algorithm, directory).hexdigest()[:2 * CDHASH_SIZE],
++            keys))
++    return result
++
++
+ def cdhashes(helper, identifier, expected, entitlements_file):
+     digests = []
+-    for arch in architectures(helper):
++    for arch, signed, flags, digest, keys in signatures(helper):
+         name = 'the ' + arch + ' slice'
+-        info = display(helper, arch)
+-        if not re.search(r'^Signature=adhoc$', info, re.MULTILINE):
++        if not flags & CS_ADHOC:
+             raise RuntimeError(name + ' is not signed ad-hoc')
+-        if identifier is not None:
+-            find(
+-                '^Identifier=(' + re.escape(identifier) + ')$',
+-                info,
+-                name + ' has no identifier ' + identifier)
+-        check_slice(helper, arch, info, expected, entitlements_file)
+-        digest = find(
+-            r'^CDHash=([0-9a-f]{40})$',
+-            info,
+-            name + ' has no CDHash')
++        elif identifier is not None and signed != identifier:
++            raise RuntimeError(name + ' has no identifier ' + identifier)
++        elif not flags & CS_RUNTIME:
++            raise RuntimeError(name + ' has no hardened runtime flag')
++        check_entitlements(arch, keys, expected, entitlements_file)
+         digests.append((arch, digest))
+     return digests
+
+diff --git a/Telegram/cmake/telegram_widget_helper.cmake b/Telegram/cmake/telegram_widget_helper.cmake
+index fa64430..7582fbc 100644
+--- a/Telegram/cmake/telegram_widget_helper.cmake
++++ b/Telegram/cmake/telegram_widget_helper.cmake
+@@ -124,6 +124,8 @@ if (WIN32)
+ elseif (APPLE)
+     include(cmake/widget_helper_hardening.cmake)
+
++    target_link_options(TelegramWidgetHelper PRIVATE "LINKER:-dead_strip_dylibs")
++
+     set_target_properties(TelegramWidgetHelper PROPERTIES
+         RUNTIME_OUTPUT_DIRECTORY ${output_folder}
+         XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED NO

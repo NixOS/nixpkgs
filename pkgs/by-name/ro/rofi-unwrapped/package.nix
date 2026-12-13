@@ -35,14 +35,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rofi-unwrapped";
-  version = "2.1.0";
+  version = "2.1.2";
 
   src = fetchFromGitHub {
     owner = "davatorium";
     repo = "rofi";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-4SyFKqv5rm+R2fbzc9dUeE7CEIr/ZGGRrXqJhiYCJHs=";
+    hash = "sha256-8WWJ5nUktpFK6w59WvNGOPOcVci7jhn9iprt3UQI22c=";
   };
 
   preConfigure = ''

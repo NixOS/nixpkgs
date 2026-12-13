@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "robot-descriptions";
-  version = "3.3.0";
+  version = "3.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "robot-descriptions";
     repo = "robot_descriptions.py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CEEIiSzBDb+MGPi8qHbPtbhBIjkGmsqhVIjsTzsRdTk=";
+    hash = "sha256-e6rAcJgfGqS4Y9v/UjLcl47bCVDH6beS75EG9oihVdE=";
   };
 
   build-system = [

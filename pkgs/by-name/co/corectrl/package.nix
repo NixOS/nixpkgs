@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "corectrl";
-  version = "1.5.2";
+  version = "1.5.3";
 
   src = fetchFromGitLab {
     owner = "corectrl";
     repo = "corectrl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qZIHFSWxxmXCr5tyhEVaAfn25WyMVki2E0VgzOE8O3w=";
+    hash = "sha256-+ccZBH6WfBh6OUyuq4gLB+EiDkdVd/wFbCtCnH3EWOI=";
   };
 
   nativeBuildInputs = [

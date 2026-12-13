@@ -13,17 +13,18 @@
   jq,
   moreutils,
   nodejs,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   cacert,
   valkey,
+  bash,
   dataDir ? "/var/lib/zammad",
 }:
 
 let
   pname = "zammad";
-  version = "7.2.3";
+  version = "7.3.1";
 
   src = applyPatches {
     src = fetchFromGitHub (lib.importJSON ./source.json);
@@ -74,23 +75,28 @@ stdenvNoCC.mkDerivation {
     valkey
     postgresql
     pnpmConfigHook
-    pnpm_11
+    pnpm_12
     nodejs
     procps
     cacert
+    bash
   ];
+
+  strictDeps = true;
 
   env.RAILS_ENV = "production";
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_12;
 
     fetcherVersion = 4;
-    hash = "sha256-ZIDcpzfVpb6rh2DVNamk2OEt/bpRQa3FPK5I+mWQ/Js=";
+    hash = "sha256-1sNzFzmpAL99KvWsmgncYz0qFWdzCuLZB7I3QHtil9E=";
   };
 
   buildPhase = ''
+    runHook preBuild
+
     mkdir redis-work
     pushd redis-work
     redis-server &
@@ -103,14 +109,19 @@ stdenvNoCC.mkDerivation {
     createuser -h $PWD/postgres-work zammad -R -S
     createdb -h $PWD/postgres-work --encoding=utf8 --owner=zammad zammad
 
-    rake DATABASE_URL="postgresql:///zammad?host=$PWD/postgres-work" assets:precompile
+    ${rubyEnv}/bin/rake DATABASE_URL="postgresql:///zammad?host=$PWD/postgres-work" assets:precompile
 
     kill $REDIS_PID
     pg_ctl stop -D postgres-work -m immediate
     rm -r redis-work postgres-work
+    bash ./script/build/cleanup.sh
+
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
+
     cp -R . $out
     rm -rf $out/config/database.yml $out/config/secrets.yml $out/tmp $out/log
     # dataDir will be set in the module, and the package gets overridden there
@@ -119,6 +130,8 @@ stdenvNoCC.mkDerivation {
     ln -s ${dataDir}/log $out/log
     ln -s ${dataDir}/storage $out/storage
     ln -s ${dataDir}/tmp $out/tmp
+
+    runHook postInstall
   '';
 
   passthru = {
@@ -132,6 +145,8 @@ stdenvNoCC.mkDerivation {
       inherit (nixosTests) zammad;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://zammad.com/en/product/releases/${

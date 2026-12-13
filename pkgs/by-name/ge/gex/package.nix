@@ -29,10 +29,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-  };
-
   cargoHash = "sha256-GiZfSshLDsKW7ZhMuADCW+CV862asrzxpgUXtWX/pV4=";
 
   meta = {

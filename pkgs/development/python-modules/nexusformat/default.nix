@@ -8,6 +8,8 @@
   hdf5plugin,
   lxml,
   numpy,
+  packaging,
+  pygments,
   pytestCheckHook,
   python-dateutil,
   scipy,
@@ -17,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nexusformat";
-  version = "2.1.0";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     tag = "v${finalAttrs.version}";
     owner = "nexpy";
     repo = "nexusformat";
-    hash = "sha256-WuGVJsjw7gekNxz+3O33dG7JLC6ee6BuIT9u7lvhAhw=";
+    hash = "sha256-xMOpzBVYFFkRk29J/OixbexARL2TZ1QSETpLxRubQCQ=";
   };
 
   build-system = [
@@ -39,6 +41,8 @@ buildPythonPackage (finalAttrs: {
     hdf5plugin
     lxml
     numpy
+    packaging
+    pygments
     python-dateutil
     scipy
   ];

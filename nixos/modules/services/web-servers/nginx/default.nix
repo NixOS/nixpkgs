@@ -245,11 +245,10 @@ let
             ${optionalString cfg.recommendedTlsSettings ''
               # Consider https://configurator.tlsref.org/#server=nginx&config=intermediate as the lower bound
 
-              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
+              ssl_conf_command Groups "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024 / P-384:P-521 / X25519:P-256";
 
-              # Allow clients to choose the most performant ciphersuite from our safe allowlist
-              # https://github.com/mozilla/server-side-tls/issues/260
-              ssl_prefer_server_ciphers off;
+              # While we allow EC256 key exchanges, prefer server cipher order and deprioritize them.
+              ssl_prefer_server_ciphers on;
 
               # Support TLS session resumption (cache and tickets)
               ssl_session_cache shared:SSL:10m; # ~40k sessions
@@ -1627,7 +1626,7 @@ in
                   ''
                     (
                       umask 077
-                      ${lib.getExe pkgs.openssl_4_0} ech \
+                      ${lib.getExe pkgs.openssl_4_1} ech \
                         -public_name "${cfg.encryptedClientHello.publicName}" \
                         -out "${cfg.encryptedClientHello.configFile}"
                     )
@@ -1846,7 +1845,13 @@ in
       delaycompress = true;
       # Run postrotate script only once after rotation of all log files:
       sharedscripts = true;
-      postrotate = "[ ! -f /var/run/nginx/nginx.pid ] || kill -USR1 `cat /var/run/nginx/nginx.pid`";
+      # systemd picks the process to signal. nginx writes its PID once it handles signals,
+      # so a non-empty PID file only shows that nginx is ready (nginx -t leaves it empty).
+      postrotate = ''
+        if ${config.systemd.package}/bin/systemctl --quiet is-active nginx.service && [ -s /run/nginx/nginx.pid ]; then
+          ${config.systemd.package}/bin/systemctl kill --kill-whom=main --signal=USR1 nginx.service
+        fi
+      '';
     };
   };
   meta.maintainers = [

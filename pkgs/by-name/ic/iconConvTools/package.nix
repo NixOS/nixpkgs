@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   icoutils,
 }:
 
@@ -10,7 +11,13 @@ stdenv.mkDerivation {
 
   src = ./bin;
 
-  buildInputs = [ icoutils ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+    icoutils
+  ];
 
   patchPhase = ''
     substituteInPlace extractWinRscIconsToStdFreeDesktopDir.sh \

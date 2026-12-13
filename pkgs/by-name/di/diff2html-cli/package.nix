@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "diff2html-cli";
-  version = "5.2.15";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "rtfpessoa";
     repo = "diff2html-cli";
     rev = finalAttrs.version;
-    hash = "sha256-aQoWn5n+xpYjhDQjw9v5HzWf/Hhmm6AK22OG4Ugq6Gk=";
+    hash = "sha256-wIMXwZ/dtJAkfGEkAWePNBS0f9vLK6jOFtqKRbhOOC4=";
   };
 
   postPatch = ''
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-9JkzWhsXUrjnMcDDJfqm+tZ+WV5j3CHJbpn9j7v/KLg=";
+    hash = "sha256-6iF+dSJKlVZiWlqOFU/JdOgO5MtrISugjGdBrgw5oLM=";
   };
 
   nativeBuildInputs = [

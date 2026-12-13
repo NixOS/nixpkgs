@@ -13,14 +13,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libspectrum";
-  version = "1.8.0";
+  version = "1.9.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "mirror://sourceforge/fuse-emulator/libspectrum-${finalAttrs.version}.tar.gz";
-    hash = "sha256-OjMi+QbwVJhxY8LpcHFgt82jAu5G1kERx8tuwzrcnQQ=";
+    hash = "sha256-g8KhneAh06aUU+GhoXgs9auDMHJNdFnBTapYgAWiMEk=";
   };
 
   nativeBuildInputs = [
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://fuse-emulator.sourceforge.net/libspectrum.php";
     changelog = "https://sourceforge.net/p/fuse-emulator/libspectrum/ci/libspectrum-${finalAttrs.version}/tree/ChangeLog";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "libspectrum" ];
   };

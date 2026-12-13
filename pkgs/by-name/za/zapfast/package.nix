@@ -35,20 +35,20 @@ let
     libxrandr
   ];
 in
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zapfast";
-  version = "0.21.1";
+  version = "0.21.3";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "crmne";
     repo = "zapfast";
-    tag = "v${version}";
-    hash = "sha256-nY1v8fY+4vOLFOEwHRnhY3lTlrQRLyljilLHE97/kGY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-eDXn2wSXK7zYx+6ZUBP2r2ovjsGzHxR3G7REq+ermQY=";
   };
 
-  cargoHash = "sha256-s4VlJGDoDSr/WeGprNbg6ewqywpMbwXk2gEei3nCsqI=";
+  cargoHash = "sha256-dL+TQNzkk3iQt4GvCotqgA3QBO4gXDZGLpxQ6mond0Q=";
 
   nativeBuildInputs = [
     pkg-config
@@ -108,7 +108,7 @@ rustPlatform.buildRustPackage rec {
       cp "$out/bin/zapfast" "$app/MacOS/zapfast"
       icnsify packaging/macos/icon-1024.png -o "$app/Resources/zapfast.icns"
       substitute packaging/macos/Info.plist "$app/Info.plist" \
-        --replace-fail __VERSION__ "${version}"
+        --replace-fail __VERSION__ "${finalAttrs.version}"
     '';
 
   passthru.updateScript = nix-update-script { };
@@ -118,10 +118,10 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Fast native WhatsApp client";
     homepage = "https://zapfast.rocks";
-    changelog = "https://github.com/crmne/zapfast/releases/tag/v${version}";
+    changelog = "https://github.com/crmne/zapfast/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ iedame ];
     mainProgram = "zapfast";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

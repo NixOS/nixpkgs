@@ -6,7 +6,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "ktor-cli";
-  version = "0.5.1";
+  version = "0.5.3";
 
   src = fetchFromGitHub {
     owner = "ktorio";

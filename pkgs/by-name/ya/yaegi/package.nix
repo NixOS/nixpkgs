@@ -1,5 +1,4 @@
 {
-  stdenv,
   lib,
   buildGoModule,
   fetchFromGitHub,
@@ -30,6 +29,11 @@ buildGoModule (finalAttrs: {
     "-X=main.version=${finalAttrs.version}"
   ];
 
+  # Increase TestYaegiCmdCancel startup wait so the -race binary registers SIGINT in time
+  preCheck = ''
+    export CI=true
+  '';
+
   passthru.tests = {
     version = testers.testVersion {
       package = yaegi;
@@ -44,7 +48,5 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/traefik/yaegi/releases/tag/${finalAttrs.src.rev}";
     license = lib.licenses.asl20;
     maintainers = [ ];
-    # The last successful Darwin Hydra build was in 2023
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

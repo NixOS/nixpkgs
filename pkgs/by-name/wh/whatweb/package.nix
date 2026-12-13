@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   bundlerEnv,
+  bashNonInteractive,
   ruby_3_4,
   versionCheckHook,
   withMongo ? false,
@@ -58,20 +59,25 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "urbanadventurer";
     repo = "whatweb";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-0oU3DAAwJRGUrrzxZUm8TZ1dlsufzTlonkgdVYsh4mQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-0oU3DAAwJRGUrrzxZUm8TZ1dlsufzTlonkgdVYsh4mQ=";
   };
 
   prePatch = ''
     substituteInPlace Makefile \
-      --replace "/usr/local" "$out" \
-      --replace "/usr" "$out" \
-      --replace "bundle install" "echo 'Skipping bundle install in nix build'"
+      --replace-fail "/usr/local" "$out" \
+      --replace-fail "/usr" "$out" \
+      --replace-fail "bundle install" "echo 'Skipping bundle install in nix build'"
   '';
 
-  buildInputs = [ gems ];
+  buildInputs = [
+    bashNonInteractive
+    gems
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall
@@ -95,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   doInstallCheck = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Next generation web scanner";

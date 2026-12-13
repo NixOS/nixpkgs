@@ -5,13 +5,13 @@
 }:
 mkLibretroCore rec {
   core = "mrboom";
-  version = "0-unstable-2026-06-25";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "Javanaise";
     repo = "mrboom-libretro";
-    rev = "40ac32020b540c4bb418c7d798a990932a65da04";
-    hash = "sha256-Iirhd/Z/7ouTejoG6K87iGIsfTgKbThWv2QjlItcf94=";
+    rev = "92d4edc59cfb2ee184c34bc7ebbe97eb3dbbefd2";
+    hash = "sha256-mBi7R+wJLZdWw5QV7UH7SagL9dKHXo7p+yiDginLr2o=";
     fetchSubmodules = true;
   };
 

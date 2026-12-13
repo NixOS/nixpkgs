@@ -9,24 +9,29 @@
   pytest-cov-stub,
   pytestCheckHook,
   respx,
-  setuptools,
   typer,
+  uv-build,
   xmltodict,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "prowlpy";
-  version = "2.0.1";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OMEGARAZER";
     repo = "prowlpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-92r1E/dsXLRzaLXQdahXAPCmSG4T1Ihh/eDFDG3GlmY=";
+    hash = "sha256-ZJpit2lQxP/bA+XvsK4Chj2H8Fi6NK899iHbvt2r3vk=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.13.0,<0.14.0' uv_build
+  '';
+
+  build-system = [ uv-build ];
 
   dependencies = [
     pyreqwest

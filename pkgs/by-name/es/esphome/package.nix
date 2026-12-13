@@ -4,6 +4,7 @@
   python3Packages,
   fetchFromGitHub,
   installShellFiles,
+  bashNonInteractive,
   platformio,
   platformio-core,
   esptool,
@@ -15,23 +16,18 @@
 }:
 
 let
-  python = python3Packages.python.override {
-    self = python;
-    packageOverrides = self: super: {
-      paho-mqtt = self.paho-mqtt_1;
-    };
-  };
+  python = python3Packages.python;
 in
-python.pkgs.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.10.2";
+  version = "2026.11.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-DMz0dy8mYUglNP036EwVfPr6A0gIoA/YAk80+hhAwfM=";
+    hash = "sha256-Dpcwsl1jL5xEO6DbEXox2DvwvWSKWv8MCpuc+yajNoc=";
   };
 
   patches = [
@@ -63,7 +59,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.0.0" "setuptools" \
+      --replace-fail "setuptools==84.2.1" "setuptools" \
       --replace-fail "wheel>=0.43,<0.49" "wheel"
   '';
 
@@ -106,6 +102,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     # platformio is used in esphome/platformio_api.py
     # esptool is used in esphome/__main__.py
     # git is used in esphome/git.py
+    # sh is used by ninja, which nixpkgs patches to look up in PATH (see https://github.com/NixOS/nixpkgs/pull/432064)
     "--prefix"
     "PATH"
     ":"
@@ -113,6 +110,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       platformio
       esptool
       git
+      bashNonInteractive
     ])
 
     # The dashboard requires esphome to be importable

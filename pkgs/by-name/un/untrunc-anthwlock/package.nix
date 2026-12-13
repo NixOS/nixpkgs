@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation {
   pname = "untrunc-anthwlock";
-  version = "0-unstable-2026-11-01";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "anthwlock";
     repo = "untrunc";
-    rev = "87a5d9202ae48495b9aa6b5880649dbdf32c82d0";
-    hash = "sha256-TlYh2SadBKOO9NivCRQZ/3Jpno0f+IonOewU+ax0/GI=";
+    rev = "80844ce6412488331c51c1a831cb6ca0ee073dde";
+    hash = "sha256-G57iH8OD6qyr5/PVsjHkbn7Toj1HLG8ZfoHy+Qaqd74=";
   };
 
   nativeBuildInputs = [

@@ -87,7 +87,7 @@ let
   };
 
   nixos-install = pkgs.nixos-install.override { };
-  nixos-rebuild-ng = pkgs.nixos-rebuild-ng.override {
+  nixos-rebuild = pkgs.nixos-rebuild.override {
     nix = config.nix.package;
   };
 
@@ -360,7 +360,7 @@ in
       })
       (lib.mkRemovedOptionModule [ "system" "rebuild" "enableNg" ] ''
         The Bash implementation of nixos-rebuild has been removed in favor of the new Python implementation.
-        If you have any issues with the new implementation, please create an issue in GitHub and tag the maintainers of 'nixos-rebuild-ng'.
+        If you have any issues with the new implementation, please create an issue in GitHub and tag the maintainers of 'nixos-rebuild'.
       '')
     ];
 
@@ -369,8 +369,7 @@ in
 
     # These may be used in auxiliary scripts (ie not part of toplevel), so they are defined unconditionally.
     system.build = {
-      inherit nixos-generate-config nixos-install;
-      nixos-rebuild = nixos-rebuild-ng;
+      inherit nixos-generate-config nixos-install nixos-rebuild;
     };
   };
 }

@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "arc4";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "manicmaniac";
     repo = "arc4";
     tag = finalAttrs.version;
-    hash = "sha256-kEgyZQmVdOmD/KkmEKxgZb9Hj0jGJswCJI7Np5TI1K4=";
+    hash = "sha256-ynbJFkH/oRQqd0LMLC2b7MpkG8oSoE6gXoK8V+iM1r8=";
   };
 
   build-system = [ setuptools ];

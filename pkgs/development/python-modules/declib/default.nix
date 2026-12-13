@@ -31,6 +31,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-u074QMyz9plYtRNSFGxFvzRsKiOxkfjQTh2sWVdP/II=";
   };
 
+  postPatch = ''
+    substituteInPlace declib/api/type_parser.py \
+      --replace-fail '_TokenStream(self.clex)' '_TokenStream(self.clex.token)'
+  '';
+
   build-system = [ setuptools ];
 
   dependencies = [

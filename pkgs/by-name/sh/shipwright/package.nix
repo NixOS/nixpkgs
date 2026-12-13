@@ -125,20 +125,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shipwright";
-  version = "9.3.1";
+  version = "9.3.2";
   src = fetchFromGitHub {
     owner = "harbourmasters";
     repo = "shipwright";
     tag = finalAttrs.version;
-    hash = "sha256-EW7zU/oS8DZdbuKfsZLkDjiO9b+z70oSAsH4vvjJ0DU=";
+    hash = "sha256-d41k9njFy1NoSdSNRYYbhFWxv7m7MkL4bY0YsVkZh9M=";
     fetchSubmodules = true;
-    deepClone = true;
-    postFetch = ''
+    branchName = "develop-dewey";
+    postCheckout = ''
       cd $out
       git branch --show-current > GIT_BRANCH
-      git rev-parse --short=7 HEAD > GIT_COMMIT_HASH
+      git rev-parse HEAD > GIT_COMMIT_HASH
       (git describe --tags --abbrev=0 --exact-match HEAD 2>/dev/null || echo "") > GIT_COMMIT_TAG
-      rm -rf .git
     '';
   };
 
@@ -227,10 +226,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postPatch = ''
-    substituteInPlace soh/src/boot/build.c.in \
-    --replace-fail "@CMAKE_PROJECT_GIT_BRANCH@" "$(cat GIT_BRANCH)" \
-    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_HASH@" "$(cat GIT_COMMIT_HASH)" \
-    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_TAG@" "$(cat GIT_COMMIT_TAG)"
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "COMMAND git branch --show-current" "COMMAND cat GIT_BRANCH" \
+      --replace-fail "COMMAND git rev-parse HEAD" "COMMAND cat GIT_COMMIT_HASH" \
+      --replace-fail "COMMAND git describe --tags --abbrev=0 --exact-match HEAD" "COMMAND cat GIT_COMMIT_TAG"
 
     # Use system zlib
     substituteInPlace torch/CMakeLists.txt \
@@ -294,7 +293,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "PC port of Ocarina of Time with modern controls, widescreen, high-resolution, and more";
     mainProgram = "soh";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-    maintainers = with lib.maintainers; [ qubitnano ];
+    maintainers = with lib.maintainers; [
+      qubitnano
+      matteopacini
+    ];
     license = with lib.licenses; [
       # libultraship, Torch
       mit

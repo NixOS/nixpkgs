@@ -20,6 +20,10 @@ mkDerivation rec {
     tag = version;
     hash = "sha256-vnYD3N32H6eEPLis8eNlglXVY+guP5DDKCf2z7CLzwA=";
   };
+
+  # Package requires base >=4.20.2.0 && <4.21, which rejects base 4.21 from GHC 9.12
+  jailbreak = true;
+
   isLibrary = false;
   isExecutable = true;
   libraryToolDepends = [ hpack ];

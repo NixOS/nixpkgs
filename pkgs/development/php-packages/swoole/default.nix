@@ -10,26 +10,16 @@
   fetchFromGitHub,
 }:
 
-let
-  version = "6.2.3";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
   pname = "swoole";
+  version = "6.3.1";
 
   src = fetchFromGitHub {
     owner = "swoole";
     repo = "swoole-src";
-    tag = "v${version}";
-    hash = "sha256-VAtFR90bnS0ipta/BSOmmcEGTB+rzIQ83hm4lmrPJVI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JJHWlnsTFmhu4FTFYSB6FeD6yAmpdxG0pBenfJpQSs0=";
   };
-
-  # sw_usleep is undefined in the non-futex (Darwin) path
-  # https://github.com/swoole/swoole-src/issues/6243
-  postPatch = ''
-    substituteInPlace src/core/misc.cc \
-      --replace-fail "sw_usleep(1000);" "usleep(1000);"
-  '';
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -43,11 +33,11 @@ buildPecl {
   doCheck = false;
 
   meta = {
-    changelog = "https://github.com/swoole/swoole-src/releases/tag/v${version}";
+    changelog = "https://github.com/swoole/swoole-src/releases/tag/v${finalAttrs.version}";
     description = "Coroutine-based concurrency library for PHP";
     homepage = "https://www.swoole.com";
     license = lib.licenses.asl20;
     teams = [ lib.teams.php ];
-    broken = lib.versionAtLeast php.version "8.5";
+    broken = lib.versionAtLeast php.version "8.6";
   };
-}
+})

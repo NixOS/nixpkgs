@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "renderers";
-  version = "0.2.0";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrimeIntellect-ai";
     repo = "renderers";
     tag = "renderers-v${finalAttrs.version}";
-    hash = "sha256-iA7eRCFtpiGN3OHVOOXTaEinFrOQS8meAXypPORPjy0=";
+    hash = "sha256-3SfxCx/v/ARwOdv2iXdf4RAND7UXPZ0xop9o8RGitmw=";
   };
 
   env = {

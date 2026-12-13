@@ -54,13 +54,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-vm-tools";
-  version = "13.1.0";
+  version = "13.1.10";
 
   src = fetchFromGitHub {
     owner = "vmware";
     repo = "open-vm-tools";
     tag = "stable-${finalAttrs.version}";
-    hash = "sha256-XDIgWp6imGVFrodDAncTKh4ohGkTQKulAw5AC4iQ/zc=";
+    hash = "sha256-sc8jZym1kwX4XXcz3LbEeEAEtpC4R8e4Lj80rbIfPPA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/open-vm-tools";

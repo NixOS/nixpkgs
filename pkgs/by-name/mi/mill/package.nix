@@ -24,15 +24,15 @@ let
   sources = {
     aarch64-darwin = {
       suffix = "native-mac-aarch64";
-      hash = "sha256-WvBjrpQIWnA1lswCuzkPjo+QHQQ9O7Vpz2bg2xzRSUM=";
+      hash = "sha256-l9XxJYC0gEyDgbi4WbaAZ8246bSkhyAI+XS1YmQAl2I=";
     };
     aarch64-linux = {
       suffix = "native-linux-aarch64";
-      hash = "sha256-/p9tDYqbks1JJqWy1tAGcGoE98hWZH23cSvospb46oo=";
+      hash = "sha256-PwaJAzW+SoiNg3zKLJPl52mZ+zEnLsu8VRt7YZV9sFI=";
     };
     x86_64-linux = {
       suffix = "native-linux-amd64";
-      hash = "sha256-+5Sqk4mAPwMwyAq+ZDC6hCc0bLQdvAZmQY1S984focQ=";
+      hash = "sha256-Kya1PhMeFIPhbie3e5riZxlT0r2vc2WnDCbCcmmSbW4=";
     };
   };
 
@@ -42,7 +42,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mill";
-  version = "1.3.1";
+  version = "1.4.1";
 
   __structuredAttrs = true;
   strictDeps = true;

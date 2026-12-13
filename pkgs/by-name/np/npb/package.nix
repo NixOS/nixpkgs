@@ -6,10 +6,11 @@
   installShellFiles,
   pkg-config,
   zstd,
+  aws-lc,
   sqlite,
   git,
   nix-eval-jobs,
-  nix-output-monitor,
+  rom,
   versionCheckHook,
   nix-update-script,
 }:
@@ -27,7 +28,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "npb";
-  version = "1.2.2";
+  version = "1.3.0";
 
   __structuredAttrs = true;
 
@@ -35,14 +36,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "samestep";
     repo = "npb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jGpuGREsth+sI+9EWCcItV9tVTLIFsnhCo89Jj7wdyk=";
+    hash = "sha256-kZHn1pAF+Z7TGQutLJEBKQPNfQb7JLw5TpYk9PnZvCQ=";
   };
 
-  cargoHash = "sha256-ychFjWdbkDiFmYYpv9JTK1k25H2AcBizDkka/LDEmqM=";
+  cargoHash = "sha256-IZHeD3FdYGzhWWGEcvun/nNe8xh5O6hkcyxn5/zR6C0=";
 
   nativeBuildInputs = [ pkg-config ] ++ lib.optional buildCanExecuteHost installShellFiles;
 
   buildInputs = [
+    aws-lc
     sqlite
     zstd
   ];
@@ -57,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     NIX_STORE_BIN = lib.getExe' nix "nix-store";
     NIX_INSTANTIATE_BIN = lib.getExe' nix "nix-instantiate";
     NIX_EVAL_JOBS_BIN = lib.getExe nix-eval-jobs;
-    NOM_BIN = lib.getExe nix-output-monitor;
+    ROM_BIN = lib.getExe rom;
   };
 
   postInstall = lib.optionalString buildCanExecuteHost ''

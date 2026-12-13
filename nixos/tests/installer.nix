@@ -747,7 +747,7 @@ let
                   libxml2.bin
                   libxslt.bin
                   nixos-artwork.wallpapers.simple-dark-gray-bottom
-                  nixos-rebuild-ng
+                  nixos-rebuild
                   ntp
                   perlPackages.ConfigIniFiles
                   perlPackages.FileSlurp
@@ -909,9 +909,9 @@ let
     createPartitions = ''
       installer.succeed(
           "flock /dev/vda parted --script /dev/vda -- mklabel gpt"
-          + " mkpart ESP fat32 1M 100MiB"  # /boot
+          + " mkpart ESP fat32 1M 256MiB"  # /boot
           + " set 1 boot on"
-          + " mkpart primary linux-swap 100MiB 1024MiB"
+          + " mkpart primary linux-swap 256MiB 1024MiB"
           + " mkpart primary ext4 1024MiB -1MiB",  # /
           "udevadm settle",
           "mkswap /dev/vda2 -L swap",
@@ -1073,7 +1073,7 @@ let
           "udevadm settle")
       '';
       postBootCommands = optionalString fallback ''
-        target.wait_for_text("Please enter")
+        target.wait_for_console_text("Please enter passphrase")
         target.send_chars("password\n")
       '';
     };

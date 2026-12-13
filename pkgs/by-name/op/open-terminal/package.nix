@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "open-terminal";
-  version = "0.17.7";
+  version = "0.19.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-terminal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qi0Gme+8267nHRfXvvwQIDmtX8vIBXfN2vivud/PngU=";
+    hash = "sha256-QL9dK6ArTfYBVbS66FfrHtyCeaNqFQoHw23fbG4RA/g=";
   };
 
   build-system = with python3Packages; [ hatchling ];
@@ -24,20 +24,36 @@ python3Packages.buildPythonApplication (finalAttrs: {
     [
       aiofiles
       click
+      dbus-next
       fastapi
       httpx
-      ipykernel
-      nbclient
+      mss
       openpyxl
+      pillow
+      psutil
+      pyautogui
+      pyperclip
       pypdf
       python-docx
       python-multipart
       python-pptx
       striprtf
       uvicorn
+      watchfiles
+      websockets
       xlrd
     ]
-    ++ uvicorn.optional-dependencies.standard;
+    ++ uvicorn.optional-dependencies.standard
+    ++ finalAttrs.passthru.optional-dependencies.notebooks;
+
+  pythonRelaxDeps = [ "pyautogui" ];
+
+  optional-dependencies = with python3Packages; {
+    notebooks = [
+      ipykernel
+      nbclient
+    ];
+  };
 
   # No python tests nor --version flag
   doCheck = false;

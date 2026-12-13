@@ -4,6 +4,7 @@
   fetchurl,
   makeWrapper,
   dpkg,
+  bashNonInteractive,
   jre_headless,
   openssl,
   nixosTests,
@@ -11,18 +12,24 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jitsi-videobridge2";
-  version = "2.3-318-gbf271b11f";
+  version = "2.3-358-gf8efaa72c";
   src = fetchurl {
     url = "https://download.jitsi.org/stable/jitsi-videobridge2_${finalAttrs.version}-1_all.deb";
-    hash = "sha256-ZQo4vRsdp1hdafZiwssXcw45VnZuECc6wCC3SiLgJTw=";
+    hash = "sha256-y2noofWCKE+dV5UcwPM24OKrGgtPOWtu2LNXa+pBw4w=";
   };
 
   dontBuild = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     dpkg
     makeWrapper
   ];
+
+  # Shebangs of jvb.sh and the other scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

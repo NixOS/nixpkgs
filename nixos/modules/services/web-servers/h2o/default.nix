@@ -291,7 +291,7 @@ in
           ''
             pkgs.h2o.override {
               withMruby = false;
-              openssl = pkgs.openssl_legacy;
+              openssl = pkgs.openssl_3_5;
             }
           '';
       };

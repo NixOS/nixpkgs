@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "posthog";
-  version = "7.91.1";
+  version = "8.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PostHog";
     repo = "posthog-python";
     tag = "posthog-v${finalAttrs.version}";
-    hash = "sha256-RPvsqWJXFoujwdO47FoJKEucOVFtxhWlBUaBzgpXRN8=";
+    hash = "sha256-IMT/wPzjDofO6VUwnMmV6MkZu5dK0dQibpWmy1kPspM=";
   };
 
   build-system = [ setuptools ];

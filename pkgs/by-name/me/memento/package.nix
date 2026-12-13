@@ -8,7 +8,7 @@
   sqlite,
   json_c,
   libzip,
-  mpv,
+  mpv-unwrapped,
   yt-dlp,
   makeWrapper,
   withOcr ? false,
@@ -42,13 +42,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "memento";
-  version = "2.0.2";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "ripose-jp";
     repo = "Memento";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PVGzPd9t8FNZ3kLLueDIzIKAgagW7avDMFp6NKtSCD0=";
+    hash = "sha256-+KTBPqgqSO/fstuGxTRxEwSuFbtHgkxJ55ktL9nutKg=";
   };
 
   postPatch = ''
@@ -80,11 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     json_c
     libzip
     qt6Packages.qcoro
+    mpv-unwrapped
   ]
 
   ++ lib.optionals withOcr [ libmocr ];
-
-  propagatedBuildInputs = [ mpv ];
 
   preFixup =
     let

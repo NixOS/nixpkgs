@@ -19,6 +19,8 @@
 
   libayatana-indicator,
 
+  cacert,
+
   mono,
 
   versionCheckHook,
@@ -29,20 +31,16 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "eddie";
-  version = "2.26.2";
+  version = "2.27.3";
 
   src = fetchFromGitHub {
     owner = "AirVPN";
     repo = "Eddie";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-G3geXoZAd8gf6HnKboadDL/QLlO9d4fd0rNEnViobhY=";
+    tag = finalAttrs.version;
+    hash = "sha256-RaN4+UeBb5GtupbB8giTk15wwbK8RFydjs/U48+pASY=";
   };
 
-  patches = [
-    ./dont-set-rpath-in-eddie-tray.patch
-    ./remove-the-postbuild-from-the-project-file.patch
-    ./remove-impure-integrity-check.patch
-  ];
+  patches = [ ./remove-the-postbuild-from-the-project-file.patch ];
 
   projectFile = [ "src/App.CLI.Linux/App.CLI.Linux.net10.csproj" ];
   nugetDeps = ./deps.json;
@@ -83,6 +81,7 @@ buildDotnetModule (finalAttrs: {
 
   postPatch = ''
     patchShebangs src
+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt resources/cacert.pem
   '';
 
   postBuild = ''

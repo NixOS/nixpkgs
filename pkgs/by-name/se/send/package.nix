@@ -15,17 +15,17 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "send";
-  version = "3.5.0";
+  version = "3.5.2";
 
   src = fetchFromGitLab {
     owner = "timvisee";
     repo = "send";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zdCyCAr7Ex983OzUwl+YTZSfopZRdpNLUISOlag5PuQ=";
+    hash = "sha256-2i06QdmKpHl9qE5SKsfDMwHnmykVip2tXctyRL+OIHQ=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-zYRl/8kMMiI6D2TARvqK6ebYBzICJFCgw3HaM8pPUcs=";
+  npmDepsHash = "sha256-ALU9wP7xUbi16vMoP86VKwoPKTk7TxztYmlqnWTKw4A=";
 
   nativeBuildInputs = [
     esbuild

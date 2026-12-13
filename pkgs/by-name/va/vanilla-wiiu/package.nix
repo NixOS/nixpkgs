@@ -24,13 +24,13 @@
 }:
 stdenv.mkDerivation {
   pname = "vanilla-wiiu";
-  version = "0-unstable-2026-11-05";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "vanilla-wiiu";
     repo = "vanilla";
-    rev = "2e796b45df5ff2744caad813d7149096c7588f20";
-    hash = "sha256-QflNiUcJ7yAHmu9X4NZYvNYj209t21Ky5SIC/Y4kXvA=";
+    rev = "9f205694e2f940278ae335adb370c8b660aa7195";
+    hash = "sha256-Ca/6R/1WLD44ArWhnPJ3CcPDyIihe32FUSpW4DgUES8=";
   };
 
   strictDeps = true;
@@ -60,7 +60,6 @@ stdenv.mkDerivation {
   ];
 
   patches = [
-    ./fix-sdl2-include.patch
     (replaceVars ./override-drc-hostap.patch {
       hostap = fetchFromGitHub {
         owner = "vanilla-wiiu";

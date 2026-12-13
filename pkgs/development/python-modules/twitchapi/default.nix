@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "twitchapi";
-  version = "4.5.0";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Teekeks";
     repo = "pyTwitchAPI";
     tag = "v${version}";
-    hash = "sha256-3kAR/9OS58sDRUiCcQAI7KCCPpnclBNR4SkwDNJs9mo=";
+    hash = "sha256-eEy78zVctQsC+hFyrBQEmVfK02bf24IyuibUVSWJWU0=";
   };
 
   postPatch = ''

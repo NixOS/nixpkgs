@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
     };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
 
   doCheck = true;
@@ -51,5 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       kaction
     ];
     pkgConfigModules = [ "libdeflate" ];
+    cmakeConfigModules = [ "libdeflate" ];
   };
 })

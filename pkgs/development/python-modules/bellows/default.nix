@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bellows";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "bellows";
     tag = finalAttrs.version;
-    hash = "sha256-5Ysj5mHoUdlSapYwW07qqsLH7svYCtUb9tNzHzi/KB8=";
+    hash = "sha256-tIKzMHObI+BSWBcbBB7uzqpZH3CPCMgUweZsu/VUDaY=";
   };
 
   postPatch = ''

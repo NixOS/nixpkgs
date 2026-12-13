@@ -7,11 +7,22 @@
   qt6,
   ndi,
   curl,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "distroav";
-  version = "6.1.1";
+  version = "6.2.2";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "DistroAV";
+    repo = "DistroAV";
+    tag = finalAttrs.version;
+    hash = "sha256-5lPIF4KBXx9zdDm5Z+JLcvBtqHzzXUwWjRCTwdmRjtg=";
+  };
 
   nativeBuildInputs = [
     cmake
@@ -24,13 +35,6 @@ stdenv.mkDerivation rec {
     ndi
     curl
   ];
-
-  src = fetchFromGitHub {
-    owner = "DistroAV";
-    repo = "DistroAV";
-    tag = version;
-    hash = "sha256-nbXh6bjpiKbvuntZSnuTWWpmhfAcep7Krjjq8FvbENk=";
-  };
 
   # Modify plugin-main.cpp file to fix ndi libs path
   patches = [ ./hardcode-ndi-path.patch ];
@@ -45,17 +49,22 @@ stdenv.mkDerivation rec {
     ln -s ${ndi}/include lib/ndi
   '';
 
-  cmakeFlags = [ "-DENABLE_QT=ON" ];
+  cmakeFlags = [ (lib.cmakeBool "ENABLE_QT" true) ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
 
   dontWrapQtApps = true;
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Network A/V plugin for OBS Studio (formerly obs-ndi)";
     homepage = "https://github.com/DistroAV/DistroAV";
     license = lib.licenses.gpl2;
-    maintainers = with lib.maintainers; [ globule655 ];
+    maintainers = with lib.maintainers; [
+      globule655
+      mistyttm
+    ];
     platforms = lib.platforms.linux;
   };
-}
+})

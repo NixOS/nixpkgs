@@ -1092,6 +1092,11 @@ in
     ];
     dontUseCmakeConfigure = true;
     buildFlags = [ "--with-ssh" ];
+    # fix reproducibility and reduce closure size:
+    # the build directory of the vendored libgit2 contains (unreproducible) logs and other junk
+    postInstall = ''
+      rm -r $out/lib/ruby/gems/*/gems/rugged-*/vendor/libgit2/build
+    '';
   };
 
   rbtrace =

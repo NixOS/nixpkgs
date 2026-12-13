@@ -11,17 +11,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fastcrw";
-  version = "0.42.1";
+  version = "0.49.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fastcrw";
     repo = "crw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kmzUhdHp/h0/iWyO2ACYbPpYtp/i8n4rH7qsxughzQ8=";
+    hash = "sha256-aCu0FEBiQ2IhCpWNn5NjW+5iliKhSy+1RfvPMHeEmDk=";
   };
 
-  cargoHash = "sha256-Z2/C76zSbml0HXxbNN0ufSD4RwTgtpuE/qsC0Wg84o0=";
+  cargoHash = "sha256-kdRBnCYKja4XIAkRCIzp09dGrgF/l/ZccSsmvHbXojo=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook

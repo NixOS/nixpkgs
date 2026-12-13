@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "supertux";
-  version = "0.7.0";
+  version = "0.7.0.1";
 
   src = fetchurl {
     url = "https://github.com/SuperTux/supertux/releases/download/v${finalAttrs.version}/SuperTux-v${finalAttrs.version}-Source.tar.gz";
-    hash = "sha256-MvxbmbmZTtWOWDQdbyHekldks4ElbhCFkRNt5TvDHaU=";
+    hash = "sha256-w6OBO8V7gmeWDk/MM6/l9ctGir4qKI/ljaTyiNDXRCw=";
   };
 
   nativeBuildInputs = [

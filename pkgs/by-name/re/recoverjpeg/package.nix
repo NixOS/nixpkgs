@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   python3,
   exif,
@@ -17,9 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "009jgxi8lvdp00dwfj0n4x5yqrf64x00xdkpxpwgl2v8wcqn56fv";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ python3 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of sort-pictures
+    python3
+  ];
 
   postFixup = ''
     wrapProgram $out/bin/sort-pictures \

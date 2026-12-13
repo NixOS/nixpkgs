@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   callPackage,
   fetchurl,
   makeWrapper,
@@ -17,17 +18,25 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZlINnevvt2iblsi5sTNDDw69so50zliyNV2He46aAbw=";
   };
 
-  sourceRoot = ".";
+  # Unpack into a directory so that installPhase does not copy .attrs.json and .attrs.sh
+  unpackCmd = "unzip -d geoserver $curSrc";
 
   patches = [
     # set GEOSERVER_DATA_DIR to current working directory if not provided
     ./data-dir.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     unzip
     makeWrapper
   ];
+
+  # Shebangs of startup.sh and shutdown.sh.  Bash is not in buildInputs
+  # because the wrappers add buildInputs to PATH and to the library path.
+  depsHostHost = [ bashNonInteractive ];
 
   installPhase =
     let

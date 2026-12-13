@@ -33,6 +33,8 @@
   ],
   # Strip most of attributes when evaluating to spare memory usage
   scrubJobs ? true,
+  # Prefix to prepend for the aggregated channel blockers
+  jobsetPrefix ? null,
   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
   nixpkgsArgs ? {
     config = {
@@ -43,6 +45,8 @@
       # Exceptional unsafe packages that we still build and distribute,
       # so users choosing to allow don't have to rebuild them every time.
       permittedInsecurePackages = [
+        "kanidm_1_11-1.11.2"
+        "kanidmWithSecretProvisioning_1_11-1.11.2"
         "olm-3.2.16" # see PR #347899
         "kanidm_1_10-1.10.5"
         "kanidmWithSecretProvisioning_1_10-1.10.5"
@@ -77,21 +81,25 @@ let
   inherit (release-lib) mapTestOn pkgs;
 
   inherit (release-lib.lib)
-    collect
     concatLists
+    concatMap
     filter
     genAttrs
     hasInfix
     hasSuffix
     id
-    isDerivation
     ;
+
+  inherit (builtins) isNull;
 
   inherit (release-lib.lib.attrsets) unionOfDisjoint;
 
-  onSupported = x: map (system: x.${system}) supportedSystems;
-  onSupportedLinux = x: map (system: x.${system}) (filter (hasSuffix "-linux") supportedSystems);
-  onSupportedDarwin = x: map (system: x.${system}) (filter (hasSuffix "-darwin") supportedSystems);
+  prefixJob = x: "${if isNull jobsetPrefix then "" else "${jobsetPrefix}."}${x}";
+  onSupported = x: map (system: prefixJob "${x}.${system}") supportedSystems;
+  onSupportedLinux =
+    x: map (system: prefixJob "${x}.${system}") (filter (hasSuffix "-linux") supportedSystems);
+  onSupportedDarwin =
+    x: map (system: prefixJob "${x}.${system}") (filter (hasSuffix "-darwin") supportedSystems);
 
   nonPackageJobs = {
     tarball = import ./make-tarball.nix {
@@ -115,55 +123,59 @@ let
       constituents = concatLists [
         [
           # Published nixpkgs
-          jobs.tarball
+          (prefixJob "tarball")
           # Sanity
-          jobs.release-checks
+          (prefixJob "release-checks")
           # Hydra Debuging
-          jobs.metrics
+          (prefixJob "metrics")
           # Docs
-          jobs.manual
+          (prefixJob "manual")
         ]
         # Bootstrapping
-        (collect isDerivation jobs.stdenvBootstrapTools)
+        (concatMap (config: [
+          (prefixJob "stdenvBootstrapTools.${config}.build")
+          (prefixJob "stdenvBootstrapTools.${config}.test")
+        ]) bootstrapConfigs)
 
         # Lib
-        (onSupported jobs.tests.lib-tests)
-        (onSupported jobs.tests.pkgs-lib.formats-tests)
+        (onSupported "tests.lib-tests")
+        (onSupported "tests.pkgs-lib.formats-tests")
 
         # Core
-        (onSupported jobs.stdenv)
-        (onSupported jobs.nix)
-        (onSupported jobs.git)
+        (onSupported "stdenv")
+        (onSupported "nix")
+        (onSupported "git")
 
         # Depends on packages that need to be built on Linux
-        (onSupportedDarwin jobs.darwin.linux-builder)
+        (onSupportedDarwin "darwin.linux-builder")
+        (onSupportedDarwin "darwin.linux-builder-vz")
 
         # Basic Language support
-        (onSupported jobs.cargo)
-        (onSupported jobs.go)
-        (onSupported jobs.python3)
+        (onSupported "cargo")
+        (onSupported "go")
+        (onSupported "python3")
 
         # Linux Kernel
-        (onSupportedLinux jobs.linux)
+        (onSupportedLinux "linux")
 
         # Docs
-        (onSupported jobs.pandoc)
+        (onSupported "pandoc")
 
         # Needed for support
-        (onSupported jobs.nix-info)
-        (onSupported jobs.nix-info-tested)
+        (onSupported "nix-info")
+        (onSupported "nix-info-tested")
 
         # Default Browser
-        (onSupportedLinux jobs.firefox-unwrapped)
+        (onSupportedLinux "firefox-unwrapped")
 
         # Default Editor
-        (onSupported jobs.nano)
+        (onSupported "nano")
 
         # Sanity check for GTK
-        (onSupported jobs.inkscape)
+        (onSupported "inkscape")
 
         # Sanity check for QT
-        (onSupported jobs.audacity)
+        (onSupported "audacity")
       ];
     };
 

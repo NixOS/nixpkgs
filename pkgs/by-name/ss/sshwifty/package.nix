@@ -13,13 +13,13 @@
 # so let's build using the latest Go available in nixpkgs.
 buildGoLatestModule (finalAttrs: {
   pname = "sshwifty";
-  version = "0.4.12-beta-release";
+  version = "0.4.13-beta-release";
 
   src = fetchFromGitHub {
     owner = "nirui";
     repo = "sshwifty";
     tag = finalAttrs.version;
-    hash = "sha256-zp/TqvjAb+yDOVkFXjXML/TxomIyPEG8fLq6BeDnSxU=";
+    hash = "sha256-WAtPN5IAzKmbhcx3nrPbjoTS6EPkmo77hBPt7rzX2C8=";
   };
 
   nativeBuildInputs = [
@@ -34,7 +34,7 @@ buildGoLatestModule (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-t6g83QNq5hCNXPx5dcYYCaBJbjyXAao33qvdbZFCxvo=";
+    hash = "sha256-x+7CwjWFBmP48F+FYwTn/gIpUlet5dbCcmFJcc5/t3Q=";
   };
 
   vendorHash = "sha256-fXQW97/ztjerM62rw1k1ZKD2LSBV2iKLZkk1hJ7HhXE=";

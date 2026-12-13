@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   fts,
 }:
 
@@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-S+paRGjqALohSkm3kpbsiYiYZyC4WWL3ccTMX0FGhEg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [ autoreconfHook ];
-  buildInputs = [ fts ];
+  buildInputs = [
+    bashNonInteractive # Shebang of fpsync
+    fts
+  ];
 
   postInstall = ''
     sed "s|^FPART_BIN=.*|FPART_BIN=\"$out/bin/fpart\"|" \

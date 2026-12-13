@@ -15,8 +15,10 @@
   abseil-cpp,
   asio,
   aws-sdk-cpp,
+  hiredis,
   hwloc,
   libaio,
+  libevent,
   libfabric,
   liburing,
   numactl,
@@ -37,7 +39,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "nixl";
-  version = "1.5.2";
+  version = "1.6.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -46,31 +48,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ai-dynamo";
     repo = "nixl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SUZm9CtmDgzJA8DoFtyGKkM4nho0gYYoqBH6x6jR97o=";
+    hash = "sha256-gDjfcwCapjK1ZIvFevYId1qZ7gLjlhIOtVcP43j4BWs=";
   };
 
-  postPatch =
-    # Fix deprecated abseil-cpp Mutex API (Lock/Unlock/ReaderLock/ReaderUnlock
-    # replaced by lock/unlock/lock_shared/unlock_shared in abseil 20260107)
-    ''
-      substituteInPlace src/core/sync.h \
-        --replace-fail 'm.Lock()' 'm.lock()' \
-        --replace-fail 'm.Unlock()' 'm.unlock()' \
-        --replace-fail 'm.ReaderLock()' 'm.lock_shared()' \
-        --replace-fail 'm.ReaderUnlock()' 'm.unlock_shared()'
-    ''
-    # asio 1.38 removed the deprecated io_context::post() member function
-    + ''
-      substituteInPlace src/plugins/ucx/ucx_backend.cpp \
-        --replace-fail \
-          'io_->post(' \
-          'asio::post(*io_, '
-    ''
-    # Fix GDS plugin: Nix uses lib/ not lib64/
-    + ''
-      substituteInPlace src/plugins/cuda_gds/meson.build \
-        --replace-fail "'/lib64'" "'/lib'"
-    '';
+  # Fix GDS plugin: Nix uses lib/ not lib64/
+  postPatch = ''
+    substituteInPlace src/plugins/cuda_gds/meson.build \
+      --replace-fail "'/lib64'" "'/lib'"
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -89,8 +74,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     abseil-cpp
     asio
     aws-sdk-cpp
+    hiredis
     hwloc
     libaio
+    libevent
     libfabric
     liburing
     numactl
@@ -119,10 +106,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     (lib.mesonOption "cudapath_lib" "${lib.getLib cudaPackages.cuda_cudart}/lib")
     (lib.mesonOption "gds_path" (lib.getInclude cudaPackages.cuda_cudart).outPath)
-
-    # Override C++17 -> C++20: taskflow 4.0 headers require C++20 features
-    # (std::bit_ceil, std::atomic::wait/notify, std::atomic_flag::test, etc.)
-    (lib.mesonOption "cpp_std" "c++20")
 
     # Disable -Werror to prevent false positives from stricter GCC 15 -Wmaybe-uninitialized
     (lib.mesonOption "werror" "false")

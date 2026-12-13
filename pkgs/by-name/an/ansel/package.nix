@@ -64,13 +64,13 @@
 }:
 stdenv.mkDerivation {
   pname = "ansel";
-  version = "0-unstable-2026-11-06";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "aurelienpierreeng";
     repo = "ansel";
-    rev = "3ce1ec6716455897d9f064a279129ca3337af01f";
-    hash = "sha256-8IuypI9F++8TU+UPl+9NiGLvUe62tXLta/bOmkuPA6g=";
+    rev = "5113329b2425893764906e4680579de83d89bb37";
+    hash = "sha256-1WZ3QLvoWW+X4Jk4Q9Ru0aWjr2nSO+yPHaL45r9+G7A=";
     fetchSubmodules = true;
   };
 

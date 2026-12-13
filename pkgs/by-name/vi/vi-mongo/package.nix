@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "vi-mongo";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "kopecmaciej";
     repo = "vi-mongo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gz+SHBp1XPuR72lfIld0pGa6yTlN02MVSQZhXALnBmc=";
+    hash = "sha256-PYNgT2Yh5132cHQKyaI3+3irEKfPI5jUNJSxxxLoPeo=";
   };
 
   vendorHash = "sha256-CuFoH6crS6BOsSj2hNGw7loi4RixHbyJGySfxglUUmg=";

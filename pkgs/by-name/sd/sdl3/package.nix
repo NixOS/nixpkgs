@@ -59,6 +59,8 @@
   vulkanSupport ? true,
   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+  # to enable private/undocumented features
+  extraDefines ? { },
 }:
 
 assert lib.assertMsg (
@@ -68,7 +70,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3";
-  version = "3.4.18";
+  version = "3.4.20";
 
   outputs = [
     "lib"
@@ -81,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-3dP4FJ5OvZI6UPykJpE3hTH6kdW+Nn7gUSf3yiPCobo=";
+    hash = "sha256-4BzkSQg2LkfMw0+Q66sKncA1vF7td7ulYN8MExWPfls=";
   };
 
   postPatch =
@@ -206,6 +208,10 @@ stdenv.mkDerivation (finalAttrs: {
       && !(x11Support || waylandSupport)
     ))
   ];
+
+  env = lib.optionalAttrs (extraDefines != { }) {
+    NIX_CFLAGS_COMPILE = toString (lib.mapAttrsToList (n: v: "-D${n}=${toString v}") extraDefines);
+  };
 
   doCheck = true;
 

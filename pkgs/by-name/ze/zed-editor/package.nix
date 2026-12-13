@@ -1,12 +1,13 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   cmake,
   pkg-config,
   protobuf,
   fontconfig,
   aws-lc,
+  apple-sdk_26,
   libgit2,
   openssl,
   sqlite,
@@ -41,6 +42,8 @@
 }:
 
 let
+  # Zed uses str::trim_prefix and std::mem::DropGuard, stabilized in Rust 1.100.
+  inherit (rustPackages_1_100) rustPlatform;
   channel = "stable";
   executableName = "zeditor";
   # Based on vscode.fhs
@@ -100,7 +103,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zed-editor";
-  version = "1.28.1";
+  version = "1.32.0";
 
   outputs = [
     "out"
@@ -113,7 +116,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "zed-industries";
     repo = "zed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3FtJA++1yvpAcWgjUrWkRnN/SirfAj66kjQ/iSdrNpQ=";
+    hash = "sha256-qE0c3XmFmE1HZdWqkMZG3AYCSdBaevOcGfd5xtK7lx4=";
   };
 
   postPatch = ''
@@ -136,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
   '';
 
-  cargoHash = "sha256-1rPsY1UrDAUhe7FlLm2GqTFNzW9XwVP7Lcv7hUcyRdo=";
+  cargoHash = "sha256-hUQpODR8jx4zdh/ThjywGYwnkZ229TNIpuXRwuIRNwU=";
 
   __structuredAttrs = true;
 
@@ -176,6 +179,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxext
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    apple-sdk_26
     # required by installPhase
     git
   ];
@@ -204,10 +208,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     CARGO_PROFILE_RELEASE_DEBUG = "false";
 
     ALLOW_MISSING_LICENSES = true;
-    OPENSSL_NO_VENDOR = true;
-    LIBGIT2_NO_VENDOR = true;
-    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
     # Setting this environment variable allows to disable auto-updates
     # https://zed.dev/docs/development/linux#notes-for-packaging-zed
     ZED_UPDATE_EXPLANATION = "Zed has been installed using Nix. Auto-updates have thus been disabled.";
@@ -303,6 +303,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
       export APP_ARGS="%U"
       mkdir -p "$out/share/applications"
       ${lib.getExe envsubst} < "crates/zed/resources/zed.desktop.in" > "$out/share/applications/dev.zed.Zed.desktop"
+    )
+
+    # extracted from crates/zed/resources/flatpak/manifest-template.json and script/flatpak/bundle-flatpak
+    (
+      export APP_ID="dev.zed.Zed"
+      export APP_NAME="Zed"
+      export BRANDING_LIGHT="#99c1f1"
+      export BRANDING_DARK="#1a5fb4"
+      metainfo="$out/share/metainfo/$APP_ID.metainfo.xml"
+      mkdir -p "$out/share/metainfo"
+      ${lib.getExe envsubst} < "crates/zed/resources/flatpak/zed.metainfo.xml.in" > "$metainfo"
+      substituteInPlace "$metainfo" --replace-fail '@release_info@' "$(< crates/zed/resources/flatpak/release-info/${channel})"
     )
   ''
   + lib.optionalString buildRemoteServer ''

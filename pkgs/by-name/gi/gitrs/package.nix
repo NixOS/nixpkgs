@@ -7,7 +7,7 @@
   libgit2,
   libiconv,
   rustPlatform,
-  libz,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
-    libz
+    zlib
   ];
 
   meta = {

@@ -18,7 +18,7 @@ let
   };
 
   kernelModules = config.boot.kernelPackages.virtualbox.override {
-    inherit virtualbox;
+    virtualboxHardened = virtualbox;
   };
 
 in

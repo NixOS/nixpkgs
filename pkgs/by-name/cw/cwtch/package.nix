@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
   version = "0.3.1";
   # This Gitea instance has archive downloads disabled, so: fetchgit
   src = fetchgit {
-    url = "https://git.openprivacy.ca/cwtch.im/autobindings.git";
+    url = "https://git.openprivacy.ca/cwtch.im/autobindings";
     rev = "v${finalAttrs.version}";
     hash = "sha256-2cxCLn3yDIsMkZzWVzBSTYHAoqifVCdMs2ygSGe3Ggw=";
   };

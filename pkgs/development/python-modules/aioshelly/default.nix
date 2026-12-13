@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioshelly";
-  version = "14.0.1";
+  version = "14.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aioshelly";
     tag = finalAttrs.version;
-    hash = "sha256-ZJrHyyYyUycr3R2CgUc/I7GmnnkzIuJBy4x0I/OUP6A=";
+    hash = "sha256-r65d448zbl5gS+37AEoTCABsnHGHTgAOt0zHecsRHMc=";
   };
 
   build-system = [ setuptools ];

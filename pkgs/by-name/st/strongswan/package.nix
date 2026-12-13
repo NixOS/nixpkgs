@@ -17,7 +17,6 @@
   libcap,
   systemdLibs,
   tpm2-tss,
-  libxml2,
   pam,
   iptables,
   trousers,
@@ -42,7 +41,6 @@ let
 
     farp = stdenv.hostPlatform.isLinux;
     dhcp = stdenv.hostPlatform.isLinux;
-    af-alg = stdenv.hostPlatform.isLinux;
     resolve = stdenv.hostPlatform.isLinux;
     scripts = stdenv.hostPlatform.isLinux;
     connmark = stdenv.hostPlatform.isLinux;
@@ -51,13 +49,11 @@ let
 
     aesni = stdenv.hostPlatform.isx86_64;
     rdrand = stdenv.hostPlatform.isx86_64;
-    padlock = stdenv.hostPlatform.system == "i686-linux";
 
     kernel-pfkey = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD;
     kernel-pfroute = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD;
     kernel-libipsec = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD;
 
-    keychain = false; # breaks build
     osx-attr = stdenv.hostPlatform.isDarwin;
 
     ml = true;
@@ -104,7 +100,6 @@ let
 
     tnc-imc = true;
     tnc-imv = true;
-    tnc-ifmap = true;
 
     imc-os = true;
     imv-os = true;
@@ -123,13 +118,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "strongswan";
-  version = "6.1.0"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
+  version = "6.2.0"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
 
   src = fetchFromGitHub {
     owner = "strongswan";
     repo = "strongswan";
     tag = finalAttrs.version;
-    hash = "sha256-Uqyyju7mi/ERQLo4oAAxX2FzpHzulyrManX8NN4ESAo=";
+    hash = "sha256-kcjUnXKk5xGBbWsRpzM1kzKPeCZqWrppYtzDaDuQG0k=";
   };
 
   patches = [
@@ -154,7 +149,6 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional (features.curl or false) curl
     ++ lib.optional (features.systemd or false) systemdLibs
     ++ lib.optional stdenv.hostPlatform.isLinux libcap
-    ++ lib.optional (features.tnc-ifmap or false) libxml2
     ++ lib.optional (features.xauth-pam or false) pam
     ++ lib.optional (features.forecast or false || features.connmark or false) iptables
     ++ lib.optional (features.tss-trousers or false) trousers

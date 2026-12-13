@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "grafana-dash-n-grab";
-  version = "0.9.6";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     rev = "v${finalAttrs.version}";
     owner = "esnet";
     repo = "gdg";
-    sha256 = "sha256-4OIiP67TLyxglW/i0ttlmE03lORMrv6MCBbKfS6qm04=";
+    sha256 = "sha256-5pJ9mpQg8F4U+ojsXlazreuLlmSs0Gxg/mBnr9+9OsQ=";
   };
 
-  vendorHash = "sha256-QScLdWYiFaWpnXVZpbUAOvY//6qCAOR/k8fvQwLg8Gw=";
+  vendorHash = "sha256-RQWq1L/JaayO9bxkeJF2AqtnDiSn8bMnCJOlEw6yO9o=";
 
   ldflags = [
     "-s"

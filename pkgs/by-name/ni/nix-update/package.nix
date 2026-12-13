@@ -7,21 +7,24 @@
   nixpkgs-review,
   python3Packages,
   nix-update,
+  yarn-berry,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "nix-update";
-  version = "1.16.0";
+  version = "1.17.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Mic92";
     repo = "nix-update";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LT66e5NtAJRp0E8QXKeePdTCNpH+CMvJNF1ayzBr4rw=";
+    hash = "sha256-jl+wgLr2KdxZ5bkRR41SfYQTHIqOd9AkihZpa+5FEbM=";
   };
 
-  build-system = [ python3Packages.setuptools ];
+  build-system = [ python3Packages.hatchling ];
+
+  dependencies = [ python3Packages.ast-grep-py ];
 
   makeWrapperArgs = [
     "--prefix"
@@ -31,6 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       nix
       nix-prefetch-git
       nixpkgs-review
+      yarn-berry.yarn-berry-fetcher
     ])
   ];
 

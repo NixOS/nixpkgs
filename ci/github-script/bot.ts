@@ -351,19 +351,7 @@ export default async ({
           exclude_pull_requests: true,
           head_sha: pull_request.head.sha,
         })
-      ).data.workflow_runs[0] ??
-      // TODO: Remove this after 2026-02-01, at which point all pr.yml artifacts will have expired.
-      (
-        await github.rest.actions.listWorkflowRuns({
-          ...context.repo,
-          // In older PRs, we need pr.yml instead of pull-request-target.yml.
-          workflow_id: 'pr.yml',
-          event: 'pull_request_target',
-          exclude_pull_requests: true,
-          head_sha: pull_request.head.sha,
-        })
-      ).data.workflow_runs[0] ??
-      {}
+      ).data.workflow_runs[0] ?? {}
 
     // Newer PRs might not have run Eval to completion, yet.
     // Older PRs might not have an eval.yml workflow, yet.
@@ -456,8 +444,12 @@ export default async ({
       // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
       const updatePackagePattern =
         /^(?<!nixos\/)\S+: [\w.-]*\d[\w.-]* (->|→) [\w.-]*\d[\w.-]*$/
-      const commitsIndicateUpdate = commitSubjects.some((msg) =>
-        updatePackagePattern.test(msg),
+      const commitsIndicateUpdate = commitSubjects.some(
+        (msg) =>
+          // Prevent ReDOS by only testing subjects that are a semi-reasonable length.
+          // People shouldn't write subjects longer than 200 characters;
+          // if they do, they can live without the label.
+          msg.length <= 200 && updatePackagePattern.test(msg),
       )
       evalLabels['8.has: package (update)'] = commitsIndicateUpdate
 

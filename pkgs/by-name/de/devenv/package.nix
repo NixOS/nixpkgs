@@ -21,7 +21,7 @@
   pkg-config,
   glibcLocalesUtf8,
   boehmgc,
-  libghostty-vt,
+  libghostty-vt-0_1,
   zstd,
   llvmPackages,
   nixd,
@@ -109,7 +109,7 @@ buildRustPackage {
     openssl
     sqlite
     dbus
-    libghostty-vt
+    libghostty-vt-0_1
     llvmPackages.clang-unwrapped
     nix_components.nix-expr-c
     nix_components.nix-store-c

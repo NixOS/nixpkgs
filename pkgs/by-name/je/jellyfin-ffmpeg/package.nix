@@ -1,6 +1,7 @@
 {
   ffmpeg_8-full,
   fetchFromGitHub,
+  fetchurl,
   lib,
 }:
 
@@ -29,6 +30,15 @@ in
 }).overrideAttrs
   (old: {
     pname = "jellyfin-ffmpeg";
+
+    patches = (old.patches or [ ]) ++ [
+      # Backport jellyfin/jellyfin-ffmpeg#806 (merged, not yet released): keep the display matrix
+      # (rotation) through the filter graph with -noautorotate. Remove on the next version bump.
+      (fetchurl {
+        url = "https://github.com/jellyfin/jellyfin-ffmpeg/raw/64bf9db0fcc51454f129eb6f8d817ad43f476695/debian/patches/0107-backport-fixes-to-preserve-display-matrix-in-filter-graph.patch";
+        hash = "sha256-NbCjHoLk2r39+Gg/z3xQoqrsKaCpe8Wpc60kuDIR/1g=";
+      })
+    ];
 
     configureFlags = old.configureFlags ++ [
       "--extra-version=Jellyfin"

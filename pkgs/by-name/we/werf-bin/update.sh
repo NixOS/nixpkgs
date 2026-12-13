@@ -6,11 +6,15 @@ set -xeuo pipefail
 basedir="$(dirname "$0")/../../../.."
 
 latest_version="$(
-  gh release --repo 'werf/werf' list \
+  gh release list \
+    --repo 'werf/werf' \
     --exclude-pre-releases \
-    --limit 1 \
+    --limit 100 \
     --json tagName \
-    --jq '.[].tagName | ltrimstr("v")'
+    --jq '.[].tagName' |
+    grep -E '^v3\.[0-9]+\.[0-9]+$' |
+    head -n 1 |
+    sed 's/^v//'
 )"
 current_version="$(
   nix-instantiate \

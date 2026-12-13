@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "mpls";
-  version = "0.23.0";
+  version = "0.24.1";
 
   src = fetchFromGitHub {
     owner = "mhersson";
     repo = "mpls";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3rXBQ1gvN2gesoFoQf0n/bnNG3/b94Y/jeTZDiXL+h4=";
+    hash = "sha256-pFz0vncSrrjnl0L9UXfd0gMAvqMICPytzPPpCQBz+tA=";
   };
 
-  vendorHash = "sha256-NGcl9KgdUPwWotAhRNlULF+RQXgQ2mdFctZLfGTiRkQ=";
+  vendorHash = "sha256-VOCs9FVVQIv9ukINFBZ3GYpOwFOpbzOAdP1a/g7Vj+U=";
 
   ldflags = [
     "-s"

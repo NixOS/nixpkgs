@@ -12,6 +12,8 @@
   gtksourceview5,
   glib-networking,
   libadwaita,
+  libglycin-gtk4,
+  glycin-loaders,
 
   # Optional dependencies
   enableJingle ? true,
@@ -42,13 +44,13 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gajim";
-  version = "2.7.0";
+  version = "2.8.0";
 
   src = fetchFromGitLab {
     owner = "gajim";
     repo = "gajim";
     tag = finalAttrs.version;
-    hash = "sha256-85ilpq/PMdrXjNdWUTxrdrfcRPdsh8ir5iNbRVgE0xM=";
+    hash = "sha256-ktH7poY89vpXaZiKPqzcSwWweu/YHroc51ZvaB1CBOI=";
   };
 
   pyproject = true;
@@ -58,6 +60,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     adwaita-icon-theme
     gtksourceview5
     glib-networking
+    libglycin-gtk4
+    glycin-loaders # includes HEIF support
     gstreamer
     gst-plugins-base
   ]
@@ -98,7 +102,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     with python3.pkgs;
     [
       css-parser
-      emoji
       httpx2
       keyring
       nbxmpp
@@ -119,6 +122,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   nativeCheckInputs = [
     python3.pkgs.pytestCheckHook
   ];
+
+  preCheck = ''
+    export XDG_DATA_DIRS=${glycin-loaders}/share:$XDG_DATA_DIRS
+  '';
 
   # necessary for wrapGAppsHook3
   strictDeps = false;

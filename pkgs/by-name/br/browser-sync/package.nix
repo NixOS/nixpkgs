@@ -1,6 +1,5 @@
 {
   lib,
-  nodejs_22,
   buildNpmPackage,
   fetchFromGitHub,
 }:
@@ -21,8 +20,6 @@ buildNpmPackage (finalAttrs: {
   '';
 
   sourceRoot = "source/packages/browser-sync";
-
-  nodejs = nodejs_22;
 
   npmDepsHash = "sha256-32IgL7kXCW1KwQhrb402Rqse5+ggo9K/fhxcp8pbwRc=";
 

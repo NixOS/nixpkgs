@@ -13,14 +13,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mouser";
-  version = "3.7.3";
+  version = "3.7.4";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "TomBadash";
     repo = "Mouser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eAbaT9Q/dwmd++CXLjnWso8s7FGYKvbm+ja9MmRGq7A=";
+    hash = "sha256-3ZbUYzqBHMvS4+2RvwRH4RqHKucwKLP2f954WaZAYGc=";
   };
 
   nativeBuildInputs = [

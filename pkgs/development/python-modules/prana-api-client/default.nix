@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prana-api-client";
-  version = "0.12.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "prana_api_client";
     inherit (finalAttrs) version;
-    hash = "sha256-woERY0H9s8P6z375axzPz2k5VWb0xRJtWcAuWtLFtJU=";
+    hash = "sha256-1tX8A628DhlSga66+Dhx0TGRLq4tHWl7Uolp8IxaLbM=";
   };
 
   build-system = [ setuptools ];

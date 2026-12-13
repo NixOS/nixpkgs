@@ -19,9 +19,7 @@
 }:
 
 let
-  libPath = lib.makeLibraryPath [
-    zlib # libz.so.1
-  ];
+  zlibPath = "${lib.getLib zlib}/lib";
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -64,14 +62,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
       {
         CC = stdenv.cc;
         patchelf = patchelf;
-        libPath = "${libPath}";
+        inherit zlibPath;
       }
       ''
         export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
         substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
           --subst-var patchelf \
           --subst-var dynamicLinker \
-          --subst-var libPath
+          --subst-var zlibPath
       ''
     )
   ];
@@ -110,7 +108,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     done
     popd
 
-    wrapProgram $out/bin/rustup --prefix "LD_LIBRARY_PATH" : "${libPath}"
+    wrapProgram $out/bin/rustup --prefix "LD_LIBRARY_PATH" : "${zlibPath}"
 
     # tries to create .rustup
     mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}

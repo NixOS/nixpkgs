@@ -46,7 +46,7 @@ buildFHSEnv {
       e2fsprogs.out
       keyutils.lib
       numactl.out
-      libz
+      zlib
 
       # Undocumented dependencies discovered from testing
       gtk3

@@ -9,13 +9,13 @@
 
 buildGoModule rec {
   pname = "hubble";
-  version = "1.20.4";
+  version = "1.20.5";
 
   src = fetchFromGitHub {
     owner = "cilium";
     repo = "hubble";
     tag = "v${version}";
-    hash = "sha256-ul/WDnRXEThepFXqxtxQVYDD2T1XcYmi+Rk8kQhqE40=";
+    hash = "sha256-CshG6b6tRTnMRyt+MbNv/aOTucCcdog57UhFAJ2LRhA=";
   };
 
   nativeBuildInputs = [

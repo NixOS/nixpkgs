@@ -3,7 +3,7 @@
   fetchurl,
   lib,
   makeWrapper,
-  electron,
+  electron_43, # TODO: remove when electron 43 is eol; check whether nixos/nixpkgs#594743 regresses
   makeDesktopItem,
   imagemagick,
   asar,
@@ -100,7 +100,7 @@ let
         --replace-fail "supportFetchAPI: true," "supportFetchAPI: true, corsEnabled: true,"
       asar pack app-src resources/app.asar
 
-      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+      makeWrapper ${electron_43}/bin/electron $out/bin/obsidian \
         --add-flags $out/share/obsidian/app.asar \
         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-wayland-ime=true --wayland-text-input-version=3}}" \
         --add-flags ${lib.escapeShellArg commandLineArgs}

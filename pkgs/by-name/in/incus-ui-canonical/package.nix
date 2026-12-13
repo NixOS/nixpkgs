@@ -20,14 +20,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "incus-ui-canonical";
-  version = "0.23.1.0";
+  version = "0.23.1.2";
 
   src = fetchFromGitHub {
     owner = "zabbly";
     repo = "incus-ui-canonical";
     # only use tags prefixed by incus- they are the tested fork versions
     tag = "incus-${finalAttrs.version}";
-    hash = "sha256-/2Xr3LehD6btk73LRzjeLE5UWvh6fUhC7WRJWkqcu7E=";
+    hash = "sha256-fcKgsunYytjVEpwrS1twzLDfvuzpVKqc7CU3qS9ZKAc=";
   };
 
   offlineCache = fetchYarnDeps {

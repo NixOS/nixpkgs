@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "drawy";
-  version = "1.0.2";
+  version = "1.1.0";
 
   src = fetchFromGitLab {
     domain = "invent.kde.org";
     owner = "graphics";
     repo = "drawy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lFI4q5/RKA49rcI2iSJuwYfShgOjM+EAfXM+5ZSG8SA=";
+    hash = "sha256-7eINJjzG7tQGfoUpDsNbhoLexpj5lL6e/qeEhkeMW2g=";
   };
 
   __structuredAttrs = true;

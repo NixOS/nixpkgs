@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyrate-limiter";
-  version = "4.5.1";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vutran1710";
     repo = "PyrateLimiter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IpiRocGjVAPsoNUcpRYqFKm1amtp9ysH1V846a0/nLk=";
+    hash = "sha256-QMPa8voqdf41nNMFd3FJv1E+AD3cuvsGHzYtcBKu6Zc=";
   };
 
   build-system = [

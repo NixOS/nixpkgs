@@ -11,7 +11,7 @@
 buildNpmPackage rec {
   pname = "clever-tools";
 
-  version = "5.4.0";
+  version = "5.6.0";
 
   nodejs = nodejs_24;
 
@@ -19,10 +19,10 @@ buildNpmPackage rec {
     owner = "CleverCloud";
     repo = "clever-tools";
     rev = version;
-    hash = "sha256-93BScrdRxatkWTRmpGA/QHjmTKnlmE2UCnavusNZZtE=";
+    hash = "sha256-JMoGhH+0Ozi0Y/I2IS6P506pVFbRmx9XFtpQDJmSozU=";
   };
 
-  npmDepsHash = "sha256-Q5TnewYIJ2ncRJuyjsuJ/FI64ls+/c+PkeIok3P2mCE=";
+  npmDepsHash = "sha256-XsvEcXnV8ErMWizKlObAtbNfcJ/XGra9U0tU3qisF28=";
 
   nativeBuildInputs = [
     installShellFiles

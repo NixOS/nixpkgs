@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "attn-gym";
-  version = "0.0.20";
+  version = "0.0.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meta-pytorch";
     repo = "attention-gym";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ftytGXYmSf2iPYWw7towfVk8vEJm5W3xVy3vG5oSSV8=";
+    hash = "sha256-0HWi0x/Haf82n6QYpMVjAOYI2KoVIzSRE3FOc3nihpw=";
   };
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;

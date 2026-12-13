@@ -7,7 +7,7 @@
   pkg-config,
   rustPlatform,
   libgit2,
-  libz,
+  zlib,
   sqlite,
   stdenv,
   versionCheckHook,
@@ -28,17 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-5uygCOzPNqHjKJfq2LFTfaRT/N++/AY/PwlBJ8j8QwM=";
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    LIBZ_SYS_STATIC = 0;
-  };
-
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
     ncurses
     libgit2
-    libz
+    zlib
     openssl
     sqlite
   ];

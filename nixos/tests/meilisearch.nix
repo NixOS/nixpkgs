@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   listenAddress = "127.0.0.1";
   listenPort = 7700;
@@ -13,8 +13,8 @@ in
 {
   name = "meilisearch";
 
-  nodes.machine =
-    { ... }:
+  containers.machine =
+    { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
         curl

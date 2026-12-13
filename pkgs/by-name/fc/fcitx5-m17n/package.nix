@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-m17n";
-  version = "5.1.8";
+  version = "5.1.9";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = finalAttrs.pname;
     tag = finalAttrs.version;
-    hash = "sha256-jjwgTC1B+9fhvj0nau/pkA4l4gAzSTCSf+a9u5Kq3jA=";
+    hash = "sha256-PtX36x9n1q66jBzUbRve/9eOLmo8Lpp/Rs8U2NzsyjY=";
   };
 
   nativeBuildInputs = [
@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/fcitx/fcitx5-m17n";
     license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [
-      Technical27
       Holiu618
     ];
     platforms = lib.platforms.linux;

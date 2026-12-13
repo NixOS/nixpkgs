@@ -38,13 +38,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dosbox-x";
-  version = "2026.10.01";
+  version = "2026.12.01";
 
   src = fetchFromGitHub {
     owner = "joncampbell123";
     repo = "dosbox-x";
     rev = "dosbox-x-v${finalAttrs.version}";
-    hash = "sha256-HgR6AAhyX++LSDfT5y6Nl/574PFJwLHDTxPDmgBrckU=";
+    hash = "sha256-xM1jCIevYOnl/rjlYjvy/8bsiZtUkKCE27Z01wGpsaQ=";
   };
 
   # sips is unavailable in sandbox, replacing with imagemagick breaks build due to wrong Foundation propagation(?) so don't generate resolution variants
@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
     };
     updateScript = gitUpdater {
       rev-prefix = "dosbox-x-v";
-      ignoredVersions = "-osfree$";
+      allowedVersions = "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$";
     };
   };
 

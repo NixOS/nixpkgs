@@ -9,24 +9,23 @@
   nix-update-script,
   pkg-config,
   wasm-pack,
-  wasm-bindgen-cli_0_2_129,
+  wasm-bindgen-cli_0_2_130,
   aws-lc,
   binaryen,
   lld,
-  openssl,
   rust-jemalloc-sys-unprefixed,
   sqlite,
   zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rauthy";
-  version = "0.37.2";
+  version = "0.38.2";
 
   src = fetchFromGitHub {
     owner = "sebadob";
     repo = "rauthy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PtRj5WJafeZXbYKaUL0QL6FuNL8E+Yw4Rk+efqB8r0w=";
+    hash = "sha256-tLIMasWYufv8k4xCct0I2Gsa+hQZZKrGHfcKqxSITDQ=";
   };
 
   nativeBuildInputs = [
@@ -35,13 +34,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
     pkg-config
-    wasm-bindgen-cli_0_2_129
+    wasm-bindgen-cli_0_2_130
     wasm-pack
   ];
 
   buildInputs = [
     aws-lc
-    openssl
     rust-jemalloc-sys-unprefixed
     sqlite
     zstd
@@ -51,10 +49,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/frontend";
-    hash = "sha256-JXToq/nJQx7X0MzvzbNmuOYQFEFN2Ry2xQKSQwTwYWg=";
+    hash = "sha256-WbZRLzf/Z53dY9BlY4GMLF+O5KNPQsf34XVlxZOEQ1Q=";
   };
 
-  cargoHash = "sha256-Mk5Z/X/fdsT4Wyyb83zMiT5/WXIUOcpXPwdVPB3VMt8=";
+  cargoHash = "sha256-kGvofa7AW7dM2yEr5j62U71wVINkMjsyhpIwhjFbVZ8=";
 
   # Fetch the FIDO MDS blob from archive.org as it's otherwise unversioned and heavily ratelimited.
   fidoMdsBlob = fetchurl {

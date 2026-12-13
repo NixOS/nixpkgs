@@ -235,6 +235,11 @@ lib.mapAttrs mkLicense (
       fullName = "BSD 3-Clause Clear License";
     };
 
+    bsd3Flex = {
+      spdxId = "BSD-3-Clause-flex";
+      fullName = "BSD 3-Clause Flex variant";
+    };
+
     bsd3Lbnl = {
       spdxId = "BSD-3-Clause-LBNL";
       fullName = "Lawrence Berkeley National Labs BSD variant license";
@@ -652,6 +657,11 @@ lib.mapAttrs mkLicense (
       spdxId = "FDK-AAC";
     };
 
+    fraunhofer-fdk-mpeg-h = {
+      fullName = "Fraunhofer FDK MPEG-H Software";
+      spdxId = "FDK-MPEG-H";
+    };
+
     free = {
       fullName = "Unspecified free software license";
     };
@@ -983,6 +993,11 @@ lib.mapAttrs mkLicense (
     lgpl21Plus = {
       spdxId = "LGPL-2.1-or-later";
       fullName = "GNU Lesser General Public License v2.1 or later";
+    };
+
+    lgpl3LinkingException = {
+      spdxId = "LGPL-3.0-linking-exception";
+      fullName = "LGPL-3.0 Linking Exception";
     };
 
     lgpl3Only = {
@@ -1604,6 +1619,11 @@ lib.mapAttrs mkLicense (
       fullName = "Tomorrow Open Source Technology License 1.0";
     };
 
+    ttyp0 = {
+      spdxId = "TTYP0";
+      fullName = "TTYP0 License";
+    };
+
     ubdlException = {
       spdxId = "UBDL-exception";
       fullName = "Unmodified Binary Distribution exception";
@@ -1729,6 +1749,11 @@ lib.mapAttrs mkLicense (
     w3c-20150513 = {
       spdxId = "W3C-20150513";
       fullName = "W3C Software Notice and Document License (2015-05-13)";
+    };
+
+    w3m = {
+      spdxId = "w3m";
+      fullName = "w3m License";
     };
 
     wadalab = {

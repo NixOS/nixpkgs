@@ -241,6 +241,16 @@ in
       '';
     };
 
+    environment.createUsrBinEnv = mkOption {
+      default = true;
+      type = types.bool;
+      internal = true;
+      description = ''
+        Whether the system manages `/usr/bin/env` at activation.
+        Modules that provide `/usr/bin` themselves set this to `false`.
+      '';
+    };
+
     system.build.installBootLoader = mkOption {
       internal = true;
       default = pkgs.writeShellScript "no-bootloader" ''
@@ -284,7 +294,7 @@ in
       "L+ /nix/var/nix/gcroots/current-system - - - - /run/current-system"
     ];
 
-    system.activationScripts.usrbinenv =
+    system.activationScripts.usrbinenv = lib.optionalString config.environment.createUsrBinEnv (
       if config.environment.usrbinenv != null then
         ''
           mkdir -p /usr/bin
@@ -297,7 +307,8 @@ in
           rm -f /usr/bin/env
           if test -d /usr/bin; then rmdir --ignore-fail-on-non-empty /usr/bin; fi
           if test -d /usr; then rmdir --ignore-fail-on-non-empty /usr; fi
-        '';
+        ''
+    );
 
     system.activationScripts.specialfs = ''
       specialMount() {

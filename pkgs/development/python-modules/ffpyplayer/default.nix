@@ -69,6 +69,6 @@ buildPythonPackage (finalAttrs: {
     description = "A cython implementation of an ffmpeg based player";
     homepage = "https://github.com/matham/ffpyplayer";
     license = lib.licenses.lgpl3Only;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

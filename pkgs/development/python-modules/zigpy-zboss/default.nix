@@ -28,6 +28,7 @@ buildPythonPackage (finalAttrs: {
   patches = [
     # https://github.com/kardia-as/zigpy-zboss/pull/95
     ./zigpy-2.0-support.patch
+    ./zigpy-2.4-support.patch
   ];
 
   build-system = [ setuptools ];

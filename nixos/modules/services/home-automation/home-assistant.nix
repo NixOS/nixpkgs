@@ -855,6 +855,8 @@ in
       optionals (useComponent "homekit") [ 5353 ]
     );
 
+    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
+
     # symlink the configuration to /etc/home-assistant
     environment.etc = mkMerge [
       (mkIf (cfg.config != null && !cfg.configWritable) {

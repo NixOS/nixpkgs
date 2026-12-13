@@ -1,8 +1,14 @@
 {
+    "26.4": {
+        "hash": "sha256-OV3VdSpfMn9jrYWB/ha6cUU5U0KiJtzKpMGmyCBqqyY=",
+        "version": "26.4-58",
+        "url": "https://fill-data.papermc.io/v1/objects/395dd5752a5f327f63ad8581fe16ba7145395342a226dccaa4c1a6c8206aab26/paper-26.4-58.jar",
+        "javaVersion": 25
+    },
     "26.3": {
-        "hash": "sha256-lgH5omoqUqDyyAfPGr9pH5buT7KHh4MTtgHOvCxR6r8=",
-        "version": "26.3-244",
-        "url": "https://fill-data.papermc.io/v1/objects/9601f9a26a2a52a0f2c807cf1abf691f96ee4fb287878313b601cebc2c51eabf/paper-26.3-244.jar",
+        "hash": "sha256-Innk4HEgZ5yIR+7iRWWzdJS4GJt/2fM3Z6N1fy8EE2Q=",
+        "version": "26.3-273",
+        "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
         "javaVersion": 25
     },
     "26.2": {

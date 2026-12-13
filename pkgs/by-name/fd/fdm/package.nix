@@ -8,6 +8,7 @@
   zlib,
   flex,
   bison,
+  gawk,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,13 +22,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Gqpz+N1ELU5jQpPJAG9s8J9UHWOJNhkT+s7+xuQazd0=";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    flex
+    bison
+  ];
   buildInputs = [
     openssl
     tdb
     zlib
-    flex
-    bison
+    gawk # Shebang of fdm-sanitize
   ];
 
   postInstall = ''

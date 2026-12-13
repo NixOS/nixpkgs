@@ -5,11 +5,15 @@
   cmake,
   obs-studio,
   qt6,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-media-controls";
   version = "0.5.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "exeldro";
@@ -32,15 +36,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
-  postInstall = ''
-    rm -rf $out/obs-plugins $out/data
-  '';
+  cmakeFlags = [
+    (lib.cmakeBool "LINUX_PORTABLE" false)
+  ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Plugin for OBS Studio to add a Media Controls dock";
     homepage = "https://github.com/exeldro/obs-media-controls";
-    maintainers = with lib.maintainers; [ flexiondotorg ];
+    maintainers = with lib.maintainers; [
+      flexiondotorg
+      mistyttm
+    ];
     license = lib.licenses.gpl2Only;
-    platforms = lib.platforms.linux;
+    inherit (obs-studio.meta) platforms;
   };
 })

@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pshs";
-  version = "0.4.4";
+  version = "0.4.5";
 
   src = fetchFromGitHub {
     owner = "gentoo";
     repo = "pshs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-yxcBKDJF+/OHLQtT7LGhdwnllS+WRuMJ6apeG4Jxoss=";
+    hash = "sha256-T2SmFoK7o86q8l8BfWL8rQpw4QkSOJmEsftpRUj2BV4=";
   };
 
   nativeBuildInputs = [

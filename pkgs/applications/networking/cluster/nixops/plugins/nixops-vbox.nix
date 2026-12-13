@@ -8,7 +8,7 @@
 }:
 
 buildPythonPackage {
-  pname = "nixops-vbox";
+  pname = "nixopsvbox";
   version = "1.0.0-unstable-2023-08-10";
   pyproject = true;
 

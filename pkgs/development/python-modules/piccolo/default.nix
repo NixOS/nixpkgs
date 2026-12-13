@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "piccolo";
-  version = "1.39.0";
+  version = "1.40.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "piccolo-orm";
     repo = "piccolo";
     tag = finalAttrs.version;
-    hash = "sha256-uF/OyJCFdVcC8GEaEq4cYRfU3tMAg5P3XioVakjLaIA=";
+    hash = "sha256-Vl6Te+heG2gvJztul6idrsSxeIjWl+R6Zk0xlYMMfSs=";
   };
 
   build-system = [ setuptools ];

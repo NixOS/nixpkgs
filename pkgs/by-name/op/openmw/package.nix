@@ -15,6 +15,7 @@
   lua5_2_compat,
   luajit,
   lz4,
+  makeWrapper,
   mygui,
   openal,
   openscenegraph,
@@ -89,10 +90,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     sed '1i#include <memory>' -i components/myguiplatform/myguidatamanager.cpp # gcc12
+
+    # components/misc/scalableicon.cpp uses QtSvg
+    substituteInPlace components/CMakeLists.txt \
+      --replace-fail 'target_link_libraries(components_qt components Qt::Widgets Qt::Core)' \
+        'target_link_libraries(components_qt components Qt::Widgets Qt::Core Qt::Svg)'
   ''
   # Don't fix Darwin app bundle
   + lib.optionalString isDarwin ''
     sed -i '/fixup_bundle/d' CMakeLists.txt
+
+    # Qt only finds plugin CMake packages in qtbase's prefix
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'get_property(QT_QSVG_PLUGIN_PATH' \
+        'find_package(Qt6QSvgPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        find_package(Qt6QSvgIconPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        get_property(QT_QSVG_PLUGIN_PATH'
   '';
 
   nativeBuildInputs = [
@@ -101,7 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (with qt6Packages; [
     wrapQtAppsHook
-  ]);
+  ])
+  ++ lib.optionals isDarwin [ makeWrapper ];
 
   # If not set, OSG plugin .so files become shell scripts on Darwin.
   dontWrapQtApps = isDarwin;
@@ -123,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ (with qt6Packages; [
     qttools
   ])
+  ++ lib.optionals isDarwin [ qt6Packages.qtsvg ]
   ++ (with finalAttrs; [
     bullet'
     osg'
@@ -134,6 +149,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "OPENMW_USE_SYSTEM_RECASTNAVIGATION" true)
     (lib.cmakeBool "OPENMW_OSX_DEPLOYMENT" isDarwin)
   ];
+
+  postInstall = lib.optionalString isDarwin ''
+    mkdir -p $out/Applications $out/bin
+    mv $out/OpenMW.app $out/OpenMW-CS.app $out/Applications/
+    for exe in $out/Applications/OpenMW.app/Contents/MacOS/*; do
+      makeWrapper "$exe" "$out/bin/$(basename "$exe")"
+    done
+    makeWrapper $out/Applications/OpenMW-CS.app/Contents/MacOS/OpenMW-CS $out/bin/openmw-cs
+  '';
 
   env.LANG = "C.UTF-8";
 
@@ -152,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       marius851000
       sigmasquadron
+      iedame
     ];
     platforms = with lib.platforms; linux ++ darwin ++ windows;
     # Nixpkgs' NT infrastructure is currently incapable of building this.

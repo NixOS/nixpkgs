@@ -14,16 +14,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tauri";
-  version = "2.12.4";
+  version = "2.13.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tauri-apps";
     repo = "tauri";
     tag = "tauri-cli-v${finalAttrs.version}";
-    hash = "sha256-vTx/viT/F7Bux3jMxM/Y2uJ8RQ6orODScGCcvgpXhrU=";
+    hash = "sha256-OgAh85bNkWsMDNT6beI7Ko7htviKl8BjucYrot83kqQ=";
   };
 
-  cargoHash = "sha256-v0ZlUfgkWSOmiFhz5xjazcTU2yt3g/J4tAwsKTzwRj0=";
+  cargoHash = "sha256-4B9Z9TrhONuFwPKVOAk3irb9sE0J5mJ6lpFrHTxucq8=";
 
   __darwinAllowLocalNetworking = true;
 
@@ -49,6 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [
     ./skip-icon-macos.patch
+    # Linux bundles would download a prebuilt asset:// GStreamer plugin; apps get
+    # nixpkgs' build of it through the hook's wrapper instead.
+    ./skip-gst-plugin-download.patch
   ];
 
   cargoBuildFlags = [

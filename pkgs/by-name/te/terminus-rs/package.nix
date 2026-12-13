@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "terminus-rs";
-  version = "3.8.0";
+  version = "3.10.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "gbiagomba";
     repo = "Terminus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i0hIZUV4EryduZvs56fu1pQDs8QIy5s1zBOF1m/gmwk=";
+    hash = "sha256-CtK47sRe1txik/08r7bpSuaEDNyUcrQFCOdO9wB0iIE=";
   };
 
-  cargoHash = "sha256-bru1S9hzdrQ2XqFvBIbDMEQ6778ZmWlOrfLIdvyJWYw=";
+  cargoHash = "sha256-hBDIfTbF2VZaoyiImALL7r78i+HmEfW3Y4S29k66KLE=";
 
   nativeBuildInputs = [ pkg-config ];
 

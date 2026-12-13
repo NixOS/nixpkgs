@@ -16,7 +16,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "runelite";
-  version = "2.8.0";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "runelite";
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     # native/{dropt,sajson} for the macOS launcher
     fetchSubmodules = true;
-    hash = "sha256-obT2/n8RFz2TK0GHv4eD+VUann1Xa+JaHgYTtw1Gn4I=";
+    hash = "sha256-A56iTA8SUUv5y8TtHWbhfmApZaS/ZlhHN5eoDAmd0NM=";
   };
 
   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 native/build/src/RuneLite $app/MacOS/RuneLite
     cp build/filtered-resources/Info.plist $app
     cp build/libs/RuneLite.jar $app/Resources
-    cp packr/macos-aarch64-config.json $app/Resources/config.json
+    cp native/config.json $app/Resources/config.json
     cp osx/runelite.icns $app/Resources/icons.icns
     ln -s ${jre.home} $app/Resources/jre
 

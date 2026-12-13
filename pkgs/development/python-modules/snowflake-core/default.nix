@@ -1,35 +1,46 @@
 {
   lib,
   buildPythonPackage,
+  fetchPypi,
+
+  # build-system
+  hatchling,
+
+  # dependencies
+  certifi,
+  packaging,
   pydantic,
   python-dateutil,
   requests,
   snowflake-connector-python,
   pyyaml,
+  typing-extensions,
   urllib3,
-  fetchPypi,
-  hatchling,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "snowflake-core";
   version = "1.15.0";
   pyproject = true;
 
+  # Legacy package, not available on github, and is used by snowflake-core
   src = fetchPypi {
     pname = "snowflake_core";
-    inherit version;
+    inherit (finalAttrs) version;
     hash = "sha256-0YGCOnhyfuexSWRhcS+fDD9kNluVr1SOmBBPIKF9lpg=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
+    certifi
+    packaging
     pydantic
     python-dateutil
     pyyaml
     requests
     snowflake-connector-python
+    typing-extensions
     urllib3
   ];
 
@@ -53,4 +64,4 @@ buildPythonPackage rec {
       vtimofeenko
     ];
   };
-}
+})

@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lxst";
-  version = "0.6.0";
+  version = "0.6.1";
   format = "wheel";
 
   src = fetchPypi {
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
     format = "wheel";
     dist = "py3";
     python = "py3";
-    hash = "sha256-xFi010YXSbAE3gKCGVO31ngqZcHEgelaNiGXaM0uoAQ=";
+    hash = "sha256-gkq/uVqO04rfnrgc8Z+LMg7Og3aZLMFSj7Mecsh5iZg=";
   };
 
   # We can't use a postPatch here to do the substitution because the wheel is
@@ -52,9 +52,7 @@ buildPythonPackage (finalAttrs: {
     description = "Simple and flexible real-time streaming format and delivery protocol for Reticulum";
     homepage = "https://github.com/markqvist/LXST";
     license = lib.licenses.reticulum;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     mainProgram = "rnphone";
   };
 })

@@ -2,6 +2,7 @@
 
 {
   name = "prometheus-alertmanager";
+  meta.maintainers = [ pkgs.lib.maintainers.zowoq ];
 
   nodes = {
     prometheus =

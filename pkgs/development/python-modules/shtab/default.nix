@@ -12,6 +12,8 @@
   bashInteractive,
   fish,
   zsh,
+  shtab,
+  enableAllTests ? false,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -34,10 +36,12 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     bashInteractive
-    fish
     pytestCheckHook
     pytest-cov-stub
     versionCheckHook
+  ]
+  ++ lib.optionals enableAllTests [
+    fish
     zsh
   ];
 
@@ -50,12 +54,15 @@ buildPythonPackage (finalAttrs: {
         --zsh <("$out/bin/shtab" --print-own-completion zsh)
   '';
 
+  # Keep fish and zsh out of our closure to avoid making them mass rebuilds.
+  passthru.tests.full = shtab.override { enableAllTests = true; };
+
   meta = {
     description = "Automagic shell tab completion for Python CLI applications";
     mainProgram = "shtab";
     homepage = "https://tqdm.github.io/shtab/";
     changelog = "https://github.com/tqdm/shtab/releases/tag/${finalAttrs.src.tag}";
-    license = lib.licenses.asl20;
+    license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ fab ];
   };
 })

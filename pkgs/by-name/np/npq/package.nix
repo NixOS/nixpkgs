@@ -9,13 +9,13 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "npq";
-  version = "3.19.6";
+  version = "3.27.7";
 
   src = fetchFromGitHub {
     owner = "lirantal";
     repo = "npq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UCxo43RAJNH/60gDX99BPSCchvTb2wAJNcMXbQkROII=";
+    hash = "sha256-nSeoX8aYSLzAvx8ud6xSPizGA1+fica+VSgRumonnnU=";
   };
 
   topPackagesFile = fetchurl {
@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
 
   stdenv = stdenvNoCC;
 
-  npmDepsHash = "sha256-vSj1aGxFL9l14eiJN1j8RvkMOpb+6KflhAX0BZ1znuw=";
+  npmDepsHash = "sha256-E1yzroB8/oHyu/hSJPclujiuEimjKd+ku/RQvwl67L8=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

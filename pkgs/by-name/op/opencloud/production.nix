@@ -1,9 +1,9 @@
 import ./generic.nix {
-  version = "7.2.5";
+  version = "7.2.6";
   production = true;
-  hash = "sha256-52Zhe+dXxzOxJxIzlf1vULFFeGOl7KyybKdQwljQQvs=";
-  webVersion = "7.1.6";
-  webHash = "sha256-RFStrBPro9+lAPDrCp7bcyBbEk3GZBuNtuwmq63aJuw=";
+  hash = "sha256-2Y0+v4tFKjpiixv+LP7mhskZ9XP44s3k/shsfvk3fLc=";
+  webVersion = "7.1.7";
+  webHash = "sha256-GrsurGxOuw5XspqzSF2oexFi3pgemMEGIcpXoCap2no=";
   webPnpmDepsHash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
   idpWebPnpmDepsHash = "sha256-pQ01vBvC29B5oxDWtt7anI5QtFbvQFFBVamQtA2WTNo=";
   nixUpdateExtraArgs = [

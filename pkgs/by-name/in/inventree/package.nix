@@ -92,6 +92,15 @@ python3Packages.buildPythonApplication rec {
     })
   ];
 
+  # django-fsm-2 4.3.0 dropped the `transition` argument from `State.get_state()`
+  # https://github.com/django-commons/django-fsm-2/pull/136
+  postPatch = ''
+    substituteInPlace src/backend/InvenTree/generic/states/transition.py \
+      --replace-fail \
+        "def get_state(self, model, transition, result," \
+        "def get_state(self, model, result,"
+  '';
+
   dependencies =
     with python3Packages;
     [

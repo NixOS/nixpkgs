@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "biblatex-check";
-  version = "1.0.2";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "Pezmc";
     repo = "BibLatex-Check";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8oHX56+kRWWl8t22DqLAFinjPngRMo3vXxXuVXBwutM=";
+    sha256 = "sha256-JBrmJHkCU20oE5+ifmE0OGqroisiDyHuzAL83MM1bMQ=";
   };
 
   buildInputs = [ python3 ];

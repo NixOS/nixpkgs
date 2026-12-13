@@ -44,7 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Library for graphically rendering internationalized and tagged text in SDL2 using TrueType fonts";
     license = lib.licenses.lgpl21Plus;
     maintainers = [ ];
-    teams = [ lib.teams.sdl ];
     inherit (SDL2.meta) platforms;
   };
 })

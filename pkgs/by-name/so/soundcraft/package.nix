@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Leave egui_extras: it is a real workspace.dependencies entry.
   postPatch = ''
     sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
     substituteInPlace apps/soundcraft/src/main.rs \
       --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
   '';
@@ -46,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
-  buildInputs = [
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
     libx11
     libxcb
@@ -85,7 +87,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp -r assets/app-icon/hicolor $out/share/icons
   '';
 
-  postFixup = ''
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     patchelf --set-rpath "${
       lib.makeLibraryPath [
         alsa-lib

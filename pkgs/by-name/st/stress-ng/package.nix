@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "stress-ng";
-  version = "0.22.02";
+  version = "0.22.03";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "stress-ng";
     tag = "V${finalAttrs.version}";
-    hash = "sha256-BnVnZuIU9JjcLnv6RBijhvGc7fMAD03fsZZKwORIgMA=";
+    hash = "sha256-PHGJMSphQ7s6jQMnRn2yjYrrnevUVCOficq+w3jWCvA=";
   };
 
   postPatch = ''

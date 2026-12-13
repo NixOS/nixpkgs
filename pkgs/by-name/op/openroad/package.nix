@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   yaml-cpp,
 
   # nativeBuildInputs
@@ -44,7 +43,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openroad";
-  version = "26Q3";
+  version = "26Q4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -54,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "OpenROAD";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-jElAb8mM2lhGwa8wTONfQgs7esL9p1beAReJXAWns9o=";
+    hash = "sha256-6DTXTlgRysxhphUx3TyZvC5p8rZ/XkHxJriLHLD8V20=";
   };
 
   nativeBuildInputs = [
@@ -110,23 +109,18 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
 
-  patches = [
-    # Fix UB in OpenSTA dcalc tests: fake Pin* pointers dereference via
-    # PinIdLess comparator, crashing with GCC 15's hardened vector bounds check.
-    # https://github.com/The-OpenROAD-Project/OpenSTA/pull/346
-    (fetchpatch {
-      url = "https://github.com/gonsolo/OpenSTA/commit/0e40b4f8a1c4b6af7225da31cd88a1d29d8a04a2.patch";
-      hash = "sha256-W9USjqp/hL1s3w3nKVMo/a5aSkeQ4Lp7gqASbZSlo9Y=";
-      stripLen = 1;
-      extraPrefix = "src/sta/";
-    })
-  ];
-
   postPatch = ''
     patchShebangs etc/
     # New in 26Q3: src/web's CMakeLists.txt invokes these scripts directly
     # as build steps (not just at runtime) to embed web/report assets.
     patchShebangs src/web/src/
+
+    # swig 4.5 dropped the Python 2 aliases; map them like swig 4.4 did.
+    sed -i -E \
+      -e 's/\bPyInt_(Check|FromLong)\b/PyLong_\1/g' \
+      -e 's/\bPyString_AsString\b/PyBytes_AsString/g' \
+      -e 's/\bPyString_FromString\b/PyUnicode_FromString/g' \
+      src/odb/src/swig/python/*.i
 
     # Disable CutGTests because it misses core manager implementation
     # and fails under strict Nix linking. Filed as issue #9563.
@@ -183,6 +177,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   checkPhase = ''
     runHook preCheck
+    # New in 26Q4: several gui.*_headless tests start a real QApplication,
+    # which needs a Qt platform plugin even though the sandbox has no display.
+    export QT_QPA_PLATFORM=offscreen
+    export QT_PLUGIN_PATH=${libsForQt5.qtbase}/${libsForQt5.qtbase.qtPluginPrefix}
     make test
     runHook postCheck
   '';

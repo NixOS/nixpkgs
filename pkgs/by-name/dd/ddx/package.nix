@@ -16,7 +16,7 @@ assert !(lapack.isILP64);
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ddx";
-  version = "1.0.2";
+  version = "1.1.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ddsolvation";
     repo = "ddX";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-JPqeDtHhN7bBHbSZ9UFnoBNm+RvmaWptzXBeDvifFl4=";
+    hash = "sha256-8l6qpTJa0FHgPk0QNmRhXJbW0AiSCuqOCik5yyshJvg=";
   };
 
   postPatch = ''

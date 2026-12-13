@@ -32,6 +32,8 @@ let
       file;
 in
 {
+  meta.maintainers = [ lib.maintainers.zowoq ];
+
   options.services.victoriametrics = {
     enable = lib.mkOption {
       type = lib.types.bool;

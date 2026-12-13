@@ -99,7 +99,8 @@
     "GPL-2.0-or-later",
     "LGPL-2.0-or-later",
     "LicenseRef-Qt-Commercial-exception-1.0",
-    "MIT"
+    "MIT",
+    "Qt-Commercial-exception-1.0"
   ],
   "alligator": [
     "BSD-2-Clause",
@@ -129,6 +130,7 @@
     "MIT"
   ],
   "arianna": [
+    "Apache-2.0",
     "BSD-2-Clause",
     "BSD-3-Clause",
     "CC-BY-SA-4.0",
@@ -143,7 +145,8 @@
     "LGPL-3.0-or-later",
     "LicenseRef-KDE-Accepted-GPL",
     "LicenseRef-KDE-Accepted-LGPL",
-    "MIT"
+    "MIT",
+    "OFL-1.1"
   ],
   "ark": [
     "BSD-2-Clause",
@@ -328,7 +331,6 @@
     "LGPL-2.0-or-later"
   ],
   "calligra": [
-    "BSD-2-Clause",
     "BSD-3-Clause",
     "BSL-1.0",
     "CC0-1.0",
@@ -392,8 +394,11 @@
     "CC0-1.0",
     "GPL-2.0-only",
     "GPL-3.0-only",
+    "LGPL-2.1-only",
+    "LGPL-3.0-only",
     "LGPL-3.0-or-later",
-    "LicenseRef-KDE-Accepted-GPL"
+    "LicenseRef-KDE-Accepted-GPL",
+    "LicenseRef-KDE-Accepted-LGPL"
   ],
   "drkonqi": [
     "BSD-2-Clause",
@@ -748,13 +753,6 @@
     "LicenseRef-KDE-Accepted-LGPL",
     "MIT"
   ],
-  "kcalutils": [
-    "BSD-3-Clause",
-    "CC0-1.0",
-    "LGPL-2.0-or-later",
-    "LGPL-2.1-or-later",
-    "MIT"
-  ],
   "kcharselect": [
     "BSD-3-Clause",
     "CC0-1.0",
@@ -832,7 +830,9 @@
     "LicenseRef-KDE-Accepted-LGPL"
   ],
   "kcontacts": [
+    "BSD-2-Clause",
     "BSD-3-Clause",
+    "CC-BY-SA-4.0",
     "CC0-1.0",
     "LGPL-2.0-or-later"
   ],
@@ -915,6 +915,7 @@
   ],
   "kdebugsettings": [
     "BSD-3-Clause",
+    "CC-BY-SA-4.0",
     "CC0-1.0",
     "LGPL-2.0-or-later",
     "MIT"
@@ -992,6 +993,7 @@
     "GPL-2.0-only",
     "GPL-3.0-only",
     "GPL-3.0-or-later",
+    "LGPL-2.1-or-later",
     "LGPL-3.0-only",
     "LGPL-3.0-or-later",
     "LicenseRef-KDE-Accepted-GPL",
@@ -1157,6 +1159,7 @@
     "BSD-2-Clause",
     "BSD-3-Clause",
     "CC-BY-4.0",
+    "CC-BY-SA-4.0",
     "CC0-1.0",
     "FSFAP",
     "GPL-2.0-or-later",
@@ -1346,7 +1349,8 @@
     "LGPL-2.1-only",
     "LGPL-2.1-or-later",
     "LGPL-3.0-only",
-    "LicenseRef-KDE-Accepted-LGPL"
+    "LicenseRef-KDE-Accepted-LGPL",
+    "MIT"
   ],
   "kimagemapeditor": [
     "CC0-1.0"
@@ -1715,6 +1719,7 @@
     "CC-BY-SA-4.0",
     "CC0-1.0",
     "GPL-3.0-or-later",
+    "LGPL-2.0-or-later",
     "LGPL-3.0-or-later"
   ],
   "konqueror": [
@@ -1904,6 +1909,7 @@
     "MIT"
   ],
   "krdc": [
+    "BSD-2-Clause",
     "BSD-3-Clause",
     "CC0-1.0",
     "GPL-2.0-or-later",
@@ -2064,7 +2070,10 @@
   ],
   "kteatime": [
     "CC0-1.0",
-    "GPL-2.0-or-later"
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-3.0-only",
+    "LicenseRef-KDE-Accepted-GPL"
   ],
   "ktexteditor": [
     "BSD-2-Clause",
@@ -2191,6 +2200,7 @@
   ],
   "kwave": [
     "BSD-2-Clause",
+    "BSD-3-Clause",
     "CC0-1.0",
     "GPL-2.0-or-later"
   ],

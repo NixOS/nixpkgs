@@ -1,9 +1,4 @@
-{
-  mkKdeDerivation,
-  kcalutils,
-}:
+{ mkKdeDerivation }:
 mkKdeDerivation {
   pname = "ktnef";
-
-  extraBuildInputs = [ kcalutils ];
 }

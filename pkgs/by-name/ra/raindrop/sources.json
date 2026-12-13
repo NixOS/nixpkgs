@@ -1,9 +1,9 @@
 {
-  "version": "5.7.9",
-  "desktopRev": "v5.7.9",
-  "desktopHash": "sha256-l80wujoB+tTDg6sE13ilnu/RQxHqqwPDukO+nIfznec=",
+  "version": "5.8.7",
+  "desktopRev": "v5.8.7",
+  "desktopHash": "sha256-wUhHFA5dY3YyDxRW9+eqv3G3+8s5bCqtw4JzOIgGXeY=",
   "desktopNpmHash": "sha256-+m9Fvt3NCvf0DBe/79sPWOgiewfZC4XOV4O7p76uSy8=",
-  "webappRev": "c062e549efc885beaf630e433102f6a2cbbee6b0",
-  "webappHash": "sha256-PrxE2RL+1nEcLPxe5uRHpibokFxzRH+gZqpkw9imeaY=",
-  "webappNpmHash": "sha256-UP3E6ZXRSGJlP+j7qidf2jRSQ3v07ymMhJHm+FvGjQA="
+  "webappRev": "54c7ea43f21c27ac80bbcabbdfee6b2549c4fe24",
+  "webappHash": "sha256-YsjmyVPnnBlp3px2bztZAtjW3YHoa0ZMXowNmdfZ/Cc=",
+  "webappNpmHash": "sha256-NVyrCX3F2t4IWru3QHEiGGqW5isHSK6h6tEdY7+qnw8="
 }

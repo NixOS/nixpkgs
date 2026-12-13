@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "pcsx-rearmed";
-  version = "0-unstable-2026-10-29";
+  version = "0-unstable-2026-12-07";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "pcsx_rearmed";
-    rev = "7b0e8f8fadfbce3d170d195b9d9eecaabfa08c8e";
-    hash = "sha256-unFJ9NjwOT6I4R2htnKIEkIV4HtdCoYtuj5te806D4Y=";
+    rev = "739260736b4d6ab22921ffd2391762476199c434";
+    hash = "sha256-DpFhtBsfxxvp8DG5cWqiEeETJbiYOqXJ9ehP/FFj0Cg=";
   };
 
   dontConfigure = true;

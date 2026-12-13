@@ -31,19 +31,22 @@ let
   httplib-src = fetchFromGitHub {
     owner = "yhirose";
     repo = "cpp-httplib";
-    rev = "v0.13.3";
+    tag = "v0.13.3";
     hash = "sha256-ESaH0+n7ycpOKM+Mnv/UgT16UEx86eFMQDHB3RVmgBw=";
   };
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "advanced-scene-switcher";
-  version = "1.36.1";
+  version = "1.37.2";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "WarmUpTill";
     repo = "SceneSwitcher";
-    rev = version;
-    hash = "sha256-padrHEGUtgXV0ee5mgIHSLHjh+6npL/vZAEJ8nARML0=";
+    tag = finalAttrs.version;
+    hash = "sha256-7WEQOFTuaf9TgAzArQ226AZFfVexodn+wmOF7UwvBoU=";
   };
 
   nativeBuildInputs = [
@@ -87,11 +90,15 @@ stdenv.mkDerivation rec {
   env.NIX_CFLAGS_COMPILE = "-Wno-error=stringop-overflow -Wno-error=deprecated-declarations";
 
   passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Automated scene switcher for OBS Studio";
     homepage = "https://github.com/WarmUpTill/SceneSwitcher";
     license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [
+      patrickdag
+      mistyttm
+    ];
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ patrickdag ];
   };
-}
+})

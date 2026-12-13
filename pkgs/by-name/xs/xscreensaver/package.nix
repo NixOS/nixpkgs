@@ -37,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "xscreensaver";
   version = "6.15";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
     hash = "sha256-0uaH5WJj+/2Pyh+5zHyTMf1PCWq1fT90glZf4BLDYtM=";
@@ -100,6 +103,8 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-app-defaults=${placeholder "out"}/share/xscreensaver/app-defaults"
   ];
+
+  enableParallelBuilding = true;
 
   # "marbling" has NEON code that mixes signed and unsigned vector types
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch "-flax-vector-conversions";

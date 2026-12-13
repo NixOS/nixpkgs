@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "peazip";
-  version = "11.4.0";
+  version = "11.5.0";
 
   src = fetchFromGitHub {
     owner = "peazip";
     repo = "peazip";
     rev = finalAttrs.version;
-    hash = "sha256-PC5dD+/f598911FgxlftXH7FLpYaI0sjuQYpIyneYHs=";
+    hash = "sha256-00zHZWYVP2j9QP8xGtwMmuKRCjscxeTjjF4RSWyBfic=";
   };
   sourceRoot = "${finalAttrs.src.name}/peazip-sources";
 
