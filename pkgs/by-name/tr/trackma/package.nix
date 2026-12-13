@@ -86,8 +86,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   dontWrapGApps = true;
 
   preFixup =
-    lib.optional withQT "wrapQtApp $out/bin/trackma-qt"
-    ++ lib.optional withGTK "wrapGApp $out/bin/trackma-gtk";
+    lib.optionalString withQT ''
+      wrapQtApp $out/bin/trackma-qt
+    ''
+    + lib.optionalString withGTK ''
+      wrapGApp $out/bin/trackma-gtk
+    '';
 
   desktopItems =
     lib.optional withQT (
