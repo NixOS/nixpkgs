@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "python-pkcs11";
-  version = "0.9.4";
+  version = "0.10.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyauth";
     repo = "python-pkcs11";
     tag = "v${version}";
-    hash = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
+    hash = "sha256-fv3tkBp7wWLzMIPsRWF/ErUOGzkyVv4wJuUNawl2LwU=";
   };
 
   build-system = [
