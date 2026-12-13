@@ -77,8 +77,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     versionCheckHook
   ];
 
-  doInstallCheck = true;
-
   meta = {
     description = "Agent Package Manager";
     homepage = "https://github.com/microsoft/apm";
