@@ -92,7 +92,11 @@ let
 
       installPhase = ''
         runHook preInstall
+        mkdir -p $out/lib/lv2
         mkdir -p $out/bin
+        cp -r -t $out/lib/lv2 ${
+          builtins.concatStringsSep " " (map (dir: "Pianoteq*/${dir}/*.lv2") archdirs)
+        }
         mv -t $out/bin ${builtins.concatStringsSep " " (map (dir: "Pianoteq*/${dir}/*") archdirs)}
         install -Dm644 ${./pianoteq.svg} $out/share/icons/hicolor/scalable/apps/pianoteq.svg
         for size in 16 22 32 48 64 128 256; do
