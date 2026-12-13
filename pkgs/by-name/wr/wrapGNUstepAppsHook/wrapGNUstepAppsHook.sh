@@ -2,7 +2,10 @@ if [[ -z "${__nix_wrapGNUstepAppsHook-}" ]]; then
     __nix_wrapGNUstepAppsHook=1 # Don't run this hook more than once.
 
     # Inherit arguments given in mkDerivation
-    gnustepWrapperArgs=(${gnustepWrapperArgs-})
+    declare -a _gnustepWrapperArgs=()
+    concatTo _gnustepWrapperArgs gnustepWrapperArgs
+    gnustepWrapperArgs=("${_gnustepWrapperArgs[@]}")
+    unset _gnustepWrapperArgs
 
     # NIX_GNUSTEP_SYSTEM_HEADERS is deliberately missing here: it only matters
     # while compiling and gnustep-base ignores it at run time, so writing it
