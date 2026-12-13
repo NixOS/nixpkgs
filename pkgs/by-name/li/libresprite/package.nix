@@ -7,6 +7,7 @@
   pkg-config,
   ninja,
   gtest,
+  bashNonInteractive,
   curl,
   freetype,
   giflib,
@@ -47,6 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Nix provides libarchive directly via buildInputs.
     ./no-brew.patch
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -73,7 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     libxi
-  ];
+  ]
+  # Shebang of libresprite-thumbnailer
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   cmakeFlags = [
     "-DWITH_DESKTOP_INTEGRATION=ON"
