@@ -22,6 +22,8 @@ buildGoModule rec {
     inherit (nixosTests.prometheus-exporters) fastly;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Prometheus exporter for the Fastly Real-time Analytics API";
     homepage = "https://github.com/fastly/fastly-exporter";
