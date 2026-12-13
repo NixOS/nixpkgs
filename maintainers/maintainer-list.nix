@@ -23746,6 +23746,12 @@
     github = "phorcys420";
     githubId = 57866459;
   };
+  Phosphenius = {
+    name = "Phosphenius";
+    email = "luca.kredel@web.de";
+    github = "Phosphenius";
+    githubId = 5221787;
+  };
   photex = {
     email = "photex@gmail.com";
     github = "photex";
