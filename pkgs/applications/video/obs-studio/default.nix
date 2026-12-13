@@ -360,5 +360,6 @@ stdenv.mkDerivation (finalAttrs: {
       "aarch64-darwin"
     ];
     mainProgram = "obs";
+    teams = [ lib.teams.obs ];
   };
 })
