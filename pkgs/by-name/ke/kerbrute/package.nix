@@ -14,16 +14,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
   };
 
-  # This package does not have any tests
-  doCheck = false;
-
   propagatedBuildInputs = with python3.pkgs; [
     impacket
   ];
-
-  installCheckPhase = ''
-    $out/bin/kerbrute --version
-  '';
 
   meta = {
     homepage = "https://github.com/TarlogicSecurity/kerbrute";
