@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gradle_8,
   makeWrapper,
   jdk,
@@ -29,10 +30,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "revision = git.head().id" "revision = '${finalAttrs.version}'"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     gradle
     makeWrapper
   ];
+
+  # Shebang of mucommander.sh
+  buildInputs = [ bashNonInteractive ];
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
