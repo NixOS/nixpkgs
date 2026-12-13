@@ -3329,6 +3329,11 @@
     github = "bahrom04";
     githubId = 116780481;
   };
+  bailey3039 = {
+    name = "bailey3039";
+    github = "bailey3039";
+    githubId = 133086061;
+  };
   baileylu = {
     name = "Luke Bailey";
     email = "baileylu@tcd.ie";
