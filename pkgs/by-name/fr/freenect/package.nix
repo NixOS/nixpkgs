@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   libusb1,
   pkg-config,
@@ -23,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-PpJGFWrlQ5sK7TJxQNoPujw1MxWRjphvblwOqnF+mSg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     libusb1
     libglut
@@ -30,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libxi
     libxmu
+    bashNonInteractive # Shebang of fakenect
   ];
 
   nativeBuildInputs = [
