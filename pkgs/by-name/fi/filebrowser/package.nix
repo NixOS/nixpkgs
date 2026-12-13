@@ -85,6 +85,8 @@ buildGoModule {
     "-X github.com/filebrowser/filebrowser/v2/version.Version=v${version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     updateScript = nix-update-script {
       extraArgs = [
