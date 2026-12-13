@@ -97,9 +97,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     export PDM_BUILD_SCM_VERSION="${finalAttrs.pdmVersion}"
   '';
 
-  # installCheck tries to build_ext again
-  doInstallCheck = false;
-
   postInstall = ''
     mkdir -p $out/etc/udev/rules.d
     cp $src/config/*.rules $out/etc/udev/rules.d
