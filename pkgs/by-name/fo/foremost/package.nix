@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0d2zxw0ijg8cd3ksgm8cf8jg128zr5x7z779jar90g9f47pm882h";
     url = "https://foremost.sourceforge.net/pkg/foremost-${finalAttrs.version}.tar.gz";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./makefile.patch ];
 
