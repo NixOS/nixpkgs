@@ -21,6 +21,8 @@ buildGoModule {
 
   vendorHash = "sha256-3jWwr4mnd5IkAYMQnpbKvRPt9cSWqXW9pZI8N32IM0c=";
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     gitMinimal
     openssh
