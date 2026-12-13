@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
     ${lib.getExe nix-update} --version=skip --no-src headlamp
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "An easy-to-use and extensible Kubernetes web UI";
     homepage = "https://headlamp.dev";
