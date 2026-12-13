@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    gettext # msgfmt
+  ];
+
   buildInputs = [
     lame
     libvorbis
