@@ -37,13 +37,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rpm";
-  version = "6.1.0";
+  version = "6.1.1";
 
   src = fetchFromGitHub {
     owner = "rpm-software-management";
     repo = "rpm";
     tag = "rpm-${finalAttrs.version}-release";
-    hash = "sha256-+ugPW3dJ2qULYTIkgS1g6MU5otnF26SJe8ltsFrpUiE=";
+    hash = "sha256-hsAqFtR8kxbW5hL4nTsFsVVXf2/Q3vgQyfmSwXT99Yg=";
   };
 
   postPatch = ''
