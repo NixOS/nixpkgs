@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
       --replace /usr/bin/lifecycled $out/bin/lifecycled
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Daemon for responding to AWS AutoScaling Lifecycle Hooks";
     homepage = "https://github.com/buildkite/lifecycled/";
