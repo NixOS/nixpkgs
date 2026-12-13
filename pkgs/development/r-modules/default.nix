@@ -1614,6 +1614,7 @@ let
         libxdmcp
       ];
     gert = [ pkgs.libgit2 ];
+    gesel = [ pkgs.zlib ];
     gfilogisreg = [ pkgs.gmp ];
     ggiraph = [ pkgs.libpng ];
     git2r = [ pkgs.libgit2 ];
