@@ -35,12 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs src/dbus-codegen.py
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # gdbus-codegen
     pkg-config
     python3
-  ]
-  ++ lib.optional systemdSupport systemdLibs;
+  ];
 
   buildInputs = [
     alsa-lib
@@ -52,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     libbsd
     ncurses
   ]
-  ++ lib.optional aacSupport fdk_aac;
+  ++ lib.optional aacSupport fdk_aac
+  ++ lib.optional systemdSupport systemdLibs;
 
   configureFlags = [
     (lib.enableFeature aacSupport "aac")
