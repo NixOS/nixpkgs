@@ -3,6 +3,7 @@
   aws-lc,
   fetchFromGitHub,
   rustPlatform,
+  stdenv,
   nixosTests,
   pkg-config,
   nix-update-script,
@@ -40,6 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Tries to launch a test container
     "--skip=tcp::tests::test_proxy_connection"
     "--skip=protocols::tcp::server::tests::test_proxy_connection"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # QUIC sessions cannot be opened in the Darwin sandbox
+    "--skip=test_integrations::test_tcp_tunnel_webtransport"
+    "--skip=test_integrations::test_udp_tunnel_webtransport"
   ];
 
   passthru = {
