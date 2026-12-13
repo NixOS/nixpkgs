@@ -133,8 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
     !stdenv.hostPlatform.isMusl
     # Test suite tries using `uname` to determine whether certain tests
     # can be executed, so we need to match build and host platform exactly.
-    && (stdenv.hostPlatform == stdenv.buildPlatform);
-  doInstallCheck = !stdenv.hostPlatform.isMusl && (stdenv.hostPlatform == stdenv.buildPlatform);
+    && (stdenv.hostPlatform == stdenv.buildPlatform)
+    # Tries to run things on host /bin/sh, which is not i686, and gets very confused.
+    # This may need to be extended to other targets that do 32-bit-on-64-bit shenanigans.
+    && !stdenv.hostPlatform.isi686;
+  doInstallCheck = finalAttrs.doCheck;
 
   passthru.updateScript = gitUpdater {
     url = "https://sourceware.org/git/elfutils.git";
