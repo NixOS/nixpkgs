@@ -31,8 +31,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     udevCheckHook
   ];
 
-  doInstallCheck = true;
-
   postInstall = ''
     install -Dm0444 -t $out/lib/udev/rules.d/ contrib/udev/99-usbsdmux.rules
   '';
