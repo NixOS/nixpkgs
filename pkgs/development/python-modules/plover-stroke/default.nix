@@ -32,8 +32,6 @@ buildPythonPackage (finalAttrs: {
     pyside6
   ];
 
-  doInstallCheck = true;
-
   nativeInstallCheckInputs = [
     versionCheckHook
     which
