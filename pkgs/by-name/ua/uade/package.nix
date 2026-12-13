@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   gitUpdater,
   bencodetools,
   flac,
@@ -38,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "default='uade123'" "default='$out/bin/uade123'"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -45,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mod2ogg2.sh
     bencodetools
     flac
     lame
