@@ -18,11 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-isHm9fPUjAUUHVk5FxlTQpDFnNAp78JJ60/brBAs1aU=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
-  buildInputs = [
+  nativeBuildInputs = [
     gperf
     perl
+    pkg-config
+  ];
+
+  buildInputs = [
     netsurf-buildsystem
     libparserutils
   ];
