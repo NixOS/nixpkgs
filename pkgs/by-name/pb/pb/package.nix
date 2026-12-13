@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
 
   # Version test has been removed since it requires network access.
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     homepage = "https://github.com/parseablehq/pb";
     changelog = "https://github.com/parseablehq/pb/releases/tag/v${finalAttrs.version}";
