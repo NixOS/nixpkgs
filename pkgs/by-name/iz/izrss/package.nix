@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-PVrdIpyNF9FwnG1jmBQPdE/CHxGZGUSbNTPeo7uWvvw=";
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "RSS feed reader for the terminal written in Go";
     changelog = "https://github.com/isabelroses/izrss/releases/v${finalAttrs.version}";
