@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   fetchurl,
   fetchMavenArtifact,
@@ -23,7 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uKAm84qphGGgTtCqCyCJHOJX7L5T4SRxnOnuW4BFJfE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebangs of jruby.sh, ruby and the wrapped jruby
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -pv $out/share/jruby/docs
@@ -50,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postFixup = ''
-    PATH=$out/bin:$PATH patchShebangs $out/bin
+    HOST_PATH=$out/bin:$HOST_PATH patchShebangs --host $out/bin
   '';
 
   passthru = rec {
