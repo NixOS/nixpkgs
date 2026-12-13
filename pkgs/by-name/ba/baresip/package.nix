@@ -52,9 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace packaging/libbaresip.pc.in \
       --replace-fail 'libdir=''${prefix}/@CMAKE_INSTALL_LIBDIR@' \
                      'libdir=@CMAKE_INSTALL_FULL_LIBDIR@'
-  ''
-  + lib.optionalString (!dbusSupport) ''
-    substituteInPlace cmake/modules.cmake --replace-fail 'list(APPEND MODULES ctrl_dbus)' ""
   '';
 
   nativeBuildInputs = [
@@ -98,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DGL_INCLUDE_DIRS=${lib.getDev glib}/include/glib-2.0"
     "-DGLIB_INCLUDE_DIRS=${glib.out}/lib/glib-2.0/include"
     "-DGST_INCLUDE_DIRS=${lib.getDev gst_all_1.gstreamer}/include/gstreamer-1.0"
+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_GIO" (!dbusSupport))
   ];
 
   makeFlags = [
@@ -135,7 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
         "avformat"
         "cons"
         "contact"
-        "ctrl_dbus"
         "ctrl_tcp"
         "debug_cmd"
         "dtls_srtp"
@@ -182,7 +179,8 @@ stdenv.mkDerivation (finalAttrs: {
         "vp9"
         "vumeter"
         "x11"
-      ];
+      ]
+      ++ lib.optional dbusSupport "ctrl_dbus";
     in
     ''
       runHook preInstallCheck
