@@ -63,7 +63,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = true;
-  doInstallCheck = true;
 
   installPhase = ''
     runHook preInstall
