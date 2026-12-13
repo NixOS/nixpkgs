@@ -41,7 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
-  doInstallCheck = true;
 
   meta = {
     homepage = "https://testing-farm.io/";
