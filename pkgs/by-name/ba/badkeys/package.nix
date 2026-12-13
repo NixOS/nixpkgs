@@ -47,7 +47,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   meta = {
     description = "Tool to find common vulnerabilities in cryptographic public keys";
