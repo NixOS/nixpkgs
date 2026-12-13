@@ -21,6 +21,7 @@
   libarchive,
   libxcb,
   libxkbcommon,
+  llvmPackages,
   ludusavi,
   makeBinaryWrapper,
   nix-update-script,
@@ -63,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    llvmPackages.bintools
     makeBinaryWrapper
     pkg-config
   ]
@@ -88,6 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env = {
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
     CARGO_PROFILE_RELEASE_LTO = "thin";
+    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs";
   };
 
   nativeCheckInputs = [
