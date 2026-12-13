@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
       "-X ${t}.BuildDate=unknown"
     ];
 
+  __darwinAllowLocalNetworking = true;
+
   # skips tests with external dependencies, e.g. on mysqld
   checkFlags = [
     "-short"
