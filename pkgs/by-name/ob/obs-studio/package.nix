@@ -373,6 +373,7 @@ stdenv.mkDerivation (finalAttrs: {
       materus
       fpletz
       moeleak
+      mistyttm
     ];
     teams = with lib.teams; [ obs ];
     license = with lib.licenses; [ gpl2Plus ] ++ optional withFdk fraunhofer-fdk;
