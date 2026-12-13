@@ -21,6 +21,14 @@ stdenv.mkDerivation rec {
     hash = "sha256-7+GWgGJsclKUegFKByVIlQ+71AwRljUwQrsqA5r2iZQ=";
   };
 
+  patches = [
+    # Fix gnutls getting linked with execstack
+    (fetchpatch {
+      url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
+      hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
+    })
+  ];
+
   outputs = [
     "out"
     "doc"
