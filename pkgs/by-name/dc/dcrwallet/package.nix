@@ -19,6 +19,8 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "." ];
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags = [
     # Test fails with:
     # 'x509_test.go:201: server did not report bad certificate error;
