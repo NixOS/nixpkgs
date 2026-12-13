@@ -442,18 +442,18 @@ in
 
   docker_29 =
     let
-      version = "29.10.1";
+      version = "29.10.2";
     in
     callPackage dockerGen {
       inherit version;
       cliRev = "v${version}";
-      cliHash = "sha256-bTOrXDoN+wGCIsPyglxQby9Ix7E7HW+/tzo1MRLvjxE=";
+      cliHash = "sha256-ajyh8IE1KxnjL4xyJMMfYwX/tr6ag8DWTCwvT8LDCHI=";
       mobyRev = "docker-v${version}";
-      mobyHash = "sha256-Eww36dviOrGxWTY4t66eEvGc4bONzr3Y/o22lKI6yhU=";
+      mobyHash = "sha256-ysM/5MCuHUp//88FkBl2ce/HthSucrCENTLAmSfbvl0=";
       runcRev = "v1.5.3";
       runcHash = "sha256-4BbLZtIjX1UXDHTbi5dH9MhtGmGDVTzMztOiIZolrZk=";
-      containerdRev = "v2.4.2";
-      containerdHash = "sha256-RP1qn/dlfVCAwe3ZxASStzGZmuYwdUVwfPGG8XByNNk=";
+      containerdRev = "v2.4.3";
+      containerdHash = "sha256-LbxuYewsHj1FA9/UHM8eo9cVycN3fZo+t0tc7KYMdO0=";
       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
     };
