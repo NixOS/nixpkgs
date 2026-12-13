@@ -26,6 +26,8 @@ buildNpmPackage {
   nativeBuildInputs = [
     makeWrapper
   ];
+  __structuredAttrs = true;
+
   dontNpmBuild = true;
 
   installPhase = ''
