@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    description = "Python bindings for lz4_flex, the fastest pure-Rust implementation of the LZ4 compression algorithm";
+    description = "Python bindings for LZ4 block and frame compression with lz4rip";
     homepage = "https://github.com/LVivona/safelz4";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nim65s ];
