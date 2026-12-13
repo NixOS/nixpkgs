@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "opuslib-next";
-  version = "1.3.1";
+  version = "1.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kalicyh";
     repo = "opuslib-next";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5pfv1wMqFuduoUn3HzVuygJdnpfTY/MdXhYZ5S83B2g=";
+    hash = "sha256-y1ScyRrO331tYxu0ZVsijKPq53T2vgBQPHKGKNQl/Ls=";
   };
 
   patches = [
