@@ -28,11 +28,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     six
   ];
 
-  # Project has no tests
-  doCheck = false;
-
-  doInstallCheck = true;
-
   installCheckPhase = ''
     runHook preInstallCheck
     $out/bin/erosmb --help
