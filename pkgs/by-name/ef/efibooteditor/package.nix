@@ -20,7 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OtNZA2K6Kr4IHnTw0i+evHJmBx9oAGKuU90XtUfXKy0=";
   };
 
-  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
+  buildInputs = [
+    qt6.qtbase
+    qt6.qtsvg # SVG icons
+    zlib
+  ]
+  ++ lib.optional stdenv.hostPlatform.isLinux efivar;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
