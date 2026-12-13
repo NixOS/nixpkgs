@@ -6310,6 +6310,48 @@ final: prev: {
     }
   ) { };
 
+  std-prototype = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.prototype";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.prototype-2.1-1.rockspec";
+          sha256 = "16c5s3md3ddch747q18msy0gpx9plbsnsrs2ppjp271mw2diq494";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/prototype/archive/v2.1.zip";
+        sha256 = "16sisa5w05k6fij9zy9mhqiimvnh7d6jk0kdij26l746h5g43462";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/prototype";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Prototype Oriented Programming with Lua";
+        longDescription = ''
+          A straight forward prototype-based object system, and a selection of
+               useful objects build on it.
+        '';
+      };
+    }
+  ) { };
+
   stdlib = callPackage (
     {
       buildLuarocksPackage,
