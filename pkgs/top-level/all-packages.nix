@@ -8839,7 +8839,6 @@ with pkgs;
   dfhack = dwarf-fortress-packages.dwarf-fortress-full;
 
   inherit (callPackages ../by-name/dx/dxx-rebirth/full.nix { })
-    d1x-rebirth-full
     d2x-rebirth-full
     ;
 
