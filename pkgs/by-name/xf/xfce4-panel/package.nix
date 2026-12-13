@@ -7,6 +7,7 @@
   python3,
   xfce4-dev-tools,
   wrapGAppsHook3,
+  bashNonInteractive,
   cairo,
   xfce4-exo,
   garcon,
@@ -46,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Q+QV0NFM3vL92o6ApPI9qmkkmZiqyjo/Q+lRHLudtGg=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     gettext
     pkg-config
@@ -59,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of xfce4-popup-* scripts
     cairo
     xfce4-exo
     garcon
@@ -70,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
     tzdata
     wayland
     xfconf
+  ]
+  ++ lib.optionals withIntrospection [
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
   ];
 
   propagatedBuildInputs = [

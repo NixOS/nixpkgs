@@ -99,13 +99,15 @@ let
 in
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "fex";
-  version = "2612";
+  version = "2612.1";
 
+  # The update bot builds on x86_64-linux, where this package is unavailable
+  # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "FEX-Emu";
     repo = "FEX";
     tag = "FEX-${finalAttrs.version}";
-    hash = "sha256-W89ztTxf3JE8tuzHzmSa6krheiBYoteaTgLAtexnqvw=";
+    hash = "sha256-G9SwauE/EIPFmMRYfDWCbAFa2Wyaym0KVXHhOg1T3zU=";
 
     leaveDotGit = true;
     postFetch = ''
@@ -271,7 +273,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/FEX-Emu/FEX/releases/tag/FEX-${finalAttrs.version}";
     platforms = [ "aarch64-linux" ];
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ andre4ik3 ];
+    maintainers = with lib.maintainers; [
+      andre4ik3
+      iedame
+    ];
     mainProgram = "FEXBash";
   };
 })

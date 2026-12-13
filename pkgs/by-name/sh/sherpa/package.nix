@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   gfortran,
   libzip,
@@ -24,12 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i -e '/sys\/sysctl.h/d' ATOOLS/Org/Run_Parameter.C
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     libzip
     lhapdf
   ];
@@ -38,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Needed to initialize a valid SHERPA_LIBRARY_PATH
     "-DCMAKE_INSTALL_LIBDIR=lib"
     (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib/SHERPA-MC")
+    (lib.cmakeFeature "LHAPDF_CONFIG_EXE" (lib.getExe' lhapdf "lhapdf-config"))
   ];
 
   passthru.tests.version = testers.testVersion {

@@ -11,6 +11,7 @@
   makeDesktopItem,
   copyDesktopItems,
   nixosTests,
+  bashNonInteractive,
 }:
 
 let
@@ -44,12 +45,19 @@ stdenv.mkDerivation {
     hash = "sha256-CsZp8keaouNUngryhITd5nmy7GbpxiPW7aJR3WMBEw4=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     jdk8
     ant
     stripJavaArchivesHook
     makeWrapper
     copyDesktopItems
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/domination/mac.command
   ];
 
   buildPhase = ''
