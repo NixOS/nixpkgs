@@ -65,7 +65,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     installManPage man/*.1
   '';
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
