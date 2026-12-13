@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     json_c
     botan3
     sexpp
+    gtest # Tests are always built
   ];
 
   patches = [
@@ -48,11 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
     "-DSYSTEM_LIBSEXPP=on"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     asciidoctor
     cmake
     gnupg
-    gtest
     pkg-config
     python3
   ];
