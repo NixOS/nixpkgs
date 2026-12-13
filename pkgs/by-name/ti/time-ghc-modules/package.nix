@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   sqlite,
   python3,
@@ -21,7 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-/PhJAhP3KCWFyeSk8e5JV0cpBueH/eVDwQTMZSnnZCo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of time-ghc-modules and lib/process
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild
