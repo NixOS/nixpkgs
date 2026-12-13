@@ -2338,6 +2338,15 @@ let
       };
     });
 
+    CNAnorm = old.CNAnorm.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        R_MAKEVARS_SITE = pkgs.writeText "Makevars" ''
+          FFLAGS = -g -O2 -std=f95
+          FCFLAGS = -g -O2 -std=f95
+        '';
+      };
+    });
+
     ChIPXpress = old.ChIPXpress.override { hydraPlatforms = [ ]; };
 
     ChemmineOB = old.ChemmineOB.overrideAttrs (attrs: {
