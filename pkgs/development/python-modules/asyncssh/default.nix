@@ -1,5 +1,6 @@
 {
   lib,
+  aiofiles,
   bcrypt,
   buildPythonPackage,
   cryptography,
@@ -20,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncssh";
-  version = "2.24.2";
+  version = "2.24.2-unstable-2026-12-12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ronf";
     repo = "asyncssh";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
+    rev = "be3d3c20146c87259486600b6d0905ed6b4c2336";
+    hash = "sha256-8dtQgJ4AcWJCCOn5qQzA/q9WUYHuRWDI03Q0VJM7EYQ=";
   };
 
   build-system = [ setuptools ];
@@ -51,6 +52,7 @@ buildPythonPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
+    aiofiles
     openssh
     openssl
     pytestCheckHook
@@ -81,7 +83,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Asynchronous SSHv2 Python client and server library";
     homepage = "https://asyncssh.readthedocs.io/";
-    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.rev}/docs/changes.rst";
     license =
       with lib.licenses;
       OR [
