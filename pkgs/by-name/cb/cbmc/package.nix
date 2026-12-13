@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
       version = "3.0.0";
     }).src;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     bison
     cmake
