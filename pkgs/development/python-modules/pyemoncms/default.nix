@@ -6,6 +6,7 @@
   aiohttp,
   pytest-aiohttp,
   pytestCheckHook,
+  stdenv,
 }:
 
 buildPythonPackage rec {
@@ -36,6 +37,10 @@ buildPythonPackage rec {
   disabledTests = [
     # requires networking
     "test_timeout"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # logs an unclosed client session in the sandbox
+    "test_raise_client_error"
   ];
 
   meta = {
