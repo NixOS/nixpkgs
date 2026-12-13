@@ -13,7 +13,6 @@
   libxcursor,
   libxrandr,
   libxi,
-  versionCheckHook,
   nix-update-script,
 }:
 
@@ -45,9 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxcursor
     libxrandr
     libxi
-  ];
-  nativeCheckInputs = [
-    versionCheckHook
   ];
 
   passthru.updateScript = nix-update-script { };
