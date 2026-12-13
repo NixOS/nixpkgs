@@ -30,8 +30,10 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/gocatcli completion zsh)
   '';
 
-  nativeCheckInputs = [ versionCheckHook ];
   doCheck = true;
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
 
