@@ -17,7 +17,6 @@ buildPythonPackage rec {
   buildInputs = [ libseccomp ];
 
   unpackCmd = "tar xf $curSrc";
-  doInstallCheck = true;
 
   postPatch = ''
     substituteInPlace ./setup.py \
