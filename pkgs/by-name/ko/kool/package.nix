@@ -36,6 +36,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "From local development to the cloud: development workflow made easy";
     mainProgram = "kool";
