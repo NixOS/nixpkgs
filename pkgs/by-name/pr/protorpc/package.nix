@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Google Protocol Protobufs RPC for Go";
     homepage = "https://github.com/chai2010/protorpc";
