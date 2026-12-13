@@ -1,52 +1,95 @@
 {
   lib,
   stdenv,
-  fetchurl,
-  libgcrypt,
-  libgpg-error,
+  fetchFromGitLab,
+  autoreconfHook,
   bison,
   flex,
+  pkg-config,
+  validatePkgConfig,
+  libgcrypt,
+  libgpg-error,
+  libudfread,
+  runCommandCC,
+  testers,
 }:
-
-# library that allows libbluray to play AACS protected bluray disks
-# libaacs does not infringe DRM's right or copyright. See the legal page of the website for more info.
-
-# Info on how to use / obtain aacs keys:
-# http://vlc-bluray.whoknowsmy.name/
-# https://wiki.archlinux.org/index.php/BluRay
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libaacs";
-  version = "0.11.1";
+  version = "0.12.0";
 
-  src = fetchurl {
-    url = "https://get.videolan.org/libaacs/${finalAttrs.version}/libaacs-${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-qIqg6+TJinf3rv/ZKrPvZKxUjGuCLoJIqLkmclvqCjk=";
+  src = fetchFromGitLab {
+    domain = "code.videolan.org";
+    owner = "videolan";
+    repo = "libaacs";
+    tag = finalAttrs.version;
+    hash = "sha256-ZUr8cqUx5yePXY87HUH8MlucClvXU9y/sn51SI8CuyM=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    bison
+    flex
+    pkg-config
+    validatePkgConfig
+  ];
 
   buildInputs = [
     libgcrypt
     libgpg-error
+    libudfread
   ];
 
-  strictDeps = true;
+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
+    echo "Requires.private: libgcrypt gpg-error" >> src/libaacs.pc.in
+  '';
 
-  nativeBuildInputs = [
-    bison
-    flex
-  ];
+  enableParallelBuilding = true;
 
-  configureFlags = [
-    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
-    "--with-libgpg-error-prefix=${lib.getDev libgpg-error}"
-  ];
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+      versionCheck = true;
+    };
+    link =
+      runCommandCC "libaacs-link-test"
+        {
+          nativeBuildInputs = [ pkg-config ];
+          buildInputs = [ finalAttrs.finalPackage ];
+        }
+        ''
+          $CC -x c - -o "$out" $($PKG_CONFIG --cflags --libs libaacs) <<'EOF'
+          #include <libaacs/aacs.h>
+          int main(void) {
+            AACS *aacs = aacs_init();
+            if (!aacs) return 1;
+            aacs_close(aacs);
+            return 0;
+          }
+          EOF
+          ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''"$out"''}
+        '';
+  };
 
   meta = {
+    description = "Library for playing AACS-protected Blu-ray discs";
+    longDescription = ''
+      libaacs lets libbluray play AACS-protected Blu-ray discs. It does
+      not include decryption keys or certificates.
+
+      See the [ArchWiki](https://wiki.archlinux.org/title/Blu-ray) for setup
+      instructions and [VideoLAN](https://www.videolan.org/legal.html) for
+      legal information.
+    '';
     homepage = "https://www.videolan.org/developers/libaacs.html";
-    description = "Library to access AACS protected Blu-Ray disks";
+    changelog = "https://code.videolan.org/videolan/libaacs/-/blob/${finalAttrs.src.tag}/ChangeLog";
+    license = lib.licenses.lgpl21Plus;
+    maintainers = with lib.maintainers; [ iamanaws ];
     mainProgram = "aacs_info";
-    license = lib.licenses.lgpl21;
-    maintainers = [ ];
-    platforms = with lib.platforms; unix;
+    platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libaacs" ];
   };
 })
