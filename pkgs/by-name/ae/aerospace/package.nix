@@ -11,14 +11,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aerospace";
-  version = "0.21.3-Beta";
+  version = "0.22.2-Beta";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchzip {
     url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${finalAttrs.version}/AeroSpace-v${finalAttrs.version}.zip";
-    hash = "sha256-JHXtF3IKUbge7z2cMBi4L9IruiByNPCIKugLe4ymvys=";
+    hash = "sha256-PbgebZC5nGBblF8GXYKSwKXoHVmeGRRuc/ts4+gpLcE=";
   };
 
   # Stripping replaces the signature on the vendor-signed app.
