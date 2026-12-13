@@ -39,46 +39,11 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-7AySGQBQHaTp2M1uj5581ZqcpzgexI1KvanWMOc6rx0=";
 
-  web = stdenvNoCC.mkDerivation (webFinalAttrs: {
-    pname = "${finalAttrs.pname}-web";
-    inherit (finalAttrs) src version;
-    sourceRoot = "${webFinalAttrs.src.name}/web";
-
-    pnpmDeps = fetchPnpmDeps {
-      inherit (webFinalAttrs)
-        pname
-        version
-        src
-        sourceRoot
-        ;
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
-    };
-
-    nativeBuildInputs = [
-      nodejs
-      pnpmConfigHook
-      pnpm_10
-    ];
-
-    env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
-
-    buildPhase = ''
-      runHook preBuild
-      pnpm build
-      runHook postBuild
-    '';
-
-    installPhase = ''
-      runHook preInstall
-      cp -r dist $out
-      runHook postInstall
-    '';
-  });
+  subPackages = [ "." ];
 
   preConfigure = ''
-    cp -r $web/* web/dist
+    mkdir -p web/dist
+    cp -r ${finalAttrs.passthru.web}/* web/dist
   '';
 
   nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
@@ -97,7 +62,52 @@ buildGoModule (finalAttrs: {
     mv $out/bin/SyncYomi $out/bin/syncyomi
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    web = stdenvNoCC.mkDerivation (webFinalAttrs: {
+      pname = "${finalAttrs.pname}-web";
+      inherit (finalAttrs) src version;
+      sourceRoot = "${webFinalAttrs.src.name}/web";
+
+      pnpmDeps = fetchPnpmDeps {
+        inherit (webFinalAttrs)
+          pname
+          version
+          src
+          sourceRoot
+          ;
+        pnpm = pnpm_10;
+        fetcherVersion = 4;
+        hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
+      };
+
+      nativeBuildInputs = [
+        nodejs
+        pnpmConfigHook
+        pnpm_10
+      ];
+
+      env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
+
+      buildPhase = ''
+        runHook preBuild
+        pnpm build
+        runHook postBuild
+      '';
+
+      installPhase = ''
+        runHook preInstall
+        cp -r dist $out
+        runHook postInstall
+      '';
+    });
+
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "web"
+      ];
+    };
+  };
 
   meta = {
     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
