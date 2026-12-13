@@ -16,8 +16,8 @@ buildGoModule (finalAttrs: {
   version = "1.9.1";
 
   src = fetchFromGitHub {
-    owner = "SyncYomi";
-    repo = "SyncYomi";
+    owner = "syncyomi";
+    repo = "syncyomi";
     tag = "v${finalAttrs.version}";
     hash = "sha256-O0C420esuCqA9cLIEOtD/5YMIi34eWTTVtyfB7HxRxE=";
   };
@@ -94,8 +94,8 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
-    homepage = "https://github.com/SyncYomi/SyncYomi";
-    changelog = "https://github.com/SyncYomi/SyncYomi/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/syncyomi/syncyomi";
+    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [
       eriedaberrie
