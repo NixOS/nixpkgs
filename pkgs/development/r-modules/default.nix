@@ -3235,6 +3235,12 @@ let
       '';
     });
 
+    rvtk = old.rvtk.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        VTK_DIR = "${lib.getDev pkgs.vtk}";
+      };
+    });
+
     s2 = old.s2.overrideAttrs (attrs: {
       env = (attrs.env or { }) // {
         S2_FORCE_BUNDLED_ABSEIL = "false";
