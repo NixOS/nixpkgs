@@ -8,13 +8,13 @@
 }:
 let
   pname = "workout-tracker";
-  version = "2.12.0";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "jovandeginste";
     repo = "workout-tracker";
     tag = "v${version}";
-    hash = "sha256-X7YrWr31NiOZ1Wz7K7PENLgzJE8Us1qrs0GodaBGL30=";
+    hash = "sha256-u8G8G1XzBO6oSWyYg9kGjzScAnDp7aqt3ftmMJCoTvQ=";
   };
 
   assets = buildNpmPackage {
@@ -35,7 +35,7 @@ in
 buildGoModule {
   inherit pname version src;
 
-  vendorHash = "sha256-a9Ni9xOXq7Dq4kUPJdorXF/ocCi6DK5iMFObH6I8hds=";
+  vendorHash = "sha256-AyBe4sKV2oABp3ruHys8s1g/oLY6cvBgM3jNBUaektg=";
 
   postPatch = ''
     rm -r assets
