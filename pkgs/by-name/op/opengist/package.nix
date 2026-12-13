@@ -40,6 +40,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-sC8oTwNQN6fOqYTfd6XZX10MAOfxdQlDOu5UKlQq4ms=";
+  __structuredAttrs = true;
 
   tags = [ "fs_embed" ];
 
