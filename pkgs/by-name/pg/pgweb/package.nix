@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   checkFlags =
     let
       skippedTests = [
