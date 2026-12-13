@@ -9,23 +9,8 @@
   pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
-  esbuild,
   nix-update-script,
 }:
-let
-  lockedEsbuild = esbuild.overrideAttrs (
-    finalAttrs: prevAttrs: {
-      version = "0.21.5";
-      src = fetchFromGitHub {
-        owner = "evanw";
-        repo = "esbuild";
-        tag = "v${finalAttrs.version}";
-        hash = "sha256-FpvXWIlt67G8w3pBKZo/mcp57LunxDmRUaCU/Ne89B8=";
-      };
-      vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-    }
-  );
-in
 buildGoModule (finalAttrs: {
   pname = "syncyomi";
   version = "1.9.1";
@@ -85,8 +70,6 @@ buildGoModule (finalAttrs: {
         pnpmConfigHook
         pnpm_11
       ];
-
-      env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
 
       buildPhase = ''
         runHook preBuild
