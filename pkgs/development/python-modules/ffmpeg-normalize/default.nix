@@ -51,7 +51,6 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "ffmpeg_normalize" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   meta = {
     description = "Normalize audio via ffmpeg";
