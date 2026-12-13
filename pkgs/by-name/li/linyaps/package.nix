@@ -5,11 +5,13 @@
   cmake,
   copyDesktopItems,
   pkg-config,
+  bashNonInteractive,
   qt6Packages,
   linyaps-box,
   cli11,
   curl,
   elfutils,
+  gettext,
   gpgme,
   gtest,
   libarchive,
@@ -69,7 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'LINGLONG_CLIENT_PATH' 'LINGLONG_CLIENT_NAME'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     cli11
     curl
     elfutils
@@ -93,6 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     copyDesktopItems
+    gettext
     pkg-config
     qt6Packages.wrapQtAppsHook
   ];
