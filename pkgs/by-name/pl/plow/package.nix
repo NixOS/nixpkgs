@@ -29,6 +29,8 @@ buildGoModule (finalAttrs: {
     package = plow;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "High-performance HTTP benchmarking tool that includes a real-time web UI and terminal display";
     homepage = "https://github.com/six-ddc/plow";
