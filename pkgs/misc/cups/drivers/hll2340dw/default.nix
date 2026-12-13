@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cups,
   dpkg,
@@ -32,12 +33,18 @@ stdenv.mkDerivation {
   pname = "cups-brother-hll2340dw";
   inherit version;
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    dpkg
+    makeWrapper
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebang of setupPrintcap
   ];
 
   dontUnpack = true;
