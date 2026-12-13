@@ -21,7 +21,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "grafana";
-  version = "13.0.13";
+  version = "13.0.15";
 
   subPackages = [
     "pkg/cmd/grafana"
@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
     owner = "grafana";
     repo = "grafana";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-buWU8wxzQdEKAL48X1KIfuElkncKnMLQwbXNjRu9myY=";
+    hash = "sha256-oBKr8Y0tcK2YfEI+socJzCc1tmbKD4C6IaJJUKNt830=";
   };
 
   patches = [
@@ -55,12 +55,12 @@ buildGoModule (finalAttrs: {
   # Since this is not a dependency attribute the buildPackages has to be specified.
   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes patches;
-    hash = "sha256-D2jlY5poFvLG+oafDomerJzkfnMhY4tu0wYjw8vjVxw=";
+    hash = "sha256-ao5EFOME+F9SERu5WqWdTWsUzvTnC7LMCRfFV635fXU=";
   };
 
   disallowedRequisites = [ finalAttrs.offlineCache ];
 
-  vendorHash = "sha256-Aug26G6cuROddjz2Tu2TC87efxnKy0kpwWJChlEJaOA=";
+  vendorHash = "sha256-9ZnVC/7hMhVFUyUd07Bh2i+7esTGVOdBvXqz2ssjKxU=";
 
   # Grafana seems to just set it to the latest version available
   # nowadays.
