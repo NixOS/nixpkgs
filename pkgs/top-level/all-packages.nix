@@ -8838,10 +8838,6 @@ with pkgs;
 
   dfhack = dwarf-fortress-packages.dwarf-fortress-full;
 
-  inherit (callPackages ../by-name/dx/dxx-rebirth/full.nix { })
-    d2x-rebirth-full
-    ;
-
   factorio-utils = callPackage ../by-name/fa/factorio/utils.nix { };
 
   freeciv_sdl2 = freeciv.override {
