@@ -19,14 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7sIKBRMNzyCrZ/c2nXkknb6a5YsXe6DRE2IFhp6AviY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
 
   doCheck = true;
   patches = [ ./gtest.patch ];
-  nativeCheckInputs = [
-    gtest
-    which
-  ];
+  checkInputs = [ gtest ];
+  nativeCheckInputs = [ which ];
   preCheck = "make genmap_algo_test";
 
   # disable benchmarks
