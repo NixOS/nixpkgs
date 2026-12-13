@@ -2494,6 +2494,12 @@ rec {
       unsafeStringSupport = true;
     }
   );
+
+  ocamlPackages_oxcaml = (mkOcamlPackages pkgs.oxcaml).overrideScope (
+    import ../development/ocaml-modules/oxcaml/overrides.nix {
+      inherit (pkgs) fetchFromGitHub;
+    }
+  );
 }
 // lib.optionalAttrs config.allowAliases {
   ocamlPackages_4_00_1 = throw "ocamlPackages_4_00_1 has been removed. Please use a newer version of OCaml.";
