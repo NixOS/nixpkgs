@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-NQKF5LugGh2wNWf6M3uUhS2YOTuv2/K56gWUv5ACwEU=";
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Commandline-utility to list/view/edit/delete entries in a firefox-sync account";
     homepage = "https://github.com/Mikescher/firefox-sync-client";
