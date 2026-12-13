@@ -29,7 +29,6 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
