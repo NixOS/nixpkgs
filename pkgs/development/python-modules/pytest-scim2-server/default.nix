@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
     scim2-server
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     scim2-client
