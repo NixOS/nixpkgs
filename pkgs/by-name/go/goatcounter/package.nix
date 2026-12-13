@@ -42,6 +42,8 @@ buildGoModule (finalAttrs: {
     };
   };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Easy web analytics. No tracking of personal data";
     changelog = "https://github.com/arp242/goatcounter/releases/tag/${finalAttrs.src.rev}";
