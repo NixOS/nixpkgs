@@ -71,11 +71,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     )
   '';
 
-  doCheck = false; # no tests
-
   pythonImportsCheck = [ "safeeyes" ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru = {
