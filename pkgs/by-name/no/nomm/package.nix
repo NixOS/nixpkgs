@@ -103,7 +103,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     }"
   '';
 
-  doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
     $out/bin/nomm --help
