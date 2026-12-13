@@ -43,8 +43,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = true;
-
   pythonImportsCheck = [ "openhack" ];
 
   passthru.updateScript = nix-update-script { };
