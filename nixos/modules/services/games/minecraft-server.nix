@@ -267,6 +267,7 @@ in
           "~@setuid"
           "~@privileged"
         ];
+        SystemCallErrorNumber = "EPERM";
         UMask = "0077";
       };
 
