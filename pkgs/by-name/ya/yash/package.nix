@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "yash";
-  version = "2.61";
+  version = "2.62";
 
   src = fetchFromGitHub {
     owner = "magicant";
     repo = "yash";
     rev = finalAttrs.version;
-    hash = "sha256-ih5BXzhG/DNeWghptXXTXVbZLT63AE8blWTzzfssqXU=";
+    hash = "sha256-cEUhApBCRMltysOQnvAQ57Z3aIs8yxg3X4bbQUw+KIk=";
   };
 
   strictDeps = true;
