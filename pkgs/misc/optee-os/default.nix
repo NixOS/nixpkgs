@@ -2,19 +2,20 @@
   dtc,
   fetchFromGitHub,
   lib,
+  nix-update-script,
   nukeReferences,
   pkgsBuildBuild,
   stdenv,
 }:
 
 let
-  defaultVersion = "4.7.0";
+  defaultVersion = "4.11.0";
 
   defaultSrc = fetchFromGitHub {
     owner = "OP-TEE";
     repo = "optee_os";
-    rev = defaultVersion;
-    hash = "sha256-kvp3GDBZtKlephyW+oxHmXnqvCe1jL+PN1i/MCw6SX0=";
+    tag = defaultVersion;
+    hash = "sha256-d/E1FaP7NmSRQyWx9Gly3QjCW31H+xkiB5Ih8u5n00o=";
   };
 
   buildOptee = lib.makeOverridable (
@@ -108,6 +109,8 @@ let
         outputDev = "devkit";
         outputLib = "devkit";
 
+        passthru.updateScript = nix-update-script { };
+
         meta = {
           description = "Trusted Execution Environment for ARM";
           homepage = "https://github.com/OP-TEE/optee_os";
@@ -116,6 +119,7 @@ let
           maintainers = [
             lib.maintainers.jmbaur
             lib.maintainers.tomfitzhenry
+            lib.maintainers.dmfrpro
           ];
         }
         // extraMeta;
