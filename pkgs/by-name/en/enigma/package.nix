@@ -8,7 +8,9 @@
   gettext,
   imagemagick,
   curl,
+  libintl,
   libpng,
+  libx11,
   SDL2,
   SDL2_image,
   SDL2_mixer,
@@ -34,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
@@ -49,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
     xercesc
     curl
     xdg-utils
+    libintl # Otherwise configure builds the bundled intl where libc has no gettext
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    libx11 # X11/Xlib.h for SDL_syswm.h of sdl2-compat
   ];
 
   # The configure script of enigma uses pkg-config to determine the header
@@ -58,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   # We don't use configureFlags here so that the shell can correctly carry
   # out the interpolation.
   preConfigure = ''
-    export SDL_CFLAGS=$(sdl2-config --cflags)
+    export SDL_CFLAGS=$(${lib.getExe' (lib.getDev SDL2) "sdl2-config"} --cflags)
   '';
 
   postInstall = ''
