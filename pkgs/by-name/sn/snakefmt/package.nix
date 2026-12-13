@@ -31,7 +31,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   pythonImportsCheck = [ "snakefmt" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   passthru.updateScript = nix-update-script { };
 
