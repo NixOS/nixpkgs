@@ -60,6 +60,7 @@ buildPythonPackage rec {
     maintainers = with lib.maintainers; [
       SuperSandro2000
       _4evy
+      zowoq
     ];
   };
 }
