@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "HTTP reflector and black hole";
     homepage = "https://github.com/coreruleset/albedo";
