@@ -29,12 +29,18 @@ stdenv.mkDerivation (finalAttrs: {
   # https://github.com/hroptatyr/dateutils/issues/148
   postPatch = "rm test/dzone.008.ctst";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     flex
     bison
   ];
   buildInputs = [ tzdata ]; # needed for datezone
+
+  # Zoneinfo directory compiled into the tools
+  configureFlags = [ "TZDIR=${tzdata}/share/zoneinfo" ];
 
   enableParallelBuilding = true;
 
