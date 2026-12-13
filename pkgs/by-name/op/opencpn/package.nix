@@ -66,10 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i '/fixup_bundle/d; /NO_DEFAULT_PATH/d' CMakeLists.txt
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    gtest
+    gitMinimal # Applies the libdnet patch
     wrapGAppsHook3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -85,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     dbus
     flac
-    gitMinimal
+    gtest # Tests are always configured
     shapelib
   ]
   ++ [
@@ -130,10 +133,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DOCPN_BUNDLE_DOCS=true"
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # Override OpenCPN platform detection.
     "-DOCPN_TARGET_TUPLE=unknown;unknown;${stdenv.hostPlatform.linuxArch}"
+    (lib.cmakeFeature "APLAY" "${lib.getExe' alsa-utils "aplay"}")
   ];
 
   env.NIX_CFLAGS_COMPILE = toString (
