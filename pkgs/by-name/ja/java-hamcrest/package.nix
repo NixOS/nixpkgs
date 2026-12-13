@@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     homepage = "https://hamcrest.org/JavaHamcrest/";
     description = "Java library containing matchers that can be combined to create flexible expressions of intent";
