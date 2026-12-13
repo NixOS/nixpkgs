@@ -27,19 +27,19 @@ stdenv.mkDerivation (
         "https://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
         "https://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
       ];
-      hash = "sha256-8SZedIdaGG79+7vsdFmmTpaQM1FeU8vE2AXwo3TwoSQ=";
+      hash = "sha256-T4udI7ymchGT+vZb6IrPoCUTp6aDy03q+HzxcXDFG3k=";
     };
     srcs.oss = fetchurl {
       urls = [
         "https://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
         "https://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
       ];
-      hash = "sha256-Q1MWstIZ60jIgFJlV63dB2tfXm3lFxQkx2UfnKyVsWE=";
+      hash = "sha256-NSEj5HAwskRYF5APRVOUCTXpc0kIMeW64Q3HJJA/MWE=";
     };
   in
   {
     pname = "makemkv";
-    version = "2.0.0";
+    version = "2.1.0";
 
     srcs = lib.attrValues finalAttrs.passthru.srcs;
     sourceRoot = "makemkv-oss-${version}";

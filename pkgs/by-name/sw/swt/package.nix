@@ -140,13 +140,18 @@ stdenv.mkDerivation (finalAttrs: {
       A widget toolkit for Java to access the user-interface facilities of
       the operating systems on which it is implemented.
     '';
-    license = with lib.licenses; [
-      # All of these are located in the about_files directory of the source
-      ijg
-      lgpl21
-      mpl11
-      mpl20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        epl20
+        # These are located in the about_files directory of the source
+        ijg
+        lgpl21Only
+        mpl11
+        mpl20
+        bsd2
+        mit
+      ];
     maintainers = with lib.maintainers; [ mio ];
     # The darwin src zip file holds simply a prebuilt swt.jar file
     sourceProvenance = lib.optionals stdenv.hostPlatform.isDarwin [
