@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libbdplus";
   version = "0.2.0";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchurl {
     url = "https://get.videolan.org/libbdplus/${finalAttrs.version}/libbdplus-${finalAttrs.version}.tar.bz2";
     sha256 = "sha256-uT7qPq7zPW6RVdLDSwaMUFSTqlpJNuYydPQ0KrD0Clg=";
@@ -26,7 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libgcrypt
     libgpg-error
-    gettext
+  ];
+
+  configureFlags = [
+    "LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
+    "GPG_ERROR_CONFIG=${lib.getExe' (lib.getDev libgpg-error) "gpg-error-config"}"
   ];
 
   meta = {
