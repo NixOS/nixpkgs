@@ -12,13 +12,13 @@
 }:
 vimUtils.buildVimPlugin rec {
   pname = "codediff.nvim";
-  version = "4.0.8";
+  version = "4.2.2";
 
   src = fetchFromGitHub {
     owner = "esmuellert";
     repo = "codediff.nvim";
     tag = "v${version}";
-    hash = "sha256-hzeMFNrptA3MO1htsQtcASla9zaoC8r2KKpwQvCuRMw=";
+    hash = "sha256-bJHlW5uGUfaopIaKSebqYiAS6w+ia+dJbxfeP35dXkc=";
   };
 
   dependencies = [ vimPlugins.nui-nvim ];
