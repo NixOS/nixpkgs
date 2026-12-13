@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   flex,
   makeWrapper,
 }:
@@ -15,7 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Cze+wgmMKtaVt0Q+XXlE3G3IKE+NAfzDC9uU3QM8ojo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of gnuchessu and gnuchessx
     flex
   ];
   nativeBuildInputs = [ makeWrapper ];

@@ -49,19 +49,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rpcs3";
-  version = "0.0.43-unstable-2026-11-25";
+  version = "0.0.44-unstable-2026-12-07";
 
   src = fetchFromGitHub {
     owner = "RPCS3";
     repo = "rpcs3";
-    rev = "0ca5eb0efe50ec4e8aa07892ab86d57842246eb4";
+    rev = "22cd02d67cdbf9ad204a6b89f90e83d2dd4d0594";
     postCheckout = ''
       cd $out/3rdparty
       git submodule update --init \
         fusion/fusion asmjit/asmjit yaml-cpp/yaml-cpp SoundTouch/soundtouch stblib/stb \
         feralinteractive/feralinteractive wolfssl/wolfssl
     '';
-    hash = "sha256-kYgtZlhtC8VhNU+y/RDuaBOaPl4zewgFQd9IzsC5sqA=";
+    hash = "sha256-RPViX3Ve0TKgG7fE1RXCJRSFQj3pJUBglUChrY3FIeU=";
   };
 
   passthru.updateScript = nix-update-script {

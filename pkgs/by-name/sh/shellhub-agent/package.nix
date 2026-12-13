@@ -13,18 +13,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "shellhub-agent";
-  version = "0.32.0";
+  version = "0.33.0";
 
   src = fetchFromGitHub {
     owner = "shellhub-io";
     repo = "shellhub";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
+    hash = "sha256-VVhtzOu3DYXJzCUeOVViJTRCUFy/YrfkzyKP4dIjnHQ=";
   };
 
   modRoot = "./agent";
 
-  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
+  vendorHash = "sha256-duQLOEaBSQRMlC373MDhriBPsGyoxY8mlkG8qXe2oh0=";
 
   ldflags = [
     "-s"
@@ -37,7 +37,9 @@ buildGoModule (finalAttrs: {
       --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
       --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
       --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
-      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
+      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep ' \
+      --replace-fail '"sleep 60 & ' '"${coreutils}/bin/sleep 60 & ' \
+      --replace-fail '&& mv %[1]s' '&& ${coreutils}/bin/mv %[1]s'
   '';
 
   passthru = {

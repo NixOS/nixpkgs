@@ -24,7 +24,7 @@
 }:
 
 let
-  version = "0.1.926-beta";
+  version = "0.1.933-beta";
 
   unsloth-desktop-unwrapped = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "unsloth-desktop-unwrapped";
@@ -34,19 +34,19 @@ let
       owner = "unslothai";
       repo = "unsloth";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-ogow3FEmpT3XYJ3sr8+CaYV5JSSu282g94NPKN70Lxc=";
+      hash = "sha256-ipSm1pO/hSJ1FtLbvba7cg2oCh1ca23osqWVLCSmv4w=";
     };
 
     cargoRoot = "studio/src-tauri";
     buildAndTestSubdir = finalAttrs.cargoRoot;
-    cargoHash = "sha256-0G1XDtSTvVNDrOAITnnH2u4IEakrJpKnv/SIBPr8JWc=";
+    cargoHash = "sha256-qC83oYU0LZuNaCvEnqL+g+lz/ZhWRhn3rmFYidyVs8A=";
 
     npmRoot = "studio/frontend";
     npmDeps = fetchNpmDeps {
       name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
       inherit (finalAttrs) src;
       sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
-      hash = "sha256-X3rn47RhnT79HsPs+3F4KCod16/zWM8rIOpF7sAaIyM=";
+      hash = "sha256-if/lxGbYglDZZFG35A41Zb7tF3pTXi/LWrWlcnyxuZI=";
     };
 
     cargoBuildFlags = [

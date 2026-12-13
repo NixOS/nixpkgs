@@ -7,7 +7,7 @@
   fetchFromGitHub,
   hatchling,
   lib,
-  orjson,
+  meteorjson,
   pytest-asyncio,
   pytest-httpbin,
   pytestCheckHook,
@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "niquests";
-  version = "3.21.3";
+  version = "3.21.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "niquests";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UzT2fUuhFxjGHsNFH3v8DZisrByHpgqGp7M6BjG3nVY=";
+    hash = "sha256-lOEuQpMJSzgKt8jw4swgxpmYoZAMROdF964/4nyxr6U=";
   };
 
   build-system = [ hatchling ];
@@ -45,17 +45,16 @@ buildPythonPackage (finalAttrs: {
       zstd
       ;
     full = [
-      orjson
+      meteorjson
     ]
     ++ urllib3-future.optional-dependencies.brotli
     ++ urllib3-future.optional-dependencies.socks
-    ++ urllib3-future.optional-dependencies.qh3
     ++ urllib3-future.optional-dependencies.ws
     ++ urllib3-future.optional-dependencies.zstd;
     http3 = urllib3-future.optional-dependencies.qh3;
     ocsp = urllib3-future.optional-dependencies.qh3;
     speedups = [
-      orjson
+      meteorjson
     ]
     ++ urllib3-future.optional-dependencies.brotli
     ++ urllib3-future.optional-dependencies.zstd;

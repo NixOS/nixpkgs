@@ -16,14 +16,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "quark-engine";
-  version = "26.11.1";
+  version = "26.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ev-flow";
     repo = "quark-engine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EtTlhRQf+aLG0odF4/+l8vd8vzL/GP+ltIA8aMPPL9c=";
+    hash = "sha256-edIfo+5r0itcBhTFZgsJiV36CbB1rRnMaSjJdHQ/syw=";
   };
 
   pythonRelaxDeps = [

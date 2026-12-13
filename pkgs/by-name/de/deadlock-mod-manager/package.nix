@@ -242,7 +242,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=mod_manager::steam_manager::tests::set_steam_dir_rejects_invalid_directory"
   ];
 
-  postInstall = lib.optionalString withCef ''
+  postInstall = ''
+    install -Dm644 apps/desktop/src-tauri/dev.stormix.deadlock-mod-manager.metainfo.xml -t $out/share/metainfo
+  ''
+  + lib.optionalString withCef ''
     rm -f "$out/share/Deadlock Mod Manager/chrome-sandbox"
   '';
 

@@ -3,14 +3,14 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
-  telegram-desktop,
+  materialgram,
   withWebkit ? true,
 }:
 
-telegram-desktop.override {
+materialgram.override {
   pname = "ayugram-desktop";
   inherit withWebkit;
-  unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+  unwrapped = materialgram.unwrapped.overrideAttrs (
     finalAttrs: previousAttrs: {
       pname = "ayugram-desktop-unwrapped";
       version = "7.2.9";
@@ -22,6 +22,8 @@ telegram-desktop.override {
         hash = "sha256-JlZWJ+fWdJqgDMpPFLfkfFp/O65eQaA8GQD6ZY/SI/k=";
         fetchSubmodules = true;
       };
+
+      patches = [ ];
 
       # Find the Swift SDK overlays needed by the translation provider.
       # Remove after next release

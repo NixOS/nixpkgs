@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tauri-asset-gst-plugin";
-  version = "0.0.1";
+  version = "0.0.2";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tauri-apps";
     repo = "tauri-gstreamer-plugin";
     tag = "gst-plugin-tauri-v${finalAttrs.version}";
-    hash = "sha256-bn2CnMRIjgLytO0bHMoKnU/gnqfF8ye8fZPrRHibjwE=";
+    hash = "sha256-KgPRNncPrszHiT5jjKlWWcGRp3YQ3RH2DwYI5wfgflg=";
   };
 
-  cargoHash = "sha256-b0RcECJglSrjPe1FdSVUviaHIpoo89RkKRGXjLKAWJE=";
+  cargoHash = "sha256-TIfNIyL3hISx++sO+fqdnJKTPXnNiEr7SA0eZ4HDN10=";
 
   nativeBuildInputs = [
     pkg-config

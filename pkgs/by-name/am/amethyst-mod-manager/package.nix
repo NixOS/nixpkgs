@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   _7zz,
   bash,
@@ -25,17 +26,19 @@
   winetricks,
   xdg-utils,
   withLoot ? true,
+  withMe3 ? !stdenv.hostPlatform.isAarch64,
+  withUmu ? !stdenv.hostPlatform.isAarch64,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "amethyst-mod-manager";
-  version = "2.6.4";
+  version = "2.6.5";
 
   src = fetchFromGitHub {
     owner = "ChrisDKN";
     repo = "Amethyst-Mod-Manager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F/W259hSzYoINXgmjQwihNuLT9+upSEljCwWVypzvB4=";
+    hash = "sha256-lSDqMeDeZipIyacO2iGoZQbIUF0R/1hwsZuoc5YuoKg=";
   };
 
   patches = [
@@ -115,6 +118,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       cryptography
       secretstorage
       certifi
+      sentry-sdk
       xxhash
       # base
       pyside6
@@ -139,12 +143,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     fuse-overlayfs # non-nixos
     glib # gio, gdbus
     libarchive # bsdtar
-    me3
-    umu-launcher # umu-run
     util-linux # flock, ionice, mountpoint
     vgmstream # vgmstream-cli
     xdg-utils # xdg-open, xdg-mime, xdg-settings
-  ];
+  ]
+  ++ lib.optional withMe3 me3
+  ++ lib.optional withUmu umu-launcher; # umu-run
 
   versionCheckProgram = "${placeholder "out"}/bin/amethyst-mod-manager-cli";
   versionCheckProgramArg = "--version";

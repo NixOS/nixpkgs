@@ -206,6 +206,18 @@ in
       '';
     };
 
+    environment.createBinSh = lib.mkOption {
+      default = true;
+      type = lib.types.bool;
+      internal = true;
+      description = ''
+        Whether the system creates `/usr/bin`, `/usr/bin/sh` and the
+        `/bin` symlink to `usr/bin` at activation. Set this to `false`
+        for systems without a writable `/usr`, or when a module provides
+        `/usr/bin` itself.
+      '';
+    };
+
     environment.shells = lib.mkOption {
       default = [ ];
       example = lib.literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
@@ -267,14 +279,24 @@ in
       ''}
     '';
 
-    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] ''
-      # Create the required /bin/sh symlink; otherwise lots of things
-      # (notably the system() function) won't work.
-      mkdir -p /bin
-      chmod 0755 /bin
-      ln -sfn "${cfg.binsh}" /bin/.sh.tmp
-      mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
-    '';
+    # /bin/sh is required by e.g. system(). /bin is a symlink to usr/bin to
+    # avoid the unmerged-usr taint.
+    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] (
+      lib.optionalString cfg.createBinSh ''
+        mkdir -p -m 0755 /usr/bin
+        ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
+        mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
+
+        ln -sfn usr/bin /.bin.tmp
+        if [ -d /bin ] && [ ! -L /bin ]; then
+          mv --exchange --no-target-directory /.bin.tmp /bin
+          rm -f /.bin.tmp/sh
+          rmdir /.bin.tmp
+        else
+          mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
+        fi
+      ''
+    );
 
   };
 

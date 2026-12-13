@@ -24,7 +24,7 @@ in
 # Build the upstream npm CLI to retain Prettier support alongside the Rust formatter.
 stdenv.mkDerivation (finalAttrs: {
   pname = "oxfmt";
-  version = "0.80.0";
+  version = "0.82.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -33,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "oxc-project";
     repo = "oxc";
     tag = "oxfmt_v${finalAttrs.version}";
-    hash = "sha256-eT/CO5Y276lrSIB7NzSOGlTIquOXbg3SD8Y4zHkUa8k=";
+    hash = "sha256-LzAIBmEPovwPF8JnzxyYUab2nP3YJJAsePURPc3zCNM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-ebYn7XXWIKOTTbhEYaAMidg3NamljMvm+0z7RGq/fdA=";
+    hash = "sha256-tpX4xVQxfBiTPky04fJmazxOXYPoMYpFL88nfRVcW14=";
   };
 
   pnpmWorkspaces = [ "oxfmt-app" ];
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-bEgchFS3dLXL0x7pn4DXSeDItHmxkVEBTAPyiqyLnww=";
+    hash = "sha256-aipTMXaWN9viA9g4st1hRkKjcXkAXVLbQMaTONHRq8o=";
   };
 
   nativeBuildInputs = [

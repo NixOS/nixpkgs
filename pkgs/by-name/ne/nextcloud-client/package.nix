@@ -2,6 +2,7 @@
   lib,
   gitUpdater,
   fetchFromGitHub,
+  fetchpatch2,
   qt6Packages,
   stdenv,
   cmake,
@@ -43,6 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+    # https://github.com/nextcloud/desktop/pull/11432
+    (fetchpatch2 {
+      name = "nextcloud-qt6.12.1-support.patch";
+      url = "https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.diff?full_index=1";
+      hash = "sha256-jYsh5+1kuWnPPVi0B1kOnjEGIAdiod1/shb8nFb4SB0=";
+    })
   ];
 
   postPatch = ''

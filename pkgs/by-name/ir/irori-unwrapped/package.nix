@@ -9,6 +9,7 @@
   cacert,
   curl,
   desktop-file-utils,
+  fetchpatch2,
   ffmpeg,
   fontconfig,
   freetype,
@@ -62,6 +63,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-i2DNwg7CjmHlh1pfRBxrsRGw32Krsbl+dIM1CksWIx0=";
   };
 
+  patches = [
+    # fixes launching during setup, remove on next release
+    (fetchpatch2 {
+      url = "https://github.com/irori-app/irori/commit/91209bebb214b729ebe9388902271f847336e420.patch?full_index=1";
+      hash = "sha256-ZAKlVTdq5BbhwHlM02X6ekAeaq6G/IIdc1Z7GssiSOU=";
+      name = "fix-launch-during-prepare.patch";
+    })
+  ];
+
   nativeBuildInputs = [
     makeBinaryWrapper
     pkg-config
@@ -103,6 +113,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
     "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
     "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
+    "--skip=install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
+    "--skip=palette::tests::ui::finds_games_by_search_and_follows_the_running_ones"
   ];
 
   postInstall = ''

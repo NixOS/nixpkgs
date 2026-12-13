@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
-  __srtucturedAttrs = true;
+  __structuredAttrs = true;
   strictDeps = true;
 
   nativeBuildInputs = [

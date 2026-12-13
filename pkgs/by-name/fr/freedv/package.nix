@@ -121,6 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "/codesign/d;/hdiutil/d" src/CMakeLists.txt
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -172,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "USE_STATIC_DEPS" false)
     (lib.cmakeBool "UNITTEST" true)
     (lib.cmakeBool "USE_NATIVE_AUDIO" (with stdenv.hostPlatform; isLinux || isDarwin))
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ];
 
   env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   ncurses,
 }:
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-856OWlnNiGB20571TJg7Ayzcz4r6NqdW5DMDiim09mc=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped pipes.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir $out -p
