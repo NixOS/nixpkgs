@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "jello";
-  version = "2.0.0";
+  version = "2.1.0";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "kellyjonbrazil";
     repo = "jello";
     tag = "v${version}";
-    hash = "sha256-ew2+wAM5e0bvaxK5YbfrOAdXuYHRDDwx+mRufkQhpFw=";
+    hash = "sha256-8W6oixI3IEx86Iw/HtRoDzDRokCn9vrcsoUIgqLo/xc=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
