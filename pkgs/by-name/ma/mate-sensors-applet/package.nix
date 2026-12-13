@@ -35,16 +35,18 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
     itstool
+    libxml2 # xmllint
+    libxslt # xsltproc
   ];
 
   buildInputs = [
     gtk3
-    libxml2
-    libxslt
     libatasmart
     libnotify
     lm_sensors
