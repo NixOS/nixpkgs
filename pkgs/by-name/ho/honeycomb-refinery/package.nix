@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-34iw4RCdKwBp8TRFNcdO6No0AfR8InUGKhTeclDqido=";
 
+  __darwinAllowLocalNetworking = true;
+
   doCheck = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
