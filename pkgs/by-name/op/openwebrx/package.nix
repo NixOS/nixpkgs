@@ -123,7 +123,6 @@ python3Packages.buildPythonApplication rec {
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   passthru = {
     inherit js8py owrx_connector;
