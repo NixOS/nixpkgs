@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   replaceVars,
   meson,
   ninja,
@@ -85,7 +84,6 @@
   libva,
   wayland,
   libwebp,
-  gnutls,
   mjpegtools,
   libGL,
   addDriverRunpath,
@@ -192,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
     srtp
     fluidsynth
     libwebp
-    gnutls
     game-music-emu
     openssl
     libxml2
