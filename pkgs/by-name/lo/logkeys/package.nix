@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf,
   automake,
+  bashNonInteractive,
   which,
   procps,
   kbd,
@@ -21,21 +22,34 @@ stdenv.mkDerivation {
     sha256 = "1k6kj0913imwh53lh6hrhqmrpygqg2h462raafjsn7gbd3vkgx8n";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    which
   ];
   buildInputs = [
-    which
-    procps
-    kbd
+    bashNonInteractive # Shebangs of logkeys-start.sh and logkeys-kill.sh
   ];
 
   postPatch = ''
     substituteInPlace src/Makefile.am --replace 'root' '$(id -u)'
     substituteInPlace configure.ac --replace '/dev/input' '/tmp'
     sed -i '/chmod u+s/d' src/Makefile.am
+
+    # Host ps and dumpkeys, which configure would look up in PATH
+    substituteInPlace configure.ac \
+      --replace-fail '`which ps`' '${lib.getExe' procps "ps"}' \
+      --replace-fail '`which dumpkeys`' '${lib.getExe' kbd "dumpkeys"}'
   '';
+
+  # Skip the PATH checks for ps and dumpkeys
+  configureFlags = [
+    "FOUND_PS=yes"
+    "FOUND_DUMPKEYS=yes"
+  ];
 
   preConfigure = "./autogen.sh";
 
