@@ -24,6 +24,8 @@ buildGoModule {
 
   __structuredAttrs = true;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "TLSRouter is a TLS proxy that routes connections to backends based on the TLS SNI (Server Name Indication) of the TLS handshake";
     homepage = "https://github.com/inetaf/tcpproxy";
