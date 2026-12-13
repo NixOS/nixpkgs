@@ -125,9 +125,16 @@ lib.warnIf (withDocs != null)
       "bash_cv_dev_fd=standard"
       "gt_cv_func_printf_posix=yes"
     ]
-    ++ lib.optionals (stdenv.hostPlatform.libc == "musl") [
-      "--disable-nls"
-    ]
+    ++
+      lib.optionals
+        (
+          stdenv.hostPlatform.libc == "musl"
+          # xsize.h:38:23: error: unknown type name '_GL_INLINE'
+          || stdenv.hostPlatform.isNetBSD
+        )
+        [
+          "--disable-nls"
+        ]
     ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
       # /dev/fd is optional on FreeBSD. we need it to work when built on a system
       # with it and transferred to a system without it! This includes linux cross.
