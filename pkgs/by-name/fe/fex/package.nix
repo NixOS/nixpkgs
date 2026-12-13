@@ -273,7 +273,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/FEX-Emu/FEX/releases/tag/FEX-${finalAttrs.version}";
     platforms = [ "aarch64-linux" ];
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ andre4ik3 ];
+    maintainers = with lib.maintainers; [
+      andre4ik3
+      iedame
+    ];
     mainProgram = "FEXBash";
   };
 })
