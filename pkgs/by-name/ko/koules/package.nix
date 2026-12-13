@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-w2+T/q/uvVmYO/RBACQOZ6hKi6yr1+5SjJMEbe/kohs=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     imake
     gccmakedep
@@ -42,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Debian maintains lots of patches for koules. Let's include all of them.
   prePatch = ''
-    patches="$patches $(cat ${debian-extras}/patches/series | sed 's|^|${debian-extras}/patches/|')"
+    appendToVar patches $(cat ${debian-extras}/patches/series | sed 's|^|${debian-extras}/patches/|')
   '';
 
   postPatch = ''
