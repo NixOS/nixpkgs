@@ -4,6 +4,7 @@
   fetchFromGitHub,
   python3Packages,
   installShellFiles,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,10 +18,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     python3Packages.wrapPython
     installShellFiles
   ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of tests/script/bootstrap.sh and tests/script/runtests.sh
+  ];
+
   propagatedBuildInputs = with python3Packages; [ pyserial ];
   installPhase = ''
     mkdir $out
