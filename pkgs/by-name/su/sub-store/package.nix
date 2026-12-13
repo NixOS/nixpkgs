@@ -16,13 +16,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "sub-store";
-  version = "2.44.37";
+  version = "2.44.51";
 
   src = fetchFromGitHub {
     owner = "sub-store-org";
     repo = "Sub-Store";
     tag = finalAttrs.version;
-    hash = "sha256-A917WORSAETD3uHtwGJ8OV1r8jSdKqfJpge8jOJtTtQ=";
+    hash = "sha256-P+H2FQrGz0qmLMP2q8Go7TyvLZW/oqiK+fnXy8eK+GY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
@@ -49,7 +49,7 @@ buildNpmPackage (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-CmAmZycO/ObCChi3vUOK+WofPrzgPOQfyuhsHmK9lNg=";
+    hash = "sha256-oGSuTF2mVg9Cy3wvwYMENlrCdmWzJzvhPgOe9RiQWps=";
   };
 
   npmConfigHook = pnpmConfigHook;
