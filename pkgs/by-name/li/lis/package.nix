@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.ssisc.org/lis/dl/lis-${finalAttrs.version}.zip";
     hash = "sha256-JFiMZjeov/4tbl2Gaiz2ibrP2jAdXicLdQ548wsgvkg=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of the example test scripts test.sh and defs
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 
