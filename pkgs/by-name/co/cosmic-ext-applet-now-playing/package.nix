@@ -32,7 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rustPlatform.bindgenHook
   ];
 
-  buildInputs = [ dbus libxkbcommon wayland vulkan-loader ];
+  buildInputs = [
+    dbus
+    libxkbcommon
+    wayland
+    vulkan-loader
+  ];
 
   dontUseJustBuild = true;
   dontUseJustCheck = true;
@@ -46,7 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-now-playing"
   ];
 
-  passthru.updateScript = nix-update-script {};
+  passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing/releases/tag/v0.2.1";
