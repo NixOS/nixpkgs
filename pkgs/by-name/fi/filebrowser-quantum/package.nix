@@ -78,6 +78,8 @@ buildGo127Module {
     "-X github.com/gtsteffaniak/filebrowser/backend/internal/version.Version=testing"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     inherit frontend;
     updateScript = nix-update-script {
