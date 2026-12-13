@@ -45,13 +45,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dartsim";
-  version = "6.20.3";
+  version = "6.20.4";
 
   src = fetchFromGitHub {
     owner = "dartsim";
     repo = "dart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hOFJEV3cWo83QrBIMSYY27Mb0WCsQj7bBNa2B2TW0ME=";
+    hash = "sha256-FyhqwUSVqzR+a+D8m5BxDucgXh3JeyDEDccbM+qM4xc=";
   };
 
   buildFlags =
