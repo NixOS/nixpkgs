@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0b7wc2gvgnyp54rxf1n9arn6ymrvdb633v6b3ah138hw4gg8lx7k";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [ curl ];
 
@@ -30,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     sed -i "s#/usr#$out#" src/dirb.c
+    substituteInPlace configure.ac \
+      --replace-fail 'curl-config --' '${lib.getExe' (lib.getDev curl) "curl-config"} --'
   '';
 
   # Workaround build failure on -fno-common toolchains like upstream
