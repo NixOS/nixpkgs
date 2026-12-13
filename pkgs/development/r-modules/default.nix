@@ -1561,6 +1561,7 @@ let
       libjpeg
       zlib
     ];
+    dicomtk = [ pkgs.zlib ];
     diffHic = with pkgs; [
       xz
       bzip2
