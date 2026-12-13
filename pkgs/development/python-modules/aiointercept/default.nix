@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
     "aiointercept.pytest_plugin"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     ddt
     httpx
