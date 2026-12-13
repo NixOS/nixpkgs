@@ -135,6 +135,10 @@ let
       # APEI Generic Hardware Error Source
       ACPI_APEI_GHES = (option yes);
 
+      # Competing driver for the same power button as ACPI_BUTTON; it powers
+      # the machine off mid-s2idle-resume (NixOS/nixpkgs#577729).
+      ACPI_TINY_POWER_BUTTON = no;
+
       # Without this, on some hardware the kernel fails at some
       # point after the EFI stub has executed but before a console
       # is set up. Regardless, it's good to have the extra debug
