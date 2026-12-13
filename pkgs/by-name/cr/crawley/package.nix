@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
       --zsh <(echo "complete -o nospace -C $out/bin/crawley crawley")
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Unix-way web crawler";
     homepage = "https://github.com/s0rg/crawley";
