@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   gitUpdater,
 }:
 
@@ -13,6 +14,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-common-${finalAttrs.version}.tar.xz";
     sha256 = "QrfCzuJo9x1+HBrU9pvNoOzWVXipZyIYfGt2N40mugo=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of mate-autogen and mate-doc-common
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 

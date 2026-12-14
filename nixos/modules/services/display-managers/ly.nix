@@ -228,7 +228,7 @@ in
         serviceConfig = {
           Type = "idle";
           StandardInput = "tty";
-          TTYPath = "/dev/tty${toString finalConfig.tty}";
+          TTYPath = "/dev/tty${toString finalConfig.x_vt}";
           TTYReset = "yes";
           TTYVHangup = "yes";
         };

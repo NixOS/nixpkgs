@@ -2525,8 +2525,8 @@ self: super: with self; {
 
   bitstring = callPackage ../development/python-modules/bitstring { };
 
-  # Only for pyln-proto, which still uses the bitstring 4 API; remove once
-  # pyln-proto supports bitstring 5.
+  # Only for pyln-proto and pyvex, which still use the bitstring 4 API; remove once
+  # they support bitstring 5.
   bitstring_4 = callPackage ../development/python-modules/bitstring/4.nix { };
 
   bitstruct = callPackage ../development/python-modules/bitstruct { };

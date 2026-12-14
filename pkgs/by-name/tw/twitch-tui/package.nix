@@ -1,24 +1,25 @@
 {
   lib,
   fetchFromGitHub,
-  rustPlatform,
+  rustPackages_1_100,
   nix-update-script,
   pkg-config,
   openssl,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# Requires Rust 1.100, switch back to rustPlatform when it is the default
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "twitch-tui";
-  version = "3.0.0";
+  version = "3.0.3";
 
   src = fetchFromGitHub {
     owner = "Xithrius";
     repo = "twitch-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xPCv+69e9JIPl7K59r8PfGeuqqJcwO4ZXXHNuWMc/FA=";
+    hash = "sha256-+wejhvBvuBwaxnOqy6Bk9E37L894UmoHHnUBplg74AQ=";
   };
 
-  cargoHash = "sha256-kUAv0+BpC3l2Z8Tos/X7bysrjoqXODBPdJ9fz6Wocx4=";
+  cargoHash = "sha256-xVcySDXVdXSffysVJr5e+7bm3uaeWM/rKYRQSF+eg2g=";
 
   nativeBuildInputs = [
     pkg-config

@@ -8,10 +8,7 @@
   pkg-config,
   util-linuxMinimal,
   dbus,
-  glib,
   libinput,
-  pulseaudio,
-  pipewire,
   udev,
   lsof,
   xkeyboard_config,
@@ -41,15 +38,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     util-linuxMinimal
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [
     dbus
-    glib
     libinput
-    pulseaudio
-    pipewire
     udev
     lsof
   ];
