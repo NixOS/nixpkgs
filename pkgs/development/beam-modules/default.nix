@@ -66,6 +66,7 @@ makeScopeWithSplicing' {
       # Remove old versions of elixir, when the supports fades out:
       # https://hexdocs.pm/elixir/compatibility-and-deprecations.html
 
+      deps_nix = callPackage ./deps_nix { };
       ex_doc = callPackage ./ex_doc { };
 
       elixir-ls = callPackage ./elixir-ls { };
