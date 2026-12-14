@@ -5,6 +5,7 @@
   dpkg,
   libuuid,
   libx11,
+  libfido2,
   curlMinimal,
   openssl_3_5,
   libsecret,
@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
           stdenv.cc.cc
           libuuid
           libx11
+          libfido2
           curlMinimal
           openssl_3_5
           libsecret
