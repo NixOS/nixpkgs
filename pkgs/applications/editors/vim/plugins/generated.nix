@@ -4396,11 +4396,11 @@ final: prev: {
 
   csvview-nvim = buildVimPlugin {
     pname = "csvview.nvim";
-    version = "1.3.0-unstable-2026-12-07";
+    version = "1.4.0";
     src = fetchFromGitHub {
       owner = "hat0uma";
       repo = "csvview.nvim";
-      rev = "41b68cfa41ba587cce9dba48c047f4ca0befa02d";
+      tag = "v1.4.0";
       hash = "sha256-abDGPZi4oMg9bUNxdm497esen4E9NhAktcYUUM9z5Gk=";
     };
     meta.homepage = "https://github.com/hat0uma/csvview.nvim/";
