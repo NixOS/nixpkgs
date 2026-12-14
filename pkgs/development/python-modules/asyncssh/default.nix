@@ -4,6 +4,7 @@
   buildPythonPackage,
   cryptography,
   fetchFromGitHub,
+  fetchpatch,
   fido2,
   gssapi,
   ifaddr,
@@ -65,6 +66,12 @@ buildPythonPackage (finalAttrs: {
     # However that broke the test on NixOS, failing with
     # "Operation not permitted"
     ./fix-sftp-chmod-test-nixos.patch
+
+    # backport patch to fix tests with latest openssl
+    (fetchpatch {
+      url = "https://github.com/ronf/asyncssh/commit/1951b9117abc138f19ef590bbb2b7b7cc8830b9e.diff";
+      hash = "sha256-JOZ4jZnsp4TZ88QjUvCAdyvbCMNJkUCtYOmswlXwL0M=";
+    })
   ];
 
   disabledTests = [
