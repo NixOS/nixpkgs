@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
   ];
 
   dontUnpack = true;
+  dontAutoPatchelf = true;
+  dontStrip = true;
 
   # can't find anything on the internet about these files, no clue what they do
   autoPatchelfIgnoreMissingDeps = [
@@ -134,6 +136,23 @@ stdenv.mkDerivation rec {
 
     rm "$out/lib/Plasticity/libvulkan.so.1"
     ln -s -t "$out/lib/Plasticity" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
+
+    gappsWrapperArgs+=(
+      --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          libglvnd
+          (lib.getLib stdenv.cc.cc)
+        ]
+      }:$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer"
+    )
+  '';
+
+  postFixup = ''
+    # pk.node appears to verify its own on-disk integrity at startup; modifying
+    # it with patchelf causes the renderer to crash with SIGSEGV (exit code 139).
+    mv "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node" "$TMPDIR/pk.node"
+    autoPatchelf -- "$out"
+    mv "$TMPDIR/pk.node" "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node"
   '';
 
   meta = {
