@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "onionprobe";
-  version = "1.4.1";
+  version = "1.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    sha256 = "sha256-RcEsiYKeNEQil0qp1WzGU9HiCi8iXnPuGK65lcpHor4=";
+    sha256 = "sha256-PsVJhngdZwr7WXaM/67m/HKRmbPkDKEm3ZbCAZJY5VA=";
   };
 
   build-system = with python3Packages; [
