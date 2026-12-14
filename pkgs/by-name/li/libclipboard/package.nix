@@ -7,6 +7,7 @@
   libxau,
   libxdmcp,
   lib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)" \
+      --replace-fail "set(LIBCLIPBOARD_VERSION_MINOR 0" "set(LIBCLIPBOARD_VERSION_MINOR 1"
   '';
 
   buildInputs = [
@@ -41,6 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    versionCheck = true;
+  };
+
   meta = {
     description = "Lightweight cross-platform clipboard library";
     homepage = "https://jtanx.github.io/libclipboard";
@@ -48,5 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.unix;
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.sigmanificient ];
+    pkgConfigModules = [ "libclipboard" ];
   };
 })
