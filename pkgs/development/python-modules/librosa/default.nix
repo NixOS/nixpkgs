@@ -22,7 +22,6 @@
   soxr,
 
   # tests
-  packaging,
   pytest-cov-stub,
   pytest-mpl,
   pytestCheckHook,
@@ -33,7 +32,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "librosa";
-  version = "1.0.1";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -41,11 +40,15 @@ buildPythonPackage (finalAttrs: {
     repo = "librosa";
     tag = finalAttrs.version;
     fetchSubmodules = true; # for test data
-    hash = "sha256-A3Pc33UMegFFe30H3J35+t5yKoVRGRV74VoWVUBDmy0=";
+    hash = "sha256-qfOdVyz06+5ferQc+9gvDLUOQ4tdYKyWHGd9mOjFT6Q=";
   };
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [
+    # Only `lazy.attach_stub` is used, which is available in 0.4
+    "lazy_loader"
+  ];
   dependencies = [
     decorator
     joblib
@@ -66,7 +69,6 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "librosa" ];
 
   nativeCheckInputs = [
-    packaging
     pytest-cov-stub
     pytest-mpl
     pytestCheckHook
@@ -77,14 +79,20 @@ buildPythonPackage (finalAttrs: {
   ++ finalAttrs.passthru.optional-dependencies.display;
 
   disabledTests = [
-    # requires network access
+    # Require internet access
     "test_cite_badversion"
+    "test_cite_missing_bib_entry"
     "test_cite_released"
     "test_cite_unreleased"
+    "test_core_phase3_return_types"
     "test_example"
     "test_example_info"
+    "test_hybrid_tempogram_deprecations"
+    "test_interp_variable_grids"
     "test_load_resample"
     "test_loadx"
+    "test_stream_file_and_bridge_parity"
+    "test_stream_invalid_sources_and_bounds"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # AssertionError (numerical comparison fails)
@@ -95,6 +103,7 @@ buildPythonPackage (finalAttrs: {
     "test_nnls_matrix"
     "test_nnls_multiblock"
     "test_onset_detect"
+    "test_onset_strength_complex_phase_reset"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Flaky (numerical comparison fails)
