@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "klayout";
-  version = "0.30.14";
+  version = "0.30.14-1";
 
   src = fetchFromGitHub {
     owner = "KLayout";
     repo = "klayout";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PNRVLl93aClju06fROow5mVvQuRddoj4uqbY0fWKv7I=";
+    hash = "sha256-rxr6l6z1L9qqxMeeB2PDzNUBOowM0wqQIqvDbByEx24=";
   };
 
   __structuredAttrs = true;
