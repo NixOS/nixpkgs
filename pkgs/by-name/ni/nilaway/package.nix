@@ -1,11 +1,11 @@
 {
   lib,
-  buildGoModule,
+  buildGoLatestModule,
   fetchFromGitHub,
   unstableGitUpdater,
 }:
 
-buildGoModule {
+buildGoLatestModule {
   pname = "nilaway";
   version = "0-unstable-2025-03-07";
 
