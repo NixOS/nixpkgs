@@ -253,7 +253,9 @@ let
           git-binary = pkgs.git;
         };
 
-        cascade = callPackage ../development/ocaml-modules/cascade { };
+        cascade = callPackage ../development/ocaml-modules/cascade {
+          inherit (pkgs) git;
+        };
 
         cbor = callPackage ../development/ocaml-modules/cbor { };
 
