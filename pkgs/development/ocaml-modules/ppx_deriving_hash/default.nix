@@ -31,14 +31,6 @@ buildDunePackage (finalAttrs: {
     inherit (param) hash;
   };
 
-  # OCaml 5.5 allocates in these two polymorphic recursive list tests.
-  postPatch = lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.4") ''
-    sed -i '/"list2" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/alloc.ml
-    sed -i '/"list2" >::/a #endif' test/alloc.ml
-    sed -i '/"list" >::/i #if OCAML_VERSION < (5, 5, 0) || OCAML_VERSION >= (5, 6, 0)' test/giltho/alloc.ml
-    sed -i '/"list" >::/a #endif' test/giltho/alloc.ml
-  '';
-
   propagatedBuildInputs = [
     ppxlib
     ppx_deriving
