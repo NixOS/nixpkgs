@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "localsend-cli";
-  version = "1.19.0";
+  version = "1.19.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "localsend";
     repo = "localsend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9HDKDdYhiDow71C3xlgkBNnTFKM18QoTa3YADh6Dz88=";
+    hash = "sha256-o46tfQ0rgdp0wU2tAosWBIuGawN/BbFCSdQAnyGi8i4=";
   };
 
-  cargoHash = "sha256-Wkkn+gpYcvmYTVejwuq9PfVsfFm3IwwZQpRUuC7Ir8M=";
+  cargoHash = "sha256-mWkDXIWDCGveJdMsKHYKJyXVRBouq1w88Unp4Kb0LpA=";
 
   buildAndTestSubdir = "cli";
 
