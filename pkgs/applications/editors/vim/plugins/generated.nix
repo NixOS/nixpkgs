@@ -8379,12 +8379,12 @@ final: prev: {
 
   jj-nvim = buildVimPlugin {
     pname = "jj.nvim";
-    version = "0.8.1";
+    version = "0.9.0";
     src = fetchFromGitHub {
       owner = "NicolasGB";
       repo = "jj.nvim";
-      tag = "v0.8.1";
-      hash = "sha256-RDubGBSchaq8wWY063wlGu8wLPZDiZGPKCvplJJAzak=";
+      tag = "v0.9.0";
+      hash = "sha256-lAK72DvXKrLu2PImNel6NJ+dr2a7hYi6NQfo5d/zfe0=";
     };
     meta.homepage = "https://github.com/NicolasGB/jj.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
