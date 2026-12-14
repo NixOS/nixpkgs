@@ -20258,6 +20258,13 @@
     github = "subterfugue";
     githubId = 46468162;
   };
+  monda72 = {
+    name = "Janis Lange";
+    email = "monda72@proton.me";
+    matrix = "@ogflake:matrix.org";
+    github = "monda72";
+    githubId = 173689820;
+  };
   moni = {
     email = "nix@4rsxyzt.fyi";
     matrix = "@fortuneteller2k:matrix.org";
