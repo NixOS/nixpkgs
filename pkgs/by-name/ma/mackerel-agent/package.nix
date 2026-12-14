@@ -10,20 +10,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "mackerel-agent";
-  version = "0.87.3";
+  version = "0.88.0";
 
   src = fetchFromGitHub {
     owner = "mackerelio";
     repo = "mackerel-agent";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-oNGo59TnLsjgrmXkLCmwv6zrNCKAM/ckZk+J55LNvn8=";
+    sha256 = "sha256-Jj27H9xrC05037pK2RdBQftJLG92Y+r+v+9fDzl9kR0=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
   nativeCheckInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ net-tools ];
   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ iproute2 ];
 
-  vendorHash = "sha256-qKOHO8f5+AdoKUiFKjbAkfTy+YCg1q6vdfl4Yz9LPzc=";
+  vendorHash = "sha256-uCmKsUGZsmyWM4qjnc7ksCHQQOFLkKj3b40te+CkpCE=";
 
   subPackages = [ "." ];
 
