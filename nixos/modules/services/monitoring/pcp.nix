@@ -29,6 +29,8 @@ let
     tmpDir = "/var/lib/pcp/tmp";
     runDir = "/run/pcp";
     archiveDir = "/var/log/pcp/pmlogger";
+    remoteArchiveDir = "/var/log/pcp/pmproxy";
+    saDir = "/var/log/pcp/sa";
   };
 
   pmdaEntries = lib.concatStringsSep "\n" (
@@ -71,6 +73,12 @@ let
     PCP_TMP_DIR = paths.tmpDir;
     PCP_RUN_DIR = paths.runDir;
     PCP_ARCHIVE_DIR = paths.archiveDir;
+    # The packaged pcp.conf points these at (read-only) store paths; the
+    # maintenance scripts (pmlogger_daily) cd into the first and write
+    # daily reports into the second.  pcp.env leaves variables already
+    # set in the environment untouched, so overriding them here works.
+    PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
+    PCP_SA_DIR = paths.saDir;
     PWDCMND = "pwd";
   };
 
@@ -131,6 +139,9 @@ let
     pkgs.findutils
     pkgs.util-linux
     pkgs.procps
+    # The PCP maintenance scripts (pmlogger_daily, ...) probe for helper
+    # executables with which(1) when registering callbacks
+    pkgs.which
     cfg.package
   ];
 in
@@ -281,6 +292,7 @@ in
       "d /var/log/pcp/pmlogger 0775 pcp pcp -"
       "d /var/log/pcp/pmie     0775 pcp pcp -"
       "d /var/log/pcp/pmproxy  0775 pcp pcp -"
+      "d /var/log/pcp/sa       0775 pcp pcp -"
       "d /run/pcp              0775 pcp pcp -"
       "L+ /var/lib/pcp/pmns    - - - - ${cfg.package}/var/lib/pcp/pmns"
       "L+ /var/lib/pcp/pmdas   - - - - ${cfg.package}/var/lib/pcp/pmdas"
