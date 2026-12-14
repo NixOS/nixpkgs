@@ -13,12 +13,12 @@
   dbus,
   expat,
   glib,
-  libX11,
-  libXcomposite,
-  libXdamage,
-  libXext,
-  libXfixes,
-  libXrandr,
+  libx11,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxrandr,
   libgbm,
   libglvnd,
   libxcb,
@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "ardia-bin";
   version = "0.2.51";
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Linux x86_64 standalone tarball (also published as .deb/.rpm/AppImage).
   # Its lib/ardia/cli/ bundle is the same CLI tarball fetched separately
@@ -71,12 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
     dbus.lib
     expat
     glib
-    libX11
-    libXcomposite
-    libXdamage
-    libXext
-    libXfixes
-    libXrandr
+    libx11
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
     libgbm
     libxcb
     libxkbcommon
