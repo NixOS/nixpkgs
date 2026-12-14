@@ -97,7 +97,12 @@ in
       }
 
       (lib.mkIf cfg.enableRedirector {
-        security.wrappers."keybase-redirector".source = "${pkgs.kbfs}/bin/redirector";
+        security.wrappers."keybase-redirector" = {
+          setuid = true;
+          owner = "root";
+          group = "root";
+          source = "${pkgs.kbfs}/bin/redirector";
+        };
 
         systemd.tmpfiles.settings."10-kbfs"."/keybase".d = {
           user = "root";
