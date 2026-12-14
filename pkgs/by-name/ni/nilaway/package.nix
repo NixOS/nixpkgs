@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  unstableGitUpdater,
 }:
 
 buildGoModule {
@@ -30,6 +31,8 @@ buildGoModule {
     # test all paths
     unset subPackages
   '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     description = "Static Analysis tool to detect potential Nil panics in Go code";
