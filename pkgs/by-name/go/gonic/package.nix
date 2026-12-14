@@ -16,6 +16,7 @@
   transcodingSupport ? true,
   ffmpeg,
   mpv,
+  fetchpatch2,
 }:
 
 buildGoModule (finalAttrs: {
@@ -29,6 +30,14 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-OynYgtqWNMyrUvysi9cNqL0nAfUXP8cOEx02lSP6E7E=";
+
+  patches = [
+    (fetchpatch2 {
+      name = "cve-2026-142316.patch";
+      url = "https://github.com/sentriz/gonic/commit/3294de97e583ce3254120a68911684a095322911.patch?full_index=1";
+      hash = "sha256-+l0VBLpSqXKAJAmVIuA2UzdHeTSyamk4EjUXpxRD84o=";
+    })
+  ];
 
   # TODO(Profpatsch): write a test for transcoding support,
   # since it is prone to break
