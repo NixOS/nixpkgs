@@ -53,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
+    extraArgs = [
+      "--version=branch"
+      # base the version on release tags (v1.0.4), not other tags
+      "--version-regex=v(.*)"
+    ];
   };
 
   meta = {
@@ -69,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
         cc-by-30
         cc-by-sa-30
       ];
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    mainProgram = "wordwarvi";
   };
-  platforms = lib.platforms.linux;
-  mainProgram = "wordwarvi";
 })
