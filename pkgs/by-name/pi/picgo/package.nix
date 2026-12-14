@@ -17,7 +17,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "picgo";
-  version = "3.0.5";
+  version = "3.1.0";
 
   strictDeps = true;
 
@@ -25,13 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Molunerfinn";
     repo = "PicGo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8n3Xg6ddFBeBPBfpAHMp7NmuV62utHRf9DLU53d0VE4=";
+    hash = "sha256-faZlxy8rzvDPREJ/8LTlJ+dNn4klPiP9k3v8ZWyn33g=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    hash = "sha256-Lh4Goa7zeV53UqvA2a4hrrnHaJ2LxWt+G7+K/YsMDdo=";
+    hash = "sha256-oatxhcNf5z9KS3u6ep/CW+xFszY50xtlKdykc383Fzg=";
     fetcherVersion = 5;
   };
 
