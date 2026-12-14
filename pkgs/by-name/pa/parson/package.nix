@@ -4,9 +4,10 @@
   fetchFromGitHub,
   meson,
   ninja,
+  testers,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "parson";
   version = "1.5.3";
 
@@ -22,11 +23,17 @@ stdenv.mkDerivation {
     ninja
   ];
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    versionCheck = true;
+  };
+
   meta = {
     description = "Lightweight JSON library written in C";
     homepage = "https://github.com/kgabis/parson";
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ sigmanificient ];
+    pkgConfigModules = [ "parson" ];
   };
-}
+})
