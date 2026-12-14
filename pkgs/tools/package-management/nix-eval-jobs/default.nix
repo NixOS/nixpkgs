@@ -1,6 +1,5 @@
 {
   lib,
-  boost,
   fetchFromGitHub,
   meson,
   ninja,
@@ -26,7 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
-    boost
     curl
     mimalloc
     nlohmann_json
