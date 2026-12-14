@@ -7,7 +7,6 @@
 let
   cfg = config.services.pcp;
 
-  pcpConf = "${cfg.package}/share/pcp/etc/pcp.conf";
   pcpDir = "${cfg.package}/share/pcp";
 
   # PMDA domain numbers
@@ -32,6 +31,43 @@ let
     remoteArchiveDir = "/var/log/pcp/pmproxy";
     saDir = "/var/log/pcp/sa";
   };
+
+  # The packaged pcp.conf bakes in build-time store paths.  libpcp
+  # consumers (pmpost, ...) read the conf file directly and do not
+  # consult the environment, so rewrite the path variables to the
+  # runtime locations (the same ones the services get via pcpEnv).
+  pcpConfOverrides = {
+    PCP_LOG_DIR = paths.logDir;
+    PCP_VAR_DIR = paths.varDir;
+    PCP_TMP_DIR = paths.tmpDir;
+    PCP_RUN_DIR = paths.runDir;
+    PCP_ARCHIVE_DIR = paths.archiveDir;
+    PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
+    PCP_SA_DIR = paths.saDir;
+  };
+
+  pcpConf = pkgs.writeText "pcp.conf" (
+    lib.concatStringsSep "\n" (
+      map
+        (
+          line:
+          let
+            name = lib.head (lib.splitString "=" line);
+          in
+          if lib.hasAttr name pcpConfOverrides then "${name}=${pcpConfOverrides.${name}}" else line
+        )
+        # builtins.readFile propagates the store path context of the
+        # file to the result and lib.splitString propagates it further
+        # to every fragment; a fragment like "#" then makes
+        # builtins.hasAttr fail with "not allowed to refer to a store
+        # path", so drop the context up front.
+        (
+          lib.splitString "\n" (
+            builtins.unsafeDiscardStringContext (builtins.readFile "${cfg.package}/share/pcp/etc/pcp.conf")
+          )
+        )
+    )
+  );
 
   pmdaEntries = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (
@@ -331,7 +367,10 @@ in
         Type = if hasBccPmda then "simple" else "forking";
         ExecStart = "${cfg.package}/libexec/pcp/bin/pmcd" + lib.optionalString hasBccPmda " -f -q 60 -t 30";
         Restart = "on-failure";
-        RuntimeDirectory = "pcp";
+        # /run/pcp comes from the tmpfiles rules above (pcp:pcp):
+        # pmlogger_check invokes pmlogger_daily -K as the pcp user,
+        # which needs to write its pid file there.  A RuntimeDirectory
+        # here would reset the ownership to root on every start.
         StateDirectory = "pcp";
       }
       // lib.optionalAttrs (!hasBccPmda) {
