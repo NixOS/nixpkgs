@@ -6144,7 +6144,6 @@ with pkgs;
   zigStdenv = if stdenv.cc.isZig then stdenv else lowPrio zig.passthru.stdenv;
 
   inherit (callPackages ../development/tools/zls { })
-    zls_0_14
     zls_0_15
     zls_0_16
     zls_0_17
