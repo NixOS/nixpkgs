@@ -3422,10 +3422,10 @@
   };
 
   vhdl = {
-    version = "2.0.3-unstable-2026-10-24";
+    version = "2.1.1-unstable-2026-12-12";
     url = "github:jpt13653903/tree-sitter-vhdl";
-    rev = "0d5d60b269c7f9861c2bada7cef58fe62e6e7879";
-    hash = "sha256-wBmJlUFjK1E2nDdz3S+lm3QzVIStRfV2/LIXPiqsGFY=";
+    rev = "2c1f70a3d2fdfb5828fb87d11df58822a1d642bd";
+    hash = "sha256-4MUbE3sKOndeBRT0G1t9QlaZvLw5I9/7220NZ/cKLuc=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
