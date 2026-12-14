@@ -18076,6 +18076,12 @@
     github = "m1dugh";
     githubId = 42266017;
   };
+  m1m3-50 = {
+    email = "Aleks@nderZien.com";
+    github = "m1m3-50";
+    githubId = 22048614;
+    name = "Aleksander Zien";
+  };
   m3l6h = {
     email = "admin@michaelhollingworth.io";
     name = "Michael Hollingworth";
