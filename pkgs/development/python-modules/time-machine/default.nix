@@ -24,17 +24,6 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-J7SWJzjmpmiAw3S5xykI0MBFw4ysgPjKgTBexfMshXk=";
   };
 
-  # Only use -mno-omit-leaf-frame-pointer where supported
-  # https://github.com/adamchainz/time-machine/pull/692
-  # FIXME: remove in next update
-  patches = lib.optionals (!stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.isAarch64) [
-    (fetchpatch2 {
-      url = "https://github.com/adamchainz/time-machine/commit/42b65d0bc3c08fc4647ecf3375b6119a2be56b34.patch?full_index=1";
-      excludes = [ "docs/changelog.rst" ];
-      hash = "sha256-dlmOk7zwHF7/SVawmrwXHc7+BEqBrk37uT7GcZwVz+E=";
-    })
-  ];
-
   build-system = [ setuptools ];
 
   dependencies = [ python-dateutil ];
