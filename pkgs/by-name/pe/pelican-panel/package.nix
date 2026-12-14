@@ -10,8 +10,6 @@
   enablePlugins ? false,
 }:
 php85.buildComposerProject2 (finalAttrs: {
-  name = "${finalAttrs.pname}-${finalAttrs.version}";
-
   pname = "pelican-panel";
   version = "1.0.0";
 
@@ -52,6 +50,10 @@ php85.buildComposerProject2 (finalAttrs: {
     ln -s ${dataDir}/plugins $out/plugins
     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
     ln -s ${dataDir}/storage $out/storage
+
+    # Updates the version reported in the app
+    substituteInPlace $out/config/app.php \
+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
 
     runHook postInstall
   '';
