@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyramid";
-  version = "2.1";
+  version = "2.2a1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Pylons";
     repo = "pyramid";
     tag = finalAttrs.version;
-    hash = "sha256-N0zH0BpS9ImSTWeADBOBSgLYI062sdLxTzwBENAawFc=";
+    hash = "sha256-erjCNcbYoOzVlgKVUE5PCmY1gC7QcCLR2DaRh6ivwb4=";
   };
 
   build-system = [ setuptools_80 ];
