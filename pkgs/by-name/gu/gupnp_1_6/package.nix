@@ -13,6 +13,7 @@
   libsoup_3,
   libxml2,
   gnome,
+  python3,
   testers,
 }:
 
@@ -42,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
     gobject-introspection
     vala
     gi-docgen
+  ];
+
+  buildInputs = [
+    python3 # for gupnp-binding-tool-1.6 shebang
   ];
 
   propagatedBuildInputs = [
