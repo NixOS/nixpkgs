@@ -39,6 +39,7 @@
   wayland-scanner,
   zenity,
   # for passthru.tests
+  freerdp,
   sdl12-compat,
   sdl2-compat,
   sdl3-image,
@@ -253,6 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
       // sdl2-compat.tests
       // {
         inherit
+          freerdp
           sdl12-compat
           sdl2-compat
           sdl3-image

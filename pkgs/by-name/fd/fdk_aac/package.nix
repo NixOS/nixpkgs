@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   exampleSupport ? false, # Example encoding program
+  fetchpatch,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,6 +14,14 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/opencore-amr/fdk-aac/fdk-aac-${finalAttrs.version}.tar.gz";
     hash = "sha256-cLlYV7lY+495RIkweoeEXd5MwfzqBg8/KfQOSy/hbII=";
   };
+
+  # backport i686 build fix
+  patches = lib.optionals stdenv.hostPlatform.isi686 [
+    (fetchpatch {
+      url = "https://github.com/mstorsjo/fdk-aac/commit/c41c3c7516ea8d0d78a53b96b30bed3a29745cc6.diff";
+      hash = "sha256-x5cVaXCiUjugHWZO5fZlX2frEuqIfLCuxB0ildlSub8=";
+    })
+  ];
 
   outputs = [
     "out"

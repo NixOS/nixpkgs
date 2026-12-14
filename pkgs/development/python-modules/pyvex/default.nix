@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  bitstring,
+  bitstring_4,
   buildPackages,
   buildPythonPackage,
   cffi,
@@ -34,7 +34,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    bitstring
+    # pyvex requires bitstring<5 (uses the removed ConstBitStream API)
+    bitstring_4
     cffi
   ];
 

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   bzip2,
   callPackage,
   coreutils,
@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     bzip2
     freetype
     ghostscript
@@ -57,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     nukeReferences
     pkg-config
@@ -68,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
     # specify delegates explicitly otherwise `gm` will invoke the build
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
+    # Host delegate programs, which configure does not find in PATH
+    "DOTDecodeDelegate=${lib.getExe' graphviz "dot"}"
+    "PSDelegate=${lib.getExe ghostscript}"
     (lib.enableFeature true "shared")
     (lib.withFeature true "frozenpaths")
     (lib.withFeatureAs true "quantum-depth" (toString quantumdepth))

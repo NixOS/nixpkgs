@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
   libx11,
   libxinerama,
@@ -50,12 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail gtk+-2.0 gtk+-3.0
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    perl # Runs make.pl
     pkg-config
     makeWrapper
     copyDesktopItems
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of eaglemode.sh and emArch.sh
     perl
     libx11
     libxinerama

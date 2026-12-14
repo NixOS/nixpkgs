@@ -15,6 +15,9 @@
   "batterytime@typeof.pw" = "battery-time-2";
   "batime@martin.zurowietz.de" = "battery-time";
 
+  "bluetooth-battery@gra4ev" = "bluetooth-battery-2";
+  "bluetooth-battery@michalw.github.com" = "bluetooth-battery";
+
   "clipboard-history@alexsaveau.dev" = "clipboard-history";
   "clipboard-history@Diyar1877" = "clipboard-history-2";
   "clipboard-history@manouchehr" = "clipboard-history-3";
@@ -27,9 +30,6 @@
 
   "FuzzyClock@johngoetz" = "fuzzy-clock";
   "FuzzyClock@fire-man-x" = "fuzzy-clock-3"; # '-3' preserves backwards compatibility
-
-  "InternetSpeedMeter@alshakib.dev" = "internet-speed-meter";
-  "speed-meter@mojahid.lunecode.com" = "internet-speed-meter-2";
 
   "lid-switch@dutaahmad" = "lid-switch";
   "lid-switch@dhyandevp" = "lid-switch-2";
