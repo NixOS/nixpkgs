@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kneaddata";
-  version = "0.12.1";
+  version = "0.12.4";
   pyproject = true;
 
   dependencies = [ setuptools ];
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
     owner = "biobakery";
     repo = "kneaddata";
     tag = finalAttrs.version;
-    hash = "sha256-biZ6lS0a81CBAAhTOb1Ol38/YagLqXA3AbMr2nBmSEw=";
+    hash = "sha256-x0i03CA+eiX2UNzc2bAKkzL05JybDncqTcGQe2IsFxs=";
   };
 
   nativeCheckInputs = [ unittestCheckHook ];
