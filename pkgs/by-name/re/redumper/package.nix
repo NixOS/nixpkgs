@@ -12,7 +12,7 @@
 
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "redumper";
-  version = "778";
+  version = "779";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,7 +21,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     owner = "superg";
     repo = "redumper";
     tag = "b${finalAttrs.version}";
-    hash = "sha256-+jpi2g7oHJqQrgKFB8Nk1nTvsqrQzvcPAKus61wf6r4=";
+    hash = "sha256-ogSIs+QDVVuRec5lrYivwOrdWUFEYO24EIM2k2s19sM=";
   };
 
   nativeBuildInputs = [
