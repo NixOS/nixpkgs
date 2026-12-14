@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  nix-update-script,
 
   # build-system
   setuptools,
@@ -12,21 +13,23 @@
   tornado,
 
   # tests
-  nose2,
-  mock,
+  packaging,
+  pytest-timeout,
+  pytestCheckHook,
+  typing-extensions,
 
 }:
 
 buildPythonPackage rec {
   pname = "pika";
-  version = "1.3.2";
+  version = "1.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pika";
     repo = "pika";
     tag = version;
-    hash = "sha256-60Z+y3YXazUghfnOy4e7HzM18iju5m5OEt4I3Wg6ty4=";
+    hash = "sha256-PEQEIQdl1Aztiho6mYLGsA3iZE+6vBOfwYCm8GBhr8g=";
   };
 
   nativeBuildInputs = [ setuptools ];
@@ -38,29 +41,23 @@ buildPythonPackage rec {
   ];
 
   nativeCheckInputs = [
-    nose2
-    mock
+    packaging
+    pytest-timeout
+    pytestCheckHook
+    typing-extensions
   ];
 
-  postPatch = ''
-    # don't stop at first test failure
-    # don't run acceptance tests because they access the network
-    # don't report test coverage
-    substituteInPlace nose2.cfg \
-      --replace "stop = 1" "stop = 0" \
-      --replace "tests=tests/unit,tests/acceptance" "tests=tests/unit" \
-      --replace "with-coverage = 1" "with-coverage = 0"
-  '';
+  disabledTestPaths = [
+    # needs a running RabbitMQ broker
+    "tests/acceptance"
+    # test upstream's release and benchmark tooling, which needs git
+    "tests/unit/release_sandbox_tests.py"
+    "tests/unit/benchmark_prefilled_drain_tests.py::MaterializeTests"
+  ];
 
-  doCheck = false; # tests require rabbitmq instance, unsure how to skip
+  pythonImportsCheck = [ "pika" ];
 
-  checkPhase = ''
-    runHook preCheck
-
-    PIKA_TEST_TLS=true nose2 -v
-
-    runHook postCheck
-  '';
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     changelog = "https://github.com/pika/pika/releases/tag/${version}";

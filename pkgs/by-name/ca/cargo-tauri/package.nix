@@ -54,6 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # Linux bundles would download a prebuilt asset:// GStreamer plugin; apps get
     # nixpkgs' build of it through the hook's wrapper instead.
     ./skip-gst-plugin-download.patch
+    # https://github.com/tauri-apps/tauri/issues/16805
+    ./cargo-1.100.patch
   ];
 
   cargoBuildFlags = [

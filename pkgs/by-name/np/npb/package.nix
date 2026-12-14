@@ -28,7 +28,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "npb";
-  version = "1.3.0";
+  version = "1.3.1";
 
   __structuredAttrs = true;
 
@@ -36,10 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "samestep";
     repo = "npb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kZHn1pAF+Z7TGQutLJEBKQPNfQb7JLw5TpYk9PnZvCQ=";
+    hash = "sha256-g2pRdFLN3w0SKzTJZ0AKSxdkiBAfH+gbWwoxF+ZomGo=";
   };
 
-  cargoHash = "sha256-IZHeD3FdYGzhWWGEcvun/nNe8xh5O6hkcyxn5/zR6C0=";
+  cargoHash = "sha256-kA8jTIRjlAbxvEkdTBnkYt3vQYXc7g70pm/fTaOmDaM=";
 
   nativeBuildInputs = [ pkg-config ] ++ lib.optional buildCanExecuteHost installShellFiles;
 

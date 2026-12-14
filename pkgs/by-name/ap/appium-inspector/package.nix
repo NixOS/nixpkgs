@@ -19,16 +19,16 @@ in
 
 buildNpmPackage (finalAttrs: {
   pname = "appium-inspector";
-  version = "2026.11.6";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     owner = "appium";
     repo = "appium-inspector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0zt/TPYy8hy7l4/v9L11QgqBuxsiwj5l8eDO8sZHHKU=";
+    hash = "sha256-dzLZ+KZWsU+V6vfEa1cXRcXRhVVhBInHzBbzFhf22QY=";
   };
 
-  npmDepsHash = "sha256-5qOPdGnQXmdZkpHmacKisfI0irsx9gA0NyvR+WZXazU=";
+  npmDepsHash = "sha256-4zFTOMjNJRNYFiKyiGeQNI/8DvhdqpYOxXXsUCffhkE=";
   npmFlags = [ "--ignore-scripts" ];
 
   nativeBuildInputs = [

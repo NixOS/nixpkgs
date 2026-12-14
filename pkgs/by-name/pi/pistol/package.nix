@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pistol";
-  version = "0.6.0";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "doronbehar";
     repo = "pistol";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8ZoGGb2/jfRpeEaSKZtPdd+vsTBSvtOQ2U5nBo1EyAs=";
+    sha256 = "sha256-YZy1WBrOopO4eHSAauyjjZ9y292AQP4uLuSOUa7t7EI=";
   };
 
-  vendorHash = "sha256-1+kt6SUqy/acMEJJhWjuC8nnU7UT/7BkmZ25prHpjnM=";
+  vendorHash = "sha256-s+odFf1zNsryDhWLfq2n0JDFqufCdvKO2K9aBWF0zHE=";
 
   doCheck = false;
 
