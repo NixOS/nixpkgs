@@ -4,7 +4,6 @@
   fetchFromGitHub,
   rustPlatform,
   just,
-  pkg-config,
   nixosTests,
   nix-update-script,
 }:
@@ -28,7 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     just
-    pkg-config
   ];
 
   dontUseJustBuild = true;
