@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "biscuit-cli";
-  version = "0.6.0";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "eclipse-biscuit";
     repo = "biscuit-cli";
     tag = finalAttrs.version;
-    sha256 = "sha256-s4Y4MhM79Z+4VxB03+56OqRQJaSHj2VQEJcL6CsT+2k=";
+    sha256 = "sha256-VDUHUnQ+rgyW0c27viYXPfEj5c2YTeI05kjdwMgEOXM=";
   };
 
-  cargoHash = "sha256-OG8/9CxOTCYXwyavdaXvak8GbCOMvelcsSJVkEgdMdI=";
+  cargoHash = "sha256-NbG5TtEIJ/g5XTuXcB57GifjiGgvxLsnI9xn8DwQlo0=";
 
   passthru = {
     updateScript = nix-update-script { };
