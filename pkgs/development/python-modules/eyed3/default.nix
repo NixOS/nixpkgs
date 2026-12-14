@@ -9,7 +9,7 @@
 }:
 
 buildPythonPackage rec {
-  version = "0.9.9";
+  version = "0.9.11";
   pname = "eyed3";
   pyproject = true;
 
@@ -19,7 +19,7 @@ buildPythonPackage rec {
     owner = "nicfit";
     repo = "eyeD3";
     tag = "v${version}";
-    hash = "sha256-Brtxi0B52kvSU12va5X+KNtNV9cyK2TUefyZYZI87JQ=";
+    hash = "sha256-/Ve2W91GpDZrNtPeXKlWvgI+9z6qSNCzC+rXpBXoo/g=";
   };
 
   build-system = [ setuptools ];
