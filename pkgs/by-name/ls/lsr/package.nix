@@ -3,28 +3,28 @@
   stdenv,
   installShellFiles,
   fetchFromTangled,
-  zig_0_14,
+  zig_0_15,
   versionCheckHook,
 }:
 
 let
-  zig = zig_0_14;
+  zig = zig_0_15;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "lsr";
-  version = "1.0.0";
+  version = "1.0.0-unstable-2026-05-25";
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchFromTangled {
     did = "did:plc:7sufqp5jkgsrtsit7gd5wpo2";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-Te6GKPnW0XFliSjTI9UhkmT72AEmuUXfO7xNrV01mJk=";
+    rev = "99d15e5be3301e14f35d1e88c3fd0b1b47f1d988";
+    hash = "sha256-9lBum5o9DI5HmkdjmueSbWuL9zfStSNMDOj28Jn917M=";
   };
 
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-lnOow40km0mcj21i2mTQiDGXLhcSxQ2kJoAgUhkQiEg=";
+    hash = "sha256-MehrWdJJof0XhABqLZ+teOeVOu/MfzvPsoQfQ0z6rp8=";
   };
 
   postConfigure = ''
@@ -36,7 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     zig
   ];
 
-  doInstallCheck = true;
+  # re-enable when back on a versioned release
+  doInstallCheck = false;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
