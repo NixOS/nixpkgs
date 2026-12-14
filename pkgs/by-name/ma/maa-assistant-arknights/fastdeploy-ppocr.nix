@@ -22,7 +22,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "MaaXYZ";
     repo = "FastDeploy";
     # MAA pins its MaaDeps release here:
-    # https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.22.0/tools/maadeps-download.py#L13
+    # https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.4/tools/maadeps-download.py#L13
     # Match the FastDeploy REF from that MaaDeps release:
     # https://github.com/MaaAssistantArknights/MaaDeps/blob/v2.15.1/vcpkg-overlay/ports/maa-fastdeploy/portfile.cmake#L4
     rev = "e11935e4595360e7038573db1a7ab08dd0e096ec";
