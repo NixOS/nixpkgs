@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
 
@@ -47,6 +48,11 @@ buildPythonPackage (finalAttrs: {
     pytest-mock
     pytestCheckHook
     vermin
+  ];
+
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    # PermissionError: [Errno 13] Permission denied
+    "test_shim_unsearchable_directory_is_skipped"
   ];
 
   meta = {
