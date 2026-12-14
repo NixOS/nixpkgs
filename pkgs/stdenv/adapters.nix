@@ -342,20 +342,14 @@ rec {
         {
           allowedRequisites = null;
           cc = stdenv.cc.override { inherit bintools; };
-          # gcc >12.1.0 supports '-fuse-ld=mold'
-          # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
-          # https://github.com/rui314/mold#how-to-use
         }
-        //
-          lib.optionalAttrs
-            (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12"))
-            {
-              mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-                env = (args.env or { }) // {
-                  NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
-                };
-              });
-            }
+        // lib.optionalAttrs (stdenv.cc.isClang || stdenv.cc.isGNU) {
+          mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+            env = (args.env or { }) // {
+              NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+            };
+          });
+        }
       );
 
   useWildLinker =
