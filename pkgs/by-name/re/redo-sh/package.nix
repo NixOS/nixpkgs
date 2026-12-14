@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
 }:
 
@@ -15,7 +16,13 @@ stdenv.mkDerivation {
     hash = "sha256-h9C/8ti8TBRM66OLYOk+TotwmDCIZBRvJ0tJKdYAwaQ=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the wrapped redo scripts
+  buildInputs = [ bashNonInteractive ];
 
   sourceRoot = ".";
 

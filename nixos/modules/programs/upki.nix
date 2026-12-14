@@ -30,6 +30,7 @@ in
         {
           cache-dir = "/var/cache/upki";
           revocation.fetch-url = "https://upki.rustls.dev/revocation/";
+          intermediates.fetch-url = "https://upki.rustls.dev/intermediates/";
         }
       '';
     };
@@ -43,6 +44,7 @@ in
     services.upki.settings = {
       cache-dir = lib.mkDefault "/var/cache/upki";
       revocation.fetch-url = lib.mkDefault "https://upki.rustls.dev/revocation/";
+      intermediates.fetch-url = lib.mkDefault "https://upki.rustls.dev/intermediates/";
     };
 
     users.users.upki = {
@@ -64,7 +66,7 @@ in
         User = "upki";
         Group = "upki";
         ConfigurationDirectory = "upki";
-        CacheDirectory = "upki/revocation";
+        CacheDirectory = "upki";
         CacheDirectoryMode = "0755";
         UMask = "0022";
 

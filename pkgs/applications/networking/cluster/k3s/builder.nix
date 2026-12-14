@@ -45,7 +45,6 @@ lib:
 # versions in the future, or customize this one further.
 {
   bash,
-  bridge-utils,
   btrfs-progs,
   buildGoModule,
   conntrack-tools,
@@ -424,7 +423,6 @@ buildGoModule (finalAttrs: {
     nftables
     iproute2
     ipset
-    bridge-utils
     ethtool
     util-linuxMinimal # kubelet wants 'nsenter' and 'mount' from util-linux: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-705994388
     conntrack-tools
