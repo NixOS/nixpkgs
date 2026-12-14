@@ -21646,6 +21646,11 @@
     githubId = 11260285;
     keys = [ { fingerprint = "22B2 237B 0158 EE61 704C E191 7684 D229 0313 47AA"; } ];
   };
+  nicolonic = {
+    github = "nicolonic";
+    githubId = 50383746;
+    name = "Nicholas Nicolo";
+  };
   nicomem = {
     email = "nix@nicomem.com";
     github = "nicomem";
