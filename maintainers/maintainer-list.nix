@@ -28997,6 +28997,11 @@
     githubId = 77596767;
     name = "Scott Teague";
   };
+  stubbedev = {
+    github = "stubbedev";
+    githubId = 89036433;
+    name = "Alexander Stage";
+  };
   stumoss = {
     email = "samoss@gmail.com";
     github = "stumoss";
