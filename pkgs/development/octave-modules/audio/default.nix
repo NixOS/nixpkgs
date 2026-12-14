@@ -7,6 +7,7 @@
   alsa-lib,
   rtmidi,
   pkg-config,
+  signal,
   autoreconfHook,
 }:
 
@@ -20,6 +21,10 @@ buildOctavePackage rec {
     tag = "release-${version}";
     hash = "sha256-S/CFXhoCFWx2MaHC82ypoZhjlDp7OwUV5H7MtGy2WfY=";
   };
+
+  requiredOctavePackages = [
+    signal
+  ];
 
   nativeBuildInputs = [
     pkg-config
