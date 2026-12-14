@@ -18,6 +18,7 @@
 
   # passthru
   nixosTests,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -70,14 +71,16 @@ stdenv.mkDerivation (finalAttrs: {
     systemdLibs
   ];
 
+  strictDeps = true;
+
   preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
     MACOSX_DEPLOYMENT_TARGET=10.16
   '';
 
   configureFlags = [
-    "--enable-crypt"
-    "--enable-overlays"
-    "--enable-spasswd"
+    (lib.enableFeature true "crypt")
+    (lib.enableFeature true "overlays")
+    (lib.enableFeature true "spasswd")
     (lib.enableFeature withModules "argon2")
     (lib.enableFeature withModules "modules")
   ]
@@ -160,7 +163,10 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     inherit (nixosTests) openldap;
     kerberosWithLdap = nixosTests.kerberos.ldap;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.openldap.org/";
@@ -171,5 +177,9 @@ stdenv.mkDerivation (finalAttrs: {
       helsinki-Jo
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "lber"
+      "ldap"
+    ];
   };
 })
