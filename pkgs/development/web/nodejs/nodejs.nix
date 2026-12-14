@@ -326,6 +326,11 @@ let
         "--emulator=${emulator}"
       ]
       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
+      ++ lib.optionals (stdenv.hostPlatform.isRiscV64 && lib.versionAtLeast version "26") [
+        # V8's Maglev riscv64 backend references an undefined
+        # MacroAssembler::FloatMinMaxHelper<double>, breaking mksnapshot linking.
+        "--v8-disable-maglev"
+      ]
       ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
       ++ lib.optionals (lib.versionAtLeast version "22") [ "--use-prefix-to-find-headers" ]
       ++ map (name: "--shared-${name}") (builtins.attrNames allSharedLibDeps);

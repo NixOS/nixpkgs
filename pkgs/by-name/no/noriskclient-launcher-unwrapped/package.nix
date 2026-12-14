@@ -1,4 +1,5 @@
 {
+  alsa-lib,
   cargo-tauri,
   desktop-file-utils,
   fetchFromGitHub,
@@ -12,24 +13,25 @@
   openssl,
   pkg-config,
   rustPlatform,
+  sqlite,
   webkitgtk_4_1,
   yarnConfigHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "noriskclient-launcher-unwrapped";
-  version = "0.6.24";
+  version = "0.6.32";
 
   src = fetchFromGitHub {
     owner = "NoRiskClient";
     repo = "noriskclient-launcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-X0j5cWAIMdpLSUSDAUx7oSJ42xvRLL1PY8JK9i4wGhA=";
+    hash = "sha256-pz8hFafP1DwgivA+wD8uyCV/W+RoKGfalTzii6m140o=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-VWl6YqTiBRz85GICFKGwDZRBcITGQdWE7EUzW58wHdY=";
+    hash = "sha256-I5DKzbeVFWgqpVbWcSN1rLdc8Z9L4KpTMFHhhQA52Tk=";
   };
 
   patches = [
@@ -38,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # Make the launcher find java from PATH, instead of downloading its own, which is not going to work on NixOS.
     ./java-from-path.patch
+
+    # Make the launcher not update itself, as it would try to install a .deb package with dpkg.
+    ./disable-self-update.patch
   ];
 
   postPatch = ''
@@ -45,15 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
   '';
 
-  cargoHash = "sha256-dwGJKLO+3i5FUgv+Huu1ZD/hFg/KdyWofApwkIDFD1I=";
+  cargoHash = "sha256-fKs1SoFTxQlRzmBAukVucsNWgehkseFF0m+mYtsI75U=";
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
-
-  checkFlags = [
-    # test fails to find correct function
-    "--skip=utils::string_utils::safe_truncate"
-  ];
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -64,26 +64,31 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    alsa-lib
     glib
     gtk3
     libayatana-appindicator
     openssl
+    sqlite
     webkitgtk_4_1
   ];
 
   postInstall = ''
     desktop-file-edit \
-    --set-name "NoRiskClient Launcher" \
-    --set-comment "Launcher for NoRiskClient" \
-    --set-key="Categories" --set-value="Game" \
-    --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
-    $out/share/applications/NoRisk\ Launcher.desktop
+      --set-name "NoRiskClient Launcher" \
+      --set-comment "Launcher for NoRiskClient" \
+      --set-key="Categories" --set-value="Game" \
+      --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
+        $out/share/applications/NoRisk\ Launcher.desktop
   '';
+
+  # Tests will fail to link and will error on a lot of undefined symbols.
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    changelog = "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/changelogs/${finalAttrs.version}.txt";
+    changelog = "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/changelogs/${finalAttrs.version}.md";
     description = "Minecraft Launcher for NoRisk Client";
     homepage = "https://norisk.gg";
     license = lib.licenses.gpl3Only;
