@@ -152,6 +152,8 @@ let
 
   tzdataSupport = !withMinimalDeps && tzdata != null && passthru.pythonAtLeast "3.9";
 
+  isStripped = attrs: !enableDebug && !(attrs.dontStrip or false) && !(attrs.dontStripHost or false);
+
   passthru =
     let
       # Memoization of the splices to avoid re-evaluating this function for all combinations of splices e.g.
@@ -597,6 +599,15 @@ stdenv.mkDerivation (finalAttrs: {
     # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
     sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
   ''
+  +
+    optionalString
+      (stdenv.hostPlatform.isDarwin && stdenv.cc.isClang && enableLTO && isStripped finalAttrs)
+      ''
+        # llvm-strip cannot strip debug info from the bitcode in libpython.a.
+        # https://github.com/llvm/llvm-project/issues/42035
+        # Override CPython's -g so header paths don't retain the SDK and compiler.
+        export NIX_CFLAGS_COMPILE+=" -g0"
+      ''
   + optionalString (pythonAtLeast "3.11" && pythonOlder "3.16") ''
     # Also override the auto-detection in `configure`.
     substituteInPlace configure \
@@ -807,6 +818,12 @@ stdenv.mkDerivation (finalAttrs: {
       pythonOnBuildForHost
       buildPackages.bashNonInteractive
     ];
+
+  disallowedRequisites = optionals (isStripped finalAttrs) (
+    [ stdenv.cc ]
+    # Referring to apple-sdk directly creates a cycle during Darwin bootstrap.
+    ++ lib.optional (stdenv.cc ? fallback_sdk) stdenv.cc.fallback_sdk
+  );
 
   # Optionally set allowedReferences to guarantee minimal dependencies
   # Allows python3Minimal to stay minimal and not have deps added by accident
