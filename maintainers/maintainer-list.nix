@@ -27938,12 +27938,6 @@
     githubId = 254799;
     name = "Simon Kämpe";
   };
-  simonvandel = {
-    email = "simon.vandel@gmail.com";
-    github = "simonvandel";
-    githubId = 2770647;
-    name = "Simon Vandel Sillesen";
-  };
   sinanmohd = {
     name = "Sinan Mohd";
     email = "sinan@sinanmohd.com";
