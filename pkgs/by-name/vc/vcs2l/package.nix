@@ -6,6 +6,13 @@
   breezy,
   subversion,
   installShellFiles,
+  # The version control tools vcs puts on its PATH, one for each repository type it handles.
+  # Supported by vcs but not included by default: mercurial
+  vcsTools ? [
+    git
+    breezy
+    subversion
+  ],
 }:
 
 with python3Packages;
@@ -33,11 +40,7 @@ buildPythonApplication (finalAttrs: {
     "--prefix"
     "PATH"
     ":"
-    (lib.makeBinPath [
-      git
-      breezy
-      subversion
-    ])
+    (lib.makeBinPath vcsTools)
   ];
 
   doCheck = false; # requires network
