@@ -13,7 +13,6 @@
   pkg-config,
   gettext,
   gobject-introspection,
-  gnutls,
   libgcrypt,
   libgpg-error,
   gtk4,
@@ -65,6 +64,8 @@
   libbacktrace,
   systemdLibs,
   xdg-dbus-proxy,
+  glib-networking,
+  wrapGAppsNoGuiHook,
   replaceVars,
   glib,
   unifdef,
@@ -141,6 +142,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     gi-docgen
     glib # for gdbus-codegen
     unifdef
+    wrapGAppsNoGuiHook
   ]
   ++ lib.optionals clangStdenv.hostPlatform.isLinux [
     wayland-scanner
@@ -155,7 +157,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     libavif
     libepoxy
     libjxl
-    gnutls
+    glib-networking
     gst_all_1.gst-plugins-bad
     gst_all_1.gst-plugins-base
     harfbuzzFull
