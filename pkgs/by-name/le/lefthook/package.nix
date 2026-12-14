@@ -19,6 +19,8 @@ buildGo127Module (finalAttrs: {
 
   vendorHash = "sha256-lDcj2IxAN26+KFLyCinfqvdIr96X9OBU7UsRdf6mQ7w=";
 
+  subPackages = [ "." ];
+
   nativeBuildInputs = [ installShellFiles ];
 
   ldflags = [
