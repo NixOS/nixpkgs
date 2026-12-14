@@ -33,10 +33,7 @@ buildGoModule (finalAttrs: {
     libusb1
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preBuild = ''
     GOOS= GOARCH= go generate

@@ -28,10 +28,7 @@ buildGoModule {
 
   subPackages = [ "cmd/devd" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Local webserver for developers";

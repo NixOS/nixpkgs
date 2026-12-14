@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-0fEy/YuZa7dENfL3y+NN4SLWYwOLmXqHHJEiU37AkX4=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs =
     # Depends on a vendored, patched GLFW.

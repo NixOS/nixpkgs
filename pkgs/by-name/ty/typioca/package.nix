@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/bloznelis/typioca/cmd.Version=${finalAttrs.version}"
   ];
 

@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-z3cXbjUJPiOAIXFN3B9Zuqg7D3brqqmFAzKctdcabEA=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.updateScript = nix-update-script { };
 

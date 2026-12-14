@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/Panonim/dynacat/internal/dynacat.buildVersion=${finalAttrs.version}"
   ];
 

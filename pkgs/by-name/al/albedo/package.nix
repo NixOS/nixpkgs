@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-FBkHpTn4jG6iw1GYAuGHh2WCRro4mRgumYoGMkmv6qU=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "HTTP reflector and black hole";

@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/streamdal/plumber/options.VERSION=${finalAttrs.version}"
   ];
 

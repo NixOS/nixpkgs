@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/0xERR0R/blocky/util.Version=${finalAttrs.version}"
   ];
 

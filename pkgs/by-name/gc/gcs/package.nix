@@ -56,7 +56,6 @@ buildGoModule (finalAttrs: {
   flags = [ "-a" ];
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/richardwilkes/toolbox/cmdline.AppVersion=${finalAttrs.version}"
   ];
 

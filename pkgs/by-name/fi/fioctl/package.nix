@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/foundriesio/fioctl/subcommands/version.Commit=${finalAttrs.src.rev}"
   ];
 

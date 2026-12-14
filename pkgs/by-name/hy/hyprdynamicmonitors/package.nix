@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/fiffeek/hyprdynamicmonitors/cmd.Version=${finalAttrs.version}"
     "-X github.com/fiffeek/hyprdynamicmonitors/cmd.Commit=unknown"
     "-X github.com/fiffeek/hyprdynamicmonitors/cmd.BuildDate=1970-01-01T00:00:00Z"

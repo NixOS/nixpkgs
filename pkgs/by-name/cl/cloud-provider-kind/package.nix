@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X sigs.k8s.io/cloud-provider-kind/cmd.version=${finalAttrs.version}"
   ];
 

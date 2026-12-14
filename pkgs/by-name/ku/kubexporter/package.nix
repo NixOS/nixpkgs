@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/bakito/kubexporter/version.Version=${finalAttrs.version}"
   ];
 

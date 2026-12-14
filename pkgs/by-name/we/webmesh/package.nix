@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
   ];
 
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/webmeshproj/webmesh/pkg/version.Version=${finalAttrs.version}"
     "-X github.com/webmeshproj/webmesh/pkg/version.GitCommit=v${finalAttrs.version}"

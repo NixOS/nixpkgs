@@ -185,7 +185,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/safing/portmaster/base/info.version=${version}"
     "-X github.com/safing/portmaster/base/info.buildSource=nixpkgs"
   ];

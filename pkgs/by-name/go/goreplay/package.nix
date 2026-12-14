@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-jDMAtcq3ZowFdky5BdTkVNxq4ltkhklr76nXYJgGALg=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs = [ libpcap ];
 

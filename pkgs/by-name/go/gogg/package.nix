@@ -91,10 +91,7 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   tags = [ "libsqlite3" ];
 

@@ -16,10 +16,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-l7FRl58NWGBynMlGu1SCxeVBEzTdxREvUWzmJDiliZM=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://viric.name/cgi-bin/filegive";

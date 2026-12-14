@@ -36,7 +36,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${package_url}/internal/version.name=ratchet"
       "-X ${package_url}/internal/version.version=${finalAttrs.version}"
       "-X ${package_url}/internal/version.commit=${finalAttrs.src.rev}"

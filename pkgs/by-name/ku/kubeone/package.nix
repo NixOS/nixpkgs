@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X k8c.io/kubeone/pkg/cmd.version=${finalAttrs.version}"
     "-X k8c.io/kubeone/pkg/cmd.date=unknown"
   ];

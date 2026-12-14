@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/srl-labs/containerlab/cmd.Version=${finalAttrs.version}"
     "-X github.com/srl-labs/containerlab/cmd.commit=${finalAttrs.src.rev}"
     "-X github.com/srl-labs/containerlab/cmd.date=1970-01-01T00:00:00Z"

@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X"
     "github.com/docker/cagent/pkg/version.Version=${finalAttrs.version}"
     "-X"

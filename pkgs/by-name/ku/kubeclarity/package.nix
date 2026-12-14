@@ -36,10 +36,7 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = "0";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/cli $out/bin/kubeclarity

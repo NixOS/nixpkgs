@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/meshcloud/meshstack-cli/cmd/internal.Version=v${finalAttrs.version}"
   ];
 

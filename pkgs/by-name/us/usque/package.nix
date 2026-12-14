@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/Diniboy1123/usque/cmd.version=${finalAttrs.version}"
   ];
   nativeBuildInputs = [ installShellFiles ];

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/jckuester/awsweeper/internal.version=${finalAttrs.version}"
     "-X github.com/jckuester/awsweeper/internal.commit=${finalAttrs.src.rev}"
     "-X github.com/jckuester/awsweeper/internal.date=unknown"

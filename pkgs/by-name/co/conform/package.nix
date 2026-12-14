@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/siderolabs/conform/internal/version.Tag=v${finalAttrs.version}"
   ];
 

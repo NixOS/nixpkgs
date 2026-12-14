@@ -32,7 +32,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/openshift/oc/pkg/version.commitFromGit=${finalAttrs.gitCommit}"
     "-X github.com/openshift/oc/pkg/version.versionFromGit=v${finalAttrs.version}"
   ];

@@ -31,7 +31,6 @@ buildGoModule (finalAttrs: {
   '';
 
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/helm/chart-testing/v3/ct/cmd.Version=${finalAttrs.version}"
     "-X github.com/helm/chart-testing/v3/ct/cmd.GitCommit=${finalAttrs.src.rev}"

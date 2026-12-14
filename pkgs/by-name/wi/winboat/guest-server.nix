@@ -26,7 +26,6 @@ buildGoModule.override { inherit go; } {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${winboat.version}"
     "-X main.CommitHash=${winboat.src.rev}"
   ];

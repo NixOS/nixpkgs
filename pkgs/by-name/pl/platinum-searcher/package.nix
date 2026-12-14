@@ -26,10 +26,7 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/monochromegane/the_platinum_searcher";

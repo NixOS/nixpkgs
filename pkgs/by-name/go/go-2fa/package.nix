@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
   deleteVendor = true;
   vendorHash = "sha256-4h/+ZNxlJPYY0Kyu2vDE1pDXxC/kGE5JdnagWVOGzAE=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://rsc.io/2fa";

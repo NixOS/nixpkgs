@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ python3 ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preBuild = ''
     patchShebangs --build tablegen.py

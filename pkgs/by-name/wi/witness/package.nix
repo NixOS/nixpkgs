@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/in-toto/witness/cmd.Version=${finalAttrs.src.tag}"
   ];
 

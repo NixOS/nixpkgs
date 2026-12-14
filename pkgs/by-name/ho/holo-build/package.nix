@@ -36,7 +36,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/holocm/holo-build/src/holo-build/common.version=${finalAttrs.version}"
   ];
 

@@ -38,10 +38,7 @@ buildGo127Module (finalAttrs: {
 
   doCheck = false;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   subPackages = [ "main" ];
 
   installPhase = ''

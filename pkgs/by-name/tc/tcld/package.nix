@@ -33,7 +33,6 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/tcld" ];
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/temporalio/tcld/app.version=${finalAttrs.version}"
   ];
 

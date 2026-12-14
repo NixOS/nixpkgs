@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/claudiodangelis/qrcp/version.version=${finalAttrs.version}"
   ];
 

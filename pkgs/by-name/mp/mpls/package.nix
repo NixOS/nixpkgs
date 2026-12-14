@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/mhersson/mpls/cmd.Version=${finalAttrs.version}"
     "-X github.com/mhersson/mpls/internal/mpls.Version=${finalAttrs.version}"
   ];

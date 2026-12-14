@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s" # Disable symbol table.
-    "-w" # Disable DWARF generation.
   ];
 
   # We need to disable updates and other features:

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/pulumi/crd2pulumi/gen.Version=${finalAttrs.src.rev}"
   ];
 

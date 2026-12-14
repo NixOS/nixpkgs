@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/jpillora/chisel/share.BuildVersion=${finalAttrs.version}"
   ];
 

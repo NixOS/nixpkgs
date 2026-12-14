@@ -57,7 +57,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${p}.BuildTag=v${finalAttrs.version}"
       "-X '${p}.BuildState=tagged clean'"
       "-X ${p}.BuildBranch=v${finalAttrs.version}"

@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-d"
     "-s"
-    "-w"
   ];
 
   passthru.tests.version = testers.testVersion {

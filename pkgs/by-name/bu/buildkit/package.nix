@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/moby/buildkit/version.Version=${finalAttrs.version}"
     "-X github.com/moby/buildkit/version.Revision=${finalAttrs.src.rev}"
   ];

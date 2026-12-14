@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
     versionCheckHook
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.CGO_CFLAGS = toString [ "-Wno-format-security" ];
 

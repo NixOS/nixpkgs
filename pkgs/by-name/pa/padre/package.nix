@@ -17,10 +17,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-BBDGnz8u2FEKwuTP9DKz6FoODaW4+VFcL36lumoYTb8=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Advanced exploiting tool for Padding Oracle attacks against CBC mode encryption";

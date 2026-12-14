@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X src.elv.sh/pkg/buildinfo.Version==${finalAttrs.version}"
   ];
 

@@ -27,10 +27,7 @@ buildGo127Module (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     installManPage docs/loop.1

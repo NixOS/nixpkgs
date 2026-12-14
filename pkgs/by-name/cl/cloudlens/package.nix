@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/one2nc/cloudlens/cmd.version=v${finalAttrs.version}"
     "-X=github.com/one2nc/cloudlens/cmd.commit=${finalAttrs.src.rev}"
     "-X=github.com/one2nc/cloudlens/cmd.date=1970-01-01T00:00:00Z"

@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/api-linter" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Linter for APIs defined in protocol buffers";

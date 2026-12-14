@@ -19,7 +19,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${version}"
     "-X main.Commit=${version}"
     "-X main.Program=flannel"

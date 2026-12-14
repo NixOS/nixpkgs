@@ -37,7 +37,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/go-spatial/tegola/internal/build.Version=${version}"
   ];
 

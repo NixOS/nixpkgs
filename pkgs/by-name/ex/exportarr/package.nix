@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLE = 0;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   tags = lib.optionals stdenv.hostPlatform.isLinux [ "netgo" ];
 

@@ -21,10 +21,7 @@ let
 
       doDist = false;
 
-      ldflags = [
-        "-s"
-        "-w"
-      ];
+      ldflags = [ "-s" ];
 
       inherit modRoot vendorHash;
 

@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/konstructio/kubefirst-api/configs.K1Version=v${finalAttrs.version}"
   ];
 

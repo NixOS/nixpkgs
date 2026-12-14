@@ -44,7 +44,6 @@ buildGoModule.override { stdenv = clangStdenv; } (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
     "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.tag}"
     "-X github.com/prometheus/common/version.Branch=${finalAttrs.src.tag}"

@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "tool/cmd/kitex" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     ln -s $out/bin/kitex $out/bin/protoc-gen-kitex

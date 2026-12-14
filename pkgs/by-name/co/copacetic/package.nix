@@ -41,7 +41,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/project-copacetic/copacetic/pkg/version.GitVersion=${finalAttrs.version}"
     "-X=main.version=${finalAttrs.version}"
   ];

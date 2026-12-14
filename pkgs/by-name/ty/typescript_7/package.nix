@@ -38,10 +38,7 @@ buildGoModule (finalAttrs: {
     "noembed"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.CGO_ENABLED = 0;
 

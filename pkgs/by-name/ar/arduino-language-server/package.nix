@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/arduino/arduino-language-server/version.versionString=${finalAttrs.version}"
     "-X github.com/arduino/arduino-language-server/version.commit=unknown"
   ]

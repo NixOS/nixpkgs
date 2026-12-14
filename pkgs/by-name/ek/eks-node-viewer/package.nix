@@ -22,7 +22,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=main.builtBy=nixpkgs"
     "-X=main.commit=${finalAttrs.src.rev}"
     "-X=main.version=${finalAttrs.version}"

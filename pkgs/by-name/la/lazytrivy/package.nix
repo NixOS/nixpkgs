@@ -23,10 +23,7 @@ buildGo126Module (finalAttrs: {
 
   vendorHash = "sha256-yKKwXivYiiUn2VJ+pHB2A43YWSmUjo31gy8YSvmiKUg=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ makeWrapper ];
 

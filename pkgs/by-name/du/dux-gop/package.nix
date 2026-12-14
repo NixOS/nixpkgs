@@ -22,7 +22,6 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
 
   ldflags = [
-    "-w"
     "-s"
     "-X main.Version=${finalAttrs.version}"
   ];

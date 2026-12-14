@@ -76,10 +76,9 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X 'github.com/caddyserver/caddy/v2.CustomVersion=FrankenPHP ${finalAttrs.version} PHP ${phpUnwrapped.version} Caddy'"
-    # pie mode is only available with pkgsMusl, it also automatically add -buildmode=pie to $GOFLAGS
   ]
+  # pie mode is only available with pkgsMusl, it also automatically add -buildmode=pie to $GOFLAGS ]
   ++ (lib.optionals pieBuild [ "-static-pie" ]);
 
   preBuild = ''

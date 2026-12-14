@@ -26,10 +26,7 @@ buildGoModule {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "ctags-compatible tag generator for Go";

@@ -27,10 +27,7 @@ buildGoModule (finalAttrs: {
   env.CGO_ENABLED = 0;
 
   tags = [ "test_dep" ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # There too many integration tests.
   doCheck = false;

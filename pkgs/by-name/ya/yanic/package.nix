@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X codeberg.org/FreifunkBremen/yanic/cmd.VERSION=${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   nativeBuildInputs = [ installShellFiles ];

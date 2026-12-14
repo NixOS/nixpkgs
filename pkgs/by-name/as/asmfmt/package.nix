@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
   # but these binaries are outdated and are offered by other packages.
   subPackages = [ "cmd/asmfmt" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # There are no tests.
   doCheck = false;

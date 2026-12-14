@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/wire" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://github.com/google/wire";

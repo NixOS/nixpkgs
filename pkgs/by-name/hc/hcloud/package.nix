@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/hetznercloud/cli/internal/version.Version=${finalAttrs.version}"
   ];
 

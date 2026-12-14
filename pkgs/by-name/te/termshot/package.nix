@@ -21,7 +21,6 @@ buildGo126Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/homeport/termshot/internal/cmd.version=${finalAttrs.version}"
   ];
 

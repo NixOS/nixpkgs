@@ -34,7 +34,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/xataio/pgroll/cmd.Version=${finalAttrs.version}"
   ];
 

@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
   tags = [ "netgo" ];
   ldflags = [
     "-s"
-    "-w"
     "-X main.Version=${finalAttrs.version}"
   ];
 

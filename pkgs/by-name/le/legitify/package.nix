@@ -37,7 +37,6 @@ buildGoModule (finalAttrs: {
   '';
 
   ldflags = [
-    "-w"
     "-s"
     "-X=github.com/Legit-Labs/legitify/internal/version.Version=${finalAttrs.version}"
   ];

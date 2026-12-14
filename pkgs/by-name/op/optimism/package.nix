@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
     libpcap
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Optimism is Ethereum, scaled";

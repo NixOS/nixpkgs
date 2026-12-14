@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-TqKVywWmMynVcqWjjE9j/mrrgCUVqRMqJZLDoNVgZF0=";
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/sunny0826/kubecm/version.Version=${finalAttrs.version}"
   ];
 

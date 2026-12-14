@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.BuildVersion=${finalAttrs.version}"
     "-X main.BuildVersionLabel=nixpkgs"
   ];

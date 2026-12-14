@@ -27,7 +27,6 @@ buildGoModule rec {
     "-X main.commit=${rev}"
     "-X main.date=nix-byrev"
     "-s"
-    "-w"
   ];
 
   nativeBuildInputs = [

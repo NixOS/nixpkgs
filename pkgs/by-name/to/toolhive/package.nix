@@ -21,7 +21,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/stacklok/toolhive/pkg/versions.Version=v${finalAttrs.version}"
   ];
 

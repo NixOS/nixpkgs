@@ -57,7 +57,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=main.version=${version}"
     "-X=main.commitHash=${src.rev}"
     "-X=main.mode=prod"

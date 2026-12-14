@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/bd" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   buildInputs = [
     icu

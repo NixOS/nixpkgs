@@ -42,7 +42,6 @@ lib.extendMkDerivation {
 
       ldflags = [
         "-s"
-        "-w"
         "-X k8s.io/kops.Version=${finalAttrs.version}"
         "-X k8s.io/kops.GitVersion=${finalAttrs.version}"
       ];

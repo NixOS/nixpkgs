@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
     mv $out/bin/thrift-ls $out/bin/thriftls
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Thrift Language Server";

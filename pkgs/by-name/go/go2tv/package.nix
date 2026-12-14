@@ -53,7 +53,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-linkmode=external"
   ];
 

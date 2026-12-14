@@ -24,10 +24,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-s7kEdA4yuExuzwN3hHgeZmtkES3Zw1SALoEHSNtdAww=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "JSON schema compilation and validation";

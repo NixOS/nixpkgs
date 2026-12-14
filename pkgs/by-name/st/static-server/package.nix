@@ -44,10 +44,7 @@ buildGoModule (finalAttrs: {
       -out testdata/datafiles/cert.pem
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # tests sometimes fail with SIGQUIT on darwin
   doCheck = !stdenv.hostPlatform.isDarwin;

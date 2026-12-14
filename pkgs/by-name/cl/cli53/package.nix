@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/barnybug/cli53.version=${finalAttrs.version}"
   ];
 

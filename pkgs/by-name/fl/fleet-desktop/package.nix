@@ -24,7 +24,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=main.version=${fleet-orbit.version}"
   ];
 

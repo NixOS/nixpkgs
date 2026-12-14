@@ -19,10 +19,7 @@ buildGo127Module (finalAttrs: {
 
   subPackages = [ "." ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   __structuredAttrs = true;
 

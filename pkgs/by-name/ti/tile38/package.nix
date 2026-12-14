@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/tidwall/tile38/core.Version=${finalAttrs.version}"
   ];
 

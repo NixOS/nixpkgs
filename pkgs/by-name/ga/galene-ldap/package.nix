@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-i/pWXgcd01PgH1Q+WEm0gP1leTFBhqGxVGnl6c+J1aQ=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru = {
     updateScriptSrc = gitUpdater {

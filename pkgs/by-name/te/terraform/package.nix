@@ -43,7 +43,6 @@ let
 
     ldflags = [
       "-s"
-      "-w"
       "-X 'github.com/hashicorp/terraform/version.dev=no'"
     ];
 

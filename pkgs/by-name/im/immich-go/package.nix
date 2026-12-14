@@ -38,7 +38,6 @@ buildGoModule (finalAttrs: {
   # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml
   ldflags = [
     "-s"
-    "-w"
     "-extldflags=-static"
     "-X github.com/simulot/immich-go/app.Version=${finalAttrs.version}"
   ];

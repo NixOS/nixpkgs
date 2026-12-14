@@ -24,10 +24,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-Z2IYZtB2PAxJD8993reu+ldTG3LdPLNMbr9pP2NUBMA=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru = {
     tests.vm = nixosTests.galene.file-transfer;

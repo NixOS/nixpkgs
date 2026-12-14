@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.gitRefName=${finalAttrs.src.rev}"
   ];
 

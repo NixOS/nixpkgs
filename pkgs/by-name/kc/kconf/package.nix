@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/particledecay/kconf/build.Version=${finalAttrs.version}"
   ];
 

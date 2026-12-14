@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/nanovms/ops/lepton.Version=${finalAttrs.version}"
   ];
 
