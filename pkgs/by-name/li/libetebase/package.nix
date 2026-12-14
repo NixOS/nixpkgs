@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "etesync";
     repo = "libetebase";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-B+MfnYbxIbgMHFWWOYhap1MEbV3/NNYuR9goJDTNn9A=";
   };
 
@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ln -s $out/lib/libetebase.so $out/lib/libetebase.so.0
   '';
 
-  passthru.tests.pkgs-config = testers.testMetaPkgConfig libetebase;
+  passthru.tests.pkg-config = testers.testMetaPkgConfig libetebase;
 
   meta = {
     description = "C library for Etebase";
