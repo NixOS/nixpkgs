@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     "VERSION=${finalAttrs.version}"
     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
     "DKMSDIR=${placeholder "dkms"}"
+    "SKIP_COMPLETIONS=1"
 
     # While adding systemdMinimal and udev to buildInputs would let the Makefile
     # set these automatically using the paths in systemd.pc and udev.pc, they
