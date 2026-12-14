@@ -47,11 +47,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
       bun install \
-        --cpu="*" \
+        --cpu="${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" \
+        --filter './' \
+        --filter './packages/opencode' \
+        --filter './packages/kilo-console' \
         --frozen-lockfile \
         --ignore-scripts \
         --no-progress \
-        --os="*"
+        --os="${if stdenvNoCC.hostPlatform.isLinux then "linux" else "darwin"}"
 
       bun --bun ./nix/scripts/canonicalize-node-modules.ts
       bun --bun ./nix/scripts/normalize-bun-binaries.ts
@@ -70,7 +73,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     dontFixup = true;
 
-    outputHash = "sha256-MKbMWpCK69dgTPz4pMDQ9SwBAkEBlJc+30ufrK73dhg=";
+    outputHash =
+      {
+        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
+        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
+        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
+      }
+      .${stdenvNoCC.hostPlatform.system}
+        or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
