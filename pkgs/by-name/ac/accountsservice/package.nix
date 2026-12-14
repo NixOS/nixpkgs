@@ -89,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
         NIX_CFLAGS_COMPILE = toString [
           "-Wno-error=deprecated-declarations"
           "-Wno-error=implicit-function-declaration"
-          "-Wno-error=return-mismatch"
         ];
       };
 
