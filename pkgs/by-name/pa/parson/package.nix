@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "parson";
   version = "1.5.3";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "kgabis";
     repo = "parson";
