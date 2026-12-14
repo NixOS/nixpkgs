@@ -16,14 +16,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "tt-metal";
-  version = "0.80.0";
+  version = "0.83.0";
 
   src = fetchFromGitHub {
     owner = "tenstorrent";
     repo = "tt-metal";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-2TEobD5Y0K2mJ7YRlbDOcp3EgjqB5YoBJ3vxaZgoFzw=";
+    hash = "sha256-Gzlbi8bZ5gCjH/Ctl1XBQbR7UYpjKqpSyzPMVzYe4X4=";
   };
 
   cpm = fetchurl {
@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "VERSION_NUMERIC" finalAttrs.version)
     (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
     (lib.cmakeBool "ENABLE_TRACY" false)
+    (lib.cmakeBool "CMAKE_COMPILE_WARNING_AS_ERROR" false)
+    (lib.cmakeBool "TT_MATMUL_MODEL_FETCH" false)
   ];
 
   preConfigure = ''
