@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://github.com/google/flatbuffers/archive/v24.3.25.tar.gz",
+    "name": "flatbuffers-24.3.25.tar.gz",
+    "sha256": "4157c5cacdb59737c5d627e47ac26b140e9ee28b1102f812b36068aab728c1ed"
+  },
+  {
+    "url": "https://wrapdb.mesonbuild.com/v2/flatbuffers_24.3.25-1/get_patch",
+    "name": "flatbuffers_24.3.25-1_patch.zip",
+    "sha256": "9be75a2053a19e5a59175f2fbbf6e9d40f4243d2786f2661a131d3502ddfa457"
+  },
+  {
+    "url": "https://github.com/versatica/libsrtp/archive/v3.0.0-beta-2fc078db.zip",
+    "name": "libsrtp-3.0.0-beta-2fc078db.zip",
+    "sha256": "d2c0fc2fdb84c615ed835471014611fb0b55f92c183c690ebeceb6ad4821a8b9"
+  },
+  {
+    "url": "https://dist.libuv.org/dist/v1.51.0/libuv-v1.51.0.tar.gz",
+    "name": "libuv-v1.51.0.tar.gz",
+    "sha256": "5f0557b90b1106de71951a3c3931de5e0430d78da1d9a10287ebc7a3f78ef8eb"
+  },
+  {
+    "url": "https://wrapdb.mesonbuild.com/v2/libuv_1.51.0-1/get_patch",
+    "name": "libuv_1.51.0-1_patch.zip",
+    "sha256": "0fb123dee5e74621a767a8f2a29dde7219c65a01a5fe63e3c8ffeed675a2d820"
+  },
+  {
+    "url": "https://www.openssl.org/source/openssl-3.0.10.tar.gz",
+    "name": "openssl-3.0.10.tar.gz",
+    "sha256": "1761d4f5b13a1028b9b6f3d4b8e17feb0cedc9370f6afe61d7193d2cdce83323"
+  },
+  {
+    "url": "https://wrapdb.mesonbuild.com/v2/openssl_3.0.10-1/get_patch",
+    "name": "openssl_3.0.10-1_patch.zip",
+    "sha256": "2d142b7e3b1ac092cf67cb4891594c4a2d044aa92624c617a8dcbfe4f056d907"
+  },
+  {
+    "url": "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.3.2.tar.gz",
+    "name": "unordered_dense-5.3.2.tar.gz",
+    "sha256": "b406f056813da38755b4ad3366b58a8a2a4d2fa6b4a0448722800e4a675fcd03"
+  }
+]
