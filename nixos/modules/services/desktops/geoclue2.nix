@@ -356,6 +356,10 @@ in
         static-source = {
           enable = cfg.enableStatic;
         };
+        ip = {
+          enable = !cfg.enableStatic;
+          method = "ichnaea";
+        };
       }
       // lib.mapAttrs' appConfigToINICompatible cfg.appConfig
     );
