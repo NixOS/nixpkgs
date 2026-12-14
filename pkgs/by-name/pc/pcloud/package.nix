@@ -132,7 +132,10 @@ stdenv.mkDerivation {
     downloadPage = "https://www.pcloud.com/release-notes/linux.html";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [ patryk27 ];
+    maintainers = with lib.maintainers; [
+      patryk27
+      nadir-ishiguro
+    ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "pcloud";
   };
