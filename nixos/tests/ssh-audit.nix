@@ -14,7 +14,17 @@ in
       networking.firewall.allowedTCPPorts = [
         sshAuditPort
       ];
-      services.openssh.enable = true;
+      services.openssh = {
+        enable = true;
+        # ssh-audit fails NIST curves and does not know ML-DSA keys
+        hostKeys = [
+          {
+            type = "rsa";
+            bits = 4096;
+            path = "/etc/ssh/ssh_host_rsa_key";
+          }
+        ];
+      };
       users.users."${sshUsername}" = {
         isNormalUser = true;
         openssh.authorizedKeys.keys = [
@@ -46,11 +56,7 @@ in
           "ssh-ed25519-cert-v01@openssh.com"
         ];
         kexAlgorithms = [
-          "curve25519-sha256"
-          "curve25519-sha256@libssh.org"
-          "diffie-hellman-group-exchange-sha256"
-          "diffie-hellman-group16-sha512"
-          "diffie-hellman-group18-sha512"
+          "mlkem768x25519-sha256"
           "sntrup761x25519-sha512@openssh.com"
         ];
         macs = [
