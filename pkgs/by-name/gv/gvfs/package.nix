@@ -24,6 +24,7 @@
   docbook_xsl,
   docbook_xml_dtd_42,
   samba,
+  wsdd,
   libmtp,
   gnomeSupport ? false,
   gnome,
@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs test
+    substituteInPlace daemon/meson.build \
+      --replace-fail '-DWSDD_PROGRAM="wsdd"' '-DWSDD_PROGRAM="${lib.getExe wsdd}"'
   '';
 
   nativeBuildInputs = [
