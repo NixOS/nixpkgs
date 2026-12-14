@@ -4,6 +4,7 @@
   fetchFromGitHub,
   meson,
   ninja,
+  pkg-config,
   testers,
 }:
 
@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
+    pkg-config
   ];
 
   passthru.tests.pkg-config = testers.hasPkgConfigModules {
