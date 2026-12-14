@@ -31,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mhcflurry";
-  version = "2.5.40";
+  version = "2.5.41";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openvax";
     repo = "mhcflurry";
     tag = finalAttrs.version;
-    hash = "sha256-MjaYIdWleu6YXf23FTPk5WHzZ0E6DxvyHck7GQ0bC1s=";
+    hash = "sha256-T1M5VGEe2+AwZ6be4FCTs7WdUp0SSDvO8XETSj2a/NU=";
   };
 
   build-system = [
