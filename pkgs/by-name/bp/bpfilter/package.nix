@@ -1,6 +1,7 @@
 {
   bison,
   clangStdenv,
+  clang-tools,
   cmake,
   cmocka,
   doxygen,
@@ -20,17 +21,18 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "bpfilter";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "meta";
     repo = "bpfilter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7WEPyfaB7WRlSrlgqbt/T/2H62mN+o/5Fm80Z0C0ztk=";
+    hash = "sha256-Kd9HTqlusQOgWMW4k3ADqbmFgrmrwZgXt/KJHh2CsAY=";
   };
 
   nativeBuildInputs = [
     bison
+    clang-tools
     cmake
     cmocka
     doxygen
@@ -50,9 +52,7 @@ clangStdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DDEFAULT_PROJECT_VERSION=${finalAttrs.version}"
-    "-DNO_TESTS=1" # tries to clone nftables
-    "-DNO_CHECKS=1"
-    "-DNO_BENCHMARKS=1"
+    "-DWITH_TESTS=OFF"
   ];
 
   outputs = [
