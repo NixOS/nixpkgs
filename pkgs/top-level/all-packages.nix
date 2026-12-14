@@ -9060,8 +9060,6 @@ with pkgs;
 
   ### SCIENCE/CHEMISTY
 
-  molbar = with python3Packages; toPythonApplication molbar;
-
   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
 
   siesta-mpi = callPackage ../by-name/si/siesta/package.nix { useMpi = true; };
