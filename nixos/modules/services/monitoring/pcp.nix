@@ -115,6 +115,12 @@ let
     # set in the environment untouched, so overriding them here works.
     PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
     PCP_SA_DIR = paths.saDir;
+    # Enable archive compression immediately.  pmlogger_daily only
+    # compresses when it finds zstd(1) (or zx) on PATH, but this package
+    # is built without zstd support; with xz(1) available (see
+    # servicePath) pmlogcompress compresses with xz, which libpcp built
+    # with liblzma decompresses transparently again.
+    PCP_COMPRESSAFTER = "0";
     PWDCMND = "pwd";
   };
 
@@ -178,6 +184,10 @@ let
     # The PCP maintenance scripts (pmlogger_daily, ...) probe for helper
     # executables with which(1) when registering callbacks
     pkgs.which
+    # pmlogcompress(1) picks the first of zstd:xz:bzip2:gzip found on
+    # PATH; zstd is deliberately absent because the package has no zstd
+    # support, leaving xz (see PCP_COMPRESSAFTER in pcpEnv)
+    pkgs.xz
     cfg.package
   ];
 in
