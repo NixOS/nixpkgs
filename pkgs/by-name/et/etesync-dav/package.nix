@@ -16,22 +16,17 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "etesync-dav";
-  version = "0.35.1";
+  version = "0.37.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "etesync";
     repo = "etesync-dav";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
+    hash = "sha256-6QH0ps/lQ25V5Z2QSg3onYtd7mQnDHVz+oEss6b8wzg=";
   };
 
-  patches = [
-    # https://github.com/etesync/etesync-dav/pull/365
-    ./radicale-3-6-compat.patch
-  ];
-
-  build-system = with pythonPackages; [ setuptools ];
+  build-system = with pythonPackages; [ setuptools hatchling ];
 
   pythonRelaxDeps = [ "radicale" ];
 
