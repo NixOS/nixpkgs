@@ -1241,6 +1241,12 @@
     githubId = 120214979;
     name = "aktaboot";
   };
+  al1h3n = {
+    email = "al1h3n@molni.org";
+    github = "al1h3n";
+    githubId = 112238568;
+    name = "Alikhan A.";
+  };
   al2klimov = {
     email = "alexander.klimov@icinga.com";
     github = "al2klimov";
