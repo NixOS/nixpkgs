@@ -280,14 +280,6 @@
           hash = "sha256-Vr5wkiSE1S5e+cJ8pWUvG9KFpxtmvQ8wAy08ElGNp5E=";
         })
       ]
-      # Fix subword division regression in 9.12.3 https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15264
-      ++ lib.optionals (version == "9.12.3") [
-        (fetchpatch {
-          name = "ghc-9.12.3-fix-subword-division.patch";
-          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/65370007e2d9f1976fbcfbb514917fb111117148.patch";
-          hash = "sha256-GMnD0StBTRynl2Lels1L0u1bo7HscLGPUAv+rTJ98QQ=";
-        })
-      ]
       # Fixes stack overrun in rts which crashes an process whenever
       # freeHaskellFunPtr is called with nixpkgs' hardening flags.
       # https://gitlab.haskell.org/ghc/ghc/-/issues/25485 krank:ignore-line
@@ -320,18 +312,6 @@
       # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
       ++ lib.optionals (lib.versionOlder version "9.12.4") [
         ./ghc-9.6-or-later-docs-sphinx-9.patch
-      ]
-
-      # Fixes rts/Types.h missing from the install when targeting javascript
-      # See https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15740, krank:ignore-line
-      # https://gitlab.haskell.org/ghc/ghc/-/issues/27033. krank:ignore-line
-      ++ lib.optionals (version == "9.12.3") [
-        (fetchpatch {
-          name = "ghc-9.12.3-ghcjs-install-rts-types.h.patch";
-          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/5b1be555be4f0989d78c274991c5046d7ac6d25e.patch";
-          hash = "sha256-pv4NDyQ6FlZgmTYZ4Ghis4qggt7nCDMhqGaFxTxVPac=";
-          includes = [ "rts/rts.cabal" ];
-        })
       ]
 
       # Enable GHCi on LoongArch64 (not in upstream's hardcoded platform list)

@@ -173,14 +173,6 @@ in
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
       };
-      ghc9123 = callPackage ../development/compilers/ghc/9.12.3.nix {
-        bootPkgs =
-          # No suitable bindist packaged yet
-          bb.packages.ghc9103;
-        inherit (buildPackages.python3Packages) sphinx;
-        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-        inherit buildTargetLlvmPackages llvmPackages;
-      };
       ghc9124 = callPackage ../development/compilers/ghc/9.12.4.nix {
         bootPkgs =
           # No suitable bindist packaged yet
@@ -293,11 +285,6 @@ in
         buildHaskellPackages = bh.packages.ghc9103;
         ghc = bh.compiler.ghc9103;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
-      };
-      ghc9123 = callPackage ../development/haskell-modules {
-        buildHaskellPackages = bh.packages.ghc9123;
-        ghc = bh.compiler.ghc9123;
-        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
       };
       ghc9124 = callPackage ../development/haskell-modules {
         buildHaskellPackages = bh.packages.ghc9124;
