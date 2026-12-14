@@ -26,13 +26,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "proxsuite";
-  version = "0.8.2";
+  version = "0.8.4";
 
   src = fetchFromGitHub {
     owner = "simple-robotics";
     repo = "proxsuite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zAYQJeUuLwNwyoV2QCpKp7YzJv7hLTwUQwMCWHYI5vo=";
+    hash = "sha256-3Pfu73QhnaTRsSATg7sa4YqRGxfTU8UsgL/KZQ/yQH8=";
   };
 
   outputs = [
