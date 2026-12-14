@@ -20,6 +20,7 @@
   libxcursor,
   libxi,
   libxrandr,
+  dbus,
   liberation_ttf,
   apple-sdk_15,
 }:
@@ -33,6 +34,7 @@ let
     libxcursor
     libxi
     libxrandr
+    dbus
   ];
 in
 rustPlatform.buildRustPackage (finalAttrs: {
