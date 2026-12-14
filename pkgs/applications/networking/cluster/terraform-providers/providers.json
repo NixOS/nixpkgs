@@ -1273,13 +1273,13 @@
     "vendorHash": "sha256-InZJy2LBzDKfmCnTd4KhofAik63gpWdUcP0itt8Defk="
   },
   "supabase_supabase": {
-    "hash": "sha256-byjmuRZKVxuJu7kJGAfKgVWOTQaz9w9m/h7HqmJMrAE=",
+    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
     "owner": "supabase",
     "repo": "terraform-provider-supabase",
-    "rev": "v1.11.1",
-    "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ZIuZL4RFktH3646w1o2YSFAWEQQsDVQdGINcGpTU04c="
+    "rev": "v1.12.1",
+    "spdx": "MIT",
+    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
   },
   "sysdiglabs_sysdig": {
     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",
