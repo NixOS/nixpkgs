@@ -27,13 +27,13 @@
     "vendorHash": null
   },
   "aiven_aiven": {
-    "hash": "sha256-LSbfZMMTfyF0YM+nTm3M2XAgTkROgoRzdQihWqxzmD8=",
+    "hash": "sha256-rRpQlEu/N19qXX7nUlayESSdDh8RzivCYN2Btmvpqx8=",
     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
     "owner": "aiven",
     "repo": "terraform-provider-aiven",
-    "rev": "v4.67.0",
+    "rev": "v4.68.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-t/HrlRKS2/q0ybMqCJwMnbaJnzCCdsgx4z4SJ6zOUrQ="
+    "vendorHash": "sha256-i39eSSQMcm35jdPoTK8IGotZpepBcbs53hGBE4SDm1E="
   },
   "akamai_akamai": {
     "hash": "sha256-x2YguRG5A2/hpRCN18IL6bQvFVNMqfyEwn5bQ/XN73U=",
