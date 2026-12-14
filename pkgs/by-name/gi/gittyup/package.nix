@@ -5,7 +5,6 @@
   cmake,
   cmark,
   git,
-  libssh2,
   lua5_4,
   hunspell,
   ninja,
@@ -37,7 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
       (cmakeBool "USE_SYSTEM_HUNSPELL" true)
       # upstream uses its own fork of libgit2 as of 1.2.2, however this may change in the future
       # (cmakeBool "USE_SYSTEM_LIBGIT2" true)
-      (cmakeBool "USE_SYSTEM_LIBSSH2" true)
+      # uses the upstream, but libgit2 can't find it if not vendored
+      (cmakeBool "USE_SYSTEM_LIBSSH2" false)
       (cmakeBool "USE_SYSTEM_LUA" true)
       (cmakeBool "USE_SYSTEM_OPENSSL" true)
       (cmakeBool "ENABLE_UPDATE_OVER_GUI" false)
@@ -55,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     cmark
     git
     hunspell
-    libssh2
     lua5_4
     openssl
     qt6.qtbase
@@ -65,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     # Those are not program libs, just some Qt5 libs that the build system leaks for some reason
     rm -rf $out/{include,lib}
+    rm -f $out/bin/git2
   '';
 
   meta = {
