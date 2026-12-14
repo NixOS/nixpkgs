@@ -80,5 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     mainProgram = "todds";
     platforms = lib.platforms.linux;
+    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
   };
 })

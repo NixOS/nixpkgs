@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  aws-lc,
   cargo-tauri,
   coreutils,
   glib-networking,
@@ -17,6 +16,7 @@
   pkg-config,
   rustPlatform,
   sdl3,
+  util-linux,
   webkitgtk_4_1,
   wrapGAppsHook3,
   writableTmpDirAsHomeHook,
@@ -26,7 +26,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "recomplauncher-unwrapped";
-  version = "0.95.0-beta.1";
+  version = "0.95.0-beta.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "elripalda";
     repo = "RecompLauncher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cU2UXCqueEQeOqFIqby93A8uC6PiwTEPvZULd5juP0A=";
+    hash = "sha256-uwonN/6I5vUr0bnx5MwePFP2YO2uJbw8doBl8gJCXKI=";
   };
 
   patches = [
@@ -75,7 +75,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    aws-lc
     sdl3
     zstd
   ]
@@ -89,13 +88,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-AaC9QeQBk8TEb5AphqNzrUKiCfDAiC0S/F1IFYGsMgA=";
+  cargoHash = "sha256-g0zDj8Y6FpTxsMlF5TAAeeHLTRin+LEmx4NlHJmV/E8=";
+
+  # system aws-lc aborts on OPENSSL_ia32cap before main, see pdfcraft
+  preBuild = ''
+    unset AWS_LC_SYS_USE_SYSTEM
+  '';
 
   # gamefiles test runs lsof on macOS
   nativeCheckInputs = [
     jq
     nodejs
     writableTmpDirAsHomeHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    util-linux
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     lsof

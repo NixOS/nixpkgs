@@ -2,14 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   nix-update-script,
   pkg-config,
   meson,
   ninja,
   vala,
   gtk3,
-  libxml2,
   libhandy,
   libportal-gtk3,
   webkitgtk_4_1,
@@ -25,26 +23,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "elementary-mail";
-  version = "8.0.1";
+  version = "8.0.2";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "mail";
     tag = finalAttrs.version;
-    hash = "sha256-6DY8pJXPXz6uaBKR/qLxYpAQfpzlzi/wtj1douhSjpQ=";
+    hash = "sha256-aBkWfyTA/euI5Ywoj9AuBOH1LakU8gkHnh4tRiVQmkk=";
   };
 
-  patches = [
-    # Adapt to libcamel API changes in 3.57.1
-    # https://github.com/elementary/mail/pull/1023
-    (fetchpatch {
-      url = "https://github.com/elementary/mail/commit/8cb5bb87ceca9000c2a556bafeb059b9f1cbf2f1.patch";
-      hash = "sha256-NFZVvKJyPTV+lRcefTIgm2jOmCfrY+TlawDYzGTBd7Y=";
-    })
-  ];
-
   nativeBuildInputs = [
-    libxml2
     meson
     ninja
     pkg-config

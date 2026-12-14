@@ -28,8 +28,6 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-Df1EVzKYWo5o2cvP3kFGcNKEuDu3fZno4OTKBe37IK8=";
 
-  dontPatchElf = stdenv.hostPlatform.isDarwin;
-
   nativeBuildInputs = [
     jq
     pkg-config
