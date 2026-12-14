@@ -1,0 +1,25 @@
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { Roboto } from 'next/font/google';
++import localFont from 'next/font/local';
+ import './globals.css';
+ import { ThemeInitializer } from '@/components/layout/ThemeInitializer';
+ import { TzInitializer } from '@/components/layout/TzInitializer';
+@@ -30,8 +30,12 @@
+  * text blank while the face loads.
+  */
+-const roboto = Roboto({
+-  subsets: ['latin'],
+-  weight: ['300', '400', '500', '700'],
++const roboto = localFont({
++  src: [
++    { path: './fonts/Roboto-Light.ttf', weight: '300', style: 'normal' },
++    { path: './fonts/Roboto-Regular.ttf', weight: '400', style: 'normal' },
++    { path: './fonts/Roboto-Medium.ttf', weight: '500', style: 'normal' },
++    { path: './fonts/Roboto-Bold.ttf', weight: '700', style: 'normal' },
++  ],
+   display: 'swap',
+   variable: '--font-roboto',
+   fallback: ['system-ui', 'sans-serif'],
