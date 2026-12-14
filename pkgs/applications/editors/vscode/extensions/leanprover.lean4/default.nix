@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "lean4";
     publisher = "leanprover";
-    version = "0.0.240";
-    hash = "sha256-ixkQoXTHsHRB6wf5vmkJ0p8i1NrNyM6U595NY1CvbBE=";
+    version = "0.0.246";
+    hash = "sha256-ts2ir2k7AiDkqIY7SbS7n57xPXZ5qBSweolBNNpQ8Bc=";
   };
 
   meta = {
