@@ -172,6 +172,9 @@ in
             "CAP_SETUID"
           ];
           Restart = "on-abnormal";
+          # The default of 100ms uses up the start limit below within a second
+          # when a file sssd needs, such as environmentFile, is not there yet.
+          RestartSec = "10s";
           StateDirectory = [
             (baseNameOf dataDir)
             "${baseNameOf dataDir}/conf.d"
