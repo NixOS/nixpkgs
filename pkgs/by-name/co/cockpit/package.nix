@@ -47,13 +47,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cockpit";
-  version = "372";
+  version = "374";
 
   src = fetchFromGitHub {
     owner = "cockpit-project";
     repo = "cockpit";
     tag = finalAttrs.version;
-    hash = "sha256-ZK1bT61kkHT0FScbqsXMU7PJmYPOYMxtaAREyJCIgSA=";
+    hash = "sha256-zXYuFEVoz0WlnMLJqKhX/EvbP9rNSH4TT0x8u5xWRuE=";
     fetchSubmodules = true;
   };
 
