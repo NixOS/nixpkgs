@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "filesender";
-  version = "3.15";
+  version = "3.16";
 
   src = fetchFromGitHub {
     owner = "filesender";
     repo = "filesender";
     tag = finalAttrs.version;
-    hash = "sha256-IK8r0wqP2tEo1gtH4fPF5/hfXtR7rSwVUJ/Yci98kiY=";
+    hash = "sha256-MbvRZoNZ8uvo85H3rWtyXAR4CGN7dK+xDAxmUsLPG3w=";
   };
 
   patches = [
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
       pname = "filesender-oidc";
       inherit (finalAttrs) version;
       src = "${finalAttrs.src}/optional-dependencies/oidc";
-      vendorHash = "sha256-0ovOcWxzieEffmrhdC3P5Xh395G629cbfB2GbXgoU8M=";
+      vendorHash = "sha256-Th76eRN7k1IaF71OKJCg19LIr3AMJ9rYbgdQqdkvEFU=";
       composerStrictValidation = false;
     };
     tests = {
