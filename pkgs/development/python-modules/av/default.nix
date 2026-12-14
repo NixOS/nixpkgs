@@ -34,6 +34,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-vCrlozqBMevKIszzH9bngyL2i810YJBPrO40kd0Q/vA=";
   };
 
+  patches = [
+    # manual backport of https://github.com/PyAV-Org/PyAV/commit/cb3a3cf4bfe6beb3f2045b0da98262d83db34148
+    ./ffmpeg-9.1.patch
+  ];
+
   build-system = [
     cython
     setuptools

@@ -5,47 +5,27 @@
   lib,
   nodejs,
   php85,
-  php85Packages,
-  stdenvNoCC,
   yarnConfigHook,
-  nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
   enablePlugins ? false,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
-  name = "${finalAttrs.pname}-${finalAttrs.version}";
-
+php85.buildComposerProject2 (finalAttrs: {
   pname = "pelican-panel";
-  version = "1.0.0-rc.5";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dcKw8pEfLNj0twWbmTykag7GNAJuTmLehaXpgwvJcaQ=";
+    hash = "sha256-7NXqwQ1LDf5LCrmewV2y5+yFSQTtolH9O80SKqmTtF0=";
   };
-
-  buildInputs = [ php85 ];
 
   nativeBuildInputs = [
     nodejs
-    php85.composerHooks2.composerInstallHook
-    php85Packages.composer
     yarnConfigHook
   ];
 
-  composerVendor = php85.mkComposerVendor {
-    inherit (finalAttrs)
-      name
-      pname
-      src
-      version
-      vendorHash
-      ;
-    strictDeps = true;
-  };
-
-  vendorHash = "sha256-tGdFsF4ONYpQH8AfVrBfBPMMzS8n6Cdm12iw9Iy9U+M=";
+  vendorHash = "sha256-GfAHR3M7ufotPL3JKa2GNiiSqt6JvY6ly2HnWwWqor0=";
 
   # Disable plugin page until support is added in NixOS module
   patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
@@ -71,6 +51,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
     ln -s ${dataDir}/storage $out/storage
 
+    # Updates the version reported in the app
+    substituteInPlace $out/config/app.php \
+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
+
     runHook postInstall
   '';
 
@@ -79,10 +63,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     php = php85;
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
-    };
-
     tests = {
       inherit (nixosTests) pelican-panel;
     };

@@ -110,12 +110,12 @@ in
 
   proselint = buildStyle rec {
     name = "proselint";
-    version = "0.4.0";
+    version = "0.4.2";
     src = fetchFromGitHub {
       owner = "errata-ai";
       repo = "proselint";
       rev = "v${version}";
-      hash = "sha256-3wndoHh7FqOjbLpji80lf91y8Na6ZKNf1JidxFMrJ+I=";
+      hash = "sha256-geNhAwoh2xU+zCwLlJsrGnl2IZsE7TmNqy2IWtDuJc4=";
     };
     meta = {
       description = "Vale-compatible implementation of Python's proselint linter";
