@@ -127,8 +127,8 @@ in
         type = lib.types.listOf lib.types.str;
         default = [ ];
         example = [
-          "ssh-ed25519"
-          "ssh-rsa"
+          "ecdsa-sha2-nistp521"
+          "ecdsa-sha2-nistp384"
         ];
         description = ''
           Specifies the key lib.types that will be used for public key authentication.
@@ -139,8 +139,8 @@ in
         type = lib.types.listOf lib.types.str;
         default = [ ];
         example = [
-          "ssh-ed25519"
-          "ssh-rsa"
+          "ecdsa-sha2-nistp521"
+          "ecdsa-sha2-nistp384"
         ];
         description = ''
           Specifies the host key algorithms that the client wants to use in order of preference.
@@ -380,8 +380,8 @@ in
         type = lib.types.nullOr (lib.types.listOf lib.types.str);
         default = null;
         example = [
-          "curve25519-sha256@libssh.org"
-          "diffie-hellman-group-exchange-sha256"
+          "mlkem768x25519-sha256"
+          "sntrup761x25519-sha512"
         ];
         description = ''
           Specifies the available KEX (Key Exchange) algorithms.

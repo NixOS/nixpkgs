@@ -57,7 +57,7 @@ in
       default = [ ];
       example = [
         "/etc/secrets/initrd/ssh_host_rsa_key"
-        "/etc/secrets/initrd/ssh_host_ed25519_key"
+        "/etc/secrets/initrd/ssh_host_ecdsa_key"
       ];
       description = ''
         Specify SSH host keys to import into the initrd.
@@ -67,8 +67,8 @@ in
         as root:
 
         ```
-        ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
-        ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
+        ssh-keygen -t rsa -b 4096 -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
+        ssh-keygen -t ecdsa -b 521 -N "" -f /etc/secrets/initrd/ssh_host_ecdsa_key
         ```
 
         ::: {.warning}
