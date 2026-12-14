@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "bee";
-  version = "2.8.3";
+  version = "2.8.4";
 
   src = fetchFromGitHub {
     owner = "ethersphere";
     repo = "bee";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YVXBXF4iXMn8vkrNVXmpfH2OWHqa4UnCUXeEbQQyiD4=";
+    hash = "sha256-0TsVjmmn9CKi4Xd0fy6OSKOOuxkckNYMFHpYll8oJlQ=";
   };
 
-  vendorHash = "sha256-8tTZxn7c5qjdCdJESbpCVHPCKepe4xqb3rtQMYAokjM=";
+  vendorHash = "sha256-pNPjlTkEF9T9Jhg64cCr1tbu5VU8qrzu8eO/tQ+H4Gc=";
 
   subPackages = [ "cmd/bee" ];
 
