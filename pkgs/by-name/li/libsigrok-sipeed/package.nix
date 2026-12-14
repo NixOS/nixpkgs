@@ -17,6 +17,8 @@
   libieee1284,
   bluez,
   sigrok-firmware-fx2lafw,
+  unstableGitUpdater,
+  writeShellScript,
 }:
 #To future maintainers this package should be deprecated and or removed when https://github.com/sigrokproject/libsigrok/pull/275 gets merged
 stdenv.mkDerivation {
@@ -75,6 +77,11 @@ stdenv.mkDerivation {
 
     runHook postInstallCheck
   '';
+
+  passthru.updateScript = unstableGitUpdater {
+    branch = "slogic-dev";
+    tagConverter = writeShellScript "libsigrok-version" ''grep -Po '(?<=AC_INIT\(\[libsigrok\], \[).+(?=\])' configure.ac'';
+  };
 
   meta = {
     description = "A fork of libsigrok with slogic devices support ";
