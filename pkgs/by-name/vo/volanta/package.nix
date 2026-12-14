@@ -9,11 +9,11 @@
 }:
 let
   pname = "volanta";
-  version = "1.19.2";
-  build = "edd889be";
+  version = "1.20.0";
+  build = "4255b6dd";
   src = fetchurl {
     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
-    hash = "sha512-tLulnX9kZXE9OuNY5UdMNf7vPO7AfEXVuCYyFYelvdaZgXuL6PR7NHFwhXke/Qs8zY4Epg6MqXRTAV6kWpIKuA==";
+    hash = "sha256-+UE1V8gOeyyLN+XoLm69Q1CCSvYy2RrQUT6byIqfiCw=";
     curlOptsList = [
       "--user-agent"
       "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0"
