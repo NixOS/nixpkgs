@@ -14,6 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libclipboard";
   version = "1.1";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "jtanx";
     repo = "libclipboard";
