@@ -43,13 +43,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "amazon-ssm-agent";
-  version = "3.3.5828.0";
+  version = "3.3.6133.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "amazon-ssm-agent";
     tag = finalAttrs.version;
-    hash = "sha256-Hj6sDD+FXeJcQMRUtsueJfvso6hGX1vHq8rXi4nUReU=";
+    hash = "sha256-HY+Pe1JtW5kHQL7hY5q7fJLDAvxKMHdFz0M4vwpiGbU=";
   };
 
   vendorHash = null;
