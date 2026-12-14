@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libnxml";
   version = "0.18.6";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "bakulf";
     repo = "libnxml";
