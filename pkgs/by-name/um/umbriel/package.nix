@@ -31,11 +31,12 @@
   installShellFiles,
   makeBinaryWrapper,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
   nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "umbriel";
-  version = "1.0.0";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -44,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "noctalia-dev";
     repo = "umbriel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0/aLp/l3SK/QhtxaOtSSCa1pwCbmDiZQZPasCSR9QsI=";
+    hash = "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=";
   };
 
   nativeBuildInputs = [
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     wayland-scanner
     bashInteractive
     installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
