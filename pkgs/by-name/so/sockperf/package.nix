@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   doxygen,
+  versionCheckHook,
   enableTool ? false,
   enableTest ? false,
 }:
@@ -24,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
   ];
 
+  # Upstream autogen.sh writes the version into build/current-version, which
+  # configure.ac reads. autoreconfHook misses this, so write it ourselves.
+  preAutoreconf = ''
+    echo "${finalAttrs.version}" > build/current-version
+  '';
+
   configureFlags = [
     "--enable-doc"
   ]
@@ -31,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enableTool "--enable-tool";
 
   doCheck = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
