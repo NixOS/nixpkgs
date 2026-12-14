@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Flow-based network traffic analyser capable of Cisco NetFlow";
     homepage = "https://github.com/irino/softflowd";
-    changelog = "https://github.com/irino/softflowd/releases/tag/spftflowd-v${finalAttrs.version}";
+    changelog = "https://github.com/irino/softflowd/releases/tag/softflowd-v${finalAttrs.version}";
     license = lib.licenses.bsd2;
     maintainers = with lib.maintainers; [ fooker ];
     platforms = lib.platforms.unix;
