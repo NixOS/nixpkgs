@@ -46,7 +46,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "muffin";
-  version = "6.8.6";
+  version = "6.8.8";
 
   outputs = [
     "out"
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "muffin";
     rev = finalAttrs.version;
-    hash = "sha256-QgLBqb+VuYOxsAkiFw/leL8vQK6nlmIiYgTs2uHiIv8=";
+    hash = "sha256-opQ445w/er8ifWkboXIEbNlPhKNJItkWy8CkjZZp9qo=";
   };
 
   patches = [

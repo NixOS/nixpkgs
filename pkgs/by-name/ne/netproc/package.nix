@@ -17,6 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-EqCyh0WNz7B2B1SFgFQT2MFk8+OVPsy5n3EFt64HJ+E=";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "ncursesw6-config" "${lib.getExe' (lib.getDev ncurses) "ncursesw6-config"}"
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ ncurses ];
 
   installFlags = [ "prefix=$(out)" ];

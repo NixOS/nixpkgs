@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-vet";
-  version = "0.10.4";
+  version = "0.10.5";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "cargo-vet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pib5HI2rdMFZOo8+QvCZTxBAcgjZh4MoBAmc0AsBfFg=";
+    hash = "sha256-b2wVoaxP2yP+QJX42WM7rgfkNCIfG+GGCTtjG8FhQ9c=";
   };
 
-  cargoHash = "sha256-epJWvKJ6Ks3eBfL+Ve9XydrJN+ses8J3OO2jld2PBag=";
+  cargoHash = "sha256-z/7EhCnyuhZfVhJZPBa4EDKKe0o7RppNTWYRYrp4z1o=";
 
   # the test_project tests require internet access
   checkFlags = [ "--skip=test_project" ];

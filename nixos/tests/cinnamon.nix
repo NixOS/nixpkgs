@@ -100,8 +100,12 @@
           machine.succeed("${su "cinnamon-screensaver-command -l >&2 &"}")
           machine.wait_until_succeeds("${su "cinnamon-screensaver-command -q"} | grep 'The screensaver is active'")
           machine.sleep(datetime.timedelta(seconds=2))
+          # Wake the unlock dialog first before typing password
+          # Hopefully workaround "pam_unix(cinnamon:auth): auth could not identify password for [alice]"
+          machine.send_key("esc")
+          machine.sleep(datetime.timedelta(seconds=2))
           machine.screenshot("cinnamon_screensaver")
-          machine.send_chars("${user.password}\n", delay=datetime.timedelta(seconds=0.2))
+          machine.send_chars("${user.password}\n", delay=datetime.timedelta(seconds=0.3))
           machine.wait_until_succeeds("${su "cinnamon-screensaver-command -q"} | grep 'The screensaver is inactive'")
           machine.sleep(datetime.timedelta(seconds=2))
 

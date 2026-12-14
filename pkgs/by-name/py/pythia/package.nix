@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   boost,
   fastjet,
@@ -26,8 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GuVR0U2sSV3f5rNEeSA16+QQ/mxgBNRKM14Ozg50Wt8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ rsync ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
   buildInputs = [
+    bashNonInteractive # Shebangs of pythia8-config and runmains
     boost
     fastjet
     hepmc

@@ -34,7 +34,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     just
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [

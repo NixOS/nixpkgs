@@ -17,9 +17,11 @@
   aws-lc,
   glib-networking,
   libsoup_3,
+  libssh2,
   openssl,
   sqlite,
   webkitgtk_4_1,
+  zlib,
 
   nix-update-script,
 }:
@@ -40,13 +42,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gale";
-  version = "1.23.2";
+  version = "1.24.0";
 
   src = fetchFromGitHub {
     owner = "Kesomannen";
     repo = "gale";
     tag = finalAttrs.version;
-    hash = "sha256-+5dJglKw0aK2FuqqSYpRwo3eA/GA2ighLPTVN6pkTo0=";
+    hash = "sha256-fztXtWAJTEi2hQ3YdCW3/CIAF0WPLr3KZQW1J6zUjWw=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -72,11 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
-  cargoHash = "sha256-F23Bpkk0ujh4dFzp9tCNEdn/c9rk9IdVt5ipxzMOw+c=";
-
-  checkFlags = [
-    "--skip=config::bepinex::tests::check_from_string" # Fails a left == right check, even with left and right data being identical
-  ];
+  cargoHash = "sha256-wSXCed5CK+GxxDIXmWcSwwFJesAKVJ550CNADkdjWcg=";
 
   nativeBuildInputs = [
     jq
@@ -93,9 +91,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     glib-networking # needed to load icons
     libsoup_3
+    libssh2
     openssl
     sqlite
     webkitgtk_4_1
+    zlib
   ];
 
   postInstall = ''

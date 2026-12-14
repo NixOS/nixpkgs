@@ -10,12 +10,8 @@
   libcosmicAppHook,
   just,
   pkg-config,
-  alsa-lib,
-  ffmpeg,
   glib,
   gst_all_1,
-  libglvnd,
-  libgbm,
   nix-update-script,
   nixosTests,
 }:
@@ -43,19 +39,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     just
     pkg-config
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [
-    alsa-lib
-    ffmpeg
     glib
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
     gst_all_1.gst-plugins-bad
-    libgbm
-    libglvnd
   ];
 
   dontUseJustBuild = true;
