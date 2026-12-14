@@ -6,6 +6,7 @@
   libnxml,
   autoreconfHook,
   pkg-config,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -33,11 +34,17 @@ stdenv.mkDerivation (finalAttrs: {
     libnxml
   ];
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    versionCheck = true;
+  };
+
   meta = {
     homepage = "https://github.com/bakulf/libmrss";
     description = "C library for parsing, writing and creating RSS/ATOM files or streams";
     license = lib.licenses.lgpl2;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ sigmanificient ];
+    pkgConfigModules = [ "mrss" ];
   };
 })
