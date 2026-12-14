@@ -28,6 +28,7 @@
   tomlplusplus,
   nlohmann_json,
   xwayland,
+  installShellFiles,
   makeBinaryWrapper,
   versionCheckHook,
   nix-update-script,
@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wayland-scanner
     bashInteractive
+    installShellFiles
   ];
 
   buildInputs = [
@@ -87,6 +89,12 @@ stdenv.mkDerivation (finalAttrs: {
     fi
     wrapProgram $out/bin/umbriel \
       --prefix PATH : ${lib.makeBinPath [ xwayland ]}
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd umbriel \
+      --bash <($out/bin/umbriel completions bash) \
+      --zsh <($out/bin/umbriel completions zsh) \
+      --fish <($out/bin/umbriel completions fish)
   '';
 
   doCheck = true;
