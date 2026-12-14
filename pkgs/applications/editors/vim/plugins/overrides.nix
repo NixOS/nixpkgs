@@ -3258,6 +3258,7 @@ assertNoAdditions {
       "nvchad.cheatsheet.grid"
       "nvchad.cheatsheet.simple"
       "nvchad.blink.config"
+      "nvchad.au"
       # Circular dependency with base46
       "nvchad.utils"
       "nvchad.themes.api"
