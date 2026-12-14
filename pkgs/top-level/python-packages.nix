@@ -15884,6 +15884,8 @@ self: super: with self; {
 
   pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
 
+  pymicro-wakeword = callPackage ../development/python-modules/pymicro-wakeword { };
+
   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
 
   pymiele = callPackage ../development/python-modules/pymiele { };
