@@ -32,14 +32,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "plotpy";
-  version = "2.12.1";
+  version = "2.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PlotPyStack";
     repo = "PlotPy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jpf+sMk8Pd4HkXiWgNnk2DK5CDHQHOwhbJFjOOlQ9/g=";
+    hash = "sha256-0+3JCJMKFeeVJhErCjli4ks3vrV7l4u69an2ByZF310=";
   };
 
   build-system = [
