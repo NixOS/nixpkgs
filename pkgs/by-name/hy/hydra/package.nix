@@ -27,13 +27,13 @@ let
   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
   nixComponents = nixVersions.nixComponents_2_35;
 
-  version = "0-unstable-2026-12-03";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "hydra";
-    rev = "df3b84be3b1fad4dc88c12b7bec7a182f66d85c5";
-    hash = "sha256-2FsMcDzez/GxDLkmWVvynWxlTntfLUavG2OUD8/rf1Y=";
+    rev = "2485b9e7dee7fc9664166f2c9bfb4887562eec97";
+    hash = "sha256-IOWyiJfqYupzZaIsXkbpoJGVQnCg8oIOr5kmVrwCfqs=";
   };
 
   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
@@ -258,7 +258,7 @@ stdenv.mkDerivation (finalAttrs: {
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (finalAttrs) src;
       name = "hydra-${finalAttrs.version}";
-      hash = "sha256-ARCmDCIEPfZhgL2NOHHdRr6x8q8UWAPvMxW1d5TKJ3E=";
+      hash = "sha256-qcB65lpxY64LYLngMuZa81uH9tOmaZ0UlrGfMnoeW2M=";
     };
     nix = nixComponents.nix-cli;
     tests = { inherit (nixosTests) hydra; };

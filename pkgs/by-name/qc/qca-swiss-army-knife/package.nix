@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qca-swiss-army-knife";
-  version = "0-unstable-2026-11-26";
+  version = "20130108-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "qualcomm";
     repo = "qca-swiss-army-knife";
-    rev = "52c32927aeef054b9aec78501c2386868c2956a3";
-    hash = "sha256-07oFyiUgwxihB3G5E9Ixx/tNNne1CHUlZgoJ/obEYUs=";
+    rev = "c98e7cace89e1968faad3d4e87181ab0d6ef0446";
+    hash = "sha256-uay5TNN9nqMa+0IdsrXpQ9jk8HFJJqmgihQm4D5Zy5g=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/tools/edump";

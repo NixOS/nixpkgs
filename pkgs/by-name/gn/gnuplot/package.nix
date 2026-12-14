@@ -105,8 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
   dontWrapQtApps = true;
 
-  postInstall = lib.optionalString withX ''
-    # binary wrappers don't support --run
+  postInstall = ''
+    make -C docs install-info
+  ''
+  # binary wrappers don't support --run
+  + lib.optionalString withX ''
     wrapProgramShell $out/bin/gnuplot \
        --prefix PATH : '${
          lib.makeBinPath [
@@ -118,8 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
        "''${gappsWrapperArgs[@]}" \
        "''${qtWrapperArgs[@]}" \
        --run '. ${./set-gdfontpath-from-fontconfig.sh}'
-
-    make -C docs install-info
   '';
 
   # When cross-compiling, don't build demos and docs (except info - see above).
