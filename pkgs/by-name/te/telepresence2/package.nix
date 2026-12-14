@@ -84,6 +84,9 @@ buildGoModule rec {
 
   subPackages = [ "cmd/telepresence" ];
 
+  # also updates k8sVersion and the hash of k8sDefsJson
+  passthru.updateScript = ./update.sh;
+
   passthru.tests = {
     k8s-version-matches =
       runCommand "telepresence2-k8s-version-test"
