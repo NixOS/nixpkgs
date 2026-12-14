@@ -10,8 +10,8 @@
         "lts": true
     },
     "6.6": {
-        "version": "6.6.164",
-        "hash": "sha256-7DNv+jvqV1Y7bviA97LE+jSx7LPpmg+lxw4vUJERGqk=",
+        "version": "6.6.165",
+        "hash": "sha256-2EPnv4PdqVL9NjDz7KkBMImMlnJ6+IAerxK1sn1rTQg=",
         "lts": true
     },
     "6.12": {
