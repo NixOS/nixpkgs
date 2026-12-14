@@ -8,14 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dos2unix";
-  version = "7.5.7";
+  version = "7.5.8";
 
   src = fetchurl {
     urls = [
       "https://waterlander.net/dos2unix/files/dos2unix-${finalAttrs.version}.tar.gz"
       "mirror://sourceforge/project/dos2unix/dos2unix/${finalAttrs.version}/dos2unix-${finalAttrs.version}.tar.gz"
     ];
-    hash = "sha256-Zp7icSCucVifY4/joWfW6lT4Yz9asbKCVRvXp8lRDfo=";
+    hash = "sha256-L0W+tlDz6Ew7iufyhNJQwnAWbQ4buloCPhzGTh9sQjI=";
   };
 
   nativeBuildInputs = [
