@@ -15,6 +15,7 @@
   systemdLibs,
   withAlsa ? stdenv.hostPlatform.isLinux,
   alsa-lib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -76,7 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  passthru = lib.optionalAttrs (gtkSupport != null) {
+  passthru = {
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  }
+  // lib.optionalAttrs (gtkSupport != null) {
     gtkModule = "/lib/gtk-3.0/";
   };
 
@@ -96,5 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl2Plus;
     maintainers = with lib.maintainers; [ RossComputerGuy ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libcanberra" ];
   };
 })
