@@ -13,6 +13,7 @@
   autoAddDriverRunpath,
   installShellFiles,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 
   # libraries
   cairo,
@@ -58,13 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "noctalia";
-  version = "5.7.0";
+  version = "5.8.0";
 
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "noctalia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs=";
+    hash = "sha256-1Osaq+yF35yA671/SF37JNG2DXWeAKyj2Gpc/7yesyc=";
   };
 
   strictDeps = true;
@@ -77,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     autoAddDriverRunpath
     installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
@@ -137,15 +139,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-  # Broken in 5.7.0
-  disabledTests = [ "noctalia:plugin_file_cache" ];
 
   nativeCheckInputs = [
     tzdata
     gitMinimal
   ];
 
-  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  doInstallCheck = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook
