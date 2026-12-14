@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libmrss";
   version = "0.19.4";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "bakulf";
     repo = "libmrss";
