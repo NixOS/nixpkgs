@@ -19,6 +19,7 @@
 
   binlore,
   procps,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -76,9 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   # no obvious exec in documented arguments; haven't trawled source
   # to figure out what exec binlore hits on
-  passthru.binlore.out = binlore.synthesize procps ''
-    execer cannot bin/{ps,top,free}
-  '';
+  passthru = {
+    binlore.out = binlore.synthesize procps ''
+      execer cannot bin/{ps,top,free}
+    '';
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  };
 
   meta = {
     homepage = "https://gitlab.com/procps-ng/procps";
@@ -87,5 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ mdaniels5757 ];
+    pkgConfigModules = [ "libproc2" ];
   };
 })
