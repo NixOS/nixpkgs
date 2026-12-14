@@ -10,14 +10,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gersemi";
-  version = "0.29.2";
+  version = "0.30.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BlankSpruce";
     repo = "gersemi";
     tag = finalAttrs.version;
-    hash = "sha256-PEx5cT6jn0v4fm5ABqBvUKaJH9YS8kfZWdg5rUHSrUw=";
+    hash = "sha256-TX+30pkF/Z7o0PWpCWq+GfFp9mHmJxP+n1rbIylGPKQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
