@@ -2,34 +2,22 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchDebianPatch,
   pkg-config,
-  portaudio,
   libvorbis,
-  gtk3,
+  SDL2,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wordwarvi";
-  version = "1.0.4-unstable-2025-08-25";
+  version = "1.0.4-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "smcameron";
     repo = "wordwarvi";
-    rev = "3611fca0158b20610daa0e5ce9ed86e197660c37";
-    hash = "sha256-6mwB54FHcneCf9CmwRMRrORwhhCrkxZTfQ97/c49uMo=";
+    rev = "b3899383d239db3b300fb5a5e43956f35e74f922";
+    hash = "sha256-EF7R2PlfRG/b0pKm3QeJ1E5kys4tlNSKBgXRSj8YBlg=";
   };
-
-  patches = [
-    (fetchDebianPatch {
-      inherit (finalAttrs) pname;
-      version = "1.0.4";
-      debianRevision = "3";
-      patch = "Port-to-GTK-3.patch";
-      hash = "sha256-x68mXETSklcwCi/3IaQTXNWW1q/RYeAwcxQ7U9oFaLw=";
-    })
-  ];
 
   postPatch = ''
     substituteInPlace Makefile --replace-fail '/bin/rm' 'rm'
@@ -42,9 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    portaudio
     libvorbis
-    gtk3
+    SDL2
   ];
 
   makeFlags = [
