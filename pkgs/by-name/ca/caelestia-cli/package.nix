@@ -19,13 +19,13 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "caelestia-cli";
-  version = "1.1.3";
+  version = "1.1.4";
 
   src = fetchFromGitHub {
     owner = "caelestia-dots";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-71nGzEgBK7lZVjjKC9h1zmVlloZOmSlzn0Q4VoYo6gI=";
+    hash = "sha256-kKM3yOAiXTxWRsEcG7+XkmeN+wdeqclTpy3ceZpF8ME=";
   };
 
   pyproject = true;
