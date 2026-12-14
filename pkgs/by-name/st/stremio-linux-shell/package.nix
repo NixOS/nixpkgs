@@ -1,5 +1,6 @@
 {
   lib,
+  fetchurl,
   rustPlatform,
   fetchFromGitHub,
   versionCheckHook,
@@ -25,9 +26,18 @@
   nodejs,
 }:
 
+let
+  # Version should match `package.metadata.server.version` in `Cargo.toml`
+  serverJs = fetchurl (finalAttrs: {
+    pname = "stremio-server";
+    version = "4.23.0";
+    url = "https://dl.strem.io/server/v${finalAttrs.version}/desktop/server.js";
+    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
+  });
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stremio-linux-shell";
-  version = "1.3.0";
+  version = "1.3.1";
 
   __structuredAttrs = true;
 
@@ -35,10 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Stremio";
     repo = "stremio-linux-shell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+LVpDLb5hhOvwluuywQXTm9IH79+bgOAsFd/oZZsdAg=";
+    hash = "sha256-Yl1drUvBNkW8Wrqf222Mt+IX+ID56pxAmTOJLOEibXk=";
   };
 
-  cargoHash = "sha256-LA9nfAG4dROlfvjYvkyQZap5L/HVVq/Kvl/0D8NvNzI=";
+  cargoHash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
 
   patches = [
     ./out-path.patch
@@ -66,17 +76,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_6_0
   ];
 
+  buildFeatures = [ "offline-build" ];
+
   postInstall = ''
     install -Dm644 data/icons/com.stremio.Stremio.svg $out/share/icons/hicolor/scalable/apps/com.stremio.Stremio.svg
     install -Dm644 data/com.stremio.Stremio.desktop $out/share/applications/com.stremio.Stremio.desktop
     install -Dm644 data/com.stremio.Stremio.metainfo.xml $out/share/metainfo/com.stremio.Stremio.metainfo.xml
     install -Dm644 data/com.stremio.Stremio.service $out/share/dbus-1/services/com.stremio.Stremio.service
-    install -Dm644 data/server.js $out/libexec/stremio/server.js
     install -Dm755 data/stremio.sh $out/bin/stremio
     install -Dm644 LICENSE $out/share/licenses/stremio/LICENSE
 
     installManPage data/stremio.1
 
+    mkdir -p $out/libexec/stremio
     mv $out/bin/stremio-linux-shell $out/libexec/stremio/stremio
   '';
 
@@ -90,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}" \
       --prefix PATH : "${lib.makeBinPath [ nodejs ]}" \
       --prefix ANV_DEBUG : "video-decode,video-encode" \
-      --prefix SERVER_PATH : "$out/libexec/stremio/server.js"
+      --prefix SERVER_PATH : "${serverJs}"
   '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
