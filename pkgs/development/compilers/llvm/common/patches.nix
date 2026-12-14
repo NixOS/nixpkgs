@@ -150,6 +150,7 @@
   "llvm/lit-shell-script-runner-set-dyld-library-path.patch" = [
     {
       after = "22";
+      before = "24";
       path = ../22;
     }
     {
