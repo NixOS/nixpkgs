@@ -80,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtkModule = "/lib/gtk-3.0/";
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Implementation of the XDG Sound Theme and Name Specifications";
     mainProgram = "canberra-gtk-play";
