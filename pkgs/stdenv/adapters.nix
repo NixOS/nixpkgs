@@ -323,63 +323,59 @@ rec {
     if stdenv.targetPlatform.isDarwin then
       throw "Mold can't be used to emit Mach-O (Darwin) binaries"
     else
-      let
-        bintools = stdenv.cc.bintools.override {
-          extraBuildCommands = ''
-            pushd $out/bin
-            ln -s ${pkgs.buildPackages.mold}/bin/${stdenv.cc.bintools.targetPrefix}ld.mold ${stdenv.cc.bintools.targetPrefix}ld.mold
-          '' # Pre-generated configure scripts call the linker binary without the target prefix when cross compiling.
-          + lib.optionalString (stdenv.cc.bintools.targetPrefix != "") ''
-            ln -s ${stdenv.cc.bintools.targetPrefix}ld.mold ld.mold
-          ''
-          + ''
-            popd
-          '';
+      stdenv.override (old: {
+        allowedRequisites = null;
+        cc = stdenv.cc.override {
+          bintools = stdenv.cc.bintools.override {
+            extraBuildCommands = ''
+              pushd $out/bin
+              ln -s ${pkgs.buildPackages.mold}/bin/${stdenv.cc.bintools.targetPrefix}ld.mold ${stdenv.cc.bintools.targetPrefix}ld.mold
+            '' # Pre-generated configure scripts call the linker binary without the target prefix when cross compiling.
+            + lib.optionalString (stdenv.cc.bintools.targetPrefix != "") ''
+              ln -s ${stdenv.cc.bintools.targetPrefix}ld.mold ld.mold
+            ''
+            + ''
+              popd
+            '';
+          };
         };
-      in
-      stdenv.override (
-        old:
-        {
-          allowedRequisites = null;
-          cc = stdenv.cc.override { inherit bintools; };
-        }
-        // lib.optionalAttrs (stdenv.cc.isClang || stdenv.cc.isGNU) {
-          mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-            env = (args.env or { }) // {
-              NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
-            };
-          });
-        }
-      );
+
+        mkDerivationFromStdenv =
+          if stdenv.cc.isClang || stdenv.cc.isGNU then
+            extendMkDerivationArgs old (args: {
+              env = (args.env or { }) // {
+                NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+              };
+            })
+          else
+            old.mkDerivationFromStdenv or defaultMkDerivationFromStdenv;
+      });
 
   useWildLinker =
     stdenv:
     if !stdenv.targetPlatform.isLinux then
       throw "Wild only supports building Linux ELF files from Linux hosts."
     else
-      stdenv.override (
-        prev:
-        {
-          allowedRequisites = null;
-          cc = prev.cc.override {
-            bintools = prev.cc.bintools.override {
-              extraBuildCommands = ''
-                ln -fs ${pkgs.buildPackages.wild}/bin/* "$out/bin"
-              '';
-            };
+      stdenv.override (prev: {
+        allowedRequisites = null;
+        cc = prev.cc.override {
+          bintools = prev.cc.bintools.override {
+            extraBuildCommands = ''
+              ln -fs ${pkgs.buildPackages.wild}/bin/* "$out/bin"
+            '';
           };
-        }
-        //
-          lib.optionalAttrs
-            (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "16"))
-            {
-              mkDerivationFromStdenv = extendMkDerivationArgs prev (args: {
-                env = (args.env or { }) // {
-                  NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=wild";
-                };
-              });
-            }
-      );
+        };
+
+        mkDerivationFromStdenv =
+          if stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "16") then
+            extendMkDerivationArgs prev (args: {
+              env = (args.env or { }) // {
+                NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=wild";
+              };
+            })
+          else
+            prev.mkDerivationFromStdenv or defaultMkDerivationFromStdenv;
+      });
 
   /*
     Modify a stdenv so that it builds binaries optimized specifically
