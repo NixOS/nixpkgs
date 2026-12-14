@@ -51,7 +51,7 @@ Based on the hardware report, NixOS Facter automatically configures:
 - **Boot**: Configures UEFI support and loads initrd modules for storage controllers, disks, and input devices
 - **Virtualization**: Detects VMs (QEMU/KVM, VirtualBox, Hyper-V, Parallels) and enables appropriate guest support
 - **Graphics**: Enables [](#opt-hardware.graphics.enable) and loads GPU kernel modules
-- **Networking**: Configures DHCP on detected interfaces and enables WiFi firmware
+- **Networking**: Enables WiFi firmware
 - **Bluetooth**: Enables [](#opt-hardware.bluetooth.enable) when hardware is detected
 - **Fingerprint**: Enables [](#opt-services.fprintd.enable) for supported readers
 - **Cameras**: Enables [](#opt-hardware.ipu6.enable) for Intel IPU6 webcams
