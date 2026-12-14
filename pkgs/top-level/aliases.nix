@@ -3493,6 +3493,7 @@ mapAliases {
   zfsUnstable = throw "'zfsUnstable' has been renamed to/replaced by 'zfs_unstable'"; # Converted to throw 2025-10-27
   zig_0_12 = throw "zig 0.12 has been removed, upgrade to a newer version instead"; # Added 2025-08-18
   zig_0_13 = throw "zig 0.13 has been removed, upgrade to a newer version instead"; # Added 2026-11-18
+  zig_0_14 = throw "zig 0.14 has been removed, upgrade to a newer version instead"; # Added 2026-12-14
   zigbee2mqtt_1 = throw "Zigbee2MQTT 1.x has been removed, upgrade to the unversioned attribute."; # Added 2025-08-11
   zigbee2mqtt_2 = zigbee2mqtt; # Added 2025-08-11
   zigdoc = throw "'zigdoc' has been removed, because it had no nixpkgs maintainers."; # Added 2026-11-25
