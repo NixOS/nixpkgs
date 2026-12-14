@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.wrapQtAppsHook
   ];
   buildInputs = [
+    stdenv.cc.cc.lib
     minizip
     icu63
     nss
@@ -75,6 +76,16 @@ stdenv.mkDerivation (finalAttrs: {
       $out/share/teamviewer/logfiles \
       $out/share/teamviewer/config \
       $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,tv-delayed-start.sh}
+
+    # wrapstdc++ derives the executable name from $0, which wrapProgram changes.
+    # Link directly to the binaries (also used by tvw_libcheck) and let
+    # autoPatchelfHook resolve the C++ runtime from Nixpkgs.
+    find "$out/share/teamviewer/tv_bin" -lname '*/wrapstdc++' | while IFS= read -r launcher; do
+      ln -sfn "_$(basename "$launcher")" "$launcher"
+      assertExecutable "$launcher"
+    done
+    rm "$out/share/teamviewer/tv_bin/script/wrapstdc++" \
+      "$out/share/teamviewer/tv_bin/lib"/{libstdc++.so.*,libgcc_s.so.1}
 
     # The legacy wl-shell plugin needs libQt6WlShellIntegration.so.6, which TeamViewer omits.
     rm "$out/share/teamviewer/tv_bin/RTlib/qt/plugins/wayland-shell-integration/libwl-shell-plugin.so"
