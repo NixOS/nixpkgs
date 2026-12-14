@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -18,13 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
-  cmakeFlags = [ "-DCISTA_INSTALL=ON" ];
+  cmakeFlags = [ (lib.cmakeBool "CISTA_INSTALL" true) ];
+
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     homepage = "https://cista.rocks";
     description = "Simple, high-performance, zero-copy C++ serialization & reflection library";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.sigmanificient ];
+    cmakeConfigModules = [ "cista" ];
     platforms = lib.platforms.all;
   };
 })
