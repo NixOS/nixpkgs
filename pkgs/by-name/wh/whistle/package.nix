@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "whistle";
-  version = "2.10.14";
+  version = "2.10.16";
 
   src = fetchFromGitHub {
     owner = "avwo";
     repo = "whistle";
     rev = "v${version}";
-    hash = "sha256-B45QijfX9LWsaX7OlhumyHj/QBNpers/KQEYvR4SjZQ=";
+    hash = "sha256-t7t3D/31tAU+f7X29MzXh6oj0eG/XLuGUwQ7LT/vPpw=";
   };
 
-  npmDepsHash = "sha256-rNY3dyjcOTrHHAylHZDOnZCUbDSOsfM8uGV+jx5NEl4=";
+  npmDepsHash = "sha256-ajP9leQS6eVsuTpXLfzVMS1g0g6ifKrSl9BeirxmACU=";
 
   dontNpmBuild = true;
 
