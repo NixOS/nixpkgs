@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libowlevelzs";
   version = "0.1.1";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "fogti";
     repo = "libowlevelzs";
