@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "waveform";
-  version = "1.8.1";
+  version = "1.9.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -21,31 +21,22 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "phandasm";
     repo = "waveform";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bg1n1yV4JzNFEXFNayNa1exsSZhmRJ0RLHDjLWmqGZE=";
+    hash = "sha256-kSOny91aqR5smge3DjuzbR5zaHNwaaJNWg8DJkYv6K0=";
   };
-
-  postPatch = ''
-    substituteInPlace \
-      src/source.hpp src/source.cpp src/source_generic.cpp \
-      src/source_avx2.cpp src/source_avx.cpp \
-      --replace-fail circlebuf deque
-  '';
 
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
 
-  postFixup = ''
-    mkdir -p $out/lib $out/share/obs/obs-plugins
-    mv $out/${finalAttrs.pname}/bin/64bit $out/lib/obs-plugins
-    mv $out/${finalAttrs.pname}/data $out/share/obs/obs-plugins/${finalAttrs.pname}
-    rm -rf $out/${finalAttrs.pname}
-  '';
-
   buildInputs = [
     obs-studio
     fftwFloat
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "PACKAGED_INSTALL" true)
+    (lib.cmakeBool "ENABLE_X86_SIMD" stdenv.hostPlatform.isx86_64)
   ];
 
   passthru.updateScript = nix-update-script { };
@@ -58,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
       mistyttm
     ];
     license = lib.licenses.gpl3;
-    # Hard coded x86_64 support
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
   };
 })
