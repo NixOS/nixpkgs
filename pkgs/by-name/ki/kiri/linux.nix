@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "libracoder";
     repo = "kiri";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XmY66vyM/jnI0tDhKEjx8yKFXLjf/q0WojtU4/fgwxk=";
+    hash = "sha256-nuWw7Lh/T9s+YyHC6uxLt/XlVhfscRrNF3E3lkFHWwg=";
   };
 
-  cargoHash = "sha256-zYHkfntI7KAHUA3/11StA09IWJnsiA9axkwec51utss=";
+  cargoHash = "sha256-uHPhXxtiXKwUa3I53WFzuiG+Fc52SHdQpAZ/AjPNdkQ=";
 
   # Upstream stamps the version into Cargo.toml at release time; checkouts say 0.0.0.
   postPatch = ''

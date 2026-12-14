@@ -11,7 +11,7 @@ let
   sources = {
     aarch64-darwin = fetchurl {
       url = "https://github.com/libracoder/kiri/releases/download/v${version}/Kiri-${version}-arm64.tar.gz";
-      hash = "sha256-e+HCiwjy50rC70+JcqPalR+JpONfEKRh3Oyw+tm5SvI=";
+      hash = "sha256-IEgjkHMDl8SoSFhGBt4uro7Klf2JS7Xt/pE7D5XTm1c=";
     };
   };
 in
