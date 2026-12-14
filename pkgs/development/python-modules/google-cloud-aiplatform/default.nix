@@ -55,6 +55,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "google-genai" ];
+
   dependencies = [
     google-cloud-bigquery
     google-cloud-resource-manager
