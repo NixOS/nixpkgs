@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "jtanx";
     repo = "libclipboard";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-553hNG8QUlt/Aff9EKYr6w279ELr+2MX7nh1SKIklhA=";
   };
 
@@ -35,12 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
     libxau
     libxdmcp
   ];
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
 
-  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
+
   outputs = [
     "out"
     "dev"
