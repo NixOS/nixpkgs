@@ -4749,6 +4749,7 @@ with pkgs;
     opteeAllwinnerA64
     opteeQemuAarch64
     opteeQemuArm
+    opteeQemuRiscv64
     opteeRockchipRK3399
     opteeRockchipRK3588
     ;
