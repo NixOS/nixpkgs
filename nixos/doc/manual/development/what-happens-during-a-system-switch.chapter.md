@@ -36,11 +36,11 @@ of actions is always the same:
 - Restart systemd if needed (`systemd daemon-reexec`)
 - Forget about the failed state of units (`systemctl reset-failed`)
 - Reload systemd (`systemctl daemon-reload`)
-- Reload systemd user instances (`systemctl --user daemon-reload`)
 - Reactivate sysinit (`systemctl restart sysinit-reactivation.target`)
 - Reload units (`systemctl reload`)
 - Restart units (`systemctl restart`)
 - Start units (`systemctl start`)
+- Switch the units of each running systemd user instance, with the same steps as the system units
 - Inspect what changed during these actions and print units that failed and
   that were newly started
 

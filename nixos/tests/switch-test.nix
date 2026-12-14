@@ -73,6 +73,28 @@ let
     exec ${lib.getExe' pkgs.coreutils "cat"} <&3 >/dev/null
   '';
 
+  userServiceRunningWrapperFrom = generation: {
+    security.wrappers.print-generation = {
+      source = lib.getExe (
+        pkgs.writeCBin "print-generation" ''
+          #include <stdio.h>
+          int main(void) { return puts("${generation}") < 0; }
+        ''
+      );
+      owner = "root";
+      group = "root";
+    };
+    systemd.user.services.run-wrapper = {
+      wantedBy = [ "default.target" ];
+      restartTriggers = [ generation ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = ''/run/wrappers/bin/print-generation > "$XDG_RUNTIME_DIR/wrapper-output"'';
+    };
+  };
+
 in
 {
   name = "switch-test-${part}";
@@ -757,6 +779,9 @@ in
               imports = [ simpleUserService.configuration ];
               systemd.user.services.usertest.serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/false";
             };
+
+            userServiceRunningFirstWrapper.configuration = userServiceRunningWrapperFrom "first";
+            userServiceRunningSecondWrapper.configuration = userServiceRunningWrapperFrom "second";
 
             # A unit that NixOS defines while a copy already exists in
             # ~/.config/systemd/user (e.g. home-manager). The home copy shadows
@@ -1930,6 +1955,14 @@ in
           out = switch_to_specialisation("${machine}", "")
           assert_contains(out, "stopping the following user units: usertest.service")
           machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active usertest.service")
+
+          switch_to_specialisation("${machine}", "userServiceRunningFirstWrapper")
+          out = machine.succeed("cat /run/user/1001/wrapper-output")
+          assert_contains(out, "first")
+          switch_to_specialisation("${machine}", "userServiceRunningSecondWrapper")
+          out = machine.succeed("cat /run/user/1001/wrapper-output")
+          assert_contains(out, "second")
+          switch_to_specialisation("${machine}", "")
 
           # Migration from a home-directory manager to NixOS: pre-seed a unit
           # in ~/.config/systemd/user and start it, then switch to a config
