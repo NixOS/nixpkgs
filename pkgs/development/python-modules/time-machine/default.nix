@@ -67,6 +67,7 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.is32bit [
     # FIXME(time32)
     "distant_destination"
+    "far_future"
     "test_fuzz"
   ];
 
