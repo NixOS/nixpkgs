@@ -20,7 +20,6 @@ let
       inherit (config.boot) systemdExecutable stage2Greeting;
       nixStoreMountOpts = lib.concatStringsSep " " (map lib.escapeShellArg config.boot.nixStoreMountOpts);
       inherit useHostResolvConf;
-      inherit (config.system.build) earlyMountScript;
       path = lib.makeBinPath (
         [
           pkgs.coreutils
