@@ -9,7 +9,7 @@
   which,
   gmp,
   cadical,
-  cadical' ? cadical.override { version = "2.1.3"; },
+  cadical' ? cadical.override { version = "3.0.1"; },
   leangz,
   makeWrapper,
   openssl,
@@ -39,7 +39,7 @@ assert lib.elem leanStage [
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lean4";
-  version = "4.36.0";
+  version = "4.37.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "leanprover";
     repo = "lean4";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9SOI50OuqCknfsJGGpIyzaDRDGADqsJza+5iWbeFmzc=";
+    hash = "sha256-0UKMPAP99gZQDj59AfsmCFt9a/kgy7uNwVWmkY2ExLs=";
   };
 
   patches = [
@@ -163,11 +163,17 @@ stdenv.mkDerivation (finalAttrs: {
     "lint.py"
 
     # Fails without network access
-    "elab/async_dns.lean"
+    "async/elab/async_dns.lean"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Fails on Darwin
-    "elab/async_systems_info.lean"
+    # These tests call `uv_os_setpriority`, which fails with `EPERM` in Darwin builds
+    "async/elab/async_systems_info.lean"
+    "async/elab/uv_priority_edge_cases.lean"
+
+    # Fails mysteriously, and only on Darwin. Possibly because of differences between
+    # GNU cat and BSD cat:
+    # `cat: -: input file is output file`
+    "elab/closedStdio.lean"
   ];
 
   __darwinAllowLocalNetworking = true;
