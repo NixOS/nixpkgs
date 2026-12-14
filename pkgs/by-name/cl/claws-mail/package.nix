@@ -339,7 +339,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   preFixup = ''
-    buildPythonPath "$out $pythonPkgs"
+    buildPythonPath "$out ${toString pythonPkgs}"
     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share" --prefix PYTHONPATH : "$program_PYTHONPATH")
   '';
 

@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "llmfit";
-  version = "1.1.23";
+  version = "1.1.24";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "AlexsJones";
     repo = "llmfit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5+QpIHVFIPMwdCxjNRA5obRyruQAczAGNN3gZCc9dvk=";
+    hash = "sha256-EPubx7hTL5rHTWyE5irzDB/pm0s3Hq761vKzB+3c748=";
   };
 
-  cargoHash = "sha256-d5DZyZLl24vBJwiu5rvEG7S39KKkUoo2Vuub1j7tPTo=";
+  cargoHash = "sha256-FKgYkwr+bbhNKXTDCWE4tebnmZOj6QnUvNW4CC7bLiE=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

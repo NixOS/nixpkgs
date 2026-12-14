@@ -10,7 +10,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "tw";
-  version = "1.2.0";
+  version = "1.3.0";
   minimalOCamlVersion = "5.2";
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ buildDunePackage (finalAttrs: {
     owner = "samoht";
     repo = "tw";
     tag = finalAttrs.version;
-    hash = "sha256-lmEAl9XDKSAcT4qHpTTGienKcMUjqvYgrdPmXteHKAo=";
+    hash = "sha256-76nHSGcmdk2QCb65aOWl/waCgJQ1ndMSlIOuifmI7HU=";
   };
 
   propagatedBuildInputs = [ cascade ];
