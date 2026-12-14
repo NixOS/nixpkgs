@@ -16,12 +16,12 @@ let
       wtforms = prev.wtforms_3_3;
     };
   };
-  version = "0.4.3";
+  version = "0.4.5";
   src = fetchFromGitLab {
     owner = "yaal";
     repo = "canaille";
     tag = version;
-    hash = "sha256-n1CSpbl5KfB/IRXPbUOaFcrlKcEGhM7E4yGN0ulSB3Y=";
+    hash = "sha256-ovCd0hb7BFWfPsrU2MZAvfHxtDhNV7q6Tk4PvYhctok=";
   };
   # Canaille uses it's own build hook to fetch NPM dependencies,
   # so we just use that instead of fetchNpmDeps
