@@ -7,18 +7,18 @@
 
 buildGoLatestModule {
   pname = "nilaway";
-  version = "0-unstable-2025-03-07";
+  version = "0-unstable-2026-12-13";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "uber-go";
     repo = "nilaway";
-    rev = "19305c7c699bd0d370acd26d6769df1d7af8fb29";
-    hash = "sha256-99L9dF76vZbh1NdXtKu5Bcnnca94Roybm3q18SDmZAk=";
+    rev = "e1d86f105b6d1df2557354f64289c69d4c257964";
+    hash = "sha256-SIMu7aBNauRF7tDIP2xvlagNdGFdQ3dYPI6G5Tv7Nmk=";
   };
 
-  vendorHash = "sha256-pthCLpy5pISKwdmeaJxPq8BxJLUwLwS2/hGMBt6/O4I=";
+  vendorHash = "sha256-zI8rEKJ6VcVXJ6Oml34cQyM6crkDVYLuaO9FJgWn0Kg=";
 
   subPackages = [ "cmd/nilaway" ];
   excludedPackages = [ "tools" ];
