@@ -95,6 +95,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     substituteInPlace packages/opencode/script/build.ts \
       --replace-fail 'await $`patchelf --set-interpreter ''${interpreter} dist/''${name}/bin/kilo`' \
                      'await $`true`'
+
+    # Skip pinned Bun version check. May need to be changed if https://github.com/Kilo-Org/kilocode/pull/16539 gets merged.
+    substituteInPlace packages/opencode/script/build.ts \
+      --replace-warn 'if (Bun.revision !== KiloBun.pin.revision) {' \
+                     'if (false) {'
   '';
 
   configurePhase = ''
