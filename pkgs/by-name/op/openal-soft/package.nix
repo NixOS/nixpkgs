@@ -51,8 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru = {
-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"
@@ -61,12 +67,15 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OpenAL alternative";
     homepage = "https://openal-soft.org/";
     changelog = "https://github.com/kcat/openal-soft/blob/master/ChangeLog";
     license = lib.licenses.lgpl2;
     pkgConfigModules = [ "openal" ];
+    cmakeConfigModules = [ "OpenAL" ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
   };
