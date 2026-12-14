@@ -6126,13 +6126,11 @@ with pkgs;
     (rec {
       zigPackages = recurseIntoAttrs (callPackage ../development/compilers/zig { });
 
-      zig_0_14 = zigPackages."0.14";
       zig_0_15 = zigPackages."0.15";
       zig_0_16 = zigPackages."0.16";
       zig_0_17 = zigPackages."0.17";
     })
     zigPackages
-    zig_0_14
     zig_0_15
     zig_0_16
     zig_0_17
@@ -6144,7 +6142,6 @@ with pkgs;
   zigStdenv = if stdenv.cc.isZig then stdenv else lowPrio zig.passthru.stdenv;
 
   inherit (callPackages ../development/tools/zls { })
-    zls_0_14
     zls_0_15
     zls_0_16
     zls_0_17

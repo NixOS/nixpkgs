@@ -1,7 +1,6 @@
 {
   lib,
   callPackage,
-  llvmPackages_19,
   llvmPackages_20,
   llvmPackages_21,
   llvmPackages_22,
@@ -9,10 +8,6 @@
 }:
 let
   versions = {
-    "0.14.1" = {
-      llvmPackages = llvmPackages_19;
-      hash = "sha256-DhVJIY/z12PJZdb5j4dnCRb7k1CmeQVOnayYRP8azDI=";
-    };
     "0.15.2" = {
       llvmPackages = llvmPackages_20;
       hash = "sha256-u3pEMcYN71d83MJh14vtzU4DJXnMHu/Jw86d9XvwKE8=";
