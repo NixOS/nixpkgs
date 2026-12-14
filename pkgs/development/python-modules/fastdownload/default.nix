@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastdownload";
-  version = "0.0.8";
+  version = "0.0.9";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-euYXbi45feiiV2TUvhswTJu+gV582f82hW98uph0s/c=";
+    hash = "sha256-ittILnydP5YHemLqowiRcFLun+8BlnOShqUFxazcqTg=";
   };
 
   build-system = [ setuptools ];
