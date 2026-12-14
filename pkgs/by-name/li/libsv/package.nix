@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "libsv";
   version = "1.2";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "uael";
     repo = "sv";
