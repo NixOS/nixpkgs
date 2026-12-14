@@ -7,9 +7,6 @@
   just,
   pkg-config,
   glib,
-  libinput,
-  fontconfig,
-  freetype,
   oniguruma,
   zstd,
   nixosTests,
@@ -50,9 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     glib
-    libinput
-    fontconfig
-    freetype
     oniguruma
     zstd
   ];
