@@ -102,16 +102,17 @@ in
     documentation.enable = false;
 
     environment.etc = {
-      "ssh/ssh_host_ed25519_key" = {
+      # Test-only key, public on purpose: never use it on a real host.
+      "ssh/ssh_host_ecdsa_key" = {
         mode = "0600";
 
-        source = ./keys/ssh_host_ed25519_key;
+        source = ./keys/ssh_host_ecdsa_key;
       };
 
-      "ssh/ssh_host_ed25519_key.pub" = {
+      "ssh/ssh_host_ecdsa_key.pub" = {
         mode = "0644";
 
-        source = ./keys/ssh_host_ed25519_key.pub;
+        source = ./keys/ssh_host_ecdsa_key.pub;
       };
     };
 
@@ -159,6 +160,14 @@ in
         enable = true;
 
         authorizedKeysFiles = [ "${keysDirectory}/%u_${keyType}.pub" ];
+
+        hostKeys = lib.mkDefault [
+          {
+            type = "ecdsa";
+            bits = 521;
+            path = "/etc/ssh/ssh_host_ecdsa_key";
+          }
+        ];
       };
     };
 
