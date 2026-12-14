@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
       the database market finally brought them low.
     '';
     license = lib.licenses.gpl3;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "zoom";
     maintainers = with lib.maintainers; [ iedame ];
   };
