@@ -29,6 +29,7 @@
   icu63,
   nss,
   pipewire,
+  nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -191,6 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
   preferLocalBuild = true;
 
   passthru.updateScript = ./update-teamviewer.sh;
+  passthru.tests.daemon = nixosTests.teamviewer;
 
   meta = {
     homepage = "https://www.teamviewer.com";
