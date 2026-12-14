@@ -1,20 +1,23 @@
 {
   lib,
-  buildPythonPackage,
   bleak,
+  buildPythonPackage,
   fetchFromGitHub,
   modbus-tk,
-  uv-build,
   pytest-asyncio,
   pytestCheckHook,
+  pythonOlder,
   tenacity,
   tmodbus,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "riden";
   version = "2.1.0";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "acc15";
