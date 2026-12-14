@@ -23,14 +23,14 @@
 #To future maintainers this package should be deprecated and or removed when https://github.com/sigrokproject/libsigrok/pull/275 gets merged
 stdenv.mkDerivation {
   pname = "libsigrok-sipeed";
-  version = "0.6.0-unstable-2025-12-17";
+  version = "0.6.0-unstable-2026-10-27";
 
   #Use sipeed fork since it seems to be more up to date and supports my device
   src = fetchFromGitHub {
     owner = "sipeed";
     repo = "libsigrok";
-    rev = "0ce0720421b6bcc8e65a0c94c5b2883cbfe22d7e";
-    hash = "sha256-4aqX+OX4bBsvvb7b1XHKqG6u1Ek3floXDfjr27usZwo=";
+    rev = "bf6b346e597d112f48102fe6a7b2318c6d7b49e2";
+    hash = "sha256-j0J0A9+aE1S2P02Ly50wIcvf6dZKkfhrMz7GX3gtkZ0=";
   };
 
   enableParallelBuilding = true;
