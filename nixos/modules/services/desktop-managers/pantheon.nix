@@ -383,6 +383,11 @@ in
       services.dbus.packages = [ pkgs.pantheon.switchboard-plug-parental-controls ];
 
       systemd.packages = [ pkgs.pantheon.switchboard-plug-parental-controls ];
+
+      systemd.user.services."pantheon-parental-controls-client" = {
+        wantedBy = [ "gnome-session-initialized.target" ];
+        environment.PATH = lib.mkForce null;
+      };
     })
   ];
 }
