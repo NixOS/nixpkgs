@@ -2,6 +2,7 @@
   rustPlatform,
   fetchFromGitHub,
   lib,
+  stdenv,
   ffmpeg,
   pkg-config,
   alsa-lib,
@@ -29,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     ffmpeg
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
   ];
 
@@ -45,30 +48,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package=neothesia-cli"
   ];
 
-  postInstall = ''
-    wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${
-      lib.makeLibraryPath [
-        wayland
-        libxkbcommon
-        vulkan-loader
-        libx11
-        libxcursor
-        libxi
-        libxrender
-      ]
-    }"
+  postInstall =
+    lib.optionalString stdenv.hostPlatform.isLinux ''
+      wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          wayland
+          libxkbcommon
+          vulkan-loader
+          libx11
+          libxcursor
+          libxi
+          libxrender
+        ]
+      }"
 
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
-    install -Dm 644 default.sf2 $out/share/neothesia/default.sf2
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.metainfo.xml -t $out/share/metainfo
-  '';
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
+      install -Dm 644 default.sf2 $out/share/neothesia/default.sf2
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.metainfo.xml -t $out/share/metainfo
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # Upstream's app bundle, with default.sf2 and settings.ron in Resources
+      app=$out/Applications/Neothesia.app
+      mkdir -p $app/Contents/MacOS
+      cp -r .github/app/Neothesia.app/Contents/{Info.plist,Resources} $app/Contents
+      mv $out/bin/neothesia $app/Contents/MacOS
+      makeWrapper $app/Contents/MacOS/neothesia $out/bin/neothesia
+    '';
 
   meta = {
     description = "Flashy Synthesia Like Software For Linux, Windows and macOS";
     homepage = "https://github.com/PolyMeilex/Neothesia";
     license = lib.licenses.gpl3;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "neothesia";
     maintainers = [
       lib.maintainers.naxdy
