@@ -1,0 +1,20 @@
+{
+  "version": "0.58.0",
+  "languages": {
+    "bg": "sha256-w/CyGSlDIF12yZGwcUC3o2ViC6C8W5BcTb7DdSbe54o=",
+    "de": "sha256-lBNpw7/6En+R3KGAbK+EeVkUPk/GBG2s325B/+farEU=",
+    "en": "sha256-S8L+aZ8XY4W/vZfZViSJkLPx3Xxa/FWWiORIsyFD+hw=",
+    "es": "sha256-qFuv1cGVIhgq6NjoV1xhsQopToCw7nULQeJmAimNOv0=",
+    "fi": "sha256-2pvbcq3OmtEhmJcFKPG1dfzoFLsoZd855SYaQRAEha8=",
+    "fr": "sha256-kyojP4xqUaKkxBI7hxZN/ilxNZ9RxE1emf6xJuLJY/s=",
+    "it": "sha256-VoUFgDYIt0/azHpiIsrvQUDXpTYLV2VdKR1MD2VBks8=",
+    "nl": "sha256-TMaVCb0Jk28U0ZHzUsC5Rf6J4I0q3HD6Uo0Zfw6UvpA=",
+    "pl": "sha256-E/YxLLAZdxjr+x391EMNcEwur1QyY/2Fr3Kk7P3ho3A=",
+    "pt": "sha256-5OCLom8Iyk2dMryEe+qwASnZEewE/w5kB6XfSLECHEM=",
+    "ru": "sha256-R609quyMQ4x0eBG0gg8zja00R/puC7fkLjycvg/h0vQ=",
+    "se": "sha256-ZbCW/tExfWeypIooz1zEp4rsAIQMNWJ/XCRMsEy3l+U=",
+    "sr": "sha256-nPsZu3HtdDW1WZ7e/h6/sTqvAABiXqS/LrDOZ9Wu+eg=",
+    "tr": "sha256-BuwAw97AG6MCH6pyrOTKmtneqHvgdCLg7yKLTQh4YJU=",
+    "uk": "sha256-n+rvIDLeKtumwLh+R0fXjBh3hLxpxdixiJiYwxv1mr0="
+  }
+}
