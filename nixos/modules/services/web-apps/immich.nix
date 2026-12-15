@@ -26,6 +26,7 @@ let
     PrivateTmp = true;
     PrivateDevices = cfg.accelerationDevices == [ ];
     DeviceAllow = mkIf (cfg.accelerationDevices != null) cfg.accelerationDevices;
+    LockPersonality = true;
     PrivateMounts = true;
     ProtectClock = true;
     ProtectControlGroups = true;
@@ -34,6 +35,8 @@ let
     ProtectKernelLogs = true;
     ProtectKernelModules = true;
     ProtectKernelTunables = true;
+    ProtectSystem = "strict";
+    RemoveIPC = true;
     RestrictAddressFamilies = [
       "AF_INET"
       "AF_INET6"
@@ -42,6 +45,11 @@ let
     RestrictNamespaces = true;
     RestrictRealtime = true;
     RestrictSUIDSGID = true;
+    SystemCallFilter = [
+      "@system-service"
+      "~@privileged"
+    ];
+    SystemCallArchitectures = "native";
     UMask = "0077";
   };
   inherit (lib)
@@ -49,6 +57,8 @@ let
     mkIf
     mkOption
     mkEnableOption
+    optionals
+    versionOlder
     ;
 
   immichPostgresExtensions = [
@@ -131,6 +141,31 @@ in
       type = types.path;
       default = "/var/lib/immich";
       description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the immich user is able to read and write to it.";
+    };
+    additionalExternalLibraryLocations = mkOption {
+      type = with types; nullOr (listOf path);
+      default = if versionOlder config.system.stateVersion "27.05" then null else [ ];
+      defaultText = ''
+        null if system.stateVersion < 27.05
+        [] otherwise
+      '';
+      example = [
+        "/media/immich/external-library"
+      ];
+      description = ''
+        List of additional paths to be used for external libraries within
+        Immich. This will add those paths to systemd's ReadWritePaths field,
+        allowing Immich to actually access these paths.
+
+        This option does not provision these external libraries in Immich
+        itself.
+
+        For systems with {option}`system.stateVersion` older than 27.05 this
+        option defaults to null and will raise a warning about the new
+        behavior. To surpress the warning the value can be set to `[]` if no
+        external libraries are used. Otherwise it should be set to a list of
+        paths for each external library.
+      '';
     };
     environment = mkOption {
       type = types.submodule { freeformType = types.attrsOf types.str; };
@@ -363,6 +398,10 @@ in
       }
     ];
 
+    warnings = mkIf (cfg.additionalExternalLibraryLocations == null) [
+      "services.immich.additionalExternalLibraryLocations is not set. If you configured external libraries in Immich, they might not be accessible anymore unless you configure this option. To surpress this warning, set its value to []."
+    ];
+
     services.postgresql = mkIf cfg.database.enable {
       enable = true;
       ensureDatabases = mkIf cfg.database.createDB [ cfg.database.name ];
@@ -481,6 +520,14 @@ in
         SupplementaryGroups = mkIf (cfg.redis.enable && isRedisUnixSocket) [
           config.services.redis.servers.immich.group
         ];
+        ProtectProc = "invisible";
+        ProcSubset = "pid";
+        ReadWritePaths = [
+          cfg.mediaLocation
+        ]
+        ++ optionals (
+          cfg.additionalExternalLibraryLocations != null
+        ) cfg.additionalExternalLibraryLocations;
       };
     };
 
