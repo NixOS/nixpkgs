@@ -21,6 +21,7 @@ let
     genericName = "Resin Slicer";
     comment = "All-in-one 3D slicer for Resin and Filament";
     desktopName = "LycheeSlicer";
+    icon = "LycheeSlicer";
     noDisplay = false;
     exec = "lycheeslicer %U";
     terminal = false;
@@ -35,13 +36,14 @@ let
       "Printing"
     ];
   };
-
 in
-appimageTools.wrapType2 {
+appimageTools.wrapType2 (finalAttrs: {
   inherit pname version src;
 
   extraInstallCommands = ''
     install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+    install -Dm444 ${finalAttrs.contents}/usr/share/icons/hicolor/scalable/apps/LycheeSlicer.svg \
+      $out/share/icons/hicolor/scalable/apps/LycheeSlicer.svg
   '';
 
   extraBwrapArgs = [
@@ -67,4 +69,4 @@ appimageTools.wrapType2 {
     platforms = [ "x86_64-linux" ];
     mainProgram = "lycheeslicer";
   };
-}
+})
