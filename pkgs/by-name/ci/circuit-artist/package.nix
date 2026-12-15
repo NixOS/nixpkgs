@@ -12,14 +12,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "circuit-artist";
-  version = "1.0.5-unstable-2026-07-07";
+  version = "1.0.5-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "lets-all-be-stupid-forever";
     repo = "circuit-artist";
     fetchSubmodules = true;
-    rev = "abfbbcaea303b457c9fe7e4750096b262f0b9038";
-    hash = "sha256-LZL4yO4vN2QJb23LEj8kQ5zavnCqc3TMMZ9vm3dv5dM=";
+    rev = "e804e7f1d8b2f27031a2c1aad7b35104af17e304";
+    hash = "sha256-WY8gY3IqXqcUqEyxYKqJ2hpVmXpe88eWlM4nxwFHmV4=";
   };
 
   __structuredAttrs = true;
