@@ -1186,8 +1186,8 @@ in
       "sha256-ubMVxGxpaK8rMzT8CaVZLa04V345mPBxq+08x2Q9MP8=";
 
   mypy-boto3-sagemaker-geospatial =
-    buildMypyBoto3Package "sagemaker-geospatial" "1.44.0"
-      "sha256-5egMhMAQ0s3zQp9m945BdmccRoT9tlRLgDwo3KfbrYo=";
+    buildMypyBoto3Package "sagemaker-geospatial" "1.45.0"
+      "sha256-MkHsNkDuOYq2cNX2gtXaYW+h9SYgv6gc6hia0bfN+rU=";
 
   mypy-boto3-sagemaker-metrics =
     buildMypyBoto3Package "sagemaker-metrics" "1.44.0"
