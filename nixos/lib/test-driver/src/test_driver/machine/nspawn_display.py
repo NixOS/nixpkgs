@@ -174,7 +174,7 @@ class NspawnVnc:
 
     def _run(self) -> None:
         try:
-            self.machine.wait_for_x()
+            self.machine.wait_for_display()
             if self.stop_event.is_set():
                 return
 

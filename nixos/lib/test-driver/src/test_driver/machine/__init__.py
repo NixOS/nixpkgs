@@ -721,11 +721,16 @@ class BaseMachine(ABC):
             r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
         ).splitlines()
 
+    @abstractmethod
+    def wait_for_display(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
+        """Wait until the configured graphical session accepts connections."""
+        ...
+
     def wait_for_window(
         self, regexp: str, timeout: Duration = dt.timedelta(minutes=15)
     ) -> None:
         """
-        Wait until an X11 window has appeared whose name matches the given
+        Wait until a window has appeared whose name matches the given
         regular expression, e.g., `wait_for_window("Terminal")`.
         """
         _warn_if_numeric_duration(timeout, "wait_for_window")
@@ -1687,6 +1692,9 @@ class QemuMachine(BaseMachine):
         with self.nested("waiting for the X11 server"):
             retry(check_x, as_timedelta(timeout))
 
+    def wait_for_display(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
+        self.wait_for_x(timeout)
+
     def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
         """
         Forward a TCP port on the host to a TCP port on the guest.
@@ -1845,6 +1853,9 @@ class NspawnMachine(BaseMachine):
 
         with self.nested("waiting for the X11 server"):
             retry(check_x, as_timedelta(timeout))
+
+    def wait_for_display(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
+        self.wait_for_x(timeout)
 
     @staticmethod
     def _xdotool_command(key: str) -> str:

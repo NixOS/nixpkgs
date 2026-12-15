@@ -96,11 +96,11 @@
               machine.sleep(duration=timedelta(seconds=2))
 
 
-      machine.wait_for_x()
+      machine.wait_for_display()
 
       with subtest("Wait until Firefox has finished loading the Valgrind docs page"):
           machine.execute(
-              "xterm -e '${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &"
+              "${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html >&2 &"
           )
           machine.wait_for_window("Valgrind")
           machine.sleep(duration=timedelta(seconds=40))
@@ -121,7 +121,7 @@
 
       with subtest("Wait until Firefox draws the developer tool panel"):
           machine.sleep(duration=timedelta(seconds=10))
-          machine.succeed("xwininfo -root -tree | grep Valgrind")
+          machine.wait_for_window("Valgrind")
           machine.screenshot("screen")
     '';
 
