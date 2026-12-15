@@ -1314,8 +1314,8 @@ in
       "sha256-T1LM0XkMW+YVUHfHcogaAasMXVQb7dZ1l/sfweCovkg=";
 
   mypy-boto3-sso-oidc =
-    buildMypyBoto3Package "sso-oidc" "1.44.0"
-      "sha256-5LLu+ptn6duAbMh+RD9yvoTdbsjwqV5m/UjfC5sR+ho=";
+    buildMypyBoto3Package "sso-oidc" "1.45.0"
+      "sha256-F3nacQIL3c+ffqw8xm//33NEXsB3B7sg0bVYWYY+il0=";
 
   mypy-boto3-stepfunctions =
     buildMypyBoto3Package "stepfunctions" "1.44.0"
