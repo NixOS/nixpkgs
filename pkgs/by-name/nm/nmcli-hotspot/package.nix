@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "varchargvg";
     repo = "nmcli-hotspot";
-    tag = finalAttrs.version;
-    hash = "sha256-6f0f79b35b1917821e07a15fc0b46608f9e509f3=";
+    rev = "6f0f79b35b1917821e07a15fc0b46608f9e509f3";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
