@@ -1350,8 +1350,8 @@ in
       "sha256-D06IOXqTOp9SsVkrj/YHcjXhI72M/h+jB1qNwam8DjA=";
 
   mypy-boto3-timestream-query =
-    buildMypyBoto3Package "timestream-query" "1.44.0"
-      "sha256-zGiXoCbizIk2KyU0bnZOf8Kfkk9yb5MpmrsDiB2Ipcs=";
+    buildMypyBoto3Package "timestream-query" "1.45.0"
+      "sha256-UtrDxSAddKsovPpWolw0cuL39euYOKzcBcQ3ae5VYr8=";
 
   mypy-boto3-timestream-write =
     buildMypyBoto3Package "timestream-write" "1.44.0"
