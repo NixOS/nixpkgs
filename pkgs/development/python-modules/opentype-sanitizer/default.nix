@@ -9,7 +9,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "ots-python";
+  pname = "opentype-sanitizer";
   version = "9.1.0";
   format = "setuptools";
 
