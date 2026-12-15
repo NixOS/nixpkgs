@@ -966,8 +966,8 @@ in
       "sha256-8UvXjdaliKxKTB3iSNHLFTB6gpe9QRwdHcpT3DtfGhE=";
 
   mypy-boto3-opensearch =
-    buildMypyBoto3Package "opensearch" "1.44.23"
-      "sha256-sjybNS97/vV/1L9Qte0iv20tu1opIfY58ugvueYooXE=";
+    buildMypyBoto3Package "opensearch" "1.45.0"
+      "sha256-ZM7ToZyRwudvXf5fDQ/1eROp8LI80Sem04ZFlV4JIq8=";
 
   mypy-boto3-opensearchserverless =
     buildMypyBoto3Package "opensearchserverless" "1.44.0"
