@@ -243,8 +243,8 @@ in
       "sha256-AGXbu69WOJY9KfUXtqLO57QYMgNBFvnEOcvoQGtkca8=";
 
   mypy-boto3-cloudsearchdomain =
-    buildMypyBoto3Package "cloudsearchdomain" "1.44.0"
-      "sha256-hHOr/qev8s6sMRaeXciqRWtDuqi1M7IuWL8jAeK7BmM=";
+    buildMypyBoto3Package "cloudsearchdomain" "1.45.0"
+      "sha256-f5FiTaXhDmESc/NCVdVA1sQfWBECyDn65qkWGuFhRTU=";
 
   mypy-boto3-cloudtrail =
     buildMypyBoto3Package "cloudtrail" "1.44.0"
