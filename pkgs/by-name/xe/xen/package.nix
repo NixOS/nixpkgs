@@ -46,7 +46,6 @@
 
   # Scripts
   bash,
-  bridge-utils,
   coreutils,
   diffutils,
   drbd,
@@ -173,7 +172,6 @@ let
     ])
     // {
       awk = getExe' gawk "awk";
-      brctl = getExe bridge-utils;
       diff = getExe' diffutils "diff";
       ifconfig = getExe' inetutils "ifconfig";
       iscsiadm = getExe' openiscsi "iscsiadm";
