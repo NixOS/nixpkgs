@@ -359,8 +359,8 @@ in
       "sha256-3khOijJyGBVjtKlrQRor9NOzT5x6pRuPJ8aPKyeP38s=";
 
   mypy-boto3-cur =
-    buildMypyBoto3Package "cur" "1.44.0"
-      "sha256-bSi5O0X+E8QhoKlKkT4CMOlmcc/SGlzxFxSwgmf4Raw=";
+    buildMypyBoto3Package "cur" "1.45.0"
+      "sha256-9ufNz/nx41mV/cKrLjdcEX/6zE1KE9K3YzQcOJZ+eU4=";
 
   mypy-boto3-customer-profiles =
     buildMypyBoto3Package "customer-profiles" "1.44.19"
