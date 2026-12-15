@@ -1154,8 +1154,8 @@ in
       "sha256-/SHQRrqIehRp3x8ypI/GLTSnY6t7FG9G4lzZiYy04eU=";
 
   mypy-boto3-rum =
-    buildMypyBoto3Package "rum" "1.44.5"
-      "sha256-vNMuNKs1E/QuWDMYOYpnlFwE60f+a82JTUc7pILiRO0=";
+    buildMypyBoto3Package "rum" "1.45.0"
+      "sha256-kRubo8+hG0F8zHYOK/cVFcLaY92lsU9Khp5vlrwVDT4=";
 
   mypy-boto3-s3 =
     buildMypyBoto3Package "s3" "1.44.14"
