@@ -7,7 +7,7 @@
   IOSocketSSL,
   TermReadKey,
   go,
-  buildGoModule,
+  fetchGoModules,
   git,
 }:
 
@@ -24,13 +24,11 @@ let
     leaveDotGit = true;
   };
 
-  goDeps =
-    (buildGoModule {
-      pname = "Percona-Toolkit go-bindings";
-      inherit src version;
-
-      vendorHash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
-    }).goModules;
+  goDeps = fetchGoModules {
+    pname = "Percona-Toolkit go-bindings";
+    inherit src version;
+    hash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
+  };
 in
 buildPerlPackage {
   pname = "Percona-Toolkit";
