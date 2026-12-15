@@ -104,13 +104,13 @@ let
 
     "primehack" = finalAttrs: {
       pname = "dolphin-emu-primehack";
-      version = "1.0.9";
+      version = "1.0.9-pre";
 
       src = fetchFromGitHub {
         owner = "shiiion";
         repo = "dolphin";
         tag = finalAttrs.version;
-        hash = "sha256-SLTsDHDhBa1d5XOxQRNKBiBpIIntir9D4rhQtQz4w44=";
+        hash = "sha256-d85NkAV9dIUjAX9+OnjNPXX0/RQIEMZztSvOZcTRgRE=";
         fetchSubmodules = true;
         leaveDotGit = true;
         postFetch = ''
