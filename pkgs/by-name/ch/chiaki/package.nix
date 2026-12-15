@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchgit,
+  fetchFromSourcehut,
   cmake,
   pkg-config,
   ffmpeg,
@@ -17,11 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "chiaki";
   version = "2.2.0-unstable-2026-01-04";
 
-  src = fetchgit {
-    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
+  src = fetchFromSourcehut {
+    owner = "~thestr4ng3r";
+    repo = "chiaki";
     rev = "ab55cf4c95f7723faae08a546fbe14e0f6bddf45";
-    fetchSubmodules = true;
     hash = "sha256-GYhbq3QCyykMu5K1ITJ+XqNU593Gn3eBTM9coKmh/Vk=";
+    fetchSubmodules = true;
   };
 
   nativeBuildInputs = [
