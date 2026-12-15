@@ -59,8 +59,8 @@ in
       "sha256-KrfFevFeRr9mms3fqdB1/jLq0mgLYZmwC5t222hVdHk=";
 
   mypy-boto3-amp =
-    buildMypyBoto3Package "amp" "1.44.0"
-      "sha256-cMpbZv/fAINdSaQUCPQ4JlkiHi0KUwqX/IrSTq8OIlY=";
+    buildMypyBoto3Package "amp" "1.45.0"
+      "sha256-5jLumAwgyF6JrxXy4hMm6ipdCnUpx61LpU9D5DFb9uA=";
 
   mypy-boto3-amplify =
     buildMypyBoto3Package "amplify" "1.44.0"
