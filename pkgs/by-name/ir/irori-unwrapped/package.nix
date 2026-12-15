@@ -229,7 +229,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://irori.app";
     changelog = "https://github.com/irori-app/irori/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ keenanweaver ];
+    maintainers = with lib.maintainers; [
+      iedame
+      keenanweaver
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "irori";
   };
