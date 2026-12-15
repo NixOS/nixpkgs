@@ -231,8 +231,8 @@ in
       "sha256-DqzCYXjZVFwC41/wmNqHPLD32VzKfOLuOAdBhHO9NkU=";
 
   mypy-boto3-cloudhsm =
-    buildMypyBoto3Package "cloudhsm" "1.44.0"
-      "sha256-AJqAYFWEDK4sI0seK+uF1mpDfuyqOt91iV9sonDbmlM=";
+    buildMypyBoto3Package "cloudhsm" "1.45.0"
+      "sha256-Y24MF1tmcplN2dWfG2pJnQCO3J47b2buMNRlpOesDwE=";
 
   mypy-boto3-cloudhsmv2 =
     buildMypyBoto3Package "cloudhsmv2" "1.44.20"
