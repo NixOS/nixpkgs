@@ -1198,8 +1198,8 @@ in
       "sha256-p7/Aaxy/8NsUqGQCdarXO7ABPN95cEAC5nyGCFMrVjw=";
 
   mypy-boto3-savingsplans =
-    buildMypyBoto3Package "savingsplans" "1.44.0"
-      "sha256-AdAhkSxlJwkd5GQUVnqCe8i2jFn0oymhHdfU8fpP+54=";
+    buildMypyBoto3Package "savingsplans" "1.45.0"
+      "sha256-KhAuVG4wAs5JejcKwevbHs/Jm5pSvSoqv2rib3bwSTU=";
 
   mypy-boto3-scheduler =
     buildMypyBoto3Package "scheduler" "1.44.3"
