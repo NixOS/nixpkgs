@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  buildGoModule,
+  fetchGoModules,
 
   cmake,
   curl,
@@ -28,16 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZYUqbxT9Aq3iaXdaCag4xstbrm9z9X435zm/Qz8OOyM=";
   };
 
-  goModules =
-    (buildGoModule {
-      inherit (finalAttrs) pname src version;
-      sourceRoot = "${finalAttrs.src.name}/go-lib";
-      vendorHash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
+  goModules = fetchGoModules {
+    inherit (finalAttrs) pname src version;
+    sourceRoot = "${finalAttrs.src.name}/go-lib";
+    hash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
 
-      nativeBuildInputs = [ unzip ];
+    nativeBuildInputs = [ unzip ];
 
-      proxyVendor = true;
-    }).goModules;
+    proxyVendor = true;
+  };
 
   postPatch = ''
     echo "" > vcpkg/scripts/buildsystems/vcpkg.cmake
