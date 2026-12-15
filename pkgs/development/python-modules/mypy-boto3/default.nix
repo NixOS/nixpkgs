@@ -115,8 +115,8 @@ in
       "sha256-oiNzsjDuw14uP/TfHijzqa1dhwavh0+9FaFxe9UJW/0=";
 
   mypy-boto3-applicationcostprofiler =
-    buildMypyBoto3Package "applicationcostprofiler" "1.44.0"
-      "sha256-vWDt4cXRP70sNeIUQqSI8wf8zRpMl74ww+/y6az+6Ic=";
+    buildMypyBoto3Package "applicationcostprofiler" "1.45.0"
+      "sha256-L7uTUsUX6a23l9JxheQV6jf8xKBdojo/rrvOOly5dfE=";
 
   mypy-boto3-appmesh =
     buildMypyBoto3Package "appmesh" "1.44.0"
