@@ -102,7 +102,6 @@ assert lib.assertMsg (
   storeDir,
 }:
 let
-  hasDtraceSupport = lib.versionAtLeast version "2.93";
   parseToYAML = lib.versionAtLeast version "2.93";
   usesCapnp = lib.versionAtLeast version "2.94";
 
@@ -258,7 +257,7 @@ stdenv.mkDerivation (finalAttrs: {
     mdbook-linkcheck2
     cacert
   ]
-  ++ lib.optionals (hasDtraceSupport && withDtrace) [ systemtap-sdt ]
+  ++ lib.optionals withDtrace [ systemtap-sdt ]
   ++ lib.optionals pastaFod [ passt ]
   ++ lib.optionals parseToYAML [ yq ]
   ++ lib.optionals usesCapnp [ capnproto ]
@@ -295,7 +294,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isx86_64) [ libcpuid ]
   ++ lib.optionals withLibseccomp [ libseccomp ]
   ++ lib.optionals withAWS [ aws-sdk-cpp ]
-  ++ lib.optionals (hasDtraceSupport && withDtrace) [ libsystemtap ]
+  ++ lib.optionals withDtrace [ libsystemtap ]
   ++ lib.optionals useMimalloc [ mimalloc ];
 
   inherit cargoDeps;
@@ -383,13 +382,11 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ [
     (lib.mesonEnable "seccomp-sandboxing" withLibseccomp)
+    (lib.mesonEnable "dtrace-probes" withDtrace)
 
     (lib.mesonOption "store-dir" storeDir)
     (lib.mesonOption "state-dir" stateDir)
     (lib.mesonOption "sysconfdir" confDir)
-  ]
-  ++ lib.optionals hasDtraceSupport [
-    (lib.mesonEnable "dtrace-probes" withDtrace)
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
