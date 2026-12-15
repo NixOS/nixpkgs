@@ -1014,8 +1014,8 @@ in
       "sha256-dq3wPj9rWvCK0i/aBIPVeeYcBxQyo05LxZePP3Uqchc=";
 
   mypy-boto3-personalize-events =
-    buildMypyBoto3Package "personalize-events" "1.44.0"
-      "sha256-9GvYVFVHPxLog/cjvBtj7iPTJ3kw5/iJnN4Ln6inT0w=";
+    buildMypyBoto3Package "personalize-events" "1.45.0"
+      "sha256-nKDj9aBEu320lgWuh3k+xMqygXWEXAh4s0p2mvQLo2Y=";
 
   mypy-boto3-personalize-runtime =
     buildMypyBoto3Package "personalize-runtime" "1.44.0"
