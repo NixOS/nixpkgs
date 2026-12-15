@@ -610,8 +610,8 @@ in
       "sha256-+5bPKnl+E84jws4bncUtz0/gHDFr2oyQim9oPRer9I8=";
 
   mypy-boto3-imagebuilder =
-    buildMypyBoto3Package "imagebuilder" "1.44.3"
-      "sha256-CMRg9vJ+rlMXR+Da6nC+W69Qvu20Oq7oV0UT2vmCC6s=";
+    buildMypyBoto3Package "imagebuilder" "1.45.0"
+      "sha256-N1SS5wFb/Yleo87aAkQCSKRgdHcO75Y9AbgVm7V0m4E=";
 
   mypy-boto3-importexport =
     buildMypyBoto3Package "importexport" "1.44.0"
