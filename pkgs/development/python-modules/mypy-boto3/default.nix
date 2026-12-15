@@ -674,8 +674,8 @@ in
       "sha256-W+mb9ipnUo1g8DKSLIpyPUreocVSZmFOKAL6Jadh/s8=";
 
   mypy-boto3-iotsecuretunneling =
-    buildMypyBoto3Package "iotsecuretunneling" "1.44.0"
-      "sha256-uK54/ED/f+CGQkBSAlesSVsPHfKjTjmYtVSF1eEK4lU=";
+    buildMypyBoto3Package "iotsecuretunneling" "1.45.0"
+      "sha256-iPBxOoFGzN9mxYnFzRoZkB1j1hYCnu89ne+Q8nNAJvE=";
 
   mypy-boto3-iotsitewise =
     buildMypyBoto3Package "iotsitewise" "1.44.22"
