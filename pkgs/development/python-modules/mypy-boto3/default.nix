@@ -1022,8 +1022,8 @@ in
       "sha256-bzef/0jMI9u3BueD1yNHQ/m5hsCYAFOnME3AnzurcYg=";
 
   mypy-boto3-pi =
-    buildMypyBoto3Package "pi" "1.44.0"
-      "sha256-JuShyuQRj/2ujgrctg2CJud7eYQj60/UIltLa6OGdiU=";
+    buildMypyBoto3Package "pi" "1.45.0"
+      "sha256-2XbcIqzkBDgTdGd4VeiWXNrttMJ95v8OizTTZJKF+JY=";
 
   mypy-boto3-pinpoint =
     buildMypyBoto3Package "pinpoint" "1.44.0"
