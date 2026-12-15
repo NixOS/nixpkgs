@@ -1,4 +1,3 @@
-# NixOS module for hans, ip over icmp daemon
 {
   config,
   lib,
@@ -7,16 +6,10 @@
 }:
 let
   cfg = config.services.hans;
-
   hansUser = "hans";
-
 in
 {
-
-  ### configuration
-
   options = {
-
     services.hans = {
       clients = lib.mkOption {
         default = { };
@@ -55,10 +48,8 @@ in
 
               passwordFile = lib.mkOption {
                 type = lib.types.str;
-                default = "";
                 description = "File that contains password";
               };
-
             };
           }
         );
@@ -93,15 +84,11 @@ in
 
         passwordFile = lib.mkOption {
           type = lib.types.str;
-          default = "";
           description = "File that contains password";
         };
       };
-
     };
   };
-
-  ### implementation
 
   config = lib.mkIf (cfg.server.enable || cfg.clients != { }) {
     boot.kernel.sysctl = lib.optionalAttrs cfg.server.respondToSystemPings {
@@ -116,9 +103,16 @@ in
           description = "hans client - ${name}";
           after = [ "network.target" ];
           wantedBy = [ "multi-user.target" ];
-          script = "${pkgs.hans}/bin/hans -f -u ${hansUser} ${cfg.extraConfig} -c ${cfg.server} ${
-            lib.optionalString (cfg.passwordFile != "") "-p $(cat \"${cfg.passwordFile}\")"
-          }";
+          script = toString [
+            "${pkgs.hans}/bin/hans"
+            "-u"
+            hansUser
+            cfg.extraConfig
+            "-c"
+            cfg.server
+            "--passphrase-file"
+            (lib.escapeShellArg cfg.passwordFile)
+          ];
           serviceConfig = {
             RestartSec = "30s";
             Restart = "always";
@@ -135,9 +129,17 @@ in
           description = "hans, ip over icmp server daemon";
           after = [ "network.target" ];
           wantedBy = [ "multi-user.target" ];
-          script = "${pkgs.hans}/bin/hans -f -u ${hansUser} ${cfg.server.extraConfig} -s ${cfg.server.ip} ${lib.optionalString cfg.server.respondToSystemPings "-r"} ${
-            lib.optionalString (cfg.server.passwordFile != "") "-p $(cat \"${cfg.server.passwordFile}\")"
-          }";
+          script = toString [
+            "${pkgs.hans}/bin/hans"
+            "-u"
+            hansUser
+            cfg.server.extraConfig
+            "-s"
+            cfg.server.ip
+            (lib.optionalString cfg.server.respondToSystemPings "-r")
+            "--passphrase-file"
+            (lib.escapeShellArg cfg.server.passwordFile)
+          ];
         };
       };
 
@@ -147,5 +149,8 @@ in
     };
   };
 
-  meta.maintainers = [ ];
+  meta.maintainers = with lib.maintainers; [
+    friedrich
+    paumr
+  ];
 }

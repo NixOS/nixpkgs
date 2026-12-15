@@ -1,44 +1,45 @@
 {
   lib,
-  stdenv,
+  rustPlatform,
   fetchFromGitHub,
-  net-tools,
+  versionCheckHook,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hans";
-  version = "1.1";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
-    sha256 = "sha256-r6IDs8Seys94LBNnedcfVX5aW8x//ZN0Yh/DGTg8niA=";
-    rev = "v${finalAttrs.version}";
-    repo = "hans";
     owner = "friedrich";
+    repo = "hans";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-r1yL0rTHxdlhP0EF2gL0W6j5E0ESjafQfC9CZg4HVOo=";
   };
 
-  buildInputs = [ net-tools ];
+  cargoHash = "sha256-HnUK6Fz4W7EjHzNpInhgV1SPosJMpNjF7XBWHPw6/Xk=";
 
-  postPatch = ''
-    substituteInPlace src/tun.cpp --replace "/sbin/" "${net-tools}/bin/"
-  '';
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
-  enableParallelBuilding = true;
-
-  installPhase = ''
-    install -D -m0755 hans $out/bin/hans
-  '';
+  passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Tunnel IPv4 over ICMP";
+    description = "IP over ICMP tunnel";
     longDescription = ''
-      Hans makes it possible to tunnel IPv4 through ICMP echo packets, so you
-      could call it a ping tunnel. This can be useful when you find yourself in
-      the situation that your Internet access is firewalled, but pings are
-      allowed.
+      Hans is a ping tunnel that carries IPv4 traffic over ICMP echo packets.
+      This can be useful when Internet access is restricted by a firewall but
+      pings are allowed.
     '';
     homepage = "https://code.gerade.org/hans/";
-    license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    changelog = "https://github.com/friedrich/hans/blob/v${finalAttrs.version}/CHANGES";
+    license = lib.licenses.mit;
+    platforms =
+      lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.openbsd;
     mainProgram = "hans";
+    maintainers = with lib.maintainers; [
+      friedrich
+      paumr
+    ];
   };
 })
