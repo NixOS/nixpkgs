@@ -3,7 +3,7 @@
   suffix ? "",
   version,
   src,
-  cargoDeps ? null,
+  cargoDeps,
   patches ? [ ],
   knownVulnerabilities ? [ ],
   updateScript ? null,
@@ -11,9 +11,6 @@
   useLicxxbridge ? false,
 }@args:
 
-assert lib.assertMsg (
-  lib.versionAtLeast version "2.92" -> cargoDeps != null
-) "`cargoDeps` must be set for Lix ≥ 2.92";
 assert lib.assertMsg (
   lib.versionOlder version "2.96" -> !useMimalloc
 ) "`useMimalloc` is only supported on Lix >= 2.96";
@@ -304,11 +301,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Meson allows referencing a /usr/share/cargo/registry shaped thing for subproject sources.
     # Turns out the Nix-generated Cargo dependencies are named the same as they
     # would be in a Cargo registry cache.
-    MESON_PACKAGE_CACHE_DIR =
-      if finalAttrs.cargoDeps != null then
-        "${finalAttrs.cargoDeps}/source-registry-0"
-      else
-        "lix: no `MESON_PACKAGE_CACHE_DIR`, set `cargoDeps`";
+    MESON_PACKAGE_CACHE_DIR = "${finalAttrs.cargoDeps}/source-registry-0";
 
     # Defense-in-depth: never inherit an executable stack from a dependency.
     # It does happen: https://github.com/NixOS/nixpkgs/issues/567777.
