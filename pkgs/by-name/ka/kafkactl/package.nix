@@ -3,6 +3,7 @@
   buildGo127Module,
   fetchFromGitHub,
   versionCheckHook,
+  nix-update-script,
 }:
 
 buildGo127Module (finalAttrs: {
@@ -36,6 +37,8 @@ buildGo127Module (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://github.com/deviceinsight/kafkactl";
