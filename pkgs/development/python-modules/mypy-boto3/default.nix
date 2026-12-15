@@ -902,8 +902,8 @@ in
       "sha256-WhWwaH8kw353RmwVZTTbFaLYlmrnA/b6VlnyzqwAfzw=";
 
   mypy-boto3-mgh =
-    buildMypyBoto3Package "mgh" "1.44.0"
-      "sha256-2zp2/RULK6mjOSyjmDinxsmKCDCS4tb0lOoMHWwXp24=";
+    buildMypyBoto3Package "mgh" "1.45.0"
+      "sha256-i/urJ0prOn68n+FXCQsBI/2sqgopuTQtDqdPGpIc01I=";
 
   mypy-boto3-mgn =
     buildMypyBoto3Package "mgn" "1.44.16"
