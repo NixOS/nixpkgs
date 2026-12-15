@@ -40,5 +40,6 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "WatchYourLAN";
     maintainers = [ lib.maintainers.iv-nn ];
+    knownVulnerabilities = [ "CVE-2026-134850" ];
   };
 })
