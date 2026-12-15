@@ -9,6 +9,7 @@
   installShellFiles,
   which,
   python3,
+  nix-update-script,
 }:
 
 # Make a custom wrapper. If `wrapProgram` is used, arcanist thinks .arc-wrapped is being
@@ -28,15 +29,15 @@ let
 in
 stdenv.mkDerivation {
   pname = "arcanist";
-  version = "0-unstable-2026-07-19";
+  version = "2026.27-unstable-2026-12-15";
 
   # The phorgeit fork is the maintained continuation of the upstream
   # (archived) phacility/arcanist.
   src = fetchFromGitHub {
     owner = "phorgeit";
     repo = "arcanist";
-    rev = "b084cd508f587aaa2ed6fef5e2cee163b4bdd259";
-    hash = "sha256-8QxRCYF4gnuuOBO2lZm9bbfj0ApeqUobPy/MXfhH8zE=";
+    rev = "451ec01daa8dc4b87fc9c9256fa926cd77f73c0b";
+    hash = "sha256-oW8aSjpkI3ZxYqyf0wePfO2JjDg9hYugrHAISE/4ZE0=";
   };
 
   patches = [
@@ -56,11 +57,6 @@ stdenv.mkDerivation {
     installShellFiles
     php
   ];
-
-  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-    substituteInPlace support/xhpast/Makefile \
-      --replace-fail "-minline-all-stringops" ""
-  '';
 
   makeFlags = [
     "-C"
@@ -97,6 +93,8 @@ stdenv.mkDerivation {
     $out/bin/arc help diff -- > /dev/null
     $out/bin/phage help alias -- > /dev/null
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Command line interface to Phorge and Phabricator";
