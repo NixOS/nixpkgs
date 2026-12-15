@@ -539,8 +539,8 @@ in
       "sha256-HH8F16UX/dgaX0ZPbcJfeoyR6k+gPF2FUseE8FsC2Mg=";
 
   mypy-boto3-fms =
-    buildMypyBoto3Package "fms" "1.44.0"
-      "sha256-Lc421qeNx7oncCZ1rauYsOwqnHVLfooNdzu3hZm3xuI=";
+    buildMypyBoto3Package "fms" "1.45.0"
+      "sha256-mdyyjrW+xjwldHDObtNOPfZ94WOKnFxtdrKE2YE29ak=";
 
   mypy-boto3-forecast =
     buildMypyBoto3Package "forecast" "1.44.0"
