@@ -3,6 +3,7 @@
   lib,
   bundlerEnv,
   bundlerUpdateScript,
+  defaultGemConfig,
   makeWrapper,
   groff,
   callPackage,
@@ -11,6 +12,16 @@ let
   rubyEnv = bundlerEnv {
     name = "ronn-gems";
     gemdir = ./.;
+    gemConfig = defaultGemConfig // {
+      ronn-ng = attrs: {
+        # mustache >= 1.1.3 returns an Array from Mustache.template_path
+        dontBuild = false;
+        postPatch = ''
+          substituteInPlace lib/ronn/template.rb \
+            --replace-fail "[Template.template_path]" "Array(Template.template_path)"
+        '';
+      };
+    };
   };
 in
 stdenv.mkDerivation {
