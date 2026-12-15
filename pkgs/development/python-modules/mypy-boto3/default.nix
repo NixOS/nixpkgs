@@ -590,8 +590,8 @@ in
       "sha256-6XdkJPhip7LTACN5S4gAMQlXhHLJO7FNnHsF8K+gOjc=";
 
   mypy-boto3-guardduty =
-    buildMypyBoto3Package "guardduty" "1.44.2"
-      "sha256-KBj7GVTPGu/ohl6KMe7ZltV20nHmw/4xsZIoYzQrwzk=";
+    buildMypyBoto3Package "guardduty" "1.45.0"
+      "sha256-Sg9Rzc+dgY7gqvTRFG0qyCxkW82CWV+8tcwfS6Fou+g=";
 
   mypy-boto3-health =
     buildMypyBoto3Package "health" "1.44.6"
