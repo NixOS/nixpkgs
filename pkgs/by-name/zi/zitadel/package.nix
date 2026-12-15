@@ -187,7 +187,10 @@ buildGoModule rec {
       lib.licenses.mit
     ];
     sourceProvenance = [ lib.sourceTypes.fromSource ];
-    maintainers = [ lib.maintainers.nrabulinski ];
+    maintainers = [ ];
+    knownVulnerabilities = [
+      "Zitadel has no active maintainer in nixpkgs and is not keeping up with the many reported vulnerabilities"
+    ];
     mainProgram = "zitadel";
   };
 }
