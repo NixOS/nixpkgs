@@ -148,6 +148,10 @@ buildGoModule (finalAttrs: {
     "-X main.builtBy=nix"
   ];
 
+  env = {
+    NB_DISABLE_UPDATE_SETTINGS = true;
+  };
+
   # needs network access
   doCheck = false;
 
