@@ -1,0 +1,32 @@
+{
+    "testing": {
+        "version": "7.4-rc7",
+        "hash": "sha256-m++f7QGJ6zVvYhSEDHlhMykjsPVdGPC/Gbrig4JHxlk=",
+        "lts": false
+    },
+    "6.1": {
+        "version": "6.1.195",
+        "hash": "sha256-sBmXNuBkV9jSVZVt31enWFzIdexNRHRcZmWiq5q2GoY=",
+        "lts": true
+    },
+    "6.6": {
+        "version": "6.6.165",
+        "hash": "sha256-2EPnv4PdqVL9NjDz7KkBMImMlnJ6+IAerxK1sn1rTQg=",
+        "lts": true
+    },
+    "6.12": {
+        "version": "6.12.122",
+        "hash": "sha256-mZbbsnFX836tFrSdZP71QKWknocWWusSndCI0d/Bjzo=",
+        "lts": true
+    },
+    "6.18": {
+        "version": "6.18.68",
+        "hash": "sha256-nX9wSFLeZNMks1g948Y5diiV37SgDveIpxCaxlkeNAs=",
+        "lts": true
+    },
+    "7.3": {
+        "version": "7.3.9",
+        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
+        "lts": false
+    }
+}

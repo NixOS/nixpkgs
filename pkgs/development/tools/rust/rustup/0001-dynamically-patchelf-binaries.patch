@@ -1,0 +1,308 @@
+diff --git a/src/dist/component/package.rs b/src/dist/component/package.rs
+index 28e22f8..952a3b6 100644
+--- a/src/dist/component/package.rs
++++ b/src/dist/component/package.rs
+@@ -116,6 +116,8 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+         let root = self.path.join(actual_name);
+ 
+         let manifest = utils::read_file("package manifest", &root.join("manifest.in"))?;
++        let prefix = target.prefix().path().to_owned();
++        nix_update_links(&prefix, true)?;
+         let mut builder = target.add(name, tx);
+ 
+         for l in manifest.lines() {
+@@ -132,6 +134,7 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+                     } else {
+                         builder.move_file(path.clone(), &src_path)?
+                     }
++                    nix_patchelf_if_needed(&prefix, &prefix.join(path.clone()))
+                 }
+                 ComponentPartKind::Dir => {
+                     if self.copy {
+@@ -154,6 +157,258 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+     }
+ }
+ 
++/// Symlinks to the Nix store paths that a toolchain's files are patched to
++/// use, so that a later rustup can retarget them to its own store paths.
++const NIX_LINKS_DIR: &str = "lib/rustlib/nix-support";
++
++/// GC roots need a whole store path; rustup's closure covers the other links.
++const NIX_GC_ROOT_LINK: &str = "rustup";
++
++fn nix_links() -> Result<[(&'static str, PathBuf); 3]> {
++    let rustup = std::env::current_exe()
++        .context("failed to locate rustup")?
++        .ancestors()
++        .nth(2)
++        .context("failed to get rustup's installation directory")?
++        .to_owned();
++    Ok([
++        ("ld.so", PathBuf::from("@dynamicLinker@")),
++        ("lib", PathBuf::from("@zlibPath@")),
++        (NIX_GC_ROOT_LINK, rustup),
++    ])
++}
++
++/// Best effort: only binaries run directly, bypassing rustup, need the root.
++fn nix_add_gc_root(link: &Path, target: &Path) {
++    use std::process::{Command, Stdio};
++
++    let registered = Command::new("nix-store")
++        .arg("--add-root")
++        .arg(link)
++        .arg("--realise")
++        .arg(target)
++        .stdout(Stdio::null())
++        .stderr(Stdio::null())
++        .status()
++        .is_ok_and(|status| status.success());
++    if !registered {
++        tracing::debug!("failed to register {link:?} as a GC root");
++    }
++}
++
++fn nix_link_path(toolchain_dir: &Path, name: &str) -> PathBuf {
++    toolchain_dir.join(NIX_LINKS_DIR).join(name)
++}
++
++/// Without `create`, toolchains that predate the symlinks are left alone, as
++/// their files refer to store paths directly.
++pub(crate) fn nix_update_links(toolchain_dir: &Path, create: bool) -> Result<()> {
++    use std::fs;
++    use tracing::debug;
++
++    let dir = toolchain_dir.join(NIX_LINKS_DIR);
++    if create {
++        fs::create_dir_all(&dir).with_context(|| format!("failed to create {dir:?}"))?;
++    } else if !fs::exists(&dir).with_context(|| format!("failed to check {dir:?}"))? {
++        return Ok(());
++    }
++    for (name, target) in nix_links()? {
++        let link = dir.join(name);
++        let old = fs::read_link(&link).ok();
++        if old.as_ref() == Some(&target) {
++            continue;
++        }
++        debug!("pointing {link:?} at {target:?}");
++        // Atomic, as other processes may be using the symlink.
++        let updated = tempfile::Builder::new()
++            .make_in(&dir, |tmp| std::os::unix::fs::symlink(&target, tmp))
++            .and_then(|tmp| Ok(tmp.persist(&link)?))
++            .with_context(|| format!("failed to update {link:?}"));
++        if let Err(err) = updated {
++            // A read-only toolchain keeps working while the old target exists.
++            if create || !link.exists() {
++                return Err(err);
++            }
++            debug!("{err:#}");
++            continue;
++        }
++        // The root refers to `link`, so it survives retargeting.
++        if name == NIX_GC_ROOT_LINK && old.is_none() {
++            nix_add_gc_root(&link, &target);
++        }
++    }
++    Ok(())
++}
++
++fn nix_wrap_lld(toolchain_dir: &Path, dest_lld_path: &Path) -> Result<()> {
++    use std::fs;
++    use std::io::Write;
++    use std::os::unix::fs::PermissionsExt;
++
++    let path = dest_lld_path.parent().unwrap();
++    let mut unwrapped_name = path.file_name().unwrap().to_string_lossy().to_string();
++    unwrapped_name.push_str("-unwrapped");
++    let unwrapped_dir = path.with_file_name(unwrapped_name);
++    fs::create_dir_all(&unwrapped_dir).context("failed to create unwrapped directory")?;
++    let mut unwrapped_lld = unwrapped_dir;
++    unwrapped_lld.push(dest_lld_path.file_name().unwrap());
++    fs::rename(dest_lld_path, &unwrapped_lld).context("failed to move file")?;
++    let ld_wrapper_path =
++        nix_link_path(toolchain_dir, NIX_GC_ROOT_LINK).join("nix-support/ld-wrapper.sh");
++    let mut file = fs::File::create(dest_lld_path)?;
++
++    let wrapped_script = format!(
++        "#!/usr/bin/env bash
++set -eu -o pipefail +o posix
++shopt -s nullglob
++export PROG=\"{}\"
++\"{}\" \"$@\"",
++        unwrapped_lld.to_string_lossy().to_string(),
++        ld_wrapper_path.to_string_lossy().to_string(),
++    );
++    file.write_all(wrapped_script.as_bytes())?;
++    let mut permissions = file.metadata()?.permissions();
++    permissions.set_mode(0o755);
++    file.set_permissions(permissions)?;
++    Ok(())
++}
++
++fn nix_patchelf_if_needed(toolchain_dir: &Path, dest_path: &Path) {
++    use std::fs::File;
++    use std::os::unix::fs::FileExt;
++    use tracing::{debug, warn};
++
++    struct ELFReader<'a> {
++        file: &'a mut File,
++        is_32bit: bool,
++        is_little_end: bool,
++    }
++
++    impl<'a> ELFReader<'a> {
++        const MAGIC_NUMBER: &'static [u8] = &[0x7F, 0x45, 0x4c, 0x46];
++        const ET_EXEC: u16 = 0x2;
++        const ET_DYN: u16 = 0x3;
++        const PT_INTERP: u32 = 0x3;
++
++        fn new(file: &'a mut File) -> Option<Self> {
++            let mut magic_number = [0; 4];
++            file.read_exact(&mut magic_number).ok()?;
++            if Self::MAGIC_NUMBER != magic_number {
++                return None;
++            }
++            let mut ei_class = [0; 1];
++            file.read_exact_at(&mut ei_class, 0x4).ok()?;
++            let is_32bit = ei_class[0] == 1;
++            let mut ei_data = [0; 1];
++            file.read_exact_at(&mut ei_data, 0x5).ok()?;
++            let is_little_end = ei_data[0] == 1;
++            Some(Self {
++                file,
++                is_32bit,
++                is_little_end,
++            })
++        }
++
++        fn is_exec_or_dyn(&self) -> bool {
++            let e_type = self.read_u16_at(0x10);
++            e_type == Self::ET_EXEC || e_type == Self::ET_DYN
++        }
++
++        fn e_phoff(&self) -> u64 {
++            if self.is_32bit {
++                self.read_u32_at(0x1C) as u64
++            } else {
++                self.read_u64_at(0x20)
++            }
++        }
++
++        fn e_phentsize(&self) -> u64 {
++            let offset = if self.is_32bit { 0x2A } else { 0x36 };
++            self.read_u16_at(offset) as u64
++        }
++
++        fn e_phnum(&self) -> u64 {
++            let offset = if self.is_32bit { 0x2C } else { 0x38 };
++            self.read_u16_at(offset) as u64
++        }
++
++        fn has_interp(&self) -> bool {
++            let e_phoff = self.e_phoff();
++            let e_phentsize = self.e_phentsize();
++            let e_phnum = self.e_phnum();
++            for i in 0..e_phnum {
++                let p_type = self.read_u32_at(e_phoff + i * e_phentsize);
++                if p_type == Self::PT_INTERP {
++                    return true;
++                }
++            }
++            false
++        }
++
++        fn read_u16_at(&self, offset: u64) -> u16 {
++            let mut data = [0; 2];
++            self.file.read_exact_at(&mut data, offset).unwrap();
++            if self.is_little_end {
++                u16::from_le_bytes(data)
++            } else {
++                u16::from_be_bytes(data)
++            }
++        }
++
++        fn read_u32_at(&self, offset: u64) -> u32 {
++            let mut data = [0; 4];
++            self.file.read_exact_at(&mut data, offset).unwrap();
++            if self.is_little_end {
++                u32::from_le_bytes(data)
++            } else {
++                u32::from_be_bytes(data)
++            }
++        }
++
++        fn read_u64_at(&self, offset: u64) -> u64 {
++            let mut data = [0; 8];
++            self.file.read_exact_at(&mut data, offset).unwrap();
++            if self.is_little_end {
++                u64::from_le_bytes(data)
++            } else {
++                u64::from_be_bytes(data)
++            }
++        }
++    }
++
++    let Some(mut dest_file) = File::open(dest_path).ok() else {
++        return;
++    };
++    let Some(elf) = ELFReader::new(&mut dest_file) else {
++        return;
++    };
++    if !elf.is_exec_or_dyn() {
++        return;
++    }
++    let mut patch_command = std::process::Command::new("@patchelf@/bin/patchelf");
++    if elf.has_interp() {
++        patch_command
++            .arg("--set-interpreter")
++            .arg(nix_link_path(toolchain_dir, "ld.so"));
++    }
++    if Some(std::ffi::OsStr::new("rust-lld")) == dest_path.file_name() || !elf.has_interp() {
++        patch_command
++            .arg("--add-rpath")
++            .arg(nix_link_path(toolchain_dir, "lib"));
++    }
++
++    debug!("patching {dest_path:?} using patchelf");
++    if let Err(err) = patch_command.arg(dest_path).output() {
++        warn!("failed to execute patchelf: {err:?}");
++    }
++
++    if Some(std::ffi::OsStr::new("ld.lld")) == dest_path.file_name() {
++        if let Err(err) = nix_wrap_lld(toolchain_dir, dest_path) {
++            warn!("failed to wrap `ld.lld`: {err:?}");
++        }
++    }
++}
++
+ /// Handle the async result of io operations
+ /// Replaces op.result with Ok(())
+ fn filter_result(op: &mut CompletedIo) -> io::Result<()> {
+diff --git a/src/toolchain.rs b/src/toolchain.rs
+index 57ed54a..5c45a7a 100644
+--- a/src/toolchain.rs
++++ b/src/toolchain.rs
+@@ -434,6 +434,10 @@ impl<'a> Toolchain<'a> {
+ 
+     #[cfg_attr(feature="otel", tracing::instrument(err, fields(binary, recursion = self.cfg.process.var("RUST_RECURSION_COUNT").ok())))]
+     fn create_command<T: AsRef<OsStr> + Debug>(&self, binary: T) -> Result<Command, anyhow::Error> {
++        if let LocalToolchainName::Named(ToolchainName::Official(_)) = &self.name {
++            crate::dist::component::nix_update_links(&self.path, false)?;
++        }
++
+         // Create the path to this binary within the current toolchain sysroot
+         let binary = if let Some(binary_str) = binary.as_ref().to_str() {
+             if binary_str.to_lowercase().ends_with(EXE_SUFFIX) {
+diff --git a/src/toolchain/distributable.rs b/src/toolchain/distributable.rs
+index aa06931..c10a564 100644
+--- a/src/toolchain/distributable.rs
++++ b/src/toolchain/distributable.rs
+@@ -205,6 +205,8 @@ impl<'a> DistributableToolchain<'a> {
+         let binary = binary.as_ref();
+         assert!(binary == "cargo" || binary == "cargo.exe");
+ 
++        crate::dist::component::nix_update_links(self.toolchain.path(), false)?;
++
+         let src_file = self
+             .toolchain
+             .path()

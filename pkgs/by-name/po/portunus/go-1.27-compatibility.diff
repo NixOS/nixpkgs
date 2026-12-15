@@ -1,0 +1,13 @@
+diff --git a/internal/core/seed_test.go b/internal/core/seed_test.go
+index 1ff27fa..d5c33ed 100644
+--- a/internal/core/seed_test.go
++++ b/internal/core/seed_test.go
+@@ -316,7 +316,7 @@ func TestSeedParseAndValidationErrors(t *testing.T) {
+ 	// test a seed file with a malformatted command substitution
+ 	_, errs = ReadDatabaseSeed("fixtures/seed-parse-error-2.json", vcfg)
+ 	expectTheseErrors(t, errs,
+-		`while parsing fixtures/seed-parse-error-2.json: json: cannot unmarshal object into Go struct field UserSeed.users.password of type string`,
++		`while parsing fixtures/seed-parse-error-2.json: json: cannot unmarshal object into Go value of type string`,
+ 	)
+ 
+ 	// NOTE: We trust all other parse-level errors (e.g. GIDs/UIDs longer than 16

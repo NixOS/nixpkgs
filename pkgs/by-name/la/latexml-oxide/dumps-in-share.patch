@@ -1,0 +1,33 @@
+--- a/build.rs
++++ b/build.rs
+@@ -285,7 +285,7 @@ fn resolve_dump_path(prefer: Option<u32>) -> Option<(std::path::PathBuf, u32)> {
+     }}
+   }}
+   // 2. Directory override — pick best versioned dump in that dir.
+-  if let Ok(dir) = std::env::var("LATEXML_DUMP_DIR") {{
++  if let Some(dir) = std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())) {{
+     if let Some(found) = crate::dump_paths::resolve_versioned_in_dir(
+       std::path::Path::new(&dir), "latex", prefer
+     ) {{ return Some(found); }}
+--- a/src/latex.rs
++++ b/src/latex.rs
+@@ -16,7 +16,7 @@ use crate::prelude::*;
+ static DUMP_PATH: LazyLock<Option<String>> =
+   LazyLock::new(|| std::env::var("LATEXML_DUMP_PATH").ok());
+ static DUMP_DIR: LazyLock<Option<String>> =
+-  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
++  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
+ static INI_MODE: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_INI_MODE").is_some());
+ static NODUMP: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_NODUMP").is_some());
+ 
+--- a/src/plain_dump.rs
++++ b/src/plain_dump.rs
+@@ -42,7 +42,7 @@ static NODUMP: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_NODUM
+ static PLAIN_DUMP_PATH: LazyLock<Option<String>> =
+   LazyLock::new(|| std::env::var("LATEXML_PLAIN_DUMP_PATH").ok());
+ static DUMP_DIR: LazyLock<Option<String>> =
+-  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
++  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
+ 
+ pub fn load_definitions() -> Result<()> {
+   if *NODUMP {

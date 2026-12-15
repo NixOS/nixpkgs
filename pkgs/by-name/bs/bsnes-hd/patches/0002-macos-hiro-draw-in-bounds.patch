@@ -1,0 +1,26 @@
+diff --git a/hiro/cocoa/widget/label.cpp b/hiro/cocoa/widget/label.cpp
+index 6fbe707..1e6bcff 100644
+--- a/hiro/cocoa/widget/label.cpp
++++ b/hiro/cocoa/widget/label.cpp
+@@ -19,7 +19,7 @@
+   if(auto backgroundColor = label->backgroundColor()) {
+     NSColor* color = NSMakeColor(backgroundColor);
+     [color setFill];
+-    NSRectFill(dirtyRect);
++    NSRectFill([self bounds]);
+   }
+ 
+   NSFont* font = hiro::pFont::create(label->font(true));
+diff --git a/hiro/cocoa/widget/viewport.cpp b/hiro/cocoa/widget/viewport.cpp
+index 51cfe59..35b43ba 100644
+--- a/hiro/cocoa/widget/viewport.cpp
++++ b/hiro/cocoa/widget/viewport.cpp
+@@ -17,7 +17,7 @@
+ 
+ -(void) drawRect:(NSRect)rect {
+   [[NSColor blackColor] setFill];
+-  NSRectFillUsingOperation(rect, NSCompositeSourceOver);
++  NSRectFillUsingOperation([self bounds], NSCompositeSourceOver);
+ }
+ 
+ -(BOOL) acceptsFirstResponder {
