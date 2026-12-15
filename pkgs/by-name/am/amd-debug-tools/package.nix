@@ -9,13 +9,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "amd-debug-tools";
-  version = "0.2.22";
+  version = "0.3.2";
   pyproject = true;
 
   src = fetchgit {
     url = "https://git.kernel.org/pub/scm/linux/kernel/git/superm1/amd-debug-tools.git";
     tag = finalAttrs.version;
-    hash = "sha256-k1BRhfaoPGUi4S1njE1qYjvd4fO0Pkzl0iTy8Tkn0tk=";
+    hash = "sha256-W0EvYzOBLngxFpoE86t1fowuTIp+jM5bxe64d3SRaoo=";
   };
 
   build-system = with python3Packages; [
@@ -29,9 +29,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     matplotlib
     packaging
     pandas
+    plotly
     pyudev
     seaborn
     tabulate
+    textual
   ];
 
   # Not available in nixpkgs as of 2025-11-15.
