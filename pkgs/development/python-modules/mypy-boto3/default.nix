@@ -630,8 +630,8 @@ in
       "sha256-gAEw3XbG+E2R0g63qe5kS5at9Nwro5Ujzix+FdTtS3E=";
 
   mypy-boto3-iot =
-    buildMypyBoto3Package "iot" "1.44.0"
-      "sha256-aYobupi/fVHCqe40ukUzjTcut92Bp0L+FpmUEQvfBgo=";
+    buildMypyBoto3Package "iot" "1.45.0"
+      "sha256-T7u7uAEKnmn9dvA0itxZrSQ5I9Uf5MfgpbAjFPHCYFM=";
 
   mypy-boto3-iot-data =
     buildMypyBoto3Package "iot-data" "1.44.0"
