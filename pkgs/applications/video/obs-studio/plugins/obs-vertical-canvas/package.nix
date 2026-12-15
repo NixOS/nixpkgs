@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-vertical-canvas";
-  version = "1.6.8";
+  version = "1.6.9";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Aitum";
     repo = "obs-vertical-canvas";
     tag = finalAttrs.version;
-    hash = "sha256-GwKlckNMwuC9SZq3JzuPXtVEaOp5FMqT+IupyJt6w7w=";
+    hash = "sha256-R3DszYqqAntQpIbKx7Iojw7RC62cbUvAgzdBq1DWf2s=";
   };
 
   nativeBuildInputs = [ cmake ];

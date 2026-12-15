@@ -7,15 +7,15 @@
 }:
 
 let
-  timestamp = "202610191322";
+  timestamp = "202612071418";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "jdt-language-server";
-  version = "1.63.0";
+  version = "1.64.0";
 
   src = fetchurl {
     url = "https://download.eclipse.org/jdtls/milestones/${finalAttrs.version}/jdt-language-server-${finalAttrs.version}-${timestamp}.tar.gz";
-    hash = "sha256-sfKr4LPMy0Ys9k+0pVh8fQnfYM+L53SLFSy9idAYvcQ=";
+    hash = "sha256-NiHLxGScZ2hzZ2v96Lzwe/PtCNoZ4EvZiriv9d699v0=";
   };
 
   sourceRoot = ".";
