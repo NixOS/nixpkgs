@@ -179,8 +179,8 @@ in
       "sha256-yKWHzlKi/tZI8spqhFlvAn8l+Mn/gyoV+fs9IWsDdDw=";
 
   mypy-boto3-ce =
-    buildMypyBoto3Package "ce" "1.44.17"
-      "sha256-5Qgocg2h8kKUjDsGnGqsx9ZfdTNTXB/Jdaw8J3x7+zQ=";
+    buildMypyBoto3Package "ce" "1.45.0"
+      "sha256-uJilEe4I7/Bs9y6hQ2fFJ8sp2stoxeHLwJT+PYH/RoM=";
 
   mypy-boto3-chime =
     buildMypyBoto3Package "chime" "1.44.0"
