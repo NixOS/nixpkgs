@@ -29632,6 +29632,12 @@
     githubId = 164197;
     name = "techknowlogick";
   };
+  technics3 = {
+    email = "theo.barnouin@france-bioimaging.org";
+    name = "technics3";
+    github = "technics3";
+    githubId = 62108509;
+  };
   technobaboo = {
     github = "technobaboo";
     githubId = 4541968;
