@@ -1302,8 +1302,8 @@ in
       "sha256-DcKyVralDn4q7YiQoqQgt3Y/QGf7daYltPdb7+xPME0=";
 
   mypy-boto3-ssm-sap =
-    buildMypyBoto3Package "ssm-sap" "1.44.0"
-      "sha256-QP2VkCplUljLAx0zqMml5IN+CH908t4P7vyPsh0OA+o=";
+    buildMypyBoto3Package "ssm-sap" "1.45.0"
+      "sha256-iHaGAMo4OE0X0P4HqFn82XW4bYPWC/xpMm/Vd0GE4js=";
 
   mypy-boto3-sso =
     buildMypyBoto3Package "sso" "1.44.0"
