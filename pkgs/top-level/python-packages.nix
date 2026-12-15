@@ -13209,6 +13209,10 @@ self: super: with self; {
 
   opentype-feature-freezer = callPackage ../development/python-modules/opentype-feature-freezer { };
 
+  opentype-sanitizer = callPackage ../development/python-modules/opentype-sanitizer {
+    inherit (pkgs) opentype-sanitizer;
+  };
+
   opentypespec = callPackage ../development/python-modules/opentypespec { };
 
   openusd = callPackage ../development/python-modules/openusd { alembic = pkgs.alembic; };
@@ -13374,8 +13378,6 @@ self: super: with self; {
   otcextensions = callPackage ../development/python-modules/otcextensions { };
 
   otpauth = callPackage ../development/python-modules/otpauth { };
-
-  ots-python = callPackage ../development/python-modules/ots-python { };
 
   otter-grader = callPackage ../development/python-modules/otter-grader { };
 
