@@ -531,8 +531,8 @@ in
       "sha256-bPKKphp64m4s7ceo0ypSfyqY/AGzqFkIWQksqDIRLSM=";
 
   mypy-boto3-firehose =
-    buildMypyBoto3Package "firehose" "1.44.0"
-      "sha256-lrvrYopThGYoQ2sHv99ZmfyLbVpcxpcnA5ZqyVyP70M=";
+    buildMypyBoto3Package "firehose" "1.45.0"
+      "sha256-HBtbYK+EZm4rq9j6MPwW6R7G3stBgaXoFffyrp8mi/Y=";
 
   mypy-boto3-fis =
     buildMypyBoto3Package "fis" "1.44.0"
