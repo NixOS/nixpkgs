@@ -10,14 +10,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "pgschema";
-  version = "1.15.0";
+  version = "2.0.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pgplex";
     repo = "pgschema";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-d6mGUv3Ih69VDZ3O5M/UDEDAdgaR0t7l1BPBefEiQMs=";
+    hash = "sha256-6KO82VWqPy92rbT6QDXrUwzNUnSpTJK7VBtihkQ+V2g=";
   };
 
   # Adapted from $src/nix/pgschema.nix
