@@ -1018,8 +1018,8 @@ in
       "sha256-nKDj9aBEu320lgWuh3k+xMqygXWEXAh4s0p2mvQLo2Y=";
 
   mypy-boto3-personalize-runtime =
-    buildMypyBoto3Package "personalize-runtime" "1.44.0"
-      "sha256-wIKJmD9gEwpPE8vz8PQE1JrbFTfHGeLPzoSw3Syb0Is=";
+    buildMypyBoto3Package "personalize-runtime" "1.45.0"
+      "sha256-bzef/0jMI9u3BueD1yNHQ/m5hsCYAFOnME3AnzurcYg=";
 
   mypy-boto3-pi =
     buildMypyBoto3Package "pi" "1.44.0"
