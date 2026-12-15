@@ -183,8 +183,8 @@ in
       "sha256-uJilEe4I7/Bs9y6hQ2fFJ8sp2stoxeHLwJT+PYH/RoM=";
 
   mypy-boto3-chime =
-    buildMypyBoto3Package "chime" "1.44.0"
-      "sha256-grSmFdAOEod9lLhFAZ0df1nh0VgLpH6FXk8kRTfS/dU=";
+    buildMypyBoto3Package "chime" "1.45.0"
+      "sha256-p9+0urwouCpEr1ZU95nPaB33QBUISNaru3xr5YUSCUY=";
 
   mypy-boto3-chime-sdk-identity =
     buildMypyBoto3Package "chime-sdk-identity" "1.44.0"
