@@ -686,8 +686,8 @@ in
       "sha256-P7+Jb+HZjjXlUNG/l/NcYVLD6d3UjB2cqaxKA6aSajo=";
 
   mypy-boto3-iottwinmaker =
-    buildMypyBoto3Package "iottwinmaker" "1.44.0"
-      "sha256-7THMoXcSdmoCWLW1cVCBCi59k/la8NhsCTvCpaPDaPM=";
+    buildMypyBoto3Package "iottwinmaker" "1.45.0"
+      "sha256-ZMw5uJQRQDcBGJuclVd/XFE/dvGwh27NuAnHuSJX7CU=";
 
   mypy-boto3-iotwireless =
     buildMypyBoto3Package "iotwireless" "1.44.4"
