@@ -1246,8 +1246,8 @@ in
       "sha256-7G2Y48GQJW9f/K7TP7tkvTgrS+pw67IjIuI1tbhpx00=";
 
   mypy-boto3-ses =
-    buildMypyBoto3Package "ses" "1.44.0"
-      "sha256-2FLaNkeV7GzVh9cV/kwhpb668Cxg49Gk5pqt1XT5lg8=";
+    buildMypyBoto3Package "ses" "1.45.0"
+      "sha256-EHZ6YtNViQQsgMYXxiYV+c0zAs/7c/KwVniveqpmrQ4=";
 
   mypy-boto3-sesv2 =
     buildMypyBoto3Package "sesv2" "1.44.22"
