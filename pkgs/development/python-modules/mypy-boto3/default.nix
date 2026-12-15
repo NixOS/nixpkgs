@@ -335,8 +335,8 @@ in
       "sha256-eKsDX1i1XT+zLZwOAgFFTGUdiaKCRDHnvb4IlSRCs78=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.44.22"
-      "sha256-n3VYa/is+FaAnoM64+q186jU3IaMo4zWwT/qRfZjOvQ=";
+    buildMypyBoto3Package "connect" "1.45.0"
+      "sha256-ONcI51hFBNgWomjuEG0goJV/sJJmc9oPqTBklRCODu0=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.44.21"
