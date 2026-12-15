@@ -32,8 +32,8 @@ let
     name = "kombucha";
     owner = "vinegarhq";
     repo = "kombucha";
-    tag = "20261129140919";
-    hash = "sha256-WviCKN1Ky5ycBXUS4lKGC2O3y2vVH0vifbDIqJwoORY=";
+    tag = "20261213220021";
+    hash = "sha256-jO62tbmR9p+3wJK7/Tbtnx5/Px/cn0u9Tf9hgjM9jDQ=";
     meta.license = lib.licenses.lgpl21Only;
   };
 
@@ -79,6 +79,8 @@ let
             "0012-winex11-Raise-hidden-windows-above-siblings-in-virtu.patch"
             "0013-winex11.drv-Use-the-Win32-move-loop-under-Xwayland.patch"
             "0014-winex11.drv-Don-t-let-the-WM-override-a-withdrawn-de.patch"
+            "0015-winex11.drv-Lock-the-cursor-under-Xwayland-when-it-s.patch"
+            "0016-wined3d-Detach-GL-contexts-from-destroyed-swapchains.patch"
           ];
       });
 in
@@ -125,7 +127,6 @@ buildGoModule (finalAttrs: {
   ];
 
   postPatch = ''
-    substituteInPlace Makefile --replace-fail 'gtk-update-icon-cache' '${lib.getExe' gtk4 "gtk4-update-icon-cache"}'
     substituteInPlace internal/config/config.go \
       --replace-fail 'cfg.Studio.WineRoot = dirs.WinePath' 'cfg.Studio.WineRoot = "${wine}"'
   '';
@@ -138,17 +139,13 @@ buildGoModule (finalAttrs: {
     runHook postBuild
   '';
 
-  # Add getGoDirs to checkPhase since it is not being provided by the buildPhase
-  preCheck = ''
-    getGoDirs() {
-      local type;
-      type="$1"
-      if [ -n "$subPackages" ]; then
-        echo "$subPackages" | sed "s,\(^\| \),\1./,g"
-      else
-        find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique | grep -v "$exclude"
-      fi
-    }
+  # We don't have buildGoDir and $exclude due to the Makefile skipping the default Go build phase
+  checkPhase = ''
+    runHook preCheck
+
+    GOFLAGS=''${GOFLAGS//-trimpath/} go test ./...
+
+    runHook postCheck
   '';
 
   installPhase = ''
