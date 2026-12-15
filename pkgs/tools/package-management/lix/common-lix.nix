@@ -102,7 +102,6 @@ assert lib.assertMsg (
   storeDir,
 }:
 let
-  isLegacyParser = lib.versionOlder version "2.91";
   hasDtraceSupport = lib.versionAtLeast version "2.93";
   parseToYAML = lib.versionAtLeast version "2.93";
   usesCapnp = lib.versionAtLeast version "2.94";
@@ -250,7 +249,6 @@ stdenv.mkDerivation (finalAttrs: {
     jq
     lsof
   ]
-  ++ lib.optionals isLegacyParser [ bison ]
   ++ lib.optionals enableDocumentation [
     (lib.getBin lowdown-unsandboxed)
     mdbook
@@ -280,6 +278,7 @@ stdenv.mkDerivation (finalAttrs: {
     capnproto
     editline
     openssl
+    pegtl
     sqlite
     xz
     gtest
@@ -288,7 +287,6 @@ stdenv.mkDerivation (finalAttrs: {
     rapidcheck
     toml11
   ]
-  ++ lib.optionals (!isLegacyParser) [ pegtl ]
   ++ lib.optionals (lib.versionOlder version "2.94") [ libsodium ]
   # NOTE(Raito): I'd have expected that the LLVM packaging would inject the
   # libunwind library path directly in the wrappers, but it does inject
