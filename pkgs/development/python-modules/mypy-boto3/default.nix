@@ -111,8 +111,8 @@ in
       "sha256-nR8feZXJ61bPrmEhpkoN/qFUNUZZdCGVhhCesCF+4IA=";
 
   mypy-boto3-application-insights =
-    buildMypyBoto3Package "application-insights" "1.44.19"
-      "sha256-6sE6rT/6BWlHVjf6qDtZg9mbWpu9r3qCCOuPjH748mA=";
+    buildMypyBoto3Package "application-insights" "1.45.0"
+      "sha256-oiNzsjDuw14uP/TfHijzqa1dhwavh0+9FaFxe9UJW/0=";
 
   mypy-boto3-applicationcostprofiler =
     buildMypyBoto3Package "applicationcostprofiler" "1.44.0"
