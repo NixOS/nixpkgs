@@ -1150,8 +1150,8 @@ in
       "sha256-GalcfOuvS5DdWo0/zIiyUD4T52tDoqml3chHv5KePrk=";
 
   mypy-boto3-route53resolver =
-    buildMypyBoto3Package "route53resolver" "1.44.7"
-      "sha256-vWiX3Q6paxGj7yd+miYnampsOLvgOPZBPfJmvZnzCQQ=";
+    buildMypyBoto3Package "route53resolver" "1.45.0"
+      "sha256-/SHQRrqIehRp3x8ypI/GLTSnY6t7FG9G4lzZiYy04eU=";
 
   mypy-boto3-rum =
     buildMypyBoto3Package "rum" "1.44.5"
