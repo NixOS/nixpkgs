@@ -986,8 +986,8 @@ in
       "sha256-oTMdXB5EdlDuvoOwirSvU/ohoSh5fntfzCXvD4qti/k=";
 
   mypy-boto3-osis =
-    buildMypyBoto3Package "osis" "1.44.0"
-      "sha256-9tIYohGFx6ga+HDwkzIGHnswdIKVUDet406ZRXa+NEQ=";
+    buildMypyBoto3Package "osis" "1.45.0"
+      "sha256-4qefTmI4JP/IckDyWrwO0rFUtBl6jrkcHlz79QsvwYs=";
 
   mypy-boto3-outposts =
     buildMypyBoto3Package "outposts" "1.44.0"
