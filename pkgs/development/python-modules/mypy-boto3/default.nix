@@ -207,8 +207,8 @@ in
       "sha256-2wuSDHuyww5BPGiZC1UGeOwkQpGyzeATRsznqOmvb0o=";
 
   mypy-boto3-cleanrooms =
-    buildMypyBoto3Package "cleanrooms" "1.44.6"
-      "sha256-lzCUVc4/aXSJwT0qOFwmK5O0h2lJf51+bqA9QW2uITA=";
+    buildMypyBoto3Package "cleanrooms" "1.45.0"
+      "sha256-bhJLopnNXyrv38gpnPj0TIEGaSBrxihNcN0zgRyDKg8=";
 
   mypy-boto3-cloud9 =
     buildMypyBoto3Package "cloud9" "1.44.0"
