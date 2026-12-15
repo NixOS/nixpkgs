@@ -5,6 +5,7 @@
   fuse3,
   keybase,
   makeBinaryWrapper,
+  nixosTests,
 }:
 
 buildGoModule {
@@ -45,6 +46,10 @@ buildGoModule {
     "-s"
     "-w"
   ];
+
+  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+    inherit (nixosTests) kbfs;
+  };
 
   meta = {
     homepage = "https://keybase.io/docs/kbfs";
