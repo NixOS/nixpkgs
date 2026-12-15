@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
     '';
     homepage = "https://github.com/auriamg/macdylibbundler";
     license = lib.licenses.mit;
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.darwin;
     maintainers = [ lib.maintainers.nomeata ];
 
   };
