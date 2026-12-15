@@ -1086,8 +1086,8 @@ in
       "sha256-bHXgW6qTmlaQT5Fgwmj0+rmn/7O2T/0DcQYVoh59lyY=";
 
   mypy-boto3-rds-data =
-    buildMypyBoto3Package "rds-data" "1.44.0"
-      "sha256-qUfsYDlgUfeIUEz0lhe2HLfbzRBT2aJY1wim+Y7qkp4=";
+    buildMypyBoto3Package "rds-data" "1.45.0"
+      "sha256-HugylgLHjTk9ntoG5sURqM9Uv5zKfF1tba4fhMHnvOY=";
 
   mypy-boto3-redshift =
     buildMypyBoto3Package "redshift" "1.44.14"
