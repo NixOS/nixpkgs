@@ -4,18 +4,22 @@
   makeWrapper,
   fetchFromGitHub,
   cctools,
+  versionCheckHook,
+  nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "macdylibbundler";
   version = "1.0.5";
 
   src = fetchFromGitHub {
     owner = "auriamg";
     repo = "macdylibbundler";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-bVNrgJlEHeF7XwOwg8DlOvSzn6m6dw9us8CSOJr/Ivc=";
   };
+
+  strictDeps = true;
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -25,6 +29,12 @@ stdenv.mkDerivation rec {
     wrapProgram $out/bin/dylibbundler \
       --prefix PATH ":" "${cctools}/bin"
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--help";
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Utility to ease bundling libraries into executables for OSX";
@@ -40,6 +50,6 @@ stdenv.mkDerivation rec {
     license = lib.licenses.mit;
     platforms = lib.platforms.darwin;
     maintainers = [ lib.maintainers.nomeata ];
-
+    mainProgram = "dylibbundler";
   };
-}
+})
