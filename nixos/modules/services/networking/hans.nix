@@ -193,7 +193,8 @@ in
         name: client:
         lib.nameValuePair "hans-${name}" {
           description = "Hans client - ${name}";
-          after = [ "network.target" ];
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
           wantedBy = [ "multi-user.target" ];
           serviceConfig = serviceConfig client.passwordFile [
             "-c"
