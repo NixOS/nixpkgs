@@ -175,8 +175,8 @@ in
       "sha256-aQo+wJDtN2Hz4nclhTESrYmlNj4UAaUzyPbFVhby43c=";
 
   mypy-boto3-budgets =
-    buildMypyBoto3Package "budgets" "1.44.17"
-      "sha256-ZuDvUlW7lq2xDsmo+EKK16EMimODDF+Z7pr5S9aaoy8=";
+    buildMypyBoto3Package "budgets" "1.45.0"
+      "sha256-yKWHzlKi/tZI8spqhFlvAn8l+Mn/gyoV+fs9IWsDdDw=";
 
   mypy-boto3-ce =
     buildMypyBoto3Package "ce" "1.44.17"
