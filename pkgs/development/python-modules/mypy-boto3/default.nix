@@ -1222,8 +1222,8 @@ in
       "sha256-Rletus8JurYzMMK+DD9fJ8gMyB1QNrfmyF3JCbUDM8U=";
 
   mypy-boto3-securitylake =
-    buildMypyBoto3Package "securitylake" "1.44.0"
-      "sha256-cjDmVi9WpprejbIxM2vY1TQZFpq+CawzbdaGgiBaog4=";
+    buildMypyBoto3Package "securitylake" "1.45.0"
+      "sha256-Mpulqrf2XSvBc0azXBV8BwhHT+aJy9IiT/P2LlaYvjE=";
 
   mypy-boto3-serverlessrepo =
     buildMypyBoto3Package "serverlessrepo" "1.44.0"
