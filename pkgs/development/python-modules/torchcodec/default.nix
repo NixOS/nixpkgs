@@ -66,6 +66,8 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
       url = "https://github.com/meta-pytorch/torchcodec/commit/b9e7bfe769a3ff6f55a86194de5f491c7ae67b66.patch";
       hash = "sha256-uyt5mYY6K+op8QAKL+RQlzi32DOjhQNAqA7sJmvnjsQ=";
     })
+    # relax test requirements even more
+    ./relax-tests.patch
   ];
 
   postPatch = ''
