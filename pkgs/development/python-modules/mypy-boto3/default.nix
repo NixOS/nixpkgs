@@ -778,8 +778,8 @@ in
       "sha256-IZWmaBAXw3TZaKkXyCvlAhXeZrX0LMNfyV7z8j5zUaI=";
 
   mypy-boto3-lexv2-models =
-    buildMypyBoto3Package "lexv2-models" "1.44.0"
-      "sha256-2PsxXVC59jvzMv4QZpc71ma56hmNO6OKfca+fbRCtvw=";
+    buildMypyBoto3Package "lexv2-models" "1.45.0"
+      "sha256-+x1DZ296w5TuH2xRz36GfcSSU56FpBSyBraguO7FO5I=";
 
   mypy-boto3-lexv2-runtime =
     buildMypyBoto3Package "lexv2-runtime" "1.44.0"
