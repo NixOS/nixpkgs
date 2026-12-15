@@ -4,7 +4,7 @@
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
-  bash,
+  bashNonInteractive,
   ronn,
   systemdLibs,
   kmod,
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace src/generator.rs \
       --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
     substituteInPlace src/config.rs \
-      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
+      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bashNonInteractive}/bin/sh")'
   '';
 
   nativeBuildInputs = [
