@@ -211,6 +211,10 @@ python3Packages.buildPythonApplication rec {
     (replaceVars ./patches/coreutils-path.patch {
       echo = lib.getExe' coreutils "echo";
     })
+
+    # Fix compatibility with pyotp 2.12
+    # Upstream PR: https://github.com/home-assistant/core/pull/198171
+    ./patches/pyotp-2.12.patch
   ];
 
   postPatch = ''
