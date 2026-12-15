@@ -31507,6 +31507,12 @@
     githubId = 223833;
     name = "Klaas van Schelven";
   };
+  varchargvg = {
+    name = "Ghanta Venkata Gowri Varun Sai";
+    email = "varunsaighanta@gmail.com":
+    github = "varchargvg";
+    githubId = 279515201;
+  };
   VarNepvius = {
     name = "VarNepvius";
     github = "VarNepvius";
