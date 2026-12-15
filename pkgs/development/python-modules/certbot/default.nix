@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "certbot";
-  version = "5.10.0";
+  version = "5.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "certbot";
     repo = "certbot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+XPoVRF/1RgeETGHNIzgrojMAl2JWrJQ4B+EZn3u/40=";
+    hash = "sha256-x0DesrYsTuyGl5AwYdXUFndF1hmCx7pGfkY6DdPYut4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/certbot";
