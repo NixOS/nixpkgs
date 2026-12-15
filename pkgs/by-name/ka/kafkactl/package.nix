@@ -2,6 +2,7 @@
   lib,
   buildGo127Module,
   fetchFromGitHub,
+  versionCheckHook,
 }:
 
 buildGo127Module (finalAttrs: {
@@ -17,7 +18,24 @@ buildGo127Module (finalAttrs: {
 
   vendorHash = "sha256-6ZT6uMnI2F+zVDGCOH8WxH/B5herED0ZnGv3RSKvlyI=";
 
+  ldflags =
+    let
+      module = "github.com/deviceinsight/kafkactl/v5"; # Output of running `go list -m`
+      buildTime = "1970-01-01T00:00:00+00:00"; # Output of running `date --iso-8601=seconds --utc --date='@0'`
+    in
+    [
+      "-X ${module}/cmd.Version=${finalAttrs.version}"
+      "-X ${module}/cmd.GitCommit=${finalAttrs.src.tag}"
+      "-X ${module}/cmd.BuildTime=${buildTime}"
+    ];
+
   doCheck = false;
+
+  doInstallCheck = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  versionCheckProgramArg = "version";
 
   meta = {
     homepage = "https://github.com/deviceinsight/kafkactl";
