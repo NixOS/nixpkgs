@@ -1158,8 +1158,8 @@ in
       "sha256-kRubo8+hG0F8zHYOK/cVFcLaY92lsU9Khp5vlrwVDT4=";
 
   mypy-boto3-s3 =
-    buildMypyBoto3Package "s3" "1.44.14"
-      "sha256-Wrc41agax3wmKC/f/5Hj3U735N0o3HQVOGQ5RvJIaz0=";
+    buildMypyBoto3Package "s3" "1.45.0"
+      "sha256-a57B/4k34wkWDUcTCUqtKj1uODY+qucJGGyjahT75+w=";
 
   mypy-boto3-s3control =
     buildMypyBoto3Package "s3control" "1.44.14"
