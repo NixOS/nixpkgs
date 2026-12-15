@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  fetchFromGitLab,
   autoreconfHook,
   bison,
   flex,
@@ -18,9 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "gfs2-utils";
   version = "3.6.1";
 
-  src = fetchurl {
-    url = "https://pagure.io/gfs2-utils/archive/${finalAttrs.version}/gfs2-utils-${finalAttrs.version}.tar.gz";
-    hash = "sha256-VxvjRwPeWiImeJsSV7IJFrH0AvqD+IPgt22u9Gbqk4I=";
+  src = fetchFromGitLab {
+    owner = "linux-gfs2";
+    repo = "gfs2-utils";
+    tag = finalAttrs.version;
+    hash = "sha256-sT7rds98fY2oTH6vFB8NwY8n5H022uQdyvJ6ppppdCg=";
   };
 
   outputs = [
@@ -51,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   meta = {
-    homepage = "https://pagure.io/gfs2-utils";
+    homepage = "https://gitlab.com/linux-gfs2/gfs2-utils";
     description = "Tools for creating, checking and working with gfs2 filesystems";
     maintainers = with lib.maintainers; [ qyliss ];
     license = [
