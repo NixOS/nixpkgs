@@ -990,8 +990,8 @@ in
       "sha256-4qefTmI4JP/IckDyWrwO0rFUtBl6jrkcHlz79QsvwYs=";
 
   mypy-boto3-outposts =
-    buildMypyBoto3Package "outposts" "1.44.0"
-      "sha256-cb0djtWxA+bt/QP3h35IWnngVkJpKvD9DEn/8E41Og8=";
+    buildMypyBoto3Package "outposts" "1.45.0"
+      "sha256-lsd8IIFFTKA1K3H/6PFBgHQ6nwBuaHBZW/Jah8n3Z8I=";
 
   mypy-boto3-panorama =
     buildMypyBoto3Package "panorama" "1.43.0"
