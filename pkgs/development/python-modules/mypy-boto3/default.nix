@@ -878,8 +878,8 @@ in
       "sha256-TehTtuCVamyOMqR5a4kohdHruAbc8KIGXpIJFd2lLfY=";
 
   mypy-boto3-mediastore =
-    buildMypyBoto3Package "mediastore" "1.44.0"
-      "sha256-YLahAqWO+BBIIsen4Lx1kV8ptV5MIbmGfB0VhdzU3fw=";
+    buildMypyBoto3Package "mediastore" "1.45.0"
+      "sha256-iW+PEzm90Wk41jOI9kMtdQLHgEJBICOWEm0VJDBgu8o=";
 
   mypy-boto3-mediastore-data =
     buildMypyBoto3Package "mediastore-data" "1.44.0"
