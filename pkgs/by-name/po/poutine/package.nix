@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "poutine";
-  version = "1.1.6";
+  version = "1.1.7";
 
   src = fetchFromGitHub {
     owner = "boostsecurityio";
     repo = "poutine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jiIjim17x9Q6e5+XSR6xHYg/VOJILfCeLRXdEopQwKE=";
+    hash = "sha256-w9lWyv71rcgeF4jzV3mtMLAdoGABZqM/4N2Mv0SjfWA=";
   };
 
-  vendorHash = "sha256-Ktsk01YqBHVZDOu+Xp1p3sVDwqozl35iLYbVavpiWq0=";
+  vendorHash = "sha256-2boC0tN0kXvbSbIrhGNUNh5FYR0tazDQgS+Hu6WeZRw=";
 
   ldflags = [
     "-s"
