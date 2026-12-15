@@ -71,8 +71,8 @@ in
       "sha256-CHUwJ60ufxekK2HXef2vFyGQ6c0pgDdNMxdC0NDmkcQ=";
 
   mypy-boto3-amplifyuibuilder =
-    buildMypyBoto3Package "amplifyuibuilder" "1.44.0"
-      "sha256-zN8eKHLqOIWxBKti84XvvjXuf6rIAOV46zmswFN7Ehs=";
+    buildMypyBoto3Package "amplifyuibuilder" "1.45.0"
+      "sha256-yV0UiqR4v5fWetAqrIOOnhoYSGea2rJPnaGi/KAcJIU=";
 
   mypy-boto3-apigateway =
     buildMypyBoto3Package "apigateway" "1.44.5"
