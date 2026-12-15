@@ -1338,8 +1338,8 @@ in
       "sha256-iSOO1xkLLXEx6pTNKFwrQuV8SFksHD5VcFuHY3aJzFc=";
 
   mypy-boto3-swf =
-    buildMypyBoto3Package "swf" "1.44.0"
-      "sha256-8BtQvCnGdzy0LnA+Oj8DNCvAAFl4n15BLzXeLPyRXxA=";
+    buildMypyBoto3Package "swf" "1.45.0"
+      "sha256-0MGXdbsM+JxyxE2j37PAQJE7hMZVrtY3lqMAia2zzW4=";
 
   mypy-boto3-synthetics =
     buildMypyBoto3Package "synthetics" "1.44.0"
