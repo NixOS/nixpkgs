@@ -323,8 +323,8 @@ in
       "sha256-dwM5cdS+6Qpzlbd+i/CIhrN9Xw3wiq1Z+pd9hYV5a0U=";
 
   mypy-boto3-comprehendmedical =
-    buildMypyBoto3Package "comprehendmedical" "1.44.0"
-      "sha256-7fTiBDQhVg3bafWhrSUceL3wqKPyY9knBUBTLvHp3KU=";
+    buildMypyBoto3Package "comprehendmedical" "1.45.0"
+      "sha256-bItlMKM3K3k2TFVvbDcBDHZPyw+uxeAoqNjafTnp4M0=";
 
   mypy-boto3-compute-optimizer =
     buildMypyBoto3Package "compute-optimizer" "1.44.16"
