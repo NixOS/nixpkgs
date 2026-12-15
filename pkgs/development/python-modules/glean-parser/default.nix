@@ -15,13 +15,13 @@
 
 buildPythonPackage rec {
   pname = "glean-parser";
-  version = "20.2.0";
+  version = "23.0.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "glean_parser";
     inherit version;
-    hash = "sha256-CP7Dh8XSpoOkMVLWmUIAlG5vBpc8yQW3yHYX+y1XsMU=";
+    hash = "sha256-AeTT4oU9thsSYf9b+Q0KNMH0Ale9DtoM9siesfhBc4s=";
   };
 
   build-system = [
