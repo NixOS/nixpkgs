@@ -371,8 +371,8 @@ in
       "sha256-qQZBLHvy7sbjPO4RBjMIbKqnmQPLBBjri4uQBBBVI7s=";
 
   mypy-boto3-dataexchange =
-    buildMypyBoto3Package "dataexchange" "1.44.0"
-      "sha256-L4ghjLUYPnNJTzrp1q0ABzOlpsdV/qv3qqF6RFCHAOU=";
+    buildMypyBoto3Package "dataexchange" "1.45.0"
+      "sha256-OYPkr5cXY6sVXVqoFrnkp1ZQMN2+z952xxGRw24F7sg=";
 
   mypy-boto3-datapipeline =
     buildMypyBoto3Package "datapipeline" "1.44.0"
