@@ -1294,8 +1294,8 @@ in
       "sha256-KB6uHefyK8+uqqRKGPSC7sKS261BQELAkZgqAQ6lD5s=";
 
   mypy-boto3-ssm-contacts =
-    buildMypyBoto3Package "ssm-contacts" "1.44.0"
-      "sha256-PoZ4BDgYyQYRJh8nR+TdA0UwdsxUrgaC+3eGu2SgO1Q=";
+    buildMypyBoto3Package "ssm-contacts" "1.45.0"
+      "sha256-A+I78W38G2Hel66+OuWT8lmncI7bjQApDG+9GpTWqqQ=";
 
   mypy-boto3-ssm-incidents =
     buildMypyBoto3Package "ssm-incidents" "1.44.0"
