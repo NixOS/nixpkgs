@@ -1126,8 +1126,8 @@ in
       "sha256-jYAsZ1lMU9cl4rIvRO1UZLn4nIsuauWrNRwyB0j4HK0=";
 
   mypy-boto3-rolesanywhere =
-    buildMypyBoto3Package "rolesanywhere" "1.44.7"
-      "sha256-E/c+vAgBQob2r/MbhFktuVoMnQkz8IIggiv0mlXUH2Q=";
+    buildMypyBoto3Package "rolesanywhere" "1.45.0"
+      "sha256-uDQrTA8+Fku5es5Wa2Xvs92sEqELq8XooRrEjw5jK9w=";
 
   mypy-boto3-route53 =
     buildMypyBoto3Package "route53" "1.44.8"
