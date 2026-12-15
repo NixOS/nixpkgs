@@ -1026,8 +1026,8 @@ in
       "sha256-2XbcIqzkBDgTdGd4VeiWXNrttMJ95v8OizTTZJKF+JY=";
 
   mypy-boto3-pinpoint =
-    buildMypyBoto3Package "pinpoint" "1.44.0"
-      "sha256-h09cRhVQ5mrzIV9VhJJJbnh6x/mIySzTSvBIFxmIJ38=";
+    buildMypyBoto3Package "pinpoint" "1.45.0"
+      "sha256-QreeScKvTkSXbAUE8bc6Uhw0wdYZUBqVo9CXVBTfkPw=";
 
   mypy-boto3-pinpoint-email =
     buildMypyBoto3Package "pinpoint-email" "1.44.0"
