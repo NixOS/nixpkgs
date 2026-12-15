@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "putzen";
-  version = "3.3.3";
+  version = "3.3.4";
 
   src = fetchFromGitHub {
     owner = "sassman";
     repo = "putzen-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lxMePdG8R8JHI1Rn7RkrSZK2Od/AGjsQNr9DxFbjR6U=";
+    hash = "sha256-ZtFwBWPn7PrUw0iWhBGUQYB8CwX59mO68zeTftN18pQ=";
   };
 
-  cargoHash = "sha256-kp1p2JxcQnLfRA4utiKm7uWjZ1RbbV1uGDf6jO5GCQg=";
+  cargoHash = "sha256-FFqinh6wIyMI+UukU3BpdX5EL96HSHm0MwQvtlvIOuw=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
