@@ -347,8 +347,8 @@ in
       "sha256-LZahg9N2A8WxqwAITxGeKaHAKazSMvtAVm7LM0Qi2Ng=";
 
   mypy-boto3-connectcases =
-    buildMypyBoto3Package "connectcases" "1.44.7"
-      "sha256-Uphvp8M2PLJ68BVJa5O0so4usEi50hfKa+RSPfnqy3U=";
+    buildMypyBoto3Package "connectcases" "1.45.0"
+      "sha256-4QgTjAYpAHdDV58W1Sp0Om4Glbz94cs7SWavGiQMUjM=";
 
   mypy-boto3-connectparticipant =
     buildMypyBoto3Package "connectparticipant" "1.44.0"
