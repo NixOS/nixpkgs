@@ -259,8 +259,8 @@ in
       "sha256-DKLs+SEDTI0NmNZozF8Jl3OEPdsYuV+P27BsvLgWVf4=";
 
   mypy-boto3-codeartifact =
-    buildMypyBoto3Package "codeartifact" "1.44.0"
-      "sha256-yVV+4tgo+Ze680SYvbx0HYCifqObesAU0qPAE2tnBS4=";
+    buildMypyBoto3Package "codeartifact" "1.45.0"
+      "sha256-mJQf2RBBpWqBkIaX7C2krK+lxuS1Z+MSvgVPBk3+HHw=";
 
   mypy-boto3-codebuild =
     buildMypyBoto3Package "codebuild" "1.44.1"
