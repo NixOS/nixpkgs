@@ -7914,6 +7914,12 @@
     name = "Nico Jensch";
     keys = [ { fingerprint = "D245 D484 F357 8CB1 7FD6  DA6B 67DB 29BF F3C9 6757"; } ];
   };
+  drackthor = {
+    email = "daniel@drackthor.me";
+    github = "DrackThor";
+    githubId = 21087898;
+    name = "Daniel Drack";
+  };
   drafolin = {
     email = "derg@drafolin.ch";
     github = "drafolin";
