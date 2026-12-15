@@ -383,8 +383,8 @@ in
       "sha256-Ej/kzHKu3Z3SjFax7YN5fMvYWhjU45LU0DyeeuAI4Js=";
 
   mypy-boto3-dax =
-    buildMypyBoto3Package "dax" "1.44.0"
-      "sha256-zr47k2YV3WHv4LBF0OwQIIuHvg8PDyek3say/IElQ7w=";
+    buildMypyBoto3Package "dax" "1.45.0"
+      "sha256-R3QhK6uy3quPIFSy+vOOAyrRCrECh9Z/O7Me/rDvKPM=";
 
   mypy-boto3-detective =
     buildMypyBoto3Package "detective" "1.44.0"
