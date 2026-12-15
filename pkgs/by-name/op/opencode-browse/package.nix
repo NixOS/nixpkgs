@@ -1,64 +1,46 @@
 {
   lib,
-  stdenv,
-  fetchurl,
-  autoPatchelfHook,
-  makeWrapper,
+  rustPlatform,
+  fetchFromGitHub,
+  makeBinaryWrapper,
   jq,
   coreutils,
 }:
 
-let
-  # The Rust CLI is published as one native npm package per platform.
-  # The @opencode/browse npm package is now only a Node.js launcher.
-  targets = {
-    x86_64-linux = {
-      name = "linux-x64";
-      hash = "sha512-4C5eUD1WkeozFRTsnSWRCzeMHbVs3FOp2QEI5+/yqJSFy00Sc+E7YvC01lSnEEmdWy85AMUCsrqqwNAFJTGa1A==";
-    };
-    aarch64-linux = {
-      name = "linux-arm64";
-      hash = "sha512-EEOo0Sk4jDtifLW40CHjMiGlRgOW/SSNXtqUnomppXUqIVGDmlXRzPkQrm/26t0lwZOUdSkxro0yAML80Tw9nA==";
-    };
-    x86_64-darwin = {
-      name = "darwin-x64";
-      hash = "sha512-ZjWAlCYzHdaMntuZeOZbKW9XEZ8sWxvpmeNzc5s5aTIEG6t2VNDmlHrER7oCg2Z+8kzLTOS29qkNhWNnsU+pbQ==";
-    };
-    aarch64-darwin = {
-      name = "darwin-arm64";
-      hash = "sha512-c3jdW5KyvTkfLPThVxowNaHydLd8asiUvb85sSvfSrLRaBpECFrpNO+OICUZnebsHc/hDX9rXZ2DahkYN5+dKA==";
-    };
-  };
-  target = targets.${stdenv.hostPlatform.system};
-in
-stdenv.mkDerivation (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "opencode-browse";
-  version = "0.1.5";
-  strictDeps = true;
+  version = "0.4.0";
   __structuredAttrs = true;
 
-  src = fetchurl {
-    url = "https://registry.npmjs.org/@opencode/browse-${target.name}/-/browse-${target.name}-${finalAttrs.version}.tgz";
-    inherit (target) hash;
+  src = fetchFromGitHub {
+    owner = "anomalyco";
+    repo = "browse";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Jo+bZHBcBQsBGRzvGEZblc01Ywm+k5nKvKr2KdoQa08=";
   };
 
-  sourceRoot = "package";
-  dontBuild = true;
+  sourceRoot = "${finalAttrs.src.name}/rust";
+  cargoHash = "sha256-YNt+tMgSGua4dGsxd6gpw/jK5HfEtQdLgS/rhBx/wQA=";
 
-  nativeBuildInputs = [
-    makeWrapper
-    jq
-    coreutils
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
-
-  installPhase = ''
-    runHook preInstall
-    install -Dm755 bin/browse "$out/bin/browse"
-    runHook postInstall
+  # The integration suites launch real browsers and exercise self-updates.
+  checkType = "debug";
+  cargoTestFlags = [
+    "--lib"
+    "--bins"
+  ];
+  preCheck = ''
+    # The Linux relay test distinguishes true from false by inode. Both link
+    # to the same multicall executable in nixpkgs.
+    mkdir -p "$TMPDIR/test-bin"
+    cp "$(type -P true)" "$TMPDIR/test-bin/true"
+    export PATH="$TMPDIR/test-bin:$PATH"
   '';
+
+  nativeBuildInputs = [ makeBinaryWrapper ];
+  nativeInstallCheckInputs = [
+    coreutils
+    jq
+  ];
 
   # Nix owns updates; do not let the upstream updater replace this binary.
   postFixup = ''
@@ -87,7 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ repparw ];
     mainProgram = "browse";
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = builtins.attrNames targets;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
   };
 })
