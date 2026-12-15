@@ -858,8 +858,8 @@ in
       "sha256-W8ewyxZ7/f/LT0vahEpgJHXfi1JZwkKf+W066bYpcPY=";
 
   mypy-boto3-mediaconvert =
-    buildMypyBoto3Package "mediaconvert" "1.44.8"
-      "sha256-lLC6zPtzuSf7AGFLQepf9GnXhAGfwesip0B+jcAA6gE=";
+    buildMypyBoto3Package "mediaconvert" "1.45.0"
+      "sha256-mYwsq6a/NkdyjpI3ZO5uvVTnceHpBJAbu8nZCbDjHiY=";
 
   mypy-boto3-medialive =
     buildMypyBoto3Package "medialive" "1.44.21"
