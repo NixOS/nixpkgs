@@ -722,8 +722,8 @@ in
       "sha256-K2907roEBdT5crZ0kGAnyUCI4AkBimSRoMZ4qkslr1Y=";
 
   mypy-boto3-keyspaces =
-    buildMypyBoto3Package "keyspaces" "1.44.0"
-      "sha256-ELKk5u6tkz7+/e3/0JvTxEEMKNMXuKGXe7CS60K4AO0=";
+    buildMypyBoto3Package "keyspaces" "1.45.0"
+      "sha256-E072CwuWf7eiYIyH3oa2cmJR/f2l4fjOQhYB32Tgrg0=";
 
   mypy-boto3-kinesis =
     buildMypyBoto3Package "kinesis" "1.44.5"
