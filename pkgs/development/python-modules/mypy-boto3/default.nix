@@ -1202,8 +1202,8 @@ in
       "sha256-KhAuVG4wAs5JejcKwevbHs/Jm5pSvSoqv2rib3bwSTU=";
 
   mypy-boto3-scheduler =
-    buildMypyBoto3Package "scheduler" "1.44.3"
-      "sha256-jnjbl+IpUOwiKFJVOOMbglUTGJYHo3LuEQSkIxadsYc=";
+    buildMypyBoto3Package "scheduler" "1.45.0"
+      "sha256-DHURrCOqmXnMBASRLS/AkVeEIzTaQm2J/xGMBgFDktI=";
 
   mypy-boto3-schemas =
     buildMypyBoto3Package "schemas" "1.44.0"
