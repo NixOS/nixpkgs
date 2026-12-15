@@ -1258,8 +1258,8 @@ in
       "sha256-oPO+RsSg0JajzfGtm8TsRCyUK2bkTyjQgai1TVJoB08=";
 
   mypy-boto3-signer =
-    buildMypyBoto3Package "signer" "1.44.0"
-      "sha256-DvbNsJkiMKCRh0kwdOi28aPy4V0o0NsKxYQhtvjPfLo=";
+    buildMypyBoto3Package "signer" "1.45.0"
+      "sha256-l77qPVPz3PLHCb5+N0zNQ9wbG5/WfwJgtoaR3+gb0ww=";
 
   mypy-boto3-simspaceweaver =
     buildMypyBoto3Package "simspaceweaver" "1.43.0"
