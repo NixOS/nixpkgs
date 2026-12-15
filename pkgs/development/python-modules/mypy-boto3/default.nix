@@ -1290,8 +1290,8 @@ in
       "sha256-MkkaxjbNMyqh1EZxky2lRLOfBKlIrnc+DejJaFmQ/Rk=";
 
   mypy-boto3-ssm =
-    buildMypyBoto3Package "ssm" "1.44.8"
-      "sha256-ukV/8UUBVpTlPwnmoTFA3SHBNGiMuCRueBSuSLf4NYk=";
+    buildMypyBoto3Package "ssm" "1.45.0"
+      "sha256-KB6uHefyK8+uqqRKGPSC7sKS261BQELAkZgqAQ6lD5s=";
 
   mypy-boto3-ssm-contacts =
     buildMypyBoto3Package "ssm-contacts" "1.44.0"
