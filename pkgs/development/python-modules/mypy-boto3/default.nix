@@ -167,8 +167,8 @@ in
       "sha256-hjIzSrSWUdtOiujdsyidjVTCq5Y+ys1Tj77g6efEUqI=";
 
   mypy-boto3-billingconductor =
-    buildMypyBoto3Package "billingconductor" "1.44.0"
-      "sha256-ptCCuAhNA7Wlw2yYqKHU3w8YwgGpl204dWllHSBMQR4=";
+    buildMypyBoto3Package "billingconductor" "1.45.0"
+      "sha256-QeJ7eY1XFkvggT5u82z1kgxUj4rjKjruHFou70Gmsik=";
 
   mypy-boto3-braket =
     buildMypyBoto3Package "braket" "1.44.6"
