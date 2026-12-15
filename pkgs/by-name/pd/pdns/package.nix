@@ -27,11 +27,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdns";
-  version = "5.1.7";
+  version = "5.1.8";
 
   src = fetchurl {
     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-cMsknOv5gihdRMQXBK0VJNNznVneBTSDLFdvladZU6Y=";
+    hash = "sha256-w8d5yMRvopV+WVCLoyTuvLBL7Ws7YX9nQhFx06LPT/U=";
   };
   # redact configure flags from version output to reduce closure size
   patches = [ ./version.patch ];
