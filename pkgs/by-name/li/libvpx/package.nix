@@ -228,10 +228,8 @@ stdenv.mkDerivation (finalAttrs: {
       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
     ) "experimental")
   ]
-  ++ optionals (target != null) [
-    "--target=${target}"
-    (lib.optionalString stdenv.hostPlatform.isCygwin "--enable-static-msvcrt")
-  ]
+  ++ optional (target != null) "--target=${target}"
+  ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
   # Experimental features
   ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
   ++ optional experimentalFpMbStatsSupport "--enable-fp-mb-stats"
