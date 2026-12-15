@@ -13,7 +13,14 @@ lib.makeScope pkgs.newScope (
 
     graalvm-ce = self.callPackage ./community-edition/graalvm-ce { };
 
-    graalvm-ce-musl = self.callPackage ./community-edition/graalvm-ce { useMusl = true; };
+    graalvm-ce-musl =
+      (self.callPackage ./community-edition/graalvm-ce { useMusl = true; }).overrideAttrs
+        (old: {
+          meta = old.meta // {
+            # due to musl usage building outside of x86_64 is broken
+            platforms = [ "x86_64-linux" ];
+          };
+        });
 
     graaljs = self.callPackage ./community-edition/graaljs { };
 
@@ -23,9 +30,9 @@ lib.makeScope pkgs.newScope (
 
     truffleruby = self.callPackage ./community-edition/truffleruby { };
 
-    graalvm-oracle_25 = (self.callPackage ./graalvm-oracle { version = "25"; }).overrideAttrs (prev: {
+    graalvm-oracle_25 = (self.callPackage ./graalvm-oracle { version = "25"; }).overrideAttrs {
       autoPatchelfIgnoreMissingDeps = [ "libonnxruntime.so.1" ];
-    });
+    };
     graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
     graalvm-oracle = self.graalvm-oracle_25;
   }
