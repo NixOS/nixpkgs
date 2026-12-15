@@ -1322,8 +1322,8 @@ in
       "sha256-1wgt2WJQ7zlv+MmTWbKrw41k3JaaCxIsvV9NnTbkr0s=";
 
   mypy-boto3-storagegateway =
-    buildMypyBoto3Package "storagegateway" "1.44.20"
-      "sha256-bgVVnPSYEtiNPfPfeaDJQ9mYCis4q9rtjFbSicNMaus=";
+    buildMypyBoto3Package "storagegateway" "1.45.0"
+      "sha256-U60oAj7a9sdfiMv+YANgmaFKtlgUy7o1UAKtTZKlU80=";
 
   mypy-boto3-sts =
     buildMypyBoto3Package "sts" "1.44.20"
