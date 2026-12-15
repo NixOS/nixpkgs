@@ -16,16 +16,17 @@
 
 rustPlatform.buildRustPackage {
   pname = "forecast";
-  version = "0-unstable-2026-01-27";
+  version = "0-unstable-2026-12-06";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cosmic-utils";
     repo = "forecast";
-    rev = "b82babc843d5e9c58a6635d3b1941ac185ae4906";
-    hash = "sha256-QoZ854+2/4+VMZbOI/M167qjDPahtzbV/NH8Y46uBs8=";
+    rev = "d4665408204d7a9a2cc12750f95da9189b88d8a3";
+    hash = "sha256-ki+nwhs4MQ+cMi94VGOBqfdWfPD70ouLSDVIMTH1Eu8=";
   };
 
-  cargoHash = "sha256-di7zjwI0/6NB2cAih3d7iqwSb+o/607jbgJN1MtbZX8=";
+  cargoHash = "sha256-ZfK3CBpPWaldqR/dd2kbZDYAiVvoGjNiDVVDPO8bR/M=";
 
   nativeBuildInputs = [
     libcosmicAppHook

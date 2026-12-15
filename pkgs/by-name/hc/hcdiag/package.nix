@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "hcdiag";
-  version = "0.5.11";
+  version = "0.5.15";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "hcdiag";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vfW1HXhSK3B6MCkypzUXOBBLLA8uqBw9ipTnW5duhoQ=";
+    hash = "sha256-jcdceDDlZCo/F1DI6TYPbNUuHXLTfdu+A2bOC1EYoYg=";
   };
 
-  vendorHash = "sha256-mUqXnUAnN052RMsMtiUpOTlDVb59Xh3+++E/BtEEQGk=";
+  vendorHash = "sha256-fzznLAm3dpRkAay75VEr2/HCpaqiU/zHIjcmCFinwh0=";
 
   nativeInstallCheckHooks = [
     versionCheckHook

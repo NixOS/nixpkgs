@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "svu";
-  version = "3.4.0";
+  version = "3.4.4";
 
   src = fetchFromGitHub {
     owner = "caarlos0";
     repo = "svu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KSNf4FQ7Shh0ggdoy9oFuM6AIoDKMaAO2NlvCFWHW8c=";
+    hash = "sha256-q2nHstQKJOr8khoY26iUwMmW9ng9xBvRwJ3H6mUir4M=";
   };
 
-  vendorHash = "sha256-SWS8P2eJ1lPjPQ4GmvPcHg4II3Dv72b7UbyFg2uRj6g=";
+  vendorHash = "sha256-mvYZ4dh4LuPy58IlGnIRwqIp99x99TEzFJmOmh+yPdc=";
 
   ldflags = [
     "-s"

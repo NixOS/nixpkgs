@@ -7,6 +7,7 @@
   setuptools,
   pytestCheckHook,
   pyvirtualdisplay,
+  writableTmpDirAsHomeHook,
   xvfb,
 }:
 
@@ -32,12 +33,26 @@ buildPythonPackage rec {
 
   buildInputs = [ mpv ];
 
+  # Most tests require Xvfb (only available on Linux); the remaining non-Xvfb tests
+  # call mpv_initialize(), which aborts in TouchBar / NSCoreUIImageRep on Darwin
+  doCheck = stdenv.hostPlatform.isLinux;
+
   nativeCheckInputs = [
     pytestCheckHook
     pyvirtualdisplay
+    writableTmpDirAsHomeHook
   ]
-  ++ lib.optionals stdenv.isLinux [
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     xvfb
+  ];
+
+  disabledTestPaths = [
+    # timing sensitive
+    "tests/test_mpv.py::CommandTests::test_sub_add"
+
+    # flaky
+    "tests/test_mpv.py::ObservePropertyTest::test_property_observer_decorator"
+    "tests/test_mpv.py::RegressionTests::test_wait_for_property_concurrency"
   ];
 
   pythonImportsCheck = [ "mpv" ];

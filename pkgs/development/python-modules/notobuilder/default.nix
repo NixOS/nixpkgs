@@ -13,22 +13,23 @@
   ufo2ft,
   gftools,
   fontbakery,
-  diffenator2,
   chevron,
   sh,
+  font-v,
+  pyyaml,
   ninja,
 }:
 
 buildPythonPackage {
   pname = "notobuilder";
-  version = "0-unstable-2026-02-25";
+  version = "0-unstable-2026-12-01";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "notofonts";
     repo = "notobuilder";
-    rev = "5c15f266be1f24587adad807e2f1f3ff9ff537a8";
-    hash = "sha256-Tw1riTHORtIpOq8PjSspIR044TBupYgXkI8fBiBkgJI=";
+    rev = "a6e25634d9bd6b4276929196505145453ba01922";
+    hash = "sha256-9qKjE+Y8bn8TjygjihVksRpQLKpRAtrdjQnoiZtNTeQ=";
   };
 
   postPatch = ''
@@ -54,8 +55,14 @@ buildPythonPackage {
     fontbakery
     chevron
     sh
+    font-v
+    pyyaml
   ]
   ++ gftools.optional-dependencies.qa;
+
+  pythonRelaxDeps = [
+    "chevron"
+  ];
 
   pythonImportsCheck = [
     "notobuilder"

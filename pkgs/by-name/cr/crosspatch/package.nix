@@ -1,5 +1,6 @@
 {
   buildDotnetModule,
+  dotnet-sdk_8,
   copyDesktopItems,
   fetchFromGitHub,
   lib,
@@ -13,7 +14,7 @@ let
   version = "1.1.5";
 
   src = fetchFromGitHub {
-    owner = "NickPlayzGITHUB";
+    owner = "nockcs";
     repo = "CrossPatch";
     hash = "sha256-Ux+tLP5Hv8ecnuITMqLiuX0YtF2ENZ7ezi2gNKfuNcM=";
     tag = version;
@@ -32,6 +33,7 @@ let
     inherit version src;
     pname = "crosspatch-parser";
     sourceRoot = "${src.name}/tools/CrossPatchParser";
+    dotnet-sdk = dotnet-sdk_8;
     nugetDeps = ./dependencies.json;
     meta.mainProgram = "CrossPatchParser";
   };
@@ -64,9 +66,9 @@ stdenv.mkDerivation {
   meta = {
     mainProgram = "crosspatch";
     description = "A mod Manager for Sonic Racing: CrossWorlds";
-    homepage = "https://github.com/NickPlayzGITHUB/CrossPatch";
+    homepage = "https://github.com/nockcs/CrossPatch";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ toodeluna ];
+    maintainers = with lib.maintainers; [ luna-the-tuna ];
   };
 }

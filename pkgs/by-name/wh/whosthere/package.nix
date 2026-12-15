@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "whosthere";
-  version = "0.7.0";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "ramonvermeulen";
     repo = "whosthere";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jJYjnpHt9Sk58WCmMU51RWFqwRrwCinMwbKaUajacKw=";
+    hash = "sha256-+lGDvjzHQxi4z0YD86UKlv6E+BTJJNkMjir+bzpjM2E=";
   };
 
-  vendorHash = "sha256-sNx1Ej8vh/Lw4wpitWQdLZ2LM8K6JgM/snSZRw9RN94=";
+  vendorHash = "sha256-zQu0RK9pHCJGThbPH9u1OuaicNlBXr0I94htrzFwvkg=";
 
   nativeBuildInputs = [
     installShellFiles

@@ -1,4 +1,4 @@
-# Configurations that should only be overrided by
+# Configurations that should only be overridden by
 # overrideAttrs
 {
   pname,
@@ -16,7 +16,6 @@
   lib,
   buildGoModule,
   runCommandLocal,
-  replaceVars,
   # Native build inputs
   addDriverRunpath,
   makeWrapper,
@@ -41,7 +40,7 @@
   # This is for nvidia-container-cli
   nvidia-docker,
   openssl,
-  squashfsTools,
+  squashfs-tools,
   squashfuse,
   # Test dependencies
   singularity-tools,
@@ -95,12 +94,6 @@ in
 (buildGoModule {
   inherit pname version src;
 
-  patches = lib.optionals (projectName == "apptainer") [
-    (replaceVars ./apptainer/0001-ldCache-patch-for-driverLink.patch {
-      inherit (addDriverRunpath) driverLink;
-    })
-  ];
-
   # Override vendorHash with the output got from
   # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
   # or with `null` when using vendored source tarball.
@@ -109,7 +102,7 @@ in
   # go is used to compile extensions when building container images
   allowGoReference = true;
 
-  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru = {
     inherit
@@ -142,7 +135,7 @@ in
     gpgme
     libuuid
     openssl
-    squashfsTools # Required at build time by SingularityCE
+    squashfs-tools # Required at build time by SingularityCE
   ]
   # Optional dependencies.
   # Formatting: Optional dependencies are likely to increase.
@@ -178,7 +171,7 @@ in
     fuse2fs # Mount ext3 filesystems
     go
     mount # mount
-    squashfsTools # mksquashfs unsquashfs # Make / unpack squashfs image
+    squashfs-tools # mksquashfs unsquashfs # Make / unpack squashfs image
     squashfuse # squashfuse_ll squashfuse # Mount (without unpacking) a squashfs image without privileges
   ]
   ++ lib.optional enableNvidiaContainerCli nvidia-docker;
@@ -190,6 +183,15 @@ in
 
     # Patch shebangs for script run during build
     patchShebangs --build "$configureScript" makeit e2e scripts mlocal/scripts
+  ''
+  # Search the NixOS GPU driver libraries by default (`gpu library path` directive of apptainer.conf)
+  + lib.optionalString (projectName == "apptainer") ''
+    substituteInPlace pkg/util/apptainerconf/config.go \
+      --replace-fail \
+        'GpuLibraryPath            []string `directive:"gpu library path"`' \
+        'GpuLibraryPath            []string `default:"${addDriverRunpath.driverLink}/lib,${addDriverRunpath.driverLink}-32/lib" directive:"gpu library path"`'
+  ''
+  + ''
 
     # Patching the hard-coded defaultPath by prefixing the packages in defaultPathInputs
     ${lib.concatMapAttrsStringSep "\n" (fileName: originalDefaultPaths: ''
@@ -206,15 +208,10 @@ in
   '';
 
   postConfigure = ''
-    # Code borrowed from pkgs/stdenv/generic/setup.sh configurePhase()
-
     # set to empty if unset
     : ''${configureFlags=}
 
-    # shellcheck disable=SC2086
-    $configureScript -V ${version} "''${prefixKey:---prefix=}$prefix" $configureFlags "''${configureFlagsArray[@]}"
-
-    # End of the code from pkgs/stdenv/generic/setup.sh configurPhase()
+    $configureScript -V ${version} "''${prefixKey:---prefix=}$prefix" "''${configureFlags[@]}"
   '';
 
   buildPhase = ''
@@ -311,6 +308,10 @@ in
               hello
               cowsay
             ];
+            # mksquashfs scales its memory requirement with the number of
+            # processors (all host CPUs by default). Give the build VM enough
+            # memory to cope with high core-count builders.
+            memSize = 4096;
             singularity = finalAttrs.finalPackage;
           };
         };

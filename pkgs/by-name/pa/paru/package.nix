@@ -8,20 +8,26 @@
   libarchive,
   openssl,
   pacman,
+  git,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "paru";
-  version = "2.1.0";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "Morganamilo";
     repo = "paru";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i99f2ngYhfVCKpImJ8L7u2T2FgOt7Chp8DHDbrNh1kw=";
+    hash = "sha256-s8BjtJKDr331Q2q3dr8ZMloIcsnIFQukR3ibgn0E3FQ=";
   };
 
-  cargoHash = "sha256-USIceRh24WGV0TIrpuyHs4thjaghpxqZmk2uVKBxlm4=";
+  cargoHash = "sha256-nyYZiz8iMfas83LbkYBhYHQkToL4FGUB9nbg3hyJD4A=";
+
+  postPatch = ''
+    substituteInPlace tests/startup.rs \
+      --replace-fail "/bin/cat" "cat"
+  '';
 
   nativeBuildInputs = [
     gettext
@@ -39,6 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postBuild = ''
     sh ./scripts/mkmo locale/
   '';
+
+  nativeCheckInputs = [
+    git
+  ];
 
   postInstall = ''
     installManPage man/paru.8 man/paru.conf.5

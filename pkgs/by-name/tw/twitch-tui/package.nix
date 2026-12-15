@@ -1,23 +1,25 @@
 {
   lib,
   fetchFromGitHub,
-  rustPlatform,
+  rustPackages_1_100,
+  nix-update-script,
   pkg-config,
   openssl,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# Requires Rust 1.100, switch back to rustPlatform when it is the default
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "twitch-tui";
-  version = "2.6.19";
+  version = "3.0.3";
 
   src = fetchFromGitHub {
     owner = "Xithrius";
     repo = "twitch-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hA66YcxbQem9ymOu3tGA4biKUCoJ2jKnUSK+9+0P2Eg=";
+    hash = "sha256-+wejhvBvuBwaxnOqy6Bk9E37L894UmoHHnUBplg74AQ=";
   };
 
-  cargoHash = "sha256-DMUE3sTJEz2AxUctnjm0CkvOqMeAw5urLPZkkHvf9A8=";
+  cargoHash = "sha256-xVcySDXVdXSffysVJr5e+7bm3uaeWM/rKYRQSF+eg2g=";
 
   nativeBuildInputs = [
     pkg-config
@@ -26,6 +28,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
   ];
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Twitch chat in the terminal";

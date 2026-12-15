@@ -46,6 +46,7 @@ in
       ];
       serviceConfig = {
         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+        CacheDirectory = "blocky";
         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
         DynamicUser = true;
         ExecStart = "${lib.getExe cfg.package} --config ${configFile}";

@@ -3,48 +3,53 @@
   ansible-compat,
   ansible-core,
   buildPythonPackage,
-  click-help-colors,
+  click,
   enrich,
-  fetchPypi,
+  fetchFromGitHub,
+  jinja2,
   jsonschema,
   molecule,
+  molecule-plugins,
   packaging,
   pluggy,
+  pyyaml,
   rich,
   setuptools,
   setuptools-scm,
   testers,
   wcmatch,
   withPlugins ? true,
-  molecule-plugins,
-  yamllint,
+  writableTmpDirAsHomeHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "molecule";
-  version = "25.12.0";
+  version = "26.12.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-sia/G+Z84PowxyaqsiYGP5RD5WHX49BI9V37LuUa29Y=";
+  src = fetchFromGitHub {
+    owner = "ansible";
+    repo = "molecule";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-bpX8CJbFDzPw+20ctW8xL7JZ2Q+Fxd3sQi9FOZXaSLc=";
   };
 
-  nativeBuildInputs = [
+  build-system = [
     setuptools
     setuptools-scm
   ];
 
-  propagatedBuildInputs = [
+  dependencies = [
     ansible-compat
     ansible-core
-    click-help-colors
+    click
     enrich
+    jinja2
     jsonschema
     packaging
     pluggy
+    pyyaml
     rich
-    yamllint
     wcmatch
   ]
   ++ lib.optional withPlugins molecule-plugins;
@@ -57,19 +62,19 @@ buildPythonPackage rec {
   passthru.tests.version =
     (testers.testVersion {
       package = molecule;
-      command = "PY_COLORS=0 ${pname} --version";
+      command = "PY_COLORS=0 ${finalAttrs.pname} --version";
     }).overrideAttrs
       (old: {
         # workaround the error: Permission denied: '/homeless-shelter'
-        HOME = "$(mktemp -d)";
+        nativeBuildInputs = old.nativeBuildInputs ++ [ writableTmpDirAsHomeHook ];
       });
 
   meta = {
     description = "Aids in the development and testing of Ansible roles";
-    homepage = "https://github.com/ansible-community/molecule";
-    changelog = "https://github.com/ansible/molecule/releases/tag/v${version}";
+    homepage = "https://github.com/ansible/molecule";
+    changelog = "https://github.com/ansible/molecule/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = [ ];
     mainProgram = "molecule";
   };
-}
+})

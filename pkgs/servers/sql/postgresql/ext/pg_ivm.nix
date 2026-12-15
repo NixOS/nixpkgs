@@ -7,13 +7,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pg_ivm";
-  version = "1.13";
+  version = "1.17";
 
   src = fetchFromGitHub {
     owner = "sraoss";
     repo = "pg_ivm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DKU5jwnRo/kMycnq4nAdQTiZwv/wXybyjXLtz4xdaBo=";
+    hash = "sha256-fZsd0GU+syKf6B8Da1zbV7hdfUd9KBmGmkZlB5+uvCw=";
   };
 
   meta = {

@@ -25,7 +25,7 @@
           # See version number at https://github.com/tensorchord/VectorChord/blob/1.1.0/crates/vchordrq/src/tuples.rs#L23
           vectorchord =
             (ps.vectorchord.override {
-              cargo-pgrx_0_17_0 = pkgs.cargo-pgrx_0_16_0;
+              cargo-pgrx_0_19_4 = pkgs.cargo-pgrx_0_16_0;
             }).overrideAttrs
               (
                 finalAttrs: _: {
@@ -36,6 +36,10 @@
                     tag = finalAttrs.version;
                     hash = "sha256-+BOuiinbKPZZaDl9aYsIoZPgvLZ4FA6Rb4/W+lAz4so=";
                   };
+
+                  # Remove the patches currently used for vectorchord 1.1.1,
+                  # as vectorchord 1.0.0 does not need them.
+                  patches = [ ];
 
                   cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
                     inherit (finalAttrs) src;

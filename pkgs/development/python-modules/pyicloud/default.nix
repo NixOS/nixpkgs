@@ -3,32 +3,46 @@
   buildPythonPackage,
   certifi,
   click,
+  cryptography,
   fetchFromGitHub,
   fido2,
   keyring,
   keyrings-alt,
-  pytest-mock,
+  mcp,
+  protobuf,
+  pydantic,
+  pytest-asyncio,
   pytest-socket,
   pytestCheckHook,
   pythonAtLeast,
   requests,
+  rich,
   setuptools,
   setuptools-scm,
   srp,
+  tinyhtml,
+  typer,
+  typing-extensions,
   tzlocal,
+  urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyicloud";
-  version = "2.4.1";
+  version = "2026.11.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timlaing";
     repo = "pyicloud";
     tag = finalAttrs.version;
-    hash = "sha256-6Z5YhEqRzThQM5nHG0o+q4Rm/+A/ss3N6RDRz6mPJm4=";
+    hash = "sha256-zAyitxluJcpumGPNhpnFoMpkJet+yfq+609WboKMKF4=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail ', "--timeout=2"' ""
+  '';
 
   build-system = [
     setuptools
@@ -37,27 +51,52 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     certifi
-    click
+    cryptography
     fido2
     keyring
     keyrings-alt
+    protobuf
+    pydantic
     requests
     srp
+    tinyhtml
+    typing-extensions
     tzlocal
   ];
 
+  pythonRelaxDeps = [
+    "pydantic"
+    "tzlocal"
+  ];
+
+  optional-dependencies = {
+    all = lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "all" ]);
+    cli = [
+      click
+      rich
+      typer
+    ];
+    mcp = [
+      mcp
+      urllib3
+    ];
+  };
+
   nativeCheckInputs = [
-    pytest-mock
+    pytest-asyncio
     pytest-socket
     pytestCheckHook
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.all;
+
+  disabledTestPaths = [
+    # requires directory owned by root
+    #     pyicloud.services.mail.exceptions.UnsafeSyncStorage: Mail state requires trusted parent directories
+    "tests/test_mail_sync_cli.py"
+    "tests/test_mail_sync_storage.py"
   ];
 
   pythonImportsCheck = [ "pyicloud" ];
-
-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-    # https://github.com/picklepete/pyicloud/issues/446
-    "test_storage"
-  ];
 
   meta = {
     description = "Module to interact with iCloud webservices";

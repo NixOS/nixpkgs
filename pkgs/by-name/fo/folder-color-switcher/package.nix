@@ -8,14 +8,14 @@
 
 stdenvNoCC.mkDerivation {
   pname = "folder-color-switcher";
-  version = "1.7.1";
+  version = "1.7.3";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "folder-color-switcher";
     # They don't really do tags, this is just a named commit.
-    rev = "856f6f27dfa48ee1ac8d7ec40333e3f892458067";
-    hash = "sha256-nNH8/MIgVk7Y9YyGfN1jjdGJ4DruXu2Lg8+GjQnIggM=";
+    rev = "22cbc6745fe2ade342475d7a0c29a75c7760e8ef";
+    hash = "sha256-BZL2WtR9yXa9hBKWGOWZVc1s2qDmlQQuvGjBfLyGNYU=";
   };
 
   nativeBuildInputs = [

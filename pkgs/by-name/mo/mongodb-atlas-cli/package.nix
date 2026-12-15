@@ -10,17 +10,19 @@
 }:
 
 buildGoModule (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "mongodb-atlas-cli";
-  version = "1.53.2";
+  version = "1.60.2";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongodb-atlas-cli";
-    tag = "atlascli/v${finalAttrs.version}";
-    hash = "sha256-njclhtUYLya51mZSb4VKdR0CslaVGpFbYPw4v9qMEjo=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-XSlte4BeFcuCmoxPCldLpBXd2x9Kc6wreVOqFqD9oZA=";
   };
 
-  vendorHash = "sha256-5P5wiWY4KnSR2T67BT/9d1xKPZdCZ7SE6oYjWmMcN/Q=";
+  vendorHash = "sha256-bmqgQJchFtB6fuGE4qxaNlvVMCxlDWLg4WtCCaUL68A=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -34,16 +36,13 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/atlas" ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd atlas \
-      --bash <($out/bin/atlas completion bash) \
-      --fish <($out/bin/atlas completion fish) \
-      --zsh <($out/bin/atlas completion zsh)
+    for shell in bash fish zsh; do
+      installShellCompletion --cmd atlas "--$shell" <("$out/bin/atlas" completion "$shell")
+    done
   '';
 
   passthru = {
-    updateScript = nix-update-script {
-      extraArgs = [ "--version-regex=atlascli/v(.+)" ];
-    };
+    updateScript = nix-update-script { };
     tests.version = testers.testVersion {
       package = mongodb-atlas-cli;
       version = "v${finalAttrs.version}";
@@ -56,7 +55,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-changelog/#atlas-cli-${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      aduh95
       iamanaws
     ];
     mainProgram = "atlas";

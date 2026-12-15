@@ -15,13 +15,13 @@
 buildHomeAssistantComponent rec {
   owner = "amitfin";
   domain = "oref_alert";
-  version = "6.14.0";
+  version = "7.1.1";
 
   src = fetchFromGitHub {
     owner = "amitfin";
     repo = "oref_alert";
     tag = "v${version}";
-    hash = "sha256-g3Ae2AwdhcBv9v3aFjFAqxCPYVBFtQxsbtVAEOL2A60=";
+    hash = "sha256-mpJ7HTKpCeXIUnG7RXP/PXehm6JkWYDJOLW540r1izc=";
   };
 
   # Do not publish cards, currently broken, attempting to write to nix store.

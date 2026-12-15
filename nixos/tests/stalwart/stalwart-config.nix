@@ -9,6 +9,10 @@ in
 
   services.stalwart = {
     enable = true;
+    package = pkgs.stalwart_0_15;
+
+    stateVersion = lib.trivial.release; # Only for the test; please don't do in production
+
     settings = {
       server.hostname = domain;
 

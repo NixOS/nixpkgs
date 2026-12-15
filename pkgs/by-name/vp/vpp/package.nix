@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   nix-update-script,
   writeText,
 
@@ -50,13 +51,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vpp";
-  version = "25.10";
+  version = "26.10";
 
   src = fetchFromGitHub {
     owner = "FDio";
     repo = "vpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J+aJXzq9jKzcFKpUNBskX3KccwKtZhK+m8NTbrGjsXw=";
+    hash = "sha256-00z2J6bR09KyZGlwoPxXGCjJJ4ksi4CyfuSTZ9sixi4=";
   };
 
   postPatch = ''
@@ -78,8 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/src";
 
   enableParallelBuilding = true;
-  # -Wno-incompatible-pointer-types can be removed in 26.02 (https://github.com/NixOS/nixpkgs/pull/479794)
-  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized -Wno-incompatible-pointer-types";
+  env.NIX_CFLAGS_COMPILE = toString [
+    "-Wno-error=discarded-qualifiers"
+    "-Wno-error=maybe-uninitialized"
+  ];
 
   cmakeFlags = [
     "-DVPP_PLATFORM=default"

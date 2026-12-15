@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gerbil";
-  version = "1.3.0";
+  version = "1.6.1";
 
   src = fetchFromGitHub {
     owner = "fosrl";
     repo = "gerbil";
     tag = finalAttrs.version;
-    hash = "sha256-A3ehUYR5dM2No0AXxOCXZi83Lh/NXo6vMSFtYpvSAJo=";
+    hash = "sha256-y8XxPQ4n+J4INTppQzBvLh0uMIkylYSxy073alycZss=";
   };
 
-  vendorHash = "sha256-FZuIDHAQtqEuxE1W4yYRnr4Kj8YedNi0Z1NeuWrgnRc=";
+  vendorHash = "sha256-1k5x7upLCi5u7ss7qmwLHTK942Q45Lbyy4zlx5F844Q=";
 
   # patch out the /usr/sbin/iptables
   postPatch = ''

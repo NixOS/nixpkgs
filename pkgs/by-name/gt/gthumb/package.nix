@@ -1,92 +1,76 @@
 {
   stdenv,
   lib,
-  fetchurl,
-  gnome,
-  pkg-config,
-  meson,
-  ninja,
+  colord,
+  desktop-file-utils,
   exiv2,
+  fetchurl,
+  giflib,
+  glib,
+  gnome,
+  gst_all_1,
+  gtk4,
+  lcms2,
+  libadwaita,
   libheif,
   libjpeg,
-  libtiff,
-  gst_all_1,
-  libraw,
-  glib,
-  gtk3,
-  gsettings-desktop-schemas,
   libjxl,
+  libportal-gtk4,
+  libraw,
   librsvg,
+  libtiff,
   libwebp,
-  libx11,
-  lcms2,
-  bison,
-  brasero,
-  flex,
-  clutter-gtk,
-  colord,
-  wrapGAppsHook3,
+  meson,
+  ninja,
+  pkg-config,
   shared-mime-info,
-  python3,
-  desktop-file-utils,
-  itstool,
+  vala,
+  wrapGAppsHook4,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gthumb";
-  version = "3.12.10";
+  version = "4.0.3";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-MiI0RlPNb7XXmBtzlRrj2QxBT3QiCoschmWyVXQoTHU=";
+    hash = "sha256-N9F8jqsAELAB16bNp3bYHHP7Fpq8KPmpMOCvxXrIl40=";
   };
 
   strictDeps = true;
 
   nativeBuildInputs = [
-    bison
     desktop-file-utils
-    flex
-    itstool
     meson
     ninja
     pkg-config
-    python3
-    wrapGAppsHook3
+    vala
+    wrapGAppsHook4
   ];
 
   buildInputs = [
-    brasero
-    clutter-gtk
     colord
     exiv2
+    giflib
     glib
-    gsettings-desktop-schemas
-    gst_all_1.gst-plugins-base
-    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
     gst_all_1.gst-libav
     gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-rs # for gtk4paintablesink
     gst_all_1.gst-plugins-ugly
-    gtk3
+    gtk4
     lcms2
+    libadwaita
     libheif
     libjpeg
     libjxl
+    libportal-gtk4
     libraw
     librsvg
     libtiff
     libwebp
-    libx11
   ];
-
-  postPatch = ''
-    chmod +x gthumb/make-gthumb-h.py
-
-    patchShebangs data/gschemas/make-enums.py \
-      gthumb/make-gthumb-h.py \
-      po/make-potfiles-in.py \
-      gthumb/make-authors-tab.py
-  '';
 
   preFixup = ''
     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
@@ -95,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = gnome.updateScript {
       packageName = "gthumb";
-      versionPolicy = "odd-unstable";
     };
   };
 

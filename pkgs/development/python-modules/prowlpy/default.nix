@@ -1,64 +1,70 @@
 {
   buildPythonPackage,
-  click,
+  cacert,
   fetchFromGitHub,
-  httpx,
   lib,
   loguru,
+  pyreqwest,
   pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
   respx,
-  setuptools,
+  typer,
+  uv-build,
   xmltodict,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "prowlpy";
-  version = "1.1.3";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OMEGARAZER";
     repo = "prowlpy";
-    tag = "v${version}";
-    hash = "sha256-AotlO1CTe1jv9nu9drQWXYi445Pl5c+89/ep3i+vWwA=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-ZJpit2lQxP/bA+XvsK4Chj2H8Fi6NK899iHbvt2r3vk=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.13.0,<0.14.0' uv_build
+  '';
+
+  build-system = [ uv-build ];
 
   dependencies = [
-    httpx
+    pyreqwest
     xmltodict
-  ]
-  ++ httpx.optional-dependencies.http2;
+  ];
 
   optional-dependencies = {
     cli = [
-      click
       loguru
+      typer
     ];
   };
 
   pythonImportsCheck = [ "prowlpy" ];
 
   nativeCheckInputs = [
+    cacert
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
     respx
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   # tests fail without this
   pytestFlags = [ "-v" ];
 
   meta = {
-    changelog = "https://github.com/OMEGARAZER/prowlpy/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/OMEGARAZER/prowlpy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Send push notifications to iPhones using the Prowl API";
     homepage = "https://github.com/OMEGARAZER/prowlpy";
     license = lib.licenses.gpl3Only;
     mainProgram = "prowlpy";
     maintainers = [ lib.maintainers.dotlambda ];
   };
-}
+})

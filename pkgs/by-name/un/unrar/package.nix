@@ -6,12 +6,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "unrar";
-  version = "7.2.5";
+  version = "7.3.3";
 
   src = fetchzip {
     url = "https://www.rarlab.com/rar/unrarsrc-${finalAttrs.version}.tar.gz";
     stripRoot = false;
-    hash = "sha256-UVoxvF3U4TKZ0kQ9+fEMAoZJwAa+e/XDS7JqXoo3GeA=";
+    hash = "sha256-zMux+5fKRBWF24t2U3sPWlefZZeQ4CV+0Tu4HT0WkvE=";
   };
 
   sourceRoot = finalAttrs.src.name;

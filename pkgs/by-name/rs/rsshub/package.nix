@@ -3,8 +3,8 @@
   fetchFromGitHub,
   makeBinaryWrapper,
   nix-update-script,
-  nodejs,
-  pnpm_10,
+  nodejs_26,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   replaceVars,
@@ -12,44 +12,47 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsshub";
-  version = "0-unstable-2026-03-24";
+  version = "2026.12.7-8827.gfddcef3";
 
   src = fetchFromGitHub {
     owner = "DIYgod";
     repo = "RSSHub";
-    rev = "df6b73d8663c0ba4c11bae89a61cf0b87c8c52a5";
-    hash = "sha256-6YasIbThh5S7UH7WFVEdl++96hL3BEmxdp/QAAzIm18=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-CJg2Pyah3PY6bMMC9K2aNQFC6Ej5gkaXb8kWHs5GO9E=";
   };
 
   patches = [
     (replaceVars ./0001-fix-git-hash.patch {
-      GIT_HASH = finalAttrs.src.rev;
+      # Follow upstream tag format: v$(date -u +%Y.%-m.%-d)-${GITHUB_RUN_NUMBER}.g${GITHUB_SHA:0:7}
+      GIT_HASH = lib.last (lib.splitString ".g" finalAttrs.version);
     })
-    ./0002-fix-network-call.patch
   ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 3;
-    hash = "sha256-uzPDx48dWAguQ3PolTWz0HDtnO6qBVlKpJRn+ub7mM0=";
-    pnpm = pnpm_10;
+    fetcherVersion = 5;
+    hash = "sha256-VJVJlgdKWvXey/vIpi0NSBHcFkfj1fF93rDFDPyED08=";
+    pnpm = pnpm_12;
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
-    nodejs
+    nodejs_26
     pnpmConfigHook
-    pnpm_10
+    pnpm_12
   ];
 
   buildPhase = ''
     runHook preBuild
-    # First build route metadata using directoryImport (avoids executing
-    # module-level code that would trigger network requests)
-    BUILD_ROUTES_MODE=1 pnpm run build:routes
-    # Then build the application
     pnpm run build
     runHook postBuild
+  '';
+
+  preInstall = ''
+    CI=true pnpm prune --prod --ignore-scripts
+    # Clean up broken symlinks left behind by `pnpm prune`
+    # https://github.com/pnpm/pnpm/issues/3645
+    find node_modules -xtype l -delete
   '';
 
   installPhase = ''
@@ -61,13 +64,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preFixup = ''
-    makeWrapper ${lib.getExe nodejs} $out/bin/rsshub \
+    makeWrapper ${lib.getExe nodejs_26} $out/bin/rsshub \
       --set "NODE_ENV" "production" \
       --set "NO_LOGFILES" "true" \
       --add-flags "$out/lib/rsshub/dist/index.mjs"
   '';
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "RSS feed generator";
@@ -81,7 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://docs.rsshub.app";
     license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ xinyangli ];
+    maintainers = with lib.maintainers; [
+      xinyangli
+      davinci42
+    ];
     mainProgram = "rsshub";
     platforms = lib.platforms.all;
   };

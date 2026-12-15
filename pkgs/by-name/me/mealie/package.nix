@@ -1,39 +1,96 @@
 {
   lib,
-  pkgs,
-  callPackage,
   fetchFromGitHub,
   makeWrapper,
   nixosTests,
-  python3Packages,
+  python3,
   nltk-data,
-  writeShellScript,
   nix-update-script,
+
+  # frontend
+  pnpm_12,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  dart-sass,
+  nodejs,
+  stdenv,
+  writableTmpDirAsHomeHook,
 }:
 
 let
-  version = "3.12.0";
+  pnpm = pnpm_12;
+
+  version = "3.33.0";
   src = fetchFromGitHub {
     owner = "mealie-recipes";
     repo = "mealie";
     tag = "v${version}";
-    hash = "sha256-HjXEoLrjmf4ZfBm6/7f5SJzH7nHSKiMOOMRVrYW0vKY=";
+    hash = "sha256-lCBhOu0Dhun9O2ttdX+z0OclGFlqdmIkJCE8bUFZcDk=";
   };
 
-  frontend = callPackage (import ./mealie-frontend.nix src version) { };
+  frontend = stdenv.mkDerivation (finalAttrs: {
+    name = "mealie-frontend";
+    inherit version src;
+    sourceRoot = "${finalAttrs.src.name}/frontend";
 
-  pythonpkgs = python3Packages;
-  python = pythonpkgs.python;
-  pyhumps38 = python3Packages.pyhumps.overrideAttrs (oldAttrs: {
-    src = pkgs.fetchFromGitHub {
-      owner = "nficano";
-      repo = "humps";
-      tag = "v3.8.0";
-      hash = "sha256-ElL/LY2V2Z3efdV5FnDy9dSoBltULrzxsjaOx+7W9Oo=";
+    __structuredAttrs = true;
+
+    nativeBuildInputs = [
+      nodejs
+      pnpm
+      pnpmConfigHook
+      writableTmpDirAsHomeHook
+      dart-sass
+    ];
+
+    pnpmDeps = fetchPnpmDeps {
+      pname = "mealie-frontend";
+      inherit pnpm;
+      inherit (finalAttrs) version src;
+      sourceRoot = "${finalAttrs.src.name}/frontend";
+      fetcherVersion = 5;
+      hash = "sha256-GMmqBccGFvHU5R5DR8N4HXputG1oQLsQzULrT/uRoak=";
+    };
+
+    env = {
+      NUXT_TELEMETRY_DISABLED = 1;
+    };
+
+    preConfigure = ''
+      sed -i 's+"@nuxt/fonts",+// NUXT FONTS DISABLED+g' nuxt.config.ts
+    '';
+
+    buildPhase = ''
+      runHook preBuild
+
+      substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+        --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
+
+      pnpm generate
+
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
+      mv .output/public $out
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "Frontend for Mealie";
+      license = lib.licenses.agpl3Only;
+      maintainers = with lib.maintainers; [
+        litchipi
+        esch
+      ];
     };
   });
+
+  python = python3;
+  pythonpkgs = python.pkgs;
 in
-pythonpkgs.buildPythonApplication rec {
+pythonpkgs.buildPythonApplication (finalAttrs: {
   pname = "mealie";
   inherit version src;
   pyproject = true;
@@ -42,42 +99,44 @@ pythonpkgs.buildPythonApplication rec {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  dontWrapPythonPrograms = true;
-
   pythonRelaxDeps = true;
 
   dependencies =
     with pythonpkgs;
     [
-      aiofiles
       alembic
-      aniso8601
-      appdirs
       apprise
       authlib
       bcrypt
       beautifulsoup4
       extruct
       fastapi
-      freezegun
+      fpdf2
       html2text
       httpx
+      httpx-curl-cffi
       ingredient-parser-nlp
       isodate
       itsdangerous
       jinja2
       lxml
+      meteorjson
+      meteorjson-orjson
+      odfpy
       openai
       orjson
       paho-mqtt
       pillow
       pillow-heif
+      pint
       psycopg2 # pgsql optional-dependencies
       pydantic
       pydantic-settings
-      pyhumps38
+      pyhumps
       pyjwt
+      pypdf
       python-dateutil
+      python-docx
       python-dotenv
       python-ldap
       python-multipart
@@ -87,10 +146,12 @@ pythonpkgs.buildPythonApplication rec {
       recipe-scrapers
       requests
       sqlalchemy
+      striprtf
       text-unidecode
       typing-extensions
       tzdata
       uvicorn
+      yt-dlp
     ]
     ++ uvicorn.optional-dependencies.standard;
 
@@ -98,37 +159,23 @@ pythonpkgs.buildPythonApplication rec {
     rm -rf dev # Do not need dev scripts & code
 
     substituteInPlace pyproject.toml \
-     --replace-fail '"setuptools==82.0.0"' '"setuptools"'
+     --replace-fail '"setuptools==84.2.1"' '"setuptools"'
 
     substituteInPlace mealie/__init__.py \
       --replace-fail '__version__ = ' '__version__ = "v${version}" #'
   '';
 
-  postInstall =
-    let
-      start_script = writeShellScript "start-mealie" ''
-        ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
-      '';
-      init_db = writeShellScript "init-mealie-db" ''
-        ${python.interpreter} $OUT/${python.sitePackages}/mealie/db/init_db.py
-      '';
-    in
-    ''
-      mkdir -p $out/bin $out/libexec
-      rm -f $out/bin/*
-
-      makeWrapper ${start_script} $out/bin/mealie \
-        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
-        --set STATIC_FILES "${frontend}"
-
-      makeWrapper ${init_db} $out/libexec/init_db \
-        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
-        --set OUT "$out"
-    '';
+  makeWrapperArgs = [
+    "--set"
+    "STATIC_FILES"
+    finalAttrs.passthru.frontend
+  ];
 
   nativeCheckInputs = with pythonpkgs; [
-    pytestCheckHook
+    freezegun
+    httpx2
     pytest-asyncio
+    pytestCheckHook
   ];
 
   # Needed for tests
@@ -136,13 +183,19 @@ pythonpkgs.buildPythonApplication rec {
     export NLTK_DATA=${nltk-data.averaged-perceptron-tagger-eng}
   '';
 
-  disabledTests = [
-    # pydantic_core._pydantic_core.ValidationError: 1 validation error
-    "test_pg_connection_url_encode_password"
+  disabledTestPaths = [
+    # requires unpackaged `pydantic2ts`
+    "tests/unit_tests/test_code_generation.py"
   ];
 
   passthru = {
-    updateScript = nix-update-script { };
+    inherit frontend;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "-s"
+        "frontend"
+      ];
+    };
     tests = {
       inherit (nixosTests) mealie;
     };
@@ -166,4 +219,4 @@ pythonpkgs.buildPythonApplication rec {
     ];
     mainProgram = "mealie";
   };
-}
+})

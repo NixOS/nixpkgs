@@ -16,6 +16,7 @@
   libxcrypt,
   cyrus_sasl,
   autoreconfHook,
+  testers,
 }:
 
 assert sslSupport -> openssl != null;
@@ -24,17 +25,15 @@ assert ldapSupport -> openldap != null;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "apr-util";
-  version = "1.6.3";
+  version = "1.6.5";
 
   src = fetchurl {
     url = "mirror://apache/apr/apr-util-${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-pBB243EHRjJsOUUEKZStmk/KwM4Cd92P6gdv7DyXcrU=";
+    hash = "sha256-lt4d1vagR20tLnlkkm2MHdw7sOIQ4bGBLTulpFSjkuI=";
   };
 
   patches = [
     ./fix-libxcrypt-build.patch
-    # Fix incorrect Berkeley DB detection with newer versions of clang due to implicit `int` on main errors.
-    ./clang-bdb.patch
   ]
   ++ lib.optional stdenv.hostPlatform.isFreeBSD ./include-static-dependencies.patch;
 
@@ -50,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     autoreconfHook
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--with-apr=${apr.dev}"
@@ -77,9 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Always replacing the link flag with a generic link flag seems to help though, so let's do that for now.
     lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
       substituteInPlace Makefile \
-        --replace "-ldb-6.9" "-ldb"
+        --replace-fail "-ldb-6.9" "-ldb"
       substituteInPlace apu-1-config \
-        --replace "-ldb-6.9" "-ldb"
+        --replace-fail "-ldb-6.9" "-ldb"
     '';
 
   propagatedBuildInputs = [
@@ -96,9 +97,9 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     for f in $out/lib/*.la $out/lib/apr-util-1/*.la $dev/bin/apu-1-config; do
       substituteInPlace $f \
-        --replace "${expat.dev}/lib" "${expat.out}/lib" \
-        --replace "${db.dev}/lib" "${db.out}/lib" \
-        --replace "${openssl.dev}/lib" "${lib.getLib openssl}/lib"
+        --replace-fail "${expat.dev}/lib" "${expat.out}/lib" \
+        --replace-fail "${db.dev}/lib" "${db.out}/lib" \
+        --replace-fail "${openssl.dev}/lib" "${lib.getLib openssl}/lib"
     done
 
     # Give apr1 access to sed for runtime invocations.
@@ -109,7 +110,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit sslSupport bdbSupport ldapSupport;
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://apr.apache.org/";
@@ -118,5 +122,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = lib.platforms.unix;
     license = lib.licenses.asl20;
+    pkgConfigModules = [ "apr-util-1" ];
   };
 })

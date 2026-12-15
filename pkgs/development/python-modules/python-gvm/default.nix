@@ -2,38 +2,37 @@
   lib,
   stdenv,
   buildPythonPackage,
-  defusedxml,
   fetchFromGitHub,
+  hatchling,
+  httpx,
   lxml,
   paramiko,
-  poetry-core,
   pontos,
   pytestCheckHook,
-  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-gvm";
-  version = "26.10.1";
+  version = "27.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "python-gvm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eGpu4OIhWB41eYOZjST2TNYpRTO8sdTQvRJIcEgSQTc=";
+    hash = "sha256-mv53dudLa9yAIQ452xqyjpo4Mql+zppLTzVMM/oEXQo=";
   };
-
-  build-system = [ poetry-core ];
 
   pythonRelaxDeps = [ "defusedxml" ];
 
+  build-system = [ hatchling ];
+
   dependencies = [
-    defusedxml
+    httpx
     lxml
     paramiko
-    typing-extensions
-  ];
+  ]
+  ++ httpx.optional-dependencies.http2;
 
   nativeCheckInputs = [
     pontos

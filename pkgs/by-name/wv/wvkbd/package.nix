@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wvkbd";
-  version = "0.19.4";
+  version = "0.21.1";
 
   src = fetchFromGitHub {
     owner = "jjsullivan5196";
     repo = "wvkbd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aQA5xY3jDSLsANxNX3mGu+LElyOn6lPjxEaqS1v2JaI=";
+    hash = "sha256-eQ5jZoQHESjLx2gyWktYnvgMgqBT8kM3XvtGBRDy0P8=";
   };
 
   nativeBuildInputs = [

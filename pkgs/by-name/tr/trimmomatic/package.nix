@@ -1,39 +1,43 @@
 {
   lib,
   fetchFromGitHub,
-  jre_minimal,
+  jdk25,
+  jre25_minimal,
   makeWrapper,
   stripJavaArchivesHook,
   maven,
+  git,
   nix-update-script,
 }:
 
-maven.buildMavenPackage rec {
+maven.buildMavenPackage (finalAttrs: {
   pname = "trimmomatic";
-  version = "0.40";
+  version = "0.42";
 
   src = fetchFromGitHub {
     owner = "usadellab";
     repo = "Trimmomatic";
-    rev = "v${version}";
-    hash = "sha256-pLUjSVePN++G2XZrdKEdobgBO+UD0PZ9wlhSUlZ7na8=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-rzJbW+v1aqhUbRCqtS1f3lvzKaL2pRdjuBNovrCRcJ8=";
   };
 
-  mvnHash = "sha256-1XnVdud8nI2SuEPXnwEmbudM+QAeoSVTn0UZ8PKJH44=";
+  mvnHash = "sha256-GRH0bBxZd3ks3ccfUV+TcNZo3tkPeKFTY15I4dqBqow=";
+  mvnJdk = jdk25;
 
   nativeBuildInputs = [
     makeWrapper
     stripJavaArchivesHook
+    git
   ];
 
   installPhase = ''
     runHook preInstall
 
-    install -Dm644 target/trimmomatic-${version}.jar -t $out/share/trimmomatic
+    install -Dm644 target/trimmomatic-${finalAttrs.version}.jar -t $out/share/trimmomatic
     cp -r adapters $out/share/trimmomatic
 
-    makeWrapper ${lib.getBin jre_minimal}/bin/java $out/bin/trimmomatic \
-        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${version}.jar"
+    makeWrapper ${lib.getBin jre25_minimal}/bin/java $out/bin/trimmomatic \
+        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${finalAttrs.version}.jar"
 
     runHook postInstall
   '';
@@ -43,7 +47,7 @@ maven.buildMavenPackage rec {
   };
 
   meta = {
-    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${version}";
+    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${finalAttrs.version}";
     description = "Flexible read trimming tool for Illumina NGS data";
     longDescription = ''
       Trimmomatic performs a variety of useful trimming tasks for illumina
@@ -61,4 +65,4 @@ maven.buildMavenPackage rec {
     mainProgram = "trimmomatic";
     maintainers = [ lib.maintainers.kupac ];
   };
-}
+})

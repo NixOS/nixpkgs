@@ -12,14 +12,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bird";
-  version = "3.2.0";
+  version = "3.4.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitLab {
     domain = "gitlab.nic.cz";
     owner = "labs";
     repo = "bird";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-J+I+FJvPOOnjif2jy0ko+BuEcXd3kFjmlDtQpHL2cNc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-CRM8bZ+S9Q3LyQFWFE7zvIjn/hZM39Ka1svV92J+AIY=";
   };
 
   nativeBuildInputs = [
@@ -43,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--runstatedir=/run/bird"
   ];
 
+  enableParallelBuilding = true;
+
+  doCheck = true;
+
   passthru.tests = nixosTests.bird3;
 
   meta = {
@@ -50,7 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "BIRD Internet Routing Daemon";
     homepage = "https://bird.nic.cz/";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ herbetom ];
+    maintainers = with lib.maintainers; [
+      herbetom
+      stepbrobd
+    ];
     platforms = lib.platforms.linux;
   };
 })

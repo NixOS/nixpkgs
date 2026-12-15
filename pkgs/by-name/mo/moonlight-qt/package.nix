@@ -2,12 +2,12 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchpatch,
   qt6,
   pkg-config,
   vulkan-headers,
   SDL2,
   SDL2_ttf,
+  sdl3,
   ffmpeg,
   libopus,
   libplacebo,
@@ -19,27 +19,35 @@
   libxkbcommon,
   wayland,
   libdrm,
+  apple-sdk_15,
   nix-update-script,
 }:
 
+let
+  # matches upstream, so capturing the keyboard also captures system shortcuts
+  SDL2' =
+    if stdenv.hostPlatform.isDarwin then
+      SDL2.override { sdl3 = sdl3.override { extraDefines.SDL_MAC_NO_SANDBOX = "1"; }; }
+    else
+      SDL2;
+  SDL2_ttf' = SDL2_ttf.override { SDL2 = SDL2'; };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight-qt";
-  version = "6.1.0";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "moonlight-stream";
     repo = "moonlight-qt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rWVNpfRDLrWsqELPFquA6rW6/AfWV+6DNLUCPqIhle0=";
+    hash = "sha256-s6b3L51jCNuYJS0dvx2tkNvzNzrsSzzdSfTgM+IR1kg=";
     fetchSubmodules = true;
   };
 
-  patches = [
-    # Fix build for Xcode < 14
-    (fetchpatch {
-      url = "https://github.com/moonlight-stream/moonlight-qt/commit/76deafbd7bf868562d69061e7d6abf2612a2c7ad.patch";
-      hash = "sha256-+rXdexZQpOP6yS+oTmvYVxasWxOX16uU1udN75zNX3w=";
-    })
+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+    # nixpkgs' ffmpeg on darwin is built without Vulkan, so it lacks
+    # av_vk_get_optional_device_extensions(). Use the static extension list.
+    ./darwin-no-ffmpeg-vulkan.patch
   ];
 
   nativeBuildInputs = [
@@ -50,8 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    SDL2
-    SDL2_ttf
+    SDL2'
+    SDL2_ttf'
     ffmpeg
     libopus
     libplacebo
@@ -68,6 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtwayland
     wayland
     libdrm
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # The Metal renderer needs FP16 simd support, which is only in the macOS 15+ SDK.
+    apple-sdk_15
   ];
 
   qmakeFlags = [ "CONFIG+=disable-prebuilts" ];

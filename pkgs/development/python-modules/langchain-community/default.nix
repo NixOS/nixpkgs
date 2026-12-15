@@ -5,11 +5,10 @@
   pythonAtLeast,
 
   # build-system
-  pdm-backend,
+  hatchling,
 
   # dependencies
   aiohttp,
-  dataclasses-json,
   httpx-sse,
   langchain-classic,
   langchain-core,
@@ -23,11 +22,9 @@
 
   # tests
   blockbuster,
-  duckdb,
-  duckdb-engine,
-  httpx,
   langchain-tests,
   lark,
+  mypy-extensions,
   pandas,
   pytest-asyncio,
   pytest-mock,
@@ -41,30 +38,30 @@
   gitUpdater,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "langchain-community";
-  version = "0.4.1";
+  version = "0.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain-community";
-    tag = "libs/community/v${version}";
-    hash = "sha256-N92YDmej2shQQlktr0veFOKyGFWemFj0hdJIYu1rYSc=";
+    tag = "libs/community/v${finalAttrs.version}";
+    hash = "sha256-I9xULsg+tlXM3Brh6Xa5xvFENx8zn4FRZ1/evNEh8UY=";
   };
 
-  sourceRoot = "${src.name}/libs/community";
+  sourceRoot = "${finalAttrs.src.name}/libs/community";
 
-  build-system = [ pdm-backend ];
+  build-system = [ hatchling ];
 
   # Only needed for mixed python 3.12/3.13 builds
   pythonRelaxDeps = [
+    "langchain-core"
     "numpy"
   ];
 
   dependencies = [
     aiohttp
-    dataclasses-json
     httpx-sse
     langchain-classic
     langchain-core
@@ -81,11 +78,9 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     blockbuster
-    duckdb
-    duckdb-engine
-    httpx
     langchain-tests
     lark
+    mypy-extensions
     pandas
     pytest-asyncio
     pytest-mock
@@ -129,16 +124,17 @@ buildPythonPackage rec {
 
   passthru.updateScript = gitUpdater {
     rev-prefix = "libs/community/v";
+    ignoredVersions = "a|b|dev|rc";
   };
 
   meta = {
     description = "Community contributed LangChain integrations";
     homepage = "https://github.com/langchain-ai/langchain-community";
-    changelog = "https://github.com/langchain-ai/langchain-community/releases/tag/${src.tag}";
+    changelog = "https://github.com/langchain-ai/langchain-community/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       natsukium
       sarahec
     ];
   };
-}
+})

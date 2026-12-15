@@ -11,7 +11,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kontainer";
-  version = "1.4.1";
+  version = "1.7.0";
 
   strictDeps = true;
 
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "DenysMb";
     repo = "Kontainer";
     tag = finalAttrs.version;
-    hash = "sha256-15H4fTZ4Tja+nt0iKtFuULj/4g/0UK+W79R4kH7BFcs=";
+    hash = "sha256-a4yrlg60ezhiMyyYFYwrLxgNHDPz6hBt6do0IMW/5QA=";
   };
 
   nativeBuildInputs = [
@@ -46,7 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
     kio
   ]);
 
-  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ distrobox ]}" ];
+  qtWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ distrobox ])
+  ];
 
   passthru.updateScript = nix-update-script { };
 

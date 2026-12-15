@@ -9,15 +9,18 @@
   lib,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "librepods";
-  version = "0.1.0-unstable-2025-12-07";
+  version = "1.0.4";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
-    owner = "kavishdevar";
+    owner = "librepods-org";
     repo = "librepods";
-    rev = "0e1f784737122913c21b429810d059aadfb4479e";
-    hash = "sha256-nXEMIyQWEDMjyKGPAleqqSttznNmrdSHKT4Kr2tLHBY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-R84mSviNoDAh5uQhUKBnsOf850E8fCHvDlWKWCBtZF4=";
   };
 
   sourceRoot = "source/linux";
@@ -38,9 +41,14 @@ stdenv.mkDerivation {
   ];
 
   meta = {
-    homepage = "https://github.com/kavishdevar/librepods";
+    homepage = "https://github.com/librepods-org/librepods";
     description = "AirPods liberated from Apple's ecosystem";
+    changelog = "https://github.com/librepods-org/librepods/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3;
-    maintainers = [ lib.maintainers.thefossguy ];
+    mainProgram = "librepods";
+    maintainers = with lib.maintainers; [
+      thefossguy
+      Cameo007
+    ];
   };
-}
+})

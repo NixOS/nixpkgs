@@ -31,7 +31,7 @@ buildPythonPackage {
   doCheck = false;
 
   meta = {
-    description = "Phonemization libary used by Piper text to speech system";
+    description = "Phonemization library used by Piper text to speech system";
     inherit (piper-phonemize-native.meta) homepage license maintainers;
   };
 }

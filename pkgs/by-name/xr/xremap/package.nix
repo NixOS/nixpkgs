@@ -5,11 +5,16 @@
   pkg-config,
   xremap,
 
-  withVariant ? "wlroots",
+  withVariant ? "full",
 }:
 let
   variants = {
+    full = {
+      features = [ "full" ];
+      descriptionSuffix = "full variant";
+    };
     x11 = {
+      suffix = "-x11";
       features = [ "x11" ];
       descriptionSuffix = "X11";
     };
@@ -43,8 +48,13 @@ let
       features = [ "cosmic" ];
       descriptionSuffix = "Cosmic";
     };
+    pantheon = {
+      suffix = "-pantheon";
+      features = [ "pantheon" ];
+      descriptionSuffix = "Pantheon";
+    };
     socket = {
-      suffix = "";
+      suffix = "-socket";
       features = [ "socket" ];
       descriptionSuffix = "Socket client";
     };
@@ -58,13 +68,13 @@ assert (
 );
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xremap${variant.suffix or ""}";
-  version = "0.14.18";
+  version = "0.15.20";
 
   src = fetchFromGitHub {
     owner = "xremap";
     repo = "xremap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bn5Qq3pcrxTKUBfMkoK1xtLl4c4tHafe74REMQS+cz8=";
+    hash = "sha256-ZrHoxnm5R2dtxvIGlG49PW+pKlY5/dcVPcKfpratvGE=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -72,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildNoDefaultFeatures = true;
   buildFeatures = variant.features;
 
-  cargoHash = "sha256-MJ41A8hUurevmy9MX1qB32T8J4KaZO/gDA96CmTuIBU=";
+  cargoHash = "sha256-p8EMQ98uqzTVHYkMr5Zt7QzQP+aUzk7UeUhcOHFB6tM=";
 
   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
 

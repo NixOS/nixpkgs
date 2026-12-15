@@ -1,8 +1,9 @@
 {
-  x86_64-linux = "/nix/store/mxn3vxpvk2b42kgd08aw4bn27qhf434w-nix-2.31.3";
-  i686-linux = "/nix/store/b7d35ifww9683l74ydkb0qhrq6lqcisi-nix-2.31.3";
-  aarch64-linux = "/nix/store/ysz7dwmy4zd1zm3wzx5dh9g999xv7pbm-nix-2.31.3";
-  riscv64-linux = "/nix/store/avfv2lqbnphj2ap8y5ihg1l0sqhpjll7-nix-riscv64-unknown-linux-gnu-2.31.3";
-  x86_64-darwin = "/nix/store/s8lcl6nrd5ia7nr4zx9mg720i9f8qm37-nix-2.31.3";
-  aarch64-darwin = "/nix/store/vfjzbcl3kf9jjwh0g2x03cvz2x5hg8py-nix-2.31.3";
+  x86_64-linux = "/nix/store/wffw9p7v3h90fqqyvpy90vqzqwzsgi5x-nix-2.35.6";
+  i686-linux = "/nix/store/hdpf7a8nr5my4p7d19z5yjjjcgd8qbkg-nix-2.35.6";
+  aarch64-linux = "/nix/store/zx0m0733dkxas09bpcvcs020xbyd9z7i-nix-2.35.6";
+  riscv64-linux = "/nix/store/83z4az5q24kybjmhdvwcphbxrwnhi5qg-nix-riscv64-unknown-linux-gnu-2.35.6";
+  x86_64-darwin = "/nix/store/xw5rldifhwn28grh2ypqkxrhgxmyc2if-nix-2.35.6";
+  aarch64-darwin = "/nix/store/srl3pskvch04bpzv9gv6m4ga767knvf2-nix-2.35.6";
+  x86_64-freebsd = "/nix/store/44h22crc6pkpxf2i6g7n0pamvcffkc2n-nix-x86_64-unknown-freebsd-2.35.6";
 }

@@ -1,12 +1,12 @@
 {
   lib,
   stdenv,
-  nodejs-slim_22,
+  nodejs-slim_24,
   bundlerEnv,
   nixosTests,
   yarn-berry_4,
   callPackage,
-  ruby_3_3,
+  ruby_4_0,
   writeShellScript,
   brotli,
   python3,
@@ -22,13 +22,16 @@
   yarnMissingHashes ? srcOverride.yarnMissingHashes,
 }:
 let
-  nodejs-slim = nodejs-slim_22;
-  ruby = ruby_3_3;
+  nodejs-slim = nodejs-slim_24;
+  ruby = ruby_4_0;
   yarn-berry = yarn-berry_4.override { nodejs = nodejs-slim; };
 in
 
 stdenv.mkDerivation rec {
   inherit pname version;
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = srcOverride;
 
@@ -36,6 +39,7 @@ stdenv.mkDerivation rec {
     name = "${pname}-gems-${version}";
     inherit version gemset ruby;
     gemdir = src;
+    extraConfigPaths = [ "${src}/.ruby-version" ];
   };
 
   mastodonModules = stdenv.mkDerivation (finalAttrs: {
@@ -90,7 +94,6 @@ stdenv.mkDerivation rec {
         -exec brotli --best --keep {} ';'
       find public/packs -type f -regextype posix-extended -iregex '.*\.(css|js|json|svg)' \
         -exec brotli --best --keep {} ';'
-      gzip --best --keep public/packs/sw.js
 
       runHook postBuild
     '';
@@ -191,7 +194,6 @@ stdenv.mkDerivation rec {
       happy-river
       erictapen
       izorkin
-      ghuntley
     ];
   };
 }

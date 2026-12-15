@@ -7,13 +7,13 @@
 
 buildPythonPackage rec {
   pname = "types-mock";
-  version = "5.2.0.20250924";
+  version = "5.2.0.20261122";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_mock";
     inherit version;
-    hash = "sha256-lTGXVDtBg/ADY+jmJvbHq+oaP3pN1p0Zmt23CwG2uzU=";
+    hash = "sha256-wgpRwUMYFES19BXQZI3od04KsKwhfELcnPTGym8RMz0=";
   };
 
   build-system = [ setuptools ];

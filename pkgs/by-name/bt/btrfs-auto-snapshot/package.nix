@@ -14,14 +14,14 @@
 }:
 assert syslogSupport -> util-linux != null;
 stdenv.mkDerivation rec {
-  version = "2.0.4";
+  version = "2.1.2";
   pname = "btrfs-auto-snapshot";
 
   src = fetchFromGitHub {
     owner = "hunleyd";
     repo = "btrfs-auto-snapshot";
     rev = "v${version}";
-    hash = "sha256-QpuwkGaYAkpu5hYyb360Mr5tHsZc2LzMlKtpS8CyyhI=";
+    hash = "sha256-+BWQz19pmbqminHbz4Cu/q6/bsgQSsxJyFVCZq1gZyw=";
   };
 
   dontBuild = true;

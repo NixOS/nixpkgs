@@ -2,6 +2,7 @@
   bash,
   coreutils,
   fetchFromGitHub,
+  fetchpatch2,
   ghostscript,
   locale,
   zenity,
@@ -10,16 +11,26 @@
   resholve,
 }:
 
-resholve.mkDerivation {
+resholve.mkDerivation (finalAttrs: {
   pname = "pdfmm";
-  version = "unstable-2019-01-24";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "jpfleury";
     repo = "pdfmm";
-    rev = "45ee7796659d23bb030bf06647f1af85e1d2b52d";
-    hash = "sha256-TOISD/2g7MwnLrtpMnfr2Ln0IiwlJVNavWl4eh/uwN0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-DX/czFumKN8flrYMf1wXZRFj09rDBJtzQkHZSglghUY=";
   };
+
+  patches = [
+    (fetchpatch2 {
+      name = "fix-empty-args.patch";
+      url = "https://github.com/jpfleury/pdfmm/commit/31936e4c689ba1e10e0881f1c89bd9b201dfcf04.patch?full_index=1";
+      hash = "sha256-iXEbn70X8Q7LDLeMbRAXSG3PlWSQhZS58ozDfsw0WLQ=";
+    })
+    # brazilian portuguese translation, not yet merged upstream: https://github.com/jpfleury/pdfmm/pull/6
+    ./pt-br.patch
+  ];
 
   dontBuild = true;
 
@@ -53,8 +64,8 @@ resholve.mkDerivation {
     description = "Graphical assistant to reduce the size of a PDF file";
     homepage = "https://github.com/jpfleury/pdfmm";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kaikundrat ];
     mainProgram = "pdfmm";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

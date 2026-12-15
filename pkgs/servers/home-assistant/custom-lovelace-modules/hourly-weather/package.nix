@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "hourly-weather";
-  version = "6.8.0";
+  version = "7.3.0";
 
   src = fetchFromGitHub {
     owner = "decompil3d";
     repo = "lovelace-hourly-weather";
     rev = version;
-    hash = "sha256-vpV4BQVSaHm06fjSMzsN2IGeaK9ygV3/E0QvCko0Drc=";
+    hash = "sha256-hbaseZw/izOOR2LFd11LuqLfIBO2EhX4ZR/pclLt5yo=";
   };
 
-  npmDepsHash = "sha256-J089Schvtdv1xJTY0XAwe2QU/SeM/yoWplKq799xFMg=";
+  npmDepsHash = "sha256-yp86SSQl5/fuR1XAJCqdulP5+JyARjEi7E4olAzNa50=";
 
   env.CYPRESS_INSTALL_BINARY = "0";
 

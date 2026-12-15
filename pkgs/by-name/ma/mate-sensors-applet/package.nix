@@ -35,16 +35,18 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
     itstool
+    libxml2 # xmllint
+    libxslt # xsltproc
   ];
 
   buildInputs = [
     gtk3
-    libxml2
-    libxslt
     libatasmart
     libnotify
     lm_sensors
@@ -57,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-sensors-applet";
+    url = "https://github.com/mate-desktop/mate-sensors-applet";
     odd-unstable = true;
     rev-prefix = "v";
   };
@@ -65,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://github.com/mate-desktop/mate-sensors-applet";
     description = "MATE panel applet for hardware sensors";
-    license = with lib.licenses; [ gpl2Plus ];
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     teams = [ lib.teams.mate ];
   };

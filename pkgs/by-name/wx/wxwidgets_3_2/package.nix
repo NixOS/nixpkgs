@@ -47,14 +47,17 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "wxwidgets";
-  version = "3.2.9";
+  version = "3.2.12";
 
   src = fetchFromGitHub {
     owner = "wxWidgets";
     repo = "wxWidgets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mYMUW3FnFkKHDQXb/k9UosSiWCPW7OQn+/orwq4Q95k=";
+    hash = "sha256-vBxFhzM0ZYV8KIEahhLVdOIRTohj9itG8iyLDAn6/NU=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -137,6 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     inherit compat28 compat30 unicode;
   };
+
+  # wx-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/lib/wx/config
+  '';
 
   meta = {
     homepage = "https://www.wxwidgets.org/";

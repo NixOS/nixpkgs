@@ -34,17 +34,20 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "jr3LdLYH6Ggza6moFGze+Pl7zlNcKwyzv2UMWPce7iE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
+    dbus-glib # dbus-binding-tool
+    itstool
     libtool
+    libxml2 # xmllint
     wrapGAppsHook3
   ];
 
   buildInputs = [
     glib
-    itstool
-    libxml2
     libcanberra-gtk3
     gtk3
     libsecret
@@ -56,12 +59,21 @@ stdenv.mkDerivation (finalAttrs: {
     mate-panel
   ];
 
-  configureFlags = [ "--enable-applets" ];
+  configureFlags = [
+    "--enable-applets"
+    "--sbindir=$(out)/bin"
+  ];
+
+  postPatch = ''
+    # Fixes polkit popup after `nixos-rebuild switch`.
+    substituteInPlace src/gpm-brightness.c \
+      --replace-fail 'SBINDIR "/mate-power-backlight-helper' '"/run/current-system/sw/bin/mate-power-backlight-helper'
+  '';
 
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-power-manager";
+    url = "https://github.com/mate-desktop/mate-power-manager";
     odd-unstable = true;
     rev-prefix = "v";
   };

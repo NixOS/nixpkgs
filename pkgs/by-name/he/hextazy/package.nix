@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hextazy";
-  version = "0.8.5";
+  version = "0.8.7";
 
   src = fetchFromGitHub {
     owner = "0xfalafel";
     repo = "hextazy";
     tag = finalAttrs.version;
-    hash = "sha256-Q7gTupoyxioxMibiqhhgnvy38EgnAw+ceSuXzElyga8=";
+    hash = "sha256-nNbtUCO4i8DkDhcu6mHrreEick4udM+64vsm0qVjK40=";
   };
 
-  cargoHash = "sha256-MzshiOBMi5eJiRogfwygybQc6MEW58ZMpKAinmpBp1E=";
+  cargoHash = "sha256-VwFlr9NqG7RzMB0jN2dtIG3VSGQbZ+ZwR5KJZlxJyTk=";
 
   meta = {
     description = "TUI hexeditor in Rust with colored bytes";

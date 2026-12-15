@@ -1,33 +1,34 @@
 {
   lib,
-  aiohttp,
-  orjson,
-  faust-cchardet,
   aiodns,
+  aiohttp,
   brotli,
   buildPythonPackage,
+  faust-cchardet,
   fetchFromGitHub,
+  orjson,
+  pyprojectVersionPatchHook,
+  pytest-asyncio,
+  pytest-cov-stub,
+  pytestCheckHook,
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "aiosonos";
-  version = "0.1.9";
+  version = "0.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "aiosonos";
-    tag = version;
-    hash = "sha256-15zGeYspuWR5w1yGHXfXhmUeV4p+/jhXrnkZ98XW/LI=";
+    tag = finalAttrs.version;
+    hash = "sha256-4gF0Q4736h6K2yHFxkZwKLV63zqb7xIjjxYFCpc4+4Y=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-  '';
-
   build-system = [ setuptools ];
+
+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   dependencies = [
     aiohttp
@@ -37,7 +38,11 @@ buildPythonPackage rec {
     brotli
   ];
 
-  doCheck = false; # no tests
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytest-cov-stub
+    pytestCheckHook
+  ];
 
   pythonImportsCheck = [
     "aiosonos"
@@ -45,10 +50,10 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    description = "Async python library to communicate with Sonos devices ";
+    description = "Async python library to communicate with Sonos devices";
     homepage = "https://github.com/music-assistant/aiosonos";
-    changelog = "https://github.com/music-assistant/aiosonos/releases/tag/${version}";
-    license = [ lib.licenses.asl20 ];
+    changelog = "https://github.com/music-assistant/aiosonos/releases/tag/${finalAttrs.src.tag}";
+    license = lib.licenses.asl20;
     maintainers = [ lib.maintainers.autrimpo ];
   };
-}
+})

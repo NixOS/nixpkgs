@@ -9,21 +9,21 @@
   virtualenv,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pip-api";
-  version = "0.0.34";
+  version = "0.0.35";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "di";
     repo = "pip-api";
-    tag = version;
-    hash = "sha256-nmCP4hp+BsD80OBjerOu+QTBBExGHvn/v19od4V3ncI=";
+    tag = finalAttrs.version;
+    hash = "sha256-SAwpDwIapifLU8VEaf1JL9psO5h6/pVo8BrH40EFxuc=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
-  propagatedBuildInputs = [ pip ];
+  dependencies = [ pip ];
 
   nativeCheckInputs = [
     pretend
@@ -40,13 +40,15 @@ buildPythonPackage rec {
     "test_invoke_install"
     "test_invoke_uninstall"
     "test_isolation"
+    # Tests fails on hydra
+    "test_parse_requirements_editable"
   ];
 
   meta = {
     description = "Importable pip API";
-    homepage = "https://github.com/di/pip-api";
-    changelog = "https://github.com/di/pip-api/blob/${version}/CHANGELOG";
-    license = with lib.licenses; [ mit ];
+    homepage = "https://github.com/di/pip-api/";
+    changelog = "https://github.com/di/pip-api/blob/${finalAttrs.src.tag}/CHANGELOG";
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

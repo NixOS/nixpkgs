@@ -6,6 +6,7 @@
   curl,
   doxygen,
   fetchFromGitHub,
+  file,
   git,
   glib,
   gnutls,
@@ -31,14 +32,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvas-scanner";
-  version = "23.28.0";
+  version = "23.53.1";
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "openvas-scanner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ggmex/BmAVgdE1JNM3kybEmr/uKqrIl8JdSoBnsg+40=";
+    hash = "sha256-Xt0TLniNcYJQSBzoD/MK1r2zEaY39cesB6JSYgPf2R4=";
   };
+
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=sign-compare";
 
   nativeBuildInputs = [
     cmake
@@ -51,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     bison
     curl
+    file
     glib
     gnutls
     gpgme

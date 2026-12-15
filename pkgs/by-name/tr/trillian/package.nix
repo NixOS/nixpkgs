@@ -6,14 +6,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "trillian";
-  version = "1.7.2";
-  vendorHash = "sha256-5SG9CVugHIkDcpjGuZb5wekYzCj5fKyC/YxzmeptkR4=";
+  version = "1.8.1";
+  vendorHash = "sha256-l9C+Lfjet3+KtAqWMk0Phzmxme0Au0fXnWYifKy1cdQ=";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "trillian";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-DFSG67MMpGzTlvQlW9DttLqqDkS8d8wMkeOlLQuElxU=";
+    sha256 = "sha256-7Ix6vJmz7oKO25flL5BR/KiyuAwY3mOLEvwoIuNVH/0=";
   };
 
   subPackages = [
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
   meta = {
     homepage = "https://github.com/google/trillian";
     description = "Transparent, highly scalable and cryptographically verifiable data store";
-    license = [ lib.licenses.asl20 ];
+    license = lib.licenses.asl20;
     maintainers = [ ];
   };
 })

@@ -55,13 +55,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "parallel-launcher";
-    version = "9.0.2"; # Check ./parallel-n64-next.nix for updates when updating, too
+    version = "9.1.0"; # Check ./parallel-n64-next.nix for updates when updating, too
 
     src = fetchFromGitLab {
       owner = "parallel-launcher";
       repo = "parallel-launcher";
       tag = reformatVersion finalAttrs.version;
-      hash = "sha256-JrZy60xWgrUlFcyGNVBUfHg/diM5TG5mIbbOXpee/2U=";
+      hash = "sha256-v6xZWWEVfJO+6xycLECab6njK3pwZtFO7Gg5hoxXQ5s=";
     };
 
     patches =
@@ -102,22 +102,25 @@ stdenv.mkDerivation (
     ];
 
     qtWrapperArgs = [
-      "--prefix PATH : ${
-        lib.makeBinPath [
-          coreutils
-          dosfstools
-          findutils
-          xdg-utils
+      "--prefix"
+      "PATH"
+      ":"
+      (lib.makeBinPath [
+        coreutils
+        dosfstools
+        findutils
+        xdg-utils
+      ])
+
+      "--prefix"
+      "LD_LIBRARY_PATH"
+      ":"
+      (lib.makeLibraryPath (
+        [
+          vulkan-loader
         ]
-      }"
-      "--prefix LD_LIBRARY_PATH : ${
-        lib.makeLibraryPath (
-          [
-            vulkan-loader
-          ]
-          ++ lib.optional withDiscordRpc discord-rpc
-        )
-      }"
+        ++ lib.optional withDiscordRpc discord-rpc
+      ))
     ];
 
     qmakeFlags = [

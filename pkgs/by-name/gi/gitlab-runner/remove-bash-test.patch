@@ -1,20 +1,6 @@
 diff --git a/shells/bash_test.go b/shells/bash_test.go
-index bbbe949f4..955992d3f 100644
---- a/shells/bash_test.go
-+++ b/shells/bash_test.go
-@@ -4,11 +4,9 @@ package shells
- 
- import (
- 	"path"
--	"runtime"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
--	"github.com/stretchr/testify/require"
- 
- 	"gitlab.com/gitlab-org/gitlab-runner/common"
- 	"gitlab.com/gitlab-org/gitlab-runner/common/spec"
-@@ -78,65 +76,6 @@ func TestBash_CheckForErrors(t *testing.T) {
+index 7c35616..5e761a1 100644
+@@ -123,65 +122,6 @@ func TestBash_CheckForErrors(t *testing.T) {
  	}
  }
  

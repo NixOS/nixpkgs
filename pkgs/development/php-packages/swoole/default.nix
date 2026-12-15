@@ -5,34 +5,39 @@
   php,
   valgrind,
   pcre2,
+  openssl,
+  pkg-config,
   fetchFromGitHub,
 }:
 
-let
-  version = "6.1.7";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
   pname = "swoole";
+  version = "6.3.1";
 
   src = fetchFromGitHub {
     owner = "swoole";
     repo = "swoole-src";
-    rev = "v${version}";
-    hash = "sha256-MY0wWb6p2P+g7xrEGqicvdIbX57vgSFKunKVxj80PgQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JJHWlnsTFmhu4FTFYSB6FeD6yAmpdxG0pBenfJpQSs0=";
   };
 
-  buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    openssl
+    pcre2
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
 
   # tests require internet access
   doCheck = false;
 
   meta = {
-    changelog = "https://github.com/swoole/swoole-src/releases/tag/v${version}";
+    changelog = "https://github.com/swoole/swoole-src/releases/tag/v${finalAttrs.version}";
     description = "Coroutine-based concurrency library for PHP";
     homepage = "https://www.swoole.com";
     license = lib.licenses.asl20;
     teams = [ lib.teams.php ];
-    broken = lib.versionAtLeast php.version "8.5";
+    broken = lib.versionAtLeast php.version "8.6";
   };
-}
+})

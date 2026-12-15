@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   autoreconfHook,
   pkg-config,
   libiconv,
@@ -13,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdrdao";
-  version = "1.2.6";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "cdrdao";
     repo = "cdrdao";
     tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
-    hash = "sha256-XEaJsv3c/xPO6jclJBbTopOnYamIOlumD2B+hJZraEE=";
+    hash = "sha256-INhHORaI9EEoGgo8edNSFf5rmAHep/AqIgmp8/Up+PA=";
   };
 
   makeFlags = [
@@ -39,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
     libmad
     libao
   ];
+
+  env = {
+    am_cv_func_iconv_works = "yes";
+  };
 
   hardeningDisable = [ "format" ];
 

@@ -1,11 +1,9 @@
 {
   lib,
-  fetchurl,
   buildPythonPackage,
   fetchPypi,
   hatchling,
   beautifulsoup4,
-  bleach,
   defusedxml,
   jinja2,
   jupyter-core,
@@ -17,27 +15,21 @@
   pandocfilters,
   pygments,
   traitlets,
+  turbohtml,
   flaky,
   ipykernel,
   ipywidgets,
   pytestCheckHook,
 }:
 
-let
-  # see https://github.com/jupyter/nbconvert/issues/1896
-  style-css = fetchurl {
-    url = "https://cdn.jupyter.org/notebook/5.4.0/style/style.min.css";
-    hash = "sha256-WGWmCfRDewRkvBIc1We2GQdOVAoFFaO4LyIvdk61HgE=";
-  };
-in
 buildPythonPackage rec {
   pname = "nbconvert";
-  version = "7.16.6";
+  version = "7.18.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-V2p+N8ZIDae4Rl7vpmwXhEJDgWzhzMNyYzxrccPA9YI=";
+    hash = "sha256-90fcrKvpanPF7RGVF7s5P2a8UFV0yM0Q17vgPbGgz04=";
   };
 
   # Add $out/share/jupyter to the list of paths that are used to search for
@@ -46,16 +38,12 @@ buildPythonPackage rec {
 
   postPatch = ''
     substituteAllInPlace ./nbconvert/exporters/templateexporter.py
-
-    mkdir -p share/templates/classic/static
-    cp ${style-css} share/templates/classic/static/style.css
   '';
 
   build-system = [ hatchling ];
 
   dependencies = [
     beautifulsoup4
-    bleach
     defusedxml
     jinja2
     jupyter-core
@@ -67,8 +55,8 @@ buildPythonPackage rec {
     pandocfilters
     pygments
     traitlets
-  ]
-  ++ bleach.optional-dependencies.css;
+    turbohtml
+  ];
 
   preCheck = ''
     export HOME=$(mktemp -d)

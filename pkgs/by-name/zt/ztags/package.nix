@@ -1,37 +1,38 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
-  scdoc,
-  zig_0_13,
+  fetchFromCodeberg,
+  zig_0_17,
 }:
 
 let
-  zig = zig_0_13;
+  zig = zig_0_17;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ztags";
-  version = "1.0.1";
+  version = "1.0.3";
 
-  src = fetchFromGitHub {
+  src = fetchFromCodeberg {
     owner = "gpanders";
     repo = "ztags";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-XDwHuQ+UwScolxyxCHJUmxxG+OgKvZmNGQEZlfywV2s=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-HA42tqP7pPPkAXioz2xMW/02YY+w/9t8d6wYAIeAA+o=";
   };
 
-  nativeBuildInputs = [
-    scdoc
-    zig
-  ];
+  zigDeps = zig.fetchDeps {
+    inherit (finalAttrs) src pname version;
+    hash = "sha256-hq4l2fYQSdC98/uMsUOpPPGXJH6Y4uZ5ahlhtF6Sgtw=";
+  };
 
-  postInstall = ''
-    zig build docs --prefix $out
+  postConfigure = ''
+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
   '';
+
+  nativeBuildInputs = [ zig ];
 
   meta = {
     description = "Generate tags files for Zig projects";
-    homepage = "https://github.com/gpanders/ztags";
+    homepage = "https://codeberg.org/gpanders/ztags";
     license = lib.licenses.mit;
     maintainers = [ ];
     mainProgram = "ztags";

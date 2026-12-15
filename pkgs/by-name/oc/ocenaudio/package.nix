@@ -10,17 +10,24 @@
   bzip2,
   libpulseaudio,
   xz,
+  libxcrypt-legacy,
+  pipewire,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ocenaudio";
-  version = "3.15.3";
+  version = "3.22.3";
 
   src = fetchurl {
     name = "ocenaudio.deb";
     url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v${finalAttrs.version}";
-    hash = "sha256-Nc4G+p6KLlID59kVYmlU+UE7vIPYeTqQeCEv9hrJnh0=";
+    hash = "sha256-ZG8g5Me4PCCjpdKD5JdtWfCdaRmC92HVo43TCMSmquQ=";
   };
+
+  autoPatchelfIgnoreMissingDeps = [
+    "libqtocenai.so.3.15"
+    "libqtocencore.so.3.15"
+  ];
 
   nativeBuildInputs = [
     autoPatchelfHook
@@ -35,7 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     libjack2
     alsa-lib
     libpulseaudio
+    libxcrypt-legacy
   ];
+
+  dontWrapQtApps = true;
+  appendRunpaths = [ "${pipewire}/lib" ];
 
   dontBuild = true;
   dontStrip = true;
@@ -49,8 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/opt/ocenaudio/bin/ocenaudio" "ocenaudio"
     mkdir -p $out/share/licenses/ocenaudio
     mv $out/bin/ocenaudio_license.txt $out/share/licenses/ocenaudio/LICENSE
-    # Create symlink bzip2 library
-    ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0
 
     runHook postInstall
   '';

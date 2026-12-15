@@ -22,6 +22,7 @@
   fetchzip,
   lib,
   stdenv,
+  bashInteractive,
 
   # Runtime dependencies;
   # A few additional ones (e.g. Node) are already shipped together with the
@@ -31,7 +32,7 @@
   fuse,
   gsettings-desktop-schemas,
   gtk3,
-  libdbusmenu-gtk2,
+  libdbusmenu-gtk3,
   libgbm,
   libxdamage,
   nss,
@@ -40,20 +41,20 @@
 
 let
   pname = "pcloud";
-  version = "2.0.3";
-  code = "XZ8opl5ZaaYsnBeCX3fLU3v8ngqAv8VMqq7k";
+  version = "2.4.0";
+  code = "XZxnkBJZl1Cu2pLVUPL944b0yzLvRfTxgQy7";
 
   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
   src = fetchzip {
     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
-    hash = "sha256-Few8BsMUwL5qfdtFyezoWifZcZufAhUthxQXEQwm52w=";
+    hash = "sha256-+k9gh/FxQ/f8UL2g0STT/oG6DN9flwCjrk24HSQGydY=";
   };
 
 in
 stdenv.mkDerivation {
   inherit pname version;
 
-  src = appimageTools.extractType2 {
+  src = appimageTools.extract {
     inherit pname version;
 
     src = "${src}/pCloud.AppImage";
@@ -72,11 +73,12 @@ stdenv.mkDerivation {
     dbus-glib
     fuse
     gtk3
-    libdbusmenu-gtk2
+    libdbusmenu-gtk3
     libgbm
     libxdamage
     nss
     udev
+    bashInteractive
   ];
 
   installPhase = ''
@@ -91,8 +93,7 @@ stdenv.mkDerivation {
     # Remove random stuff that causes patchelf to complain about missing deps
     # that are not, in fact, missing deps, because those files don't get
     # executed in the first place
-    rm app/resources/app.asar.unpacked/node_modules/koffi/build/koffi/musl_x64/koffi.node
-    rm app/resources/app.asar.unpacked/node_modules/koffi/build/koffi/openbsd_x64/koffi.node
+    rm app/resources/app.asar.unpacked/node_modules/@koromix/koffi-linux-x64/musl_x64/koffi.node
 
     # Adjust the directory structure, so that `.desktop` etc. files are detected
     mkdir bin
@@ -128,9 +129,13 @@ stdenv.mkDerivation {
     description = "Secure and simple to use cloud storage for your files; pCloud Drive, Electron Edition";
     homepage = "https://www.pcloud.com/";
     changelog = "https://www.pcloud.com/release-notes/linux.html";
+    downloadPage = "https://www.pcloud.com/release-notes/linux.html";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [ patryk27 ];
+    maintainers = with lib.maintainers; [
+      patryk27
+      nadir-ishiguro
+    ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "pcloud";
   };

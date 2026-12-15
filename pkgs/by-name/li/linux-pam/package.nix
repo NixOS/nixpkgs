@@ -12,38 +12,45 @@
   libxcrypt,
   bash,
   bashNonInteractive,
-  nixosTests,
   meson,
   pkg-config,
   systemdLibs,
   docbook5,
   libxslt,
   libxml2,
+  libselinux,
   w3m-batch,
   findXMLCatalogs,
   docbook_xsl_ns,
-  nix-update-script,
   withLogind ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   withAudit ?
     lib.meta.availableOn stdenv.hostPlatform audit
     # cross-compilation only works from platforms with linux headers
     && lib.meta.availableOn stdenv.buildPlatform linuxHeaders,
   debugMode ? false, # warning: slower execution due to debug makes VM tests fail!
+  withSelinux ? false,
+  # passthru
+  nixosTests,
+  testers,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "linux-pam";
-  version = "1.7.1";
+  version = "1.7.3";
 
   src = fetchFromGitHub {
     owner = "linux-pam";
     repo = "linux-pam";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kANcwxifQz2tYPSrSBSFiYNTm51Gr10L/zroCqm8ZHQ=";
-
+    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
   };
 
   __structuredAttrs = true;
+
+  patches = lib.optionals withSelinux [
+    ./selinux-lockdir.patch
+  ];
 
   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
   postPatch = ''
@@ -87,6 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withLogind [
     systemdLibs
+  ]
+  ++ lib.optionals withSelinux [
+    libselinux
   ];
 
   enableParallelBuilding = true;
@@ -100,10 +110,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "sysconfdir" "etc") # relative to meson prefix, which is $out
     (lib.mesonEnable "elogind" false)
     (lib.mesonEnable "econf" false)
-    (lib.mesonEnable "selinux" false)
+    (lib.mesonEnable "selinux" withSelinux)
     (lib.mesonEnable "nis" false)
     (lib.mesonBool "xtests" false)
     (lib.mesonBool "examples" false)
+    (lib.mesonOption "vendordir" "${placeholder "out"}/etc")
   ]
   # warning: slower execution due to debug makes VM tests fail!
   ++ lib.optional debugMode (lib.mesonBool "pam-debug" true);
@@ -123,12 +134,18 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       inherit (nixosTests)
+        login
+        login-nosuid
         pam-oath-login
         pam-u2f
         pam-lastlog
         shadow
         sssd-ldap
         ;
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+        versionCheck = true;
+      };
     };
     updateScript = nix-update-script { };
   };
@@ -139,7 +156,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Pluggable Authentication Modules, a flexible mechanism for authenticating user";
     platforms = lib.platforms.linux;
     license = lib.licenses.bsd3;
+    maintainers = with lib.maintainers; [ grimmauld ];
     badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "linux-pam" finalAttrs.version;
+    pkgConfigModules = [
+      "pamc"
+      "pam_misc"
+      "pam"
+    ];
   };
 })

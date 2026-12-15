@@ -8,16 +8,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "git-pages-cli";
-  version = "1.6.0";
+  version = "1.13.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "git-pages";
     repo = "git-pages-cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-VImFTyV1REHIWWEY5Kqd3WJ+YF5OupQhEa4/VWnrHi4=";
+    hash = "sha256-QApBaWsVCgRgYg39LuOvyex+/Datr1bbYd78JxlHrQg=";
   };
 
-  vendorHash = "sha256-Vp6cqGM4Lhsfhjgv0Tz6Bmdz20EAGyPGR2Y91dnGejA=";
+  vendorHash = "sha256-FCn6V757N3Ytohp4zS/JnEtCEwjmO085Is0CHu08StY=";
 
   ldflags = [
     "-X"
@@ -28,7 +30,12 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "v(.*)"
+    ];
+  };
 
   meta = {
     description = "Command-line application for uploading a site to a git-pages server";

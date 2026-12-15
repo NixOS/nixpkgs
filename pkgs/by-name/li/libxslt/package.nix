@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   pkg-config,
   autoreconfHook,
   libxml2,
@@ -37,8 +38,34 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # Fix use-after-free with key data stored cross-RVT
     # https://gitlab.gnome.org/GNOME/libxslt/-/issues/144
+    # CVE-2025-10911
     # Source: https://gitlab.gnome.org/GNOME/libxslt/-/merge_requests/77
+    # Identical to https://chromium.googlesource.com/chromium/src/+/b124f80df73fe467ac48846536e2542acfc3be20/third_party/libxslt/chromium/0004-Use-a-dedicated-node-type-to-maintain-the-list-of-ca.patch
     ./77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
+
+    (fetchpatch {
+      # listed as CVE-2026-11196 in Chromium, CVE-2026-43703 for ios, no CVE for libxslt
+      # https://gitlab.gnome.org/GNOME/libxslt/-/work_items/171
+      url = "https://chromium.googlesource.com/chromium/src/+/b124f80df73fe467ac48846536e2542acfc3be20/third_party/libxslt/chromium/0005-Verify-dictionary-ownership-before-aliasing-attribut.patch?format=TEXT";
+      decode = "base64 -d";
+      hash = "sha256-aXrO+zYhz+71jvD3sWhaWJofnDTxZpgxZNNWAUDlc9o=";
+    })
+    # https://chromium.googlesource.com/chromium/src/+/b124f80df73fe467ac48846536e2542acfc3be20/third_party/libxslt/chromium/0006-Fix-type-confusion-in-xsltParseTemplateContent.patch
+    # the patch as fetched from google fails to apply, probably because of changed tab/space formatting
+    # listed as CVE-2026-9947 in Chromium, CVE-2026-43706 for ios, no CVE for libxslt
+    ./0006-Fix-type-confusion-in-xsltParseTemplateContent.patch
+    (fetchpatch {
+      # apparently not known upstream at libxslt
+      url = "https://chromium.googlesource.com/chromium/src/+/b124f80df73fe467ac48846536e2542acfc3be20/third_party/libxslt/chromium/0007-Return-an-empty-node-set-from-document-function-with-invalid-uri.patch?format=TEXT";
+      decode = "base64 -d";
+      hash = "sha256-e5HOJgRCtM0/2LAJ6bgcoDartN+Ax6OVLQrlrtqkiBM=";
+    })
+    (fetchpatch {
+      # https://gitlab.gnome.org/GNOME/libxslt/-/work_items/183
+      url = "https://chromium.googlesource.com/chromium/src/+/b124f80df73fe467ac48846536e2542acfc3be20/third_party/libxslt/chromium/0008-Fix-use-after-free-in-direct-pattern-match-cache.patch?format=TEXT";
+      decode = "base64 -d";
+      hash = "sha256-BxgQSitPAdkv4o9iIJKtlUwwlqDHWJPFMUS7+BPjMoI=";
+    })
   ];
 
   strictDeps = true;
@@ -75,9 +102,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  preFixup = ''
+    # xslt-config will end up in $dev, so we must patch its shebangs for the build host
+    patchShebangs --build $bin/bin/xslt-config
+  '';
+
   postFixup = ''
     moveToOutput bin/xslt-config "$dev"
     moveToOutput lib/xsltConf.sh "$dev"
+
+    substituteInPlace "$dev/lib/cmake/libxslt/libxslt-config.cmake" \
+      --replace-fail '"''${PACKAGE_PREFIX_DIR}/lib"' "\"$out/lib\""
   ''
   + lib.optionalString pythonSupport ''
     mkdir -p $py/nix-support
@@ -93,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
       versionPolicy = "none";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gitlab.gnome.org/GNOME/libxslt";

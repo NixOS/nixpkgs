@@ -7,22 +7,21 @@
   hatchling,
   pytest-asyncio,
   pytestCheckHook,
+  typing-extensions,
   uv-dynamic-versioning,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyintelliclima";
-  version = "0.2.2";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dvdinth";
     repo = "pyintelliclima";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gfOfEc39o4JAdvr6GI9ly5AuRV+sseCvWY/jNAh1A5M=";
+    hash = "sha256-CPGu1fq8CBlitQOVaUir2lrBijpOXQ6dx7SekQJATWk=";
   };
-
-  pythonRelaxDeps = [ "dacite" ];
 
   build-system = [
     hatchling
@@ -32,6 +31,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohttp
     dacite
+    typing-extensions
   ];
 
   nativeCheckInputs = [

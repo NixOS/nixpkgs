@@ -4,7 +4,7 @@
   fetchurl,
 }:
 let
-  version = "1.16.5";
+  version = "1.18.5";
 in
 buildNpmPackage {
   pname = "intelephense";
@@ -12,14 +12,14 @@ buildNpmPackage {
 
   src = fetchurl {
     url = "https://registry.npmjs.org/intelephense/-/intelephense-${version}.tgz";
-    hash = "sha256-Qqc5canlBafwCeLxquT+K3MdH5SqdZVuYBZNfinAXIk=";
+    hash = "sha256-nJRd/uwvAwEI2jTJwdnmxpLP1dDPWTPxO4ZR97n5Q/E=";
   };
 
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-BKnv65e+BgJrBKQ2J1glvfbd0Gt3BF9shgGDk9cNWcQ=";
+  npmDepsHash = "sha256-HIDovjG0VrHH5Lx3ED0h/ZDFfjyYq599gyTuYtFwb0Y=";
 
   dontNpmBuild = true;
 

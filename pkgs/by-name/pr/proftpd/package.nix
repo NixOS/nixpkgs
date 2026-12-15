@@ -10,6 +10,7 @@
   ncurses,
   libxcrypt-legacy,
   removeReferencesTo,
+  nix-update-script,
 }:
 
 let
@@ -19,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "proftpd";
-  version = "1.3.9";
+  version = "1.3.9f";
 
   src = fetchFromGitHub {
     owner = "proftpd";
     repo = "proftpd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4Iyzk0OctTvDDkYXPDSrvaWQOjkbBXHY7ELyhkUx/X0=";
+    hash = "sha256-fTGkoq+jdzXkg+BNSGcnfg/5j3ULaQsxMuq91H+fNtA=";
   };
 
   patches = [ ./no-install-user.patch ];
@@ -77,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Strip away configure flags from proftpd that point to $dev.
     remove-references-to -t $dev $out/bin/*
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "http://www.proftpd.org/";

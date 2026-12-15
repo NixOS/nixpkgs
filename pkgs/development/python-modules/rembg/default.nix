@@ -46,14 +46,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "rembg";
-  version = "2.0.74";
+  version = "2.0.90";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "danielgatis";
     repo = "rembg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bCwteS0OJThIAIXxWjzol33p+EH1Gy+CBjKNDwcH7p8=";
+    hash = "sha256-VJVvzcfbNsFd8gz282Ta0VvjONlDAoSmuWXY3uvYeBI=";
   };
 
   env.POETRY_DYNAMIC_VERSIONING_BYPASS = finalAttrs.version;
@@ -141,7 +141,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/danielgatis/rembg";
     changelog = "https://github.com/danielgatis/rembg/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ defelo ];
+    maintainers = [ ];
     mainProgram = "rembg";
   };
 })

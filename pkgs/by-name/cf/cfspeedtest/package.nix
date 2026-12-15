@@ -3,48 +3,56 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  aws-lc,
+  cacert,
   installShellFiles,
+  pkg-config,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cfspeedtest";
-  version = "2.2.1";
+  version = "2.3.0";
+
+  __structuredAttrs = true;
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "code-inflation";
     repo = "cfspeedtest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6ZlcZZSC5WPrlskxWnLheMt5sJlHI7K4UPAPsvr8zSc=";
+    hash = "sha256-ut3o5vSd4kiEQ2ymFEHj3SNmHKJTpbm0Dzh9XFCeOP8=";
   };
 
-  cargoHash = "sha256-h9X/WKKiXri4I2DBulkNnpiTaYAL9oXAx0BiTBKaEtE=";
+  cargoHash = "sha256-Rxp0JS6Y8XqSp0dQBzK8KOgIwQm0+TbofInnU2uzpVk=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  buildInputs = [ aws-lc ];
+
+  nativeBuildInputs = [
+    pkg-config
+    installShellFiles
+  ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd cfspeedtest \
       --bash <($out/bin/cfspeedtest --generate-completion bash) \
       --fish <($out/bin/cfspeedtest --generate-completion fish) \
+      --powershell <($out/bin/cfspeedtest --generate-completion powershell) \
       --zsh <($out/bin/cfspeedtest --generate-completion zsh)
   '';
+
+  nativeCheckInputs = [ cacert ];
 
   # require internet access
   checkFlags = map (t: "--skip=${t}") [
     "speedtest::tests::test_fetch_metadata_integration"
-    "speedtest::tests::test_run_tests_does_not_retry_non_retryable_4xx"
-    "speedtest::tests::test_run_tests_retries_429_and_records_success"
-    "speedtest::tests::test_run_tests_retry_delay_resets_after_success"
-    "speedtest::tests::test_run_tests_retry_delay_uses_retry_streak_not_total_attempts"
-    "speedtest::tests::test_run_tests_stops_after_max_attempts_on_retryable_failures"
-    "speedtest::tests::test_upload_duration_excludes_delayed_response_body"
-    "speedtest::tests::test_upload_retryable_failure_parses_retry_after_without_drain_skew"
+    "speedtest::tests::test_fetch_metadata_ipv6_timeout_error"
   ];
 
   meta = {
     description = "Unofficial CLI for speed.cloudflare.com";
     homepage = "https://github.com/code-inflation/cfspeedtest";
     changelog = "https://github.com/code-inflation/cfspeedtest/releases/tag/${finalAttrs.src.tag}";
-    license = with lib.licenses; [ mit ];
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       colemickens
       stepbrobd

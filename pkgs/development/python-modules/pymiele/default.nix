@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pymiele";
-  version = "0.6.1";
+  version = "0.6.4";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-IqKJhuAT8UYStqy+2NQ9u4ezHBPum6vNnN42+hq7kZc=";
+    hash = "sha256-G16GIj87AIgtsBRGOFvWJGChtnahsytKtGTk34uvoxg=";
   };
 
   build-system = [ setuptools ];

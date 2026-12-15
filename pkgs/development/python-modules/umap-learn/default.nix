@@ -32,16 +32,16 @@
   writableTmpDirAsHomeHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "umap-learn";
-  version = "0.5.11";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lmcinnes";
     repo = "umap";
-    tag = "release-${version}";
-    hash = "sha256-V63W9ax7iOq5+oZFRWaQbAws942JBeufnQ3IF4rcgko=";
+    tag = "release-${finalAttrs.version}";
+    hash = "sha256-aHAMXVCx6cqg9z43KHnAeAXMoVWMTv7uyScxDGVKois=";
   };
 
   build-system = [ setuptools ];
@@ -55,7 +55,7 @@ buildPythonPackage rec {
     tqdm
   ];
 
-  optional-dependencies = rec {
+  optional-dependencies = {
     plot = [
       bokeh
       colorcet
@@ -72,13 +72,6 @@ buildPythonPackage rec {
       tensorflow
       tensorflow-probability
     ];
-
-    tbb = [
-      # Not packaged.
-      #tbb
-    ];
-
-    all = plot ++ parametric_umap ++ tbb;
   };
 
   nativeCheckInputs = [
@@ -86,26 +79,16 @@ buildPythonPackage rec {
     writableTmpDirAsHomeHook
   ];
 
-  disabledTests = [
-    # Plot functionality requires additional packages.
-    # These test also fail with 'RuntimeError: cannot cache function' error.
-    "test_plot_runs_at_all"
-    "test_umap_plot_testability"
-    "test_umap_update_large"
-
-    # Flaky test. Fails with AssertionError sometimes.
-    "test_sparse_hellinger"
-    "test_densmap_trustworthiness_on_iris_supervised"
-
-    # tensorflow maybe incompatible? https://github.com/lmcinnes/umap/issues/821
-    "test_save_load"
-  ];
+  # need more than 1 thread for test_unseeded_parallel_fit_is_finite to pass
+  preCheck = ''
+    export NUMBA_NUM_THREADS=2
+  '';
 
   meta = {
     description = "Uniform Manifold Approximation and Projection";
     homepage = "https://github.com/lmcinnes/umap";
-    changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${src.tag}";
+    changelog = "https://github.com/lmcinnes/umap/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ bileam ];
   };
-}
+})

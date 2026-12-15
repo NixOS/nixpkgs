@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
     repo = "scs-python";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-ZB1A6613ZgwGsZ97MpK9c1vUfNe+0RkUULtzQxGKd88=";
+    hash = "sha256-GqaPHYjdizB+5TfnuukHgQgSk/8HQuk5P9WYR9Upevg=";
   };
 
   postPatch = ''
@@ -68,6 +68,8 @@ buildPythonPackage (finalAttrs: {
     downloadPage = "https://github.com/bodono/scs-python";
     changelog = "https://github.com/bodono/scs-python/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+    ];
   };
 })

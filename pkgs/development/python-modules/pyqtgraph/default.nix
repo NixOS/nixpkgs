@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   setuptools,
@@ -26,7 +27,7 @@
 let
   fontsConf = makeFontsConf { fontDirectories = [ freefont_ttf ]; };
 in
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pyqtgraph";
   version = "0.14.0";
   pyproject = true;
@@ -34,9 +35,20 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "pyqtgraph";
     repo = "pyqtgraph";
-    tag = "pyqtgraph-${version}";
+    tag = "pyqtgraph-${finalAttrs.version}";
     hash = "sha256-T5rhaBtcKP/sYjCmYNMYR0BGttkiLhWTfEbZNeAdJJ0=";
   };
+
+  patches = [
+    # Qt 6.12.1 folds consecutive MoveTo elements when reading a QPainterPath
+    # from a QDataStream; adjust the test expectation accordingly.
+    # Remove once a release includes https://github.com/pyqtgraph/pyqtgraph/pull/3642
+    (fetchpatch {
+      url = "https://github.com/pyqtgraph/pyqtgraph/commit/36b2206ff426e4dbd915a8e8247c483165f2a253.patch";
+      includes = [ "tests/test_functions.py" ];
+      hash = "sha256-cziRJHNfy6tUbzL+yN2KcC6LEJg/cbeOta2QHUBYC8I=";
+    })
+  ];
 
   build-system = [
     setuptools
@@ -70,10 +82,11 @@ buildPythonPackage rec {
   ];
 
   disabledTests = [
-    # ZeroDivisionError: float division by zero
+    # See https://github.com/pyqtgraph/pyqtgraph/issues/3485
     "test_maps_tick_values_to_local_times"
     "test_maps_hour_ticks_to_local_times_when_skip_greater_than_one"
-
+    "test_plotscene"
+    "test_simple"
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isx86) [
     # small precision-related differences on other architectures,
@@ -89,7 +102,7 @@ buildPythonPackage rec {
   meta = {
     description = "Scientific Graphics and GUI Library for Python";
     homepage = "https://www.pyqtgraph.org/";
-    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/${src.tag}/CHANGELOG";
+    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/${finalAttrs.src.tag}/CHANGELOG";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
@@ -97,4 +110,4 @@ buildPythonPackage rec {
       doronbehar
     ];
   };
-}
+})

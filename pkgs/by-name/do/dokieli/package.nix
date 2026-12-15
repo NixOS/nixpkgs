@@ -10,25 +10,32 @@
   stdenv,
   xsel,
   yarn-berry_4,
+  bashNonInteractive,
 }:
 let
   yarn-berry = yarn-berry_4;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dokieli";
-  version = "0-unstable-2026-03-25";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "dokieli";
     repo = "dokieli";
-    rev = "d684e852325b2247b831b179efed5d96c211f864";
-    hash = "sha256-Af8KsH1tqPDuOUEaHRN3ULJwGWgZc5JgFT99sGKkkec=";
+    rev = "36249c02ed242616ac19fda10b3ee9bf29834bc3";
+    hash = "sha256-5HyRi3Ws0JfMHXV+qsGgqmIJCSeGO+WuSDx1xcLEacI=";
   };
+
+  # fails in `preInstall` without doing this
+  postPatch = ''
+    substituteInPlace package.json \
+      --replace-fail "postinstall" "dont-postinstall"
+  '';
 
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-bUXAYeTJqz11Rl7vaNPNRBTqjLdSr0FrEQBAFLd9oEs=";
+    hash = "sha256-ymqoLFnVKyxko9CWBilNucdP+KXquSwcvzcae8omQt8=";
   };
 
   buildPhase = ''
@@ -37,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
     yarn build
 
     runHook postBuild
+  '';
+
+  # Save space by removing non-production deps before install
+  preInstall = ''
+    yarn workspaces focus -A --production
   '';
 
   installPhase = ''
@@ -48,10 +60,17 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     yarn-berry
     yarn-berry.yarnBerryConfigHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of scripts/package-extension.sh
   ];
 
   postFixup = ''
@@ -78,10 +97,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Clientside editor for decentralised article publishing, annotations and social interactions";
-    homepage = "https://github.com/linkeddata/dokieli";
-    license = with lib.licenses; [
-      cc-by-40
-      mit
+    homepage = "https://github.com/dokieli/dokieli";
+    license = lib.licenses.AND [
+      lib.licenses.asl20
+      lib.licenses.cc-by-40
     ];
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ shogo ];

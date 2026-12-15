@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cyclonedx-python";
-  version = "7.2.2";
+  version = "7.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CycloneDX";
     repo = "cyclonedx-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nTQ0y2zn4idg6x8qVjK8DeZVCMnlXLEJg89ISYabp68=";
+    hash = "sha256-pncpP2TYRBuP41YieoVhP30dyNcotQPNJrTuFKNVP/0=";
   };
 
   build-system = with python3Packages; [ poetry-core ];
@@ -29,6 +29,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
       tomli
     ]
     ++ cyclonedx-python-lib.optional-dependencies.validation;
+
+  pythonRelaxDeps = [
+    "chardet"
+  ];
 
   pythonImportsCheck = [ "cyclonedx" ];
 

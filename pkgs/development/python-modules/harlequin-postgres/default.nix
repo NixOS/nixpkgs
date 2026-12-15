@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "harlequin-postgres";
-  version = "1.3.0";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "harlequin_postgres";
     inherit version;
-    hash = "sha256-01MllGk8dFeWtbpENCGGYs4/nlq7aLLkFZqCXGLrN4s=";
+    hash = "sha256-SGCJBPgWIkk/8k9wW5Re5P+Vx7MV1cn8gdkFggS8IQQ=";
   };
 
   build-system = [

@@ -17,3 +17,4 @@ fi
 popd
 nix-update pomerium --version $version
 nix-update pomerium --version=skip --subpackage ui
+"$(nix-build --no-out-link -A pomerium.envoy.updateScript)"

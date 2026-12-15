@@ -9,13 +9,13 @@
   extraLibs ? pkgs: [ ],
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "unityhub";
-  version = "3.16.4";
+  version = "4.0.2";
 
   src = fetchurl {
-    url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${version}-amd64.deb";
-    hash = "sha256-cWE3F4o/VWTewmVrd+VKaHSv84+UlADcm1kFow/pz2Q=";
+    url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${finalAttrs.version}-amd64.deb";
+    hash = "sha256-znhNgMzlEXs4fJYxDTMiMnpU1eb8TbocGHTxedNBCCw=";
   };
 
   nativeBuildInputs = [
@@ -24,9 +24,14 @@ stdenv.mkDerivation rec {
   ];
 
   fhsEnv = buildFHSEnv {
-    pname = "${pname}-fhs-env";
-    inherit version;
+    pname = "unityhub-fhs-env";
+    inherit (finalAttrs) version;
     runScript = "";
+
+    # Hub registers /proc/self/exe as the unityhub:// handler; make that the wrapper
+    extraBwrapArgs = [
+      ''''${UNITYHUB_FHS_REAL_EXE:+--ro-bind "$UNITYHUB_FHS_REAL_EXE" "$UNITYHUB_FHS_WRAPPER_EXE"}''
+    ];
 
     targetPkgs =
       pkgs:
@@ -35,6 +40,8 @@ stdenv.mkDerivation rec {
         # Unity Hub binary dependencies
         libxrandr
         xdg-utils
+        p7zip
+        unzip
 
         # GTK filepicker
         gsettings-desktop-schemas
@@ -123,26 +130,22 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out
-    mv opt/ usr/share/ $out
+    mkdir -p $out/opt $out/bin
+    mv usr/lib/unityhub $out/opt/
+    mv usr/share/ $out
 
-    # `/opt/unityhub/unityhub` is a shell wrapper that runs `/opt/unityhub/unityhub-bin`
-    # which we don't need and overwrite with our own wrapper that uses the fhs env.
-    makeWrapper ${fhsEnv}/bin/${pname}-fhs-env $out/opt/unityhub/unityhub \
-      --add-flags $out/opt/unityhub/unityhub-bin \
-      --argv0 unityhub
-
-    mkdir -p $out/bin
-    ln -s $out/opt/unityhub/unityhub $out/bin/unityhub
-
-    # Replace absolute path in desktop file to correctly point to nix store
-    substituteInPlace $out/share/applications/unityhub.desktop \
-      --replace-fail /opt/unityhub/unityhub $out/opt/unityhub/unityhub
-
-    # This file is used by auto updater to determine whether this install is
-    # a .deb, .rpm, etc. Remove this to disable the auto updater, which auto
-    # downloads the update, in addition to being useless.
-    rm $out/opt/unityhub/resources/package-type
+    # Unity Hub 4 is a native (GPUI) binary rather than an Electron app.
+    # Move the real binaries aside and replace them with wrappers that run
+    # them inside the FHS env (the editors it launches need it too).
+    for bin in unityhub unity; do
+      mv $out/opt/unityhub/$bin $out/opt/unityhub/.$bin-unwrapped
+      makeWrapper ${finalAttrs.fhsEnv}/bin/unityhub-fhs-env $out/opt/unityhub/$bin \
+        --set UNITYHUB_FHS_REAL_EXE $out/opt/unityhub/.$bin-unwrapped \
+        --set UNITYHUB_FHS_WRAPPER_EXE $out/opt/unityhub/$bin \
+        --add-flags $out/opt/unityhub/$bin \
+        --argv0 $bin
+      ln -s $out/opt/unityhub/$bin $out/bin/$bin
+    done
 
     runHook postInstall
   '';
@@ -153,10 +156,10 @@ stdenv.mkDerivation rec {
     description = "Official Unity3D app to download and manage Unity Projects and installations";
     homepage = "https://unity.com/";
     downloadPage = "https://unity.com/unity-hub";
-    changelog = "https://unity.com/unity-hub/release-notes#${version}";
+    changelog = "https://unity.com/unity-hub/release-notes#${finalAttrs.version}";
     license = lib.licenses.unfree;
     maintainers = with lib.maintainers; [ huantian ];
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
-}
+})

@@ -6,6 +6,7 @@
   config,
   stdenv,
   runCommand,
+  symlinkJoin,
   generateSplicesForMkScope,
   makeScopeWithSplicing',
 }@prev:
@@ -57,6 +58,14 @@
         inherit runCommand rustc;
       };
 
+      # Useful when rebuilding std
+      # e.g. when building wasm with wasm-pack
+      # Only contains crates needed to rebuild std, much smaller than rustVendorSrc
+      rustLibVendorSrc = callPackage ./rust-lib-vendor-src.nix {
+        inherit symlinkJoin;
+        inherit (self) rustLibSrc;
+      };
+
       # Hooks
       inherit
         (callPackages ../../../build-support/rust/hooks {
@@ -72,14 +81,16 @@
         maturinBuildHook
         bindgenHook
         ;
+
+      # Let packages reference the build derivations, e.g. for disallowedReferences.
+      # Get rid of the splicing though, so `nativeBuildInputs = [ rustPlatform.rust.rustc ]` works.
+      rust = {
+        rustc = rustc.__spliced.hostTarget or rustc;
+        cargo = cargo.__spliced.hostTarget or cargo;
+      };
     };
 })
 // lib.optionalAttrs config.allowAliases {
-  rust = {
-    rustc = lib.warn "rustPlatform.rust.rustc is deprecated. Use rustc instead." rustc;
-    cargo = lib.warn "rustPlatform.rust.cargo is deprecated. Use cargo instead." cargo;
-  };
-
   # Added in 25.05.
   fetchCargoTarball = throw "`rustPlatform.fetchCargoTarball` has been removed in 25.05, use `rustPlatform.fetchCargoVendor` instead";
 }

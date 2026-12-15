@@ -7,7 +7,9 @@
   coreutils,
   fetchurl,
   ps,
+  sbclPackages, # for passthru.tests
   strace,
+  stumpwm, # for passthru.tests
   texinfo,
   which,
   writableTmpDirAsHomeHook,
@@ -26,12 +28,10 @@ let
   versionMap = {
     # Necessary for Nyxt
     "2.4.6".sha256 = "sha256-pImQeELa4JoXJtYphb96VmcKrqLz7KH7cCO8pnw/MJE=";
-    # Necessary for stumpwm
-    "2.4.10".sha256 = "sha256-zus5a2nSkT7uBIQcKva+ylw0LOFGTD/j5FPy3hDF4vg=";
     # By unofficial and very loose convention we keep the latest version of
     # SBCL, and the previous one in case someone quickly needs to roll back.
-    "2.6.0".sha256 = "sha256-CkvVsByI5rRcLwWWBdJyirk3emUpsupiKnq7W6LWkcY=";
-    "2.6.1".sha256 = "sha256-XyzVu30+bZFJpZwFrNhCmzvhhJIRdp5aN0UdAB4ZbX8=";
+    "2.6.8".sha256 = "sha256-rVEm39+6XbJ+53vMJYkwIP5SLQt2U9RbTEeVrePdwj0=";
+    "2.6.9".sha256 = "sha256-xv0dc1Vw60/zTK+WCZiMp37QvRK1XQmk/tB1vokNpRM=";
   };
   # Collection of pre-built SBCL binaries for platforms that need them for
   # bootstrapping. Ideally these are to be avoided.  If ECL (or any other
@@ -77,6 +77,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sbcl";
   inherit version;
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchurl {
     # Changing the version shouldn’t change the source for the
@@ -88,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     texinfo
   ]
-  ++ lib.optionals finalAttrs.doCheck (
+  ++ lib.optionals finalAttrs.finalPackage.doCheck (
     [
       which
       writableTmpDirAsHomeHook
@@ -156,22 +158,6 @@ stdenv.mkDerivation (finalAttrs: {
       "threads.pure.lisp"
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      # This test has a gotcha on Darwin which originally showed up in
-      # 57b36ea5c83a1841b174ec6cd5e423439fe9d7a0, and later again around Oct
-      # 2025 in staging.  The test wants a clean environment (using
-      # run-program, akin to fork & execve), but darwin keeps injecting this
-      # envvar:
-      #
-      #   __CF_USER_TEXT_ENCODING=0x15F:0:0
-      #
-      # It’s not clear to maintainers where the problem lies exactly, but
-      # removing the test at least fixes the build and unblocks others.
-      #
-      # see:
-      # - https://github.com/NixOS/nixpkgs/pull/359214
-      # - https://github.com/NixOS/nixpkgs/pull/453099
-      "run-program.test.sh"
-
       # Fails in sandbox
       "sb-posix.impure.lisp"
     ];
@@ -182,16 +168,29 @@ stdenv.mkDerivation (finalAttrs: {
     # "https://sourceforge.net/p/sbcl/mailman/sbcl-devel/thread/2cf20df7-01d0-44f2-8551-0df01fe55f1a%400brg.net/"),
     # but for Nix envvars are sufficiently useful that it’s worth maintaining
     # this functionality downstream.
-    if lib.versionOlder "2.5.2" finalAttrs.version then
+    if lib.versionOlder "2.6.2" finalAttrs.version then
       [
-        ./dynamic-space-size-envvar-2.5.3-feature.patch
-        ./dynamic-space-size-envvar-2.5.3-tests.patch
+        ./patches/dynamic-space-size-envvar-2.6.3-feature.patch
+        ./patches/dynamic-space-size-envvar-2.6.3-tests.patch
       ]
     else
       [
-        ./dynamic-space-size-envvar-2.5.2-feature.patch
-        ./dynamic-space-size-envvar-2.5.2-tests.patch
+        ./patches/dynamic-space-size-envvar-2.5.2-feature.patch
+        ./patches/dynamic-space-size-envvar-2.5.2-tests.patch
       ];
+
+  postPatch =
+    # On SBCL < 2.5.0, `elf-sans-immobile.test.sh` triggers a bug in ZFS and
+    # causes the build to hang indefinitely. See:
+    # https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5141409041
+    # https://github.com/openzfs/zfs/issues/18135#issuecomment-5141375047
+    # To unbreak Hydra, skip the test.
+    if lib.versionOlder finalAttrs.version "2.5.0" then
+      ''
+        rm tests/elf-sans-immobile.test.sh
+      ''
+    else
+      null;
 
   sbclPatchPhase =
     lib.optionalString (finalAttrs.disabledTestFiles != [ ]) ''
@@ -257,11 +256,6 @@ stdenv.mkDerivation (finalAttrs: {
   # Fails to find `O_LARGEFILE` otherwise.
   env.NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
 
-  # Set minimum macOS version to 10.12 for x86_64-darwin to support clock_gettime()
-  env.SBCL_MACOSX_VERSION_MIN = lib.optionalString (
-    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
-  ) "10.12";
-
   buildPhase = ''
     runHook preBuild
 
@@ -272,11 +266,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postBuild
   '';
 
-  # Tests on ofBorg’s x86_64-darwin platforms are so unstable that a random one
-  # will fail every other run. There’s a deeper problem here; we might as well
-  # disable them entirely so at least the other platforms get to benefit from
-  # testing.
-  doCheck = stdenv.hostPlatform.system != "x86_64-darwin";
+  doCheck = true;
 
   # From the INSTALL docs
   checkPhase = ''
@@ -317,9 +307,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
+  passthru.tests = {
+    inherit stumpwm;
+    inherit (sbclPackages) iolib;
+  };
+
   meta = {
-    # Broken since 2025-09-05 https://hydra.nixos.org/job/nixpkgs/staging-next/sbcl.x86_64-darwin
-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
     description = "Common Lisp compiler";
     homepage = "https://sbcl.org";
     license = lib.licenses.publicDomain; # and FreeBSD
@@ -328,7 +321,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.attrNames bootstrapBinaries ++ [
       # These aren’t bootstrapped using the binary distribution but compiled
       # using a separate (lisp) host
-      "x86_64-darwin"
       "x86_64-linux"
       "aarch64-darwin"
       "aarch64-linux"

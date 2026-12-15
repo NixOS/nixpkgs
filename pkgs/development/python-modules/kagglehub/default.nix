@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kagglehub";
-  version = "1.0.0";
+  version = "1.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kaggle";
     repo = "kagglehub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TwyOC4ym46zjTyikOQk5qyHoMcaY6jHEzHddXKYJwhc=";
+    hash = "sha256-rBMenXfg4eL8nXZek1TerhnOkU/sauoqahW6BBg3IUA=";
   };
 
   build-system = [
@@ -97,6 +97,8 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # Require internet access
     "integration_tests/"
+    # Seg fault
+    "tests/test_dataset_load.py"
   ];
 
   disabledTests = [

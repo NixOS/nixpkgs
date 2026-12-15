@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "soco-cli";
-  version = "0.4.83";
+  version = "0.4.90";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "avantrec";
     repo = "soco-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sVu6mizqUy9AdwGRciez1wnBPTnUcIRBjkAM+IY3n0E=";
+    hash = "sha256-CdLMaVtuFP7kgPtKlO9p+AZ5CqCpZOf6wShGHUMODFc=";
   };
 
   build-system = with python3.pkgs; [ setuptools ];

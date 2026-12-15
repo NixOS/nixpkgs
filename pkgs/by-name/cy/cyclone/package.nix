@@ -5,15 +5,15 @@
   puredata,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "cyclone";
-  version = "unstable-2023-09-12";
+  version = "0.9.4";
 
   src = fetchFromGitHub {
     owner = "porres";
     repo = "pd-cyclone";
-    rev = "7c470fb03db66057a2198843b635ac3f1abde84d";
-    hash = "sha256-ixfnmeoRzV0qEOOIxCV1361t3d59fwxjHWhz9uXQ2ps=";
+    tag = "cyclone_${finalAttrs.version}";
+    hash = "sha256-4XD7dFrY/l7En2RwQs60Glqy3j56ormJWTgCI0t8N+w=";
   };
 
   buildInputs = [ puredata ];
@@ -40,4 +40,4 @@ stdenv.mkDerivation {
     ];
     platforms = lib.platforms.linux;
   };
-}
+})

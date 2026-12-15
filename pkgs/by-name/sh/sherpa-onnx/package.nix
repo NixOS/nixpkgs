@@ -5,15 +5,18 @@
   fetchFromGitHub,
   fetchurl,
   cmake,
-  python3Packages ? { },
+  python3Packages,
   nix-update-script,
+  runCommand,
 
   # dependencies
   alsa-lib,
-  eigen,
+  eigen_5,
   gtest,
+  kissfft,
   nlohmann_json,
   onnxruntime,
+  utf8proc,
 
   # optional features
   cudaSupport ? config.cudaSupport,
@@ -28,17 +31,24 @@ let
   # instead of trying to download them (which fails in the sandbox).
   cache = [
     {
-      name = "espeak-ng-f6fed6c58b5e0998b8e68c6610125e2d07d595a7.zip";
+      name = "kaldi-native-fbank-1.23.3.tar.gz";
       src = fetchurl {
-        url = "https://github.com/csukuangfj/espeak-ng/archive/f6fed6c58b5e0998b8e68c6610125e2d07d595a7.zip";
-        hash = "sha256-cMv0BQ56AUquGRQLBeVySdpHIPVhKEWfvjqTvq+XGuY=";
+        url = "https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.23.3.tar.gz";
+        hash = "sha256-HxS0JtqHAbbhSs9scudRf0JxDXI53Cho5mELj8Rq5LA=";
       };
     }
     {
-      name = "kaldi-native-fbank-1.22.3.tar.gz";
+      name = "kaldi-hmm-gmm-1.4.0.tar.gz";
       src = fetchurl {
-        url = "https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.22.3.tar.gz";
-        hash = "sha256-kXbMZvx84e34XPNVsG4yDFfbYpffdCd/V1GDRoiTz2E=";
+        url = "https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.4.0.tar.gz";
+        hash = "sha256-i/Di4T/p8qjSSsbMjsdLq6Ln2X2+ddprJzOwczsC1Zs=";
+      };
+    }
+    {
+      name = "kaldi_native_io-1.23.2.tar.gz";
+      src = fetchurl {
+        url = "https://github.com/csukuangfj/kaldi_native_io/archive/refs/tags/v1.23.2.tar.gz";
+        hash = "sha256-jA6t06otnK/mLoLC4wdaV7xBysfoP5VTZxQT8HsHBCY=";
       };
     }
     {
@@ -49,52 +59,31 @@ let
       };
     }
     {
-      name = "kaldifst-1.7.17.tar.gz";
+      name = "kaldifst-1.9.2.tar.gz";
       src = fetchurl {
-        url = "https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.7.17.tar.gz";
-        hash = "sha256-xLcBojpAC9qAMlhrAsfg1egTp2WDLfYMI+bfnmKwEPQ=";
+        url = "https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.9.2.tar.gz";
+        hash = "sha256-gAfP3nlPbF4ofQ5eInU8HPNQPJsCUS+81txddeW0H6I=";
       };
     }
     {
-      name = "kaldi-decoder-0.2.11.tar.gz";
+      name = "kaldi-decoder-0.6.5.tar.gz";
       src = fetchurl {
-        url = "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.2.11.tar.gz";
-        hash = "sha256-hcpGJTVZJUHrW6bSGEMAnPNHOPUbKLcfhIgqNpS1KL8=";
+        url = "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.6.5.tar.gz";
+        hash = "sha256-Bf9LA1Drbhj2cNDHiQOzxdq0NuQyHf/ZDvFPJuptfIU=";
       };
     }
     {
-      name = "cargs-1.0.3.tar.gz";
+      name = "openfst-1.8.5-2026-11-21.tar.gz";
       src = fetchurl {
-        url = "https://github.com/likle/cargs/archive/refs/tags/v1.0.3.tar.gz";
-        hash = "sha256-3bolvTXpxsdbxwbBJgAbjOjghNQO83BQ5qppY+g264s=";
+        url = "https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-11-21.tar.gz";
+        hash = "sha256-nqCQ/ZsXz07fvEerSfBkXRtw60jNIQR8GJdQnDeanvE=";
       };
     }
     {
-      name = "piper-phonemize-78a788e0b719013401572d70fef372e77bff8e43.zip";
+      name = "hclust-cpp-2026-02-25.tar.gz";
       src = fetchurl {
-        url = "https://github.com/csukuangfj/piper-phonemize/archive/78a788e0b719013401572d70fef372e77bff8e43.zip";
-        hash = "sha256-iWQaRkiaSJh1RkPOV72pybVLTKRkhf3AK/DchLhmZF0=";
-      };
-    }
-    {
-      name = "openfst-sherpa-onnx-2024-06-19.tar.gz";
-      src = fetchurl {
-        url = "https://github.com/csukuangfj/openfst/archive/refs/tags/sherpa-onnx-2024-06-19.tar.gz";
-        hash = "sha256-XJjoLMUJxWGFAt3khguOoE2EOFDtV+bWtZC2RLJohT0=";
-      };
-    }
-    {
-      name = "hclust-cpp-2024-09-29.tar.gz";
-      src = fetchurl {
-        url = "https://github.com/csukuangfj/hclust-cpp/archive/refs/tags/2024-09-29.tar.gz";
-        hash = "sha256-q6tRRIo8tUJyquB1IpcDBuCyzGR51Z17Geeu5NbO3TM=";
-      };
-    }
-    {
-      name = "kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip";
-      src = fetchurl {
-        url = "https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip";
-        hash = "sha256-SXED5mQWjr45WAt1etvmFvbPhaFlcq9YHKe8QtCrE/0=";
+        url = "https://github.com/csukuangfj/hclust-cpp/archive/refs/tags/2026-02-25.tar.gz";
+        hash = "sha256-jxTgJMcJ1zr7QK5pyyLeS3Pbpny85A8uUYgT2oE5q1Y=";
       };
     }
   ]
@@ -114,35 +103,47 @@ let
       };
     }
   ];
+
+  # Use the same yesno TDNN model and audio sample as upstream's offline CTC test,
+  # pinned to a Hugging Face repository commit:
+  # https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.4/.github/scripts/test-offline-ctc.sh
+  yesnoModelRev = "93a6f1d8f477397fc607a6cb151bff7a68c28589";
+  yesnoModelUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-tdnn-yesno/resolve/${yesnoModelRev}";
+  yesnoModel = fetchurl {
+    url = "${yesnoModelUrl}/model-epoch-14-avg-2.onnx";
+    hash = "sha256-xFIeHlyCwxH5A64skF1Nj53ccKCqjy/+ePRcTWclKsA=";
+  };
+  yesnoTokens = fetchurl {
+    url = "${yesnoModelUrl}/tokens.txt";
+    hash = "sha256-Zai7QPb5kTkd0WnmRjfYZk3ZEn6qeoioyOaUMXK8yMA=";
+  };
+  yesnoWav = fetchurl {
+    url = "${yesnoModelUrl}/test_wavs/0_0_1_1_0_1_1_0.wav";
+    hash = "sha256-04LPuot4IYNfYsfIHYtQnj46WXzeYqGQ1pC8R3IBy5k=";
+  };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sherpa-onnx";
-  version = "1.12.25";
+  version = "2.0.4";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "k2-fsa";
     repo = "sherpa-onnx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NRiqk/YMk3vhlBRrmeMsJ544Xv1b7GCSMQD2ec+xi+k=";
+    hash = "sha256-b0Rr79x/vka8FLq3W0mJ61JOZFEiNskkXOzkRrQ4TnY=";
   };
 
   outputs = [ "out" ] ++ lib.optionals pythonSupport [ "python" ];
 
   separateDebugInfo = true;
 
-  patches = [
-    ./espeak.patch
-  ];
-
   nativeBuildInputs = [
     cmake
-  ]
-  ++ lib.optionals pythonSupport (
-    with python3Packages;
-    [
-      python
-    ]
-  );
+    python3Packages.python
+  ];
 
   buildInputs = [
     onnxruntime
@@ -177,8 +178,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "SHERPA_ONNX_ENABLE_GPU" cudaSupport)
     # Use nixpkgs sources instead of vendored downloads where possible.
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_EIGEN" "${eigen.src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_EIGEN" "${eigen_5.src}")
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KISSFFT" "${kissfft.src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_UTF8PROC" "${utf8proc.src}")
     "-Wno-dev"
   ]
   ++ lib.optionals pythonSupport [
@@ -211,6 +214,27 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
+
+    # Exercise the installed CLI, ONNX Runtime, model loading, and transcription.
+    # Upstream's yesno model test and expected transcripts:
+    # https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-ctc/yesno/
+    tests.offlineRecognition =
+      runCommand "${finalAttrs.pname}-offline-recognition-test"
+        {
+          nativeBuildInputs = [ finalAttrs.finalPackage ];
+        }
+        ''
+          sherpa-onnx-offline \
+            --sample-rate=8000 \
+            --feat-dim=23 \
+            --num-threads=1 \
+            --tokens=${yesnoTokens} \
+            --tdnn-model=${yesnoModel} \
+            ${yesnoWav} > result.txt 2>&1
+
+          grep -Fq '"text": "NNYYNYYN"' result.txt
+          touch $out
+        '';
   };
 
   meta = {
@@ -219,7 +243,10 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ jaredmontoya ];
+    maintainers = with lib.maintainers; [
+      jaredmontoya
+      ryan4yin
+    ];
     mainProgram = "sherpa-onnx";
   };
 })

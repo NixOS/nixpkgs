@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   m4,
   acl,
   libcap,
@@ -16,9 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qihDj0WO8/MUt58gKdsnZ52uHV/+FWm23ld0JRGRXoE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ m4 ];
 
-  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+  buildInputs = [
+    bashNonInteractive # Shebangs of cdda2mp3 and cdda2ogg
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     acl
     libcap
   ];
@@ -30,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
       "-std=gnu89" # Isn't compatible with C23
     ]
     # https://github.com/macports/macports-ports/commit/656932616eebe60f4e8cfd96d8268801dad8224d
-    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
       "-DNO_SCANSTACK"
     ]
   );

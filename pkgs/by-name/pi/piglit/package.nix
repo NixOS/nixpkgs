@@ -29,14 +29,14 @@
 
 stdenv.mkDerivation {
   pname = "piglit";
-  version = "unstable-2025-04-15";
+  version = "0-unstable-2026-11-09";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "mesa";
     repo = "piglit";
-    rev = "d06f7bac988e67db53cbc05dc0b096b00856ab93";
-    hash = "sha256-bH9NjLEldlZwylq7S0q2vC5IQhUej0xZ6wD+mrWBK5A=";
+    rev = "715bb8dd01bc7a3eb2cc76d8f12851bc787116df";
+    hash = "sha256-go2w2IF2TZqkwjeN7n83atMllapi+LuDXZuZhSvdmCs=";
   };
 
   buildInputs = [
@@ -78,6 +78,8 @@ stdenv.mkDerivation {
     substituteInPlace piglit \
       --replace 'script_basename_noext = os.path.splitext(os.path.basename(__file__))[0]' 'script_basename_noext = "piglit"'
   '';
+
+  patches = [ ./mtime-should-be-an-int.patch ];
 
   postInstall = ''
     wrapProgram $out/bin/piglit \

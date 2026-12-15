@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tagparser";
-  version = "12.5.2";
+  version = "12.5.4";
 
   src = fetchFromGitHub {
     owner = "Martchus";
     repo = "tagparser";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QVeEwQFXr2xYKFtrrWumMoo3sVRtCWCVZvwK71BgoSg=";
+    hash = "sha256-cPh2mgqvctUCaSsJAbtEurZzmIc0/SX/OitPFQEn880=";
   };
 
   nativeBuildInputs = [ cmake ];

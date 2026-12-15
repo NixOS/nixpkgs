@@ -6,12 +6,11 @@
   curl,
   eigen_5,
   exiv2,
-  fetchurl,
+  fetchFromGitLab,
   fftw,
   fribidi,
   giflib,
   gsl,
-  ilmbase,
   immer,
   kseexpr,
   lager,
@@ -38,10 +37,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "krita-unwrapped";
 
-  version = "6.0.0";
-  src = fetchurl {
-    url = "mirror://kde/stable/krita/${finalAttrs.version}/krita-${finalAttrs.version}.tar.gz";
-    hash = "sha256-kytodhJvfGKeQn7j0BIwDIKGsFoYQnc1S0FK9kGg8e0=";
+  version = "6.0.5.1";
+  src = fetchFromGitLab {
+    domain = "invent.kde.org";
+    owner = "graphics";
+    repo = "krita";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-lgKDGjFConUS0pHFPCHPVB2uJFHqkP6foebb+7GMcWg=";
   };
 
   nativeBuildInputs = [
@@ -72,7 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
     opencolorio
     xsimd
     curl
-    ilmbase
     immer
     kseexpr
     libmypaint

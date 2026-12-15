@@ -7,12 +7,12 @@
 
 python3.pkgs.buildPythonApplication rec {
   pname = "prometheus_pve_exporter";
-  version = "3.8.2";
+  version = "3.12.0";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-fHXWX4gaoP/DRkBw4HEAveUSdRCd4BJCElvGbaSf1TU=";
+    hash = "sha256-okSPDq2iPo1VTTrCtDp+Dg5DgTUeDfmHmo0dH92CuPo=";
   };
 
   propagatedBuildInputs = with python3.pkgs; [

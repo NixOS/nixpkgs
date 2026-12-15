@@ -17,9 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ which ];
 
-  preConfigure = ''
-    sed -e 's/ *CC *= *gcc$//' -i Makefile.vars
-  '';
+  strictDeps = true;
+
+  patches = [
+    ./fix-cross-toolchains.patch
+  ];
+
+  configurePlatforms = [ ];
 
   configureFlags = [
     "--exec-prefix=$(out)"
@@ -28,6 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enableHO [
     "--enable-ho"
   ];
+
+  makeFlags = [
+    "CC=${stdenv.cc.targetPrefix}cc"
+    # need to directly insert into makeFlags as the makefile expects the binary
+    # in the AR variable to already be passed the `rcs` flags, which requires us to
+    # specify them.
+    "AR=${stdenv.cc.targetPrefix}ar rcs"
+  ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Automated theorem prover for full first-order logic with equality";

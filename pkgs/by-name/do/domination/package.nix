@@ -11,6 +11,7 @@
   makeDesktopItem,
   copyDesktopItems,
   nixosTests,
+  bashNonInteractive,
 }:
 
 let
@@ -30,7 +31,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "domination";
-  version = "1.3.4";
+  version = "1.3.6";
 
   # The .zip releases do not contain the build.xml file
   src = fetchsvn {
@@ -40,9 +41,12 @@ stdenv.mkDerivation {
     # https://sourceforge.net/p/domination/code/HEAD/tree/Domination/ChangeLog.txt
     # Alternatively, look for revs like "changelog update",
     # "new version x.y.z info on website", or "website update for x.y.z".
-    rev = "2664";
-    hash = "sha256-bkaHpqJSc3UvwNT7LwuPUT8xN0g6QypfLSHlLmm8nX8=";
+    rev = "2844";
+    hash = "sha256-CsZp8keaouNUngryhITd5nmy7GbpxiPW7aJR3WMBEw4=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     jdk8
@@ -50,6 +54,10 @@ stdenv.mkDerivation {
     stripJavaArchivesHook
     makeWrapper
     copyDesktopItems
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/domination/mac.command
   ];
 
   buildPhase = ''

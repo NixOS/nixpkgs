@@ -4,6 +4,7 @@
   rustPlatform,
   vimUtils,
   stdenv,
+  nix-update-script,
 }:
 let
   version = "0.3.1-unstable-2023-07-06";
@@ -46,6 +47,19 @@ vimUtils.buildVimPlugin {
 
   # Plugin generates a non lua file output that needs to be manually required
   nvimRequireCheck = "moveline";
+
+  passthru = {
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version=branch"
+        "--generate-lockfile"
+      ];
+      attrPath = "vimPlugins.moveline-nvim.moveline-lib";
+    };
+
+    # needed for the update script
+    inherit moveline-lib;
+  };
 
   meta = {
     description = "Neovim plugin for moving lines up and down";

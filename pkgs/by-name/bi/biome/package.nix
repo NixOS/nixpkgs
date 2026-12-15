@@ -11,16 +11,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "biome";
-  version = "2.4.9";
+  version = "2.6.10";
 
   src = fetchFromGitHub {
     owner = "biomejs";
     repo = "biome";
     rev = "@biomejs/biome@${finalAttrs.version}";
-    hash = "sha256-Fv+jqgwI4UZNwsy5oC+ekXmnJpIqIXWY+ttRbIu+lQg=";
+    hash = "sha256-hajnTLEdfgmaha+Ack8C/CWXTiQAj3ySSo+2GBtMxNE=";
   };
 
-  cargoHash = "sha256-vU7yFXNx3r0aCDdMVra1omo+HgK5OwCohgbjyP3Q5VI=";
+  cargoHash = "sha256-IsjI5M9dsD38YaoYwOXz72Ytvg3co0TlPkhoalwDyHk=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -31,6 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [ gitMinimal ];
+
+  # tests spin up a local HTTP server on 127.0.0.1
+  __darwinAllowLocalNetworking = true;
 
   cargoBuildFlags = [ "-p=biome_cli" ];
   cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
@@ -55,7 +58,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     BIOME_VERSION = finalAttrs.version;
-    LIBGIT2_NO_VENDOR = 1;
     INSTA_UPDATE = "no";
   };
 
@@ -65,6 +67,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   preCheck = ''
+    # cargo test builds the lib, bin and integration test targets with fat LTO
+    # in parallel, each taking ~8-10G of RAM, which OOMs builders with 32G
+    export NIX_BUILD_CORES=$(( NIX_BUILD_CORES > 2 ? 2 : NIX_BUILD_CORES ))
+
+    # without a usable cache dir biome falls back to $TMPDIR (/build), and the
+    # snapshot redactor then mangles any "/build" in test output
+    export XDG_CACHE_HOME="$TMPDIR/xdg-cache"
+
     # tests assume git repository
     git init
 
@@ -72,7 +82,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     unset BIOME_VERSION
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    jsonschema = "${finalAttrs.finalPackage}/share/schema.json";
+  };
 
   meta = {
     description = "Toolchain of the web";

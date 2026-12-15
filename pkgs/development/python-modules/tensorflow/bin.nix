@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchurl,
+  pythonAtLeast,
 
   # buildInputs
   llvmPackages,
@@ -19,7 +20,7 @@
   google-pasta,
   grpcio,
   h5py,
-  libclang,
+  clang,
   numpy,
   opt-einsum,
   packaging,
@@ -30,8 +31,6 @@
   termcolor,
   typing-extensions,
   wrapt,
-  isPy3k,
-  mock,
 
   config,
   cudaSupport ? config.cudaSupport,
@@ -51,20 +50,23 @@ let
   inherit (cudaPackages) cudatoolkit cudnn;
 
   isCudaJetson = cudaSupport && cudaPackages.flags.isJetsonBuild;
+
+  # Free-threaded interpreters need cp3XXt wheels, which upstream does not provide
+  pyVerNoDot =
+    lib.replaceStrings [ "." ] [ "" ] python.pythonVersion
+    + lib.optionalString python.isFreeThreaded "t";
+  # The wheels dlopen CUDA libraries of a specific major version
+  cuda = lib.optionalString cudaSupport (
+    if isCudaJetson then "_jetson" else "_cuda${cudaPackages.cudaMajorVersion}"
+  );
+  key = "${stdenv.system}_${pyVerNoDot}${cuda}";
 in
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "tensorflow" + lib.optionalString cudaSupport "-gpu";
   version = packages."${"version" + lib.optionalString isCudaJetson "_jetson"}";
   format = "wheel";
 
-  src =
-    let
-      pyVerNoDot = lib.strings.stringAsChars (x: lib.optionalString (x != ".") x) python.pythonVersion;
-      platform = stdenv.system;
-      cuda = lib.optionalString cudaSupport (if isCudaJetson then "_jetson" else "_gpu");
-      key = "${platform}_${pyVerNoDot}${cuda}";
-    in
-    fetchurl (packages.${key} or (throw "tensorflow-bin: unsupported configuration: ${key}"));
+  src = fetchurl (packages.${key} or (throw "tensorflow-bin: unsupported configuration: ${key}"));
 
   buildInputs = [ llvmPackages.openmp ];
 
@@ -73,18 +75,32 @@ buildPythonPackage rec {
   ];
 
   nativeBuildInputs =
-    lib.optionals cudaSupport [ addDriverRunpath ]
-    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
+    lib.optionals cudaSupport [
+      addDriverRunpath
+    ]
+    ++ lib.optionals isCudaJetson [
+      cudaPackages.autoAddCudaCompatRunpath
+    ];
 
+  pythonRemoveDeps = [
+    "libclang"
+    "keras"
+  ]
+  # google-pasta is broken on python>=3.14 and only used by the tf_upgrade_v2 migration tool
+  ++ lib.optionals (pythonAtLeast "3.14") [
+    "google_pasta"
+  ];
+  pythonRelaxDeps = [
+    "h5py"
+  ];
   dependencies = [
     absl-py
     astunparse
     flatbuffers
     gast
-    google-pasta
     grpcio
     h5py
-    libclang
+    clang
     ml-dtypes
     numpy
     opt-einsum
@@ -97,12 +113,19 @@ buildPythonPackage rec {
     typing-extensions
     wrapt
   ]
-  ++ lib.optional (!isPy3k) mock;
-
-  pythonRemoveDeps = [
-    "libclang"
-    "keras"
+  ++ lib.optionals (!pythonAtLeast "3.14") [
+    google-pasta
   ];
+
+  postInstall =
+    # This is a wrapper around `tensorboard.main` which collides with the actual `tensorboard` package
+    ''
+      rm $out/bin/tensorboard
+    ''
+    # Requires google-pasta, which is broken on python>=3.14
+    + lib.optionalString (pythonAtLeast "3.14") ''
+      rm $out/bin/tf_upgrade_v2
+    '';
 
   preConfigure = ''
     unset SOURCE_DATE_EPOCH
@@ -121,25 +144,26 @@ buildPythonPackage rec {
   '';
 
   postFixup =
-    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
-    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
-    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
-    # Hence, we manually rename the package to `tensorflow`.
-    lib.optionalString ((builtins.match ".*tensorflow_cpu.*" src.url) != null) ''
+    let
+      distName = lib.head (lib.splitString "-" (baseNameOf finalAttrs.src.url));
+    in
+    # The cpu-only and CUDA 13 wheels are named `tensorflow_cpu` and `tensorflow_cuda13`.
+    # Rename them to `tensorflow`, as expected by the pythonRuntimeDepsCheck of dependent packages.
+    lib.optionalString (distName != "tensorflow") ''
       (
         cd $out/${python.sitePackages}
 
-        dest="tensorflow-${version}.dist-info"
+        dest="tensorflow-${finalAttrs.version}.dist-info"
 
-        mv tensorflow_cpu-${version}.dist-info "$dest"
+        mv ${distName}-${finalAttrs.version}.dist-info "$dest"
 
         (
           cd "$dest"
 
           substituteInPlace METADATA \
-            --replace-fail "tensorflow_cpu" "tensorflow"
+            --replace-fail "${distName}" "tensorflow"
           substituteInPlace RECORD \
-            --replace-fail "tensorflow_cpu" "tensorflow"
+            --replace-fail "${distName}" "tensorflow"
         )
       )
     ''
@@ -169,18 +193,23 @@ buildPythonPackage rec {
         # TODO: Create this list programmatically, and remove paths that aren't
         # actually needed.
         rrPathArr=(
-          "$out/${python.sitePackages}/tensorflow/"
+          "$out/${python.sitePackages}/tensorflow.libs"
+          "$out/${python.sitePackages}/tensorflow"
+          "$out/${python.sitePackages}/tensorflow/compiler/mlir/lite/python"
+          "$out/${python.sitePackages}/tensorflow/compiler/mlir/quantization/tensorflow/python"
+          "$out/${python.sitePackages}/tensorflow/compiler/mlir/stablehlo"
+          "$out/${python.sitePackages}/tensorflow/compiler/mlir/tensorflow_to_stablehlo/python"
+          "$out/${python.sitePackages}/tensorflow/compiler/tf2tensorrt"
+          "$out/${python.sitePackages}/tensorflow/compiler/tf2xla/ops"
           "$out/${python.sitePackages}/tensorflow/core/kernels"
-          "$out/${python.sitePackages}/tensorflow/compiler/mlir/stablehlo/"
-          "$out/${python.sitePackages}/tensorflow/compiler/tf2tensorrt/"
-          "$out/${python.sitePackages}/tensorflow/compiler/tf2xla/ops/"
-          "$out/${python.sitePackages}/tensorflow/include/external/ml_dtypes/"
-          "$out/${python.sitePackages}/tensorflow/lite/experimental/microfrontend/python/ops/"
-          "$out/${python.sitePackages}/tensorflow/lite/python/analyzer_wrapper/"
-          "$out/${python.sitePackages}/tensorflow/lite/python/interpreter_wrapper/"
-          "$out/${python.sitePackages}/tensorflow/lite/python/metrics/"
-          "$out/${python.sitePackages}/tensorflow/lite/python/optimize/"
-          "$out/${python.sitePackages}/tensorflow/python/"
+          "$out/${python.sitePackages}/tensorflow/include/external/ml_dtypes"
+          "$out/${python.sitePackages}/tensorflow/lite/experimental/microfrontend/python/ops"
+          "$out/${python.sitePackages}/tensorflow/lite/python"
+          "$out/${python.sitePackages}/tensorflow/lite/python/analyzer_wrapper"
+          "$out/${python.sitePackages}/tensorflow/lite/python/interpreter_wrapper"
+          "$out/${python.sitePackages}/tensorflow/lite/python/metrics"
+          "$out/${python.sitePackages}/tensorflow/lite/python/optimize"
+          "$out/${python.sitePackages}/tensorflow/python"
           "$out/${python.sitePackages}/tensorflow/python/autograph/impl/testing"
           "$out/${python.sitePackages}/tensorflow/python/client"
           "$out/${python.sitePackages}/tensorflow/python/data/experimental/service"
@@ -191,9 +220,9 @@ buildPythonPackage rec {
           "$out/${python.sitePackages}/tensorflow/python/platform"
           "$out/${python.sitePackages}/tensorflow/python/profiler/internal"
           "$out/${python.sitePackages}/tensorflow/python/saved_model"
+          "$out/${python.sitePackages}/tensorflow/python/tpu"
           "$out/${python.sitePackages}/tensorflow/python/util"
           "$out/${python.sitePackages}/tensorflow/tsl/python/lib/core"
-          "$out/${python.sitePackages}/tensorflow.libs/"
           "${rpath}"
         )
 
@@ -217,14 +246,6 @@ buildPythonPackage rec {
       ln -s ${cudaPackages.cuda_nvcc} "$out/${python.sitePackages}/tensorflow/cuda"
     '';
 
-  # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
-  # and the propagated input tensorboard, which causes environment collisions.
-  # Another possibility would be to have tensorboard only in the buildInputs
-  # See https://github.com/NixOS/nixpkgs/pull/44381 for more information.
-  postInstall = ''
-    rm $out/bin/tensorboard
-  '';
-
   pythonImportsCheck = [
     "tensorflow"
     "tensorflow.python"
@@ -237,8 +258,7 @@ buildPythonPackage rec {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.asl20;
     maintainers = [ ];
-    badPlatforms = [ "x86_64-darwin" ];
     # unsupported combination
-    broken = stdenv.hostPlatform.isDarwin && cudaSupport;
+    broken = stdenv.hostPlatform.isDarwin && cudaSupport || !(packages ? ${key});
   };
-}
+})

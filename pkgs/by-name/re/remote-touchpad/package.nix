@@ -10,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "remote-touchpad";
-  version = "1.5.3";
+  version = "1.5.6";
 
   src = fetchFromGitHub {
     owner = "unrud";
     repo = "remote-touchpad";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-9K/AdkfpQbXPDIwai3h98G4lo4p8c/yTLxirhbo03U4=";
+    sha256 = "sha256-kQg0dwWqvR5MTxIVw/2VXnL4JqNx1JHU9ec0o7hnwBs=";
   };
 
   buildInputs = [
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
   ];
   tags = [ "portal,x11" ];
 
-  vendorHash = "sha256-nkzvE59H7adyzveXYFI1NVwIh8chBRrVZZKfLY0fEaw=";
+  vendorHash = "sha256-cCfIdWvSWFddaF1k8tpXsB1l2hwJ0kyfnpZBPcf6aDM=";
 
   meta = {
     description = "Control mouse and keyboard from the web browser of a smartphone";

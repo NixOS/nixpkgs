@@ -1,29 +1,47 @@
 {
-  aria2,
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  qt6,
   cmake,
   extraPackages ? [
-    aria2
-    ffmpeg
     python3
+    deno
+    ffmpeg
+    yt-dlp
+    gallery-dl
+    you-get
+    svtplay-dl
+    aria2
+    wget2
   ],
-  fetchFromGitHub,
-  ffmpeg,
-  lib,
   python3,
-  qt6,
-  stdenv,
+  deno,
+  ffmpeg,
+  yt-dlp,
+  gallery-dl,
+  you-get,
+  svtplay-dl,
+  aria2,
+  wget2,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "media-downloader";
-  version = "5.4.9";
+  version = "5.6.8";
 
   src = fetchFromGitHub {
     owner = "mhogomchungu";
     repo = "media-downloader";
     rev = finalAttrs.version;
-    hash = "sha256-afQ3Tra7hUjrG3vs4XBfmvSOBrhG7k5fkEMDr6WF+Fo=";
+    hash = "sha256-IgA+RZp20GXAboNJrJPPKIZvSMEl7Zf1EJ8aIroU9Vo=";
   };
+
+  postPatch = ''
+    substituteInPlace src/settings.cpp \
+      --replace-fail 'return this->getOption( "UseSystemEngine",false ) ;' \
+                     'return this->getOption( "UseSystemEngine",true ) ;'
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -35,7 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtwayland
   ];
 
-  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath extraPackages}" ];
+  qtWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath extraPackages)
+  ];
 
   meta = {
     description = "Qt/C++ GUI front end for yt-dlp and others";

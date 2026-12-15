@@ -8,8 +8,8 @@
   makeWrapper,
   pkg-config,
   wrapGAppsHook3,
-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-  systemd,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+  systemdLibs,
   dbusSupport ? stdenv.hostPlatform.isLinux,
   dbus,
   pcsclite,
@@ -27,13 +27,13 @@ assert systemdSupport -> dbusSupport;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pcsc-tools";
-  version = "1.7.4";
+  version = "1.7.5";
 
   src = fetchFromGitHub {
     owner = "LudovicRousseau";
     repo = "pcsc-tools";
     tag = finalAttrs.version;
-    hash = "sha256-LSu+s/XcO4wM3Yvc1G/70ak+4KW+wKQ9dRm9Fdm+NsE=";
+    hash = "sha256-xakJwBzsZfqSLZ2wwwQoWtNIC82zOwOtm5CEVx4d+q4=";
   };
 
   configureFlags = [
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
       perlPackages.perl
       pcsclite
     ]
-    ++ lib.optional systemdSupport systemd;
+    ++ lib.optional systemdSupport systemdLibs;
 
   nativeBuildInputs = [
     autoconf-archive

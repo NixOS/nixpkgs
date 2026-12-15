@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "leetgo";
-  version = "1.4.16";
+  version = "1.5.2";
 
   src = fetchFromGitHub {
     owner = "j178";
     repo = "leetgo";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rhMEeVkH9Z0pvtOtxooZKaiIQYyc067vqdSB9SIvqxg=";
+    hash = "sha256-mHZ5wyl0uyuC/Zg3ZAwK313tAIRxAm34JScbfD2x8Sg=";
   };
 
-  vendorHash = "sha256-nKGLjpxtjcoR1mO1/ZhDoLubzfkws2nE5qvk2jqYGf4=";
+  vendorHash = "sha256-76+VsB1tHkMNL6Yzd2Zl+o+GiVgMAhf2XFQkErLA2lQ=";
 
   nativeBuildInputs = [ installShellFiles ];
 

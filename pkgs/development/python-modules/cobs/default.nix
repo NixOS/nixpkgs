@@ -2,17 +2,20 @@
   lib,
   buildPythonPackage,
   fetchPypi,
+  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "cobs";
-  version = "1.2.2";
-  format = "setuptools";
+  version = "1.2.3";
+  pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-291eMhEdcnhvg9DCaSFdzWrGKbGsGWLGh4Ih87LKmNo=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-0uDByZrRBdM/GGzU6gayXjvhMPapEAwKEPh/wMEP8ps=";
   };
+
+  build-system = [ setuptools ];
 
   checkPhase = ''
     runHook preCheck
@@ -38,4 +41,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ kip93 ];
   };
-}
+})

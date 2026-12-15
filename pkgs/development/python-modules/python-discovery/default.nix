@@ -14,18 +14,19 @@
   # tests
   pytest-mock,
   pytestCheckHook,
+  vermin,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-discovery";
-  version = "1.2.0";
+  version = "1.6.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-discovery";
     tag = finalAttrs.version;
-    hash = "sha256-gkyrI1nsuaFN1Njf8Faifei4qz4Cdy/YWZf8Nd0WrwY=";
+    hash = "sha256-9CHK00PQ1x5L1OntVTSCmq08zFIR9FhHwEI+3jUobL4=";
   };
 
   build-system = [
@@ -43,6 +44,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytest-mock
     pytestCheckHook
+    vermin
   ];
 
   meta = {

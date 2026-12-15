@@ -48,12 +48,14 @@ stdenv.mkDerivation rec {
     done
   '';
 
+  passthru.saneBackendNames = [ "dsseries" ];
+
   meta = {
     description = "Brother DSSeries SANE backend driver";
     homepage = "http://www.brother.com";
     platforms = lib.platforms.linux;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [ callahad ];
+    maintainers = [ ];
   };
 }

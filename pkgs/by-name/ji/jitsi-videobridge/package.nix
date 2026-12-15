@@ -4,28 +4,32 @@
   fetchurl,
   makeWrapper,
   dpkg,
+  bashNonInteractive,
   jre_headless,
   openssl,
   nixosTests,
 }:
 
-let
+stdenv.mkDerivation (finalAttrs: {
   pname = "jitsi-videobridge2";
-  version = "2.3-249-g9a2123ad4";
+  version = "2.3-358-gf8efaa72c";
   src = fetchurl {
-    url = "https://download.jitsi.org/stable/jitsi-videobridge2_${version}-1_all.deb";
-    sha256 = "b8hYuDyweRLAagaehHMzC2/XjZHNlxMchM8za8zPtj4=";
+    url = "https://download.jitsi.org/stable/jitsi-videobridge2_${finalAttrs.version}-1_all.deb";
+    hash = "sha256-y2noofWCKE+dV5UcwPM24OKrGgtPOWtu2LNXa+pBw4w=";
   };
-in
-stdenv.mkDerivation {
-  inherit pname version src;
 
   dontBuild = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     dpkg
     makeWrapper
   ];
+
+  # Shebangs of jvb.sh and the other scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall
@@ -67,4 +71,4 @@ stdenv.mkDerivation {
     platforms = lib.platforms.linux;
     mainProgram = "jitsi-videobridge";
   };
-}
+})

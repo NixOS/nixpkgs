@@ -7,19 +7,21 @@
   nodejs,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm,
+  pnpm_10,
 }:
-
+let
+  pnpm = pnpm_10;
+in
 buildPythonPackage rec {
   pname = "yt-dlp-ejs";
-  version = "0.8.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yt-dlp";
     repo = "ejs";
     tag = version;
-    hash = "sha256-+tOA9sPk0BGJHFQCoAC8y5Bz3UcjgIPDQ8WDPkRlW5k=";
+    hash = "sha256-FcPmzfDM+mkxAxY4+MsMjgelQdb33z81351pNeBFKaM=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -27,9 +29,10 @@ buildPythonPackage rec {
       pname
       version
       src
+      pnpm
       ;
-    fetcherVersion = 2;
-    hash = "sha256-3hhwKUzfdlKmth4uRlfBSdxEOIfhAVaq2PZIOHWGWiM=";
+    fetcherVersion = 3;
+    hash = "sha256-95++ahL7kOLuD79jwYy4Qs7K2Ai8OCqib/0ZzN2c4+c=";
   };
 
   build-system = [
@@ -56,7 +59,8 @@ buildPythonPackage rec {
     ];
     maintainers = with lib.maintainers; [
       SuperSandro2000
-      FlameFlag
+      _4evy
+      zowoq
     ];
   };
 }

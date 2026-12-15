@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "lifecycled";
-  version = "3.3.0";
+  version = "3.7.1";
 
   src = fetchFromGitHub {
     owner = "buildkite";
     repo = "lifecycled";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-zskN2T0+1xZPjppggeGpPFuQ8/AgPNyN77F33rDoghc=";
+    sha256 = "sha256-ljZ1w57YwnNW84zi8Oho84zc3KN1IArHUccKQrhXKlQ=";
   };
 
-  vendorHash = "sha256-q5wYKSLHRzL+UGn29kr8+mUupOPR1zohTscbzjMRCS0=";
+  vendorHash = "sha256-OJodZspW02qHvLg/eZe0PbTPAn/PsA4YPgzszdu09+w=";
 
   postInstall = ''
     mkdir -p $out/lib/systemd/system

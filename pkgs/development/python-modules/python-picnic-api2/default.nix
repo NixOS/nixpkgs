@@ -3,6 +3,7 @@
   fetchFromGitHub,
   hatchling,
   lib,
+  pydantic,
   pytestCheckHook,
   pythonAtLeast,
   requests,
@@ -11,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "python-picnic-api2";
-  version = "1.3.4";
+  version = "2.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codesalatdev";
     repo = "python-picnic-api";
     tag = "v${version}";
-    hash = "sha256-ytzzGr/z0jrsudtCBrcvGITo4DxxC8JCmSmQ8ybeomM=";
+    hash = "sha256-k84FTGUI3qtsBAALF1NEzKUK/UMWUxgLQ3accGim4kY=";
   };
 
   postPatch = lib.optionalString (pythonAtLeast "3.14") ''
@@ -28,7 +29,12 @@ buildPythonPackage rec {
 
   build-system = [ hatchling ];
 
+  pythonRelaxDeps = [
+    "pydantic"
+  ];
+
   dependencies = [
+    pydantic
     requests
     typing-extensions
   ];

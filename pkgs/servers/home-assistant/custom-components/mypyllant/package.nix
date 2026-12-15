@@ -1,6 +1,7 @@
 {
   buildHomeAssistantComponent,
   fetchFromGitHub,
+  home-assistant,
   lib,
 
   # dependencies
@@ -11,21 +12,21 @@
   aioresponses,
   polyfactory,
   pytest-cov-stub,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytest-xdist,
   pytestCheckHook,
 }:
 
-buildHomeAssistantComponent rec {
+buildHomeAssistantComponent (finalAttrs: {
   owner = "signalkraft";
   domain = "mypyllant";
-  version = "0.9.12";
+  version = "0.9.21";
 
   src = fetchFromGitHub {
     owner = "signalkraft";
     repo = "mypyllant-component";
-    tag = "v${version}";
-    hash = "sha256-vXzcVua2cGQXXeug6Zy4AAeTok+BLH5k+krq3UBuQjw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-GLNO1ParujXuLfRBaLnPUUFiU2DFSuw8pdW7KomULvg=";
   };
 
   dependencies = [
@@ -35,18 +36,19 @@ buildHomeAssistantComponent rec {
 
   nativeCheckInputs = [
     aioresponses
+    home-assistant
     polyfactory
     pytest-cov-stub
-    pytest-homeassistant-custom-component
+    pytest-homeassistant
     pytest-xdist
     pytestCheckHook
   ];
 
   meta = {
     description = "Unofficial Home Assistant integration for interacting with myVAILLANT";
-    changelog = "https://github.com/signalkraft/mypyllant-component/releases/tag/${src.tag}";
+    changelog = "https://github.com/signalkraft/mypyllant-component/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://github.com/signalkraft/mypyllant-component";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ urbas ];
   };
-}
+})

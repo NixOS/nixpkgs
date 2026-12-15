@@ -19,6 +19,7 @@
   freetype,
   irrlicht,
   libevent,
+  libdecor,
   libgit2,
   libGL,
   libGLU,
@@ -54,7 +55,6 @@ let
 
   maintainers = with lib.maintainers; [
     OPNA2608
-    redhawk
   ];
 
   deps = import ./deps.nix;
@@ -276,6 +276,7 @@ let
         --prefix PATH : ${lib.makeBinPath [ mono ]} \
         --prefix LD_LIBRARY_PATH : ${
           lib.makeLibraryPath [
+            libdecor
             libGL
             libx11
             libxkbcommon

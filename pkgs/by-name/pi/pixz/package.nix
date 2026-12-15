@@ -19,14 +19,17 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "pixz";
   version = "1.0.7";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    asciidoc
   ];
   buildInputs = [
     libtool
-    asciidoc
     libxslt
     libxml2
     docbook_xml_dtd_45
@@ -49,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Parallel compressor/decompressor for xz format";
+    homepage = "https://github.com/vasi/pixz";
     license = lib.licenses.bsd2;
     maintainers = [ lib.maintainers.raskin ];
     platforms = lib.platforms.unix;

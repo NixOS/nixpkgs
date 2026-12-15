@@ -16,6 +16,7 @@ let
   proxy_env = config.networking.proxy.envVars;
   settingsFormat = pkgs.formats.json { };
   daemonSettingsFile = settingsFormat.generate "daemon.json" cfg.daemon.settings;
+  autoPrune = import ./docker-autoprune-lib.nix { inherit lib utils; };
 in
 
 {
@@ -149,64 +150,7 @@ in
       '';
     };
 
-    autoPrune = {
-      enable = mkOption {
-        type = types.bool;
-        default = false;
-        description = ''
-          Whether to periodically prune Docker resources. If enabled, a
-          systemd timer will run `docker system prune -f`
-          as specified by the `dates` option.
-        '';
-      };
-
-      flags = mkOption {
-        type = types.listOf types.str;
-        default = [ ];
-        example = [ "--all" ];
-        description = ''
-          Any additional flags passed to {command}`docker system prune`.
-        '';
-      };
-
-      dates = mkOption {
-        default = "weekly";
-        type = types.str;
-        description = ''
-          Specification (in the format described by
-          {manpage}`systemd.time(7)`) of the time at
-          which the prune will occur.
-        '';
-      };
-
-      randomizedDelaySec = mkOption {
-        default = "0";
-        type = types.singleLineStr;
-        example = "45min";
-        description = ''
-          Add a randomized delay before each auto prune.
-          The delay will be chosen between zero and this value.
-          This value must be a time span in the format specified by
-          {manpage}`systemd.time(7)`
-        '';
-      };
-
-      persistent = mkOption {
-        default = true;
-        type = types.bool;
-        example = false;
-        description = ''
-          Takes a boolean argument. If true, the time when the service
-          unit was last triggered is stored on disk. When the timer is
-          activated, the service unit is triggered immediately if it
-          would have been triggered at least once during the time when
-          the timer was inactive. Such triggering is nonetheless
-          subject to the delay imposed by RandomizedDelaySec=. This is
-          useful to catch up on missed runs of the service when the
-          system was powered down.
-        '';
-      };
-    };
+    autoPrune = autoPrune.mkOptions "virtualisation.docker";
 
     package = mkPackageOption pkgs "docker" { };
 
@@ -304,36 +248,11 @@ in
         };
       };
 
-      systemd.services.docker-prune = {
-        description = "Prune docker resources";
-
-        restartIfChanged = false;
-        unitConfig.X-StopOnRemoval = false;
-
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = utils.escapeSystemdExecArgs (
-            [
-              (lib.getExe cfg.package)
-              "system"
-              "prune"
-              "-f"
-            ]
-            ++ cfg.autoPrune.flags
-          );
-        };
-
-        startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
-        after = [ "docker.service" ];
-        requires = [ "docker.service" ];
+      systemd.services.docker-prune = autoPrune.mkService {
+        inherit (cfg) package autoPrune;
       };
 
-      systemd.timers.docker-prune = mkIf cfg.autoPrune.enable {
-        timerConfig = {
-          RandomizedDelaySec = cfg.autoPrune.randomizedDelaySec;
-          Persistent = cfg.autoPrune.persistent;
-        };
-      };
+      systemd.timers.docker-prune = mkIf cfg.autoPrune.enable (autoPrune.mkTimer cfg.autoPrune);
 
       assertions = [
         {
@@ -342,7 +261,8 @@ in
             -> config.hardware.graphics.enable32Bit or false;
           message = "Option enableNvidia on x86_64 requires 32-bit support libraries";
         }
-      ];
+      ]
+      ++ autoPrune.mkAssertions "virtualisation.docker" cfg.autoPrune;
 
       virtualisation.docker.daemon.settings = {
         group = "docker";

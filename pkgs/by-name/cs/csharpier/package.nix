@@ -1,11 +1,18 @@
-{ buildDotnetGlobalTool, lib }:
+{
+  buildDotnetGlobalTool,
+  lib,
+  dotnetCorePackages,
+}:
 
 buildDotnetGlobalTool {
   pname = "csharpier";
-  version = "1.2.6";
+  version = "1.4.2";
   executables = "csharpier";
 
-  nugetHash = "sha256-SaBHGaaeg/1c4okHN1Pn8caGZgfLJ/KsGRqgUiAqKlQ=";
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
+
+  nugetHash = "sha256-oUqMa388z2Ni4Q3E1pBIVdRwoRVQ5D+3z9WpQ1qops0=";
 
   meta = {
     description = "Opinionated code formatter for C#";

@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchgit {
     url = "https://git.seabios.org/seabios.git";
-    rev = "rel-${finalAttrs.version}";
+    tag = "rel-${finalAttrs.version}";
     hash = "sha256-eDQpl8Mf30p9WRvsNW192ISfBnEtMCdsWjUbWMXWmWw=";
   };
 
@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     # https://www.seabios.org/Build_overview#Distribution_builds
-    "EXTRAVERSION=\"-nixpkgs\""
+    "EXTRAVERSION=-nixpkgs"
   ];
 
   hardeningDisable = [
@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     firmware = "${finalAttrs.finalPackage}/share/seabios/${biosfile}";
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.seabios.org";
     description = "Open source implementation of a 16bit x86 BIOS";
@@ -106,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
       It can run in an emulator or it can run natively on x86 hardware with the
       use of coreboot.
     '';
-    license = with lib.licenses; [ lgpl3Plus ];
+    license = lib.licenses.lgpl3Plus;
     maintainers = with lib.maintainers; [ sigmasquadron ];
     platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isUnix lib.systems.inspect.patterns.isx86;
     badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];

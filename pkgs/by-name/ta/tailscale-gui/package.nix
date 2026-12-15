@@ -5,15 +5,24 @@
   xar,
   cpio,
   pbzx,
+  makeWrapper,
+  writeShellApplication,
+  cacert,
+  curl,
+  jq,
+  common-updater-scripts,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tailscale-gui";
-  version = "1.92.3";
+  version = "1.104.7";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
-    hash = "sha256-K5tJHyFhqnxV4KHzr7YOHRoH33vk+dq+EVWyUo88nuI=";
+    hash = "sha256-Dsq2DgmNMfnL0zSGdHQpPcCJeBVGZdp1w/P+H4IV1uc=";
   };
 
   dontUnpack = true;
@@ -22,6 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     xar
     cpio
     pbzx
+    makeWrapper
   ];
 
   installPhase = ''
@@ -30,14 +40,27 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cd Distribution.pkg
     pbzx -n Payload | cpio -i
 
-    mkdir -p $out/Applications/Tailscale.app
-    mkdir -p $out/bin
+    mkdir -p $out/Applications
 
-    cp -R Contents $out/Applications/Tailscale.app/
-    ln -s "$out/Applications/Tailscale.app/Contents/MacOS/Tailscale" "$out/bin/tailscale"
+    cp -R Tailscale.app $out/Applications/
+    makeWrapper "$out/Applications/Tailscale.app/Contents/MacOS/Tailscale" "$out/bin/tailscale"
 
     runHook postInstall
   '';
+
+  passthru.updateScript = lib.getExe (writeShellApplication {
+    name = "tailscale-gui-update-script";
+    runtimeInputs = [
+      cacert
+      curl
+      jq
+      common-updater-scripts
+    ];
+    text = ''
+      version=$(curl --silent "https://pkgs.tailscale.com/stable/?mode=json&os=darwin" | jq -r '.MacZipsVersion')
+      update-source-version tailscale-gui "$version"
+    '';
+  });
 
   meta = {
     description = "Tailscale GUI client for macOS";
@@ -45,7 +68,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     changelog = "https://tailscale.com/changelog#client";
     license = lib.licenses.unfree;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [ anish ];
+    maintainers = with lib.maintainers; [
+      anish
+      Br1ght0ne
+    ];
     platforms = lib.platforms.darwin;
   };
 })

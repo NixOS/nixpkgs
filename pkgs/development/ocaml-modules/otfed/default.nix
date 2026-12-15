@@ -2,6 +2,7 @@
   lib,
   buildDunePackage,
   fetchFromGitHub,
+  fetchpatch,
   base,
   ppx_deriving,
   ppx_inline_test,
@@ -9,18 +10,24 @@
   alcotest,
 }:
 
-buildDunePackage rec {
+buildDunePackage (finalAttrs: {
   pname = "otfed";
-  version = "0.3.1";
-
-  minimalOCamlVersion = "4.08";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "gfngfn";
-    repo = pname;
-    rev = version;
-    hash = "sha256-6QCom9nrz0B5vCmuBzqsM0zCs8tBLJC6peig+vCgMVA=";
+    repo = "otfed";
+    tag = finalAttrs.version;
+    hash = "sha256-RxFLlI2qrM/7TmctNB3sPfqkYcZgsc1W3z36xzE5XXY=";
   };
+
+  patches = [
+    # Compatibility with alcotest 1.10
+    (fetchpatch {
+      url = "https://github.com/gfngfn/otfed/commit/2ace054bba629b80af9c70b4599a66a9eb0a33d0.patch";
+      hash = "sha256-0zuHMghD4UuK42dii8J//q35+89y7MGBIDpI9yGPbRM=";
+    })
+  ];
 
   buildInputs = [
     uutf
@@ -44,4 +51,4 @@ buildDunePackage rec {
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.vbgl ];
   };
-}
+})

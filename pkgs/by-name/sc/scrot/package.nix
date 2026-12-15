@@ -9,20 +9,24 @@
   libxext,
   libxfixes,
   libxcomposite,
-  libxinerama,
+  libxrandr,
   pkg-config,
   libbsd,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "scrot";
-  version = "1.12.1";
+  version = "2.0.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "resurrecting-open-source-projects";
     repo = "scrot";
-    rev = finalAttrs.version;
-    sha256 = "sha256-ExZH+bjpEvdbSYM8OhV+cyn4j+0YrHp5/b+HsHKAHCA=";
+    tag = finalAttrs.version;
+    hash = "sha256-sxvopl04sMHyI3v2SH5O+QnlMneWThJKgFzYIe7t/58=";
   };
 
   nativeBuildInputs = [
@@ -37,16 +41,19 @@ stdenv.mkDerivation (finalAttrs: {
     libxext
     libxfixes
     libxcomposite
-    libxinerama
+    libxrandr
     libbsd
   ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     homepage = "https://github.com/resurrecting-open-source-projects/scrot";
     description = "Command-line screen capture utility";
     mainProgram = "scrot";
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ ethancedwards8 ];
     license = lib.licenses.mitAdvertising;
   };
 })

@@ -15,6 +15,7 @@
 
   # dependencies
   cloudpickle,
+  hoptorch,
   packaging,
   pyvers,
   tensordict,
@@ -53,6 +54,7 @@
   minari,
   pandas,
   pillow,
+  pyarrow,
   requests,
   scikit-learn,
   torchvision,
@@ -68,21 +70,23 @@
   # tests
   imageio,
   pytest-rerunfailures,
+  pytest-xdist,
   pytestCheckHook,
   pyyaml,
   scipy,
+  writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "torchrl";
-  version = "0.11.1";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytorch";
     repo = "rl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1S/A9zb6hlRYIV8Jf1lQ31TzxuA16lDiQHTu+Y6WSQk=";
+    hash = "sha256-AxnTz+Z2aChf5d2Sh5cCfzl0hVs/HJnvorQpdkl0nQ0=";
   };
 
   postPatch = ''
@@ -101,12 +105,16 @@ buildPythonPackage (finalAttrs: {
   ];
   dontUseCmakeConfigure = true;
 
+  pythonRelaxDeps = [
+    "tensordict"
+  ];
   dependencies = [
     cloudpickle
+    hoptorch
     numpy
     packaging
-    tensordict
     pyvers
+    tensordict
     torch
   ];
 
@@ -145,11 +153,13 @@ buildPythonPackage (finalAttrs: {
       vmas
     ];
     offline-data = [
+      datasets
       h5py
       huggingface-hub
       minari
       pandas
       pillow
+      pyarrow
       requests
       scikit-learn
       torchvision
@@ -162,7 +172,6 @@ buildPythonPackage (finalAttrs: {
       # procgen (unpackaged)
     ];
     rendering = [ moviepy ];
-    replay-buffer = [ torch ];
     utils = [
       git
       hydra-core
@@ -187,15 +196,28 @@ buildPythonPackage (finalAttrs: {
     export XDG_RUNTIME_DIR=$(mktemp -d)
   '';
 
+  pytestFlags = [
+    # Tests memory consumption grows significantly with the number of parallel processes
+    # -> Limit the number of parallel jobs to prevent OOMing
+    "--maxprocesses=16"
+
+    # Some tests are flaky when ran with pytest-xdist. Give them 2 more chances to succeed.
+    "--reruns=3"
+    "--reruns-delay=1"
+  ];
+
   nativeCheckInputs = [
-    h5py
     gymnasium
+    h5py
+    hydra-core
     imageio
     pytest-rerunfailures
+    pytest-xdist
     pytestCheckHook
     pyyaml
     scipy
     torchvision
+    writableTmpDirAsHomeHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.atari
   ++ finalAttrs.passthru.optional-dependencies.gym-continuous
@@ -203,6 +225,17 @@ buildPythonPackage (finalAttrs: {
   ++ finalAttrs.passthru.optional-dependencies.rendering;
 
   disabledTests = [
+    # mujoco.FatalError: an OpenGL platform library has not been loaded into this process, this most
+    # likely means that a valid OpenGL context has not been created before mjr_makeContext was
+    # called
+    "test_from_pixels_spec_and_rollout"
+    "test_render_every"
+    "test_vecenvs_env"
+
+    # Hang forever
+    "test_pixels_only_drops_observation_key"
+    "test_render_method"
+
     # Require network
     "test_create_or_load_dataset"
     "test_from_text_env_tokenizer"
@@ -223,6 +256,9 @@ buildPythonPackage (finalAttrs: {
     # ray.exceptions.RuntimeEnvSetupError: Failed to set up runtime environment
     "TestRayCollector"
 
+    # AttributeError: module 'ray.internal' has no attribute 'free'
+    "test_ray_collector_stats"
+
     # torchrl is incompatible with gymnasium>=1.0
     # https://github.com/pytorch/rl/discussions/2483
     "test_resetting_strategies"
@@ -242,9 +278,6 @@ buildPythonPackage (finalAttrs: {
     "test_auto_register"
     "test_info_dict_reader"
 
-    # mujoco.FatalError: an OpenGL platform library has not been loaded into this process, this most likely means that a valid OpenGL context has not been created before mjr_makeContext was called
-    "test_vecenvs_env"
-
     # ValueError: Can't write images with one color channel.
     "test_log_video"
 
@@ -263,9 +296,12 @@ buildPythonPackage (finalAttrs: {
     "test_trans_serial_env_check"
     "test_transform_env"
 
-    # undeterministic
+    # nondeterministic
     "test_distributed_collector_updatepolicy"
     "test_timeit"
+
+    # AssertionError: assert tensor(7.6068e-06) > 1e-05
+    "test_ddpg_prioritized_weights"
 
     # On a 24 threads system
     # assert torch.get_num_threads() == max(1, init_threads - 3)
@@ -291,8 +327,74 @@ buildPythonPackage (finalAttrs: {
     #   /build/source/test/smoke_test.py
     "test/llm"
 
-    # Hang indefinitely
+    # Hang indefinitely on some CPUs
     "test/services/test_services.py"
+    "test/envs/test_special.py::TestAsyncEnvPool::test_recv_timeout_bounds_whole_call"
+
+    # AssertionError: Test timed out (most tests in this class)
+    "test/test_configs.py::TestHydraParsing"
+
+    # AssertionError: Traceback (most recent call last)
+    "test/objectives/test_dreamer_v3.py::test_dreamer_v3_checkpoint_resume_processes"
+
+    # AssertionError: Tensor-likes are not equal!
+    "test/modules/test_dreamer_components.py::TestDreamerV3Components::test_discrete_actor[cpu-autocast]"
+
+    # ValueError: Hugging Face could not decode row 0: Needed to copy 1 chunks with 1 nulls, but
+    # zero_copy_only was True
+    "test/libs/test_datasets.py::TestHuggingFaceDatasetAdapter::test_nullable_array_features"
+
+    # AssertionError: Tensor-likes are not close!
+    "test/libs/test_mujoco.py::TestMujoco::test_menagerie_task_keyframes_reward_and_termination"
+
+    # ValueError: Hugging Face could not decode row 0: Needed to copy 1 chunks with 1 nulls, but
+    # zero_copy_only was True
+    "test/libs/test_datasets.py::TestHuggingFaceDatasetAdapter::test_nullable_array_features"
+
+    # AssertionError: Tensor-likes are not close!
+    "test/libs/test_mujoco.py::TestMujoco::test_menagerie_task_keyframes_reward_and_termination"
+
+    # OSError: We couldn't connect to 'https://huggingface.co' to load the files,...
+    "test/transforms/test_key_transforms.py::TestTokenizer::test_single_string_attention_mask_padding"
+    "test/transforms/test_key_transforms.py::TestTokenizer::test_single_string_without_attention_mask"
+
+    # ray.exceptions.GetTimeoutError: Get timed out: some object(s) not ready
+    # (in other words, a sandbox issue)
+    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_service_execution"
+
+    # Flaky: ray.exceptions.OutOfMemoryError: worker(s) were killed due to the node running low
+    # on memory (depends on the load of the build machine)
+    "test/services/test_python_executor_service.py::TestPythonExecutorService::test_multiple_executions"
+    "test/test_inference_server.py::TestRayTransport"
+    "test/test_loggers.py::TestRayLogger::test_csv_logger_returns_ray_logger"
+
+    # Very slow, timing out under load
+    "test/test_distributed.py::TestSyncCollector"
+
+    # torch._dynamo.exc.FailOnRecompileLimitHit: Hard failure due to fullgraph=True
+    "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
+    # RuntimeError: Failed to initialize cpuinfo!
+    "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"
+    "test/modules/test_actor.py::TestDiffusionActor::test_timestep_dtype_resolution"
+    "test/objectives/test_dreamer_v3.py::TestDreamerV3::test_dreamer_v3_two_hot_decode_half_precision_computes_in_float32"
+    "test/objectives/test_loss_module.py::TestBuffer::test_module_cast"
+    "test/objectives/test_loss_module.py::test_shared_params"
+    "test/test_specs.py::TestComposite::"
+    "test/test_specs.py::TestRanges::test_ndbounded"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_collector_compressed"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_compose_with_downstream_transform"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_env_rollout_nonstop_hook_fires"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_multi_in_keys_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDelta::test_reset_between_steps"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_drop_delta_false_keeps_key"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_end_to_end_env_to_rb"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_no_boundary_nan"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_restore_dtype_explicit"
+    "test/transforms/test_observation_transforms.py::TestNextObservationDeltaForward::test_round_trip_basic"
   ];
 
   meta = {

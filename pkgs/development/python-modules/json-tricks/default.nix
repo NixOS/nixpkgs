@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch2,
   buildPythonPackage,
   pytest7CheckHook,
   numpy,
@@ -19,6 +20,16 @@ buildPythonPackage rec {
     tag = "v${version}";
     hash = "sha256-xddMc4PvVI+mqB3eeVqECZmdeSKAURsdbOnUAXahqM0=";
   };
+
+  patches = [
+    # pandas 3 support, merged upstream but not yet released
+    # https://github.com/mverleg/pyjson_tricks/pull/113
+    (fetchpatch2 {
+      name = "pandas-3-support.patch";
+      url = "https://github.com/mverleg/pyjson_tricks/commit/490d557aadb459b931eb334298834b051cb592de.patch?full_index=1";
+      hash = "sha256-tAIHz+bNSD9FFLr3JbNqk1aI2wrPC21+Q7yG+XvTmaI=";
+    })
+  ];
 
   nativeCheckInputs = [
     numpy

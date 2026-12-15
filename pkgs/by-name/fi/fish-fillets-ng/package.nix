@@ -11,6 +11,7 @@
   SDL_image,
   SDL_ttf,
   imagemagick,
+  libx11,
 }:
 
 stdenv.mkDerivation rec {
@@ -26,6 +27,9 @@ stdenv.mkDerivation rec {
     sha256 = "169p0yqh2gxvhdilvjc2ld8aap7lv2nhkhkg4i1hlmgc6pxpkjgh";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
@@ -38,6 +42,7 @@ stdenv.mkDerivation rec {
     SDL_mixer
     SDL_image
     SDL_ttf
+    libx11 # UTF-8 window title
   ];
 
   # pass in correct sdl-config for cross builds

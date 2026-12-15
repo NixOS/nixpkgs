@@ -9,22 +9,34 @@
   versionCheckHook,
   nix-update-script,
   vscode-extensions,
+  fontconfig,
+  libGL,
+  libx11,
+  libxcb,
+  libxcursor,
+  libxi,
+  libxinerama,
+  libxkbcommon,
+  vulkan-loader,
+  wayland,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tinymist";
   # Please update the corresponding vscode extension when updating
   # this derivation.
-  version = "0.14.14";
+  version = "0.15.14";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Myriad-Dreamin";
     repo = "tinymist";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AYOuJO9wVuOX6zC7GYXCccC7A8LJaEj+L2oADwJx29s=";
+    hash = "sha256-GSVo8D9IX3WeYqtVOyA5Szo1w7j1mnu6fqeEmyzNuWw=";
   };
 
-  cargoHash = "sha256-4xIGW0WCd7RF6mGY753qK6Ncs72AJbs3kzOVBp9sGYY=";
+  cargoHash = "sha256-PPw5JD2301CHDcN5lD6C/AQGYPfvgOJc5hcA3MjdXxI=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -54,6 +66,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=references::tests::test"
     "--skip=rename::tests::test"
     "--skip=semantic_tokens_full::tests::test"
+
+    # Return "No compatible device found" when testing preview
+    "--skip=doc::tests::diff_v1_preview_frame_paints_generated_page"
+    "--skip=doc::tests::full_current_preview_frame_paints_generated_page_after_reset"
+    "--skip=doc::tests::page_canvas_exposes_synthetic_accesskit_link_nodes"
+    "--skip=doc::tests::page_canvas_exposes_synthetic_accesskit_text_runs"
+    "--skip=doc::tests::page_canvas_paints_selection_overlay_above_scene"
+    "--skip=doc::tests::page_canvas_paints_supplied_white_background"
+    "--skip=doc::tests::page_canvas_selects_and_copies_text"
+    "--skip=doc::tests::page_canvas_uses_pointer_cursor_over_links"
   ];
 
   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
@@ -67,6 +89,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --zsh <(${emulator} $out/bin/tinymist completion zsh)
     ''
   );
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath ${
+      lib.makeLibraryPath [
+        fontconfig
+        libGL
+        libx11
+        libxcb
+        libxcursor
+        libxi
+        libxinerama
+        libxkbcommon
+        vulkan-loader
+        wayland
+      ]
+    } $out/bin/tinymist-viewer
+  '';
 
   nativeInstallCheckInputs = [
     versionCheckHook

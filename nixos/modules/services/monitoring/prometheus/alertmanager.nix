@@ -38,6 +38,8 @@ let
     ++ (lib.optional (cfg.logFormat != null) "--log.format ${cfg.logFormat}");
 in
 {
+  meta.maintainers = [ lib.maintainers.zowoq ];
+
   imports = [
     (lib.mkRemovedOptionModule [ "services" "prometheus" "alertmanager" "user" ]
       "The alertmanager service is now using systemd's DynamicUser mechanism which obviates a user setting."
@@ -200,11 +202,8 @@ in
         wantedBy = [ "multi-user.target" ];
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
-        preStart = ''
-          ${lib.getBin pkgs.envsubst}/bin/envsubst -o "/tmp/alert-manager-substituted.yaml" \
-                                                   -i "${alertmanagerYml}"
-        '';
         serviceConfig = {
+          ExecStartPre = "${lib.getBin pkgs.envsubst}/bin/envsubst -i '${alertmanagerYml}' -o '/tmp/alert-manager-substituted.yaml'";
           ExecStart =
             "${cfg.package}/bin/alertmanager"
             + lib.optionalString (lib.length cmdlineArgs != 0) (

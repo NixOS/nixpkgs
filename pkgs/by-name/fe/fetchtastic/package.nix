@@ -1,19 +1,20 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   python3,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "fetchtastic";
-  version = "0.10.2";
+  version = "0.11.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jeremiah-k";
     repo = "fetchtastic";
     tag = finalAttrs.version;
-    hash = "sha256-E8f0je4w4sTmf/EX9I8dZ4Ge4bsEvr8E6S5i02n5k+E=";
+    hash = "sha256-D/qCqjgG3weVV2hBnOTEmtlsmhHo869/FeeX/zG+mV4=";
   };
 
   pythonRelaxDeps = [ "platformdirs" ];
@@ -21,6 +22,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   build-system = with python3.pkgs; [ setuptools ];
 
   dependencies = with python3.pkgs; [
+    aiofiles
+    aiohttp
     packaging
     pick
     platformdirs
@@ -31,12 +34,27 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   nativeCheckInputs = with python3.pkgs; [
+    pytest-asyncio
     pytest-cov-stub
     pytest-mock
     pytestCheckHook
   ];
 
   pythonImportsCheck = [ "fetchtastic" ];
+
+  disabledTests = [
+    "test_cli_cold_import_in_fresh_interpreter"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "test_download_firmware_success"
+    "test_get_target_path_for_release"
+    "test_platform_functions"
+  ];
+
+  disabledTestPaths = [
+    # Tests requires bash, pip, uv, etc.
+    "tests/test_install_scripts.py"
+  ];
 
   meta = {
     description = "Utility for downloading and managing the latest Meshtastic firmware releases";

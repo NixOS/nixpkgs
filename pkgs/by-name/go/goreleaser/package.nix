@@ -1,25 +1,28 @@
 {
   stdenv,
   lib,
-  buildGo126Module,
+  buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
   buildPackages,
   testers,
   goreleaser,
+  nix-update-script,
 }:
-buildGo126Module (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "goreleaser";
-  version = "2.14.3";
+  version = "2.20.6";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "goreleaser";
     repo = "goreleaser";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2zG7B6d+NZ1XJrObCfgBZyin5JDv6hKlvZ8C4ckAJ8Q=";
+    hash = "sha256-lSLSQ9VRhpldDoY5h6AuIjvlyv/xPF7JVrV+8bZT1j8=";
   };
 
-  vendorHash = "sha256-ImjoPvxkg35Fn4XdhTFLT2o4cDCjuyEOn1mDkMTjksk=";
+  vendorHash = "sha256-DrFVqBhPTJd49r+WzTr4L0LrJk2klzz/1s7dfQhoeF8=";
 
   ldflags = [
     "-s"
@@ -50,10 +53,13 @@ buildGo126Module (finalAttrs: {
         --zsh  <(${emulator} $out/bin/goreleaser completion zsh)
     '';
 
-  passthru.tests.version = testers.testVersion {
-    package = goreleaser;
-    command = "goreleaser -v";
-    inherit (finalAttrs) version;
+  passthru = {
+    tests.version = testers.testVersion {
+      package = goreleaser;
+      command = "goreleaser -v";
+      inherit (finalAttrs) version;
+    };
+    updateScript = nix-update-script { };
   };
 
   meta = {
@@ -63,6 +69,8 @@ buildGo126Module (finalAttrs: {
       sarcasticadmin
       techknowlogick
       caarlos0
+      anthr76
+      ddymko
     ];
     license = lib.licenses.mit;
     mainProgram = "goreleaser";

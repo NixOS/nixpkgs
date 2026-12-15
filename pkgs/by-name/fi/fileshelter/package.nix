@@ -13,18 +13,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fileshelter";
-  version = "6.3.0";
+  version = "6.4.0";
 
   src = fetchFromGitHub {
     owner = "epoupon";
     repo = "fileshelter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M6Asq3FWK7JpiLwxtNfuzeltO7iWxLOZIYg5lwJCByM=";
+    hash = "sha256-wh2M9bWIgQ3b8q4TVAq88LAomjiwNDND1b2FRsiYZng=";
   };
-
-  postPatch = ''
-    sed -i '1i #include <algorithm>' src/fileshelter/ui/ShareCreateFormView.cpp
-  '';
 
   enableParallelBuilding = true;
 
@@ -51,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/epoupon/fileshelter";
     description = "One-click file sharing web application";
     mainProgram = "fileshelter";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     license = lib.licenses.gpl3;
     platforms = [ "x86_64-linux" ];
   };

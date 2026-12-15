@@ -2,38 +2,33 @@
   lib,
   appimageTools,
   fetchurl,
-  version ? "0.9.15.9",
-  hash ? "sha256-aJaygIDn3LxP5KhIpyLpof3OaNJrdWh0InBlb90p/uk=",
+  version ? "0.10.1.0",
+  hash ? "sha256-4eDMt9vWAVnH9TTL+qsPfh7mgaaf0D6opaxSZ9iRN0Y=",
 }:
 
-let
+appimageTools.wrapType2 (finalAttrs: {
   pname = "hifile";
+  inherit version;
 
   src = fetchurl {
-    url = "https://www.hifile.app/files/HiFile-${version}.AppImage";
+    url = "https://www.hifile.app/files/HiFile-${finalAttrs.version}.AppImage";
     inherit hash;
   };
 
-  appimageContents = appimageTools.extractType2 {
-    inherit pname version src;
-  };
-
-in
-appimageTools.wrapType2 {
-  inherit pname version src;
-
   extraInstallCommands = ''
-    install -m 444 -D ${appimageContents}/HiFile.desktop $out/share/applications/HiFile.desktop
-    install -m 444 -D ${appimageContents}/HiFile.png $out/share/icons/hicolor/512x512/apps/HiFile.png
+    install -m 444 -D ${finalAttrs.contents}/HiFile.desktop $out/share/applications/HiFile.desktop
+    install -m 444 -D ${finalAttrs.contents}/HiFile.png $out/share/icons/hicolor/256x256/apps/HiFile.png
     substituteInPlace $out/share/applications/HiFile.desktop \
       --replace-fail 'Exec=HiFile' 'Exec=hifile'
     echo "StartupWMClass=app.hifile.www.HiFile" >> $out/share/applications/HiFile.desktop
   '';
 
+  extraPkgs = pkgs: [ pkgs.libgpg-error ];
+
   passthru.updateScript = ./update.sh;
 
   meta = {
-    description = "Dual-pane graphical file manager for Windows, macOS and Linux";
+    description = "Dual-pane graphical file manager";
     longDescription = ''
       HiFile is the next evolution of file managers. Its mission is to increase your productivity whenever you work with files or folders. It aims to be better in every way - more convenient, more versatile, more efficient, more elegant, more customizable, and more fun.
     '';
@@ -46,4 +41,4 @@ appimageTools.wrapType2 {
     mainProgram = "hifile";
     platforms = [ "x86_64-linux" ];
   };
-}
+})

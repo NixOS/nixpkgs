@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gradle,
+  gradle_9,
   jre,
   runtimeShell,
 
@@ -13,31 +13,33 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "simple-binary-encoding";
-  version = "1.37.0";
+  version = "1.42.1";
 
   src = fetchFromGitHub {
     owner = "aeron-io";
     repo = "simple-binary-encoding";
     tag = finalAttrs.version;
-    hash = "sha256-vrXs0bZuIToBMDvWT6gp6xp8jcBUslF/6OvJWBnazu0=";
+    hash = "sha256-keugtaDoOsE8tiZNveFFeuFDJERTD78stVIIiGsrBC8=";
   };
 
   nativeBuildInputs = [
-    gradle
+    gradle_9
     htmlq
     html2text
     txt2man
   ];
 
-  mitmCache = gradle.fetchDeps {
+  mitmCache = gradle_9.fetchDeps {
     pname = "simple-binary-encoding";
     pkg = finalAttrs.finalPackage;
     data = ./deps.json;
   };
 
   gradleBuildTask = "build";
+  enableParallelBuilding = false;
 
   doCheck = true;
+  enableParallelChecking = false;
   gradleCheckTask = "runJavaExamples";
 
   outputs = [

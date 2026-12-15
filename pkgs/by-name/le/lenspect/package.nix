@@ -18,14 +18,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "lenspect";
-  version = "1.0.4";
+  version = "1.0.7";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "vmkspv";
     repo = "lenspect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zYIDTFjT9izc4WFjs9fYDPDrQ8z16i2Bko5JW0tgCBk=";
+    hash = "sha256-Bc5KrHr1MWe5b/hrWDZWA9SJJgmhPAXfRvK8HfL/Bas=";
   };
 
   nativeBuildInputs = [

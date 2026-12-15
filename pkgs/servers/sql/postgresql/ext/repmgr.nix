@@ -10,13 +10,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "repmgr";
-  version = "5.5.0";
+  version = "5.5.2";
 
   src = fetchFromGitHub {
     owner = "EnterpriseDB";
     repo = "repmgr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8G2CzzkWTKEglpUt1Gr7d/DuHJvCIEjsbYDMl3Zt3cs=";
+    hash = "sha256-8nByZXVFNQWMregW3fb98dfrroDNTzcu8lm4R0Mlw0I=";
   };
 
   nativeBuildInputs = [ flex ];
@@ -25,6 +25,9 @@ postgresqlBuildExtension (finalAttrs: {
     curl
     json_c
   ];
+
+  # Remove when https://github.com/EnterpriseDB/repmgr/issues/916 is solved.
+  env.NIX_CFLAGS_COMPILE = "-std=gnu11";
 
   meta = {
     homepage = "https://repmgr.org/";

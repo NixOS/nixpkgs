@@ -2,13 +2,11 @@
   config,
   lib,
   pkgs,
-  options,
   ...
 }:
 let
 
   cfg = config.security.acme;
-  opt = options.security.acme;
   user = if cfg.useRoot then "root" else "acme";
 
   # Used to calculate timer accuracy for coalescing
@@ -25,10 +23,9 @@ let
     mkHash (
       lib.concatStringsSep " " [
         (toString acmeServer)
-        data.keyType
+        data.accountKeyType
         (if (data.email != null) then data.email else placeholderEmail)
       ]
-
     );
   accountDirRoot = "/var/lib/acme/.lego/accounts/";
 
@@ -78,6 +75,12 @@ let
   webroots = lib.remove null (
     lib.unique (map (certAttrs: certAttrs.webroot) (lib.attrValues config.security.acme.certs))
   );
+
+  accounts = lib.concatMapAttrs (name: conf: {
+    ${mkAccountHash conf.server conf} = {
+      inherit (conf) accountKeyType server email;
+    };
+  }) cfg.certs;
 
   # There are many services required to make cert renewals work.
   # They all follow a common structure:
@@ -239,13 +242,12 @@ let
           ${lib.concatStringsSep " " data.extraLegoRunFlags} -
           ${lib.concatStringsSep " " data.extraLegoRenewFlags} -
           ${toString acmeServer} ${toString data.dnsProvider}
-          ${toString data.ocspMustStaple} ${data.keyType}
+          ${toString data.ocspMustStaple} ${data.keyType} -
+          ${toString accountHash}
         ''
         + lib.optionalString (data.csr != null) " - ${data.csr}"
         + lib.optionalString (data.profile != null) " - ${data.profile}";
       certDir = mkHash hashData;
-      # TODO remove domainHash usage entirely. Waiting on go-acme/lego#1532
-      domainHash = mkHash "${lib.concatStringsSep " " extraDomains} ${data.domain}";
       accountHash = (mkAccountHash acmeServer data);
       accountDir = accountDirRoot + accountHash;
 
@@ -256,7 +258,12 @@ let
               "--dns"
               data.dnsProvider
             ]
-            ++ lib.optionals (!data.dnsPropagationCheck) [ "--dns.propagation-disable-ans" ]
+            ++ lib.optionals (!data.dnsAuthoritativePropagationCheck) [
+              "--dns.propagation.disable-ans"
+            ]
+            ++ lib.optionals (!data.dnsRecursivePropagationCheck) [
+              "--dns.propagation.disable-rns"
+            ]
             ++ lib.optionals (data.dnsResolver != null) [
               "--dns.resolvers"
               data.dnsResolver
@@ -271,7 +278,7 @@ let
         else if data.listenHTTP != null then
           [
             "--http"
-            "--http.port"
+            "--http.address"
             data.listenHTTP
           ]
         else
@@ -286,6 +293,7 @@ let
         "--path"
         "."
       ]
+      # e-mail is added here so that lego can find the account
       ++ lib.optionals (data.email != null) [
         "--email"
         data.email
@@ -311,21 +319,27 @@ let
       ]) extraDomains
       ++ data.extraLegoFlags;
 
-      # Although --must-staple is common to both modes, it is not declared as a
-      # mode-agnostic argument in lego and thus must come after the mode.
+      # `lego run` renews when its state still contains a certificate resource. The full
+      # path is also a recovery path, so force renewal without an ARI `replaces`
+      # identifier that may refer to a stale certificate.
       runOpts = lib.escapeShellArgs (
-        commonOpts
-        ++ [ "run" ]
+        [ "run" ]
+        ++ commonOpts
+        ++ [
+          "--no-random-sleep"
+          "--renew-force"
+          "--ari-disable"
+        ]
+        ++ lib.optionals (data.csr == null) [ "--force-cert-domains" ]
         ++ lib.optionals data.ocspMustStaple [ "--must-staple" ]
         ++ lib.optionals (data.profile != null) [ "--profile=${data.profile}" ]
         ++ data.extraLegoRunFlags
       );
       renewOpts = lib.escapeShellArgs (
-        commonOpts
-        ++ [
-          "renew"
-          "--no-random-sleep"
-        ]
+        [ "run" ]
+        ++ commonOpts
+        ++ [ "--no-random-sleep" ]
+        ++ lib.optionals (data.csr == null) [ "--force-cert-domains" ]
         ++ lib.optionals data.ocspMustStaple [ "--must-staple" ]
         ++ lib.optionals (data.profile != null) [ "--profile=${data.profile}" ]
         ++ data.extraLegoRenewFlags
@@ -441,18 +455,6 @@ let
               chown -R ${user}:${data.group} "$fixpath"
             fi
           done
-
-          ${lib.optionalString (data.webroot != null) ''
-            # Ensure the webroot exists. Fixing group is required in case configuration was changed between runs.
-            # Lego will fail if the webroot does not exist at all.
-            (
-              mkdir -p '${data.webroot}/.well-known/acme-challenge' \
-              && chgrp '${data.group}' ${data.webroot}/.well-known/acme-challenge
-            ) || (
-              echo 'Please ensure ${data.webroot}/.well-known/acme-challenge exists and is writable by acme:${data.group}' \
-              && exit 1
-            )
-          ''}
         '';
       };
 
@@ -464,11 +466,15 @@ let
           "acme-setup.service"
           "nss-lookup.target"
           "acme-${cert}.service"
+          "acme-account-${accountHash}.service"
         ];
         wants = [
           "network-online.target"
           "acme-setup.service"
           "acme-${cert}.service"
+        ];
+        requires = [
+          "acme-account-${accountHash}.service"
         ];
         # Ensure that certificates are generated if people use `security.acme.certs`
         # without having/declaring other systemd units that depend on the cert.
@@ -485,9 +491,9 @@ let
           // {
             Group = data.group;
 
-            # Let's Encrypt Failed Validation Limit allows 5 retries per hour, per account, hostname and hour.
-            # This avoids eating them all up if something is misconfigured upon the first try.
-            RestartSec = 15 * 60;
+            RestartSec = data.renewIntervalFailed;
+
+            Restart = "on-failure";
 
             # Keep in mind that these directories will be deleted if the user runs
             # systemctl clean --what=state
@@ -589,22 +595,24 @@ let
             }
           }
 
-          echo '${domainHash}' > domainhash.txt
+          # Saftey belt: check whether the account key exists.
+          # If not, something went wrong and we could run into concurrency and permssion issues here,
+          # when lego run would try to create the account
+          if [ ! -n "$(find accounts -name ${
+            lib.escapeShellArg (if (data.email != null) then data.email else placeholderEmail)
+          }.key)" ]; then
+            echo "The account key doesn't exist even though it should have been created by acme-account-${accountHash}.service" >&2
+            exit 1
+          fi
 
-          # Check if a new order is needed
-          # We can only renew if the list of domains has not changed.
-          # We also need an account key. Avoids #190493
-          if cmp -s domainhash.txt certificates/domainhash.txt && [ -e '${certificateKey}' ] && \
-            [ -e 'certificates/${keyName}.crt' ] && \
-            [ -n "$(find accounts -name '${
-              if (data.email != null) then data.email else placeholderEmail
-            }.key')" ];
+          # Check if the existing certificate can be renewed.
+          if [ -e '${certificateKey}' ] && [ -e 'certificates/${keyName}.crt' ];
           then
             # Even if a cert is not expired, it may be revoked by the CA.
             # Try to renew, and silently fail if the cert is not expired.
             # Avoids #85794 and resolves #129838
             if ! lego ${renewOpts} ${
-              if data.validMinDays != null then "--days ${toString data.validMinDays}" else "--dynamic"
+              if data.validMinDays != null then "--renew-days ${toString data.validMinDays}" else ""
             }; then
               if is_expiration_skippable out/full.pem; then
                 echo 1>&2 "nixos-acme: Ignoring failed renewal because expiration isn't due yet"
@@ -623,8 +631,6 @@ let
             # High number to avoid Systemd reserved codes.
             exit 10
           fi
-
-          mv domainhash.txt certificates/
 
           touch out/acme-success
 
@@ -649,8 +655,6 @@ let
               chown -R ${user}:${data.group} "$fixpath"
             fi
           done
-          # Also ensure safer permissions on the account directory.
-          chmod -R u=rwX,g=,o= accounts/.
         '';
       };
     };
@@ -678,7 +682,22 @@ let
     in
     {
       imports = [
-        (lib.mkRenamedOptionModule [ "credentialsFile" ] [ "environmentFile" ])
+        ../../misc/assertions.nix
+        (lib.mkRemovedOptionModule [ "dnsPropagationCheck" ] ''
+          This option has been split into `dnsAuthoritativePropagationCheck`
+          and `dnsRecursivePropagationCheck`
+
+          The authoritative check queries the zone's authoritative nameservers
+          directly to verify that they serve the updated DNS records. The
+          recursive check queries your locally configured DNS resolvers, which
+          may still return cached records until their TTL expires.
+
+          If you previously disabled `dnsPropagationCheck`, review
+          which propagation checks you intended to skip and disable the
+          corresponding new options. To preserve the previous behavior, you
+          may need to disable both `dnsAuthoritativePropagationCheck` and
+          `dnsRecursivePropagationCheck`.
+        '')
       ];
 
       options = {
@@ -702,6 +721,18 @@ let
             {manpage}`systemd.time(7)`.
 
             If you reduce this from daily you might also want to adapt {option}`security.acme.defaults.renewJitter`.
+          '';
+        };
+
+        renewIntervalFailed = lib.mkOption {
+          type = lib.types.str;
+          inherit (defaultAndText "renewIntervalFailed" "${toString (60 * 15)}") default defaultText;
+          description = ''
+            Systemd time-span value when to retry a renewal in case the service has failed.
+            See {manpage}`systemd.time(7)`
+
+            Let's Encrypt Failed Validation Limit allows 5 retries per hour, per account, hostname and hour.
+            The default avoids eating them all up if something is misconfigured upon the first try.
           '';
         };
 
@@ -786,11 +817,21 @@ let
 
         keyType = lib.mkOption {
           type = lib.types.str;
-          inherit (defaultAndText "keyType" "ec256") default defaultText;
+          inherit (defaultAndText "keyType" "ec384") default defaultText;
           description = ''
             Key type to use for private keys.
             For an up to date list of supported values check the --key-type option
-            at <https://go-acme.github.io/lego/usage/cli/options/>.
+            at <https://go-acme.github.io/lego/references/ref-flags/index.html#options>.
+          '';
+        };
+
+        accountKeyType = lib.mkOption {
+          type = lib.types.str;
+          inherit (defaultAndText "accountKeyType" "ec256") default defaultText;
+          description = ''
+            Key type to use for ACME account private keys.
+            For an up to date list of supported values check the --key-type option
+            at <https://go-acme.github.io/lego/references/ref-flags/#lego-accounts-register>.
           '';
         };
 
@@ -842,8 +883,8 @@ let
           type = lib.types.attrsOf (lib.types.path);
           inherit (defaultAndText "credentialFiles" { }) default defaultText;
           description = ''
-            Environment variables suffixed by "_FILE" to set for the cert's service
-            for your selected dnsProvider.
+            Environment variables suffixed by "_FILE" or "_PATH" to set for the
+            cert's service for your selected dnsProvider.
             To find out what values you need to set, consult the documentation at
             <https://go-acme.github.io/lego/dns/> for the corresponding dnsProvider.
             This allows to securely pass credential files to lego by leveraging systemd
@@ -851,17 +892,33 @@ let
           '';
           example = lib.literalExpression ''
             {
-              "RFC2136_TSIG_SECRET_FILE" = "/run/secrets/tsig-secret-example.org";
+              "DNSUPDATE_TSIG_SECRET_FILE" = "/run/secrets/tsig-secret-example.org";
             }
           '';
         };
 
-        dnsPropagationCheck = lib.mkOption {
+        dnsAuthoritativePropagationCheck = lib.mkOption {
           type = lib.types.bool;
-          inherit (defaultAndText "dnsPropagationCheck" true) default defaultText;
+          inherit (defaultAndText "dnsAuthoritativePropagationCheck" true) default defaultText;
           description = ''
-            Toggles lego DNS propagation check, which is used alongside DNS-01
-            challenge to ensure the DNS entries required are available.
+            Toggles lego's authoritative DNS propagation check, which is used
+            alongside DNS-01 challenge to ensure the DNS entries required are
+            available.
+          '';
+        };
+
+        dnsRecursivePropagationCheck = lib.mkOption {
+          type = lib.types.bool;
+          inherit (defaultAndText "dnsRecursivePropagationCheck" false) default defaultText;
+          description = ''
+            Toggles lego's recursive DNS propagation check, which is used
+            alongside DNS-01 challenge to ensure the DNS entries required are
+            available.
+
+            :::{.warning}
+            Recursive DNS queries can result in negative caching, which can
+            break the propagation check.
+            :::
           '';
         };
 
@@ -870,8 +927,9 @@ let
           inherit (defaultAndText "ocspMustStaple" false) default defaultText;
           description = ''
             Turns on the OCSP Must-Staple TLS extension.
-            Make sure you know what you're doing! See:
-
+            Make sure you know what you're doing!
+            OCSP Must-Staple can be considered a legacy feature, that is no longer superted by Let's Encrypt. See:
+            - <https://letsencrypt.org/2024/12/05/ending-ocsp>
             - <https://blog.apnic.net/2019/01/15/is-the-web-ready-for-ocsp-must-staple/>
             - <https://blog.hboeck.de/archives/886-The-Problem-with-OCSP-Stapling-and-Must-Staple-and-why-Certificate-Revocation-is-still-broken.html>
           '';
@@ -889,7 +947,7 @@ let
           type = lib.types.listOf lib.types.str;
           inherit (defaultAndText "extraLegoFlags" [ ]) default defaultText;
           description = ''
-            Additional global flags to pass to all lego commands.
+            Additional flags to pass to both `lego run` invocations.
           '';
         };
 
@@ -897,7 +955,7 @@ let
           type = lib.types.listOf lib.types.str;
           inherit (defaultAndText "extraLegoRenewFlags" [ ]) default defaultText;
           description = ''
-            Additional flags to pass to lego renew.
+            Additional flags to pass to the non-forced renewal `lego run` invocation.
           '';
         };
 
@@ -905,7 +963,7 @@ let
           type = lib.types.listOf lib.types.str;
           inherit (defaultAndText "extraLegoRunFlags" [ ]) default defaultText;
           description = ''
-            Additional flags to pass to lego run.
+            Additional flags to pass to the forced obtain/reissue `lego run` invocation.
           '';
         };
       };
@@ -1136,7 +1194,12 @@ in
         let
           certs = lib.attrValues cfg.certs;
         in
-        [
+        cfg.defaults.assertions
+        ++ (lib.foldlAttrs (
+          assertions: _: cert:
+          assertions ++ cert.assertions
+        ) [ ] cfg.certs)
+        ++ [
           {
             assertion = cfg.acceptTerms;
             message = ''
@@ -1202,10 +1265,13 @@ in
               }
             )
             {
-              assertion = lib.all (lib.hasSuffix "_FILE") (lib.attrNames data.credentialFiles);
+              assertion = lib.all (n: lib.hasSuffix "_FILE" n || lib.hasSuffix "_PATH" n) (
+                lib.attrNames data.credentialFiles
+              );
+
               message = ''
                 Option `security.acme.certs.${cert}.credentialFiles` can only be
-                used for variables suffixed by "_FILE".
+                used for variables suffixed by "_FILE" or "_PATH".
               '';
             }
 
@@ -1233,54 +1299,87 @@ in
 
       systemd.services =
         let
+          accountService =
+            account: conf:
+            let
+              opts = lib.escapeShellArgs (
+                [
+                  "--path"
+                  "."
+                  "--accept-tos" # Checking the option is covered by the assertions
+                  "--key-type"
+                  conf.accountKeyType
+                  "--server"
+                  conf.server
+                ]
+                ++ lib.optionals (conf.email != null) [
+                  "--email"
+                  conf.email
+                ]
+              );
+            in
+            {
+              after = [ "acme-setup.service" ];
+              description = "Ensure ACME account ${account}";
+              path = [ pkgs.lego ];
+              serviceConfig = commonServiceConfig // {
+                StateDirectory = [
+                  "acme/.lego/accounts/${account}"
+                ];
+                BindPaths = [
+                  "${accountDirRoot}${account}:/tmp/accounts"
+                ];
+              };
+              script = ''
+                ${lib.optionalString cfg.defaults.enableDebugLogs "set -x"}
+                set -euo pipefail
+                # Migrate the account directory, if it exists.
+                if [ -n "$(find accounts -path '*/keys/*.key' -print -quit)" ]; then
+                  printf 'Y\n' | lego migrate --account-only --path .
+                fi
+                if lego accounts list --path . | grep -qF "No accounts were found"; then
+                  lego accounts register ${opts}
+                fi
+                # Ensure safer permissions on the account directory.
+                chmod -R u=rwX,g=,o= accounts/.
+              '';
+            };
+
           orderRenewServices = lib.mapAttrs' (
             cert: conf: lib.nameValuePair "acme-order-renew-${cert}" conf.orderRenewService
           ) certConfigs;
           baseServices = lib.mapAttrs' (
             cert: conf: lib.nameValuePair "acme-${cert}" conf.baseService
           ) certConfigs;
+          accountServices = lib.mapAttrs' (
+            account: conf: lib.nameValuePair "acme-account-${account}" (accountService account conf)
+          ) accounts;
         in
         {
           acme-setup = setupService;
         }
         // baseServices
-        // orderRenewServices;
+        // orderRenewServices
+        // accountServices;
 
       systemd.timers = lib.mapAttrs' (
         cert: conf: lib.nameValuePair "acme-renew-${cert}" conf.renewTimer
       ) certConfigs;
 
-      systemd.targets =
-        let
-          # Create targets to limit the number of simultaneous account creations
-          # How it works:
-          # - Pick a "leader" cert service, which will be in charge of creating the account,
-          #   and run first (requires + after)
-          # - Make all other cert services sharing the same account wait for the leader to
-          #   finish before starting (requiredBy + before).
-          # Using a target here is fine - account creation is a one time event. Even if
-          # systemd clean --what=state is used to delete the account, so long as the user
-          # then runs one of the cert services, there won't be any issues.
-          accountTargets = lib.mapAttrs' (
-            hash: confs:
-            let
-              dnsConfs = builtins.filter (conf: cfg.certs.${conf.cert}.dnsProvider != null) confs;
-              leaderConf = if dnsConfs != [ ] then builtins.head dnsConfs else builtins.head confs;
-              leader = "acme-order-renew-${leaderConf.cert}.service";
-              followers = map (conf: "acme-order-renew-${conf.cert}.service") (
-                builtins.filter (conf: conf != leaderConf) confs
-              );
-            in
-            lib.nameValuePair "acme-account-${hash}" {
-              requiredBy = followers;
-              before = followers;
-              requires = [ leader ];
-              after = [ leader ];
-              unitConfig.RefuseManualStart = true;
-            }
-          ) (lib.groupBy (conf: conf.accountHash) (lib.attrValues certConfigs));
-        in
-        accountTargets;
+      systemd.tmpfiles.settings."10-acme" =
+        lib.genAttrs
+          (lib.concatMap (dir: [
+            dir
+            (dir + "/.well-known")
+            (dir + "/.well-known/acme-challenge")
+          ]) webroots)
+          (dir: {
+            "d" = {
+              inherit user;
+              group = "acme";
+              mode = "0755";
+            };
+          });
     })
   ];
 

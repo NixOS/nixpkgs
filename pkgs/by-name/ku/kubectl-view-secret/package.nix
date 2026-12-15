@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubectl-view-secret";
-  version = "0.15.1";
+  version = "0.17.0";
 
   src = fetchFromGitHub {
     owner = "elsesiy";
     repo = "kubectl-view-secret";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-JFVW/k+TMsIo24zBqjtpoei6YRW/rgwu0qFEHvZbc1c=";
+    hash = "sha256-EiazHsK3bljHnT4WVQBPa9Ps0/Db4xCZr+QYW0gCgsE=";
   };
 
-  vendorHash = "sha256-WgIDyj3zZK1scXarlVA82FP3FdJs5jSR88OBJhyeWls=";
+  vendorHash = "sha256-ZlSqZSFSChdaGv/dkTBp4gzI30mSsTVkIKPpMqc5Gmo=";
 
   subPackages = [ "./cmd/" ];
 

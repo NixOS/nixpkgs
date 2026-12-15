@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fickling";
-  version = "0.1.10";
+  version = "0.1.13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "trailofbits";
     repo = "fickling";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hpVcYWoIH9sCQDha2aX0kzYHwpNcZ6US+4N/q70tQyA=";
+    hash = "sha256-KpX/QIWg8/MBYMWlEtu67kl5TUzi+JwAHcJ8OkB1w+g=";
   };
 
   build-system = [
@@ -48,8 +48,10 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
-  # Tests fail upstream in pytorch under python 3.14
-  doCheck = pythonOlder "3.14";
+  disabledTests = [
+    # _pickle.UnpicklingError: pickle exhausted before end of frame
+    "test_insert"
+  ];
 
   pythonImportsCheck = [ "fickling" ];
 

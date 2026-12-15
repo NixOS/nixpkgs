@@ -9,20 +9,22 @@
   perl,
   fmt,
   hiredis,
-  xxHash,
+  xxhash,
   zstd,
   bashInteractive,
-  doctest,
-  xcodebuild,
-  makeWrapper,
   ctestCheckHook,
+  elfutils,
+  versionCheckHook,
   writableTmpDirAsHomeHook,
+  xcodebuild,
+  doctest,
+  makeWrapper,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ccache";
-  version = "4.13.1";
+  version = "4.14.4";
 
   src = fetchFromGitHub {
     owner = "ccache";
@@ -41,11 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
         exit 1
       fi
     '';
-    hash = "sha256-8Qw5nkY86wGJ7B2hrNk9jIoz18nJ2FK+EbPH5fS5aEc=";
+    hash = "sha256-tfBGCdEFnwT91JgCVpetyXMEZDXkYhEXfequEu+tPC0=";
   };
 
   outputs = [
     "out"
+    "doc"
     "man"
   ];
 
@@ -77,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     fmt
     hiredis
-    xxHash
+    xxhash
     zstd
   ];
 
@@ -90,16 +93,30 @@ stdenv.mkDerivation (finalAttrs: {
     # bashInteractive, but not bash.
     bashInteractive
     ctestCheckHook
+    versionCheckHook
     writableTmpDirAsHomeHook
   ]
+  ++ lib.optional stdenv.hostPlatform.isLinux elfutils # eu-elfcmp
   ++ lib.optional stdenv.hostPlatform.isDarwin xcodebuild;
 
   checkInputs = [
     doctest
   ];
 
+  # Some tests require running $CC -march=native
+  # Test artifacts aren't installed to $out, so this shouldn't affect
+  # reproducibility
+  preCheck = ''
+    export NIX_ENFORCE_NO_NATIVE=0
+  ''
+  +
+    # Darwin wrapper flags trigger warnings, which the test suite
+    # treats as errors. Silence these warnings.
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      export NIX_CFLAGS_COMPILE="''${NIX_CFLAGS_COMPILE:-} -Wno-unused-command-line-argument"
+    '';
+
   disabledTests = [
-    "test.direct" # https://github.com/ccache/ccache/issues/1699
     "test.fileclone" # flaky on hydra, also seems to fail on zfs
     "test.trim_dir" # flaky on hydra (possibly filesystem-specific?)
   ]

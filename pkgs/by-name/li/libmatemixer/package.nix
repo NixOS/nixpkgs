@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   stdenv,
   fetchurl,
@@ -9,7 +8,7 @@
   alsaSupport ? stdenv.hostPlatform.isLinux,
   alsa-lib,
   udev,
-  pulseaudioSupport ? config.pulseaudio or true,
+  pulseaudioSupport ? true,
   libpulseaudio,
   ossSupport ? false,
   gitUpdater,
@@ -45,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/libmatemixer";
+    url = "https://github.com/mate-desktop/libmatemixer";
     odd-unstable = true;
     rev-prefix = "v";
   };

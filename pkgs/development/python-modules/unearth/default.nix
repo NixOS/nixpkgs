@@ -1,10 +1,10 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   packaging,
   pdm-backend,
-  httpx,
+  httpx2,
   flask,
   pytest-httpserver,
   pytest-mock,
@@ -15,19 +15,21 @@
 
 buildPythonPackage rec {
   pname = "unearth";
-  version = "0.18.2";
+  version = "0.19.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-HlPX9S9G3V+HXnf/HFWxJHfiFaCS5LZsl2SnffSptSA=";
+  src = fetchFromGitHub {
+    owner = "frostming";
+    repo = "unearth";
+    tag = version;
+    hash = "sha256-tbHtYM67LcDkk693e14ylPU2Zj+BR8bYtmKDCGHpkCE=";
   };
 
   build-system = [ pdm-backend ];
 
   dependencies = [
     packaging
-    httpx
+    httpx2
   ];
 
   __darwinAllowLocalNetworking = true;
@@ -45,10 +47,10 @@ buildPythonPackage rec {
 
   meta = {
     description = "Utility to fetch and download Python packages";
-    mainProgram = "unearth";
     homepage = "https://github.com/frostming/unearth";
     changelog = "https://github.com/frostming/unearth/releases/tag/${version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ betaboon ];
+    mainProgram = "unearth";
   };
 }

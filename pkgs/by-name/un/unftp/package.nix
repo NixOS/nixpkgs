@@ -1,22 +1,32 @@
 {
+  aws-lc,
   fetchFromGitHub,
   lib,
+  libgit2,
   nix-update-script,
+  pkg-config,
   versionCheckHook,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "unftp";
-  version = "0.15.2";
+  version = "0.17.0";
 
   src = fetchFromGitHub {
-    owner = "bolcom";
+    owner = "Cloudinvoke";
     repo = "unftp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/2IzVr3QQl7UV3WjG1bWntYdx2RXqKWrTkcwIBgnCsk=";
+    hash = "sha256-rlgpHPhBrHQW4fo+QLxG/0Z50KSHQmYAEGpCcqJ1mGk=";
   };
 
-  cargoHash = "sha256-2Mwp/bK0JFdCtCDkAAdpFpf8zxE0ueZNXTkZDaamGyg=";
+  cargoHash = "sha256-54vz348nuyufocDIh+HlkYTub1Wq0ICF+iE1+YnULCI=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    aws-lc
+    libgit2
+  ];
 
   nativeInstallCheckInputs = [
     versionCheckHook

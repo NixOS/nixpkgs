@@ -4,6 +4,7 @@
   buildPythonPackage,
   cryptography,
   cython,
+  deprecated,
   eventlet,
   fetchFromGitHub,
   geomet,
@@ -17,6 +18,7 @@
   pyyaml,
   scales,
   sure,
+  tomli,
   twisted,
   setuptools,
   distutils,
@@ -24,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cassandra-driver";
-  version = "3.29.3";
+  version = "3.31.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "apache";
     repo = "cassandra-python-driver";
     tag = finalAttrs.version;
-    hash = "sha256-VynrUc7gqAi061FU2ln4B1fK4NaSUcjSgH1i1JQpmvk=";
+    hash = "sha256-8V5ukmLReJt4BtK8YZAnw+Im+mjpOEUl7yLKQa5H7uQ=";
   };
 
   pythonRelaxDeps = [ "geomet" ];
@@ -40,11 +42,13 @@ buildPythonPackage (finalAttrs: {
     distutils
     setuptools
     cython
+    tomli
   ];
 
   buildInputs = [ libev ];
 
   dependencies = [
+    deprecated
     geomet
   ];
 

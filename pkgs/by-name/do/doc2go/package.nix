@@ -6,15 +6,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "doc2go";
-  version = "0.12.0";
+  version = "0.12.2";
 
   src = fetchFromGitHub {
     owner = "abhinav";
     repo = "doc2go";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gJQ0cs8R1fbGpFd9k2L53khnQ9M5U18DOtS2bn0lGig=";
+    hash = "sha256-H9x4qMYHwox4ceWj1fx/YzD/j4n5+ncMXfoq94SPivo=";
   };
-  vendorHash = "sha256-lMoEbNeSQFrMG8hCMaFRvyzt6kaPVP7Kse0i7NJY10I=";
+  vendorHash = "sha256-oV0XSNyR+1WapDvDCdGa67DDb1oDREIuHLu0vEu2/eI=";
 
   ldflags = [
     "-s"

@@ -14,7 +14,7 @@ buildOctavePackage rec {
     owner = "gnu-octave";
     repo = "octave-windows";
     tag = "release-${version}";
-    sha256 = "sha256-hr94VALlAEwpqNU7imEN63M0BdPFSu5IznhWOn/mNiQ=";
+    hash = "sha256-hr94VALlAEwpqNU7imEN63M0BdPFSu5IznhWOn/mNiQ=";
   };
 
   nativeBuildInputs = [
@@ -41,7 +41,7 @@ buildOctavePackage rec {
   meta = {
     homepage = "https://gnu-octave.github.io/packages/windows/";
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ KarlJoad ];
+    maintainers = with lib.maintainers; [ ravenjoad ];
     description = "Provides COM interface and additional functionality on Windows";
     platforms = lib.platforms.windows;
   };

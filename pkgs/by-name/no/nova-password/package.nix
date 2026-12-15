@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nova-password";
-  version = "0.5.10";
+  version = "0.5.12";
 
   src = fetchFromGitHub {
     owner = "sapcc";
     repo = "nova-password";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-73o/dSS/cmLnie4Rbc3FOzRS2clw17GI7gk2nW1u3/I=";
+    hash = "sha256-imVRFs5ldo5Dkmq//BKz5W3stwLfeTmasWxx8B/SoO8=";
   };
 
-  vendorHash = "sha256-8eBS4kczObQZksK/bS/guv8nBNY0DInJ4Dk1Hlr2B7A=";
+  vendorHash = "sha256-slxpYkCnCEas8PicfOkFE/mO2DdlOzLlV82G1Wi0Kyw=";
 
   meta = {
     description = "Decrypt the admin password generated for the VM in OpenStack";

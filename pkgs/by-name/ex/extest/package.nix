@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "extest";
-  version = "1.0.2";
+  version = "1.0.5";
 
   src = fetchFromGitHub {
     owner = "Supreeeme";
     repo = "extest";
     rev = finalAttrs.version;
-    hash = "sha256-qdTF4n3uhkl3WFT+7bAlwCjxBx3ggTN6i3WzFg+8Jrw=";
+    hash = "sha256-mFy2fTeQtzzFefeXG88kufwWmGbjoEJ9ZQ/SLoJyjTU=";
   };
 
-  cargoHash = "sha256-82jG4tHqc5FQFGp4NANk2oJjiHc0+ekVdbdWlqjzaj8=";
+  cargoHash = "sha256-u+aOOMej9ZtkKgVAHWfQyQTAiK116DjAeumdzG2Hqzo=";
 
   meta = {
     description = "X11 XTEST reimplementation primarily for Steam Controller on Wayland";

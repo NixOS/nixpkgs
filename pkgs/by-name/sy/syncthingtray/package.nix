@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   kdePackages,
   cpp-utilities,
   boost,
@@ -27,15 +28,23 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.0.9";
+  version = "2.1.7";
   pname = "syncthingtray";
 
   src = fetchFromGitHub {
     owner = "Martchus";
     repo = "syncthingtray";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-kWOr+PLO+qxjDZhsMrQwi2bRPlK5hKNaoRcHX1nOYFg=";
+    hash = "sha256-7yKK27EIzCwuKMPUmv9ekVSrexvKgFQOA3LlrP/9+w4=";
   };
+
+  patches = [
+    # https://github.com/Martchus/syncthingtray/issues/463
+    (fetchpatch {
+      url = "https://github.com/Martchus/syncthingtray/commit/cf2aa323f935041a55a8852a19a63968c832f517.patch";
+      hash = "sha256-nE7+RB0Wk6NirljqaCSNPXBxmAvPLMBOzyT+Rl7OkBw=";
+    })
+  ];
 
   buildInputs = [
     kdePackages.qtbase
@@ -52,17 +61,20 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals kioPluginSupport [ kdePackages.kio ]
   ++ lib.optionals plasmoidSupport [ kdePackages.libplasma ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     kdePackages.wrapQtAppsHook
     cmake
     kdePackages.qttools
-    # Although these are test dependencies, we add them anyway so that we test
-    # whether the test units compile. On Darwin we don't run the tests but we
-    # still build them.
-    cppunit
-    syncthing
+    syncthing # Server started by the tests
   ]
   ++ lib.optionals plasmoidSupport [ kdePackages.extra-cmake-modules ];
+
+  checkInputs = [
+    cppunit
+  ];
 
   # syncthing server seems to hang on darwin, causing tests to fail.
   doCheck = !stdenv.hostPlatform.isDarwin;
@@ -85,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeFeature "QT_PACKAGE_PREFIX" "Qt${lib.versions.major kdePackages.qtbase.version}")
     (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
-    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
+    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.finalPackage.doCheck or false))
     # See https://github.com/Martchus/syncthingtray/issues/208
     (lib.cmakeBool "EXCLUDE_TESTS_FROM_ALL" false)
     (lib.cmakeFeature "AUTOSTART_EXEC_PATH" autostartExecPath)
@@ -99,7 +111,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   qtWrapperArgs = [
-    "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ xdg-utils ])
   ];
 
   meta = {

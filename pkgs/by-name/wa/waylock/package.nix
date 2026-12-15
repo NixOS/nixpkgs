@@ -10,18 +10,20 @@
   wayland,
   wayland-scanner,
   wayland-protocols,
-  zig_0_15,
+  zig_0_17,
 }:
-
+let
+  zig = zig_0_17;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "waylock";
-  version = "1.5.0";
+  version = "1.7.0";
 
   src = fetchFromCodeberg {
     owner = "ifreund";
     repo = "waylock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TSCE6HSGUkXh76epNuJ+AuG/ZCgR0O8EWRDxz9YDuq8=";
+    hash = "sha256-0KSiAGsvdQdod5WviQe4gxKxV/fHx+IJ1oF6wZa2qA0=";
   };
 
   postPatch = ''
@@ -34,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     scdoc
     wayland-scanner
-    zig_0_15
+    zig
   ];
 
   buildInputs = [
@@ -62,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Small screenlocker for Wayland compositors";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [
-      adamcstephens
       jordanisaacs
     ];
     mainProgram = "waylock";

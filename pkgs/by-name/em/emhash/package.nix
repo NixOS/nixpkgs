@@ -7,23 +7,27 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "emhash";
-  version = "1.0.1";
+  version = "1.4.1";
 
   src = fetchFromGitHub {
     owner = "ktprime";
     repo = "emhash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dFj/QaGdTJYdcxKlS9tES6OHae8xPMnrG9ccRNM/hi8=";
+    hash = "sha256-HYZkdiFQJxm5Z5HNHQst4qJSRajlGZSxzgqvtjlluDQ=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
   ];
 
   cmakeFlags = [
-    # By default, it will try to build the benchmark suite,
+    # By default, it will try to build various targets,
     # but we only care about the headers copied by the install target.
     "-DWITH_BENCHMARKS=Off"
+    "-DWITH_EXAMPLES=Off"
   ];
 
   passthru.updateScript = nix-update-script { };

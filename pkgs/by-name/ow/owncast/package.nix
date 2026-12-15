@@ -9,7 +9,7 @@
   makeBinaryWrapper,
 }:
 let
-  version = "0.2.4";
+  version = "0.3.0";
 in
 buildGoModule {
   pname = "owncast";
@@ -19,14 +19,12 @@ buildGoModule {
     owner = "owncast";
     repo = "owncast";
     tag = "v${version}";
-    hash = "sha256-euqmAsGLh7enMbRKeGS7pB3L+12uAHFM2mqahst/bww=";
+    hash = "sha256-Nfpd45pt4XKG8iAliqLIw3kzGDWs0qNeMTiEkctWoY0=";
   };
 
-  patches = [
-    ./fix-go.sum.diff
-  ];
+  vendorHash = "sha256-yl1jCJmTrW42/BpCsgxO3lTBat9HBMCXf0qnF0npT7Y=";
 
-  vendorHash = "sha256-XQXv1XeedHQozB56+boi32jsXQoCtD2XIg3deDvXIfw=";
+  subPackages = [ "." ];
 
   propagatedBuildInputs = [ ffmpeg ];
 

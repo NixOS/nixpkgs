@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       The current components of the SDL_gfx library are:
 
-      - Graphic Primitives (SDL_gfxPrimitves.h)
+      - Graphic Primitives (SDL_gfxPrimitives.h)
       - Rotozoomer (SDL_rotozoom.h)
       - Framerate control (SDL_framerate.h)
       - MMX image filters (SDL_imageFilter.h)
@@ -51,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
       written in plain C and can be used in C++ code.
     '';
     license = lib.licenses.zlib;
-    teams = [ lib.teams.sdl ];
     inherit (SDL.meta) platforms;
   };
 })

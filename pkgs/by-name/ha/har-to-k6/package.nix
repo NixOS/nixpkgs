@@ -8,18 +8,18 @@
 
 buildNpmPackage rec {
   pname = "har-to-k6";
-  version = "0.14.13";
+  version = "0.14.17";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "har-to-k6";
     tag = "v${version}";
-    hash = "sha256-RKg8ShzxxIaK6mmcmLjYT8Ofe2CM3U5/Lg/UEIRi30Q=";
+    hash = "sha256-pKYvzWWYYnoB4c6I9BmnZ+JM12n+Vc5AlQmsNz4OjJk=";
   };
 
   dontNpmBuild = true;
 
-  npmDepsHash = "sha256-Z5aq9apwz1wvm0uam2pxzX+T+hKkk/kmXPy7IyrUHFM=";
+  npmDepsHash = "sha256-kDeUyhXSNLpkvS8I0jl1xZlPtaPrp3CaOkzq4hXlNmg=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

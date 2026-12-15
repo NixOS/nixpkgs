@@ -5,6 +5,7 @@
   pkg-config,
   cmake,
   flex,
+  mold,
   cadical,
   cadical' ? cadical.override { version = "2.1.3"; },
   symfpu,
@@ -14,17 +15,19 @@
   boost,
   jdk,
   libpoly,
+
+  javaBindings ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cvc5";
-  version = "1.3.3";
+  version = "1.4.2";
 
   src = fetchFromGitHub {
     owner = "cvc5";
     repo = "cvc5";
     tag = "cvc5-${finalAttrs.version}";
-    hash = "sha256-tXhOMrf/sZwEZFWB2Amp9lApWEsfuPqaj9H7RmI733o=";
+    hash = "sha256-GhqYYTbn0mh/EjoXy9ovKWRtFXYoeuHGp0KuYvfwH7w=";
   };
 
   __structuredAttrs = true;
@@ -34,20 +37,21 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     cmake
     flex
+    mold
     (python3.withPackages (
       ps: with ps; [
         pyparsing
         tomli
       ]
     ))
-  ];
+  ]
+  ++ lib.optionals javaBindings [ jdk ];
   buildInputs = [
     cadical'.dev
     symfpu
     gmp
     gtest
     boost
-    jdk
     libpoly
   ];
 
@@ -60,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DBUILD_SHARED_LIBS=1"
     "-DUSE_POLY=ON"
+    (lib.cmakeBool "BUILD_BINDINGS_JAVA" javaBindings)
   ];
 
   doCheck = true;

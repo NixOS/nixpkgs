@@ -1,9 +1,14 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  importlib-metadata,
   pytestCheckHook,
+  sphinxHook,
+  pallets-sphinx-themes,
+  sphinxcontrib-log-cabinet,
+  sphinx-tabs,
+  myst-parser,
 
   # large-rebuild downstream dependencies and applications
   flask,
@@ -14,21 +19,25 @@
   flit-core,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "click";
-  version = "8.3.1";
+  version = "8.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets";
     repo = "click";
-    tag = version;
-    hash = "sha256-MbaIQJr6GbM8JwdbUkbeC8TqWN5dH82pFOqHwJE2PBA=";
+    tag = finalAttrs.version;
+    hash = "sha256-dG59ZMxp+jV0CT10mZaX4p8lWR7WmIn5WyrBkEnIj4I=";
   };
 
   build-system = [ flit-core ];
 
   nativeCheckInputs = [ pytestCheckHook ];
+
+  pytestFlags = [
+    "-Wignore::pytest.PytestRemovedIn10Warning"
+  ];
 
   disabledTests = [
     # for some reason the tests fail to execute cat, even though they run with less just fine,
@@ -37,6 +46,25 @@ buildPythonPackage rec {
     # test fails with filename normalization on zfs
     "test_file_surrogates"
   ];
+
+  # Separate derivation; `myst-parser` indirectly depends on `click`
+  passthru.doc = stdenv.mkDerivation {
+    inherit (finalAttrs) src meta;
+    name = "${finalAttrs.finalPackage.name}-doc";
+
+    nativeBuildInputs = [
+      sphinxHook
+      pallets-sphinx-themes
+      sphinxcontrib-log-cabinet
+      sphinx-tabs
+      myst-parser
+      finalAttrs.finalPackage
+    ];
+
+    postInstallSphinx = ''
+      mv $out/share/doc/${finalAttrs.finalPackage.name}-doc $out/share/doc/${finalAttrs.finalPackage.name}
+    '';
+  };
 
   passthru.tests = {
     inherit
@@ -49,7 +77,7 @@ buildPythonPackage rec {
   };
 
   meta = {
-    changelog = "https://github.com/pallets/click/blob/${src.tag}/CHANGES.rst";
+    changelog = "https://github.com/pallets/click/blob/${finalAttrs.version}/CHANGES.rst";
     homepage = "https://click.palletsprojects.com/";
     description = "Create beautiful command line interfaces in Python";
     longDescription = ''
@@ -59,4 +87,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ nickcao ];
   };
-}
+})

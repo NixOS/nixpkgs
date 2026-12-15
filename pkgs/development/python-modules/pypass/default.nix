@@ -1,5 +1,4 @@
 {
-  stdenv,
   lib,
   buildPythonPackage,
   click,
@@ -19,13 +18,13 @@
 
 # Use the `pypass` top-level attribute, if you're interested in the
 # application
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pypass";
   version = "0.2.1";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
+    inherit (finalAttrs) pname version;
     hash = "sha256-+dAQiufpULdU26or4EKDqazQbOZjGRbhI/+ddo+spNo=";
   };
 
@@ -74,7 +73,6 @@ buildPythonPackage rec {
   disabledTests = [ "test_show_clip" ];
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Password manager pass in Python";
     mainProgram = "pypass";
     homepage = "https://github.com/aviau/python-pass";
@@ -82,4 +80,4 @@ buildPythonPackage rec {
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ jluttine ];
   };
-}
+})

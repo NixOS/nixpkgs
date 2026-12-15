@@ -7,13 +7,11 @@
 
 buildDunePackage (finalAttrs: {
   pname = "ocaml-sat-solvers";
-  version = "0.8";
-
-  minimalOCamlVersion = "4.05";
+  version = "1.1";
 
   src = fetchurl {
     url = "https://github.com/tcsprojects/ocaml-sat-solvers/releases/download/v${finalAttrs.version}/ocaml-sat-solvers-${finalAttrs.version}.tbz";
-    hash = "sha256-1eXzuY6rrrjdEG/XnkJe4o9zAcUvfTVFO1+ZIzcgpOU=";
+    hash = "sha256-wq02EoW3vcrjci0FFDbFVCMepuJQTSPPoXfw3S6sAZo=";
   };
 
   propagatedBuildInputs = [ minisat ];

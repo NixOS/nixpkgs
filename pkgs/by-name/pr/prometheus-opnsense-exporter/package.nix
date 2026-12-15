@@ -6,13 +6,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-opnsense-exporter";
-  version = "0.0.14";
+  version = "0.0.23";
 
   src = fetchFromGitHub {
     owner = "AthennaMind";
     repo = "opnsense-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-84kps3/XqggGukpcq43iFEOlXcErbFQTWYcCcgVOGVQ=";
+    hash = "sha256-BsLkBiZ1TBPyhLR4bAaX5aC2hnTUgsPpnAkvMqRPWGE=";
   };
 
   ldflags = [

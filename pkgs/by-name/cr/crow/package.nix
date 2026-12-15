@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "crow";
-  version = "1.3.0.0";
+  version = "1.3.5";
 
   src = fetchFromGitHub {
     owner = "CrowCpp";
     repo = "Crow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QLYQ0RouqDDvhnBF79O/9M7IwlF0eQ3HTqR6bXWm574=";
+    hash = "sha256-1tdVvCu2pVDoSXZiVfn3xvCPJYlO5OE64wfr1tl5o2E=";
   };
 
   patches = [

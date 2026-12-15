@@ -1,6 +1,5 @@
 {
   fetchFromGitHub,
-  fetchpatch2,
   lib,
   libGL,
   libxkbcommon,
@@ -21,25 +20,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xrizer";
-  version = "0.4";
+  version = "0.6";
 
   src = fetchFromGitHub {
     owner = "Supreeeme";
     repo = "xrizer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IRhLWlGHywp0kZe5aGmMHAF1zZwva3sGg68eG1E2K9A=";
+    hash = "sha256-o8iZfY2WbaWS6c+RHvhbTePzZZAn0N1Iq39scp4AtRQ=";
   };
 
-  patches = [
-    # https://github.com/Supreeeme/xrizer/pull/262
-    (fetchpatch2 {
-      name = "xrizer-fix-aarch64.patch";
-      url = "https://github.com/Supreeeme/xrizer/commit/70ea6f616cd7608462cdf2f5bf76a85acf23fe33.patch?full_index=1";
-      hash = "sha256-Bwu/GjsaoS1VqpXmijBuZcJFUf6kRYWYWpGxm40AWyc=";
-    })
-  ];
-
-  cargoHash = "sha256-orfK5pwWv91hA7Ra3Kk+isFTR+qMHSZ0EYZTVbf0fO0=";
+  cargoHash = "sha256-HVeKLohd73oBoiQHZE5jGwDJeLvR4J8I5zRnYvZlHoA=";
 
   nativeBuildInputs = [
     pkg-config
@@ -53,9 +43,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openxr-loader
   ];
 
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "monado"
+  ];
+
+  env.XRIZER_VERSION = finalAttrs.version;
+
   postPatch = ''
-    substituteInPlace Cargo.toml \
-      --replace-fail 'features = ["static"]' 'features = ["linked"]'
     substituteInPlace src/graphics_backends/gl.rs \
       --replace-fail 'libGLX.so.0' '${lib.getLib libGL}/lib/libGLX.so.0'
   '';
@@ -63,6 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     mkdir -p $out/lib/xrizer/$platformPath
     mv "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
+    touch $out/lib/xrizer/bin/version.txt
   '';
 
   platformPath = platformPaths."${stdenv.hostPlatform.system}";

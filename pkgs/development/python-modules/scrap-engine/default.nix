@@ -8,13 +8,13 @@
 
 buildPythonPackage rec {
   pname = "scrap-engine";
-  version = "1.5.1";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "scrap_engine";
     inherit version;
-    hash = "sha256-olTWIr1gqy+TgupmKhYJSA83voWyqFxxTQquqJpbt7s=";
+    hash = "sha256-z7g5yFvwqiTfmaV8PVTxAFPxiiyL3u//6VZzsUFMCc0=";
   };
 
   build-system = [

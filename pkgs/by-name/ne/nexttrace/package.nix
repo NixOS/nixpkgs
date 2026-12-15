@@ -3,38 +3,43 @@
   buildGoModule,
   fetchFromGitHub,
   libpcap,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "nexttrace";
-  version = "1.5.0";
+  version = "1.7.7";
 
   src = fetchFromGitHub {
     owner = "nxtrace";
     repo = "NTrace-core";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-Ui3Vm9Q6VJXW9hGDFCuOCUmoSO8SE5ufRYq0niY6ojo=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-8AQ85OUMAxZWThcPjw082on4wmZqxK/cGa60A8iLxyc=";
   };
-  vendorHash = "sha256-8KxY3KYcaaZZjk+IIKdu8tzGhgGUlJ5nyMMSKhe41kg=";
+
+  vendorHash = "sha256-po4yen3LHner7He7xiB2DImG6TedOCFdQLx+Zri7koE=";
 
   buildInputs = [ libpcap ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   doCheck = false; # Tests require a network connection.
 
   ldflags = [
     "-s"
-    "-w"
-    "-X github.com/nxtrace/NTrace-core/config.Version=v${finalAttrs.version}"
-    "-checklinkname=0" # refers to https://github.com/nxtrace/NTrace-core/issues/247
+    "-X=github.com/nxtrace/NTrace-core/config.Version=v${finalAttrs.version}"
   ];
 
   postInstall = ''
     mv $out/bin/NTrace-core $out/bin/nexttrace
   '';
 
+  doInstallCheck = true;
+
   meta = {
     description = "Open source visual route tracking CLI tool";
-    homepage = "https://mtr.moe";
+    homepage = "https://www.nxtrace.org/";
+    changelog = "https://github.com/nxtrace/NTrace-core/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ sharzy ];
     mainProgram = "nexttrace";

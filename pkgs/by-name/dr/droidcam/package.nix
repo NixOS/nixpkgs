@@ -8,19 +8,19 @@
   alsa-lib,
   speex,
   libusbmuxd,
-  libappindicator-gtk3,
+  libappindicator,
   pkg-config,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "droidcam";
-  version = "2.1.5";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
-    owner = "aramg";
-    repo = "droidcam";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-22lRmtXumjR/83Fg1edBisM1GjNZvNUvPs1Yg7Na1xw=";
+    owner = "dev47apps";
+    repo = "droidcam-linux-client";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vR4DLsdgicZWoBf3mjfwKOiyeFu2LCVtOGnON3nuIhs=";
   };
 
   nativeBuildInputs = [
@@ -34,20 +34,22 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     speex
     libusbmuxd
-    libappindicator-gtk3
+    libappindicator
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace src/droidcam.c \
-      --replace "/opt/droidcam-icon.png" "$out/share/icons/hicolor/96x96/apps/droidcam.png"
+      --replace-fail "/opt/droidcam-icon.png" "$out/share/icons/hicolor/96x96/apps/droidcam.png"
     substituteInPlace droidcam.desktop \
-      --replace "/opt/droidcam-icon.png" "droidcam" \
-      --replace "/usr/local/bin/droidcam" "droidcam"
+      --replace-fail "/opt/droidcam-icon.png" "droidcam" \
+      --replace-fail "/usr/local/bin/droidcam" "droidcam"
   '';
 
   preBuild = ''
-    makeFlagsArray+=("JPEG=$(pkg-config --libs --cflags libturbojpeg)")
-    makeFlagsArray+=("USBMUXD=$(pkg-config --libs --cflags libusbmuxd-2.0)")
+    makeFlags+=("JPEG=$(pkg-config --libs --cflags libturbojpeg)")
+    makeFlags+=("USBMUXD=$(pkg-config --libs --cflags libusbmuxd-2.0)")
   '';
 
   installPhase = ''
@@ -60,9 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Linux client for DroidCam app";
-    homepage = "https://github.com/aramg/droidcam";
+    homepage = "https://github.com/dev47apps/droidcam-linux-client";
     license = lib.licenses.gpl2Only;
     maintainers = [ lib.maintainers.suhr ];
     platforms = lib.platforms.linux;

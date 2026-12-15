@@ -7,39 +7,52 @@
   cmake,
   makeBinaryWrapper,
   nodejs_24,
-  nodejs-slim,
+  nodejs-slim_24,
+  pnpm_12,
+  pnpmBuildHook,
   pnpmConfigHook,
-  pnpm_10,
   rustPlatform,
   rustc,
   versionCheckHook,
   nix-update-script,
+  darwin,
 }:
 
-# Build with pnpm instead of buildRustPackage because Prettier integration
-# requires the JavaScript runtime and npm dependencies.
-# A pure Rust build would lack the Prettier plugin functionality.
+let
+  pnpm = pnpm_12;
+in
+# Build the upstream npm CLI to retain Prettier support alongside the Rust formatter.
 stdenv.mkDerivation (finalAttrs: {
   pname = "oxfmt";
-  version = "0.40.0";
+  version = "0.82.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "oxc-project";
     repo = "oxc";
     tag = "oxfmt_v${finalAttrs.version}";
-    hash = "sha256-A2cq1WgZg8csNGB3yFNo21450f46n4ZVblke1yqlBCc=";
+    hash = "sha256-LzAIBmEPovwPF8JnzxyYUab2nP3YJJAsePURPc3zCNM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Oz9u2+5lq+z9A81BEn2T4jvVMqf1uNXip+OH4AxiTG0=";
+    hash = "sha256-tpX4xVQxfBiTPky04fJmazxOXYPoMYpFL88nfRVcW14=";
   };
 
+  pnpmWorkspaces = [ "oxfmt-app" ];
+
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 2;
-    hash = "sha256-iO1MRUTO8Ce1YGH/qDWQmdfvTfvsmgwGBaybWw3wiu0=";
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      pnpmWorkspaces
+      ;
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = "sha256-aipTMXaWN9viA9g4st1hRkKjcXkAXVLbQMaTONHRq8o=";
   };
 
   nativeBuildInputs = [
@@ -47,47 +60,65 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     makeBinaryWrapper
     nodejs_24
+    pnpm
+    pnpmBuildHook
     pnpmConfigHook
-    pnpm_10
     rustPlatform.cargoSetupHook
     rustc
   ];
 
-  # cmake is only needed for libmimalloc-sys2 crate, not for top-level build
+  # libmimalloc-sys2 invokes CMake from its Cargo build script.
   dontUseCmakeConfigure = true;
 
-  env.OXC_VERSION = finalAttrs.version;
+  # pnpmConfigHook has already installed the locked dependencies offline.
+  env.pnpm_config_verify_deps_before_run = "false";
 
-  buildPhase = ''
-    runHook preBuild
-
-    pnpm --filter oxfmt-app run build
-
-    runHook postBuild
+  preBuild = ''
+    # Use the Nix shell so pnpm's workspace launchers find sandbox tools on PATH.
+    patchShebangs --build apps/oxfmt/node_modules/.bin
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Use store paths for napi's lock identity probes in the Darwin sandbox.
+    substituteInPlace apps/oxfmt/node_modules/@napi-rs/cli/dist/cli.js \
+      --replace-fail '"/bin/ps"' '"${lib.getExe' darwin.adv_cmds.ps "ps"}"' \
+      --replace-fail '"/usr/sbin/ioreg"' '"${lib.getExe' darwin.IOKitTools "ioreg"}"' \
+      --replace-fail '"/usr/sbin/sysctl"' '"${lib.getExe' darwin.system_cmds "sysctl"}"'
   '';
 
   installPhase = ''
     runHook preInstall
 
-    local outPath=$out/lib/oxfmt
-    mkdir -p $outPath $out/bin
+    local -r packageRoot="$out/lib/oxfmt"
+    mkdir -p "$packageRoot/bin" "$packageRoot/node_modules"
 
-    # Reinstall production dependencies only
-    find -name 'node_modules' -type d -exec rm -rf {} \; || true
-    pnpm --filter oxfmt-app install --offline --prod --ignore-scripts
+    cp npm/oxfmt/{configuration_schema.json,package.json} "$packageRoot/"
+    install -Dm755 npm/oxfmt/bin/oxfmt "$packageRoot/bin/oxfmt"
+    cp -r apps/oxfmt/dist "$packageRoot/dist"
+    # Upstream bundles the other runtime dependencies into dist.
+    cp -rL apps/oxfmt/node_modules/tinypool "$packageRoot/node_modules/"
 
-    cp -r apps/oxfmt/dist $outPath/
-    cp -rL apps/oxfmt/node_modules $outPath/
-    cp npm/oxfmt/configuration_schema.json $outPath/
-
-    makeWrapper ${lib.getExe nodejs-slim} $out/bin/oxfmt \
-      --add-flags $outPath/dist/cli.js
+    makeBinaryWrapper "${lib.getExe nodejs-slim_24}" "$out/bin/oxfmt" \
+      --add-flags "$packageRoot/bin/oxfmt"
 
     runHook postInstall
   '';
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
+
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    cd "$(mktemp -d)"
+    printf 'const x=1\n' | "$out/bin/oxfmt" --stdin-filepath test.js > actual.js
+    diff -u <(printf 'const x = 1;\n') actual.js
+
+    # MDX exercises the bundled Prettier formatter and its worker.
+    printf '#   Hello\n' | "$out/bin/oxfmt" --stdin-filepath test.mdx > actual.mdx
+    diff -u <(printf '# Hello\n') actual.mdx
+
+    runHook postInstallCheck
+  '';
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--version-regex=^oxfmt_v([0-9.]+)$" ];
@@ -99,8 +130,11 @@ stdenv.mkDerivation (finalAttrs: {
     downloadPage = "https://github.com/oxc-project/oxc";
     changelog = "https://github.com/oxc-project/oxc/blob/${finalAttrs.src.tag}/apps/oxfmt/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ natsukium ];
+    maintainers = with lib.maintainers; [
+      iamanaws
+      natsukium
+    ];
     mainProgram = "oxfmt";
-    inherit (nodejs-slim.meta) platforms;
+    inherit (nodejs-slim_24.meta) platforms;
   };
 })

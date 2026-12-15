@@ -35,19 +35,19 @@
   callPackage,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "dbt-core";
   version = "1.11.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dbt-labs";
-    repo = "dbt-core";
-    tag = "v${version}";
+    repo = "dbt";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-+7q332Te3R6g8HvT1Gwa7vHo8OBmT0/E/CzunBYIvZk=";
   };
 
-  sourceRoot = "${src.name}/core";
+  sourceRoot = "${finalAttrs.src.name}/core";
 
   pythonRelaxDeps = [
     "agate"
@@ -120,12 +120,12 @@ buildPythonPackage rec {
           adapters.dbt-postgres
         ])
     '';
-    homepage = "https://github.com/dbt-labs/dbt-core";
-    changelog = "https://github.com/dbt-labs/dbt-core/blob/${src.tag}/CHANGELOG.md";
+    homepage = "https://github.com/dbt-labs/dbt";
+    changelog = "https://github.com/dbt-labs/dbt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       mausch
     ];
     mainProgram = "dbt";
   };
-}
+})

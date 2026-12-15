@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "pysmlight";
-  version = "0.3.1";
+  version = "0.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "smlight-tech";
     repo = "pysmlight";
     tag = "v${version}";
-    hash = "sha256-WT7fGHa2vD7BlIqV3BOR1C4cFJDzMm5/cJ7ihOg2aAs=";
+    hash = "sha256-p+FDfrg+47PAR+DVtJZHe38Fsc2zjMfuMR9EWUc0FOs=";
   };
 
   build-system = [
@@ -45,6 +45,15 @@ buildPythonPackage rec {
     pytest-asyncio
     pytestCheckHook
     syrupy
+  ];
+
+  disabledTests = [
+    # snapshot formatting changed
+    "test_info_device_info"
+    "test_info_device_mr_info"
+    "test_ultima_info"
+    "test_info_sensors"
+    "test_ultima_sensors"
   ];
 
   __darwinAllowLocalNetworking = true;

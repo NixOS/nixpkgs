@@ -11,12 +11,19 @@ let
 
   verityMatchKey = "store";
 
+  # /usr is read-only, so /usr/bin/sh has to be in the image.
+  usrBin = pkgs.runCommand "verity-store-usr-bin" { } ''
+    mkdir -p $out
+    ln -s ${config.environment.binsh} $out/sh
+  '';
+
   # TODO: make these and other arch mappings available from systemd-lib for example
   partitionTypes = {
     usr =
       {
         "x86_64" = "usr-x86-64";
         "arm64" = "usr-arm64";
+        "riscv" = if pkgs.stdenv.hostPlatform.is64bit then "usr-riscv64" else "usr-riscv32";
       }
       ."${pkgs.stdenv.hostPlatform.linuxArch}";
 
@@ -24,6 +31,7 @@ let
       {
         "x86_64" = "usr-x86-64-verity";
         "arm64" = "usr-arm64-verity";
+        "riscv" = if pkgs.stdenv.hostPlatform.is64bit then "usr-riscv64-verity" else "usr-riscv32-verity";
       }
       ."${pkgs.stdenv.hostPlatform.linuxArch}";
   };
@@ -89,6 +97,15 @@ in
       };
     };
 
+    environment.createBinSh = lib.mkDefault false;
+    environment.createUsrBinEnv = lib.mkDefault false;
+
+    fileSystems."/nix/store" = lib.mkDefault {
+      device = "/usr/nix/store";
+      fsType = "none";
+      options = [ "bind" ];
+    };
+
     image.repart.partitions = {
       # dm-verity hash partition
       ${cfg.partitionIds.store-verity}.repartConfig = {
@@ -96,33 +113,46 @@ in
         Verity = "hash";
         VerityMatchKey = lib.mkDefault verityMatchKey;
         Label = lib.mkDefault "store-verity";
+        Minimize = lib.mkDefault "best";
       };
       # dm-verity data partition that contains the nix store
       ${cfg.partitionIds.store} = {
-        storePaths = [ config.system.build.toplevel ];
+        storePaths = [
+          config.system.build.toplevel
+        ]
+        ++ lib.optional (config.environment.binsh != null) usrBin;
+        contents = lib.optionalAttrs (config.environment.binsh != null) {
+          "/bin".source = usrBin;
+        };
         repartConfig = {
           Type = lib.mkDefault partitionTypes.usr;
           Verity = "data";
           Format = lib.mkDefault "erofs";
           VerityMatchKey = lib.mkDefault verityMatchKey;
           Label = lib.mkDefault "store";
+          Minimize = lib.mkDefault "best";
         };
       };
 
     };
 
     system.build = {
+      finalImage = lib.warn "system.build.finalImage has been renamed to system.build.image" config.system.build.image;
 
       # intermediate system image without ESP
       intermediateImage =
-        (config.system.build.image.override {
+        (config.image.repart.image.override {
           # always disable compression for the intermediate image
           compression.enable = false;
         }).overrideAttrs
           (
             _: previousAttrs: {
               # make it easier to identify the intermediate image in build logs
-              pname = "${previousAttrs.pname}-intermediate";
+              name =
+                if previousAttrs ? pname then
+                  "${previousAttrs.pname}-${previousAttrs.version}-intermediate"
+                else
+                  "${previousAttrs.name}-intermediate";
 
               # do not prepare the ESP, this is done in the final image
               systemdRepartFlags = previousAttrs.systemdRepartFlags ++ [ "--defer-partitions=esp" ];
@@ -162,8 +192,8 @@ in
         );
 
       # final system image that is created from the intermediate image by injecting the UKI from above
-      finalImage =
-        (config.system.build.image.override {
+      image = lib.mkOverride 99 (
+        (config.image.repart.image.override {
           # continue building with existing intermediate image
           createEmpty = false;
         }).overrideAttrs
@@ -216,7 +246,8 @@ in
                 rm -v repart-output_orig.json
               '';
             }
-          );
+          )
+      );
     };
   };
 

@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitHub,
-  flutter332,
+  flutter347,
   callPackage,
   makeDesktopItem,
   copyDesktopItems,
@@ -11,7 +11,7 @@
   gitUpdater,
   runCommand,
   sideswap,
-  yq,
+  yq-go,
   dart,
 }:
 
@@ -20,28 +20,27 @@ let
   libsideswap-client = callPackage ./libsideswap-client.nix { };
 in
 
-flutter332.buildFlutterApplication rec {
+flutter347.buildFlutterApplication (finalAttrs: {
   pname = "sideswap";
-  version = "1.8.2";
+  version = "1.9.2";
 
   src = fetchFromGitHub {
     owner = "sideswap-io";
     repo = "sideswapclient";
-    tag = "v${version}";
-    hash = "sha256-+zaQJCMKQZOrZ7i6CzgGTa+rJqpglaufUvYWSWMWTEw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-j+U1kztMCpU3xivnUQvwtGlwed0iZ4tLlRzfi8coAoA=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
   gitHashes = lib.importJSON ./git-hashes.json;
 
   # Provide OpenGL and libsideswap_client.so for the Flutter application.
-  extraWrapProgramArgs = ''
-    --prefix LD_LIBRARY_PATH : ${
-      lib.makeLibraryPath [
-        libsideswap-client
-      ]
-    }
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [ libsideswap-client ])
+  ];
 
   # Install icons.
   postInstall = ''
@@ -53,11 +52,11 @@ flutter332.buildFlutterApplication rec {
   desktopItems = [
     (makeDesktopItem {
       name = "sideswap";
-      exec = meta.mainProgram;
+      exec = finalAttrs.meta.mainProgram;
       desktopName = "SideSwap";
       genericName = "L-USDT Wallet";
       icon = "sideswap";
-      comment = meta.description;
+      comment = finalAttrs.meta.description;
       categories = [
         "Finance"
         "Network"
@@ -78,11 +77,11 @@ flutter332.buildFlutterApplication rec {
     pubspecSource =
       runCommand "pubspec.lock.json"
         {
-          nativeBuildInputs = [ yq ];
-          inherit (sideswap) src;
+          inherit (finalAttrs) src;
+          nativeBuildInputs = [ yq-go ];
         }
         ''
-          cat $src/pubspec.lock | yq > $out
+          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
         '';
 
     # Usage: nix-shell maintainers/scripts/update.nix --argstr package sideswap
@@ -129,4 +128,4 @@ flutter332.buildFlutterApplication rec {
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ starius ];
   };
-}
+})

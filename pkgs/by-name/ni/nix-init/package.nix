@@ -6,9 +6,11 @@
   curl,
   installShellFiles,
   pkg-config,
+  aws-lc,
   bzip2,
   libgit2,
   openssl,
+  sqlite,
   zlib,
   zstd,
   spdx-license-list-data,
@@ -26,16 +28,16 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nix-init";
-  version = "0.3.4";
+  version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "nix-community";
     repo = "nix-init";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tjVdiKaa6mGIkjvG6NYnKef9VBJS26FXHGjZ+Zxb0s0=";
+    hash = "sha256-qmICSRSOSDgvJxVBOrquQM9zytxDb8hL5wJY8Ea4sCk=";
   };
 
-  cargoHash = "sha256-PUD3c/YnxYCVf/4C++MWxejHsLSS1ysWwiTRZVOp8Vc=";
+  cargoHash = "sha256-ZOw+cGVOSLEm+A+1WFf7sYz1qal5jZpU1CMHvKm1fH4=";
 
   nativeBuildInputs = [
     curl
@@ -44,10 +46,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     bzip2
     curl
     libgit2
     openssl
+    sqlite
     zlib
     zstd
   ];
@@ -78,10 +82,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     GEN_ARTIFACTS = "artifacts";
-    LIBGIT2_NO_VENDOR = true;
     NIX = lib.getExe nix;
     NURL = lib.getExe nurl;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];

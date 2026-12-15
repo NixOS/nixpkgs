@@ -4,19 +4,20 @@
   fetchCrate,
   pkg-config,
   openssl,
+  aws-lc,
   zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-audit";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Ha2yVyu9331NaqiW91NEwCTIeW+3XPiqZzmatN5KOws=";
+    hash = "sha256-SePgSuYYc/5ZNgC8iKNW2wfEi9kejpOkIqVCyBWbgs4=";
   };
 
-  cargoHash = "sha256-f8nrW1l7UA8sixwqXBD1jCJi9qyKC5tNl/dWwCt41Lk=";
+  cargoHash = "sha256-2zKR/8BbzvRCExknD2zaJJTCRhnxzgJzKdhk6fbvtZg=";
 
   nativeBuildInputs = [
     pkg-config
@@ -25,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
     zlib
+    aws-lc
   ];
 
   buildFeatures = [ "fix" ];
@@ -37,10 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mainProgram = "cargo-audit";
     homepage = "https://rustsec.org";
     changelog = "https://github.com/rustsec/rustsec/blob/cargo-audit/v${finalAttrs.version}/cargo-audit/CHANGELOG.md";
-    license = with lib.licenses; [
-      mit # or
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        mit
+        asl20
+      ];
     maintainers = with lib.maintainers; [
       basvandijk
       jk

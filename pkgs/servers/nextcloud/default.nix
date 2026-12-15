@@ -3,8 +3,10 @@
   stdenvNoCC,
   fetchurl,
   nixosTests,
-  nextcloud32Packages,
+  nix-update-script,
   nextcloud33Packages,
+  nextcloud34Packages,
+  nextcloud35Packages,
 }:
 
 let
@@ -20,16 +22,12 @@ let
       pname = "nextcloud";
       inherit version;
 
+      __structuredAttrs = true;
+      strictDeps = true;
+
       src = fetchurl {
         url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2";
         inherit hash;
-      };
-
-      passthru = {
-        tests = lib.filterAttrs (
-          key: _: (lib.hasSuffix (lib.versions.major version) key)
-        ) nixosTests.nextcloud;
-        inherit packages;
       };
 
       installPhase = ''
@@ -38,6 +36,17 @@ let
         cp -R . $out/
         runHook postInstall
       '';
+
+      passthru = {
+        tests = nixosTests.nextcloud."nextcloud${lib.versions.major version}";
+        inherit packages;
+        updateScript = nix-update-script {
+          extraArgs = [
+            "--url=https://github.com/nextcloud/server"
+            "--version-regex=^v(${lib.versions.major version}\\.[0-9]+\\.[0-9]+)$"
+          ];
+        };
+      };
 
       meta = {
         changelog = "https://nextcloud.com/changelog/#${lib.replaceStrings [ "." ] [ "-" ] version}";
@@ -52,18 +61,22 @@ let
     };
 in
 {
-  nextcloud32 = generic {
-    version = "32.0.6";
-    hash = "sha256-RLwz/A4xplC7UguxI8CqplGbf3uThhM9Vhred+U/cTA=";
-    packages = nextcloud32Packages;
-  };
-
   nextcloud33 = generic {
-    version = "33.0.0";
-    hash = "sha256-b3cwkCJpyHn58q1KoKInyxa1QI7kbwk/aL0yYz90Gr8=";
+    version = "33.0.12";
+    hash = "sha256-J+lk9NKw5wnLN3pl4KnuN14D+5Z1IhWlkxqmvDGLHlE=";
     packages = nextcloud33Packages;
   };
 
-  # tip: get the sha with:
-  # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+  nextcloud34 = generic {
+    version = "34.0.7";
+    hash = "sha256-d3Y2VR3TMYwL5bMGNXcKpMrJLRIrc+z78LcDz37GbC8=";
+    packages = nextcloud34Packages;
+  };
+
+  nextcloud35 = generic {
+    version = "35.0.4";
+    hash = "sha256-USumGliqAz1Cwf5nJjfCbDgmt4aE4YJg8UR6VdPR1ew=";
+    packages = nextcloud35Packages;
+  };
+
 }

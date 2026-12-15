@@ -1,38 +1,111 @@
 {
   lib,
-  buildNpmPackage,
+  stdenv,
   fetchFromGitHub,
-  typescript,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  pnpm_12,
+  nodejs,
+  jq,
+  yq,
+  makeBinaryWrapper,
+  typescript_7,
+  nix-update-script,
 }:
 
-buildNpmPackage (finalAttrs: {
+let
+  pnpm = pnpm_12;
+  typescript = typescript_7;
+in
+stdenv.mkDerivation (finalAttrs: {
   pname = "vscode-json-languageserver";
-  version = "1.3.4";
+  version = "1.149.0";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vscode";
-    tag = "1.101.2";
-    hash = "sha256-wdI6VlJ4WoSNnwgkb6dkVYcq/P/yzflv5mE9PuYBVx4=";
+    tag = finalAttrs.version;
+    hash = "sha256-tike1fwusHJ6NMpcrMZwekfKCDeZqiIUW5HMoZYffGM=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/extensions/json-language-features/server";
+  # pnpm installs the workspace root's dependencies even with `--filter`
+  postPatch = ''
+    jq 'del(.dependencies, .devDependencies, .optionalDependencies)' package.json > package.json.tmp
+    mv package.json.tmp package.json
+    yq -i -y --explicit-start 'del(
+      .importers["."].dependencies,
+      .importers["."].devDependencies,
+      .importers["."].optionalDependencies
+    )' pnpm-lock.yaml
+  '';
 
-  npmDepsHash = "sha256-akQukdYTe6um4xo+7T3wHxx+WrXfKYl5a1qwmqX72HQ=";
+  pnpmWorkspaces = [ "vscode-json-languageserver" ];
 
-  nativeBuildInputs = [ typescript ];
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      postPatch
+      pnpmWorkspaces
+      ;
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = "sha256-T55aoANIV7XRPjsfFRGPcQVRD+NfhVzF5M7NuYuOd2Y=";
+  };
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    nodejs
+    pnpmConfigHook
+    pnpm
+    jq
+    yq
+    makeBinaryWrapper
+    typescript
+  ];
+
+  env.pnpm_config_virtual_store_dir = "extensions/json-language-features/server/node_modules/.pnpm";
 
   buildPhase = ''
     runHook preBuild
-    tsc -p .
+
+    pushd extensions/json-language-features/server
+    tsc -p . \
+      --typeRoots ./node_modules/@types \
+      --module nodenext \
+      --moduleResolution nodenext
+    popd
+
     runHook postBuild
   '';
 
-  dontNpmBuild = true;
+  # Upstream's bin script still uses require() in a "type": "module" package.
+  installPhase = ''
+    runHook preInstall
 
-  postInstall = ''
+    rm -rf node_modules extensions/json-language-features/server/node_modules
+    pnpm install \
+      --filter=vscode-json-languageserver \
+      --prod \
+      --offline \
+      --ignore-scripts \
+      --frozen-lockfile
+
+    mkdir -p $out/lib/node_modules/vscode-json-languageserver
+    cp -r extensions/json-language-features/server/{package.json,out,node_modules} \
+      $out/lib/node_modules/vscode-json-languageserver
+
+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/vscode-json-languageserver \
+      --add-flags $out/lib/node_modules/vscode-json-languageserver/out/node/jsonServerMain.js
     ln -s $out/bin/vscode-json-languageserver $out/bin/vscode-json-language-server
+
+    runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "JSON language server";

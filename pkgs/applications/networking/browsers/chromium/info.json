@@ -1,59 +1,59 @@
 {
   "chromium": {
-    "version": "146.0.7680.164",
+    "version": "159.0.8154.58",
     "chromedriver": {
-      "version": "146.0.7680.165",
-      "hash_darwin": "sha256-qqzgaahlWqaIN2bYxzCQREUrBEpyE4HSG5QT29xJ26E=",
-      "hash_darwin_aarch64": "sha256-XAEirnBWR5/v/uk5pDTKMcnfPZVBrsfSqckGSmbpTMs="
+      "version": "159.0.8154.59",
+      "hash_darwin": "sha256-XrD/RSkPjgQswNUc8FYyDRCK6GjOQsV4RmckndCN0zU=",
+      "hash_darwin_aarch64": "sha256-KElPkcLi8bQisRvifVTLUmqElYr2WlQMlOXStlc2gS4="
     },
     "deps": {
       "depot_tools": {
-        "rev": "42786f6e46c25c30dd58f69283ab6fcd0c959f58",
-        "hash": "sha256-wI3L6w3G9QCWzvSSUXeLJFHZ+7iv01hs+ig12EXJFHk="
+        "rev": "c4cdaeebba9b9ed92d041997317ffdbd042158ac",
+        "hash": "sha256-TRj3+bRTyxCMDRRdL71P0gNhoVzkxmaMWpDK2F+AU2U="
       },
       "gn": {
-        "version": "0-unstable-2026-02-05",
-        "rev": "304bbef6c7e9a86630c12986b99c8654eb7fe648",
-        "hash": "sha256-wFCuu4GR0N7QZCwT8UAhqH5moicYQjZ4ZLI58AM4pJ0="
+        "version": "0-unstable-2026-11-06",
+        "rev": "4df39f484f1f49f5c7f6264adc88d27811cb7b00",
+        "hash": "sha256-nNCLvBf3YU1axEWxRYLR2pcpzB/O1VZKcC0yTK4eHRs="
       },
-      "npmHash": "sha256-ByB1Ea5tduIJZXyydeBWsoS8OPABOgwHe+dNXRssdvc="
+      "npmHash": "sha256-P7EOD/Tsur9/R6/lYSMxPjzwWaje10VepIZUUQo3dU0="
     },
     "DEPS": {
       "src": {
         "url": "https://chromium.googlesource.com/chromium/src.git",
-        "rev": "bbd8c5dd25fb2f569d98e626a9517cf2171abdff",
-        "hash": "sha256-hwZehtGUyuMdHisIaztsYlu0MEftbmmAqN/X+ias4nI=",
-        "recompress": true
+        "rev": "dddaafb376caed960222ec039fe068737c3bb2db",
+        "hash": "sha256-PohUP4u31NG7F/5NzVVA793TEz0esDNr5dOuiJ6tHmA=",
+        "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
       },
       "src/third_party/clang-format/script": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git",
-        "rev": "c2725e0622e1a86d55f14514f2177a39efea4a0e",
-        "hash": "sha256-f+BbQ6xIubloSzx/MhPSZ8ymCskmS+9+epDGtPjZqXc="
+        "rev": "a5bc718d465e842f6e637749a718748284b5ef80",
+        "hash": "sha256-oCcs42vGbqeBEDYUxPHuLoOicYX1XSKky6Tb/NldWq8="
       },
       "src/third_party/compiler-rt/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git",
-        "rev": "86587046105639b66fe40059bf8fdb8a33522f97",
-        "hash": "sha256-Ah/ErOAoKo49VYXHg7MRRdwpjf1azOLp/k5RSf6LJbI="
+        "rev": "b4a6f558b5de38b73a51119d162178fe5ad98180",
+        "hash": "sha256-g3HNZZmdIgf0XOZnZCJt0lbTeN/pyYtUkDpjfZEaqU8="
       },
       "src/third_party/libc++/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git",
-        "rev": "7ab65651aed6802d2599dcb7a73b1f82d5179d05",
-        "hash": "sha256-7O/X2JW8ghkPTjmFZmT9cgG3Ui5zk3gUb436KlPww34="
+        "rev": "def01bd012f56d2fd8f5e2dc75dc28a846ab9cdb",
+        "hash": "sha256-eys8KfQs/dg/dTyf0xduoGMTfXsxezou+t+4ul/5hDI="
       },
       "src/third_party/libc++abi/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git",
-        "rev": "8f11bb1d4438d0239d0dfc1bd9456a9f31629dda",
-        "hash": "sha256-L5CUvhpOLS+NBNGssCv0pY9rsDFuAI0LlPjXQRfy62A="
+        "rev": "de3f73284c8614bb9408e45d70649f8e7933172e",
+        "hash": "sha256-+yQus2y6+5APU74DaUz5tHUUEaEKWSFc01U1JJjrB4k="
       },
       "src/third_party/libunwind/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git",
-        "rev": "ba19d93d6d4f467fba11ff20fe2fc7c056f79345",
-        "hash": "sha256-iRfpzVN+QEpN6okwVs5oEtZqIJYzFGxsUO/IJY1c/W8="
+        "rev": "9e44ea2ff4f53a60c2a3d2b6f511d7bab9ab12f0",
+        "hash": "sha256-+Dz1lx1OjW4ZKCokqNKGZpafusYH3ZmR1DTM6ToRWdc="
       },
       "src/third_party/llvm-libc/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git",
-        "rev": "5705ee75b1fafbf96ff11534a9976f10d6c47dfd",
-        "hash": "sha256-f4Xfk3SN+miTE6Fc3hqe8dlxBPblOPghTLYdnUmPDus="
+        "rev": "885e2a900ba002ef0ba7b4757da90b0f3aa309e8",
+        "hash": "sha256-l6O4ePoDD+9m3g4stE3gSrZTbCaIu6nKUSQnMNL+6zI="
       },
       "src/chrome/test/data/perf/canvas_bench": {
         "url": "https://chromium.googlesource.com/chromium/canvas_bench.git",
@@ -72,18 +72,18 @@
       },
       "src/docs/website": {
         "url": "https://chromium.googlesource.com/website.git",
-        "rev": "5522b25f3da74caafdcd3f1bcf33380f9f023a1c",
-        "hash": "sha256-NmU/u3gWFkjVhZeEaESGn013mnsPmIDUK79lsVc/JzE="
+        "rev": "d8303f620f61ba5c155466d46501d1c3e096c699",
+        "hash": "sha256-BCupepUdAQbKarQ+K7zPJ2XjJuSxzA9P8qCLZecL0gk="
       },
       "src/media/cdm/api": {
         "url": "https://chromium.googlesource.com/chromium/cdm.git",
-        "rev": "9920660ea0162f88c44a648de177e6f8cb976d07",
-        "hash": "sha256-rC/aV3vsFzXQ8BiOIK+OTXxTsgTLEEqC19KDAot1PTs="
+        "rev": "d6c4e1ea4c8fc3dcd98ac3ab5a981f63067223a4",
+        "hash": "sha256-DnDeyVG+uEDBg4tA84rMBhLXy9hSpP8CX8f7Y34jLLg="
       },
       "src/net/third_party/quiche/src": {
         "url": "https://quiche.googlesource.com/quiche.git",
-        "rev": "24430cb4103438f3cd1680f8f89d7c9e4288d5ca",
-        "hash": "sha256-QEmVSKg1qbJ2aKrCq3AOgDQ3yMPx1dcvSJcGEjAffDg="
+        "rev": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+        "hash": "sha256-hn0BNxEIDdgOxUpJSKpO+6DrpOe3U6RiKZTlrEtZ05c="
       },
       "src/testing/libfuzzer/fuzzers/wasm_corpus": {
         "url": "https://chromium.googlesource.com/v8/fuzzer_wasm_corpus.git",
@@ -92,28 +92,23 @@
       },
       "src/third_party/angle": {
         "url": "https://chromium.googlesource.com/angle/angle.git",
-        "rev": "e05753c6d05b17b23d514038957469c70b75475c",
-        "hash": "sha256-SMym7PN2acfw84Z95xWSbN/QV5UIDIOztWxFeTCfBsk="
-      },
-      "src/third_party/angle/third_party/glmark2/src": {
-        "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-        "rev": "6edcf02205fd1e8979dc3f3964257a81959b80c8",
-        "hash": "sha256-VebUALLFKwEa4+oE+jF8mBSzhJd6aflphPmcK1Em8bw="
+        "rev": "2ec7b6db14f29fe82a4e69f8037811717b9cd92f",
+        "hash": "sha256-SXf5mv94n83Seu2avoK2NxwVtkbYOHa7Cb2Xq+rZ7GA="
       },
       "src/third_party/angle/third_party/rapidjson/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Tencent/rapidjson",
-        "rev": "781a4e667d84aeedbeb8184b7b62425ea66ec59f",
-        "hash": "sha256-btUl1a/B0sXwf/+hyvCvVJjWqIkXfVYCpHm3TeBuOxk="
+        "rev": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+        "hash": "sha256-VW7nkgByMJseWWPsSklzdtUiX0tPVWfLj1Tr3x11TT4="
       },
       "src/third_party/angle/third_party/VK-GL-CTS/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/VK-GL-CTS",
-        "rev": "1698899cb078aacfb11d6b8eb5c4753d86bd2661",
-        "hash": "sha256-oifCX+zx63p5eB7nnfE+FM895Ino3gmS39N5twBIAKg="
+        "rev": "dc51d716a70671743b3d339ca283cc66d0e33ec4",
+        "hash": "sha256-u2klJMVaW/bX7BlAmKnILSZx9M0skLBVnGq02064UCA="
       },
       "src/third_party/anonymous_tokens/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/anonymous-tokens.git",
-        "rev": "fdff40da0398d2c229308aed169345f6ff1a150f",
-        "hash": "sha256-eJP45x3vXOG1rWvRl/0H0c2IV7nQ/9dYjAzJGHHszdc="
+        "rev": "1ae8df5e40bab28959cc182c2c0d88923059e278",
+        "hash": "sha256-HLvkIp5s1c2sDxe1F1oJDWH67uVuKXWfblZmqcoTeKM="
       },
       "src/third_party/readability/src": {
         "url": "https://chromium.googlesource.com/external/github.com/mozilla/readability.git",
@@ -122,93 +117,103 @@
       },
       "src/third_party/content_analysis_sdk/src": {
         "url": "https://chromium.googlesource.com/external/github.com/chromium/content_analysis_sdk.git",
-        "rev": "9a408736204513e0e95dd2ab3c08de0d95963efc",
-        "hash": "sha256-f5Jmk1MiGjaRdLun+v/GKVl8Yv9hOZMTQUSxgiJalcY="
+        "rev": "0a0e7ea516249e786d5a8884552bbd6e163d89cb",
+        "hash": "sha256-dRK4RDkoYcpmRKap6W6lUlP9yyzXj7c/DJlug1mjazc="
       },
       "src/third_party/dav1d/libdav1d": {
         "url": "https://chromium.googlesource.com/external/github.com/videolan/dav1d.git",
-        "rev": "b546257f770768b2c88258c533da38b91a06f737",
-        "hash": "sha256-E3da/LJ8HNy1osExmupovqnL8JHgVNzPUCG5F8TJKXQ="
+        "rev": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1",
+        "hash": "sha256-E8N8ELNkX8heIPkz9reVJQpFG/R2+tJdC5NMBctSfW4="
       },
       "src/third_party/dawn": {
         "url": "https://dawn.googlesource.com/dawn.git",
-        "rev": "a655251a59c4af3fbf8058bb2572d6a457f896d2",
-        "hash": "sha256-UKoDytne6QD2d6ojy4mYPjLbo9GB4xy1fUf9C1pLKaE="
+        "rev": "8630c3c627c4b76719efac8be0824cb43b26d1c3",
+        "hash": "sha256-bwrXYFi1N2JxKCOadPVu/2okjeADwt1QzykmA6BZcEA="
       },
-      "src/third_party/dawn/third_party/glfw": {
+      "src/third_party/dawn/third_party/glfw3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-        "rev": "b35641f4a3c62aa86a0b3c983d163bc0fe36026d",
-        "hash": "sha256-E1zXIDiw87badrLOZTvV+Wh9NZHu51nb70ZK9vlAlqE="
+        "rev": "92dcf4ce74f2e2554a98fea09be7c705c17daa5a",
+        "hash": "sha256-8Hu8KQIw9SVRuQPzUbl907Xw+ImdX0bkBnqkA4DDmo4="
       },
-      "src/third_party/dawn/third_party/dxc": {
+      "src/third_party/dawn/third_party/directx-shader-compiler/src": {
         "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectXShaderCompiler",
-        "rev": "907ddace203afad066242f3c1b1b59e86dbb34ee",
-        "hash": "sha256-0bIw1sVkVqNinAqt9u1Zeyltrnd02TWSRTOT4TcT3OY="
+        "rev": "189726d8834fb390320dfbc4749d0c64a0e89e83",
+        "hash": "sha256-2rSU+PU5OGutC1cpJ2b0TY5wsUgSc7ikfOVJhzZU3go="
       },
-      "src/third_party/dawn/third_party/dxheaders": {
+      "src/third_party/dawn/third_party/directx-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectX-Headers",
         "rev": "980971e835876dc0cde415e8f9bc646e64667bf7",
         "hash": "sha256-0Miw1Cy/jmOo7bLFBOHuTRDV04cSeyvUEyPkpVsX9DA="
       },
-      "src/third_party/dawn/third_party/khronos/OpenGL-Registry": {
+      "src/third_party/dawn/third_party/OpenGL-Registry/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/OpenGL-Registry",
-        "rev": "5bae8738b23d06968e7c3a41308568120943ae77",
-        "hash": "sha256-K3PcRIiD3AmnbiSm5TwaLs4Gu9hxaN8Y91WMKK8pOXE="
+        "rev": "6af574a14089ccfee87efe230ebcdd8742859813",
+        "hash": "sha256-STucWu1jVFoj2Tcr7xC1fj/t71cgXypBZs0taZVrn1w="
       },
-      "src/third_party/dawn/third_party/khronos/EGL-Registry": {
+      "src/third_party/dawn/third_party/EGL-Registry/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/EGL-Registry",
-        "rev": "7dea2ed79187cd13f76183c4b9100159b9e3e071",
-        "hash": "sha256-Z6DwLfgQ1wsJXz0KKJyVieOatnDmx3cs0qJ6IEgSq1A="
+        "rev": "8e56e86e65687697ef54114cdb1afabdfac756bf",
+        "hash": "sha256-C4/fEt4YywiHPgE3gcSsDBJ862HMVokIdRq0EqNTOPs="
       },
       "src/third_party/dawn/third_party/webgpu-cts": {
         "url": "https://chromium.googlesource.com/external/github.com/gpuweb/cts",
-        "rev": "f1db17e4ab8b6a5a7d2709a67927d8a769a741a4",
-        "hash": "sha256-5Fdl72VNfNnofPMG/ZWO0MJ2N7Dmcn+6sOLNqw5+IF4="
+        "rev": "d116bcccd1833369fa3715a6df503c0dd9b0d7fa",
+        "hash": "sha256-wUROr9e++Pxenv6XvjYL8KJoBagmrz0KsOtLZemZpQc="
       },
       "src/third_party/dawn/third_party/webgpu-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/webgpu-native/webgpu-headers",
-        "rev": "0bfcdc4f487023d85e33597de0a94fc523e30fca",
-        "hash": "sha256-lvvZx8CrkRHdHINcqscQOPTaPZ7ORgr2wgr/OlTQBTE="
+        "rev": "a1dc77409bb2b8bd80540cbf4b8db219e123e909",
+        "hash": "sha256-hkwn8AMzkjF6j2J5qJo8FYAoMeBc0DjU0/FQddSgg/s="
+      },
+      "src/third_party/disarm/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/aengelke/disarm.git",
+        "rev": "2d960dae4b4fb29dba05cfc48210fbed423f3d2c",
+        "hash": "sha256-/c1aEO+mryr77VpyJztZSmgUqGGAdOSKJuMjioH21fA="
+      },
+      "src/third_party/fadec/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/aengelke/fadec.git",
+        "rev": "c9f78f532b9004de278489019ab2c6c28ae9746e",
+        "hash": "sha256-+4xVWPOeXrf8tgEQicoMKzBbz5XMB1H7sBfOBfwiDvs="
       },
       "src/third_party/highway/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/highway.git",
-        "rev": "84379d1c73de9681b54fbe1c035a23c7bd5d272d",
-        "hash": "sha256-HNrlqtAs1vKCoSJ5TASs34XhzjEbLW+ISco1NQON+BI="
+        "rev": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
+        "hash": "sha256-YUYZO9KLffczjwIz3mBBceD6oM1giLCFLDHgDCevdRA="
       },
       "src/third_party/google_benchmark/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/benchmark.git",
-        "rev": "188e8278990a9069ffc84441cb5a024fd0bede37",
-        "hash": "sha256-GfqY2d+Nd7ovNrXxzTRm/AYWj7GuxIO6FawzUEzwOVA="
+        "rev": "a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c",
+        "hash": "sha256-yJzrkJxJUtCXmBJK474mu4MHJTT6ZnNnBRNwuCkRHEo="
       },
       "src/third_party/libpfm4/src": {
         "url": "https://chromium.googlesource.com/external/git.code.sf.net/p/perfmon2/libpfm4.git",
-        "rev": "964baf9d35d5f88d8422f96d8a82c672042e7064",
-        "hash": "sha256-awpZ22rovLZWQkX/qog93vL4u2gJ+F3w5IGFNlZ0heQ="
+        "rev": "186a658c3e1e49b0ee3da414a7db8ba971a00cb5",
+        "hash": "sha256-6Kqn2McnHMwELGVD0VZ6BIGRKhXYZlOYS2ORCeDyP5g="
       },
       "src/third_party/boringssl/src": {
         "url": "https://boringssl.googlesource.com/boringssl.git",
-        "rev": "2a7ca5404e136341b63a2c7608bd1f6924f09294",
-        "hash": "sha256-WglRBVPuUMskW0+bwV0sJiuHmXeWy1Nis0ln3KJlyKQ="
+        "rev": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+        "hash": "sha256-kFIDq2VWmA9de/XEczRBcbSLNQqdGCSjYQRCT6U6i0o="
       },
       "src/third_party/breakpad/breakpad": {
         "url": "https://chromium.googlesource.com/breakpad/breakpad.git",
-        "rev": "79099fdf668ae097c9eca7052fd5c4c5de6c9098",
-        "hash": "sha256-dtuBGcYwwaqSKiW7ASFveAeJqcdnFLeU97ip8D786/Q="
+        "rev": "94c818ea27482d8a8d32b0c8de50cbca0270db9a",
+        "hash": "sha256-8KOAa7N0ROsZ4gtqih/mgTq6suGJPxvmW57kWWyLX+0="
       },
       "src/third_party/cast_core/public/src": {
         "url": "https://chromium.googlesource.com/cast_core/public",
-        "rev": "f5ee589bdaea60418f670fa176be15ccb9a34942",
-        "hash": "sha256-yQxm1GMMne80bLl1P7OAN3bJLz1qRNAvou2/5MKp2ig="
+        "rev": "1629985cfc0b065310738512a000b6e68716aa03",
+        "hash": "sha256-Q93HYQK+gabwn9zgbgMuP1i2A5aF6oFqbyEGrHqbJy0="
       },
       "src/third_party/catapult": {
         "url": "https://chromium.googlesource.com/catapult.git",
-        "rev": "a476f554f8865b7d162ec9f1ad8aae1eab38e048",
-        "hash": "sha256-fdmcMUvK8h8q109tcwlOAD31lchNyTxkATfh1uRVDEA="
+        "rev": "41561ed5d95bf57917114f37e1523b33c4e031f1",
+        "hash": "sha256-3ZlgbehKGsRmGFwCbRGGVr3J+bcQcBOpmZL1D1fjswk="
       },
       "src/third_party/ced/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git",
-        "rev": "ba412eaaacd3186085babcd901679a48863c7dd5",
-        "hash": "sha256-ySG74Rj2i2c/PltEgHVEDq+N8yd9gZmxNktc56zIUiY="
+        "rev": "d127078cedef9c6642cbe592dacdd2292b50bb19",
+        "hash": "sha256-5P7X8aNZ+9PlL12IqcejXSSDwQlgC2dIbt1BmnWeLfw="
       },
       "src/third_party/cld_3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/cld_3.git",
@@ -222,48 +227,48 @@
       },
       "src/third_party/cpu_features/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/cpu_features.git",
-        "rev": "936b9ab5515dead115606559502e3864958f7f6e",
-        "hash": "sha256-E8LoVzhe+TAmARWZTSuINlsVhzpUJMxPPCGe/dHZcyA="
+        "rev": "81d13c49649f0714dd41fb56bb246398b6584085",
+        "hash": "sha256-TrC1WMLAhko57rAyDCiAC/IJ0unAqVhyjkh7gKibyi4="
       },
       "src/third_party/cpuinfo/src": {
         "url": "https://chromium.googlesource.com/external/github.com/pytorch/cpuinfo.git",
-        "rev": "84818a41e074779dbb00521a4731d3e14160ff15",
-        "hash": "sha256-eXrfeFK0ADKAYoy/vESv7nQnH0oGpeZKlX8XEqPQspo="
+        "rev": "731932997e55e84900e6f95aefb6edd167b0edcc",
+        "hash": "sha256-BfndQo6FTnCHDhrV5qW6rmej9/ImEpIqrWNUXCDXSao="
       },
       "src/third_party/crc32c/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/crc32c.git",
-        "rev": "d3d60ac6e0f16780bcfcc825385e1d338801a558",
-        "hash": "sha256-KBraGaO5LmmPP+p8RuDogGldbTWdNDK+WzF4Q09keuE="
+        "rev": "2bbb3be42e20a0e6c0f7b39dc07dc863d9ffbc07",
+        "hash": "sha256-cmKrix6EAe5f2IbWt0vjRlNWmpJtBicPwV9ftdE/bWY="
       },
       "src/third_party/cros_system_api": {
         "url": "https://chromium.googlesource.com/chromiumos/platform2/system_api.git",
-        "rev": "9cd08527738f3684f5f74053f4b6db6cb1a3b165",
-        "hash": "sha256-nmwwvdgVGzg4tiYPHYAPCdU/49Cw61+7oythtpuejHM="
+        "rev": "1556097473d3393c505df291e62a80d0dc1d5949",
+        "hash": "sha256-lzjKoWJmR/R4JemP8kcK051IxE6Ra+FOzNqypPuKbOM="
       },
       "src/third_party/crossbench": {
         "url": "https://chromium.googlesource.com/crossbench.git",
-        "rev": "274eec196c5343b2059a29558396a8a54b3f0695",
-        "hash": "sha256-fwD0OMubN3MY1xAYrIfOSq75Os8Ct6+Ev6ld8j/tkZg="
+        "rev": "9c8fdc904db8dac9c5d91ba3e7758a44bf07add7",
+        "hash": "sha256-Q691M3eX2VSDffpHgwflkPlYJVIBqylmzpQW25q/X1I="
       },
       "src/third_party/crossbench-web-tests": {
         "url": "https://chromium.googlesource.com/chromium/web-tests.git",
-        "rev": "d2424bbd8125374af35f0b9fe9f70ec2e1277548",
-        "hash": "sha256-mowr2K6jMn5tOR1McTIYHPmL7Mhn0k4SXE+RVjTn/XU="
+        "rev": "41aa922b8818757d52e50e37e7f27fbfd116c566",
+        "hash": "sha256-ekq5WMYDREXpPpk3vOXyNBqJnrJHwyWFFIuQ9zuMJMc="
       },
       "src/third_party/depot_tools": {
         "url": "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        "rev": "42786f6e46c25c30dd58f69283ab6fcd0c959f58",
-        "hash": "sha256-wI3L6w3G9QCWzvSSUXeLJFHZ+7iv01hs+ig12EXJFHk="
+        "rev": "c4cdaeebba9b9ed92d041997317ffdbd042158ac",
+        "hash": "sha256-TRj3+bRTyxCMDRRdL71P0gNhoVzkxmaMWpDK2F+AU2U="
       },
       "src/third_party/devtools-frontend/src": {
         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
-        "rev": "890a74027b0fdeaee6bbf0a0b9b108bbda7af5b9",
-        "hash": "sha256-k4k7r5wcgl6t13TsDTPCrYhgG44To+yvmvNsx0FPWZE="
+        "rev": "40da9a2f224cd64c35cc55d804891e70885339ba",
+        "hash": "sha256-by5cGPp0B03sQL3kU+GpxjyxjaM0gjzmi903w5G/I9M="
       },
-      "src/third_party/dom_distiller_js/dist": {
-        "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-        "rev": "199de96b345ada7c6e7e6ba3d2fa7a6911b8767d",
-        "hash": "sha256-yuEBD2XQlV3FGI/i7lTmJbCqzeBiuG1Qow8wvsppGJw="
+      "src/third_party/ds_store/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dmgbuild/ds_store.git",
+        "rev": "7cf6d586e4aee8a35f12e1136d6956a334ec7301",
+        "hash": "sha256-+7LWzj84MXCfEuYf9JvL7ducAimjmAtw8yn38pvWMks="
       },
       "src/third_party/dragonbox/src": {
         "url": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox.git",
@@ -272,33 +277,33 @@
       },
       "src/third_party/eigen3/src": {
         "url": "https://chromium.googlesource.com/external/gitlab.com/libeigen/eigen.git",
-        "rev": "afb43805349cf1cbec0083d94256bb8f72cbc53b",
-        "hash": "sha256-GpuSoq887Z1qGKsc4+Vz8X+Sx40P6UnWhaQgrmigkdQ="
+        "rev": "7f34b4ed8f5c8befdb2556b9803d6cfa86fee5c5",
+        "hash": "sha256-qjY7inuryAfBsvQXIPhR33Q+Aki1nepkodeqVLN/Ruk="
       },
       "src/third_party/farmhash/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/farmhash.git",
-        "rev": "816a4ae622e964763ca0862d9dbd19324a1eaf45",
-        "hash": "sha256-5n58VEUxa/K//jAfZqG4cXyfxrp50ogWDNYcgiXVHdc="
+        "rev": "9d99331eb762e9ee22fd97d15a594525ad98310a",
+        "hash": "sha256-xaGBMQIG/mUSzG5BfIosgin5iFSrstw/PmlsF9XYwfQ="
       },
       "src/third_party/fast_float/src": {
         "url": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float.git",
-        "rev": "cb1d42aaa1e14b09e1452cfdef373d051b8c02a4",
-        "hash": "sha256-CG5je117WYyemTe5PTqznDP0bvY5TeXn8Vu1Xh5yUzQ="
+        "rev": "dbeabeeb3e6791cb96994c2a7a084c36e62ccfb2",
+        "hash": "sha256-6ugcfxXUk+8+YER3kBGE1Xz0a85rl2MTBUzvlsIJlBI="
       },
       "src/third_party/federated_compute/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google-parfait/federated-compute.git",
-        "rev": "e51058dfe7888094ecc09cda38bfceffd4d4664b",
-        "hash": "sha256-5kuTp0TXOUCQQ7XcnwBRsQRxugl869hZhx8MbxDLwYk="
+        "rev": "84ee1e5e8102b9dbcc700a738428342b85e05df0",
+        "hash": "sha256-aike8I8PYIk/P/Vc99GbqkbLhCXWwsG5WXiGlD+suxc="
       },
       "src/third_party/ffmpeg": {
         "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg.git",
-        "rev": "ae11d2ba5c835b822a61d6a99eeb853ca30d41d8",
-        "hash": "sha256-j8d6N+qmBHvWiQNaXtdYRaRkEYVMAMU7J2CZVc+0hG0="
+        "rev": "50888952b9399d6f95316f19916d1a8ba31765d5",
+        "hash": "sha256-+oEBChSdxKBi4F6sjZOwK/dGktwxMzOv5SgF+FQzCIA="
       },
       "src/third_party/flac": {
         "url": "https://chromium.googlesource.com/chromium/deps/flac.git",
-        "rev": "807e251d9f8c5dd6059e547931e9c6a4251967af",
-        "hash": "sha256-Y5TXyJ8lVh8TaVC5S4BVxOmFxySBzPbJYEe8YJS6ZR4="
+        "rev": "e7108e2ed031547c3759217819a032065c820d73",
+        "hash": "sha256-LZFAJf8mF14XvXYvvBoLHGied2P7o23LUxszDpZLe8E="
       },
       "src/third_party/flatbuffers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/flatbuffers.git",
@@ -307,13 +312,13 @@
       },
       "src/third_party/fontconfig/src": {
         "url": "https://chromium.googlesource.com/external/fontconfig.git",
-        "rev": "d62c2ab268d1679335daa8fb0ea6970f35224a76",
-        "hash": "sha256-Oo4ewK86dbEkO5EXyGWvdmsPHa8Wk1BHQah784vIem0="
+        "rev": "d416ada7b20a1cdd5050b60a7a1bbdb3d9ddd2dc",
+        "hash": "sha256-oe4OWQQyiuUHZcLQ7Rhtt2Wv1kv0OxNtZBbeK317wFU="
       },
       "src/third_party/fp16/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Maratyszcza/FP16.git",
-        "rev": "3d2de1816307bac63c16a297e8c4dc501b4076df",
-        "hash": "sha256-CR7h1d9RFE86l6btk4N8vbQxy0KQDxSMvckbiO87JEg="
+        "rev": "782eea126dc5c755827be751a099eb01826175cf",
+        "hash": "sha256-eEZLX7pYYYXrLN67Bma+ZywCkPTD6CWpCpG/nJ/jnFw="
       },
       "src/third_party/gemmlowp/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/gemmlowp.git",
@@ -322,33 +327,23 @@
       },
       "src/third_party/freetype/src": {
         "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
-        "rev": "e3a0652b6d706ee1ce77d4dda606b6597dd8b5c4",
-        "hash": "sha256-CorCyTiS2fumIF0jhqQgw7VjGkjGXNVD8efdmfZ2wUo="
+        "rev": "a5877f48fff8dd6cf8d53c505ce055499376aee2",
+        "hash": "sha256-OJu/XNsXTZF4sFgGh2E7JvOl3sA1oMwW378rFyRkF3k="
       },
       "src/third_party/fxdiv/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Maratyszcza/FXdiv.git",
         "rev": "63058eff77e11aa15bf531df5dd34395ec3017c8",
         "hash": "sha256-LjX5kivfHbqCIA5pF9qUvswG1gjOFo3CMpX0VR+Cn38="
       },
-      "src/third_party/harfbuzz-ng/src": {
+      "src/third_party/harfbuzz/src": {
         "url": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
-        "rev": "c24f6a29e5912332e269891fbdb1ac771d543a08",
-        "hash": "sha256-2utl+HNeomIpdqS3hsYZveFfZ+ksMGRvgCaH3WVvsFw="
+        "rev": "316e8022228475d7cf35c2b08f6acd5ebf93da57",
+        "hash": "sha256-G72GzI2Yp/2XPUjLZJ8dT5XWQMvu9ItNX+CgtcHNxEQ="
       },
       "src/third_party/ink/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/ink.git",
-        "rev": "9d5367423281a8fcf5bc1c418e20477a992b270a",
-        "hash": "sha256-uDaK/cDA52Cn+ioPW2bXAJze1eW8TK3xF7+bl/Ylh6Y="
-      },
-      "src/third_party/ink_stroke_modeler/src": {
-        "url": "https://chromium.googlesource.com/external/github.com/google/ink-stroke-modeler.git",
-        "rev": "278aacc769cd42e09e4d0cd4ac4dcff87fe32c20",
-        "hash": "sha256-z5heZU5X6CITxOTu92GwZjmsi30xcV93CUltCYnTL0o="
-      },
-      "src/third_party/instrumented_libs": {
-        "url": "https://chromium.googlesource.com/chromium/third_party/instrumented_libraries.git",
-        "rev": "69015643b3f68dbd438c010439c59adc52cac808",
-        "hash": "sha256-8kokdsnn5jD9KgM/6g0NuITBbKkGXWEM4BMr1nCrfdU="
+        "rev": "bbbdbe3be2cf7717e88c6384689bfd698c3a9b46",
+        "hash": "sha256-h1HYGO+z+avD2mYcCTC2zHSh5Da+I5QQBiy/R+GIl8w="
       },
       "src/third_party/emoji-segmenter/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/emoji-segmenter.git",
@@ -357,8 +352,8 @@
       },
       "src/third_party/oak/src": {
         "url": "https://chromium.googlesource.com/external/github.com/project-oak/oak.git",
-        "rev": "96c00a6c99ac382f3f3a8f376bc7a70890d1adaa",
-        "hash": "sha256-+ouwII+i5CbWoJ3NAxQPmczofzkPwtZTtjIPaXyyXt8="
+        "rev": "5e3b64f6ac085e32e9c06b4ca2085a0f5dfa9896",
+        "hash": "sha256-dwiar9oGehRxUzHAGpRsaqa91ikD+zkccXRxHZ1xU98="
       },
       "src/third_party/ots/src": {
         "url": "https://chromium.googlesource.com/external/github.com/khaledhosny/ots.git",
@@ -367,68 +362,68 @@
       },
       "src/third_party/libgav1/src": {
         "url": "https://chromium.googlesource.com/codecs/libgav1.git",
-        "rev": "40f58ed32ff39071c3f2a51056dbc49a070af0dc",
-        "hash": "sha256-gisU0p0HDL7Po/ZXIIZVOTnxnOuVvSE/FYo9DaEUFfo="
+        "rev": "4ad433700e5d7c45df3d6146b7c92c8945c19e64",
+        "hash": "sha256-h82xRKLYLRfWongt3bEjGteBXUWnUMyvtGITZAXS7cc="
       },
       "src/third_party/googletest/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/googletest.git",
-        "rev": "4fe3307fb2d9f86d19777c7eb0e4809e9694dde7",
-        "hash": "sha256-gJhv3DQQSP5BQ6GmDobq42/Gkx4AbOg/ZS80bM0WpEw="
+        "rev": "6450691fd7d07ef932582206fbafb1a513927e08",
+        "hash": "sha256-1nq5BfYLLQ3SoaunT4eq85OQLHeTfBHtB2y5UYLHJPo="
       },
       "src/third_party/hunspell_dictionaries": {
         "url": "https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries.git",
-        "rev": "cccf64a8acc951afe3f47fee023908e55699bc58",
-        "hash": "sha256-mYDPXa64IOKLMNiBiMqDrQMR7gDPI+vdyVc+M7E+ddc="
+        "rev": "00f6e69c905b30fdf701cdcef6a517582d7e0028",
+        "hash": "sha256-wj5HZoodjbZZ8YFRYR1nllgcFd//FBCawuFBWBh295k="
       },
       "src/third_party/icu": {
         "url": "https://chromium.googlesource.com/chromium/deps/icu.git",
-        "rev": "a86a32e67b8d1384b33f8fa48c83a6079b86f8cd",
-        "hash": "sha256-zFxeAY6lEFRGNbCOOJij0CFjp3512WkyaN1Ld0+WADs="
+        "rev": "d3c612f4414600bd06a68db89944df130b5bc248",
+        "hash": "sha256-l6XXVsOPRlCl9VCE0RyYe9A5gru89b0g+Pa4GNDTI5g="
       },
       "src/third_party/nlohmann_json/src": {
         "url": "https://chromium.googlesource.com/external/github.com/nlohmann/json.git",
-        "rev": "75d9166a68355d2cd5a98bfd1a75a3a3dae8f071",
-        "hash": "sha256-t+ygFLws+E4D0Avia7swt4wruaDFaAT6shN6tl92q8k="
+        "rev": "55f93686c01528224f448c19128836e7df245f72",
+        "hash": "sha256-cECvDOLxgX7Q9R3IE86Hj9JJUxraDQvhoyPDF03B2CY="
       },
       "src/third_party/jsoncpp/source": {
         "url": "https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git",
-        "rev": "42e892d96e47b1f6e29844cc705e148ec4856448",
-        "hash": "sha256-bSLNcoYBz3QCt5VuTR056V9mU2PmBuYBa0W6hFg2m8Q="
+        "rev": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+        "hash": "sha256-+hIMMLJyxQ8ImZDTkYzTVgZsGTLTcGnJB0p7714es9U="
       },
       "src/third_party/leveldatabase/src": {
         "url": "https://chromium.googlesource.com/external/leveldb.git",
-        "rev": "4ee78d7ea98330f7d7599c42576ca99e3c6ff9c5",
-        "hash": "sha256-ANtMVRZmW6iOjDVn2y15ak2fTagFTTaz1Se6flUHL8w="
+        "rev": "29465588d3dfdc80fba5e198037582b8fdb5dd60",
+        "hash": "sha256-4khmHYBmkcjd9PdX7LyG5y62b8PEa9eNHFTvefqfa/c="
       },
       "src/third_party/libFuzzer/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git",
-        "rev": "bea408a6e01f0f7e6c82a43121fe3af4506c932e",
-        "hash": "sha256-TDi1OvYClJKmEDikanKVTmy8uxUXJ95nuVKo5u+uFPM="
+        "rev": "c7ea90fb61105752fa78e257e77a7c5d62fff7d3",
+        "hash": "sha256-U2di0nxo0UTycVzimBCCDpVllPMhmg6H7W0z/4l5vNo="
       },
       "src/third_party/fuzztest/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/fuzztest.git",
-        "rev": "54dfec04d5c9ad1f22b08002ab6a5e2d0de77671",
-        "hash": "sha256-CqJJ1hj9nQkGONB+5tJgafg1xvrPgTuE3tM8RjO2RY0="
+        "rev": "9d57951ffcd9f087508bcc71ea896a7ea13a55fb",
+        "hash": "sha256-b4ocWUz9PW3d9RQt9pDNmzP2WPi+5QS+1K6bdNoW5eg="
       },
       "src/third_party/domato/src": {
         "url": "https://chromium.googlesource.com/external/github.com/googleprojectzero/domato.git",
-        "rev": "053714bccbda79cf76dac3fee48ab2b27f21925e",
-        "hash": "sha256-fYxoA0fxKe9U23j+Jp0MWj4m7RfsRpM0XjF6/yOhX1I="
+        "rev": "fadff396cc45d521cc594d3e2396e27e887b1963",
+        "hash": "sha256-5hs+IRwCYA4hSKMzJ9NjW1DSW5YZN5bcHEcNAnfAfac="
       },
       "src/third_party/libaddressinput/src": {
         "url": "https://chromium.googlesource.com/external/libaddressinput.git",
-        "rev": "e20690c8d5178bb282641d5eb06ef0298ff4cbc5",
-        "hash": "sha256-rX7LQNUgk5ZljUrayD1a/SUrBrvpomW0Cs0KBw3lYu4="
+        "rev": "81eb9628382b07d371d8ea0b11badf7de3857fd5",
+        "hash": "sha256-6yDZpZ+CwxGqNO4+lZLFB6ESREeVku1BoOMtR+hKQ3I="
       },
       "src/third_party/libaom/source/libaom": {
         "url": "https://aomedia.googlesource.com/aom.git",
-        "rev": "446588f90da2e3372a9352d3b2ba8ab3f342c8ce",
-        "hash": "sha256-hLddZzWBQZ/MEF5fcCiju5ibNPSb+zhahlxdLaczdsE="
+        "rev": "2187a67588dff3fff499bed8068de15229b5327e",
+        "hash": "sha256-dGdtnxzQncHeYKO6qZffowhYd7R/qSVkov2sgTUKwFs="
       },
       "src/third_party/crabbyavif/src": {
         "url": "https://chromium.googlesource.com/external/github.com/webmproject/CrabbyAvif.git",
-        "rev": "908b36ca6195b3db6d8112e39405430b724377de",
-        "hash": "sha256-1GloE33jDgerd4XAo/ZIIhRzEGZ9AgLsN+ruNTMusdI="
+        "rev": "c6cd4481e0da25645fdaa5cfa8c76ebfbd7c3b66",
+        "hash": "sha256-gmWZg1tbBvkOO716jiup746/Bv+gE70So2ILBJwFpKE="
       },
       "src/third_party/nearby/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/nearby-connections.git",
@@ -437,23 +432,28 @@
       },
       "src/third_party/securemessage/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/securemessage.git",
-        "rev": "fa07beb12babc3b25e0c5b1f38c16aa8cb6b8f84",
-        "hash": "sha256-GS4ccnuiqxMs/LVYAtvSlVAYFp4a5GoZsxcriTX3k78="
+        "rev": "69a02984d4563c6c21132ee882d1d3df1981f5a1",
+        "hash": "sha256-LAXyMmB6rdMtxa9SyiGRDXmszjzYO5ExoASeL3Z0Tbo="
       },
       "src/third_party/jetstream/main": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
-        "rev": "ad5e39771904b63750ae410fb00b71c9d2992b03",
-        "hash": "sha256-y3JKkY2tQ9rC9piFlWaUVmsSOfeWkyKFx2Qv9Lo6nrI="
+        "rev": "5fb9b4915f47792e6368d54d79ba3ba85e5600cc",
+        "hash": "sha256-n/yxicsDZMSh+HiAXyEMN7hjqk8DOzDu6r3rmvtF6kM="
       },
       "src/third_party/jetstream/v2.2": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
         "rev": "2145cedef4ca2777b792cb0059d3400ee2a6153c",
         "hash": "sha256-zucA2tqNOsvjhwYQKZ5bFUC73ZF/Fu7KpBflSelvixw="
       },
+      "src/third_party/jetstream/v3.0": {
+        "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
+        "rev": "06785cf861ac44855f168cbbe829278c2802e6de",
+        "hash": "sha256-WJWIEB0atziY7Dbp3p5GU0yVx9+ODuItlePPqwMFEwI="
+      },
       "src/third_party/speedometer/main": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/Speedometer.git",
-        "rev": "e2e2538900938c5d6819e9456bf33d48f806c96c",
-        "hash": "sha256-oF8ELo2qmkgaTpNzBLaC3A6gyf2iFv+FQNPGwdGqzVU="
+        "rev": "f866d2b077038bc85bea5edb7bff8e05cadef0b2",
+        "hash": "sha256-wsbSsVZ2d4gNb847QmwI42SZtBJBJBGeiW4Y5+QAOfQ="
       },
       "src/third_party/speedometer/v3.1": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/Speedometer.git",
@@ -482,18 +482,18 @@
       },
       "src/third_party/cros-components/src": {
         "url": "https://chromium.googlesource.com/external/google3/cros_components.git",
-        "rev": "7ccdbf60606671c2c057628125908fbfef9bd0c8",
-        "hash": "sha256-g7LzBd2V21AaLdSdCw65WGYvKfrbtpRXsYc+3ILdiKs="
+        "rev": "8d175bbffcaed7d388701535cc8c95457c179cff",
+        "hash": "sha256-R006KxdnaICIsOHpHlTQGKUJEkUs/PsetK2lISdDCDk="
       },
       "src/third_party/libdrm/src": {
         "url": "https://chromium.googlesource.com/chromiumos/third_party/libdrm.git",
-        "rev": "369990d9660a387f618d0eedc341eb285016243b",
-        "hash": "sha256-kOaTjBeo4IsfWEk/JBTNId5ikrnpoc9DEjIl7DUd2yE="
+        "rev": "e984d448b8b17aab853369e6c203e53719f46de1",
+        "hash": "sha256-btHG+p8FJObTl/k04bDaRb7hclVtyijjLHqrFJ9aIM8="
       },
       "src/third_party/expat/src": {
         "url": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
-        "rev": "69d6c054c1bd5258c2a13405a7f5628c72c177c2",
-        "hash": "sha256-qe8O7otL6YcDDBx2DS/+c5mWIS8Rf8RQXVtLFMIAeyk="
+        "rev": "a851869e111c06fbcdc89edf639abf5fc2b6deba",
+        "hash": "sha256-WAxyD34gYgQzu+t4BFaG9cktulKFsM6V+XYi8x+h9ls="
       },
       "src/third_party/libipp/libipp": {
         "url": "https://chromium.googlesource.com/chromiumos/platform2/libipp.git",
@@ -502,113 +502,133 @@
       },
       "src/third_party/libjpeg_turbo": {
         "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git",
-        "rev": "6bb85251a8382b5e07f635a981ac685cc5ab5053",
-        "hash": "sha256-FeSS7D3NietL34KgpaDFenBf/GcvapGSpkiKwgIOOHs="
+        "rev": "640f254ad0fa03f6b1f29f89b7dd9366f2f6e533",
+        "hash": "sha256-wor4RTF3/5BFL9EWcGEofY+M4HN2+/KJUaOY+u86K5Q="
       },
       "src/third_party/liblouis/src": {
         "url": "https://chromium.googlesource.com/external/liblouis-github.git",
         "rev": "9700847afb92cb35969bdfcbbfbbb74b9c7b3376",
         "hash": "sha256-EI/uaHXe0NlqdEw764q0SjerThYEVLRogUlmrsZwXnY="
       },
-      "src/third_party/libphonenumber/dist": {
+      "src/third_party/libphonenumber/src": {
         "url": "https://chromium.googlesource.com/external/libphonenumber.git",
-        "rev": "9d46308f313f2bf8dbce1dfd4f364633ca869ca7",
-        "hash": "sha256-ZbuDrZEUVp/ekjUP8WO/FsjAomRjeDBptT4nQZvTVi4="
+        "rev": "981600cc587fb87483ad294a61daa187afc64b2c",
+        "hash": "sha256-k0n7IThxDQyJf86I6GnlQp2ibUnGlFnqSgNTUsRsnsk="
       },
       "src/third_party/libprotobuf-mutator/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/libprotobuf-mutator.git",
-        "rev": "7bf98f78a30b067e22420ff699348f084f802e12",
-        "hash": "sha256-EaEC6R7SzqLw4QjEcWXFXhZc84lNBp6RSa9izjGnWKE="
+        "rev": "a0448e5055e4740774e00d496f016d9fcd572200",
+        "hash": "sha256-8vSgD7uci+DvyyuRh1bVV+3c5I12AtnQkkhUe3SSM5o="
       },
       "src/third_party/libsrtp": {
         "url": "https://chromium.googlesource.com/chromium/deps/libsrtp.git",
-        "rev": "a52756acb1c5e133089c798736dd171567df11f5",
-        "hash": "sha256-bkG1+ss+1a2rCHGwZjhvf5UaNVbPPZJt9HZSIPBKGwM="
-      },
-      "src/third_party/libsync/src": {
-        "url": "https://chromium.googlesource.com/aosp/platform/system/core/libsync.git",
-        "rev": "d29ac04dc81e6b072c091c5b1342a282765ea250",
-        "hash": "sha256-aI7Exie3AmTy8R/Ua5lua0lCwMO1k4wMS6cxulU6iD8="
+        "rev": "cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e",
+        "hash": "sha256-6tIbthIcUw58AgaNzvSenZPp/e5vHVTp5K2bpPF+Zg0="
       },
       "src/third_party/libva-fake-driver/src": {
         "url": "https://chromium.googlesource.com/chromiumos/platform/libva-fake-driver.git",
-        "rev": "a9bcab9cd6b15d4e3634ca44d5e5f7652c612194",
-        "hash": "sha256-em/8rNqwv6szlxyji7mnYr3nObSW/x3OzEEnkiLuqpI="
+        "rev": "04f902b9ba9f8083b19d22e7b55591bbcaae31c0",
+        "hash": "sha256-uPtmHS3r4JHwt9kasXPQSaxVkRbMhGXmY4M5Ku3n8/I="
       },
       "src/third_party/libvpx/source/libvpx": {
         "url": "https://chromium.googlesource.com/webm/libvpx.git",
-        "rev": "e83e25f791932202256479052f18bdd03a091147",
-        "hash": "sha256-/FtYzbcOgOlaaWCoJfYns5oye7DoRZx1/xew3lN7tAM="
+        "rev": "6f89cfbcc99f02451106a82c97c05e5682364502",
+        "hash": "sha256-Q0/VQoAgL84SQTJ3WF5GtLYXn6Hdz8QQ0Iqx/UhiSS8="
       },
       "src/third_party/libwebm/source": {
         "url": "https://chromium.googlesource.com/webm/libwebm.git",
-        "rev": "f2a982d748b80586ae53b89a2e6ebbc305848b8c",
-        "hash": "sha256-SxDGt7nPVkSxwRF/lMmcch1h+C2Dyh6GZUXoZjnXWb4="
+        "rev": "a7c6662c68a90af18dd53dbb1f4262a346e9a547",
+        "hash": "sha256-VjYnVuOi3MZbO23WFmRM4LGIN0uD4v8VA7qiuxWNrf0="
       },
       "src/third_party/libwebp/src": {
         "url": "https://chromium.googlesource.com/webm/libwebp.git",
-        "rev": "c00d83f6642e7838a12bb03bca94237f03cc2e00",
-        "hash": "sha256-a7F97BEnwpdx9W8OsVnz+NfIYW+J1XVDSi38KsIZIfI="
+        "rev": "68dd1c3040d500f56fe7ffb754b1813fb64b5887",
+        "hash": "sha256-R2UDJ3L55jC+mWXSuETYrOgO7FIp/T+xPKgLJlddnfU="
       },
       "src/third_party/libyuv": {
         "url": "https://chromium.googlesource.com/libyuv/libyuv.git",
-        "rev": "917276084a49be726c90292ff0a6b0a3d571a6af",
-        "hash": "sha256-2lnobd22L9u+h6JGWJoWT/0gjhI5JImDsEjn+RRYzJg="
+        "rev": "1e2e3a35993609da1d89ac170b907719d555f4b3",
+        "hash": "sha256-AkCyW9qaI8ikrmXcehixiE0XTmMXjHCUtWZI4BAdMRE="
       },
       "src/third_party/lss": {
         "url": "https://chromium.googlesource.com/linux-syscall-support.git",
         "rev": "29164a80da4d41134950d76d55199ea33fbb9613",
         "hash": "sha256-89CdA7vBYudbko0nAIyHcpHMXqFZHC05kwRIUmeEWGo="
       },
+      "src/third_party/mac_alias/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dmgbuild/mac_alias.git",
+        "rev": "79736a993160af8f1375fd4a55944231d87d46e9",
+        "hash": "sha256-kfHLui7KKvsBfPXTwsylsKWj8ArGqIa0Eb5Sc6oT0CA="
+      },
       "src/third_party/material_color_utilities/src": {
         "url": "https://chromium.googlesource.com/external/github.com/material-foundation/material-color-utilities.git",
-        "rev": "13434b50dcb64a482cc91191f8cf6151d90f5465",
-        "hash": "sha256-Y85XU+z9W6tvmDNHJ/dXQnUKXvvDkO3nH/kUJRLqbc4="
+        "rev": "bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3",
+        "hash": "sha256-WIrJ8HsUsGy0bccMj9lIYVR+O+bDba6+Ua3T7Lqxp5o="
       },
       "src/third_party/minigbm/src": {
         "url": "https://chromium.googlesource.com/chromiumos/platform/minigbm.git",
-        "rev": "3018207f4d89395cc271278fb9a6558b660885f5",
-        "hash": "sha256-9HwvjTETerbQ7YKXH9kUB2eWa8PxGWMAJfx1jAluhrs="
+        "rev": "250c655ac972a4057ccacda6653893f22e15c78e",
+        "hash": "sha256-lCWJVkYVMjosTIdTkVfEZb22i+Yd1fTaSCU1ebHxHzM="
+      },
+      "src/third_party/pipewire/src": {
+        "url": "https://chromium.googlesource.com/external/gitlab.freedesktop.org/pipewire/pipewire.git",
+        "rev": "b741e0c74f5436f0c925f7741140db0efd32cf4e",
+        "hash": "sha256-sxS6+LtvpEWCKoKLDUSYkW4+rrcIXPjWPBglReIDh/k="
       },
       "src/third_party/nasm": {
         "url": "https://chromium.googlesource.com/chromium/deps/nasm.git",
-        "rev": "af5eeeb054bebadfbb79c7bcd100a95e2ad4525f",
-        "hash": "sha256-vH3OUzfLZbaPY4DMAvSW0jKYRJmOa7aE8EfIJtZ1/Xs="
+        "rev": "525a09a813be0f75b646ee93fc2a31c27b87d722",
+        "hash": "sha256-uC6bGxSdz1V2SXIQjMsDd6555b3gAPN1Y0ZQtWoqDww="
       },
       "src/third_party/neon_2_sse/src": {
         "url": "https://chromium.googlesource.com/external/github.com/intel/ARM_NEON_2_x86_SSE.git",
-        "rev": "662a85912e8f86ec808f9b15ce77f8715ba53316",
-        "hash": "sha256-4OzG4wIPwnKbFD9LG+stxHt5O4qB85ZIXVeSrNqDAyM="
+        "rev": "78784fefa872994ea9acbb7371d3003884815116",
+        "hash": "sha256-rFTd8jZb2VGv31p/Sv8vkdxMF3T+ooUDP1LoXbUf1vs="
       },
       "src/third_party/openh264/src": {
         "url": "https://chromium.googlesource.com/external/github.com/cisco/openh264",
-        "rev": "652bdb7719f30b52b08e506645a7322ff1b2cc6f",
-        "hash": "sha256-tf0lnxATCkoq+xRti6gK6J47HwioAYWnpEsLGSA5Xdg="
+        "rev": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+        "hash": "sha256-Elcd//UfC928mFXBwYN3L/+XegZ5aXoa/he/2Qw7YaQ="
+      },
+      "src/third_party/openh264rs/src": {
+        "url": "https://chromium.googlesource.com/chromium/third_party/openh264rs.git",
+        "rev": "2449f95940a399df7dc6369b71341b7588dfda8c",
+        "hash": "sha256-YnucU+LEqfqmhnauSTcvIkyceCn/2r9TATJBpXM8Ge0="
       },
       "src/third_party/openscreen/src": {
         "url": "https://chromium.googlesource.com/openscreen",
-        "rev": "67cac118873cb41fd19e3fc8b1b4010b3eecf683",
-        "hash": "sha256-X2U179s+ZFUeazygFcCyu0/kskz0gORENXG/9NleCfQ="
+        "rev": "f054d85ef869fc3bb267a11abe36f038b6cd8e5c",
+        "hash": "sha256-9FXuCnOEUX2RfW/CuKPa1bWAq5qXD+T19gBT4LM78D4="
       },
       "src/third_party/openscreen/src/buildtools": {
         "url": "https://chromium.googlesource.com/chromium/src/buildtools",
-        "rev": "eca5f0685c48ed59ff06077cb18cee00934249dd",
-        "hash": "sha256-sWkgWY2rXVQK83WBVaZxCupQsS/8BtlgagNBQywScPE="
+        "rev": "4277578aa9c45906e51ad33cac1a5a7ad5288010",
+        "hash": "sha256-J8k8l6I6e1z9ZIttYn9r3kmTRYZIrhWBcMYQJWf+eO8="
       },
       "src/third_party/openscreen/src/third_party/tinycbor/src": {
         "url": "https://chromium.googlesource.com/external/github.com/intel/tinycbor.git",
-        "rev": "d393c16f3eb30d0c47e6f9d92db62272f0ec4dc7",
-        "hash": "sha256-fMKBFUSKmODQyg4hKIa1hwnEKIV6WBbY1Gb8DOSnaHA="
+        "rev": "0cb8ba93637a18e4497e85a3f5c681ee7dba38f4",
+        "hash": "sha256-vEUvNEvpmEBD8sOOaQPtFwK9eCxQG8PgzlX/fL+cpqo="
+      },
+      "src/third_party/openscreen/src/third_party/simple_dns/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/balliegojr/simple-dns.git",
+        "rev": "5c7ec98798d7c9f7d76df7aa3bbe754913ff5159",
+        "hash": "sha256-5rKB0P98L+PM8pA7j6Ebx5GMnq0C6awTYkltJjFOqOw="
+      },
+      "src/third_party/openxr/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/OpenXR-SDK",
+        "rev": "75c53b6e853dc12c7b3c771edc9c9c841b15faaa",
+        "hash": "sha256-OCvR6aho1IoP7Q5S/AmlfLzbCHc2XPhEEWSWvQgmer4="
       },
       "src/third_party/pdfium": {
         "url": "https://pdfium.googlesource.com/pdfium.git",
-        "rev": "bccc616f83aaed08f65d4a707dfe00e24133772b",
-        "hash": "sha256-yfjXNWczeGwPlnAVB161OsFXiHms2IRstqKmoZ/AWFU="
+        "rev": "8ebce9f265a884d64320228ce83b383d7d5b6c06",
+        "hash": "sha256-2vHEKoacbB5u0g7jxg2YAS9KsfWmw7dNhyyDx0zixY0="
       },
       "src/third_party/perfetto": {
         "url": "https://chromium.googlesource.com/external/github.com/google/perfetto.git",
-        "rev": "436a00fb3edbec1ca5a12ea678a7ee81cf2b6f31",
-        "hash": "sha256-F3MmIOhwDGJnruz8nZNzbyElDZcpz6wEzLmoyehnvsU="
+        "rev": "b6533c5df1422eae58d2d3212510d47483d2631c",
+        "hash": "sha256-14J8B/wMBL9FdDChbz47G1Sa6HMZWNUWwpg0Pj2df8c="
       },
       "src/third_party/protobuf-javascript/src": {
         "url": "https://chromium.googlesource.com/external/github.com/protocolbuffers/protobuf-javascript",
@@ -617,48 +637,58 @@
       },
       "src/third_party/pthreadpool/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/pthreadpool.git",
-        "rev": "9003ee6c137cea3b94161bd5c614fb43be523ee1",
-        "hash": "sha256-Es9QNblzo5b+x4K7myQJwIiUKvqyP16QExWPhGqqDO8="
+        "rev": "15a6644ba1c45f1acc16ac1e883efc3e56c6bed2",
+        "hash": "sha256-YJD9n8cxoqTrTQJHKuZFW2qnlNcNmh5rQlBpnlF46to="
       },
       "src/third_party/pyelftools": {
         "url": "https://chromium.googlesource.com/chromiumos/third_party/pyelftools.git",
-        "rev": "19b3e610c86fcadb837d252c794cb5e8008826ae",
-        "hash": "sha256-I/7p3IEvfP/gkes4kx18PvWwhAKilQKb67GXoW4zFB4="
+        "rev": "2909369467745064ab218de04fb3d7199ed44e4c",
+        "hash": "sha256-6AUGbYGoO8BXELf+KVeCUezFUSobEFoAWuitA63F2FE="
       },
       "src/third_party/quic_trace/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/quic-trace.git",
-        "rev": "352288a06d2c83ae68b5a402b2219f4678be9f39",
-        "hash": "sha256-JmK7nmHg/BfXvFNG2oMpOV83EF+LwVLdwL6qX5FGREs="
+        "rev": "6ecf6aa8e604655f1dfa72c4a1ae733c4c7fc883",
+        "hash": "sha256-1RAoPSHiIFzq81yh8QCkM+V8jOZXFrOBb2eGAyW1HN0="
       },
       "src/third_party/pywebsocket3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/GoogleChromeLabs/pywebsocket3.git",
-        "rev": "50602a14f1b6da17e0b619833a13addc6ea78bc2",
-        "hash": "sha256-WEqqu2/7fLqcf/2/IcD7/FewRSZ6jTgVlVBvnihthYQ="
+        "rev": "139224e0d71db84fe1922601cb92ec8c8f3885ba",
+        "hash": "sha256-Zctvh8nWzUqNlaqb0MNN/Nbw8W5EOWfdZP6GQwStP8E="
       },
       "src/third_party/re2/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/re2.git",
-        "rev": "972a15cedd008d846f1a39b2e88ce48d7f166cbd",
-        "hash": "sha256-oEU+dz8ax1S36+f9OysjB0GnQj8mjZx1VsZ/UgckdDI="
+        "rev": "2da0056814cf180480a19f5cf811e7e1c054bf6d",
+        "hash": "sha256-80ecSWwzVRH7upyKvmP4WVw9NzZQmP9ylyZIjzW7WCo="
       },
       "src/third_party/ruy/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/ruy.git",
-        "rev": "de9b160a51ab3a06ce8505b96f7548fa09837a10",
-        "hash": "sha256-qa9x2n+2R4C9DhMY3ued4IWWY3lnE03/dZ6wYjeQsQk="
+        "rev": "6f524b038f29504a2d2a7fff2d79d40194aca493",
+        "hash": "sha256-iobdTCKDngapjBgCtix4r6jd8FS/KpHiT9Hl63rpixw="
+      },
+      "src/third_party/safeint/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dcleblanc/safeint.git",
+        "rev": "72f0745e26091af6d1186fd91426377f16688ba7",
+        "hash": "sha256-hLLlaQXZLHtsfkKnZB7KBYLhfFACJsIDOEHnur2iW3A="
       },
       "src/third_party/search_engines_data/resources": {
         "url": "https://chromium.googlesource.com/external/search_engines_data.git",
-        "rev": "9be56ed146f8334c39cd70ab7434fdf726a4f4a4",
-        "hash": "sha256-PFALT2hhIUrDB1YS2tMq29z1xG9aXLZzJnGOk6RthxM="
+        "rev": "54e52a25f58421c226805a39507a42e2ff364b28",
+        "hash": "sha256-yzl6nZ77FA/ao/7qmsWX3xcz+zl/RVgo6GeCoZfPqz0="
+      },
+      "src/third_party/sframe/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/cisco/sframe",
+        "rev": "6a37f061f4eda0c6594c91ecf99b5ff498c8c124",
+        "hash": "sha256-hpA4Pw0uOcmAo3T6tg38Xvl5H2KJfRUdncBlLHWgZiE="
       },
       "src/third_party/skia": {
         "url": "https://skia.googlesource.com/skia.git",
-        "rev": "6a75afe9792764f6faa76ad50125781899ca05e8",
-        "hash": "sha256-S4AAmNw50ToTZIuHl41Pc+Z1MZfUVf0/ZGGIiEr5cXo="
+        "rev": "0426edc17189413179d678b2cb18ba27d97a364b",
+        "hash": "sha256-jC1ZNgop/EVrh3QJ8lKUNgWfTvj5Qcsjm3nhvTBlI3o="
       },
       "src/third_party/smhasher/src": {
         "url": "https://chromium.googlesource.com/external/smhasher.git",
-        "rev": "0ff96f7835817a27d0487325b6c16033e2992eb5",
-        "hash": "sha256-OgZQwkQcVgRMf62ROGuY+3zQhBoWuUSP4naTmSKdq8s="
+        "rev": "07bb4de10a63e8cc2e1724865454eba635742383",
+        "hash": "sha256-xGLjpOYy8Guz+nHoR/DYFPg6rg5m72M/sCmNXCvsGuQ="
       },
       "src/third_party/snappy/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/snappy.git",
@@ -667,38 +697,43 @@
       },
       "src/third_party/sqlite/src": {
         "url": "https://chromium.googlesource.com/chromium/deps/sqlite.git",
-        "rev": "7d348fc79216a09b864ff881d8561a6222301666",
-        "hash": "sha256-13HMEpzzcFx/UKqt4V68619R+0j4B/GOl6NYlhpBk0c="
+        "rev": "c1172ac3c91edb02a86ea9ce479ef5b5fe5c6f34",
+        "hash": "sha256-Jc++UOwtX/0e7tohOIqyN+ugFKRqVQy1J/tnKL2USGo="
       },
       "src/third_party/swiftshader": {
         "url": "https://swiftshader.googlesource.com/SwiftShader.git",
-        "rev": "b7b7fd22e5f28079b92412f47f6da4df43e4cd37",
-        "hash": "sha256-ARFgIJvRzKWin1DJBr7xoeWCuLjuTEu/U0Fqbq8/ono="
+        "rev": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5",
+        "hash": "sha256-WY3T/XblOQ+L/2xorMB03aqO2LNHxzuL6YUf1ubC12o="
       },
       "src/third_party/text-fragments-polyfill/src": {
         "url": "https://chromium.googlesource.com/external/github.com/GoogleChromeLabs/text-fragments-polyfill.git",
-        "rev": "c036420683f672d685e27415de0a5f5e85bdc23f",
-        "hash": "sha256-4rW2u1cQAF4iPWHAt1FvVXIpz2pmI901rEPks/w/iFA="
+        "rev": "abc6ed408b3f20e91d9cbda9977748459f5e3877",
+        "hash": "sha256-DJzLmd1I412q3h/OivfKlHxFSg0PfxtSJJFXe/dFQNA="
       },
       "src/third_party/tflite/src": {
         "url": "https://chromium.googlesource.com/external/github.com/tensorflow/tensorflow.git",
-        "rev": "01e030d23d3b904d98cbf908da74d63b3c186949",
-        "hash": "sha256-pIhOSb9eLzel5oDPCpxCvI2XJ2jGLdLURCRkd1BbMkk="
+        "rev": "961c96e7a721bed97b432b220c91ee567532dd58",
+        "hash": "sha256-Xkmn/BFZiBBVzWZDiGU2NhwgoMPRwWI77Us11d5OZn0="
       },
       "src/third_party/litert/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google-ai-edge/LiteRT.git",
-        "rev": "320c13c17b995e7ccd7b8d6560db255d2f994199",
-        "hash": "sha256-pttQPrsptpnLmycmburH3Zh4pvIFgRDudZa9qLC3vjc="
+        "rev": "38461529489d6cfb20b152694f05c41d9a566d3e",
+        "hash": "sha256-zmyY769T+3b3isasV23obutJ7PB9f/Y0jKdqApgMl1o="
+      },
+      "src/third_party/ml_drift/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/google-ai-edge/ml-drift.git",
+        "rev": "7483ad8a5181b220a19bcc20ec02dbe9c040c100",
+        "hash": "sha256-nKJivsX6BwPw8yatdjvh7zSUoCSD7UsyhqIm80FfUHE="
       },
       "src/third_party/vulkan-deps": {
         "url": "https://chromium.googlesource.com/vulkan-deps",
-        "rev": "2cb91a73a9fb82fb967b9432286e7882d791ae91",
-        "hash": "sha256-duQjSjwS8T6q+l5VEr8MT+LEQNJPROOhBt93myD+3II="
+        "rev": "0ff71152683e61ca20a54fcf08403d9862dca7e7",
+        "hash": "sha256-hsLQeSTE2soPYim2MZXh6PjIUTi9HxEEsthuL3GzTRo="
       },
       "src/third_party/glslang/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/glslang",
-        "rev": "e9c2cb495285706c6980932483e7fa9566107ac1",
-        "hash": "sha256-8sMsiLwOoEdgUsxwyZ6AoT7TAeC2/oApsQg8no1iNmQ="
+        "rev": "44ef7454512e80d5927d7e6695d490cb69aae2b6",
+        "hash": "sha256-r3TTRsUqJl6Ogs7V3vtMlKE3HRyRP71lxLh6Whf143Q="
       },
       "src/third_party/spirv-cross/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
@@ -707,175 +742,175 @@
       },
       "src/third_party/spirv-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers",
-        "rev": "f31ca173eff866369e54d35e53375fadbabd58f4",
-        "hash": "sha256-gND9ef2irqv3v79FSZcFElhiBC6jcKC4XSG6KP2mrFg="
+        "rev": "6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1",
+        "hash": "sha256-RRhhknqJz8RECVB1s9YiiPRl7vwLqda+7sx809bj+z4="
       },
       "src/third_party/spirv-tools/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools",
-        "rev": "f139c64525c7c449c83d299a9fda4e1657bf37ab",
-        "hash": "sha256-yDcOY2t8n9sUOLo03KGHN95SNfsctOfou1dJ/2R/njQ="
+        "rev": "b570f00a782a7bf4006964e8284dd8c10c4c549b",
+        "hash": "sha256-yvAQHxi+0cVf60/zUZOEbMlZmRAaiUlhx9kmqdJbNSg="
       },
       "src/third_party/vulkan-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Headers",
-        "rev": "49f1a381e2aec33ef32adf4a377b5a39ec016ec4",
-        "hash": "sha256-K/8X9D7B0o6+osOzScplwea+OsfM3srAtDKCgfZpcJU="
+        "rev": "88487f687f3100ebe1d3559a8a34d971ee85b977",
+        "hash": "sha256-s8K6ilOMxVjll1Xnk3MnQ3B3X99jkOGE66plnmSlsFo="
       },
       "src/third_party/vulkan-loader/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Loader",
-        "rev": "ab275e43c69f273185a72afa031c7e881b587a42",
-        "hash": "sha256-nQqF0ff9IoBWnrauMQ/9BoI3aWh5syyvzqTvH/3vTfw="
+        "rev": "f61c41f6b4c0a2fa3d2b900ab690febbf3235172",
+        "hash": "sha256-q5oeF1dBxzorZB7zmigpB6Z/NKj6bh2I7KxWJpZi3iQ="
       },
       "src/third_party/vulkan-tools/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools",
-        "rev": "39a19dccf79d28951516c3c7c9f1ee4a606fb733",
-        "hash": "sha256-TGgU9IIsuQKs7XKmnoOaD870aR8+txsRZu8nj//K+ks="
+        "rev": "1d3fbab1ff5abce9f3eb9f3e7fcf66f455ae4475",
+        "hash": "sha256-ZpHTYgcdDJoSoYNEFfj3hDWLEz4l1YwDxfPSuylIbs4="
       },
       "src/third_party/vulkan-utility-libraries/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Utility-Libraries",
-        "rev": "50af38b6cd43afb1462f9ad26b8d015382d11a3d",
-        "hash": "sha256-4i9+7BXmJHkDRzUE+gbwCNBcW2h0xDP7hcHH/DH2QZg="
+        "rev": "5a873d3b75d38ef6a0833589ce3603d63f3f6a9c",
+        "hash": "sha256-iwTlOVFMU5QaKdXEb+xJJYgCoCAkNXj3gSN/6sKcuLw="
       },
       "src/third_party/vulkan-validation-layers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-ValidationLayers",
-        "rev": "cee14167434e805deb7010e1bbc1866a5f013d58",
-        "hash": "sha256-rCBqqcjGNjD8vIN/WSkxVLRRTxHnH+cAZTr87tuG2uU="
+        "rev": "ec186873b9c2948b7a00434d6e51940da954438e",
+        "hash": "sha256-H9ieWO7DDFuHv5h4MHBzGSK+4Jf+JtZA2uCrCyhY7bA="
       },
       "src/third_party/vulkan_memory_allocator": {
         "url": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git",
-        "rev": "cb0597213b0fcb999caa9ed08c2f88dc45eb7d50",
-        "hash": "sha256-yBCs3zfqs/60htsZAOscjcyKhVbAWE6znweuXcs1oKo="
+        "rev": "82a9d47e4f9d91f0e32d2b6acd9714fcee1933a0",
+        "hash": "sha256-cllZTX7WHoVNugE0efOfY71y8BJg+8w/MI9EDHaVswM="
       },
       "src/third_party/wayland/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland.git",
-        "rev": "736d12ac67c20c60dc406dc49bb06be878501f86",
-        "hash": "sha256-5iG0HaPXJCEo027TuyXlJQNGluTaAPlvwQDFbiYOEJQ="
+        "rev": "87cc8a8728a923fc57938faa81ba0e74f34ecdc7",
+        "hash": "sha256-dnaXYcVfc4DfNRsAEL316eSTen9tpf+nuQbActege4E="
       },
       "src/third_party/wayland-protocols/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland-protocols.git",
-        "rev": "efbc060534be948b63e1f395d69b583eebba3235",
-        "hash": "sha256-tdpEK7soY0aKSk6VD4nulH7ORubX8RfjXYmNAd/cWKY="
+        "rev": "ee78491a237eaff9389a0ccf8680521d074407d3",
+        "hash": "sha256-kYCbEbh4C4FnqJzwrI+6soYTm5qffEor1Rn2B2f1IKA="
       },
-      "src/third_party/wayland-protocols/kde": {
+      "src/third_party/wayland-protocols/kde/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KDE/plasma-wayland-protocols.git",
-        "rev": "0b07950714b3a36c9b9f71fc025fc7783e82926e",
-        "hash": "sha256-Dmcp/2ms/k7NxPPmPkp0YNfM9z2Es1ZO0uX10bc7N2Y="
-      },
-      "src/third_party/wayland-protocols/gtk": {
-        "url": "https://chromium.googlesource.com/external/github.com/GNOME/gtk.git",
-        "rev": "40ebed3a03aef096addc0af09fec4ec529d882a0",
-        "hash": "sha256-75XNnLkF5Lt1LMRGT+T61k0/mLa3kkynfN+QWvZ0LiQ="
+        "rev": "c5ac4db818f4a575a6ccfe0065b73ecfaba6e93e",
+        "hash": "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw="
       },
       "src/third_party/webdriver/pylib": {
         "url": "https://chromium.googlesource.com/external/github.com/SeleniumHQ/selenium/py.git",
-        "rev": "1e954903022e9386b9acf452c24f4458dd4c4fc1",
-        "hash": "sha256-k5qx4xyO83jPtHaMh6aMigMJ3hsytFdFQOcZLmwPEYo="
+        "rev": "07c3d0845c26f6ebb13e7dbd15f80519f1f383d7",
+        "hash": "sha256-y5dM3TmXQHCdFbUh0u/r4omwgyeJwRsDUDFoBp2xZRE="
       },
       "src/third_party/webgl/src": {
         "url": "https://chromium.googlesource.com/external/khronosgroup/webgl.git",
-        "rev": "c01b768bce4a143e152c1870b6ba99ea6267d2b0",
-        "hash": "sha256-mSketnpcDtz3NnhPkXMpMpq8MWcFiSviJbK6h06fcnw="
+        "rev": "714857a28445e8f5d8d6ae1c78498578009534d8",
+        "hash": "sha256-XGWi1Xgji9JzZJPpzJzsraNvlg7+Oq5qiSSh7kNRER0="
       },
       "src/third_party/webgpu-cts/src": {
         "url": "https://chromium.googlesource.com/external/github.com/gpuweb/cts.git",
-        "rev": "eb9091d141e126fd9479a62aeceb927b73b6af47",
-        "hash": "sha256-BJuBJGsP+rEzLDREo8pARqyX/DOQS9BcZ4KWnris/EM="
+        "rev": "d116bcccd1833369fa3715a6df503c0dd9b0d7fa",
+        "hash": "sha256-wUROr9e++Pxenv6XvjYL8KJoBagmrz0KsOtLZemZpQc="
       },
       "src/third_party/webpagereplay": {
         "url": "https://chromium.googlesource.com/webpagereplay.git",
-        "rev": "50c853586c642039992d9b0215f87072a0967bd8",
-        "hash": "sha256-yR5+CafUHiJAZC7940dBboOrUPoAId8FjcxB1nwPbHw="
+        "rev": "c97b499f01fe51a4f702f8bf09abdab4a020cf5f",
+        "hash": "sha256-bnBKPOgqjkMsu1/4dCYjj06al9KTQ/3BAcTbU7Wt8QI="
       },
       "src/third_party/webrtc": {
         "url": "https://webrtc.googlesource.com/src.git",
-        "rev": "b2a90ac0037ee7187102ce2c40e5007216ca9a58",
-        "hash": "sha256-rX6NEN0RbfHPRqJqkGhypwWt/NcREvPaanL+CDxwhA8="
+        "rev": "e4a7ca72d35873b589b3b5cb85bb016c60b2534d",
+        "hash": "sha256-tisD6deHFLv5dnoTtkd73agxRlbm6X7q/4ecS/p5vJA="
       },
       "src/third_party/wuffs/src": {
         "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
-        "rev": "e3f919ccfe3ef542cfc983a82146070258fb57f8",
-        "hash": "sha256-373d2F/STcgCHEq+PO+SCHrKVOo6uO1rqqwRN5eeBCw="
+        "rev": "3bbda65fd6e7266f6cd80bc48f0c7ebce4e8f24b",
+        "hash": "sha256-fsvJf1VgSAyoGSJO+lohFM++q8hHz8l5WG3EoHDphu8="
       },
       "src/third_party/weston/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/weston.git",
         "rev": "b65be9e699847c975440108a42f05412cc7fddac",
         "hash": "sha256-PySen9syu0OshtlHAZw666FeSQXdnsV8nlW9RmxgapM="
       },
-      "src/third_party/xdg-utils": {
-        "url": "https://chromium.googlesource.com/chromium/deps/xdg-utils.git",
-        "rev": "cb54d9db2e535ee4ef13cc91b65a1e2741a94a44",
-        "hash": "sha256-WuQ9uDq+QD17Y20ACFGres4nbkeOiTE2y+tY1avAT5U="
-      },
       "src/third_party/xnnpack/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/XNNPACK.git",
-        "rev": "1154ae8178f0efc634cd1e8a681646dc22973255",
-        "hash": "sha256-chWb8gVyjdjJaXIbJzPLH9Bt9P7qkUNk4f0EeFePlSo="
+        "rev": "82be86388c131862c3673c177d9dbcd5d3e3844d",
+        "hash": "sha256-XSrns/b0g34BDGTX28KpII9FePEN/QCeebnKwoFLlOs="
+      },
+      "src/third_party/libei/src": {
+        "url": "https://chromium.googlesource.com/external/gitlab.freedesktop.org/libinput/libei.git",
+        "rev": "a9bf31da06f06bfce73702191c3db93aae289459",
+        "hash": "sha256-QMupuSKRJjEhHm6Jm/Jfz5+rrLgv/utSu8OrBfVX/3w="
       },
       "src/third_party/zstd/src": {
         "url": "https://chromium.googlesource.com/external/github.com/facebook/zstd.git",
-        "rev": "1168da0e567960d50cba1b58c9b0ba047ece4733",
-        "hash": "sha256-T2CwRpL/XT/OsBrRfxC8kNIm43U4qPMBju8Ug13Qebo="
+        "rev": "10da6ba6de05e29169261fa4b68eb99239f770dd",
+        "hash": "sha256-SlzDju1lHe7uRgMbdA5txa4FQQrzhjY2z5gygU6qpME="
       },
       "src/v8": {
         "url": "https://chromium.googlesource.com/v8/v8.git",
-        "rev": "0e999a528db40a3ef6fa917adf96370a18b87d70",
-        "hash": "sha256-rkSuZBdFUHJyYmqp2oN3mLjNtKjk569MocyvnICo+uw="
+        "rev": "f2f87d7723b08e31fde6cca9148937ce907309cf",
+        "hash": "sha256-LID0MMwNTEZ5x4sbROPYCZSfUKlz+aAqTnuMxDidfn8="
+      },
+      "src/agents/shared": {
+        "url": "https://chromium.googlesource.com/chromium/agents.git",
+        "rev": "ab8b2323432bca46b3d00e14187e9ddb43682fae",
+        "hash": "sha256-YO+WDdSH98TmB+zDo9xVS1DhTJwGAnJTWUyhvkKm9EE="
       }
     }
   },
   "ungoogled-chromium": {
-    "version": "146.0.7680.164",
+    "version": "159.0.8154.58",
     "deps": {
       "depot_tools": {
-        "rev": "42786f6e46c25c30dd58f69283ab6fcd0c959f58",
-        "hash": "sha256-wI3L6w3G9QCWzvSSUXeLJFHZ+7iv01hs+ig12EXJFHk="
+        "rev": "c4cdaeebba9b9ed92d041997317ffdbd042158ac",
+        "hash": "sha256-TRj3+bRTyxCMDRRdL71P0gNhoVzkxmaMWpDK2F+AU2U="
       },
       "gn": {
-        "version": "0-unstable-2026-02-05",
-        "rev": "304bbef6c7e9a86630c12986b99c8654eb7fe648",
-        "hash": "sha256-wFCuu4GR0N7QZCwT8UAhqH5moicYQjZ4ZLI58AM4pJ0="
+        "version": "0-unstable-2026-11-06",
+        "rev": "4df39f484f1f49f5c7f6264adc88d27811cb7b00",
+        "hash": "sha256-nNCLvBf3YU1axEWxRYLR2pcpzB/O1VZKcC0yTK4eHRs="
       },
       "ungoogled-patches": {
-        "rev": "146.0.7680.164-1",
-        "hash": "sha256-mqgmG+1TefLshc3QUQrGN2XB99FXJyexE6QI7uD3IXQ="
+        "rev": "159.0.8154.58-1",
+        "hash": "sha256-eEBKxpTL5Ia4LNjoK3gfvwp0JMxiTgNW7X4VaF8mFc4="
       },
-      "npmHash": "sha256-ByB1Ea5tduIJZXyydeBWsoS8OPABOgwHe+dNXRssdvc="
+      "npmHash": "sha256-P7EOD/Tsur9/R6/lYSMxPjzwWaje10VepIZUUQo3dU0="
     },
     "DEPS": {
       "src": {
         "url": "https://chromium.googlesource.com/chromium/src.git",
-        "rev": "bbd8c5dd25fb2f569d98e626a9517cf2171abdff",
-        "hash": "sha256-hwZehtGUyuMdHisIaztsYlu0MEftbmmAqN/X+ias4nI=",
-        "recompress": true
+        "rev": "dddaafb376caed960222ec039fe068737c3bb2db",
+        "hash": "sha256-PohUP4u31NG7F/5NzVVA793TEz0esDNr5dOuiJ6tHmA=",
+        "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
       },
       "src/third_party/clang-format/script": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git",
-        "rev": "c2725e0622e1a86d55f14514f2177a39efea4a0e",
-        "hash": "sha256-f+BbQ6xIubloSzx/MhPSZ8ymCskmS+9+epDGtPjZqXc="
+        "rev": "a5bc718d465e842f6e637749a718748284b5ef80",
+        "hash": "sha256-oCcs42vGbqeBEDYUxPHuLoOicYX1XSKky6Tb/NldWq8="
       },
       "src/third_party/compiler-rt/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git",
-        "rev": "86587046105639b66fe40059bf8fdb8a33522f97",
-        "hash": "sha256-Ah/ErOAoKo49VYXHg7MRRdwpjf1azOLp/k5RSf6LJbI="
+        "rev": "b4a6f558b5de38b73a51119d162178fe5ad98180",
+        "hash": "sha256-g3HNZZmdIgf0XOZnZCJt0lbTeN/pyYtUkDpjfZEaqU8="
       },
       "src/third_party/libc++/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git",
-        "rev": "7ab65651aed6802d2599dcb7a73b1f82d5179d05",
-        "hash": "sha256-7O/X2JW8ghkPTjmFZmT9cgG3Ui5zk3gUb436KlPww34="
+        "rev": "def01bd012f56d2fd8f5e2dc75dc28a846ab9cdb",
+        "hash": "sha256-eys8KfQs/dg/dTyf0xduoGMTfXsxezou+t+4ul/5hDI="
       },
       "src/third_party/libc++abi/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git",
-        "rev": "8f11bb1d4438d0239d0dfc1bd9456a9f31629dda",
-        "hash": "sha256-L5CUvhpOLS+NBNGssCv0pY9rsDFuAI0LlPjXQRfy62A="
+        "rev": "de3f73284c8614bb9408e45d70649f8e7933172e",
+        "hash": "sha256-+yQus2y6+5APU74DaUz5tHUUEaEKWSFc01U1JJjrB4k="
       },
       "src/third_party/libunwind/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git",
-        "rev": "ba19d93d6d4f467fba11ff20fe2fc7c056f79345",
-        "hash": "sha256-iRfpzVN+QEpN6okwVs5oEtZqIJYzFGxsUO/IJY1c/W8="
+        "rev": "9e44ea2ff4f53a60c2a3d2b6f511d7bab9ab12f0",
+        "hash": "sha256-+Dz1lx1OjW4ZKCokqNKGZpafusYH3ZmR1DTM6ToRWdc="
       },
       "src/third_party/llvm-libc/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git",
-        "rev": "5705ee75b1fafbf96ff11534a9976f10d6c47dfd",
-        "hash": "sha256-f4Xfk3SN+miTE6Fc3hqe8dlxBPblOPghTLYdnUmPDus="
+        "rev": "885e2a900ba002ef0ba7b4757da90b0f3aa309e8",
+        "hash": "sha256-l6O4ePoDD+9m3g4stE3gSrZTbCaIu6nKUSQnMNL+6zI="
       },
       "src/chrome/test/data/perf/canvas_bench": {
         "url": "https://chromium.googlesource.com/chromium/canvas_bench.git",
@@ -894,18 +929,18 @@
       },
       "src/docs/website": {
         "url": "https://chromium.googlesource.com/website.git",
-        "rev": "5522b25f3da74caafdcd3f1bcf33380f9f023a1c",
-        "hash": "sha256-NmU/u3gWFkjVhZeEaESGn013mnsPmIDUK79lsVc/JzE="
+        "rev": "d8303f620f61ba5c155466d46501d1c3e096c699",
+        "hash": "sha256-BCupepUdAQbKarQ+K7zPJ2XjJuSxzA9P8qCLZecL0gk="
       },
       "src/media/cdm/api": {
         "url": "https://chromium.googlesource.com/chromium/cdm.git",
-        "rev": "9920660ea0162f88c44a648de177e6f8cb976d07",
-        "hash": "sha256-rC/aV3vsFzXQ8BiOIK+OTXxTsgTLEEqC19KDAot1PTs="
+        "rev": "d6c4e1ea4c8fc3dcd98ac3ab5a981f63067223a4",
+        "hash": "sha256-DnDeyVG+uEDBg4tA84rMBhLXy9hSpP8CX8f7Y34jLLg="
       },
       "src/net/third_party/quiche/src": {
         "url": "https://quiche.googlesource.com/quiche.git",
-        "rev": "24430cb4103438f3cd1680f8f89d7c9e4288d5ca",
-        "hash": "sha256-QEmVSKg1qbJ2aKrCq3AOgDQ3yMPx1dcvSJcGEjAffDg="
+        "rev": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+        "hash": "sha256-hn0BNxEIDdgOxUpJSKpO+6DrpOe3U6RiKZTlrEtZ05c="
       },
       "src/testing/libfuzzer/fuzzers/wasm_corpus": {
         "url": "https://chromium.googlesource.com/v8/fuzzer_wasm_corpus.git",
@@ -914,28 +949,23 @@
       },
       "src/third_party/angle": {
         "url": "https://chromium.googlesource.com/angle/angle.git",
-        "rev": "e05753c6d05b17b23d514038957469c70b75475c",
-        "hash": "sha256-SMym7PN2acfw84Z95xWSbN/QV5UIDIOztWxFeTCfBsk="
-      },
-      "src/third_party/angle/third_party/glmark2/src": {
-        "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-        "rev": "6edcf02205fd1e8979dc3f3964257a81959b80c8",
-        "hash": "sha256-VebUALLFKwEa4+oE+jF8mBSzhJd6aflphPmcK1Em8bw="
+        "rev": "2ec7b6db14f29fe82a4e69f8037811717b9cd92f",
+        "hash": "sha256-SXf5mv94n83Seu2avoK2NxwVtkbYOHa7Cb2Xq+rZ7GA="
       },
       "src/third_party/angle/third_party/rapidjson/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Tencent/rapidjson",
-        "rev": "781a4e667d84aeedbeb8184b7b62425ea66ec59f",
-        "hash": "sha256-btUl1a/B0sXwf/+hyvCvVJjWqIkXfVYCpHm3TeBuOxk="
+        "rev": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+        "hash": "sha256-VW7nkgByMJseWWPsSklzdtUiX0tPVWfLj1Tr3x11TT4="
       },
       "src/third_party/angle/third_party/VK-GL-CTS/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/VK-GL-CTS",
-        "rev": "1698899cb078aacfb11d6b8eb5c4753d86bd2661",
-        "hash": "sha256-oifCX+zx63p5eB7nnfE+FM895Ino3gmS39N5twBIAKg="
+        "rev": "dc51d716a70671743b3d339ca283cc66d0e33ec4",
+        "hash": "sha256-u2klJMVaW/bX7BlAmKnILSZx9M0skLBVnGq02064UCA="
       },
       "src/third_party/anonymous_tokens/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/anonymous-tokens.git",
-        "rev": "fdff40da0398d2c229308aed169345f6ff1a150f",
-        "hash": "sha256-eJP45x3vXOG1rWvRl/0H0c2IV7nQ/9dYjAzJGHHszdc="
+        "rev": "1ae8df5e40bab28959cc182c2c0d88923059e278",
+        "hash": "sha256-HLvkIp5s1c2sDxe1F1oJDWH67uVuKXWfblZmqcoTeKM="
       },
       "src/third_party/readability/src": {
         "url": "https://chromium.googlesource.com/external/github.com/mozilla/readability.git",
@@ -944,93 +974,103 @@
       },
       "src/third_party/content_analysis_sdk/src": {
         "url": "https://chromium.googlesource.com/external/github.com/chromium/content_analysis_sdk.git",
-        "rev": "9a408736204513e0e95dd2ab3c08de0d95963efc",
-        "hash": "sha256-f5Jmk1MiGjaRdLun+v/GKVl8Yv9hOZMTQUSxgiJalcY="
+        "rev": "0a0e7ea516249e786d5a8884552bbd6e163d89cb",
+        "hash": "sha256-dRK4RDkoYcpmRKap6W6lUlP9yyzXj7c/DJlug1mjazc="
       },
       "src/third_party/dav1d/libdav1d": {
         "url": "https://chromium.googlesource.com/external/github.com/videolan/dav1d.git",
-        "rev": "b546257f770768b2c88258c533da38b91a06f737",
-        "hash": "sha256-E3da/LJ8HNy1osExmupovqnL8JHgVNzPUCG5F8TJKXQ="
+        "rev": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1",
+        "hash": "sha256-E8N8ELNkX8heIPkz9reVJQpFG/R2+tJdC5NMBctSfW4="
       },
       "src/third_party/dawn": {
         "url": "https://dawn.googlesource.com/dawn.git",
-        "rev": "a655251a59c4af3fbf8058bb2572d6a457f896d2",
-        "hash": "sha256-UKoDytne6QD2d6ojy4mYPjLbo9GB4xy1fUf9C1pLKaE="
+        "rev": "8630c3c627c4b76719efac8be0824cb43b26d1c3",
+        "hash": "sha256-bwrXYFi1N2JxKCOadPVu/2okjeADwt1QzykmA6BZcEA="
       },
-      "src/third_party/dawn/third_party/glfw": {
+      "src/third_party/dawn/third_party/glfw3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-        "rev": "b35641f4a3c62aa86a0b3c983d163bc0fe36026d",
-        "hash": "sha256-E1zXIDiw87badrLOZTvV+Wh9NZHu51nb70ZK9vlAlqE="
+        "rev": "92dcf4ce74f2e2554a98fea09be7c705c17daa5a",
+        "hash": "sha256-8Hu8KQIw9SVRuQPzUbl907Xw+ImdX0bkBnqkA4DDmo4="
       },
-      "src/third_party/dawn/third_party/dxc": {
+      "src/third_party/dawn/third_party/directx-shader-compiler/src": {
         "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectXShaderCompiler",
-        "rev": "907ddace203afad066242f3c1b1b59e86dbb34ee",
-        "hash": "sha256-0bIw1sVkVqNinAqt9u1Zeyltrnd02TWSRTOT4TcT3OY="
+        "rev": "189726d8834fb390320dfbc4749d0c64a0e89e83",
+        "hash": "sha256-2rSU+PU5OGutC1cpJ2b0TY5wsUgSc7ikfOVJhzZU3go="
       },
-      "src/third_party/dawn/third_party/dxheaders": {
+      "src/third_party/dawn/third_party/directx-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectX-Headers",
         "rev": "980971e835876dc0cde415e8f9bc646e64667bf7",
         "hash": "sha256-0Miw1Cy/jmOo7bLFBOHuTRDV04cSeyvUEyPkpVsX9DA="
       },
-      "src/third_party/dawn/third_party/khronos/OpenGL-Registry": {
+      "src/third_party/dawn/third_party/OpenGL-Registry/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/OpenGL-Registry",
-        "rev": "5bae8738b23d06968e7c3a41308568120943ae77",
-        "hash": "sha256-K3PcRIiD3AmnbiSm5TwaLs4Gu9hxaN8Y91WMKK8pOXE="
+        "rev": "6af574a14089ccfee87efe230ebcdd8742859813",
+        "hash": "sha256-STucWu1jVFoj2Tcr7xC1fj/t71cgXypBZs0taZVrn1w="
       },
-      "src/third_party/dawn/third_party/khronos/EGL-Registry": {
+      "src/third_party/dawn/third_party/EGL-Registry/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/EGL-Registry",
-        "rev": "7dea2ed79187cd13f76183c4b9100159b9e3e071",
-        "hash": "sha256-Z6DwLfgQ1wsJXz0KKJyVieOatnDmx3cs0qJ6IEgSq1A="
+        "rev": "8e56e86e65687697ef54114cdb1afabdfac756bf",
+        "hash": "sha256-C4/fEt4YywiHPgE3gcSsDBJ862HMVokIdRq0EqNTOPs="
       },
       "src/third_party/dawn/third_party/webgpu-cts": {
         "url": "https://chromium.googlesource.com/external/github.com/gpuweb/cts",
-        "rev": "f1db17e4ab8b6a5a7d2709a67927d8a769a741a4",
-        "hash": "sha256-5Fdl72VNfNnofPMG/ZWO0MJ2N7Dmcn+6sOLNqw5+IF4="
+        "rev": "d116bcccd1833369fa3715a6df503c0dd9b0d7fa",
+        "hash": "sha256-wUROr9e++Pxenv6XvjYL8KJoBagmrz0KsOtLZemZpQc="
       },
       "src/third_party/dawn/third_party/webgpu-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/webgpu-native/webgpu-headers",
-        "rev": "0bfcdc4f487023d85e33597de0a94fc523e30fca",
-        "hash": "sha256-lvvZx8CrkRHdHINcqscQOPTaPZ7ORgr2wgr/OlTQBTE="
+        "rev": "a1dc77409bb2b8bd80540cbf4b8db219e123e909",
+        "hash": "sha256-hkwn8AMzkjF6j2J5qJo8FYAoMeBc0DjU0/FQddSgg/s="
+      },
+      "src/third_party/disarm/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/aengelke/disarm.git",
+        "rev": "2d960dae4b4fb29dba05cfc48210fbed423f3d2c",
+        "hash": "sha256-/c1aEO+mryr77VpyJztZSmgUqGGAdOSKJuMjioH21fA="
+      },
+      "src/third_party/fadec/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/aengelke/fadec.git",
+        "rev": "c9f78f532b9004de278489019ab2c6c28ae9746e",
+        "hash": "sha256-+4xVWPOeXrf8tgEQicoMKzBbz5XMB1H7sBfOBfwiDvs="
       },
       "src/third_party/highway/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/highway.git",
-        "rev": "84379d1c73de9681b54fbe1c035a23c7bd5d272d",
-        "hash": "sha256-HNrlqtAs1vKCoSJ5TASs34XhzjEbLW+ISco1NQON+BI="
+        "rev": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
+        "hash": "sha256-YUYZO9KLffczjwIz3mBBceD6oM1giLCFLDHgDCevdRA="
       },
       "src/third_party/google_benchmark/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/benchmark.git",
-        "rev": "188e8278990a9069ffc84441cb5a024fd0bede37",
-        "hash": "sha256-GfqY2d+Nd7ovNrXxzTRm/AYWj7GuxIO6FawzUEzwOVA="
+        "rev": "a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c",
+        "hash": "sha256-yJzrkJxJUtCXmBJK474mu4MHJTT6ZnNnBRNwuCkRHEo="
       },
       "src/third_party/libpfm4/src": {
         "url": "https://chromium.googlesource.com/external/git.code.sf.net/p/perfmon2/libpfm4.git",
-        "rev": "964baf9d35d5f88d8422f96d8a82c672042e7064",
-        "hash": "sha256-awpZ22rovLZWQkX/qog93vL4u2gJ+F3w5IGFNlZ0heQ="
+        "rev": "186a658c3e1e49b0ee3da414a7db8ba971a00cb5",
+        "hash": "sha256-6Kqn2McnHMwELGVD0VZ6BIGRKhXYZlOYS2ORCeDyP5g="
       },
       "src/third_party/boringssl/src": {
         "url": "https://boringssl.googlesource.com/boringssl.git",
-        "rev": "2a7ca5404e136341b63a2c7608bd1f6924f09294",
-        "hash": "sha256-WglRBVPuUMskW0+bwV0sJiuHmXeWy1Nis0ln3KJlyKQ="
+        "rev": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+        "hash": "sha256-kFIDq2VWmA9de/XEczRBcbSLNQqdGCSjYQRCT6U6i0o="
       },
       "src/third_party/breakpad/breakpad": {
         "url": "https://chromium.googlesource.com/breakpad/breakpad.git",
-        "rev": "79099fdf668ae097c9eca7052fd5c4c5de6c9098",
-        "hash": "sha256-dtuBGcYwwaqSKiW7ASFveAeJqcdnFLeU97ip8D786/Q="
+        "rev": "94c818ea27482d8a8d32b0c8de50cbca0270db9a",
+        "hash": "sha256-8KOAa7N0ROsZ4gtqih/mgTq6suGJPxvmW57kWWyLX+0="
       },
       "src/third_party/cast_core/public/src": {
         "url": "https://chromium.googlesource.com/cast_core/public",
-        "rev": "f5ee589bdaea60418f670fa176be15ccb9a34942",
-        "hash": "sha256-yQxm1GMMne80bLl1P7OAN3bJLz1qRNAvou2/5MKp2ig="
+        "rev": "1629985cfc0b065310738512a000b6e68716aa03",
+        "hash": "sha256-Q93HYQK+gabwn9zgbgMuP1i2A5aF6oFqbyEGrHqbJy0="
       },
       "src/third_party/catapult": {
         "url": "https://chromium.googlesource.com/catapult.git",
-        "rev": "a476f554f8865b7d162ec9f1ad8aae1eab38e048",
-        "hash": "sha256-fdmcMUvK8h8q109tcwlOAD31lchNyTxkATfh1uRVDEA="
+        "rev": "41561ed5d95bf57917114f37e1523b33c4e031f1",
+        "hash": "sha256-3ZlgbehKGsRmGFwCbRGGVr3J+bcQcBOpmZL1D1fjswk="
       },
       "src/third_party/ced/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git",
-        "rev": "ba412eaaacd3186085babcd901679a48863c7dd5",
-        "hash": "sha256-ySG74Rj2i2c/PltEgHVEDq+N8yd9gZmxNktc56zIUiY="
+        "rev": "d127078cedef9c6642cbe592dacdd2292b50bb19",
+        "hash": "sha256-5P7X8aNZ+9PlL12IqcejXSSDwQlgC2dIbt1BmnWeLfw="
       },
       "src/third_party/cld_3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/cld_3.git",
@@ -1044,48 +1084,48 @@
       },
       "src/third_party/cpu_features/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/cpu_features.git",
-        "rev": "936b9ab5515dead115606559502e3864958f7f6e",
-        "hash": "sha256-E8LoVzhe+TAmARWZTSuINlsVhzpUJMxPPCGe/dHZcyA="
+        "rev": "81d13c49649f0714dd41fb56bb246398b6584085",
+        "hash": "sha256-TrC1WMLAhko57rAyDCiAC/IJ0unAqVhyjkh7gKibyi4="
       },
       "src/third_party/cpuinfo/src": {
         "url": "https://chromium.googlesource.com/external/github.com/pytorch/cpuinfo.git",
-        "rev": "84818a41e074779dbb00521a4731d3e14160ff15",
-        "hash": "sha256-eXrfeFK0ADKAYoy/vESv7nQnH0oGpeZKlX8XEqPQspo="
+        "rev": "731932997e55e84900e6f95aefb6edd167b0edcc",
+        "hash": "sha256-BfndQo6FTnCHDhrV5qW6rmej9/ImEpIqrWNUXCDXSao="
       },
       "src/third_party/crc32c/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/crc32c.git",
-        "rev": "d3d60ac6e0f16780bcfcc825385e1d338801a558",
-        "hash": "sha256-KBraGaO5LmmPP+p8RuDogGldbTWdNDK+WzF4Q09keuE="
+        "rev": "2bbb3be42e20a0e6c0f7b39dc07dc863d9ffbc07",
+        "hash": "sha256-cmKrix6EAe5f2IbWt0vjRlNWmpJtBicPwV9ftdE/bWY="
       },
       "src/third_party/cros_system_api": {
         "url": "https://chromium.googlesource.com/chromiumos/platform2/system_api.git",
-        "rev": "9cd08527738f3684f5f74053f4b6db6cb1a3b165",
-        "hash": "sha256-nmwwvdgVGzg4tiYPHYAPCdU/49Cw61+7oythtpuejHM="
+        "rev": "1556097473d3393c505df291e62a80d0dc1d5949",
+        "hash": "sha256-lzjKoWJmR/R4JemP8kcK051IxE6Ra+FOzNqypPuKbOM="
       },
       "src/third_party/crossbench": {
         "url": "https://chromium.googlesource.com/crossbench.git",
-        "rev": "274eec196c5343b2059a29558396a8a54b3f0695",
-        "hash": "sha256-fwD0OMubN3MY1xAYrIfOSq75Os8Ct6+Ev6ld8j/tkZg="
+        "rev": "9c8fdc904db8dac9c5d91ba3e7758a44bf07add7",
+        "hash": "sha256-Q691M3eX2VSDffpHgwflkPlYJVIBqylmzpQW25q/X1I="
       },
       "src/third_party/crossbench-web-tests": {
         "url": "https://chromium.googlesource.com/chromium/web-tests.git",
-        "rev": "d2424bbd8125374af35f0b9fe9f70ec2e1277548",
-        "hash": "sha256-mowr2K6jMn5tOR1McTIYHPmL7Mhn0k4SXE+RVjTn/XU="
+        "rev": "41aa922b8818757d52e50e37e7f27fbfd116c566",
+        "hash": "sha256-ekq5WMYDREXpPpk3vOXyNBqJnrJHwyWFFIuQ9zuMJMc="
       },
       "src/third_party/depot_tools": {
         "url": "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        "rev": "42786f6e46c25c30dd58f69283ab6fcd0c959f58",
-        "hash": "sha256-wI3L6w3G9QCWzvSSUXeLJFHZ+7iv01hs+ig12EXJFHk="
+        "rev": "c4cdaeebba9b9ed92d041997317ffdbd042158ac",
+        "hash": "sha256-TRj3+bRTyxCMDRRdL71P0gNhoVzkxmaMWpDK2F+AU2U="
       },
       "src/third_party/devtools-frontend/src": {
         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
-        "rev": "890a74027b0fdeaee6bbf0a0b9b108bbda7af5b9",
-        "hash": "sha256-k4k7r5wcgl6t13TsDTPCrYhgG44To+yvmvNsx0FPWZE="
+        "rev": "40da9a2f224cd64c35cc55d804891e70885339ba",
+        "hash": "sha256-by5cGPp0B03sQL3kU+GpxjyxjaM0gjzmi903w5G/I9M="
       },
-      "src/third_party/dom_distiller_js/dist": {
-        "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-        "rev": "199de96b345ada7c6e7e6ba3d2fa7a6911b8767d",
-        "hash": "sha256-yuEBD2XQlV3FGI/i7lTmJbCqzeBiuG1Qow8wvsppGJw="
+      "src/third_party/ds_store/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dmgbuild/ds_store.git",
+        "rev": "7cf6d586e4aee8a35f12e1136d6956a334ec7301",
+        "hash": "sha256-+7LWzj84MXCfEuYf9JvL7ducAimjmAtw8yn38pvWMks="
       },
       "src/third_party/dragonbox/src": {
         "url": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox.git",
@@ -1094,33 +1134,33 @@
       },
       "src/third_party/eigen3/src": {
         "url": "https://chromium.googlesource.com/external/gitlab.com/libeigen/eigen.git",
-        "rev": "afb43805349cf1cbec0083d94256bb8f72cbc53b",
-        "hash": "sha256-GpuSoq887Z1qGKsc4+Vz8X+Sx40P6UnWhaQgrmigkdQ="
+        "rev": "7f34b4ed8f5c8befdb2556b9803d6cfa86fee5c5",
+        "hash": "sha256-qjY7inuryAfBsvQXIPhR33Q+Aki1nepkodeqVLN/Ruk="
       },
       "src/third_party/farmhash/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/farmhash.git",
-        "rev": "816a4ae622e964763ca0862d9dbd19324a1eaf45",
-        "hash": "sha256-5n58VEUxa/K//jAfZqG4cXyfxrp50ogWDNYcgiXVHdc="
+        "rev": "9d99331eb762e9ee22fd97d15a594525ad98310a",
+        "hash": "sha256-xaGBMQIG/mUSzG5BfIosgin5iFSrstw/PmlsF9XYwfQ="
       },
       "src/third_party/fast_float/src": {
         "url": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float.git",
-        "rev": "cb1d42aaa1e14b09e1452cfdef373d051b8c02a4",
-        "hash": "sha256-CG5je117WYyemTe5PTqznDP0bvY5TeXn8Vu1Xh5yUzQ="
+        "rev": "dbeabeeb3e6791cb96994c2a7a084c36e62ccfb2",
+        "hash": "sha256-6ugcfxXUk+8+YER3kBGE1Xz0a85rl2MTBUzvlsIJlBI="
       },
       "src/third_party/federated_compute/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google-parfait/federated-compute.git",
-        "rev": "e51058dfe7888094ecc09cda38bfceffd4d4664b",
-        "hash": "sha256-5kuTp0TXOUCQQ7XcnwBRsQRxugl869hZhx8MbxDLwYk="
+        "rev": "84ee1e5e8102b9dbcc700a738428342b85e05df0",
+        "hash": "sha256-aike8I8PYIk/P/Vc99GbqkbLhCXWwsG5WXiGlD+suxc="
       },
       "src/third_party/ffmpeg": {
         "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg.git",
-        "rev": "ae11d2ba5c835b822a61d6a99eeb853ca30d41d8",
-        "hash": "sha256-j8d6N+qmBHvWiQNaXtdYRaRkEYVMAMU7J2CZVc+0hG0="
+        "rev": "50888952b9399d6f95316f19916d1a8ba31765d5",
+        "hash": "sha256-+oEBChSdxKBi4F6sjZOwK/dGktwxMzOv5SgF+FQzCIA="
       },
       "src/third_party/flac": {
         "url": "https://chromium.googlesource.com/chromium/deps/flac.git",
-        "rev": "807e251d9f8c5dd6059e547931e9c6a4251967af",
-        "hash": "sha256-Y5TXyJ8lVh8TaVC5S4BVxOmFxySBzPbJYEe8YJS6ZR4="
+        "rev": "e7108e2ed031547c3759217819a032065c820d73",
+        "hash": "sha256-LZFAJf8mF14XvXYvvBoLHGied2P7o23LUxszDpZLe8E="
       },
       "src/third_party/flatbuffers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/flatbuffers.git",
@@ -1129,13 +1169,13 @@
       },
       "src/third_party/fontconfig/src": {
         "url": "https://chromium.googlesource.com/external/fontconfig.git",
-        "rev": "d62c2ab268d1679335daa8fb0ea6970f35224a76",
-        "hash": "sha256-Oo4ewK86dbEkO5EXyGWvdmsPHa8Wk1BHQah784vIem0="
+        "rev": "d416ada7b20a1cdd5050b60a7a1bbdb3d9ddd2dc",
+        "hash": "sha256-oe4OWQQyiuUHZcLQ7Rhtt2Wv1kv0OxNtZBbeK317wFU="
       },
       "src/third_party/fp16/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Maratyszcza/FP16.git",
-        "rev": "3d2de1816307bac63c16a297e8c4dc501b4076df",
-        "hash": "sha256-CR7h1d9RFE86l6btk4N8vbQxy0KQDxSMvckbiO87JEg="
+        "rev": "782eea126dc5c755827be751a099eb01826175cf",
+        "hash": "sha256-eEZLX7pYYYXrLN67Bma+ZywCkPTD6CWpCpG/nJ/jnFw="
       },
       "src/third_party/gemmlowp/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/gemmlowp.git",
@@ -1144,33 +1184,23 @@
       },
       "src/third_party/freetype/src": {
         "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
-        "rev": "e3a0652b6d706ee1ce77d4dda606b6597dd8b5c4",
-        "hash": "sha256-CorCyTiS2fumIF0jhqQgw7VjGkjGXNVD8efdmfZ2wUo="
+        "rev": "a5877f48fff8dd6cf8d53c505ce055499376aee2",
+        "hash": "sha256-OJu/XNsXTZF4sFgGh2E7JvOl3sA1oMwW378rFyRkF3k="
       },
       "src/third_party/fxdiv/src": {
         "url": "https://chromium.googlesource.com/external/github.com/Maratyszcza/FXdiv.git",
         "rev": "63058eff77e11aa15bf531df5dd34395ec3017c8",
         "hash": "sha256-LjX5kivfHbqCIA5pF9qUvswG1gjOFo3CMpX0VR+Cn38="
       },
-      "src/third_party/harfbuzz-ng/src": {
+      "src/third_party/harfbuzz/src": {
         "url": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
-        "rev": "c24f6a29e5912332e269891fbdb1ac771d543a08",
-        "hash": "sha256-2utl+HNeomIpdqS3hsYZveFfZ+ksMGRvgCaH3WVvsFw="
+        "rev": "316e8022228475d7cf35c2b08f6acd5ebf93da57",
+        "hash": "sha256-G72GzI2Yp/2XPUjLZJ8dT5XWQMvu9ItNX+CgtcHNxEQ="
       },
       "src/third_party/ink/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/ink.git",
-        "rev": "9d5367423281a8fcf5bc1c418e20477a992b270a",
-        "hash": "sha256-uDaK/cDA52Cn+ioPW2bXAJze1eW8TK3xF7+bl/Ylh6Y="
-      },
-      "src/third_party/ink_stroke_modeler/src": {
-        "url": "https://chromium.googlesource.com/external/github.com/google/ink-stroke-modeler.git",
-        "rev": "278aacc769cd42e09e4d0cd4ac4dcff87fe32c20",
-        "hash": "sha256-z5heZU5X6CITxOTu92GwZjmsi30xcV93CUltCYnTL0o="
-      },
-      "src/third_party/instrumented_libs": {
-        "url": "https://chromium.googlesource.com/chromium/third_party/instrumented_libraries.git",
-        "rev": "69015643b3f68dbd438c010439c59adc52cac808",
-        "hash": "sha256-8kokdsnn5jD9KgM/6g0NuITBbKkGXWEM4BMr1nCrfdU="
+        "rev": "bbbdbe3be2cf7717e88c6384689bfd698c3a9b46",
+        "hash": "sha256-h1HYGO+z+avD2mYcCTC2zHSh5Da+I5QQBiy/R+GIl8w="
       },
       "src/third_party/emoji-segmenter/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/emoji-segmenter.git",
@@ -1179,8 +1209,8 @@
       },
       "src/third_party/oak/src": {
         "url": "https://chromium.googlesource.com/external/github.com/project-oak/oak.git",
-        "rev": "96c00a6c99ac382f3f3a8f376bc7a70890d1adaa",
-        "hash": "sha256-+ouwII+i5CbWoJ3NAxQPmczofzkPwtZTtjIPaXyyXt8="
+        "rev": "5e3b64f6ac085e32e9c06b4ca2085a0f5dfa9896",
+        "hash": "sha256-dwiar9oGehRxUzHAGpRsaqa91ikD+zkccXRxHZ1xU98="
       },
       "src/third_party/ots/src": {
         "url": "https://chromium.googlesource.com/external/github.com/khaledhosny/ots.git",
@@ -1189,68 +1219,68 @@
       },
       "src/third_party/libgav1/src": {
         "url": "https://chromium.googlesource.com/codecs/libgav1.git",
-        "rev": "40f58ed32ff39071c3f2a51056dbc49a070af0dc",
-        "hash": "sha256-gisU0p0HDL7Po/ZXIIZVOTnxnOuVvSE/FYo9DaEUFfo="
+        "rev": "4ad433700e5d7c45df3d6146b7c92c8945c19e64",
+        "hash": "sha256-h82xRKLYLRfWongt3bEjGteBXUWnUMyvtGITZAXS7cc="
       },
       "src/third_party/googletest/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/googletest.git",
-        "rev": "4fe3307fb2d9f86d19777c7eb0e4809e9694dde7",
-        "hash": "sha256-gJhv3DQQSP5BQ6GmDobq42/Gkx4AbOg/ZS80bM0WpEw="
+        "rev": "6450691fd7d07ef932582206fbafb1a513927e08",
+        "hash": "sha256-1nq5BfYLLQ3SoaunT4eq85OQLHeTfBHtB2y5UYLHJPo="
       },
       "src/third_party/hunspell_dictionaries": {
         "url": "https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries.git",
-        "rev": "cccf64a8acc951afe3f47fee023908e55699bc58",
-        "hash": "sha256-mYDPXa64IOKLMNiBiMqDrQMR7gDPI+vdyVc+M7E+ddc="
+        "rev": "00f6e69c905b30fdf701cdcef6a517582d7e0028",
+        "hash": "sha256-wj5HZoodjbZZ8YFRYR1nllgcFd//FBCawuFBWBh295k="
       },
       "src/third_party/icu": {
         "url": "https://chromium.googlesource.com/chromium/deps/icu.git",
-        "rev": "a86a32e67b8d1384b33f8fa48c83a6079b86f8cd",
-        "hash": "sha256-zFxeAY6lEFRGNbCOOJij0CFjp3512WkyaN1Ld0+WADs="
+        "rev": "d3c612f4414600bd06a68db89944df130b5bc248",
+        "hash": "sha256-l6XXVsOPRlCl9VCE0RyYe9A5gru89b0g+Pa4GNDTI5g="
       },
       "src/third_party/nlohmann_json/src": {
         "url": "https://chromium.googlesource.com/external/github.com/nlohmann/json.git",
-        "rev": "75d9166a68355d2cd5a98bfd1a75a3a3dae8f071",
-        "hash": "sha256-t+ygFLws+E4D0Avia7swt4wruaDFaAT6shN6tl92q8k="
+        "rev": "55f93686c01528224f448c19128836e7df245f72",
+        "hash": "sha256-cECvDOLxgX7Q9R3IE86Hj9JJUxraDQvhoyPDF03B2CY="
       },
       "src/third_party/jsoncpp/source": {
         "url": "https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git",
-        "rev": "42e892d96e47b1f6e29844cc705e148ec4856448",
-        "hash": "sha256-bSLNcoYBz3QCt5VuTR056V9mU2PmBuYBa0W6hFg2m8Q="
+        "rev": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+        "hash": "sha256-+hIMMLJyxQ8ImZDTkYzTVgZsGTLTcGnJB0p7714es9U="
       },
       "src/third_party/leveldatabase/src": {
         "url": "https://chromium.googlesource.com/external/leveldb.git",
-        "rev": "4ee78d7ea98330f7d7599c42576ca99e3c6ff9c5",
-        "hash": "sha256-ANtMVRZmW6iOjDVn2y15ak2fTagFTTaz1Se6flUHL8w="
+        "rev": "29465588d3dfdc80fba5e198037582b8fdb5dd60",
+        "hash": "sha256-4khmHYBmkcjd9PdX7LyG5y62b8PEa9eNHFTvefqfa/c="
       },
       "src/third_party/libFuzzer/src": {
         "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git",
-        "rev": "bea408a6e01f0f7e6c82a43121fe3af4506c932e",
-        "hash": "sha256-TDi1OvYClJKmEDikanKVTmy8uxUXJ95nuVKo5u+uFPM="
+        "rev": "c7ea90fb61105752fa78e257e77a7c5d62fff7d3",
+        "hash": "sha256-U2di0nxo0UTycVzimBCCDpVllPMhmg6H7W0z/4l5vNo="
       },
       "src/third_party/fuzztest/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/fuzztest.git",
-        "rev": "54dfec04d5c9ad1f22b08002ab6a5e2d0de77671",
-        "hash": "sha256-CqJJ1hj9nQkGONB+5tJgafg1xvrPgTuE3tM8RjO2RY0="
+        "rev": "9d57951ffcd9f087508bcc71ea896a7ea13a55fb",
+        "hash": "sha256-b4ocWUz9PW3d9RQt9pDNmzP2WPi+5QS+1K6bdNoW5eg="
       },
       "src/third_party/domato/src": {
         "url": "https://chromium.googlesource.com/external/github.com/googleprojectzero/domato.git",
-        "rev": "053714bccbda79cf76dac3fee48ab2b27f21925e",
-        "hash": "sha256-fYxoA0fxKe9U23j+Jp0MWj4m7RfsRpM0XjF6/yOhX1I="
+        "rev": "fadff396cc45d521cc594d3e2396e27e887b1963",
+        "hash": "sha256-5hs+IRwCYA4hSKMzJ9NjW1DSW5YZN5bcHEcNAnfAfac="
       },
       "src/third_party/libaddressinput/src": {
         "url": "https://chromium.googlesource.com/external/libaddressinput.git",
-        "rev": "e20690c8d5178bb282641d5eb06ef0298ff4cbc5",
-        "hash": "sha256-rX7LQNUgk5ZljUrayD1a/SUrBrvpomW0Cs0KBw3lYu4="
+        "rev": "81eb9628382b07d371d8ea0b11badf7de3857fd5",
+        "hash": "sha256-6yDZpZ+CwxGqNO4+lZLFB6ESREeVku1BoOMtR+hKQ3I="
       },
       "src/third_party/libaom/source/libaom": {
         "url": "https://aomedia.googlesource.com/aom.git",
-        "rev": "446588f90da2e3372a9352d3b2ba8ab3f342c8ce",
-        "hash": "sha256-hLddZzWBQZ/MEF5fcCiju5ibNPSb+zhahlxdLaczdsE="
+        "rev": "2187a67588dff3fff499bed8068de15229b5327e",
+        "hash": "sha256-dGdtnxzQncHeYKO6qZffowhYd7R/qSVkov2sgTUKwFs="
       },
       "src/third_party/crabbyavif/src": {
         "url": "https://chromium.googlesource.com/external/github.com/webmproject/CrabbyAvif.git",
-        "rev": "908b36ca6195b3db6d8112e39405430b724377de",
-        "hash": "sha256-1GloE33jDgerd4XAo/ZIIhRzEGZ9AgLsN+ruNTMusdI="
+        "rev": "c6cd4481e0da25645fdaa5cfa8c76ebfbd7c3b66",
+        "hash": "sha256-gmWZg1tbBvkOO716jiup746/Bv+gE70So2ILBJwFpKE="
       },
       "src/third_party/nearby/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/nearby-connections.git",
@@ -1259,23 +1289,28 @@
       },
       "src/third_party/securemessage/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/securemessage.git",
-        "rev": "fa07beb12babc3b25e0c5b1f38c16aa8cb6b8f84",
-        "hash": "sha256-GS4ccnuiqxMs/LVYAtvSlVAYFp4a5GoZsxcriTX3k78="
+        "rev": "69a02984d4563c6c21132ee882d1d3df1981f5a1",
+        "hash": "sha256-LAXyMmB6rdMtxa9SyiGRDXmszjzYO5ExoASeL3Z0Tbo="
       },
       "src/third_party/jetstream/main": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
-        "rev": "ad5e39771904b63750ae410fb00b71c9d2992b03",
-        "hash": "sha256-y3JKkY2tQ9rC9piFlWaUVmsSOfeWkyKFx2Qv9Lo6nrI="
+        "rev": "5fb9b4915f47792e6368d54d79ba3ba85e5600cc",
+        "hash": "sha256-n/yxicsDZMSh+HiAXyEMN7hjqk8DOzDu6r3rmvtF6kM="
       },
       "src/third_party/jetstream/v2.2": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
         "rev": "2145cedef4ca2777b792cb0059d3400ee2a6153c",
         "hash": "sha256-zucA2tqNOsvjhwYQKZ5bFUC73ZF/Fu7KpBflSelvixw="
       },
+      "src/third_party/jetstream/v3.0": {
+        "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
+        "rev": "06785cf861ac44855f168cbbe829278c2802e6de",
+        "hash": "sha256-WJWIEB0atziY7Dbp3p5GU0yVx9+ODuItlePPqwMFEwI="
+      },
       "src/third_party/speedometer/main": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/Speedometer.git",
-        "rev": "e2e2538900938c5d6819e9456bf33d48f806c96c",
-        "hash": "sha256-oF8ELo2qmkgaTpNzBLaC3A6gyf2iFv+FQNPGwdGqzVU="
+        "rev": "f866d2b077038bc85bea5edb7bff8e05cadef0b2",
+        "hash": "sha256-wsbSsVZ2d4gNb847QmwI42SZtBJBJBGeiW4Y5+QAOfQ="
       },
       "src/third_party/speedometer/v3.1": {
         "url": "https://chromium.googlesource.com/external/github.com/WebKit/Speedometer.git",
@@ -1304,18 +1339,18 @@
       },
       "src/third_party/cros-components/src": {
         "url": "https://chromium.googlesource.com/external/google3/cros_components.git",
-        "rev": "7ccdbf60606671c2c057628125908fbfef9bd0c8",
-        "hash": "sha256-g7LzBd2V21AaLdSdCw65WGYvKfrbtpRXsYc+3ILdiKs="
+        "rev": "8d175bbffcaed7d388701535cc8c95457c179cff",
+        "hash": "sha256-R006KxdnaICIsOHpHlTQGKUJEkUs/PsetK2lISdDCDk="
       },
       "src/third_party/libdrm/src": {
         "url": "https://chromium.googlesource.com/chromiumos/third_party/libdrm.git",
-        "rev": "369990d9660a387f618d0eedc341eb285016243b",
-        "hash": "sha256-kOaTjBeo4IsfWEk/JBTNId5ikrnpoc9DEjIl7DUd2yE="
+        "rev": "e984d448b8b17aab853369e6c203e53719f46de1",
+        "hash": "sha256-btHG+p8FJObTl/k04bDaRb7hclVtyijjLHqrFJ9aIM8="
       },
       "src/third_party/expat/src": {
         "url": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
-        "rev": "69d6c054c1bd5258c2a13405a7f5628c72c177c2",
-        "hash": "sha256-qe8O7otL6YcDDBx2DS/+c5mWIS8Rf8RQXVtLFMIAeyk="
+        "rev": "a851869e111c06fbcdc89edf639abf5fc2b6deba",
+        "hash": "sha256-WAxyD34gYgQzu+t4BFaG9cktulKFsM6V+XYi8x+h9ls="
       },
       "src/third_party/libipp/libipp": {
         "url": "https://chromium.googlesource.com/chromiumos/platform2/libipp.git",
@@ -1324,113 +1359,133 @@
       },
       "src/third_party/libjpeg_turbo": {
         "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git",
-        "rev": "6bb85251a8382b5e07f635a981ac685cc5ab5053",
-        "hash": "sha256-FeSS7D3NietL34KgpaDFenBf/GcvapGSpkiKwgIOOHs="
+        "rev": "640f254ad0fa03f6b1f29f89b7dd9366f2f6e533",
+        "hash": "sha256-wor4RTF3/5BFL9EWcGEofY+M4HN2+/KJUaOY+u86K5Q="
       },
       "src/third_party/liblouis/src": {
         "url": "https://chromium.googlesource.com/external/liblouis-github.git",
         "rev": "9700847afb92cb35969bdfcbbfbbb74b9c7b3376",
         "hash": "sha256-EI/uaHXe0NlqdEw764q0SjerThYEVLRogUlmrsZwXnY="
       },
-      "src/third_party/libphonenumber/dist": {
+      "src/third_party/libphonenumber/src": {
         "url": "https://chromium.googlesource.com/external/libphonenumber.git",
-        "rev": "9d46308f313f2bf8dbce1dfd4f364633ca869ca7",
-        "hash": "sha256-ZbuDrZEUVp/ekjUP8WO/FsjAomRjeDBptT4nQZvTVi4="
+        "rev": "981600cc587fb87483ad294a61daa187afc64b2c",
+        "hash": "sha256-k0n7IThxDQyJf86I6GnlQp2ibUnGlFnqSgNTUsRsnsk="
       },
       "src/third_party/libprotobuf-mutator/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/libprotobuf-mutator.git",
-        "rev": "7bf98f78a30b067e22420ff699348f084f802e12",
-        "hash": "sha256-EaEC6R7SzqLw4QjEcWXFXhZc84lNBp6RSa9izjGnWKE="
+        "rev": "a0448e5055e4740774e00d496f016d9fcd572200",
+        "hash": "sha256-8vSgD7uci+DvyyuRh1bVV+3c5I12AtnQkkhUe3SSM5o="
       },
       "src/third_party/libsrtp": {
         "url": "https://chromium.googlesource.com/chromium/deps/libsrtp.git",
-        "rev": "a52756acb1c5e133089c798736dd171567df11f5",
-        "hash": "sha256-bkG1+ss+1a2rCHGwZjhvf5UaNVbPPZJt9HZSIPBKGwM="
-      },
-      "src/third_party/libsync/src": {
-        "url": "https://chromium.googlesource.com/aosp/platform/system/core/libsync.git",
-        "rev": "d29ac04dc81e6b072c091c5b1342a282765ea250",
-        "hash": "sha256-aI7Exie3AmTy8R/Ua5lua0lCwMO1k4wMS6cxulU6iD8="
+        "rev": "cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e",
+        "hash": "sha256-6tIbthIcUw58AgaNzvSenZPp/e5vHVTp5K2bpPF+Zg0="
       },
       "src/third_party/libva-fake-driver/src": {
         "url": "https://chromium.googlesource.com/chromiumos/platform/libva-fake-driver.git",
-        "rev": "a9bcab9cd6b15d4e3634ca44d5e5f7652c612194",
-        "hash": "sha256-em/8rNqwv6szlxyji7mnYr3nObSW/x3OzEEnkiLuqpI="
+        "rev": "04f902b9ba9f8083b19d22e7b55591bbcaae31c0",
+        "hash": "sha256-uPtmHS3r4JHwt9kasXPQSaxVkRbMhGXmY4M5Ku3n8/I="
       },
       "src/third_party/libvpx/source/libvpx": {
         "url": "https://chromium.googlesource.com/webm/libvpx.git",
-        "rev": "e83e25f791932202256479052f18bdd03a091147",
-        "hash": "sha256-/FtYzbcOgOlaaWCoJfYns5oye7DoRZx1/xew3lN7tAM="
+        "rev": "6f89cfbcc99f02451106a82c97c05e5682364502",
+        "hash": "sha256-Q0/VQoAgL84SQTJ3WF5GtLYXn6Hdz8QQ0Iqx/UhiSS8="
       },
       "src/third_party/libwebm/source": {
         "url": "https://chromium.googlesource.com/webm/libwebm.git",
-        "rev": "f2a982d748b80586ae53b89a2e6ebbc305848b8c",
-        "hash": "sha256-SxDGt7nPVkSxwRF/lMmcch1h+C2Dyh6GZUXoZjnXWb4="
+        "rev": "a7c6662c68a90af18dd53dbb1f4262a346e9a547",
+        "hash": "sha256-VjYnVuOi3MZbO23WFmRM4LGIN0uD4v8VA7qiuxWNrf0="
       },
       "src/third_party/libwebp/src": {
         "url": "https://chromium.googlesource.com/webm/libwebp.git",
-        "rev": "c00d83f6642e7838a12bb03bca94237f03cc2e00",
-        "hash": "sha256-a7F97BEnwpdx9W8OsVnz+NfIYW+J1XVDSi38KsIZIfI="
+        "rev": "68dd1c3040d500f56fe7ffb754b1813fb64b5887",
+        "hash": "sha256-R2UDJ3L55jC+mWXSuETYrOgO7FIp/T+xPKgLJlddnfU="
       },
       "src/third_party/libyuv": {
         "url": "https://chromium.googlesource.com/libyuv/libyuv.git",
-        "rev": "917276084a49be726c90292ff0a6b0a3d571a6af",
-        "hash": "sha256-2lnobd22L9u+h6JGWJoWT/0gjhI5JImDsEjn+RRYzJg="
+        "rev": "1e2e3a35993609da1d89ac170b907719d555f4b3",
+        "hash": "sha256-AkCyW9qaI8ikrmXcehixiE0XTmMXjHCUtWZI4BAdMRE="
       },
       "src/third_party/lss": {
         "url": "https://chromium.googlesource.com/linux-syscall-support.git",
         "rev": "29164a80da4d41134950d76d55199ea33fbb9613",
         "hash": "sha256-89CdA7vBYudbko0nAIyHcpHMXqFZHC05kwRIUmeEWGo="
       },
+      "src/third_party/mac_alias/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dmgbuild/mac_alias.git",
+        "rev": "79736a993160af8f1375fd4a55944231d87d46e9",
+        "hash": "sha256-kfHLui7KKvsBfPXTwsylsKWj8ArGqIa0Eb5Sc6oT0CA="
+      },
       "src/third_party/material_color_utilities/src": {
         "url": "https://chromium.googlesource.com/external/github.com/material-foundation/material-color-utilities.git",
-        "rev": "13434b50dcb64a482cc91191f8cf6151d90f5465",
-        "hash": "sha256-Y85XU+z9W6tvmDNHJ/dXQnUKXvvDkO3nH/kUJRLqbc4="
+        "rev": "bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3",
+        "hash": "sha256-WIrJ8HsUsGy0bccMj9lIYVR+O+bDba6+Ua3T7Lqxp5o="
       },
       "src/third_party/minigbm/src": {
         "url": "https://chromium.googlesource.com/chromiumos/platform/minigbm.git",
-        "rev": "3018207f4d89395cc271278fb9a6558b660885f5",
-        "hash": "sha256-9HwvjTETerbQ7YKXH9kUB2eWa8PxGWMAJfx1jAluhrs="
+        "rev": "250c655ac972a4057ccacda6653893f22e15c78e",
+        "hash": "sha256-lCWJVkYVMjosTIdTkVfEZb22i+Yd1fTaSCU1ebHxHzM="
+      },
+      "src/third_party/pipewire/src": {
+        "url": "https://chromium.googlesource.com/external/gitlab.freedesktop.org/pipewire/pipewire.git",
+        "rev": "b741e0c74f5436f0c925f7741140db0efd32cf4e",
+        "hash": "sha256-sxS6+LtvpEWCKoKLDUSYkW4+rrcIXPjWPBglReIDh/k="
       },
       "src/third_party/nasm": {
         "url": "https://chromium.googlesource.com/chromium/deps/nasm.git",
-        "rev": "af5eeeb054bebadfbb79c7bcd100a95e2ad4525f",
-        "hash": "sha256-vH3OUzfLZbaPY4DMAvSW0jKYRJmOa7aE8EfIJtZ1/Xs="
+        "rev": "525a09a813be0f75b646ee93fc2a31c27b87d722",
+        "hash": "sha256-uC6bGxSdz1V2SXIQjMsDd6555b3gAPN1Y0ZQtWoqDww="
       },
       "src/third_party/neon_2_sse/src": {
         "url": "https://chromium.googlesource.com/external/github.com/intel/ARM_NEON_2_x86_SSE.git",
-        "rev": "662a85912e8f86ec808f9b15ce77f8715ba53316",
-        "hash": "sha256-4OzG4wIPwnKbFD9LG+stxHt5O4qB85ZIXVeSrNqDAyM="
+        "rev": "78784fefa872994ea9acbb7371d3003884815116",
+        "hash": "sha256-rFTd8jZb2VGv31p/Sv8vkdxMF3T+ooUDP1LoXbUf1vs="
       },
       "src/third_party/openh264/src": {
         "url": "https://chromium.googlesource.com/external/github.com/cisco/openh264",
-        "rev": "652bdb7719f30b52b08e506645a7322ff1b2cc6f",
-        "hash": "sha256-tf0lnxATCkoq+xRti6gK6J47HwioAYWnpEsLGSA5Xdg="
+        "rev": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+        "hash": "sha256-Elcd//UfC928mFXBwYN3L/+XegZ5aXoa/he/2Qw7YaQ="
+      },
+      "src/third_party/openh264rs/src": {
+        "url": "https://chromium.googlesource.com/chromium/third_party/openh264rs.git",
+        "rev": "2449f95940a399df7dc6369b71341b7588dfda8c",
+        "hash": "sha256-YnucU+LEqfqmhnauSTcvIkyceCn/2r9TATJBpXM8Ge0="
       },
       "src/third_party/openscreen/src": {
         "url": "https://chromium.googlesource.com/openscreen",
-        "rev": "67cac118873cb41fd19e3fc8b1b4010b3eecf683",
-        "hash": "sha256-X2U179s+ZFUeazygFcCyu0/kskz0gORENXG/9NleCfQ="
+        "rev": "f054d85ef869fc3bb267a11abe36f038b6cd8e5c",
+        "hash": "sha256-9FXuCnOEUX2RfW/CuKPa1bWAq5qXD+T19gBT4LM78D4="
       },
       "src/third_party/openscreen/src/buildtools": {
         "url": "https://chromium.googlesource.com/chromium/src/buildtools",
-        "rev": "eca5f0685c48ed59ff06077cb18cee00934249dd",
-        "hash": "sha256-sWkgWY2rXVQK83WBVaZxCupQsS/8BtlgagNBQywScPE="
+        "rev": "4277578aa9c45906e51ad33cac1a5a7ad5288010",
+        "hash": "sha256-J8k8l6I6e1z9ZIttYn9r3kmTRYZIrhWBcMYQJWf+eO8="
       },
       "src/third_party/openscreen/src/third_party/tinycbor/src": {
         "url": "https://chromium.googlesource.com/external/github.com/intel/tinycbor.git",
-        "rev": "d393c16f3eb30d0c47e6f9d92db62272f0ec4dc7",
-        "hash": "sha256-fMKBFUSKmODQyg4hKIa1hwnEKIV6WBbY1Gb8DOSnaHA="
+        "rev": "0cb8ba93637a18e4497e85a3f5c681ee7dba38f4",
+        "hash": "sha256-vEUvNEvpmEBD8sOOaQPtFwK9eCxQG8PgzlX/fL+cpqo="
+      },
+      "src/third_party/openscreen/src/third_party/simple_dns/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/balliegojr/simple-dns.git",
+        "rev": "5c7ec98798d7c9f7d76df7aa3bbe754913ff5159",
+        "hash": "sha256-5rKB0P98L+PM8pA7j6Ebx5GMnq0C6awTYkltJjFOqOw="
+      },
+      "src/third_party/openxr/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/OpenXR-SDK",
+        "rev": "75c53b6e853dc12c7b3c771edc9c9c841b15faaa",
+        "hash": "sha256-OCvR6aho1IoP7Q5S/AmlfLzbCHc2XPhEEWSWvQgmer4="
       },
       "src/third_party/pdfium": {
         "url": "https://pdfium.googlesource.com/pdfium.git",
-        "rev": "bccc616f83aaed08f65d4a707dfe00e24133772b",
-        "hash": "sha256-yfjXNWczeGwPlnAVB161OsFXiHms2IRstqKmoZ/AWFU="
+        "rev": "8ebce9f265a884d64320228ce83b383d7d5b6c06",
+        "hash": "sha256-2vHEKoacbB5u0g7jxg2YAS9KsfWmw7dNhyyDx0zixY0="
       },
       "src/third_party/perfetto": {
         "url": "https://chromium.googlesource.com/external/github.com/google/perfetto.git",
-        "rev": "436a00fb3edbec1ca5a12ea678a7ee81cf2b6f31",
-        "hash": "sha256-F3MmIOhwDGJnruz8nZNzbyElDZcpz6wEzLmoyehnvsU="
+        "rev": "b6533c5df1422eae58d2d3212510d47483d2631c",
+        "hash": "sha256-14J8B/wMBL9FdDChbz47G1Sa6HMZWNUWwpg0Pj2df8c="
       },
       "src/third_party/protobuf-javascript/src": {
         "url": "https://chromium.googlesource.com/external/github.com/protocolbuffers/protobuf-javascript",
@@ -1439,48 +1494,58 @@
       },
       "src/third_party/pthreadpool/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/pthreadpool.git",
-        "rev": "9003ee6c137cea3b94161bd5c614fb43be523ee1",
-        "hash": "sha256-Es9QNblzo5b+x4K7myQJwIiUKvqyP16QExWPhGqqDO8="
+        "rev": "15a6644ba1c45f1acc16ac1e883efc3e56c6bed2",
+        "hash": "sha256-YJD9n8cxoqTrTQJHKuZFW2qnlNcNmh5rQlBpnlF46to="
       },
       "src/third_party/pyelftools": {
         "url": "https://chromium.googlesource.com/chromiumos/third_party/pyelftools.git",
-        "rev": "19b3e610c86fcadb837d252c794cb5e8008826ae",
-        "hash": "sha256-I/7p3IEvfP/gkes4kx18PvWwhAKilQKb67GXoW4zFB4="
+        "rev": "2909369467745064ab218de04fb3d7199ed44e4c",
+        "hash": "sha256-6AUGbYGoO8BXELf+KVeCUezFUSobEFoAWuitA63F2FE="
       },
       "src/third_party/quic_trace/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/quic-trace.git",
-        "rev": "352288a06d2c83ae68b5a402b2219f4678be9f39",
-        "hash": "sha256-JmK7nmHg/BfXvFNG2oMpOV83EF+LwVLdwL6qX5FGREs="
+        "rev": "6ecf6aa8e604655f1dfa72c4a1ae733c4c7fc883",
+        "hash": "sha256-1RAoPSHiIFzq81yh8QCkM+V8jOZXFrOBb2eGAyW1HN0="
       },
       "src/third_party/pywebsocket3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/GoogleChromeLabs/pywebsocket3.git",
-        "rev": "50602a14f1b6da17e0b619833a13addc6ea78bc2",
-        "hash": "sha256-WEqqu2/7fLqcf/2/IcD7/FewRSZ6jTgVlVBvnihthYQ="
+        "rev": "139224e0d71db84fe1922601cb92ec8c8f3885ba",
+        "hash": "sha256-Zctvh8nWzUqNlaqb0MNN/Nbw8W5EOWfdZP6GQwStP8E="
       },
       "src/third_party/re2/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/re2.git",
-        "rev": "972a15cedd008d846f1a39b2e88ce48d7f166cbd",
-        "hash": "sha256-oEU+dz8ax1S36+f9OysjB0GnQj8mjZx1VsZ/UgckdDI="
+        "rev": "2da0056814cf180480a19f5cf811e7e1c054bf6d",
+        "hash": "sha256-80ecSWwzVRH7upyKvmP4WVw9NzZQmP9ylyZIjzW7WCo="
       },
       "src/third_party/ruy/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/ruy.git",
-        "rev": "de9b160a51ab3a06ce8505b96f7548fa09837a10",
-        "hash": "sha256-qa9x2n+2R4C9DhMY3ued4IWWY3lnE03/dZ6wYjeQsQk="
+        "rev": "6f524b038f29504a2d2a7fff2d79d40194aca493",
+        "hash": "sha256-iobdTCKDngapjBgCtix4r6jd8FS/KpHiT9Hl63rpixw="
+      },
+      "src/third_party/safeint/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/dcleblanc/safeint.git",
+        "rev": "72f0745e26091af6d1186fd91426377f16688ba7",
+        "hash": "sha256-hLLlaQXZLHtsfkKnZB7KBYLhfFACJsIDOEHnur2iW3A="
       },
       "src/third_party/search_engines_data/resources": {
         "url": "https://chromium.googlesource.com/external/search_engines_data.git",
-        "rev": "9be56ed146f8334c39cd70ab7434fdf726a4f4a4",
-        "hash": "sha256-PFALT2hhIUrDB1YS2tMq29z1xG9aXLZzJnGOk6RthxM="
+        "rev": "54e52a25f58421c226805a39507a42e2ff364b28",
+        "hash": "sha256-yzl6nZ77FA/ao/7qmsWX3xcz+zl/RVgo6GeCoZfPqz0="
+      },
+      "src/third_party/sframe/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/cisco/sframe",
+        "rev": "6a37f061f4eda0c6594c91ecf99b5ff498c8c124",
+        "hash": "sha256-hpA4Pw0uOcmAo3T6tg38Xvl5H2KJfRUdncBlLHWgZiE="
       },
       "src/third_party/skia": {
         "url": "https://skia.googlesource.com/skia.git",
-        "rev": "6a75afe9792764f6faa76ad50125781899ca05e8",
-        "hash": "sha256-S4AAmNw50ToTZIuHl41Pc+Z1MZfUVf0/ZGGIiEr5cXo="
+        "rev": "0426edc17189413179d678b2cb18ba27d97a364b",
+        "hash": "sha256-jC1ZNgop/EVrh3QJ8lKUNgWfTvj5Qcsjm3nhvTBlI3o="
       },
       "src/third_party/smhasher/src": {
         "url": "https://chromium.googlesource.com/external/smhasher.git",
-        "rev": "0ff96f7835817a27d0487325b6c16033e2992eb5",
-        "hash": "sha256-OgZQwkQcVgRMf62ROGuY+3zQhBoWuUSP4naTmSKdq8s="
+        "rev": "07bb4de10a63e8cc2e1724865454eba635742383",
+        "hash": "sha256-xGLjpOYy8Guz+nHoR/DYFPg6rg5m72M/sCmNXCvsGuQ="
       },
       "src/third_party/snappy/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/snappy.git",
@@ -1489,38 +1554,43 @@
       },
       "src/third_party/sqlite/src": {
         "url": "https://chromium.googlesource.com/chromium/deps/sqlite.git",
-        "rev": "7d348fc79216a09b864ff881d8561a6222301666",
-        "hash": "sha256-13HMEpzzcFx/UKqt4V68619R+0j4B/GOl6NYlhpBk0c="
+        "rev": "c1172ac3c91edb02a86ea9ce479ef5b5fe5c6f34",
+        "hash": "sha256-Jc++UOwtX/0e7tohOIqyN+ugFKRqVQy1J/tnKL2USGo="
       },
       "src/third_party/swiftshader": {
         "url": "https://swiftshader.googlesource.com/SwiftShader.git",
-        "rev": "b7b7fd22e5f28079b92412f47f6da4df43e4cd37",
-        "hash": "sha256-ARFgIJvRzKWin1DJBr7xoeWCuLjuTEu/U0Fqbq8/ono="
+        "rev": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5",
+        "hash": "sha256-WY3T/XblOQ+L/2xorMB03aqO2LNHxzuL6YUf1ubC12o="
       },
       "src/third_party/text-fragments-polyfill/src": {
         "url": "https://chromium.googlesource.com/external/github.com/GoogleChromeLabs/text-fragments-polyfill.git",
-        "rev": "c036420683f672d685e27415de0a5f5e85bdc23f",
-        "hash": "sha256-4rW2u1cQAF4iPWHAt1FvVXIpz2pmI901rEPks/w/iFA="
+        "rev": "abc6ed408b3f20e91d9cbda9977748459f5e3877",
+        "hash": "sha256-DJzLmd1I412q3h/OivfKlHxFSg0PfxtSJJFXe/dFQNA="
       },
       "src/third_party/tflite/src": {
         "url": "https://chromium.googlesource.com/external/github.com/tensorflow/tensorflow.git",
-        "rev": "01e030d23d3b904d98cbf908da74d63b3c186949",
-        "hash": "sha256-pIhOSb9eLzel5oDPCpxCvI2XJ2jGLdLURCRkd1BbMkk="
+        "rev": "961c96e7a721bed97b432b220c91ee567532dd58",
+        "hash": "sha256-Xkmn/BFZiBBVzWZDiGU2NhwgoMPRwWI77Us11d5OZn0="
       },
       "src/third_party/litert/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google-ai-edge/LiteRT.git",
-        "rev": "320c13c17b995e7ccd7b8d6560db255d2f994199",
-        "hash": "sha256-pttQPrsptpnLmycmburH3Zh4pvIFgRDudZa9qLC3vjc="
+        "rev": "38461529489d6cfb20b152694f05c41d9a566d3e",
+        "hash": "sha256-zmyY769T+3b3isasV23obutJ7PB9f/Y0jKdqApgMl1o="
+      },
+      "src/third_party/ml_drift/src": {
+        "url": "https://chromium.googlesource.com/external/github.com/google-ai-edge/ml-drift.git",
+        "rev": "7483ad8a5181b220a19bcc20ec02dbe9c040c100",
+        "hash": "sha256-nKJivsX6BwPw8yatdjvh7zSUoCSD7UsyhqIm80FfUHE="
       },
       "src/third_party/vulkan-deps": {
         "url": "https://chromium.googlesource.com/vulkan-deps",
-        "rev": "2cb91a73a9fb82fb967b9432286e7882d791ae91",
-        "hash": "sha256-duQjSjwS8T6q+l5VEr8MT+LEQNJPROOhBt93myD+3II="
+        "rev": "0ff71152683e61ca20a54fcf08403d9862dca7e7",
+        "hash": "sha256-hsLQeSTE2soPYim2MZXh6PjIUTi9HxEEsthuL3GzTRo="
       },
       "src/third_party/glslang/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/glslang",
-        "rev": "e9c2cb495285706c6980932483e7fa9566107ac1",
-        "hash": "sha256-8sMsiLwOoEdgUsxwyZ6AoT7TAeC2/oApsQg8no1iNmQ="
+        "rev": "44ef7454512e80d5927d7e6695d490cb69aae2b6",
+        "hash": "sha256-r3TTRsUqJl6Ogs7V3vtMlKE3HRyRP71lxLh6Whf143Q="
       },
       "src/third_party/spirv-cross/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
@@ -1529,118 +1599,118 @@
       },
       "src/third_party/spirv-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers",
-        "rev": "f31ca173eff866369e54d35e53375fadbabd58f4",
-        "hash": "sha256-gND9ef2irqv3v79FSZcFElhiBC6jcKC4XSG6KP2mrFg="
+        "rev": "6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1",
+        "hash": "sha256-RRhhknqJz8RECVB1s9YiiPRl7vwLqda+7sx809bj+z4="
       },
       "src/third_party/spirv-tools/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools",
-        "rev": "f139c64525c7c449c83d299a9fda4e1657bf37ab",
-        "hash": "sha256-yDcOY2t8n9sUOLo03KGHN95SNfsctOfou1dJ/2R/njQ="
+        "rev": "b570f00a782a7bf4006964e8284dd8c10c4c549b",
+        "hash": "sha256-yvAQHxi+0cVf60/zUZOEbMlZmRAaiUlhx9kmqdJbNSg="
       },
       "src/third_party/vulkan-headers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Headers",
-        "rev": "49f1a381e2aec33ef32adf4a377b5a39ec016ec4",
-        "hash": "sha256-K/8X9D7B0o6+osOzScplwea+OsfM3srAtDKCgfZpcJU="
+        "rev": "88487f687f3100ebe1d3559a8a34d971ee85b977",
+        "hash": "sha256-s8K6ilOMxVjll1Xnk3MnQ3B3X99jkOGE66plnmSlsFo="
       },
       "src/third_party/vulkan-loader/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Loader",
-        "rev": "ab275e43c69f273185a72afa031c7e881b587a42",
-        "hash": "sha256-nQqF0ff9IoBWnrauMQ/9BoI3aWh5syyvzqTvH/3vTfw="
+        "rev": "f61c41f6b4c0a2fa3d2b900ab690febbf3235172",
+        "hash": "sha256-q5oeF1dBxzorZB7zmigpB6Z/NKj6bh2I7KxWJpZi3iQ="
       },
       "src/third_party/vulkan-tools/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools",
-        "rev": "39a19dccf79d28951516c3c7c9f1ee4a606fb733",
-        "hash": "sha256-TGgU9IIsuQKs7XKmnoOaD870aR8+txsRZu8nj//K+ks="
+        "rev": "1d3fbab1ff5abce9f3eb9f3e7fcf66f455ae4475",
+        "hash": "sha256-ZpHTYgcdDJoSoYNEFfj3hDWLEz4l1YwDxfPSuylIbs4="
       },
       "src/third_party/vulkan-utility-libraries/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Utility-Libraries",
-        "rev": "50af38b6cd43afb1462f9ad26b8d015382d11a3d",
-        "hash": "sha256-4i9+7BXmJHkDRzUE+gbwCNBcW2h0xDP7hcHH/DH2QZg="
+        "rev": "5a873d3b75d38ef6a0833589ce3603d63f3f6a9c",
+        "hash": "sha256-iwTlOVFMU5QaKdXEb+xJJYgCoCAkNXj3gSN/6sKcuLw="
       },
       "src/third_party/vulkan-validation-layers/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-ValidationLayers",
-        "rev": "cee14167434e805deb7010e1bbc1866a5f013d58",
-        "hash": "sha256-rCBqqcjGNjD8vIN/WSkxVLRRTxHnH+cAZTr87tuG2uU="
+        "rev": "ec186873b9c2948b7a00434d6e51940da954438e",
+        "hash": "sha256-H9ieWO7DDFuHv5h4MHBzGSK+4Jf+JtZA2uCrCyhY7bA="
       },
       "src/third_party/vulkan_memory_allocator": {
         "url": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git",
-        "rev": "cb0597213b0fcb999caa9ed08c2f88dc45eb7d50",
-        "hash": "sha256-yBCs3zfqs/60htsZAOscjcyKhVbAWE6znweuXcs1oKo="
+        "rev": "82a9d47e4f9d91f0e32d2b6acd9714fcee1933a0",
+        "hash": "sha256-cllZTX7WHoVNugE0efOfY71y8BJg+8w/MI9EDHaVswM="
       },
       "src/third_party/wayland/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland.git",
-        "rev": "736d12ac67c20c60dc406dc49bb06be878501f86",
-        "hash": "sha256-5iG0HaPXJCEo027TuyXlJQNGluTaAPlvwQDFbiYOEJQ="
+        "rev": "87cc8a8728a923fc57938faa81ba0e74f34ecdc7",
+        "hash": "sha256-dnaXYcVfc4DfNRsAEL316eSTen9tpf+nuQbActege4E="
       },
       "src/third_party/wayland-protocols/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland-protocols.git",
-        "rev": "efbc060534be948b63e1f395d69b583eebba3235",
-        "hash": "sha256-tdpEK7soY0aKSk6VD4nulH7ORubX8RfjXYmNAd/cWKY="
+        "rev": "ee78491a237eaff9389a0ccf8680521d074407d3",
+        "hash": "sha256-kYCbEbh4C4FnqJzwrI+6soYTm5qffEor1Rn2B2f1IKA="
       },
-      "src/third_party/wayland-protocols/kde": {
+      "src/third_party/wayland-protocols/kde/src": {
         "url": "https://chromium.googlesource.com/external/github.com/KDE/plasma-wayland-protocols.git",
-        "rev": "0b07950714b3a36c9b9f71fc025fc7783e82926e",
-        "hash": "sha256-Dmcp/2ms/k7NxPPmPkp0YNfM9z2Es1ZO0uX10bc7N2Y="
-      },
-      "src/third_party/wayland-protocols/gtk": {
-        "url": "https://chromium.googlesource.com/external/github.com/GNOME/gtk.git",
-        "rev": "40ebed3a03aef096addc0af09fec4ec529d882a0",
-        "hash": "sha256-75XNnLkF5Lt1LMRGT+T61k0/mLa3kkynfN+QWvZ0LiQ="
+        "rev": "c5ac4db818f4a575a6ccfe0065b73ecfaba6e93e",
+        "hash": "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw="
       },
       "src/third_party/webdriver/pylib": {
         "url": "https://chromium.googlesource.com/external/github.com/SeleniumHQ/selenium/py.git",
-        "rev": "1e954903022e9386b9acf452c24f4458dd4c4fc1",
-        "hash": "sha256-k5qx4xyO83jPtHaMh6aMigMJ3hsytFdFQOcZLmwPEYo="
+        "rev": "07c3d0845c26f6ebb13e7dbd15f80519f1f383d7",
+        "hash": "sha256-y5dM3TmXQHCdFbUh0u/r4omwgyeJwRsDUDFoBp2xZRE="
       },
       "src/third_party/webgl/src": {
         "url": "https://chromium.googlesource.com/external/khronosgroup/webgl.git",
-        "rev": "c01b768bce4a143e152c1870b6ba99ea6267d2b0",
-        "hash": "sha256-mSketnpcDtz3NnhPkXMpMpq8MWcFiSviJbK6h06fcnw="
+        "rev": "714857a28445e8f5d8d6ae1c78498578009534d8",
+        "hash": "sha256-XGWi1Xgji9JzZJPpzJzsraNvlg7+Oq5qiSSh7kNRER0="
       },
       "src/third_party/webgpu-cts/src": {
         "url": "https://chromium.googlesource.com/external/github.com/gpuweb/cts.git",
-        "rev": "eb9091d141e126fd9479a62aeceb927b73b6af47",
-        "hash": "sha256-BJuBJGsP+rEzLDREo8pARqyX/DOQS9BcZ4KWnris/EM="
+        "rev": "d116bcccd1833369fa3715a6df503c0dd9b0d7fa",
+        "hash": "sha256-wUROr9e++Pxenv6XvjYL8KJoBagmrz0KsOtLZemZpQc="
       },
       "src/third_party/webpagereplay": {
         "url": "https://chromium.googlesource.com/webpagereplay.git",
-        "rev": "50c853586c642039992d9b0215f87072a0967bd8",
-        "hash": "sha256-yR5+CafUHiJAZC7940dBboOrUPoAId8FjcxB1nwPbHw="
+        "rev": "c97b499f01fe51a4f702f8bf09abdab4a020cf5f",
+        "hash": "sha256-bnBKPOgqjkMsu1/4dCYjj06al9KTQ/3BAcTbU7Wt8QI="
       },
       "src/third_party/webrtc": {
         "url": "https://webrtc.googlesource.com/src.git",
-        "rev": "b2a90ac0037ee7187102ce2c40e5007216ca9a58",
-        "hash": "sha256-rX6NEN0RbfHPRqJqkGhypwWt/NcREvPaanL+CDxwhA8="
+        "rev": "e4a7ca72d35873b589b3b5cb85bb016c60b2534d",
+        "hash": "sha256-tisD6deHFLv5dnoTtkd73agxRlbm6X7q/4ecS/p5vJA="
       },
       "src/third_party/wuffs/src": {
         "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
-        "rev": "e3f919ccfe3ef542cfc983a82146070258fb57f8",
-        "hash": "sha256-373d2F/STcgCHEq+PO+SCHrKVOo6uO1rqqwRN5eeBCw="
+        "rev": "3bbda65fd6e7266f6cd80bc48f0c7ebce4e8f24b",
+        "hash": "sha256-fsvJf1VgSAyoGSJO+lohFM++q8hHz8l5WG3EoHDphu8="
       },
       "src/third_party/weston/src": {
         "url": "https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/weston.git",
         "rev": "b65be9e699847c975440108a42f05412cc7fddac",
         "hash": "sha256-PySen9syu0OshtlHAZw666FeSQXdnsV8nlW9RmxgapM="
       },
-      "src/third_party/xdg-utils": {
-        "url": "https://chromium.googlesource.com/chromium/deps/xdg-utils.git",
-        "rev": "cb54d9db2e535ee4ef13cc91b65a1e2741a94a44",
-        "hash": "sha256-WuQ9uDq+QD17Y20ACFGres4nbkeOiTE2y+tY1avAT5U="
-      },
       "src/third_party/xnnpack/src": {
         "url": "https://chromium.googlesource.com/external/github.com/google/XNNPACK.git",
-        "rev": "1154ae8178f0efc634cd1e8a681646dc22973255",
-        "hash": "sha256-chWb8gVyjdjJaXIbJzPLH9Bt9P7qkUNk4f0EeFePlSo="
+        "rev": "82be86388c131862c3673c177d9dbcd5d3e3844d",
+        "hash": "sha256-XSrns/b0g34BDGTX28KpII9FePEN/QCeebnKwoFLlOs="
+      },
+      "src/third_party/libei/src": {
+        "url": "https://chromium.googlesource.com/external/gitlab.freedesktop.org/libinput/libei.git",
+        "rev": "a9bf31da06f06bfce73702191c3db93aae289459",
+        "hash": "sha256-QMupuSKRJjEhHm6Jm/Jfz5+rrLgv/utSu8OrBfVX/3w="
       },
       "src/third_party/zstd/src": {
         "url": "https://chromium.googlesource.com/external/github.com/facebook/zstd.git",
-        "rev": "1168da0e567960d50cba1b58c9b0ba047ece4733",
-        "hash": "sha256-T2CwRpL/XT/OsBrRfxC8kNIm43U4qPMBju8Ug13Qebo="
+        "rev": "10da6ba6de05e29169261fa4b68eb99239f770dd",
+        "hash": "sha256-SlzDju1lHe7uRgMbdA5txa4FQQrzhjY2z5gygU6qpME="
       },
       "src/v8": {
         "url": "https://chromium.googlesource.com/v8/v8.git",
-        "rev": "0e999a528db40a3ef6fa917adf96370a18b87d70",
-        "hash": "sha256-rkSuZBdFUHJyYmqp2oN3mLjNtKjk569MocyvnICo+uw="
+        "rev": "f2f87d7723b08e31fde6cca9148937ce907309cf",
+        "hash": "sha256-LID0MMwNTEZ5x4sbROPYCZSfUKlz+aAqTnuMxDidfn8="
+      },
+      "src/agents/shared": {
+        "url": "https://chromium.googlesource.com/chromium/agents.git",
+        "rev": "ab8b2323432bca46b3d00e14187e9ddb43682fae",
+        "hash": "sha256-YO+WDdSH98TmB+zDo9xVS1DhTJwGAnJTWUyhvkKm9EE="
       }
     }
   }

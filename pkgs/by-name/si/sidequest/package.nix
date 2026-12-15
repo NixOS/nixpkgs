@@ -31,7 +31,7 @@
   libxkbcommon,
   libxshmfence,
   pango,
-  systemd,
+  systemdLibs,
   icu,
   openssl,
   zlib,
@@ -39,14 +39,14 @@
 }:
 let
   pname = "sidequest";
-  version = "0.10.42";
+  version = "1.4.2";
 
   sidequest = stdenv.mkDerivation {
     inherit pname version;
 
     src = fetchurl {
       url = "https://github.com/SideQuestVR/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
-      hash = "sha256-YZp7OAjUOXepVv5dPhh9Q2HicUKjSOGfhrWyMKy2gME=";
+      hash = "sha256-1bCvcfnqpSkYt6csOzhzuDsofXT5x/Gy+TV7S7Sn4YA=";
     };
 
     nativeBuildInputs = [
@@ -74,9 +74,7 @@ let
       mkdir -p "$out/libexec" "$out/bin"
       cp --recursive . "$out/libexec/sidequest"
       ln -s "$out/libexec/sidequest/sidequest" "$out/bin/sidequest"
-      for size in 16 24 32 48 64 128 256 512 1024; do
-        install -D --mode=0644 resources/app.asar.unpacked/build/icons/''${size}x''${size}.png $out/share/icons/hicolor/''${size}x''${size}/apps/sidequest.png
-      done
+      install -Dm644 resources/icon.png $out/share/icons/hicolor/512x512/apps/sidequest.png
 
       runHook postInstall
     '';
@@ -112,7 +110,7 @@ let
             libxkbfile
             pango
             (lib.getLib stdenv.cc.cc)
-            systemd
+            systemdLibs
           ]
         }:$out/libexec/sidequest" \
         --add-needed libGL.so.1 \
@@ -139,6 +137,10 @@ buildFHSEnv {
 
   runScript = "sidequest";
 
+  passthru = {
+    inherit (sidequest) src;
+  };
+
   meta = {
     description = "Open app store and side-loading tool for Android-based VR devices such as the Oculus Go, Oculus Quest or Moverio BT 300";
     homepage = "https://github.com/SideQuestVR/SideQuest";
@@ -150,6 +152,9 @@ buildFHSEnv {
       rvolosatovs
     ];
     platforms = [ "x86_64-linux" ];
-    mainProgram = "SideQuest";
+    mainProgram = "sidequest";
+    knownVulnerabilities = [
+      "Uses EOL Electron 41, many known CVEs."
+    ];
   };
 }

@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   yaml-cpp,
 
   # nativeBuildInputs
@@ -16,9 +15,10 @@
   pkg-config,
   swig,
   versionCheckHook,
+  nix-update-script,
 
   # buildInputs
-  boost,
+  boost192,
   cbc,
   cimg,
   clp,
@@ -29,7 +29,6 @@
   lemon-graph,
   libjpeg,
   or-tools,
-  pcre,
   python3,
   re2,
   readline,
@@ -44,23 +43,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openroad";
-  version = "26Q1";
+  version = "26Q4";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "The-OpenROAD-Project";
     repo = "OpenROAD";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-DMyoqDse9W6ahOajEINzFpgLsSKam/I1mQkRSSKepI8=";
+    hash = "sha256-6DTXTlgRysxhphUx3TyZvC5p8rZ/XkHxJriLHLD8V20=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "fix-openroad-commit-2a8b2c7.patch";
-      url = "https://github.com/The-OpenROAD-Project/OpenROAD/commit/2a8b2c7dcda87679a69df323b2ada5f3a21554ea.patch";
-      hash = "sha256-vgmVpr+vHbOd8UUUUyJ8sTKi0Y7CWYatF006WX4+zFI=";
-    })
-  ];
 
   nativeBuildInputs = [
     bison
@@ -68,20 +62,32 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
     flex
     gitMinimal
-    gtest
     libsForQt5.wrapQtAppsHook
     pkg-config
+    # Also needed as a build-time interpreter: CMake's find_package(Python)
+    # (via the vendored third-party/slang-elab) needs python3 on PATH under
+    # strictDeps, in addition to the libpython/headers pulled in via buildInputs.
+    python3
     swig
+    # tclsh is invoked directly to run etc/TclEncode.tcl at build time, in
+    # addition to the libtcl/headers pulled in via buildInputs.
+    tcl
   ];
 
   buildInputs = [
-    boost
+    # boost 1.91 + gcc16 segfaults in dbSta's Boost.JSON cell-usage report; fixed in 1.92.
+    # Drop this override once the default boost is bumped to 1.92 (see #571409).
+    boost192
     cbc
     cimg
     clp
     cudd
     eigen
+    # FlexLexer.h is needed at compile time in addition to the flex tool
+    # itself (in nativeBuildInputs) for code generation.
+    flex
     glpk
+    gtest
     lcov
     lemon-graph
     libjpeg
@@ -90,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.qtdeclarative
     libsForQt5.qtsvg
     or-tools
-    pcre
     python3
     re2
     readline
@@ -106,11 +111,32 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs etc/
+    # New in 26Q3: src/web's CMakeLists.txt invokes these scripts directly
+    # as build steps (not just at runtime) to embed web/report assets.
+    patchShebangs src/web/src/
+
+    # swig 4.5 dropped the Python 2 aliases; map them like swig 4.4 did.
+    sed -i -E \
+      -e 's/\bPyInt_(Check|FromLong)\b/PyLong_\1/g' \
+      -e 's/\bPyString_AsString\b/PyBytes_AsString/g' \
+      -e 's/\bPyString_FromString\b/PyUnicode_FromString/g' \
+      src/odb/src/swig/python/*.i
 
     # Disable CutGTests because it misses core manager implementation
     # and fails under strict Nix linking. Filed as issue #9563.
     if [ -f src/cut/test/cpp/CMakeLists.txt ]; then
       echo "" > src/cut/test/cpp/CMakeLists.txt
+    fi
+
+    # OpenROAD vendors its own slang copy (third-party/slang-elab), separate
+    # from nixpkgs' sv-lang_10 -- same fmt 12 fmt::format/fmt/core.h vs.
+    # fmt/format.h split as sv-lang_10 (see its own package.nix comment for
+    # the full explanation), same fix.
+    if [ -d third-party/slang-elab/third_party/slang ]; then
+      grep -rl '#include <fmt/core.h>' \
+        --include='*.h' --include='*.cpp' \
+        third-party/slang-elab/third_party/slang | \
+        xargs sed -i 's|#include <fmt/core.h>|#include <fmt/format.h>|'
     fi
   ''
 
@@ -133,19 +159,28 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "CMAKE_RULE_MESSAGES" false)
     (lib.cmakeFeature "TCL_HEADER" "${tcl}/include/tcl.h")
     (lib.cmakeFeature "TCL_LIBRARY" "${tcl}/lib/libtcl${stdenv.hostPlatform.extensions.sharedLibrary}")
-    (lib.cmakeFeature "BOOST_ROOT" "${boost}")
+    (lib.cmakeFeature "BOOST_ROOT" "${boost192}")
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DBOOST_STACKTRACE_GNU_SOURCE_NOT_REQUIRED -Wno-error=deprecated-declarations")
   ];
 
-  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ yosys ]}" ];
+  qtWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    "${lib.makeBinPath [ yosys ]}"
+  ];
 
   # Some tests are unstable on Darwin
   doCheck = !stdenv.hostPlatform.isDarwin;
 
   checkPhase = ''
     runHook preCheck
+    # New in 26Q4: several gui.*_headless tests start a real QApplication,
+    # which needs a Qt platform plugin even though the sandbox has no display.
+    export QT_QPA_PLATFORM=offscreen
+    export QT_PLUGIN_PATH=${libsForQt5.qtbase}/${libsForQt5.qtbase.qtPluginPrefix}
     make test
     runHook postCheck
   '';
@@ -157,15 +192,16 @@ stdenv.mkDerivation (finalAttrs: {
   doInstallCheck = true;
   versionCheckProgramArg = "-version";
 
+  passthru = {
+    updateScript = nix-update-script { };
+  };
+
   meta = {
     description = "OpenROAD's unified application implementing an RTL-to-GDS flow";
     homepage = "https://theopenroadproject.org";
     license = lib.licenses.bsd3;
     mainProgram = "openroad";
-    maintainers = with lib.maintainers; [
-      trepetti
-      hzeller
-    ];
+    maintainers = with lib.maintainers; [ hzeller ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })

@@ -10,15 +10,16 @@
   nixosTests,
   writeText,
   stdenv,
+  nix-update-script,
 }:
 let
-  version = "7.0.0";
+  version = "7.7.1";
 
   src = fetchFromGitHub {
     owner = "Athou";
     repo = "commafeed";
     tag = version;
-    hash = "sha256-hoRaegcpimIYfUv81txgXSSdwX8iCU4K5EtZMyozjFQ=";
+    hash = "sha256-MLJhGH869QJW61XiJols4AZi/obc64pklfzIeG/XC1Y=";
   };
 
   frontend = buildNpmPackage {
@@ -28,9 +29,11 @@ let
 
     sourceRoot = "${src.name}/commafeed-client";
 
-    npmDepsHash = "sha256-z6W0xyOpGbTogqZ0UgVQMNPXjwLW0ulpwLBtXvf00bQ=";
+    npmDepsHash = "sha256-WpZZwRDzIL6YCs+O/DHBbaBIOH39B1TVaWWOPann7QU=";
 
     nativeBuildInputs = [ biome ];
+
+    env.BIOME_BINARY = lib.getExe biome;
 
     installPhase = ''
       runHook preInstall
@@ -54,7 +57,7 @@ maven.buildMavenPackage {
 
   pname = "commafeed";
 
-  mvnHash = "sha256-YY/etqDtnobarg8Cj4vDv7rmzPrOqz6YCyAxjIQlzeU=";
+  mvnHash = "sha256-TVB2GmLTvKzbGDkH1kCLkjHKSf1o0jtRNtzfy8GlNNU=";
   mvnJdk = jdk25;
 
   mvnParameters = lib.escapeShellArgs [
@@ -93,14 +96,23 @@ maven.buildMavenPackage {
     runHook postInstall
   '';
 
-  passthru.tests = nixosTests.commafeed;
+  passthru = {
+    inherit frontend;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "frontend"
+      ];
+    };
+    tests = nixosTests.commafeed;
+  };
 
   meta = {
     description = "Google Reader inspired self-hosted RSS reader";
     homepage = "https://github.com/Athou/commafeed";
     license = lib.licenses.asl20;
     mainProgram = "commafeed";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ svrana ];
     broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
   };
 }

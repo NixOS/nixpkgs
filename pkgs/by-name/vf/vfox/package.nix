@@ -4,24 +4,30 @@
   fetchFromGitHub,
   writableTmpDirAsHomeHook,
   nix-update-script,
+  bashInteractive,
+  zsh,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "vfox";
-  version = "1.0.6";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "version-fox";
     repo = "vfox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pPsHR4kO4/b0VDz7y+iMwalJibjAzu6A2QwkBMTys7E=";
+    hash = "sha256-iymqWnlL0AF3k6F0sgQmkemJVBeuVG2lHjGpBB2zpKQ=";
   };
 
-  vendorHash = "sha256-494nqL6KiUk4VeKlG9YHFpgACgaYC3SR1I1EViD71Jw=";
+  vendorHash = "sha256-NjvIGzdpPVSlLkUVebB8bh1IFbyImnJ1KcAtiIxZWFQ=";
 
   __darwinAllowLocalNetworking = true;
 
-  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+  nativeCheckInputs = [
+    bashInteractive
+    writableTmpDirAsHomeHook
+    zsh
+  ];
 
   checkFlags =
     let
@@ -30,6 +36,13 @@ buildGoModule (finalAttrs: {
         "TestGetRequest"
         "TestHeadRequest"
         "TestDownloadFile"
+        # chmod with setgid/setuid bits is not permitted in the sandbox
+        "TestMigrateCrossDevicePreservesSpecialDirModeBits"
+        "TestMigrateCrossDevicePreservesOwnerAndDropsSetuidOnChownFailure"
+        "TestMigrateCreatedDestRootPreservesOwnerGroupAndMode"
+        "TestMigrateResumedCreatedDestAppliesOldRootSettingsAtFinish"
+        "TestMigrateCrossDeviceKeepsDestAndCopiedDirsOwnerOnlyWhileCopying"
+        "TestMigrateResumedCreatedDestAppliesModeAndACLAfterFailedRerun"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

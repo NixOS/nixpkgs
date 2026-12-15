@@ -5,7 +5,7 @@
   versionCheckHook,
 
   # build-system
-  setuptools,
+  setuptools_80,
 
   # dependencies
   aiohttp,
@@ -15,6 +15,8 @@
   execnet,
   httpx,
   itsdangerous,
+  lazy,
+  legacy-cgi,
   packaging,
   packaging-legacy,
   passlib,
@@ -23,6 +25,7 @@
   py,
   pyramid,
   repoze-lru,
+  ruamel-yaml,
   strictyaml,
   waitress,
 
@@ -35,21 +38,21 @@
 
   # passthru
   devpi-server,
-  gitUpdater,
   nixosTests,
+  nix-update-script,
   testers,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "devpi-server";
-  version = "6.19.2";
+  version = "6.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "devpi";
     repo = "devpi";
     tag = "server-${finalAttrs.version}";
-    hash = "sha256-rAku3oHcmzFNA/MP/64382gCTgqopwjjy4S4HTEFZiY=";
+    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
   };
 
   postPatch = ''
@@ -57,11 +60,9 @@ buildPythonPackage (finalAttrs: {
       --replace-fail '"setuptools_changelog_shortener",' ""
   '';
 
-  sourceRoot = "${finalAttrs.src.name}/server";
+  pythonRelaxDeps = [ "cryptography" ];
 
-  build-system = [
-    setuptools
-  ];
+  sourceRoot = "${finalAttrs.src.name}/server";
 
   dependencies = [
     aiohttp
@@ -71,6 +72,8 @@ buildPythonPackage (finalAttrs: {
     execnet
     httpx
     itsdangerous
+    lazy
+    legacy-cgi
     packaging
     packaging-legacy
     passlib
@@ -79,7 +82,8 @@ buildPythonPackage (finalAttrs: {
     py
     pyramid
     repoze-lru
-    setuptools
+    ruamel-yaml
+    setuptools_80
     strictyaml
     waitress
   ]
@@ -96,48 +100,43 @@ buildPythonPackage (finalAttrs: {
   ];
 
   # root_passwd_hash tries to write to store
-  # TestMirrorIndexThings tries to write to /var through ngnix
+  # TestMirrorIndexThings tries to write to /var through nginx
   # nginx tests try to write to /var
   preCheck = ''
     export PATH=$PATH:$out/bin
     export HOME=$TMPDIR
   '';
+
   pytestFlags = [
     "-rfsxX"
   ];
+
   enabledTestPaths = [
     "./test_devpi_server"
-  ];
-  disabledTestPaths = [
-    "test_devpi_server/test_nginx_replica.py"
-    "test_devpi_server/test_streaming_nginx.py"
-    "test_devpi_server/test_streaming_replica_nginx.py"
-  ];
-  disabledTests = [
-    "test_fetch_later_deleted" # incompatible with newer pytest
   ];
 
   __darwinAllowLocalNetworking = true;
 
-  pythonImportsCheck = [
-    "devpi_server"
-  ];
+  pythonImportsCheck = [ "devpi_server" ];
 
-  passthru.tests = {
-    devpi-server = nixosTests.devpi-server;
-    version = testers.testVersion {
-      package = devpi-server;
+  passthru = {
+    skipBulkUpdate = true;
+    tests = {
+      devpi-server = nixosTests.devpi-server;
+      version = testers.testVersion {
+        package = devpi-server;
+      };
     };
-  };
-
-  # devpi uses a monorepo for server, common, client and web
-  passthru.updateScript = gitUpdater {
-    rev-prefix = "server-";
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "server-[0-9.]+"
+      ];
+    };
   };
 
   meta = {
     homepage = "http://doc.devpi.net";
-    description = "Github-style pypi index server and packaging meta tool";
     changelog = "https://github.com/devpi/devpi/blob/${finalAttrs.src.tag}/server/CHANGELOG";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [

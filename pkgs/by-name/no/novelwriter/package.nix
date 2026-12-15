@@ -4,10 +4,11 @@
   python3,
   fetchFromGitHub,
   qt6,
+  wrapGAppsHook3,
   nix-update-script,
 }:
 let
-  version = "2.8.2";
+  version = "26.2.3";
 in
 python3.pkgs.buildPythonApplication {
   pname = "novelwriter";
@@ -15,14 +16,19 @@ python3.pkgs.buildPythonApplication {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "vkbo";
+    owner = "saga-soft";
     repo = "novelWriter";
     tag = "v${version}";
-    hash = "sha256-VCl0dHnMlmkyGFeLPACi2ZC66ebrDraw+JABNomWP4k=";
+    hash = "sha256-cAhqOTlwdhZpBHDxguKzdgvDjLKVIxIGGb1BOymWW5g=";
   };
 
-  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-  buildInputs = [ qt6.qtbase ];
+  nativeBuildInputs = [
+    qt6.wrapQtAppsHook
+    wrapGAppsHook3 # Required for file chooser schema
+  ];
+  buildInputs = [
+    qt6.qtbase
+  ];
 
   build-system = with python3.pkgs; [ setuptools ];
   dependencies = with python3.pkgs; [
@@ -41,9 +47,11 @@ python3.pkgs.buildPythonApplication {
   '';
 
   dontWrapQtApps = true;
+  dontWrapGApps = true;
 
-  postFixup = ''
-    wrapQtApp $out/bin/novelwriter
+  preFixup = ''
+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
   '';
 
   passthru.updateScript = nix-update-script {
@@ -57,8 +65,8 @@ python3.pkgs.buildPythonApplication {
   meta = {
     description = "Open source plain text editor designed for writing novels";
     homepage = "https://novelwriter.io";
-    changelog = "https://github.com/vkbo/novelWriter/blob/main/CHANGELOG.md";
-    license = with lib.licenses; [ gpl3Only ];
+    changelog = "https://github.com/saga-soft/novelWriter/blob/main/CHANGELOG.md";
+    license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ pluiedev ];
     mainProgram = "novelwriter";
 

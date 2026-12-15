@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "bento";
-  version = "1.16.1";
+  version = "1.23.0";
 
   src = fetchFromGitHub {
     owner = "warpstreamlabs";
     repo = "bento";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iAPl23vj578hFgdVROED+owdBI9gJx6cnatpVeUSJgM=";
+    hash = "sha256-DA80TwFY9y5qwKaGOewa/qRxh1/MuclHsyyjqNmPn1w=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-k98FIhsG4MeBNkcUYxZayRJHlJmY3giyCK5Gj7FMN5s=";
+  vendorHash = "sha256-o8/sv8zpF6Ohbhe/+LUcbXlB8T1lx5zmjaTsiGuPcBM=";
 
   subPackages = [
     "cmd/bento"

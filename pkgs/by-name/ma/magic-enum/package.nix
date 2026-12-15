@@ -7,13 +7,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "magic-enum";
-  version = "0.9.7";
+  version = "0.10.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Neargye";
     repo = "magic_enum";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-P6fl/dcGOSE1lTJwZlimbvsTPelHwdQdZr18H4Zji20=";
+    hash = "sha256-z4SqLGczKtSIEnppPgl1uIoZbt/brmZ4dNIXDt09F0g=";
   };
 
   nativeBuildInputs = [ cmake ];

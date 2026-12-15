@@ -3,43 +3,38 @@
   buildPythonPackage,
   fetchFromGitHub,
   poetry-core,
-  httpx,
+  httpx2,
   pydicom,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pyorthanc";
-  version = "1.22.1";
-
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gacou54";
     repo = "pyorthanc";
-    tag = "v${version}";
-    hash = "sha256-vdrLWDDEMEh7hg+M4FdxiaCC3IJfvuh8fgq+aLPfVJc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Know1ciqeqqVatIik5Sv0t1l3PaWQo6Irl0IMm5+gzc=";
   };
 
   build-system = [ poetry-core ];
 
-  pythonRelaxDeps = [
-    "pydicom"
-  ];
-
   dependencies = [
-    httpx
+    httpx2
     pydicom
   ];
 
-  doCheck = false; # requires orthanc server (not in Nixpkgs)
+  doCheck = false; # requires running Orthanc server (available as a NixOS module)
 
   pythonImportsCheck = [ "pyorthanc" ];
 
   meta = {
     description = "Python library that wraps the Orthanc REST API";
     homepage = "https://github.com/gacou54/pyorthanc";
-    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/${src.tag}";
+    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ bcdarwin ];
   };
-}
+})

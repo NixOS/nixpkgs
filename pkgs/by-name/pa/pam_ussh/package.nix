@@ -56,6 +56,8 @@ buildGoModule {
 
   passthru.tests = { inherit (nixosTests) pam-ussh; };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/uber/pam-ussh";
     description = "PAM module to authenticate using SSH certificates";

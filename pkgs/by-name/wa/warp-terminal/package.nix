@@ -4,7 +4,7 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  undmg,
+  _7zz,
   zstd,
   alsa-lib,
   curl,
@@ -74,17 +74,31 @@ let
     ]
     ++ lib.optionals waylandSupport [ wayland ];
 
+    # Warp cannot update itself inside the Nix store. Pinning every release
+    # channel to the packaged version hides the "unable to perform the update" banner.
+    channelVersions =
+      let
+        packaged.version = "v${finalAttrs.version}";
+      in
+      builtins.toJSON {
+        stable = packaged;
+        preview = packaged;
+        dev = packaged;
+      };
+
     installPhase = ''
       runHook preInstall
 
       mkdir $out
       cp -r opt usr/* $out
 
-    ''
-    + lib.optionalString waylandSupport ''
-      wrapProgram $out/bin/warp-terminal --set WARP_ENABLE_WAYLAND 1
-    ''
-    + ''
+      mkdir -p $out/share/warp-terminal
+      echo "$channelVersions" > $out/share/warp-terminal/channel_versions.json
+
+      wrapProgram $out/bin/warp-terminal \
+        --set-default WARP_CHANNEL_VERSIONS_PATH $out/share/warp-terminal/channel_versions.json \
+        ${lib.optionalString waylandSupport "--set WARP_ENABLE_WAYLAND 1"}
+
       runHook postInstall
     '';
 
@@ -107,7 +121,13 @@ let
 
     sourceRoot = ".";
 
-    nativeBuildInputs = [ undmg ];
+    # Warp.dmg is APFS formatted, which is unsupported by undmg
+    nativeBuildInputs = [ _7zz ];
+
+    # Warp.app ships signed and notarized. Rewriting the shebang of
+    # Contents/Resources/bin/oz breaks the code signature seal, so macOS
+    # refuses to launch the app. /bin/bash always exists on darwin anyway.
+    dontPatchShebangs = true;
 
     installPhase = ''
       runHook preInstall
@@ -122,11 +142,13 @@ let
   meta = {
     description = "Rust-based terminal";
     homepage = "https://www.warp.dev";
-    license = lib.licenses.unfree;
+    license = with lib.licenses; [
+      mit
+      agpl3Only
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [
-      imadnyc
-      FlameFlag
+      _4evy
       johnrtitor
       logger
     ];

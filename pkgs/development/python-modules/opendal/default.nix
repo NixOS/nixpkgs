@@ -1,7 +1,9 @@
 {
   lib,
+  aws-lc,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
+  pkg-config,
   rustPlatform,
 
   # tests
@@ -9,26 +11,26 @@
   pytestCheckHook,
   python-dotenv,
 }:
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "opendal";
-  version = "0.46.0";
+  version = "0.47.12";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "apache";
-    repo = "opendal";
-    tag = "v${version}";
-    hash = "sha256-OQGpz6o4R0Yp+1vAgFtik/l7wvHwJNcB1BhZLk+BFPg=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-VD+lhXhYASu7V8C6hzQgnUo+UxWZypdu4j3GCSDfzZU=";
   };
 
-  sourceRoot = "${src.name}/bindings/python";
+  cargoRoot = "bindings/python";
 
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-Lg6drXQLgmVKODmnK2FPaXLCoHtySx3ayfYhl8pEU38=";
   };
 
   env = {
@@ -40,7 +42,15 @@ buildPythonPackage rec {
     rustPlatform.maturinBuildHook
   ];
 
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ aws-lc ];
+
   pythonImportsCheck = [ "opendal" ];
+
+  preCheck = ''
+    cd bindings/python
+  '';
 
   nativeCheckInputs = [
     pytest-asyncio
@@ -54,4 +64,4 @@ buildPythonPackage rec {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };
-}
+})

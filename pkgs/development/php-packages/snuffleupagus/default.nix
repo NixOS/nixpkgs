@@ -8,15 +8,15 @@
   pcre2,
 }:
 
-buildPecl rec {
+buildPecl (finalAttrs: {
   pname = "snuffleupagus";
-  version = "0.13.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "jvoisin";
     repo = "snuffleupagus";
-    rev = "v${version}";
-    hash = "sha256-14Hci2/f1kSV/lCAlFTNrv/WLJxeh+Wyf0QF0+xoedc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-zliGhlbqIUBMf/ZDzDciXybOQdLC7a3e2ZzGsShYtO4=";
   };
 
   buildInputs = [
@@ -28,7 +28,7 @@ buildPecl rec {
 
   internalDeps = with php.extensions; [ session ];
 
-  sourceRoot = "${src.name}/src";
+  sourceRoot = "${finalAttrs.src.name}/src";
 
   configureFlags = [ "--enable-snuffleupagus" ];
 
@@ -43,4 +43,4 @@ buildPecl rec {
     maintainers = [ lib.maintainers.zupo ];
     teams = [ lib.teams.php ];
   };
-}
+})

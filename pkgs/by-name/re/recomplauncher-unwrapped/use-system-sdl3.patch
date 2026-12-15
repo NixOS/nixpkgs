@@ -1,0 +1,54 @@
+diff --git a/src-tauri/Cargo.lock b/src-tauri/Cargo.lock
+index 7ed81d7..10d8add 100644
+--- a/src-tauri/Cargo.lock
++++ b/src-tauri/Cargo.lock
+@@ -4992,12 +4992,6 @@ dependencies = [
+  "windows-sys 0.52.0",
+ ]
+ 
+-[[package]]
+-name = "rpkg-config"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a2d2f3481209a6b42eec2fbb49063fb4e8d35b57023401495d4fe0f85c817f0"
+-
+ [[package]]
+ name = "rust-ini"
+ version = "0.21.3"
+@@ -5176,22 +5170,13 @@ version = "1.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+ 
+-[[package]]
+-name = "sdl3-src"
+-version = "3.4.18"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "400d0fb006a4485fde477cfc56a250c99d7bfb183fefd145c15fe7607db7fc49"
+-
+ [[package]]
+ name = "sdl3-sys"
+ version = "0.7.2+SDL-3.4.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "82b6a7f3cad40c5b318b3539bb4624389f4a03504cd5f4c65030787b962505ac"
+ dependencies = [
+- "cc",
+- "cmake",
+- "rpkg-config",
+- "sdl3-src",
++ "pkg-config",
+ ]
+ 
+ [[package]]
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index 3baf56e..84015b8 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -75,7 +75,7 @@ discord-rich-presence = "1"
+ arboard = { version = "3", default-features = false, features = ["image-data"] }
+ # Controllers. SDL 3 is built from source and linked in, with only its joystick and HIDAPI parts:
+ # no SDL library to ship, and nothing needed on the player's system.
+-sdl3-sys = { version = "=0.7.2", default-features = false, features = ["build-from-source-static", "no-default-subsystems", "sdl-joystick", "sdl-hidapi", "sdl-unix-console-build"] }
++sdl3-sys = { version = "=0.7.2", default-features = false, features = ["use-pkg-config"] }
+ 
+ [dev-dependencies]
+ # DwarFS AppImages for appimage.rs's tests (never part of the launcher itself).

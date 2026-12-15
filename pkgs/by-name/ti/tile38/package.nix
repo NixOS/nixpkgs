@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tile38";
-  version = "1.37.0";
+  version = "1.39.0";
 
   src = fetchFromGitHub {
     owner = "tidwall";
     repo = "tile38";
     tag = finalAttrs.version;
-    hash = "sha256-5dnLeXqEo89m2LFAbDw/NelSJpxGFYWQlIcw8PY2/RA=";
+    hash = "sha256-DdhaepmlMbPMgXHrkd+dGxp7jLv27xqy1PnU1EeucTo=";
   };
 
-  vendorHash = "sha256-mi4Cz3nb/5qbC9sp2o5FptBDh2AdxTOk3hWBpVr9K3s=";
+  vendorHash = "sha256-KRfRWkoIJQR8bgHCbmTgkTs+TpPNVG4Ea6QZ9kqbLzA=";
 
   subPackages = [
     "cmd/tile38-cli"

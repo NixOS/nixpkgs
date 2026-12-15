@@ -3,12 +3,13 @@
   stdenv,
   fetchurl,
   cmake,
-  extra-cmake-modules,
+  kdePackages,
   exiv2,
   graphicsmagick,
   libarchive,
   libraw,
   mpv,
+  openslide,
   pugixml,
   qt6,
   qt6Packages,
@@ -17,16 +18,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "photoqt";
-  version = "5.2";
+  version = "5.5";
 
   src = fetchurl {
     url = "https://photoqt.org/downloads/source/photoqt-${finalAttrs.version}.tar.gz";
-    hash = "sha256-ufgDXKN7LY8Uy0uwL+QKvjH3O/F1EIAx2MPYYS1/els=";
+    hash = "sha256-rbwu7T8GjfsiWSndCrV335XtNKz9ZbkQ+VHREf1HG98=";
   };
 
   nativeBuildInputs = [
     cmake
-    extra-cmake-modules
+    kdePackages.extra-cmake-modules
     qt6.qttools
     qt6.wrapQtAppsHook
   ];
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     graphicsmagick
     libarchive
     libraw
+    openslide
     pugixml
     qt6.qtbase
     qt6.qtcharts
@@ -76,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "photoqt";
     maintainers = with lib.maintainers; [ wegank ];
     platforms = lib.platforms.unix;
+    # cplusplus/singletons/scripts/pqc_scriptsimages.cpp:1740:19: error: no matching function for call to 'setxattr'
+    badPlatforms = lib.platforms.darwin;
   };
 })

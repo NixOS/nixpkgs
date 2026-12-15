@@ -27,6 +27,14 @@ stdenv.mkDerivation {
     (lib.enableFeature stdenv.hostPlatform.isAarch64 "libarm64")
   ];
 
+  # For some reason, stripping the archives breaks MinGW for ARM64EC, causing LLD to crash when linking them.
+  dontStrip = stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isEC;
+
+  # MinGW has no pthreads of its own; threading goes through the Win32 API
+  # declared by these headers. See `threadModel` in
+  # pkgs/development/compilers/gcc/ng/common/libgcc/default.nix.
+  passthru.threadModel = "win32";
+
   enableParallelBuilding = true;
 
   nativeBuildInputs = [ autoreconfHook ];

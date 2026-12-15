@@ -8,23 +8,27 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kdiskmark";
-  version = "3.2.0";
+  version = "3.3.0";
 
   src = fetchFromGitHub {
     owner = "jonmagon";
     repo = "kdiskmark";
     rev = finalAttrs.version;
-    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
+    hash = "sha256-cdKkOe5BbzF8K+buwctsSMlw4ko0DrNHZ2HwJA9Det4=";
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = with kdePackages; [
     cmake
-    extra-cmake-modules
     wrapQtAppsHook
   ];
 
   buildInputs = with kdePackages; [
+    # find_package(ECM) only searches host inputs under strictDeps
+    extra-cmake-modules
     qtbase
     qttools
     polkit-qt-1

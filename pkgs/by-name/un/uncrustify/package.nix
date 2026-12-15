@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uncrustify";
-  version = "0.82.0";
+  version = "0.84.0";
 
   src = fetchFromGitHub {
     owner = "uncrustify";
     repo = "uncrustify";
     rev = "uncrustify-${finalAttrs.version}";
-    sha256 = "sha256-sBIjBN3tP/gwTWHDLwonEIfk3OduqQtixn4sn28V7pI=";
+    sha256 = "sha256-5GWtlxllqKcLBLVajOX0y/tQK/7/6dnPvwcdqljr83Q=";
   };
 
   nativeBuildInputs = [

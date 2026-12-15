@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  python312Packages,
+  python3Packages,
   fetchFromGitHub,
   fetchpatch,
   replaceVars,
@@ -12,9 +12,6 @@
 }:
 
 let
-  # dont support python 3.13 (Aider-AI/aider#3037)
-  python3Packages = python312Packages;
-
   aider-nltk-data = python3Packages.nltk.dataDir (d: [
     d.punkt-tab
     d.stopwords
@@ -37,6 +34,9 @@ let
 
     pythonRemoveDeps = [
       "importlib-resources"
+      "tree-sitter-c-sharp"
+      "tree-sitter-embedded-template"
+      "tree-sitter-yaml"
     ];
 
     build-system = with python3Packages; [ setuptools-scm ];
@@ -112,6 +112,7 @@ let
       requests
       rich
       rpds-py
+      rsa
       scipy
       shtab
       smmap
@@ -172,6 +173,17 @@ let
         url = "https://github.com/Aider-AI/aider/commit/38716cc5a2621499c50454aa77ee379aa2b0c590.patch";
         hash = "sha256-uDIUHbauAmzCfaqx6aswnkUHcmgJi4X2OdMPyn4NeYU=";
       })
+
+      # Map newer litellm exceptions so test_litellm_exceptions (_load(strict=True)) passes;
+      # upstream tracks a non-strict fallback in https://github.com/Aider-AI/aider/pull/5945
+      ./add-litellm-exceptions.patch
+
+      # https://github.com/Aider-AI/aider/pull/5957
+      (fetchpatch {
+        name = "CVE-2026-138386.patch";
+        url = "https://github.com/Aider-AI/aider/commit/c46d68f03f46e910eca71ba8d52a38a6a722fdb7.patch";
+        hash = "sha256-jZZTb3XKn1rtEtDyPG6VYeQPbz0DL9geRTvAvcTFVhY=";
+      })
     ];
 
     disabledTestPaths = [
@@ -185,6 +197,11 @@ let
       # Tests require network
       "test_urls"
       "test_get_commit_message_with_custom_prompt"
+
+      # Tests require network access to fetch model information from GitHub
+      "test_cmd_read_only_with_image_file"
+      "test_cmd_tokens_output"
+      "test_max_context_tokens"
       # FileNotFoundError
       "test_get_commit_message"
       # Expected 'launch_gui' to have been called once

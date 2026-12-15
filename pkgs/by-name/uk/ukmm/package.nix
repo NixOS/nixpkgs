@@ -6,9 +6,11 @@
   cmake,
   pkg-config,
   wrapGAppsHook3,
+  aws-lc,
   libglvnd,
   libxkbcommon,
   openssl,
+  zstd,
   makeDesktopItem,
   copyDesktopItems,
   nix-update-script,
@@ -16,28 +18,36 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ukmm";
-  version = "0.15.0";
+  version = "0.17.3";
 
   src = fetchFromGitHub {
     owner = "NiceneNerd";
     repo = "ukmm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NZN+T2N+N+oxrjBRvVbRWbB2KY5im9SN7gPHzfvovl8=";
+    hash = "sha256-6oScJDuxEfYNfrWL2kakTs3wKNju8mcGb7SozR9berc=";
   };
 
-  cargoHash = "sha256-eDYCF+bYh0T/SSrQKjCqZvSd28CSxvGkpHgmBCHLoig=";
+  cargoPatches = [
+    # Update zstd-safe to fix the build with zstd 1.6, remove with the next release
+    ./zstd-1.6.patch
+  ];
+
+  cargoHash = "sha256-6gecf7fbA2L5VN3TfRY7YmEA6mdZX4RSAVb3VU6bvyc=";
 
   nativeBuildInputs = [
     cmake
     pkg-config
+    rustPlatform.bindgenHook
     wrapGAppsHook3
     copyDesktopItems
   ];
 
   buildInputs = [
+    aws-lc
     libglvnd
     libxkbcommon
     openssl
+    zstd
   ];
 
   # Force linking to libEGL, which is always dlopen()ed, and to
@@ -51,6 +61,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "-lxkbcommon"
     "--pop-state"
   ];
+
+  # Force zarchive to dynamically link zstd
+  postPatch = ''
+    substituteInPlace ../ukmm-*-vendor/*/zarchive-*/build.rs \
+      --replace-fail cargo:rustc-link-lib=static=zstd cargo:rustc-link-lib=zstd
+  '';
 
   cargoTestFlags = [
     "--all"

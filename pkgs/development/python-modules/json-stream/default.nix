@@ -11,16 +11,16 @@
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "json-stream";
-  version = "2.4.1";
+  version = "2.5.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "daggaz";
     repo = "json-stream";
-    tag = "v${version}";
-    hash = "sha256-oZYVRgDSl15/UJmhTAoLk3UoVimQeLGNOjNXLH6GTtY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-UC9+F+AeAKxY8hN+b0LvXETy9uNjBs+4GA7xGXeD+wU=";
   };
 
   build-system = [ setuptools ];
@@ -44,4 +44,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

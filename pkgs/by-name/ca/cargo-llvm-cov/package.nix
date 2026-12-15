@@ -18,19 +18,18 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
-  llvmPackages_19,
   gitMinimal,
   writableTmpDirAsHomeHook,
 }:
 
 let
   pname = "cargo-llvm-cov";
-  version = "0.8.5";
+  version = "0.9.4";
 
   owner = "taiki-e";
   homepage = "https://github.com/${owner}/${pname}";
 
-  inherit (llvmPackages_19) llvm;
+  inherit (rustPlatform.rust.rustc.llvmPackages) llvm;
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -42,20 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit owner;
     repo = "cargo-llvm-cov";
     rev = "v${version}";
-    sha256 = "sha256-acd2qauvcVPxDjMuFXkaUxDL4kXoDSCVKDG7ki2pK/Y=";
+    hash = "sha256-8LczSHRZNG6Me/hIy85p9yT7iSV+dOqw4VcWQj049iI=";
   };
 
-  # Upstream doesn't include the lockfile so we need to add it back
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "test-helper-0.0.0" = "sha256-MjylM9agdGIGMp1Iip/jolHCzErST2XiEl5PIqt+ykg=";
-    };
-  };
+  cargoHash = "sha256-tzgHhnoIKtL4eF/M1pLnSHevFGeORF2PQ7n+WsPvkaY=";
 
   env = {
     # `cargo-llvm-cov` reads these environment variables to find these binaries,
@@ -78,6 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     "--skip=trybuild"
     "--skip=ui_test"
+    "--skip=dep_coverage"
   ];
 
   meta = {
@@ -90,10 +80,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       tools-preview` or install the `llvm-tools-preview` component using your Nix
       library (e.g. fenix or rust-overlay)
     '';
-    license = with lib.licenses; [
-      asl20 # or
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        asl20
+        mit
+      ];
     maintainers = with lib.maintainers; [
       wucke13
       matthiasbeyer

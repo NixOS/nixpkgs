@@ -10,23 +10,25 @@
   wrapGAppsNoGuiHook,
 
   glib,
-  gtk2,
+  gtk3,
   dbus-glib,
-  libappindicator-gtk2,
+  libayatana-appindicator,
   libnotify,
   python3,
   runtimeShell,
+
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "osdlyrics";
-  version = "0.5.15";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "osdlyrics";
     repo = "osdlyrics";
-    rev = finalAttrs.version;
-    hash = "sha256-4jEF1LdMwaLNF6zvzAuGW8Iu4dzhrFLutX69LwSjTAI=";
+    tag = finalAttrs.version;
+    hash = "sha256-POQMCNjVIG4iuOKPteIp0pPmT6MMLyQifoXyn3dav68=";
   };
 
   nativeBuildInputs = [
@@ -39,9 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
-    gtk2
+    gtk3
     dbus-glib
-    libappindicator-gtk2
+    libayatana-appindicator
     libnotify
     python3.pkgs.wrapPython
     (python3.withPackages (
@@ -85,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
         --prefix PYTHONPATH : "$out/${python3.sitePackages}"
     done
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Standalone lyrics fetcher/displayer";

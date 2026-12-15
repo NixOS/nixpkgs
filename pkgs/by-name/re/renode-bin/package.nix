@@ -11,8 +11,18 @@
   python3Packages,
   dotnetCorePackages,
   gtk-sharp-3_0,
+  gtk3,
   gtk3-x11,
   dconf,
+  cairo,
+  gdk-pixbuf,
+  glib,
+  libpng,
+  libx11,
+  libxcb,
+  libxrandr,
+  webkitgtk_4_1,
+  libayatana-appindicator,
 }:
 
 let
@@ -20,6 +30,7 @@ let
     with python3Packages;
     makePythonPath [
       construct
+      docutils
       psutil
       pyyaml
       requests
@@ -31,11 +42,13 @@ let
       # from tools/execution_tracer/requirements.txt
       pyelftools
 
-      (robotframework.overrideDerivation (oldAttrs: {
+      # tests/requirements.txt pins robotframework==6.1
+      (robotframework.overridePythonAttrs (oldAttrs: rec {
+        version = "6.1";
         src = fetchFromGitHub {
           owner = "robotframework";
           repo = "robotframework";
-          rev = "v6.1";
+          tag = "v${version}";
           hash = "sha256-l1VupBKi52UWqJMisT2CVnXph3fGxB63mBVvYdM1NWE=";
         };
         patches = (oldAttrs.patches or [ ]) ++ [
@@ -45,23 +58,51 @@ let
             url = "https://github.com/robotframework/robotframework/commit/921e352556dc8538b72de1e693e2a244d420a26d.patch";
             hash = "sha256-aSaror26x4kVkLVetPEbrJG4H1zstHsNWqmwqOys3zo=";
           })
+          # typing.Union is types.UnionType since Python 3.14
+          ./robotframework-python3.14-type-name.patch
+          ./robotframework-isatty-detached-buffer.patch
         ];
       }))
     ];
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renode";
-  version = "1.16.1";
+  version = "1.17.1";
 
   src = fetchurl {
-    url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
-    hash = "sha256-YmKcqjMe1L1Ot6vhPuLkg0+8qnDeSS2zll+vpO3FaU8=";
+    url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux.tar.gz";
+    hash = "sha256-1H2y296o8cR81qK2z+CMGZOdVCn62aeTnocoA4eGe74=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
   ];
+
+  buildInputs = [
+    # bin/platform-lib/linux-x64/librenode.so
+    (lib.getLib stdenv.cc.cc)
+
+    # bin/platform-lib/linux-x64/renode-ui
+    cairo
+    gdk-pixbuf
+    glib
+    gtk3
+    libpng
+    libx11
+    libxcb
+    libxrandr
+  ];
+
+  # renode-ui dlopen()s these at runtime
+  runtimeDependencies = [
+    webkitgtk_4_1
+    libayatana-appindicator
+  ];
+
+  # renode-ui is a Neutralinojs app with its resources embedded in an ELF note;
+  # stripping it corrupts the binary and it can no longer load them
+  stripExclude = [ "renode-ui" ];
 
   propagatedBuildInputs = [
     gtk-sharp-3_0
@@ -78,13 +119,13 @@ stdenv.mkDerivation (finalAttrs: {
     mv .renode-root $out/libexec/renode
 
     makeWrapper "$out/libexec/renode/renode" "$out/bin/renode" \
-      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
+      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_10_0 ]}" \
       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
       --prefix PYTHONPATH : "${pythonLibs}" \
       --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
     makeWrapper "$out/libexec/renode/renode-test" "$out/bin/renode-test" \
-      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
+      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_10_0 ]}" \
       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
       --prefix PYTHONPATH : "${pythonLibs}" \

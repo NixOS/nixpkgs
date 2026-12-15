@@ -1,0 +1,13 @@
+diff --git a/makefile b/makefile2
+index f103f4f..f554364 100644
+--- a/makefile
++++ b/makefile2
+@@ -2,7 +2,7 @@
+ #@ For example "$ make -f pam_xdg.makefile DESTDIR=.x CC=clang".
+ 
+ PREFIX =
+-MANPREFIX = $(PREFIX)/usr
++MANPREFIX = $(PREFIX)
+ DESTDIR =
+ LIBDIR = $(DESTDIR)$(PREFIX)/lib/security
+ MANDIR = $(DESTDIR)$(MANPREFIX)/share/man/man8

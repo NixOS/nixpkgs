@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-sort-derives";
-  version = "0.12.0";
+  version = "0.16.0";
 
   src = fetchFromGitHub {
     owner = "lusingander";
     repo = "cargo-sort-derives";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-91sfRTMcI2/MyTrv+uJmhqfL4KUAc6//yzRR9FxvPHo=";
+    hash = "sha256-nZF9zkXys8FJbp+n8peRKr2LACCmMIl5V8PQa97x5NU=";
   };
 
-  cargoHash = "sha256-kQTAYBb/xhrfO3PSJvnZrZKr6B3fgtlElf1mNCSf7eg=";
+  cargoHash = "sha256-9edmeNul8QFEMCeT8haz45E0wtknRqTIqxARwn3ZboE=";
 
   meta = {
     description = "Cargo subcommand to sort derive attributes";

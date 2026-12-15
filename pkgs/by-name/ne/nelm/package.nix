@@ -4,36 +4,39 @@
   fetchFromGitHub,
   installShellFiles,
   lib,
+  nix-update-script,
   stdenv,
   versionCheckHook,
 }:
 buildGoModule (finalAttrs: {
   pname = "nelm";
-  version = "1.21.0";
+  version = "2.4.0";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "werf";
     repo = "nelm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zlZ2muIEL/azEwdFMxXDO2XPpunYt42Vv1JYOmlN1k4=";
+    hash = "sha256-9DaIhWiDoVhi2w8ZPR+ANyi7tSLF5pWfrxVfPH+Sfoo=";
   };
 
-  vendorHash = "sha256-7gb962ejpgy9fLL+JVA8i6NLeltfIqtZvxwtnigTGvI=";
+  vendorHash = "sha256-xB98/dV2ijj15ZOxTf65tR036ilRIAaLju9SFbX4bLc=";
 
   subPackages = [ "cmd/nelm" ];
 
   ldflags = [
     "-s"
     "-w"
-    "-X github.com/werf/nelm/pkg/common.Version=${finalAttrs.version}"
+    "-X github.com/werf/nelm/v2/pkg/common.Brand=Nelm"
+    "-X github.com/werf/nelm/v2/pkg/common.Version=${finalAttrs.version}"
   ];
 
   nativeBuildInputs = [ installShellFiles ];
 
-  preCheck = ''
-    # Test all packages.
-    unset subPackages
-  '';
+  # Tests are currently broken upstream because they were neglected after some
+  # sort of a refactor. This is not a packaging problem.
+  doCheck = false;
 
   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
     let
@@ -51,6 +54,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Kubernetes deployment tool, alternative to Helm 3";

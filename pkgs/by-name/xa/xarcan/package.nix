@@ -14,8 +14,6 @@
   libxdmcp,
   libxfont_2,
   libdrm,
-  libgcrypt,
-  libmd,
   libselinux,
   libtirpc,
   libxcb,
@@ -24,12 +22,11 @@
   libgbm,
   mesa-gl-headers,
   meson,
-  nettle,
   ninja,
   openssl,
   pixman,
   pkg-config,
-  systemd,
+  systemdLibs,
   libxcb-util,
   libxcb-wm,
   libxcb-image,
@@ -70,8 +67,6 @@ stdenv.mkDerivation (finalPackages: rec {
     libxdmcp
     libxfont_2
     libdrm
-    libgcrypt
-    libmd
     libselinux
     libtirpc
     libxcb
@@ -79,10 +74,9 @@ stdenv.mkDerivation (finalPackages: rec {
     libxshmfence
     libgbm
     mesa-gl-headers
-    nettle
     openssl
     pixman
-    systemd
+    systemdLibs
     libxcb-util
     libxcb-wm
     libxcb-image
@@ -111,6 +105,10 @@ stdenv.mkDerivation (finalPackages: rec {
     "--with-xkb-path=${xkeyboard_config}/share/X11/xkb"
   ];
 
+  mesonFlags = [
+    (lib.mesonOption "sha1" "libcrypto") # use openssl for sha1
+  ];
+
   passthru.updateScript = unstableGitUpdater { };
 
   meta = {
@@ -122,7 +120,7 @@ stdenv.mkDerivation (finalPackages: rec {
       arcan-shmif to map Xlib/Xcb/X clients to a running arcan instance. It
       allows running an X session as a window under Arcan.
     '';
-    license = with lib.licenses; [ mit ];
+    license = lib.licenses.mit;
     maintainers = [ ];
     platforms = lib.platforms.unix;
   };

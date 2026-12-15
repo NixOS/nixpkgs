@@ -5,7 +5,6 @@
       lib.types.enum [
         "modern"
         "intermediate"
-        "old"
       ]
     );
     default = null;
@@ -28,10 +27,6 @@
       : General-purpose servers with a variety of clients, recommended for
         almost all systems
 
-      old
-      : Compatible with a number of very old clients, & should be used only as
-        a last resort
-
       The default for all virtual hosts can be set with
       services.h2o.defaultTLSRecommendations, but this value can be overridden
       on a per-host basis using services.h2o.hosts.<name>.tls.recommmendations.
@@ -39,7 +34,7 @@
       services.settings.h2o.hosts.<name>.tls.extraSettings.
 
       NOTE: older/weaker ciphers might require overriding the OpenSSL version
-      of H2O (such as `openssl_legacy`). This can be done with
+      of H2O (such as `openssl_3_5`). This can be done with
       sevices.settings.h2o.package.
     '';
   };

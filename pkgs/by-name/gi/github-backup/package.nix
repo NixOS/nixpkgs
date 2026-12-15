@@ -10,14 +10,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "github-backup";
-  version = "0.61.5";
+  version = "0.69.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "josegonzalez";
     repo = "python-github-backup";
     tag = finalAttrs.version;
-    hash = "sha256-4xbz074SxcvxP02U7Wx93aLJmJP9c4uYOkmRJ5ySZiE=";
+    hash = "sha256-T2V3RPWHF9Naew0HZ1h/Xze3oYyu16TwybIkxNTGsxE=";
   };
 
   build-system = with python3Packages; [

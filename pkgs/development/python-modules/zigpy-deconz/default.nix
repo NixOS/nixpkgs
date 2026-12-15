@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "zigpy-deconz";
-  version = "0.25.5";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy-deconz";
     tag = version;
-    hash = "sha256-kwQF6RY6Fxba44wa3q4Hx4MRAbWl3Ho7WYvR7jRfrW8=";
+    hash = "sha256-K5yfVuuSOKbazYbp31Oiu2+Kmt79ApnE8YDHEQWdqy0=";
   };
 
   postPatch = ''

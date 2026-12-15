@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "pairdrop";
-  version = "1.11.2";
+  version = "1.11.3";
 
   src = fetchFromGitHub {
     owner = "schlagmichdoch";
     repo = "PairDrop";
     rev = "v${version}";
-    hash = "sha256-LvrBIdBjb4M2LidEJVCdK2uYydsJY+Cr5eXdfbS46dk=";
+    hash = "sha256-U8Bc1rTw7sBZvnvfUhDr60ZmfdBiDQhhzrTTZo6XLqU=";
   };
 
-  npmDepsHash = "sha256-Ovi5RzWPCVk6LkZ33Anb8abkyu+IrEaCXE/etBgsHYU=";
+  npmDepsHash = "sha256-3tjTU0MqxC0wMHoavbOckoF432LSvMhQI92oXszfu0Y=";
 
   dontNpmBuild = true;
 
@@ -51,10 +51,16 @@ buildNpmPackage rec {
       Send images, documents or text via peer to peer connection to devices in the same local network/Wi-Fi or to paired devices.
     '';
     homepage = "https://github.com/schlagmichdoch/PairDrop";
+    knownVulnerabilities = [
+      "Upstream project is not very active and has not addressed reported and published security vulnerabilities"
+      "CVE-2026-108555: IP Spoofing via cf-connecting-ip Header"
+      "CVE-2026-142300: Prototype Pollution via __proto__ Public Room ID"
+      "CVE-2026-142304: Pairing Key Brute Force via Per-Connection Rate Limiting"
+      "Other vulnerabilities reported on the project's issue tracker"
+    ];
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       diogotcorreia
-      dit7ya
     ];
   };
 }

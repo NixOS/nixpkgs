@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation rec {
   pname = "switchboard-plug-security-privacy";
-  version = "8.0.2";
+  version = "8.0.3";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "settings-security-privacy";
     tag = version;
-    hash = "sha256-OlLeeS0b4IMCvOMyHlIRaQl11ivn4Y2+vYdXOzIlvaw=";
+    hash = "sha256-g7XDzT3UiBG9mq5t9HZm31TgffACJ3XY3ExKjiwbAn8=";
   };
 
   nativeBuildInputs = [

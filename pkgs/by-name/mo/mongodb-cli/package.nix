@@ -8,29 +8,30 @@
 }:
 
 buildGoModule (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "mongodb-cli";
-  version = "2.0.7";
+  version = "2.0.12";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongodb-cli";
-    tag = "mongocli/v${finalAttrs.version}";
-    hash = "sha256-vytc/e+e6JE5bwh5hny9C7LWenGctQLUso8GAXgk4j8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RwRfJCibOpyP8yuxGiFTPGurq+VffWuy6nlu7UG3IiA=";
   };
 
-  vendorHash = "sha256-CswQV9uTnL58TzYaVzx6dc1aZDZQ5b2LWLE1bv+P/2c=";
+  vendorHash = "sha256-83RcJ0bAxYKpeZ4FDxN5UII5/+bWiW9JT/gktuWiMCA=";
 
   subPackages = [ "cmd/mongocli" ];
 
   nativeBuildInputs = [ installShellFiles ];
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd mongocli \
-      --bash <($out/bin/mongocli completion bash) \
-      --fish <($out/bin/mongocli completion fish) \
-      --zsh <($out/bin/mongocli completion zsh)
+    for shell in bash fish zsh; do
+      installShellCompletion --cmd mongocli "--$shell" <("$out/bin/mongocli" completion "$shell")
+    done
   '';
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=mongocli/v(.+)" ]; };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Manage your MongoDB via ops manager and cloud manager";

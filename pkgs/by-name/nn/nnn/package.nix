@@ -5,6 +5,7 @@
   installShellFiles,
   makeWrapper,
   pkg-config,
+  bashNonInteractive,
   file,
   ncurses,
   readline,
@@ -28,13 +29,13 @@ assert withEmojis -> (!withIcons && !withNerdIcons);
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nnn";
-  version = "5.2";
+  version = "5.3";
 
   src = fetchFromGitHub {
     owner = "jarun";
     repo = "nnn";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u+88aDHfOZ6bSkg6ahS6eNZWj2QCwJXKW+8nHR99kic=";
+    hash = "sha256-l6/q3eFX/M4hvxOuKm31Xh+UBV+McvH09Sa7yK2/+W4=";
   };
 
   patches = [
@@ -47,12 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
   configFile = lib.optionalString (conf != null) (builtins.toFile "nnn.h" conf);
   preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} src/nnn.h";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the plugins
     readline
     ncurses
   ]

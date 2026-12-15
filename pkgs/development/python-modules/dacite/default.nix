@@ -7,16 +7,16 @@
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "dacite";
-  version = "1.9.2";
+  version = "1.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "konradhalas";
     repo = "dacite";
-    tag = "v${version}";
-    hash = "sha256-mAPqWvBpkTbtzHpwtCSDXMNkoc8/hbRH3OIEeK2yStU=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-0hemRPKQvCmRts68zsfKZSL/yKK2g+F/6B97iDryles=";
   };
 
   postPatch = ''
@@ -39,8 +39,8 @@ buildPythonPackage rec {
   meta = {
     description = "Python helper to create data classes from dictionaries";
     homepage = "https://github.com/konradhalas/dacite";
-    changelog = "https://github.com/konradhalas/dacite/blob/v${version}/CHANGELOG.md";
+    changelog = "https://github.com/konradhalas/dacite/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

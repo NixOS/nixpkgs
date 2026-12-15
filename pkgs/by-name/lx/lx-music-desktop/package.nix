@@ -10,23 +10,25 @@
   makeWrapper,
   makeDesktopItem,
 
-  electron_40,
-  nodejs_22,
+  electron_44,
   commandLineArgs ? "",
 }:
 
 let
-  electron = electron_40;
+  electron = electron_44;
 in
 buildNpmPackage (finalAttrs: {
   pname = "lx-music-desktop";
-  version = "2.12.1";
+  version = "2.12.7";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "lyswhut";
     repo = "lx-music-desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bhgXNk1WUVYb5/42uLIi+V8Ivc9/ykul+Um6QmGlvyk=";
+    hash = "sha256-k2isrFYqzL5drvZAvaffOZxjRfNommBscu+yGUrxHvU=";
   };
 
   desktopItems = [
@@ -52,12 +54,15 @@ buildNpmPackage (finalAttrs: {
   ];
 
   patches = [
+    # the upstream use an EOL electron version
+    ./electron-version.patch
+    # clipboard APIs are async since electron 44
+    ./electron-44-clipboard.patch
     # set electron version and dist dir
     # disable before-pack: it would copy prebuilt libraries
     (replaceVars ./electron-builder.patch {
       electron_version = electron.version;
     })
-    ./electron-version.patch
   ];
 
   nativeBuildInputs = [
@@ -65,10 +70,7 @@ buildNpmPackage (finalAttrs: {
     copyDesktopItems
   ];
 
-  # Npm 11 (nodejs 24) can't resolve all dependencies from the prefetched cache.
-  nodejs = nodejs_22;
-
-  npmDepsHash = "sha256-62ytK6WNwdkKfci2gsC+WVDcNi247IXqFGBWa5a5J5c=";
+  npmDepsHash = "sha256-PVCQmxIbJFYjl851cdULoF3w8Xn0ScfIZEA8feWxirs=";
 
   makeCacheWritable = true;
 
@@ -81,6 +83,11 @@ buildNpmPackage (finalAttrs: {
   preBuild = ''
     # delete prebuilt libs
     rm -r build-config/lib
+    rm -r node_modules/better-sqlite3/prebuilds
+
+    # prevent copying previously deleted libs to node_modules
+    substituteInPlace build-config/postinstall.js \
+      --replace-fail 'copyLib()' ""
 
     # don't spam the build logs
     substituteInPlace build-config/pack.js \
@@ -123,6 +130,13 @@ buildNpmPackage (finalAttrs: {
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
     description = "Music software based on Electron and Vue";
+    longDescription = ''
+      Some functionalities (e.g. lyrics window) are broken when lx-music-desktop
+      runs using a Wayland ozone platform due to Electron's lack of support
+      for Wayland. If you do need these features, please consider unsetting
+      `NIXOS_OZONE_WL` and passing `--ozone-platform=x11` from the command line
+      to restore the expected behavior.
+    '';
     homepage = "https://github.com/lyswhut/lx-music-desktop";
     changelog = "https://github.com/lyswhut/lx-music-desktop/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;

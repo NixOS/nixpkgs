@@ -1,8 +1,8 @@
 {
   lib,
   fetchFromGitHub,
-  fetchpatch,
   buildPythonPackage,
+  fetchpatch,
 
   # build-system
   hatchling,
@@ -22,15 +22,26 @@
 
 buildPythonPackage rec {
   pname = "beets-alternatives";
-  version = "0.14.0";
+  version = "0.14.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     repo = "beets-alternatives";
     owner = "geigerzaehler";
     tag = "v${version}";
-    hash = "sha256-leZYXf6Oo/jAKbnJbP+rTnuRsh9P1BQXYAbthMNT60A=";
+    hash = "sha256-PcaEvQRZoJ+iKlnCGoxz2ikJ2QAJKFDVKF29GSgDp/U=";
   };
+
+  patches = [
+    # Fixes test failure described at:
+    # https://github.com/geigerzaehler/beets-alternatives/issues/313
+    # PR:
+    # https://github.com/geigerzaehler/beets-alternatives/pull/315
+    (fetchpatch {
+      url = "https://github.com/geigerzaehler/beets-alternatives/commit/98637bd9355638e7b59b0b507e92200f3026b432.patch";
+      hash = "sha256-s3/0EzqzBDK+8EXTnwzoLaXIJmuY/13Zl3OAQbz1ZhI=";
+    })
+  ];
 
   build-system = [
     hatchling

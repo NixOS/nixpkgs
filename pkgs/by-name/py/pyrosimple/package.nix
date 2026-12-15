@@ -22,8 +22,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "parsimonious"
     "prometheus-client"
     "python-daemon"
+    "python-box"
   ];
 
   nativeBuildInputs = with python3.pkgs; [

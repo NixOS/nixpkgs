@@ -6,13 +6,13 @@
 }:
 let
   pname = "hydralauncher";
-  version = "3.9.4";
+  version = "4.4.3";
   src = fetchurl {
     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
-    hash = "sha256-CTy7kMRSaMYRtOctbgizA2i4VGSLGS5/kI2lAnTuDC4=";
+    hash = "sha256-2NxZVH9U6tjem/yPz870q0gY86ccmqa6YemXbUXcPdE=";
   };
 
-  appimageContents = appimageTools.extractType2 { inherit pname src version; };
+  appimageContents = appimageTools.extract { inherit pname src version; };
 in
 appimageTools.wrapType2 {
   inherit pname src version;

@@ -1,6 +1,7 @@
 {
   fetchCrate,
   lib,
+  libgit2,
   openssl,
   pkg-config,
   rustPlatform,
@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    libgit2
+    openssl
+  ];
 
   meta = {
     description = "Submit pull requests for individual, amendable, rebaseable commits to GitHub";

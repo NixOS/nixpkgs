@@ -4,11 +4,14 @@
   fetchFromSourcehut,
   sqlite,
   stdenv,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "mobroute";
   version = "0.10.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromSourcehut {
     owner = "~mil";
@@ -24,9 +27,7 @@ buildGoModule (finalAttrs: {
     "sqlite_math_functions"
   ];
 
-  preCheck = ''
-    export HOME=$TMPDIR
-  '';
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall = ''
     mv $out/bin/{cli,mobroute}

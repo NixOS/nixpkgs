@@ -1,28 +1,33 @@
 {
   lib,
+  config,
   callPackage,
   stdenvNoCC,
   writeShellScript,
 }:
 let
+  inherit (lib) extends;
+
   root = ./.;
   updateScript = ./update.py;
 
-  mkYaziPlugin =
-    args@{
-      pname,
-      src,
-      meta ? { },
-      installPhase ? null,
-      ...
-    }:
-    let
-      # Extract the plugin name from pname (removing .yazi suffix if present)
-      pluginName = lib.removeSuffix ".yazi" pname;
-    in
-    stdenvNoCC.mkDerivation (
-      args
-      // {
+  mkYaziPlugin = lib.extendMkDerivation {
+    constructDrv = stdenvNoCC.mkDerivation;
+
+    extendDrvArgs =
+      _finalAttrs:
+      {
+        pname,
+        src,
+        meta ? { },
+        installPhase ? null,
+        ...
+      }@args:
+      let
+        # Extract the plugin name from pname (removing .yazi suffix if present)
+        pluginName = lib.removeSuffix ".yazi" pname;
+      in
+      {
         installPhase =
           if installPhase != null then
             installPhase
@@ -66,16 +71,26 @@ let
             supportedFeatures = [ "commit" ];
           };
         };
-      }
-    );
+      };
+  };
 
   call = name: callPackage (root + "/${name}") { inherit mkYaziPlugin; };
+
+  initialPackages = _self: { };
+
+  aliases = final: prev: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib final prev);
+
+  plugins =
+    _final: _prev:
+    lib.pipe root [
+      builtins.readDir
+      (lib.filterAttrs (_: type: type == "directory"))
+      (builtins.mapAttrs (name: _: call name))
+    ];
 in
-lib.pipe root [
-  builtins.readDir
-  (lib.filterAttrs (_: type: type == "directory"))
-  (builtins.mapAttrs (name: _: call name))
+lib.pipe initialPackages [
+  (extends plugins)
+  (extends aliases)
+  (extends (_: _: { inherit mkYaziPlugin; }))
+  lib.makeExtensible
 ]
-// {
-  inherit mkYaziPlugin;
-}

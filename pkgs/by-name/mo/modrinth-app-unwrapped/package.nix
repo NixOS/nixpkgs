@@ -5,39 +5,43 @@
   cargo-tauri,
   desktop-file-utils,
   fetchFromGitHub,
-  gradle_8,
+  gradle_9,
   jdk17,
+  libseccomp,
   makeBinaryWrapper,
   makeShellWrapper,
   nix-update-script,
   nodejs,
   openssl,
   pkg-config,
-  pnpm_9,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   replaceVars,
   runCommand,
   rustPlatform,
+  sqlite,
   turbo,
   webkitgtk_4_1,
   xcbuild,
+  zstd,
 }:
 
 let
-  gradle = gradle_8.override { java = jdk; };
+  gradle = gradle_9.override { java = jdk; };
   jdk = jdk17;
+  pnpm = pnpm_12;
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "modrinth-app-unwrapped";
-  version = "0.12.4";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "modrinth";
     repo = "code";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Cx6GBkncRF8dK8Xa5UELVZYMQ8BuReLxeLvZZpBwkuE=";
+    hash = "sha256-hvmZNz5n7f9U8aLayWQabMQoe4DH9LAEjxHn1N3spJg=";
   };
 
   patches = [
@@ -59,25 +63,37 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # `gradle.fetchDeps` doesn't seem to pick up a few integrations here
     # Thankfully that's fine, since it's only for development
     ./remove-spotless.patch
+
+    # The apps sandbox doesn't propagate env vars like `LD_LIBRARY_PATH` by default.
+    # They are crucial for Minecraft to find the correct system libraries on NixOS.
+    # Tracking Issue: https://github.com/modrinth/code/issues/8540
+    # Upstream PR: https://github.com/modrinth/code/pull/8567
+    ./passthrough-environment.patch
   ];
 
-  # Let the app know about our actual version number
   postPatch = ''
+    # Let the app know about our actual version number
     substituteInPlace {apps/app,packages/app-lib}/Cargo.toml apps/app-frontend/package.json \
       --replace-fail '1.0.0-local' '${finalAttrs.version}'
+
+    # Ignore running pnpm version not matching the declared version.
+    # Pnpm will try to to download the correct version otherwise.
+    # See: https://pnpm.io/settings/cli#pmonfail
+    echo 'pmOnFail: warn' >> pnpm-workspace.yaml
   '';
 
-  cargoHash = "sha256-kQD/g90gtWFp7Nb8W4H5wfYA71yTnA/4affXdmhQgyY=";
+  cargoHash = "sha256-hLYEfi4KvrD0G/RdylnuZRa3l/19yTPmdZLphrGhQok=";
+
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
     data = ./deps.json;
   };
 
   pnpmDeps = fetchPnpmDeps {
+    inherit pnpm;
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_9;
-    fetcherVersion = 3;
-    hash = "sha256-pY0Ppp+swKkLP2qg3GYrWRPKkWeyHQZ9i7AfephZf1U=";
+    fetcherVersion = 5;
+    hash = "sha256-ji0BhElj/9ZOcg5yhdTMQI0Znoz8O0tgyrAYSXWSKo0=";
   };
 
   nativeBuildInputs = [
@@ -87,15 +103,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gradle
     nodejs
     pkg-config
+    pnpm
     pnpmConfigHook
-    pnpm_9
   ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     makeBinaryWrapper
     xcbuild
   ];
 
-  buildInputs = [ openssl ] ++ lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
+  buildInputs = [
+    openssl
+    sqlite
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libseccomp
+    webkitgtk_4_1
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ zstd ];
 
   gradleFlags = [
     "-Dfile.encoding=utf-8"
@@ -116,10 +140,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     TURBO_BINARY_PATH = lib.getExe turbo;
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    # Gradle can't connect to its daemon in the sandbox otherwise.
+    # See: https://github.com/NixOS/nixpkgs/issues/581487
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
   };
 
-  preGradleUpdate = ''
-    cd packages/app-lib/java
+  # App has multiple gradle projects with different sets of dependencies.
+  # Merge them together when updating `deps.json`.
+  gradleUpdateScript = ''
+    runHook preBuild
+    runHook preGradleUpdate
+
+    (cd packages/app-lib/java && gradle nixDownloadDeps)
+    (cd packages/modrinth-sandbox/agent && gradle nixDownloadDeps)
+
+    runHook postGradleUpdate
   '';
 
   # Required for the exe wrapper above
@@ -129,6 +166,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     export NIX_GRADLEFLAGS_COMPILE="''${nixGradleFlags[@]}"
 
     cp packages/app-lib/.env.prod packages/app-lib/.env
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Pnpm < 12.19 bin shims fail in the darwin sandbox under macOS's /bin/sh.
+    # See: https://github.com/pnpm/pnpm/issues/17750
+    patchShebangs --build $(find . -type d -path '*/node_modules/.bin')
   '';
 
   postInstall =
@@ -167,10 +209,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
     mainProgram = "ModrinthApp";
     platforms = with lib.platforms; linux ++ darwin;
-    # This builds on architectures like aarch64, but the launcher itself does not support them yet.
-    # Darwin is the only exception
-    # See https://github.com/modrinth/code/issues/776#issuecomment-1742495678
-    broken = !stdenv.hostPlatform.isx86_64 || !stdenv.hostPlatform.isLinux;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryBytecode # mitm cache

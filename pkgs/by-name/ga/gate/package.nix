@@ -2,25 +2,47 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gate";
-  version = "0.62.4";
+  version = "0.83.4";
 
   src = fetchFromGitHub {
     owner = "minekube";
     repo = "gate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-25XroGctY1Oe/OPD/WRQMKKmNz4DtlFBjzOghzTq4tw=";
+    hash = "sha256-V5A3RjiZ3D0qd3Ki1h/TC/8GouMTO+QFLNDbF0ZZNnY=";
   };
 
-  vendorHash = "sha256-aPlAZHMJ8LYBuaaLw+ZT0V8rB+ktrf6rjuaztzZFYDQ=";
+  # go mod vendor fails on geyserlite and vialite: their optional //go:embed assets
+  # (behind the geyserlite_embed and vialite_embed build tags) aren't in the modules
+  proxyVendor = true;
+  vendorHash = "sha256-3PRurHB8hY/nfumXXW8W4oW/TNA4r98rlc6ROFEd8iQ=";
 
   ldflags = [
     "-s"
     "-w"
+    "-X go.minekube.com/gate/pkg/version.Version=${finalAttrs.version}"
   ];
+
+  # tests bind UDP ports
+  __darwinAllowLocalNetworking = true;
+
+  checkFlags =
+    let
+      # these tests of upstream's CI and release scripts create helper scripts with a
+      # /usr/bin/env shebang, which doesn't exist in the sandbox
+      skippedTests = [
+        "TestLintWrapperSelfTestRuns"
+        "TestPublishImagesFailsClosedOnANonTransientFailure"
+        "TestPublishImagesRetriesOnlyTheRegistryReadAfterWriteRace"
+        "TestPublishImagesRetryIsBounded"
+        "TestVerifyPublishedImagesIsFailClosed"
+      ];
+    in
+    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
 
   # this test requires network access, therefore it should not be run
   preCheck = ''
@@ -28,6 +50,9 @@ buildGoModule (finalAttrs: {
   '';
 
   excludedPackages = [ ".web" ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     description = "High-Performance, Low-Memory, Lightweight, Extensible Minecraft Reverse Proxy";

@@ -8,7 +8,12 @@ let
     ;
 in
 {
-  inherit (pkgs) openjfx17 openjfx21 openjfx25;
+  inherit (pkgs)
+    openjfx17
+    openjfx21
+    openjfx25
+    openjfx27
+    ;
   compiler = lib.recurseIntoAttrs (
     let
       # merge meta.platforms of both packages so that dependent packages and hydra build them
@@ -32,7 +37,14 @@ in
         featureVersion:
         let
           openjdkLinux =
-            (callPackage ../development/compilers/openjdk/generic.nix { inherit featureVersion; })
+            (callPackage ../development/compilers/openjdk/generic.nix (
+              {
+                inherit featureVersion;
+              }
+              // lib.optionalAttrs (lib.versionOlder featureVersion "11") {
+                enableGtk = false;
+              }
+            ))
             // {
               headless = mergeMetaPlatforms openjdkLinuxHeadless openjdkDarwin;
             };
@@ -42,18 +54,25 @@ in
           };
         in
         mkLinuxDarwin openjdkLinux openjdkDarwin;
+
+      mkCorretto =
+        majorVersion:
+        callPackage ../development/compilers/corretto/mk-corretto.nix {
+          inherit majorVersion;
+        };
     in
     rec {
-      corretto11 = callPackage ../development/compilers/corretto/11.nix { };
-      corretto17 = callPackage ../development/compilers/corretto/17.nix { };
-      corretto21 = callPackage ../development/compilers/corretto/21.nix { };
-      corretto25 = callPackage ../development/compilers/corretto/25.nix { };
+      corretto11 = mkCorretto "11";
+      corretto17 = mkCorretto "17";
+      corretto21 = mkCorretto "21";
+      corretto25 = mkCorretto "25";
 
       openjdk8 = mkOpenjdk "8";
       openjdk11 = mkOpenjdk "11";
       openjdk17 = mkOpenjdk "17";
       openjdk21 = mkOpenjdk "21";
       openjdk25 = mkOpenjdk "25";
+      openjdk27 = mkOpenjdk "27";
 
       # Legacy aliases
       openjdk8-bootstrap = temurin-bin.jdk-8;

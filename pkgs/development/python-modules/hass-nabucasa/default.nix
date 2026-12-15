@@ -2,7 +2,6 @@
   lib,
   acme,
   aiohttp,
-  async-timeout,
   atomicwrites-homeassistant,
   attrs,
   buildPythonPackage,
@@ -20,6 +19,7 @@
   pytest-timeout,
   pytestCheckHook,
   pythonOlder,
+  requests,
   sentence-stream,
   setuptools,
   snitun,
@@ -32,29 +32,33 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hass-nabucasa";
-  version = "1.15.0";
+  version = "2.9.1";
   pyproject = true;
 
-  disabled = pythonOlder "3.13";
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "nabucasa";
     repo = "hass-nabucasa";
     tag = finalAttrs.version;
-    hash = "sha256-WwpCAIfl/2fp01v9Rq4tQW70aoVlvhEJl31XQTAENmA=";
+    hash = "sha256-r6p63Mvv5GQHHIFcJA6V5QlqNKnbaHZUT/yNh9fu7d4=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "0.0.0" "${finalAttrs.version}"
+      --replace-fail "0.0.0" "${finalAttrs.version}" \
+      --replace-fail "timeout = 5" "timeout = 30"
   '';
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [
+    "acme"
+  ];
+
   dependencies = [
     acme
     aiohttp
-    async-timeout
     atomicwrites-homeassistant
     attrs
     ciso8601
@@ -64,6 +68,7 @@ buildPythonPackage (finalAttrs: {
     josepy
     pycognito
     pyjwt
+    requests
     sentence-stream
     snitun
     voluptuous
@@ -79,6 +84,11 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     syrupy
     xmltodict
+  ];
+
+  disabledTests = [
+    # missing snapshot
+    "test_upload_exceptions_while_uploading"
   ];
 
   pythonImportsCheck = [ "hass_nabucasa" ];

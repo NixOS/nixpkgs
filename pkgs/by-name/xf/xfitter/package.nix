@@ -38,6 +38,9 @@ stdenv.mkDerivation {
     ./0001-src-GetChisquare.f-use-correct-types-in-calls-to-DSY.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
@@ -60,6 +63,17 @@ stdenv.mkDerivation {
   ]
   ++ lib.optional (stdenv.hostPlatform.libc == "glibc") libtirpc;
 
+  # Bundled find modules look for these with find_program
+  cmakeFlags = [
+    "-Dgsl-config=${lib.getExe' (lib.getDev gsl) "gsl-config"}"
+    "-Dqcdnum-config=${lib.getExe' qcdnum "qcdnum-config"}"
+    "-Dlhapdf-config=${lib.getExe' lhapdf "lhapdf-config"}"
+    "-Dapplgrid-config=${lib.getExe' applgrid "applgrid-config"}"
+    "-Dapfelgrid-config=${lib.getExe' apfelgrid "apfelgrid-config"}"
+    "-Dapfel-config=${lib.getExe' apfel "apfel-config"}"
+    "-Droot-config=${lib.getExe' root "root-config"}"
+  ];
+
   preConfigure = ''
     substituteInPlace "CMakeLists.txt" \
       --replace-fail 'cmake_minimum_required(VERSION 2.8.12.2)' \
@@ -81,7 +95,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Open source QCD fit framework designed to extract PDFs and assess the impact of new data";
     license = lib.licenses.gpl3;
-    homepage = "https://www.xfitter.org/xFitter";
+    homepage = "https://gitlab.cern.ch/fitters/xfitter";
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ veprbl ];
   };

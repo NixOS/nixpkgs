@@ -9,7 +9,6 @@
   gotestsum,
   fetchNpmDeps,
   npmHooks,
-  npm-lockfile-fix,
 }:
 
 {
@@ -30,7 +29,7 @@
   # True to build the webapp.
   buildWebapp ? true,
 
-  # The NPM dependency hash.
+  # The npm dependency hash.
   npmDepsHash ? lib.fakeHash,
 
   # Any extra attributes to pass to buildGoModule.
@@ -76,9 +75,6 @@ buildGoModule (
           src = "${src}/webapp";
           hash = npmDepsHash;
           forceGitDeps = true;
-          postFetch = ''
-            ${lib.getExe npm-lockfile-fix} package-lock.json
-          '';
         }
       else
         null;
@@ -91,7 +87,7 @@ buildGoModule (
         go mod tidy
       '';
 
-      # Adding the NPM config hook here breaks things, and isn't even needed.
+      # Adding the npm config hook here breaks things, and isn't even needed.
       nativeBuildInputs = lib.lists.remove npmHooks.npmConfigHook final.nativeBuildInputs;
     };
 

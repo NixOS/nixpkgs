@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   fetchpatch,
+  nix-update-script,
 
   SDL2,
   boost,
@@ -11,9 +12,10 @@
   collada-dom,
   ffmpeg,
   libxt,
-  lua,
+  lua5_2_compat,
   luajit,
   lz4,
+  makeWrapper,
   mygui,
   openal,
   openscenegraph,
@@ -26,6 +28,7 @@
   GLPreference ? "GLVND",
 }:
 let
+  lua = lua5_2_compat;
   inherit (stdenv.hostPlatform) isDarwin isLinux isAarch64;
   isAarch64Linux = isLinux && isAarch64;
 in
@@ -35,7 +38,7 @@ assert lib.assertOneOf "GLPreference" GLPreference [
 ];
 stdenv.mkDerivation (finalAttrs: {
   pname = "openmw";
-  version = "0.50.0";
+  version = "0.51.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -82,15 +85,27 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenMW";
     repo = "openmw";
     tag = "openmw-${finalAttrs.version}";
-    hash = "sha256-mPwNyKKqPSZJtcIyx3IhLe3iHOpx6p4+l1wJZqyDMqg=";
+    hash = "sha256-D+2nEQRkAjmDvRoas9bYPmdygQYT3MAv46n73OonE0o=";
   };
 
   postPatch = ''
     sed '1i#include <memory>' -i components/myguiplatform/myguidatamanager.cpp # gcc12
+
+    # components/misc/scalableicon.cpp uses QtSvg
+    substituteInPlace components/CMakeLists.txt \
+      --replace-fail 'target_link_libraries(components_qt components Qt::Widgets Qt::Core)' \
+        'target_link_libraries(components_qt components Qt::Widgets Qt::Core Qt::Svg)'
   ''
   # Don't fix Darwin app bundle
   + lib.optionalString isDarwin ''
     sed -i '/fixup_bundle/d' CMakeLists.txt
+
+    # Qt only finds plugin CMake packages in qtbase's prefix
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'get_property(QT_QSVG_PLUGIN_PATH' \
+        'find_package(Qt6QSvgPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        find_package(Qt6QSvgIconPlugin REQUIRED PATHS ${qt6Packages.qtsvg}/lib/cmake/Qt6Gui NO_DEFAULT_PATH)
+        get_property(QT_QSVG_PLUGIN_PATH'
   '';
 
   nativeBuildInputs = [
@@ -99,7 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (with qt6Packages; [
     wrapQtAppsHook
-  ]);
+  ])
+  ++ lib.optionals isDarwin [ makeWrapper ];
 
   # If not set, OSG plugin .so files become shell scripts on Darwin.
   dontWrapQtApps = isDarwin;
@@ -121,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ (with qt6Packages; [
     qttools
   ])
+  ++ lib.optionals isDarwin [ qt6Packages.qtsvg ]
   ++ (with finalAttrs; [
     bullet'
     osg'
@@ -133,6 +150,24 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "OPENMW_OSX_DEPLOYMENT" isDarwin)
   ];
 
+  postInstall = lib.optionalString isDarwin ''
+    mkdir -p $out/Applications $out/bin
+    mv $out/OpenMW.app $out/OpenMW-CS.app $out/Applications/
+    for exe in $out/Applications/OpenMW.app/Contents/MacOS/*; do
+      makeWrapper "$exe" "$out/bin/$(basename "$exe")"
+    done
+    makeWrapper $out/Applications/OpenMW-CS.app/Contents/MacOS/OpenMW-CS $out/bin/openmw-cs
+  '';
+
+  env.LANG = "C.UTF-8";
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "openmw-(.*)"
+    ];
+  };
+
   meta = {
     description = "Unofficial open source engine reimplementation of the game Morrowind";
     changelog = "https://gitlab.com/OpenMW/openmw/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
@@ -141,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       marius851000
       sigmasquadron
+      iedame
     ];
     platforms = with lib.platforms; linux ++ darwin ++ windows;
     # Nixpkgs' NT infrastructure is currently incapable of building this.

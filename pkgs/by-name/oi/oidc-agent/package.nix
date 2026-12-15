@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "oidc-agent";
-  version = "5.3.4";
+  version = "5.3.9";
 
   src = fetchFromGitHub {
     owner = "indigo-dc";
     repo = "oidc-agent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hM5Q1xrjFOCIL5BLRvhVMmPiip1bwRo0ikeQXu/Oouk=";
+    hash = "sha256-vQu8IGCRvGv5FZo1AufSHpBE4TApVSxNgvCQ7p9e8Jk=";
   };
 
   nativeBuildInputs = [

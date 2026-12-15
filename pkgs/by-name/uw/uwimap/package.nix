@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   pam,
   openssl,
   libkrb5,
@@ -26,7 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   hardeningDisable = [ "format" ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of an and ua
     openssl
     (if stdenv.hostPlatform.isDarwin then libkrb5 else pam) # Matches the make target.
   ];

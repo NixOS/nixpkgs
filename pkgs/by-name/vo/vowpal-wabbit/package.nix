@@ -5,6 +5,9 @@
   cmake,
   boost,
   eigen,
+  fmt_11,
+  gtest,
+  help2man,
   rapidjson,
   spdlog,
   zlib,
@@ -12,27 +15,33 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vowpal-wabbit";
-  version = "9.10.0";
+  version = "9.11.9";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "VowpalWabbit";
     repo = "vowpal_wabbit";
     tag = finalAttrs.version;
-    hash = "sha256-HKxhEB4ph2tOWgvYngYTcv0OCMISj3KqZpP2zsEUPs0=";
+    hash = "sha256-4TvvTV51d4PjvRXOXFyJOpRJlPwulL+qIz62oig9P9g=";
     fetchSubmodules = true;
   };
 
   postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail "set(VW_CXX_STANDARD 11)" "set(VW_CXX_STANDARD 14)"
     # Avoid duplicate add RapidJSON
     substituteInPlace ext_libs/ext_libs.cmake \
       --replace-fail "add_library(RapidJSON INTERFACE)" ""
   '';
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    help2man
+  ];
 
   buildInputs = [
+    fmt_11
     boost
     eigen
     rapidjson
@@ -41,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
+    "-DUSE_LATEST_STD=ON"
     "-DVW_INSTALL=ON"
     "-DBUILD_JAVA=OFF"
     "-DBUILD_PYTHON=OFF"
@@ -49,11 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
     "-DSPDLOG_SYS_DEP=ON"
     "-DVW_BOOST_MATH_SYS_DEP=ON"
     "-DVW_EIGEN_SYS_DEP=ON"
+    "-DVW_GTEST_SYS_DEP=ON"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "-DCMAKE_CTEST_ARGUMENTS=-E;SpanningTreeTest"
   ];
+
+  checkInputs = [
+    gtest
+  ];
+
+  doCheck = true;
 
   meta = {
     description = "Machine learning system focused on online reinforcement learning";
     homepage = "https://github.com/VowpalWabbit/vowpal_wabbit/";
+    changelog = "https://github.com/VowpalWabbit/vowpal_wabbit/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     longDescription = ''
       Machine learning system which pushes the frontier of machine learning with techniques such as online,

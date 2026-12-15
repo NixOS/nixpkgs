@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   glib,
   zlib,
   ncurses,
@@ -16,12 +17,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "atop";
-  version = "2.12.1";
+  version = "2.13.0";
 
   src = fetchurl {
     url = "https://www.atoptool.nl/download/atop-${finalAttrs.version}.tar.gz";
-    hash = "sha256-T9vmfF36+JQFY54YWZ9OrneXgHP/pU88eMNoq1S9EvY=";
+    hash = "sha256-6hgvhMn1LKki5a9PF9/5f/QkQApPL5I5Mxemr2bmqHQ=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -31,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of atop-pm.sh
     glib
     zlib
     ncurses

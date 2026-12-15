@@ -60,6 +60,9 @@
   scipy,
   # serve
   fastapi,
+  grpcio-reflection,
+  jinja2,
+  mmh3,
   starlette,
   uvicorn,
   watchfiles,
@@ -69,14 +72,17 @@
   pyopenssl,
   # tune
   tensorboardx,
+
+  # tests
+  versionCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ray";
-  version = "2.54.0";
+  version = "2.61.0";
   format = "wheel";
 
-  disabled = pythonAtLeast "3.14";
+  disabled = pythonAtLeast "3.15";
 
   src =
     let
@@ -90,19 +96,22 @@ buildPythonPackage (finalAttrs: {
       # Results are in ./ray-hashes.nix
       hashes = {
         x86_64-linux = {
-          cp311 = "sha256-kouwkkWjxvfDwRO6jq/Gn5SNqWAtfzPoJR7N+XwVdhU=";
-          cp312 = "sha256-qXKv1ao92pnQsvNptfYuXdlYZat9N78uCg4NLPvZsyU=";
-          cp313 = "sha256-q4nmCJq7bkb7mP3ZbTmbMahS15EnzYrAB0bGHZPe+iw=";
+          cp311 = "sha256-IOH7Qy+4z1KPVO2IY/4pbCu2HpRw2YCcK6juEsttt38=";
+          cp312 = "sha256-Pn7zml55rai/y0JqP92X6DpjoOTi8Dg+Xe/CIKM7h3g=";
+          cp313 = "sha256-JsZjZO+u8ysgMbdpw2qWhpaJs1BO2iwYVs5qxygaD80=";
+          cp314 = "sha256-rdz85ApG8k7jEKL7vB1cvbkwwJb/I/kLNxz8XfvH0Ss=";
         };
         aarch64-linux = {
-          cp311 = "sha256-SRrlargNiCLE6vTVu5bc8ypiMdjXt264A0QA65vhuxg=";
-          cp312 = "sha256-eVriHWt2QkXT9SG8WDNEbVhWnn396cV3dBfrKF2HRQ8=";
-          cp313 = "sha256-iVLCOoqpTxByjC0W4Nw3MtCaoOYlSAF1f/SUmEohT0U=";
+          cp311 = "sha256-lip8kCPBliHEQ10V/mcQvvXH+SBoP78rh7skucOMo5Y=";
+          cp312 = "sha256-a7uN71Hrn7RKcVax+tLaDx6jA2t8kjAvxXlNIHN/jVI=";
+          cp313 = "sha256-CHZ27qz1WCS+9WFKiUWB7k2UJ8Z/qDGsl5ycflKLiJU=";
+          cp314 = "sha256-wHx0fIcIujq6NsciHbhKxcQw1/rrJiF+21IP+ZCCs/g=";
         };
         aarch64-darwin = {
-          cp311 = "sha256-jjndVrR6Chgg1aWlQ4W75U0dZ+EJNzbRLY7U6Z0PpFU=";
-          cp312 = "sha256-z1wztLE4UOwkpb1fnZ4KgWH45Ya/0pflKRPRcN7ER/4=";
-          cp313 = "sha256-Wtd5Yf6hbGl6D7DlEhbdOcC+wohozeVKxmjt1Y0SuK4=";
+          cp311 = "sha256-jJqwM9aMOmMNgK+8Wq9Vum+oQORbXzol2/eMN6EPzc4=";
+          cp312 = "sha256-8Yhlnr3eNjTkbv5/3oy4q7q+GnXkCxR0bqlyzP7kMu0=";
+          cp313 = "sha256-lu5s7IMSJmr73E2FYrYO9I+F0Ozj3oGJbdqJMfpcj64=";
+          cp314 = "sha256-9lJZ4czOeO172OC9uTx/ag6j0jEr9iEmHJxV2B6RHgI=";
         };
       };
     in
@@ -113,7 +122,7 @@ buildPythonPackage (finalAttrs: {
       python = pyShortVersion;
       abi = pyShortVersion;
       platform = platforms.${stdenv.hostPlatform.system} or { };
-      sha256 =
+      hash =
         hashes.${stdenv.hostPlatform.system}.${pyShortVersion}
           or (throw "No hash specified for '${stdenv.hostPlatform.system}.${pyShortVersion}'");
     };
@@ -211,10 +220,16 @@ buildPythonPackage (finalAttrs: {
     serve = lib.unique (
       [
         fastapi
+        grpcio-reflection
+        jinja2
+        mmh3
+        numpy
         requests
         starlette
         uvicorn
         watchfiles
+        # `ray-haproxy` (upstream, linux-only) is not packaged: it only ships an HAProxy binary, and
+        # ray falls back to `haproxy` from PATH
       ]
       ++ self.default
     );
@@ -256,11 +271,16 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "ray" ];
 
+  nativeCheckInputs = [
+    versionCheckHook
+  ];
+
   meta = {
     description = "Unified framework for scaling AI and Python applications";
     homepage = "https://github.com/ray-project/ray";
     changelog = "https://github.com/ray-project/ray/releases/tag/ray-${finalAttrs.version}";
     license = lib.licenses.asl20;
+    mainProgram = "ray";
     maintainers = with lib.maintainers; [ billhuang ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [

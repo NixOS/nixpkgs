@@ -8,9 +8,11 @@
   ninja,
   pkg-config,
   vala,
+  elementary-dock,
   elementary-settings-daemon,
   libadwaita,
   libgee,
+  gala,
   gettext,
   gnome-settings-daemon,
   granite7,
@@ -18,31 +20,28 @@
   gtk4,
   libxml2,
   libgnomekbd,
-  libxklavier,
   ibus,
+  mutter,
   switchboard,
+  wingpanel-indicator-sound,
+  xkeyboard-config,
 }:
 
 stdenv.mkDerivation rec {
   pname = "switchboard-plug-keyboard";
-  version = "8.1.0";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "settings-keyboard";
     rev = version;
-    sha256 = "sha256-8lgoR7nYqUJfLr9UhqnFJWw9x9l97RxgIkAwodHgrzI=";
+    hash = "sha256-IzMbEXaoQAKybvDUniPOh/Dk3gkT/0UFVYdoUbdRSvs=";
   };
 
   patches = [
     # This will try to install packages with apt.
     # https://github.com/elementary/settings-keyboard/issues/324
     ./hide-install-unlisted-engines-button.patch
-
-    # We no longer ship Pantheon X11 session in NixOS.
-    # https://github.com/elementary/session-settings/issues/91
-    # https://github.com/elementary/session-settings/issues/82
-    ./hide-onscreen-keyboard-settings.patch
 
     (replaceVars ./fix-paths.patch {
       inherit libgnomekbd;
@@ -51,7 +50,6 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [
     gettext # msgfmt
-    libxml2
     meson
     ninja
     pkg-config
@@ -59,16 +57,21 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    elementary-dock # io.elementary.dock.keybindings
     elementary-settings-daemon # io.elementary.settings-daemon.applications
-    gnome-settings-daemon # media-keys
+    gala # io.elementary.desktop.wm.keybindings
+    gnome-settings-daemon # org.gnome.settings-daemon.plugins.media-keys
     granite7
     gsettings-desktop-schemas
     gtk4
-    ibus
+    ibus # org.freedesktop.ibus.panel.emoji
     libadwaita
     libgee
-    libxklavier
+    libxml2
+    mutter # org.gnome.mutter.keybindings
     switchboard
+    wingpanel-indicator-sound # io.elementary.desktop.wingpanel.sound
+    xkeyboard-config
   ];
 
   passthru = {

@@ -1,9 +1,7 @@
 {
-  stdenv,
+  buildDunePackage,
   lib,
   fetchFromGitHub,
-  ocaml,
-  findlib,
   ocsigen-toolkit,
   pgocaml_ppx,
   safepass,
@@ -12,18 +10,24 @@
   eliom,
   resource-pooling,
   ocsigen-ppx-rpc,
+  ocsigen-dune-rules,
+  js_of_ocaml-ppx_deriving_json,
 }:
 
-stdenv.mkDerivation {
-  pname = "ocaml${ocaml.version}-ocsigen-start";
-  version = "8.0.0";
+buildDunePackage (finalAttrs: {
+  pname = "ocsigen-start";
+  version = "9.0.0";
+
+  minimalOCamlVersion = "5.3";
 
   nativeBuildInputs = [
-    ocaml
-    findlib
     eliom
+    ocsigen-dune-rules
   ];
-  buildInputs = [ ocsigen-ppx-rpc ];
+  buildInputs = [
+    ocsigen-ppx-rpc
+    js_of_ocaml-ppx_deriving_json
+  ];
   propagatedBuildInputs = [
     pgocaml_ppx
     safepass
@@ -33,21 +37,15 @@ stdenv.mkDerivation {
     cohttp-lwt-unix
   ];
 
-  strictDeps = true;
-
-  patches = [
-    ./templates-dir.patch
-  ];
-
   src = fetchFromGitHub {
     owner = "ocsigen";
     repo = "ocsigen-start";
-    rev = "b64139e365ab1d244033133629431f7a73e3e054";
-    hash = "sha256-N6bPEibcN7WM23hSK4260+hZWo9PSRoSLjemF7m/9Ic=";
+    tag = finalAttrs.version;
+    hash = "sha256-Mcv0nj1GTV3vrOUA1KpJuQdriHE23+1fcbTPre3MX4o=";
   };
 
-  preInstall = ''
-    mkdir -p $OCAMLFIND_DESTDIR
+  postInstall = ''
+    ln -s $OCAMLFIND_DESTDIR/eliom/templates $dev/eliom-distillery-templates
   '';
 
   meta = {
@@ -57,8 +55,7 @@ stdenv.mkDerivation {
       An Eliom application skeleton, ready to use to build your own application with users, (pre)registration, notifications, etc.
     '';
     license = lib.licenses.lgpl21Only;
-    inherit (ocaml.meta) platforms;
     maintainers = [ lib.maintainers.gal_bolle ];
   };
 
-}
+})

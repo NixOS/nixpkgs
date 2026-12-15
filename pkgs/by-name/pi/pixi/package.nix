@@ -5,8 +5,11 @@
   fetchFromGitHub,
   pkg-config,
   installShellFiles,
+  makeBinaryWrapper,
   libgit2,
   openssl,
+  aws-lc,
+  zstd,
   buildPackages,
   versionCheckHook,
   nix-update-script,
@@ -14,31 +17,29 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pixi";
-  version = "0.63.2";
+  version = "0.86.0";
 
   src = fetchFromGitHub {
     owner = "prefix-dev";
     repo = "pixi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XI7NyZhqPAgQlagCsW0GulQaHxRfgI0X/wOM19phnSA=";
+    hash = "sha256-Ssuqjg7SBE7v7On9SNqhO2S+zAFbG5w6VUSqo1GdAfU=";
   };
 
-  cargoHash = "sha256-Tx3XHz7/t27WB2N2QqlLzpfilRD2+dwNvC54NF0kwz8=";
+  cargoHash = "sha256-n8c/9wTijkbPpwHHKvKJ/dbEynbQ/mt8sWujsIOcHFo=";
 
   nativeBuildInputs = [
     pkg-config
     installShellFiles
+    makeBinaryWrapper
   ];
 
   buildInputs = [
     libgit2
     openssl
+    aws-lc
+    zstd
   ];
-
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    OPENSSL_NO_VENDOR = 1;
-  };
 
   # As the version is updated, the number of failed tests continues to grow.
   doCheck = false;
@@ -55,6 +56,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ''
   );
 
+  postFixup = ''
+    wrapProgram $out/bin/pixi --set-default PIXI_TLS_ROOT_CERTS system
+  '';
+
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
@@ -68,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://pixi.sh/latest/CHANGELOG";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [
+      esteve
       xiaoxiangmoe
     ];
     mainProgram = "pixi";

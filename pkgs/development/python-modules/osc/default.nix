@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "osc";
-  version = "1.25.0";
+  version = "1.28.0";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "openSUSE";
     repo = "osc";
     rev = version;
-    hash = "sha256-ES4HhWlJx7fRf9rXWBeAANyCy1eC1Rz6yFczXvQ66Vo=";
+    hash = "sha256-Ti+645MnUlfdBLNlwNzADkZKIgo25GaHfcK7oxN2z9w=";
   };
 
   buildInputs = [ bashInteractive ]; # needed for bash-completion helper

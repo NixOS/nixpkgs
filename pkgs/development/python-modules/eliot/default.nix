@@ -6,10 +6,11 @@
 
   # build-system
   setuptools,
+  setuptools-scm,
+  versioneer,
 
   # dependencies
   boltons,
-  orjson,
   pyrsistent,
   zope-interface,
 
@@ -25,28 +26,26 @@
   daemontools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "eliot";
-  version = "1.17.5";
+  version = "1.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "itamarst";
     repo = "eliot";
-    tag = version;
-    hash = "sha256-x6zonKL6Ys1fyUjyOgVgucAN64Dt6dCzdBrxRZa+VDQ=";
+    tag = finalAttrs.version;
+    hash = "sha256-S7yjfyBE9eRmUT410PYSfKlrJtCaaFpOX+PPp1JjtyU=";
   };
 
-  patches = [
-    # Upstream PR: https://github.com/itamarst/eliot/pull/520
-    ./python-3.14.patch
+  build-system = [
+    setuptools
+    setuptools-scm
+    versioneer
   ];
-
-  build-system = [ setuptools ];
 
   dependencies = [
     boltons
-    orjson
     pyrsistent
     zope-interface
   ];
@@ -70,8 +69,8 @@ buildPythonPackage rec {
   meta = {
     description = "Logging library that tells you why it happened";
     homepage = "https://eliot.readthedocs.io";
-    changelog = "https://github.com/itamarst/eliot/blob/${version}/docs/source/news.rst";
+    changelog = "https://github.com/itamarst/eliot/blob/${finalAttrs.src.rev}/docs/source/news.rst";
     mainProgram = "eliot-prettyprint";
     license = lib.licenses.asl20;
   };
-}
+})

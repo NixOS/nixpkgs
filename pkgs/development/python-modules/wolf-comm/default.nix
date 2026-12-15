@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "wolf-comm";
-  version = "0.0.49";
+  version = "0.0.54";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "janrothkegel";
     repo = "wolf-comm";
     tag = version;
-    hash = "sha256-sbW0ZwCNjrFsI8pKWiWEUgQN7toP/OthvsZxTGI5x/I=";
+    hash = "sha256-RixJoXtyi3n+PStLeYHRUydL/iqfgVCSTBMn7HDHmRg=";
   };
 
   build-system = [ setuptools ];

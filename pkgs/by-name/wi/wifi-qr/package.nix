@@ -19,7 +19,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wifi-qr";
-  version = "0.4";
+  version = "0.5";
 
   outputs = [
     "out"
@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "kokoye2007";
     repo = "wifi-qr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tE+9bFDgiFS1Jj+AAwTMKjMh5wS5/gkRSQaCBR/riYQ=";
+    hash = "sha256-lwQWAPoS+NWCXrG40yjNsp90TiGFp9fJiszV2iaykRQ=";
   };
 
   buildInputs = [
@@ -92,7 +92,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "WiFi password sharing via QR codes";
     homepage = "https://github.com/kokoye2007/wifi-qr";
-    license = with lib.licenses; [ gpl3Plus ];
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ ambroisie ];
     mainProgram = "wifi-qr";
     platforms = lib.platforms.linux;

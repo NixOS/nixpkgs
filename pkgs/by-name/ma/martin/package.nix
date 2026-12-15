@@ -5,25 +5,34 @@
   buildNpmPackage,
   rustPlatform,
   pkg-config,
+
+  aws-lc,
+  maplibre-native,
   openssl,
+  sqlite,
+  zstd,
+
   postgresql,
   postgresqlTestHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "martin";
-  version = "1.4.0";
+  version = "1.16.1";
 
   src = fetchFromGitHub {
     owner = "maplibre";
     repo = "martin";
     tag = "martin-v${finalAttrs.version}";
-    hash = "sha256-wThCAR3SL454HyHAqbfGfUESPVTiOUMQDq37O/bjJbI=";
+    hash = "sha256-VFBdFTquqTOJQUl3m3pu5sPD8z7kvuQMclKcOhC5qGc=";
   };
 
   patches = [ ./dont-build-webui.patch ];
 
-  cargoHash = "sha256-6hPZ3Db6ezPmtBT4XClERiV+MCFZgNLTnZTOeCgRln8=";
+  cargoPatches = [ ./fix-build-gcc15.patch ];
+
+  cargoHash = "sha256-yZFVK6BaaGutxDWu0WFa6HZtdoIhgSADYclz+ULAy0s=";
 
   webui = buildNpmPackage {
     pname = "martin-ui";
@@ -37,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ln -sf ${finalAttrs.src}/demo/frontend/public/favicon.ico public/_/assets/favicon.ico
     '';
 
-    npmDepsHash = "sha256-ay8r+gvUVzza0GeJvrmtaEvppIc4wWjrqPGrK8oT+lA=";
+    npmDepsHash = "sha256-ngYv8qtpUEiseE//tDauzvTzWJxyN2QMYvyV6ObsSvc=";
 
     buildPhase = ''
       runHook preBuild
@@ -56,6 +65,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
+  # Fill in the missing implementation of the maplibre_native crate's
+  # `MLN_SYSTEM` (see env below), with pkg-config. To be replaced by the
+  # upstream version:
+  # https://github.com/maplibre/maplibre-native-rs/pull/310
+  postPatch = ''
+    patch -p1 -d "$cargoDepsCopy"/source-registry-0/maplibre_native-* < ${./maplibre-native-system.patch}
+  '';
+
   preBuild = ''
     rm -rf martin/martin-ui/dist
     cp -r ${finalAttrs.webui} martin/martin-ui/dist
@@ -63,7 +80,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    aws-lc
+    maplibre-native
+    openssl
+    sqlite
+    zstd
+  ];
 
   nativeCheckInputs = [
     postgresql
@@ -84,13 +107,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
   };
 
+  env = {
+    MLN_SYSTEM = 1;
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex=martin-v(.*)"
+      "--subpackage=webui"
+    ];
+  };
+
   meta = {
     description = "Blazing fast and lightweight PostGIS vector tiles server";
     homepage = "https://martin.maplibre.org/";
-    license = with lib.licenses; [
-      mit # or
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        mit
+        asl20
+      ];
     teams = [ lib.teams.geospatial ];
+    platforms = lib.platforms.unix;
   };
 })

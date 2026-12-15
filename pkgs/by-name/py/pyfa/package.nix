@@ -11,7 +11,7 @@
   copyDesktopItems,
 }:
 let
-  version = "2.66.1";
+  version = "2.71.0";
 in
 python3Packages.buildPythonApplication rec {
   inherit version;
@@ -22,8 +22,15 @@ python3Packages.buildPythonApplication rec {
     owner = "pyfa-org";
     repo = "Pyfa";
     tag = "v${version}";
-    hash = "sha256-lSX+ZCPUjXE5t8OmKcA9yD+g6Xiizj1Qi6+SstZbq2g=";
+    hash = "sha256-Aty2zvxhNQGX1qmC/fB76uY7XBn35XKtqzJaEyoMeBc=";
   };
+
+  patches = [
+    ./dark-theme-wxpython-4.2-compat.patch
+    # python-jose is marked insecure (CVE-2026-120459) and has no fixed release
+    # https://github.com/pyfa-org/Pyfa/pull/2835
+    ./use-pyjwt.patch
+  ];
 
   desktopItems = [
     (makeDesktopItem {
@@ -43,14 +50,15 @@ python3Packages.buildPythonApplication rec {
     matplotlib
     python-dateutil
     requests
-    sqlalchemy_1_4
+    sqlalchemy
     cryptography
     markdown2
+    packaging
     beautifulsoup4
     pyaml
     roman
     numpy
-    python-jose
+    pyjwt
     requests-cache
     pygobject3
   ];
@@ -72,7 +80,7 @@ python3Packages.buildPythonApplication rec {
   #
   # upstream does not include setup.py
   #
-  patchPhase = ''
+  postPatch = ''
     cat > setup.py <<EOF
       from setuptools import setup
       setup(

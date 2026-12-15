@@ -2,22 +2,23 @@
   lib,
   fetchFromCodeberg,
   buildGoModule,
-  tailwindcss_3,
+  tailwindcss_4,
+  nix-update-script,
 }:
 buildGoModule (finalAttrs: {
   pname = "rimgo";
-  version = "1.2.6";
+  version = "2.1.0";
 
   src = fetchFromCodeberg {
     owner = "rimgo";
     repo = "rimgo";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-PBzbCiRIDrtKH3j6jxmylPpwafR5qgRYDHgYP1m/+Ok=";
+    hash = "sha256-0c8UpYQ4Of2OuWAJHcO3d5ve/h9gdFlM0H2JQ14GAOk=";
   };
 
-  vendorHash = "sha256-nk1Pl9K62RjmBUgTlbp3u6cCoiEwpUHavfT3Oy0iyGU=";
+  vendorHash = "sha256-vxUImemG6rvcjoS/YResGhj45L3UoQ0b9+QBWQ2xc3k=";
 
-  nativeBuildInputs = [ tailwindcss_3 ];
+  nativeBuildInputs = [ tailwindcss_4 ];
 
   preBuild = ''
     tailwindcss -i static/tailwind.css -o static/app.css -m
@@ -28,6 +29,8 @@ buildGoModule (finalAttrs: {
     "-w"
     "-X codeberg.org/rimgo/rimgo/pages.VersionInfo=${finalAttrs.version}"
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Alternative frontend for Imgur";

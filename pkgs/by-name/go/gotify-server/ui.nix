@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-MKHpdRxL12T4/JVPCUE7nQresxnRBs9kvWGvfAhMESM=";
+    hash = "sha256-dkhaXsXWzBCwKY6H788duU65+R7i7LLIpTWkv1uW7oQ=";
   };
 
   nativeBuildInputs = [

@@ -4,6 +4,8 @@
   fetchFromGitHub,
   freezegun,
   dacite,
+  pyasn1,
+  pyprojectVersionPatchHook,
   pysnmp,
   pytest-asyncio,
   pytest-error-for-skips,
@@ -11,11 +13,12 @@
   pythonOlder,
   setuptools,
   syrupy,
+  tenacity,
 }:
 
 buildPythonPackage rec {
   pname = "brother";
-  version = "6.0.0";
+  version = "7.0.0";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -24,14 +27,20 @@ buildPythonPackage rec {
     owner = "bieniu";
     repo = "brother";
     tag = version;
-    hash = "sha256-kvR4891kaZFHKZhtgrrgtGJZUIwoYE5CsGUEQM7eKvs=";
+    hash = "sha256-m+4WdqAMcaTigQDtsuidb20oAClB6ogyTXHhih8/il0=";
   };
+
+  nativeBuildInputs = [
+    pyprojectVersionPatchHook
+  ];
 
   build-system = [ setuptools ];
 
   dependencies = [
     dacite
+    pyasn1
     pysnmp
+    tenacity
   ];
 
   nativeCheckInputs = [

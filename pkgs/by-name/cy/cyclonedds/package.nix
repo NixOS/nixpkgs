@@ -7,25 +7,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cyclonedds";
-  version = "0.10.5";
+  version = "11.1.0";
 
   src = fetchFromGitHub {
     owner = "eclipse-cyclonedds";
     repo = "cyclonedds";
-    rev = finalAttrs.version;
-    sha256 = "sha256-MQVUZ7PkxauoPpfxlhhAtsKztMe9tcZOpOzshuz/eb8=";
+    tag = finalAttrs.version;
+    hash = "sha256-7WfSAO12tKh33q71inmlQkaziiePVW4W+H9JRHZJJ1E=";
   };
-
-  patches = [
-    ./0001-Use-full-path-in-pkgconfig.patch
-  ];
 
   nativeBuildInputs = [ cmake ];
 
   meta = {
     description = "Eclipse Cyclone DDS project";
     homepage = "https://cyclonedds.io/";
-    license = with lib.licenses; [ epl20 ];
+    license = lib.licenses.epl20;
     maintainers = with lib.maintainers; [ bachp ];
   };
 })

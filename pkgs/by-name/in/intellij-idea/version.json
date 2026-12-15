@@ -1,0 +1,18 @@
+{
+  "version": "2026.3.1",
+  "buildNumber": "263.8311.190",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1.tar.gz",
+      "hash": "sha256-TH0mvZJB4Yj2pBnCLSLOCFEP0KdpSJVzYmmHvtFepPU="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.tar.gz",
+      "hash": "sha256-vvXf0jJGTw0KhyzlIOxHPooLFvqp5u0jFhDXPY9YxTg="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.dmg",
+      "hash": "sha256-idjCHqQCK7l/SRy4vsI+TfIpC9nOu0FZGyym6UbybTA="
+    }
+  }
+}

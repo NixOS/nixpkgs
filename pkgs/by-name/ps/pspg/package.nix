@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pspg";
-  version = "5.8.16";
+  version = "5.9.2";
 
   src = fetchFromGitHub {
     owner = "okbob";
     repo = "pspg";
     rev = finalAttrs.version;
-    sha256 = "sha256-7x1hTEl2WoOXZTbPfb/t0w4tl09paDD/uIPuyhLlMbk=";
+    sha256 = "sha256-XyJEsCzl7BPlbC+4mGlzdhdZfWY/NBpFiBC/I860/0U=";
   };
 
   nativeBuildInputs = [

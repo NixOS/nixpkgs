@@ -1,38 +1,47 @@
 {
-  ffmpeg_7-full,
+  ffmpeg_8-full,
   fetchFromGitHub,
-  fetchpatch2,
+  fetchurl,
   lib,
 }:
 
 let
-  version = "7.1.2-2";
+  version = "8.1.3-2";
 in
 
-(ffmpeg_7-full.override {
+(ffmpeg_8-full.override {
   inherit version; # Important! This sets the ABI.
   source = fetchFromGitHub {
     owner = "jellyfin";
     repo = "jellyfin-ffmpeg";
-    rev = "v${version}";
-    hash = "sha256-0dUQ/3843wWpb10XZl3ddCbjjbFGWh3eoNH4EuWSQiQ=";
+    tag = "v${version}";
+    hash = "sha256-m6A/d7WszBzAqRAVkzN0PL0do9vZlceucDBgwT5VILE=";
   };
+  buildFfplay = false; # requires SDL2 which gets disabled
+  buildFfprobe = true; # required by various programs like Immich
+
+  # dependencies with big closure sizes that are not enabled by upstream in
+  # https://github.com/jellyfin/jellyfin-ffmpeg/tree/jellyfin/builder/scripts.d
+  withFrei0r = false;
+  withRav1e = false;
+  withSamba = false;
+  withSdl2 = false;
+  withWhisper = false;
 }).overrideAttrs
   (old: {
     pname = "jellyfin-ffmpeg";
 
-    configureFlags = old.configureFlags ++ [
-      "--extra-version=Jellyfin"
-      "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
+    patches = (old.patches or [ ]) ++ [
+      # Backport jellyfin/jellyfin-ffmpeg#806 (merged, not yet released): keep the display matrix
+      # (rotation) through the filter graph with -noautorotate. Remove on the next version bump.
+      (fetchurl {
+        url = "https://github.com/jellyfin/jellyfin-ffmpeg/raw/64bf9db0fcc51454f129eb6f8d817ad43f476695/debian/patches/0107-backport-fixes-to-preserve-display-matrix-in-filter-graph.patch";
+        hash = "sha256-NbCjHoLk2r39+Gg/z3xQoqrsKaCpe8Wpc60kuDIR/1g=";
+      })
     ];
 
-    # Clobber upstream patches as they don't apply to the Jellyfin fork
-    patches = [
-      (fetchpatch2 {
-        name = "lcevcdec-4.0.0-compat.patch";
-        url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/fa23202cc7baab899894e8d22d82851a84967848.patch";
-        hash = "sha256-Ixkf1xzuDGk5t8J/apXKtghY0X9cfqSj/q987zrUuLQ=";
-      })
+    configureFlags = old.configureFlags ++ [
+      "--extra-version=Jellyfin"
     ];
 
     postPatch = ''
@@ -41,6 +50,11 @@ in
       done
 
       ${old.postPatch or ""}
+
+      # Avoid a collision with libc++'s <version> on case-insensitive filesystems.
+      mv VERSION{,.bak}
+      substituteInPlace ffbuild/version.sh \
+        --replace-fail "cat VERSION" "cat VERSION.bak"
     '';
 
     meta = {
@@ -48,7 +62,10 @@ in
       changelog = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/tag/v${version}";
       description = "${old.meta.description} (Jellyfin fork)";
       homepage = "https://github.com/jellyfin/jellyfin-ffmpeg";
-      maintainers = with lib.maintainers; [ justinas ];
+      maintainers = with lib.maintainers; [
+        dotlambda
+        justinas
+      ];
       pkgConfigModules = [ "libavutil" ];
     };
   })

@@ -145,9 +145,25 @@ let
 
   # Discover configured detectors for acceleration support
   detectors = attrValues cfg.settings.detectors or { };
-  withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
-  withCoralPCI = any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
+  hasDetector =
+    {
+      type,
+      devicePrefix ? null,
+    }:
+    any (
+      d: d.type == type && (devicePrefix == null || hasPrefix devicePrefix (d.device or ""))
+    ) detectors;
+
+  withCoralUSB = hasDetector {
+    type = "edgetpu";
+    devicePrefix = "usb";
+  };
+  withCoralPCI = hasDetector {
+    type = "edgetpu";
+    devicePrefix = "pci";
+  };
   withCoral = withCoralPCI || withCoralUSB;
+  withOpenVINO = hasDetector { type = "openvino"; };
 in
 
 {
@@ -284,7 +300,6 @@ in
       additionalModules = with pkgs.nginxModules; [
         develkit
         rtmp
-        secure-token
         set-misc
         vod
       ];
@@ -321,6 +336,8 @@ in
             recommendedProxySettings = true;
             extraConfig = ''
               internal;
+              # $go2rtc_stream_proxy is only set by the go2rtc stream locations
+              uninitialized_variable_warn off;
 
               # Strip all request headers
               proxy_pass_request_headers off;
@@ -328,6 +345,9 @@ in
               # Pass info about the request
               proxy_set_header X-Original-Method $request_method;
               proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
+              # set by the go2rtc stream locations; client headers are not forwarded, so
+              # this cannot be spoofed
+              proxy_set_header X-Go2rtc-Stream-Proxy $go2rtc_stream_proxy;
               proxy_set_header X-Server-Port $server_port;
               proxy_set_header Content-Length "";
 
@@ -370,21 +390,24 @@ in
               # Smaller segments, faster generation, better browser compatibility
               vod_hls_container_format fmp4;
 
-              secure_token $args;
-              secure_token_types application/vnd.apple.mpegurl;
+              # fMP4 playlists use EXT-X-MAP, which requires HLS protocol
+              # version 6 (RFC 8216 section 7); the module default is 4
+              vod_hls_version 6;
+
+              # Pass the playlist's query args (e.g. Home Assistant's authSig) on
+              # to every URL in it. These match the only URL endings vod writes
+              # with fmp4 and no subtitles.
+              sub_filter_types application/vnd.apple.mpegurl;
+              sub_filter_once off;
+              sub_filter '.m3u8' '.m3u8$is_args$args';
+              sub_filter '.m4s' '.m4s$is_args$args';
+              sub_filter '.mp4"' '.mp4$is_args$args"';
 
               add_header Cache-Control "no-store";
               expires off;
 
               keepalive_disable safari;
-
-              # vod module returns 502 for non-existent media
-              # https://github.com/kaltura/nginx-vod-module/issues/468
-              error_page 502 =404 /vod-not-found;
             '';
-          };
-          "/vod-not-found" = {
-            return = 404;
           };
           "/stream/" = {
             alias = "/var/cache/frigate/stream/";
@@ -405,7 +428,9 @@ in
             extraConfig = nginxAuthRequest + ''
               types {
                   video/mp4 mp4;
-                  image/jpeg jpg;
+                  image/jpeg jpg jpeg;
+                  image/png png;
+                  image/webp webp;
               }
 
               expires 7d;
@@ -444,40 +469,56 @@ in
           "/ws" = {
             proxyPass = "http://frigate-mqtt-ws/";
             recommendedProxySettings = true;
-            proxyWebsockets = true;
-            extraConfig = nginxAuthRequest + nginxProxySettings;
+            extraConfig =
+              nginxAuthRequest
+              + nginxProxySettings
+              + ''
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
+              '';
           };
           "/live/jsmpeg" = {
             proxyPass = "http://frigate-jsmpeg/";
             recommendedProxySettings = true;
-            proxyWebsockets = true;
-            extraConfig = nginxAuthRequest + nginxProxySettings;
+            extraConfig =
+              nginxAuthRequest
+              + nginxProxySettings
+              + ''
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
+              '';
           };
           # frigate lovelace card uses this path
           "/live/mse/api/ws" = {
             proxyPass = "http://frigate-go2rtc/api/ws";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
               + nginxProxySettings
               + ''
+                # tells /auth to apply the go2rtc stream checks
+                set $go2rtc_stream_proxy 1;
                 limit_except GET {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           "/live/webrtc/api/ws" = {
             proxyPass = "http://frigate-go2rtc/api/ws";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
               + nginxProxySettings
               + ''
+                # tells /auth to apply the go2rtc stream checks
+                set $go2rtc_stream_proxy 1;
                 limit_except GET {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           # pass through go2rtc player
@@ -493,31 +534,21 @@ in
                 }
               '';
           };
-          # frontend uses this to fetch the version
-          "/api/go2rtc/api" = {
-            proxyPass = "http://frigate-go2rtc/api";
-            recommendedProxySettings = true;
-            extraConfig =
-              nginxAuthRequest
-              + nginxProxySettings
-              + ''
-                limit_except GET {
-                    deny  all;
-                }
-              '';
-          };
           # integrationn uses this to add webrtc candidate
           "/api/go2rtc/webrtc" = {
             proxyPass = "http://frigate-go2rtc/api/webrtc";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
               + nginxProxySettings
               + ''
+                # tells /auth to apply the go2rtc stream checks
+                set $go2rtc_stream_proxy 1;
                 limit_except POST {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           "~* /api/.*\\.(jpg|jpeg|png|webp|gif)$" = {
@@ -541,11 +572,12 @@ in
                 expires off;
 
                 proxy_cache frigate_api_cache;
+                proxy_cache_key "$scheme$proxy_host$request_uri|$role|$groups|$user";
                 proxy_cache_lock on;
                 proxy_cache_use_stale updating;
                 proxy_cache_valid 200 5s;
                 proxy_cache_bypass $http_x_cache_bypass;
-                proxy_no_cache $should_not_cache;
+                proxy_no_cache $frigate_should_not_cache;
                 add_header X-Cache-Status $upstream_cache_status;
 
                 location /api/vod/ {
@@ -557,6 +589,13 @@ in
                 }
 
                 location /api/login {
+                    auth_request off;
+                    rewrite ^/api(/.*)$ $1 break;
+                    proxy_pass http://frigate-api;
+                    ${nginxProxySettings}
+                }
+
+                location /api/logout {
                     auth_request off;
                     rewrite ^/api(/.*)$ $1 break;
                     proxy_pass http://frigate-api;
@@ -691,12 +730,29 @@ in
                 }
             }
         }
+
       '';
       appendHttpConfig = ''
         # frigate
-        map $sent_http_content_type $should_not_cache {
+        map $sent_http_content_type $frigate_should_not_cache {
           'application/json' 0;
           default 1;
+        }
+
+        # Only a WebSocket handshake to a backend that serves WebSockets is forwarded
+        # as an upgrade. The API has no upgrade routes, and an HTTP server that is
+        # sent an Upgrade header it does not act on may leave the request body
+        # unread and parse it as the next request on the connection.
+        map "$proxy_host:$http_upgrade" $frigate_forward_upgrade {
+            volatile;
+            default "";
+            "~*^(mqtt_ws|jsmpeg|go2rtc):websocket$" "websocket";
+        }
+        # An empty Connection header keeps upstream connections reusable
+        map $frigate_forward_upgrade $frigate_forward_connection {
+            volatile;
+            default "";
+            "websocket" "Upgrade";
         }
       '';
     };
@@ -725,7 +781,10 @@ in
         "multi-user.target"
       ];
       environment = {
-        CONFIG_FILE = "/run/frigate/frigate.yml";
+        # Frigate keeps some of its persistent runtime state in a file next to the configuration,
+        # so the config must also live in persistent storage (even though we overwrite it on every
+        # startup.)
+        CONFIG_FILE = "/var/lib/frigate/frigate.yml";
         HOME = "/var/lib/frigate";
         PYTHONPATH = cfg.package.pythonPath;
       }
@@ -746,7 +805,6 @@ in
         ]
         ++ optionals (!stdenv.hostPlatform.isAarch64) [
           # not available on aarch64-linux
-          intel-gpu-tools
           rocmPackages.rocminfo
         ];
       serviceConfig = {
@@ -755,7 +813,7 @@ in
             ${lib.getExe pkgs.findutils} /var/cache/frigate -not -path '/var/cache/frigate/model_cache/*' -type f -delete
           '')
           (pkgs.writeShellScript "frigate-create-writable-config" ''
-            cp --no-preserve=mode ${configFile} /run/frigate/frigate.yml
+            cp --no-preserve=mode ${configFile} "$CONFIG_FILE"
           '')
         ]
         ++ lib.optionals (!config.systemd.services.frigate.environment ? LIBAVFORMAT_VERSION_MAJOR) [
@@ -767,6 +825,7 @@ in
         ];
         EnvironmentFile = [ "-/run/frigate/ffmpeg-env" ];
         ExecStart = "${cfg.package.python.interpreter} -m frigate";
+        KillMode = "mixed";
         Restart = "on-failure";
         SyslogIdentifier = "frigate";
 
@@ -774,11 +833,10 @@ in
         Group = "frigate";
         SupplementaryGroups = [ "render" ] ++ optionals withCoral [ "coral" ];
 
-        AmbientCapabilities = optionals (elem cfg.vaapiDriver [
-          "i965"
-          "iHD"
-        ]) [ "CAP_PERFMON" ]; # for intel_gpu_top
+        # No capabilities
+        CapabilityBoundingSet = [ "" ];
 
+        # Allow delegating access
         UMask = "0027";
 
         StateDirectory = "frigate";
@@ -786,6 +844,7 @@ in
 
         # Caches
         PrivateTmp = true;
+        TemporaryFileSystem = "/dev/shm:mode=1777,nosuid,nodev";
         CacheDirectory = [
           "frigate"
           # https://github.com/blakeblackshear/frigate/discussions/18129
@@ -795,10 +854,61 @@ in
 
         # Sockets/IPC
         RuntimeDirectory = "frigate";
+        RemoveIPC = true;
 
         # Reduce visible process scope to cgroup
         ProtectProc = "invisible";
+
+        # Allow wide /proc inspection, e.g. for cpuinfo
+        ProcSubset = "all";
+
+        # Protect various system locations/interfaces
+        ProtectControlGroups = true;
+        ProtectHome = true;
+        ProtectHostname = true;
+        ProtectKernelLogs = true;
+        ProtectKernelModules = true;
+        ProtectKernelTunables = true;
+        ProtectSystem = "strict";
+
+        # OpenVINO calls `mprotect(PROT_READ|PROT_WRITE|PROT_EXEC)` as confirmed by strace. See
+        # #575222.
+        MemoryDenyWriteExecute = !withOpenVINO;
+
+        # No ABI personality changes
+        LockPersonality = true;
+
+        # Only IP/Unix sockets
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ]
+        ++ optionals withCoralUSB [ "AF_NETLINK" ];
+
+        # Deny namespace creation
+        RestrictNamespaces = true;
+
+        # No privilege escalation
+        NoNewPrivileges = true;
+        RestrictSUIDSGID = true;
+
+        # No realtime schedulign
+        RestrictRealtime = true;
+
+        # Restrict allowed syscalls
+        SystemCallFilter = [
+          "@system-service"
+          "~@privileged"
+        ];
+        SystemCallArchitectures = "native";
+        SystemCallErrorNumber = "EPERM";
       };
+    };
+
+    systemd.tmpfiles.settings."frigate" = {
+      # prevent gc of multiprocessing forkserver socket due to default systemd tmpfiles rules
+      "/tmp/systemd-private-%b-${config.systemd.services.frigate.name}-*/tmp/pymp-*".x = { };
     };
   };
 }

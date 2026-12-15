@@ -72,7 +72,6 @@
   kbruch = callPackage ./kbruch { };
   kcachegrind = callPackage ./kcachegrind { };
   kcalc = callPackage ./kcalc { };
-  kcalutils = callPackage ./kcalutils { };
   kcharselect = callPackage ./kcharselect { };
   kclock = callPackage ./kclock { };
   kcolorchooser = callPackage ./kcolorchooser { };
@@ -97,7 +96,9 @@
   kdf = callPackage ./kdf { };
   kdialog = callPackage ./kdialog { };
   kdiamond = callPackage ./kdiamond { };
+  kdominate = callPackage ./kdominate { };
   keditbookmarks = callPackage ./keditbookmarks { };
+  keepsecret = callPackage ./keepsecret { };
   keysmith = callPackage ./keysmith { };
   kfind = callPackage ./kfind { };
   kfourinline = callPackage ./kfourinline { };
@@ -136,7 +137,6 @@
   kmail-account-wizard = callPackage ./kmail-account-wizard { };
   kmailtransport = callPackage ./kmailtransport { };
   kmbox = callPackage ./kmbox { };
-  kmime = callPackage ./kmime { };
   kmines = callPackage ./kmines { };
   kmix = callPackage ./kmix { };
   kmousetool = callPackage ./kmousetool { };
@@ -198,7 +198,6 @@
   kwordquiz = callPackage ./kwordquiz { };
   libgravatar = callPackage ./libgravatar { };
   libkcddb = callPackage ./libkcddb { };
-  libkcompactdisc = callPackage ./libkcompactdisc { };
   libkdcraw = callPackage ./libkdcraw { };
   libkdegames = callPackage ./libkdegames { };
   libkdepim = callPackage ./libkdepim { };
@@ -232,6 +231,9 @@
   pim-data-exporter = callPackage ./pim-data-exporter { };
   pim-sieve-editor = callPackage ./pim-sieve-editor { };
   pimcommon = callPackage ./pimcommon { };
+  plasma-camera = callPackage ./plasma-camera { };
+  plasma-phonebook = callPackage ./plasma-phonebook { };
+  plasma-settings = callPackage ./plasma-settings { };
   plasmatube = callPackage ./plasmatube { };
   poxml = callPackage ./poxml { };
   qmlkonsole = callPackage ./qmlkonsole { };

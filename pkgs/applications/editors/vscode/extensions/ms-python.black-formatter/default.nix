@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     publisher = "ms-python";
     name = "black-formatter";
-    version = "2025.2.0";
-    hash = "sha256-EPtxcp42KunVwVdT/xhVzuwvQ+5VswGNnOZpYXZOP04=";
+    version = "2026.8.0";
+    hash = "sha256-k5LZwKZI4DOTp6cEgUwzU0SKj0amjZ3U40dXgR5Y03s=";
   };
 
   meta = {

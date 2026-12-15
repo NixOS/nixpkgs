@@ -16,6 +16,7 @@
   libwebp,
   opencolorio,
   openexr,
+  openjpeg,
   openjph,
   ptex,
   python3Packages,
@@ -26,13 +27,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openimageio";
-  version = "3.1.11.0";
+  version = "3.1.18.1";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "OpenImageIO";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7VP/XSYti8YbFQwofAXAolsHc0rEHw14oqN0359LYJg=";
+    hash = "sha256-zFi1ZuBvlv1Fs0q/qJHELrWXlmCwhi9NlHf1+AlNa7c=";
   };
 
   outputs = [
@@ -42,10 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     unzip
-  ];
+  ]
+  ++ lib.optional enablePython python3Packages.python;
 
   buildInputs = [
     boost
@@ -60,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     libultrahdr
     opencolorio
     openexr
+    openjpeg
     openjph
     ptex
     robin-map

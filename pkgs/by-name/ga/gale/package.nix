@@ -14,10 +14,14 @@
   pkg-config,
   wrapGAppsHook3,
 
+  aws-lc,
   glib-networking,
   libsoup_3,
+  libssh2,
   openssl,
+  sqlite,
   webkitgtk_4_1,
+  zlib,
 
   nix-update-script,
 }:
@@ -38,13 +42,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gale";
-  version = "1.13.0";
+  version = "1.24.0";
 
   src = fetchFromGitHub {
     owner = "Kesomannen";
     repo = "gale";
     tag = finalAttrs.version;
-    hash = "sha256-q/DBgAOFyIqhagWffJ6z+F7TXAZd7otPOGJI4oid4vM=";
+    hash = "sha256-fztXtWAJTEi2hQ3YdCW3/CIAF0WPLr3KZQW1J6zUjWw=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -56,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ;
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-bCGiYVmoWjpwneTQUwetna7u29BMIv48qWgZ2gd93hQ=";
+    hash = "sha256-Duwy8cKOnMT8s0SWrxiBvkK/v1s9En0i+7z4NuY/m9E=";
   };
 
   postPatch = ''
@@ -70,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
-  cargoHash = "sha256-V8MKgicqHU9kEMTw17xeM2pzzkAlGBZJ2j4W5OEIit0=";
+  cargoHash = "sha256-wSXCed5CK+GxxDIXmWcSwwFJesAKVJ550CNADkdjWcg=";
 
   nativeBuildInputs = [
     jq
@@ -84,11 +88,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     glib-networking # needed to load icons
     libsoup_3
+    libssh2
     openssl
+    sqlite
     webkitgtk_4_1
+    zlib
   ];
+
+  postInstall = ''
+    install -Dm644 flatpak/com.kesomannen.gale.metainfo.xml -t $out/share/metainfo
+  '';
 
   passthru.updateScript = nix-update-script { };
 
@@ -100,6 +112,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       tomasajt
       notohh
+      gegnep
     ];
     platforms = lib.platforms.linux;
   };

@@ -45,7 +45,6 @@ lib:
 # versions in the future, or customize this one further.
 {
   bash,
-  bridge-utils,
   btrfs-progs,
   buildGoModule,
   conntrack-tools,
@@ -215,6 +214,8 @@ let
       version = k3sCNIVersion;
       vendorHash = null;
 
+      __structuredAttrs = true;
+
       subPackages = [ "." ];
 
       src = fetchFromGitHub {
@@ -300,6 +301,8 @@ let
       pname = "k3s-bin";
       version = k3sVersion;
 
+      __structuredAttrs = true;
+
       src = k3sRepo;
       vendorHash = k3sVendorHash;
 
@@ -360,6 +363,7 @@ let
     (buildGoModule {
       pname = "k3s-containerd";
       version = containerdVersion;
+      __structuredAttrs = true;
       src = fetchFromGitHub {
         owner = "k3s-io";
         repo = "containerd";
@@ -377,6 +381,7 @@ buildGoModule (finalAttrs: {
   pname = "k3s";
   version = k3sVersion;
   pos = builtins.unsafeGetAttrPos "k3sVersion" attrs;
+  __structuredAttrs = true;
 
   tags = [
     "libsqlite3"
@@ -418,7 +423,6 @@ buildGoModule (finalAttrs: {
     nftables
     iproute2
     ipset
-    bridge-utils
     ethtool
     util-linuxMinimal # kubelet wants 'nsenter' and 'mount' from util-linux: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-705994388
     conntrack-tools

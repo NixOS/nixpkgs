@@ -45,7 +45,7 @@ let
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-gOw0KUFyZEMONwLwlHSiV+ZZ7JQhjZwg708Q1IciUfo=";
+    outputHash = "sha256-T5AFOjpbpnDrfDkHMAD6GqLiZIaIp0uvBJXiHMU+elw=";
 
     doCheck = false;
   };

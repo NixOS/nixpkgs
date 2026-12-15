@@ -65,10 +65,16 @@ let
         sha256 = details.description.sha256;
       };
     in
-    runCommand "pub-${name}-${details.version}" { passthru.packageRoot = "."; } ''
-      mkdir -p "$out"
-      tar xf '${archive}' -C "$out"
-    '';
+    runCommand "pub-${name}-${details.version}"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+        passthru.packageRoot = ".";
+      }
+      ''
+        mkdir -p "$out"
+        tar xf '${archive}' -C "$out"
+      '';
 
   mkGitDependencySource =
     name: details:
@@ -94,13 +100,17 @@ let
 
   mkPathDependencySource =
     name: details:
-    assert lib.assertMsg details.description.relative
-      "Only relative paths are supported - ${name} has an absolue path!";
+    assert
+      details.description.relative
+      || throw "Only relative paths are supported - ${name} has an absolue path!";
     (
       if lib.isDerivation src then
         src
       else
-        (runCommand "pub-${name}-${details.version}" { } ''cp -r '${src}' "$out"'')
+        (runCommand "pub-${name}-${details.version}" {
+          strictDeps = true;
+          __structuredAttrs = true;
+        } ''cp -r '${src}' "$out"'')
     ).overrideAttrs
       (
         {
@@ -150,7 +160,7 @@ let
                 "sdk" = mkSdkDependencySource;
               }
               .${details.source}
-              name
+                name
             )
               details
           ))

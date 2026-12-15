@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  pkgsStatic,
   fetchurl,
   versionCheckHook,
   libpcap,
@@ -16,11 +17,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nmap";
-  version = "7.99";
+  version = "7.993";
 
   src = fetchurl {
     url = "https://nmap.org/dist/nmap-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-31Ekkv/RCOU6J6BvJthjW76J4OVpRV3I/+8FjANdUbI=";
+    hash = "sha256-Jw5V8EkVv87LXbj+uVnUxbqGpIwJRSCk8cB1ceHHnFk=";
   };
 
   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -38,6 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     install -m 444 -D nselib/data/passwords.lst $out/share/wordlists/nmap.lst
+
+    # ncat trusts the union of the OpenSSL default store and this vendored bundle.
+    # Remove the bundle so that ncat uses only the system store.
+    rm -r $out/share/ncat
   '';
 
   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -53,11 +58,15 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     pcre2
-    liblinear
     libssh2
     libpcap
     openssl
     zlib
+  ]
+  ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+    # If we omit liblinear, nmap will build it from vendored sources, which they patch for broader
+    # platform support v.s. upstream liblinear (e.g. it supports static linking).
+    liblinear
   ];
 
   enableParallelBuilding = true;
@@ -70,12 +79,17 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckProgramArg = "-V";
   doInstallCheck = true;
 
+  passthru.tests = {
+    static = pkgsStatic.nmap;
+  };
+
   meta = {
     description = "Free and open source utility for network discovery and security auditing";
     homepage = "http://www.nmap.org";
     changelog = "https://nmap.org/changelog.html#${finalAttrs.version}";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.all;
+    mainProgram = "nmap";
     maintainers = with lib.maintainers; [
       thoughtpolice
       fpletz

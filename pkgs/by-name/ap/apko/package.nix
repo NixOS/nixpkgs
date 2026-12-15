@@ -7,17 +7,18 @@
   installShellFiles,
   versionCheckHook,
   buildPackages,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "apko";
-  version = "1.1.12";
+  version = "1.5.13";
 
   src = fetchFromGitHub {
     owner = "chainguard-dev";
     repo = "apko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UqvmHIHHMNJ3VX6UT/CdK6vhrAW6TLwtfvmRPPGXjVI=";
+    hash = "sha256-9Yu+gjuVAJ+NoUKBrJ3nJDpS//VL9PEqd35YdCn8rqo=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -29,7 +30,7 @@ buildGoModule (finalAttrs: {
       find "$out" -name .git -print0 | xargs -0 rm -rf
     '';
   };
-  vendorHash = "sha256-Pi0egpWT/12CZI84NtJKYpRT7OwzwF9MTq9Q+9DN2cw=";
+  vendorHash = "sha256-tl/tRpqeYU3oMFJOnaubLqYLAbv44ioYPDnhJ52TFlQ=";
 
   excludedPackages = [
     "internal/gen-jsonschema"
@@ -55,7 +56,7 @@ buildGoModule (finalAttrs: {
   # skip tests on darwin due to some local networking failures
   # `__darwinAllowLocalNetworking = true;` wasn't sufficient for
   # aarch64 or x86_64
-  doCheck = !stdenv.isDarwin;
+  doCheck = !stdenv.hostPlatform.isDarwin;
   preCheck = ''
     # some test data include SOURCE_DATE_EPOCH (which is different from our default)
     # and the default version info which we get by unsetting our ldflags
@@ -63,10 +64,35 @@ buildGoModule (finalAttrs: {
     unset ldflags
   '';
 
-  checkFlags = [
-    # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover"
-  ];
+  checkFlags =
+    let
+      skippedTests = [
+        # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+        "TestInitDB_ChainguardDiscovery"
+        "TestFetchPackage"
+        "TestLock/apko-discover"
+        # sandbox setuid/setgid restrictions
+        "TestSpecialModeBits"
+        "TestSeedOverride_SpecialModeBits"
+        # chown to root fails with EINVAL in the sandbox, where uid 0 is unmapped
+        "TestBuildCPIOCmd"
+        "TestInstallRejectsControlCharactersInEntryName"
+        "TestInstallRejectsControlCharactersByEntryType"
+        "TestInstallAcceptsLegitimateEntryNames"
+        "TestInstallFailureMakesTheInstanceRefuseFurtherInstalls"
+        "TestSuccessfulInstallsDoNotPoisonTheInstance"
+        "TestInstallAPKFilesModesOnDisk"
+        "TestInstallSetuidBinary"
+        "TestInstallPathRejectsUnrepresentableRootPermissions"
+        "TestLchownDoesNotFollowSymlink"
+        "TestLchownTrailingSlash"
+        "TestMutatePermissionsRecursiveDoesNotFollowSymlinks"
+        "TestMutatePermissionsRecursiveDanglingSymlink"
+        "TestMutatePermissionsNonRecursiveFollowsSymlink"
+        "TestMutatePermissionsRecursiveSymlinkPathIsFollowed"
+      ];
+    in
+    [ "-skip=${lib.concatStringsSep "|" skippedTests}" ];
 
   postInstall =
     let
@@ -86,6 +112,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://apko.dev/";

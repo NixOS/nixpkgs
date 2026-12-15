@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   bzip2,
   callPackage,
   coreutils,
@@ -28,11 +29,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "graphicsmagick";
-  version = "1.3.46";
+  version = "1.3.49";
 
   src = fetchurl {
     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${finalAttrs.version}.tar.xz";
-    hash = "sha256-x8cGpQXpxsN2QVa7lKDJZE15ExeF3xWonJ+HIdGr0GE=";
+    hash = "sha256-fvoHDcMRFrQxUGGzn4S8cYHosGC/YSFOya+FETGvnIE=";
   };
 
   outputs = [
@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     bzip2
     freetype
     ghostscript
@@ -57,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     nukeReferences
     pkg-config
@@ -68,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
     # specify delegates explicitly otherwise `gm` will invoke the build
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
+    # Host delegate programs, which configure does not find in PATH
+    "DOTDecodeDelegate=${lib.getExe' graphviz "dot"}"
+    "PSDelegate=${lib.getExe ghostscript}"
     (lib.enableFeature true "shared")
     (lib.withFeature true "frozenpaths")
     (lib.withFeatureAs true "quantum-depth" (toString quantumdepth))
@@ -111,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
       including important formats like DPX, GIF, JPEG, JPEG-2000, JXL, PNG, PDF,
       PNM, TIFF, and WebP.
     '';
-    license = with lib.licenses; [ mit ];
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ ambossmann ];
     mainProgram = "gm";
     platforms = lib.platforms.all;

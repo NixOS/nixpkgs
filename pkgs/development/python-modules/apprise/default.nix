@@ -23,12 +23,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "apprise";
-  version = "1.9.9";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-/WIsDfFr3HntOFU5c1VzSIyv4kBdJXR+h+69awmyYBI=";
+    hash = "sha256-NZs3Mgy3zRaaV6R1NGv+rM21B0swfGq6o697YnkLG1I=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -58,6 +58,9 @@ buildPythonPackage (finalAttrs: {
     pytest-mock
     pytestCheckHook
   ];
+
+  # HTTP tests start local servers.
+  __darwinAllowLocalNetworking = true;
 
   postInstall = ''
     installManPage packaging/man/apprise.1

@@ -8,11 +8,11 @@
   hatchling,
 
   # dependencies
+  burner-redis,
   cloudpickle,
-  fakeredis,
+  cronsim,
   opentelemetry-api,
-  opentelemetry-exporter-prometheus,
-  opentelemetry-instrumentation,
+  opentelemetry-sdk,
   prometheus-client,
   py-key-value-aio,
   python-json-logger,
@@ -20,36 +20,35 @@
   rich,
   typer,
   typing-extensions,
+  uncalled-for,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pydocket";
-  version = "0.17.1";
+  version = "0.31.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chrisguidry";
     repo = "docket";
-    tag = finalAttrs.version;
-    hash = "sha256-p3FqIHulsBxI7oyiahEruARXBuA2QAYdQeVh83OFHbg=";
+    tag = "python/v${finalAttrs.version}";
+    hash = "sha256-Fhk4AF6XnWO1iw12wcLrCEwpOiTtqn64wpQ4InzG/d4=";
   };
+
+  sourceRoot = "${finalAttrs.src.name}/python";
+
+  pythonRelaxDeps = [ "opentelemetry-api" ];
 
   build-system = [
     hatch-vcs
     hatchling
   ];
 
-  pythonRelaxDeps = [
-    "fakeredis"
-    "opentelemetry-exporter-prometheus"
-    "opentelemetry-instrumentation"
-  ];
   dependencies = [
+    burner-redis
     cloudpickle
-    fakeredis
+    cronsim
     opentelemetry-api
-    opentelemetry-exporter-prometheus
-    opentelemetry-instrumentation
     prometheus-client
     py-key-value-aio
     python-json-logger
@@ -57,10 +56,16 @@ buildPythonPackage (finalAttrs: {
     rich
     typer
     typing-extensions
+    uncalled-for
   ]
-  ++ fakeredis.optional-dependencies.lua
   ++ py-key-value-aio.optional-dependencies.memory
   ++ py-key-value-aio.optional-dependencies.redis;
+
+  optional-dependencies = {
+    metrics = [
+      opentelemetry-sdk
+    ];
+  };
 
   pythonImportsCheck = [ "docket" ];
 

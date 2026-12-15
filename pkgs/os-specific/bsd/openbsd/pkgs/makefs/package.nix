@@ -13,5 +13,5 @@ mkDerivation {
     ln -s $BSDSRCDIR $BSDSRCDIR/usr.sbin/makefs/include/bsdroot
     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$BSDSRCDIR/usr.sbin/makefs/include"
   '';
-  meta.platforms = lib.platforms.all;
+  meta.platforms = lib.platforms.openbsd ++ lib.platforms.linux;
 }

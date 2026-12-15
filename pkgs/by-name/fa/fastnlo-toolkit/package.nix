@@ -27,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "import sys, os, py_compile, imp" "import sys, os, py_compile, importlib" \
       --replace-fail "imp." "importlib." \
       --replace-fail "hasattr(imp" "hasattr(importlib"
+  ''
+  + lib.optionalString (withPython && stdenv.hostPlatform.isDarwin) ''
+    # Regenerate SWIG bindings for C++17+ libc++ compatibility and allow dynamic Python symbol lookup
+    rm -f pyext/fastnlo_wrap.cc pyext/fastnlo_wrap.h pyext/fastnlo.py
+    mkdir -p pyext/.deps
+    substituteInPlace pyext/Makefile.in \
+      --replace-fail "_fastnlo_la_LDFLAGS = -module -shared -avoid-version" \
+                     "_fastnlo_la_LDFLAGS = -module -shared -avoid-version -Wl,-undefined,dynamic_lookup"
   '';
 
   patches = [
@@ -48,13 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withPython python
   ++ lib.optional (withPython && python.isPy3k) ncurses;
 
-  propagatedNativeBuildInputs = lib.optional withPython [ swig ];
+  propagatedNativeBuildInputs = lib.optional withPython swig;
   propagatedBuildInputs = [
     zlib
   ]
-  ++ lib.optional withPython [
-    python.pkgs.distutils
-  ];
+  ++ lib.optional withPython python.pkgs.distutils;
 
   preConfigure = ''
     substituteInPlace ./fastnlotoolkit/Makefile.in \
@@ -105,6 +111,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ veprbl ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

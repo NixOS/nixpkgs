@@ -6,7 +6,7 @@
   ninja,
   pkg-config,
   libusb1,
-  systemd,
+  systemdLibs,
   libudev0-shim,
   gtk3, # utils
 }:
@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
 
   src = fetchFromGitHub {
     owner = "libtypec";
-    repo = pname;
-    rev = "${pname}-${version}";
+    repo = "libtypec";
+    rev = "libtypec-${version}";
     hash = "sha256-XkT0bgBjoJTAFa9NLZdzbJSpchiXxKjeu88PeT/AlPY=";
   };
 
@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
   buildInputs = [
     libusb1
     libudev0-shim
-    systemd
+    systemdLibs
     gtk3
   ];
 

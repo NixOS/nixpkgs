@@ -3,7 +3,9 @@
   stdenv,
   fetchFromGitHub,
   bundlerEnv,
+  bashNonInteractive,
   ruby_3_4,
+  versionCheckHook,
   withMongo ? false,
   withRchardet ? false,
 }:
@@ -52,23 +54,30 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "whatweb";
-  version = "0.6.2";
+  version = "0.6.4";
 
   src = fetchFromGitHub {
     owner = "urbanadventurer";
     repo = "whatweb";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-EFQ4RHI1+kmlz/Bm+9KXbmY0iEBJnKfdQL5YGDWCfJQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-0oU3DAAwJRGUrrzxZUm8TZ1dlsufzTlonkgdVYsh4mQ=";
   };
 
   prePatch = ''
     substituteInPlace Makefile \
-      --replace "/usr/local" "$out" \
-      --replace "/usr" "$out" \
-      --replace "bundle install" "echo 'Skipping bundle install in nix build'"
+      --replace-fail "/usr/local" "$out" \
+      --replace-fail "/usr" "$out" \
+      --replace-fail "bundle install" "echo 'Skipping bundle install in nix build'"
   '';
 
-  buildInputs = [ gems ];
+  buildInputs = [
+    bashNonInteractive
+    gems
+  ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall
@@ -77,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
     rm $out/bin/whatweb
     cat << EOF >> $out/bin/whatweb
     #!/bin/sh -e
-    export GEM_PATH="${gems}/lib/ruby/gems/3.3.0"
+    export GEM_PATH="${gems}/lib/ruby/gems/3.4.0"
     export RUBYOPT="-W0"
     exec ${ruby_3_4}/bin/ruby "$raw" "\$@"
     EOF
@@ -90,6 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
     withMongo = withMongo;
     withRchardet = withRchardet;
   };
+
+  doInstallCheck = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Next generation web scanner";

@@ -27,15 +27,29 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "uproot";
-  version = "5.7.2";
+  version = "5.7.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
-    repo = "uproot5";
+    repo = "uproot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5FTGUYn+wveNA10ccIVmDuAmAuCZ5DdMAhRXRIgExg8=";
+    hash = "sha256-XxSPZ/XeogozwthHRDM4szgVIf5yf5Iqg/fopnuBnDM=";
   };
+
+  # shutil.copy preserves the read-only permissions of the test files from the nix store,
+  # which then cannot be opened in update mode.
+  postPatch = ''
+    substituteInPlace \
+      tests/test_1687_rntuple_update.py \
+      tests/test_1690_ttree_inplace.py \
+      tests/test_1764_add_branches_jagged.py \
+      tests/test_1827_fix_writing.py \
+      tests/test_1833_cov_writing_writable.py \
+      --replace-fail \
+        "shutil.copy(" \
+        "shutil.copyfile("
+  '';
 
   build-system = [
     hatch-vcs
@@ -94,6 +108,7 @@ buildPythonPackage (finalAttrs: {
     # Tests that try to download files
     "tests/test_0066_fix_http_fallback_freeze.py"
     "tests/test_0220_contiguous_byte_ranges_in_http.py"
+    "tests/test_1610_read_TMatrixTSym_from_ttree.py"
   ];
 
   __darwinAllowLocalNetworking = true;
@@ -102,8 +117,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "ROOT I/O in pure Python and Numpy";
-    homepage = "https://github.com/scikit-hep/uproot5";
-    changelog = "https://github.com/scikit-hep/uproot5/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/scikit-hep/uproot";
+    changelog = "https://github.com/scikit-hep/uproot/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ veprbl ];
   };

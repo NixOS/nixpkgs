@@ -34,6 +34,10 @@
   libgbm,
   xz,
   libxkbcommon,
+  wayland,
+  libpsl,
+  gdk-pixbuf,
+  brotli,
 }:
 
 let
@@ -80,6 +84,10 @@ let
     libxcb-render-util # libxcb-render-util.so.0
     xz
     libxkbcommon
+    wayland
+    libpsl
+    gdk-pixbuf
+    brotli
   ];
   package = stdenv.mkDerivation {
 
@@ -100,10 +108,8 @@ let
         "x86_64-linux"
         "i686-linux"
       ];
-      maintainers = with lib.maintainers; [
-        ewok
-        dritter
-      ];
+      maintainers = with lib.maintainers; [ ewok ];
+      mainProgram = "Enpass";
     };
 
     nativeBuildInputs = [ makeWrapper ];
@@ -134,17 +140,18 @@ let
   updater = {
     update = stdenv.mkDerivation {
       name = "enpass-update-script";
-      SCRIPT = ./update_script.py;
+      SCRIPT = toString ./update_script.py;
 
       buildInputs = with python3Packages; [
         python
         requests
+        packaging
         pathlib2
         six
         attrs
       ];
       shellHook = ''
-        exec python $SCRIPT --target pkgs/tools/security/enpass/data.json --repo ${baseUrl}
+        exec python $SCRIPT --target pkgs/by-name/en/enpass/data.json --repo ${baseUrl}
       '';
 
     };

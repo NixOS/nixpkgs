@@ -3,13 +3,15 @@
   buildPythonPackage,
   fetchFromGitHub,
   uv-build,
+  lark,
   pydantic,
   pytestCheckHook,
+  precis-i18n,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "scim2-models";
-  version = "0.6.6";
+  version = "0.12.7";
 
   pyproject = true;
 
@@ -17,19 +19,26 @@ buildPythonPackage (finalAttrs: {
     owner = "python-scim";
     repo = "scim2-models";
     tag = finalAttrs.version;
-    hash = "sha256-pYINB8avoYt1VUgvyDTXw3ejSBoZDFEQK0F4flTeyaY=";
+    hash = "sha256-VHaOAMaoE9JlVaXDffuRLjEVQnkGyl0j+2r1R4uNpNs=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.9,<0.9.0" "uv_build"
+      --replace-fail "uv_build>=0.12.13,<0.14.0" "uv_build"
   '';
 
   build-system = [ uv-build ];
 
-  dependencies = [ pydantic ] ++ pydantic.optional-dependencies.email;
+  dependencies = [
+    lark
+    pydantic
+  ]
+  ++ pydantic.optional-dependencies.email;
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+    precis-i18n
+  ];
 
   pythonImportsCheck = [ "scim2_models" ];
 

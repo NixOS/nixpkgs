@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 let
@@ -10,6 +11,7 @@ let
   proxy_env = config.networking.proxy.envVars;
   settingsFormat = pkgs.formats.json { };
   daemonSettingsFile = settingsFormat.generate "daemon.json" cfg.daemon.settings;
+  autoPrune = import ./docker-autoprune-lib.nix { inherit lib utils; };
 
 in
 
@@ -58,6 +60,8 @@ in
         Extra packages to add to PATH for the docker daemon process.
       '';
     };
+
+    autoPrune = autoPrune.mkOptions "virtualisation.docker.rootless";
   };
 
   ###### implementation
@@ -101,6 +105,26 @@ in
         StartLimitBurst = 3;
       };
     };
+
+    systemd.user.services.docker-prune = lib.mkMerge [
+      (autoPrune.mkService {
+        inherit (cfg) package autoPrune;
+      })
+      {
+        environment.DOCKER_HOST = "unix://%t/docker.sock";
+        # docker-rootless doesn't support running as root.
+        unitConfig.ConditionUser = "!root";
+      }
+    ];
+
+    systemd.user.timers.docker-prune = lib.mkIf cfg.autoPrune.enable (
+      lib.mkMerge [
+        (autoPrune.mkTimer cfg.autoPrune)
+        { unitConfig.ConditionUser = "!root"; }
+      ]
+    );
+
+    assertions = autoPrune.mkAssertions "virtualisation.docker.rootless" cfg.autoPrune;
   };
 
 }

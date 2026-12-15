@@ -1,9 +1,7 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
-  fetchPypi,
-  fetchpatch,
+  fetchFromGitHub,
 
   # build-system, dependencies
   meson,
@@ -18,15 +16,16 @@
   pytest-mock,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "meson-python";
-  version = "0.19.0";
+  version = "0.22.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit version;
-    pname = "meson_python";
-    hash = "sha256-mVnRmKpptX/P01SjRRjG95W3gac+0GVvTQFmAWDMJVM=";
+  src = fetchFromGitHub {
+    owner = "mesonbuild";
+    repo = "meson-python";
+    tag = finalAttrs.version;
+    hash = "sha256-m3CRK1CGuH62/jRCXqUEHSTs1RuogXWnWjutjmz5uF8=";
   };
 
   build-system = [
@@ -51,26 +50,24 @@ buildPythonPackage rec {
 
   dontUseCmakeConfigure = true;
 
-  # meson-python respectes MACOSX_DEPLOYMENT_TARGET, but compares it with the
-  # actual platform version during tests, which mismatches.
-  # https://github.com/mesonbuild/meson-python/issues/760
-  # FIXME: drop in 0.19.0
-  preCheck =
-    if stdenv.hostPlatform.isDarwin then
-      ''
-        unset MACOSX_DEPLOYMENT_TARGET
-      ''
-    else
-      null;
+  # For the ld-wrapper to work, we need to use pure rpaths.
+  # Ones under $out will do (even though there's no native library in it)
+  preCheck = ''
+    substituteInPlace tests/test_wheel.py \
+      --replace-fail /usr/lib/test-ldflags "$out/lib/test-ldflags" \
+      --replace-fail /usr/local/lib "$out/lib"
+    substituteInPlace tests/packages/purelib-and-platlib/meson.build \
+      --replace-fail /usr/local/lib "$out/lib"
+  '';
 
   setupHooks = [ ./add-build-flags.sh ];
 
   meta = {
-    changelog = "https://github.com/mesonbuild/meson-python/blob/${version}/CHANGELOG.rst";
+    changelog = "https://github.com/mesonbuild/meson-python/blob/${finalAttrs.version}/CHANGELOG.rst";
     description = "Meson Python build backend (PEP 517)";
     homepage = "https://github.com/mesonbuild/meson-python";
-    license = [ lib.licenses.mit ];
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ doronbehar ];
     teams = [ lib.teams.python ];
   };
-}
+})

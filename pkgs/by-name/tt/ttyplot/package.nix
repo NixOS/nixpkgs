@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ttyplot";
-  version = "1.7.4";
+  version = "1.9.1";
 
   src = fetchFromGitHub {
     owner = "tenox7";
     repo = "ttyplot";
     rev = finalAttrs.version;
-    hash = "sha256-hWjjl11NGhbv0VrLpdJ/W+a8tJPjg8OtUTKgDIqpsfs=";
+    hash = "sha256-MNbuyDkqehHAgeEVamdnJqqM/AZDIrZuosVO03yJ508=";
   };
 
   nativeBuildInputs = [

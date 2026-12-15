@@ -4,20 +4,21 @@
   fetchFromGitHub,
   makeBinaryWrapper,
   medusa,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "brutespray";
-  version = "2.4.1";
+  version = "2.7.10";
 
   src = fetchFromGitHub {
     owner = "x90skysn3k";
     repo = "brutespray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-szW4Cvby93aWbdH4I/RbGVvPBuM11sJGLuZA4nP2Cb4=";
+    hash = "sha256-IDaXddoepPbSxDT7JeoJed+4oIJQXfW9QTYJXEXr2ek=";
   };
 
-  vendorHash = "sha256-NJV5lCjr9wNZAZYtO1jWpLW2otWutUSQKdvnKUiFtBo=";
+  vendorHash = "sha256-KLeACZAHf/jyEXDg2jJtQuIG8J3o5PC0bQjuITY9n6c=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
@@ -28,6 +29,8 @@ buildGoModule (finalAttrs: {
     cp -r wordlist $out/share/brutespray/wordlist
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Tool to do brute-forcing from Nmap output";
     homepage = "https://github.com/x90skysn3k/brutespray";
@@ -37,7 +40,7 @@ buildGoModule (finalAttrs: {
     '';
     changelog = "https://github.com/x90skysn3k/brutespray/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "brutespray";
   };
 })

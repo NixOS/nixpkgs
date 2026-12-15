@@ -28,7 +28,6 @@
   libde265,
   libepoxy,
   libffi,
-  libgcrypt,
   libgpg-error,
   libheif,
   libjpeg,
@@ -63,32 +62,15 @@
   wrapGAppsHook3,
   x265,
 }:
-
-let
-  # requires libavif 0.x, see https://github.com/aurelienpierreeng/ansel/blob/e2c4a0a60cd80f741dd3d3c6ab72be9ac11234fb/src/CMakeLists.txt#L356
-  libavif_0_11 = libavif.overrideAttrs rec {
-    version = "0.11.1";
-
-    src = fetchFromGitHub {
-      owner = "AOMediaCodec";
-      repo = "libavif";
-      tag = "v${version}";
-      hash = "sha256-mUi0DU99XV3FzUZ8/9uJZU+W3fc6Bk6+y6Z78IRZ9Qs=";
-    };
-
-    patches = [ ];
-    doCheck = false;
-  };
-in
 stdenv.mkDerivation {
   pname = "ansel";
-  version = "0-unstable-2026-03-11";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "aurelienpierreeng";
     repo = "ansel";
-    rev = "d718fd06e944415af093a3a89c7ccffb3928e5aa";
-    hash = "sha256-EAM/kz+RDuc+G7/CjIJDRScCq85YAqVnYNUs6HLyavY=";
+    rev = "5113329b2425893764906e4680579de83d89bb37";
+    hash = "sha256-1WZ3QLvoWW+X4Jk4Q9Ru0aWjr2nSO+yPHaL45r9+G7A=";
     fetchSubmodules = true;
   };
 
@@ -136,7 +118,6 @@ stdenv.mkDerivation {
     libde265
     libepoxy
     libffi
-    libgcrypt
     libgpg-error
     libheif
     libjpeg
@@ -164,6 +145,11 @@ stdenv.mkDerivation {
     util-linux
     x265
   ];
+
+  postPatch = ''
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail "target_include_directories(ansel_deps INTERFACE" "target_include_directories(ansel_deps INTERFACE ${glib.dev}/include/gio-unix-2.0/"
+  '';
 
   preFixup = ''
     gappsWrapperArgs+=(

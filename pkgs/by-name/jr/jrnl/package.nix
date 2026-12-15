@@ -4,6 +4,7 @@
   python3,
   testers,
   jrnl,
+  writableTmpDirAsHomeHook,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
@@ -52,11 +53,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pytest-xdist
     (pytestCheckHook.override { pytest = pytest_7; })
     toml
+    writableTmpDirAsHomeHook
   ];
-
-  preCheck = ''
-    export HOME=$(mktemp -d);
-  '';
 
   pythonImportsCheck = [ "jrnl" ];
 
@@ -70,9 +68,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     homepage = "https://jrnl.sh/";
     changelog = "https://github.com/jrnl-org/jrnl/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [
-      zalakain
-    ];
+    maintainers = [ ];
     mainProgram = "jrnl";
   };
 })

@@ -5,8 +5,9 @@
   fetchFromGitHub,
   pkg-config,
   stdenv,
+  libogg,
   flac,
-  fmt,
+  fmt_11,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,8 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     SDL2
+    libogg # required by flac
     flac
-    fmt
+    fmt_11
   ];
 
   strictDeps = true;
@@ -66,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Audio decoding, resampling and mixing library for SDL";
     homepage = "https://github.com/realnc/SDL_audiolib";
     license = lib.licenses.lgpl3Plus;
-    teams = [ lib.teams.sdl ];
     inherit (SDL2.meta) platforms;
   };
 })

@@ -14,16 +14,16 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "pomerium-cli";
-  version = "0.32.0";
+  version = "0.34.1";
 
   src = fetchFromGitHub {
     owner = "pomerium";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-dxN3pVDt6v/xEnBwvmOFf8gf6YZWv23a4K6mTRovv+k=";
+    sha256 = "sha256-5LSNsNT+4WYU8rfhMb9nrnWDFbhe3EcIuoLT+bpya9U=";
   };
 
-  vendorHash = "sha256-pDoV7CzQFiAi6OAqqW8b6/Sl9PSQou9pU2c5nU7Rt0A=";
+  vendorHash = "sha256-JRIvt4I5hIY4U0k8ZhBXYzzNDesszyRJYAjGeCRinjg=";
 
   subPackages = [
     "cmd/pomerium-cli"

@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gtfs-station-stop";
-  version = "0.11.7";
+  version = "0.11.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bcpearce";
     repo = "gtfs-station-stop";
     tag = finalAttrs.version;
-    hash = "sha256-Z9pOdLXcNGK1ng7qhzg2J7CvSoDIOczN4P5Es5F2cLs=";
+    hash = "sha256-wuviPhYFWw1O8mNRXVtr0VfBpoPmSurWaKVK9ELmabs=";
   };
 
   build-system = [ hatchling ];

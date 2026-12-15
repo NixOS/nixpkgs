@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  replaceVars,
   stdenv,
   nodejs,
   yarn-berry_4,
@@ -13,13 +14,24 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "peacock";
-  version = "8.7.0";
+  version = "8.11.0";
 
   src = fetchFromGitHub {
     owner = "thepeacockproject";
     repo = "Peacock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kDR2ObXzo8UudjfqU/lQl6dqblFhIEgnr20EKjiWKVw=";
+    hash = "sha256-X6xX6zgLBJgRmbXx60nZu0smEVJm7X2wxuO47DOSQjU=";
+
+    # Remove after upstream updates to Yarn 4.15
+    # https://github.com/thepeacockproject/Peacock/blob/master/package.json#L107
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
+        })
+      }
+    '';
   };
 
   nativeBuildInputs = [
@@ -76,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-Ecpls4iGBVqSLm/4kyY0EsRa6NINodHc05DtwOfZYG4=";
+    hash = "sha256-z0na8mKK+gBgMLZ6QOCMeNZQQlFceVAhFqfuI9l1b9c=";
   };
 
   meta = {
@@ -86,6 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ marie ];
     mainProgram = "peacock";
-    platforms = lib.platforms.linux;
+    inherit (nodejs.meta) platforms;
   };
 })

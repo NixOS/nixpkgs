@@ -4,23 +4,35 @@
   fetchFromGitHub,
   rustPlatform,
   installShellFiles,
+  pkg-config,
+  aws-lc,
+  zstd,
   versionCheckHook,
   nix-update-script,
+  cacert,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openstack-rs";
-  version = "0.13.3";
+  version = "0.14.0";
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "gtema";
     repo = "openstack";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F9ePn+Fu9/9/rQnF0a+ViezsMtxuojycF4h9e77tm1Y=";
+    hash = "sha256-L0JRa3OjHa9Ira783Ef05qKE24a84nvOZ7VBjrH9nZs=";
   };
 
-  cargoHash = "sha256-nVR0XUjOwiYNEYG/6ViH4biCXyeK5GVkMb/uOvBRFUw=";
+  cargoHash = "sha256-PNp83X4AoOFEdHfw35LRfJ6WRzZn3xS0MxVi/qRBl4M=";
 
   nativeBuildInputs = [
     installShellFiles
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
+    zstd
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
@@ -28,6 +40,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --bash <($out/bin/osc completion bash) \
       --fish <($out/bin/osc completion fish) \
       --zsh <($out/bin/osc completion zsh)
+  '';
+
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  preBuild = ''
+    # Needed to write data during tests
+    export HOME=$(mktemp -d)
   '';
 
   doInstallCheck = true;

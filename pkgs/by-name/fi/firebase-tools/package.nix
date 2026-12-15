@@ -3,25 +3,25 @@
   stdenv,
   buildNpmPackage,
   fetchFromGitHub,
-  nodejs_22,
   python3,
   xcbuild,
   nix-update-script,
 }:
 
-buildNpmPackage rec {
+buildNpmPackage (finalAttrs: {
   pname = "firebase-tools";
-  version = "15.11.0";
-  nodejs = nodejs_22;
+  version = "15.39.0";
 
   src = fetchFromGitHub {
     owner = "firebase";
     repo = "firebase-tools";
-    tag = "v${version}";
-    hash = "sha256-QjY76mikVl0P0YY0YsvUFDsN8DAway175mm9orWrNLc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-bk6dlDR3ggl6OZO1qfUU4RtX+DJzLegNV3mHiCB4Fz4=";
   };
 
-  npmDepsHash = "sha256-dM+IiU360JvO2UN1EKuMvDedEnPLfc/B4mwHNPNFxbE=";
+  npmDepsFetcherVersion = 2;
+
+  npmDepsHash = "sha256-mKoJyOTllsCKwcm/UzZ73HT9pLFGurGvoMy2x6veZ/0=";
 
   # No more package-lock.json in upstream src
   postPatch = ''
@@ -40,14 +40,13 @@ buildNpmPackage rec {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    changelog = "https://github.com/firebase/firebase-tools/blob/v${version}/CHANGELOG.md";
+    changelog = "https://github.com/firebase/firebase-tools/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Manage, and deploy your Firebase project from the command line";
     homepage = "https://github.com/firebase/firebase-tools";
     license = lib.licenses.mit;
     mainProgram = "firebase";
     maintainers = with lib.maintainers; [
-      momeemt
       sarahec
     ];
   };
-}
+})

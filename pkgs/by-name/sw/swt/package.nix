@@ -14,26 +14,25 @@ stdenv.mkDerivation (finalAttrs: {
   # NOTE: In case you wish to override, don't override version, override
   # `fullVersion`.
   version = builtins.elemAt (lib.splitString "-" finalAttrs.fullVersion) 1;
-  fullVersion = "R-4.34-202411201800";
+  fullVersion = "R-4.41-202608281142";
 
   hardeningDisable = [ "format" ];
 
+  passthru.updateScript = ./update.sh;
   passthru.srcMetadataByPlatform = {
     # Note: This may look like an error but the content of the src.zip is in fact
     # equal on all linux systems as well as all darwin systems. Even though each
     # of these zip archives themselves contains a different hash.
     x86_64-linux.platform = "gtk-linux-x86_64";
-    x86_64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
+    x86_64-linux.hash = "sha256-Uf37V8CcaCwPHAuuzIaqKxytp4OzjD5Zr4DbHLFGPAE=";
     aarch64-linux.platform = "gtk-linux-aarch64";
-    aarch64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
+    aarch64-linux.hash = "sha256-Uf37V8CcaCwPHAuuzIaqKxytp4OzjD5Zr4DbHLFGPAE=";
     ppc64le-linux.platform = "gtk-linux-ppc64le";
-    ppc64le-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
+    ppc64le-linux.hash = "sha256-Uf37V8CcaCwPHAuuzIaqKxytp4OzjD5Zr4DbHLFGPAE=";
     riscv64-linux.platform = "gtk-linux-riscv64";
-    riscv64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
-    x86_64-darwin.platform = "cocoa-macosx-x86_64";
-    x86_64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI=";
+    riscv64-linux.hash = "sha256-Uf37V8CcaCwPHAuuzIaqKxytp4OzjD5Zr4DbHLFGPAE=";
     aarch64-darwin.platform = "cocoa-macosx-aarch64";
-    aarch64-darwin.hash = "sha256-jvxmoRFGquYClPgMqWi2ylw26YiGSG5bONnM1PcjlTM=";
+    aarch64-darwin.hash = "sha256-J6/zODKrfPf9WZ/cGksUi4ibdIy0RYwv758rumio2QY=";
   };
   passthru.srcMetadata =
     finalAttrs.passthru.srcMetadataByPlatform.${stdenv.hostPlatform.system} or null;
@@ -141,20 +140,23 @@ stdenv.mkDerivation (finalAttrs: {
       A widget toolkit for Java to access the user-interface facilities of
       the operating systems on which it is implemented.
     '';
-    license = with lib.licenses; [
-      # All of these are located in the about_files directory of the source
-      ijg
-      lgpl21
-      mpl11
-      mpl20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        epl20
+        # These are located in the about_files directory of the source
+        ijg
+        lgpl21Only
+        mpl11
+        mpl20
+        bsd2
+        mit
+      ];
     maintainers = with lib.maintainers; [ mio ];
     # The darwin src zip file holds simply a prebuilt swt.jar file
     sourceProvenance = lib.optionals stdenv.hostPlatform.isDarwin [
       lib.sourceTypes.binaryNativeCode
     ];
     platforms = lib.attrNames finalAttrs.passthru.srcMetadataByPlatform;
-    # Fails with: `java.nio.file.NoSuchFileException: ../swt.jar`
-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
   };
 })

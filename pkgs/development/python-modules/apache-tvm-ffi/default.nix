@@ -15,13 +15,14 @@
 
   # tests
   numpy,
+  pytest-xdist,
   pytestCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "apache-tvm-ffi";
-  version = "0.1.9";
+  version = "0.1.16";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -29,8 +30,15 @@ buildPythonPackage (finalAttrs: {
     repo = "tvm-ffi";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-XnlM//WW2TbjbmzYBq6itJQ7R3J646UMVQUVhV5Afwc=";
+    hash = "sha256-qox4HQ3gpmcu8mCUU3SnTZF2B4pw6EN2Vo0sKgGIHhY=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        "cython>=3.2.8" \
+        "cython"
+  '';
 
   build-system = [
     cmake
@@ -55,6 +63,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     numpy
+    pytest-xdist
     pytestCheckHook
     writableTmpDirAsHomeHook
   ];

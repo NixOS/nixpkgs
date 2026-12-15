@@ -5,12 +5,14 @@
   pkg-config,
   libcap_ng,
   libnl,
+  bashNonInteractive,
   lz4,
   lzo,
   openssl,
   pam,
-  useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+  useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   systemd,
+  systemdLibs,
   update-systemd-resolved,
   pkcs11Support ? false,
   pkcs11helper,
@@ -19,23 +21,28 @@
 }:
 
 let
-  inherit (lib) optional optionals optionalString;
+  inherit (lib)
+    optional
+    optionals
+    optionalString
+    optionalAttrs
+    ;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvpn";
-  version = "2.6.14";
+  version = "2.6.23";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  env = optionalAttrs useSystemd {
+    SYSTEMD_ASK_PASSWORD = "${systemd}/bin/systemd-ask-password";
+  };
 
   src = fetchurl {
     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
-    hash = "sha256-nramYYNS+ee3canTiuFjG17f7tbUAjPiQ+YC3fIZXno=";
+    hash = "sha256-QEHHCRYr7BMlq/WqjPJ6JVzEd8Y0sV7jEEEccB/ECpY=";
   };
-
-  # Effectively a backport of https://github.com/OpenVPN/openvpn/commit/1d3c2b67a73a0aa011c13e62f876d24e49d41df0
-  # to fix build on linux-headers 6.16.
-  # FIXME: remove in next update
-  patches = [
-    ./dco.patch
-  ];
 
   nativeBuildInputs = [
     pkg-config
@@ -46,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     lz4
     lzo
     openssl
@@ -55,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     libnl
     pam
   ]
-  ++ optional useSystemd systemd
+  ++ optional useSystemd systemdLibs
   ++ optional pkcs11Support pkcs11helper;
 
   configureFlags =
@@ -78,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.tests = {
-    inherit (nixosTests) initrd-network-openvpn systemd-initrd-networkd-openvpn;
+    inherit (nixosTests) initrd-network-openvpn;
   };
 
   meta = {

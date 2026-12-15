@@ -12,15 +12,15 @@
   python3,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "vipsdisp";
-  version = "4.1.3";
+  version = "4.2.1";
 
   src = fetchFromGitHub {
-    owner = "jcupitt";
+    owner = "libvips";
     repo = "vipsdisp";
-    tag = "v${version}";
-    hash = "sha256-xTvs52k+OHDaKXu83kKc17lpx0/SmdOI6BaUmBQ/WoY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-AYoKeRooY2UVMOO8u8kwQYESqh7qFxUKp10EdhZA4Fg=";
   };
 
   postPatch = ''
@@ -45,11 +45,12 @@ stdenv.mkDerivation rec {
   doCheck = false;
 
   meta = {
-    homepage = "https://github.com/jcupitt/vipsdisp";
+    homepage = "https://github.com/libvips/vipsdisp";
+    changelog = "https://github.com/libvips/vipsdisp/releases/tag/${finalAttrs.src.tag}";
     description = "Tiny image viewer with libvips";
     license = lib.licenses.mit;
     mainProgram = "vipsdisp";
     maintainers = [ ];
     platforms = lib.platforms.unix;
   };
-}
+})

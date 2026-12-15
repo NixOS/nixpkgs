@@ -2,17 +2,24 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   writeScript,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gccmakedep";
-  version = "1.0.4";
+  version = "1.0.5";
 
   src = fetchurl {
     url = "mirror://xorg/individual/util/gccmakedep-${finalAttrs.version}.tar.xz";
-    hash = "sha256-UIj5h2n7Y8Mm6bnSy3yfSmMKKAHdHaBpcdCCkXbPJbY=";
+    hash = "sha256-/7aafNU5/iGdkY1GiL/5Q7nEGpAatSLWIiz6NesNi78=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of gccmakedep
+  buildInputs = [ bashNonInteractive ];
 
   passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
     #!/usr/bin/env nix-shell

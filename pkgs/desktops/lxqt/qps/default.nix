@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation rec {
   pname = "qps";
-  version = "2.12.0";
+  version = "2.14.0";
 
   src = fetchFromGitHub {
     owner = "lxqt";
     repo = "qps";
     rev = version;
-    hash = "sha256-npTkPcjcxi/hAxUtyayEZeUnVx41iRJThKzhidC+4bQ=";
+    hash = "sha256-a2g2nZbfZT1/U23G1W11/ga7MCuT0RNo5bTvRCQ43c0=";
   };
 
   nativeBuildInputs = [

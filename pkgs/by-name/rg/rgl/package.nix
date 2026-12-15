@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rgl";
-  version = "0.17.0";
+  version = "0.19.0";
 
   src = fetchFromGitHub {
     owner = "ink0rr";
     repo = "rgl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kucD1FosCV2dxhLzxpOv/HvsqddH3NiAEVkqGTWTmGE=";
+    hash = "sha256-A6sJqn1wtBHU7JD4WOcgLytNN3HdTpC435hwfMS84hU=";
   };
 
-  cargoHash = "sha256-/BeT18tIucgq1b5js+7QX0d1OyF5drNWMAFtv+g/XtM=";
+  cargoHash = "sha256-izqx1FXeGQxkoVGGnQ9RxEa56w9jh0hnBgiepkYpIFw=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

@@ -3,29 +3,26 @@
   aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
-  httpx,
+  httpx2,
   pytest-aiohttp,
   pytest-mock,
   pytestCheckHook,
-  pythonOlder,
-  requests,
   setuptools-scm,
   setuptools,
-  websockets,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "homematicip";
-  version = "2.7.0";
+  version = "2.23.1";
   pyproject = true;
 
-  disabled = pythonOlder "3.12";
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "hahn-th";
     repo = "homematicip-rest-api";
     tag = finalAttrs.version;
-    hash = "sha256-UB/zyQZj3aWu3aeR9zJSLOrWKNOWTdTjjQ4y0FjQ8pU=";
+    hash = "sha256-IYCsk5nZ0VTH9vRtOBA95/M+FhrMw98JQjTy5BQYhfE=";
   };
 
   build-system = [
@@ -33,45 +30,19 @@ buildPythonPackage (finalAttrs: {
     setuptools-scm
   ];
 
+  pythonRelaxDeps = [
+    "httpx2"
+  ];
+
   dependencies = [
     aiohttp
-    httpx
-    requests
-    websockets
+    httpx2
   ];
 
   nativeCheckInputs = [
     pytest-aiohttp
     pytest-mock
     pytestCheckHook
-  ];
-
-  pytestFlags = [ "--asyncio-mode=auto" ];
-
-  disabledTests = [
-    # Assert issues with datetime
-    "test_contact_interface_device"
-    "test_dimmer"
-    "test_external_device"
-    "test_heating_failure_alert_group"
-    "test_heating"
-    "test_humidity_warning_rule_group"
-    "test_meta_group"
-    "test_pluggable_switch_measuring"
-    "test_rotary_handle_sensor"
-    "test_security_group"
-    "test_security_zone"
-    "test_shutter_device"
-    "test_smoke_detector"
-    "test_switching_group"
-    "test_temperature_humidity_sensor_outdoor"
-    "test_wall_mounted_thermostat_pro"
-    "test_weather_sensor"
-    # Random failures
-    "test_home_getSecurityJournal"
-    "test_home_unknown_types"
-    # Requires network access
-    "test_websocket"
   ];
 
   pythonImportsCheck = [ "homematicip" ];

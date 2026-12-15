@@ -28,6 +28,8 @@
 # SOFTWARE.
 
 {
+  clang,
+  fetchpatch,
   lib,
   pkg-config,
   rustPlatform,
@@ -121,10 +123,29 @@ lib.extendMkDerivation {
         pg_ctl stop
       '';
 
+      # TODO: https://github.com/pgcentralfoundation/pgrx/pull/2530
+      # pgrx >= 0.20 refuses to build with stdenv's -frandom-seed
+      randomSeedPatch = fetchpatch {
+        name = "pgrx-c-macros-accept-frandom-seed.patch";
+        url = "https://github.com/pgcentralfoundation/pgrx/commit/b0ceac8748348502158aa2fc370f3362aa1be131.patch";
+        stripLen = 1;
+        hash = "sha256-t0XuonA41ej3r4dj8yC1Qcl6g/fPwNBaTuqF7m3XdrM=";
+      };
+
       cargoPgrxFlags' = lib.escapeShellArgs cargoPgrxFlags;
     in
     {
+      __structuredAttrs = true;
+
       buildInputs = (args.buildInputs or [ ]);
+
+      postPatch =
+        lib.optionalString (lib.versionAtLeast cargo-pgrx.version "0.20") ''
+          for dir in "$cargoDepsCopy"/source-registry-*/pgrx-c-macros-*; do
+            patch -p1 -d "$dir" < ${randomSeedPatch}
+          done
+        ''
+        + args.postPatch or "";
 
       nativeBuildInputs =
         (args.nativeBuildInputs or [ ])
@@ -180,6 +201,7 @@ lib.extendMkDerivation {
         PGRX_PG_SYS_SKIP_BINDING_REWRITE = "1";
         CARGO_BUILD_INCREMENTAL = "false";
         RUST_BACKTRACE = "full";
+        CLANG_PATH = "${lib.getBin clang.cc}/bin/clang";
       };
 
       checkNoDefaultFeatures = true;

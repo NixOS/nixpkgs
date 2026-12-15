@@ -1,4 +1,5 @@
 {
+  lib,
   mkKdeDerivation,
   python3,
 }:
@@ -7,6 +8,7 @@ mkKdeDerivation {
 
   outputs = [ "out" ];
 
+  # https://invent.kde.org/frameworks/extra-cmake-modules/-/merge_requests/628
   patches = [
     ./search-qml.patch
   ];
@@ -18,4 +20,7 @@ mkKdeDerivation {
   ];
 
   setupHook = ./ecm-hook.sh;
+
+  # Pure CMake macros, also used by non-KDE packages on all platforms.
+  meta.platforms = lib.platforms.all;
 }

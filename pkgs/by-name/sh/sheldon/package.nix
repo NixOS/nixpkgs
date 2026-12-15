@@ -5,25 +5,27 @@
   rustPlatform,
   pkg-config,
   openssl,
+  libgit2,
   installShellFiles,
   curl,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sheldon";
-  version = "0.8.5";
+  version = "0.8.6";
 
   src = fetchFromGitHub {
     owner = "rossmacarthur";
     repo = "sheldon";
     rev = finalAttrs.version;
-    hash = "sha256-zVwqVYaUY8LJhWENDiD89p/CzvsEVkpaPnYVyCJUf3s=";
+    hash = "sha256-abyyoUILE3HZE2236CHNXPzkrtHbgSNHSqENFiNslRY=";
   };
 
-  cargoHash = "sha256-4TDDNqlcs7LTmL9uHBjE8SHft38juUJUj8sLCimnTyc=";
+  cargoHash = "sha256-UyFKTLyHfIM0q20PD3QnDqu5pjL9/fqAcMH7lUaLbsQ=";
 
   buildInputs = [
     openssl
+    libgit2
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     curl
@@ -67,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Fast and configurable shell plugin manager";
     homepage = "https://github.com/rossmacarthur/sheldon";
-    license = with lib.licenses; [ mit ];
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ seqizz ];
     platforms = lib.platforms.unix;
     mainProgram = "sheldon";

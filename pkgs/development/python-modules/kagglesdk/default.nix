@@ -9,21 +9,18 @@
   # dependencies
   protobuf,
   requests,
-
-  # tests
-  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "kagglesdk";
-  version = "0.1.16";
+  version = "0.1.39";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kaggle";
-    repo = "kagglesdk";
+    repo = "kaggle-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MmgX9gQ8fQU8yE/2qpw1Kz/VslVix3qUhaGkRahSxns=";
+    hash = "sha256-mEAfsHhN+xPW0gMxw+U19MGrUE6nHFYm9ScKLDwyPkw=";
   };
 
   build-system = [
@@ -43,8 +40,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Bindings to access Kaggle endpoints";
-    homepage = "https://github.com/Kaggle/kagglesdk";
-    changelog = "https://github.com/Kaggle/kagglesdk/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/Kaggle/kaggle-sdk-python";
+    changelog = "https://github.com/Kaggle/kaggle-sdk-python/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };

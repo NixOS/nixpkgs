@@ -98,6 +98,8 @@ stdenvNoCC.mkDerivation (
         simple-proto3 = callPackage ./test-simple-proto3 { };
         message-with-annotations = callPackage ./test-message-with-annotations { };
         message-with-options = callPackage ./test-message-with-options { };
+        generator-py-without-protoc = callPackage ./test-generator-py-without-protoc { };
+        generator-py-ignores-user-site = callPackage ./test-generator-py-ignores-user-site { };
       };
     };
 

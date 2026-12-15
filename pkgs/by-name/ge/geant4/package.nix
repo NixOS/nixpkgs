@@ -38,12 +38,12 @@ let
 in
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "11.4.1";
+  version = "11.5.0";
   pname = "geant4";
 
   src = fetchurl {
     url = "https://cern.ch/geant4-data/releases/geant4-v${finalAttrs.version}.tar.gz";
-    hash = "sha256-HG3ymOw5hFlDgP/jRJ48I80jKZsX4QZz5pI7jmuNIBc=";
+    hash = "sha256-FMOKRo2nWJjQGYF7VuHqPP+vlUz0PlEDOMiDdFo01mM=";
   };
 
   # Fix broken paths in a .pc
