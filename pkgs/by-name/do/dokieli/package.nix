@@ -1,16 +1,13 @@
 {
   lib,
   fetchFromGitHub,
-  unstableGitUpdater,
   makeWrapper,
-  writeShellApplication,
-  _experimental-update-script-combinators,
-  nix,
   serve,
   stdenv,
   xsel,
   yarn-berry_4,
   bashNonInteractive,
+  nix-update-script,
 }:
 let
   yarn-berry = yarn-berry_4;
@@ -79,21 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
       --chdir $out
   '';
 
-  passthru = {
-    updateScriptSrc = unstableGitUpdater { };
-    updateScriptDeps = writeShellApplication {
-      name = "update-dokieli-berry-deps";
-      runtimeInputs = [
-        nix
-        yarn-berry.yarn-berry-fetcher
-      ];
-      text = lib.strings.readFile ./updateDeps.sh;
-    };
-    updateScript = _experimental-update-script-combinators.sequence [
-      finalAttrs.passthru.updateScriptSrc
-      (lib.getExe finalAttrs.passthru.updateScriptDeps)
-    ];
-  };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Clientside editor for decentralised article publishing, annotations and social interactions";
