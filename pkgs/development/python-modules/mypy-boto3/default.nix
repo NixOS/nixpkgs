@@ -1050,8 +1050,8 @@ in
       "sha256-EePvpKeM3CmiPM789jhKucn8IKgWRtfbY9mXSJHSBzg=";
 
   mypy-boto3-pricing =
-    buildMypyBoto3Package "pricing" "1.44.0"
-      "sha256-AihJF9HdFYorZ9tyi1QofwSw2SXRpguw7pQ3x4Oa2D0=";
+    buildMypyBoto3Package "pricing" "1.45.0"
+      "sha256-LB/wlyS5paDvKXhHr/DqctEjx6bfieoWnPbgExed71k=";
 
   mypy-boto3-privatenetworks =
     buildMypyBoto3Package "privatenetworks" "1.38.0"
