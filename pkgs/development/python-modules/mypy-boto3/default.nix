@@ -135,8 +135,8 @@ in
       "sha256-mOc2PHl32oIPtnEDN7YeyPLu7QCwGr2Tee0wpISKwPY=";
 
   mypy-boto3-arc-zonal-shift =
-    buildMypyBoto3Package "arc-zonal-shift" "1.44.0"
-      "sha256-FyldpLYeUMJe3YMXdhgffb8he0jkE2RQqNDZEbqSM5A=";
+    buildMypyBoto3Package "arc-zonal-shift" "1.45.0"
+      "sha256-x9mUt3RmIvehv6xs1PQ2j2Wp08122AsCElQ7WiWQZ9E=";
 
   mypy-boto3-athena =
     buildMypyBoto3Package "athena" "1.44.23"
