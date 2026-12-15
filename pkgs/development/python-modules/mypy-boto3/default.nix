@@ -1030,8 +1030,8 @@ in
       "sha256-QreeScKvTkSXbAUE8bc6Uhw0wdYZUBqVo9CXVBTfkPw=";
 
   mypy-boto3-pinpoint-email =
-    buildMypyBoto3Package "pinpoint-email" "1.44.0"
-      "sha256-cNTNVboRCItLxLA4eUfkt6KhTLST9kAtAtMPccdp/O0=";
+    buildMypyBoto3Package "pinpoint-email" "1.45.0"
+      "sha256-ceZN+AZ+zD/Tg8NpZv4OEsf/ujPBfP399plRZdpqfhg=";
 
   mypy-boto3-pinpoint-sms-voice =
     buildMypyBoto3Package "pinpoint-sms-voice" "1.44.0"
