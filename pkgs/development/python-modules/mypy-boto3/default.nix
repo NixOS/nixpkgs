@@ -191,8 +191,8 @@ in
       "sha256-6oVvWTmS5/nrkkMx0OqILZyHD2/X9sH3Mq93YfoQPbQ=";
 
   mypy-boto3-chime-sdk-media-pipelines =
-    buildMypyBoto3Package "chime-sdk-media-pipelines" "1.44.0"
-      "sha256-HQt4mX6hq1EyURDVfQpJGiJDP2I5QX+GKgjhvmwJcxE=";
+    buildMypyBoto3Package "chime-sdk-media-pipelines" "1.45.0"
+      "sha256-Xo9oy6q81TTltZVYM1pDWSusiVYCUd9Ve1VfIXO3W8g=";
 
   mypy-boto3-chime-sdk-meetings =
     buildMypyBoto3Package "chime-sdk-meetings" "1.44.0"
