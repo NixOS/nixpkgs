@@ -1254,8 +1254,8 @@ in
       "sha256-kYSTtkWtl/xwfTmmuwsv8UyVfZIQKU0/6n33zUA1dGM=";
 
   mypy-boto3-shield =
-    buildMypyBoto3Package "shield" "1.44.1"
-      "sha256-pHFTBer2vMktQFrSw7i16l3nDFmF1YqXvACWHklwbms=";
+    buildMypyBoto3Package "shield" "1.45.0"
+      "sha256-oPO+RsSg0JajzfGtm8TsRCyUK2bkTyjQgai1TVJoB08=";
 
   mypy-boto3-signer =
     buildMypyBoto3Package "signer" "1.44.0"
