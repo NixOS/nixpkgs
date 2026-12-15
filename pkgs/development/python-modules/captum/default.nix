@@ -70,6 +70,7 @@ buildPythonPackage rec {
     "test_convnet_with_maxpool3d"
     "test_multi_features"
     "test_classification_infidelity_convnet_multi_targets"
+    "test_one_feature"
   ];
 
   meta = {
