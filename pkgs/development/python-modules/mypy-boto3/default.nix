@@ -1334,8 +1334,8 @@ in
       "sha256-bDeZLrM7UnPLiQV7w/+r5HC4XrUWOXguJ0J+9N61+yQ=";
 
   mypy-boto3-support-app =
-    buildMypyBoto3Package "support-app" "1.44.0"
-      "sha256-JKDdB5N6dJ/0jUjkptCQsYeS/Tm0CCHNvV6nTiG0zQ0=";
+    buildMypyBoto3Package "support-app" "1.45.0"
+      "sha256-iSOO1xkLLXEx6pTNKFwrQuV8SFksHD5VcFuHY3aJzFc=";
 
   mypy-boto3-swf =
     buildMypyBoto3Package "swf" "1.44.0"
