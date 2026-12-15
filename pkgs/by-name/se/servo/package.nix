@@ -21,6 +21,7 @@
   taplo,
   uv,
   which,
+  writableTmpDirAsHomeHook,
   yasm,
 
   # runtime deps
@@ -120,10 +121,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '"--target={clang_target}"' '"--target=${stdenv.hostPlatform.config}"'
   '';
 
-  # set `HOME` to a temp dir for write access
   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
   preConfigure = ''
-    export HOME=$TMPDIR
     unset AS
   '';
 
@@ -144,6 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     taplo
     uv
     which
+    writableTmpDirAsHomeHook
     yasm
   ];
 
