@@ -327,8 +327,8 @@ in
       "sha256-bItlMKM3K3k2TFVvbDcBDHZPyw+uxeAoqNjafTnp4M0=";
 
   mypy-boto3-compute-optimizer =
-    buildMypyBoto3Package "compute-optimizer" "1.44.16"
-      "sha256-ExBs+Hn6+6dgVO9uWjbZ2PPu4C8/dQFwkZan2GztVlY=";
+    buildMypyBoto3Package "compute-optimizer" "1.45.0"
+      "sha256-4ry0fas6x/TeGFL4pxetPCAjadzBENPcdGyqpCdvXSU=";
 
   mypy-boto3-config =
     buildMypyBoto3Package "config" "1.44.5"
