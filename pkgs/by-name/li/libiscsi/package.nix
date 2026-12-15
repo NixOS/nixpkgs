@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
     "-Wno-error=deprecated-declarations"
     # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
     "-Wno-error=cast-align"
+    # socket.c:82:17: error: variable 'iface_rr' set but not used [-Werror,-Wunused-but-set-global]
+    # variables are used, but conditional on platform
+    "-Wno-error=unused-but-set-variable"
   ];
 
   meta = {
