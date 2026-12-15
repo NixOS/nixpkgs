@@ -1346,8 +1346,8 @@ in
       "sha256-ENGbj18aIYM8Gec/omJA9ApIjLH49ssFNAAbBjFyYpk=";
 
   mypy-boto3-textract =
-    buildMypyBoto3Package "textract" "1.44.8"
-      "sha256-hIwjNY3idZpFHN+yDjkRSRdjNW6AWhrAYjAcY8LgQiQ=";
+    buildMypyBoto3Package "textract" "1.45.0"
+      "sha256-D06IOXqTOp9SsVkrj/YHcjXhI72M/h+jB1qNwam8DjA=";
 
   mypy-boto3-timestream-query =
     buildMypyBoto3Package "timestream-query" "1.44.0"
