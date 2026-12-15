@@ -6,6 +6,7 @@
   pkg-config,
   aws-lc,
   sqlite,
+  cacert,
   fetchNextcloudApp,
 }:
 
@@ -35,6 +36,13 @@ rustPlatform.buildRustPackage rec {
     aws-lc
     sqlite
   ];
+
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  buildNoDefaultFeatures = true;
+  buildFeatures = [ "systemd" ];
 
   passthru = rec {
     app = fetchNextcloudApp {
