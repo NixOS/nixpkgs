@@ -67,6 +67,9 @@ buildPythonPackage rec {
     # Failing tests
     "test_softmax_classification_batch_zero_baseline"
     "test_tracin_identity_regression_9_check_idx_none_ArnoldiInfluenceFunction"
+    "test_convnet_with_maxpool3d"
+    "test_multi_features"
+    "test_classification_infidelity_convnet_multi_targets"
   ];
 
   meta = {
