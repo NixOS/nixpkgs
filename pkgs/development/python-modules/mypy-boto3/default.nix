@@ -762,8 +762,8 @@ in
       "sha256-iFrBkzolJgTISg52vvzgItUAXESV1Zi75af6LiVLkDU=";
 
   mypy-boto3-lakeformation =
-    buildMypyBoto3Package "lakeformation" "1.44.16"
-      "sha256-t/vtn0eeQUYkb4mbZdPFsa7E5ke67gv46dxsvZahqVc=";
+    buildMypyBoto3Package "lakeformation" "1.45.0"
+      "sha256-UMA1UL4w9a0ux3wW8W8SubYOhmNY2h+1k8xuIAjask8=";
 
   mypy-boto3-lambda =
     buildMypyBoto3Package "lambda" "1.44.22"
