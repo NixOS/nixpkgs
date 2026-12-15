@@ -32,8 +32,8 @@ let
     name = "kombucha";
     owner = "vinegarhq";
     repo = "kombucha";
-    tag = "20261129140919";
-    hash = "sha256-WviCKN1Ky5ycBXUS4lKGC2O3y2vVH0vifbDIqJwoORY=";
+    tag = "20261213220021";
+    hash = "sha256-jO62tbmR9p+3wJK7/Tbtnx5/Px/cn0u9Tf9hgjM9jDQ=";
     meta.license = lib.licenses.lgpl21Only;
   };
 
@@ -79,6 +79,8 @@ let
             "0012-winex11-Raise-hidden-windows-above-siblings-in-virtu.patch"
             "0013-winex11.drv-Use-the-Win32-move-loop-under-Xwayland.patch"
             "0014-winex11.drv-Don-t-let-the-WM-override-a-withdrawn-de.patch"
+            "0015-winex11.drv-Lock-the-cursor-under-Xwayland-when-it-s.patch"
+            "0016-wined3d-Detach-GL-contexts-from-destroyed-swapchains.patch"
           ];
       });
 in
