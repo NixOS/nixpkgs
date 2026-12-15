@@ -830,8 +830,8 @@ in
       "sha256-xd4jHozrylQNBAAELYJ5JgGeb04wKPPtE+d91fHXsqU=";
 
   mypy-boto3-macie2 =
-    buildMypyBoto3Package "macie2" "1.44.0"
-      "sha256-J2p2uFzOJXZuuZaKNMWzYW/zdx/VvxQj81cUxS1wTPU=";
+    buildMypyBoto3Package "macie2" "1.45.0"
+      "sha256-VUK0d94o4/xoibKkJGTqbwcacaYUJDczny5pqTqYqxk=";
 
   mypy-boto3-managedblockchain =
     buildMypyBoto3Package "managedblockchain" "1.44.0"
