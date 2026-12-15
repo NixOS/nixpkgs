@@ -355,8 +355,8 @@ in
       "sha256-AAEYp7ewEPV7ITuXfIcKcZ72V/5QNiCwZsfovAPQPho=";
 
   mypy-boto3-controltower =
-    buildMypyBoto3Package "controltower" "1.44.5"
-      "sha256-UwOb9jlZVg0+ARKlexB8U8P3lR42x0Go9U7NCZ0mfTM=";
+    buildMypyBoto3Package "controltower" "1.45.0"
+      "sha256-3khOijJyGBVjtKlrQRor9NOzT5x6pRuPJ8aPKyeP38s=";
 
   mypy-boto3-cur =
     buildMypyBoto3Package "cur" "1.44.0"
