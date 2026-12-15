@@ -291,8 +291,8 @@ in
       "sha256-8EVQyeOQNzj4i9jY6ZjWZfzLpv53tbO0U9VI6dQAnfI=";
 
   mypy-boto3-codepipeline =
-    buildMypyBoto3Package "codepipeline" "1.44.1"
-      "sha256-1sxhDhpwG0cuJoVueYj/r0ZIM6FjUg09mmQEhgKVyMQ=";
+    buildMypyBoto3Package "codepipeline" "1.45.0"
+      "sha256-lzJ6OxRQW+mZW1B2Rf7PH3UofetPFGZdL9DWDUg8UC4=";
 
   mypy-boto3-codestar =
     buildMypyBoto3Package "codestar" "1.35.0"
