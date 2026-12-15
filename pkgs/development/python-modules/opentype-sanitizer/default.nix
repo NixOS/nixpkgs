@@ -4,19 +4,22 @@
   fetchPypi,
   replaceVars,
   opentype-sanitizer,
+  meson,
+  ninja,
+  setuptools,
   setuptools-scm,
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "opentype-sanitizer";
-  version = "9.1.0";
-  format = "setuptools";
+  version = "9.2.0";
+  pyproject = true;
 
   src = fetchPypi {
-    pname = "opentype-sanitizer";
-    inherit version;
-    hash = "sha256-1Zdd+eRECimZl8L8CCkm7pCjN0TafSsc5i2Y6/oH88I=";
+    pname = "opentype_sanitizer";
+    inherit (finalAttrs) version;
+    hash = "sha256-k7UdARGKA39dQpocNm0F2rrYTCDbFwuiuzNzYcAvZbQ=";
   };
 
   patches = [
@@ -28,15 +31,22 @@ buildPythonPackage rec {
     })
   ];
 
-  propagatedBuildInputs = [ opentype-sanitizer ];
-  nativeBuildInputs = [ setuptools-scm ];
+  build-system = [
+    meson
+    ninja
+    setuptools
+    setuptools-scm
+  ];
+
+  pythonImportsCheck = [ "ots" ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
   meta = {
+    changelog = "https://github.com/googlefonts/ots-python/releases/tag/v${finalAttrs.version}";
     description = "Python wrapper for ots (OpenType Sanitizer)";
     homepage = "https://github.com/googlefonts/ots-python";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ danc86 ];
   };
-}
+})
