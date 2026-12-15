@@ -351,8 +351,8 @@ in
       "sha256-4QgTjAYpAHdDV58W1Sp0Om4Glbz94cs7SWavGiQMUjM=";
 
   mypy-boto3-connectparticipant =
-    buildMypyBoto3Package "connectparticipant" "1.44.0"
-      "sha256-76rpNA87G945z/KOnKpQ99KWgKNS6sp53wIh4rn6DCA=";
+    buildMypyBoto3Package "connectparticipant" "1.45.0"
+      "sha256-AAEYp7ewEPV7ITuXfIcKcZ72V/5QNiCwZsfovAPQPho=";
 
   mypy-boto3-controltower =
     buildMypyBoto3Package "controltower" "1.44.5"
