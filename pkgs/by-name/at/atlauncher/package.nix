@@ -128,7 +128,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://atlauncher.com";
     license = lib.licenses.gpl3;
     mainProgram = "atlauncher";
-    maintainers = with lib.maintainers; [ getpsyched ];
+    maintainers = with lib.maintainers; [
+      getpsyched
+      iedame
+    ];
     platforms = lib.platforms.all;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
