@@ -16,14 +16,14 @@
 
 buildPythonPackage.override { stdenv = llvmPackages.stdenv; } rec {
   pname = "verilogae";
-  version = "24.0.2mob-unstable-2026-12-02";
+  version = "24.0.2mob-unstable-2026-12-13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OpenVAF";
     repo = "OpenVAF-Reloaded";
-    rev = "de3a3905fcbe591dc413b42909b1010cb68b40ec";
-    hash = "sha256-GddwNLHpP5i9ftmObtutmw1/JvGjmyQtqRbPFHRfRtI=";
+    rev = "74ac5a660751a623898aa4d75299fe986c2be410";
+    hash = "sha256-z59+/9ISC2ebFoOJE5Jzn5zk7szKtYqN5eyFjtZHRuc=";
   };
 
   # upstream's ./configure is an LLVM auto-detection script, not autotools
@@ -41,7 +41,7 @@ buildPythonPackage.override { stdenv = llvmPackages.stdenv; } rec {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-V9dM3kWBSr1p5JS2W1E3trvGcSlxffK7rv4XK5ZMFaU=";
+    hash = "sha256-gh3n1o3m/upIFAVPVNZZaBbQyvztKhLDN9RIaSWcbGU=";
   };
 
   nativeBuildInputs = [
