@@ -211,8 +211,8 @@ in
       "sha256-bhJLopnNXyrv38gpnPj0TIEGaSBrxihNcN0zgRyDKg8=";
 
   mypy-boto3-cloud9 =
-    buildMypyBoto3Package "cloud9" "1.44.0"
-      "sha256-r8x9JJGlpwt4XsxnuKQjeGRYzSPLgvwYKEo4ssqQz9o=";
+    buildMypyBoto3Package "cloud9" "1.45.0"
+      "sha256-X5NPb2OT1wg17JDqwHPyjeApbQvyC41sU1buAR5Jpmo=";
 
   mypy-boto3-cloudcontrol =
     buildMypyBoto3Package "cloudcontrol" "1.44.0"
