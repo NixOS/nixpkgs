@@ -914,8 +914,8 @@ in
       "sha256-13EPDwOUDSzcTm8p3MCDqh4Psb8YvJletT0QOCXmyrI=";
 
   mypy-boto3-migrationhub-config =
-    buildMypyBoto3Package "migrationhub-config" "1.44.0"
-      "sha256-QVqFyXpu/7i0G83PRqyLtRkFJDBclUXztS1PTJ4DfKA=";
+    buildMypyBoto3Package "migrationhub-config" "1.45.0"
+      "sha256-YD1yhbixiaPIAfO1sH+vPQvn083L4mb6nRQS6p+EcUA=";
 
   mypy-boto3-migrationhuborchestrator =
     buildMypyBoto3Package "migrationhuborchestrator" "1.44.0"
