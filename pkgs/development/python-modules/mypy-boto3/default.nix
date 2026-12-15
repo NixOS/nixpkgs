@@ -547,8 +547,8 @@ in
       "sha256-rTBVaSlNB84EdniBhvK0Kri9z31E+vF9a1WxeFNZJpg=";
 
   mypy-boto3-forecastquery =
-    buildMypyBoto3Package "forecastquery" "1.44.0"
-      "sha256-jeJqwOiO3N3+0l89gwLY9gMN5MjS8oTv96y0FSgJddc=";
+    buildMypyBoto3Package "forecastquery" "1.45.0"
+      "sha256-kC4z0WVPuw+nLZXdH6r7GvwYKPFltw8WAV358MZYwec=";
 
   mypy-boto3-frauddetector =
     buildMypyBoto3Package "frauddetector" "1.44.0"
