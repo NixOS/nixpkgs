@@ -782,8 +782,8 @@ in
       "sha256-+x1DZ296w5TuH2xRz36GfcSSU56FpBSyBraguO7FO5I=";
 
   mypy-boto3-lexv2-runtime =
-    buildMypyBoto3Package "lexv2-runtime" "1.44.0"
-      "sha256-cW6O7syuE5XqXQELXFeZrTA+onZE5HryYCPEHDGs6QE=";
+    buildMypyBoto3Package "lexv2-runtime" "1.45.0"
+      "sha256-SN1a4n09nFi+x0+Oqnm8hSgm06E1h5uTk6h4lYIzi7c=";
 
   mypy-boto3-license-manager =
     buildMypyBoto3Package "license-manager" "1.44.0"
