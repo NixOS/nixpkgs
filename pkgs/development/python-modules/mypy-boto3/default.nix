@@ -123,8 +123,8 @@ in
       "sha256-xyy70XR9AfUG1HAOxZJ6dE5WLat11c9+JZfBpj+fYyQ=";
 
   mypy-boto3-apprunner =
-    buildMypyBoto3Package "apprunner" "1.44.0"
-      "sha256-lqJ71yBDBos/5y0fUH5qClF6nbaAz1/Xw01VjBtXuss=";
+    buildMypyBoto3Package "apprunner" "1.45.0"
+      "sha256-Ent6tHxktiStvix7PUA3ZH1quI06k5tY0T9wpZQZx2c=";
 
   mypy-boto3-appstream =
     buildMypyBoto3Package "appstream" "1.44.7"
