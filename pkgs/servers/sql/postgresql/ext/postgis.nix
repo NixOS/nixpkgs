@@ -15,6 +15,7 @@
   libxml2,
   libxslt,
   llvm,
+  pcre2,
   perl,
   pkg-config,
   postgresql,
@@ -164,6 +165,66 @@ postgresqlBuildExtension (finalAttrs: {
       description = "postgis_sfcgal_version() returns correct value.";
     };
   };
+
+  passthru.tests.upgrade =
+    let
+      # Start with the actual bundled extensions, including their old library paths.
+      bundled = finalAttrs.finalPackage.overrideAttrs (
+        final: prev: {
+          version = "3.6.4";
+          src = fetchFromGitHub {
+            owner = "postgis";
+            repo = "postgis";
+            tag = final.version;
+            hash = "sha256-ZRBrZ23s0w3noFU6L3Ke9G/Z8d7xGGg3qo/2GPDpbK4=";
+          };
+          buildInputs = lib.remove gmp prev.buildInputs ++ [ pcre2.dev ];
+        }
+      );
+      oldServer = postgresql.withPackages (_: [ bundled ]);
+      withTiger = lib.versionAtLeast postgresql.version "16";
+    in
+    postgresqlTestExtension {
+      inherit (finalAttrs) finalPackage;
+      name = "postgis-test-upgrade";
+      withPackages = [ "address_standardizer" ] ++ lib.optional withTiger "postgis_tiger_geocoder";
+      postgresqlStartCommands = "${oldServer}/bin/pg_ctl start";
+      postgresqlTestSetupPost = ''
+        psql -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION postgis VERSION '${bundled.version}';
+          CREATE EXTENSION address_standardizer VERSION '${bundled.version}';
+          CREATE EXTENSION address_standardizer_data_us VERSION '${bundled.version}';
+          ${lib.optionalString withTiger "CREATE EXTENSION postgis_tiger_geocoder VERSION '${bundled.version}' CASCADE;"}
+          INSERT INTO us_lex (seq, word, stdword, token, is_custom) VALUES (1, 'NIXRD', 'ROAD', 2, true);
+        SQL
+        pg_ctl stop
+        pg_ctl start
+      '';
+      sql = ''
+        ALTER EXTENSION postgis UPDATE;
+        ALTER EXTENSION address_standardizer UPDATE;
+        ALTER EXTENSION address_standardizer_data_us UPDATE;
+        DO $$ BEGIN
+          ASSERT (standardize_address(
+            'us_lex', 'us_gaz', 'us_rules', '1 Devonshire Nixrd, Boston, MA 02109'
+          )).suftype = 'ROAD';
+        END $$;
+      ''
+      + lib.optionalString withTiger ''
+        ALTER EXTENSION postgis_tiger_geocoder UPDATE;
+        SET search_path = public, tiger;
+        DO $$ BEGIN
+          ASSERT (normalize_address('1 Devonshire Place, Boston, MA 02109')).zip = '02109';
+        END $$;
+      '';
+      asserts = [
+        {
+          query = "SELECT count(*) FROM pg_available_extensions WHERE installed_version <> default_version";
+          expected = "0";
+          description = "All installed extensions are up to date";
+        }
+      ];
+    };
 
   meta = {
     description = "Geographic Objects for PostgreSQL";
