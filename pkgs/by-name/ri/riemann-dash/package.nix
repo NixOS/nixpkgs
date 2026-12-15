@@ -4,8 +4,12 @@
   bundlerUpdateScript,
 }:
 
-bundlerApp {
+let
   pname = "riemann-dash";
+  version = "0.2.14-unstable-2026-04-05";
+in
+(bundlerApp {
+  inherit pname;
   gemdir = ./.;
   exes = [ "riemann-dash" ];
 
@@ -20,4 +24,8 @@ bundlerApp {
     ];
     platforms = lib.platforms.unix;
   };
-}
+}).overrideAttrs
+  {
+    inherit version;
+    name = "${pname}-${version}";
+  }
