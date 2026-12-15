@@ -702,8 +702,8 @@ in
       "sha256-yzdoc6U20eHhu5yeX4DxmgwgqrQwEKH9q+nhJgqjzGE=";
 
   mypy-boto3-ivschat =
-    buildMypyBoto3Package "ivschat" "1.44.0"
-      "sha256-6ag+JfOaAgM3vDbulu/Hi/znT66v5wZUzdO6BP7Up6U=";
+    buildMypyBoto3Package "ivschat" "1.45.0"
+      "sha256-EIXwh48WZCIgPTJ3gGVH7P1/CzjRxTHK8xpCLH8tugA=";
 
   mypy-boto3-kafka =
     buildMypyBoto3Package "kafka" "1.44.7"
