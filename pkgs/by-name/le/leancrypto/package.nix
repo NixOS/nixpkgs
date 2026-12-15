@@ -6,6 +6,8 @@
   meson,
   ninja,
   doxygen,
+  jq,
+  openssl,
   # cert generators depend on GPL-2.0-only code, which conflicts with Apache
   withCertGenerators ? false,
 }:
@@ -27,6 +29,14 @@ stdenv.mkDerivation rec {
       url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
       hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
     })
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Fix status_tester_json.sh removing TMPDIR on exit
+    (fetchpatch {
+      url = "https://github.com/smuellerDD/leancrypto/commit/8ebd3f57d20f420285121b39cd97ef958c9a72fa.diff";
+      hash = "sha256-gsEdGpCRtscUeNSU/AkcaHpiZPczvN+9mBjbmee1qmg=";
+    })
+    ./fix-status_tester_json-jq.patch
   ];
 
   outputs = [
@@ -37,6 +47,13 @@ stdenv.mkDerivation rec {
   postPatch = ''
     patchShebangs addon/*.sh apps/tests/*.sh
 
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace internal/tests/status_tester_json.sh --replace-fail /usr/bin/jq "${lib.getExe jq}"
+    substituteInPlace apps/tests/csr_tester.sh apps/tests/siggen_tester.sh --replace-fail /usr/bin/openssl "${lib.getExe openssl}"
+
+  ''
+  + ''
     # remove GPLv2 code that shouldn't be used for userspace builds
     # https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE
     rm internal/api/errno_private.h internal/api/errno_private-base.h
@@ -67,7 +84,7 @@ stdenv.mkDerivation rec {
 
   # Force static linking to optimize closure; see gnutls.
   postInstall = ''
-    rm "$out"/lib/*.so*
+    rm "$out"/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
   '';
 
   meta = {

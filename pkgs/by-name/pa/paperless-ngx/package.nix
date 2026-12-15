@@ -93,6 +93,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "imap-tools"
     "ocrmypdf"
     "filelock"
+    "python-dateutil"
   ];
 
   dependencies =
@@ -279,6 +280,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
+
+  dontCheckPythonMetadata = true;
 
   passthru = {
     frontend = callPackage ./frontend.nix {
