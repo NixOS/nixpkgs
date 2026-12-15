@@ -3,11 +3,7 @@
   suffix ? "",
   version,
   src,
-  # For Lix versions >= 2.92, Rust sources are in the Lix repository root.
   cargoDeps ? null,
-  # For previous versions, Rust sources are only in a subdirectory for
-  # `lix-doc`.
-  docCargoDeps ? null,
   patches ? [ ],
   knownVulnerabilities ? [ ],
   updateScript ? null,
@@ -15,9 +11,6 @@
   useLicxxbridge ? false,
 }@args:
 
-assert lib.assertMsg (
-  lib.versionOlder version "2.92" -> docCargoDeps != null
-) "`lix-doc` `cargoDeps` must be set for Lix < 2.92";
 assert lib.assertMsg (
   lib.versionAtLeast version "2.92" -> cargoDeps != null
 ) "`cargoDeps` must be set for Lix ≥ 2.92";
@@ -84,12 +77,6 @@ assert lib.assertMsg (
   zstd,
   nixosTests,
   rustPlatform,
-  # Only used for versions before 2.92.
-  lix-doc ? callPackage ./doc {
-    inherit src;
-    version = "${version}${suffix}";
-    cargoDeps = docCargoDeps;
-  },
 
   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
   enableStatic ? stdenv.hostPlatform.isStatic,
@@ -117,7 +104,6 @@ assert lib.assertMsg (
 }:
 let
   isLLVMOnly = lib.versionAtLeast version "2.92";
-  hasExternalLixDoc = lib.versionOlder version "2.92";
   isLegacyParser = lib.versionOlder version "2.91";
   hasDtraceSupport = lib.versionAtLeast version "2.93";
   parseToYAML = lib.versionAtLeast version "2.93";
@@ -311,7 +297,6 @@ stdenv.mkDerivation (finalAttrs: {
     rapidcheck
     toml11
   ]
-  ++ lib.optionals hasExternalLixDoc [ lix-doc ]
   ++ lib.optionals (!isLegacyParser) [ pegtl ]
   ++ lib.optionals (lib.versionOlder version "2.94") [ libsodium ]
   # NOTE(Raito): I'd have expected that the LLVM packaging would inject the
@@ -477,7 +462,7 @@ stdenv.mkDerivation (finalAttrs: {
       mkdir -p $devdoc/nix-support
       echo "devdoc internal-api $devdoc/share/doc/nix/internal-api" >> $devdoc/nix-support/hydra-build-products
     ''
-    + lib.optionalString (lib.versionOlder version "2.94" && !hasExternalLixDoc) ''
+    + lib.optionalString (lib.versionOlder version "2.94") ''
       # We do not need static archives.
       rm $out/lib/liblix_doc.a
     ''
