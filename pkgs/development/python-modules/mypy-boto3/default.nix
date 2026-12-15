@@ -151,8 +151,8 @@ in
       "sha256-wdtJHhVDe6tkIa1jpvY1oZfVy3MaiJu92BPm8kqvahg=";
 
   mypy-boto3-autoscaling-plans =
-    buildMypyBoto3Package "autoscaling-plans" "1.44.0"
-      "sha256-eRDFA25BJOZh6miBA1shRQmYAXivq4WT34m3AVDcvjI=";
+    buildMypyBoto3Package "autoscaling-plans" "1.45.0"
+      "sha256-gWktApLRBiYCo02F9lXkYuLzCulscPK162aeLAYMzY0=";
 
   mypy-boto3-backup =
     buildMypyBoto3Package "backup" "1.44.14"
