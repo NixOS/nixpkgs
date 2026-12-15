@@ -6,7 +6,7 @@
   pkg-config,
   bash,
   ronn,
-  systemd,
+  systemdLibs,
   kmod,
   nixosTests,
 }:
@@ -31,7 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace Makefile \
       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
     substituteInPlace src/generator.rs \
-      --replace-fail 'Command::new("systemd-detect-virt")' 'Command::new("${systemd}/bin/systemd-detect-virt")' \
       --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
     substituteInPlace src/config.rs \
       --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
@@ -43,13 +42,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    systemd
+    systemdLibs
   ];
 
   preBuild = ''
     # embedded into the binary at build time
     # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
-    export SYSTEMD_UTIL_DIR=$($PKG_CONFIG --variable=systemdutildir systemd)
+    export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
   '';
 
   # error[E0432]: unresolved import `self::consts`
