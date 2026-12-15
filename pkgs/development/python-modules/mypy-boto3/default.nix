@@ -1138,8 +1138,8 @@ in
       "sha256-hSteBa8UT3pB55uzHjDFeWiMnRf7k7EfcqSKeLvoG0I=";
 
   mypy-boto3-route53-recovery-control-config =
-    buildMypyBoto3Package "route53-recovery-control-config" "1.44.0"
-      "sha256-drv+Cf8bEUNp6R6SC9nkxAFm4+bDTPU5jeXb9IUeYeo=";
+    buildMypyBoto3Package "route53-recovery-control-config" "1.45.0"
+      "sha256-eFduhYqJVG29j9d/MomKyNPqsi9eIl+VpqgyjX7PXgE=";
 
   mypy-boto3-route53-recovery-readiness =
     buildMypyBoto3Package "route53-recovery-readiness" "1.44.0"
