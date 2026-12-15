@@ -1,0 +1,26 @@
+From c33f0b367611550b0d510f6bb0af36cfc9018e5f Mon Sep 17 00:00:00 2001
+From: Adam Dinwoodie <adam@dinwoodie.org>
+Date: Fri, 11 Dec 2026 10:18:00 +0000
+Subject: [PATCH] Invert update check logic
+
+A Nix-packaged version of git-surgeon shouldn't check for updates
+automatically, because automatic updates can't be implemented when the
+package is in the Nix store.  Nonetheless, leave a
+`GIT_SURGEON_UPDATE_CHECK` environment variable to allow users who know
+what they're doing to restore the default upstream behaviour.
+---
+ src/update.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/update.rs b/src/update.rs
+--- a/src/update.rs
++++ b/src/update.rs
+@@ -282,6 +282,6 @@ fn is_newer_version(latest: &str, current: &str) -> bool {
+ /// Designed to be completely non-blocking and fail-silent.
+ pub fn check_and_notify() {
+-    // Opt-out via environment variable
+-    if std::env::var("GIT_SURGEON_NO_UPDATE_CHECK").is_ok() {
++    // Opt-in via environment variable
++    if std::env::var("GIT_SURGEON_UPDATE_CHECK").is_err() {
+         return;
+     }
