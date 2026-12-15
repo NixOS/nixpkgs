@@ -1230,8 +1230,8 @@ in
       "sha256-hqSueM1+Qy9k1nzYa+IU9drNpH0tpPHPVzEwQaQLmkA=";
 
   mypy-boto3-service-quotas =
-    buildMypyBoto3Package "service-quotas" "1.44.0"
-      "sha256-QaINChn9ThLO6FUVLGbQGH9PzzidvC1WzuyvJ4OrALk=";
+    buildMypyBoto3Package "service-quotas" "1.45.0"
+      "sha256-233T1ICTLssiuDiVuW3cywUjgvPGU2VT2MFX0mHKaUc=";
 
   mypy-boto3-servicecatalog =
     buildMypyBoto3Package "servicecatalog" "1.44.1"
