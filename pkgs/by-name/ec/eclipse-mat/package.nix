@@ -37,6 +37,17 @@ stdenvNoCC.mkDerivation (
 
     inherit (stdenvNoCC.hostPlatform) system;
     source = sources.${system} or (throw "Unsupported system: ${system}");
+
+    iniDir = if stdenvNoCC.hostPlatform.isDarwin then "MemoryAnalyzer.app/Contents/Eclipse" else "mat";
+    launcherArgs = lib.concatStringsSep "\n" [
+      "-data"
+      "@user.home/.eclipse-mat/${finalAttrs.version}/workspace"
+      "-configuration"
+      "@user.home/.eclipse-mat/${finalAttrs.version}/configuration"
+      "-vm"
+      (lib.getExe' jdk "java")
+      "-vmargs"
+    ];
   in
   {
     pname = "eclipse-mat";
@@ -69,12 +80,14 @@ stdenvNoCC.mkDerivation (
       gtk3
     ];
 
-    # Keep the .app's notarized upstream signature valid
-    dontPatchShebangs = stdenvNoCC.hostPlatform.isDarwin;
-
-    # The bundle ships JNA natives for every OS, so auditTmpdir finds Linux ELF
-    # objects and calls patchelf, which does not exist on Darwin.
+    # Bundled JNA libraries contain Linux ELF files, triggering patchelf on Darwin.
     noAuditTmpdir = stdenvNoCC.hostPlatform.isDarwin;
+
+    # Finder bypasses the wrapper, so configure the JVM and writable paths in the ini.
+    postPatch = ''
+      substituteInPlace ${iniDir}/MemoryAnalyzer.ini \
+        --replace-fail '-vmargs' ${lib.escapeShellArg launcherArgs}
+    '';
 
     desktopItems = lib.optionals stdenvNoCC.hostPlatform.isLinux [
       (makeDesktopItem {
@@ -99,10 +112,9 @@ stdenvNoCC.mkDerivation (
           mkdir -p $out/Applications
           cp -R MemoryAnalyzer.app $out/Applications/
 
-          makeWrapper $out/Applications/MemoryAnalyzer.app/Contents/MacOS/MemoryAnalyzer $out/bin/eclipse-mat \
-            --prefix PATH : ${lib.makeBinPath [ jdk ]} \
-            --set JAVA_HOME ${jdk.home} \
-            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
+          # The launcher resolves its ini and startup jar relative to the executable.
+          makeWrapper $out/Applications/MemoryAnalyzer.app/Contents/MacOS/MemoryAnalyzer \
+            $out/bin/eclipse-mat
 
           runHook postInstall
         ''
@@ -115,11 +127,7 @@ stdenvNoCC.mkDerivation (
 
           patchelf --set-interpreter ${bintools.dynamicLinker} $out/mat/MemoryAnalyzer
 
-          # Pass -configuration so that settings are written to ~/.eclipse-mat/<version>
-          # instead of the read-only store path.
           makeWrapper $out/mat/MemoryAnalyzer $out/bin/eclipse-mat \
-            --prefix PATH : ${lib.makeBinPath [ jdk ]} \
-            --set JAVA_HOME ${jdk.home} \
             --prefix LD_LIBRARY_PATH : ${
               lib.makeLibraryPath [
                 glib
@@ -128,8 +136,7 @@ stdenvNoCC.mkDerivation (
                 webkitgtk_4_1
               ]
             } \
-            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
+            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
 
           unzip -j -q mat/plugins/org.eclipse.mat.ui.rcp_*.jar "icons/memory_analyzer_*.png" -d icons
           for size in 32 48 64 128 256; do
