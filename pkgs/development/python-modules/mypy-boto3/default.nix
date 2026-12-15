@@ -75,8 +75,8 @@ in
       "sha256-yV0UiqR4v5fWetAqrIOOnhoYSGea2rJPnaGi/KAcJIU=";
 
   mypy-boto3-apigateway =
-    buildMypyBoto3Package "apigateway" "1.44.5"
-      "sha256-NZgqzFZOk7cOR8yU1dxohinrIw9vs8Sn1VnxB2YmcW8=";
+    buildMypyBoto3Package "apigateway" "1.45.0"
+      "sha256-K0r72Qej6rkYDTVjExn/U9Xjqkt+Q6EcLZcUM+eJwmA=";
 
   mypy-boto3-apigatewaymanagementapi =
     buildMypyBoto3Package "apigatewaymanagementapi" "1.44.0"
