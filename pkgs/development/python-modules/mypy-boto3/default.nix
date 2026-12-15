@@ -187,8 +187,8 @@ in
       "sha256-p9+0urwouCpEr1ZU95nPaB33QBUISNaru3xr5YUSCUY=";
 
   mypy-boto3-chime-sdk-identity =
-    buildMypyBoto3Package "chime-sdk-identity" "1.44.0"
-      "sha256-idl8Flv9iuINTZxjNp4EVz8XDC9+L0p+13Ydz3Y1hho=";
+    buildMypyBoto3Package "chime-sdk-identity" "1.45.0"
+      "sha256-6oVvWTmS5/nrkkMx0OqILZyHD2/X9sH3Mq93YfoQPbQ=";
 
   mypy-boto3-chime-sdk-media-pipelines =
     buildMypyBoto3Package "chime-sdk-media-pipelines" "1.44.0"
