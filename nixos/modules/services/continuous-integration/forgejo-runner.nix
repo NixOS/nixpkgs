@@ -283,7 +283,7 @@ in
                                   '';
                                 };
                                 uuid = mkOption {
-                                  type = types.str;
+                                  type = types.nullOr types.str;
                                   example = "c9e50be9-a7c3-4aee-ba35-624c4ff8c519";
                                   description = ''
                                     UUID of this runner.
