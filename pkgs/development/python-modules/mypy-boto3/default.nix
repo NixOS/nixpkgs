@@ -710,8 +710,8 @@ in
       "sha256-AkpQOOkIOsEWZzJ0ZOp/QNJO0Rit6sESSvbeP8WEHvk=";
 
   mypy-boto3-kafkaconnect =
-    buildMypyBoto3Package "kafkaconnect" "1.44.0"
-      "sha256-q+Tnmh/V17hFstRU4hdifr+C7uklapCndCqkJhFiBOQ=";
+    buildMypyBoto3Package "kafkaconnect" "1.45.0"
+      "sha256-yJhZYRysaz9qZVmVFhS0K0euyYE6tcmsMIceuAsVjZc=";
 
   mypy-boto3-kendra =
     buildMypyBoto3Package "kendra" "1.44.0"
