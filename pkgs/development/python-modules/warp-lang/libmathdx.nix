@@ -35,6 +35,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "libmathdx";
   version = release.version or "unsupported";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   outputs = [
     "out"
     "static"
