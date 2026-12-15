@@ -33,6 +33,6 @@ buildGo127Module (finalAttrs: {
       - directly access kafka clusters inside your kubernetes cluster
     '';
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kpbaks ];
   };
 })
