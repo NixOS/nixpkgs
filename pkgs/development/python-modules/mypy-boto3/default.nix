@@ -391,8 +391,8 @@ in
       "sha256-QgosRZfpyQuy6t/y6mrGOp8giAJExBhKVBv0k+PvupY=";
 
   mypy-boto3-devicefarm =
-    buildMypyBoto3Package "devicefarm" "1.44.8"
-      "sha256-xzD2rXeuoeERjQSxlqlJ9P4CDQ2mDXd+ZFqLKW7uMUw=";
+    buildMypyBoto3Package "devicefarm" "1.45.0"
+      "sha256-0jxWZULMor2aPeuCJ9jr4QwUd/9hfvJ6fgnJWd7/FJc=";
 
   mypy-boto3-devops-guru =
     buildMypyBoto3Package "devops-guru" "1.44.0"
