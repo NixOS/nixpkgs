@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation {
 
   installPhase = ''
     mkdir -p $out/bin
-    cp ${generator-out}/bin/{protoc-gen-nanopb,nanopb_generator,nanopb_generator.py} $out/bin/
+    cp ${generator-out}/bin/{protoc-gen-nanopb,nanopb_generator} $out/bin/
     chmod +w $out/bin/*
 
     # These shims import the sibling nanopb_generator.py, which becomes a bash
@@ -40,5 +40,9 @@ stdenvNoCC.mkDerivation {
                      "from nanopb.generator.nanopb_generator import *"
 
     wrapPythonPrograms
+
+    # avoid wrapping the python script, as otherwise it becomes
+    # a shell script and breaks things when ran through python
+    cp ${generator-out}/bin/nanopb_generator.py $out/bin/
   '';
 }
