@@ -1106,8 +1106,8 @@ in
       "sha256-w0vWIH7D2/I9kQKxFatsk/Byd2kLusMD8Peqnr1YxRk=";
 
   mypy-boto3-resiliencehub =
-    buildMypyBoto3Package "resiliencehub" "1.44.0"
-      "sha256-itZ7JyyJRrntQxkgyrOmEKXQ8NFAcT1HERLGFSGD/9o=";
+    buildMypyBoto3Package "resiliencehub" "1.45.0"
+      "sha256-/68Fltnu9QJ53+74iCRDwCNK/MyxF0k1xfmumx/XIcc=";
 
   mypy-boto3-resource-explorer-2 =
     buildMypyBoto3Package "resource-explorer-2" "1.44.0"
