@@ -790,8 +790,8 @@ in
       "sha256-rA/XzdCHYMeye2uBlK1kYwrTTXvlJOxxPHMZ/c72yPw=";
 
   mypy-boto3-license-manager-linux-subscriptions =
-    buildMypyBoto3Package "license-manager-linux-subscriptions" "1.44.0"
-      "sha256-2+bZjjiR6mRUVaXAFWiD2axmdfvccqwwwjX5gOhMe14=";
+    buildMypyBoto3Package "license-manager-linux-subscriptions" "1.45.0"
+      "sha256-j4szBfgLT3igBVv6wgoaycs8LdhNTzkDoUMo/hCIUj8=";
 
   mypy-boto3-license-manager-user-subscriptions =
     buildMypyBoto3Package "license-manager-user-subscriptions" "1.44.0"
