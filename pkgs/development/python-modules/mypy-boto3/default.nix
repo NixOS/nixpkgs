@@ -559,8 +559,8 @@ in
       "sha256-/wJF7u8KwwgBt48LHqGZdl/JdTqS0ZMRruRrnrpx+Ww=";
 
   mypy-boto3-gamelift =
-    buildMypyBoto3Package "gamelift" "1.44.0"
-      "sha256-NJZKouvHCPF5weMysc3MQJ4uiY8265p/oUZpT9PvEGE=";
+    buildMypyBoto3Package "gamelift" "1.45.0"
+      "sha256-Y60dGd6TWXjW+Ce4gDtqgI7lL1prVMp6ZxzcC6xZBX0=";
 
   mypy-boto3-glacier =
     buildMypyBoto3Package "glacier" "1.44.0"
