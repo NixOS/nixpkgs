@@ -946,8 +946,8 @@ in
       "sha256-1IKqyzcMobmYS+GUYLResqk5DR2uNDTerY/sCzpZC6A=";
 
   mypy-boto3-network-firewall =
-    buildMypyBoto3Package "network-firewall" "1.44.8"
-      "sha256-lKzsPiAYMs1+qFynl8xNFYAjgpUcNrpSPdmtSZw0IDs=";
+    buildMypyBoto3Package "network-firewall" "1.45.0"
+      "sha256-KPNacn45V97y+gnrd5ep4m/QVVtMUlRK4EaZeMB9Pd0=";
 
   mypy-boto3-networkmanager =
     buildMypyBoto3Package "networkmanager" "1.44.18"
