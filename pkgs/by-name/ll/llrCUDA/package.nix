@@ -12,6 +12,9 @@ backendStdenv.mkDerivation (finalAttrs: {
   pname = "llrCUDA";
   version = "4.0.0";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchzip {
     url = "http://jpenne.free.fr/llr4/llrcuda${
       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
