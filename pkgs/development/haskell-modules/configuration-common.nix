@@ -2239,6 +2239,43 @@ with haskellLib;
     else
       super.cryptohash-sha256;
 
+  # The release on Hackage predates aeson 2.
+  duckling = lib.pipe (super.duckling.override { regex-pcre = self.regex-pcre-builtin; }) [
+    (warnAfterVersion "0.2.0.0")
+    (overrideSrc {
+      version = "0.2.0.1-unstable-2026-03-15";
+      src = pkgs.fetchFromGitHub {
+        owner = "facebook";
+        repo = "duckling";
+        rev = "59a13ff87b1aa8be6b93d387244f8636b26185c5";
+        hash = "sha256-/oxkx8ES5Tz2pmV2lYNXUjkEwdaCN+gdzqSIMatCUsg=";
+      };
+    })
+    doJailbreak
+    # text >= 2 is UTF-8 inside, and deepseq >= 1.5 exports a clashing `Unit`.
+    # https://github.com/facebook/duckling/pull/755
+    (appendPatches [
+      (pkgs.fetchpatch {
+        name = "duckling-text-2.patch";
+        url = "https://github.com/facebook/duckling/commit/f22e3cdd7b77977fe3e9ec75fccd9a0f79c47f97.patch";
+        hash = "sha256-lFICp4qW5Vm6F0cXjSlIILYcEjzXrG+5I6YjFaOGuEU=";
+      })
+      (pkgs.fetchpatch {
+        name = "duckling-deepseq-unit.patch";
+        url = "https://github.com/facebook/duckling/commit/26c6a2a06104a086d44131724b2b87892aee84ee.patch";
+        hash = "sha256-YPxuxSw1kbrCrk1TDJvnVHnOUufzuPgdNDsFQSIv0kM=";
+      })
+    ])
+    (overrideCabal (drv: {
+      # regex-pcre links against pcre (v1), which has been removed from nixpkgs.
+      # This runs before jailbreak-cabal (start of postPatch) drops the bounds matched on.
+      prePatch = (drv.prePatch or "") + ''
+        substituteInPlace duckling.cabal \
+          --replace-fail 'regex-pcre              >=' 'regex-pcre-builtin      >='
+      '';
+    }))
+  ];
+
   # Fixes compilation with GHC 9.0 and above
   # https://hub.darcs.net/shelarcy/regex-compat-tdfa/issue/3
   regex-compat-tdfa =
