@@ -543,8 +543,8 @@ in
       "sha256-mdyyjrW+xjwldHDObtNOPfZ94WOKnFxtdrKE2YE29ak=";
 
   mypy-boto3-forecast =
-    buildMypyBoto3Package "forecast" "1.44.0"
-      "sha256-qnBIjfKjwKIJuZq9RlEK2BA1iDtHyMSIwklsxIHIDlo=";
+    buildMypyBoto3Package "forecast" "1.45.0"
+      "sha256-rTBVaSlNB84EdniBhvK0Kri9z31E+vF9a1WxeFNZJpg=";
 
   mypy-boto3-forecastquery =
     buildMypyBoto3Package "forecastquery" "1.44.0"
