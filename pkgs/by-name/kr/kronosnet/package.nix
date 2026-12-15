@@ -17,11 +17,15 @@
   zlib,
   zstd,
   doxygen,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kronosnet";
   version = "1.33";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kronosnet";
@@ -51,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
   ];
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "VPN on steroids";
     homepage = "https://kronosnet.org/";
@@ -59,5 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
       gpl2Plus
     ];
     maintainers = with lib.maintainers; [ ryantm ];
+    pkgConfigModules = [
+      "libknet"
+      "libnozzle"
+    ];
   };
 })
