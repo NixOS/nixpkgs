@@ -16,11 +16,14 @@ let
     hash = "sha256-eDMhA8fCD++BYK58t4/2XUlzrhcwtbAuOzRsThQAiVs=";
   };
 
+  appimageContents = appimageTools.extract { inherit pname version src; };
+
   desktopItem = makeDesktopItem {
     name = "Lychee Slicer";
     genericName = "Resin Slicer";
     comment = "All-in-one 3D slicer for Resin and Filament";
     desktopName = "LycheeSlicer";
+    icon = "lycheeslicer";
     noDisplay = false;
     exec = "lycheeslicer %U";
     terminal = false;
@@ -42,6 +45,8 @@ appimageTools.wrapType2 {
 
   extraInstallCommands = ''
     install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+    install -Dm444 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/lycheeslicer.png \
+      $out/share/icons/hicolor/512x512/apps/lycheeslicer.png
   '';
 
   extraPkgs = _: [
