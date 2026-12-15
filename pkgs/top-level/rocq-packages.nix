@@ -211,6 +211,7 @@ let
       parsec = callPackage ../development/rocq-modules/parsec { };
       parseque = callPackage ../development/rocq-modules/parseque { };
       pocklington = callPackage ../development/rocq-modules/pocklington { };
+      primitive = callPackage ../development/rocq-modules/primitive { };
       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
       read-file = callPackage ../development/rocq-modules/read-file { };
       reglang = callPackage ../development/rocq-modules/reglang { };
