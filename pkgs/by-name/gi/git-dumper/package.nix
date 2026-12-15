@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "git-dumper";
-  version = "1.0.9";
+  version = "1.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arthaud";
     repo = "git-dumper";
     tag = finalAttrs.version;
-    hash = "sha256-VFWYoXCZ+ec5StKW0cZ6Jj2zcxdeneyvjUB2L8Iy/Q4=";
+    hash = "sha256-HcDvTicoworP7EUDmtQsS09Lfj6v1OBbZoDO76mmURM=";
   };
 
   build-system = [
