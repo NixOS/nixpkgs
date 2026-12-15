@@ -850,8 +850,8 @@ in
       "sha256-CzdcIXlSIaDfsYlgzaGF3btGlbsv8TnxhQAmCJqwNE0=";
 
   mypy-boto3-marketplacecommerceanalytics =
-    buildMypyBoto3Package "marketplacecommerceanalytics" "1.44.0"
-      "sha256-F+54zpdHA+W1AEJ1ELyWj/xSMhPovnCu9827dKiA0eI=";
+    buildMypyBoto3Package "marketplacecommerceanalytics" "1.45.0"
+      "sha256-h0Pg7uDVz2KvJhELFq+TggGiZP0+SIoACS7Y+SYfI6I=";
 
   mypy-boto3-mediaconnect =
     buildMypyBoto3Package "mediaconnect" "1.44.2"
