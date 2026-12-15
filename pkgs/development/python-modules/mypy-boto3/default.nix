@@ -1250,8 +1250,8 @@ in
       "sha256-EHZ6YtNViQQsgMYXxiYV+c0zAs/7c/KwVniveqpmrQ4=";
 
   mypy-boto3-sesv2 =
-    buildMypyBoto3Package "sesv2" "1.44.22"
-      "sha256-uUnFU6XPHOWSykntv7E1xYZF/VJ540bEfMlitCeEDi4=";
+    buildMypyBoto3Package "sesv2" "1.45.0"
+      "sha256-kYSTtkWtl/xwfTmmuwsv8UyVfZIQKU0/6n33zUA1dGM=";
 
   mypy-boto3-shield =
     buildMypyBoto3Package "shield" "1.44.1"
