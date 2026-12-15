@@ -379,8 +379,8 @@ in
       "sha256-GkFWzrqQmW9X9+HemLyuMproUX/imBpgXTnCsDkpA2w=";
 
   mypy-boto3-datasync =
-    buildMypyBoto3Package "datasync" "1.44.1"
-      "sha256-ox/QQ0hT4yFQE9UiI0H0zAQH0GQDSpvZnfKFIkTHr/g=";
+    buildMypyBoto3Package "datasync" "1.45.0"
+      "sha256-Ej/kzHKu3Z3SjFax7YN5fMvYWhjU45LU0DyeeuAI4Js=";
 
   mypy-boto3-dax =
     buildMypyBoto3Package "dax" "1.44.0"
