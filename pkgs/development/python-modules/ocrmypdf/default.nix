@@ -39,7 +39,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ocrmypdf";
-  version = "17.14.2";
+  version = "17.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       rm "$out/.git_archival.txt"
     '';
-    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
+    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
   };
 
   patches = [
