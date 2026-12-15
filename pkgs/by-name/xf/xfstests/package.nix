@@ -1,5 +1,6 @@
 {
   stdenv,
+  nixosTests,
   acl,
   attr,
   autoconf,
@@ -168,24 +169,29 @@ stdenv.mkDerivation (finalAttrs: {
         --prefix MANPATH : ${lib.makeSearchPathOutput "man" "share/man" runtimeDeps}
     '';
 
-  passthru.updateScript = writeShellScript "update-xfstests" ''
-    set -euo pipefail
-    export PATH=${
-      lib.makeBinPath [
-        coreutils
-        gitMinimal
-        gawk
-        nix-update
-      ]
-    }:$PATH
-    VERSION="$(git ls-remote --tags --refs https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git \
-      | awk '{ print $2 }' \
-      | grep '^refs/tags/v' \
-      | sed 's|^refs/tags/v||' \
-      | sort -V \
-      | tail -n1)"
-    exec nix-update --version "$VERSION" xfstests "$@"
-  '';
+  passthru = {
+    tests = {
+      vm-ext4 = nixosTests.xfstests;
+    };
+    updateScript = writeShellScript "update-xfstests" ''
+      set -euo pipefail
+      export PATH=${
+        lib.makeBinPath [
+          coreutils
+          gitMinimal
+          gawk
+          nix-update
+        ]
+      }:$PATH
+      VERSION="$(git ls-remote --tags --refs https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git \
+        | awk '{ print $2 }' \
+        | grep '^refs/tags/v' \
+        | sed 's|^refs/tags/v||' \
+        | sort -V \
+        | tail -n1)"
+      exec nix-update --version "$VERSION" xfstests "$@"
+    '';
+  };
 
   meta = {
     description = "Torture test suite for filesystems";
