@@ -283,8 +283,8 @@ in
       "sha256-wbof9qpyQfC5Zbk75P8igpuMpld+yURYEG+qcXfSJR4=";
 
   mypy-boto3-codeguru-security =
-    buildMypyBoto3Package "codeguru-security" "1.44.0"
-      "sha256-rVA1GaK4UtJ61s8uHlnVAXv3SehkFHqJOBHA0CC/VXY=";
+    buildMypyBoto3Package "codeguru-security" "1.45.0"
+      "sha256-w1IQz4XqljhkrmXdVB8suLju0GnN3ggTgw+IonS1r/Y=";
 
   mypy-boto3-codeguruprofiler =
     buildMypyBoto3Package "codeguruprofiler" "1.44.0"
