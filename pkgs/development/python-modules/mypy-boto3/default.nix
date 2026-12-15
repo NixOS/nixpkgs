@@ -215,8 +215,8 @@ in
       "sha256-X5NPb2OT1wg17JDqwHPyjeApbQvyC41sU1buAR5Jpmo=";
 
   mypy-boto3-cloudcontrol =
-    buildMypyBoto3Package "cloudcontrol" "1.44.0"
-      "sha256-ncZ7f1d0ZqqhUfHuOf+B/TkWJ4qKnaI3jcMup0fS7tY=";
+    buildMypyBoto3Package "cloudcontrol" "1.45.0"
+      "sha256-QMl2wZY+O65ToDVvdESGBnAMcutzpKDrJAPumvoGdjg=";
 
   mypy-boto3-clouddirectory =
     buildMypyBoto3Package "clouddirectory" "1.44.0"
