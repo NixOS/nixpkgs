@@ -102,7 +102,6 @@ assert lib.assertMsg (
   storeDir,
 }:
 let
-  parseToYAML = lib.versionAtLeast version "2.93";
   usesCapnp = lib.versionAtLeast version "2.94";
 
   cxxLinker = ccStdenv: lib.getExe' ccStdenv.cc "${ccStdenv.cc.targetPrefix}c++";
@@ -246,6 +245,7 @@ stdenv.mkDerivation (finalAttrs: {
     git
     mercurial
     jq
+    yq
     lsof
   ]
   ++ lib.optionals enableDocumentation [
@@ -259,7 +259,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDtrace [ systemtap-sdt ]
   ++ lib.optionals pastaFod [ passt ]
-  ++ lib.optionals parseToYAML [ yq ]
   ++ lib.optionals usesCapnp [ capnproto ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ]
   ++ lib.optionals (lib.versionAtLeast version "2.94") [ zstd ]
