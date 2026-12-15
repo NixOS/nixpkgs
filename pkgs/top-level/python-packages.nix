@@ -2868,6 +2868,8 @@ self: super: with self; {
 
   bx-python = callPackage ../development/python-modules/bx-python { };
 
+  bydhvs = callPackage ../development/python-modules/bydhvs { };
+
   bytecode = callPackage ../development/python-modules/bytecode { };
 
   bytesize = toPythonModule (pkgs.libbytesize.override { python3Packages = self; });
