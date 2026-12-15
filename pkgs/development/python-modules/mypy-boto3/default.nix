@@ -1094,8 +1094,8 @@ in
       "sha256-QiuQ7m82wKGOcBK+wT6kLLSbPDsCcMYljRk0Dvvw8ic=";
 
   mypy-boto3-redshift-data =
-    buildMypyBoto3Package "redshift-data" "1.44.20"
-      "sha256-9sx37k6+EzqtqoAlyCuKKu2pjUVItifhuK9+n8bpeMA=";
+    buildMypyBoto3Package "redshift-data" "1.45.0"
+      "sha256-B4beZmrHF1UYVgGVDwncFFYzHD9CIVVbugWJarQmj9s=";
 
   mypy-boto3-redshift-serverless =
     buildMypyBoto3Package "redshift-serverless" "1.44.17"
