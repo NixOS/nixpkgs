@@ -926,8 +926,8 @@ in
       "sha256-tuqm9YPe/XSBTZl0c6zA8PznCtccpRdm7DTfu3bpOQA=";
 
   mypy-boto3-mq =
-    buildMypyBoto3Package "mq" "1.44.0"
-      "sha256-xiZhNhNiBL9pqlWOKg1Ic8yJPa5x5Spp8yIGW5nisYM=";
+    buildMypyBoto3Package "mq" "1.45.0"
+      "sha256-nlSmJaI0+G0A4MnyzmWqL6pKfTTWXU8jKsd/Iz+7zHU=";
 
   mypy-boto3-mturk =
     buildMypyBoto3Package "mturk" "1.44.0"
