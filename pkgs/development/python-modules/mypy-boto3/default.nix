@@ -842,8 +842,8 @@ in
       "sha256-IFGcJpVfPuBsFz5K1e/S5VD4zh8O87yX558M4S0LLis=";
 
   mypy-boto3-marketplace-catalog =
-    buildMypyBoto3Package "marketplace-catalog" "1.44.19"
-      "sha256-HXGVrErmoUSf/7TicjZgKRsalI1iFKudeB3UWuahqao=";
+    buildMypyBoto3Package "marketplace-catalog" "1.45.0"
+      "sha256-bYoRSf9kYgoA6P4SDuajuDCvolrW7UmfQ1jN5qYmW6k=";
 
   mypy-boto3-marketplace-entitlement =
     buildMypyBoto3Package "marketplace-entitlement" "1.44.0"
