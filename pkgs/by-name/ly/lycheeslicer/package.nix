@@ -9,11 +9,11 @@
 }:
 let
   pname = "lycheeslicer";
-  version = "7.6.6";
+  version = "8.0.8";
 
   src = fetchurl {
-    url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}.AppImage";
-    hash = "sha256-eDMhA8fCD++BYK58t4/2XUlzrhcwtbAuOzRsThQAiVs=";
+    url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}-linux-x86_64.AppImage";
+    hash = "sha256-TkKWMQ6OMfdjTHOXEohitqMun3jAo9pYHVpzyPhSV6k=";
   };
 
   desktopItem = makeDesktopItem {
@@ -43,6 +43,11 @@ appimageTools.wrapType2 {
   extraInstallCommands = ''
     install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
   '';
+
+  extraBwrapArgs = [
+    "--tmpfs /var/lib"
+    "--ro-bind /etc/machine-id /var/lib/dbus/machine-id"
+  ];
 
   extraPkgs = _: [
     libxshmfence
