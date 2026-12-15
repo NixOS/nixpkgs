@@ -131,8 +131,8 @@ in
       "sha256-hhSaDP88cP9fxhehfgLHv5nZI2yeb1iw6RUKK0+VDsg=";
 
   mypy-boto3-appsync =
-    buildMypyBoto3Package "appsync" "1.44.0"
-      "sha256-nXz1Cd6Oeada/vjDQY3tlCcbPAVKmcw49ozgnnU8HvU=";
+    buildMypyBoto3Package "appsync" "1.45.0"
+      "sha256-mOc2PHl32oIPtnEDN7YeyPLu7QCwGr2Tee0wpISKwPY=";
 
   mypy-boto3-arc-zonal-shift =
     buildMypyBoto3Package "arc-zonal-shift" "1.44.0"
