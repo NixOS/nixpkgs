@@ -127,8 +127,8 @@ in
       "sha256-Ent6tHxktiStvix7PUA3ZH1quI06k5tY0T9wpZQZx2c=";
 
   mypy-boto3-appstream =
-    buildMypyBoto3Package "appstream" "1.44.7"
-      "sha256-AiC7/d5474al9VHUA4xKzMNlc8ntEzTUV7AQQFcFGME=";
+    buildMypyBoto3Package "appstream" "1.45.0"
+      "sha256-hhSaDP88cP9fxhehfgLHv5nZI2yeb1iw6RUKK0+VDsg=";
 
   mypy-boto3-appsync =
     buildMypyBoto3Package "appsync" "1.44.0"
