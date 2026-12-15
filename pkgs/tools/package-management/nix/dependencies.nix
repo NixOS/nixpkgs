@@ -19,7 +19,7 @@ regular@{
       initialMarkStackSize = 1048576;
     };
 
-    # https://github.com/NixOS/nix/issues/16180
-    boost = pkgs.boost189;
+    # Use newer boost for bugfixes.
+    boost = pkgs.boost193;
   };
 }

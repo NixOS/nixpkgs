@@ -298,7 +298,6 @@ stdenv.mkDerivation rec {
     ];
     maintainers = with lib.maintainers; [
       antono
-      auntie
       robberer
       bjornfor
     ];

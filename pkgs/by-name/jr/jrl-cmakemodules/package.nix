@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   cmake,
+  bashNonInteractive,
 
   # docs
   doxygen,
@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "2.4.0";
 
   __structuredAttrs = true;
-  srictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jrl-umi3218";
@@ -47,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-PX4umhwIXEJqFbvhYZM1WqiPqZ8RJgvFvtroxGDg9mU=";
   };
+
+  buildInputs = [ bashNonInteractive ];
 
   nativeBuildInputs = [ cmake ];
 
@@ -61,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  nativeCheckInputs = [ python3Packages.pytest ];
+
   checkInputs = [
     catch2_3
     cppad
@@ -70,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.boost
     python3Packages.nanobind
     python3Packages.numpy
-    python3Packages.pytest
     simde
     suitesparse
   ]

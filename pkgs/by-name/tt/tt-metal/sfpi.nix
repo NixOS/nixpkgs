@@ -12,7 +12,7 @@
   expat,
 }:
 let
-  version = "7.85.0";
+  version = "7.96.0";
 in
 runCommand "sfpi-${version}"
   {
@@ -41,11 +41,11 @@ runCommand "sfpi-${version}"
       {
         aarch64-linux = fetchurl {
           url = "https://github.com/tenstorrent/sfpi/releases/download/${version}/sfpi_${version}_aarch64_debian.txz";
-          hash = "sha256-QumjtO4FNdKYgqEc2PEhpDvdairFmzhDJcAdgEEULhU=";
+          hash = "sha256-FFlRuD9Un1MQL7OzrfuJy56uaLqzjv8G0iy7+/oczK0=";
         };
         x86_64-linux = fetchurl {
           url = "https://github.com/tenstorrent/sfpi/releases/download/${version}/sfpi_${version}_x86_64_debian.txz";
-          hash = "sha256-m4iWjFceMWWKg0iwQuNumIsM8O8EeMBQa4B4w/tROcM=";
+          hash = "sha256-5m9EUqPLUO0Ud+aQ5a8eLb3AaJTCRy4R3JHIA4qdHZ4=";
         };
       }
       ."${stdenv.hostPlatform.system}" or (throw "SFPI does not support ${stdenv.hostPlatform.system}");
