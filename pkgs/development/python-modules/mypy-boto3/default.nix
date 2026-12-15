@@ -375,8 +375,8 @@ in
       "sha256-OYPkr5cXY6sVXVqoFrnkp1ZQMN2+z952xxGRw24F7sg=";
 
   mypy-boto3-datapipeline =
-    buildMypyBoto3Package "datapipeline" "1.44.0"
-      "sha256-FDEjPH5F5uHLbEXYHd93tjJxI9IIARZgUPlL0gL/3gY=";
+    buildMypyBoto3Package "datapipeline" "1.45.0"
+      "sha256-GkFWzrqQmW9X9+HemLyuMproUX/imBpgXTnCsDkpA2w=";
 
   mypy-boto3-datasync =
     buildMypyBoto3Package "datasync" "1.44.1"
