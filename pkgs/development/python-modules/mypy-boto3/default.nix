@@ -103,8 +103,8 @@ in
       "sha256-54Q/nIZxEjOHLrpO3g9uXQk/KePEtT10YZxc/fB1UWA=";
 
   mypy-boto3-appintegrations =
-    buildMypyBoto3Package "appintegrations" "1.44.0"
-      "sha256-b8bnC/fq6HC1MTjU99ZenTCfpOC6EWAvqiuhTTnd6ug=";
+    buildMypyBoto3Package "appintegrations" "1.45.0"
+      "sha256-MV8/JHuXogH1AbZU1/+oyft8hg2GOYyyRjO2d8itzNo=";
 
   mypy-boto3-application-autoscaling =
     buildMypyBoto3Package "application-autoscaling" "1.44.0"
