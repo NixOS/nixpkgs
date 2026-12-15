@@ -1042,8 +1042,8 @@ in
       "sha256-qT70J/Hx/WfTqrK5mIXralPlswhyBFdPxDyawKhaFsE=";
 
   mypy-boto3-pipes =
-    buildMypyBoto3Package "pipes" "1.44.0"
-      "sha256-wasYqLDwzNO40YGICPaSr+J4cHgdLv52VUIG2PoNK5s=";
+    buildMypyBoto3Package "pipes" "1.45.0"
+      "sha256-+QmR87O7TBPP5WMtwcnUFRAczsk7Q4XCKLIXQ4FcWx4=";
 
   mypy-boto3-polly =
     buildMypyBoto3Package "polly" "1.44.7"
