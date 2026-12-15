@@ -2,7 +2,6 @@
   lib,
   fetchFromGitLab,
   buildGoModule,
-  ruby,
   libkrb5,
 }:
 
@@ -19,7 +18,6 @@ buildGoModule (finalAttrs: {
   };
 
   buildInputs = [
-    ruby
     libkrb5
   ];
 
@@ -35,10 +33,13 @@ buildGoModule (finalAttrs: {
     "cmd/gitlab-shell-check"
     "cmd/gitlab-shell-authorized-principals-check"
     "cmd/gitlab-shell-authorized-keys-check"
+    "support/make_necessary_dirs"
   ];
 
   postInstall = ''
-    cp -r "$NIX_BUILD_TOP/source"/{support,VERSION} $out/
+    mkdir -p $out/support
+    mv $out/bin/make_necessary_dirs $out/support/
+    cp "$NIX_BUILD_TOP/source"/VERSION $out/
   '';
   doCheck = false;
 
