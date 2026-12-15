@@ -1326,8 +1326,8 @@ in
       "sha256-U60oAj7a9sdfiMv+YANgmaFKtlgUy7o1UAKtTZKlU80=";
 
   mypy-boto3-sts =
-    buildMypyBoto3Package "sts" "1.44.20"
-      "sha256-GifkPS4zwPppAaSAvphLbTSgERtqgLsp4HeV4p7wWSc=";
+    buildMypyBoto3Package "sts" "1.45.0"
+      "sha256-B+4uPXqzf72lozAovqK74zMUPNsonZU1faXxtZPcSNk=";
 
   mypy-boto3-support =
     buildMypyBoto3Package "support" "1.44.6"
