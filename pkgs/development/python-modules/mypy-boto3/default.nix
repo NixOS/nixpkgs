@@ -1342,8 +1342,8 @@ in
       "sha256-0MGXdbsM+JxyxE2j37PAQJE7hMZVrtY3lqMAia2zzW4=";
 
   mypy-boto3-synthetics =
-    buildMypyBoto3Package "synthetics" "1.44.0"
-      "sha256-OYi225Nc686sUqw8BIF7f+tv6cBnYXfOi8PdYYhJDPo=";
+    buildMypyBoto3Package "synthetics" "1.45.0"
+      "sha256-ENGbj18aIYM8Gec/omJA9ApIjLH49ssFNAAbBjFyYpk=";
 
   mypy-boto3-textract =
     buildMypyBoto3Package "textract" "1.44.8"
