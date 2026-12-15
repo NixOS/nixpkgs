@@ -319,8 +319,8 @@ in
       "sha256-CGViv3bfAo51zeKuTbP5oGnFe3T2vjAazLtbDDzJ9IU=";
 
   mypy-boto3-comprehend =
-    buildMypyBoto3Package "comprehend" "1.44.1"
-      "sha256-jIhJ89H/aFCUZ6Y+mJnD7DSbGd+T7JMnFnSg/UpjExM=";
+    buildMypyBoto3Package "comprehend" "1.45.0"
+      "sha256-dwM5cdS+6Qpzlbd+i/CIhrN9Xw3wiq1Z+pd9hYV5a0U=";
 
   mypy-boto3-comprehendmedical =
     buildMypyBoto3Package "comprehendmedical" "1.44.0"
