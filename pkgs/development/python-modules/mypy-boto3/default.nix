@@ -199,8 +199,8 @@ in
       "sha256-+VvkjW8FaKuTJf5j14YpbnLXPVDZvgpIUlDkk7KiyHA=";
 
   mypy-boto3-chime-sdk-messaging =
-    buildMypyBoto3Package "chime-sdk-messaging" "1.44.0"
-      "sha256-r0bGqPNHTuDUOPXGRpOCmNTnWwK4C1o0nyZEtPnMPTM=";
+    buildMypyBoto3Package "chime-sdk-messaging" "1.45.0"
+      "sha256-DCxq6lpk80U77hpYnj7CMzlTqdiKiWywtbD+LBBkpC8=";
 
   mypy-boto3-chime-sdk-voice =
     buildMypyBoto3Package "chime-sdk-voice" "1.44.20"
