@@ -82,5 +82,14 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  inherit meta;
+  meta = {
+    inherit (meta)
+      description
+      homepage
+      changelog
+      license
+      platforms
+      maintainers
+      ;
+  };
 })
