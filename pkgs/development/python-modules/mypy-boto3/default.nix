@@ -503,8 +503,8 @@ in
       "sha256-oc2zMJHmNcbw0AJWahLdD4O3GHPCMw40a9PIEPpzaAo=";
 
   mypy-boto3-emr-serverless =
-    buildMypyBoto3Package "emr-serverless" "1.44.4"
-      "sha256-gpxxbbyviQKLHoeJUbtdFOEhElXNXwR2Dxqr2GZ3cbM=";
+    buildMypyBoto3Package "emr-serverless" "1.45.0"
+      "sha256-bOynFQAuY43ig0LrX3+lMZOEK9F2Yn7xk1nWBzzQuHY=";
 
   mypy-boto3-entityresolution =
     buildMypyBoto3Package "entityresolution" "1.44.0"
