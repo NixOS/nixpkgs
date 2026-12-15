@@ -638,8 +638,8 @@ in
       "sha256-ZlhkQNhGnygALe8jtEZ9pysEUAswfI5tQfOinwWMnP0=";
 
   mypy-boto3-iot-jobs-data =
-    buildMypyBoto3Package "iot-jobs-data" "1.44.0"
-      "sha256-vj5zonRPguSbUI3oVcdqM53CyePVNGpT4KHi1p1cBJ0=";
+    buildMypyBoto3Package "iot-jobs-data" "1.45.0"
+      "sha256-/Og2zZS0EI2qq72rXa6e16a9V0MjsBllZ/WR0UiDqnk=";
 
   mypy-boto3-iot1click-devices =
     buildMypyBoto3Package "iot1click-devices" "1.35.93"
