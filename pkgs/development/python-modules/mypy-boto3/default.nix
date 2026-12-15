@@ -1366,8 +1366,8 @@ in
       "sha256-L23eLCpFXcVSfLSOs7GHCwCozGwEtjUT4iHtHLFGpik=";
 
   mypy-boto3-transfer =
-    buildMypyBoto3Package "transfer" "1.44.0"
-      "sha256-3oGRmtT7+YGFiWDzS4tKVS+sOhygszqyZ+84Mi8Ni3s=";
+    buildMypyBoto3Package "transfer" "1.45.0"
+      "sha256-DO+9KrgysQ6ek4gL87UAtGkiNchX73vaPmOmMZgplVI=";
 
   mypy-boto3-translate =
     buildMypyBoto3Package "translate" "1.44.0"
