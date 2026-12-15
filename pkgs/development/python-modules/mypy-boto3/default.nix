@@ -63,8 +63,8 @@ in
       "sha256-5jLumAwgyF6JrxXy4hMm6ipdCnUpx61LpU9D5DFb9uA=";
 
   mypy-boto3-amplify =
-    buildMypyBoto3Package "amplify" "1.44.0"
-      "sha256-a3/aRfx8uvdk6SixX0LlModZZp7DooqdB9vjzRODYSA=";
+    buildMypyBoto3Package "amplify" "1.45.0"
+      "sha256-wHpexRXVjuQFxybVydoKHd+GqAq4wU76s0/71AXEdcM=";
 
   mypy-boto3-amplifybackend =
     buildMypyBoto3Package "amplifybackend" "1.44.0"
