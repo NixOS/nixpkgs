@@ -43,8 +43,8 @@ let
 in
 {
   mypy-boto3-accessanalyzer =
-    buildMypyBoto3Package "accessanalyzer" "1.44.0"
-      "sha256-ZKjrVwhkuECLIa2YYfMqzhZKl51Yp9CV7l2Q8B2Lcfo=";
+    buildMypyBoto3Package "accessanalyzer" "1.45.0"
+      "sha256-4EsTnbG6nWpV/DZkK/FTC3SPKoKJ0XIW/SlvyRD1iDo=";
 
   mypy-boto3-account =
     buildMypyBoto3Package "account" "1.44.0"
