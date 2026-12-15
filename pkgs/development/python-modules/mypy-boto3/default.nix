@@ -299,8 +299,8 @@ in
       "sha256-B9Aq+hh9BOzCIYMkS21IZYb3tNCnKnV2OpSIo48aeJM=";
 
   mypy-boto3-codestar-connections =
-    buildMypyBoto3Package "codestar-connections" "1.44.0"
-      "sha256-pc0MAl9bfGPloIt28PuRjgNsPwIOy5fDYnFBOJ+yQrM=";
+    buildMypyBoto3Package "codestar-connections" "1.45.0"
+      "sha256-ZcBHFygPmpkeFaBKuetDPLXstS6feJMD5cKJmJPGggQ=";
 
   mypy-boto3-codestar-notifications =
     buildMypyBoto3Package "codestar-notifications" "1.44.0"
