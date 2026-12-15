@@ -9,6 +9,7 @@
   glibcLocales,
   gitMinimal,
   versionCheckHook,
+  nix-update-script,
 }:
 buildDotnetModule.override
   {
@@ -103,6 +104,8 @@ buildDotnetModule.override
 
     nativeCheckInputs = [ versionCheckHook ];
     doInstallCheck = true;
+
+    passthru.updateScript = nix-update-script { };
 
     meta = {
       description = "Tool for decompiling .NET assemblies and generating portable PDBs";
