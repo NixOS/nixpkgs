@@ -1354,8 +1354,8 @@ in
       "sha256-UtrDxSAddKsovPpWolw0cuL39euYOKzcBcQ3ae5VYr8=";
 
   mypy-boto3-timestream-write =
-    buildMypyBoto3Package "timestream-write" "1.44.0"
-      "sha256-bmibCFGJjSXeLDhguxLtdWSWUsW51OGUtkQW8V0aT0Q=";
+    buildMypyBoto3Package "timestream-write" "1.45.0"
+      "sha256-FbRJyKqG8tCakYdG8D0XgZQ65PaIEPWQa0919Vru46Y=";
 
   mypy-boto3-tnb =
     buildMypyBoto3Package "tnb" "1.43.0"
