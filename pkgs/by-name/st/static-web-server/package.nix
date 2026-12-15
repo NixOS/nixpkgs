@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "static-web-server";
-  version = "2.44.2";
+  version = "2.44.4";
 
   src = fetchFromGitHub {
     owner = "static-web-server";
     repo = "static-web-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jCIYDYB/6Kc+kksArEcHi3WmknqMiN7SRrdXlYQVewY=";
+    hash = "sha256-R8XTmbsYF11JGoIOOp575hy0J/mD/1Ou5eYLSyVfcL0=";
   };
 
-  cargoHash = "sha256-+JRqpgNk53aITS1hEMnmSIet1Lga3rUBK5IQbAyuNZg=";
+  cargoHash = "sha256-Inu6B415lHVfzv7pW3bfRSx3QXJoKnZ7HWpXXPrCS5o=";
 
   nativeBuildInputs = [ pkg-config ];
 
