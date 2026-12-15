@@ -7,18 +7,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rubash";
-  version = "1.5.1";
+  version = "1.5.7";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "unixwin";
     repo = "rubash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xsPCBoTdrVylbP5i+sQGh39WaImu+4ee0aSFzzxbCoI=";
+    hash = "sha256-kZ9saGQdUq6b811wx+Euc8W7WTFmhGJEoNKpn2yYRcg=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-FZ4yiWJJpkWecsprCvIE+pFla9WOddYRHpqjGHWw+KQ=";
+  cargoHash = "sha256-YhH8L2eCQLqY3ijQWNGyHBauekI6RsIEMuqEpH+DyUs=";
 
   doCheck = false; # Tests are running too slow.
 
