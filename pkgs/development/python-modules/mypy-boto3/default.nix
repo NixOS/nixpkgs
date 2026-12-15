@@ -567,8 +567,8 @@ in
       "sha256-QEVzwpXQ4nm4aFN3mAkrGrSh0CbJKEELcbLmd7a/JtY=";
 
   mypy-boto3-globalaccelerator =
-    buildMypyBoto3Package "globalaccelerator" "1.44.11"
-      "sha256-yufiM9kC85y57Ourp8P+1YZAgxeTOaClyaP++09xfVM=";
+    buildMypyBoto3Package "globalaccelerator" "1.45.0"
+      "sha256-fpmmMEqkkkKEYAimBqPo0MoW9LeMQVMl1ZCFyNy3iOg=";
 
   mypy-boto3-glue =
     buildMypyBoto3Package "glue" "1.44.14"
