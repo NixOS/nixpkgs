@@ -622,8 +622,8 @@ in
       "sha256-CBnEut38k4yE7mqfhgcRTmm/yD4/wTQ/+sim1Lga6MY=";
 
   mypy-boto3-inspector2 =
-    buildMypyBoto3Package "inspector2" "1.44.23"
-      "sha256-7LzXb6T/SM8ks0PAQU4bJ91t3rAjio6jVOB237+8xM0=";
+    buildMypyBoto3Package "inspector2" "1.45.0"
+      "sha256-DpNeLfT2qJ3bQjqdhDBMjmlB/3I9AsfbHrcJo/nFiAI=";
 
   mypy-boto3-internetmonitor =
     buildMypyBoto3Package "internetmonitor" "1.44.0"
