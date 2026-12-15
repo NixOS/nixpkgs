@@ -28868,6 +28868,12 @@
     githubId = 417118;
     name = "Stephen Sherratt";
   };
+  stevedat = {
+    email = "support@nido-holdings.com";
+    github = "stevedat";
+    githubId = 38579777;
+    name = "Dat Tran";
+  };
   steveej = {
     email = "mail@stefanjunker.de";
     github = "steveeJ";
