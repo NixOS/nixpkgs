@@ -1212,6 +1212,12 @@
     githubId = 786394;
     name = "Alexander Krupenkin ";
   };
+  akshatagarwl = {
+    email = "hey@akshat.dev";
+    github = "akshatagarwl";
+    githubId = 51334444;
+    name = "Akshat Agarwal";
+  };
   akshayka = {
     github = "akshayka";
     githubId = 1994308;
@@ -12151,12 +12157,6 @@
     github = "hulr";
     githubId = 17255815;
     name = "hulr";
-  };
-  humancalico = {
-    email = "humancalico@disroot.org";
-    github = "akshatagarwl";
-    githubId = 51334444;
-    name = "Akshat Agarwal";
   };
   humemm = {
     email = "nixpkgs.scabbed988@passinbox.com";
