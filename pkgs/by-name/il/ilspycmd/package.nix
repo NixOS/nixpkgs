@@ -8,6 +8,7 @@
   darwin,
   glibcLocales,
   gitMinimal,
+  versionCheckHook,
 }:
 buildDotnetModule.override
   {
@@ -99,6 +100,9 @@ buildDotnetModule.override
     '';
 
     doCheck = true;
+
+    nativeCheckInputs = [ versionCheckHook ];
+    doInstallCheck = true;
 
     meta = {
       description = "Tool for decompiling .NET assemblies and generating portable PDBs";
