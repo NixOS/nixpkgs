@@ -874,8 +874,8 @@ in
       "sha256-IqxJuXjIrpKeEvRn+yhiOqMKDjwUZR2dpg3D8Bi3hmE=";
 
   mypy-boto3-mediapackagev2 =
-    buildMypyBoto3Package "mediapackagev2" "1.44.1"
-      "sha256-2tfCwiMV7o+TlUAZBgINKbb7KRIlAqNr9wBiuCPHpIs=";
+    buildMypyBoto3Package "mediapackagev2" "1.45.0"
+      "sha256-TehTtuCVamyOMqR5a4kohdHruAbc8KIGXpIJFd2lLfY=";
 
   mypy-boto3-mediastore =
     buildMypyBoto3Package "mediastore" "1.44.0"
