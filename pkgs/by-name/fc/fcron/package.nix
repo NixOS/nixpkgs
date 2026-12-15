@@ -17,6 +17,7 @@
   lynx,
   openjade,
   python3,
+  pkgs,
   sendmailProgram ?
     if lib.meta.availableOn stdenv.hostPlatform busybox then "${busybox}/sbin/sendmail" else null,
   editorProgram ? if lib.meta.availableOn stdenv.hostPlatform vim then "${vim}/bin/vi" else null,
@@ -125,6 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    services.default = {
+      imports = [ (lib.modules.importApply ./service.nix { inherit pkgs; }) ];
+      fcron.package = lib.mkDefault finalAttrs.finalPackage;
+    };
     tests.nixos = nixosTests.fcron;
     updateScript = nix-update-script {
       extraArgs = [
