@@ -618,8 +618,8 @@ in
       "sha256-shA97rTwECtkOIjLyhGfyEPR47RRLm9Wr5XH3s2Ylno=";
 
   mypy-boto3-inspector =
-    buildMypyBoto3Package "inspector" "1.44.0"
-      "sha256-vb/GJXHTedWJecZWILJzAObi5GCpLRnSuu0MmQcx51o=";
+    buildMypyBoto3Package "inspector" "1.45.0"
+      "sha256-CBnEut38k4yE7mqfhgcRTmm/yD4/wTQ/+sim1Lga6MY=";
 
   mypy-boto3-inspector2 =
     buildMypyBoto3Package "inspector2" "1.44.23"
