@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/cucumber/gherkin/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/cucumber/gherkin/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Parser and compiler for the Gherkin language";
     homepage = "https://github.com/cucumber/gherkin/tree/main/python";
     license = lib.licenses.mit;
