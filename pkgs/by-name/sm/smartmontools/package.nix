@@ -100,6 +100,8 @@ stdenv.mkDerivation (finalAttrs: {
     ${lib.getExe nix-update} "$UPDATE_NIX_ATTR_PATH.drivedb" "--version=branch=$branch"
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Tools for monitoring the health of hard drives";
     homepage = "https://www.smartmontools.org/";
