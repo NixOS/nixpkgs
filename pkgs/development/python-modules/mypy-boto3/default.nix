@@ -922,8 +922,8 @@ in
       "sha256-Qs+I/BOmhBC9ai2iExqhecKinA7FN/JzBIxurmyiu5E=";
 
   mypy-boto3-migrationhubstrategy =
-    buildMypyBoto3Package "migrationhubstrategy" "1.44.0"
-      "sha256-167YFDBB5nk/KTchzlHKVI0Pgcw3hwV6KKAjSR37Loo=";
+    buildMypyBoto3Package "migrationhubstrategy" "1.45.0"
+      "sha256-tuqm9YPe/XSBTZl0c6zA8PznCtccpRdm7DTfu3bpOQA=";
 
   mypy-boto3-mq =
     buildMypyBoto3Package "mq" "1.44.0"
