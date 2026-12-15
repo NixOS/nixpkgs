@@ -31,7 +31,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-umbriel";
-  version = "1.0.0";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "noctalia-dev";
     repo = "xdg-desktop-portal-umbriel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j74BuybejIxsnURWtjN0Ja6hZTaa3dRNfVlPfgvVl0g=";
+    hash = "sha256-fjZHuFWqEYe0ZxqZ+L/wP+nWKnvlpijvjmOw/y0ap7E=";
   };
 
   nativeBuildInputs = [

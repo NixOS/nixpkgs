@@ -4,7 +4,19 @@
   gitMinimal,
   lib,
   stdenv,
+  callPackage,
 }:
+
+let
+  fetchGoModules = callPackage ./fetchGoModules.nix {
+    inherit
+      go
+      stdenv
+      cacert
+      gitMinimal
+      ;
+  };
+in
 
 lib.extendMkDerivation {
   constructDrv = stdenv.mkDerivation;
@@ -75,7 +87,7 @@ lib.extendMkDerivation {
         if (finalAttrs.vendorHash == null) then
           ""
         else
-          (stdenv.mkDerivation {
+          (fetchGoModules {
             name =
               let
                 prefix = "${finalAttrs.name or "${finalAttrs.pname}-${finalAttrs.version}"}-";
@@ -88,16 +100,17 @@ lib.extendMkDerivation {
               in
               "${prefix}go-modules${suffix}";
 
-            nativeBuildInputs = (finalAttrs.nativeBuildInputs or [ ]) ++ [
-              go
-              gitMinimal
-              cacert
-            ];
+            nativeBuildInputs = finalAttrs.nativeBuildInputs or [ ];
 
-            strictDeps = true;
-            __structuredAttrs = true;
+            inherit (finalAttrs)
+              src
+              modRoot
+              goSum
+              deleteVendor
+              proxyVendor
+              ;
 
-            inherit (finalAttrs) src modRoot goSum;
+            hash = finalAttrs.vendorHash;
 
             # The following inheritance behavior is not trivial to expect, and some may
             # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
@@ -111,95 +124,10 @@ lib.extendMkDerivation {
             postBuild = finalAttrs.modPostBuild or "";
             sourceRoot = finalAttrs.sourceRoot or "";
             setSourceRoot = finalAttrs.setSourceRoot or "";
+            ${if args ? modConfigurePhase then "configurePhase" else null} = args.modConfigurePhase;
+            ${if args ? modBuildPhase then "buildPhase" else null} = args.modBuildPhase;
+            ${if args ? modInstallPhase then "installPhase" else null} = args.modInstallPhase;
             env = finalAttrs.env or { };
-
-            impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-              "GIT_PROXY_COMMAND"
-              "SOCKS_SERVER"
-              "GOPROXY"
-            ];
-
-            configurePhase =
-              args.modConfigurePhase or ''
-                runHook preConfigure
-                export GOCACHE=$TMPDIR/go-cache
-                export GOPATH="$TMPDIR/go"
-                cd "$modRoot"
-                runHook postConfigure
-              '';
-
-            buildPhase =
-              args.modBuildPhase or (
-                ''
-                  runHook preBuild
-                ''
-                + lib.optionalString finalAttrs.deleteVendor ''
-                  if [ ! -d vendor ]; then
-                    echo "vendor folder does not exist, 'deleteVendor' is not needed"
-                    exit 10
-                  else
-                    rm -rf vendor
-                  fi
-                ''
-                + ''
-                  if [ -d vendor ]; then
-                    echo "vendor folder exists, please set 'vendorHash = null;' in your expression"
-                    exit 10
-                  fi
-
-                  export GIT_SSL_CAINFO=$NIX_SSL_CERT_FILE
-                  ${
-                    if finalAttrs.proxyVendor then
-                      ''
-                        mkdir -p "$GOPATH/pkg/mod/cache/download"
-                        go mod download
-                      ''
-                    else
-                      ''
-                        if (( "''${NIX_DEBUG:-0}" >= 1 )); then
-                          goModVendorFlags+=(-v)
-                        fi
-                        go mod vendor "''${goModVendorFlags[@]}"
-                      ''
-                  }
-
-                  mkdir -p vendor
-
-                  runHook postBuild
-                ''
-              );
-
-            installPhase =
-              args.modInstallPhase or ''
-                runHook preInstall
-
-                ${
-                  if finalAttrs.proxyVendor then
-                    ''
-                      rm -rf "$GOPATH/pkg/mod/cache/download/sumdb"
-                      cp -r --reflink=auto "$GOPATH/pkg/mod/cache/download" $out
-                    ''
-                  else
-                    ''
-                      cp -r --reflink=auto vendor $out
-                    ''
-                }
-
-                if ! [ "$(ls -A $out)" ]; then
-                  echo "vendor folder is empty, please set 'vendorHash = null;' in your expression"
-                  exit 10
-                fi
-
-                runHook postInstall
-              '';
-
-            dontFixup = true;
-
-            outputHashMode = "recursive";
-            outputHash = finalAttrs.vendorHash;
-            # Handle empty `vendorHash`; avoid error:
-            # empty hash requires explicit hash algorithm.
-            outputHashAlgo = if finalAttrs.vendorHash == "" then "sha256" else null;
             # in case an overlay clears passthru by accident, don't fail evaluation
           }).overrideAttrs
             (

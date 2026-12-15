@@ -62,14 +62,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scanpy";
-  version = "1.13.0";
+  version = "1.13.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "scanpy";
     tag = finalAttrs.version;
-    hash = "sha256-S4PDxQbp/XQ4UCkW548syT1QE6PTmXCpx/UGpILXfHM=";
+    hash = "sha256-NL65E6JCQ82WzsSgGE/t8YUg/4916yQFBOr4SEPoWJ4=";
   };
 
   postPatch =

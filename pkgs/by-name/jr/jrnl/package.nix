@@ -68,9 +68,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     homepage = "https://jrnl.sh/";
     changelog = "https://github.com/jrnl-org/jrnl/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [
-      zalakain
-    ];
+    maintainers = [ ];
     mainProgram = "jrnl";
   };
 })
