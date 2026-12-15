@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "dosbox-pure";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-05";
 
   src = fetchFromCodeberg {
     owner = "schelling";
     repo = "dosbox-pure";
-    rev = "50152c7aca3e70b5e891b3ebe036aaa925556a3e";
-    hash = "sha256-4DctniDAY+Z2VQmhajkgTR2rE+0NbMcGEqlnVmOGEj8=";
+    rev = "34362414999c5cf55e1481d93c3332d460df539d";
+    hash = "sha256-JH/WleObiEanxGvP1jp7wgLe01Im1xN/zisEPxWQV54=";
   };
 
   hardeningDisable = [ "format" ];
