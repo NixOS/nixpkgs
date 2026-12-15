@@ -5,25 +5,36 @@
   glibc,
   go-md2man,
   installShellFiles,
+  shadow,
+  stdenv,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "toolbox";
-  version = "0.0.99.3";
+  version = "0.4";
 
   src = fetchFromGitHub {
     owner = "containers";
     repo = "toolbox";
     rev = finalAttrs.version;
-    hash = "sha256-9HiWgEtaMypLOwXJ6Xg3grLSZOQ4NInZtcvLPV51YO8=";
+    hash = "sha256-qUsmytbKY1vUzJvQ9lm148jU1ZvDCXcFHwNPkZ/Ri7k=";
   };
 
-  patches = [ ./glibc.patch ];
+  patches = [
+    ./glibc.patch
+    ./fix-cmd-init-cgroup.patch
+  ];
 
-  vendorHash = "sha256-k79TcC9voQROpJnyZ0RsqxJnBT83W5Z+D+D3HnuQGsI=";
+  vendorHash = "sha256-VaHqSUJenRMJYDsRTH2FDW8Hi4Fsgnp0IyfCHwhGDwc=";
+
+  # shadow provides shadow/subid.h (needed since 0.1); libsubid is dlopened
+  # at runtime via the store path patched in postPatch below.
+  buildInputs = [ shadow ];
 
   postPatch = ''
     substituteInPlace src/cmd/create.go --subst-var-by glibc ${glibc}
+    substituteInPlace src/pkg/utils/libsubid-wrappers.c \
+      --replace-fail '"libsubid.so." TOOLBOX_STRINGIZE (SUBID_ABI_VERSION)' '"${shadow}/lib/libsubid.so." TOOLBOX_STRINGIZE (SUBID_ABI_VERSION)'
   '';
 
   modRoot = "src";
@@ -34,6 +45,9 @@ buildGoModule (finalAttrs: {
   ];
 
   ldflags = [
+    # Required with the incomplete NVML stub library (upstream uses -z,lazy
+    # in src/go-build-wrapper, -z,now fails with undefined NVML symbols).
+    "-extldflags=-Wl,-z,lazy"
     "-s"
     "-w"
     "-X github.com/containers/toolbox/pkg/version.currentVersion=${finalAttrs.version}"
@@ -47,9 +61,17 @@ buildGoModule (finalAttrs: {
       go-md2man -in $d -out ''${d%.md}
     done
     installManPage doc/*.[1-9]
-    installShellCompletion --bash completion/bash/toolbox
     install profile.d/toolbox.sh -Dt $out/share/profile.d
-  '';
+  ''
+  +
+    lib.optionalString
+      (stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+      ''
+        installShellCompletion --cmd toolbox \
+          --bash <($out/bin/toolbox completion bash) \
+          --fish <($out/bin/toolbox completion fish) \
+          --zsh <($out/bin/toolbox completion zsh)
+      '';
 
   meta = {
     homepage = "https://containertoolbx.org";
