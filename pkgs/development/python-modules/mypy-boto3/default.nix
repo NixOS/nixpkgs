@@ -726,8 +726,8 @@ in
       "sha256-E072CwuWf7eiYIyH3oa2cmJR/f2l4fjOQhYB32Tgrg0=";
 
   mypy-boto3-kinesis =
-    buildMypyBoto3Package "kinesis" "1.44.5"
-      "sha256-UuoJx5U0fJVLvMXFg755ah0MFGxdSz0pD9uJXXs+6Yo=";
+    buildMypyBoto3Package "kinesis" "1.45.0"
+      "sha256-rLPswXfNk2PVvwH2EUgMRi34QS9M41TFdrim87pSwKM=";
 
   mypy-boto3-kinesis-video-archived-media =
     buildMypyBoto3Package "kinesis-video-archived-media" "1.44.0"
