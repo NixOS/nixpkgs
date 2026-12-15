@@ -9,19 +9,19 @@ let
     callPackage
       (import ./generic.nix rec {
         pname = "apptainer";
-        version = "1.6.0";
+        version = "1.6.1";
         projectName = "apptainer";
 
         src = fetchFromGitHub {
           owner = "apptainer";
           repo = "apptainer";
           tag = "v${version}";
-          hash = "sha256-7Z4ihp55Vw8vAa/YONM2LRxZerAf2RJluIG9gZ06u2U=";
+          hash = "sha256-BIHbliP1biex36y0Jy/AxQiNyuQ9ukkuc4QVdZXAxqU=";
         };
 
         # Override vendorHash with overrideAttrs.
         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
-        vendorHash = "sha256-tnesOGZDbPumDshMQ6bPoVBH5BJ0iWAYOKNHqSST1hk=";
+        vendorHash = "sha256-vzFVTshJA7uxLCn8BepG9pnI4PmZ4YjrJL8xyAbzkNs=";
 
         extraDescription = " (previously known as Singularity)";
         extraMeta.homepage = "https://apptainer.org";
