@@ -303,8 +303,8 @@ in
       "sha256-ZcBHFygPmpkeFaBKuetDPLXstS6feJMD5cKJmJPGggQ=";
 
   mypy-boto3-codestar-notifications =
-    buildMypyBoto3Package "codestar-notifications" "1.44.0"
-      "sha256-GSGfbFRXSOk80EN7nw3MK3wgZDboJdvZBqjgYDrzHVg=";
+    buildMypyBoto3Package "codestar-notifications" "1.45.0"
+      "sha256-BPOhejuUBfGDMQJbQK0Il3CddMzn2VFvx4NwJ/F4lSk=";
 
   mypy-boto3-cognito-identity =
     buildMypyBoto3Package "cognito-identity" "1.44.0"
