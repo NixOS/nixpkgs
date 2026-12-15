@@ -1226,8 +1226,8 @@ in
       "sha256-Mpulqrf2XSvBc0azXBV8BwhHT+aJy9IiT/P2LlaYvjE=";
 
   mypy-boto3-serverlessrepo =
-    buildMypyBoto3Package "serverlessrepo" "1.44.0"
-      "sha256-fGXEebTfQLktgrRTkosXgyz7zLgZjJojBc4SZZRHYvw=";
+    buildMypyBoto3Package "serverlessrepo" "1.45.0"
+      "sha256-hqSueM1+Qy9k1nzYa+IU9drNpH0tpPHPVzEwQaQLmkA=";
 
   mypy-boto3-service-quotas =
     buildMypyBoto3Package "service-quotas" "1.44.0"
