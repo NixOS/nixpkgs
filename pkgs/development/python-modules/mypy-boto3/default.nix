@@ -742,8 +742,8 @@ in
       "sha256-Om6L9wni1j7SybucMasntt5uWct+dfqAGycZqZ+dWiI=";
 
   mypy-boto3-kinesis-video-webrtc-storage =
-    buildMypyBoto3Package "kinesis-video-webrtc-storage" "1.44.0"
-      "sha256-rzGwp49Q+H1KU7AW2LYYx1vNq0CGwwDhRUNh1H6KvLY=";
+    buildMypyBoto3Package "kinesis-video-webrtc-storage" "1.45.0"
+      "sha256-AhBZuHtIXPw3gA/BF2m6FUOUcOaKmlxjD4qTvaAx7wE=";
 
   mypy-boto3-kinesisanalytics =
     buildMypyBoto3Package "kinesisanalytics" "1.44.0"
