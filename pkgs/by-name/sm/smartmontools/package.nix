@@ -7,6 +7,7 @@
   gnused,
   hostname,
   mailutils,
+  bashNonInteractive,
   systemdLibs,
   writeShellScript,
   nix-update,
@@ -57,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ autoreconfHook ];
-  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [ systemdLibs ];
+  buildInputs = [
+    bashNonInteractive
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
+    systemdLibs
+  ];
+
+  strictDeps = true;
   enableParallelBuilding = true;
 
   drivedb = fetchFromGitHub {
