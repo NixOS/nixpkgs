@@ -838,8 +838,8 @@ in
       "sha256-Oh+lgpgb9Z/v5a2EfDW2ZRosCEipzgOeK6W54JwF6B8=";
 
   mypy-boto3-managedblockchain-query =
-    buildMypyBoto3Package "managedblockchain-query" "1.44.0"
-      "sha256-3JN60coiVuF9QxziPv4QpSGpPCvZywiP6TnL1ent6BI=";
+    buildMypyBoto3Package "managedblockchain-query" "1.45.0"
+      "sha256-IFGcJpVfPuBsFz5K1e/S5VD4zh8O87yX558M4S0LLis=";
 
   mypy-boto3-marketplace-catalog =
     buildMypyBoto3Package "marketplace-catalog" "1.44.19"
