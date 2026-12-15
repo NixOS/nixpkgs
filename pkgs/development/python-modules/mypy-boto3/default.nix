@@ -555,8 +555,8 @@ in
       "sha256-GhrHshRQ5wO/hW0P8r8cgYMPMXyU+7d16jHcILhllPU=";
 
   mypy-boto3-fsx =
-    buildMypyBoto3Package "fsx" "1.44.10"
-      "sha256-rYb9zHFExmkHJdjvltHqItz4EUw1buAQ5tiZ35vdYHU=";
+    buildMypyBoto3Package "fsx" "1.45.0"
+      "sha256-/wJF7u8KwwgBt48LHqGZdl/JdTqS0ZMRruRrnrpx+Ww=";
 
   mypy-boto3-gamelift =
     buildMypyBoto3Package "gamelift" "1.44.0"
