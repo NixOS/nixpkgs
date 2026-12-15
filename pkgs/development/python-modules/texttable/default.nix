@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "texttable";
-  version = "1.7.0";
+  version = "1.7.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-LSBo+1URWAfTrHekymj6SIA+hOuw7iNA+FgQejZSJjg=";
+    hash = "sha256-5vAsCzKRK4U39kp+Es9JzWwyuYdR6VL0n4QiYNB5Ltk=";
   };
 
   build-system = [ setuptools ];
