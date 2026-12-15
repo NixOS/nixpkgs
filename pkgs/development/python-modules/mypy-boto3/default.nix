@@ -826,8 +826,8 @@ in
       "sha256-6BQl5/HTltzM/rJwJEYDbrCiPQn8FniBHOGvgB0bNrY=";
 
   mypy-boto3-machinelearning =
-    buildMypyBoto3Package "machinelearning" "1.44.0"
-      "sha256-vgNABa72k+btSsXHW7gHPkIBTI2O4QHQfhK/VkQDxa8=";
+    buildMypyBoto3Package "machinelearning" "1.45.0"
+      "sha256-xd4jHozrylQNBAAELYJ5JgGeb04wKPPtE+d91fHXsqU=";
 
   mypy-boto3-macie2 =
     buildMypyBoto3Package "macie2" "1.44.0"
