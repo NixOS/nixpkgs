@@ -83,6 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "neothesia";
     maintainers = [
+      lib.maintainers.iedame
       lib.maintainers.naxdy
     ];
   };
