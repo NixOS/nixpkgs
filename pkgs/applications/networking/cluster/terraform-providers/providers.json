@@ -1435,13 +1435,13 @@
     "vendorHash": null
   },
   "vancluever_acme": {
-    "hash": "sha256-FdJx9diYX5yRkUzLAu2+QUL3AA6drUEH85R91/zNwPc=",
+    "hash": "sha256-CO3yGag4xNtYybTfhZzWq9/0WrbamsEgWKOus2vlglE=",
     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
     "owner": "vancluever",
     "repo": "terraform-provider-acme",
-    "rev": "v3.6.0",
+    "rev": "v3.8.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-I077nHJeqAymp5u7Sl0E0FuNI6HLS/MJPsVmlokA0P4="
+    "vendorHash": "sha256-OxUvxaT5oUr8ebWoXnPe0ByPhROPQFjxMZ13wkIo4O8="
   },
   "venafi_venafi": {
     "hash": "sha256-9jKKMtjfeKtjYfas6kSWYpHdn6IQdWyf1C1RJVuREX0=",
