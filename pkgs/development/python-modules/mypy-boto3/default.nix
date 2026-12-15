@@ -1234,8 +1234,8 @@ in
       "sha256-233T1ICTLssiuDiVuW3cywUjgvPGU2VT2MFX0mHKaUc=";
 
   mypy-boto3-servicecatalog =
-    buildMypyBoto3Package "servicecatalog" "1.44.1"
-      "sha256-x7M/8Rx3c5JTRkuqLK6ZApc9HrK70kQUgMFG7V8fte0=";
+    buildMypyBoto3Package "servicecatalog" "1.45.0"
+      "sha256-zB+gRYuoM2kgW2t+TZvnWWEziCknHKEocNK6gyqACuQ=";
 
   mypy-boto3-servicecatalog-appregistry =
     buildMypyBoto3Package "servicecatalog-appregistry" "1.44.0"
