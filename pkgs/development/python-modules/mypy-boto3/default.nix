@@ -1034,8 +1034,8 @@ in
       "sha256-ceZN+AZ+zD/Tg8NpZv4OEsf/ujPBfP399plRZdpqfhg=";
 
   mypy-boto3-pinpoint-sms-voice =
-    buildMypyBoto3Package "pinpoint-sms-voice" "1.44.0"
-      "sha256-Vu/IVgLs/pvfiOhK/8hePGMfr4CvtiPvMtq630aNhaQ=";
+    buildMypyBoto3Package "pinpoint-sms-voice" "1.45.0"
+      "sha256-JcLYnJcn1zRRiUJANl+IO9Xx8mFrxdPyVmr8jGPei40=";
 
   mypy-boto3-pinpoint-sms-voice-v2 =
     buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.44.0"
