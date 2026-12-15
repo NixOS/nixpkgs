@@ -267,8 +267,8 @@ in
       "sha256-7XntXDMOUcfegBLYsWnE0k6EcKiP5MUh9n1961hBPpA=";
 
   mypy-boto3-codecatalyst =
-    buildMypyBoto3Package "codecatalyst" "1.44.0"
-      "sha256-DJqr/sR5I1GxV53V5F3bckrU3e/D53TVs9wU2sIOHPg=";
+    buildMypyBoto3Package "codecatalyst" "1.45.0"
+      "sha256-2k38R6Nqe3xYAbml+OMGIiPUVLAfSInVj680r5JW3Tk=";
 
   mypy-boto3-codecommit =
     buildMypyBoto3Package "codecommit" "1.44.0"
