@@ -1078,8 +1078,8 @@ in
       "sha256-py803V0kVetdbfktfQrYGH9QA6p6iFKTwtMtozRJc/g=";
 
   mypy-boto3-rbin =
-    buildMypyBoto3Package "rbin" "1.44.0"
-      "sha256-yAT9fUuhMoLJCmdK+7dsOcSwSwhgxiGsMhRNL+SqL7Q=";
+    buildMypyBoto3Package "rbin" "1.45.0"
+      "sha256-catZm2QjWOJpt8cGmM/9GoigGk7uBrV4xi7bHjB7/TU=";
 
   mypy-boto3-rds =
     buildMypyBoto3Package "rds" "1.44.18"
