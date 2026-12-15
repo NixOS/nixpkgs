@@ -203,8 +203,8 @@ in
       "sha256-DCxq6lpk80U77hpYnj7CMzlTqdiKiWywtbD+LBBkpC8=";
 
   mypy-boto3-chime-sdk-voice =
-    buildMypyBoto3Package "chime-sdk-voice" "1.44.20"
-      "sha256-r3m/s94P+Y3OpBY6bHXvJjgewa3oB1H8X3NfcDHjfGw=";
+    buildMypyBoto3Package "chime-sdk-voice" "1.45.0"
+      "sha256-2wuSDHuyww5BPGiZC1UGeOwkQpGyzeATRsznqOmvb0o=";
 
   mypy-boto3-cleanrooms =
     buildMypyBoto3Package "cleanrooms" "1.44.6"
