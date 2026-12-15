@@ -308,6 +308,7 @@
   ./programs/obs-studio.nix
   ./programs/oddjobd.nix
   ./programs/onlyoffice.nix
+  ./programs/opencode.nix
   ./programs/opengamepadui.nix
   ./programs/openlogi.nix
   ./programs/openvpn3.nix
