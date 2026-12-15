@@ -139,8 +139,8 @@ in
       "sha256-x9mUt3RmIvehv6xs1PQ2j2Wp08122AsCElQ7WiWQZ9E=";
 
   mypy-boto3-athena =
-    buildMypyBoto3Package "athena" "1.44.23"
-      "sha256-ORHOHu/3NsJKketF1TmfqGlvoDeUnAD08aBp/RHnHFY=";
+    buildMypyBoto3Package "athena" "1.45.0"
+      "sha256-W1t5u6D/Oiqzx9VETuoY8LuWHJJvhBo2RK+PRRyf0Ks=";
 
   mypy-boto3-auditmanager =
     buildMypyBoto3Package "auditmanager" "1.44.0"
