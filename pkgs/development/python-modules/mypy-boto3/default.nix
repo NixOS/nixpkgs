@@ -507,8 +507,8 @@ in
       "sha256-bOynFQAuY43ig0LrX3+lMZOEK9F2Yn7xk1nWBzzQuHY=";
 
   mypy-boto3-entityresolution =
-    buildMypyBoto3Package "entityresolution" "1.44.0"
-      "sha256-q3GVLGdqADJYU+AnzerX2JFrILqe4uTlxBMubr7OJ9M=";
+    buildMypyBoto3Package "entityresolution" "1.45.0"
+      "sha256-EjGv8g1OVc2/rUs6r1waxTi4lAXtqTBA0YKoB+zU4i0=";
 
   mypy-boto3-es =
     buildMypyBoto3Package "es" "1.44.13"
