@@ -574,8 +574,8 @@ in
     buildMypyBoto3Package "glue" "1.45.0"
       "sha256-zYjbMTVaujPHxYO6pmKKCbR0Wc7Nn0UQdMx2rmjQ7Ao=";
   mypy-boto3-grafana =
-    buildMypyBoto3Package "grafana" "1.44.0"
-      "sha256-Y7izWDvHFjzd1FaqzVaTohgDffB62ct1inGEJKQobhc=";
+    buildMypyBoto3Package "grafana" "1.45.0"
+      "sha256-Jh2FF4jJ/ALKfGkHG1pK42g0DFak+4aD4Rk3FMIQsAs=";
 
   mypy-boto3-greengrass =
     buildMypyBoto3Package "greengrass" "1.44.0"
