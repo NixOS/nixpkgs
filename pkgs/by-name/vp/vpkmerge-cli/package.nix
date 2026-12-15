@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vpkmerge-cli";
-  version = "0.30.1";
+  version = "0.30.2";
 
   src = fetchFromGitHub {
     owner = "Slush97";
     repo = "vpkmerge";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mPMSHBLE3BROnTUis7d+7v0tc2BpOx9nHOVGmjJXRx4=";
+    hash = "sha256-beyweRRI4V1lUlHubkj06xpoMC6XnDw0HZrRUcP+rP4=";
   };
 
-  cargoHash = "sha256-vq9DZJPa/nCR3RszyLWtylG73cDoIrB9jXFpb+6supw=";
+  cargoHash = "sha256-tRRjcnjUryPMGrsk7ZVaHf1oFqytM3JlLsu7eaexQTs=";
 
   buildAndTestSubdir = "vpkmerge-cli";
 
