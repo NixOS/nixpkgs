@@ -495,8 +495,8 @@ in
       "sha256-lBfUzpYdvwyzQCsqCvqE7f1zDBNMRAFBvOPVKh+1Vcg=";
 
   mypy-boto3-emr =
-    buildMypyBoto3Package "emr" "1.44.14"
-      "sha256-NQ2yjKCKHjnRZAkMg57+s4TKkHl34Wq2hoZ4smERqNs=";
+    buildMypyBoto3Package "emr" "1.45.0"
+      "sha256-WAsfn7GLGar+0SKqTj61lQWuazdfUCEbEE0j6Tq2W2c=";
 
   mypy-boto3-emr-containers =
     buildMypyBoto3Package "emr-containers" "1.44.14"
