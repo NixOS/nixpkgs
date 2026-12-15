@@ -938,8 +938,8 @@ in
       "sha256-ZaKG+0BWX6VnoL/uj4de/aZ+8uytBqCQYM2mTZTBNME=";
 
   mypy-boto3-neptune =
-    buildMypyBoto3Package "neptune" "1.44.6"
-      "sha256-U3BERcEfQE2ITy1xmIB9xnhLvPscKHoetnIRk5Ib6uA=";
+    buildMypyBoto3Package "neptune" "1.45.0"
+      "sha256-ZysYmRNyRERGmu3VM/M2xzCjum2Ef+DDIpPesNw6jgo=";
 
   mypy-boto3-neptunedata =
     buildMypyBoto3Package "neptunedata" "1.44.0"
