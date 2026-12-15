@@ -1178,8 +1178,8 @@ in
       "sha256-oRpg4pk5qLeOZUjDxkkvMfApa+Vkyg08sacXUHl3ud0=";
 
   mypy-boto3-sagemaker-edge =
-    buildMypyBoto3Package "sagemaker-edge" "1.44.0"
-      "sha256-Qv/qJOrvcKCNV487qgQvtGi4BOsQTaozJSrP9uB1u6A=";
+    buildMypyBoto3Package "sagemaker-edge" "1.45.0"
+      "sha256-dFOgO6J3gyrtcaxejxQNOMHO1mgTegDQHN+v9FYUm1I=";
 
   mypy-boto3-sagemaker-featurestore-runtime =
     buildMypyBoto3Package "sagemaker-featurestore-runtime" "1.44.0"
