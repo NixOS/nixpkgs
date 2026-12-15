@@ -163,8 +163,8 @@ in
       "sha256-mDLhJ++5aighq8rxWX7Fk7Mq37NhekGBhrFbTIfQl94=";
 
   mypy-boto3-batch =
-    buildMypyBoto3Package "batch" "1.44.0"
-      "sha256-ny806RuP4di2MHVtJLUXnuLi804iRYzqFf4N0RjqKPM=";
+    buildMypyBoto3Package "batch" "1.45.0"
+      "sha256-hjIzSrSWUdtOiujdsyidjVTCq5Y+ys1Tj77g6efEUqI=";
 
   mypy-boto3-billingconductor =
     buildMypyBoto3Package "billingconductor" "1.44.0"
