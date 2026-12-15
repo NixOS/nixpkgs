@@ -399,8 +399,8 @@ in
       "sha256-le6KYFRkJuM4CBemHaoUkQ7116ffTvKNz9v9nQijfA4=";
 
   mypy-boto3-directconnect =
-    buildMypyBoto3Package "directconnect" "1.44.1"
-      "sha256-G8oA8dku1ktSPVBW88+wl8Ge+SChBeJRbTiLM9JLH0k=";
+    buildMypyBoto3Package "directconnect" "1.45.0"
+      "sha256-Ultf1qkrxPRS9dI8vf6dkKo9Bq0e13gdd0VE8ievSlU=";
 
   mypy-boto3-discovery =
     buildMypyBoto3Package "discovery" "1.44.0"
