@@ -1102,8 +1102,8 @@ in
       "sha256-Kcx0LUO4XBg6pbKM0a5o+7nGDIqt9YA+oqXkaJbqISA=";
 
   mypy-boto3-rekognition =
-    buildMypyBoto3Package "rekognition" "1.44.0"
-      "sha256-Ghd1zuPrGz9m0A1ECUl0L8NmCsn8zlncD+9/6znvXrU=";
+    buildMypyBoto3Package "rekognition" "1.45.0"
+      "sha256-w0vWIH7D2/I9kQKxFatsk/Byd2kLusMD8Peqnr1YxRk=";
 
   mypy-boto3-resiliencehub =
     buildMypyBoto3Package "resiliencehub" "1.44.0"
