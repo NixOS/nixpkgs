@@ -9603,6 +9603,8 @@ with pkgs;
 
   philipstv = with python3Packages; toPythonApplication philipstv;
 
+  phosh-osk-data = recurseIntoAttrs (callPackages ../by-name/st/stevia/phosh-osk-data { });
+
   pyupgrade = with python3Packages; toPythonApplication pyupgrade;
 
   pwntools = with python3Packages; toPythonApplication pwntools;
