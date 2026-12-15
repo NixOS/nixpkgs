@@ -411,8 +411,8 @@ in
       "sha256-XJF0flSP86iVLIzZSKxuYZXooRXLKPJaKCKaxRBKvDk=";
 
   mypy-boto3-dms =
-    buildMypyBoto3Package "dms" "1.44.0"
-      "sha256-b+SPfOsgHCAF69YkfHDlAsWy40kDjVk8HRfEwz4Gjj0=";
+    buildMypyBoto3Package "dms" "1.45.0"
+      "sha256-/z+8cdNG8A6Hlu0wnbo94Qk0VYyzuTSWhOzD2phcoUI=";
 
   mypy-boto3-docdb =
     buildMypyBoto3Package "docdb" "1.44.3"
