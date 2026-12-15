@@ -1146,8 +1146,8 @@ in
       "sha256-mjnmLKaJwuVPsfP8gULEmn9TbkjmrYtfIcl4PosxZ8E=";
 
   mypy-boto3-route53domains =
-    buildMypyBoto3Package "route53domains" "1.44.1"
-      "sha256-tFeCRnPA04a/tvrOuS+lbFZOCbNlqN49Z+YpnhBtsCc=";
+    buildMypyBoto3Package "route53domains" "1.45.0"
+      "sha256-GalcfOuvS5DdWo0/zIiyUD4T52tDoqml3chHv5KePrk=";
 
   mypy-boto3-route53resolver =
     buildMypyBoto3Package "route53resolver" "1.44.7"
