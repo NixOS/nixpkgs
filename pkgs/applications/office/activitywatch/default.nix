@@ -1,6 +1,9 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
+  nix-update-script,
+  versionCheckHook,
   rustPlatform,
   makeWrapper,
   pkg-config,
@@ -227,6 +230,64 @@ rec {
       homepage = "https://github.com/ActivityWatch/aw-server-rust";
       maintainers = with lib.maintainers; [ huantian ];
       mainProgram = "aw-server";
+      platforms = lib.platforms.linux;
+      license = lib.licenses.mpl20;
+    };
+  };
+
+  aw-sync = rustPlatform.buildRustPackage {
+    pname = "aw-sync";
+    inherit version;
+    __structuredAttrs = true;
+
+    src = sources;
+    sourceRoot = "source/aw-server-rust";
+    inherit (aw-server-rust) cargoDeps buildInputs preCheck;
+
+    patches = [
+      # Fix panics when parsing comma-separated CLI arguments.
+      (fetchpatch {
+        url = "https://github.com/ActivityWatch/aw-server-rust/commit/b0422a7788fb53395808dec53ed80b0661564ea4.patch";
+        hash = "sha256-OX2PzHiGAodewrvzGs70LG4TsNVmqBJJTiA5B2Xo4EQ=";
+      })
+    ];
+
+    postPatch = ''
+      # Avoid ambiguous workspace features in cargo-auditable.
+      substituteInPlace aw-sync/Cargo.toml \
+        --replace-fail '"clap", "ctrlc"' '"dep:clap", "dep:ctrlc"'
+      substituteInPlace aw-sync/src/main.rs \
+        --replace-fail 'version = "0.1"' 'version = "${version}"'
+    '';
+
+    nativeBuildInputs = [
+      pkg-config
+      perl
+    ];
+
+    buildAndTestSubdir = "aw-sync";
+    cargoBuildFlags = [ "--bin=aw-sync" ];
+
+    nativeInstallCheckInputs = [ versionCheckHook ];
+    doInstallCheck = true;
+
+    passthru = {
+      # These packages share the ActivityWatch release and have their own dependency hashes.
+      inherit aw-notify aw-webui;
+      updateScript = nix-update-script {
+        extraArgs = [
+          "--subpackage=aw-notify"
+          "--subpackage=aw-webui"
+        ];
+      };
+    };
+
+    meta = {
+      description = "Synchronize ActivityWatch data between devices";
+      homepage = "https://github.com/ActivityWatch/aw-server-rust/tree/master/aw-sync";
+      changelog = "https://github.com/ActivityWatch/activitywatch/releases/tag/v${version}";
+      maintainers = [ lib.maintainers.repparw ];
+      mainProgram = "aw-sync";
       platforms = lib.platforms.linux;
       license = lib.licenses.mpl20;
     };
