@@ -102,8 +102,6 @@ assert lib.assertMsg (
   storeDir,
 }:
 let
-  usesCapnp = lib.versionAtLeast version "2.94";
-
   cxxLinker = ccStdenv: lib.getExe' ccStdenv.cc "${ccStdenv.cc.targetPrefix}c++";
   hostCargoEnvVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
   buildCargoEnvVar = stdenv.buildPlatform.rust.cargoEnvVarTarget;
@@ -212,7 +210,10 @@ stdenv.mkDerivation (finalAttrs: {
     # python3.withPackages does not splice properly, see https://github.com/NixOS/nixpkgs/issues/305858
     (buildPackages.python3.withPackages (
       p:
-      [ p.python-frontmatter ]
+      [
+        p.python-frontmatter
+        p.pycapnp
+      ]
       ++ lib.optionals (lib.versionOlder version "2.94") [ p.toml ]
       ++ lib.optionals finalAttrs.doInstallCheck [
         p.aiohttp
@@ -226,7 +227,6 @@ stdenv.mkDerivation (finalAttrs: {
       ++ lib.optionals (finalAttrs.doInstallCheck && lib.versionAtLeast version "2.96") [
         p.mistletoe
       ]
-      ++ lib.optionals usesCapnp [ p.pycapnp ]
     ))
     rustPlatform.cargoSetupHook
     pkg-config
@@ -238,6 +238,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustc
     rust-cbindgen
     cargo
+    capnproto
     # Required for libstd++ assertions that leaks inside of the final binary.
     removeReferencesTo
 
@@ -259,7 +260,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDtrace [ systemtap-sdt ]
   ++ lib.optionals pastaFod [ passt ]
-  ++ lib.optionals usesCapnp [ capnproto ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ]
   ++ lib.optionals (lib.versionAtLeast version "2.94") [ zstd ]
   ++ lib.optionals (withPlugins && finalAttrs.doInstallCheck) [
