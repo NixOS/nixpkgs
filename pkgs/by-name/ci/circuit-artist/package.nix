@@ -37,19 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ rapidjson ];
 
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}"
-      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
-    )
-  '';
-
   installPhase = ''
     runHook preInstall
 
     cd ..
 
     install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
+    install -Dm755 -T "./build/ca_cli" "$out/bin/circuit-artist-cli"
 
     install -Dm444 -T "./assets/imgs/icon2.png" "$out/share/icons/hicolor/16x16/apps/circuit-artist.png"
     install -Dm444 -T "./assets/imgs/icon32.png" "$out/share/icons/hicolor/32x32/apps/circuit-artist.png"
@@ -58,6 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
     mv "./assets" "$out/share/circuit-artist"
 
     runHook postInstall
+  '';
+
+  # The CLI keeps its own data dir default (a temp dir), so wrap each binary
+  dontWrapGApps = true;
+
+  postFixup = ''
+    wrapProgram "$out/bin/circuit-artist" \
+      "''${gappsWrapperArgs[@]}" \
+      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
+      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
+    wrapProgram "$out/bin/circuit-artist-cli" \
+      --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
   '';
 
   desktopItems = [
