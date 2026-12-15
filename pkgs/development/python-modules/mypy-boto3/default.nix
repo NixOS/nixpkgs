@@ -1206,8 +1206,8 @@ in
       "sha256-DHURrCOqmXnMBASRLS/AkVeEIzTaQm2J/xGMBgFDktI=";
 
   mypy-boto3-schemas =
-    buildMypyBoto3Package "schemas" "1.44.0"
-      "sha256-NhFbPjs1ybiUvdgOfr2mRNithDqYLD0RtbvhAFe0Plc=";
+    buildMypyBoto3Package "schemas" "1.45.0"
+      "sha256-bBQErPpZF4fQSg9FK8SKKel//mzM2yxvWlSnfbGyMBg=";
 
   mypy-boto3-sdb =
     buildMypyBoto3Package "sdb" "1.44.0"
