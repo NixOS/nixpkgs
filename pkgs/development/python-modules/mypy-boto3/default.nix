@@ -1114,8 +1114,8 @@ in
       "sha256-J8ZI3gj1uspwFz4ApcqDXzJVdmUUTyXu9UdfFX4SeOA=";
 
   mypy-boto3-resource-groups =
-    buildMypyBoto3Package "resource-groups" "1.44.0"
-      "sha256-5HKbZ8DTWQud1bgm+xBz6g8KRDyAMd3DASIk6pJIw2U=";
+    buildMypyBoto3Package "resource-groups" "1.45.0"
+      "sha256-iHJIcva2FvaCxIG5KZZcRxNG7LoRXPRNZvrtQglgf/Q=";
 
   mypy-boto3-resourcegroupstaggingapi =
     buildMypyBoto3Package "resourcegroupstaggingapi" "1.44.1"
