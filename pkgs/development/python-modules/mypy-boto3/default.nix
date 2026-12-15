@@ -315,8 +315,8 @@ in
       "sha256-dkMja1rYSJ6WVjhpk6ow8HurKq+I1Z6YZBTg1J+As64=";
 
   mypy-boto3-cognito-sync =
-    buildMypyBoto3Package "cognito-sync" "1.44.0"
-      "sha256-9vJaTcwk6tugP5nXWLTYAVqeHcXO468HusAaHhYd2+I=";
+    buildMypyBoto3Package "cognito-sync" "1.45.0"
+      "sha256-CGViv3bfAo51zeKuTbP5oGnFe3T2vjAazLtbDDzJ9IU=";
 
   mypy-boto3-comprehend =
     buildMypyBoto3Package "comprehend" "1.44.1"
