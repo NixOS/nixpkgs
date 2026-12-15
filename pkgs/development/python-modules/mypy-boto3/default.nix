@@ -1214,8 +1214,8 @@ in
       "sha256-Zu2sMPmb9hplWiBztiQ+E/C6pBVJOCqtuS6ml3VcTLE=";
 
   mypy-boto3-secretsmanager =
-    buildMypyBoto3Package "secretsmanager" "1.44.2"
-      "sha256-KYvP/b/4W/Xb4C/3tETyr/RhEODX/+VynOii8zxWz6U=";
+    buildMypyBoto3Package "secretsmanager" "1.45.0"
+      "sha256-WwVyXmqgvhEHNGhevqaDsNlr94B0RjKBWnfTCu8AY/I=";
 
   mypy-boto3-securityhub =
     buildMypyBoto3Package "securityhub" "1.44.5"
