@@ -1134,8 +1134,8 @@ in
       "sha256-WajWOhKcEcfLzobYyXxTifCLP7Tfh2daxUal8OKgmZ0=";
 
   mypy-boto3-route53-recovery-cluster =
-    buildMypyBoto3Package "route53-recovery-cluster" "1.44.0"
-      "sha256-F+mwCnhSSy1LzPeSpRWqzLdNg8PHnOat4j2JFf9QcEs=";
+    buildMypyBoto3Package "route53-recovery-cluster" "1.45.0"
+      "sha256-hSteBa8UT3pB55uzHjDFeWiMnRf7k7EfcqSKeLvoG0I=";
 
   mypy-boto3-route53-recovery-control-config =
     buildMypyBoto3Package "route53-recovery-control-config" "1.44.0"
