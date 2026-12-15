@@ -794,8 +794,8 @@ in
       "sha256-j4szBfgLT3igBVv6wgoaycs8LdhNTzkDoUMo/hCIUj8=";
 
   mypy-boto3-license-manager-user-subscriptions =
-    buildMypyBoto3Package "license-manager-user-subscriptions" "1.44.0"
-      "sha256-I7d4pAN6Ce7w/+F2l7QiD6CXHJOv/HsasbqkoRXDIag=";
+    buildMypyBoto3Package "license-manager-user-subscriptions" "1.45.0"
+      "sha256-YXyV8GzdPxC7s9vg+LJiGOO8uQPUQxfVrFx1RRhAOfM=";
 
   mypy-boto3-lightsail =
     buildMypyBoto3Package "lightsail" "1.44.2"
