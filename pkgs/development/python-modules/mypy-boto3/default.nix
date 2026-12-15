@@ -1278,8 +1278,8 @@ in
       "sha256-SwSV559wCmgZCtUMfo65p9F3RatGnYCpycGZ/wT5yck=";
 
   mypy-boto3-snowball =
-    buildMypyBoto3Package "snowball" "1.44.0"
-      "sha256-pJ/kSpmXoUFaSa5ltNkn0/P+bN/XH4oRNECmSAYS1xE=";
+    buildMypyBoto3Package "snowball" "1.45.0"
+      "sha256-E5e/TTlBUkrmy34K1C1g6jtoDwf5v0HUk/KY6H3kr+U=";
 
   mypy-boto3-sns =
     buildMypyBoto3Package "sns" "1.44.0"
