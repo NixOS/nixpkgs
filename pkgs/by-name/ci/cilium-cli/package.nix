@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/cilium/cilium-cli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      humancalico
+      akshatagarwl
       qjoly
       ryan4yin
       maxskokov
