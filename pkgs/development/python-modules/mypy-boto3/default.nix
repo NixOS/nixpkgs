@@ -1318,8 +1318,8 @@ in
       "sha256-F3nacQIL3c+ffqw8xm//33NEXsB3B7sg0bVYWYY+il0=";
 
   mypy-boto3-stepfunctions =
-    buildMypyBoto3Package "stepfunctions" "1.44.0"
-      "sha256-NHuisoBr97bgHPpdco4A5M6vH0Rwi8J/IjJ2jROhpAI=";
+    buildMypyBoto3Package "stepfunctions" "1.45.0"
+      "sha256-1wgt2WJQ7zlv+MmTWbKrw41k3JaaCxIsvV9NnTbkr0s=";
 
   mypy-boto3-storagegateway =
     buildMypyBoto3Package "storagegateway" "1.44.20"
