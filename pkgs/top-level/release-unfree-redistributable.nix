@@ -80,11 +80,18 @@ let
     );
 
   # Unfree is any license not OSI-approved.
-  isUnfree = pkg: lib.lists.any (l: !(l.free or true)) (lib.lists.toList (pkg.meta.license or [ ]));
+  isUnfree =
+    pkg:
+    lib.lists.any (l: if l ? licenseType then !lib.licenses.isFree l else !(l.free or true)) (
+      lib.lists.toList (pkg.meta.license or [ ])
+    );
 
   # Whenever the license allows re-distribution of the binaries
   isRedistributable =
-    pkg: lib.lists.any (l: l.redistributable or false) (lib.lists.toList (pkg.meta.license or [ ]));
+    pkg:
+    lib.lists.all (
+      l: if l ? licenseType then lib.licenses.isRedistributable l else l.redistributable or false
+    ) (lib.lists.toList (pkg.meta.license or [ ]));
 
   isSource =
     pkg: !lib.lists.any (x: !(x.isSource)) (lib.lists.toList (pkg.meta.sourceProvenance or [ ]));
