@@ -975,7 +975,7 @@ stdenvNoCC.mkDerivation {
       done
     ''
 
-    + optionalString targetPlatform.isAndroid ''
+    + optionalString (targetPlatform.isAndroid && !targetPlatform.useAndroidPrebuilt) ''
       echo "-D__ANDROID_API__=${targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
     ''
 
