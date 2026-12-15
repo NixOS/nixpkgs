@@ -690,8 +690,8 @@ in
       "sha256-ZMw5uJQRQDcBGJuclVd/XFE/dvGwh27NuAnHuSJX7CU=";
 
   mypy-boto3-iotwireless =
-    buildMypyBoto3Package "iotwireless" "1.44.4"
-      "sha256-7pLmZ8z7TcSqkHFRpYD1qFB4nICgLkls05Vk9R1RYyY=";
+    buildMypyBoto3Package "iotwireless" "1.45.0"
+      "sha256-AzmtKdTTCKN4TFDSQ1G+8rmHDkLcujFHHmrYWGVHf7c=";
 
   mypy-boto3-ivs =
     buildMypyBoto3Package "ivs" "1.44.0"
