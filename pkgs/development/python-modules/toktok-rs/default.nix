@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "vectorize-io";
+    owner = "hindsightai";
     repo = "toktok";
     tag = "v${finalAttrs.version}";
     hash = "sha256-ph1HwKeLY+5KKHq7d0m2PLuOhzQpA/0hae/9UbIt6Kw=";
@@ -63,8 +63,8 @@ buildPythonPackage (finalAttrs: {
       with the vocabulary tables compiled into the extension module so
       nothing is downloaded at import time.
     '';
-    homepage = "https://github.com/vectorize-io/toktok";
-    changelog = "https://github.com/vectorize-io/toktok/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/hindsightai/toktok";
+    changelog = "https://github.com/hindsightai/toktok/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ brudel ];
   };

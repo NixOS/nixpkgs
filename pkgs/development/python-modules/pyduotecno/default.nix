@@ -13,7 +13,7 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "Cereal2nd";
+    owner = "duotecno-ha";
     repo = "pyDuotecno";
     tag = version;
     hash = "sha256-t0/CIo2vqhyUM2yLzxAAzk8f39n9taGwEZSTOfJr2XU=";
@@ -33,8 +33,8 @@ buildPythonPackage rec {
 
   meta = {
     description = "Module to interact with Duotecno IP interfaces";
-    homepage = "https://github.com/Cereal2nd/pyDuotecno";
-    changelog = "https://github.com/Cereal2nd/pyDuotecno/releases/tag/${version}";
+    homepage = "https://github.com/duotecno-ha/pyDuotecno";
+    changelog = "https://github.com/duotecno-ha/pyDuotecno/releases/tag/${version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };

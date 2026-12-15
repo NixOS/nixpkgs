@@ -11,7 +11,7 @@ buildGoModule (finalAttrs: {
   version = "1.11.0";
 
   src = fetchFromGitHub {
-    owner = "netresearch";
+    owner = "lufox-digital";
     repo = "ldap-manager";
     tag = "v${finalAttrs.version}";
     hash = "sha256-K7ioMJpoYQNCLG2GWIt6Xh/hmGVAQ4PSZEjRSiKSCuI=";
@@ -49,8 +49,8 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Web frontend that allows users to administrate their LDAP users";
-    homepage = "https://github.com/netresearch/ldap-manager";
-    changelog = "https://github.com/netresearch/ldap-manager/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/lufox-digital/ldap-manager";
+    changelog = "https://github.com/lufox-digital/ldap-manager/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ liberodark ];
     platforms = lib.platforms.linux;

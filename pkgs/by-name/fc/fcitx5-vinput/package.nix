@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   src = fetchFromGitHub {
-    owner = "fcitx5-vinput";
-    repo = "fcitx5-vinput";
+    owner = "vinput-universe";
+    repo = "vinput";
     tag = "v${finalAttrs.version}";
     hash = "sha256-T1DI9WXTWJ8pNbCa1JHbLyvbpt4oqaGtDb48cBsq89U=";
   };
@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
         "Voice input addon for Fcitx5 with local and cloud ASR"
       else
         "Voice input addon for Fcitx5 with only cloud ASR";
-    homepage = "https://github.com/fcitx5-vinput/fcitx5-vinput";
+    homepage = "https://github.com/vinput-universe/vinput";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ myul ];
     platforms = lib.platforms.linux;

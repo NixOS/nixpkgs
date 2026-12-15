@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.4.0";
 
   src = fetchFromGitHub {
-    owner = "pimarawan";
+    owner = "dmarawan";
     repo = "gmap";
     tag = "v${finalAttrs.version}";
     hash = "sha256-bHQjOZrY7tuyI7ScX+Hazkch4QtPD7bxc3+fy+HCVVs=";
@@ -41,8 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       Built for developers who live in the CLI and want quick,
       powerful insights.
     '';
-    homepage = "https://github.com/pimarawan/gmap";
-    changelog = "https://github.com/pimarawan/gmap/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/dmarawan/gmap";
+    changelog = "https://github.com/dmarawan/gmap/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ yiyu ];
     mainProgram = "gmap";
