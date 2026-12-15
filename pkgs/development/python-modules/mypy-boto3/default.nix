@@ -898,8 +898,8 @@ in
       "sha256-TSHiNfNVETBD9lWhvcdx7zM9xEynyCU6torAJ6CmAPE=";
 
   mypy-boto3-meteringmarketplace =
-    buildMypyBoto3Package "meteringmarketplace" "1.44.1"
-      "sha256-PrHZDgolGUCtauZ4Xm9ldGs/d8kglHd2AKuKk0vaR58=";
+    buildMypyBoto3Package "meteringmarketplace" "1.45.0"
+      "sha256-WhWwaH8kw353RmwVZTTbFaLYlmrnA/b6VlnyzqwAfzw=";
 
   mypy-boto3-mgh =
     buildMypyBoto3Package "mgh" "1.44.0"
