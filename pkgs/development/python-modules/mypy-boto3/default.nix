@@ -107,8 +107,8 @@ in
       "sha256-MV8/JHuXogH1AbZU1/+oyft8hg2GOYyyRjO2d8itzNo=";
 
   mypy-boto3-application-autoscaling =
-    buildMypyBoto3Package "application-autoscaling" "1.44.0"
-      "sha256-miQu4Y6egWNXvI57OPxk2T069LxQcEOkedIWJ//LQG8=";
+    buildMypyBoto3Package "application-autoscaling" "1.45.0"
+      "sha256-nR8feZXJ61bPrmEhpkoN/qFUNUZZdCGVhhCesCF+4IA=";
 
   mypy-boto3-application-insights =
     buildMypyBoto3Package "application-insights" "1.44.19"
