@@ -31,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
     patch -p1 < ../xlife6.7.5to6.7.6.patch
   '';
 
+  patches = [
+    # Xwayland has no core fonts by default
+    ./fallback-to-fixed-font.patch
+  ];
+
   postPatch = ''
     substituteInPlace Imakefile \
       --replace-fail /usr/share/xlife $out/share/xlife
