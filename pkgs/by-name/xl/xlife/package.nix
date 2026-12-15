@@ -80,6 +80,5 @@ stdenv.mkDerivation (finalAttrs: {
       iedame
     ];
     mainProgram = "xlife";
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
