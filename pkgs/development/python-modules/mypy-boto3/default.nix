@@ -515,8 +515,8 @@ in
       "sha256-Lc3pclJw/NqXioOlV8B2pdMKZRsWobCU9GcoHI04scw=";
 
   mypy-boto3-events =
-    buildMypyBoto3Package "events" "1.44.0"
-      "sha256-nugl94CG6zVWyZ/wQVzlv3oj5ARjq7gCvyEhEnSnON4=";
+    buildMypyBoto3Package "events" "1.45.0"
+      "sha256-7FoJY4qTllQvii/b/f2NkbqRXghuNJ25NezGLQnitBo=";
 
   mypy-boto3-evidently =
     buildMypyBoto3Package "evidently" "1.42.35"
