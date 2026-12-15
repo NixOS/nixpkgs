@@ -7,11 +7,11 @@
 
 let
   pname = "jagex-launcher";
-  version = "0.1.8";
+  version = "0.2.1";
 
   src = fetchurl {
     url = "https://rs-launcher-updates.runescape.com/production/linux/x64/releases/${version}/jagex-launcher-beta-linux-x86_64.AppImage";
-    hash = "sha256-86ZSfIIwIvDHrBRIrZClpfUSKBasS3jMDjo/9nORmEs=";
+    hash = "sha256-T/EJk4LAKQk4/tK2vbScLZw0ApsWY+jDeM76a3/L/3g=";
   };
 
   appimageContents = appimageTools.extract {
