@@ -906,8 +906,8 @@ in
       "sha256-i/urJ0prOn68n+FXCQsBI/2sqgopuTQtDqdPGpIc01I=";
 
   mypy-boto3-mgn =
-    buildMypyBoto3Package "mgn" "1.44.16"
-      "sha256-UBxisSP0zD84RTN+DcJZB5Ze1glxjZ2t6nLjySbXYf8=";
+    buildMypyBoto3Package "mgn" "1.45.0"
+      "sha256-gDF54nU4+MpJNhmbVp2MP7clzYuRpvt/Uq6VPdYNXg8=";
 
   mypy-boto3-migration-hub-refactor-spaces =
     buildMypyBoto3Package "migration-hub-refactor-spaces" "1.44.0"
