@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mozcdic-ut-jawiki";
-  version = "0-unstable-2026-11-03";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "utuhiro78";
     repo = "mozcdic-ut-jawiki";
-    rev = "cd3c637e2e41042da3d66e6268891d619eb8951f";
-    hash = "sha256-q9S7K1rcy1qvJ3VRLt7To79eb/xzbUjNrbpbnBmTMmc=";
+    rev = "365cfde5ccc60a9fd980a15d83d30572f4839e4b";
+    hash = "sha256-b1p96dcORM7h1bKa0T+G8eTturVtkbny+8wf+3FmVp4=";
   };
 
   installPhase = ''
