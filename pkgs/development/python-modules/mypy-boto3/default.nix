@@ -423,8 +423,8 @@ in
       "sha256-sU46KfGJgw57UUoL8k8n0ge13aCLWuPfIzAAdk8parg=";
 
   mypy-boto3-drs =
-    buildMypyBoto3Package "drs" "1.44.16"
-      "sha256-3fsCR/VKlRei3CydUcSl5HVsCZZZGZ+xN+asrBlzMkM=";
+    buildMypyBoto3Package "drs" "1.45.0"
+      "sha256-yDo0j5m6ywUfT+vYcxfB03xGUcGwere3xlWzWlbiR3c=";
 
   mypy-boto3-ds =
     buildMypyBoto3Package "ds" "1.44.1"
