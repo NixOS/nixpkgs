@@ -147,8 +147,8 @@ in
       "sha256-9LrvJllTWLj/Mbm+BVQVTsdve+IurWR2PubqRXyIyJ4=";
 
   mypy-boto3-autoscaling =
-    buildMypyBoto3Package "autoscaling" "1.44.2"
-      "sha256-XaAJioQ03JqkoqTFSXgiIRcjA04hPR5brb+6+/mVwdU=";
+    buildMypyBoto3Package "autoscaling" "1.45.0"
+      "sha256-wdtJHhVDe6tkIa1jpvY1oZfVy3MaiJu92BPm8kqvahg=";
 
   mypy-boto3-autoscaling-plans =
     buildMypyBoto3Package "autoscaling-plans" "1.44.0"
