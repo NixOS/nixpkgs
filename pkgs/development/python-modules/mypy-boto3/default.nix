@@ -1182,8 +1182,8 @@ in
       "sha256-dFOgO6J3gyrtcaxejxQNOMHO1mgTegDQHN+v9FYUm1I=";
 
   mypy-boto3-sagemaker-featurestore-runtime =
-    buildMypyBoto3Package "sagemaker-featurestore-runtime" "1.44.0"
-      "sha256-c8AiNlZvHjOfJWiIFFjuzpF3N6U8KvSwA65PQtNxkJI=";
+    buildMypyBoto3Package "sagemaker-featurestore-runtime" "1.45.0"
+      "sha256-ubMVxGxpaK8rMzT8CaVZLa04V345mPBxq+08x2Q9MP8=";
 
   mypy-boto3-sagemaker-geospatial =
     buildMypyBoto3Package "sagemaker-geospatial" "1.44.0"
