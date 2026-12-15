@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "1.9.0";
 
   src = fetchFromGitHub {
-    owner = "pendulum-project";
-    repo = "ntpd-rs";
+    owner = "trifectatechfoundation";
+    repo = "statime";
     tag = "v${finalAttrs.version}";
     hash = "sha256-LGjG2wO6/CXgpYnGzWY4r0KWs/rXKxZfxmWeGHdNbVI=";
   };
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   # These fail based on timestamp issues with bundled certificates
-  # See https://github.com/NixOS/nixpkgs/issues/497682 & https://github.com/pendulum-project/ntpd-rs/pull/2133
+  # See https://github.com/NixOS/nixpkgs/issues/497682 & https://github.com/trifectatechfoundation/statime/pull/2133
   checkFlags = map (t: "--skip=${t}") [
     "daemon::keyexchange::tests::key_exchange_connection_limiter"
     "daemon::keyexchange::tests::key_exchange_roundtrip_with_port_server"
@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Full-featured implementation of the Network Time Protocol";
     homepage = "https://tweedegolf.nl/en/pendulum";
-    changelog = "https://github.com/pendulum-project/ntpd-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/trifectatechfoundation/statime/blob/v${finalAttrs.version}/CHANGELOG.md";
     license =
       with lib.licenses;
       OR [

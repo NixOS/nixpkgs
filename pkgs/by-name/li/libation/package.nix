@@ -20,7 +20,7 @@ buildDotnetModule rec {
   version = "14.3.1";
 
   src = fetchFromGitHub {
-    owner = "rmcrackan";
+    owner = "LibationOrg";
     repo = "Libation";
     tag = "v${version}";
     hash = "sha256-hbVfGwtrU37eLq5pBa4CVE1KN0KeE0XXyu67LLlfFAY=";
@@ -79,9 +79,9 @@ buildDotnetModule rec {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    changelog = "https://github.com/rmcrackan/Libation/releases/tag/v${version}";
+    changelog = "https://github.com/LibationOrg/Libation/releases/tag/v${version}";
     description = "Audible audiobook manager";
-    homepage = "https://github.com/rmcrackan/Libation";
+    homepage = "https://github.com/LibationOrg/Libation";
     license = lib.licenses.gpl3Plus;
     mainProgram = "libation";
     maintainers = with lib.maintainers; [

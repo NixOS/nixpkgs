@@ -8,7 +8,7 @@ buildGoModule (finalAttrs: {
   pname = "mev-boost";
   version = "1.12";
   src = fetchFromGitHub {
-    owner = "flashbots";
+    owner = "PBS-Foundation";
     repo = "mev-boost";
     rev = "v${finalAttrs.version}";
     hash = "sha256-ZGeY3iNsOdAso7aMv0XMm1x2EhR8lz27joGIsz40Ibc=";
@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Ethereum block-building middleware";
-    homepage = "https://github.com/flashbots/mev-boost";
+    homepage = "https://github.com/PBS-Foundation/mev-boost";
     license = lib.licenses.mit;
     mainProgram = "mev-boost";
     maintainers = with lib.maintainers; [ ekimber ];

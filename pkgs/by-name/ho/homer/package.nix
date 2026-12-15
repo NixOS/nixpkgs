@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation rec {
   version = "26.12.1";
 
   src = fetchFromGitHub {
-    owner = "bastienwirtz";
+    owner = "homer-dashboard";
     repo = "homer";
     rev = "v${version}";
     hash = "sha256-lbiZEpodsRvTVK+vlg9QGx1w+gxIRZZe4/3MZEm8MLI=";
@@ -73,8 +73,8 @@ stdenvNoCC.mkDerivation rec {
 
   meta = {
     description = "Very simple static homepage for your server";
-    homepage = "https://github.com/bastienwirtz/homer";
-    changelog = "https://github.com/bastienwirtz/homer/releases";
+    homepage = "https://github.com/homer-dashboard/homer";
+    changelog = "https://github.com/homer-dashboard/homer/releases";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       stunkymonkey

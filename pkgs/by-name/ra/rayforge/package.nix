@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "barebaric";
+    owner = "rayforge-org";
     repo = "rayforge";
     tag = finalAttrs.version;
     hash = "sha256-7aWfU73PipmHkovCZEyBIK+CV3PAGGP/yKmTaYnDqrY=";
@@ -126,8 +126,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   meta = {
     description = "2D CAD and G-code sender for laser cutters and engravers";
-    homepage = "https://github.com/barebaric/rayforge";
-    changelog = "https://github.com/barebaric/rayforge/releases/tag/${finalAttrs.version}";
+    homepage = "https://github.com/rayforge-org/rayforge";
+    changelog = "https://github.com/rayforge-org/rayforge/releases/tag/${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "rayforge";
     maintainers = with lib.maintainers; [ kanagawamarcos ];

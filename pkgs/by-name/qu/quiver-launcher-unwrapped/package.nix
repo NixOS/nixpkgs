@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "tgeorgiadis";
+    owner = "QuiverLauncher";
     repo = "quiver-launcher";
     tag = "v${finalAttrs.version}";
     hash = "sha256-xCIzcmq/OcHfg/NzF53fmtaO1SSDYfyDH5PeN/734C8=";
@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       `programs.appimage.binfmt = true;` to run them through appimage-run.
     '';
     homepage = "https://quiverlauncher.com";
-    changelog = "https://github.com/tgeorgiadis/quiver-launcher/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/QuiverLauncher/quiver-launcher/releases/tag/${finalAttrs.src.tag}";
     license =
       with lib.licenses;
       AND [

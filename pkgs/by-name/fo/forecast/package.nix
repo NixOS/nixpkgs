@@ -20,8 +20,8 @@ rustPlatform.buildRustPackage {
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "cosmic-utils";
-    repo = "forecast";
+    owner = "cosmic-ext-orbit";
+    repo = "cosmic-ext-forecast";
     rev = "d4665408204d7a9a2cc12750f95da9189b88d8a3";
     hash = "sha256-ki+nwhs4MQ+cMi94VGOBqfdWfPD70ouLSDVIMTH1Eu8=";
   };
@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage {
 
   meta = {
     description = "Weather app written in rust and libcosmic";
-    homepage = "https://github.com/cosmic-utils/forecast";
+    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-forecast";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       GaetanLepage
