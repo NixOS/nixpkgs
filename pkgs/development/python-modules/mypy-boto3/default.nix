@@ -307,8 +307,8 @@ in
       "sha256-BPOhejuUBfGDMQJbQK0Il3CddMzn2VFvx4NwJ/F4lSk=";
 
   mypy-boto3-cognito-identity =
-    buildMypyBoto3Package "cognito-identity" "1.44.0"
-      "sha256-tpBcm33XysDigsqEOphEtXQk7MEqBZnjWlZP8KiwBz8=";
+    buildMypyBoto3Package "cognito-identity" "1.45.0"
+      "sha256-tnZxRlI8K7FF1UuUlxsIY2e+NZhxMh+FIa2zIVQROyc=";
 
   mypy-boto3-cognito-idp =
     buildMypyBoto3Package "cognito-idp" "1.44.7"
