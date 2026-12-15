@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mistral-vibe";
-  version = "3.2.2";
+  version = "3.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mistralai";
     repo = "mistral-vibe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GQWnuzgEtdEdzGSpnZteVR+63TtqzeEYU5dBrKxcFqg=";
+    hash = "sha256-IMzugOeCKewAuCEwj8uM+N5l5L5StLd/LrwcdOkU4HI=";
   };
 
   patches = [
@@ -37,6 +37,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
         --replace-fail \
           'Path(sys.executable).with_name(' \
           "Path('$out/bin/vibe').with_name("
+    ''
+    # The MCP client sanitizes the server environment, dropping the Nix test dependencies.
+    + ''
+      substituteInPlace tests/tools/test_mcp.py \
+        --replace-fail \
+          'build_stdio_params([sys.executable, str(script)])' \
+          'build_stdio_params([sys.executable, str(script)], env={"PYTHONPATH": ":".join(sys.path)})'
     '';
 
   # The Unified Harness native extension (`mistralai_vibe_local_harness._native`)
@@ -218,6 +225,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # TypeError: OTLPSpanExporter.__init__() got an unexpected keyword argument '_transport'
     # (requires opentelemetry-exporter-otlp-proto-http>=1.45.0)
     "test_trace_export_swaps_each_batch_and_keeps_tenant_headers"
+
+    # Both Sentry's asyncio integration and the ACP handler capture the same exception.
+    "test_acp_session_counts_a_failed_request"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # The killed shell's stdout does not close in time (TimeoutError)
