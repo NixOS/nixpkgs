@@ -87,8 +87,8 @@ in
       "sha256-SMAag90S/ZV8ioEEZ/nqhTU6mtybGgH6Ezi++0rT86k=";
 
   mypy-boto3-appconfig =
-    buildMypyBoto3Package "appconfig" "1.44.0"
-      "sha256-kHfcK6YeJzzMcjLOzieLjHF3YDpZOKbeFQm4vWT6w1Q=";
+    buildMypyBoto3Package "appconfig" "1.45.0"
+      "sha256-63M+3PNjCfahExc9nqnkVHb0UbbVa21bwWKS05qtI8s=";
 
   mypy-boto3-appconfigdata =
     buildMypyBoto3Package "appconfigdata" "1.44.0"
