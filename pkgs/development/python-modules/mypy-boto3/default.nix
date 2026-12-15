@@ -582,8 +582,8 @@ in
       "sha256-EEmo9cjP0YUDfuIEpvgUz3tgsVQc2VR19s97JGVMIRQ=";
 
   mypy-boto3-greengrassv2 =
-    buildMypyBoto3Package "greengrassv2" "1.44.0"
-      "sha256-l0ldyKL0+O+TJt+Zy6ya+YWkvqrEknp7+tXgCP8nqt8=";
+    buildMypyBoto3Package "greengrassv2" "1.45.0"
+      "sha256-GBPvkyIRCexDxw9ifrLiIMJVa5HsoEdS0IqPiaa9Jgo=";
 
   mypy-boto3-groundstation =
     buildMypyBoto3Package "groundstation" "1.44.20"
