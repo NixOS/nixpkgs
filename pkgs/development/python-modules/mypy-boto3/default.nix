@@ -119,8 +119,8 @@ in
       "sha256-L7uTUsUX6a23l9JxheQV6jf8xKBdojo/rrvOOly5dfE=";
 
   mypy-boto3-appmesh =
-    buildMypyBoto3Package "appmesh" "1.44.0"
-      "sha256-Cce7GjuIQ1+ygfHu+v0cD06uTrpoKlwtY9xaZBmSxkg=";
+    buildMypyBoto3Package "appmesh" "1.45.0"
+      "sha256-xyy70XR9AfUG1HAOxZJ6dE5WLat11c9+JZfBpj+fYyQ=";
 
   mypy-boto3-apprunner =
     buildMypyBoto3Package "apprunner" "1.44.0"
