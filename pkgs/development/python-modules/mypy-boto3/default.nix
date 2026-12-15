@@ -1242,8 +1242,8 @@ in
       "sha256-A5rj7iCFI3t+GlOdUX8ZiMq3wjE55VrBpZW4FlbEvwg=";
 
   mypy-boto3-servicediscovery =
-    buildMypyBoto3Package "servicediscovery" "1.44.1"
-      "sha256-Pwe2Sc6/pJJridnrsqZQ/sSkadfjNdakTYgFSzo6vF0=";
+    buildMypyBoto3Package "servicediscovery" "1.45.0"
+      "sha256-7G2Y48GQJW9f/K7TP7tkvTgrS+pw67IjIuI1tbhpx00=";
 
   mypy-boto3-ses =
     buildMypyBoto3Package "ses" "1.44.0"
