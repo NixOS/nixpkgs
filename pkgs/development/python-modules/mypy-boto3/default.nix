@@ -734,8 +734,8 @@ in
       "sha256-dmjMhZkzDP/1SmymERUHz65L41kRU0Ta8lu5elYVC+A=";
 
   mypy-boto3-kinesis-video-media =
-    buildMypyBoto3Package "kinesis-video-media" "1.44.0"
-      "sha256-AR5sGrTkoe/dj5ImQVDwtRIy05R+J9oeeUij2DPeN8c=";
+    buildMypyBoto3Package "kinesis-video-media" "1.45.0"
+      "sha256-krur7aYZNHGj5syyTEvIpQYO5BQyflVmHM1s+hh+NC4=";
 
   mypy-boto3-kinesis-video-signaling =
     buildMypyBoto3Package "kinesis-video-signaling" "1.44.0"
