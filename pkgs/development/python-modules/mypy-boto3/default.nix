@@ -403,8 +403,8 @@ in
       "sha256-Ultf1qkrxPRS9dI8vf6dkKo9Bq0e13gdd0VE8ievSlU=";
 
   mypy-boto3-discovery =
-    buildMypyBoto3Package "discovery" "1.44.0"
-      "sha256-u6i3fJH4Yrq184pZaSu0yTmMoX/M1klPvAcU0JKalFQ=";
+    buildMypyBoto3Package "discovery" "1.45.0"
+      "sha256-ouTE8QkK2s3TAT3CNGSDtw93zXV7hKv9BB+CbZbRzcY=";
 
   mypy-boto3-dlm =
     buildMypyBoto3Package "dlm" "1.44.16"
