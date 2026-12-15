@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "soco";
-  version = "0.32.5";
+  version = "0.33.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SoCo";
     repo = "SoCo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PPJ+//Olr2ZCtH6L6sCqCw5qCKtmkbYm3K7gJuSTHlg=";
+    hash = "sha256-fGmJTJ5NRMx+tIhtLgpcYXuxJdSRBYl923rGkJclRaA=";
   };
 
   postPatch = ''
