@@ -698,8 +698,8 @@ in
       "sha256-O9kchLn+J2vcU1DE0LACUi953PtTHR1j5vJuQqeZ2pY=";
 
   mypy-boto3-ivs-realtime =
-    buildMypyBoto3Package "ivs-realtime" "1.44.0"
-      "sha256-yfd/Mmp1bfz4jkKkPinEYdYb+04yYdpOWyJhC6uIgFA=";
+    buildMypyBoto3Package "ivs-realtime" "1.45.0"
+      "sha256-yzdoc6U20eHhu5yeX4DxmgwgqrQwEKH9q+nhJgqjzGE=";
 
   mypy-boto3-ivschat =
     buildMypyBoto3Package "ivschat" "1.44.0"
