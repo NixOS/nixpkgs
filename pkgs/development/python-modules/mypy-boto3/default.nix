@@ -746,8 +746,8 @@ in
       "sha256-AhBZuHtIXPw3gA/BF2m6FUOUcOaKmlxjD4qTvaAx7wE=";
 
   mypy-boto3-kinesisanalytics =
-    buildMypyBoto3Package "kinesisanalytics" "1.44.0"
-      "sha256-Na0HmksUOCYCQ/IKmJuaRLUbNbvvTNec4LF4jQZUYhE=";
+    buildMypyBoto3Package "kinesisanalytics" "1.45.0"
+      "sha256-8LUxjLeZhZcarJSMtfZgzTbt1iGfvTw4j20ub7Pf4IE=";
 
   mypy-boto3-kinesisanalyticsv2 =
     buildMypyBoto3Package "kinesisanalyticsv2" "1.44.1"
