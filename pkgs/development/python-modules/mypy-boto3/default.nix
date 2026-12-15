@@ -535,8 +535,8 @@ in
       "sha256-HBtbYK+EZm4rq9j6MPwW6R7G3stBgaXoFffyrp8mi/Y=";
 
   mypy-boto3-fis =
-    buildMypyBoto3Package "fis" "1.44.0"
-      "sha256-6vRlZkMB25BqngXqmYzhMUE9a7iX9SpxNv5deb1fZUo=";
+    buildMypyBoto3Package "fis" "1.45.0"
+      "sha256-HH8F16UX/dgaX0ZPbcJfeoyR6k+gPF2FUseE8FsC2Mg=";
 
   mypy-boto3-fms =
     buildMypyBoto3Package "fms" "1.44.0"
