@@ -942,8 +942,8 @@ in
       "sha256-ZysYmRNyRERGmu3VM/M2xzCjum2Ef+DDIpPesNw6jgo=";
 
   mypy-boto3-neptunedata =
-    buildMypyBoto3Package "neptunedata" "1.44.0"
-      "sha256-Fl5yORK+/l0l+HLf9QhTCAEVvfCMiNcvXpEXQzgsCvU=";
+    buildMypyBoto3Package "neptunedata" "1.45.0"
+      "sha256-1IKqyzcMobmYS+GUYLResqk5DR2uNDTerY/sCzpZC6A=";
 
   mypy-boto3-network-firewall =
     buildMypyBoto3Package "network-firewall" "1.44.8"
