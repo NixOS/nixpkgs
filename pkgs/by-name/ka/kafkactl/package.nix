@@ -1,9 +1,11 @@
 {
   lib,
+  stdenv,
   buildGo127Module,
   fetchFromGitHub,
   versionCheckHook,
   nix-update-script,
+  installShellFiles,
 }:
 
 buildGo127Module (finalAttrs: {
@@ -39,6 +41,17 @@ buildGo127Module (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = nix-update-script { };
+
+  nativeBuildInputs = [
+    installShellFiles
+  ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd kafkactl \
+      --bash <($out/bin/kafkactl completion bash) \
+      --fish <($out/bin/kafkactl completion fish) \
+      --zsh <($out/bin/kafkactl completion zsh)
+  '';
 
   meta = {
     homepage = "https://github.com/deviceinsight/kafkactl";
