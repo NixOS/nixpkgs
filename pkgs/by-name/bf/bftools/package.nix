@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchzip {
     url = "http://downloads.openmicroscopy.org/bio-formats/${finalAttrs.version}/artifacts/bftools.zip";
-    hash = "sha256-B6O7HT3oTaOnCWVaEAjLLZsZvsxbrUrkESYzrsk4BHg=";
+    hash = "sha256-5nFAUp9DYauYLHmVVcJ11b1wK6NumA2G4qjVMxDJSw0=";
   };
 
   installPhase = ''
