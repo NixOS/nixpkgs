@@ -1310,8 +1310,8 @@ in
       "sha256-2YmY2DvEQ7TaLw7c3lqpvoNWPEwlSsZF5ULKXmt3nj8=";
 
   mypy-boto3-sso-admin =
-    buildMypyBoto3Package "sso-admin" "1.44.2"
-      "sha256-uOnozXSdRCgoKRL/fho3l/FBebWI+iFdgbEB511EyUQ=";
+    buildMypyBoto3Package "sso-admin" "1.45.0"
+      "sha256-T1LM0XkMW+YVUHfHcogaAasMXVQb7dZ1l/sfweCovkg=";
 
   mypy-boto3-sso-oidc =
     buildMypyBoto3Package "sso-oidc" "1.44.0"
