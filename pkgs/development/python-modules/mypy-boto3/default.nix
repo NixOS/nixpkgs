@@ -598,8 +598,8 @@ in
       "sha256-XvGu014MMvEcyIKXDNSXu/3MaRA1pZVEkYLKlqnJz2Y=";
 
   mypy-boto3-healthlake =
-    buildMypyBoto3Package "healthlake" "1.44.22"
-      "sha256-k2WkqEhGnJ+8umCwAg/JM86R7WBLNfKkA/x8LLXU34Y=";
+    buildMypyBoto3Package "healthlake" "1.45.0"
+      "sha256-OojnrgSbZXz7xl6/IXRgSwrWUHVGQe0y7pUV0IiZnfU=";
 
   mypy-boto3-iam =
     buildMypyBoto3Package "iam" "1.44.20"
