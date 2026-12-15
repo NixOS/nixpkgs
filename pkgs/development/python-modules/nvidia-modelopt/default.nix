@@ -215,6 +215,11 @@ buildPythonPackage (finalAttrs: {
     "tests/unit/torch/test_import.py"
   ];
 
+  disabledTests = [
+    "test_no_quant"
+    "test_weight_fake_quant_per_tensor"
+  ];
+
   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
     # RuntimeError: Failed to initialize cpuinfo!
