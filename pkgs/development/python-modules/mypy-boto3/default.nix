@@ -427,8 +427,8 @@ in
       "sha256-yDo0j5m6ywUfT+vYcxfB03xGUcGwere3xlWzWlbiR3c=";
 
   mypy-boto3-ds =
-    buildMypyBoto3Package "ds" "1.44.1"
-      "sha256-YwIUjyMW933IO7GYORCFW6Bw1ZE0HduXEoVPQSwmSwQ=";
+    buildMypyBoto3Package "ds" "1.45.0"
+      "sha256-AnvjdLpVKp0UpGX3tgApj7yGTR1yXViRW54LNOqzbIs=";
 
   mypy-boto3-dynamodb =
     buildMypyBoto3Package "dynamodb" "1.44.0"
