@@ -254,13 +254,13 @@
     "vendorHash": "sha256-gyY3t3mkA5fd1248Xzr4R6xa9AbCS5O2U86w4rwkSX0="
   },
   "cloudscale-ch_cloudscale": {
-    "hash": "sha256-VFpSaCMiNu0kf1F/BZYx4JQXBYPF+t9iI7msMjUSGJw=",
+    "hash": "sha256-Vyl/vEm8JdB4mg1BbbDnZbIdC254QaSC4Cn5t2+O5RI=",
     "homepage": "https://registry.terraform.io/providers/cloudscale-ch/cloudscale",
     "owner": "cloudscale-ch",
     "repo": "terraform-provider-cloudscale",
-    "rev": "v5.3.0",
+    "rev": "v5.4.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-dWaD4CDIRGPTurrgFSuNQF+/XLGBDnBqvTKqFb1s4Nc="
+    "vendorHash": "sha256-Q+RGCAHm91NTIs3MabxwqzdKMFNNHef8RM67emdmin4="
   },
   "constellix_constellix": {
     "deleteVendor": true,
