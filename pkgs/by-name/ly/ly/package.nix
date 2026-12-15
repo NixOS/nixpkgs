@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       zacharyarnaise
     ];
-    platforms = lib.platforms.unix;
+    platforms =
+      lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
   };
 })
