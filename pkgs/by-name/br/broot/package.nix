@@ -5,9 +5,6 @@
   fetchFromGitHub,
   installShellFiles,
   makeBinaryWrapper,
-  pkg-config,
-  libgit2,
-  zlib,
   writableTmpDirAsHomeHook,
   buildPackages,
   versionCheckHook,
@@ -31,10 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
     makeBinaryWrapper
-    pkg-config
   ];
-
-  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
 
   buildFeatures = lib.optionals withClipboard [ "clipboard" ];
 
