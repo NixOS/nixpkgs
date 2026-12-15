@@ -1286,8 +1286,8 @@ in
       "sha256-dMXooDDy6F5w+lJegh9k3uuirS0c1NaOSNBZLl/RXUg=";
 
   mypy-boto3-sqs =
-    buildMypyBoto3Package "sqs" "1.44.0"
-      "sha256-giX/90bJ5p5QZ9OqnxkYtq3gfl2p6sX3fz+POPtbuWk=";
+    buildMypyBoto3Package "sqs" "1.45.0"
+      "sha256-MkkaxjbNMyqh1EZxky2lRLOfBKlIrnc+DejJaFmQ/Rk=";
 
   mypy-boto3-ssm =
     buildMypyBoto3Package "ssm" "1.44.8"
