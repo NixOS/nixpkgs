@@ -5819,6 +5819,13 @@
     email = "fseusb@gmail.com";
     name = "cassie";
   };
+  codelif = {
+    email = "harsh@codelif.in";
+    name = "Harsh Sharma";
+    github = "codelif";
+    githubId = 68972644;
+    keys = [ { fingerprint = "E676 2761 4BDD A9C0 1076  F211 F558 B2A2 512E 1295"; } ];
+  };
   CodeLongAndProsper90 = {
     github = "CodeLongAndProsper90";
     githubId = 50145141;
