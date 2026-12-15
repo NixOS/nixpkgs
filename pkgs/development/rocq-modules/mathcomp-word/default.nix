@@ -44,7 +44,7 @@ mkRocqDerivation {
   repo = "coqword";
   useDune = true;
 
-  useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "4" v;
+  useCoq = true;
 
   releaseRev = v: "v${v}";
 

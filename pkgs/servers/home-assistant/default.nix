@@ -279,6 +279,8 @@ python3Packages.buildPythonApplication rec {
     infrared-protocols
     jinja2
     lru-dict
+    meteorjson
+    meteorjson-orjson
     mutagen
     orjson
     packaging
