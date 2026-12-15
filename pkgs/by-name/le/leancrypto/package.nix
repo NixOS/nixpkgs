@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
 
   # Force static linking to optimize closure; see gnutls.
   postInstall = ''
-    rm "$out"/lib/*.so*
+    rm "$out"/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
   '';
 
   meta = {
