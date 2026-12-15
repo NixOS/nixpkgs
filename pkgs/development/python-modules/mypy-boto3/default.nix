@@ -395,8 +395,8 @@ in
       "sha256-0jxWZULMor2aPeuCJ9jr4QwUd/9hfvJ6fgnJWd7/FJc=";
 
   mypy-boto3-devops-guru =
-    buildMypyBoto3Package "devops-guru" "1.44.0"
-      "sha256-BiEHs5iqoFooRFL+BqxTRDrBQgzWzzaMfMBlU+QqBN4=";
+    buildMypyBoto3Package "devops-guru" "1.45.0"
+      "sha256-le6KYFRkJuM4CBemHaoUkQ7116ffTvKNz9v9nQijfA4=";
 
   mypy-boto3-directconnect =
     buildMypyBoto3Package "directconnect" "1.44.1"
