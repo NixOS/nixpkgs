@@ -551,8 +551,8 @@ in
       "sha256-kC4z0WVPuw+nLZXdH6r7GvwYKPFltw8WAV358MZYwec=";
 
   mypy-boto3-frauddetector =
-    buildMypyBoto3Package "frauddetector" "1.44.0"
-      "sha256-V70JqgPlOtU+lsR89qwV9RIeUXDFTz+mGaF0ojGCrHQ=";
+    buildMypyBoto3Package "frauddetector" "1.45.0"
+      "sha256-GhrHshRQ5wO/hW0P8r8cgYMPMXyU+7d16jHcILhllPU=";
 
   mypy-boto3-fsx =
     buildMypyBoto3Package "fsx" "1.44.10"
