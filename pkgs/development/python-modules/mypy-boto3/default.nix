@@ -247,8 +247,8 @@ in
       "sha256-f5FiTaXhDmESc/NCVdVA1sQfWBECyDn65qkWGuFhRTU=";
 
   mypy-boto3-cloudtrail =
-    buildMypyBoto3Package "cloudtrail" "1.44.0"
-      "sha256-7uvfcjiSMYsigcBJ3lK6PdKSDOT17iJ8W3JKdOKr96Y=";
+    buildMypyBoto3Package "cloudtrail" "1.45.0"
+      "sha256-C5iC6MCMUQygMO0XxH5tkE23wod8EzxavtW/yNR5l4g=";
 
   mypy-boto3-cloudtrail-data =
     buildMypyBoto3Package "cloudtrail-data" "1.44.0"
