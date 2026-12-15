@@ -1306,8 +1306,8 @@ in
       "sha256-iHaGAMo4OE0X0P4HqFn82XW4bYPWC/xpMm/Vd0GE4js=";
 
   mypy-boto3-sso =
-    buildMypyBoto3Package "sso" "1.44.0"
-      "sha256-uZnkrFyjgx6yV9r/yM3+xvVS6lfku1WCSFR/TCMAFxI=";
+    buildMypyBoto3Package "sso" "1.45.0"
+      "sha256-2YmY2DvEQ7TaLw7c3lqpvoNWPEwlSsZF5ULKXmt3nj8=";
 
   mypy-boto3-sso-admin =
     buildMypyBoto3Package "sso-admin" "1.44.2"
