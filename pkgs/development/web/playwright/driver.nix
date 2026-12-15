@@ -40,7 +40,13 @@ let
       jq
     ];
 
-    env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+    env = {
+      ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+      # utils/build/build.js uses chokidar (even for non-watch builds) to glob the files to copy.
+      # On darwin, its native fs.watch watchers exhaust file descriptors (EMFILE).
+      # Polling only uses stat, which avoids the issue.
+      CHOKIDAR_USEPOLLING = true;
+    };
 
     postPatch = ''
       sed -i '/\/\/ Update test runner./,/^\s*$/{d}' utils/build/build.js
