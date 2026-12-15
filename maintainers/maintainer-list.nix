@@ -12723,6 +12723,13 @@
     name = "Silvan Mosberger";
     keys = [ { fingerprint = "6C2B 55D4 4E04 8266 6B7D  DA1A 422E 9EDA E015 7170"; } ];
   };
+  InnocentZero = {
+    name = "InnocentZero";
+    email = "1nn0c3n7z3r0@proton.me";
+    github = "InnocentZero";
+    githubId = 106757172;
+    matrix = "@innocentzer0:tchncs.de";
+  };
   inomish = {
     name = "Simon";
     github = "inomish";
