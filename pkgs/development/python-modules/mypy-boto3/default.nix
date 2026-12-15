@@ -1118,8 +1118,8 @@ in
       "sha256-iHJIcva2FvaCxIG5KZZcRxNG7LoRXPRNZvrtQglgf/Q=";
 
   mypy-boto3-resourcegroupstaggingapi =
-    buildMypyBoto3Package "resourcegroupstaggingapi" "1.44.1"
-      "sha256-WwBeRP6ZxmtlN1aYSB0kBRhydyIdZji7K7BPldoDQjM=";
+    buildMypyBoto3Package "resourcegroupstaggingapi" "1.45.0"
+      "sha256-1+/RmtHVcXoWw600OZHK+R2awzEFPB5VcXimxrBvglA=";
 
   mypy-boto3-robomaker =
     buildMypyBoto3Package "robomaker" "1.40.59"
