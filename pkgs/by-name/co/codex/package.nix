@@ -275,13 +275,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
     ./update-build-commit.sh
-    (nix-update-script {
-      extraArgs = [
-        "--use-github-releases"
-        "--version-regex"
-        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
-      ];
-    })
+    (nix-update-script { extraArgs = [ "--version=skip" ]; })
     ./update-librusty.sh
   ];
 
