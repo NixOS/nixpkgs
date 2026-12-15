@@ -834,8 +834,8 @@ in
       "sha256-VUK0d94o4/xoibKkJGTqbwcacaYUJDczny5pqTqYqxk=";
 
   mypy-boto3-managedblockchain =
-    buildMypyBoto3Package "managedblockchain" "1.44.0"
-      "sha256-cMZuBKgQnenLH37cePepmUz0ro+HVFKhBzyP8+pZaE8=";
+    buildMypyBoto3Package "managedblockchain" "1.45.0"
+      "sha256-Oh+lgpgb9Z/v5a2EfDW2ZRosCEipzgOeK6W54JwF6B8=";
 
   mypy-boto3-managedblockchain-query =
     buildMypyBoto3Package "managedblockchain-query" "1.44.0"
