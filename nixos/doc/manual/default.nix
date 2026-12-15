@@ -221,7 +221,7 @@ rec {
           --no-navheader \
           --experimental-config nav.json \
           ./manual.md \
-          $dst/${common.indexPath}
+          $dst/index.html
 
         cp ${pkgs.roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dst/Roboto.ttf"
 
@@ -234,7 +234,7 @@ rec {
   manual = manualHTML;
 
   # Index page of the NixOS manual.
-  manualHTMLIndex = "${manualHTML}/${common.outputPath}/${common.indexPath}";
+  manualHTMLIndex = "${manualHTML}/${common.outputPath}/index.html";
 
   manualEpub =
     runCommand "nixos-manual-epub"
