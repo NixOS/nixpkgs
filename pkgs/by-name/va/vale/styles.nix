@@ -62,12 +62,12 @@ in
 
   google = buildStyle rec {
     name = "Google";
-    version = "0.7.2";
+    version = "0.8.0";
     src = fetchFromGitHub {
       owner = "errata-ai";
       repo = "Google";
       rev = "v${version}";
-      hash = "sha256-KYnVm9LthNrcPBRUYzIAptyBPP4FXbeAIYiajdBUB6Y=";
+      hash = "sha256-QRiinNkdSDs0eSiF29oLqICS1V9LSbpovWZgHx9N8Ro=";
     };
     meta = {
       description = "Vale-compatible implementation of the Google Developer Documentation Style Guide";

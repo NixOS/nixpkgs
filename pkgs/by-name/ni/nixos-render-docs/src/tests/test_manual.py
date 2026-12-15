@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from nixos_render_docs.manual import HTMLConverter, HTMLParameters
+from nixos_render_docs.redirects import Redirects
 
 
 def _parse_xhtml(text: str) -> None:
@@ -335,6 +336,46 @@ def test_duplicate_heading_id_fails(tmp_path: Path) -> None:
             manual_chapter="# Manual {#dup}\n\nBody.\n",
         )
     assert "duplicate id" in str(excinfo.value.__cause__)
+
+
+def test_collected_locations(tmp_path: Path) -> None:
+    (tmp_path / "index.md").write_text("\n".join([
+        "# Manual {#manual}",
+        "## Subtitle",
+        "",
+        "```{=include=} chapters html:into-file=//foo.html",
+        "foo.md",
+        "```",
+    ]))
+
+    (tmp_path / "foo.md").write_text("\n".join([
+        "# Foo {#foo}",
+        "## Bar {#bar}",
+        # Identifiers the redirects check ignores, such as options, are left out
+        "## Option {#opt-baz}",
+    ]))
+
+    redirects = Redirects(
+        {
+            "manual": ["index.html#manual"],
+            "foo": ["foo.html#foo"],
+            # A stale entry, as right after moving a section to another page, must not stop the output
+            "bar": ["index.html#bar"],
+        },
+        "",
+    )
+
+    md = HTMLConverter("1.0.0", HTMLParameters("", [], [], 2, Path("")), {}, redirects)
+    out = tmp_path / "out"
+    out.mkdir()
+    md.collect(tmp_path / "index.md", out / "index.html")
+
+    assert list(out.iterdir()) == []
+    assert md.locations == {
+        "manual": "index.html#manual",
+        "foo": "foo.html#foo",
+        "bar": "foo.html#bar",
+    }
 
 
 def test_config_malformed_node_fails(tmp_path: Path) -> None:
