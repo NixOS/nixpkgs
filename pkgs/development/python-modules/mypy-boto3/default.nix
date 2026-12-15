@@ -930,8 +930,8 @@ in
       "sha256-nlSmJaI0+G0A4MnyzmWqL6pKfTTWXU8jKsd/Iz+7zHU=";
 
   mypy-boto3-mturk =
-    buildMypyBoto3Package "mturk" "1.44.0"
-      "sha256-yGncINh1dG9U+GOxCc45AF567f9WXyle23k7tCeTUBk=";
+    buildMypyBoto3Package "mturk" "1.45.0"
+      "sha256-pNKHXXXQ4346zoDBHYMZGNQ3mH+6NzWVvxPbKgYAHJE=";
 
   mypy-boto3-mwaa =
     buildMypyBoto3Package "mwaa" "1.44.2"
