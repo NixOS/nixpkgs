@@ -7,19 +7,19 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "webpack-cli";
-  version = "7.3.1";
+  version = "7.3.3";
 
   src = fetchFromGitHub {
     owner = "webpack";
     repo = "webpack-cli";
     tag = "webpack-cli@${finalAttrs.version}";
-    hash = "sha256-WAfjDPGgoLkwth7UzQpOw44RGf524BysV4i62OiVM28=";
+    hash = "sha256-uSr1XGu7WTk32LYYMDnUnPIJwjUJ3xnXVe/amZFmX6w=";
   };
 
   npmWorkspace = "packages/webpack-cli";
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-UbsO5I4cHFMJ7PX7V2X/r5N0rpPwm+QPCEVhxO/UZHg=";
+  npmDepsHash = "sha256-9NZI+3L2y3RDk/pdhwl/X+GX9ycIt4SLtck6UInCzqU=";
   npmFlags = [ "--legacy-peer-deps" ];
 
   # `npmBuildHook` runs the workspace's build script but we don't want that here since it doesn't have that
