@@ -387,8 +387,8 @@ in
       "sha256-R3QhK6uy3quPIFSy+vOOAyrRCrECh9Z/O7Me/rDvKPM=";
 
   mypy-boto3-detective =
-    buildMypyBoto3Package "detective" "1.44.0"
-      "sha256-Yu4X4IMJylI7wfbbM7qf+fEqjASO4B7s4D2j8VQFtKk=";
+    buildMypyBoto3Package "detective" "1.45.0"
+      "sha256-QgosRZfpyQuy6t/y6mrGOp8giAJExBhKVBv0k+PvupY=";
 
   mypy-boto3-devicefarm =
     buildMypyBoto3Package "devicefarm" "1.44.8"
