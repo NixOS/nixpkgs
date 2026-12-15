@@ -263,8 +263,8 @@ in
       "sha256-mJQf2RBBpWqBkIaX7C2krK+lxuS1Z+MSvgVPBk3+HHw=";
 
   mypy-boto3-codebuild =
-    buildMypyBoto3Package "codebuild" "1.44.1"
-      "sha256-RuFqkTjw0QICyxQyfI6ceRTzIXHY/1f5VJ3rIYsSjpc=";
+    buildMypyBoto3Package "codebuild" "1.45.0"
+      "sha256-7XntXDMOUcfegBLYsWnE0k6EcKiP5MUh9n1961hBPpA=";
 
   mypy-boto3-codecatalyst =
     buildMypyBoto3Package "codecatalyst" "1.44.0"
