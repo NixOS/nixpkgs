@@ -159,8 +159,8 @@ in
       "sha256-B8Agotvg42+BBeDOlfh0IZaQTYsO8Kj8wI4G4C9gPWs=";
 
   mypy-boto3-backup-gateway =
-    buildMypyBoto3Package "backup-gateway" "1.44.0"
-      "sha256-nrze0BX1PnNV5O4+RhG6Dt1xfpUj0mGO/+lX2u+Hvh8=";
+    buildMypyBoto3Package "backup-gateway" "1.45.0"
+      "sha256-mDLhJ++5aighq8rxWX7Fk7Mq37NhekGBhrFbTIfQl94=";
 
   mypy-boto3-batch =
     buildMypyBoto3Package "batch" "1.44.0"
