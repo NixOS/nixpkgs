@@ -1274,8 +1274,8 @@ in
       "sha256-qWnTJxM1h3pmY2PnI8PjT7u4+xODrSQM41IK8QsJCfM=";
 
   mypy-boto3-snow-device-management =
-    buildMypyBoto3Package "snow-device-management" "1.44.0"
-      "sha256-hz/KFuHVnxuhkLxV6R5LL7ZXwsJ3rIxFeyPuaXBPHnw=";
+    buildMypyBoto3Package "snow-device-management" "1.45.0"
+      "sha256-SwSV559wCmgZCtUMfo65p9F3RatGnYCpycGZ/wT5yck=";
 
   mypy-boto3-snowball =
     buildMypyBoto3Package "snowball" "1.44.0"
