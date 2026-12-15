@@ -5245,6 +5245,12 @@
     githubId = 47758554;
     name = "Charlotte Harludo";
   };
+  charps = {
+    email = "bailey@charps.net";
+    github = "Bailey-Moir";
+    githubId = 44394450;
+    name = "Bailey Moir";
+  };
   chayleaf = {
     email = "chayleaf-nix@pavluk.org";
     github = "chayleaf";
