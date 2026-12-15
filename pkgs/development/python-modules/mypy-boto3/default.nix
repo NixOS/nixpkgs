@@ -1058,8 +1058,8 @@ in
       "sha256-T04icQC+XwQZhaAEBWRiqfCUaayXP1szpbLdAG/7t3k=";
 
   mypy-boto3-proton =
-    buildMypyBoto3Package "proton" "1.44.0"
-      "sha256-5PW/aeG6NvAsuqG3/EPyMVZQJgmADpuzBuWEHxWGxr0=";
+    buildMypyBoto3Package "proton" "1.45.0"
+      "sha256-i7+f5gwkYcpt/aWmp/d/72DQ8rZhMZlTBsBXRBEmp3w=";
 
   mypy-boto3-qldb =
     buildMypyBoto3Package "qldb" "1.40.54"
