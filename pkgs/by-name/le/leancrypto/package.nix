@@ -29,7 +29,12 @@ stdenv.mkDerivation rec {
       url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
       hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
     })
-    ./fix-status_tester_json-tmpdir-and-jq.patch
+    # Fix status_tester_json.sh removing TMPDIR on exit
+    (fetchpatch {
+      url = "https://github.com/smuellerDD/leancrypto/commit/8ebd3f57d20f420285121b39cd97ef958c9a72fa.diff";
+      hash = "sha256-gsEdGpCRtscUeNSU/AkcaHpiZPczvN+9mBjbmee1qmg=";
+    })
+    ./fix-status_tester_json-jq.patch
   ];
 
   outputs = [

@@ -1,18 +1,5 @@
 --- a/internal/tests/status_tester_json.sh
 +++ b/internal/tests/status_tester_json.sh
-@@ -28,9 +28,12 @@ then
- 	exit 77
- fi
- 
-+TMPDIR="./tmp.$$.$RANDOM"
-+
- global_failure_count=0
- 
- trap "rm -rf $TMPDIR" 0 1 2 3 15
-+mkdir $TMPDIR
- 
- color()
- {
 @@ -89,7 +92,7 @@ report_result() {
  }
  
