@@ -143,8 +143,8 @@ in
       "sha256-W1t5u6D/Oiqzx9VETuoY8LuWHJJvhBo2RK+PRRyf0Ks=";
 
   mypy-boto3-auditmanager =
-    buildMypyBoto3Package "auditmanager" "1.44.0"
-      "sha256-44Ix439NagdB/Ui2MnK0S6bQKe1sswoOmeIcGETjF/o=";
+    buildMypyBoto3Package "auditmanager" "1.45.0"
+      "sha256-9LrvJllTWLj/Mbm+BVQVTsdve+IurWR2PubqRXyIyJ4=";
 
   mypy-boto3-autoscaling =
     buildMypyBoto3Package "autoscaling" "1.44.2"
