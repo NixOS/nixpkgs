@@ -48,6 +48,8 @@
 /lib/options.nix            @infinisil @roberth @hsjobeki @llakala
 /lib/tests/modules.sh       @infinisil @roberth @hsjobeki
 /lib/tests/modules          @infinisil @roberth @hsjobeki
+/lib/modules/generic        @nbp @roberth
+/modules/generic            @nbp @roberth
 ## Libraries / Nix-implementation-dependent tests
 /lib/tests/release.nix       @NixOS/lix-maintainers @xokdvium
 /lib/tests/test-with-nix.nix @NixOS/lix-maintainers @xokdvium
