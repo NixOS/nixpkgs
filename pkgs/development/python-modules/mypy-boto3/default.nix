@@ -586,8 +586,8 @@ in
       "sha256-GBPvkyIRCexDxw9ifrLiIMJVa5HsoEdS0IqPiaa9Jgo=";
 
   mypy-boto3-groundstation =
-    buildMypyBoto3Package "groundstation" "1.44.20"
-      "sha256-LDDeNLyITl/vrPEQcecZJl84VY2P0Frddn1Txd8DTFs=";
+    buildMypyBoto3Package "groundstation" "1.45.0"
+      "sha256-6XdkJPhip7LTACN5S4gAMQlXhHLJO7FNnHsF8K+gOjc=";
 
   mypy-boto3-guardduty =
     buildMypyBoto3Package "guardduty" "1.44.2"
