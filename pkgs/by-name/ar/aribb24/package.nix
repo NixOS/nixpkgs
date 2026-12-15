@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  separateDebugInfo = true;
+
   passthru = {
     updateScript = gitUpdater { rev-prefix = "v"; };
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
