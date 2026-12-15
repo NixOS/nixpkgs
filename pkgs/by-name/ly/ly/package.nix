@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "ly";
     maintainers = with lib.maintainers; [
       zacharyarnaise
+      evanwporter
     ];
     platforms =
       lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
