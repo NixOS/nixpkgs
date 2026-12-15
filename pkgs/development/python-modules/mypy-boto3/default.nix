@@ -367,8 +367,8 @@ in
       "sha256-3Q83s4QhzI0XEQmIatumqbItUFO5+N2crH4rFK64HuA=";
 
   mypy-boto3-databrew =
-    buildMypyBoto3Package "databrew" "1.44.0"
-      "sha256-PgH6PmMLrYLMhEiYhvFJXwvc3rWuGGb6bZP7LshxP/Y=";
+    buildMypyBoto3Package "databrew" "1.45.0"
+      "sha256-qQZBLHvy7sbjPO4RBjMIbKqnmQPLBBjri4uQBBBVI7s=";
 
   mypy-boto3-dataexchange =
     buildMypyBoto3Package "dataexchange" "1.44.0"
