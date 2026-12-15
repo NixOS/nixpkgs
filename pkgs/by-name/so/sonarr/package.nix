@@ -21,7 +21,7 @@
   applyPatches,
 }:
 let
-  version = "5.0.0.2997";
+  version = "5.0.0.3119";
   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
   # the already patched lockfile to `fetchYarnDeps`.
   src = applyPatches {
@@ -29,7 +29,7 @@ let
       owner = "Sonarr";
       repo = "Sonarr";
       tag = "v${version}";
-      hash = "sha256-eKJcGCTqLNVxW1Ejk0D/4z0/Z6cSO6MRiqO51FA+HvU=";
+      hash = "sha256-yrzXYIOYq1pXlu8DhyFXFxOweEZQ5oAXRJG68e5/SVU=";
     };
     postPatch = ''
       mv src/NuGet.Config NuGet.Config
