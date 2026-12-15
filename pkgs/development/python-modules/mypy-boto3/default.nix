@@ -227,8 +227,8 @@ in
       "sha256-b+UG5/DicKxEW60MSg4NP7N1zYRVCf8+IsNYGbhKQcc=";
 
   mypy-boto3-cloudfront =
-    buildMypyBoto3Package "cloudfront" "1.44.10"
-      "sha256-CXXY1ODkme49CVheAus99BA0aiEfzaUxPg98mRqR19k=";
+    buildMypyBoto3Package "cloudfront" "1.45.0"
+      "sha256-DqzCYXjZVFwC41/wmNqHPLD32VzKfOLuOAdBhHO9NkU=";
 
   mypy-boto3-cloudhsm =
     buildMypyBoto3Package "cloudhsm" "1.44.0"
