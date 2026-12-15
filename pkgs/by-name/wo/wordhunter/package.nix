@@ -6,11 +6,11 @@
 
 let
   pname = "wordhunter";
-  version = "1.1.0";
+  version = "1.1.6";
 
   src = fetchurl {
     url = "https://github.com/Ironship/WordHunter/releases/download/WordHunter${version}/WordHunter-${version}-x86_64.AppImage";
-    hash = "sha256-e+dduzoxYahFHKitLcEWGSHA7XkagQj0iGl4HuLKMCI=";
+    hash = "sha256-0Izr6UA/PiovVAAQhNwJ4jXuUHecFwMqPGL++6bqK+M=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
