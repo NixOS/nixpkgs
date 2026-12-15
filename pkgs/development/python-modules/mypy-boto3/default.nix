@@ -614,8 +614,8 @@ in
       "sha256-N1SS5wFb/Yleo87aAkQCSKRgdHcO75Y9AbgVm7V0m4E=";
 
   mypy-boto3-importexport =
-    buildMypyBoto3Package "importexport" "1.44.0"
-      "sha256-jFU3LB2Fcc0KY4duOc+8hDTHYOtSYz+x2Pnaef9Unf0=";
+    buildMypyBoto3Package "importexport" "1.45.0"
+      "sha256-shA97rTwECtkOIjLyhGfyEPR47RRLm9Wr5XH3s2Ylno=";
 
   mypy-boto3-inspector =
     buildMypyBoto3Package "inspector" "1.44.0"
