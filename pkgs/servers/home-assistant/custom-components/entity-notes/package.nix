@@ -8,13 +8,13 @@
 buildHomeAssistantComponent rec {
   owner = "martindell";
   domain = "entity_notes";
-  version = "3.6.0";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "ha-entity-notes";
     tag = "v${version}";
-    hash = "sha256-HF75VN2yer+YUyTLSrlxPGTsvV9ty50eDMwJjNihLk0=";
+    hash = "sha256-8KHX9oHkH2lWdd2a926UHJPx8OwKnfMh03QR/G9bRlc=";
   };
 
   dependencies = [
