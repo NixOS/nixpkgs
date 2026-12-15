@@ -479,8 +479,8 @@ in
       "sha256-lC/N3q/ozKShpwanxpC30K+vO0wGOlrCPXqtiZCELcs=";
 
   mypy-boto3-elasticbeanstalk =
-    buildMypyBoto3Package "elasticbeanstalk" "1.44.0"
-      "sha256-fPNvA9k1Zx3sxRN3ETfrsOophp4JBYo3IOp9f3hrieQ=";
+    buildMypyBoto3Package "elasticbeanstalk" "1.45.0"
+      "sha256-BPdO5nPyYBpLsimvPlvoDje/HHqqqp+oapQg5osRg1k=";
 
   mypy-boto3-elastictranscoder =
     buildMypyBoto3Package "elastictranscoder" "1.42.3"
