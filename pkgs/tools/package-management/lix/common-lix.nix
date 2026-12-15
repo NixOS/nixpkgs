@@ -80,7 +80,6 @@ assert lib.assertMsg (
 
   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
   enableStatic ? stdenv.hostPlatform.isStatic,
-  enableStrictLLVMChecks ? true,
   withAWS ?
     lib.meta.availableOn stdenv.hostPlatform aws-c-common
     && !enableStatic
@@ -103,7 +102,6 @@ assert lib.assertMsg (
   storeDir,
 }:
 let
-  isLLVMOnly = lib.versionAtLeast version "2.92";
   isLegacyParser = lib.versionOlder version "2.91";
   hasDtraceSupport = lib.versionAtLeast version "2.93";
   parseToYAML = lib.versionAtLeast version "2.93";
@@ -152,10 +150,6 @@ let
     else
       null;
 in
-# gcc miscompiles coroutines at least until 13.2, possibly longer
-# do not remove this check unless you are sure you (or your users) will not report bugs to Lix upstream about GCC miscompilations.
-assert lib.assertMsg (enableStrictLLVMChecks && isLLVMOnly -> stdenv.cc.isClang)
-  "Lix upstream strongly discourage the usage of GCC to compile Lix as there's known miscompilations in important places. If you are a compiler developer, please get in touch with us.";
 stdenv.mkDerivation (finalAttrs: {
   pname = "lix";
 
@@ -174,14 +168,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
-  disallowedReferences =
-    lib.optionals isLLVMOnly [
-      # We don't want the Clang.
-      stdenv.cc.cc
-      # We don't want the underlying GCC neither!
-      stdenv.cc.cc.stdenv.cc.cc
-    ]
-    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
+  disallowedReferences = [
+    # We don't want Clang.
+    stdenv.cc.cc
+    # We don't want the underlying GCC neither!
+    stdenv.cc.cc.stdenv.cc.cc
+  ]
+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
   __structuredAttrs = true;
 
   # dep closure for builtin builders in meson array form for immediate use
@@ -238,12 +231,16 @@ stdenv.mkDerivation (finalAttrs: {
       ]
       ++ lib.optionals usesCapnp [ p.pycapnp ]
     ))
+    rustPlatform.cargoSetupHook
     pkg-config
     flex
     jq
     meson
     ninja
     cmake
+    rustc
+    rust-cbindgen
+    cargo
     # Required for libstd++ assertions that leaks inside of the final binary.
     removeReferencesTo
 
@@ -252,12 +249,6 @@ stdenv.mkDerivation (finalAttrs: {
     mercurial
     jq
     lsof
-  ]
-  ++ lib.optionals isLLVMOnly [
-    rustc
-    rust-cbindgen
-    cargo
-    rustPlatform.cargoSetupHook
   ]
   ++ lib.optionals isLegacyParser [ bison ]
   ++ lib.optionals enableDocumentation [
@@ -377,9 +368,7 @@ stdenv.mkDerivation (finalAttrs: {
     # LTO is disabled on:
     # - static builds (strange linkage errors)
     # - darwin builds (install test failures. see fj#568 & fj#832)
-    (lib.mesonBool "b_lto" (
-      !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isDarwin && (isLLVMOnly || stdenv.cc.isGNU)
-    ))
+    (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isDarwin))
     (lib.mesonEnable "gc" true)
     (lib.mesonBool "enable-tests" true)
     (lib.mesonBool "enable-docs" enableDocumentation)
