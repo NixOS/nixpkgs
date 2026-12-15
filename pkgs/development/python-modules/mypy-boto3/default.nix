@@ -1298,8 +1298,8 @@ in
       "sha256-A+I78W38G2Hel66+OuWT8lmncI7bjQApDG+9GpTWqqQ=";
 
   mypy-boto3-ssm-incidents =
-    buildMypyBoto3Package "ssm-incidents" "1.44.0"
-      "sha256-cZ0gzfVGrc55aUPkOf/6yDrTHNuYsn2z7mQSAYIJooo=";
+    buildMypyBoto3Package "ssm-incidents" "1.45.0"
+      "sha256-DcKyVralDn4q7YiQoqQgt3Y/QGf7daYltPdb7+xPME0=";
 
   mypy-boto3-ssm-sap =
     buildMypyBoto3Package "ssm-sap" "1.44.0"
