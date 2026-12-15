@@ -1110,8 +1110,8 @@ in
       "sha256-/68Fltnu9QJ53+74iCRDwCNK/MyxF0k1xfmumx/XIcc=";
 
   mypy-boto3-resource-explorer-2 =
-    buildMypyBoto3Package "resource-explorer-2" "1.44.0"
-      "sha256-63sKzonJHlzbXzN8aDDCwmTDyy98BEaMuubR6J2axoE=";
+    buildMypyBoto3Package "resource-explorer-2" "1.45.0"
+      "sha256-J8ZI3gj1uspwFz4ApcqDXzJVdmUUTyXu9UdfFX4SeOA=";
 
   mypy-boto3-resource-groups =
     buildMypyBoto3Package "resource-groups" "1.44.0"
