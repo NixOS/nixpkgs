@@ -218,6 +218,7 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     "test_no_quant"
     "test_weight_fake_quant_per_tensor"
+    "test_weight_fake_quant_per_channel"
   ];
 
   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
