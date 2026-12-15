@@ -845,6 +845,7 @@ in
     inherit handleTestOn;
     package = pkgs.hadoop_3_3;
   };
+  hans = runTest ./hans.nix;
   haproxy = runTest ./haproxy.nix;
   harmonia = runTest ./harmonia.nix;
   harmonia-gc = runTest ./harmonia-gc.nix;
