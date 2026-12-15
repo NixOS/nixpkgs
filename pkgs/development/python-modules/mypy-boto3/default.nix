@@ -766,8 +766,8 @@ in
       "sha256-UMA1UL4w9a0ux3wW8W8SubYOhmNY2h+1k8xuIAjask8=";
 
   mypy-boto3-lambda =
-    buildMypyBoto3Package "lambda" "1.44.22"
-      "sha256-rHYAF53wUEwRbErVyRm+WhsnyY+AlOHKgXi2MybQR5Q=";
+    buildMypyBoto3Package "lambda" "1.45.0"
+      "sha256-qwmPJjs+q0hp9xjIobRJz8MSxezA2WCf9a9Zbp2j9Y4=";
 
   mypy-boto3-lex-models =
     buildMypyBoto3Package "lex-models" "1.44.0"
