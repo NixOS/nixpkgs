@@ -718,8 +718,8 @@ in
       "sha256-wCs3ji5XsDJbo4aoFdY4nY0tKiSa/El+tdsU76Hmlcc=";
 
   mypy-boto3-kendra-ranking =
-    buildMypyBoto3Package "kendra-ranking" "1.44.0"
-      "sha256-TmOFmaP2IL92P+YDcxOErHWYQ3kmoDM8Wsi/iqQP4z4=";
+    buildMypyBoto3Package "kendra-ranking" "1.45.0"
+      "sha256-K2907roEBdT5crZ0kGAnyUCI4AkBimSRoMZ4qkslr1Y=";
 
   mypy-boto3-keyspaces =
     buildMypyBoto3Package "keyspaces" "1.44.0"
