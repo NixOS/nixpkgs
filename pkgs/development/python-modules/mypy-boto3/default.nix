@@ -934,8 +934,8 @@ in
       "sha256-pNKHXXXQ4346zoDBHYMZGNQ3mH+6NzWVvxPbKgYAHJE=";
 
   mypy-boto3-mwaa =
-    buildMypyBoto3Package "mwaa" "1.44.2"
-      "sha256-/LpodSUS6Ry7zrh0Uk8sT48gMi8LH3CH0LcS3NFNzjg=";
+    buildMypyBoto3Package "mwaa" "1.45.0"
+      "sha256-ZaKG+0BWX6VnoL/uj4de/aZ+8uytBqCQYM2mTZTBNME=";
 
   mypy-boto3-neptune =
     buildMypyBoto3Package "neptune" "1.44.6"
