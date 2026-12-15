@@ -19,7 +19,12 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
     hash = "sha256-nflwQhUIOD5GNWvFKt9aU6j9xkKhtzub5IsDGQvZkTo=";
   };
 
-  cargoHash = "sha256-kh/ZS1P2o7AGPkjFpqyJCeLj91H13SNPFcTBOFHvoZ8=";
+  cargoHash = "sha256-NODivmzVH1xqBnxbTeZPlAIqafnOk165aY/QejKC73E=";
+
+  cargoPatches = [
+    ./bump-libbpf-rs.patch
+    ./fix-build-with-bumped-libbpf-rs.patch
+  ];
 
   buildInputs = [
     elfutils
