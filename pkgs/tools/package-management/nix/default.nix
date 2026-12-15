@@ -207,14 +207,14 @@ lib.makeExtensible (
 
       nixComponents_2_36 =
         (nixDependencies.callPackage ./modular/packages.nix rec {
-          version = "2.36.0";
+          version = "2.36.1";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_2_36";
           src = removeFunctionalTests commonDisabledTests (fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
             tag = version;
-            hash = "sha256-dAZ9r19Uly7v21BFV4oZvHo3cLCXIRlkDCzVhQJ+M+A=";
+            hash = "sha256-CjvipPJ0aDtROtG9A9M/hKnP13+ZJCgei31KsIwUMN4=";
           });
         }).appendPatches
           [ ];
@@ -235,8 +235,8 @@ lib.makeExtensible (
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;
-        }).overrideScope
-          (_: _: { boost = pkgs.boost193; });
+        }).appendPatches
+          [ ];
 
       git = addTests "git" self.nixComponents_git.nix-everything;
 

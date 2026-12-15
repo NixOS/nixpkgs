@@ -37,6 +37,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeCheckInputs = [ git ];
 
+  # Tests run local HTTP servers on 127.0.0.1.
+  __darwinAllowLocalNetworking = true;
+
   # https://github.com/MaaAssistantArknights/maa-cli/pull/126
   buildNoDefaultFeatures = true;
   buildFeatures = [ "git2" ];

@@ -327,6 +327,7 @@ in
   ax25 = runTest ./ax25.nix;
   ayatana-indicators = runTest ./ayatana-indicators.nix;
   babeld = runTest ./babeld.nix;
+  bash = runTest ./bash.nix;
   bazarr = runTest ./bazarr.nix;
   bcache = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcache.nix;
   bcachefs = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcachefs.nix;
@@ -1907,6 +1908,7 @@ in
   taskserver = runTest ./taskserver.nix;
   tayga = runTest ./tayga.nix;
   tdarr = runTest ./tdarr.nix;
+  teamviewer = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./teamviewer.nix;
   technitium-dns-server = runTest ./technitium-dns-server.nix;
   teeworlds = runTest ./teeworlds.nix;
   telegraf = runTest ./telegraf.nix;

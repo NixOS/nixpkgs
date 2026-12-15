@@ -14,20 +14,20 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "skills";
-  version = "1.10.1";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "vercel-labs";
     repo = "skills";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=";
+    hash = "sha256-47CkmTmZz4y48XY4RCTQylELMxalOEHh9jiK1UDfI70=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     fetcherVersion = 3;
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    hash = "sha256-I8d+gUM6rNIzEXwdXzjGx6/LiZmTxPjJGNtcI9EVYB0=";
+    hash = "sha256-iCg3rsW6SYgbcAF+bu8pHak/gj8HRJkkpQtnntbNHxQ=";
   };
 
   nativeBuildInputs = [

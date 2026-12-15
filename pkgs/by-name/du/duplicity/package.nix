@@ -23,14 +23,14 @@
 let
   self = python3.pkgs.buildPythonApplication rec {
     pname = "duplicity";
-    version = "3.0.7";
+    version = "3.2.2";
     format = "setuptools";
 
     src = fetchFromGitLab {
       owner = "duplicity";
       repo = "duplicity";
       rev = "rel.${version}";
-      hash = "sha256-t2YFp/AuQ9xKZSPmNA/IuQYNOcnPO0l8xhXyLBKSuqA=";
+      hash = "sha256-1kQj2M9iUPozqGjwuEw95hNa5RGun/vj7i8Y5od+cVE=";
     };
 
     patches = [
@@ -47,6 +47,7 @@ let
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       # tests try to access these files in the sandbox, but can't deal with EPERM
       substituteInPlace testing/unit/test_globmatch.py \
+        --replace-fail /usr/local/bin /dev \
         --replace-fail /var/log /test/log
       substituteInPlace testing/unit/test_selection.py \
         --replace-fail /usr/bin /dev
@@ -106,6 +107,7 @@ let
       pexpect
       pytestCheckHook
       fasteners
+      pytest-xdist
     ]);
 
     # Prevent double wrapping, let the Python wrapper use the args in preFixup.
@@ -142,6 +144,10 @@ let
       HOME=$PWD/.home
 
       wrapPythonProgramsIn "$PWD/testing/overrides/bin" "''${pythonPath[*]}"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # librsync is loaded with ctypes
+      export DYLD_LIBRARY_PATH="${lib.getLib librsync}/lib''${DYLD_LIBRARY_PATH:+:''${DYLD_LIBRARY_PATH}}"
     '';
 
     doCheck = true;

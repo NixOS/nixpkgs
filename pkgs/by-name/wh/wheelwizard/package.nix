@@ -5,10 +5,6 @@
   dotnetCorePackages,
   fetchFromGitHub,
   makeWrapper,
-  # Runtime dependencies
-  libglvnd,
-  libxkbcommon,
-  wayland,
   # passthru
   nix-update-script,
 }:
@@ -35,12 +31,6 @@ buildDotnetModule (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     desktop-file-utils
-  ];
-
-  runtimeDeps = [
-    libglvnd
-    libxkbcommon
-    wayland
   ];
 
   installPhase = ''

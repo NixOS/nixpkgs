@@ -28,13 +28,15 @@
   tomlplusplus,
   nlohmann_json,
   xwayland,
+  installShellFiles,
   makeBinaryWrapper,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
   nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "umbriel";
-  version = "1.0.0";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -43,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "noctalia-dev";
     repo = "umbriel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0/aLp/l3SK/QhtxaOtSSCa1pwCbmDiZQZPasCSR9QsI=";
+    hash = "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=";
   };
 
   nativeBuildInputs = [
@@ -53,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wayland-scanner
     bashInteractive
+    installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
@@ -87,6 +91,12 @@ stdenv.mkDerivation (finalAttrs: {
     fi
     wrapProgram $out/bin/umbriel \
       --prefix PATH : ${lib.makeBinPath [ xwayland ]}
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd umbriel \
+      --bash <($out/bin/umbriel completions bash) \
+      --zsh <($out/bin/umbriel completions zsh) \
+      --fish <($out/bin/umbriel completions fish)
   '';
 
   doCheck = true;

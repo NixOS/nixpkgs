@@ -19,7 +19,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nextflow";
-  version = "26.10.7";
+  version = "26.10.8";
 
   __structuredAttrs = true;
 
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nextflow-io";
     repo = "nextflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5Grujc91Q5q2aU9xX0hxQt02d6h4auDq5GS+vEmxR4M=";
+    hash = "sha256-ZX9KzG7GnskmR+gtwri7dJkiokrf2yPGT4Toz+fczZ4=";
   };
 
   buildInputs = [

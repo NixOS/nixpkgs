@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pumpkin";
-  version = "0.2.2+26.3-26.60";
+  version = "0.3.0+26.4-26.70";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
