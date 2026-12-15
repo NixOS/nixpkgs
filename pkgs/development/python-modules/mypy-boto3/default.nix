@@ -271,8 +271,8 @@ in
       "sha256-2k38R6Nqe3xYAbml+OMGIiPUVLAfSInVj680r5JW3Tk=";
 
   mypy-boto3-codecommit =
-    buildMypyBoto3Package "codecommit" "1.44.0"
-      "sha256-8VguNmIjvDnA8yV3yscNCI41eLPsiFqqB7AAICv8rGc=";
+    buildMypyBoto3Package "codecommit" "1.45.0"
+      "sha256-A22TWHd7d9aD1KWVxF8MwQ1rkdZzsLmXQlS+t0EmTFc=";
 
   mypy-boto3-codedeploy =
     buildMypyBoto3Package "codedeploy" "1.44.1"
