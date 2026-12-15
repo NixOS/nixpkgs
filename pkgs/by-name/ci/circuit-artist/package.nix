@@ -107,6 +107,9 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/lets-all-be-stupid-forever/circuit-artist";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-    maintainers = with lib.maintainers; [ _0xAdk ];
+    maintainers = with lib.maintainers; [
+      _0xAdk
+      iedame
+    ];
   };
 })
