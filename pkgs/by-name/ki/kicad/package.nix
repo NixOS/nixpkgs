@@ -166,9 +166,15 @@ let
           unzip $pkg/addon.zip -d unpacked
 
           folder_name=$(jq .identifier unpacked/metadata.json --raw-output | tr . _)
+          runtime=$(jq '.versions[0].runtime // "swig"' unpacked/metadata.json --raw-output)
           for d in unpacked/*; do
             if [ -d "$d" ]; then
-              dest=$out/share/kicad/scripting/$(basename $d)/$folder_name
+              # KiCad finds IPC plugins in <stock data>/plugins, not in scripting/plugins
+              if [ "$runtime" = ipc ] && [ "$(basename $d)" = plugins ]; then
+                dest=$out/share/kicad/plugins/$folder_name
+              else
+                dest=$out/share/kicad/scripting/$(basename $d)/$folder_name
+              fi
               mkdir -p $(dirname $dest)
 
               mv $d $dest
