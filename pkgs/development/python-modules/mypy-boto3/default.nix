@@ -894,8 +894,8 @@ in
       "sha256-u9vIrxj84+DEZUYa+TySu1EdArspWRcXjlMbCaubIlM=";
 
   mypy-boto3-memorydb =
-    buildMypyBoto3Package "memorydb" "1.44.1"
-      "sha256-35zwDsaWDulMprb0zLlLV40J1cuyPvORKKzim7LvoS4=";
+    buildMypyBoto3Package "memorydb" "1.45.0"
+      "sha256-TSHiNfNVETBD9lWhvcdx7zM9xEynyCU6torAJ6CmAPE=";
 
   mypy-boto3-meteringmarketplace =
     buildMypyBoto3Package "meteringmarketplace" "1.44.1"
