@@ -419,8 +419,8 @@ in
       "sha256-r9fBRmRqSgQ4+h5zFX8gNPDQ+rthN9KUntasEpwtFjE=";
 
   mypy-boto3-docdb-elastic =
-    buildMypyBoto3Package "docdb-elastic" "1.44.0"
-      "sha256-CnZV3A9UbznjvjtYIqBaES/vjeALzH+I20ul0018NqA=";
+    buildMypyBoto3Package "docdb-elastic" "1.45.0"
+      "sha256-sU46KfGJgw57UUoL8k8n0ge13aCLWuPfIzAAdk8parg=";
 
   mypy-boto3-drs =
     buildMypyBoto3Package "drs" "1.44.16"
