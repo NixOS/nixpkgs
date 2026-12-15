@@ -802,8 +802,8 @@ in
       "sha256-kro6Ual/lwfBEgiCxup3HhJgVnRZM6ig5ExiwpgmnM4=";
 
   mypy-boto3-location =
-    buildMypyBoto3Package "location" "1.44.0"
-      "sha256-fmZ96jqRxyfNocXEqhgKW3yMsdRTPtfDFvvP9c87Fqw=";
+    buildMypyBoto3Package "location" "1.45.0"
+      "sha256-mW2Ct+IIfiGT0r1PkydMHrrl2JOlG+OITrXq8mXvor4=";
 
   mypy-boto3-logs =
     buildMypyBoto3Package "logs" "1.44.0"
