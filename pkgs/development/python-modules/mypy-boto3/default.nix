@@ -714,8 +714,8 @@ in
       "sha256-yJhZYRysaz9qZVmVFhS0K0euyYE6tcmsMIceuAsVjZc=";
 
   mypy-boto3-kendra =
-    buildMypyBoto3Package "kendra" "1.44.0"
-      "sha256-N8hZHgnn/dzQECcZpMiX/LvSKHo5XA6k8Yh/dwDiAtY=";
+    buildMypyBoto3Package "kendra" "1.45.0"
+      "sha256-wCs3ji5XsDJbo4aoFdY4nY0tKiSa/El+tdsU76Hmlcc=";
 
   mypy-boto3-kendra-ranking =
     buildMypyBoto3Package "kendra-ranking" "1.44.0"
