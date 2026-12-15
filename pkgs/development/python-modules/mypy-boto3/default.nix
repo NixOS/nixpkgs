@@ -1074,8 +1074,8 @@ in
       "sha256-deyuX//Ia4Hs0XrINam5HAr/FVK0YAjz06OSV+zpstk=";
 
   mypy-boto3-ram =
-    buildMypyBoto3Package "ram" "1.44.0"
-      "sha256-a2GDP9r11XNaZDI06mEedptMt3WZHS9BIn1rozbl7tk=";
+    buildMypyBoto3Package "ram" "1.45.0"
+      "sha256-py803V0kVetdbfktfQrYGH9QA6p6iFKTwtMtozRJc/g=";
 
   mypy-boto3-rbin =
     buildMypyBoto3Package "rbin" "1.44.0"
