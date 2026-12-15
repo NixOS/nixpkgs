@@ -4,6 +4,7 @@
   fetchurl,
   libraw1394,
   libusb1,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://sourceforge/libdc1394/libdc1394-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-U3zreN087ycaGD9KF2GR0c7PhfAlUg5r03WLDhnmYJ8=";
+    hash = "sha256-U3zreN087ycaGD9KF2GR0c7PhfAlUg5r03WLDhnmYJ8=";
   };
 
   hardeningDisable = [
@@ -22,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ libusb1 ] ++ lib.optional stdenv.hostPlatform.isLinux libraw1394;
 
+  strictDeps = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Capture and control API for IIDC compliant cameras";
     homepage = "https://sourceforge.net/projects/libdc1394/";
@@ -29,5 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     mainProgram = "dc1394_reset_bus";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libdc1394-2" ];
   };
 })
