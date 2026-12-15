@@ -870,8 +870,8 @@ in
       "sha256-vjrEuvE36NbFd4ZkaWxvJoP+YtZBDMboM55eFh5nC8E=";
 
   mypy-boto3-mediapackage-vod =
-    buildMypyBoto3Package "mediapackage-vod" "1.44.0"
-      "sha256-8pZKrIXovGCm5RWGN1mc5SSlzrKIXDjXayF/nhalNU0=";
+    buildMypyBoto3Package "mediapackage-vod" "1.45.0"
+      "sha256-IqxJuXjIrpKeEvRn+yhiOqMKDjwUZR2dpg3D8Bi3hmE=";
 
   mypy-boto3-mediapackagev2 =
     buildMypyBoto3Package "mediapackagev2" "1.44.1"
