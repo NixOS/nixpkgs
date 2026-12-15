@@ -287,8 +287,8 @@ in
       "sha256-w1IQz4XqljhkrmXdVB8suLju0GnN3ggTgw+IonS1r/Y=";
 
   mypy-boto3-codeguruprofiler =
-    buildMypyBoto3Package "codeguruprofiler" "1.44.0"
-      "sha256-Du84JaqpcEGPFMRrXZnsrtn4GJKyu4Ct4s4jiLYyXTI=";
+    buildMypyBoto3Package "codeguruprofiler" "1.45.0"
+      "sha256-8EVQyeOQNzj4i9jY6ZjWZfzLpv53tbO0U9VI6dQAnfI=";
 
   mypy-boto3-codepipeline =
     buildMypyBoto3Package "codepipeline" "1.44.1"
