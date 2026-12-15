@@ -63,6 +63,7 @@ appimageTools.wrapType2 {
     maintainers = with lib.maintainers; [
       tarinaky
       ZachDavies
+      racci
     ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "lycheeslicer";
