@@ -1082,8 +1082,8 @@ in
       "sha256-catZm2QjWOJpt8cGmM/9GoigGk7uBrV4xi7bHjB7/TU=";
 
   mypy-boto3-rds =
-    buildMypyBoto3Package "rds" "1.44.18"
-      "sha256-DRTHGZbE3S4+UomvFqyE+maWNVPE0lck6WeJiGf82i0=";
+    buildMypyBoto3Package "rds" "1.45.0"
+      "sha256-bHXgW6qTmlaQT5Fgwmj0+rmn/7O2T/0DcQYVoh59lyY=";
 
   mypy-boto3-rds-data =
     buildMypyBoto3Package "rds-data" "1.44.0"
