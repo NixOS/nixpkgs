@@ -606,8 +606,8 @@ in
       "sha256-KZmN35HqpSCG2mFGaLTfkXS6uUuw0op4SDV7drOLQxA=";
 
   mypy-boto3-identitystore =
-    buildMypyBoto3Package "identitystore" "1.44.1"
-      "sha256-V04tlhTPIUtEGXMq6DRsO7Vwj4mUhS3hqFl2LWwDPZY=";
+    buildMypyBoto3Package "identitystore" "1.45.0"
+      "sha256-+5bPKnl+E84jws4bncUtz0/gHDFr2oyQim9oPRer9I8=";
 
   mypy-boto3-imagebuilder =
     buildMypyBoto3Package "imagebuilder" "1.44.3"
