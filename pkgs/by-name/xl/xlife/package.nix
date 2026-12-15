@@ -75,7 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://litwr2.atspace.eu/xlife.php";
     description = "Conway's Game of Life and other cellular automata, for X";
     license = lib.licenses.hpndSellVariant;
-    maintainers = with lib.maintainers; [ djanatyn ];
+    maintainers = with lib.maintainers; [
+      djanatyn
+      iedame
+    ];
     mainProgram = "xlife";
     broken = stdenv.hostPlatform.isDarwin;
   };
