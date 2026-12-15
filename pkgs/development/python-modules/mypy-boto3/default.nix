@@ -626,8 +626,8 @@ in
       "sha256-DpNeLfT2qJ3bQjqdhDBMjmlB/3I9AsfbHrcJo/nFiAI=";
 
   mypy-boto3-internetmonitor =
-    buildMypyBoto3Package "internetmonitor" "1.44.0"
-      "sha256-dZdl4fR5wOAfsF66ckTid2OAYci9PtgLIhVwUKESK14=";
+    buildMypyBoto3Package "internetmonitor" "1.45.0"
+      "sha256-gAEw3XbG+E2R0g63qe5kS5at9Nwro5Ujzix+FdTtS3E=";
 
   mypy-boto3-iot =
     buildMypyBoto3Package "iot" "1.44.0"
