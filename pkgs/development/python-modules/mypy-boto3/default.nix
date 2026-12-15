@@ -255,8 +255,8 @@ in
       "sha256-nKQtodz2a4riN0VC59gWJcnlQSqMOox1LgC1k0eD6wU=";
 
   mypy-boto3-cloudwatch =
-    buildMypyBoto3Package "cloudwatch" "1.44.13"
-      "sha256-pjunMf+YG68gZG+2imYOKUsWnnzdz45TU8GYZKX2z1U=";
+    buildMypyBoto3Package "cloudwatch" "1.45.0"
+      "sha256-DKLs+SEDTI0NmNZozF8Jl3OEPdsYuV+P27BsvLgWVf4=";
 
   mypy-boto3-codeartifact =
     buildMypyBoto3Package "codeartifact" "1.44.0"
