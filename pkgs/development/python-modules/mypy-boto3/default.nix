@@ -47,8 +47,8 @@ in
       "sha256-4EsTnbG6nWpV/DZkK/FTC3SPKoKJ0XIW/SlvyRD1iDo=";
 
   mypy-boto3-account =
-    buildMypyBoto3Package "account" "1.44.0"
-      "sha256-Jncyct0wM9xOdJluWEuRuMNYnYJH+8dBuhCDpEs9X7g=";
+    buildMypyBoto3Package "account" "1.45.0"
+      "sha256-r8UbUjYlVhzmuPG7YutN2dpcvo+dUbYBlCrTf5RBEOA=";
 
   mypy-boto3-acm =
     buildMypyBoto3Package "acm" "1.44.14"
