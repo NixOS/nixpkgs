@@ -682,8 +682,8 @@ in
       "sha256-1BQR/r/VpqpKbkxy5nmhhHINPd4YcrpT0Y5MAUSMph4=";
 
   mypy-boto3-iotthingsgraph =
-    buildMypyBoto3Package "iotthingsgraph" "1.44.0"
-      "sha256-qk7Okb8ENeJwDAqg3aFoS8RrI8UNPmcqYAxhHZnxO00=";
+    buildMypyBoto3Package "iotthingsgraph" "1.45.0"
+      "sha256-P7+Jb+HZjjXlUNG/l/NcYVLD6d3UjB2cqaxKA6aSajo=";
 
   mypy-boto3-iottwinmaker =
     buildMypyBoto3Package "iottwinmaker" "1.44.0"
