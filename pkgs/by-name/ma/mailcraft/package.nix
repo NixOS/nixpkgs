@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "UCS-Care-Group";
+    owner = "UCSLabs";
     repo = "mailcraft";
     tag = "v${finalAttrs.version}";
     hash = "sha256-PIZQs+PaNnEcSjnCrU17/r3uU5wDMQayW/dBAqfSpI0=";
@@ -79,8 +79,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Mail, calendar and contacts client for Microsoft 365, Outlook.com and IMAP";
-    homepage = "https://github.com/UCS-Care-Group/mailcraft";
-    changelog = "https://github.com/UCS-Care-Group/mailcraft/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/UCSLabs/mailcraft";
+    changelog = "https://github.com/UCSLabs/mailcraft/releases/tag/${finalAttrs.src.tag}";
     license = with lib.licenses; mit;
     maintainers = with lib.maintainers; [ cleboost ];
     mainProgram = "mailcraft";

@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "energy-smart-control";
+    owner = "iometer-smart-meter";
     repo = "iometer.py";
     tag = "v${finalAttrs.version}";
     hash = "sha256-qXzj0aZrbca2q/KE+yS6aQ9N6tT5u6Siq/hvSCeYoAY=";
@@ -47,9 +47,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/energy-smart-control/iometer.py/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/iometer-smart-meter/iometer.py/releases/tag/${finalAttrs.src.tag}";
     description = "Python client for interacting with IOmeter devices over HTTP";
-    homepage = "https://github.com/energy-smart-control/iometer.py";
+    homepage = "https://github.com/iometer-smart-meter/iometer.py";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };

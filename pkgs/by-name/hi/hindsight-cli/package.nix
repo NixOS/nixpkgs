@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "vectorize-io";
+    owner = "hindsightai";
     repo = "hindsight";
     tag = "v${finalAttrs.version}";
     hash = "sha256-8sRDvbhM2fR+OVvSm8r4EQoRcfEubZNUMAEXiXzWcaQ=";
@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Command-line client for Hindsight, a long-term memory system for AI agents";
     homepage = "https://hindsight.vectorize.io";
-    changelog = "https://github.com/vectorize-io/hindsight/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/hindsightai/hindsight/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ brudel ];
     mainProgram = "hindsight";

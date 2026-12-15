@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "2026.6.2";
   src = fetchFromGitHub {
     owner = "betaflight";
-    repo = "betaflight-configurator";
+    repo = "betaflight-app";
     tag = "${finalAttrs.version}";
     hash = "sha256-vh95IiGBaMLtmn87f/fsvP5qM+DgU7CP1+19t3oi5rs=";
   };
@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
       Various types of aircraft are supported by the tool and by Betaflight, e.g. quadcopters, hexacopters, octocopters and fixed-wing aircraft.
     '';
-    homepage = "https://github.com/betaflight/betaflight-configurator";
+    homepage = "https://github.com/betaflight/betaflight-app";
     changelog = "https://betaflight.com/docs/category/release-notes";
     license = lib.licenses.gpl3;
     maintainers = with lib.maintainers; [

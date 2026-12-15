@@ -13,7 +13,7 @@
 let
   src = fetchFromGitHub {
     owner = "TheEssem";
-    repo = "mastodon";
+    repo = "chuckya";
     rev = "c13f19b9e197a8227fe8f323878af28073e0f353";
     hash = "sha256-xBrSS1fruccud4ygFB/2Lel6w4aP4EE0YQMWuOLQmHs=";
   };
@@ -37,7 +37,7 @@ in
 
     meta = {
       description = "Close-to-upstream soft fork of Mastodon Glitch Edition";
-      homepage = "https://github.com/TheEssem/mastodon";
+      homepage = "https://github.com/TheEssem/chuckya";
       license = lib.licenses.agpl3Plus;
       maintainers = with lib.maintainers; [ defelo ];
     };

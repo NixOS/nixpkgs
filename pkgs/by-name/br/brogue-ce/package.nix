@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.16";
 
   src = fetchFromGitHub {
-    owner = "tmewett";
+    owner = "BrogueCE";
     repo = "BrogueCE";
     rev = "v${finalAttrs.version}";
     hash = "sha256-5Z2Z5Er0BcKb+MhRDbVTBOie5JpX6iT5uj2bFwBMeKY=";
@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Community-lead fork of the minimalist roguelike game Brogue";
     mainProgram = "brogue-ce";
-    homepage = "https://github.com/tmewett/BrogueCE";
+    homepage = "https://github.com/BrogueCE/BrogueCE";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
       fgaz
