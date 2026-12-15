@@ -487,8 +487,8 @@ in
       "sha256-6fH7Mf2p9tYmendYBCHXKo+6NKkRP2j2ofLTrkxlrtU=";
 
   mypy-boto3-elb =
-    buildMypyBoto3Package "elb" "1.44.0"
-      "sha256-8RIRHfVRtNpwN4FGXFPZ1eVgBIAHsRdEpSoxhHa1kWQ=";
+    buildMypyBoto3Package "elb" "1.45.0"
+      "sha256-mdVmJm1yEgXqXYeK3Xputa7mISLBEcpBwmVPd7jp7To=";
 
   mypy-boto3-elbv2 =
     buildMypyBoto3Package "elbv2" "1.44.23"
