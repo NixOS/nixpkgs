@@ -127,7 +127,6 @@ buildGoModule (finalAttrs: {
   ];
 
   postPatch = ''
-    substituteInPlace Makefile --replace-fail 'gtk-update-icon-cache' '${lib.getExe' gtk4 "gtk4-update-icon-cache"}'
     substituteInPlace internal/config/config.go \
       --replace-fail 'cfg.Studio.WineRoot = dirs.WinePath' 'cfg.Studio.WineRoot = "${wine}"'
   '';
