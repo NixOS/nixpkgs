@@ -2,6 +2,7 @@
   fetchFromGitHub,
   iproute2,
   lib,
+  nixosTests,
   python3Packages,
   which,
 }:
@@ -68,6 +69,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   enabledTestPaths = [ "tests/unit" ];
 
   pythonImportsCheck = [ "linux_voice_assistant" ];
+
+  passthru.tests = {
+    inherit (nixosTests) linux-voice-assistant;
+  };
 
   meta = {
     description = "Linux voice assistant for Home Assistant using the ESPHome protocol";
