@@ -435,8 +435,8 @@ in
       "sha256-9r4R9z0lTZNiMEhFQPnRzcMJFnoZ9DAK3djnbCjFuAo=";
 
   mypy-boto3-dynamodbstreams =
-    buildMypyBoto3Package "dynamodbstreams" "1.44.4"
-      "sha256-B8LaY/y9Z0tp+DjnPyO6fAkNWSIBSd7t6z+FWG5kz8w=";
+    buildMypyBoto3Package "dynamodbstreams" "1.45.0"
+      "sha256-3embFx46vSFcKbICnw4Y1L9LLZ2KN5hX9xVJFpFzglg=";
 
   mypy-boto3-ebs =
     buildMypyBoto3Package "ebs" "1.44.0"
