@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libumem";
-  version = "4.1.0";
+  version = "4.4.2";
 
   src = fetchzip {
     url = "https://codeberg.org/gregburd/libumem/archive/v${finalAttrs.version}.tar.gz";
-    hash = "sha256-KJMbA7HNuXhvtgmaMuZSXLf8wqarWHrlUlsSb+FzOLw=";
+    hash = "sha256-JQljTUDo0lhcFS/VqfbfJPFwyJy+U6lYfP5NYoq6Gik=";
   };
 
   outputs = [
