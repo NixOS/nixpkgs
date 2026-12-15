@@ -1908,6 +1908,7 @@ in
   taskserver = runTest ./taskserver.nix;
   tayga = runTest ./tayga.nix;
   tdarr = runTest ./tdarr.nix;
+  teamviewer = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./teamviewer.nix;
   technitium-dns-server = runTest ./technitium-dns-server.nix;
   teeworlds = runTest ./teeworlds.nix;
   telegraf = runTest ./telegraf.nix;
