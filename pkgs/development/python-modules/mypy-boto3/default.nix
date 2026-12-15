@@ -678,8 +678,8 @@ in
       "sha256-iPBxOoFGzN9mxYnFzRoZkB1j1hYCnu89ne+Q8nNAJvE=";
 
   mypy-boto3-iotsitewise =
-    buildMypyBoto3Package "iotsitewise" "1.44.22"
-      "sha256-SCEt18aGUqw3MyuvuEqHn1SDIQPRmU+Pn2rVspVjMro=";
+    buildMypyBoto3Package "iotsitewise" "1.45.0"
+      "sha256-1BQR/r/VpqpKbkxy5nmhhHINPd4YcrpT0Y5MAUSMph4=";
 
   mypy-boto3-iotthingsgraph =
     buildMypyBoto3Package "iotthingsgraph" "1.44.0"
