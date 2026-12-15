@@ -463,8 +463,8 @@ in
       "sha256-tzMaCyi3ImWLYYw404ogUd/Dw0TFmS9u3XSED/7LAh4=";
 
   mypy-boto3-efs =
-    buildMypyBoto3Package "efs" "1.44.19"
-      "sha256-j0g+9OE1tK38IyptINdZ2V/UK8uOnfpBmq/j0pGhhSo=";
+    buildMypyBoto3Package "efs" "1.45.0"
+      "sha256-GvpnIL61GASTklKTFqlUsmBWCcZulLDiopb6VldC2Ck=";
 
   mypy-boto3-eks =
     buildMypyBoto3Package "eks" "1.44.22"
