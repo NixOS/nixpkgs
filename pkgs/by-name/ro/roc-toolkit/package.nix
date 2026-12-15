@@ -20,6 +20,7 @@
   sox_ng,
   libsndfileSupport ? true,
   libsndfile,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "roc-streaming";
     repo = "roc-toolkit";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-53irDq803dTg0YqtC1SOXmYNGypSMAEK+9HJ65pR5PA=";
   };
 
@@ -55,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional opensslSupport openssl
   ++ lib.optional soxSupport sox_ng
   ++ lib.optional libsndfileSupport libsndfile;
+
+  strictDeps = true;
 
   sconsFlags =
     lib.optionals (!stdenv.hostPlatform.isDarwin) [
@@ -83,11 +86,16 @@ stdenv.mkDerivation (finalAttrs: {
     NIX_LDFLAGS = "-lpthread";
   };
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Roc is a toolkit for real-time audio streaming over the network";
     homepage = "https://github.com/roc-streaming/roc-toolkit";
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ bgamari ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "roc" ];
   };
 })
