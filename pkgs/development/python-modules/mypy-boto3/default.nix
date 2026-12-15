@@ -1142,8 +1142,8 @@ in
       "sha256-eFduhYqJVG29j9d/MomKyNPqsi9eIl+VpqgyjX7PXgE=";
 
   mypy-boto3-route53-recovery-readiness =
-    buildMypyBoto3Package "route53-recovery-readiness" "1.44.0"
-      "sha256-iSP43j/wsq3wAACTK6FjGGbwcFFA3tepNFHmkWVN13k=";
+    buildMypyBoto3Package "route53-recovery-readiness" "1.45.0"
+      "sha256-mjnmLKaJwuVPsfP8gULEmn9TbkjmrYtfIcl4PosxZ8E=";
 
   mypy-boto3-route53domains =
     buildMypyBoto3Package "route53domains" "1.44.1"
