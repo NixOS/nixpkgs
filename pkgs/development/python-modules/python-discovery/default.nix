@@ -50,10 +50,14 @@ buildPythonPackage (finalAttrs: {
     vermin
   ];
 
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-    # PermissionError: [Errno 13] Permission denied
-    "test_shim_unsearchable_directory_is_skipped"
-  ];
+  disabledTests =
+    if stdenv.hostPlatform.isDarwin then
+      [
+        # PermissionError: [Errno 13] Permission denied
+        "test_shim_unsearchable_directory_is_skipped"
+      ]
+    else
+      null;
 
   meta = {
     description = "Python interpreter discovery";
