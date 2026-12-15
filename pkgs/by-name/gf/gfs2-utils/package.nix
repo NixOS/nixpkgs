@@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sT7rds98fY2oTH6vFB8NwY8n5H022uQdyvJ6ppppdCg=";
   };
 
+  patches = [
+    ./fix-aarch64-linux-missing-u128.patch
+  ];
+
   outputs = [
     "bin"
     "doc"
