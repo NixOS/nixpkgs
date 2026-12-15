@@ -71,6 +71,7 @@ python314Packages.buildPythonApplication (finalAttrs: {
     mainProgram = "icloudpd";
     maintainers = with lib.maintainers; [
       anpin
+      nadir-ishiguro
     ];
   };
 })
