@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeCheckInputs = [ gitMinimal ];
 
-  checkFlags = [
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     # Sandbox RPC, network proxy and port tests bind Unix/TCP sockets, which
     # the Nix build sandbox on Darwin doesn't permit.
     "--skip=sandbox::network_proxy::tests"
