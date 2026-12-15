@@ -563,8 +563,8 @@ in
       "sha256-Y60dGd6TWXjW+Ce4gDtqgI7lL1prVMp6ZxzcC6xZBX0=";
 
   mypy-boto3-glacier =
-    buildMypyBoto3Package "glacier" "1.44.0"
-      "sha256-8YNelgWU/dkdSDQDKO/XfruiC2zFlb4CZjcfn/SFk7c=";
+    buildMypyBoto3Package "glacier" "1.45.0"
+      "sha256-QEVzwpXQ4nm4aFN3mAkrGrSh0CbJKEELcbLmd7a/JtY=";
 
   mypy-boto3-globalaccelerator =
     buildMypyBoto3Package "globalaccelerator" "1.44.11"
