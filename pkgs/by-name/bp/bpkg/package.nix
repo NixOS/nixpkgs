@@ -7,7 +7,7 @@
   libbpkg,
   libbutl,
   libodb,
-  libodb-sqlite,
+  libodb-sqlite_2_5,
   openssl,
   enableShared ? !stdenv.hostPlatform.isStatic,
   enableStatic ? !enableShared,
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     libbpkg
     libbutl
     libodb
-    libodb-sqlite
+    libodb-sqlite_2_5
   ];
   nativeCheckInputs = [
     git

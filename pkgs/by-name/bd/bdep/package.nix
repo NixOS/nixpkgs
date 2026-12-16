@@ -6,7 +6,7 @@
   libbpkg,
   libbutl,
   libodb,
-  libodb-sqlite,
+  libodb-sqlite_2_5,
   enableShared ? !stdenv.hostPlatform.isStatic,
   enableStatic ? !enableShared,
 }:
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     libbpkg
     libbutl
     libodb
-    libodb-sqlite
+    libodb-sqlite_2_5
   ];
 
   build2ConfigureFlags = [
