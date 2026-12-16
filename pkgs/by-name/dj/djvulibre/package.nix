@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  autoreconfHook,
   libjpeg,
   libtiff,
   librsvg,
@@ -26,8 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  postPatch = ''
+    # As in https://sourceforge.net/p/djvu/djvulibre-git/ci/af7431e5b024cc24eb04f8609c271ae68542fd5e/
+    substituteInPlace configure.ac \
+      --replace-fail 'm4_define([v_mic], [29])' 'm4_define([v_mic], [30])'
+    substituteInPlace djvulibre.spec \
+      --replace-fail '%define version 3.5.29' '%define version 3.5.30'
+  '';
+
   strictDeps = true;
   nativeBuildInputs = [
+    autoreconfHook # because we modify configure.ac
     librsvg
   ];
 
