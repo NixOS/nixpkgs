@@ -3270,6 +3270,9 @@ let
         # needed to avoid "log limit exceeded" on Hydra
         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
       };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     rvisidata = old.rvisidata.overrideAttrs (attrs: {
