@@ -1,0 +1,40 @@
+--- a/aider/exceptions.py
++++ b/aider/exceptions.py
+@@ -28,11 +28,17 @@
+         True,
+         "The API provider has refused the request due to a safety policy about the content.",
+     ),
++    ExInfo("CallerCredentialAuthenticationError", False, None),
++    ExInfo("CallerCredentialRateLimitError", True, None),
+     ExInfo("ContextWindowExceededError", False, None),  # special case handled in base_coder
++    ExInfo("DocumentFetchError", False, None),
+     ExInfo("ImageFetchError", False, None),
+     ExInfo("InternalServerError", True, "The API provider's servers are down or overloaded."),
+     ExInfo("InvalidRequestError", True, None),
+     ExInfo("JSONSchemaValidationError", True, None),
++    ExInfo("MalformedRequestFieldError", False, None),
++    ExInfo("MissingMessageRoleError", False, None),
++    ExInfo("ModelNotMappedError", False, None),
+     ExInfo("NotFoundError", False, None),
+     ExInfo(
+         "PermissionDeniedError",
+@@ -45,13 +51,19 @@
+         True,
+         "The API provider has rate limited you. Try again later or check your quotas.",
+     ),
++    ExInfo("PaymentRequiredError", False, None),
++    ExInfo("RequestOverDeploymentTpmError", False, None),
+     ExInfo("RouterRateLimitError", True, None),
+     ExInfo("ServiceUnavailableError", True, "The API provider's servers are down or overloaded."),
+     ExInfo("UnprocessableEntityError", True, None),
++    ExInfo("UnsupportedEndpointError", False, None),
+     ExInfo("UnsupportedParamsError", True, None),
+     ExInfo(
+         "Timeout",
+         True,
+         "The API provider timed out without returning a response. They may be down or overloaded.",
+     ),
++    ExInfo("ValidationError", False, None),
++    ExInfo("VectorStoreSearchError", False, None),
++    ExInfo("ZoneInfoNotFoundError", False, None),
+ ]

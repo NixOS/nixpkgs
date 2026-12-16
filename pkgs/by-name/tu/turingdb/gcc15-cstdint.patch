@@ -1,0 +1,45 @@
+diff --git a/common/BumpPtrAllocator.cpp b/common/BumpPtrAllocator.cpp
+index 4359cab27..fd946885d 100644
+--- a/common/BumpPtrAllocator.cpp
++++ b/common/BumpPtrAllocator.cpp
+@@ -1,5 +1,6 @@
+ #include "BumpPtrAllocator.h"
+ 
++#include <cstdint>
+ #include <new>
+ #include <stdlib.h>
+ #include <memory>
+diff --git a/common/EnumToString.h b/common/EnumToString.h
+index e85a29fde..98eb25eda 100644
+--- a/common/EnumToString.h
++++ b/common/EnumToString.h
+@@ -2,6 +2,7 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <cstdint>
+ #include <string_view>
+ 
+ /**
+diff --git a/query/plan/PlanGraphNodeManager.h b/query/plan/PlanGraphNodeManager.h
+index 7e26ea91d..8be7244a1 100644
+--- a/query/plan/PlanGraphNodeManager.h
++++ b/query/plan/PlanGraphNodeManager.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <cstdint>
+ #include <memory>
+ #include <span>
+ #include <vector>
+diff --git a/vector/RandomGenerator.h b/vector/RandomGenerator.h
+index b2725f3da..e1272eb41 100644
+--- a/vector/RandomGenerator.h
++++ b/vector/RandomGenerator.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <cstdint>
+ #include <functional>
+ #include <memory>
+ #include <optional>

@@ -1,0 +1,15 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -35,9 +35,9 @@
+     "Markdown~=3.2",
+     "mutagen~=1.45",
+     "PyJWT~=2.0",
+-    "pyobjc-core>=6.2, <13; sys_platform == 'darwin'",
+-    "pyobjc-framework-Cocoa>=6.2, <13; sys_platform == 'darwin'",
+-    "pyobjc-framework-MediaPlayer>=6.2, <13; sys_platform == 'darwin'",
++    "pyobjc-core>=6.2, <14; sys_platform == 'darwin'",
++    "pyobjc-framework-Cocoa>=6.2, <14; sys_platform == 'darwin'",
++    "pyobjc-framework-MediaPlayer>=6.2, <14; sys_platform == 'darwin'",
+     "PyQt6>=6.6.1, <6.12",
+     "pywin32; sys_platform == 'win32'",
+     "PyYAML>=5.1, <7",

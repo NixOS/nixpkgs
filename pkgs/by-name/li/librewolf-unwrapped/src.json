@@ -1,0 +1,11 @@
+{
+  "packageVersion": "162.0-1",
+  "source": {
+    "rev": "162.0-1",
+    "hash": "sha256-RTrTeaeE683xZkXObJauyaNCR7PTlAd0U8MpDNHeuJk="
+  },
+  "firefox": {
+    "version": "162.0",
+    "hash": "sha512-5LyJhZoHUx/t/YTOYnZW/Df9OtkZ1DRP1ncK/PsDA+lTOmrphvS4uLxpVKDOejJqhji+5vsvjgJlWayWfOpOHQ=="
+  }
+}

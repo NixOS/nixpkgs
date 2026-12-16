@@ -1,0 +1,21 @@
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -6,7 +6,6 @@
+ load("@rules_cc//cc:cc_library.bzl", "cc_library")
+ load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+ load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+-load("@v8_python_deps//:requirements.bzl", "requirement")
+ load(
+     "@v8//:bazel/defs.bzl",
+     "v8_binary",
+@@ -4395,9 +4394,7 @@
+         "third_party/inspector_protocol/templates/TypeBuilder_h.template",
+     ],
+     imports = ["third_party/inspector_protocol/"],
+-    deps = [
+-        requirement("jinja2"),
+-    ],
++    deps = [],
+ )
+ 
+ genrule(

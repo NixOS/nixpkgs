@@ -1,0 +1,96 @@
+{
+  lib,
+  buildPythonPackage,
+  fetchFromGitHub,
+
+  # build-system
+  pdm-backend,
+
+  # dependencies
+  pydantic,
+  pydantic-core,
+
+  # optional-dependencies
+  httpx2,
+  logfire,
+  opentelemetry-sdk,
+  starlette,
+  websockets,
+
+  # tests
+  pytest-asyncio,
+  pytestCheckHook,
+  uvicorn,
+}:
+
+buildPythonPackage (finalAttrs: {
+  pname = "agent-client-protocol";
+  version = "1.0.0";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "agentclientprotocol";
+    repo = "python-sdk";
+    tag = finalAttrs.version;
+    hash = "sha256-p7Q796nFjuutBb6/cfJ799vTJU2LSbDq/8CNdbnFX9E=";
+  };
+
+  build-system = [
+    pdm-backend
+  ];
+
+  # pyproject.toml still says 0.12.1
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        'version = "0.12.1"' \
+        'version = "${finalAttrs.version}"'
+  '';
+
+  dependencies = [
+    pydantic
+    pydantic-core
+  ];
+
+  optional-dependencies = {
+    http = [
+      httpx2
+      starlette
+      websockets
+    ]
+    ++ httpx2.optional-dependencies.http2;
+    logfire = [
+      logfire
+      opentelemetry-sdk
+    ];
+  };
+
+  pythonImportsCheck = [ "acp" ];
+
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytestCheckHook
+    uvicorn
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.http;
+
+  disabledTests = [
+    # Agent subprocess cannot complete in the sandbox.
+    "test_spawn_agent_process_roundtrip"
+  ];
+
+  disabledTestPaths = [
+    # Tests the schema code generator (requires datamodel-code-generator)
+    "tests/test_gen_all.py"
+  ];
+
+  __darwinAllowLocalNetworking = true;
+
+  meta = {
+    description = "Python SDK for ACP clients and agents";
+    homepage = "https://github.com/agentclientprotocol/python-sdk";
+    changelog = "https://github.com/agentclientprotocol/python-sdk/releases/tag/${finalAttrs.src.tag}";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ GaetanLepage ];
+  };
+})

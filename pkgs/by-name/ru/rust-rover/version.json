@@ -1,0 +1,18 @@
+{
+  "version": "2026.3.2",
+  "buildNumber": "263.8311.220",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2.tar.gz",
+      "hash": "sha256-ataH1iCkiaanze1w8DWBGJZ5YCjgNaBVnCPnMOnhKAw="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-5AMzj22dD0QIR5vRg3r3lHsYqMDh9qBtDbRSBPap8To="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.dmg",
+      "hash": "sha256-AABOROtuGIiMdaBWmKHJG/S2dQVoeqqUdWNLBdYiixw="
+    }
+  }
+}
