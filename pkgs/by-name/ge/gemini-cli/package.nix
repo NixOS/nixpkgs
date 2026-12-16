@@ -9,7 +9,7 @@
   clang_20,
   libsecret,
   ripgrep,
-  nodejs_22,
+  nodejs,
   nix-update-script,
 }:
 
@@ -24,9 +24,9 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-pabav4ehssc3oQFuF4MgnSG7Ql1r5Y6n+ZzYbgh5tz8=";
   };
 
-  nodejs = nodejs_22;
-
-  npmDepsHash = "sha256-Df1EVzKYWo5o2cvP3kFGcNKEuDu3fZno4OTKBe37IK8=";
+  inherit nodejs;
+  npmDepsHash = "sha256-laBG+2KBrBa6FKtPze+lJHg/6t8FWNVr8rTmr27HdKM=";
+  npmDepsFetcherVersion = 2;
 
   nativeBuildInputs = [
     jq
