@@ -17623,6 +17623,10 @@ self: super: with self; {
 
   python-rtmidi = callPackage ../development/python-modules/python-rtmidi { };
 
+  python-sane = callPackage ../development/python-modules/python-sane {
+    inherit (pkgs) sane-backends;
+  };
+
   python-sat = callPackage ../development/python-modules/python-sat { };
 
   python-sbom = callPackage ../development/python-modules/python-sbom { inherit (pkgs) cmake; };
@@ -19031,8 +19035,6 @@ self: super: with self; {
   samsungctl = callPackage ../development/python-modules/samsungctl { };
 
   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
-
-  sane = callPackage ../development/python-modules/sane { inherit (pkgs) sane-backends; };
 
   saneyaml = callPackage ../development/python-modules/saneyaml { };
 
