@@ -8,12 +8,12 @@
 
 let
   pname = "raiderio-client";
-  version = "6.0.4";
+  version = "6.1.1";
 
   sources = {
     x86_64-linux = {
       arch = "x86_64";
-      hash = "sha256-gWTkiuexMe79AwJ2aQSMzo5C89ONmhsstKEOVm2Z0o8=";
+      hash = "sha256-cb0yhEQ1N296Yju+eke37mmlCRoVjjVzO18Av+rFgmM=";
     };
     aarch64-linux = {
       arch = "arm64";
