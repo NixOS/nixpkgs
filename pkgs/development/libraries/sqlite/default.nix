@@ -14,6 +14,7 @@
   sqlite-analyzer,
   sqlite-rsync,
   tinysparql,
+  testers,
 
   # uses readline & ncurses for a better interactive experience if set to true
   interactive ? false,
@@ -203,6 +204,10 @@ stdenv.mkDerivation (finalAttrs: {
         sqlite-rsync
         tinysparql
         ;
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+        versionCheck = true;
+      };
     };
 
     updateScript = writeShellScript "update-sqlite" ''
