@@ -1316,7 +1316,7 @@ in
 
   yank = mkTmuxPlugin {
     pluginName = "yank";
-    version = "2.3.0-unstable-2023-07-19";
+    version = "2.3.0";
     src = fetchFromGitHub {
       owner = "tmux-plugins";
       repo = "tmux-yank";
