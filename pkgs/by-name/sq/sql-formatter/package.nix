@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sql-formatter";
-  version = "15.10.0";
+  version = "15.10.1";
 
   src = fetchFromGitHub {
     owner = "sql-formatter-org";
     repo = "sql-formatter";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QNTA0UfbE7aVoDXuFj5RheaLkbjjWc923OXjO/JR4vU=";
+    hash = "sha256-gPGZ+SM/caGYyOyPevkCaGF76cnOHmN6s/zT9ONbOBo=";
   };
 
   pnpmDeps = fetchPnpmDeps {
