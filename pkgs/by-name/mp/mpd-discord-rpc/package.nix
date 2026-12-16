@@ -1,23 +1,24 @@
 {
-  lib,
   rustPlatform,
   fetchFromGitHub,
+  nix-update-script,
   pkg-config,
   openssl,
+  lib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mpd-discord-rpc";
-  version = "1.11.0";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "JakeStanger";
     repo = "mpd-discord-rpc";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-vP6d5HxlfLSIobWm7h34ttHjzpx+UZKE6Iyj9QfTRl0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-/F5r+v7t2eKjWjjLjywJjD9ZquQgmtpRjBJ8EhHpg0s=";
   };
 
-  cargoHash = "sha256-Pw/Y3STSzOtgWYu1OnmdV2Ybxl1WuIwqfGKbmRruR7w=";
+  cargoHash = "sha256-Qq0G8EXwplimv7ofO62/Yu62JoV6NAqCXR7YQIS3Xw8=";
 
   nativeBuildInputs = [
     pkg-config
@@ -27,12 +28,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
   ];
 
+  passthru = {
+    updateScript = nix-update-script { };
+  };
+
   meta = {
-    description = "Rust application which displays your currently playing song / album / artist from MPD in Discord using Rich Presence";
-    homepage = "https://github.com/JakeStanger/mpd-discord-rpc/";
-    changelog = "https://github.com/JakeStanger/mpd-discord-rpc/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    description = "Displays your MPD status in Discord using Rich Presence";
+
+    longDescription = ''
+      Rust application which displays your currently playing song/album/artist
+      from MPD in Discord using Rich Presence.
+    '';
+
+    homepage = "https://github.com/JakeStanger/mpd-discord-rpc";
+    changelog = finalAttrs.meta.homepage + "/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.mikaeladev ];
     mainProgram = "mpd-discord-rpc";
   };
 })
