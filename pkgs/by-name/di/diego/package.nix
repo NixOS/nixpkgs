@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "diego";
-  version = "0.24.0";
+  version = "0.25.0";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "kent-tokyo";
     repo = "diego";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RnQezfJ+4d81Sl+b8PvEeRGRddniIHJZ1u/oqdA4okc=";
+    hash = "sha256-nY1HOygfr/ZKwI6TN08q9G7AkZTuBShnRWg4HlWa7d4=";
   };
 
-  cargoHash = "sha256-ODikAKNgZFthhMdPH5Os/SKFY3BGUhYjvVjSm/tx4/A=";
+  cargoHash = "sha256-CmLFW/13HBGFQYGREqeYiGBTYWlrL9Yfug8Im/cz2R4=";
 
   nativeBuildInputs = [ pkg-config ];
 
