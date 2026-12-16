@@ -12,7 +12,9 @@ let
     converge
     elem
     filterAttrsRecursive
+    hasInfix
     hasPrefix
+    isString
     literalExpression
     makeLibraryPath
     mkDefault
@@ -28,6 +30,14 @@ let
   cfg = config.services.frigate;
 
   format = pkgs.formats.yaml { };
+
+  # Frigate calls itself on this port and trusts requests arriving on it as admin.
+  # A bare port binds to loopback only; an "address:port" value is used as-is.
+  internalListen =
+    let
+      listen = cfg.settings.networking.listen.internal or 5000;
+    in
+    if isString listen && hasInfix ":" listen then listen else "127.0.0.1:${toString listen}";
 
   filteredConfig = converge (filterAttrsRecursive (_: v: !elem v [ null ])) cfg.settings;
 
@@ -674,9 +684,9 @@ in
           };
         };
         extraConfig = ''
-          # Frigate wants to connect on 127.0.0.1:5000 for unauthenticated requests
+          # Frigate connects to its internal port for unauthenticated requests
           # https://github.com/NixOS/nixpkgs/issues/370349
-          listen 127.0.0.1:5000;
+          listen ${internalListen};
 
           # vod settings
           vod_base_url "";
