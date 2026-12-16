@@ -1,15 +1,28 @@
 {
   lib,
+  writeShellScript,
   vscode-utils,
   jq,
   moreutils,
   languageserver ? rPackages.languageserver,
-  R,
+  rWrapper,
   radian,
-
   rPackages,
 }:
 
+let
+  rWithLanguageServer = rWrapper.override { packages = [ languageserver ]; };
+  preferPath =
+    pkg: name:
+    writeShellScript "${name}-path-first" ''
+      if command -v ${lib.escapeShellArg name} > /dev/null 2>&1; then
+        exec ${lib.escapeShellArg name} "$@"
+      fi
+      exec ${lib.escapeShellArg (lib.getExe' pkg name)} "$@"
+    '';
+  rPathFirst = preferPath rWithLanguageServer "R";
+  radianPathFirst = preferPath radian "radian";
+in
 vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "r";
@@ -23,11 +36,10 @@ vscode-utils.buildVscodeMarketplaceExtension {
   ];
   postInstall = ''
     cd "$out/$installPrefix"
-    jq '.contributes.configuration.properties."r.rpath.mac".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
-    jq '.contributes.configuration.properties."r.rpath.linux".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
-    jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe radian}"' package.json | sponge package.json
-    jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe radian}"' package.json | sponge package.json
-    jq '.contributes.configuration.properties."r.libPaths".default = [ "${languageserver}/library" ]' package.json | sponge package.json
+    jq '.contributes.configuration.properties."r.rpath.mac".default = "${rPathFirst}"' package.json | sponge package.json
+    jq '.contributes.configuration.properties."r.rpath.linux".default = "${rPathFirst}"' package.json | sponge package.json
+    jq '.contributes.configuration.properties."r.rterm.mac".default = "${radianPathFirst}"' package.json | sponge package.json
+    jq '.contributes.configuration.properties."r.rterm.linux".default = "${radianPathFirst}"' package.json | sponge package.json
   '';
   meta = {
     changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r/changelog";
