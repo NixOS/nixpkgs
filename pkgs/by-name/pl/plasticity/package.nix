@@ -41,11 +41,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "plasticity";
-  version = "26.2.13";
+  version = "26.2.14";
 
   src = fetchurl {
     url = "https://github.com/nkallen/plasticity/releases/download/v${version}/Plasticity-${version}-1.x86_64.rpm";
-    hash = "sha256-v2DKU6XOpjZUz3oiNjBtLI97UpmNApOVnIpDVD6abdU=";
+    hash = "sha256-rv3DOYd7P7ttwvBFNmL3wTIdMWEFbZUVbnoNGVkx/Lw=";
   };
 
   passthru.updateScript = ./update.sh;
