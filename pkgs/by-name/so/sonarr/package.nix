@@ -12,6 +12,7 @@
   fixup-yarn-lock,
   nodejs,
   nixosTests,
+  formats,
   # update script
   writers,
   python3Packages,
@@ -70,7 +71,7 @@ let
   };
   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
 in
-buildDotnetModule {
+buildDotnetModule (finalAttrs: {
   pname = "sonarr";
   inherit version src;
 
@@ -101,18 +102,12 @@ buildDotnetModule {
     yarn --offline run build
   '';
   postInstall =
-    let
-      packageInfo = writers.writeText "package_info" ''
-        PackageVersion=${version}
-        PackageAuthor=[NixOS](https://nixos.org)
-      '';
-    in
     lib.optionalString withFFmpeg ''
-      ln -sf -- "$ffprobe" "$out/lib/sonarr/bin/ffprobe"
+      ln -sf -- "$ffprobe" "$dotnetInstallPath"/ffprobe
     ''
     + ''
-      cp -a -- _output/UI "$out/lib/sonarr/bin/UI"
-      ln -s ${packageInfo} $out/lib/sonarr/package_info
+      cp -a -- _output/UI "$dotnetInstallPath"/UI
+      cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
     '';
   # Add an alias for compatibility with Sonarr v3 package.
   postFixup = ''
@@ -193,6 +188,13 @@ buildDotnetModule {
   ];
 
   passthru = {
+    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
+      PackageAuthor = "[NixOS](https://nixos.org)";
+      PackageVersion = finalAttrs.version;
+      UpdateMethod = "External";
+      UpdateMethodMessage = "Sonarr is managed by Nix. Update it through your system configuration.";
+    };
+
     tests = {
       inherit (nixosTests) sonarr;
     };
@@ -225,4 +227,4 @@ buildDotnetModule {
     mainProgram = "Sonarr";
     # platforms inherited from dotnet-sdk.
   };
-}
+})
