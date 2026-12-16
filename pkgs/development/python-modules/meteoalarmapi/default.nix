@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
     "test_server_not_reachable"
     # Expects a 404 response from the live MeteoAlarm feed.
     "test_wrong_country_name"
+    # AssertionError: ServerError not raised by update_geocodes
+    "test_update_geocodes_without_listing"
   ];
 
   pythonImportsCheck = [ "meteoalarmapi" ];

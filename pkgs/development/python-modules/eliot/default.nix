@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "eliot";
-  version = "1.19.0";
+  version = "1.19.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "itamarst";
     repo = "eliot";
     tag = finalAttrs.version;
-    hash = "sha256-S7yjfyBE9eRmUT410PYSfKlrJtCaaFpOX+PPp1JjtyU=";
+    hash = "sha256-VIewls3Fb9goLD5u1erKmuFVE8FfeI2U9QNwi8jT3oc=";
   };
 
   build-system = [
