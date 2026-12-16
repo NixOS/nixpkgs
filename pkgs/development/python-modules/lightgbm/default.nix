@@ -54,10 +54,13 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
     ;
   pyproject = true;
 
-  # These need to be in the root for the build to work.
-  # The tarballs on PyPi are structured the same.
+  # These need to be in the root for the build to work,
+  # and the python sources to be present in the output.
   postUnpack = ''
     mv source/python-package/{pyproject.toml,README.rst} source/
+    mv source/python-package/lightgbm source/
+    mv source/VERSION.txt source/lightgbm/
+    rm source/.gitignore
   '';
 
   build-system = [
@@ -126,7 +129,10 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
     scikit-learn = [ scikit-learn ];
   };
 
-  pythonImportsCheck = [ "lightgbm" ];
+  pythonImportsCheck = [
+    "lightgbm"
+    "lightgbm.basic"
+  ];
 
   meta = {
     description = "Fast, distributed, high performance gradient boosting (GBDT, GBRT, GBM or MART) framework";

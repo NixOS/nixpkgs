@@ -61,9 +61,7 @@ let
     '';
     homepage = "https://www.xonotic.org/";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [
-      zalakain
-    ];
+    maintainers = [ ];
     platforms = lib.platforms.linux;
   };
 
