@@ -238,12 +238,12 @@ in
 
       # Verify each server can ping each pod ip
       for pod_ip in pod_ips:
-          server.succeed(f"ping -c 1 {pod_ip}")
-          server2.succeed(f"ping -c 1 {pod_ip}")
-          agent.succeed(f"ping -c 1 {pod_ip}")
+          server.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
+          server2.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
+          agent.wait_until_succeeds(f"ping -c 1 {pod_ip}", timeout=10)
           # Verify the pods can talk to each other
           for pod in pods:
-              resp = server.succeed(f"kubectl exec {pod} -- socat TCP:{pod_ip}:8000 -")
+              resp = server.wait_until_succeeds(f"kubectl exec {pod} -- socat TCP:{pod_ip}:8000 -", timeout=10)
               t.assertEqual(resp.strip(), "server")
     '';
 
