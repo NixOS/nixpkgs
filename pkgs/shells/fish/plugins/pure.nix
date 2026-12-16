@@ -8,13 +8,13 @@
 }:
 buildFishPlugin (finalAttrs: {
   pname = "pure";
-  version = "4.19.4";
+  version = "4.19.5";
 
   src = fetchFromGitHub {
     owner = "pure-fish";
     repo = "pure";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gGRmQSSP8PkCtiov2x4qHDlPEVw3ksvO/za41DZY3+A=";
+    hash = "sha256-53rE4vh9cNXYUmDIWFrz5IbTV0J/Vx8B+re3F660Hlg=";
   };
 
   nativeCheckInputs = [ git ];
