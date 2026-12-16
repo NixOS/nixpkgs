@@ -416,9 +416,11 @@ in
             ln -s ${initrdPath} $out/initrd
           ''}
 
-          ${optionalString (config.boot.initrd.secrets != { }) ''
-            ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
-          ''}
+          ${optionalString (config.boot.initrd.secrets != { } || config.boot.initrd.credentials.creds != { })
+            ''
+              ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
+            ''
+          }
 
           ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
         '';

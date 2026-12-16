@@ -29,7 +29,7 @@ in
     };
 
     boot.initrd.network.openvpn.configuration = mkOption {
-      type = types.path; # Same type as boot.initrd.secrets
+      type = types.path; # Same type as boot.initrd.credentials.creds
       description = ''
         The configuration file for OpenVPN.
 
@@ -66,7 +66,7 @@ in
       "${pkgs.glibc}/lib/libnss_dns.so.2"
     ];
 
-    boot.initrd.secrets = {
+    boot.initrd.credentials.creds = {
       "/etc/initrd.ovpn" = cfg.configuration;
     };
 

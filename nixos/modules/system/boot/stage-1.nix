@@ -25,6 +25,7 @@ let
     literalMD
     mapAttrsToList
     mkIf
+    mkRenamedOptionModule
     mkMerge
     mkOption
     mkRemovedOptionModule
@@ -45,8 +46,8 @@ let
   # mounting `/`, like `/` on a loopback).
   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
 
-  # Script to add secret files to the initrd at bootloader update time
-  initialRamdiskSecretAppender =
+  # Script to add credentials to the initrd at bootloader update time
+  initialRamdiskSecretAppenderLegacy =
     let
       compressorExe = config.system.build.initialRamdisk.compressorExecutableFunction pkgs;
     in
@@ -98,8 +99,79 @@ let
         ${compressorExe} ${lib.escapeShellArgs config.system.build.initialRamdisk.compressorArgs} >> "$1"
     '';
 
-in
+  initialRamdiskSecretAppenderCreds =
+    let
+      compressorExe = config.system.build.initialRamdisk.compressorExecutableFunction pkgs;
+      credentials = config.boot.initrd.credentials;
+      systemdCreds = "${config.boot.initrd.systemd.package}/bin/systemd-creds";
+      keyArg = "--with-key=${if credentials.key == null then "null" else credentials.key}";
+      credentialName = dest: "nixos-initrd-${lib.hashString "sha256" dest}";
+    in
+    pkgs.writeScriptBin "append-initrd-secrets" ''
+      #!${pkgs.bash}/bin/bash -e
+      function usage {
+        echo "USAGE: $0 INITRD_FILE" >&2
+        echo "Appends this configuration's secrets to INITRD_FILE" >&2
+      }
 
+      if [ $# -ne 1 ]; then
+        usage
+        exit 1
+      fi
+
+      if [ "$1"x = "--helpx" ]; then
+        usage
+        exit 0
+      fi
+
+      ${lib.optionalString (credentials.creds == { }) "exit 0"}
+
+      export PATH=${pkgs.coreutils}/bin:${pkgs.cpio}/bin:${pkgs.gzip}/bin:${pkgs.findutils}/bin
+
+      function cleanup {
+        if [ -n "$tmp" -a -d "$tmp" ]; then
+          rm -fR "$tmp"
+        fi
+      }
+      trap cleanup EXIT
+
+      tmp=$(mktemp -d ''${TMPDIR:-/tmp}/initrd-secrets.XXXXXXXXXX)
+
+      ${lib.concatStringsSep "\n" (
+        mapAttrsToList (
+          dest: source:
+          let
+            source' = if source == null then dest else toString source;
+            archiveRel = ".initrd-secrets/${lib.removePrefix "/" dest}";
+            output = ''"$tmp"/${lib.escapeShellArg archiveRel}'';
+          in
+          ''
+            mkdir -p "$(dirname ${output})"
+            ${lib.escapeShellArg systemdCreds} ${
+              lib.escapeShellArgs (
+                credentials.encryptExtraArgs
+                ++ [
+                  keyArg
+                  "--name=${credentialName dest}"
+                ]
+              )
+            } encrypt ${lib.escapeShellArg source'} ${output}
+            chmod ${lib.escapeShellArg "--reference=${source'}"} ${output}
+          ''
+        ) credentials.creds
+      )}
+
+      # mindepth 1 so that we don't change the mode of /
+      (cd "$tmp" && find . -mindepth 1 | xargs touch -amt 197001010000 && find . -mindepth 1 -print0 | sort -z | cpio --quiet -o -H newc -R +0:+0 --reproducible --null) | \
+        ${compressorExe} ${lib.escapeShellArgs config.system.build.initialRamdisk.compressorArgs} >> "$1"
+    '';
+
+  initialRamdiskSecretAppender =
+    if (config.boot.initrd.credentials.creds != { }) then
+      initialRamdiskSecretAppenderCreds
+    else
+      initialRamdiskSecretAppenderLegacy;
+in
 {
   options = {
 
@@ -188,12 +260,87 @@ in
         also for past generations, so if secrets are moved or deleted
         you will also have to garbage collect the generations that
         use those secrets.
+
+        Deprecated as of 27.05 in favor of {option}`boot.initrd.credentials.creds`.
       '';
       example = literalExpression ''
         { "/etc/dropbear/dropbear_rsa_host_key" =
             ./secret-dropbear-key;
         }
       '';
+    };
+
+    boot.initrd.credentials = {
+      creds = mkOption {
+        default = { };
+        type = types.attrsOf (types.nullOr types.path);
+        description = ''
+          Credentials to append to the initrd using {command}`systemd-creds`.
+          The attribute name is the path the credential should have inside the initrd,
+          the value is the path it should be copied from (or null for the same path
+          inside and out).
+
+          By default, credentials are _not_ encrypted. To change this, set
+          {option}`boot.initrd.credentials.key` accordingly.
+
+          Note that `nixos-rebuild switch` will generate the initrd
+          also for past generations, so if credentials are moved or deleted
+          you will also have to garbage collect the generations that
+          use those credentials.
+        '';
+        example = literalExpression ''
+          { "/etc/dropbear/dropbear_rsa_host_key" =
+              ./secret-dropbear-key;
+          }
+        '';
+      };
+
+      key = mkOption {
+        default = null;
+        type = types.nullOr (
+          types.enum [
+            "auto-initrd"
+            "tpm2"
+          ]
+        );
+        description = ''
+          The key type passed to {command}`systemd-creds encrypt --with-key=`.
+          When `null` (the default), `--with-key=null` is used, which does not
+          encrypt the credentials.
+
+          Note: When choosing to encrypt your credentials, it is recommended to thoroughly
+          test the reliability of your encryption, especially when using any of the
+          methods involving a TPM, to ensure your system remains bootable in the event
+          of flaky hardware or other faults. Alternatively, avoid relying on encrypted
+          credentials for required units.
+
+          Also keep in mind that encrypting your credentials may not provide
+          full protection against a particularly sophisticated attacker, as dTPMs may be
+          susceptible to bus sniffing attacks, and fTPMs may be susceptible to other
+          exploits that can compromise their internal state.
+
+          Therefore, it is recommended to avoid including credentials that cannot be
+          easily revoked or distrusted.
+        '';
+      };
+
+      encryptExtraArgs = mkOption {
+        default = [ ];
+        type = types.listOf types.str;
+        description = ''
+          Extra arguments passed to {command}`systemd-creds encrypt`.
+        '';
+        example = literalExpression ''[ "--tpm2-device=auto" ]'';
+      };
+
+      decryptExtraArgs = mkOption {
+        default = [ ];
+        type = types.listOf types.str;
+        description = ''
+          Extra arguments passed to {command}`systemd-creds decrypt`.
+        '';
+        example = literalExpression ''[ "--tpm2-signature=/etc/systemd/tpm2-pcr-signature.json" ]'';
+      };
     };
 
     boot.initrd.supportedFilesystems = mkOption {
@@ -262,7 +409,57 @@ in
           world-readable in the Nix store!
         '';
       }
+      {
+        assertion =
+          !config.boot.loader.supportsInitrdSecrets
+          -> all (
+            source: builtins.isPath source || (builtins.isString source && hasPrefix builtins.storeDir source)
+          ) (attrValues config.boot.initrd.credentials.creds);
+        message = ''
+          boot.initrd.credentials.creds values must be unquoted paths when
+          using a bootloader that doesn't natively support initrd
+          secrets, e.g.:
+
+            boot.initrd.credentials.creds = {
+              "/etc/secret" = /path/to/secret;
+            };
+
+          Note that this will result in all secrets being stored
+          world-readable in the Nix store!
+        '';
+      }
+      {
+        assertion = config.boot.initrd.credentials.key == "tpm2" -> config.boot.initrd.systemd.tpm2.enable;
+        message = ''
+          You have chosen to encrypt your credentials in `boot.initrd.credentials.creds`
+          using a TPM, but have not enabled TPM2 support using `boot.initrd.systemd.tpm2.enable`.
+
+          Either enable TPM2 support in the initrd, or use plaintext credentials instead.
+        '';
+      }
+      {
+        assertion =
+          (config.boot.initrd.credentials.key != null) -> config.boot.loader.supportsInitrdSecrets;
+        message = ''
+          You're using a bootloader that doesn't natively support initrd secrets,
+          but have chosen to encrypt your secrets.
+
+          Either switch to a bootloader that supports initrd secrets, or set
+          `config.boot.initrd.credentials.key = null`.
+        '';
+      }
+      {
+        assertion = (config.boot.initrd.secrets == { }) || (config.boot.initrd.credentials.creds == { });
+        message = ''
+          Only one of `config.boot.initrd.secrets` or `config.boot.initrd.credentials.creds` may
+          be specified at a time.
+        '';
+      }
     ];
+
+    warnings = lib.optional (config.boot.initrd.secrets != { }) ''
+      The option `boot.initrd.secrets` is deprecated and will be removed in 27.11, please use `boot.initrd.credentials.creds`.
+    '';
 
     system.build = mkMerge [
       {
