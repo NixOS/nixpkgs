@@ -71,7 +71,6 @@ buildGoModule (finalAttrs: {
     mainProgram = "v2ray";
     license = with lib.licenses; [ mit ];
     maintainers = with lib.maintainers; [
-      servalcatty
       ryan4yin
     ];
   };
