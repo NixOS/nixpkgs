@@ -61,6 +61,13 @@ buildPythonPackage (finalAttrs: {
     "test_capture_pane_end"
     # IndexError: list index out of range
     "test_new_window_with_environment"
+    # libtmux.exc.SocketPathTooLong: the socket under the build directory
+    # exceeds the 103-byte limit for unix socket paths on Darwin
+    "test_long_symlinked_tmpdir_is_measured_after_resolving"
+    "test_server_context_manager_spares_the_default_socket"
+    "test_server_sessions_missing_socket_returns_empty"
+    # /tmp resolves to /private/tmp
+    "test_unusable_tmux_tmpdir_falls_back_to_tmp"
   ];
 
   pythonImportsCheck = [ "libtmux" ];
