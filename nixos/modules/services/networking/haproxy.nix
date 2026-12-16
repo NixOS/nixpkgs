@@ -60,6 +60,7 @@ in
       description = "HAProxy";
       after = [ "network.target" ];
       wantedBy = [ "multi-user.target" ];
+      reloadTriggers = [ haproxyCfg ];
       serviceConfig = {
         User = cfg.user;
         Group = cfg.group;
