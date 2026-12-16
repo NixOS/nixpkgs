@@ -24,6 +24,11 @@ rustPlatform.buildRustPackage rec {
   PMD_STATIC_SQLITE = "1";
   nativeBuildInputs = [ gcc ];
 
+  # This test runs a native binary that is not available in the sandbox.
+  checkFlags = [
+    "--skip=language_phase7_interpreter_and_native"
+  ];
+
   meta = {
     description = "128-bit binary programming language designed for AI agents";
     homepage = "https://pmdlang.com";
