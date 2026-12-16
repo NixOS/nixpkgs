@@ -7,7 +7,7 @@
   libtiff,
   librsvg,
   libiconv,
-  bash,
+  bashNonInteractive,
   versionCheckHook,
   testers,
 }:
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libtiff
     libiconv
-    bash
+    bashNonInteractive
   ];
 
   enableParallelBuilding = true;
