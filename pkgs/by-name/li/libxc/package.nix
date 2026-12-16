@@ -17,7 +17,7 @@ let
   };
 
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libxc";
   inherit version;
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
     owner = "libxc";
     repo = "libxc";
     rev = version;
-    hash = versionHashes."${version}";
+    hash = versionHashes."${finalAttrs.version}";
   };
 
   patches = lib.optionals (lib.versionOlder version "7.1.0") [
@@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
     "out"
     "dev"
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     perl
@@ -92,4 +95,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ markuskowa ];
   };
-}
+})
