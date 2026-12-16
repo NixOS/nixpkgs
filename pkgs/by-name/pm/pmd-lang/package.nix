@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage rec {
       asl20
     ];
     mainProgram = "pmd";
+    maintainers = with lib.maintainers; [ pmdlang ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }
