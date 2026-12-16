@@ -208,8 +208,20 @@ stdenv.mkDerivation (finalAttrs: {
     (enableFeature realtimeOnlySupport "realtime-only")
     (enableFeature ontheflyBitpackingSupport "onthefly-bitpacking")
     (enableFeature errorConcealmentSupport "error-concealment")
-    # Shared libraries are only supported on ELF platforms
-    (if isDarwin || isCygwin then "--enable-static --disable-shared" else "--enable-shared")
+  ]
+  # Shared libraries are only supported on ELF platforms
+  ++ (
+    if isDarwin || isCygwin then
+      [
+        "--enable-static"
+        "--disable-shared"
+      ]
+    else
+      [
+        "--enable-shared"
+      ]
+  )
+  ++ [
     (enableFeature smallSupport "small")
     (enableFeature postprocVisualizerSupport "postproc-visualizer")
     (enableFeature unitTestsSupport "unit-tests")
