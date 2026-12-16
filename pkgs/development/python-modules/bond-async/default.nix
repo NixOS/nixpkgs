@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bond-async";
-  version = "0.2.1";
+  version = "0.2.3";
 
   pyproject = true;
 
@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
     owner = "bondhome";
     repo = "bond-async";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YRJHUOYFLf4dtQGIFKHLdUQxWTnZzG1MPirMsGvDor8=";
+    hash = "sha256-mJt12GofqKPmMBnrwPNUBVUXBxlvTMYV3xV5Skkjz8A=";
   };
 
   build-system = [ setuptools ];
