@@ -23,34 +23,17 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "lidarr";
-  version = "3.1.6.5079";
+  version = "4.0.0.5292";
 
   src = fetchFromGitHub {
     owner = "Lidarr";
     repo = "Lidarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vazxW5aYlUjXo2SNSyspc+hk1HoLHI0brbm7e/qSrk0=";
+    hash = "sha256-4Zyw8Y2i9TlwDgTLcUYUqYsM360cvA4mE5KvA6mhY9s=";
   };
-
-  patches = [
-    # Fix connections to Jellyfin 12+ (https://github.com/Lidarr/Lidarr/pull/6101).
-    (fetchpatch {
-      url = "https://github.com/Lidarr/Lidarr/commit/608e166d9f678e94a1d36443b9375adc90a9fa23.patch";
-      hash = "sha256-3EaTimNFKhqwPk+LofdSPq7B/aCmuU7l8s86aeZKHfU=";
-    })
-    (fetchpatch {
-      url = "https://github.com/Lidarr/Lidarr/commit/f03db6a885f3ef1bef4b1d5c4f1e6d2a1ec8d8b6.patch";
-      hash = "sha256-JIZk1NEBhHs0hWQTqFx+evOFyziW5mwMIGPfkzT2y5w=";
-    })
-    (fetchpatch {
-      url = "https://github.com/Lidarr/Lidarr/commit/77de65260250020be99e417b027752b1f1730c08.patch";
-      hash = "sha256-xa11hiJDbzRPhzeTQrLjz0xZ6Rz4gemyl0HLC7UDdv4=";
-    })
-  ];
 
   postPatch = ''
     mv src/NuGet.config NuGet.Config
-    rm -r src/Runtimes
   '';
 
   strictDeps = true;
@@ -61,19 +44,19 @@ buildDotnetModule (finalAttrs: {
     cp -a -- ${finalAttrs.passthru.frontend} "$dotnetInstallPath"/UI
     cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
     ln -sf -- ${libsqlite3} "$dotnetInstallPath"/libe_sqlite3${sharedLibrary}
-    ln -s -- ${fpcalc} "$dotnetInstallPath"/fpcalc
+    ln -sf -- ${fpcalc} "$dotnetInstallPath"/fpcalc
   '';
 
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   doCheck = true;
 
   preCheck = ''
-    ln -sf -- ${libsqlite3} _tests/net8.0/${rid}/libe_sqlite3${sharedLibrary}
-    ln -s -- ${fpcalc} _tests/net8.0/${rid}/fpcalc
+    ln -sf -- ${libsqlite3} _tests/net10.0/${rid}/libe_sqlite3${sharedLibrary}
+    ln -sf -- ${fpcalc} _tests/net10.0/${rid}/fpcalc
   '';
 
   __darwinAllowLocalNetworking = true; # for tests
@@ -98,7 +81,7 @@ buildDotnetModule (finalAttrs: {
   ];
 
   dotnetFlags = [
-    "--property:TargetFramework=net8.0"
+    "--property:TargetFramework=net10.0"
     "--property:EnableAnalyzers=false"
     # Override defaults in src/Directory.Build.props that use current time.
     "--property:Copyright=Copyright lidarr.audio (${finalAttrs.meta.license.fullName})"
@@ -163,7 +146,7 @@ buildDotnetModule (finalAttrs: {
 
       yarnOfflineCache = fetchYarnDeps {
         yarnLock = "${finalAttrs.src}/yarn.lock";
-        hash = "sha256-Jq2O7gvB+PKcz6uDBMg7ox6/Bu+pikXH6JGuLfKG5fI=";
+        hash = "sha256-q0mQ4ef0YZlwfwPcQwaJCt5+nGPIldRGSnw0MdGNSKQ=";
       };
 
       yarnBuildFlags = [ "--env=production" ];
