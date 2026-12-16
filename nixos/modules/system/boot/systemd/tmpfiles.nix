@@ -148,6 +148,10 @@ let
 in
 {
   options = {
+    system.tmpfiles.systemd.enable = lib.mkEnableOption "systemd tmpfiles" // {
+      default = true;
+    };
+
     systemd.tmpfiles.rules = mkOption {
       type = types.listOf types.str;
       default = [ ];
@@ -194,7 +198,7 @@ in
     };
   };
 
-  config = {
+  config = mkIf config.system.tmpfiles.systemd.enable {
     warnings =
       let
         paths = lib.filter (path: path != null && lib.hasPrefix "/etc/tmpfiles.d/" path) (
@@ -228,63 +232,6 @@ in
           ) paths
         ) cfg.settings
       ));
-
-    systemd.additionalUpstreamSystemUnits = [
-      "systemd-tmpfiles-clean.service"
-      "systemd-tmpfiles-clean.timer"
-      "systemd-tmpfiles-setup-dev-early.service"
-      "systemd-tmpfiles-setup-dev.service"
-      "systemd-tmpfiles-setup.service"
-    ];
-
-    systemd.additionalUpstreamUserUnits = [
-      "systemd-tmpfiles-clean.service"
-      "systemd-tmpfiles-clean.timer"
-      "systemd-tmpfiles-setup.service"
-    ];
-
-    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
-    # service is not pulled into the normal boot process. It only exists for
-    # switch-to-configuration.
-    #
-    # This needs to be a separate unit because it does not execute
-    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
-    # once at boot time.
-    #
-    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
-    systemd.services."systemd-tmpfiles-resetup" = {
-      description = "Re-setup tmpfiles on a system that is already running.";
-
-      requiredBy = [ "sysinit-reactivation.target" ];
-      after = [
-        "local-fs.target"
-        "systemd-sysusers.service"
-        "systemd-journald.service"
-      ];
-      before = [
-        "sysinit-reactivation.target"
-        "shutdown.target"
-      ];
-      conflicts = [ "shutdown.target" ];
-      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
-
-      unitConfig.DefaultDependencies = false;
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
-        SuccessExitStatus = "DATAERR CANTCREAT";
-        ImportCredential = [
-          "tmpfiles.*"
-          "loging.motd"
-          "login.issue"
-          "network.hosts"
-          "ssh.authorized_keys.root"
-        ];
-        RestrictSUIDSGID = false;
-      };
-    };
 
     environment.etc = {
       "tmpfiles.d".source =
@@ -359,6 +306,63 @@ in
       "R! /etc/passwd.lock                   -    -    -    - -"
       "R! /etc/shadow.lock                   -    -    -    - -"
     ];
+
+    systemd.additionalUpstreamSystemUnits = [
+      "systemd-tmpfiles-clean.service"
+      "systemd-tmpfiles-clean.timer"
+      "systemd-tmpfiles-setup-dev-early.service"
+      "systemd-tmpfiles-setup-dev.service"
+      "systemd-tmpfiles-setup.service"
+    ];
+
+    systemd.additionalUpstreamUserUnits = [
+      "systemd-tmpfiles-clean.service"
+      "systemd-tmpfiles-clean.timer"
+      "systemd-tmpfiles-setup.service"
+    ];
+
+    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
+    # service is not pulled into the normal boot process. It only exists for
+    # switch-to-configuration.
+    #
+    # This needs to be a separate unit because it does not execute
+    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
+    # once at boot time.
+    #
+    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
+    systemd.services."systemd-tmpfiles-resetup" = {
+      description = "Re-setup tmpfiles on a system that is already running.";
+
+      requiredBy = [ "sysinit-reactivation.target" ];
+      after = [
+        "local-fs.target"
+        "systemd-sysusers.service"
+        "systemd-journald.service"
+      ];
+      before = [
+        "sysinit-reactivation.target"
+        "shutdown.target"
+      ];
+      conflicts = [ "shutdown.target" ];
+      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+
+      unitConfig.DefaultDependencies = false;
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
+        SuccessExitStatus = "DATAERR CANTCREAT";
+        ImportCredential = [
+          "tmpfiles.*"
+          "loging.motd"
+          "login.issue"
+          "network.hosts"
+          "ssh.authorized_keys.root"
+        ];
+        RestrictSUIDSGID = false;
+      };
+    };
 
     boot.initrd.systemd = {
       additionalUpstreamUnits = [
