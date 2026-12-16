@@ -25,6 +25,10 @@
       wait_for_prowlarr()
       prowlarr_api("tag", """--json '{"label": "migrated"}'""")
 
+    with subtest("Prowlarr leaves updates to Nix"):
+      status = json.loads(prowlarr_api("system/status"))
+      assert status["packageUpdateMechanism"] == "external", status
+
     with subtest("Prowlarr's state moves to a custom data directory"):
       machine.succeed("systemctl stop prowlarr.service")
       machine.succeed("mv /var/lib/private/prowlarr /srv/prowlarr")
