@@ -11,13 +11,13 @@ in
 
 stdenvNoCC.mkDerivation {
   pname = "librime-lua";
-  version = "0-unstable-2026-11-29";
+  version = "0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "hchunhui";
     repo = "librime-lua";
-    rev = "40a921789af817afbd8691a2f2a08b63812f1cc0";
-    hash = "sha256-pUQQlKGfCMre65FZhiTRg6oO4WeBluaJyXNlGAwHuFY=";
+    rev = "e4f42df4b6fe12c448926cf6d0a46fe594d92d9f";
+    hash = "sha256-zqfD3Ns4w9wmPI3PXbSfR/EN2Ji2yowBKRXsz3gUdGc=";
   };
 
   propagatedBuildInputs = [ lua ];
