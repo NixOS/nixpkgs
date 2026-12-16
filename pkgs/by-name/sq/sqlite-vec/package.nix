@@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bM0IYcI84PSKBVHKlY+j+dK6bnqO9UPHJixgb/1+Cow=";
   };
 
+  patches = [
+    # Fix locale-dependent JSON float parsing in fvec_from_value
+    # https://github.com/asg017/sqlite-vec/pull/303
+    ./303.patch
+  ];
+
   nativeBuildInputs = [ gettext ];
 
   buildInputs = [ sqlite ];
