@@ -1,9 +1,9 @@
 {
   _experimental-update-script-combinators,
-  buildGoModule,
   cargo,
   cmake,
   fetchFromGitHub,
+  fetchGoModules,
   fetchpatch,
   go,
   lib,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
   ];
 
-  netfilter = buildGoModule {
+  netfilter = fetchGoModules {
     pname = "${finalAttrs.pname}-netfilter";
     inherit (finalAttrs)
       version
@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
       patches
       ;
     modRoot = "linux/netfilter";
-    vendorHash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
+    hash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace extension/socks5proxy/bin/CMakeLists.txt \
       --replace-fail '${"$"}{SYSTEMD_UNIT_DIR}' '${"$"}{CMAKE_INSTALL_LIBDIR}/systemd/system'
 
-    ln -s '${finalAttrs.netfilter.goModules}' linux/netfilter/vendor
+    ln -s '${finalAttrs.netfilter}' linux/netfilter/vendor
 
     patchShebangs scripts/utils/xlifftool.py
   '';

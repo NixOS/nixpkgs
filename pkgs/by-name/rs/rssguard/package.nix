@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  buildGoModule,
+  fetchGoModules,
   cmake,
   go,
   icu,
@@ -103,13 +103,12 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    goModules =
-      (buildGoModule {
-        pname = "rssguard-article-extractor";
-        inherit (finalAttrs) version src;
-        modRoot = "resources/scripts/standalone/article-extractor";
-        vendorHash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
-      }).goModules;
+    goModules = fetchGoModules {
+      pname = "rssguard-article-extractor";
+      inherit (finalAttrs) version src;
+      modRoot = "resources/scripts/standalone/article-extractor";
+      hash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
+    };
     updateScript = nix-update-script { };
   };
 
