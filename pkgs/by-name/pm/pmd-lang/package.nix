@@ -9,6 +9,8 @@ rustPlatform.buildRustPackage rec {
   pname = "pmd-lang";
   version = "1.0.28";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "PMD-Lang";
     repo = "pmd";
