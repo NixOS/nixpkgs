@@ -89,6 +89,22 @@ let
     gcc.cc.lib
   ];
 
+  isGccWrapper = p: lib.isDerivation p && p.isGNU or false && lib.isDerivation (p.cc or null);
+
+  mkGccInstallation =
+    wrapper:
+    runCommandLocal "${wrapper.cc.name}-fhsenv-gcc-installation" { } ''
+      mkdir -p $out/lib $out/include
+      if [ -d ${wrapper.cc}/lib/gcc ]; then
+        ln -s ${wrapper.cc}/lib/gcc $out/lib/gcc
+      fi
+      if [ -d ${wrapper.cc}/include/c++ ]; then
+        ln -s ${wrapper.cc}/include/c++ $out/include/c++
+      fi
+    '';
+
+  gccInstallations = paths: map mkGccInstallation (lib.filter isGccWrapper paths);
+
   ldconfig = writeShellScriptBin "ldconfig" ''
     # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we use 32-bit ldconfig when we have them
     exec ${
@@ -189,7 +205,8 @@ let
         ensureGsettingsSchemasIsDirectory
       ]
       ++ baseTargetPaths
-      ++ targetPaths;
+      ++ targetPaths
+      ++ gccInstallations targetPaths;
     in
     pickOutputs basePaths [
       "out"
@@ -199,7 +216,7 @@ let
 
   paths32 = lib.optionals isMultiBuild (
     let
-      basePaths = baseMultiPaths ++ multiPaths;
+      basePaths = baseMultiPaths ++ multiPaths ++ gccInstallations multiPaths;
     in
     pickOutputs basePaths [
       "out"

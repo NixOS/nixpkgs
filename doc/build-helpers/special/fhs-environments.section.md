@@ -65,3 +65,26 @@ Running `nix-shell` on it would drop you into a shell inside an FHS env where th
 You can build a wrapper by running your binary in `runScript`, e.g. `./bin/start.sh`. Relative paths work as expected.
 
 Additionally, the FHS builder links all relocated gsettings-schemas (the glib setup-hook moves them to `share/gsettings-schemas/${name}/glib-2.0/schemas`) to their standard FHS location. This means you don't need to wrap binaries with `wrapGApps*` hook.
+
+To use Clang with the GCC runtime inside the sandbox, add a GCC wrapper to `targetPkgs`:
+
+```nix
+{
+  pkgs ? import <nixpkgs> { },
+}:
+
+(pkgs.buildFHSEnv {
+  name = "clang-env";
+  targetPkgs = pkgs: [
+    pkgs.gcc
+    pkgs.llvmPackages.clang-unwrapped
+    pkgs.binutils-unwrapped
+    pkgs.glibc.dev
+  ];
+}).env
+```
+
+Inside this environment, `clang -v` prints `Selected GCC installation: /usr/lib64/gcc/x86_64-unknown-linux-gnu/<version>`.
+For each GCC wrapper in `targetPkgs` or `multiPkgs`, the environment contains the GCC installation directory at `/usr/lib/gcc/<triple>/<version>` and the libstdc++ headers at `/usr/include/c++/<version>`.
+For 32-bit `multiPkgs`, the GCC installation directory is at `/usr/lib32/gcc/<triple>/<version>`.
+Clang and other compilers that find the host GCC in these paths use these files to link C and C++ programs.
