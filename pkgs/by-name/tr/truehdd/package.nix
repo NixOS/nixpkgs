@@ -6,7 +6,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "truehdd";
-  version = "0.7.1";
+  version = "0.8.0";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "truehdd";
     repo = "truehdd";
     tag = finalAttrs.version;
-    hash = "sha256-FTWZ2o6Cl1TPwh3t+c1r/pT/NGmMDRI3nS2DOWyIxfg=";
+    hash = "sha256-sfl4yN6xhWeU+x7DgpZbFjO0QtaRoYLFKJf98Ccxo+U=";
   };
 
-  cargoHash = "sha256-8DRzRwswv+U2VoPPd6nlCwAHZTh+gipi8hMFHAxSr4A=";
+  cargoHash = "sha256-exAG74h37JazIEwTzKrmhc/UhviWCQ7GYfOu4HL3on8=";
 
   env.VERGEN_GIT_DESCRIBE = finalAttrs.version;
 
