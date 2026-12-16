@@ -19,20 +19,22 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ jdk11 ];
 
   installPhase = ''
-            mkdir -p $out/bin $out/lib
-            
-            if [ -d "bioformats2raw-${finalAttrs.version}" ]; then
-              cp -r bioformats2raw-${finalAttrs.version}/* $out/lib/
-            else
-              cp -r . $out/lib/
-            fi
-            
-            cat <<EOF > $out/bin/bioformats2raw
+        mkdir -p $out/bin $out/lib
+        
+        # Copy all JARs from anywhere in the unpack tree to $out/lib
+        find . -name "*.jar" -exec cp {} $out/lib/ \;
+        
+        # Specifically preserve the logback config in the standard location
+        # search for logback.xml and place it in $out/lib/config/logback.xml
+        mkdir -p $out/lib/config
+        find . -name "logback.xml" -exec cp {} $out/lib/config/logback.xml \;
+        
+        cat <<EOF > $out/bin/bioformats2raw
     #!/bin/sh
     export JAVA_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
-    exec ${jdk11}/bin/java \$JAVA_OPTS -jar $out/lib/bioformats2raw-${finalAttrs.version}.jar "\$@"
+    exec ${jdk11}/bin/java \$JAVA_OPTS -cp "$out/lib/*" -jar $out/lib/bioformats2raw-${finalAttrs.version}.jar "\$@"
     EOF
-            chmod +x $out/bin/bioformats2raw
+        chmod +x $out/bin/bioformats2raw
   '';
 
   meta = with lib; {
