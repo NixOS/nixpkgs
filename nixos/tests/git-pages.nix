@@ -15,7 +15,7 @@
         # grants for one. nginx takes port 80 in front of it.
         pages = "tcp/:81";
         # A single dash disables a listener.
-        caddy = "-";
+        proxy = "-";
       };
       # The secrets file takes the same keys as `settings` and wins over it, so
       # a moved metrics endpoint shows that git-pages read it.

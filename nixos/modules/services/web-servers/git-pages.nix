@@ -56,7 +56,7 @@ in
 
         This has no effect while that listener keeps its default address, which
         accepts connections from localhost only. The
-        {option}`services.git-pages.settings.server.caddy` and
+        {option}`services.git-pages.settings.server.proxy` and
         {option}`services.git-pages.settings.server.metrics` endpoints stay
         closed; they are for a reverse proxy and for a metrics scraper on the
         same host.
@@ -147,7 +147,7 @@ in
             '';
           };
 
-          caddy = lib.mkOption {
+          proxy = lib.mkOption {
             type = lib.types.str;
             default = "tcp/localhost:3001";
             description = ''
