@@ -2994,6 +2994,15 @@ let
       '';
     });
 
+    jfa = old.jfa.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
     lisat = old.lisat.overrideAttrs (attrs: {
       env = attrs.env or { } // {
         LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
