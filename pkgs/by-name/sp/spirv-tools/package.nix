@@ -8,6 +8,7 @@
   ctestCheckHook,
   gtest,
   python3,
+  bashNonInteractive,
   re2,
   spirv-headers,
 }:
@@ -62,9 +63,13 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
 
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
   nativeCheckInputs = [
     ctestCheckHook
   ];
+
+  strictDeps = true;
 
   cmakeFlags = [
     "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers}"
