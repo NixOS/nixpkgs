@@ -563,7 +563,6 @@ with lib.maintainers;
       eljamm
       ethancedwards8
       phanirithvij
-      prince213
     ];
     scope = "Maintain NGI-supported software.";
     shortName = "NGI";
