@@ -9,6 +9,8 @@
   lz4,
   protobuf,
   snappy,
+  symlinkJoin,
+  testers,
   zlib,
   zstd,
 }:
@@ -87,6 +89,26 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.ORC_FORMAT_URL = orc-format;
 
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+    cmakeFlags =
+      let
+        full =
+          pkg:
+          symlinkJoin {
+            inherit (pkg) name;
+            paths = pkg.all;
+          };
+      in
+      [
+        (lib.cmakeFeature "LZ4_HOME" "${full lz4}")
+        (lib.cmakeFeature "PROTOBUF_HOME" "${protobuf'.full}")
+        (lib.cmakeFeature "SNAPPY_HOME" "${full snappy}")
+        (lib.cmakeFeature "ZLIB_HOME" "${full zlib}")
+        (lib.cmakeFeature "ZSTD_HOME" "${full zstd}")
+      ];
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -96,5 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = [ ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "orc" ];
   };
 })
