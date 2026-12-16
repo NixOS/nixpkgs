@@ -124,8 +124,10 @@ stdenv.mkDerivation (
       ]
       ++ optional (stdenv.hostPlatform.isStatic && (lib.versionOlder version "4.08")) "-no-shared-libs"
       ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform && lib.versionOlder version "4.08") [
-        "-host ${stdenv.hostPlatform.config}"
-        "-target ${stdenv.targetPlatform.config}"
+        "-host"
+        stdenv.hostPlatform.config
+        "-target"
+        stdenv.targetPlatform.config
       ]
       ++ optional noNakedPointers (flags "--disable-naked-pointers" "-no-naked-pointers")
       ++ optional finalArgs.doCheck "--enable-ocamltest";
@@ -195,7 +197,7 @@ stdenv.mkDerivation (
         AS="${stdenv.cc}/bin/cc -c" ASPP="${stdenv.cc}/bin/cc -c"
       ''
       + optionalString (lib.versionOlder version "4.08" && stdenv.hostPlatform.isStatic) ''
-        configureFlagsArray+=("-cc" "$CC" "-as" "$AS" "-partialld" "$LD -r")
+        configureFlags+=("-cc" "$CC" "-as" "$AS" "-partialld" "$LD -r")
       '';
     postBuild = ''
       mkdir -p $out/include
@@ -208,6 +210,8 @@ stdenv.mkDerivation (
 
     checkTarget = "tests";
     inherit doCheck;
+
+    __structuredAttrs = true;
 
     meta = {
       homepage = "https://ocaml.org/";
