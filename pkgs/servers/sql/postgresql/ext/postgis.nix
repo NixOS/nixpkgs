@@ -36,6 +36,9 @@ let
 in
 postgresqlBuildExtension (finalAttrs: {
   pname = "postgis";
+  # Keep the starting version in passthru.tests.upgrade pinned to 3.6.4.
+  # It tests migration from bundled extensions to the current standalone packages.
+  # Revisit the test when we drop support for upgrades from PostGIS 3.6.
   version = "3.7.0";
 
   outputs = [
@@ -189,6 +192,8 @@ postgresqlBuildExtension (finalAttrs: {
       name = "postgis-test-upgrade";
       withPackages = [ "address_standardizer" ] ++ lib.optional withTiger "postgis_tiger_geocoder";
       postgresqlStartCommands = "${oldServer}/bin/pg_ctl start";
+      # Use a made-up abbreviation (NIXRD) so the assertion after the upgrade
+      # checks that a custom entry survived without relying on upstream data.
       postgresqlTestSetupPost = ''
         psql -v ON_ERROR_STOP=1 <<'SQL'
           CREATE EXTENSION postgis VERSION '${bundled.version}';
