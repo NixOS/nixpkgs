@@ -133,6 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "crypto" "gnutls")
     # interactive test environment relies on dbus-run-session
     (lib.mesonEnable "test_setup" finalAttrs.finalPackage.doCheck)
+  ]
+  ++ lib.optionals abrmdSupport [
+    # Add dependencies on TCTI modules required for user‐space TPM resource
+    # manager support so that they can be loaded at run time through dlopen().
+    "-Dc_link_args=-Wl,--push-state,--no-as-needed -ltss2-tcti-tabrmd -ltss2-tcti-device -Wl,--pop-state"
   ];
 
   doCheck = stdenv.hostPlatform.isLinux && withIntrospection;
@@ -145,12 +150,6 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace meson.build --replace-fail \
       "exe_wrapper: dbus_run_session," \
       "exe_wrapper: [dbus_run_session, '--config-file=${dbus}/share/dbus-1/session.conf'${lib.optionalString withTpm2Tss ", '${lib.getExe tpm-emu}'"}],"
-  '';
-
-  preConfigure = lib.optionalString abrmdSupport ''
-    # Add dependencies on TCTI modules required for user‐space TPM resource
-    # manager support so that they can be loaded at run time through dlopen().
-    mesonFlagsArray+=("-Dc_link_args=-Wl,--push-state,--no-as-needed -ltss2-tcti-tabrmd -ltss2-tcti-device -Wl,--pop-state")
   '';
 
   preCheck = ''
@@ -213,6 +212,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library for storing and retrieving passwords and other secrets";
