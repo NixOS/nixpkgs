@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   pythonOlder,
-  fetchFromGitea,
+  fetchFromCodeberg,
   setuptools,
   setuptools-scm,
   pyusb,
@@ -17,8 +17,7 @@ buildPythonPackage {
   pyproject = true;
   disabled = pythonOlder "3.11";
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "atufi";
     repo = "reinkpy";
     rev = "56af2c8277059f3ddccd9e4b9b51cfac65569531";
