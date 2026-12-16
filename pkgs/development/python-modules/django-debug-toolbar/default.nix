@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "django-debug-toolbar";
-  version = "8.0.0";
+  version = "9.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-commons";
     repo = "django-debug-toolbar";
     tag = version;
-    hash = "sha256-OwMul+wGKLU9LwybsCtqV51lp/CQvexP0TWJSg8E3iQ=";
+    hash = "sha256-aw0fXXPDIL1a4UAG1mtAqCmn3WZoQAKIzv1DYkmEWfw=";
   };
 
   postPatch = ''
