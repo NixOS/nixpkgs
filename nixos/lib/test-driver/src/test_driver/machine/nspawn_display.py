@@ -133,6 +133,26 @@ class X11Display:
             )
         return ppm
 
+    def vnc_command(self, server_executable: Path, socket_path: Path) -> list[str]:
+        return [
+            str(server_executable),
+            "-display",
+            ":0",
+            "-auth",
+            "/root/.Xauthority",
+            "-unixsock",
+            str(socket_path),
+            "-desktop",
+            f"{self.machine.name} (nspawn)",
+            # Suppress the password warning for our private Unix socket.
+            "-nopw",
+            # Disable IPv4 and IPv6 TCP listeners; use only the Unix socket.
+            "-rfbport",
+            "0",
+            "-rfbportv6",
+            "0",
+        ]
+
 
 @dataclass
 class WaylandDisplay:
@@ -183,10 +203,24 @@ class WaylandDisplay:
         self.machine.succeed(shlex.join(["grim", "-t", "ppm", str(target)]))
         return ppm
 
+    def vnc_command(self, server_executable: Path, socket_path: Path) -> list[str]:
+        # Forward the test shell's session to the transient service.
+        return [
+            "--setenv=XDG_RUNTIME_DIR",
+            "--setenv=WAYLAND_DISPLAY",
+            str(server_executable),
+            "--config=/dev/null",
+            "--unix-socket",
+            "--disable-resizing",
+            "--name",
+            f"{self.machine.name} (nspawn)",
+            str(socket_path),
+        ]
+
 
 class NspawnVncConfiguration(BaseModel):
-    x11vnc: Path
-    tigervnc: Path
+    server: Path
+    viewer: Path
 
 
 def _container_running(machine: "NspawnMachine") -> bool:
@@ -200,12 +234,12 @@ class VncServer:
     def __init__(
         self,
         machine: "NspawnMachine",
-        x11vnc_executable: Path,
+        server_executable: Path,
         socket_path: Path,
         stop_event: threading.Event,
     ) -> None:
         self.machine = machine
-        self.x11vnc_executable = x11vnc_executable
+        self.server_executable = server_executable
         self.socket_path = socket_path
         self.stop_event = stop_event
 
@@ -213,24 +247,9 @@ class VncServer:
         container_socket = Path("/tmp/shared") / self.socket_path.relative_to(
             self.machine.shared_dir
         )
-        return [
-            str(self.x11vnc_executable),
-            "-display",
-            ":0",
-            "-auth",
-            "/root/.Xauthority",
-            "-unixsock",
-            str(container_socket),
-            "-desktop",
-            f"{self.machine.name} (nspawn)",
-            # Suppress the password warning for our private Unix socket.
-            "-nopw",
-            # Disable IPv4 and IPv6 TCP listeners; use only the Unix socket.
-            "-rfbport",
-            "0",
-            "-rfbportv6",
-            "0",
-        ]
+        return self.machine.display.vnc_command(
+            self.server_executable, container_socket
+        )
 
     def __enter__(self) -> Self:
         command = shlex.join(
@@ -324,7 +343,7 @@ class VncViewer:
 
 
 class NspawnVnc:
-    """Show a container's default X11 display in TigerVNC."""
+    """Show a container's configured graphical display in TigerVNC."""
 
     def __init__(
         self, machine: "NspawnMachine", configuration: NspawnVncConfiguration
@@ -353,7 +372,7 @@ class NspawnVnc:
                 host_socket = Path(directory) / "vnc.sock"
                 with VncServer(
                     self.machine,
-                    self.configuration.x11vnc,
+                    self.configuration.server,
                     host_socket,
                     self.stop_event,
                 ) as server:
@@ -362,7 +381,7 @@ class NspawnVnc:
 
                     with VncViewer(
                         self.machine,
-                        self.configuration.tigervnc,
+                        self.configuration.viewer,
                         host_socket,
                         self.stop_event,
                     ) as viewer:

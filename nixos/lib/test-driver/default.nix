@@ -77,6 +77,7 @@ buildPythonApplication {
     tests = removeAttrs nixosTests.nixos-test-driver [
       "containers"
       "nspawn-interactive"
+      "nspawn-interactive-wayland"
     ];
 
     # Not only test-driver specific things, but also tests verifying

@@ -50,11 +50,11 @@ in
               type = types.nullOr (
                 types.submodule {
                   options = {
-                    x11vnc = lib.mkOption {
+                    server = lib.mkOption {
                       internal = true;
                       type = types.path;
                     };
-                    tigervnc = lib.mkOption {
+                    viewer = lib.mkOption {
                       internal = true;
                       type = types.path;
                     };
