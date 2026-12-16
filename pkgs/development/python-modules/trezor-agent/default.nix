@@ -29,6 +29,11 @@ buildPythonPackage (finalAttrs: {
     trezor
   ];
 
+  optional-dependencies = {
+    # Bluetooth, for the Trezor Safe 7
+    ble = trezor.optional-dependencies.ble;
+  };
+
   doCheck = false;
   pythonImportsCheck = [ "trezor_agent" ];
 
