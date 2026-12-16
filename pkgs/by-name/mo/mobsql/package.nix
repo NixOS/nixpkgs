@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
     runHook postCheck
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "GTFS to SQLite import utility";
     longDescription = ''
