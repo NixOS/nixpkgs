@@ -25,6 +25,16 @@
   nixosTests,
 }:
 
+let
+  # FreeRDP 3 defaults to WITH_ABSOLUTE_PLUGIN_LOAD_PATHS=ON on Linux, which
+  # causes libfreerdp-client3 to look for plugins strictly under its own store
+  # path and ignore LD_LIBRARY_PATH, breaking guac-common-svc (rdpsnd/rdpdr).
+  freerdp' = freerdp.overrideAttrs (old: {
+    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+      (lib.cmakeBool "WITH_ABSOLUTE_PLUGIN_LOAD_PATHS" false)
+    ];
+  });
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "guacamole-server";
   version = "1.6.0-unstable-2026-08-16";
@@ -55,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
     ffmpeg-headless
-    freerdp
+    freerdp'
     libjpeg_turbo
     libossp_uuid
     libpng
@@ -79,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postInstall = ''
-    ln -s ${freerdp}/lib/* $out/lib/
+    ln -s ${freerdp'}/lib/* $out/lib/
     wrapProgram $out/sbin/guacd --prefix LD_LIBRARY_PATH ":" $out/lib
   '';
 
