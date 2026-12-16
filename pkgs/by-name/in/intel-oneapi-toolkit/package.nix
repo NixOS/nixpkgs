@@ -271,7 +271,7 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s "${glibc}/lib/"* fhs-root/lib64/
     bwrap \
       --bind fhs-root / \
-      --bind /nix /nix \
+      --bind "$NIX_STORE" "$NIX_STORE" \
       --ro-bind /bin /bin \
       --dev /dev \
       --proc /proc \
