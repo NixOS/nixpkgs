@@ -24,10 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
   buildInputs = [ obs-studio ];
 
-  cmakeFlags = [
-    (lib.cmakeBool "LINUX_PORTABLE" false)
-  ];
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

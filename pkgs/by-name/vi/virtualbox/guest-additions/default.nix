@@ -20,9 +20,9 @@
   kernelModuleMakeFlags,
 }:
 let
-  virtualboxVersion = "7.2.22";
+  virtualboxVersion = "7.2.24";
   virtualboxSubVersion = "";
-  virtualboxSha256 = "440a2b3eeb46e7e992961b70ef24f43e95b3c99fa2ab30aac20b963ef9e91ad7";
+  virtualboxSha256 = "5edaf2571f419052470d2884ec38896867300b6314b2acf752591854c07c82d8";
 
   platform =
     if stdenv.hostPlatform.isAarch64 then

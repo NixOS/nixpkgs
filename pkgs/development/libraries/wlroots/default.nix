@@ -109,6 +109,8 @@ let
 
       mesonFlags = [
         (lib.mesonEnable "xwayland" finalAttrs.enableXWayland)
+        # https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Packaging-recommendations
+        (lib.mesonBool "werror" false)
       ]
       # The other allocator, udmabuf, is a linux-specific API
       ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
