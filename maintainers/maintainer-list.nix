@@ -6000,6 +6000,12 @@
     name = "Changsheng Wu";
     githubId = 2083950;
   };
+  congwang-mk = {
+    email = "cwang@multikernel.io";
+    github = "congwang-mk";
+    githubId = 227915880;
+    name = "Cong Wang";
+  };
   connerohnesorge = {
     email = "conneroisu@outlook.com";
     github = "connerohnesorge";
