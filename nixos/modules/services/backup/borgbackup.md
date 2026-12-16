@@ -144,13 +144,18 @@ To backup your home directory to borgbase you have to:
       services.borgbackup.jobs = {
         my_Remote_Backup = {
           paths = [ "/" ];
-          exclude = [ "/nix" "'**/.cache'" ];
-          repo =  "zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo";
+          exclude = [
+            "/nix"
+            "'**/.cache'"
+          ];
+          repo = "zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo";
           encryption = {
             mode = "repokey-blake2";
             passCommand = "cat /run/keys/borgbackup_passphrase";
           };
-          environment = { BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase"; };
+          environment = {
+            BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase";
+          };
           compression = "auto,lzma";
           startAt = "daily";
         };

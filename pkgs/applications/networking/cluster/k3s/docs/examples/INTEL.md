@@ -14,7 +14,9 @@ This article makes the following assumptions:
 Add the following NixOS configuration to enable the Intel driver (necessary on headless deployments):
 
 ```nix
-services.xserver.videoDrivers = [ "i915" ];
+{
+  services.xserver.videoDrivers = [ "i915" ];
+}
 ```
 
 After rebuilding the configuration, reboot the host for the driver to be assigned to the GPU.

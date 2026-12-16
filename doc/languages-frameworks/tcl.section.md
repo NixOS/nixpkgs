@@ -20,7 +20,12 @@ If you are using `mkTclDerivation`, `--enable-stubs` will be automatically added
 Here is a simple package example to be called with `tclPackages.callPackage`.
 
 ```nix
-{ lib, fetchzip, mkTclDerivation, openssl }:
+{
+  lib,
+  fetchzip,
+  mkTclDerivation,
+  openssl,
+}:
 
 mkTclDerivation (finalAttrs: {
   pname = "tcltls";

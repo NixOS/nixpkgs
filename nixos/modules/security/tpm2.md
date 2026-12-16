@@ -83,24 +83,28 @@ They include:
 A typical configuration is:
 
 ```nix
-security.tpm2 = {
+{
+  security.tpm2 = {
     enable = true;
     pkcs11.enable = true;
 
     tctiEnvironment.enable = true;
+  };
 }
 ```
 
 Or to use the `tpm2-abrmd` resource manager:
 
 ```nix
-security.tpm2 = {
+{
+  security.tpm2 = {
     enable = true;
     abrmd.enable = true;
     pkcs11.enable = true;
 
     tctiEnvironment.enable = true;
     tctiEnvironment.interface = "tabrmd";
+  };
 }
 ```
 
@@ -121,9 +125,11 @@ The `tss2` command line utility in `tpm2-tools` will use this file by default.
 If you wish to customize it, you can do so like this:
 
 ```nix
-security.tpm2.fapi = {
+{
+  security.tpm2.fapi = {
     profileName = "P_RSA2048SHA256";
-};
+  };
+}
 ```
 
 This example changes the cryptographic profile from the default P_ECCP256SHA256 to P_RSA2048SHA256.

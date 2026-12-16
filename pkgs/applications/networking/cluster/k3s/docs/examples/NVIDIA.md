@@ -5,33 +5,37 @@
 ## Enable the Nvidia driver
 
 ```nix
-hardware.nvidia = {
-  open = true;
-  package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
-  nvidiaSettings = true;
-};
+{
+  hardware.nvidia = {
+    open = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
+    nvidiaSettings = true;
+  };
 
-# Hack for getting the nvidia driver recognized
-services.xserver = {
-  enable = false;
-  videoDrivers = [ "nvidia" ];
-};
+  # Hack for getting the nvidia driver recognized
+  services.xserver = {
+    enable = false;
+    videoDrivers = [ "nvidia" ];
+  };
 
-nixpkgs.config.allowUnfreePackages = [
-  "nvidia-x11"
-  "nvidia-settings"
-];
+  nixpkgs.config.allowUnfreePackages = [
+    "nvidia-x11"
+    "nvidia-settings"
+  ];
+}
 ```
 
 Also, enable the Nvidia container toolkit:
 
 ```nix
-hardware.nvidia-container-toolkit.enable = true;
-hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
+{
+  hardware.nvidia-container-toolkit.enable = true;
+  hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
 
-environment.systemPackages = with pkgs; [
-  nvidia-container-toolkit
-];
+  environment.systemPackages = with pkgs; [
+    nvidia-container-toolkit
+  ];
+}
 ```
 
 Rebuild your NixOS configuration.

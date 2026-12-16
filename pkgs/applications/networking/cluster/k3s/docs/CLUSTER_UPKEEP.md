@@ -28,7 +28,9 @@ Disable K3s instances on **all** hosts:
 In NixOS configuration, set:
 
 ```nix
- services.k3s.enable = false;
+{
+  services.k3s.enable = false;
+}
 ```
 
 Rebuild the NixOS configuration.
@@ -58,7 +60,9 @@ Ensure **all** K3s instances are stopped, because a single instance can re-seed 
 Disable etcd database in NixOS configuration:
 
 ```nix
- services.etcd.enable = false;
+{
+  services.etcd.enable = false;
+}
 ```
 
 Rebuild NixOS.
@@ -91,9 +95,13 @@ See [k3s-io/k3s#2067](https://github.com/k3s-io/k3s/issues/2067).
 To fix the problem, you can add these things to your configuration.nix.
 
 ```nix
+{
   boot.kernelParams = [
-    "cgroup_enable=cpuset" "cgroup_memory=1" "cgroup_enable=memory"
+    "cgroup_enable=cpuset"
+    "cgroup_memory=1"
+    "cgroup_enable=memory"
   ];
+}
 ```
 
 ### FailedKillPod: failed to get network "cbr0" cached result
