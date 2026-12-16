@@ -25,6 +25,7 @@
   python3,
   sphinxHook,
   tcpdump,
+  testers,
   unbound,
   util-linux,
   which,
@@ -162,10 +163,13 @@ stdenv.mkDerivation (finalAttrs: {
     tests = {
       default = nixosTests.openvswitch;
       incus = nixosTests.incus-lts.openvswitch;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
 
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://www.openvswitch.org/releases/NEWS-${finalAttrs.version}.txt";
@@ -192,5 +196,11 @@ stdenv.mkDerivation (finalAttrs: {
       xddxdd
     ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [
+      "libovsdb"
+      "libopenvswitch"
+      "libofproto"
+      "libsflow"
+    ];
   };
 })

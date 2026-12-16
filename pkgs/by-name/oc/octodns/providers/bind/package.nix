@@ -28,6 +28,13 @@ buildPythonPackage rec {
       url = "https://github.com/octodns/octodns-bind/commit/9393bc013d6bfaa1258f34e484f09f5c6306d477.patch";
       hash = "sha256-BHKS5kci265xvoaMZ0fN7bir2I9mpS15muq4fWg7ruk=";
     })
+    # Fix invalid TLSA record fixture
+    (fetchpatch {
+      name = "octodns-bind-pull-120.patch";
+      url = "https://github.com/octodns/octodns-bind/commit/d4b0c2124224c52b18e93d81f81785093e1f204f.patch";
+      hash = "sha256-TDwJt7+WnxYDysIQsL8uwnxIteSyvsBctLLmXNXGV40=";
+      includes = [ "tests/zones/*" ];
+    })
   ];
 
   build-system = [
