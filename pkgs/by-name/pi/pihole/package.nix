@@ -31,7 +31,7 @@
   stateDir ? "/etc/pihole",
 }:
 
-(resholve.mkDerivation (finalAttrs: {
+resholve.mkDerivation (finalAttrs: {
   pname = "pihole";
   version = "6.6";
 
@@ -240,6 +240,22 @@
     tests = nixosTests.pihole-ftl;
   };
 
+  outerDrvOverlay = final: prev: {
+    # Resholve can't fix the hardcoded absolute paths, so substitute them before resholving
+    preFixup = ''
+      scriptsDir=$out/share/pihole
+
+      substituteInPlace $out/bin/pihole $scriptsDir/advanced/Scripts/*.sh \
+        --replace-quiet /etc/.pihole $scriptsDir \
+        --replace-quiet /opt/pihole $scriptsDir/advanced/Scripts
+    ''
+    + prev.preFixup;
+
+    passthru = {
+      src = prev.passthru.originalSrc;
+    };
+  };
+
   meta = {
     description = "Black hole for Internet advertisements";
     homepage = "https://pi-hole.net";
@@ -249,19 +265,4 @@
     platforms = lib.platforms.linux;
     mainProgram = "pihole";
   };
-})).overrideAttrs
-  (old: {
-    # Resholve can't fix the hardcoded absolute paths, so substitute them before resholving
-    preFixup = ''
-      scriptsDir=$out/share/pihole
-
-      substituteInPlace $out/bin/pihole $scriptsDir/advanced/Scripts/*.sh \
-        --replace-quiet /etc/.pihole $scriptsDir \
-        --replace-quiet /opt/pihole $scriptsDir/advanced/Scripts
-    ''
-    + old.preFixup;
-
-    passthru = {
-      src = old.passthru.originalSrc;
-    };
-  })
+})
