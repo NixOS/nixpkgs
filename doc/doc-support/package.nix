@@ -52,6 +52,22 @@ stdenvNoCC.mkDerivation (
       inherit (lib.evalModules { modules = [ ../../modules/generic/meta-maintainers.nix ]; }) options;
       transformOptions = opt: hide-lib (mapURLs opt);
     };
+
+    args = [
+      "--manpage-urls=./manpage-urls.json"
+      "--redirects=./redirects.json"
+      "--revision=${nixpkgs.rev or "master"}"
+      "--stylesheet=style.css"
+      "--stylesheet=highlightjs/mono-blue.css"
+      "--script=./highlightjs/highlight.pack.js"
+      "--script=./highlightjs/loader.js"
+      "--script=./anchor.min.js"
+      "--script=./anchor-use.js"
+      "--sidebar-depth=3"
+      "--experimental-config=./nav.json"
+      "--header=${./header.html}"
+      "--no-navheader"
+    ];
   in
   {
     version = lib.trivial.release;
@@ -85,9 +101,7 @@ stdenvNoCC.mkDerivation (
       ln -s ${docs.generic.meta-maintainers.optionsJSON}/share/doc/nixos/options.json ./options-modules-generic-meta-maintainers.json
     '';
 
-    buildPhase = ''
-      runHook preBuild
-
+    preBuild = ''
       substituteInPlace ./languages-frameworks/python.section.md \
         --subst-var-by python-interpreter-table "$(<"${pythonInterpreterTable}")"
 
@@ -106,21 +120,13 @@ stdenvNoCC.mkDerivation (
         ${documentation-highlighter}/loader.js
 
       cp -t out ./style.css ./anchor.min.js ./anchor-use.js
+    '';
+
+    buildPhase = ''
+      runHook preBuild
 
       nixos-render-docs manual html \
-        --manpage-urls ./manpage-urls.json \
-        --redirects ./redirects.json \
-        --revision ${nixpkgs.rev or "master"} \
-        --stylesheet style.css \
-        --stylesheet highlightjs/mono-blue.css \
-        --script ./highlightjs/highlight.pack.js \
-        --script ./highlightjs/loader.js \
-        --script ./anchor.min.js \
-        --script ./anchor-use.js \
-        --sidebar-depth 3 \
-        --experimental-config ./nav.json \
-        --header ${./header.html}\
-        --no-navheader \
+        ${lib.escapeShellArgs args} \
         manual.md \
         out/index.html
 
@@ -170,6 +176,24 @@ stdenvNoCC.mkDerivation (
             markdown-code-runner
           ];
         };
+
+      locations = finalAttrs.finalPackage.overrideAttrs {
+        pname = "nixpkgs-manual-locations";
+
+        buildPhase = ''
+          runHook preBuild
+
+          nixos-render-docs manual html \
+            ${lib.escapeShellArgs args} \
+            --dump-locations \
+            manual.md \
+            out/index.html > "$out"
+
+          runHook postBuild
+        '';
+
+        dontInstall = true;
+      };
 
       tests = {
         # Don't run this in CI because it's not reproducible

@@ -12,13 +12,13 @@
 
 let
   pname = "hunk";
-  version = "0.25.0";
+  version = "0.26.0";
 
   src = fetchFromGitHub {
     owner = "modem-dev";
     repo = "hunk";
     tag = "v${version}";
-    hash = "sha256-aa1oxfN/310nNKnurTyKh5RsaFmgEOKf5n2DFm0vtKk=";
+    hash = "sha256-z0M+va2IluJVYh1qYGPmx77cKgJmp66gG45Bc0zdQvo=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -58,7 +58,7 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-M8JKWWwMSUaGkGO6n4Piqo2mNXgzicqb4pC1IqQAf04=";
+    outputHash = "sha256-ExLYF4j0rP3T4TOYaHqBlvlKzdcoMK+jTsrGs8F/M94=";
     outputHashMode = "recursive";
   };
 in

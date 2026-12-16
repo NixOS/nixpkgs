@@ -1,9 +1,11 @@
+import copy
 import unittest
 from nixos_render_docs_redirects import (
     add_content,
     move_content,
     rename_identifier,
     remove_and_redirect,
+    update_locations,
     IdentifierExists,
     IdentifierNotFound,
 )
@@ -27,6 +29,67 @@ class RedirectsTestCase(unittest.TestCase):
         with self.assertRaises(IdentifierExists):
             add_content(result, "foo", "another/path.html")
 
+
+    def test_update_locations(self):
+        initial_redirects = {
+            "back-to-previous-page": [
+                "b.html#back-to-previous-page",
+                "a.html#back-to-previous-page",
+            ],
+            "moved-to-other-page": [
+                "a.html#moved-to-other-page",
+            ],
+            "removed-from-source": [
+                "a.html#removed-from-source",
+            ],
+            "unchanged": [
+                "a.html#unchanged",
+            ],
+        }
+        locations = {
+            "back-to-previous-page": "a.html#back-to-previous-page",
+            "moved-to-other-page": "b.html#moved-to-other-page",
+            "new": "b.html#new",
+            "unchanged": "a.html#unchanged",
+        }
+        final_redirects = {
+            "back-to-previous-page": [
+                "a.html#back-to-previous-page",
+                "b.html#back-to-previous-page",
+            ],
+            "moved-to-other-page": [
+                "b.html#moved-to-other-page",
+                "a.html#moved-to-other-page",
+            ],
+            "new": [
+                "b.html#new",
+            ],
+            "removed-from-source": [
+                "a.html#removed-from-source",
+            ],
+            "unchanged": [
+                "a.html#unchanged",
+            ],
+        }
+
+        result = update_locations(initial_redirects, locations)
+        self.assertEqual(list(result.items()), list(final_redirects.items()))
+
+    def test_update_locations_after_rename(self):
+        initial_redirects = {
+            "old-name": [
+                "page.html#old-name",
+                "previous-page.html#old-name",
+            ],
+        }
+        locations = {
+            "new-name": "page.html#new-name",
+        }
+
+        updated = update_locations(copy.deepcopy(initial_redirects), locations)
+        repaired = remove_and_redirect(updated, "old-name", "new-name")
+        renamed = rename_identifier(copy.deepcopy(initial_redirects), "old-name", "new-name")
+        self.assertEqual(list(repaired.items()), list(renamed.items()))
 
     def test_move_content(self):
         initial_redirects = {

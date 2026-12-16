@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "zamg";
-  version = "0.6.0";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "killer0071234";
     repo = "python-zamg";
     tag = "v${version}";
-    hash = "sha256-sGU+fKgEVXtCAFZlTT2Vl1oLVwVJ1t+8s/U6NrnLy20=";
+    hash = "sha256-C/58AN+d79uu0tIJ15bbSKw5XpNB3fvESOJM9rtTG4c=";
   };
 
   pythonRelaxDeps = [ "async-timeout" ];

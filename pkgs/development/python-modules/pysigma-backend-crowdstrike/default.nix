@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-backend-crowdstrike";
-  version = "3.0.0";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-crowdstrike";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c7+4/55rrVVVdw2Yy8emoiWkyKlCgP4PKdAa1XW+aYM=";
+    hash = "sha256-enNC7rKrlLV5q+cSIQ39cJfKmJlv3Shegk/2I5dtOw0=";
   };
 
   pythonRelaxDeps = [ "pysigma" ];

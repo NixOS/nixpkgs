@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # shader_bytecode.h specializes std::make_unsigned, which clang rejects by default.
   # azahar builds nihstro's headers with the same flag.
-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-invalid-specialization";
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-invalid-specialization";
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 

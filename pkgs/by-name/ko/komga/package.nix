@@ -10,11 +10,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "komga";
-  version = "1.30.2";
+  version = "1.30.3";
 
   src = fetchurl {
     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
-    sha256 = "sha256-pXNkaLCEfrMZv4Yodg94U87LjlLdI+I4Vfq+vz4EpDs=";
+    sha256 = "sha256-0kvZfvOPo84S0a+sMhQzpJbEYrziiWTzM0bfNmtXjGk=";
   };
 
   nativeBuildInputs = [

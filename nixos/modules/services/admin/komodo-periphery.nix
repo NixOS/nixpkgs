@@ -37,8 +37,6 @@ let
         # When a private key is explicitly configured, it's passed via env var.
         # Otherwise, use the default file path so Periphery auto-generates a key.
         private_key = if !hasAnyPrivateKey then "file:${cfg.rootDirectory}/keys/periphery.key" else "";
-        core_public_keys = [ ];
-        passkeys = [ ];
 
         server_enabled = actualServerEnabled;
         port = cfg.inbound.port;
@@ -49,7 +47,6 @@ let
       // {
         core_address = cfg.outbound.coreAddress;
         connect_as = cfg.outbound.connectAs;
-        onboarding_key = "";
       }
       // {
         logging = {
@@ -67,6 +64,13 @@ let
       // cfg.extraSettings;
     in
     lib.filterAttrsRecursive (_: v: v != null && v != { } && v != [ ] && v != "") baseSettings;
+
+  passkeyRemoval = ''
+    Komodo 2.4 removed passkey authentication. Set services.komodo-periphery.auth.corePublicKeys
+    to the public key of Core, shown on the Komodo Settings page. Without it, Periphery trusts
+    the first Core that connects. On an inbound Periphery, allow only Core to reach the port
+    until Core connects.
+  '';
 
   configFile =
     if cfg.configFile == null then
@@ -108,9 +112,8 @@ in
       [ "services" "komodo-periphery" "disableContainerExec" ]
       [ "services" "komodo-periphery" "disableContainerTerminals" ]
     )
-    (mkRemovedOptionModule [ "services" "komodo-periphery" "passkeys" ]
-      "services.komodo-periphery.passkeys has been removed. Use passkeyFiles for v1.X compatibility, or migrate to auth.privateKey and auth.corePublicKeys (v2.0+)."
-    )
+    (mkRemovedOptionModule [ "services" "komodo-periphery" "passkeys" ] passkeyRemoval)
+    (mkRemovedOptionModule [ "services" "komodo-periphery" "passkeyFiles" ] passkeyRemoval)
     (mkRemovedOptionModule [ "services" "komodo-periphery" "outbound" "onboardingKey" ]
       "services.komodo-periphery.outbound.onboardingKey has been removed. Use outbound.onboardingKeyFile instead for better security."
     )
@@ -252,17 +255,6 @@ in
       description = "(v2.0+) Enable human-readable startup config log (multi-line).";
     };
 
-    passkeyFiles = lib.mkOption {
-      type = lib.types.nullOr lib.types.path;
-      default = null;
-      description = ''
-        Path to file containing passkeys (v1.X compatibility).
-        This will be passed via `PERIPHERY_PASSKEYS_FILE` environment variable.
-        Consider migrating to the new v2.0+ authentication mechanism.
-      '';
-      example = "/run/secrets/komodo-passkey";
-    };
-
     extraSettings = lib.mkOption {
       type = settingsFormat.type;
       default = { };
@@ -338,29 +330,36 @@ in
         description = ''
           (v2.0+) Private key used with the Noise handshake.
 
-          Use `file:/path/to/file` prefix to load from a file. If the file doesn't exist,
-          Periphery will generate and write a new key to the path.
+          Use the `file:/path/to/file` prefix to load the key from a file. Periphery generates the key
+          if the file does not exist. If empty, Periphery uses `file:''${rootDirectory}/keys/periphery.key`.
 
-          If empty, defaults to `file:''${rootDirectory}/keys/periphery.key`.
-        '';
-        example = lib.literalExpression ''
-          # Reference a secret file
-          "file:''${config.age.secrets.komodo-private-key.path}"
+          Komodo 2.4 adds a post-quantum key to the key file at startup, except to a file without
+          write permission or under `/run/secrets/`. Key rotation writes beside the key file, so it
+          needs a writable directory and skips `/run/secrets/`. An inline key gets neither, and is
+          stored in the Nix store: use it for testing only.
 
-          # Or direct path
-          "file:/run/secrets/komodo-private-key"
+          See <https://komo.do/docs/setup/connect-servers> for the key formats.
         '';
+        example = "file:/var/lib/komodo-periphery/keys/custom.key";
       };
 
       corePublicKeys = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [ ];
         description = ''
-          (v2.0+) Accepted public keys to allow Core(s) to connect.
-          Accepts Spki base64 DER directly or can reference files using `file:/path/to/core.pub` prefix.
-          You can mix direct keys and file references.
+          (v2.0+) Public keys of the Cores that Periphery accepts, on inbound and outbound connections.
+          Accepts a key directly, or a file with the `file:/path/to/core.pub` prefix.
 
-          For better security, use the `file:` prefix to reference secret files.
+          If empty, Periphery trusts the first Core that connects and pins its public key in
+          `''${rootDirectory}/keys/core.pub`. On an inbound Periphery, any client that reaches the
+          port first is pinned as Core: until Core connects, allow only Core to reach the port.
+          To trust another Core, write its public key to that file and restart Periphery.
+
+          A key set inline here, or in a file whose directory Periphery cannot write, aborts a Core
+          key rotation (`RotateCoreKeys`), and Core keeps its old key. Disable this Server in Komodo
+          for the rotation, then set Core's new key here and enable the Server again.
+
+          See <https://komo.do/docs/setup/connect-servers>.
         '';
         example = lib.literalExpression ''
           [
@@ -598,9 +597,6 @@ in
           }
           // lib.optionalAttrs (cfg.dockerHost != null) {
             DOCKER_HOST = cfg.dockerHost;
-          }
-          // lib.optionalAttrs (cfg.passkeyFiles != null) {
-            PERIPHERY_PASSKEYS_FILE = cfg.passkeyFiles;
           }
           // lib.optionalAttrs (cfg.auth.privateKey != "") {
             PERIPHERY_PRIVATE_KEY = cfg.auth.privateKey;

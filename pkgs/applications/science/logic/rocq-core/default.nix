@@ -29,6 +29,7 @@ let
     "9.1.0".sha256 = "sha256-+QL7I1/0BfT87n7lSaOmpHj2jJuDB4idWhAxwzvVQOE=";
     "9.1.1".sha256 = "sha256-aFsGsFzexyDnOVarHPKs35HjiV8uUCpeOKSl15wXZ4s=";
     "9.2.0".sha256 = "sha256-rVhv2GLImdVPgRwwTQ+wiWNtRUflMrES0ElIrdTIN1s=";
+    "9.2.1".hash = "sha256-8+4c+ZeMiVbpv66A2Dd6CCMsORw0wpADFwHdk/sccFM=";
     "9.3.0".sha256 = "sha256-Wr9+5Mq3/hS3gnyZDnzBo9aJCjeqQDGi4eaU1LinwaE=";
   };
   releaseRev = v: "V${v}";
@@ -73,10 +74,10 @@ let
     ocamlPackages.findlib
     dune
   ];
-  ocamlBuildInputs = [
+  ocamlPropagatedBuildInputs = [
     ocamlPackages.findlib
+    ocamlPackages.zarith
   ];
-  ocamlPropagatedBuildInputs = [ ocamlPackages.zarith ];
   self = stdenv.mkDerivation {
     pname = "rocq";
     inherit (fetched) version src;
@@ -134,7 +135,7 @@ let
     };
 
     nativeBuildInputs = [ pkg-config ] ++ ocamlNativeBuildInputs;
-    buildInputs = [ ncurses ] ++ ocamlBuildInputs;
+    buildInputs = [ ncurses ];
 
     propagatedBuildInputs = ocamlPropagatedBuildInputs;
 

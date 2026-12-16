@@ -22,6 +22,8 @@ buildDunePackage (finalAttrs: {
   version = "2026.12.06";
   __structuredAttrs = true;
 
+  minimalOCamlVersion = "5.3";
+
   src = fetchFromGitHub {
     owner = "AeneasVerif";
     repo = "charon";

@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   cmake,
   pkg-config,
   kdePackages,
@@ -28,21 +27,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "labplot";
-  version = "2.12.1";
+  version = "3.0.0";
 
   src = fetchurl {
     url = "mirror://kde/stable/labplot/labplot-${finalAttrs.version}.tar.xz";
-    hash = "sha256-4oFVv930DltvfEeRMTVW0eSBOARPIW8hDVFbn21sEGo=";
+    hash = "sha256-22T4hEYHqz/JOHNcGy9A4gDkVlERUy1LihCI8mwsB+g=";
   };
-
-  patches = [
-    # backport build fix
-    # FIXME: remove in next update
-    (fetchpatch {
-      url = "https://invent.kde.org/education/labplot/-/commit/c2db2ec28aa8958f7041ae5cd03ddae9f44e5aa3.diff";
-      hash = "sha256-0biKZXWMs5y1U9phAivEAbd2N4C/CiOKvk/QRAaPimo=";
-    })
-  ];
 
   cmakeFlags = [
     "-DQT_FIND_PRIVATE_MODULES=ON"

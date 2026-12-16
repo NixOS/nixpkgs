@@ -51,7 +51,7 @@ buildGoModule rec {
     changelog = "https://github.com/cilium/hubble/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      humancalico
+      akshatagarwl
       FKouhai
     ];
     mainProgram = "hubble";

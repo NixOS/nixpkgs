@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cyipopt";
-  version = "1.7.0";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mechmotum";
     repo = "cyipopt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qHOI4Bpjlz26FnqI2MOOCcKgD8FtocScLYGdXvc5zNU=";
+    hash = "sha256-gxkOD9uKC4I+qrTxULxD/kBe8NXtIBn/OW3VQM7DKYU=";
   };
 
   nativeBuildInputs = [ pkg-config ];

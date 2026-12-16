@@ -20,7 +20,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "greenlight";
-  version = "3.8.2.4";
+  version = "3.9.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "bigbluebutton";
     repo = "greenlight";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-GOgOEP6dx1E/rIe4HBR35TM294ad8ywcBXVea1xFOag=";
+    hash = "sha256-SuNgPguB1r17sEbOEskszgHuEaubNKnrzl/O+u6QxZg=";
   };
 
   patches = [
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-aTDd6+mc3DIE5FiaPVjjorJ0r8RfodhEVCs3o2zHbZk=";
+    hash = "sha256-tU/Bd7jlLkctI6AIN0eehjOr6A5nJ3ARRsA1ashVtyw=";
   };
 
   rubyEnv = bundlerEnv {

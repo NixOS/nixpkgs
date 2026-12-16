@@ -10,6 +10,7 @@
   # linux-only
   bubblewrap,
   socat,
+  pkgsStatic,
 
   versionCheckHook,
   nix-update-script,
@@ -30,6 +31,28 @@ buildNpmPackage (finalAttrs: {
   };
 
   npmDepsHash = "sha256-di2CbKfrlpiJWUgqSmklG3Uz+yxVFsSU2kBVb0U2cy0=";
+
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    stdenv.cc
+  ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    pkgsStatic.libseccomp
+    stdenv.cc.libc.static
+  ];
+
+  # node can't resolve .ts from .js
+  postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace vendor/seccomp/build.ts \
+      --replace-fail \
+        "../build-common.js" \
+        "../build-common.ts" \
+      --replace-fail \
+        gcc \
+        cc
+
+    node vendor/seccomp/build.ts
+  '';
 
   postFixup =
     let
