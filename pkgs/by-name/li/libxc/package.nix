@@ -7,7 +7,7 @@
   gfortran,
   perl,
   python3,
-  version ? "6.2.2",
+  version ? "7.2.1",
 }:
 
 let
