@@ -323,17 +323,30 @@ let
           --replace-fail "/bin/bash" "${runtimeShell}"
 
         mkdir -p $out/lib
-        bash lib/compiler_rt-11.1.0/build.sh ${args}
-        bash lib/GNU/build_libgcc.sh STAGE=1 ${args}
-        bash lib/GNU/build_libgcc.sh STAGE=2 ${args}
-        bash lib/GNU/build_libgcc.sh STAGE=3 ${args}
-        bash lib/GNU/build_libquadmath.sh ${args}
-        bash lib/GNU/build_libstdc++.sh ${argsCxx}
+
+        for step in \
+          "lib/compiler_rt-11.1.0/build.sh ${args}" \
+          "lib/GNU/build_libgcc.sh STAGE=1 ${args}" \
+          "lib/GNU/build_libgcc.sh STAGE=2 ${args}" \
+          "lib/GNU/build_libgcc.sh STAGE=3 ${args}" \
+          "lib/GNU/build_libquadmath.sh ${args}" \
+          "lib/GNU/build_libstdc++.sh ${argsCxx}"; do
+          bash $step
+          rm -rf TMP-INSTALL _log build
+        done
 
         mkdir -p $libcxx/nix-support
-        echo "-isystem $libcxx/include" > $libcxx/nix-support/libcxx-cxxflags
+
+        echo "-isystem $libcxx/include -isystem $libcxx/include/e2k-mcst-linux-gnu/ptr64" > $libcxx/nix-support/libcxx-cxxflags
         echo "-L$lib/lib -rpath $lib/lib -lstdc++" > $libcxx/nix-support/libcxx-ldflags
       '';
+
+    # HACK to stop fixupPhase from messing
+    # with my precious include/
+    preFixup = ''
+      moveToOutput() { :; }
+    '';
+
     meta = with lib; {
       homepage = "https://dev.mcst.ru/";
       description = "Elbrus libraries for ${sources.archName}";
@@ -357,7 +370,14 @@ let
     paths = [ lcc-base ];
     nativeBuildInputs = [ makeWrapper ];
     postBuild = ''
-      for prog in $out/bin/{lcc,cpp,l++,lfortran}; do
+      wrapProgram $out/bin/l++ \
+        --add-flags "-L${lcc-libs.lib}/lib/" \
+        --add-flags "-isystem ${lcc-libs}/include/" \
+        --add-flags "-isystem ${lcc-libs}/include/e2k-mcst-linux-gnu/ptr64/" \
+        --add-flags "-isystem ${lcc-libs.libcxx}/include/" \
+        --add-flags "-isystem ${lcc-libs.libcxx}/include/e2k-mcst-linux-gnu/ptr64/"
+
+      for prog in $out/bin/{lcc,cpp,lfortran}; do
         wrapProgram $prog \
           --add-flags "-L${lcc-libs.lib}/lib/" \
           --add-flags "-isystem ${lcc-libs}/include/" \
