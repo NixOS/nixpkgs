@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gassist-text";
-  version = "0.1.0";
+  version = "0.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tronikos";
     repo = "gassist_text";
     tag = finalAttrs.version;
-    hash = "sha256-KrlStBYsE8PwAH7C7WzLezLffBFcmj/1cA0YJq/hkkU=";
+    hash = "sha256-3GMa9x12URcfDuPOZdUn/Zwali4AoG+t6ifSHHFwJnQ=";
   };
 
   __darwinAllowLocalNetworking = true;
