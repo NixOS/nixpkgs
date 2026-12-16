@@ -9,11 +9,11 @@
 
 buildPythonPackage rec {
   pname = "rstr";
-  version = "4.0.0";
+  version = "4.0.1";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Gh5/MEsCke28EpVanLQJO/4cfB1I4Hl+dSuzvyokV0o=";
+    hash = "sha256-Sbp344jSl0dWzlaMYPcRGBEcEtlk7SnR8G+z/ePdgVk=";
   };
 
   pyproject = true;
