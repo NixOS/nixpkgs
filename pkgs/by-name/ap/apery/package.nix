@@ -9,6 +9,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "apery";
   version = "2.1.0-unstable-2024-06-23";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     name = "source";
