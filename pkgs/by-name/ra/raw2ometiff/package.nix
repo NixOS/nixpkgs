@@ -4,6 +4,7 @@
   makeWrapper,
   fetchzip,
   jdk11,
+  bftools,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,20 +17,22 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jdk11 ];
+  buildInputs = [
+    jdk11
+    bftools
+  ];
 
   installPhase = ''
         mkdir -p $out/bin $out/lib
         
         find . -name "*.jar" -exec cp {} $out/lib/ \;
         
-        # Try to preserve config if it exists
         mkdir -p $out/lib/config
         find . -name "logback.xml" -exec cp {} $out/lib/config/logback.xml \;
         
         cat <<EOF > $out/bin/raw2ometiff
     #!/bin/sh
-    exec ${jdk11}/bin/java -cp "$out/lib/*" -jar $out/lib/raw2ometiff-${finalAttrs.version}.jar "\$@"
+    exec ${jdk11}/bin/java -cp "$out/lib/*:${bftools}/share/java/bioformats_package.jar" com.glencoesoftware.pyramid.PyramidFromDirectoryWriter "\$@"
     EOF
         chmod +x $out/bin/raw2ometiff
   '';

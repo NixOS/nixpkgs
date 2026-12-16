@@ -4,6 +4,7 @@
   makeWrapper,
   fetchzip,
   jdk11,
+  bftools,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,23 +17,23 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jdk11 ];
+  buildInputs = [
+    jdk11
+    bftools
+  ];
 
   installPhase = ''
         mkdir -p $out/bin $out/lib
         
-        # Copy all JARs from anywhere in the unpack tree to $out/lib
         find . -name "*.jar" -exec cp {} $out/lib/ \;
         
-        # Specifically preserve the logback config in the standard location
-        # search for logback.xml and place it in $out/lib/config/logback.xml
         mkdir -p $out/lib/config
         find . -name "logback.xml" -exec cp {} $out/lib/config/logback.xml \;
         
         cat <<EOF > $out/bin/bioformats2raw
     #!/bin/sh
     export JAVA_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
-    exec ${jdk11}/bin/java \$JAVA_OPTS -cp "$out/lib/*" -jar $out/lib/bioformats2raw-${finalAttrs.version}.jar "\$@"
+    exec ${jdk11}/bin/java \$JAVA_OPTS -cp "$out/lib/*:${bftools}/share/java/bioformats_package.jar" com.glencoesoftware.bioformats2raw.Converter "\$@"
     EOF
         chmod +x $out/bin/bioformats2raw
   '';
