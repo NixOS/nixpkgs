@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
         fi
         
         cat <<EOF > $out/bin/raw2ometiff
-    #!${stdenv.cc}/bin/sh
+    #!/bin/sh
     exec ${jdk11}/bin/java -jar $out/lib/raw2ometiff-${finalAttrs.version}.jar "\$@"
     EOF
         chmod +x $out/bin/raw2ometiff
