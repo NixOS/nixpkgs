@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-vpc20160428";
-  version = "7.5.0";
+  version = "7.5.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_vpc20160428";
     inherit (finalAttrs) version;
-    hash = "sha256-ELs13PoWEXvGUQ1d05LgjKEKFaTj/+pBNNmVuyW4ESw=";
+    hash = "sha256-ZlEfEiHIAjCzq1r/CA1w2THZreP4dvMP4LkOwsg5NDk=";
   };
 
   build-system = [ setuptools ];
