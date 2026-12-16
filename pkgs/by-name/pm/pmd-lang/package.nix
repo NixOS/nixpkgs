@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
     owner = "PMD-Lang";
     repo = "pmd";
     rev = "v${version}";
-    hash = lib.fakeHash;
+    hash = "sha256-FueOd9mdG408b+l5P2Tu87qvTPXt8UOWxSuKuskSxWQ=";
   };
 
   cargoHash = lib.fakeHash;
