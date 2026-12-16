@@ -72,6 +72,8 @@ stdenv.mkDerivation {
     autoreconfHook
   ];
 
+  strictDeps = true;
+
   configureFlags = [
     (lib.enableFeature enableStatic "static")
     (lib.enableFeature enableShared "shared")
@@ -84,15 +86,15 @@ stdenv.mkDerivation {
   #
   # We only want this affecting the build. It could mess up configure
   # scripts if we defined it for the entire derivation.
-  #
-  # TODO use `lib.optionalString` at the cost of some rebuilds.
-  makeFlags = if enableShared && stdenv.hostPlatform.isPE then "LDFLAGS=-no-undefined" else null;
+  makeFlags = lib.optional (enableShared && stdenv.hostPlatform.isPE) "LDFLAGS=-no-undefined";
 
   doCheck = stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl;
 
   passthru = {
     updateScript = unstableGitUpdater { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "C library that may be linked into a C/C++ program to produce symbolic backtraces";
