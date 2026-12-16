@@ -4,7 +4,7 @@
   buildGoModule,
   fetchFromGitHub,
   esbuild,
-  nodejs_22,
+  nodejs,
   versionCheckHook,
   nix-update-script,
 }:
@@ -46,7 +46,7 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-yr4oPr4tTFfl+uUc2RJnVkmzSVHrw2adzWuZ+R2bQaU=";
 
-  nodejs = nodejs_22;
+  nodejs = nodejs;
 
   makeCacheWritable = true;
 
