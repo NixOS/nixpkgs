@@ -39,10 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
-  cmakeFlags = [
-    (lib.cmakeBool "LINUX_PORTABLE" false)
-  ];
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

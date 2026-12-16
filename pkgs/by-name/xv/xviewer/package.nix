@@ -34,13 +34,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xviewer";
-  version = "3.4.20";
+  version = "3.4.21";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "xviewer";
     rev = finalAttrs.version;
-    hash = "sha256-UrRMKfgegHKSjTrpiNLuAsP0X/s60bIm9qUGPE7IQ6Q=";
+    hash = "sha256-khMXbFr79EH4oo+gH+Y+R1FDYBvhGzG3dnuRVTmx2a0=";
   };
 
   nativeBuildInputs = [

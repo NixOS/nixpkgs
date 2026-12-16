@@ -27,7 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
-    (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
 
   passthru.updateScript = nix-update-script { };
