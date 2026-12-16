@@ -7,6 +7,7 @@
   gtest,
   perl,
   pkgsBuildHost,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "google";
     repo = "glog";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-+nwWP6VBmhgU7GCPSEGUzvUSCc48wXME181WpJ5ABP4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-+nwWP6VBmhgU7GCPSEGUzvUSCc48wXME181WpJ5ABP4=";
   };
 
   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
@@ -31,15 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ gflags ];
 
+  strictDeps = true;
+
   cmakeFlags = [
-    "-DBUILD_SHARED_LIBS=ON"
+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
     # glog's custom FindUnwind.cmake module detects LLVM's unwind in case
     # stdenv.cc is clang. But the module doesn't get installed, causing
     # consumers of the CMake config file to fail at the configuration step.
     # Explicitly disabling unwind support sidesteps the issue.
-    "-DWITH_UNWIND=OFF"
+    (lib.cmakeBool "WITH_UNWIND" false)
     # Enable pkg-config support so that a `.pc` file is generated.
-    "-DWITH_PKGCONFIG=ON"
+    (lib.cmakeBool "WITH_PKGCONFIG" true)
   ];
 
   doCheck = true;
@@ -97,6 +100,17 @@ stdenv.mkDerivation (finalAttrs: {
       runHook postCheck
     '';
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/google/glog";
     license = lib.licenses.bsd3;
@@ -106,5 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
       nh2
       r-burns
     ];
+    pkgConfigModules = [ "libglog" ];
+    cmakeConfigModules = [ "glog" ];
   };
 })
