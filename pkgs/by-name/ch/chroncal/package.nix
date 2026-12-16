@@ -9,17 +9,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "chroncal";
-  version = "0.17.6";
+  version = "0.17.8";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "DouglasdeMoura";
     repo = "chroncal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tgf1YJCSU85j0C1wffhXGj9tdahHphUo/IOM9uJ0JBs=";
+    hash = "sha256-8YRBuWeF5O6QUxKfYXppXMYLSwPkKUmMoaoB35Qzomk=";
   };
 
-  vendorHash = "sha256-beevomokheCfqU4uyErIrHbzZfZbVSEsxe4XTJFA7IQ=";
+  vendorHash = "sha256-y7/ZKax9Uqj+/RR46nTTZD+nODysezysfPRFAI6gfGI=";
 
   nativeBuildInputs = [
     writableTmpDirAsHomeHook # multiple tests need a writable $HOME for the database
