@@ -746,7 +746,7 @@ in
         map "$proxy_host:$http_upgrade" $frigate_forward_upgrade {
             volatile;
             default "";
-            "~*^(mqtt_ws|jsmpeg|go2rtc):websocket$" "websocket";
+            "~*^frigate-(mqtt-ws|jsmpeg|go2rtc):websocket$" "websocket";
         }
         # An empty Connection header keeps upstream connections reusable
         map $frigate_forward_upgrade $frigate_forward_connection {
