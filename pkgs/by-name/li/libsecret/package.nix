@@ -123,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
     gjs
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
     (lib.mesonBool "introspection" withIntrospection)
     (lib.mesonBool "gtk_doc" withIntrospection)
