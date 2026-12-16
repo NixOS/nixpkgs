@@ -44,6 +44,7 @@ buildPythonPackage (finalAttrs: {
       hkjn
       np
       mmahut
+      vojczejk
     ];
   };
 })
