@@ -30,6 +30,7 @@
   tpm2-tss,
   tpm2-abrmd,
   libsecret,
+  testers,
 }:
 
 assert abrmdSupport -> withTpm2Tss;
@@ -210,6 +211,8 @@ stdenv.mkDerivation (finalAttrs: {
         withTpm2Tss = true;
         abrmdSupport = true;
       };
+
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
   };
 
@@ -226,5 +229,9 @@ stdenv.mkDerivation (finalAttrs: {
       else
         glib.meta.platforms;
     inherit (glib.meta) maintainers teams;
+    pkgConfigModules = [
+      "libsecret-1"
+      "libsecret-unstable"
+    ];
   };
 })
