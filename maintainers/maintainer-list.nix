@@ -31892,6 +31892,11 @@
     githubId = 83523507;
     name = "voidnoi";
   };
+  vojczejk = {
+    name = "Vojtěch Nevřela";
+    github = "vojczejk";
+    githubId = 32034885;
+  };
   vojta001 = {
     email = "vojtech.kane@gmail.com";
     github = "vojta001";
