@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
   # scc has a scripts/ sub-package that's for testing.
   excludedPackages = [ "scripts" ];
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/boyter/scc";
     description = "Very fast accurate code counter with complexity calculations and COCOMO estimates written in pure Go";
