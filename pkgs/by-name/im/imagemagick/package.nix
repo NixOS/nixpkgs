@@ -167,6 +167,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional libwebpSupport libwebp
   ++ lib.optional fftwSupport fftw;
 
+  strictDeps = true;
+
   postInstall = ''
     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
     # Q16HDRI = 16 bit quantum depth with HDRI support, and is the default ImageMagick configuration
