@@ -497,7 +497,7 @@ reboot
     ./hardware-configuration.nix
   ];
 
-  boot.loader.grub.device = "/dev/sda";   # (for BIOS systems only)
+  boot.loader.grub.device = "/dev/sda"; # (for BIOS systems only)
   boot.loader.systemd-boot.enable = true; # (for UEFI systems only)
 
   # Note: setting fileSystems is generally not

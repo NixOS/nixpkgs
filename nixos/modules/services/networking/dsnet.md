@@ -12,18 +12,20 @@ This happens automatically when required.
 This way it is possible to decide what to let dnset manage and what parts you want to keep declaratively.
 
 ```nix
-services.dsnet = {
-  enable = true;
-  settings = {
-    ExternalHostname = "vpn.example.com";
-    Network = "10.171.90.0/24";
-    Network6 = "";
-    IP = "10.171.90.1";
-    IP6 = "";
-    DNS = "10.171.90.1";
-    Networks = [ "0.0.0.0/0" ];
+{
+  services.dsnet = {
+    enable = true;
+    settings = {
+      ExternalHostname = "vpn.example.com";
+      Network = "10.171.90.0/24";
+      Network6 = "";
+      IP = "10.171.90.1";
+      IP6 = "";
+      DNS = "10.171.90.1";
+      Networks = [ "0.0.0.0/0" ];
+    };
   };
-
+}
 ```
 
 See <https://github.com/naggie/dsnet> for more information.
