@@ -32,7 +32,7 @@ stdenv.mkDerivation {
       Cumulunimbus is not yet decoded.
     '';
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ zalakain ];
+    maintainers = [ ];
     mainProgram = "metar";
   };
 }
