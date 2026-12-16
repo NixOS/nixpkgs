@@ -92,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
     "RMDelegate=${lib.getExe' coreutils "rm"}"
+    "MKDIRDelegate=${lib.getExe' coreutils "mkdir"}"
     "--with-frozenpaths"
     "--with-gcc-arch=generic"
     (lib.withFeature librsvgSupport "rsvg")
