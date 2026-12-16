@@ -9,7 +9,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "backports-zstd";
-  version = "1.8.1";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       rm -r "$out/src/c/zstd"
     '';
-    hash = "sha256-X2zpyou5jPcxyPK3OSuoc6qGt1VyGx1SLGwU/p6SDho=";
+    hash = "sha256-Lv7VTaBoyvUXAYrKTlgTttYDjEVUDa6tqQio9WkPHzk=";
   };
 
   postPatch = ''

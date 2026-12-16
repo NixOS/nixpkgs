@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -27,11 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ZMIJ_EXAMPLE" false)
   ];
 
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+  };
+
   meta = {
     description = "Fast floating-point-to-string conversion library";
     homepage = "https://github.com/vitaut/zmij";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ schembriaiden ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "zmij" ];
   };
 })
