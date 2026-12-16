@@ -3,7 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   fetchzip,
-  unstableGitUpdater,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -61,9 +61,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  passthru.updateScript = unstableGitUpdater {
-    tagPrefix = "v";
-    branch = "master";
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      # Ignore non-version tags, such as "WCSC30"
+      "--version-regex=^v([0-9].+)"
+    ];
   };
 
   meta = {
