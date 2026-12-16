@@ -36,6 +36,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/ghorg completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Quickly clone an entire org/users repositories into one directory";
     longDescription = ''
