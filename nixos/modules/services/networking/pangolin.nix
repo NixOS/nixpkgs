@@ -354,8 +354,6 @@ in
           requires = [ "pangolin.service" ];
           before = [ "traefik.service" ];
           requiredBy = [ "traefik.service" ];
-          # restarting gerbil restarts traefik
-          upholds = [ "traefik.service" ];
 
           # provide default to use correct port without envfile
           environment = {
