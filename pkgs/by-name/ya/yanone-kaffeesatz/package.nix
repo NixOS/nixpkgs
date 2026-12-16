@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation {
   pname = "yanone-kaffeesatz";
   version = "2004";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchzip {
     url = "https://yanone.de/2015/data/UIdownloads/Yanone%20Kaffeesatz.zip";
     stripRoot = false;
