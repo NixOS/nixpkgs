@@ -11,6 +11,7 @@
 buildGoModule (finalAttrs: {
   pname = "betterleaks";
   version = "1.10.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "betterleaks";
