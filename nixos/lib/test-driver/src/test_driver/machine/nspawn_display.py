@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import re
 import shlex
 import socket
@@ -8,7 +9,7 @@ import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Any, Literal, Self
 
 from pydantic import BaseModel
 
@@ -17,6 +18,9 @@ from test_driver.errors import MachineError
 
 if TYPE_CHECKING:
     from test_driver.machine import BaseMachine, NspawnMachine
+
+
+DisplayBackend = Literal["x11", "wayland"]
 
 # send_key uses QEMU key names, with "\n" as a driver alias for Return.
 # QEMU names: https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#enum-QKeyCode
@@ -127,6 +131,56 @@ class X11Display:
             raise MachineError(
                 f"{self.machine.name}: Cannot convert screenshot (xwdtopnm returned code {result.returncode})"
             )
+        return ppm
+
+
+@dataclass
+class WaylandDisplay:
+    machine: "NspawnMachine"
+
+    def wait_ready(self, timeout: Duration) -> None:
+        self.machine.wait_until_succeeds(
+            'test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" && '
+            "swaymsg -t get_inputs -p | grep -q 'Type: Keyboard'",
+            timeout=timeout,
+        )
+
+    def window_names(self) -> list[str]:
+        def walk(node: dict[str, Any]) -> list[str]:
+            names = []
+            if node.get("pid") is not None and node.get("name"):
+                names.append(node["name"])
+
+            for child in node.get("nodes", []) + node.get("floating_nodes", []):
+                names.extend(walk(child))
+            return names
+
+        return walk(json.loads(self.machine.succeed("swaymsg -t get_tree -r")))
+
+    def send_chars(self, chars: str, delay: Duration | None) -> None:
+        milliseconds = round(as_seconds(delay) * 1000) if delay is not None else 0
+        options = ["-d", str(milliseconds)] if milliseconds else []
+        self.machine.succeed(shlex.join(["wtype", *options, "--", chars]))
+
+    def send_key(self, key: str) -> None:
+        if len(key) == 1 and key.isprintable():
+            self.send_chars(key, None)
+            return
+
+        modifiers, keysym = parse_key(key)
+        modifiers = ["logo" if name == "super" else name for name in modifiers]
+        command = ["wtype"]
+        for modifier in modifiers:
+            command.extend(["-M", modifier])
+        command.extend(["-k", keysym])
+        for modifier in reversed(modifiers):
+            command.extend(["-m", modifier])
+        self.machine.succeed(shlex.join(command))
+
+    def screenshot(self, directory: Path) -> Path:
+        ppm = directory / "screen.ppm"
+        target = Path("/tmp/shared") / directory.name / ppm.name
+        self.machine.succeed(shlex.join(["grim", "-t", "ppm", str(target)]))
         return ppm
 
 

@@ -33,8 +33,10 @@ from test_driver.efi import EfiVariable, EfiVars
 from test_driver.errors import MachineError, RequestedAssertionFailed
 from test_driver.logger import AbstractLogger
 from test_driver.machine.nspawn_display import (
+    DisplayBackend,
     NspawnVnc,
     NspawnVncConfiguration,
+    WaylandDisplay,
     X11Display,
     x11_window_names,
 )
@@ -1754,6 +1756,7 @@ class NspawnMachine(BaseMachine):
         callbacks: list[Callable] | None = None,
         keep_machine_state: bool = False,
         vnc: NspawnVncConfiguration | None = None,
+        display_backend: DisplayBackend = "x11",
     ):
         # TODO: don't compute `name` from `start_command` path, instead thread it down explicitly.
         # See analogous TODO in `QemuStartCommand::machine_name`.
@@ -1767,7 +1770,9 @@ class NspawnMachine(BaseMachine):
         )
 
         self.start_command = start_command
-        self.display = X11Display(self)
+        self.display = (
+            WaylandDisplay(self) if display_backend == "wayland" else X11Display(self)
+        )
         self.vnc_configuration = vnc
         self.vnc = None
         self.process = None

@@ -37,6 +37,13 @@ in
         options = {
           vms = nodeConfigurationAttrs { };
           containers = nodeConfigurationAttrs {
+            display_backend = lib.mkOption {
+              internal = true;
+              type = types.enum [
+                "x11"
+                "wayland"
+              ];
+            };
             vnc = lib.mkOption {
               internal = true;
               default = null;
@@ -90,6 +97,7 @@ in
       containers = lib.mapAttrs (name: value: {
         inherit name;
         start_script = lib.getExe value.system.build.nspawn;
+        display_backend = lib.defaultTo "x11" value.test-support.displayBackend;
       }) config.containers;
       vlans = lib.unique (
         lib.concatMap (

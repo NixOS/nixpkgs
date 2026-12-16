@@ -178,6 +178,10 @@ machines in a NixOS test, whether they are virtual machines or containers:
 
 #### Configuring `systemd-nspawn` containers {#ssec-nixos-test-nspawn-containers}
 
+For graphical containers, import `nixos/tests/common/x11.nix` or
+`nixos/tests/common/wayland.nix` (headless Sway). Use `machine.wait_for_display()`
+to wait for either session. See `nixos/tests/firefox.nix` for an example.
+
 Some options are specific to `systemd-nspawn` containers:
 
 `virtualisation.systemd-nspawn.options`

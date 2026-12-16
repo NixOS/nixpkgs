@@ -2,10 +2,13 @@
   lib,
   pkgs,
   firefoxPackage,
+  wayland,
   ...
 }:
 {
-  name = firefoxPackage.pname;
+  _module.args.wayland = lib.mkDefault false;
+
+  name = firefoxPackage.pname + lib.optionalString wayland "-wayland";
 
   meta = with pkgs.lib.maintainers; {
     maintainers = [ shlevy ];
@@ -13,9 +16,27 @@
 
   containers.machine =
     { ... }:
-
+    let
+      busAddress = "unix:path=/run/firefox/bus";
+    in
     {
-      imports = [ ./common/x11.nix ];
+      imports = [ (if wayland then ./common/wayland.nix else ./common/x11.nix) ];
+
+      environment.variables = lib.mkIf wayland {
+        MOZ_ENABLE_WAYLAND = "1";
+        DBUS_SESSION_BUS_ADDRESS = busAddress;
+      };
+
+      # The second Firefox invocation uses D-Bus to open a tab in the first.
+      systemd.services.firefox-session-bus = lib.mkIf wayland {
+        wantedBy = [ "multi-user.target" ];
+        before = [ "test-wayland.service" ];
+        serviceConfig = {
+          RuntimeDirectory = "firefox";
+          Type = "forking";
+          ExecStart = "${lib.getExe' pkgs.dbus "dbus-daemon"} --session --fork --address=${busAddress}";
+        };
+      };
 
       programs.firefox = {
         enable = true;
