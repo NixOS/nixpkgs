@@ -128,6 +128,7 @@ buildVscode {
       johnrtitor
       jefflabonte
       Max-42
+      PeHeReBe
       wetrustinprize
       oenu
       yuannan
