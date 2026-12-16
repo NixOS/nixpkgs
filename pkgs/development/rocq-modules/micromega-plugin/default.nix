@@ -7,7 +7,7 @@
 
 mkRocqDerivation {
   pname = "micromega-plugin";
-  owner = "rocq-community";
+  owner = "rocq-prover";
   inherit version;
   defaultVersion =
     let
