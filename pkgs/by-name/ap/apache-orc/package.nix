@@ -89,6 +89,8 @@ stdenv.mkDerivation (finalAttrs: {
     ZSTD_HOME = zstd.dev;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://github.com/apache/orc/releases/tag/v${finalAttrs.version}";
     description = "Smallest, fastest columnar storage for Hadoop workloads";
