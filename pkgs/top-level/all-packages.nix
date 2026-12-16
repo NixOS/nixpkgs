@@ -3676,15 +3676,14 @@ with pkgs;
         stdenv = stdenvNoCC; # Some build targets without libc will fail to evaluate with a normal stdenv.
       }
       // (
-        if targetAlreadyIncluded then
+        let
           # Optimization
-          {
-            inherit (pkgsBuildBuild) rustc cargo;
-          }
-        else
-          {
-            inherit (pkgsBuildHost) rustc cargo;
-          }
+          pkgsRust = if targetAlreadyIncluded then pkgsBuildBuild else pkgsBuildHost;
+        in
+        {
+          rustc = pkgsRust.rustc;
+          cargo = pkgsRust.cargo;
+        }
       )
     );
   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
