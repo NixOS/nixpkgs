@@ -15,14 +15,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "hindsight-api-slim";
-  version = "1.3.0";
+  version = "1.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vectorize-io";
     repo = "hindsight";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a02cE7GOXHuu57XBRFl9Oq5KIW0+/9dm8wo9EmY3pVw=";
+    hash = "sha256-lvCMoLXQ+lt+wmP3lZHZU1+kALLc4O2fcVBGXR5KyFw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
@@ -53,6 +53,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       anthropic
       asyncpg
       authlib
+      azure-identity
       boto3
       claude-agent-sdk
       cohere
@@ -93,6 +94,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       regex
       rich
       sqlalchemy
+      text2date
       toktok-rs
       typer
       urllib3
