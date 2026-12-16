@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
     hash = "sha256-FueOd9mdG408b+l5P2Tu87qvTPXt8UOWxSuKuskSxWQ=";
   };
 
-  cargoHash = lib.fakeHash;
+  cargoHash = "sha256-nelFm+AauEQROPQjifdMMd87xQ8qXnDkqXR3e+/De0Y=";
 
   # Statically linked SQLite amalgamation (see build.rs).
   PMD_STATIC_SQLITE = "1";
