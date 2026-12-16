@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "lua";
     publisher = "sumneko";
-    version = "3.19.1";
-    hash = "sha256-Hb9gTIzCjZKYFz5pW3IWo/09Utt1vE6MuCQqwyDYZsQ=";
+    version = "3.19.4";
+    hash = "sha256-zKXuaCIl2sQ0yVcclBq8G57BFyswRuQxVYVF/GQsxhw=";
   };
 
   # Running chmod in runtime will lock up extension
