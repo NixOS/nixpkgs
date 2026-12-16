@@ -31,6 +31,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/jbardin/scp.py";
     description = "SCP module for paramiko";
     license = lib.licenses.lgpl21Only;
-    maintainers = with lib.maintainers; [ xnaveira ];
+    maintainers = [ ];
   };
 }
