@@ -74,10 +74,10 @@ let
     ocamlPackages.findlib
     dune
   ];
-  ocamlBuildInputs = [
+  ocamlPropagatedBuildInputs = [
     ocamlPackages.findlib
+    ocamlPackages.zarith
   ];
-  ocamlPropagatedBuildInputs = [ ocamlPackages.zarith ];
   self = stdenv.mkDerivation {
     pname = "rocq";
     inherit (fetched) version src;
@@ -135,7 +135,7 @@ let
     };
 
     nativeBuildInputs = [ pkg-config ] ++ ocamlNativeBuildInputs;
-    buildInputs = [ ncurses ] ++ ocamlBuildInputs;
+    buildInputs = [ ncurses ];
 
     propagatedBuildInputs = ocamlPropagatedBuildInputs;
 
