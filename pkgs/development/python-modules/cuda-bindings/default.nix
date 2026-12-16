@@ -28,16 +28,9 @@
 
 let
   cudaVersion = cudaPackages.cudaMajorMinorVersion;
+  inherit (cudaPackages.autoAddCudaCompatRunpath) driverLookup;
 
   cudaLibPaths = {
-    libcuda =
-      # Use cuda_compat to provide libcuda.so from its `compat` directory
-      if (cudaPackages.cuda_compat.meta.available or false) then
-        "${cudaPackages.cuda_compat}/compat"
-
-      # Else, use the host CUDA driver library
-      else
-        "${addDriverRunpath.driverLink}/lib";
     libcudart = lib.getLib cudaPackages.cuda_cudart;
     # libcudla is only available on Xavier and Orin Jetson devices
     libcudla =
@@ -54,24 +47,23 @@ let
       if cudaOlder "13.0" then "${cudaPackages.cuda_nvcc}/nvvm" else lib.getLib cudaPackages.libnvvm;
   };
 
+  # The bindings and toolkit share a major.minor version. Their patch releases differ.
   versionSpecificAttrs =
-    let
-      args = {
-        inherit replaceVars cudaLibPaths;
-      };
-    in
     {
-      # cuda-bindings patch versions DO NOT correspond to cuda toolkits' own path versions.
-      # Only major.minor is supposed to match
-      "12.9" = import ./12_9.nix args;
-      "13.0" = import ./13_0.nix args;
-      "13.1" = import ./13_1.nix args;
-      "13.2" = import ./13_2.nix args;
-      "13.3" = import ./13_3.nix args;
-      "13.4" = import ./13_4.nix args;
-      "13.5" = import ./13_5.nix args;
+      "12.9" = import ./12_9.nix;
+      "13.0" = import ./13_0.nix;
+      "13.1" = import ./13_1.nix;
+      "13.2" = import ./13_2.nix;
+      "13.3" = import ./13_3.nix;
+      "13.4" = import ./13_4.nix;
+      "13.5" = import ./13_5.nix;
     }
     .${cudaVersion} or (throw "Unsupported cuda-bindings version: ${cudaVersion}");
+
+  # Each release patch names the libraries it uses. replaceVars rejects unknown placeholders.
+  inherit (versionSpecificAttrs) nvidiaLibsPatch;
+  patchText = builtins.readFile nvidiaLibsPatch;
+  patchPaths = lib.filterAttrs (name: _: lib.hasInfix "@${name}@" patchText) cudaLibPaths;
 
   inherit (cudaPackages) cudaOlder cudaAtLeast;
 in
@@ -101,28 +93,21 @@ buildPythonPackage (finalAttrs: {
   patchFlags = [ "-p2" ];
 
   patches = [
-    versionSpecificAttrs.nvidiaLibsPatch
+    (replaceVars nvidiaLibsPatch patchPaths)
   ];
 
   sourceRoot = "${finalAttrs.src.name}/${versionSpecificAttrs.sourceDir or "cuda_bindings"}";
 
-  postPatch =
-    # Since 13.4, libcuda is loaded from driver_linux.pyx, handled by nvidiaLibsPatch
-    lib.optionalString (cudaOlder "13.4") ''
-      substituteInPlace cuda/bindings/_internal/nvjitlink_linux.pyx \
-        --replace-fail \
-          "handle = dlopen('libcuda.so.1'" \
-          "handle = dlopen('${cudaLibPaths.libcuda}/libcuda.so.1'"
-
-      substituteInPlace cuda/bindings/_bindings/cydriver.pyx.in \
-        --replace-fail \
-          "path = 'libcuda.so.1'" \
-          "path = '${cudaLibPaths.libcuda}/libcuda.so.1'"
-    ''
-    + (versionSpecificAttrs.postPatch or "");
+  postPatch = versionSpecificAttrs.postPatch or "";
 
   preBuild = ''
     export CUDA_PYTHON_PARALLEL_LEVEL=$NIX_BUILD_CORES
+    CUDA_BINDINGS_LOOKUP=${driverLookup.symbol or "__real_dlopen"} \
+      CUDA_BINDINGS_HOST_ANCHOR=${cudaPackages.pythonDriverLookup.host} \
+      ${cudaPackages.cudaDriverSelector.compileObject} nix_cuda_bindings explicit_tail_calls,link_llvm_intrinsics \
+        ${./driver-wrap.rs} -o "$TMPDIR/nix-cuda-bindings.o"
+    $AR rcs "$TMPDIR/libnix-cuda-bindings.a" "$TMPDIR/nix-cuda-bindings.o"
+    export NIX_LDFLAGS+=" --wrap=dlopen $TMPDIR/libnix-cuda-bindings.a --push-state --as-needed ${driverLookup.path or ""} --pop-state"
   '';
 
   build-system = [
