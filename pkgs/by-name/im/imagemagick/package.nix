@@ -17,7 +17,7 @@
   freetypeSupport ? true,
   freetype,
   ghostscriptSupport ? false,
-  ghostscript,
+  ghostscript_headless,
   libjpegSupport ? true,
   libjpeg,
   djvulibreSupport ? true,
@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
     "WebPEncodeDelegate=${lib.getExe' libwebp "cwebp"}"
   ]
   ++ lib.optionals ghostscriptSupport [
-    "PSDelegate=${lib.getExe' ghostscript "gs"}"
+    "PSDelegate=${lib.getExe' ghostscript_headless "gs"}"
   ]
   ++ [
     "--with-frozenpaths"
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature liblqr1Support "lqr")
     (lib.withFeature libjxlSupport "jxl")
     (lib.withFeature libultrahdrSupport "uhdr")
-    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript.fonts}/share/fonts")
+    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript_headless.fonts}/share/fonts")
     (lib.withFeature ghostscriptSupport "gslib")
     (lib.withFeature fftwSupport "fftw")
   ]
@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional zlibSupport zlib
   ++ lib.optional fontconfigSupport fontconfig
-  ++ lib.optional ghostscriptSupport ghostscript
+  ++ lib.optional ghostscriptSupport ghostscript_headless
   ++ lib.optional liblqr1Support liblqr1
   ++ lib.optional libpngSupport libpng
   ++ lib.optional libraqmSupport libraqm
@@ -185,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
   ''
   + lib.optionalString ghostscriptSupport ''
     for la in $out/lib/*.la; do
-      sed 's|-lgs|-L${lib.getLib ghostscript}/lib -lgs|' -i $la
+      sed 's|-lgs|-L${lib.getLib ghostscript_headless}/lib -lgs|' -i $la
     done
   '';
 
