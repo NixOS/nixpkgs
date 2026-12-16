@@ -49,47 +49,25 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-lc";
-  version = "5.16.0";
-
-  patches = [
-    ./fix-dynamic-loading-test.patch
-    ./fix-openssl-shim-symlinks.patch
-  ];
-
-  __structuredAttrs = true;
-  strictDeps = true;
+  version = "5.18.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-lc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RzaQpDHo4LGvOcV6DOmAJxuMZKyMA1FFHLT6QTSIHqU=";
+    hash = "sha256-DsZoPftAhmwTULkRTJHrn+VDyh4KTzMgIzKuE6qQvDM=";
   };
-
-  outputs = [
-    "out"
-    "bin"
-    "dev"
-  ];
-
-  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
-
-  depsBuildBuild = [ go ];
-  nativeBuildInputs = [
-    writableTmpDirAsHomeHook
-    cmake
-    ninja
-    perl
-  ]
-  ++ lib.optionals withRustBindings [
-    rust-bindgen
-  ];
 
   goDeps =
     (buildGoModule {
       inherit (finalAttrs) pname version src;
       vendorHash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
     }).goModules;
+
+  patches = [
+    ./fix-dynamic-loading-test.patch
+    ./fix-openssl-shim-symlinks.patch
+  ];
 
   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
   # but we disable symbol versioning ourselves.
@@ -99,6 +77,22 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace CMakeLists.txt \
       --replace-fail "if(NOT UNIX OR APPLE)" "if(NOT UNIX)"
   '';
+
+  outputs = [
+    "out"
+    "bin"
+    "dev"
+  ];
+
+  strictDeps = true;
+  depsBuildBuild = [ go ];
+  nativeBuildInputs = [
+    writableTmpDirAsHomeHook
+    cmake
+    ninja
+    perl
+  ]
+  ++ lib.optionals withRustBindings [ rust-bindgen ];
 
   preConfigure = ''
     ln -s ${finalAttrs.goDeps} vendor
@@ -136,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
 
+  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
+
   __darwinAllowLocalNetworking = true;
+  __structuredAttrs = true;
 
   passthru = {
     tests = {
@@ -163,9 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
         isc
       ];
     mainProgram = "aws-lc-bssl";
-    maintainers = with lib.maintainers; [
-      whispersofthedawn
-    ];
+    maintainers = with lib.maintainers; [ whispersofthedawn ];
     pkgConfigModules = [
       "aws-lc"
       "libcrypto-awslc"
