@@ -1327,11 +1327,11 @@
     "vendorHash": "sha256-vAq4WDTP4JKjz/5PO0CBeWrkEUaYPGcUuPpE4ZUI+0c="
   },
   "tencentcloudstack_tencentcloud": {
-    "hash": "sha256-Td/hJhugE+zsrTXVTtU0rexoB8/tY2mNc86agoFDLqg=",
+    "hash": "sha256-Oyg8EF/WFx+th+aeQQbYu6VDXXH44WS+Jx2XO69JQa0=",
     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
     "owner": "tencentcloudstack",
     "repo": "terraform-provider-tencentcloud",
-    "rev": "v1.83.48",
+    "rev": "v1.83.49",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
