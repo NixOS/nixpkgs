@@ -25087,6 +25087,11 @@
     githubId = 14830;
     keys = [ { fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA"; } ];
   };
+  ramdoys = {
+    name = "ramdoys";
+    github = "ramdoys";
+    githubId = 110587216;
+  };
   ramkromberg = {
     email = "ramkromberg@mail.com";
     github = "RamKromberg";
