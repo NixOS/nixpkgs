@@ -24,10 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
   buildInputs = [ obs-studio ];
 
-  postInstall = ''
-    rm -rf $out/obs-plugins $out/data
-  '';
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

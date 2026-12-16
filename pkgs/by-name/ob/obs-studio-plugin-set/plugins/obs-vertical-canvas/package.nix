@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
-    (lib.cmakeBool "LINUX_PORTABLE" false)
   ];
 
   dontWrapQtApps = true;

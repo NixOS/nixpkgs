@@ -32,10 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
   ];
 
-  postInstall = ''
-    rm -rf "$out/obs-plugins" "$out/data"
-  '';
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

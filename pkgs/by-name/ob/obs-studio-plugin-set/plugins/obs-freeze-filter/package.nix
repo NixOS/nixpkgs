@@ -29,12 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
   ];
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-    rm -rf "$out/share"
-    mkdir -p "$out/share/obs"
-    mv "$out/data/obs-plugins" "$out/share/obs"
-    rm -rf "$out/obs-plugins" "$out/data"
-  '';
+  cmakeFlags = [
+    (lib.cmakeBool "LINUX_PORTABLE" false)
+  ];
 
   dontWrapQtApps = true;
 
