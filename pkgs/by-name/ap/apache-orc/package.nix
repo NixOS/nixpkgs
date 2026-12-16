@@ -64,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     (lib.cmakeBool "BUILD_JAVA" false)
     (lib.cmakeBool "STOP_BUILD_ON_WARNING" false)
