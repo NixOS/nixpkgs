@@ -19,20 +19,20 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ jdk11 ];
 
   installPhase = ''
-        mkdir -p $out/bin $out/lib
-        
-        if [ -d "bioformats2raw-${finalAttrs.version}" ]; then
-          cp -r bioformats2raw-${finalAttrs.version}/* $out/lib/
-        else
-          cp -r . $out/lib/
-        fi
-        
-        cat <<EOF > $out/bin/bioformats2raw
-    #!${stdenv.cc}/bin/sh
+            mkdir -p $out/bin $out/lib
+            
+            if [ -d "bioformats2raw-${finalAttrs.version}" ]; then
+              cp -r bioformats2raw-${finalAttrs.version}/* $out/lib/
+            else
+              cp -r . $out/lib/
+            fi
+            
+            cat <<EOF > $out/bin/bioformats2raw
+    #!/bin/sh
     export JAVA_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
     exec ${jdk11}/bin/java \$JAVA_OPTS -jar $out/lib/bioformats2raw-${finalAttrs.version}.jar "\$@"
     EOF
-        chmod +x $out/bin/bioformats2raw
+            chmod +x $out/bin/bioformats2raw
   '';
 
   meta = with lib; {
