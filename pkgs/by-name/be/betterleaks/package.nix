@@ -1,47 +1,34 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
-  installShellFiles,
   nix-update-script,
   versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "betterleaks";
-  version = "1.10.1";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "betterleaks";
     repo = "betterleaks";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-27u8JVp6KRfY9ZFTdN7dSooW4nt6dCDhfjFSU3YKajE=";
+    hash = "sha256-/GzrbuIToZHrLpIkDuvYxSyk0QBS5rYs0PGFGrKrIxo=";
   };
 
-  vendorHash = "sha256-ro62XSWPEXLWxbs2iLZahlcZOaEYCLUZerat0PPtg34=";
+  vendorHash = "sha256-lpno7O9u27gSlCNjkEmPTXsqDKI8Q0/XdFmI0JAk/Ss=";
 
   ldflags = [
     "-s"
-    "-X=github.com/betterleaks/betterleaks/version.Version=${finalAttrs.version}"
+    "-X=github.com/betterleaks/betterleaks/v2/version.Version=${finalAttrs.version}"
   ];
 
   subPackages = [
     "."
   ];
 
-  nativeBuildInputs = [
-    installShellFiles
-  ];
-
   env.CGO_ENABLED = 0;
-
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd betterleaks \
-      --bash <($out/bin/betterleaks completion bash) \
-      --fish <($out/bin/betterleaks completion fish) \
-      --zsh <($out/bin/betterleaks completion zsh)
-  '';
 
   nativeInstallCheckInputs = [
     versionCheckHook
