@@ -18,7 +18,8 @@
   # uses readline & ncurses for a better interactive experience if set to true
   interactive ? false,
 
-  gitUpdater,
+  writeShellScript,
+  common-updater-scripts,
   buildPackages,
 }:
 
@@ -204,12 +205,15 @@ stdenv.mkDerivation (finalAttrs: {
         ;
     };
 
-    updateScript = gitUpdater {
-      # No nicer place to look for latest version.
-      url = "https://github.com/sqlite/sqlite.git";
-      # Expect tags like "version-3.43.0".
-      rev-prefix = "version-";
-    };
+    updateScript = writeShellScript "update-sqlite" ''
+      set -euo pipefail
+      export PATH="${lib.makeBinPath [ common-updater-scripts ]}:$PATH"
+      version=$(list-git-tags --url=https://github.com/sqlite/sqlite | sed -n 's/^version-//p' | sort --version-sort | tail -n 1)
+      update-source-version "$UPDATE_NIX_ATTR_PATH" "$version"
+      update-source-version "$UPDATE_NIX_ATTR_PATH" "$version" \
+        --source-key=docsrc \
+        --ignore-same-version
+    '';
   };
 
   __structuredAttrs = true;
