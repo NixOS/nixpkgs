@@ -4,7 +4,6 @@
   stdenvNoCC,
   obs-studio,
   symlinkJoin,
-  makeWrapper,
   makeBinaryWrapper,
 }:
 
@@ -22,7 +21,8 @@ if stdenv.hostPlatform.isDarwin then
   # from the bundle it runs from, which has copies of obs-studio's
   # executables and links to the rest of its bundle.
   stdenvNoCC.mkDerivation {
-    name = "wrapped-${obs-studio.name}";
+    pname = "wrapped-${obs-studio.pname}";
+    inherit (obs-studio) version;
 
     nativeBuildInputs = [ makeBinaryWrapper ];
 
@@ -67,9 +67,10 @@ if stdenv.hostPlatform.isDarwin then
   }
 else
   symlinkJoin {
-    name = "wrapped-${obs-studio.name}";
+    pname = "wrapped-${obs-studio.pname}";
+    inherit (obs-studio) version;
 
-    nativeBuildInputs = [ makeWrapper ];
+    nativeBuildInputs = [ makeBinaryWrapper ];
     paths = [ obs-studio ] ++ plugins;
 
     postBuild =
@@ -108,10 +109,13 @@ else
 
         ${lib.concatStringsSep " " wrapCommandLine}
 
-        # Remove unused obs-plugins dir to not cause confusion
+        # The plugins' data is found through the variables above, not here
         rm -rf $out/share/obs/obs-plugins
-        # Leave some breadcrumbs
-        echo 'Plugins are at ${pluginsJoined}/share/obs/obs-plugins' > $out/share/obs/obs-plugins-README
+        cat > $out/share/obs/obs-plugins-README <<EOF
+        Plugins in the legacy layout are at ${pluginsJoined}/lib/obs-plugins,
+        with their data at ${pluginsJoined}/share/obs/obs-plugins.
+        Plugins in the new layout are at $out/lib/obs-studio-plugins.
+        EOF
       '';
 
     inherit (obs-studio) meta;
