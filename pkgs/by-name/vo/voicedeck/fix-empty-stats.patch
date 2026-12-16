@@ -1,0 +1,213 @@
+diff --git a/src-tauri/src/history.rs b/src-tauri/src/history.rs
+index e416973..01349c1 100644
+--- a/src-tauri/src/history.rs
++++ b/src-tauri/src/history.rs
+@@ -1376,34 +1376,26 @@ pub fn export_history(
+     Ok(entries.len())
+ }
+ 
+-#[tauri::command]
+-pub async fn get_history_stats(app: tauri::AppHandle) -> serde_json::Value {
+-    tauri::async_runtime::spawn_blocking(move || get_history_stats_impl(app))
+-        .await
+-        .unwrap_or_else(|_| serde_json::json!({}))
++fn unix_now() -> u64 {
++    std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)
++        .map(|d| d.as_secs())
++        .unwrap_or(0)
+ }
+ 
+-fn get_history_stats_impl(app: tauri::AppHandle) -> serde_json::Value {
+-    let Ok(path) = index_path(&app) else {
+-        return serde_json::json!({});
+-    };
+-    let Ok(content) = std::fs::read_to_string(path) else {
+-        return serde_json::json!({});
+-    };
+-    let entries: Vec<HistoryEntry> = content
+-        .lines()
+-        .filter_map(|l| serde_json::from_str(l).ok())
+-        .collect();
++/// Builds the full stats payload for the UI. Always returns every field, even
++/// with no history yet: the frontend expects `daily`/`models` to exist.
++fn history_stats_json(
++    entries: &[HistoryEntry],
++    recordings_bytes: u64,
++    now: u64,
++) -> serde_json::Value {
+     let words: u64 = entries
+         .iter()
+         .map(|e| e.text.split_whitespace().count() as u64)
+         .sum();
+     let duration_ms: u64 = entries.iter().map(|e| e.duration_ms).sum();
+     let favorites = entries.iter().filter(|e| e.favorite).count();
+-    let now = std::time::SystemTime::now()
+-        .duration_since(std::time::UNIX_EPOCH)
+-        .map(|d| d.as_secs())
+-        .unwrap_or(0);
+     let mut daily = Vec::new();
+     for back in (0..14).rev() {
+         let day = now.saturating_sub(back * 86_400);
+@@ -1418,19 +1410,9 @@ fn get_history_stats_impl(app: tauri::AppHandle) -> serde_json::Value {
+         daily.push(serde_json::json!({"date": date, "count": count}));
+     }
+     let mut models = std::collections::BTreeMap::new();
+-    for e in &entries {
++    for e in entries {
+         *models.entry(e.model.clone()).or_insert(0u64) += 1;
+     }
+-    let recordings_bytes = crate::history::data_dir(&app)
+-        .ok()
+-        .and_then(|dir| std::fs::read_dir(dir.join("recordings")).ok())
+-        .map(|rd| {
+-            rd.filter_map(|e| e.ok())
+-                .filter_map(|e| e.metadata().ok())
+-                .map(|m| m.len())
+-                .sum::<u64>()
+-        })
+-        .unwrap_or(0);
+     serde_json::json!({
+         "entries": entries.len(),
+         "recordings_bytes": recordings_bytes,
+@@ -1442,6 +1424,37 @@ fn get_history_stats_impl(app: tauri::AppHandle) -> serde_json::Value {
+     })
+ }
+ 
++#[tauri::command]
++pub async fn get_history_stats(app: tauri::AppHandle) -> serde_json::Value {
++    tauri::async_runtime::spawn_blocking(move || get_history_stats_impl(app))
++        .await
++        .unwrap_or_else(|_| history_stats_json(&[], 0, unix_now()))
++}
++
++fn get_history_stats_impl(app: tauri::AppHandle) -> serde_json::Value {
++    let entries: Vec<HistoryEntry> = index_path(&app)
++        .ok()
++        .and_then(|path| std::fs::read_to_string(path).ok())
++        .map(|content| {
++            content
++                .lines()
++                .filter_map(|l| serde_json::from_str(l).ok())
++                .collect()
++        })
++        .unwrap_or_default();
++    let recordings_bytes = data_dir(&app)
++        .ok()
++        .and_then(|dir| std::fs::read_dir(dir.join("recordings")).ok())
++        .map(|rd| {
++            rd.filter_map(|e| e.ok())
++                .filter_map(|e| e.metadata().ok())
++                .map(|m| m.len())
++                .sum::<u64>()
++        })
++        .unwrap_or(0);
++    history_stats_json(&entries, recordings_bytes, unix_now())
++}
++
+ fn epoch_date(secs: u64) -> String {
+     let days = (secs / 86_400) as i64;
+     let z = days + 719_468;
+@@ -1817,3 +1830,62 @@ mod recovery_buffer_tests {
+         assert_eq!(recovered.expires_at, now - 30 + RECOVERY_TTL_SECS);
+     }
+ }
++
++#[cfg(test)]
++mod history_stats_tests {
++    use super::{history_stats_json, HistoryEntry};
++
++    fn entry(created: u64, text: &str, model: &str, favorite: bool) -> HistoryEntry {
++        serde_json::from_value(serde_json::json!({
++            "id": format!("id-{created}-{model}"),
++            "created_at": created.to_string(),
++            "duration_ms": 1_000,
++            "source": "mic",
++            "model": model,
++            "text": text,
++            "audio_file": "a.wav",
++            "favorite": favorite,
++        }))
++        .unwrap()
++    }
++
++    #[test]
++    fn empty_history_returns_full_stats_shape() {
++        let now = 1_700_000_000u64;
++        let stats = history_stats_json(&[], 0, now);
++        assert_eq!(stats["entries"], 0);
++        assert_eq!(stats["words"], 0);
++        assert_eq!(stats["duration_secs"], 0);
++        assert_eq!(stats["favorites"], 0);
++        assert_eq!(stats["recordings_bytes"], 0);
++        assert!(stats["models"].as_object().unwrap().is_empty());
++        let daily = stats["daily"].as_array().unwrap();
++        assert_eq!(daily.len(), 14);
++        assert!(daily.iter().all(|d| d["count"] == 0));
++        assert_eq!(daily[13]["date"], super::epoch_date(now));
++    }
++
++    #[test]
++    fn stats_group_entries_by_day_and_model() {
++        let now = 1_700_000_000u64;
++        let stats = history_stats_json(
++            &[
++                entry(now, "hello world", "m1", true),
++                entry(now - 86_400, "one", "m2", false),
++            ],
++            1_234,
++            now,
++        );
++        assert_eq!(stats["entries"], 2);
++        assert_eq!(stats["words"], 3);
++        assert_eq!(stats["duration_secs"], 2);
++        assert_eq!(stats["favorites"], 1);
++        assert_eq!(stats["recordings_bytes"], 1_234);
++        assert_eq!(stats["models"]["m1"], 1);
++        assert_eq!(stats["models"]["m2"], 1);
++        let daily = stats["daily"].as_array().unwrap();
++        assert_eq!(daily[13]["count"], 1);
++        assert_eq!(daily[12]["count"], 1);
++        assert_eq!(daily[11]["count"], 0);
++    }
++}
+diff --git a/src/components/StudioTabsConfig.tsx b/src/components/StudioTabsConfig.tsx
+index 43a6b61..af47b3b 100644
+--- a/src/components/StudioTabsConfig.tsx
++++ b/src/components/StudioTabsConfig.tsx
+@@ -1656,9 +1656,9 @@ export function SystemTab({ deck, checkTick }: { deck: DeckState; checkTick: num
+             </div>
+           ))}
+         </div>
+-        {stats && Object.keys(stats.models).length > 0 && (
++        {stats && Object.keys(stats.models ?? {}).length > 0 && (
+           <div className="flex flex-wrap gap-2">
+-            {Object.entries(stats.models).map(([name, count]) => (
++            {Object.entries(stats.models ?? {}).map(([name, count]) => (
+               <span key={name} className="text-[11px] px-2 py-0.5 rounded-full" style={{ background: "var(--vd-pill-bg)" }}>
+                 {name}: {count}
+               </span>
+@@ -1667,8 +1667,8 @@ export function SystemTab({ deck, checkTick }: { deck: DeckState; checkTick: num
+         )}
+         {stats && (
+           <div className="flex items-end gap-[3px] h-8">
+-            {stats.daily.map((d) => {
+-              const max = Math.max(1, ...stats.daily.map((x) => x.count));
++            {(stats.daily ?? []).map((d) => {
++              const max = Math.max(1, ...(stats.daily ?? []).map((x) => x.count));
+               return (
+                 <span
+                   key={d.date}
+diff --git a/src/components/StudioTabsPrimary.tsx b/src/components/StudioTabsPrimary.tsx
+index 04920bd..0f4a228 100644
+--- a/src/components/StudioTabsPrimary.tsx
++++ b/src/components/StudioTabsPrimary.tsx
+@@ -84,7 +84,7 @@ export function OverviewTab({
+     .sort((a, b) => Number(activeJob(b.status)) - Number(activeJob(a.status)) || b.id - a.id)
+     .slice(0, 5);
+   const todayKey = new Date().toISOString().slice(0, 10);
+-  const todayCount = stats?.daily.find((d) => d.date === todayKey)?.count ?? 0;
++  const todayCount = (stats?.daily ?? []).find((d) => d.date === todayKey)?.count ?? 0;
+   useEffect(() => {
+     // Opening Overview refreshes availability; the shared deck state updates
+     // the Studio badge and the Flyout banner.
