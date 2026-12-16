@@ -288,6 +288,9 @@ rec {
         postFixup = unresholved.postResholve;
 
         inherit (unresholved) meta strictDeps __structuredAttrs;
+      }
+      // {
+        inherit (unresholved) overrideAttrs;
       };
   };
 }
