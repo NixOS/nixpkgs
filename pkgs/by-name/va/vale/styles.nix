@@ -94,12 +94,12 @@ in
 
   microsoft = buildStyle rec {
     name = "Microsoft";
-    version = "0.15.2";
+    version = "0.16.0";
     src = fetchFromGitHub {
       owner = "errata-ai";
       repo = "Microsoft";
       rev = "v${version}";
-      hash = "sha256-BrdGsj+8oh/3tuJeH2ZSyG+Xe05rorq/YxwgQCRttDE=";
+      hash = "sha256-B26MqghB8lsHjNH2H6PCUBww9jYv1z2d+oBsqGxV3Xs=";
     };
     meta = {
       description = "Vale-compatible implementation of the Microsoft Writing Style Guide";

@@ -69,6 +69,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT" false)
     # Don't build unit tests unless we are going to run them.
     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
+    # Also enables QT_ADD_WEBSOCKET in SetupConfigure.cmake. Upstream's release
+    # CI sets this for their binaries, and MuseScore only builds the plugin
+    # WebSocket API (`MuseApi.Websocket`) with it; plugins that talk to external
+    # tools over WebSocket need that API.
+    (lib.cmakeBool "MUSE_MODULE_NETWORK_WEBSOCKET" true)
     # Upstream defaults this to OFF outside their CI builds
     (lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" stdenv.hostPlatform.isLinux)
   ]
@@ -132,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtnetworkauth
     qt6.qtscxml
     qt6.qtsvg
+    qt6.qtwebsockets
     lame
     libogg
     libopus

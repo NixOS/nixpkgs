@@ -9,13 +9,13 @@
 
 buildPecl (finalAttrs: {
   pname = "wikidiff2";
-  version = "1.14.2";
+  version = "1.14.3";
 
   src = fetchFromGitHub {
     owner = "wikimedia";
     repo = "mediawiki-php-wikidiff2";
     tag = finalAttrs.version;
-    hash = "sha256-rBVwqeNioLXOd6Tr2I/Jw8phL7nYsWseYwk+lZDH2tw=";
+    hash = "sha256-/aZHLbTclFZ9uAzDh262nNDrivGSsA9qI1NrUGB34Qw=";
   };
 
   nativeBuildInputs = [ pkg-config ];
