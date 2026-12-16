@@ -226,6 +226,7 @@ let
           paths32
           isMultiBuild
           includeClosures
+          defaultLib
           ;
         nativeBuildInputs = [ pkgs.jq ];
       }
