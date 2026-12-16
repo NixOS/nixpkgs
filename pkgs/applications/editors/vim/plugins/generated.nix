@@ -1819,6 +1819,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  blender-nvim = buildVimPlugin {
+    pname = "blender.nvim";
+    version = "0-unstable-2026-05-07";
+    src = fetchFromGitHub {
+      owner = "b0o";
+      repo = "blender.nvim";
+      rev = "7017462b01a286c3297d4119ac383f05adf3d1b6";
+      hash = "sha256-ifPYymKr9VSuQPpLmpt/1tbbDsmTP7N3RulNWL+mb+Q=";
+    };
+    meta.homepage = "https://github.com/b0o/blender.nvim/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   blink-calc = buildVimPlugin {
     pname = "blink-calc";
     version = "0-unstable-2026-06-22";
@@ -12532,6 +12546,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/jlesquembre/nterm.nvim/";
     meta.license = getLicenseFromSpdxId "EPL-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
+  nui-components-nvim = buildVimPlugin {
+    pname = "nui-components.nvim";
+    version = "1.5.3";
+    src = fetchFromGitHub {
+      owner = "grapp-dev";
+      repo = "nui-components.nvim";
+      tag = "v1.5.3";
+      hash = "sha256-7XGgwjZdpVNNoZlbU00V3fyrTmpzP8/FGhmwew43ZIs=";
+    };
+    meta.homepage = "https://github.com/grapp-dev/nui-components.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
 
