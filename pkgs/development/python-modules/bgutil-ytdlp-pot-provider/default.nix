@@ -69,7 +69,8 @@ buildPythonPackage rec {
     cd ..
 
     mkdir -p $out/share/bgutil-ytdlp-pot-provider/
-    cp -r server/{build,node_modules} $out/share/bgutil-ytdlp-pot-provider/
+    cp -r server/{src,build,node_modules,package.json,deno.json,deno.lock} $out/share/bgutil-ytdlp-pot-provider/
+
     makeWrapper ${lib.getExe nodejs} $out/bin/bgutil-ytdlp-pot-provider \
       --add-flags $out/share/bgutil-ytdlp-pot-provider/build/main.js
 
