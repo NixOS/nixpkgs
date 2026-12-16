@@ -379,6 +379,13 @@ assertNoAdditions {
     };
   });
 
+  blender-nvim = super.blender-nvim.overrideAttrs {
+    dependencies = with self; [
+      nui-nvim
+      nui-components-nvim
+    ];
+  };
+
   blink-calc = super.blink-calc.overrideAttrs {
     dependencies = [ self.blink-cmp ];
   };
@@ -3224,6 +3231,10 @@ assertNoAdditions {
 
   nterm-nvim = super.nterm-nvim.overrideAttrs {
     dependencies = [ self.aniseed ];
+  };
+
+  nui-components-nvim = super.nui-components-nvim.overrideAttrs {
+    dependencies = [ self.nui-nvim ];
   };
 
   nvchad = super.nvchad.overrideAttrs {
