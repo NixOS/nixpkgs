@@ -1,5 +1,6 @@
 {
   lib,
+  config,
   buildNpmPackage,
   buildDotnetModule,
   buildFHSEnv,
@@ -10,6 +11,9 @@
   makeDesktopItem,
   makeWrapper,
   nodejs_24,
+
+  # Expose the ROCm libraries that the ROCm torch wheels of the AI/Speech extensions expect
+  rocmSupport ? config.rocmSupport,
 }:
 
 let
@@ -128,21 +132,24 @@ buildNpmPackage (finalAttrs: {
         pkgs.zlib
       ]
       # AMD's ROCm torch wheels expect these on the system instead of bundling them.
-      ++ (with pkgs.rocmPackages; [
-        clr
-        hipblas
-        hipblaslt
-        hipfft
-        hiprand
-        hipsolver
-        hipsparse
-        hipsparselt
-        miopen
-        rccl
-        rocblas
-        rocsolver
-        roctracer
-      ]);
+      ++ lib.optionals rocmSupport (
+        with pkgs.rocmPackages;
+        [
+          clr
+          hipblas
+          hipblaslt
+          hipfft
+          hiprand
+          hipsolver
+          hipsparse
+          hipsparselt
+          miopen
+          rccl
+          rocblas
+          rocsolver
+          roctracer
+        ]
+      );
     runScript = lib.getExe finalAttrs.passthru.backend;
     meta.mainProgram = "novalist-backend";
   };
