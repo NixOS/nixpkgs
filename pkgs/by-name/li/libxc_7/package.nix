@@ -2,4 +2,4 @@
   libxc,
 }:
 
-libxc.override { version = "7.1.2"; }
+libxc.override { version = "7.2.1"; }
