@@ -1,40 +1,39 @@
 {
   stdenv,
   lib,
-  fetchFromBitbucket,
+  fetchFromGitHub,
   cmake,
+  pkg-config,
   qt6,
+  libxcb,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "speedcrunch";
-  version = "0.12-unstable-2024-12-02";
+  version = "1.2.0";
 
-  src = fetchFromBitbucket {
+  src = fetchFromGitHub {
     owner = "heldercorreia";
     repo = "speedcrunch";
-    rev = "3c1b4c18ccb275eb2891f9d8ff36a9205c0f566b";
-    hash = "sha256-9/id5h+5aBntlcsEUGkyEzMJf7we7hMslnkqKDcbaNY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Dc/qZaBjyAf15Pg57Nb5gDYTnfdi4hpJJCvDkKhbJhk=";
   };
-
-  sourceRoot = "source/src";
-
-  patches = [
-    ./01-fix-qt6-build.patch
-  ];
 
   nativeBuildInputs = [
     cmake
+    pkg-config
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
     qt6.qtbase
     qt6.qttools
+    libxcb
   ];
 
   meta = {
     homepage = "https://speedcrunch.org";
+    changelog = "https://github.com/heldercorreia/speedcrunch/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.gpl2Plus;
     description = "High-precision scientific calculator";
     mainProgram = "speedcrunch";
@@ -53,4 +52,4 @@ stdenv.mkDerivation {
     inherit (qt6.qtbase.meta) platforms;
     broken = stdenv.hostPlatform.isDarwin;
   };
-}
+})
