@@ -93,6 +93,23 @@ stdenv.mkDerivation (finalAttrs: {
     "MVDelegate=${lib.getExe' coreutils "mv"}"
     "RMDelegate=${lib.getExe' coreutils "rm"}"
     "MKDIRDelegate=${lib.getExe' coreutils "mkdir"}"
+    # also specify delegates explicitly for other supported programs, otherwise
+    # they will use impure commands instead of full paths (or build packages
+    # in case of cross).
+    "WWWDecodeDelegate=${lib.getExe curl}"
+    "TraceEncodeDelegate=${lib.getExe' potrace "potrace"}"
+  ]
+  ++ lib.optionals librsvgSupport [
+    "RSVGDecodeDelegate=${lib.getExe librsvg}"
+  ]
+  ++ lib.optionals libwebpSupport [
+    "WebPDecodeDelegate=${lib.getExe' libwebp "dwebp"}"
+    "WebPEncodeDelegate=${lib.getExe' libwebp "cwebp"}"
+  ]
+  ++ lib.optionals ghostscriptSupport [
+    "PSDelegate=${lib.getExe' ghostscript "gs"}"
+  ]
+  ++ [
     "--with-frozenpaths"
     "--with-gcc-arch=generic"
     (lib.withFeature librsvgSupport "rsvg")
