@@ -131,7 +131,7 @@ in
               CertPath = "/path/to/cert.pem";
               KeyPath = "/path/to/cert.key";
             };
-            Database.cockroach.Host = "db.example.com";
+            Database.postgres.Host = "db.example.com";
           };
         '';
         description = ''
@@ -199,6 +199,16 @@ in
         '';
       }
     ];
+
+    # Since 4.0.0, new instances use Login V2 by default, which is a separate
+    # application that is not packaged. Keep them on the Login V1 that is
+    # built into the zitadel binary. This only affects instances created after
+    # it is set.
+    services.zitadel.settings.DefaultInstance.Features.LoginV2.Required = lib.mkDefault false;
+
+    # Since 4.0.0, ZITADEL sends anonymized usage data to zitadel.com by
+    # default.
+    services.zitadel.settings.ServicePing.Enabled = lib.mkDefault false;
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.Port ];
 
