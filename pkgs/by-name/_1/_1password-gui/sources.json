@@ -14,15 +14,15 @@
       }
     },
     "darwin": {
-      "version": "8.12.48",
+      "version": "8.12.50",
       "sources": {
         "x86_64": {
-          "url": "https://downloads.1password.com/mac/1Password-8.12.48-x86_64.zip",
-          "hash": "sha256-fyCyrArprTdAc1PL39OGKrS9euM/GrZPraqwKv6EH9w="
+          "url": "https://downloads.1password.com/mac/1Password-8.12.50-x86_64.zip",
+          "hash": "sha256-hTBLqwvQRGC68tYITzp/pts625bgfLaLFnXj4d/WzMM="
         },
         "aarch64": {
-          "url": "https://downloads.1password.com/mac/1Password-8.12.48-aarch64.zip",
-          "hash": "sha256-x8X1aaBIc9MrdB2C0BAWTu9eONDJLiC1ON3DLJbcStI="
+          "url": "https://downloads.1password.com/mac/1Password-8.12.50-aarch64.zip",
+          "hash": "sha256-cYrQBLyQR+Xwmz4+8BM/+w7QGV8lBAA/YyTJuAogVfM="
         }
       }
     }
