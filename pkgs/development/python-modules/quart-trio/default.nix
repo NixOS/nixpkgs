@@ -21,14 +21,14 @@
 
 buildPythonPackage rec {
   pname = "quart-trio";
-  version = "0.12.0";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pgjones";
     repo = "quart-trio";
     tag = version;
-    hash = "sha256-n41XATex20iw3ZYxud/5cTdx+F6tTQQJmP91TIw2xJo=";
+    hash = "sha256-+nK1Ba+aRMlFsniMu0ZaR4pFD6DquMNEAWpXsV/etAY=";
   };
 
   build-system = [
