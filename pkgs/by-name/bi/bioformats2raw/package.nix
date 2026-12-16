@@ -23,19 +23,19 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   installPhase = ''
-        mkdir -p $out/bin $out/lib
-        
-        find . -name "*.jar" -exec cp {} $out/lib/ \;
-        
-        mkdir -p $out/lib/config
-        find . -name "logback.xml" -exec cp {} $out/lib/config/logback.xml \;
-        
-        cat <<EOF > $out/bin/bioformats2raw
-    #!/bin/sh
-    export JAVA_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
-    exec ${jdk11}/bin/java \$JAVA_OPTS -cp "$out/lib/*:${bftools}/share/java/bioformats_package.jar" com.glencoesoftware.bioformats2raw.Converter "\$@"
+    mkdir -p $out/bin $out/lib
+    find . -name "*.jar" -exec cp {} $out/lib/ \;
+
+    mkdir -p $out/lib/config
+    find . -name "logback.xml" -exec cp {} $out/lib/config/logback.xml \;
+
+    cat <<EOF > $out/bin/bioformats2raw
+      #!/bin/sh
+      export JAVA_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
+      exec ${jdk11}/bin/java \$JAVA_OPTS -cp "$out/lib/*:${bftools}/share/java/bioformats_package.jar" com.glencoesoftware.bioformats2raw.Converter "\$@"
     EOF
-        chmod +x $out/bin/bioformats2raw
+
+    chmod +x $out/bin/bioformats2raw
   '';
 
   meta = with lib; {
