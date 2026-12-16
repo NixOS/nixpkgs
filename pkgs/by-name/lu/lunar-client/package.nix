@@ -7,11 +7,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "lunarclient";
-  version = "3.8.4";
+  version = "3.8.8";
 
   src = fetchurl {
-    url = "https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.8.4-ow.AppImage";
-    hash = "sha512-x44sy/NyuWfL8/HAgY5D1u1BTuK12Yga6m76kJ7kz6z2C2oJPAJWsfRa0eZ0CCMBsl3jJl1Ly5gaUl28Y994KA==";
+    url = "https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.8.8-ow.AppImage";
+    hash = "sha512-oTPg9GzldinZS+LZaV4a2v7jvULvFoFI5k0e9s88SPnfzkids/VMTlqQPn13RTCvFrfTEKt9Lq6t5psk00W6WA==";
   };
 
   nativeBuildInputs = [ makeWrapper ];
