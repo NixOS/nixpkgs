@@ -20,6 +20,7 @@
     in
     with lib.versions;
     lib.switch coq.coq-version [
+      (case (isEq "9.3") "2026.09.0")
       (case (range "9.0" "9.1") "2026.09.0")
       (case (range "8.20" "9.1") "2026.03.4")
       (case (isEq "8.19") "2025.02.2")
