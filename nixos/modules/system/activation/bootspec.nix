@@ -14,7 +14,7 @@ let
   children = lib.mapAttrs (
     childName: childConfig: childConfig.configuration.system.build.toplevel
   ) config.specialisation;
-  hasAtLeastOneInitrdSecret = lib.length (lib.attrNames config.boot.initrd.secrets) > 0;
+  hasAtLeastOneInitrdSecret = lib.length (lib.attrNames config.boot.initrd.credentials.creds) > 0;
   schemas = {
     v1 = rec {
       filename = "boot.json";
