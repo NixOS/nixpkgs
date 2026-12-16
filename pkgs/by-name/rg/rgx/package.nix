@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rgx";
-  version = "0.14.3";
+  version = "0.14.5";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "brevity1swos";
     repo = "rgx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CSW+Ksi5478mxmaHgEGj1gS9OdtRkfq903PYjKVUNDc=";
+    hash = "sha256-XRRWGZLA7dO152glj/7ko+6MoJU91rdhgE8OF5i9aGk=";
   };
 
-  cargoHash = "sha256-IdizRSd6g0ODw1ELK8uXUorEff6DqtdFquCMPoGTrug=";
+  cargoHash = "sha256-dtkhXhGirA3gvsY5tlxUfybnCWg6cErrw6AAgIDisfg=";
 
   buildInputs = [ pcre2 ];
 
