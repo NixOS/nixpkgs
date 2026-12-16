@@ -5,6 +5,7 @@
   cmake,
   eigen,
   nix-update-script,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,7 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+  };
 
   meta = {
     changelog = "https://github.com/darnstrom/daqp/releases/tag/${finalAttrs.src.tag}";
@@ -46,5 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       renesat
     ];
     platforms = lib.platforms.unix ++ lib.platforms.windows;
+    cmakeConfigModules = [ "daqp" ];
   };
 })
