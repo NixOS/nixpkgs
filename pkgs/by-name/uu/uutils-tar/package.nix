@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uutils-tar";
-  version = "0-unstable-2026-11-09";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "uutils";
     repo = "tar";
-    rev = "02b9c9469069fa0c4f92acccb093a1c880532faf";
-    hash = "sha256-fxb+NOuqKQ2/asrrrGnxXCDo9rl8tizZoqzjDE6ios8=";
+    rev = "60696a7d9f92189e3bd60bad3a01f031499c30b7";
+    hash = "sha256-u5Z5wN7yGl7JT5b5Gg7Q15U+YgovsI2vYEBVG6PINuU=";
   };
 
-  cargoHash = "sha256-yUO4bPRMqyq7EQ6WGCEx/XPxVIpbxOdinS8RjGIjAdg=";
+  cargoHash = "sha256-lvTpxaijkHuy5yeqRTjCQhZqWRozNBc0776zChJJBmY=";
 
   cargoBuildFlags = [ "--workspace" ];
 
