@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "matomo";
-  version = "5.14.2";
+  version = "6.0.1";
 
   src = fetchurl {
     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
-    hash = "sha256-dpmCFjwWd8/SNJDyDa/7qm0NObMoRDmdv7rLokV/77c=";
+    hash = "sha256-XInuxIDDaAF0txg0E0ITL3RxsA4fj34jg3z5scemq1A=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
