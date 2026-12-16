@@ -13,7 +13,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "homematicip";
-  version = "2.23.1";
+  version = "2.24.0";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
     owner = "hahn-th";
     repo = "homematicip-rest-api";
     tag = finalAttrs.version;
-    hash = "sha256-IYCsk5nZ0VTH9vRtOBA95/M+FhrMw98JQjTy5BQYhfE=";
+    hash = "sha256-qqlFjA0EVzZO8pIo9Z0fn0pAb8XU6xb6bmfuLqP2He4=";
   };
 
   build-system = [
