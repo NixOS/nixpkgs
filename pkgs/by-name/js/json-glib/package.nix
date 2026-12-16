@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   docutils,
   glib,
   meson,
@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
   patches = [
     # Add option for changing installation path of installed tests.
     ./meson-add-installed-tests-prefix-option.patch
+
+    # Required for the CVE-2026-120194 patch to apply
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
+      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
+    })
+    # Required for the CVE-2026-120194 patch to apply
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
+      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-120194.patch";
+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
+      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
+    })
   ];
 
   strictDeps = true;
