@@ -7,6 +7,7 @@
   gnused,
   hostname,
   mailutils,
+  bashNonInteractive,
   systemdLibs,
   writeShellScript,
   nix-update,
@@ -57,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ autoreconfHook ];
-  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [ systemdLibs ];
+  buildInputs = [
+    bashNonInteractive
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
+    systemdLibs
+  ];
+
+  strictDeps = true;
   enableParallelBuilding = true;
 
   drivedb = fetchFromGitHub {
@@ -91,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
     branch="origin/$(nix-instantiate --eval --raw --attr "$UPDATE_NIX_ATTR_PATH.src.tag")_DRIVEDB"
     ${lib.getExe nix-update} "$UPDATE_NIX_ATTR_PATH.drivedb" "--version=branch=$branch"
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Tools for monitoring the health of hard drives";

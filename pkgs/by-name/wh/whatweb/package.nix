@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     bashNonInteractive
+    ruby_3_4
     gems
   ];
 
