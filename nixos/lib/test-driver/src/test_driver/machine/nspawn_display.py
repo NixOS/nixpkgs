@@ -1,16 +1,133 @@
 import datetime as dt
+import re
 import shlex
 import socket
 import subprocess
 import tempfile
 import threading
+import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel
 
+from test_driver.duration import Duration, as_seconds
+from test_driver.errors import MachineError
+
 if TYPE_CHECKING:
-    from test_driver.machine import NspawnMachine
+    from test_driver.machine import BaseMachine, NspawnMachine
+
+# send_key uses QEMU key names, with "\n" as a driver alias for Return.
+# QEMU names: https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#enum-QKeyCode
+# xdotool names: https://github.com/jordansissel/xdotool/blob/main/xdotool.pod#keyboard-commands
+# QEMU key name (or "\n") -> X11 keysym name.
+KEY_ALIASES = {
+    "\n": "Return",
+    "alt": "Alt_L",
+    "alt_r": "Alt_R",
+    "backspace": "BackSpace",
+    "delete": "Delete",
+    "down": "Down",
+    "esc": "Escape",
+    "kp_enter": "KP_Enter",
+    "left": "Left",
+    "meta_l": "Super_L",
+    "meta_r": "Super_R",
+    "ret": "Return",
+    "right": "Right",
+    "shift": "Shift_L",
+    "spc": "space",
+    "tab": "Tab",
+    "up": "Up",
+}
+
+# Map both Meta keys to the same modifier in a chord.
+MODIFIER_ALIASES = {
+    "alt": "alt",
+    "ctrl": "ctrl",
+    "meta_l": "super",
+    "meta_r": "super",
+    "shift": "shift",
+}
+
+
+def parse_key(key: str) -> tuple[list[str], str]:
+    """Split a QEMU key chord into modifiers and a keysym.
+
+    >>> parse_key("ctrl-alt-ret")
+    (['ctrl', 'alt'], 'Return')
+    >>> parse_key("meta_l-x")
+    (['super'], 'x')
+    >>> parse_key("alt-f4")
+    (['alt'], 'F4')
+    >>> parse_key("shift")
+    ([], 'Shift_L')
+    >>> parse_key("ctrl--")
+    (['ctrl'], '-')
+    """
+    parts = key.split("-")
+    modifiers = []
+    while len(parts) > 1 and parts[0] in MODIFIER_ALIASES:
+        modifiers.append(MODIFIER_ALIASES[parts.pop(0)])
+
+    base = "-".join(parts)
+    base = KEY_ALIASES.get(base, base)
+    if re.fullmatch(r"f\d+", base):
+        base = base.upper()
+    return modifiers, base
+
+
+def x11_window_names(machine: "BaseMachine") -> list[str]:
+    return machine.succeed(
+        r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
+    ).splitlines()
+
+
+@dataclass
+class X11Display:
+    machine: "NspawnMachine"
+
+    def wait_ready(self, timeout: Duration) -> None:
+        self.machine.wait_until_succeeds("xwininfo -root >/dev/null", timeout=timeout)
+
+    def window_names(self) -> list[str]:
+        return x11_window_names(self.machine)
+
+    def send_chars(self, chars: str, delay: Duration | None) -> None:
+        for char in chars:
+            self.send_key(char)
+            if delay is not None:
+                time.sleep(as_seconds(delay))
+
+    def send_key(self, key: str) -> None:
+        # Type literal characters like "+" to avoid xdotool's chord syntax.
+        if len(key) == 1 and key.isprintable():
+            command = ["xdotool", "type", "--clearmodifiers", "--delay", "0", "--", key]
+        else:
+            modifiers, keysym = parse_key(key)
+            command = [
+                "xdotool",
+                "key",
+                "--clearmodifiers",
+                "+".join([*modifiers, keysym]),
+            ]
+        self.machine.succeed(shlex.join(command))
+
+    def screenshot(self, directory: Path) -> Path:
+        xwd = directory / "screen.xwd"
+        ppm = directory / "screen.ppm"
+        target = Path("/tmp/shared") / directory.name / xwd.name
+        self.machine.succeed(
+            shlex.join(["xwd", "-root", "-silent", "-out", str(target)])
+        )
+        with ppm.open("wb") as output:
+            result = subprocess.run(["xwdtopnm", xwd], stdout=output)
+        if result.returncode != 0:
+            raise MachineError(
+                f"{self.machine.name}: Cannot convert screenshot (xwdtopnm returned code {result.returncode})"
+            )
+        return ppm
 
 
 class NspawnVncConfiguration(BaseModel):
