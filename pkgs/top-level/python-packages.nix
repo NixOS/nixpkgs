@@ -21098,6 +21098,8 @@ self: super: with self; {
 
   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
 
+  text2date = callPackage ../development/python-modules/text2date { };
+
   text2digits = callPackage ../development/python-modules/text2digits { };
 
   textacy = callPackage ../development/python-modules/textacy { };
