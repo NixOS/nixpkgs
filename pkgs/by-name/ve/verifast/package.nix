@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   darwin,
+  makeBinaryWrapper,
 }:
 
 let
@@ -35,7 +36,10 @@ stdenv.mkDerivation (
 
     nativeBuildInputs =
       lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
-      ++ lib.optional stdenv.hostPlatform.isDarwin darwin.sigtool;
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        darwin.sigtool
+        makeBinaryWrapper
+      ];
 
     buildInputs = lib.optional stdenv.hostPlatform.isLinux (lib.getLib stdenv.cc.cc);
 
@@ -56,7 +60,6 @@ stdenv.mkDerivation (
       install_name_tool -change '@executable_path/../lib/libz3.dylib' $out/lib/libz3.dylib $out/libexec/verifast
 
       install_name_tool -change libz3.dylib $out/lib/libz3.dylib $out/libexec/vfide-core
-      ln -s $out/libexec/vfide-core $out/bin/vfide-core
 
       for f in $out/libexec/vfide-core $out/lib/*.dylib; do
           for old in `otool -L $f | fgrep homebrew | sed -E 's|^[[:space:]]+([^ ]+).*$|\1|g'`; do
@@ -65,14 +68,15 @@ stdenv.mkDerivation (
               codesign --force -s - $f
           done
       done
-      # include path points to $out/bin
-      ln -s $out/libexec/*.{h,gh,cfmanifest,c} $out/bin/
     '')
-    + ''
+    + (lib.optionalString stdenv.hostPlatform.isLinux ''
       ln -s $out/libexec/verifast $out/bin/verifast
-    ''
+    '')
+    # On darwin, VeriFast looks for its data files (headers, specs, VERSION)
+    # next to the path it is started from, without resolving symlinks
     + (lib.optionalString stdenv.hostPlatform.isDarwin ''
-      ln -s $out/libexec/vfide    $out/bin/vfide
+      makeBinaryWrapper $out/libexec/verifast $out/bin/verifast
+      makeBinaryWrapper $out/libexec/vfide $out/bin/vfide
     '');
 
     meta = {
