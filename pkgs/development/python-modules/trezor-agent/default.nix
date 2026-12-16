@@ -5,7 +5,6 @@
   setuptools,
   trezor,
   libagent,
-  keyrings-alt,
   nix-update-script,
 }:
 
@@ -28,7 +27,6 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     libagent
     trezor
-    keyrings-alt
   ];
 
   doCheck = false;
