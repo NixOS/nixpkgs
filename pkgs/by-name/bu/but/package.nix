@@ -1,5 +1,10 @@
 {
   lib,
+  aws-lc,
+  libgit2,
+  oniguruma,
+  sqlite,
+  zlib,
   nix-update-script,
   openssl,
   makeWrapper,
@@ -27,8 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
   ];
   buildInputs = [
+    aws-lc
+    (libgit2.override { withExperimentalSha256 = true; })
     openssl
     dbus
+    oniguruma
+    sqlite
+    zlib
   ];
 
   nativeCheckInputs = [ git ];
@@ -39,7 +49,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   env = {
-    OPENSSL_NO_VENDOR = true; # tell openssl-sys: use system OpenSSL, never vendor
     VERSION = finalAttrs.version;
   };
 
