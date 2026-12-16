@@ -1,5 +1,10 @@
 {
   lib,
+  aws-lc,
+  libgit2,
+  oniguruma,
+  sqlite,
+  zlib,
   nix-update-script,
   openssl,
   makeWrapper,
@@ -27,8 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
   ];
   buildInputs = [
+    aws-lc
+    (libgit2.override { withExperimentalSha256 = true; })
     openssl
     dbus
+    oniguruma
+    sqlite
+    zlib
   ];
 
   nativeCheckInputs = [ git ];
