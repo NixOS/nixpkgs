@@ -8379,6 +8379,8 @@ with pkgs;
     ;
   tesseract = tesseract5;
 
+  thaw_2 = thaw.override { majorVersion = "2"; };
+
   thunderbirdPackages = recurseIntoAttrs (
     callPackage ../applications/networking/mailreaders/thunderbird/packages.nix {
       callPackage = newScope {
