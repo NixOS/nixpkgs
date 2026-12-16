@@ -10,13 +10,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "mtheli";
   domain = "philips_sonicare_ble";
-  version = "0.38.1";
+  version = "0.38.2";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "philips_sonicare_ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QOx6HqJ7hrSgs0XV1L8f/u+h0Mmxz8IYdqL9BIq81b4=";
+    hash = "sha256-nk78svIonb9/UnpVv4leFsFzS9FP5dHFm8zCpBcqHjc=";
   };
 
   nativeCheckInputs = [
