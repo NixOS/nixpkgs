@@ -7,12 +7,12 @@
 
 buildPythonPackage rec {
   pname = "pylibacl";
-  version = "0.7.3";
+  version = "0.8.0";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
+    hash = "sha256-zawRMbGiO1+MBlJckXOWeugxEyObGjyGQE31KudMsC0=";
   };
 
   # ERROR: testExtended (tests.test_acls.AclExtensions)
