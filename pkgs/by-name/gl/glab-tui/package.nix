@@ -59,6 +59,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=pagination::test_pagination_single_item"
     "--skip=pagination::test_pagination_small_limit"
     "--skip=pagination::test_pagination_zero"
+    # Tests that require network access, a writable HOME, or git/sh subprocesses unavailable in the Nix sandbox
+    "--skip=backend::gh::tests::local_pr_diff_fetches_missing_commits_without_touching_the_clone"
+    "--skip=backend::logged_command::tests::rerun_of_a_failing_call_reports_its_stderr"
+    "--skip=backend::logged_command::tests::rerun_of_a_large_output_keeps_the_logged_prefix_and_marks_it_truncated"
+    "--skip=backend::logged_command::tests::rerun_replays_arguments_and_stdin_and_records_the_output"
+    "--skip=handlers::overlays::selector::tests::switching_repository_marks_cached_branches_and_environments_restored"
+    "--skip=handlers::overlays::selector::tests::switching_repository_onto_a_cached_branches_tab_shows_it_without_loading"
+    "--skip=utils::cache::tests::test_get_available_groups_derives_from_cache_repos"
   ];
 
   doInstallCheck = true;
