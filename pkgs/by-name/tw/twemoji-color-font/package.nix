@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "twemoji-color-font";
   version = "15.1.0";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   # We fetch the prebuilt font because building it takes 1.5 hours on hydra.
   # Relevant issue: https://github.com/NixOS/nixpkgs/issues/97871
   src = fetchzip {
