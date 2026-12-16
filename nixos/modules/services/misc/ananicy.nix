@@ -24,9 +24,9 @@ in
   options.services.ananicy = {
     enable = lib.mkEnableOption "Ananicy, an auto nice daemon";
 
-    package = lib.mkPackageOption pkgs "ananicy" { example = "ananicy-cpp"; };
+    package = lib.mkPackageOption pkgs "ananicy-cpp" { };
 
-    rulesProvider = lib.mkPackageOption pkgs "ananicy" { example = "ananicy-cpp"; } // {
+    rulesProvider = lib.mkPackageOption pkgs "ananicy-rules-cachyos" { } // {
       description = ''
         Which package to copy default rules,types,cgroups from.
       '';
