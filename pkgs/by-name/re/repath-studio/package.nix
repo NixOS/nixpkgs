@@ -258,11 +258,13 @@ buildNpmPackage (finalAttrs: {
 
     updateScript = ./update.sh;
     inherit jediSrc parsoSrc;
-    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
-    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
+  }
+  # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
+  // lib.optionalAttrs (lib.meta.availableOn stdenv.hostPlatform chromium) {
+    tests = {
       inherit (nixosTests) repath-studio;
       unit = finalAttrs.finalPackage.overrideAttrs (prev: {
-        pname = "${prev.pname}-karma-tests";
+        pname = "repath-studio-tests";
 
         nativeCheckInputs = [
           writableTmpDirAsHomeHook
