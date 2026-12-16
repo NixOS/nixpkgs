@@ -24062,6 +24062,12 @@
     githubId = 103822;
     name = "Patrick Mahoney";
   };
+  pmdlang = {
+    name = "Pham Van Thuong";
+    email = "thuong@pmdlang.com";
+    github = "pmdlang";
+    githubId = 368101181;
+  };
   pmeinhold = {
     email = "paulmatti@protonmail.com";
     github = "pmeinhold";
