@@ -12339,6 +12339,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  nix-nvim = buildVimPlugin {
+    pname = "nix.nvim";
+    version = "0-unstable-2026-12-15";
+    src = fetchFromGitHub {
+      owner = "sergioia-dev";
+      repo = "nix.nvim";
+      rev = "6a1ebe8577025b2b39f3b2b4689762e2f8989614";
+      hash = "sha256-369ot1QNUMRxr7jYKXTKqmshTnADCZzMQpioX0dj8Qk=";
+    };
+    meta.homepage = "https://github.com/sergioia-dev/nix.nvim/";
+    meta.license = getLicenseFromSpdxId "MPL-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   nlsp-settings-nvim = buildVimPlugin {
     pname = "nlsp-settings.nvim";
     version = "0-unstable-2026-11-02";
