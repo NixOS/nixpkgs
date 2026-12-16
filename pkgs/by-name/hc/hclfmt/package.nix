@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "hclfmt";
-  version = "2.25.0";
+  version = "2.26.0";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "hcl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WV97PYO91jpJiSmHqc9/IB4fM0tKBNZlWBntDm6CTeo=";
+    hash = "sha256-Nw8Lw+iDc4jsqy4aV8D9oQqIzam0r+qQPmuZLmSfbHU=";
   };
 
   vendorHash = "sha256-cGadewSXa5fP2cOl1FUT94Gh+f+Wxnbz8j0QQs0FLBI=";
