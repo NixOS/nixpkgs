@@ -5152,7 +5152,9 @@ with pkgs;
     withMinecraftPatch = true;
   };
 
-  glibc = callPackage ../development/libraries/glibc (
+  glibc = if stdenv.hostPlatform.isElbrus then
+    buildPackages.mcst.glibc
+  else callPackage ../development/libraries/glibc (
     if stdenv.hostPlatform != stdenv.buildPlatform then
       {
         stdenv = gccCrossLibcStdenv; # doesn't compile without gcc
