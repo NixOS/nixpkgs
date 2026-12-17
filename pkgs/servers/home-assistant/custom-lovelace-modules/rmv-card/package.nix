@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation {
   pname = "rmv-card";
-  version = "0-unstable-2023-10-09";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "custom-cards";
     repo = "rmv-card";
-    rev = "b0b2af1565bb69b8d304285cae163cb15883c9ab";
-    hash = "sha256-9chkS4wqkeNqeYGWdG00bwJOdDbsI+9VwWWfH+5TJoY=";
+    rev = "55d191aa0e24d0502dd6380eb44263b709456e12";
+    hash = "sha256-BdE31ew8+XjsNncNWw+Q7DaRhk69U83UUCgTt1VEhtc=";
   };
 
   dontBuild = true;
