@@ -87,11 +87,17 @@ buildGo127Module (finalAttrs: {
     export TMPDIR="$(realpath /tmp)"
   '';
 
-  checkFlags = [
-    # TestRollback fails in the sandbox. The capture tests need go-qbittorrent
-    # fixtures from the module cache, which go mod vendor does not include.
-    "-skip=TestRollback|^(TestStatusRuleMatchesQBittorrent|TestCategoryAndTagRulesMatchQBittorrent|TestCapabilityTableMatchesCaptures)$"
-  ];
+  checkFlags =
+    let
+      # The capture tests find go-qbittorrent's fixtures with `go list -m`,
+      # which reports no module directory in vendor mode.
+      skippedTests = [
+        "TestCapabilityTableMatchesCaptures"
+        "TestCategoryAndTagRulesMatchQBittorrent"
+        "TestStatusRuleMatchesQBittorrent"
+      ];
+    in
+    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
 
   nativeInstallCheckInputs = [
     versionCheckHook
