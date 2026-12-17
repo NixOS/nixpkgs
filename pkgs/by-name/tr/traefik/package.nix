@@ -48,6 +48,7 @@ buildGo127Module (finalAttrs: {
     changelog = "https://github.com/traefik/traefik/raw/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
+      adamcstephens
       djds
       vdemeester
     ];
