@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "cue";
-  version = "0.18.0";
+  version = "0.18.1";
 
   src = fetchFromGitHub {
     owner = "cue-lang";
     repo = "cue";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PRnJ3xNrS7Pn1RmqgHFcQK1CVwrlAbdNCaUik5Vc53c=";
+    hash = "sha256-tkWpGW42z0nsKliQUY+EqET6yiLVBmvnprnaB8GwLp4=";
   };
 
-  vendorHash = "sha256-r64zVsr0dokz5O48KJFubL3MA5xWSeMUH6FpNrPRrUI=";
+  vendorHash = "sha256-egPfDCqKG6cru62U49GEbX8buWAJ4DJmPd+PFAanZ20=";
 
   subPackages = [ "cmd/*" ];
 

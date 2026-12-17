@@ -14,7 +14,7 @@
   qemu,
   scribus,
   tigervnc,
-  wlroots_0_19,
+  wlroots_0_20,
   xwayland,
 
   gitUpdater,
@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
         qemu
         scribus
         tigervnc
-        wlroots_0_19
+        wlroots_0_20
         xwayland
         ;
       pkg-config = testers.hasPkgConfigModules {
