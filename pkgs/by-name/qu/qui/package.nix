@@ -69,7 +69,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
-    "-X main.PolarOrgID="
   ];
 
   checkFlags =
