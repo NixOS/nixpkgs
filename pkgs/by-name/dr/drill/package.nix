@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/fcsonline/drill";
     changelog = "https://github.com/fcsonline/drill/releases/tag/${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "drill";
   };
 })
