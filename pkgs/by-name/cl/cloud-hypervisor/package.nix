@@ -72,5 +72,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "riscv64-linux"
       "x86_64-linux"
     ];
+    knownVulnerabilities = [
+      "GHSA-v7p5-939x-236r Host File Exfiltration via Guest-Triggered QCOW2 Metadata Corruption"
+    ];
   };
 })
