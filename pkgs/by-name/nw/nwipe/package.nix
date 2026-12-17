@@ -11,17 +11,18 @@
   hdparm,
   smartmontools,
   dmidecode,
+  libnvme,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nwipe";
-  version = "0.42";
+  version = "0.43.2";
 
   src = fetchFromGitHub {
     owner = "martijnvanbrummelen";
     repo = "nwipe";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-gSSOS7hY9/xESJrmU7FBSXwa3O2YloPI7pQ+8KKW2dM=";
+    sha256 = "sha256-m4miq/oSgXY1kVxYOPVDs50SQ3izIDopOQ/XhIWbQu4=";
   };
 
   nativeBuildInputs = [
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     parted
     libconfig
+    libnvme
   ];
 
   postInstall = ''
