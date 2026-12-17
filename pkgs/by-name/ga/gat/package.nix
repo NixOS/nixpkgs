@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gat";
-  version = "0.31.0";
+  version = "0.32.0";
 
   src = fetchFromGitHub {
     owner = "koki-develop";
     repo = "gat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EiBaoa4qQeqaFVpRg2kvshQqKoIXjm+4NQlsBqgtAuM=";
+    hash = "sha256-yxvM1mIIWKxvvgcB/9fsh03E1aos9hLCBdwrG/6p+6Q=";
   };
 
-  vendorHash = "sha256-DCG2QWuqt5VJjr2aaqZBSKqD2w6+PWB1JagKPls0OZo=";
+  vendorHash = "sha256-8OyG6uP8DC13sdKy3MxozBoW1oH+ol9It1d8iyQHHkY=";
 
   env.CGO_ENABLED = 0;
 

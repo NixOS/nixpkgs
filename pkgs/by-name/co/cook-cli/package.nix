@@ -66,7 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mainProgram = "cook";
     maintainers = [
       lib.maintainers.emilioziniades
-      lib.maintainers.ginkogruen
       lib.maintainers.pinage404
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;

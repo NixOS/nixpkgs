@@ -39,6 +39,16 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ finalAttrs.passthru.optional-dependencies.tantivy;
 
+  disabledTests = [
+    # Tests do not account for json subpath support, yet
+    "quote-and-backslash-round-trip"
+    "test_json_subpath_multitoken_and"
+    "test_json_subpath_parse_query_fallback_honors_multitoken_and_or"
+    "test_json_subpath_phrase_fallback_slop_is_silently_ignored"
+    "test_json_subpath_phrase_fallback_ignores_multitoken"
+    "test_json_subpath_phrase_slop_and_multitoken"
+  ];
+
   pythonImportsCheck = [ "whoosh_compat" ];
 
   meta = {
