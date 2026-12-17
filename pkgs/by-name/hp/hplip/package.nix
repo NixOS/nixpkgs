@@ -36,21 +36,21 @@
 let
 
   pname = "hplip";
-  version = "3.26.6";
+  version = "3.26.10";
 
   src = fetchurl {
     url = "mirror://sourceforge/hplip/hplip-${version}.tar.gz";
-    hash = "sha256-X7IjWpy27AfLR4bEBmsVE1nDATJNVKqr9prn7vNWBrM=";
+    hash = "sha256-Vd3yTiLTBQu7/ZX/15fCD4PW6WK7QBV7PgejXZ5e7EU=";
   };
 
   plugin = fetchurl {
-    url = "https://developers.hp.com/sites/default/files/2026-09/hplip-${version}-plugin.run";
+    url = "https://developers.hp.com/sites/default/files/2026-12/hplip-${version}-plugin.run";
     # HTTP 403 otherwise
     curlOptsList = [
       "--user-agent"
       "Mozilla/5.0 Gecko/20100101 Firefox/150.0"
     ];
-    hash = "sha256-u4MHEr+sxFZ+hxRSLxNZp0nfNEeGJWyFE+3t8+lFUyU=";
+    hash = "sha256-fVR4q4rP0iXKGtGohS2/S7lUIvGjAlI4dsvvxpzK93Q=";
   };
 
   hplipState = replaceVars ./hplip.state {
@@ -156,8 +156,6 @@ python3Packages.buildPythonApplication {
     # don't on NixOS).  Add the equivalent NixOS path, /var/lib/cups/path/share.
     # See: https://github.com/NixOS/nixpkgs/issues/21796
     ./hplip-3.20.11-nixos-cups-ppd-search-path.patch
-    # https://bugs.launchpad.net/hplip/+bug/2096650
-    ./gcc-compatability.patch
 
     # Remove all ImageProcessor functionality since that is closed source
     ./remove-imageprocessor.patch
@@ -238,7 +236,7 @@ python3Packages.buildPythonApplication {
   postConfigure = ''
     # don't save timestamp, in order to improve reproducibility
     substituteInPlace Makefile \
-      --replace "GZIP_ENV = --best" "GZIP_ENV = --best -n"
+      --replace-warn "GZIP_ENV = --best" "GZIP_ENV = --best -n"
   '';
 
   enableParallelBuilding = true;
@@ -338,15 +336,15 @@ python3Packages.buildPythonApplication {
     done
   '';
   postFixup = ''
-    substituteInPlace $out/etc/hp/hplip.conf --replace /usr $out
+    substituteInPlace $out/etc/hp/hplip.conf --replace-fail /usr $out
     # Patch udev rules:
     # with plugin, they upload firmware to printers,
     # without plugin, they complain about the missing plugin.
     substituteInPlace $out/etc/udev/rules.d/56-hpmud.rules \
-      --replace {,${bash}}/bin/sh \
-      --replace /usr/bin/nohup "" \
-      --replace {,${util-linux}/bin/}logger \
-      --replace {/usr,$out}/bin
+      --replace-warn {,${bash}}/bin/sh \
+      --replace-warn /usr/bin/nohup "" \
+      --replace-fail {,${util-linux}/bin/}logger \
+      --replace-fail {/usr,$out}/bin
     remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/lib/*.so)
   '';
 
