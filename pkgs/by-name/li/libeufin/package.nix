@@ -23,13 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-CCIWmdThOsl3aKKzP5EYzbaLUIVczxUCwS6BzJC9YXA=";
     fetchSubmodules = true;
-    leaveDotGit = true; # required for correct submodule fetching
     # Save the HEAD short commit hash in a file so it can be retrieved later for versioning.
-    # Delete .git folder for reproducibility (otherwise, the hash changes unexpectedly after fetching submodules)
-    postFetch = ''
+    postCheckout = ''
       pushd $out
       git rev-parse HEAD > ./libeufin-common/src/main/resources/HEAD.txt
-      find -name .git -prune -exec rm -rf {} +
       popd
     '';
   };
