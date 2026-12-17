@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [
       ashgillman
+      bcdarwin
       rbreslow
     ];
     platforms = lib.platforms.all;
