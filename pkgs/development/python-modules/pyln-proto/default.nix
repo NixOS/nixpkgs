@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "pyln-proto";
-  version = "26.06.10";
+  version = "26.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ElementsProject";
     repo = "lightning";
     tag = "v${version}";
-    hash = "sha256-NMy7nr2xfP7JX2QY/zYvnxWQYtyhcb2uvqGljyTgYjM=";
+    hash = "sha256-Z7qZX7XeZLdU9l+QezibJm8bI5HImQFxMfGQT3SdTSc=";
   };
 
   postUnpack = ''
