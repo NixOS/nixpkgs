@@ -1,0 +1,94 @@
+--- a/internal/pdf/fonts.go
++++ b/internal/pdf/fonts.go
+@@ -6,6 +6,7 @@
+ 	"fmt"
+ 	"io"
+ 	"os"
++	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
+ 	"sort"
+@@ -138,26 +139,44 @@
+ 
+ 		seen := make(map[string]bool)
+ 		var out []fontCandidate
++		addFont := func(p string, fallbackCJK bool) {
++			p = strings.TrimSpace(p)
++			if p == "" || seen[p] {
++				return
++			}
++			ext := strings.ToLower(filepath.Ext(p))
++			if ext != ".ttf" && ext != ".otf" && ext != ".ttc" {
++				return
++			}
++			if cand, ok := classifyFontFile(p); ok {
++				seen[p] = true
++				out = append(out, cand)
++			} else if fallbackCJK {
++				seen[p] = true
++				out = append(out, fontCandidate{path: p, family: FontSans, cjk: true, score: 70})
++			}
++		}
+ 		for _, dir := range dirs {
+ 			_ = filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+ 				if err != nil || d.IsDir() {
+ 					return nil
+ 				}
+-				ext := strings.ToLower(filepath.Ext(d.Name()))
+-				if ext != ".ttf" && ext != ".otf" && ext != ".ttc" {
+-					return nil
+-				}
+-				if seen[p] {
+-					return nil
+-				}
+-				seen[p] = true
+-				cand, ok := classifyFontFile(p)
+-				if ok {
+-					out = append(out, cand)
+-				}
++				addFont(p, false)
+ 				return nil
+ 			})
+ 		}
++		if runtime.GOOS != "darwin" && runtime.GOOS != "windows" {
++			if data, err := exec.Command("fc-list", "--format=%{file}\n").Output(); err == nil {
++				for _, line := range strings.Split(string(data), "\n") {
++					addFont(line, false)
++				}
++			}
++			if data, err := exec.Command("fc-list", ":lang=zh", "--format=%{file}\n").Output(); err == nil {
++				for _, line := range strings.Split(string(data), "\n") {
++					addFont(line, true)
++				}
++			}
++		}
+ 		sort.SliceStable(out, func(i, j int) bool {
+ 			if out[i].score != out[j].score {
+ 				return out[i].score > out[j].score
+@@ -196,9 +215,9 @@
+ 		if strings.Contains(base, "songti") {
+ 			family = FontSerif
+ 		}
+-	case strings.Contains(base, "notosanscjk") || strings.Contains(base, "notosanssc") || strings.Contains(base, "wenquanyi"):
++	case strings.Contains(base, "notosanscjk") || strings.Contains(base, "notosanssc") || strings.Contains(base, "sourcehansans") || strings.Contains(base, "misans") || strings.Contains(base, "wenquanyi"):
+ 		score, cjk = 110, true
+-	case strings.Contains(base, "notoserifcjk"):
++	case strings.Contains(base, "notoserifcjk") || strings.Contains(base, "sourcehanserif"):
+ 		score, cjk, family = 105, true, FontSerif
+ 	case strings.Contains(base, "msyh") || strings.Contains(base, "yahei") || strings.Contains(base, "simhei") || strings.Contains(base, "deng"):
+ 		score, cjk = 110, true
+@@ -223,6 +242,14 @@
+ 	if !bold && !italic {
+ 		score += 4
+ 	}
++	if strings.Contains(base, "regular") {
++		score += 3
++	} else if strings.Contains(base, "normal") {
++		score += 1
++	}
++	if strings.Contains(base, "thin") || strings.Contains(base, "extralight") || strings.Contains(base, "ultralight") || strings.Contains(base, "light") || strings.Contains(base, "hairline") {
++		score -= 20
++	}
+ 	return fontCandidate{path: p, family: family, bold: bold, italic: italic, cjk: cjk, score: score}, true
+ }
+ 
