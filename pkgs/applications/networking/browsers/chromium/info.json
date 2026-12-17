@@ -1,10 +1,10 @@
 {
   "chromium": {
-    "version": "159.0.8154.107",
+    "version": "159.0.8154.112",
     "chromedriver": {
-      "version": "159.0.8154.108",
-      "hash_darwin": "sha256-FIVWk1lCakKfqZbn9QfQFnF6XEMmPRFW8nBeMwi0k5g=",
-      "hash_darwin_aarch64": "sha256-JKuhHbflKPTJKVyQvE/MBdZIyP7dKQK2rhXdaAeg/yY="
+      "version": "159.0.8154.113",
+      "hash_darwin": "sha256-K5JzD44NgP2flues1D8fgnmt5Py7PI5dzqpVWuasnmo=",
+      "hash_darwin_aarch64": "sha256-MkkiSiNz5DVdeVc2BqmQlpEf4ZRwTT3th/mMBVEdD9M="
     },
     "deps": {
       "depot_tools": {
@@ -21,8 +21,8 @@
     "DEPS": {
       "src": {
         "url": "https://chromium.googlesource.com/chromium/src.git",
-        "rev": "2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2",
-        "hash": "sha256-KdtfUBhZuhp5FFcpty6zELCspn2qShMU+u21hDGoOOc=",
+        "rev": "320e043c27115e490236803d38a3bac84239eff5",
+        "hash": "sha256-R6IxonDa0wPBzIskGCgeLWt5/WjFvGjjOXDc9SDM2R4=",
         "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
       },
       "src/third_party/clang-format/script": {
@@ -127,8 +127,8 @@
       },
       "src/third_party/dawn": {
         "url": "https://dawn.googlesource.com/dawn.git",
-        "rev": "0628d9c29036aa59b0a6a27b9586ae8bf5340719",
-        "hash": "sha256-Ic0gNL0W+jXlgZgCgQkANkVVLRAkKBt6jIfwlClEAgM="
+        "rev": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "hash": "sha256-ph/Yw30UT0PDC2Aniu0NK6iZauqHPI9H99c7zElw/8Y="
       },
       "src/third_party/dawn/third_party/glfw3/src": {
         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
@@ -297,8 +297,8 @@
       },
       "src/third_party/ffmpeg": {
         "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg.git",
-        "rev": "50888952b9399d6f95316f19916d1a8ba31765d5",
-        "hash": "sha256-+oEBChSdxKBi4F6sjZOwK/dGktwxMzOv5SgF+FQzCIA="
+        "rev": "69fcec9338cdd9f1c48ee80851c2edbb337328b7",
+        "hash": "sha256-EjlCzt5zHOXHBgw1I+gbEu7qNBuBCbIjvEpDSuRNkCA="
       },
       "src/third_party/flac": {
         "url": "https://chromium.googlesource.com/chromium/deps/flac.git",
