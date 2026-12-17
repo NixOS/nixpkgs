@@ -231,6 +231,15 @@ in
             patches = (attrs.patches or [ ]) ++ [
               # Match common.nix patch to libidn2
               (replaceVars ./fix-libidn2-path-tests.patch { libidn2 = lib.getLib libidn2; })
+
+              # libstdc++ on non-minimal-bootstrap platforms is not in the same location as libgcc_s.so, breaks C++ test linking
+              ./2001-glibc-find-libstdc++-dir.patch
+            ];
+
+            configureFlags = (attrs.configureFlags or [ ]) ++ [
+              # Static linkage *check* fails on non-minimal-bootstrap platforms, but the only test --disable-static-c++-tests
+              # affects works nonetheless, and this check failing also rips away CXX for all the other C++ tests...
+              (lib.strings.enableFeature false "static-c++-link-check")
             ];
 
             installCheckInputs = (attrs.installCheckInputs or [ ]) ++ lib.optionals (libgcc != null) [ libgcc ];
