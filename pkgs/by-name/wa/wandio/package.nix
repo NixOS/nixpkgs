@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wandio";
-  version = "4.2.7-1";
+  version = "4.2.8-1";
 
   src = fetchFromGitHub {
     owner = "LibtraceTeam";
     repo = "wandio";
     tag = finalAttrs.version;
-    hash = "sha256-2lsECBtbyTc+xlOeuOdEMZr/qdlWtPPaMCbJf+nGHWE=";
+    hash = "sha256-5dJcoOovJ9zVZaPNiruzkSseexZHrLBIo+ogsY8YEJ4=";
   };
 
   strictDeps = true;

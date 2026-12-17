@@ -47,6 +47,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "recurring-ical-events"
     "tzdata"
     "tzlocal"
+    "x-wr-timezone"
   ];
 
   pythonImportsCheck = [
