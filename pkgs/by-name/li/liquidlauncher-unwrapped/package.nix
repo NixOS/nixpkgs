@@ -17,13 +17,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "liquidlauncher-unwrapped";
-  version = "0.7.1";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "CCBlueX";
     repo = "LiquidLauncher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hwNXrC3Zg0uOZiS124FSiv3X5EgB8d44vL9ypjQdt9k=";
+    hash = "sha256-veC4m6Kg0fftWJt7xbZClsiNvViioPbQM2qdjRYt1HY=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     buildPhase = ''
       runHook preBuild
 
+      cd ui
       bun install \
         --cpu="*" \
         --frozen-lockfile \
@@ -60,21 +61,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
       runHook postInstall
     '';
 
-    outputHash = "sha256-jjB2Sc5i6JLO2rtyoefrz3rd/zukO+2xlCi3p6cDFVc=";
+    outputHash = "sha256-tPPiPDS+m7qb4VsJUcxuBxFNQipZz6lE4cnvfyX/eIA=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
 
-  cargoRoot = "src-tauri";
-  buildAndTestSubdir = finalAttrs.cargoRoot;
-  cargoHash = "sha256-TGIue9NkgF2X7uDbrhrpyGag2vNdsjzOmLURzVS6Ghw=";
+  buildAndTestSubdir = "crates/launcher";
+  cargoHash = "sha256-P2jmBok9RgpazgQIcTerjCD+vVwClrQhaHkFvxoMA6A=";
 
   __structuredAttrs = true;
 
   postPatch = ''
-    cp -r ${finalAttrs.node_modules}/node_modules .
-    chmod -R +w node_modules
-    patchShebangs --build node_modules
+    cp -r ${finalAttrs.node_modules}/node_modules ui/
+    chmod -R +w ui/node_modules
+    patchShebangs --build ui/node_modules
   '';
 
   # Updater artifacts need upstream's signing key
