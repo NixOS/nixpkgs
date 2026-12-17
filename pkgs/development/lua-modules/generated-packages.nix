@@ -4558,15 +4558,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lz.n";
-      version = "3.2.0-1";
+      version = "3.2.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lz.n-3.2.0-1.rockspec";
-          sha256 = "0zxnkzwy0jnvl4svl0196as7qj9wk48rx6g442qa3nzhbnjfpzd7";
+          url = "mirror://luarocks/lz.n-3.2.1-1.rockspec";
+          sha256 = "0gvfdi9q05g8jra3izd64c4bnqjijmg37s8hm51pxzgais90xbl1";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/lumen-oss/lz.n/archive/v3.2.0.zip";
-        sha256 = "1j3xf4p0b0qcpzn5j6rfllcr97k1bq412pf97cb0r58jfwlnp22h";
+        url = "https://github.com/lumen-oss/lz.n/archive/v3.2.1.zip";
+        sha256 = "0a7bsy7fk101anbh0m2rrmpxd1g23hylb466s1bz7r0kfma522ar";
       };
 
       disabled = lua.luaversion != "5.1";
