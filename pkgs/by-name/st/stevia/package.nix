@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitLab,
+  fetchurl,
   meson,
   ninja,
   pkg-config,
@@ -24,27 +24,22 @@
   libhandy,
   libxkbcommon,
   systemdLibs,
-  nix-update-script,
+  directoryListingUpdater,
   dconf,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "stevia";
   version = "0.59.0";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    owner = "World/Phosh";
-    repo = "stevia";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
-    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-    forceFetchGit = true;
+  src = fetchurl {
+    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
+    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
   };
 
   mesonFlags = [
     "-Dgovarnam=disabled" # Isn't packaged as of now
     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
-    "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
+    "-Dsystemd_user_unit_dir=${placeholder "out"}/share/systemd/user"
   ];
 
   postPatch = ''
@@ -82,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
     dconf
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = directoryListingUpdater {
+      pname = "phosh-osk-stevia";
+    };
+  };
 
   meta = {
     description = "User friendly on screen keyboard for Phosh";
