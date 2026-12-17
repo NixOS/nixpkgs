@@ -8,6 +8,8 @@
   tinyxml-2,
   console-bridge,
   urdfdom-headers,
+  testers,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,11 +39,28 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   propagatedBuildInputs = [ urdfdom-headers ];
 
+  passthru = {
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+    updateScript = nix-update-script { };
+  };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
+    changelog = "https://github.com/ros/urdfdom/blob/rolling/CHANGELOG.rst";
     description = "Provides core data structures and a simple XML parser for populating the class data structures from an URDF file";
     homepage = "https://github.com/ros/urdfdom";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ lopsided98 ];
+    maintainers = with lib.maintainers; [
+      lopsided98
+      nim65s
+    ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "urdfdom" ];
   };
 })
