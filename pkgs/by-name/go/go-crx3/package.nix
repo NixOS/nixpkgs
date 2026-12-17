@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Chrome browser extension tools";
     homepage = "https://github.com/mmadfox/go-crx3";
