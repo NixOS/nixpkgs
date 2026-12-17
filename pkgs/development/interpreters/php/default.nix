@@ -69,8 +69,8 @@ let
 in
 {
   php82 = mkPhp {
-    version = "8.2.36";
-    hash = "sha256-9DBrStpgJjfvNd8uD0qgWdVZlSvIeSbtdG+tKwp3e3I=";
+    version = "8.2.37";
+    hash = "sha256-LdZBwUpwohX9dty+szeN7dy4T824n4YuLd0jpaXecYY=";
   };
   php83 = mkPhp {
     version = "8.3.38";
