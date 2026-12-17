@@ -55,6 +55,7 @@ pkg.overrideAttrs (
         nixos-simple-config =
           (nixos {
             boot.loader.grub.enable = false;
+            fileSystems."/".fsType = "bogus";
             fileSystems."/".device = "bogus";
             services.hercules-ci-agent.enable = true;
             # Dummy value for testing only.
@@ -67,6 +68,7 @@ pkg.overrideAttrs (
             {
               boot.loader.grub.enable = false;
               fileSystems."/".device = "bogus";
+              fileSystems."/".fsType = "bogus";
               services.hercules-ci-agent = {
                 enable = true;
                 package = pkgs.hercules-ci-agent;
