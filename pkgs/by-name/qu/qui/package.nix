@@ -68,6 +68,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   ldflags = [
+    "-s"
     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
   ];
 
