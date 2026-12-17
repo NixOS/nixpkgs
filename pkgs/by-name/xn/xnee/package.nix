@@ -6,7 +6,6 @@
   fetchDebianPatch,
   autoreconfHook,
   pkg-config,
-  gtk2,
   libx11,
   libxext,
   libxi,
@@ -61,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    gtk2
     libx11
     libxext
     libxi
@@ -72,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-gnome-applet"
+    # gnee, the GUI, needs the deprecated gtk2
+    "--disable-gui"
     # Do a static build because `libxnee' doesn't get installed anyway.
     "--enable-static"
   ];
