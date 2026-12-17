@@ -5022,6 +5022,9 @@
   "nix-on-gnulinux": [
     "index.html#nix-on-gnulinux"
   ],
+  "sec-vulkan": [
+    "index.html#sec-vulkan"
+  ],
   "sec-shell-helpers": [
     "index.html#sec-shell-helpers"
   ],
