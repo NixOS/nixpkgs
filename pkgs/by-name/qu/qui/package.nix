@@ -10,7 +10,6 @@
   fetchPnpmDeps,
   pnpmConfigHook,
   versionCheckHook,
-  writableTmpDirAsHomeHook,
 }:
 buildGo127Module (finalAttrs: {
   pname = "qui";
@@ -71,10 +70,6 @@ buildGo127Module (finalAttrs: {
   ldflags = [
     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
     "-X main.PolarOrgID="
-  ];
-
-  nativeCheckInputs = [
-    writableTmpDirAsHomeHook
   ];
 
   checkFlags =
