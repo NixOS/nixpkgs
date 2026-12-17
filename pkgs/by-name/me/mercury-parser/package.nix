@@ -2,7 +2,7 @@
   lib,
   fetchFromGitHub,
   buildNpmPackage,
-  versionCheckHook,
+  nodejs,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "mercury-parser";
@@ -14,22 +14,23 @@ buildNpmPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-yE/odH1Q0TmiWe0VwcizCxuJuuYard9PEGXQp/5gRpY=";
   };
-  # The CLI parses --version but omits it from the call to its entry point.
-  postPatch = ''
-    substituteInPlace cli.js --replace-fail 'addExtractor || x' 'addExtractor || x, version'
-  '';
   makeCacheWritable = true;
   npmDepsHash = "sha256-/nFa2ohkfBrze5spT1OFYlgjJN5XJSDOufTGMlCe5aQ=";
-  # Keep the npm entry point discoverable via realpath for consumers of the
-  # adjacent parser API. The CLI already has a patched Node shebang.
-  postInstall = ''
-    ln -sfn ../lib/node_modules/@jocmp/mercury-parser/cli.js "$out/bin/mercury-parser"
-  '';
   doInstallCheck = true;
-  postInstallCheck = ''
-    test -f "$(dirname "$(realpath "$out/bin/mercury-parser")")/dist/mercury.js"
+  nativeInstallCheckInputs = [ nodejs ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    "$out/bin/mercury-parser" --help | grep -F 'mercury-parser url-to-parse'
+    # The CLI has no working version flag. Check the installed package and
+    # load its public API from outside the build directory.
+    cd "$TMPDIR"
+    NODE_PATH="$out/lib/node_modules" node <<'JS'
+    const assert = require("node:assert/strict");
+    assert.equal(require("@jocmp/mercury-parser/package.json").version, "${finalAttrs.version}");
+    assert.equal(typeof require("@jocmp/mercury-parser").parse, "function");
+    JS
+    runHook postInstallCheck
   '';
-  nativeInstallCheckInputs = [ versionCheckHook ];
   meta = {
     description = "Extract article content and metadata from web pages";
     homepage = "https://github.com/jocmp/mercury-parser";
