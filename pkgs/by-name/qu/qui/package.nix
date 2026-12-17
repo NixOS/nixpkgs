@@ -102,16 +102,17 @@ buildGoModule (finalAttrs: {
   };
 
   meta = {
-    description = "Modern alternative webUI for qBittorrent, with multi-instance support";
+    description = "qBittorrent web UI for multiple instances, with workflow automation and cross-seeding";
     license = lib.licenses.gpl2Plus;
-    homepage = "https://github.com/autobrr/qui";
-    changelog = "https://github.com/autobrr/qui/releases/tag/v${finalAttrs.version}";
+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+    homepage = "https://getqui.com";
+    changelog = "https://github.com/autobrr/qui/releases/tag/${finalAttrs.src.tag}";
     maintainers = with lib.maintainers; [
       pta2002
       AAAAAASomeThingsFailToEvaluate
       connor-grady
     ];
     mainProgram = "qui";
-    platforms = lib.platforms.unix;
+    platforms = with lib.platforms; darwin ++ freebsd ++ linux;
   };
 })
