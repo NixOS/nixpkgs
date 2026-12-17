@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  fetchpatch,
   autoconf,
   automake,
   pkg-config,
@@ -27,7 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5DInWgl1gThjjfGOsts1H1s1GbMCkd0gjbmG3gA3Fhg=";
   };
 
-  patches = [ ./autoconf.patch ];
+  patches = [
+    ./autoconf.patch
+    # engines are removed in openssl 4.
+    (fetchpatch {
+      name = "revert-engine-support.patch";
+      url = "https://src.fedoraproject.org/rpms/sbsigntools/raw/a915f6a1d3349412fe604a8acc666a0234deac21/f/sbsigntools-no-openssl-engines.patch";
+      hash = "sha256-aphF8kP+a+85GKFCiYeRmJDPf+fvg5TZVYSI9V5vTO8=";
+    })
+  ];
 
   prePatch = "patchShebangs .";
 

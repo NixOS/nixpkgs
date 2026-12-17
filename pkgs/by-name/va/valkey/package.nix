@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   jemalloc,
   pkg-config,
   nixosTests,
@@ -33,7 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
   };
 
-  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+  patches = [
+    # valkey builds with -Werror=deprecated-declarations, so grab the
+    # conditional usage of non-deprecated functions in openssl 4+
+    (fetchpatch {
+      name = "openssl4-compat.patch";
+      url = "https://github.com/valkey-io/valkey/commit/aee49d498e9d3048c79cb708db00f364ce27b89e.patch";
+      hash = "sha256-tkATxFVKdRRMebjDs1//ylT1KT8NdyKuaPPCTRyVgkM=";
+    })
+  ]
+  ++ lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
 
   nativeBuildInputs = [ pkg-config ];
 

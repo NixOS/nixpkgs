@@ -15,7 +15,7 @@ buildPythonPackage rec {
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.7.19,<0.13.0' uv_build
+      --replace-fail 'uv_build>=0.7.19,<0.14.0' uv_build
   '';
 
   build-system = [ uv-build ];
