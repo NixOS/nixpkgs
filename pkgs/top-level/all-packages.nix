@@ -6223,6 +6223,11 @@ with pkgs;
     go = buildPackages.go_1_27;
   };
 
+  go_1_28 = callPackage ../development/compilers/go/1.28.nix { };
+  buildGo128Module = callPackage ../build-support/go/module.nix {
+    go = buildPackages.go_1_28;
+  };
+
   ### DEVELOPMENT / HARE
 
   hareHook = callPackage ../by-name/ha/hare/hook.nix { };
