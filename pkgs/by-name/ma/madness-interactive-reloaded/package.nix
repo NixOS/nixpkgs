@@ -109,8 +109,6 @@ buildDotnetModule rec {
   env.DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
 
   dotnetFlags = [
-    "-p:PublishTrimmed=true"
-    "-p:TrimMode=partial"
     "-p:DebugType=none"
   ];
 
