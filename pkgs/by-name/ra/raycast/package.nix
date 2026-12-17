@@ -11,15 +11,15 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "raycast";
-  version = "2.16.2.0";
+  version = "2.17.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     name = "Raycast.dmg";
-    url = "https://x-r2.raycast-releases.com/Raycast_2.16.2.0_b0cd0e289c_arm64.dmg";
-    hash = "sha256-cI/bn/9Aj51puzta+9HPc3i195uplwHoZDKMVSC07kg=";
+    url = "https://x-r2.raycast-releases.com/Raycast_2.17.1.0_c8a96094a1_arm64.dmg";
+    hash = "sha256-Ub1WiK13dClIhzFypTgvjSUOJLoeUMSoxRKhruBXmsM=";
   };
 
   dontPatch = true;
