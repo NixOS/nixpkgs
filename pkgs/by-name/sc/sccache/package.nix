@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   fetchpatch,
   rustPlatform,
@@ -69,6 +70,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeCheckInputs = lib.optionals distributed [
     # The dist-server tests make HTTPS requests
     cacert
+  ];
+
+  checkFlags = [
+    "--exact"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isStatic [
+    # ldd failed on a non-ET_EXEC elf
+    "--skip=compiler::rust::test_toolchain_package_through_symlinked_libdir"
+  ];
+
+  cargoTestFlags = [
+    "--no-fail-fast"
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
