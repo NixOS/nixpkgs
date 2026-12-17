@@ -1,6 +1,6 @@
 {
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   stdenvNoCC,
   nixosTests,
@@ -11,7 +11,7 @@
   pnpmConfigHook,
   versionCheckHook,
 }:
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "qui";
   version = "1.39.0";
   src = fetchFromGitHub {
