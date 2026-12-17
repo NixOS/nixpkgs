@@ -14,8 +14,6 @@ buildDunePackage {
   pname = "dolmen_lsp";
   inherit (dolmen) src version;
 
-  patches = [ ./linol-common-migration.patch ];
-
   buildInputs = [
     dolmen
     dolmen_loop
