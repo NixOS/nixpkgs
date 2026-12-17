@@ -43,7 +43,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     changelog = "https://github.com/john-moonsugar/tes3cmd/blob/${finalAttrs.src.tag}/ChangeLog";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ marius851000 ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
     mainProgram = "tes3cmd";
   };
 })
