@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hath-rust";
-  version = "1.19.0";
+  version = "1.19.1";
 
   src = fetchFromGitHub {
     owner = "james58899";
     repo = "hath-rust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WPGQOLSRDVQHnhEHaiVJLEtZVhckHDldIJKCTpy0LQY=";
+    hash = "sha256-cofQLTv1r6yLKZuAbb3iOU8P+0FRG4ITSseWSqpRkY8=";
   };
 
-  cargoHash = "sha256-gC3Ca0Db/zZtMJO08VuRLMm4EGNcs6HF++b5tlaON2g=";
+  cargoHash = "sha256-CNebGPgXgg1DmxUHFddpdhPctITb2fCWiHS9/NJTOyM=";
 
   nativeBuildInputs = [ pkg-config ];
 
