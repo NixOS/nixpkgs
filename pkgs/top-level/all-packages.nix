@@ -9043,10 +9043,6 @@ with pkgs;
 
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
 
-  inherit (callPackages ../applications/misc/redshift { })
-    gammastep
-    ;
-
   ### SCIENCE/CHEMISTY
 
   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
