@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "trompeloeil";
-  version = "49";
+  version = "50";
 
   src = fetchFromGitHub {
     owner = "rollbear";
     repo = "trompeloeil";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-AyTBHsPYaruq0jadifVqOs80YZ5xwajHdHgMINl3i1Q=";
+    sha256 = "sha256-Dsx62vzt87pB3AfGiNC1X55wcyo9ruajRaA2J25P4Qs=";
   };
 
   nativeBuildInputs = [ cmake ];
