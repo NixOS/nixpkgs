@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "impacket-rs";
-  version = "0.10.0";
+  version = "0.12.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "nestho";
     repo = "impacket-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2DfnMVVILY213NGQnSpvKzacSirJYVUkTbqG9o394J4=";
+    hash = "sha256-NOAmPTqkKMWbYfYLbDgnQOZFoNPjsmpHtPmC2paT3AI=";
   };
 
-  cargoHash = "sha256-+lbKdppw6e2ej7cmOzcllh4JU31TteVLLJAYK0sKRkE=";
+  cargoHash = "sha256-QCMQpb0UZ6SsTcHQX+zLDvbe/74f/0DXwCHGGOsMBbI=";
 
   passthru.updateScript = nix-update-script { };
 
