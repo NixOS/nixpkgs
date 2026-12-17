@@ -18,7 +18,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "whisrs";
-  version = "0.2.4";
+  version = "0.3.0";
 
   __structuredAttrs = true;
 
@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "y0sif";
     repo = "whisrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/1OjOfwomzo/F9Mt5nEwlI1Hjhoa4bC4va/CqiWpXo4=";
+    hash = "sha256-cWhFF7z78zi7R6RJKygggnzxjyZ+5A/Zu1vNHtMyyM8=";
   };
 
-  cargoHash = "sha256-D1ziNgfHSuf9RJNWvZlA97/yUBOJ9HtVE7kcUc71uTE=";
+  cargoHash = "sha256-mWsu6zCsLOWY0Gp2SExaHEmVQFptZ3N/snkC1XfjOVk=";
 
   nativeBuildInputs = [
     cmake
@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [ ./nixos-uinput-setup.patch ];
 
-  # contrib/99-whisrs.rules is deliberately not installed: it grants /dev/uinput
+  # contrib/70-whisrs.rules is deliberately not installed: it grants /dev/uinput
   # to the `input` group and would override the `uinput` group set by NixOS's
   # hardware.uinput.enable. Users should enable that option instead.
   postInstall = ''
