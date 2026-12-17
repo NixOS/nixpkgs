@@ -7,7 +7,7 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  version = "5.2";
+  version = "5.3.post0";
   pname = "roman";
   pyproject = true;
 
@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
     owner = "zopefoundation";
     repo = "roman";
     tag = finalAttrs.version;
-    hash = "sha256-ZtwHlS3V18EqDXJxTTwfUdtOvyQg9GbSArV7sOs1b38=";
+    hash = "sha256-WAT0TLCP0RzBAk5eQq8GwpoGFTyJMMjjwWvUDTVNecM=";
   };
 
   build-system = [ setuptools_80 ];
