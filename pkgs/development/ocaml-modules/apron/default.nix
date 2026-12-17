@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    camlidl
     ocaml
     findlib
     perl
@@ -40,6 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
     mlgmpidl
     mpfr
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"
