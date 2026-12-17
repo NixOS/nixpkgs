@@ -105,5 +105,8 @@ in
     ]
   );
 
-  meta.maintainers = with lib.maintainers; [ gurjaka ];
+  meta.maintainers = with lib.maintainers; [
+    gurjaka
+    evanwporter
+  ];
 }
