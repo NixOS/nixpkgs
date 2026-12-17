@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bacpypes3";
-  version = "0.1.1";
+  version = "0.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "JoelBender";
     repo = "bacpypes3";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rFNNGxUdIVxg9krWCTAEyh3/V15H4Yyq717N5S8o+SU=";
+    hash = "sha256-Abh/d1X04ujhZ014A03pYk8yez/Rs50w64ULqnX78VE=";
   };
 
   build-system = [ hatchling ];
