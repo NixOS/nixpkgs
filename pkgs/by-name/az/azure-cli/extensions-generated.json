@@ -41,6 +41,13 @@
     "hash": "sha256-dviicXq9CP0j6YiMH9HLggxOphg4S7WqFZcSzBspUCM=",
     "description": "Manage Azure Enhanced Monitoring Extensions for SAP"
   },
+  "agentfabric": {
+    "pname": "agentfabric",
+    "version": "1.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/agentfabric-1.0.0b2-py3-none-any.whl",
+    "hash": "sha256-rELubMsCqJdFXb4hYaBr4Mb0HThs8OSqKCq9EUAFc/E=",
+    "description": "Manage Azure Agent Fabric resources"
+  },
   "ai-examples": {
     "pname": "ai-examples",
     "version": "0.2.6",
@@ -48,18 +55,25 @@
     "hash": "sha256-z5G04SBrhpBQHYR8vkbD7BP2We96TTZ63XTtXo+X1pw=",
     "description": "Add AI powered examples to help content"
   },
+  "aiinfraoptimization": {
+    "pname": "aiinfraoptimization",
+    "version": "1.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aiinfraoptimization-1.0.0b2-py3-none-any.whl",
+    "hash": "sha256-RFYtYyqpGmpwKi1NSZuhJoZTt0D6bzio+PZ8LPpiJH8=",
+    "description": "Recommend Azure virtual machine sizes for AI inference workloads"
+  },
   "aimanager": {
     "pname": "aimanager",
-    "version": "2.0.1b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aimanager-2.0.1b1-py3-none-any.whl",
-    "hash": "sha256-o4G81vISdETEnCNmW7jNuEYZTrZXox6Sss3cYNmvtgI=",
+    "version": "2.0.1b4",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aimanager-2.0.1b4-py3-none-any.whl",
+    "hash": "sha256-E+wnYkIAxqzcPvt2gesVQbxe6PJ9dI2X1Gg90fg+lRs=",
     "description": "Manage AI Manager resources, namespaces, and GPU-backed model deployments for Azure Kubernetes Service (AKS)"
   },
   "aks-preview": {
     "pname": "aks-preview",
-    "version": "22.0.0b10",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-22.0.0b10-py2.py3-none-any.whl",
-    "hash": "sha256-brZJxSpRcAJdYT0SFty7kcVv074WwzLc8vhFPZapugc=",
+    "version": "22.0.0b17",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-22.0.0b17-py2.py3-none-any.whl",
+    "hash": "sha256-RvaGqu+PDDY3SCzk5WvF+8Dhu07j8k1kcjU6sAJ3mU0=",
     "description": "Provides a preview for upcoming AKS features"
   },
   "alb": {
@@ -78,9 +92,9 @@
   },
   "amg": {
     "pname": "amg",
-    "version": "3.1.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-3.1.0-py3-none-any.whl",
-    "hash": "sha256-JDopF+tYVBE7su7Z2KDSN+f6Pe9gZlqJzpuBGmhITWM=",
+    "version": "3.1.1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-3.1.1-py3-none-any.whl",
+    "hash": "sha256-DTBllvp77b1w5RfvzYiqFp71TRHFTy1eftiR0VxijrE=",
     "description": "Microsoft Azure Command-Line Tools Azure Managed Grafana Extension"
   },
   "amlfs": {
@@ -96,6 +110,13 @@
     "url": "https://azcliprod.blob.core.windows.net/cli-extensions/apic_extension-1.2.0b3-py3-none-any.whl",
     "hash": "sha256-ATO7B3Dzzk8nswan5Tvym7eloe3OD9ZO+yrfkpTWZns=",
     "description": "Microsoft Azure Command-Line Tools ApicExtension Extension"
+  },
+  "appnet": {
+    "pname": "appnet",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet-1.0.0-py3-none-any.whl",
+    "hash": "sha256-5A1t9XqpCDyfCZiPGgYVvNzrCLyZyczJvrxJDcYDVCY=",
+    "description": "Manage Azure Kubernetes Application Networks and their cluster members"
   },
   "appnet-preview": {
     "pname": "appnet-preview",
@@ -204,9 +225,9 @@
   },
   "cdn": {
     "pname": "cdn",
-    "version": "1.0.0b3",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0b3-py2.py3-none-any.whl",
-    "hash": "sha256-junur3SkoIUJTe+sEst6EuUM7DPXLezy49fMn1lGv9c=",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0-py2.py3-none-any.whl",
+    "hash": "sha256-dY5IfURIJcap0iSZh+hh/fcmGeeJCYpkhi/+uEoq59M=",
     "description": "Microsoft Azure Command-Line Tools CDN and AFD Extension"
   },
   "change-analysis": {
@@ -232,9 +253,9 @@
   },
   "cloudhsm": {
     "pname": "cloudhsm",
-    "version": "1.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cloudhsm-1.0.0b1-py3-none-any.whl",
-    "hash": "sha256-GOcr3wcJ+FE/UUcvaoB90bWmdthmYZpDznaAtLr48LU=",
+    "version": "1.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cloudhsm-1.0.0b2-py3-none-any.whl",
+    "hash": "sha256-mq/jIky9spvlVbi5EAoQqyfxxh5f0GW3DffKUuu3yyo=",
     "description": "Microsoft Azure Command-Line Tools Cloudhsm Extension"
   },
   "computelimit": {
@@ -267,23 +288,23 @@
   },
   "connectedmachine": {
     "pname": "connectedmachine",
-    "version": "3.0.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedmachine-3.0.0-py3-none-any.whl",
-    "hash": "sha256-F/Jgi51l3LOI2XVOpyDvrN96IkLfYa7PtXnb6U/Lbag=",
+    "version": "3.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedmachine-3.1.0-py3-none-any.whl",
+    "hash": "sha256-BhPKoeA1JFVpKLXwgCfBJOHpxD7C/LVBAA9JjzJyns4=",
     "description": "Microsoft Azure Command-Line Tools ConnectedMachine Extension"
   },
   "connectedvmware": {
     "pname": "connectedvmware",
-    "version": "1.2.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedvmware-1.2.1-py2.py3-none-any.whl",
-    "hash": "sha256-zEljltE9NdxAg2KUbDYJ4D9NMb1fGhQ0SmPdM6OhXvo=",
+    "version": "1.2.2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/connectedvmware-1.2.2-py2.py3-none-any.whl",
+    "hash": "sha256-kKSAsUggtjYLbnE78o5UZG7YkrUicT6CzZNotmFDydo=",
     "description": "Microsoft Azure Command-Line Tools Connectedvmware Extension"
   },
   "cosmosdb-preview": {
     "pname": "cosmosdb-preview",
-    "version": "1.7.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cosmosdb_preview-1.7.0-py2.py3-none-any.whl",
-    "hash": "sha256-c04+FafVc2kwPFiA2IAMJjfEnblXvZMfEZEG1RGMFe0=",
+    "version": "2.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cosmosdb_preview-2.0.0-py2.py3-none-any.whl",
+    "hash": "sha256-qtPmeycHYSEk/698x8i/exnHyz/NnfANVzJTDPe43ZA=",
     "description": "Microsoft Azure Command-Line Tools Cosmosdb-preview Extension"
   },
   "costmanagement": {
@@ -351,9 +372,9 @@
   },
   "dataprotection": {
     "pname": "dataprotection",
-    "version": "1.13.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.13.0-py3-none-any.whl",
-    "hash": "sha256-hZw/knIRh4E/snnCWcN8eUH4NUINBt86lkMbsSlMyUQ=",
+    "version": "1.14.1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.14.1-py3-none-any.whl",
+    "hash": "sha256-6cXVu80HLxZLsmet+p5hlgT7aBJVZqBklOx26sXaUBs=",
     "description": "Microsoft Azure Command-Line Tools DataProtectionClient Extension"
   },
   "datashare": {
@@ -442,16 +463,16 @@
   },
   "documentdb": {
     "pname": "documentdb",
-    "version": "1.1.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/documentdb-1.1.0b1-py3-none-any.whl",
-    "hash": "sha256-Ljm34pi/Abz6i8K4YfW5QktDU7NyJfGKGS6jf2t3ti4=",
+    "version": "1.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/documentdb-1.1.0-py3-none-any.whl",
+    "hash": "sha256-34nqe2m+LaRa07QPDVZI5sOylciHz5VMd/cE6ZhQQEk=",
     "description": "Microsoft Azure Command-Line Tools Documentdb Extension"
   },
   "durabletask": {
     "pname": "durabletask",
-    "version": "1.0.0b8",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/durabletask-1.0.0b8-py3-none-any.whl",
-    "hash": "sha256-ntQnvbQ9GemjMaN6Id2MWWqFxdGUXBC2P30E6r7zn38=",
+    "version": "1.0.0b9",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/durabletask-1.0.0b9-py3-none-any.whl",
+    "hash": "sha256-wvnk3Bvsgt26J1FyPIXHo4JW6hOz9RakDxne0y2Y+r0=",
     "description": "Microsoft Azure Command-Line Tools Durabletask Extension"
   },
   "dynatrace": {
@@ -463,17 +484,17 @@
   },
   "edge-action": {
     "pname": "edge-action",
-    "version": "1.0.0b4",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/edge_action-1.0.0b4-py3-none-any.whl",
-    "hash": "sha256-bFIW0MS8t0ggUMfSU/VQki2VcYYQpALAVoPLGWt5aro=",
-    "description": "Microsoft Azure Command-Line Tools Extension for Azure Front Door Edge Actions"
+    "version": "1.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/edge_action-1.1.0-py3-none-any.whl",
+    "hash": "sha256-7UC18GKRnRFLYX6L8Wijj5Doq1vpzwUH8sCELrGEXbo=",
+    "description": "Manage Azure Front Door edge actions, deploy code versions, and configure execution filters"
   },
   "edgeoperator": {
     "pname": "edgeoperator",
-    "version": "1.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/edgeoperator-1.0.0b1-py3-none-any.whl",
-    "hash": "sha256-Tuzyn/qGjEA08u3TmK0CEJE8L1Nc4wD31tPZonUJmFY=",
-    "description": "Microsoft Azure Command-Line Tools ALDO Extension"
+    "version": "1.0.0b3",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/edgeoperator-1.0.0b3-py3-none-any.whl",
+    "hash": "sha256-LtRlJ60/zNVtyPkBhPtGTkGuTC0lvWwrb8+uNZkaaWU=",
+    "description": "Support for Azure Local Disconnected Operations system readiness, observability and system configuration"
   },
   "edgeorder": {
     "pname": "edgeorder",
@@ -498,9 +519,9 @@
   },
   "elastic-san": {
     "pname": "elastic-san",
-    "version": "1.3.2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/elastic_san-1.3.2-py3-none-any.whl",
-    "hash": "sha256-SrOk7ueB2cG2K4ZRHYwSxPbjJvbGZ0sNT/OQfcKmgFA=",
+    "version": "2.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/elastic_san-2.0.0b1-py3-none-any.whl",
+    "hash": "sha256-XsT+wsg94VDT613e73StMy6s9CPpl912aI7iIlA7RJU=",
     "description": "Microsoft Azure Command-Line Tools ElasticSan Extension"
   },
   "eventgrid": {
@@ -519,9 +540,9 @@
   },
   "fileshare": {
     "pname": "fileshare",
-    "version": "1.0.2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fileshare-1.0.2-py3-none-any.whl",
-    "hash": "sha256-Oxrgvsm6K2msHxNUZ5S4FUz7BPucrxHpyLdGf5ucKkA=",
+    "version": "1.1.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fileshare-1.1.0b1-py3-none-any.whl",
+    "hash": "sha256-kBXXIwVmYB5xjVYhcER3r6ju95Ew5obzLMgcFC9xU3c=",
     "description": "Microsoft Azure Command-Line Tools Fileshare Extension"
   },
   "firmwareanalysis": {
@@ -533,9 +554,9 @@
   },
   "fleet": {
     "pname": "fleet",
-    "version": "1.11.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.11.1-py3-none-any.whl",
-    "hash": "sha256-blM0Ktshix812rp7pXALB/uyPhu0RJL9aBLbwzOBIgk=",
+    "version": "1.13.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.13.0-py3-none-any.whl",
+    "hash": "sha256-83PhsZLhApbFcHYrsSqrdZu+JeX9CXDz1mt19tXBzGc=",
     "description": "Microsoft Azure Command-Line Tools Fleet Extension"
   },
   "fluid-relay": {
@@ -551,13 +572,6 @@
     "url": "https://azcliprod.blob.core.windows.net/cli-extensions/footprint-1.0.1b1-py3-none-any.whl",
     "hash": "sha256-RjWu9LF27ji8M2uADiUjlJsnf+30DkCT+d1AU3EOf0s=",
     "description": "Microsoft Azure Command-Line Tools FootprintMonitoringManagementClient Extension"
-  },
-  "foundry-cost-control": {
-    "pname": "foundry-cost-control",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/foundry_cost_control-1.0.0b2-py3-none-any.whl",
-    "hash": "sha256-R2sz8yTIQr4TdTexzdxLLwNBmC7xruJaqA87sOFSoFA=",
-    "description": "Microsoft Azure Command-Line Tools -- Foundry Cost Control Extension"
   },
   "front-door": {
     "pname": "front-door",
@@ -610,9 +624,9 @@
   },
   "health-models": {
     "pname": "health-models",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/health_models-1.0.0b2-py3-none-any.whl",
-    "hash": "sha256-VNI/jJwfS0iaEYDW+jOZx8t/Os6mbZ1O017Amuo/d5E=",
+    "version": "1.0.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/health_models-1.0.0-py3-none-any.whl",
+    "hash": "sha256-cUnP43j6IIWYqVDy/YS5ZjbLoj+Q1/Ilw8AD4D8mdfQ=",
     "description": "Support for managing Azure Monitor health models, including entities, signals, relationships, authentication settings, and discovery rules"
   },
   "healthbot": {
@@ -631,9 +645,9 @@
   },
   "horizondb": {
     "pname": "horizondb",
-    "version": "1.0.0b8",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/horizondb-1.0.0b8-py2.py3-none-any.whl",
-    "hash": "sha256-xBLL+0r7I3+X8ZUPWXFT7CD2meWbL2bx/Gq5uRAxVxE=",
+    "version": "1.0.0b14",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/horizondb-1.0.0b14-py2.py3-none-any.whl",
+    "hash": "sha256-7RiMkO4jEgeJ3jzJxapFhG+bBXyuRkUSbDCfsud6c6E=",
     "description": "Microsoft Azure Command-Line Tools HorizonDB Extension"
   },
   "hpc-cache": {
@@ -713,6 +727,13 @@
     "hash": "sha256-2O5Pzvs7z/So+CqgiLe+BOJuvClJIhQABGM4Cxsfmu0=",
     "description": "Microsoft Azure Command-Line Tools Keyvault-preview Extension"
   },
+  "koreai-artemis": {
+    "pname": "koreai-artemis",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/koreai_artemis-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-hKkou8XJfPdGmUd3+2erw9MarHnuudzLzUx8SB7D/+4=",
+    "description": "Microsoft Azure Command-Line Tools Kore.ai Artemis Extension"
+  },
   "kusto": {
     "pname": "kusto",
     "version": "0.5.0",
@@ -757,10 +778,10 @@
   },
   "managednetworkfabric": {
     "pname": "managednetworkfabric",
-    "version": "10.0.0b3",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-10.0.0b3-py3-none-any.whl",
-    "hash": "sha256-nNArz/dlkvuzAzXUnc2XsaOEfHcOpGpOkWy2OIbtOl8=",
-    "description": "Support for managednetworkfabric commands based on 2026-01-15-preview API version"
+    "version": "10.0.0b5",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-10.0.0b5-py3-none-any.whl",
+    "hash": "sha256-goG4Y/gtjMa0B8gA/hfSwhgjl6Wqv9lPXazr1ma4X+A=",
+    "description": "Support for managednetworkfabric commands based on 2026-07-15-preview API version"
   },
   "managementpartner": {
     "pname": "managementpartner",
@@ -792,9 +813,9 @@
   },
   "migrate": {
     "pname": "migrate",
-    "version": "3.0.0b6",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/migrate-3.0.0b6-py3-none-any.whl",
-    "hash": "sha256-OYiwr56HGAwhOe3mCEgHrbNVGQjN5FiRuKglX2xOQGY=",
+    "version": "3.0.0b7",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/migrate-3.0.0b7-py3-none-any.whl",
+    "hash": "sha256-Cbjw0c8vhN4cPLxdNPmmBssi4Yg94AqdwPdhu/o4n/o=",
     "description": "Support for Azure Migrate preview"
   },
   "mission": {
@@ -834,9 +855,9 @@
   },
   "multicloud-connector": {
     "pname": "multicloud-connector",
-    "version": "1.0.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/multicloud_connector-1.0.1-py3-none-any.whl",
-    "hash": "sha256-q5tuqnN94FS1opr9oLx2LHFYuFX6PTDaBmuvrByXTsI=",
+    "version": "1.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/multicloud_connector-1.1.0-py3-none-any.whl",
+    "hash": "sha256-5sxYZAYh7hqDOsLkrWEbf/55dxezm424UmBs3VMmBrU=",
     "description": "Microsoft Azure Command-Line Tools MulticloudConnector Extension"
   },
   "napster": {
@@ -855,10 +876,17 @@
   },
   "networkcloud": {
     "pname": "networkcloud",
-    "version": "6.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/networkcloud-6.0.0b1-py3-none-any.whl",
-    "hash": "sha256-+/An+D0INb8udjy8p2PbRTsW1nsDTQATEIwwnDbZq5I=",
+    "version": "6.0.0b2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/networkcloud-6.0.0b2-py3-none-any.whl",
+    "hash": "sha256-iqqJg2IjUWqYpMl+fuMPXOeKOslSZ75p38+w1vHA2rQ=",
     "description": "Support for Azure Operator Nexus network cloud commands based on 2026-08-01-preview API version"
+  },
+  "neuroshield": {
+    "pname": "neuroshield",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/neuroshield-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-3EGAuYx5XmQogCo2dmVcVVl2dHdZfkOpHGdvPUqWzSw=",
+    "description": "Microsoft Azure Command-Line Tools Neuroshield Extension"
   },
   "new-relic": {
     "pname": "new-relic",
@@ -904,9 +932,9 @@
   },
   "oracle-database": {
     "pname": "oracle-database",
-    "version": "2.0.5",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-2.0.5-py3-none-any.whl",
-    "hash": "sha256-SkmNXFR9HzH8LkClMHVNfN4IqGf/c+/DTb2JG9lpyXU=",
+    "version": "3.0.1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-3.0.1-py3-none-any.whl",
+    "hash": "sha256-YIIw5VucgKM6XiSYJSm/l/Au2EOBlBucGxxR5QY7asc=",
     "description": "Microsoft Azure Command-Line Tools OracleDatabase Extension"
   },
   "orbital": {
@@ -953,9 +981,9 @@
   },
   "providerhub": {
     "pname": "providerhub",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b2-py3-none-any.whl",
-    "hash": "sha256-mqrXcCKvAEqWOzQZrBDSM4IO81Jduen2+fx5fhqFmtY=",
+    "version": "1.0.0b3",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b3-py3-none-any.whl",
+    "hash": "sha256-MoET9dHSJRd4GL7EtLMUqCrippQloaBDih5L7T/PAW0=",
     "description": "Microsoft Azure Command-Line Tools ProviderHub Extension"
   },
   "pscloud": {
@@ -995,9 +1023,9 @@
   },
   "relationship": {
     "pname": "relationship",
-    "version": "1.0.0b2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b2-py2.py3-none-any.whl",
-    "hash": "sha256-jvSRgRxlqG+oD9xTx+5xemfL1WJa2H1SOgUp9MVdX8E=",
+    "version": "1.0.0b3",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b3-py2.py3-none-any.whl",
+    "hash": "sha256-TkBeSYZlehDly+BuPOV0UnJgOuTp+y0Tcptn3xJ3vVQ=",
     "description": "Microsoft Azure Command-Line Tools Relationship Extension"
   },
   "reservation": {
@@ -1006,6 +1034,13 @@
     "url": "https://azcliprod.blob.core.windows.net/cli-extensions/reservation-0.3.1-py3-none-any.whl",
     "hash": "sha256-ZJ8IawIwXRQvLwjqlvUqMioWWm8qlY8yh/U1UJOKuRI=",
     "description": "Microsoft Azure Command-Line Tools Reservation Extension"
+  },
+  "resiliency": {
+    "pname": "resiliency",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/resiliency-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-VbmFecpZQlcvkqDIJzND15Dj208AfNi07eK9xpwGd2Y=",
+    "description": "Microsoft Azure Command-Line Tools Resiliency Extension"
   },
   "resource-graph": {
     "pname": "resource-graph",
@@ -1058,9 +1093,9 @@
   },
   "servicegroup": {
     "pname": "servicegroup",
-    "version": "1.0.0b1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/servicegroup-1.0.0b1-py3-none-any.whl",
-    "hash": "sha256-6vOfQdjX+/4Sba1qswxVcDBy+xLCgNOEG01wLL10GvQ=",
+    "version": "2.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/servicegroup-2.0.0b1-py3-none-any.whl",
+    "hash": "sha256-wPpbRNRer0yjNZwyhNLhUe0j2rwRw2LRKnRLqvPzlD4=",
     "description": "Microsoft Azure Command-Line Tools ServiceGroup Extension"
   },
   "sftp": {
@@ -1128,23 +1163,23 @@
   },
   "storage-discovery": {
     "pname": "storage-discovery",
-    "version": "1.0.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_discovery-1.0.0-py3-none-any.whl",
-    "hash": "sha256-kr/NvTWq4HyZa1hlPI8Gv0HFhkVS2iZIqtpsN/t/Yug=",
+    "version": "1.1.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_discovery-1.1.0b1-py3-none-any.whl",
+    "hash": "sha256-WjDd3lKL6aeF8EtUEfpSQeqv1yXyoyYjW/5OILHu2aU=",
     "description": "Microsoft Azure Command-Line Tools StorageDiscovery Extension"
   },
   "storage-mover": {
     "pname": "storage-mover",
-    "version": "1.3.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_mover-1.3.1-py3-none-any.whl",
-    "hash": "sha256-XtFAhouEZH9bGjUY6Hgm+aw5OQrzYUpgoEggcAZxNgA=",
+    "version": "1.4.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_mover-1.4.0-py3-none-any.whl",
+    "hash": "sha256-rEA1fBElV2UvAvTtKXx8sW51xb35ZwscE++VRhrLvUY=",
     "description": "Microsoft Azure Command-Line Tools StorageMover Extension"
   },
   "storagesync": {
     "pname": "storagesync",
-    "version": "1.0.1",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storagesync-1.0.1-py2.py3-none-any.whl",
-    "hash": "sha256-fyupGnpEdB9DhLRLp86nOooDtdOFtDQEy0lR3S6l3Fo=",
+    "version": "1.0.2",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storagesync-1.0.2-py2.py3-none-any.whl",
+    "hash": "sha256-w1g1gSzTvThPMVevk7z98OxXfXv1QbVLRHUpg8ROF6I=",
     "description": "Microsoft Azure Command-Line Tools MicrosoftStorageSync Extension"
   },
   "stream-analytics": {
@@ -1196,11 +1231,18 @@
     "hash": "sha256-w66GnBNxSTGAue1x2wvcOEK61UyIMr62AHEY0mvtceg=",
     "description": "Microsoft Azure Command-Line Tools Trustedsigning Extension"
   },
+  "validate": {
+    "pname": "validate",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/validate-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-M7gCpHbAx2shZZMNujLAtbsPouBKydwbaBm/ESHAlmw=",
+    "description": "Support for checking the syntax and parameters of commands and scripts without running them"
+  },
   "virtual-network-manager": {
     "pname": "virtual-network-manager",
-    "version": "3.0.2",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/virtual_network_manager-3.0.2-py3-none-any.whl",
-    "hash": "sha256-FfMTkG6sisvkyhQGYcROhaeZtbzcftMUwpQVf7q25kQ=",
+    "version": "3.1.0",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/virtual_network_manager-3.1.0-py3-none-any.whl",
+    "hash": "sha256-b8M6RekafRLKX1QeiBD8an9QzEMASq83OTueS4N6PVk=",
     "description": "Microsoft Azure Command-Line Tools NetworkManagementClient Extension"
   },
   "virtual-network-tap": {
@@ -1240,9 +1282,9 @@
   },
   "workload-manager": {
     "pname": "workload-manager",
-    "version": "0.1.0",
-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-0.1.0-py3-none-any.whl",
-    "hash": "sha256-ERCAVJfJXKoSNGNLzhJKVjsqVLxD3lv1EpqJfb3ObkY=",
+    "version": "1.0.0b1",
+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-1.0.0b1-py3-none-any.whl",
+    "hash": "sha256-jESvd7JxLiSzkRxKsWZuQTaC1ci37MNCcrz+/8NlefA=",
     "description": "Microsoft Azure Command-Line Tools Workload Manager Extension"
   },
   "workloads": {
