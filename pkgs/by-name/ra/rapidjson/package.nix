@@ -8,6 +8,7 @@
   gtest,
   unstableGitUpdater,
   valgrind,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -86,6 +87,14 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = unstableGitUpdater {
       tagPrefix = "v";
     };
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
   };
 
   __structuredAttrs = true;
@@ -99,5 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
       lib.maintainers.dotlambda
       lib.maintainers.tobim
     ];
+    pkgConfigModules = [ "RapidJSON" ];
+    cmakeConfigModules = [ "RapidJSON" ];
   };
 })
