@@ -38,6 +38,7 @@ let
     maintainers = with lib.maintainers; [
       Br1ght0ne
       kinnrai
+      Shrub24
     ];
     platforms = lib.platforms.darwin ++ [
       "aarch64-linux"
