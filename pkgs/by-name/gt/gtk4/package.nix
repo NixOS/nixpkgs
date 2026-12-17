@@ -187,10 +187,12 @@ stdenv.mkDerivation (finalAttrs: {
     gsettings-desktop-schemas
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
     # ../docs/tools/shooter.c:4:10: fatal error: 'cairo-xlib.h' file not found
     (lib.mesonBool "documentation" x11Support)
-    "-Dbuild-tests=false"
+    (lib.mesonBool "build-tests" false)
     (lib.mesonEnable "tracker" trackerSupport)
     (lib.mesonBool "broadway-backend" broadwaySupport)
     (lib.mesonEnable "vulkan" vulkanSupport)
@@ -214,7 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # this conditional gates the installation of share/gsettings-schemas/.../glib-2.0/schemas/gschemas.compiled.
     substituteInPlace meson.build \
-      --replace 'if not meson.is_cross_build()' 'if ${lib.boolToString compileSchemas}'
+      --replace-fail 'if not meson.is_cross_build()' 'if ${lib.boolToString compileSchemas}'
 
     files=(
       build-aux/meson/gen-profile-conf.py
@@ -277,6 +279,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Multi-platform toolkit for creating graphical user interfaces";
