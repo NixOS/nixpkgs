@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
 
   preBuild = ''
-    cp -r ${finalAttrs.qui-web}/* web/dist
+    cp -rT ${finalAttrs.qui-web} web/dist
   '';
 
   excludedPackages = [
