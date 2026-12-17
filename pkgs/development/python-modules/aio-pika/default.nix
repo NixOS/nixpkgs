@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aio-pika";
-  version = "10.2.3";
+  version = "10.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mosquito";
     repo = "aio-pika";
     tag = finalAttrs.version;
-    hash = "sha256-UGYyx6Uu1eLBWEIAzwsS3DvPpcJ5DHWaHKlNpr+qq+Q=";
+    hash = "sha256-T3XYfMb21t6Pf8uNsedCODuMih45FuKIcwQWhDGS4FE=";
   };
 
   postPatch = ''
