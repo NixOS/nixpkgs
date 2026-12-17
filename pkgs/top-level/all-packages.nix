@@ -8869,10 +8869,6 @@ with pkgs;
     backend = "tensorrt";
   };
 
-  koboredux-free = callPackage ../by-name/ko/koboredux/package.nix {
-    useProprietaryAssets = false;
-  };
-
   ldmud-full = callPackage ../by-name/ld/ldmud/package.nix {
     ipv6Support = true;
     mccpSupport = true;
