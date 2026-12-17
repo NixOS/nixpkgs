@@ -5,13 +5,17 @@
   lib,
   nix-update-script,
   nixosTests,
-  nodejs,
+  nodejs-slim_24,
   pnpmBuildHook,
   pnpmConfigHook,
   pnpm_11,
   stdenvNoCC,
   versionCheckHook,
 }:
+let
+  nodejs-slim = nodejs-slim_24;
+  pnpm = pnpm_11.override { inherit nodejs-slim; };
+in
 buildGoModule (finalAttrs: {
   pname = "qui";
   version = "1.39.0";
@@ -69,10 +73,10 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) src version;
 
       nativeBuildInputs = [
-        nodejs
+        nodejs-slim
+        pnpm
         pnpmBuildHook
         pnpmConfigHook
-        pnpm_11
       ];
 
       sourceRoot = "${finalAttrs'.src.name}/web";
@@ -84,7 +88,7 @@ buildGoModule (finalAttrs: {
           src
           sourceRoot
           ;
-        pnpm = pnpm_11;
+        inherit pnpm;
         fetcherVersion = 5;
         hash = "sha256-O7r/cDmKxP5IiWmGk4vcFwXzPykwOFXpfDoACa/T0kE=";
       };
