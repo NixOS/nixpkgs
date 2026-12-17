@@ -19,8 +19,8 @@ let
       [ ];
 in
 buildNodejs {
-  version = "27.0.0-alpha.0.3.0";
-  sha256 = "88f3eca2fff741d81d26eb11876b1e2979732b73d14ddac4dd6f8bf49e7d2eda";
+  version = "27.0.0-alpha.0.4.0";
+  sha256 = "50455618dc92a954844acc0a8f8a3424f44940caf6f32206fe84a5a4c16744d9";
   patches =
     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
