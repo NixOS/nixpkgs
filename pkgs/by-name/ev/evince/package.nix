@@ -126,6 +126,12 @@ stdenv.mkDerivation (finalAttrs: {
     "-DHAVE_STDLIB_H"
   ];
 
+  doCheck = true;
+
+  preCheck = ''
+    export XDG_DATA_DIRS="${shared-mime-info}/share:$XDG_DATA_DIRS"
+  '';
+
   postInstall = ''
     substituteInPlace $out/share/thumbnailers/evince.thumbnailer \
       --replace-fail "TryExec=evince-thumbnailer" "TryExec=$out/bin/evince-thumbnailer" \
