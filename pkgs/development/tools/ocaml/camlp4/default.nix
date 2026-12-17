@@ -98,12 +98,12 @@ let
   );
 in
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "camlp4";
   inherit (param) version;
 
   src = fetchzip {
-    url = "https://github.com/ocaml/camlp4/archive/${version}.tar.gz";
+    url = "https://github.com/ocaml/camlp4/archive/${finalAttrs.version}.tar.gz";
     inherit (param) sha256;
   };
 
@@ -127,23 +127,22 @@ stdenv.mkDerivation rec {
   enableParallelBuilding = false;
 
   dontAddPrefix = true;
+  configureFlags = [
+    "--bindir=${placeholder "out"}/bin"
+    "--libdir=${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
+    "--pkgdir=${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
+  ];
 
   preConfigure = ''
     # increase stack space for spacetime variant of the compiler
     # https://github.com/ocaml/ocaml/issues/7435
     # but disallowed by darwin sandbox
     ulimit -s unlimited || true
-
-    configureFlagsArray=(
-      --bindir=$out/bin
-      --libdir=$out/lib/ocaml/${ocaml.version}/site-lib
-      --pkgdir=$out/lib/ocaml/${ocaml.version}/site-lib
-    )
   '';
 
   postConfigure = ''
     substituteInPlace camlp4/META.in \
-    --replace +camlp4 $out/lib/ocaml/${ocaml.version}/site-lib/camlp4
+    --replace-fail +camlp4 $out/lib/ocaml/${ocaml.version}/site-lib/camlp4
   '';
 
   makeFlags = [ "all" ];
@@ -155,6 +154,8 @@ stdenv.mkDerivation rec {
 
   dontStrip = true;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Software system for writing extensible parsers for programming languages";
     homepage = "https://github.com/ocaml/camlp4";
@@ -162,4 +163,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.WITH lib.licenses.lgpl2Only lib.licenses.ocamlLgplLinkingException;
     broken = !(params ? ${ocaml.meta.branch});
   };
-}
+})
