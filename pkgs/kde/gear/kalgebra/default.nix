@@ -2,6 +2,7 @@
   mkKdeDerivation,
   qtsvg,
   qtwebengine,
+  kirigami-addons,
   ncurses,
   readline,
 }:
@@ -11,6 +12,8 @@ mkKdeDerivation {
   extraBuildInputs = [
     qtsvg
     qtwebengine
+    # used by mobile frontend
+    kirigami-addons
     ncurses
     readline
   ];
