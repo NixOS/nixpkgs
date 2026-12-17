@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  binutils,
   cmake,
   testers,
 }:
@@ -17,13 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-7wdVMIRLMUopL8cNEtOjpb+Y78kBcR60m4rgJQgjDjg=";
   };
 
-  postPatch = ''
-    for F in tools/discoverer_acceptance_tests.c tools/discoverer.c; do
-      substituteInPlace "$F" --replace "/usr/bin/nm" "nm"
-    done
-  '';
-
   nativeBuildInputs = [ cmake ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "NM_EXECUTABLE" (lib.getExe' binutils "nm"))
+  ];
 
   passthru.tests.pkg-config = testers.hasPkgConfigModules {
     package = finalAttrs.finalPackage;
