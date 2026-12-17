@@ -4,7 +4,7 @@
   esbuild,
   fetchFromGitHub,
   fetchYarnDeps,
-  ffmpeg,
+  ffmpeg-headless,
   fixup-yarn-lock,
   lib,
   nix-update-script,
@@ -78,7 +78,7 @@ beamPackages.mixRelease rec {
     wrapProgram $out/bin/pinchflat --prefix PATH : ${
       lib.makeBinPath [
         apprise
-        ffmpeg
+        ffmpeg-headless
         yt-dlp
       ]
     }
