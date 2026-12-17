@@ -115,6 +115,7 @@ buildGo127Module (finalAttrs: {
     maintainers = with lib.maintainers; [
       pta2002
       AAAAAASomeThingsFailToEvaluate
+      connor-grady
     ];
     mainProgram = "qui";
     platforms = lib.platforms.unix;
