@@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = gnome.updateScript {
       packageName = "evince";
       # 49.alpha bumps API and breaks sushi.
-      freeze = true;
+      freeze = "49.alpha";
     };
   };
 
