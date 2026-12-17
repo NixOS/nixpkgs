@@ -77,16 +77,6 @@ buildGo127Module (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
 
-  # some season-pack tests use non-existent source paths (e.g. /media/...) and
-  # assert on a same-filesystem check that resolves them up to /. go's
-  # t.TempDir honours $TMPDIR, which defaults to /build. so just point it to
-  # something sane. We use realpath, because on macOS it's symliked to
-  # /private/tmp during the build, and tests were failing when comparing
-  # non-resolved paths to resolved paths.
-  preCheck = ''
-    export TMPDIR="$(realpath /tmp)"
-  '';
-
   checkFlags =
     let
       # The capture tests find go-qbittorrent's fixtures with `go list -m`,
