@@ -10,6 +10,8 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "abxbus-js";
   version = "2.5.109";
+  __structuredAttrs = true;
+  strictDeps = true;
   src = fetchFromGitHub {
     owner = "ArchiveBox";
     repo = "abxbus";

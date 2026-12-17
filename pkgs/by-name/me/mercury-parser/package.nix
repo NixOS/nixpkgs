@@ -7,6 +7,7 @@
 buildNpmPackage (finalAttrs: {
   pname = "mercury-parser";
   version = "3.1.2";
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "jocmp";
     repo = "mercury-parser";
