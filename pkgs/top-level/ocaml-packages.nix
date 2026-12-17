@@ -1863,6 +1863,8 @@ let
 
         ppx_deriving_yojson = callPackage ../development/ocaml-modules/ppx_deriving_yojson { };
 
+        ppx_devtools-optcomp = callPackage ../development/ocaml-modules/ppx_devtools-optcomp { };
+
         ppx_expect_nobase = callPackage ../development/ocaml-modules/ppx_expect_nobase { };
 
         ppx_gen_rec = callPackage ../development/ocaml-modules/ppx_gen_rec { };
