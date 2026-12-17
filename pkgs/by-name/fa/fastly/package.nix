@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
   pname = "fastly";
   version = "18.0.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "fastly";
     repo = "cli";
