@@ -39,6 +39,8 @@ buildDunePackage (finalAttrs: {
 
   doCheck = true;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/c-cube/ocaml-containers";
     description = "Modular standard library focused on data structures";
