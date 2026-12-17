@@ -153,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       flokli
       sempiternal-aurora
+      SolidEva
     ];
     platforms = [ "aarch64-linux" ];
   };
