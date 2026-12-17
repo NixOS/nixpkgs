@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Comments indicate the respective
   # package the command is contained in.
-  env.ppdFileCommands = lib.join " " [
+  ppdFileCommands = [
     "cat" # coreutils
     "date"
     "printf" # coreutils
