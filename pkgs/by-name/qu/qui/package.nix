@@ -8,13 +8,13 @@
   nodejs-slim_24,
   pnpmBuildHook,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_12,
   stdenvNoCC,
   versionCheckHook,
 }:
 let
   nodejs-slim = nodejs-slim_24;
-  pnpm = pnpm_11.override { inherit nodejs-slim; };
+  pnpm = pnpm_12.override { inherit nodejs-slim; };
 in
 buildGoModule (finalAttrs: {
   pname = "qui";
@@ -90,7 +90,7 @@ buildGoModule (finalAttrs: {
           ;
         inherit pnpm;
         fetcherVersion = 5;
-        hash = "sha256-O7r/cDmKxP5IiWmGk4vcFwXzPykwOFXpfDoACa/T0kE=";
+        hash = "sha256-VsJWmFEbAerhLVG9vSRr67vuUseR6I0pNW+5sJCfnv0=";
       };
 
       installPhase = ''
