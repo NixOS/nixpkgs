@@ -12,7 +12,6 @@
   fribidi,
   gdbm,
   gnutls,
-  gss,
   guile,
   libmysqlclient,
   mailcap,
@@ -61,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     fribidi
     gdbm
     gnutls
-    gss
     libmysqlclient
     mailcap
     ncurses
@@ -109,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--sysconfdir=/etc"
-    "--with-gssapi"
     "--with-gsasl"
     "--with-mysql"
     "--with-path-sendmail=${system-sendmail}/bin/sendmail"
