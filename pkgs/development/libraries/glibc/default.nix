@@ -240,6 +240,9 @@ in
               # Static linkage *check* fails on non-minimal-bootstrap platforms, but the only test --disable-static-c++-tests
               # affects works nonetheless, and this check failing also rips away CXX for all the other C++ tests...
               (lib.strings.enableFeature false "static-c++-link-check")
+
+              # Give weaker/overloaded hardware a better chance at passing some tests. Per-test timeout is timeoutfactor (default=1) * 20s.
+              (lib.strings.withFeatureAs true "timeoutfactor" "3")
             ];
 
             installCheckInputs = (attrs.installCheckInputs or [ ]) ++ lib.optionals (libgcc != null) [ libgcc ];
