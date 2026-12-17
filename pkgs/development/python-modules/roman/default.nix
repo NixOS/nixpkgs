@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
     description = "Integer to Roman numerals converter";
     changelog = "https://github.com/zopefoundation/roman/blob/${finalAttrs.version}/CHANGES.rst";
     homepage = "https://pypi.org/project/roman/";
-    license = lib.licenses.psfl;
+    license = lib.licenses.zpl21;
     maintainers = with lib.maintainers; [ sigmanificient ];
     mainProgram = "roman";
   };
