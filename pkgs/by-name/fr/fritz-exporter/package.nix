@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "fritz-exporter";
-  version = "4.0.3";
+  version = "4.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pdreker";
     repo = "fritz_exporter";
     tag = "fritzexporter-v${finalAttrs.version}";
-    hash = "sha256-bt5ab3ozAISsM3NiUiOHhFdwXtopKaops3jps7Bu7UQ=";
+    hash = "sha256-zGWCaBT4QUBULeXo6+CXqMgktPwXoTj2V50LDOvm9+Q=";
   };
 
   postPatch = ''
