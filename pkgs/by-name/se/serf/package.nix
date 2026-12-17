@@ -48,18 +48,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   prefixKey = "PREFIX=";
 
-  preConfigure = ''
-    appendToVar sconsFlags "APR=$(echo ${apr.dev}/bin/*-config)"
-    appendToVar sconsFlags "APU=$(echo ${aprutil.dev}/bin/*-config)"
-    appendToVar sconsFlags "CC=$CC"
-    appendToVar sconsFlags "OPENSSL=${openssl}"
-    appendToVar sconsFlags "ZLIB=${zlib}"
-  ''
-  + lib.optionalString (!stdenv.hostPlatform.isCygwin) ''
-    appendToVar sconsFlags "GSSAPI=${libkrb5.dev}"
-  '';
+  sconsFlags = [
+    "APR=${apr.dev}/bin/apr-1-config"
+    "APU=${aprutil.dev}/bin/apu-1-config"
+    "CC=${stdenv.cc.targetPrefix}cc"
+    "OPENSSL=${openssl}"
+    "ZLIB=${zlib}"
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isCygwin) [
+    "GSSAPI=${libkrb5.dev}"
+  ];
 
   enableParallelBuilding = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "HTTP client library based on APR";
