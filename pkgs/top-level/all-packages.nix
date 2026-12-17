@@ -9044,7 +9044,6 @@ with pkgs;
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
 
   inherit (callPackages ../applications/misc/redshift { })
-    redshift
     gammastep
     ;
 
