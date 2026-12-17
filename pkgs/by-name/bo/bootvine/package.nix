@@ -1,7 +1,7 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitea,
+  fetchFromCodeberg,
   pkg-config,
   dbus,
   systemdLibs,
@@ -15,8 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.1.5";
   __structuredAttrs = true;
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "wvhulle";
     repo = "bootvine";
     tag = "v${finalAttrs.version}";
