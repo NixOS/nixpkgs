@@ -3,11 +3,15 @@
   cmake,
   fetchFromGitHub,
   nix-update-script,
-  python3,
   stdenv,
   libzint,
   pkg-config,
   stb,
+
+  # for passthru.tests
+  gst_all_1,
+  kdePackages,
+  python3,
   testers,
 }:
 
@@ -56,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
+      inherit (gst_all_1) gst-plugins-bad;
+      inherit (kdePackages) prison;
       inherit (python3.pkgs) zxing-cpp;
       pkg-config = testers.hasPkgConfigModules {
         package = finalAttrs.finalPackage;
