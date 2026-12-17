@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional (!stdenv.hostPlatform.isCygwin) libkrb5;
 
+  strictDeps = true;
+
   patches = [
     ./scons.patch
 
