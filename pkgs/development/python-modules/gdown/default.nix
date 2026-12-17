@@ -16,12 +16,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gdown";
-  version = "6.5.2";
+  version = "7.0.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-03Lufhn7Uh7M3D+px3s4zgWR2GuD7bexUYNUF6/rFi8=";
+    hash = "sha256-bm1FrgJYBJc1o9GMJcsd5K3Zv2cuDEuxHFPNDMmicMQ=";
   };
 
   build-system = [
