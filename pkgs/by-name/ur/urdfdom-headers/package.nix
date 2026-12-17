@@ -5,6 +5,8 @@
   fetchpatch,
   cmake,
   validatePkgConfig,
+  testers,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -31,11 +33,28 @@ stdenv.mkDerivation (finalAttrs: {
     validatePkgConfig
   ];
 
+  passthru = {
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+    updateScript = nix-update-script { };
+  };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
+    changelog = "https://github.com/ros/urdfdom_headers/blob/rolling/CHANGELOG.rst";
     description = "URDF (U-Robot Description Format) headers provides core data structure headers for URDF";
     homepage = "https://github.com/ros/urdfdom_headers";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ lopsided98 ];
+    maintainers = with lib.maintainers; [
+      lopsided98
+      nim65s
+    ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "urdfdom_headers" ];
   };
 })
