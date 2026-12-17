@@ -1,5 +1,6 @@
 {
   lib,
+  fetchPypi,
   python3Packages,
   versionCheckHook,
 }:
@@ -7,7 +8,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sharepoint-to-text";
   version = "3.0.0";
   pyproject = true;
-  src = python3Packages.fetchPypi {
+  src = fetchPypi {
     pname = "sharepoint_to_text";
     inherit (finalAttrs) version;
     hash = "sha256-fb/odqNfIg3kOGg8osKJ2V5c8RiqMPZLNce1FQfwKDw=";

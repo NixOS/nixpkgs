@@ -1,5 +1,6 @@
 {
   lib,
+  fetchPypi,
   python3Packages,
   versionCheckHook,
 }:
@@ -7,7 +8,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pname = "podcast-archiver";
   version = "2.3.5";
   pyproject = true;
-  src = python3Packages.fetchPypi {
+  src = fetchPypi {
     pname = "podcast_archiver";
     inherit (finalAttrs) version;
     hash = "sha256-HBV98SAtHOBeIwPX1ynk4eh7ogLLpvUcYCSziiI2uTc=";
