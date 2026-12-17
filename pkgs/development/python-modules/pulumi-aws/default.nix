@@ -11,14 +11,14 @@
 buildPythonPackage rec {
   pname = "pulumi-aws";
   # Version is independent of pulumi's.
-  version = "7.43.0";
+  version = "7.58.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pulumi";
     repo = "pulumi-aws";
     tag = "v${version}";
-    hash = "sha256-TAwRlBMtP/HnasaEb4Pl4LAzhwugbo/jKcZ4Z+cadJM=";
+    hash = "sha256-ZDvBSCUU1JjfVm/s1po1B2QOzukS+cTv2MEgKgrHuPs=";
   };
 
   sourceRoot = "${src.name}/sdk/python";
