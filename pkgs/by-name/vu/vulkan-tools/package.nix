@@ -4,8 +4,6 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  python3,
-  glslang,
   libffi,
   libx11,
   libxau,
@@ -14,7 +12,6 @@
   libxrandr,
   vulkan-headers,
   vulkan-loader,
-  vulkan-volk,
   wayland,
   wayland-protocols,
   wayland-scanner,
@@ -48,15 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
-    python3
     wayland-scanner
   ];
 
   buildInputs = [
-    glslang
     vulkan-headers
     vulkan-loader
-    vulkan-volk
     wayland-scanner
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
@@ -81,12 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_ICD" false)
     # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
     (lib.cmakeFeature "CMAKE_INSTALL_RPATH" libraryPath)
-    (lib.cmakeFeature "GLSLANG_INSTALL_DIR" "${glslang}")
     # Hide dev warnings that are useless for packaging
     "-Wno-dev"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    (lib.cmakeFeature "MOLTENVK_REPO_ROOT" "${moltenvk}/share/vulkan/icd.d")
     # Don’t build the cube demo because it requires `ibtool`, which is not available in nixpkgs.
     (lib.cmakeBool "BUILD_CUBE" false)
   ];
