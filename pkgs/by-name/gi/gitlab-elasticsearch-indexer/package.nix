@@ -12,14 +12,14 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gitlab-elasticsearch-indexer";
-  version = "5.14.17";
+  version = "5.15.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-elasticsearch-indexer";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-nCaDje8hxitswoTwl4oeQmH/c8TiSCfgJMXRj6NpsxQ=";
+    hash = "sha256-hLyW8l4jJ2miLWjnGKx16B8kWGtKp1ghY0HkjsWS83A=";
   };
 
   # A dependency rather than an actual package to build.

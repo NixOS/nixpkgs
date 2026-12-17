@@ -2,24 +2,22 @@
   lib,
   fetchFromGitLab,
   buildGoModule,
-  ruby,
   libkrb5,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-shell";
-  version = "14.58.0";
+  version = "14.61.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-shell";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-DqNYw+M1LetNEVRRj4R3/TS3QD3gaoGSpuDFhHZHEOI=";
+    hash = "sha256-xnejThcqY+u/N0DKcE5CPH7CqZUupwKuJP+AG3SIVdo=";
   };
 
   buildInputs = [
-    ruby
     libkrb5
   ];
 
@@ -27,7 +25,7 @@ buildGoModule (finalAttrs: {
     ./remove-hardcoded-locations.patch
   ];
 
-  vendorHash = "sha256-S1Qt4uZ4izBxbA1mpEOt+R3vvQbWt7LXfTTGGll5BYw=";
+  vendorHash = "sha256-JYqfJJUMYFzJwtGPuhFIPv5F2/J8YPsuxQQ6w8uoqII=";
 
   subPackages = [
     "cmd/gitlab-shell"
@@ -35,10 +33,13 @@ buildGoModule (finalAttrs: {
     "cmd/gitlab-shell-check"
     "cmd/gitlab-shell-authorized-principals-check"
     "cmd/gitlab-shell-authorized-keys-check"
+    "support/make_necessary_dirs"
   ];
 
   postInstall = ''
-    cp -r "$NIX_BUILD_TOP/source"/{support,VERSION} $out/
+    mkdir -p $out/support
+    mv $out/bin/make_necessary_dirs $out/support/
+    cp "$NIX_BUILD_TOP/source"/VERSION $out/
   '';
   doCheck = false;
 

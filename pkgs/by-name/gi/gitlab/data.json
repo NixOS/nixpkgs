@@ -1,17 +1,16 @@
 {
-  "version": "19.5.10",
-  "repo_hash": "sha256-pYtVNFZjMdYUvPfJupr4PLDWXb8NhxpFCiBCLCCw8cQ=",
-  "yarn_hash": "sha256-Rr5LDzycTsW/zBlk3esuzPnHeK42KcK4ZIFGY/n2bt0=",
-  "frontend_islands_yarn_hash": "sha256-EvGQin+5DqqIgM36jlVkVI49WcJzVvceYnkSS9ybfcY=",
+  "version": "19.6.4",
+  "repo_hash": "sha256-3FPpADo8SgWAKjvro6eGwIO0TaSsPRPDD6QD9ZBrZw8=",
+  "yarn_hash": "sha256-qsRnG85xR5dLiuhDcw91a5lSjupz0yLWSMDpCzSMmRE=",
   "owner": "gitlab-org",
   "repo": "gitlab",
-  "rev": "v19.5.10-ee",
+  "rev": "v19.6.4-ee",
   "passthru": {
-    "GITALY_SERVER_VERSION": "19.5.10",
-    "GITLAB_KAS_VERSION": "19.5.10",
-    "GITLAB_PAGES_VERSION": "19.5.10",
-    "GITLAB_SHELL_VERSION": "14.58.0",
-    "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.14.17",
-    "GITLAB_WORKHORSE_VERSION": "19.5.10"
+    "GITALY_SERVER_VERSION": "19.6.4",
+    "GITLAB_KAS_VERSION": "19.6.4",
+    "GITLAB_PAGES_VERSION": "19.6.4",
+    "GITLAB_SHELL_VERSION": "14.61.0",
+    "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.15.0",
+    "GITLAB_WORKHORSE_VERSION": "19.6.4"
   }
 }
