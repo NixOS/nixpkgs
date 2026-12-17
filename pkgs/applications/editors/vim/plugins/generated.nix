@@ -24722,12 +24722,12 @@ final: prev: {
 
   vim-test = buildVimPlugin {
     pname = "vim-test";
-    version = "3.9.0";
+    version = "3.10.0";
     src = fetchFromGitHub {
       owner = "vim-test";
       repo = "vim-test";
-      tag = "v3.9.0";
-      hash = "sha256-yFlEt58iQbi6Q+qCJC8VeSHJdbizkTxM1XcQdizQX3Q=";
+      tag = "v3.10.0";
+      hash = "sha256-5fJijNzzrPgWfwBSKOdc3TG9s4Y76W/twMb0gaT1Azs=";
     };
     meta.homepage = "https://github.com/vim-test/vim-test/";
     meta.license = getLicenseFromSpdxId "MIT";
