@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchpatch2,
   autoAddDriverRunpath,
-  bashInteractive,
   cmake,
   ninja,
   pkg-config,
@@ -250,9 +249,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       mkdir core && cp -P $out/lib/lib*${effectiveStdenv.hostPlatform.extensions.sharedLibrary}* core/
       patchShebangs skippy/scripts
       # The bundle carries llama.cpp's license, read from the llama.cpp checkout.
-      # The script uses compgen, which the non-interactive bash lacks.
       LLAMA_STAGE_BUILD_DIR=$PWD/core LLAMA_WORKDIR=${finalAttrs.src} \
-        ${lib.getExe bashInteractive} skippy/scripts/package-native-runtime.sh --backend ${backend} \
+        bash skippy/scripts/package-native-runtime.sh --backend ${backend} \
           --keep-runpath --no-model-package-tool --out $out/share/mesh-llm/runtimes \
           --id-suffix nixpkgs
     }
