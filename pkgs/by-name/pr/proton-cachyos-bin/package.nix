@@ -8,21 +8,21 @@ mkProtonBinDerivation (finalAttrs: {
   steamDisplayName = "Proton-CachyOS";
 
   pname = "proton-cachyos-bin";
-  version = "11.0-20261015";
+  version = "11.0-20261204";
 
   variants = {
     "x86_64-linux" = {
       toolName = "proton-cachyos-${finalAttrs.version}-slr-x86_64";
       src = fetchzip {
         url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${finalAttrs.version}-slr/proton-cachyos-${finalAttrs.version}-slr-x86_64.tar.xz";
-        hash = "sha256-Vb1AvDQLIpgxr3ABPMstM3DFRN1tfUD+6OnhQirMnAQ=";
+        hash = "sha256-U2p6IaV8oX824j2lVS1gv3V2vTn0OmrxgxSj5HFbWBU=";
       };
     };
     "aarch64-linux" = {
       toolName = "proton-cachyos-${finalAttrs.version}-slr-arm64";
       src = fetchzip {
         url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${finalAttrs.version}-slr/proton-cachyos-${finalAttrs.version}-slr-arm64.tar.xz";
-        hash = "sha256-xV683d43wjkDyERXknf4yDzQbWVlD3w+Wo4H6AxeIis=";
+        hash = "sha256-QpIDYpiW4C6814MfkJ7J8S+vJ13Lcm+r5FeFj50uHZE=";
       };
     };
   };

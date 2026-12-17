@@ -11,19 +11,19 @@
 
 buildPythonPackage rec {
   pname = "pinecone";
-  version = "10.3.0";
+  version = "11.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pinecone-io";
     repo = "python-sdk";
     tag = "v${version}";
-    hash = "sha256-P/lDCfXCmLqQUxkWbH75zKq5XdocLvGIqjiE4dXCpQg=";
+    hash = "sha256-QnctOBU3GRZHr8Eh4uhodrEa1c9n6lT9+5Fziz29EU8=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-ZCalE4tarPxQ5PpmyK4cQJ6Fet6ljR5m7ha7oaUZZHs=";
+    hash = "sha256-kJHekT2F3jeU/4eb4uIGmHKKiLckEUFJ7ingAms6H9s=";
   };
 
   nativeBuildInputs = with rustPlatform; [
