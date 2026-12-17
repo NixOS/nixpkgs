@@ -194,6 +194,53 @@ rec {
     };
 
   /**
+    Creates an Option attribute set for an integer option.
+
+    # Inputs
+
+    `description`
+
+    : Description of the option.
+
+    `default`
+
+    : Default value of the option.
+
+    Structured function argument
+
+    : Attribute set containing the following attributes.
+
+      `example`
+
+      : An example value for the option. Default: `null`
+
+    # Examples
+    :::{.example}
+    ## `lib.options.mkIntOption` usage example
+
+    ```nix
+    mkIntOption "Number of parallel jobs." 1 { }
+    ```
+    :::
+  */
+  mkIntOption =
+    description: default:
+    {
+      example ? null,
+    }:
+    let
+      type = lib.types.int;
+    in
+    lib.mkOption {
+      inherit
+        default
+        description
+        example
+        type
+        ;
+    };
+
+  /**
     Creates an Option attribute set for an option that specifies the
     package a module should use for some purpose.
 
@@ -375,6 +422,92 @@ rec {
       }
       // attrs
     );
+
+  /**
+    Creates an Option attribute set for a string option.
+
+    # Inputs
+
+    `description`
+
+    : Description of the option.
+
+    `default`
+
+    : Default value of the option.
+
+    Structured function argument
+
+    : Attribute set containing the following attributes.
+
+      `example`
+
+      : An example value for the option. Default: `null`
+
+    # Examples
+    :::{.example}
+    ## `lib.options.mkStrOption` usage example
+
+    ```nix
+    mkStrOption "Location of the configuration file." "/etc/myapp.conf" { }
+    ```
+    :::
+  */
+  mkStrOption =
+    description: default:
+    {
+      example ? null,
+    }:
+    let
+      type = lib.types.str;
+    in
+    lib.mkOption {
+      inherit
+        default
+        description
+        example
+        type
+        ;
+    };
+
+  /**
+    Creates an Option attribute set for an option whose value is a list of strings.
+
+    # Inputs
+
+    `description`
+
+    : Description of the option.
+
+    `default`
+
+    : Default value of the option.
+
+    Structured function argument
+
+    : Attribute set containing the following attributes.
+
+      `example`
+
+      : An example value for the option. Default: `null`
+  */
+  mkStrListOption =
+    description: list:
+    {
+      example ? null,
+    }:
+    let
+      type = lib.types.listOf lib.types.str;
+      default = list;
+    in
+    lib.mkOption {
+      inherit
+        type
+        default
+        description
+        example
+        ;
+    };
 
   /**
     A merge function that merges multiple definitions of an option into a single value

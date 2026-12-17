@@ -448,6 +448,22 @@ checkConfigOutput '^"hello"$' config.packageInvalidIdentifier.pname ./declare-mk
 checkConfigOutput '^"pkgs\.\\"123\\"\.\\"with\\\\\\"quote\\"\.hello"$' options.packageInvalidIdentifier.defaultText.text ./declare-mkPackageOption.nix
 checkConfigOutput '^"pkgs\.\\"123\\"\.\\"with\\\\\\"quote\\"\.hello"$' options.packageInvalidIdentifierExample.example.text ./declare-mkPackageOption.nix
 
+# Check mkIntOption, mkStrOption, mkStrListOption
+checkConfigOutput '^42$' config.intOption ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"An integer option\."$' options.intOption.description ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"int"$' options.intOption.type.name ./declare-mkIntStrListOption.nix
+checkConfigOutput '^10$' options.intOptionWithExample.example ./declare-mkIntStrListOption.nix
+
+checkConfigOutput '^"default"$' config.strOption ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"A string option\."$' options.strOption.description ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"str"$' options.strOption.type.name ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"bar"$' options.strOptionWithExample.example ./declare-mkIntStrListOption.nix
+
+STRICT_EVAL=1 checkConfigOutput '^\["a","b"\]$' config.strListOption ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"A string list option\."$' options.strListOption.description ./declare-mkIntStrListOption.nix
+checkConfigOutput '^"listOf"$' options.strListOption.type.name ./declare-mkIntStrListOption.nix
+STRICT_EVAL=1 checkConfigOutput '^\["x","y"\]$' options.strListOptionWithExample.example ./declare-mkIntStrListOption.nix
+
 # submoduleWith
 
 ## specialArgs should work
@@ -865,6 +881,12 @@ checkConfigError 'A definition for option .attrListInt.badValue.a. is not of typ
 checkConfigError 'A definition for option .attrList.badListElem. is not of type .attribute list of string.. Each list element must be a single-key attribute set, but got 2 keys' config.attrListStrict.badListElem ./declare-attrList.nix
 checkConfigError 'A definition for option .attrList.badString. is not of type .attribute list of string.. TypeError: Definition values:' config.attrListStrict.badString ./declare-attrList.nix
 checkConfigError 'A definition for option .attrList.badListString. is not of type .attribute list of string.. Each list element must be an attribute set, but got string' config.attrListStrict.badListString ./declare-attrList.nix
+
+# mk*Option helpers
+checkConfigOutput '^42$' config.intOpt ./mk-derived-options.nix
+checkConfigOutput '^"hello"$' config.strOpt ./mk-derived-options.nix
+checkConfigOutput '^"a,b"$' config.strListOptResult ./mk-derived-options.nix
+checkConfigOutput '^"bar"$' options.strOptWithExample.example ./mk-derived-options.nix
 
 # attrListWith valueMeta.definitions: file propagation
 checkConfigError 'the-defs-file\.nix' config.argv ./attrList-valueMeta-definitions-file-diagnostic-forwarding.nix

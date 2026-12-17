@@ -526,6 +526,9 @@ let
       inherit (self.options)
         isOption
         mkEnableOption
+        mkIntOption
+        mkStrOption
+        mkStrListOption
         mkSinkUndeclaredOptions
         mergeDefaultOption
         mergeOneOption
