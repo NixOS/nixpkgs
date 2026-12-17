@@ -21,43 +21,10 @@ buildGoModule (finalAttrs: {
     hash = "sha256-32/OOLeD8y/Qc42OSbwhD/Et1t7vWJzUJ3Y77YEezpk=";
   };
 
-  qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-    pname = "${finalAttrs.pname}-web";
-    inherit (finalAttrs) src version;
-
-    nativeBuildInputs = [
-      nodejs
-      pnpmConfigHook
-      pnpm_11
-    ];
-
-    sourceRoot = "${finalAttrs.src.name}/web";
-
-    pnpmDeps = fetchPnpmDeps {
-      inherit (finalAttrs')
-        pname
-        version
-        src
-        sourceRoot
-        ;
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
-      hash = "sha256-8cJSVX/9PISOxoPgWChzj8vm/NSzbBsTZEc7t//Ue7g=";
-    };
-
-    postBuild = ''
-      pnpm run build
-    '';
-
-    installPhase = ''
-      cp -r dist $out
-    '';
-  });
-
   vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
 
   preBuild = ''
-    cp -rT ${finalAttrs.qui-web} web/dist
+    cp -rT ${finalAttrs.passthru.web} web/dist
   '';
 
   excludedPackages = [
@@ -94,13 +61,40 @@ buildGoModule (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   passthru = {
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--subpackage"
-        "qui-web"
-      ];
-    };
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=web" ]; };
     tests.testService = nixosTests.qui;
+    web = stdenvNoCC.mkDerivation (finalAttrs': {
+      pname = "${finalAttrs.pname}-web";
+      inherit (finalAttrs) src version;
+
+      nativeBuildInputs = [
+        nodejs
+        pnpmConfigHook
+        pnpm_11
+      ];
+
+      sourceRoot = "${finalAttrs'.src.name}/web";
+
+      pnpmDeps = fetchPnpmDeps {
+        inherit (finalAttrs')
+          pname
+          version
+          src
+          sourceRoot
+          ;
+        pnpm = pnpm_11;
+        fetcherVersion = 4;
+        hash = "sha256-8cJSVX/9PISOxoPgWChzj8vm/NSzbBsTZEc7t//Ue7g=";
+      };
+
+      postBuild = ''
+        pnpm run build
+      '';
+
+      installPhase = ''
+        cp -r dist "$out"
+      '';
+    });
   };
 
   meta = {
