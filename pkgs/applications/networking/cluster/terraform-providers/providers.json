@@ -786,13 +786,13 @@
     "vendorHash": "sha256-mnKXYT0GfIS+ODzBCS9l4rLF1ugadesmpgdOgj74nLg="
   },
   "jianyuan_sentry": {
-    "hash": "sha256-GXa3sJ0Fyof0E0VJODbClo1la2yooAw7nt4vgTZgThk=",
+    "hash": "sha256-O0MCG3sMO71ifpPtboteaWds0mk9pLGFcdL6SH0SRS8=",
     "homepage": "https://registry.terraform.io/providers/jianyuan/sentry",
     "owner": "jianyuan",
     "repo": "terraform-provider-sentry",
-    "rev": "v0.18.0",
+    "rev": "v0.19.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-8mFZ6ZPfCo6JAtE9V41SkTrsg+g0JBEYXWAkFfW1rD0="
+    "vendorHash": "sha256-voPyYu2GHHp0MmuK4VnxnuohM5t/sGUkcKva8p3BaoI="
   },
   "jkossis_garage": {
     "hash": "sha256-j9rf8ynqPl0JTv/K5ouVBitH41lIRnDiMvulx7OarZE=",
