@@ -28400,6 +28400,13 @@
     github = "soispha";
     githubId = 132207423;
   };
+  SolidEva = {
+    name = "Eva Emmerich";
+    email = "eva@evaemmerich.com";
+    matrix = "@ev4:ev4.me";
+    github = "SolidEva";
+    githubId = 12972568;
+  };
   Soliprem = {
     email = "me@soliprem.eu";
     matrix = "@soliprem:soliprem.eu";
