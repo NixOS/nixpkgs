@@ -11,16 +11,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "cargo-typify";
-  version = "0.10.2";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "oxidecomputer";
     repo = "typify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9acXyFXlTktL1BfrpqKvtw3DbwFjCh62HdniWff+ssU=";
+    hash = "sha256-ABdxRXJ5y3LMIS8cBn1vmVBLF0apR2y029fqp6C5+aI=";
   };
 
-  cargoHash = "sha256-fIF3bbw7TOUAroTzhA/3qH4hfgiiPdW9Mk1Bucm/M3o=";
+  cargoHash = "sha256-HORZQ8ye/Svd1tduBYm/xTBC6Jtf1vMetFEv4rU1lwM=";
 
   nativeBuildInputs = [
     rustfmt

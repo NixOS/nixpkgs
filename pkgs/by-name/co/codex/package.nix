@@ -23,7 +23,6 @@
   },
   linkFarm,
   lld,
-  nix-update-script,
   oniguruma,
   pkg-config,
   openssl,
@@ -35,7 +34,6 @@
   writeText,
   zstd,
   installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-  _experimental-update-script-combinators,
 }:
 let
   supportsVoice =
@@ -273,17 +271,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  passthru.updateScript = _experimental-update-script-combinators.sequence [
-    ./update-build-commit.sh
-    (nix-update-script {
-      extraArgs = [
-        "--use-github-releases"
-        "--version-regex"
-        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
-      ];
-    })
-    ./update-librusty.sh
-  ];
+  passthru.updateScript = ./update.sh;
 
   passthru.tests = {
     app-server-daemon = callPackage ./test-app-server-daemon.nix { codex = finalAttrs.finalPackage; };

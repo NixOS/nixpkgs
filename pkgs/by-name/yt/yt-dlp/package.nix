@@ -122,7 +122,7 @@ python3Packages.buildPythonApplication rec {
       "--prefix"
       "PATH"
       ":"
-      ''"${lib.makeBinPath packagesToBinPath}"''
+      (lib.makeBinPath packagesToBinPath)
     ];
 
   checkPhase = ''
