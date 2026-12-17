@@ -5,14 +5,14 @@
   patches ? [ ],
 }:
 let
-  version = "5.0.2";
+  version = "5.0.3";
 in
 applyPatches {
   src = fetchFromGitHub {
     owner = "mastodon";
     repo = "mastodon";
     rev = "v${version}";
-    hash = "sha256-md7bClysSB+LuKPGi3l0s4iJD/DDIj5oMythYhe9yrg=";
+    hash = "sha256-pysyf5TfauvLAzdmnD3TH3XusTTCk4tcAqbnEbA1MaY=";
     passthru = {
       inherit version;
       yarnHash = "sha256-XQWdnjW5aU5o6t083akD23TK/wmCJd3poSv+We4DuUI=";
