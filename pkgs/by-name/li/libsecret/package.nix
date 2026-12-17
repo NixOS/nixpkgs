@@ -30,6 +30,7 @@
   tpm2-tss,
   tpm2-abrmd,
   libsecret,
+  testers,
 }:
 
 assert abrmdSupport -> withTpm2Tss;
@@ -123,6 +124,8 @@ stdenv.mkDerivation (finalAttrs: {
     gjs
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
     (lib.mesonBool "introspection" withIntrospection)
     (lib.mesonBool "gtk_doc" withIntrospection)
@@ -131,6 +134,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "crypto" "gnutls")
     # interactive test environment relies on dbus-run-session
     (lib.mesonEnable "test_setup" finalAttrs.finalPackage.doCheck)
+  ]
+  ++ lib.optionals abrmdSupport [
+    # Add dependencies on TCTI modules required for user‐space TPM resource
+    # manager support so that they can be loaded at run time through dlopen().
+    "-Dc_link_args=-Wl,--push-state,--no-as-needed -ltss2-tcti-tabrmd -ltss2-tcti-device -Wl,--pop-state"
   ];
 
   doCheck = stdenv.hostPlatform.isLinux && withIntrospection;
@@ -143,12 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace meson.build --replace-fail \
       "exe_wrapper: dbus_run_session," \
       "exe_wrapper: [dbus_run_session, '--config-file=${dbus}/share/dbus-1/session.conf'${lib.optionalString withTpm2Tss ", '${lib.getExe tpm-emu}'"}],"
-  '';
-
-  preConfigure = lib.optionalString abrmdSupport ''
-    # Add dependencies on TCTI modules required for user‐space TPM resource
-    # manager support so that they can be loaded at run time through dlopen().
-    mesonFlagsArray+=("-Dc_link_args=-Wl,--push-state,--no-as-needed -ltss2-tcti-tabrmd -ltss2-tcti-device -Wl,--pop-state")
   '';
 
   preCheck = ''
@@ -209,8 +211,12 @@ stdenv.mkDerivation (finalAttrs: {
         withTpm2Tss = true;
         abrmdSupport = true;
       };
+
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library for storing and retrieving passwords and other secrets";
@@ -223,5 +229,9 @@ stdenv.mkDerivation (finalAttrs: {
       else
         glib.meta.platforms;
     inherit (glib.meta) maintainers teams;
+    pkgConfigModules = [
+      "libsecret-1"
+      "libsecret-unstable"
+    ];
   };
 })
