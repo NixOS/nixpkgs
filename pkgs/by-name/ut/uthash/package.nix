@@ -12,9 +12,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "troydhanson";
     repo = "uthash";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-pEuBQVQSszuL7dIPZYSAyrr3tf6BTc/NWMBoFESCYkw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-pEuBQVQSszuL7dIPZYSAyrr3tf6BTc/NWMBoFESCYkw=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
   nativeCheckInputs = [ perl ];

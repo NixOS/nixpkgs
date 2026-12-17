@@ -57,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "X-systemd-skip=true" "X-systemd-skip=false"
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
     homepage = "http://freedesktop.org/wiki/Software/xdg-user-dirs";
     description = "Tool to help manage well known user directories like the desktop folder and the music folder";

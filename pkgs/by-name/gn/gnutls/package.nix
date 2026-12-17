@@ -11,6 +11,7 @@
   libidn2,
   libiconv,
   texinfo,
+  withDane ? false,
   unbound,
   dns-root-data,
   gettext,
@@ -23,6 +24,8 @@
   libunistring,
   withP11-kit ? !stdenv.hostPlatform.isStatic,
   p11-kit,
+  withLeancrypto ? true,
+  leancrypto,
   # certificate compression - only zlib now, more possible: zstd, brotli
 
   # for passthru.tests
@@ -118,12 +121,16 @@ stdenv.mkDerivation (finalAttrs: {
       "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
       "--with-default-trust-store-pkcs11=pkcs11:"
     ]
+    ++ lib.optionals withDane [
+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
+    ]
     ++ [
       "--disable-dependency-tracking"
       "--enable-fast-install"
-      "--with-unbound-root-key-file=${dns-root-data}/root.key"
       (lib.withFeature withP11-kit "p11-kit")
+      (lib.withFeature withLeancrypto "leancrypto")
       (lib.enableFeature cxxBindings "cxx")
+      (lib.enableFeature withDane "libdane")
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       "--enable-ktls"
@@ -153,12 +160,13 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     gmp
     libunistring
-    unbound
     gettext
     libiconv
   ]
   ++ lib.optional withP11-kit p11-kit
-  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers;
+  ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
+  ++ lib.optional withLeancrypto leancrypto
+  ++ lib.optionals withDane [ unbound ];
 
   nativeBuildInputs = [
     perl
@@ -172,6 +180,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   propagatedBuildInputs = [ nettle ];
+
+  # We use static linking, as it leads to smaller runtime closure in a simple way.
+  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
+  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
+  disallowedReferences = lib.optional withLeancrypto leancrypto;
 
   strictDeps = true;
 

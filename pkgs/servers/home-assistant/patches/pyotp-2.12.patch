@@ -1,0 +1,86 @@
+diff --git a/homeassistant/auth/mfa_modules/notify.py b/homeassistant/auth/mfa_modules/notify.py
+index e608f46f11fd87..4fe42068e2fe85 100644
+--- a/homeassistant/auth/mfa_modules/notify.py
++++ b/homeassistant/auth/mfa_modules/notify.py
+@@ -24,7 +24,7 @@
+     SetupFlow,
+ )
+ 
+-REQUIREMENTS = ["pyotp==2.10.0"]
++REQUIREMENTS = ["pyotp==2.12.5"]
+ 
+ CONF_MESSAGE = "message"
+ 
+@@ -78,7 +78,7 @@ def _verify_otp(secret: str, otp: str, count: int) -> bool:
+     """Verify one time password."""
+     import pyotp  # noqa: PLC0415
+ 
+-    return bool(pyotp.HOTP(secret).verify(otp, count))
++    return bool(pyotp.HOTP(secret).verify(otp, counter=count))
+ 
+ 
+ @attr.s(slots=True)
+diff --git a/homeassistant/auth/mfa_modules/totp.py b/homeassistant/auth/mfa_modules/totp.py
+index e9335868e0abe1..c2b29243a70782 100644
+--- a/homeassistant/auth/mfa_modules/totp.py
++++ b/homeassistant/auth/mfa_modules/totp.py
+@@ -18,7 +18,7 @@
+     SetupFlow,
+ )
+ 
+-REQUIREMENTS = ["pyotp==2.10.0", "PyQRCode==1.2.1"]
++REQUIREMENTS = ["pyotp==2.12.5", "PyQRCode==1.2.1"]
+ 
+ CONFIG_SCHEMA = MULTI_FACTOR_AUTH_MODULE_SCHEMA.extend({}, extra=probatio.PREVENT_EXTRA)
+ 
+diff --git a/homeassistant/components/otp/config_flow.py b/homeassistant/components/otp/config_flow.py
+index 37d895c6df2cb2..328c825ef9761f 100644
+--- a/homeassistant/components/otp/config_flow.py
++++ b/homeassistant/components/otp/config_flow.py
+@@ -1,6 +1,7 @@
+ """Config flow for One-Time Password (OTP) integration."""
+ 
+ import binascii
++from functools import partial
+ import logging
+ from re import sub
+ from typing import Any, override
+@@ -105,9 +106,11 @@ async def async_step_confirm(
+             errors["base"] = "invalid_code"
+ 
+         provisioning_uri = await self.hass.async_add_executor_job(
+-            pyotp.TOTP(self.user_input[CONF_TOKEN]).provisioning_uri,
+-            self.user_input[CONF_NAME],
+-            "Home Assistant",
++            partial(
++                pyotp.TOTP(self.user_input[CONF_TOKEN]).provisioning_uri,
++                self.user_input[CONF_NAME],
++                issuer_name="Home Assistant",
++            )
+         )
+         data_schema = STEP_CONFIRM_DATA_SCHEMA.extend(
+             {
+diff --git a/homeassistant/components/otp/manifest.json b/homeassistant/components/otp/manifest.json
+index d8e953bfe19b44..5484a96207ae1f 100644
+--- a/homeassistant/components/otp/manifest.json
++++ b/homeassistant/components/otp/manifest.json
+@@ -9,5 +9,5 @@
+   "iot_class": "local_polling",
+   "loggers": ["pyotp"],
+   "quality_scale": "internal",
+-  "requirements": ["pyotp==2.10.0"]
++  "requirements": ["pyotp==2.12.5"]
+ }
+diff --git a/requirements_all.txt b/requirements_all.txt
+index 1ef86c3a5d8718..b5c34d05d4eaff 100644
+--- a/requirements_all.txt
++++ b/requirements_all.txt
+@@ -2594,7 +2594,7 @@ pyotgw==2.3.0
+ # homeassistant.auth.mfa_modules.notify
+ # homeassistant.auth.mfa_modules.totp
+ # homeassistant.components.otp
+-pyotp==2.10.0
++pyotp==2.12.5
+ 
+ # homeassistant.components.overkiz
+ pyoverkiz[nexity]==2.3.4

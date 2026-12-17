@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   symlinkJoin,
 
   # nativeBuildInputs
@@ -57,6 +58,17 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-CCJrx8DguVCKGHBkAb7Q0B4jm7IBBNB5puFGKcrOtAk=";
   };
+
+  patches = [
+    # https://github.com/meta-pytorch/torchcodec/pull/1889
+    (fetchpatch {
+      name = "fix-tests-for-ffmpeg-9.1.patch";
+      url = "https://github.com/meta-pytorch/torchcodec/commit/b9e7bfe769a3ff6f55a86194de5f491c7ae67b66.patch";
+      hash = "sha256-uyt5mYY6K+op8QAKL+RQlzi32DOjhQNAqA7sJmvnjsQ=";
+    })
+    # relax test requirements even more
+    ./relax-tests.patch
+  ];
 
   postPatch = ''
     substituteInPlace \

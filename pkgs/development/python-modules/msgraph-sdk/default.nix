@@ -26,6 +26,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-/J93qyIdGcYssIxi986FusUzUFHW+9kHrCzGKWfSaAM=";
   };
 
+  # https://github.com/microsoftgraph/msgraph-sdk-python/pull/1589
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'flit_core >=3.2,<4' flit_core
+  '';
+
   build-system = [ flit-core ];
 
   dependencies = [

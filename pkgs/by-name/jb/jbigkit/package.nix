@@ -90,6 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
   # Testing deletes all files on each test, causes test failures.
   enableParallelChecking = false;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
     description = "Software implementation of the JBIG1 data compression standard";
     homepage = "http://www.cl.cam.ac.uk/~mgk25/jbigkit/";

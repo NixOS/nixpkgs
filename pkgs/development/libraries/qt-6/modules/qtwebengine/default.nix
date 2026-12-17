@@ -11,7 +11,6 @@
   flex,
   gperf,
   ninja,
-  pkg-config,
   python3,
   which,
   nodejs,
@@ -75,10 +74,10 @@
 qtModule {
   pname = "qtwebengine";
 
-  version = "6.140.0";
+  version = "6.140.1";
   src = fetchzip {
-    url = "mirror://qt/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz";
-    hash = "sha256-t8n34Ica4VIfe026Ubk4hvdJvIPMWrm6eKMITd6evJs=";
+    url = "mirror://qt/official_releases/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz";
+    hash = "sha256-Fq79n/59ivHGvndFvqah3ULZ+V7DPU8hAUHkbSgkPjo=";
   };
 
   nativeBuildInputs = [
@@ -87,7 +86,6 @@ qtModule {
     flex
     gperf
     ninja
-    pkg-config
     (python3.withPackages (ps: with ps; [ html5lib ]))
     which
     gn
@@ -164,6 +162,8 @@ qtModule {
     "-DQT_FEATURE_pdf_xfa_tiff=ON"
     "-DQT_FEATURE_webengine_system_libevent=ON"
     "-DQT_FEATURE_webengine_system_ffmpeg=ON"
+    # force bypass the libavformat check, we apply the patch to our ffmpeg
+    "-DTEST_libavformat=ON"
     # android only. https://bugreports.qt.io/browse/QTBUG-100293
     # "-DQT_FEATURE_webengine_native_spellchecker=ON"
     "-DQT_FEATURE_webengine_kerberos=ON"

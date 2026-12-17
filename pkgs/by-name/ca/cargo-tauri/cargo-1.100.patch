@@ -1,0 +1,13 @@
+diff --git a/crates/tauri-cli/tests/init.rs b/crates/tauri-cli/tests/init.rs
+index 6022d1a56..8234a6eb6 100644
+--- a/crates/tauri-cli/tests/init.rs
++++ b/crates/tauri-cli/tests/init.rs
+@@ -13,7 +13,7 @@ fn init_non_interactive_works() {
+   // Determine the path to the cargo-tauri binary.
+   // The test binary is in target/debug/deps/, so we navigate up to target/debug/
+   let current_exe = std::env::current_exe().unwrap();
+-  let target_debug = current_exe.parent().unwrap().parent().unwrap();
++  let target_debug = current_exe.parent().unwrap().parent().unwrap().parent().unwrap().parent().unwrap().parent().unwrap();
+   let cargo_tauri = if cfg!(windows) {
+     target_debug.join("cargo-tauri.exe")
+   } else {

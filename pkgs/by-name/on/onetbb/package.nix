@@ -7,6 +7,7 @@ args@{
   ninja,
   pkg-config,
   ctestCheckHook,
+  testers,
 }:
 let
   # The behavior of OneTBB does not change if it is built with hwloc with support for CUDA.
@@ -60,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     hwloc
   ];
 
+  strictDeps = true;
+
   doCheck = !stdenv.hostPlatform.isStatic;
 
   dontUseNinjaCheck = true;
@@ -102,6 +105,17 @@ stdenv.mkDerivation (finalAttrs: {
     HWLOC_SYNTHETIC = "node:1 core:1 pu:1";
   };
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     description = "oneAPI Threading Building Blocks";
     homepage = "https://uxlfoundation.github.io/oneTBB/";
@@ -122,5 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
       thoughtpolice
       AAAAAASomeThingsFailToEvaluate
     ];
+    pkgConfigModules = [ "tbb" ];
+    cmakeConfigModules = [ "TBB" ];
   };
 })
