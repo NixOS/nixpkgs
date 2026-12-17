@@ -20,7 +20,15 @@ buildNpmPackage (finalAttrs: {
   '';
   makeCacheWritable = true;
   npmDepsHash = "sha256-/nFa2ohkfBrze5spT1OFYlgjJN5XJSDOufTGMlCe5aQ=";
+  # Keep the npm entry point discoverable via realpath for consumers of the
+  # adjacent parser API. The CLI already has a patched Node shebang.
+  postInstall = ''
+    ln -sfn ../lib/node_modules/@jocmp/mercury-parser/cli.js "$out/bin/mercury-parser"
+  '';
   doInstallCheck = true;
+  postInstallCheck = ''
+    test -f "$(dirname "$(realpath "$out/bin/mercury-parser")")/dist/mercury.js"
+  '';
   nativeInstallCheckInputs = [ versionCheckHook ];
   meta = {
     description = "Extract article content and metadata from web pages";
