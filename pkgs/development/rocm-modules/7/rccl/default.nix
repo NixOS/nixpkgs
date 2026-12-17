@@ -172,15 +172,18 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail \
         "cmake_minimum_required(VERSION 2.8.2)" \
         "cmake_minimum_required(VERSION 3.10)"
+  ''
+  # HOST_OS_ID is read from /etc/os-release, which doesn't exist in the sandbox
+  + lib.optionalString buildTests ''
+    substituteInPlace test/CMakeLists.txt \
+      --replace-fail \
+        '${"\${HOST_OS_ID}"}' \
+        '"ubuntu"'
   '';
 
   postInstall =
-    lib.optionalString useAsan ''
-      patchelf \
-        --add-needed ${clr}/llvm/lib/linux/libclang_rt.asan-${stdenv.hostPlatform.parsed.cpu.name}.so \
-        $out/lib/librccl.so
-    ''
-    + lib.optionalString buildTests ''
+    # -shared-libsan already links the ASan runtime, autoPatchelfHook adds compiler-rt to the RPATH
+    lib.optionalString buildTests ''
       mkdir -p $test/bin
       mv $out/bin/* $test/bin
       rmdir $out/bin
