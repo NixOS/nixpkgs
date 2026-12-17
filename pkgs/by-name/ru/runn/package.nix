@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "runn";
-  version = "1.11.1";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "k1LoW";
     repo = "runn";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UKqjPNZmljzWlM6/vgXcUAhe9ggd46WprwvBhYpagj0=";
+    hash = "sha256-Jnf/Z+Fdu8G2z+IqkiL9Jgsat6q2h1mBbqoZvMxy6ww=";
   };
 
-  vendorHash = "sha256-yrrn3/NcH35L9u56XWbGRKaHCQv8hIFhoULAZKFzR6w=";
+  vendorHash = "sha256-yO/2obKNkzNck23H5wcawcDORtlVoM77NJ+QVvA3xO8=";
 
   subPackages = [ "cmd/runn" ];
 
