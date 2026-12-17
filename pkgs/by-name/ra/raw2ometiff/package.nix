@@ -46,6 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = licenses.gpl2;
     platforms = platforms.all;
     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ technics3 ];
   };
 })
