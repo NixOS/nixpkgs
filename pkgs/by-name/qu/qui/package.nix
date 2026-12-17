@@ -85,8 +85,8 @@ buildGoModule (finalAttrs: {
           sourceRoot
           ;
         pnpm = pnpm_11;
-        fetcherVersion = 4;
-        hash = "sha256-8cJSVX/9PISOxoPgWChzj8vm/NSzbBsTZEc7t//Ue7g=";
+        fetcherVersion = 5;
+        hash = "sha256-O7r/cDmKxP5IiWmGk4vcFwXzPykwOFXpfDoACa/T0kE=";
       };
 
       installPhase = ''
