@@ -25934,6 +25934,11 @@
     githubId = 31457698;
     name = "Nathanael Robbins";
   };
+  robert-mcdowell = {
+    name = "robert-mcdowell";
+    github = "ROBERT-MCDOWELL";
+    githubId = 2649072;
+  };
   roberth = {
     email = "nixpkgs@roberthensing.nl";
     matrix = "@roberthensing:matrix.org";
