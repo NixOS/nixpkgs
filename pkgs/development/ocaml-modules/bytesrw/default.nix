@@ -71,6 +71,8 @@ buildTopkgPackage rec {
     ]
   }";
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Composable, memory efficient, byte stream readers and writers compatible with effect-based concurrency";
     longDescription = ''
