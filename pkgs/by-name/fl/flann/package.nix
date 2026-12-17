@@ -104,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+  # Tests share writable HDF5 datasets and a saved index file.
+  enableParallelChecking = false;
 
   # 'tests' target builds test, 'test' target runs them
   postBuild = lib.optionalString finalAttrs.finalPackage.doCheck ''
