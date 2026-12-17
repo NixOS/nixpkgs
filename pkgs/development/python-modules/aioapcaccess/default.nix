@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "aioapcaccess";
-  version = "1.0.0";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yuxincs";
     repo = "aioapcaccess";
     tag = "v${version}";
-    hash = "sha256-gCi0vo4w3jr4w5neQS9v821rdfE+SqnUkrOrEQUET7E=";
+    hash = "sha256-RsoqRwKwekptal9BSYbwBoNTeDrqANNRBYiqRgu+HUs=";
   };
 
   build-system = [
