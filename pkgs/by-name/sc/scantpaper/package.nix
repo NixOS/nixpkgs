@@ -64,7 +64,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       ocrmypdf
       pycairo
       pygobject3
-      sane
+      python-sane
       tesserocr
       python-iso639
     ])
