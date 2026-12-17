@@ -10,13 +10,13 @@
 buildHomeAssistantComponent rec {
   owner = "droans";
   domain = "mass_queue";
-  version = "0.11.0";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "mass_queue";
     tag = version;
-    hash = "sha256-PpE5hZTGTkgqB8SYjTN0vIKtPUoqbYX5UskwnXbJz44=";
+    hash = "sha256-wnNbtYMtRysVCyCeyqugjwZYwAzI8QHMSBw5hGuRZJU=";
   };
 
   dependencies = [
