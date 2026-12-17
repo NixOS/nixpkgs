@@ -10,11 +10,17 @@
 let
   # copied from flake.nix
   # tests require extra setup with nix
-  custom = runCommand "custom" { } ''
-    mkdir -p $out/bin
-    touch $out/bin/{'foo$','foo"`'}
-    chmod +x $out/bin/{'foo$','foo"`'}
-  '';
+  custom =
+    runCommand "patsh-custom-check-input"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+      }
+      ''
+        mkdir -p $out/bin
+        touch $out/bin/{'foo$','foo"`'}
+        chmod +x $out/bin/{'foo$','foo"`'}
+      '';
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -24,8 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "nix-community";
     repo = "patsh";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-d2Br4RAlKO7Bpse8sFbIDCIYd2fYvby0ar9oIbQS2jc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-d2Br4RAlKO7Bpse8sFbIDCIYd2fYvby0ar9oIbQS2jc=";
   };
 
   cargoHash = "sha256-wJDWJFutOvAVou4IpAunrHnUgYmodDliqrmPUai8pVo=";
@@ -41,6 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --subst-var-by custom ${custom}
     done
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line tool for patching shell scripts inspired by resholve";
