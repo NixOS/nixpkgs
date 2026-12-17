@@ -20,6 +20,7 @@
   versionCheckHook,
   skippy-native-runtime,
   rocmPackages,
+  vulkan-tools,
   nixosTests,
   runCommand,
 
@@ -79,8 +80,11 @@ let
   };
 
   # Programs mesh-llm runs to detect GPUs: rocm-smi reports the AMD GPUs and their VRAM.
+  # Without vulkaninfo, Skippy until Mesh-LLM/skippy#461 rejects a Vulkan runtime.
   # nvidia-smi comes with the NVIDIA driver instead.
-  runtimePrograms = lib.optionals (runtime.backend == "rocm") [ rocmPackages.rocm-smi ];
+  runtimePrograms =
+    lib.optionals (runtime.backend == "rocm") [ rocmPackages.rocm-smi ]
+    ++ lib.optionals (runtime.backend == "vulkan") [ vulkan-tools ];
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mesh-llm";
