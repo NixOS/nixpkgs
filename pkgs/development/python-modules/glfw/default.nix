@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "glfw";
-  version = "2.10.0";
+  version = "2.11.1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "FlorianRhiem";
     repo = "pyGLFW";
     tag = "v${version}";
-    hash = "sha256-jZdM/rvPseQUsRv8+P3To2VCrQUiDHqr6XuXEBW0otM=";
+    hash = "sha256-/4vH4vTQg47REJJvWW3K3RodeNZ2dUKAzIXA1kKf8PM=";
   };
 
   # Patch path to GLFW shared object
