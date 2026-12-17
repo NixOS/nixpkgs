@@ -2,6 +2,7 @@
   lib,
   stdenv,
   bashNonInteractive,
+  callPackage,
   fetchurl,
   boost,
   fastjet,
@@ -71,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = lib.optionalString stdenv.hostPlatform.isElf ''
     patchelf --add-rpath "$out/lib" "$out/lib/libpythia8.so"
   '';
+
+  passthru.tests = callPackage ./tests.nix { pythia = finalAttrs.finalPackage; };
 
   meta = {
     description = "Program for the generation of high-energy physics events";
