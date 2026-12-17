@@ -113,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru = {
+    withPlugins = callPackage ./with-plugins.nix { };
     gui = callPackage ./gui.nix { };
   };
 
