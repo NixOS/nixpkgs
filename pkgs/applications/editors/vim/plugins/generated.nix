@@ -26502,12 +26502,12 @@ final: prev: {
 
   zk-nvim = buildVimPlugin {
     pname = "zk-nvim";
-    version = "0.5.4";
+    version = "0.5.5";
     src = fetchFromGitHub {
       owner = "zk-org";
       repo = "zk-nvim";
-      tag = "v0.5.4";
-      hash = "sha256-UBYkpYssmXVDCRUoMdtwH6GXQPbyGcEUv4FcciBGNkw=";
+      tag = "v0.5.5";
+      hash = "sha256-B3vvLrXgxc4zR7rnpaNmNaOuy6HsU0Z++0y5YhtvpLA=";
     };
     meta.homepage = "https://github.com/zk-org/zk-nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
