@@ -9,14 +9,16 @@
   versionCheckHook,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "trurl";
   version = "0.16.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "curl";
     repo = "trurl";
-    rev = "trurl-${version}";
+    tag = "trurl-${finalAttrs.version}";
     hash = "sha256-JzxSxHM72GaHTlTWCv1iEGNWA9F3hSd/L26vNYm1A9c=";
   };
 
@@ -60,7 +62,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Command line tool for URL parsing and manipulation";
     homepage = "https://curl.se/trurl";
-    changelog = "https://github.com/curl/trurl/releases/tag/trurl-${version}";
+    changelog = "https://github.com/curl/trurl/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.curl;
     maintainers = with lib.maintainers; [
       christoph-heiss
@@ -69,4 +71,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.all;
     mainProgram = "trurl";
   };
-}
+})
