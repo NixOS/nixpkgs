@@ -6,7 +6,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "sane";
+  pname = "python-sane";
   version = "2.9.1";
   format = "setuptools";
 
