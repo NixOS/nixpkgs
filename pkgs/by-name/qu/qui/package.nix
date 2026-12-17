@@ -6,6 +6,7 @@
   nix-update-script,
   nixosTests,
   nodejs,
+  pnpmBuildHook,
   pnpmConfigHook,
   pnpm_11,
   stdenvNoCC,
@@ -69,6 +70,7 @@ buildGoModule (finalAttrs: {
 
       nativeBuildInputs = [
         nodejs
+        pnpmBuildHook
         pnpmConfigHook
         pnpm_11
       ];
@@ -87,12 +89,10 @@ buildGoModule (finalAttrs: {
         hash = "sha256-8cJSVX/9PISOxoPgWChzj8vm/NSzbBsTZEc7t//Ue7g=";
       };
 
-      postBuild = ''
-        pnpm run build
-      '';
-
       installPhase = ''
+        runHook preInstall
         cp -r dist "$out"
+        runHook postInstall
       '';
     });
   };
