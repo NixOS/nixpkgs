@@ -37,21 +37,21 @@ clangStdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "aseprite";
-  version = "1.3.18.6";
+  version = "1.3.18.7";
 
   src = fetchFromGitHub {
     owner = "aseprite";
     repo = "aseprite";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-oeTO93T/BQcM0PkrFVMw+kLDG6w3uT2798Kzgua4gsE=";
+    hash = "sha256-fT+PJcESc4ODeGtbeVclrCkmDqnTzsUFZtCysZa+dP0=";
   };
 
   asepriteStrings = fetchFromGitHub {
     owner = "aseprite";
     repo = "strings";
-    rev = "c6a218e3629ab5c0924682425091be6dec87f489";
-    hash = "sha256-JAKKxkWXJGchPYyr504vQs7QqF4c2Q7RYqFJ/AhOw9A=";
+    rev = "0a3cef0b825be6b4e18dff331386380181b1d743";
+    hash = "sha256-vPZ3ZryfDO+jWsMskzkR06tAiztx2CUdh7DiHZk1xXw=";
   };
 
   # Translation files are copied without overwriting existing ones to preserve
