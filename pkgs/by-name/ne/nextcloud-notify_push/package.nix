@@ -6,6 +6,7 @@
   pkg-config,
   aws-lc,
   sqlite,
+  cacert,
   fetchNextcloudApp,
 }:
 
@@ -16,16 +17,16 @@ rustPlatform.buildRustPackage rec {
   # in nixpkgs!
   # For that, check the `<dependencies>` section of `appinfo/info.xml`
   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
-  version = "1.4.2";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "nextcloud";
     repo = "notify_push";
     tag = "v${version}";
-    hash = "sha256-xkPcE01gtzbE95XimBWjvV500+rnAeb5we+iRce00o8=";
+    hash = "sha256-Cso6iCwwkH0lvQyFB56MnNE98Tke+xwvcKkiLE/bOdk=";
   };
 
-  cargoHash = "sha256-2tJ1rIw+NoVo9sh8qOtPszD55Gg8vjuX0jI2z9bunxo=";
+  cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 
   nativeBuildInputs = [
     pkg-config
@@ -36,11 +37,18 @@ rustPlatform.buildRustPackage rec {
     sqlite
   ];
 
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  buildNoDefaultFeatures = true;
+  buildFeatures = [ "systemd" ];
+
   passthru = rec {
     app = fetchNextcloudApp {
       appName = "notify_push";
       appVersion = version;
-      hash = "sha256-S9LWLeLeOBTjmSl7wkQ+0SejynMOVAl2qVnAtaicw4A=";
+      hash = "sha256-AgjgVXi7g838C8Ho5QBDRcE74njRZNGHPe5/LNdbLrg=";
       license = "agpl3Plus";
       homepage = "https://github.com/nextcloud/notify_push";
       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
@@ -53,7 +61,7 @@ rustPlatform.buildRustPackage rec {
 
       buildAndTestSubdir = "test_client";
 
-      cargoHash = "sha256-2tJ1rIw+NoVo9sh8qOtPszD55Gg8vjuX0jI2z9bunxo=";
+      cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 
       meta = meta // {
         mainProgram = "test_client";

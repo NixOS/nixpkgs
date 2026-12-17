@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vpxtool";
-  version = "0.40.4";
+  version = "0.40.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "francisdb";
     repo = "vpxtool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J2Z3qDJTG9ot+/O6neHGbw9dAU2eWogl9zOy552NH+A=";
+    hash = "sha256-tuCavl+Nd8tqE4PnsCKnkvyd/HDXm0dSC8u7fypYyBM=";
   };
 
-  cargoHash = "sha256-VEQYafjlC6P2k6ewoMu7Ypo6FTktoUbk9v6lZiFnpNQ=";
+  cargoHash = "sha256-DK/ZPK2CNM4WTlkJujQdQt1i6r51xmU5s6JH6lK9br0=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

@@ -1,7 +1,7 @@
 {
-  buildGo127Module,
   cmake,
   fetchFromGitHub,
+  fetchGoModules,
   git,
   go_1_27,
   lib,
@@ -22,13 +22,12 @@ let
     hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
   };
 
-  goModules =
-    (buildGo127Module {
-      pname = "ktailctl-go-wrapper";
-      inherit src version;
-      modRoot = "src/tailscale/wrapper";
-      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
-    }).goModules;
+  goModules = fetchGoModules {
+    pname = "ktailctl-go-wrapper";
+    inherit src version;
+    modRoot = "src/tailscale/wrapper";
+    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+  };
 in
 stdenv.mkDerivation {
   pname = "ktailctl";
