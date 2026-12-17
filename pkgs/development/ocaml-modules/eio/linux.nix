@@ -29,4 +29,6 @@ buildDunePackage {
     logs
     uring
   ];
+
+  __structuredAttrs = true;
 }
