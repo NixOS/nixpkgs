@@ -4,34 +4,38 @@
 
 ## Enable the Nvidia driver
 
-```
-hardware.nvidia = {
-  open = true;
-  package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
-  nvidiaSettings = true;
-};
+```nix
+{
+  hardware.nvidia = {
+    open = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable; # change to match your kernel
+    nvidiaSettings = true;
+  };
 
-# Hack for getting the nvidia driver recognized
-services.xserver = {
-  enable = false;
-  videoDrivers = [ "nvidia" ];
-};
+  # Hack for getting the nvidia driver recognized
+  services.xserver = {
+    enable = false;
+    videoDrivers = [ "nvidia" ];
+  };
 
-nixpkgs.config.allowUnfreePackages = [
-  "nvidia-x11"
-  "nvidia-settings"
-];
+  nixpkgs.config.allowUnfreePackages = [
+    "nvidia-x11"
+    "nvidia-settings"
+  ];
+}
 ```
 
 Also, enable the Nvidia container toolkit:
 
-```
-hardware.nvidia-container-toolkit.enable = true;
-hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
+```nix
+{
+  hardware.nvidia-container-toolkit.enable = true;
+  hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
 
-environment.systemPackages = with pkgs; [
-  nvidia-container-toolkit
-];
+  environment.systemPackages = with pkgs; [
+    nvidia-container-toolkit
+  ];
+}
 ```
 
 Rebuild your NixOS configuration.
@@ -40,7 +44,7 @@ Rebuild your NixOS configuration.
 
 Use the following command to ensure the GPU is accessible:
 
-```
+```bash
 nvidia-smi
 ```
 
@@ -48,7 +52,7 @@ If there is an error in the output, a reboot may be required for the driver to b
 
 Additionally, `lspci -k` can be used to ensure the driver has been assigned to the GPU:
 
-```
+```shellsession
 # lspci -k | grep -i nvidia
 
 01:00.0 VGA compatible controller: NVIDIA Corporation TU106 [GeForce RTX 2060 Rev. A] (rev a1)
@@ -60,7 +64,7 @@ Additionally, `lspci -k` can be used to ensure the driver has been assigned to t
 
 You now need to create a new file in `/var/lib/rancher/k3s/agent/etc/containerd/config.toml.tmpl` with the following:
 
-```
+```toml
 {{ template "base" . }}
 
 [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia]
@@ -84,19 +88,19 @@ metadata:
 
 Restart k3s:
 
-```
+```bash
 systemctl restart k3s.service
 ```
 
 Ensure that the Nvidia runtime is detected by k3s:
 
-```
+```bash
 grep nvidia /var/lib/rancher/k3s/agent/etc/containerd/config.toml
 ```
 
 Apply the DaemonSet in the [generic-cdi-plugin README](https://github.com/OlfillasOdikno/generic-cdi-plugin):
 
-```
+```yaml
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -153,7 +157,7 @@ spec:
 
 Apply the following node label (replace `#CHANGEME` with your node name):
 
-```
+```yaml
 kind: Node
 apiVersion: v1
 metadata:
@@ -164,7 +168,7 @@ metadata:
 
 Now, GPU-enabled pods can be run with this configuration:
 
-```
+```yaml
 spec:
   runtimeClassName: nvidia
   containers:
@@ -179,7 +183,7 @@ spec:
 
 This is a complete pod configuration for reference/testing:
 
-```
+```yaml
 ---
 apiVersion: v1
 kind: Pod
@@ -207,13 +211,13 @@ spec:
 
 Once the pod is running, use the following command to test that the GPU was detected:
 
-```
+```bash
 kubectl exec -n default -it pod/gpu-test -- nvidia-smi
 ```
 
 If successful, the output will look like the following:
 
-```
+```text
 Thu Sep 25 04:17:42 2025
 
 +-----------------------------------------------------------------------------------------+

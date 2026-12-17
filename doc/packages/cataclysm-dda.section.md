@@ -2,14 +2,11 @@
 
 ## How to install Cataclysm DDA {#how-to-install-cataclysm-dda}
 
-To install the latest stable release of Cataclysm DDA to your profile, execute
-`nix-env -f "<nixpkgs>" -iA cataclysm-dda`. For the curses build (build
-without tiles), install `cataclysmDDA.stable.curses`. Note: `cataclysm-dda` is
-an alias to `cataclysmDDA.stable.tiles`.
+To install the latest stable release of Cataclysm DDA to your profile, execute `nix-env -f "<nixpkgs>" -iA cataclysm-dda`.
+For the curses build (build without tiles), install `cataclysmDDA.stable.curses`.
+Note: `cataclysm-dda` is an alias to `cataclysmDDA.stable.tiles`.
 
-If you like access to a development build of your favorite git revision,
-override `cataclysm-dda-git` (or `cataclysmDDA.git.curses` if you like the curses
-build):
+If you like access to a development build of your favorite git revision, override `cataclysm-dda-git` (or `cataclysmDDA.git.curses` if you like the curses build):
 
 ```nix
 cataclysm-dda-git.override {
@@ -25,8 +22,8 @@ The sha256 checksum can be obtained by
 nix-prefetch-url --unpack "https://github.com/CleverRaven/Cataclysm-DDA/archive/${YOUR_FAVORITE_REVISION}.tar.gz"
 ```
 
-The default configuration directory is `~/.cataclysm-dda`. If you prefer
-`$XDG_CONFIG_HOME/cataclysm-dda`, override the derivation:
+The default configuration directory is `~/.cataclysm-dda`.
+If you prefer `$XDG_CONFIG_HOME/cataclysm-dda`, override the derivation:
 
 ```nix
 cataclysm-dda.override { useXdgDir = true; }
@@ -34,8 +31,7 @@ cataclysm-dda.override { useXdgDir = true; }
 
 ## Important note for overriding packages {#important-note-for-overriding-packages}
 
-After applying `overrideAttrs`, you need to fix `passthru.pkgs` and
-`passthru.withMods` attributes either manually or by using `attachPkgs`:
+After applying `overrideAttrs`, you need to fix `passthru.pkgs` and `passthru.withMods` attributes either manually or by using `attachPkgs`:
 
 ```nix
 let
@@ -69,18 +65,15 @@ goodExample2.withMods (_: [ ]) # parallel building enabled
 
 ## Customizing with mods {#customizing-with-mods}
 
-To install Cataclysm DDA with mods of your choice, you can use `withMods`
-attribute:
+To install Cataclysm DDA with mods of your choice, you can use `withMods` attribute:
 
 ```nix
 cataclysm-dda.withMods (mods: with mods; [ tileset.UndeadPeople ])
 ```
 
-All mods, soundpacks, and tilesets available in nixpkgs are found in
-`cataclysmDDA.pkgs`.
+All mods, soundpacks, and tilesets available in nixpkgs are found in `cataclysmDDA.pkgs`.
 
-Here is an example to modify existing mods and/or add more mods not available
-in nixpkgs:
+Here is an example to modify existing mods and/or add more mods not available in nixpkgs:
 
 ```nix
 let

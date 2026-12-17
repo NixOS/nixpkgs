@@ -5,12 +5,15 @@
 The Darwin `stdenv` differs from most other ones in Nixpkgs in a few key ways.
 These differences reflect the default assumptions for building software on that platform.
 In many cases, you can ignore these differences because the software you are packaging is already written with them in mind.
-When you do that, write your derivation as normal. You don’t have to include any Darwin-specific special cases.
-The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn’t and see if it works.
-If it does, you’re done; skip the rest of this.
+When you do that, write your derivation as normal.
+You don't have to include any Darwin-specific special cases.
+The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn't and see if it works.
+If it does, you're done; skip the rest of this.
 
-- Darwin uses Clang by default instead of GCC. Packages that refer to `$CC` or `cc` should just work in most cases.
-  Some packages may hardcode `gcc` or `g++`. You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`.
+- Darwin uses Clang by default instead of GCC.
+  Packages that refer to `$CC` or `cc` should just work in most cases.
+  Some packages may hardcode `gcc` or `g++`.
+  You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`.
   If that does not work, you will have to patch the build scripts yourself to use the correct compiler for Darwin.
 - Darwin uses the system libc++ by default to avoid ODR violations and potential compatibility issues from mixing LLVM libc++ with the system libc++.
   While mixing the two usually worked, the two implementations are not guaranteed to be ABI compatible and are considered distinct by upstream.
@@ -18,16 +21,17 @@ If it does, you’re done; skip the rest of this.
 - Darwin needs an SDK to build software.
   The SDK provides a default set of frameworks and libraries to build software, most of which are specific to Darwin.
   There are multiple versions of the SDK packages in Nixpkgs, but one is included by default in the `stdenv`.
-  Usually, you don’t have to change or pick a different SDK. When in doubt, use the default.
+  Usually, you don't have to change or pick a different SDK.
+  When in doubt, use the default.
 - The SDK used by your build can be found using the `DEVELOPER_DIR` environment variable.
-  There are also versions of this variable available when cross-compiling depending on the SDK’s role.
-  The `SDKROOT` variable is also set with the path to the SDK’s libraries and frameworks.
+  There are also versions of this variable available when cross-compiling depending on the SDK's role.
+  The `SDKROOT` variable is also set with the path to the SDK's libraries and frameworks.
   `SDKROOT` is always a sub-folder of `DEVELOPER_DIR`.
 - Darwin includes a platform-specific tool called `xcrun` to help builds locate binaries they need.
   A version of `xcrun` is part of the `stdenv` on Darwin.
   If your package invokes `xcrun` via an absolute path (such as `/usr/bin/xcrun`), you will need to patch the build scripts to use `xcrun` instead.
 
-To reiterate: you usually don’t have to worry about this stuff.
+To reiterate: you usually don't have to worry about this stuff.
 Start with writing your derivation as if everything is already set up for you (because in most cases it already is).
 If you run into issues or failures, continue reading below for how to deal with the most common issues you may encounter.
 
@@ -50,12 +54,13 @@ To make them available, set the deployment target to 13.3 using `darwinMinVersio
 #### Package fails to build due to missing API availability checks {#sec-darwin-availability-checks}
 
 This is normally a bug in the package or a misconfigured deployment target.
-* If it is using an API from a newer release (e.g., from macOS 26.0 while targeting macOS 14.0), it needs to use an availability check.
+
+- If it is using an API from a newer release (e.g., from macOS 26.0 while targeting macOS 14.0), it needs to use an availability check.
   The code should be patched to use [`__builtin_available`](https://clang.llvm.org/docs/LanguageExtensions.html#objective-c-available).
   Note that while the linked documentation is for Objective-C, it is applicable to C and C++ except that you use `__builtin_available` in place of `@available`.
-* If the package intends to require the newer platform (i.e., it does not support running on older versions with reduced functionality), use `darwinMinVersionHook` to set the deployment target to the required version.
+- If the package intends to require the newer platform (i.e., it does not support running on older versions with reduced functionality), use `darwinMinVersionHook` to set the deployment target to the required version.
   See below for how to use a newer deployment target.
-* If the package actually handles this through some other mechanism (e.g., MoltenVK relies on the running platform’s MSL version), the error can be suppressed.
+- If the package actually handles this through some other mechanism (e.g., MoltenVK relies on the running platform's MSL version), the error can be suppressed.
   To suppress the error, add `-Wno-error=unguarded-availability` to `env.NIX_CFLAGS_COMPILE`.
 
 #### Package requires a non-default SDK or fails to build due to missing frameworks or symbols {#sec-darwin-troubleshooting-using-sdks}
@@ -65,16 +70,18 @@ This can happen when a package requires APIs that are not present in the default
 For example, Metal Performance Shaders were added in macOS 12.
 If the default SDK is 11.3, then a package that requires Metal Performance Shaders will fail to build due to missing frameworks and symbols.
 
-To use a non-default SDK, add it to your derivation’s `buildInputs`.
+To use a non-default SDK, add it to your derivation's `buildInputs`.
 It is not necessary to override the SDK in the `stdenv` nor is it necessary to override the SDK used by your dependencies.
 If your derivation needs a non-default SDK at build time (e.g., for a `depsBuildBuild` compiler), see the cross-compilation documentation for which input you should use.
 
 When determining whether to use a non-default SDK, consider the following:
 
-- Try building your derivation with the default SDK. If it works, you’re done.
-- If the package specifies a specific version, use that. See below for how to map Xcode version to SDK version.
-- If the package’s documentation indicates it supports optional features on newer SDKs, consider using the SDK that enables those features.
-  If you’re not sure, use the default SDK.
+- Try building your derivation with the default SDK.
+  If it works, you're done.
+- If the package specifies a specific version, use that.
+  See below for how to map Xcode version to SDK version.
+- If the package's documentation indicates it supports optional features on newer SDKs, consider using the SDK that enables those features.
+  If you're not sure, use the default SDK.
 
 Note: It is possible to have multiple, different SDK versions in your inputs.
 When that happens, the one with the highest version is always used.
@@ -91,19 +98,22 @@ Free Pascal's macOS configuration fixes `-XR` to its `apple-sdk` input; environm
 Select another SDK with `-XR` or `fpc.override { apple-sdk = pkgs.apple-sdk_27; }`.
 When bypassing the packaged configuration (e.g., with `-n`), supply `-XR` explicitly.
 
-#### What is a “deployment target” (or minimum version)? {#sec-darwin-troubleshooting-using-deployment-targets}
+#### What is a "deployment target" (or minimum version)? {#sec-darwin-troubleshooting-using-deployment-targets}
 
-The “deployment target” refers to the minimum version of macOS that is expected to run an application.
-In most cases, the default is fine, and you don’t have to do anything else.
-If you’re not sure, don’t do anything, and that will probably be fine.
+The "deployment target" refers to the minimum version of macOS that is expected to run an application.
+In most cases, the default is fine, and you don't have to do anything else.
+If you're not sure, don't do anything, and that will probably be fine.
 
 Some packages require setting a non-default deployment target (or minimum version) to gain access to certain APIs.
 You do that using the `darwinMinVersionHook`, which takes the deployment target version as a parameter.
 There are primarily two ways to determine the deployment target.
 
-- The upstream documentation will specify a deployment target or minimum version. Use that.
-- The build will fail because an API requires a certain version. Use that.
-- In all other cases, you probably don’t need to specify a minimum version. The default is usually good enough.
+- The upstream documentation will specify a deployment target or minimum version.
+  Use that.
+- The build will fail because an API requires a certain version.
+  Use that.
+- In all other cases, you probably don't need to specify a minimum version.
+  The default is usually good enough.
 
 ```nix
 stdenv.mkDerivation {
@@ -113,12 +123,12 @@ stdenv.mkDerivation {
 ```
 
 Note: It is possible to have multiple, different instances of `darwinMinVersionHook` in your inputs.
-When that happens, the one with the  highest version is always used.
+When that happens, the one with the highest version is always used.
 
 #### Picking an SDK version {#sec-darwin-troubleshooting-picking-sdk-version}
 
 The following is a list of Xcode versions, the SDK version in Nixpkgs, and the attribute to use to add it.
-Check your package’s documentation (platform support or installation instructions) to find which Xcode or SDK version to use.
+Check your package's documentation (platform support or installation instructions) to find which Xcode or SDK version to use.
 Generally, only the last SDK release for a major version is packaged.
 
 | Xcode version | SDK version | Nixpkgs attribute            |
@@ -128,7 +138,6 @@ Generally, only the last SDK release for a major version is packaged.
 | 26.0          | 26.0        | `apple-sdk_26`               |
 | 27.0+         | 27.0+       | `apple-sdk_27`, etc          |
 
-
 #### Darwin Default SDK versions {#sec-darwin-troubleshooting-darwin-defaults}
 
 The current default version of the SDK and deployment target (minimum supported version) are indicated by the Darwin-specific platform attributes `darwinSdkVersion` and `darwinMinVersion`.
@@ -137,11 +146,11 @@ If you need to parameterize over a specific version, create a function that take
 
 On macOS, the `darwinMinVersion` is 14.0, and the `darwinSdkVersion` is 14.4.
 
-
 #### `xcrun` cannot find a binary {#sec-darwin-troubleshooting-xcrun}
 
-`xcrun` searches `PATH` and the SDK’s toolchain for binaries to run.
-If it cannot find a required binary, it will fail. When that happens, add the package for that binary to your derivation’s `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
+`xcrun` searches `PATH` and the SDK's toolchain for binaries to run.
+If it cannot find a required binary, it will fail.
+When that happens, add the package for that binary to your derivation's `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
 
 ```nix
 stdenv.mkDerivation {
@@ -159,7 +168,7 @@ stdenv.mkDerivation {
 
 The xcbuild package provides an `xcodebuild` command for packages that really depend on Xcode.
 This replacement is not 100% compatible and may run into some issues, but it is able to build many packages.
-To use `xcodebuild`, add `xcbuildHook` to your package’s `nativeBuildInputs`.
+To use `xcodebuild`, add `xcbuildHook` to your package's `nativeBuildInputs`.
 It will provide a `buildPhase` for your derivation.
 You can use `xcbuildFlags` to specify flags to `xcodebuild` such as the required schema.
 If a schema has spaces in its name, you must set `__structuredAttrs` to `true`.
@@ -207,13 +216,14 @@ Until then, they are unfortunately not available in Nixpkgs.
 #### How to use libiconv on Darwin {#sec-darwin-troubleshooting-libiconv}
 
 The libiconv package is included in the SDK by default along with libresolv and libsbuf.
-You do not need to do anything to use these packages. They are available automatically.
+You do not need to do anything to use these packages.
+They are available automatically.
 If your derivation needs the `iconv` binary, add the `libiconv` package to your `nativeBuildInputs` (or `nativeCheckInputs` for tests).
 
 #### Library install name issues {#sec-darwin-troubleshooting-install-name}
 
 Libraries on Darwin are usually linked with absolute paths.
-This is determined by something called an “install name”, which is resolved at link time.
+This is determined by something called an "install name", which is resolved at link time.
 Sometimes packages will not set this correctly, causing binaries linking to it not to find their libraries at runtime.
 This can be fixed by adding extra linker flags or by using `install_name_tool` to set it in `fixupPhase`.
 
@@ -245,8 +255,8 @@ This can usually be solved by running the tests after the `installPhase` or by u
 
 ##### Setting the install name using `fixDarwinDylibNames` hook {#sec-darwin-troubleshooting-install-name-fixDarwinDylibNames}
 
-If your package has numerous dylibs needing fixed, while it is preferable to fix the issue in the package’s build, you can update them all by adding the `fixDarwinDylibNames` hook to your `nativeBuildInputs`.
-This hook will scan your package’s outputs for dylibs and correct their install names.
+If your package has numerous dylibs needing fixed, while it is preferable to fix the issue in the package's build, you can update them all by adding the `fixDarwinDylibNames` hook to your `nativeBuildInputs`.
+This hook will scan your package's outputs for dylibs and correct their install names.
 Note that if any binaries in your outputs linked those dylibs, you may need to use `install_name_tool` to replace references to them with the correct paths.
 
 #### Propagating an SDK (advanced, compilers-only) {#sec-darwin-troubleshooting-propagating-sdks}
@@ -255,20 +265,20 @@ The SDK is a package, and it can be propagated.
 `darwinMinVersionHook` with a version specified can also be propagated.
 However, most packages should *not* do this.
 The exception is compilers.
-When you propagate an SDK, it becomes part of your derivation’s public API, and changing the SDK or removing it can be a breaking change.
+When you propagate an SDK, it becomes part of your derivation's public API, and changing the SDK or removing it can be a breaking change.
 That is why propagating it is only recommended for compilers.
 
 When authoring a compiler derivation, propagate the SDK only for the ways you expect users to use your compiler.
 Depending on your expected use cases, you may have to do one or all of these.
 
 - Put it in `depsTargetTargetPropagated` when your compiler is expected to be added to `nativeBuildInputs`.
-  That will ensure the SDK is effectively part of the target derivation’s `buildInputs`.
-- If your compiler uses a hook, put it in the hook’s `depsTargetTargetPropagated` instead.
+  That will ensure the SDK is effectively part of the target derivation's `buildInputs`.
+- If your compiler uses a hook, put it in the hook's `depsTargetTargetPropagated` instead.
   The effect should be the same as the above.
-- If your package uses the builder pattern, update your builder to add the SDK to the derivation’s `buildInputs`.
+- If your package uses the builder pattern, update your builder to add the SDK to the derivation's `buildInputs`.
 
-If you’re not sure whether to propagate an SDK, don’t.
-If your package is a compiler or language, and you’re not sure, ask @NixOS/darwin-maintainers for help deciding.
+If you're not sure whether to propagate an SDK, don't.
+If your package is a compiler or language, and you're not sure, ask @NixOS/darwin-maintainers for help deciding.
 
 ### Dealing with `darwin.apple_sdk.frameworks` {#sec-darwin-legacy-frameworks}
 

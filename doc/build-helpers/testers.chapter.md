@@ -96,13 +96,16 @@ testers.lycheeLinkCheck { site = nix.doc + "/share/doc/nix/manual"; }
 
 ### Return value {#tester-lycheeLinkCheck-return}
 
-This tester produces a package that does not produce useful outputs, but only succeeds if the hyperlinks in your site are correct. The build log will list the broken links.
+This tester produces a package that does not produce useful outputs, but only succeeds if the hyperlinks in your site are correct.
+The build log will list the broken links.
 
 It has two modes:
 
-- Build the returned derivation; its build process will check that internal hyperlinks are correct. This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
+- Build the returned derivation; its build process will check that internal hyperlinks are correct.
+This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
 
-- Invoke the `.online` attribute with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). This runs outside the sandbox, and checks that both internal and external hyperlinks are correct.
+- Invoke the `.online` attribute with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)).
+  This runs outside the sandbox, and checks that both internal and external hyperlinks are correct.
   Example:
 
   ```shell
@@ -281,7 +284,9 @@ The build will fail if `shfmt` reformats anything.
 
 Checks that the output from running a command contains the specified version string in it as a whole word.
 
-NOTE: This is a check you add to `passthru.tests` which is mainly run by OfBorg, but not in Hydra. If you want a version check failure to block the build altogether, then [`versionCheckHook`](#versioncheckhook) is the tool you're looking for (and recommended for quick builds). The motivation for adding either of these checks would be:
+NOTE: This is a check you add to `passthru.tests` which is mainly run by OfBorg, but not in Hydra.
+If you want a version check failure to block the build altogether, then [`versionCheckHook`](#versioncheckhook) is the tool you're looking for (and recommended for quick builds).
+The motivation for adding either of these checks would be:
 
 - Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
 - Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
@@ -327,22 +332,25 @@ A common usage of the `version` attribute is to specify `version = "v${version}"
 
 ## `testBuildFailure` {#tester-testBuildFailure}
 
-Make sure that a build does not succeed. This is useful for testing testers.
+Make sure that a build does not succeed.
+This is useful for testing testers.
 
 This returns a derivation with an override on the builder, with the following effects:
 
- - Fail the build when the original builder succeeds
- - Move `$out` to `$out/result`, if it exists (assuming `out` is the default output)
- - Save the build log to `$out/testBuildFailure.log` (same)
+- Fail the build when the original builder succeeds
+- Move `$out` to `$out/result`, if it exists (assuming `out` is the default output)
+- Save the build log to `$out/testBuildFailure.log` (same)
 
 While `testBuildFailure` is designed to keep changes to the original builder's environment to a minimum, some small changes are inevitable:
 
- - The file `$TMPDIR/testBuildFailure.log` is present. It should not be deleted.
- - `stdout` and `stderr` are a pipe instead of a tty. This could be improved.
- - One or two extra processes are present in the sandbox during the original builder's execution.
- - The derivation and output hashes are different, but not unusual.
- - The derivation includes a dependency on `buildPackages.bash` and `expect-failure.sh`, which is built to include a transitive dependency on `buildPackages.coreutils` and possibly more.
-   These are not added to `PATH` or any other environment variable, so they should be hard to observe.
+- The file `$TMPDIR/testBuildFailure.log` is present.
+  It should not be deleted.
+- `stdout` and `stderr` are a pipe instead of a tty.
+  This could be improved.
+- One or two extra processes are present in the sandbox during the original builder's execution.
+- The derivation and output hashes are different, but not unusual.
+- The derivation includes a dependency on `buildPackages.bash` and `expect-failure.sh`, which is built to include a transitive dependency on `buildPackages.coreutils` and possibly more.
+  These are not added to `PATH` or any other environment variable, so they should be hard to observe.
 
 :::{.example #ex-testBuildFailure-showingenvironmentchanges}
 
@@ -643,10 +651,12 @@ once to get a derivation hash, and again to produce the final fixed output deriv
 `runCommand :: { name, script, stdenv ? stdenvNoCC, hash ? "...", ... } -> Derivation`
 
 This is a wrapper around `pkgs.runCommandWith`, which
+
 - produces a fixed-output derivation, enabling the command(s) to access the network ;
 - salts the derivation's name based on its inputs, ensuring the command is re-run whenever the inputs change.
 
 It accepts the following attributes:
+
 - the derivation's `name` ;
 - the `script` to be executed ;
 - `stdenv`, the environment to use, defaulting to `stdenvNoCC` ;
@@ -709,7 +719,9 @@ pkgs.testers.runNixOSTest (
 
 Run a NixOS VM network test using this evaluation of Nixpkgs.
 
-NOTE: This function is primarily for external use. NixOS itself uses `make-test-python.nix` directly. Packages defined in Nixpkgs [reuse NixOS tests via `nixosTests`, plural](#ssec-nixos-tests-linking).
+NOTE: This function is primarily for external use.
+NixOS itself uses `make-test-python.nix` directly.
+Packages defined in Nixpkgs [reuse NixOS tests via `nixosTests`, plural](#ssec-nixos-tests-linking).
 
 It is mostly equivalent to the function `import ./make-test-python.nix` from the [NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests), except that the current application of Nixpkgs (`pkgs`) will be used, instead of letting NixOS invoke Nixpkgs anew.
 
@@ -717,7 +729,8 @@ If a test machine needs to set NixOS options under `nixpkgs`, it must set only t
 
 ### Parameter {#tester-nixosTest-parameter}
 
-A [NixOS VM test network](https://nixos.org/nixos/manual/index.html#sec-nixos-tests), or path to it. Example:
+A [NixOS VM test network](https://nixos.org/nixos/manual/index.html#sec-nixos-tests), or path to it.
+Example:
 
 ```nix
 {
@@ -750,9 +763,10 @@ A derivation that runs the VM test.
 
 Notable attributes:
 
- * `nodes`: the evaluated NixOS configurations. Useful for debugging and exploring the configuration.
+- `nodes`: the evaluated NixOS configurations.
+  Useful for debugging and exploring the configuration.
 
- * `driverInteractive`: a script that launches an interactive Python session in the context of the `testScript`.
+- `driverInteractive`: a script that launches an interactive Python session in the context of the `testScript`.
 
 ## `modularServiceCompliance` {#tester-modularServiceCompliance}
 
@@ -771,19 +785,24 @@ An attribute set of derivations which perform the tests during their build.
 : `{ services } -> { config; checkDrv; }`.
   Function to evaluate the given services in the integration's full context.
   This function is called for evaluation checks on configurations that will not be run.
-  - Input `services` is an attrset of modular service configurations. These should be used verbatim.
+  - Input `services` is an attrset of modular service configurations.
+    These should be used verbatim.
   - Output attribute `config` is the resulting evaluated services attrset (e.g., the value of the `system.services` option in NixOS).
     This attribute must be available even if `checkDrv` would fail.
   - Output attribute `checkDrv` is a representative derivation whose existence and buildability prove the eval is sound (e.g., `system.build.toplevel` in NixOS, but could perhaps be more specific in the case of another process manager integration).
-  - The generic tester only reads `config` and `checkDrv`. An integration may return additional attributes for its own integration-specific eval checks. Such extra attributes are optional.
+  - The generic tester only reads `config` and `checkDrv`.
+    An integration may return additional attributes for its own integration-specific eval checks.
+    Such extra attributes are optional.
 
 `mkTest` (function)
 
 : `{ name, services, testExe } -> derivation`.
+
   - Input `name` is a test name, suitable for use as a derivation name.
   - Input `services` is an attrset of modular service configurations, matching the structure of the integration's services option.
   - Input `testExe` is a store path to an executable that verifies the services.
-  - Output: a derivation that runs the service manager with the provided configuration inputs and then calls `testExe` after starting the services. That executable must have access to `sharedDir`.
+  - Output: a derivation that runs the service manager with the provided configuration inputs and then calls `testExe` after starting the services.
+    That executable must have access to `sharedDir`.
 
 `sharedDir` (string)
 

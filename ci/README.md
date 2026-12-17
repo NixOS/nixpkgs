@@ -29,6 +29,7 @@ Following [RFC 172], the merge bot was originally implemented as a [python webap
 ### Using the merge bot
 
 To merge a PR, maintainers can simply comment:
+
 ```gfm
 @NixOS/nixpkgs-merge-bot merge
 ```
@@ -107,7 +108,6 @@ Some branches also have a version component, which is either `unstable` or `YY.M
 `ci/github-script/supportedBranches.ts` is a script imported by CI to classify the base and head branches of a Pull Request.
 This classification will then be used to skip certain jobs.
 This script can also be run locally to print basic test cases.
-
 
 [@NixOS/nixpkgs-maintainers]: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers
 [@NixOS/nixpkgs-committers]: https://github.com/orgs/NixOS/teams/nixpkgs-committers

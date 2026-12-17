@@ -13,8 +13,8 @@ and system settings.
 
 To generate a hardware report, run the following command as root on the target machine:
 
-```console
-$ sudo nix-shell -p nixos-facter --run 'nixos-facter -o facter.json'
+```bash
+sudo nix-shell -p nixos-facter --run 'nixos-facter -o facter.json'
 ```
 
 This scans your system and produces a JSON report containing:
@@ -65,14 +65,16 @@ To understand what changes NixOS Facter makes to your system closure, use the bu
 Shows packages added and removed by enabling facter.
 
 With flakes:
-```console
-$ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nvd
+
+```bash
+nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nvd
 ```
 
 Without flakes:
-```console
-$ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nvd -I nixos-config=./configuration.nix
-$ ./result/bin/facter-nvd-diff
+
+```bash
+nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nvd -I nixos-config=./configuration.nix
+./result/bin/facter-nvd-diff
 ```
 
 ### nix-diff {#module-hardware-facter-debugging-nix-diff}
@@ -80,14 +82,16 @@ $ ./result/bin/facter-nvd-diff
 Shows detailed derivation differences.
 
 With flakes:
-```console
-$ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nix-diff
+
+```bash
+nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nix-diff
 ```
 
 Without flakes:
-```console
-$ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nix-diff -I nixos-config=./configuration.nix
-$ ./result/bin/facter-nix-diff
+
+```bash
+nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nix-diff -I nixos-config=./configuration.nix
+./result/bin/facter-nix-diff
 ```
 
 ## Options {#module-hardware-facter-options}

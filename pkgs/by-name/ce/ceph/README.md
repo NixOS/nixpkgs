@@ -72,4 +72,3 @@ However the *cephadm* MGR module is enabled by default, and it is not been patch
 Similarly *diskprediction_local* will attempt to load Numpy/SciPy, leading to PyO3 errors.
 These errors are not fatal, however they do render the modules unusable.
 You can disable the modules using `ceph mgr module disable` to silence the errors.
-

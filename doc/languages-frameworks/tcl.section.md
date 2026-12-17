@@ -5,10 +5,8 @@
 Tcl interpreters are available under the `tcl` and `tcl-X_Y` attributes, where `X_Y` is the Tcl version.
 
 Tcl libraries are available in the `tcl8Packages` and `tcl9Packages` attribute sets.
-They are only guaranteed to work with the corresponding Tcl version,
-but will probably also work if just the major version is the same (eg. 9.0 and 9.1) thanks to the [stubs mechanism](https://wiki.tcl-lang.org/page/Stubs).
-If the Tcl version isn't important, use `tclPackages` instead,
-which defaults to the version of the top-level `tcl`.
+They are only guaranteed to work with the corresponding Tcl version, but will probably also work if just the major version is the same (eg. 9.0 and 9.1) thanks to the [stubs mechanism](https://wiki.tcl-lang.org/page/Stubs).
+If the Tcl version isn't important, use `tclPackages` instead, which defaults to the version of the top-level `tcl`.
 
 ## Packaging guide {#sec-language-tcl-packaging}
 
@@ -21,8 +19,13 @@ If you are using `mkTclDerivation`, `--enable-stubs` will be automatically added
 
 Here is a simple package example to be called with `tclPackages.callPackage`.
 
-```
-{ lib, fetchzip, mkTclDerivation, openssl }:
+```nix
+{
+  lib,
+  fetchzip,
+  mkTclDerivation,
+  openssl,
+}:
 
 mkTclDerivation (finalAttrs: {
   pname = "tcltls";
@@ -58,10 +61,8 @@ In case a package is used as both a library and an application (for example `exp
 
 ### Using tclRequiresCheck {#using-tclrequirescheck}
 
-Although unit tests are highly preferred to validate correctness of a package, not
-all packages have test suites that can be run easily, and some have none at all.
-To help ensure the package still works, [`tclRequiresCheck`](#using-tclrequirescheck) can attempt to `package require`
-the listed modules.
+Although unit tests are highly preferred to validate correctness of a package, not all packages have test suites that can be run easily, and some have none at all.
+To help ensure the package still works, [`tclRequiresCheck`](#using-tclrequirescheck) can attempt to `package require` the listed modules.
 
 ```nix
 {
@@ -85,5 +86,4 @@ roughly translates to:
 
 However, this is done in its own phase, and not dependent on whether [`doCheck = true;`](#var-stdenv-doCheck).
 
-This can also be useful in verifying that the package doesn't assume commonly
-present packages (e.g. `tcllib`).
+This can also be useful in verifying that the package doesn't assume commonly present packages (e.g. `tcllib`).

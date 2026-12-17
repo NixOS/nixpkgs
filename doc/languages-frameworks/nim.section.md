@@ -6,6 +6,7 @@ Nim programs are built using a lockfile and either `buildNimPackage` or `buildNi
 ## buildNimPackage {#buildNimPackage}
 
 The following example shows a Nim program that depends only on Nim libraries:
+
 ```nix
 {
   lib,
@@ -36,22 +37,24 @@ The `buildNimPackage` function takes an attrset of parameters that are passed on
 
 The following parameters are specific to `buildNimPackage`:
 
-* `lockFile`: JSON formatted lockfile.
-* `nimbleFile`: Specify the Nimble file location of the package being built
-  rather than discover the file at build-time.
-* `nimRelease ? true`: Build the package in *release* mode.
-* `nimDefines ? []`: A list of Nim defines. Key-value tuples are not supported.
-* `nimFlags ? []`: A list of command line arguments to pass to the Nim compiler.
+- `lockFile`: JSON formatted lockfile.
+- `nimbleFile`: Specify the Nimble file location of the package being built rather than discover the file at build-time.
+- `nimRelease ? true`: Build the package in *release* mode.
+- `nimDefines ? []`: A list of Nim defines.
+  Key-value tuples are not supported.
+- `nimFlags ? []`: A list of command line arguments to pass to the Nim compiler.
   Use this to specify defines with arguments in the form of `-d:${name}=${value}`.
-* `nimDoc` ? false`: Build and install HTML documentation.
+- `nimDoc` ? false`: Build and install HTML documentation.
 
 ### Lockfiles {#nim-lockfiles}
+
 Nim lockfiles are created with the `nim_lk` utility.
 Run `nim_lk` with the source directory as an argument and it will print a lockfile to stdout.
+
 ```sh
-$ cd nixpkgs
-$ nix build -f . ttop.src
-$ nix run -f . nim_lk ./result | jq --sort-keys > pkgs/by-name/tt/ttop/lock.json
+cd nixpkgs
+nix build -f . ttop.src
+nix run -f . nim_lk ./result | jq --sort-keys > pkgs/by-name/tt/ttop/lock.json
 ```
 
 ## buildNimSbom {#buildNimSbom}
@@ -61,6 +64,7 @@ An alternative to `buildNimPackage` is `buildNimSbom` which builds packages from
 
 In the following minimal example only the source code checkout and a `buildInput` are specified.
 The SBOM file provides metadata such as `pname` and `version` as well as the sources to Nim dependencies.
+
 ```nix
 # pkgs/by-name/ni/nim_lk/package.nix
 {
@@ -88,7 +92,9 @@ See the [nim_lk documentation](https://git.sr.ht/~ehmry/nim_lk#nimble-to-cyclone
 
 ## Overriding Nim packages {#nim-overrides}
 
-The `buildNimPackage` and `buildNimSbom` functions generate flags and additional build dependencies from the `lockFile` parameter passed to `buildNimPackage`. Using [`overrideAttrs`](#sec-pkg-overrideAttrs) on the final package will apply after this has already been generated, so this can't be used to override the `lockFile` in a package built with `buildNimPackage`. To be able to override parameters before flags and build dependencies are generated from the `lockFile`, use `overrideNimAttrs` instead with the same syntax as `overrideAttrs`:
+The `buildNimPackage` and `buildNimSbom` functions generate flags and additional build dependencies from the `lockFile` parameter passed to `buildNimPackage`.
+Using [`overrideAttrs`](#sec-pkg-overrideAttrs) on the final package will apply after this has already been generated, so this can't be used to override the `lockFile` in a package built with `buildNimPackage`.
+To be able to override parameters before flags and build dependencies are generated from the `lockFile`, use `overrideNimAttrs` instead with the same syntax as `overrideAttrs`:
 
 ```nix
 pkgs.nitter.overrideNimAttrs {
@@ -107,6 +113,7 @@ The `buildNimPackage` function matches the libraries specified by `lockFile` to 
 The default overrides are maintained as the top-level `nimOverrides` attrset at `pkgs/top-level/nim-overrides.nix`.
 
 For example, to propagate a dependency on SDL2 for lockfiles that select the Nim `sdl2` library, an overlay is added to the set in the `nim-overrides.nix` file:
+
 ```nix
 {
   lib,
@@ -131,7 +138,9 @@ For example, to propagate a dependency on SDL2 for lockfiles that select the Nim
 ```
 
 The annotations in the `nim-overrides.nix` set are functions that take two arguments and return a new attrset to be overlaid on the package being built.
-- lockAttrs: the attrset for this library from within a lockfile. This can be used to implement library version constraints, such as marking libraries as broken or insecure.
+
+- lockAttrs: the attrset for this library from within a lockfile.
+  This can be used to implement library version constraints, such as marking libraries as broken or insecure.
 - prevAttrs: the attrset produced by initial arguments to `buildNimPackage` and any preceding lockfile overlays.
 
 ### Overriding an Nim library override {#nim-lock-overrides-overrides}
@@ -139,6 +148,7 @@ The annotations in the `nim-overrides.nix` set are functions that take two argum
 The `nimOverrides` attrset makes it possible to modify overrides in a few different ways.
 
 Override a package internal to its definition:
+
 ```nix
 {
   lib,
@@ -159,6 +169,7 @@ buildNimPackage' (finalAttrs: {
 ```
 
 Override a package externally:
+
 ```nix
 { pkgs }:
 {

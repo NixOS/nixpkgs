@@ -10,10 +10,12 @@ This document assumes that you already know how to use GitHub and Git.
 If that's not the case, we recommend learning about it [here](https://docs.github.com/en/get-started/quickstart/hello-world).
 
 ## Overview
+
 [overview]: #overview
 
 This file contains general contributing information.
 More specific information about individual parts of Nixpkgs can be found here:
+
 - [`doc`](./doc/README.md): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
 - [`lib`](./lib/README.md): Sources and documentation of the [library functions](https://nixos.org/manual/nixpkgs/stable/#chap-functions)
 - [`maintainers`](./maintainers/README.md): Nixpkgs maintainer and team listings, maintainer scripts
@@ -23,6 +25,7 @@ More specific information about individual parts of Nixpkgs can be found here:
 # How to's
 
 ## How to create pull requests
+
 [pr-create]: #how-to-create-pull-requests
 
 This section describes how changes can be proposed with a pull request (PR).
@@ -59,6 +62,7 @@ This section describes how changes can be proposed with a pull request (PR).
    - If you're using NixOS, the commit of your NixOS installation, available with `nixos-version --revision`.
 
    You can use this commit instead of `upstream/master` in the above command:
+
    ```bash
    # Here, b9c03fbb is an example commit from nixpkgs-unstable
    git switch --create update-hello b9c03fbb
@@ -79,12 +83,14 @@ This section describes how changes can be proposed with a pull request (PR).
    You can view your commits with `git log`.
 
 5. Push your commits to your fork of Nixpkgs:
-   ```
+
+   ```bash
    git push --set-upstream origin HEAD
    ```
 
    The above command will output a link to directly do the next step:
-   ```
+
+   ```text
    remote: Create a pull request for 'update-hello' on GitHub by visiting:
    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
    ```
@@ -103,14 +109,16 @@ This section describes how changes can be proposed with a pull request (PR).
    See [the ofborg Readme](https://github.com/NixOS/ofborg#readme) for more details.
 
    - To add new commits, repeat steps 3-4 and push the result:
-     ```
+
+     ```bash
      git push
      ```
 
    - To change existing commits, [rewrite the Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
      Useful Git commands for this are `git commit --patch --amend` and `git rebase --interactive`.
      With a rewritten history you need to force-push the commits:
-     ```
+
+     ```bash
      git push --force-with-lease
      ```
 
@@ -131,6 +139,7 @@ This section describes how changes can be proposed with a pull request (PR).
 8. If your PR is merged and [acceptable for releases][release-acceptable], you may [backport][pr-backport] it.
 
 ### Pull request template
+
 [pr-template]: #pull-request-template
 
 The pull request template helps to determine which steps have been taken so far.
@@ -144,11 +153,8 @@ Entries that cannot apply to your change may be left unchecked, or removed if yo
 Neither leaving such an entry unchecked nor removing it is a merge requirement, and [reviewers][pr-review] are asked not to make it one.
 Keep the section headings and the template itself in place, so that summaries stay comparable between pull requests.
 
-You are also welcome to add entries that are specific to your change: an `stdenv`
-change may warrant a note on the compilers and bootstrapping stages exercised,
-a bootloader change on the machines it was actually booted on. Keep such
-entries short and checkable, and explain anything longer in the summary at the
-top.
+You are also welcome to add entries that are specific to your change: an `stdenv` change may warrant a note on the compilers and bootstrapping stages exercised, a bootloader change on the machines it was actually booted on.
+Keep such entries short and checkable, and explain anything longer in the summary at the top.
 
 #### Tested using sandboxing
 
@@ -171,13 +177,13 @@ Please enable sandboxing **before** building the package by adding the following
 #### Built on platform(s)
 
 Many Nix packages are designed to run on multiple platforms.
-As such, it’s important to let the maintainer know which platforms you have tested on.
-It’s not always practical to test all platforms, and it’s not required for a pull request to be merged.
+As such, it's important to let the maintainer know which platforms you have tested on.
+It's not always practical to test all platforms, and it's not required for a pull request to be merged.
 Only check the platforms you tested the build on in this section.
 
 #### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
 
-Packages with automated tests are likely merged quicker, because they don’t require as much manual testing.
+Packages with automated tests are likely merged quicker, because they don't require as much manual testing.
 If there are existing tests for the package, they should be run.
 NixOS tests can only be run on linux.
 For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
@@ -229,14 +235,14 @@ This document details our standards for commit messages, reviews, licensing of c
 Everyone should read and understand these standards before submitting a pull request.
 
 ### Rebasing between branches (i.e. from `master` to `staging`)
+
 [rebase]: #rebasing-between-branches-ie-from-master-to-staging
 
 Sometimes, changes must be rebased between branches.
 One example is, if the number of rebuilds caused is too large for the original target branch.
 
 In the following example, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
-We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
-
+We rebase on the *merge base* between `master` and `staging` to avoid too many local rebuilds.
 
 ```console
 # Rebase your commits onto the common merge base
@@ -260,6 +266,7 @@ git push origin feature --force-with-lease
 ```
 
 ## How to backport pull requests
+
 [pr-backport]: #how-to-backport-pull-requests
 
 Once a PR has been merged, a backport to the corresponding `release-YY.MM` branch can be created.
@@ -281,7 +288,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
 
 > [!Warning]
 > Do not use the `nixos-YY.MM` branch.
-> It points to the latest _tested_ release channel commit.
+> It points to the latest *tested* release channel commit.
 
 - Instead of manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit.
   Use `git cherry-pick -x <commit>` when the reason is obvious, for example for minor version bumps and fixes.
@@ -296,6 +303,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
   The pull request title should include `[YY.MM]` matching the release you're backporting to.
 
 ## How to review pull requests
+
 [pr-review]: #how-to-review-pull-requests
 
 The Nixpkgs project receives a high number of pull requests.
@@ -313,12 +321,14 @@ GitHub provides reactions for quick feedback to pull requests or comments.
 The thumb-down reaction should be used with care and, if possible, accompanied with explanation for the submitter to improve their contribution.
 
 When doing a review:
+
 - Aim to drive the proposal to a timely conclusion.
 - Focus on the proposed changes and keep the scope narrow.
 - Help the contributor prioritise their efforts towards getting their change merged.
 - Leave the [pull request template][pr-template] alone: which entries are ticked, and whether inapplicable ones were removed, is not a merge requirement and not worth review time.
 
 If you find anything related that could be improved but is not immediately required for acceptance, consider:
+
 - Implementing the changes yourself in a follow-up pull request,
 - Tracking your idea in an issue,
 - Offering to review a follow-up pull request,
@@ -342,6 +352,7 @@ If you have enough knowledge and experience in a topic and would like to be a lo
 The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests or git-blaming the code can give some hints.
 
 ## How to merge pull requests yourself
+
 [pr-merge]: #how-to-merge-pull-requests
 
 You can invoke the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge`.
@@ -351,7 +362,8 @@ The bot will verify the following conditions, refusing to merge otherwise:
 - the invoker should be among the package maintainers on the targeted branch;
 - the package should reside in `pkgs/by-name`.
 
-Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged. Ofborg is not required by the checks.
+Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged.
+Ofborg is not required by the checks.
 
 For other pull requests, please see [I opened a PR, how do I get it merged?](#i-opened-a-pr-how-do-i-get-it-merged).
 
@@ -381,19 +393,20 @@ Nixpkgs is tied to the NixOS release process, which is documented in the [NixOS 
 See [this section][branch] to know when to use the release branches.
 
 ## Staging
+
 [staging]: #staging
 
 The staging workflow exists to batch Hydra builds of many packages together.
 It is coordinated in the [Staging room](https://matrix.to/#/#staging:nixos.org) on Matrix.
 
 It works by directing commits that cause [mass rebuilds][mass-rebuild] to a separate `staging` branch that isn't directly built by Hydra.
-Regularly, the `staging` branch is _manually_ merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
+Regularly, the `staging` branch is *manually* merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
 The `staging-next` branch should then only receive changes that fix Hydra builds; **for anything else, ask the [Staging room](https://matrix.to/#/#staging:nixos.org) first**.
 Once it is verified that there are no major regressions, `staging-next` is merged into `master` using [a pull request](https://github.com/NixOS/nixpkgs/issues?q=label%3A%224.workflow%3A+staging%22).
 This is done manually to ensure it's a good use of Hydra's computing resources.
 Since `staging-next` is separate from `staging`, you may merge changes into `staging` at any time.
 
-In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular _automated_ merges from `master` into `staging-next`, and from `staging-next` into `staging`.
+In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular *automated* merges from `master` into `staging-next`, and from `staging-next` into `staging`.
 This is implemented using GitHub workflows [here](.github/workflows/periodic-merge-6h.yml) and [here](.github/workflows/periodic-merge-24h.yml).
 
 > [!Note]
@@ -401,6 +414,7 @@ This is implemented using GitHub workflows [here](.github/workflows/periodic-mer
 > Hydra builds should not be used as a testing platform.
 
 Here is a Git history diagram showing the flow of commits between the three branches:
+
 ```mermaid
 %%{init: {
     'theme': 'base',
@@ -445,7 +459,6 @@ gitGraph
     merge staging-next type:HIGHLIGHT id:"manual (PR)"
 ```
 
-
 Here's an overview of the different branches:
 
 | branch | `master` | `staging-next` | `staging` | [`staging-nixos`][test-driver-rebuild] |
@@ -458,6 +471,7 @@ Here's an overview of the different branches:
 | Manually merged into | - | `master` | `staging-next` | `master` |
 
 The staging workflow is used for all stable branches with corresponding names:
+
 - `master`/`release-YY.MM`
 - `staging`/`staging-YY.MM`
 - `staging-next`/`staging-next-YY.MM`
@@ -475,6 +489,7 @@ Most changes should go to `master`, but sometimes other branches should be used 
 Use the following decision process to figure out the right branch:
 
 Is the change [acceptable for releases][release-acceptable] and do you wish to have the change in the release?
+
 - No: Use the `master` branch, do not backport the pull request.
 - Yes: Can the change be implemented the same way on the `master` and release branches?
   For example, a package's major version might differ between the `master` and release branches, such that separate security patches are required.
@@ -482,22 +497,26 @@ Is the change [acceptable for releases][release-acceptable] and do you wish to h
   - No: Create separate pull requests to the `master` and `release-YY.MM` branches.
 
 If the change causes a [mass rebuild][mass-rebuild], use the `staging` branch instead:
+
 - Mass rebuilds to `master` should go to `staging` instead.
 - Mass rebuilds to `release-YY.MM` should go to `staging-YY.MM` instead.
 
 See [this section][staging] for how such changes propagate between the branches.
 
 ### Changes acceptable for releases
+
 [release-acceptable]: #changes-acceptable-for-releases
 
-Only changes to _supported_ releases may be accepted.
+Only changes to *supported* releases may be accepted.
 The oldest supported release (`YYMM`) can be found using
-```
+
+```bash
 nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
 ```
 
 The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
 Here are some examples of changes that are okay to backport:
+
 - ✔️ New packages, modules and functions
 - ✔️ Security fixes
 - ✔️ Package version updates
@@ -505,10 +524,12 @@ Here are some examples of changes that are okay to backport:
   - ✔️ Minor versions with new functionality, but no breaking changes
 
 In addition, major package version updates with breaking changes are also acceptable for:
+
 - ✔️ Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
 - ✔️ Security critical applications, such as `firefox` and `chromium`
 
 ### Changes causing mass rebuilds
+
 [mass-rebuild]: #changes-causing-mass-rebuilds
 
 Which changes cause mass rebuilds is not formally defined.
@@ -520,6 +541,7 @@ Please note that changes to the Linux kernel are an exception to this rule.
 These PRs go to `staging-nixos`, see [the next section for more context](#changes-rebuilding-all-tests).
 
 ### Changes rebuilding all NixOS tests
+
 [test-driver-rebuild]: #changes-rebuilding-all-nixos-tests
 
 Changes causing a rebuild of all NixOS tests get a special [`10.rebuild-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
@@ -527,8 +549,8 @@ These changes pose a significant impact on the build infrastructure.
 
 Hence, these PRs should target the `staging-nixos` branch, provided one of the following conditions applies:
 
-* The label `10.rebuild-nixos-tests` is set (but there is no mass rebuild per [the previous section][mass-rebuild], in which case use `staging`), or
-* The PR is a change affecting the Linux kernel.
+- The label `10.rebuild-nixos-tests` is set (but there is no mass rebuild per [the previous section][mass-rebuild], in which case use `staging`), or
+- The PR is a change affecting the Linux kernel.
 
 The branch gets merged whenever mainline kernel updates or critical security fixes land on the branch.
 This usually happens on a weekly basis.
@@ -537,6 +559,7 @@ Backports are not handled by such a branch.
 The relevant PRs from this branch must be backported manually.
 
 ## Commit conventions
+
 [commit-conventions]: #commit-conventions
 
 - Create one commit for each logical unit.
@@ -559,6 +582,7 @@ The relevant PRs from this branch must be backported manually.
   - [Commit conventions](./pkgs/README.md#commit-conventions) for changes to `pkgs`.
 
 ### Writing good commit messages
+
 [writing-good-commit-messages]: #writing-good-commit-messages
 
 It's important to include relevant information in the *commit message*, so others can later understand *why* a change was made.
@@ -586,6 +610,7 @@ If a contributor does not want committers to push to their branch, they must unc
 > Committers: Branches created via `gh pr checkout` can't be pushed with `--force-with-lease`, so do a sanity check before pushing.
 
 ## Code conventions
+
 [code-conventions]: #code-conventions
 
 ### Release notes
@@ -605,7 +630,8 @@ For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPack
 CI [enforces](./.github/workflows/lint.yml) all Nix files to be formatted using the [official Nix formatter](https://github.com/NixOS/nixfmt).
 
 You can ensure this locally using either of these commands:
-```
+
+```bash
 nix fmt
 nix develop --command treefmt
 nix-shell --run treefmt
@@ -690,7 +716,7 @@ If you have any problems with formatting, please ping the [formatting team](http
   { tag = "${version}"; }
   ```
 
-- Building lists conditionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
+- Building lists conditionally *should* be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
 
   ```nix
   { buildInputs = lib.optional stdenv.hostPlatform.isDarwin iconv; }
@@ -703,9 +729,9 @@ If you have any problems with formatting, please ping the [formatting team](http
   ```
 
   As an exception, an explicit conditional expression with null can be used when fixing an important bug without triggering a mass rebuild.
-  If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
+  If this is done a follow up pull request *should* be created to change the code to `lib.optional(s)`.
 
-- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
+- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and *not* commented in reviews.
   The purpose of this is:
    - to avoid churn as contributors with different style preferences undo each other's changes,
    - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
@@ -717,6 +743,7 @@ To contribute effectively and efficiently, you need to be aware of how the proce
 This section aims to document the process as we live it in Nixpkgs to set the right expectations and give practical tips on how to work with it.
 
 ## I opened a PR, how do I get it merged?
+
 [i-opened-a-pr-how-do-i-get-it-merged]:#i-opened-a-pr-how-do-i-get-it-merged
 
 In order for your PR to be merged, a committer needs to review and merge it.
@@ -791,7 +818,7 @@ Ask them nicely whether they still intend to review your PR and find yourself an
 
 ### How can I get a committer to look at my PR?
 
-- Improve skimmability: use a simple descriptive PR title outlining _what_ is done and _why_.
+- Improve skimmability: use a simple descriptive PR title outlining *what* is done and *why*.
   Details go in commit messages.
 - Improve discoverability: apply all relevant labels, tick all relevant PR body checkboxes.
 - Wait.
@@ -842,7 +869,7 @@ There are some further pitfalls and realities to be aware of:
 
 Be prepared for it to take a while for the reviewer to get back to you after you respond.
 This is simply the reality of projects at the scale of Nixpkgs.
-As such, make sure to respond to _all_ feedback at once.
+As such, make sure to respond to *all* feedback at once.
 It wastes everyone's time to wait for a couple of days just to have the reviewer need to remind you to address something they asked for.
 
 ### A reviewer requested a bunch of insubstantial changes
@@ -853,7 +880,7 @@ Therefore, you will likely be asked to do something different or adhere to a sta
 
 Sometimes however, they also care a bit too much and may ask you to adhere to a personal preference of theirs.
 It's not always easy to tell whether or not the requested changes must be addressed.
-Sometimes, another reviewer may even have a _conflicting_ opinion on some points.
+Sometimes, another reviewer may even have a *conflicting* opinion on some points.
 
 It is convention to mark review comments that are not required to merge as nitpicks, but this is not always followed.
 As the author, you should still take a look at these, as they will often reveal best practices and unwritten rules.
@@ -932,7 +959,7 @@ Before submission, they must establish a reasonable level of understanding of th
 A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
 
 When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
-This can be achieved by establishing confidence in the correctness of the tooling’s logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
+This can be achieved by establishing confidence in the correctness of the tooling's logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
 As the inner workings of LLM‐based AI tools cannot be sufficiently understood at present, only the latter two options are available when those are used; vibe coding without review is not permitted.
 When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
 
@@ -943,6 +970,7 @@ It is not permitted to submit automated contributions without any manual review 
 Automation without any manual review must not be used as the sole arbiter of whether to merge a change.
 
 ## Use of LLM output in prose
+
 [use-of-llm-output-in-prose]: #use-of-llm-output-in-prose
 
 In general, and subject to the exemptions below, prose in comments, issues, pull request descriptions, and reviews, as well as in commit message bodies (after the first line), must not contain LLM output.
@@ -962,36 +990,36 @@ Pull request summaries and review comments must be disclosed separately to commi
 
 The following situations are fully or partially exempt:
 
-* Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline “auto‐completion” (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
+- Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline "auto‐completion" (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
 
-* Use of standard community automation is exempt, such as `nix-update`, the official Nixpkgs CI bots, the @r-ryantm update bot, other maintainer‐approved bots that run update scripts, and the Nixpkgs security tracker bot.
+- Use of standard community automation is exempt, such as `nix-update`, the official Nixpkgs CI bots, the @r-ryantm update bot, other maintainer‐approved bots that run update scripts, and the Nixpkgs security tracker bot.
 
-* Use of AI tools for research, testing, debugging, or private review (for feedback on code or prose writing) is out of scope, if no substantial amount of their output is included in the resulting contribution.
+- Use of AI tools for research, testing, debugging, or private review (for feedback on code or prose writing) is out of scope, if no substantial amount of their output is included in the resulting contribution.
   However, if these tools had a significant technical influence on your contribution, you are still responsible for it per the Accountability section, and are expected to disclose this where relevant.
 
-* Use of machine translation is exempt from the requirement to understand the translated output, and from the ban in the ["Use of LLM output in prose" section above](#use-of-llm-output-in-prose).
+- Use of machine translation is exempt from the requirement to understand the translated output, and from the ban in the ["Use of LLM output in prose" section above](#use-of-llm-output-in-prose).
   However, the requirements of appropriate confidence in the original text, responsibility, and disclosure still apply, and you are encouraged to additionally include the original untranslated contribution.
 
-* Use of automation in a contribution clearly marked as not being ready for merge (e.g. a draft pull request) is exempt from the requirement for full self‐review, as long as some amount of review has been done and it is expected that the requirements will be met by the time it is marked as ready.
+- Use of automation in a contribution clearly marked as not being ready for merge (e.g. a draft pull request) is exempt from the requirement for full self‐review, as long as some amount of review has been done and it is expected that the requirements will be met by the time it is marked as ready.
   This does not waive any other requirement.
 
-* Use of automated tools to develop upstream software packaged inside Nixpkgs is not in scope.
+- Use of automated tools to develop upstream software packaged inside Nixpkgs is not in scope.
 
-* Any form of automation (including LLMs) may be used to generate the subject (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
+- Any form of automation (including LLMs) may be used to generate the subject (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
   Disclosure of this is not required.
   Whether automation is used or not, adhering to our [commit conventions](#commit-conventions) remains required.
 
-* Contributors may trigger LLM-based automated reviews on their own draft PRs.
+- Contributors may trigger LLM-based automated reviews on their own draft PRs.
   Before marking their PR ready for review, they must summarise, in their own words, all issues raised by automated reviews that they judge to be still outstanding.
   If possible, they must also mark as resolved or hide issues that they consider resolved, irrelevant, or otherwise not worth addressing.
 
 ## Enforcement
 
-If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that’s the case and point them to this policy as appropriate.
-Please assume good faith and remain civil; it’s not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
+If you believe that someone is using automation without appropriate disclosure and review, you can politely ask them if that's the case and point them to this policy as appropriate.
+Please assume good faith and remain civil; it's not always possible to determine, and it is more likely that someone overlooked this policy than deliberately violated it.
 
 If a contribution is clearly in violation of the policy (e.g. the contributor admits it was not followed, or there are AI tool attributions that do not meet our required format), it can be closed or hidden, preferably after informing the contributor of the policy and giving them a chance to address the violations.
-Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against “Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam”.
+Deliberate violations of this policy are considered to break the [Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) clause against "Wasting other people's time with low quality contributions, including but not limited to LLM and bot spam".
 Repeated violations are grounds for further moderation action.
 
 ## Credits

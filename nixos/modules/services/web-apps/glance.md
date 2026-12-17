@@ -2,8 +2,7 @@
 
 Glance is a self-hosted dashboard that puts all your feeds in one place.
 
-Visit [the Glance project page](https://github.com/glanceapp/glance) to learn
-more about it.
+Visit [the Glance project page](https://github.com/glanceapp/glance) to learn more about it.
 
 ## Quickstart {#module-services-glance-quickstart}
 

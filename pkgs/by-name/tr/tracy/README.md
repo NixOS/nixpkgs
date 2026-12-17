@@ -2,36 +2,28 @@
 
 Upstream: [wolfpld/tracy](https://github.com/wolfpld/tracy)
 
-The Tracy profiler guarantees neither forward nor backward compatibility of its
-tracing protocol between releases of the Tracy UI, requiring the UI version to match
-the SDK version of the compiled target. Providing a single version of Tracy suffices
-for in-tree packages, however developers working on out-of-tree projects need a Tracy
-compatible with their build.
+The Tracy profiler guarantees neither forward nor backward compatibility of its tracing protocol between releases of the Tracy UI, requiring the UI version to match the SDK version of the compiled target.
+Providing a single version of Tracy suffices for in-tree packages, however developers working on out-of-tree projects need a Tracy compatible with their build.
 
-To support both scenarios, this provides several versions of Tracy (`tracy_x_xx`)
-with the most recent available "by name" as `tracy`.
+To support both scenarios, this provides several versions of Tracy (`tracy_x_xx`) with the most recent available "by name" as `tracy`.
 
 ## Version Retention Guidelines
 
-Older releases of Tracy are provided as a convenience, not a guarantee. Maintainers
-should balance relevance to nixpkgs, maintenance burden, and user need.
+Older releases of Tracy are provided as a convenience, not a guarantee.
+Maintainers should balance relevance to nixpkgs, maintenance burden, and user need.
 
 - Dependants in nixpkgs use `tracy` rather than a pinned version;
-- No more than three pinned versions of Tracy are maintained, assuming annual release
-  cadence of upstream;
-- Older versions which block or inconvenience an upgrade to nixpkgs as a whole will be
-  dropped;
+- No more than three pinned versions of Tracy are maintained, assuming annual release cadence of upstream;
+- Older versions which block or inconvenience an upgrade to nixpkgs as a whole will be dropped;
 - Exceptions or changes to guidelines are documented here.
 
-As with all packages, maintainers should use their best judgement on what to drop and
-what to retain.
+As with all packages, maintainers should use their best judgement on what to drop and what to retain.
 
 ## Tracy Dependencies
 
 Tracy uses [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) to manage its dependencies.
-CPM normally downloads dependencies during cmake configure, but that is incompatible with a
-nixpkg build. This package uses several [Devendoring Strategies](#devendoring-strategies)
-to provide dependencies to upstream's cmake build environment.
+CPM normally downloads dependencies during cmake configure, but that is incompatible with a nixpkg build.
+This package uses several [Devendoring Strategies](#devendoring-strategies) to provide dependencies to upstream's cmake build environment.
 
 | Strategy                      | When to Use                                          |
 |-------------------------------|------------------------------------------------------|
@@ -87,8 +79,8 @@ The CPM `NAME` matches the cmake package name and the package provides cmake con
 
 ### Mechanism
 
-With `CPM_LOCAL_PACKAGES_ONLY=TRUE`, CPM calls `find_package()` before attempting download. If the
-nixpkgs package is found, CPM uses it.
+With `CPM_LOCAL_PACKAGES_ONLY=TRUE`, CPM calls `find_package()` before attempting download.
+If the nixpkgs package is found, CPM uses it.
 
 ### Implementation
 
@@ -97,12 +89,14 @@ Add the nixpkgs dependency to `extrabuildInputs`.
 ## Strategy: nixpkgs FindPackage
 
 A compatible nixpkgs package exists but either:
+
 - CPM uses a different `NAME` than the cmake package name
 - cmake target names differ from what tracy expects
 
 ### Mechanism
 
-Find modules in `CMAKE_MODULE_PATH` are tried before config files. When `find_package(foo)` is called, cmake finds our `Findfoo.cmake` which can delegate to the real package and create any necessary aliases.
+Find modules in `CMAKE_MODULE_PATH` are tried before config files.
+When `find_package(foo)` is called, cmake finds our `Findfoo.cmake` which can delegate to the real package and create any necessary aliases.
 
 ### Implementation
 
@@ -119,8 +113,7 @@ With a `CPM_<dep>_SOURCE` cmake option set, CPM finds the dependency sources in 
 
 ### Implementation
 
-Add the nixpkgs package `.src` attribute to the `cpmSrcs` list with a `name` attribute matching the
-CPM `NAME`.
+Add the nixpkgs package `.src` attribute to the `cpmSrcs` list with a `name` attribute matching the CPM `NAME`.
 
 ## Strategy: Vendored Source
 
@@ -128,10 +121,8 @@ Package is not available in nixpkgs or is incompatible.
 
 ### Mechanism
 
-Uses the same mechanism as a nixpkg src, except the source is downloaded with a fetcher such as
-`fetchFromGithub`.
+Uses the same mechanism as a nixpkg src, except the source is downloaded with a fetcher such as `fetchFromGithub`.
 
 ### Implementation
 
 Add an appropriate fetcher to the `cpmSrcs` list, ensuring that the name matches what CPM expects (case-sensitive).
-

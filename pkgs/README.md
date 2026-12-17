@@ -29,23 +29,23 @@ However, each new package comes with a cost for the maintainers, Continuous Inte
 
 Before adding a new package, please consider the following questions:
 
-* Is the package ready for general use?
+- Is the package ready for general use?
   We don't want to include projects that are too immature or are going to be abandoned immediately.
   In case of doubt, check with upstream.
-* Does the project have a clear license statement?
+- Does the project have a clear license statement?
   Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution.
   In case of doubt, ask upstream.
-* How realistic is it that it will be used by other people?
+- How realistic is it that it will be used by other people?
   It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
   A good estimate is checking upstream issues and pull requests, or other software repositories.
-    * Library packages should have at least one dependent.
+    - Library packages should have at least one dependent.
       If possible, that dependent should be packaged in the same PR the library is added in, as a sanity check.
       If it is not possible to package the dependent, a minimal test program should be added to `passthru.tests`.
-* Is the software actively maintained upstream?
+- Is the software actively maintained upstream?
   Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
-* Are you willing to maintain the package?
+- Are you willing to maintain the package?
   You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle.
-  * In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
+  - In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
 
 If any of these questions' answer is no, then you should probably not add the package.
 
@@ -57,25 +57,25 @@ If any of these questions' answer is no, then you should probably not add the pa
 Special care has to be taken with security-critical software components.
 Because entries in the Nix store are inert and do nothing by themselves, packages should be considered by their intended use, e.g. when used together with a NixOS module.
 
-* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
-* Any package depending on a known-vulnerable library should be considered carefully.
-* Packages typically used with untrusted data should have a maintained and responsible upstream.
+- Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
+- Any package depending on a known-vulnerable library should be considered carefully.
+- Packages typically used with untrusted data should have a maintained and responsible upstream.
   For example:
-  * Any package which does not follow upstream security policies should be considered vulnerable.
+  - Any package which does not follow upstream security policies should be considered vulnerable.
     In particular, packages that vendor or fork web engines like Blink, Gecko or Webkit need to keep up with the frequent updates of those projects.
-  * Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
+  - Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
     This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
-  * Services which typically work on web traffic are working on untrusted input.
-  * Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
-* Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
-* Encryption libraries should have a maintained and responsible upstream.
-* Security-critical components that are part of larger packages should be unvendored (=use the nixpkgs package as dependency, instead of vendored and pinned sources).
-* A "responsible upstream" includes various aspects, such as:
-  * channels to disclose security concerns
-  * being responsive to security concerns, providing fixes or workarounds
-  * transparent public disclosure of security issues when they are found or fixed
-  * These aspects are sometimes hard to verify, in which case an upstream that is not known to be irresponsible should be considered as responsible.
-* Source-available software should be built from source where possible.
+  - Services which typically work on web traffic are working on untrusted input.
+  - Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
+- Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
+- Encryption libraries should have a maintained and responsible upstream.
+- Security-critical components that are part of larger packages should be unvendored (=use the nixpkgs package as dependency, instead of vendored and pinned sources).
+- A "responsible upstream" includes various aspects, such as:
+  - channels to disclose security concerns
+  - being responsive to security concerns, providing fixes or workarounds
+  - transparent public disclosure of security issues when they are found or fixed
+  - These aspects are sometimes hard to verify, in which case an upstream that is not known to be irresponsible should be considered as responsible.
+- Source-available software should be built from source where possible.
   Binary blobs risk supply chain attacks and vendored outdated libraries.
 
 This section describes a general framework of understanding and exceptions might apply.
@@ -89,30 +89,30 @@ To add a package to Nixpkgs:
 
 1. Checkout the Nixpkgs source tree:
 
-   ```ShellSession
-   $ git clone https://github.com/NixOS/nixpkgs
-   $ cd nixpkgs
+   ```bash
+   git clone https://github.com/NixOS/nixpkgs
+   cd nixpkgs
    ```
 
 2. Create a package directory `pkgs/by-name/so/some-package` where `some-package` is the package name and `so` is the lowercased 2-letter prefix of the package name:
 
-   ```ShellSession
-   $ mkdir -p pkgs/by-name/so/some-package
+   ```bash
+   mkdir -p pkgs/by-name/so/some-package
    ```
 
    For more detailed information, see [here](./by-name/README.md).
 
 3. Create a `package.nix` file in the package directory, containing a Nix expression — a piece of code that describes how to build the package.
-   In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
+   In this case, it should be a *function* that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
 
-   ```ShellSession
-   $ emacs pkgs/by-name/so/some-package/package.nix
-   $ git add pkgs/by-name/so/some-package/package.nix
+   ```bash
+   emacs pkgs/by-name/so/some-package/package.nix
+   git add pkgs/by-name/so/some-package/package.nix
    ```
 
    If the package is written in a language other than C, you should use [the corresponding language framework](https://nixos.org/manual/nixpkgs/stable/#chap-language-support).
 
-   You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done, some of which are also using the [category hierarchy](#category-hierarchy).
+   You can have a look at the existing Nix expressions under `pkgs/` to see how it's done, some of which are also using the [category hierarchy](#category-hierarchy).
    Here are some good ones:
 
    - GNU Hello: [`pkgs/by-name/he/hello/package.nix`](./by-name/he/hello/package.nix).
@@ -136,7 +136,7 @@ To add a package to Nixpkgs:
      A reusable build function for Firefox, Thunderbird and Librewolf.
 
    - JDiskReport, a Java utility: [`pkgs/by-name/jd/jdiskreport/package.nix`](./by-name/jd/jdiskreport/package.nix).
-     Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
+     Nixpkgs doesn't have a decent `stdenv` for Java yet so this is pretty ad-hoc.
 
    - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](top-level/perl-packages.nix) (search for the `XMLSimple` attribute).
      Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
@@ -151,27 +151,27 @@ To add a package to Nixpkgs:
 
      - If this is your first time contributing (welcome!), [add yourself to the maintainers list](../maintainers/README.md#how-to-become-a-maintainer) in a separate commit.
 
-   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
+   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it's still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
 
    - The exact syntax and semantics of the Nix expression language, including the built-in functions, can be found in the [Nix language reference](https://nixos.org/manual/nix/stable/language/).
 
-5. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
+4. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
 
-   ```ShellSession
-   $ nix-build -A some-package
+   ```bash
+   nix-build -A some-package
    ```
 
    where `some-package` should be the package name.
    You may want to add the flag `-K` to keep the temporary build directory in case something fails.
    If the build succeeds, a symlink `./result` to the package in the Nix store is created.
 
-6. If you want to install the package into your profile (optional), do
+5. If you want to install the package into your profile (optional), do
 
-   ```ShellSession
-   $ nix-env -f . -iA libfoo
+   ```bash
+   nix-env -f . -iA libfoo
    ```
 
-7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
+6. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
 
 ## Commit conventions
 
@@ -179,7 +179,7 @@ To add a package to Nixpkgs:
 
 - Format the commit messages in the following way:
 
-  ```
+  ```text
   (pkg-name): (from -> to | init at version | refactor | etc)
 
   (Motivation for change. Link to release notes. Additional information.)
@@ -187,11 +187,15 @@ To add a package to Nixpkgs:
 
   Examples:
 
-  * nginx: init at 2.0.1
-  * qt6Packages.qtdeclarative: fix build
-  * firefox: 54.0.1 -> 55.0
+  - `nginx: init at 2.0.1`
+
+  - `qt6Packages.qtdeclarative: fix build`
+
+  - ```text
+    firefox: 54.0.1 -> 55.0
 
     https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
+    ```
 
 (using "→" instead of "->" is also accepted)
 
@@ -213,7 +217,7 @@ More sophisticated prefixes are also possible:
 When opening a PR with multiple commits, CI creates a single build job for all detected packages.
 If `passthru.tests` attributes are available, these will be built as well.
 
-If the title of the _PR_ begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
+If the title of the *PR* begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
 Other than that, PR titles have meaning only for humans.
 It is recommended to keep the PR title in sync with the commit title, to make it easier to find.
 For PRs with multiple commits, the PR title should be a general summary of these commits.
@@ -222,6 +226,7 @@ For PRs with multiple commits, the PR title should be a general summary of these
 > Marking a PR as a draft does not prevent automatic builds.
 
 ## Category Hierarchy
+
 [categories]: #category-hierarchy
 
 Most top-level packages are organised in a loosely-categorised directory hierarchy in this directory.
@@ -232,37 +237,37 @@ The new `pkgs/by-name` directory ([docs](./by-name/README.md)) should be preferr
 The category hierarchy may still be used for packages that should be imported using an alternate `callPackage`, such as `python3Packages.callPackage` or `libsForQt5.callPackage`.
 
 If that is the case for a new package, here are some rules for picking the right category.
-Many packages fall under several categories; what matters is the _primary_ purpose of a package.
-For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
+Many packages fall under several categories; what matters is the *primary* purpose of a package.
+For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
 
 <details>
 <summary>Categories</summary>
 
-**If it’s used to support _software development_:**
+**If it's used to support *software development*:**
 
-- **If it’s a _library_ used by other packages:**
+- **If it's a *library* used by other packages:**
 
   - `development/libraries` (e.g. `libxml2`)
 
-- **If it’s a _compiler_:**
+- **If it's a *compiler*:**
 
   - `development/compilers` (e.g. `gcc`)
 
-- **If it’s an _interpreter_:**
+- **If it's an *interpreter*:**
 
   - `development/interpreters` (e.g. `guile`)
 
-- **If it’s a (set of) development _tool(s)_:**
+- **If it's a (set of) development *tool(s)*:**
 
-  - **If it’s a _parser generator_ (including lexers):**
+  - **If it's a *parser generator* (including lexers):**
 
     - `development/tools/parsing` (e.g. `bison`, `flex`)
 
-  - **If it’s a _build manager_:**
+  - **If it's a *build manager*:**
 
     - `development/tools/build-managers` (e.g. `gnumake`)
 
-  - **If it’s a _language server_:**
+  - **If it's a *language server*:**
 
     - `development/tools/language-servers` (e.g. `ccls` or `nil`)
 
@@ -274,31 +279,31 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `development/misc`
 
-**If it’s a (set of) _tool(s)_:**
+**If it's a (set of) *tool(s)*:**
 
 (A tool is a relatively small program, especially one intended to be used non-interactively.)
 
-- **If it’s for _networking_:**
+- **If it's for *networking*:**
 
   - `tools/networking` (e.g. `wget`)
 
-- **If it’s for _text processing_:**
+- **If it's for *text processing*:**
 
   - `tools/text` (e.g. `diffutils`)
 
-- **If it’s a _system utility_, i.e., something related or essential to the operation of a system:**
+- **If it's a *system utility*, i.e., something related or essential to the operation of a system:**
 
   - `tools/system` (e.g. `cron`)
 
-- **If it’s an _archiver_ (which may include a compression function):**
+- **If it's an *archiver* (which may include a compression function):**
 
   - `tools/archivers` (e.g. `zip`, `tar`)
 
-- **If it’s a _compression_ program:**
+- **If it's a *compression* program:**
 
   - `tools/compression` (e.g. `gzip`, `bzip2`)
 
-- **If it’s a _security_-related program:**
+- **If it's a _security_-related program:**
 
   - `tools/security` (e.g. `nmap`, `gnupg`)
 
@@ -306,13 +311,13 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `tools/misc`
 
-**If it’s a _shell_:**
+**If it's a *shell*:**
 
 - `shells` (e.g. `bash`)
 
-**If it’s a _server_:**
+**If it's a *server*:**
 
-- **If it’s a web server:**
+- **If it's a web server:**
 
   - `servers/http` (e.g. `apache-httpd`)
 
@@ -320,49 +325,49 @@ For example, the `libxml2` package builds both a library and some tools; but it�
 
   - `servers/misc`
 
-**If it’s a _desktop environment_:**
+**If it's a *desktop environment*:**
 
 - `desktops` (e.g. `kde`, `gnome`, `enlightenment`)
 
-**If it’s a _window manager_:**
+**If it's a *window manager*:**
 
 - `applications/window-managers` (e.g. `awesome`, `stumpwm`)
 
-**If it’s an _application_:**
+**If it's an *application*:**
 
 A (typically large) program with a distinct user interface, primarily used interactively.
 
-- **If it’s a _version management system_:**
+- **If it's a *version management system*:**
 
   - `applications/version-management` (e.g. `subversion`)
 
-- **If it’s a _terminal emulator_:**
+- **If it's a *terminal emulator*:**
 
   - `applications/terminal-emulators` (e.g. `alacritty` or `rxvt`)
 
-- **If it’s a _file manager_:**
+- **If it's a *file manager*:**
 
   - `applications/file-managers` (e.g. `mc` or `ranger` or `pcmanfm`)
 
-- **If it’s for _video playback / editing_:**
+- **If it's for *video playback / editing*:**
 
   - `applications/video` (e.g. `vlc`)
 
-- **If it’s for _graphics viewing / editing_:**
+- **If it's for *graphics viewing / editing*:**
 
   - `applications/graphics` (e.g. `gimp`)
 
-- **If it’s for _networking_:**
+- **If it's for *networking*:**
 
-  - **If it’s a _mailreader_:**
+  - **If it's a *mailreader*:**
 
     - `applications/networking/mailreaders` (e.g. `thunderbird`)
 
-  - **If it’s a _newsreader_:**
+  - **If it's a *newsreader*:**
 
     - `applications/networking/newsreaders` (e.g. `pan`)
 
-  - **If it’s a _web browser_:**
+  - **If it's a *web browser*:**
 
     - `applications/networking/browsers` (e.g. `firefox`)
 
@@ -374,33 +379,33 @@ A (typically large) program with a distinct user interface, primarily used inter
 
   - `applications/misc`
 
-**If it’s _data_ (i.e., does not have a straight-forward executable semantics):**
+**If it's *data* (i.e., does not have a straight-forward executable semantics):**
 
-- **If it’s a _font_:**
+- **If it's a *font*:**
 
   - `data/fonts`
 
-- **If it’s an _icon theme_:**
+- **If it's an *icon theme*:**
 
   - `data/icons`
 
-- **If it’s related to _SGML/XML processing_:**
+- **If it's related to *SGML/XML processing*:**
 
-  - **If it’s an _XML DTD_:**
+  - **If it's an *XML DTD*:**
 
     - `data/sgml+xml/schemas/xml-dtd` (e.g. `docbook`)
 
-  - **If it’s an _XSLT stylesheet_:**
+  - **If it's an *XSLT stylesheet*:**
 
     (Okay, these are executable...)
 
     - `data/sgml+xml/stylesheets/xslt` (e.g. `docbook-xsl`)
 
-- **If it’s a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
+- **If it's a *theme* for a *desktop environment*, a *window manager* or a *display manager*:**
 
   - `data/themes`
 
-**If it’s a _game_:**
+**If it's a *game*:**
 
 - `games`
 
@@ -412,8 +417,8 @@ A (typically large) program with a distinct user interface, primarily used inter
 
 # Conventions
 
-The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_, and _optional_ in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
-Only _emphasized_ words are to be interpreted in this way.
+The key words *must*, *must not*, *required*, *shall*, *shall not*, *should*, *should not*, *recommended*, *may*, and *optional* in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
+Only *emphasized* words are to be interpreted in this way.
 
 ## Package naming
 
@@ -433,49 +438,50 @@ Follow these guidelines:
 
 - For the `pname` attribute:
 
-  - It _should_ be identical to the upstream package name.
+  - It *should* be identical to the upstream package name.
 
-  - It _must not_ contain uppercase letters.
+  - It *must not* contain uppercase letters.
 
     Example: Use `"mplayer"` instead of `"MPlayer"`
 
 - For the package attribute name:
 
-  - It _must_ be a valid identifier in Nix.
+  - It *must* be a valid identifier in Nix.
 
-  - If the `pname` starts with a digit, the attribute name _should_ be prefixed with an underscore.
-    Otherwise the attribute name _should not_ be prefixed with an underscore.
+  - If the `pname` starts with a digit, the attribute name *should* be prefixed with an underscore.
+    Otherwise the attribute name *should not* be prefixed with an underscore.
 
     Example: The corresponding attribute name for `0ad` should be `_0ad`.
 
-  - New attribute names _should_ be the same as the value in `pname`.
+  - New attribute names *should* be the same as the value in `pname`.
 
-    Hyphenated names _should not_ be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
+    Hyphenated names *should not* be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
     This was done historically, but is not necessary any more.
     [The Nix language allows dashes in identifiers since 2012](https://github.com/NixOS/nix/commit/95c74eae269b2b9e4bc514581b5caa1d80b54acc).
 
-  - If there are multiple versions of a package, this _should_ be reflected in the attribute names in `all-packages.nix`.
+  - If there are multiple versions of a package, this *should* be reflected in the attribute names in `all-packages.nix`.
 
     Example: `json-c_0_9` and `json-c_0_11`
 
-    If there is an obvious “default” version, make an extra attribute.
+    If there is an obvious "default" version, make an extra attribute.
 
     Example: `json-c = json-c_0_9;`
 
     See also [versioning][versioning].
 
 ## Versioning
+
 [versioning]: #versioning
 
 These are the guidelines for the `version` attribute of a package:
 
-- It _must_ start with a digit.
+- It *must* start with a digit.
   This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
 
   Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
 
-- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
-  The date _must_ be in `"YYYY-MM-DD"` format.
+- If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
+  The date *must* be in `"YYYY-MM-DD"` format.
 
   Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
 
@@ -484,7 +490,7 @@ These are the guidelines for the `version` attribute of a package:
   Example: Given a project that has no tags or released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
 
 Because every version of a package in Nixpkgs creates a potential maintenance burden, old versions of a package should not be kept unless there is a good reason to do so.
-For instance, Nixpkgs contains several versions of GCC because other packages don’t build with the latest version of GCC.
+For instance, Nixpkgs contains several versions of GCC because other packages don't build with the latest version of GCC.
 Other examples are having both the latest stable and latest pre-release version of a package, or to keep several major releases of an application that differ significantly in functionality.
 
 If there is only one version of a package, its Nix expression should be named (e.g) `pkgs/by-name/xy/xyz/package.nix`.
@@ -496,29 +502,29 @@ See also [`pkgs/by-name/README.md`'s section on this topic](https://github.com/N
 
 The `meta` attribute set should always be placed last in the derivation and any other "meta"-like attribute sets like `passthru` should be written before it.
 
-* `meta.description` must:
-  * Be short, just one sentence.
-  * Be capitalized.
-  * Not start with the definite or an indefinite article.
-  * Not start with the package name.
-    * More generally, it should not refer to the package name.
-  * Not end with a period (or any punctuation for that matter).
-  * Provide factual information.
-    * Avoid subjective language.
-* `meta.license` must be set and match the upstream license.
-  * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
-  * If in doubt, try to contact the upstream developers for clarification.
-* `meta.sourceProvenance` must be set if the package is not built from source.
-  * If you are repackaging a `.deb`, `.rpm`, `.whl`, or any other format provided by your upstream, this should almost always be set to `lib.sourceTypes.binaryNativeCode`.
-* `meta.mainProgram` must be set to the name of the executable which facilitates the primary function or purpose of the package, if there is such an executable in `$bin/bin/` (or `$out/bin/`, if there is no `"bin"` output).
-  * Packages that only have a single executable in the applicable directory above should set `meta.mainProgram`.
+- `meta.description` must:
+  - Be short, just one sentence.
+  - Be capitalized.
+  - Not start with the definite or an indefinite article.
+  - Not start with the package name.
+    - More generally, it should not refer to the package name.
+  - Not end with a period (or any punctuation for that matter).
+  - Provide factual information.
+    - Avoid subjective language.
+- `meta.license` must be set and match the upstream license.
+  - If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+  - If in doubt, try to contact the upstream developers for clarification.
+- `meta.sourceProvenance` must be set if the package is not built from source.
+  - If you are repackaging a `.deb`, `.rpm`, `.whl`, or any other format provided by your upstream, this should almost always be set to `lib.sourceTypes.binaryNativeCode`.
+- `meta.mainProgram` must be set to the name of the executable which facilitates the primary function or purpose of the package, if there is such an executable in `$bin/bin/` (or `$out/bin/`, if there is no `"bin"` output).
+  - Packages that only have a single executable in the applicable directory above should set `meta.mainProgram`.
     For example, the package `ripgrep` only has a single executable `rg` under `$out/bin/`, so `ripgrep.meta.mainProgram` is set to `"rg"`.
-  * Packages like `polkit_gnome` that have no executables in the applicable directory should not set `meta.mainProgram`.
-  * Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
-  * Packages which are not primarily used for a single executable do not need to set `meta.mainProgram`.
-  * Always prefer using a hardcoded string (don't use `pname`, for example).
-  * When in doubt, ask for reviewer input.
-* `meta.maintainers` must be set for new packages.
+  - Packages like `polkit_gnome` that have no executables in the applicable directory should not set `meta.mainProgram`.
+  - Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
+  - Packages which are not primarily used for a single executable do not need to set `meta.mainProgram`.
+  - Always prefer using a hardcoded string (don't use `pname`, for example).
+  - When in doubt, ask for reviewer input.
+- `meta.maintainers` must be set for new packages.
 
 See the Nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
 
@@ -535,11 +541,11 @@ Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in 
 These functions are useful for out-of-tree code because they allow easy overriding a package without changing its source in Nixpkgs, but when contributing to Nixpkgs you *can* change the source of other packages. So instead of using the escape hatch that is overriding, you should try to provide proper support for the functionality you need, in ways that are visible and can be understood and accounted for by the maintainers of the patched package.
 Using `overrideAttrs` and `overridePythonAttrs` in Nixpkgs causes maintainability problems:
 
-* It's easy for multiple packages to end up duplicating basically the same override without noticing.
-* It's not clear when working on an overridden package that it's being overridden elsewhere in Nixpkgs, so `overrideAttrs` and `overridePythonAttrs` are fragile and can break accidentally when the overridden package is changed.
-* Package maintainers will not be requested for review of overrides, even though they are likely to have important knowledge about the package.
-* It is easy for overridden packages to be forgotten and remain around long after they are no longer necessary.
-* Dependency closures end up being bigger than necessary due to unnecessarily including multiple versions of the same package.
+- It's easy for multiple packages to end up duplicating basically the same override without noticing.
+- It's not clear when working on an overridden package that it's being overridden elsewhere in Nixpkgs, so `overrideAttrs` and `overridePythonAttrs` are fragile and can break accidentally when the overridden package is changed.
+- Package maintainers will not be requested for review of overrides, even though they are likely to have important knowledge about the package.
+- It is easy for overridden packages to be forgotten and remain around long after they are no longer necessary.
+- Dependency closures end up being bigger than necessary due to unnecessarily including multiple versions of the same package.
 
 Instead, keep all instances of the same package next to each other, and try to minimize how many different instances of a package are in Nixpkgs.
 If you need a patch applied to a dependency, discuss with the maintainer of that dependency whether it would be acceptable to apply to the main version of the package.
@@ -615,15 +621,15 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
 > See [Versioning](#versioning) for details on package versioning.
 
 The following describes two ways to include the patch.
-Regardless of how the patch is included, you _must_ ensure its purpose is clear and obvious.
+Regardless of how the patch is included, you *must* ensure its purpose is clear and obvious.
 This enables other maintainers to more easily determine when old patches are no longer required.
-Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's _intention_.
-Additionally, it may sometimes be helpful to clarify _how_ it resolves the issue.
-For example: _"fix gcc14 build by adding missing include"_.
+Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's *intention*.
+Additionally, it may sometimes be helpful to clarify *how* it resolves the issue.
+For example: *"fix gcc14 build by adding missing include"*.
 
 ### Fetching patches
 
-In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere _should_ be retrieved using `fetchpatch2`:
+In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere *should* be retrieved using `fetchpatch2`:
 
 ```nix
 {
@@ -650,7 +656,7 @@ Patches referencing open pull requests will change when the PR is updated and co
 
 ### Vendoring patches
 
-In the following cases, a `.patch` file _should_ be added to Nixpkgs repository, instead of retrieved:
+In the following cases, a `.patch` file *should* be added to Nixpkgs repository, instead of retrieved:
 
 - solves problems unique to packaging in Nixpkgs
 - cannot be fetched easily
@@ -666,23 +672,23 @@ If you do need to create this sort of patch file, one way to do so is with git:
 
 1. Move to the root directory of the source code you're patching.
 
-    ```ShellSession
-    $ cd the/program/source
+    ```bash
+    cd the/program/source
     ```
 
 2. If a git repository is not already present, create one and stage all of the source files.
 
-    ```ShellSession
-    $ git init
-    $ git add -A
+    ```bash
+    git init
+    git add -A
     ```
 
 3. Edit some files to make whatever changes need to be included in the patch.
 
 4. Use git to create a diff, and pipe the output to a patch file:
 
-    ```ShellSession
-    $ git diff -a > nixpkgs/pkgs/the/package/0001-changes.patch
+    ```bash
+    git diff -a > nixpkgs/pkgs/the/package/0001-changes.patch
     ```
 
 ## Deprecating/removing packages
@@ -718,14 +724,14 @@ We use jbidwatcher as an example for a discontinued project here.
    Explain again why the package was removed.
    If it was declared discontinued upstream, add a link to the source.
 
-    ```ShellSession
-    $ git add pkgs/applications/misc/jbidwatcher/default.nix pkgs/top-level/all-packages.nix pkgs/top-level/aliases.nix
-    $ git commit
+    ```bash
+    git add pkgs/applications/misc/jbidwatcher/default.nix pkgs/top-level/all-packages.nix pkgs/top-level/aliases.nix
+    git commit
     ```
 
     Example commit message:
 
-    ```
+    ```text
     jbidwatcher: remove
 
     project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
@@ -752,14 +758,14 @@ Tests are important to ensure quality and make reviews and automatic updates eas
 
 The following types of tests exist:
 
-* [NixOS **module tests**](https://nixos.org/manual/nixos/stable/#sec-nixos-tests), which spawn one or more NixOS VMs.
+- [NixOS **module tests**](https://nixos.org/manual/nixos/stable/#sec-nixos-tests), which spawn one or more NixOS VMs.
   They exercise both NixOS modules and the packaged programs used within them.
   For example, a NixOS module test can start a web server VM running the `nginx` module, and a client VM running `curl` or a graphical `firefox`, and test that they can talk to each other and display the correct content.
-* Nix **package tests** are a lightweight alternative to NixOS module tests.
+- Nix **package tests** are a lightweight alternative to NixOS module tests.
   They should be used to create simple integration tests for packages, but cannot test NixOS services, and some programs with graphical user interfaces may also be difficult to test with them.
-* The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
+- The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
 
-Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
+Here in the nixpkgs manual we describe mostly *package tests*; for *module tests* head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
 
 ### Writing inline package tests
 
@@ -820,6 +826,7 @@ runCommand "my-package-test"
 ```
 
 ### Writing larger package tests
+
 [larger-package-tests]: #writing-larger-package-tests
 
 This is an example using the `phoronix-test-suite` package with the current best practices.
@@ -879,9 +886,9 @@ runCommand "${pname}-tests" { meta.timeout = 60; } ''
 
 You can run these tests with:
 
-```ShellSession
-$ cd path/to/nixpkgs
-$ nix-build -A phoronix-test-suite.tests
+```bash
+cd path/to/nixpkgs
+nix-build -A phoronix-test-suite.tests
 ```
 
 ### Examples of package tests
@@ -919,6 +926,7 @@ stdenv.mkDerivation {
 ```
 
 ## Automatic package updates
+
 [automatic-package-updates]: #automatic-package-updates
 
 The [community bot `r-ryantm`](https://github.com/NixOS/infra/blob/main/non-critical-infra/modules/nixpkgs-update/README.md), periodically tries to update all packages in Nixpkgs.
@@ -1185,10 +1193,10 @@ Reviewing process:
   - Pull requests are often targeted to the master or staging branch, and building the pull request locally when it is submitted can trigger many source builds.
   - It is possible to rebase the changes on nixos-unstable or nixpkgs-unstable for easier review by running the following commands from a nixpkgs clone.
 
-    ```ShellSession
-    $ git fetch origin nixos-unstable
-    $ git fetch origin pull/PRNUMBER/head
-    $ git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD
+    ```bash
+    git fetch origin nixos-unstable
+    git fetch origin pull/PRNUMBER/head
+    git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD
     ```
 
     - The first command fetches the nixos-unstable branch.
@@ -1198,9 +1206,10 @@ Reviewing process:
     `PRNUMBER` should be replaced by the number at the end of the pull request title.
     You can also provide the full github pull request url.
 
-    ```ShellSession
-    $ nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
+    ```bash
+    nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
     ```
+
 - Run every binary.
 
 Sample template for a package update review is provided below.
@@ -1285,6 +1294,7 @@ Sample template for a new package review is provided below.
 ## Security
 
 ### Submitting security fixes
+
 [security-fixes]: #submitting-security-fixes
 
 Security fixes are submitted in the same way as other changes and thus the same guidelines apply.

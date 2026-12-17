@@ -1,6 +1,6 @@
 # `<nixpkgs/nixos/lib/make-disk-image.nix>` {#sec-make-disk-image}
 
-`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk images_ in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
+`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create *disk images* in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
 
 This function can create images in two ways:
 
@@ -10,7 +10,9 @@ This function can create images in two ways:
 When testing early-boot or lifecycle parts of NixOS such as a bootloader or multiple generations, it is necessary to opt for a full NixOS system installation.
 Whereas for many web servers and applications, it is possible to work with a Nix store only disk image, which is faster to build.
 
-NixOS tests also use this function when preparing the VM. The `cptofs` method is used when `virtualisation.useBootLoader` is false (the default). Otherwise the second method is used.
+NixOS tests also use this function when preparing the VM.
+The `cptofs` method is used when `virtualisation.useBootLoader` is false (the default).
+Otherwise the second method is used.
 
 ## Features {#sec-make-disk-image-features}
 
@@ -39,7 +41,9 @@ Features are separated in various sections depending on if you opt for a Nix-sto
 
 ### On bit-to-bit reproducibility {#sec-make-disk-image-features-reproducibility}
 
-Images are **NOT** deterministic. Please do not hesitate to try to fix this. Sources of non-determinism are (not exhaustive):
+Images are **NOT** deterministic.
+Please do not hesitate to try to fix this.
+Sources of non-determinism are (not exhaustive):
 
 - bootloader installation has timestamps
 - SQLite Nix store database contains registration times
@@ -50,6 +54,7 @@ A `deterministic` flag is available for best efforts determinism.
 ## Usage {#sec-make-disk-image-usage}
 
 To produce a Nix-store only image:
+
 ```nix
 let
   pkgs = import <nixpkgs> { };
@@ -76,6 +81,7 @@ Some arguments can be left out, they are shown explicitly for the sake of the ex
 Building this derivation will provide a QCOW2 disk image containing only the Nix store and its registration information.
 
 To produce a NixOS installation image disk with UEFI and bootloader installed:
+
 ```nix
 let
   pkgs = import <nixpkgs> { };

@@ -2,9 +2,11 @@
 
 ## Building Go modules with `buildGoModule` {#ssec-language-go}
 
-The function `buildGoModule` builds Go programs managed with Go modules. It builds [Go Modules](https://go.dev/wiki/Modules) through a two phase build:
+The function `buildGoModule` builds Go programs managed with Go modules.
+It builds [Go Modules](https://go.dev/wiki/Modules) through a two phase build:
 
-- An intermediate fetcher derivation called `goModules`. This derivation will be used to fetch all the dependencies of the Go module.
+- An intermediate fetcher derivation called `goModules`.
+  This derivation will be used to fetch all the dependencies of the Go module.
 - A final derivation will use the output of the intermediate derivation to build the binaries and produce the final output.
 
 ### Example for `buildGoModule` {#ex-buildGoModule}
@@ -38,7 +40,8 @@ The following is an example expression using `buildGoModule`:
 
 ## Attributes of `buildGoModule` {#buildgomodule-parameters}
 
-Many attributes [controlling the build phase](#variables-controlling-the-build-phase) are respected by `buildGoModule`. Note that `buildGoModule` reads the following attributes also when building the `vendor/` goModules fixed output derivation as well:
+Many attributes [controlling the build phase](#variables-controlling-the-build-phase) are respected by `buildGoModule`.
+Note that `buildGoModule` reads the following attributes also when building the `vendor/` goModules fixed output derivation as well:
 
 - [`sourceRoot`](#var-stdenv-sourceRoot)
 - [`prePatch`](#var-stdenv-prePatch)
@@ -66,16 +69,18 @@ In that case, rather than fetching the dependencies, the dependencies already ve
 To avoid updating this field when dependencies change, run `go mod vendor` in your source repo and set `vendorHash = null;`.
 You can read more about [vendoring in the Go documentation](https://go.dev/ref/mod#vendoring).
 
-To obtain the hash, set `vendorHash = lib.fakeHash;` and run the build. ([more details here](#sec-source-hashes)).
-Another way is to use `nix-prefetch` to obtain the hash. The following command gets the value of `vendorHash` for package `pet`:
-
+To obtain the hash, set `vendorHash = lib.fakeHash;` and run the build.
+([more details here](#sec-source-hashes)).
+Another way is to use `nix-prefetch` to obtain the hash.
+The following command gets the value of `vendorHash` for package `pet`:
 
 ```sh
 cd path/to/nixpkgs
 nix-prefetch -E "{ sha256 }: ((import ./. { }).my-package.overrideAttrs { vendorHash = sha256; }).goModules"
 ```
 
-`vendorHash` can be overridden with `overrideAttrs`. Override the above example like this:
+`vendorHash` can be overridden with `overrideAttrs`.
+Override the above example like this:
 
 ```nix
 {
@@ -96,21 +101,18 @@ nix-prefetch -E "{ sha256 }: ((import ./. { }).my-package.overrideAttrs { vendor
 ### `proxyVendor` {#var-go-proxyVendor}
 
 If `true`, the intermediate fetcher downloads dependencies from the
-[Go module proxy](https://go.dev/ref/mod#module-proxy) (using `go mod download`) instead of vendoring them. The resulting
-[module cache](https://go.dev/ref/mod#module-cache) is then passed to the final derivation.
+[Go module proxy](https://go.dev/ref/mod#module-proxy) (using `go mod download`) instead of vendoring them.
+The resulting [module cache](https://go.dev/ref/mod#module-cache) is then passed to the final derivation.
 
-This is useful if your code depends on C code and `go mod tidy` does not include the needed sources to build or
-if any dependency has case-insensitive conflicts which will produce platform-dependent `vendorHash` checksums.
+This is useful if your code depends on C code and `go mod tidy` does not include the needed sources to build or if any dependency has case-insensitive conflicts which will produce platform-dependent `vendorHash` checksums.
 It may also be needed if the module targets language version 1.16 or earlier, since vendoring compiles all dependencies against language version 1.16 in this case.
 
 Defaults to `false`.
-
 
 ### `modPostBuild` {#var-go-modPostBuild}
 
 Shell commands to run after the build of the goModules executes `go mod vendor`, and before calculating fixed output derivation's `vendorHash`.
 Note that if you change this attribute, you need to update the `vendorHash` attribute.
-
 
 ### `modRoot` {#var-go-modRoot}
 
@@ -120,8 +122,10 @@ Defaults to `./`, which is the root of `src`.
 
 ### `ldflags` {#var-go-ldflags}
 
-A string list of flags to pass to the Go linker tool via the `-ldflags` argument of `go build`. Possible values can be retrieved by running `go tool link --help`.
-The most common use case for this argument is to make the resulting executable aware of its own version by injecting the value of string variable using the `-X` flag. For example:
+A string list of flags to pass to the Go linker tool via the `-ldflags` argument of `go build`.
+Possible values can be retrieved by running `go tool link --help`.
+The most common use case for this argument is to make the resulting executable aware of its own version by injecting the value of string variable using the `-X` flag.
+For example:
 
 ```nix
 {
@@ -134,7 +138,9 @@ The most common use case for this argument is to make the resulting executable a
 
 ### `tags` {#var-go-tags}
 
-A string list of [Go build tags (also called build constraints)](https://pkg.go.dev/cmd/go#hdr-Build_constraints) that are passed via the `-tags` argument of `go build`.  These constraints control whether Go files from the source should be included in the build. For example:
+A string list of [Go build tags (also called build constraints)](https://pkg.go.dev/cmd/go#hdr-Build_constraints) that are passed via the `-tags` argument of `go build`.
+These constraints control whether Go files from the source should be included in the build.
+For example:
 
 ```nix
 {
@@ -153,11 +159,14 @@ Tags can also be set conditionally:
 
 ### `deleteVendor` {#var-go-deleteVendor}
 
-If set to `true`, removes the pre-existing vendor directory. This should only be used if the dependencies included in the vendor folder are broken or incomplete.
+If set to `true`, removes the pre-existing vendor directory.
+This should only be used if the dependencies included in the vendor folder are broken or incomplete.
 
 ### `subPackages` {#var-go-subPackages}
 
-Specified as a string or list of strings. Limits the builder from building child packages that have not been listed. If `subPackages` is not specified, all child packages will be built.
+Specified as a string or list of strings.
+Limits the builder from building child packages that have not been listed.
+If `subPackages` is not specified, all child packages will be built.
 
 Many Go projects keep the main package in a `cmd` directory.
 Following example could be used to only build the example-cli and example-server binaries:
@@ -173,7 +182,8 @@ Following example could be used to only build the example-cli and example-server
 
 ### `excludedPackages` {#var-go-excludedPackages}
 
-Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values.
+Specified as a string or list of strings.
+Causes the builder to skip building child packages that match any of the provided values.
 
 ### `enableParallelBuilding` {#var-go-enableParallelBuilding}
 
@@ -183,13 +193,15 @@ Defaults to `true`.
 
 ### `allowGoReference` {#var-go-allowGoReference}
 
-Whether the build result should be allowed to contain references to the Go tool chain. This might be needed for programs that are coupled with the compiler, but shouldn't be set without a good reason.
+Whether the build result should be allowed to contain references to the Go tool chain.
+This might be needed for programs that are coupled with the compiler, but shouldn't be set without a good reason.
 
 Defaults to `false`
 
 ### `goSum` {#var-go-goSum}
 
-Specifies the contents of the `go.sum` file and triggers rebuilds when it changes. This helps combat inconsistent dependency errors on `go.sum` changes.
+Specifies the contents of the `go.sum` file and triggers rebuilds when it changes.
+This helps combat inconsistent dependency errors on `go.sum` changes.
 
 Defaults to `null`
 
@@ -217,9 +229,11 @@ The [Go toolchain/builder upgrade policy](https://github.com/NixOS/nixpkgs/blob/
 
 ## Overriding `goModules` {#buildGoModule-goModules-override}
 
-Overriding `<pkg>.goModules` by calling `goModules.overrideAttrs` is unsupported. Still, it is possible to override the `vendorHash` (`goModules`'s `outputHash`) and the `pre`/`post` hooks for both the build and patch phases of the primary and `goModules` derivation.
+Overriding `<pkg>.goModules` by calling `goModules.overrideAttrs` is unsupported.
+Still, it is possible to override the `vendorHash` (`goModules`'s `outputHash`) and the `pre`/`post` hooks for both the build and patch phases of the primary and `goModules` derivation.
 
-Alternatively, the primary derivation provides an overridable `passthru.overrideModAttrs` function to store the attribute overlay implicitly taken by `goModules.overrideAttrs`. Here's an example usage of `overrideModAttrs`:
+Alternatively, the primary derivation provides an overridable `passthru.overrideModAttrs` function to store the attribute overlay implicitly taken by `goModules.overrideAttrs`.
+Here's an example usage of `overrideModAttrs`:
 
 ```nix
 {
@@ -249,21 +263,24 @@ Alternatively, the primary derivation provides an overridable `passthru.override
 
 ## Controlling the Go environment {#ssec-go-environment}
 
-The Go build can be further tweaked by setting environment variables via the `env` attribute. In most cases, this isn't needed. Possible values can be found in the [Go documentation of accepted environment variables](https://pkg.go.dev/cmd/go#hdr-Environment_variables). Notice that some of these flags are set by the build helper itself and should not be set explicitly. If in doubt, grep the implementation of the build helper.
+The Go build can be further tweaked by setting environment variables via the `env` attribute.
+In most cases, this isn't needed.
+Possible values can be found in the [Go documentation of accepted environment variables](https://pkg.go.dev/cmd/go#hdr-Environment_variables).
+Notice that some of these flags are set by the build helper itself and should not be set explicitly.
+If in doubt, grep the implementation of the build helper.
 
 `buildGoModule` officially supports the following environment variables:
 
 ### `env.CGO_ENABLED` {#var-go-CGO_ENABLED}
 
-When set to `0`, the [cgo](https://pkg.go.dev/cmd/cgo) command is disabled. As a consequence, the build
-program can't link against C libraries anymore, and the resulting binary is statically linked.
+When set to `0`, the [cgo](https://pkg.go.dev/cmd/cgo) command is disabled.
+As a consequence, the build program can't link against C libraries anymore, and the resulting binary is statically linked.
 
-When building with CGO enabled, Go will likely link some packages from the Go standard library against C libraries,
-even when the target code does not explicitly call into C dependencies. With `env.CGO_ENABLED = 0;`, Go
-will always use the Go native implementation of these internal packages. For reference see
-[net](https://pkg.go.dev/net#hdr-Name_Resolution) and [os/user](https://pkg.go.dev/os/user#pkg-overview) packages.
-Notice that the decision whether these packages should use native Go implementation or not can also be controlled
-on a per package level using build tags (`tags`). In case CGO is disabled, these tags have no additional effect.
+When building with CGO enabled, Go will likely link some packages from the Go standard library against C libraries, even when the target code does not explicitly call into C dependencies.
+With `env.CGO_ENABLED = 0;`, Go will always use the Go native implementation of these internal packages.
+For reference see [net](https://pkg.go.dev/net#hdr-Name_Resolution) and [os/user](https://pkg.go.dev/os/user#pkg-overview) packages.
+Notice that the decision whether these packages should use native Go implementation or not can also be controlled on a per package level using build tags (`tags`).
+In case CGO is disabled, these tags have no additional effect.
 
 When a Go program depends on C libraries, place those dependencies in `buildInputs`:
 
@@ -280,7 +297,8 @@ When a Go program depends on C libraries, place those dependencies in `buildInpu
 
 ## Skipping tests {#ssec-skip-go-tests}
 
-`buildGoModule` runs tests by default. Failing tests can be disabled using the `checkFlags` parameter.
+`buildGoModule` runs tests by default.
+Failing tests can be disabled using the `checkFlags` parameter.
 This is done with the [`-skip` or `-run`](https://pkg.go.dev/cmd/go#hdr-Testing_flags) flags of the `go test` command.
 
 For example, only a selection of tests could be run with:
@@ -314,7 +332,8 @@ To disable tests altogether, set `doCheck = false;`.
 ## Migrating from `buildGoPackage` to `buildGoModule` {#buildGoPackage-migration}
 
 ::: {.warning}
-`buildGoPackage` was removed for the 25.05 release. It was used to build legacy Go programs
+`buildGoPackage` was removed for the 25.05 release.
+It was used to build legacy Go programs
 that do not support Go modules.
 :::
 

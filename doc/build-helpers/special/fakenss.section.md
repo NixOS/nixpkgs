@@ -16,7 +16,7 @@ If you need that to be available, see [`dockerTools.binSh`](#sssec-pkgs-dockerTo
 `fakeNss` is made available in Nixpkgs as a package rather than a function, but it has two attributes that can be overridden and might be useful in particular cases.
 For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](#sec-pkg-override).
 
-`extraPasswdLines` (List of Strings; _optional_)
+`extraPasswdLines` (List of Strings; *optional*)
 
 : A list of lines that will be added to `/etc/passwd`.
   Useful if extra users need to exist in the output of `fakeNss`.
@@ -25,9 +25,9 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
 
   Lines specified here must follow the format in {manpage}`passwd(5)`.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`extraGroupLines` (List of Strings; _optional_)
+`extraGroupLines` (List of Strings; *optional*)
 
 : A list of lines that will be added to `/etc/group`.
   Useful if extra groups need to exist in the output of `fakeNss`.
@@ -36,7 +36,7 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
 
   Lines specified here must follow the format in {manpage}`group(5)`.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
 ## Examples {#sec-fakeNss-examples}
 

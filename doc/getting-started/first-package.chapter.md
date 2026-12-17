@@ -62,9 +62,9 @@ pkgs.callPackage ./package.nix { }
 Build it:
 
 ```shell
-$ nix-build ./default.nix
+nix-build ./default.nix
 # or equivalent
-$ nix-build
+nix-build
 ```
 
 Run it:

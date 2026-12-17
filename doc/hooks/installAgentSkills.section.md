@@ -2,7 +2,8 @@
 
 This hook automatically installs LLM agent skills into the proper location in `$out/share/skills/($pname|$base)/$skill/`.
 
-Agents do not scan package outputs themselves. Expose skills via `environment.pathsToLink = [ "/share/skills" ];` and symlink the wanted `share/skills/<pname>/<skill>` directories into the agent's skill directory (e.g. `~/.claude/skills/`).
+Agents do not scan package outputs themselves.
+Expose skills via `environment.pathsToLink = [ "/share/skills" ];` and symlink the wanted `share/skills/<pname>/<skill>` directories into the agent's skill directory (e.g. `~/.claude/skills/`).
 
 The automatic behavior of the hook can be disabled by setting the `dontInstallAgentSkills` variable to true.
 
@@ -36,7 +37,7 @@ NB: passing a SKILL.md file directly as the first argument will fail as skills o
 
 Where `skills/skill-xyz` may look like:
 
-```
+```yaml
 skills/skill-xyz:
   - SKILL.md
   - scripts/
@@ -44,4 +45,3 @@ skills/skill-xyz:
   - assets/
   - ...
 ```
-

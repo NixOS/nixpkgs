@@ -8,6 +8,7 @@ A majority of the packages supported by Octave from their [website](https://gnu-
 ## Structure {#ssec-octave-structure}
 
 All Octave add-on packages are available in two ways:
+
 1. Under the top-level `Octave` attribute, `octave.pkgs`.
 2. As a top-level attribute, `octavePackages`.
 
@@ -20,20 +21,20 @@ Each package is defined in its own file in the [pkgs/development/octave-modules]
 Octave packages are made available through `all-packages.nix` through both the attribute `octavePackages` and `octave.pkgs`.
 You can test building an Octave package as follows:
 
-```ShellSession
-$ nix-build -A octavePackages.symbolic
+```bash
+nix-build -A octavePackages.symbolic
 ```
 
 To install it into your user profile, run this command from the root of the repository:
 
-```ShellSession
-$ nix-env -f. -iA octavePackages.symbolic
+```bash
+nix-env -f. -iA octavePackages.symbolic
 ```
 
 You can build Octave with packages by using the `withPackages` passed-through function.
 
-```ShellSession
-$ nix-shell -p 'octave.withPackages (ps: with ps; [ symbolic ])'
+```bash
+nix-shell -p 'octave.withPackages (ps: with ps; [ symbolic ])'
 ```
 
 This will also work in a `shell.nix` file.
@@ -89,7 +90,7 @@ If the package needs environment variables to be set to successfully run the tes
 
 ### Installing Octave Packages {#sssec-installing-octave-packages}
 
-By default, the `buildOctavePackage` function does _not_ install the requested package into Octave for use.
+By default, the `buildOctavePackage` function does *not* install the requested package into Octave for use.
 The function will only build the requested package.
 This is due to Octave maintaining a text-based database about which packages are installed where.
 To this end, when all the requested packages have been built, the Octave package and all its add-on packages are put together into an environment, similar to Python.

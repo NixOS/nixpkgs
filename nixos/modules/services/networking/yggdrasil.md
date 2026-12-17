@@ -4,14 +4,14 @@
 
 *Upstream documentation:* <https://yggdrasil-network.github.io/>
 
-Yggdrasil is an early-stage implementation of a fully end-to-end encrypted,
-self-arranging IPv6 network.
+Yggdrasil is an early-stage implementation of a fully end-to-end encrypted, self-arranging IPv6 network.
 
 ## Configuration {#module-services-networking-yggdrasil-configuration}
 
 ### Simple ephemeral node {#module-services-networking-yggdrasil-configuration-simple}
 
 An annotated example of a simple configuration:
+
 ```nix
 {
   services.yggdrasil = {
@@ -39,6 +39,7 @@ An annotated example of a simple configuration:
 ### Persistent node with prefix {#module-services-networking-yggdrasil-configuration-prefix}
 
 A node with a fixed address that announces a prefix:
+
 ```nix
 let
   address = "210:5217:69c0:9afc:1b95:b9f:8718:c3d2";
@@ -96,6 +97,7 @@ in
 
 A NixOS container attached to the Yggdrasil network via a node running on the
 host:
+
 ```nix
 let
   yggPrefix64 = "310:5217:69c0:9afc";

@@ -1,10 +1,10 @@
 # udevCheckHook {#udevcheckhook}
 
-The `udevCheckHook` derivation adds `udevCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase),
-which finds all udev rules in all outputs and verifies them using `udevadm verify --resolve-names=never --no-style`.
+The `udevCheckHook` derivation adds `udevCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase), which finds all udev rules in all outputs and verifies them using `udevadm verify --resolve-names=never --no-style`.
 It should be used in any package that has udev rules outputs to ensure the rules are and remain valid.
 
 The hook runs in `installCheckPhase`, requiring `doInstallCheck` is enabled for the hook to take effect:
+
 ```nix
 {
   lib,
@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   # ...
 })
 ```
+
 Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
 
 All outputs are scanned for their `/{etc,lib}/udev/rules.d` paths.

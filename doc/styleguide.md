@@ -56,7 +56,8 @@ Users care about *detecting hardware*, not *the tool that does it*.
 
 ### Content organization
 
-Lead with value. State what the reader will accomplish before explaining how.
+Lead with value.
+State what the reader will accomplish before explaining how.
 
 **Bad:**
 
@@ -74,7 +75,8 @@ Add a webserver configuration to your NixOS setup:
 }
 ```
 
-Use **progressive disclosure**. Introduce concepts only when needed.
+Use **progressive disclosure**.
+Introduce concepts only when needed.
 
 **Recommended structure:**
 
@@ -85,7 +87,8 @@ Use **progressive disclosure**. Introduce concepts only when needed.
 
 ### No meta-commentary
 
-Don't describe what the documentation does. Just do it.
+Don't describe what the documentation does.
+Just do it.
 
 **Don't:**
 
@@ -134,7 +137,8 @@ Paste code examples directly and without further alteration.
 
 ### Lead with practical examples
 
-Don't front-load theory. Readers want to accomplish something first, then understand why it works.
+Don't front-load theory.
+Readers want to accomplish something first, then understand why it works.
 
 - Show configuration as *what you want*, not *how the module system works*
 - Introduce Nix-specific concepts only when they are needed to complete the task
@@ -152,14 +156,14 @@ Enable nginx:
 { services.nginx.enable = true; }
 ```
 
-This adds nginx to your system configuration. Rebuild to apply:
+This adds nginx to your system configuration.
+Rebuild to apply:
 
 ```bash
 sudo nixos-rebuild switch
 ```
 
 ### Teach Nix through examples, not theory
-
 
 Users learn the NixOS module system by seeing patterns first.
 
@@ -188,7 +192,8 @@ Users learn the NixOS module system by seeing patterns first.
 
 ### Headings
 
-Use sentence case. A reader scanning only headings should understand the page.
+Use sentence case.
+A reader scanning only headings should understand the page.
 
 **Don't:**
 
@@ -208,7 +213,9 @@ Use sentence case. A reader scanning only headings should understand the page.
 
 ### Imperative mood, voice, and person
 
-Use imperative mood for instructions. Address the reader as "you", not "the user". Use active voice; in other words, make the subject do the action.
+Use imperative mood for instructions.
+Address the reader as "you", not "the user".
+Use active voice; in other words, make the subject do the action.
 
 **Don't:**
 
@@ -228,7 +235,8 @@ Use imperative mood for instructions. Address the reader as "you", not "the user
 
 ### Tense
 
-Use present tense for descriptions. Future tense makes documentation feel tentative.
+Use present tense for descriptions.
+Future tense makes documentation feel tentative.
 
 **Don't:**
 
@@ -244,7 +252,8 @@ Use present tense for descriptions. Future tense makes documentation feel tentat
 
 ### Be confident
 
-State facts. Don't hedge with "should," "might," "typically," or "usually" unless the behavior genuinely varies.
+State facts.
+Don't hedge with "should," "might," "typically," or "usually" unless the behavior genuinely varies.
 
 **Don't:**
 
@@ -260,7 +269,8 @@ State facts. Don't hedge with "should," "might," "typically," or "usually" unles
 
 ### Avoid nominalizations
 
-A nominalization is a verb turned into a noun, often by adding *-tion*, *-meant*, or *-ance* (e.g. "explanation", "selection"). The fix: find the hidden verb and use it directly.
+A nominalization is a verb turned into a noun, often by adding *-tion*, *-meant*, or *-ance* (e.g. "explanation", "selection").
+The fix: find the hidden verb and use it directly.
 
 **Don't:**
 
@@ -322,13 +332,13 @@ Put each sentence in its own line.
 
 **Don't:**
 
-```
+```markdown
 Write short sentences. One per unit of thought.
 ```
 
 **Do:**
 
-```
+```markdown
 Write short sentences.
 One per unit of thought.
 ```
@@ -341,7 +351,8 @@ Two consecutive line breaks will render a line break in the output.
 
 ### Writing procedures
 
-One instruction per sentence. Don't pack multiple actions into one sentence.
+One instruction per sentence.
+Don't pack multiple actions into one sentence.
 
 **Don't:**
 
@@ -353,7 +364,8 @@ One instruction per sentence. Don't pack multiple actions into one sentence.
 2. Run the command.
 3. Check the output.
 
-Don't bury the negative. Key limitations should be prominent, not a footnote after a positive description.
+Don't bury the negative.
+Key limitations should be prominent, not a footnote after a positive description.
 
 **Don't:**
 
@@ -365,7 +377,9 @@ Don't bury the negative. Key limitations should be prominent, not a footnote aft
 
 ### Consistent terminology
 
-Pick a term and stick to it. Don't swap synonyms to avoid repetition. In technical documentation, repetition is clarity.
+Pick a term and stick to it.
+Don't swap synonyms to avoid repetition.
+In technical documentation, repetition is clarity.
 
 **Don't:**
 
@@ -377,7 +391,8 @@ Pick a term and stick to it. Don't swap synonyms to avoid repetition. In technic
 
 ### Links
 
-Use descriptive link text. Never use "click here" or "this link."
+Use descriptive link text.
+Never use "click here" or "this link."
 
 **Don't:**
 
@@ -391,7 +406,9 @@ Use descriptive link text. Never use "click here" or "this link."
 >
 > Read the `[NixOS module system guide](url)`.
 
-Only link when the destination is directly relevant, not for generic background context (sometimes known as "Wikipedia-style links"). Readers feel obligated to click links, fearing they'll miss something important. Don't send them to a generic article about a technology when they're looking for how *your* system uses it.
+Only link when the destination is directly relevant, not for generic background context (sometimes known as "Wikipedia-style links").
+Readers feel obligated to click links, fearing they'll miss something important.
+Don't send them to a generic article about a technology when they're looking for how *your* system uses it.
 
 **Don't:**
 
@@ -420,17 +437,21 @@ Match UI element names exactly: wording, casing, and spacing (even if a label se
 >
 > Click **Save Changes**.
 
-Someone will go looking for a button labeled "generator." They will not find it. They will be frustrated.
+Someone will go looking for a button labeled "generator." They will not find it.
+They will be frustrated.
 
-Consistency between documentation and interface builds confidence. Words are part of the interface.
+Consistency between documentation and interface builds confidence.
+Words are part of the interface.
 
 :::{.tip}
-This can be tricky as UI changes; we don't yet have a policy in place for how to handle this. We welcome comments and suggestions.
+This can be tricky as UI changes; we don't yet have a policy in place for how to handle this.
+We welcome comments and suggestions.
 :::
 
 ### Clean system discipline
 
-Your machine has things new users don't: cached credentials, installed tools, environment variables, existing configuration. When writing or updating documentation:
+Your machine has things new users don't: cached credentials, installed tools, environment variables, existing configuration.
+When writing or updating documentation:
 
 **Don't:**
 
@@ -442,11 +463,13 @@ Your machine has things new users don't: cached credentials, installed tools, en
 > - Take notes in real time as you work through the steps
 > - Document every warning, prompt, or unexpected output the system shows
 
-Also think in combinations: WSL vs native Linux, with and without existing keys. You don't need to test every matrix square — but you need to know which ones diverge.
+Also think in combinations: WSL vs native Linux, with and without existing keys.
+You don't need to test every matrix square — but you need to know which ones diverge.
 
 ### Never type code — always copy-paste
 
-Always copy commands and code from a terminal where you just ran them successfully. Never retype from memory.
+Always copy commands and code from a terminal where you just ran them successfully.
+Never retype from memory.
 
 **Don't:**
 
@@ -462,4 +485,5 @@ Always copy commands and code from a terminal where you just ran them successful
 
 Replace sensitive values with placeholders: `<YOUR-KEY>`, `<YOUR-HOST>`, `<YOUR-TOKEN>`.
 
-Typed-from-memory commands introduce subtle errors. Even the most experienced software developers have occasional typos.
+Typed-from-memory commands introduce subtle errors.
+Even the most experienced software developers have occasional typos.

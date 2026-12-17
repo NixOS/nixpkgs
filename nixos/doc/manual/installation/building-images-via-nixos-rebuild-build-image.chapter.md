@@ -2,7 +2,8 @@
 
 Nixpkgs contains a variety of modules to build custom images for different virtualization platforms and cloud providers, such as e.g. `amazon-image.nix` and `proxmox-lxc.nix`.
 
-While those can be imported directly, `system.build.images` provides an attribute set mapping variant names to image derivations. Available variants are defined - end extendable - in `image.modules`, an attribute set mapping variant names to NixOS modules.
+While those can be imported directly, `system.build.images` provides an attribute set mapping variant names to image derivations.
+Available variants are defined - end extendable - in `image.modules`, an attribute set mapping variant names to NixOS modules.
 
 All of those images can be built via both, their `system.build.image` attribute and the `nixos-rebuild build-image` command.
 
@@ -22,7 +23,8 @@ To get a list of all variants available, run `nixos-rebuild build-image` without
 
 The `image.modules` option can be used to set specific options per image variant, in a similar fashion as [specialisations](options.html#opt-specialisation) for generic NixOS configurations.
 
-E.g. images for the cloud provider Linode use `grub2` as a bootloader by default. If you are using `systemd-boot` on other platforms and want to disable it for Linode only, you could use the following options:
+E.g. images for the cloud provider Linode use `grub2` as a bootloader by default.
+If you are using `systemd-boot` on other platforms and want to disable it for Linode only, you could use the following options:
 
 ``` nix
 {

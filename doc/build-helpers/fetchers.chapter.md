@@ -1,7 +1,7 @@
 # Fetchers {#chap-pkgs-fetchers}
 
 Building software with Nix often requires downloading source code and other files from the internet.
-To this end, we use functions that we call _fetchers_, which obtain remote sources via various protocols and services.
+To this end, we use functions that we call *fetchers*, which obtain remote sources via various protocols and services.
 
 Nix provides built-in fetchers such as [`fetchTarball`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-fetchTarball).
 Nixpkgs provides its own fetchers, which work differently:
@@ -24,7 +24,7 @@ The following table summarises the differences:
 | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
 
 :::{.tip}
-`pkgs.fetchFrom*` helpers retrieve _snapshots_ of version-controlled sources, as opposed to the entire version history, which is more efficient.
+`pkgs.fetchFrom*` helpers retrieve *snapshots* of version-controlled sources, as opposed to the entire version history, which is more efficient.
 `pkgs.fetchgit` by default also has the same behaviour, but can be changed through specific attributes given to it.
 :::
 
@@ -67,6 +67,7 @@ Unless you understand how the fetcher you're using calculates the hash from the 
    :::
 
    :::{.example #ex-fetchers-update-fod-hash}
+
    # Update source hash with the fake hash method
 
    Consider the following recipe that produces a plain file:
@@ -164,13 +165,16 @@ Here are security considerations for this scenario:
 
 ## Proxy usage {#sec-pkgs-fetchers-proxy}
 
-Nixpkgs fetchers can make use of a http(s) proxy. Each fetcher will automatically inherit proxy-related environment variables (`http_proxy`, `https_proxy`, etc) via [impureEnvVars](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-impureEnvVars).
+Nixpkgs fetchers can make use of a http(s) proxy.
+Each fetcher will automatically inherit proxy-related environment variables (`http_proxy`, `https_proxy`, etc) via [impureEnvVars](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-impureEnvVars).
 
-The environment variable `NIX_SSL_CERT_FILE` is also inherited in fetchers, and can be used to provide a custom certificate bundle to fetchers. This is usually required for a https proxy to work without certificate validation errors.
+The environment variable `NIX_SSL_CERT_FILE` is also inherited in fetchers, and can be used to provide a custom certificate bundle to fetchers.
+This is usually required for a https proxy to work without certificate validation errors.
 
 To use a temporary Tor instance as a proxy for fetching from `.onion` addresses, add `nativeBuildInputs = [ tor.proxyHook ];` to the fetcher parameters.
 
 []{#fetchurl}
+
 ## `fetchurl` {#sec-pkgs-fetchers-fetchurl}
 
 `fetchurl` returns a [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary.html#gloss-fixed-output-derivation) which downloads content from a given URL and stores the unaltered contents within the Nix store.
@@ -186,7 +190,7 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
 
 `fetchurl` requires an attribute set with the following attributes:
 
-`url` (String; _optional_)
+`url` (String; *optional*)
 : The URL to download from.
 
   :::{.note}
@@ -195,9 +199,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
 
   All URLs of the format [specified here](https://curl.se/docs/url-syntax.html#rfc-3986-plus) are supported.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`urls` (List of String; _optional_)
+`urls` (List of String; *optional*)
 : A list of URLs, specifying download locations for the same content.
   Each URL will be tried in order until one of them succeeds with some content or all of them fail.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-multiple-urls) to understand how this attribute affects the behaviour of `fetchurl`.
@@ -206,9 +210,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   Either `url` or `urls` must be specified, but not both.
   :::
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`hash` (String; _optional_)
+`hash` (String; *optional*)
 : Hash of the derivation output of `fetchurl`, following the format for integrity metadata as defined by [SRI](https://www.w3.org/TR/SRI/).
   For more information, see [](#chap-pkgs-fetchers-caveats).
 
@@ -218,9 +222,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `hash` is not specified, you must specify `outputHash` and `outputHashAlgo`, or one of `sha512`, `sha256`, or `sha1`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`outputHash` (String; _optional_)
+`outputHash` (String; *optional*)
 : Hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -230,9 +234,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `outputHash` is specified, you must also specify `outputHashAlgo`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`outputHashAlgo` (String; _optional_)
+`outputHashAlgo` (String; *optional*)
 : Algorithm used to generate the value specified in `outputHash`.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashAlgo) for more information about the values it supports.
 
@@ -242,9 +246,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   The value specified in `outputHashAlgo` will be ignored if `outputHash` isn't also specified.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha1` (String; _optional_)
+`sha1` (String; *optional*)
 : SHA-1 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -252,9 +256,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha256` (String; _optional_)
+`sha256` (String; *optional*)
 : SHA-256 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -262,9 +266,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`sha512` (String; _optional_)
+`sha512` (String; *optional*)
 : SHA-512 hash of the derivation output of `fetchurl` in the format expected by Nix.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
 
@@ -272,15 +276,15 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   It is recommended that you use the `hash` attribute instead.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 : The symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`pname` (String; _optional_)
+`pname` (String; *optional*)
 : A base name, which will be combined with `version` to form the symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
@@ -288,44 +292,44 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If `pname` is specified, you must also specify `version`, otherwise `fetchurl` will ignore the value of `pname`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`version` (String; _optional_)
+`version` (String; *optional*)
 : A version, which will be combined with `pname` to form the symbolic name of the downloaded file when saved in the Nix store.
   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`recursiveHash` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
+`recursiveHash` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
 : If set to `true`, will signal to Nix that the hash given to `fetchurl` was calculated using the `"recursive"` mode.
   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashMode) for more information about the existing modes.
 
   By default, `fetchurl` uses `"recursive"` mode when the `executable` attribute is set to `true`, so you don't need to specify `recursiveHash` in this case.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`executable` (Boolean; _optional_)
+`executable` (Boolean; *optional*)
 : If `true`, sets the executable bit on the downloaded file.
 
-  _Default value_: `false`.
+  *Default value*: `false`.
 
-`downloadToTemp` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
+`downloadToTemp` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
 : If `true`, saves the downloaded file to a temporary location instead of the expected Nix store location.
   This is useful when used in conjunction with `postFetch` attribute, otherwise `fetchurl` will not produce any meaningful output.
 
   The location of the downloaded file will be set in the `$downloadedFile` variable, which should be used by the script in the `postFetch` attribute.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`postFetch` (String; _optional_)
+`postFetch` (String; *optional*)
 : Script executed after the file has been downloaded successfully, and before `fetchurl` finishes running.
   Useful for post-processing, to check or transform the file in some way.
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`netrcPhase` (String or Null; _optional_)
+`netrcPhase` (String or Null; *optional*)
 : Script executed to create a {manpage}`netrc(5)` file to be used with {manpage}`curl(1)`.
   The script should create the `netrc` file (note that it does not begin with a ".") in the directory it's currently running in (`$PWD`).
 
@@ -341,62 +345,62 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
   If you want to avoid this behaviour, see the documentation of `netrcImpureEnvVars` for an alternative way of dealing with these secrets.
   :::
 
-  _Default value_: `null`.
+  *Default value*: `null`.
 
-`netrcImpureEnvVars` (List of String; _optional_)
+`netrcImpureEnvVars` (List of String; *optional*)
 : If specified, `fetchurl` will add these environment variable names to the list of [impure environment variables](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-impureEnvVars), which will be passed from the environment of the calling user to the builder running the `fetchurl` code.
 
   This is useful when used with `netrcPhase` to hide any secrets that are used in it, because the script in `netrcPhase` only needs to reference the environment variables with the secrets in them instead.
-  However, note that these are called _impure_ variables for a reason:
+  However, note that these are called *impure* variables for a reason:
   the environment that starts the build needs to have these variables declared for everything to work properly, which means that additional setup is required outside what Nix controls.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`curlOpts` (String; _optional_)
+`curlOpts` (String; *optional*)
 : If specified, this value will be appended to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
   Multiple arguments can be separated by spaces normally, but values with whitespaces will be interpreted as multiple arguments (instead of a single value), even if the value is escaped.
   See `curlOptsList` for a way to pass values with whitespaces in them.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`curlOptsList` (List of String; _optional_)
+`curlOptsList` (List of String; *optional*)
 : If specified, each element of this list will be passed as an argument to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
   This allows passing values that contain spaces, with no escaping needed.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`showURLs` (Boolean; _optional_)
+`showURLs` (Boolean; *optional*)
 : If set to `true`, this will stop `fetchurl` from downloading anything at all.
   Instead, it will output a list of all the URLs it would've used to download the content (after resolving `mirror://` URLs, for example).
   This is useful for debugging.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`meta` (Attribute Set; _optional_)
+`meta` (Attribute Set; *optional*)
 : Specifies any [meta-attributes](#chap-meta) for the derivation returned by `fetchurl`.
 
-  _Default value:_ `{}`.
+  *Default value:* `{}`.
 
-`passthru` (Attribute Set; _optional_)
+`passthru` (Attribute Set; *optional*)
 : Specifies any extra [`passthru`](#chap-passthru) attributes for the derivation returned by `fetchurl`.
   Note that `fetchurl` defines [`passthru` attributes of its own](#ssec-pkgs-fetchers-fetchurl-passthru-outputs).
   Attributes specified in `passthru` can override the default attributes returned by `fetchurl`.
 
-  _Default value:_ `{}`.
+  *Default value:* `{}`.
 
-`preferLocalBuild` (Boolean; _optional_)
+`preferLocalBuild` (Boolean; *optional*)
 : This is the same attribute as [defined in the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-preferLocalBuild).
   It is `true` by default because making a remote machine download the content just duplicates network traffic (since the local machine might download the results from the derivation anyway), but this could be useful in cases where network access is restricted on local machines.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`nativeBuildInputs` (List of Attribute Set; _optional_)
+`nativeBuildInputs` (List of Attribute Set; *optional*)
 : Additional packages needed to download the content.
   This is useful if you need extra packages for `postFetch` or `netrcPhase`, for example.
   Has the same semantics as in [](#var-stdenv-nativeBuildInputs).
   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how this can be used with `postFetch`.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
 ### Passthru outputs {#ssec-pkgs-fetchers-fetchurl-passthru-outputs}
 
@@ -547,17 +551,17 @@ This can be extended by specifying additional attributes, see [](#ex-fetchers-fe
 
 The attributes below are treated differently by `fetchzip` when compared to what `fetchurl` expects:
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 : Works as defined in `fetchurl`, but has a different default value than `fetchurl`.
 
-  _Default value:_ `"source"`.
+  *Default value:* `"source"`.
 
-`nativeBuildInputs` (List of Attribute Set; _optional_)
+`nativeBuildInputs` (List of Attribute Set; *optional*)
 : Works as defined in `fetchurl`, but it is also augmented by `fetchzip` to include packages to deal with additional archives (such as `.zip`).
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`postFetch` (String; _optional_)
+`postFetch` (String; *optional*)
 : Works as defined in `fetchurl`, but it is also augmented with the code needed to make `fetchzip` work.
 
   :::{.caution}
@@ -565,9 +569,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
   Consult the implementation of `fetchzip` for anything more involved.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`stripRoot` (Boolean; _optional_)
+`stripRoot` (Boolean; *optional*)
 : If `true`, the decompressed contents are moved one level up the directory tree.
 
   This is useful for archives that decompress into a single directory which commonly includes some values that change with time, such as version numbers.
@@ -577,9 +581,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
 
   This attribute is **not** passed through to `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`extension` (String or Null; _optional_)
+`extension` (String or Null; *optional*)
 : If set, the archive downloaded by `fetchzip` will be renamed to a filename with the extension specified in this attribute.
 
   This is useful when making `fetchzip` support additional types of archives, because the implementation may use the extension of an archive to determine whether they can decompress it.
@@ -587,17 +591,17 @@ The attributes below are treated differently by `fetchzip` when compared to what
 
   This attribute is **not** passed through to `fetchurl`.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`recursiveHash` (Boolean; _optional_)
+`recursiveHash` (Boolean; *optional*)
 : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash), but its default value is different than for `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`downloadToTemp` (Boolean; _optional_)
+`downloadToTemp` (Boolean; *optional*)
 : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp), but its default value is different than for `fetchurl`.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
 `extraPostFetch` **DEPRECATED**
 : This attribute is deprecated.
@@ -696,7 +700,9 @@ MSCREATE.DIR  PINBALL.DOC  PINBALL.MID	Sounds	     WAVEMIX.INF
 
 ## `fetchpatch` {#fetchpatch}
 
-`fetchpatch` works very similarly to `fetchurl` with the same arguments expected. It expects patch files as a source and performs normalization on them before computing the checksum. For example, it will remove comments or other unstable parts that are sometimes added by version control systems and can change over time.
+`fetchpatch` works very similarly to `fetchurl` with the same arguments expected.
+It expects patch files as a source and performs normalization on them before computing the checksum.
+For example, it will remove comments or other unstable parts that are sometimes added by version control systems and can change over time.
 
 - `relative`: Similar to using `git-diff`'s `--relative` flag, only keep changes inside the specified directory, making paths relative to it.
 - `stripLen`: Remove the first `stripLen` components of pathnames in the patch.
@@ -705,8 +711,7 @@ MSCREATE.DIR  PINBALL.DOC  PINBALL.MID	Sounds	     WAVEMIX.INF
 - `excludes`: Exclude files matching these patterns (applies after the above arguments).
 - `includes`: Include only files matching these patterns (applies after the above arguments).
 - `hunks`: Choose the specified hunks from each file (applies after the above arguments).
-  Note that you can specify a list of numbers or ranges of numbers
-  (for example, `[ 1 2 3 4 ]`, `[ "1-4" ]`, `[ "-4" ]`, or `[ "1-" ]` would all be the same effective range in a patch applying 4 hunks to a single file).
+  Note that you can specify a list of numbers or ranges of numbers (for example, `[ 1 2 3 4 ]`, `[ "1-4" ]`, `[ "-4" ]`, or `[ "1-" ]` would all be the same effective range in a patch applying 4 hunks to a single file).
 - `revert`: Revert the patch.
 
 Note that because the checksum is computed after applying these effects, using or modifying these arguments will have no effect unless the `hash` argument is changed as well.
@@ -718,11 +723,11 @@ Most other fetchers return a directory rather than a single file.
 ## `fetchDebianPatch` {#fetchdebianpatch}
 
 A wrapper around `fetchpatch`, which takes:
-- `patch` and `hash`: the patch's filename,
-  and its hash after normalization by `fetchpatch` ;
-- `pname`: the Debian source package's name ;
-- `version`: the upstream version number ;
-- `debianRevision`: the [Debian revision number] if applicable ;
+
+- `patch` and `hash`: the patch's filename, and its hash after normalization by `fetchpatch`;
+- `pname`: the Debian source package's name;
+- `version`: the upstream version number;
+- `debianRevision`: the [Debian revision number] if applicable;
 - the `area` of the Debian archive: `main` (default), `contrib`, or `non-free`.
 
 Here is an example of `fetchDebianPatch` in action:
@@ -752,23 +757,22 @@ buildPythonPackage rec {
 }
 ```
 
-Patches are fetched from `sources.debian.org`, and so must come from a
-package version that was uploaded to the Debian archive.  Packages may
-be removed from there once that specific version isn't in any suite
-anymore (stable, testing, unstable, etc.), so maintainers should use
-`copy-tarballs.pl` to archive the patch if it needs to be available
-longer-term.
+Patches are fetched from `sources.debian.org`, and so must come from a package version that was uploaded to the Debian archive.
+Packages may be removed from there once that specific version isn't in any suite anymore (stable, testing, unstable, etc.), so maintainers should use `copy-tarballs.pl` to archive the patch if it needs to be available longer-term.
 
 [Debian revision number]: https://www.debian.org/doc/debian-policy/ch-controlfields.html#version
 
 
 ## `fetchsvn` {#fetchsvn}
 
-Used with Subversion. Expects `url` to a Subversion directory, `rev`, and `hash`.
+Used with Subversion.
+Expects `url` to a Subversion directory, `rev`, and `hash`.
 
 ## `fetchgit` {#fetchgit}
 
-Used with Git. Expects `url` to a Git repo, `rev` or `tag`, and `hash`. `rev` in this case can be the full git commit id (SHA1 hash), or use `tag` for a tag name like `refs/tags/v1.0`.
+Used with Git.
+Expects `url` to a Git repo, `rev` or `tag`, and `hash`.
+`rev` in this case can be the full git commit id (SHA1 hash), or use `tag` for a tag name like `refs/tags/v1.0`.
 
 If you want to fetch a tag you should pass the `tag` parameter instead of `rev` which has the same effect as setting `rev = "refs/tags"/${version}"`.
 This is safer than just setting `rev = version` w.r.t. possible branch and tag name conflicts.
@@ -785,8 +789,7 @@ Additionally, the following optional arguments can be given:
 
 *`preFetch`* (String)
 
-: Shell code to be executed before the repository has been fetched, to allow
-  changing the environment the fetcher runs in.
+: Shell code to be executed before the repository has been fetched, to allow changing the environment the fetcher runs in.
 
 *`postFetch`* (String)
 
@@ -807,7 +810,9 @@ Additionally, the following optional arguments can be given:
 
 *`fetchTags`* (Boolean)
 
-: Whether to fetch all tags from the remote repository. This is useful when the build process needs to run `git describe` or other commands that require tag information to be available. This parameter implies `leaveDotGit`, as tags are stored in the `.git` directory.
+: Whether to fetch all tags from the remote repository.
+This is useful when the build process needs to run `git describe` or other commands that require tag information to be available.
+This parameter implies `leaveDotGit`, as tags are stored in the `.git` directory.
 
 *`sparseCheckout`* (List of String)
 
@@ -816,7 +821,7 @@ Additionally, the following optional arguments can be given:
 
   ::: {.example #ex-fetchgit-sparseCheckout}
 
-  # Use `sparseCheckout` to only include some directories:
+  # Use `sparseCheckout` to only include some directories
 
   ```nix
   { stdenv, fetchgit }:
@@ -839,34 +844,55 @@ Additionally, the following optional arguments can be given:
 
 *`rootDir`* (String)
 
-: When not empty, copy only contents of the subdirectory of the repository to the result. Automatically sets `sparseCheckout` and `nonConeMode` to avoid checking out any extra pieces. Incompatible with `leaveDotGit`.
+: When not empty, copy only contents of the subdirectory of the repository to the result.
+  Automatically sets `sparseCheckout` and `nonConeMode` to avoid checking out any extra pieces.
+  Incompatible with `leaveDotGit`.
 
 Some additional parameters for niche use-cases can be found listed in the function parameters in the declaration of `fetchgit`: `pkgs/build-support/fetchgit/default.nix`.
 Future parameters additions might also happen without immediately being documented here.
 
 ## `fetchfossil` {#fetchfossil}
 
-Used with Fossil. Expects `url` to a Fossil archive, `rev`, and `hash`.
+Used with Fossil.
+Expects `url` to a Fossil archive, `rev`, and `hash`.
 
 ## `fetchcvs` {#fetchcvs}
 
-Used with CVS. Expects `cvsRoot`, `tag`, and `hash`.
+Used with CVS.
+Expects `cvsRoot`, `tag`, and `hash`.
 
 ## `fetchhg` {#fetchhg}
 
-Used with Mercurial. Expects `url`, `rev`, `hash`, overridable with [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs).
+Used with Mercurial.
+Expects `url`, `rev`, `hash`, overridable with [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs).
 
-A number of fetcher functions wrap lower-level fetchers such as `fetchurl`, `fetchzip`, and `fetchgit`. They are mainly convenience functions intended for commonly used destinations of source code in Nixpkgs. These wrapper fetchers are listed below.
+A number of fetcher functions wrap lower-level fetchers such as `fetchurl`, `fetchzip`, and `fetchgit`.
+They are mainly convenience functions intended for commonly used destinations of source code in Nixpkgs.
+These wrapper fetchers are listed below.
 
 ## `fetchFromGitea`, `fetchFromForgejo` and `fetchFromCodeberg` {#fetchfromgitea}
 
-`fetchFromGitea`, also aliased to `fetchFromForgejo`, expects five arguments. `domain` is the Gitea/Forgejo server name. `owner` is a string corresponding to the user or organization that controls this repository. `repo` corresponds to the name of the software repository. These are located at the top of every Gitea/Forgejo HTML page as `owner`/`repo`. `rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git. Finally, `hash` corresponds to the hash of the extracted directory. Again, other hash algorithms are also available but `hash` is currently preferred.
+`fetchFromGitea`, also aliased to `fetchFromForgejo`, expects five arguments.
+`domain` is the Gitea/Forgejo server name.
+`owner` is a string corresponding to the user or organization that controls this repository.
+`repo` corresponds to the name of the software repository.
+These are located at the top of every Gitea/Forgejo HTML page as `owner`/`repo`.
+`rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git.
+Finally, `hash` corresponds to the hash of the extracted directory.
+Again, other hash algorithms are also available but `hash` is currently preferred.
 
 As <codeberg.org> is currently the most popular public Forgejo server, the `fetchFromCodeberg` fetcher is also available, which pre-fills the `domain` attribute.
 
 ## `fetchFromGitHub` {#fetchfromgithub}
 
-`fetchFromGitHub` expects four arguments. `owner` is a string corresponding to the GitHub user or organization that controls this repository. `repo` corresponds to the name of the software repository. These are located at the top of every GitHub HTML page as `owner`/`repo`. `rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git. If you need to fetch a tag however, you should prefer to use the `tag` parameter which achieves this in a safer way with less boilerplate. Finally, `hash` corresponds to the hash of the extracted directory. Again, other hash algorithms are also available, but `hash` is currently preferred.
+`fetchFromGitHub` expects four arguments.
+`owner` is a string corresponding to the GitHub user or organization that controls this repository.
+`repo` corresponds to the name of the software repository.
+These are located at the top of every GitHub HTML page as `owner`/`repo`.
+`rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git.
+If you need to fetch a tag however, you should prefer to use the `tag` parameter which achieves this in a safer way with less boilerplate.
+Finally, `hash` corresponds to the hash of the extracted directory.
+Again, other hash algorithms are also available, but `hash` is currently preferred.
 
 To use a different GitHub instance, use `githubBase` (defaults to `"github.com"`).
 
@@ -881,7 +907,8 @@ When `fetchgit` is used, refer to the `fetchgit` section for documentation of it
 
 ## `fetchFromHuggingFace` {#fetchfromhuggingface}
 
-`fetchFromHuggingFace` fetches repositories from Hugging Face Hub. It expects
+`fetchFromHuggingFace` fetches repositories from Hugging Face Hub.
+It expects
 `repoId`, exactly one of `rev` or `tag`, and `hash`.
 
 `repoId` must be in the form `repo` or `owner/repo`, so repositories such as
@@ -902,36 +929,35 @@ fetchFromHuggingFace {
 
 :::
 
-The optional `repoType` argument selects which Hugging Face Hub repository type
-to use:
+The optional `repoType` argument selects which Hugging Face Hub repository type to use:
 
 - `"model"` (default) fetches from `https://huggingface.co/<repo-id>`
 - `"dataset"` fetches from `https://huggingface.co/datasets/<repo-id>`
 - `"space"` fetches from `https://huggingface.co/spaces/<repo-id>`
 
-To use a different Hugging Face Hub instance, use `domain`
-(defaults to `"huggingface.co"`).
+To use a different Hugging Face Hub instance, use `domain` (defaults to `"huggingface.co"`).
 
-The optional `backend` argument defaults to `"xet"`. Because the Xet backend is
-not implemented yet, callers must currently set `backend = "lfs"`, which uses
-`fetchgit` with Git LFS enabled and defaults `fetchSubmodules` to `false`.
-`rootDir`, `sparseCheckout`, and low-level `fetchgit` options such as
-`deepClone`, `fetchTags`, `leaveDotGit`, and `branchName` are also supported.
+The optional `backend` argument defaults to `"xet"`.
+Because the Xet backend is not implemented yet, callers must currently set `backend = "lfs"`, which uses `fetchgit` with Git LFS enabled and defaults `fetchSubmodules` to `false`.
+`rootDir`, `sparseCheckout`, and low-level `fetchgit` options such as `deepClone`, `fetchTags`, `leaveDotGit`, and `branchName` are also supported.
 
 ## `fetchFromGitLab` {#fetchfromgitlab}
 
-This is used with GitLab repositories. It behaves similarly to `fetchFromGitHub`, and expects `owner`, `repo`, `rev`, and `hash`.
+This is used with GitLab repositories.
+It behaves similarly to `fetchFromGitHub`, and expects `owner`, `repo`, `rev`, and `hash`.
 
 To use a specific GitLab instance, use `domain` (defaults to `"gitlab.com"`).
 
 
 ## `fetchFromGitiles` {#fetchfromgitiles}
 
-This is used with Gitiles repositories. The arguments expected are similar to `fetchgit`.
+This is used with Gitiles repositories.
+The arguments expected are similar to `fetchgit`.
 
 ## `fetchFromBitbucket` {#fetchfrombitbucket}
 
-Used for repositories hosted on Bitbucket (`"bitbucket.org"`) owned by the Australian-based Atlassian Corporation. It requires an `owner` and `repo` argument which are both strings that reference the workspace ID and repository name hosted on Bitbucket cloud as well as either a `tag` or `rev` argument.
+Used for repositories hosted on Bitbucket (`"bitbucket.org"`) owned by the Australian-based Atlassian Corporation.
+It requires an `owner` and `repo` argument which are both strings that reference the workspace ID and repository name hosted on Bitbucket cloud as well as either a `tag` or `rev` argument.
 
 By default, `fetchFromBitbucket` will attempt to download a commit snapshot tarball at the specified `tag` or `rev` at `https://bitbucket.org/<owner>/<repo>/get/<tag-or-rev>.tar.gz`
 
@@ -945,27 +971,25 @@ When `fetchgit` is used, refer to the `fetchgit` section for documentation of it
 
 ## `fetchFromRepoOrCz` {#fetchfromrepoorcz}
 
-This is used with repo.or.cz repositories. The arguments expected are very similar to `fetchFromGitHub` above.
+This is used with repo.or.cz repositories.
+The arguments expected are very similar to `fetchFromGitHub` above.
 
 ## `fetchFromSourcehut` {#fetchfromsourcehut}
 
-This is used with sourcehut repositories. Similar to `fetchFromGitHub` above,
-it expects `owner`, `repo`, `rev` and `hash`, but don't forget the tilde (~)
-in front of the username! Expected arguments also include `vc` ("git" (default)
-or "hg"), `domain` and `fetchSubmodules`.
+This is used with sourcehut repositories.
+Similar to `fetchFromGitHub` above, it expects `owner`, `repo`, `rev` and `hash`, but don't forget the tilde (~) in front of the username! Expected arguments also include `vc` ("git" (default) or "hg"), `domain` and `fetchSubmodules`.
 
-If `fetchSubmodules` is `true`, `fetchFromSourcehut` uses `fetchgit`
-or `fetchhg` with `fetchSubmodules` or `fetchSubrepos` set to `true`,
-respectively. Otherwise, the fetcher uses `fetchzip`.
+If `fetchSubmodules` is `true`, `fetchFromSourcehut` uses `fetchgit` or `fetchhg` with `fetchSubmodules` or `fetchSubrepos` set to `true`, respectively.
+Otherwise, the fetcher uses `fetchzip`.
 
 ## `fetchFromRadicle` {#fetchfromradicle}
 
-This is used with Radicle repositories. The arguments expected are similar to `fetchgit`.
+This is used with Radicle repositories.
+The arguments expected are similar to `fetchgit`.
 
-Requires a `seed` argument (e.g. `seed.radicle.dev` or `rosa.radicle.network`) and a `repo` argument
-(the repository id *without* the `rad:` prefix). Also accepts an optional `node` argument which
-contains the id of the node from which to fetch the specified ref. If `node` is `null` (the
-default), a canonical ref is fetched instead.
+Requires a `seed` argument (e.g. `seed.radicle.dev` or `rosa.radicle.network`) and a `repo` argument (the repository id *without* the `rad:` prefix).
+Also accepts an optional `node` argument which contains the id of the node from which to fetch the specified ref.
+If `node` is `null` (the default), a canonical ref is fetched instead.
 
 ```nix
 fetchFromRadicle {
@@ -978,9 +1002,8 @@ fetchFromRadicle {
 
 ## `fetchRadiclePatch` {#fetchradiclepatch}
 
-`fetchRadiclePatch` works very similarly to `fetchFromRadicle` with almost the same arguments
-expected. However, instead of a `rev` or `tag` argument, a `revision` argument is expected, which
-contains the full revision id of the Radicle patch to fetch.
+`fetchRadiclePatch` works very similarly to `fetchFromRadicle` with almost the same arguments expected.
+However, instead of a `rev` or `tag` argument, a `revision` argument is expected, which contains the full revision id of the Radicle patch to fetch.
 
 ```nix
 fetchRadiclePatch {
@@ -993,9 +1016,9 @@ fetchRadiclePatch {
 
 ## `fetchFromTangled` {#fetchfromtangled}
 
-This is to be used with tangled repositories. `fetchFromTangled` works with
-very similar arguments to `fetchFromGithub`. However, instead of a `owner` and
-`repo`, a `did` argument is expected.
+This is to be used with tangled repositories.
+`fetchFromTangled` works with very similar arguments to `fetchFromGithub`.
+However, instead of a `owner` and `repo`, a `did` argument is expected.
 
 ```nix
 fetchFromTangled {
@@ -1010,7 +1033,8 @@ fetchFromTangled {
 `requireFile` allows requesting files that cannot be fetched automatically, but whose content is known.
 This is a useful last-resort workaround for license restrictions that prohibit redistribution, or for downloads that are only accessible after authenticating interactively in a browser.
 If the requested file is present in the Nix store, the resulting derivation will not be built, because its expected output is already available.
-Otherwise, the builder will run, but fail with a message explaining to the user how to provide the file. The following code, for example:
+Otherwise, the builder will run, but fail with a message explaining to the user how to provide the file.
+The following code, for example:
 
 ```nix
 requireFile {
@@ -1019,8 +1043,10 @@ requireFile {
   hash = "sha256-lL00+F7jjT71nlKJ7HRQuUQ7kkxVYlZh//5msD8sjeI=";
 }
 ```
+
 results in this error message:
-```
+
+```text
 ***
 Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
 Please go to https://www.oracle.com/java/technologies/javase-jdk11-downloads.html to download it yourself, and add it to the Nix store
@@ -1037,7 +1063,10 @@ It produces packages that cannot be built automatically.
 
 ## `fetchtorrent` {#fetchtorrent}
 
-`fetchtorrent` expects two arguments. `url` which can either be a Magnet URI (Magnet Link) such as `magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c` or an HTTP URL pointing to a `.torrent` file. It can also take a `config` argument which will craft a `settings.json` configuration file and give it to `transmission`, the underlying program that is performing the fetch. The available config options for `transmission` can be found [here](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md#options)
+`fetchtorrent` expects two arguments.
+`url` which can either be a Magnet URI (Magnet Link) such as `magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c` or an HTTP URL pointing to a `.torrent` file.
+It can also take a `config` argument which will craft a `settings.json` configuration file and give it to `transmission`, the underlying program that is performing the fetch.
+The available config options for `transmission` can be found [here](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md#options)
 
 ```nix
 { fetchtorrent }:
@@ -1055,17 +1084,23 @@ fetchtorrent {
 
 - `url`: Magnet URI (Magnet Link) such as `magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c` or an HTTP URL pointing to a `.torrent` file.
 
-- `backend`: Which bittorrent program to use. Default: `"transmission"`. Valid values are `"rqbit"` or `"transmission"`. These are the two most suitable torrent clients for fetching in a fixed-output derivation at the time of writing, as they can be easily exited after usage. `rqbit` is written in Rust and has a smaller closure size than `transmission`, and the performance and peer discovery properties differs between these clients, requiring experimentation to decide upon which is the best.
+- `backend`: Which bittorrent program to use.
+  Default: `"transmission"`.
+  Valid values are `"rqbit"` or `"transmission"`.
+  These are the two most suitable torrent clients for fetching in a fixed-output derivation at the time of writing, as they can be easily exited after usage.
+  `rqbit` is written in Rust and has a smaller closure size than `transmission`, and the performance and peer discovery properties differs between these clients, requiring experimentation to decide upon which is the best.
 
-- `config`: When using `transmission` as the `backend`, a json configuration can
-  be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
+- `config`: When using `transmission` as the `backend`, a json configuration can be supplied to transmission.
+  Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
 
 ## `fetchItchIo` {#fetchitchio}
 
-`fetchItchIo` is a fetcher for downloading game assets from [itch.io](https://itch.io/). It accepts these arguments:
+`fetchItchIo` is a fetcher for downloading game assets from [itch.io](https://itch.io/).
+It accepts these arguments:
 
 - `gameUrl`: The store page URL of the game.
-- `upload`: The numerical ID of the asset to download. To find the upload ID of an asset, check the basename of the request URL when you download the asset using a browser.
+- `upload`: The numerical ID of the asset to download.
+  To find the upload ID of an asset, check the basename of the request URL when you download the asset using a browser.
 - `hash`.
 - `name` (optional): The derivation name, often the filename of the asset.
 - `extraMessage` (optional): Extra message printed if the API key is not provided or if the account did not purchase the game.

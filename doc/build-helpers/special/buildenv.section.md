@@ -26,44 +26,45 @@ Unless otherwise noted, arguments can be overridden directly using [`<pkg>.overr
     The argument `paths` is passed as attribute `passthru.paths` to prevent unexpected context pollution.
     `passthru.paths` can be overridden with `<pkg>.overrideAttrs`.
 
--   `extraOutputsToInstall` (default to `[ ]`):
-    Package outputs to include in addition to what `meta.outputsToInstall` specifies.
+- `extraOutputsToInstall` (default to `[ ]`):
+  Package outputs to include in addition to what `meta.outputsToInstall` specifies.
 
--   `includeClosures` (default to `false`):
-    Whether to include closures of all input paths.
-    The list of the closure paths are constructed with `writeClosure`.
-    They are installed with lower priority and with build-time exceptions silenced.
+- `includeClosures` (default to `false`):
+  Whether to include closures of all input paths.
+  The list of the closure paths are constructed with `writeClosure`.
+  They are installed with lower priority and with build-time exceptions silenced.
 
--   `extraPrefix` (default to `""`):
-    Root the result in directory `"$out${extraPrefix}"`, e.g. `"/share"`.
+- `extraPrefix` (default to `""`):
+  Root the result in directory `"$out${extraPrefix}"`, e.g. `"/share"`.
 
--   `ignoreCollisions` (default: `false`):
-    Don't fail the build upon content collisions.
+- `ignoreCollisions` (default: `false`):
+  Don't fail the build upon content collisions.
 
--   `checkCollisionContents` (default: `true`):
-    If there is a collision, check whether the contents and permissions match; and only if not, throw a collision error.
+- `checkCollisionContents` (default: `true`):
+  If there is a collision, check whether the contents and permissions match; and only if not, throw a collision error.
 
--   `ignoreSingleFileOutputs` (default: `false`):
-    Don't fail the build upon single-file outputs.
+- `ignoreSingleFileOutputs` (default: `false`):
+  Don't fail the build upon single-file outputs.
 
--   `manifest` (default: `""`):
-    The manifest file (if any). A symlink `$out/manifest` will be created to it.
+- `manifest` (default: `""`):
+  The manifest file (if any).
+  A symlink `$out/manifest` will be created to it.
 
--   `pathsToLink` (default: `[ "/" ]`):
-    The paths (relative to each element of `paths`) that we want to symlink (e.g., `["/bin"]`).
-    Any file outside the directories in this list won't be symlinked into the produced environment.
+- `pathsToLink` (default: `[ "/" ]`):
+  The paths (relative to each element of `paths`) that we want to symlink (e.g., `["/bin"]`).
+  Any file outside the directories in this list won't be symlinked into the produced environment.
 
--   `postBuild` (default: `""`):
-    Shell commands to run after building the symlink tree.
+- `postBuild` (default: `""`):
+  Shell commands to run after building the symlink tree.
 
--   `passthru` and `meta` (default: `{ }`):
-    `stdenv.mkDerivation`-supported attributes not passing down to `builtins.derivation`.
+- `passthru` and `meta` (default: `{ }`):
+  `stdenv.mkDerivation`-supported attributes not passing down to `builtins.derivation`.
 
--   `derivationArgs` (default: `{ }`):
-    Additional `stdenv.mkDerivation` arguments, such as `nativeBuildInputs`/`buildInputs` for `postBuild` dependencies and setup hooks.
+- `derivationArgs` (default: `{ }`):
+  Additional `stdenv.mkDerivation` arguments, such as `nativeBuildInputs`/`buildInputs` for `postBuild` dependencies and setup hooks.
 
-    `derivationArgs` is not passed down to `stdenv.mkDerivation`.
-    Override its attributes directly via `<pkg>.overrideAttrs` and reference directly via `finalAttrs`.
+  `derivationArgs` is not passed down to `stdenv.mkDerivation`.
+  Override its attributes directly via `<pkg>.overrideAttrs` and reference directly via `finalAttrs`.
 
 ## Build-time exceptions {#sec-buildEnv-exceptions}
 

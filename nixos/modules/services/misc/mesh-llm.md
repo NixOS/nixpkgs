@@ -105,8 +105,8 @@ An owner identity attests that a node belongs to you.
 Meshes can then admit only owned nodes, and the console can save configuration.
 Create a keystore and give it to the service:
 
-```ShellSession
-$ mesh-llm auth init --no-passphrase --owner-key ./owner-keystore.json
+```bash
+mesh-llm auth init --no-passphrase --owner-key ./owner-keystore.json
 ```
 
 Without `--no-passphrase`, `auth init` locks a new keystore with a secret in the desktop's keychain when one is available, and the service can't read that.

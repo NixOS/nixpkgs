@@ -23,11 +23,13 @@ The IDEs live in by-name/:
 | RustRover                      | pkgs/by-name/ru/rust-rover/package.nix        |
 | WebStorm                       | pkgs/by-name/we/webstorm/package.nix          |
 
-## Tests:
+## Tests
+
 - To test the build process of every IDE (as well as the process for adding plugins), build `jetbrains.plugins.tests.empty`.
 - To test that plugins are correctly stored in the plugins directory, build `jetbrains.plugins.tests.stored-correctly`.
 
-## How to use plugins:
+## How to use plugins
+
  - Pass your IDE package and a list of plugin packages to `jetbrains.plugins.addPlugins`.
    E.g. `pkgs.jetbrains.plugins.addPlugins pkgs.intellij-idea [ ideavim ]`
  - The list has to contain drvs giving the directory contents of the plugin or a single `.jar` (executable).
@@ -37,7 +39,7 @@ Nixpkgs does not package JetBrains plugins, however you can use third-party sour
 Note that some plugins may not work without modification, if they are packaged in a way that is incompatible with NixOS.
 You can try installing such plugins from within the IDE instead.
 
-### Example derivations:
+### Example derivations
 
 #### "Normal" plugin
 
@@ -47,6 +49,7 @@ fetchzip {
   hash = "sha256-JShheBoOBiWM9HubMUJvBn4H3DnWykvqPyrmetaCZiM=";
 }
 ```
+
 #### "Single JAR file" plugin
 
 ```nix
@@ -57,7 +60,8 @@ fetchurl {
 }
 ```
 
-## How to update IDEs:
+## How to update IDEs
+
  - Run `./updater/main.py`.
    This will update binary and source IDEs.
    After this you can commit them.
@@ -66,6 +70,7 @@ fetchurl {
      The script then uses the `UPDATE_NIX_*` environment variables as documented.
 
 To keep things simple, the update script generates files within the package directory:
+
 - `version.json`: version information for binary packages, and `urls` for the package source.
 - `source_args.json`: arguments to pass to `mkJetBrainsSource` in source packages.
 - `maven_artefacts.json`: maven artefacts used by source packages.
@@ -73,21 +78,23 @@ To keep things simple, the update script generates files within the package dire
 Packages are responsible for importing these files, using `lib.importJSON`.
 Other than `maven_artefacts.json`, which is passed directly to `mkJetBrainsSource` as `mvnDeps`.
 
-## How to add an IDE:
+## How to add an IDE
+
  - Add a new derivation in `/pkgs/by-name/...`
  - Add an entry to the URL templates in `updater/updateInfo.json`
  - Add it to the table at the top ("IDE packages")
 
-### TODO:
+### TODO
+
  - get rid of remaining `overrideAttrs` in IDE drvs:
-   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886
-   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961
+   - see [@MattSturgeon's comment on PR #475183 (`r2655348886`)](https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886)
+   - see [@MattSturgeon's comment on PR #475183 (`r2655305961`)](https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961)
  - cleanup this TODO list, especially the following points, which (mostly) have been here since 2023
  - replace `libxcrypt-legacy` with `libxcrypt` when supported
  - make `jetbrains-remote-dev.patch` cleaner
  - is extraLdPath needed for IDEA?
  - from source builds:
-   - switch to Bazel builds, see https://github.com/NixOS/nixpkgs/pull/531637
+   - switch to Bazel builds, see [PR #531637](https://github.com/NixOS/nixpkgs/pull/531637)
    - remove timestamps in output `.jar` of `jps-bootstrap`
    - automated update scripts
    - fetch `.jar`s from stuff built in nixpkgs when available

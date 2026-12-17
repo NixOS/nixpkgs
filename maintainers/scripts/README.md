@@ -11,11 +11,10 @@ What follows is a (very incomplete) overview of available scripts.
 
 `get-maintainer.sh [selector] value` returns a JSON object describing a given nixpkgs maintainer, equivalent to `lib.maintainers.${x} // { handle = x; }`.
 
-This allows looking up a maintainer's attrset (including GitHub and Matrix handles, email address etc.) based on any of their handles, more correctly and
-robustly than text search through `maintainer-list.nix`.
+This allows looking up a maintainer's attrset (including GitHub and Matrix handles, email address etc.) based on any of their handles, more correctly and robustly than text search through `maintainer-list.nix`.
 
-```
-❯ ./get-maintainer.sh nicoo
+```shellsession
+$ ./get-maintainer.sh nicoo
 {
   "email": "nicoo@debian.org",
   "github": "nicoonoclaste",
@@ -46,6 +45,7 @@ robustly than text search through `maintainer-list.nix`.
 ```
 
 The maintainer is designated by a `selector` which must be one of:
+
 - `handle` (default): the maintainer's attribute name in `lib.maintainers`;
 - `email`, `name`, `github`, `githubId`, `matrix`:
   attributes of the maintainer's object, matched exactly; see [`maintainer-list.nix`] for the fields' definition.

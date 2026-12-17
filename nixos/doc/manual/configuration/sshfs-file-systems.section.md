@@ -10,12 +10,15 @@ It means that if you have SSH access to a machine, no additional setup is needed
 
 In NixOS, SSHFS is packaged as `sshfs`.
 Once installed, mounting a directory interactively is simple as running:
-```ShellSession
-$ sshfs my-user@example.com:/my-dir /mnt/my-dir
+
+```bash
+sshfs my-user@example.com:/my-dir /mnt/my-dir
 ```
+
 Like any other FUSE file system, the directory is unmounted using:
-```ShellSession
-$ fusermount -u /mnt/my-dir
+
+```bash
+fusermount -u /mnt/my-dir
 ```
 
 ## Non-interactive mounting {#sec-sshfs-non-interactive}
@@ -23,6 +26,7 @@ $ fusermount -u /mnt/my-dir
 Mounting non-interactively requires some precautions because `sshfs` will run at boot and under a different user (root).
 For obvious reason, you can't input a password, so public key authentication using an unencrypted key is needed.
 To create a new key without a passphrase you can do:
+
 ```ShellSession
 $ ssh-keygen -t ed25519 -P '' -f example-key
 Generating public/private ed25519 key pair.
@@ -31,11 +35,13 @@ Your public key has been saved in example-key.pub
 The key fingerprint is:
 SHA256:yjxl3UbTn31fLWeyLYTAKYJPRmzknjQZoyG8gSNEoIE my-user@workstation
 ```
+
 To keep the key safe, change the ownership to `root:root` and make sure the permissions are `600`:
 OpenSSH normally refuses to use the key if it's not well-protected.
 
 The file system can be configured in NixOS via the usual [fileSystems](#opt-fileSystems) option.
 Here's a typical setup:
+
 ```nix
 {
   fileSystems."/mnt/my-dir" = {
@@ -55,7 +61,9 @@ Here's a typical setup:
   };
 }
 ```
+
 More options from `ssh_config(5)` can be given as well, for example you can change the default SSH port or specify a jump proxy:
+
 ```nix
 {
   options = [
@@ -64,8 +72,10 @@ More options from `ssh_config(5)` can be given as well, for example you can chan
   ];
 }
 ```
+
 It's also possible to change the `ssh` command used by SSHFS to connect to the server.
 For example:
+
 ```nix
 {
   options = [
@@ -85,6 +95,7 @@ The escaping of spaces is needed because every option is written to the `/etc/fs
 
 If you're having a hard time figuring out why mounting is failing, you can add the option `"debug"`.
 This enables a verbose log in SSHFS that you can access via:
+
 ```ShellSession
 $ journalctl -u $(systemd-escape -p /mnt/my-dir/).mount
 Jun 22 11:41:18 workstation mount[87790]: SSHFS version 3.7.1

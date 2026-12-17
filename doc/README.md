@@ -26,9 +26,9 @@ Its index is [`nav.json`](./nav.json).
 
 Consider using the tooling in the documentation development environment.
 
-```ShellSession
-$ cd /path/to/nixpkgs/doc
-$ nix-shell
+```bash
+cd /path/to/nixpkgs/doc
+nix-shell
 ```
 
 ### Live preview
@@ -68,7 +68,7 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 - If creating a commit purely for documentation changes, format the commit message in the following way:
 
-  ```
+  ```text
   doc/component: (documentation summary)
 
   (Motivation for change, relevant links, additional information.)
@@ -76,8 +76,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
   Examples:
 
-  * doc/stdenv: update the kernel config documentation to use `nix-shell`
-  * doc/getting-started: add information about `nix-update-script`
+  - doc/stdenv: update the kernel config documentation to use `nix-shell`
+  - doc/getting-started: add information about `nix-update-script`
 
     Closes #216321.
 
@@ -87,16 +87,15 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 The Nixpkgs repository documentation follows a set of conventions.
 
-* prose and technical writing follows the [style guide](./styleguide.md);
-* source files can use the [supported markdown features](#syntax);
+- prose and technical writing follows the [style guide](./styleguide.md);
+- source files can use the [supported markdown features](#syntax);
 
 ### Writing Function Documentation
 
 Function documentation is *reference documentation*, for which
 [diataxis Reference documentation](https://diataxis.fr/reference/) (8 minutes) is **mandatory reading**.
 
-On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation:
-the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
+On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation: the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
 For example:
 
 ```nix
@@ -158,6 +157,7 @@ dockerTools.buildLayeredImage {
 
 When showing inputs/outputs of any [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), such as a shell or the Nix REPL, use a format as you'd see in the REPL, while trying to visually separate inputs from outputs.
 This means that for a shell, you should use a format like the following:
+
 ```shell
 $ nix-build -A hello '<nixpkgs>' \
   --option require-sigs false \
@@ -165,13 +165,16 @@ $ nix-build -A hello '<nixpkgs>' \
   --option substituters file:///tmp/hello-cache
 /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1
 ```
+
 Note how the input is preceded by `$` on the first line and indented on subsequent lines, and how the output is provided as you'd see on the shell.
 
 For the Nix REPL, you should use a format like the following:
+
 ```shell
 nix-repl> builtins.attrNames { a = 1; b = 2; }
 [ "a" "b" ]
 ```
+
 Note how the input is preceded by `nix-repl>` and the output is provided as you'd see on the Nix REPL.
 
 ### Headings for inputs, outputs and examples
@@ -181,7 +184,8 @@ Keep examples as the last nested heading, and link to the examples wherever appl
 
 The purpose of this convention is to provide a familiar structure for navigating the manual, so any reader can expect to find content related to inputs in an "inputs" heading, examples in an "examples" heading, and so on.
 An example:
-```
+
+```markdown
 ## buildImage
 
 Some explanation about the function here.
@@ -233,7 +237,8 @@ Otherwise, just describe the single argument or start the arguments' definition 
 
 *`config`* (Attribute set)
 
-: Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
+: Introduce the parameter.
+  Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
 
   `outputHash` (String; _optional_)
 
@@ -243,17 +248,17 @@ Otherwise, just describe the single argument or start the arguments' definition 
 ```
 
 Checklist:
+
 - Start with a synopsis, to show the order of positional arguments.
 - Metavariables are in emphasized code spans: ``` *`arg1`* ```.
   Metavariables are placeholders where users may write arbitrary expressions.
   This includes positional arguments.
 - Attribute names are regular code spans: ``` `attr1` ```.
-  These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
-- _optional_ attributes have a _`Default:`_ if it's easily described as a value.
-- _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
+  These identifiers can *not* be picked freely by users, so they are *not* metavariables.
+- *optional* attributes have a *`Default:`* if it's easily described as a value.
+- *optional* attributes have a *`Default behavior:`* if it's not easily described using a value.
 - Nix types aren't in code spans, because they are not code
-- Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
-
+- Nix types are capitalized, to distinguish them from the camelCase Module System types, which *are* code and behave like functions.
 
 ## Syntax
 
@@ -262,11 +267,11 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is writt
 Additional syntax extensions are available, all of which can be used in NixOS option documentation.
 The following extensions are currently used:
 
-#### Tables
+### Tables
 
 Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
 
-#### Anchors
+### Anchors
 
 Explicitly defined **anchors** on headings, to allow linking to sections.
 These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
@@ -280,7 +285,7 @@ It uses the widely compatible [header attributes](https://github.com/jgm/commonm
 > [!Note]
 > NixOS option documentation does not support headings in general.
 
-#### Inline Anchors
+### Inline Anchors
 
 Allow linking to an arbitrary place in the text (e.g. individual list items, sentences…).
 
@@ -290,20 +295,19 @@ They are defined using a hybrid of the link syntax with the attributes syntax kn
 - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
 ```
 
-#### Automatic links
+### Automatic links
 
 If you **omit a link text** for a link pointing to a section, the text will be substituted automatically.
 For example `[](#chap-contributing)`.
 
 This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
 
-
-#### HTML
+### HTML
 
 Inlining HTML is not allowed.
 Parts of the documentation get rendered to various non-HTML formats, such as man pages in the case of NixOS manual.
 
-#### Roles
+### Roles
 
 If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``.
 The references will turn into links when a mapping exists in [`doc/manpage-urls.json`](./manpage-urls.json).
@@ -321,11 +325,11 @@ The values will be formatted as inline `<code>` elements.
 
 These literal kinds are used mostly in NixOS option documentation.
 
-#### Admonitions
+### Admonitions
 
 Set off from the text to bring attention to something.
 
-It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
+It uses pandoc's [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
 
 ```markdown
 ::: {.warning}
@@ -354,7 +358,7 @@ Text for the example.
 :::
 ```
 
-#### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
+### [Definition lists](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md)
 
 For defining a group of terms:
 
@@ -366,7 +370,7 @@ Watermelon
 :   Green fruit with red flesh
 ```
 
-#### Examples
+### Examples
 
 To define a referenceable figure use the following fencing:
 
@@ -401,7 +405,7 @@ To define a referenceable figure use the following fencing:
 Defining figures through the `figure` fencing class adds them to a `List of Figures` after the `Table of Contents`.
 Though this is not shown in the rendered documentation on nixos.org.
 
-#### Footnotes
+### Footnotes
 
 To add a footnote explanation, use the following syntax:
 
@@ -411,7 +415,7 @@ Sometimes it's better to add context [^context] in a footnote.
 [^context]: This explanation will be rendered at the end of the chapter.
 ```
 
-#### Inline comments
+### Inline comments
 
 Inline comments are supported with following syntax:
 
@@ -421,7 +425,7 @@ Inline comments are supported with following syntax:
 
 The comments will not be rendered in the rendered HTML.
 
-#### Link reference definitions
+### Link reference definitions
 
 Links can reference a label, for example, to make the link target reusable:
 
@@ -435,7 +439,7 @@ Reference links can also be used to [shorten URLs][url-id] and keep the markdown
 
 This syntax is taken from [CommonMark](https://spec.commonmark.org/0.30/#link-reference-definitions).
 
-#### Typographic replacements
+### Typographic replacements
 
 Typographic replacements are enabled.
 Check the [list of possible replacement patterns](https://github.com/executablebooks/markdown-it-py/blob/3613e8016ecafe21709471ee0032a90a4157c2d1/markdown_it/rules_core/replacements.py#L1-L15).
