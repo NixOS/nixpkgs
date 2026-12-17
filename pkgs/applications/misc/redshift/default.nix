@@ -10,13 +10,10 @@
   libtool,
   pkg-config,
   wrapGAppsHook3,
-  wrapPython,
   gobject-introspection,
   wayland-scanner,
   gtk3,
-  python,
-  pygobject3,
-  pyxdg,
+  python3Packages,
 
   withQuartz ? stdenv.hostPlatform.isDarwin,
   withRandr ? stdenv.hostPlatform.isLinux,
@@ -29,7 +26,7 @@
   withGeolocation ? true,
   withCoreLocation ? withGeolocation && stdenv.hostPlatform.isDarwin,
   withGeoclue ? withGeolocation && stdenv.hostPlatform.isLinux,
-  geoclue,
+  geoclue2,
   withAppIndicator ? stdenv.hostPlatform.isLinux,
   libappindicator,
   libayatana-appindicator,
@@ -63,9 +60,9 @@ let
         libtool
         pkg-config
         wrapGAppsHook3
-        wrapPython
+        python3Packages.wrapPython
         gobject-introspection
-        python
+        python3Packages.python
       ]
       ++ lib.optionals (pname == "gammastep") [ wayland-scanner ];
 
@@ -86,7 +83,7 @@ let
         gtk3
       ]
       ++ lib.optional withRandr libxcb
-      ++ lib.optional withGeoclue geoclue
+      ++ lib.optional withGeoclue geoclue2
       ++ lib.optional withDrm libdrm
       ++ lib.optional withVidmode libxxf86vm
       ++ lib.optional withAppIndicator (
@@ -94,8 +91,8 @@ let
       );
 
       pythonPath = [
-        pygobject3
-        pyxdg
+        python3Packages.pygobject3
+        python3Packages.pyxdg
       ];
 
       preConfigure = "./bootstrap";
