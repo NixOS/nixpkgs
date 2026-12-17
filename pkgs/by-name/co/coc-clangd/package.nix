@@ -7,16 +7,16 @@
 
 buildNpmPackage {
   pname = "coc-clangd";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "clangd";
     repo = "coc-clangd";
-    rev = "c923267424744bed7a124f847e463d926554e701";
-    hash = "sha256-T5RnOpSMyoF7eC3grCCjcCHn7TImu3BYNI0XnoFrNf8=";
+    rev = "b74294d526b7f3628c7de91cf936e04ad287a0f9";
+    hash = "sha256-w5+9HBR6R0rNHywjEW/uxIdmeZeplNcKHYp3f++PJCE=";
   };
 
-  npmDepsHash = "sha256-aS7c0nRNuGJij8hx/7HqDh6g5P1NCjjwTTh6qOfRr7E=";
+  npmDepsHash = "sha256-m+u2iNBDYp0ECQf2HIfC0JQUPHEZMBfoO0tIWUn4agM=";
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
