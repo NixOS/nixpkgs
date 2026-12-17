@@ -22596,12 +22596,12 @@ final: prev: {
 
   vim-lsp-settings = buildVimPlugin {
     pname = "vim-lsp-settings";
-    version = "0.0.1-unstable-2026-12-11";
+    version = "0.0.2";
     src = fetchFromGitHub {
       owner = "mattn";
       repo = "vim-lsp-settings";
-      rev = "ed332e0fcf5ccd4bc19cae133bc268cbe4125b73";
-      hash = "sha256-gPBredHQ2AEXOji/oJevefc1ncCXoE0gm1FT3LTvn+M=";
+      tag = "v0.0.2";
+      hash = "sha256-u1BgpcF4jSA0lFUaSSf01MQj9b5VUQdej39OmTLRno0=";
     };
     meta.homepage = "https://github.com/mattn/vim-lsp-settings/";
     meta.license = getLicenseFromSpdxId "MIT";
