@@ -4,8 +4,6 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  python3,
-  glslang,
   libffi,
   libx11,
   libxau,
@@ -14,7 +12,6 @@
   libxrandr,
   vulkan-headers,
   vulkan-loader,
-  vulkan-volk,
   wayland,
   wayland-protocols,
   wayland-scanner,
@@ -48,15 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
-    python3
     wayland-scanner
   ];
 
   buildInputs = [
-    glslang
     vulkan-headers
     vulkan-loader
-    vulkan-volk
     wayland-scanner
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
@@ -81,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_ICD=OFF"
     # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
     "-DCMAKE_INSTALL_RPATH=${libraryPath}"
-    "-DGLSLANG_INSTALL_DIR=${glslang}"
     # Hide dev warnings that are useless for packaging
     "-Wno-dev"
   ]
