@@ -25,7 +25,13 @@ maven.buildMavenPackage rec {
   };
 
   mvnJdk = jdk17;
-  mvnHash = "sha256-5dBBm9o2bOFnl8gKQuPUV3+nh7qqF9EsCotEMPbqyM0=";
+  mvnHash = "sha256-rDg45amaVjTMJgcAj3pCxzCw97L/4TP+sSb9ziwARZg=";
+
+  # lsp4j-jsonrpc declares gson with a version range and some transitive Google
+  # deps do the same for error_prone_annotations; maven resolves these
+  # non-deterministically (differently between online fetch and offline build),
+  # which makes the fetched dependency set and thus mvnHash unstable.
+  patches = [ ./pin-transitive-deps.patch ];
 
   # Disables failing tests which either need network access or are flaky.
   mvnParameters = lib.escapeShellArgs [
