@@ -1129,13 +1129,13 @@
     "vendorHash": "sha256-ajQUpLMVI9ni34Vjk+j1bOzzw16wfgy1LoPUIvcy7aE="
   },
   "rootlyhq_rootly": {
-    "hash": "sha256-Bvw8sjL7sJ/cD1Ef9jgMDSJRcKMbd3x5ZEb5voakNKM=",
+    "hash": "sha256-omYOUHwgxyf7YR/Hm/6KhtxRJh2Ca04QvEvfTSQZlEk=",
     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
     "owner": "rootlyhq",
     "repo": "terraform-provider-rootly",
-    "rev": "v5.28.0",
+    "rev": "v5.32.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UGtvjpDraOrfLXReFOIwmdITgXnbNzvNua0E7pI+6KE="
+    "vendorHash": "sha256-De/VcoOzg+vS/9rUZiWE+928/allY2OXdBmDi2umJHE="
   },
   "rundeck_rundeck": {
     "hash": "sha256-g8unbz8+UGLiAOJju6E2bLkygvZgHkv173PdMDefmrc=",
