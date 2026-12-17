@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "icalendar";
-  version = "7.3.2";
+  version = "7.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCalendar";
     repo = "icalendar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6fvSrE1P4wMT8eJH5I7rcE3P7tGlBVNHaYwfvCPEJ6c=";
+    hash = "sha256-c0dpWdeJoCYSVeQZEnZEFuAC/nAWTY3b3b0zkopSi/U=";
   };
 
   patches = [
