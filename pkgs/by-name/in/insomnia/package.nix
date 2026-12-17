@@ -7,18 +7,18 @@
 }:
 let
   pname = "insomnia";
-  version = "13.3.1";
+  version = "13.5.0";
 
   src =
     fetchurl
       {
         aarch64-darwin = {
           url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.dmg";
-          hash = "sha256-rW5iYPCDFi5h6Hm5nyfWm5NK482/aBfdsoSs2KQwJlA=";
+          hash = "sha256-vxDcjgvVljaTi5Ei/JV2MvdOWohDtvUREByQg8OnMzc=";
         };
         x86_64-linux = {
           url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.AppImage";
-          hash = "sha256-zKrbI9XAvi3euBeGXaGn+8NC2epm76m5RD+BCARBJdY=";
+          hash = "sha256-yTYHgv/dCpEpq2ehY2GJ210hQJx9zCQQ7DP8nYZhN8U=";
         };
       }
       .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
