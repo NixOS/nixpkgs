@@ -26,12 +26,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "circt";
-  version = "1.164.0";
+  version = "1.166.0";
   src = fetchFromGitHub {
     owner = "llvm";
     repo = "circt";
     tag = "firtool-${finalAttrs.version}";
-    hash = "sha256-ns526rwgRbQBAaYZfFauCa+WCwjoDILK31/eeu+BddY=";
+    hash = "sha256-ygFTlwpA+ivpjgwq6P5ZxQdhEjCipel4rGtvEH9RDKs=";
     fetchSubmodules = true;
   };
 
