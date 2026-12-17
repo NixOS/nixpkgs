@@ -25068,6 +25068,11 @@
     githubId = 50867187;
     name = "Rakesh Gupta";
   };
+  RakTikoo = {
+    github = "RakTikoo";
+    githubId = 20030908;
+    name = "Rakshit Tikoo";
+  };
   ralismark = {
     email = "nixpkgs@ralismark.xyz";
     github = "ralismark";
