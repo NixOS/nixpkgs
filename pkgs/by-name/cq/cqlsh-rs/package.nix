@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cqlsh-rs";
-  version = "0.5.18";
+  version = "0.5.20";
 
   src = fetchFromGitHub {
     owner = "scylladb";
     repo = "cqlsh-rs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ZLBMXFpjg+9PYnSKXoXmGEmKt3I23NdBddkGP7qZTOE=";
+    hash = "sha256-/Gx41FWpshB2DVq4nzW8Hx2nEaACQyClJLfr2FQAF+A=";
   };
 
-  cargoHash = "sha256-A53V1jUpdhvX/+O9u1tseq3EnldClXLmScGuGgA+wK0=";
+  cargoHash = "sha256-aWmhf4HXZwyGi5yL70XJmU1i6KSfRfWO3AVS0V++ZdM=";
 
   __structuredAttrs = true;
 
