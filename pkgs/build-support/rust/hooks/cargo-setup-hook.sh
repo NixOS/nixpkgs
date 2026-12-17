@@ -156,7 +156,21 @@ cargoSetupBuildJobs() {
   export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-$NIX_BUILD_CORES}"
 }
 
-postUnpackHooks+=(cargoSetupBuildJobs)
+# Bridge pkg-config-wrapper's *_FOR_BUILD environment variables to the
+# HOST_PKG_CONFIG* variables read by Rust's pkg-config crate so build scripts
+# and proc-macros with native C build-dependencies find build-platform .pc
+# files when cross-compiling.
+cargoSetupPkgConfig() {
+  if [ -n "${PKG_CONFIG_FOR_BUILD-}" ] && [ -z "${HOST_PKG_CONFIG-}" ]; then
+    export HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"
+  fi
+  if [ -n "${PKG_CONFIG_PATH_FOR_BUILD-}" ] && [ -z "${HOST_PKG_CONFIG_PATH-}" ]; then
+    export HOST_PKG_CONFIG_PATH="$PKG_CONFIG_PATH_FOR_BUILD"
+  fi
+  @crossPkgConfigAllowCross@
+}
+
+postUnpackHooks+=(cargoSetupBuildJobs cargoSetupPkgConfig)
 
 if [[ -z "${dontCargoUseSystemLibs-}" ]]; then
   preConfigureHooks+=(cargoUseSystemLibs)

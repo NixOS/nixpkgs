@@ -82,6 +82,10 @@
       # inputs do not cause us to find the wrong `diff`.
       diff = "${lib.getBin diffutils}/bin/diff";
 
+      crossPkgConfigAllowCross = lib.optionalString (
+        stdenv.hostPlatform.config != stdenv.targetPlatform.config
+      ) ''export PKG_CONFIG_ALLOW_CROSS="''${PKG_CONFIG_ALLOW_CROSS:-1}"'';
+
       cargoConfig =
         lib.optionalString (stdenv.hostPlatform.config != stdenv.targetPlatform.config) ''
           [target."${stdenv.targetPlatform.rust.rustcTarget}"]
