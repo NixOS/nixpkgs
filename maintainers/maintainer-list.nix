@@ -27519,6 +27519,11 @@
     githubId = 18403034;
     name = "Shaddy";
   };
+  shadow-x78 = {
+    github = "shadow-x78";
+    githubId = 107577376;
+    name = "SHADOW-x78";
+  };
   shadowapex = {
     email = "shadowapex@gmail.com";
     github = "ShadowApex";
