@@ -53,7 +53,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libinput";
-  version = "1.33.0";
+  version = "1.33.1";
 
   outputs = [
     "bin"
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libinput";
     repo = "libinput";
     tag = finalAttrs.version;
-    hash = "sha256-4LJv98JW2UUfFpukn4L47Kt+DXb3pa8uSzew8k2uo1k=";
+    hash = "sha256-LwAxnx+/nnWavsEXnmYxHkxHukm/wvupmS5enK2ShaA=";
   };
 
   nativeBuildInputs = [
