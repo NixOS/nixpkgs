@@ -20,6 +20,24 @@
   "module-services-jellystat-troubleshooting": [
     "index.html#module-services-jellystat-troubleshooting"
   ],
+  "module-services-linux-voice-assistant": [
+    "index.html#module-services-linux-voice-assistant"
+  ],
+  "module-services-linux-voice-assistant-audio": [
+    "index.html#module-services-linux-voice-assistant-audio"
+  ],
+  "module-services-linux-voice-assistant-audio-session": [
+    "index.html#module-services-linux-voice-assistant-audio-session"
+  ],
+  "module-services-linux-voice-assistant-audio-system-wide": [
+    "index.html#module-services-linux-voice-assistant-audio-system-wide"
+  ],
+  "module-services-linux-voice-assistant-basic-usage": [
+    "index.html#module-services-linux-voice-assistant-basic-usage"
+  ],
+  "module-services-linux-voice-assistant-wake-words": [
+    "index.html#module-services-linux-voice-assistant-wake-words"
+  ],
   "module-services-mesh-llm": [
     "index.html#module-services-mesh-llm"
   ],
