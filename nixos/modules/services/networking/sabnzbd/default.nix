@@ -163,7 +163,17 @@ in
           freeformType = (configObjIni { }).type;
           config = {
             misc = {
-              config_conversion_version = mkOptionDefault 4;
+              # we skip conversion 5 to avoid resetting pipelining_requests on every start
+              config_conversion_version = mkOptionDefault (
+                if
+                  cfg.configFile == null
+                  && !cfg.allowConfigWrite
+                  && lib.versionAtLeast (lib.getVersion cfg.package) "5.0"
+                then
+                  5
+                else
+                  4
+              );
               # config_lock = 1 turns the alert that the config is read-only from an error
               # into a warning. But the warnings still come, and additionally read access
               # to the config from the web ui is blocked as well, so better keep it at 0
