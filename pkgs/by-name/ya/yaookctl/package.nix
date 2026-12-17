@@ -6,13 +6,13 @@
 }:
 python3.pkgs.buildPythonApplication {
   pname = "yaookctl";
-  version = "0-unstable-2026-11-26";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitLab {
     owner = "yaook";
     repo = "yaookctl";
-    rev = "2f80e460ec2f456c17edff05260bc1984b21dd7d";
-    hash = "sha256-YxZP6wpEp9YH2cWdZBHl2fudd9Ij6Frr8B7Cw4WpIwc=";
+    rev = "3deb8f42bf0e13ca03daf26bef38b25667356a10";
+    hash = "sha256-PTlP2d5QFhWrr/IstZPmr+n+0t+pxxWvpnGMyX8EhZw=";
   };
 
   pyproject = true;
