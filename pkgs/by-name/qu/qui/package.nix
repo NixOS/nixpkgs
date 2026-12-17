@@ -61,7 +61,12 @@ buildGo127Module (finalAttrs: {
     cp -r ${finalAttrs.qui-web}/* web/dist
   '';
 
-  subPackages = [ "cmd/qui" ];
+  excludedPackages = [
+    "internal/automationsgen"
+    "internal/testutil/fakebrrbin/serve"
+    "internal/testutil/postgres"
+    "scripts"
+  ];
 
   ldflags = [
     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
