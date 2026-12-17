@@ -19997,6 +19997,12 @@
     githubId = 19229302;
     name = "Simon";
   };
+  MinzeKoi = {
+    email = "minze2026@163.com";
+    github = "MinzeKoi";
+    githubId = 294686808;
+    name = "Minze";
+  };
   mio = {
     name = "Mio";
     email = "mio-aotearoa@mio19.uk";
