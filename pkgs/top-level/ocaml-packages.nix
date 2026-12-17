@@ -731,6 +731,8 @@ let
 
         frama-c-metacsl = callPackage ../development/ocaml-modules/frama-c-metacsl { };
 
+        frama-c-typestates = callPackage ../development/ocaml-modules/frama-c-typestates { };
+
         frei0r = callPackage ../development/ocaml-modules/frei0r {
           inherit (pkgs) frei0r;
         };
