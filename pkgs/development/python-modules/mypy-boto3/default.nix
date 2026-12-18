@@ -1394,8 +1394,8 @@ in
       "sha256-pJX/W2v1Hoao37mQaqHs0v7NYiuvuGwlAnnKxL9k4SE=";
 
   mypy-boto3-wafv2 =
-    buildMypyBoto3Package "wafv2" "1.44.16"
-      "sha256-0f2S1jWUMJbkdDsw3DfMqsgwP3+jq9LCv5TT5ZBybAo=";
+    buildMypyBoto3Package "wafv2" "1.45.0"
+      "sha256-vsL12pwrG0A1T/tmBf/uySZiadnVY9T04/Yw7NQ7OV8=";
 
   mypy-boto3-wellarchitected =
     buildMypyBoto3Package "wellarchitected" "1.44.4"
