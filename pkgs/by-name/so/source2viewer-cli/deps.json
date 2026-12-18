@@ -6,8 +6,8 @@
   },
   {
     "pname": "ConsoleAppFramework",
-    "version": "5.7.13",
-    "hash": "sha256-ZI9IqVb5EjVbvItoqYj4PBaxWqUZ3LCmPXvTnJh3Yfg="
+    "version": "5.8.1",
+    "hash": "sha256-jBPAhHkAjRO/Tm7ioPT6hISmFTQ+nzl3MpFsZrmgKH8="
   },
   {
     "pname": "K4os.Compression.LZ4",
@@ -16,13 +16,18 @@
   },
   {
     "pname": "KeyValues2",
-    "version": "2.0.0-rc2",
-    "hash": "sha256-neFNGm6VwV4Hq4YNgjgGJNnht5MuljJP6hoomdv5Pn8="
+    "version": "2.0.0-rc3",
+    "hash": "sha256-C8GTPUvdfm5I70inuCG7RBbRfEeYApRfWFpVl+k1o8k="
   },
   {
     "pname": "Microsoft.CodeAnalysis.Analyzers",
     "version": "3.11.0",
     "hash": "sha256-hQ2l6E6PO4m7i+ZsfFlEx+93UsLPo4IY3wDkNG11/Sw="
+  },
+  {
+    "pname": "Microsoft.CodeAnalysis.BannedApiAnalyzers",
+    "version": "5.6.0",
+    "hash": "sha256-8u9rXL1+wCfYcpPlGpjJGmifyWdh+oA/eoWGPzecY4w="
   },
   {
     "pname": "Microsoft.CodeAnalysis.Common",
@@ -51,23 +56,23 @@
   },
   {
     "pname": "SkiaSharp",
-    "version": "4.153.1",
-    "hash": "sha256-nPD6aBIj1JVr+9N5lcnqqNJZk1rj0ZX6xoH/mk6cSBY="
+    "version": "4.156.1",
+    "hash": "sha256-xcOhAkKk6awfes70vD8MqE6e+ZPyh2JE6CCC6zAOhQQ="
   },
   {
     "pname": "SkiaSharp.NativeAssets.Linux.NoDependencies",
-    "version": "4.153.1",
-    "hash": "sha256-FnhXLdXRSIw/OYkkYL7BbCsJQkifOlFJq/vLrj2lNDE="
+    "version": "4.156.1",
+    "hash": "sha256-HdyB4pWyhsQn9jWZWtokiQkNcbR6WR8E1Pq40trB5c0="
   },
   {
     "pname": "SkiaSharp.NativeAssets.macOS",
-    "version": "4.153.1",
-    "hash": "sha256-2olnSU6xHYgUlND9JWKJMXTpIFbUHCLJB7KjbK8QMsk="
+    "version": "4.156.1",
+    "hash": "sha256-wDWG7oKVr3iIaXKPL/o4EGcYO5H8gmkeHlXzyIy8ULs="
   },
   {
     "pname": "SkiaSharp.NativeAssets.Win32",
-    "version": "4.153.1",
-    "hash": "sha256-wnsEM40eTUAMIN5TQ1YxC5lx4SPggccyr5flb1Vy4a4="
+    "version": "4.156.1",
+    "hash": "sha256-BdsgIq8B9vIOkdUvuR8UlXFP0w/V/AmsXTbEOvy1ci8="
   },
   {
     "pname": "System.Buffers",
