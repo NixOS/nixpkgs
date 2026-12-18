@@ -67,5 +67,5 @@ in
     };
   };
 
-  meta.maintainers = with lib.maintainers; [ malix ];
+  meta.maintainers = pkgs.rayfish.meta.maintainers ++ [ lib.maintainers.malix ];
 }
