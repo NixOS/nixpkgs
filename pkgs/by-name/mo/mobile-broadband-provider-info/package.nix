@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
     description = "Mobile broadband service provider database";
     homepage = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info";
     changelog = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/blob/${version}/NEWS?ref_type=tags";
-    license = lib.licenses.publicDomain;
+    license = lib.licenses.cc-pddc;
     maintainers = [ ];
     platforms = lib.platforms.all;
   };
