@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "goeland";
-  version = "0.30.1";
+  version = "0.31.0";
 
   src = fetchFromGitHub {
     owner = "slurdge";
     repo = "goeland";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-AdG9oWWIG2rci9GIqOemvfKCnK63I8hVStS6W5c35Qk=";
+    sha256 = "sha256-ZIWXF9S/mEjZc+edopA5LjX2W2y57uJ/DOzw/lpYrIY=";
   };
 
-  vendorHash = "sha256-zd5rh2RRbsrheLcgJUf51Krm1UxvK/dWuce5e5R6LBE=";
+  vendorHash = "sha256-HLBwewkmsz3RH/CsGrQOw+6hZvbmzNmO2L97xQ2nLSI=";
 
   ldflags = [
     "-s"
