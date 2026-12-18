@@ -1,17 +1,17 @@
 {
-  "version": "3.294.0",
+  "version": "3.298.0",
   "assets": {
     "x86_64-linux": {
-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.294.0/mirrord_linux_x86_64",
-      "hash": "sha256-3nScDjADbJ9CvZXUjHXxYSpvkXbxLmJKGOiN8zEtv/o="
+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_linux_x86_64",
+      "hash": "sha256-XqSSAGHjKiy6apceTLa4IqeFUT1IVe+1PLfA/nURe7c="
     },
     "aarch64-linux": {
-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.294.0/mirrord_linux_aarch64",
-      "hash": "sha256-EPOaLn8I2qDAO/1nXhXs5zbXTitNCZu5XhP7rGmv01M="
+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_linux_aarch64",
+      "hash": "sha256-E/gY3D001R/FjfRL3IrLPUt581aBGvfExQflPsyUTD4="
     },
     "aarch64-darwin": {
-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.294.0/mirrord_mac_universal",
-      "hash": "sha256-MFrIzwcyl5CTeEic+ZDciWVpAsqun3vBC3xCOn+yQYU="
+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_mac_universal",
+      "hash": "sha256-CO4Up9sCtwAVKJtWS6yCA0wFnAzwww2NY0lhkNZdhFI="
     }
   }
 }
