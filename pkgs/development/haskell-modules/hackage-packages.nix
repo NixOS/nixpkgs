@@ -215323,8 +215323,7 @@ self: {
       ];
       description = "A Haskell library for parsing text into structured data";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
+      maintainers = [ lib.maintainers.charludo ];
     }
   ) { };
 

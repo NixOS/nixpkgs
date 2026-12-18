@@ -25,16 +25,16 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gopass-jsonapi";
-  version = "1.17.6";
+  version = "1.17.8";
 
   src = fetchFromGitHub {
     owner = "gopasspw";
     repo = "gopass-jsonapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qdFYqIgyciPmOhHmLnvAugYW19oDtnuu5egyfkTu9es=";
+    hash = "sha256-zTgwuOxKdNrQI2HC9/41oYCQ72Go4fOAgc4ZNGpjGwQ=";
   };
 
-  vendorHash = "sha256-UXwr4Qpb05QJhmwUwxvS2v1YuV1MGiC+Q5v+sZg0uL4=";
+  vendorHash = "sha256-pSLwa63rcdW5H+5vuS5NSdBi3ILx8ZEhr6sfxp2RLvs=";
 
   subPackages = [ "." ];
 

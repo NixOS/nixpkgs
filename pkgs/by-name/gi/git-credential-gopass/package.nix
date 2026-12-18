@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "git-credential-gopass";
-  version = "1.17.6";
+  version = "1.17.8";
 
   src = fetchFromGitHub {
     owner = "gopasspw";
     repo = "git-credential-gopass";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iWWpYP11wLfrUTe/zC7NgdYUL/YL4eZLkw9Xm097ybk=";
+    hash = "sha256-EQ12XKdo43CGFFgvrN1vl6GYY06NdzZNnZtcOc1aFFk=";
   };
 
-  vendorHash = "sha256-tLU6fGBX+7L3nAot0PTT9GkCIfCW4+zgye7YMatlhNA=";
+  vendorHash = "sha256-XMWeTf4AjlTQT6H5CimurUKqL2fFtj7wi9TmqyxT5gc=";
 
   subPackages = [ "." ];
 

@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  nix-update-script,
 
   # build
   setuptools,
@@ -52,9 +53,7 @@ buildPythonPackage rec {
     setuptools-scm
   ];
 
-  nativeBuildInputs = [
-    cython
-  ];
+  nativeBuildInputs = [ cython ];
 
   dependencies = [
     colorama
@@ -70,9 +69,7 @@ buildPythonPackage rec {
     pycryptodome
   ];
 
-  nativeInstallCheckInputs = [
-    udevCheckHook
-  ];
+  nativeInstallCheckInputs = [ udevCheckHook ];
   postPatch = ''
     substituteInPlace software/chipwhisperer/__init__.py \
       --replace-fail "__version__ = '6.0.0'" "__version__ = '6.1.0'"
@@ -107,6 +104,11 @@ buildPythonPackage rec {
   ];
 
   disabledTests = [ "TestCPA" ]; # Tries to open a tutorial project
+
+  # The GitHub release feed also includes non-release tags
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
+  };
 
   meta = {
     description = "Toolchain for side-channel power analysis and glitching attacks";

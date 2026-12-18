@@ -13,7 +13,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "glab";
-  version = "1.138.0";
+  version = "1.140.0";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ buildGo127Module (finalAttrs: {
     owner = "gitlab-org";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zM2vdouF4Dsk6qF0BduXSz6G8QAqlRlATFTvhZ6LCeg=";
+    hash = "sha256-ig9ywRoOcC/aohEETfJcsfpt7a/KYQWZHRlZPipJtgM=";
   };
 
-  vendorHash = "sha256-aJYUqHgLA5a7dGPxHHCKEnvzrMG2x3sU3Qikn61N58A=";
+  vendorHash = "sha256-ytUdDONslF/rI276VStE0SpOS7goEvKSE5GNDMhF98s=";
 
   ldflags = [
     "-s"

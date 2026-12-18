@@ -9,13 +9,13 @@
 }:
 mkLibretroCore {
   core = "citra";
-  version = "0-unstable-2026-09-20";
+  version = "0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "citra";
-    rev = "a0483e9abe8134ae6b290cdca7d49cb77689f05b";
-    hash = "sha256-o0B/y2gMhZE+29LUmnXubQ6BJBDlU7ItqsYbQhylEFA=";
+    rev = "ffd1281b76c0bc1ef3f71c711eed8f2a2b8d1ad3";
+    hash = "sha256-OLrtXc63/TnE5SV6tJCqUoLgsm9r4e2Xfoh5FlJsom4=";
     fetchSubmodules = true;
   };
 

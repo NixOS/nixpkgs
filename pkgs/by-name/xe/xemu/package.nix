@@ -40,13 +40,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xemu";
-  version = "0.8.140";
+  version = "0.8.141";
 
   src = fetchFromGitHub {
     owner = "xemu-project";
     repo = "xemu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o5Jl4BjSa3T9bw414UjkVlvYqHiuCHBT1q/aAnlwU3I=";
+    hash = "sha256-PynYA+Bae/mzdIZUptJRVkQCgX048PyI95Xogkk9OYQ=";
 
     nativeBuildInputs = [
       git

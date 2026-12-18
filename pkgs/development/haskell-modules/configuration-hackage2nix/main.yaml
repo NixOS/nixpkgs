@@ -185,6 +185,8 @@ package-maintainers:
     - termonad
   centromere:
     - nfc
+  charludo:
+    - duckling
   danielrolls:
     - aws-spend-summary
     - byte-count-reader

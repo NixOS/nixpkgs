@@ -16,12 +16,12 @@
 }:
 let
 
-  version = "1.7.2";
+  version = "1.7.6";
   src = fetchFromGitHub {
     owner = "inventree";
     repo = "inventree";
     tag = "${version}";
-    hash = "sha256-M84zGNyR39ya+fbBxonJaAfzQIyAT4pf3J4NvOc8CBQ=";
+    hash = "sha256-yTnsX+3HHfwi979uuYQsNvzCw8DZPwFIfYgsUa/ADEo=";
     postCheckout = ''
       git -C $out rev-parse HEAD > $out/commit_hash.txt
       git -C $out show -s --format=%cd --date=short HEAD > $out/commit_date.txt
