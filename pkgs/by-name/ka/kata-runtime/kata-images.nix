@@ -10,11 +10,11 @@ let
   images = {
     x86_64-linux = {
       suffix = "amd64";
-      hash = "sha256-ea4/6xjuoiqFebGF+NegGa4B+3Imf/4uULfQbJxqKtc=";
+      hash = "sha256-jnmvwtwxD61sE+X6qdiU/3BZsoJtERycjd5xdvJskWI=";
     };
     aarch64-linux = {
       suffix = "arm64";
-      hash = "sha256-cPx6uHXyMZ0x56dLUKx91FjhgkJaYW0nUtLrnfHz0as=";
+      hash = "sha256-8ijOciBqQ8//n/wX2WlffJMCSZ2LqMs9rIAnsrt4f9M=";
     };
   };
 
