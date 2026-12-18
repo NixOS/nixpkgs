@@ -13,14 +13,14 @@
 
 stdenv.mkDerivation {
   pname = "libhighscore";
-  version = "0-unstable-2026-04-01";
+  version = "0-unstable-2026-11-17";
 
   src = fetchFromGitLab {
     domain = "gitlab.gnome.org";
     owner = "alicem";
     repo = "libhighscore";
-    rev = "a2fcebc004be977f45ecbe40e94a85d0c1690f43";
-    hash = "sha256-npJDapediUTpDgevwfsEskEWSObPD/0ERFL0JWzAvM0=";
+    rev = "aa61c39a2212d392c7e61692d797bf2073a309be";
+    hash = "sha256-W0zt7mAC2oFnr9C7lFBpxykeTb6M5Wax7r1hZX2tDvU=";
   };
 
   nativeBuildInputs = [
