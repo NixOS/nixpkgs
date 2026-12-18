@@ -1406,8 +1406,8 @@ in
       "sha256-PbRejhXAIKKhCQz1G/QG08JVfExb43dTQGWxmHPHZGM=";
 
   mypy-boto3-workdocs =
-    buildMypyBoto3Package "workdocs" "1.44.0"
-      "sha256-jj7T8diuSbo3R+HiZL4MGNaeMT4z/Y9rjo8MdaBXW1U=";
+    buildMypyBoto3Package "workdocs" "1.45.0"
+      "sha256-kkwl1CqrtjNt5lPp0VvuUXc2wue+15myvgRsHbqrHBM=";
 
   mypy-boto3-worklink =
     buildMypyBoto3Package "worklink" "1.35.0"
