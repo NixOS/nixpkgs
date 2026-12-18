@@ -1,0 +1,89 @@
+Use system fmt, JPEG and WebP, and keep the FreeType and HarfBuzz
+paths found by CMake. TinyEXIF needs TinyXML2's CMake target.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -268,6 +268,6 @@
+ # tinyxml2
+ if(USE_SHARED_TINYXML)
+-  find_library(TINYXML_LIBRARY NAMES tinyxml2)
+-  find_path(TINYXML_INCLUDE_DIR NAMES tinyxml2.h)
++  find_package(tinyxml2 CONFIG REQUIRED)
++  set(TINYXML_LIBRARY tinyxml2::tinyxml2)
+ else()
+   set(TINYXML_LIBRARY tinyxml2)
+@@ -327,6 +327,7 @@
+ include_directories(${GIF_INCLUDE_DIRS})
+
+-# libjpeg-turbo
+-find_package(JpegTurbo)
++find_package(JPEG REQUIRED)
++find_package(fmt CONFIG REQUIRED)
++add_library(fmt ALIAS fmt::fmt)
+
+ # cmark
+@@ -371,20 +372,8 @@
+ # libwebp
+ if(ENABLE_WEBP)
+-  # Use libwebp from Skia
+-  if(LAF_BACKEND STREQUAL "skia")
+-    find_library(WEBP_LIBRARIES webp
+-      NAMES libwebp # required for Windows
+-      PATHS "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+-    set(WEBP_INCLUDE_DIR "${SKIA_DIR}/third_party/externals/libwebp/src")
+-    if(WEBP_LIBRARIES)
+-      set(WEBP_FOUND ON)
+-    else()
+-      set(WEBP_FOUND OFF)
+-    endif()
+-  else()
+-    set(WEBP_FOUND ON)
+-    set(WEBP_LIBRARIES webp webpdemux libwebpmux)
+-    set(WEBP_INCLUDE_DIR ${LIBWEBP_DIR}/src)
+-  endif()
++  find_package(WebP CONFIG REQUIRED)
++  set(WEBP_FOUND ON)
++  set(WEBP_LIBRARIES WebP::webp WebP::webpdemux WebP::libwebpmux)
++  set(WEBP_INCLUDE_DIR ${WebP_INCLUDE_DIR})
+ endif()
+
+@@ -392,5 +381,5 @@
+ message(STATUS "aseprite giflib: ${GIF_LIBRARY}")
+ message(STATUS "aseprite libwebp: ${WEBP_LIBRARIES}")
+-message(STATUS "aseprite libjpeg-turbo: ${LIBJPEG_TURBO_LIBRARY}")
++message(STATUS "aseprite libjpeg-turbo: ${JPEG_LIBRARIES}")
+
+ # LAF libraries + Aseprite are compiled with config.h
+--- a/laf/cmake/FindSkia.cmake
++++ b/laf/cmake/FindSkia.cmake
+@@ -172,13 +172,4 @@
+   set(PNG_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/libpng")
+ endif()
+-
+-set(FREETYPE_FOUND ON)
+-find_library(FREETYPE_LIBRARY freetype2 PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+-set(FREETYPE_LIBRARIES ${FREETYPE_LIBRARY})
+-set(FREETYPE_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/freetype/include")
+-
+-find_library(HARFBUZZ_LIBRARY harfbuzz PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+-set(HARFBUZZ_LIBRARIES ${HARFBUZZ_LIBRARY})
+-set(HARFBUZZ_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/harfbuzz/src")
+
+ set(SKIA_LIBRARIES
+--- a/src/app/CMakeLists.txt
++++ b/src/app/CMakeLists.txt
+@@ -795,5 +795,5 @@
+   ${PNG_LIBRARIES}
+   ${ZLIB_LIBRARIES}
+-  libjpeg-turbo
++  JPEG::JPEG
+   json11
+   archive_static
+--- a/third_party/CMakeLists.txt
++++ b/third_party/CMakeLists.txt
+@@ -116,5 +116,4 @@
+
+ add_subdirectory(simpleini)
+-add_subdirectory(fmt)
+
+ # Add cmark without tests
