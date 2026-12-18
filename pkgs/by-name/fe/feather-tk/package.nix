@@ -22,17 +22,18 @@
   enableTests ? false,
   enableExamples ? false,
   enableShared ? !stdenv.hostPlatform.isStatic,
+  sdl3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "feather-tk";
-  version = "0.4.0";
+  version = "0.21.0";
 
   src = fetchFromGitHub {
     owner = "grizzlypeak3d";
     repo = "feather-tk";
     tag = finalAttrs.version;
-    hash = "sha256-hcV99y14o3YFUtKDLEKaR7MxBB3pBdd3sferrYvtvYw=";
+    hash = "sha256-OwRFzfbs8pG0i0E3aAc6SddMpOUCfS9wJJE0Ilj0lD8=";
   };
 
   nativeBuildInputs = [
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    sdl3
     freetype
     glfw
     lunasvg
