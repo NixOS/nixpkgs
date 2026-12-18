@@ -94,7 +94,7 @@ let
         tar -xf ${cefSrc} -C $out --exclude='._*'
       ''
     else
-      cef-binary.overrideAttrs {
+      (cef-binary.override { withAngleLibs = true; }).overrideAttrs {
         inherit (cefInfo) version;
         src = cefSrc;
       };
