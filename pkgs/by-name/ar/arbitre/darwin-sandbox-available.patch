@@ -1,0 +1,44 @@
+diff --git a/crates/arbitre-runner/src/sandbox/darwin.rs b/crates/arbitre-runner/src/sandbox/darwin.rs
+index 1f0e01e..8abd045 100644
+--- a/crates/arbitre-runner/src/sandbox/darwin.rs
++++ b/crates/arbitre-runner/src/sandbox/darwin.rs
+@@ -11,10 +11,35 @@ const SANDBOX_EXEC: &str = "/usr/bin/sandbox-exec";
+ 
+ /// `Available`: whether this machine can apply the sandbox, and if not, why.
+ pub(super) fn available(_net: Net) -> Result<(), String> {
+-    if std::fs::metadata(SANDBOX_EXEC).is_err() {
+-        return Err(format!("{SANDBOX_EXEC} is missing; the macOS sandbox needs it"));
+-    }
+-    Ok(())
++    static RESULT: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
++    RESULT
++        .get_or_init(|| {
++            if std::fs::metadata(SANDBOX_EXEC).is_err() {
++                return Err(format!("{SANDBOX_EXEC} is missing; the macOS sandbox needs it"));
++            }
++            let dir = private_temp_dir("arbitre-seatbelt-probe-")?;
++            let profile = dir.join("profile.sb");
++            let write_res = std::fs::write(&profile, seatbelt_profile(&Policy::default()));
++            let res = match write_res {
++                Err(e) => Err(e.to_string()),
++                Ok(()) => match Command::new(SANDBOX_EXEC)
++                    .arg("-f")
++                    .arg(&profile)
++                    .arg("/usr/bin/true")
++                    .output()
++                {
++                    Ok(out) if out.status.success() => Ok(()),
++                    Ok(out) => Err(format!(
++                        "{SANDBOX_EXEC} failed: {}",
++                        String::from_utf8_lossy(&out.stderr).trim()
++                    )),
++                    Err(e) => Err(format!("{SANDBOX_EXEC} failed: {e}")),
++                },
++            };
++            let _ = std::fs::remove_dir_all(&dir);
++            res
++        })
++        .clone()
+ }
+ 
+ /// `Describe`: which restrictions are in force on this machine, for diagnostics.
