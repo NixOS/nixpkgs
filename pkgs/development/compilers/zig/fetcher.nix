@@ -10,10 +10,17 @@
   src,
   fetchAll ? false,
   hash ? lib.fakeHash,
+  patches ? [ ],
+  postPatch ? "",
 }:
 runCommand "${name}-zig-deps"
   {
-    inherit src fetchAll;
+    inherit
+      src
+      fetchAll
+      patches
+      postPatch
+      ;
 
     nativeBuildInputs = [ zig ];
 
@@ -34,6 +41,9 @@ runCommand "${name}-zig-deps"
       runHook unpackPhase
 
       cd $sourceRoot
+
+      runHook patchPhase
+
       zig build --fetch''${fetchAll:+=all}
 
       mv $ZIG_GLOBAL_CACHE_DIR/p $out
