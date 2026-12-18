@@ -1,26 +1,12 @@
 diff --git a/helio/cmake/third_party.cmake b/helio/cmake/third_party.cmake
-index 6cad93a..409e45f 100644
+index 050b6b0..471ea05 100644
 --- a/helio/cmake/third_party.cmake
 +++ b/helio/cmake/third_party.cmake
-@@ -189,24 +189,9 @@ function(download_and_validate url file out_status)
-   set(${out_status} "${st}" PARENT_SCOPE)
- endfunction()
+@@ -233,10 +233,9 @@ set(GTEST_ARCHIVE_URL "https://github.com/google/googletest/archive/v${GTEST_VER
+ set(GTEST_TARBALL "${CMAKE_BINARY_DIR}/googletest-${GTEST_VERSION}.tar.gz")
  
--if(NOT EXISTS "${GTEST_TARBALL}")
--  download_and_validate("${GTEST_RELEASE_URL}" "${GTEST_TARBALL}" st1)
--  list(GET st1 0 rc1)
--  if(NOT rc1 EQUAL 0)
--    file(REMOVE "${GTEST_TARBALL}")
--    message(STATUS "Primary download failed: ${st1}. Trying archive URL...")
--    download_and_validate("${GTEST_ARCHIVE_URL}" "${GTEST_TARBALL}" st2)
--    list(GET st2 0 rc2)
--    if(NOT rc2 EQUAL 0)
--      file(REMOVE "${GTEST_TARBALL}")
--      message(FATAL_ERROR "Failed to download googletest.\nRelease: ${st1}\nArchive: ${st2}")
--    endif()
--  endif()
--endif()
--
+ # Fetch googletest with retry policy (with archive URL fallback).
+-fetch_tarball_with_retry(googletest "${GTEST_RELEASE_URL}" "${GTEST_TARBALL}" "${GTEST_ARCHIVE_URL}")
  FetchContent_Declare(
    gtest
 -  URL "${GTEST_TARBALL}"
@@ -28,25 +14,33 @@ index 6cad93a..409e45f 100644
  )
  
  FetchContent_GetProperties(gtest)
-@@ -217,7 +202,7 @@ endif ()
+@@ -248,11 +247,10 @@ endif ()
+ # Fetch benchmark with retry policy
+ set(BENCHMARK_URL https://github.com/google/benchmark/archive/v1.9.5.tar.gz)
+ set(BENCHMARK_TARBALL "${CMAKE_BINARY_DIR}/benchmark-1.9.5.tar.gz")
+-fetch_tarball_with_retry(benchmark "${BENCHMARK_URL}" "${BENCHMARK_TARBALL}")
  
  FetchContent_Declare(
    benchmark
--  URL https://github.com/google/benchmark/archive/v1.9.5.tar.gz
+-  URL "${BENCHMARK_TARBALL}"
 +  DOWNLOAD_COMMAND true
  )
  
  FetchContent_GetProperties(benchmark)
-@@ -236,7 +221,7 @@ endif ()
+@@ -271,11 +269,10 @@ endif ()
+ # Fetch abseil with retry policy
+ set(ABSEIL_URL https://github.com/abseil/abseil-cpp/releases/download/20250512.1/abseil-cpp-20250512.1.tar.gz)
+ set(ABSEIL_TARBALL "${CMAKE_BINARY_DIR}/abseil-cpp-20250512.1.tar.gz")
+-fetch_tarball_with_retry(abseil-cpp "${ABSEIL_URL}" "${ABSEIL_TARBALL}")
  
  FetchContent_Declare(
    abseil_cpp
--  URL https://github.com/abseil/abseil-cpp/releases/download/20250512.1/abseil-cpp-20250512.1.tar.gz
+-  URL "${ABSEIL_TARBALL}"
 +  DOWNLOAD_COMMAND true
    PATCH_COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../patches/abseil-20250512.1.patch"
    COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../patches/abseil-gcc-undefined-sanitizer-compilation-fix.patch"
  )
-@@ -263,11 +248,7 @@ if (LEGACY_GLOG)
+@@ -302,11 +299,7 @@ if (LEGACY_GLOG)
  
    FetchContent_Declare(
      glog
@@ -59,7 +53,7 @@ index 6cad93a..409e45f 100644
    )
  
    FetchContent_GetProperties(glog)
-@@ -337,7 +318,7 @@ if (WITH_GPERF)
+@@ -376,7 +369,7 @@ if (WITH_GPERF)
  
    add_third_party(
      gperf
@@ -68,7 +62,7 @@ index 6cad93a..409e45f 100644
  
      # GIT_SHALLOW TRUE
      # Remove building the unneeded programs (they fail on macos)
-@@ -367,7 +348,7 @@ endif()
+@@ -406,7 +399,7 @@ endif()
  
  add_third_party(
    xxhash
@@ -77,7 +71,7 @@ index 6cad93a..409e45f 100644
  
    # A bug in xxhash 0.8.1 that searches for a file that doesn't exist
    PATCH_COMMAND touch <SOURCE_DIR>/xxhsum.1
-@@ -378,7 +359,7 @@ add_third_party(
+@@ -417,7 +410,7 @@ add_third_party(
  
  add_third_party(
    uring
@@ -86,7 +80,7 @@ index 6cad93a..409e45f 100644
  
    CONFIGURE_COMMAND <SOURCE_DIR>/configure --prefix=${THIRD_PARTY_LIB_DIR}/uring
    BUILD_COMMAND make -C src
-@@ -387,12 +368,12 @@ add_third_party(
+@@ -426,12 +419,12 @@ add_third_party(
  
  add_third_party(
    pugixml
@@ -101,7 +95,7 @@ index 6cad93a..409e45f 100644
  
    if (OPENSSL_CRYPTO_LIBRARY AND OPENSSL_INCLUDE_DIR)
      string(APPEND AWS_CMAKE_PASS_FLAGS " -Dcrypto_LIBRARY=${OPENSSL_CRYPTO_LIBRARY} -Dcrypto_INCLUDE_DIR=${OPENSSL_INCLUDE_DIR}")
-@@ -410,10 +391,7 @@ if (WITH_AWS)
+@@ -449,10 +442,7 @@ if (WITH_AWS)
  
    add_third_party(
      aws
@@ -113,7 +107,7 @@ index 6cad93a..409e45f 100644
      PATCH_COMMAND "${AWS_PATCH_COMMAND}"
      CMAKE_PASS_FLAGS "${AWS_CMAKE_PASS_FLAGS}"
      LIB libaws-cpp-sdk-s3.a libaws-cpp-sdk-core.a libaws-crt-cpp.a libaws-c-mqtt.a libaws-c-event-stream.a libaws-c-s3.a libaws-c-auth.a  libaws-c-http.a libaws-c-io.a libs2n.a libaws-c-compression.a libaws-c-cal.a libaws-c-sdkutils.a libaws-checksums.a libaws-c-common.a
-@@ -422,8 +400,7 @@ endif()
+@@ -461,8 +451,7 @@ endif()
  
  add_third_party(
    rapidjson
@@ -123,7 +117,7 @@ index 6cad93a..409e45f 100644
    CMAKE_PASS_FLAGS "-DRAPIDJSON_BUILD_TESTS=OFF -DRAPIDJSON_BUILD_EXAMPLES=OFF \
                      -DRAPIDJSON_BUILD_DOC=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
    LIB "none"
-@@ -431,14 +408,14 @@ add_third_party(
+@@ -470,14 +459,14 @@ add_third_party(
  
  add_third_party(
    cares
@@ -140,7 +134,7 @@ index 6cad93a..409e45f 100644
    SOURCE_SUBDIR "build/cmake"
  
    # for debug pass : "CFLAGS=-fPIC -O0 -ggdb"
-@@ -447,8 +424,7 @@ add_third_party(
+@@ -486,8 +475,7 @@ add_third_party(
  
  add_third_party(
    expected
