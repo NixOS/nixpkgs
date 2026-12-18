@@ -1017,6 +1017,8 @@ with haskellLib;
     # non-deterministic failure https://github.com/facebook/Haxl/issues/85
     # doesn't compile with text-2.1.2 in <2.5.1.2
     doCheck = false;
+    # Allow time 1.14
+    jailbreak = true;
   }) super.haxl;
 
   # Disable test suites to fix the build.
