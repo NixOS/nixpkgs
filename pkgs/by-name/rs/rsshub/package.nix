@@ -12,13 +12,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsshub";
-  version = "2026.12.7-8827.gfddcef3";
+  version = "2026.12.17-8890.g430a9f0";
 
   src = fetchFromGitHub {
     owner = "DIYgod";
     repo = "RSSHub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CJg2Pyah3PY6bMMC9K2aNQFC6Ej5gkaXb8kWHs5GO9E=";
+    hash = "sha256-Th2fvIlNkm6lDaN9ZCHwOEo0rfJrPeerqMb8jmxr2Jc=";
   };
 
   patches = [
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 5;
-    hash = "sha256-VJVJlgdKWvXey/vIpi0NSBHcFkfj1fF93rDFDPyED08=";
+    hash = "sha256-Pu3fB7sgzKXhH6ePbdd5BqUr+oUFsN8AP5PVVHZXy5Y=";
     pnpm = pnpm_12;
   };
 

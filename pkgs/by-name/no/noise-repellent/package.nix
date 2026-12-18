@@ -18,7 +18,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "noise-repellent";
-  version = "0.4.1";
+  version = "0.5.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lucianodato";
     repo = "noise-repellent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cv2eqY4x5Nj2nFVKTYwY1mYCkv5/icM2cGw4cN225ug=";
+    hash = "sha256-KZ4MZE/1CjBIMRDh0THz11yhXSr2KA8eJTmYo068Tog=";
   };
 
   nativeBuildInputs = [
