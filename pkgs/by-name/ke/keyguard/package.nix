@@ -66,9 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
-    # gradle wants 8 GiB
+    # 4 GiB is not enough for the Kotlin compile, 8 GiB can exhaust the machine
     substituteInPlace gradle.properties \
-      --replace-fail 'org.gradle.jvmargs=-Xmx8g' 'org.gradle.jvmargs=-Xmx4g'
+      --replace-fail 'org.gradle.jvmargs=-Xmx8g' 'org.gradle.jvmargs=-Xmx6g'
 
     # point cargo at the vendored crates
     mkdir -p .cargo util/crypto/.cargo
