@@ -57,7 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Kubernetes TUI, reimagined in Rust";
-    homepage = "https://github.com/nklmilojevic/sofka";
+    homepage = "https://sofka.rs/";
+    downloadPage = "https://github.com/nklmilojevic/sofka";
     changelog = "https://github.com/nklmilojevic/sofka/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license =
       with lib.licenses;
