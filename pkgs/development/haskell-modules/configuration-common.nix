@@ -1742,6 +1742,10 @@ with haskellLib;
   # https://github.com/brendanhay/ede/pull/61
   ede = dontCheck super.ede;
 
+  # 2026-12-18: allow optparse-applicative 0.19
+  # https://github.com/standardsemiconductor/serialport/pull/28
+  serialport = doJailbreak super.serialport;
+
   update-nix-fetchgit =
     let
       # Deps are required during the build for testing and also during execution,
