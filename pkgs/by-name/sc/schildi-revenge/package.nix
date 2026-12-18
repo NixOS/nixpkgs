@@ -127,7 +127,7 @@ stdenv.mkDerivation (
       cargoRoot = "./matrix-rust-sdk";
       cargoDeps = rustPlatform.fetchCargoVendor {
         inherit (f2) src cargoRoot;
-        hash = "sha256-26N8ll2Bla+Gs/ON9kEeBRJKpnhvse0uI2UexyEGrtQ=";
+        hash = "sha256-y/9Uo36v4NUknZnizrYYGrbYxHZdUG5wFhp6QChExt8=";
       };
       inherit env;
 
@@ -164,7 +164,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "schildi-revenge";
-    version = "26.11.22";
+    version = "26.12.18";
 
     __structuredAttrs = true;
 
@@ -172,7 +172,7 @@ stdenv.mkDerivation (
       owner = "SchildiChat";
       repo = "schildi-revenge";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-DwGGrlviLr5Sw0MY0zW3d0tqHxUZ58Pi529dHwLDGZ0=";
+      hash = "sha256-j9303YeXR+VD8dL50h0DbFZM5JmdygbInqIIGRvZvFc=";
       fetchSubmodules = true;
     };
     inherit env;
@@ -220,7 +220,7 @@ stdenv.mkDerivation (
     meta = {
       description = "Matrix client for desktop written in Kotlin and using the Matrix Rust SDK";
       mainProgram = "schildichat-revenge";
-      platforms = lib.platforms.linux;
+      platforms = [ "x86_64-linux" ];
       license = lib.licenses.gpl3Only;
       homepage = "https://schildi.chat/revenge";
       sourceProvenance = with lib.sourceTypes; [
