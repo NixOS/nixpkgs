@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
-  libgcrypt,
+  openssl,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcotp";
@@ -19,11 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qHHrINqH+bq7af/5lUwnj/VYkwunr+4WCBocwq60hPM=";
   };
 
-  buildInputs = [ libgcrypt ];
+  buildInputs = [ openssl ];
 
   nativeBuildInputs = [
     cmake
     pkg-config
+  ];
+
+  cmakeFlags = [
+    "-DHMAC_WRAPPER=openssl"
   ];
 
   meta = {
