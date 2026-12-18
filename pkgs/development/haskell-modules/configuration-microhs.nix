@@ -38,7 +38,7 @@ self: super: {
   Cabal-syntax = doDistribute self.Cabal-syntax_3_16_1_0;
   containers = doDistribute self.containers_0_8_1;
   exceptions = doDistribute self.exceptions_0_10_12;
-  file-io = markBroken self.file-io_0_2_0;
+  file-io = markBroken self.file-io_0_2_1;
   filepath = doDistribute self.filepath_1_5_5_0;
   ghc-bignum = null;
   ghc-boot = null;
