@@ -2215,6 +2215,7 @@ broken-packages:
   - glue-ekg # failure in job https://hydra.nixos.org/build/307518731 at 2025-09-19
   - gmap # failure in job https://hydra.nixos.org/build/309814029 at 2025-10-15
   - gnutls # failure in job https://hydra.nixos.org/build/252734570 at 2024-03-16
+  - gnome-keyring # # depends on libgnome-keyring, which has been dropped from Nixpkgs
   - goa # failure in job https://hydra.nixos.org/build/233193916 at 2023-09-02
   - goal-core # failure in job https://hydra.nixos.org/build/233242261 at 2023-09-02
   - goatee # failure in job https://hydra.nixos.org/build/233220875 at 2023-09-02

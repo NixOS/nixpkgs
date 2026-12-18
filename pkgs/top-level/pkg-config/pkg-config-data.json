@@ -254,11 +254,6 @@
         "freeglut"
       ]
     },
-    "gnome-keyring-1": {
-      "attrPath": [
-        "libgnome-keyring"
-      ]
-    },
     "gobject-2.0": {
       "attrPath": [
         "glib"
