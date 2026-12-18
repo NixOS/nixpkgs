@@ -76,6 +76,7 @@ let
     "strictoverflow"
     "trivialautovarinit"
     "zerocallusedregs"
+    "zeroinitpaddingbits"
   ];
 
   removedOrReplacedAttrNames = [

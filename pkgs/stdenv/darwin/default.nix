@@ -447,6 +447,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
                   "shadowstack"
                   "stackclashprotection"
                   "zerocallusedregs"
+                  "zeroinitpaddingbits"
                 ];
               };
             };

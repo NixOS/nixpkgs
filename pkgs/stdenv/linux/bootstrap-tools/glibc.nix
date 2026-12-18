@@ -31,6 +31,7 @@ derivation (
       "stackclashprotection"
       "trivialautovarinit"
       "zerocallusedregs"
+      "zeroinitpaddingbits"
     ];
   }
   // extraAttrs

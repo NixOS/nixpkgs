@@ -216,7 +216,12 @@ stdenv.mkDerivation (
       langCC = true;
       hardeningUnsupportedFlagsByTargetPlatform =
         targetPlatform:
-        [ "fortify3" ]
+        [
+          "fortify3"
+          # clang has no -fzero-init-padding-bits=, but already zero-initialises
+          # union and struct padding
+          "zeroinitpaddingbits"
+        ]
         ++ lib.optional (!targetPlatform.isLinux || !targetPlatform.isx86_64) "shadowstack"
         ++ lib.optional (!targetPlatform.isAarch64 || !targetPlatform.isLinux) "pacret"
         ++ lib.optional (
