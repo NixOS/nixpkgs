@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "olm";
-  version = "1.10.2";
+  version = "1.11.2";
 
   src = fetchFromGitHub {
     owner = "fosrl";
     repo = "olm";
     tag = finalAttrs.version;
-    hash = "sha256-Ggf0OJc0NECrWELIQqROEBfwINxNGVfXqeJya5js1Fc=";
+    hash = "sha256-8TtnB9rPP/1123Syh9jdox8OWhYsQd17OsH88YtXtWY=";
   };
 
-  vendorHash = "sha256-Ep4aowzqaD9vZ9rObXZEtUSWpuzxEyonlOC8p8g5HhY=";
+  vendorHash = "sha256-ARhRTEdf+Cj9uOsf7Gk4Fin2r+xFeGrw1N9ujInrNZg=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
