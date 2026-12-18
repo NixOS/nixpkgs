@@ -1,0 +1,10 @@
+{
+  "kombucha": {
+    "version": "20261219011209",
+    "hash": "sha256-Pu+DXvPryt61f3N4CusG9DZWckXwRZSViq7oyHjR6es="
+  },
+  "wine": {
+    "rev": "c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32",
+    "hash": "sha256-kG6A7jSaW0Xfm5M4JBNyfrqC0y8dFZIpd/XiWQHxktc="
+  }
+}
