@@ -571,8 +571,8 @@ in
       "sha256-fpmmMEqkkkKEYAimBqPo0MoW9LeMQVMl1ZCFyNy3iOg=";
 
   mypy-boto3-glue =
-    buildMypyBoto3Package "glue" "1.45.0"
-      "sha256-zYjbMTVaujPHxYO6pmKKCbR0Wc7Nn0UQdMx2rmjQ7Ao=";
+    buildMypyBoto3Package "glue" "1.45.1"
+      "sha256-bnoPWM8G5moG4XrLuUEKVygo7QMWxT8TiWhsdzjnQsc=";
   mypy-boto3-grafana =
     buildMypyBoto3Package "grafana" "1.45.0"
       "sha256-Jh2FF4jJ/ALKfGkHG1pK42g0DFak+4aD4Rk3FMIQsAs=";
