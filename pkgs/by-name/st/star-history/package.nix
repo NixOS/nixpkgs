@@ -9,14 +9,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "star-history";
-  version = "1.0.35";
+  version = "1.0.36";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-vGFbH4Y3bkmFwoO05bkU6UwrfMz1RsyLTf+W+OGLzR4=";
+    hash = "sha256-KylRCzoSFk8q7mh/mnVOpcDD5bWzjlYuiAit2MqhjRY=";
   };
 
-  cargoHash = "sha256-66M1fTL+QjAvmMWH3VZ4kWBeBhLb7yUvjjCW2qOHGWw=";
+  cargoHash = "sha256-gd6seju1qub7VEZpsisfAUgwDBe1HLOWKVTmol1aVWA=";
 
   nativeBuildInputs = [ pkg-config ];
 
