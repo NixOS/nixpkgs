@@ -109,6 +109,17 @@ in
             }
           ];
           matrixUser = "alertmanager";
+          alertLinks = [
+            {
+              name = "Silence";
+              url = "https://alertmanager.example.com/#/silences/new?filter={labels.alertname}&test=42%2042";
+            }
+            {
+              name = "Grafana";
+              url = "{annotations.grafana}";
+            }
+          ];
+
         };
       };
   };
@@ -139,5 +150,15 @@ in
           f""" -d '{{"receiver": "{receiver}", "alerts": []}}' """
           "'http://localhost:3000/alerts?secret=fakesecret'"
         )
+
+    with subtest("make sure alert links are ordered and escaped correctly"):
+      expected = (
+        "ALERT_LINKS="
+        "Silence:https://alertmanager.example.com/#/silences/new?filter={labels.alertname}&test=42%2042"
+        "|Grafana:{annotations.grafana}"
+      )
+      matrix_alertmanager.succeed(
+        f"grep -zqFx '{expected}' /proc/$(pgrep -o -u matrix-alertmanager)/environ"
+     )
   '';
 }

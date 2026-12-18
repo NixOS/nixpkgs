@@ -77,6 +77,41 @@ in
       default = false;
       description = "Makes the bot mention @room when posting an alert";
     };
+    alertLinks = lib.mkOption {
+      type = lib.types.listOf (
+        lib.types.submodule {
+          options = {
+            name = lib.mkOption {
+              type = lib.types.strMatching "[^:|]+";
+              description = "Text of the link. Must not contain `:` or `|`.";
+            };
+            url = lib.mkOption {
+              type = lib.types.strMatching "[^|]+";
+              description = "URL template of the link. Must not contain `|`.";
+            };
+          };
+        }
+      );
+      default = [ ];
+      description = ''
+        Custom links to add to each alert, in the order given. If not set, a
+        single "Alert link" pointing to the alert's generator URL is added.
+
+        URL templates can contain the placeholders `{generatorURL}`,
+        `{labels.<name>}` and `{annotations.<name>}`. A link whose URL is just
+        `{annotations.<name>}` is skipped for alerts that don't have that annotation.
+      '';
+      example = [
+        {
+          name = "Grafana";
+          url = "{annotations.grafana}";
+        }
+        {
+          name = "Silence";
+          url = "https://alertmanager.example.com/#/silences/new?filter={labels.alertname}";
+        }
+      ];
+    };
     tokenFile = lib.mkOption {
       type = lib.types.externalPath;
       description = "File that contains a valid Matrix token for the Matrix user.";
@@ -120,6 +155,11 @@ in
         MATRIX_USER = cfg.matrixUser;
         MENTION_ROOM = if cfg.mention then "1" else "0";
         NODE_ENV = "production";
+        ALERT_LINKS = lib.mkIf (cfg.alertLinks != [ ]) (
+          lib.concatMapStringsSep "|" (
+            link: "${link.name}:${lib.replaceStrings [ "%" ] [ "%%" ] link.url}"
+          ) cfg.alertLinks
+        );
       };
 
       script = ''
