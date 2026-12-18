@@ -2727,6 +2727,10 @@ with haskellLib;
         })
       ];
 
+  # 2026-12-18: allow megaparsec 9.8
+  # https://github.com/PostgREST/configurator-pg/pull/30
+  configurator-pg = doJailbreak super.configurator-pg;
+
   # Too strict bounds on hspec < 2.11
   fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
 
