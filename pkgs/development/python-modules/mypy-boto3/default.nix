@@ -443,8 +443,8 @@ in
       "sha256-HnNGmldE2iyY4EwLRGC+hi/ObDAK3j5JOfWM43yMhdE=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.45.0"
-      "sha256-CZ8bgiUSZTYrWpjmFyCMDbxy+RCIS/1KQNXFvOqKYME=";
+    buildMypyBoto3Package "ec2" "1.45.2"
+      "sha256-5yYdo8m1F1G5m5NL2lxQC2YemqM9XiYM3gHNeSRAFrQ=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.45.0"
