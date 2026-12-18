@@ -126,6 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       abbe
       matthiasbeyer
       ryan4yin
+      PerchunPak
     ];
     mainProgram = "zellij";
   };
