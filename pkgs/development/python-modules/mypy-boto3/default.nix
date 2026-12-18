@@ -1130,8 +1130,8 @@ in
       "sha256-uDQrTA8+Fku5es5Wa2Xvs92sEqELq8XooRrEjw5jK9w=";
 
   mypy-boto3-route53 =
-    buildMypyBoto3Package "route53" "1.45.0"
-      "sha256-WajWOhKcEcfLzobYyXxTifCLP7Tfh2daxUal8OKgmZ0=";
+    buildMypyBoto3Package "route53" "1.45.2"
+      "sha256-LoZmWM22TMCNBSNlMKL3P/lfie3Uys0GNeubS5uwtxo=";
 
   mypy-boto3-route53-recovery-cluster =
     buildMypyBoto3Package "route53-recovery-cluster" "1.45.0"
