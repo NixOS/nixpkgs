@@ -128,7 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   env = {
     CFLAGS = cFlags;
-    ROCM_PATH = clr;
     CXXFLAGS = cFlags;
     LD_LIBRARY_PATH = lib.makeLibraryPath [ rocm-runtime ];
   };

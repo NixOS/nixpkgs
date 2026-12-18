@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeFeature "QT_VERSION_MAJOR" "6")
     (lib.cmakeBool "RCV_DISABLE_OPENGL" true)
-    (lib.cmakeFeature "ROCM_PATH" "${rocprof-trace-decoder}")
-    (lib.cmakeFeature "TRACE_DECODER_ROOT" "${rocprof-trace-decoder}")
+    (lib.cmakeFeature "ROCM_PATH" rocprof-trace-decoder.outPath)
+    (lib.cmakeFeature "TRACE_DECODER_ROOT" rocprof-trace-decoder.outPath)
   ];
 
   passthru.updateScript = nix-update-script { };
