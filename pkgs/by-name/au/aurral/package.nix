@@ -7,6 +7,7 @@
   cloudflared,
   procps,
   fetchFromGitHub,
+  fetchpatch,
   gitMinimal,
   patchelf,
   cacert,
@@ -44,6 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
   };
+
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/lklynet/aurral/commit/37b359b228daa762494390907ce25a25ad35cbd7.patch";
+      includes = [ ".tests/discovery/mixes.test.ts" ];
+      hash = "sha256-Oewo4H8wOBL4WSxWXxD+9tlKd+1nle68S4JbIOC70V0=";
+    })
+  ];
 
   postPatch = relaxNodeVersion;
 

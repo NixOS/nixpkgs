@@ -337,6 +337,7 @@ in
           Type = "oneshot";
           User = lib.mkDefault user;
           Group = lib.mkDefault group;
+          UMask = "0077";
           ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
         };
         wantedBy = [ "multi-user.target" ];
