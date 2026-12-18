@@ -10,10 +10,9 @@
 
 {
   bash,
-  brotli,
+  config,
   buildGoModule,
   coreutils,
-  forgejo,
   git,
   gzip,
   lib,
@@ -22,8 +21,6 @@
   nixosTests,
   openssh,
   sqliteSupport ? true,
-  lndir,
-  runCommand,
   stdenv,
   fetchFromCodeberg,
   fetchpatch,
@@ -200,24 +197,6 @@ buildGoModule (finalAttrs: {
   );
 
   passthru = {
-    data-compressed =
-      runCommand "forgejo-data-compressed"
-        {
-          nativeBuildInputs = [
-            brotli
-            lndir
-          ];
-        }
-        ''
-          mkdir $out
-          lndir ${forgejo.data}/ $out/
-
-          # Create static gzip and brotli files
-          find -L $out -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' \
-            -exec gzip --best --keep --force {} ';' \
-            -exec brotli --best --keep --no-copy-stat {} ';'
-        '';
-
     tests = if lts then nixosTests.forgejo-lts else nixosTests.forgejo;
 
     updateScript = nix-update-script {
@@ -227,6 +206,9 @@ buildGoModule (finalAttrs: {
         "--subpackage=frontend"
       ];
     };
+  }
+  // lib.optionalAttrs config.allowAliases {
+    data-compressed = throw "'forgejo.data-compressed' has been removed"; # Added 2026-12-18
   };
 
   meta = {
