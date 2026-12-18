@@ -2,6 +2,7 @@
   lib,
   mkCoqDerivation,
   single ? false,
+  unstable ? false,
   coq,
   equations,
   ExtLib,
@@ -12,15 +13,20 @@
 let
   repo = "metarocq";
   owner = "MetaRocq";
+  # Temporary 9.1 snapshot for CertiRocq and vochecker until the next release.
+  snapshot = "unstable-2026-12-15";
   defaultVersion =
     let
       case = case: out: { inherit case out; };
     in
-    lib.switch coq.coq-version [
-      (case "9.2" "1.5.1-9.2")
-      (case "9.1" "1.5.1-9.1")
-      (case "9.0" "1.4-9.0.1")
-    ] null;
+    if unstable then
+      lib.switch coq.coq-version [ (case "9.1" snapshot) ] null
+    else
+      lib.switch coq.coq-version [
+        (case "9.2" "1.5.1-9.2")
+        (case "9.1" "1.5.1-9.1")
+        (case "9.0" "1.4-9.0.1")
+      ] null;
   release = {
     "1.4-9.0".hash = "sha256-5QecDAMkvgfDPZ7/jDfnOgcE+Eb1LTAozP7nz6nkuxg=";
     "1.4-9.0.1".hash = "sha256-zMUd2A6EG0LYK3L9ABQvS/Et4MDpSmf3Pxd9+IPNYkI=";
@@ -28,8 +34,13 @@ let
     "1.4.1-9.1".hash = "sha256-tzoAWX74lg7pArGVP11QBvDRKMvmGxXvrf3+1E3Y4DI=";
     "1.5.1-9.1".hash = "sha256-0iFnSzfbufn2XhJ8EPyWu3KIiHYwxfMVQa2KT6GSR7s=";
     "1.5.1-9.2".hash = "sha256-sinpbes0dEg2dGueu90ckY+qoyzeUS0uG6RrozHN86E=";
+    ${snapshot} = {
+      rev = "0c4d8c6be4b04337bc56d721eaeb44c0a689a8ab";
+      hash = "sha256-xH2BUExPEdfZqG5spVz40jvtNUuqzOTw6DZRuIoPXbc=";
+    };
   };
   releaseRev = v: "v${v}";
+  usesDune = v: v != null && (v == "dev" || v == snapshot || lib.versions.isGt "1.5.1-9.2" v);
 
   # list of core metarocq packages and their dependencies
   packages = {
@@ -111,7 +122,7 @@ let
           ]
           ++ metarocq-deps;
 
-          useDuneifVersion = v: v != null && (v == "dev" || lib.versions.isGt "1.5.1-9.2" v);
+          useDuneifVersion = usesDune;
 
           meta = {
             homepage = "https://metarocq.github.io/";
@@ -125,43 +136,41 @@ let
       );
       patched-derivation1 = derivation.overrideAttrs (
         o:
-        lib.optionalAttrs
-          (o.version != null && o.version != "dev" && lib.versions.isLe "1.5.1-9.2" o.version)
-          {
-            patchPhase = ''
-              patchShebangs ./configure.sh
-              patchShebangs ./template-rocq/update_plugin.sh
-              patchShebangs ./template-rocq/gen-src/to-lower.sh
-              patchShebangs ./safechecker-plugin/clean_extraction.sh
-              patchShebangs ./erasure-plugin/clean_extraction.sh
-              echo "CAMLFLAGS+=-w -60 # Unused module" >> ./safechecker/Makefile.plugin.local
-              sed -i -e 's/mv $i $newi;/mv $i tmp; mv tmp $newi;/' ./template-rocq/gen-src/to-lower.sh ./safechecker-plugin/clean_extraction.sh ./erasure-plugin/clean_extraction.sh
+        lib.optionalAttrs (o.version != null && !usesDune o.version) {
+          patchPhase = ''
+            patchShebangs ./configure.sh
+            patchShebangs ./template-rocq/update_plugin.sh
+            patchShebangs ./template-rocq/gen-src/to-lower.sh
+            patchShebangs ./safechecker-plugin/clean_extraction.sh
+            patchShebangs ./erasure-plugin/clean_extraction.sh
+            echo "CAMLFLAGS+=-w -60 # Unused module" >> ./safechecker/Makefile.plugin.local
+            sed -i -e 's/mv $i $newi;/mv $i tmp; mv tmp $newi;/' ./template-rocq/gen-src/to-lower.sh ./safechecker-plugin/clean_extraction.sh ./erasure-plugin/clean_extraction.sh
+          '';
+          configurePhase =
+            lib.optionalString (package == "all") pkgallMake
+            + ''
+              touch ${pkgpath}/metarocq-config
+            ''
+            +
+              lib.optionalString
+                (lib.elem package [
+                  "erasure"
+                  "template-pcuic"
+                  "quotation"
+                  "safechecker-plugin"
+                  "erasure-plugin"
+                  "translations"
+                ])
+                ''
+                  echo  "-I ${template-rocq}/lib/coq/${coq.coq-version}/user-contrib/MetaRocq/Template/" > ${pkgpath}/metarocq-config
+                ''
+            + lib.optionalString (package == "single") ''
+              ./configure.sh local
             '';
-            configurePhase =
-              lib.optionalString (package == "all") pkgallMake
-              + ''
-                touch ${pkgpath}/metarocq-config
-              ''
-              +
-                lib.optionalString
-                  (lib.elem package [
-                    "erasure"
-                    "template-pcuic"
-                    "quotation"
-                    "safechecker-plugin"
-                    "erasure-plugin"
-                    "translations"
-                  ])
-                  ''
-                    echo  "-I ${template-rocq}/lib/coq/${coq.coq-version}/user-contrib/MetaRocq/Template/" > ${pkgpath}/metarocq-config
-                  ''
-              + lib.optionalString (package == "single") ''
-                ./configure.sh local
-              '';
-            preBuild = ''
-              cd ${pkgpath}
-            '';
-          }
+          preBuild = ''
+            cd ${pkgpath}
+          '';
+        }
       );
       # plugins are now built as part of safechecker and erasure by the dune config
       patched-derivation2 = patched-derivation1.overrideAttrs (
@@ -172,8 +181,7 @@ let
               "safechecker"
               "erasure"
             ]
-            && o.version != null
-            && (o.version == "dev" || lib.versions.isGt "1.5.1-9.2" o.version)
+            && usesDune o.version
           )
           {
             propagatedBuildInputs = o.propagatedBuildInputs ++ [ template-pcuic ];
@@ -188,8 +196,7 @@ let
               "erasure-plugin"
               "all"
             ]
-            && o.version != null
-            && (o.version == "dev" || lib.versions.isGt "1.5.1-9.2" o.version)
+            && usesDune o.version
           )
           {
             configurePhase = ''
