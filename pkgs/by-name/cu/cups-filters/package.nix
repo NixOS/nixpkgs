@@ -7,6 +7,7 @@
   dejavu_fonts,
   fetchFromGitHub,
   fetchpatch,
+  fetchpatch2,
   fontconfig,
   gawk,
   ghostscript,
@@ -70,6 +71,11 @@
           name = "cups-filters-fix-build-with-gcc15-c23.patch";
           url = "https://github.com/OpenPrinting/cups-filters/commit/9871a50b5c1f9c2caa2754aac1f5db70c886021b.patch";
           hash = "sha256-Hu3nCHzX6K4tD7T5XIt0dh6GPQxmgfuHqbBXWfdXxoA=";
+        })
+        (fetchpatch2 {
+          name = "CVE-2025-64524.patch";
+          url = "https://github.com/OpenPrinting/cups-filters/commit/0fe46c511e81062575b05936f804eb18c9f0a011.patch?full_index=1";
+          hash = "sha256-G6rKIHUz4hlccRXQytRSk4+nebinNTdgCLAWFawt8+Q=";
         })
       ];
 
