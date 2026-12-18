@@ -7,16 +7,16 @@
 
 buildGoModule rec {
   pname = "flannel";
-  version = "0.28.11";
+  version = "0.29.0";
   rev = "v${version}";
 
-  vendorHash = "sha256-Ub1U73XxeONadVJwKJ0lDWY1EJfArVpOfCPKxT8Gpsc=";
+  vendorHash = "sha256-s4Rd7mUsJ2yvV597lSA9BfUii0UrPnXSI4aLPoB5xD8=";
 
   src = fetchFromGitHub {
     inherit rev;
     owner = "flannel-io";
     repo = "flannel";
-    sha256 = "sha256-FCz16X/pBt7yQjPGVOcOtjvUNiM+7fMlHPhl5/34jPE=";
+    sha256 = "sha256-hKwJHsYTpxIsYgzX2IVOy2vjQ11fi5iiOAAI4Zri6jA=";
   };
 
   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
