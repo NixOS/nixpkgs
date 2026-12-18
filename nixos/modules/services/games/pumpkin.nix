@@ -43,6 +43,7 @@ in
   meta.maintainers = with lib.maintainers; [
     DerGrumpf
     jk
+    mael-queau
   ];
 
   options.services.pumpkin = {
