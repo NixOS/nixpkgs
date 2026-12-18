@@ -2983,6 +2983,8 @@ with haskellLib;
   blucontrol = doJailbreak super.blucontrol;
 
   HList = lib.pipe super.HList [
+    # Allow base 4.21 / GHC 9.12
+    doJailbreak
     # Fixes syntax error in tests
     (appendPatch (fetchpatch {
       url = "https://bitbucket.org/HList/hlist/commits/e688f11d7432c812c2b238464401a86f588f81e1/raw";
