@@ -45,13 +45,13 @@
     "vendorHash": "sha256-P6PRpRNFPUhChZtQribHHG01eiMTytRuWDJu1mKi42k="
   },
   "aliyun_alicloud": {
-    "hash": "sha256-vXam6s3jdKn/lcCq2oZYXJ23jT7ztu/gBGLE55YUz9c=",
+    "hash": "sha256-kH4pAMfMur+OXC8YBeFWJrjXhfCEjfZcwom7tE5mj7Y=",
     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
     "owner": "aliyun",
     "repo": "terraform-provider-alicloud",
-    "rev": "v2.4.0",
+    "rev": "v2.7.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-lX5iU34qJXjZeG5byxLr6CLgqQBdFtIcrfSiuXthafk="
+    "vendorHash": "sha256-bnd1bilN5pf3detQMgnfklAXl4WsNUQIR0ULwktT63s="
   },
   "aminueza_minio": {
     "hash": "sha256-3DcJMDPQtLY8ha8wilDPz01YaqmOEeEnAzpie547uV0=",
