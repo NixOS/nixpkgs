@@ -2673,6 +2673,10 @@ with haskellLib;
   # https://github.com/nikita-volkov/bytestring-strict-builder/issues/14
   bytestring-strict-builder = doJailbreak super.bytestring-strict-builder;
 
+  # 2026-12-18: allow quickcheck-instances 0.4
+  # https://github.com/nikita-volkov/bytestring-tree-builder/issues/9
+  bytestring-tree-builder = doJailbreak super.bytestring-tree-builder;
+
   postgrest =
     lib.pipe
       (super.postgrest.overrideScope (
