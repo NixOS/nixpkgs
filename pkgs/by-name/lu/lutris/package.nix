@@ -20,7 +20,6 @@ let
       zenity
       gtksourceview3
       gnome-desktop
-      libgnome-keyring
       webkitgtk_4_1
       adwaita-icon-theme
     ];
