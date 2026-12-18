@@ -1,0 +1,103 @@
+From 71d9c69b67feca203888dbbbc7de773dcf541a9e Mon Sep 17 00:00:00 2001
+From: David Wronek <david.wronek@mainlining.org>
+Date: Tue, 22 Dec 2026 00:08:51 +0100
+Subject: [PATCH 2/2] Make hunspell optional
+
+Allow hunspell to be disabled using --disable-hunspell. phosh-osk-stevia
+already supports hunspell directly so there is little use for the
+hunspell predictor in presage.
+
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
+---
+ configure.ac                       | 15 ++++++++++++++-
+ src/lib/core/predictorRegistry.cpp |  4 ++++
+ src/lib/predictors/Makefile.am     |  6 +++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 397eb5f..dc95c4d 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -226,7 +226,19 @@ AM_CONDITIONAL([USE_MARISA], [test "x$use_marisa" = "xyes"])
+ dnl ==================
+ dnl Checks for HUNSPELL
+ dnl ==================
+-PKG_CHECK_MODULES([HUNSPELL], [hunspell >= 1.5.1])
++AC_ARG_ENABLE([hunspell],
++        AS_HELP_STRING([--disable-hunspell],[disable use of hunspell (default: enabled)]),
++        [enable_hunspell=$enableval],
++        [enable_hunspell=yes])
++if test "x$enable_hunspell" = "xyes"
++then
++    use_hunspell=yes
++    AC_DEFINE([USE_HUNSPELL], [1], [Define to 1 if you want to use hunspell])
++    PKG_CHECK_MODULES([HUNSPELL], [hunspell >= 1.5.1])
++else
++    use_hunspell=no
++fi
++AM_CONDITIONAL([USE_HUNSPELL], [test "x$use_hunspell" = "xyes"])
+ 
+ 
+ dnl ==================
+@@ -656,6 +668,7 @@ AC_MSG_RESULT([
+ 
+     Smoothed n-gram with SQLite:. ${use_sqlite}
+     Smoothed n-gram with MARISA:. ${use_marisa}
++    Hunspell: ................... ${use_hunspell}
+     Recency promotion: .......... yes
+     Abbreviation expansion: ..... yes
+     Dictionary: ................. yes
+diff --git a/src/lib/core/predictorRegistry.cpp b/src/lib/core/predictorRegistry.cpp
+index 4beb2ca..b2a821f 100644
+--- a/src/lib/core/predictorRegistry.cpp
++++ b/src/lib/core/predictorRegistry.cpp
+@@ -34,7 +34,9 @@
+ #include "predictors/abbreviationExpansionPredictor.h"
+ #include "predictors/dummyPredictor.h"
+ #include "predictors/dictionaryPredictor.h"
++#ifdef USE_HUNSPELL
+ #include "predictors/hunspellPredictor.h"
++#endif
+ #include "predictors/recencyPredictor.h"
+ #include "predictors/dejavuPredictor.h"
+ 
+@@ -162,10 +164,12 @@ void PredictorRegistry::addPredictor(const std::string& predictorName)
+ 	else if (predictor_class == "DictionaryPredictor" )
+ 	{
+             predictor = new DictionaryPredictor(config, contextTracker, name);
++#ifdef USE_HUNSPELL
+         }
+ 	else if (predictor_class == "HunspellPredictor" )
+ 	{
+ 	    predictor = new HunspellPredictor(config, contextTracker, name);
++#endif
+ #ifdef USE_SQLITE
+ 	}
+ 	else if (predictor_class == "SmoothedNgramPredictor") 
+diff --git a/src/lib/predictors/Makefile.am b/src/lib/predictors/Makefile.am
+index 0bd85bc..868013e 100644
+--- a/src/lib/predictors/Makefile.am
++++ b/src/lib/predictors/Makefile.am
+@@ -27,7 +27,6 @@ PREDICTORS = \
+ 	libpredictor.la \
+ 	libDummyPredictor.la \
+ 	libDictionaryPredictor.la \
+-	libHunspellPredictor.la \
+ 	libAbbreviationExpansionPredictor.la \
+ 	libRecencyPredictor.la \
+ 	libDejavuPredictor.la \
+@@ -46,6 +45,11 @@ PREDICTORS += \
+ 	libSmoothedNgramTriePredictor.la
+ endif
+ 
++if USE_HUNSPELL
++PREDICTORS += \
++	libHunspellPredictor.la
++endif
++
+ noinst_LTLIBRARIES = \
+ 	libpredictors.la \
+ 	$(PREDICTORS)
+-- 
+2.56.1
+
