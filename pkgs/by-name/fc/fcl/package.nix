@@ -5,6 +5,7 @@
   cmake,
   eigen,
   libccd,
+  llvmPackages,
   octomap,
 }:
 
@@ -19,12 +20,33 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0f5lhg6f9np7w16s6wz4mb349bycil1irk8z8ylfjwllxi4n6x7a";
   };
 
+  # fix for octomap 2
+  # ref. https://github.com/flexible-collision-library/fcl/pull/672
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail \
+        "find_package(octomap QUIET)" \
+        "find_package(octomap REQUIRED CONFIG)" \
+      --replace-fail \
+        "TARGET octomap" \
+        "TARGET octomap::octomap"
+
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail \
+        "TARGET octomap" \
+        "TARGET octomap::octomap" \
+      --replace-fail \
+        "PUBLIC octomap" \
+        "PUBLIC octomap::octomap octomap::octomath"
+  '';
+
   nativeBuildInputs = [ cmake ];
   propagatedBuildInputs = [
     eigen
     libccd
     octomap
-  ];
+  ]
+  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 
   outputs = [
     "out"
