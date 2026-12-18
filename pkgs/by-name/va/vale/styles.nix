@@ -159,12 +159,12 @@ in
 
   write-good = buildStyle rec {
     name = "write-good";
-    version = "0.5.1";
+    version = "0.5.2";
     src = fetchFromGitHub {
       owner = "errata-ai";
       repo = "write-good";
       rev = "v${version}";
-      hash = "sha256-ae0cj1hzFdJ5ztBAMGGV9aKuwOFeW/Tv+1572ds5iGA=";
+      hash = "sha256-WOJYqDtXhhbiLeOgtYHK2fuo/i30/t0kILOson+j1pM=";
     };
     meta = {
       description = "Vale-compatible implementation of the write-good linter";
