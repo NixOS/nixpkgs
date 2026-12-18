@@ -100,6 +100,7 @@ lib.extendMkDerivation {
         e2fsprogs
         libnotify
         libsecret
+        libx11
         udev
         # keep-sorted end
       ];
