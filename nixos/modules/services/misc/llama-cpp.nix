@@ -59,7 +59,7 @@ in
 
             port = lib.mkOption {
               type = lib.types.port;
-              default = 8080;
+              default = 9931;
               example = 1337;
               description = ''
                 Port on which the server should listen on.
