@@ -249,6 +249,14 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-oBPu25Wmv3/Rvsh0tarX2Ukuauu8C2r/JefmR8Uf/tg=";
     })
     (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.22-1.patch";
+      hash = "sha256-6UjqnbAc3s/MO7WShBpOHQ5N12zTW8jcdAHCC1HGlL0=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.22-2.patch";
+      hash = "sha256-zi4+t382n6im3D0frXCOO8+3GvvOCU7h9DCxFNm2TQQ=";
+    })
+    (fetchpatch {
       url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
       hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
     })
