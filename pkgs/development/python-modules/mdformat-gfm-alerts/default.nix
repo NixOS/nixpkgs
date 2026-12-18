@@ -2,32 +2,38 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  uv-build,
   mdformat,
   mdit-py-plugins,
   pytestCheckHook,
+  pytest-timeout,
+  hypothesis,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "mdformat-gfm-alerts";
-  version = "2.0.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "KyleKing";
     repo = "mdformat-gfm-alerts";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hfi4Ek91G8WHAWjv7m52ZnT5Je9QyZT4yWSecaeTcvA=";
+    hash = "sha256-o8cl0yBugYSRClP36OvZEsLSOb0n8fHriNbqJmBVzDo=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ uv-build ];
 
   dependencies = [
     mdformat
     mdit-py-plugins
   ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+    pytest-timeout
+    hypothesis
+  ];
 
   pythonImportsCheck = [ "mdformat_gfm_alerts" ];
 
