@@ -5,6 +5,7 @@
   replaceVars,
   nodejs,
   yarn-berry_4,
+  nixosTests,
 }:
 
 let
@@ -74,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
       command = [ ./update.py ];
       supportedFeatures = [ "commit" ];
     };
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+    tests.edumeet = nixosTests.edumeet;
   };
 
   meta = {
