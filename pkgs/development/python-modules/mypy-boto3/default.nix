@@ -1378,8 +1378,8 @@ in
       "sha256-l/QvDQL6pTxjXY/JgovLcAbH4haxCFOEPQJPM9+9Tr4=";
 
   mypy-boto3-voice-id =
-    buildMypyBoto3Package "voice-id" "1.44.0"
-      "sha256-Wru7Xj5yL74i6gcqXwpRbK1nPm1mN5UrH4Fe3yn7QzE=";
+    buildMypyBoto3Package "voice-id" "1.45.0"
+      "sha256-d+eDCSoTCEKnvNS5Mv/aW9p1zmm4oqWleiY8D0bL/ms=";
 
   mypy-boto3-vpc-lattice =
     buildMypyBoto3Package "vpc-lattice" "1.44.3"
