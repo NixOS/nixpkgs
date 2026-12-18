@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   openssl,
   pkg-config,
   libnl,
@@ -29,6 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./multiple-configs.patch
     ./revert-change-breaking-auth-broadcom.patch
+
+    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic(),
+    # reachable through the AP/P2P GO/mesh authenticator.
+    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
+    (fetchpatch {
+      name = "CVE-2026-151535-1.patch";
+      url = "https://git.w1.fi/cgit/hostap/patch/?id=7da34adc7607970bbf8259c66a9888837b037b34";
+      hash = "sha256-brNd2wHRaGYpWxd4RMuX4DXlQcIJhVZs77Tp6hpqFeo=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-151535-2.patch";
+      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
+      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
+    })
   ]
   ++ lib.optional unprivileged ./unprivileged-daemon.patch;
 
