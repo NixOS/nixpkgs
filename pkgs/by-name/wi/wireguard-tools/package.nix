@@ -3,6 +3,7 @@
   stdenv,
   fetchzip,
   nixosTests,
+  coreutils,
   iptables,
   iproute2,
   makeWrapper,
@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
         } \
         --suffix PATH : ${
           lib.makeBinPath [
+            coreutils
             iptables
             openresolv
           ]
