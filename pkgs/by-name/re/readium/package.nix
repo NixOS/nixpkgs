@@ -34,6 +34,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/readium/cli/blob/develop/CHANGELOG.MD";
     license = lib.licenses.bsd3;
     mainProgram = "readium";
-    maintainers = with lib.maintainers; [ CodeF53 ];
+    maintainers = [ ];
   };
 })
