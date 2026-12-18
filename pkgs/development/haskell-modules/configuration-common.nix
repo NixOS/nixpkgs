@@ -1700,6 +1700,10 @@ with haskellLib;
   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
   yaya-unsafe = doJailbreak super.yaya-unsafe;
 
+  # 2026-12-18: duplicate instance delcarations with QuickCheck 2.17
+  # https://github.com/byteverse/zigzag/issues/6
+  zigzag = dontCheck super.zigzag;
+
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
     name = "add-threaded-flag";
