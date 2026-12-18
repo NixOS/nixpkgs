@@ -5,6 +5,7 @@
   meson,
   ninja,
   gettext,
+  fetchpatch,
   fetchurl,
   pkg-config,
   gtk4,
@@ -50,6 +51,27 @@ stdenv.mkDerivation (finalAttrs: {
     # Upstream issue: https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2897
     # Upstream PR: https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2123
     ./CVE-2026-18487.patch
+
+    (fetchpatch {
+      name = "CVE-2026-115683.patch";
+      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/6007c3981e3217b86d4e1936d813e5c17f0a0f3d.patch";
+      hash = "sha256-RX4EaBBKc1I9K2NqCQm+oiamyUcohd7lI5IrsJ/H/u4=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-118598.patch";
+      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/d2dc4a73a3725589daaebde238474f1b476a8306.patch";
+      hash = "sha256-kT9dZUM7FDgXsJF0Wz1pAiIDzrCUMHQHntFAYoeRLMg=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-118599.patch";
+      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/22433332f7e4a5e085d506f472705493b76750ce.patch";
+      hash = "sha256-pz/mAzLNEaz2J8EeAPb62m2oirJ742DbzbglwK6aSCY=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-94291.patch";
+      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/2b577758dad60fce3c1d2680405fc9343d0463ca.patch";
+      hash = "sha256-/y+uqCylBgBFLzvE5rk4r1Jc0MIUVJ+jynxGvH9i/sM=";
+    })
   ];
 
   nativeBuildInputs = [
