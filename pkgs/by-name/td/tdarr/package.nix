@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "3.11.00";
+  version = "3.14.00";
 
   mkTdarr = callPackage ./mktdarr.nix { inherit version; };
   server = callPackage ./server.nix { inherit mkTdarr; };
@@ -36,11 +36,7 @@ symlinkJoin {
     description = "Distributed transcode automation using FFmpeg/HandBrake (includes both server and node)";
     homepage = "https://tdarr.io";
     license = lib.licenses.unfree;
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin"
-    ];
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = with lib.maintainers; [ mistyttm ];
   };
 }
