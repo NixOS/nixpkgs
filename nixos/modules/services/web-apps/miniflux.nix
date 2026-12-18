@@ -17,6 +17,15 @@ let
   cfg = config.services.miniflux;
 
   boolToInt = b: if b then 1 else 0;
+
+  hasAdminUsername =
+    (cfg.config.ADMIN_USERNAME or null) != null
+    || (cfg.config.ADMIN_USERNAME_FILE or null) != null
+    || cfg.credentials ? ADMIN_USERNAME;
+  hasAdminPassword =
+    (cfg.config.ADMIN_PASSWORD or null) != null
+    || (cfg.config.ADMIN_PASSWORD_FILE or null) != null
+    || cfg.credentials ? ADMIN_PASSWORD;
 in
 
 {
@@ -102,14 +111,35 @@ in
         '';
         example = "/etc/nixos/miniflux-admin-credentials";
       };
+
+      credentials = mkOption {
+        type = types.attrsOf types.path;
+        default = { };
+        example = {
+          ADMIN_PASSWORD = "/run/secrets/miniflux/admin-password";
+          OAUTH2_CLIENT_SECRET = "/run/secrets/miniflux/oauth2-client-secret";
+        };
+        description = ''
+          Credentials loaded via systemd `LoadCredential=` and exposed to Miniflux
+          as `<NAME>_FILE` environment variables under `/run/credentials/miniflux.service/`,
+          which is readable under the service's AppArmor profile.
+
+          Accepts an attribute set mapping the Miniflux configuration variable name
+          (without the `_FILE` suffix) to the secret file path on disk.
+          See <https://miniflux.app/docs/configuration.html> for supported `*_FILE` variables.
+        '';
+      };
     };
   };
 
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = cfg.config.CREATE_ADMIN == 0 || cfg.adminCredentialsFile != null;
-        message = "services.miniflux.adminCredentialsFile must be set if services.miniflux.config.CREATE_ADMIN is 1";
+        assertion =
+          cfg.config.CREATE_ADMIN == 0
+          || cfg.adminCredentialsFile != null
+          || (hasAdminUsername && hasAdminPassword);
+        message = "services.miniflux.adminCredentialsFile, or ADMIN_USERNAME(_FILE) and ADMIN_PASSWORD(_FILE) via services.miniflux.config or services.miniflux.credentials, must be set if services.miniflux.config.CREATE_ADMIN is 1";
       }
     ];
 
@@ -163,6 +193,9 @@ in
         RuntimeDirectory = "miniflux";
         RuntimeDirectoryMode = "0750";
         EnvironmentFile = lib.mkIf (cfg.adminCredentialsFile != null) cfg.adminCredentialsFile;
+        LoadCredential = lib.mkIf (cfg.credentials != { }) (
+          lib.mapAttrsToList (name: path: "${name}:${path}") cfg.credentials
+        );
         WatchdogSec = 60;
         WatchdogSignal = "SIGKILL";
         Restart = "always";
@@ -200,7 +233,11 @@ in
         UMask = "0077";
       };
 
-      environment = lib.mapAttrs (_: toString) (lib.filterAttrs (_: v: v != null) cfg.config);
+      environment =
+        lib.mapAttrs (_: toString) (lib.filterAttrs (_: v: v != null) cfg.config)
+        // lib.mapAttrs' (
+          name: _: lib.nameValuePair "${name}_FILE" "/run/credentials/miniflux.service/${name}"
+        ) cfg.credentials;
     };
     environment.systemPackages = [ cfg.package ];
 
