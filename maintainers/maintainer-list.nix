@@ -135,6 +135,12 @@
     github = "einetuer";
     githubId = 54070204;
   };
+  _0x7A6B2E63 = {
+    name = "0x7A6B2E63";
+    github = "0x7A6B2E63";
+    githubId = 288778621;
+    email = "kleindotc@proton.me";
+  };
   _0xAdk = {
     github = "0xAdk";
     githubId = 29005635;
