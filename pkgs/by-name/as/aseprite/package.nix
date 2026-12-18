@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   clangStdenv,
   cmake,
   cmark,
@@ -8,27 +9,25 @@
   fontconfig,
   freetype,
   giflib,
-  glib,
   harfbuzzFull,
-  libicns,
   lib,
   libGL,
+  libicns,
   libjpeg,
   libpng,
   libwebp,
   libx11,
+  libxcb,
   libxcursor,
   libxext,
   libxi,
-  libxxf86vm,
-  libxcb,
   libxrandr,
   ninja,
-  pcre2,
   pixman,
   pkg-config,
   skia-aseprite,
   tinyxml-2,
+  xvfb-run,
   zlib,
 }:
 
@@ -37,21 +36,21 @@ clangStdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "aseprite";
-  version = "1.3.18.6";
+  version = "1.3.18.7";
 
   src = fetchFromGitHub {
     owner = "aseprite";
     repo = "aseprite";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-oeTO93T/BQcM0PkrFVMw+kLDG6w3uT2798Kzgua4gsE=";
+    hash = "sha256-fT+PJcESc4ODeGtbeVclrCkmDqnTzsUFZtCysZa+dP0=";
   };
 
   asepriteStrings = fetchFromGitHub {
     owner = "aseprite";
     repo = "strings";
-    rev = "c6a218e3629ab5c0924682425091be6dec87f489";
-    hash = "sha256-JAKKxkWXJGchPYyr504vQs7QqF4c2Q7RYqFJ/AhOw9A=";
+    rev = "0a3cef0b825be6b4e18dff331386380181b1d743";
+    hash = "sha256-vPZ3ZryfDO+jWsMskzkR06tAiztx2CUdh7DiHZk1xXw=";
   };
 
   # Translation files are copied without overwriting existing ones to preserve
@@ -65,9 +64,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
   ]
-  ++ lib.optionals clangStdenv.hostPlatform.isDarwin [
-    libicns
-  ];
+  ++ lib.optional clangStdenv.hostPlatform.isDarwin libicns;
 
   buildInputs = [
     cmark
@@ -76,32 +73,27 @@ clangStdenv.mkDerivation (finalAttrs: {
     fontconfig
     freetype
     giflib
-    glib
     harfbuzzFull
-    libGL
     libjpeg
     libpng
     libwebp
-    libx11
-    libxcursor
-    libxext
-    libxi
-    libxxf86vm
-    libxcb
-    libxrandr
-    pcre2
     pixman
     skia-aseprite
     tinyxml-2
     zlib
+  ]
+  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
+    bashNonInteractive # For the thumbnailer shebang.
+    libGL
+    libx11
+    libxcb
+    libxcursor
+    libxext
+    libxi
+    libxrandr
   ];
 
-  patches = [
-    ./shared-fmt.patch
-    ./shared-libwebp.patch
-    ./shared-skia-deps.patch
-    ./shared-libjpeg-turbo.patch
-  ];
+  patches = [ ./system-libraries.patch ];
 
   postPatch = ''
     substituteInPlace src/ver/CMakeLists.txt \
@@ -122,19 +114,16 @@ clangStdenv.mkDerivation (finalAttrs: {
     "-DENABLE_UPDATER=OFF"
     "-DUSE_SHARED_CMARK=ON"
     "-DUSE_SHARED_CURL=ON"
-    "-DUSE_SHARED_FMT=ON"
     "-DUSE_SHARED_FREETYPE=ON"
     "-DUSE_SHARED_GIFLIB=ON"
     "-DUSE_SHARED_HARFBUZZ=ON"
     "-DUSE_SHARED_LIBPNG=ON"
     "-DUSE_SHARED_PIXMAN=ON"
-    "-DUSE_SHARED_TINYXML=OFF"
-    "-DUSE_SHARED_WEBP=ON"
+    "-DUSE_SHARED_TINYXML=ON"
     "-DUSE_SHARED_ZLIB=ON"
-    # Disable libarchive programs.
-    "-DENABLE_CAT=OFF"
-    "-DENABLE_CPIO=OFF"
-    "-DENABLE_TAR=OFF"
+    # Don't install libarchive's tools, libraries or man pages.
+    "-DENABLE_UNZIP=OFF"
+    "-DENABLE_INSTALL=OFF"
     # UI backend.
     "-DLAF_BACKEND=skia"
     "-DLAF_WITH_EXAMPLES=OFF"
@@ -155,7 +144,13 @@ clangStdenv.mkDerivation (finalAttrs: {
       install -Dm644 "$src"/doc"$size".png "$dst"/mimetypes/image-x-aseprite.png
     done
     # Delete unneeded artifacts of bundled libraries.
-    rm -rf "$out"/{include,lib,man}
+    rm -rf "$out"/{include,lib}
+  ''
+  + lib.optionalString clangStdenv.hostPlatform.isLinux ''
+    substituteInPlace "$out/bin/aseprite-thumbnailer" \
+      --replace-fail 'aseprite -b' "$out/bin/aseprite -b"
+    substituteInPlace "$out/share/thumbnailers/aseprite.thumbnailer" \
+      --replace-fail '=aseprite-thumbnailer' "=$out/bin/aseprite-thumbnailer"
   ''
   + lib.optionalString clangStdenv.hostPlatform.isDarwin ''
     install -d "$out/Applications"
@@ -178,16 +173,29 @@ clangStdenv.mkDerivation (finalAttrs: {
           "$icons/''${prefix}256.png"
       done
     fi
-    # Keep $out/bin clean on Darwin; the bundle lives under $out/Applications.
-    rmdir "$out/bin" 2>/dev/null || true
+    ln -s "$out/Applications/Aseprite.app/Contents/MacOS/aseprite" "$out/bin/aseprite"
+  '';
+
+  doInstallCheck = clangStdenv.hostPlatform.isLinux;
+  nativeInstallCheckInputs = [ xvfb-run ];
+
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    export HOME="$TMPDIR"
+    pushd ../tests
+    ASEPRITE="$out/bin/aseprite" xvfb-run -a bash run-tests.sh
+    "$out/bin/aseprite-thumbnailer" sprites/abcd.aseprite thumbnail.png 64
+    test -s thumbnail.png
+    popd
+
+    runHook postInstallCheck
   '';
 
   passthru.updateScript = ./update.sh;
 
   meta = {
-    homepage = "https://www.aseprite.org/";
-    description = "Animated sprite editor & pixel art tool";
-    license = lib.licenses.unfree;
+    description = "Animated sprite editor and pixel art tool";
     longDescription = ''
       Aseprite is a program to create animated sprites. Its main features are:
         - Sprites are composed by layers & frames (as separated concepts).
@@ -201,8 +209,11 @@ clangStdenv.mkDerivation (finalAttrs: {
         - Pixel-art specific tools like filled Contour, Polygon, Shading mode, etc.
         - Onion skinning.
     '';
+    homepage = "https://www.aseprite.org/";
+    changelog = "https://github.com/aseprite/aseprite/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.unfree;
     maintainers = [ lib.maintainers.iamanaws ];
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "aseprite";
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })
