@@ -201,6 +201,10 @@ stdenv.mkDerivation (finalAttrs: {
     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
 
     (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa533.patch";
+      hash = "sha256-c/2fZk+64uQYK6QzdOB4bXycsdr8nY48KGy3Hl5Bi+Q=";
+    })
+    (fetchpatch {
       url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
       hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
     })
