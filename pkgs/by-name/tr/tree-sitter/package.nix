@@ -152,7 +152,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tree-sitter";
-  version = "0.27.1";
+  version = "0.27.3";
 
   __structuredAttrs = true;
 
@@ -160,11 +160,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tree-sitter";
     repo = "tree-sitter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KbPqA6pfplWRUtwRgbNXUF7aivj/n4shJqWbjNO93nQ=";
+    hash = "sha256-mHOBEzH6B20WCU5ITHxCZdM7vAPJJGhjBO/jxSmXx94=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-GbW/qFq8X0UNi9LIepTIAKSAqCXM/gdy6XV6s5YO8r0=";
+  cargoHash = "sha256-BAfdGkCv0CqgUNF0HYPncInJ0ZbOC3cg/MJE8Lwrh2A=";
 
   cargoBuildFeatures = lib.optionals wasmSupport [ "wasm" ];
 
