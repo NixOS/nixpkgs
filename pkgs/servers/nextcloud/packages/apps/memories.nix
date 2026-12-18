@@ -20,10 +20,10 @@ let
       vendorHash = null;
     };
     "34" = {
-      version = "11.1.4";
-      appHash = "sha256-ObXsa/F1M0Qy6MQJoEhNqGb/+QPGNJQsyzxBgJ+QY1M=";
-      srcHash = "sha256-8ZGPfx3bQyUHoh0huuYgA5utCl69SVkRYz0+tumGOGY=";
-      vendorHash = "sha256-rEJXO55TKg3GMV5/5JQsRf0tktzNQovY9ONtDFuznqk=";
+      version = "11.1.5";
+      appHash = "sha256-YBcFX53LXmUlu0rS8zmN6Ri5LKDShWNbT08RcCgFBQg=";
+      srcHash = "sha256-A9xreE2po5sSl1FJmyYAuORDeAEMlaLJdsCo3G927sw=";
+      vendorHash = "sha256-8dIV0Xdr8q4KTLmfX0/q29Py6hVpTFvPP1+JdwENvE4=";
     };
     "35" = latestVersionForNc."34";
   };
