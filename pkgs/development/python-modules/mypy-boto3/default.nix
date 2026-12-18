@@ -1386,8 +1386,8 @@ in
       "sha256-dEUQ4BKhV5dF0ulA7QobRfBW7eNmr5qqn75ede5cn+Y=";
 
   mypy-boto3-waf =
-    buildMypyBoto3Package "waf" "1.44.0"
-      "sha256-eMDUErg4LYdN+FA6qgqJnVlDdPCY/EDebQmGpzK+Tng=";
+    buildMypyBoto3Package "waf" "1.45.0"
+      "sha256-+iGc3ELNN0PehZR+DrJsgjpnV8lMGz22wEWwXDSap08=";
 
   mypy-boto3-waf-regional =
     buildMypyBoto3Package "waf-regional" "1.44.0"
