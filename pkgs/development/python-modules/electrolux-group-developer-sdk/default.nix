@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "electrolux-group-developer-sdk";
-  version = "0.7.1";
+  version = "0.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "electrolux-oss";
     repo = "electrolux-group-developer-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qZ/qdyKmsu3P5KOnB3dpzYhjux1DjUk/NyCVbP7Et/g=";
+    hash = "sha256-hwAwcX+9pHBNvqNySg7eGu2C12ius2zzqYbKtoSqIjc=";
   };
 
   build-system = [ poetry-core ];
