@@ -44,23 +44,35 @@ writeShellScriptBin "patch-nupkgs" (
   ''
     set -euo pipefail
     shopt -s nullglob
-    isELF() {
-        local fn="$1"
-        local fd
-        local magic
-        exec {fd}< "$fn"
-        read -r -n 4 -u "$fd" magic
-        exec {fd}<&-
-        if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
-    }
-    cd "$1"
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
-    for x in */* */*; do
+    isELF() {
+      local fn="$1"
+      local fd
+      local magic
+      exec {fd}< "$fn"
+      read -r -n 4 -u "$fd" magic
+      exec {fd}<&-
+      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
+    }
+  ''
+  + ''
+    cd "$1"
+    for x in */*; do
       # .nupkg.metadata is written last, so we know the packages is complete
       [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
         && [[ ! -f "$x"/.nix-patched ]] || continue
+      while true; do
+        mkdir -- "$x"/.nix-patching && break || sleep 0.1
+      done
+      [[ ! -f "$x"/.nix-patched ]] || {
+        rmdir -- "$x"/.nix-patching
+        continue
+      }
       echo "Patching package $x"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    #
       find "$x" -type f -print0 | while IFS= read -rd "" p; do
         if [[ "$p" != *.nix-patched ]] \
           && isELF "$p" \
@@ -90,20 +102,21 @@ writeShellScriptBin "patch-nupkgs" (
           mv "$tmp" "$p"
         fi
       done
-      touch "$x"/.nix-patched
-    done
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    for x in microsoft.dotnet.ilcompiler/*; do
-      # .nupkg.metadata is written last, so we know the packages is complete
-      [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
-        && [[ ! -f "$x"/.nix-patched-ilcompiler ]] || continue
-      echo "Patching package $x"
-      pushd "$x"
-      sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
-      sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
-      touch .nix-patched-ilcompiler
-      popd
+    #
+      if [[ x == microsoft.dotnet.ilcompiler/* ]]; then
+        pushd "$x"
+        sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
+        sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
+        touch .nix-patched-ilcompiler
+        popd
+      fi
+  ''
+  + ''
+      touch "$x"/.nix-patched
+      rmdir -- "$x"/.nix-patching
     done
   ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ""
 )
