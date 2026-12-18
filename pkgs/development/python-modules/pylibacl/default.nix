@@ -42,5 +42,6 @@ buildPythonPackage (finalAttrs: {
       It can be used to query, list, add, and remove ACLs from files and directories under operating systems that support them.
     '';
     license = lib.licenses.lgpl21Plus;
+    maintainers = with lib.maintainers; [ phanirithvij ];
   };
 })
