@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wasm-pack";
-  version = "0.15.1";
+  version = "0.15.2";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "wasm-bindgen";
     repo = "wasm-pack";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ixtvG3V/SRwfGiyhlX7L/tCx/GU5EdY36/ticFWRpeM=";
+    hash = "sha256-gkvJGBkymZhMl0MY73otbj+e3wzSoqWMe9D7Yw7TfmU=";
   };
 
-  cargoHash = "sha256-XdNmuUXctBqp30Xtei1lrw6M6wL5hcN2XAmTMJGo6AE=";
+  cargoHash = "sha256-6pjLSwn+otrLDegu6oitnQxJbdaW32jcqbUpFmb+yfE=";
 
   nativeBuildInputs = [
     cmake

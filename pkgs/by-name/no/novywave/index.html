@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovyWave</title>
+  </head>
+  <body>
+    <section id="app"></section>
+    <script type="module">
+      import init from "/_api/pkg/frontend_@FRONTEND_BUILD_ID@.js";
+      init({ module_or_path: '/_api/pkg/frontend_bg_@FRONTEND_BUILD_ID@.wasm' });
+    </script>
+  </body>
+</html>
