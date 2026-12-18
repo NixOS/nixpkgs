@@ -50,7 +50,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   pythonImportsCheck = [
     "invoice2data"

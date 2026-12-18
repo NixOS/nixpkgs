@@ -55,7 +55,6 @@ buildPythonPackage rec {
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   __darwinAllowLocalNetworking = true;
 

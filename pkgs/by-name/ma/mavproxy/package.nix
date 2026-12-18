@@ -52,8 +52,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   # No tests, but we can check the version
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = false;
-
   meta = {
     description = "MAVLink proxy and command line ground station";
     homepage = "https://github.com/ArduPilot/MAVProxy";

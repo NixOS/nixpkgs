@@ -34,8 +34,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     udevCheckHook
   ];
 
-  doInstallCheck = true;
-
   # Replace tools used in udev rules with their full path and ensure they are present.
   postPatch = ''
     substituteInPlace config/66-azure-storage.rules \

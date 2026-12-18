@@ -40,11 +40,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  # Project has no test
-  doCheck = false;
-
-  doInstallCheck = true;
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

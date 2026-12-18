@@ -75,7 +75,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   doCheck = true;
-  doInstallCheck = true;
   nativeCheckInputs = [
     versionCheckHook
     which

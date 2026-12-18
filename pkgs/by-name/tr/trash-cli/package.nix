@@ -42,7 +42,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     sed -i '/typing/d' setup.cfg
   '';
 
-  doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
 

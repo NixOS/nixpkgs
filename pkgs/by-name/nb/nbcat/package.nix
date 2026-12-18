@@ -30,7 +30,6 @@ python3Packages.buildPythonPackage rec {
     textual-image
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {

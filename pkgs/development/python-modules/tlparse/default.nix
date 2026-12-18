@@ -36,7 +36,6 @@ buildPythonPackage (finalAttrs: {
 
   buildInputs = [ oniguruma ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   # Run `cargo check` as integration test

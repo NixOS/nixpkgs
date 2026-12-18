@@ -60,7 +60,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "jiratui"
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [
     versionCheckHook
     writableTmpDirAsHomeHook

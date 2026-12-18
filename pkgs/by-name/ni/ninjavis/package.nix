@@ -24,7 +24,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "ninjavis"
   ];
 
-  doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
 

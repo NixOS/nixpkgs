@@ -29,7 +29,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awsebcli";
   version = "3.27.8";
   pyproject = true;
-  doInstallCheck = true;
 
   src = fetchFromGitHub {
     owner = "aws";

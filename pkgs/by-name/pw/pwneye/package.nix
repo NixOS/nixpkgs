@@ -50,8 +50,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = true;
-
   pythonImportsCheck = [ "pwneye" ];
 
   passthru.updateScript = nix-update-script { };

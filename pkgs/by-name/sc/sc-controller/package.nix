@@ -98,8 +98,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ln -s build/lib.*/*.so -t .
   '';
 
-  doInstallCheck = true;
-
   meta = {
     homepage = "https://github.com/C0rn3j/sc-controller";
     # donations: https://www.patreon.com/kozec

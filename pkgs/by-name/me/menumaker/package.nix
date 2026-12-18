@@ -17,7 +17,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pyproject = false;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   meta = {
     description = "Heuristics-driven menu generator for several window managers";

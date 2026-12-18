@@ -58,7 +58,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonImportsCheck = [ "copr_cli" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   meta = {
     description = "Command line interface for the Copr build service";

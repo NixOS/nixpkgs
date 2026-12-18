@@ -34,8 +34,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "snmpen" ];
 
-  doInstallCheck = true;
-
   meta = {
     description = "SNMP Enumeration tool";
     homepage = "https://github.com/affolter-engineering/snmpen";

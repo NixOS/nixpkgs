@@ -60,7 +60,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     python3Packages.packaging
   ];
 
-  doInstallCheck = true;
   installCheckPhase = ''
     $out/bin/linode-cli --skip-config --version | grep ${finalAttrs.version} > /dev/null
   '';

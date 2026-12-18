@@ -56,7 +56,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
-  doInstallCheck = true;
 
   meta = {
     description = "Copy/extract/patch android apk signatures & compare APKs";

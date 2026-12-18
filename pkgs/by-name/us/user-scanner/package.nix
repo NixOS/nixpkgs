@@ -40,8 +40,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = true;
-
   pythonImportsCheck = [ "user_scanner" ];
 
   passthru.updateScript = nix-update-script { };

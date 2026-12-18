@@ -47,7 +47,6 @@ python3Packages.buildPythonApplication {
     versionCheckHook
   ];
   versionCheckProgramArg = "--disable_auto_logging";
-  doInstallCheck = true;
 
   passthru = {
     updateScript = lib.getExe (writeShellApplication {

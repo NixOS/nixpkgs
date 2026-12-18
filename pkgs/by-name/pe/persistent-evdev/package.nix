@@ -26,8 +26,6 @@ python3Packages.buildPythonPackage {
     udevCheckHook
   ];
 
-  doInstallCheck = true;
-
   postPatch = ''
     patchShebangs bin/persistent-evdev.py
   '';

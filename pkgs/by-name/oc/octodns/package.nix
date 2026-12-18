@@ -51,7 +51,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonImportsCheck = [ "octodns" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   passthru = {
     providers = lib.recurseIntoAttrs (

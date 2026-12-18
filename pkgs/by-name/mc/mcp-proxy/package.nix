@@ -33,7 +33,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     uvicorn
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
 

@@ -322,7 +322,6 @@ py.pkgs.toPythonApplication (
       --set PYTHONPATH "${python3.pkgs.makePythonPath propagatedBuildInputs}:$out/${python3.sitePackages}"
     '';
 
-    doInstallCheck = true;
     installCheckPhase = ''
       export HOME=$TMPDIR
 

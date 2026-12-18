@@ -23,9 +23,6 @@ buildPythonPackage rec {
     setuptoolsBuildHook
   ];
 
-  # Tests use `nose`
-  doInstallCheck = false;
-
   pythonImportsCheck = [ "urlobject" ];
 
   meta = {

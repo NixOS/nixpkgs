@@ -195,7 +195,6 @@ py.pkgs.buildPythonApplication (finalAttrs: {
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
 
   meta = {
     description = "Unified tool to manage your AWS services (AWS CLI v2)";

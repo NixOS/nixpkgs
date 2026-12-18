@@ -62,7 +62,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
   versionCheckProgramArg = "--version";
   versionCheckKeepEnvironment = [ "HOME" ];
-  doInstallCheck = true;
 
   pythonImportsCheck = [ "depscan" ];
 

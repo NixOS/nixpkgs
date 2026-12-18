@@ -42,8 +42,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "python"
   '';
 
-  doInstallCheck = true;
-
   installCheckPhase = ''
     $out/bin/charge-lnd --help > /dev/null
   '';

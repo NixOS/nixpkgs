@@ -54,8 +54,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/integration/"
   ];
 
-  doInstallCheck = true;
-
   versionCheckProgramArg = [ "version" ];
 
   pythonImportsCheck = [ "agentsploit" ];

@@ -70,7 +70,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = false; # requires a lot of stuff
-  doInstallCheck = false; # fails
 
   postFixup = ''
     # Do not propagate Python

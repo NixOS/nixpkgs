@@ -62,8 +62,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  doInstallCheck = true;
-
   preFixup = ''
     makeWrapperArgs+=(--prefix PATH : ${
       lib.makeBinPath [

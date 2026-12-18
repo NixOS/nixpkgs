@@ -33,7 +33,6 @@ python3Packages.buildPythonApplication {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   preVersionCheck = "export version=0.1.0";
-  doInstallCheck = true;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 

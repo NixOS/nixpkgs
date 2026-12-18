@@ -46,7 +46,6 @@ python3Packages.buildPythonApplication rec {
     writableTmpDirAsHomeHook
   ];
   versionCheckKeepEnvironment = [ "HOME" ];
-  doInstallCheck = true;
 
   postFixup = ''
     wrapProgram $out/bin/gamma-launcher \

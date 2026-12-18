@@ -89,7 +89,6 @@ python3Packages.buildPythonApplication rec {
     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
   '';
 
-  doInstallCheck = true;
   installCheckPhase = ''
     output="$($out/bin/electron-cash help 2>&1)"
     if [[ "$output" == *"failed to load"* ]]; then

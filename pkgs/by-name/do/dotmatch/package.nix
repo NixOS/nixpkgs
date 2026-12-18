@@ -31,7 +31,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "quickdna"
   ];
 
-  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   postInstallCheck = ''
     test "$($out/bin/dotmatch dist ACGT AGGT)" = 1

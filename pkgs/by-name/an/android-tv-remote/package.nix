@@ -71,7 +71,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     install -Dm644 ${finalAttrs.scrcpy-server} $out/share/scrcpy/scrcpy-server
   '';
 
-  doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
     $out/bin/tv-remote --help > /dev/null

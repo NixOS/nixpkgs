@@ -42,8 +42,6 @@ buildPythonPackage rec {
   # Check in passthru.tests.pytest to escape infinite recursion with sanic
   doCheck = false;
 
-  doInstallCheck = false;
-
   passthru.tests = {
     pytest = callPackage ./tests.nix { };
   };
