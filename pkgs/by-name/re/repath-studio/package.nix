@@ -60,13 +60,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "repath-studio";
-  version = "0.4.31";
+  version = "0.4.32";
 
   src = fetchFromGitHub {
     owner = "repath-studio";
     repo = "repath-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DUbsojE+Q1RzbpTUEHH5yzuE3aDoszndN3+irdOEzTk=";
+    hash = "sha256-2HscbgymwiZy9EHRQSBnWZ8CEnMJFPkvWetHuzuhy4c=";
   };
 
   patches = [
@@ -82,7 +82,7 @@ buildNpmPackage (finalAttrs: {
 
   makeCacheWritable = true;
 
-  npmDepsHash = "sha256-/vtryek9CtSJBo6Eby+/LNKAgD0GYZ3oEbMhuvOnA9Q=";
+  npmDepsHash = "sha256-La53wtZf5fcfdI9WjjaaGqI2vnrdcGjE4PVNjq4yG8o=";
 
   nativeBuildInputs = [
     finalAttrs.passthru.clojureWithHome
@@ -245,7 +245,7 @@ buildNpmPackage (finalAttrs: {
 
       dontFixup = true;
 
-      outputHash = "sha256-Koybf/uQZ6KEvrSO0h/AFA6B430WKAkng9p/2xsHmhM=";
+      outputHash = "sha256-9q9nC/13n0Sxuk4LONIFZuy9H5Axemq+rfz2+mivmJw=";
       outputHashMode = "recursive";
       outputHashAlgo = "sha256";
     };
@@ -258,11 +258,13 @@ buildNpmPackage (finalAttrs: {
 
     updateScript = ./update.sh;
     inherit jediSrc parsoSrc;
-    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
-    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
+  }
+  # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
+  // lib.optionalAttrs (lib.meta.availableOn stdenv.hostPlatform chromium) {
+    tests = {
       inherit (nixosTests) repath-studio;
       unit = finalAttrs.finalPackage.overrideAttrs (prev: {
-        pname = "${prev.pname}-karma-tests";
+        pname = "repath-studio-tests";
 
         nativeCheckInputs = [
           writableTmpDirAsHomeHook
