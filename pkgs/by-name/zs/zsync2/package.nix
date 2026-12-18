@@ -33,8 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     libgcrypt
+  ];
+
+  buildInputs = [
     libcpr
     libargs
     zlib
