@@ -6,7 +6,6 @@
   libtool,
   groff,
   ghostscript,
-  libgcrypt ? null,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -27,12 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     ghostscript # ps2pdf
   ];
 
-  buildInputs = [
-    boost
-    libgcrypt
-  ];
+  buildInputs = [ boost ];
 
-  configureFlags = lib.optional (libgcrypt == null) "--without-gcrypt";
+  configureFlags = [
+    "--without-gcrypt"
+  ];
 
   meta = {
     description = "Collection of powerful tools for manipulating EPROM load files";
