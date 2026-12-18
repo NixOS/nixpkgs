@@ -19,6 +19,7 @@
   llvmPackages,
   mumps,
   ninja,
+  nix-update-script,
   osqp,
   pkg-config,
   pythonSupport ? false,
@@ -31,6 +32,7 @@
   superscs,
   spral,
   swig,
+  testers,
   tinyxml-2,
   withUnfree ? false,
 }:
@@ -186,6 +188,15 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  passthru = {
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+    updateScript = nix-update-script { };
+  };
+
   meta = {
     description = "Symbolic framework for numeric optimization";
     longDescription = ''
@@ -201,5 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl3Only;
     maintainers = with lib.maintainers; [ nim65s ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "casadi" ];
   };
 })
