@@ -15,6 +15,7 @@
   moltenvk,
   mpg123,
   ninja,
+  nix-update-script,
   openal,
   pkg-config,
   python3,
@@ -107,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper $out/share/games/uzdoom/uzdoom $out/bin/uzdoom \
       --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ vulkan-loader ]}
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=(^[0-9.]+$)" ]; };
 
   meta = {
     description = "Modern, feature-rich source port for the classic game DOOM";
