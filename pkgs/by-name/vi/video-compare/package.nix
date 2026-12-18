@@ -12,6 +12,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "video-compare";
   version = "20261123";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "pixop";
     repo = "video-compare";
