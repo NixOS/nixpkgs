@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "terragrunt-atlantis-config";
-  version = "1.26.5";
+  version = "1.26.7";
 
   src = fetchFromGitHub {
     owner = "dbccompany";
     repo = "terragrunt-atlantis-config";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/VsFs0u38xKrV6SEpINnUwInvQycyVmKn58kbSGhobA=";
+    hash = "sha256-Dxjz4UpzAotFhLZ9zjZA5tWRmQXPDLib4aSGl1cxJMs=";
   };
 
-  vendorHash = "sha256-K+K0PhgD+TnyNt0LkTu8DhbFlsDwb6QDzq+GU6u3bhw=";
+  vendorHash = "sha256-WuRRj57tNkuMoo3+aWSGeQGaru9ijQ4zKf9jnjYEECI=";
 
   env.CGO_ENABLED = 0;
 
