@@ -162,7 +162,11 @@ in
       type = lib.types.bool;
       default = false;
       description = ''
-        Whether to snapshot root on boot
+        Whether to snapshot root on boot.
+
+        If you enable this, you'll also have to provide a `root` configuration
+        (using `services.snapper.configs.root`, or creating
+        `/etc/snapper/configs/root` by other means).
       '';
     };
 
@@ -276,61 +280,24 @@ in
 
       services.dbus.packages = [ pkgs.snapper ];
 
-      systemd.services.snapperd = {
-        description = "DBus interface for snapper";
-        inherit documentation;
-        serviceConfig = {
-          Type = "dbus";
-          BusName = "org.opensuse.Snapper";
-          ExecStart = "${pkgs.snapper}/bin/snapperd";
-          CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
-          LockPersonality = true;
-          NoNewPrivileges = false;
-          PrivateNetwork = true;
-          ProtectHostname = true;
-          RestrictAddressFamilies = "AF_UNIX";
-          RestrictRealtime = true;
-        };
+      systemd.packages = [ pkgs.snapper ];
+
+      systemd.timers.snapper-timeline.wantedBy = [ "timers.target" ];
+      systemd.timers.snapper-cleanup.wantedBy = [ "timers.target" ];
+
+      systemd.timers.snapper-boot.wantedBy = lib.optional cfg.snapshotRootOnBoot "timers.target";
+
+      # to enable snbk:
+      # systemd.timers.snapper-backup.wantedBy = [ "timers.target" ];
+      # systemd.services.snapper-sync.wantedBy = [ "timers.target" ];
+
+      systemd.timers.snapper-timeline.timerConfig = {
+        Persistent = cfg.persistentTimer;
+        OnCalendar = cfg.snapshotInterval;
       };
 
-      systemd.services.snapper-timeline = {
-        description = "Timeline of Snapper Snapshots";
-        inherit documentation;
-        requires = [ "local-fs.target" ];
-        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
-      };
-
-      systemd.timers.snapper-timeline = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          Persistent = cfg.persistentTimer;
-          OnCalendar = cfg.snapshotInterval;
-        };
-      };
-
-      systemd.services.snapper-cleanup = {
-        description = "Cleanup of Snapper Snapshots";
-        inherit documentation;
-        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
-      };
-
-      systemd.timers.snapper-cleanup = {
-        description = "Cleanup of Snapper Snapshots";
-        inherit documentation;
-        wantedBy = [ "timers.target" ];
-        requires = [ "local-fs.target" ];
-        timerConfig.OnBootSec = "10m";
-        timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
-      };
-
-      systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
-        description = "Take snapper snapshot of root on boot";
-        inherit documentation;
-        serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
-        serviceConfig.Type = "oneshot";
-        requires = [ "local-fs.target" ];
-        wantedBy = [ "multi-user.target" ];
-        unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
+      systemd.timers.snapper-cleanup.timerConfig = {
+        OnUnitActiveSec = cfg.cleanupInterval;
       };
 
       assertions = lib.concatMap (
