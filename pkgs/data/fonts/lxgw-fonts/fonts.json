@@ -1,0 +1,626 @@
+[
+  {
+    "name": "neozhisong",
+    "fontName": "LXGWNeoZhiSong",
+    "repoName": "LxgwNeoZhiSong",
+    "description": "Chinese serif font derived from IPAmj Mincho",
+    "license": "ipa"
+  },
+  {
+    "name": "neozhisong-plus",
+    "fontName": "LXGWNeoZhiSongPlus",
+    "repoName": "LxgwNeoZhiSong",
+    "description": "Chinese serif font derived from IPAmj Mincho with full Chinese character extended",
+    "license": "ipa"
+  },
+  {
+    "name": "neoxihei",
+    "fontName": "LXGWNeoXiHei",
+    "repoName": "LxgwNeoXiHei",
+    "description": "Chinese sans-serif font derived from IPAex Gothic",
+    "license": "ipa"
+  },
+  {
+    "name": "neoxihei-plus",
+    "fontName": "LXGWNeoXiHeiPlus",
+    "repoName": "LxgwNeoXiHei",
+    "description": "Chinese sans-serif font derived from IPAex Gothic with full Chinese character extended",
+    "license": "ipa"
+  },
+  {
+    "name": "neoxihei-screen",
+    "fontName": "LXGWNeoXiHeiScreen",
+    "repoName": "LxgwNeoXiZhi-Screen",
+    "description": "Chinese sans-serif font derived from IPAex Gothic, optimized for screen use",
+    "license": "ipa"
+  },
+  {
+    "name": "neoxihei-screen-full",
+    "fontName": "LXGWNeoXiHeiScreenFull",
+    "repoName": "LxgwNeoXiZhi-Screen",
+    "description": "Chinese sans-serif font derived from IPAex Gothic with full Chinese character extended, optimized for screen use",
+    "license": "ipa"
+  },
+  {
+    "name": "neozhisong-screen",
+    "fontName": "LXGWNeoZhiSongScreen",
+    "repoName": "LxgwNeoXiZhi-Screen",
+    "description": "Chinese serif font derived from IPAmj Mincho, optimized for screen use",
+    "license": "ipa"
+  },
+  {
+    "name": "neozhisong-screen-full",
+    "fontName": "LXGWNeoZhiSongScreenFull",
+    "repoName": "LxgwNeoXiZhi-Screen",
+    "description": "Chinese serif font derived from IPAmj Mincho with full Chinese character extended, optimized for screen use",
+    "license": "ipa"
+  },
+  {
+    "name": "xihei-classic",
+    "fontName": "LXGWXiHeiCL",
+    "repoName": "LxgwXiHei",
+    "description": "Chinese sans-serif font derived from IPAex Gothic (classic style)",
+    "license": "ipa"
+  },
+  {
+    "name": "xihei-modern",
+    "fontName": "LXGWXiHeiMN",
+    "repoName": "LxgwXiHei",
+    "description": "Chinese sans-serif font derived from IPAex Gothic (modern style)",
+    "license": "ipa"
+  },
+  {
+    "name": "zhisong-classic",
+    "fontName": "LXGWZhiSongCL",
+    "repoName": "LxgwZhiSong",
+    "description": "Chinese serif font derived from IPAmj Mincho (classic style)",
+    "license": "ipa"
+  },
+  {
+    "name": "zhisong-modern",
+    "fontName": "LXGWZhiSongMN",
+    "repoName": "LxgwZhiSong",
+    "description": "Chinese serif font derived from IPAmj Mincho (modern style)",
+    "license": "ipa"
+  },
+  {
+    "name": "neoxihei-code",
+    "fontName": "NeoXiHeiCode-Regular",
+    "repoName": "NeoXiHei-Code",
+    "description": "Chinese sans-serif font derived from IPAex Gothic (monospaced)",
+    "license": "ipa"
+  },
+  {
+    "name": "xihei-code",
+    "fontName": "XiHeiCode-Regular",
+    "repoName": "NeoXiHei-Code",
+    "description": "Chinese sans-serif font derived from IPAex Gothic (monospaced)",
+    "license": "ipa"
+  },
+  {
+    "name": "wenkai",
+    "fontName": "LXGWWenKai-Regular",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-light",
+    "fontName": "LXGWWenKai-Light",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-medium",
+    "fontName": "LXGWWenKai-Medium",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono",
+    "fontName": "LXGWWenKaiMono-Regular",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-light",
+    "fontName": "LXGWWenKaiMono-Light",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-medium",
+    "fontName": "LXGWWenKaiMono-Medium",
+    "repoName": "LxgwWenKai",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-full",
+    "fontName": "LxgwWenKai",
+    "repoName": "LxgwWenKai",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb",
+    "fontName": "LXGWWenKaiGB-Regular",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-light",
+    "fontName": "LXGWWenKaiGB-Light",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-medium",
+    "fontName": "LXGWWenKaiGB-Medium",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb",
+    "fontName": "LXGWWenKaiMonoGB-Regular",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-light",
+    "fontName": "LXGWWenKaiMonoGB-Light",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-medium",
+    "fontName": "LXGWWenKaiMonoGB-Medium",
+    "repoName": "LxgwWenKaiGB",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-full",
+    "fontName": "LxgwWenKaiGB",
+    "repoName": "LxgwWenKaiGB",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-screen",
+    "fontName": "LXGWWenKaiScreen",
+    "repoName": "LxgwWenKai-Screen",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (SCREEN Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-screen",
+    "fontName": "LXGWWenKaiGBScreen",
+    "repoName": "LxgwWenKai-Screen",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB SCREEN Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-screen",
+    "fontName": "LXGWWenKaiMonoScreen",
+    "repoName": "LxgwWenKai-Screen",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (SCREEN Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-screen",
+    "fontName": "LXGWWenKaiMonoGBScreen",
+    "repoName": "LxgwWenKai-Screen",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB SCREEN Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-tc",
+    "fontName": "LXGWWenKaiTC-Regular",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-tc-light",
+    "fontName": "LXGWWenKaiTC-Light",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-tc-medium",
+    "fontName": "LXGWWenKaiTC-Medium",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-tc",
+    "fontName": "LXGWWenKaiMonoTC-Regular",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-tc-light",
+    "fontName": "LXGWWenKaiMonoTC-Light",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-tc-medium",
+    "fontName": "LXGWWenKaiMonoTC-Medium",
+    "repoName": "LxgwWenKaiTC",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-tc-full",
+    "fontName": "LxgwWenKaiTC",
+    "repoName": "LxgwWenKaiTC",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-kr",
+    "fontName": "LXGWWenKaiKR-Regular",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-kr-light",
+    "fontName": "LXGWWenKaiKR-Light",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-kr-medium",
+    "fontName": "LXGWWenKaiKR-Medium",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-kr",
+    "fontName": "LXGWWenKaiMonoKR-Regular",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-kr-light",
+    "fontName": "LXGWWenKaiMonoKR-Light",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-kr-medium",
+    "fontName": "LXGWWenKaiMonoKR-Medium",
+    "repoName": "LxgwWenKaiKR",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-kr-full",
+    "fontName": "LxgwWenKaiKR",
+    "repoName": "LxgwWenKaiKR",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (KR Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-lite",
+    "fontName": "LXGWWenKaiLite-Regular",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-lite-light",
+    "fontName": "LXGWWenKaiLite-Light",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-lite-medium",
+    "fontName": "LXGWWenKaiLite-Medium",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-lite",
+    "fontName": "LXGWWenKaiMonoLite-Regular",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-lite-light",
+    "fontName": "LXGWWenKaiMonoLite-Light",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-lite-medium",
+    "fontName": "LXGWWenKaiMonoLite-Medium",
+    "repoName": "LxgwWenKai-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-lite-full",
+    "fontName": "LxgwWenKai-Lite",
+    "repoName": "LxgwWenKai-Lite",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-lite",
+    "fontName": "LXGWWenKaiGBLite-Regular",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-lite-light",
+    "fontName": "LXGWWenKaiGBLite-Light",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-lite-medium",
+    "fontName": "LXGWWenKaiGBLite-Medium",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-lite",
+    "fontName": "LXGWWenKaiMonoGBLite-Regular",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-lite-light",
+    "fontName": "LXGWWenKaiMonoGBLite-Light",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-mono-gb-lite-medium",
+    "fontName": "LXGWWenKaiMonoGBLite-Medium",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "wenkai-gb-lite-full",
+    "fontName": "LxgwWenKaiGB-Lite",
+    "repoName": "LxgwWenKaiGB-Lite",
+    "suffix": "tar.gz",
+    "description": "Open-source Chinese font derived from Fontworks' Klee One (GB Lite Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "pengli-wenkai",
+    "fontName": "PengliWenKai-Regular",
+    "repoName": "Pengli",
+    "description": "Open-source Chinese font derived from LXGW WenKai font based on GB/Z 40637-2021 Standard",
+    "license": "ofl"
+  },
+  {
+    "name": "zhenkai",
+    "fontName": "LXGWZhenKaiSlabGB-Regular",
+    "repoName": "LxgwZhenKai",
+    "description": "Bolder weight, AI-assisted font derived from LXGW Wenkai",
+    "license": "ofl"
+  },
+  {
+    "name": "xiaolai",
+    "fontName": "Xiaolai-Regular",
+    "repoName": "kose-font",
+    "description": "Open-source Chinese Font derived from SetoFont",
+    "license": "ofl"
+  },
+  {
+    "name": "xiaolai-mono",
+    "fontName": "XiaolaiMono-Regular",
+    "repoName": "kose-font",
+    "description": "Open-source Chinese Font derived from SetoFont",
+    "license": "ofl"
+  },
+  {
+    "name": "yozai",
+    "fontName": "Yozai-Regular",
+    "repoName": "yozai-font",
+    "description": "Open-source Chinese font derived from Y.OzFont",
+    "license": "ofl"
+  },
+  {
+    "name": "yozai-light",
+    "fontName": "Yozai-Light",
+    "repoName": "yozai-font",
+    "description": "Open-source Chinese font derived from Y.OzFont",
+    "license": "ofl"
+  },
+  {
+    "name": "yozai-medium",
+    "fontName": "Yozai-Medium",
+    "repoName": "yozai-font",
+    "description": "Open-source Chinese font derived from Y.OzFont",
+    "license": "ofl"
+  },
+  {
+    "name": "bright",
+    "fontName": "LXGWBright",
+    "repoName": "LxgwBright",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Ysabeau font",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-gb",
+    "fontName": "LXGWBrightGB",
+    "repoName": "LxgwBright",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Ysabeau font (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-tc",
+    "fontName": "LXGWBrightTC",
+    "repoName": "LxgwBright",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Ysabeau font (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code",
+    "fontName": "LxgwBrightCode",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code-gb",
+    "fontName": "LxgwBrightCodeGB",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font (GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code-tc",
+    "fontName": "LxgwBrightCodeTC",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font (TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code-nf",
+    "fontName": "LxgwBrightCodeNF",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font (NerdFont Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code-nf-gb",
+    "fontName": "LxgwBrightCodeNFGB",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font (NerdFont GB Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "bright-code-nf-tc",
+    "fontName": "LxgwBrightCodeNFTC",
+    "repoName": "LxgwBright-Code",
+    "suffix": "7z",
+    "description": "LXGW WenKai font merged with Monaspace Argon font (NerdFont TC Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "marker-gothic",
+    "fontName": "LXGWMarkerGothic-Regular",
+    "repoName": "LxgwMarkerGothic",
+    "description": "Open-source CJK font derived from Tanugo",
+    "license": "ofl"
+  },
+  {
+    "name": "marker-gothic-kr",
+    "fontName": "LXGWMarkerGothicKR-Regular",
+    "repoName": "LxgwMarkerGothicKR",
+    "description": "Open-source CJK font derived from Tanugo (Korean Edition)",
+    "license": "ofl"
+  },
+  {
+    "name": "seal",
+    "fontName": "LXGWSeal-Regular",
+    "repoName": "LxgwSeal",
+    "description": "Open-source Small Seal Script (Xiaozhuan) font, compatible with Unicode 18.0 Small Seal characters",
+    "license": "ofl"
+  },
+  {
+    "name": "_975yuan",
+    "fontName": "LXGW975YuanSC-400W",
+    "repoName": "975Yuan",
+    "description": "Chinese Font Derived from Source Han Sans, Swei Gothic, Chiron Go Round TC and WenYuan Rounded",
+    "license": "ofl"
+  },
+  {
+    "name": "_975yuan-medium",
+    "fontName": "LXGW975YuanSC-500W",
+    "repoName": "975Yuan",
+    "description": "Chinese Font Derived from Source Han Sans, Swei Gothic, Chiron Go Round TC and WenYuan Rounded",
+    "license": "ofl"
+  },
+  {
+    "name": "_975yuan-bold",
+    "fontName": "LXGW975YuanSC-700W",
+    "repoName": "975Yuan",
+    "description": "Chinese Font Derived from Source Han Sans, Swei Gothic, Chiron Go Round TC and WenYuan Rounded",
+    "license": "ofl"
+  },
+  {
+    "name": "_975hei-thin",
+    "fontName": "LXGW975HeiSC-200W",
+    "repoName": "975Hei",
+    "description": "Chinese Font Derived from Source Han Sans",
+    "license": "ofl"
+  },
+  {
+    "name": "_975hei-light",
+    "fontName": "LXGW975HeiSC-300W",
+    "repoName": "975Hei",
+    "description": "Chinese Font Derived from Source Han Sans",
+    "license": "ofl"
+  },
+  {
+    "name": "_975hei",
+    "fontName": "LXGW975HeiSC-400W",
+    "repoName": "975Hei",
+    "description": "Chinese Font Derived from Source Han Sans",
+    "license": "ofl"
+  },
+  {
+    "name": "_975hei-medium",
+    "fontName": "LXGW975HeiSC-500W",
+    "repoName": "975Hei",
+    "description": "Chinese Font Derived from Source Han Sans",
+    "license": "ofl"
+  },
+  {
+    "name": "_975hei-bold",
+    "fontName": "LXGW975HeiSC-700W",
+    "repoName": "975Hei",
+    "description": "Chinese Font Derived from Source Han Sans",
+    "license": "ofl"
+  }
+]
