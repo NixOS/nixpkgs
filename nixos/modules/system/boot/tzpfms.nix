@@ -83,6 +83,7 @@ let
       pool,
       mountUnits,
       script,
+      path ? [ ],
     }:
     {
       description = "Load TPM keys for ZFS pool “${pool}”";
@@ -94,7 +95,7 @@ let
         Type = "oneshot";
         RemainAfterExit = true;
       };
-      inherit script;
+      inherit script path;
     };
 
   backendArgs = lib.escapeShellArgs (
@@ -232,6 +233,7 @@ in
           inherit pool;
           mountUnits = mnts;
           script = mkTzpfmsScript (datasetsByPool.${pool} or [ ]);
+          path = [ cfg.package ];
         };
       }
     );
