@@ -1430,6 +1430,6 @@ in
       "sha256-B0SIQqRaTvdMXMr/5Lzuwwl1SCmg+SSpDeEwjREDdFY=";
 
   mypy-boto3-xray =
-    buildMypyBoto3Package "xray" "1.44.0"
-      "sha256-JWMEd/9xNxYIrSWC8RRYlHDBhobKMuhVTDGlqJ7SP7w=";
+    buildMypyBoto3Package "xray" "1.45.0"
+      "sha256-h7bJJ2stUiA7BbN/CA+9UiwSrOIm0/lZhqwFuYJ9IMY=";
 }
