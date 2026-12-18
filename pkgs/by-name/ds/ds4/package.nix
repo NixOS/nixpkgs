@@ -7,8 +7,10 @@
   python3,
   rocmPackages,
   cudaPackages,
+  apple-sdk_26,
+  darwinMinVersionHook,
   unstableGitUpdater,
-  backend ? "cpu",
+  backend ? if stdenv.hostPlatform.isDarwin then "metal" else "cpu",
 
   # CPU microarchitecture for `-march=` (e.g. "x86-64-v3", "native").
   # Defaults to empty (baseline ISA, reproducible) unless overridden; upstream default of `-march=native` is host-specific.
@@ -23,6 +25,7 @@
 
 assert lib.elem backend [
   "cpu"
+  "metal"
   "rocm"
   "cuda"
 ];
@@ -70,6 +73,7 @@ let
   buildTarget =
     {
       cpu = "cpu";
+      metal = "all";
       rocm = "strix-halo";
       cuda = "cuda";
     }
@@ -78,6 +82,7 @@ let
   backendMakeFlags =
     {
       cpu = [ ];
+      metal = [ ];
       rocm = [
         "ROCM_ARCH=${resolvedRocmArch}"
         # Keep the upstream Makefile flags and add the ROCm store paths. hipcc
@@ -96,7 +101,14 @@ let
     .${backend};
 in
 stdenv.mkDerivation (finalAttrs: {
-  pname = "ds4" + lib.optionalString (backend != "cpu") "-${backend}";
+  pname =
+    "ds4"
+    + lib.optionalString (
+      !lib.elem backend [
+        "cpu"
+        "metal"
+      ]
+    ) "-${backend}";
   version = "0-unstable-2026-11-03";
 
   src = fetchFromGitHub {
@@ -122,20 +134,37 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optionals (backend == "cuda") [
       cudaPackages.cuda_cudart
       cudaPackages.libcublas
+    ]
+    # The Metal 4 paths are compiled only against a macOS 26 SDK and gated at runtime.
+    # useResidencySet: (macOS 15) is called unguarded.
+    ++ lib.optionals (backend == "metal") [
+      apple-sdk_26
+      (darwinMinVersionHook "15.0")
     ];
 
-  postPatch = lib.optionalString (backend == "cuda") ''
-    # The linker wrapper finds cudart and cublas through buildInputs.
-    # nvcc needs -Xcompiler for NATIVE_CPU_FLAG only when a CPU target is set.
-    substituteInPlace Makefile \
-      --replace-fail ' -L$(CUDA_HOME)/targets/sbsa-linux/lib -L$(CUDA_HOME)/lib64' "" \
-      --replace-fail '-Xcompiler $(NATIVE_CPU_FLAG) ' '$(if $(strip $(NATIVE_CPU_FLAG)),-Xcompiler $(NATIVE_CPU_FLAG) )'
-  '';
+  postPatch =
+    lib.optionalString (backend == "cuda") ''
+      # The linker wrapper finds cudart and cublas through buildInputs.
+      # nvcc needs -Xcompiler for NATIVE_CPU_FLAG only when a CPU target is set.
+      substituteInPlace Makefile \
+        --replace-fail ' -L$(CUDA_HOME)/targets/sbsa-linux/lib -L$(CUDA_HOME)/lib64' "" \
+        --replace-fail '-Xcompiler $(NATIVE_CPU_FLAG) ' '$(if $(strip $(NATIVE_CPU_FLAG)),-Xcompiler $(NATIVE_CPU_FLAG) )'
+    ''
+    + lib.optionalString (backend == "metal") ''
+      # Metal kernels are compiled from source at startup and looked up relative
+      # to the working directory. Look in $out/share/ds4 first.
+      substituteInPlace ds4_metal.m \
+        --replace-fail '[paths addObject:spec[1]];' \
+          '[paths addObject:[@"'"$out"'/share/ds4/" stringByAppendingString:spec[1]]];'
+    '';
 
   makeFlags = [ "NATIVE_CPU_FLAG=${marchFlag}" ] ++ backendMakeFlags;
   buildFlags = [ buildTarget ];
 
-  doCheck = backend == "cpu";
+  doCheck = lib.elem backend [
+    "cpu"
+    "metal"
+  ];
   # Upstream's full test target links GPU tests with nvcc on Linux.
   checkTarget = "tests/test_layer_pack tests/test_gpu_args q4k-dot-test mxfp4-dot-test";
   postCheck = ''
@@ -156,6 +185,13 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)' 'ROOT=''${DS4_HOME:-$PWD}' \
       --replace-fail '$ROOT/gguf-tools/merge_deepseek41_shards.py' "$out/libexec/ds4/merge_deepseek41_shards.py" \
       --replace-warn './download_model.sh' 'ds4-download-model'
+  ''
+  + lib.optionalString (backend == "metal") ''
+    # ds4 aborts at startup if any kernel source it names is missing.
+    grep -oE '@"metal/[^"]+\.metal"' ds4_metal.m | tr -d '@"' | sort -u \
+      | xargs install -Dm644 -t "$out/share/ds4/metal"
+  ''
+  + ''
     runHook postInstall
   '';
 
@@ -169,8 +205,11 @@ stdenv.mkDerivation (finalAttrs: {
       }
   '';
 
-  # Only the CPU variant can run without a GPU
-  doInstallCheck = backend == "cpu";
+  # Metal is fine too: `--help` exits before the device is opened.
+  doInstallCheck = lib.elem backend [
+    "cpu"
+    "metal"
+  ];
   installCheckPhase = ''
     runHook preInstallCheck
     "$out/bin/ds4" --help >/dev/null
@@ -188,7 +227,14 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/antirez/ds4";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
-    platforms = lib.platforms.linux;
+    platforms =
+      {
+        cpu = lib.platforms.linux ++ lib.platforms.darwin;
+        metal = lib.platforms.darwin;
+        rocm = lib.platforms.linux;
+        cuda = lib.platforms.linux;
+      }
+      .${backend};
     mainProgram = "ds4";
     maintainers = with lib.maintainers; [ asosnovsky ];
   };
