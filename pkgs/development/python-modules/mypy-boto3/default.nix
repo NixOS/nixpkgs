@@ -275,8 +275,8 @@ in
       "sha256-A22TWHd7d9aD1KWVxF8MwQ1rkdZzsLmXQlS+t0EmTFc=";
 
   mypy-boto3-codedeploy =
-    buildMypyBoto3Package "codedeploy" "1.45.0"
-      "sha256-sNHz03wnFSZUCpaLzwoP/uL123rEWNPizJnm4Iy3Fwk=";
+    buildMypyBoto3Package "codedeploy" "1.45.3"
+      "sha256-Q1oqPsjezFkkAxgq68djSF4DYUhK7lMY8WvZ5t6B4po=";
 
   mypy-boto3-codeguru-reviewer =
     buildMypyBoto3Package "codeguru-reviewer" "1.45.0"
