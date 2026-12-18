@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pluto";
-  version = "5.24.5";
+  version = "5.24.7";
 
   src = fetchFromGitHub {
     owner = "FairwindsOps";
     repo = "pluto";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-mxZxzFonMqdBAkWgZoHIhIGeVrTW2UJiBKKif5tWOGw=";
+    hash = "sha256-CbNm+xG/MpX/vlfJvoJANudAtMLEUfeDwI6Yb1MBxvA=";
   };
 
-  vendorHash = "sha256-GHgRHYLHTKePzvdsi55RrkUhuifoCmd4QkpQcxMmmNU=";
+  vendorHash = "sha256-kJZvddxYvZnvzGbHwJcblb07MKn866iLxtiQGbBB5UM=";
 
   ldflags = [
     "-w"
