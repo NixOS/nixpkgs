@@ -10,7 +10,6 @@
   gtk3,
   libGL,
   libx11,
-  libgcrypt,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.getLib stdenv.cc.cc)
     libGL
     libx11
-    libgcrypt
   ];
 
   dontConfigure = true;
