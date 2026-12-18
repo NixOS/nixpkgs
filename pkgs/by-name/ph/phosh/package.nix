@@ -12,6 +12,7 @@
   gi-docgen,
   glib,
   gmobile,
+  gnome,
   gnome-bluetooth,
   gnome-control-center,
   gnome-desktop,
@@ -23,6 +24,8 @@
   libadwaita,
   libgudev,
   libhandy,
+  libjxl,
+  librsvg,
   libsecret,
   libxkbcommon,
   meson,
@@ -44,6 +47,7 @@
   upower,
   wayland,
   wayland-scanner,
+  webp-pixbuf-loader,
   wrapGAppsHook4,
   xvfb-run,
 }:
@@ -80,6 +84,15 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-C2vnZYaR7i3z+IRRuYD8XK9D0i2oEQF9P/gU+pJJ4/c=";
   };
+
+  patches = [
+    ./phosh-plugin-icon-dir.patch
+  ];
+
+  outputs = [
+    "out"
+    "dev"
+  ];
 
   nativeBuildInputs = [
     docutils
@@ -158,11 +171,25 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postCheck
   '';
 
+  postInstall = ''
+    # Pull in WebP and JXL support for gnome-backgrounds.
+    # In postInstall to run before gappsWrapperArgsHook.
+    export GDK_PIXBUF_MODULE_FILE="${
+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+        extraLoaders = [
+          libjxl
+          librsvg
+          webp-pixbuf-loader
+        ];
+      }
+    }"
+  '';
+
   # Depends on GSettings schemas in gnome-shell
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gnome-shell}"
-      --set GNOME_SESSION "${gnome-session}/bin/gnome-session"
+      --set PHOSH_GNOME_SESSION "${gnome-session}/bin/gnome-session"
     )
   '';
 
