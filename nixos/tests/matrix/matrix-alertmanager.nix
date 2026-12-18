@@ -3,7 +3,7 @@ let
   secret-files = pkgs.runCommandLocal "secret-files" { } ''
     mkdir -p $out
     echo -n faketoken > $out/token.txt
-    echo -n wontbeused > $out/secret.txt
+    echo -n fakesecret > $out/secret.txt
   '';
 in
 {
@@ -101,7 +101,10 @@ in
           # placeholder.
           matrixRooms = [
             {
-              receivers = [ "matrix" ];
+              receivers = [
+                "first-receiver"
+                "second-receiver"
+              ];
               roomId = "!room_id:homeserver";
             }
           ];
@@ -128,5 +131,13 @@ in
       matrix_alertmanager.wait_for_unit("matrix-alertmanager.service")
       matrix_alertmanager.wait_until_succeeds("curl --fail -L http://localhost:3000/")
       matrix_alertmanager.wait_for_console_text("matrix-alertmanager initialized and ready")
+
+    with subtest("make sure receivers are mapped to rooms"):
+      for receiver in ["first-receiver", "second-receiver"]:
+        matrix_alertmanager.succeed(
+          "curl --fail -X POST -H 'Content-Type: application/json' "
+          f""" -d '{{"receiver": "{receiver}", "alerts": []}}' """
+          "'http://localhost:3000/alerts?secret=fakesecret'"
+        )
   '';
 }

@@ -6,8 +6,10 @@
 }:
 let
   cfg = config.services.matrix-alertmanager;
-  rooms = room: lib.concatStringsSep "/" (room.receivers ++ [ room.roomId ]);
-  concatenatedRooms = lib.concatStringsSep "|" (map rooms cfg.matrixRooms);
+  rooms = room: lib.concatMapStringsSep "|" (r: "${r}/${room.roomId}") room.receivers;
+  concatenatedRooms = lib.concatMapStringsSep "|" rooms (
+    lib.filter (r: r.receivers != [ ]) cfg.matrixRooms
+  );
 in
 {
   meta.maintainers = [ lib.maintainers.erethon ];
@@ -62,11 +64,11 @@ in
             "receiver1"
             "receiver2"
           ];
-          roomId = "!roomid@example.com";
+          roomId = "!roomid:example.com";
         }
         {
           receivers = [ "receiver3" ];
-          roomId = "!differentroomid@example.com";
+          roomId = "!differentroomid:example.com";
         }
       ];
     };
@@ -86,9 +88,20 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion =
+          let
+            all = lib.concatMap (r: r.receivers) cfg.matrixRooms;
+          in
+          lib.unique all == all;
+        message = "services.matrix-alertmanager.matrixRooms: each receiver can only be mapped to a single room.";
+      }
+    ];
     systemd.services.matrix-alertmanager = {
       description = "A bot to receive Alertmanager webhook events and forward them to chosen rooms.";
-      after = [ "network.target" ];
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         DynamicUser = true;
