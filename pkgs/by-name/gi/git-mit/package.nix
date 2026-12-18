@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "6.6.2";
+  version = "6.6.3";
 in
 rustPlatform.buildRustPackage {
   pname = "git-mit";
@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
     owner = "PurpleBooth";
     repo = "git-mit";
     tag = "v${version}";
-    hash = "sha256-EmHKYZIZO3nK5eS1eDzaWpDTC8akmJDpqDjazrlVJWA=";
+    hash = "sha256-VZDhHMtGFIxCFK7KHFvbwXBMTA+5+5r6NuJmYCtccOE=";
   };
 
-  cargoHash = "sha256-juAVWK6O33YLNap0FYjZRTv5BJJ0mPOVlQMTVEC3elI=";
+  cargoHash = "sha256-oPYIOcBal7exBdT1+z3JqywwCp00dY62YSzsnnPn/PE=";
 
   nativeBuildInputs = [ pkg-config ];
 
