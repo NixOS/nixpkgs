@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./system-plugins-env.patch
+    # allow setting env var to override autostart path
+    # for xdg-autostart file
+    ./autostart-path.patch
   ];
 
   nativeBuildInputs = [
@@ -86,6 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
     "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
   ];
 
+  # fix the autostart path to point to the wrapped binary instead of the original binary
+  preFixup = ''
+    qtWrapperArgs+=(--set-default OPENRGB_AUTOSTART_EXE "$out/bin/openrgb")
+  '';
+
   passthru.withPlugins =
     plugins:
     symlinkJoin {
@@ -94,8 +102,10 @@ stdenv.mkDerivation (finalAttrs: {
       nativeBuildInputs = [ makeBinaryWrapper ];
       paths = [ finalAttrs.finalPackage ] ++ plugins;
       postBuild = ''
+        # Wrap the binary to set the plugin directory and autostart path to the binary wrapped with plugins
         wrapProgram "$out/bin/openrgb" \
-          --set OPENRGB_SYSTEM_PLUGIN_DIRECTORY "$out/lib/openrgb/plugins"
+          --set OPENRGB_SYSTEM_PLUGIN_DIRECTORY "$out/lib/openrgb/plugins" \
+          --set OPENRGB_AUTOSTART_EXE "$out/bin/openrgb"
 
         # Update systemd service to use wrapped package
         service_file="$out/lib/systemd/system/openrgb.service"
