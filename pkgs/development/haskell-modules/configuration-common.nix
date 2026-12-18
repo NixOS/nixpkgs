@@ -1647,10 +1647,6 @@ with haskellLib;
     sha256 = "sha256-IndGHlsbQ9673s0uawLR+FL/83QVLqSny4k9Sd0xT/U";
   }) super.strongweak;
 
-  # 2026-09-13: allow QuickCheck 2.16
-  # https://github.com/muesli4/table-layout/issues/62
-  table-layout = doJailbreak super.table-layout;
-
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/haskell-hvr/uuid/issues/101
   uuid = doJailbreak super.uuid;
