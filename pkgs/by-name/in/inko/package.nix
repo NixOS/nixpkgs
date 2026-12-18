@@ -15,16 +15,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "inko";
-  version = "0.21.1";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "inko-lang";
     repo = "inko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UbIBifuAMSeTwUYaD8l/kN1jd9nIQLp1Z7gf7/92G4o=";
+    hash = "sha256-EXHGmaaMKQRUWBjbhEBCc2nARM2OvHb2bSdAlWsS7Is=";
   };
 
-  cargoHash = "sha256-5mtmwr3Cfn/nOpZyEfwONkcxBqMArQT23AhS04iS6LA=";
+  cargoHash = "sha256-yNBHKaCvAzp+DJBjAtFwP80RhwI4WLDnUayNUBjolHw=";
 
   buildInputs = [
     libffi
