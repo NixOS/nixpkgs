@@ -51,8 +51,8 @@ in
       "sha256-r8UbUjYlVhzmuPG7YutN2dpcvo+dUbYBlCrTf5RBEOA=";
 
   mypy-boto3-acm =
-    buildMypyBoto3Package "acm" "1.45.0"
-      "sha256-LM5SP+s3rYHKm/cJyAHroE2qsy4astDBToWtHsVtr4Y=";
+    buildMypyBoto3Package "acm" "1.45.2"
+      "sha256-G4liSssh5g1P/NEUtOlnHpH09MNRdIL5zTcWMYC+gPE=";
 
   mypy-boto3-acm-pca =
     buildMypyBoto3Package "acm-pca" "1.45.0"
