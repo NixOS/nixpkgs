@@ -272,7 +272,7 @@ in
 
       # https://www.mediawiki.org/wiki/Compatibility#PHP
       phpPackage = mkPackageOption pkgs "php" { } // {
-        default = pkgs.php83.buildEnv {
+        default = pkgs.php84.buildEnv {
           extensions = { all, enabled }: enabled ++ (with all; [ apcu ]);
         };
       };
