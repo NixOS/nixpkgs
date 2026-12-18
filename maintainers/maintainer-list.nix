@@ -6991,10 +6991,11 @@
     keys = [ { fingerprint = "B26F 9AD8 DA20 3392 EF87  C61A BB99 9F83 D9A1 9A36"; } ];
   };
   dblsaiko = {
-    email = "me@dblsaiko.net";
+    email = "kat@knifepoint.net";
     github = "dblsaiko";
     githubId = 3987560;
     name = "Katalin Rebhan";
+    keys = [ { fingerprint = "BA3F EAA0 FBC2 B330 E8B0  9EB8 80C7 6986 CA8F 2DE3"; } ];
   };
   dbohdan = {
     email = "dbohdan@dbohdan.com";
