@@ -5147,6 +5147,11 @@
     githubId = 118519066;
     name = "Ceridwen Weaving";
   };
+  cevheri = {
+    name = "Mehmet Cevheri BOZOGLAN";
+    github = "cevheri";
+    githubId = 12383547;
+  };
   cfouche = {
     email = "chaddai.fouche@gmail.com";
     github = "Chaddai";
