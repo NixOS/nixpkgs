@@ -3111,6 +3111,11 @@
     name = "Antoine Viallon";
     keys = [ { fingerprint = "4AC4 A28D 7208 FC6F 2B51  5EA9 D126 B13A B555 E16F"; } ];
   };
+  aviraL27 = {
+    name = "aviraL27";
+    github = "aviraL27";
+    githubId = 217732712;
+  };
   avitex = {
     email = "theavitex@gmail.com";
     github = "avitex";
