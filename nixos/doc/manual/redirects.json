@@ -1900,6 +1900,9 @@
   "module-services-postgresql-target-vs-service": [
     "index.html#module-services-postgresql-target-vs-service"
   ],
+  "module-services-fastrpc": [
+    "index.html#module-services-fastrpc"
+  ],
   "module-services-foundationdb": [
     "index.html#module-services-foundationdb"
   ],

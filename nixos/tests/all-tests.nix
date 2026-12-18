@@ -646,6 +646,11 @@ in
   fancontrol = runTest ./fancontrol.nix;
   fanout = runTest ./fanout.nix;
   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
+  fastrpc =
+    if system == "aarch64-linux" then
+      pkgsLinux.callPackage ./fastrpc.nix { inherit evalSystem; }
+    else
+      { };
   fcitx5 = runTest ./fcitx5;
   fcron = runTest ./fcron.nix;
   fedimintd = runTest ./fedimintd.nix;

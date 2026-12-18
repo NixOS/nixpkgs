@@ -12,6 +12,7 @@
   runtimeShell,
   udevCheckHook,
   nix-update-script,
+  nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -93,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
   doInstallCheck = true;
 
   passthru = {
+    tests.nixos = nixosTests.fastrpc;
     tests.consumer =
       runCommandCC "fastrpc-consumer"
         {
