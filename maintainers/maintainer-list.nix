@@ -9421,6 +9421,12 @@
     githubId = 114606360;
     email = "fabric.soul7@gmail.com";
   };
+  fakiolinho = {
+    name = "Marios Fakiolas";
+    email = "m.fakiolas@hotmail.gr";
+    github = "fakiolinho";
+    githubId = 2962687;
+  };
   fallenbagel = {
     name = "fallenbagel";
     github = "fallenbagel";
