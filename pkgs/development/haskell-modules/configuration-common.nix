@@ -2784,6 +2784,10 @@ with haskellLib;
       "-p"
       "!/parsec-ansi-wl-pprint/"
     ];
+    # 2026-12-18: allow QuickCheck 2.17
+    # Note: phadej won't relax the bounds on his projects for QuickCheck, so no upstream issue.
+    # Upstream supports both 2.16 *and* 2.18, though.
+    jailbreak = true;
   }) super.tree-diff;
 
   # Too strict bound on bytestring < 0.12
