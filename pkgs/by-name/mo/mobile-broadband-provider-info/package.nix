@@ -7,6 +7,7 @@
   libxml2,
   meson,
   ninja,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru = {
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
     updateScript = gnome.updateScript {
       packageName = "mobile-broadband-provider-info";
     };
@@ -38,5 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.cc-pddc;
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "mobile-broadband-provider-info" ];
   };
 })
