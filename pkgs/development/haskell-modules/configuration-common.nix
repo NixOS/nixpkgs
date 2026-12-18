@@ -1719,6 +1719,11 @@ with haskellLib;
   # Released in 1.4.8
   diagrams-contrib = warnAfterVersion "1.4.6" (doJailbreak super.diagrams-contrib);
 
+  # 2026-12-18: allow QuickCheck 2.17
+  # Note: phadej won't relax the bounds on his projects for QuickCheck, so no upstream issue.
+  # Upstream supports both 2.15 *and* 2.18, though.
+  fin = doJailbreak super.fin;
+
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
     name = "add-threaded-flag";
