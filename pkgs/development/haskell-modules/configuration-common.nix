@@ -459,6 +459,15 @@ with haskellLib;
     testFlags = drv.testFlags or [ ] ++ [ "-j1" ];
   }) super.socket-unix;
 
+  fast-xml = overrideCabal (drv: {
+    # Misses a test file on Hackage:
+    # https://github.com/lorenzo/fast-xml/issues/1
+    testFlags = drv.testFlags or [ ] ++ [
+      "-p"
+      "!/foldLazy and foldHandle/"
+    ];
+  }) super.fast-xml;
+
   # Expected failures are fixed as of GHC-9.10,
   # but the tests haven't been updated yet.
   # https://github.com/ocharles/weeder/issues/198
