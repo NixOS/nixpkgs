@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xilinx-bootgen";
-  version = "xilinx_v2024.2";
+  version = "xilinx_v2026.2";
 
   src = fetchFromGitHub {
     owner = "xilinx";
     repo = "bootgen";
     rev = finalAttrs.version;
-    hash = "sha256-t165nTG4IkI3WrcS3ZryINmAOVzfctxg5zY3oqmNtLw=";
+    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
   };
 
   buildInputs = [ openssl ];
@@ -22,13 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   installPhase = ''
-    install -Dm755 bootgen $out/bin/bootgen
+    install -Dm755 build/bin/bootgen $out/bin/bootgen
   '';
 
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Generate Boot Images for Xilinx Zynq and ZU+ SoCs";
+    description = "Generate Boot Images for Xilinx Zynq, ZU+, Versal and Spartan UltraScale+ SoCs";
     longDescription = ''
       Bootgen for Xilinx Zynq and ZU+ SoCs, without code related to generating
       obfuscated key and without code to support FPGA encryption and
