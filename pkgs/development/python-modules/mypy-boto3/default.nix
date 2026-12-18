@@ -1418,8 +1418,8 @@ in
       "sha256-9AzZm5Wb/dPyhG/uThLkVAkQB7utkzx5wC+ZSjQKGH8=";
 
   mypy-boto3-workmailmessageflow =
-    buildMypyBoto3Package "workmailmessageflow" "1.44.0"
-      "sha256-OmwRbATIB6dG3GsZRb3pMrcv2xXbcoxSLqFVXgRLoAc=";
+    buildMypyBoto3Package "workmailmessageflow" "1.45.0"
+      "sha256-AaHFaLhBzjTjCCzohGiuMpGnJgmr8OKAJGX4qT48RB4=";
 
   mypy-boto3-workspaces =
     buildMypyBoto3Package "workspaces" "1.44.20"
