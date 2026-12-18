@@ -21,13 +21,13 @@ let
   mathlib__archive = buildLakePackage (finalAttrs: {
     pname = "lean4-mathlib";
     # nixpkgs-update: no auto update
-    version = "4.37.0";
+    version = "4.37.1";
 
     src = fetchFromGitHub {
       owner = "leanprover-community";
       repo = "mathlib4";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-Uac1JgNFKLrFAocnoko1Ci+kc5838ajbY/LwK3jQdmA=";
+      hash = "sha256-6bvPrW7/U0eQlldkKh0hPyxIvKmQIEAE2VuZfFfifS0=";
     };
 
     leanPackageName = "mathlib";
