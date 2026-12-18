@@ -6,11 +6,8 @@
   installShellFiles,
   pkg-config,
   aws-lc,
-  bash,
   cacert,
-  coreutils,
   gitMinimal,
-  gnused,
   nodejs,
   writableTmpDirAsHomeHook,
   versionCheckHook,
@@ -19,22 +16,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "arbitre";
-  version = "3.0.0";
+  version = "3.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "arbitre";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TpCi0Od2W4hgYvJKS5Bbh4nOI8b4VYq8vy1EiKxNJUg=";
+    hash = "sha256-v6kC1LjasvsMu6r2qyJrMW+Tu7pcJFD/37kKa+9OzIM=";
   };
 
-  cargoHash = "sha256-8mOakZUp2DjlsTi8DaR+UqZZ3EousQkz2fCl4WtQ3Sg=";
-
-  patches = [
-    # https://github.com/jdx/arbitre/issues/447
-    ./darwin-sandbox-available.patch
-  ];
+  cargoHash = "sha256-XGywepkN3/KadbgtJvPJtHHe4sgOxEH7V/46cbZeLNY=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -46,19 +38,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postPatch = ''
-    substituteInPlace crates/arbitre-runner/tests/containers/main.rs \
-      --replace-fail '#!/bin/bash' '#!${lib.getExe bash}' \
-      --replace-fail 'PATH=/usr/local/bin:/usr/bin:/bin' 'PATH=/usr/local/bin:/usr/bin:/bin:${
-        lib.makeBinPath [
-          coreutils
-          gnused
-        ]
-      }'
-
-    # Assumes passwordless `sudo -n` on the host (FAKE_DOCKER does not bind-mount the sudo shim)
-    substituteInPlace crates/arbitre-runner/tests/containers/tests.rs \
-      --replace-fail '("container_mode_linux_cells", container_mode_linux_cells),' ""
-
     # Nested Landlock/seatbelt sandbox tests cannot run inside the Nix sandbox
     rm -rf crates/arbitre-runner/tests/sandbox_escape
     substituteInPlace crates/arbitre-runner/Cargo.toml \
@@ -73,20 +52,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--exclude=xtask"
   ];
 
+  # bg::tests::a_panicking_background_step_fails_the_job asserts plain-text summary output
   preCheck = ''
     export NO_COLOR=1
   '';
 
   checkFlags = [
-    # https://github.com/jdx/arbitre/issues/438
-    "--skip=linter::baseline::mode_tests::the_temporary_file_is_private_and_the_mode_is_kept"
-    "--skip=failing_shellcheck_is_an_error"
     # Needs network access to fetch jdx/workflows
     "--skip=own_workflows_plan_and_dry_run"
-    # Assumes /usr/bin/env and FHS PATH (/bin, /usr/bin) for cat/sleep
-    "--skip=sandbox::plain::tests::copy_errors_are_reported"
-    "--skip=sandbox::plain::tests::empty_env_inherits_nothing"
-    "--skip=sandbox::plain::tests::failed_watcher_start_still_cancels"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # macOS sandbox returns EPERM on lstat of sibling test paths
