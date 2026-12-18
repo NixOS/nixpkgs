@@ -26,7 +26,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uzdoom";
-  version = "5.0.3";
+  version = "5.0.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "UZDoom";
     repo = "UZDoom";
     tag = finalAttrs.version;
-    hash = "sha256-0BWq/Og4E/yoaIYJLVSMVq1DkVP+UQFX7hjlKcGWGUs=";
+    hash = "sha256-+6+i6mUQr+zrA+dy/g86NqAVJtye4kKs0ALI+55ceHg=";
   };
 
   outputs = [ "out" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "doc" ];
@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace cmake/UpdateRevision.cmake \
       --replace-fail "unknown" "${finalAttrs.src.tag}"
+    substituteInPlace cmake/gitinfo.h.in --replace-fail "@Timestamp@" "1980-01-01"
   '';
 
   nativeBuildInputs = [
