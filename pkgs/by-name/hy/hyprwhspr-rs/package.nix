@@ -65,6 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
     mainProgram = "hyprwhspr-rs";
-    maintainers = with lib.maintainers; [ CodeF53 ];
+    maintainers = [ ];
   };
 })
