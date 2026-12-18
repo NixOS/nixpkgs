@@ -173,4 +173,5 @@ self: super: {
   primitive-addr = doJailbreak super.primitive-addr;
   base64 = doJailbreak super.base64;
   base16 = doJailbreak super.base16;
+  megaparsec = doJailbreak super.megaparsec;
 }
