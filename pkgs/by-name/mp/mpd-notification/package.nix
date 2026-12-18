@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd-notification";
-  version = "0.9.4";
+  version = "ffmpeg-7";
 
   src = fetchFromGitHub {
     owner = "eworm-de";
     repo = "mpd-notification";
     rev = finalAttrs.version;
-    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
+    hash = "sha256-i0671GeWj3P9c+A1NjbUqbCBbWsQUbLRVokjivjc2P0=";
   };
 
   nativeBuildInputs = [
