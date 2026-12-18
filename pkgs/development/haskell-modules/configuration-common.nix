@@ -1709,6 +1709,10 @@ with haskellLib;
   # https://github.com/byteverse/zigzag/issues/6
   zigzag = dontCheck super.zigzag;
 
+  # 2026-12-18: allow QuickCheck 2.17
+  # Released in 1.4.8
+  diagrams-contrib = warnAfterVersion "1.4.6" (doJailbreak super.diagrams-contrib);
+
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
     name = "add-threaded-flag";
