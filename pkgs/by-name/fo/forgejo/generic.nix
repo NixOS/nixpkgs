@@ -9,6 +9,7 @@
 }:
 
 {
+  applyPatches,
   bash,
   brotli,
   buildGoModule,
@@ -22,6 +23,9 @@
   nixosTests,
   openssh,
   sqliteSupport ? true,
+  extraPatches ? [ ],
+  overrideNpmDepsHash ? null,
+  overrideVendorHash ? null,
   lndir,
   runCommand,
   stdenv,
@@ -32,15 +36,29 @@
 }:
 
 let
-  src = fetchFromCodeberg {
+  fetchedSrc = fetchFromCodeberg {
     owner = "forgejo";
     repo = "forgejo";
     inherit rev hash;
   };
 
+  src =
+    if extraPatches == [ ] then
+      fetchedSrc
+    else
+      applyPatches {
+        name = "forgejo-${version}-source";
+        src = fetchedSrc;
+        patches = extraPatches;
+      };
+
+  npmDepsHash' = if overrideNpmDepsHash != null then overrideNpmDepsHash else npmDepsHash;
+  vendorHash' = if overrideVendorHash != null then overrideVendorHash else vendorHash;
+
   frontend = buildNpmPackage {
     pname = "forgejo-frontend";
-    inherit src version npmDepsHash;
+    inherit src version;
+    npmDepsHash = npmDepsHash';
 
     buildPhase = ''
       ./node_modules/.bin/webpack
@@ -59,8 +77,9 @@ buildGoModule rec {
   inherit
     version
     src
-    vendorHash
     ;
+
+  vendorHash = vendorHash';
 
   subPackages = [
     "."
@@ -198,6 +217,9 @@ buildGoModule rec {
   passthru = {
     # allow nix-update to handle npmDepsHash
     inherit (frontend) npmDeps;
+
+    # expose the current patch list so overlays can append to it
+    inherit extraPatches;
 
     data-compressed =
       runCommand "forgejo-data-compressed"
