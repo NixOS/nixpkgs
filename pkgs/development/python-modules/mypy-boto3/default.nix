@@ -806,8 +806,8 @@ in
       "sha256-mW2Ct+IIfiGT0r1PkydMHrrl2JOlG+OITrXq8mXvor4=";
 
   mypy-boto3-logs =
-    buildMypyBoto3Package "logs" "1.45.0"
-      "sha256-3jhQ7G8c7QU7hWBhr0AOe6osusJz8B39PQYVnKHJxDI=";
+    buildMypyBoto3Package "logs" "1.45.3"
+      "sha256-gF4IiZF6apFbg3RQmuIePmunhh1x1isBTrmKu9WKlS8=";
 
   mypy-boto3-lookoutequipment =
     buildMypyBoto3Package "lookoutequipment" "1.45.0"
