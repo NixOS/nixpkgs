@@ -13317,6 +13317,11 @@
     github = "JanLikar";
     githubId = 4228250;
   };
+  jannickr2j1 = {
+    name = "jannickr2j1";
+    github = "jannickr2j1";
+    githubId = 184571256;
+  };
   jansol = {
     email = "jan.solanti@paivola.fi";
     github = "jansol";
