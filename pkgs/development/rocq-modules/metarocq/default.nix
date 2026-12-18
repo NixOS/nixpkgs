@@ -81,6 +81,13 @@ let
 
   template-pcuic = metarocq_ "template-pcuic";
   template-rocq = metarocq_ "template";
+  commonInputs = [
+    equations
+    ExtLib
+    stdlib
+    coq.ocamlPackages.zarith
+    coq.ocamlPackages.stdlib-shims
+  ];
 
   metarocq_ =
     package:
@@ -113,14 +120,7 @@ let
           opam-name = "rocq-metarocq-" + package;
 
           mlPlugin = true;
-          propagatedBuildInputs = [
-            equations
-            ExtLib
-            stdlib
-            coq.ocamlPackages.zarith
-            coq.ocamlPackages.stdlib-shims
-          ]
-          ++ metarocq-deps;
+          propagatedBuildInputs = commonInputs ++ metarocq-deps;
 
           useDuneifVersion = usesDune;
 
@@ -172,20 +172,30 @@ let
           '';
         }
       );
-      # plugins are now built as part of safechecker and erasure by the dune config
       patched-derivation2 = patched-derivation1.overrideAttrs (
         o:
-        lib.optionalAttrs
-          (
-            lib.elem package [
+        if !usesDune o.version then
+          { }
+        else if package == "all" then
+          # rocq-metarocq.opam no longer includes quotation or separate plugin packages.
+          {
+            propagatedBuildInputs =
+              commonInputs
+              ++ map metarocq_ [
+                "safechecker"
+                "erasure"
+                "translations"
+              ];
+          }
+        else
+          lib.optionalAttrs
+            (lib.elem package [
               "safechecker"
               "erasure"
-            ]
-            && usesDune o.version
-          )
-          {
-            propagatedBuildInputs = o.propagatedBuildInputs ++ [ template-pcuic ];
-          }
+            ])
+            {
+              propagatedBuildInputs = o.propagatedBuildInputs ++ [ template-pcuic ];
+            }
       );
       patched-derivation3 = patched-derivation2.overrideAttrs (
         o:

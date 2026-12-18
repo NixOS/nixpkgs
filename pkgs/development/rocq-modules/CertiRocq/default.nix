@@ -34,7 +34,7 @@ let
         wasmcert.version
       ]
       [
-        (case "9.1" (lib.versions.isGe "3.17") (lib.versions.isGe "2.2.2") "unstable-2026-12-18")
+        (case "9.1" "3.18" (lib.versions.isGe "2.2.2") "unstable-2026-12-18")
       ]
       null;
 
