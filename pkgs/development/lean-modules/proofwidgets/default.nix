@@ -10,13 +10,13 @@
 buildLakePackage (finalAttrs: {
   pname = "lean4-proofwidgets";
   # nixpkgs-update: no auto update
-  version = "0.0.116-unstable-2026-10-12";
+  version = "0.0.123-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "ProofWidgets4";
-    rev = "df72b022e558978a1c50264cfc4d7fec86fa8e04";
-    hash = "sha256-gh6xMZ/JmTmg4ARfWRaEY7QbJ//a7YZ1AN0D/AT3dUM=";
+    rev = "b73b2425e20b658d63cd5ae2ed30be6348834470";
+    hash = "sha256-HMx4RWZ6Vr9Y6/MEdY9H3Ze5s3dNsnjTRXegvKssSRw=";
   };
 
   leanPackageName = "proofwidgets";
