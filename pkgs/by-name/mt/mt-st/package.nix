@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mt-st";
-  version = "1.9";
+  version = "1.10";
 
   src = fetchFromGitHub {
     owner = "iustin";
     repo = "mt-st";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AptSSnCKpQOF7kRkGbKyHgwMDVn3c4kgNBOF2g++06Y=";
+    hash = "sha256-VPZd7fFoewJVoVPUSKfxNi6UbB45NpE2N++ww1i1OOU=";
   };
 
   installFlags = [
