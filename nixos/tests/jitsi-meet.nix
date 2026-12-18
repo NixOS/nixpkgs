@@ -69,6 +69,9 @@
       server.wait_until_succeeds(
           "journalctl -b -u prosody -o cat | grep -q 'Authenticated as jvb@auth.server'"
       )
+      server.fail(
+          "journalctl -b -u prosody -o cat | grep -E 'Unable to load module|Error initializing module'"
+      )
 
       client.wait_for_unit("network.target")
 
