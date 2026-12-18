@@ -1680,6 +1680,11 @@ with haskellLib;
   servant-auth-server = doJailbreak super.servant-auth-server;
   servant-openapi3 = doJailbreak super.servant-openapi3;
 
+  # 2026-12-18: allow QuickCheck 2.17
+  # https://github.com/haskell-servant/servant/issues/1942
+  servant-client = doJailbreak super.servant-client;
+  servant-client-core = doJailbreak super.servant-client-core;
+
   # Stale constraint on quickcheck-instances < 0.4
   servant = warnAfterVersion "0.20.3.0" (doJailbreak super.servant);
 
