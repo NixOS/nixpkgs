@@ -30305,6 +30305,14 @@
     githubId = 4313010;
     name = "Cody Hiar";
   };
+  thorsten-at-axiq = {
+    email = "thorsten.rossner@axiq.eu";
+    github = "thorsten-at-axiq";
+    githubId = 370643157;
+    name = "Thorsten Roßner";
+    matrix = "@thorsten.rossner:matrix.org";
+    keys = [ { fingerprint = "3DF6 4BB0 AE9F 3ECB 8EDA 2514 D12A 9572 DC56 C32E"; } ];
+  };
   thoughtpolice = {
     email = "aseipp@pobox.com";
     github = "thoughtpolice";
