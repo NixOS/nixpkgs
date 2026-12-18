@@ -50,13 +50,25 @@ let
   packages = {
     core = [ ];
     vanilla = [ "core" ];
-    compiler = [ "vanilla" ];
-    checker = [ "vanilla" ];
+    # Dune resolves the CertiRocq theory from the first matching directory.
+    # Put the core theories before packages that install only subdirectories.
+    compiler = [
+      "core"
+      "vanilla"
+    ];
+    checker = [
+      "core"
+      "vanilla"
+    ];
     cli = [
+      "core"
       "compiler"
       "checker"
     ];
-    voreader-plugin = [ "cli" ];
+    voreader-plugin = [
+      "core"
+      "cli"
+    ];
   };
 
   packageInfo = {
