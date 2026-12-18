@@ -209,7 +209,7 @@ lib.makeExtensible (
       };
     };
 
-    latest = self.lix_2_95;
+    latest = self.lix_2_96;
 
     stable = self.lix_2_95;
 
