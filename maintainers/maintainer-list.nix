@@ -14231,6 +14231,11 @@
     githubId = 310981;
     name = "Joel Burget";
   };
+  joeledwardson = {
+    github = "joeledwardson";
+    githubId = 25906558;
+    name = "Joel Edwardson";
+  };
   joelgranados = {
     email = "joel.granados.oss@joelgranados.com";
     github = "Joelgranados";
