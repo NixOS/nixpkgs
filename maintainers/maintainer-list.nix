@@ -23512,6 +23512,12 @@
     githubId = 920910;
     name = "peelz";
   };
+  PeHeReBe = {
+    email = "peherebe@gmail.com";
+    github = "PeHeReBe";
+    githubId = 54329944;
+    name = "PeHeReBe";
+  };
   peigongdsd = {
     email = "peigong2013@outlook.com";
     github = "peigongdsd";
