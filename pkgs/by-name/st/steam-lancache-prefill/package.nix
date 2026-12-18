@@ -11,13 +11,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "steam-lancache-prefill";
-  version = "3.7.2";
+  version = "3.7.3";
 
   src = fetchFromGitHub {
     owner = "tpill90";
     repo = "steam-lancache-prefill";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-469AQCuqjjkWElRPea/78CHi1ZBYF7y7O7QxlJb/I48=";
+    hash = "sha256-OK54ouMB4Q4qXWG6HvU0N4ZU5Ipuo8H8AvYL7SJPXls=";
     fetchSubmodules = true;
   };
 
