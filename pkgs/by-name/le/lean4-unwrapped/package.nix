@@ -82,10 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    cadical'
     cmake
     pkg-config
-    leangz # Provides leantar
     gitMinimal
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -116,8 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Intentionally untyped i.e. no `-DFOO:BOOL=FALSE`. The top-level CMakeLists.txt will not forward
   # the flags to each stage otherwise.
   cmakeFlags = [
+    "-DCADICAL=${lib.getExe cadical'}"
     "-DCADICAL_INCLUDE_DIR=${lib.getDev cadical'}/include"
     "-DCADICAL_LIB=${lib.getLib cadical'}/lib/libcadical.a"
+
+    "-DLEANTAR=${lib.getExe leangz}"
 
     "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
     "-DUSE_MIMALLOC=${if enableMimalloc then "ON" else "OFF"}"
