@@ -448,6 +448,11 @@ lib.mapAttrs mkLicense (
       fullName = "Creative Commons Attribution Share Alike 4.0";
     };
 
+    cc-pddc = {
+      spdxId = "CC-PDDC";
+      fullName = "Creative Commons Public Domain Dedication and Certification";
+    };
+
     cc-sa-10 = {
       spdxId = "CC-SA-1.0";
       fullName = "Creative Commons Share Alike 1.0";
