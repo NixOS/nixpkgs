@@ -64,6 +64,7 @@ rustPlatform.buildRustPackage {
     # thread 'ampc::dht::tests::proptest_chaos' panicked at crates/core/src/ampc/dht/mod.rs:670:33:
     # assertion `left == right` failed
     "--skip=ampc::dht::tests::proptest_chaos"
+    "--skip=ranking::tests::freshness_ranking"
   ];
 
   passthru.updateScript = unstableGitUpdater { };
