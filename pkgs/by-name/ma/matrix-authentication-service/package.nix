@@ -1,6 +1,6 @@
 {
   lib,
-  rustPackages_1_97,
+  rustPackages_1_98,
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpm_11,
@@ -20,7 +20,7 @@
 let
   pnpm = pnpm_11;
 in
-rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
+rustPackages_1_98.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-authentication-service";
   version = "1.31.0";
 
