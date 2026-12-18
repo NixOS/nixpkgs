@@ -2,13 +2,14 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
+  nix-update-script,
   nodejs,
   versionCheckHook,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "rea";
-  version = "7.1.0";
+  version = "7.2.0";
 
   __structuredAttrs = true;
 
@@ -16,25 +17,13 @@ buildNpmPackage (finalAttrs: {
     owner = "morluto";
     repo = "rea";
     tag = "rea-agents-${finalAttrs.version}";
-    hash = "sha256-z2vRwBQ5mYwGiCGNWqPXWOKd2KtoQuRBqfk5CVEopaU=";
+    hash = "sha256-nwvTyF9j/Hpo4H+F8xwiWxJoEsqwXTzWeMs17fr4VmU=";
   };
 
-  npmDepsHash = "sha256-j/9FPLiyrpq2ztrVIsyx3rjGds2c/hygSYfLvmSiyoY=";
+  inherit nodejs;
+  npmDepsHash = "sha256-XxeR0aO5B4ADtqOnBKIIGjxDKYliR6fbGDpkKAUGqTs=";
 
   npmFlags = [ "--ignore-scripts" ];
-
-  postPatch = ''
-    substituteInPlace package.json \
-      --replace-fail '"node": "^22.23.4 || ^24.22.1 || >=26.12.1"' '"node": "^22.23.4 || ^24.21.0 || >=26.12.1"' \
-      --replace-fail '"prepack": "node scripts/prepack.mjs"' '"prepack": "true"' \
-      --replace-fail '"prepare": "node scripts/prepare.mjs"' '"prepare": "true"'
-
-    substituteInPlace src/domain/runtimeVersion.ts \
-      --replace-fail '"^22.23.4 || ^24.22.1 || >=26.12.1"' '"^22.23.4 || ^24.21.0 || >=26.12.1"'
-
-    substituteInPlace scripts/run-typescript.mjs \
-      --replace-fail '? "tsrs"' '? "typescript"'
-  '';
 
   npmBuildScript = "compile";
 
@@ -42,17 +31,21 @@ buildNpmPackage (finalAttrs: {
     npm run artifacts:skills
   '';
 
-  npmPackFlags = [ "--ignore-scripts" ];
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
+  nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
   doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^rea-agents-([0-9]+\\.[0-9]+\\.[0-9]+)$"
+    ];
+  };
 
   meta = {
     description = "Reverse engineer anything from the terminal or agent with one CLI and MCP server";
     homepage = "https://github.com/morluto/rea";
+    changelog = "https://github.com/morluto/rea/releases/tag/rea-agents-${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ johnrtitor ];
     mainProgram = "rea";
