@@ -41,11 +41,16 @@ let
     fi
   '';
 
-  yamlFor = model: ''
-    machines:
-      ${model}:
-        DSP_LIBRARY_PATH: fastrpc/dsp
-  '';
+  yamlFor =
+    model:
+    ''
+      machines:
+        ${model}:
+          DSP_LIBRARY_PATH: fastrpc/dsp
+    ''
+    + lib.concatMapAttrsStringSep "" (
+      domain: arch: lib.optionalString (arch != null) "    ${lib.toUpper domain}_ARCH: ${arch}\n"
+    ) cfg.dspArch;
 
   configurationFile =
     if cfg.machineName != null then
@@ -144,6 +149,21 @@ in
         {option}`hardware.deviceTree.name`.
       '';
     };
+
+    dspArch = lib.genAttrs [ "adsp" "cdsp" "mdsp" "sdsp" ] (
+      domain:
+      lib.mkOption {
+        # FastRPC stores the prefix, hex digits and terminating NUL in eight bytes.
+        type = lib.types.nullOr (lib.types.strMatching "v[0-9a-f]{1,6}");
+        default = null;
+        example = if domain == "cdsp" then "v81" else "v60";
+        description = ''
+          Fallback Hexagon architecture for ${lib.toUpper domain} when the kernel
+          cannot report `ARCH_VER`. Leave unset to omit `${lib.toUpper domain}_ARCH`
+          from the machine configuration.
+        '';
+      }
+    );
 
     rootDaemons = lib.mkOption {
       type = lib.types.listOf (lib.types.enum (lib.attrNames rootDaemonUnits));

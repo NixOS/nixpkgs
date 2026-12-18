@@ -27,6 +27,12 @@ let
       };
     }).config;
   defaults = configure { services.fastrpc.machineName = model; };
+  computeOnly = configure {
+    services.fastrpc = {
+      machineName = model;
+      dspArch.cdsp = "v81";
+    };
+  };
   selected = configure {
     hardware.deviceTree = {
       enable = true;
@@ -40,6 +46,12 @@ let
       '';
     };
     services.fastrpc = {
+      dspArch = {
+        adsp = "v68";
+        cdsp = "v81";
+        mdsp = "v60";
+        sdsp = "v6a";
+      };
       extraDspPackages.cdsp = [ application ];
       rootDaemons = [ "cdsp" ];
       audioPd.enable = true;
@@ -57,9 +69,20 @@ runCommand "fastrpc-nixos-test"
   }
   ''
     test -f ${defaults.environment.etc."qcom/fastrpc/dsp".source}/cdsp/shell
-    cmp ${(yaml defaults).source} ${(yaml selected).source}
-    grep -F '${builtins.toJSON model}:' ${(yaml selected).source}
-    grep -F 'DSP_LIBRARY_PATH: fastrpc/dsp' ${(yaml selected).source}
+    cat > expected.yaml <<'EOF'
+    machines:
+      ${builtins.toJSON model}:
+        DSP_LIBRARY_PATH: fastrpc/dsp
+    EOF
+    cmp expected.yaml ${(yaml defaults).source}
+    { cat expected.yaml; echo '    CDSP_ARCH: v81'; } | cmp - ${(yaml computeOnly).source}
+    cat >> expected.yaml <<'EOF'
+        ADSP_ARCH: v68
+        CDSP_ARCH: v81
+        MDSP_ARCH: v60
+        SDSP_ARCH: v6a
+    EOF
+    cmp expected.yaml ${(yaml selected).source}
 
     dsp=${etc."qcom/fastrpc/dsp".source}
     test "$(cat "$dsp/cdsp/shell")" = board

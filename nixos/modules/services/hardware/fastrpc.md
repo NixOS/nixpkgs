@@ -21,6 +21,10 @@ The example uses the model from the device tree selected by {option}`hardware.de
 If the bootloader selects the device tree, set {option}`services.fastrpc.machineName` to the exact model from `/proc/device-tree/model`.
 Use {option}`services.fastrpc.extraDspPackages` to add application libraries to individual domains.
 
+If the kernel cannot report a DSP's architecture, set a fallback for that domain.
+For example, set `services.fastrpc.dspArch.cdsp = "v81";` for the compute DSP on Glymur.
+The same option is available for `adsp`, `mdsp` and `sdsp`.
+
 Dynamic user process domains work without a system listener.
 For boards that require a compute DSP listener, set `services.fastrpc.rootDaemons = [ "cdsp" ];`.
 The listener starts when the corresponding device appears.
