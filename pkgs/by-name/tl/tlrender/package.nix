@@ -130,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/grizzlypeak3d/tlRender";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ yzx9 ];
+    maintainers = with lib.maintainers; [
+      yzx9
+      vuimuich
+    ];
     platforms = with lib.platforms; linux ++ darwin;
   };
 })

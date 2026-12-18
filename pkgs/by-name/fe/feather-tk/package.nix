@@ -93,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Lightweight toolkit for building cross-platform applications";
     homepage = "https://github.com/grizzlypeak3d/feather-tk";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ liberodark ];
+    maintainers = with lib.maintainers; [
+      liberodark
+      vuimuich
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     badPlatforms = [
       # Broken on darwin with latest SDK, see https://github.com/grizzlypeak3d/feather-tk/issues/1
