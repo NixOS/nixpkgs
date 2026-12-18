@@ -39,10 +39,10 @@ let
       null;
 
   release."unstable-2026-12-18" = {
-    # Use the split-package fix until it lands upstream.
+    # Combine CertiRocq/certirocq#310 (split packages) and #314 (CompCert 3.18).
     owner = "womeier";
-    rev = "1fd74160552f33f09f05815071715b356179e84f";
-    hash = "sha256-TXv1XzgLVFV1b2LBTmtFHz4QA8fVe96o/eO6KsmQu3c=";
+    rev = "82b2f08ca89b9da44a8ef316b8e62a085fe10380";
+    hash = "sha256-oNdxkCOipfRy4gTsWT5Ij1xm3Ykr641Q/Wcgenigy00=";
   };
   releaseRev = v: "v${v}";
 
