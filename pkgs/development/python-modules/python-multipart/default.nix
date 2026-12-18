@@ -5,6 +5,7 @@
   hatchling,
   pytestCheckHook,
   pyyaml,
+  uv-dynamic-versioning,
 
   # for passthru.tests
   asgi-csrf,
@@ -16,17 +17,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-multipart";
-  version = "0.0.34";
+  version = "0.0.36";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kludex";
     repo = "python-multipart";
     tag = finalAttrs.version;
-    hash = "sha256-yZgoUykuPrqEqjnbzbLBoIxk1DXVsK3osyEjnvIoato=";
+    hash = "sha256-lMaecjnvVHa4fNgaHfAxHvisKIrxr6tvCJfS7QYq6sg=";
   };
 
-  build-system = [ hatchling ];
+  build-system = [
+    hatchling
+    uv-dynamic-versioning
+  ];
 
   pythonImportsCheck = [ "python_multipart" ];
 
