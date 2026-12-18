@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shopify";
-  version = "5.2.2";
+  version = "5.2.8";
 
   src = fetchFromGitHub {
     owner = "shopify";
     repo = "cli";
     tag = finalAttrs.version;
-    hash = "sha256-jsP4afl/gd55sPznks2N6lBC896vptbE1QMPf08MONQ=";
+    hash = "sha256-6nGZ3EljoKYKG/kkXeE2MUnw0L0mK4B4G235X3UiVNM=";
   };
 
   pnpmDeps = fetchPnpmDeps {
