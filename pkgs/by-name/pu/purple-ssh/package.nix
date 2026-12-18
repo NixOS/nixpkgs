@@ -14,7 +14,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "purple-ssh";
-  version = "3.35.1";
+  version = "3.35.2";
 
   __structuredAttrs = true;
   # mockito's tests bind a local socket.
@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "erickochen";
     repo = "purple";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8krGreWSa8Qz8PUKr0LWWgYDTBQBRnAJwBXMVe8b1K0=";
+    hash = "sha256-fc1qW/WScyE4e+sg1XsXwj3xCjEPsIgmrodwCHH06Xg=";
   };
 
-  cargoHash = "sha256-1at+hULawjqAmsegdYPOuZn+zWVUpWMn5rErfUsOPAQ=";
+  cargoHash = "sha256-CR7aUqHRFP6P5FkUE4Z9xMOFxU0ZZ7NT1g26ofcmAoQ=";
 
   nativeBuildInputs = [
     installShellFiles
