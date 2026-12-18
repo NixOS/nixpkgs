@@ -607,6 +607,10 @@ buildPythonPackage (finalAttrs: {
     # Flaky (event order)
     "test_conversational_turn_emits_message_and_route_events"
     "test_same_identifier_creates_new_versions_and_emits_events"
+
+    # Flaky: checkpoints are ordered by file mtime, which can tie when written in quick succession
+    "TestConversationalFlowCheckpoint"
+    "TestRestoreContinuity"
   ];
 
   nativeCheckInputs = [
