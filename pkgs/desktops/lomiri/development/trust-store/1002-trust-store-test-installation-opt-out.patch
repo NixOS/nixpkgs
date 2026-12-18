@@ -1,0 +1,65 @@
+From 6cd93cb4b2d76e379fccd4d8b5512ff2b514bca8 Mon Sep 17 00:00:00 2001
+From: OPNA2608 <opna2608@protonmail.com>
+Date: Fri, 18 Dec 2026 18:27:30 +0100
+Subject: [PATCH] {CMakeLists.txt,tests/CMakeLists.txt}: Allow opting out of
+ test binaries installation
+
+---
+ CMakeLists.txt       |  4 ++++
+ tests/CMakeLists.txt | 20 ++++++++++++--------
+ 2 files changed, 16 insertions(+), 8 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2f23497..08d7299 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -54,6 +54,10 @@ option(
+   TRUST_STORE_WAYLAND_AGENT_ENABLED
+   "Enables a local agent implementation relying on Wayland."
+   ON)
++option(
++  TRUST_STORE_ENABLE_TESTS_INSTALLATION
++  "Whether test binaries should be installed."
++  ON)
+ 
+ if (TRUST_STORE_MIR_AGENT_ENABLED)
+   pkg_search_module(MIR_CLIENT REQUIRED mir1client mirclient)
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 371894f..fc23e61 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -216,10 +216,12 @@ add_test(privilege_escalation_prevention_agent_test ${CMAKE_CURRENT_BINARY_DIR}/
+ # add_test(daemon_test ${CMAKE_CURRENT_BINARY_DIR}/daemon_test)
+ add_test(dbus_test ${CMAKE_CURRENT_BINARY_DIR}/dbus_test)
+ 
+-install(
+-  TARGETS trust_store_test remote_trust_store_test request_processor_test remote_agent_test cached_agent_test daemon_test dbus_test
+-  RUNTIME DESTINATION ${CMAKE_INSTALL_LIBDIR}/trust-store-tests
+-)
++if(TRUST_STORE_ENABLE_TESTS_INSTALLATION)
++  install(
++    TARGETS trust_store_test remote_trust_store_test request_processor_test remote_agent_test cached_agent_test daemon_test dbus_test
++    RUNTIME DESTINATION ${CMAKE_INSTALL_LIBDIR}/trust-store-tests
++  )
++endif()
+ 
+ # Test setups relying on optional build dependencies go here
+ if (TRUST_STORE_MIR_AGENT_ENABLED)
+@@ -258,8 +260,10 @@ if (TRUST_STORE_MIR_AGENT_ENABLED)
+   add_test(mir_agent_test ${CMAKE_CURRENT_BINARY_DIR}/mir_agent_test --gtest_filter=*-*requires_mir)
+   add_test(click_desktop_entry_app_name_resolver_test ${CMAKE_CURRENT_BINARY_DIR}/click_desktop_entry_app_name_resolver_test)
+ 
+-  install(
+-    TARGETS mir_agent_test
+-    RUNTIME DESTINATION ${CMAKE_INSTALL_LIBDIR}/trust-store-tests
+-  )
++  if(TRUST_STORE_ENABLE_TESTS_INSTALLATION)
++    install(
++      TARGETS mir_agent_test
++      RUNTIME DESTINATION ${CMAKE_INSTALL_LIBDIR}/trust-store-tests
++    )
++  endif()
+ endif ()
+-- 
+2.56.1
+
