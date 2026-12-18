@@ -88,6 +88,7 @@ in
           User = "telegraf";
           Group = "telegraf";
           Restart = "on-failure";
+          Type = "notify";
           # for ping probes
           AmbientCapabilities = [ "CAP_NET_RAW" ];
         };
