@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylibacl";
-  version = "0.7.3";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "iustin";
     repo = "pylibacl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5R8/U9RNRO+z/SVoiT4pWKV13SP85IFI47w9oCL8Mrw=";
+    hash = "sha256-NJThqEcc6hD/Mt6wxexgoXnGXoneJgnL2jto45BAkdQ=";
   };
 
   build-system = [ setuptools ];
