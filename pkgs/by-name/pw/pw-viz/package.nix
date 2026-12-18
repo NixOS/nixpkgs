@@ -50,6 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxrandr
   ];
 
+  postInstall = ''
+    install -Dm644 assets/pw-viz.desktop -t $out/share/applications
+  '';
+
   postFixup = ''
     patchelf $out/bin/pw-viz \
       --add-rpath ${
