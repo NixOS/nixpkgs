@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "roxctl";
-  version = "5.0.1";
+  version = "5.0.2";
 
   src = fetchFromGitHub {
     owner = "stackrox";
     repo = "stackrox";
     rev = finalAttrs.version;
-    sha256 = "sha256-1gbXxImDeGbfNVKTmWLmzQ6ooDeU4MDpiJMlUCaw9Ls=";
+    sha256 = "sha256-9DDZJawFwRriOlJQIf2x8zHK3Go983qHO9kTUEmTqKw=";
   };
 
-  vendorHash = "sha256-I1CuRYTojqe6zBcfy1JyXVHBTJ+sK4Nt/93s13Z2VWw=";
+  vendorHash = "sha256-q9+Y+ebzDfV8iySVgHW7bVka3/N/3Telhvtj/82EMIc=";
 
   nativeBuildInputs = [ installShellFiles ];
 
