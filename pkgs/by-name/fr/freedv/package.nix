@@ -25,6 +25,8 @@
   apple-sdk_15,
   nix-update-script,
   wget,
+  python3,
+  python3Packages,
 }:
 
 let
@@ -130,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     cmake
     pkg-config
+    makeWrapper
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (macdylibbundler.overrideAttrs {
@@ -139,7 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
           --replace-fail "--deep --preserve-metadata=entitlements,requirements,flags,runtime" ""
       '';
     })
-    makeWrapper
     darwin.autoSignDarwinBinariesHook
     darwin.sigtool
   ];
@@ -153,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
     hamlib_4
     wxwidgets_3_2
     openssl
+    python3
+    python3Packages.numpy
   ]
   ++ (
     if stdenv.hostPlatform.isLinux then
@@ -189,15 +193,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = false;
 
-  postInstall =
-    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-      install -Dm755 _deps/freedv_backend-build/rade_build/src/librade.* -t $out/lib
-    ''
-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-      mkdir -p $out/Applications
-      mv $out/bin/FreeDV.app $out/Applications
-      makeWrapper $out/Applications/FreeDV.app/Contents/MacOS/FreeDV $out/bin/freedv
-    '';
+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+    install -Dm755 _deps/freedv_backend-build/rade_build/src/librade.* -t $out/lib
+    wrapProgram $out/bin/freedv \
+      --prefix PYTHONPATH : "${python3Packages.numpy}/${python3.sitePackages}"
+  '';
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
