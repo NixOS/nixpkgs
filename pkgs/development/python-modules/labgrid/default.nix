@@ -19,6 +19,7 @@
   pyserial,
   pytest,
   pytestCheckHook,
+  pytest-asyncio,
   pytest-benchmark,
   pytest-dependency,
   pytest-mock,
@@ -35,15 +36,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "labgrid";
-  version = "26.0.1";
+  version = "26.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "labgrid-project";
     repo = "labgrid";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rHEWh78DbDF/k0jalNXOisi/v3+ft3aI8oj5iaxJbWY=";
+    hash = "sha256-3Yfu7qfqKFsggnJxNXtwV6+KKq6IA9N58rTxLmNRcxQ=";
   };
+
+  # Remove after package bump
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/labgrid-project/labgrid/commit/c84970cd451abcb4cb2df3aa71c3e96fe86b6b91.patch";
+      sha256 = "sha256-MEseg0cYkgLQv58eZicOPFQeAWtQZ9JHHnPCbS+oCzs=";
+    })
+    (fetchpatch {
+      url = "https://github.com/labgrid-project/labgrid/commit/3623651e8fdb6807a3baf4311f0c175a12776218.patch";
+      sha256 = "sha256-ZV2JVqwcabuRLB1/annGpTmbsnqbINuvemNB8gMhKW4=";
+    })
+  ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -79,6 +92,7 @@ buildPythonPackage (finalAttrs: {
     openssh
     psutil
     pytestCheckHook
+    pytest-asyncio
     pytest-benchmark
     pytest-mock
     pytest-dependency
@@ -106,6 +120,9 @@ buildPythonPackage (finalAttrs: {
     "test_dup"
     "test_detach"
     "test_socks"
+    "test_commands"
+    "test_scripts"
+    "test_command_error"
   ];
 
   pytestFlags = [ "--benchmark-disable" ];
