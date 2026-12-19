@@ -123,19 +123,13 @@ stdenvNoCC.mkDerivation (
     '';
 
     buildPhase = ''
-      runHook preBuild
-
       nixos-render-docs manual html \
         ${lib.escapeShellArgs args} \
         manual.md \
         out/index.html
-
-      runHook postBuild
     '';
 
     installPhase = ''
-      runHook preInstall
-
       dest="$out/share/doc/nixpkgs"
       mkdir -p "$(dirname "$dest")"
       mv out "$dest"
@@ -148,8 +142,6 @@ stdenvNoCC.mkDerivation (
       mkdir -p $out/nix-support/
       echo "doc manual $dest index.html" >> $out/nix-support/hydra-build-products
       echo "doc manual $dest nixpkgs-manual.epub" >> $out/nix-support/hydra-build-products
-
-      runHook postInstall
     '';
 
     passthru = {
@@ -181,15 +173,11 @@ stdenvNoCC.mkDerivation (
         pname = "nixpkgs-manual-locations";
 
         buildPhase = ''
-          runHook preBuild
-
           nixos-render-docs manual html \
             ${lib.escapeShellArgs args} \
             --dump-locations \
             manual.md \
             out/index.html > "$out"
-
-          runHook postBuild
         '';
 
         dontInstall = true;
