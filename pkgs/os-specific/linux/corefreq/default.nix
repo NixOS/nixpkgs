@@ -3,11 +3,15 @@
   stdenv,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
   # See the official readme for a list of optional flags:
   # https://github.com/cyring/CoreFreq/blob/master/README.md
   extraFlags ? [ ],
 }:
 
+let
+  KERNELREL = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "corefreq";
   version = "2.1.2";
@@ -22,17 +26,31 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   env.NIX_CFLAGS_COMPILE = "-I${finalAttrs.src}/${stdenv.hostPlatform.qemuArch}";
-  makeFlags = [
-    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "INSTALL_MOD_PATH=$(out)"
-  ]
-  ++ extraFlags;
 
-  preInstall = ''
-    mkdir -p $out/bin
+  makeFlags =
+    kernelModuleMakeFlags
+    ++ [
+      "KERNELREL=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+      "KERNELDIR=${KERNELREL}/build"
+      "INSTALL_MOD_PATH=$(out)"
+      "INSTALL_MOD_DIR=updates"
+      "CC=${stdenv.cc.targetPrefix}cc"
+      "PREFIX=$(out)"
+    ]
+    ++ extraFlags;
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KERNELREL}/build"
+    "M=$(PWD)/build"
+  ];
+
+  postInstall = ''
+    mkdir $out/bin
+    install -Dm555 build/corefreq-cli build/corefreqd $out/bin/
   '';
-
-  installFlags = [ "PREFIX=$(out)" ];
 
   meta = {
     description = "CPU monitoring and tuning software designed for 64-bit processors";
