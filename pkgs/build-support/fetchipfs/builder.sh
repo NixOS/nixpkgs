@@ -71,6 +71,8 @@ if curl --retry 0 --head --silent "localhost:5001" > /dev/null; then
         mv $(echo *) "$out"
         finish
     fi
+    # What the daemon sent would end up in the output of the url download.
+    rm -f "$ipfs.tar"
 fi
 
 if test -n "$url"; then

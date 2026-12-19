@@ -9,9 +9,14 @@
 let
   # fetchipfs whose curl runs `answer` for each download, with the call
   # number in `call` and the --output file in `target`. `daemon` decides
-  # whether the probe for a local IPFS daemon finds one.
+  # whether the probe for a local IPFS daemon finds one, and `daemonStops`
+  # whether it is gone after the first download call.
   fetchipfsWithMockCurl =
-    { daemon, answer }:
+    {
+      daemon,
+      daemonStops ? false,
+      answer,
+    }:
     fetchipfs.override {
       curl = writeShellScriptBin "curl" ''
         set -eu -o pipefail
@@ -20,6 +25,7 @@ let
         for arg; do
           case "$arg" in
           --head)
+            ${lib.optionalString daemonStops ''[[ -e "$NIX_BUILD_TOP/curl-calls" ]] && exit 7''}
             ${if daemon then "exit 0" else "exit 7"}
             ;;
           esac
@@ -138,6 +144,36 @@ in
       );
     in
     runCommand "test-fetchipfs-url-resumes" { } ''
+      [[ "$(< ${fetched})" == hello ]]
+      touch "$out"
+    '';
+
+  # Tests that a download from a local IPFS daemon which is cut off falls
+  # back to the given url, and leaves nothing behind in the output
+  daemon-falls-back-to-url =
+    let
+      fetched = unfixed (
+        (fetchipfsWithMockCurl {
+          daemon = true;
+          daemonStops = true;
+          answer = ''
+            case "$call" in
+            # the daemon sends part of the tar, then nothing more
+            1) head -c 100 ${helloTar} >> "$target"; exit 18 ;;
+            2) exit 18 ;;
+            # the url sends all of it
+            *) cat ${helloTar} >> "$target" ;;
+            esac
+          '';
+        })
+          {
+            ipfs = "QmTestFetchipfsFallsBack";
+            url = "https://www.example.com/hello.tar";
+            hash = lib.fakeHash;
+          }
+      );
+    in
+    runCommand "test-fetchipfs-daemon-falls-back-to-url" { } ''
       [[ "$(< ${fetched})" == hello ]]
       touch "$out"
     '';
