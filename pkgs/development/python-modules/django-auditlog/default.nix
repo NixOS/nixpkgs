@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "django-auditlog";
-  version = "3.4.1";
+  version = "3.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-commons";
     repo = "django-auditlog";
     tag = "v${version}";
-    hash = "sha256-/IOzMGRR8EP/AGP7fcqwP4GeSKXPwE6NF6AZmiF1+lA=";
+    hash = "sha256-SjsxYbXp2RoGx8d43Nqv1VQBNv4stj8wonL2jv/hYV4=";
   };
 
   build-system = [
