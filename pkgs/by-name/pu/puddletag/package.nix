@@ -11,14 +11,14 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "puddletag";
-  version = "2.5.0";
+  version = "3.0.0b1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "puddletag";
     repo = "puddletag";
     tag = finalAttrs.version;
-    hash = "sha256-Per+olIi2yd2cNRO22Fi6cC7/90AqRP1NpRK1XU1i0A=";
+    hash = "sha256-nXvR4frVvxmQG0tRQwlxDjRsjDoOinlrj0VmY6uzfuo=";
   };
 
   pythonRelaxDeps = true;
