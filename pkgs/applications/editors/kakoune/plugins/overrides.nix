@@ -15,6 +15,7 @@
   lua5_5,
   plan9port,
   rustPlatform,
+  writeShellApplication,
 }:
 
 self: super: {
@@ -153,24 +154,37 @@ self: super: {
     '';
   });
 
-  hop-kak = rustPlatform.buildRustPackage {
+  hop-kak = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "hop-kak";
     version = "0.2.0";
 
     src = fetchgit {
       url = "https://git.sr.ht/~hadronized/hop.kak";
       rev = "7314ec64809a69e0044ba7ec57a18b43e3b5f005";
-      sha256 = "stmGZQU0tp+5xxrexKMzwSwHj5F/F4HzDO9BorNWC3w=";
-
-      # this package uses git to put the commit hash in the
-      # help dialog, so leave the .git folder so the command
-      # succeeds.
-      leaveDotGit = true;
+      hash = "sha256-/J1iOkM+fkWXGYmzSS72mcBjY2Ew9Rx48I6cO+wlk3E=";
     };
 
-    nativeBuildInputs = [
-      git
-    ];
+    # build.rs runs `git` to get the revision to use in the help text.  We
+    # don't want to keep the .git directory in the src output, so instead
+    # provide a fake git package at runtime that provides the same information
+    # when invoked as expected, and errors out otherwise.
+    nativeBuildInputs =
+      let
+        fakeGit = writeShellApplication {
+          name = "git";
+          text = ''
+            if (( $# == 3 )) && [[ "$1" = rev-parse && "$2" = --short && "$3" = HEAD ]]; then
+                printf '%s\n' ${lib.escapeShellArg (lib.sources.shortRev finalAttrs.src.rev)}
+            else
+                echo 'fake git wrapper called with unexpected arguments:' >&2
+                printf '%q ' "$@" >&2
+                printf '\n' >&2
+                exit 64 # EX_USAGE
+            fi
+          '';
+        };
+      in
+      [ fakeGit ];
 
     cargoHash = "sha256-cgUBa0rgfJFnosCgD20G1rlOl/nyXJ9bA9SSf4BuqAs=";
 
@@ -186,7 +200,7 @@ self: super: {
       maintainers = with lib.maintainers; [ oleina ];
       platforms = lib.platforms.all;
     };
-  };
+  });
 
   quickscope-kak = buildKakounePluginFrom2Nix rec {
     pname = "quickscope-kak";
