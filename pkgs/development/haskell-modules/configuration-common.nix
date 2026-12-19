@@ -268,6 +268,9 @@ with haskellLib;
             })
           ] super.fourmolu;
 
+          # 2026-12-19: allow hie-bios 0.22
+          ghcide = doJailbreak super.ghcide;
+
           haskell-language-server = lib.pipe super.haskell-language-server [
             dontCheck
             (appendPatch (
