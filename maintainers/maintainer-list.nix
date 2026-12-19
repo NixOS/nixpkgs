@@ -19074,6 +19074,11 @@
     githubId = 65052855;
     name = "maxicode";
   };
+  maxim-palshin = {
+    github = "maxim-palshin";
+    githubId = 22336595;
+    name = "Максим";
+  };
   maximiliancf = {
     email = "maximiliancf.dev@icloud.com";
     github = "MaximilianCF";
