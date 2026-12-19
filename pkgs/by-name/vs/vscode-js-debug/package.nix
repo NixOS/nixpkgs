@@ -15,16 +15,16 @@
 }:
 buildNpmPackage rec {
   pname = "vscode-js-debug";
-  version = "1.140.0";
+  version = "1.151.0";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vscode-js-debug";
     rev = "v${version}";
-    hash = "sha256-4bYss4fWLGrOsmfKYbaF9zSGl45jmUH73GCuba2IFw0=";
+    hash = "sha256-6FmwaCz+5bnPyIWIHUx5sF/H2cZ91GqB2CCMw9rqOuY=";
   };
 
-  npmDepsHash = "sha256-VoWBedocCL1EyMm7y2f4eOfl3s8SB6LujJQp6wAUJRM=";
+  npmDepsHash = "sha256-Z2H/qmnS0cqImkhxWDZbE9cg29YEHAh7pPzm1/FyAq0=";
 
   nativeBuildInputs = [
     pkg-config
