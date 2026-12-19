@@ -27,7 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
         with perlPackages;
         makePerlPath [
           URI
-          JSONPP
           TermReadKey
         ]
       }" \
