@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioproxmox";
-  version = "0.2.1";
+  version = "0.2.3";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     owner = "compatech";
     repo = "aioproxmox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-atqcJZUF4gbRXXah4V4wVm4MidPEbvPHqkWP8Ay4yCM=";
+    hash = "sha256-5hgoKZceiUu1fs64F3eo/A5rp7sC+geTTb+EOf4gWDE=";
   };
 
   postPatch = ''
