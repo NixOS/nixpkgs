@@ -972,6 +972,27 @@ with haskellLib;
     doJailbreak
   ];
 
+  pandoc = appendPatches [
+    (pkgs.fetchpatch {
+      name = "use-dev-texmath";
+      url = "https://github.com/jgm/pandoc/commit/3d4b86b68f5d94139e398832798b14deacfb37bb.patch";
+      hash = "sha256-/hwB+Xtz7fsBcKkvIsW+XgEjiiDG4s/OOaIpy6mE4v4=";
+      excludes = [
+        "cabal.project"
+        "stack.yaml"
+      ];
+    })
+    (pkgs.fetchpatch {
+      name = "use-latest-dev-texmath";
+      url = "https://github.com/jgm/pandoc/commit/359c3c12be84496c948c564ab3947af45f09ae02.patch";
+      hash = "sha256-k8L14QyogrieSXSgNueQANhlcAV37O71nUWVX2FSjbQ=";
+      excludes = [
+        "cabal.project"
+        "stack.yaml"
+      ];
+    })
+  ] super.pandoc;
+
   # Too strict upper bound on data-default-class (< 0.2)
   # https://github.com/stackbuilders/dotenv-hs/issues/203
   dotenv = doJailbreak super.dotenv;
