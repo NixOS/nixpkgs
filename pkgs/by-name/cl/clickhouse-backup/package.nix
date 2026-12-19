@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "clickhouse-backup";
-  version = "2.8.3";
+  version = "2.8.4";
 
   src = fetchFromGitHub {
     owner = "Altinity";
     repo = "clickhouse-backup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gnC9RdH3a7TShaATZQrpiVjDOgTCVsVZ0K9SVTTMTnA=";
+    hash = "sha256-neqC/I37r7sb2kfIaAnMoBg3tZo5u9ZcSOS+hXQ03Mo=";
   };
 
-  vendorHash = "sha256-DXmCD6YgwaHfSeTlW/ZOzMa2axNGKJ2yD1vzl//fNB0=";
+  vendorHash = "sha256-NoJYTxI9oORPKDnbI8OHUKR5n3cpV4M9DGyJrwVloy4=";
 
   ldflags = [
     "-X main.version=${finalAttrs.version}"
