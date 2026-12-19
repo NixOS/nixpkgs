@@ -54,6 +54,9 @@ buildPythonPackage rec {
     hash = "sha256-IFcLIEcUpWeCyTKnPCCd1poIzQsIRQ/IcrShYhoxi6w=";
   };
 
+  # vendored commit from merged pr: https://github.com/imageio/imageio/pull/1114
+  patches = [ ./allow-pyav-cuarray-in-dtype-test.patch ];
+
   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
     substituteInPlace tests/test_core.py \
       --replace-fail 'ctypes.util.find_library("GL")' '"${libgl}"'
