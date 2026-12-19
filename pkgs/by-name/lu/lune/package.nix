@@ -9,17 +9,17 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "lune";
-  version = "0.11.0";
+  version = "0.11.2";
 
   src = fetchFromGitHub {
     owner = "lune-org";
     repo = "lune";
     tag = "v${version}";
-    hash = "sha256-LOwLCA1j3lxj+jiphNlJxSnnN70w7NKhVKm6LdXFI5s=";
+    hash = "sha256-kUW5V/iJO0tsJ+wTmEjuQ0wNTIkgFKhmOVZ3d2rPvus=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-QnLpJK5ORrRySYEVQ+asRB2fXoPISMZ93pkN8NiZAfY=";
+  cargoHash = "sha256-a2O4GIr9cAorECqOEbwqdUhCH+ODq72U9WNmLfHXqOI=";
 
   nativeBuildInputs = [ pkg-config ];
 
