@@ -107,6 +107,9 @@ bash.runCommand "${pname}-${common.version}"
       *) echo "Multiple dynamic linkers found for platform '${hostPlatform.config}'.";;
     esac
 
+    mkdir -p libgcc
+    cp "$out/libgcc/gthr-posix.h" libgcc/gthr-default.h
+
     mkdir build; cd build
     export CFLAGS="-O0 -B${binutils}/bin -B${libc}/lib -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version} -Wl,-dynamic-linker=$dynamicLinker"
     export CXXFLAGS="-O0 -B${binutils}/bin -B${libc}/lib -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}${lib.optionalString staticLibgcc " -static-libgcc"} -Wl,-dynamic-linker=$dynamicLinker"
