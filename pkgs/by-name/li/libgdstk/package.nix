@@ -15,15 +15,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgdstk";
-  version = "1.0.0";
+  version = "1.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "heitzmann";
     repo = "gdstk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YDTtjHhc3mXDWj6Tg9ud1h95g2sQ9no1RLd0/cKJxEU=";
+    hash = "sha256-PQ8KdUGQ2zXU7I6XaDpw6pwQGVKbsVuzsD+5T+jtVK8=";
   };
+
+  # CMAKE_INSTALL_{LIB,INCLUDE}DIR are absolute in nixpkgs
+  postPatch = ''
+    substituteInPlace cmake/gdstk.pc.in \
+      --replace-fail '${"$"}{prefix}/@CMAKE_INSTALL_LIBDIR@' '@CMAKE_INSTALL_FULL_LIBDIR@' \
+      --replace-fail '${"$"}{prefix}/@CMAKE_INSTALL_INCLUDEDIR@' '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
+  '';
 
   nativeBuildInputs = [
     cmake
