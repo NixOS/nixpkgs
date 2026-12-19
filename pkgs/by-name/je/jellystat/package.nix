@@ -1,72 +1,78 @@
 {
   lib,
-  buildNpmPackage,
+  buildDotnetModule,
   fetchFromGitHub,
-  makeWrapper,
-  nodejs_24,
+  dotnetCorePackages,
+  fontconfig,
+  makeFontsConf,
+  dejavu_fonts,
+  jellystat-ui,
   nix-update-script,
   nixosTests,
 }:
-buildNpmPackage (finalAttrs: {
+buildDotnetModule (finalAttrs: {
   pname = "jellystat";
-  version = "1.1.12";
+  version = "2.0.1";
 
   __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
-    owner = "CyferShepard";
-    repo = "Jellystat";
-    tag = finalAttrs.version;
-    hash = "sha256-DVWo6zeEOAE3EaCXmN1JYouCvyG1lx4OrJP3BGnjumo=";
+    owner = "JellyStat";
+    repo = "JellyStat-API-Core";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-TcFhAGgz5FbVHTMcGGOJYcdVajbJoivVVp/mSJKi1FE=";
   };
 
   patches = [
-    ./remove-hardcoded-path.patch
+    # Read the backup folder from JS_BACKUP_DIR, and turn off the GitHub update
+    # checks and the in-app UI updater, which writes into the Nix store.
+    ./nixpkgs-paths-and-updates.patch
   ];
 
-  npmDepsFetcherVersion = 2;
+  projectFile = "Jellystat-API-Core.csproj";
+  nugetDeps = ./deps.json;
 
-  npmDepsHash = "sha256-hVvwjm3oY9NBVP98Vf2cBkDY7N9AeIL2PauSuk2NaVM=";
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
-  makeCacheWritable = true;
+  executables = [ "Jellystat-API-Core" ];
 
-  nodejs = nodejs_24;
+  # SkiaSharp renders report exports and needs fontconfig to find fonts.
+  runtimeDeps = [ fontconfig ];
 
-  npmPackFlags = [ "--ignore-scripts" ];
+  makeWrapperArgs = [
+    # The Next.js UI is served from ./wwwroot, relative to the content root.
+    "--chdir"
+    "${placeholder "out"}/lib/jellystat"
+    # Fallback fonts for report exports, like the upstream image installs.
+    "--set-default"
+    "FONTCONFIG_FILE"
+    "${makeFontsConf { fontDirectories = [ dejavu_fonts.minimal ]; }}"
+  ];
 
-  env.NODE_OPTIONS = "--openssl-legacy-provider";
-
-  postPatch = ''
-    substituteInPlace backend/server.js \
-      --replace-fail "const PORT = 3000;" "const PORT = Number(process.env.JS_PORT || 3000);"
+  postInstall = ''
+    rm -rf $out/lib/jellystat/wwwroot
+    ln -s ${finalAttrs.passthru.ui} $out/lib/jellystat/wwwroot
   '';
 
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/share/jellystat $out/bin
-    cp -r . $out/share/jellystat/
-
-    makeWrapper ${nodejs_24}/bin/node $out/bin/jellystat \
-      --chdir $out/share/jellystat \
-      --add-flags $out/share/jellystat/backend/server.js
-
-    runHook postInstall
+  postFixup = ''
+    mv $out/bin/Jellystat-API-Core $out/bin/jellystat
   '';
 
   passthru = {
+    ui = jellystat-ui;
     updateScript = nix-update-script { };
     tests = { inherit (nixosTests) jellystat; };
   };
 
-  meta = with lib; {
-    description = "Jellystat is a free and open source Statistics App for Jellyfin";
-    homepage = "https://github.com/CyferShepard/Jellystat";
-    license = licenses.mit;
-    maintainers = with maintainers; [ mistyttm ];
+  meta = {
+    description = "Statistics app for Jellyfin and Emby";
+    homepage = "https://github.com/JellyStat/Jellystat";
+    changelog = "https://github.com/JellyStat/JellyStat-API-Core/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ mistyttm ];
     mainProgram = "jellystat";
-    platforms = platforms.all;
+    platforms = lib.platforms.linux;
   };
 })
