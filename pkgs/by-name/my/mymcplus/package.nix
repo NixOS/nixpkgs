@@ -3,6 +3,7 @@
   fetchFromSourcehut,
   python3Packages,
   wrapGAppsHook3,
+  gitUpdater,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -29,6 +30,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "mymcplus" ];
+
+  # nix-update mistakes the commits of upstream's lightweight tags for versions
+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
   meta = {
     homepage = "https://git.sr.ht/~thestr4ng3r/mymcplus";
