@@ -8,13 +8,13 @@
 
 anki-utils.buildAnkiAddon (finalAttrs: {
   pname = "fsrs4anki-helper";
-  version = "26.06.12-unstable-2026-06-08";
+  version = "26.12.02-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "open-spaced-repetition";
     repo = "fsrs4anki-helper";
-    rev = "29208f220f21ff994c199712a6aaac47636773bf";
-    hash = "sha256-qoOV6cxA+oidHaKtBPVJpoc+/hitoihMRp15+IYcRnw=";
+    rev = "854cd4aeaf1ef4d1492015696d3fe4f102922c91";
+    hash = "sha256-8Xy+l9//i1aQuc5Wl3kKKk0R3yIA7zOylz6jnetrd6o=";
   };
 
   postFixup = ''
