@@ -45,8 +45,7 @@ let
     toPlist {
       CFBundleDevelopmentRegion = "en";
       CFBundleExecutable = "Stats";
-      CFBundleIconFile = "AppIcon";
-      CFBundleIconName = "AppIcon";
+      CFBundleIconFile = "Stats.icns";
       CFBundleIdentifier = "eu.exelban.Stats";
       CFBundleInfoDictionaryVersion = "6.0";
       CFBundleName = "Stats";
@@ -71,7 +70,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "stats";
-  version = "3.0.21";
+  version = "3.1.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -80,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "exelban";
     repo = "Stats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WG3pJAnipuWA8+hcpBBsBuIXPraODXqe6bwGSX7+Zo=";
+    hash = "sha256-PnaCkua6iF9gNTkZj7GBBUy/FnmJ5W3x2rX41+4F8Yo=";
   };
 
   nativeBuildInputs = [
@@ -298,17 +297,28 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "s|</dict>|<key>CFBundleVersion</key><string>$bundleVersion</string></dict>|" \
       "$app/Contents/Info.plist"
 
+    # Both actool invocations produce Assets.car, so compile the icon
+    # separately and install only the generated .icns file.
+    mkdir -p "$buildDir/icon"
+    actool \
+      --compile "$buildDir/icon" \
+      --platform macosx \
+      --minimum-deployment-target 14.0 \
+      --app-icon Stats \
+      --output-partial-info-plist /dev/null \
+      "Stats/Supporting Files/Stats.icon"
+    cp "$buildDir/icon/Stats.icns" "$app/Contents/Resources/"
+
     # Compile asset catalogs
     actool \
       --compile "$app/Contents/Resources" \
       --platform macosx \
       --minimum-deployment-target 14.0 \
-      --app-icon AppIcon \
       --output-partial-info-plist /dev/null \
       "Stats/Supporting Files/Assets.xcassets"
 
     # Copy localization files
-    find "Stats/Supporting Files" -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
+    find "Stats/Supporting Files" -maxdepth 1 -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
 
     # Copy module config plists into each framework's Resources
     for mod in ${lib.concatStringsSep " " modules}; do
