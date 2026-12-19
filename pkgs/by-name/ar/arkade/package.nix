@@ -50,6 +50,8 @@ buildGoModule (finalAttrs: {
       --fish <($out/bin/arkade completion fish)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/alexellis/arkade";
     description = "Open Source Kubernetes Marketplace";
