@@ -376,6 +376,9 @@ stdenv.mkDerivation (finalAttrs: {
     (./skip-broken-tests- + variant + ".patch")
   ]
   ++ lib.optionals (variant == "stable") [
+    # QEMU's binfmt wrapper passes LD_* variables through -E, which splits
+    # the linker flag -Wl,--gc-sections at the comma.
+    ./unexport-ld-gc-sections.patch
     # Don't detect Qt paths from qmake, so our patched-in onese are used
     ./dont-detect-qt-paths-from-qmake.patch
   ]
