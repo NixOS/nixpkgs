@@ -9,18 +9,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kubie";
-  version = "0.28.0";
+  version = "0.28.1";
 
   src = fetchFromGitHub {
     rev = "v${finalAttrs.version}";
     owner = "kubie-org";
     repo = "kubie";
-    sha256 = "sha256-WVmr/P+7gr1efTruoRfRRFIAxH2TnG8xun7PaApXYOo=";
+    sha256 = "sha256-ysbZWPaip8ncNJLC5aLHAjYSMEfZDtg7DSl4CI7NKEI=";
   };
 
   buildNoDefaultFeatures = true;
 
-  cargoHash = "sha256-XKXULsdB4t5CPZVrkoT5H8Aj0AFhhnF31bR4s4dqe3A=";
+  cargoHash = "sha256-Qh1iXyFPxCQzE6ECacceMnAVSjUDaCp7q71prXAHGoE=";
 
   nativeBuildInputs = [
     installShellFiles
