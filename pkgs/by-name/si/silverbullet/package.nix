@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "silverbullet";
-  version = "2.12.1";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "silverbulletmd";
     repo = "silverbullet";
     rev = finalAttrs.version;
-    hash = "sha256-tXzfqelNwlG3iVIkhVDmXjDR6iKaUbVH5NQicDyHsDQ=";
+    hash = "sha256-G4jyojhfiojfhxUdfjIqQtO6VsBHOv+IDSfSrS57h2w=";
   };
 
-  cargoHash = "sha256-v0CJqq3Rz2dMyl8mA1hj1brnvbRc8rVo8UhOIQnNWFo=";
+  cargoHash = "sha256-gHQ6H0JFbryijqGSC3X0yMlSECPbbY6qQBFFpK7KXPk=";
 
   cargoBuildFlags = [
     "-p"
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pname = "silverbullet-frontend";
     inherit (finalAttrs) version src;
 
-    npmDepsHash = "sha256-1bzN7tsERaRUc9J3Yr23mj6kP/eZ9pW771ODUEW75lo=";
+    npmDepsHash = "sha256-i/aMciCXgSTYEzKwz4iGQ4Y0SjINFuiFvqldm19tUik=";
 
     patches = [
       (replaceVars ./override-version.patch { inherit (finalAttrs) version; })
@@ -52,6 +52,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp -r ${finalAttrs.frontend}/client_bundle .
     cp ${finalAttrs.frontend}/version.json .
   '';
+
+  checkFlags = [
+    # these tests seem to fail because it either needs SB desktop or it needs
+    # some kind of networking that breaks in the sandbox.
+    "--skip=writes::desktop_folder_space_reload_waits_for_the_runtime_then_reports_no_runtime"
+    "--skip=migration_boot"
+    "--skip=spaces_json_with_legacy_settings_boots_and_warns"
+    "--skip=serves_pages_anonymously"
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
