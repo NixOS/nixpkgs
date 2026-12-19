@@ -18,6 +18,17 @@
   libpulseaudio,
   withWebkit ? true,
 }:
+let
+  qtPluginPackages = [
+    qtbase
+    qtimageformats
+    qtsvg
+  ];
+  # wrapQtAppsHook prepends each directory to QT_PLUGIN_PATH.
+  qtPluginPaths = lib.concatMapStringsSep ", " (pkg: "${pkg}/${qtbase.qtPluginPrefix}") (
+    lib.reverseList qtPluginPackages
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
   inherit (finalAttrs.unwrapped)
@@ -36,18 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
   ];
 
-  buildInputs = [
-    qtbase
-    qtimageformats
-    qtsvg
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    kimageformats
-    qtwayland
-  ]
-  ++ lib.optionals withWebkit [
-    glib-networking
-  ];
+  buildInputs =
+    qtPluginPackages
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      kimageformats
+      qtwayland
+    ]
+    ++ lib.optionals withWebkit [
+      glib-networking
+    ];
 
   qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
     "--prefix"
@@ -80,8 +88,19 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postFixup =
+    # On macOS 27, MenuBarAgent can reject status items after a wrapper calls
+    # execv. Let Launch Services start the app directly. See #571894.
     lib.optionalString stdenv.hostPlatform.isDarwin ''
-      wrapQtApp "$out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}"
+      program=${lib.escapeShellArg finalAttrs.meta.mainProgram}
+      contents="$out/Applications/$program.app/Contents"
+      cat > "$contents/Resources/qt.conf" <<EOF
+      [Paths]
+      Plugins = ${qtPluginPaths}
+      EOF
+
+      # A launch through the bin symlink fails to locate the bundle resources.
+      unlink "$out/bin"
+      makeQtWrapper "$contents/MacOS/$program" "$out/bin/$program"
     ''
     + lib.optionalString stdenv.hostPlatform.isLinux ''
       wrapQtApp "$out/bin/${finalAttrs.meta.mainProgram}"
