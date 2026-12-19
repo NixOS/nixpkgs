@@ -31,18 +31,11 @@ maven.buildMavenPackage (finalAttrs: {
   mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
 
   nativeBuildInputs = [
-    jdk
     makeShellWrapper
     wrapGAppsHook3
   ];
 
-  buildInputs = [
-    fuse3
-    glib
-    jdk
-    libayatana-appindicator
-    freetype
-  ];
+  buildInputs = [ glib ];
 
   # This is based on the instructions in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
   installPhase = ''
