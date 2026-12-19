@@ -488,7 +488,8 @@ buildStdenv.mkDerivation {
   ]
   # LTO is done using clang and lld.
   ++ lib.optionals enableLTO [
-    "--enable-lto=cross,full" # Cross-Language LTO
+    # compare lto() in build/moz.configure/lto-pgo.configure
+    "--enable-lto=cross,${if stdenv.hostPlatform.isx86_64 then "full" else "thin"}" # Cross-Language LTO
     "--enable-linker=lld"
   ]
   ++ lib.optional (isElfhackPlatform stdenv) (enableFeature enableElfhack "elf-hack")

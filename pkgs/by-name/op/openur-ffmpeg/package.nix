@@ -32,14 +32,13 @@ in
   withDrm = false;
   withDvdnav = false;
   withDvdread = false;
-  withGmp = false;
   withHarfbuzz = false;
   withNetwork = false;
   withNvcodec = false;
   withFontconfig = false;
   withFreetype = false;
   withFribidi = false;
-  withGnutls = false;
+  withOpenssl = false;
   withIconv = false;
   withLzma = false;
   withMp3lame = false;

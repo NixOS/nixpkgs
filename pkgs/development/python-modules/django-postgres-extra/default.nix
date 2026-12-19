@@ -38,6 +38,10 @@ buildPythonPackage rec {
     python-dateutil
   ];
 
+  pythonRelaxDeps = [
+    "python-dateutil" # https://github.com/SectorLabs/django-postgres-extra/pull/302
+  ];
+
   nativeCheckInputs = [
     dj-database-url
     freezegun

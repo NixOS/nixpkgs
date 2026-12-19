@@ -405,6 +405,8 @@ stdenv.mkDerivation (finalAttrs: {
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "fishshell" finalAttrs.version;
   };
 
+  __structuredAttrs = true;
+
   passthru = {
     shellPath = "/bin/fish";
     tests = {

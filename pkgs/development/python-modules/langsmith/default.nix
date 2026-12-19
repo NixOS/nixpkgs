@@ -117,6 +117,9 @@ buildPythonPackage (finalAttrs: {
 
     # "Invalid http_client" argument
     "test_session_write_uses_v1"
+
+    # broken with latest opentelemetry-sdk
+    "test_default_size_audio_fits_one_otlp_request"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # flaky (timing sensitive)
@@ -145,6 +148,9 @@ buildPythonPackage (finalAttrs: {
 
     # fragile: fails on schema changes in anthropic api
     "tests/unit_tests/wrappers/test_openai_agents_api.py"
+
+    # broken with latest httpx2
+    "tests/unit_tests/test_async_client.py"
   ];
 
   pythonImportsCheck = [ "langsmith" ];

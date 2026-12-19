@@ -12,6 +12,7 @@
   pyopenssl,
   python-dateutil,
   pytz,
+  six,
   urllib3,
   setuptools,
 }:
@@ -28,9 +29,15 @@ buildPythonPackage rec {
     hash = "sha256-fHs86ecOIvAwHldU8JjTICgzVFv2eIbv4lgLY4R2miU=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools>=78.1.1,<84" setuptools
+  '';
+
   pythonRelaxDeps = [
     "cryptography"
     "pyOpenSSL"
+    "python-dateutil"
     "urllib3"
   ];
 
@@ -47,6 +54,7 @@ buildPythonPackage rec {
     pyopenssl
     python-dateutil
     pytz
+    six
     urllib3
   ];
 
