@@ -81,7 +81,7 @@ stdenv.mkDerivation {
 
   # Comments indicate the respective
   # package the command is contained in.
-  env.ppdFileCommands = lib.join " " [
+  ppdFileCommands = [
     "cat" # coreutils
     "echo" # coreutils
     "foomatic-rip" # cups-filters or foomatic-filters
