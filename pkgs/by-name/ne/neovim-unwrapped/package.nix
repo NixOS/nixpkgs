@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   gettext,
   libuv,
@@ -121,6 +122,12 @@ stdenv.mkDerivation (
       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
       # it installs. See https://github.com/neovim/neovim/issues/9413.
       ./system_rplugin_manifest.patch
+
+      # CVE-2026-152809
+      (fetchpatch {
+        url = "https://github.com/neovim/neovim/commit/ec234193ef0bec3f17ee133a8bf8f32eaa5ff39b.patch";
+        hash = "sha256-w6HeJt0jqjpbXaziX/Wjoy+6UyvS+16WZn++8CYTjPo=";
+      })
     ];
 
     inherit lua;

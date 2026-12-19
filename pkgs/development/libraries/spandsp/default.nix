@@ -11,6 +11,9 @@
     hash = "sha256-zAU6xn6KxLuZLyWP2U8nWnhy35Wfaod2OWX+q/3MlGU=";
   };
   patches = [
+    # https://github.com/freeswitch/spandsp/pull/116
+    ./fix-bit-operations-ub.patch
+
     (fetchpatch {
       url = "https://github.com/freeswitch/spandsp/commit/f7b96b08db148763039cf3459d0e00da9636eb92.patch";
       includes = [

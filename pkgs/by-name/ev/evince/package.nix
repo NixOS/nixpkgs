@@ -42,7 +42,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "evince";
-  version = "48.4";
+  version = "48.6";
 
   outputs = [
     "out"
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
-    hash = "sha256-8pbFxmKIZjXUzVl+isCvzeeYK+RIZTPCt/CVsmi+hmg=";
+    hash = "sha256-lKowXsq3WI/XKGJIm7HMdRSKjzpfmT7TPmow0mccRz8=";
   };
 
   depsBuildBuild = [
@@ -126,6 +126,12 @@ stdenv.mkDerivation (finalAttrs: {
     "-DHAVE_STDLIB_H"
   ];
 
+  doCheck = true;
+
+  preCheck = ''
+    export XDG_DATA_DIRS="${shared-mime-info}/share:$XDG_DATA_DIRS"
+  '';
+
   postInstall = ''
     substituteInPlace $out/share/thumbnailers/evince.thumbnailer \
       --replace-fail "TryExec=evince-thumbnailer" "TryExec=$out/bin/evince-thumbnailer" \
@@ -145,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = gnome.updateScript {
       packageName = "evince";
       # 49.alpha bumps API and breaks sushi.
-      freeze = true;
+      freeze = "49.alpha";
     };
   };
 
