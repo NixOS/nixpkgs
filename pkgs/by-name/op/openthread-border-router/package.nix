@@ -97,6 +97,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Assistant OTBR add-on.
     (lib.cmakeFeature "OT_RCP_RESTORATION_MAX_COUNT" "2")
 
+    # OpenThread logs go to syslog, which timestamps them and carries the level as the priority.
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" (toString [
+      "-DOPENTHREAD_CONFIG_LOG_PREPEND_UPTIME=0"
+      "-DOPENTHREAD_CONFIG_LOG_PREPEND_LEVEL=0"
+    ]))
+
     # Required by protobuf
     (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
   ];
