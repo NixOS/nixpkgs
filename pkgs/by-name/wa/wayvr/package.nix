@@ -151,10 +151,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       mit # wayvr-ipc
     ];
     maintainers = with lib.maintainers; [
-      Scrumplex
       ImSapphire
       ShyAssassin
     ];
+    teams = with lib.teams; [ xr ];
     platforms = lib.platforms.linux;
     broken = stdenv.hostPlatform.isAarch64 && withOpenVR;
     mainProgram = "wayvr";
