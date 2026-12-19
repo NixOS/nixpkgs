@@ -15,7 +15,6 @@
   libice,
   desktop-file-utils,
   libpulseaudio,
-  libgcrypt,
   dbus,
   systemd,
   udev,
@@ -246,7 +245,6 @@ stdenv.mkDerivation {
     libxtst
     desktop-file-utils
     libpulseaudio
-    libgcrypt
     dbus
     systemd
     udev
