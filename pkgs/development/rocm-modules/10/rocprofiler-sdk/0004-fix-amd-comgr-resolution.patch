@@ -1,34 +1,36 @@
-From 9977c287e106d9c494546212a3544e238363e219 Mon Sep 17 00:00:00 2001
+From 41f1abd7e0ca48c48245257e0a086d3b88bd6617 Mon Sep 17 00:00:00 2001
 From: Anund <anundm@gmail.com>
 Date: Sun, 11 Oct 2026 16:52:24 +1100
-Subject: [PATCH 6/8] fix amd-comgr resolution
+Subject: [PATCH 4/9] fix amd-comgr resolution
 
 ---
  .../lib/att-tool/waitcnt/tests/CMakeLists.txt |  1 +
  source/lib/python/utilities.cmake             |  3 ++-
- .../counters/tests/CMakeLists.txt             |  2 ++
- .../pc_sampling/parser/tests/CMakeLists.txt   | 20 ++++++++++++++-----
+ .../counters/tests/CMakeLists.txt             |  3 +++
+ .../pc_sampling/parser/tests/CMakeLists.txt   | 24 ++++++++++++++-----
+ .../pc_sampling/tests/CMakeLists.txt          |  4 +++-
+ .../rocprofiler-sdk/spm/tests/CMakeLists.txt  |  1 +
  .../lib/rocprofiler-sdk/tests/CMakeLists.txt  |  2 ++
- .../thread_trace/tests/CMakeLists.txt         |  1 +
- 6 files changed, 23 insertions(+), 6 deletions(-)
+ .../thread_trace/tests/CMakeLists.txt         |  2 ++
+ 8 files changed, 32 insertions(+), 8 deletions(-)
 
 diff --git a/source/lib/att-tool/waitcnt/tests/CMakeLists.txt b/source/lib/att-tool/waitcnt/tests/CMakeLists.txt
-index 8a13e80cbe..48b3debc93 100644
+index 469387568cb..43713e42a9b 100644
 --- a/source/lib/att-tool/waitcnt/tests/CMakeLists.txt
 +++ b/source/lib/att-tool/waitcnt/tests/CMakeLists.txt
-@@ -10,6 +10,7 @@ target_link_libraries(
+@@ -17,6 +17,7 @@ target_link_libraries(
              rocprofiler-sdk::rocprofiler-sdk-common-library
-             rocprofiler-sdk::rocprofiler-sdk-glog
+             rocprofiler-sdk::rocprofiler-sdk-abseil
              rocprofiler-sdk::rocprofiler-sdk-static-library
 +            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
              GTest::gtest
              GTest::gtest_main)
- target_sources(att-decoder-waitcnt-test PRIVATE att_decoder_waitcnt_test.cpp)
+ 
 diff --git a/source/lib/python/utilities.cmake b/source/lib/python/utilities.cmake
-index 1bc9171a3e..21bc9cfb3d 100644
+index 6f72556d00b..788a1f23050 100644
 --- a/source/lib/python/utilities.cmake
 +++ b/source/lib/python/utilities.cmake
-@@ -209,7 +209,8 @@ function(rocprofiler_rocpd_python_bindings _VERSION)
+@@ -214,7 +214,8 @@ function(rocprofiler_rocpd_python_bindings _VERSION)
                  rocprofiler-sdk::rocprofiler-sdk-gotcha
                  rocprofiler-sdk::rocprofiler-sdk-dw
                  rocprofiler-sdk::rocprofiler-sdk-static-library
@@ -39,10 +41,10 @@ index 1bc9171a3e..21bc9cfb3d 100644
      # if "Development" is specified instead of "Development.Module", we need to link to
      # python libraries
 diff --git a/source/lib/rocprofiler-sdk/counters/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/counters/tests/CMakeLists.txt
-index 5e0d73e0f0..38251a7acc 100644
+index 93972150b74..4b37807e29f 100644
 --- a/source/lib/rocprofiler-sdk/counters/tests/CMakeLists.txt
 +++ b/source/lib/rocprofiler-sdk/counters/tests/CMakeLists.txt
-@@ -51,6 +51,7 @@ target_sources(
+@@ -55,6 +55,7 @@ target_sources(
  target_link_libraries(
      counter_test_constants
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
@@ -50,7 +52,7 @@ index 5e0d73e0f0..38251a7acc 100644
              rocprofiler-sdk::rocprofiler-sdk-static-library
              rocprofiler-sdk::rocprofiler-sdk-hip
              rocprofiler-sdk::rocprofiler-sdk-hsa-runtime)
-@@ -73,6 +74,7 @@ target_link_libraries(
+@@ -77,6 +78,7 @@ target_link_libraries(
              rocprofiler-sdk::rocprofiler-sdk-hsa-runtime
              rocprofiler-sdk::rocprofiler-sdk-hip
              rocprofiler-sdk::rocprofiler-sdk-common-library
@@ -58,39 +60,47 @@ index 5e0d73e0f0..38251a7acc 100644
              rocprofiler-sdk::rocprofiler-sdk-static-library
              GTest::gtest
              GTest::gtest_main)
+@@ -111,6 +113,7 @@ target_link_libraries(
+             rocprofiler-sdk::rocprofiler-sdk-hip
+             rocprofiler-sdk::rocprofiler-sdk-common-library
+             rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
+             GTest::gtest
+             GTest::gtest_main)
+ 
 diff --git a/source/lib/rocprofiler-sdk/pc_sampling/parser/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/pc_sampling/parser/tests/CMakeLists.txt
-index 1c512054d6..3bb64572e1 100644
+index e0cb9802bc4..f5eaad9cfbc 100644
 --- a/source/lib/rocprofiler-sdk/pc_sampling/parser/tests/CMakeLists.txt
 +++ b/source/lib/rocprofiler-sdk/pc_sampling/parser/tests/CMakeLists.txt
-@@ -30,7 +30,9 @@ target_include_directories(pcs_gfx9_test PRIVATE ${PCTEST_INCLUDE_DIR})
+@@ -33,7 +33,9 @@ target_include_directories(pcs_gfx9_test PRIVATE ${PCTEST_INCLUDE_DIR})
  target_link_libraries(
      pcs_gfx9_test
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
 -            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            GTest::gtest
              GTest::gtest_main)
  
- gtest_add_tests(
-@@ -52,7 +54,9 @@ target_include_directories(pcs_id_test PRIVATE ${PCTEST_INCLUDE_DIR})
+ rocprofiler_add_unit_test(
+@@ -53,7 +55,9 @@ target_include_directories(pcs_id_test PRIVATE ${PCTEST_INCLUDE_DIR})
  target_link_libraries(
      pcs_id_test
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
 -            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            GTest::gtest
              GTest::gtest_main)
  
- gtest_add_tests(
+ rocprofiler_add_unit_test(
 @@ -75,7 +79,9 @@ target_include_directories(pcs_bench_test PRIVATE ${PCTEST_INCLUDE_DIR})
  target_link_libraries(
      pcs_bench_test
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
 -            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            GTest::gtest
              GTest::gtest_main)
  
@@ -100,55 +110,101 @@ index 1c512054d6..3bb64572e1 100644
      pcs_thread_test
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
 -            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            GTest::gtest
              GTest::gtest_main)
  
- gtest_add_tests(
-@@ -111,7 +119,9 @@ target_include_directories(pcs_gfx12_test PRIVATE ${PCTEST_INCLUDE_DIR})
+ rocprofiler_add_unit_test(
+@@ -109,7 +117,9 @@ target_include_directories(pcs_gfx12_test PRIVATE ${PCTEST_INCLUDE_DIR})
  target_link_libraries(
      pcs_gfx12_test
      PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
 -            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
 +            GTest::gtest
              GTest::gtest_main)
  
- gtest_add_tests(
+ rocprofiler_add_unit_test(
+@@ -130,7 +140,9 @@ target_include_directories(pcs_gfx1250_test PRIVATE ${PCTEST_INCLUDE_DIR})
+ target_link_libraries(
+     pcs_gfx1250_test
+     PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
+-            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
++            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
++            GTest::gtest
+             GTest::gtest_main)
+ 
+ rocprofiler_add_unit_test(
+diff --git a/source/lib/rocprofiler-sdk/pc_sampling/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/pc_sampling/tests/CMakeLists.txt
+index 63c87def723..9c9394b5ce9 100644
+--- a/source/lib/rocprofiler-sdk/pc_sampling/tests/CMakeLists.txt
++++ b/source/lib/rocprofiler-sdk/pc_sampling/tests/CMakeLists.txt
+@@ -19,7 +19,9 @@ target_sources(pcs-test PRIVATE ${ROCPROFILER_LIB_PC_SAMPLING_TEST_SOURCES}
+ target_link_libraries(
+     pcs-test
+     PRIVATE rocprofiler-sdk::rocprofiler-sdk-common-library
+-            rocprofiler-sdk::rocprofiler-sdk-static-library GTest::gtest
++            rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
++            GTest::gtest
+             GTest::gtest_main)
+ 
+ rocprofiler_add_unit_test(
+diff --git a/source/lib/rocprofiler-sdk/spm/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/spm/tests/CMakeLists.txt
+index bdd37b5dd8a..590588b25d7 100644
+--- a/source/lib/rocprofiler-sdk/spm/tests/CMakeLists.txt
++++ b/source/lib/rocprofiler-sdk/spm/tests/CMakeLists.txt
+@@ -28,6 +28,7 @@ target_link_libraries(
+             rocprofiler-sdk::rocprofiler-sdk-hip
+             rocprofiler-sdk::rocprofiler-sdk-common-library
+             rocprofiler-sdk::rocprofiler-sdk-static-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
+             GTest::gtest
+             GTest::gtest_main)
+ 
 diff --git a/source/lib/rocprofiler-sdk/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/tests/CMakeLists.txt
-index d71aa7c297..70dfe3376d 100644
+index c05b6486f48..79d4264332d 100644
 --- a/source/lib/rocprofiler-sdk/tests/CMakeLists.txt
 +++ b/source/lib/rocprofiler-sdk/tests/CMakeLists.txt
-@@ -28,6 +28,7 @@ target_sources(rocprofiler-sdk-lib-tests PRIVATE ${rocprofiler_lib_sources}
- target_link_libraries(
-     rocprofiler-sdk-lib-tests
-     PRIVATE rocprofiler-sdk::rocprofiler-sdk-static-library
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
-             rocprofiler-sdk::rocprofiler-sdk-common-library
+@@ -34,6 +34,7 @@ target_link_libraries(
              rocprofiler-sdk::counter-test-constants
              rocprofiler-sdk::rocprofiler-sdk-hsa-runtime
-@@ -59,6 +60,7 @@ target_sources(rocprofiler-sdk-lib-tests-shared PRIVATE ${rocprofiler_shared_lib
- target_link_libraries(
-     rocprofiler-sdk-lib-tests-shared
-     PRIVATE rocprofiler-sdk::rocprofiler-sdk-shared-library
+             rocprofiler-sdk::rocprofiler-sdk-drm
 +            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
-             rocprofiler-sdk::rocprofiler-sdk-common-library
+             GTest::gtest
+             GTest::gtest_main)
+ 
+@@ -68,6 +69,7 @@ target_link_libraries(
              rocprofiler-sdk::rocprofiler-sdk-hsa-runtime
              rocprofiler-sdk::rocprofiler-sdk-drm
+             rocprofiler-sdk::rocprofiler-sdk-roctx-shared-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
+             GTest::gtest
+             GTest::gtest_main)
+ set_target_properties(rocprofiler-sdk-lib-tests-shared PROPERTIES BUILD_RPATH
 diff --git a/source/lib/rocprofiler-sdk/thread_trace/tests/CMakeLists.txt b/source/lib/rocprofiler-sdk/thread_trace/tests/CMakeLists.txt
-index 62acae39fb..7e867ba0a7 100644
+index fb661db65ce..818eae92b73 100644
 --- a/source/lib/rocprofiler-sdk/thread_trace/tests/CMakeLists.txt
 +++ b/source/lib/rocprofiler-sdk/thread_trace/tests/CMakeLists.txt
-@@ -14,6 +14,7 @@ target_link_libraries(
-             rocprofiler-sdk::rocprofiler-sdk-glog
+@@ -16,6 +16,7 @@ target_link_libraries(
              rocprofiler-sdk::rocprofiler-sdk-hsa-runtime
              rocprofiler-sdk::rocprofiler-sdk-hip
-+            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
              rocprofiler-sdk::rocprofiler-sdk-common-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
              GTest::gtest
              GTest::gtest_main
+             rocprofiler-sdk::counter-test-constants)
+@@ -47,6 +48,7 @@ target_link_libraries(
+             rocprofiler-sdk::rocprofiler-sdk-hsa-runtime
+             rocprofiler-sdk::rocprofiler-sdk-hip
+             rocprofiler-sdk::rocprofiler-sdk-common-library
++            rocprofiler-sdk::rocprofiler-sdk-amd-comgr
+             GTest::gtest
+             GTest::gtest_main
+             rocprofiler-sdk::counter-test-constants)
 -- 
-2.55.0
+2.56.1
 

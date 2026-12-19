@@ -1,0 +1,71 @@
+From 80c9ac03a460cc7c4c99b9ae1a1d2a79617db21f Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Thu, 3 Dec 2026 12:06:50 +1100
+Subject: [PATCH 6/9] fix libdrm and sqlite cmake references
+
+---
+ cmake/rocprofiler_config_interfaces.cmake | 4 ++++
+ cmake/rocprofiler_interfaces.cmake        | 6 ++++++
+ external/CMakeLists.txt                   | 4 ++++
+ 3 files changed, 14 insertions(+)
+
+diff --git a/cmake/rocprofiler_config_interfaces.cmake b/cmake/rocprofiler_config_interfaces.cmake
+index ac268515f4c..d41aaf0382e 100644
+--- a/cmake/rocprofiler_config_interfaces.cmake
++++ b/cmake/rocprofiler_config_interfaces.cmake
+@@ -271,6 +271,8 @@ if(PkgConfig_FOUND)
+ 
+     target_include_directories(rocprofiler-sdk-drm SYSTEM
+                                INTERFACE ${DRM_INCLUDE_DIRS} ${DRM_AMDGPU_INCLUDE_DIRS})
++    rocprofiler_config_nolink_target(rocprofiler-sdk-drm-nolink PkgConfig::DRM
++                                                                PkgConfig::DRM_AMDGPU)
+     target_link_libraries(rocprofiler-sdk-drm INTERFACE PkgConfig::DRM
+                                                         PkgConfig::DRM_AMDGPU)
+ else()
+@@ -304,6 +306,8 @@ else()
+ 
+     target_include_directories(rocprofiler-sdk-drm SYSTEM
+                                INTERFACE ${drm_INCLUDE_DIR} ${xf86drm_INCLUDE_DIR})
++    target_include_directories(rocprofiler-sdk-drm-nolink SYSTEM
++                               INTERFACE ${drm_INCLUDE_DIR} ${xf86drm_INCLUDE_DIR})
+     target_link_libraries(rocprofiler-sdk-drm INTERFACE ${drm_LIBRARY}
+                                                         ${drm_amdgpu_LIBRARY})
+ endif()
+diff --git a/cmake/rocprofiler_interfaces.cmake b/cmake/rocprofiler_interfaces.cmake
+index 94fa8da8391..0c7e977a3e9 100644
+--- a/cmake/rocprofiler_interfaces.cmake
++++ b/cmake/rocprofiler_interfaces.cmake
+@@ -85,6 +85,12 @@ rocprofiler_add_interface_library(rocprofiler-sdk-aqlprofile-external
+ rocprofiler_add_interface_library(rocprofiler-sdk-hsakmt
+                                   "HSAKMT library for AMD KFD support" INTERNAL)
+ rocprofiler_add_interface_library(rocprofiler-sdk-drm "drm (amdgpu) library" INTERNAL)
++rocprofiler_add_nolink_interface_library(
++                                  rocprofiler-sdk-sqlite3-nolink
++                                  "SQLite3 headers without linking to SQLite3 library" IMPORTED)
++rocprofiler_add_nolink_interface_library(
++                                  rocprofiler-sdk-drm-nolink "libdrm headers without linking to libdrm libraries"
++                                  IMPORTED)
+ 
+ #
+ # "nolink" interface targets emulate another interface target but do not link to the
+diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
+index 58dc1326e73..f13436f7a9a 100644
+--- a/external/CMakeLists.txt
++++ b/external/CMakeLists.txt
+@@ -308,9 +308,13 @@ if(ROCPROFILER_BUILD_SQLITE3)
+         INTERFACE $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/external/sqlite/install/include>
+         )
+     add_dependencies(rocprofiler-sdk-sqlite3 rocprofiler-sdk-sqlite-build)
++    target_include_directories(
++        rocprofiler-sdk-sqlite3-nolink SYSTEM
++        INTERFACE $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/external/sqlite/install/include>)
+ else()
+     find_package(SQLite3 REQUIRED)
+     target_link_libraries(rocprofiler-sdk-sqlite3 INTERFACE SQLite::SQLite3)
++    rocprofiler_config_nolink_target(rocprofiler-sdk-sqlite3-nolink SQLite::SQLite3)
+ endif()
+ 
+ #
+-- 
+2.56.1
+

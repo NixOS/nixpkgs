@@ -1,0 +1,31 @@
+From 89142034ec40023e660ed88b8fc010589cf52a0b Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Sun, 29 Nov 2026 21:13:13 +1100
+Subject: [PATCH 5/9] break init deadlock
+
+---
+ source/lib/rocprofiler-sdk/ompt.cpp | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/source/lib/rocprofiler-sdk/ompt.cpp b/source/lib/rocprofiler-sdk/ompt.cpp
+index bbabe7b2748..98a8f7be80d 100644
+--- a/source/lib/rocprofiler-sdk/ompt.cpp
++++ b/source/lib/rocprofiler-sdk/ompt.cpp
+@@ -266,7 +266,13 @@ ompt_start_tool_result_t*
+ ompt_start_tool(unsigned int omp_version, const char* runtime_version)
+ {
+     ::rocprofiler::registration::init_logging();
+-    ::rocprofiler::registration::initialize();
++    if(::rocprofiler::registration::get_init_status() <= 0)
++    {
++        ROCP_WARNING << "rocprofiler-sdk OMPT support is not enabled because the OpenMP runtime "
++                        "initialized before rocprofiler-sdk. Initialize rocprofiler-sdk before "
++                        "the first OpenMP call to enable OMPT.";
++        return nullptr;
++    }
+     return rocprofiler_ompt_start_tool(omp_version, runtime_version);
+ }
+ }
+-- 
+2.56.1
+

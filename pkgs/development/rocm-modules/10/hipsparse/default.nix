@@ -10,22 +10,28 @@
   gfortran,
   gtest,
   openmp,
+  python3,
   buildTests ? false,
   buildBenchmarks ? false,
   buildSamples ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for tests
+  hipsparse,
 }:
 
 # This can also use cuSPARSE as a backend instead of rocSPARSE
 stdenv.mkDerivation (finalAttrs: {
-  pname = "hipsparse";
-  version = "7.2.4";
+  pname = "hipsparse${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
   ]
   ++ lib.optionals buildTests [
     "test"
+  ]
+  ++ lib.optionals buildBenchmarks [
+    "benchmark"
   ]
   ++ lib.optionals buildSamples [
     "sample"
@@ -34,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/hipsparse"
       "shared"
     ];
-    hash = "sha256-E1chG+giFtf02fjutoV4yM2XvrQKjgXRSvxs0NBBkvI=";
+    hash = "sha256-dipHvxi2urrTAAGYI+V8ueLJ81Lsg9Y1iqi8NQ6+6dI=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipsparse";
 
@@ -52,9 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     rocsparse
+    python3
   ]
   ++ lib.optionals (buildTests || buildBenchmarks) [
     gtest
+    python3.pkgs.pyyaml
   ]
   ++ lib.optionals (buildTests || buildSamples) [
     openmp
@@ -72,6 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (gpuTargets != [ ]) [
     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+  ]
+  ++ lib.optionals buildTests [
+    "-DCMAKE_MATRICES_DIR=matrices"
   ];
 
   # We have to manually generate the matrices
@@ -110,17 +121,19 @@ stdenv.mkDerivation (finalAttrs: {
       deps/mtx2csr matrices/$mat.mtx matrices/$mat.bin
       unlink matrices/$mat.mtx
     done
-
-    substituteInPlace clients/tests/CMakeLists.txt \
-      --replace "\''${PROJECT_BINARY_DIR}/matrices" "/build/source/matrices"
   '';
 
   postInstall =
     lib.optionalString buildTests ''
       mkdir -p $test/bin
+      mv $out/bin/hipsparse $test/bin
       mv $out/bin/hipsparse-test $test/bin
-      mv /build/source/matrices $test
-      rmdir $out/bin
+      mv $out/bin/hipsparse_mtx2csr $test/bin
+      mv /build/source/projects/hipsparse/matrices $test
+    ''
+    + lib.optionalString buildBenchmarks ''
+      mkdir -p $benchmark/bin
+      mv $out/bin/hipsparse-bench $test/bin
     ''
     + lib.optionalString buildSamples ''
       mkdir -p $sample/bin
@@ -134,9 +147,17 @@ stdenv.mkDerivation (finalAttrs: {
           ]
         )
       } $sample/bin/example_*
+    ''
+    + lib.optionalString (buildTests || buildBenchmarks) ''
+      rmdir $out/bin
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.hipsparseTested = hipsparse.override {
+    buildTests = true;
+    buildBenchmarks = true;
+    buildSamples = true;
+  };
 
   meta = {
     description = "ROCm SPARSE marshalling library";

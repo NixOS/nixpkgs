@@ -1,7 +1,7 @@
-From d2c8a5872c8d2af1bc8c203ad75f7c1c83cfb919 Mon Sep 17 00:00:00 2001
+From e411ce266ae80bdd2e0984076142d61d4478cfd8 Mon Sep 17 00:00:00 2001
 From: Anund <anundm@gmail.com>
 Date: Sun, 11 Oct 2026 17:30:13 +1100
-Subject: [PATCH 4/8] allow using system otf2 dependency
+Subject: [PATCH 2/9] allow using system otf2 dependency
 
 ---
  cmake/rocprofiler_options.cmake |  2 ++
@@ -9,10 +9,10 @@ Subject: [PATCH 4/8] allow using system otf2 dependency
  2 files changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/cmake/rocprofiler_options.cmake b/cmake/rocprofiler_options.cmake
-index a09af6c2c9..19e092df06 100644
+index 4e6876e2d7c..cf5198911a0 100644
 --- a/cmake/rocprofiler_options.cmake
 +++ b/cmake/rocprofiler_options.cmake
-@@ -69,6 +69,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_YAML_CPP
+@@ -76,6 +76,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_YAML_CPP
                         "Enable building yaml-cpp library internally" ON)
  rocprofiler_add_option(ROCPROFILER_BUILD_ELFIO
                         "Enable building ELFIO library internally" ON)
@@ -22,10 +22,10 @@ index a09af6c2c9..19e092df06 100644
      rocprofiler_add_option(
          ROCPROFILER_BUILD_GTEST
 diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
-index a75229edf3..e1be3df85e 100644
+index 9b18222f01d..c3d784f9406 100644
 --- a/external/CMakeLists.txt
 +++ b/external/CMakeLists.txt
-@@ -225,14 +225,15 @@ endif()
+@@ -232,14 +232,15 @@ endif()
  #
  # OTF2
  #
@@ -50,5 +50,5 @@ index a75229edf3..e1be3df85e 100644
  #
  # JSON
 -- 
-2.55.0
+2.56.1
 

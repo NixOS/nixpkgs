@@ -15,7 +15,9 @@ makeImpureTest {
     "/dev/kfd"
   ];
 
-  nativeBuildInputs = [ opencl-cts ];
+  nativeBuildInputs = [
+    opencl-cts
+  ];
   OCL_ICD_VENDORS = "${clr.icd}/etc/OpenCL/vendors";
 
   testScript = ''
