@@ -1,38 +1,47 @@
 {
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  makeWrapper,
-  which,
-  perl,
-  perlPackages,
   buildNimPackage,
-  git,
+  fetchFromGitHub,
+  lib,
+  makeWrapper,
 }:
 
 buildNimPackage (finalAttrs: {
   pname = "taskopen";
-  version = "2.0.3";
+  version = "2.0.3-unstable-2026-05-21";
 
   src = fetchFromGitHub {
     owner = "jschlatow";
     repo = "taskopen";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-0SAiSaN9V1JYnyJsWda6unqUlyXRL8y8JHXP4VNAFhM=";
+    rev = "24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3";
+    sha256 = "sha256-RSaQmyxJumyG2B7hu7l7WBPpDE9M45aKefPN6pnSEhE=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
 
-  buildPhase = ''
-    export HOME=$(pwd)
+  postPatch = ''
+    substituteInPlace taskopen.nimble --replace-fail "taskopen" "src/taskopen"
   '';
 
-  installPhase = ''
-    make PREFIX=$out install
+  # NOTE: generated with nim_lk by fixing regex and unicodedb dependencies to specific revisions.
+  #       Otherwise, it locked incorrect versions.
+  lockFile = ./lock.json;
+
+  postInstall = ''
+    make doc/man/taskopen.1.gz
+    make doc/man/taskopenrc.5.gz
+    install -Dm644 doc/man/taskopen.1.gz -t $out/share/man/man1
+    install -Dm644 doc/man/taskopenrc.5.gz -t $out/share/man/man5
+
+    mkdir -p $out/share/taskopen
+    patchShebangs scripts/
+    cp -r scripts $out/share/taskopen
+    cp -r examples $out/share/taskopen/
+
+    wrapProgram $out/bin/taskopen \
+      --prefix PATH : "$out/share/taskopen/scripts"
   '';
 
   meta = {
-    broken = true; # requires pcre support, but nim only supports pcre v1
     description = "Script for taking notes and open urls with taskwarrior";
     mainProgram = "taskopen";
     homepage = "https://github.com/ValiValpas/taskopen";
