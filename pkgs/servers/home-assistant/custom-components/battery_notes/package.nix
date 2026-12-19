@@ -7,13 +7,13 @@
 buildHomeAssistantComponent rec {
   owner = "andrew-codechimp";
   domain = "battery_notes";
-  version = "3.9.1";
+  version = "3.10.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "HA-Battery-Notes";
     tag = version;
-    hash = "sha256-ORQrJNeYQPQMF03nsmVxXwAT3TMn/DMDMcam3m/oM8w=";
+    hash = "sha256-y0dU1aYkPrhtaFDpC8YlrOaTxsOHeGv1Hs+OCxOuSxE=";
   };
 
   # has no tests
