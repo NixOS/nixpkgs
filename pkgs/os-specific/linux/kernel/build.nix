@@ -294,6 +294,13 @@ lib.makeOverridable (
     ]
     ++ optionals buildDTBs [
       "INSTALL_DTBS_PATH=${placeholder "out"}/dtbs"
+    ]
+    ++ optionals stdenv.hostPlatform.isRiscV [
+      # arch/riscv/Makefile always installs $(KBUILD_IMAGE) since v6.10.
+      # The install and zinstall targets are the same.
+      # The KBUILD_IMAGE defined in arch/riscv/Makefile also only depends on config.
+      # Therefore, override KBUILD_IMAGE here so we install the right one based on target.
+      "KBUILD_IMAGE=arch/riscv/boot/${target}"
     ];
 
     depsBuildBuild = [ buildPackages.stdenv.cc ];
