@@ -166,7 +166,7 @@ in
       wants = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
       path = [
-        (dirOf config.security.wrapperDir) # for `su` to use taildrive with correct access rights
+        pkgs.su # Taildrive requires `su`. Since tailscale runs as root, it does not need the wrapper dir.
         pkgs.procps # for collecting running services (opt-in feature)
         pkgs.getent # for `getent` to look up user shells
         pkgs.kmod # required to pass tailscale's v6nat check
@@ -197,6 +197,77 @@ in
       # version mismatches on restart for compatibility with other
       # linux distros.
       stopIfChanged = false;
+
+      # Hardening.
+      # https://tailscale.com/docs/reference/best-practices/device-hardening#suggested-hardening-configuration-based-on-systemd
+      #
+      # Setting to a dedicated user as shown in the example would break `tailscale ssh`,
+      # so keep it as the root user. But it is still useful to harden as systemd installs
+      # filters, and we can drop capabilities.
+      settings = {
+        DeviceAllow = [
+          "/dev/tun rw"
+          "/dev/net/tun rw"
+          "/dev/tpmrm0 rw"
+        ];
+        CapabilityBoundingSet = [
+          "CAP_NET_RAW"
+          "CAP_NET_ADMIN"
+          "CAP_SYS_MODULE"
+          # cap for procps
+          "CAP_SYS_PTRACE"
+          # su cap for taildrive
+          "CAP_SETUID"
+          "CAP_SETGID"
+          # tailscale ssh
+          "CAP_DAC_READ_SEARCH"
+          "CAP_DAC_OVERRIDE"
+          "CAP_FOWNER"
+        ];
+        AmbientCapabilities = [
+          "CAP_NET_RAW"
+          "CAP_NET_ADMIN"
+          "CAP_NET_BIND_SERVICE"
+        ];
+        # For the tun module.
+        # Could also load the module eagerly and disable
+        # this.
+        ProtectKernelModules = false;
+        RestrictAddressFamilies = [
+          "AF_UNIX"
+          "AF_INET"
+          "AF_INET6"
+          "AF_NETLINK"
+        ];
+        NoNewPrivileges = true;
+        PrivateTmp = true;
+        PrivateMounts = true;
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        MemoryDenyWriteExecute = true;
+        LockPersonality = true;
+        ProtectControlGroups = true;
+        ProtectKernelLogs = true;
+        ProtectSystem = "full";
+        # This doesn't do anything when root, but
+        # in case we ever want to make a non-root option.
+        ProtectProc = "noaccess";
+        SystemCallArchitectures = "native";
+        SystemCallErrorNumber = "EPERM";
+        SystemCallFilter = [
+          "@known"
+          "~@clock"
+          "~@cpu-emulation"
+          "~@raw-io"
+          "~@reboot"
+          "~@mount"
+          "~@obsolete"
+          "~@swap"
+          "~@debug"
+          "~@keyring"
+          "~@pkey"
+        ];
+      };
     };
 
     systemd.services.tailscaled-autoconnect = mkIf (cfg.authKeyFile != null) {
