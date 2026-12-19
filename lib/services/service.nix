@@ -193,8 +193,12 @@ in
     notificationProtocol = mkOption {
       type = types.submodule {
         options = {
-          systemd = mkEnableOption "Whether the service supports systemd-notify.";
-          s6 = mkEnableOption "Whether the service supports s6-notify.";
+          systemd = mkEnableOption "" // {
+            description = "Whether the service supports systemd-notify.";
+          };
+          s6 = mkEnableOption "" // {
+            description = "Whether the service supports s6-notify.";
+          };
         };
       };
       description = ''

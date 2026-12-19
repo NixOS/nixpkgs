@@ -37,7 +37,9 @@ in
       '';
     };
 
-    sudo-shim.enable = mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
+    sudo-shim.enable = mkEnableOption "" // {
+      description = "make {command}`sudo` an alias to {command}`run0`";
+    };
     sudo-shim.package = mkPackageOption pkgs "run0-sudo-shim" { };
   };
 
