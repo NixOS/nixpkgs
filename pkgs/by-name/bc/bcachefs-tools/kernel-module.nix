@@ -1,7 +1,7 @@
 bcachefs-tools:
 {
-  lib,
   stdenv,
+  cargo,
   kernelModuleMakeFlags,
   kernel,
   rustPlatform,
@@ -16,20 +16,10 @@ stdenv.mkDerivation {
 
   src = bcachefs-tools.dkms;
 
-  patches = [
-    ./compat-6.18.64.patch
-  ]
-  ++ lib.optionals (lib.versionAtLeast kernel.version "7.3.6") [
-    # needs a version gate because the new API doesn't exist in older versions
-    ./compat-7.3.6.patch
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
+    cargo
+    rustPlatform.bindgenHook
   ];
-
-  postPatch = ''
-    substituteInPlace src/fs/bcachefs/Makefile \
-      --replace-fail '$(objtree)/vmlinux' '${kernel.dev}/vmlinux'
-  '';
-
-  nativeBuildInputs = kernel.moduleBuildDependencies;
 
   enableParallelBuilding = true;
 
@@ -37,19 +27,16 @@ stdenv.mkDerivation {
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
     "INSTALL_MOD_PATH=${placeholder "out"}"
     "RUST_LIB_SRC=${rustPlatform.rustLibSrc}"
+    "KRUSTFLAGS+=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
   ];
 
-  # Modules are installed compressed, so the generic strip hooks skip them.
-  # Strip before compression, like ZFS kernel module does.
-  postBuild = ''
-    find . -name '*.ko' -print0 | xargs -0 -P$NIX_BUILD_CORES ${stdenv.cc.targetPrefix}strip --strip-debug
-  '';
+  installTargets = [ "modules_install" ];
 
-  installPhase = ''
-    runHook preInstall
-    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
-    runHook postInstall
-  '';
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+  ];
 
   passthru = {
     inherit (bcachefs-tools.passthru) tests;
@@ -66,6 +53,6 @@ stdenv.mkDerivation {
       platforms
       ;
 
-    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.4");
+    broken = kernel.kernelOlder "6.16" || kernel.kernelAtLeast "7.5";
   };
 }
