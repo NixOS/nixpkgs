@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoLock.lockFile} Cargo.lock
   '';
 
   postInstall = ''
