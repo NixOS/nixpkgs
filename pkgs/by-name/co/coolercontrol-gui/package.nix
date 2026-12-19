@@ -4,6 +4,7 @@
   cmake,
   coolercontrold,
   installShellFiles,
+  nixosTests,
   qt6,
   versionCheckHook,
 }:
@@ -44,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/coolercontrol";
 
   versionCheckKeepEnvironment = [ "QT_QPA_PLATFORM" ];
+
+  passthru.tests = { inherit (nixosTests) coolercontrol; };
 
   meta = {
     inherit (coolercontrold.meta)
