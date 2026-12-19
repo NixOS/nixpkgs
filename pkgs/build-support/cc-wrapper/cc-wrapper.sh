@@ -274,10 +274,10 @@ export PATH="$path_backup"
 if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
     responseFile=$(@mktemp@ "${TMPDIR:-/tmp}/cc-params.XXXXXX")
     trap '@rm@ -f -- "$responseFile"' EXIT
-    printf "%q\n" \
+    writeResponseFile "$responseFile" \
        ${extraBefore+"${extraBefore[@]}"} \
        ${params+"${params[@]}"} \
-       ${extraAfter+"${extraAfter[@]}"} > "$responseFile"
+       ${extraAfter+"${extraAfter[@]}"}
     @prog@ "@$responseFile"
 else
     exec @prog@ \
