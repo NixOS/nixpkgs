@@ -26,7 +26,7 @@ maven.buildMavenPackage rec {
     hash = "sha256-Eg23jy5K4F8pL0qqt7Ut/9NOXR9UfnQD7S7qtX9vAjk=";
   };
 
-  mvnHash = "sha256-51K3IuKiyJOK85/9MeYvFdbDsGr+XUObmYooTjJjSAE=";
+  mvnHash = "sha256-7zbP36O1QowKh10Q34fnHaDKVoyZt6I/RD/fuR8E/2Q=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 

@@ -22,7 +22,7 @@ maven.buildMavenPackage (finalAttrs: {
 
   mvnJdk = jdk11;
 
-  mvnHash = "sha256-qh8+OBInKVsgKfl/tIl/h0fwiLMXjW8YEF+xrEd2Xjw=";
+  mvnHash = "sha256-9Q7e9pXLP/wFUasWNJVGnlnyryRAy0/9NTQoIzLEDBE=";
 
   nativeBuildInputs = [ makeWrapper ];
 

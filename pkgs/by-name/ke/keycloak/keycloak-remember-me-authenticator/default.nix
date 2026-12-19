@@ -15,7 +15,7 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-zIFWbv02wbf3D6Weyc8N4YM+fFFxnve0ti5yS52KN3c=";
   };
 
-  mvnHash = "sha256-MZUqNASlU0IdMSvcqezr9Z2xmjbcl9jIw26teawolx4=";
+  mvnHash = "sha256-ePQAwb69fckRW86AwHI1vi8z1Hk2ZLz0vzEVb+U38Q0=";
 
   strictDeps = true;
   __structuredAttrs = true;

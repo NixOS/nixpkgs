@@ -21,9 +21,9 @@ maven.buildMavenPackage (finalAttrs: {
   mvnHash =
     let
       mvnHashes = {
-        "aarch64-darwin" = "sha256-wBflqfJlTZkSdLnM6BLh6y05maVRAAyXXwrHDarYYN0=";
-        "aarch64-linux" = "sha256-WOct8X9N9ToH0pQ7Ql/85pLVHNns1e5Jo+Oi0K3UKKs=";
-        "x86_64-linux" = "sha256-CTbdSww95kCUgrHmB5fQpR0pp+hvlM66/alm6VjiD1k=";
+        "aarch64-darwin" = "sha256-r0raW9lA4QNVw8TO6BWTGY7n5nH0d+rv7VD6zE84Xj8=";
+        "aarch64-linux" = "sha256-fhYw0FYOL7TC2lHZzUcKYJ+FdfVzkcx7ZldMWlcaCCw=";
+        "x86_64-linux" = "sha256-6c0TRrv9mK/cHcmu6gP0x2zx3rNcCgQ90iVXJgTYL84=";
       };
     in
     mvnHashes.${stdenv.hostPlatform.system}

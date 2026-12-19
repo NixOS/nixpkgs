@@ -54,7 +54,7 @@ maven.buildMavenPackage (finalAttrs: {
     "!google-api-client-android,!google-api-client-assembly"
   ];
 
-  mvnHash = "sha256-GISmBdRCS2nrKCaFNgWvDfrXUfvNWWHXDxqWhN7sAeU=";
+  mvnHash = "sha256-Mxy/AlS8iqfCBIr9E8zz9iNjfiGtaAMDNokdhgcSf6Y=";
 
   postPatch = ''
     p12="$(pwd)/google-api-client/src/main/resources/com/google/api/client/googleapis/google.p12"

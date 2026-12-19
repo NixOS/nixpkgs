@@ -75,7 +75,7 @@ maven.buildMavenPackage {
   pname = "nzbhydra2";
   inherit version src;
 
-  mvnHash = "sha256-GJD2qKvsPLh2PszoU5MiGVy2N6buFRInAymSgw3LSEw=";
+  mvnHash = "sha256-kRjRgsx+mkdr5amK94O2Okq+/kLMnyNLErtIFYbrsHY=";
 
   # The fetch runs core's tests too, and WebConfigurationTest needs the UI bundle on the classpath.
   mvnFetchExtraArgs.preBuild = ''

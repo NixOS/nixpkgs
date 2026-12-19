@@ -32,7 +32,7 @@ maven.buildMavenPackage {
 
   mvnFetchExtraArgs.dontConfigure = true;
   mvnJdk = jdk25_headless;
-  mvnHash = "sha256-o+nCZKodwo6j7BKc1ID766j704b/tx2L2wn/Hwe0OEA=";
+  mvnHash = "sha256-0PZclD3cA9myWQ+y1b4hSkHQNjoYKPEqHpI0DqatD+Q=";
 
   nativeBuildInputs = [
     jdk25_headless

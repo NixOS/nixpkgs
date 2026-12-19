@@ -37,7 +37,7 @@ maven.buildMavenPackage rec {
   };
 
   mvnJdk = jdk11;
-  mvnHash = "sha256-OigjEJm+HN3fl+QyIpj873QtfmRT4wWmr15v3isLrCY=";
+  mvnHash = "sha256-d6EOObdHZAbUKbH4NM+BfUQnR/4uCT3pOktz8PvuDv0=";
 
   nativeBuildInputs = [
     jdk11

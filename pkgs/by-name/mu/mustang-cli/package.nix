@@ -32,7 +32,7 @@ maven.buildMavenPackage (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
-  mvnHash = "sha256-CWG8KO9PxRyyIEpAwhQpCQk5pWa4+OLCzNhOVaGIkSA=";
+  mvnHash = "sha256-r+u4WB4VekqmJ990Iqk4E9n8kupWJ5psyN3ydxv/z/A=";
 
   nativeBuildInputs = [
     makeWrapper
