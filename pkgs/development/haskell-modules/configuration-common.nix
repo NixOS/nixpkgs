@@ -1702,10 +1702,11 @@ with haskellLib;
   # 2026-09-05: allow QuickCheck 2.16
   puresat = doJailbreak super.puresat;
 
-  # 2026-06-28: allow QuickCheck 2.16 (upstream currently bound to 2.18)
+  # 2026-06-28: allow QuickCheck 2.17 (upstream currently bound to 2.18)
   # https://github.com/haskell-servant/servant/pull/1875 # krank:ignore-line
   servant-auth-client = doJailbreak super.servant-auth-client;
   servant-auth-server = doJailbreak super.servant-auth-server;
+  servant-auth-swagger = doJailbreak super.servant-auth-swagger;
   servant-openapi3 = doJailbreak super.servant-openapi3;
 
   # 2026-12-18: allow QuickCheck 2.17
