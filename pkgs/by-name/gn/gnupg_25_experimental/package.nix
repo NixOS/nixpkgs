@@ -40,11 +40,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnupg";
-  version = "2.5.24";
+  version = "2.5.25";
 
   src = fetchurl {
     url = "mirror://gnupg/gnupg/gnupg-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-vxSdAaK5/MDkWJuK6Gl9PVxVfqSO2Vo/pV3TsRh+YDk=";
+    hash = "sha256-y5L53UgV0iBmgqDrk+neyITPm86tN0rmp8qR358lAJE=";
   };
 
   strictDeps = true;
@@ -95,8 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "freepg";
     repo = "gnupg";
     # using rev until source-2.5.24-freepg exists
-    rev = "6099406aeebbb1447a3232bf57a742debcbab3cb";
-    hash = "sha256-a1ABzDOtWImPZrtl4/XDDmshMT4dj4n9U46jlwTlJ5Q=";
+    rev = "dc69a0112eec57f285be27b18e93f29c941eeef1";
+    hash = "sha256-u/RHEK4gidCeVv+/U82kTMPeYTy18CixdVgaSkqDMI0=";
   };
 
   patches = [
