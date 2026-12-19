@@ -3581,6 +3581,8 @@ self: super: with self; {
 
   columnize = callPackage ../development/python-modules/columnize { };
 
+  comet-maths = callPackage ../development/python-modules/comet-maths { };
+
   comet-ml = callPackage ../development/python-modules/comet-ml { };
 
   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
@@ -12709,6 +12711,8 @@ self: super: with self; {
 
   objsize = callPackage ../development/python-modules/objsize { };
 
+  obsarray = callPackage ../development/python-modules/obsarray { };
+
   obsidian-callouts = callPackage ../development/python-modules/obsidian-callouts { };
 
   obsidian-media = callPackage ../development/python-modules/obsidian-media { };
@@ -14590,6 +14594,8 @@ self: super: with self; {
   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
 
   puppetparser = callPackage ../development/python-modules/puppetparser { };
+
+  punpy = callPackage ../development/python-modules/punpy { };
 
   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
 
