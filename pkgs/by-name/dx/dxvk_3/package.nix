@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkgsBuildHost,
+  hwdata,
   glslang,
   meson,
   ninja,
@@ -17,6 +18,7 @@
   sdl2Support ? (!stdenv.hostPlatform.isWindows),
   sdl3Support ? (!stdenv.hostPlatform.isWindows),
   glfwSupport ? (!stdenv.hostPlatform.isWindows),
+  enableDarwinCompat ? false,
 }:
 
 assert stdenv.hostPlatform.isWindows -> !glfwSupport && !sdl2Support && !sdl3Support;
@@ -40,15 +42,20 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dxvk";
-  version = "3.1.1";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "doitsujin";
     repo = "dxvk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a9BWTdL1ZSA0Rsf2+N/udDPgSEEEU4idWBzXu8C0pY4=";
+    hash = "sha256-isJjFQHymgW72N4SXBoRTDSI5Nj8Ih5dCJoYVLganoc=";
     fetchSubmodules = true; # Needed for the DirectX headers, libdisplay-info, and dxbc-spirv
   };
+
+  patches = lib.optionals enableDarwinCompat [
+    # Patch DXVK to work with KosmicKrisp even though it doesn’t support some required features.
+    ./patches/0001-darwin-dxvk-compat.patch
+  ];
 
   postPatch = ''
     substituteInPlace subprojects/libdisplay-info/tool/gen-search-table.py \
@@ -69,7 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  depsBuildBuild = [ pkg-config ];
+
   nativeBuildInputs = [
+    hwdata
     glslang
     meson
     ninja
@@ -91,15 +101,26 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p include/spirv/include include/vulkan/include
   '';
 
-  mesonFlags = lib.optionals (!hostPlatform.isWindows) [
-    (lib.mesonEnable "native_glfw" glfwSupport)
-    (lib.mesonEnable "native_sdl2" sdl2Support)
-    (lib.mesonEnable "native_sdl3" sdl3Support)
-  ];
+  mesonFlags =
+    lib.optionals (!hostPlatform.isWindows) [
+      (lib.mesonEnable "native_glfw" glfwSupport)
+      (lib.mesonEnable "native_sdl2" sdl2Support)
+      (lib.mesonEnable "native_sdl3" sdl3Support)
+    ]
+    # Build DXVK for ARM64X to support both native ARM64 and emulated x86_64 applications.
+    ++ lib.optionals (hostPlatform.isWindows && hostPlatform.isEC) [
+      (lib.mesonOption "c_args" "-marm64x")
+      (lib.mesonOption "cpp_args" "-marm64x")
+      (lib.mesonOption "c_link_args" "-marm64x")
+      (lib.mesonOption "cpp_link_args" "-marm64x")
+    ];
 
   mesonBuildType = "release";
 
   doCheck = true;
+
+  # Stripping breaks ARM64X binaries.
+  dontStrip = hostPlatform.isEC;
 
   passthru.updateScript = gitUpdater {
     rev-prefix = "v";
