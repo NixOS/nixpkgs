@@ -283,6 +283,7 @@ in
 
     system.activationScripts.stdio = ""; # obsolete
     system.activationScripts.var = ""; # obsolete
+    system.activationScripts.specialfs = ""; # obsolete
 
     systemd.tmpfiles.rules = [
       "D /var/empty 0555 root root -"
@@ -309,24 +310,6 @@ in
           if test -d /usr; then rmdir --ignore-fail-on-non-empty /usr; fi
         ''
     );
-
-    system.activationScripts.specialfs = ''
-      specialMount() {
-        local device="$1"
-        local mountPoint="$2"
-        local options="$3"
-        local fsType="$4"
-
-        if mountpoint -q "$mountPoint"; then
-          local options="remount,$options"
-        else
-          mkdir -p "$mountPoint"
-          chmod 0755 "$mountPoint"
-        fi
-        mount -t "$fsType" -o "$options" "$device" "$mountPoint"
-      }
-      source ${config.system.build.earlyMountScript}
-    '';
 
     systemd.user = lib.mkIf config.system.activatable {
       services.nixos-activation = {

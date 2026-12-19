@@ -5,6 +5,17 @@
   nodes.machine = {
     testing.initrdBackdoor = true;
     virtualisation.fileSystems."/".autoResize = true;
+    virtualisation.fileSystems."/dev/shm" = {
+      fsType = "tmpfs";
+      options = [
+        "nosuid"
+        "nodev"
+        "noexec"
+        "size=16m"
+      ];
+    };
+    boot.devSize = "32m";
+    boot.runSize = "64m";
   };
 
   testScript =
@@ -12,6 +23,9 @@
     # python
     ''
       import subprocess
+
+      def mount_options(mountpoint):
+          return machine.succeed(f"findmnt --noheadings --output OPTIONS --mountpoint {mountpoint}").strip().split(",")
 
       with subtest("testing initrd backdoor"):
           machine.wait_for_unit("initrd.target")
@@ -28,10 +42,12 @@
           machine.succeed("[ -e /sys/class ]") # /sys
           machine.succeed("[ -e /dev/null ]") # /dev
           machine.succeed("[ -e /proc/1 ]") # /proc
-          # stage-2-init mounted more special filesystems
-          machine.succeed("[ -e /dev/shm ]") # /dev/shm
           machine.succeed("[ -e /dev/pts/ptmx ]") # /dev/pts
-          machine.succeed("[ -e /run/keys ]") # /run/keys
+          t.assertIn("size=32768k", mount_options("/dev"))
+          t.assertIn("size=65536k", mount_options("/run"))
+          t.assertIn("size=16384k", mount_options("/dev/shm"))
+          t.assertIn("noexec", mount_options("/dev/shm"))
+          t.assertEqual("ramfs", machine.succeed("findmnt --noheadings --output FSTYPE --mountpoint /run/keys").strip())
           # /nixos-closure didn't leak into stage-2
           machine.succeed("[ ! -e /nixos-closure ]")
 
