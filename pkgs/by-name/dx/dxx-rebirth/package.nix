@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "dxx-rebirth";
-  version = "0.60.0-beta2-unstable-2026-11-15";
+  version = "0.60.0-beta2-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "dxx-rebirth";
     repo = "dxx-rebirth";
-    rev = "fda30d3aa27e36ce6d72465d8dcf78dd44b64c26";
-    hash = "sha256-v3IKVSTZmABmCxn1iUj0mwMEOj6djf15LDSuZ3Rcwqk=";
+    rev = "3155f19a3ef9af53128fddc84d61b81332bea77b";
+    hash = "sha256-BmJDWHwhbbemCfAIvAgxuNKUVqGC7wJ9aN0eSbIpu44=";
   };
 
   nativeBuildInputs = [
