@@ -7,16 +7,16 @@
 
 maven.buildMavenPackage (finalAttrs: {
   pname = "keycloak-restrict-client-auth";
-  version = "26.1.1";
+  version = "26.2.0";
 
   src = fetchFromGitHub {
     owner = "sventorben";
     repo = "keycloak-restrict-client-auth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QqTeR3h4I4G6yNZKgU8gsA9GZVyKRJAXx5Boydor2U8=";
+    hash = "sha256-cWGMIdv/oYjKAbDGLk7unccDTazIgcF02bBUW/qpu4k=";
   };
 
-  mvnHash = "sha256-YmNYCLthi3Lw2N6igF/5fAOWh6kc8lXuqPfisow/7x4=";
+  mvnHash = "sha256-MK7pJvvViopP2byvRhOxUu0k7X3r7FyfTOCugK6Jlns=";
 
   strictDeps = true;
   __structuredAttrs = true;
