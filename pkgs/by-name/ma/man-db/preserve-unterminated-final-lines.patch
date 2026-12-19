@@ -1,0 +1,124 @@
+From 81b381d0aff8fb3e033e4200ea52ac856d513351 Mon Sep 17 00:00:00 2001
+From: Shogo Takata <peshogo@gmail.com>
+Date: Wed, 9 Dec 2026 01:21:33 +0900
+Subject: [PATCH] Preserve unterminated final lines in the in-process reader
+
+When parsing the man page lines using the in-process reader, it was
+incorrectly ignoring the last line if it did not end with a newline.
+This makes it return the last line even without a newline.
+Also adds a small regression test.
+---
+ src/decompress.c         | 40 +++++++++++++++++++++-------------------
+ src/tests/Makefile.am    |  1 +
+ src/tests/man-no-newline | 13 +++++++++++++
+ 3 files changed, 35 insertions(+), 19 deletions(-)
+ create mode 100755 src/tests/man-no-newline
+
+diff --git a/src/decompress.c b/src/decompress.c
+index 8fd195d2..48e6877d 100644
+--- a/src/decompress.c
++++ b/src/decompress.c
+@@ -357,7 +357,8 @@ const char *decompress_readline (decompress *d)
+ 	if (d->tag == DECOMPRESS_PIPELINE)
+ 		return pipeline_readline (d->u.p);
+ 	else {
+-		const char *cur, *end;
++		const char *cur, *newline;
++		size_t remaining, line_len;
+ 		assert (d->tag == DECOMPRESS_INPROCESS);
+ 		/* This isn't on the hot path (only called for a few lines
+ 		 * at the start of the file), so we can afford to
+@@ -367,16 +368,16 @@ const char *decompress_readline (decompress *d)
+ 			free (d->u.inprocess.line_cache);
+ 			d->u.inprocess.line_cache = NULL;
+ 		}
+-		cur = d->u.inprocess.buf + d->u.inprocess.offset;
+-		end = memchr (cur, '\n',
+-		              d->u.inprocess.len - d->u.inprocess.offset);
+-		if (end) {
+-			d->u.inprocess.line_cache =
+-			        xstrndup (cur, end - cur + 1);
+-			d->u.inprocess.offset += end - cur + 1;
+-			return d->u.inprocess.line_cache;
+-		} else
++		remaining = d->u.inprocess.len - d->u.inprocess.offset;
++		if (remaining == 0)
+ 			return NULL;
++
++		cur = d->u.inprocess.buf + d->u.inprocess.offset;
++		newline = memchr (cur, '\n', remaining);
++		line_len = newline ? (size_t) (newline - cur) + 1 : remaining;
++		d->u.inprocess.line_cache = xstrndup (cur, line_len);
++		d->u.inprocess.offset += line_len;
++		return d->u.inprocess.line_cache;
+ 	}
+ }
+ 
+@@ -385,7 +386,8 @@ const char *decompress_peekline (decompress *d)
+ 	if (d->tag == DECOMPRESS_PIPELINE)
+ 		return pipeline_peekline (d->u.p);
+ 	else {
+-		const char *cur, *end;
++		const char *cur, *newline;
++		size_t remaining, line_len;
+ 		assert (d->tag == DECOMPRESS_INPROCESS);
+ 		/* This isn't on the hot path (only called for a few lines
+ 		 * at the start of the file), so we can afford to
+@@ -395,15 +397,15 @@ const char *decompress_peekline (decompress *d)
+ 			free (d->u.inprocess.line_cache);
+ 			d->u.inprocess.line_cache = NULL;
+ 		}
+-		cur = d->u.inprocess.buf + d->u.inprocess.offset;
+-		end = memchr (cur, '\n',
+-		              d->u.inprocess.len - d->u.inprocess.offset);
+-		if (end) {
+-			d->u.inprocess.line_cache =
+-			        xstrndup (cur, end - cur + 1);
+-			return d->u.inprocess.line_cache;
+-		} else
++		remaining = d->u.inprocess.len - d->u.inprocess.offset;
++		if (remaining == 0)
+ 			return NULL;
++
++		cur = d->u.inprocess.buf + d->u.inprocess.offset;
++		newline = memchr (cur, '\n', remaining);
++		line_len = newline ? (size_t) (newline - cur) + 1 : remaining;
++		d->u.inprocess.line_cache = xstrndup (cur, line_len);
++		return d->u.inprocess.line_cache;
+ 	}
+ }
+ 
+diff --git a/src/tests/Makefile.am b/src/tests/Makefile.am
+index 1459d18c..ffe62212 100644
+--- a/src/tests/Makefile.am
++++ b/src/tests/Makefile.am
+@@ -38,6 +38,7 @@ ALL_TESTS = \
+ 	man-language-specific-requests \
+ 	man-mandatory-manpath \
+ 	man-missing-locales \
++	man-no-newline \
+ 	man-override-dir \
+ 	man-recode-in-place \
+ 	man-recode-suffix \
+diff --git a/src/tests/man-no-newline b/src/tests/man-no-newline
+new file mode 100755
+index 00000000..779b7b11
+--- /dev/null
++++ b/src/tests/man-no-newline
+@@ -0,0 +1,13 @@
++#! /bin/sh
++
++: "${srcdir=.}"
++# shellcheck source-path=SCRIPTDIR
++. "$srcdir/testlib.sh"
++
++init
++mkdir -p "$tmpdir/man/man1"
++printf '%s' 'needle' | gzip -c >"$tmpdir/man/man1/test.1.gz"
++
++run ${MAN:-man} -M "$abstmpdir/man" -K -w needle >/dev/null
++report 'full-text search finds an unterminated final line' "$?"
++finish
+-- 
+GitLab
+
