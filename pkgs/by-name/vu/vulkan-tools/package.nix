@@ -129,6 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/KhronosGroup/Vulkan-Tools/releases/tag/${finalAttrs.src.tag}";
     platforms = lib.platforms.unix;
     license = lib.licenses.asl20;
-    maintainers = [ lib.maintainers.ralith ];
+    maintainers = with lib.maintainers; [
+      ralith
+      ilkecan
+    ];
   };
 })
