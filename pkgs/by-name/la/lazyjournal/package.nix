@@ -5,7 +5,7 @@
   nix-update-script,
 }:
 let
-  version = "0.8.8";
+  version = "0.8.9";
 in
 buildGoModule {
   pname = "lazyjournal";
@@ -15,10 +15,10 @@ buildGoModule {
     owner = "Lifailon";
     repo = "lazyjournal";
     tag = version;
-    hash = "sha256-WWBOfBV+pFnqn4Q/RxcuHbZS7KIiNo+Pz71fW54m1Dc=";
+    hash = "sha256-uK12KxHA6WRZ6sM9AXHr6aP5tDpPa8fCDCgg1zLgHEU=";
   };
 
-  vendorHash = "sha256-aZc8UVxOcQnHJbCooAVv5x97joTWrddBFX7zY4x+ilo=";
+  vendorHash = "sha256-Dkk59riycERsDhS/ubZeWWcF0eco3lsgBdPi2YKfr68=";
 
   ldflags = [
     "-s"
