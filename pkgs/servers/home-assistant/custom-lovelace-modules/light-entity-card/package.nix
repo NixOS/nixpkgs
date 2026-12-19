@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "light-entity-card";
-  version = "7.0.0";
+  version = "7.0.1";
 
   src = fetchFromGitHub {
     owner = "ljmerza";
     repo = "light-entity-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pyQLSxsOGBLvfwTksWuGimGzjFz4Kl+3HnIIseYO5Hs=";
+    hash = "sha256-rX5puoKi0FD6b8bi0F1SVuZvQCgNfBw0gzDlXwMtz88=";
   };
 
-  npmDepsHash = "sha256-pOlNe8coQcIN4rimglLj0tqDNzNyVbsGW2+oUMtql5I=";
+  npmDepsHash = "sha256-xpuqpjPcD7S8gjEB1KTEn12hHVGSgPSX8bAK200mE0s=";
 
   installPhase = ''
     runHook preInstall
