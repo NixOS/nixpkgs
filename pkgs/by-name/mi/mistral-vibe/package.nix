@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mistral-vibe";
-  version = "3.2.3";
+  version = "3.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mistralai";
     repo = "mistral-vibe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IMzugOeCKewAuCEwj8uM+N5l5L5StLd/LrwcdOkU4HI=";
+    hash = "sha256-rraFrAqBwbtKldgseTV3F/VSdCgjoGI8NeGIPeqNYhU=";
   };
 
   patches = [
@@ -51,7 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-    hash = "sha256-pE6+SVwQRCcanW3gmPYaHtx/CVXggglNuAIE+ZlPTwc=";
+    hash = "sha256-4IjDxmUgBApVgNxYFnYmlKGPWcBqYkn60rkzIH+NWi0=";
   };
 
   nativeBuildInputs = [
@@ -83,9 +83,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "opentelemetry-exporter-otlp-common"
     # Not packaged in nixpkgs, and not imported by vibe
     "mistralai-otel-observability"
-    # Not packaged in nixpkgs. Provides the `mistralai.vibe.harness` target runtime,
-    # which vibe itself does not import (only tests/app_server/test_session_api_rename.py)
-    "mistralai-vibe-harness"
   ];
   dependencies =
     with python3Packages;
@@ -133,6 +130,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       mcp-types
       miniaudio
       mistralai
+      mistralai-vibe-harness
       more-itertools
       opentelemetry-api
       opentelemetry-exporter-http-transport
@@ -228,6 +226,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
     # Both Sentry's asyncio integration and the ACP handler capture the same exception.
     "test_acp_session_counts_a_failed_request"
+
+    # Python 3.14's Path.resolve() no longer raises on symlink loops
+    "test_file_effect_inside_a_symlink_loop_has_no_location"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # The killed shell's stdout does not close in time (TimeoutError)
@@ -256,6 +257,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/e2e/test_cli_tui_onboarding.py"
     "tests/e2e/test_cli_tui_session_exit.py"
     "tests/e2e/test_cli_tui_streaming.py"
+    "tests/e2e/test_cli_tui_target_bash_interrupt.py"
     "tests/e2e/test_cli_tui_tool_approval.py"
 
     # ACP tests require network access
