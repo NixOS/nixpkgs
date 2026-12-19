@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "sqltrie";
-  version = "0.11.3";
+  version = "0.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "treeverse";
     repo = "sqltrie";
     tag = version;
-    hash = "sha256-sBu82SDOBqlQLONYgQ4eCw6MVFsLIs5/LfevP4cUDTo=";
+    hash = "sha256-9o/aBlCaOIJOqtRQp0j4CkYT3iTbnUPYxl5xvohG/jk=";
   };
 
   nativeBuildInputs = [ setuptools-scm ];
