@@ -14,18 +14,18 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pyrefly";
-  version = "1.4.1";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
-    owner = "meta";
+    owner = "pyrefly-org";
     repo = "pyrefly";
     tag = finalAttrs.version;
-    hash = "sha256-hzHMT9xZnBT8tYt7JeJd4dglCKmOc/2sfJmPHI2o4uU=";
+    hash = "sha256-yxksNDdZKot/XlCpV6MQ5eOT2EXO+BzrX8QskSgw3+4=";
   };
 
   buildAndTestSubdir = "pyrefly";
 
-  cargoHash = "sha256-PQ4O4gBDXouiKaBgH7RFrWSdM9gcBFBGJxcSA+n/BwI=";
+  cargoHash = "sha256-YWDvDmceGRMQdjOGOtFoc/PAsRCWxXzVmdxn7/bVfAY=";
 
   nativeBuildInputs = [
     pkg-config
@@ -55,6 +55,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=test::lsp::lsp_interaction::file_watcher::test_incremental_pattern_addition"
   ];
 
+  checkType = "debug";
+
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd pyrefly \
       --bash <($out/bin/pyrefly completion --shell bash) \
@@ -70,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Fast type checker and IDE for Python";
-    homepage = "https://github.com/meta/pyrefly";
+    homepage = "https://github.com/pyrefly-org/pyrefly";
     license = lib.licenses.mit;
     mainProgram = "pyrefly";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
