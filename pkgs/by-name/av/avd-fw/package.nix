@@ -10,7 +10,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "avd-fw";
-  version = "0.2";
+  version = "0.2.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "AsahiLinux";
     repo = "avd-fw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ib8vn/PbBNv3BWPuWmRZ+dXEcPuJ21Wl+cynf0WPySc=";
+    hash = "sha256-bd+v0IrOI0QT88G1M+8ySfidihRpyF62CeLfiirCYKg=";
   };
 
   nativeBuildInputs = [

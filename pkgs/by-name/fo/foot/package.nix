@@ -27,7 +27,7 @@
 }:
 
 let
-  version = "1.28.0";
+  version = "1.29.0";
 
   # build stimuli file for PGO build and the script to generate it
   # independently of the foot's build, so we can cache the result
@@ -103,7 +103,7 @@ stdenv.mkDerivation {
     owner = "dnkl";
     repo = "foot";
     tag = version;
-    hash = "sha256-CZlbQut5jM8/dWuLlJPDaLBykV7K5l/caB3DLQ94mG8=";
+    hash = "sha256-tMZU7IYbjIyi/MJ1ClDyktaCEcwK+QHoW2meGTzakq0=";
   };
 
   separateDebugInfo = true;
