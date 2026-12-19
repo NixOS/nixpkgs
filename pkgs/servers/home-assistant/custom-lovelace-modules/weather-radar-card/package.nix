@@ -7,13 +7,13 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "weather-radar-card";
-  version = "4.0.0";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "jpettitt";
     repo = "weather-radar-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bt757cl8S3rPQbZbcCj2Icxm+ojtlCeaj3xBX/j4xi8=";
+    hash = "sha256-WLyJxhllJ/Wbe6LDOkQsq+xPR2rLrKyp82QZgbicYhE=";
   };
 
   postPatch = ''
@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsFetcherVersion = 2;
   npmFlags = [ "--legacy-peer-deps" ];
-  npmDepsHash = "sha256-pTs3PrXipuoJWAhCFx8I/diprSkl3o0wwbQmNIkuaSE=";
+  npmDepsHash = "sha256-3ic2FFq58f6T0FhNHFWB+sbdqx5+1MzbZ7EGxM6Vmms=";
 
   installPhase = ''
     runHook preInstall
