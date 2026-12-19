@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vals";
-  version = "0.52.0";
+  version = "0.53.0";
 
   src = fetchFromGitHub {
     rev = "v${finalAttrs.version}";
     owner = "helmfile";
     repo = "vals";
-    sha256 = "sha256-oFo6i7SH51dJP5pWIzSK3kqzk2S4MSUIvPVDUoq+pZU=";
+    sha256 = "sha256-U4vjKi5By7KSHIdbcinFfaaGbrujzfBOwG7BDWkNGTg=";
   };
 
-  vendorHash = "sha256-ZHLBxNVRS0Bw/deVXf6E5p11uLN83hprk6ysETKffhc=";
+  vendorHash = "sha256-gVwMLTfFurrNf6LHzujcfYQLdanbcniKwezDXn5u4eo=";
 
   proxyVendor = true;
 
