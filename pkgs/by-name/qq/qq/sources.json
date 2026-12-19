@@ -1,23 +1,23 @@
 {
   "aarch64-darwin": {
-    "version": "7.0.3-2026-11-03",
+    "version": "7.0.6-2026-12-16",
     "src": {
-      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a8ffd03b/QQ_7.0.3_261103_01.dmg",
-      "hash": "sha256-Lx2a4dHwK/fhsKYjOYF9TwFvSlncK9PAqiigz0yja7E="
+      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/0c113845/QQ_7.0.6_261216_01.dmg",
+      "hash": "sha256-EJYVCwn8v7iGasQf2Rj7QPgCPrIB2JgodhL9eMowoTg="
     }
   },
   "aarch64-linux": {
-    "version": "3.2.35-2026-11-03",
+    "version": "3.2.36-2026-12-16",
     "src": {
-      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_arm64_01.deb",
-      "hash": "sha256-X5PqYjR913LHvkEVQTyV0qYNGJ892BvBlINL1Nc0PPI="
+      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_arm64_01.deb",
+      "hash": "sha256-1SOwClL7jMgc9AcAlD+lHdV7klwiEP2oDeXr36Nk0Wc="
     }
   },
   "x86_64-linux": {
-    "version": "3.2.35-2026-11-03",
+    "version": "3.2.36-2026-12-16",
     "src": {
-      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_amd64_01.deb",
-      "hash": "sha256-feA4YjJ6u9FtonEwQTaYyVF3grJxlK/Fk7w6v5tV+aw="
+      "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_amd64_01.deb",
+      "hash": "sha256-aNp9YaB5j3nmV4j7jAdJfhgAlUw7cRDlEKV20hMS9Iw="
     }
   }
 }
