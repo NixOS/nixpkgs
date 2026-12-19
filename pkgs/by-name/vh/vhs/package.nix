@@ -48,6 +48,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/vhs completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Tool for generating terminal GIFs with code";
     mainProgram = "vhs";
