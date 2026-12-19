@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nagios";
-  version = "4.5.14";
+  version = "4.5.15";
 
   src = fetchFromGitHub {
     owner = "NagiosEnterprises";
     repo = "nagioscore";
     tag = "nagios-${finalAttrs.version}";
-    hash = "sha256-hU+Q/GiT99WXL2r+7KRhypAp/Rvo2/ydEVtX6GlY7vU=";
+    hash = "sha256-+qbLb539fbeBnTsEXtKtnEkPMd/trq+WO/JaaFxu/qA=";
   };
 
   patches = [ ./nagios.patch ];
