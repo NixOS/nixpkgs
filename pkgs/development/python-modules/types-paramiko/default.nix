@@ -7,13 +7,13 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "types-paramiko";
-  version = "5.1.0.20261030";
+  version = "5.1.0.20261125";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_paramiko";
     inherit (finalAttrs) version;
-    hash = "sha256-+7LnuNkBU31Q6Fq134qxmuxMeLXw7G//E0iNcMis9E8=";
+    hash = "sha256-FO+EJoRGGR3LrhMDifyKHNAPoT7BwoTnpNFs5/GOfsg=";
   };
 
   build-system = [ setuptools ];
