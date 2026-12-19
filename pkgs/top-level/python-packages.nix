@@ -7027,6 +7027,8 @@ self: super: with self; {
 
   ghdiff = callPackage ../development/python-modules/ghdiff { };
 
+  gherkin-official = callPackage ../development/python-modules/gherkin-official { };
+
   ghmap = callPackage ../development/python-modules/ghmap { };
 
   ghome-foyer-api = callPackage ../development/python-modules/ghome-foyer-api { };
@@ -10078,7 +10080,7 @@ self: super: with self; {
   };
 
   libxc = callPackage ../by-name/li/libxc/python.nix {
-    libxc = pkgs.libxc_7;
+    libxc = pkgs.libxc;
   };
 
   libxml2 =

@@ -45,6 +45,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=platform::linux::tests::test_xfrm_check"
   ];
 
+  postInstall = ''
+    install -Dm644 package/snx-rs-gui.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/snx-rs-gui.desktop \
+      --replace-fail "/usr/bin/snx-rs-gui" "snx-rs-gui"
+  '';
+
   nativeInstallCheckInputs = [
     versionCheckHook
   ];

@@ -1,7 +1,7 @@
 import ./generic.nix {
-  hash = "sha256-00qJ5OFGET00/8jTz2a+8lnQsvvFPxn0YBidAgP9mEI=";
-  version = "7.7.0";
-  vendorHash = "sha256-dPzySn5BTeGXpWnoM8wS4DcOQM+LE51aUi4eoZoWWkc=";
+  hash = "sha256-f/b8AGR2wfrWcRaNA+RGnDttv6en/DWU8tfRoXnBM/E=";
+  version = "7.8.0";
+  vendorHash = "sha256-ve3wnroS8Q7b1I9GFfyYfswFIPTvlc1jhyabgU7VXpo=";
   nixUpdateExtraArgs = [
     "--override-filename=pkgs/by-name/in/incus/package.nix"
   ];

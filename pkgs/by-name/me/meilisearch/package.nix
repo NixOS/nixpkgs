@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "meilisearch";
-  version = "1.60.1";
+  version = "1.60.2";
 
   __structuredAttrs = true;
 
@@ -39,12 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       )
     '';
 
-    hash = "sha256-x86TZbyLVEuXJD4IbT5vOHToeXiWz2Rk5slwBpawrG8=";
+    hash = "sha256-L87KBeHIuEfISgZuZvsb6nVg6NQdib12b8vQpVn3U+I=";
   };
 
   cargoBuildFlags = [ "--package=meilisearch" ];
 
-  cargoHash = "sha256-gIpi7JAo+gvbvPvbF/w34UDi1MP8NXhxSk+WwvWv1pE=";
+  cargoHash = "sha256-iHWUhjV/0GYNQEyX6Jtr5ekKYrEYgVdz36dPSqxmDuY=";
 
   # Default features include mini dashboard which downloads something from the internet.
   buildNoDefaultFeatures = true;
@@ -85,6 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       happysalada
       bbenno
+      debtquity
     ];
     platforms = [
       "aarch64-linux"

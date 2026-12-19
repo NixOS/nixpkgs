@@ -9,14 +9,19 @@ let
   cfg = config.programs.dux-calendar;
 in
 {
+  imports = [
+    (lib.mkRemovedOptionModule [
+      "programs"
+      "dux-calendar"
+      "quickshell"
+      "package"
+    ] "Dux Calendar now uses dux-qt-runtime, which is included with the package.")
+  ];
+
   options.programs.dux-calendar = {
     enable = lib.mkEnableOption "Dux Calendar, a standalone calendar application";
 
     package = lib.mkPackageOption pkgs "dux-calendar" { };
-
-    quickshell.package = lib.mkPackageOption pkgs "quickshell" {
-      extraDescription = "The Quickshell package used to run the calendar interface.";
-    };
 
     systemd = {
       enable = lib.mkEnableOption "starting Dux Calendar with the graphical session";
@@ -37,16 +42,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [
-      cfg.package
-      cfg.quickshell.package
-    ];
+    environment.systemPackages = [ cfg.package ];
 
     systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
     systemd.user.services.dcal = lib.mkIf cfg.systemd.enable {
       wantedBy = [ cfg.systemd.target ];
       restartIfChanged = cfg.systemd.restartIfChanged;
-      path = [ cfg.quickshell.package ];
     };
   };
 

@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "editorconfig-checker";
-  version = "4.0.2";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "editorconfig-checker";
     repo = "editorconfig-checker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-clahBJTjfUIMn4D6OxZDXtQ+nnjuExQsuxI/lp0AYrs=";
+    hash = "sha256-TdTM/j13RAg8sLSppFWPMpzcwTvRQGdYjXLLl/JX2Vk=";
   };
 
-  vendorHash = "sha256-DufIXNRFuQ+qymKeAaPNB4j8CS6M1FU3p8V9sPOWmCI=";
+  vendorHash = "sha256-yMe+2Vg3YsKCib6EDC4gscgQn/gKROgsL6Su4j44YP4=";
 
   # Tests run on source and don't expect vendor dir.
   doCheck = false;

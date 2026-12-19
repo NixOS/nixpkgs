@@ -59,14 +59,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "paperless-ngx";
-  version = "3.6.1";
+  version = "3.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paperless-ngx";
     repo = "paperless-ngx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2mSAyslUvXKHHLRF077abemIE6pY+fQZTM87y9ZlHAE=";
+    hash = "sha256-+buKT+L0P7Zdap/yIa6tw3KQKl7FuvnHdnhODlq5uRc=";
   };
 
   postPatch = ''

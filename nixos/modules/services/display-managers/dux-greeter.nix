@@ -19,7 +19,6 @@ let
     ;
 
   cfg = config.services.displayManager.dux-greeter;
-  cfgShell = config.programs.dux-shell;
   cfgAutoLogin = config.services.displayManager.autoLogin;
   sessionData = config.services.displayManager.sessionData;
 
@@ -42,7 +41,6 @@ let
   greeterScript = pkgs.writeShellScriptBin "dms-greeter-start" ''
     export PATH=$PATH:${
       makeBinPath [
-        cfg.quickshell.package
         compositorPkg
         pkgs.glib # provides gdbus, used by the fprintd hardware probe and portal reads
       ]
@@ -115,6 +113,13 @@ let
 in
 {
   imports = [
+    (lib.mkRemovedOptionModule [
+      "services"
+      "displayManager"
+      "dux-greeter"
+      "quickshell"
+      "package"
+    ] "Dux Greeter now uses dux-qt-runtime, which is included with the package.")
     (lib.mkRenamedOptionModule
       [ "services" "displayManager" "dms-greeter" ]
       [ "services" "displayManager" "dux-greeter" ]
@@ -220,24 +225,6 @@ in
         If your configuration files are in non-standard locations, use the
         {option}`configFiles` option instead.
       '';
-    };
-
-    quickshell = {
-      package = mkOption {
-        type = types.package;
-        default = if cfgShell.enable then cfgShell.quickshell.package else pkgs.quickshell;
-        defaultText = literalExpression ''
-          if config.programs.dux-shell.enable
-          then config.programs.dux-shell.quickshell.package
-          else pkgs.quickshell;
-        '';
-        description = ''
-          The Quickshell package to use for the greeter.
-
-          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
-          otherwise defaults to `pkgs.quickshell`.
-        '';
-      };
     };
 
     logs = {

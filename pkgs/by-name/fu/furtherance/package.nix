@@ -50,6 +50,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=tests::timer_tests::timer_tests::test_split_task_input_basic"
   ];
 
+  postInstall = ''
+    install -Dm644 assets/linux/io.unobserved.furtherance.desktop -t $out/share/applications
+    install -Dm644 assets/icon/io.unobserved.furtherance.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     patchelf $out/bin/${finalAttrs.meta.mainProgram} \
       --add-rpath ${
