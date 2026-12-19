@@ -9034,20 +9034,6 @@ with pkgs;
 
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
 
-  inherit
-    (callPackages ../applications/misc/redshift {
-      inherit (python3Packages)
-        python
-        pygobject3
-        pyxdg
-        wrapPython
-        ;
-      geoclue = geoclue2;
-    })
-    redshift
-    gammastep
-    ;
-
   ### SCIENCE/CHEMISTY
 
   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
