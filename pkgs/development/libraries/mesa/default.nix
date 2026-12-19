@@ -227,6 +227,10 @@ stdenv.mkDerivation (finalAttrs: {
     # This option is ignored when RadeonSI/RADV are not being built.
     (lib.mesonBool "amdgpu-virtio" true)
 
+    (lib.mesonBool "intel-virtio-experimental" true)
+
+    (lib.mesonBool "panfrost-virtio" true)
+
     # Required for OpenCL
     (lib.mesonOption "clang-libdir" "${lib.getLib llvmPackages.clang-unwrapped}/lib")
 
