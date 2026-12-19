@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tuptime";
-  version = "5.2.6";
+  version = "5.2.7";
 
   src = fetchFromGitHub {
     owner = "rfmoz";
     repo = "tuptime";
     rev = finalAttrs.version;
-    sha256 = "sha256-ESdhp65OclwhbqXjC5bA+qTx22H5haINZPg7G1PXnaI=";
+    sha256 = "sha256-sXBqVR6DHdmu3i8EpEDnKPBMAZyrcxvDZjNpE0MHKDk=";
   };
 
   nativeBuildInputs = [
