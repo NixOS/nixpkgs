@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tinyalsa";
-  version = "2.0.0-unstable-2026-10-23";
+  version = "2.0.0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "tinyalsa";
     repo = "tinyalsa";
-    rev = "a7cd26a17fe2add2ff38d2f281ed0b919187a068";
-    hash = "sha256-B2u9xjH3oHb5zrQyyKVUK86hx1Voq+AxdVP4n9ZYerg=";
+    rev = "0310596b6a50ac413fb8bfaa66385c4f01e8debb";
+    hash = "sha256-KZ8DbSEWZsEldGK/nl46/f1AdRanIWwp9pmhPdtV++E=";
   };
 
   separateDebugInfo = true;
