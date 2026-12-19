@@ -9,7 +9,6 @@
   gnused,
   writeShellScript,
   jdk,
-  wheel,
   casatools,
   casaconfig,
   matplotlib,
@@ -21,12 +20,12 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "casatasks";
-  version = "6.7.5.18";
+  version = "6.7.6.14";
 
   src = fetchgit {
     url = "https://open-bitbucket.nrao.edu/scm/casa/casa6.git";
     rev = "refs/tags/${finalAttrs.version}";
-    hash = "sha256-75oIlaNAyu70KWSjz38LoYAvV7RJgzH/X9uBnGpriF4=";
+    hash = "sha256-ZMcowd7EqP5CO6JNbvbOZ3X9boPKKMUwRL2RBCHTo34=";
     fetchSubmodules = false;
   };
 
@@ -36,7 +35,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [
     jdk
-    wheel
     setuptools
     pipInstallHook
   ];
@@ -101,6 +99,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://casa.nrao.edu/";
     license = lib.licenses.lgpl2Only;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
   };
 })
