@@ -6,7 +6,6 @@
   libiconv,
   dirty-equals,
   pytestCheckHook,
-  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -21,11 +20,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-FhDiGOVgEQ/Y9emj1xWVHIHC5Ueqkh9FcQD/Pv89z/M=";
   };
 
-  postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-cFrFzwEqqfPgc2VTq11cuxY3pXUo3Lnwkd7aINY7q+w=";
+  };
 
   buildAndTestSubdir = "crates/jiter-python";
 
@@ -41,8 +39,6 @@ buildPythonPackage (finalAttrs: {
     dirty-equals
     pytestCheckHook
   ];
-
-  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "Fast iterable JSON parser";
