@@ -284,6 +284,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   ''
   + lib.optionalString (!finalAttrs.purgeNixReferences) ''
+    rm -f src/runtime/embedcore-sbcl src/runtime/wrappedcore.o
     cp -r src $out/lib/sbcl
     cp -r contrib $out/lib/sbcl
     cat >$out/lib/sbcl/sbclrc <<EOF
