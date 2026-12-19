@@ -9,16 +9,16 @@
 
 buildGoModule rec {
   pname = "ipmi_exporter";
-  version = "1.10.1";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     owner = "prometheus-community";
     repo = "ipmi_exporter";
     rev = "v${version}";
-    hash = "sha256-U4vkOKxHKJyfsngn2JqZncq71BohBnGM7Z1hA79YhKA=";
+    hash = "sha256-FgPXUUh92oT2UAE3XaQSvo76AptjzPgZsBcazhJ1hJE=";
   };
 
-  vendorHash = "sha256-8ebarbsaHiufPEghgOlaRMouGdI1c1Yo8pjqG2bPdK8=";
+  vendorHash = "sha256-ymKXIgY9eyuT4sh88C7ItOg9x0LBQ3/soYsuux6kSPU=";
 
   nativeBuildInputs = [ makeWrapper ];
 
