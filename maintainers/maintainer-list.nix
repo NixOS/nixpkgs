@@ -12334,6 +12334,11 @@
     github = "icewind1991";
     githubId = 1283854;
   };
+  iceyio = {
+    name = "Icey";
+    github = "iceyio";
+    githubId = 136171343;
+  };
   icy-thought = {
     name = "Icy-Thought";
     email = "gilganyx@pm.me";
