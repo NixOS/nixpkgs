@@ -19,7 +19,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "vectorize-io";
+    owner = "hindsightai";
     repo = "hindsight";
     tag = "v${finalAttrs.version}";
     hash = "sha256-a02cE7GOXHuu57XBRFl9Oq5KIW0+/9dm8wo9EmY3pVw=";
@@ -128,7 +128,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       OpenAI-compatible endpoint) rather than bundling local ML models.
     '';
     homepage = "https://hindsight.vectorize.io/";
-    changelog = "https://github.com/vectorize-io/hindsight/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/hindsightai/hindsight/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ brudel ];
     mainProgram = "hindsight-api";
