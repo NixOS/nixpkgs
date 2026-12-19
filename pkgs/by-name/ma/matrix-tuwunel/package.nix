@@ -46,8 +46,8 @@ let
             # The commit on the rocksdb fork, tuwunel-changes branch referenced by the upstream
             # tuwunel flake.lock:
             # https://github.com/matrix-construct/tuwunel/blob/main/flake.lock#L557C17-L557C57
-            rev = "d8a89161c6a53e79d61694289d2b78be36e6ca12";
-            hash = "sha256-rNSA2RalASKbbXNQi86eEmIUC8W5YELKUOy0vhEn6Rc=";
+            rev = "f7f884feff406a7258f061a65572153bcdb8b76d";
+            hash = "sha256-Dvla5QdmGdt0GoBrd8GpquH+qANjrNPZAd7ouSQT71k=";
           };
           version = "tuwunel-changes";
           patches = [ ];
@@ -91,13 +91,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-tuwunel";
-  version = "2.1.0";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "matrix-construct";
     repo = "tuwunel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2qhzCXy6b6vc4Tz9GFszX1rxObZ3j7KsSKjY1TNLOvU=";
+    hash = "sha256-Vfb5lGp+AHYOnHyZHemxAmAM8oY0Qv3WkWcZ+uNRlKg=";
   };
 
   # Integration tests require networking. Only run the unit tests.
@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bins"
   ];
 
-  cargoHash = "sha256-IaODAYhUSXbp6zMxc2oDtCXvkF6t4Uo20DR/kFuHjQM=";
+  cargoHash = "sha256-7/T2D6PCXLXT38n1gdfGa8RCoq4s6qy4fYuo4XwRh1c=";
 
   nativeBuildInputs = [
     pkg-config
@@ -117,8 +117,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # reduce closure size by not storing a reference to rustc-unwrapped
     # alternative to https://github.com/NixOS/nixpkgs/pull/462394
     ./dont-record-compilation-flags.patch
-    # currently required for compilation with the NixOS rust toolchain
-    ./recursion-limit.patch
   ];
 
   buildInputs = [
