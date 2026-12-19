@@ -9,12 +9,14 @@ fixupOutputHooks+=(_patchPpdFileCommands4fixupOutputHooks)
 # directories in order to replace calls to those executables.
 
 _patchPpdFileCommands4fixupOutputHooks () {
-    [[ -n $ppdFileCommands ]]  ||  return 0
+    local -a ppdFileCommandsArray=()
+    concatTo ppdFileCommandsArray ppdFileCommands
+    (( ${#ppdFileCommandsArray[@]} ))  ||  return 0
     if [[ -d $prefix/share/cups/model ]]; then
-        patchPpdFileCommands "$prefix/share/cups/model" $ppdFileCommands
+        patchPpdFileCommands "$prefix/share/cups/model" "${ppdFileCommandsArray[@]}"
     fi
     if [[ -d $prefix/share/ppd ]]; then
-        patchPpdFileCommands "$prefix/share/ppd" $ppdFileCommands
+        patchPpdFileCommands "$prefix/share/ppd" "${ppdFileCommandsArray[@]}"
     fi
 }
 
