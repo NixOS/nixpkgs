@@ -1,0 +1,73 @@
+From 31fa5972543795beb28bdb41217a29a84b836e3a Mon Sep 17 00:00:00 2001
+From: Marius DAVID <git@mariusdavid.fr>
+Date: Wed, 18 Nov 2026 22:21:11 +0100
+Subject: [PATCH] fixes for pillow 13.0.0
+
+---
+ skytemple/module/dungeon_graphics/widget/dungeon_bg.py | 2 +-
+ skytemple/module/dungeon_graphics/widget/tileset.py    | 2 +-
+ skytemple/module/map_bg/widget/bg.py                   | 2 +-
+ skytemple/module/tiled_img/widget/chunk_editor.py      | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/skytemple/module/dungeon_graphics/widget/dungeon_bg.py b/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
+index 27d3f75c3..a8f1d7a70 100644
+--- a/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
++++ b/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
+@@ -390,7 +390,7 @@ def _init_chunk_imgs(self):
+                     pal_for_frame = itertools.chain.from_iterable(
+                         self.dpla.apply_palette_animations(self.dpl.palettes, pal_ani)
+                     )
+-                    chunk_image.putpalette(pal_for_frame)
++                    chunk_image.putpalette(list(pal_for_frame))
+                 ani_frames.append(pil_to_cairo_surface(chunk_image.convert("RGBA")))
+         # TODO: No DPLA animations at different speeds supported at the moment
+         ani_pal11 = 9999
+diff --git a/skytemple/module/dungeon_graphics/widget/tileset.py b/skytemple/module/dungeon_graphics/widget/tileset.py
+index c8e3230b9..249ebb724 100644
+--- a/skytemple/module/dungeon_graphics/widget/tileset.py
++++ b/skytemple/module/dungeon_graphics/widget/tileset.py
+@@ -510,7 +510,7 @@ def _init_chunk_imgs(self):
+                     pal_for_frame = itertools.chain.from_iterable(
+                         self.dpla.apply_palette_animations(self.dpl.palettes, pal_ani)
+                     )
+-                    chunk_image.putpalette(pal_for_frame)
++                    chunk_image.putpalette(list(pal_for_frame))
+                 ani_frames.append(pil_to_cairo_surface(chunk_image.convert("RGBA")))
+         # TODO: No DPLA animations at different speeds supported at the moment
+         ani_pal11 = 9999
+diff --git a/skytemple/module/map_bg/widget/bg.py b/skytemple/module/map_bg/widget/bg.py
+index 021176580..69cd0458a 100644
+--- a/skytemple/module/map_bg/widget/bg.py
++++ b/skytemple/module/map_bg/widget/bg.py
+@@ -702,7 +702,7 @@ def _init_chunk_imgs(self):
+                         # Switch out the palette with that from the palette animation
+                         if has_pal_ani:
+                             pal_for_frame = itertools.chain.from_iterable(self.bpl.apply_palette_animations(pal_ani))
+-                            img.putpalette(pal_for_frame)
++                            img.putpalette(list(pal_for_frame))
+                         # Remove alpha first
+                         img_mask = img.copy()
+                         img_mask.putpalette(MASK_PAL)
+diff --git a/skytemple/module/tiled_img/widget/chunk_editor.py b/skytemple/module/tiled_img/widget/chunk_editor.py
+index 40e7df6bc..d3fb87912 100644
+--- a/skytemple/module/tiled_img/widget/chunk_editor.py
++++ b/skytemple/module/tiled_img/widget/chunk_editor.py
+@@ -126,7 +126,7 @@ def __init__(
+                     # Switch out the palette with that from the palette animation
+                     if has_pal_ani:
+                         pal_for_frame = itertools.chain.from_iterable(self.palettes.apply_palette_animations(pal_ani))
+-                        all_bpc_tiles_for_current_pal.putpalette(pal_for_frame)
++                        all_bpc_tiles_for_current_pal.putpalette(list(pal_for_frame))
+                     pal_ani_tile.append(
+                         [
+                             pil_to_cairo_surface(
+@@ -162,7 +162,7 @@ def __init__(
+                                         pal_for_frame = itertools.chain.from_iterable(
+                                             self.palettes.apply_palette_animations(pal_ani)
+                                         )
+-                                        all_bpc_tiles_for_current_pal.putpalette(pal_for_frame)
++                                        all_bpc_tiles_for_current_pal.putpalette(list(pal_for_frame))
+                                     bpa_ani_tile.append(
+                                         pil_to_cairo_surface(
+                                             frame.crop(
