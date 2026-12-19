@@ -10,13 +10,15 @@
 
 buildPythonPackage rec {
   pname = "cloudsmith-api";
-  version = "2.0.31";
+  version = "2.0.43";
   format = "wheel";
 
   src = fetchPypi {
     pname = "cloudsmith_api";
     inherit format version;
-    hash = "sha256-9ti9KInltYsGqB8pgJEbrliWMRYf0rRSTK40beDXLU4=";
+    python = "py3";
+    dist = "py3";
+    hash = "sha256-DGMJ3mfVvtMEzsOAr00/yDAp3uMSVksC1e96RIVBOtA=";
   };
 
   propagatedBuildInputs = [
