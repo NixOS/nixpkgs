@@ -54,6 +54,46 @@ let
         mkKeyValueDefault { } sep k v;
   };
   generatedConfigFile = pkgs.writeText "qBittorrent.conf" (gendeepINI cfg.serverConfig);
+  sourceConfigFile = if cfg.configFile != null then cfg.configFile else generatedConfigFile;
+
+  pbkdf2Script = pkgs.writers.writePython3 "qbittorrent-pbkdf2" { } ''
+    import base64
+    import configparser
+    import hashlib
+    import os
+    import sys
+
+    password_file = sys.argv[1]
+    config_file = sys.argv[2]
+
+    with open(password_file) as f:
+        password = f.read().rstrip('\n')
+
+    if not password:
+        print("Error: password file is empty", file=sys.stderr)
+        sys.exit(1)
+
+    salt = os.urandom(16)
+    dk = hashlib.pbkdf2_hmac(
+        'sha512', password.encode('utf-8'), salt, 100000, dklen=64
+    )
+    salt_b64 = base64.b64encode(salt).decode()
+    dk_b64 = base64.b64encode(dk).decode()
+    pbkdf2 = f"@ByteArray({salt_b64}:{dk_b64})"
+
+    config = configparser.RawConfigParser()
+    config.optionxform = str
+    config.read(config_file)
+
+    if not config.has_section('Preferences'):
+        config.add_section('Preferences')
+    config.set('Preferences', 'WebUI\\Password_PBKDF2', pbkdf2)
+
+    with open(config_file, 'w') as f:
+        config.write(f, space_around_delimiters=False)
+  '';
+
+  configPath = "${cfg.profileDir}/qBittorrent/config/qBittorrent.conf";
 in
 {
   options.services.qbittorrent = {
@@ -145,6 +185,22 @@ in
       '';
     };
 
+    webuiPasswordFile = mkOption {
+      type = nullOr path;
+      default = null;
+      description = ''
+        Path to a file containing the plaintext WebUI password.
+        The password is hashed using PBKDF2-HMAC-SHA512 and injected
+        into the config at service startup.
+
+        Enabling this option replaces the configuration file at every service
+        startup, even when {option}`services.qbittorrent.serverConfig` is empty.
+        Configure persistent settings with
+        {option}`services.qbittorrent.serverConfig` or {option}`services.qbittorrent.configFile`,
+        as changes made through the WebUI will be lost when the service restarts.
+      '';
+    };
+
     extraArgs = mkOption {
       type = listOf str;
       default = [ ];
@@ -188,17 +244,23 @@ in
         wantedBy = [ "multi-user.target" ];
         restartTriggers = optionals (cfg.serverConfig != { }) [ generatedConfigFile ];
 
+        # qBittorrent expects a writable config file, so copy the source
+        # config into the profile before startup and optionally inject the
+        # hashed WebUI password.
+        preStart =
+          mkIf (cfg.serverConfig != { } || cfg.configFile != null || cfg.webuiPasswordFile != null)
+            ''
+              ${pkgs.coreutils}/bin/install -Dm600 ${lib.escapeShellArg sourceConfigFile} ${lib.escapeShellArg configPath}
+
+              ${lib.optionalString (cfg.webuiPasswordFile != null) ''
+                ${pbkdf2Script} "$CREDENTIALS_DIRECTORY/webui-password" ${lib.escapeShellArg configPath}
+              ''}
+            '';
+
         serviceConfig = {
           Type = "simple";
           User = cfg.user;
           Group = cfg.group;
-
-          # the config file has to be writable, so we have to do this weird dance
-          ExecStartPre = lib.mkIf (cfg.serverConfig != { } || cfg.configFile != null) ''
-            ${pkgs.coreutils}/bin/install -Dm600 ${
-              if cfg.serverConfig != { } then generatedConfigFile else cfg.configFile
-            } "${cfg.profileDir}/qBittorrent/config/qBittorrent.conf"
-          '';
 
           ExecStart = utils.escapeSystemdExecArgs (
             [
@@ -209,6 +271,9 @@ in
             ++ optionals (cfg.torrentingPort != null) [ "--torrenting-port=${toString cfg.torrentingPort}" ]
             ++ cfg.extraArgs
           );
+          LoadCredential = mkIf (cfg.webuiPasswordFile != null) [
+            "webui-password:${cfg.webuiPasswordFile}"
+          ];
           TimeoutStopSec = 1800;
 
           # https://github.com/qbittorrent/qBittorrent/pull/6806#discussion_r121478661
