@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/seaweed-vector";
 
-  cargoHash = "sha256-tskJ74uWGm9lQb0tRxnudrA4qhKR2LpDMnSR16bD9bA=";
+  cargoHash = "sha256-f9xSRLEu5Ct9uA0zKKpaYpQqYnsHCRLX0yrEl/hjWBM=";
 
   env.PROTOC = lib.getExe protobuf;
 
