@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubernetes-metrics-server";
-  version = "0.9.1";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "kubernetes-sigs";
     repo = "metrics-server";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-1yzX1GkuCA321Z+v4XQqzO6Leuy5DhUUU0l8wlYJ16Y=";
+    sha256 = "sha256-Vt2xCffh05PsBxM/JIXO9U/MSiEvUgdfmzWJfvewbTU=";
   };
 
-  vendorHash = "sha256-r1E2ZxLLVcZEZd8iih3SJhkjfUeN48NWuZbxgwxCpYE=";
+  vendorHash = "sha256-PK0+7XKrUVmIaFfPnZvJWWzy/XMvJbKcA8yKpqDyQBM=";
 
   preCheck = ''
     # the e2e test breaks the sandbox, so let's skip that
