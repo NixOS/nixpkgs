@@ -43,6 +43,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
+  depsBuildBuild = [
+    pkg-config
+    openssl
+    sqlite
+  ];
+
+  # Required when cross compiling because pkg-config-rs can't use PKG_CONFIG_PATH_FOR_BUILD directly:
+  # https://github.com/rust-lang/pkg-config-rs/issues/139
+  preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+    export PKG_CONFIG_PATH_${lib.toLower stdenv.buildPlatform.rust.cargoEnvVarTarget}="$PKG_CONFIG_PATH_FOR_BUILD"
+  '';
+
   buildInputs = [
     openssl
     zstd
