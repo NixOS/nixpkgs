@@ -40,8 +40,16 @@ let
     enableSourceKitLSP = false;
   };
 
+  # Swift Build sets CODESIGN_ALLOCATE, overriding sigtool's default path.
+  # FIXME: Split codesign_allocate out of cctools for other platforms.
+  codesignAllocate =
+    if stdenv.hostPlatform.isDarwin then
+      lib.getExe' cctools "codesign_allocate"
+    else
+      "codesign_allocate";
+
   # FIXME: Drop once `darwin.sigtool` has a new release.
-  sigtool = darwin.sigtool.overrideAttrs (old: {
+  sigtool = darwin.sigtool.overrideAttrs {
     version = "0.2.2-unstable-2026-10-14";
     src = fetchFromGitHub {
       owner = "nix-community";
@@ -49,15 +57,11 @@ let
       rev = "de5de43c5f8bd97bce4de4a8cfc1b3708074a2b2";
       hash = "sha256-VWe+SPQqDPtrAIZf1k6w5Eg4+ofAxlhr/qYCDxvpfOA=";
     };
-    patches = [ ./0001-Add-cstdint-header-for-GCC-16.patch ];
-    # FIXME: `codesign_allocate` should probably be split into its own package for portability purposes.
-    postPatch =
-      (old.postPatch or "")
-      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-        substituteInPlace commands.cpp \
-          --replace-fail 'codesign_allocate = "codesign_allocate";' 'codesign_allocate = "${cctools}/bin/codesign_allocate";'
-      '';
-  });
+    patches = [
+      ./0001-Add-cstdint-header-for-GCC-16.patch
+      (replaceVars ./0002-use-store-path-for-codesign-allocate.patch { inherit codesignAllocate; })
+    ];
+  };
 in
 
 # Swift Build is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
@@ -85,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (llvmPackages) llvm;
       inherit (xcbuild) xcrun;
       inherit bashNonInteractive;
+      inherit codesignAllocate;
       inherit coreutils;
       inherit diffutils;
       inherit gnumake;
@@ -106,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     # are not true for the toolchain Nixpkgs.
     (replaceVars ./patches/0004-Help-Swift-Build-find-things-in-the-store.patch {
       store-dir = builtins.storeDir;
+      swift-plugin-server = lib.getExe' swift.swiftc "swift-plugin-server";
     })
     # Swift Build expects to find the testing macros in the toolchain path starting at `usr/lib/swift/host/testing`,
     # but the Nixpkgs toolchain installs them to `lib/swift/host/testing`.
@@ -122,24 +128,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  # FIXME: Make this a patch
-  postPatch = ''
-    # Allow Swift Build to find `SWBBuildServiceBundle` in `$out/libexec`.
-    substituteInPlace Sources/SwiftBuild/SWBBuildServiceConnection.swift \
-      --replace-fail 'Bundle(for: SWBBuildServiceConnection.self).bundleURL.deletingLastPathComponent()' 'URL(filePath: "@lib@/libexec")' \
-      --replace-fail 'Bundle.main.executableURL?.deletingLastPathComponent()' '.some(URL(filePath: "@lib@/libexec"))?' \
-      --replace-fail '@lib@' "''${!outputLib}"
-
-    # Use the path to `swift` to find the plugin server binary
-    substituteInPlace Sources/SWBCore/Settings/Settings.swift \
-      --replace-fail '\(toolchain.path.str)/usr/bin/swift-plugin-server' ${lib.getExe' swift.swiftc "swift-plugin-server"}
-  '';
-
   strictDeps = true;
 
   cmakeFlags = [
     # The CMake hook doesn’t set `${CMAKE_INSTALL_DATADIR}` to a store path, so it needs to be specified manually.
     (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "lib"}/share")
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "${placeholder "lib"}/libexec")
   ];
 
   preConfigure = ''
@@ -167,9 +161,6 @@ stdenv.mkDerivation (finalAttrs: {
   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-headerpad_max_install_names";
 
   postInstall = ''
-    mkdir -p "''${!outputLib}/libexec"
-    mv "''${!outputBin}/bin/SWBBuildServiceBundle" "''${!outputLib}/libexec/SWBBuildServiceBundle"
-
     # Install the swiftmodules.
     mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}"
     cp -v swift/*.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
