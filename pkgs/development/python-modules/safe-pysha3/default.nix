@@ -24,7 +24,7 @@ buildPythonPackage rec {
 
   meta = {
     changelog = "https://github.com/5afe/pysha3/releases/tag/v${version}";
-    description = "SHA-3 (Keccak) for Python 3.9 - 3.13";
+    description = "SHA-3 (Keccak) for Python 3.10 - 3.15";
     homepage = "https://github.com/5afe/pysha3";
     license = lib.licenses.psfl;
     maintainers = with lib.maintainers; [ wegank ];
