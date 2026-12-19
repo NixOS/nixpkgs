@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.0.1",
-  "buildNumber": "263.7307.350",
+  "version": "2026.3.1",
+  "buildNumber": "263.8311.191",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.0.1.tar.gz",
-      "hash": "sha256-z9tPoJxL5rpktKz6amGiWgtwq5htxynbuJ7vjXoGVCE="
+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1.tar.gz",
+      "hash": "sha256-5Xqbgkt4dv+AAkNV/zFlxTVEBkfKPMJWklFf2FczJ6E="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.0.1-aarch64.tar.gz",
-      "hash": "sha256-CjkSKybH5Euzpzp2U5UiO1yiyhmNgJZztQtV7IK81Bw="
+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.tar.gz",
+      "hash": "sha256-dWWhe2f2uqjQCfakKcQKMIeZPGuw//dbQQ0/x3ui+bw="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.0.1-aarch64.dmg",
-      "hash": "sha256-tAJXiN2esP4idETVZZDIBmFFbxj7SnkEeh3/7w3Kn1M="
+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.dmg",
+      "hash": "sha256-SAD4T7vceN4zcebdplEmcDkG3FksWqqo1U3biKC8fvY="
     }
   }
 }
