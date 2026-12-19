@@ -1,10 +1,15 @@
 {
+  lib,
+
+  fetchFromGitHub,
+  stdenv,
+
+  cmake,
   boost,
   eigen,
-  fetchFromGitHub,
   jrl-cmakemodules,
-  lib,
-  stdenv,
+
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,12 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [
     "out"
-    "doc"
-  ];
+  ]
+  ++ lib.optional withDoc "doc";
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags;
+  cmakeFlags = lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
   buildInputs = [ jrl-cmakemodules ];
   propagatedBuildInputs = [ eigen ];
   checkInputs = [ boost ];

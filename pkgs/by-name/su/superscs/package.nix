@@ -34,7 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     lapack
   ];
 
-  makeFlags = [ "PREFIX=$(out)" ];
+  makeFlags = [
+    "PREFIX=$(out)"
+    "AR=${stdenv.cc.targetPrefix}ar"
+  ];
 
   doCheck = true;
 

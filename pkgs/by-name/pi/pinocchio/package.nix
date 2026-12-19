@@ -5,7 +5,11 @@
   nix-update-script,
   stdenv,
 
+  # nativeBuildInputs
+  cmake,
+
   # buildInputs
+  example-robot-data,
   jrl-cmakemodules,
 
   # propagatedBuildInputs
@@ -19,11 +23,9 @@
   # nativeCheckInputs
   ctestCheckHook,
 
-  # checkInputs = [
-  example-robot-data,
-
   casadiSupport ? true,
   collisionSupport ? true,
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -44,8 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [
     "out"
-    "doc"
-  ];
+  ]
+  ++ lib.optional withDoc "doc";
 
   postPatch = ''
     # silence matplotlib warning
@@ -54,9 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
+    example-robot-data
     jrl-cmakemodules
   ];
 
@@ -74,10 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     ctestCheckHook
   ];
 
-  checkInputs = [
-    example-robot-data
-  ];
-
   disabledTests =
     lib.optionals stdenv.hostPlatform.isDarwin [
       # Disable test that fails on darwin
@@ -89,12 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
       "test-cpp-algorithm-utils-force"
     ];
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+  cmakeFlags = [
     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
     (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
     (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
-    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-  ];
+    (lib.cmakeBool "INSTALL_DOCUMENTATION" withDoc)
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
   doCheck = true;
 
