@@ -12,19 +12,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "coroot";
-  version = "1.29.0";
+  version = "1.30.3";
 
   src = fetchFromGitHub {
     owner = "coroot";
     repo = "coroot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1UT1s/Kt8fnuLc99Wy/xoubfS5zHyjnOTwJOD4yA2WM=";
+    hash = "sha256-k4bnFkSH+1A6A5+8jPAXFN7pNNXbqJ4TiDtfP1i1qZ0=";
   };
 
-  vendorHash = "sha256-QB5jz+ks9naRM7KvlxXUkMcTTtmy0SQXkfxGx/vh3W4=";
+  vendorHash = "sha256-DftaEvJJVJrH5wBwY/yJBx79vDBIj61lxsjAQzEKZZk=";
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/front";
-    hash = "sha256-NrlZ4Lri43fkD7JclYlyLMKfRzNr2RIt4krGbZuJc68=";
+    hash = "sha256-LXzLFlHOLbGhMYAQwLTSmEpiETDeG+4uXY6Swlbnpqk=";
   };
 
   nativeBuildInputs = [
