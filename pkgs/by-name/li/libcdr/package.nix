@@ -15,11 +15,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcdr";
-  version = "0.1.9";
+  version = "0.1.11";
 
   src = fetchurl {
     url = "https://dev-www.libreoffice.org/src/libcdr-${finalAttrs.version}.tar.xz";
-    hash = "sha256-97tqvdfyJoIPKIqT3Y0HdZgzwCUNniAq+Q+bMSxGZaM=";
+    hash = "sha256-Y5Q8l3feq3xny4LRF+fWj3EiOUab7fBT4brqlv1ISy0=";
   };
 
   strictDeps = true;
