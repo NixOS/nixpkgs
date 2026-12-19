@@ -1,0 +1,101 @@
+{
+  lib,
+  fetchFromGitLab,
+  addDriverRunpath,
+  callPackage,
+  hwdata,
+  installShellFiles,
+  libdrm,
+  libglvnd,
+  liquidctl,
+  nix-update-script,
+  pkg-config,
+  python3Packages,
+  rustPlatform,
+  versionCheckHook,
+  vulkan-loader,
+  which,
+}:
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "coolercontrold";
+  version = "5.1.2";
+
+  __structuredAttrs = true;
+
+  src = fetchFromGitLab {
+    owner = "coolercontrol";
+    repo = "coolercontrol";
+    tag = finalAttrs.version;
+    hash = "sha256-Av0By/DxdBh0n0Og9fho3X8yizpSu2Joe39iM2GyxPg=";
+  };
+
+  postPatch = ''
+    cp -r ${finalAttrs.passthru.ui}/* resources/app/
+  '';
+
+  nativeBuildInputs = [
+    addDriverRunpath
+    installShellFiles
+    pkg-config
+    python3Packages.wrapPython
+  ];
+
+  buildInputs = [ hwdata ];
+
+  cargoHash = "sha256-2RJ1ZDQJ+j0sUhGaqEisiA3H3wEiz9l4CEYxzO6ktLg=";
+
+  postInstall = ''
+    install -Dm444 systemd/coolercontrold.service -t $out/lib/systemd/system
+    substituteInPlace $out/lib/systemd/system/coolercontrold.service \
+      --replace-fail /usr/bin $out/bin
+    installManPage man/coolercontrold.8
+  '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  # dlopen'd
+  postFixup = ''
+    addDriverRunpath $out/bin/coolercontrold
+    patchelf --add-rpath ${
+      lib.makeLibraryPath [
+        libdrm
+        libglvnd
+        vulkan-loader
+      ]
+    } $out/bin/coolercontrold
+
+    buildPythonPath "''${pythonPath[*]}"
+    wrapProgram $out/bin/coolercontrold \
+      --prefix PATH : "${lib.makeBinPath [ which ]}:$program_PATH" \
+      --prefix PYTHONPATH : "$program_PYTHONPATH"
+  '';
+
+  pythonPath = [ liquidctl ];
+
+  sourceRoot = "${finalAttrs.src.name}/coolercontrold";
+
+  passthru = {
+    ui = callPackage ./ui.nix { coolercontrold = finalAttrs.finalPackage; };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "ui"
+      ];
+    };
+  };
+
+  meta = {
+    description = "Daemon for monitoring and controlling cooling devices";
+    homepage = "https://coolercontrol.org";
+    changelog = "https://gitlab.com/coolercontrol/coolercontrol/-/releases/${finalAttrs.src.tag}";
+    license = lib.licenses.gpl3Plus;
+    maintainers = with lib.maintainers; [ codifryed ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
+    mainProgram = "coolercontrold";
+  };
+})

@@ -36,13 +36,13 @@ in
     lib.mkMerge [
       # Common
       {
-        environment.systemPackages = with pkgs.coolercontrol; [
-          coolercontrol-gui
+        environment.systemPackages = [
+          pkgs.coolercontrol-gui
         ];
 
         systemd = {
-          packages = with pkgs.coolercontrol; [
-            coolercontrold
+          packages = [
+            pkgs.coolercontrold
           ];
 
           # https://github.com/NixOS/nixpkgs/issues/81138
