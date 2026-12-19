@@ -12599,6 +12599,12 @@
     githubId = 476346;
     name = "Ivan Mincik";
   };
+  imizgun = {
+    email = "mihamar2005@gmail.com";
+    github = "imizgun";
+    githubId = 110565276;
+    name = "Mikhail Marasanov";
+  };
   imlonghao = {
     email = "nixos@esd.cc";
     github = "imlonghao";
