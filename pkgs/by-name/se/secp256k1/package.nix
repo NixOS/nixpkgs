@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  autoreconfHook,
+  cmake,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,11 +17,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-748wsQsZpbZPVVNBhCQW7xbsR8XkRu2Ikx6s/Dl1elg=";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [ cmake ];
 
-  configureFlags = [
-    "--enable-benchmark=no"
-    "--enable-module-recovery"
+  cmakeFlags = [
+    # Workaround for upstream GeneratePkgConfigFile.cmake prepending prefix to
+    # absolute GNUInstallDirs paths (https://github.com/bitcoin-core/secp256k1/pull/2015)
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+    (lib.cmakeBool "SECP256K1_BUILD_BENCHMARK" false)
+    (lib.cmakeBool "SECP256K1_ENABLE_MODULE_RECOVERY" true)
+    (lib.cmakeBool "SECP256K1_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+    (lib.cmakeBool "SECP256K1_BUILD_EXHAUSTIVE_TESTS" finalAttrs.finalPackage.doCheck)
   ];
 
   doCheck = true;
