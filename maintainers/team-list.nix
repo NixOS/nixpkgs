@@ -604,6 +604,10 @@ with lib.maintainers;
     enableFeatureFreezePing = true;
   };
 
+  obs = {
+    github = "obs";
+  };
+
   ocaml = {
     github = "ocaml";
     enableFeatureFreezePing = true;
