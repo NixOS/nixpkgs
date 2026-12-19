@@ -20,7 +20,7 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "cloud-init";
-  version = "26.2";
+  version = "26.2.1";
   pyproject = false;
 
   namePrefix = "";
@@ -29,7 +29,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     owner = "canonical";
     repo = "cloud-init";
     tag = finalAttrs.version;
-    hash = "sha256-OFgn1zOoWivNB5JPszFjhSzmILDRJ9aR9A9y81oBwMk=";
+    hash = "sha256-zEq09q3dAKq98udS28/2sypw/FEKF2EBzlHY26bj26s=";
   };
 
   patches = [
