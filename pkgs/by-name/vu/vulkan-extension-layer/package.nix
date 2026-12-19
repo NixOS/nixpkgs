@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vulkan-extension-layer";
-  version = "1.4.363.0";
+  version = "1.4.370";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-ExtensionLayer";
     rev = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-m32p7l+uHsXTHySV4ycBBdWONfceZZHtkcAcjDk4MtA=";
+    hash = "sha256-J2/dpLdeSOTz8hGRJzPKhUIqdrUguDh1d1axh69lRrM=";
   };
 
   nativeBuildInputs = [
