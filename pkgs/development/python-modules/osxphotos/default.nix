@@ -38,6 +38,7 @@
   python,
   pytestCheckHook,
   pytest-mock,
+  pytest-xdist,
   writableTmpDirAsHomeHook,
 }:
 
@@ -114,6 +115,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytestCheckHook
     pytest-mock
+    pytest-xdist
     writableTmpDirAsHomeHook
   ];
 
