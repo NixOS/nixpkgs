@@ -4,6 +4,7 @@
   fetchFromGitHub,
   python3,
   nix-update-script,
+  stdenv,
 }:
 anki-utils.buildAnkiAddon (finalAttrs: {
   pname = "local-audio-yomichan";
@@ -20,12 +21,24 @@ anki-utils.buildAnkiAddon (finalAttrs: {
     # Addon will try to load extra stuff unless Python package name is "plugin".
     temp=$(mktemp -d)
     ln -s $PWD $temp/plugin
-    # Addoon expects `user_files` dir at `$XDG_DATA_HOME/local-audio-yomichan`
-    ln -s $PWD/user_files $temp/local-audio-yomichan
 
+    ${
+      if stdenv.hostPlatform.isDarwin then
+        ''
+          # Addon expects `user_files` dir at `$HOME/Library/Application Support/local-audio-yomichan` on darwin
+          mkdir -p "$temp/Library/Application Support"
+          ln -s $PWD/user_files "$temp/Library/Application Support/local-audio-yomichan"
+        ''
+      else
+        ''
+          # Addon expects `user_files` dir at `$XDG_DATA_HOME/local-audio-yomichan`
+          ln -s $PWD/user_files $temp/local-audio-yomichan
+        ''
+    }
+
+    ${if stdenv.hostPlatform.isDarwin then "HOME=$temp" else "XDG_DATA_HOME=$temp"} \
     PYTHONPATH=$temp \
     WO_ANKI=1 \
-    XDG_DATA_HOME=$temp \
     ${lib.getExe python3} -c \
       "from plugin import db_utils; \
        db_utils.init_db()"
