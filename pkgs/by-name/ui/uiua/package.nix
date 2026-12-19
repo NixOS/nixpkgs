@@ -42,6 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     postPatch
     ;
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "uiua-lang";
     repo = "uiua";
