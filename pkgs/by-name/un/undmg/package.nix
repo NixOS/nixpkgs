@@ -10,7 +10,7 @@
 }:
 
 let
-  zlib' = zlib.override { splitStaticOutput = false; };
+  zlib' = zlib.override { shared = false; };
 in
 stdenv.mkDerivation {
   pname = "undmg";

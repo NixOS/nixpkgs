@@ -1,0 +1,12 @@
+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+index fc9944858a..2cc22c1a50 100644
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -179,6 +179,7 @@ add_test(
+         -DCMAKE_C_FLAGS=${CMAKE_C_FLAGS}
+         "-DCMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES}"
+         "-DCMAKE_OSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}"
++        -DCMAKE_PREFIX_PATH=${CMAKE_INSTALL_PREFIX}
+         -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/test_install
+         $<$<VERSION_GREATER_EQUAL:${CMAKE_VERSION},3.24>:--fresh>
+         -G "${CMAKE_GENERATOR}"

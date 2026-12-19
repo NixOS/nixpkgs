@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
   env = {
     # For illumina script
     BOOST_ROOT = "${boost.out}";
-    ZLIBSTATIC = "${zlib.static}";
+    ZLIBSTATIC = zlib.override { shared = false; };
 
     # For cmake : boost lib and includedir are in different location
     BOOST_LIBRARYDIR = "${boost.out}/lib";
