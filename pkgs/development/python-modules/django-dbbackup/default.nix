@@ -14,14 +14,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "django-dbbackup";
-  version = "5.4.2";
+  version = "5.4.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Archmonger";
     repo = "django-dbbackup";
     tag = finalAttrs.version;
-    hash = "sha256-ew98eIJqM6a3Jrciq00WRa5AZG/8lP7gCRowzzlBcD0=";
+    hash = "sha256-lpwXiJ1UCqPxMvUltC2bqU15TVFv5cS3qG0yU7Vt7cY=";
   };
 
   build-system = [ hatchling ];
