@@ -19,19 +19,19 @@
 
 buildDotnetModule rec {
   pname = "galaxy-buds-client";
-  version = "5.2.1";
+  version = "6.0.0";
 
   src = fetchFromGitHub {
     owner = "timschneeb";
     repo = "GalaxyBudsClient";
     tag = version;
-    hash = "sha256-jPVrSkf6Bybwc5glkxId5VeWkwLBoTjOzM3CCgO6h9I=";
+    hash = "sha256-rCXiG6Ugq3qK0BgxveK7os1OWNNm+ED9qt7+UedSjTA=";
   };
 
   projectFile = [ "GalaxyBudsClient/GalaxyBudsClient.csproj" ];
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_10_0_1xx;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
   dotnetFlags =
     lib.optionals stdenv.hostPlatform.isx86_64 [ "-p:Runtimeidentifier=linux-x64" ]
     ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "-p:Runtimeidentifier=linux-arm64" ];
