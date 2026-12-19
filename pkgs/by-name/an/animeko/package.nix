@@ -24,7 +24,6 @@
   libogg,
   chromaprint,
   protobuf_21,
-  libgcrypt,
   libdvdnav,
   libsecret,
   aribb24,
@@ -186,7 +185,6 @@ stdenv.mkDerivation (finalAttrs: {
     libogg
     chromaprint
     protobuf_21
-    libgcrypt
     libsecret
     aribb24
     twolame
