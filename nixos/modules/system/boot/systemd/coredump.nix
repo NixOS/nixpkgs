@@ -71,17 +71,20 @@ in
           # the path to `systemd` with a symlink that has a constant-length path.
           #
           # See: https://github.com/NixOS/nixpkgs/issues/213408
-          pkgs.substitute {
-            src = "${systemd}/example/sysctl.d/50-coredump.conf";
-            substitutions = [
-              "--replace-fail"
-              "${systemd}"
-              "${pkgs.symlinkJoin {
-                name = "systemd";
-                paths = [ systemd ];
-              }}"
-            ];
-          };
+          pkgs.runCommand "50-coredump.conf"
+            {
+              strictDeps = true;
+              __structuredAttrs = true;
+            }
+            ''
+              substitute "${systemd}/example/sysctl.d/50-coredump.conf" $out \
+                --replace-fail "${systemd}" "${
+                  pkgs.symlinkJoin {
+                    name = "systemd";
+                    paths = [ systemd ];
+                  }
+                }"
+            '';
       };
 
       users.users.systemd-coredump = {
