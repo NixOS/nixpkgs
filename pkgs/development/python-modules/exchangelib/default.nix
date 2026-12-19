@@ -25,14 +25,14 @@
 
 buildPythonPackage rec {
   pname = "exchangelib";
-  version = "5.6.0";
+  version = "5.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ecederstrand";
     repo = "exchangelib";
     tag = "v${version}";
-    hash = "sha256-tmJq0AZLuOic63ziIr173lbz6sDF/u75Y2ASYnHHDTM=";
+    hash = "sha256-KBwJL1bQtkFLgC6g/glgx1KE7y1fzji2bGicEPgE+zU=";
   };
 
   pythonRelaxDeps = [ "defusedxml" ];
