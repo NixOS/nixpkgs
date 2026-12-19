@@ -12,5 +12,12 @@
       "linux-x64": "sha256-i7YWInDjoIjtuo7Y19m20zXJpIQCa4Ez4uFT/PtXDCY=",
       "linux-arm64": "sha256-BHy0RtxoTnnEtoLLFz16+kt1uddwochNlvz2n4FgumU="
     }
+  },
+  "1.6.3": {
+    "version": "libwebrtc.m150.7871.07",
+    "hashes": {
+      "linux-x64": "sha256-vUyg8YDjNlrcuODXRfhJ2jK+syRfScbz7QLI60/Vzas=",
+      "linux-arm64": "sha256-FzJEBLSu19D7b/IApt4RZNfwPt9QcpdcCvwxC8SI9YU="
+    }
   }
 }
