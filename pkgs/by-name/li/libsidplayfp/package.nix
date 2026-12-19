@@ -20,14 +20,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsidplayfp";
-  version = "3.1.2";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "libsidplayfp";
     repo = "libsidplayfp";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-j5Cm/tBjzcN/NiRuh02xLcwjbO3ER8Rvd4leQA8xIEI=";
+    hash = "sha256-dzzcpnrrxxSvdKzpBnJbfHwbsqs/v60k7O1WvZlnofA=";
   };
 
   outputs = [

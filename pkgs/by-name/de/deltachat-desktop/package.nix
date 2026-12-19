@@ -38,14 +38,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deltachat-desktop";
-  version = "2.69.1";
+  version = "2.69.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "deltachat";
     repo = "deltachat-desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XAHOFCQGkTBsuWTGimxyIU1BAKo44myvj+0jYNPkezQ=";
+    hash = "sha256-WHNQuG6soNyp9OD15KWwQRdeoGQZsOQrYASAS7EVZyE=";
   };
 
   pnpmDeps = fetchPnpmDeps {
