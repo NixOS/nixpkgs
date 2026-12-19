@@ -19,6 +19,7 @@
   pkg-config,
   pari,
   gap,
+  highs,
   maxima,
   singular,
   fflas-ffpack,
@@ -78,6 +79,7 @@ let
       pkg-config
       pari
       gap
+      highs
       maxima.lisp-compiler
       maxima
       singular

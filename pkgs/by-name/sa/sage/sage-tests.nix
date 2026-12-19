@@ -58,6 +58,7 @@ stdenv.mkDerivation {
   # allow singular tests to pass in darwin sandbox
   __darwinAllowLocalNetworking = true;
   doInstallCheck = true;
+
   installCheckPhase = ''
     export HOME="$TMPDIR/sage-home"
     mkdir -p "$HOME"
