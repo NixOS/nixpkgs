@@ -37,13 +37,13 @@ index d9f558cd4..45a42ecd1 100644
  
  $largeEmojiFont: 'asset:///optional-fonts/emoji-large.woff2';
 diff --git a/stylesheets/components/fun/FunEmoji.scss b/stylesheets/components/fun/FunEmoji.scss
-index bb1464cd6..efbeca91e 100644
+index 5a2ca606d..e5e2db22f 100644
 --- a/stylesheets/components/fun/FunEmoji.scss
 +++ b/stylesheets/components/fun/FunEmoji.scss
-@@ -8,14 +8,12 @@
- }
+@@ -9,14 +9,12 @@
  
  .FunStaticEmoji {
+   font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
 -  contain: strict;
    display: inline-flex;
    align-items: center;
@@ -55,8 +55,7 @@ index bb1464cd6..efbeca91e 100644
    vertical-align: top;
    letter-spacing: inherit;
    font-style: normal;
-@@ -25,16 +23,9 @@
-   color: hsl(from currentColor h s l / 100%);
+@@ -27,13 +25,7 @@
  }
  
  .FunStaticEmoji__Text {
@@ -68,19 +67,17 @@ index bb1464cd6..efbeca91e 100644
 -    padding-top: 0.5px;
 -  }
  }
--
- .FunStaticEmoji--Blot {
-   display: inline-flex;
-   margin-bottom: round(-0.4em + 3px, 1px);
-@@ -134,7 +123,6 @@ $inline-emoji-container-name: inline-emoji;
  
+ .FunStaticEmoji--Blot {
+@@ -137,7 +129,6 @@ $inline-emoji-container-name: inline-emoji;
  .FunInlineEmoji {
+   font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
    z-index: 0;
 -  contain: strict;
    container: $inline-emoji-container-name / inline-size;
    display: inline-block;
    flex: none;
-@@ -143,8 +131,7 @@ $inline-emoji-container-name: inline-emoji;
+@@ -146,8 +137,7 @@ $inline-emoji-container-name: inline-emoji;
    font-size: var(--fun-inline-emoji-size, round(1.4em, 1px));
    line-height: var(--fun-inline-emoji-size, round(1em, 1px));
    letter-spacing: inherit;
@@ -90,8 +87,7 @@ index bb1464cd6..efbeca91e 100644
    font-style: normal;
    color: hsl(from currentColor h s l / 100%);
  }
-@@ -170,27 +157,7 @@ $inline-emoji-container-name: inline-emoji;
-   // Inline-block so copying multiple emoji does not insert newlines around
+@@ -173,26 +163,6 @@ $inline-emoji-container-name: inline-emoji;
    // each one in the clipboard plain-text serialization.
    display: inline-block;
    font-variant-emoji: emoji;
