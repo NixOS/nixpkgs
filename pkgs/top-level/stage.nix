@@ -306,7 +306,18 @@ let
         gcc =
           lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; }
           // stdenv.hostPlatform.gcc or { };
-      };
+      }
+      # Preserve MinGW's -mingw32 triple and toolchain.
+      // lib.optionalAttrs stdenv.hostPlatform.isMinGW (
+        removeAttrs stdenv.hostPlatform (
+          lib.systems.functionNames
+          ++ [
+            "isStatic"
+            "hasSharedLibraries"
+            "extensions"
+          ]
+        )
+      );
     };
   };
 
