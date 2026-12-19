@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "wtp";
-  version = "2.11.1";
+  version = "2.11.2";
 
   src = fetchFromGitHub {
     owner = "satococoa";
     repo = "wtp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EzfFKv9FFHFldDZCkel/0IoRrrBeCTXEPANqfEp+10E=";
+    hash = "sha256-ntlPSuCCzpYC0lLUw69nCLB4zxV6yL3nxUSj+fH1Bfg=";
   };
 
   vendorHash = "sha256-46gmkf5LYMivS0h3WeDF/QEJyjWlapJcbki0utBZiKk=";
