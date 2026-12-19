@@ -279,6 +279,10 @@ in
       systemd.services.snapperd = {
         description = "DBus interface for snapper";
         inherit documentation;
+
+        # snapperd resolves ALLOW_USERS and ALLOW_GROUPS when it loads its configs.
+        after = [ "nss-user-lookup.target" ];
+
         serviceConfig = {
           Type = "dbus";
           BusName = "org.opensuse.Snapper";
