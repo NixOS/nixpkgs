@@ -18,6 +18,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "fastdeploy-ppocr";
   version = "0-unstable-2026-09-18";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "FastDeploy";
