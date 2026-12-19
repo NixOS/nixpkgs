@@ -116,7 +116,37 @@ let
         ) x86_64DarwinDeprecationMessage
       );
 
-  localSystem = lib.systems.elaborate args.localSystem;
+  configAccelerators =
+    lib.optionalAttrs config.cudaSupport {
+      cuda = {
+        capabilities = config.cudaCapabilities;
+      };
+    }
+    // lib.optionalAttrs config.rocmSupport {
+      rocm = { };
+    };
+
+  elaborateWithConfigAccelerators =
+    system:
+    let
+      attrs = lib.systems.systemToAttrs system;
+      accelerators = attrs.accelerators or { };
+    in
+    lib.systems.elaborate (
+      if configAccelerators == { } then
+        system
+      else
+        attrs
+        // {
+          accelerators =
+            accelerators
+            // lib.mapAttrs (
+              name: value: if accelerators.${name} or null == null then value else accelerators.${name}
+            ) configAccelerators;
+        }
+    );
+
+  localSystem = elaborateWithConfigAccelerators args.localSystem;
 
   # Condition preserves sharing which in turn affects equality.
   #
@@ -132,7 +162,7 @@ let
   # inferred from the system double in `localSystem`.
   crossSystem =
     let
-      system = lib.systems.elaborate crossSystem0;
+      system = elaborateWithConfigAccelerators crossSystem0;
     in
     if crossSystem0 == null || lib.systems.equals system localSystem then localSystem else system;
 
