@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "shopify-spy";
-  version = "0.7.0";
+  version = "0.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ndgigliotti";
     repo = "shopify-spy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ss3BaX0cPP50BK4oEWqRAj0fIIQEYlm9CzIyeRqOk+g=";
+    hash = "sha256-Y7gyV46q/Ft7TXAfam0Xrx8WOeUGwG6jHkxiDSGuEEI=";
   };
 
   build-system = [ hatchling ];
