@@ -1,0 +1,28 @@
+--- a/src/runtime_src/core/common/aiebu/cmake/config/version.json.in
++++ b/src/runtime_src/core/common/aiebu/cmake/config/version.json.in
+@@ -1,6 +1,5 @@
+ {
+   "BUILD_VERSION" : "@AIEBU_VERSION_STRING@",
+-  "BUILD_VERSION_DATE" : "@AIEBU_DATE_RFC@",
+   "BUILD_BRANCH" : "@AIEBU_BRANCH@",
+   "VERSION_HASH" : "@AIEBU_HASH@",
+   "VERSION_HASH_DATE" : "@AIEBU_HASH_DATE@"
+--- a/src/runtime_src/core/common/aiebu/cmake/version.cmake
++++ b/src/runtime_src/core/common/aiebu/cmake/version.cmake
+@@ -72,16 +72,6 @@
+ 
+ endif(DEFINED ENV{DK_ROOT})
+ 
+-# Get the build date RFC format
+-execute_process(
+-  COMMAND date -R
+-  WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
+-  OUTPUT_VARIABLE AIEBU_DATE_RFC
+-  OUTPUT_STRIP_TRAILING_WHITESPACE
+-)
+-
+-string(TIMESTAMP AIEBU_DATE "%Y-%m-%d %H:%M:%S")
+-
+ configure_file(
+   ${AIEBU_SOURCE_DIR}/cmake/config/version.h.in
+   ${PROJECT_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}/gen/version.h
