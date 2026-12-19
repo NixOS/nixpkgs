@@ -7,13 +7,13 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "nufmt";
-  version = "0.1.6-unstable-2026-11-25";
+  version = "0.1.6-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "nushell";
     repo = "nufmt";
-    rev = "330ff3cf2a052036028080d60ed96ea12a13c046";
-    hash = "sha256-ScAWEUe773Sb8aftDgBmyE1zHZlE8l7OQ40ancTE5rg=";
+    rev = "0173b4d407f7641650f9c2b4e2e73578049ed182";
+    hash = "sha256-sJHmeuuoLVn3e/gVH5YYoNJz1g8/bjhebExrScdptbY=";
   };
 
   nativeBuildInputs = [
