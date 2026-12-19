@@ -30,12 +30,6 @@ maven.buildMavenPackage (finalAttrs: {
   mvnJdk = jdk;
   mvnParameters = "-Dmaven.test.skip=true -Plinux-x86_64";
   mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
-  mvnFetchExtraArgs.env = {
-    inherit (finalAttrs.env) SOURCE_DATE_EPOCH;
-  };
-
-  # fix for "date 1980-01-01T00:00:00Z is not within the valid range 1980-01-01T00:00:02Z to 2099-12-31T23:59:59Z"
-  env.SOURCE_DATE_EPOCH = 315532802; # 1980-01-01T00:00:02Z
 
   nativeBuildInputs = [
     autoPatchelfHook
