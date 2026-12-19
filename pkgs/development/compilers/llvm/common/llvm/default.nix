@@ -168,6 +168,8 @@ stdenv.mkDerivation (
       # !!! TODO: look into upstreaming this patch
       (getVersionFile "llvm/llvm-lit-cfg-add-libs-to-dylib-path.patch")
 
+    ]
+    ++ lib.optionals (lib.versionOlder release_version "24") [
       # `lit` has a mode where it executes run lines as a shell script which is
       # constructs; this is problematic for macOS because it means that there's
       # another process in between `lit` and the binaries being tested. As noted
