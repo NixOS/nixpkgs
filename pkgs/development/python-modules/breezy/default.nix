@@ -27,7 +27,7 @@
   testers,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "breezy";
   version = "3.3.21";
   pyproject = true;
@@ -35,14 +35,14 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "breezy-team";
     repo = "breezy";
-    tag = "brz-${version}";
+    tag = "brz-${finalAttrs.version}";
     hash = "sha256-S8YHFEWiSnkBFO75jMuEcvVZSnoV9SGCH/Ueodq2zow=";
   };
 
   cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [
@@ -70,9 +70,9 @@ buildPythonPackage rec {
     tzlocal
     urllib3
   ]
-  ++ optional-dependencies.launchpad
-  ++ optional-dependencies.fastimport
-  ++ optional-dependencies.github;
+  ++ finalAttrs.optional-dependencies.launchpad
+  ++ finalAttrs.optional-dependencies.fastimport
+  ++ finalAttrs.optional-dependencies.github;
 
   optional-dependencies = {
     launchpad = [ launchpadlib ];
@@ -94,7 +94,7 @@ buildPythonPackage rec {
   '';
 
   postInstall = ''
-    buildPythonPath "$out ${toString dependencies}"
+    buildPythonPath "$out ${toString finalAttrs.dependencies}"
     wrapProgram $out/bin/brz --prefix PYTHONPATH : "$program_PYTHONPATH"
 
     # symlink for bazaar compatibility
@@ -118,9 +118,9 @@ buildPythonPackage rec {
   meta = {
     description = "Friendly distributed version control system";
     homepage = "https://www.breezy-vcs.org/";
-    changelog = "https://github.com/breezy-team/breezy/blob/${src.tag}/doc/en/release-notes/brz-${lib.versions.majorMinor version}.txt";
+    changelog = "https://github.com/breezy-team/breezy/blob/${finalAttrs.src.tag}/doc/en/release-notes/brz-${lib.versions.majorMinor finalAttrs.version}.txt";
     license = lib.licenses.gpl2Plus;
     maintainers = [ ];
     mainProgram = "brz";
   };
-}
+})
