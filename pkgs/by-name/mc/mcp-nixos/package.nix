@@ -13,14 +13,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-nixos";
-  version = "3.0.2";
+  version = "3.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "utensils";
     repo = "mcp-nixos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dugBcQqUWItvuO3VYFANm/istcVwGilwzZ33cfaSW3g=";
+    hash = "sha256-jkpVeiqOnYiMXIzF9P3hRuJoLXDbshLzRqhwc+JqDsY=";
   };
 
   build-system = [ pythonPackages.hatchling ];
