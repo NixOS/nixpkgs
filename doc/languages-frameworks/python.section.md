@@ -2147,6 +2147,23 @@ in
 mypython
 ```
 
+### How to pass custom build/configure flags to the interpreter? {#python-custom-configure-flags}
+
+Additional flags may be passed to CPython's `configure` script using `extraConfigureFlags`.
+
+These are appended to nixpkgs-set flags. Note that passing `self` will ensure that `mypthon.pkgs` and `mypython.withPackages` correctly use this _modified_ interpreter.
+
+```nix
+let
+  pkgs = import ./. { };
+  mypython = pkgs.python3.override {
+    extraConfigureFlags = [ "--with-builtin-hashlib-hashes=md5,sha1,sha2,sha3,blake2" ];
+    self = mypython;
+  };
+in
+mypython
+```
+
 ### How to add optional dependencies? {#python-optional-dependencies}
 
 Some packages define optional dependencies for additional features. With
