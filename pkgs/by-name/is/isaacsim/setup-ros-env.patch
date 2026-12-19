@@ -1,0 +1,23 @@
+--- a/setup_ros_env.sh
++++ b/setup_ros_env.sh
+@@ -37,16 +37,11 @@
+ if [ -z "$ROS_DISTRO" ]; then
+     # Set ROS distro based on Ubuntu version
+     export ROS_DISTRO="$DEFAULT_ROS_DISTRO"
+-    
+-    # Path to the ROS2 core extension
+-    BRIDGE_EXT_PATH="$ISAAC_SIM_ROOT/exts/isaacsim.ros2.core"
++fi
+ 
+-    # Update LD_LIBRARY_PATH to include the extension libraries
+-    if [ -n "$LD_LIBRARY_PATH" ]; then
+-        export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$BRIDGE_EXT_PATH/$ROS_DISTRO/lib"
+-    else
+-        export LD_LIBRARY_PATH="$BRIDGE_EXT_PATH/$ROS_DISTRO/lib"
+-    fi
++BRIDGE_EXT_PATH="$ISAAC_SIM_ROOT/exts/isaacsim.ros2.core"
++if [ -d "$BRIDGE_EXT_PATH/$ROS_DISTRO/lib" ]; then
++    export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$BRIDGE_EXT_PATH/$ROS_DISTRO/lib"
+ fi
+ 
+ # Set RMW implementation to FastDDS if not already set
