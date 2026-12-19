@@ -2493,13 +2493,6 @@ with haskellLib;
         } super.hookup
       );
 
-  basic-sop = appendPatch (fetchpatch {
-    # https://github.com/well-typed/basic-sop/pull/13
-    name = "increase-upper-bounds.patch";
-    url = "https://github.com/well-typed/basic-sop/commit/f1873487dd3e3955a82d6d9f37a6b164be36851f.patch";
-    sha256 = "sha256-uBH+LmiSO91diVe4uX75/DdWT2wuyqEL+XUlSHnJk5k=";
-  }) super.basic-sop;
-
   # Unmaintained
   records-sop = doJailbreak super.records-sop;
   failure = appendPatch (fetchpatch {
