@@ -5,6 +5,7 @@
   clang-tools,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   fonttools,
   hypothesis,
   jbig2dec,
@@ -43,6 +44,13 @@ buildPythonPackage (finalAttrs: {
   };
 
   patches = [
+    # https://github.com/pikepdf/pikepdf/issues/773
+    (fetchpatch {
+      name = "qpdf-12.4.3-compat.patch";
+      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
+      excludes = [ "docs/releasenotes/version10.md" ];
+      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
+    })
     (replaceVars ./paths.patch {
       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
       mutool =
