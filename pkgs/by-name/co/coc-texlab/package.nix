@@ -36,18 +36,18 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "coc-texlab";
-  version = "0-unstable-2026-10-14";
+  version = "0-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "fannheyward";
     repo = "coc-texlab";
-    rev = "6a504ad8a7ee16e49b3a3073f3c6d845e0d69546";
-    hash = "sha256-BIZ+7KiHv44VoTcVhxUrzO/FIrdYzLceV0eNgjq5Xr8=";
+    rev = "92ee4bff19ac466f7352a4feaf7a89059e0334b4";
+    hash = "sha256-JBGm+PPHJXQX10VQK24WWTdrWdVOOVFs7WcQ7wWFJwU=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-T8AkY+NfKgJ6kQGJtWBIzrqud8gYhESlvOiCSTdOScI=";
+    hash = "sha256-+guS/lyzlj3PeD+LjwfEelElQdzKWejuN0+If3O4r6k=";
   };
 
   nativeBuildInputs = [
