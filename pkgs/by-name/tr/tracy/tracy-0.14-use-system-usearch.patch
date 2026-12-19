@@ -1,0 +1,30 @@
+From 070a7055fe854e7cde360190cb2bfd844710a806 Mon Sep 17 00:00:00 2001
+From: Long Huynh Huu <long@putputlaw.de>
+Date: Mon, 30 Nov 2026 16:25:20 +0100
+Subject: [PATCH] use system usearch
+
+---
+ cmake/vendor.cmake | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/cmake/vendor.cmake b/cmake/vendor.cmake
+index d0083f57..904c79e8 100644
+--- a/cmake/vendor.cmake
++++ b/cmake/vendor.cmake
+@@ -282,12 +282,7 @@ if(VENDOR_GUI)
+ 
+         # usearch
+ 
+-        CPMAddPackage(
+-            NAME usearch
+-            GITHUB_REPOSITORY unum-cloud/usearch
+-            GIT_TAG v2.26.0
+-            EXCLUDE_FROM_ALL TRUE
+-        )
++        add_library(usearch INTERFACE)
+ 
+         # pugixml
+ 
+-- 
+2.56.1
+
