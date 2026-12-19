@@ -6,7 +6,7 @@
   wrapGAppsHook3,
   gtk3,
   intltool,
-  libgcrypt,
+  openssl,
   pilot-link,
   pkg-config,
   sqlite,
@@ -14,16 +14,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jpilot";
-  version = "2.0.2";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "juddmon";
     repo = "jpilot";
     rev = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-    hash = "sha256-ja/P6kq53C7drEPWemGMV5fB4BktHrbrxL39jLEGhRI=";
+    hash = "sha256-zxocnWAwV1volt4XsuO2O4rZ7iP1S2W2hwieGpTwogw=";
   };
-
-  patches = [ ./darwin-build.patch ]; # https://github.com/juddmon/jpilot/pull/59
 
   nativeBuildInputs = [
     autoreconfHook
@@ -34,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     gtk3
-    libgcrypt
+    openssl
     sqlite
   ];
 
@@ -42,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
     NOCONFIGURE=1 ./autogen.sh
   '';
 
-  configureFlags = [ "--with-pilot-prefix=${pilot-link}" ];
+  configureFlags = [
+    "--with-pilot-prefix=${pilot-link}"
+    "--with-openssl"
+  ];
 
   meta = {
     description = "Desktop organizer software for the Palm Pilot";
