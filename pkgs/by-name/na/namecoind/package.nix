@@ -29,8 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "namecoin";
     repo = "namecoin-core";
     tag = "nc${finalAttrs.version}";
-    fetchSubmodules = true;
-    hash = "sha256-ty0TTWhzYGfsRk+DAB4+3GsHjvCblzqrW/6pc+8cnls=";
+    hash = "sha256-HuW3vi5uK+WptmzKGF2WI7TnolttAhfVe1ObNQQGMEk=";
   };
 
   patches = [
