@@ -210,8 +210,6 @@ with haskellLib;
   # Jailbreaks
   #
 
-  # https://github.com/haskellari/qc-instances/issues/110
-  quickcheck-instances = doJailbreak super.quickcheck-instances;
   # https://github.com/well-typed/cborg/issues/373
   cborg = doJailbreak super.cborg;
 
