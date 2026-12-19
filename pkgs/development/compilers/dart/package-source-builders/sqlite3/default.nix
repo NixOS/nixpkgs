@@ -7,6 +7,8 @@
 }:
 { version, src, ... }:
 let
+  hookDir = lib.escapeShellArg (lib.removePrefix "./" "${src.packageRoot}/lib/src/hook");
+
   sqlcipher =
     let
       system-alias = {
@@ -65,15 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch =
     if lib.versionAtLeast version "3.5.0" then
       ''
-        substituteInPlace lib/src/hook/compile/description.dart \
-          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-
-        substituteInPlace lib/src/hook/compile/description.dart \
+        substituteInPlace ${hookDir}/compile/description.dart \
+          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');" \
           --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('sqlcipher');"
       ''
     else
       lib.optionalString (lib.versionAtLeast version "3.2.0") ''
-        substituteInPlace lib/src/hook/description.dart \
+        substituteInPlace ${hookDir}/description.dart \
           --replace-fail "return PrecompiledFromGithubAssets(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
       '';
 
