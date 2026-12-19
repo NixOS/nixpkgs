@@ -210,9 +210,6 @@ with haskellLib;
   # Jailbreaks
   #
 
-  # https://github.com/well-typed/cborg/issues/373
-  cborg = doJailbreak super.cborg;
-
   # https://github.com/maoe/ghc-trace-events/pull/17
   ghc-trace-events = doJailbreak super.ghc-trace-events; # base < 4.22
   # HLS, for some reason, decided to remove the hie-compat library from its tree
