@@ -8,6 +8,7 @@
   libbsd,
   libevent,
   libxkbcommon,
+  libxml2,
   meson,
   ncurses,
   ninja,
@@ -23,13 +24,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cow";
-  version = "0.3";
+  version = "0.4";
 
   src = fetchFromCodeberg {
     owner = "cow-wm";
     repo = "cow";
     tag = finalAttrs.version;
-    hash = "sha256-TbnsCsBHJDsMkuOLPlesYzrY3pHd9qh/ZXQsszSJgxE=";
+    hash = "sha256-SMAfFZJh4h2IxWgcYmhn+l4FTSWTKKCQ5QasVUMd5Bg=";
   };
 
   strictDeps = true;
@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libbsd
     libevent
     libxkbcommon
+    libxml2
     ncurses
     pango
     pixman
