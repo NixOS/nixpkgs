@@ -1,9 +1,9 @@
 {
-  "app_version": "2.6.3",
+  "app_version": "2.7.0",
   "x86_64-linux": {
     "skiko-awt": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
-      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
     },
     "jna": {
       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
@@ -14,22 +14,22 @@
       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
     },
     "oshi-core": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
-      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
     },
     "oshi-common": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
-      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
     },
     "skiko-awt-runtime": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.2/skiko-awt-runtime-linux-x64-0.150.2.jar",
-      "sha256": "1hn5w4fi4xzq178fk78r6qj6wyrh6mmnlj3frayd0ks66zxgkhf6"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.156.1/skiko-awt-runtime-linux-x64-0.156.1.jar",
+      "sha256": "0c4vaa8lqx1zyy735wla99bw1i0z5x0j3kxyypp79qns1q852hcp"
     }
   },
   "aarch64-linux": {
     "skiko-awt": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
-      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
     },
     "jna": {
       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
@@ -40,22 +40,22 @@
       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
     },
     "oshi-core": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
-      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
     },
     "oshi-common": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
-      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
     },
     "skiko-awt-runtime": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-arm64/0.150.2/skiko-awt-runtime-linux-arm64-0.150.2.jar",
-      "sha256": "0ndsvx8y5jqvfnsv3qv6rn7dghzh95bfid6yw2lxw2z5qrbl04ma"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-arm64/0.156.1/skiko-awt-runtime-linux-arm64-0.156.1.jar",
+      "sha256": "0wyfb9z577kfyx7hz8cc3rr9ppjyikqfd7f8mchhfpi5zm84rlmg"
     }
   },
   "x86_64-darwin": {
     "skiko-awt": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
-      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
     },
     "jna": {
       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
@@ -66,22 +66,22 @@
       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
     },
     "oshi-core": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
-      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
     },
     "oshi-common": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
-      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
     },
     "skiko-awt-runtime": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-x64/0.150.2/skiko-awt-runtime-macos-x64-0.150.2.jar",
-      "sha256": "15pzrly9yw4r6v2aq773039m2zb90xwf7037cyiankg9fqx1yyzp"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-x64/0.156.1/skiko-awt-runtime-macos-x64-0.156.1.jar",
+      "sha256": "0s18hg604xwwi6rj4xgw5avr80ipx7xpdvj99zhv2am1bdgh13j8"
     }
   },
   "aarch64-darwin": {
     "skiko-awt": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
-      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
     },
     "jna": {
       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
@@ -92,16 +92,16 @@
       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
     },
     "oshi-core": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
-      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
     },
     "oshi-common": {
-      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
-      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
     },
     "skiko-awt-runtime": {
-      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-arm64/0.150.2/skiko-awt-runtime-macos-arm64-0.150.2.jar",
-      "sha256": "1v3vdj0bvxc3ib0cmhrx7crwnljqgamw670129a29xqrlngm3smb"
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-arm64/0.156.1/skiko-awt-runtime-macos-arm64-0.156.1.jar",
+      "sha256": "1mf15y4wxkfxp91sdc132j0hgwxja0zfimr5b6vsi8w8r7jrc8l9"
     }
   }
 }
