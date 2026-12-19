@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
       # musl does not support TZDIR, used by the tzdata setup hook.
       !stdenv.hostPlatform.isMusl;
 
+  separateDebugInfo = true;
+
   passthru = {
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     updateScript = gitUpdater { rev-prefix = "v"; };
