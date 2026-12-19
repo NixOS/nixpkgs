@@ -666,36 +666,44 @@ let
         };
 
         nim = {
-          # See these locations for a known list of cpu/os idntifeiers:
-          # - https://nim-lang.org/docs/system.html#hostCPU
-          # - https://nim-lang.org/docs/system.html#hostOS
+          # See https://github.com/nim-lang/Nim/blob/devel/compiler/platform.nim
           cpu =
             if final.isAarch32 then
               "arm"
-            else if final.isAarch64 then
+            else if final.isAarch64 && final.isLittleEndian then
               "arm64"
-            else if final.isAlpha then
-              "alpha"
-            else if final.isAvr then
-              "avr"
-            else if final.isMips && final.is32Bit then
-              "mips"
-            else if final.isMips && final.is64Bit then
-              "mips64"
-            else if final.isMsp430 then
-              "msp430"
-            else if final.isPower && final.is32bit then
-              "powerpc"
-            else if final.isPower && final.is64bit then
-              "powerpc64"
-            else if final.isRiscV && final.is64bit then
-              "riscv64"
-            else if final.isSparc then
-              "sparc"
+            else if final.isMips64n32 then
+              # N32 uses 32-bit pointers on a 64-bit CPU.
+              "mips${optionalString final.isLittleEndian "el"}"
+            else if final.isPower64 && final.isLittleEndian then
+              "powerpc64el"
             else if final.isx86_32 then
               "i386"
             else if final.isx86_64 then
               "amd64"
+            else if
+              lib.elem final.parsed.cpu.name [
+                "alpha"
+                "avr"
+                "loongarch64"
+                "m68k"
+                "mips"
+                "mipsel"
+                "mips64"
+                "mips64el"
+                "msp430"
+                "powerpc"
+                "powerpc64"
+                "riscv32"
+                "riscv64"
+                "s390x"
+                "sparc"
+                "sparc64"
+                "wasm32"
+                "wasm64"
+              ]
+            then
+              final.parsed.cpu.name
             else
               null;
           os =
