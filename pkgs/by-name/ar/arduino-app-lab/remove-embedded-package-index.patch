@@ -1,0 +1,66 @@
+diff --git a/standalone-apps/app-lab-desktop/internal/board/artifacts.go b/standalone-apps/app-lab-desktop/internal/board/artifacts.go
+index 2c0adc2..69d0665 100644
+--- a/standalone-apps/app-lab-desktop/internal/board/artifacts.go
++++ b/standalone-apps/app-lab-desktop/internal/board/artifacts.go
+@@ -3,7 +3,6 @@ package board
+ import (
+ 	"bytes"
+ 	"crypto/sha256"
+-	"embed"
+ 	"encoding/hex"
+ 	"fmt"
+ 	"io"
+@@ -16,9 +15,6 @@ import (
+ 	"time"
+ )
+ 
+-//go:embed resources_index/package_index.tar.bz2
+-var packageIndex embed.FS
+-
+ const flasherCliLicense = "arduino-flasher-cli.LICENSE"
+ 
+ // stagingInfix marks a file that is still being written, so a later call can recognise one left by an interrupted
+diff --git a/standalone-apps/app-lab-desktop/internal/board/operations.go b/standalone-apps/app-lab-desktop/internal/board/operations.go
+index 7d67d31..0c8294f 100644
+--- a/standalone-apps/app-lab-desktop/internal/board/operations.go
++++ b/standalone-apps/app-lab-desktop/internal/board/operations.go
+@@ -158,22 +158,12 @@ func InstallToolingIfMissing(ctx context.Context) error {
+ 		return nil
+ 	}
+ 
+-	// Otherwise we will let the arduino-cli install it
++	// package_index.json isn't embedded: arduino-cli fetches it itself,
++	// below, once the instance is initialized.
+ 	if err := dataDir.MkdirAll(); err != nil {
+ 		return err
+ 	}
+ 
+-	// Unpack package_index from resources
+-	f, err := packageIndex.Open("resources_index/package_index.tar.bz2")
+-	if err != nil {
+-		return err
+-	}
+-	defer f.Close()
+-	if err := extract.Archive(ctx, f, dataDir.String(), nil); err != nil {
+-		return err
+-	}
+-	f.Close()
+-
+ 	// Drop discoveries archives in downloads dir
+ 	downloadsDir := paths.New(cfg.GetConfiguration().GetDirectories().GetDownloads()).Join("packages")
+ 	if err := downloadsDir.MkdirAll(); err != nil {
+@@ -228,6 +218,14 @@ func InstallToolingIfMissing(ctx context.Context) error {
+ 		return err
+ 	}
+ 
++	// Fetch package_index.json now that the instance is initialized: it
++	// isn't embedded (unlike upstream's own build), so this first run
++	// needs the network to populate it.
++	updateStream, _ := commands.UpdateIndexStreamResponseToCallbackFunction(ctx, func(*rpc.DownloadProgress) {})
++	if err := srv.UpdateIndex(&rpc.UpdateIndexRequest{Instance: inst}, updateStream); err != nil {
++		return err
++	}
++
+ 	toolsInstalled = true
+ 	return nil
+ }
