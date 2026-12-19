@@ -15,14 +15,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "drm_info";
-  version = "2.10.0";
+  version = "2.11.0";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "emersion";
     repo = "drm_info";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QKF0frDPelwHOzf3r0tzSo7i1WfGhcFGJfxf2bj1+OE=";
+    hash = "sha256-RFyTIWQ9ZYejnkpmPvwkFpMQJ3bmRy74dOLsd0a8nsE=";
   };
 
   strictDeps = true;
