@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openinference-semantic-conventions";
-  version = "0.1.32";
+  version = "0.1.48";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Arize-ai";
     repo = "openinference";
     tag = "python-openinference-semantic-conventions-v${finalAttrs.version}";
-    hash = "sha256-rEF7Ijx3Zo3NHywFJFa5+QpXZjIWOvkQBie+54v/f8A=";
+    hash = "sha256-n6ZCoMF7joxrImgVPLAsF94OEBWZi+AV8jhMeZl/Dys=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/python/${finalAttrs.pname}";
