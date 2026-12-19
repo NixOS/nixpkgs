@@ -6,11 +6,11 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "0.4.41";
+  version = "0.4.42";
   pname = "libzen";
   src = fetchurl {
     url = "https://mediaarea.net/download/source/libzen/${finalAttrs.version}/libzen_${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-6yN9fT3Kbca6BocZQgon3gk0p4PMrrKGdWKzWvOQHi0=";
+    sha256 = "sha256-yv9HlVmO6EAEkJ/7tM+IcMnQhYzo2UQAkXRHroZUQtE=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
