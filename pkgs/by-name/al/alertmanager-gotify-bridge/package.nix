@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "alertmanager-gotify-bridge";
-  version = "2.3.3";
+  version = "2.3.4";
 
   src = fetchFromGitHub {
     owner = "DRuggeri";
     repo = "alertmanager_gotify_bridge";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gE2S4acervLsZauhkadWTbXjrdz5VhleedgPVxvvLps=";
+    hash = "sha256-kdiSRWK3cFBSlm+gRJ/4SMJzxjbkbyK+D8JPUe7fBJA=";
   };
 
-  vendorHash = "sha256-84eYyrEnkEfl3JRQhsTympMOJ6apKEaWQMAWzkaHDXE=";
+  vendorHash = "sha256-2939m89RotruceaKbuF1X5/YeAnKUz8FUKHEZWEoTSg=";
 
   ldflags = [
     "-s"
