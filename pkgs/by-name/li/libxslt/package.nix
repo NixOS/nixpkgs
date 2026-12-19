@@ -96,8 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     (lib.withFeature pythonSupport "python")
-    (lib.optionalString pythonSupport "PYTHON=${python3.pythonOnBuildForHost.interpreter}")
     (lib.withFeature cryptoSupport "crypto")
+  ]
+  ++ lib.optionals pythonSupport [
+    "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
   ];
 
   enableParallelBuilding = true;
