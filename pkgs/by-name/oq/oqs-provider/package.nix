@@ -56,5 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ rixxc ];
     platforms = lib.platforms.all;
+    problems.removal.message = "This package has been removed on unstable along with 'openssl_oqs' as mainline openssl 3.5.0+ ships with PQC primitives.";
   };
 })
