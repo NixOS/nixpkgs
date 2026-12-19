@@ -213,6 +213,7 @@
   ./programs/droidcam.nix
   ./programs/dublin-traceroute.nix
   ./programs/dux-calendar.nix
+  ./programs/dux-edit.nix
   ./programs/dux-files.nix
   ./programs/dux-search.nix
   ./programs/ente-auth.nix
