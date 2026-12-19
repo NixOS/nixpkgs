@@ -1,0 +1,2431 @@
+From d3815dbaa0898cc52f3b9d692a5b89f093a51952 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ole-Andr=C3=A9=20Rodlie?= <ole.andre.rodlie@gmail.com>
+Date: Sun, 22 Nov 2026 16:31:32 +0100
+Subject: [PATCH] Update to FFmpeg 6.1
+
+---
+ .../RenderWidgets/outputsettingsdialog.cpp    |  21 +-
+ src/cmake/friction-ffmpeg.cmake               |  10 +-
+ src/core/CMakeLists.txt                       |   2 +
+ src/core/CacheHandlers/samples.h              |   6 +-
+ .../FileCacheHandlers/audiostreamsdata.cpp    |  48 +-
+ src/core/FileCacheHandlers/soundreader.cpp    |   3 +-
+ src/core/Sound/esoundsettings.h               |   4 +-
+ src/core/Sound/soundmerger.cpp                |   3 +-
+ src/core/utils/ffmpeghelper.cpp               | 553 +++++++++++
+ src/core/utils/ffmpeghelper.h                 | 131 +++
+ src/core/videoencoder.cpp                     | 889 +++++++-----------
+ src/core/videoencoder.h                       | 168 +---
+ 12 files changed, 1111 insertions(+), 727 deletions(-)
+ create mode 100644 src/core/utils/ffmpeghelper.cpp
+ create mode 100644 src/core/utils/ffmpeghelper.h
+
+diff --git a/src/app/GUI/RenderWidgets/outputsettingsdialog.cpp b/src/app/GUI/RenderWidgets/outputsettingsdialog.cpp
+index 0098e381..b9d4687c 100644
+--- a/src/app/GUI/RenderWidgets/outputsettingsdialog.cpp
++++ b/src/app/GUI/RenderWidgets/outputsettingsdialog.cpp
+@@ -852,22 +852,13 @@ void OutputSettingsDialog::updateAvailableAudioChannelLayouts() {
+         currentCodec = mAudioCodecsList.at(codecId);
+     }
+     if(!currentCodec) return;
+-    const uint64_t *layouts = currentCodec->channel_layouts;
+-    if(!layouts) {
+-        mAudioChannelLayoutsList << AV_CH_LAYOUT_MONO;
+-        mAudioChannelLayoutsList << AV_CH_LAYOUT_STEREO;
+-        mAudioChannelLayoutsComboBox->addItem("Mono");
+-        mAudioChannelLayoutsComboBox->addItem("Stereo");
+-    } else {
+-        uint64_t layout = *layouts;
+-        while(layout != 0) {
+-            const QString layoutName = OutputSettings::sGetChannelsLayoutName(layout);
+-            mAudioChannelLayoutsList << layout;
+-            mAudioChannelLayoutsComboBox->addItem(layoutName);
+-            layouts++;
+-            layout = *layouts;
+-        }
++
++    const auto layouts = Friction::Utils::FFmpegHelper::getSupportedLayouts(currentCodec);
++    for (const auto& info : layouts) {
++        mAudioChannelLayoutsList << info.mask;
++        mAudioChannelLayoutsComboBox->addItem(info.name);
+     }
++
+     if(mAudioChannelLayoutsComboBox->findText(lastSet) != -1) {
+         mAudioChannelLayoutsComboBox->setCurrentText(lastSet);
+     } else if(mAudioChannelLayoutsComboBox->findText("Stereo")) {
+diff --git a/src/cmake/friction-ffmpeg.cmake b/src/cmake/friction-ffmpeg.cmake
+index ff535b8b..6fb40ac1 100644
+--- a/src/cmake/friction-ffmpeg.cmake
++++ b/src/cmake/friction-ffmpeg.cmake
+@@ -29,11 +29,11 @@ if(WIN32)
+         swresample)
+     set(FFMPEG_LIBRARIES_DIRS ${CMAKE_SOURCE_DIR}/sdk/bin)
+ else()
+-    pkg_check_modules(AVFORMAT REQUIRED libavformat)
+-    pkg_check_modules(AVCODEC REQUIRED libavcodec)
+-    pkg_check_modules(AVUTIL REQUIRED libavutil)
+-    pkg_check_modules(SWSCALE REQUIRED libswscale)
+-    pkg_check_modules(SWRESAMPLE REQUIRED libswresample)
++    pkg_check_modules(AVFORMAT REQUIRED libavformat>=60)
++    pkg_check_modules(AVCODEC REQUIRED libavcodec>=60)
++    pkg_check_modules(AVUTIL REQUIRED libavutil>=58)
++    pkg_check_modules(SWSCALE REQUIRED libswscale>=7)
++    pkg_check_modules(SWRESAMPLE REQUIRED libswresample>=4)
+     set(FFMPEG_INCLUDE_DIRS ${AVFORMAT_INCLUDE_DIRS})
+     set(FFMPEG_LIBRARIES
+         ${AVFORMAT_LIBRARIES}
+diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
+index b0b0e18a..4a160350 100644
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -380,6 +380,7 @@ set(
+     renderinstancesettings.cpp
+     videoencoder.cpp
+     svgo.cpp
++    utils/ffmpeghelper.cpp
+ )
+ 
+ set(
+@@ -723,6 +724,7 @@ set(
+     videoencoder.h
+     formatoptions.h
+     svgo.h
++    utils/ffmpeghelper.h
+ )
+ 
+ add_library(${PROJECT_NAME} SHARED ${HEADERS} ${SOURCES} coreresources.qrc)
+diff --git a/src/core/CacheHandlers/samples.h b/src/core/CacheHandlers/samples.h
+index 8623d1c3..6e9aad3b 100644
+--- a/src/core/CacheHandlers/samples.h
++++ b/src/core/CacheHandlers/samples.h
+@@ -33,6 +33,8 @@
+ #include "ReadWrite/ereadstream.h"
+ #include "ReadWrite/ewritestream.h"
+ 
++#include "utils/ffmpeghelper.h"
++
+ extern "C" {
+     #include <libavutil/samplefmt.h>
+     #include <libavutil/channel_layout.h>
+@@ -51,7 +53,7 @@ protected:
+         fSampleRate(sampleRate),
+         fSampleSize(uint(av_get_bytes_per_sample(format))),
+         fChannelLayout(channelLayout),
+-        fNChannels(av_get_channel_layout_nb_channels(channelLayout)),
++        fNChannels(uint(Friction::Utils::FFmpegHelper::getNbChannels(channelLayout))),
+         fSampleRange(range), fData(data) {
+     }
+ 
+@@ -64,7 +66,7 @@ protected:
+         fSampleRate(sampleRate),
+         fSampleSize(uint(av_get_bytes_per_sample(format))),
+         fChannelLayout(channelLayout),
+-        fNChannels(av_get_channel_layout_nb_channels(channelLayout)),
++        fNChannels(uint(Friction::Utils::FFmpegHelper::getNbChannels(channelLayout))),
+         fSampleRange(range) {
+         const auto bytes = static_cast<ulong>(fSampleRange.span())*fSampleSize;
+         if(fPlanar) {
+diff --git a/src/core/FileCacheHandlers/audiostreamsdata.cpp b/src/core/FileCacheHandlers/audiostreamsdata.cpp
+index 2e68bbd6..62825ca0 100644
+--- a/src/core/FileCacheHandlers/audiostreamsdata.cpp
++++ b/src/core/FileCacheHandlers/audiostreamsdata.cpp
+@@ -45,29 +45,45 @@ stdsptr<const AudioStreamsData> AudioStreamsData::sOpen(
+     return result;
+ }
+ 
+-void AudioStreamsData::updateSwrContext() {
+-    if(mLocked) {
++void AudioStreamsData::updateSwrContext()
++{
++    if (mLocked) {
+         mUpdateSwrPlanned = true;
+         return;
+     }
+     mUpdateSwrPlanned = false;
+ 
+     const auto audCodecPars = fAudioStream->codecpar;
+-    const auto sampleFormat = static_cast<AVSampleFormat>(audCodecPars->format);
+ 
+-    if(fSwrContext) swr_free(&fSwrContext);
+-    fSwrContext = swr_alloc();
+-    av_opt_set_int(fSwrContext, "in_channel_count",  audCodecPars->channels, 0);
+-    av_opt_set_int(fSwrContext, "out_channel_count", eSoundSettings::sChannelCount(), 0);
+-    av_opt_set_int(fSwrContext, "in_channel_layout",  audCodecPars->channel_layout, 0);
+-    av_opt_set_int(fSwrContext, "out_channel_layout", eSoundSettings::sChannelLayout(), 0);
+-    av_opt_set_int(fSwrContext, "in_sample_rate", audCodecPars->sample_rate, 0);
+-    av_opt_set_int(fSwrContext, "out_sample_rate", eSoundSettings::sSampleRate(), 0);
+-    av_opt_set_sample_fmt(fSwrContext, "in_sample_fmt", sampleFormat, 0);
+-    av_opt_set_sample_fmt(fSwrContext, "out_sample_fmt", eSoundSettings::sSampleFormat(),  0);
+-    swr_init(fSwrContext);
+-    if(!swr_is_initialized(fSwrContext)) {
+-        RuntimeThrow("Resampler has not been properly initialized");
++    AVChannelLayout out_layout;
++    uint64_t out_mask = eSoundSettings::sChannelLayout();
++    if (out_mask == 0) out_mask = AV_CH_LAYOUT_STEREO;
++    av_channel_layout_from_mask(&out_layout, out_mask);
++
++    if (fSwrContext) { swr_free(&fSwrContext); }
++
++    int ret = swr_alloc_set_opts2(&fSwrContext,
++                                  &out_layout,
++                                  eSoundSettings::sSampleFormat(),
++                                  eSoundSettings::sSampleRate(),
++                                  &audCodecPars->ch_layout,
++                                  static_cast<AVSampleFormat>(audCodecPars->format),
++                                  audCodecPars->sample_rate,
++                                  0, nullptr);
++
++    av_channel_layout_uninit(&out_layout);
++
++    if (ret < 0) {
++        char errbuf[256];
++        av_strerror(ret, errbuf, sizeof(errbuf));
++        RuntimeThrow(QString("Resampler allocation failed: %1").arg(errbuf).toStdString().c_str());
++    }
++
++    ret = swr_init(fSwrContext);
++    if (ret < 0) {
++        char errbuf[256];
++        av_strerror(ret, errbuf, sizeof(errbuf));
++        RuntimeThrow(QString("Resampler init failed: %1").arg(errbuf).toStdString().c_str());
+     }
+ }
+ 
+diff --git a/src/core/FileCacheHandlers/soundreader.cpp b/src/core/FileCacheHandlers/soundreader.cpp
+index 8beb75d2..942e9737 100644
+--- a/src/core/FileCacheHandlers/soundreader.cpp
++++ b/src/core/FileCacheHandlers/soundreader.cpp
+@@ -28,6 +28,7 @@
+ #include "CacheHandlers/soundcachehandler.h"
+ #include "CacheHandlers/soundcachecontainer.h"
+ #include "Sound/soundcomposition.h"
++#include "utils/ffmpeghelper.h"
+ 
+ void SoundReader::beforeProcessing(const Hardware) {
+     mOpenedAudio->lock();
+@@ -73,7 +74,7 @@ void SoundReader::readFrame() {
+     const AVSampleFormat dstSampleFormat = mSettings.fSampleFormat;
+     const uint64_t dstChLayout = mSettings.fChannelLayout;
+     const uint dstSampleSize = static_cast<uint>(mSettings.bytesPerSample());
+-    const int dstChCount = av_get_channel_layout_nb_channels(dstChLayout);
++    const int dstChCount = Friction::Utils::FFmpegHelper::getNbChannels(dstChLayout);
+     const bool dstPlanar = mSettings.planarFormat();
+ 
+     const auto formatContext = mOpenedAudio->fFormatContext;
+diff --git a/src/core/Sound/esoundsettings.h b/src/core/Sound/esoundsettings.h
+index b7d155e2..4795a5ea 100644
+--- a/src/core/Sound/esoundsettings.h
++++ b/src/core/Sound/esoundsettings.h
+@@ -34,6 +34,8 @@ extern "C" {
+ 
+ #include "../core_global.h"
+ 
++#include "utils/ffmpeghelper.h"
++
+ struct CORE_EXPORT eSoundSettingsData {
+     int fSampleRate = 44100;
+     AVSampleFormat fSampleFormat = AV_SAMPLE_FMT_S16;
+@@ -44,7 +46,7 @@ struct CORE_EXPORT eSoundSettingsData {
+     }
+ 
+     int channelCount() const {
+-        return av_get_channel_layout_nb_channels(fChannelLayout);
++        return Friction::Utils::FFmpegHelper::getNbChannels(fChannelLayout);
+     }
+ 
+     int bytesPerSample() const {
+diff --git a/src/core/Sound/soundmerger.cpp b/src/core/Sound/soundmerger.cpp
+index 243a87c4..daba267c 100644
+--- a/src/core/Sound/soundmerger.cpp
++++ b/src/core/Sound/soundmerger.cpp
+@@ -24,6 +24,7 @@
+ // Fork of enve - Copyright (C) 2016-2020 Maurycy Liebner
+ 
+ #include "soundmerger.h"
++#include "utils/ffmpeghelper.h"
+ 
+ template <typename T>
+ void mergePlanarDataUnsigned(T const * const * const src,
+@@ -363,7 +364,7 @@ void SoundMerger::process() {
+ 
+             const AVSampleFormat sampleFormat = mSettings.fSampleFormat;
+             const uint64_t chLayout = mSettings.fChannelLayout;
+-            const int chCount = av_get_channel_layout_nb_channels(chLayout);
++            const int chCount = Friction::Utils::FFmpegHelper::getNbChannels(chLayout);
+ 
+             struct SwrContext * swrContext = swr_alloc();
+             av_opt_set_int(swrContext, "in_channel_count", chCount, 0);
+diff --git a/src/core/utils/ffmpeghelper.cpp b/src/core/utils/ffmpeghelper.cpp
+new file mode 100644
+index 00000000..1878b235
+--- /dev/null
++++ b/src/core/utils/ffmpeghelper.cpp
+@@ -0,0 +1,553 @@
++/*
++#
++# Friction - https://friction.graphics
++#
++# Copyright (c) Ole-André Rodlie and contributors
++#
++# This program is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, version 3.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++# See 'README.md' for more information.
++#
++*/
++
++#include "ffmpeghelper.h"
++
++using namespace Friction::Utils;
++
++int FFmpegHelper::setCodecLayout(AVCodecContext *c,
++                                 uint64_t mask)
++{
++    av_channel_layout_uninit(&c->ch_layout);
++    return av_channel_layout_from_mask(&c->ch_layout, mask);
++}
++
++int FFmpegHelper::setFrameLayout(AVFrame *frame,
++                                 uint64_t mask)
++{
++    av_channel_layout_uninit(&frame->ch_layout);
++    return av_channel_layout_from_mask(&frame->ch_layout, mask);
++}
++
++bool FFmpegHelper::compareLayout(const AVChannelLayout &frameLayout,
++                                 uint64_t mask)
++{
++    AVChannelLayout maskLayout;
++    if (av_channel_layout_from_mask(&maskLayout, mask) < 0) {
++        return false;
++    }
++    int result = av_channel_layout_compare(&frameLayout, &maskLayout);
++    av_channel_layout_uninit(&maskLayout);
++    return result == 0;
++}
++
++int FFmpegHelper::getNbChannels(uint64_t layoutMask)
++{
++    if (layoutMask == 0) { return 0; }
++    AVChannelLayout layout;
++    if (av_channel_layout_from_mask(&layout, layoutMask) < 0) {
++        return 0;
++    }
++    int n = layout.nb_channels;
++    av_channel_layout_uninit(&layout);
++    return n;
++}
++
++uint64_t FFmpegHelper::getLayoutMask(const AVChannelLayout *layout)
++{
++    if (!layout || layout->order == AV_CHANNEL_ORDER_UNSPEC) {
++        return 0;
++    }
++    if (layout->order == AV_CHANNEL_ORDER_NATIVE) {
++        return layout->u.mask;
++    }
++    return 0;
++}
++
++bool FFmpegHelper::isValidProfile(const AVCodec *codec,
++                                  const int profile)
++{
++    if (profile < 0 || !codec) { return false; }
++    switch (codec->id) {
++    case AV_CODEC_ID_H264:
++        switch (profile) {
++        case FF_PROFILE_H264_BASELINE:
++        case FF_PROFILE_H264_MAIN:
++        case FF_PROFILE_H264_HIGH:
++            return true;
++        default:;
++        }
++        break;
++    case AV_CODEC_ID_PRORES:
++        switch (profile) {
++        case FF_PROFILE_PRORES_PROXY:
++        case FF_PROFILE_PRORES_LT:
++        case FF_PROFILE_PRORES_STANDARD:
++        case FF_PROFILE_PRORES_HQ:
++        case FF_PROFILE_PRORES_4444:
++        case FF_PROFILE_PRORES_XQ:
++            return true;
++        default:;
++        }
++        break;
++    case AV_CODEC_ID_AV1:
++        switch (profile) {
++        case FF_PROFILE_AV1_MAIN:
++        case FF_PROFILE_AV1_HIGH:
++        case FF_PROFILE_AV1_PROFESSIONAL:
++            return true;
++        default:;
++        }
++        break;
++    case AV_CODEC_ID_VP9:
++        switch (profile) {
++        case FF_PROFILE_VP9_0:
++        case FF_PROFILE_VP9_1:
++        case FF_PROFILE_VP9_2:
++        case FF_PROFILE_VP9_3:
++            return true;
++        default:;
++        }
++        break;
++    case AV_CODEC_ID_MPEG4:
++        switch (profile) {
++        case FF_PROFILE_MPEG4_SIMPLE:
++        case FF_PROFILE_MPEG4_CORE:
++        case FF_PROFILE_MPEG4_MAIN:
++            return true;
++        default:;
++        }
++        break;
++    case AV_CODEC_ID_VC1:
++        switch (profile) {
++        case FF_PROFILE_VC1_SIMPLE:
++        case FF_PROFILE_VC1_MAIN:
++        case FF_PROFILE_VC1_COMPLEX:
++        case FF_PROFILE_VC1_ADVANCED:
++            return true;
++        default:;
++        }
++        break;
++    default:;
++    }
++    return false;
++}
++
++void FFmpegHelper::openVideo(AVFormatContext * const oc,
++                             const AVCodec * const codec,
++                             OutputStream * const ost)
++{
++    AVCodecContext * const c = ost->fCodec;
++    ost->fNextPts = 0;
++
++    c->time_base = ost->fStream->time_base;
++    c->framerate = av_inv_q(c->time_base);
++
++    if (oc->oformat->flags & AVFMT_GLOBALHEADER) {
++        c->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
++    }
++
++    if (c->pix_fmt == AV_PIX_FMT_NONE) {
++        switch (codec->id) {
++        case AV_CODEC_ID_PRORES:
++            c->pix_fmt = (c->profile == FF_PROFILE_PRORES_4444 ||
++                          c->profile == FF_PROFILE_PRORES_XQ)
++                             ? AV_PIX_FMT_YUVA444P10 : AV_PIX_FMT_YUV422P10;
++            break;
++        case AV_CODEC_ID_VP8:
++        case AV_CODEC_ID_VP9:
++        case AV_CODEC_ID_WEBP:
++            c->pix_fmt = AV_PIX_FMT_YUVA420P;
++            break;
++        default:
++            c->pix_fmt = AV_PIX_FMT_YUV420P;
++            break;
++        }
++    }
++
++    int ret = avcodec_open2(c, codec, nullptr);
++    if (ret < 0) { AV_RuntimeThrow(ret, "Could not open codec"); }
++
++    ost->fDstFrame = allocPicture(c->pix_fmt,
++                                  c->width,
++                                  c->height);
++    if (!ost->fDstFrame) { RuntimeThrow("Could not allocate picture"); }
++
++    ret = avcodec_parameters_from_context(ost->fStream->codecpar, c);
++    if (ret < 0) { AV_RuntimeThrow(ret, "Could not copy the stream parameters"); }
++}
++
++void FFmpegHelper::openAudio(const AVCodec * const codec,
++                             OutputStream * const ost,
++                             const AVSampleFormat sampleFormat,
++                             const uint64_t channelLayout,
++                             const int sampleRate)
++{
++    AVCodecContext * const c = ost->fCodec;
++
++    const int ret = avcodec_open2(c, codec, nullptr);
++    if (ret < 0) { AV_RuntimeThrow(ret, "Could not open codec"); }
++
++    ost->fNextPts = 0;
++
++    const bool varFS = c->codec->capabilities & AV_CODEC_CAP_VARIABLE_FRAME_SIZE;
++    const int nb_samples = varFS ? 10000 : c->frame_size;
++
++    uint64_t codecMask = getLayoutMask(&c->ch_layout);
++    if (codecMask == 0 && c->ch_layout.nb_channels > 0) {
++        AVChannelLayout tempLayout;
++        av_channel_layout_default(&tempLayout, c->ch_layout.nb_channels);
++        codecMask = tempLayout.u.mask;
++        av_channel_layout_uninit(&tempLayout);
++    }
++
++    ost->fDstFrame = allocAudioFrame(c->sample_fmt,
++                                     codecMask,
++                                     c->sample_rate,
++                                     nb_samples);
++    if (!ost->fDstFrame) { RuntimeThrow("Could not alloc audio frame"); }
++
++    ost->fSrcFrame = allocAudioFrame(sampleFormat,
++                                     channelLayout,
++                                     sampleRate,
++                                     nb_samples);
++    if (!ost->fSrcFrame) { RuntimeThrow("Could not alloc temporary audio frame"); }
++
++    /* copy the stream parameters to the muxer */
++    const int parRet = avcodec_parameters_from_context(ost->fStream->codecpar, c);
++    if (parRet < 0) { AV_RuntimeThrow(parRet, "Could not copy the stream parameters"); }
++}
++
++AVFrame *FFmpegHelper::allocAudioFrame(AVSampleFormat sample_fmt,
++                                       const uint64_t &channel_layout,
++                                       const int sample_rate,
++                                       const int nb_samples)
++{
++    AVFrame* frame = av_frame_alloc();
++
++    if (!frame) { RuntimeThrow("Error allocating an audio frame"); }
++
++    frame->format = sample_fmt;
++    setFrameLayout(frame, channel_layout);
++    frame->sample_rate = sample_rate;
++    frame->nb_samples = nb_samples;
++
++    if (nb_samples) {
++        const int ret = av_frame_get_buffer(frame, 0);
++        if (ret < 0) {
++            av_frame_free(&frame);
++            AV_RuntimeThrow(ret, "Error allocating an audio buffer");
++        }
++    }
++
++    return frame;
++}
++
++void FFmpegHelper::encodeAudioFrame(AVFormatContext * const oc,
++                                    OutputStream * const ost,
++                                    AVFrame * const frame,
++                                    bool * const encodeAudio)
++{
++    const int ret = avcodec_send_frame(ost->fCodec, frame);
++    if (ret < 0) { AV_RuntimeThrow(ret, "Error submitting a frame for encoding"); }
++
++    AVPacket *pkt = av_packet_alloc();
++    if (!pkt) { RuntimeThrow("Could not allocate audio AVPacket"); }
++
++    while (true) {
++        av_packet_unref(pkt);
++        const int recRet = avcodec_receive_packet(ost->fCodec, pkt);
++        if (recRet >= 0) {
++            av_packet_rescale_ts(pkt, ost->fCodec->time_base, ost->fStream->time_base);
++            pkt->stream_index = ost->fStream->index;
++
++            const int interRet = av_interleaved_write_frame(oc, pkt);
++            if (interRet < 0) {
++                av_packet_free(&pkt);
++                AV_RuntimeThrow(interRet, "Error while writing audio frame");
++            }
++        } else if (recRet == AVERROR(EAGAIN) || recRet == AVERROR_EOF) {
++            *encodeAudio = (recRet == AVERROR(EAGAIN));
++            break;
++        } else {
++            av_packet_free(&pkt);
++            AV_RuntimeThrow(recRet, "Error encoding an audio frame");
++        }
++    }
++
++    av_packet_free(&pkt);
++}
++
++AVFrame* FFmpegHelper::allocPicture(AVPixelFormat pix_fmt,
++                                    const int width,
++                                    const int height)
++{
++    AVFrame* picture = av_frame_alloc();
++    if (!picture) { RuntimeThrow("Could not allocate frame"); }
++
++    picture->format = pix_fmt;
++    picture->width  = width;
++    picture->height = height;
++
++    const int ret = av_frame_get_buffer(picture, 32);
++    if (ret < 0) {
++        av_frame_free(&picture);
++        AV_RuntimeThrow(ret, "Could not allocate frame data");
++    }
++
++    return picture;
++}
++
++AVFrame *FFmpegHelper::getVideoFrame(OutputStream * const ost,
++                                     const sk_sp<SkImage> &image)
++{
++    if (!image) {  RuntimeThrow("Missing image frame"); }
++
++    AVCodecContext *c = ost->fCodec;
++
++    if (c->width != image->width() || c->height != image->height()) {
++        RuntimeThrow("Image size don't match codec size");
++    }
++
++    ost->fSwsCtx = sws_getCachedContext(ost->fSwsCtx,
++                                        c->width, c->height,
++                                        AV_PIX_FMT_RGBA,
++                                        c->width, c->height,
++                                        c->pix_fmt, SWS_BICUBIC,
++                                        nullptr, nullptr, nullptr);
++    if (!ost->fSwsCtx) {
++        RuntimeThrow("Cannot initialize the conversion context");
++    }
++
++    SkPixmap pixmap;
++    SkBitmap unpremulBitmap;
++
++    if (!image->peekPixels(&pixmap)) {
++        RuntimeThrow("Could not peek image pixels");
++    }
++
++    // check if we need to convert to "unpremultiplied"
++    const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(c->pix_fmt);
++    const bool hasAlpha = desc && (desc->flags & AV_PIX_FMT_FLAG_ALPHA);
++    const bool unpremul = hasAlpha && (c->codec_id == AV_CODEC_ID_PNG ||
++                                       c->codec_id == AV_CODEC_ID_VP9 ||
++                                       c->codec_id == AV_CODEC_ID_VP8);
++    if (unpremul) {
++        SkImageInfo unpremulInfo = SkImageInfo::Make(pixmap.width(),
++                                                     pixmap.height(),
++                                                     kRGBA_8888_SkColorType,
++                                                     kUnpremul_SkAlphaType,
++                                                     pixmap.info().refColorSpace());
++        if (unpremulBitmap.tryAllocPixels(unpremulInfo)) {
++            const bool converted = image->readPixels(unpremulInfo,
++                                                     unpremulBitmap.getPixels(),
++                                                     unpremulBitmap.rowBytes(),
++                                                     0, 0);
++            if (converted) { unpremulBitmap.peekPixels(&pixmap); }
++        }
++    }
++
++    const uint8_t * const dstSk[] = { static_cast<uint8_t*>(pixmap.writable_addr()) };
++    int linesizesSk[4];
++
++    av_image_fill_linesizes(linesizesSk, AV_PIX_FMT_RGBA, pixmap.width());
++    linesizesSk[0] = static_cast<int>(pixmap.rowBytes());
++
++    const int ret = av_frame_make_writable(ost->fDstFrame);
++    if (ret < 0) { AV_RuntimeThrow(ret, "Could not make AVFrame writable"); }
++
++    sws_scale(ost->fSwsCtx,
++              dstSk,
++              linesizesSk,
++              0,
++              pixmap.height(),
++              ost->fDstFrame->data,
++              ost->fDstFrame->linesize);
++
++    ost->fDstFrame->pts = ost->fNextPts++;
++
++    return ost->fDstFrame;
++}
++
++void FFmpegHelper::writeVideoFrame(AVFormatContext * const oc,
++                                   OutputStream * const ost,
++                                   const sk_sp<SkImage> &image,
++                                   bool * const encodeVideo)
++{
++    AVCodecContext * const c = ost->fCodec;
++
++    AVFrame * frame = nullptr;
++    try {
++        frame = getVideoFrame(ost, image);
++    } catch (...) {
++        RuntimeThrow("Failed to retrieve video frame");
++    }
++
++    const int sendRet = avcodec_send_frame(c, frame);
++    if (sendRet < 0) { AV_RuntimeThrow(sendRet, "Error submitting a frame for encoding"); }
++
++    AVPacket *pkt = av_packet_alloc();
++    if (!pkt) { RuntimeThrow("Could not allocate AVPacket"); }
++
++    while (true) {
++        av_packet_unref(pkt);
++        const int recRet = avcodec_receive_packet(c, pkt);
++        if (recRet == 0) {
++            av_packet_rescale_ts(pkt, c->time_base, ost->fStream->time_base);
++
++            if (ost->fFrameDuration <= 0) {
++                AVRational frameBase;
++                if (ost->fStream->avg_frame_rate.num > 0 &&
++                    ost->fStream->avg_frame_rate.den > 0) {
++                    frameBase = av_inv_q(ost->fStream->avg_frame_rate);
++                } else {
++                    frameBase = c->time_base;
++                }
++
++                ost->fFrameDuration = av_rescale_q(1, frameBase,
++                                                   ost->fStream->time_base);
++                if (ost->fFrameDuration <= 0) { ost->fFrameDuration = 1; }
++            }
++
++            pkt->duration = ost->fFrameDuration;
++            pkt->stream_index = ost->fStream->index;
++
++            const int interRet = av_interleaved_write_frame(oc, pkt);
++            if (interRet < 0) {
++                av_packet_free(&pkt);
++                AV_RuntimeThrow(interRet, "Error while writing video frame");
++            }
++        } else if (recRet == AVERROR(EAGAIN) || recRet == AVERROR_EOF) {
++            *encodeVideo = (recRet != AVERROR_EOF);
++            break;
++        } else {
++            av_packet_free(&pkt);
++            AV_RuntimeThrow(recRet, "Error encoding a video frame");
++        }
++    }
++
++    av_packet_free(&pkt);
++}
++
++void FFmpegHelper::flushStream(OutputStream * const ost,
++                               AVFormatContext * const formatCtx)
++{
++    if (!ost || !ost->fCodec) { return; }
++
++    int sendRet = avcodec_send_frame(ost->fCodec, nullptr);
++    if (sendRet < 0 && sendRet != AVERROR_EOF) { return; }
++
++    AVPacket *pkt = av_packet_alloc();
++    if (!pkt) { RuntimeThrow("Could not allocate AVPacket for flushing"); }
++
++    while (true) {
++        av_packet_unref(pkt);
++
++        int ret = avcodec_receive_packet(ost->fCodec, pkt);
++
++        if (ret == AVERROR_EOF) {
++            // encoder is empty
++            break;
++        } else if (ret == AVERROR(EAGAIN)) {
++            // should not happen
++            break;
++        } else if (ret < 0) {
++            av_packet_free(&pkt);
++            AV_RuntimeThrow(ret, "Error encoding a frame during flush");
++        }
++
++        if (pkt->pts != AV_NOPTS_VALUE) {
++            pkt->pts = av_rescale_q(pkt->pts,
++                                    ost->fCodec->time_base,
++                                    ost->fStream->time_base);
++        }
++        if (pkt->dts != AV_NOPTS_VALUE) {
++            pkt->dts = av_rescale_q(pkt->dts,
++                                    ost->fCodec->time_base,
++                                    ost->fStream->time_base);
++        }
++
++        if (ost->fFrameDuration <= 0) {
++            AVRational frameBase;
++            if (ost->fStream->avg_frame_rate.num > 0 &&
++                ost->fStream->avg_frame_rate.den > 0) {
++                frameBase = av_inv_q(ost->fStream->avg_frame_rate);
++            } else {
++                frameBase = ost->fCodec->time_base;
++            }
++
++            ost->fFrameDuration = av_rescale_q(1, frameBase,
++                                               ost->fStream->time_base);
++            if (ost->fFrameDuration <= 0) { ost->fFrameDuration = 1; }
++        }
++
++        pkt->duration = ost->fFrameDuration;
++        pkt->stream_index = ost->fStream->index;
++
++        int interRet = av_interleaved_write_frame(formatCtx, pkt);
++        if (interRet < 0) {
++            av_packet_free(&pkt);
++            AV_RuntimeThrow(interRet, "Error while writing flushed frame");
++        }
++    }
++
++    av_packet_free(&pkt);
++}
++
++void FFmpegHelper::closeStream(OutputStream * const ost)
++{
++    if (!ost) { return; }
++    if (ost->fCodec) {
++        avcodec_free_context(&ost->fCodec);
++    }
++    if (ost->fDstFrame) { av_frame_free(&ost->fDstFrame); }
++    if (ost->fSrcFrame) { av_frame_free(&ost->fSrcFrame); }
++    if (ost->fSwsCtx) { sws_freeContext(ost->fSwsCtx); }
++    if (ost->fSwrCtx) { swr_free(&ost->fSwrCtx); }
++
++    *ost = OutputStream();
++}
++
++QList<FFmpegHelper::ChannelLayoutInfo>
++FFmpegHelper::getSupportedLayouts(const AVCodec *codec)
++{
++    QList<ChannelLayoutInfo> list;
++    if (!codec) { return  list; }
++    const AVChannelLayout* layouts = codec->ch_layouts;
++    if (!layouts) {
++        list.append({AV_CH_LAYOUT_MONO, "Mono"});
++        list.append({AV_CH_LAYOUT_STEREO, "Stereo"});
++    } else {
++        for (int i = 0; layouts[i].nb_channels > 0; i++) {
++            uint64_t mask = 0;
++            if (layouts[i].order == AV_CHANNEL_ORDER_NATIVE) {
++                mask = layouts[i].u.mask;
++            } else {
++                AVChannelLayout temp;
++                av_channel_layout_default(&temp, layouts[i].nb_channels);
++                mask = temp.u.mask;
++                av_channel_layout_uninit(&temp);
++            }
++            if (mask > 0) {
++                char buf[64];
++                av_channel_layout_describe(&layouts[i], buf, sizeof(buf));
++                QString layoutName = QString::fromUtf8(buf);
++                if (!layoutName.isEmpty()) {
++                    layoutName[0] = layoutName[0].toUpper();
++                }
++                ChannelLayoutInfo info{mask, layoutName};
++                list.append(info);
++            }
++        }
++    }
++    return list;
++}
+diff --git a/src/core/utils/ffmpeghelper.h b/src/core/utils/ffmpeghelper.h
+new file mode 100644
+index 00000000..78474e8d
+--- /dev/null
++++ b/src/core/utils/ffmpeghelper.h
+@@ -0,0 +1,131 @@
++/*
++#
++# Friction - https://friction.graphics
++#
++# Copyright (c) Ole-André Rodlie and contributors
++#
++# This program is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, version 3.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++# See 'README.md' for more information.
++#
++*/
++
++#ifndef FRICTION_FFMPEG_HELPER_H
++#define FRICTION_FFMPEG_HELPER_H
++
++#include "core_global.h"
++#include "exceptions.h"
++
++#include "include/core/SkImage.h"
++
++#include <QString>
++#include <QList>
++
++extern "C" {
++#include <libavformat/avformat.h>
++#include <libavcodec/avcodec.h>
++#include <libavutil/frame.h>
++#include <libavutil/channel_layout.h>
++#include <libswscale/swscale.h>
++#include <libswresample/swresample.h>
++#include <libavutil/imgutils.h>
++}
++
++#define AV_RuntimeThrow(errId, message) \
++{ \
++    char * const errMsg = new char[AV_ERROR_MAX_STRING_SIZE]; \
++    av_make_error_string(errMsg, AV_ERROR_MAX_STRING_SIZE, errId); \
++    try { \
++            RuntimeThrow(errMsg); \
++    } catch(...) { \
++            delete[] errMsg; \
++            RuntimeThrow(message); \
++    } \
++}
++
++namespace Friction
++{
++    namespace Utils
++    {
++        class CORE_EXPORT FFmpegHelper
++        {
++        public:
++            struct ChannelLayoutInfo
++            {
++                uint64_t mask;
++                QString name;
++            };
++
++            typedef struct OutputStream
++            {
++                int64_t fNextPts;
++                AVStream *fStream = nullptr;
++                AVCodecContext *fCodec = nullptr;
++                AVFrame *fDstFrame = nullptr;
++                AVFrame *fSrcFrame = nullptr;
++                struct SwsContext *fSwsCtx = nullptr;
++                struct SwrContext *fSwrCtx = nullptr;
++                int64_t fFrameDuration = 0;
++            } OutputStream;
++
++            static int setCodecLayout(AVCodecContext *c,
++                                      uint64_t mask);
++            static int setFrameLayout(AVFrame *frame,
++                                      uint64_t mask);
++            static bool compareLayout(const AVChannelLayout &frameLayout,
++                                      uint64_t mask);
++
++            static int getNbChannels(uint64_t layoutMask);
++
++            static uint64_t getLayoutMask(const AVChannelLayout* layout);
++            static QList<ChannelLayoutInfo> getSupportedLayouts(const AVCodec* codec);
++
++            static bool isValidProfile(const AVCodec *codec,
++                                       const int profile);
++
++            static void openVideo(AVFormatContext * const oc,
++                                  const AVCodec * const codec,
++                                  OutputStream * const ost);
++            static void openAudio(const AVCodec * const codec,
++                                  OutputStream * const ost,
++                                  const AVSampleFormat sampleFormat,
++                                  const uint64_t channelLayout,
++                                  const int sampleRate);
++
++            static AVFrame* allocAudioFrame(enum AVSampleFormat sample_fmt,
++                                            const uint64_t& channel_layout,
++                                            const int sample_rate,
++                                            const int nb_samples);
++            static void encodeAudioFrame(AVFormatContext * const oc,
++                                         FFmpegHelper::OutputStream * const ost,
++                                         AVFrame * const frame,
++                                         bool * const encodeAudio);
++
++            static AVFrame* allocPicture(enum AVPixelFormat pix_fmt,
++                                         const int width,
++                                         const int height);
++            static AVFrame* getVideoFrame(OutputStream * const ost,
++                                          const sk_sp<SkImage> &image);
++            static void writeVideoFrame(AVFormatContext * const oc,
++                                        FFmpegHelper::OutputStream * const ost,
++                                        const sk_sp<SkImage> &image,
++                                        bool * const encodeVideo);
++
++            static void flushStream(FFmpegHelper::OutputStream * const ost,
++                                    AVFormatContext * const formatCtx);
++            static void closeStream(FFmpegHelper::OutputStream * const ost);
++        };
++    }
++}
++
++#endif // FRICTION_FFMPEG_HELPER_H
+diff --git a/src/core/videoencoder.cpp b/src/core/videoencoder.cpp
+index 59914ad9..8d380f18 100644
+--- a/src/core/videoencoder.cpp
++++ b/src/core/videoencoder.cpp
+@@ -24,193 +24,168 @@
+ // Fork of enve - Copyright (C) 2016-2020 Maurycy Liebner
+ 
+ #include "videoencoder.h"
+-#include <QByteArray>
+-#include "Boxes/boxrendercontainer.h"
+ #include "CacheHandlers/sceneframecontainer.h"
+ #include "canvas.h"
+-
+-#define AV_RuntimeThrow(errId, message) \
+-{ \
+-    char * const errMsg = new char[AV_ERROR_MAX_STRING_SIZE]; \
+-    av_make_error_string(errMsg, AV_ERROR_MAX_STRING_SIZE, errId); \
+-    try { \
+-        RuntimeThrow(errMsg); \
+-    } catch(...) { \
+-        delete[] errMsg; \
+-        RuntimeThrow(message); \
+-    } \
+-}
++#include "Sound/soundcomposition.h"
+ 
+ using namespace Friction::Core;
++using namespace Friction::Utils;
+ 
+ VideoEncoder *VideoEncoder::sInstance = nullptr;
+ 
+-VideoEncoder::VideoEncoder() {
+-    Q_ASSERT(!sInstance);
+-    sInstance = this;
+-}
+-
+-void VideoEncoder::addContainer(const stdsptr<SceneFrameContainer>& cont) {
+-    if(!cont) return;
+-    mNextContainers.append(cont);
+-    if(getState() < eTaskState::qued || getState() > eTaskState::processing) queTask();
+-}
+-
+-void VideoEncoder::addContainer(const stdsptr<Samples>& cont) {
+-    if(!cont) return;
+-    mNextSoundConts.append(cont);
+-    if(getState() < eTaskState::qued || getState() > eTaskState::processing) queTask();
++bool SoundIterator::hasValue() const
++{
++    return !mSamples.isEmpty();
+ }
+ 
+-void VideoEncoder::allAudioProvided() {
+-    mAllAudioProvided = true;
+-    if(getState() < eTaskState::qued || getState() > eTaskState::processing) queTask();
++bool SoundIterator::hasSamples(const int samples) const
++{
++    if (mSamples.isEmpty()) { return false; }
++    int rem = samples - (mEndSample - mCurrentSample);
++    if (rem <= 0) { return true; }
++    for (int i = 1 ; i < mSamples.count(); i++) {
++        rem -= mSamples.at(i)->fSampleRange.span();
++        if (rem <= 0) { return true; }
++    }
++    return false;
+ }
+ 
+-bool VideoEncoder::isValidProfile(const AVCodec *codec,
+-                                  int profile)
++void SoundIterator::fillFrame(AVFrame * const frame)
+ {
+-    if (profile < 0 || !codec) { return false; }
+-    switch (codec->id) {
+-    case AV_CODEC_ID_H264:
+-        switch (profile) {
+-        case FF_PROFILE_H264_BASELINE:
+-        case FF_PROFILE_H264_MAIN:
+-        case FF_PROFILE_H264_HIGH:
+-            return true;
+-        default:;
+-        }
+-        break;
+-    case AV_CODEC_ID_PRORES:
+-        switch (profile) {
+-        case FF_PROFILE_PRORES_PROXY:
+-        case FF_PROFILE_PRORES_LT:
+-        case FF_PROFILE_PRORES_STANDARD:
+-        case FF_PROFILE_PRORES_HQ:
+-        case FF_PROFILE_PRORES_4444:
+-        case FF_PROFILE_PRORES_XQ:
+-            return true;
+-        default:;
+-        }
+-        break;
+-    case AV_CODEC_ID_AV1:
+-        switch (profile) {
+-        case FF_PROFILE_AV1_MAIN:
+-        case FF_PROFILE_AV1_HIGH:
+-        case FF_PROFILE_AV1_PROFESSIONAL:
+-            return true;
+-        default:;
+-        }
+-        break;
+-    case AV_CODEC_ID_VP9:
+-        switch (profile) {
+-        case FF_PROFILE_VP9_0:
+-        case FF_PROFILE_VP9_1:
+-        case FF_PROFILE_VP9_2:
+-        case FF_PROFILE_VP9_3:
+-            return true;
+-        default:;
+-        }
+-        break;
+-    case AV_CODEC_ID_MPEG4:
+-        switch (profile) {
+-        case FF_PROFILE_MPEG4_SIMPLE:
+-        case FF_PROFILE_MPEG4_CORE:
+-        case FF_PROFILE_MPEG4_MAIN:
+-            return true;
+-        default:;
++    Q_ASSERT(Friction::Utils::FFmpegHelper::compareLayout(frame->ch_layout,
++                                                          mCurrentSamples->fChannelLayout));
++    Q_ASSERT(frame->format == mCurrentSamples->fFormat);
++    Q_ASSERT(frame->sample_rate == mCurrentSamples->fSampleRate);
++
++    const int nChannels = static_cast<int>(mCurrentSamples->fNChannels);
++    const int sampleSize = int(mCurrentSamples->fSampleSize);
++    int remaining = frame->nb_samples;
++    int frameSample = 0;
++
++    if (mCurrentSamples->fPlanar) {
++        while (remaining > 0) {
++            const int cpySamples = qMin(remaining,
++                                        mEndSample - mCurrentSample + 1);
++            const uint cpyBytes = static_cast<uint>(cpySamples*sampleSize);
++            for (int j = 0; j < nChannels; j++) {
++                memcpy(frame->data[j] + frameSample*sampleSize,
++                       mCurrentData[j] + mCurrentSample*sampleSize, cpyBytes);
++            }
++
++            remaining -= cpySamples;
++            mCurrentSample += cpySamples;
++            frameSample += cpySamples;
++            if (mCurrentSample > mEndSample) {
++                if (!next()) {
++                    frame->nb_samples = frameSample;
++                    return;
++                }
++            }
+         }
+-        break;
+-    case AV_CODEC_ID_VC1:
+-        switch (profile) {
+-        case FF_PROFILE_VC1_SIMPLE:
+-        case FF_PROFILE_VC1_MAIN:
+-        case FF_PROFILE_VC1_COMPLEX:
+-        case FF_PROFILE_VC1_ADVANCED:
+-            return true;
+-        default:;
++    } else {
++        while (remaining > 0) {
++            const int cpySamples = qMin(remaining,
++                                        mEndSample - mCurrentSample + 1)*nChannels;
++            const uint cpyBytes = static_cast<uint>(cpySamples*sampleSize);
++            memcpy(frame->data[0] + frameSample*sampleSize*nChannels,
++                   mCurrentData[0] + mCurrentSample*sampleSize*nChannels, cpyBytes);
++
++            remaining -= cpySamples;
++            mCurrentSample += cpySamples;
++            frameSample += cpySamples;
++            if (mCurrentSample > mEndSample) {
++                if (!next()) {
++                    frame->nb_samples = frameSample;
++                    return;
++                }
++            }
+         }
+-        break;
+-    default:;
+     }
+-    return false;
+ }
+ 
+-static AVFrame *allocPicture(enum AVPixelFormat pix_fmt,
+-                             const int width, const int height) {
+-    AVFrame * const picture = av_frame_alloc();
+-    if(!picture) RuntimeThrow("Could not allocate frame");
+-
+-    picture->format = pix_fmt;
+-    picture->width  = width;
+-    picture->height = height;
+-
+-    /* allocate the buffers for the frame data */
+-    const int ret = av_frame_get_buffer(picture, 32);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Could not allocate frame data")
++bool SoundIterator::next()
++{
++    if (mSamples.isEmpty()) { return false; }
++    mSamples.removeFirst();
++    if (!updateCurrent()) { return false; }
++    return true;
++}
+ 
+-    return picture;
++void SoundIterator::add(const stdsptr<Samples> &sound)
++{
++    mSamples << sound;
++    if (mSamples.count() == 1) { updateCurrent(); }
+ }
+ 
+-static void openVideo(const AVCodec * const codec, OutputStream * const ost) {
+-    AVCodecContext * const c = ost->fCodec;
+-    ost->fNextPts = 0;
+-    /* open the codec */
+-    int ret = avcodec_open2(c, codec, nullptr);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Could not open codec")
++void SoundIterator::clear()
++{
++    mSamples.clear();
++    updateCurrent();
++}
+ 
+-    // allocate and init a re-usable frame
+-    if(c->time_base.num <= 0 || c->time_base.den <= 0 ||
+-       c->time_base.num != ost->fStream->time_base.num ||
+-       c->time_base.den != ost->fStream->time_base.den) {
+-        c->time_base = ost->fStream->time_base;
++bool SoundIterator::updateCurrent()
++{
++    if (mSamples.isEmpty()) {
++        mCurrentSamples = nullptr;
++        mCurrentData = nullptr;
++        mCurrentSample = 0;
++        mEndSample = 0;
++        return false;
+     }
++    mCurrentSamples = mSamples.first().get();
++    mCurrentData = mCurrentSamples->fData;
++    const auto samplesRange = mCurrentSamples->fSampleRange;
++    mCurrentSample = 0;
++    mEndSample = samplesRange.fMax - samplesRange.fMin;
++    return true;
++}
+ 
+-    // Some formats want stream headers to be separate.
+-    const AVRational fps = av_inv_q(ost->fStream->time_base);
+-    if(fps.num > 0 && fps.den > 0) {
+-        ost->fStream->avg_frame_rate = fps;
+-        ost->fStream->r_frame_rate = fps;
+-        c->framerate = fps;
+-    }
+-    if(c->ticks_per_frame <= 0) {
+-        c->ticks_per_frame = 1;
+-    }
++VideoEncoder::VideoEncoder()
++{
++    Q_ASSERT(!sInstance);
++    sInstance = this;
++}
+ 
+-    /* Allocate the encoded raw picture. */
+-    ost->fDstFrame = allocPicture(c->pix_fmt, c->width, c->height);
+-    if(!ost->fDstFrame) RuntimeThrow("Could not allocate picture");
++void VideoEncoder::addContainer(const stdsptr<SceneFrameContainer>& cont)
++{
++    if (!cont) { return; }
++    mNextContainers.append(cont);
++    if (getState() < eTaskState::qued ||
++        getState() > eTaskState::processing) { queTask(); }
++}
++
++void VideoEncoder::addContainer(const stdsptr<Samples>& cont)
++{
++    if (!cont) { return; }
++    mNextSoundConts.append(cont);
++    if (getState() < eTaskState::qued ||
++        getState() > eTaskState::processing) { queTask(); }
++}
+ 
+-    /* copy the stream parameters to the muxer */
+-    ret = avcodec_parameters_from_context(ost->fStream->codecpar, c);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Could not copy the stream parameters")
++void VideoEncoder::allAudioProvided()
++{
++    mAllAudioProvided = true;
++    if (getState() < eTaskState::qued ||
++        getState() > eTaskState::processing) { queTask(); }
+ }
+ 
+-static void addVideoStream(OutputStream * const ost,
++static void addVideoStream(FFmpegHelper::OutputStream * const ost,
+                            AVFormatContext * const oc,
+                            const OutputSettings &outSettings,
+-                           const RenderSettings &renSettings) {
++                           const RenderSettings &renSettings)
++{
+     const AVCodec * const codec = outSettings.fVideoCodec;
+ 
+-//    if(!codec) {
+-//        /* find the video encoder */
+-//        codec = avcodec_find_encoder(codec_id);
+-//        if(!codec) {
+-//            fprintf(stderr, "codec not found\n");
+-//            return false;
+-//        }
+-//    }
+-
+     ost->fStream = avformat_new_stream(oc, nullptr);
+-    if(!ost->fStream) RuntimeThrow("Could not alloc stream");
++    if (!ost->fStream) { RuntimeThrow("Could not alloc stream"); }
+ 
+     AVCodecContext * const c = avcodec_alloc_context3(codec);
+-    if(!c) RuntimeThrow("Could not alloc an encoding context");
++    if (!c) { RuntimeThrow("Could not alloc an encoding context"); }
+ 
+     ost->fCodec = c;
+ 
+     /* Put sample parameters. */
+-    c->bit_rate = outSettings.fVideoBitrate;//settings->getVideoBitrate();
++    c->bit_rate = outSettings.fVideoBitrate;
+     /* Resolution must be a multiple of two. */
+     c->width    = renSettings.fVideoWidth;
+     c->height   = renSettings.fVideoHeight;
+@@ -221,16 +196,15 @@ static void addVideoStream(OutputStream * const ost,
+     ost->fStream->time_base = renSettings.fTimeBase;
+ 
+     const AVRational targetFps = av_inv_q(renSettings.fTimeBase);
+-    if(targetFps.num > 0 && targetFps.den > 0) {
++    if (targetFps.num > 0 && targetFps.den > 0) {
+         ost->fStream->avg_frame_rate = targetFps;
+         ost->fStream->r_frame_rate = targetFps;
+         c->framerate = targetFps;
+     }
+-    c->ticks_per_frame = 1;
+ 
+     c->time_base       = ost->fStream->time_base;
+ 
+-    if (VideoEncoder::isValidProfile(codec,
++    if (FFmpegHelper::isValidProfile(codec,
+                                      outSettings.fVideoProfile)) {
+         c->profile = outSettings.fVideoProfile;
+     }
+@@ -257,318 +231,113 @@ static void addVideoStream(OutputStream * const ost,
+     }
+ 
+     c->gop_size      = 12; /* emit one intra frame every twelve frames at most */
+-    c->pix_fmt       = outSettings.fVideoPixelFormat;//RGBA;
+-    if(c->codec_id == AV_CODEC_ID_MPEG2VIDEO) {
++    c->pix_fmt       = outSettings.fVideoPixelFormat; // RGBA;
++    if (c->codec_id == AV_CODEC_ID_MPEG2VIDEO) {
+         /* just for testing, we also add B-frames */
+         c->max_b_frames = 2;
+-    } else if(c->codec_id == AV_CODEC_ID_MPEG1VIDEO) {
++    } else if (c->codec_id == AV_CODEC_ID_MPEG1VIDEO) {
+         /* Needed to avoid using macroblocks in which some coeffs overflow.
+          * This does not happen with normal video, it just happens here as
+          * the motion of the chroma plane does not match the luma plane. */
+         c->mb_decision = 2;
+     }
+     /* Some formats want stream headers to be separate. */
+-    if(oc->oformat->flags & AVFMT_GLOBALHEADER) {
++    if (oc->oformat->flags & AVFMT_GLOBALHEADER) {
+         c->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+     }
+ }
+ 
+-static AVFrame *getVideoFrame(OutputStream * const ost,
+-                              const sk_sp<SkImage> &image)
+-{
+-    if (!image) {  RuntimeThrow("Missing image frame"); }
+-
+-    AVCodecContext *c = ost->fCodec;
+-
+-    if (c->width != image->width() || c->height != image->height()) {
+-        RuntimeThrow("Image size don't match codec size");
+-    }
+-
+-    /* rely on cache manager to produce fSwsCtx if it hasn't already
+-     * been produced. */
+-    ost->fSwsCtx = sws_getCachedContext(ost->fSwsCtx,
+-                                        c->width, c->height,
+-                                        AV_PIX_FMT_RGBA,
+-                                        c->width, c->height,
+-                                        c->pix_fmt, SWS_BICUBIC,
+-                                        nullptr, nullptr, nullptr);
+-    if (!ost->fSwsCtx) {
+-        RuntimeThrow("Cannot initialize the conversion context");
+-    }
+-
+-    SkPixmap pixmap;
+-    SkBitmap unpremulBitmap;
+-
+-    if (!image->peekPixels(&pixmap)) {
+-        RuntimeThrow("Could not peek image pixels");
+-    }
+-
+-    // check if we need to convert to "unpremultiplied"
+-    const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(c->pix_fmt);
+-    const bool hasAlpha = desc && (desc->flags & AV_PIX_FMT_FLAG_ALPHA);
+-    const bool unpremul = hasAlpha && (c->codec_id == AV_CODEC_ID_PNG ||
+-                                       c->codec_id == AV_CODEC_ID_VP9 ||
+-                                       c->codec_id == AV_CODEC_ID_VP8);
+-    if (unpremul) {
+-        SkImageInfo unpremulInfo = SkImageInfo::Make(pixmap.width(),
+-                                                     pixmap.height(),
+-                                                     kRGBA_8888_SkColorType,
+-                                                     kUnpremul_SkAlphaType,
+-                                                     pixmap.info().refColorSpace());
+-        if (unpremulBitmap.tryAllocPixels(unpremulInfo)) {
+-            const bool converted = image->readPixels(unpremulInfo,
+-                                                     unpremulBitmap.getPixels(),
+-                                                     unpremulBitmap.rowBytes(),
+-                                                     0, 0);
+-            if (converted) { unpremulBitmap.peekPixels(&pixmap); }
+-        }
+-    }
+-
+-    const uint8_t * const dstSk[] = {static_cast<uint8_t*>(pixmap.writable_addr())};
+-    int linesizesSk[4];
+-
+-    av_image_fill_linesizes(linesizesSk, AV_PIX_FMT_RGBA, pixmap.width());
+-    linesizesSk[0] = static_cast<int>(pixmap.rowBytes());
+-
+-    const int ret = av_frame_make_writable(ost->fDstFrame) ;
+-    if (ret < 0) { AV_RuntimeThrow(ret, "Could not make AVFrame writable") }
+-
+-    sws_scale(ost->fSwsCtx, dstSk,
+-              linesizesSk, 0, pixmap.height(),
+-              ost->fDstFrame->data,
+-              ost->fDstFrame->linesize);
+-
+-    ost->fDstFrame->pts = ost->fNextPts++;
+-
+-    return ost->fDstFrame;
+-}
+-
+-static void writeVideoFrame(AVFormatContext * const oc,
+-                            OutputStream * const ost,
+-                            const sk_sp<SkImage> &image,
+-                            bool * const encodeVideo) {
+-    AVCodecContext * const c = ost->fCodec;
+-
+-    AVFrame * frame;
+-    try {
+-        frame = getVideoFrame(ost, image);
+-    } catch(...) {
+-        RuntimeThrow("Failed to retrieve video frame");
+-    }
+-
+-
+-    // encode the image
+-    const int ret = avcodec_send_frame(c, frame);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Error submitting a frame for encoding")
+-
+-    while(ret >= 0) {
+-        AVPacket pkt;
+-        av_init_packet(&pkt);
+-
+-        const int recRet = avcodec_receive_packet(c, &pkt);
+-        if(recRet >= 0) {
+-            av_packet_rescale_ts(&pkt, c->time_base, ost->fStream->time_base);
+-            // if we did not set frame duration earlier, do it now
+-            if(ost->fFrameDuration <= 0) {
+-                AVRational frameBase;
+-                if(ost->fStream->avg_frame_rate.num > 0 && ost->fStream->avg_frame_rate.den > 0)
+-                    frameBase = av_inv_q(ost->fStream->avg_frame_rate);
+-                else
+-                    frameBase = c->time_base;
+-                ost->fFrameDuration = av_rescale_q(1, frameBase, ost->fStream->time_base);
+-                if(ost->fFrameDuration <= 0) ost->fFrameDuration = 1;
+-            }
+-            pkt.duration = ost->fFrameDuration;
+-            pkt.stream_index = ost->fStream->index;
+-
+-            // Write the compressed frame to the media file.
+-            const int interRet = av_interleaved_write_frame(oc, &pkt);
+-            if(interRet < 0) AV_RuntimeThrow(interRet, "Error while writing video frame")
+-        } else if(recRet == AVERROR(EAGAIN) || recRet == AVERROR_EOF) {
+-            *encodeVideo = ret != AVERROR_EOF;
+-            break;
+-        } else {
+-            AV_RuntimeThrow(recRet, "Error encoding a video frame")
+-        }
+-
+-        av_packet_unref(&pkt);
+-    }
+-}
+-
+-static void addAudioStream(OutputStream * const ost,
++static void addAudioStream(FFmpegHelper::OutputStream * const ost,
+                            AVFormatContext * const oc,
+                            const OutputSettings &settings,
+-                           const eSoundSettingsData& inSound) {
++                           const eSoundSettingsData& inSound)
++{
+     const AVCodec * const codec = settings.fAudioCodec;
+ 
+-//    /* find the audio encoder */
+-//    codec = avcodec_find_encoder(codec_id);
+-//    if(!codec) {
+-//        fprintf(stderr, "codec not found\n");
+-//        return false;
+-//    }
+-
+     ost->fStream = avformat_new_stream(oc, nullptr);
+-    if(!ost->fStream) RuntimeThrow("Could not alloc stream");
++    if (!ost->fStream) { RuntimeThrow("Could not alloc stream"); }
+ 
+     AVCodecContext * const c = avcodec_alloc_context3(codec);
+-    if(!c) RuntimeThrow("Could not alloc an encoding context");
++    if (!c) { RuntimeThrow("Could not alloc an encoding context"); }
++
+     ost->fCodec = c;
+ 
+-    /* put sample parameters */
+     c->sample_fmt     = settings.fAudioSampleFormat;
+     c->sample_rate    = settings.fAudioSampleRate;
+-    c->channel_layout = settings.fAudioChannelsLayout;
+-    c->channels       = av_get_channel_layout_nb_channels(c->channel_layout);
++    FFmpegHelper::setCodecLayout(c, settings.fAudioChannelsLayout);
+     c->bit_rate       = settings.fAudioBitrate;
+     c->time_base      = { 1, c->sample_rate };
+ 
+     ost->fStream->time_base = { 1, c->sample_rate };
+ 
+-    // some formats want stream headers to be separate
+-    if(oc->oformat->flags & AVFMT_GLOBALHEADER)
++    if (oc->oformat->flags & AVFMT_GLOBALHEADER) {
+         c->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+-
+-    /* initialize sample format conversion;
+-     * to simplify the code, we always pass the data through lavr, even
+-     * if the encoder supports the generated format directly -- the price is
+-     * some extra data copying;
+-     */
+-
+-    if(ost->fSwrCtx) swr_free(&ost->fSwrCtx);
+-    ost->fSwrCtx = swr_alloc();
+-    if(!ost->fSwrCtx) RuntimeThrow("Error allocating the resampling context");
+-    av_opt_set_int(ost->fSwrCtx, "in_channel_count",  inSound.channelCount(), 0);
+-    av_opt_set_int(ost->fSwrCtx, "out_channel_count", c->channels, 0);
+-    av_opt_set_int(ost->fSwrCtx, "in_channel_layout",  inSound.fChannelLayout, 0);
+-    av_opt_set_int(ost->fSwrCtx, "out_channel_layout", c->channel_layout, 0);
+-    av_opt_set_int(ost->fSwrCtx, "in_sample_rate", inSound.fSampleRate, 0);
+-    av_opt_set_int(ost->fSwrCtx, "out_sample_rate", c->sample_rate, 0);
+-    av_opt_set_sample_fmt(ost->fSwrCtx, "in_sample_fmt", inSound.fSampleFormat, 0);
+-    av_opt_set_sample_fmt(ost->fSwrCtx, "out_sample_fmt", c->sample_fmt,  0);
+-    swr_init(ost->fSwrCtx);
+-    if(!swr_is_initialized(ost->fSwrCtx)) {
+-        RuntimeThrow("Resampler has not been properly initialized");
+     }
+ 
+-#ifdef QT_DEBUG
+-    qDebug() << "name" << "src" << "output";
+-    qDebug() << "channels" << inSound.channelCount() <<
+-                              c->channels;
+-    qDebug() << "channel layout" << inSound.fChannelLayout <<
+-                                    c->channel_layout;
+-    qDebug() << "sample rate" << inSound.fSampleRate <<
+-                                 c->sample_rate;
+-    qDebug() << "sample format" << av_get_sample_fmt_name(inSound.fSampleFormat) <<
+-                                   av_get_sample_fmt_name(c->sample_fmt);
+-    qDebug() << "bitrate" << settings.fAudioBitrate;
+-#endif
+-}
++    if (ost->fSwrCtx) { swr_free(&ost->fSwrCtx); }
+ 
+-static AVFrame *allocAudioFrame(enum AVSampleFormat sample_fmt,
+-                                const uint64_t& channel_layout,
+-                                const int sample_rate,
+-                                const int nb_samples) {
+-    AVFrame * const frame = av_frame_alloc();
++    AVChannelLayout in_layout;
++    av_channel_layout_from_mask(&in_layout,
++                                inSound.fChannelLayout);
+ 
+-    if(!frame) RuntimeThrow("Error allocating an audio frame");
++    int ret = swr_alloc_set_opts2(&ost->fSwrCtx,
++                                  &c->ch_layout,
++                                  c->sample_fmt,
++                                  c->sample_rate,
++                                  &in_layout,
++                                  inSound.fSampleFormat,
++                                  inSound.fSampleRate,
++                                  0, nullptr);
+ 
+-    frame->format = sample_fmt;
+-    frame->channel_layout = channel_layout;
+-    frame->channels = av_get_channel_layout_nb_channels(channel_layout);
+-    frame->sample_rate = sample_rate;
+-    frame->nb_samples = nb_samples;
++    av_channel_layout_uninit(&in_layout);
+ 
+-    if(nb_samples) {
+-        const int ret = av_frame_get_buffer(frame, 0);
+-        if(ret < 0) AV_RuntimeThrow(ret, "Error allocating an audio buffer")
++    if (ret < 0) {
++        AV_RuntimeThrow(ret, "Failed to allocate audio resampler context");
+     }
+ 
+-    return frame;
+-}
+-
+-static void openAudio(const AVCodec * const codec, OutputStream * const ost,
+-                      const eSoundSettingsData& inSound) {
+-    AVCodecContext * const c = ost->fCodec;
+-
+-    /* open it */
+-
+-    const int ret = avcodec_open2(c, codec, nullptr);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Could not open codec")
+-
+-    ost->fNextPts = 0;
+-
+-    const bool varFS = c->codec->capabilities & AV_CODEC_CAP_VARIABLE_FRAME_SIZE;
+-    const int nb_samples = varFS ? 10000 : c->frame_size;
+-
+-    ost->fDstFrame = allocAudioFrame(c->sample_fmt, c->channel_layout,
+-                                     c->sample_rate, nb_samples);
+-    if(!ost->fDstFrame) RuntimeThrow("Could not alloc audio frame");
+-
+-    ost->fSrcFrame = allocAudioFrame(inSound.fSampleFormat,
+-                                     inSound.fChannelLayout,
+-                                     inSound.fSampleRate,
+-                                     nb_samples);
+-    if(!ost->fSrcFrame) RuntimeThrow("Could not alloc temporary audio frame");
++    ret = swr_init(ost->fSwrCtx);
++    if (ret < 0) {
++        AV_RuntimeThrow(ret, "Resampler initialization failed");
++    }
+ 
+-    /* copy the stream parameters to the muxer */
+-    const int parRet = avcodec_parameters_from_context(ost->fStream->codecpar, c);
+-    if(parRet < 0) AV_RuntimeThrow(parRet, "Could not copy the stream parameters")
+-}
++#ifdef QT_DEBUG
++    int codecChannels = c->ch_layout.nb_channels;
++    char layoutBuf[64];
++    av_channel_layout_describe(&c->ch_layout, layoutBuf,
++                               sizeof(layoutBuf));
+ 
+-/* if a frame is provided, send it to the encoder, otherwise flush the encoder;
+- * return 1 when encoding is finished, 0 otherwise
+- */
+-static void encodeAudioFrame(AVFormatContext * const oc,
+-                             OutputStream * const ost,
+-                             AVFrame * const frame,
+-                             bool * const encodeAudio) {
+-    const int ret = avcodec_send_frame(ost->fCodec, frame);
+-    if(ret < 0) AV_RuntimeThrow(ret, "Error submitting a frame for encoding")
++    qDebug() << "--- Audio Debug ---";
++    qDebug() << "Channels:" << "src:" << inSound.channelCount()
++             << "codec:" << codecChannels;
+ 
+-    while(true) {
+-        AVPacket pkt;
+-        av_init_packet(&pkt);
++    qDebug() << "Layout:" << "src mask:" << inSound.fChannelLayout
++             << "codec desc:" << layoutBuf;
+ 
+-        const int recRet = avcodec_receive_packet(ost->fCodec, &pkt);
+-        if(recRet >= 0) {
+-            av_packet_rescale_ts(&pkt, ost->fCodec->time_base, ost->fStream->time_base);
+-            pkt.stream_index = ost->fStream->index;
++    qDebug() << "Sample rate:" << "src:" << inSound.fSampleRate
++             << "codec:" << c->sample_rate;
+ 
+-            /* Write the compressed frame to the media file. */
+-            const int interRet = av_interleaved_write_frame(oc, &pkt);
+-            if(interRet < 0) AV_RuntimeThrow(interRet, "Error while writing audio frame")
+-        } else if(recRet == AVERROR(EAGAIN) || recRet == AVERROR_EOF) {
+-            *encodeAudio = recRet == AVERROR(EAGAIN);
+-            break;
+-        } else {
+-            AV_RuntimeThrow(recRet, "Error encoding an audio frame")
+-        }
+-    }
++    qDebug() << "Sample format:" << "src:" << av_get_sample_fmt_name(inSound.fSampleFormat)
++             << "codec:" << av_get_sample_fmt_name(c->sample_fmt);
++    qDebug() << "Bitrate:" << c->bit_rate;
++#endif
+ }
+ 
+ static void processAudioStream(AVFormatContext * const oc,
+-                               OutputStream * const ost,
++                               FFmpegHelper::OutputStream * const ost,
+                                SoundIterator &iterator,
+-                               bool * const audioEnabled) {
++                               bool * const audioEnabled)
++{
+     iterator.fillFrame(ost->fSrcFrame);
+     bool gotOutput = ost->fSrcFrame;
+ 
+-//    const int nb_samples =
+-//            swr_convert(ost->fSwrCtx,
+-//                        ost->fDstFrame->data, ost->fDstFrame->nb_samples,
+-//                        const_cast<const uint8_t**>(ost->fSrcFrame->data),
+-//                        ost->fSrcFrame->nb_samples);
+-//    ost->fDstFrame->nb_samples = nb_samples;
+-//    ost->fDstFrame->pts = ost->fNextPts;
+-
+-//    ost->fNextPts += ost->fDstFrame->nb_samples;
+-
+     ost->fSrcFrame->pts = ost->fNextPts;
+     ost->fNextPts += ost->fSrcFrame->nb_samples;
+ 
+     try {
+-        encodeAudioFrame(oc, ost, ost->fSrcFrame, &gotOutput);
++        FFmpegHelper::encodeAudioFrame(oc,
++                                       ost,
++                                       ost->fSrcFrame,
++                                       &gotOutput);
+     } catch(...) {
+         RuntimeThrow("Error while encoding audio frame");
+     }
+@@ -576,39 +345,49 @@ static void processAudioStream(AVFormatContext * const oc,
+     *audioEnabled = gotOutput;
+ }
+ 
+-#include "Sound/soundcomposition.h"
+-void VideoEncoder::startEncodingNow() {
++void VideoEncoder::startEncodingNow()
++{
+     Q_ASSERT(mRenderInstanceSettings);
+-    if(!mOutputFormat) {
+-        mOutputFormat = av_guess_format(nullptr, mPathByteArray.data(), nullptr);
+-        if(!mOutputFormat) {
++
++    if (!mOutputFormat) {
++        mOutputFormat = av_guess_format(nullptr,
++                                        mPathByteArray.data(),
++                                        nullptr);
++        if (!mOutputFormat) {
+             RuntimeThrow("No AVOutputFormat provided. "
+                          "Could not guess AVOutputFormat from file extension");
+         }
+     }
++
+     const auto scene = mRenderInstanceSettings->getTargetCanvas();
+     mFormatContext = avformat_alloc_context();
+-    if(!mFormatContext) RuntimeThrow("Error allocating AVFormatContext");
++    if (!mFormatContext) { RuntimeThrow("Error allocating AVFormatContext"); }
+ 
+     mFormatContext->oformat = const_cast<AVOutputFormat*>(mOutputFormat);
+     mFormatContext->url = av_strdup(mPathByteArray.constData());
+ 
+     _mCurrentContainerFrame = 0;
++
+     // add streams
+     mAllAudioProvided = false;
+     mEncodeVideo = false;
+     mEncodeAudio = false;
+-    if(mOutputSettings.fVideoCodec && mOutputSettings.fVideoEnabled) {
++
++    if (mOutputSettings.fVideoCodec &&
++        mOutputSettings.fVideoEnabled) {
+         try {
+-            addVideoStream(&mVideoStream, mFormatContext,
+-                           mOutputSettings, mRenderSettings);
++            addVideoStream(&mVideoStream,
++                           mFormatContext,
++                           mOutputSettings,
++                           mRenderSettings);
+         } catch (...) {
+             RuntimeThrow("Error adding video stream");
+         }
+         mEncodeVideo = true;
+     }
++
+     const auto soundComp = scene->getSoundComposition();
+-    if(mOutputFormat->audio_codec != AV_CODEC_ID_NONE &&
++    if (mOutputFormat->audio_codec != AV_CODEC_ID_NONE &&
+        mOutputSettings.fAudioEnabled && soundComp->hasAnySounds()) {
+         eSoundSettings::sSave();
+         eSoundSettings::sSetSampleRate(mOutputSettings.fAudioSampleRate);
+@@ -616,47 +395,61 @@ void VideoEncoder::startEncodingNow() {
+         eSoundSettings::sSetChannelLayout(mOutputSettings.fAudioChannelsLayout);
+         mInSoundSettings = eSoundSettings::sData();
+         try {
+-            addAudioStream(&mAudioStream, mFormatContext, mOutputSettings,
++            addAudioStream(&mAudioStream,
++                           mFormatContext,
++                           mOutputSettings,
+                            mInSoundSettings);
+         } catch (...) {
+             RuntimeThrow("Error adding audio stream");
+         }
+         mEncodeAudio = true;
+     }
+-    if(!mEncodeAudio && !mEncodeVideo) RuntimeThrow("No streams to render");
++
++    if (!mEncodeAudio && !mEncodeVideo) { RuntimeThrow("No streams to render"); }
++
+     // open streams
+-    if(mEncodeVideo) {
++    if (mEncodeVideo) {
+         try {
+-            openVideo(mOutputSettings.fVideoCodec, &mVideoStream);
++            FFmpegHelper::openVideo(mFormatContext,
++                                    mOutputSettings.fVideoCodec,
++                                    &mVideoStream);
+         } catch (...) {
+             RuntimeThrow("Error opening video stream");
+         }
+     }
+-    if(mEncodeAudio) {
++    if (mEncodeAudio) {
+         try {
+-            openAudio(mOutputSettings.fAudioCodec, &mAudioStream,
+-                      mInSoundSettings);
++            FFmpegHelper::openAudio(mOutputSettings.fAudioCodec,
++                                    &mAudioStream,
++                                    mInSoundSettings.fSampleFormat,
++                                    mInSoundSettings.fChannelLayout,
++                                    mInSoundSettings.fSampleRate);
+         } catch (...) {
+             RuntimeThrow("Error opening audio stream");
+         }
+     }
+ 
+-    //av_dump_format(mFormatContext, 0, mPathByteArray.data(), 1);
+-    if(!(mOutputFormat->flags & AVFMT_NOFILE)) {
++    if (!(mOutputFormat->flags & AVFMT_NOFILE)) {
+         const int avioRet = avio_open(&mFormatContext->pb,
+                                       mPathByteArray.data(),
+                                       AVIO_FLAG_WRITE);
+-        if(avioRet < 0) AV_RuntimeThrow(avioRet,
+-                                        "Could not open " + mPathByteArray.data())
++        if (avioRet < 0) {
++            AV_RuntimeThrow(avioRet,
++                            "Could not open " + mPathByteArray.data());
++        }
+     }
+ 
+     const int whRet = avformat_write_header(mFormatContext, nullptr);
+-    if(whRet < 0) AV_RuntimeThrow(whRet,
+-                                  "Could not write header to " + mPathByteArray.data())
++    if (whRet < 0) {
++        AV_RuntimeThrow(whRet,
++                        "Could not write header to " + mPathByteArray.data());
++    }
+ }
+ 
+-bool VideoEncoder::startEncoding(RenderInstanceSettings * const settings) {
+-    if(mCurrentlyEncoding) return false;
++bool VideoEncoder::startEncoding(RenderInstanceSettings * const settings)
++{
++    if (mCurrentlyEncoding) { return false; }
++
+     mRenderInstanceSettings = settings;
+     mRenderInstanceSettings->renderingAboutToStart();
+     mOutputSettings = mRenderInstanceSettings->getOutputRenderSettings();
+@@ -665,6 +458,7 @@ bool VideoEncoder::startEncoding(RenderInstanceSettings * const settings) {
+ 
+     mOutputFormat = mOutputSettings.fOutputFormat;
+     mSoundIterator = SoundIterator();
++
+     try {
+         startEncodingNow();
+         mCurrentlyEncoding = true;
+@@ -672,7 +466,7 @@ bool VideoEncoder::startEncoding(RenderInstanceSettings * const settings) {
+         mRenderInstanceSettings->setCurrentState(RenderState::rendering);
+         mEmitter.encodingStarted();
+         return true;
+-    } catch(const std::exception& e) {
++    } catch (const std::exception& e) {
+         gPrintExceptionCritical(e);
+         mRenderInstanceSettings->setCurrentState(RenderState::error, e.what());
+         mEmitter.encodingStartFailed();
+@@ -680,102 +474,65 @@ bool VideoEncoder::startEncoding(RenderInstanceSettings * const settings) {
+     }
+ }
+ 
+-void VideoEncoder::interrupEncoding() {
+-    if(!mCurrentlyEncoding) return;
++void VideoEncoder::interrupEncoding()
++{
++    if (!mCurrentlyEncoding) { return; }
+     mRenderInstanceSettings->setCurrentState(RenderState::none, "Interrupted");
+     finishEncodingNow();
+     mEmitter.encodingInterrupted();
+ }
+ 
+-void VideoEncoder::finishEncodingSuccess() {
++void VideoEncoder::finishEncodingSuccess()
++{
+     mRenderInstanceSettings->setCurrentState(RenderState::finished);
+     mEncodingSuccesfull = true;
+     finishEncodingNow();
+     mEmitter.encodingFinished();
+ }
+ 
+-static void flushStream(OutputStream * const ost,
+-                        AVFormatContext * const formatCtx) {
+-    if(!ost) return;
+-    if(!ost->fCodec) return;
+-    AVPacket pkt;
+-    av_init_packet(&pkt);
+-    int ret = avcodec_send_frame(ost->fCodec, nullptr);
+-    while(ret >= 0) {
+-        ret = avcodec_receive_packet(ost->fCodec, &pkt);
+-        if(ret == AVERROR(EAGAIN) || ret == AVERROR_EOF) {
+-            // Write packet
+-            avcodec_flush_buffers(ost->fCodec);
+-            break;
+-        }
+-        if(ret < 0) AV_RuntimeThrow(ret, "Error encoding a video frame during flush");
+-
+-        if(pkt.pts != AV_NOPTS_VALUE)
+-            pkt.pts = av_rescale_q(pkt.pts, ost->fCodec->time_base,
+-                                   ost->fStream->time_base);
+-        if(pkt.dts != AV_NOPTS_VALUE)
+-            pkt.dts = av_rescale_q(pkt.dts, ost->fCodec->time_base,
+-                                   ost->fStream->time_base);
+-        if(ost->fFrameDuration <= 0) {
+-            // if we did not set frame duration earlier, do it now
+-            AVRational frameBase;
+-            if(ost->fStream->avg_frame_rate.num > 0 && ost->fStream->avg_frame_rate.den > 0)
+-                frameBase = av_inv_q(ost->fStream->avg_frame_rate);
+-            else
+-                frameBase = ost->fCodec->time_base;
+-            ost->fFrameDuration = av_rescale_q(1, frameBase, ost->fStream->time_base);
+-            if(ost->fFrameDuration <= 0) ost->fFrameDuration = 1;
+-        }
+-        // set duration if not set
+-        pkt.duration = ost->fFrameDuration;
+-        pkt.stream_index = ost->fStream->index;
+-        ret = av_interleaved_write_frame(formatCtx, &pkt);
+-    }
+-}
++void VideoEncoder::finishEncodingNow()
++{
++    if (!mCurrentlyEncoding) { return; }
+ 
+-static void closeStream(OutputStream * const ost) {
+-    if(!ost) return;
+-    if(ost->fCodec) {
+-        avcodec_close(ost->fCodec);
+-        avcodec_free_context(&ost->fCodec);
++    if (mEncodeVideo) {
++        FFmpegHelper::flushStream(&mVideoStream,
++                                  mFormatContext);
++    }
++    if (mEncodeAudio) {
++        FFmpegHelper::flushStream(&mAudioStream,
++                                  mFormatContext);
+     }
+-    if(ost->fDstFrame) av_frame_free(&ost->fDstFrame);
+-    if(ost->fSrcFrame) av_frame_free(&ost->fSrcFrame);
+-    if(ost->fSwsCtx) sws_freeContext(ost->fSwsCtx);
+-    if(ost->fSwrCtx) swr_free(&ost->fSwrCtx);
+-    *ost = OutputStream();
+-}
+-
+-void VideoEncoder::finishEncodingNow() {
+-    if(!mCurrentlyEncoding) return;
+-
+-    if(mEncodeVideo) flushStream(&mVideoStream, mFormatContext);
+-    if(mEncodeAudio) flushStream(&mAudioStream, mFormatContext);
+ 
+     // set the number of frames in the video stream
+-    if(mEncodeVideo && mVideoStream.fStream && mVideoStream.fCodec) {
++    if (mEncodeVideo &&
++        mVideoStream.fStream &&
++        mVideoStream.fCodec) {
+         mVideoStream.fStream->nb_frames = mVideoStream.fNextPts;
+         const AVRational fps = av_inv_q(mRenderSettings.fTimeBase);
+-        if(fps.num > 0 && fps.den > 0) {
++        if (fps.num > 0 && fps.den > 0) {
+             mVideoStream.fStream->avg_frame_rate = fps;
+             mVideoStream.fStream->r_frame_rate = fps;
+         }
+     }
+ 
+-    if(mEncodingSuccesfull) av_write_trailer(mFormatContext);
++    if (mEncodingSuccesfull) { av_write_trailer(mFormatContext); }
+ 
+-    /* Close each codec. */
+-    if(mEncodeVideo) closeStream(&mVideoStream);
+-    if(mEncodeAudio) closeStream(&mAudioStream);
++    // close each codec
++    if (mEncodeVideo) {
++        FFmpegHelper::closeStream(&mVideoStream);
++    }
++    if (mEncodeAudio) {
++        FFmpegHelper::closeStream(&mAudioStream);
++    }
+ 
+-    if(mOutputFormat) {
+-        if(!(mOutputFormat->flags & AVFMT_NOFILE)) {
++    if (mOutputFormat) {
++        if (!(mOutputFormat->flags & AVFMT_NOFILE)) {
+             avio_close(mFormatContext->pb);
+         }
+-    } else if(mFormatContext) {
++    } else if (mFormatContext) {
+         avio_close(mFormatContext->pb);
+     }
+-    if(mFormatContext) {
++    if (mFormatContext) {
+         avformat_free_context(mFormatContext);
+         mFormatContext = nullptr;
+     }
+@@ -791,144 +548,188 @@ void VideoEncoder::finishEncodingNow() {
+     eSoundSettings::sRestore();
+ }
+ 
+-void VideoEncoder::clearContainers() {
++void VideoEncoder::clearContainers()
++{
+     _mContainers.clear();
+     mSoundIterator.clear();
+ }
+ 
+-void VideoEncoder::process() {
++void VideoEncoder::process()
++{
+     bool hasVideo = !_mContainers.isEmpty(); // local encode
+     bool hasAudio;
+-    if(mEncodeAudio) {
+-        if(_mAllAudioProvided) {
++    if (mEncodeAudio) {
++        if (_mAllAudioProvided) {
+             hasAudio = mSoundIterator.hasValue();
+         } else {
+             hasAudio = mSoundIterator.hasSamples(mAudioStream.fSrcFrame->nb_samples);
+         }
+-    } else hasAudio = false;
+-    while((mEncodeVideo && hasVideo) || (mEncodeAudio && hasAudio)) {
++    } else { hasAudio = false; }
++
++    while ((mEncodeVideo && hasVideo) ||
++           (mEncodeAudio && hasAudio)) {
+         bool videoAligned = true;
+-        if(mEncodeVideo && mEncodeAudio) {
++        if (mEncodeVideo && mEncodeAudio) {
+             videoAligned = av_compare_ts(mVideoStream.fNextPts,
+                                          mVideoStream.fCodec->time_base,
+                                          mAudioStream.fNextPts,
+                                          mAudioStream.fCodec->time_base) <= 0;
+         }
+         const bool encodeVideo = mEncodeVideo && hasVideo && videoAligned;
+-        if(encodeVideo) {
++        if (encodeVideo) {
+             const auto cacheCont = _mContainers.at(_mCurrentContainerId);
+             const auto contRange = cacheCont->getRange()*_mRenderRange;
+             const int nFrames = contRange.span();
+             const sk_sp<SkImage> image = cacheCont->getImage();
+             try {
+-                writeVideoFrame(mFormatContext, &mVideoStream,
+-                                image, &hasVideo);
+-                avcodec_flush_buffers(mVideoStream.fCodec);
++                FFmpegHelper::writeVideoFrame(mFormatContext,
++                                              &mVideoStream,
++                                              image,
++                                              &hasVideo);
+             } catch(...) {
+                 RuntimeThrow("Failed to write video frame");
+             }
+-            if(++_mCurrentContainerFrame >= nFrames) {
++            if (++_mCurrentContainerFrame >= nFrames) {
+                 _mCurrentContainerId++;
+                 _mCurrentContainerFrame = 0;
+                 hasVideo = _mCurrentContainerId < _mContainers.count();
+             }
+         }
+         bool audioAligned = true;
+-        if(mEncodeVideo && mEncodeAudio) {
++        if (mEncodeVideo && mEncodeAudio) {
+             audioAligned = av_compare_ts(mVideoStream.fNextPts,
+                                          mVideoStream.fCodec->time_base,
+                                          mAudioStream.fNextPts,
+                                          mAudioStream.fCodec->time_base) >= 0;
+         }
+         const bool encodeAudio = mEncodeAudio && hasAudio && audioAligned;
+-        if(encodeAudio) {
++        if (encodeAudio) {
+             try {
+                 processAudioStream(mFormatContext, &mAudioStream,
+                                    mSoundIterator, &hasAudio);
+-                avcodec_flush_buffers(mAudioStream.fCodec);
+-            } catch(...) {
++            } catch (...) {
+                 RuntimeThrow("Failed to process audio stream");
+             }
+             hasAudio = _mAllAudioProvided ? mSoundIterator.hasValue() :
+                                             mSoundIterator.hasSamples(mAudioStream.fSrcFrame->nb_samples);
+         }
+-        if(!encodeVideo && !encodeAudio) break;
++        if (!encodeVideo && !encodeAudio) { break; }
+     }
+ }
+ 
+ 
+-void VideoEncoder::beforeProcessing(const Hardware) {
++void VideoEncoder::beforeProcessing(const Hardware)
++{
+     _mCurrentContainerId = 0;
+     _mAllAudioProvided = mAllAudioProvided;
+-    if(_mContainers.isEmpty()) {
++    if (_mContainers.isEmpty()) {
+         _mContainers.swap(mNextContainers);
+     } else {
+-        for(const auto& cont : mNextContainers)
++        for (const auto& cont : mNextContainers) {
+             _mContainers.append(cont);
++        }
+         mNextContainers.clear();
+     }
+-    for(const auto& sound : mNextSoundConts)
++    for (const auto& sound : mNextSoundConts) {
+         mSoundIterator.add(sound);
++    }
+     mNextSoundConts.clear();
+-    _mRenderRange = {mRenderSettings.fMinFrame, mRenderSettings.fMaxFrame};
+-    if(!mCurrentlyEncoding) clearContainers();
++    _mRenderRange = {mRenderSettings.fMinFrame,
++                     mRenderSettings.fMaxFrame};
++    if (!mCurrentlyEncoding) { clearContainers(); }
+ }
+ 
+-void VideoEncoder::afterProcessing() {
++void VideoEncoder::afterProcessing()
++{
+     const auto currCanvas = mRenderInstanceSettings->getTargetCanvas();
+-    if(_mCurrentContainerId != 0) {
++    if (_mCurrentContainerId != 0) {
+         const auto lastEncoded = _mContainers.at(_mCurrentContainerId - 1);
+         currCanvas->setSceneFrame(lastEncoded);
+         currCanvas->setMinFrameUseRange(lastEncoded->getRange().fMax + 1);
+     }
+ 
+-    for(int i = _mContainers.count() - 1; i >= _mCurrentContainerId; i--) {
++    for (int i = _mContainers.count() - 1; i >= _mCurrentContainerId; i--) {
+         const auto &cont = _mContainers.at(i);
+         mNextContainers.prepend(cont);
+     }
+     _mContainers.clear();
+ 
+-    if(mInterruptEncoding) {
++    if (mInterruptEncoding) {
+         interrupEncoding();
+         mInterruptEncoding = false;
+-    } else if(unhandledException()) {
++    } else if (unhandledException()) {
+         gPrintExceptionCritical(takeException());
+         mRenderInstanceSettings->setCurrentState(RenderState::error, "Error");
+         finishEncodingNow();
+         mEmitter.encodingFailed();
+-    } else if(mEncodingFinished) finishEncodingSuccess();
+-    else if(!mNextContainers.isEmpty()) queTask();
++    } else if (mEncodingFinished) { finishEncodingSuccess(); }
++    else if (!mNextContainers.isEmpty()) { queTask(); }
+ }
+ 
+-void VideoEncoder::sFinishEncoding() {
++bool VideoEncoder::startNewEncoding(RenderInstanceSettings * const settings)
++{
++    return startEncoding(settings);
++}
++
++void VideoEncoder::interruptCurrentEncoding()
++{
++    if (isActive()) { mInterruptEncoding = true; }
++    else { interrupEncoding(); }
++}
++
++void VideoEncoder::finishCurrentEncoding()
++{
++    if (!mCurrentlyEncoding) { return; }
++    if (isActive()) { mEncodingFinished = true; }
++    else { finishEncodingSuccess(); }
++}
++
++void VideoEncoder::sFinishEncoding()
++{
+     sInstance->finishCurrentEncoding();
+ }
+ 
+-bool VideoEncoder::sEncodingSuccessfulyStarted() {
++bool VideoEncoder::sEncodingSuccessfulyStarted()
++{
+     return sInstance->getCurrentlyEncoding();
+ }
+ 
+-bool VideoEncoder::sEncodeAudio() {
++bool VideoEncoder::sEncodeAudio()
++{
+     return sInstance->mEncodeAudio;
+ }
+ 
+-void VideoEncoder::sInterruptEncoding() {
++VideoEncoderEmitter *VideoEncoder::getEmitter()
++{
++    return &mEmitter;
++}
++
++bool VideoEncoder::getCurrentlyEncoding() const
++{
++    return mCurrentlyEncoding;
++}
++
++void VideoEncoder::sInterruptEncoding()
++{
+     sInstance->interruptCurrentEncoding();
+ }
+ 
+-bool VideoEncoder::sStartEncoding(RenderInstanceSettings *settings) {
++bool VideoEncoder::sStartEncoding(RenderInstanceSettings *settings)
++{
+     return sInstance->startNewEncoding(settings);
+ }
+ 
+-void VideoEncoder::sAddCacheContainerToEncoder(const stdsptr<SceneFrameContainer> &cont) {
++void VideoEncoder::sAddCacheContainerToEncoder(const stdsptr<SceneFrameContainer> &cont)
++{
+     sInstance->addContainer(cont);
+ }
+ 
+-void VideoEncoder::sAddCacheContainerToEncoder(
+-        const stdsptr<Samples> &cont) {
++void VideoEncoder::sAddCacheContainerToEncoder(const stdsptr<Samples> &cont)
++{
+     sInstance->addContainer(cont);
+ }
+ 
+-void VideoEncoder::sAllAudioProvided() {
++void VideoEncoder::sAllAudioProvided()
++{
+     sInstance->allAudioProvided();
+ }
+diff --git a/src/core/videoencoder.h b/src/core/videoencoder.h
+index 40c03c5b..99be4a2c 100644
+--- a/src/core/videoencoder.h
++++ b/src/core/videoencoder.h
+@@ -30,12 +30,13 @@
+ 
+ #include <QString>
+ #include <QList>
+-#include "skia/skiaincludes.h"
++
+ #include "Tasks/updatable.h"
+ #include "renderinstancesettings.h"
+ #include "framerange.h"
+ #include "CacheHandlers/samples.h"
+ #include "Sound/esoundsettings.h"
++#include "utils/ffmpeghelper.h"
+ 
+ extern "C" {
+     #include <libavcodec/avcodec.h>
+@@ -50,107 +51,19 @@ extern "C" {
+ 
+ class SceneFrameContainer;
+ 
+-class CORE_EXPORT SoundIterator {
++class CORE_EXPORT SoundIterator
++{
+ public:
+     SoundIterator() {}
++    bool hasValue() const;
++    bool hasSamples(const int samples) const;
++    void fillFrame(AVFrame* const frame);
++    bool next();
++    void add(const stdsptr<Samples>& sound);
++    void clear();
+ 
+-    bool hasValue() const {
+-        return !mSamples.isEmpty();
+-    }
+-
+-    bool hasSamples(const int samples) const {
+-        if(mSamples.isEmpty()) return false;
+-        int rem = samples - (mEndSample - mCurrentSample);
+-        if(rem <= 0) return true;
+-        for(int i = 1 ; i < mSamples.count(); i++) {
+-            rem -= mSamples.at(i)->fSampleRange.span();
+-            if(rem <= 0) return true;
+-        }
+-        return false;
+-    }
+-
+-    void fillFrame(AVFrame* const frame) {
+-        Q_ASSERT(frame->channel_layout == mCurrentSamples->fChannelLayout);
+-        Q_ASSERT(frame->format == mCurrentSamples->fFormat);
+-        Q_ASSERT(frame->sample_rate == mCurrentSamples->fSampleRate);
+-        const int nChannels = static_cast<int>(mCurrentSamples->fNChannels);
+-        const int sampleSize = int(mCurrentSamples->fSampleSize);
+-        int remaining = frame->nb_samples;
+-        int frameSample = 0;
+-        if(mCurrentSamples->fPlanar) {
+-            while(remaining > 0) {
+-                const int cpySamples = qMin(remaining,
+-                                            mEndSample - mCurrentSample + 1);
+-                const uint cpyBytes = static_cast<uint>(cpySamples*sampleSize);
+-                for(int j = 0; j < nChannels; j++) {
+-                    memcpy(frame->data[j] + frameSample*sampleSize,
+-                           mCurrentData[j] + mCurrentSample*sampleSize, cpyBytes);
+-                }
+-
+-                remaining -= cpySamples;
+-                mCurrentSample += cpySamples;
+-                frameSample += cpySamples;
+-                if(mCurrentSample > mEndSample) {
+-                    if(!next()) {
+-                        frame->nb_samples = frameSample;
+-                        return;
+-                    }
+-                }
+-            }
+-        } else {
+-            while(remaining > 0) {
+-                const int cpySamples = qMin(remaining,
+-                                            mEndSample - mCurrentSample + 1)*nChannels;
+-                const uint cpyBytes = static_cast<uint>(cpySamples*sampleSize);
+-                memcpy(frame->data[0] + frameSample*sampleSize*nChannels,
+-                        mCurrentData[0] + mCurrentSample*sampleSize*nChannels, cpyBytes);
+-
+-                remaining -= cpySamples;
+-                mCurrentSample += cpySamples;
+-                frameSample += cpySamples;
+-                if(mCurrentSample > mEndSample) {
+-                    if(!next()) {
+-                        frame->nb_samples = frameSample;
+-                        return;
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    bool next() {
+-        if(mSamples.isEmpty()) return false;
+-        mSamples.removeFirst();
+-        if(!updateCurrent()) return false;
+-        return true;
+-    }
+-
+-    void add(const stdsptr<Samples>& sound) {
+-        mSamples << sound;
+-        if(mSamples.count() == 1) updateCurrent();
+-    }
+-
+-    void clear() {
+-        mSamples.clear();
+-        updateCurrent();
+-    }
+ private:
+-    bool updateCurrent() {
+-        if(mSamples.isEmpty()) {
+-            mCurrentSamples = nullptr;
+-            mCurrentData = nullptr;
+-            mCurrentSample = 0;
+-            mEndSample = 0;
+-            return false;
+-        }
+-        mCurrentSamples = mSamples.first().get();
+-        mCurrentData = mCurrentSamples->fData;
+-        const auto samplesRange = mCurrentSamples->fSampleRange;
+-        mCurrentSample = 0;
+-        mEndSample = samplesRange.fMax - samplesRange.fMin;
+-        return true;
+-    }
+-
++    bool updateCurrent();
+     int mCurrentSample = 0;
+     int mEndSample = 0;
+     uchar** mCurrentData = nullptr;
+@@ -158,65 +71,39 @@ private:
+     QList<stdsptr<Samples>> mSamples;
+ };
+ 
+-typedef struct CORE_EXPORT OutputStream {
+-    // pts of the next frame that will be generated
+-    int64_t fNextPts;
+-
+-    AVStream *fStream = nullptr;
+-    AVCodecContext *fCodec = nullptr;
+-    AVFrame *fDstFrame = nullptr;
+-    AVFrame *fSrcFrame = nullptr;
+-    struct SwsContext *fSwsCtx = nullptr;
+-    struct SwrContext *fSwrCtx = nullptr;
+-    // Cached per-frame duration in stream time_base ticks
+-    int64_t fFrameDuration = 0;
+-} OutputStream;
+-
+-class CORE_EXPORT VideoEncoderEmitter : public QObject {
++class CORE_EXPORT VideoEncoderEmitter : public QObject
++{
+     Q_OBJECT
+ public:
+     VideoEncoderEmitter() {}
++
+ signals:
+     void encodingStarted();
+     void encodingFinished();
+     void encodingInterrupted();
+-
+     void encodingStartFailed();
+     void encodingFailed();
+ };
+ 
+-class CORE_EXPORT VideoEncoder : public eHddTask {
++class CORE_EXPORT VideoEncoder : public eHddTask
++{
+     e_OBJECT
+ protected:
+     VideoEncoder();
++
+ public:
+     void process();
+     void beforeProcessing(const Hardware);
+     void afterProcessing();
+-
+-    bool startNewEncoding(RenderInstanceSettings * const settings) {
+-        return startEncoding(settings);
+-    }
+-
+-    void interruptCurrentEncoding() {
+-        if(isActive()) mInterruptEncoding = true;
+-        else interrupEncoding();
+-    }
+-
+-    void finishCurrentEncoding() {
+-        if(!mCurrentlyEncoding) return;
+-        if(isActive()) mEncodingFinished = true;
+-        else finishEncodingSuccess();
+-    }
+-
++    bool startNewEncoding(RenderInstanceSettings * const settings);
++    void interruptCurrentEncoding();
++    void finishCurrentEncoding();
+     void addContainer(const stdsptr<SceneFrameContainer> &cont);
+     void addContainer(const stdsptr<Samples> &cont);
+     void allAudioProvided();
+ 
+     static VideoEncoder *sInstance;
+ 
+-    static bool isValidProfile(const AVCodec *codec, int profile);
+-
+     static void sInterruptEncoding();
+     static bool sStartEncoding(RenderInstanceSettings *settings);
+     static void sAddCacheContainerToEncoder(const stdsptr<SceneFrameContainer> &cont);
+@@ -226,13 +113,10 @@ public:
+     static bool sEncodingSuccessfulyStarted();
+     static bool sEncodeAudio();
+ 
+-    VideoEncoderEmitter *getEmitter() {
+-        return &mEmitter;
+-    }
++    VideoEncoderEmitter *getEmitter();
++
++    bool getCurrentlyEncoding() const;
+ 
+-    bool getCurrentlyEncoding() const {
+-        return mCurrentlyEncoding;
+-    }
+ protected:
+     void clearContainers();
+     VideoEncoderEmitter mEmitter;
+@@ -247,8 +131,8 @@ protected:
+     bool mInterruptEncoding = false;
+ 
+     eSoundSettingsData mInSoundSettings;
+-    OutputStream mVideoStream;
+-    OutputStream mAudioStream;
++    Friction::Utils::FFmpegHelper::OutputStream mVideoStream;
++    Friction::Utils::FFmpegHelper::OutputStream mAudioStream;
+     AVFormatContext *mFormatContext = nullptr;
+     const AVOutputFormat *mOutputFormat = nullptr;
+     bool mCurrentlyEncoding = false;
+@@ -265,7 +149,7 @@ protected:
+ 
+     bool _mAllAudioProvided = false;
+     int _mCurrentContainerId = 0;
+-    int _mCurrentContainerFrame = 0; // some containers will add multiple frames
++    int _mCurrentContainerFrame = 0;
+     FrameRange _mRenderRange;
+ 
+     QList<stdsptr<SceneFrameContainer>> _mContainers;
