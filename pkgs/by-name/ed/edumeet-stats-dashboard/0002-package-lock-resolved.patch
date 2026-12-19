@@ -1,0 +1,24 @@
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1707,7 +1707,9 @@
+           "url": "https://github.com/sponsors/ai"
+         }
+       ],
+-      "license": "CC-BY-4.0"
++      "license": "CC-BY-4.0",
++      "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001788.tgz",
++      "integrity": "sha512-6q8HFp+lOQtcf7wBK+uEenxymVWkGKkjFpCvw5W25cmMwEDU45p1xQFBQv8JDlMMry7eNxyBaR+qxgmTUZkIRQ=="
+     },
+     "node_modules/client-only": {
+       "version": "0.0.1",
+@@ -2505,7 +2507,9 @@
+         "use-sync-external-store": {
+           "optional": true
+         }
+-      }
++      },
++      "resolved": "https://registry.npmjs.org/zustand/-/zustand-5.0.12.tgz",
++      "integrity": "sha512-i77ae3aZq4dhMlRhJVCYgMLKuSiZAaUPAct2AksxQ+gOtimhGMdXljRT21P5BNpeT4kXlLIckvkPM029OljD7g=="
+     }
+   }
+ }

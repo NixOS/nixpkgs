@@ -1,0 +1,9 @@
+--- a/yarn.lock
++++ b/yarn.lock
+@@ -2,5 +2,5 @@
+ # Manual changes might be lost - proceed with caution!
+ 
+ __metadata:
+-  version: 8
++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
+   cacheKey: 10c0
