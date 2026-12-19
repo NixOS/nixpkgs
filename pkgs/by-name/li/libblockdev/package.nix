@@ -18,7 +18,6 @@
   libbytesize,
   libndctl,
   nss,
-  volume_key,
   libxslt,
   docbook_xsl,
   gptfdisk,
@@ -32,6 +31,8 @@
   libatasmart,
   json-glib,
   nix-update-script,
+  withEscrow ? false,
+  volume_key,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libblockdev";
@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-python_prefix=${placeholder "python"}"
+  ]
+  ++ lib.optionals (!withEscrow) [
+    "--without-escrow" # cuts the gpg dependency chain
   ];
 
   strictDeps = true;
@@ -94,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     parted
     udev
     util-linux
+  ]
+  ++ lib.optionals withEscrow [
     volume_key
   ];
 
