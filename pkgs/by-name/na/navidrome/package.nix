@@ -28,6 +28,7 @@ symlinkJoin (finalAttrs: {
   ];
 
   postBuild = lib.optionalString ffmpegSupport ''
+    rm "$out/bin/navidrome"
     makeWrapper ${lib.getExe navidrome-unwrapped} "$out/bin/navidrome" \
       --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
   '';
