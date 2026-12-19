@@ -3,8 +3,10 @@ import fcntl
 import io
 import os
 import select
+import socket
 import subprocess
 import threading
+import time
 import typing
 from pathlib import Path
 
@@ -147,10 +149,38 @@ class VLan:
             daemon=True,
         )
         self._plug_stdout_thread.start()
+        self._wait_for_tap(timeout=dt.timedelta(seconds=30))
 
         assert (self.socket_dir / "ctl").exists(), "cannot start vde_switch"
 
         self.logger.debug(f"running vlan (pid {self.pid}; ctl {self.socket_dir})")
+
+    def _tap_exists(self) -> bool:
+        try:
+            socket.if_nametoindex(self.tap_name)
+        except OSError:
+            return False
+        return True
+
+    def _wait_for_tap(self, timeout: dt.timedelta) -> None:
+        """
+        Await the TAP device, within `timeout`.
+        """
+        deadline = time.monotonic() + timeout.total_seconds()
+        while not self._tap_exists():
+            if (code := self.plug_process.poll()) is not None:
+                self.logger.warning(
+                    f"vde_plug2tap[{self.nr}] stopped with exit code {code}: "
+                    f"containers on VLAN {self.nr} cannot reach the VMs"
+                )
+                return
+            if time.monotonic() > deadline:
+                self.logger.warning(
+                    f"vde_plug2tap[{self.nr}] made no {self.tap_name} in {timeout}: "
+                    f"containers on VLAN {self.nr} cannot reach the VMs"
+                )
+                return
+            time.sleep(0.01)
 
     def stop(self) -> None:
         self.logger.debug(f"kill vlan (pid {self.pid})")
