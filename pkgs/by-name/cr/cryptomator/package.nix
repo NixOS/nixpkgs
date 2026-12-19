@@ -46,11 +46,6 @@ maven.buildMavenPackage (finalAttrs: {
     freetype
   ];
 
-  preBuild = ''
-    VERSION=${finalAttrs.version}
-    SEMVER_STR=${finalAttrs.version}
-  '';
-
   # This is based on the instructins in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
   installPhase = ''
     runHook preInstall
