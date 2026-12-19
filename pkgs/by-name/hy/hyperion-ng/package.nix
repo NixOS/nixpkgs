@@ -89,6 +89,14 @@ stdenv.mkDerivation rec {
     cd ../ && ./test/testrunner.sh && cd -
   '';
 
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 ../cmake/linux/desktop/hyperion.desktop -t $out/share/applications
+    for size in 16 22 24 32 36 48 64 72 96 128 192 256 512; do
+      install -Dm644 ../resources/icons/hyperion-''${size}px.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/hyperion.png
+    done
+  '';
+
   meta = {
     description = "Opensource Bias or Ambient Lighting implementation";
     homepage = "https://github.com/hyperion-project/hyperion.ng";

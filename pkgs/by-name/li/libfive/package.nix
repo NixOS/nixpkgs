@@ -98,6 +98,11 @@ stdenv.mkDerivation {
       # Create links so Studio can find the bindings.
       mkdir -p "$out/libfive/bind"
       ln -s "$out/${python3.sitePackages}" "$out/libfive/bind/python"
+
+      install -Dm644 ../studio/deploy/linux/Studio.desktop -t $out/share/applications
+      echo "Icon=libfive-studio" >> $out/share/applications/Studio.desktop
+      install -Dm644 ../studio/deploy/icon/icon.svg \
+        $out/share/icons/hicolor/scalable/apps/libfive-studio.svg
     '';
 
   pythonImportsCheck = [

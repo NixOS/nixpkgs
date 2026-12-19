@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
   postInstall = ''
     install -Dm444 -t $out/lib/udev/rules.d ../udev-rules/64-limesuite.rules
     install -Dm444 -t $out/share/limesuite bin/Release/lms7suite_mcu/*
+  ''
+  + lib.optionalString withGui ''
+    install -Dm644 ../Desktop/lime-suite.desktop -t $out/share/applications
+    for size in 16 22 32 48 64 128; do
+      install -Dm644 ../Desktop/lime-suite-$size.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/lime-suite.png
+    done
   '';
 
   meta = {

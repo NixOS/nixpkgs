@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = enableTests;
 
+  postInstall = lib.optionalString (enableSDL || enableX11) ''
+    install -Dm644 ../share/hasciicam.desktop -t $out/share/applications
+    install -Dm644 ../share/hasciicam.png -t $out/share/icons/hicolor/64x64/apps
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {

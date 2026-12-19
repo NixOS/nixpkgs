@@ -130,6 +130,14 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
 
   dontUseCmakeInstall = true;
 
+  postInstall = ''
+    install -Dm644 ../etc/lovr.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/lovr.desktop \
+      --replace-fail "Exec=AppRun" "Exec=lovr" \
+      --replace-fail "Icon=logo" "Icon=lovr"
+    install -Dm644 ../etc/logo.svg $out/share/icons/hicolor/scalable/apps/lovr.svg
+  '';
+
   meta = {
     description = "An open source framework for rapidly building immersive 3D experiences";
     homepage = "https://lovr.org";

@@ -26,7 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   installPhase = ''
+    runHook preInstall
+
     install -Dm755 dethrace $out/bin/dethrace
+
+    install -Dm644 ../packaging/dethrace.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/dethrace.desktop \
+      --replace-fail "Icon=icon_source" "Icon=dethrace" \
+      --replace-fail "Game;Action;Simulator" "Game;ActionGame;Simulation;"
+    install -Dm644 ../packaging/icon_source.png $out/share/pixmaps/dethrace.png
+
+    runHook postInstall
   '';
 
   meta = {

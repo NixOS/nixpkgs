@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     mv $out/linux-bin $out/bin
+
+    install -Dm644 ../etc/guglielmo.desktop -t $out/share/applications
+    install -Dm644 ../icons/guglielmo.png -t $out/share/icons/hicolor/256x256/apps
   '';
 
   nativeBuildInputs = [

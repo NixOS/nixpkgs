@@ -109,6 +109,15 @@ stdenv.mkDerivation (finalAttrs: {
     ))
   ];
 
+  postInstall = lib.optionalString (variant == "standalone") ''
+    install -Dm644 ../gmic_qt.desktop -t $out/share/applications
+    for size in 16 32 48 64; do
+      install -Dm644 ../icons/application/$size-gmic_qt.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/gmic_qt.png
+    done
+    install -Dm644 ../icons/application/gmic_qt.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   postFixup = lib.optionalString (variant == "gimp") ''
     echo "wrapping $out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"
     wrapQtApp "$out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"

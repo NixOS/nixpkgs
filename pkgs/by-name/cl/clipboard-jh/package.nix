@@ -58,6 +58,11 @@ stdenv'.mkDerivation (finalAttrs: {
     "-DINSTALL_PREFIX=${placeholder "out"}"
   ];
 
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 ../app.getclipboard.Clipboard.desktop -t $out/share/applications
+    install -Dm644 ../app.getclipboard.Clipboard.png -t $out/share/icons/hicolor/512x512/apps
+  '';
+
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     patchelf $out/bin/cb --add-rpath $out/lib
   '';

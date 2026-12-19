@@ -42,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
   ];
 
+  postInstall = ''
+    install -Dm644 ../resources/linux/cemu.desktop -t $out/share/applications
+    install -Dm644 ../resources/linux/cemu.xml -t $out/share/mime/packages
+    for icon in ../resources/icons/linux/cemu-*.png; do
+      size=''${icon##*cemu-}
+      install -Dm644 "$icon" "$out/share/icons/hicolor/''${size%.png}/apps/cemu.png"
+    done
+  '';
+
   meta = {
     description = "Third-party TI-84 Plus CE / TI-83 Premium CE emulator, focused on developer features";
     mainProgram = "CEmu";
