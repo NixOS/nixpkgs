@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "verifpal";
-  version = "1.6.1";
+  version = "1.6.9";
 
   src = fetchFromGitHub {
     owner = "symbolicsoft";
     repo = "verifpal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7OeGuZV8M/0/Hjn3gD+iEqsPmSNAgUK/Usf4eEXoNJ4=";
+    hash = "sha256-RR+glYOQIciT5gii7H+7XV6dBzfJgCL9XzKhVcDh9Is=";
   };
 
-  cargoHash = "sha256-7uMs6DSZVUFZh1UBzAtyqJhQjuUVen0O9Mx8vmbMedY=";
+  cargoHash = "sha256-Y0z7mkkGtHhQkjG9skcsT7AwY75z6FbB9Hg45vDdWS0=";
 
   meta = {
     homepage = "https://verifpal.com/";
