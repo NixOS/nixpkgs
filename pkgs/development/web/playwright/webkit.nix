@@ -130,8 +130,8 @@ let
       inherit (download) url stripRoot;
       hash =
         {
-          x86_64-linux = "sha256-k/US+kNcu52gtDop/T9hFIlWiVZ9qiMAfrvZHHvUwOw=";
-          aarch64-linux = "sha256-ZuWcqYlwUbzN0u2HXy+RrTH5PFAXhn1JWi3nWIt6hwo=";
+          x86_64-linux = "sha256-F0Mpf+ns2DYWACTM/kXOI37lXkf5nrZRU30DstitJSA=";
+          aarch64-linux = "sha256-0ZCIRHzu04FBRk9T8XL/7OZmziXaUM9o8x542tzGdnE=";
         }
         .${system} or throwSystem;
     };
@@ -206,7 +206,7 @@ let
     inherit (download) url stripRoot;
     hash =
       {
-        aarch64-darwin = "sha256-SF87SDhsGdJUWbUY1AFoTWi+AURiOmksP7cr5+poCFA=";
+        aarch64-darwin = "sha256-WRP8N2eZkYXeMBsLkHCksouafa2lL/VBII18BvCcPmk=";
       }
       .${system} or throwSystem;
   };
