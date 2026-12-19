@@ -7,6 +7,8 @@
 }:
 { version, src, ... }:
 let
+  hookDir = lib.escapeShellArg (lib.removePrefix "./" "${src.packageRoot}/lib/src/hook");
+
   sqlcipher =
     let
       system-alias = {
@@ -23,7 +25,7 @@ let
             Please add the system alias mapping if it exists, note that you will also have to add used version hashes for that system below'')
         }.so";
         sha256 =
-          {
+          rec {
             _3_9_2-aarch64-linux = "sha256-J0qIEIBmr+Q/+XNKuiAl8KVZWnvI2sGiwXJZTiO/bQQ=";
             _3_9_2-x86_64-linux = "sha256-nqFuWMFINfKJNuBPI51NolZuZ7fS8T+2y36K2rZiyYw=";
             _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
@@ -32,6 +34,8 @@ let
             _3_7_0-x86_64-linux = "sha256-ncTXhpLnz7shUSvmBkmLknrRpxPAexho/wMEp1Sja3I=";
             _3_5_0-aarch64-linux = "sha256-m2Op1KowdxErQ9nFa1+0TIshwjBSdXdrnlsyO4mULos=";
             _3_5_0-x86_64-linux = "sha256-GH+3MhYXTwWD7WmEHzc8wecYcaOcCXsy93UWiEjh6Eo=";
+            _3_5_1-aarch64-linux = _3_5_0-aarch64-linux;
+            _3_5_1-x86_64-linux = _3_5_0-x86_64-linux;
             _3_5_2-aarch64-linux = "sha256-LMKxM9hJXdCGytVuYSro3iYbMuDwDk6fcqvzVYHD7s0=";
             _3_5_2-x86_64-linux = "sha256-RdsYQ+ujyR16Ip72A7u2o7uavqtDC72V26pAJAxxOAk=";
           }
@@ -63,15 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch =
     if lib.versionAtLeast version "3.5.0" then
       ''
-        substituteInPlace lib/src/hook/compile/description.dart \
-          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-
-        substituteInPlace lib/src/hook/compile/description.dart \
+        substituteInPlace ${hookDir}/compile/description.dart \
+          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');" \
           --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('sqlcipher');"
       ''
     else
       lib.optionalString (lib.versionAtLeast version "3.2.0") ''
-        substituteInPlace lib/src/hook/description.dart \
+        substituteInPlace ${hookDir}/description.dart \
           --replace-fail "return PrecompiledFromGithubAssets(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
       '';
 
