@@ -1000,8 +1000,6 @@ with pkgs;
 
   kanata-with-cmd = kanata.override { withCmd = true; };
 
-  linux-router-without-wifi = linux-router.override { useWifiDependencies = false; };
-
   mkosi-full = mkosi.override { withQemu = true; };
 
   openusd = python3Packages.openusd.override {
