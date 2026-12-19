@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "craft-fonts";
-  version = "0-unstable-2026-10-25";
+  version = "0-unstable-2026-11-15";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "craft-fonts";
-    rev = "aced4137c022f1f587624d48e81ec77e1914a9cc";
-    hash = "sha256-5GjvL6EMCtOzK1/XbbzuBJDYpHC4SfBbOpGbPRjeME8=";
+    rev = "cc9269cd8d8258785dac603fba3122e5d2556795";
+    hash = "sha256-UkHBp/wbax4NqoOQqPRvJ4l3sbv0nG8qV/EqXE6kUAU=";
   };
 
   nativeBuildInputs = [ installFonts ];
@@ -25,6 +25,7 @@ stdenvNoCC.mkDerivation {
   # so mirror upstream's tree here, symlinking to the fonts installFonts installed
   # instead of copying them, so each font only exists once in $out.
   postInstall = ''
+    install -Dm644 -t "$out/share/doc/craft-fonts" ATTRIBUTION.md LICENSE-MIT LICENSE-APACHE
     install -d $out/fonts
     install -m644 fonts/manifest.txt $out/fonts/
     install -m644 fonts/simplified-chinese-manifest.txt $out/fonts/
