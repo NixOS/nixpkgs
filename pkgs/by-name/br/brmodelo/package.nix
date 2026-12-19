@@ -66,9 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildPhase = ''
-    runHook postBuild
-    ant
     runHook preBuild
+    ant
+    runHook postBuild
   '';
 
   desktopItems = [
