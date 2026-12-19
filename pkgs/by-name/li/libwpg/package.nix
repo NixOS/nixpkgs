@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libwpg";
-  version = "0.3.4";
+  version = "0.3.5";
 
   src = fetchurl {
     url = "mirror://sourceforge/libwpg/libwpg-${finalAttrs.version}.tar.xz";
-    hash = "sha256-tV/alEDR4HBjDrJIfYuGl89BLCFKJ8runfac7HwATeM=";
+    hash = "sha256-yHeokEP9i3aD4W3rx49Tv2uwqJlVdawNnlnNE03kTds=";
   };
 
   buildInputs = [
