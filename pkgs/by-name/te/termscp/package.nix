@@ -1,29 +1,31 @@
 {
   lib,
-  stdenvNoCC,
   aws-lc,
   dbus,
   fetchFromGitHub,
   openssl,
   pkg-config,
-  rustPlatform,
+  rustPackages_1_100,
   samba,
   versionCheckHook,
   nix-update-script,
 }:
 
+let
+  inherit (rustPackages_1_100) rustPlatform;
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "termscp";
-  version = "1.2.2";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "veeso";
     repo = "termscp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xH1ZWD3tl7e0bBgoTdbyQ5bHEzao2D3nNPEo3Qlp1ac=";
+    hash = "sha256-6lSoQbq++X1EQhgD1OEWasDzvBU3DFGOsmXvmihrCAo=";
   };
 
-  cargoHash = "sha256-xlIms/5NaxZjzPU76Ovln/XCtL9cFZFbjeiEceL8q0U=";
+  cargoHash = "sha256-6jEMEuEHpMA0kFXRWj/8g6rOiHIg9jSCRZAa7GFMwqA=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -33,9 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     samba
   ];
-
-  # Needed to get openssl-sys to use pkg-config.
-  env.OPENSSL_NO_VENDOR = 1;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
