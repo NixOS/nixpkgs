@@ -1,63 +1,93 @@
 {
   lib,
-  stdenv,
+  pkgsHostTarget,
+  buildPackages,
   fetchFromGitHub,
-  aws-lc,
-  libseccomp,
-  pkg-config,
-  rustPlatform,
+  jq,
   versionCheckHook,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+let
+  # Taking pkgsStatic directly makes pkg-config target the build machine in cross builds.
+  inherit (pkgsHostTarget) pkgsStatic;
+  inherit (pkgsStatic.stdenv) hostPlatform;
+in
+# The jailer requires a static binary and upstream only ships seccomp filters for musl.
+pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "firecracker";
-  version = "1.18.0";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "firecracker-microvm";
     repo = "firecracker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JA9NjEYOVegrRJqOtyMqB/hrkhRggg3CpcDyXLYlfq0=";
+    hash = "sha256-l8BO+2YhKeuTTX1NE0wAftTPoUVJtvDZvYKciXyhYRs=";
   };
 
-  cargoHash = "sha256-H0yQFvaQvmPZsSebO3LO/69n4re55s0BweJHX+FRN80=";
+  cargoHash = "sha256-oweEZVCjFQ51LWX/WNH2z/UkdqjK/wQklIpoLEceGdM=";
 
-  # For cpu-template-helper: patch build.rs to use stdenv's cc which ensures the correct compiler is used across all stdenv's.
-  #
-  # For seccompiler: fix hardcoded /usr/local/lib path to libseccomp.lib, this makes sure rustc can find seccomp across stdenv's(including pkgsStatic).
   postPatch = ''
+    # Build the mock kernel for the target architecture.
     substituteInPlace src/cpu-template-helper/build.rs \
-      --replace-fail '"gcc"' "\"$CC\""
+      --replace-fail '"gcc"' "\"$CC\"" \
+      --replace-fail 'cfg!(target_arch = "x86_64")' '${lib.boolToString hostPlatform.isx86_64}' \
+      --replace-fail 'cfg!(target_arch = "aarch64")' '${lib.boolToString hostPlatform.isAarch64}'
 
-    substituteInPlace src/seccompiler/build.rs \
-      --replace-fail "/usr/local/lib" "${lib.getLib libseccomp}/lib"
+    # musl 1.2.6 uses pwritev2 with one iovec and RWF_NOAPPEND.
+    # On older kernels it checks F_GETFL before falling back to pwrite64.
+    policy=resources/seccomp/${hostPlatform.rust.rustcTarget}.json
+    jq '
+      def eq($index; $val): {index: $index, type: "dword", op: "eq", val: $val};
+      map_values(if any(.filter[]; .syscall == "pwrite64") then
+        .filter += [
+          {syscall: "pwritev2", args: [eq(2; 1), eq(5; 32)]},
+          {syscall: "fcntl", args: [eq(1; 3)]}
+        ]
+      else . end)
+    ' "$policy" > policy.json
+    mv policy.json "$policy"
   '';
 
-  nativeBuildInputs = [
-    pkg-config
-    rustPlatform.bindgenHook # for userfaultfd-sys
+  # The build script also links against libseccomp to compile the filters.
+  depsBuildBuild = [
+    buildPackages.stdenv.cc
+    buildPackages.libseccomp
   ];
 
-  buildInputs = [ aws-lc ];
+  nativeBuildInputs = [
+    pkgsStatic.buildPackages.pkg-config
+    pkgsStatic.buildPackages.rustPlatform.bindgenHook # for userfaultfd-sys
+    jq
+  ];
+
+  buildInputs = [
+    pkgsStatic.aws-lc
+    pkgsStatic.libseccomp
+  ];
+
+  # The Cargo install hook expects target/ instead of build/cargo_target/
+  env.CARGO_TARGET_DIR = "target";
 
   cargoBuildFlags = [ "--workspace" ];
+
+  # The vmm tests need KVM access.
   cargoTestFlags = [
-    "--package"
-    "firecracker"
-    "--package"
-    "jailer"
+    "--workspace"
+    "--exclude=vmm"
   ];
 
   checkFlags = [
-    # basic tests to skip in sandbox
+    # Require KVM or host CPU information
+    "--skip=fingerprint::dump::tests::test_read_microcode_version_from_cpuinfo"
     "--skip=fingerprint::dump::tests::test_read_valid_sysfs_file"
     "--skip=template::dump::tests::test_dump"
-    "--skip=tests::test_filter_apply"
     "--skip=tests::test_fingerprint_dump_command"
     "--skip=tests::test_template_dump_command"
     "--skip=tests::test_template_verify_command"
     "--skip=utils::tests::test_build_microvm"
-    # more tests to skip in sandbox
+    # Require host devices or privileges unavailable in the sandbox
     "--skip=env::tests::test_copy_cache_info"
     "--skip=env::tests::test_dup2"
     "--skip=env::tests::test_mknod_and_own_dev"
@@ -67,30 +97,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=resource_limits::tests::test_set_resource_limits"
   ];
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  doInstallCheck = true;
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-    releaseDir="build/cargo_target/${stdenv.hostPlatform.rust.rustcTarget}/release"
-    for bin in $(find $releaseDir -maxdepth 1 -type f -executable); do
-      install -Dm555 -t $out/bin $bin
-    done
-
-    runHook postInstall
+  postInstall = ''
+    install -Dm644 -t "$out/share/doc/firecracker" LICENSE NOTICE THIRD-PARTY
   '';
 
+  # Keep static build dependencies out of the runtime closure.
+  postFixup = ''
+    rm "$out/nix-support/propagated-build-inputs"
+  '';
+  outputChecks.out.allowedReferences = [ ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   meta = {
-    description = "Secure, fast, minimal micro-container virtualization";
-    homepage = "http://firecracker-microvm.io";
+    description = "Secure and fast microVMs for serverless computing";
+    homepage = "https://firecracker-microvm.github.io/";
     changelog = "https://github.com/firecracker-microvm/firecracker/releases/tag/v${finalAttrs.version}";
-    mainProgram = "firecracker";
-    license = lib.licenses.asl20;
-    platforms = lib.platforms.linux;
+    license =
+      with lib.licenses;
+      AND [
+        asl20
+        bsd3 # Chromium OS code in the VMM
+      ];
     maintainers = with lib.maintainers; [
       iamanaws
       usertam
@@ -98,5 +127,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       qjoly
       techknowlogick
     ];
+    mainProgram = "firecracker";
+    platforms = lib.platforms.linux;
   };
 })
