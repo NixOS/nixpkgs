@@ -71,14 +71,14 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rusty-v8";
-  version = "150.4.0";
+  version = "158.0.0";
 
   src = fetchFromGitHub {
     owner = "denoland";
     repo = "rusty_v8";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-dzFIzoMgs5UmUcCnl2XiGBBjPnPuVhvT6JS56y+xvoo=";
+    hash = "sha256-h+/FA+z/V83CGcBL0HQnEoIkuCYlrgfhjIyS4rIVMio=";
   };
 
   patches = [
@@ -91,7 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./librusty_v8-darwin-fix-__rust_no_alloc_shim_is_unstable_v2.patch
   ];
 
-  cargoHash = "sha256-OSHGZLGO1UKf8HQVV9iH+XanCOJoc301UvoI8jXoygw=";
+  cargoHash = "sha256-iADkX/Ot9LmMstOeLy+I20MnFw+QGIq9PydHSmiqWmE=";
 
   nativeBuildInputs = [
     llvmPackages.clang
@@ -132,11 +132,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "rustc_version=\"${rustc.version}\""
         "rust_sysroot_absolute=\"${rustToolchain}\""
         "rust_bindgen_root=\"${rustToolchain}\""
+        "v8_metagen_libclang_so=\"${lib.getLib llvmPackages.libclang}/lib/libclang${stdenv.hostPlatform.extensions.sharedLibrary}\""
+        "v8_metagen_libclang_bindings_dir=\"${llvmPackages.libclang.src}/clang/bindings/python\""
+        # nixpkgs' rustc stdlib 1.99 still depends on these, unlike upstream's 1.100.
+        "added_rust_stdlib_libs=[\"addr2line\",\"adler2\",\"gimli\",\"miniz_oxide\"]"
       ]
-      ++ lib.optional stdenv.targetPlatform.isDarwin "mac_deployment_target=\"${stdenv.targetPlatform.darwinMinVersion}\""
+      ++ lib.optionals stdenv.targetPlatform.isDarwin [
+        "mac_deployment_target=\"${stdenv.targetPlatform.darwinMinVersion}\""
+        "enable_lld_read_workers=false" # only available since lld 22, we still use 21
+      ]
     );
     LIBCLANG_PATH = lib.makeLibraryPath [ llvmPackages.libclang ];
     CLANG_BASE_PATH = clangBasePath;
+  }
+  // lib.optionalAttrs stdenv.targetPlatform.isLinux {
+    # metagen parses with libclang directly, bypassing the cc-wrapper that adds the libc headers.
+    # This re-adds the required headers.
+    CPLUS_INCLUDE_PATH = "${lib.getDev glibc}/include";
   };
 
   buildFeatures = [ "simdutf" ];
