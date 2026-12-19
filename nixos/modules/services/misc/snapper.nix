@@ -300,7 +300,6 @@ in
       systemd.services.snapper-timeline = {
         description = "Timeline of Snapper Snapshots";
         inherit documentation;
-        requires = [ "local-fs.target" ];
         serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
       };
 
@@ -322,7 +321,6 @@ in
         description = "Cleanup of Snapper Snapshots";
         inherit documentation;
         wantedBy = [ "timers.target" ];
-        requires = [ "local-fs.target" ];
         timerConfig.OnBootSec = "10m";
         timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
       };
@@ -332,7 +330,6 @@ in
         inherit documentation;
         serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
         serviceConfig.Type = "oneshot";
-        requires = [ "local-fs.target" ];
         wantedBy = [ "multi-user.target" ];
         unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
       };
