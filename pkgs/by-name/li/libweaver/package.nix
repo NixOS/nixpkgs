@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libweaver";
-  version = "0-unstable-2026-07-25";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "isledecomp";
     repo = "SIEdit";
-    rev = "abb6d47139d7a03c5c1bad9b89e2267849e27904";
-    hash = "sha256-T+w8aR/W19bVsK+cFWZpbB4uhPcE27Yz2yMbhzzMNnA=";
+    rev = "e4b6565374cdfda4dfe6285b621f9a8ce4f73a4b";
+    hash = "sha256-ppiWedk6YO3qKO0TkIbhrpSOqC3biZoX0KnHxDAKRrw=";
   };
 
   strictDeps = true;
