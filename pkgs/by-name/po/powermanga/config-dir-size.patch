@@ -1,0 +1,46 @@
+Pass the allocated size to snprintf instead of strlen(config_dir) - 1, which
+is SIZE_MAX on the zeroed buffer and cuts the last character on later calls
+(~/.config/tlk-game instead of ~/.config/tlk-games).
+
+diff --git a/src/config_file.c b/src/config_file.c
+index a099f7a..97b9197 100644
+--- a/src/config_file.c
++++ b/src/config_file.c
+@@ -38,6 +38,7 @@ config_file *power_conf = NULL;
+ static const char *lang_to_text[MAX_OF_LANGUAGES] = { "en", "fr", "it" };
+ 
+ static char *config_dir = NULL;
++static Uint32 config_dir_size = 0;
+ static char config_filename[] = CONFIG_DIR_NAME;
+ static char config_file_name[] = CONFIG_FILE_NAME;
+ static char *configname = NULL;
+@@ -142,6 +143,7 @@ configfile_check_dir (void)
+         }
+ #endif
+       config_dir = memory_allocation (length);
++      config_dir_size = length;
+       if (config_dir == NULL)
+         {
+           LOG_ERR ("not enough memory to allocate %i bytes!", length);
+@@ -149,18 +151,18 @@ configfile_check_dir (void)
+         }
+     }
+ #ifdef _WIN32
+-  _snprintf (config_dir, strlen (config_dir) - 1, "./%s", config_filename);
++  _snprintf (config_dir, config_dir_size, "./%s", config_filename);
+   /* create directory if not exist */
+   create_dir (config_dir);
+ #else
+   if (getenv ("XDG_CONFIG_HOME") != NULL)
+     {
+-      snprintf (config_dir, strlen (config_dir) - 1, "%s/%s",
++      snprintf (config_dir, config_dir_size, "%s/%s",
+                 getenv ("XDG_CONFIG_HOME"), config_filename);
+     }
+   else
+     {
+-      snprintf (config_dir, strlen (config_dir) - 1, "%s/.config/%s",
++      snprintf (config_dir, config_dir_size, "%s/.config/%s",
+                 (getenv ("HOME") ? getenv ("HOME") : "."), config_filename);
+     }
+   /* test and create .tlkgames */
