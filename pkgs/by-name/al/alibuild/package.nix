@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "alibuild";
-  version = "1.17.48";
+  version = "2.0.8";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-uxATZVPvdk5TICoSc2yRwRxBNRRd5UC888YWyHv/4tA=";
+    hash = "sha256-j9R+LBKmSg9vCbEq01LCZSb/nyTTSkTziq3YbBgV3yk=";
   };
 
   build-system = with python3Packages; [
