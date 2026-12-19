@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
         ];
         variables = {
           prefix = "${placeholder "out"}";
-          includedir = "${placeholder "dev"}/include";
-          libdir = "${placeholder "lib"}/lib";
+          includedir = "@includedir@";
+          libdir = "@libdir@";
         };
         description = "Tiny C compiler backend";
       };
@@ -97,6 +97,10 @@ stdenv.mkDerivation (finalAttrs: {
     # TCC cannot cross-compile x86 long double constants from aarch64-darwin.
     makeFlagsArray+=("TCC_X=i386-win32 x86_64-win32 arm arm64 arm-wince c67 riscv64 arm64-osx")
   '';
+
+  # copyPkgconfigItems will substitute these in the pkg-config file
+  env.includedir = "${placeholder "dev"}/include";
+  env.libdir = "${placeholder "lib"}/lib";
 
   env.NIX_CFLAGS_COMPILE = toString [
     "-Wno-error=implicit-int"
