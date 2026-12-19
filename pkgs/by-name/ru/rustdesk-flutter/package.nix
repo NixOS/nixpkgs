@@ -20,7 +20,6 @@
   libyuv,
   pam,
   makeDesktopItem,
-  nix-update-script,
   rustPlatform,
   libayatana-appindicator,
   rustc,
@@ -266,8 +265,6 @@ flutter329.buildFlutterApplication (finalAttrs: {
       startupNotify = false;
     })
   ];
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Virtual / remote desktop infrastructure for everyone! Open source TeamViewer / Citrix alternative";

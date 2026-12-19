@@ -5,9 +5,7 @@
   copyDesktopItems,
   libayatana-appindicator,
   makeDesktopItem,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
+  dartUpdateScript,
   nix-update-script,
 }:
 
@@ -48,25 +46,10 @@ flutter341.buildFlutterApplication (finalAttrs: {
     install -D assets/alisthelper.png $out/share/icons/alisthelper.png
   '';
 
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { extraArgs = [ "--version=branch" ]; })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "alisthelper.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-    ];
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [ "--version=branch" ];
+    };
   };
 
   meta = {

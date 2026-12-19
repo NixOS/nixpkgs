@@ -3,7 +3,6 @@
   flutter347,
   fetchFromGitHub,
   copyDesktopItems,
-  nix-update-script,
   makeDesktopItem,
 }:
 
@@ -23,8 +22,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
   nativeBuildInputs = [ copyDesktopItems ];
 
   patches = [ ./disable-updates.patch ];
-
-  passthru.updateScript = nix-update-script { };
 
   postInstall = ''
     install -Dm644 assets/images/logo512.png "$out/share/icons/hicolor/512x512/apps/recon.png"

@@ -2,10 +2,6 @@
   lib,
   fetchFromCodeberg,
   flutter347,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
-  nix-update-script,
 }:
 
 flutter347.buildFlutterApplication (finalAttrs: {
@@ -26,27 +22,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
     install -Dm0644 linux/flatpak/page.kramo.Sly.svg $out/share/icons/hicolor/scalable/apps/page.kramo.Sly.svg
     install -Dm0644 linux/flatpak/page.kramo.Sly-symbolic.svg $out/share/icons/hicolor/symbolic/apps/page.kramo.Sly-symbolic.svg
   '';
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "sly.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-    ];
-  };
 
   meta = {
     description = "Friendly image editor";

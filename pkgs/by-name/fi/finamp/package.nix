@@ -7,12 +7,8 @@
   fetchFromGitHub,
   copyDesktopItems,
   makeDesktopItem,
-  runCommand,
-  yq,
-  finamp,
-  _experimental-update-script-combinators,
+  dartUpdateScript,
   nix-update-script,
-  dart,
 }:
 let
   version = "1.0.3";
@@ -65,37 +61,6 @@ flutter347.buildFlutterApplication {
       ];
     })
   ];
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          nativeBuildInputs = [ yq ];
-          inherit (finamp) src;
-        }
-        ''
-          cat $src/pubspec.lock | yq > $out
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "finamp.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
-  };
 
   meta = {
     # Finamp depends on `ìsar`, which for Linux is only compiled for x86_64. https://github.com/finamp-app/finamp/issues/766

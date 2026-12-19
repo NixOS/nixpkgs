@@ -8,11 +8,8 @@
 
   # Needed for update script.
   _experimental-update-script-combinators,
+  dartUpdateScript,
   gitUpdater,
-  runCommand,
-  sideswap,
-  yq-go,
-  dart,
 }:
 
 let
@@ -74,43 +71,12 @@ flutter347.buildFlutterApplication (finalAttrs: {
     # Expose lib to access it via sideswap.lib from the update script.
     lib = libsideswap-client;
 
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-
     # Usage: nix-shell maintainers/scripts/update.nix --argstr package sideswap
     updateScript = _experimental-update-script-combinators.sequence [
       # Update sideswap to new release.
-      (
-        (gitUpdater { rev-prefix = "v"; })
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-
-      # Update pubspec.lock.json file and related gitHashes attribute.
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "sideswap.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
+      (dartUpdateScript {
+        updater = gitUpdater { rev-prefix = "v"; };
+      })
 
       # Update libsideswap-client sub-package.
       {

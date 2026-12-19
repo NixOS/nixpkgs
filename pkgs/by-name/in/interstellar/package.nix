@@ -7,11 +7,6 @@
   alsa-lib,
   libass,
   mpv-unwrapped,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
-  nix-update-script,
-  dart,
 }:
 
 flutter350.buildFlutterApplication (finalAttrs: {
@@ -74,37 +69,6 @@ flutter350.buildFlutterApplication (finalAttrs: {
     ":"
     "${placeholder "out"}/app/${finalAttrs.pname}/lib"
   ];
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "interstellar.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
-  };
 
   meta = {
     description = "App for Mbin/Lemmy/PieFed, connecting you to the fediverse";

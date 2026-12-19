@@ -4,6 +4,8 @@
   fetchFromGitHub,
   versionCheckHook,
   callPackage,
+  dartUpdateScript,
+  nix-update-script,
 }:
 buildDartApplication (finalAttrs: {
   pname = "dart_frog_cli";
@@ -18,6 +20,10 @@ buildDartApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/packages/dart_frog_cli";
 
+  postPatch = ''
+    rm pubspec_overrides.yaml
+  '';
+
   dartEntryPoints = {
     "bin/dart_frog" = "bin/dart_frog.dart";
   };
@@ -30,12 +36,15 @@ buildDartApplication (finalAttrs: {
 
   doInstallCheck = true;
 
-  preBuild = ''
-    rm pubspec_overrides.yaml
-  '';
-
   passthru = {
-    updateScript = lib.getExe (callPackage ./update.nix { });
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--version-regex"
+          ''${finalAttrs.pname}-v([0-9.]+(:?\\+[0-9]+)?)''
+        ];
+      };
+    };
     # If your tests.nix needs the package itself, pass finalAttrs.finalPackage
     tests = callPackage ./tests.nix { };
   };

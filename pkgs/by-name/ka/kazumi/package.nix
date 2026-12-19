@@ -13,11 +13,10 @@
   mpv-unwrapped,
   webkitgtk_4_1,
   _experimental-update-script-combinators,
-  nix-update-script,
+  dartUpdateScript,
   runCommand,
   writeShellApplication,
   yq-go,
-  dart,
   jq,
   curl,
   coreutils,
@@ -119,23 +118,8 @@ flutter347.buildFlutterApplication {
         '';
 
     updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "kazumi.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
+      (dartUpdateScript { })
+
       {
         command = [
           (lib.getExe (writeShellApplication {

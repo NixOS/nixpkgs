@@ -8,13 +8,10 @@
   makeWrapper,
   mimalloc,
   orc,
-  python3,
-  nix,
+  dartUpdateScript,
   gitUpdater,
-  nix-prefetch-git,
   mpv-unwrapped,
   libplacebo,
-  _experimental-update-script-combinators,
   fletTarget ? "linux",
 }:
 
@@ -64,25 +61,8 @@ flutter338.buildFlutterApplication rec {
     "-Wno-error=nontrivial-memcall"
   ];
 
-  passthru = {
-    updateScript = _experimental-update-script-combinators.sequence [
-      (gitUpdater { rev-prefix = "v"; })
-      {
-        command = [
-          "env"
-          "PATH=${
-            lib.makeBinPath [
-              (python3.withPackages (p: [ p.pyyaml ]))
-              nix-prefetch-git
-              nix
-            ]
-          }"
-          "python3"
-          ./update-lockfiles.py
-        ];
-        supportedFeatures = [ "silent" ];
-      }
-    ];
+  passthru.updateScript = dartUpdateScript {
+    updater = gitUpdater { rev-prefix = "v"; };
   };
 
   meta = {
