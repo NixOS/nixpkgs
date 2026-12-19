@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
+  testers,
   python3,
   boost,
   libevent,
@@ -30,6 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
     hash = "sha256-ty0TTWhzYGfsRk+DAB4+3GsHjvCblzqrW/6pc+8cnls=";
   };
+
+  patches = [
+    # Fix immediate segfault with gcc ≥ 16
+    (fetchpatch {
+      url = "https://github.com/namecoin/namecoin-core/commit/f5f6f326.patch";
+      hash = "sha256-7ercu5Kprontg2NsUH3O63CKT5Cdqeq3xpHNoPPYJho=";
+    })
+  ];
 
   nativeBuildInputs = [
     pkg-config
@@ -69,6 +79,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   checkFlags = [ "LC_ALL=en_US.UTF-8" ];
+
+  passthru.tests = {
+    namecoin-cli = testers.testVersion {
+      command = "namecoin-cli -version";
+      package = finalAttrs.finalPackage;
+      version = "v${finalAttrs.version}";
+    };
+    namecoind = testers.testVersion {
+      command = "env HOME=$PWD namecoind -version";
+      package = finalAttrs.finalPackage;
+      version = "v${finalAttrs.version}";
+    };
+  };
 
   meta = {
     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
