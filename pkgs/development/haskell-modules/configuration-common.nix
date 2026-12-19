@@ -304,15 +304,6 @@ with haskellLib;
     })
   ] super.cabal-add;
 
-  # https://github.com/haskell/hie-bios/pull/527
-  hie-bios = appendPatches [
-    (pkgs.fetchpatch {
-      name = "support-9.14.2.patch";
-      url = "https://github.com/haskell/hie-bios/commit/9cc36d18045e967b661634e41e3b1e0ed809968d.patch";
-      hash = "sha256-WOhdMHPJqzsthPPmPAxXNQ7xP5xi4XjCrqkByY2rUBU";
-    })
-  ] super.hie-bios;
-
   ###########################################
   ### END HASKELL-LANGUAGE-SERVER SECTION ###
   ###########################################
@@ -1835,6 +1826,24 @@ with haskellLib;
       relative = "ghc-debug-brick";
       sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
     })
+    (fetchpatch {
+      name = "add-source-repository-stanzas.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/1bc4d507704ff033eba803ce23ec931d180e78b4.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-TdA2bZFPHWTL0m10LZ85QhDbshJCUh2E8DVoWCEynt8=";
+    })
+    (fetchpatch {
+      name = "format-cabal.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f69a20d955f75b0acdcec9632f7a6b73f89a7ee1.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-/z8hc8+LJuPDgIOOC1ft4HHSKNzx9+p4Fmbd2kJm2g0=";
+    })
+    (fetchpatch {
+      name = "support-brick-3.1.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/94aa7fe1cd6b81666324f5af059dda5dff4e4562.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-nfxRMCETA2AKvcxYrm1y1vAuwExhhLR0w6VLNxXPIgc=";
+    })
   ] super.ghc-debug-brick;
 
   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
@@ -2513,13 +2522,6 @@ with haskellLib;
           editedCabalFile = null;
         } super.hookup
       );
-
-  basic-sop = appendPatch (fetchpatch {
-    # https://github.com/well-typed/basic-sop/pull/13
-    name = "increase-upper-bounds.patch";
-    url = "https://github.com/well-typed/basic-sop/commit/f1873487dd3e3955a82d6d9f37a6b164be36851f.patch";
-    sha256 = "sha256-uBH+LmiSO91diVe4uX75/DdWT2wuyqEL+XUlSHnJk5k=";
-  }) super.basic-sop;
 
   # Unmaintained
   records-sop = doJailbreak super.records-sop;
