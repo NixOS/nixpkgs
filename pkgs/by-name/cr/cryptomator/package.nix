@@ -93,20 +93,14 @@ maven.buildMavenPackage (finalAttrs: {
       --add-flags "-Dcryptomator.networking.truststore.p12Path='/etc/cryptomator/certs.p12'" \
       --add-flags "-Dcryptomator.hub.enableTrustOnFirstUse=true" \
       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
-      --prefix PATH : "${
-        lib.makeBinPath [
-          jdk
-          glib
-        ]
-      }" \
+      --prefix PATH : "${lib.makeBinPath [ glib ]}" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
           fuse3
           libayatana-appindicator
           freetype
         ]
-      }" \
-      --set JAVA_HOME "${jdk.home}"
+      }"
   '';
 
   passthru.updateScript = nix-update-script { };
