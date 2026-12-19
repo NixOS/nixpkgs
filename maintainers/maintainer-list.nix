@@ -10171,6 +10171,11 @@
     githubId = 17351844;
     name = "Christian Friedow";
   };
+  friedrich = {
+    github = "friedrich";
+    githubId = 107749;
+    name = "Friedrich Schöller";
+  };
   friedrichaltheide = {
     github = "FriedrichAltheide";
     githubId = 11352905;
