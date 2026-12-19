@@ -13,6 +13,7 @@
 buildNpmPackage (finalAttrs: {
   pname = "souldew";
   version = "3.3.2";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "souldewapp";
