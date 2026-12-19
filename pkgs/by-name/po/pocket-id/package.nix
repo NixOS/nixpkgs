@@ -4,7 +4,7 @@
   buildGoModule,
   stdenvNoCC,
   nodejs,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -14,22 +14,22 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "2.19.3";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
+    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
+  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
-    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
+    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
     "-buildid=${finalAttrs.version}"
   ];
 
@@ -64,13 +64,13 @@ buildGoModule (finalAttrs: {
       nodejs
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_11
+      pnpm_12
     ];
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_11;
+      pnpm = pnpm_12;
       fetcherVersion = 5;
-      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
+      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";

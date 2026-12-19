@@ -2953,6 +2953,8 @@ self: super: with self; {
 
   cantools = callPackage ../development/python-modules/cantools { };
 
+  canvasapi = callPackage ../development/python-modules/canvasapi { };
+
   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
 
   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
@@ -10878,6 +10880,10 @@ self: super: with self; {
   mbddns = callPackage ../development/python-modules/mbddns { };
 
   mbstrdecoder = callPackage ../development/python-modules/mbstrdecoder { };
+
+  mcap = callPackage ../development/python-modules/mcap { };
+
+  mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
 
   mccabe = callPackage ../development/python-modules/mccabe { };
 

@@ -49,14 +49,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "spacy";
-  version = "3.8.20";
+  version = "3.8.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "explosion";
     repo = "spaCy";
     tag = "release-v${finalAttrs.version}";
-    hash = "sha256-Yrtu0pA/SuWcZ4t95InnzlRWRZpQ6pP2f/hpfd0c+QI=";
+    hash = "sha256-Ce9OMqUTzH52dUl7N8agmcEIkYQqzZzt5/hgesyOr4A=";
   };
 
   build-system = [
