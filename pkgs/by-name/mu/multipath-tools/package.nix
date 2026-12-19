@@ -18,6 +18,7 @@
 
   cmocka,
   nixosTests,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -69,6 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
   checkInputs = [ cmocka ];
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    moduleVersions = {
+      libdmmp = "0.2.0";
+    };
+  };
+
   doInstallCheck = true;
 
   meta = {
@@ -76,5 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://christophe.varoqui.free.fr/";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libdmmp" ];
   };
 })
