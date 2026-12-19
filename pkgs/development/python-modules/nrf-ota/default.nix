@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nrf-ota";
-  version = "0.4.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OpenDisplay";
     repo = "nrf-ota";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l7mcwf0HZfzcTVitGwzEnD+RxC5/ujAsOgGyQFZZprE=";
+    hash = "sha256-+wgyogz0bdpVDqFdpFht2dlUlcC9i5nT0YMyiPkn/lw=";
   };
 
   build-system = [
