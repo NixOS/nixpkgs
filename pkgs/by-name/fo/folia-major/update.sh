@@ -14,7 +14,7 @@ nix-update "$attr" --use-github-releases
 src=$(nix-build --no-out-link -A "$attr.src")
 
 to_sri() {
-  nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$1"
+  nix-hash --to-sri --type sha256 "$1"
 }
 
 prefetch_unpack() {

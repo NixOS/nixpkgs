@@ -49,10 +49,7 @@ get_hash() {
       <<<"${release}"
   )"
 
-  nix hash convert \
-    --hash-algo sha256 \
-    --to sri \
-    "${digest#sha256:}"
+  nix-hash --to-sri --type sha256 "${digest#sha256:}"
 }
 
 get_url() {

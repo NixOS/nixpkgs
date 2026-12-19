@@ -39,6 +39,6 @@ jq -n \
 cp "$WORK_DIR/yarn.lock" "$LOCKFILE"
 
 RAW_HASH="$(prefetch-yarn-deps "$LOCKFILE")"
-SRI_HASH="$(nix hash convert --hash-algo sha256 --to sri "$RAW_HASH")"
+SRI_HASH="$(nix-hash --to-sri --type sha256 "$RAW_HASH")"
 
 sed -i "/yarnLock = \.\/yarn.lock;/{n;s|hash = \".*\";|hash = \"$SRI_HASH\";|}" "$PKG_NIX"

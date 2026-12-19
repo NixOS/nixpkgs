@@ -9,8 +9,7 @@ download_url() {
 }
 
 source_hash() {
-  nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
-    "$(nix-prefetch-url "$1")"
+  nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$1")"
 }
 
 x64_url=$(download_url x64)

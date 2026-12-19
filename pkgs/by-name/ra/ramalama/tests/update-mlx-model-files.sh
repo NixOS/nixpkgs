@@ -29,7 +29,7 @@ trap 'rm -f "$files_json"' EXIT
 while IFS= read -r name; do
     url="$base_url/$name"
     hash32="$(nix-prefetch-url "$url")"
-    hash="$(nix hash convert --hash-algo sha256 --to sri "$hash32")"
+    hash="$(nix-hash --to-sri --type sha256 "$hash32")"
 
     jq --null-input \
       --arg name "$name" \

@@ -6,7 +6,7 @@ while read -r system arch; do
   latest=$(curl -sSfL "https://pkgs.fluxer.com/desktop/canary/linux/$arch/latest.json")
 
   version=$(jq -r '.version' <<<"$latest")
-  hash=$(nix hash convert --hash-algo sha256 --to sri "$(jq -r '.files.appimage.sha256' <<<"$latest")")
+  hash=$(nix-hash --to-sri --type sha256 "$(jq -r '.files.appimage.sha256' <<<"$latest")")
 
   update-source-version fluxer-canary-bin "$version" "$hash" \
     --system="$system" --ignore-same-version

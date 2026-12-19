@@ -18,7 +18,7 @@ do
   url=$(curl -s "https://pypi.org/pypi/frida/${latest}/json" | \
     jq -r ".urls[] | select(.filename | test(\"${platform}\")) | .url")
   hash=$(nix-prefetch-url --type sha256 "$url" 2>/dev/null | tail -1)
-  sri=$(nix hash to-sri --type sha256 "$hash")
+  sri=$(nix-hash --to-sri --type sha256 "$hash")
 
   old_sri=$(grep -A1 "${system} = {" "$dir/default.nix" | grep -o 'sha256-[^"]*')
   sed -i "s|${old_sri}|${sri}|" "$dir/default.nix"

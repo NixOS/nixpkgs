@@ -100,7 +100,7 @@ echo "Verifying archive checksum against signed manifest..."
   sha256sum --ignore-missing -c "$sumName"
 )
 
-newHash=$(nix --extra-experimental-features nix-command hash file "$tmpdir/$archiveName")
+newHash=$(nix-hash --flat --sri --type sha256 "$tmpdir/$archiveName")
 
 echo
 echo "Updating $pkgName: $oldVersion -> $newVersion"

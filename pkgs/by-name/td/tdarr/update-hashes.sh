@@ -41,7 +41,7 @@ fetch_and_convert() {
 
     curl -sSL -o "$tmpdir/archive.zip" "$url" || { echo "Error: failed to download $url" >&2; return 1; }
     unzip -q "$tmpdir/archive.zip" -d "$tmpdir/unpacked" || { echo "Error: failed to unzip $url" >&2; return 1; }
-    nix hash path "$tmpdir/unpacked"
+    nix-hash --sri --type sha256 "$tmpdir/unpacked"
 }
 
 # Fetch all hashes for both server and node

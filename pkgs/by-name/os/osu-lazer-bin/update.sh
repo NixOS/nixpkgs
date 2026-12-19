@@ -24,7 +24,7 @@ do
         store_path=$(jq -r '.storePath' <<<"$prefetch_output")
         tmpdir=$(mktemp -d)
         unzip -q "$store_path" -d "$tmpdir"
-        hash=$(nix --extra-experimental-features nix-command hash path "$tmpdir")
+        hash=$(nix-hash --sri --type sha256 "$tmpdir")
         rm -r "$tmpdir"
     else
         hash=$(jq -r '.hash' <<<"$prefetch_output")

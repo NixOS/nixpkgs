@@ -33,7 +33,7 @@ if [[ -z "$asset_url" || "$asset_url" == "null" ]]; then
 fi
 
 sha256hash="$(nix-prefetch-url --type sha256 "$asset_url")"
-hash="$(nix hash convert --to sri --hash-algo sha256 "$sha256hash")"
+hash="$(nix-hash --to-sri --type sha256 "$sha256hash")"
 
 jq -n \
   --arg version "$version" \

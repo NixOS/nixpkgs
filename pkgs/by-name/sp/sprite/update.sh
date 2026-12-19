@@ -15,7 +15,7 @@ getHash()
 
     url="https://sprites.dev/dl/client/$version/sprite-$platform"
     hash=$(nix-prefetch-url --type sha256 "$url") || return
-    nix hash convert --hash-algo sha256 --to sri "$hash"
+    nix-hash --to-sri --type sha256 "$hash"
 }
 
 currentVersion=$(nix-instantiate --eval -E "with import ./. {}; sprite.version" | tr -d '"')

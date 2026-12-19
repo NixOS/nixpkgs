@@ -65,7 +65,7 @@ for asset in "${assets[@]}"; do
     and update the v8Hashes keys and the assetName mapping in $pkg to match,
     then re-run this script."
   fi
-  hash=$(nix hash convert --hash-algo sha256 --to sri "$raw") \
+  hash=$(nix-hash --to-sri --type sha256 "$raw") \
     || die "failed to convert hash for $asset ($raw)"
   echo "  $asset -> $hash"
   sed -i "s|\"$asset\" = \"[^\"]*\"|\"$asset\" = \"$hash\"|" "$pkg"

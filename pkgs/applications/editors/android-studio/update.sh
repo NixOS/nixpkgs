@@ -63,7 +63,7 @@ updateChannel() {
         fi
 
         local latestSri
-        latestSri="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$latestHash")"
+        latestSri="$(nix-hash --to-sri --type sha256 "$latestHash")"
         local localUrl
         localUrl="$(nix --extra-experimental-features nix-command eval --system "$system" --json --file . androidStudioPackages."${channel}".unwrapped.src.drvAttrs.urls | jq -r '.[0]')"
         local localHash
