@@ -6,6 +6,7 @@
   pkg-config,
   nodejs,
   npmHooks,
+  nix-update-script,
   lz4,
 }:
 
@@ -45,6 +46,8 @@ buildGoModule (finalAttrs: {
 
   # required for tests
   __darwinAllowLocalNetworking = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open-source APM & Observability tool";
