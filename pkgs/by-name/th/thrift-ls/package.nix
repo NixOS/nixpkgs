@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "thrift-ls";
-  version = "0.2.12";
+  version = "0.2.13";
 
   src = fetchFromGitHub {
     owner = "joyme123";
     repo = "thrift-ls";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Ts0zy/wBjZTm71Umk46KBkdbUm/Akf/KXdoKp8G95ks=";
+    hash = "sha256-qNmbbQIjpFI/ilO7caisu9W9fx305lzcWn32WVnT9vA=";
   };
 
-  vendorHash = "sha256-SGCJ12BxjFUQ7bnaNY0bvrrtm2qNNrwYKKfNEi1lPco=";
+  vendorHash = "sha256-0P9u5pnsRUngH5edC9WwRpI7L/LcqJbX6F/048LNWZw=";
 
   postInstall = ''
     mv $out/bin/thrift-ls $out/bin/thriftls
