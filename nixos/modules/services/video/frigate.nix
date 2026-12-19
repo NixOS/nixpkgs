@@ -35,7 +35,7 @@ let
   configFileChecked =
     pkgs.runCommand "frigate-config"
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         function error() {

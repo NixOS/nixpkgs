@@ -78,6 +78,8 @@ buildGoModule (finalAttrs: {
     updateScript = gitUpdater { };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Client for various Cloudflare services, including Tunnel, Access, and DNS over HTTPS";
     longDescription = ''
