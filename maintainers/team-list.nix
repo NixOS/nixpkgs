@@ -228,6 +228,7 @@ with lib.maintainers;
       luckshiba
       marcusramberg
       MishowHD
+      schembriaiden
     ];
     scope = "Maintain Dux Shell and related packages and modules from Dux Labs.";
     shortName = "Dux Labs";
