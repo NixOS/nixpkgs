@@ -99,10 +99,17 @@
         + ''
           [target."${stdenv.hostPlatform.rust.rustcTarget}"]
           "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+        ''
+        + lib.optionalString (stdenv.hostPlatform.config != stdenv.targetPlatform.config) ''
           "rustflags" = [ ${
             lib.optionalString (!stdenv.hostPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
           } ]
         '';
+
+      # Use the rustc wrapper so native builds keep their build.rustflags
+      nixRustflags = lib.optionalString (
+        stdenv.hostPlatform.config == stdenv.targetPlatform.config && !stdenv.hostPlatform.isx86_32
+      ) "-Cforce-frame-pointers=yes";
     };
 
     passthru.tests = {
