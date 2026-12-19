@@ -9754,8 +9754,6 @@ with pkgs;
 
   diceware = with python3Packages; toPythonApplication diceware;
 
-  xml2rfc = with python3Packages; toPythonApplication xml2rfc;
-
   ape = callPackage ../applications/misc/ape { };
   apeClex = callPackage ../applications/misc/ape/apeclex.nix { };
 
