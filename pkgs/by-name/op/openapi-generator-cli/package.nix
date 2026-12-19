@@ -30,7 +30,7 @@ let
       "jdk.unsupported"
     ];
   };
-  version = "7.27.0";
+  version = "7.28.0";
   mainProgram = "openapi-generator-cli";
   this = maven.buildMavenPackage {
     inherit version;
@@ -41,7 +41,7 @@ let
       owner = "OpenAPITools";
       repo = "openapi-generator";
       tag = "v${version}";
-      hash = "sha256-NGTwKOdFt4dOCng2TO8G2Gc+4cgxPRxVWyHriL92VxU=";
+      hash = "sha256-eCJOfU1d5jmHrZnYMPZPLvqnUPOIeU0f5h5VAWPa8Pk=";
     };
 
     patches = [
@@ -52,7 +52,7 @@ let
       })
     ];
 
-    mvnHash = "sha256-Ww7ir2YSARXAWiHzW+UZttjeMylCILkhLFFAwuhjB00=";
+    mvnHash = "sha256-FKdBKClDhaaoyQrHvVWmNE8FwnVk1LC4csee+RszO80=";
     mvnParameters = "-Duser.home=$TMPDIR";
     doCheck = false;
 
