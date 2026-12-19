@@ -164,10 +164,12 @@ let
           outputHashMode = "flat";
 
           nativeBuildInputs = [ skopeo ];
-          SSL_CERT_FILE = "${cacert.out}/etc/ssl/certs/ca-bundle.crt";
+          env.SSL_CERT_FILE = "${cacert.out}/etc/ssl/certs/ca-bundle.crt";
 
           sourceURL = "docker://${imageName}@${imageDigest}";
           destNameTag = "${finalImageName}:${finalImageTag}";
+          strictDeps = true;
+          __structuredAttrs = true;
         }
         ''
           skopeo \
@@ -195,6 +197,8 @@ let
     runCommand "merge-drvs"
       {
         inherit derivations onlyDeps;
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         if [[ -n "$onlyDeps" ]]; then
@@ -274,6 +278,9 @@ let
             rsync
             jq
           ];
+
+          strictDeps = true;
+          __structuredAttrs = true;
         }
         ''
           mkdir disk
@@ -427,19 +434,27 @@ let
     runCommand "docker-layer-${name}"
       {
         inherit baseJson extraCommands;
-        contents = copyToRoot;
+        contentsList =
+          if copyToRoot == null then
+            null
+          else if builtins.isList copyToRoot then
+            copyToRoot
+          else
+            [ copyToRoot ];
         nativeBuildInputs = [
           jshon
           rsync
           tarsum
         ]
         ++ nativeBuildInputs;
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         mkdir layer
-        if [[ -n "$contents" ]]; then
+        if [[ -v contentsList ]]; then
           echo "Adding contents..."
-          for item in $contents; do
+          for item in "''${contentsList[@]}"; do
             echo "Adding $item"
             rsync -a${if keepContentsDirlinks then "K" else "k"} --chown=0:0 $item/ layer/
           done
@@ -591,6 +606,8 @@ let
       };
       nativeBuildInputs = compress.nativeInputs;
       inherit meta;
+      strictDeps = true;
+      __structuredAttrs = true;
     } "${stream} | ${compress.compress} > $out"
   );
 
@@ -674,6 +691,8 @@ let
               {
                 nativeBuildInputs = [ jq ];
                 preferLocalBuild = true;
+                strictDeps = true;
+                __structuredAttrs = true;
               }
               ''
                 jq ".created = \"$(TZ=utc date --iso-8601="seconds")\"" ${pure} > $out
@@ -741,6 +760,8 @@ let
                   lib.strings.splitString "-" (baseNameOf (builtins.unsafeDiscardStringContext result.outPath))
                 );
             inherit meta;
+            strictDeps = true;
+            __structuredAttrs = true;
           }
           ''
             ${lib.optionalString (tag == null) ''
@@ -907,6 +928,8 @@ let
         ++ compressors.none.nativeInputs
         ++ compressors.gz.nativeInputs
         ++ compressors.zstd.nativeInputs;
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         mkdir image inputs
@@ -914,7 +937,7 @@ let
         repos=()
         manifests=()
         last_image_mime="application/gzip"
-        for item in $images; do
+        for item in "''${images[@]}"; do
           name=$(basename $item)
           mkdir inputs/$name
 
@@ -960,28 +983,46 @@ let
 
   # This provides a /usr/bin/env, for shell scripts using the
   # "#!/usr/bin/env executable" shebang.
-  usrBinEnv = runCommand "usr-bin-env" { } ''
-    mkdir -p $out/usr/bin
-    ln -s ${lib.getExe' coreutils "env"} $out/usr/bin
-  '';
+  usrBinEnv =
+    runCommand "usr-bin-env"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+      }
+      ''
+        mkdir -p $out/usr/bin
+        ln -s ${lib.getExe' coreutils "env"} $out/usr/bin
+      '';
 
   # This provides /bin/sh, pointing to bash (interactive).
   # The use of bash (interactive) here is intentional to support cases like `docker run -it <image_name>`, so keep these use cases in mind if making any changes to how this works.
-  binSh = runCommand "bin-sh" { } ''
-    mkdir -p $out/bin
-    ln -s ${lib.getExe bash} $out/bin/sh
-  '';
+  binSh =
+    runCommand "bin-sh"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+      }
+      ''
+        mkdir -p $out/bin
+        ln -s ${lib.getExe bash} $out/bin/sh
+      '';
 
   # This provides the ca bundle in common locations
-  caCertificates = runCommand "ca-certificates" { } ''
-    mkdir -p $out/etc/ssl/certs $out/etc/pki/tls/certs
-    # Old NixOS compatibility.
-    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-bundle.crt
-    # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
-    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
-    # CentOS/Fedora compatibility.
-    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/pki/tls/certs/ca-bundle.crt
-  '';
+  caCertificates =
+    runCommand "ca-certificates"
+      {
+        strictDeps = true;
+        __structuredAttrs = true;
+      }
+      ''
+        mkdir -p $out/etc/ssl/certs $out/etc/pki/tls/certs
+        # Old NixOS compatibility.
+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-bundle.crt
+        # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
+        # CentOS/Fedora compatibility.
+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/pki/tls/certs/ca-bundle.crt
+      '';
 
   # Build an image and populate its nix database with the provided
   # contents. The main purpose is to be able to use nix commands in
@@ -1174,6 +1215,8 @@ let
                   lib.strings.splitString "-" (baseNameOf (builtins.unsafeDiscardStringContext conf.outPath))
                 );
             nativeBuildInputs = [ jq ];
+            strictDeps = true;
+            __structuredAttrs = true;
           }
           ''
             ${
@@ -1245,6 +1288,8 @@ let
             };
             nativeBuildInputs = [ pkgsBuildBuild.makeWrapper ];
             inherit meta;
+            strictDeps = true;
+            __structuredAttrs = true;
           }
           ''
             makeWrapper $streamScript $out --add-flags $conf
@@ -1440,6 +1485,8 @@ let
       inherit (stream) imageName;
       passthru = { inherit (stream) imageTag; };
       nativeBuildInputs = compress.nativeInputs;
+      strictDeps = true;
+      __structuredAttrs = true;
     } "${stream} | ${compress.compress} > $out";
 
   /**
