@@ -7117,14 +7117,6 @@ with pkgs;
 
   nushellPlugins = recurseIntoAttrs (callPackage ../by-name/nu/nushell/plugins { });
 
-  net-tools =
-    # some platforms refer back to this from unixtools, so this is needed to
-    # break the cycle
-    if stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isCygwin then
-      callPackage ../os-specific/linux/net-tools { }
-    else
-      unixtools.net-tools;
-
   open-vm-tools-headless = open-vm-tools.override { withX = false; };
 
   # pam_bioapi ( see http://www.thinkwiki.org/wiki/How_to_enable_the_fingerprint_reader )
