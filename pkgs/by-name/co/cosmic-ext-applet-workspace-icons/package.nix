@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   dontUseJustCheck = true;
 
   justFlags = [
+    "--no-deps"
     "--set"
     "prefix"
     (placeholder "out")
