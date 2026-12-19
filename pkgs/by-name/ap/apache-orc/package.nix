@@ -9,6 +9,8 @@
   lz4,
   protobuf,
   snappy,
+  symlinkJoin,
+  testers,
   zlib,
   zstd,
 }:
@@ -64,10 +66,18 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     (lib.cmakeBool "BUILD_JAVA" false)
     (lib.cmakeBool "STOP_BUILD_ON_WARNING" false)
     (lib.cmakeBool "INSTALL_VENDORED_LIBS" false)
+    (lib.cmakeFeature "GTEST_HOME" "${gtest.dev}")
+    (lib.cmakeFeature "LZ4_HOME" "${lz4}")
+    (lib.cmakeFeature "PROTOBUF_HOME" "${protobuf'.full}") # Configure script expects to find both executables and headers at this path.
+    (lib.cmakeFeature "SNAPPY_HOME" "${snappy.dev}")
+    (lib.cmakeFeature "ZLIB_HOME" "${zlib.dev}")
+    (lib.cmakeFeature "ZSTD_HOME" "${zstd.dev}")
   ]
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     # Fix (RiscV) cross-compilation
@@ -77,15 +87,29 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-unused-parameter")
   ];
 
-  env = {
-    GTEST_HOME = gtest.dev;
-    LZ4_HOME = lz4;
-    ORC_FORMAT_URL = orc-format;
-    PROTOBUF_HOME = protobuf'.full; # Configure script expects to find both executables and headers at this path.
-    SNAPPY_HOME = snappy.dev;
-    ZLIB_HOME = zlib.dev;
-    ZSTD_HOME = zstd.dev;
+  env.ORC_FORMAT_URL = orc-format;
+
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+    cmakeFlags =
+      let
+        full =
+          pkg:
+          symlinkJoin {
+            inherit (pkg) name;
+            paths = pkg.all;
+          };
+      in
+      [
+        (lib.cmakeFeature "LZ4_HOME" "${full lz4}")
+        (lib.cmakeFeature "PROTOBUF_HOME" "${protobuf'.full}")
+        (lib.cmakeFeature "SNAPPY_HOME" "${full snappy}")
+        (lib.cmakeFeature "ZLIB_HOME" "${full zlib}")
+        (lib.cmakeFeature "ZSTD_HOME" "${full zstd}")
+      ];
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/apache/orc/releases/tag/v${finalAttrs.version}";
@@ -94,5 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = [ ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "orc" ];
   };
 })
