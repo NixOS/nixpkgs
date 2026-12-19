@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
   __structuredAttrs = true;
 
   # Force static linking to optimize closure; see gnutls.
-  postInstall = ''
+  postInstall = lib.optionalString stdenv.hostPlatform.hasSharedLibraries ''
     rm "$out"/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
   '';
 
