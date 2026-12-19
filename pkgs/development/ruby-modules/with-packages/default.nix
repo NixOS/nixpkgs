@@ -64,6 +64,8 @@ let
       wrappedRuby = stdenv.mkDerivation {
         name = "wrapped-${ruby.name}";
         nativeBuildInputs = [ makeBinaryWrapper ];
+        strictDeps = true;
+        __structuredAttrs = true;
         buildCommand = ''
           mkdir -p $out/bin
           for i in ${ruby}/bin/*; do
@@ -80,6 +82,9 @@ let
         ruby
       ]
       ++ selected;
+
+      strictDeps = true;
+      __structuredAttrs = true;
 
       dontUnpack = true;
 
