@@ -4,6 +4,7 @@
   fetchFromGitHub,
   hatchling,
   nix-update-script,
+  nixosTests,
   typing-extensions,
   pyright,
   pytest-asyncio,
@@ -47,7 +48,10 @@ buildPythonPackage rec {
     "nexusrpc"
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests = { inherit (nixosTests) temporal; };
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Nexus Python SDK";
