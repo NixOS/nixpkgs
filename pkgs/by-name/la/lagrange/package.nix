@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lagrange";
-  version = "2.0.5";
+  version = "2.0.6";
 
   src = fetchFromGitHub {
     owner = "skyjake";
     repo = "lagrange";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ar7vTWk5aIvWh9ZckRG2pTR2OWkX7r+4YsLSpFisLxc=";
+    hash = "sha256-YERxV4hfCmWSu+MZivyU0YkpqCK5CGpM1pnfBHBXydQ=";
   };
 
   nativeBuildInputs = [
