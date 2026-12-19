@@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
     # This is a fork from the original np2, which lacked any licensing information for most of its code -> Unfree
     license = lib.licenses.unfree;
     maintainers = [ ];
-    mainProgram = "${if enableX11 then "x" else "sdl"}np21kai";
+    mainProgram = "${if enableX11 then "x" else "sdl"}np21kai_sdl2";
     platforms = lib.platforms.x86;
   };
 })
