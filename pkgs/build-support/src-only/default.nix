@@ -74,6 +74,10 @@ let
     // lib.optionalAttrs (lib.isAttrs args.outputChecks or null) {
       # If the original derivation includes outputChecks for output we are removing, we need to reset it to an empty check.
       outputChecks = { };
+    }
+    // lib.optionalAttrs (args ? meta.outputsToInstall) {
+      # outputsToInstall may name an output we are removing, so let it default to out.
+      meta = removeAttrs args.meta [ "outputsToInstall" ];
     };
 in
 
@@ -86,7 +90,7 @@ in
 # that drvAttrs is equivalent to the arguments passed to mkDerivation.
 # See https://github.com/NixOS/nixpkgs/issues/269539.
 if lib.isDerivation attrs && attrs ? overrideAttrs then
-  attrs.overrideAttrs (_finalAttrs: prevAttrs: argsToOverride prevAttrs)
+  (attrs.out or attrs).overrideAttrs (_finalAttrs: prevAttrs: argsToOverride prevAttrs)
 else
   let
     # If we don't have overrideAttrs, it is extremely unlikely that we are seeing
