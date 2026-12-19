@@ -26,7 +26,6 @@
 
   # tests
   anyio,
-  pproxy,
   pytestCheckHook,
   postgresql,
   postgresqlTestHook,
@@ -34,14 +33,14 @@
 
 let
   pname = "psycopg";
-  version = "3.3.8";
+  version = "3.3.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "psycopg";
     repo = "psycopg";
     tag = version;
-    hash = "sha256-Y1qSWMNXkvJBOVhRtRXBwHe+Jzyx/NiO1nnUKR0Hygw=";
+    hash = "sha256-Ae03bBCYmbt7jj7yhGmGh11vlwss+q+7nDm1+Jo4VSY=";
   };
 
   patches = [
@@ -180,7 +179,6 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     anyio
-    pproxy
     pytestCheckHook
     postgresql
   ]
@@ -214,8 +212,9 @@ buildPythonPackage rec {
     "test_connect_error_multi_hosts_each_message_preserved"
     # Flaky, fails intermittently
     "test_break_attempts"
-    # ConnectionResetError: [Errno 104] Connection reset by peer
-    "test_wait_r"
+    # don't depend on unmaintained pproxy
+    "test_remote_closed"
+    "test_wait_remote_closed"
   ];
 
   disabledTestPaths = [
