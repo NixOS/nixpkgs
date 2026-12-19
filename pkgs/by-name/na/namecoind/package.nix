@@ -97,7 +97,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://namecoin.org";
     mainProgram = "namecoin";
     license = lib.licenses.mit;
-    maintainers = [ lib.maintainers.lukas-sgx ];
+    maintainers = with lib.maintainers; [
+      lukas-sgx
+      rnhmjoj
+    ];
     platforms = lib.platforms.linux;
   };
 })
