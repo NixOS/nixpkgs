@@ -372,7 +372,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
 /pkgs/top-level/lua-packages.nix      @NixOS/lua
 
 # Neovim
-/pkgs/applications/editors/neovim           @NixOS/neovim
+/pkgs/by-name/ne/neovim           @NixOS/neovim
 /doc/languages-frameworks/neovim.section.md @NixOS/neovim @NixOS/documentation-team
 
 # VimPlugins
