@@ -26,7 +26,13 @@ buildGoModule (finalAttrs: {
     hash = "sha256-gw6lxLeuD33KGpUurYERK4AgntBHe38lmG6coQlFIR0=";
   };
 
-  vendorHash = "sha256-0X3DE/thqkDe0dKLboz9YrN5xTMwroovEbmjq2PNyek=";
+  patches = [
+    # Remove once upstreamed
+    # https://github.com/restic/restic/pull/22000
+    ./0002-mount-bump-anacrolix-fuse-for-fusermount3-support.patch
+  ];
+
+  vendorHash = "sha256-ltgnEz29RxPHEtF3RruDVFpqKFaStRWaer7l1OT9RuI=";
 
   subPackages = [ "cmd/restic" ];
 
