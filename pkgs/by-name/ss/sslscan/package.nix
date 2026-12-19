@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sslscan";
-  version = "2.2.4";
+  version = "2.2.5";
 
   src = fetchFromGitHub {
     owner = "rbsec";
     repo = "sslscan";
     tag = finalAttrs.version;
-    hash = "sha256-P73uxrC5HYbZkK5CAVdAMFDUF1C84i661UeqdhF6ry4=";
+    hash = "sha256-+viH4haznScwHnyLpTaf0Q7isBvh7ToeT7AZaoF6Yh4=";
   };
 
   buildInputs = [
