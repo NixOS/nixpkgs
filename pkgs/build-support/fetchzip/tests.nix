@@ -29,4 +29,9 @@ in
     }";
     sha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
   };
+
+  mirrors = testers.invalidateFetcherByDrvHash fetchzip {
+    url = "mirror://qt/official_releases/qtcreator/20.0/20.0.1/qt-creator-opensource-src-20.0.1.tar.xz";
+    hash = "sha256-CewGKS3EnlpB83uBoSEDNP+yjONGymIw3MOeazQBN8Y=";
+  };
 }
