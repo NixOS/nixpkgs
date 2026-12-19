@@ -20,14 +20,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "saldo";
-  version = "0.8.4";
+  version = "0.9.2";
   pyproject = false;
 
   src = fetchFromGitLab {
     owner = "tabos";
     repo = "saldo";
     tag = finalAttrs.version;
-    hash = "sha256-QOhHDbXq+QHq6XV/ejt5+Si1bXRZZxLjsRlWVw7Zsuk=";
+    hash = "sha256-YPzv+xqz3CFyHEgZwpkM1dss7Nyz7ojALEhB5yp8O4c=";
   };
 
   postPatch = ''
