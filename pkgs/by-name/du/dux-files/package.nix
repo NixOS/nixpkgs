@@ -16,7 +16,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "dux-files";
-  version = "2.2.0";
+  version = "2.2.1";
 
   __structuredAttrs = true;
 
@@ -25,7 +25,7 @@ buildGo127Module (finalAttrs: {
     repo = "dux-files";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-L6FXJPwHPGaQvRmufXK+ubwEkV1GGVzI7UYl/C92hGM=";
+    hash = "sha256-i6M2LOhgk+LsdatM59lsLtDefkV/7pbEXrsuE/mWew8=";
   };
 
   modRoot = "core";
