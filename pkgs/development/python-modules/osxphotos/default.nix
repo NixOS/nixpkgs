@@ -35,6 +35,7 @@
   wurlitzer,
   xdg-base-dirs,
   # tests
+  python,
   pytestCheckHook,
   pytest-mock,
   writableTmpDirAsHomeHook,
@@ -42,14 +43,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "osxphotos";
-  version = "0.76.1";
+  version = "0.78.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "RhetTbull";
     repo = "osxphotos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZpY9T4Y0ZQmBgbFM0S/AuVw9YOpuM6V6CUW5GUHTjXI=";
+    hash = "sha256-nqNM5Y1+PTFybs2aouLW8UnI9BWbbZU0kD2Whfel7ng=";
   };
 
   pythonRelaxDeps = [
@@ -99,6 +100,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "osxphotos" ];
 
+  env.TZDIR = "${tzdata}/${python.sitePackages}/tzdata/zoneinfo";
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-mock
@@ -106,11 +109,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
-    "test_datetime_naive_to_local"
-    "test_from_to_date_tz"
+    # require network access
     "test_function_url"
-    "test_get_local_tz"
-    "test_query_from_to_date_alt_location"
     "test_query_function_url"
   ];
 
