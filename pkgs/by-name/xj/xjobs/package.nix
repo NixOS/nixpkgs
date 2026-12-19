@@ -6,6 +6,7 @@
   installShellFiles,
   ncurses,
   which,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -31,11 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
   ];
 
-  checkPhase = ''
-    runHook preCheck
-    ./xjobs -V
-    runHook postCheck
-  '';
+  doInstallCheck = true;
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+
+  versionCheckProgramArg = "-V";
 
   installPhase = ''
     runHook preInstall
