@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  nix-update-script,
   stdenv,
 }:
 
@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   installTargets = [ "global_install" ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     homepage = "https://github.com/grobian/antiword";
