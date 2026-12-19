@@ -742,9 +742,9 @@ in
             ''}
 
             ${lib.optionalString cfg.settings.config.api.server.enable ''
-              if [ ! -s ${cfg.settings.config.api.client.credentials_path} ]; then
+              if [ ! -s "${cfg.settings.config.api.client.credentials_path}" ]; then
                 echo "No local API credentials currently created. Generating local API credentials..."
-                cscli machines add "${cfg.name}" --auto --file ${cfg.settings.config.api.client.credentials_path}
+                cscli machines add "${cfg.name}" --auto --file "${cfg.settings.config.api.client.credentials_path}"
               fi
             ''}
 
