@@ -1,7 +1,8 @@
 {
   lib,
-  buildGo126Module,
+  buildGo127Module,
   fetchFromGitHub,
+  stdenv,
   _experimental-update-script-combinators,
   versionCheckHook,
   nix-update-script,
@@ -12,24 +13,24 @@
 }:
 
 let
-  buildGoModule = buildGo126Module;
+  buildGoModule = buildGo127Module;
 in
 buildGoModule (finalAttrs: {
   pname = "typescript";
-  version = "7.0.2";
+  version = "7.1.2";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
-    repo = "typescript";
+    repo = "TypeScript";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j1AY4sf/Jb6uwOah35lrYooc7BnSeaZ2NO6Fx1zMj60=";
+    hash = "sha256-eDmXyLuA/30415aMy6TuY5Ibe4Qutivu0eZDBFXjRuQ=";
   };
 
   modRoot = "tsc";
 
-  vendorHash = "sha256-q6dMb2ab4uZ3GTrcA7v2JzfmOM+ZzBcJN6gKOpLfM/k=";
+  vendorHash = "sha256-uOK8ZM6oSDhUNXRIoz49zntm6r9A4PUjyNw3bJvYCoA=";
 
   tags = [
     # Prevent LSP issues. In embed mode, "Go to Definition" fails for built-in types:
@@ -43,10 +44,13 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
 
-  env.CGO_ENABLED = 0;
+  env = {
+    CGO_ENABLED = 0;
+    GOWORK = "off";
+  };
 
   subPackages = [
-    "cmd/tsgo"
+    "cmd/tsc"
   ];
 
   # When built with the "noembed" tag, the executable must be under "lib/${pname}/" to resolve its paths.
@@ -55,10 +59,15 @@ buildGoModule (finalAttrs: {
     mkdir -p "$lib_dir"
     cp -r internal/bundled/libs/. "$lib_dir"
 
-    mv "$out/bin/tsgo" "$lib_dir/tsc"
+    mv "$out/bin/tsc" "$lib_dir/tsc"
 
     ln -s "$lib_dir/tsc" "$out/bin/tsc"
   '';
+
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    # Fails in aarch64-darwin sandbox
+    "-skip=^TestCommandLineTermination$"
+  ];
 
   nativeInstallCheckInputs = [
     versionCheckHook
