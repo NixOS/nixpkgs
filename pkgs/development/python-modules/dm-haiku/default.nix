@@ -37,7 +37,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dm-haiku";
   version = "0.0.17";
   pyproject = true;
-  __srtructuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "google-deepmind";
