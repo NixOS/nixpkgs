@@ -2738,6 +2738,15 @@ with haskellLib;
   # Too strict bounds on hspec < 2.11
   fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
 
+  easy-file = overrideCabal (drv: {
+    # Fails a test about `hasSubDirectories`, which returns wrong results depending on the filesystem:
+    # https://github.com/kazu-yamamoto/easy-file/blob/896247e61b25dc3fea348416faa53232db842e7c/System/EasyFile/Missing.hs#L41-L44
+    testFlags = drv.testFlags or [ ] ++ [
+      "-p"
+      "!/hasSubDirectories/"
+    ];
+  }) super.easy-file;
+
   # 2026-04-27 too strict bounds on thread-utils-context < 0.4
   # https://github.com/iand675/hs-opentelemetry/issues/218
   hs-opentelemetry-api = doJailbreak super.hs-opentelemetry-api;
