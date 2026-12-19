@@ -14,19 +14,19 @@ let
     }:
     buildGoModule rec {
       inherit pname;
-      version = "6.15.0";
+      version = "6.16.0";
       shortRev = "591ed6e"; # for internal version info
 
       src = fetchFromGitHub {
         owner = "sensu";
         repo = "sensu-go";
         rev = "v${version}";
-        sha256 = "sha256-Q9IZ+ANy+B1YuzkwPqQAJ8c8nSbuSzVg7JrUGOGHibs=";
+        sha256 = "sha256-iw4mCpv4NVKsjKoo78ahDaBrlYxnikUck7c4fghlLXw=";
       };
 
       inherit subPackages postInstall;
 
-      vendorHash = "sha256-tPI9dNOD1OnkBy1PDs3insRp7+2j7gyMELl29QsGU9w=";
+      vendorHash = "sha256-aPS1UOYkYqsRUKGQlWtHomP13utHDZYih/74kpndUs8=";
 
       doCheck = false;
 
