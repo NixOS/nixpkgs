@@ -1,6 +1,5 @@
 {
   lib,
-  stdenvNoCC,
   aws-lc,
   dbus,
   fetchFromGitHub,
@@ -33,9 +32,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     samba
   ];
-
-  # Needed to get openssl-sys to use pkg-config.
-  env.OPENSSL_NO_VENDOR = 1;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
