@@ -5,6 +5,7 @@
   pkg-config,
   cyrus_sasl,
   libevent,
+  nix-update-script,
   nixosTests,
 }:
 
@@ -40,7 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "memcached";
   };
-  passthru.tests = {
-    smoke-tests = nixosTests.memcached;
+  passthru = {
+    tests = {
+      smoke-tests = nixosTests.memcached;
+    };
+    updateScript = nix-update-script {
+      extraArgs = [ "--url=https://github.com/memcached/memcached" ];
+    };
   };
 })
