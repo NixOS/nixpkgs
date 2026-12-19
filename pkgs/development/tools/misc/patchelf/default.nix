@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  getconf,
 }:
 
 # Note: this package is used for bootstrapping fetchurl, and thus
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # fails 8 out of 24 tests, problems when loading libc.so.6
   doCheck = stdenv.name == "stdenv-linux";
+  nativeCheckInputs = [ getconf ];
 
   __structuredAttrs = true;
 
