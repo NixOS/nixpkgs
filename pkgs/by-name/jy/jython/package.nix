@@ -11,13 +11,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "jython";
 
-  version = "2.7.4";
+  version = "2.7.5";
 
   src = fetchFromGitHub {
     owner = "jython";
     repo = "jython";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Ef5pabXjQlVLn+8RE5rSwmxbjr04okBN4jRDMWBMOJo=";
+    hash = "sha256-bNRT9YAV0eLwo22I6zkZbkQ+jT2LyEGJL2kOsmHzQHs=";
   };
 
   nativeBuildInputs = [
