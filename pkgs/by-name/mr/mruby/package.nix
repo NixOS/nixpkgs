@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  __darwinAllowLocalNetworking = true;
+
   checkTarget = "test";
 
   passthru.tests = {
@@ -52,6 +54,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     mainProgram = "mruby";
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
