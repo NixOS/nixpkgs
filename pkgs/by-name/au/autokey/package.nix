@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  nix-update-script,
   wrapGAppsHook3,
   gobject-introspection,
   imagemagick,
@@ -89,6 +90,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # remove Qt version which we currently do not support
     rm $out/bin/autokey-qt $out/share/applications/autokey-qt.desktop
   '';
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Desktop automation utility for Linux and X11";
