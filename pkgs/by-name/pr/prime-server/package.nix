@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "prime-server";
-  version = "0.13.2";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "kevinkreiser";
     repo = "prime_server";
     tag = finalAttrs.version;
-    hash = "sha256-xceTw7vfnT/k/yT60/jrwXxPBV3hQrPz/3RMLXwkLms=";
+    hash = "sha256-GbqmEFLI+LHBpbkVDvYAl2PP/Nsb+mXZijzWwr3lDDk=";
     fetchSubmodules = true;
   };
 
