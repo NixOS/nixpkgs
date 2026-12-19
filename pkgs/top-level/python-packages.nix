@@ -10130,7 +10130,13 @@ self: super: with self; {
 
   lida = callPackage ../development/python-modules/lida { };
 
-  lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
+  lief =
+    (toPythonModule (
+      pkgs.lief.override {
+        python3 = python;
+        withPython = true;
+      }
+    )).py;
 
   life360 = callPackage ../development/python-modules/life360 { };
 
