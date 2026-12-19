@@ -9,11 +9,13 @@
   mpv-unwrapped,
   nix-update-script,
   qt6,
+  qxmpp,
   tzdata,
   versionCheckHook,
   wrapGAppsHook4,
   writableTmpDirAsHomeHook,
   zlib,
+  withXmpp ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -56,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     mpv-unwrapped
+  ]
+  ++ lib.optionals withXmpp [
+    qxmpp
   ];
 
   cmakeFlags = [
@@ -64,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_COMPRESSED_SITEMAP" true)
     (lib.cmakeBool "ENABLE_MEDIAPLAYER_LIBMPV" stdenv.hostPlatform.isLinux)
     (lib.cmakeBool "ENABLE_MEDIAPLAYER_QTMULTIMEDIA" stdenv.hostPlatform.isDarwin)
+    (lib.cmakeBool "BUILD_XMPP_PLUGIN" withXmpp)
+    (lib.cmakeBool "USE_SYSTEM_QXMPP" true)
     (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
   ]
   ++
