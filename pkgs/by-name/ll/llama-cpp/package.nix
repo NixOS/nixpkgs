@@ -273,7 +273,15 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = ./update.sh;
-  passthru.tests.nixos = nixosTests.llama-cpp;
+  passthru.tests = {
+    nixos = nixosTests.llama-cpp;
+    modular-service = nixosTests.llama-cpp-modular;
+  };
+
+  passthru.services.default = {
+    imports = [ (lib.modules.importApply ./service.nix { }) ];
+    llama-cpp.package = finalAttrs.finalPackage;
+  };
 
   meta = {
     description =
