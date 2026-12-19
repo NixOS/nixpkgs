@@ -17,15 +17,15 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xroar";
-  version = "1.13.0.dev-unstable-2026-08-07";
+  version = "1.14.0.dev-unstable-2026-12-07";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchgit {
     url = "https://www.6809.org.uk/git/xroar.git";
-    rev = "190788e71ae63a4ca44f4e6e66f907852aaf26bb";
-    hash = "sha256-GMOh7EQT7u4JeRnIHaSIZqgTTWK4s/3jXtNscGuOm5w=";
+    rev = "0b5fe36a6ec37b984fa483f5d63293492ded5c72";
+    hash = "sha256-gN4pjccLwZQz0OsvkMFECP0WAPuPmYkFq9rR/66see0=";
   };
 
   nativeBuildInputs = [
