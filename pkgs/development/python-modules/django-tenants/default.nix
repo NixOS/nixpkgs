@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "django-tenants";
-  version = "3.14.0";
+  version = "4.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-tenants";
     repo = "django-tenants";
     tag = "v${version}";
-    hash = "sha256-3A4ClGinyN1t5bt441BVZncpw9Ie7b81M/5Tfsbz4kw=";
+    hash = "sha256-zDUKUtUGFZFied5RlPt+GdEIkKD2f9Nl7z1TtoVKRc0=";
   };
 
   build-system = [ setuptools ];
