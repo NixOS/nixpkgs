@@ -23,6 +23,7 @@
   openssl,
   bzip2,
   makeDesktopItem,
+  copyDesktopItems,
   fontconfig,
   libayatana-appindicator,
   writeShellApplication,
@@ -117,6 +118,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     protobuf
     wrapGAppsHook3
+    copyDesktopItems
   ]
   ++ (
     if withCef then

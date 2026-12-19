@@ -59,7 +59,7 @@ let
     fn: yaml:
     pkgs.runCommand fn
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         cp ${format.generate fn yaml} $out
