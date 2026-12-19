@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "emoji-runner";
-  version = "3.0.8";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "alex1701c";
     repo = "EmojiRunner";
     tag = finalAttrs.version;
-    hash = "sha256-3uMk4PaKE3rTnhJueu7L6u4BX7ev+SSDak8o0l6enQU=";
+    hash = "sha256-MO2N0XKo+o7gRp9Opw155MAAUhnpTgdMbVTEHIeXuL8=";
   };
 
   dontWrapQtApps = true;
