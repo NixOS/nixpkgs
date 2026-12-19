@@ -23,13 +23,13 @@ let
 in
 buildDartApplication rec {
   pname = "dart-sass";
-  version = "1.108.2";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "sass";
     repo = "dart-sass";
     tag = version;
-    hash = "sha256-Ht3MFy8FWoqRanLEGprjHr8iPIUdUaXNGZVaw1LtP+0=";
+    hash = "sha256-YJG99/k4WDYJtpFrWoj72XjY523siCTdeBHzSMyzDiQ=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
