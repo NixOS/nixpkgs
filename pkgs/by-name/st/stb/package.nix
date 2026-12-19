@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "stb";
-  version = "0-unstable-2026-04-15";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "nothings";
     repo = "stb";
-    rev = "31c1ad37456438565541f4919958214b6e762fb4";
-    hash = "sha256-m2yNUlA37hDkKQVrQ+R8nufHfW/cXLnMo+n1X1Cyun0=";
+    rev = "21866938dc8288aec83f31bb02e655a0d3847cd7";
+    hash = "sha256-M6vqFKPF58KoQwroSbJUJ+2acjCyx7Fv3TtUmy+imtI=";
   };
 
   nativeBuildInputs = [ copyPkgconfigItems ];
