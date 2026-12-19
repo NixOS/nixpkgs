@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xiaomi-ble";
-  version = "1.25.0";
+  version = "1.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "xiaomi-ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PnyqLv6Gqrztt2lszS4RUleG62Nix8WCL1zPnfwhqIM=";
+    hash = "sha256-k7vF0QAhoupoD1PNjitj/BO1RT5f8N+jVyuhDXTEugY=";
   };
 
   build-system = [ poetry-core ];
