@@ -30,23 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-43NoIGRffMymytIKMy1xnd4KY7vPf0BjmnTSXwBPtuY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    wrapGAppsHook3
+    qt6.qttools
     qt6.wrapQtAppsHook
-  ];
+  ]
+  ++ lib.optionals guiSupport [ wrapGAppsHook3 ];
 
   buildInputs = [
     boost
     libtorrent-rasterbar
     openssl
     qt6.qtbase
-    qt6.qtsvg
-    qt6.qttools
     zlib
   ]
-  ++ lib.optionals guiSupport [ dbus ]
+  ++ lib.optionals guiSupport [
+    dbus
+    qt6.qtsvg
+  ]
   ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
   ++ lib.optionals trackerSearch [ python3 ];
 
@@ -76,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper $out/{Applications/$APP_NAME.app/Contents/MacOS,bin}/$APP_NAME
   '';
 
-  preFixup = ''
+  preFixup = lib.optionalString guiSupport ''
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
