@@ -37,6 +37,7 @@
   gvfs,
   libheif,
   libgphoto2,
+  sqlite,
   ffmpeg_9,
   glib-networking,
   nodejs_24,
@@ -61,20 +62,20 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rapidraw";
-  version = "1.7.3";
+  version = "1.7.4";
 
   src = fetchFromGitHub {
     owner = "CyberTimon";
     repo = "RapidRAW";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pbnXF6aCZlHL1EG7OtHMxA2uu7lD3t9Xe/meaBU/9B4=";
+    hash = "sha256-lWKSjZVcBrYAff8FvS+368GziNh2NmFImeCGkKJ4vIw=";
   };
 
-  cargoHash = "sha256-JRq7IdNsrL+vpVP23Q/ONDFgBVm4T+79+DbW/OaVYB8=";
+  cargoHash = "sha256-iQPyA1Qtk1Nq2j4gIasBuxxxBnYM+qqbEPWNNfrzSJg=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-MbecY5iU1Swc1gCPsIaiiOJ2/BZx7j5+qSW9tH5tyKs=";
+    hash = "sha256-93xAj6PYUJHG70Ngv3W/WLMoqyZqZ0QqBLVy5AXMCkw=";
   };
 
   nativeBuildInputs = [
@@ -118,6 +119,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     onnxruntime
     wrapGAppsHook4
     libgphoto2
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     webkitgtk_4_1
