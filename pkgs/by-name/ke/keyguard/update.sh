@@ -30,14 +30,18 @@ sed -i 's/tag = "r[0-9]\+\(\.[0-9]\+\)\?";/tag = "'"$latestTag"'";/g' "$ROOT/pac
 # The vendored crates follow Cargo.lock, so their hashes change with the
 # source. An empty hash makes Nix report the correct one.
 refresh-cargo-hash() {
-    local attr=$1 name=$2 found
+    local attr=$1 name=$2 found output
 
     sed -i "s|^  ${name} = \"sha256-[^\"]*\";|  ${name} = \"\";|" "$ROOT/package.nix"
 
-    found=$(nix-build --no-out-link -A "keyguard.passthru.${attr}" 2>&1 \
-        | sed -n 's/^ *got: \(sha256-[^ ]*\)$/\1/p' | tail -n 1) || true
+    output=$(nix-build --no-out-link -A "keyguard.passthru.${attr}" 2>&1) || true
+    # Nix pads "got:" to line up with "specified:", so accept any spacing.
+    found=$(printf '%s\n' "$output" \
+        | sed -e 's/\x1b\[[0-9;]*m//g' \
+        | sed -n 's/^.*got:[[:space:]]*\(sha256-[A-Za-z0-9+/=]*\).*$/\1/p' | tail -n 1) || true
     if [[ -z "$found" ]]; then
         echo "error: could not determine the hash of $attr" >&2
+        printf '%s\n' "$output" >&2
         exit 1
     fi
 
