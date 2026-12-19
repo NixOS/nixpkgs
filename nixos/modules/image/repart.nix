@@ -274,6 +274,16 @@ in
       '';
     };
 
+    extraArgs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = ''
+        Extra command-line arguments to pass to systemd-repart.
+
+        See {manpage}`systemd-repart(8)` for all available options.
+      '';
+    };
+
     finalPartitions = lib.mkOption {
       type = lib.types.attrs;
       internal = true;
@@ -401,6 +411,7 @@ in
                 imageSize
                 sectorSize
                 finalPartitions
+                extraArgs
                 ;
               inherit fileSystems definitionsDirectory mkfsEnv;
             };
