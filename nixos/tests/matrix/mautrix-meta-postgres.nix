@@ -73,10 +73,12 @@ in
         services.mautrix-meta.instances.instagram = {
           enable = true;
 
-          environmentFile = pkgs.writeText "my-secrets" ''
-            AS_TOKEN=${asToken}
-            HS_TOKEN=${hsToken}
-          '';
+          environmentFiles = [
+            (pkgs.writeText "my-secrets" ''
+              AS_TOKEN=${asToken}
+              HS_TOKEN=${hsToken}
+            '')
+          ];
 
           settings = {
             homeserver = {
@@ -194,7 +196,7 @@ in
         return get_token_from("hs_token", file)
 
     config_yaml = "/var/lib/mautrix-meta-instagram/config.yaml"
-    registration_yaml = "/var/lib/mautrix-meta-instagram/meta-registration.yaml"
+    registration_yaml = "/var/lib/mautrix-registrations/mautrix-meta-instagram/registration.yaml"
 
     expected_as_token = "${asToken}"
     expected_hs_token = "${hsToken}"
