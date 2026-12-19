@@ -10,6 +10,7 @@
   openresolv,
   procps,
   bash,
+  freebsd,
   wireguard-go,
 }:
 
@@ -31,9 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ bash ];
+  buildInputs = [ bash ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [ freebsd.libnv ];
 
   makeFlags = [
+    "PLATFORM=${stdenv.hostPlatform.parsed.kernel.name}"
     "DESTDIR=$(out)"
     "PREFIX=/"
     "WITH_BASHCOMPLETION=yes"

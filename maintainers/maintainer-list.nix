@@ -5840,6 +5840,11 @@
     email = "jupiter@m.rdis.dev";
     name = "Scott Little";
   };
+  coderdayton = {
+    name = "vii";
+    github = "CoderDayton";
+    githubId = 10456570;
+  };
   coderofsalvation = {
     github = "coderofsalvation";
     githubId = 180068;
@@ -14332,6 +14337,12 @@
     github = "JohnMH";
     githubId = 2576152;
     name = "John M. Harris, Jr.";
+  };
+  JohnMolotov = {
+    name = "John Molotov";
+    email = "johnmolotov@cryptolab.net";
+    github = "JohnMolotov";
+    githubId = 171455312;
   };
   johnpyp = {
     name = "John Paul Penaloza";
