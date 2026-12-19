@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mysqlclient";
-  version = "2.3.0";
+  version = "2.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyMySQL";
     repo = "mysqlclient";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-15FN6XY8dcw51YNBALD6JQD/nejLuMyDZx9uHK6NU1k=";
+    hash = "sha256-1+Q2JXKruqryNKdX2Pde+lFH9U9lHFfAFFh3N/jrohw=";
   };
 
   build-system = [ setuptools ];
