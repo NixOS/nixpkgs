@@ -8,13 +8,13 @@
 }:
 mkHyprlandPlugin (finalAttrs: {
   pluginName = "hyprtasking";
-  version = "0-unstable-2026-09-20";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "raybbian";
     repo = "hyprtasking";
-    rev = "12d1c68c5b9cc6ca169403cf4fde067fd78bbf62";
-    hash = "sha256-2K6YGGahYJVepvoUkKjHHW1Yr0izKwyoN30CDwoZYNw=";
+    rev = "ad97f082d661f521f783749c50caad9e2509f9d8";
+    hash = "sha256-Wmby6ZVAKaYbJU1m1ADIjKKcPcGl8fYTtaWuNHtaGRw=";
   };
 
   nativeBuildInputs = [
