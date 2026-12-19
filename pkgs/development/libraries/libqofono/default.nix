@@ -1,46 +1,53 @@
 {
   lib,
   replaceVars,
-  mkDerivation,
+  stdenv,
   fetchFromGitHub,
   gitUpdater,
+  testers,
   mobile-broadband-provider-info,
-  qmake,
+  cmake,
   qtbase,
   qtdeclarative,
 }:
 
-mkDerivation rec {
+let
+  qtMajorVersion = lib.versions.major qtbase.version;
+in
+stdenv.mkDerivation (finalAttrs: {
   pname = "libqofono";
-  version = "0.124";
+  version = "0.133";
 
   src = fetchFromGitHub {
     owner = "sailfishos";
     repo = "libqofono";
-    rev = version;
-    hash = "sha256-fI7RS0V8wrsJ2AZAyjVgHmG+c13DXdo6xTjIlGbOHI8=";
+    tag = finalAttrs.version;
+    hash = "sha256-TbF1SvOzmhAfty7oZhiU0+SPqG3vIGWtXiemHIdllDY=";
   };
 
   patches = [
     (replaceVars ./0001-NixOS-provide-mobile-broadband-provider-info-path.patch {
       mobileBroadbandProviderInfo = mobile-broadband-provider-info;
     })
-    ./0001-NixOS-Skip-tests-they-re-shock-full-of-hardcoded-FHS.patch
   ];
 
-  # Replaces paths from the Qt store path to this library's store path.
-  postPatch = ''
-    substituteInPlace src/src.pro \
-      --replace /usr $out \
-      --replace '$$[QT_INSTALL_PREFIX]' "$out" \
-      --replace 'target.path = $$[QT_INSTALL_LIBS]' "target.path = $out/lib"
-
-    substituteInPlace plugin/plugin.pro \
-      --replace '$$[QT_INSTALL_QML]' $out'/${qtbase.qtQmlPrefix}'
-  '';
+  postPatch =
+    # Skip tests, they're shock-full of hardcoded FHS paths
+    ''
+      substituteInPlace CMakeLists.txt \
+        --replace-fail 'add_subdirectory(test)' "" \
+        --replace-fail 'add_subdirectory(ofonotest)' ""
+    ''
+    # Replaces paths from the Qt store path to this library's store path.
+    + ''
+      substituteInPlace plugin/CMakeLists.txt \
+        --replace-fail \
+          'DESTINATION ''${CMAKE_INSTALL_LIBDIR}/qt''${QT_MAJOR_VERSION}/qml' \
+          'DESTINATION ${placeholder "out"}/${qtbase.qtQmlPrefix}'
+    '';
 
   nativeBuildInputs = [
-    qmake
+    cmake
   ];
 
   buildInputs = [
@@ -48,7 +55,23 @@ mkDerivation rec {
     qtdeclarative
   ];
 
-  passthru.updateScript = gitUpdater { };
+  # Library
+  dontWrapQtApps = true;
+
+  cmakeFlags = [
+    (lib.strings.cmakeFeature "QT_MAJOR_VERSION" qtMajorVersion)
+  ];
+
+  # See postPatch
+  doCheck = false;
+
+  passthru = {
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+      versionCheck = true;
+    };
+    updateScript = gitUpdater { };
+  };
 
   meta = {
     description = "Library for accessing the ofono daemon, and declarative plugin for it";
@@ -56,5 +79,8 @@ mkDerivation rec {
     license = lib.licenses.lgpl21Plus;
     maintainers = [ ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [
+      "qofono-qt${qtMajorVersion}"
+    ];
   };
-}
+})
