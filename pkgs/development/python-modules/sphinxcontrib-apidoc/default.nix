@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
     setuptools
   ];
 
+  dependencies = [ pbr ];
+
   # Check is disabled due to circular dependency of sphinx
   doCheck = false;
 
