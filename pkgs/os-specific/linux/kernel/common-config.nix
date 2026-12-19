@@ -507,6 +507,9 @@ let
         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
         DRM = yes;
 
+        # Allow usage of DRM_Log
+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
+
         DRM_LEGACY = whenOlder "6.8" no;
 
         # Must be the same as CONFIG_DRM
@@ -858,11 +861,11 @@ let
       CRYPTO_ECDSA = yes;
       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
 
-      # Reserve enough space for 12000 single‐module certificates.
+      # Reserve enough space for 10758 single‐module certificates.
       # Current `allmodconfig` builds produce in the region of ~7500 to
       # ~9000 in‐tree modules, so this should be sufficient margin.
       SYSTEM_EXTRA_CERTIFICATE = yes;
-      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
+      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (10758 * 290));
 
       SECONDARY_TRUSTED_KEYRING = yes;
       SYSTEM_BLACKLIST_KEYRING = yes;
