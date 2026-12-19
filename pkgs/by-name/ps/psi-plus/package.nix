@@ -7,8 +7,6 @@
   kdePackages,
   libxscrnsaver,
   hunspell,
-  libgcrypt,
-  libgpg-error,
   usrsctp,
 
   chatType ? "basic", # See the assertion below for available options
@@ -72,8 +70,6 @@ stdenv.mkDerivation rec {
     kdePackages.qca
     libxscrnsaver
     hunspell
-    libgcrypt
-    libgpg-error
     usrsctp
     kdePackages.qtkeychain
   ]
