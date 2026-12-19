@@ -1,5 +1,4 @@
 {
-  autoPatchelfHook,
   fetchFromGitHub,
   fuse3,
   glib,
@@ -32,7 +31,6 @@ maven.buildMavenPackage (finalAttrs: {
   mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
 
   nativeBuildInputs = [
-    autoPatchelfHook
     jdk
     makeShellWrapper
     wrapGAppsHook3
