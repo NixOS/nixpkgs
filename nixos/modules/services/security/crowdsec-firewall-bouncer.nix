@@ -235,6 +235,8 @@ in
       services =
         let
           apiKeyFile = "/var/lib/crowdsec-firewall-bouncer-register/api-key.cred";
+          isIptables = (cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset");
+          isNftables = cfg.settings.mode == "nftables";
         in
         {
           crowdsec-firewall-bouncer-register = lib.mkIf cfg.registerBouncer.enable rec {
@@ -329,8 +331,6 @@ in
                 ${lib.getExe pkgs.replace-secret} '@API_KEY_FILE@' "$CREDENTIALS_DIRECTORY/API_KEY_FILE" ${final-config-file}
               '';
 
-              isIptables = (cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset");
-              isNftables = cfg.settings.mode == "nftables";
             in
             rec {
               description = "CrowdSec Firewall Bouncer";
@@ -412,6 +412,17 @@ in
                 UMask = "0077";
               };
             };
+
+          # nftables removes all tables when reloading.
+          # The firewall bouncer only applies new rules to it after first initialisation so all current entries will be missing.
+          nftables.serviceConfig.ExecReload = lib.mkAfter [
+            "+systemctl try-restart --no-block crowdsec-firewall-bouncer.service"
+          ];
+          firewalld.serviceConfig.ExecReload = lib.mkIf isIptables (
+            lib.mkAfter [
+              "+systemctl try-restart --no-block crowdsec-firewall-bouncer.service"
+            ]
+          );
         };
     };
   };
