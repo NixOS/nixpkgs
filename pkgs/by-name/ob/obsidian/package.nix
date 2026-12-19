@@ -2,6 +2,7 @@
   stdenv,
   fetchurl,
   lib,
+  fontconfig,
   makeWrapper,
   electron_43, # TODO: remove when electron 43 is eol; check whether nixos/nixpkgs#594743 regresses
   makeDesktopItem,
@@ -88,6 +89,11 @@ let
       imagemagick
       asar
     ];
+    # For the native get-fonts module inside app.asar, see installPhase.
+    buildInputs = [
+      stdenv.cc.cc.lib
+      fontconfig
+    ];
     installPhase = ''
       runHook preInstall
       mkdir -p $out/bin
@@ -98,6 +104,11 @@ let
       asar extract resources/app.asar app-src
       substituteInPlace app-src/main.js \
         --replace-fail "supportFetchAPI: true," "supportFetchAPI: true, corsEnabled: true,"
+      # The font picker lists system fonts through a native module that links
+      # libstdc++ and libfontconfig. Being packed in app.asar, it is out of reach
+      # of the fixup phase: without patching it fails to load and Obsidian
+      # silently falls back to a fixed list of Windows and macOS font names.
+      autoPatchelf app-src/node_modules/get-fonts
       asar pack app-src resources/app.asar
 
       makeWrapper ${electron_43}/bin/electron $out/bin/obsidian \
