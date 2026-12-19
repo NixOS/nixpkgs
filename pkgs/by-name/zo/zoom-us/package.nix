@@ -188,6 +188,7 @@ let
       pkgs.libatomic_ops
       pkgs.libdrm
       pkgs.libgbm
+      pkgs.libice # libdvf.so (used by aomhost to render avatars) links against libICE.so.6
       pkgs.libkrb5
       pkgs.libsm
       pkgs.libxi
