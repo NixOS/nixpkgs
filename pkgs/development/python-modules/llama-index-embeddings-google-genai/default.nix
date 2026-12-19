@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
+  pythonRelaxDeps = [ "google-genai" ];
+
   dependencies = [
     llama-index-core
     google-genai
