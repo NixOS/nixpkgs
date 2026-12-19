@@ -12,6 +12,10 @@
   nix-update-script,
 }:
 
+let
+  canRunCrossTests =
+    stdenv.buildPlatform != stdenv.hostPlatform && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ada";
   version = "4.1.1";
@@ -41,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
     gtest
     gbenchmark
   ];
+
+  # CTest runs the fuzzer tests as `env <name>` when cross-compiling.
+  ${if canRunCrossTests then "preCheck" else null} = ''
+    export PATH="$PWD/tests:$PATH"
+  '';
 
   cmakeFlags = [
     # uses CPM that requires network access
