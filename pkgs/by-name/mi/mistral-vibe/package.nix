@@ -278,7 +278,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   passthru = {
-    librusty_v8 = callPackage ./librusty_v8.nix { };
+    inherit (python3Packages.mistralai-vibe-harness) librusty_v8;
     vibe-rs = callPackage ./vibe-rs.nix {
       inherit (finalAttrs) version src meta;
     };
