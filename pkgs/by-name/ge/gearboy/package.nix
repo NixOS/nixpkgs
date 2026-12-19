@@ -16,13 +16,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gearboy";
-  version = "3.8.23";
+  version = "3.8.24";
 
   src = fetchFromGitHub {
     owner = "drhelius";
     repo = "Gearboy";
     tag = finalAttrs.version;
-    hash = "sha256-G4UCV6BTx3vgFeFgb6q9MM3hJSqlIn412NFWEUxPD48=";
+    hash = "sha256-885qrcciAVn8Xnr+A/yqX7SJhuh6RALzpOruVU28znw=";
   };
 
   __structuredAttrs = true;
