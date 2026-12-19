@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "argonaut";
-  version = "2.20.0";
+  version = "2.20.1";
 
   src = fetchFromGitHub {
     owner = "darksworm";
     repo = "argonaut";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RW3GoIwlySQixarsFy5jVejzl7WP7oB9lRmH+OD6SAQ=";
+    hash = "sha256-8RZwcxfJX/KMJKsqC5OQljRc9wGjO9OqxHsXuB6iqw0=";
   };
 
-  vendorHash = "sha256-b9Xq7CTEvdwtNtgF9PRKp2HkVNzxm6z+yCmH5ny9Hfc=";
+  vendorHash = "sha256-vy/7tU3yUy+Sl/+BgheIXV1wjMbL3ksqCie62XcPly8=";
   proxyVendor = true;
   subPackages = [ "cmd/app" ];
   ldflags = [
