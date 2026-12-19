@@ -166,6 +166,13 @@ if [ -z "${dontCargoSetupPostUnpack-}" ]; then
   postUnpackHooks+=(cargoSetupPostUnpackHook)
 fi
 
-if [ -z ${cargoVendorDir-} ]; then
+if [ -n "${cargoVendorDir-}" ]; then
+  allowBinaryBlobPaths=(
+    "${cargoVendorDir}"
+    "${allowBinaryBlobPaths[@]}"
+  )
+fi
+
+if [ -z "${cargoVendorDir-}" ]; then
   postPatchHooks+=(cargoSetupPostPatchHook)
 fi
