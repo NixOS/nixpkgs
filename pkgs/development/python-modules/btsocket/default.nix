@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "btsocket";
-  version = "0.3.0";
+  version = "0.3.1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "ukBaz";
     repo = "python-btsocket";
     tag = "v${version}";
-    hash = "sha256-/T89GZJth7pBGQuN1ytCf649oWv7aZcfPHjYoftbLw8=";
+    hash = "sha256-3SZxpOOKuNoQBtDUXVjpnSugLuZLLtGVc8djH2ktjvI=";
   };
 
   nativeCheckInputs = [ pytestCheckHook ];
