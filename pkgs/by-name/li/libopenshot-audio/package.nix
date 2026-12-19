@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libopenshot-audio";
-  version = "1.0.2";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "OpenShot";
     repo = "libopenshot-audio";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-okZkMqwzQLM6VALgmIlkJgbAKA9QyWuswLJHCi7JYMs=";
+    hash = "sha256-LZGiwbIvu8Uc6QksSHdyYAY47kEhCpraA+GzP9+dv4k=";
   };
 
   nativeBuildInputs = [
