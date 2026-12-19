@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "muse-sequencer";
-  version = "4.2.1";
+  version = "4.3.1";
 
   src = fetchFromGitHub {
     owner = "muse-sequencer";
     repo = "muse";
     tag = finalAttrs.version;
-    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
+    hash = "sha256-lxLTLPzrUSd2poyJI4uqCp2ppX5wWat2d4hI6HvOEE4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";
