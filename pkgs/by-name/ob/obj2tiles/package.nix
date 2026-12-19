@@ -4,6 +4,7 @@
   fetchFromGitHub,
   versionCheckHook,
   nix-update-script,
+  dotnet-sdk_8,
 }:
 
 buildDotnetModule (finalAttrs: {
@@ -15,6 +16,7 @@ buildDotnetModule (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-GLMLBmkVhuh8iYAxjD2XXnOvkw8dMuKTH49vvvSNHBI=";
   };
+  dotnet-sdk = dotnet-sdk_8;
   projectFile = "Obj2Tiles/Obj2Tiles.csproj";
   nugetDeps = ./deps.json;
   nativeInstallCheckInputs = [ versionCheckHook ];
