@@ -34,6 +34,7 @@
             h264 = true;
             hevc = true;
             hevc10bit = true;
+            mpeg2video = true;
             vp9 = true;
             hevcRExt10bit = true;
             hevcRExt12bit = true;
@@ -197,6 +198,7 @@
           decoding_codecs = config.get("HardwareDecodingCodecs", [])
           assert "h264" in decoding_codecs, f"h264 should be in HardwareDecodingCodecs, got {decoding_codecs}"
           assert "hevc" in decoding_codecs, f"hevc should be in HardwareDecodingCodecs, got {decoding_codecs}"
+          assert "mpeg2video" in decoding_codecs, f"mpeg2video should be in HardwareDecodingCodecs, got {decoding_codecs}"
           assert "vp9" in decoding_codecs, f"vp9 should be in HardwareDecodingCodecs, got {decoding_codecs}"
 
       # Regression test: the qsv branch used to write the device path to a
