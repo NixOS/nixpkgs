@@ -1,8 +1,8 @@
 diff --git a/bin/init-db.js b/bin/init-db.js
-index b27bf66..d052858 100755
+index b27bf66..51415aa 100755
 --- a/bin/init-db.js
 +++ b/bin/init-db.js
-@@ -102,35 +102,37 @@ const initTables = async sql => {
+@@ -102,35 +102,35 @@ const initTables = async sql => {
   * @param {string} postgresUrl - postgres://username:password@host:port/database
   */
  async function init (postgresUrl) {
@@ -35,8 +35,6 @@ index b27bf66..d052858 100755
 -      await adminSql.end({ timeout: 5 })
 -    }
 -  }
-+  // NOTE: We disable the following as accessing "postgres.pg_database" might not always
-+  //       be possible. When using createLocally this will be ensured by the module.
 +  // log.info({ postgres: postgresUrl ? describeUrl(postgresUrl) : 'configured from env' }, 'initializing database')
 +  // // Extract database from URL path
 +  // const database = new URL(postgresUrl).pathname.slice(1)
