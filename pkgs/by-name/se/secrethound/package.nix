@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "secrethound";
-  version = "1.3.3";
+  version = "1.3.4";
 
   src = fetchFromGitHub {
     owner = "rafabd1";
     repo = "SecretHound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/P1EgmFch8AMCXuLshZ8HON4q0aaKxKaJRscvRLUm/w=";
+    hash = "sha256-nyRMvoQsg6cpJMQGWxaZvAKQes5hFaYX2HwoNYPZNyw=";
   };
 
   vendorHash = "sha256-Gpbz7Cc6CyQDd3BaNfVIVKL36W/u+sM5g7dJ0Ey+6y8=";
