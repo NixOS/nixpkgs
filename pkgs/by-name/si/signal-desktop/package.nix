@@ -37,7 +37,7 @@ let
   pnpm = pnpm_11;
   electron = electron_45;
 
-  libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
+  libsignal-node = callPackage ./libsignal-node.nix { };
   signal-sqlcipher = callPackage ./signal-sqlcipher.nix {
     pnpm = pnpm_10_latest;
     inherit (rustPackages_1_97) cargo rustPlatform;
@@ -47,14 +47,14 @@ let
   webrtc = callPackage ./webrtc.nix { ringrtcSrc = ringrtc.src; };
   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
 
-  version = "8.36.0";
+  version = "8.38.0";
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "Signal-Desktop";
     tag = "v${version}";
-    hash = "sha256-DH5VuHCSlDfS+tnjx5nWmm6FAttEhli2Yf+ODk+XYTE=";
-    # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
+    hash = "sha256-s0xowRIj8GM3EqHND8hAzFxCeg9wrtSontS40pS1cYQ=";
+    # Emoji font files will be added in `postPatch` if `withAppleEmojis` is enabled. They
     # are fetched separately below.
     postFetch = ''
       rm $out/fonts/emoji.woff2
@@ -89,7 +89,7 @@ let
         pnpm config set fetch-timeout 300000
       '';
       fetcherVersion = 5;
-      hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
+      hash = "sha256-ZSYTGYP3MQJZU2WrVXreXriTQKNGj1pQw9JpwEPjFGA=";
     };
 
     nativeBuildInputs = [
@@ -186,18 +186,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs)
-      pname
-      version
-      src
-      patches
-      ;
+    inherit (finalAttrs) pname version src;
     inherit pnpm;
     prePnpmInstall = ''
       pnpm config set fetch-timeout 300000
     '';
     fetcherVersion = 5;
-    hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
+    hash = "sha256-ZSYTGYP3MQJZU2WrVXreXriTQKNGj1pQw9JpwEPjFGA=";
   };
 
   env = {
@@ -205,7 +200,7 @@ stdenv.mkDerivation (finalAttrs: {
     SIGNAL_ENV = "production";
     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
     # We set the source-changed date to match the corresponding upstream release date.
-    SOURCE_DATE_EPOCH = 1795099114;
+    SOURCE_DATE_EPOCH = 1796940474;
   }
   // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
     # Test Node's legacy async-context implementation for the Rolldown
@@ -250,8 +245,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'exports.default = require(`../../build/''${os.platform()}/libringrtc-''${process.arch}.node`);' \
                      'exports.default = require(`../../build/libringrtc.node`);'
 
-    rm -r node_modules/@signalapp/libsignal-client/prebuilds
-    cp -r ${libsignal-node}/lib node_modules/@signalapp/libsignal-client/prebuilds
+    # Follow pnpm's symlink to find the platform package next to libsignal-client.
+    libsignalDir=$(dirname "$(realpath node_modules/@signalapp/libsignal-client)")/libsignal-client-${stdenv.hostPlatform.node.platform}
+    rm -r "$libsignalDir/prebuilds"
+    cp -r ${libsignal-node}/lib "$libsignalDir/prebuilds"
 
     rm -r node_modules/@signalapp/sqlcipher
     cp -r ${signal-sqlcipher} node_modules/@signalapp/sqlcipher
@@ -370,12 +367,15 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://signal.org/";
     changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${finalAttrs.version}";
-    license = with lib.licenses; [
-      agpl3Only
-
-      # Various npm packages
-      free
-    ];
+    license =
+      with lib.licenses;
+      AND (
+        [
+          agpl3Only
+          free # Various npm packages
+        ]
+        ++ lib.optional withAppleEmojis apple-emoji.meta.license
+      );
     maintainers = with lib.maintainers; [
       eclairevoyant
       iamanaws

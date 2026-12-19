@@ -2,8 +2,6 @@
   lib,
   stdenv,
   rustPlatform,
-  fetchNpmDeps,
-  npmHooks,
   protobuf,
   clang,
   gitMinimal,
@@ -11,55 +9,46 @@
   boringssl,
   fetchFromGitHub,
   python3,
-  nodejs,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libsignal-node";
-  version = "0.106.2";
+  version = "0.108.8";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "libsignal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r26OLvxgLqF6v3BZOQqTMCmZUiugPMjooLJZ3x9cNdE=";
+    hash = "sha256-U05q3soqpCF3VfqY9h7UN/PugtWuGOaE8852/UUrFIQ=";
   };
 
-  cargoHash = "sha256-h8ltw6YaoRA5LN/s2m3/AD9bYUCQy4Nf8kOpEfGlH+U=";
-
-  npmRoot = "node";
-  npmDeps = fetchNpmDeps {
-    name = "${finalAttrs.pname}-npm-deps";
-    inherit (finalAttrs) version src;
-    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
-    hash = "sha256-s/N6bPvabtBc8NNKHdK4fzv2bXtBMTXUUISYAjiA0Uk=";
-  };
+  cargoHash = "sha256-KJEO3vDi4W+vdw4Ebw3ebzQpKSxO/chi7aIhdqMam6g=";
 
   nativeBuildInputs = [
     python3
     protobuf
-    nodejs
     clang
     gitMinimal
     cmake
-    npmHooks.npmConfigHook
     rustPlatform.bindgenHook
   ];
 
   env = {
+    # Used by the macOS linker to set the library version.
+    npm_package_version = finalAttrs.version;
     BORING_BSSL_INCLUDE_PATH = "${boringssl.dev}/include";
     BORING_BSSL_PATH = boringssl;
     NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
   };
 
   patches = [
-    # This is used to strip absolute paths of dependencies to avoid leaking info about build machine. Nix builders
-    # already solve this problem by chrooting os this is not needed.
+    # The path remapper scans ~/.cargo/registry/src, which is missing with vendored crates.
     ./dont-strip-absolute-paths.patch
   ];
   postPatch = ''
     substituteInPlace node/build_node_bridge.py \
-      --replace-fail "'prebuilds'" "'$out/lib'" \
-      --replace-fail "objcopy = shutil.which('%s-linux-gnu-objcopy' % cargo_target.split('-')[0]) or 'objcopy'" \
+      --replace-fail "objcopy = shutil.which(f'{cargo_arch}-linux-gnu-objcopy') or 'objcopy'" \
                      "objcopy = os.getenv('OBJCOPY', 'objcopy')"
   ''
   + lib.optionalString boringssl.passthru.isShared ''
@@ -72,11 +61,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     runHook preBuild
 
     pushd node
-    npm run build -- --copy-to-prebuilds --node-arch ${stdenv.hostPlatform.node.arch}
+    python3 build_node_bridge.py --node-arch ${stdenv.hostPlatform.node.arch}
     popd
 
     runHook postBuild
   '';
 
-  dontCargoInstall = true;
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out"
+    cp -r node/platform/${stdenv.hostPlatform.node.platform}/prebuilds "$out/lib"
+    runHook postInstall
+  '';
 })
