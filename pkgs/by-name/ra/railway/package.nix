@@ -10,16 +10,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "railway";
-  version = "5.77.1";
+  version = "5.81.1";
 
   src = fetchFromGitHub {
     owner = "railwayapp";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-U2IXTT8ckQHM5ObOqugLwP80eZ0ba0BlH5t/uTNjVes=";
+    hash = "sha256-gvvJoNUjitj2ZfXVziaASdOV3uXcxVNsGzPkNWOsypY=";
   };
 
-  cargoHash = "sha256-Rs5IFVFUG1s6eJaqh4CliWSTxgHkQQKDJxkP87m5MdE=";
+  cargoHash = "sha256-6G7QzRz1CsDV5JfRBtIxPBsIUwUoSlGB0S9A12IHRmo=";
 
   nativeBuildInputs = [
     pkg-config
