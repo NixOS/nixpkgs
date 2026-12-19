@@ -1,0 +1,21 @@
+From 1e3789d7890889500ae68bb949f7e415f6df755b Mon Sep 17 00:00:00 2001
+From: airone01 <airone01@proton.me>
+Date: Thu, 10 Dec 2026 17:26:12 +0100
+Subject: [PATCH 2/2] ecj4: manifest
+
+---
+ manifest | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 manifest
+
+diff --git a/manifest b/manifest
+new file mode 100644
+index 0000000..94608db
+--- /dev/null
++++ b/manifest
+@@ -0,0 +1,2 @@
++Manifest-Version: 1.0
++Main-Class: org.eclipse.jdt.internal.compiler.batch.Main
+-- 
+2.56.1
+

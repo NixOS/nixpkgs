@@ -1,0 +1,25 @@
+From 35a0039dbe7e63a29668343228a8b67d3502fe63 Mon Sep 17 00:00:00 2001
+From: airone01 <airone01@proton.me>
+Date: Wed, 9 Dec 2026 18:17:30 +0100
+Subject: [PATCH] jamvm: fix off-by-one
+
+---
+ src/class.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/class.c b/src/class.c
+index 50232c2..1e0cf9b 100755
+--- a/src/class.c
++++ b/src/class.c
+@@ -601,7 +601,7 @@ Class *createArrayClass(char *classname, Object *class_loader) {
+         classblock->dim = CLASS_CB(comp_class)->dim + 1;
+     } else { 
+         if(classname[1] == 'L') {
+-            char element_name[len-2];
++            char element_name[len-1];
+ 
+             strcpy(element_name, classname + 2);
+             element_name[len-3] = '\0';
+-- 
+2.56.1
+
