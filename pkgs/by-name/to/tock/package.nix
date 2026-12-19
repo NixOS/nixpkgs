@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "tock";
-  version = "2.1.0";
+  version = "2.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kriuchkov";
     repo = "tock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RGgBsuB169NbFj+neqyX/OJU872V4X65+wE+B73lfj4=";
+    hash = "sha256-UpsETfWyH6oSuOimxuYpc5Qe1sYLsJjl2T4/9tRBw08=";
   };
 
-  vendorHash = "sha256-D7753Yu4NGE4AdTyDtLCM+nCZJHj9Eb5aP1STehARQo=";
+  vendorHash = "sha256-ZVlozOSBlNFbpImyDi1UmtKGpBnRU68QMgsT6kaEiPA=";
 
   ldflags = [
     "-s"
