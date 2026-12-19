@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chsrc";
-  version = "0.2.7";
+  version = "0.2.8";
 
   src = fetchFromGitHub {
     owner = "RubyMetric";
     repo = "chsrc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8GSsxFrZSQkJvJVsBTlCQFY5a2tG92CZVCWameRBEVY=";
+    hash = "sha256-GrqO2RQT93Gf8B2zYX4fU6WQ+i9gV+QaQg10NrMVXDo=";
   };
 
   nativeBuildInputs = [ texinfo ];

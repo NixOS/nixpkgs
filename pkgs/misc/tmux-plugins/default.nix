@@ -1325,6 +1325,7 @@ in
     };
     meta = {
       homepage = "https://github.com/tmux-plugins/tmux-yank";
+      maintainers = with lib.maintainers; [ naderhaj ];
     };
   };
 
