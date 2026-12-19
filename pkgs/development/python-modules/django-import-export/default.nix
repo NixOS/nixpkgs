@@ -14,14 +14,14 @@
 
 buildPythonPackage rec {
   pname = "django-import-export";
-  version = "4.4.5";
+  version = "4.4.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-import-export";
     repo = "django-import-export";
     tag = version;
-    hash = "sha256-8BuKnHCosvuzSZjqiLPnQ1Ff3bzSxD6xUL7Q7IfG30g=";
+    hash = "sha256-bQb7JxffnKR5gZxrxNhrUbZIEeFqyFMOBUcQvTZ9EgI=";
   };
 
   pythonRelaxDeps = [ "tablib" ];
