@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   versionCheckHook,
+  nixosTests,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -41,6 +42,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   passthru = {
     sources = lib.importJSON ./sources.json;
     updateScript = ./update.sh;
+    tests = {
+      inherit (nixosTests) antigravity-hub;
+    };
   };
 
   meta = {
