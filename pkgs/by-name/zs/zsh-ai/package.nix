@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "zsh-ai";
-  version = "0.11.5";
+  version = "0.11.6";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation rec {
     owner = "matheusml";
     repo = "zsh-ai";
     rev = "v${version}";
-    sha256 = "sha256-oEEY/sec0uAmaqx1Y5lD/6NHOuJveB62sarIc8I1yys=";
+    sha256 = "sha256-Zfb0JASxoebHAiEy1G+DzxiZh3QlNvqnNe0ewwf0vzA=";
   };
 
   installPhase = ''
