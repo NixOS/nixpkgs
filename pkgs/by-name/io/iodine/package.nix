@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # Fix tests in the nix sandbox
     (fetchpatch2 {
       url = "https://github.com/yarrick/iodine/commit/82c365fb2d2d0c06b46e97796a00b91b818b5cec.patch";
       hash = "sha256-+Fuwkj/S/UsXHvWeoLHR1J2l6Obj2aopalMvHJCTXiE=";
