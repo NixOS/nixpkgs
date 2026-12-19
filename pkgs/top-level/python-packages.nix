@@ -4560,6 +4560,8 @@ self: super: with self; {
 
   discum = callPackage ../development/python-modules/discum { };
 
+  dishka = callPackage ../development/python-modules/dishka { };
+
   diskcache = callPackage ../development/python-modules/diskcache { };
 
   diskcache-community = callPackage ../development/python-modules/diskcache-community { };
