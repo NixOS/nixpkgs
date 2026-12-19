@@ -16,11 +16,13 @@ lib.extendMkDerivation {
   excludeDrvArgNames = [
     "buildGoModule"
     "internalPIESupport"
+    "bootstrap"
   ];
   extendDrvArgs =
     finalAttrs:
     {
       patches ? [ ],
+      bootstrap,
       buildGoModule,
       # An attrset representing the platforms the toolchain supports
       # PIE with internal linking for. The key is the GOOS; the value
@@ -30,8 +32,6 @@ lib.extendMkDerivation {
       ...
     }:
     let
-      goBootstrap = buildPackages.callPackage ./bootstrap124.nix { };
-
       isCross = !(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform);
     in
     {
@@ -94,7 +94,7 @@ lib.extendMkDerivation {
           else
             1;
 
-        GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+        GOROOT_BOOTSTRAP = "${bootstrap}/share/go";
       }
       // lib.optionalAttrs isCross {
         # Go's "target architecture" is our host, so these variables are the compilers for
@@ -175,10 +175,10 @@ lib.extendMkDerivation {
         runHook postInstall
       '';
 
-      disallowedReferences = [ goBootstrap ];
+      disallowedReferences = [ bootstrap ];
 
       passthru = {
-        inherit goBootstrap;
+        inherit bootstrap;
         tests = callPackage ./tests.nix {
           go = finalAttrs.finalPackage;
           inherit buildGoModule;
