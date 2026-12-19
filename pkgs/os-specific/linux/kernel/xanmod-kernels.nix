@@ -17,8 +17,8 @@ let
   variants = {
     # ./update-xanmod.sh lts
     lts = {
-      version = "6.18.68";
-      hash = "sha256-yxuYgdOHVpZXDKVHWHMSzXB3nvp8dnGC3oDyx6yUOLY=";
+      version = "6.18.69";
+      hash = "sha256-42BK3OtlAofFuVm6gc1DsIWJhNNzny8Kz5pGdsETLK4=";
       isLTS = true;
     };
     # ./update-xanmod.sh main
