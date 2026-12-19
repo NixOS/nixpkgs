@@ -185,6 +185,93 @@ lib.runTests (
         );
       expected = false;
     };
+
+    test_rust_target_has_atomic_x86_64-linux = {
+      expr = (lib.systems.elaborate "x86_64-linux").rust.platform.target-has-atomic;
+      expected = [
+        "8"
+        "16"
+        "32"
+        "64"
+        "ptr"
+      ];
+    };
+    test_rust_target_has_atomic_aarch64-darwin = {
+      expr = (lib.systems.elaborate "aarch64-darwin").rust.platform.target-has-atomic;
+      expected = [
+        "8"
+        "16"
+        "32"
+        "64"
+        "128"
+        "ptr"
+      ];
+    };
+    test_rust_target_has_atomic_thumbv6m = {
+      expr =
+        (lib.systems.elaborate {
+          config = "arm-none-eabi";
+          rust.rustcTarget = "thumbv6m-none-eabi";
+        }).rust.platform.target-has-atomic;
+      expected = [ ];
+    };
+    test_rust_target_has_atomic_unknown_target = {
+      expr =
+        (lib.systems.elaborate {
+          config = "x86_64-unknown-linux-gnu";
+          rust.rustcTarget = "x86_64-unknown-not-a-rustc-target";
+        }).rust.platform.target-has-atomic;
+      expected = [ ];
+    };
+    # Like rustc, from the atomic widths of a custom target spec, with the
+    # pointer width as the default maximum.
+    test_rust_target_has_atomic_custom_spec = {
+      expr =
+        (lib.systems.elaborate {
+          config = "x86_64-unknown-linux-gnu";
+          rust.platform = {
+            arch = "x86_64";
+            os = "linux";
+            target-pointer-width = "64";
+            max-atomic-width = 32;
+          };
+        }).rust.platform.target-has-atomic;
+      expected = [
+        "8"
+        "16"
+        "32"
+      ];
+    };
+    test_rust_target_has_atomic_custom_spec_default = {
+      expr =
+        (lib.systems.elaborate {
+          config = "riscv32-unknown-none-elf";
+          rust.platform = {
+            arch = "riscv32";
+            os = "none";
+            target-pointer-width = 32;
+          };
+        }).rust.platform.target-has-atomic;
+      expected = [
+        "8"
+        "16"
+        "32"
+        "ptr"
+      ];
+    };
+    test_rust_target_has_atomic_custom_spec_without_cas = {
+      expr =
+        (lib.systems.elaborate {
+          config = "riscv32-unknown-none-elf";
+          rust.platform = {
+            arch = "riscv32";
+            os = "none";
+            target-pointer-width = "32";
+            atomic-cas = false;
+          };
+        }).rust.platform.target-has-atomic;
+      expected = [ ];
+    };
   }
   // {
     # equals.functionNames must list exactly the function-valued attrs of an

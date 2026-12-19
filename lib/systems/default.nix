@@ -9,6 +9,7 @@ let
     isList
     mapAttrs
     optional
+    optionals
     optionalString
     removeSuffix
     replaceString
@@ -28,6 +29,7 @@ let
   examples = import ./examples.nix { inherit lib; };
   architectures = import ./architectures.nix { inherit lib; };
   rustc-target-env = import ./rustc-target-env.nix;
+  rustc-target-has-atomic = import ./rustc-target-has-atomic.nix;
 
   /**
     Elaborated systems contain functions, which means that they don't satisfy
@@ -479,6 +481,34 @@ let
                   rustc-target-env.${final.rust.rustcTargetSpec}
                 else
                   "";
+
+              # https://doc.rust-lang.org/reference/conditional-compilation.html#target_has_atomic
+              # The values of `target_has_atomic`, e.g. [ "8" "16" "32" "64" "ptr" ].
+              # For a custom target spec, derive them from its atomic widths as
+              # rustc does. Look up built-in targets in rustc's table; other
+              # triples get none.
+              target-has-atomic =
+                let
+                  spec = final.rust.platform;
+                  pointerWidth = lib.toIntBase10 (toString (spec.target-pointer-width or final.parsed.cpu.bits));
+                  minWidth = spec.min-atomic-width or 8;
+                  maxWidth = spec.max-atomic-width or pointerWidth;
+                  widths = lib.filter (width: width >= minWidth && width <= maxWidth) [
+                    8
+                    16
+                    32
+                    64
+                    128
+                  ];
+                in
+                if lib.hasSuffix ".json" (toString final.rust.rustcTargetSpec) then
+                  optionals (spec.atomic-cas or true) (
+                    map toString widths ++ optional (lib.elem pointerWidth widths) "ptr"
+                  )
+                else if rustc-target-has-atomic ? ${final.rust.rustcTargetSpec} then
+                  lib.splitString "," rustc-target-has-atomic.${final.rust.rustcTargetSpec}
+                else
+                  [ ];
 
               # https://doc.rust-lang.org/reference/conditional-compilation.html#target_os
               os =
