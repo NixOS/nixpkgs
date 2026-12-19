@@ -15,13 +15,13 @@
 
 buildPythonPackage rec {
   pname = "google-cloud-secret-manager";
-  version = "2.32.0";
+  version = "2.34.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_secret_manager";
     inherit version;
-    hash = "sha256-EEY19p8JT3F8rwtorfYj8PDPezI23LoS06UD6GNwF+g=";
+    hash = "sha256-yYS8SK58zbLSUpdGIjwSOYmW5jy+UQNB9WOJyYl+gSA=";
   };
 
   build-system = [ setuptools ];
