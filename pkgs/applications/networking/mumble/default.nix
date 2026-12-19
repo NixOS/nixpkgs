@@ -40,6 +40,8 @@
 }:
 
 let
+  speexdsp' = speexdsp.override { withFftw3 = false; };
+
   generic =
     overrides: source:
     (overrides.stdenv or stdenv).mkDerivation (
@@ -118,7 +120,7 @@ let
         libopus
         libsndfile
         libvorbis
-        speexdsp
+        speexdsp'
         qt5.qtsvg
         rnnoise
       ]
