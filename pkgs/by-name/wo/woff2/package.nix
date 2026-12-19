@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "woff2";
-  version = "1.0.2";
+  version = "1.0.3";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "woff2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-npB7dVjLZXQINa8UtcPtQKdB1Be6c8I5QfkCaEZ5hI4=";
+    hash = "sha256-N8A/Y56BlD7LIiEUdsnSSI0rm760J54XkmlH+Lk82aE=";
   };
 
   outputs = [
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # Need to explicitly link to brotlicommon
-  patches = lib.optional static ./brotli-static.patch ++ [ ./gcc15.patch ];
+  patches = lib.optional static ./brotli-static.patch;
 
   nativeBuildInputs = [
     cmake
@@ -46,14 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # without this binaries only get built if shared libs are disable
     sed 's@^if (NOT BUILD_SHARED_LIBS)$@if (TRUE)@g' -i CMakeLists.txt
-
-    # Fix the build with CMake 4.
-    #
-    # See: <https://github.com/google/woff2/issues/183>
-    substituteInPlace CMakeLists.txt \
-      --replace-fail \
-        'cmake_minimum_required(VERSION 2.8.6)' \
-        'cmake_minimum_required(VERSION 3.10)'
   '';
 
   __structuredAttrs = true;
