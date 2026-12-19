@@ -139,7 +139,7 @@ in
       monos = [ mono ];
       configureFlags =
         if pkgs.stdenv.hostPlatform.isAarch64 then
-          [ "--enable-archs=aarch64,x86_64,i386" ]
+          [ "--enable-archs=arm64ec,aarch64,i386" ]
         else
           [ "--enable-archs=x86_64,i386" ];
       platforms = [
