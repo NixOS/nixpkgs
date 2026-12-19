@@ -1,0 +1,11 @@
+--- a/cmd/agent/mcp_fs_metadata_linux_test.go
++++ b/cmd/agent/mcp_fs_metadata_linux_test.go
+@@ -17,5 +17,8 @@
+ 	for key, v := range attrs {
+ 		if err := unix.Setxattr(path, key, v, 0); err != nil {
++			if err == unix.EOPNOTSUPP {
++				t.Skipf("filesystem does not support %s: %v", key, err)
++			}
+ 			t.Fatal(err)
+ 		}
+ 	}
