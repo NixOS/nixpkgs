@@ -18,6 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fznB/B2VriB+Wt6ZxrPrNoJP45AuK1vV4ONpAHYwUlY=";
   };
 
+  # Fix wrong bit shifts when computing MINIMUM_QT6_VERSION_HEX for
+  # QT_DISABLE_DEPRECATED_BEFORE: QT_VERSION_CHECK uses (major << 16 | minor << 8 | patch),
+  # whereas upstream shifted by 24 and 16 (yielding 0x6060000 instead of 0x60600),
+  # disabling Q_ENUMS in Qt 6.12+ and breaking compilation against Phonon headers.
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail \
+        '"''${MINIMUM_QT6_VERSION_MAJOR} << 24 | ''${MINIMUM_QT6_VERSION_MINOR} << 16 | ''${MINIMUM_QT6_VERSION_PATCH}"' \
+        '"''${MINIMUM_QT6_VERSION_MAJOR} << 16 | ''${MINIMUM_QT6_VERSION_MINOR} << 8 | ''${MINIMUM_QT6_VERSION_PATCH}"'
+  '';
+
   env.LANG = "C.UTF-8";
 
   buildInputs = [
