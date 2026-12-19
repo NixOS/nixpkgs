@@ -7,7 +7,6 @@
   kdePackages,
   libxscrnsaver,
   hunspell,
-  libgcrypt,
   libgpg-error,
   usrsctp,
 
@@ -72,7 +71,6 @@ stdenv.mkDerivation rec {
     kdePackages.qca
     libxscrnsaver
     hunspell
-    libgcrypt
     libgpg-error
     usrsctp
     kdePackages.qtkeychain
