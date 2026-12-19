@@ -2417,11 +2417,16 @@ builtins.intersectAttrs super {
         ])
       )
       (
-        super.libtorch-ffi.override {
-          c10 = pkgs.libtorch-bin;
-          torch = pkgs.libtorch-bin;
-          torch_cpu = pkgs.libtorch-bin;
-        }
+        (overrideCabal (drv: {
+          preConfigure = (drv.preConfigure or "") + ''
+            export LIBTORCH_SKIP_DOWNLOAD=1
+          '';
+        }) super.libtorch-ffi).override
+          {
+            c10 = pkgs.libtorch-bin;
+            torch = pkgs.libtorch-bin;
+            torch_cpu = pkgs.libtorch-bin;
+          }
       );
 
   # These need `python3` available to build. We grab it from `pkgconfig-depends` so it stays in sync.
