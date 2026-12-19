@@ -75,7 +75,7 @@ let
         pathAbsoluteFallback -> ${pathAbsoluteFallback}
       '' throw "${plugin.pname}: does not provide parse-able entry point";
 
-  yarnHash = "sha256-ajQyBhLRBuU53PCbad0bEeVO+kJlg0OpfkPsXX5RtJ8=";
+  yarnHash = "sha256-ikin4q+SYWw0RRximJtOGCO3khVT8NvLEoIeVazrt+I=";
 
   prettier-oxc-wasm-parser = stdenv.mkDerivation (finalAttrs: {
     pname = "binding-wasm32-wasi";
@@ -135,7 +135,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "prettier";
-  version = "3.10.1";
+  version = "3.10.3";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -144,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "prettier";
     repo = "prettier";
     tag = finalAttrs.version;
-    hash = "sha256-ZL5qQU7TGGChzHYPSwYbUlhRGu+TTcD/NwHkXuI4mPI=";
+    hash = "sha256-lN/kvRxOIcEOU6PdserSDkQhpkQIWR7eDA3UOO8uUTE=";
   };
 
   missingHashes = ./missing-hashes.json;
