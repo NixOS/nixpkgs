@@ -80,15 +80,16 @@ in
             ];
             ExecStartPre = [
               "${pkgs.coreutils}/bin/mkdir -p \"${cfg.mountPoint}\""
-              "-${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\""
+              "-${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\""
             ];
             ExecStart = "${pkgs.kbfs}/bin/kbfsfuse ${toString cfg.extraFlags} \"${cfg.mountPoint}\"";
-            ExecStop = "${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\"";
+            ExecStop = "${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\"";
             Restart = "on-failure";
-            PrivateTmp = true;
           };
           wantedBy = [ "default.target" ];
         };
+
+        programs.fuse.enable = true;
 
         services.keybase.enable = true;
 
@@ -96,7 +97,12 @@ in
       }
 
       (lib.mkIf cfg.enableRedirector {
-        security.wrappers."keybase-redirector".source = "${pkgs.kbfs}/bin/redirector";
+        security.wrappers."keybase-redirector" = {
+          setuid = true;
+          owner = "root";
+          group = "root";
+          source = "${pkgs.kbfs}/bin/redirector";
+        };
 
         systemd.tmpfiles.settings."10-kbfs"."/keybase".d = {
           user = "root";
@@ -119,7 +125,6 @@ in
             # Note: The /keybase mount point is not currently configurable upstream.
             ExecStart = "${wrapperDir}/keybase-redirector /keybase";
             Restart = "on-failure";
-            PrivateTmp = true;
           };
 
           wantedBy = [ "default.target" ];
