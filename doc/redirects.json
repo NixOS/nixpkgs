@@ -2017,6 +2017,9 @@
   "cross-static-on-non-static-platform": [
     "index.html#cross-static-on-non-static-platform"
   ],
+  "cross-qa-static-executables": [
+    "index.html#cross-qa-static-executables"
+  ],
   "sec-cross-usage": [
     "index.html#sec-cross-usage"
   ],
