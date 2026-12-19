@@ -242,7 +242,8 @@ let
       ]
       # tests are not being installed, it makes no sense
       # to build them if check is disabled, e.g. on cross.
-      ++ lib.optional (!finalAttrs.finalPackage.doCheck) "disable-tests";
+      ++ lib.optional (!finalAttrs.finalPackage.doCheck) "disable-tests"
+      ++ lib.optional (stdenv.hostPlatform.isElbrus) "no-async";
 
       makeFlags = [
         "MANDIR=$(man)/share/man"

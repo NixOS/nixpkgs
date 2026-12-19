@@ -5084,7 +5084,9 @@ with pkgs;
     withMinecraftPatch = true;
   };
 
-  glibc = callPackage ../development/libraries/glibc (
+  glibc = if stdenv.hostPlatform.isElbrus then
+    buildPackages.mcst.glibc
+  else callPackage ../development/libraries/glibc (
     if stdenv.hostPlatform != stdenv.buildPlatform then
       {
         stdenv = gccCrossLibcStdenv; # doesn't compile without gcc
@@ -5637,6 +5639,8 @@ with pkgs;
   # that use `libGLX` on macOS may need to depend on `freeglut`
   # directly if this doesn’t work.
   libglut = if stdenv.hostPlatform.isDarwin then null else freeglut;
+
+  mcst = recurseIntoAttrs (callPackage ../development/mcst { });
 
   mesa =
     if stdenv.hostPlatform.isDarwin then
