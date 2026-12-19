@@ -164,12 +164,14 @@ rustPlatform.buildRustPackage {
 If the upstream source repository lacks a `Cargo.lock` file, you must add one
 to `src`, as it is essential for building a Rust package. Setting
 `cargoLock.lockFile` or `cargoLock.lockFileContents` will not automatically add
-a `Cargo.lock` file to `src`. A straightforward solution is to use:
+a `Cargo.lock` file to `src`. Reusing `cargoLock.lockFile` through `finalAttrs`
+makes `Cargo.lock` overridable using `overrideAttrs`. A straightforward solution
+is to use:
 
 ```nix
 {
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 }
 ```
