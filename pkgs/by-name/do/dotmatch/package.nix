@@ -8,12 +8,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "dotmatch";
-  version = "0.2.2";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-xEGqr7aynbUVYNP8aMUqitAe0PCBWKiVRMHZNm8S/Og=";
+    hash = "sha256-fYJavUy3z26AEOxPyczAnG59aMx15/a3VL5NgQ5iHtE=";
   };
 
   build-system = with python3Packages; [
