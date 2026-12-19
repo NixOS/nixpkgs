@@ -1237,13 +1237,13 @@
     "vendorHash": "sha256-++uwTmDixfseDF6dvfMQOdiavCcty1pqnj4qbMzEDlk="
   },
   "splunk-terraform_signalfx": {
-    "hash": "sha256-IYvDyd1lbhiAQDLWUSt1H7geHaLBbX8xp+uFBrjaK+U=",
+    "hash": "sha256-lfiUVfmC5LrQG1Fu7lyZbjcrsqXXbsZc5vuZkIyBNHg=",
     "homepage": "https://registry.terraform.io/providers/splunk-terraform/signalfx",
     "owner": "splunk-terraform",
     "repo": "terraform-provider-signalfx",
-    "rev": "v9.36.0",
+    "rev": "v9.37.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UPEnosJe2ud712EZGqPOiZwpTGCh8fvjvr0kQnmcPsk="
+    "vendorHash": "sha256-LuJ48tbTM1kNpmo+OjjVYeyIhnvgSOlC23M7yfSTNrY="
   },
   "spotinst_spotinst": {
     "hash": "sha256-XUW+pBTalxkCMdQ6OcrP0euK59EhtKFvWtHxVt35RwE=",
