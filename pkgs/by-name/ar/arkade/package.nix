@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "arkade";
-  version = "0.12.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "alexellis";
     repo = "arkade";
     tag = finalAttrs.version;
-    hash = "sha256-AZ5KHtPgtsWrP0SSjAANfIoj1LYklEEAgsT80FfNkyM=";
+    hash = "sha256-5iRdvcqdz4q8ojwFh8Uurb0ZrlAgBaaHuqrljYCJpAA=";
   };
 
   env.CGO_ENABLED = 0;
