@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "keymapper";
-  version = "5.8.1";
+  version = "5.8.2";
 
   src = fetchFromGitHub {
     owner = "houmain";
     repo = "keymapper";
     tag = finalAttrs.version;
-    hash = "sha256-h0ckQHtqKnuKGTrucYSpLzUxkVJ6cI+WE+4RP8qYxRk=";
+    hash = "sha256-4dkVoRSlN0A8qd4c2rmnSFGOfsYjZ78Q6+TmoVI2KXc=";
   };
 
   # all the following must be in nativeBuildInputs
