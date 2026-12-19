@@ -40,13 +40,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "graphviz";
-  version = "16.1.2";
+  version = "16.1.3";
 
   src = fetchFromGitLab {
     owner = "graphviz";
     repo = "graphviz";
     tag = finalAttrs.version;
-    hash = "sha256-iT5d8w0LYmR28qvvBvkuD0miYvp/EhxmstEvmSiSPPk=";
+    hash = "sha256-zs8cAy3I/tOzaZj59hPP55JitLidPeR37izrysdGr2I=";
   };
 
   nativeBuildInputs = [
