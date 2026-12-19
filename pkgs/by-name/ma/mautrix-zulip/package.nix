@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
   pname = "mautrix-zulip";
   # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
   # bumps to mautrix-go
-  version = "25.11-unstable-2026-11-25";
+  version = "0.2511.0-unstable-2026-11-25";
 
   __structuredAttrs = true;
 
