@@ -53,6 +53,7 @@
     "armv7l-linux",
     "i686-linux",
     "loongarch64-linux",
+    "hppa-linux",
     "m68k-linux",
     "sh4-linux",
     "microblaze-linux",
@@ -135,6 +136,7 @@
     "armv7l-netbsd"
   ],
   "bigEndian": [
+    "hppa-linux",
     "m68k-linux",
     "microblaze-linux",
     "mips-linux",
@@ -203,6 +205,7 @@
     "arc-linux",
     "i686-linux",
     "loongarch64-linux",
+    "hppa-linux",
     "m68k-linux",
     "sh4-linux",
     "microblaze-linux",
@@ -222,6 +225,9 @@
     "armv7a-linux",
     "armv7l-linux",
     "powerpc64-linux"
+  ],
+  "hppa": [
+    "hppa-linux"
   ],
   "i686": [
     "i686-cygwin",
@@ -249,6 +255,7 @@
     "armv7l-linux",
     "i686-linux",
     "loongarch64-linux",
+    "hppa-linux",
     "m68k-linux",
     "sh4-linux",
     "microblaze-linux",
@@ -439,6 +446,7 @@
     "armv7l-linux",
     "i686-linux",
     "loongarch64-linux",
+    "hppa-linux",
     "m68k-linux",
     "sh4-linux",
     "microblaze-linux",
