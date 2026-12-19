@@ -50,8 +50,8 @@ buildPythonPackage (finalAttrs: {
       pre-commit
       pyright
     ]
-    ++ finalAttrs.optional-dependencies.doc
-    ++ finalAttrs.optional-dependencies.test;
+    ++ finalAttrs.passthru.optional-dependencies.doc
+    ++ finalAttrs.passthru.optional-dependencies.test;
     doc = [
       furo
       ipython
@@ -64,8 +64,8 @@ buildPythonPackage (finalAttrs: {
       msgpack
       pytest
     ]
-    ++ finalAttrs.optional-dependencies.yaml
-    ++ finalAttrs.optional-dependencies.toml;
+    ++ finalAttrs.passthru.optional-dependencies.yaml
+    ++ finalAttrs.passthru.optional-dependencies.toml;
     toml = [ tomli-w ];
     yaml = [ pyyaml ];
   };
