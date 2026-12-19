@@ -1302,30 +1302,6 @@ class QemuMachine(BaseMachine):
 
         return (rc, output.decode(errors="replace"))
 
-    @warnings.deprecated("Use the SSH backdoor instead")
-    def shell_interact(self, address: str | None = None) -> None:
-        """
-        Allows you to directly interact with the guest shell. This should
-        only be used during test development, not in production tests.
-        Killing the interactive session with `Ctrl-d` or `Ctrl-c` also ends
-        the guest session.
-        """
-        self.connect()
-
-        if address is None:
-            address = "READLINE,prompt=$ "
-            self.log("Terminal is ready (there is no initial prompt):")
-
-        assert self.shell
-        try:
-            subprocess.run(
-                ["socat", address, f"FD:{self.shell.fileno()}"],
-                pass_fds=[self.shell.fileno()],
-            )
-            # allow users to cancel this command without breaking the test
-        except KeyboardInterrupt:
-            pass
-
     def console_interact(self) -> None:
         """
         Allows you to directly interact with QEMU's stdin, by forwarding
