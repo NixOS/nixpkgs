@@ -10982,6 +10982,11 @@
     githubId = 133613491;
     name = "Tonii Bittersweet";
   };
+  GooDAnDReaDY = {
+    github = "GooDAnDReaDY";
+    githubId = 35633661;
+    name = "Vadim";
+  };
   goodrone = {
     email = "goodrone@gmail.com";
     github = "goodrone";
