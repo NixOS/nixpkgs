@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubeone";
-  version = "1.15.0";
+  version = "1.15.2";
 
   src = fetchFromGitHub {
     owner = "kubermatic";
     repo = "kubeone";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ZIKqKW1HIObBa/W088PxUHojLAD+wpx7vab3stTUP6w=";
+    hash = "sha256-sFJej9JrTh3R0eiY2hFYfXdvrDz1SDvCcZgD6YK3IlM=";
   };
 
-  vendorHash = "sha256-PsEN74TPtFeMc4iC3N7Z6cT0mzrp32RC2HUdT960GgQ=";
+  vendorHash = "sha256-Xu0U0kU9f95nLWLPKlNWdVDOPOIE/SPrWyr6517PudA=";
 
   ldflags = [
     "-s"
