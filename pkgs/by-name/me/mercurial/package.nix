@@ -289,6 +289,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
       {
         mercurial-tests = makeTests { flags = "--with-hg=$MERCURIAL_BASE/bin/hg"; };
         withExtensions = finalAttrs.passthru.withExtensions (pm: [ pm.hg-evolve ]);
+
+        # consumer packages hg tests, left out of their own builds to avoid cascading mass rebuilds
+        pdm-backend = python3Packages.pdm-backend.overridePythonAttrs (old: {
+          nativeCheckInputs = old.nativeCheckInputs ++ [ finalAttrs.finalPackage ];
+        });
       };
   };
 
