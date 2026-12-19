@@ -11,13 +11,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "uhdm";
   # When updating this package, also consider updating surelog
-  version = "1.87";
+  version = "1.95";
 
   src = fetchFromGitHub {
     owner = "chipsalliance";
     repo = "UHDM";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kCCNe1elZoExc8OAtvRxwKODxCdNuVzjFQkEMntNjqI=";
+    hash = "sha256-RMoyXKsPbWR3BArOeXc2nohIhHz4/NoQxaPheX/1vvY=";
     fetchSubmodules = false; # we use all dependencies from nix
   };
 
