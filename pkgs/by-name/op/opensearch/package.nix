@@ -2,7 +2,7 @@
   coreutils,
   fetchurl,
   gnugrep,
-  jre_headless,
+  jdk25_headless,
   lib,
   makeBinaryWrapper,
   nixosTests,
@@ -12,11 +12,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "opensearch";
-  version = "3.5.0";
+  version = "3.10.1";
 
   src = fetchurl {
     url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${finalAttrs.version}/opensearch-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-0d6TQU1LTE983CsYbaK4fNuC86VAx23XD2xR6y2NuHw=";
+    hash = "sha256-f01Pp2RmG5CVs5r68AJJz33ntOT6vjj5hOlL6Tr3g0g=";
   };
 
   nativeBuildInputs = [
@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    jre_headless
+    jdk25_headless
   ];
 
   installPhase = ''
@@ -46,9 +46,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [ stdenv.cc.cc ]
       }:$out/plugins/opensearch-knn/lib/" \
-      --set JAVA_HOME "${jre_headless}"
+      --set JAVA_HOME "${jdk25_headless}"
 
-    wrapProgram $out/bin/opensearch-plugin --set JAVA_HOME "${jre_headless}"
+    wrapProgram $out/bin/opensearch-plugin --set JAVA_HOME "${jdk25_headless}"
 
     rm $out/bin/opensearch-cli
 
