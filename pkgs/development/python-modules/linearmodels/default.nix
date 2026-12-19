@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   cython,
@@ -24,15 +25,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "linearmodels";
-  version = "7.0";
+  version = "7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bashtage";
     repo = "linearmodels";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/unFszNGaEPsoXDtaS3tsLnsX4A6e7Y88O8pDrf4nKc=";
+    hash = "sha256-j+W1AHiIX8qTvtGoms8UPBkcniarlTLNACksnlIc7b8=";
   };
+
+  patches = [
+    # Fix: Fit random effects with two zero variance components
+    (fetchpatch {
+      url = "https://github.com/bashtage/linearmodels/commit/7e16f18d4fbcde4fbeca82fd093525a116802fe4.patch";
+      hash = "sha256-Dj0rRlZFeUOlQSAlNYJAruIS+GvHzT6G/4lXZ8TltrY=";
+    })
+  ];
 
   # tries to execute linearmodels/_build/git_version.py at build time
   # which would require keeping the .git tree
