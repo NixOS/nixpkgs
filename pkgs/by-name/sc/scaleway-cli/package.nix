@@ -2,24 +2,24 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  buildGo126Module,
+  buildGoModule,
   installShellFiles,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
-buildGo126Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "scaleway-cli";
-  version = "2.62.0";
+  version = "2.68.0";
 
   src = fetchFromGitHub {
     owner = "scaleway";
     repo = "scaleway-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1EKLPGTNmoDKDN/Wjw3i9bOLECWboZtxb0RRniB1PEQ=";
+    hash = "sha256-iIMpJrv2QtNeAwfUJo8Fpdkr29Uik+w1SkGyJFx2Qfk=";
   };
 
-  vendorHash = "sha256-0hEewera4emTUUqPVEvgHq931Ubcw9GSjgCFTVS3QJo=";
+  vendorHash = "sha256-xa6ToLuizuINn6OUnTGywW6KnnyRFKBlKjRNwguh3Qw=";
 
   env.CGO_ENABLED = 0;
 
