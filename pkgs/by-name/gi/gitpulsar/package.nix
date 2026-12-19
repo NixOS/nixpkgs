@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "gitpulsar";
-  version = "1.4.0";
+  version = "1.5.0";
 
   __structuredAttrs = true;
 
@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage rec {
     owner = "ilshat-apps";
     repo = "gitpulsar";
     tag = "v${version}";
-    hash = "sha256-+b6zpTw9m8VSTLeNIx02VBJVVosgmqAy69rnUaIUATY=";
+    hash = "sha256-2cKeMzw9dJJL4+Sw0py+kVh/aFMxHNlsXu7xP5SUHVo=";
   };
 
-  cargoHash = "sha256-68YPufrOqhqfRWvrgz5MOqpfeSsynVyHy9gjlIIqdT0=";
+  cargoHash = "sha256-e60zjwGQDICgWh8l4QiSTJJ8uvvgqcv6XbjiHzjcWdg=";
 
   nativeBuildInputs = [
     pkg-config
