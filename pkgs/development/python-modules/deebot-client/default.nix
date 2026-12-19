@@ -8,7 +8,7 @@
   defusedxml,
   docker,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pkg-config,
   pycountry,
   pyprojectVersionPatchHook,
@@ -25,7 +25,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "deebot-client";
-  version = "18.7.0";
+  version = "18.9.0";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -34,13 +34,18 @@ buildPythonPackage (finalAttrs: {
     owner = "DeebotUniverse";
     repo = "client.py";
     tag = finalAttrs.version;
-    hash = "sha256-Eqq/4YruOxtgIeoHX0XedUCk1gf+KLN1uEhgAsGzSQk=";
+    hash = "sha256-Vf/R0gx0ez0XgdHuavndVkVejFu8CuvayElNua2tb3c=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-zbwQgI+fXn2xVwbunt5cq5vykBgE0cUR/7tpBPyfJ/I=";
+    hash = "sha256-MpkVTkSsz7dCvkUaBLPEPOmJwhFhbj5e7+233DhkLzI=";
   };
+
+  postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rust-version = "1.100"' 'rust-version = "1.99"'
+  '';
 
   nativeBuildInputs = [
     pkg-config
@@ -54,20 +59,16 @@ buildPythonPackage (finalAttrs: {
     xz
   ];
 
-  pythonRelaxDeps = [
-    "cryptography"
-  ];
-
   dependencies = [
     aiohttp
     aiomqtt
     cachetools
-    cryptography
     defusedxml
-    orjson
+    meteorjson
   ];
 
   nativeCheckInputs = [
+    cryptography
     docker
     pycountry
     pytest-asyncio

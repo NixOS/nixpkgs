@@ -1,46 +1,43 @@
 {
   lib,
+  aiohttp,
+  aioresponses,
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
   pytestCheckHook,
   requests,
   requests-mock,
-  xmltodict,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "meteoalarmapi";
-  version = "0.5.0";
+  version = "0.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mastermc0";
     repo = "meteoalarmapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5GZ5XHZmLcE7y6B2VCPeQDU8JbJl5O8DfYs92mtUtcU=";
+    hash = "sha256-xXZnovMDX4YJGfi6XM9CEX5q/wZ8WHmwDr9+084SSY0=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
     requests
-    xmltodict
   ];
+
+  optional-dependencies = {
+    async = [ aiohttp ];
+  };
 
   nativeCheckInputs = [
+    aioresponses
     pytestCheckHook
     requests-mock
-  ];
-
-  disabledTests = [
-    # Attempts a real DNS lookup to simulate a connection failure.
-    "test_server_not_reachable"
-    # Expects a 404 response from the live MeteoAlarm feed.
-    "test_wrong_country_name"
-    # AssertionError: ServerError not raised by update_geocodes
-    "test_update_geocodes_without_listing"
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "meteoalarmapi" ];
 
