@@ -1,7 +1,7 @@
 {
   bzip2,
   dtc,
-  fetchFromGitLab,
+  fetchFromGitHub,
   gzip,
   lib,
   lz4,
@@ -15,13 +15,12 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "depthcharge-tools";
-  version = "0.7.1";
-  src = fetchFromGitLab {
-    domain = "gitlab.nura.eco";
-    owner = "nura";
+  version = "0.8.0";
+  src = fetchFromGitHub {
+    owner = "alpernebbi";
     repo = "depthcharge-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kwtl/hUZ57quVQRSHLWHCzSuUmhH/uOfoGkcvqvF8rQ=";
+    hash = "sha256-EvcXcB+/3iP6CkL/3X+dNQKos9sGpAT1r6N41infOTc=";
   };
 
   pyproject = true;
