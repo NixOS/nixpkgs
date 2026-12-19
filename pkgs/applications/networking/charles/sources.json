@@ -1,22 +1,22 @@
 {
   "charles5": {
-    "version": "5.2.3",
+    "version": "5.2.4",
     "sources": {
       "x86_64-linux": {
-        "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3_x86_64.tar.gz",
-        "hash": "sha256-r+IuJxwcc13+8sSnbikaXMtzY0saD344cAmRGKxd6qk="
+        "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4_x86_64.tar.gz",
+        "hash": "sha256-1S+/0uDQ0maSfOAkvN9vkECNChlNQBAehU/fG98iwTg="
       },
       "aarch64-linux": {
-        "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3_aarch64.tar.gz",
-        "hash": "sha256-l4EDigFGbjeNNfgdDSkLqFUkuqDt5am5zBLi/edoXPQ="
+        "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4_aarch64.tar.gz",
+        "hash": "sha256-7gULPo1IUmUY5ovqihnmQxRP1zJHD6uWQj7lALlOBfY="
       },
       "x86_64-darwin": {
-        "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
-        "hash": "sha256-xvCNQNOfyGWw1OSYn4nEKPQ7olsOVATHlDvZgTF/8NI="
+        "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg",
+        "hash": "sha256-6KalS2D92f2LYK2ugAdIft2YvNtRyQ6X0HaU/4Sino0="
       },
       "aarch64-darwin": {
-        "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
-        "hash": "sha256-xvCNQNOfyGWw1OSYn4nEKPQ7olsOVATHlDvZgTF/8NI="
+        "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg",
+        "hash": "sha256-6KalS2D92f2LYK2ugAdIft2YvNtRyQ6X0HaU/4Sino0="
       }
     }
   },
