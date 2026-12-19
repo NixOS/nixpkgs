@@ -44,6 +44,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-kSWlvcGQ77hHgUnBEWZ1nSLVCKJPIXO51jEWQHwnL+E=";
   };
 
+  # apply @Tomate0613's patch from Moulberry/PandoraLauncher#551 to fix sandboxing support
+  # modified by @indium114 to fix conflicts with the current source
+  patches = [
+    ./fix-sandboxing.patch
+  ];
+
   # Currently the client id is hardcoded and must be patched like this.
   postPatch = lib.optionalString (msaClientID != null) ''
     substituteInPlace crates/auth/src/constants.rs \
