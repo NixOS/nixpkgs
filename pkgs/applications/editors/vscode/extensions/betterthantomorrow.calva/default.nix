@@ -11,8 +11,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "calva";
     publisher = "betterthantomorrow";
-    version = "2.0.601";
-    hash = "sha256-GgwWtuRxqWMCCC+JnKtvR5TgTxnwPdi89IzoS87vUvY=";
+    version = "2.0.614";
+    hash = "sha256-7k69uxo9JmtcIQ6FfXjN5WHSw7ilf9GMWt/7ne82D1U=";
   };
 
   nativeBuildInputs = [
