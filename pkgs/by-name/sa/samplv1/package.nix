@@ -40,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.qtsvg
   ];
 
+  propagatedUserEnvPkgs = [ lv2 ];
+
+  cmakeFlags = [ (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib") ];
+
   meta = {
     description = "Old-school all-digital polyphonic sampler synthesizer with stereo fx";
     mainProgram = "samplv1_jack";
