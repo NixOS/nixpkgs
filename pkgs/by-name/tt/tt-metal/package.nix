@@ -16,14 +16,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "tt-metal";
-  version = "0.83.0";
+  version = "0.84.0";
 
   src = fetchFromGitHub {
     owner = "tenstorrent";
     repo = "tt-metal";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-Gzlbi8bZ5gCjH/Ctl1XBQbR7UYpjKqpSyzPMVzYe4X4=";
+    hash = "sha256-mq/QRetrphwjgec7BgYd0CyfRS/uUvBIF0uyUB8QIRA=";
   };
 
   cpm = fetchurl {
@@ -45,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs tt_metal/sfpi-info.sh tt_metal/llrt/hal/codegen
     substituteInPlace tt_metal/sfpi-info.sh \
       --replace-fail 'sfpi_arch=$(uname -m)' $'sfpi_dist=debian\nsfpi_arch=$(uname -m)'
+
+    substituteInPlace tt_metal/hw/CMakeLists.txt \
+      --replace-fail 'file(TOUCH_NOCREATE "''${SFPI_BASE}/sfpi/compiler/bin/riscv-tt-elf-g++")' ""
   '';
 
   cmakeFlags = [
