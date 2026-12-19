@@ -36,4 +36,6 @@ buildDunePackage {
   ];
 
   dontStrip = true;
+
+  __structuredAttrs = true;
 }

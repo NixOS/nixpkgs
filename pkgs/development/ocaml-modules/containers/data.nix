@@ -26,6 +26,8 @@ buildDunePackage {
 
   propagatedBuildInputs = [ containers ];
 
+  __structuredAttrs = true;
+
   meta = containers.meta // {
     description = "Set of advanced datatypes for containers";
   };
