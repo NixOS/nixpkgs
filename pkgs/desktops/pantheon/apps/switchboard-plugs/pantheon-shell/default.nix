@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation rec {
   pname = "switchboard-plug-pantheon-shell";
-  version = "8.3.0";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "settings-desktop";
     tag = version;
-    hash = "sha256-qczv+G0v47SiMsLlWjDPK0ZY4J+V/CXe/l7b6pWG+WY=";
+    hash = "sha256-duJcBpK/CLqwsm2EmKBAZZNMdUz15oUnVrrGbMXOhGw=";
   };
 
   nativeBuildInputs = [
