@@ -27,7 +27,6 @@ in
   config = {
     process.argv = [
       (getExe' package "wezterm-mux-server")
-      "--foreground"
     ];
   }
   // lib.optionalAttrs (options ? systemd) {
@@ -38,7 +37,6 @@ in
       unitConfig.Documentation = "https://wezterm.org/multiplexing.html";
       serviceConfig = {
         DynamicUser = true;
-        ExecStart = "${getExe' package "wezterm-mux-server"} --foreground";
         Restart = "on-failure";
         RestartSec = 5;
       };
