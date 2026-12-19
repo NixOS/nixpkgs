@@ -2542,11 +2542,9 @@
   "sec-nixos-test-interactive-graphical": [
     "index.html#sec-nixos-test-interactive-graphical"
   ],
-  "sec-nixos-test-shell-access": [
-    "index.html#sec-nixos-test-shell-access"
-  ],
   "sec-nixos-test-ssh-access": [
-    "index.html#sec-nixos-test-ssh-access"
+    "index.html#sec-nixos-test-ssh-access",
+    "index.html#sec-nixos-test-shell-access"
   ],
   "sec-nixos-test-port-forwarding": [
     "index.html#sec-nixos-test-port-forwarding"
