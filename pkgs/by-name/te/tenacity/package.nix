@@ -4,7 +4,7 @@
   fetchFromCodeberg,
   cmake,
   ninja,
-  wxwidgets_3_2,
+  wxwidgets_3_3,
   gtk3,
   pkg-config,
   python3,
@@ -49,21 +49,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tenacity";
-  version = "1.3.4";
+  version = "1.3.5";
 
   src = fetchFromCodeberg {
     owner = "tenacityteam";
     repo = "tenacity";
     fetchSubmodules = true;
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2gndOwgEJK2zDSbjcZigbhEpGv301/ygrf+EQhKp8PI=";
+    hash = "sha256-szw4BcWoBT9EY1VbPtlKGAbg4kAhZPUE9mghDm2mt4M=";
   };
-
-  # https://codeberg.org/tenacityteam/tenacity/pulls/696
-  # can be removed at next version bump
-  patches = [
-    ./cstdlib.patch
-  ];
 
   postPatch = ''
     # GIT_DESCRIBE is used for the version string and can't be passed in
@@ -158,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
     sratom
     suil
     twolame
-    wxwidgets_3_2
+    wxwidgets_3_3
     gtk3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
