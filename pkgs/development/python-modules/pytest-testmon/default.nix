@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pytest-testmon";
-  version = "2.4.1";
+  version = "2.4.3b4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tarpas";
     repo = "pytest-testmon";
     tag = "v${version}";
-    hash = "sha256-uRNlW2qrB5uVUKq8Njn4ICfRmGMNTujKCmNmS9pOzTM=";
+    hash = "sha256-yIp6kk61n/L6FLOoi8jKWkIPQYII3L8RoQ/g1+Uw8GY=";
   };
 
   build-system = [ setuptools ];
