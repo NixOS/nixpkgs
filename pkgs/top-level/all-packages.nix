@@ -748,6 +748,8 @@ with pkgs;
 
   mkBinaryCache = callPackage ../build-support/binary-cache { };
 
+  mkMautrixBridge = callPackage ../build-support/mautrix-bridge { };
+
   mkProtonBinDerivation = callPackage ../build-support/proton/mk-proton-bin-derivation.nix { };
   proton-bin-update-script = callPackage ../build-support/proton/update-script.nix { };
 
