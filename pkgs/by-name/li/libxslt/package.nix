@@ -10,8 +10,6 @@
   gettext,
   python3,
   ncurses,
-  libgcrypt,
-  cryptoSupport ? false,
   pythonSupport ? libxml2.pythonSupport,
   gnome,
 }:
@@ -85,9 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2.py
     python3
     ncurses
-  ]
-  ++ lib.optionals cryptoSupport [
-    libgcrypt
   ];
 
   propagatedBuildInputs = [
@@ -97,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     (lib.withFeature pythonSupport "python")
     (lib.optionalString pythonSupport "PYTHON=${python3.pythonOnBuildForHost.interpreter}")
-    (lib.withFeature cryptoSupport "crypto")
   ];
 
   enableParallelBuilding = true;
