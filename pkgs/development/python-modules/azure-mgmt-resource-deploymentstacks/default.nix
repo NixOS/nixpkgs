@@ -12,13 +12,13 @@
 
 buildPythonPackage rec {
   pname = "azure-mgmt-resource-deploymentstacks";
-  version = "1.0.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_resource_deploymentstacks";
     inherit version;
-    hash = "sha256-gI3N1xc36cpOfLhLxip079VFe2ptsOVgfNNshv1YLcc=";
+    hash = "sha256-SqA1S6BmgTFmOnk1eGL5U0QkGe+rtIX8Kr6FwEkHCFQ=";
   };
 
   build-system = [ setuptools ];
