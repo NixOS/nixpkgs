@@ -43,12 +43,12 @@ let
   python = python3;
 
   pname = "anki";
-  version = "26.09.4";
-  rev = "29bb700b951e3f0c0cb69b77c0180fc1fe33e6ba";
+  version = "26.11";
+  rev = "3bd448040c3dd432134fa2e0284dd9a703b0b726";
 
-  srcHash = "sha256-T2bDhOHnP2cZQdzZqXvuCK+LwNzWAZsBZcHxVWNvlXU=";
-  cargoHash = "sha256-WWulJOXZU7xxeVgznN1vrELjz7SK+c3nVKMPpOuyRXc=";
-  yarnHash = "sha256-jjTN/jd9UgNefkFtIZ9RT9oGyxNlAO3WlMNHzjnlOCM=";
+  srcHash = "sha256-/nrmg2OnK1s8mfgACNya6gLstO3uzvS0N54bX2abcJQ=";
+  cargoHash = "sha256-EHBHyXHg9dFbXGvjHr3MWTRFtrG4m+S0f2tW8Itd7kg=";
+  yarnHash = "sha256-M+Jb1S1UcmJKJ6Df296ghTconMbetLIQ9yfgKs5HAqE=";
   pythonDeps =
     with python.pkgs;
     [
@@ -314,7 +314,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python.sitePackages}
       ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
         pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
-      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
+      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/qt:$PWD/out/qt \
         pytest -p no:cacheprovider qt/tests -k ${disabledTestsString} --ignore qt/tests/test_installer.py
       runHook postCheck
     '';
