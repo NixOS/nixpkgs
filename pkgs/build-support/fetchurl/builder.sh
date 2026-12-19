@@ -60,19 +60,29 @@ tryDownload() {
     local target="$2"
     echo
     echo "trying $url"
-    local curlexit=18;
+    local size=0 newSize
 
     success=
 
-    # if we get error code 18, resume partial download
-    while [ "$curlexit" -eq 18 ]; do
+    # resume a failed download for as long as it grows; an HTTP error (22,
+    # from --fail) does not go away by resuming
+    while true; do
        # keep this inside an if statement, since on failure it doesn't abort the script
        if "${curl[@]}" -C - --fail "$url" --output "$target" 2> >(tr '\r' '\n'); then
           success=1
           break
-       else
-          curlexit=$?;
+       elif [ $? -eq 22 ]; then
+          break
        fi
+       newSize=0
+       if [ -e "$target" ]; then newSize=$(wc -c < "$target"); fi
+       if [ "$newSize" -le "$size" ]; then
+          if [ "$newSize" -gt 0 ]; then
+             echo "error: download of $url stopped at $newSize bytes"
+          fi
+          break
+       fi
+       size=$newSize
     done
 }
 
