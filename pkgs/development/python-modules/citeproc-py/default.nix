@@ -14,13 +14,13 @@
 
 buildPythonPackage rec {
   pname = "citeproc-py";
-  version = "0.13.0";
+  version = "0.13.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "citeproc_py";
     inherit version;
-    hash = "sha256-+JvLc2b2PT7ryrZmZ76BvnXWK25uBQ5YUED+Odp+Kpc=";
+    hash = "sha256-nwaBw7IOTKP8WQLNXBgBCVQ+j9VBgubGVnf1Gwpxvvs=";
   };
 
   build-system = [
