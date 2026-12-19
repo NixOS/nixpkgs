@@ -219,9 +219,6 @@
   buildAvdevice ? withHeadlessDeps, # Build avdevice library
   buildAvfilter ? withHeadlessDeps, # Build avfilter library
   buildAvformat ? withHeadlessDeps, # Build avformat library
-  # Deprecated but depended upon by some packages.
-  # https://github.com/NixOS/nixpkgs/pull/211834#issuecomment-1417435991)
-  buildAvresample ? withHeadlessDeps && lib.versionOlder version "5", # Build avresample library
   buildAvutil ? withHeadlessDeps, # Build avutil library
   # Libpostproc is only available on versions lower than 8.0
   # https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/8c920c4c396163e3b9a0b428dd550d3c986236aa
@@ -421,13 +418,8 @@ assert withGPLv3 -> withGPL && withVersion3;
 assert withPixelutils -> buildAvutil;
 assert !(withMfx && withVpl); # incompatible features
 # Program dependencies
-assert
-  buildFfmpeg
-  -> buildAvcodec && buildAvfilter && buildAvformat && (buildSwresample || buildAvresample);
-assert
-  buildFfplay
-  ->
-    buildAvcodec && buildAvformat && buildSwscale && (buildSwresample || buildAvresample) && withSdl2;
+assert buildFfmpeg -> buildAvcodec && buildAvfilter && buildAvformat && buildSwresample;
+assert buildFfplay -> buildAvcodec && buildAvformat && buildSwscale && buildSwresample && withSdl2;
 assert buildFfprobe -> buildAvcodec && buildAvformat;
 # Library dependencies
 assert buildAvcodec -> buildAvutil; # configure flag since 0.6
@@ -465,13 +457,6 @@ stdenv.mkDerivation (
 
     patches =
       [ ]
-      ++ optionals (lib.versionOlder version "5") [
-        (fetchpatch2 {
-          name = "rename_iszero";
-          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/b27ae2c0b704e83f950980102bc3f12f9ec17cb0";
-          hash = "sha256-l1t4LcUDSW757diNu69NzvjenW5Mxb5aYtXz64Yl9gs=";
-        })
-      ]
       ++ optionals (lib.versionAtLeast version "5.1") [
         ./nvccflags-cpp14.patch
       ]
@@ -548,12 +533,6 @@ stdenv.mkDerivation (
       (enableFeature buildAvdevice "avdevice")
       (enableFeature buildAvfilter "avfilter")
       (enableFeature buildAvformat "avformat")
-    ]
-    ++ optionals (lib.versionOlder version "5") [
-      # Ffmpeg > 4 doesn't know about the flag anymore
-      (enableFeature buildAvresample "avresample")
-    ]
-    ++ [
       (enableFeature buildAvutil "avutil")
     ]
     ++ optionals (lib.versionOlder version "8.0") [
@@ -1024,7 +1003,6 @@ stdenv.mkDerivation (
           ++ optional buildAvdevice "libavdevice"
           ++ optional buildAvfilter "libavfilter"
           ++ optional buildAvformat "libavformat"
-          ++ optional buildAvresample "libavresample"
           ++ optional buildAvutil "libavutil"
           ++ optional buildPostproc "libpostproc"
           ++ optional buildSwresample "libswresample"
@@ -1101,7 +1079,6 @@ stdenv.mkDerivation (
         ++ optional buildAvdevice "libavdevice"
         ++ optional buildAvfilter "libavfilter"
         ++ optional buildAvformat "libavformat"
-        ++ optional buildAvresample "libavresample"
         ++ optional buildAvutil "libavutil"
         ++ optional buildPostproc "libpostproc"
         ++ optional buildSwresample "libswresample"
