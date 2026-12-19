@@ -1,6 +1,6 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "launcher": "sha256-fGJx72/FYkY6RrFKkSUUX0+o02a4TAtx8LefzgDsKXM=",
-  "x64": "sha256-h7t22ctmuy6ofMx89UJ9PQgxFSBVYpJpGUJPb70llxk=",
-  "arm64": "sha256-4QjmkRAR+JqMoNS8SAfu1tQx0rqiT2RgeLVqLlOzd7Q="
+  "x64": "sha256-I1kdx9Np6+2nlUxTpgRzocK4R7b1rNucnxvt633V2LA=",
+  "arm64": "sha256-6z9/kfQRcx0zu/nZgaQ4iPfPqL/0jlHBOOX2ZRKJDD8="
 }
