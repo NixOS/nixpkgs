@@ -1,5 +1,6 @@
 # nixpkgs-update: no auto update
 {
+  lib,
   stdenv,
   cmake,
   coolercontrold,
@@ -52,11 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (coolercontrold.meta)
       homepage
       changelog
-      license
       maintainers
       platforms
       ;
     description = "Desktop application for monitoring and controlling cooling devices";
+    license = lib.licenses.gpl3Plus;
     mainProgram = "coolercontrol";
   };
 })

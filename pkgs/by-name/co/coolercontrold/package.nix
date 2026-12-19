@@ -100,7 +100,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Daemon for monitoring and controlling cooling devices";
     homepage = "https://coolercontrol.org";
     changelog = "https://gitlab.com/coolercontrol/coolercontrol/-/releases/${finalAttrs.src.tag}";
-    license = lib.licenses.gpl3Plus;
+    # bundles Roboto and IBM Plex fonts
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        ofl
+      ];
     maintainers = with lib.maintainers; [ codifryed ];
     platforms = [
       "x86_64-linux"
