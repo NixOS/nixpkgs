@@ -144,6 +144,10 @@ stdenv.mkDerivation rec {
     (replaceVars ./patches/xcode.patch {
       clangDarwin = "${stdenv.cc}/bin/clang";
     })
+
+    # The darwin-sandbox support probe must use a real profile: nested inside
+    # the Nix builder's sandbox only a no-op "(allow default)" profile applies.
+    ./patches/darwin_sandbox.patch
   ];
 
   patches = lib.optionals isDarwin darwinPatches ++ [
