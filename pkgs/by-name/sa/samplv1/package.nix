@@ -50,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://samplv1.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.eymeric ];
   };
 })
