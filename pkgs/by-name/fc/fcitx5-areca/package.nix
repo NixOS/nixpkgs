@@ -5,24 +5,34 @@
   dbus,
   fcitx5,
   fetchFromGitHub,
-  fontconfig,
+  gdk-pixbuf,
   go,
+  gobject-introspection,
+  gtk4,
+  libei,
   libinput,
+  libportal,
   ninja,
   nix-update-script,
   pkg-config,
-  sdl3,
+  python3,
   udev,
+  wayland,
+  wayland-scanner,
+  wrapGAppsHook4,
 }:
+let
+  pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-areca";
-  version = "6.0.1";
+  version = "8.3.29";
 
   src = fetchFromGitHub {
     owner = "xhkzeroone";
     repo = "ArecaIME";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ud7dwE912TN8z3CWtzuVxygYAB4xV5mBo83SyrUUt+0=";
+    hash = "sha256-tvXfcCsJ1cdQIVs9OkMbl69F47nETcla+qxFIMusW7E=";
     fetchSubmodules = true;
   };
 
@@ -30,20 +40,31 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
 
+  postPatch = ''
+    substituteInPlace data/areca-settings-launcher.in \
+      --replace-fail "exec python3" "exec ${lib.getExe pythonEnv}"
+  '';
+
   nativeBuildInputs = [
     cmake
     go
+    gobject-introspection
     ninja
     pkg-config
+    wayland-scanner
+    wrapGAppsHook4
   ];
 
   buildInputs = [
     dbus
     fcitx5
-    fontconfig
+    gdk-pixbuf
+    gtk4
+    libei
     libinput
-    sdl3
+    libportal
     udev
+    wayland
   ];
 
   preConfigure = ''
@@ -55,6 +76,12 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DCMAKE_BUILD_TYPE=Release"
   ];
+
+  dontWrapGApps = true;
+
+  postFixup = ''
+    wrapGApp $out/bin/areca-settings --prefix PATH : ${lib.makeBinPath [ fcitx5 ]}
+  '';
 
   doCheck = true;
 
