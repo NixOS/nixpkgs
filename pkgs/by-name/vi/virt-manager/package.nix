@@ -81,12 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postInstall = ''
-    if ! grep -q StartupWMClass= "$out/share/applications/virt-manager.desktop"; then
-        echo "StartupWMClass=.virt-manager-wrapped" >> "$out/share/applications/virt-manager.desktop"
-    else
-        echo "error: upstream desktop file already contains StartupWMClass=, please update Nix expr" >&2
-        exit 1
-    fi
+    # Prevent wrapGAppsHook4's .virt-manager-wrapped rename from leaking into
+    # sys.argv[0] (and therefore GTK's prgname / Wayland app_id / X11 WM_CLASS).
+    substituteInPlace "$out/bin/virt-manager" \
+      --replace-fail "import sys" $'import sys\nsys.argv[0] = "virt-manager"'
   '';
 
   preFixup = ''
