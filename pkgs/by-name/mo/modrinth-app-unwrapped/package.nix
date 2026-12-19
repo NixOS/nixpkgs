@@ -35,13 +35,13 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "modrinth-app-unwrapped";
-  version = "0.24.0";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "modrinth";
     repo = "code";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hvmZNz5n7f9U8aLayWQabMQoe4DH9LAEjxHn1N3spJg=";
+    hash = "sha256-+By7xkzWWJtsxdAJt5/5lH3rsyXDe5m0rRmZpp2eKXo=";
   };
 
   patches = [
@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     echo 'pmOnFail: warn' >> pnpm-workspace.yaml
   '';
 
-  cargoHash = "sha256-hLYEfi4KvrD0G/RdylnuZRa3l/19yTPmdZLphrGhQok=";
+  cargoHash = "sha256-m0/zDT4JJwJCHUHOMpRTnH+B2d/ECQua0JdBbSLsZB0=";
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit pnpm;
     inherit (finalAttrs) pname version src;
     fetcherVersion = 5;
-    hash = "sha256-ji0BhElj/9ZOcg5yhdTMQI0Znoz8O0tgyrAYSXWSKo0=";
+    hash = "sha256-lOcf2KHVeHXY0jVQf/MF+Xfj+7O+UcFNw8IR8rDc0fw=";
   };
 
   nativeBuildInputs = [
