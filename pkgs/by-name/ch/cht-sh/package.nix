@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation {
   pname = "cht.sh";
-  version = "0-unstable-2026-09-22";
+  version = "0-unstable-2026-12-14";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,8 +27,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "chubin";
     repo = "cheat.sh";
-    rev = "06af0000259bde1a347da368225c5962d7ffed3e";
-    sha256 = "v9NpTSBMAYIt14jSAQJQAUsBUvVjRQDo6VUc2p1lwBE=";
+    rev = "daaf777ab6d56b9ab94bd5ad3111dcb0255cc46d";
+    sha256 = "/gQKsyriUNhAhIQXuS3t/vyO+Wlr707Os01pdDSl4eA=";
   };
 
   # Fix ".cht.sh-wrapped" in the help message
