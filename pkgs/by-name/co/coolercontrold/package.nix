@@ -5,6 +5,7 @@
   callPackage,
   hwdata,
   installShellFiles,
+  kmod,
   libdrm,
   libglvnd,
   liquidctl,
@@ -12,6 +13,7 @@
   pkg-config,
   python3Packages,
   rustPlatform,
+  stress-ng,
   versionCheckHook,
   vulkan-loader,
   which,
@@ -68,7 +70,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     buildPythonPath "''${pythonPath[*]}"
     wrapProgram $out/bin/coolercontrold \
-      --prefix PATH : "${lib.makeBinPath [ which ]}:$program_PATH" \
+      --prefix PATH : "${
+        lib.makeBinPath [
+          kmod
+          stress-ng
+          which
+        ]
+      }:$program_PATH" \
       --prefix PYTHONPATH : "$program_PYTHONPATH"
   '';
 
