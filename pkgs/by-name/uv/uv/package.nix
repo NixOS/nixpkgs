@@ -22,17 +22,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uv";
-  version = "0.13.13";
+  version = "0.13.15";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "astral-sh";
     repo = "uv";
     tag = finalAttrs.version;
-    hash = "sha256-wxyuVg9BnR1qBpZgWU+MPhLgElFRDcVXz+etXde6mP8=";
+    hash = "sha256-j1YJwtoTtJAsz6DnIe1gMJl2rNIMUEY0MOKyM7pexKg=";
   };
 
-  cargoHash = "sha256-L69h9+Sb0mDMWPnTwE5C2+cT6hznmZr/z82g2Hu3RX0=";
+  cargoHash = "sha256-YyUlc4EgHJu3c6e2I/TYT3r7h3JMlKEsdKwJaenLRUs=";
 
   buildInputs = [
     aws-lc
