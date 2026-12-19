@@ -28,10 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     cd nspr
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace configure --replace-fail '@executable_path/' "$out/lib/"
-    substituteInPlace configure.in --replace-fail '@executable_path/' "$out/lib/"
   '';
 
   env.HOST_CC = "cc";
