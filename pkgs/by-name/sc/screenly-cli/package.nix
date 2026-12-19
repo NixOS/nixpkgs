@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "screenly-cli";
-  version = "1.2.1";
+  version = "26.11.0";
 
   src = fetchFromGitHub {
     owner = "screenly";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w8aEga+DoEUr9KV079RjQHKMx2253DS6cKDzyGWCdZI=";
+    hash = "sha256-R0HRwEsQeVECqghVqMaW4y7zMpTyt8TL7bORcPgRWa8=";
   };
 
-  cargoHash = "sha256-2T3/9DtW43OwjMTeqmR4Bg8miu245DhAS+pQbx85k24=";
+  cargoHash = "sha256-+tzKJ0Q1Cm3U/EtIvu1MeOPbFLjVowmj6rGGnuvSQcY=";
 
   nativeBuildInputs = [
     pkg-config
