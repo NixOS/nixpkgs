@@ -27,17 +27,34 @@ writeScript "update-standardnotes" ''
   set -x
 
   tmpDir=$(mktemp -d)
-  srcJson=pkgs/applications/editors/standardnotes/src.json
+  srcJson=pkgs/by-name/st/standardnotes/src.json
   jsonPath="$tmpDir"/latest
 
   oldVersion=$(jq -r .version < "$srcJson")
 
-  curl https://api.github.com/repos/standardnotes/app/releases/latest > "$jsonPath"
+  set +x
+  auth=()
+  if [[ -n "''${GITHUB_TOKEN:-}" ]]; then
+    auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+  fi
+  curl --fail --silent --show-error "''${auth[@]}" \
+    "https://api.github.com/repos/standardnotes/app/releases?per_page=100" \
+    | jq --arg prefix "@standardnotes/desktop@" '
+        [
+          .[]
+          | select(.draft == false)
+          | select(.tag_name | startswith($prefix))
+          | select([ .assets[].name ] | any(endswith("-linux-amd64.deb")))
+        ]
+        | sort_by(.tag_name | ltrimstr($prefix) | split(".") | map(tonumber? // 0))
+        | last // {}
+      ' > "$jsonPath"
+  set -x
 
   tagName=$(jq -r .tag_name < "$jsonPath")
 
   if [[ ! "$tagName" =~ "desktop" ]]; then
-    echo "latest release '$tagName' not a desktop release"
+    echo "no desktop release found in the release list (got tag '$tagName')"
     exit 1
   fi
 
