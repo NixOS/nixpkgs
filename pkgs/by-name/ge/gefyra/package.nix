@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gefyra";
-  version = "2.5.11";
+  version = "2.6.0";
 
   src = fetchzip {
     url = "https://github.com/gefyrahq/gefyra/releases/download/${finalAttrs.version}/gefyra-${finalAttrs.version}-linux-amd64.zip";
-    hash = "sha256-sXrTRv5KsfKQfPxihURv+jinmZg/GBjdMA8dVKr9dzk=";
+    hash = "sha256-45yf1t36+XuBwUINYf/SLjz0shLvwqh6KtIkbWyICqE=";
     stripRoot = false;
   };
 
