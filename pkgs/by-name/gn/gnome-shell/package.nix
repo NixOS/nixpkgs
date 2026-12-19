@@ -73,7 +73,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-shell";
-  version = "50.6";
+  version = "50.7";
 
   outputs = [
     "out"
@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
-    hash = "sha256-6a2ZlIx/UOtPazB7JBteYK2Dg67d+QgTnkYB3EZjeuI=";
+    hash = "sha256-8kD4EqNxysLJInPRkGB8gXrkh0H3obtQEAq58+qxIAI=";
   };
 
   patches = [

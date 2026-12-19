@@ -71,7 +71,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mutter";
-  version = "50.6";
+  version = "50.7";
 
   outputs = [
     "out"
@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
-    hash = "sha256-q+2Y7ZxGk0oPdhuowooFUwW5m0hV5EyCc/iB2nGJvJw=";
+    hash = "sha256-Rk0dyFkXEF+wy6feNn6pp+43GPzQ4j4r4quRMtRsHVU=";
   };
 
   mesonFlags = [

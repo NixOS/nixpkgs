@@ -44,7 +44,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nautilus";
-  version = "50.4";
+  version = "50.5";
 
   outputs = [
     "out"
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
-    hash = "sha256-OtdLVZ+ZpwWfIDaHFT7YX6jXXpM+RZhyMlRfcNuD/lU=";
+    hash = "sha256-hRL/YZxkBUYr58ZwCvlaUeMIYKsvJzqfl4xoGTfEctE=";
   };
 
   patches = [
