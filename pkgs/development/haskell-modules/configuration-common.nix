@@ -476,6 +476,10 @@ with haskellLib;
   # https://github.com/yesodweb/shakespeare/issues/294
   shakespeare = dontCheck super.shakespeare;
 
+  # 2026-12-19: Newer warp changed its response for some of the requests in yesod-core's test-suite
+  # https://github.com/yesodweb/yesod/pull/1948
+  yesod-core = dontCheck super.yesod-core;
+
   # Switch yesod-static from memory to ram to match crypton >= 1.1,
   # waiting on https://github.com/yesodweb/yesod/pull/1916
   yesod-static = appendPatches [
