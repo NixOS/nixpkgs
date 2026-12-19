@@ -187,6 +187,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         find $out -mindepth 1 -delete
         strip ./Release/*.so*
         mv ./Release/* $out/
+
+        find "./Resources/locales" -maxdepth 1 -type f ! -name 'en-US.pak' -delete
         mv ./Resources/* $out/
         mv ./include $out/
 
