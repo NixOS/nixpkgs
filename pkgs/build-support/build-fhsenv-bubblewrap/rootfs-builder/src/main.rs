@@ -33,6 +33,7 @@ struct StructuredAttrsRoot {
     paths: Vec<InputDrv>,
     paths32: Vec<InputDrv>,
     include_closures: bool,
+    default_lib: String,
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -165,9 +166,22 @@ fn collect_candidate_paths(
     Ok(candidates)
 }
 
-fn remap_native_path(root: &Path, p: &Path) -> Option<PathBuf> {
+fn remap_gcc_path(p: &Path, libdir: &str) -> Option<PathBuf> {
+    let no_lib = p.strip_prefix("lib/").ok()?;
+    if !no_lib.starts_with("gcc/") {
+        return None;
+    }
+
+    Some(PathBuf::from("usr/").join(libdir).join(no_lib))
+}
+
+fn remap_native_path(root: &Path, p: &Path, default_lib: &str) -> Option<PathBuf> {
     if p.starts_with("bin/") || p.starts_with("sbin/") || p.starts_with("libexec/") {
         return Some(PathBuf::from("usr/").join(p));
+    }
+
+    if let Some(mapped) = remap_gcc_path(p, default_lib) {
+        return Some(mapped);
     }
 
     // glibc-multilib special case
@@ -224,12 +238,18 @@ fn remap_multilib_path(root: &Path, p: &Path) -> Option<PathBuf> {
     None
 }
 
+fn remap_32_path(root: &Path, p: &Path) -> Option<PathBuf> {
+    remap_gcc_path(p, "lib32").or_else(|| remap_multilib_path(root, p))
+}
+
 fn build_plan(
     paths: HashMap<PathBuf, PriorityKey>,
     paths32: HashMap<PathBuf, PriorityKey>,
+    default_lib: &str,
 ) -> anyhow::Result<HashMap<PathBuf, PathBuf>> {
-    let candidates_native = collect_candidate_paths(paths, remap_native_path)?;
-    let candidates_32 = collect_candidate_paths(paths32, remap_multilib_path)?;
+    let candidates_native =
+        collect_candidate_paths(paths, |root, p| remap_native_path(root, p, default_lib))?;
+    let candidates_32 = collect_candidate_paths(paths32, remap_32_path)?;
 
     let mut all_candidates: HashMap<_, Vec<_>> = HashMap::new();
 
@@ -308,7 +328,7 @@ fn main() -> anyhow::Result<()> {
         paths32 = extend_to_closure(paths32, &refs)?;
     }
 
-    let plan = build_plan(paths, paths32)?;
+    let plan = build_plan(paths, paths32, &attrs.default_lib)?;
 
     let out_dir = env::var("out")?;
 
