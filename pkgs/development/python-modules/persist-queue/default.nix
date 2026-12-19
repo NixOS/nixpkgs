@@ -15,14 +15,14 @@
 
 buildPythonPackage rec {
   pname = "persist-queue";
-  version = "1.1.0";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "peter-wangxu";
     repo = "persist-queue";
     tag = "v${version}";
-    hash = "sha256-8LtXTpwAk71sjxvZudwk+4P4ohlWC0zagr5F8PTkTwk=";
+    hash = "sha256-Et8sn0AFD2zbBAqtEWOgh3Winoe3R7rdVmYUmnUpU64=";
   };
 
   build-system = [ setuptools ];
