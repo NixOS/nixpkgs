@@ -19,14 +19,14 @@ let
 in
 py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "netbox";
-  version = "4.7.6";
+  version = "4.7.7";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "netbox-community";
     repo = "netbox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xF+msh9hiHNw0wgWd523nJrUbUZSdfn/4HfJFhpwe+M=";
+    hash = "sha256-Kofip6oIqDonaDRQeM12fnkGfQrYcqw07Gl2MuuPsSU=";
   };
 
   patches = [
