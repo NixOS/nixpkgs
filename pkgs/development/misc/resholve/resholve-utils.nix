@@ -237,6 +237,7 @@ rec {
     excludeDrvArgNames = [
       "postResholve"
       "solutions"
+      "outerDrvOverlay"
     ];
     extendDrvArgs =
       finalAttrs:
@@ -247,18 +248,19 @@ rec {
         passthru ? { },
         solutions,
         postResholve ? "",
+        outerDrvOverlay ? final: prev: { },
         ...
       }@args:
       {
         pname = "${pname}-unresholved";
         passthru = passthru // {
           # needed to resholve in outer drv
-          inherit postResholve solutions;
+          inherit outerDrvOverlay postResholve solutions;
         };
       };
-    transformDrv =
-      unresholved:
-      stdenv.mkDerivation {
+    transformDrv = lib.fix (
+      transformDrv: unresholved:
+      (stdenv.mkDerivation {
         src = unresholved;
         pname = lib.removeSuffix "-unresholved" unresholved.pname;
         inherit (unresholved) version;
@@ -288,6 +290,11 @@ rec {
         postFixup = unresholved.postResholve;
 
         inherit (unresholved) meta strictDeps __structuredAttrs;
-      };
+      }).overrideAttrs
+        unresholved.outerDrvOverlay
+      // {
+        overrideAttrs = arg: transformDrv (unresholved.overrideAttrs arg);
+      }
+    );
   };
 }
