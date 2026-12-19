@@ -150,27 +150,6 @@ in
     assertions =
       (map
         (
-          # Converted to assert 2026-01-08
-          setting: {
-            assertion = !(cfg.settings ? "${setting}");
-            message = ''
-              `services.pocket-id.settings.${setting}` is deprecated.
-              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
-            '';
-          })
-        [
-          "PUBLIC_APP_URL"
-          "PUBLIC_UI_CONFIG_DISABLED"
-          "CADDY_DISABLED"
-          "CADDY_PORT"
-          "BACKEND_PORT"
-          "POSTGRES_CONNECTION_STRING"
-          "SQLITE_DB_PATH"
-          "INTERNAL_BACKEND_URL"
-        ]
-      )
-      ++ (map
-        (
           # Added 2026-01-08, converted to assert 2026-12-19
           setting: {
             assertion = !(cfg.settings ? "${setting}");
