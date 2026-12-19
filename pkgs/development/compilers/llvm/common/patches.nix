@@ -177,11 +177,6 @@
       path = ../19;
     }
   ];
-  "openmp/run-lit-directly.patch" = [
-    {
-      path = ../19;
-    }
-  ];
   "mlir/mlir-add-include-cstdint.patch" = [
     {
       before = "20";
