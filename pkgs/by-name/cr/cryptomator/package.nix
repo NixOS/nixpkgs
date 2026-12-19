@@ -66,6 +66,7 @@ maven.buildMavenPackage (finalAttrs: {
     cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.desktop $out/share/applications/org.cryptomator.Cryptomator.desktop
     cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.metainfo.xml $out/share/metainfo/org.cryptomator.Cryptomator.metainfo.xml
     cp ${finalAttrs.src}/dist/linux/common/application-vnd.cryptomator.vault.xml $out/share/mime/packages/application-vnd.cryptomator.vault.xml
+    cp ${finalAttrs.src}/dist/linux/common/application-vnd.cryptomator.encrypted.xml $out/share/mime/packages/application-vnd.cryptomator.encrypted.xml
 
     runHook postInstall
   '';
