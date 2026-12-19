@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
-  makeWrapper,
+  makeBinaryWrapper,
   javaPackages,
 }:
 let
@@ -19,11 +19,13 @@ stdenvNoCC.mkDerivation rec {
 
   dontUnpack = true;
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
 
   installPhase = ''
     runHook preInstall
-    makeWrapper ${jre}/bin/java $out/bin/bluemap --add-flags "-jar $src"
+    makeBinaryWrapper ${jre}/bin/java $out/bin/bluemap \
+      --add-flags "-jar $src" \
+      --set-default BLUEMAP_COMMAND bluemap
     runHook postInstall
   '';
 
