@@ -21,14 +21,14 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "slint-viewer";
-  version = "1.19.0";
+  version = "1.19.1";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-1oazE2WEuEgRr6tJVBy89VqPc3A0jZ+qCYdtgx+NCwg=";
+    hash = "sha256-WZAobGHRg3GV5QWSRdIj6pLfmd20ZhLZ2FJn4gcslLg=";
   };
 
-  cargoHash = "sha256-UyYmXHejolkBuN9Q5pxyvfBCuaqkq3wSq19JMhrXlxA=";
+  cargoHash = "sha256-FJjbSHQzLKHR2Hy59ZZjPkb/46xk/5kCob2oYLP2NaY=";
 
   buildInputs = [
     qt6.qtbase
