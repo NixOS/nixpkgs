@@ -30,6 +30,7 @@
     module = "enforce-mfa";
     description = "Keycloak authenticator that enforces MFA";
   };
+  keycloak-events = callPackage ./keycloak-events { };
   keycloak-home-idp-discovery = callPackage ./keycloak-home-idp-discovery { };
   keycloak-magic-link = callPackage ./keycloak-magic-link { };
   keycloak-orgs = callPackage ./keycloak-orgs { };
