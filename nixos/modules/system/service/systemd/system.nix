@@ -76,6 +76,12 @@ in
 
   # First half of the magic: mix systemd logic into the otherwise abstract services
   options = {
+    system.modularServices.systemd.enable =
+      lib.mkEnableOption "the systemd backend for modular services (`system.services`)"
+      // {
+        default = true;
+      };
+
     system.services = mkOption {
       description = ''
         A collection of NixOS [modular services](https://nixos.org/manual/nixos/unstable/#modular-services) that are configured as systemd services.
@@ -87,7 +93,7 @@ in
   };
 
   # Second half of the magic: siphon units that were defined in isolation to the system
-  config = {
+  config = lib.mkIf config.system.modularServices.systemd.enable {
 
     assertions = concatLists (
       mapAttrsToList (
