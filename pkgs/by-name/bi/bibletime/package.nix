@@ -32,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
       url = "http://github.com/bibletime/bibletime/commit/378c83d1fec533a04976b055cf11f2707384f269.patch";
       hash = "sha256-BPqPZqcJSRdCFf/vkqNjD7QvHgtIAeGdtZ+mQtIn71Y=";
     })
+    (fetchpatch {
+      url = "https://github.com/bibletime/bibletime/commit/237910463609a08b6b5795b74d9217c7acb63d9b.patch";
+      hash = "sha256-TT8Ue3u3LKHiYuKt8cfFDeRSZtOnl7xtv1vScQLh300=";
+    })
   ];
 
   nativeBuildInputs = [
