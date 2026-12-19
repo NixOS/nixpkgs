@@ -25,6 +25,7 @@ in
     plugins = {
       programs.coolercontrol = {
         enable = true;
+        gui.enable = false;
         plugins.enable = true;
       };
     };
@@ -56,6 +57,10 @@ in
         )
         plugins.wait_until_succeeds("systemctl is-active cc-plugin-test.service", timeout=60)
         plugins.succeed("pgrep --uid cc-plugin-user --full 'sleep infinity'")
+
+    with subtest("Desktop app can be left out"):
+        machine.succeed("type -P coolercontrol")
+        plugins.fail("type -P coolercontrol")
 
     machine.log(machine.execute("systemd-analyze security coolercontrold.service --no-pager")[1])
   '';
