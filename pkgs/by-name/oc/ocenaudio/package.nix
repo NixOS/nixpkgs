@@ -16,12 +16,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ocenaudio";
-  version = "3.22.3";
+  version = "3.22.4";
 
   src = fetchurl {
     name = "ocenaudio.deb";
     url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v${finalAttrs.version}";
-    hash = "sha256-ZG8g5Me4PCCjpdKD5JdtWfCdaRmC92HVo43TCMSmquQ=";
+    hash = "sha256-NRDUehDGayQwpB6vH5Lj+bWxnR1EJmBta5PC7kE06XU=";
   };
 
   autoPatchelfIgnoreMissingDeps = [
