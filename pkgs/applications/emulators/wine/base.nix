@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  buildPackages,
   pkgArches,
   makeSetupHook,
   pname,
@@ -14,12 +15,12 @@
   flex,
   fontforge,
   gettext,
+  llvm-mingw,
   makeBinaryWrapper,
   pkg-config,
   nixosTests,
   pnameSuffix ? "",
   patches,
-  moltenvk,
   buildScript ? null,
   configureFlags ? [ ],
   mainProgram ? "wine",
@@ -59,7 +60,8 @@
   vulkanSupport ? false,
   sdlSupport ? false,
   usbSupport ? false,
-  mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+  llvmSupport ? stdenv.hostPlatform.isAarch64,
+  mingwSupport ? stdenv.hostPlatform.isAarch64,
   waylandSupport ? false,
   x11Support ? false,
   ffmpegSupport ? false,
@@ -73,33 +75,28 @@ let
 
   toBuildInputs = pkgArches: archPkgs: lib.concatLists (map archPkgs pkgArches);
 
-  setupHookDarwin = makeSetupHook {
-    name = "darwin-mingw-hook";
-    substitutions = {
-      darwinSuffixSalt = stdenv.cc.suffixSalt;
-      mingwGccsSuffixSalts = map (gcc: gcc.suffixSalt) mingwGccs;
-    };
-    meta.license = lib.licenses.mit;
-  } ./setup-hook-darwin.sh;
-
   # Building Wine with these flags isn't supported on Darwin. Using any of them will result in an evaluation failures
   # because they will put Darwin in `meta.badPlatforms`.
-  badPlatforms = lib.optional (
-    !mingwSupport
-    || alsaSupport
-    || cairoSupport
-    || dbusSupport
-    || fontconfigSupport
-    || gtkSupport
-    || netapiSupport
-    || pulseaudioSupport
-    || udevSupport
-    || v4lSupport
-    || vaSupport
-    || waylandSupport
-    || x11Support
-    || xineramaSupport
-  ) "x86_64-darwin";
+  badPlatforms =
+    lib.optional (
+      lib.versionOlder version "11.23"
+      || !mingwSupport
+      || !llvmSupport
+      || alsaSupport
+      || cairoSupport
+      || dbusSupport
+      || fontconfigSupport
+      || gtkSupport
+      || netapiSupport
+      || pulseaudioSupport
+      || udevSupport
+      || v4lSupport
+      || vaSupport
+      || waylandSupport
+      || x11Support
+      || xineramaSupport
+    ) "aarch64-darwin"
+    ++ lib.optional (!mingwSupport || !llvmSupport) "aarch64-linux";
 
   # Staging patches (from src.staging when useStaging is true)
   stagingPatches = src.staging or null;
@@ -148,9 +145,7 @@ stdenv.mkDerivation (
         pkg-config
       ]
       ++ lib.optional gettextSupport gettext
-      ++ lib.optionals mingwSupport (
-        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
-      );
+      ++ lib.optionals mingwSupport (if llvmSupport then [ llvm-mingw ] else mingwGccs);
 
     buildInputs =
       lib.optionals useStaging (
@@ -172,7 +167,12 @@ stdenv.mkDerivation (
           pkgs.libunwind
         ]
         ++ lib.optional stdenv.hostPlatform.isLinux pkgs.libcap
-        ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.libinotify-kqueue
+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
+          pkgs.libinotify-kqueue
+          # Wine for aarch64-darwin requires at least macOS 27.
+          pkgs.apple-sdk_27
+          (pkgs.darwinMinVersionHook "27.0")
+        ]
         ++ lib.optional cupsSupport pkgs.cups
         ++ lib.optional dbusSupport pkgs.dbus
         ++ lib.optional cairoSupport pkgs.cairo
@@ -190,9 +190,7 @@ stdenv.mkDerivation (
         ++ lib.optional pulseaudioSupport pkgs.libpulseaudio
         ++ lib.optional (xineramaSupport && x11Support) pkgs.libxinerama
         ++ lib.optional udevSupport pkgs.udev
-        ++ lib.optional vulkanSupport (
-          if stdenv.hostPlatform.isDarwin then moltenvk else pkgs.vulkan-loader
-        )
+        ++ lib.optional vulkanSupport pkgs.vulkan-loader
         ++ lib.optional sdlSupport pkgs.SDL2
         ++ lib.optional usbSupport pkgs.libusb1
         ++ lib.optionals gstreamerSupport (
@@ -282,6 +280,13 @@ stdenv.mkDerivation (
       ]
       ++ lib.optionals smartcardSupport [ "--with-pcsclite" ];
 
+    preConfigure =
+      # Using `strip` from GNU binutils breaks ARM64EC binaries when they are stripped. Use `strip` from LLVM instead.
+      lib.optionalString (stdenv.hostPlatform.isAarch64 && stdenv.cc.bintools.isGNU) ''
+        export STRIP=${lib.getExe' buildPackages.llvmPackages.bintools "strip"};
+        appendToVar configureFlags "STRIP=$STRIP"
+      '';
+
     # Wine locates a lot of libraries dynamically through dlopen().  Add
     # them to the RPATH so that the user doesn't have to set them in
     # LD_LIBRARY_PATH.
@@ -298,9 +303,15 @@ stdenv.mkDerivation (
           )
         )
       )
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        "-lclang_rt.osx" # Make sure `__isPlatformVersionAtLeast` is available for runtime version checks.
+      ]
     );
     # Just here to avoid rebuilds for now.
     env.NIX_CFLAGS_COMPILE = "";
+
+    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
+    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = llvmSupport;
 
     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
     # elements specified above.
