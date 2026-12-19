@@ -46,8 +46,8 @@ let
       ];
     };
     "10" = {
-      version = "10.34.7";
-      hash = "sha256-xyn2U44AXSNIiZEEZv0cTESv+wso6obZP8+IqhrvppQ=";
+      version = "10.34.10";
+      hash = "sha256-4eN5IR1SxVFXEhLBTsXe9d5mNMo4M+UiCIrg75t5a8k=";
     };
     "11" = {
       version = "11.27.0";
