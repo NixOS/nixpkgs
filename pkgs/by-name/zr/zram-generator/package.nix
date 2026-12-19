@@ -9,6 +9,7 @@
   systemdLibs,
   kmod,
   nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA=";
   };
 
-  # RFE: Include Cargo.lock in sources
+  # Upstream does not include a Cargo.lock on purpose
   # https://github.com/systemd/zram-generator/issues/65
   cargoLock.lockFile = ./Cargo.lock;
 
@@ -67,7 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tests = {
       inherit (nixosTests) zram-generator;
     };
-    updateScript = ./update.sh;
+    updateScript = nix-update-script {
+      extraArgs = [ "--generate-lockfile" ];
+    };
   };
 
   meta = {
