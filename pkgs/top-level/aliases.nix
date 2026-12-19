@@ -932,6 +932,9 @@ mapAliases {
   fetchbower = throw "fetchbower has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
   fetchmtn = throw "fetchmtn has been removed as it is not used in-tree and the only publicly-readable Monotone network server might be now Monotone's source code itself (which is a bootstrapping problem). Use local checkouts or locally vendor/adapt a copy from an older Nixpkgs checkout."; # Added 2026-08-22
   fflogs = throw "fflogs has been removed because it stopped working on 2026-06-29 and was replaced by archon-lite"; # Added 2026-07-03
+  ffmpeg_4 = throw "'ffmpeg_4' has been removed as it is outdated and unused in Nixpkgs, please use 'ffmpeg' instead, or 'ffmpeg_6' for compatibility"; # Added 2026-12-19
+  ffmpeg_4-full = throw "'ffmpeg_4-full' has been removed as it is outdated and unused in Nixpkgs, please use 'ffmpeg-full' instead, or 'ffmpeg_6-full' for compatibility"; # Added 2026-12-19
+  ffmpeg_4-headless = throw "'ffmpeg_4-headless' has been removed as it is outdated and unused in Nixpkgs, please use 'ffmpeg-headless' instead, or 'ffmpeg_6-headless' for compatibility"; # Added 2026-12-19
   FIL-plugins = throw "'FIL-plugins' has been renamed to/replaced by 'fil-plugins'"; # Converted to throw 2025-10-27
   finger_bsd = throw "'finger_bsd' has been renamed to/replaced by 'bsd-finger'"; # Converted to throw 2025-10-27
   fingerd_bsd = throw "'fingerd_bsd' has been renamed to/replaced by 'bsd-fingerd'"; # Converted to throw 2025-10-27

@@ -5002,9 +5002,6 @@ with pkgs;
   factor-lang = factor-lang-0_102;
 
   inherit (callPackage ../development/libraries/ffmpeg { })
-    ffmpeg_4
-    ffmpeg_4-headless
-    ffmpeg_4-full
     ffmpeg_6
     ffmpeg_6-headless
     ffmpeg_6-full
