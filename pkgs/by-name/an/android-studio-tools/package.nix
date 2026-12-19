@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "android-studio-tools";
-  version = "15859902";
+  version = "17093898";
 
   src = fetchzip {
     # The only difference between the Linux and Mac versions is a single comment at the top of all the scripts
     # Therefore, we will use the Linux version and just patch the comment
-    url = "https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip";
-    hash = "sha256-tCbccw7qa7ncHGyWPWjwQOpaisN3QMRYXRpK7WtyjWY=";
+    url = "https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip";
+    hash = "sha256-6PGVYGYE6+fFuWRATDLSpRQveDedKWD1RyC9DbVt8KQ=";
   };
 
   postPatch = ''
