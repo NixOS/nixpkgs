@@ -149710,9 +149710,7 @@ self: {
       ];
       description = "Automated Clash to Verilator bridge";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "clashilator";
-      broken = true;
     }
   ) { };
 
