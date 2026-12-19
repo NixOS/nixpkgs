@@ -64,6 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
+  postInstall = lib.optionalString withQtUI ''
+    install -Dm644 ../resources/AppImageUpdate.desktop -t $out/share/applications
+    install -Dm644 ../resources/appimage.png -t $out/share/icons/hicolor/128x128/apps
+  '';
+
   preFixup = lib.optionalString withQtUI ''
     wrapQtApp "$out/bin/AppImageUpdate"
   '';
