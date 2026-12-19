@@ -85,6 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
+  env = {
+    # required by tests to use the `locale` function
+    LANG = "en_US.UTF-8";
+  };
+
   passthru.updateScript = versionInfo.updateScript;
   passthru.tests.run =
     runCommand "uiua-test-run" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
