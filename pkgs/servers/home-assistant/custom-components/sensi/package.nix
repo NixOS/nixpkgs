@@ -7,13 +7,13 @@
 buildHomeAssistantComponent rec {
   owner = "iprak";
   domain = "sensi";
-  version = "2.3.0";
+  version = "2.3.1";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = domain;
     tag = "v${version}";
-    hash = "sha256-PQR77JeUCV5VsZ4gSt3rUv7Lmk3P+Q0sSwfUSr75X/s=";
+    hash = "sha256-QSl4M1kAP0BDCwAswNqgnPyrXvIJQx/JbdrZUdlSkDw=";
   };
 
   postPatch = ''
