@@ -20,6 +20,7 @@ let
       initSupport ? false,
       # package dependencies
       stdenv,
+      buildPackages,
       fetchFromGitHub,
       buildGoModule,
       makeBinaryWrapper,
@@ -299,6 +300,8 @@ let
 
         vendorHash = null;
 
+        depsBuildBuild = lib.optionals withManPages [ buildPackages.stdenv.cc ];
+
         nativeBuildInputs = [
           makeBinaryWrapper
           pkg-config
@@ -336,7 +339,8 @@ let
           make dynbinary
         ''
         + lib.optionalString withManPages ''
-          make manpages
+          # The man page generator is compiled and run with `go run`
+          CC="$CC_FOR_BUILD" GOOS= GOARCH= make manpages
         ''
         + ''
           runHook postBuild
