@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     homepage = "https://github.com/maaslalani/fast";
+    changelog = "https://github.com/maaslalani/fast/releases/tag/${finalAttrs.src.tag}";
     description = "Internet speed test in your terminal";
     license = lib.licenses.mit;
     mainProgram = "fast";
