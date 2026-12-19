@@ -54,6 +54,8 @@ let
     pname = "dashbeam-cli";
     inherit version src;
 
+    __structuredAttrs = true;
+
     cargoRoot = "engine";
     buildAndTestSubdir = "engine";
     cargoBuildFlags = [
