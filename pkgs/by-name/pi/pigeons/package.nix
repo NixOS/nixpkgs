@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pigeons";
-  version = "0.2.5";
+  version = "0.2.6";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "n0-computer";
     repo = "pigeons";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+BMW80hcf3a2PYHyP3OZ9TynMkd5688xS1b6wPZQS5Q=";
+    hash = "sha256-Groiitya3fQa9wyTlQZItAv3zoJzPxql91wtku5C0gA=";
   };
 
-  cargoHash = "sha256-nfyKaeR4qdksNjs6lkP+5oA+pswzFwONrXCMkzUYIK8=";
+  cargoHash = "sha256-FvqWeb6j8yfvI7QYU9mY7wr07uCIHQI2LyIk/ElB24w=";
 
   preCheck = ''
     export HOME="$NIX_BUILD_TOP"
