@@ -32,13 +32,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-maps";
-  version = "51.2";
+  version = "51.3";
 
   strictDeps = true;
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
-    hash = "sha256-gQOIgqBXcCutCZGrn6ouLw1iH777IvSQE3EEJf84/Vo=";
+    hash = "sha256-3FwgBCGYQpcuAbHcI7CGPIZd3LuV45bZMpSMVdb8cTY=";
   };
 
   doCheck = !stdenv.hostPlatform.isDarwin;
