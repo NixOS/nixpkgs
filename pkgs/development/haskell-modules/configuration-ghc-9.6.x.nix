@@ -77,7 +77,7 @@ in
   ghc-platform = null;
 
   # Become core packages in GHC >= 9.12
-  file-io = doDistribute self.file-io_0_2_0;
+  file-io = doDistribute self.file-io_0_2_1;
   haddock-api = doDistribute (doJailbreak self.haddock-api_2_29_1);
   haddock-library = doJailbreak (doDistribute self.haddock-library_1_11_0);
 

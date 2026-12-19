@@ -68,7 +68,6 @@ let
     ghc984
     ghc9103
     ghc9125
-    ghc9141
     ghc9142
   ];
 
@@ -287,6 +286,7 @@ let
         hscolour
         hugs
         icepeak
+        idris
         ihaskell
         jacinda
         jl
@@ -519,21 +519,18 @@ let
       Cabal_3_10_3_0 = lib.subtractLists [
         # time < 1.13 conflicts with time == 1.14.* || == 1.15.*
         compilerNames.ghc9125
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ] released;
       Cabal_3_12_1_0 = lib.subtractLists [
         # time < 1.15 conflicts with time == 1.15.*
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ] released;
       Cabal_3_14_2_0 = lib.subtractLists [
         # time < 1.15 conflicts with time == 1.15.*
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ] released;
       Cabal_3_16_1_0 = released;
-      Cabal_3_18_1_0 = released;
+      Cabal_3_18_2_0 = released;
       cabal2nix = released;
       cabal2nix-unstable = released;
       funcmp = released;
@@ -550,7 +547,6 @@ let
         compilerNames.ghc910
       ];
       haskell-debugger = [
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ];
       haskell-language-server = released;
@@ -558,7 +554,6 @@ let
       hlint = lib.subtractLists [
         # https://github.com/ndmitchell/hlint/issues/1672
         # https://github.com/ndmitchell/hlint/pull/1673
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ] released;
       hpack = released;
@@ -575,13 +570,11 @@ let
       ghc-source-gen = released;
       ghc-tags = lib.subtractLists [
         # https://github.com/arybczak/ghc-tags/pull/31
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ] released;
       hashable = released;
       primitive = released;
       scrod = [
-        compilerNames.ghc9141
         compilerNames.ghc9142
       ];
       semaphore-compat = [

@@ -32,6 +32,8 @@ default-package-overrides:
   - egison-pattern-src-th-mode < 0.2.2
   # 2026-09-19: needs to match futhark-0.27.1
   - futhark-manifest == 1.9.0.0
+  # 2026-12-19: matches ghc-lib-parser in Stackage
+  - ghc-lib == 9.12.*
   # 2025-09-13: hnix 0.17.0 doesn't support hnix-store-core >= 0.8
   # https://github.com/haskell-nix/hnix/pull/1112
   # Note: When removing this, also remove hnix-store-core from maintainers/scripts/haskell/update-stackage.sh
@@ -61,9 +63,7 @@ extra-packages:
   - Cabal == 3.16.*                     # version required for cabal-install and other packages
   - cabal-add < 0.2.1                   # 2026-09-05: required for HLS with GHC <= 9.8
   - cabal-install == 3.14.*             # 2026-07-26: required to match Cabal used when building HLS
-  - cabal-install == 3.16.*             # 2026-09-05: required to match Cabal used when building HLS
   - cabal-install-solver == 3.14.*      # 2026-07-26: required to build cabal-install 3.14
-  - cabal-install-solver == 3.16.*      # 2026-09-05: required to build cabal-install 3.16
   - Cabal-syntax == 3.6.*               # required for the GHC 9.0.2 package set
   - Cabal-syntax == 3.10.*
   - Cabal-syntax == 3.12.*
@@ -213,6 +213,8 @@ package-maintainers:
     - tlynx
   erictapen:
     - hakyll
+  galabovaa:
+    - highs-lp
   gridaphobe:
     - located-base
   iblech:
@@ -497,6 +499,7 @@ package-maintainers:
     - gnuplot
     - group-by-date
     - guarded-allocation
+    - highs-lp
     - iff
     - interpolation
     - jack
