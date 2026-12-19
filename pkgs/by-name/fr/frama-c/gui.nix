@@ -7,7 +7,14 @@
   yarnConfigHook,
   nodejs_24,
   electron,
+
+  # Original Frama-C, used for its version and src attributes.
   frama-c,
+
+  # Potentially wrapped Frama-C command used to generate
+  # the Typescript API code, and launched by the GUI.
+  frama-c-bin ? frama-c,
+
   makeWrapper,
   makeBinaryWrapper,
   makeDesktopItem,
@@ -23,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/ivette/yarn.lock";
-    hash = "sha256-fEwgsoJWQvzeDq3GTp0ngNu+oj1BogH1bwU5rMeRDjQ=";
+    hash = "sha256-U3WgbQvQcLyt8qK8JfMKHa+/1kwMampF4o/xOV3hrss=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -42,17 +49,20 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
   ];
 
+  patches = [
+    ./0001-hard-code-framacBin.patch
+  ];
+
   postPatch = ''
     substituteInPlace src/frama-c/server.ts \
-      --replace-fail "command = 'frama-c'" \
-      "command = '${lib.getExe frama-c}'"
+      --subst-var-by framacBin "${lib.getExe frama-c-bin}"
   '';
 
   buildPhase = ''
     runHook preBuild
 
     # From api.sh
-    ${lib.getExe frama-c} -server-tsc src
+    ${lib.getExe frama-c-bin} -server-tsc src
 
     # Run configure.js and sandboxer.js
     make pkg

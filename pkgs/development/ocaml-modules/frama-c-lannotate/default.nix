@@ -8,7 +8,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "frama-c-lannotate";
-  version = "0.2.6";
+  version = "0.2.7-beta";
 
   src = fetchFromGitLab {
     domain = "git.frama-c.com";
@@ -16,7 +16,7 @@ buildDunePackage (finalAttrs: {
     owner = "ltest";
     repo = "lannotate";
     rev = finalAttrs.version;
-    hash = "sha256-F08YrRtRdRZXNfGqdIc0ATOfWN8Kw0RXYY579da9Xuw=";
+    hash = "sha256-3DmFIgAH9uVJAZZeOm/SQH67CNtdpomXNWoEb6r05zg=";
   };
 
   propagatedBuildInputs = [

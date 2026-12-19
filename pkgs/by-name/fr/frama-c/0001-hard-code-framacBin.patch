@@ -1,0 +1,42 @@
+From 13f701ab4d9b2667d02462c911b80503e775d63e Mon Sep 17 00:00:00 2001
+From: Lucas Ransan <lucas@ransan.fr>
+Date: Wed, 25 Nov 2026 17:16:18 +0100
+Subject: [PATCH] hard code framacBin
+
+---
+ src/frama-c/server.ts | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+
+diff --git a/src/frama-c/server.ts b/src/frama-c/server.ts
+index 4a9d62d44b..e3cf59d04b 100644
+--- a/src/frama-c/server.ts
++++ b/src/frama-c/server.ts
+@@ -476,24 +476,10 @@ function rsplit(s: string, delim: string): string[] {
+ }
+ 
+ async function _launch(): Promise<void> {
+-
+-  // We assume that frama-c-gui is installed in './lib/frama-c/ivette',
+-  // and frama-c is in './bin'.
+-  // If that fails, we try 'frama-c' in the PATH.
+-  const framacGuiDir = Path.dirname(window.electron.argv[0]);
+-  const guiPathSuffix = Path.join("lib", "frama-c", "ivette");
+-  const framacDirPrefix = framacGuiDir.endsWith(guiPathSuffix) ?
+-    framacGuiDir.slice(0, -guiPathSuffix.length) : framacGuiDir;
+-  let framacBin = Path.resolve(framacDirPrefix, "bin/frama-c");
+-  if (!Fs.existsSync(framacBin)) {
+-    // frama-c binary not in expected directory, assuming it is in PATH)
+-    framacBin = 'frama-c';
+-  }
+-
+   let {
+     env,
+     working,
+-    command = framacBin,
++    command = '@framacBin@',
+     params,
+     sockdomain,
+     sockaddr,
+-- 
+2.56.0
+
