@@ -14,7 +14,7 @@
 }:
 
 let
-  version = "1506";
+  version = "1507";
   gradle = gradle_8;
   jdk = jdk_headless;
 
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "hyphanet";
     repo = "fred";
     tag = "build0${version}";
-    hash = "sha256-MmI/e/Sh4WeSSw2//xpmJtF5/oC9+eauXnTMLuojb2A=";
+    hash = "sha256-05yx3RDdjUIyX6fD0iX1i1XLCxBmkpn0Ilj/INOXhU0=";
   };
 
   nativeBuildInputs = [
