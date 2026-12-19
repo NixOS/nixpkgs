@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Set of network-related (mostly VPN-related) tools";
+    # Archived but just keeps being useful without any changes
+    # Lack of upstream maintenance to be considered when there is a problem
     homepage = "https://github.com/ambrop72/badvpn";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ raskin ];
