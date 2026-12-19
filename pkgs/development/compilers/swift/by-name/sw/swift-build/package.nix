@@ -106,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
     # are not true for the toolchain Nixpkgs.
     (replaceVars ./patches/0004-Help-Swift-Build-find-things-in-the-store.patch {
       store-dir = builtins.storeDir;
+      swift-plugin-server = lib.getExe' swift.swiftc "swift-plugin-server";
     })
     # Swift Build expects to find the testing macros in the toolchain path starting at `usr/lib/swift/host/testing`,
     # but the Nixpkgs toolchain installs them to `lib/swift/host/testing`.
@@ -122,24 +123,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  # FIXME: Make this a patch
-  postPatch = ''
-    # Allow Swift Build to find `SWBBuildServiceBundle` in `$out/libexec`.
-    substituteInPlace Sources/SwiftBuild/SWBBuildServiceConnection.swift \
-      --replace-fail 'Bundle(for: SWBBuildServiceConnection.self).bundleURL.deletingLastPathComponent()' 'URL(filePath: "@lib@/libexec")' \
-      --replace-fail 'Bundle.main.executableURL?.deletingLastPathComponent()' '.some(URL(filePath: "@lib@/libexec"))?' \
-      --replace-fail '@lib@' "''${!outputLib}"
-
-    # Use the path to `swift` to find the plugin server binary
-    substituteInPlace Sources/SWBCore/Settings/Settings.swift \
-      --replace-fail '\(toolchain.path.str)/usr/bin/swift-plugin-server' ${lib.getExe' swift.swiftc "swift-plugin-server"}
-  '';
-
   strictDeps = true;
 
   cmakeFlags = [
     # The CMake hook doesn’t set `${CMAKE_INSTALL_DATADIR}` to a store path, so it needs to be specified manually.
     (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "lib"}/share")
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "${placeholder "lib"}/libexec")
   ];
 
   preConfigure = ''
@@ -167,9 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-headerpad_max_install_names";
 
   postInstall = ''
-    mkdir -p "''${!outputLib}/libexec"
-    mv "''${!outputBin}/bin/SWBBuildServiceBundle" "''${!outputLib}/libexec/SWBBuildServiceBundle"
-
     # Install the swiftmodules.
     mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}"
     cp -v swift/*.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
