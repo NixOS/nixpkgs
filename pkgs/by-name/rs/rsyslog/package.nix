@@ -32,8 +32,6 @@
   curl,
   withGnutls ? true,
   gnutls,
-  withGcrypt ? true,
-  libgcrypt,
   withLognorm ? true,
   liblognorm,
   withMaxminddb ? true,
@@ -94,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withUuid libuuid
   ++ lib.optional withCurl curl
   ++ lib.optional withGnutls gnutls
-  ++ lib.optional withGcrypt libgcrypt
   ++ lib.optional withLognorm liblognorm
   ++ lib.optional withOpenssl openssl
   ++ lib.optional withRelp librelp
@@ -140,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature withUuid "uuid")
     (lib.enableFeature withCurl "elasticsearch")
     (lib.enableFeature withGnutls "gnutls")
-    (lib.enableFeature withGcrypt "libgcrypt")
+    (lib.enableFeature false "libgcrypt")
     (lib.enableFeature true "rsyslogrt")
     (lib.enableFeature true "rsyslogd")
     (lib.enableFeature true "mail")
@@ -155,6 +152,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature true "mmfields")
     (lib.enableFeature true "mmpstrucdata")
     (lib.enableFeature withOpenssl "mmrfc5424addhmac")
+    (lib.enableFeature withOpenssl "opensslcrypto")
+    (lib.enableFeature withOpenssl "openssl")
     (lib.enableFeature withRelp "relp")
     (lib.enableFeature withKsi "ksi-ls12")
     (lib.enableFeature withLogging "liblogging-stdlog")

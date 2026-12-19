@@ -14,7 +14,6 @@ rsyslog.override {
   withUuid = false;
   withCurl = false;
   withGnutls = false;
-  withGcrypt = false;
   withLognorm = false;
   withMaxminddb = false;
   withOpenssl = false;
