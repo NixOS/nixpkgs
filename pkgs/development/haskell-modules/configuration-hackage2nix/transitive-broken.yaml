@@ -15,6 +15,8 @@ dont-distribute-packages:
  - accelerate-typelits
  - access-token-provider
  - acme-circular-containers
+ - acme-not-a-joke-wai
+ - acme-not-a-joke-warp
  - acme-php
  - acme-safe
  - activehs
@@ -104,7 +106,6 @@ dont-distribute-packages:
  - ApplePush
  - approx-rand-test
  - arbor-monad-metric-datadog
- - arbtt
  - archive-tar-bytestring
  - archlinux-web
  - arduino-copilot
@@ -192,8 +193,10 @@ dont-distribute-packages:
  - baikai-claude
  - baikai-effectful
  - baikai-kit
+ - baikai-mcp
  - baikai-openai
  - baikai-trace-otel
+ - baikai-typesafe
  - balkon
  - ballast
  - bamboo
@@ -274,6 +277,7 @@ dont-distribute-packages:
  - bird
  - BirdPP
  - biscuit-servant
+ - biscuit-wai
  - bishbosh
  - bit-array
  - bitcoin-address
@@ -286,7 +290,6 @@ dont-distribute-packages:
  - bitly-cli
  - bitmaps
  - bittorrent
- - bizzlelude
  - bla
  - blakesum-demo
  - Blammo
@@ -309,8 +312,6 @@ dont-distribute-packages:
  - blunt
  - bno055-haskell
  - bogre-banana
- - bolty
- - bolty-streamly
  - bond
  - bond-haskell
  - bond-haskell-compiler
@@ -334,14 +335,9 @@ dont-distribute-packages:
  - bricks-syntax
  - brillo-examples
  - bronyradiogermany-streaming
- - brush-strokes
- - brush-stroking
  - btc-lsp
  - btree
  - buchhaltung
- - bugsnag
- - bugsnag-wai
- - bugsnag-yesod
  - buildbox-tools
  - buildwrapper
  - bulletproofs
@@ -454,15 +450,13 @@ dont-distribute-packages:
  - citation-resolve
  - citeproc-hs-pandoc-filter
  - clac
- - clafer
- - claferIG
- - claferwiki
  - clash
  - clash-lib-hedgehog
  - clash-protocols
  - clash-protocols-base
  - clash-vexriscv
  - classify-frog
+ - classy-boolean
  - classy-effects
  - classy-effects-th
  - classy-miso
@@ -677,6 +671,21 @@ dont-distribute-packages:
  - datadog-tracing
  - datafix
  - dataflow
+ - dataframe
+ - dataframe-arrow-bridge
+ - dataframe-csv
+ - dataframe-csv-th
+ - dataframe-expr-serializer
+ - dataframe-fastcsv
+ - dataframe-fusion
+ - dataframe-hasktorch
+ - dataframe-huggingface
+ - dataframe-lazy
+ - dataframe-learn
+ - dataframe-operations
+ - dataframe-parquet
+ - dataframe-parquet-th
+ - dataframe-persistent
  - datasets
  - date-conversions
  - dbjava
@@ -775,6 +784,7 @@ dont-distribute-packages:
  - dobutokO4
  - doc-review
  - DocTest
+ - document-build
  - dojang
  - DOM
  - domaindriven
@@ -824,6 +834,7 @@ dont-distribute-packages:
  - editable
  - EditTimeReport
  - effect-monad
+ - effectful-river
  - effective-aspects-mzv
  - eigen-hhlo
  - ekg-carbon
@@ -1004,6 +1015,7 @@ dont-distribute-packages:
  - follower
  - foo
  - Forestry
+ - forgejo
  - FormalGrammars
  - format
  - format-status
@@ -1032,6 +1044,7 @@ dont-distribute-packages:
  - freckle-otel
  - freckle-prelude
  - freckle-stats
+ - free-foil-nbe
  - free-game
  - free-theorems-seq-webui
  - freekick2
@@ -1069,10 +1082,20 @@ dont-distribute-packages:
  - fwgl-glfw
  - g2
  - g2q
+ - gachi-cli
+ - gachi-retrofit
  - gact
  - galois-fft
  - galois-field
  - gamma
+ - gargamelle-effect
+ - gargamelle-equational
+ - gargamelle-evidence
+ - gargamelle-fol
+ - gargamelle-persistence
+ - gargamelle-sandbox
+ - gargamelle-sheaf
+ - gargamelle-workflow
  - gbs-downloader
  - gbu
  - gdax
@@ -1290,6 +1313,13 @@ dont-distribute-packages:
  - halma-gui
  - halma-telegram-bot
  - hamusic
+ - hanalyze
+ - hanalyze-cli
+ - hanalyze-design
+ - hanalyze-frame
+ - hanalyze-models
+ - hanalyze-plot
+ - hanalyze-viz
  - hans-pcap
  - happlets-lib-gtk
  - HAppS-Data
@@ -1332,6 +1362,12 @@ dont-distribute-packages:
  - hashflare
  - hask-home
  - haskanoid
+ - haskavel-cli
+ - haskavel-core
+ - haskavel-driver-redis
+ - haskavel-inertia
+ - haskavel-oauth
+ - haskavel-test
  - haskdeep
  - haskeem
  - haskell-admin
@@ -1514,6 +1550,8 @@ dont-distribute-packages:
  - hgeometry-combinatorial
  - hgeometry-ipe
  - hgeometry-svg
+ - hgg-analyze-bridge
+ - hgg-dataframe
  - hgithub
  - hiccup
  - hie-core
@@ -1704,6 +1742,7 @@ dont-distribute-packages:
  - http-client-auth
  - http-client-rustls
  - http-enumerator
+ - http-env-gen
  - http-response-decoder
  - http-tower-hs
  - http-trace
@@ -1778,6 +1817,7 @@ dont-distribute-packages:
  - iException
  - ige-mac-integration
  - igrf
+ - ihaskell-dataframe
  - ihaskell-inline-r
  - ihaskell-rlangqq
  - ihaskell-symtegration
@@ -1954,13 +1994,24 @@ dont-distribute-packages:
  - keid-geometry
  - keid-resource-gltf
  - keid-sound-openal
+ - keid-ui-layout-basic
  - keiro
  - keiro-core
  - keiro-dsl
  - keiro-migrations
  - keiro-ops
+ - keiro-ops-http
  - keiro-pgmq
  - keiro-test-support
+ - kenshou-check
+ - kenshou-cli
+ - kenshou-core
+ - kenshou-diagnose
+ - kenshou-evidence
+ - kenshou-measure
+ - kenshou-remote
+ - kenshou-synthetic
+ - kenshou-telemetry
  - kerry
  - kevin
  - key-vault
@@ -1978,6 +2029,7 @@ dont-distribute-packages:
  - kioku-migrations
  - kiroku-store-migrations
  - kit
+ - kitchen-sink
  - kmeans-par
  - kmeans-vector
  - knit-haskell
@@ -2019,6 +2071,7 @@ dont-distribute-packages:
  - lambdiff
  - landlock
  - lang
+ - langchain-hs-openai
  - language-ats
  - language-avro
  - language-boogie
@@ -2078,7 +2131,6 @@ dont-distribute-packages:
  - libmolude
  - libnotify
  - libraft
- - librarian
  - libxml-enumerator
  - lifted-base-tf
  - lightning-haskell
@@ -2214,6 +2266,7 @@ dont-distribute-packages:
  - math-programming-tests
  - mathblog
  - mathlink
+ - matrix-accelerate
  - matsuri
  - matterhorn
  - mattermost-api-qc
@@ -2301,6 +2354,7 @@ dont-distribute-packages:
  - mongrel2-handler
  - monky
  - Monocle
+ - monoidal-functors
  - monomer
  - monomer-flatpak-example
  - monomer-hagrid
@@ -2331,6 +2385,8 @@ dont-distribute-packages:
  - msgpack-testsuite
  - msi-kb-backlit
  - MSQueue
+ - mssmt
+ - mssmt-lmdb
  - mstate
  - mtgoxapi
  - mu-avro
@@ -2396,6 +2452,17 @@ dont-distribute-packages:
  - nakadi-client
  - named-servant-client
  - named-servant-server
+ - nano-ui
+ - nano-ui-diagrams
+ - nano-ui-emit
+ - nano-ui-form
+ - nano-ui-markdown
+ - nano-ui-rgfw
+ - nano-ui-sdl
+ - nano-ui-sdl-web
+ - nano-ui-shader
+ - nano-ui-svg
+ - nano-ui-ttf
  - nanq
  - NaperianNetCDF
  - national-australia-bank
@@ -2531,12 +2598,12 @@ dont-distribute-packages:
  - orgstat
  - osdkeys
  - osm-download
+ - otel-effectful
  - otp-authenticator
  - overeasy
  - overload
  - pa-json
  - package-o-tron
- - packstream-bolt
  - padKONTROL
  - PageIO
  - Paillier
@@ -2618,6 +2685,7 @@ dont-distribute-packages:
  - pgmq-config
  - pgmq-effectful
  - pgmq-hasql
+ - pgmq-inspect
  - pgmq-migration
  - phizzle
  - phladiprelio-general-shared
@@ -2693,6 +2761,7 @@ dont-distribute-packages:
  - polysemy-uncontrolled
  - polysemy-video
  - polysemy-vinyl
+ - polytropos-rel8
  - polytypeable-utils
  - pomodoro
  - pontarius-mediaserver
@@ -2727,6 +2796,7 @@ dont-distribute-packages:
  - ppad-base58
  - ppad-bip32
  - ppad-bip39
+ - ppad-bolt2
  - ppad-bolt3
  - ppad-bolt4
  - ppad-bolt5
@@ -2758,6 +2828,7 @@ dont-distribute-packages:
  - producer
  - product
  - prof2dot
+ - profunctor-optics
  - progressbar
  - project-m36
  - prolog-graph
@@ -2964,6 +3035,7 @@ dont-distribute-packages:
  - rfc-psql
  - rfc-redis
  - rfc-servant
+ - rhinebar
  - rhythm-game-tutorial
  - rib
  - ribosome
@@ -2977,6 +3049,7 @@ dont-distribute-packages:
  - riot
  - ripple
  - ripple-federation
+ - river-rhine
  - rivet
  - RJson
  - rlwe-challenges
@@ -3174,18 +3247,19 @@ dont-distribute-packages:
  - shibuya-kafka-adapter
  - shibuya-metrics
  - shibuya-pgmq-adapter
+ - shibuya-redis-adapter
  - shikumi
- - shikumi-cache
  - shikumi-cache-postgres
  - shikumi-cache-redis
  - shikumi-compile
  - shikumi-eval
  - shikumi-okf
- - shikumi-optimize
- - shikumi-trace
  - shine-varying
+ - shomei-client
  - shomei-migrations
  - shomei-postgres
+ - shomei-server
+ - shomei-webauthn
  - short-vec
  - short-vec-lens
  - ShortestPathProblems
@@ -3203,6 +3277,7 @@ dont-distribute-packages:
  - Shpadoinkle-template
  - Shpadoinkle-widgets
  - shpider
+ - shroom-baikai
  - shuffle
  - si-clock
  - sibe
@@ -3727,6 +3802,7 @@ dont-distribute-packages:
  - wai-middleware-consul
  - wai-middleware-rollbar
  - wai-middleware-route
+ - wai-otel-effectful
  - wai-route
  - wai-routing
  - wai-session-tokyocabinet
@@ -3919,4 +3995,3 @@ dont-distribute-packages:
  - zoom-cache-sndfile
  - zoovisitor
  - zuramaru
- - zwirn

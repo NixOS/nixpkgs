@@ -53035,6 +53035,7 @@ self: {
       ];
       description = "ACME http-01 and tls-alpn-01 challenges and live certificates for wai/warp";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -53113,6 +53114,7 @@ self: {
       ];
       description = "automatic HTTPS for warp: obtains, stores, renews and serves ACME certificates";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -84333,7 +84335,6 @@ self: {
       ];
       description = "Automatic Rule-Based Time Tracker";
       license = lib.licenses.gpl2Only;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.rvl ];
     }
   ) { };
@@ -100293,6 +100294,7 @@ self: {
       ];
       description = "Model Context Protocol client for Baikai";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -100532,6 +100534,7 @@ self: {
       ];
       description = "TypeSafe judgment provider for Baikai";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -112110,6 +112113,7 @@ self: {
       ];
       description = "WAI middleware for the Biscuit security token";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -114355,7 +114359,6 @@ self: {
       ];
       description = "A lousy Prelude replacement by a lousy dude";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -118201,7 +118204,6 @@ self: {
       ];
       description = "Haskell driver for Neo4j (BOLT protocol 4.4-5.4)";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -118258,7 +118260,6 @@ self: {
       ];
       description = "Streamly streaming interface for bolty Neo4j driver";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -122655,7 +122656,6 @@ self: {
       doHaddock = false;
       description = "Toolkit for Bézier curves and brush stroking";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -122719,7 +122719,6 @@ self: {
       ];
       description = "Brush strokes document model and renderer";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -123888,7 +123887,6 @@ self: {
       ];
       description = "Bugsnag error reporter for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -124072,7 +124070,6 @@ self: {
       ];
       description = "WAI integration for Bugsnag error reporting for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -124104,7 +124101,6 @@ self: {
       ];
       description = "Yesod integration for Bugsnag error reporting for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -148183,7 +148179,6 @@ self: {
       ];
       description = "Compiles Clafer models to other formats: Alloy, JavaScript, JSON, HTML, Dot";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "clafer";
     }
   ) { };
@@ -148250,7 +148245,6 @@ self: {
       ];
       description = "claferIG is an interactive tool that generates instances of Clafer models";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "claferIG";
     }
   ) { };
@@ -148290,7 +148284,6 @@ self: {
       ];
       description = "A wiki-based IDE for literate modeling with Clafer";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149896,6 +149889,7 @@ self: {
       ];
       description = "Classy optics for types that are like Bool";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190482,6 +190476,7 @@ self: {
       ];
       description = "A fast, safe, and intuitive DataFrame library";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190543,6 +190538,7 @@ self: {
       ];
       description = "Arrow C Data Interface bridge and plan IR for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190635,6 +190631,7 @@ self: {
       ];
       description = "CSV reader and writer for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190660,6 +190657,7 @@ self: {
       ];
       description = "CSV-file-based Template Haskell splices for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190687,6 +190685,7 @@ self: {
       ];
       description = "Serialize and deserialize dataframe expressions and pipelines";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190741,6 +190740,7 @@ self: {
       ];
       description = "SIMD-accelerated CSV reader for the dataframe library";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190807,6 +190807,7 @@ self: {
           ];
           description = "Apache DataFusion backend for the dataframe typed API";
           license = lib.meta.getLicenseFromSpdxId "MIT";
+          hydraPlatforms = lib.platforms.none;
         }
       )
       {
@@ -190839,6 +190840,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Converts between dataframes and hasktorch tensors";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190881,6 +190883,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Read Parquet datasets from HuggingFace into dataframes";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -190972,6 +190975,7 @@ self: {
       ];
       description = "Lazy query engine for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -191025,6 +191029,7 @@ self: {
       doHaddock = false;
       description = "Interpretable, expression-returning machine learning for DataFrames";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -191062,6 +191067,7 @@ self: {
       ];
       description = "Column operations, expression DSL, and statistics for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -191187,6 +191193,7 @@ self: {
       ];
       description = "Parquet reader and writer for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "dataframe-parquet-10gb-stress";
     }
   ) { };
@@ -191223,6 +191230,7 @@ self: {
       ];
       description = "Parquet-file-based Template Haskell splices for the dataframe ecosystem";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -191329,6 +191337,7 @@ self: {
       ];
       description = "Persistent database integration for the dataframe library";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -212004,6 +212013,7 @@ self: {
       ];
       description = "Build documents with Haskell";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "document-build";
     }
   ) { };
@@ -221710,6 +221720,7 @@ self: {
       ];
       description = "Effectful interface to the river window management protocol";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -254512,6 +254523,7 @@ self: {
       ];
       description = "forgejo query library and cli";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "forgejo-tool";
     }
   ) { };
@@ -258210,6 +258222,7 @@ self: {
       ];
       description = "Generic normalisation by evaluation via free-foil";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -264623,6 +264636,7 @@ self: {
       ];
       description = "Unified command-line interface for the gachi ecosystem engine";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "gachi";
     }
   ) { };
@@ -264775,6 +264789,7 @@ self: {
       ];
       description = "Codebase retrofitting engine and repository inspector for Gachi";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265517,6 +265532,7 @@ self: {
       ];
       description = "Penelope polycategorical effect orchestration with Polytropos routers";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265548,6 +265564,7 @@ self: {
       ];
       description = "Equational logic institution and presheaf DPO rewriting for Gargamelle";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265590,6 +265607,7 @@ self: {
       ];
       description = "Evidence preservation and structural tree-diff AST tracking";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265626,6 +265644,7 @@ self: {
       ];
       description = "First-order logic institution and streaming Z3 SMT pipe for Gargamelle";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265740,6 +265759,7 @@ self: {
       ];
       description = "Beam SQLite database persistence for evidence and run tracking";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265777,6 +265797,7 @@ self: {
       ];
       description = "Bubblewrap namespace sandboxing and resource limit enforcement";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265822,6 +265843,7 @@ self: {
       ];
       description = "Cellular sheaves and Store comonad diffusion for fault localization";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265906,6 +265928,7 @@ self: {
       ];
       description = "Synthesis workflow, Crem state machine, and end-to-end integration";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -275231,6 +275254,7 @@ self: {
       ];
       description = "The GHC API, decoupled from GHC versions";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312598,6 +312622,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A general-purpose statistical analysis, optimization and visualization toolkit";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312686,6 +312711,7 @@ self: {
       ];
       description = "hanalyze command-line interface for the hanalyze toolkit";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hanalyze";
     }
   ) { };
@@ -312763,6 +312789,7 @@ self: {
       ];
       description = "Design-of-experiments layer of hanalyze (DoE / MSA)";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312814,6 +312841,7 @@ self: {
       ];
       description = "Data I/O layer of hanalyze: loaders, cleaning, tidy wrangling";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312859,6 +312887,7 @@ self: {
       ];
       description = "Model layer of hanalyze: regression, ML, survival, causal";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312970,6 +312999,7 @@ self: {
       ];
       description = "Static-plot integration for hanalyze (toPlot / Plottable)";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -313021,6 +313051,7 @@ self: {
       ];
       description = "Vega-Lite visualization and HTML report layer of hanalyze";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -318555,6 +318586,7 @@ self: {
       ];
       description = "CLI command registry, project delegation, and binary for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskavel";
     }
   ) { };
@@ -318736,6 +318768,7 @@ self: {
       ];
       description = "Core runtime, typed extensions, and capabilities for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -318806,6 +318839,7 @@ self: {
       ];
       description = "Optional Redis and Valkey 8 driver for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -318868,6 +318902,7 @@ self: {
       ];
       description = "Reusable Inertia v3 Servant and WAI server adapter for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -318958,6 +318993,7 @@ self: {
       ];
       description = "Optional PKCE OAuth2 and OIDC social login integration for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -319031,6 +319067,7 @@ self: {
       ];
       description = "Testing harness, controllable fakes, and fixture helpers for Haskavel";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -345849,6 +345886,7 @@ self: {
       ];
       description = "Bridge from hanalyze (Hanalyze.Model.HBM.ModelGraph) to hgg DAG rendering";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -345964,6 +346002,7 @@ self: {
       ];
       description = "Hackage dataframe binding for hgg (PlotData instance for DataFrame)";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -361423,6 +361462,7 @@ self: {
       description = "A minimal git hooks manager";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
       mainProgram = "hooky";
+      maintainers = [ lib.maintainers.brandonchinn178 ];
     }
   ) { };
 
@@ -384549,6 +384589,7 @@ self: {
       testToolDepends = [ sydtest-discover ];
       description = "Generators and tests for http-env";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -398529,6 +398570,7 @@ self: {
         text
       ];
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ihaskell-dataframe-exe";
     }
   ) { };
@@ -427328,6 +427370,7 @@ self: {
       ];
       description = "Layout-based in-game UI for Keid engine";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428143,6 +428186,7 @@ self: {
       testToolDepends = [ keiro-ops ];
       description = "Bounded HTTP transport for the Keiro operational command tree";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "keiro-ops-http";
     }
   ) { };
@@ -428430,6 +428474,7 @@ self: {
       ];
       description = "Correctness and fault-injection toolkit for Kenshou scenarios";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "kenshou-check-fixture-worker";
     }
   ) { };
@@ -428518,6 +428563,7 @@ self: {
       ];
       description = "Operator command library for the Kenshou verification harness";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428605,6 +428651,7 @@ self: {
       ];
       description = "Scenario kernel and protocol for the Kenshou verification harness";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428677,6 +428724,7 @@ self: {
       ];
       description = "Leak and stall diagnostics for Kenshou scenarios";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428750,6 +428798,7 @@ self: {
       ];
       description = "Historic verification records and durable object storage";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428819,6 +428868,7 @@ self: {
       ];
       description = "Measurement and comparison toolkit for Kenshou scenarios";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428888,6 +428938,7 @@ self: {
       ];
       description = "Leased verification cell client and storage protocol";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -428943,6 +428994,7 @@ self: {
       ];
       description = "Synthetic reference suite and the standalone kenshou executable";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "kenshou";
     }
   ) { };
@@ -429041,6 +429093,7 @@ self: {
       ];
       description = "Telemetry arms and overhead analysis for Kenshou scenarios";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -431902,6 +431955,7 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Static-site generator, dev server and API gateway";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -437471,6 +437525,7 @@ self: {
       ];
       description = "OpenAI provider and embeddings for langchain-hs";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -449304,7 +449359,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Move/rename according a set of rules";
       license = lib.meta.getLicenseFromSpdxId "ISC";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "librarian";
     }
   ) { };
@@ -472802,6 +472856,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "An accelerate library that adds dependently typed matrices";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -492755,6 +492810,7 @@ self: {
       doHaddock = false;
       description = "Monoidal Functors Library";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "co-log";
     }
   ) { };
@@ -498654,6 +498710,7 @@ self: {
       ];
       description = "A high-performance in-memory Merkle-Sum Sparse Merkle Tree";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -498705,6 +498762,7 @@ self: {
       ];
       description = "An LMDB-backed Merkle-Sum Sparse Merkle Tree";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506507,6 +506565,7 @@ self: {
       ];
       description = "Immediate-mode GUI toolkit for Haskell";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "nano-ui-profile";
     }
   ) { };
@@ -506558,6 +506617,7 @@ self: {
       ];
       description = "Charts and diagrams-lib drawings for nano-ui";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506583,6 +506643,7 @@ self: {
       ];
       description = "Statically typed messages and reducers for nano-ui";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506619,6 +506680,7 @@ self: {
       ];
       description = "Validated forms for nano-ui, built on ditto";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506665,6 +506727,7 @@ self: {
       ];
       description = "Markdown rendering for nano-ui, parsed incrementally";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506723,6 +506786,7 @@ self: {
       ];
       description = "RGFW and OpenGL window backend for nano-ui";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506844,6 +506908,7 @@ self: {
           ];
           description = "SDL3 window backend for nano-ui";
           license = lib.meta.getLicenseFromSpdxId "MIT";
+          hydraPlatforms = lib.platforms.none;
         }
       )
       {
@@ -506907,6 +506972,7 @@ self: {
           ];
           description = "Browser backend for nano-ui with SDL_ttf text and WebGL2";
           license = "MIT AND OFL-1.1";
+          hydraPlatforms = lib.platforms.none;
           mainProgram = "nano-ui-sdl-web-demo";
         }
       )
@@ -506952,6 +507018,7 @@ self: {
       ];
       description = "Typed fragment shader EDSL and multi-target compiler for nano-ui";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -506988,6 +507055,7 @@ self: {
       ];
       description = "SVG export for nano-ui frames and DrawOp arrays";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -507025,6 +507093,7 @@ self: {
           ];
           description = "Shared SDL3_ttf shaping, glyph atlas, and font cache for nano-ui";
           license = "MIT AND OFL-1.1";
+          hydraPlatforms = lib.platforms.none;
         }
       )
       {
@@ -536018,6 +536087,7 @@ self: {
       testToolDepends = [ hspec-effectful-discover ];
       description = "OpenTelemetry implementation for the Effectful ecosystem";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -537487,7 +537557,6 @@ self: {
       ];
       description = "PackStream v1 binary serialization format";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -555362,6 +555431,7 @@ self: {
       ];
       description = "Embeddable HTTP and WebSocket inspection surface for PGMQ queues";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "pgmq-inspect";
     }
   ) { };
@@ -570410,6 +570480,7 @@ self: {
       ];
       description = "rel8 Rel8able table schemas and queries over polytropos open rows";
       license = "(EUPL-1.2 OR Apache-2.0)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -577018,6 +577089,7 @@ self: {
       ];
       description = "Peer protocol per BOLT #2";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -584536,6 +584608,7 @@ self: {
       ];
       description = "A compact optics library compatible with the typeclasses in profunctors";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "doctest";
     }
   ) { };
@@ -621004,6 +621077,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "A native status bar for river-rhine";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "rhinebar";
     }
   ) { };
@@ -623200,6 +623274,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Tiling window manager for the river Wayland compositor, built with rhine";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "river-rhine";
     }
   ) { };
@@ -658212,6 +658287,7 @@ self: {
       ];
       description = "Redis Streams adapter for Shibuya";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -659416,6 +659492,7 @@ self: {
       ];
       description = "Haskell client for the standalone Shōmei auth service";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -659956,6 +660033,7 @@ self: {
       ];
       description = "Standalone Shōmei authentication service";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -660017,6 +660095,7 @@ self: {
       ];
       description = "WebAuthn (passkey) registration/authentication ceremony interpreter";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -660815,6 +660894,7 @@ self: {
       ];
       description = "The baikai transport adapter for shroom";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "shroom-conference-claude";
     }
   ) { };
@@ -778310,6 +778390,7 @@ self: {
       ];
       description = "OpenTelemetry-instrumented WAI middleware for the Effectful ecosystem";
       license = lib.meta.getLicenseFromSpdxId "EUPL-1.2";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
