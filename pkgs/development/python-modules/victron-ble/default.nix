@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "victron-ble";
-  version = "0.9.3";
+  version = "0.9.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "keshavdv";
     repo = "victron-ble";
     tag = "v${version}";
-    hash = "sha256-ALdNM6U9bEX/KHcQu+7vM8Z42dEdxYtuxQRZMf10DyI=";
+    hash = "sha256-qDdnOsNiJ4qAghKSq9osYb6e/u6AiqsPuMR5KdVuQJk=";
   };
 
   build-system = [ setuptools ];
