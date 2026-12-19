@@ -288,7 +288,7 @@ in
               upper="${cfg.rebootWindow.upper}"
 
               if [[ "''${lower}" < "''${upper}" ]]; then
-                if [[ "''${current_time}" > "''${lower}" ]] && \
+                if [[ ! "''${current_time}" < "''${lower}" ]] && \
                    [[ "''${current_time}" < "''${upper}" ]]; then
                   do_reboot="true"
                 else
@@ -296,9 +296,9 @@ in
                 fi
               else
                 # lower > upper, so we are crossing midnight (e.g. lower=23h, upper=6h)
-                # we want to reboot if cur > 23h or cur < 6h
+                # we want to reboot if cur >= 23h or cur < 6h
                 if [[ "''${current_time}" < "''${upper}" ]] || \
-                   [[ "''${current_time}" > "''${lower}" ]]; then
+                   [[ ! "''${current_time}" < "''${lower}" ]]; then
                   do_reboot="true"
                 else
                   do_reboot="false"
