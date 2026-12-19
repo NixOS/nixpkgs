@@ -6,7 +6,7 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "nmap-parse";
-  version = "0-unstable-2022-09-26";
+  version = "0.4.0";
   pyproject = false;
 
   src = fetchFromGitHub {
