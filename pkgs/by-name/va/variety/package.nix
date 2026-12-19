@@ -21,14 +21,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "variety";
-  version = "0.9.2";
+  version = "0.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "varietywalls";
     repo = "variety";
     tag = finalAttrs.version;
-    hash = "sha256-RIbGBlsaI87F+FSfoww8OxXSqA9G6sEkjHwZc6rUBu4=";
+    hash = "sha256-X3/9lzJ8bdT5lEk0wNw82xio9C6WX6LgtquXS4bqQUg=";
   };
 
   nativeBuildInputs = [
