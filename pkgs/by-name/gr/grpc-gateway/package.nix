@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "grpc-gateway";
-  version = "2.34.0";
+  version = "2.35.0";
 
   src = fetchFromGitHub {
     owner = "grpc-ecosystem";
     repo = "grpc-gateway";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-ell+E75F5KC5OAwuP/tjdeyIouLLAGmcXqeWsJG/HC0=";
+    sha256 = "sha256-4xxMNAv15zMD5cQrXeEyM4rsn3cJA0MeOA4VCwMMW2U=";
   };
 
-  vendorHash = "sha256-0EiubUU7p0HsHWnTLITzpBVB8D1JQSwCe3LmXp52/4A=";
+  vendorHash = "sha256-ZClNPKyvDzNFugBD8P8AhScJOQT/GnB7p6u+Gs/EE+k=";
 
   ldflags = [
     "-X=main.version=${finalAttrs.version}"
