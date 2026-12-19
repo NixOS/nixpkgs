@@ -72,7 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
-  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
+  # External linking makes go run use the cross compiler
+  env.GOFLAGS = lib.optionalString (
+    stdenv.hostPlatform.isStatic && stdenv.buildPlatform.canExecute stdenv.hostPlatform
+  ) "-ldflags=-linkmode=external";
 
   depsBuildBuild = [ go ];
   nativeBuildInputs = [
@@ -142,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
       firecracker-static = pkgsStatic.firecracker;
       static = pkgsStatic.aws-lc;
       cross = pkgsCross.aarch64-multiplatform.aws-lc;
+      cross-static = pkgsCross.aarch64-multiplatform.pkgsStatic.aws-lc;
     };
     updateScript = nix-update-script { };
   };
