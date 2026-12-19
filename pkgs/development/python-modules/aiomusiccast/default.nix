@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "aiomusiccast";
-  version = "0.15.0";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vigonotion";
     repo = "aiomusiccast";
     tag = version;
-    hash = "sha256-oFA8i/cdDqOQ9Fq0VWd8eiOg8F1+MNxWanNqoao5+pM=";
+    hash = "sha256-ex6aYtw0+hribuAymS+GDBrwgeSH6UuH2K3Ll9WnG2s=";
   };
 
   postPatch = ''
