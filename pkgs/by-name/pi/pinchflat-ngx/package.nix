@@ -7,6 +7,7 @@
   fixup-yarn-lock,
   lib,
   nix-update-script,
+  nixosTests,
   nodejs,
   sqlite,
   tailwindcss_4,
@@ -72,7 +73,10 @@ beamPackages.mixRelease rec {
     }
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests.nixos = nixosTests.pinchflat;
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Enhanced, self-hosted YouTube media manager built on Pinchflat with Material 3 AMOLED UI, PostgreSQL support, OIDC SSO, and disk staging";
