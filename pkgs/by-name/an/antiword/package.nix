@@ -6,16 +6,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "antiword";
-  version = "0.37-unstable-2026-06-03";
+  version = "0.38.2";
 
   src = fetchFromGitHub {
     owner = "grobian";
     repo = "antiword";
-    rev = "82515aad16ceedc1061ae3777acb99c90d3d3e08";
-    hash = "sha256-f3XklzP8ANgPI6JrHWUJpgKD4ZyQ5C8vQ/q0oHc63h4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RR8CVn+sgA4iHNVb3E4WGXfa1Z+zsfbPdYRUnrGQ9Hs=";
   };
-
-  patches = [ ./10_fix_buffer_overflow_wordole_c_CVE-2014-8123.patch ];
 
   makeFlags = [
     "PREFIX=$(out)"
