@@ -8282,7 +8282,6 @@ with pkgs;
   foks-server = foks.server;
 
   inherit (callPackages ../applications/radio/rtl-sdr { })
-    rtl-sdr-librtlsdr
     rtl-sdr-osmocom
     rtl-sdr-blog
     ;
