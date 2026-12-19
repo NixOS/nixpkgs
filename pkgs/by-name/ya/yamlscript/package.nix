@@ -6,11 +6,11 @@
 
 buildGraalvmNativeImage (finalAttrs: {
   pname = "yamlscript";
-  version = "0.3.8";
+  version = "0.3.9";
 
   src = fetchurl {
     url = "https://github.com/yaml/yamlscript/releases/download/${finalAttrs.version}/yamlscript.cli-${finalAttrs.version}-standalone.jar";
-    hash = "sha256-og29c1r+BeCm1xmlbvVj+ikX6aYJuvRVBjng7r88l3Y=";
+    hash = "sha256-HMspA2472ymDVnv9mWN+GnvApixC5LkDcsMbc8mUMjM=";
   };
 
   extraNativeImageBuildArgs = [
