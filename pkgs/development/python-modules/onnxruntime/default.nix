@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildPythonPackage,
+  python,
   onnxruntime,
   autoPatchelfHook,
 
@@ -86,6 +87,21 @@ buildPythonPackage {
     packaging
   ];
 
+  # setup.py bdist_wheel omits libonnxruntime_providers_migraphx.so unless
+  # --use_migraphx is passed (which also renames the wheel to
+  # onnxruntime-migraphx). Link the paired provider library from the C++
+  # onnxruntime output (already in buildInputs) into onnxruntime/capi so both
+  # ORT's provider loader and consumers such as immich-ml find it without
+  # rebuilding the C++ package.
+  postFixup = lib.optionalString onnxruntime.passthru.rocmSupport ''
+    provider_lib="${onnxruntime}/lib/libonnxruntime_providers_migraphx.so"
+    target="$out/${python.sitePackages}/onnxruntime/capi/libonnxruntime_providers_migraphx.so"
+    test -f "$provider_lib"
+    if [ ! -e "$target" ]; then
+      ln -s "$provider_lib" "$target"
+    fi
+  '';
+
   # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
   # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
   #
@@ -96,6 +112,24 @@ buildPythonPackage {
       [
         "onnxruntime"
       ];
+
+  postInstallCheck =
+    lib.optionalString
+      (
+        onnxruntime.passthru.rocmSupport && !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
+      )
+      ''
+        PYTHONPATH="$out/${python.sitePackages}''${PYTHONPATH:+:$PYTHONPATH}" ${python.interpreter} -c '
+        import ctypes
+        from pathlib import Path
+        import onnxruntime as ort
+
+        assert "MIGraphXExecutionProvider" in ort.get_available_providers()
+        provider_lib = Path(ort.__file__).parent / "capi" / "libonnxruntime_providers_migraphx.so"
+        assert provider_lib.exists(), f"missing {provider_lib}"
+        ctypes.CDLL(str(provider_lib))
+        '
+      '';
 
   # src is onnxruntime.dist: the top-level onnxruntime package is updated instead
   passthru.updateScript = null;
