@@ -38,6 +38,9 @@ buildPythonPackage rec {
     numpy
   ];
 
+  # XNNPACK segfaults in the build sandbox on aarch64-linux, because it lacks /sys/devices/system/cpu for cpuinfo.
+  doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+
   nativeCheckInputs = [
     pytestCheckHook
   ];
@@ -47,12 +50,8 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    broken =
-      # elftools.common.exceptions.ELFError: Magic number does not match
-      stdenv.hostPlatform.isDarwin
-      ||
-        # segfaults when calling into libtensorflowlite
-        stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+    # elftools.common.exceptions.ELFError: Magic number does not match
+    broken = stdenv.hostPlatform.isDarwin;
     description = "Alternative Python library for openWakeWord";
     homepage = "https://github.com/rhasspy/pyopen-wakeword";
     changelog = "https://github.com/rhasspy/pyopen-wakeword/blob/${src.tag}/CHANGELOG.md";
