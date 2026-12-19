@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   patches = [
-    (fetchpatch {
+    (fetchurl {
       # Note: fetchurl seems to be unhappy with openwrt git
       # server's URLs containing semicolons. Using the github mirror instead.
       url = "https://raw.githubusercontent.com/openwrt/openwrt/eefed841b05c3cd4c65a78b50ce0934d879e6acf/package/network/services/hostapd/patches/300-noscan.patch";
@@ -56,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
       name = "CVE-2025-24912-2.patch";
       url = "https://w1.fi/cgit/hostap/patch/?id=339a334551ca911187cc870f4f97ef08e11db109";
       hash = "sha256-8NtSLj5ASnNZ9A2MdiSYoa1Fv+t/vmTX1JinfA/bI9Y=";
+    })
+
+    # Hostap security advisory 2026-5: https://w1.fi/security/2026-5/
+    (fetchpatch {
+      name = "hostap-2026-5.patch";
+      url = "https://git.w1.fi/cgit/hostap/patch/?id=aa02cfa569477f67f3915c8b9a83d1a7ca93693d";
+      hash = "sha256-Ui7lc0YVBhrC9WO+V85f1e7iFPiVtaIviDqcaKX8ZUM=";
     })
   ];
 
