@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "svelte-language-server";
-  version = "0.18.8";
+  version = "0.19.1";
 
   src = fetchFromGitHub {
     owner = "sveltejs";
     repo = "language-tools";
     tag = "svelte-language-server@${finalAttrs.version}";
-    hash = "sha256-acqwp1WZ//ydZnA8tIn3e0upLsd8pkiGM2bKREUobsI=";
+    hash = "sha256-fVeRmIRGShYiMtbu+L0N7EpQrG4NQa6Fw+ywnBu4kkI=";
   };
 
   pnpmWorkspaces = [ "svelte-language-server..." ];
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
+    hash = "sha256-rBStJAWczdnVZ3MllJUQpg+ZxZpGo6gb9r/8l37dEcU=";
   };
 
   nativeBuildInputs = [
@@ -56,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     rm -rf node_modules packages/*/node_modules
-    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline --force --ignore-scripts
+
+    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline \
+      --force --ignore-scripts --config.public-hoist-pattern=svelte
+
     mkdir -p $out/lib/node_modules/svelte-language-server/
     mkdir -p $out/bin
 
@@ -67,6 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
       --set NODE_PATH "$out/lib/node_modules/svelte-language-server/packages/language-server/node_modules/"
 
     runHook postInstall
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    node -e "require('$out/lib/node_modules/svelte-language-server/packages/language-server')"
+
+    runHook postInstallCheck
   '';
 
   passthru.updateScript = nix-update-script {
