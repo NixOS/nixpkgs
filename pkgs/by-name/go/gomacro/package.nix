@@ -4,18 +4,18 @@
   fetchFromGitHub,
 }:
 
-buildGoModule {
+buildGoModule (finalAttrs: {
   pname = "gomacro";
-  version = "2.7-unstable-2024-01-07";
+  version = "2.7-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "cosmos72";
     repo = "gomacro";
-    rev = "bf232d031933810d4a5382e17ce6c4b042a24304";
-    hash = "sha256-16u3eByFmnY12M2CEhSJKLIT0KP9nbvTv+BnqWwNTcg=";
+    rev = "866f68373d781a0b66d8e231e54a28efa7908e74";
+    hash = "sha256-iL3+bQdgmyCCLJxSQgzkR4pMCakiggNHy8k1k+N2YgM=";
   };
 
-  vendorHash = "sha256-ok71QlBHGasGVt+CGwGqhgmx5JLkQcdlU/KX+W1A5Ws=";
+  vendorHash = "sha256-vCW5DedZVSVt/rzTTQ0O5esH5pKLYrjnC2DAMcaEOtA=";
 
   subPackages = [ "." ];
 
@@ -25,6 +25,5 @@ buildGoModule {
     homepage = "https://github.com/cosmos72/gomacro";
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ shofius ];
-    broken = true;
   };
-}
+})
