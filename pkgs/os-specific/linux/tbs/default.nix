@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kernel,
   kmod,
+  kmodigest,
   patchutils,
   perlPackages,
 }:
@@ -67,12 +68,18 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     patchutils
     kmod
+    kmodigest
     perlPackages.ProcProcessTable
   ]
   ++ kernel.moduleBuildDependencies;
 
   postInstall = ''
-    find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
+    # media_build installs the modules itself, bypassing kbuild's signing rule.
+    find "$out/lib/modules/${kernel.modDirVersion}" -type f -name '*.ko' -print0 |
+      while IFS= read -r -d "" module; do
+        kmodigest "$module"
+        xz "$module"
+      done
   '';
 
   meta = {
