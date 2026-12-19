@@ -19,7 +19,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "coolercontrold";
-  version = "5.1.2";
+  version = "5.2.0";
 
   __structuredAttrs = true;
 
@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "coolercontrol";
     repo = "coolercontrol";
     tag = finalAttrs.version;
-    hash = "sha256-Av0By/DxdBh0n0Og9fho3X8yizpSu2Joe39iM2GyxPg=";
+    hash = "sha256-EZR/1u58oERjbht8wSRgV31cK83ocWDixV2EC/5r/9s=";
   };
 
   postPatch = ''
@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ hwdata ];
 
-  cargoHash = "sha256-2RJ1ZDQJ+j0sUhGaqEisiA3H3wEiz9l4CEYxzO6ktLg=";
+  cargoHash = "sha256-f1gqyrpHkl26XUm8A0+rawggbGc0CtXEwg9XkJpftDs=";
 
   postInstall = ''
     install -Dm444 systemd/coolercontrold.service -t $out/lib/systemd/system
