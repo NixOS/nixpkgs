@@ -18,7 +18,7 @@
   ufmt,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "libcst";
   version = "1.10.0";
   pyproject = true;
@@ -26,12 +26,12 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "Instagram";
     repo = "LibCST";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-g88/bZ6B1KlbKh8BskUKVSzrOM6d+j8GVk/8oxIEuAk=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit
+    inherit (finalAttrs)
       pname
       version
       src
@@ -91,7 +91,7 @@ buildPythonPackage rec {
   meta = {
     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
     homepage = "https://github.com/Instagram/LibCST";
-    changelog = "https://github.com/Instagram/LibCST/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/Instagram/LibCST/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = with lib.licenses; [
       mit
       asl20
@@ -99,4 +99,4 @@ buildPythonPackage rec {
     ];
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})
