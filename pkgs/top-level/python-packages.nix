@@ -12601,7 +12601,11 @@ self: super: with self; {
   numbagg = callPackage ../development/python-modules/numbagg { };
 
   numcodecs = callPackage ../development/python-modules/numcodecs {
-    inherit (pkgs) zstd;
+    inherit (pkgs)
+      c-blosc
+      lz4
+      zstd
+      ;
   };
 
   numdifftools = callPackage ../development/python-modules/numdifftools { };
