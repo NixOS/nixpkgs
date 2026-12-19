@@ -10,16 +10,16 @@
 
 buildGoModule rec {
   pname = "postfix_exporter";
-  version = "0.20.4";
+  version = "0.21.3";
 
   src = fetchFromGitHub {
     owner = "Hsn723";
     repo = "postfix_exporter";
     tag = "v${version}";
-    sha256 = "sha256-LCjTw5nL8xP6ODwVJxj4Zg99CiFvqbzjb931fmhtk0M=";
+    sha256 = "sha256-lolE4JZYAHjsM4nR/4cX6aXzujT5w464/ndFE2jZejc=";
   };
 
-  vendorHash = "sha256-6lqUygsV1pPGKN9SOZIouPVSZWuSOlPhqFbm16HfzGk=";
+  vendorHash = "sha256-05YLnIZTk8m58Yp0bsv6a6KTtuFrfJix9k8OTCtoN/Y=";
 
   ldflags = [
     "-s"
