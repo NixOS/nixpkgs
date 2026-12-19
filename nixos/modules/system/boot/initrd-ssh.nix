@@ -230,7 +230,7 @@ in
         Please set 'boot.initrd.systemd.users.root.shell' instead of 'boot.initrd.network.ssh.shell'
       '';
 
-      boot.initrd.secrets = listToAttrs (
+      boot.initrd.credentials.creds = listToAttrs (
         map (path: nameValuePair (initrdKeyPath path) path) cfg.hostKeys
       );
 
