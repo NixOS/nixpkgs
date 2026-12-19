@@ -9,7 +9,11 @@
 }:
 let
   pname = "geogebra";
-  version = "6-0-794-0";
+  version = "6-0-804-0";
+  # The Linux builds of Classic 6 stopped at 6-0-804-0 (October 2023), while the
+  # macOS builds are still updated weekly, so the two platforms cannot share a
+  # version any more.
+  darwinVersion = "6-0-938-0";
 
   srcIcon = geogebra.srcIcon;
   desktopItem = geogebra.desktopItem;
@@ -41,9 +45,9 @@ let
     src = fetchurl {
       urls = [
         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-        "https://web.archive.org/web/20230824011801/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+        "https://web.archive.org/web/20250608095243/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
       ];
-      hash = "sha256-sNCq1Xcx/Y5r+SIRiqQYcG9dVsfIC2Ef5KJf+tgfxC8=";
+      hash = "sha256-EU5Tf62TIuGujr34qnNORzs8Zqnx2YxaHsX6Vdbqm9c=";
     };
 
     dontConfigure = true;
@@ -73,14 +77,15 @@ let
   };
 
   darwinPkg = stdenv.mkDerivation {
-    inherit pname version;
+    inherit pname;
+    version = darwinVersion;
 
     src = fetchurl {
       urls = [
-        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-        "https://web.archive.org/web/20230824012900/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${darwinVersion}.zip"
+        "https://web.archive.org/web/20261207234414/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${darwinVersion}.zip"
       ];
-      hash = "sha256-CrSoKAjXiejfJHyv8wIpcRr2d8u/50HnatiDm1CdnGQ=";
+      hash = "sha256-zm1ycwP3XrU9iYvRTsO1W7QvAgooGMUdkxSLHdeD3hk=";
     };
 
     dontUnpack = true;
