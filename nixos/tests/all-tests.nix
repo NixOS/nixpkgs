@@ -1625,6 +1625,7 @@ in
   rasdaemon = runTest ./rasdaemon.nix;
   rathole = runTest ./rathole.nix;
   rauc = runTest ./rauc.nix;
+  rayfish = runTest ./rayfish.nix;
   reaction = import ./reaction {
     inherit lib runTest;
   };
