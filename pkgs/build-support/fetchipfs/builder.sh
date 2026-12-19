@@ -24,6 +24,26 @@ finish() {
     exit 0
 }
 
+# Download $2 to $1. Resume a failed download for as long as it grows; an
+# HTTP error (22, from --fail) does not go away by resuming.
+download() {
+    local target=$1 url=$2 size=0 newSize
+    while true; do
+        # keep this inside an if statement, since on failure it doesn't abort the script
+        if $curl -C - "$url" --output "$target"; then
+            return 0
+        elif [ $? -eq 22 ]; then
+            return 1
+        fi
+        newSize=0
+        if [ -e "$target" ]; then newSize=$(wc -c < "$target"); fi
+        if [ "$newSize" -le "$size" ]; then
+            return 1
+        fi
+        size=$newSize
+    done
+}
+
 ipfs_add() {
     if curl --retry 0 --head --silent "localhost:5001" > /dev/null; then
         echo "[0m[01;36m=IPFS=[0m add $ipfs"
@@ -43,40 +63,29 @@ mkdir download
 cd download
 
 if curl --retry 0 --head --silent "localhost:5001" > /dev/null; then
-    curlexit=18;
     echo "[0m[01;36m=IPFS=[0m get $ipfs"
-    # if we get error code 18, resume partial download
-    while [ $curlexit -eq 18 ]; do
-        # keep this inside an if statement, since on failure it doesn't abort the script
-        if $curl -C - "http://localhost:5001/api/v0/tar/cat?arg=$ipfs" --output "$ipfs.tar"; then
-            unpackFile "$ipfs.tar"
-            rm "$ipfs.tar"
-            set +o noglob
-            mv $(echo *) "$out"
-            finish
-        else
-            curlexit=$?;
-        fi
-    done
+    if download "$ipfs.tar" "http://localhost:5001/api/v0/tar/cat?arg=$ipfs"; then
+        unpackFile "$ipfs.tar"
+        rm "$ipfs.tar"
+        set +o noglob
+        mv $(echo *) "$out"
+        finish
+    fi
 fi
 
 if test -n "$url"; then
-    curlexit=18;
     echo "Downloading $url"
-    while [ $curlexit -eq 18 ]; do
-        # keep this inside an if statement, since on failure it doesn't abort the script
-        if $curl "$url" -O; then
-            set +o noglob
-            tmpfile=$(echo *)
-            unpackFile $tmpfile
-            rm $tmpfile
-            ipfs_add
-            mv $(echo *) "$out"
-            finish
-        else
-            curlexit=$?;
-        fi
-    done
+    # The name curl -O would pick, which unpackFile goes by.
+    tmpfile=${url%%[?#]*}
+    tmpfile=${tmpfile##*/}
+    if download "$tmpfile" "$url"; then
+        set +o noglob
+        unpackFile "$tmpfile"
+        rm "$tmpfile"
+        ipfs_add
+        mv $(echo *) "$out"
+        finish
+    fi
 fi
 
 echo "[01;31merror:[0m cannot download $ipfs from ipfs or the given url"
