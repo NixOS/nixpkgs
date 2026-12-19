@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.0.1",
-  "buildNumber": "263.7307.348",
+  "version": "2026.3.1",
+  "buildNumber": "263.8311.213",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.tar.gz",
-      "hash": "sha256-7AZreOCb5lRES8FsD+poYHWSqmFszurSPvjsF6CTL10="
+      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.tar.gz",
+      "hash": "sha256-XnH5KLhgYZZWn6lDiNzMXouKwLYbU0RzuM4X73deXbE="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.tar.gz",
-      "hash": "sha256-Ah+setY7CUSph7rV465Ni5oII4nAdNrr5/vQ8/QEhg4="
+      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.tar.gz",
+      "hash": "sha256-ORb0v8m1SRQh+IPsW/ZFGxyo2n71Y6i4Ev+3CmtmdhU="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.dmg",
-      "hash": "sha256-6y3VcSOI2udGAtPFcltMuNfxAYfQEPw+EPS4RCVdMWw="
+      "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg",
+      "hash": "sha256-lDQ+vRfjAQmbPT6PZwXrLkgtqVVikFUZTFCdEhd6gXo="
     }
   }
 }
