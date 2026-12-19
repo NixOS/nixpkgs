@@ -221,6 +221,11 @@ stdenv.mkDerivation (finalAttrs: {
     }'")
   '';
 
+  postInstall = ''
+    install -Dm644 ../doc/gdl.desktop -t $out/share/applications
+    install -Dm644 ../resource/gdl.png -t $out/share/pixmaps
+  '';
+
   passthru = {
     hdf4 = hdf4-custom;
     hdf5 = hdf5-custom;
