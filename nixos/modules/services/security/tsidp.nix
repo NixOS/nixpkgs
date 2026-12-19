@@ -21,6 +21,8 @@ let
     bool
     enum
     nullOr
+    listOf
+    strMatching
     ;
 
   stateDir = "/var/lib/tsidp";
@@ -93,6 +95,24 @@ in
         default = true;
         description = ''
           Enable OAuth token exchange using RFC 8693.
+        '';
+      };
+
+      advertiseTags = mkOption {
+        type = nullOr (listOf (strMatching "tag:[A-Za-z][A-Za-z0-9-]*"));
+        default = null;
+        example = [ "tag:tsidp" ];
+        description = ''
+          Tags to advertise. Required when using OAuth client secrets.
+        '';
+      };
+
+      loginServer = mkOption {
+        type = nullOr (strMatching "https?://.+");
+        default = null;
+        example = "https://headscale.example.com";
+        description = ''
+          Base URL of a non-Tailscale control server (e.g. Headscale). Must be an http(s) URL.
         '';
       };
 
@@ -172,6 +192,8 @@ in
                 use-local-tailscaled = cfg.settings.useLocalTailscaled;
                 funnel = cfg.settings.enableFunnel;
                 enable-sts = cfg.settings.enableSts;
+                advertise-tags = lib.mapNullable (lib.concatStringsSep ",") cfg.settings.advertiseTags;
+                login-server = cfg.settings.loginServer;
                 log = cfg.settings.logLevel;
                 debug-all-requests = cfg.settings.debugAllRequests;
                 debug-tsnet = cfg.settings.debugTsnet;
