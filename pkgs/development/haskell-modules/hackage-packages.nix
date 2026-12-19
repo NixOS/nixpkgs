@@ -622775,8 +622775,6 @@ self: {
       ];
       description = "RISC-V";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
