@@ -60,14 +60,14 @@ let
 in
 buildPythonPackage rec {
   pname = "gftools";
-  version = "0.10.10";
+  version = "0.10.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "gftools";
     tag = "v${version}";
-    hash = "sha256-7hNjer0bfc/g1AI052EWpM73XwT4cP9TrYa+rcU8Q6M=";
+    hash = "sha256-U04YhhphXypfilOHTgyv4XMUHxE+P/ocaHm+gH6JBnw=";
   };
 
   postPatch = ''
