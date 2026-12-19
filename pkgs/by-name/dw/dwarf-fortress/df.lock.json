@@ -1,28 +1,28 @@
 {
   "game": {
     "latest": {
-      "linux": "53.17",
+      "linux": "53.18",
       "darwin": "0.47.05"
     },
     "versions": {
-      "53.17": {
+      "53.18": {
         "df": {
-          "version": "53.17",
+          "version": "53.18",
           "urls": {
             "linux": {
-              "url": "https://www.bay12games.com/dwarves/df_53_17_linux.tar.bz2",
-              "outputHash": "sha256-htvyAwgF+JHos+m00N5AWrwcR3s0PSlZ7l8gW3m2nKM="
+              "url": "https://www.bay12games.com/dwarves/df_53_18_linux.tar.bz2",
+              "outputHash": "sha256-MM3EkvgkhucY7xPY4vxRonLLafwYB/Ys+N89jxug4zw="
             }
           }
         },
         "hack": {
-          "version": "53.17-r1",
+          "version": "53.18-r1",
           "git": {
             "url": "https://github.com/DFHack/dfhack.git",
-            "revision": "53.17-r1",
-            "outputHash": "sha256-DwRo0hwHLZBNc8XyXpODF/8YoONi+arPwejIWtEHbPk="
+            "revision": "53.18-r1",
+            "outputHash": "sha256-0xr8fi8LnlYfoFm3NeOs+Qq5d6J8og19OnhSxoJvpaY="
           },
-          "xmlRev": "611369f12c5f214e0f8114900398ba74e8a2dd2f"
+          "xmlRev": "ba7ae3577478a7adbf82a466dc32f5fe9195e5c3"
         }
       },
       "52.05": {
