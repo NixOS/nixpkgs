@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openmesh";
-  version = "11.0.0";
+  version = "12.0.0";
 
   src = fetchFromGitLab {
     domain = "gitlab.vci.rwth-aachen.de:9000";
@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "OpenMesh";
     rev = "OpenMesh-${lib.versions.majorMinor finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-1FmAieCaskKaaAWjgEXr/CWpFxrhB2Rca1sXpxLrQHw=";
+    hash = "sha256-UyXNJpu2mF8E5AqLIcmWGoFD/Isg0KkypohU3MmAlJc=";
   };
 
   nativeBuildInputs = [ cmake ];
