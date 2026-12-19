@@ -7,6 +7,7 @@
   nix-update-script,
   pkgsBuildBuild,
   runCommand,
+  janetPackages,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -47,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
     $out/bin/janet -e '(+ 1 2 3)'
   '';
 
+  setupHook = ./setup-hook.sh;
+
   passthru = {
+    inherit (janetPackages) withPackages;
     tests.run =
       runCommand "janet-test-run"
         {
