@@ -11,11 +11,11 @@
   version ?
     # This is a workaround for update-source-version to be able to update this
     let
-      _version = "0-unstable-2026-08-14";
+      _version = "0-unstable-2026-11-06";
     in
     _version,
-  rev ? "e8a8e0932a5e42a99e5896aa58e3b8290f4e5b8c",
-  hash ? "sha256-qvQ13Ws2tb4i2Hdu34kBHivYPAn8w06zjLdQgK4BIJg=",
+  rev ? "4df39f484f1f49f5c7f6264adc88d27811cb7b00",
+  hash ? "sha256-nNCLvBf3YU1axEWxRYLR2pcpzB/O1VZKcC0yTK4eHRs=",
 }:
 
 stdenv.mkDerivation {
