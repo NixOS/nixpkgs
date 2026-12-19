@@ -11,7 +11,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xf86-input-void";
-  version = "1.4.2";
+  version = "1.4.3";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "driver";
     repo = "xf86-input-void";
     tag = "xf86-input-void-${finalAttrs.version}";
-    hash = "sha256-R2c+FUBJQ9GfMcZ9NKSgT0lfOkqiCKrA+lFVu8l6e10=";
+    hash = "sha256-B80GyJ3TYiN32RIWvf0gHmgihhU26Ulb9RJPMzdaMuA=";
   };
 
   strictDeps = true;
