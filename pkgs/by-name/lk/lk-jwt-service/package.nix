@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lk-jwt-service";
-  version = "0.10.1";
+  version = "0.11.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "element-hq";
     repo = "lk-jwt-service";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ne5NyRX5Vl66mxem9gaaAEYL+zZdbr6MGvB/8solfJk=";
+    hash = "sha256-04GjiGizpO/cbENwsl6y/JYgliSSWFYQVWNehJoLlHA=";
   };
 
-  cargoHash = "sha256-PzixNYycRNz1+3ET7KCyIlYXmVJaJDx/ihWqLAapa0A=";
+  cargoHash = "sha256-huSgbN7CsCZwWw8IuBZXkFR9Tc5Uesguunlrzfn5f1M=";
 
   buildInputs = [
     aws-lc
@@ -36,6 +36,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   checkInputs = [
     cacert
+  ];
+
+  checkFlags = [
+    # these error out if they can't find /etc/resolv.conf
+    "--skip=helper::tests::test_exchange_openid_userinfo_success"
+    "--skip=helper::tests::test_federation_client_resolves_explicit_port"
+    "--skip=helper::tests::test_federation_client_resolves_ip_literals"
   ];
 
   passthru.tests = nixosTests.lk-jwt-service;
