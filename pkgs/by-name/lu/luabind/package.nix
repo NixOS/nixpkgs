@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  lua,
+  lua5_1,
   boost,
   cmake,
 }:
@@ -18,14 +18,17 @@ stdenv.mkDerivation {
     hash = "sha256-JcOsoQHRvdzF2rsZBW6egOwIy7+7C4wy0LiYmbV590Q";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ boost ];
 
-  propagatedBuildInputs = [ lua ];
+  propagatedBuildInputs = [ lua5_1 ];
 
   passthru = {
-    inherit lua;
+    inherit lua5_1;
   };
 
   # CMake 2.8.3 is deprecated and is no longer supported by CMake > 4
