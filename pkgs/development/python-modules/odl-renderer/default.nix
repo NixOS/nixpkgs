@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "odl-renderer";
-  version = "0.5.14";
+  version = "0.5.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OpenDisplay";
     repo = "odl-renderer";
     tag = "odl-renderer-v${finalAttrs.version}";
-    hash = "sha256-Jr3d9yznoLMDpxIowb5cojcpLJrgZL35IJV6e4+1kLM=";
+    hash = "sha256-Rs5F3l/3DynniTBj+/1BCrC/2BlzgCHM2cLIJJFeHjs=";
   };
 
   build-system = [
