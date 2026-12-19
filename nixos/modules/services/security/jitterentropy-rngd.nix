@@ -61,12 +61,7 @@ in
           # use service from package with our configured args
           "${cfg.package}/bin/jitterentropy-rngd ${args}"
         ];
-        LimitMEMLOCK = [
-          # clear old setting from built-in service file
-          ""
-          # use service from package with our configured limit
-          "${cfg.memlockLimit}"
-        ];
+        LimitMEMLOCK = cfg.memlockLimit;
       };
     };
 
