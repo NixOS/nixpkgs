@@ -36,7 +36,7 @@ let
 
   path = lib.makeBinPath [
     ghostscript_headless
-    (imagemagickBig.override { ghostscript = ghostscript_headless; })
+    imagemagickBig
     jbig2enc
     optipng
     pngquant
