@@ -17,13 +17,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kilo";
-  version = "7.8.40";
+  version = "7.10.0";
 
   src = fetchFromGitHub {
     owner = "Kilo-Org";
     repo = "kilocode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qEnWdW77ZzZy/2O2R/bFQNKAuSN6j73zC7/Buq2PmqE=";
+    hash = "sha256-J9gdlLVWV4N35dSW6mrNK03JZREF+CHfrOg8yj/TQBg=";
   };
 
   node_modules = stdenvNoCC.mkDerivation {
@@ -75,9 +75,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     outputHash =
       {
-        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
-        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
-        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
+        x86_64-linux = "sha256-8VO8xBLrR+vx1152DFjXY9zVOM1EH+O6AE7xngoyW0I=";
+        aarch64-linux = "sha256-cbUqWf07eULVjNpQQHvTh8yImH0Em8ipvirFVLa1GlA=";
+        aarch64-darwin = "sha256-9yX8Ozx45EFENgOEdR9bxEsVd/ClS86pHyvSqahNdfg=";
       }
       .${stdenvNoCC.hostPlatform.system}
         or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
