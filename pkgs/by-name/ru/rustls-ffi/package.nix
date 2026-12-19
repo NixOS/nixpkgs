@@ -10,7 +10,6 @@
   cacert,
   libiconv,
   curl,
-  apacheHttpd,
   testers,
 }:
 
