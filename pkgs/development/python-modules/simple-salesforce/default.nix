@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "simple-salesforce";
-  version = "1.12.10";
+  version = "1.12.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "simple-salesforce";
     repo = "simple-salesforce";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6Aj4ha1OtYEr7CxXWvSjYDU88tNZE6Fz5oRYyVpWVPI=";
+    hash = "sha256-UMLwy+gGVJOPN7DPqSb3wM+tIa9SlVWwuHkIoDIL1pQ=";
   };
 
   nativeBuildInputs = [ setuptools ];
