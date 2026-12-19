@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "clusterctl";
-  version = "1.14.4";
+  version = "1.15.1";
 
   src = fetchFromGitHub {
     owner = "kubernetes-sigs";
     repo = "cluster-api";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-aZmOWem2J8Txwr++IazF+/b8eh3En8TFW77hXQk5oao=";
+    hash = "sha256-VqOepdfpyg1dwhD80lJ4n/ayEoHB1R8OTL6C7WvY+bo=";
   };
 
-  vendorHash = "sha256-vyoFA/ag8FvirVfS7hwZeKxV/BJXTjJwWxvQvMW8zZE=";
+  vendorHash = "sha256-uDJpX0REI24/Zkp+26oXm2NhljCfl8n/kfTTauekmwA=";
 
   subPackages = [ "cmd/clusterctl" ];
 
