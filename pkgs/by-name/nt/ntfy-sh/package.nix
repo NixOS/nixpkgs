@@ -88,6 +88,7 @@ buildGoModule (
     passthru = {
       updateScript = ./update.sh;
       tests.ntfy-sh = nixosTests.ntfy-sh;
+      tests.ntfy-sh-postgres = nixosTests.ntfy-sh-postgres;
     };
 
     meta = {
