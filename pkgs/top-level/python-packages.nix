@@ -17629,6 +17629,8 @@ self: super: with self; {
 
   python-sbom = callPackage ../development/python-modules/python-sbom { inherit (pkgs) cmake; };
 
+  python-sbom-backend = callPackage ../development/python-modules/python-sbom-backend { };
+
   python-secp256k1-cardano = callPackage ../development/python-modules/python-secp256k1-cardano { };
 
   python-slugify = callPackage ../development/python-modules/python-slugify { };
