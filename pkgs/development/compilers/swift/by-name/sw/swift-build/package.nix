@@ -40,8 +40,16 @@ let
     enableSourceKitLSP = false;
   };
 
+  # Swift Build sets CODESIGN_ALLOCATE, overriding sigtool's default path.
+  # FIXME: Split codesign_allocate out of cctools for other platforms.
+  codesignAllocate =
+    if stdenv.hostPlatform.isDarwin then
+      lib.getExe' cctools "codesign_allocate"
+    else
+      "codesign_allocate";
+
   # FIXME: Drop once `darwin.sigtool` has a new release.
-  sigtool = darwin.sigtool.overrideAttrs (old: {
+  sigtool = darwin.sigtool.overrideAttrs {
     version = "0.2.2-unstable-2026-10-14";
     src = fetchFromGitHub {
       owner = "nix-community";
@@ -49,15 +57,11 @@ let
       rev = "de5de43c5f8bd97bce4de4a8cfc1b3708074a2b2";
       hash = "sha256-VWe+SPQqDPtrAIZf1k6w5Eg4+ofAxlhr/qYCDxvpfOA=";
     };
-    patches = [ ./0001-Add-cstdint-header-for-GCC-16.patch ];
-    # FIXME: `codesign_allocate` should probably be split into its own package for portability purposes.
-    postPatch =
-      (old.postPatch or "")
-      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-        substituteInPlace commands.cpp \
-          --replace-fail 'codesign_allocate = "codesign_allocate";' 'codesign_allocate = "${cctools}/bin/codesign_allocate";'
-      '';
-  });
+    patches = [
+      ./0001-Add-cstdint-header-for-GCC-16.patch
+      (replaceVars ./0002-use-store-path-for-codesign-allocate.patch { inherit codesignAllocate; })
+    ];
+  };
 in
 
 # Swift Build is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
@@ -85,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (llvmPackages) llvm;
       inherit (xcbuild) xcrun;
       inherit bashNonInteractive;
+      inherit codesignAllocate;
       inherit coreutils;
       inherit diffutils;
       inherit gnumake;
