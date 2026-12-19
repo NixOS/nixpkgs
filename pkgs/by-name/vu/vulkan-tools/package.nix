@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  callPackage,
   fetchFromGitHub,
   fetchpatch2,
   cmake,
@@ -33,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
+  outputs = [
+    "out"
+    "mock"
+  ];
+
   patches = [
     # https://github.com/KhronosGroup/Vulkan-Tools/pull/1304
     ./wayland-scanner-find-program.patch
@@ -44,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-azckbOtDXVtyNaGss49WKT1QaZUeIerVVjKMGTYdyzY=";
     })
   ];
+
+  postPatch = ''
+    substituteInPlace icd/VkICD_mock_icd.json.in \
+      --replace-fail @JSON_LIBRARY_PATH@ $mock/lib/libVkICD_mock_icd${stdenv.hostPlatform.extensions.sharedLibrary}
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -71,6 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
     moltenvk.dev
   ];
 
+  # Keep the mock driver out of profiles, where the Vulkan loader would find it.
+  postInstall = ''
+    moveToOutput lib/libVkICD_mock_icd${stdenv.hostPlatform.extensions.sharedLibrary} $mock
+    moveToOutput share/vulkan/icd.d $mock
+  '';
+
   # The tools dlopen these libraries, so they are not on the runpath by default.
   postFixup = lib.optionalString stdenv.hostPlatform.isElf ''
     patchelf $out/bin/vulkaninfo --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
@@ -85,8 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   cmakeFlags = [
-    # Don't build the mock ICD as it may get used instead of other drivers, if installed
-    "-DBUILD_ICD=OFF"
+    "-DINSTALL_ICD=ON"
     # Hide dev warnings that are useless for packaging
     "-Wno-dev"
   ]
@@ -97,6 +113,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Don’t build the cube demo because it requires `ibtool`, which is not available in nixpkgs.
     "-DBUILD_CUBE=OFF"
   ];
+
+  passthru.tests.mock-driver = callPackage ./test-mock-driver.nix {
+    vulkan-tools = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "Khronos official Vulkan Tools and Utilities";
