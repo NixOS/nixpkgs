@@ -6,13 +6,13 @@
 
 buildNpmPackage rec {
   pname = "sonos-card";
-  version = "10.15.1";
+  version = "10.19.0";
 
   src = fetchFromGitHub {
     owner = "punxaphil";
     repo = "custom-sonos-card";
     tag = "v${version}";
-    hash = "sha256-RMm5GiEWqQDGHfWP2Y5GXvgNT70FOKlzzjaCs35/Eb8=";
+    hash = "sha256-mVxX1IY3A/GtHQ4/JGu6moeViCoMOl51pROTbpBxffU=";
   };
 
   postPatch = ''
