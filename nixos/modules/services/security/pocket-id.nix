@@ -150,23 +150,19 @@ in
     assertions =
       (map
         (
-          # Converted to assert 2026-01-08
+          # Added 2026-01-08, converted to assert 2026-12-19
           setting: {
             assertion = !(cfg.settings ? "${setting}");
             message = ''
               `services.pocket-id.settings.${setting}` is deprecated.
-              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
+              See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
             '';
           })
         [
-          "PUBLIC_APP_URL"
-          "PUBLIC_UI_CONFIG_DISABLED"
-          "CADDY_DISABLED"
-          "CADDY_PORT"
-          "BACKEND_PORT"
-          "POSTGRES_CONNECTION_STRING"
-          "SQLITE_DB_PATH"
-          "INTERNAL_BACKEND_URL"
+          "DB_PROVIDER"
+          "KEYS_PATH"
+          "KEYS_STORAGE"
+          "LDAP_ATTRIBUTE_ADMIN_GROUP"
         ]
       )
       ++ (map
@@ -201,36 +197,19 @@ in
           "LDAP_BIND_PASSWORD"
         ]
       )
-      ++ (
-        concatMap
-          (
-            # Added 2026-01-08
-            setting:
-            optional (cfg.settings ? "${setting}") ''
-              `services.pocket-id.settings.${setting}` is deprecated.
-              See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
-            ''
-          )
-          [
-            "DB_PROVIDER"
-            "KEYS_PATH"
-            "KEYS_STORAGE"
-            "LDAP_ATTRIBUTE_ADMIN_GROUP"
-          ]
-        ++ (concatMap
-          (
-            # Added 2026-12-17
-            setting:
-            optional (cfg.settings ? "${setting}") ''
-              `services.pocket-id.settings.${setting}` is deprecated.
-              See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
-            ''
-          )
-          [
-            "ACCENT_COLOR"
-            "EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED"
-          ]
+      ++ (concatMap
+        (
+          # Added 2026-12-17
+          setting:
+          optional (cfg.settings ? "${setting}") ''
+            `services.pocket-id.settings.${setting}` is deprecated.
+            See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
+          ''
         )
+        [
+          "ACCENT_COLOR"
+          "EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED"
+        ]
       );
 
     systemd.tmpfiles.rules = [
