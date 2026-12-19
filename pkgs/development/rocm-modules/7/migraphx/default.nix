@@ -2,6 +2,7 @@
   lib,
   stdenv,
   callPackage,
+  runCommand,
   fetchFromGitHub,
   rocmUpdateScript,
   pkg-config,
@@ -32,6 +33,7 @@
   docutils,
   ghostscript,
   python3Packages,
+  opencv4,
   writableTmpDirAsHomeHook,
   buildDocs ? false,
   buildTests ? false,
@@ -161,6 +163,28 @@ stdenv.mkDerivation (finalAttrs: {
     # which has values >127
     substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
       --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
+
+    # Namespace TensorFlow .proto filenames and package so libmigraphx_tf.so does
+    # not collide with libopencv_dnn.so (duplicate tensor_shape.proto, etc.) or
+    # libtensorflow_framework.so (duplicate tensorflow.TensorShapeProto) in the
+    # shared libprotobuf DescriptorPool::GeneratedDatabase().
+    # https://github.com/ROCm/AMDMIGraphX/issues/5089
+    for proto in src/tf/*.proto; do
+      base=$(basename "$proto")
+      mv "$proto" "src/tf/migraphx_tf_$base"
+    done
+    sed -i -E 's/^([[:space:]]+)([a-z_]+\.proto)$/\1migraphx_tf_\2/' src/tf/CMakeLists.txt
+    grep -Fq "migraphx_tf_tensor_shape.proto" src/tf/CMakeLists.txt
+    for proto in src/tf/migraphx_tf_*.proto; do
+      substituteInPlace "$proto" \
+        --replace-fail "package tensorflow;" "package tensorflow_for_migraphx;"
+      sed -i -E 's|^import "([^"]+\.proto)";|import "migraphx_tf_\1";|' "$proto"
+    done
+    substituteInPlace src/tf/include/migraphx/tf/tf_parser.hpp \
+      --replace-fail "#include <graph.pb.h>" "#include <migraphx_tf_graph.pb.h>" \
+      --replace-fail "// namespace tf = tf_for_migraphx;" "namespace tensorflow = tensorflow_for_migraphx;"
+    substituteInPlace src/tf/tf_parser.cpp \
+      --replace-fail "#include <graph.pb.h>" "#include <migraphx_tf_graph.pb.h>"
   ''
   + lib.optionalString (!buildDocs) ''
     substituteInPlace CMakeLists.txt \
@@ -196,6 +220,14 @@ stdenv.mkDerivation (finalAttrs: {
       migraphx = finalAttrs.finalPackage;
     };
   };
+  passthru.tests.opencv-dnn-coexistence = runCommand "migraphx-opencv-dnn-coexistence" { } ''
+    ${python3Packages.python.interpreter} -c '
+    import ctypes
+    ctypes.CDLL("${opencv4}/lib/libopencv_dnn.so", mode=ctypes.RTLD_GLOBAL)
+    ctypes.CDLL("${finalAttrs.finalPackage}/lib/libmigraphx_c.so.3")
+    '
+    touch "$out"
+  '';
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
 
   meta = {
