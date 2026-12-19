@@ -810,11 +810,6 @@ in
       services.initrd-switch-root =
         if config.system.nixos-init.enable then
           {
-            path = [
-              cfg.package
-              cfg.package.util-linux
-              config.system.nixos-init.package
-            ];
             serviceConfig = {
               ExecStart = [
                 ""
