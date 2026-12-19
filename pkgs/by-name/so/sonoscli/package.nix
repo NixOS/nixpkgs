@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "sonoscli";
-  version = "0.3.6";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "steipete";
     repo = "sonoscli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bs4I2oniIiXX4tAOKp5wszqNmxhylSVAx7PJW8CI2us=";
+    hash = "sha256-Ipg3/M1ELthR1Y0bs08gpW6v7rD6l49+fyCpVWvvr/I=";
   };
 
   vendorHash = "sha256-3Ei1hS9iW134frWdbvHN1rNsN3i1NiX1aydomdxeQUo=";
