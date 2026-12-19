@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
   src = fetchFromGitHub {
     owner = "navidrome";
     repo = "navidrome";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-yJtIVKwZ9aqxjwWmSCtMQbbNggYgzHoS0xHY12PsR1M=";
+    rev = "9f47a1c";
+    hash = "sha256-rY9lm3u4WUUxR3LgC6qvgCozoRt3fM9bGEjuXzKmRsQ=";
   };
 
   strictDeps = true;
   __structuredAttrs = true;
 
-  vendorHash = "sha256-VtInoZcG4ehWW4/AcM7+4SDNxFCRPrQ8qrTfQOOFNEg=";
+  vendorHash = "sha256-ZaZNfHKehexVXU/Auosi4a/zpOeUG0Fawt6mBXsuO1c=";
 
   npmRoot = "ui";
 
@@ -59,6 +59,7 @@ buildGo127Module (finalAttrs: {
   excludedPackages = [
     "plugins"
     "tools/ctxvariant"
+    "tools/sqltext"
   ];
 
   ldflags = [
