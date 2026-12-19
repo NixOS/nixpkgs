@@ -27,9 +27,9 @@ buildGoModule (finalAttrs: {
   # Allow tests to bind to localhost in the Darwin sandbox
   __darwinAllowLocalNetworking = true;
 
-  nativeCheckInputs = [
-    versionCheckHook
-  ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-v";
 
   passthru.updateScript = nix-update-script { };
 

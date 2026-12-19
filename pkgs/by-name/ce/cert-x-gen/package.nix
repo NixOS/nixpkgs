@@ -63,6 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     unset RUST_LOG
   '';
 
+  doInstallCheck = true;
+
   nativeInstallCheckInputs = [
     versionCheckHook
     writableTmpDirAsHomeHook

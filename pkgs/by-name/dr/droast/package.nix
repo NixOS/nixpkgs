@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # available from the release archive used by fetchFromGitHub.
   doCheck = false;
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
 
