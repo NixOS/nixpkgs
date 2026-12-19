@@ -1,0 +1,69 @@
+From 9c9565a55ce95bd88eee9a08861366e774e6bd4f Mon Sep 17 00:00:00 2001
+From: OPNA2608 <opna2608@protonmail.com>
+Date: Fri, 18 Dec 2026 18:18:22 +0100
+Subject: [PATCH 1/2] {CMakeLists.txt,3rd_party/xdg/CMakeLists.txt}: Allow
+ opting out of tests
+
+---
+ 3rd_party/xdg/CMakeLists.txt | 14 ++++++++------
+ CMakeLists.txt               |  8 +++++---
+ 2 files changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/3rd_party/xdg/CMakeLists.txt b/3rd_party/xdg/CMakeLists.txt
+index 96f55ad..edfe4c7 100644
+--- a/3rd_party/xdg/CMakeLists.txt
++++ b/3rd_party/xdg/CMakeLists.txt
+@@ -13,10 +13,12 @@ add_library(xdg xdg.cpp)
+ set_property(TARGET xdg PROPERTY CXX_STANDARD 11)
+ target_link_libraries(xdg ${Boost_LIBRARIES})
+ 
+-enable_testing()
+-add_definitions(-DBOOST_TEST_DYN_LINK -DBOOST_TEST_MAIN -DBOOST_TEST_MODULE=xdg)
+-add_executable(xdg_test xdg_test.cpp)
+-set_property(TARGET xdg_test PROPERTY CXX_STANDARD 11)
+-target_link_libraries(xdg_test xdg)
++include(CTest)
++if(BUILD_TESTING)
++    add_definitions(-DBOOST_TEST_DYN_LINK -DBOOST_TEST_MAIN -DBOOST_TEST_MODULE=xdg)
++    add_executable(xdg_test xdg_test.cpp)
++    set_property(TARGET xdg_test PROPERTY CXX_STANDARD 11)
++    target_link_libraries(xdg_test xdg)
+ 
+-add_test(xdg_test xdg_test)
++    add_test(xdg_test xdg_test)
++endif()
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a61f9f7..2f23497 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -42,6 +42,8 @@ find_package(PkgConfig)
+ find_package(Boost COMPONENTS filesystem program_options REQUIRED)
+ find_package(glog REQUIRED)
+ 
++include(CTest)
++
+ add_subdirectory(3rd_party/xdg)
+ 
+ option(
+@@ -71,8 +73,6 @@ endif()
+ 
+ pkg_check_modules(PROCESS_CPP process-cpp REQUIRED)
+ 
+-include(CTest)
+-
+ include_directories(
+   include/
+   3rd_party/xdg
+@@ -86,6 +86,8 @@ add_subdirectory(data)
+ add_subdirectory(include)
+ add_subdirectory(po)
+ add_subdirectory(src)
+-add_subdirectory(tests)
++if(BUILD_TESTING)
++  add_subdirectory(tests)
++endif()
+ 
+ enable_coverage_report(trust_store_test)
+-- 
+2.56.1
+
