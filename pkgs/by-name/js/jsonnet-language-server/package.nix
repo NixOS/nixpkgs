@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "jsonnet-language-server";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "jsonnet-language-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hMs26mCPghCTCs8Ixf/wcHbUUpMPLicTK6HuUFMzkws=";
+    hash = "sha256-GEHVYxyw2hwDAI70RGm89h+RuWtS4YZmNbuRR50L4q0=";
   };
 
-  vendorHash = "sha256-Kb/ejDUdS+YZnVpzxscOnVVpQcdVicDdJvfUTc6Kg0o=";
+  vendorHash = "sha256-w/9p7Mpu/dKdACSr/APpn9qfCWCvvyASwprD7DC8PEM=";
 
   ldflags = [
     "-s"
