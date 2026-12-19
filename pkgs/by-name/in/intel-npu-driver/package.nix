@@ -14,14 +14,14 @@
 
 stdenv.mkDerivation rec {
   pname = "intel-npu-driver";
-  version = "1.38.0";
+  version = "1.39.1";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "linux-npu-driver";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-YuxthJBkCY0t/fdJgq5m+z0F4wuLzYLKrJpui99J3ZM=";
+    hash = "sha256-VbGBQAFN7pjeyyYZdSidqGOWixbggfteYLuZx6UNVc4=";
   };
 
   buildInputs = [
@@ -36,8 +36,6 @@ stdenv.mkDerivation rec {
     pkg-config
   ];
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=missing-field-initializers";
-
   outputs = [
     "out"
     "validation"
@@ -45,8 +43,6 @@ stdenv.mkDerivation rec {
   ];
 
   postPatch = ''
-    rm third_party/cmake/level-zero.cmake
-
     # Load the compiler from its store path instead of next to the driver.
     substituteInPlace umd/level_zero_driver/source/ext/vcl_symbols.hpp \
       --replace-fail 'getDriverLibDir() /' \
@@ -55,14 +51,6 @@ stdenv.mkDerivation rec {
     substituteInPlace third_party/yaml-cpp/CMakeLists.txt --replace-fail \
       "cmake_minimum_required" \
       "# cmake_minimum_required"
-
-    substituteInPlace third_party/CMakeLists.txt --replace-fail \
-      "include(cmake/level-zero.cmake)" \
-      "include(cmake/FindLevelZero.cmake)"
-
-    substituteInPlace third_party/level-zero-npu-extensions/ze_graph_ext.h --replace-fail \
-    "#include \"ze_api.h\"" \
-    "#include <level_zero/ze_api.h>"
 
     substituteInPlace validation/{kmd-test,umd-test}/CMakeLists.txt --replace-fail \
       "COMPONENT validation-npu" \
