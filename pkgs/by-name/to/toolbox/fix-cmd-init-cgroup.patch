@@ -1,0 +1,20 @@
+diff --git a/src/cmd/root.go b/src/cmd/root.go
+--- a/src/cmd/root.go
++++ b/src/cmd/root.go
+@@ -349,7 +349,15 @@ func setUpGlobals() error {
+ 	if !utils.IsInsideContainer() {
+ 		cgroupsVersion, err = utils.GetCgroupsVersion()
+ 		if err != nil {
+-			return fmt.Errorf("failed to get the cgroups version: %w", err)
++			// Completion generation and unit tests do not need a
++			// cgroups mount (e.g. in a build sandbox where
++			// /sys/fs/cgroup is unavailable); assume v2 there.
++			isCompletion := len(os.Args) > 1 && os.Args[1] == "completion"
++			isTest := strings.HasSuffix(os.Args[0], ".test")
++			if !isCompletion && !isTest {
++				return fmt.Errorf("failed to get the cgroups version: %w", err)
++			}
++			cgroupsVersion = 2
+ 		}
+ 	}
+ 
