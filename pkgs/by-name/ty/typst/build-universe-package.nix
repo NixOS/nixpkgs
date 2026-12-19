@@ -47,6 +47,7 @@ lib.extendMkDerivation {
         license = lib.map (lib.flip lib.getAttr lib.licensesSpdx) license;
         # Sending a bunch of trivial jobs to Hydra is not that great.
         hydraPlatforms = [ ];
+        generated = true;
       }
       // lib.optionalAttrs (homepage != null) { inherit homepage; };
     };
