@@ -111,6 +111,8 @@ optionals noSysDirs (
 # Allow room for the sign in libgomp device UIDs; GCC 16 otherwise fails with
 # -Werror=format-truncation when cross-compiling against glibc.
 ++ optional is16 ../ng/16/libgomp/uid-buffer-size.patch
+# Fix build with --enable-default-pie on at least NetBSD, seems to do no harm on other platforms.
+++ optional is16 ./16/crtstuff-flags-pie.patch
 
 ## 2. Patches relevant on specific platforms ####################################
 
