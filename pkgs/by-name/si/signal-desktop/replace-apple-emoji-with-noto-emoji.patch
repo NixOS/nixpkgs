@@ -1,8 +1,6 @@
-diff --git a/app/AssetService.main.ts b/app/AssetService.main.ts
-index a4a21b5bb..3d5ab1eb0 100644
 --- a/app/AssetService.main.ts
 +++ b/app/AssetService.main.ts
-@@ -34,7 +34,2 @@ const OPTIONAL_ASSETS = new Map<string, string>([]);
+@@ -33,7 +33,2 @@ const OPTIONAL_ASSETS = new Map<string, string>([]);
  
 -if (!process.mas) {
 -  LOCAL_ASSETS.add('fonts/emoji.woff2');
@@ -10,11 +8,9 @@ index a4a21b5bb..3d5ab1eb0 100644
 -}
 -
  export class AssetService {
-diff --git a/app/protocol_filter.node.ts b/app/protocol_filter.node.ts
-index 17c68f0a4..4ed359de6 100644
 --- a/app/protocol_filter.node.ts
 +++ b/app/protocol_filter.node.ts
-@@ -68,6 +68,7 @@ export function _createFileHandler({
+@@ -72,6 +72,7 @@ export function _createFileHandler({
    const allowedRoots = [
      userDataPath,
      installPath,
@@ -22,8 +18,6 @@ index 17c68f0a4..4ed359de6 100644
      getAvatarsPath(userDataPath),
      getBadgesPath(userDataPath),
      getDraftPath(userDataPath),
-diff --git a/stylesheets/_fontfaces.scss b/stylesheets/_fontfaces.scss
-index d9f558cd4..45a42ecd1 100644
 --- a/stylesheets/_fontfaces.scss
 +++ b/stylesheets/_fontfaces.scss
 @@ -89,7 +89,8 @@ $protocol: 'asset://';
@@ -36,11 +30,9 @@ index d9f558cd4..45a42ecd1 100644
  }
  
  $largeEmojiFont: 'asset:///optional-fonts/emoji-large.woff2';
-diff --git a/stylesheets/components/fun/FunEmoji.scss b/stylesheets/components/fun/FunEmoji.scss
-index 5a2ca606d..e5e2db22f 100644
 --- a/stylesheets/components/fun/FunEmoji.scss
 +++ b/stylesheets/components/fun/FunEmoji.scss
-@@ -9,14 +9,12 @@
+@@ -9,13 +9,12 @@
  
  .FunStaticEmoji {
    font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
@@ -51,11 +43,10 @@ index 5a2ca606d..e5e2db22f 100644
    position: relative;
    z-index: 0;
    flex: none;
--  content-visibility: auto;
    vertical-align: top;
    letter-spacing: inherit;
    font-style: normal;
-@@ -27,13 +25,7 @@
+@@ -26,13 +25,7 @@
  }
  
  .FunStaticEmoji__Text {
@@ -69,7 +60,7 @@ index 5a2ca606d..e5e2db22f 100644
  }
  
  .FunStaticEmoji--Blot {
-@@ -137,7 +129,6 @@ $inline-emoji-container-name: inline-emoji;
+@@ -136,7 +129,6 @@ $inline-emoji-container-name: inline-emoji;
  .FunInlineEmoji {
    font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
    z-index: 0;
@@ -77,17 +68,16 @@ index 5a2ca606d..e5e2db22f 100644
    container: $inline-emoji-container-name / inline-size;
    display: inline-block;
    flex: none;
-@@ -146,8 +137,7 @@ $inline-emoji-container-name: inline-emoji;
+@@ -145,7 +137,7 @@ $inline-emoji-container-name: inline-emoji;
    font-size: var(--fun-inline-emoji-size, round(1.4em, 1px));
    line-height: var(--fun-inline-emoji-size, round(1em, 1px));
    letter-spacing: inherit;
--  content-visibility: auto;
 -  vertical-align: bottom;
 +  vertical-align: text-bottom;
    font-style: normal;
    color: hsl(from currentColor h s l / 100%);
  }
-@@ -173,26 +163,6 @@ $inline-emoji-container-name: inline-emoji;
+@@ -171,26 +163,6 @@ $inline-emoji-container-name: inline-emoji;
    // each one in the clipboard plain-text serialization.
    display: inline-block;
    font-variant-emoji: emoji;
@@ -114,8 +104,6 @@ index 5a2ca606d..e5e2db22f 100644
  }
  
  .FunInlineEmoji__Jumbo {
-diff --git a/ts/components/fun/FunEmoji.dom.tsx b/ts/components/fun/FunEmoji.dom.tsx
-index dd022bbc6..d517f3cb4 100644
 --- a/ts/components/fun/FunEmoji.dom.tsx
 +++ b/ts/components/fun/FunEmoji.dom.tsx
 @@ -21,12 +21,6 @@ function getEmojiJumboUrl(
