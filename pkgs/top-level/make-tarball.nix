@@ -65,6 +65,11 @@ pkgs.releaseTools.sourceTarball {
   distPhase = ''
     mkdir -p $out/tarballs
 
+    {
+      ${pkgs.python3Minimal.interpreter} ${./tarball-file-list.py} $src
+      printf '%s\0' $(pwd)/{.version-suffix,.git-revision}
+    } > tarball-files
+
     # The compression tasks are shortlived; use all available CPUs (-T0) to
     # prioritize fast channel advancement.
     XZ_OPT="-T0" tar \
@@ -78,11 +83,12 @@ pkgs.releaseTools.sourceTarball {
       --group=0 \
       --numeric-owner \
       --format=gnu \
-      --sort=name \
       --mtime="@$SOURCE_DATE_EPOCH" \
       --mode=ug+w \
       --hard-dereference \
-      $src $(pwd)/{.version-suffix,.git-revision}
+      --no-recursion \
+      --null \
+      --files-from=tarball-files
 
     tar \
       --create \
@@ -95,10 +101,11 @@ pkgs.releaseTools.sourceTarball {
       --group=0 \
       --numeric-owner \
       --format=gnu \
-      --sort=name \
       --mtime="@$SOURCE_DATE_EPOCH" \
       --mode=ug+w \
       --hard-dereference \
-      $src $(pwd)/{.version-suffix,.git-revision}
+      --no-recursion \
+      --null \
+      --files-from=tarball-files
   '';
 }
