@@ -3,6 +3,7 @@
   isNixOS ? true,
   lib,
   libuuid,
+  nix-update-script,
   pkg-config,
   stdenv,
   which,
@@ -10,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "optee-client";
-  version = "4.7.0";
+  version = "4.11.0";
 
   src = fetchFromGitHub {
     owner = "OP-TEE";
     repo = "optee_client";
-    rev = finalAttrs.version;
-    hash = "sha256-MZPT3GbAInFGL0OZH1aCDTdmd95LsI8RmpbtPE0fp4s=";
+    tag = finalAttrs.version;
+    hash = "sha256-lHn7gOvFU7ZF7IjouVLaGrAN2h0f6imCJiMTDO6y0/Y=";
   };
 
   outputs = [
@@ -57,15 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
     mv "$out/include" "$dev"
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Normal world client for OPTEE OS";
     homepage = "https://github.com/OP-TEE/optee_client";
     changelog = "https://github.com/OP-TEE/optee_client/releases/tag/${finalAttrs.version}";
     license = lib.licenses.bsd2;
-    maintainers = [ lib.maintainers.jmbaur ];
-    platforms = [
-      "aarch64-linux"
-      "armv7l-linux"
+    maintainers = [
+      lib.maintainers.jmbaur
+      lib.maintainers.dmfrpro
     ];
+    platforms = lib.platforms.linux;
   };
 })
