@@ -2,7 +2,9 @@
   rustPlatform,
   lib,
   fetchzip,
+  gitMinimal,
   openssl,
+  makeWrapper,
   pkg-config,
 }:
 
@@ -17,8 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-gD2J3yp2ICNU9bQSXp2ks5GV+vL76t278WwiWCsAT8k=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
   buildInputs = [ openssl ];
+
+  postInstall = ''
+    wrapProgram $out/bin/pr-tracker \
+        --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
+  '';
 
   meta = {
     changelog = "https://git.qyliss.net/pr-tracker/plain/NEWS?h=${finalAttrs.version}";
