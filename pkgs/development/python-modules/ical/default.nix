@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ical";
-  version = "14.3.1";
+  version = "14.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allenporter";
     repo = "ical";
     tag = finalAttrs.version;
-    hash = "sha256-PqFeb+dPKC3BhHHREjME9PRVz6fU4W3EFok90Z8ETWU=";
+    hash = "sha256-AQgQuK+yXiTt8Rxz98dx/S68jQQwNeNBMKuXFj27lEA=";
   };
 
   build-system = [ setuptools ];
