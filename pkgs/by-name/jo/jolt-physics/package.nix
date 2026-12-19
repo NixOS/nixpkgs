@@ -8,7 +8,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jolt-physics";
-  version = "5.6.0";
+  version = "5.7.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "jrouwe";
     repo = "JoltPhysics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-igPNGwYtXjR2BXKD20/uzfn7x7JwBdbVjMQIk957+TU=";
+    hash = "sha256-Kld0Mf9VBjMfIlv2ehtRLcoLzeWELnFa7/PZiAdTfj8=";
   };
 
   cmakeDir = "../Build";
