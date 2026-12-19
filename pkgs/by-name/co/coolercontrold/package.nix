@@ -10,6 +10,7 @@
   libglvnd,
   liquidctl,
   nix-update-script,
+  nixosTests,
   pkg-config,
   python3Packages,
   rustPlatform,
@@ -85,6 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/coolercontrold";
 
   passthru = {
+    tests = { inherit (nixosTests) coolercontrol; };
     ui = callPackage ./ui.nix { coolercontrold = finalAttrs.finalPackage; };
     updateScript = nix-update-script {
       extraArgs = [
