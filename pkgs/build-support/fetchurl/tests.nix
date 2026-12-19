@@ -59,6 +59,31 @@ let
         }
         // args
       );
+  # fetchurl whose curl runs `answer` for each download, which goes to
+  # $out, with the call number in `call`. The hashed-mirror probe (--head)
+  # gets a 404.
+  fetchurlWithMockCurl =
+    answer:
+    fetchurl.override (previousArgs: {
+      curl = writeShellScriptBin "curl" ''
+        set -eu -o pipefail
+        for arg; do
+          case "$arg" in
+          -V|--version)
+            exec ${lib.getExe previousArgs.curl} "$arg"
+            ;;
+          --head)
+            printf 404
+            exit 22
+            ;;
+          esac
+        done
+        echo >> "$NIX_BUILD_TOP/curl-calls"
+        call=$(wc -l < "$NIX_BUILD_TOP/curl-calls")
+        echo "curl-mock: call $call: $*" >&2
+        ${answer}
+      '';
+    });
 in
 {
   # Tests that we can add curl flags via curlOpts (space separated)
@@ -271,4 +296,21 @@ in
     '';
   });
 
+  # Tests that a download which stops sending data fails instead of
+  # hanging the build
+  stall-limit =
+    testers.invalidateFetcherByDrvHash
+      (fetchurlWithMockCurl ''
+        if [[ " $* " != *" --speed-limit 1 --speed-time 300 "* ]]; then
+          echo "curl-mock: no stall limit" >&2
+          exit 1
+        fi
+        touch "$out"
+      '')
+      {
+        name = "test-fetchurl-stall-limit";
+        url = "https://www.example.com/source";
+        hash = emptyFile.outputHash;
+        recursiveHash = true;
+      };
 }

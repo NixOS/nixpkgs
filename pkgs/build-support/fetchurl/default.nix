@@ -124,6 +124,10 @@ let
       # This variable allows overriding the timeout for connecting to
       # the hashed mirrors.
       "NIX_CONNECT_TIMEOUT"
+
+      # This variable allows overriding how long a download may move no
+      # data before curl gives up on it.
+      "NIX_STALLED_DOWNLOAD_TIMEOUT"
     ]
     ++ (map (site: "NIX_MIRRORS_${site}") sites);
 

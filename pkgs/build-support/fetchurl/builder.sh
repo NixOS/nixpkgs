@@ -31,6 +31,10 @@ curl=(
     --disable-epsv
     --cookie-jar cookies
     --user-agent "curl/$curlVersion Nixpkgs/$nixpkgsVersion"
+    # Without a limit, curl waits forever on a server that stops sending.
+    # 300 s is the default of Nix's stalled-download-timeout.
+    --speed-limit 1
+    --speed-time "${NIX_STALLED_DOWNLOAD_TIMEOUT:-300}"
 )
 
 if ! [ -f "$SSL_CERT_FILE" ]; then
