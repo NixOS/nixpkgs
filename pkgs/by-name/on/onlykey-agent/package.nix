@@ -19,7 +19,10 @@ let
       hash = "sha256-bvX2zgzgeY22BYxBN5wOUX1TULEW6z01fH4cuPjCcec=";
     };
 
-    dependencies = old.dependencies ++ [ python3Packages.pycryptodome ];
+    dependencies = old.dependencies ++ [
+      python3Packages.ecdsa
+      python3Packages.pycryptodome
+    ];
 
     pythonImportsCheck = [
       "libagent"
