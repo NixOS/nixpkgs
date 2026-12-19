@@ -3,7 +3,7 @@
   stdenv,
   build2,
   fetchurl,
-  libodb,
+  libodb_2_5,
   sqlite,
   enableShared ? !stdenv.hostPlatform.isStatic,
   enableStatic ? !enableShared,
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     build2
   ];
   buildInputs = [
-    libodb
+    libodb_2_5
   ];
   propagatedBuildInputs = [
     sqlite

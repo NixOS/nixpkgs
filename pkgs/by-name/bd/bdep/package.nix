@@ -5,7 +5,7 @@
   fetchurl,
   libbpkg,
   libbutl,
-  libodb,
+  libodb_2_5,
   libodb-sqlite,
   enableShared ? !stdenv.hostPlatform.isStatic,
   enableStatic ? !enableShared,
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libbpkg
     libbutl
-    libodb
+    libodb_2_5
     libodb-sqlite
   ];
 
