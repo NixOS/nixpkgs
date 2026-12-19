@@ -80,6 +80,10 @@ in
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
       "programs"
+      "clash-verge"
+    ] "The corresponding package was removed from nixpkgs.")
+    (mkRemovedOptionModule [
+      "programs"
       "ecryptfs"
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
