@@ -345,13 +345,13 @@
     "vendorHash": null
   },
   "dopplerhq_doppler": {
-    "hash": "sha256-6ZKbJWVR+DwmIvOKxHPAI/i0YXM94+nj4hImJROVMLg=",
+    "hash": "sha256-1IvcOhi2nToXpo4ofTZYBDyIZKP2nFLiBjvgWSRX7Dg=",
     "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
     "owner": "DopplerHQ",
     "repo": "terraform-provider-doppler",
-    "rev": "v1.23.2",
+    "rev": "v1.24.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-q6fNyM3U9nCWrtzTlVocO0haqGT5MOrPGdXodpJNDxc="
+    "vendorHash": "sha256-j+ATjCvs1L95zweMPO70cmbvZyW8SHQYfvjQDGr6b0A="
   },
   "drfaust92_bitbucket": {
     "hash": "sha256-Q1//xUq9TeoPnCPSRxW8Hkj9RzFYH84nwkUVWaqQ24E=",
