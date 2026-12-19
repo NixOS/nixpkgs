@@ -78,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
   yarnBuildScript = "build:app";
 
+  doCheck = true;
+
   checkPhase = ''
     runHook preCheck
 
