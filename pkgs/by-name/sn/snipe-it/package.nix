@@ -12,16 +12,16 @@ let
 in
 php.buildComposerProject2 (finalAttrs: {
   pname = "snipe-it";
-  version = "8.8.5";
+  version = "8.8.6";
 
   src = fetchFromGitHub {
     owner = "grokability";
     repo = "snipe-it";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bbGIl0Mc+LLjEyCeEyd2obkGG/sq+mQg6E5SMhk9ovw=";
+    hash = "sha256-aaicHJJ6L3hY2MQFXbu2UU1eU3gwBV6Ke3qYLzhVcag=";
   };
 
-  vendorHash = "sha256-POQC6fI73jF1QlG7+67ggRx5vcENWDHZzeoABmkc04o=";
+  vendorHash = "sha256-Lwt50+nxpHmnIf17eOiFgYTIZ3gnFJaymfh34IVyLmg=";
 
   postInstall = ''
     snipe_it_out="$out/share/php/snipe-it"
