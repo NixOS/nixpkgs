@@ -6,14 +6,14 @@
   python3,
 }:
 
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   version = builtins.readFile (aflplusplus.src + "/nyx_mode/LIBNYX_VERSION");
   pname = "libnyx";
 
   src = aflplusplus.src;
   postUnpack = ''
     sourceRoot="$sourceRoot/nyx_mode/libnyx/libnyx"
-    cp ${./Cargo.lock} "$sourceRoot/Cargo.lock"
+    cp ${finalAttrs.cargoDeps.lockFile} "$sourceRoot/Cargo.lock"
   '';
 
   cargoLock = {
@@ -36,4 +36,4 @@ rustPlatform.buildRustPackage {
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ ekzyis ];
   };
-}
+})

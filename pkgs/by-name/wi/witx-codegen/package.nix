@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Upstream does not provide a Cargo.lock file
   cargoLock.lockFile = ./Cargo.lock;
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   doInstallCheck = true;

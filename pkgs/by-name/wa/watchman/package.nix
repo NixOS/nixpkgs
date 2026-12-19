@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     patchShebangs .
 
-    cp ${./Cargo.lock} ${finalAttrs.cargoRoot}/Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} ${finalAttrs.cargoRoot}/Cargo.lock
 
     # The build system looks for `/usr/bin/python3`. It falls back
     # gracefully if it’s not found, but let’s dodge the potential
