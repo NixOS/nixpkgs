@@ -72,6 +72,9 @@ stdenv.mkDerivation rec {
     description = "Intel NPU (Neural Processing Unit) Standalone Driver";
     platforms = [ "x86_64-linux" ];
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ pseudocc ];
+    maintainers = with lib.maintainers; [
+      pseudocc
+      ryan4yin
+    ];
   };
 }
