@@ -19,6 +19,10 @@ in
           enable = true;
           settings = {
             PORT = 10001;
+            ENABLED_FEATURES = [ "cimd" ];
+            APPEARANCE = {
+              signInLayout = "card";
+            };
           };
           credentials = {
             inherit ENCRYPTION_KEY;
