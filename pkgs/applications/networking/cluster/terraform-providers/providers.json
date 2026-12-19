@@ -1,12 +1,12 @@
 {
   "1password_onepassword": {
-    "hash": "sha256-QPzIa/Q7s4YMGjCGwQy2viPeLc/tmt9GWUmS5KmHbWM=",
+    "hash": "sha256-uQAa8sQZpp1OEkXlStGdryjZNGc0Q+aSwEI1fZSSkjg=",
     "homepage": "https://registry.terraform.io/providers/1Password/onepassword",
     "owner": "1Password",
     "repo": "terraform-provider-onepassword",
-    "rev": "v3.4.1",
+    "rev": "v3.5.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-RTfj2Omiqe92Ad0swEY/aGIMvcXb39bdQoObYKiekiw="
+    "vendorHash": "sha256-LRbFywzJvlhoFwhuxBsXJTGUDCuvsGTx8XIi9Il+v0Y="
   },
   "a10networks_thunder": {
     "hash": "sha256-wqTaX8tJvQa4P2VyirjyaPiWtvLMqrAhmi0oeKJPYD4=",
