@@ -19,13 +19,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "super-productivity";
-  version = "20.1.0";
+  version = "20.3.2";
 
   src = fetchFromGitHub {
     owner = "super-productivity";
     repo = "super-productivity";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w6vPWekIHow9if1pULoqEezTK7tvp5xGQ3XGLzBVCmU=";
+    hash = "sha256-s1pTl3FoFH40BcDcoUf82jKfGzE4vdDPTMjLdi+UvI0=";
   };
 
   # Use custom fetcher for deps because super-productivity uses multiple
@@ -72,7 +72,7 @@ buildNpmPackage (finalAttrs: {
       dontInstall = true;
 
       outputHashMode = "recursive";
-      hash = "sha256-0W7LWxsyQQ/qtmD6pPgL7K27ayTR2xFWltqG0mN3bDQ=";
+      hash = "sha256-a2/5s3sfFxe7XtL4B/O3YkAXGfR30RdHaYAGyekC3YA=";
     }
   );
 
