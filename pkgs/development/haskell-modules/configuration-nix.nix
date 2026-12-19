@@ -2481,6 +2481,7 @@ builtins.intersectAttrs super {
     bitcoin-types
     bitmasks
     bugsnag
+    bugsnag-types
     bugsnag-wai
     cache
     cardano-coin-selection
@@ -2520,6 +2521,8 @@ builtins.intersectAttrs super {
     errorcall-eq-instance
     escaped
     farmhash
+    fluent
+    fluent-icu
     format-numbers
     friendly-time
     frontmatter
@@ -2535,6 +2538,7 @@ builtins.intersectAttrs super {
     genvalidity-hspec-aeson
     genvalidity-hspec-binary
     genvalidity-hspec-cereal
+    genvalidity-hspec-hashable
     genvalidity-hspec-optics
     genvalidity-hspec-persistent
     genvalidity-mergeless
@@ -2561,6 +2565,7 @@ builtins.intersectAttrs super {
     gravatar
     gridbox
     gtk-largeTreeStore
+    haal
     haskell-debug-adapter
     haskell-modbus
     hdf5-lite
@@ -2569,6 +2574,7 @@ builtins.intersectAttrs super {
     hi-file-parser
     hpc-threshold
     hs-inspector
+    hs-opentelemetry-instrumentation-gogol
     hspec-attoparsec
     hspec-checkers
     hspec-expectations-json
@@ -2660,6 +2666,7 @@ builtins.intersectAttrs super {
     setop
     simplex-basic
     smarties
+    snippet
     sortee
     sorting-network
     splitmix-distributions
@@ -2734,6 +2741,10 @@ builtins.intersectAttrs super {
   inherit (lib.mapAttrs (_: addTestToolDepend self.buildHaskellPackages.doctest-driver-gen) super)
     simple-vec3
     static-text
+    ;
+
+  inherit (lib.mapAttrs (_: addTestToolDepend self.buildHaskellPackages.sydtest-discover) super)
+    stratosphere
     ;
 
   inherit (lib.mapAttrs (_: addTestToolDepend self.buildHaskellPackages.tasty-discover) super)
