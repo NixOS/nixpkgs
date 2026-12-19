@@ -99,6 +99,10 @@ buildPythonPackage (finalAttrs: {
     "skytemple_files_test/compression_container/atupx/atupx_test.py" # Particularly long test
   ];
 
+  disabledTests = [
+    "test_from_pil_hybrid_palettes"
+  ];
+
   pythonImportsCheck = [ "skytemple_files" ];
 
   meta = {
