@@ -654,6 +654,11 @@ mapAliases {
   cone = throw "cone has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
   connman-gtk = throw "'connman-gtk' has been removed because upstream is unmaintained and archived; consider an actively maintained ConnMan frontend instead."; # Added 2026-09-02
   connman-ncurses = throw "'connman-ncurses' has been removed due to lack of maintenance upstream."; # Added 2025-05-27
+  coolercontrol = {
+    coolercontrol-gui = warnAlias "'coolercontrol.coolercontrol-gui' has been renamed to 'coolercontrol-gui'" coolercontrol-gui;
+    coolercontrol-ui-data = warnAlias "'coolercontrol.coolercontrol-ui-data' has been renamed to 'coolercontrold.ui'" coolercontrold.ui;
+    coolercontrold = warnAlias "'coolercontrol.coolercontrold' has been renamed to 'coolercontrold'" coolercontrold;
+  }; # Added 2026-12-19
   copilot-cli = throw "'copilot-cli' was removed due to upstream end-of-life."; # Added 2026-05-11
   copilot-language-server-fhs = warnAlias "The package set `copilot-language-server-fhs` has been renamed to `copilot-language-server`." copilot-language-server; # Added 2025-09-07
   copper = throw "'copper' has been removed, as it was broken since 22.11"; # Added 2025-08-22
