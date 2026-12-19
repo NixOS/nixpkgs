@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gopass-hibp";
-  version = "1.17.8";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "gopasspw";
     repo = "gopass-hibp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G0wMqrFguYJrlpdDPzDgn5StDkvfY5pGXJOEsAkGrq8=";
+    hash = "sha256-dTXDIlbbRfU1t1tiT40pFwVIZy+hZt1v2/3Eus2X6wc=";
   };
 
-  vendorHash = "sha256-CnhuvV1AbHXro2bfXztuWbg77w3bgYYmpC44clh5Rao=";
+  vendorHash = "sha256-KMMIW12jKFgEN+oDZ2sDblY+oOTsrLJsu2JhQE7m60Y=";
 
   subPackages = [ "." ];
 
