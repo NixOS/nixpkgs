@@ -1,6 +1,6 @@
 {
   apprise,
-  beam29Packages,
+  beamMinimal29Packages,
   esbuild,
   fetchFromGitHub,
   fetchYarnDeps,
@@ -16,7 +16,7 @@
   yt-dlp,
 }:
 let
-  beamPackages = beam29Packages.overrideScope (final: _: { elixir = final.elixir_1_20; });
+  beamPackages = beamMinimal29Packages.overrideScope (final: _: { elixir = final.elixir_1_20; });
 in
 beamPackages.mixRelease rec {
   pname = "pinchflat-ngx";
