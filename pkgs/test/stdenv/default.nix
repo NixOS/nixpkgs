@@ -674,3 +674,14 @@ in
       };
   };
 }
+// lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.hasSharedLibraries) {
+  # pngcheck uses find_package(ZLIB). Give CMake both libz.so and libz.a.
+  make-static-binaries-cmake =
+    (pkgs.pngcheck.override {
+      stdenv = pkgs.stdenvAdapters.makeStaticBinaries stdenv;
+    }).overrideAttrs
+      (previousAttrs: {
+        buildInputs = previousAttrs.buildInputs ++ [ pkgs.zlib.static ];
+        disallowedReferences = [ (lib.getLib pkgs.zlib) ];
+      });
+}
