@@ -21,10 +21,20 @@ stdenv.mkDerivation (finalAttrs: {
   # Qt CMake private include path is empty, generate one ourselves
   postPatch =
     let
-      includeBaseFor = component: [
-        "${qt6.qtbase}/include/${component}/${qt6.qtbase.version}"
-        "${qt6.qtbase}/include/${component}/${qt6.qtbase.version}/${component}"
-      ];
+      includeBaseFor =
+        component:
+        (
+          if stdenv.hostPlatform.isLinux then
+            [
+              "${qt6.qtbase}/include/${component}/${qt6.qtbase.version}"
+              "${qt6.qtbase}/include/${component}/${qt6.qtbase.version}/${component}"
+            ]
+          else
+            [
+              "${qt6.qtbase}/lib/${component}.framework/Versions/A/Headers/${qt6.qtbase.version}/"
+              "${qt6.qtbase}/lib/${component}.framework/Versions/A/Headers/${qt6.qtbase.version}/${component}"
+            ]
+        );
       includePaths = builtins.concatStringsSep " " (
         lib.flatten (
           builtins.map includeBaseFor [

@@ -39,13 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtpositioning
-    qt6.qtwayland
     qt6.qtwebengine
     qt6.qtwebsockets
     qtwebapp
-  ];
+  ]
+  ++ (lib.optionals stdenv.hostPlatform.isLinux [
+    qt6.qtwayland
+  ]);
 
   patches = [
+    ./fix-mac-build.patch
     ./change-install-path.patch
     ./fix-mpv-dup-initialization.patch
   ];
@@ -106,7 +109,5 @@ stdenv.mkDerivation (finalAttrs: {
     description = "More than a Full-Featured Danmu Player";
     homepage = "https://kikoplay.fun";
     license = lib.licenses.gpl3Only;
-    # See https://github.com/NixOS/nixpkgs/pull/354929
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

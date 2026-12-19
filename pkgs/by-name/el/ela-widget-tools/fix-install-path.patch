@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index d04794e..b686747 100644
+index 8b4ca27..0392317 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -10,11 +10,6 @@ set(CMAKE_CXX_STANDARD 17)
@@ -14,8 +14,17 @@ index d04794e..b686747 100644
  option(BUILD_ELAPACKETIO "Build ElaPacketIO" OFF)
  list(APPEND CMAKE_PREFIX_PATH ${QT_SDK_DIR})
  
+@@ -31,7 +26,7 @@ if (${QT_VERSION} VERSION_GREATER_EQUAL 6.5.3 AND ${QT_VERSION} VERSION_LESS_EQU
+     message("The QT version you are currently using is not recommended! It may cause exceptions or crashes during operation. The recommended QT versions are QT5.15.2, QT6.6.2, and QT6.6.3! Please be advised")
+ endif ()
+ 
+-if (NOT WIN32)
++if (UNIX AND NOT APPLE)
+     add_link_options(-Wl,--disable-new-dtags)
+     set(CMAKE_SKIP_INSTALL_RPATH FALSE)
+     set(CMAKE_INSTALL_RPATH "${QT_SDK_DIR}/lib:${CMAKE_INSTALL_PREFIX}/ElaWidgetTools/lib")
 diff --git a/ElaWidgetTools/CMakeLists.txt b/ElaWidgetTools/CMakeLists.txt
-index 0f61edd..7b075f1 100644
+index 80446db..adec346 100644
 --- a/ElaWidgetTools/CMakeLists.txt
 +++ b/ElaWidgetTools/CMakeLists.txt
 @@ -46,9 +46,9 @@ if (MSVC)
@@ -63,7 +72,7 @@ index 0f61edd..7b075f1 100644
  
  install(
 diff --git a/ElaWidgetToolsExample/CMakeLists.txt b/ElaWidgetToolsExample/CMakeLists.txt
-index 7330ed1..3cd0cc7 100644
+index 7330ed1..4d96e78 100644
 --- a/ElaWidgetToolsExample/CMakeLists.txt
 +++ b/ElaWidgetToolsExample/CMakeLists.txt
 @@ -41,9 +41,9 @@ else ()
@@ -79,12 +88,13 @@ index 7330ed1..3cd0cc7 100644
  
  if (WIN32)
      target_include_directories(${PROJECT_NAME} PUBLIC
-@@ -93,8 +93,6 @@ endif ()
+@@ -93,8 +93,7 @@ endif ()
  
  include(GNUInstallDirs)
  install(TARGETS ${PROJECT_NAME}
 -    LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}
 -    RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}
++    BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR}
  )
  if (MSVC)
      install(
