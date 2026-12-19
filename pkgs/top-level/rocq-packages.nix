@@ -79,6 +79,10 @@ let
       ceres = callPackage ../development/rocq-modules/ceres { };
       ceres-bs = callPackage ../development/rocq-modules/ceres-bs { };
       CertiRocq = callPackage ../development/rocq-modules/CertiRocq { };
+      CertiRocq-vanilla = self.CertiRocq.vanilla;
+      CertiRocqc = self.CertiRocq.compiler;
+      CertiRocqchk = self.CertiRocq.checker;
+      CertiRocq-cli = self.CertiRocq.cli;
       Cheerios = callPackage ../development/rocq-modules/Cheerios { };
       coinduction = callPackage ../development/rocq-modules/coinduction { };
       CoLoR = callPackage ../development/rocq-modules/CoLoR { };
@@ -190,6 +194,7 @@ let
       metacoq-translations = self.metacoq.translations;
       metalib = callPackage ../development/rocq-modules/metalib { };
       metarocq = callPackage ../development/rocq-modules/metarocq { };
+      metarocq-unstable = self.metarocq.override { unstable = true; };
       metarocq-utils = self.metarocq.utils;
       metarocq-common = self.metarocq.common;
       metarocq-template = self.metarocq.template;
@@ -251,6 +256,8 @@ let
       Velisarios = callPackage ../development/rocq-modules/Velisarios { };
       Verdi = callPackage ../development/rocq-modules/Verdi { };
       verified-extraction = callPackage ../development/rocq-modules/verified-extraction { };
+      vochecker = callPackage ../development/rocq-modules/vochecker { };
+      voreader = self.vochecker.reader;
       Vpl = callPackage ../development/rocq-modules/Vpl { };
       VplTactic = callPackage ../development/rocq-modules/VplTactic { };
       vsrocq-language-server = callPackage ../development/rocq-modules/vsrocq-language-server { };
