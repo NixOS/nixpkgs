@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "wyoming-faster-whisper";
-  version = "3.9.1";
+  version = "3.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OHF-Voice";
     repo = "wyoming-faster-whisper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cNfMNyt+q9vBVuto+a/DCJwV+GH3QOLVEw2MUSRlNX4=";
+    hash = "sha256-EYtsMbToppIkyx5VMEOV3gjNRoSFOLl5SNCs7eJHNnA=";
   };
 
   build-system = with python3Packages; [
