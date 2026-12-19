@@ -37,6 +37,21 @@ maven.buildMavenPackage (finalAttrs: {
   # fix for "date 1980-01-01T00:00:00Z is not within the valid range 1980-01-01T00:00:02Z to 2099-12-31T23:59:59Z"
   env.SOURCE_DATE_EPOCH = 315532802; # 1980-01-01T00:00:02Z
 
+  nativeBuildInputs = [
+    autoPatchelfHook
+    jdk
+    makeShellWrapper
+    wrapGAppsHook3
+  ];
+
+  buildInputs = [
+    fuse3
+    glib
+    jdk
+    libayatana-appindicator
+    freetype
+  ];
+
   preBuild = ''
     VERSION=${finalAttrs.version}
     SEMVER_STR=${finalAttrs.version}
@@ -103,20 +118,6 @@ maven.buildMavenPackage (finalAttrs: {
 
     runHook postInstall
   '';
-
-  nativeBuildInputs = [
-    autoPatchelfHook
-    jdk
-    makeShellWrapper
-    wrapGAppsHook3
-  ];
-  buildInputs = [
-    fuse3
-    glib
-    jdk
-    libayatana-appindicator
-    freetype
-  ];
 
   passthru.updateScript = nix-update-script { };
 
