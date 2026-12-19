@@ -37,15 +37,11 @@ stdenv.mkDerivation rec {
   };
 
   patches = [
-    # Match libc's close() signature, rejected by rustc's invalid_runtime_symbol_definitions lint since 1.98
+    # Close keymap fd with OwnedFd instead of declaring libc close. Fixes build with 1.98,1.99
     # https://gitlab.gnome.org/World/Phosh/squeekboard/-/merge_requests/714
     (fetchpatch {
-      url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/82c754a92807ffa851defd59dea99bee652a2b2b.patch";
-      hash = "sha256-JmAWpNRkLL08LiDTHHV7le9mrzzBqipDaEhgq772m+M=";
-    })
-    (fetchpatch {
-      url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/b2904f20c036aab778c789a7465095642545d606.patch";
-      hash = "sha256-P77c7IRrUsFSpwLg0MF+WN/Od4X08UuZ2y2lvcTRwtQ=";
+      url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/f2edf8b28a86b7a34a012da70fee727e77f6d964.patch";
+      hash = "sha256-g1Vo2EbGiPDo+/a8d5NIDMecTNMfPBMKHwYjVTdN4t0=";
     })
   ];
 
