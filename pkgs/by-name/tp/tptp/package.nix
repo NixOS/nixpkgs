@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation rec {
   pname = "TPTP";
-  version = "10.0.0";
+  version = "10.0.1";
 
   src = fetchurl {
     urls = [
       "https://tptp.org/TPTP/Distribution/TPTP-v${version}.tgz"
       "https://storage.googleapis.com/tptp-web/TPTP/Archive/TPTP-v${version}.tgz"
     ];
-    hash = "sha256-8jwsuExQHyyUQaTAVhEdTbmh4H3HRCF2BWP/DikXSZ4=";
+    hash = "sha256-4b6wtSFzFZz+cGvo62WYDYvkgtxD035uEppuRQBkpvU=";
   };
 
   nativeBuildInputs = [
