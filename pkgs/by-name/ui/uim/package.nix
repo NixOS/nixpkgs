@@ -16,7 +16,7 @@
   m17n_db,
   expat,
   withAnthy ? true,
-  anthy,
+  anthy-unicode,
   withGtk ? true,
   withGtk3 ? withGtk,
   gtk3,
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     m17n_db
     expat
   ]
-  ++ lib.optional withAnthy anthy
+  ++ lib.optional withAnthy anthy-unicode
   ++ lib.optional withGtk3 gtk3
   ++ lib.optional withGtk4 gtk4
   ++ lib.optionals withQt5 [
