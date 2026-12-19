@@ -7,7 +7,6 @@
   autoreconfHook,
   pkg-config,
   openssl,
-  libgcrypt,
   cmocka,
   expect,
   sqlite,
@@ -32,7 +31,6 @@
 
   # options
   enableExperimental ? true,
-  useGcrypt ? false,
   enableAirolib ? true,
   enableRegex ? true,
   useAirpcap ? stdenv.hostPlatform.isCygwin,
@@ -70,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     (lib.withFeature enableExperimental "experimental")
-    (lib.withFeature useGcrypt "gcrypt")
     (lib.withFeatureAs useAirpcap "airpcap" airpcap-sdk)
   ];
 
@@ -79,20 +76,21 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     autoreconfHook
   ];
-  buildInputs =
-    lib.singleton (if useGcrypt then libgcrypt else openssl)
-    ++ lib.optionals stdenv.hostPlatform.isLinux [
-      libpcap
-      zlib
-      libnl
-      iw
-      ethtool
-      pciutils
-    ]
-    ++ lib.optional (stdenv.hostPlatform.isCygwin && stdenv.cc.isClang) libiconv
-    ++ lib.optional enableAirolib sqlite
-    ++ lib.optional enableRegex pcre2
-    ++ lib.optional useAirpcap airpcap-sdk;
+  buildInputs = [
+    openssl
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libpcap
+    zlib
+    libnl
+    iw
+    ethtool
+    pciutils
+  ]
+  ++ lib.optional (stdenv.hostPlatform.isCygwin && stdenv.cc.isClang) libiconv
+  ++ lib.optional enableAirolib sqlite
+  ++ lib.optional enableRegex pcre2
+  ++ lib.optional useAirpcap airpcap-sdk;
 
   nativeCheckInputs = [
     cmocka
