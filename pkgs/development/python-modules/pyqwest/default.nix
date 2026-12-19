@@ -13,19 +13,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyqwest";
-  version = "0.14.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "curioswitch";
     repo = "pyqwest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9Cqp6+mWAg0CqVPySqRqqy1/NXDHjTtzcZnts1KHoi8=";
+    hash = "sha256-YO2z9cSQuv5ySE+7nkL+4cIn6Opj4eADF1B9DXemuSs=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-JS/E56sIH8QvXsJu+eLXu7y4ZkFjn73SGgW04IZlX2w=";
+    hash = "sha256-2Cy0WQDKxYF/ONeP9wKbYxIXbPoN8h/MvuWtbXjm+Gk=";
   };
 
   # reqwest' http3 feature refuses to compile without these cfgs, which upstream
