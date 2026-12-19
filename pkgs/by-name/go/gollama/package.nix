@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gollama";
-  version = "2.0.7";
+  version = "2.0.8";
 
   src = fetchFromGitHub {
     owner = "sammcj";
     repo = "gollama";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NoMWyIS4GMbphF5Pi508B/zOF2gkT/pskAXahZsDwc4=";
+    hash = "sha256-kWBXK8m5jzfXsgRLaNSHgFUVAlsQ4IJwlIJxKjQOziw=";
   };
 
   vendorHash = "sha256-3mrbjz03+1mW44BrER4oBxYJPC50VMuOspR/7jOtI1g=";
