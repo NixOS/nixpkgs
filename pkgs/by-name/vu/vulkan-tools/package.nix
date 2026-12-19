@@ -18,9 +18,6 @@
   moltenvk,
 }:
 
-let
-  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vulkan-tools";
   version = "1.4.363.0";
@@ -68,17 +65,28 @@ stdenv.mkDerivation (finalAttrs: {
     moltenvk.dev
   ];
 
-  dontPatchELF = true;
+  # The tools dlopen these libraries, so they are not on the runpath by default.
+  postFixup = lib.optionalString stdenv.hostPlatform.isElf ''
+    patchelf $out/bin/vulkaninfo --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
+    patchelf $out/bin/{vkcube,vkcubepp} --add-rpath ${
+      lib.makeLibraryPath [
+        libx11
+        libxcb
+        vulkan-loader
+        wayland
+      ]
+    }
+  '';
 
   cmakeFlags = [
     # Don't build the mock ICD as it may get used instead of other drivers, if installed
     "-DBUILD_ICD=OFF"
-    # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
-    "-DCMAKE_INSTALL_RPATH=${libraryPath}"
     # Hide dev warnings that are useless for packaging
     "-Wno-dev"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # vulkaninfo dlopens libvulkan, so it is not on the rpath by default.
+    "-DCMAKE_INSTALL_RPATH=${lib.makeLibraryPath [ vulkan-loader ]}"
     "-DMOLTENVK_REPO_ROOT=${moltenvk}/share/vulkan/icd.d"
     # Don’t build the cube demo because it requires `ibtool`, which is not available in nixpkgs.
     "-DBUILD_CUBE=OFF"
