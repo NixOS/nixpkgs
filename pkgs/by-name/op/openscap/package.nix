@@ -15,7 +15,7 @@
   glib,
   python3,
   swig,
-  libgcrypt,
+  nss,
   opendbx,
   xmlbird,
   haskellPackages,
@@ -40,13 +40,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openscap";
-  version = "1.4.2";
+  version = "1.4.6";
 
   src = fetchFromGitHub {
     owner = "OpenSCAP";
     repo = "openscap";
     rev = finalAttrs.version;
-    hash = "sha256-AOldgYS8qMOLB/Nm2/O0obdDOrefSrubTETb50f3Gv8=";
+    hash = "sha256-8v3psAw5QygW6gr/C+ksYJkfXK39q7Yc8mM6uJqoviM=";
   };
 
   strictDeps = true;
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
       bzip2
       yaml-filter
       python3
-      libgcrypt
+      nss
       libxml2
       systemdLibs
       haskellPackages.pthread
@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_TESTING=ON"
     "-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON"
     "-DCMAKE_POLICY_DEFAULT_CMP0025=NEW"
+    "-DWITH_CRYPTO=nss"
   ];
 
   postBuild = ''
