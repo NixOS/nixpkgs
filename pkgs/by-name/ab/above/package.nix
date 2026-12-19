@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "above";
-  version = "2.8.1";
+  version = "2.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "caster0x00";
     repo = "Above";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wyXWGfthzJeHZoJe4OKe9k2BIwLae/aOUtiJpT4SfHw=";
+    hash = "sha256-aM4IwMWUhci3bQnX1W4rf/rFpokYUJLBGvMKDPSHXNI=";
   };
 
   build-system = with python3.pkgs; [ setuptools ];
