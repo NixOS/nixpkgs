@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "flask-socketio";
-  version = "5.7.2";
+  version = "5.7.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "miguelgrinberg";
     repo = "Flask-SocketIO";
     tag = "v${version}";
-    hash = "sha256-nw7FnuQHR7UX8EOI2UezpmXXvbJkj5zrbDcFo9hdIaU=";
+    hash = "sha256-E0KYOjiTiDh/JOumUCKQadMBy00eJlOSOTdor58wkS4=";
   };
 
   build-system = [ setuptools ];
