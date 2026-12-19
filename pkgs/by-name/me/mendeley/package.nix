@@ -6,11 +6,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "mendeley";
-  version = "2.153.0";
+  version = "2.154.0";
 
   src = fetchurl {
     url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${finalAttrs.version}-x86_64.AppImage";
-    hash = "sha256-Jpb7bNLDECha6aOHQtJuqTTlOidiiEaKntm/TXCUnhY=";
+    hash = "sha256-1enptkGb7U4oKUrhZB8nEKgqA0OQspYuxl2GbEatYzk=";
   };
 
   strictDeps = true;
