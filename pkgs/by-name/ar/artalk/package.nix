@@ -13,7 +13,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "artalk";
-  version = "2.10.1-unstable-2026-12-07";
+  version = "2.10.1";
 
   __structuredAttrs = true;
 
