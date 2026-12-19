@@ -12,17 +12,18 @@
   flex,
   fetchpatch,
   static ? stdenv.hostPlatform.isStatic,
+  testers,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "raptor2";
   version = "2.0.16";
-  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] version;
+  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
 
   src = fetchFromGitHub {
     owner = "dajobe";
     repo = "raptor";
-    rev = "${pname}_${underscoredVersion}";
+    tag = "raptor2_${finalAttrs.underscoredVersion}";
     hash = "sha256-Eic63pV2p154YkSmkqWr86fGTr+XmVGy5l5/6q14LQM=";
   };
 
@@ -64,6 +65,11 @@ stdenv.mkDerivation rec {
         'CMAKE_MINIMUM_REQUIRED(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "RDF Parser Toolkit";
     mainProgram = "rapper";
@@ -74,5 +80,6 @@ stdenv.mkDerivation rec {
     ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "raptor2" ];
   };
-}
+})
