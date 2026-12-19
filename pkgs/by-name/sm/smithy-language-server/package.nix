@@ -6,10 +6,12 @@
   jre,
   gradle,
   runCommand,
+  writeShellScript,
+  nix-update,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "smithy-language-server";
-  version = "0.9.0";
+  version = "0.10.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -18,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "smithy-lang";
     repo = "smithy-language-server";
     tag = finalAttrs.version;
-    hash = "sha256-BnnZKADY9HiSy8mlwuh+e7g6Zz422l/rx1NTSRgexIU=";
+    hash = "sha256-YxaOiT5cLVyCnFCa48eHydn1OYqiZ7Xg/kCvX3uCkUY=";
   };
 
   nativeBuildInputs = [
@@ -28,9 +30,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   gradleBuildTask = "installDist";
 
-  # NOTE: in 0.9.0, test ProjectLoaderTest.loadsProjectWithMavenDep() is failing.
-  # Once the test is fixed, checking should be re-enabled.
-  # doCheck = true;
+  # `ProjectLoaderTest.loadsProjectWithMavenDep() resolves dependencies from
+  # Maven Central at test time, which is impossible in the build sandbox.
+  postPatch = ''
+    substituteInPlace src/test/java/software/amazon/smithy/lsp/project/ProjectLoaderTest.java \
+      --replace-fail \
+        "public void loadsProjectWithMavenDep()" \
+        "@org.junit.jupiter.api.Disabled(\"requires network access\") public void loadsProjectWithMavenDep()"
+  '';
+  doCheck = true;
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;
@@ -50,6 +58,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --add-flags "software.amazon.smithy.lsp.Main"
 
     runHook postInstall
+  '';
+
+  passthru.updateScript = writeShellScript "update-smithy-language-server" ''
+    ${lib.getExe nix-update} smithy-language-server
+    $(nix-build -A smithy-language-server.mitmCache.updateScript --no-out-link)
   '';
 
   passthru.tests = {
