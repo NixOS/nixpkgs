@@ -43,11 +43,9 @@ test script).
 
 ## Graphical tests {#sec-nixos-test-interactive-graphical}
 
-For `systemd-nspawn` containers with X11 enabled, `.driverInteractive` opens
-TigerVNC once the X server is ready. It connects to the container's default
-X11 display through an x11vnc Unix socket in the shared directory and accepts
-keyboard and mouse input.
-Closing the viewer leaves the container running.
+For graphical `systemd-nspawn` containers, `.driverInteractive` opens TigerVNC
+once the X11 or Wayland session is ready. Closing the viewer leaves the
+container running.
 
 Because the nspawn driver runs as root, preserve the host graphical-session
 variables when starting it. For X11, use:

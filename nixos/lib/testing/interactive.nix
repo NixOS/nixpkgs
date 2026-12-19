@@ -46,12 +46,19 @@ in
   config = {
     interactive.qemu.package = hostPkgs.qemu;
     interactive.extraDriverArgs = [ "--interactive" ];
-    interactive.driverConfiguration.containers = lib.mapAttrs (_: machine: {
-      vnc = lib.mkIf machine.services.xserver.enable {
-        x11vnc = lib.getExe hostPkgs.x11vnc;
-        tigervnc = lib.getExe' hostPkgs.tigervnc "vncviewer";
-      };
-    }) config.containers;
+    interactive.driverConfiguration.containers = lib.mapAttrs (
+      _: machine:
+      let
+        backend = machine.test-support.displayBackend;
+        pkgs = machine.nixpkgs.pkgs;
+      in
+      {
+        vnc = lib.mkIf (backend != null) {
+          server = lib.getExe (if backend == "wayland" then pkgs.wayvnc else pkgs.x11vnc);
+          viewer = lib.getExe' hostPkgs.tigervnc "vncviewer";
+        };
+      }
+    ) config.containers;
     passthru.driverInteractive = config.interactive.driver;
   };
 }

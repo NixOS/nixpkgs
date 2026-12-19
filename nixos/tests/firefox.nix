@@ -2,10 +2,13 @@
   lib,
   pkgs,
   firefoxPackage,
+  wayland,
   ...
 }:
 {
-  name = firefoxPackage.pname;
+  _module.args.wayland = lib.mkDefault false;
+
+  name = firefoxPackage.pname + lib.optionalString wayland "-wayland";
 
   meta = with pkgs.lib.maintainers; {
     maintainers = [ shlevy ];
@@ -13,9 +16,27 @@
 
   containers.machine =
     { ... }:
-
+    let
+      busAddress = "unix:path=/run/firefox/bus";
+    in
     {
-      imports = [ ./common/x11.nix ];
+      imports = [ (if wayland then ./common/wayland.nix else ./common/x11.nix) ];
+
+      environment.variables = lib.mkIf wayland {
+        MOZ_ENABLE_WAYLAND = "1";
+        DBUS_SESSION_BUS_ADDRESS = busAddress;
+      };
+
+      # The second Firefox invocation uses D-Bus to open a tab in the first.
+      systemd.services.firefox-session-bus = lib.mkIf wayland {
+        wantedBy = [ "multi-user.target" ];
+        before = [ "test-wayland.service" ];
+        serviceConfig = {
+          RuntimeDirectory = "firefox";
+          Type = "forking";
+          ExecStart = "${lib.getExe' pkgs.dbus "dbus-daemon"} --session --fork --address=${busAddress}";
+        };
+      };
 
       programs.firefox = {
         enable = true;
@@ -96,11 +117,11 @@
               machine.sleep(duration=timedelta(seconds=2))
 
 
-      machine.wait_for_x()
+      machine.wait_for_display()
 
       with subtest("Wait until Firefox has finished loading the Valgrind docs page"):
           machine.execute(
-              "xterm -e '${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &"
+              "${exe} file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html >&2 &"
           )
           machine.wait_for_window("Valgrind")
           machine.sleep(duration=timedelta(seconds=40))
@@ -121,7 +142,7 @@
 
       with subtest("Wait until Firefox draws the developer tool panel"):
           machine.sleep(duration=timedelta(seconds=10))
-          machine.succeed("xwininfo -root -tree | grep Valgrind")
+          machine.wait_for_window("Valgrind")
           machine.screenshot("screen")
     '';
 

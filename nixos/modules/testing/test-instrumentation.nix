@@ -86,6 +86,22 @@ in
 
 {
 
+  options.test-support.displayBackend = mkOption {
+    type = types.nullOr (
+      types.enum [
+        "x11"
+        "wayland"
+      ]
+    );
+    default = if config.services.xserver.enable then "x11" else null;
+    defaultText = lib.literalExpression ''if config.services.xserver.enable then "x11" else null'';
+    description = ''
+      Graphical session for nspawn tests, or null for no interactive display.
+      Wayland requires Sway and WAYLAND_DISPLAY, XDG_RUNTIME_DIR, and SWAYSOCK
+      in the test shell environment.
+    '';
+  };
+
   options.testing = {
     backdoor = lib.mkEnableOption "backdoor service in stage 2" // {
       # See assertion below for why the backdoor doesn't work with containers.
@@ -227,13 +243,19 @@ in
     environment.systemPackages = [
       pkgs.xwininfo
     ]
-    ++ lib.optionals config.boot.isNspawnContainer [
-      # Unlike a QEMU machine, an nspawn container has no monitor that can
-      # capture its display or inject keyboard input, so the test driver uses
-      # `xwd' and `xdotool' inside the container instead.
-      pkgs.xdotool
-      pkgs.xwd
-    ];
+    # Containers need guest tools for keyboard input and screenshots.
+    ++ lib.optionals config.boot.isNspawnContainer (
+      if config.test-support.displayBackend == "wayland" then
+        [
+          pkgs.wtype
+          pkgs.grim
+        ]
+      else
+        [
+          pkgs.xdotool
+          pkgs.xwd
+        ]
+    );
 
     # Log everything to the serial console.
     services.journald.settings.Journal = {

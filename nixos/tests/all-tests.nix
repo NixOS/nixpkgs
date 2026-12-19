@@ -199,6 +199,10 @@ in
     console-log = runTest ./nixos-test-driver/console-log.nix;
     containers = runTest ./nixos-test-driver/containers.nix;
     nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
+    nspawn-interactive-wayland = runTest {
+      imports = [ ./nixos-test-driver/nspawn-interactive.nix ];
+      _module.args.wayland = true;
+    };
     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
     nspawn-restart = runTest ./nixos-test-driver/nspawn-restart.nix;
     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
@@ -677,6 +681,13 @@ in
     _module.args.firefoxPackage = pkgs.firefox-esr-153;
   };
   firefox-syncserver = discoverTests (import ./firefox-syncserver.nix);
+  firefox-wayland = runTest {
+    imports = [ ./firefox.nix ];
+    _module.args = {
+      firefoxPackage = pkgs.firefox;
+      wayland = true;
+    };
+  };
   firefox_decrypt = runTest ./firefox_decrypt.nix;
   firefoxpwa = runTest ./firefoxpwa.nix;
   firejail = runTest ./firejail.nix;

@@ -30,7 +30,7 @@ from test_driver.machine import (
     QemuMachine,
     retry,
 )
-from test_driver.machine.nspawn_display import NspawnVncConfiguration
+from test_driver.machine.nspawn_display import DisplayBackend, NspawnVncConfiguration
 from test_driver.polling_condition import PollingCondition
 from test_driver.vlan import VLan
 
@@ -39,6 +39,7 @@ class NodeConfiguration(BaseModel):
     name: str
     start_script: Path
     vnc: NspawnVncConfiguration | None = None
+    display_backend: DisplayBackend = "x11"
 
 
 class DriverConfiguration(BaseModel):
@@ -243,6 +244,7 @@ class Driver:
                 name=name,
                 start_command=container_config.start_script.as_posix(),
                 vnc=container_config.vnc if self.interactive else None,
+                display_backend=container_config.display_backend,
                 tmp_dir=tmp_dir,
                 logger=self.logger,
                 keep_machine_state=self.keep_machine_state,

@@ -2,9 +2,13 @@
   config,
   hostPkgs,
   lib,
+  wayland,
   ...
 }:
 let
+  terminal = if wayland then "foot --title=input-test" else "xterm -title input-test -e";
+  vncServer = if wayland then "wayvnc" else "x11vnc";
+
   # This test script loads the nested driver's configuration.
   # Give that driver an empty script to avoid a circular store reference.
   interactiveConfig = hostPkgs.writers.writeJSON "interactive-driver-config.json" (
@@ -12,13 +16,18 @@ let
   );
 in
 {
-  name = "nspawn-interactive";
+  _module.args.wayland = lib.mkDefault false;
+
+  name = "nspawn-interactive" + lib.optionalString wayland "-wayland";
   meta.teams = [ lib.teams.test-driver ];
 
-  containers.machine = {
-    imports = [ ../common/x11.nix ];
-    virtualisation.vlans = [ ];
-  };
+  containers.machine =
+    { pkgs, ... }:
+    {
+      imports = [ (if wayland then ../common/wayland.nix else ../common/x11.nix) ];
+      environment.systemPackages = lib.optional wayland pkgs.foot;
+      virtualisation.vlans = [ ];
+    };
 
   # Run a nested interactive driver under Xvfb, type into the container through
   # TigerVNC, and check that closing the viewer leaves the container running.
@@ -53,23 +62,15 @@ in
 
     def open_guest_terminal(machine: NspawnMachine) -> None:
         # Keep the shell prompt from replacing the terminal's window title.
-        machine.execute("xterm -title input-test -e bash --noprofile --norc >&2 &")
+        machine.execute("${terminal} bash --noprofile --norc >&2 &")
         machine.wait_for_window("input-test")
 
-    def focus_terminal_in_viewer(machine: NspawnMachine, window: str) -> None:
+    def run_command_in_terminal(window: str, command: str) -> None:
         xdotool("windowraise", window)
         xdotool("windowfocus", "--sync", window)
         xdotool("mousemove", "--window", window, "150", "200")
         xdotool("click", "1")
 
-        machine.wait_until_succeeds(
-            'test "$(xdotool getwindowfocus getwindowname)" = input-test'
-        )
-
-    def run_command_in_terminal(
-        machine: NspawnMachine, window: str, command: str
-    ) -> None:
-        focus_terminal_in_viewer(machine, window)
         xdotool("type", "--delay", "50", command)
         xdotool("key", "Return")
 
@@ -108,14 +109,23 @@ in
 
             with subtest("type through the viewer"):
                 window = wait_for_viewer()
-                machine.fail("ss -H -lntp | grep -w x11vnc")
+                machine.fail("ss -H -lntp | grep -w ${vncServer}")
                 open_guest_terminal(machine)
-                run_command_in_terminal(machine, window, "echo viewer-input > /tmp/viewer-input")
+                run_command_in_terminal(window, "echo viewer-input > /tmp/viewer-input")
                 machine.wait_until_succeeds("grep -qx viewer-input /tmp/viewer-input")
+
+            with subtest("driver input and screenshots use the same display"):
+                machine.send_chars("discard this")
+                machine.send_key("ctrl-u")
+                machine.send_chars("printf '%s' 'Mixed +_-!? text' > /tmp/driver-input\n")
+                machine.wait_until_succeeds(
+                    "test \"$(cat /tmp/driver-input)\" = 'Mixed +_-!? text'"
+                )
+                machine.screenshot("guest")
 
             with subtest("closing the viewer leaves the container running"):
                 xdotool("windowclose", window)
-                machine.wait_until_fails("pgrep -x x11vnc")
+                machine.wait_until_fails("pgrep -x ${vncServer}")
                 machine.succeed("test -s /tmp/viewer-input")
   '';
 }
