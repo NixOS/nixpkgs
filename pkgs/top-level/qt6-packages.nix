@@ -75,6 +75,8 @@ makeScopeWithSplicing' {
 
       libqglviewer = callPackage ../development/libraries/libqglviewer { };
 
+      libqofono = callPackage ../development/libraries/libqofono { };
+
       libqtpas = callPackage ../development/compilers/fpc/libqtpas.nix { };
 
       libqtdbusmock = callPackage ../development/libraries/libqtdbusmock {
