@@ -15,16 +15,16 @@ let
     ;
 in
 
-python3Packages.buildPythonApplication rec {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "nitrokey-app2";
-  version = "2.5.2";
+  version = "2.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Nitrokey";
     repo = "nitrokey-app2";
-    tag = "v${version}";
-    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-7ImG9MTpytXzuOixvAPETNKxa1pRr5GE+LYRisUdOtc=";
   };
 
   nativeBuildInputs = [
@@ -44,11 +44,17 @@ python3Packages.buildPythonApplication rec {
   ];
 
   dependencies = with python3Packages; [
+    click
     fido2
     nitrokey
     pyside6
     usb-monitor
+    certifi
   ];
+
+  optional-dependencies = {
+    pcsc = python3Packages.nitrokey.optional-dependencies.ccid;
+  };
 
   pythonRelaxDeps = [ "nitrokey" ];
 
@@ -70,12 +76,12 @@ python3Packages.buildPythonApplication rec {
   meta = {
     description = "This application allows to manage Nitrokey 3 devices";
     homepage = "https://github.com/Nitrokey/nitrokey-app2";
-    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
+    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       _999eagle
       panicgh
     ];
-    mainProgram = "nitrokeyapp";
+    mainProgram = "nitrokey-app2";
   };
-}
+})
