@@ -99,7 +99,10 @@ clangStdenv.mkDerivation (finalAttrs: {
     homepage = "https://friction.graphics/";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ socksy ];
+    maintainers = with lib.maintainers; [
+      iedame
+      socksy
+    ];
     mainProgram = "friction";
   };
 })
