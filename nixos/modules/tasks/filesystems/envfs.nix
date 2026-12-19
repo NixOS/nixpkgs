@@ -11,17 +11,9 @@ let
     "/usr/bin" = {
       device = "none";
       fsType = "envfs";
+      # envfs ignores remounts, so this must not change between generations.
       options = [
-        "fallback-path=${
-          pkgs.runCommand "fallback-path" { } (
-            ''
-              mkdir -p $out
-              ln -s ${config.environment.usrbinenv} $out/env
-              ln -s ${config.environment.binsh} $out/sh
-            ''
-            + cfg.extraFallbackPathCommands
-          )
-        }"
+        "fallback-path=/etc/envfs/fallback-path"
         "nofail"
       ];
     };
@@ -56,6 +48,14 @@ in
   };
   config = lib.mkIf (cfg.enable) {
     environment.systemPackages = [ cfg.package ];
+    environment.etc."envfs/fallback-path".source = pkgs.runCommand "fallback-path" { } (
+      ''
+        mkdir -p $out
+        ln -s ${config.environment.usrbinenv} $out/env
+        ln -s ${config.environment.binsh} $out/sh
+      ''
+      + cfg.extraFallbackPathCommands
+    );
     # we also want these mounts in virtual machines.
     fileSystems = if config.virtualisation.qemu ? package then lib.mkVMOverride mounts else mounts;
 
