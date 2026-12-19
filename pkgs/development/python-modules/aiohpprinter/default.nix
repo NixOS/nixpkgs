@@ -5,7 +5,7 @@
   buildPythonPackage,
   defusedxml,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pytest-cov-stub,
   pytestCheckHook,
   pythonOlder,
@@ -15,7 +15,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohpprinter";
-  version = "3.9.0";
+  version = "3.9.1";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
     owner = "chemelli74";
     repo = "aiohpprinter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Gyp52L7R04Av9qLmqC8w6gaT8SiVOhpk7bn59NCcNkg=";
+    hash = "sha256-T3zUf23BdfBfE4MnA/u+lX/Q3kLxdUHrKaoGcV5KJCY=";
   };
 
   postPatch = ''
@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohttp
     defusedxml
-    orjson
+    meteorjson
     yarl
   ];
 
