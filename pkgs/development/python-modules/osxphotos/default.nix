@@ -3,6 +3,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch2,
   setuptools,
 
   beautifulsoup4,
@@ -16,6 +17,7 @@
   packaging,
   pathvalidate,
   pip,
+  psutil,
   ptpython,
   pytimeparse2,
   pyyaml,
@@ -51,6 +53,16 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-aX+4wgjqWxoIez/pJ7ioes5OTHFijztSFTvTxdND6Eo=";
   };
 
+  patches = [
+    # https://github.com/RhetTbull/osxphotos/issues/2339
+    (fetchpatch2 {
+      name = "CVE-2026-151931.patch";
+      url = "https://github.com/RhetTbull/osxphotos/commit/a26af51168f7fb4c9eba50aeff7673182556536f.patch?full_index=1";
+      excludes = [ "tests/test_exiftool.py" ];
+      hash = "sha256-CKMiLHmJ8MzPwB0cx2UhS8F76g6zzVPvs2LNCfU2Y2c=";
+    })
+  ];
+
   build-system = [ setuptools ];
   dependencies = [
     beautifulsoup4
@@ -64,6 +76,7 @@ buildPythonPackage (finalAttrs: {
     packaging
     pathvalidate
     pip
+    psutil
     ptpython
     pytimeparse2
     pyyaml
@@ -90,6 +103,7 @@ buildPythonPackage (finalAttrs: {
     "rich"
     "textx"
     "tenacity"
+    "whenever"
   ];
 
   pythonImportsCheck = [ "osxphotos" ];
