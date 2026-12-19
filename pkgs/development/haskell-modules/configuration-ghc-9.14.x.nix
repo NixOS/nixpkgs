@@ -214,18 +214,6 @@ with haskellLib;
   quickcheck-instances = doJailbreak super.quickcheck-instances;
   # https://github.com/well-typed/cborg/issues/373
   cborg = doJailbreak super.cborg;
-  serialise = doJailbreak (
-    appendPatches [
-      # This removes support for older versions of time (think GHC 8.6) and, in doing so,
-      # drops a Cabal flag that prevents jailbreak from working
-      (pkgs.fetchpatch {
-        name = "serialise-no-old-time.patch";
-        url = "https://github.com/well-typed/cborg/commit/308afc2795062f847171463958e5e1bbd9c03381.patch";
-        hash = "sha256-Gutu9c+houcwAvq2Z+ZQUQbNK+u+OCJRZfKBtx8/V4c=";
-        relative = "serialise";
-      })
-    ] super.serialise
-  );
 
   # https://github.com/maoe/ghc-trace-events/pull/17
   ghc-trace-events = doJailbreak super.ghc-trace-events; # base < 4.22
