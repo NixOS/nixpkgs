@@ -249,6 +249,16 @@ in
         "man:snapper(8)"
         "man:snapper-configs(5)"
       ];
+
+      hardening = {
+        CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
+        LockPersonality = true;
+        NoNewPrivileges = false;
+        PrivateNetwork = true;
+        ProtectHostname = true;
+        RestrictAddressFamilies = "AF_UNIX";
+        RestrictRealtime = true;
+      };
     in
     {
       environment = {
@@ -283,24 +293,19 @@ in
         # snapperd resolves ALLOW_USERS and ALLOW_GROUPS when it loads its configs.
         after = [ "nss-user-lookup.target" ];
 
-        serviceConfig = {
+        serviceConfig = hardening // {
           Type = "dbus";
           BusName = "org.opensuse.Snapper";
           ExecStart = "${pkgs.snapper}/bin/snapperd";
-          CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
-          LockPersonality = true;
-          NoNewPrivileges = false;
-          PrivateNetwork = true;
-          ProtectHostname = true;
-          RestrictAddressFamilies = "AF_UNIX";
-          RestrictRealtime = true;
         };
       };
 
       systemd.services.snapper-timeline = {
         description = "Timeline of Snapper Snapshots";
         inherit documentation;
-        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
+        serviceConfig = hardening // {
+          ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
+        };
       };
 
       systemd.timers.snapper-timeline = {
@@ -314,7 +319,9 @@ in
       systemd.services.snapper-cleanup = {
         description = "Cleanup of Snapper Snapshots";
         inherit documentation;
-        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
+        serviceConfig = hardening // {
+          ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
+        };
       };
 
       systemd.timers.snapper-cleanup = {
@@ -328,8 +335,10 @@ in
       systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
         description = "Take snapper snapshot of root on boot";
         inherit documentation;
-        serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
-        serviceConfig.Type = "oneshot";
+        serviceConfig = hardening // {
+          Type = "oneshot";
+          ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
+        };
         wantedBy = [ "multi-user.target" ];
         unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
       };
