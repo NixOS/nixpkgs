@@ -396357,8 +396357,6 @@ self: {
       ];
       description = "Lattice iCE40 Primitive IP";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -454235,7 +454233,6 @@ self: {
       ];
       description = "RISC-V Core";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 

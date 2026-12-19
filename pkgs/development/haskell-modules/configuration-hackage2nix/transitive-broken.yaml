@@ -2094,7 +2094,6 @@ dont-distribute-packages:
  - linnet-aeson
  - linnet-conduit
  - lio-eci11
- - lion
  - liquid-base
  - liquid-bytestring
  - liquid-containers
