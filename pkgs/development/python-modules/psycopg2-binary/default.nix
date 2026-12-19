@@ -8,6 +8,6 @@ mkPythonMetaPackage {
   dependencies = [ psycopg2 ];
   optional-dependencies = psycopg2.optional-dependencies or { };
   meta = {
-    inherit (psycopg2.meta) description homepage;
+    inherit (psycopg2.meta) description homepage license;
   };
 }

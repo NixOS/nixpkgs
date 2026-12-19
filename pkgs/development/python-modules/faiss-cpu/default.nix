@@ -8,6 +8,6 @@ mkPythonMetaPackage {
   inherit (faiss) version;
   dependencies = [ faiss ];
   meta = {
-    inherit (faiss.meta) description homepage;
+    inherit (faiss.meta) description homepage license;
   };
 }
