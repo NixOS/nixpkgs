@@ -162,6 +162,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
 
     updateScript = ./update.sh;
+
+    withPlugins = plugins: callPackage ./with-plugins.nix { inherit plugins; };
   };
 
   meta = {
