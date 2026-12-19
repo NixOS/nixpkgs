@@ -2,6 +2,7 @@
 {
   name = "nordvpn";
   meta.maintainers = pkgs.nordvpn.meta.maintainers;
+  enableOCR = true;
   nodes =
     let
       commonConfig = user: {
@@ -17,6 +18,8 @@
           linger = true;
         };
 
+        virtualisation.memorySize = 2048;
+
         # norduserd reads DBUS_SESSION_BUS_ADDRESS which the
         # desktopManager sets on user session creation (i.e. login)
         services.xserver.enable = true;
@@ -30,6 +33,28 @@
     in
     {
       nada = { ... }: { };
+      # no desktop: nothing but the nordvpn module can enable graphics here
+      withGui =
+        { ... }:
+        {
+          users.users.alice = {
+            extraGroups = [ "nordvpn" ];
+            isNormalUser = true;
+          };
+          services.nordvpn.enable = true;
+        };
+      noGui =
+        { ... }:
+        {
+          users.users.alice = {
+            extraGroups = [ "nordvpn" ];
+            isNormalUser = true;
+          };
+          services.nordvpn = {
+            enable = true;
+            gui.enable = false;
+          };
+        };
       basic =
         { ... }:
         lib.recursiveUpdate {
@@ -94,9 +119,10 @@
     def is_in_allowed(s):
       assert s in ALLOWED, f"{s} is not in ALLOWED"
 
-    class UserGroupTestCase:
-      def __init__(self, machine, machine_user, nordvpn_user, nordvpn_group):
+    class NordvpnTestCase:
+      def __init__(self, machine, machine_user, nordvpn_user, nordvpn_group, check_gui=False):
         self.machine = machine
+        self.check_gui = check_gui
 
         self.machine_user = machine_user
         self.nordvpn_user = NORDVPN if nordvpn_user is None else nordvpn_user
@@ -126,6 +152,9 @@
         self.verify_norduserd_socket()
         self.verify_fileshare_socket()
         self.verify_nonmember_service()
+
+        if self.check_gui:
+          self.verify_gui_launches()
 
         self.machine.shutdown()
 
@@ -230,6 +259,18 @@
         self.machine.fail(f"test -e /tmp/{uid}-norduserd.sock")
         self.machine.fail("sudo -u mallory nordvpn status")
 
+      def verify_gui_launches(self):
+        user = self.machine_user
+        gui_path = "/run/current-system/sw/bin/nordvpn-gui"
+        # starts inside the user's session and inherits its display variables
+        self.machine.succeed(f"systemd-run --user -M {user}@ --unit=nordvpn-gui {gui_path}")
+        try:
+          # first launch shows the consent screen or the login screen
+          self.machine.wait_for_text("We value your privacy|Log in", timeout=120)
+          self.machine.succeed(f"pgrep -u {user} -f nordvpn-gui")
+        finally:
+          self.machine.screenshot("nordvpn-gui")
+
       def __verify_group_and_permissions(self, path, perm):
         # has the correct group
         actual_group, actual_perm = self.machine.succeed(
@@ -241,10 +282,10 @@
         assert actual_perm == perm, f"expected {path} permission {perm}, got {actual_perm}"
 
     test_cases = [
-      UserGroupTestCase(basic, machine_user=ALICE, nordvpn_user=None,  nordvpn_group=None),
-      UserGroupTestCase(userOnly, machine_user=BOB, nordvpn_user=BOB, nordvpn_group=None),
-      UserGroupTestCase(groupOnly, machine_user=ALICE, nordvpn_user=None,  nordvpn_group=BOB),
-      UserGroupTestCase(userAndGroup, machine_user=BOB, nordvpn_user=BOB, nordvpn_group=BOB),
+      NordvpnTestCase(basic, machine_user=ALICE, nordvpn_user=None,  nordvpn_group=None, check_gui=True),
+      NordvpnTestCase(userOnly, machine_user=BOB, nordvpn_user=BOB, nordvpn_group=None),
+      NordvpnTestCase(groupOnly, machine_user=ALICE, nordvpn_user=None,  nordvpn_group=BOB),
+      NordvpnTestCase(userAndGroup, machine_user=BOB, nordvpn_user=BOB, nordvpn_group=BOB),
     ]
 
     # NADA
@@ -253,7 +294,24 @@
     nada.fail("nordvpnd")
     nada.fail("nordvpn")
     nada.fail("norduserd")
+    nada.fail("command -v nordvpn-gui")
     nada.shutdown()
+
+    # GUI is on by default and brings graphics with it
+    withGui.start()
+    withGui.wait_for_unit("multi-user.target", timeout=60)
+    withGui.succeed("command -v nordvpn")
+    withGui.succeed("command -v nordvpn-gui")
+    withGui.succeed("test -e /run/opengl-driver")
+    withGui.shutdown()
+
+    # opting out of gui does not include graphics drivers
+    noGui.start()
+    noGui.wait_for_unit("nordvpnd", timeout=60)
+    noGui.succeed("command -v nordvpn")
+    noGui.fail("command -v nordvpn-gui")
+    noGui.fail("test -e /run/opengl-driver")
+    noGui.shutdown()
 
     for test_case in test_cases:
       test_case.run()
