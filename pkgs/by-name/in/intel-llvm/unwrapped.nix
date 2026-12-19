@@ -379,8 +379,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     inherit llvmMajorVersion;
 
-    # This hardening option causes compilation errors when compiling for amdgcn, spirv and others
-    hardeningUnsupportedFlags = [ "zerocallusedregs" ];
+    hardeningUnsupportedFlags = [
+      # This hardening option causes compilation errors when compiling for amdgcn, spirv and others
+      "zerocallusedregs"
+      # clang-based: no -fzero-init-padding-bits=
+      "zeroinitpaddingbits"
+    ];
   };
 
   meta = {

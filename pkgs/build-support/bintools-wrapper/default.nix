@@ -57,6 +57,7 @@
     "strictflexarrays1"
     "strictoverflow"
     "zerocallusedregs"
+    "zeroinitpaddingbits"
   ],
 }:
 
