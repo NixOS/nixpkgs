@@ -477,7 +477,7 @@ in
                 proxy_set_header Connection $frigate_forward_connection;
               '';
           };
-          "/live/jsmpeg" = {
+          "/live/jsmpeg/" = {
             proxyPass = "http://frigate-jsmpeg/";
             recommendedProxySettings = true;
             extraConfig =
