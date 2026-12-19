@@ -53,7 +53,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Sundtek MediaTV driver";
-    maintainers = [ lib.maintainers.simonvandel ];
+    maintainers = [ ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = lib.platforms.unix;
     license = lib.licenses.unfree;
