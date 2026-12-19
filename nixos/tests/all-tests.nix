@@ -1164,6 +1164,10 @@ in
   modularService = pkgsLinux.callPackage ../modules/system/service/systemd/test.nix {
     inherit evalSystem;
   };
+  modularUserService = runTest ./modular-user-service.nix;
+  modularUserServiceUnit = pkgsLinux.callPackage ../modules/system/service/systemd/user-test.nix {
+    inherit evalSystem;
+  };
   moduleStateRevisions = pkgs.callPackage ./moduleStateRevisions.nix { };
   molly-brown = runTest ./molly-brown.nix;
   mollysocket = runTest ./mollysocket.nix;
