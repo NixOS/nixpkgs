@@ -18,6 +18,7 @@
   libsodium,
   libsoup_3,
   openssl,
+  sqlite,
   unbound,
   webkitgtk_4_1,
   zeromq,
@@ -105,6 +106,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libsodium
     libsoup_3
     openssl
+    # libsqlite3-sys (via sqlx) links against the system SQLite
+    sqlite
     unbound
     webkitgtk_4_1
     zeromq
@@ -120,6 +123,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   preBuild = ''
+    export LIBGIT2_NO_VENDOR=0
+
     pushd src-gui
     typeshare --lang=typescript --output-file ./src/models/tauriModel.ts \
       ../swap/src ../monero-rpc-pool/src ../electrum-pool/src ../monero-sys/src \
