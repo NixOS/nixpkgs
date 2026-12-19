@@ -7,16 +7,16 @@
 
 buildNpmPackage rec {
   pname = "all-the-package-names";
-  version = "2.0.2625";
+  version = "2.0.2657";
 
   src = fetchFromGitHub {
     owner = "nice-registry";
     repo = "all-the-package-names";
     tag = "v${version}";
-    hash = "sha256-nv0mP7WQnSx43Ofb72vvP5WCI0C/ZD/sDkPPpps4rqs=";
+    hash = "sha256-bmNZ83PqSVbSk1wEA6OzfrxVud6e2wVK5cWn8GwbBM4=";
   };
 
-  npmDepsHash = "sha256-LnXdTgVRMONAwZwvoFcQvjgMNbk5ibQ3/5ISWhFM59I=";
+  npmDepsHash = "sha256-w3AWO0lU4VJwsq410LwALha6eJnnlnNvLavbu20tVXQ=";
 
   passthru.updateScript = nix-update-script { };
 
