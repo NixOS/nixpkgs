@@ -5,12 +5,12 @@
 }:
 buildDartApplication (finalAttrs: {
   pname = "melos";
-  version = "8.10.1";
+  version = "8.10.2";
   src = fetchFromGitHub {
     owner = "invertase";
     repo = "melos";
     tag = "melos-v${finalAttrs.version}";
-    hash = "sha256-nkJM6265dXO86rVNwWb7f6PQm7SCTC+rOtruTEfdU5o=";
+    hash = "sha256-cUjO7W6BabXdNmWjMXD+I206PI4TvHEw1uPKoyIj+4E=";
   };
 
   patches = [
@@ -23,14 +23,8 @@ buildDartApplication (finalAttrs: {
 
   # hard code the path to the melos templates
   preBuild = ''
-    substituteInPlace packages/melos/lib/src/common/utils.dart \
-      --replace-fail "final melosPackageFileUri = await Isolate.resolvePackageUri(melosPackageUri);" "return \"$out\";"
-    substituteInPlace packages/melos/lib/src/common/utils.dart \
-      --replace-fail "return p.normalize('\''${melosPackageFileUri!.toFilePath()}/../..');" " "
     substituteInPlace packages/melos/bin/melos.dart \
       --replace-fail "__NIX_MELOS_PACKAGE_ROOT__" "$out"
-    mkdir --parents $out
-    cp --recursive packages/melos/templates $out/
   '';
 
   passthru = {
