@@ -9329,14 +9329,6 @@ with pkgs;
 
   spyder = with python3.pkgs; toPythonApplication spyder;
 
-  ### SCIENCE / PHYSICS
-
-  yoda-with-root = lowPrio (
-    yoda.override {
-      withRootSupport = true;
-    }
-  );
-
   ### MISC
 
   brgenml1lpr = pkgsi686Linux.callPackage ../misc/cups/drivers/brgenml1lpr { };
