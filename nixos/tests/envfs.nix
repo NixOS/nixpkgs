@@ -19,6 +19,9 @@ in
 
   nodes.machine = {
     services.envfs.enable = true;
+    specialisation.extraFallback.configuration.services.envfs.extraFallbackPathCommands = ''
+      ln -s ${pkgs.hello}/bin/hello $out/hello
+    '';
   };
 
   testScript = ''
@@ -55,6 +58,11 @@ in
         machine.succeed("systemctl restart systemd-tmpfiles-resetup.service")
         machine.succeed("test \"$(readlink /bin)\" = usr/bin")
         machine.succeed("PATH= /bin/sh --version")
+
+    with subtest("switching applies a new fallback path to the running mount"):
+        machine.fail("PATH= /usr/bin/hello")
+        machine.succeed("/run/current-system/specialisation/extraFallback/bin/switch-to-configuration test")
+        machine.succeed("PATH= /usr/bin/hello")
 
     with subtest("initrd migrates a /bin directory to a symlink"):
         machine.succeed("rm /bin && mkdir /bin")
