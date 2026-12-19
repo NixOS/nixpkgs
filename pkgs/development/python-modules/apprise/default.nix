@@ -23,12 +23,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "apprise";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-NZs3Mgy3zRaaV6R1NGv+rM21B0swfGq6o697YnkLG1I=";
+    hash = "sha256-lyEW2MpnRRKy5UCK0tOSANiH203VhhxxHwzMorokMFs=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
