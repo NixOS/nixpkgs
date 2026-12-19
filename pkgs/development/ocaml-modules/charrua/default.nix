@@ -11,7 +11,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "charrua";
-  version = "3.2.1";
+  version = "3.3.0";
 
   __structuredAttrs = true;
 
@@ -19,7 +19,7 @@ buildDunePackage (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/mirage/charrua/releases/download/v${finalAttrs.version}/charrua-${finalAttrs.version}.tbz";
-    hash = "sha256-I/66d92SSIPTNgWiS0Quvmzoc+ZzvGNMLHuLgoQ8PgU=";
+    hash = "sha256-nslDlmaJL8TMn7Cycc2/YIamfVX9FgW6AQ4+Y5+B5oA=";
   };
 
   propagatedBuildInputs = [
