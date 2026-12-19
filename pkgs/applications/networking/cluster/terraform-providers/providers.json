@@ -1363,13 +1363,13 @@
     "vendorHash": "sha256-OHCnxqn09NyqsdTCRUJseNAL1DMpvl6Icu3YEzjLgPM="
   },
   "terraform-provider-openstack_openstack": {
-    "hash": "sha256-hr2Kht2KFZEGLb3C5uGF+gBzpOWg40dT499NNJALAsc=",
+    "hash": "sha256-Zfm+YmOU/ky3W8eEjPf2gQPu/r9/28e+NhDFcM+4zQg=",
     "homepage": "https://registry.terraform.io/providers/terraform-provider-openstack/openstack",
     "owner": "terraform-provider-openstack",
     "repo": "terraform-provider-openstack",
-    "rev": "v3.5.1",
+    "rev": "v3.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-e9bE6/K7owSguFuGEM9P15xUwYNvI5WiTrzMtHsKAYM="
+    "vendorHash": "sha256-5Uw0/cZYMk3HiMWOmTI0YcQbzrkg32pXdThGvJv/8v0="
   },
   "terraform-routeros_routeros": {
     "hash": "sha256-zi2/DVrUMlnnUV+P0KeIpHTkA73g6IKs/Yrsob4MoVM=",
