@@ -1,0 +1,12 @@
+diff --git a/src/icon/filetypeicon.cpp b/src/icon/filetypeicon.cpp
+index 672a2683..13129224 100644
+--- a/src/icon/filetypeicon.cpp
++++ b/src/icon/filetypeicon.cpp
+@@ -3,6 +3,7 @@
+ #include "filetypeicon.h"
+ #include "systemutil.h"
+ #include <QFileIconProvider>
++#include <QFileInfo>
+ static QFileIconProvider qfip;
+ using namespace Qt::StringLiterals;
+ using namespace albert;
