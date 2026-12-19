@@ -276,13 +276,6 @@ rec {
     };
   });
 
-  # Modify a stdenv so that it uses the Gold linker.
-  useGoldLinker = overrideMkDerivationArgs (args: {
-    env = (args.env or { }) // {
-      NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=gold";
-    };
-  });
-
   /*
     Copy the libstdc++ from the model stdenv to the target stdenv.
 
@@ -460,4 +453,7 @@ rec {
           };
       allowedRequisites = lib.mapNullable (rs: rs ++ [ bintools ]) (stdenv.allowedRequisites or null);
     });
+}
+// lib.optionalAttrs config.allowAliases {
+  useGoldLinker = throw "stdenvAdapters.useGoldLinker has been removed, since the gold linker has been removed from GNU binutils in Nixpkgs. Use the default linker, or stdenvAdapters.useMoldLinker for faster linking."; # Added 2026-12-03
 }
