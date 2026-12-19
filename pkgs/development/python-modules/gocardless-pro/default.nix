@@ -9,14 +9,14 @@
 }:
 buildPythonPackage rec {
   pname = "gocardless-pro";
-  version = "3.28.0";
+  version = "3.29.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gocardless";
     repo = "gocardless-pro-python";
     tag = "v${version}";
-    hash = "sha256-bFOX1mVgxCoJytp+7RnBAmaCnI71uCEOQZZ4M1ihp84=";
+    hash = "sha256-293oP2LlLFDkb1C8KC78AyC9nuUWGnx02MQ7COnChas=";
   };
 
   build-system = [ setuptools ];
