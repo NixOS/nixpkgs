@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  nix-update-script,
   cmake,
   ninja,
   SDL2,
@@ -35,6 +36,7 @@
   sirit,
   spirv-headers,
   stb,
+  tzdb_to_nx,
   unordered_dense,
   vulkan-headers,
   vulkan-loader,
@@ -54,8 +56,6 @@ let
     url = "https://raw.githubusercontent.com/flathub/org.yuzu_emu.yuzu/4abf1d239aba843180abfed58fa8541432fece5b/compatibility_list.json";
     hash = "sha256-OC22KdawYK9yKiffqc1rtgrBanVExYMi9jqhvkwMD6w=";
   };
-
-  nx_tzdb = callPackage ./nx_tzdb.nix { };
 
   # eden broken by latest httplib version bump
   # upstream likely not interested in fixes, actively looking to remove the dependency (https://git.eden-emu.dev/eden-emu/eden/issues/4194)
@@ -134,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
     stb
     simpleini
     spirv-headers
+    tzdb_to_nx
     vulkan-headers
     vulkan-memory-allocator
     vulkan-utility-libraries
@@ -162,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # use system libraries
     (lib.cmakeBool "CPMUTIL_FORCE_SYSTEM" true)
-    (lib.cmakeFeature "YUZU_TZDB_PATH" "${nx_tzdb}")
+    (lib.cmakeFeature "YUZU_TZDB_PATH" "${tzdb_to_nx}")
 
     # enable some optional features
     (lib.cmakeBool "YUZU_USE_QT_WEB_ENGINE" true)
@@ -195,18 +196,14 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    inherit nx_tzdb compat-list;
+    inherit tzdb_to_nx compat-list;
 
-    updateScript = writeScript "update-eden" ''
-      #!/usr/bin/env nix-shell
-      #!nix-shell -i bash -p nix-update
-
-      set -eu -o pipefail
-
-      # upstream has stray tags like test-tag2
-      nix-update eden --version-regex '^v([0-9.]+)$'
-      nix-update eden.nx_tzdb
-    '';
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "^v([0-9.]+)$"
+      ];
+    };
   };
 
   meta = {
