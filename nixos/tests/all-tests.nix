@@ -1686,6 +1686,7 @@ in
   rustical = runTest ./web-apps/rustical.nix;
   rustls-libssl = runTest ./rustls-libssl.nix;
   rxe = runTest ./rxe.nix;
+  ryzen-power-manager = runTest ./ryzen-power-manager.nix;
   sabnzbd = runTest ./sabnzbd.nix;
   sabnzbd-module = runTest ./sabnzbd-module.nix;
   salt = runTest ./salt.nix;
