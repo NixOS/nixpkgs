@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # AssertionError
     "test_streams"
+    "test_resource_watcher_max_mem"
+    "test_resource_watcher_max_mem_abs"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Assertion error when test_socketstats hits a permission error

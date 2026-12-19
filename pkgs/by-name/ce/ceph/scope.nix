@@ -14,7 +14,8 @@ lib.makeScope pkgs.newScope (self: {
   #   and default to that.
   # * The version that Ceph downloads if `-DWITH_SYSTEM_BOOST:BOOL=ON` is not given
   #   is declared in `cmake/modules/BuildBoost.cmake` line `set(boost_version ...)`.
-  ceph-boost = self.callPackage (
+  ceph-boost = self.callPackage ({ boost187 }: boost187) { };
+  ceph-boost-python = self.callPackage (
     { boost187, ceph-python }:
     boost187.override {
       enablePython = true;
