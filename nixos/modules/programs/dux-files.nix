@@ -10,12 +10,7 @@ let
 in
 {
   options.programs.dux-files = {
-    enable = lib.mkEnableOption ''
-      Dux Files, a standalone file manager for Wayland.
-
-      By default, the module enables Polkit and the setuid `pkexec` wrapper
-      to perform file operations as an administrator.
-      Set {option}`security.polkit.enablePkexecWrapper` to `false` to disable the wrapper'';
+    enable = lib.mkEnableOption "Dux Files, a standalone file manager for Wayland";
 
     package = lib.mkPackageOption pkgs "dux-files" { };
 
@@ -56,11 +51,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
     services.dbus.packages = [ cfg.package ];
-
-    security.polkit = {
-      enable = lib.mkDefault true;
-      enablePkexecWrapper = lib.mkDefault true;
-    };
 
     systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
 
