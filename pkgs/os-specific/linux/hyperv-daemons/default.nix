@@ -132,5 +132,6 @@ stdenv.mkDerivation {
     homepage = "https://kernel.org";
     maintainers = with lib.maintainers; [ peterhoeg ];
     platforms = kernel.meta.platforms;
+    license = kernel.meta.license;
   };
 }
