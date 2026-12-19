@@ -10,7 +10,6 @@
   cplex,
   fatrop,
   fetchFromGitHub,
-  fetchpatch2,
   gurobi,
   highs,
   hpipm,
@@ -20,6 +19,7 @@
   llvmPackages,
   mumps,
   ninja,
+  nix-update-script,
   osqp,
   pkg-config,
   pythonSupport ? false,
@@ -32,30 +32,21 @@
   superscs,
   spral,
   swig,
+  testers,
   tinyxml-2,
   withUnfree ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "casadi";
-  version = "3.8.1";
+  version = "3.8.2";
 
   src = fetchFromGitHub {
     owner = "casadi";
     repo = "casadi";
     tag = finalAttrs.version;
-    hash = "sha256-GY7Dyt53QE3+/aPB5oDRfZzpRLqKTGrxrmvihq4YJ2o=";
+    hash = "sha256-X14al1DHrD/yl7ItozSzM39RIsOq9lLuFcDh2tHL/us=";
   };
-
-  # fix python build
-  # ref. https://github.com/casadi/casadi/pull/4418 merged upstream
-  patches = lib.optionals pythonSupport [
-    (fetchpatch2 {
-      name = "add-missing-stub-guards.patch";
-      url = "https://github.com/casadi/casadi/commit/fc4b71177089c2fabbfc3a41dca8a6e40a0a81f4.patch?full_index=1";
-      hash = "sha256-/T9Fof36l/wEeKusI1teCcrax3Zg+fhpteBwnVjWr0o=";
-    })
-  ];
 
   postPatch = ''
     # fix case of hpipmConfig.cmake
@@ -197,6 +188,15 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  passthru = {
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+    updateScript = nix-update-script { };
+  };
+
   meta = {
     description = "Symbolic framework for numeric optimization";
     longDescription = ''
@@ -212,5 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl3Only;
     maintainers = with lib.maintainers; [ nim65s ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "casadi" ];
   };
 })
