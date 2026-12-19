@@ -18,6 +18,8 @@
         settings = {
           mqtt.enabled = false;
 
+          networking.listen.internal = 5010;
+
           cameras.test = {
             ffmpeg = {
               input_args = "-fflags nobuffer -strict experimental -fflags +genpts+discardcorrupt -r 10 -use_wallclock_as_timestamps 1";
@@ -73,7 +75,7 @@
     machine.log(machine.succeed("http --ignore-stdin --check-status --session=frigate get http://localhost/api/version"))
 
     # make unauthenticated api request
-    machine.log(machine.succeed("http --ignore-stdin --check-status get http://localhost:5000/api/version"))
+    machine.log(machine.succeed("http --ignore-stdin --check-status get http://localhost:5010/api/version"))
 
     # wait for a recording to appear
     machine.wait_for_file("/var/cache/frigate/test@*.mp4")
