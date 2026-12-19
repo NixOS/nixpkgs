@@ -3,8 +3,6 @@
   stdenv,
   fetchurl,
   expat,
-  gpgme,
-  libgcrypt,
   libxml2,
   libxslt,
   curl,
@@ -22,12 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--enable-openssl-backend"
   ];
 
   buildInputs = [
     expat
-    gpgme
-    libgcrypt
     libxml2
     libxslt
     curl
