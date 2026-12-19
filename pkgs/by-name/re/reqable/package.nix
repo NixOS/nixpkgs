@@ -15,7 +15,6 @@
   libdbusmenu,
   libdbusmenu-gtk3,
   libepoxy,
-  libgcrypt,
   libgpg-error,
   lz4,
   nspr,
@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     libdbusmenu
     libdbusmenu-gtk3
     libepoxy
-    libgcrypt
     libgpg-error
     lz4
     nspr
