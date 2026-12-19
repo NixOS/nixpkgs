@@ -10,13 +10,13 @@
 
 maven.buildMavenPackage rec {
   pname = "filius";
-  version = "2.14.0";
+  version = "2.15.0";
 
   src = fetchFromGitLab {
     owner = "filius1";
     repo = "filius";
     tag = "v${version}";
-    hash = "sha256-LXedyREtdinbxwg4CiC2ei7w5v/bZp8H6vwwHQ3GTwg=";
+    hash = "sha256-tXSDzhGweKNQv4Qazzreb+hMQV84uVdhHFSQ2W+rOWA=";
   };
 
   mvnHash = "sha256-PDBVNU07kCyulPZ3EFUS+RvnLxT/YpNara7RRm4npRM=";
