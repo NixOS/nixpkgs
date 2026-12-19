@@ -10,7 +10,7 @@
   # linux-only
   bubblewrap,
   socat,
-  pkgsStatic,
+  libseccomp,
 
   versionCheckHook,
   nix-update-script,
@@ -37,19 +37,21 @@ buildNpmPackage (finalAttrs: {
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    pkgsStatic.libseccomp
-    stdenv.cc.libc.static
+    libseccomp
+    # Keep libc.so ahead of libc.a for the filter generator.
+    stdenv.cc.libc
+    (stdenv.cc.libc.static or null)
   ];
 
   # node can't resolve .ts from .js
   postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+    # Only the installed helper needs to be static.
     substituteInPlace vendor/seccomp/build.ts \
-      --replace-fail \
-        "../build-common.js" \
-        "../build-common.ts" \
-      --replace-fail \
-        gcc \
-        cc
+      --replace-fail "../build-common.js" "../build-common.ts" \
+      --replace-fail "'gcc'" "'$CC'" \
+      --replace-fail "'strip'" "'$STRIP'" \
+      --replace-fail "'-static', " "" \
+      --replace-fail "join(OUT, 'apply-seccomp')," "join(OUT, 'apply-seccomp'), '-static',"
 
     node vendor/seccomp/build.ts
   '';
