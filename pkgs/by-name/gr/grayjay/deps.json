@@ -236,8 +236,8 @@
   },
   {
     "pname": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
-    "version": "8.0.33",
-    "hash": "sha256-Nqn16qXGa1LABaBTvTJKRQpedPPlFt4QFdakMVSQE90="
+    "version": "8.0.34",
+    "hash": "sha256-Uj69+1Jyp1460myFEVCR5OoBi1IIyzunV1L3ngsmBFY="
   },
   {
     "pname": "runtime.native.System",

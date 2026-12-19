@@ -48,14 +48,14 @@
   unzip,
 }:
 let
-  version = "21";
+  version = "25";
   justcefVersion = "22";
   src = fetchFromGitLab {
     domain = "gitlab.futo.org";
     owner = "videostreaming";
     repo = "Grayjay.Desktop";
     tag = version;
-    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
+    hash = "sha256-FKdkT/8rs//ZAGMfvuQjkyT7xqaIG5oPDVREM5H7oQk=";
     fetchSubmodules = true;
     fetchLFS = true;
   };
