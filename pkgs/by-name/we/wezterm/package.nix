@@ -29,6 +29,9 @@
   zlib,
   zstd,
   rcodesign,
+  withBash ? true,
+  withFish ? true,
+  withZsh ? true,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -66,10 +69,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
 
   nativeBuildInputs = [
-    installShellFiles
     ncurses # tic for terminfo
     pkg-config
     python3
+  ]
+  ++ lib.optionals (withBash || withFish || withZsh) [
+    installShellFiles
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     perl
@@ -106,12 +111,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
 
     install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
-    installShellCompletion --cmd wezterm \
-      --bash assets/shell-completion/bash \
-      --fish assets/shell-completion/fish \
-      --zsh assets/shell-completion/zsh
-
     install -Dm644 assets/wezterm-nautilus.py -t $out/share/nautilus-python/extensions
+  ''
+  + lib.optionalString (withBash || withFish || withZsh) ''
+    installShellCompletion --cmd wezterm \
+      ${lib.optionalString withBash "--bash assets/shell-completion/bash"} \
+      ${lib.optionalString withFish "--fish assets/shell-completion/fish"} \
+      ${lib.optionalString withZsh "--zsh assets/shell-completion/zsh"}
   '';
 
   preFixup =
@@ -145,6 +151,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # the headless variant is useful when deploying wezterm's mux server on remote severs
     headless = callPackage ./headless.nix { };
 
+    lib = import ./lib.nix { inherit lib; };
+
+    services.default = {
+      imports = [
+        (lib.modules.importApply ./service.nix { })
+      ];
+      wezterm.package = lib.mkDefault finalAttrs.finalPackage;
+    };
+
     terminfo =
       runCommand "wezterm-terminfo"
         {
@@ -162,6 +177,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
 
     updateScript = ./update.sh;
+
+    withPlugins = plugins: callPackage ./with-plugins.nix { inherit plugins; };
   };
 
   meta = {

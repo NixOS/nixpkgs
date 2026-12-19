@@ -7117,6 +7117,8 @@ with pkgs;
 
   nushellPlugins = recurseIntoAttrs (callPackage ../by-name/nu/nushell/plugins { });
 
+  weztermPlugins = recurseIntoAttrs (callPackage ../by-name/we/wezterm/plugins { });
+
   net-tools =
     # some platforms refer back to this from unixtools, so this is needed to
     # break the cycle
