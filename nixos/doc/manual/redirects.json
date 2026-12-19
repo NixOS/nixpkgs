@@ -400,6 +400,27 @@
   "book-nixos-manual": [
     "index.html#book-nixos-manual"
   ],
+  "contracts": [
+    "index.html#contracts"
+  ],
+  "contracts-consumers": [
+    "index.html#contracts-consumers"
+  ],
+  "contracts-providers": [
+    "index.html#contracts-providers"
+  ],
+  "contracts-connect": [
+    "index.html#contracts-connect"
+  ],
+  "contracts-provider-options": [
+    "index.html#contracts-provider-options"
+  ],
+  "contracts-second-consumer": [
+    "index.html#contracts-second-consumer"
+  ],
+  "contracts-change-provider": [
+    "index.html#contracts-change-provider"
+  ],
   "modular-service-composition": [
     "index.html#modular-service-composition"
   ],
