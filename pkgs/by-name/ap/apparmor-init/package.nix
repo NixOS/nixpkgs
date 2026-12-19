@@ -2,6 +2,7 @@
   lib,
   stdenv,
   which,
+  makeWrapper,
   replaceVars,
   perl,
   buildPackages,
@@ -13,6 +14,7 @@
   apparmor-parser,
 
   # runtime deps
+  gawk,
   gnused,
   gnugrep,
   systemd,
@@ -55,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     which
     perl
+    makeWrapper
   ];
 
   buildInputs = [
@@ -84,6 +87,17 @@ stdenv.mkDerivation (finalAttrs: {
     # However, the cost is low, it may be useful in the future or on non-NixOS systems, so install the systemd service too.
     "install-systemd"
   ];
+
+  # aa-remove-unknown lives in utils/, but it is a shell script that only needs
+  # rc.apparmor.functions from here. Installing it here lets the NixOS module
+  # reload apparmor.service without the Python-based apparmor-utils.
+  postInstall = ''
+    install -Dm755 ../utils/aa-remove-unknown $out/bin/aa-remove-unknown
+    substituteInPlace $out/bin/aa-remove-unknown \
+      --replace-fail "/lib/apparmor/rc.apparmor.functions" "$out/lib/apparmor/rc.apparmor.functions"
+    wrapProgram $out/bin/aa-remove-unknown \
+      --prefix PATH : ${lib.makeBinPath [ gawk ]}
+  '';
 
   strictDeps = true;
   __structuredAttrs = true;
