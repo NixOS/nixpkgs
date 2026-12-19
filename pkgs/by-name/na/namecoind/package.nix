@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
     homepage = "https://namecoin.org";
+    mainProgram = "namecoin";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.lukas-sgx ];
     platforms = lib.platforms.linux;
