@@ -46,7 +46,7 @@ maven.buildMavenPackage (finalAttrs: {
     freetype
   ];
 
-  # This is based on the instructins in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
+  # This is based on the instructions in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
   installPhase = ''
     runHook preInstall
 
@@ -56,24 +56,28 @@ maven.buildMavenPackage (finalAttrs: {
 
     makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator \
       --add-flags "--enable-preview" \
-      --add-flags "--enable-native-access=org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
+      --add-flags "--enable-native-access=javafx.graphics,org.cryptomator.frontend.fuse,org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
       --add-flags "--module-path '$out/share/cryptomator/mods'" \
       --add-flags "-Dfile.encoding='utf-8'" \
+      --add-flags "-Dcryptomator.adminConfigPath='/etc/cryptomator/config.properties'" \
       --add-flags "-Dcryptomator.logDir='@{userhome}/.local/share/Cryptomator/logs'" \
       --add-flags "-Dcryptomator.pluginDir='@{userhome}/.local/share/Cryptomator/plugins'" \
-      --add-flags "-Dcryptomator.settingsPath='@{userhome}/.config/Cryptomator/settings.json'" \
+      --add-flags "-Dcryptomator.settingsPath='@{userhome}/.config/Cryptomator/settings.json:@{userhome}/.Cryptomator/settings.json'" \
       --add-flags "-Dcryptomator.p12Path='@{userhome}/.config/Cryptomator/key.p12'" \
       --add-flags "-Dcryptomator.ipcSocketPath='@{userhome}/.config/Cryptomator/ipc.socket'" \
       --add-flags "-Dcryptomator.mountPointsDir='@{userhome}/.local/share/Cryptomator/mnt'" \
       --add-flags "-Dcryptomator.showTrayIcon=true" \
-      --add-flags "-Dcryptomator.buildNumber='nix-${finalAttrs.src.rev}'" \
+      --add-flags "-Dcryptomator.buildNumber='nix'" \
       --add-flags "-Dcryptomator.appVersion='${finalAttrs.version}'" \
       --add-flags "-Djava.net.useSystemProxies=true" \
-      --add-flags "-Xss20m" \
+      --add-flags "-Xss5m" \
       --add-flags "-XX:-UseBASE64Intrinsics" \
-      --add-flags "-Xmx512m" \
+      --add-flags "-Xmx256m" \
       --add-flags "-Dcryptomator.disableUpdateCheck=true" \
       --add-flags "-Dcryptomator.integrationsLinux.trayIconsDir='$out/share/icons/hicolor/symbolic/apps'" \
+      --add-flags "-Dcryptomator.integrationsLinux.autoStartCmd='cryptomator'" \
+      --add-flags "-Dcryptomator.networking.truststore.p12Path='/etc/cryptomator/certs.p12'" \
+      --add-flags "-Dcryptomator.hub.enableTrustOnFirstUse=true" \
       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
       --prefix PATH : "${
         lib.makeBinPath [
