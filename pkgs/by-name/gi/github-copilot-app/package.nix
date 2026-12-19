@@ -20,6 +20,7 @@
   libsoup_3,
   openssl_3_5,
   libayatana-appindicator,
+  libpulseaudio,
 }:
 
 let
@@ -73,6 +74,7 @@ stdenv.mkDerivation {
     libsoup_3
     openssl_3_5
     libayatana-appindicator
+    libpulseaudio
     stdenv.cc.cc.lib
   ];
 
