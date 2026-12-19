@@ -459,9 +459,6 @@ dont-distribute-packages:
  - claferwiki
  - clash
  - clash-lib-hedgehog
- - clash-protocols
- - clash-protocols-base
- - clash-vexriscv
  - classify-frog
  - classy-effects
  - classy-effects-th
