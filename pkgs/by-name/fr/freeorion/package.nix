@@ -35,10 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
-    (boost.override {
-      enablePython = true;
-      python = python3;
-    })
+    boost
+    python3.pkgs.boost
     (python3.withPackages (p: with p; [ pycodestyle ]))
     SDL2
     freetype
