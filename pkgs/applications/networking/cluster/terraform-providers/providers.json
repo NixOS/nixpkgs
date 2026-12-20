@@ -723,13 +723,13 @@
     "vendorHash": null
   },
   "ibm-cloud_ibm": {
-    "hash": "sha256-zQUFODCPy4s5jYndHUtI3Q/NHDy3WbeNrAEFrqDV0Ww=",
+    "hash": "sha256-TlWhI0VsdDPYqkzS7wL+Jo7caDUKSx3YVQeajxcT5Ug=",
     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
     "owner": "IBM-Cloud",
     "repo": "terraform-provider-ibm",
-    "rev": "v2.11.0",
+    "rev": "v2.12.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ADYQFEIbBsE8MSBMDf7ID2oEVVuWfPpp6g26w1w/bCo="
+    "vendorHash": "sha256-eHbvMwgNmu9UfLmy97QHiri8GXVsUnrmQJ72lH+PQd4="
   },
   "icinga_icinga2": {
     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
