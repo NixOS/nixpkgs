@@ -26,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-xbiNSg/Z+CA0x0DQfMNsWdA+TATyX6dCeW2Nf3L3Kfs=";
   };
 
+  patches = [
+    # https://github.com/aria2/aria2/pull/2358
+    ./nettle-4-compat.patch
+  ];
+
   strictDeps = true;
   nativeBuildInputs = [
     pkg-config
