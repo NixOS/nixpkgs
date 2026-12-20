@@ -46,13 +46,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ultrastardx";
-  version = "2026.12.0";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     owner = "UltraStar-Deluxe";
     repo = "USDX";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-5rRWKigUmqqaxOQ4mU81gk2LiXUIRuwIG+TRCmZ7UDA=";
+    hash = "sha256-sFTqoxEIT4nULF4Nb444G9XbBjtR1ln4WInvYXmt2Pk=";
   };
 
   nativeBuildInputs = [
