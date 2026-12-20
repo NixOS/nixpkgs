@@ -154,6 +154,7 @@ let
       linux = pkgs.glibc;
       darwin = pkgs.darwin.adv_cmds;
       freebsd = pkgs.freebsd.locale;
+      openbsd = pkgs.openbsd.locale;
       # technically just targeting glibc version
       # no obvious exec in manpage
       binlore = ''
