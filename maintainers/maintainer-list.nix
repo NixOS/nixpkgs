@@ -8128,6 +8128,12 @@
     name = "Jaiden Jones";
     keys = [ { fingerprint = "zfetx2opVnPHgBgEycfTBbFMwjC46kVXQgZsckFozQM"; } ];
   };
+  ducthinh2005 = {
+    email = "hihihahahaha342@gmail.com";
+    github = "Ducthinh2014123";
+    githubId = 285386381;
+    name = "Bui Duc Thinh";
+  };
   dudeofawesome = {
     email = "tourist-04.iced@icloud.com";
     github = "dudeofawesome";
