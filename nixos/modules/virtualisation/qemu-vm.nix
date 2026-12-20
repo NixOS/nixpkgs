@@ -106,8 +106,12 @@ let
       device =
         if cfg.qemu.diskInterface == "scsi" then
           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
+        else if cfg.qemu.diskInterface == "virtio" then
+          "-device virtio-blk-pci,${deviceOpts}"
+        else if cfg.qemu.diskInterface == "ide" then
+          "-device ide-hd,${deviceOpts}"
         else
-          "-device virtio-blk-pci,${deviceOpts}";
+          throw "Missing -device implementation for config.qemu.diskInterface=${cfg.qemu.diskInterface}";
     in
     "-drive ${driveOpts} ${device}";
 
