@@ -38,6 +38,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-nN/TdmKrNtQIyVhRzKlYPBEh8yGB1+CZli2fjlO/OTo=";
 
+  # https://github.com/jdx/mise/issues/16409
+  buildNoDefaultFeatures = stdenv.hostPlatform.isDarwin;
+  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [
+    "rustls-native-roots"
+    "self_update"
+    "vfox/vendored-lua"
+  ];
+
   nativeBuildInputs = [
     cmake
     installShellFiles
@@ -213,9 +221,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # much of the suite moved into the mise-util workspace crate
     "--package=mise"
     "--package=mise-util"
-    "--all-features"
-    "--no-fail-fast"
-  ];
+  ]
+  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "--all-features"
+  ++ [ "--no-fail-fast" ];
 
   # HTTP tests use mock servers that bind to localhost. Without this, darwin builds fail.
   __darwinAllowLocalNetworking = true;
