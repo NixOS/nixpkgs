@@ -49,13 +49,13 @@ in
 buildKodiAddon rec {
   pname = "sendtokodi";
   namespace = "plugin.video.sendtokodi";
-  version = "0.10.3";
+  version = "0.11.3";
 
   src = fetchFromGitHub {
     owner = "firsttris";
     repo = "plugin.video.sendtokodi";
     tag = "v${version}";
-    hash = "sha256-LCXeAgQ53FeNn5Z7iJJgDk4EsIedCgOFkrGREPIhi1o=";
+    hash = "sha256-CzA1TUNJygf+/hh7MLwLbneRWG/BEB8jwfP+HOy/Wwc=";
   };
 
   nativeBuildInputs = [ yq-go ];
