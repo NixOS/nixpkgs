@@ -98,6 +98,15 @@ buildNpmPackage (finalAttrs: {
     + lib.optionalString hostPlatform.isDarwin ''
       install -m755 ${nodePty}/spawn-helper "$ptyRoot/spawn-helper"
     ''
+  )
+  + lib.optionalString hostPlatform.isDarwin (
+    let
+      helpers = callPackage ./darwin-helpers.nix { inherit (finalAttrs) src version; };
+    in
+    ''
+      install -m755 ${helpers}/bin/rea-process-token-reader "$packageRoot/bridge/process/"
+      install -m755 ${helpers}/bin/rea-native-ui "$packageRoot/bridge/native/"
+    ''
   );
 
   nativeInstallCheckInputs = [ versionCheckHook ];
