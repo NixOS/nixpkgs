@@ -23,19 +23,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyreqwest";
-  version = "0.16.0";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MarkusSintonen";
     repo = "pyreqwest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1r+4ndq5da/wdQmwaJ7Tsp38BipjBaNJAvr94ze6FjE=";
+    hash = "sha256-RTOrDEZqd3EMgqPgk1xi5Ht/as8FhvdK1UIZ/SO4P3U=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-kFgIQSBj6Z6d8KTZsH6mIa33xexn0YYx3ijTy3IqnNE=";
+    hash = "sha256-G21os2Z4BL+cOAyIfcMQJiOrFkBRppPtHHIhMqpyYWw=";
   };
 
   build-system = [
@@ -73,6 +73,8 @@ buildPythonPackage (finalAttrs: {
     "test_assert_called_exact_count_failure"
     "test_assert_called_regex_matchers_display"
   ];
+
+  pytestFlags = [ "-vvv" ];
 
   disabledTestPaths = [
     # requires a running Docker daemon
