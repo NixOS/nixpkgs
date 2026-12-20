@@ -51,21 +51,15 @@ diff --git a/build_files/cmake/platform/platform_apple.cmake b/build_files/cmake
  endif()
  
  if(WITH_PUGIXML)
-@@ -411,12 +403,12 @@
-   " -Wl,-unexported_symbols_list,'${PLATFORM_SYMBOLS_MAP}'"
- )
- 
--if(${XCODE_VERSION} VERSION_EQUAL 15.0)
-+if(FALSE)
-   # V4.5 specific workaround: Enforce the legacy Xcode linker to avoid incorrect
-   # assembly generation caused by known bugs in the modern linker shipped with
-   # Xcode 15.0. See issue #148792 for details.
+@@ -431,7 +423,7 @@
+   #
+   # NOTE: Using ld_classic costs minutes of extra linking time.
    string(APPEND PLATFORM_LINKFLAGS " -Wl,-ld_classic")
--elseif(${XCODE_VERSION} VERSION_GREATER_EQUAL 15.0)
+-else()
 +elseif(FALSE)
-   if("${CMAKE_OSX_ARCHITECTURES}" STREQUAL "x86_64" AND WITH_LEGACY_MACOS_X64_LINKER)
-     # Silence "no platform load command found in <static library>, assuming: macOS".
-     #
+   # Silence "ld: warning: ignoring duplicate libraries".
+   #
+   # The warning is introduced with Xcode 15 and is triggered when the same library
 diff --git a/source/blender/blendthumb/CMakeLists.txt b/source/blender/blendthumb/CMakeLists.txt
 --- a/source/blender/blendthumb/CMakeLists.txt
 +++ b/source/blender/blendthumb/CMakeLists.txt
