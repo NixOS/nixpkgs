@@ -26,7 +26,7 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "pypdf";
-  version = "7.4.1";
+  version = "7.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
     tag = finalAttrs.version;
     # fetch sample files used in tests
     fetchSubmodules = true;
-    hash = "sha256-rtP2bQyj4qJlB9vNVxnRtCEVIivBKTlx7dc3zQZUFL0=";
+    hash = "sha256-j7Ztj0/COucuTYX+Ma7t3Xy5M0Z8morI/1kg3kWOWXc=";
   };
 
   outputs = [
