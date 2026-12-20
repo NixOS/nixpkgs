@@ -5,7 +5,7 @@
   anyio,
   buildPythonPackage,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pint,
   pytest-asyncio,
   pytest-cov-stub,
@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiocomelit";
-  version = "3.0.2";
+  version = "3.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiocomelit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pjCjlgL/KqCDh/s2ALuf0xU90hsonae1j1E3KqGhnbM=";
+    hash = "sha256-6opsgbIBe7KbZ6GBXcpchYzpN4vwuaFPBraYMdnTHxU=";
   };
 
   postPatch = ''
@@ -31,13 +31,13 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "setuptools>=84.2.1" "setuptools"
   '';
 
-  pythonRelaxDeps = [ "orjson" ];
+  pythonRelaxDeps = [ "pint" ];
 
   build-system = [ setuptools ];
 
   dependencies = [
     aiohttp
-    orjson
+    meteorjson
     pint
   ];
 
