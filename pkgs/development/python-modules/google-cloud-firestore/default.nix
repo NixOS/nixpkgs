@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-firestore";
-  version = "2.34.2";
+  version = "2.34.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "google-cloud-python";
     tag = "google-cloud-firestore-v${finalAttrs.version}";
-    hash = "sha256-mfJfy5CVIHdLu9vkim5q6hoLvE/kWJc4CvaC6GCYN9I=";
+    hash = "sha256-1ld7lCTsOh16cHlwSYh9nbipX47b5evqEypwPWOef7c=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-firestore";

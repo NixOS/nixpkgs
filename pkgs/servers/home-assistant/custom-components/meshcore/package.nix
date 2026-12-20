@@ -15,13 +15,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "meshcore-dev";
   domain = "meshcore";
-  version = "3.0.6";
+  version = "3.0.7";
 
   src = fetchFromGitHub {
     owner = "meshcore-dev";
     repo = "meshcore-ha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gXpHqc3/E86jE/pds/6TJo0YmXflUfcpc9QwlHYtfxc=";
+    hash = "sha256-4FlclhzjLmuHZRLOFPc7x/uFCyNvM3xin5fvoCU0bEw=";
   };
 
   dependencies = [

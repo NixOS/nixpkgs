@@ -14,18 +14,19 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "greghesp";
   domain = "bambu_lab";
-  version = "2.4.1";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "ha-bambulab";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yMWlv7sjhi5r7ZRKRF4z71VBDVWridMKDrwlW3U5oC4=";
+    hash = "sha256-A5nQd60CQbJJTzmWtxOKsdiooC9+U7m0FOYFhFK54ZM=";
   };
 
   dependencies = [ beautifulsoup4 ];
 
   nativeCheckInputs = [
+    homeassistant
     paho-mqtt
     pillow
     pytestCheckHook

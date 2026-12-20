@@ -92,6 +92,9 @@
       "-DWITH_OPENSSL=ON"
       # on darwin this defaults to ON but we want to build against unixodbc
       "-DWITH_IODBC=OFF"
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      "-DKRB5_CONFIG=${lib.getDev libkrb5}/bin/krb5-config"
     ];
 
     buildFlags = if stdenv.hostPlatform.isDarwin then [ "maodbc" ] else null;
