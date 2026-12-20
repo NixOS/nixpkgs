@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "term-image";
-  version = "0.7.2";
+  version = "0.7.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnonymouX47";
     repo = "term-image";
     tag = "v${version}";
-    hash = "sha256-uA04KHKLXW0lx1y5brpCDARLac4/C8VmVinVMkEtTdM=";
+    hash = "sha256-G6e3/3s0YMaWPC4kVPTzkTJpq0laEheRPuypEJBbg+w=";
   };
 
   # Override the overly strict `tool.pytest.ini_options.filterwarnings`
