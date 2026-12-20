@@ -23,6 +23,7 @@
   pkg-config,
   libxml2_13,
   libredirect,
+  lndir,
   ghostscript,
   pkgs,
   zlib,
@@ -232,7 +233,10 @@ buildFHSEnv {
   pname = "canon-cups-ufr2";
   version = version;
   executableName = "canon-cups-ufr2-fhs";
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    lndir
+    makeWrapper
+  ];
 
   # cnrsdrvufr2 and the proprietary helpers it starts are not all part of
   # the source tree we build above.  In particular, some of them use raw
@@ -269,8 +273,7 @@ buildFHSEnv {
   # entry point that CUPS or another helper may invoke directly.
   runScript = "${stdenv.shell} -c 'command=\"$1\"; shift; exec \"$command\" \"$@\"' --";
   extraInstallCommands = ''
-    cp -a ${driver}/. $out/
-    chmod -R u+w $out
+    lndir -silent ${driver} $out
 
     for binary in cnpkmoduleufr2r cnjbigufr2; do
       rm -f $out/bin/$binary
