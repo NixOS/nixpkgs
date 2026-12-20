@@ -528,8 +528,6 @@ self: super: with self; {
 
   aioquic = callPackage ../development/python-modules/aioquic { };
 
-  aioquic_1_2 = callPackage ../development/python-modules/aioquic_1_2 { };
-
   aioraven = callPackage ../development/python-modules/aioraven { };
 
   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
@@ -15155,6 +15153,14 @@ self: super: with self; {
   pydantic-monty = callPackage ../development/python-modules/pydantic-monty {
     inherit (pkgs) zstd;
   };
+
+  pydantic-monty-client = callPackage ../development/python-modules/pydantic-monty-client { };
+
+  pydantic-monty-runtime = callPackage ../development/python-modules/pydantic-monty-runtime {
+    inherit (pkgs) zstd;
+  };
+
+  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty_1 { };
 
   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
 

@@ -30,7 +30,6 @@
   p7zip,
   xgamma,
   gettext,
-  libstrangle,
   fluidsynth,
   xorg-server,
   xkbcomp,
@@ -52,7 +51,6 @@ let
     pulseaudio
     p7zip
     xgamma
-    libstrangle
     fluidsynth
     xorg-server
     setxkbmap
