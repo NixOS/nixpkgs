@@ -141,6 +141,19 @@ let
   ]
   ++ cfg.plugins
   ++ pluginRuntimeDeps;
+
+  # NetworkManager's bus policy only lets root send it arbitrary messages,
+  # and the bus applies that to signals too. Without this, the signals
+  # of a wpa_supplicant running as an unprivileged user never arrive.
+  wpaSupplicantSignalPolicy = pkgs.writeTextDir "share/dbus-1/system.d/nm-wpa_supplicant.conf" ''
+    <!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+     "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+    <busconfig>
+      <policy group="wpa_supplicant">
+        <allow send_destination="org.freedesktop.NetworkManager" send_type="signal"/>
+      </policy>
+    </busconfig>
+  '';
 in
 {
 
@@ -710,7 +723,11 @@ in
     security.polkit.enable = true;
     security.polkit.extraConfig = polkitConf;
 
-    services.dbus.packages = packages ++ pluginDbusDeps ++ optional (cfg.dns == "dnsmasq") pkgs.dnsmasq;
+    services.dbus.packages =
+      packages
+      ++ pluginDbusDeps
+      ++ optional (cfg.dns == "dnsmasq") pkgs.dnsmasq
+      ++ optional (!delegateWireless && !enableIwd) wpaSupplicantSignalPolicy;
 
     services.firewalld.packages = packages;
 
