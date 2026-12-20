@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "meslo-lg";
   version = "1.2.1";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   srcs = [
     (fetchurl {
       url = "https://raw.githubusercontent.com/andreberg/Meslo-Font/09a431d546d211130352c28eb0466e5d7d5aeaf0/dist/v${finalAttrs.version}/Meslo%20LG%20v${finalAttrs.version}.zip";
