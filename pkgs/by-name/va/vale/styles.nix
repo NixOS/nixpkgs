@@ -46,12 +46,12 @@ in
 {
   alex = buildStyle rec {
     name = "alex";
-    version = "0.3.0";
+    version = "0.3.1";
     src = fetchFromGitHub {
       owner = "errata-ai";
       repo = "alex";
       rev = "v${version}";
-      hash = "sha256-mCkk50GwmiI4mVClWWCSMj/e3IBKOBej5tUDi2UG6U8=";
+      hash = "sha256-f00U01wEruK+2Da30vytgCcqk6GDzK+21cLwWy43JGI=";
     };
     meta = {
       description = "Vale-compatible implementation of the guidelines enforced by the alex linter";
