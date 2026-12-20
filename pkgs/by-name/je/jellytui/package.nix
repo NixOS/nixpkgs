@@ -7,7 +7,7 @@
   openssl,
   makeWrapper,
 }:
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jellytui";
   version = "0.1.5";
 
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage {
   ];
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   postInstall = ''
@@ -48,4 +48,4 @@ rustPlatform.buildRustPackage {
     maintainers = with lib.maintainers; [ yanek ];
     mainProgram = "jellytui";
   };
-}
+})

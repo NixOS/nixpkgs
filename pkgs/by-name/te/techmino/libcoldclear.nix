@@ -15,7 +15,7 @@ let
   };
 in
 
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libcoldclear";
   version = "0.1.0";
 
@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage {
     sed -i 's%git = "https://github.com/MinusKelvin/pcf", rev = "64cd955"%path = "../pcf"%g' */Cargo.toml
     ln -s ${pcf} pcf
     cd c-api
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoLock = {
@@ -48,4 +48,4 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ chayleaf ];
   };
-}
+})
