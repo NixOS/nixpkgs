@@ -1,20 +1,20 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchFromGitHub,
   python3Packages,
   installFonts,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "xits-math";
   version = "1.302";
 
   src = fetchFromGitHub {
     owner = "aliftype";
     repo = "xits";
-    rev = "v${finalAttrs.version}";
-    sha256 = "1x3r505dylz9rz8dj98h5n9d0zixyxmvvhnjnms9qxdrz9bxy9g1";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4SXfV/q5dZx0tdLCvWv3PX7Qki0QJdnQz+lT3wooefQ=";
   };
 
   nativeBuildInputs =
