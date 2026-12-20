@@ -12,4 +12,6 @@ mkDerivation {
 
   buildInputs = [ libevent ];
   extraNativeBuildInputs = [ byacc ];
+
+  meta.mainProgram = "slaacd";
 }

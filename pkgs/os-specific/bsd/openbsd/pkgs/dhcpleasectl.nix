@@ -4,4 +4,5 @@ mkDerivation {
 
   extraPaths = [ "sbin/dhcpleased" ];
 
+  meta.mainProgram = "dhcpleasectl";
 }

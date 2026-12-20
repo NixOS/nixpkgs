@@ -4,4 +4,5 @@ mkDerivation {
 
   extraPaths = [ "sbin/slaacd" ];
 
+  meta.mainProgram = "slaacctl";
 }
