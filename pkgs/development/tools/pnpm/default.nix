@@ -49,6 +49,14 @@ let
       version = "10.34.7";
       hash = "sha256-xyn2U44AXSNIiZEEZv0cTESv+wso6obZP8+IqhrvppQ=";
     };
+    "11_27_0" = {
+      version = "11.27.0";
+      hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
+      knownVulnerabilities = [
+        "CVE-2026-151531"
+        "CVE-2026-151532"
+      ];
+    };
     "11" = {
       version = "11.29.1";
       hash = "sha256-gNs8Vqk+kVJo6eD0TPmN9BvoEaABS8Abu5wacy/CEc8=";

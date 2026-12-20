@@ -12,7 +12,7 @@
   python3,
   srcOnly,
   removeReferencesTo,
-  pnpm_11,
+  pnpm_11_27_0,
   fetchPnpmDeps,
   pnpmConfigHook,
   versionCheckHook,
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     node-gyp
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_27_0
   ];
 
   buildInputs = [
@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       patches
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_27_0;
     fetcherVersion = 4;
     hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
   };
