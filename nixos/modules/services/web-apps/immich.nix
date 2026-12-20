@@ -426,6 +426,9 @@ in
       postgresEnv
       // redisEnv
       // {
+        IMMICH_THIRD_PARTY_SOURCE_URL = "https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/im/immich/package.nix";
+        IMMICH_THIRD_PARTY_BUG_FEATURE_URL = "https://github.com/NixOS/nixpkgs/issues?q=immich";
+        IMMICH_THIRD_PARTY_DOCUMENTATION_URL = "https://wiki.nixos.org/wiki/Immich";
         IMMICH_HOST = cfg.host;
         IMMICH_PORT = toString cfg.port;
         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
