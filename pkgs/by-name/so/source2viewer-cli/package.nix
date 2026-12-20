@@ -44,6 +44,9 @@ buildDotnetModule (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "Source2Viewer-CLI";
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ cr0n ];
+    maintainers = with lib.maintainers; [
+      cr0n
+      iedame
+    ];
   };
 })
