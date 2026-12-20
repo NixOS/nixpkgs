@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vhost-device-sound";
-  version = "0.2.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "rust-vmm";
     repo = "vhost-device";
     tag = "vhost-device-sound-v${finalAttrs.version}";
-    hash = "sha256-MJRjnJewT1kyy37QzjJ0OToEwdZMZkKxtbyGees/vYU=";
+    hash = "sha256-9eLjjMwiLPCEXoOVqKs0pbvbJ8Isdx0GjquRaNq4LaM=";
   };
 
-  cargoHash = "sha256-PXJZouhPeylpqX/FLY7pmX+eV+IanRqHSwaJriXFhw8=";
+  cargoHash = "sha256-tNnet/2c84SOCNsF8wQ0SqazsL4XI6g0C3RGIuI2qvg=";
 
   nativeBuildInputs = [
     pkg-config
@@ -27,6 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     alsa-lib
     pipewire
+  ];
+
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "alsa-backend"
+    "pw-backend"
   ];
 
   cargoBuildFlags = [
