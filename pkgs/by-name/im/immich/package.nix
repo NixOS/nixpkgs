@@ -143,6 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
   };
 
+  patches = [
+    # Add env var to disable the database config layer
+    ./0001-add-config-ignore-db-env.patch
+  ];
+
   postPatch = ''
     substituteInPlace server/src/services/database-backup.service.ts \
       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'

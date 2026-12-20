@@ -218,6 +218,15 @@ in
         };
       };
     };
+    ignoreDBConfig = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Force declarative configuration via {option}`services.immich.settings`.
+        When true, the settings stored in the database are ignored
+        and editing settings via the web UI is disabled.
+      '';
+    };
 
     machine-learning = {
       enable =
@@ -426,6 +435,7 @@ in
           if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
         }:${toString cfg.machine-learning.port}";
         IMMICH_CONFIG_FILE = "/run/immich/config.json";
+        IMMICH_CONFIG_IGNORE_DB = lib.boolToString cfg.ignoreDBConfig;
       };
 
     services.immich.machine-learning.environment = {
