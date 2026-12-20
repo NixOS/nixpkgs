@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  installFonts,
   unzip,
 }:
 let
@@ -21,18 +22,16 @@ in
 stdenv.mkDerivation {
   inherit pname version;
 
-  nativeBuildInputs = [ unzip ];
+  nativeBuildInputs = [
+    installFonts
+    unzip
+  ];
 
   sourceRoot = ".";
 
   unpackPhase = ''
     unzip -j ${meslo-lg}
     unzip -j ${meslo-lg-dz}
-  '';
-
-  installPhase = ''
-    mkdir -p $out/share/fonts/truetype
-    cp *.ttf $out/share/fonts/truetype
   '';
 
   outputHashAlgo = "sha256";
