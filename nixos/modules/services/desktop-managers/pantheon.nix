@@ -195,6 +195,7 @@ in
         gnome-session
         pantheon.gala
         pantheon.gnome-settings-daemon
+        pantheon.elementary-bluetooth-daemon
         pantheon.elementary-session-settings
         pantheon.elementary-settings-daemon
         pantheon.pantheon-agent-polkit
@@ -209,18 +210,19 @@ in
         "org.gnome.SettingsDaemon.XSettings.service"
       ];
 
-      systemd.user.services."io.elementary.settings-daemon" = {
-        # https://github.com/NixOS/nixpkgs/issues/81138
-        wantedBy = [ "gnome-session-initialized.target" ];
-        # The daemon might launch external applications via g_app_info_launch.
-        environment.PATH = lib.mkForce null;
-      };
-
-      systemd.user.services."io.elementary.desktop.agent-polkit" = {
-        # Same as above.
-        wantedBy = [ "gnome-session-initialized.target" ];
-        environment.PATH = lib.mkForce null;
-      };
+      systemd.user.services =
+        lib.genAttrs
+          [
+            "io.elementary.settings-daemon"
+            "io.elementary.desktop.agent-polkit"
+            "io.elementary.bluetooth"
+          ]
+          (_: {
+            # https://github.com/NixOS/nixpkgs/issues/81138
+            wantedBy = [ "gnome-session-initialized.target" ];
+            # These services might launch external applications via g_app_info_launch.
+            environment.PATH = lib.mkForce null;
+          });
 
       # Global environment
       environment.systemPackages =
