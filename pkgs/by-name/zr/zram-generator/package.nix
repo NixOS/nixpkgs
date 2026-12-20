@@ -9,6 +9,7 @@
   systemdLibs,
   kmod,
   nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,12 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA=";
   };
 
-  # RFE: Include Cargo.lock in sources
+  # Upstream does not include a Cargo.lock on purpose
   # https://github.com/systemd/zram-generator/issues/65
   cargoLock.lockFile = ./Cargo.lock;
 
   postPatch = ''
-    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
     substituteInPlace Makefile \
       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
     substituteInPlace src/generator.rs \
@@ -47,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preBuild = ''
     # embedded into the binary at build time
-    # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
+    # https://github.com/systemd/zram-generator/blob/v1.2.1/Makefile#LL11-L11C56
     export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
   '';
 
@@ -67,7 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tests = {
       inherit (nixosTests) zram-generator;
     };
-    updateScript = ./update.sh;
+    updateScript = nix-update-script {
+      extraArgs = [ "--generate-lockfile" ];
+    };
   };
 
   meta = {
