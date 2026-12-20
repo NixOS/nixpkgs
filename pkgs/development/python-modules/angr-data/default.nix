@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "angr-data";
-  version = "0.2.0";
+  version = "0.3.0";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
     owner = "angr";
     repo = "angr-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xnU3XWvYsQGaCFy2GEwkJvsVbZcg7pHqDXUEIftDRNg=";
+    hash = "sha256-Y1NZa/M/oZZh6m2CwBq9NGxPE7p4HZuqqaH9fm9ywJo=";
   };
 
   build-system = [ setuptools ];

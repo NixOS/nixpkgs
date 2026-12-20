@@ -131,6 +131,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     # error: variable 'empty_string' is uninitialized when passed as a const pointer argument here
     substituteInPlace lib/rt64/src/contrib/imgui/imgui_widgets.cpp \
       --replace-fail "IMSTB_TEXTEDIT_CHARTYPE empty_string;" "IMSTB_TEXTEDIT_CHARTYPE empty_string = 0;"
+
+    # Fix llvm 22+ error:
+    # error: incompatible pointer types passing 'Actor *' (aka 'struct Actor *') to
+    # parameter of type 'EnTest7 *' (aka 'struct EnTest7 *') [-Wincompatible-pointer-types]
+    substituteInPlace patches/skip_sos.c \
+      --replace-fail "func_80AF2350(thisx, play);" "func_80AF2350(this, play);"
   '';
 
   # This is required or else nothing will build

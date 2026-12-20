@@ -7,7 +7,7 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  version = "5.2";
+  version = "5.3.post0";
   pname = "roman";
   pyproject = true;
 
@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
     owner = "zopefoundation";
     repo = "roman";
     tag = finalAttrs.version;
-    hash = "sha256-ZtwHlS3V18EqDXJxTTwfUdtOvyQg9GbSArV7sOs1b38=";
+    hash = "sha256-WAT0TLCP0RzBAk5eQq8GwpoGFTyJMMjjwWvUDTVNecM=";
   };
 
   build-system = [ setuptools_80 ];
@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
     description = "Integer to Roman numerals converter";
     changelog = "https://github.com/zopefoundation/roman/blob/${finalAttrs.version}/CHANGES.rst";
     homepage = "https://pypi.org/project/roman/";
-    license = lib.licenses.psfl;
+    license = lib.licenses.zpl21;
     maintainers = with lib.maintainers; [ sigmanificient ];
     mainProgram = "roman";
   };

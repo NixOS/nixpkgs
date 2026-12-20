@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (
         ./web-ui-package-json.patch
       ];
 
-      npmDepsHash = "sha256-jeNoQ884pv3mfigZ7srLSVMFbvE04zXd/2XxqN5t0LI=";
+      npmDepsHash = "sha256-e81IWZoxLU437Km3Qzqi7UoEok6T0daaUQk6AmmC7mI=";
 
       nativeBuildInputs = [ openapi-generator-cli ];
 
@@ -46,25 +46,28 @@ rustPlatform.buildRustPackage (
   in
   {
     pname = "warpgate";
-    version = "0.30.6";
+    version = "0.32.0";
 
     src = fetchFromGitHub {
       owner = "warp-tech";
       repo = "warpgate";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
+      hash = "sha256-T4IfRoofoZc8WfeR3xOiJUQ4wiKZqYM3zZEUX2DejrY=";
     };
 
-    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
+    cargoHash = "sha256-wP+NJ54PeiALALKaZtJgTY6/AuSOupJYK1zMWuBGdiw=";
 
     patches = [
       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
+      ./rustc-compat.patch
     ];
 
     env = {
       # uses nightly feature: gethostname, once_cell_try
       RUSTC_BOOTSTRAP = true;
       RUSTFLAGS = "--cfg tokio_unstable";
+      # trim-paths is still unstable in cargo; must be the string "true"
+      CARGO_UNSTABLE_TRIM_PATHS = "true";
     };
 
     nativeBuildInputs = [

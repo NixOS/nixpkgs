@@ -11,7 +11,7 @@
   fd,
   jq,
   pnpmConfigHook,
-  pnpm_10,
+  pnpm_12,
   which,
 
   # runtime
@@ -22,7 +22,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "peertube";
-  version = "8.3.2";
+  version = "9.0.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Chocobozzz";
     repo = "PeerTube";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x41ngH8fiuMm0xG/YP+qRQRWJ9bGd5vFae6aoK3j6qk=";
+    hash = "sha256-7JUNqVb5b8GxHxLFJDMkIKjdgI6v1wEn6FKaUGAE5wU=";
   };
 
   outputs = [
@@ -42,9 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-nGmDbJ+2ChGccC5cGJuG/Cbc/QVqH0t0S9/M/hbGY8A=";
+    pnpm = pnpm_12;
+    fetcherVersion = 5;
+    hash = "sha256-4GADhDU5MfY7phykV7nylu08injxfw73lr1txdkEG80=";
   };
 
   nativeBuildInputs = [
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     fd
     jq
     pnpmConfigHook
-    pnpm_10
+    pnpm_12
     nodejs_24
     which
   ];

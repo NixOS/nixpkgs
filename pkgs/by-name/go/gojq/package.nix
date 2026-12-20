@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gojq";
-  version = "0.12.20";
+  version = "0.12.21";
 
   src = fetchFromGitHub {
     owner = "itchyny";
     repo = "gojq";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Hg1q7xfzRzscehGkm4+N8j6ssaCrGuG9GbB2SlOhXg8=";
+    hash = "sha256-Kvp+QRe1Bl8cAgmweqyCP3Ydjah5tCmH2VoN9/yqHrA=";
   };
 
   vendorHash = "sha256-/Grt8GUozoYu6GiVzHweyNmfnEmMoI+MrcSBw4hd5oI=";

@@ -9,19 +9,19 @@
 }:
 
 let
-  version = "1.1.16919734";
+  version = "1.1.17205650";
   platformData = {
     x86_64-linux = fetchurl {
       url = "https://dl.google.com/android/cli/${version}/linux_x86_64/android-cli";
-      hash = "sha256-mAN4Td8k1GmZKe7OUZ/6iwZq+pork71YdJs8bSyq7uw=";
+      hash = "sha256-shL9FHIfTY6zhNpykBIwVGvGcneiEesfQe8y+WSJaYE=";
     };
     aarch64-linux = fetchurl {
       url = "https://dl.google.com/android/cli/${version}/linux_arm64/android-cli";
-      hash = "sha256-qmCxPQ7yLmci3oVn4GbOYDtasRFX2jsh162I7v4gTD0=";
+      hash = "sha256-aJyPnqjqjZi9YoQK5eGCaKozK6ghmwFWUUgo0pOuGFo=";
     };
     aarch64-darwin = fetchurl {
       url = "https://dl.google.com/android/cli/${version}/darwin_arm64/android-cli";
-      hash = "sha256-tVnIuHNztDvTtLukVkyICJgcG3S8fhiqQfVb9q88P1s=";
+      hash = "sha256-fg3ShLTw5h1xXYfjOQX3ermgSislZ88S8PVqmeSKqfY=";
     };
   };
 
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
       #!/usr/bin/env nix-shell
       #!nix-shell -i bash -p curl gnugrep coreutils common-updater-scripts
       set -eu -o pipefail
-      latestVersion="$(curl -sS https://developer.android.com/tools/agents/android-cli/release-notes.md.txt | grep -E "^## Version" | head -n1 | cut -d' ' -f3 | cut -d- -f3-)"
+      latestVersion="$(curl -sS https://dl.google.com/android/cli/latest/linux_x86_64/METADATA | grep "^version=" | cut -d'=' -f2)"
       for platform in ${toString finalAttrs.meta.platforms}; do
         update-source-version android-cli "$latestVersion" --ignore-same-version --source-key=passthru.platformData.$platform
       done

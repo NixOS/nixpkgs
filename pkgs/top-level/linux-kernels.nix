@@ -539,8 +539,6 @@ in
 
         vmware = callPackage ../os-specific/linux/vmware { };
 
-        x86_energy_perf_policy = callPackage ../os-specific/linux/x86_energy_perf_policy { };
-
         xone =
           if lib.versionAtLeast kernel.version "5.4" then callPackage ../os-specific/linux/xone { } else null;
 
@@ -602,6 +600,7 @@ in
         rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
         rtl8821ce = throw "rtl8821ce has been removed due to lack of maintenance"; # Added 2026-07-22
         vm-tools = self.mm-tools;
+        x86_energy_perf_policy = lib.warnOnInstantiate "x86_energy_perf_policy has been moved to toplevel." pkgs.x86_energy_perf_policy; # added 2026-12-13
         xmm7360-pci = throw "Support for the XMM7360 WWAN card was added to the iosm kmod in mainline kernel version 5.18";
         amdgpu-pro = throw "amdgpu-pro was removed due to lack of maintenance"; # Added 2024-06-16
         kvdo = throw "kvdo was removed, because it was added to mainline in kernel version 6.9"; # Added 2024-07-08

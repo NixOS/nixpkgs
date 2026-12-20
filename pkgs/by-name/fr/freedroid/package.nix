@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation rec {
   pname = "freedroid";
-  version = "1.9.1";
+  version = "1.9.2";
 
   src = fetchFromGitHub {
     owner = "ReinhardPrix";
     repo = "FreedroidClassic";
     tag = "freedroid-${version}-sdl2-port";
-    hash = "sha256-4w4d0hJEEZItLZLaujrFDgPDYSZxKz9tkE1S95dnkh8=";
+    hash = "sha256-hUWYp82AbR0NqBU0oAuzVEW/ooHxzRcsZG2cjvExg6g=";
   };
 
   nativeBuildInputs = [

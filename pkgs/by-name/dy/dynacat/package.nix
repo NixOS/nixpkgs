@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "dynacat";
-  version = "3.0.3";
+  version = "3.0.4";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "Panonim";
     repo = "dynacat";
     tag = finalAttrs.version;
-    hash = "sha256-ljJAAvwEy6qR48fatbHxDplc/bsLbuV9qsJ3Dzyys9k=";
+    hash = "sha256-qeiD6PO88WRl1VWhDNFfQGvk5PdDhZ02bf6jaZS4V+g=";
   };
 
-  vendorHash = "sha256-lq1iJ0ZiKt68jFrVs6TJMewbO1kswhew8b4nh94ufjk=";
+  vendorHash = "sha256-/ksmji8K/qUw8XjCJjPHO+79YbHZMQEZpm82CSOmRss=";
 
   ldflags = [
     "-s"

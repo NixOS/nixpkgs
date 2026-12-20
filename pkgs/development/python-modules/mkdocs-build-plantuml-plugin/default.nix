@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mkdocs-build-plantuml";
-  version = "2.1.0";
+  version = "2.1.1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "christo-ph";
     repo = "mkdocs_build_plantuml";
     tag = finalAttrs.version;
-    hash = "sha256-KTtZXeMZwbrx1M6Keu9BzT3GmarsVx9kEmn63rwHatI=";
+    hash = "sha256-JNA9k8FKibJ7KlVKD88xPn41hSkLtgU49rcHLIpdFhc=";
   };
 
   # There's only one substitution, no patch is needed.

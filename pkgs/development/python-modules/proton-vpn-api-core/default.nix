@@ -35,19 +35,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "proton-vpn-api-core";
-  version = "6.2.0";
+  version = "6.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "python-proton-vpn-api-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HxzDc6qw4/J4or5E1/nFwMlEy/gq+PkFLEzPR01OWHM=";
+    hash = "sha256-26m09Z6TfF24oqE9nbQG8ZX3wIUN4YUOtMegty7x2vU=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-5h+3HNrPXJPLz674nscObGFdChcMlkamVwdav8WMGvw=";
+    hash = "sha256-dn59sbkSuIQJd6+jiqLDPSKENWl9NidHxisXRkIYrZs=";
   };
 
   # https://github.com/ProtonVPN/python-proton-vpn-api-core/issues/44

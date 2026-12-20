@@ -13,19 +13,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiolibrenms";
-  version = "0.0.4";
+  version = "0.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mib1185";
     repo = "aiolibrenms";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2f52QmCcwk5VX7+Wy21agNmkyjQ94jAs8P5v0n/DAHE=";
+    hash = "sha256-6YNt42DHPQ+pIX6//avSsAda9W0K4qVE103Zzup1QSM=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.0.0" setuptools
+      --replace-fail "setuptools==84.2.1" setuptools
   '';
 
   build-system = [ setuptools ];

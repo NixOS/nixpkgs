@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "skoda-public-api";
-  version = "1.4.0";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mobility-lab-vsb";
     repo = "skoda-public-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZWptcESI/tL7dIfXty4IFek1wAccpWeLCXSksqQZdTM=";
+    hash = "sha256-RJDYAyKr42FJ/ZVVOXzukaNHHJPwXtzI20AxU1Jyskg=";
   };
 
   build-system = [ setuptools ];

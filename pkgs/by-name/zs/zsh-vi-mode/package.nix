@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "zsh-vi-mode";
-  version = "0.12.0";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "jeffreytse";
     repo = "zsh-vi-mode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=";
+    hash = "sha256-ZIg6LC2q0Er5g1cqoFjxx3q6lqHDSSw0G+h6okNRrzw=";
   };
 
   __structuredAttrs = true;

@@ -5,6 +5,7 @@
 
   # nativeBuildInputs
   autoreconfHook,
+  glib,
   intltool,
   pkg-config,
   rustPlatform,
@@ -34,8 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eLRK1fNl/vCs7pR78BglN87/axh8G/gYvZv0dQzzy8c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # gdbus-codegen
+    gtk3 # gtk-update-icon-cache
     intltool
     pkg-config
     rustPlatform.cargoSetupHook

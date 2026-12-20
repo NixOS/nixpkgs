@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "2.3.2";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "maximhq";
     repo = "bifrost";
     tag = "transports/v${version}";
-    hash = "sha256-qkAn7D/fZkCumpwjD11gSF5MSUKZqQ2/HojYxJJJcCg=";
+    hash = "sha256-Gse5xgnkLjdq6Vsrl3bkEOmRDS3ud9JpqVRnkk+NDDU=";
   };
 
   ui = buildNpmPackage {
@@ -24,7 +24,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/ui";
 
-    npmDepsHash = "sha256-sH7vaaCBRLSwDUNj/C1mwQtaQ+1Ft8AJkILHnugkceQ=";
+    npmDepsHash = "sha256-JtaSXBfz7toZ8gF9Jjq5iveV/b5obQNhA9VvjyvDky0=";
 
     # The default `build` script also copies its output into the Go tree, which
     # lies outside this source root; `build-enterprise` only runs the build.
@@ -46,7 +46,7 @@ buildGo127Module (finalAttrs: {
 
   modRoot = "transports";
   subPackages = [ "bifrost-http" ];
-  vendorHash = "sha256-0Pp/BY4OSUf7TVcjxsFOF9eq2kOg7oX07tVx2okplEA=";
+  vendorHash = "sha256-g5gaow/qIONa9/KL9g2kWB1D0jso/hlF5uC2/YEkNAw=";
 
   doCheck = false;
 

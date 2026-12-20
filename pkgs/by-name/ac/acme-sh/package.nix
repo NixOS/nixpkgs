@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "acme.sh";
-  version = "3.1.7";
+  version = "3.1.8";
 
   src = fetchFromGitHub {
     owner = "acmesh-official";
     repo = "acme.sh";
     tag = finalAttrs.version;
-    hash = "sha256-7ipUGuq45M1hnIH70XfjrxvPngFbAn93iSxlWB5Ggds=";
+    hash = "sha256-13alEsQyPY3a36Z2S2bbjxYFA+x4d3wWZ620e+20ezo=";
   };
 
   nativeBuildInputs = [

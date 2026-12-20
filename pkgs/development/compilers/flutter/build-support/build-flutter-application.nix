@@ -102,8 +102,8 @@ lib.extendMkDerivation {
           }/bin/dart"
 
           export HOME="$NIX_BUILD_TOP"
-          flutter config $flutterFlags --no-analytics &>/dev/null # mute first-run
-          flutter config $flutterFlags --enable-linux-desktop >/dev/null
+          flutter config "''${flutterFlags[@]}" --no-analytics &>/dev/null # mute first-run
+          flutter config "''${flutterFlags[@]}" --enable-linux-desktop >/dev/null
         '';
 
         pubGetScript =
@@ -206,7 +206,7 @@ lib.extendMkDerivation {
 
             mkdir -p build/flutter_assets/fonts
 
-            flutter build linux -v --split-debug-info="$debug" $flutterBuildFlags
+            flutter build linux -v --split-debug-info="$debug" "''${flutterBuildFlags[@]}"
 
             runHook postBuild
           '';
@@ -275,7 +275,7 @@ lib.extendMkDerivation {
 
             mkdir -p build/flutter_assets/fonts
 
-            flutter build web -v $flutterBuildFlags
+            flutter build web -v "''${flutterBuildFlags[@]}"
 
             runHook postBuild
           '';

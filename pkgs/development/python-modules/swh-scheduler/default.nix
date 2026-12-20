@@ -39,7 +39,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "swh-scheduler";
-  version = "3.6.0";
+  version = "3.6.1";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -48,7 +48,7 @@ buildPythonPackage (finalAttrs: {
     owner = "devel";
     repo = "swh-scheduler";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QcVC/H0La6BMR72GdJg0kDznTbPZChmTlrzqCQwKdDs=";
+    hash = "sha256-0A1H+l7rxSRzW8tOwHW8zuBEc40WeH/aOqNI4IShiZc=";
   };
 
   build-system = [

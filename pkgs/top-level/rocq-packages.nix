@@ -212,6 +212,7 @@ let
       parseque = callPackage ../development/rocq-modules/parseque { };
       pocklington = callPackage ../development/rocq-modules/pocklington { };
       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
+      read-file = callPackage ../development/rocq-modules/read-file { };
       reglang = callPackage ../development/rocq-modules/reglang { };
       relation-algebra = callPackage ../development/rocq-modules/relation-algebra { };
       rewriter = callPackage ../development/rocq-modules/rewriter { };

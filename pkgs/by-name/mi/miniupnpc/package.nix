@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   cmake,
   versionCheckHook,
   nixosTests,
@@ -31,7 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
+
+  # Shebang of external-ip
+  buildInputs = [ bashNonInteractive ];
 
   cmakeFlags = [
     (lib.cmakeBool "UPNPC_BUILD_SHARED" (!stdenv.hostPlatform.isStatic))

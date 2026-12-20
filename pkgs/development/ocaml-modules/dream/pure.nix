@@ -12,11 +12,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "dream-pure";
-  version = "1.0.0";
+  version = "2.0.0";
+
+  minimalOCamlVersion = "4.13";
 
   src = fetchurl {
     url = "https://github.com/camlworks/dream/releases/download/${finalAttrs.version}/dream-${finalAttrs.version}.tbz";
-    hash = "sha256-vrNn6aviUJfGxDxGbm7ZrDJJI9sKzczazoNl9SEPhW4=";
+    hash = "sha256-MAI179MiB6eUhnODu/lYzkFNH8qPvd+eybNBp39/psg=";
   };
 
   buildInputs = [ lwt_ppx ];

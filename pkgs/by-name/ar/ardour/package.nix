@@ -71,6 +71,7 @@
   libjpeg,
   optimize ? true, # disable to print Lua DSP script output to stdout
   videoSupport ? true,
+  nix-update-script,
 }:
 let
   videoInputs = [
@@ -87,14 +88,14 @@ let
 
   generic = stdenv.mkDerivation (finalAttrs: {
     pname = "ardour";
-    version = "9.10";
+    version = "9.11";
 
     # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
     # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
     src = fetchgit {
       url = "git://git.ardour.org/ardour/ardour.git";
       tag = finalAttrs.version;
-      hash = "sha256-0325KN8TccXPP9OCyah60zHbsI8WrFNianOf8CvrcUU=";
+      hash = "sha256-V2q9ccDcH/UPbBEkI5pHPKQVDWcF/6fzD/EPmpOiePg=";
     };
 
     patches = [
@@ -217,6 +218,13 @@ let
       ./waf test
       runHook postHook
     '';
+
+    passthru.updateScript = nix-update-script {
+      extraArgs = [
+        "--url"
+        "https://github.com/Ardour/ardour"
+      ];
+    };
 
     meta = {
       description = "Multi-track hard disk recording software";

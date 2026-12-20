@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "gopodder";
-  version = "1.4.4";
+  version = "1.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cbrgm";
     repo = "gopodder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Yu9cbUoorRUnerUKH6ShYMw2RAXdluucJk8uyWIx2FA=";
+    hash = "sha256-ji5CujyQqEzQic6HTeFGrYj/F7QodaIY+XOeX+mFhDM=";
   };
 
-  vendorHash = "sha256-3hhXSwnS+NaonupkVuCy9uVUTnYBEXHpinWnYNF0UxI=";
+  vendorHash = "sha256-QUwC8xj3rHh1NMbOUqSVyx4RnFdlh2N10DzIku1C52g=";
 
   dontPatchELF = true;
 

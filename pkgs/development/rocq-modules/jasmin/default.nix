@@ -20,13 +20,15 @@
     in
     with lib.versions;
     lib.switch coq.coq-version [
-      (case (range "9.0" "9.1") "2026.09.0")
+      (case (isEq "9.3") "2026.09.1")
+      (case (range "9.0" "9.1") "2026.09.1")
       (case (range "8.20" "9.1") "2026.03.4")
       (case (isEq "8.19") "2025.02.2")
       (case (isEq "8.18") "2024.07.4")
     ] null;
   releaseRev = v: "v${v}";
 
+  release."2026.09.1".hash = "sha256-2JU26l9S2ifNv6vIyYmc2Tuslp4ka0gTFYu7QyLSX0A=";
   release."2026.09.0".hash = "sha256-PPhfiNIp2S8kTFL/xJHOZfNrCkG6FcrYSRmcglluQtw=";
   release."2026.03.4".hash = "sha256-fR3FRl2+N2XEnhplk9GnSP4LfTHZKk22O9w9slS3xe4=";
   release."2026.03.3".hash = "sha256-LY3683WHT0A3pXpszGAl8tkc7fCy5RufuPBVedBk298=";

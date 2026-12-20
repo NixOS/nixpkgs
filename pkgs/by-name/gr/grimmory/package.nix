@@ -17,18 +17,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "grimmory";
-  version = "3.5.1";
+  version = "3.6.0";
   src = fetchFromGitHub {
     owner = "grimmory-tools";
     repo = "grimmory";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vyANDumLIeEPPwlj7gE9qnFvTc0snBUElZ7N8eyQBE4=";
+    hash = "sha256-Cx1R7JZjEwzAQ99Xf5WvcQXALwOtaYX/DRvC2Q/HbjI=";
   };
-
-  patches = [
-    # gradle.fetchDeps fetches jacoco 0.8.15 instead of 0.8.14
-    ./patch-jacoco-version.patch
-  ];
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
@@ -69,6 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dorg.gradle.java.home=${jdk25_headless.home}"
     "-Dfile.encoding=utf-8"
   ];
+
+  gradleUpdateScript = ''
+    runHook preBuild
+    runHook preGradleUpdate
+
+    TARGETARCH=amd64 gradle nixDownloadDeps
+    TARGETARCH=arm64 gradle nixDownloadDeps
+    runHook postGradleUpdate
+  '';
 
   preConfigure = ''
     cp -r ${finalAttrs.frontend} frontend-dist

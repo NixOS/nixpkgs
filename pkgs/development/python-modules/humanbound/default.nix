@@ -1,6 +1,11 @@
 {
   lib,
   anthropic,
+  azure-identity,
+  azure-keyvault-secrets,
+  azure-mgmt-authorization,
+  azure-mgmt-resource,
+  azure-monitor-query,
   buildPythonPackage,
   certifi,
   click,
@@ -31,19 +36,24 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "humanbound";
-  version = "2.15.0";
+  version = "2.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "humanbound";
     repo = "humanbound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EqoZfxHhIUFQcDGlA4rSx3vsChBZ8q09FgSHSdso0Vw=";
+    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
+    azure-identity
+    azure-mgmt-resource
+    azure-mgmt-authorization
+    azure-monitor-query
+    azure-keyvault-secrets
     certifi
     click
     httpx
@@ -118,6 +128,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "humanbound" ];
+
+  __darwinAllowLocalNetworking = true;
 
   passthru.updateScript = nix-update-script { };
 

@@ -17,6 +17,7 @@
   pyrate-limiter,
   pyshark,
   pytest-asyncio,
+  pytest-benchmark,
   pytestCheckHook,
   pyyaml,
   vacuum-map-parser-roborock,
@@ -28,20 +29,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-roborock";
-  version = "7.15.2";
+  version = "7.26.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Python-roborock";
     repo = "python-roborock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9sfmdBws/F1D0tDGVr7YyzK7vr9AYYPJ5nfcrtyduiE=";
+    hash = "sha256-4PHNnlFauzD8SAQ/OYTszAdH5BEjcjFBkavasSr7diI=";
   };
-
-  pythonRelaxDeps = [
-    "protobuf"
-    "pycryptodome"
-  ];
 
   build-system = [ hatchling ];
 
@@ -68,6 +64,7 @@ buildPythonPackage (finalAttrs: {
     aioresponses
     freezegun
     pytest-asyncio
+    pytest-benchmark
     pytestCheckHook
     syrupy_5
     writableTmpDirAsHomeHook

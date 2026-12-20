@@ -2,11 +2,10 @@
   stdenv,
   fetchFromGitHub,
   lib,
-  nettle,
+  openssl,
   nix-update-script,
   rustPlatform,
   pkg-config,
-  runCommand,
 }:
 
 rustPlatform.buildRustPackage rec {
@@ -31,7 +30,12 @@ rustPlatform.buildRustPackage rec {
     rustPlatform.bindgenHook
   ];
 
-  propagatedBuildInputs = [ nettle ];
+  buildInputs = [ openssl ];
+
+  buildNoDefaultFeatures = true; # default features builds nettle-sys
+  buildFeatures = [
+    "crypto-openssl"
+  ];
 
   # Tests will parse the symbols, on darwin we have two issues:
   # - library name is hardcoded to librpm_sequoia.so
@@ -43,8 +47,13 @@ rustPlatform.buildRustPackage rec {
     "dev"
   ];
 
-  # Ensure the generated .pc file gets the correct prefix
-  env.PREFIX = placeholder "out";
+  env = {
+    # Ensure the generated .pc file gets the correct prefix
+    PREFIX = placeholder "out";
+    # https://github.com/rpm-software-management/rpm-sequoia/blob/8e0b76e1e75c83d7d8e6f38976b0c83b52ebe7ee/tests/symbols.rs#L12-L15
+    # unit tests by default re-invoke `cargo build`, which ignores nixpkgs custom build flags (such as using openssl instead of nettle backend)
+    TEST_DONT_BUILD_LIB = true;
+  };
 
   # Install extra files, the same as this is done on fedora:
   # https://src.fedoraproject.org/rpms/rust-rpm-sequoia/blob/f41/f/rust-rpm-sequoia.spec#_81

@@ -39,6 +39,7 @@
   wayland-scanner,
   zenity,
   # for passthru.tests
+  freerdp,
   sdl12-compat,
   sdl2-compat,
   sdl3-image,
@@ -59,6 +60,8 @@
   vulkanSupport ? true,
   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+  # to enable private/undocumented features
+  extraDefines ? { },
 }:
 
 assert lib.assertMsg (
@@ -207,6 +210,10 @@ stdenv.mkDerivation (finalAttrs: {
     ))
   ];
 
+  env = lib.optionalAttrs (extraDefines != { }) {
+    NIX_CFLAGS_COMPILE = toString (lib.mapAttrsToList (n: v: "-D${n}=${toString v}") extraDefines);
+  };
+
   doCheck = true;
 
   postInstall = ''
@@ -247,6 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
       // sdl2-compat.tests
       // {
         inherit
+          freerdp
           sdl12-compat
           sdl2-compat
           sdl3-image

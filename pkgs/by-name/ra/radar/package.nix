@@ -9,20 +9,20 @@
   nix-update-script,
 }:
 let
-  version = "1.21.0";
+  version = "1.23.1";
 
   src = fetchFromGitHub {
     owner = "skyhook-io";
     repo = "radar";
     tag = "v${version}";
-    hash = "sha256-ph5BlKowY4KFs7sbr41UoJKkVb7AbftdGE8uGYaJk2s=";
+    hash = "sha256-TadriOlpiZZHiZHb9qcM01apC6nB4xjjxKL7xepj3Lc=";
   };
 
   frontend = buildNpmPackage {
     pname = "radar-web";
     inherit version src;
 
-    npmDepsHash = "sha256-rjYw5mveqCmxUoce4d/6gt3q9AlSxeSGpjuHsaWGAdk=";
+    npmDepsHash = "sha256-NXNvqHpzN5jNHQHKeSYvXWdi+qK+XwXvslbXJiMdjmo=";
     npmDepsFetcherVersion = 2;
 
     npmWorkspace = "web";
@@ -40,7 +40,7 @@ buildGoModule (finalAttrs: {
 
   __structuredAttrs = true;
 
-  vendorHash = "sha256-GsOiggDPrTkDfh7JOmzTRr0oEigUSbH7WKPY5VVH8gU=";
+  vendorHash = "sha256-Gz6k3iDEcAUPFE7lMQhBKRnjKVrMRoQFKWsh1N3ojj4=";
 
   subPackages = [ "cmd/explorer" ];
 

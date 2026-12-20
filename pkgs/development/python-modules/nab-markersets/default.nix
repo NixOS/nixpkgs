@@ -2,6 +2,7 @@
   buildPythonPackage,
   hatchling,
   nab,
+  nab-resolver,
   packaging,
 }:
 
@@ -15,6 +16,7 @@ buildPythonPackage (finalAttrs: {
   build-system = [ hatchling ];
 
   dependencies = [
+    nab-resolver
     packaging
   ];
 

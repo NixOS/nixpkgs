@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "diylc";
-  version = "6.11.0";
+  version = "6.12.0";
 
   src = fetchurl {
     url = "https://github.com/bancika/diy-layout-creator/releases/download/v${finalAttrs.version}/diylc-${finalAttrs.version}-universal.zip";
-    hash = "sha256-zlQ1MOz++hybI0i7H0yZ/GhSNZQRut9+w22QNqsrTs0=";
+    hash = "sha256-n4JR9jbUcZu7Fx4xFXZsha8Y47qtJvwOnUIXnEeP01Y=";
   };
 
   nativeBuildInputs = [

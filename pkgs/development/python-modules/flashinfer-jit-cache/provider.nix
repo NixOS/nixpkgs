@@ -60,6 +60,9 @@ torch.stdenv.mkDerivation {
     postPatch
     ;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     buildPython
     ninja

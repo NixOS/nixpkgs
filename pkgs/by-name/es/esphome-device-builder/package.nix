@@ -34,14 +34,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "esphome-device-builder";
-  version = "1.28.1";
+  version = "1.28.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "device-builder";
     tag = finalAttrs.version;
-    hash = "sha256-CSRklaJAnV9++fzsz1pI9LpgyyfGMHdmQbwOh7Lgbzs=";
+    hash = "sha256-M94EeuDv9eoLcP3hOO9cqlCsceo/N/8Fe11PT5biDgc=";
   };
 
   nativeBuildInputs = with pythonPackages; [
@@ -63,6 +63,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     fnv-hash-fast
     ifaddr
     icmplib
+    meteorjson
+    meteorjson-orjson
     mashumaro
     orjson
     pyyaml

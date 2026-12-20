@@ -9,6 +9,7 @@
   protobuf,
   installShellFiles,
   makeBinaryWrapper,
+  rust-bindgen,
   versionCheckHook,
   librusty_v8 ? callPackage ./rusty-v8 { },
   aws-lc,
@@ -88,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     makeBinaryWrapper
   ]
+  # Failure invoking external bindgen! External bindgen command failed.
+  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [ rust-bindgen ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
 
   configureFlags = lib.optionals stdenv.cc.isClang [
@@ -145,6 +148,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
           "x64"
         else if stdenv.hostPlatform.isRiscV64 then
           "riscv64"
+        else if stdenv.hostPlatform.isLoongArch64 then
+          "loongarch64"
         else
           throw "Unsupported architecture";
     in
@@ -318,6 +323,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "x86_64-linux"
       "aarch64-linux"
       "riscv64-linux"
+      "loongarch64-linux"
       "aarch64-darwin"
     ];
   };

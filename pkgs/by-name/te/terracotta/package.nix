@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # remove android-specific git dependency
     sed -i '/EasyTier.git/d' Cargo.toml
 
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     daemon_plist="$out/Library/LaunchAgents/org.nixos.terracotta.daemon.plist"

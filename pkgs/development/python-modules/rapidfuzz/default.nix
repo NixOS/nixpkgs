@@ -6,6 +6,7 @@
   clang-tools,
   cmake,
   cython,
+  hatch-fancy-pypi-readme,
   ninja,
   scikit-build-core,
   numpy,
@@ -18,28 +19,25 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rapidfuzz";
-  version = "3.14.6";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "RapidFuzz";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yE0YH7WVjULPoxAp5keYIy5/kzdDxpWyHFSMObtCiXA=";
+    hash = "sha256-yJPfLS/BlPPEkG1bPLLaInMFd5m4Wc0YuicO4KeV/TM=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "Cython >=3.1.6, <3.3.0" "Cython >=3.1.6"
-
-    # https://github.com/rapidfuzz/RapidFuzz/commit/377d0c0ace35bbb4683180ebf110414dfff11abb
-    substituteInPlace tests/distance/test_init.py \
-      --replace-fail 'str_len = 2**32' 'str_len = 2**32 - 1'
+      --replace-fail "Cython >=3.1.6, <3.4.0" "Cython >=3.1.6"
   '';
 
   build-system = [
     cmake
     cython
+    hatch-fancy-pypi-readme
     ninja
     scikit-build-core
   ]

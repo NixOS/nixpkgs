@@ -9,13 +9,13 @@
 
 buildPecl (finalAttrs: {
   pname = "luasandbox";
-  version = "4.1.4";
+  version = "4.2.1";
 
   src = fetchFromGitHub {
     owner = "wikimedia";
     repo = "mediawiki-php-luasandbox";
     tag = finalAttrs.version;
-    hash = "sha256-9P+222eKSKRHkq+IydYf14k2azUJWByHX0we4IdAKkI=";
+    hash = "sha256-BL2nJcZr0f4nJ6C5ICssQmThDmNDdsStbYdgDmP1BsU=";
   };
 
   nativeBuildInputs = [ pkg-config ];

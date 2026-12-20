@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "harbor-python";
-  version = "1.6.0";
+  version = "1.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Harbor-Systems";
     repo = "harbor-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-868eU9viOJvCv7DGEIPW/NEtFSwOjZkBNAd+ScQmCEk=";
+    hash = "sha256-1Fa1L5klcGWxcMBGU12Nqo9nlbMWxt3UM6tKPpbjnL0=";
   };
 
   build-system = [ hatchling ];

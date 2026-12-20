@@ -22,13 +22,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rocketchat-desktop";
-  version = "4.19.4";
+  version = "4.20.0";
 
   src = fetchFromGitHub {
     owner = "RocketChat";
     repo = "Rocket.Chat.Electron";
     tag = finalAttrs.version;
-    hash = "sha256-/9iIC2+pjV+nAOxxygtRgm6sCdYL7wDSmiRUS/1KEEw=";
+    hash = "sha256-BhU0nN9xvSgvwO3kIqnf90lqgNcqxN9R+SIALFnIJq8=";
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/RocketChat/Rocket.Chat.Electron/blob/master/package.json#L187
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-iFLLePb3lL7cBu9E6v3MuwycRwuY/y5f+JXmWpdWqNw=";
+    hash = "sha256-hlkKfm+u9cdQcKKjGwazbbeL5+xbn2O7XJQA0g213eY=";
   };
 
   nativeBuildInputs = [

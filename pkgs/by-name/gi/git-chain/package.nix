@@ -3,7 +3,7 @@
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
-  libz,
+  zlib,
   openssl,
   git,
   nix-update-script,
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    libz
+    zlib
     openssl
   ];
 

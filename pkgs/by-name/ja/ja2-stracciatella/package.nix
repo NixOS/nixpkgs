@@ -11,6 +11,8 @@
   SDL2,
   fltk,
   lua5_3,
+  libGL,
+  libGLU,
   miniaudio,
   rapidjson,
   sol2,
@@ -19,24 +21,30 @@
 
 let
   stringTheory = fetchurl {
-    url = "https://github.com/zrax/string_theory/archive/3.8.tar.gz";
-    hash = "sha256-mq7pW3qRZs03/SijzbTl1txJHCSW/TO+gvRLWZh/11M=";
+    url = "https://github.com/zrax/string_theory/archive/3.9.tar.gz";
+    hash = "sha256-m7CpaXMZlkR5+BPZxh48Wh9X9+ilvG2xTLp0ia3cP0k=";
   };
 
   magicEnum = fetchurl {
     url = "https://github.com/Neargye/magic_enum/archive/v0.8.2.zip";
     hash = "sha256-oQ+mUDB8YJULcSploz+0bprJbqclhc+p/Pmsn1AsAes=";
   };
+
+  # sol2 3.5.0 does not compile with GCC >= 15; upstream ja2 carries these
+  # fixes in dependencies/lib-sol2/getter/gcc-15.patch for its vendored copy.
+  sol2' = sol2.overrideAttrs (prevAttrs: {
+    patches = (prevAttrs.patches or [ ]) ++ [ ./sol2-gcc-15.patch ];
+  });
 in
 stdenv.mkDerivation rec {
   pname = "ja2-stracciatella";
-  version = "0.21.0";
+  version = "0.22.1";
 
   src = fetchFromGitHub {
     owner = "ja2-stracciatella";
     repo = "ja2-stracciatella";
     tag = "v${version}";
-    hash = "sha256-zMCFDMSKcsYz5LjW8UJbBlSmuJX6ibr9zIS3BgZMgAg=";
+    hash = "sha256-26fOolu6Ru/0Xs4qLJfGLW1H5nekidyL0KHzpwMW/Y0=";
   };
 
   patches = [
@@ -66,10 +74,23 @@ stdenv.mkDerivation rec {
     SDL2
     fltk
     lua5_3
+    libGL
+    libGLU
     rapidjson
-    sol2
+    sol2'
     gtest
   ];
+
+  # ja2 includes `<miniaudio.h>` and `extras/stb_vorbis.c` relative to
+  # MINIAUDIO_INCLUDE_DIR, but miniaudio's CMake install does not ship
+  # stb_vorbis.c. Assemble a complete include tree in the build directory.
+  preConfigure = ''
+    miniaudioInclude=$NIX_BUILD_TOP/miniaudio-include
+    mkdir -p "$miniaudioInclude"
+    cp -r --no-preserve=mode ${lib.getDev miniaudio}/include/miniaudio/. "$miniaudioInclude/"
+    cp ${miniaudio.src}/extras/stb_vorbis.c "$miniaudioInclude/extras/stb_vorbis.c"
+    cmakeFlagsArray+=("-DMINIAUDIO_INCLUDE_DIR=$miniaudioInclude")
+  '';
 
   cargoRoot = "rust";
 
@@ -80,14 +101,13 @@ stdenv.mkDerivation rec {
       src
       cargoRoot
       ;
-    hash = "sha256-5KZa5ocn6Q4qUeRmm7Tymgg09dr6aZoAuJvtF32CXNg=";
+    hash = "sha256-57WTdQDBvPLr76qlFqute6720NMAwyCdni+EYiaAn6s=";
   };
 
   cmakeFlags = [
     (lib.cmakeBool "FLTK_SKIP_FLUID" true) # otherwise `find_package(FLTK)` fails
     (lib.cmakeBool "LOCAL_LUA_LIB" false)
     (lib.cmakeBool "LOCAL_MINIAUDIO_LIB" false)
-    (lib.cmakeFeature "MINIAUDIO_INCLUDE_DIR" "${miniaudio}")
     (lib.cmakeBool "LOCAL_RAPIDJSON_LIB" false)
     (lib.cmakeBool "LOCAL_SOL_LIB" false)
     (lib.cmakeBool "LOCAL_GTEST_LIB" false)
@@ -101,8 +121,6 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    # Fails to build on x86_64-linux as of 2025-03-16 and potentially earlier
-    broken = true;
     description = "Jagged Alliance 2, with community fixes";
     license = lib.licenses.mkLicense {
       shortName = "strategyFirst";
@@ -111,6 +129,6 @@ stdenv.mkDerivation rec {
       free = false;
     };
     homepage = "https://ja2-stracciatella.github.io/";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.bendlas ];
   };
 }

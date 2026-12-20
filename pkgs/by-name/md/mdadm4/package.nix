@@ -10,6 +10,7 @@
   udev,
   udevCheckHook,
   gitUpdater,
+  kmod,
   nixosTests,
 }:
 
@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
   doInstallCheck = true;
 
   postPatch = ''
+    substituteInPlace util.c \
+      --replace-fail '"modprobe md_mod"' '"${lib.getExe' kmod "modprobe"} md_mod"'
+
     sed -e 's@/lib/udev@''${out}/lib/udev@' \
         -e 's@ -Werror @ @' \
         -e 's@/usr/sbin/sendmail@${system-sendmail}/bin/sendmail@' -i Makefile
@@ -76,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      inherit (nixosTests) systemd-initrd-swraid;
+      inherit (nixosTests) swraid-stage2 systemd-initrd-swraid;
       installer-swraid = nixosTests.installer.swraid;
     };
     updateScript = gitUpdater {

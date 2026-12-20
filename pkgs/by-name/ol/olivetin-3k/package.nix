@@ -16,18 +16,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "olivetin";
-  version = "3000.22.0";
+  version = "3000.24.1";
 
   src = fetchFromGitHub {
     owner = "OliveTin";
     repo = "OliveTin";
     tag = finalAttrs.version;
-    hash = "sha256-UNPLfYzz0Ad3oUycl4r16YAd0Jj+mZVnKOxA4nf4hGI=";
+    hash = "sha256-kK+PuDE15QcdZyokJPTNHhD3w9b90ML7JYu73xnuEB4=";
   };
 
   modRoot = "service";
 
-  vendorHash = "sha256-NYAEwN9k9DeXiU9yJySV+MsKa12H4DSDYHpBlaYMnAQ=";
+  vendorHash = "sha256-qAMjz8vXR512/NAIKYRAhCQbnF+Mnq9fW/mSvyyk0oo=";
 
   subPackages = [ "." ];
 
@@ -75,14 +75,14 @@ buildGoModule (finalAttrs: {
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-4tdEtzcw81G1d8R8R1Y1VTZec+qQWJ9PN96Sh9tWGQU=";
+    outputHash = "sha256-0RVDVeQeiZG3D34VQCir8mfSYqVEqxjlJP8eHM4OCbs=";
   };
 
   webui = buildNpmPackage {
     pname = "olivetin-webui";
     inherit (finalAttrs) version src;
 
-    npmDepsHash = "sha256-2QPTOcvIsw80qdEA0awYDQxclvLQ/baspl5tXyTc0iM=";
+    npmDepsHash = "sha256-E0vtAmbdZmkPDOf6dExLHDmy57IMBjOh0mxq1kwubfg=";
 
     sourceRoot = "${finalAttrs.src.name}/frontend";
 

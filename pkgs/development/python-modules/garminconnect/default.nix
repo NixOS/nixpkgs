@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "garminconnect";
-  version = "0.3.21";
+  version = "0.3.22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cyberjunky";
     repo = "python-garminconnect";
     tag = finalAttrs.version;
-    hash = "sha256-dNmXfKAXOuAIdtfVPubN8mbULmzPGuDYwatPmbulgTg=";
+    hash = "sha256-IWWs7RZ/svSIXi/aRRwrNZxbqVFq6NS1e//s55DZxZU=";
   };
 
   build-system = [ pdm-backend ];

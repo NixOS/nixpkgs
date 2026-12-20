@@ -41,13 +41,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "peergos";
-  version = "1.43.0";
+  version = "1.46.0";
 
   src = fetchFromGitHub {
     owner = "Peergos";
     repo = "web-ui";
     rev = "v${version}";
-    hash = "sha256-kZZ6h7x/3DpeB5tl44fARcXc0okbjOKONDhVx2IzHr0=";
+    hash = "sha256-47Op9hpmekoCkGz+9Nx9XuNS1uJZq7VT3fF/reYummk=";
     fetchSubmodules = true;
   };
 
@@ -98,6 +98,7 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [
       raspher
       christoph-heiss
+      jdannenberg
     ];
     platforms = lib.platforms.all;
   };

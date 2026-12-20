@@ -1,33 +1,34 @@
 {
   lib,
   stdenv,
-  callPackage,
   fetchFromCodeberg,
-  zig_0_16,
+  zig_0_17,
 }:
 
 let
-  zig = zig_0_16;
+  zig = zig_0_17;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ztags";
-  version = "1.0.1-unstable-2026-04-23";
+  version = "1.0.3";
 
   src = fetchFromCodeberg {
     owner = "gpanders";
     repo = "ztags";
-    rev = "49d45d0db73c6e5705853bfdb25a471d19538993";
-    hash = "sha256-RawMttAMlRj2ofXmtgeCl/g8XxyUZjXg22heHYRpJy8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-HA42tqP7pPPkAXioz2xMW/02YY+w/9t8d6wYAIeAA+o=";
   };
 
-  deps = callPackage ./deps.nix { };
+  zigDeps = zig.fetchDeps {
+    inherit (finalAttrs) src pname version;
+    hash = "sha256-hq4l2fYQSdC98/uMsUOpPPGXJH6Y4uZ5ahlhtF6Sgtw=";
+  };
+
+  postConfigure = ''
+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
+  '';
 
   nativeBuildInputs = [ zig ];
-
-  zigBuildFlags = [
-    "--system"
-    "${finalAttrs.deps}"
-  ];
 
   meta = {
     description = "Generate tags files for Zig projects";

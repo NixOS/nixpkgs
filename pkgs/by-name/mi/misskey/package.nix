@@ -22,33 +22,18 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "misskey";
-  version = "2026.10.1";
+  version = "2026.12.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "misskey-dev";
     repo = "misskey";
     tag = finalAttrs.version;
-    hash = "sha256-6N2YUs/iw4KCBM8ltjjwxTMJTstNXxNbXWQeZQPUXG0=";
+    hash = "sha256-/8bafn4VSkUn6DXT9ljYqv73SPoHLzYjJuDkfqRXIJc=";
     fetchSubmodules = true;
   };
-
-  postPatch = ''
-    # Misskey converts its YAML config to JSON at runtime, which doesn't work
-    # because it tries to write it to the Nix store. As a workaround, hardcode
-    # this to a path which the service can write to until a better solution is
-    # supported, upstream.
-    # https://github.com/misskey-dev/misskey/issues/17075
-    substituteInPlace packages/backend/src/config.ts \
-      --replace-fail \
-        "resolve(projectBuiltDir, '.config.json')" \
-        "resolve('/run/misskey/default.json')"
-    substituteInPlace {.,packages/backend}/package.json \
-      --replace-fail "pnpm compile-config && " ""
-
-    # Misskey complains about nodejs version being too old https://github.com/misskey-dev/misskey/blob/14554ff2b49d9b1a26d9a1444e783f08eaa29444/packages/backend/package.json#L7
-    substituteInPlace pnpm-workspace.yaml \
-      --replace-fail 'engineStrict: true' 'engineStrict: false'
-  '';
 
   nativeBuildInputs = [
     nodejs
@@ -65,12 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      postPatch
       ;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-mZ4fnibh35jpUfR9w+yP6Zg7LQTmDxDqCNQzOXz7Ph0=";
+    hash = "sha256-yhU8oPhrT7KREJ/kKp7OgZVDOCogE+Vfkz1IIyNhfEI=";
   };
+
+  # config.verify-deps-before-run during build time
+  env.PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN = false;
 
   preBuild = ''
     # In darwin sandboxed build, scripts will try to call preinstalled sed outside of the sandbox

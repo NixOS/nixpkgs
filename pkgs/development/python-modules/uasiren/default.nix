@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "uasiren";
-  version = "0.0.1";
+  version = "0.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PaulAnnekov";
     repo = "uasiren";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NHrnG5Vhz+JZgcTJyfIgGz0Ye+3dFVv2zLCCqw2++oM=";
+    hash = "sha256-/FBQgcbQxBZXKeMqvghP6+ESNirEKmkUGgphqipuVKY=";
   };
 
   build-system = [

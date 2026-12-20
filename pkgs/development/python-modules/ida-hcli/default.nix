@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ida-hcli";
-  version = "0.29.0";
+  version = "0.29.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "HexRaysSA";
     repo = "ida-hcli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u4AG1yA9Xc7VP7t0ye1zugQ13NYovVaoAjuQyoQxNvk=";
+    hash = "sha256-XeXXhRpe23ewZMzxjCEUz0hQ9UFXRlaMBoutE/tjea8=";
   };
 
   postPatch = ''

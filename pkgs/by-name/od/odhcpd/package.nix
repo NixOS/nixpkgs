@@ -16,14 +16,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "odhcpd";
-  version = "0-unstable-2026-11-30";
+  version = "0-unstable-2026-12-06";
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchgit {
     url = "https://git.openwrt.org/project/odhcpd.git";
-    rev = "d81c530cac648d4b35c6b63c902cc8f9f94cc90b";
-    hash = "sha256-JcKcnFGkTp7jDqafq6FBEpQqjyt+ZSsfJl6i9pFEgWY=";
+    rev = "2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0";
+    hash = "sha256-gVc4J/ZGZYR8Qhf1HgKXB8Ji1m7Kp+/8iy7pP1lWHDg=";
   };
 
   nativeBuildInputs = [ cmake ];

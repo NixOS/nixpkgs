@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation rec {
   pname = "blackfire";
-  version = "2026.11.1";
+  version = "2026.12.1";
 
   src =
     passthru.sources.${stdenv.hostPlatform.system}
@@ -60,19 +60,19 @@ stdenv.mkDerivation rec {
     sources = {
       "x86_64-linux" = fetchurl {
         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_amd64.deb";
-        hash = "sha256-3D4pIQjDAg4gY/bwJ1+w1vTxAGbYFCy8Qp6Ek+OvBjM=";
+        hash = "sha256-aIfLbkqHfWsuJJ9lPa6GlVsd94hX5USGIwcuM1PPBcM=";
       };
       "i686-linux" = fetchurl {
         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_i386.deb";
-        hash = "sha256-FNpnxSA8UpsxJaPJPGvxD5Oglwt7WPOJJBiAeC73Cug=";
+        hash = "sha256-2z2eXDabhho2gCh3jEOxH9WNQ0PQluoZ3bnHI8FY+5s=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_arm64.deb";
-        hash = "sha256-0kaqXFY+qr2NoFp94txshpw51OTFi+BkcV1MGhxiDbE=";
+        hash = "sha256-Gkpe0ZDBATYwItzFsyLqmVLFTWjdOM63Ia/Gc/DTAlA=";
       };
       "aarch64-darwin" = fetchurl {
         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_arm64.pkg.tar.gz";
-        hash = "sha256-c1gnYAI+ToUObeCsOCEV+1scnBc30FN65YDOxA8y3bk=";
+        hash = "sha256-co5IxGc5KiDzDhG2nPd1NzCEXb0r3//zuwc8ZIXWTV0=";
       };
     };
 

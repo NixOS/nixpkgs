@@ -15,7 +15,6 @@
   gnutls,
   icu,
   libffi,
-  libgcrypt,
   libiberty,
   libiconv,
   libjpeg,
@@ -63,7 +62,6 @@ clangStdenv.mkDerivation (finalAttrs: {
     gnutls
     icu
     libffi
-    libgcrypt
     libiberty
     libiconv
     libjpeg

@@ -93,6 +93,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     postgresqlTestHook
   ];
 
+  preCheck = ''
+    export MARTIN_BIN="$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoCheckType/martin"
+  '';
+
   # Tests are time-consuming and moved to passthru.tests.withCheck.
   doCheck = false;
 

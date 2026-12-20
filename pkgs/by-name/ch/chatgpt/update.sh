@@ -81,7 +81,7 @@ while IFS= read -r asset; do
   (cd "$work/app" && asar extract-file "$asar_path" "${asset#/}")
 done < <(asar list "$asar_path" | grep -E '^/\.vite/build/[^/]+\.js$')
 statsig_key=$(single_line "Statsig client key" \
-  "$(grep -ohE 'sdkKey:"client-[A-Za-z0-9]+"' "$work/app/"*.js | cut -d '"' -f 2 | sort -u)")
+  "$(grep -ohE '"client-[A-Za-z0-9]{10,}"' "$work/app/"*.js | cut -d '"' -f 2 | sort -u)")
 
 # Only the Linux app bundle is patched to use a Nix-managed runtime.
 for entry in \

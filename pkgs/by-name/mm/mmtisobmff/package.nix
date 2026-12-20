@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mmtisobmff";
-  version = "1.0.4";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "Fraunhofer-IIS";
     repo = "mmtisobmff";
     tag = "r${finalAttrs.version}";
-    hash = "sha256-2W5H4GfJu2tOOWp8x1z1DJe5yJ3htc0o8nIeEdwiMd4=";
+    hash = "sha256-PnPLFUZXoTdQAGPv6Z2IE7VvPYFimC3o/sRyDWx5M8Q=";
   };
 
   __structuredAttrs = true;

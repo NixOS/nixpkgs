@@ -195,7 +195,7 @@ in
     programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
       if $env.TERM? != "dumb" {
         let config = $env.STARSHIP_CONFIG? | default ($env.HOME | path join ".config/starship.toml")
-        if ($config | path type) != "file" {
+        if not (($config | path type) in ["file", "symlink"]) {
           $env.STARSHIP_CONFIG = "${settingsFile}"
         }
         use ${

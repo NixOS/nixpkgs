@@ -43,13 +43,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vg";
-  version = "1.78.0";
+  version = "1.79.0";
 
   src = fetchFromGitHub {
     owner = "vgteam";
     repo = "vg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jhpDUBcpid7ulX1ng9gyEj+IxnRiEZ+5IqS0wStxDU0=";
+    hash = "sha256-KhPQS+qtbaUAwepcKV1fth8JT3BItgVKQwofN/ElLUM=";
     fetchSubmodules = true;
   };
 

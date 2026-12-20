@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "x-wr-timezone";
-  version = "2.0.1";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCalendar";
     repo = "x-wr-timezone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Llpe3Z0Yfd0vRgx95D4YVrnNJk0g/VqPuNvtUrUpFk0=";
+    hash = "sha256-Pm3ePp0H1i+SqqwP/tPneMIrqEM9Ef9pyYI12ho7En8=";
   };
 
   build-system = [ setuptools ];

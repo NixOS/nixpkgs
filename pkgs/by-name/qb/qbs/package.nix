@@ -9,12 +9,12 @@
 stdenv.mkDerivation rec {
   pname = "qbs";
 
-  version = "3.4.0";
+  version = "3.4.1";
 
   src = fetchgit {
     url = "https://code.qt.io/qbs/qbs.git";
     tag = "v${version}";
-    sha256 = "sha256-UNwKu1Z9Z6JsV0l/zayzHSyY1A/oBOJ18i2rxPlsUf0=";
+    sha256 = "sha256-cj+luGF1SFnv+g3B6iCJVZAz4XXHo+z5H2iN5OXDpfc=";
   };
 
   dontWrapQtApps = true;

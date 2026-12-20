@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   stdenv,
   buildPackages,
   fetchurl,
@@ -19,6 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   separateDebugInfo = true;
+
+  strictDeps = true;
+
+  # Shebang of the installed doc/demo.sh
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace Makefile --replace-fail \

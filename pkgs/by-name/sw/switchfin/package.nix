@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "switchfin";
-  version = "0.9.6";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "dragonflylee";
     repo = "switchfin";
     rev = finalAttrs.version;
-    hash = "sha256-TLorF0EMM7UvW9TCnym46s+jRIa0fveJb0XmF6iIuCQ=";
+    hash = "sha256-JD0ZVCeH8IpZoKsJT1eoTRIbGRW8pENv8sFxzS6nX94=";
     fetchSubmodules = true;
   };
 

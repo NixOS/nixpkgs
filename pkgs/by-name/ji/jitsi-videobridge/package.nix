@@ -4,6 +4,7 @@
   fetchurl,
   makeWrapper,
   dpkg,
+  bashNonInteractive,
   jre_headless,
   openssl,
   nixosTests,
@@ -19,10 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontBuild = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
   ];
+
+  # Shebangs of jvb.sh and the other scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

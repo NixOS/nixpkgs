@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mhcgnomes";
-  version = "3.103.2";
+  version = "3.103.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pirl-unc";
     repo = "mhcgnomes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WIJamKG+VToqIl4Rx5kOYSC7GXkCDY829/ywc1GXLKE=";
+    hash = "sha256-2Ou04sAVMnANbJQN019+2Ku8veoTqoi+Ilv+i1dKuFo=";
   };
 
   build-system = [

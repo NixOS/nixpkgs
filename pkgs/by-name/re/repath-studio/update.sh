@@ -24,7 +24,7 @@ NIXPKGS_PATH="$(git rev-parse --show-toplevel)"
 PACKAGE_DIR="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 
 PACKAGE_FILE="$PACKAGE_DIR/package.nix"
-PATCH_CLJ_FILE="$PACKAGE_DIR/pin-clojure.patch"
+PATCH_CLJ_FILE="$PACKAGE_DIR/0002-pin-clojure.patch"
 
 pushd $NIXPKGS_PATH
 nix-update --version="$version" repath-studio

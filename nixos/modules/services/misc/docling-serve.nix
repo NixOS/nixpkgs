@@ -101,7 +101,7 @@ in
         PrivateTmp = true;
         DynamicUser = true;
         DevicePolicy = "closed";
-        DeviceAllow = lib.optionals config.cudaSupport [
+        DeviceAllow = lib.optionals config.nixpkgs.config.cudaSupport [
           "char-nvidia rw"
           "char-nvidia-uvm rw"
           "char-nvidia-frontend rw"

@@ -12,13 +12,13 @@
 buildHomeAssistantComponent rec {
   owner = "olen";
   domain = "plant";
-  version = "2026.11.2";
+  version = "2026.12.2";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "homeassistant-plant";
     tag = "v${version}";
-    hash = "sha256-jxNGNh852sW+fRkTQlRaTMMupGhgSikhWhWLMHiJR+E=";
+    hash = "sha256-yAoF039aV6gkWpXeDTKhHRR+6yFjgW78+LgAYeEINqk=";
   };
 
   dependencies = [

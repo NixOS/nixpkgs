@@ -6,18 +6,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "age-keylookup";
-  version = "0.10.0";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "FiloSottile";
     repo = "torchwood";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eSDbIOzWKRlmGXj+/LlaT22HDC77Uyz96fTTR9vWbWk=";
+    hash = "sha256-6rhEmNSekAFkp9SMeVBFdK2kFhd4ql3lrXJLJjTnh5Q=";
   };
 
   subPackages = [ "cmd/age-keylookup" ];
 
-  vendorHash = "sha256-S1/PInF5TvvuY/lcn5DPQS5NJJaiH3y1gXZZzJzWvtU=";
+  vendorHash = "sha256-GDi5ojs166WFP56rxUOAlfXN3zk/lqWfnf2y+irmcIw=";
 
   passthru.updateScript = nix-update-script { };
 

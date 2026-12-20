@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     removeReferencesTo
   ]
-  ++ lib.optionals withDnstap [ protobuf ];
+  ++ lib.optionals withDnstap [
+    protobuf
+    protobufc
+  ];
 
   buildInputs = [
     libevent
@@ -57,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     protobufc
   ];
 
+  strictDeps = true;
   enableParallelBuilding = true;
 
   # Prevent the install script from copying nsd.conf.sample into /etc/nsd.

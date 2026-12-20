@@ -10,6 +10,8 @@ buildGoModule rec {
   pname = "mihomo";
   version = "1.19.34";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "MetaCubeX";
     repo = "mihomo";

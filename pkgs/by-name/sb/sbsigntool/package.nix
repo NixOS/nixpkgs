@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  fetchpatch,
   autoconf,
   automake,
   pkg-config,
@@ -27,7 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5DInWgl1gThjjfGOsts1H1s1GbMCkd0gjbmG3gA3Fhg=";
   };
 
-  patches = [ ./autoconf.patch ];
+  patches = [
+    ./autoconf.patch
+    (fetchpatch {
+      name = "add-support-for-openssl3-providers-and-building-without-engines.patch";
+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git/patch/?id=53922bc1b084922a7434f634ca4a0715a12f65cc";
+      hash = "sha256-RAd9V3PW1VOUF3AntG6u21tZiYRRMS4g02gNgI5PSoQ=";
+    })
+  ];
 
   prePatch = "patchShebangs .";
 

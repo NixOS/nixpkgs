@@ -71,7 +71,12 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "wireshark";
     owner = "wireshark";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+fC9LSCBuQsA6c3rXfOXvm7ICU3u1K7hgupPWJgjD0E=";
+    hash = "sha256-Vgv2U6YSXylF5lu6i5BHN5uY24ZQcGX0DZbv3G5UXoA=";
+    # GitLab expands export-subst refs, which change over time
+    # https://github.com/NixOS/nixpkgs/issues/84312
+    postFetch = ''
+      sed -i "/^GIT_EXPORT_SUBST_D = /s/'.*'/'tag: v${finalAttrs.version}'/" "$out/tools/make-version.py"
+    '';
   };
 
   patches = [

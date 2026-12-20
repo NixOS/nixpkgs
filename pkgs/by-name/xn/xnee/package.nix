@@ -6,7 +6,6 @@
   fetchDebianPatch,
   autoreconfHook,
   pkg-config,
-  gtk2,
   libx11,
   libxext,
   libxi,
@@ -50,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   # `gcc: error: CCC: No such file or directory` during the build.
   + ''
     substituteInPlace configure* \
-      --replace 'LIBSEMA="CCC"' 'LIBSEMA=""'
+      --replace-fail 'LIBSEMA="CCC"' 'LIBSEMA=""'
   '';
 
   strictDeps = true;
@@ -61,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    gtk2
     libx11
     libxext
     libxi
@@ -72,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-gnome-applet"
+    # gnee, the GUI, needs the deprecated gtk2
+    "--disable-gui"
     # Do a static build because `libxnee' doesn't get installed anyway.
     "--enable-static"
   ];

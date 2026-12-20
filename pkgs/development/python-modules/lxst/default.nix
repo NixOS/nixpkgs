@@ -52,9 +52,7 @@ buildPythonPackage (finalAttrs: {
     description = "Simple and flexible real-time streaming format and delivery protocol for Reticulum";
     homepage = "https://github.com/markqvist/LXST";
     license = lib.licenses.reticulum;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     mainProgram = "rnphone";
   };
 })

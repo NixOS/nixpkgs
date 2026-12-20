@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
     prettytable
   ];
 
-  pythonImportChecks = [ "psptool.PSPTool" ];
+  pythonImportsCheck = [ "psptool" ];
 
   nativeCheckInputs = [
     pytestCheckHook

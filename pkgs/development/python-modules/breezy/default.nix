@@ -42,7 +42,7 @@ buildPythonPackage rec {
   cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [

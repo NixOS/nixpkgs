@@ -4,7 +4,6 @@
   fetchFromGitHub,
   rustPlatform,
   libcosmicAppHook,
-  cmake,
   just,
   cosmic-randr,
   dav1d,
@@ -58,18 +57,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
-    cmake
     just
     libcosmicAppHook
   ];
 
   buildInputs = [
-    cosmic-randr
     dav1d
     libinput
     linux-pam
     udev
-    orca
   ];
 
   dontUseJustBuild = true;

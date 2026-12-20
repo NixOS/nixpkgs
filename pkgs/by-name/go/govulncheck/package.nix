@@ -8,13 +8,13 @@
 
 buildGoLatestModule (finalAttrs: {
   pname = "govulncheck";
-  version = "1.10.0";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "golang";
     repo = "vuln";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bpf9bf5D9nMet3wikioU/fRchzE6R0bQ9ErO0FGKQ7Q=";
+    hash = "sha256-4PnN2EiWoTaKhjTfb53apEKACj4Pn5Tpo24OWaXRuOo=";
   };
 
   patches = [
@@ -24,7 +24,7 @@ buildGoLatestModule (finalAttrs: {
     })
   ];
 
-  vendorHash = "sha256-tVHoUdJKPlSxYvUkKPAF9DLqFlc/IsdwVFtIJpZ9N7E=";
+  vendorHash = "sha256-5ynuZoQWrj/cS7k3XUCEXX6jx/k3lqdJzkzNs7qiEvA=";
 
   subPackages = [
     "cmd/govulncheck"

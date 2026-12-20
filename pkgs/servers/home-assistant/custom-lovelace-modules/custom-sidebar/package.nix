@@ -12,20 +12,20 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "custom-sidebar";
-  version = "17.5.0";
+  version = "18.1.0";
 
   src = fetchFromGitHub {
     owner = "elchininet";
     repo = "custom-sidebar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TbgGmnSkfXV7ea8/xhnlW4H2ZnVxN1XttZjKkxeuj2M=";
+    hash = "sha256-G/p+8ye3ttIqp7WNGVybANAd4SmYQisLTSuoqWlxi18=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-AIVotQ5BaWL3V4JAHCy/izYCljkMKK7FHz2q2dqS1Yk=";
+    hash = "sha256-YLmvxtLuHUmCUg3h/Gm8IQQ1uexTP8rPiroo373KaO8=";
   };
 
   nativeBuildInputs = [

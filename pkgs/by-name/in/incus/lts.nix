@@ -1,8 +1,8 @@
 import ./generic.nix {
-  hash = "sha256-sq2Ed07yPlOuO7l29v7T6zb1ZVeBfbA6z14+jxQ7K4E=";
-  version = "7.0.2-unstable-2026-11-27";
-  vendorHash = "sha256-n4b6XAmkrO4Mgd05cr1apcRCC1eKeRsZTX0AKvWcX8Q=";
-  rev = "11c8e7c9620c1e282d87e0e26ea04a20dd06fa46";
+  hash = "sha256-yS2dsZr4MUJDE1/sW5e2WVdxDu55mwvFwMSTFZ7HBXM=";
+  version = "7.0.2-unstable-2026-12-18";
+  vendorHash = "sha256-heDfTOP0j3jXpwwwPSSrunf/OGugnco/QsTKyx4clkI=";
+  rev = "def23172ae126a525550ced91c16c798d16e72ce";
   lts = true;
   nixUpdateExtraArgs = [
     "--version-regex=^v(7\\.0\\.[0-9]+)$"

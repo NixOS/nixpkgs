@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchurl,
   love,
-  lua5_2_compat,
   makeWrapper,
   makeDesktopItem,
   strip-nondeterminism,
@@ -36,7 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    lua5_2_compat
     love
     makeWrapper
     strip-nondeterminism

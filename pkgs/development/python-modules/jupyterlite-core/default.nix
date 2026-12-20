@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jupyterlite-core";
-  version = "0.8.7";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jupyterlite";
     repo = "jupyterlite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NhEASYiPdu/lkBUCiH4nVI6iEBb9v3Djs/9N+BovfgA=";
+    hash = "sha256-yuNJlVxcorcGLrHQW0oZsrpWWQEaOPQXFyHpPz36+iw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/py/jupyterlite-core";

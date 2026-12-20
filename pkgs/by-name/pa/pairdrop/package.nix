@@ -51,6 +51,13 @@ buildNpmPackage rec {
       Send images, documents or text via peer to peer connection to devices in the same local network/Wi-Fi or to paired devices.
     '';
     homepage = "https://github.com/schlagmichdoch/PairDrop";
+    knownVulnerabilities = [
+      "Upstream project is not very active and has not addressed reported and published security vulnerabilities"
+      "CVE-2026-108555: IP Spoofing via cf-connecting-ip Header"
+      "CVE-2026-142300: Prototype Pollution via __proto__ Public Room ID"
+      "CVE-2026-142304: Pairing Key Brute Force via Per-Connection Rate Limiting"
+      "Other vulnerabilities reported on the project's issue tracker"
+    ];
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       diogotcorreia

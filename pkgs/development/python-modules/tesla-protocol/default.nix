@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tesla-protocol";
-  version = "4.0.1";
+  version = "6.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Teslemetry";
     repo = "tesla-protocol";
     tag = "@teslemetry/tesla-protocol@${finalAttrs.version}";
-    hash = "sha256-bW3AHgs/Eacml1FBBWUpTkwxFJqvF352o0O4nxxItLc=";
+    hash = "sha256-D8u++huTZJjXi3Y2eGNgmNrpRn5sfnqXcvS+vE5pdwM=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/python";

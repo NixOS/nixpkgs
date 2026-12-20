@@ -14,13 +14,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pg-gvm";
-  version = "22.6.19";
+  version = "22.6.20";
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "pg-gvm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L7igiihl6TXmKmEYP30crGsUP00JXQnaS+onf2ratgQ=";
+    hash = "sha256-RJxLtzSEmH9RwN13ZmPVuwrnrBSxCWOWZ+KiJORF3yw=";
   };
 
   nativeBuildInputs = [

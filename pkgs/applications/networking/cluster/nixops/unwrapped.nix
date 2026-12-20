@@ -14,14 +14,14 @@
 
 buildPythonApplication rec {
   pname = "nixops";
-  version = "2.0.0-unstable-2025-12-28";
+  version = "2.0.0-unstable-2026-12-02";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "nixops";
-    rev = "fd4b8031dbaf753545188b7c380194e47604dbac";
-    hash = "sha256-BYCCULov1/Mu5Tp4N1voQFPVWsWVyKhlQoH+I7IJnuE=";
+    rev = "6182fc130c0266a9e3ee7563ce05c9edbb41f788";
+    hash = "sha256-hajIHyl540JJ82amdV92X14kqt59BJ7zjfxdOE2xqyA=";
   };
 
   postPatch = ''

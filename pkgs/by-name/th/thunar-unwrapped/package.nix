@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
+  bashNonInteractive,
   docbook_xsl,
   gettext,
   xfce4-exo,
@@ -30,7 +31,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "thunar";
-  version = "4.20.10";
+  version = "4.20.11";
 
   outputs = [
     "out"
@@ -42,8 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "xfce";
     repo = "thunar";
     tag = "thunar-${finalAttrs.version}";
-    hash = "sha256-jHS59xc1GVLFePaWsT+aQrHi5nwKRwKwzzin24cRVPk=";
+    hash = "sha256-2UYtExTcfIPqHRqu9JVRJTfkTyDSj1OJdIdq2DFuq6Y=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     docbook_xsl
@@ -58,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of thunar-settings
     xfce4-exo
     gdk-pixbuf
     gtk3

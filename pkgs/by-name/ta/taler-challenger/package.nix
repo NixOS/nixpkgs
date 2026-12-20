@@ -24,12 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.3.0";
 
   src = fetchgit {
-    url = "https://git-www.taler.net/challenger.git";
+    url = "https://git.taler.net/challenger.git";
     tag = "v${finalAttrs.version}";
     hash = "sha256-oomrqpA/V2sNTRzFbHS7rnZdTIs8w+SRYsa9AYDFn5o=";
   };
 
-  # https://git-www.taler.net/challenger.git/tree/bootstrap
+  # https://git.taler.net/taler/challenger/file/bootstrap.html
   preAutoreconf = ''
     # Generate Makefile.am in contrib/
     pushd contrib
@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "OAuth 2.0-based authentication service that validates user can receive messages at a certain address";
-    homepage = "https://git-www.taler.net/challenger.git";
+    homepage = "https://git.taler.net/taler/challenger";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ wegank ];
     teams = with lib.teams; [ ngi ];

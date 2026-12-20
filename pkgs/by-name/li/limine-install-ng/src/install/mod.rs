@@ -18,7 +18,11 @@ pub fn install(config: &InstallConfig, profiles_dir: &Path, current_system: &Pat
     let install_dir = install_dir(config)?;
     secure_boot::ensure_keys_present(config)?;
 
-    let mut files = BootFiles::new(install_dir, config.validate_checksums)?;
+    let mut files = BootFiles::new(
+        install_dir,
+        config.store_dir.clone(),
+        config.validate_checksums,
+    )?;
     let limine_conf = conf::render(config, &mut files, profiles_dir, current_system)?;
     files.write_limine_conf(&limine_conf)?;
 

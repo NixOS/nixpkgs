@@ -5,6 +5,7 @@
   fetchpatch2,
   makeWrapper,
   pkg-config,
+  bashNonInteractive,
   kronosnet,
   nss,
   nspr,
@@ -19,6 +20,7 @@
   enableMonitoring ? false,
   enableSnmp ? false,
   nixosTests,
+  testers,
 }:
 
 let
@@ -47,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     kronosnet
     nss
     nspr
@@ -57,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optional enableInfiniBandRdma rdma-core
   ++ optional enableMonitoring libstatgrab
   ++ optional enableSnmp net-snmp;
+
+  strictDeps = true;
 
   configureFlags = [
     "--sysconfdir=/etc"
@@ -100,7 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit (nixosTests) pacemaker;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://corosync.org/";
@@ -110,6 +118,16 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       montag451
       ryantm
+    ];
+    pkgConfigModules = [
+      "libcmap"
+      "libcpg"
+      "libquorum"
+      "libcorosync_common"
+      "corosync"
+      "libvotequorum"
+      "libsam"
+      "libcfg"
     ];
   };
 })

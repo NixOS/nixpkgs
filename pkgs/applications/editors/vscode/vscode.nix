@@ -26,7 +26,6 @@ let
       x86_64-linux = "linux-x64";
       aarch64-linux = "linux-arm64";
       aarch64-darwin = "darwin-arm64";
-      armv7l-linux = "linux-armhf";
     }
     .${system} or throwSystem;
 
@@ -34,16 +33,15 @@ let
 
   hash =
     {
-      x86_64-linux = "sha256-8d7TcQT14SHUdSVlk79H3ohjrUBCN+jHEQ2O31ThnUY=";
-      aarch64-linux = "sha256-DPPtqhD3Z6hFSu8e37DAxznvU5TaRwIQpx3/jQL7IQo=";
-      aarch64-darwin = "sha256-XpPlUf77YObtonZrWn4E+Fa1ELudVammeDpKSD26Y7A=";
-      armv7l-linux = "sha256-haOwVFvl4qcYmh37oeO47ekOfelxB3lL7JRvsKkRMjI=";
+      x86_64-linux = "sha256-zkYNI8HlVsnxQDDBn70FbKAiTxAowFuIM/zZkzRy6sI=";
+      aarch64-linux = "sha256-5B9AaqcpSIIpTcGpHy5S+wiC5W9jKhLoxcZP4A7oz9o=";
+      aarch64-darwin = "sha256-jJiVF6O0jo524nJlyCv+N7SBeRmqZ9YwOqWg51MaZiQ=";
     }
     .${system} or throwSystem;
 
   # Please backport all compatible updates to the stable release.
   # This is important for the extension ecosystem.
-  version = "1.149.0";
+  version = "1.151.0";
 
   # The update server (update.code.visualstudio.com) expects the version path
   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
@@ -51,7 +49,7 @@ let
   downloadVersion = lib.versions.pad 3 version;
 
   # This is used for VS Code - Remote SSH test
-  rev = "fd90a6deb021003d28f232fd2199a70348aa3d28";
+  rev = "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97";
   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
 in
 buildVscode {
@@ -85,7 +83,7 @@ buildVscode {
     src = fetchurl {
       name = "vscode-server-${rev}.tar.gz";
       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
-      hash = "sha256-nVPnIyO3apIStrwP/06xZ6BDEurJiJWJx1RgYLMLzrw=";
+      hash = "sha256-b1UyCAEKV9a6gTDe2ZxCEzeXGLf+DoeyiZ+FmEQmIEE=";
     };
     stdenv = stdenvNoCC;
   };
@@ -128,6 +126,7 @@ buildVscode {
       johnrtitor
       jefflabonte
       Max-42
+      PeHeReBe
       wetrustinprize
       oenu
       yuannan
@@ -136,7 +135,6 @@ buildVscode {
       "x86_64-linux"
       "aarch64-darwin"
       "aarch64-linux"
-      "armv7l-linux"
     ];
   };
 }

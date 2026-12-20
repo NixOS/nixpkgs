@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openttd-ttf";
-  version = "0.9.1";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "OpenTTD";
     repo = "openttd-ttf";
     tag = finalAttrs.version;
-    hash = "sha256-B3tQkZeG7rQelr0xGTw/BoTSTzdvBG0SLlOB+9mzEFo=";
+    hash = "sha256-AKDHwn6vYZLzK38oPwZI9N3E5bJOud1CsHHgXS9RMHY=";
   };
 
   nativeBuildInputs = [

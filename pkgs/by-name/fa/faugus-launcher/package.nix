@@ -4,10 +4,13 @@
   coreutils,
   gamemode,
   gawk,
+  glib-networking,
   gnugrep,
   gobject-introspection,
+  gogdl,
   gst_all_1,
   icoextract,
+  legendary-gl,
   libadwaita,
   libgudev,
   libmanette,
@@ -18,6 +21,7 @@
   pciutils,
   python3Packages,
   umu-launcher,
+  webkitgtk_6_0,
   wrapGAppsHook4,
   xdg-utils,
   lsfgSupport ? false,
@@ -26,13 +30,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.5.9";
+  version = "2.6.5";
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-EmwQN196wrI5Hrkz4yOryft1KAml4DKhC4O4wHIl5jY=";
+    hash = "sha256-KBe8JXKuhn5jMlKEDnZgvWcZXdnxgx2k+pIwcDdQDRw=";
   };
 
   postPatch = ''
@@ -40,7 +44,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
 
     substituteInPlace faugus/path_manager.py \
-      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
+      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
   ''
   + lib.optionalString lsfgSupport ''
     substituteInPlace faugus/path_manager.py \
@@ -55,9 +61,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    glib-networking
     libadwaita
     libmanette
     libgudev
+    webkitgtk_6_0
   ]
   ++ (with gst_all_1; [
     gst-plugins-base

@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xmake";
-  version = "3.1.2";
+  version = "3.1.3";
 
   src = fetchFromGitHub {
     owner = "xmake-io";
     repo = "xmake";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JrO5P3JaO4vxcDVbexzbEJqNxM8b/pbVbIqQ/hmwVE8=";
+    hash = "sha256-KSqAsD2zBsGC/p3811qyyzpVD9NmbEZWYVmlFW0J1hc=";
     fetchSubmodules = true;
   };
 

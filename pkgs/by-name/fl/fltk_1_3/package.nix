@@ -66,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'set (FLTK_CONFIG_PATH FLTK.framework/Resources/CMake)' 'set (FLTK_CONFIG_PATH ''${FLTK_DATADIR}/fltk)'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -182,6 +185,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     substituteInPlace $out/bin/fltk-config \
       --replace-fail "/$out/" "/"
+    # fltk-config runs on the build platform
+    patchShebangs --build $out/bin/fltk-config
   '';
 
   passthru.updateScript = nix-update-script {

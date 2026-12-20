@@ -14,17 +14,17 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mdbook-rss-feed";
-  version = "3.0.0";
+  version = "3.0.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "saylesss88";
     repo = "mdbook-rss-feed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fE7yd53pmaloOEcpCGnsHhBfosAnvU6GcMs94DY1rRo=";
+    hash = "sha256-6191+j+TNM57drzFVs/fI0oqvpMmXuSyyNszxPXZJv8=";
   };
 
-  cargoHash = "sha256-n+E8vrOiz3p7r7X1aJBOHKD0ZxQwWiAhSZIuzg5b9GE=";
+  cargoHash = "sha256-obVfp+GQQKbK9k6XABOXLzvJCe9pAxumM6FYZY+jb5I=";
 
   inherit buildFeatures;
 

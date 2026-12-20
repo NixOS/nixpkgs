@@ -119,8 +119,8 @@ buildPythonPackage (finalAttrs: {
     # ERROR: 'fixture' is not a valid asyncio_default_fixture_loop_scope.
     # Valid scopes are: function, class, module, package, session.
     # https://github.com/pytest-dev/pytest-asyncio/issues/924
-    "-o asyncio_mode=auto"
-    "-o asyncio_default_fixture_loop_scope=function"
+    "-oasyncio_mode=auto"
+    "-oasyncio_default_fixture_loop_scope=function"
   ];
 
   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";

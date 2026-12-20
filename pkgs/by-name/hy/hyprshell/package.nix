@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hyprshell";
-  version = "4.10.10";
+  version = "4.10.11";
 
   src = fetchFromGitHub {
     owner = "H3rmt";
     repo = "hyprshell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-46sygOoJYloveycbSld/OgJfon7UfMdrxP6L1mBymZs=";
+    hash = "sha256-2asfSD4QgPOx28VCRCLhh65NQ+++RDc4T9v3v6DI5oY=";
   };
 
-  cargoHash = "sha256-dDAvi6tfz3/9CSSfHtV6ABgZezTwTB5NtM4fZnmNO/I=";
+  cargoHash = "sha256-zmnZsZJSLy3mxuf9dMVP5uDxV0sFkkBCYKuumCFqtJc=";
 
   nativeBuildInputs = [
     wrapGAppsHook4
@@ -33,6 +33,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libadwaita
     gtk4-layer-shell
   ];
+
+  postInstall = ''
+    install -Dm644 packaging/hyprshell-settings.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/hyprshell-settings.desktop \
+      --replace-fail "Exec=/usr/bin/hyprshell" "Exec=hyprshell"
+    install -Dm644 packaging/hyprshell-settings.png -t $out/share/pixmaps
+  '';
 
   preFixup = ''
     gappsWrapperArgs+=(

@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mbusd";
-  version = "0.5.3";
+  version = "0.5.4";
 
   src = fetchFromGitHub {
     owner = "3cky";
     repo = "mbusd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JCDDoyDh1mlnZSfthKfFT+NjVAm3Menzm5FvfMgQYmw=";
+    hash = "sha256-P2o13Drs5X2kjYo0TtbzuUc85KtaECLPQR+lHnZzQP0=";
   };
 
   nativeBuildInputs = [

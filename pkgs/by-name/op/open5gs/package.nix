@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchpatch2,
   meson,
   ninja,
   talloc,
@@ -60,6 +61,16 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-e8iCcgJRJFEdVN3TeNwFFbBkShZebxKqvsCpBv/WLVk=";
   };
+
+  patches = [
+    # CVE-2026-90707
+    # https://github.com/NixOS/nixpkgs/issues/563472
+    # https://github.com/open5gs/open5gs/pull/4705
+    (fetchpatch2 {
+      url = "https://github.com/open5gs/open5gs/commit/ddd683a35f8aaac2b7b9884a24cd53bddfc65238.patch?full_index=1";
+      hash = "sha256-0y9iF37VGCB6virRVhOBzTtdkuuutltsZtCYCvAn4G4=";
+    })
+  ];
 
   nativeBuildInputs = [
     meson

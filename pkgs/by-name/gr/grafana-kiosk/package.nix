@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "grafana-kiosk";
-  version = "1.0.13";
+  version = "1.0.14";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "grafana-kiosk";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-6dW3uzFnNKKgvjZLweMQYkOXn7nEVFwos9CcZnv1Eso=";
+    hash = "sha256-js8LNA1hHOgY+oLOT/AV/I6gSQLfFKbglMzOhnqiDlk=";
   };
 
-  vendorHash = "sha256-EFk/0KFopbnRGxeY9e6Zqf3nAyoX0SZijkUsSN8nw78=";
+  vendorHash = "sha256-8tIKigg2dxdu7oVSadEb/uUK2MPgLGQwqmqVrq0O338=";
 
   nativeBuildInputs = [ makeWrapper ];
   postFixup = ''

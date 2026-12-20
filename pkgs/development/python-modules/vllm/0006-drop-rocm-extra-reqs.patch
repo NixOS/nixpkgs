@@ -6,7 +6,7 @@ diff --git a/requirements/rocm.txt b/requirements/rocm.txt
  datasets
  peft
 -pytest-asyncio
--tensorizer==2.10.1
+-tensorizer==2.12.1
  packaging>=24.2
 -setuptools>=78.1.1,<80.0.0
 -setuptools-scm>=8

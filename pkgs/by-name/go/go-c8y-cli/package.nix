@@ -11,14 +11,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-c8y-cli";
-  version = "2.59.0";
+  version = "2.60.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "reubenmiller";
     repo = "go-c8y-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-67e6mieFnHqvtAlFSk1eKzJ9AT97z/ng/piDcZ6i+zU=";
+    hash = "sha256-a4OuPZu8SQE98R9kR7aJz/3fCGubnrGylDNBS8cu0yY=";
   };
 
   vendorHash = "sha256-ZmVrEaCj0AphqThXSoTrPYoOPGJZ4EhXe6HLu3fOR7Y=";

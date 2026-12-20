@@ -14,13 +14,13 @@ buildNpmPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "rtl";
-  version = "0.15.17";
+  version = "0.15.18";
 
   src = fetchFromGitHub {
     owner = "Ride-The-Lightning";
     repo = "RTL";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u/ok8DdIGEgB6m/+o2wi9YHv+Gr7yRiA9pM7yj447lU=";
+    hash = "sha256-2FrNrQX5s/EtBsk/D/XKZU3xosTI/COEJYXeSeoGhN4=";
 
     # Upstream's lockfile omits resolved URLs and integrity hashes for most dependencies.
     postFetch = ''
@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
   # Match upstream's Docker image and its supported Node.js versions.
   nodejs = nodejs_24;
 
-  npmDepsHash = "sha256-la6umzjzE0CUYxbcw0CqAApsLA7d4OVpOZAtJB0n35M=";
+  npmDepsHash = "sha256-QMPSOVDvK9pZwvxU1tj/IXh3Yc0Kgr12au/j2uTyvaY=";
   # Some dependencies require Angular 21, while upstream still uses Angular 20.
   npmFlags = [ "--legacy-peer-deps" ];
   npmBuildScript = "buildfrontend";

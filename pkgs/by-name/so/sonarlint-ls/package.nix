@@ -107,7 +107,6 @@ maven.buildMavenPackage rec {
     license = lib.licenses.lgpl3;
     maintainers = with lib.maintainers; [
       tricktron
-      cizordj
     ];
   };
 }

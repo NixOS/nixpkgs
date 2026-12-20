@@ -43,14 +43,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-aiplatform";
-  version = "2.10.0";
+  version = "2.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "python-aiplatform";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MUjrfnHWScRi3bZQhgXT04eqFXaQ4kFoJ4KHHeq6NHY=";
+    hash = "sha256-cRlSzfaDk4CQXP1kDMLrKR6/V7iOdL7SofZtKWDLZzI=";
   };
 
   build-system = [ setuptools ];

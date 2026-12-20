@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "principia";
-  version = "2026.10.22";
+  version = "2026.12.18";
 
   src = fetchFromGitHub {
     owner = "Bithack";
     repo = "principia";
     tag = finalAttrs.version;
-    hash = "sha256-ccx8jyHoxOa7GZQHsmV3JfazHsRpCcbz/vU9S4RHn3A=";
+    hash = "sha256-1sSGy3FKzM4jrpoUclisp2w9O61xAQzCfx0zkj4x2yw=";
   };
 
   nativeBuildInputs = [

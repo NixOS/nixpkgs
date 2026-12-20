@@ -41,6 +41,21 @@ If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
 To build the documentation, run `nix-build doc`.
 A successful build is stored in `./result/share/doc/nixpkgs/manual.html`.
 
+### Updating redirects
+
+After adding content or moving it to another page, update the [redirects file](../pkgs/by-name/ni/nixos-render-docs/README.md#redirects-system) within the developer environment:
+
+```ShellSession
+$ redirects update-locations < $(nix-build --no-out-link -A locations)
+```
+
+This does not handle renamed or removed identifiers; run `redirects rename-identifier` or `redirects remove-and-redirect` for those before updating.
+If you updated first, repair a rename with:
+
+```ShellSession
+$ redirects remove-and-redirect <old-identifier> <new-identifier>
+```
+
 ### Testing redirects
 
 Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.

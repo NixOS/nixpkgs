@@ -3,7 +3,7 @@
   extraLibs ? _: [ ],
   extraPkgs ? _: [ ],
   libgcc,
-  libz,
+  zlib,
   plasticscm-client-core-unwrapped,
 }:
 buildFHSEnv {
@@ -26,7 +26,7 @@ buildFHSEnv {
       # Dependencies from the Debian package
       glibc.out
       libgcc
-      libz
+      zlib
       krb5.lib
       lttng-ust.out
       openssl_3_5.out

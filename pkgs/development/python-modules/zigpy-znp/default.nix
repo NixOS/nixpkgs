@@ -17,20 +17,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zigpy-znp";
-  version = "1.1.1";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy-znp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+rTos8iSyS1b6iAHYbEbStwNH00XQP7SdCwAQBVNnYM=";
+    hash = "sha256-TkEnJ3PeSSh3PnZWf25tjxxX7xVCJaMUN+ku9Vk6/7g=";
   };
-
-  patches = [
-    # https://github.com/zigpy/zigpy-znp/pull/291
-    ./zigpy-2.4.1.patch
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \

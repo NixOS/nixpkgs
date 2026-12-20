@@ -11,6 +11,8 @@
   systemdLibs,
   upower,
   coreutils,
+  versionCheckHook,
+  nix-update-script,
   configDirPrefix ? "/etc",
 }:
 let
@@ -18,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-lpmd";
-  version = "0.1.0-unstable-2026-09-23";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "intel-lpmd";
-    rev = "9bf8b8de3ed11c301817814fef79b3161e6294b6";
-    hash = "sha256-mCR7ZGk79Hnl2zp8ywHSbi5Fk1ofNfsDt2joF61aHko=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3E5HJdUlpTYlB7wlfYVUaeI6xdClYuB+v4BeaATnwDQ=";
   };
 
   strictDeps = true;
@@ -60,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
   ];
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     homepage = "https://github.com/intel/intel-lpmd";
     description = "Daemon that optimizes active idle power on Intel CPUs";
@@ -70,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
       power-efficient CPUs and disabling the rest, and restores the system from
       Low Power Mode by activating all CPUs.
     '';
-    platforms = lib.platforms.linux;
+    platforms = [ "x86_64-linux" ];
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.merrkry ];
     mainProgram = "intel_lpmd";

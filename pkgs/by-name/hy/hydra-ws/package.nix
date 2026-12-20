@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit (hydra) version src;
   __structuredAttrs = true;
 
-  cargoHash = "sha256-1hBknwIWH2dDgnsbjOPZYwa/IHieYaOmq5J0KKPnNhE=";
+  inherit (hydra) cargoDeps;
 
   cargoBuildFlags = [
     "--package"

@@ -7,6 +7,7 @@
   openvino,
   stdenv,
   nix-update-script,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,9 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   setupHook = ./setup-hook.sh;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru = {
     tests = {
       inherit intel-compute-runtime openvino;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
   };
@@ -49,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/oneapi-src/level-zero";
     changelog = "https://github.com/oneapi-src/level-zero/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
+    pkgConfigModules = [
+      "level-zero"
+      "libze_loader"
+    ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       ziguana

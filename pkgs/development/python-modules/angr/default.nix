@@ -31,7 +31,6 @@
   pypcode,
   pyvex,
   python,
-  pythonOlder,
   rich,
   runCommandCC,
   rustc,
@@ -49,21 +48,19 @@
 buildPythonPackage (finalAttrs: {
   pname = "angr";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-  version = "10.0.7";
+  version = "10.0.8";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/XiRMh60Mji4XKVMKG3lbL87tepR3c553E6BjW78Es8=";
+    hash = "sha256-xVMxP5wk5niw0z7Z9XV2nMPrq6E1Fqhvdb2veIbcmrQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
+    hash = "sha256-99/lRa5ej/p7QGJZNnsAGYb7E9xlCnjjSN6Cfe9BlL0=";
   };
 
   patches = [

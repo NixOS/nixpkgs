@@ -13,7 +13,7 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "cleanuparr";
-  version = "2.11.2";
+  version = "2.11.3";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,7 +22,7 @@ buildDotnetModule (finalAttrs: {
     owner = "Cleanuparr";
     repo = "Cleanuparr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KMa8ePF682GnXRLuTL9SXYjLJDz14v5Geglk1vFL6vw=";
+    hash = "sha256-q6kD1ycuVsM+90I6kWRpVpEGStEYGWE6Snhc2gUdIwM=";
   };
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0;

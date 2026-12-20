@@ -15,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proton-pass-cli";
-  version = "2.8.0";
+  version = "2.8.2";
 
   __structuredAttrs = true;
 
@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "protonpass";
     repo = "pass-cli";
     tag = finalAttrs.version;
-    hash = "sha256-Vb7W4OmTHWoDSxgnlRezfW3B3J/uvw3Ce+pBJt+Adus=";
+    hash = "sha256-tbn4Fd8ID2lDSxB14n3p9c4L6fQGJUs6CdbfeXRmB9k=";
   };
 
-  cargoHash = "sha256-RxXg6PMwkZoDI4UMqEYWi5ITUP7L+D0gncN5360F3dM=";
+  cargoHash = "sha256-LeBZUf8RSiBDL5HuTqT3S2zKHgq4yiOcFTlXp8ggsfc=";
 
   # pass-uniffi-bindgen generates the Python bindings via maturin; its source
   # directory is not published in the GitHub repo, so it can't be a member

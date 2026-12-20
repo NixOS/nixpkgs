@@ -5,24 +5,26 @@
   fetchFromGitHub,
   freezegun,
   lib,
+  pillow,
   poetry-core,
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
+  shapely,
   syrupy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pysmhi";
-  version = "2.1.0";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gjohansson-ST";
     repo = "pysmhi";
     tag = finalAttrs.version;
-    hash = "sha256-QGpheSXmYWLgrIYg98qBgR2R6pFCH1eB0HQPK1T3/qo=";
+    hash = "sha256-es+FA5rCOu8zTDnoyAY8zFCuogcKs8nDL2tqJR4xgR8=";
   };
 
   nativeBuildInputs = [
@@ -33,6 +35,8 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     aiohttp
+    pillow
+    shapely
   ];
 
   pythonImportsCheck = [ "pysmhi" ];

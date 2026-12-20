@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         mit
       ];
     maintainers = with lib.maintainers; [
-      humancalico
+      akshatagarwl
       matthiasbeyer
     ];
   };

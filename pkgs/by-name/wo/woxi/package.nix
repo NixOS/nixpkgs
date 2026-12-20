@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "woxi";
-  version = "0.4.0";
+  version = "0.5.0";
 
   __structuredAttrs = true;
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-iXDRJbzA1IQ3EnphipIU8WaTHONkxID+Tuy/NRB2uFQ=";
+    hash = "sha256-ipRqQhoPsTIzSX8ZCkF4+KLRG5ZQp3oD8CiHysqJt8w=";
   };
 
-  cargoHash = "sha256-xAtHqYoPldgQ1JYn3u0TNg6H16uf3QllvE2q8pkDgyU=";
+  cargoHash = "sha256-xgMwbqYTmzUTV1NUxgCiyuvoCgwm7l/u89ym1fRRveg=";
 
   # The test suite compares Woxi's output against the proprietary
   # `wolframscript` engine, which is unavailable in the sandbox.

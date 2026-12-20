@@ -60,7 +60,15 @@ let
         rm configure
       '';
 
-      patches = [ ./nix-ssl-cert-file.patch ] ++ patches;
+      patches = [
+        ./nix-ssl-cert-file.patch
+      ]
+      ++ lib.optional (stdenv.hostPlatform.isPower || stdenv.hostPlatform.isPower64) (fetchpatch2 {
+        name = "fix-ppc32-libressl-build.patch";
+        url = "https://github.com/libressl/portable/commit/b110e6f77ed91e496d8ddd301bfd43c33950ee6f.patch?full_index=1";
+        hash = "sha256-/0fbLWVVR94VNyQ2ts67Ds0DlkJpP/SBbg3AoBTtPY0=";
+      })
+      ++ patches;
 
       postPatch = ''
         patchShebangs tests/

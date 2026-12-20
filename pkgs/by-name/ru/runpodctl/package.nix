@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "runpodctl";
-  version = "3.1.1";
+  version = "3.1.2";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
     owner = "runpod";
     repo = "runpodctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-09EOqntCGEuOKiWceiT1gfAQ4du0zMoFg20KrmQLgZ4=";
+    hash = "sha256-fcr3211JljkGWJ7dJTnScdyy3hWsk2Ob7gcgDDXqXXI=";
   };
 
   vendorHash = "sha256-M7eyEoE9FAGZvHvIwrvVYyDCcyYxnn7bWBTOBDRl7aU=";

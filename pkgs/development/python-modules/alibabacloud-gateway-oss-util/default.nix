@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-gateway-oss-util";
-  version = "0.0.14";
+  version = "0.0.15";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_gateway_oss_util";
     inherit (finalAttrs) version;
-    hash = "sha256-OHOjPeo3RKaFvnctxK00XmlGZSMVU5kozIY3S3vfy50=";
+    hash = "sha256-RDKP47xmi0uud8d3Lm80SxMs8ZiOrMGIP9UuX7iZKuI=";
   };
 
   build-system = [ setuptools ];

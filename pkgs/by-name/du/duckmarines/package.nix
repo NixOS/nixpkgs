@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchurl,
   love,
-  lua5_2_compat,
   makeWrapper,
   makeDesktopItem,
   strip-nondeterminism,
@@ -46,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     zip
   ];
   buildInputs = [
-    lua5_2_compat
     love
   ];
 

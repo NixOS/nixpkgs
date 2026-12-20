@@ -5,6 +5,7 @@
   pkg-config,
   cmake,
   flex,
+  mold,
   cadical,
   cadical' ? cadical.override { version = "2.1.3"; },
   symfpu,
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     cmake
     flex
+    mold
     (python3.withPackages (
       ps: with ps; [
         pyparsing

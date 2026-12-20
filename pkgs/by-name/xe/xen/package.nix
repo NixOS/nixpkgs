@@ -46,7 +46,6 @@
 
   # Scripts
   bash,
-  bridge-utils,
   coreutils,
   diffutils,
   drbd,
@@ -173,7 +172,6 @@ let
     ])
     // {
       awk = getExe' gawk "awk";
-      brctl = getExe bridge-utils;
       diff = getExe' diffutils "diff";
       ifconfig = getExe' inetutils "ifconfig";
       iscsiadm = getExe' openiscsi "iscsiadm";
@@ -189,7 +187,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xen";
-  version = "4.22.0";
+  version = "4.22.1";
 
   # This attribute can be overridden to correct the file paths in
   # `passthru` when building an unstable Xen.
@@ -203,75 +201,68 @@ stdenv.mkDerivation (finalAttrs: {
     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
 
     (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa509.patch";
-      hash = "sha256-Ive95ewRsPe/Oq2NpqkcgXwKAi8pKJAF4eGQ9IkgM9A=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa510.patch";
-      hash = "sha256-RxCN2TMqeXVjHZhqxLvhWE40vUkD52RDYNyd9+6K9mA=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa511.patch";
-      hash = "sha256-y7TVcoXpeJoXnMOk1ESWyW53JbBTf8urrNYpwtmft/A=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa512-1.patch";
-      hash = "sha256-Xky7ddRSd1d+Y/voEmsyiyMsU7NX/WM2/yOviaLv5gU=";
+      url = "https://xenbits.xenproject.org/xsa/xsa533.patch";
+      hash = "sha256-c/2fZk+64uQYK6QzdOB4bXycsdr8nY48KGy3Hl5Bi+Q=";
     })
     (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa512-2.patch";
-      hash = "sha256-4LgqC1F22kFjiVWgiSb1hZazbBF2Fziiif0Scv+ynho=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa514.patch";
-      hash = "sha256-Ez4IaQbsb27nmyfbrdUeuqaCLJY5YfkYS2Mh+Crlf2Q=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa515.patch";
-      hash = "sha256-p4/eNfnR/KL1QZ+6Ml4eWyMibXr1DEcBzhQ6XrKVVhM=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa516.patch";
-      hash = "sha256-k+3i0akBvIDz6EnEaas+tzzVFAD9/SAOpjBFA6WnDcA=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa517.patch";
-      hash = "sha256-3IyzQwK3+rM0BulhaAUBQCceLp/AuiXZSKMHaCkeMy8=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa518.patch";
-      hash = "sha256-/JGtNoreyCo7SNDVxCB9RuvpZLbWzJj8djcKp2jsEqE=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa519-1.patch";
-      hash = "sha256-vQAUDNcfSm4fKqdNGnfJzURSEji33lWAFXmZ4Q8ByMc=";
+      url = "https://xenbits.xenproject.org/xsa/xsa534.patch";
+      hash = "sha256-AeydVJQAPhKlEKtJGDzRbWMpinjZ3HqrW6FNecNKSJM=";
     })
     (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa519-2.patch";
-      hash = "sha256-dycKGN8YptATwc2bF/q+GOx3pGm/GXIv5On0BJnUgDc=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa520.patch";
-      hash = "sha256-E2m+OOm7slNFV8t6Yhvbfn7FtBRE63GkCXMImQkDpnc=";
-    })
-
-    (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa523-1.patch";
-      hash = "sha256-/qCwbfdTPceZHReFDgLTuj5maaMk+N3gv/gADnv34ag=";
+      url = "https://xenbits.xenproject.org/xsa/xsa536.patch";
+      hash = "sha256-h+C9KjvHAZi/NID0Bi9RwPsr6H8qISgCPZAcIEVXXVQ=";
     })
     (fetchpatch {
-      url = "https://xenbits.xenproject.org/xsa/xsa523-2.patch";
-      hash = "sha256-3b93RK4inVHFTVZjc5f1KSIbxpiPJah3MQ93wXSeVsM=";
+      url = "https://xenbits.xenproject.org/xsa/xsa537.patch";
+      hash = "sha256-IcKpeMV3+hJ87YywwOdASpAuZPNYaiAFnjEINCH6y3Y=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa538.patch";
+      hash = "sha256-kYLQTqJQudmLYi3bcOJv8vR7lD+t2DJtJzc5tYvoL2E=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa539.patch";
+      hash = "sha256-axESW5qTOWcJONs18iSDU63Od+VCsa6xCDdJ/DWCuoE=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa540.patch";
+      hash = "sha256-sX5p70yzOF8pIBVL+HgoREBxOF2v60xmEmsXa6kW1As=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa541.patch";
+      hash = "sha256-Q5Id12Ctdf+MWxUdCwpvz3DTnRH8k6reWs3XkcVlPVI=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa548.patch";
+      hash = "sha256-jXvra7isrkeIgyBLxOxw8CoDZuGzv90x8yfE5B88Cvk=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa549.patch";
+      hash = "sha256-v5/sc0YYkvzMNHq6V8BSGlWkZEsD3w8hJPuNlW4yMpI=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa550.patch";
+      hash = "sha256-r/MNk4RbQDs86pytTowJ0is0JgJztLz5E7g577WsPt4=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa551.patch";
+      hash = "sha256-oBPu25Wmv3/Rvsh0tarX2Ukuauu8C2r/JefmR8Uf/tg=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.22-1.patch";
+      hash = "sha256-6UjqnbAc3s/MO7WShBpOHQ5N12zTW8jcdAHCC1HGlL0=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.22-2.patch";
+      hash = "sha256-zi4+t382n6im3D0frXCOO8+3GvvOCU7h9DCxFNm2TQQ=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
+      hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa543.patch";
+      hash = "sha256-MGnp48C+0sST7+QLBKmo7rNZBIKdzvYJdejStVtZGTc=";
     })
   ]
   ++ optionals (versionOlder finalAttrs.version "4.21") [
@@ -295,7 +286,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "xen-project";
     repo = "xen";
     tag = "RELEASE-${finalAttrs.version}";
-    hash = "sha256-airf4+QjornWQ9aH+cCpKzgVoLbsNduurXySDAv8clY=";
+    hash = "sha256-ux5mDeCIelxrbkoo3bsUXuXjbpAvqTkC8djzrl8B828=";
   };
 
   strictDeps = true;

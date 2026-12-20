@@ -20,6 +20,7 @@
   libyuv,
   pam,
   makeDesktopItem,
+  nix-update-script,
   rustPlatform,
   libayatana-appindicator,
   rustc,
@@ -40,7 +41,7 @@
 let
   flutterRustBridge = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "flutter_rust_bridge_codegen";
-    version = "1.80.1"; # https://github.com/rustdesk/rustdesk/blob/1.5.0/.github/workflows/bridge.yml#L10
+    version = "1.80.1"; # https://github.com/rustdesk/rustdesk/blob/{version}/.github/workflows/bridge.yml#L10
 
     src = fetchFromGitHub {
       owner = "fzyzcjy";
@@ -70,14 +71,14 @@ let
 in
 flutter329.buildFlutterApplication (finalAttrs: {
   pname = "rustdesk";
-  version = "1.5.0";
+  version = "1.5.5";
 
   src = fetchFromGitHub {
     owner = "rustdesk";
     repo = "rustdesk";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-1xa7X+swBIb8Lz3c6m8SeNZAiJWNCUpw+UbdSsMkeSk=";
+    hash = "sha256-B/sdmBqUIIAGLlZnMAp1RsktebXVLO8JcA6F9wjwgqQ=";
   };
 
   env.VCPKG_ROOT = "/homeless-shelter"; # idk man, makes the build go since https://github.com/21pages/hwcodec/commit/1873c34e3da070a462540f61c0b782b7ab15dc84
@@ -91,7 +92,7 @@ flutter329.buildFlutterApplication (finalAttrs: {
 
   # Configure the Flutter/Dart build
   sourceRoot = "${finalAttrs.src.name}/flutter";
-  # curl -sL https://raw.githubusercontent.com/rustdesk/rustdesk/1.5.0/flutter/pubspec.lock | yq > pubspec.lock.json
+  # curl -sL https://raw.githubusercontent.com/rustdesk/rustdesk/{version}/flutter/pubspec.lock | yq > pubspec.lock.json
   # Then add flutter_test, fake_async, leak_tracker*, vm_service SDK deps manually
   pubspecLock = lib.importJSON ./pubspec.lock.json;
   gitHashes = lib.importJSON ./git-hashes.json;
@@ -105,7 +106,7 @@ flutter329.buildFlutterApplication (finalAttrs: {
       src
       patches
       ;
-    hash = "sha256-Ym4USlB1NJO0bm0cr2l/yZhoUBfxtd2uTkkjrR7iD3o=";
+    hash = "sha256-RyMqyp5PvXKJgiJIVEC8ebSwX5ijmEaj6l4/E/e4GuU=";
   };
 
   dontCargoBuild = true;
@@ -216,6 +217,7 @@ flutter329.buildFlutterApplication (finalAttrs: {
     mkdir -p $out/share/polkit-1/actions $out/share/icons/hicolor/{256x256,scalable}/apps
     cp ../res/128x128@2x.png $out/share/icons/hicolor/256x256/apps/rustdesk.png
     cp ../res/scalable.svg $out/share/icons/hicolor/scalable/apps/rustdesk.svg
+    install -Dm644 ../flatpak/com.rustdesk.RustDesk.metainfo.xml -t $out/share/metainfo
   '';
 
   extraWrapProgramArgs = [
@@ -264,6 +266,8 @@ flutter329.buildFlutterApplication (finalAttrs: {
       startupNotify = false;
     })
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Virtual / remote desktop infrastructure for everyone! Open source TeamViewer / Citrix alternative";

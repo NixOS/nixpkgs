@@ -174,6 +174,23 @@ stdenv.mkDerivation (finalAttrs: {
     # emhash >= 1.2.0 installs its headers under include/emhash/.
     # Upstream PR: https://github.com/intel/llvm/pull/23801
     ./emhash-include-prefix.patch
+
+    # Backport of fixes for LLVM_LINK_LLVM_DYLIB
+    # https://github.com/intel/llvm/pull/23052
+    (fetchpatch {
+      url = "https://github.com/intel/llvm/commit/ceeda068cbdaf3f15bebcf1c8bbdba6a9ba21e94.patch";
+      # This file has merge conflicts, but we don't actually need the changes this commit makes
+      # (it just bumps the vc-intrinsics tag, we vendor the relevant patch above)
+      excludes = [ "llvm/lib/SYCLLowerIR/CMakeLists.txt" ];
+      hash = "sha256-xekMS4dvCoiN9dKl/h52AL1ODU3bWLXpYr1BySwFM6w=";
+    })
+    # https://github.com/intel/llvm/pull/23439
+    (fetchpatch {
+      url = "https://github.com/intel/llvm/commit/fbccb466cc122c294a6c746dcf0d37e45ff70f3c.patch";
+      hash = "sha256-IkPgj9SRlk4LXFZUaETb78JAlhuuqtyfblE0DpGyeDg=";
+    })
+    # See https://github.com/intel/llvm/issues/19060#issuecomment-7450049529
+    ./native-cpu-option-names.patch
   ];
 
   postPatch = ''
@@ -229,6 +246,7 @@ stdenv.mkDerivation (finalAttrs: {
         -t Release \
         --docs \
         --cmake-gen Ninja \
+        --llvm-link-dylib \
         ${lib.optionalString cudaSupport "--cuda"} \
         ${lib.optionalString rocmSupport "--hip"} \
         ${lib.optionalString nativeCpuSupport "--native_cpu"} \
@@ -264,12 +282,6 @@ stdenv.mkDerivation (finalAttrs: {
     # re-`include(HandleLLVMOptions)`, which derives LLVM_USE_LINKER from it and then
     # aborts on "LLVM_ENABLE_LLD and LLVM_USE_LINKER can't be set at the same time".
     (lib.cmakeFeature "LLVM_USE_LINKER" "lld")
-
-    # Intels LLVM fork does not support building shared libraries,
-    # see https://github.com/intel/llvm/issues/19060
-    (lib.cmakeBool "BUILD_SHARED_LIBS" false)
-    (lib.cmakeBool "LLVM_LINK_LLVM_DYLIB" false)
-    (lib.cmakeBool "LLVM_BUILD_LLVM_DYLIB" false)
 
     # See https://github.com/intel/llvm/issues/19692
     (lib.cmakeFeature "SYCL_COMPILER_VERSION" commitDate)

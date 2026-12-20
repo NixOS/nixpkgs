@@ -15,13 +15,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pgroonga";
-  version = "4.1.0";
+  version = "4.1.1";
 
   src = fetchFromGitHub {
     owner = "pgroonga";
     repo = "pgroonga";
     tag = finalAttrs.version;
-    hash = "sha256-xoEFp4mj45f8K4C6FtTR08FyXYNmsqykQHpuxnm0qMA=";
+    hash = "sha256-O/zCOTj2t19T5TpJNDE0TlSgu6H9PVkGUH3hECGPH8M=";
   };
 
   nativeBuildInputs = [

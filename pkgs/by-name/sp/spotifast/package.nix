@@ -104,8 +104,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postFixup =
     lib.optionalString stdenv.hostPlatform.isLinux ''
+      # Soloist only uses PipeWire if it finds client.conf in /usr/share/pipewire,
+      # /etc/pipewire or $PIPEWIRE_CONFIG_DIR; otherwise it falls back to libpulse,
+      # skips Spotifast's processing sink and the EQ/balance/visualizers get no audio.
+      # Side effect: Spotifast skips client.conf.d drop-ins in /etc/pipewire and
+      # ~/.config/pipewire.
       wrapProgram $out/bin/spotifast \
-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries} \
+        --set-default PIPEWIRE_CONFIG_DIR ${pipewire}/share/pipewire
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       rcodesign sign "$out/Applications/Spotifast.app"
@@ -117,6 +123,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         $out/share/applications/spotifast.desktop
       install -Dm644 packaging/icons/spotifast.svg \
         $out/share/icons/hicolor/scalable/apps/spotifast.svg
+      install -Dm644 packaging/flatpak/rocks.spotifast.Spotifast.metainfo.xml \
+        -t $out/share/metainfo
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       app="$out/Applications/Spotifast.app/Contents"

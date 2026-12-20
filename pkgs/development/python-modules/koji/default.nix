@@ -12,12 +12,12 @@
 
 buildPythonPackage rec {
   pname = "koji";
-  version = "1.36.1";
+  version = "1.37.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-j6KnXseGwQB83MLFWJVtxkY7axzI9oIBonsUUVZYZEQ=";
+    hash = "sha256-CbVJq8gI6GR7jI2rbdG9r7B4UgIYbZv2TubvjzpnkmE=";
   };
 
   build-system = [ setuptools ];

@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-hack";
-  version = "0.6.46";
+  version = "0.6.48";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Y4fXldVLvzSIz7AbMaqYWF0NgbAwsUIOCjqxJKn/5fY=";
+    hash = "sha256-lrcnpSyXyfWpU6uvpGReoQXolXFzzxU3Vy5BVOS/ZtI=";
   };
 
-  cargoHash = "sha256-RixDrDyMzCk+dlfzApeXMnpCYuvrcEktc5Yfi3YZt2A=";
+  cargoHash = "sha256-io4NJ7QA1p99hrkNvboSAvr1rdPKSUJpv0//gSbQedE=";
 
   # some necessary files are absent in the crate version
   doCheck = false;

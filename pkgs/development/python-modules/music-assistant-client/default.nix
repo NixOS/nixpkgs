@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "music-assistant-client";
-  version = "1.6.0";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BPFx8/G4XfzuOLmssMMhVppmPgKFrdI/R6OKneoToT4=";
+    hash = "sha256-gS0wOI4DvVtZj9KzVzU0Clv7SPn83ujrspW6+BHRKEg=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

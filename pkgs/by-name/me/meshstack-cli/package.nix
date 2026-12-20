@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "meshstack-cli";
-  version = "0.10.0";
+  version = "0.13.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "meshcloud";
     repo = "meshstack-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KB1cpph68gf+KbhmOCQgkF0E7vxCBZMbYUCbpru5vms=";
+    hash = "sha256-lVqDDaqsYjLx4k/OyJ9JXSq4HdTS9XEzYd70sxaJ/Dg=";
   };
 
-  vendorHash = "sha256-BWGrfEfxYXvXbwiKBWGuvOkuNn+dSxvPGKKAQtw89JM=";
+  vendorHash = "sha256-2jv9Uhmkoq5u1kR/bTZp7mVWfKs5EcCf3jNp6ONPmMo=";
 
   # docs/demo is a fake meshStack for the demo recording, not part of the CLI.
   excludedPackages = [ "docs/demo" ];

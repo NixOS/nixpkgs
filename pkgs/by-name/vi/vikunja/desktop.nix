@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-ULETUJKnz4y13hic+YD0SX6/gUT2WOseZkQGIKYwLJY=";
+    hash = "sha256-8TmJj0X9Lmz10fAj0WrRTvHxK5xM1gOq5sOMgKXzGtM=";
   };
 
   env = {

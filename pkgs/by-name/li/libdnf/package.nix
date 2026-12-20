@@ -25,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libdnf";
-  version = "0.76.0";
+  version = "0.77.0";
 
   outputs = [
     "out"
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rpm-software-management";
     repo = "libdnf";
     tag = finalAttrs.version;
-    hash = "sha256-KbEPWiIhY8MRZhUpqiHdh32lJcyeFHvkQdBuYq0OFSQ=";
+    hash = "sha256-wZSxABUf/wL8YTt3D2sRI7agVm/BbEEQHSoVC1VyE14=";
   };
 
   nativeBuildInputs = [

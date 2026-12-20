@@ -11,18 +11,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "gomuks-web";
-  version = "26.11.1";
-  tag = "v0.2611.1";
+  version = "26.12";
+  tag = "v0.2612.0";
 
   src = fetchFromGitHub {
     owner = "gomuks";
     repo = "gomuks";
     inherit (finalAttrs) tag;
-    hash = "sha256-ZW8syNxvEx02ytoWJWVu4jfLzGjUaUE98CKW40+EvUc=";
+    hash = "sha256-c9Dq7+tGvsf5Fg23YpB0OS1GllclfsOmKF1ccvW1fFc=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-ymC5YmC8eNlorZ1AWfduMG/gcU21KiesNP0JNEKtAbA=";
+  vendorHash = "sha256-838ZwBCkSG5h/oN/2FQ0zc7tAhkaufjkvVAZoIBeZNQ=";
 
   nativeBuildInputs = [
     nodejs
@@ -38,7 +38,7 @@ buildGoModule (finalAttrs: {
     npmRoot = "web";
     npmDeps = fetchNpmDeps {
       src = "${finalAttrs.src}/web";
-      hash = "sha256-gwkb3tGhmcbfclJMIO8rTOexzFfUFOmYE93vdgwUK/Y=";
+      hash = "sha256-5Es2Eq0xfzoB9RzGqn3xdlX2xeo+OjpGl3wDeXqrBlc=";
     };
   };
 

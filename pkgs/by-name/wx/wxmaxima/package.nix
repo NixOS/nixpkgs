@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wxmaxima";
-  version = "26.10.0";
+  version = "26.12.1";
 
   src = fetchFromGitHub {
     owner = "wxMaxima-developers";
     repo = "wxmaxima";
     rev = "Version-${finalAttrs.version}";
-    hash = "sha256-ZJhvzsA+5Sa2e+qc/U7ihvfAghJwynr4mAj3Zijrn/M=";
+    hash = "sha256-0XHCUWehAOeh9GKGKJXTzBb2mmZQuJurZMtimsnRSG0=";
   };
 
   buildInputs = [
@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     cmake
@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DwxWidgets_LIBRARIES=${wxwidgets_3_3}/lib"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"}"
   ];
 
   preConfigure = ''

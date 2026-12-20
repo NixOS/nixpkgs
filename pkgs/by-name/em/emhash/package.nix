@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "emhash";
-  version = "1.3.0";
+  version = "1.4.1";
 
   src = fetchFromGitHub {
     owner = "ktprime";
     repo = "emhash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qBKAC+bL7WkqihRqDbgScbHedUOIOEDlEhdRaY3mugo=";
+    hash = "sha256-HYZkdiFQJxm5Z5HNHQst4qJSRajlGZSxzgqvtjlluDQ=";
   };
 
   strictDeps = true;

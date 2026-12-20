@@ -11,18 +11,40 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "meilisearch";
-  version = "1.59.0";
+  version = "1.60.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "meilisearch";
     repo = "meilisearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DyAXO5QHF/BqhOsKj6K4mh5gpSGvaa32UIi79x+jYSI=";
+
+    # Store Git commit information used by the build script that won't be
+    # available once the .git directory is deleted.
+    forceFetchGit = true;
+    postCheckout = ''
+      (
+          cd "$out"
+          hash="$(git rev-parse HEAD)"
+          message="$(git log -1 --pretty=format:%B)"
+          timestamp="$(git log -1 --pretty=format:%cI)"
+          describe="$(git describe --always --tags)"
+          printf 'declare -x %s=%q\n' \
+                  VERGEN_GIT_SHA "$hash" \
+                  VERGEN_GIT_COMMIT_MESSAGE "$message" \
+                  VERGEN_GIT_COMMIT_TIMESTAMP "$timestamp" \
+                  VERGEN_GIT_DESCRIBE "$describe" |
+              tee build-env
+      )
+    '';
+
+    hash = "sha256-L87KBeHIuEfISgZuZvsb6nVg6NQdib12b8vQpVn3U+I=";
   };
 
   cargoBuildFlags = [ "--package=meilisearch" ];
 
-  cargoHash = "sha256-FSZp3oHZv4JFN/qTEjlY1OXJnHJOtxRXLeEydSWRvHw=";
+  cargoHash = "sha256-iHWUhjV/0GYNQEyX6Jtr5ekKYrEYgVdz36dPSqxmDuY=";
 
   # Default features include mini dashboard which downloads something from the internet.
   buildNoDefaultFeatures = true;
@@ -36,6 +58,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     rust-jemalloc-sys-unprefixed
   ];
+
+  # Pick up environment variables stored when fetching the git package, then
+  # delete the file for a clean build environment.
+  preBuild = ''
+    source build-env
+    rm build-env
+  '';
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
@@ -56,6 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       happysalada
       bbenno
+      debtquity
     ];
     platforms = [
       "aarch64-linux"

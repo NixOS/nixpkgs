@@ -27,7 +27,7 @@ in
 
 python.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awsebcli";
-  version = "3.27.7";
+  version = "3.27.8";
   pyproject = true;
   doInstallCheck = true;
 
@@ -35,7 +35,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     owner = "aws";
     repo = "aws-elastic-beanstalk-cli";
     tag = finalAttrs.version;
-    hash = "sha256-5K3Z5W1Y216JplpqTBiaULuJocI+eWGNd/6jmYidWTw=";
+    hash = "sha256-N3vR6UswoEKdYDq2CKarYk+rze3THR1QPPnykS0QztQ=";
   };
 
   pythonRelaxDeps = [

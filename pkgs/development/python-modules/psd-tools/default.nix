@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "psd-tools";
-  version = "1.27.0";
+  version = "1.28.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "psd-tools";
     repo = "psd-tools";
     tag = "v${version}";
-    hash = "sha256-NHkJukQYGzfXp1FMvCPEMW7pxVPWiyt3jgjTBE2WDQA=";
+    hash = "sha256-yWbUhhxDukNPOdrtBghHpf3M8IyaRvq1LGU88TcWSy4=";
   };
 
   build-system = [

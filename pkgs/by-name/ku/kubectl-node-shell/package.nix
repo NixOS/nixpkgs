@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "kubectl-node-shell";
-  version = "1.11.0";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "kvaps";
     repo = "kubectl-node-shell";
     rev = "v${version}";
-    hash = "sha256-jLwnWp/XS4SOyf5v46DPy2Nc6LatF6AzNvHiGVNpsto=";
+    hash = "sha256-nfgg+8nbSh6oodvo+4VWl+z6eJRxEAIAD8QpMhQ8zho=";
   };
 
   strictDeps = true;

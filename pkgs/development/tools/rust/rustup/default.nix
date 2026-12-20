@@ -24,16 +24,16 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustup";
-  version = "1.29.3";
+  version = "1.29.4";
 
   src = fetchFromGitHub {
     owner = "rust-lang";
     repo = "rustup";
     tag = finalAttrs.version;
-    hash = "sha256-KEfqZtjUSVg0aJTgf5jC7jNJOPYIRuf+8uZRtOXQQ9o=";
+    hash = "sha256-/lsDNPPSFzN94L5Ab2QlwjdpkNqlHt1++uoyId25qaM=";
   };
 
-  cargoHash = "sha256-7NvkXWG8sa7zDveU1jWJ5C+KMpoSg/zSoP44UXNyjUw=";
+  cargoHash = "sha256-pd3uKUuQP5qclS+ozwrFcp2kXLM+w3wWJxynKknsbuQ=";
 
   nativeBuildInputs = [
     makeBinaryWrapper

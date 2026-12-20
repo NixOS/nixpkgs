@@ -70,30 +70,15 @@
     };
     version = "0.2.1";
   };
-  haml = {
-    dependencies = [
-      "temple"
-      "thor"
-      "tilt"
-    ];
+  erubi = {
     groups = [ "default" ];
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "0sngjyk3gmgsvrf1m3p7qhpyh1yh390zzs18wcxrmb2jpr90dqmj";
+      sha256 = "1naaxsqkv5b3vklab5sbb9sdpszrjzlfsbqpy7ncbnw510xi10m0";
       type = "gem";
     };
-    version = "6.4.0";
-  };
-  htmlentities = {
-    groups = [ "default" ];
-    platforms = [ ];
-    source = {
-      remotes = [ "https://rubygems.org" ];
-      sha256 = "1hy5jvzd4wagk0k0yq7bjm6fa7ba7vjggzjfpri95jifkzvbvbxv";
-      type = "gem";
-    };
-    version = "4.4.2";
+    version = "1.13.1";
   };
   json = {
     groups = [ "default" ];
@@ -267,8 +252,7 @@
     dependencies = [
       "charlock_holmes"
       "emk-sinatra-url-for"
-      "haml"
-      "htmlentities"
+      "erubi"
       "json"
       "oxidized"
       "puma"
@@ -279,10 +263,10 @@
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "1yx8q8v5ri2j7h7slpkk4plnrgc098l9avxnaavibj14fri3z26n";
+      sha256 = "1ani755whl25s6jqkrd57idibfif952c51fjzvn2qglx321ipdgj";
       type = "gem";
     };
-    version = "0.18.1";
+    version = "0.19.0";
   };
   psych = {
     dependencies = [
@@ -444,26 +428,6 @@
       type = "gem";
     };
     version = "0.9.2";
-  };
-  temple = {
-    groups = [ "default" ];
-    platforms = [ ];
-    source = {
-      remotes = [ "https://rubygems.org" ];
-      sha256 = "0b7pzx45f1vg6f53midy70ndlmb0k4k03zp4nsq8l0q9dx5yk8dp";
-      type = "gem";
-    };
-    version = "0.10.4";
-  };
-  thor = {
-    groups = [ "default" ];
-    platforms = [ ];
-    source = {
-      remotes = [ "https://rubygems.org" ];
-      sha256 = "0wsy88vg2mazl039392hqrcwvs5nb9kq8jhhrrclir2px1gybag3";
-      type = "gem";
-    };
-    version = "1.5.0";
   };
   tilt = {
     groups = [ "default" ];

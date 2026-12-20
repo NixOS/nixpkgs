@@ -22,17 +22,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uv";
-  version = "0.13.10";
+  version = "0.14.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "astral-sh";
     repo = "uv";
     tag = finalAttrs.version;
-    hash = "sha256-PPYR8hJ2qu6Nx+v1sx+dWb0GjafgSzEHBqsZ60FgnC8=";
+    hash = "sha256-P+BcCF7pDaXNIawZPcE2986TWFlI323bC2CHRq8uiaY=";
   };
 
-  cargoHash = "sha256-gPfVo5e0UAHH9xPEdmHSmZOFfFPKQG3MNc/ZoPwuWEI=";
+  cargoHash = "sha256-Ry4hIAvsCINTrHu0llbGjCGAH3cjcjdgZdsACH9bszw=";
 
   buildInputs = [
     aws-lc
@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     )
     # uvx runs the uv next to it, so the wrapper also covers uvx.
     + ''
-      wrapProgram $out/bin/uv --set-default UV_SYSTEM_CERTS 1
+      wrapProgram $out/bin/uv --set-default UV_TLS_CA_STORE system
     '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];

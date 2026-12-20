@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wlr-utils";
-  version = "1.12.0";
+  version = "1.12.2";
 
   src = fetchFromGitHub {
     owner = "sjourdois";
     repo = "wlr-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J2PoWq6FHbiyk9c826V67T7bn5h4dYmN8wQGC/t1GiM=";
+    hash = "sha256-TGQldZrbe3BvUqHzqA06TyRLXg+VjTgobPqHnX2pnSw=";
   };
 
-  cargoHash = "sha256-LZ5tIZa4EcPqLwXHOmR/iyCVUsnd/u/SDIYIn8CAles=";
+  cargoHash = "sha256-KbEbNFnHadIWlBAVhQHmpaEWzg1xTdZ7H/XQE/Sy0ys=";
 
   nativeBuildInputs = [
     pkg-config

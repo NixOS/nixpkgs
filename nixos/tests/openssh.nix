@@ -503,7 +503,16 @@ in
         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key.pub")
         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key")
         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key.pub")
+        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp384_key")
+        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp384_key.pub")
         server_no_sshd_with_key.fail("pgrep sshd")
+
+        # Verify sshd serves the generated host keys.
+        for alg in ("ssh-mldsa44-ed25519", "ecdsa-sha2-nistp384"):
+            client.succeed(
+                f"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o HostKeyAlgorithms={alg} -i privkey.snakeoil root@server true",
+                timeout=30,
+            )
 
         # Validate the above check for sshd using pgrep does pass on a server
         # that should have sshd running, just to prove it's a useful test.

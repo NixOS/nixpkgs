@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
         ++ lib.optionals withRecommended recommendedPrograms
         ++ lib.optionals withSuggested suggestedPrograms;
     in
-    [
+    lib.concatStringsSep " " [
       "--set"
       "PERL5LIB"
       "${perlPackages.makePerlPath (

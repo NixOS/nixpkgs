@@ -1,7 +1,7 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitea,
+  fetchFromCodeberg,
   pkg-config,
   dbus,
   systemdLibs,
@@ -12,18 +12,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bootvine";
-  version = "0.1.5";
+  version = "0.5.0";
   __structuredAttrs = true;
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "wvhulle";
     repo = "bootvine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YZhRJqsSuwA/Xh5RSELzVh1j7q9d+gwCc4iQs6cd4J0=";
+    hash = "sha256-Uozsvf5lkghSR+jz7nEOkGIZXuEQ+DbdkuFbWIyxMFc=";
   };
 
-  cargoHash = "sha256-wa9ceOMdKXgXQMmkoQYDvpwQieE9Z3LSm9X06HlwrVo=";
+  cargoHash = "sha256-e+FFar/afYcDikEt/lWSAuBX/iPJtncWi1rNHnuLWfI=";
 
   cargoBuildFlags = [
     "--bin"
@@ -38,6 +37,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     dbus
     systemdLibs
   ];
+
+  postInstall = ''
+    mkdir -p $out/lib/systemd/system
+    cp -r bootvine-systemd/system-files/systemd/{bootvine.service,bootvine-shutdown.service,systemd-hibernate-resume.service.d} \
+      $out/lib/systemd/system/
+    substituteInPlace $(find $out/lib/systemd -type f) \
+      --replace-fail /usr/bin/bootvine $out/bin/bootvine
+  '';
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

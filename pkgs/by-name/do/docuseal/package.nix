@@ -55,8 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     strictDeps = true;
 
-    RAILS_ENV = "production";
-    NODE_ENV = "production";
+    env = {
+      RAILS_ENV = "production";
+      NODE_ENV = "production";
+    };
 
     # no idea how to patch ./bin/shakapacker. instead we execute the two bundle exec commands manually
     buildPhase = ''
@@ -133,6 +135,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ stunkymonkey ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

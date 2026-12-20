@@ -8,7 +8,7 @@
   nix-update-script,
 }:
 let
-  version = "2.0.0";
+  version = "4.0.0";
 in
 buildHomeAssistantComponent {
   owner = "8none1";
@@ -19,7 +19,7 @@ buildHomeAssistantComponent {
     owner = "8none1";
     repo = "lednetwf_ble";
     tag = "v${version}";
-    hash = "sha256-Keb2Eph2DvS0zsg7wa30LrfqkmmccLl9okfdd0OTpqc=";
+    hash = "sha256-bNWrkH2O0xUaA9q3ybYT/MTb0ZoT8oNztQS8gF9BjgY=";
   };
 
   dependencies = [

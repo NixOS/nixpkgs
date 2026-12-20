@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     ulimit -n 128
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    chez # Makefile runs scheme to find the Chez Scheme directory
+  ];
+
   buildInputs = [
     chez
     libuuid

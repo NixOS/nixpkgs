@@ -14,9 +14,9 @@
   js_of_ocaml-ppx_deriving_json,
 }:
 
-buildDunePackage {
+buildDunePackage (finalAttrs: {
   pname = "ocsigen-start";
-  version = "8.0.0+git-2026-11-01";
+  version = "9.0.0";
 
   minimalOCamlVersion = "5.3";
 
@@ -40,8 +40,8 @@ buildDunePackage {
   src = fetchFromGitHub {
     owner = "ocsigen";
     repo = "ocsigen-start";
-    rev = "6a01579e13a2fb0dc0f8feb063b8aaeff4009450";
-    hash = "sha256-g1ruN8eNx1+PX0oA0uTB1wm5RMLsO8p4owJ2b9BJlDc=";
+    tag = finalAttrs.version;
+    hash = "sha256-Mcv0nj1GTV3vrOUA1KpJuQdriHE23+1fcbTPre3MX4o=";
   };
 
   postInstall = ''
@@ -58,4 +58,4 @@ buildDunePackage {
     maintainers = [ lib.maintainers.gal_bolle ];
   };
 
-}
+})

@@ -12,13 +12,13 @@
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "img4tool";
-  version = "227";
+  version = "230";
 
   src = fetchFromGitHub {
     owner = "tihmstar";
     repo = "img4tool";
     tag = finalAttrs.version;
-    hash = "sha256-sPNPjkAvmShpb9tdaXws9Eq251JBEBOdwgeJMP46Jv4=";
+    hash = "sha256-9ceoENlJi/ozjVVDLcP4yd0ozcbp0MnDpAzXR02h+K0=";
   };
 
   # Do not depend on git to calculate version, instead

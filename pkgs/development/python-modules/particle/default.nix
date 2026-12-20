@@ -14,12 +14,12 @@
 
 buildPythonPackage rec {
   pname = "particle";
-  version = "1.1.1";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-1xRWIZaduxGQsyeYNXwmlaO0taKDgLKQrZ79WVMNqSs=";
+    hash = "sha256-m/CTw6Fj4SOxiJxG3tLTvwlIV175womz/5IiwVS8yEo=";
   };
 
   postPatch = ''

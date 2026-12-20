@@ -227,12 +227,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
                     ""
                   }
                 done
-
-                # https://bz.mercurial-scm.org/show_bug.cgi?id=6887
-                # Adding setuptools to the python path is not enough for the distutils
-                # module to be found, so we patch usage directly:
-                substituteInPlace tests/hghave.py \
-                --replace-fail "distutils" "setuptools._distutils"
               '';
 
               # This runs Mercurial _a lot_ of times.
@@ -277,6 +271,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
               test-persistent-nodemap.t
               test-profile.t
               test-simple-update.t
+
+              # inverted "suidbit" check runs a section setting the setgid bit,
+              # which the Nix sandbox denies, then crashes in the warning path
+              test-remotefilelog-permissions.t
+
+              # mmap is disabled on unknown filesystems such as ZFS before 7.3
+              # https://www.mercurial-scm.org/repo/hg/rev/475535523012
+              test-revlog-mmapindex.t
 
               EOF
 

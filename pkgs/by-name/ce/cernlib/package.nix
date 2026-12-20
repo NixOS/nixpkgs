@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   freetype,
   gfortran,
@@ -49,10 +50,16 @@ stdenv.mkDerivation rec {
     export NIX_CFLAGS_COMPILE="$(echo $NIX_CFLAGS_COMPILE | sed 's|-iframework [^ ]*||g')"
   '';
 
-  nativeBuildInputs = [ cmake ];
-  buildInputs = [
-    freetype
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    cmake
     gfortran
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of cernlib and paw scripts
+    freetype
     openssl
     libx11
     libxaw

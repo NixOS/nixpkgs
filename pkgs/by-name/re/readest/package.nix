@@ -156,13 +156,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pnpm --filter @readest/readest-app build
   '';
 
-  postInstall = ''
-    # Pass OAuth callback URLs and opened files to the application.
-    # Remove once cargo-tauri includes https://github.com/tauri-apps/tauri/pull/15929.
-    substituteInPlace "$out/share/applications/readest.desktop" \
-      --replace-fail $'Exec=readest\n' $'Exec=readest %U\n'
-  '';
-
   preFixup = ''
     addAutoPatchelfSearchPath --no-recurse ${finalAttrs.passthru.cefPath}
 

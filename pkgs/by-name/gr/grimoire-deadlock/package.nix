@@ -16,49 +16,29 @@
   p7zip,
   xdg-utils,
   procps,
-  jq,
 }:
 
 let
-  social-src = fetchFromGitHub {
-    owner = "Slush97";
-    repo = "grimoire-social";
-    rev = "b5811d361450ebe8d863276392ad387a31d8295b";
-    hash = "sha256-D69CEBrGshmGTyoYA8d0CYTdTtmY0xIrpFHDnI2vNdY=";
-  };
   pnpm = pnpm_12;
   electron = electron_44;
 
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "grimoire-deadlock";
-  version = "1.35.1";
+  version = "1.36.0";
 
   src = fetchFromGitHub {
     owner = "Slush97";
     repo = "grimoire";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C3BFeU7UsQYsj+LYg+crzvyoQs7X1VR2ETcjy+e7/A0=";
+    hash = "sha256-IjZhX7L8A/c8DXUV6/hkMyKzDI+c3yQkORwDY+JI7lA=";
   };
-  postUnpack = ''
-    cp -r ${social-src} "$(dirname "$sourceRoot")/grimoire-social"
-    chmod -R u+w "$(dirname "$sourceRoot")/grimoire-social" "$sourceRoot"
-  '';
-
-  postPatch = ''
-    lockedRev=$(jq -r '.nodes."grimoire-social".locked.rev' flake.lock)
-    if [[ "$lockedRev" != "${social-src.rev}" ]]; then
-      echo "grimoire-social pinned to ${social-src.rev}, upstream flake.lock wants $lockedRev"
-      exit 1
-    fi
-  '';
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    inherit (finalAttrs) postUnpack;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-GkJ1wSxBFcuzsHH+Uy/a9w1juFS5bUzH08vzujFK1HA=";
+    hash = "sha256-WaVS8byomMRbcdr1dsCRIrvkrlT9yW8Df2ix5/Ad2Cw=";
   };
 
   nativeBuildInputs = [
@@ -71,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     writableTmpDirAsHomeHook
     # node-gyp for the better-sqlite3 rebuild.
     python3
-    jq
   ];
 
   strictDeps = true;
@@ -81,11 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     # prod refuses to run without an https value.
     GRIMOIRE_SOCIAL_BASE_URL = "https://grimoire-social.slusheliott.workers.dev";
   };
-
-  postConfigure = ''
-    mkdir -p ../grimoire-social/packages/social-types/node_modules
-    ln -s "$PWD/node_modules/zod" ../grimoire-social/packages/social-types/node_modules/zod
-  '';
 
   preBuild = ''
     mkdir -p resources/vpkmerge
@@ -163,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Mod manager and companion tool for Deadlock";
     homepage = "https://github.com/Slush97/grimoire";
-    changelog = "https://github.com/Slush97/grimoire/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/Slush97/grimoire/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "grimoire";
     maintainers = with lib.maintainers; [

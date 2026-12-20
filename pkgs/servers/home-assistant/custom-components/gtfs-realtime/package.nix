@@ -7,18 +7,19 @@
   pytest-freezer,
   pytest-homeassistant-custom-component,
   pytestCheckHook,
+  tqdm,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "bcpearce";
   domain = "gtfs_realtime";
-  version = "0.4.12";
+  version = "0.4.14";
 
   src = fetchFromGitHub {
     owner = "bcpearce";
     repo = "homeassistant-gtfs-realtime";
     tag = version;
-    hash = "sha256-mIiu8uaFpEQEPGrRT2ykWe+Rj5NoDkN6OhbBEpWjsRg=";
+    hash = "sha256-tVgMTLnkOeeXKskxf8dvCuaBDKZS+L3UNK5L/GvjkEc=";
   };
 
   dependencies = [ gtfs-station-stop ];
@@ -28,6 +29,7 @@ buildHomeAssistantComponent rec {
     pytest-freezer
     pytest-homeassistant-custom-component
     pytestCheckHook
+    tqdm
   ];
 
   disabledTests = [

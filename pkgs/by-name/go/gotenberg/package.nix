@@ -10,6 +10,7 @@
   liberation_ttf_v2,
   nixosTests,
   nix-update-script,
+  nss,
 }:
 let
   fontsConf = makeFontsConf { fontDirectories = [ liberation_ttf_v2 ]; };
@@ -27,6 +28,11 @@ let
     };
 
     patches = [ ./lok-script-xlb-writable.patch ];
+
+    postPatch = ''
+      substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
+        --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
+    '';
 
     vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
 

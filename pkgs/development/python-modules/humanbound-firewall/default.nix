@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "humanbound-firewall";
-  version = "0.3.5";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "humanbound";
     repo = "humanbound-firewall";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ss2f2PZb4AFhvOdi/8+adTv1L52sCIPWiOo7NTLZWus=";
+    hash = "sha256-5Ez10oHSETMOVLUBuDjW7lJKLQ6VMOuDcTeAmTEh8ks=";
   };
 
   build-system = [ setuptools ];

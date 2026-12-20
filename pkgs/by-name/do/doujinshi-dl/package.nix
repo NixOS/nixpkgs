@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "doujinshi-dl";
-  version = "2.1.0";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "RicterZ";
     repo = "doujinshi-dl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h/7uJThrGA4MEksHVHqAoToYgaYrFOLJd30mXP83Sfg=";
+    hash = "sha256-KB9Kt2zdD5nLo2RHIBKIWpHqxzgCIYJ1AXVvkM4XAfY=";
   };
 
   build-system = with python3Packages; [ poetry-core ];

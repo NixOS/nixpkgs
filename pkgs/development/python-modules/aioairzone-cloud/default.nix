@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "aioairzone-cloud";
-  version = "0.7.4";
+  version = "0.7.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Noltari";
     repo = "aioairzone-cloud";
     tag = version;
-    hash = "sha256-wqKUjXeyauWCSeA12u1D1lP+GnWcCy/yNzDNaHsxby8=";
+    hash = "sha256-l9CSM2IVx4gFwDWNl7u2sJEKs8BvuU2ykIpjoB5Qdlo=";
   };
 
   build-system = [ setuptools ];

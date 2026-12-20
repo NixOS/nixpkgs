@@ -58,13 +58,13 @@ in
 melpaBuild (finalAttrs: {
   pname = "ghostel";
 
-  version = "0.67.0";
+  version = "0.69.0";
 
   src = fetchFromGitHub {
     owner = "dakra";
     repo = "ghostel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GjS6SYoCwmRrP2P7SOFTtStHDPtuy6Uq52Sug8eYfYE=";
+    hash = "sha256-Oy90tuKq/fXk5trOPtlAjbTuSxftKiNlgGam4f3zvAY=";
   };
 
   # these can be put into mkModule, but we put them here to ease user overrideAttrs

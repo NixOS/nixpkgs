@@ -93,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://wealthfolio.app/";
     license = lib.licenses.agpl3Only;
     mainProgram = "Wealthfolio";
-    maintainers = with lib.maintainers; [ kilianar ];
+    maintainers = with lib.maintainers; [
+      kilianar
+      luuumine
+    ];
     platforms = lib.platforms.linux;
   };
 })

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   cctools,
   fetchFromGitHub,
   lib,
@@ -11,11 +12,14 @@
 
   # tests
   runCommand,
-  testers,
+  versionCheckHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdxgen";
   version = "13.7.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cdxgen";
@@ -23,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Eb16kAfv0V3qK53DzTZywhIsGm0WaaZq55Xbr0UnZ08=";
   };
+
+  buildInputs = [ bashNonInteractive ];
 
   nativeBuildInputs = [
     makeWrapper
@@ -77,11 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
     find $out -xtype l -print -delete
   '';
 
-  passthru.tests = {
-    version = testers.testVersion {
-      package = finalAttrs.finalPackage;
-    };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
+  passthru.tests = {
     sbom =
       runCommand "${finalAttrs.pname}-${finalAttrs.version}-test-sbom"
         {

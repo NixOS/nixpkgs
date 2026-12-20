@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   unsecvars,
   linuxHeaders,
@@ -28,8 +29,15 @@ stdenv.mkDerivation {
       ]
   );
   dontStrip = debug;
-  installPhase = ''
-    mkdir -p $out/bin
-    $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
-  '';
+  installPhase =
+    lib.optionalString (stdenv.hostPlatform.isStatic) ''
+      # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is done,
+      # hack in static-pie for ASLR. -static is typically appended to in makeStaticBinaries
+      # adapter, so override it entirely.
+      export NIX_CFLAGS_LINK="-static-pie"
+    ''
+    + ''
+      mkdir -p $out/bin
+      $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+    '';
 }

@@ -13,11 +13,11 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "phart";
-  version = "2.1.0";
+  version = "2.3.1";
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-t9hna8eZReHKtho/mniLOVgG1j5sRYFDGD3on2v3x2M=";
+    hash = "sha256-0FOyHczynv/l4QSHF0zcvma4CDtbvY5k0m9KmfjIZQY=";
   };
 
   pyproject = true;

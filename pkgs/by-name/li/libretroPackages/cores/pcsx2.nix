@@ -11,13 +11,13 @@
 }:
 mkLibretroCore {
   core = "pcsx2";
-  version = "0-unstable-2026-11-25";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "ps2";
-    rev = "5dd6776695bfee261e931a5a3f9315c38f6b6431";
-    hash = "sha256-fSau4x0rvaKDNbbBaXwYhBSZSG4Cc+hxZSQ4oWzo454=";
+    rev = "f30deb2592dddd46f71347bc3d25f9545d591189";
+    hash = "sha256-2Qb1yyegins5FEPGihMeLmvrh+dD5cZ4n0KRgAjeduU=";
     fetchSubmodules = true;
   };
 

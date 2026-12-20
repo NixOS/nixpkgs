@@ -110,14 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "HarbourMasters";
     repo = "SpaghettiKart";
     tag = finalAttrs.version;
-    hash = "sha256-XEsOtt2Xg/HyYw07YGXTIBOCtIDbh3hmaBEQpbFVFYc=";
+    hash = "sha256-f8/rcvx6rKAwwuT8FOPvJdIkvs56d5rEKy3jxXPKzUc=";
     fetchSubmodules = true;
-    deepClone = true;
-    postFetch = ''
+    postCheckout = ''
       cd $out
       (git describe --tags HEAD 2>/dev/null || echo "") > PROJECT_VERSION
       git log --pretty=format:%h -1 > PROJECT_VERSION_PATCH
-      rm -rf .git
     '';
   };
 
@@ -208,16 +206,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \
-    --replace-fail "COMMAND git describe --tags" "COMMAND echo $(cat PROJECT_VERSION)" \
-    --replace-fail "COMMAND git log --pretty=format:%h -1" "COMMAND echo $(cat PROJECT_VERSION_PATCH)"
+      --replace-fail "COMMAND git describe --tags" "COMMAND echo $(cat PROJECT_VERSION)" \
+      --replace-fail "COMMAND git log --pretty=format:%h -1" "COMMAND echo $(cat PROJECT_VERSION_PATCH)"
 
     # We need to use GetAppDirectoryPath on nix or else it crashes
     substituteInPlace src/port/GameExtractor.cpp \
-    --replace-fail "const std::string assets_path = Ship::Context::GetAppBundlePath();" "const std::string assets_path = Ship::Context::GetAppDirectoryPath();"
+      --replace-fail "const std::string assets_path = Ship::Context::GetAppBundlePath();" "const std::string assets_path = Ship::Context::GetAppDirectoryPath();"
 
     # fix building with fmt_12
     substituteInPlace torch/lib/miniz/zip_file.hpp \
-    --replace-fail '#include <cstdint>' '#include <cstdint>''\n#include <cstring>'
+      --replace-fail '#include <cstdint>' '#include <cstdint>''\n#include <cstring>'
   '';
 
   postBuild = ''

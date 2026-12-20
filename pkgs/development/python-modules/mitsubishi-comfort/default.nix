@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mitsubishi-comfort";
-  version = "0.6.2";
+  version = "0.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nikolairahimi";
     repo = "mitsubishi-comfort";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DvMEw8NdUrohBDvxQaRdOZSf3qlugsfMkV7nXLMUgCs=";
+    hash = "sha256-6Z+2U/9i5Pjcm/SzKIRK+j/nrsW3gstG3aIsk1APmqI=";
   };
 
   build-system = [ setuptools ];

@@ -225,5 +225,9 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/tensorflow/datasets/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ ndl ];
+    badPlatforms = [
+      # Importing tensorflow segfaults (in `preload_check`) once other native extensions are loaded
+      lib.systems.inspect.patterns.isDarwin
+    ];
   };
 })

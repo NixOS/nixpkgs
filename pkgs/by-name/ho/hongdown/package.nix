@@ -8,7 +8,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hongdown";
-  version = "0.5.3";
+  version = "0.5.4";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dahlia";
     repo = "hongdown";
     tag = finalAttrs.version;
-    hash = "sha256-yHKOGtm9ApBMry+5IROQxNEySf6q8jHpGlWPRQuDxGA=";
+    hash = "sha256-vxjSKixLPtLDjNXAENO9i9NB6F/7RjyYR6T/aMbUGaI=";
   };
 
-  cargoHash = "sha256-VnNisWSEeyxlPQwsF6I47+jxm64ybwiq48EwpFwz7Pw=";
+  cargoHash = "sha256-IVUfBmiAvjeZbHWmsnUskM1nd2ThJOXBRvXjGcfPxlQ=";
 
   nativeBuildInputs = [ pkg-config ];
 

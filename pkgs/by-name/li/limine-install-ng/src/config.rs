@@ -17,6 +17,7 @@ pub struct InstallConfig {
     pub global_config: String,
     pub wallpapers: Vec<PathBuf>,
     pub limine_path: PathBuf,
+    pub store_dir: PathBuf,
     pub efi_boot_mgr_path: Option<PathBuf>,
     pub efi_mount_point: PathBuf,
     pub file_systems: BTreeMap<String, FileSystem>,

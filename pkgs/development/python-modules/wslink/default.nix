@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "wslink";
-  version = "2.6.0";
+  version = "2.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kitware";
     repo = "wslink";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4MKBnMnG8DwEaxc2KXmvZVNjYnT0JkLr1brYJLBvik4=";
+    hash = "sha256-44bE+jLWB7T1dS27DwrocTRjbHzaqHKnR4YWq7u6voI=";
   };
 
   build-system = [ hatchling ];

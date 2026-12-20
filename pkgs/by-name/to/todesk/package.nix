@@ -31,7 +31,7 @@
   gtk3,
   gdk-pixbuf,
   pango,
-  libz,
+  zlib,
   libayatana-appindicator,
 }:
 
@@ -81,7 +81,7 @@ buildFHSEnv {
     libxi
     systemdMinimal
     glib
-    libz
+    zlib
     bash
     coreutils
     libx11

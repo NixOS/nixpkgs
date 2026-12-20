@@ -8,13 +8,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "sca075";
   domain = "mqtt_vacuum_camera";
-  version = "2026.11.0";
+  version = "2026.12.0";
 
   src = fetchFromGitHub {
     owner = "sca075";
     repo = "mqtt_vacuum_camera";
     tag = finalAttrs.version;
-    hash = "sha256-AAVd/pPPWuq2DGOWWxFuWT8MohTgFNLlBoT72cbyN9M=";
+    hash = "sha256-rELmtTR96zAt33epzzIJsFaI68I/mDa7JaYy+up0N3I=";
   };
 
   dependencies = [ valetudo-map-parser ];

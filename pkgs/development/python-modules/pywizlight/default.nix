@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pywizlight";
-  version = "0.6.3";
+  version = "0.6.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sbidy";
     repo = "pywizlight";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rCoWdqvFLSLNBAHeFJ6f9kZpIg4WyE8VJLpmsYl+gJM=";
+    hash = "sha256-pgN+iEiAoK55wviZkecpOzoWJ3dL+/U+z8TSffTt//M=";
   };
 
   build-system = [ setuptools ];

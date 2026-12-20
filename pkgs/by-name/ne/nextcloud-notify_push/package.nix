@@ -6,6 +6,7 @@
   pkg-config,
   aws-lc,
   sqlite,
+  cacert,
   fetchNextcloudApp,
 }:
 
@@ -16,16 +17,16 @@ rustPlatform.buildRustPackage rec {
   # in nixpkgs!
   # For that, check the `<dependencies>` section of `appinfo/info.xml`
   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
-  version = "1.4.1";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "nextcloud";
     repo = "notify_push";
     tag = "v${version}";
-    hash = "sha256-lg/gffgfUJHLCL1TOPdYAw7DtRZeGDH+jO9deQSUbEY=";
+    hash = "sha256-Cso6iCwwkH0lvQyFB56MnNE98Tke+xwvcKkiLE/bOdk=";
   };
 
-  cargoHash = "sha256-skKOCJBtpvtdc594eOxbvSIl+SucaH0jl1gFv9kfvNA=";
+  cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 
   nativeBuildInputs = [
     pkg-config
@@ -36,11 +37,18 @@ rustPlatform.buildRustPackage rec {
     sqlite
   ];
 
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  buildNoDefaultFeatures = true;
+  buildFeatures = [ "systemd" ];
+
   passthru = rec {
     app = fetchNextcloudApp {
       appName = "notify_push";
       appVersion = version;
-      hash = "sha256-C/2jXLpuIbxjWO3kMb3nkLA5762uVLuzk1YPz/YSfjY=";
+      hash = "sha256-AgjgVXi7g838C8Ho5QBDRcE74njRZNGHPe5/LNdbLrg=";
       license = "agpl3Plus";
       homepage = "https://github.com/nextcloud/notify_push";
       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
@@ -53,7 +61,7 @@ rustPlatform.buildRustPackage rec {
 
       buildAndTestSubdir = "test_client";
 
-      cargoHash = "sha256-skKOCJBtpvtdc594eOxbvSIl+SucaH0jl1gFv9kfvNA=";
+      cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 
       meta = meta // {
         mainProgram = "test_client";
@@ -62,7 +70,7 @@ rustPlatform.buildRustPackage rec {
     tests =
       lib.mapAttrs' (
         k: { with-postgresql-and-redis, ... }: lib.nameValuePair k with-postgresql-and-redis
-      ) nixosTests.nextcloud
+      ) (lib.filterAttrs (n: v: !lib.isBool v) nixosTests.nextcloud)
       // {
         inherit test_client;
       };

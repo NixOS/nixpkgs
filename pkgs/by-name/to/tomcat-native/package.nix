@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
     homepage = "https://tomcat.apache.org/native-doc/";
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ aanderse ];
+    maintainers = [ ];
   };
 }

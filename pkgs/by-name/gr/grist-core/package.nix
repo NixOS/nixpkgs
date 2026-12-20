@@ -5,6 +5,7 @@
 
   fetchFromGitHub,
   fetchYarnDeps,
+  fetchpatch,
   writeScriptBin,
 
   python3,
@@ -34,8 +35,8 @@ stdenv.mkDerivation (
     enterprise = fetchGristEnterprise {
       gristSrc = finalAttrs.src;
       inherit (finalAttrs) version;
-      hash = "sha256-gwyibFVY9hq1BiTdye9cNPI8tTcUWzLilZx8P4UoTPo=";
-      offlineCacheHash = "sha256-+MOAmVobPfipN0eAufImSKKYlLzOSI3cPc0mB3SZDkM=";
+      hash = "sha256-Gr//iYXVGoOetku0PDrWgAKLnukJ6yT3PbyTBUn0hWQ=";
+      offlineCacheHash = "sha256-1NSnJN84E0iQId4db1sZDVARX9gjpacFSQpSoGRAtFA=";
     };
 
     pythonEnv = python3.withPackages (
@@ -66,19 +67,19 @@ stdenv.mkDerivation (
   in
   {
     pname = "grist-core";
-    version = "1.7.22";
+    version = "1.7.23";
     __structuredAttrs = true;
 
     src = fetchFromGitHub {
       owner = "gristlabs";
       repo = "grist-core";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-11kw/nNewH5fgTnMdBl3/J2WjrpGjbIdvMSFIabV58M=";
+      hash = "sha256-5kEk3MDoDtieEWCQtoNOv0z4eUYsaFGAvXk7NUj+BWk=";
     };
 
     offlineCache = fetchYarnDeps {
       yarnLock = "${finalAttrs.src}/yarn.lock";
-      hash = "sha256-4qCYzVG5vqG92xH8e11VxF1onNK/PbsRKqvYrIBgafE=";
+      hash = "sha256-XnThqChk4aUi6/YYKAT1qT2cv9fOrrTLxuiSJwSMyqI=";
     };
 
     env = {
@@ -99,6 +100,10 @@ stdenv.mkDerivation (
       #
       # See https://github.com/gristlabs/grist-core/issues/2022 for more details
       ./0001-nixos.patch
+      (fetchpatch {
+        url = "https://github.com/gristlabs/grist-core/pull/2847.patch";
+        hash = "sha256-21Uk4dfeOrd3jnrTfGgRx7R3BZggWkxu9lCpGeYGSNU=";
+      })
     ];
 
     nativeBuildInputs = [

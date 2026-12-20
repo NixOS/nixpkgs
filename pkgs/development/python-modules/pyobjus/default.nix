@@ -63,9 +63,7 @@ buildPythonPackage (finalAttrs: {
     description = "Access Objective-C classes from Python";
     homepage = "https://github.com/kivy/pyobjus";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     platforms = lib.platforms.darwin;
   };
 })

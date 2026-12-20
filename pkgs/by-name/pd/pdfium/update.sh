@@ -73,9 +73,10 @@ pdfium_src=$(jq -er '.storePath' <<< "$pdfium_prefetch")
 deps_file="$pdfium_src/DEPS"
 build_rev=$(extract_deps_rev "$deps_file" build_revision)
 dragonbox_rev=$(extract_deps_rev "$deps_file" dragonbox_revision)
+rust_rev=$(extract_deps_rev "$deps_file" rust_revision)
 test_fonts_rev=$(extract_deps_rev "$deps_file" test_fonts_revision)
 
-for dep_var in build_rev dragonbox_rev test_fonts_rev; do
+for dep_var in build_rev dragonbox_rev rust_rev test_fonts_rev; do
   if [[ -z ${!dep_var} ]]; then
     echo "failed to extract $dep_var from $deps_file" >&2
     exit 1
@@ -102,6 +103,7 @@ build_hash=$(prefetch_archive_hash "${chromium_git_url}/chromium/src/build.git/+
 chromium_buildtools_hash=$(prefetch_archive_hash "${chromium_git_url}/chromium/src/+archive/refs/branch-heads/${target_version}/buildtools.tar.gz")
 dragonbox_hash=$(prefetch_archive_hash "${chromium_git_url}/external/github.com/jk-jeon/dragonbox/+archive/${dragonbox_rev}.tar.gz")
 generate_shim_headers_hash=$(prefetch_subdir_archive_hash "${chromium_git_url}/chromium/src/+archive/refs/branch-heads/${target_version}/tools/generate_shim_headers.tar.gz")
+rust_hash=$(prefetch_archive_hash "${chromium_git_url}/chromium/src/third_party/rust/+archive/${rust_rev}.tar.gz")
 test_fonts_hash=$(prefetch_archive_hash "${chromium_git_url}/chromium/src/third_party/test_fonts/+archive/${test_fonts_rev}.tar.gz")
 test_fonts_bundle_object=$(
   curl -sSfL "${chromium_git_url}/chromium/src/third_party/test_fonts/+/${test_fonts_rev}/test_fonts.tar.gz.sha1?format=TEXT" \
@@ -132,6 +134,8 @@ jq -n \
   --arg dragonbox_rev "$dragonbox_rev" \
   --arg dragonbox_hash "$dragonbox_hash" \
   --arg generate_shim_headers_hash "$generate_shim_headers_hash" \
+  --arg rust_rev "$rust_rev" \
+  --arg rust_hash "$rust_hash" \
   --arg test_fonts_rev "$test_fonts_rev" \
   --arg test_fonts_hash "$test_fonts_hash" \
   --arg test_fonts_bundle_object "$test_fonts_bundle_object" \
@@ -154,6 +158,10 @@ jq -n \
       hash: $dragonbox_hash
     },
     generateShimHeaders: { hash: $generate_shim_headers_hash },
+    rust: {
+      rev: $rust_rev,
+      hash: $rust_hash
+    },
     testFonts: {
       rev: $test_fonts_rev,
       hash: $test_fonts_hash,

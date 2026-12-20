@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mongosh";
-  version = "2.14.3";
+  version = "2.14.4";
 
   src = fetchFromGitHub {
     owner = "mongodb-js";
     repo = "mongosh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-R0Sg/eTvGerplP13+O4vc81ShYBHk9/4EZNW37HtIPk=";
+    hash = "sha256-/RZ5h9QYkN+wxgtzUV4CpyZJPzDaHH1XWA7nZoZDJss=";
   };
 
-  npmDepsHash = "sha256-+qiUNZLPu34/4wDTA6DEMtNOYxWCN3k+DMcitu+XdT0=";
+  npmDepsHash = "sha256-/luU19c5cOIPbYwqXa64wLEIW82RWKlTQ6UMDmnD3ZU=";
 
   postPatch = ''
     # Disable telemetry by default; users can still opt in via enableTelemetry().

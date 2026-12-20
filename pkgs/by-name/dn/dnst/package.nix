@@ -10,14 +10,14 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dnst";
-  version = "0.3.0-alpha";
+  version = "0.3.1-alpha";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "NLnetLabs";
     repo = "dnst";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rXrjHxUJI+D6lLCAVEGr4OGE60eKhxvVe56YV0TFqM8=";
+    hash = "sha256-Kk3srth/xBno28IThHQBJPQDRlftdHAZbjwlQ7U+FzU=";
   };
 
   nativeBuildInputs = [
@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [ openssl ];
 
-  cargoHash = "sha256-70F8vajZSLkBS1YWFVSXhPwYGM1WHYUaGps4fhtRYkk=";
+  cargoHash = "sha256-csecmAQj1LF46jYMxf28sfF1C23RvaY1SDUe049NQrc=";
 
   postInstall = ''
     mkdir -p $out/libexec

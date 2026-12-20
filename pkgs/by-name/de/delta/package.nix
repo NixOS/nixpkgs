@@ -7,6 +7,7 @@
   pkg-config,
   oniguruma,
   libgit2,
+  sqlite,
   stdenv,
   git,
   zlib,
@@ -16,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "delta";
-  version = "0.23.0";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "dandavison";
     repo = "delta";
     tag = finalAttrs.version;
-    hash = "sha256-RiiLQ6QIGMBR+9QhPwWbjkBtB7NiKJY+TrlxYtu48WU=";
+    hash = "sha256-EpqhbfRy5hY1x8RLrn0YjetHkyMmxK3bqrBkKExnrKs=";
   };
 
-  cargoHash = "sha256-p4T/Vz6A8MedrLcMHeqkhiiw8htl3tdMI6GzrgrVpUE=";
+  cargoHash = "sha256-vZp85HmxWAf6SGhfuyBjNXxLgt9kDdWE7RQo+1J8TLg=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     oniguruma
     libgit2
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     zlib

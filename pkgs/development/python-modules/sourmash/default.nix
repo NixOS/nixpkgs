@@ -57,7 +57,10 @@ buildPythonPackage rec {
     ROCKSDB_LIB_DIR = "${rocksdb}/lib";
   };
 
-  pythonRelaxDeps = [ "cachetools" ];
+  pythonRelaxDeps = [
+    "bitstring"
+    "cachetools"
+  ];
 
   propagatedBuildInputs = [
     bitstring

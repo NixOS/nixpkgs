@@ -2,24 +2,22 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  installFonts,
 }:
 
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "vdrsymbols";
   version = "20100612";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchurl {
-    url = "http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-${version}.tgz";
+    url = "http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-${finalAttrs.version}.tgz";
     hash = "sha256-YxB+JcDkta5are+OQyP/WKDL0vllgn0m26bU9mQ3C/Q=";
   };
 
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm444 -t "$out/share/fonts/truetype" *.ttf
-
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   meta = {
     description = "DejaVu fonts with additional symbols used by VDR";
@@ -36,4 +34,4 @@ stdenvNoCC.mkDerivation rec {
       publicDomain
     ];
   };
-}
+})

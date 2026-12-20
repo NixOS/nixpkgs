@@ -10,13 +10,13 @@
 
 swift.stdenv.mkDerivation (finalAttrs: {
   pname = "swiftformat";
-  version = "0.64.7";
+  version = "0.64.8";
 
   src = fetchFromGitHub {
     owner = "nicklockwood";
     repo = "SwiftFormat";
     rev = finalAttrs.version;
-    sha256 = "sha256-sLBhx1sfDxFdGX/QqG/bIFc3wdymCuKXnEDuIYsd4gI=";
+    sha256 = "sha256-E02yquFtoHsALB/vzpNmWUGlH+WxcX+Pdavfh+W8QQM=";
   };
 
   nativeBuildInputs = [

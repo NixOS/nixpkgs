@@ -10,10 +10,6 @@
       "label": "Getting started",
       "children": [
         {
-          "id": "index",
-          "file": "getting-started/getting-started.part.md"
-        },
-        {
           "id": "first-package",
           "file": "getting-started/first-package.chapter.md"
         },
@@ -27,10 +23,6 @@
       "id": "guides",
       "label": "Guides",
       "children": [
-        {
-          "id": "using-nixpkgs",
-          "file": "using-nixpkgs.md"
-        },
         {
           "id": "channels",
           "file": "channels.chapter.md"
@@ -55,10 +47,6 @@
           "id": "stdenv",
           "label": "Standard environment",
           "children": [
-            {
-              "id": "index",
-              "file": "stdenv.md"
-            },
             {
               "id": "stdenv",
               "file": "stdenv/stdenv.chapter.md"
@@ -292,18 +280,8 @@
           ]
         },
         {
-          "id": "toolchains",
-          "label": "Toolchains",
-          "children": [
-            {
-              "id": "index",
-              "file": "toolchains.md"
-            },
-            {
-              "id": "llvm",
-              "file": "toolchains/llvm.chapter.md"
-            }
-          ]
+          "id": "llvm",
+          "file": "toolchains/llvm.chapter.md"
         },
         {
           "id": "build-helpers",
@@ -337,10 +315,6 @@
               "id": "special",
               "label": "Special build helpers",
               "children": [
-                {
-                  "id": "index",
-                  "file": "build-helpers/special.md"
-                },
                 {
                   "id": "buildenv",
                   "file": "build-helpers/special/buildenv.section.md"
@@ -380,10 +354,6 @@
               "label": "Images",
               "children": [
                 {
-                  "id": "index",
-                  "file": "build-helpers/images.md"
-                },
-                {
                   "id": "appimagetools",
                   "file": "build-helpers/images/appimagetools.section.md"
                 },
@@ -411,7 +381,7 @@
             },
             {
               "id": "hooks",
-              "label": "Hooks reference",
+              "label": "Hooks",
               "children": [
                 {
                   "id": "index",
@@ -815,10 +785,6 @@
       "label": "Reference",
       "children": [
         {
-          "id": "lib",
-          "file": "lib.md"
-        },
-        {
           "id": "functions",
           "file": "functions.md"
         },
@@ -854,10 +820,6 @@
           "id": "interoperability",
           "label": "Interoperability Standards",
           "children": [
-            {
-              "id": "index",
-              "file": "interoperability.md"
-            },
             {
               "id": "cyclonedx",
               "file": "interoperability/cyclonedx.md"

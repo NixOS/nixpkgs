@@ -9,13 +9,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   inherit pname;
-  version = "26.5.1";
+  version = "26.7.0";
   # Keep update tools from treating the wrapper as the source package.
   pos = __curPos;
 
   src = fetchurl {
     url = "https://github.com/ProxymanApp/Proxyman/releases/download/${finalAttrs.version}/Proxyman_${finalAttrs.version}.dmg";
-    hash = "sha256-MaAsGEpECuwRoT2XGjLl/Ziv9isFjKxOZ1aIdFLEtqA=";
+    hash = "sha256-0bKqKBPbXyBHh8N89WOwithr/mcPaZP2ZZ7fNBohFU0=";
   };
 
   sourceRoot = ".";

@@ -203,7 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       set -eu -o pipefail
 
-      nix-update eden
+      # upstream has stray tags like test-tag2
+      nix-update eden --version-regex '^v([0-9.]+)$'
       nix-update eden.nx_tzdb
     '';
   };

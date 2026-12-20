@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "okms-cli";
-  version = "0.6.0";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "ovh";
     repo = "okms-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y07W8XuPrQ+47PdKddUhuk9S1bsAfxAfPXQCAl8mXak=";
+    hash = "sha256-jWINvzSmyiJgMzTSKgDkN3dyfS810TuQBykd1iqLaa0=";
   };
 
-  vendorHash = "sha256-TjFmFdDAZ5TfIcPyCnMMJNwlStSrOfBMUPAbuorE08Q=";
+  vendorHash = "sha256-bUsnsUq8sW2MurcMmTX7wz+hBPpe5XQDOCRmJ+SZmjE=";
 
   ldflags = [
     "-s"

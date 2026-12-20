@@ -23,7 +23,7 @@
 }:
 
 let
-  version = "3.14.1";
+  version = "3.14.3";
 
   tools = callPackage ../../flutter/engine/tools.nix { inherit (stdenv) hostPlatform buildPlatform; };
 
@@ -76,7 +76,7 @@ let
 
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
-    outputHash = "sha256-uLZKzNnpNdPDOf//c5Wa3rqqs6N/BILhR7qByDqFBaA=";
+    outputHash = "sha256-63wZxKpWLKqwtle+zOr/T/y3FfODWIWjA6aCCabH/Nw=";
 
     buildCommand = ''
       mkdir source

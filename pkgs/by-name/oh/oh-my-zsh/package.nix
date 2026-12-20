@@ -19,14 +19,14 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "2026-11-25";
+  version = "2026-12-16";
   pname = "oh-my-zsh";
 
   src = fetchFromGitHub {
     owner = "ohmyzsh";
     repo = "ohmyzsh";
-    rev = "1eebae3a3f2071b1502211547791e23495bbfb42";
-    sha256 = "sha256-E8017r6NNnSCQPYz6Fez7YxOm7ewODKFnVC/KJbTN0c=";
+    rev = "ca2a9391ab361965a19a4084257cdf9ed0324e8f";
+    sha256 = "sha256-F4FRDXo3FuCX8ghbu0FoAvOXgJRQMUnzhv4zNso9U/c=";
   };
 
   strictDeps = true;

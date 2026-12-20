@@ -267,12 +267,11 @@ rec {
       '';
 
       meta = {
-        broken = stdenv.hostPlatform.isDarwin;
         description = "Lightweight UNIX I/O and POSIX binding for Lua";
         homepage = "https://www.gitano.org.uk/luxio/";
         license = lib.licenses.mit;
         maintainers = with lib.maintainers; [ richardipsum ];
-        platforms = lib.platforms.unix;
+        platforms = lib.platforms.linux;
       };
     }
   ) { };

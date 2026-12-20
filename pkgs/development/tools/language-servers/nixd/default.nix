@@ -3,7 +3,6 @@
   stdenv,
   fetchFromGitHub,
   versionCheckHook,
-  boost,
   gtest,
   llvmPackages,
   meson,
@@ -14,7 +13,6 @@
   nixd,
   nixf,
   nixt,
-  nlohmann_json,
   pkg-config,
   testers,
   python3,
@@ -82,8 +80,6 @@ in
       buildInputs = [
         nixComponents.nix-expr
         gtest
-        boost
-        nlohmann_json
       ];
 
       passthru.tests.pkg-config = testers.testMetaPkgConfig nixf;
@@ -114,7 +110,6 @@ in
         nixComponents.nix-cmd
         nixComponents.nix-flake
         gtest
-        boost
       ];
 
       passthru.tests.pkg-config = testers.testMetaPkgConfig nixt;
@@ -142,7 +137,6 @@ in
         nixt
         llvmPackages.llvm
         gtest
-        boost
         libxml2
         zlib
       ];

@@ -80,6 +80,10 @@ in
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
       "programs"
+      "clash-verge"
+    ] "The corresponding package was removed from nixpkgs.")
+    (mkRemovedOptionModule [
+      "programs"
       "ecryptfs"
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
@@ -203,6 +207,10 @@ in
     (mkRemovedOptionModule [ "services" "crowd" ]
       "Atlassian software has been removed, as support for the Atlassian Server products ended in February 2024 and there was insufficient interest in maintaining the Atlassian Data Center replacements"
     )
+    (mkRemovedOptionModule [
+      "services"
+      "db-rest"
+    ] "The corresponding package was removed from nixpkgs.") # Added 2026-11-28
     (mkRemovedOptionModule [
       "services"
       "dd-agent"
@@ -340,6 +348,10 @@ in
     (mkRemovedOptionModule [ "services" "nixseparatedebuginfod" ]
       "Use `services.nixseparatedebuginfod2.enable = true;` instead. If you only use the official binary cache, no additional configuration should be needed."
     )
+    (mkRemovedOptionModule [ "services" "ocis" ] ''
+      The ownCloud Infinite Scale module has been removed because the OCIS
+      package is outdated and no longer maintained in Nixpkgs.
+    '')
     (mkRemovedOptionModule [ "services" "pantheon" "files" ] ''
       This module was removed, please add pkgs.pantheon.elementary-files to environment.systemPackages directly.
     '')

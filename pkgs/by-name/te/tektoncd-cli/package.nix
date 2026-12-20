@@ -14,13 +14,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "tektoncd-cli";
-  version = "0.47.0";
+  version = "0.47.1";
 
   src = fetchFromGitHub {
     owner = "tektoncd";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-stGlYEqtnviClwQQlGFWP6bFbOVzCb4F0vuQZ3/DnWs=";
+    sha256 = "sha256-vVk7kURagk4ugz3QuQqhB3KY/i7PBqVHMP+InyA8VBA=";
   };
 
   vendorHash = null;

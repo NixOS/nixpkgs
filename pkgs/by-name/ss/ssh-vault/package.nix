@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ssh-vault";
-  version = "1.3.11";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "ssh-vault";
     repo = "ssh-vault";
     tag = finalAttrs.version;
-    hash = "sha256-zl2URg8RhJRvjxKXdmj0rfdOyuTnuhLEiq+Dyo3ikYE=";
+    hash = "sha256-XQfArKG2gxK4+Mg++MdNZZgoAP7bv7NlhcWt/8oQ18M=";
   };
 
-  cargoHash = "sha256-v9I8tE9m9FUhnb2ZwARdh5+JTfWMkTBAgCmgScAN0G8=";
+  cargoHash = "sha256-JIThLc0gUQaLsMWT28Numow2u1+xOzATZ3jj8CVsxjo=";
 
   nativeBuildInputs = [ pkg-config ];
 

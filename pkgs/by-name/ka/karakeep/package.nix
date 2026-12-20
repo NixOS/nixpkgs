@@ -7,6 +7,7 @@
   nodejs,
   node-gyp,
   gnutar,
+  bricolage-grotesque,
   inter,
   python3,
   srcOnly,
@@ -18,13 +19,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "karakeep";
-  version = "0.35.0";
+  version = "0.36.0";
 
   src = fetchFromGitHub {
     owner = "karakeep-app";
     repo = "karakeep";
     tag = "cli/v${finalAttrs.version}";
-    hash = "sha256-YjpgGinZe8kekSEQ9x6ASHbNx3jzY2XM9RzhhqbUnLo=";
+    hash = "sha256-kqYLoVwEYubcrAWJFukrkAVjOA9lPBwejs/v1NCzVeI=";
   };
 
   patches = [
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"prepare": "husky",' ""
 
     ln -s ${inter}/share/fonts/truetype ./apps/web/app/fonts
+    ln -s ${bricolage-grotesque.webfont}/share/fonts/woff2 ./apps/web/components/wrapped/fonts
 
     substituteInPlace apps/cli/src/commands/dump.ts \
       --replace-fail 'spawn("tar"' 'spawn("${lib.getExe gnutar}"'
@@ -64,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-U/dnNYmYXl6ZJq+w1tZmloi26YcSnFbLTDprHu6RacY=";
+    hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
   };
   buildPhase = ''
     runHook preBuild

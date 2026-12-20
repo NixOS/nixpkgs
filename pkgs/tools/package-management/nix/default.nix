@@ -207,14 +207,14 @@ lib.makeExtensible (
 
       nixComponents_2_36 =
         (nixDependencies.callPackage ./modular/packages.nix rec {
-          version = "2.36.0";
+          version = "2.36.1";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_2_36";
           src = removeFunctionalTests commonDisabledTests (fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
             tag = version;
-            hash = "sha256-dAZ9r19Uly7v21BFV4oZvHo3cLCXIRlkDCzVhQJ+M+A=";
+            hash = "sha256-CjvipPJ0aDtROtG9A9M/hKnP13+ZJCgei31KsIwUMN4=";
           });
         }).appendPatches
           [ ];
@@ -226,12 +226,12 @@ lib.makeExtensible (
           src = fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
-            rev = "e7386085ec51667d4b1d2b130f3a07ca93f50edc";
-            hash = "sha256-uD5rnTrWA0BFQffenPCIQrlZAxAMM2l9vgzk8rrSDxc=";
+            rev = "edcb73734cd2cbecca76dff7c4db28f06cc0522e";
+            hash = "sha256-AmIYNNhX6FcVksjI4yqMOrkAL4w91MN/jfYdJvGHhIc=";
           };
         in
         (nixDependencies.callPackage ./modular/packages.nix {
-          version = "2.37pre20261124_${lib.substring 0 8 src.rev}";
+          version = "2.37pre20261202_${lib.substring 0 8 src.rev}";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;

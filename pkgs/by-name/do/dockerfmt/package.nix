@@ -40,6 +40,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Dockerfile formatter: a modern dockfmt";
     homepage = "https://github.com/reteps/dockerfmt";

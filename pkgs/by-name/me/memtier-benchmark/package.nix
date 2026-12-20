@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "memtier-benchmark";
-  version = "2.6.1";
+  version = "2.6.2";
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "memtier_benchmark";
     tag = finalAttrs.version;
-    hash = "sha256-vev3KiihcxaL7mS0FewOUBq6iCX/1/TjQfVRACFSyVg=";
+    hash = "sha256-bHqOCSsBwgFrqEMj3DsAxQjEpa9CYK+lLYE1oeOWOAI=";
   };
 
   nativeBuildInputs = [

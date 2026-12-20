@@ -17,7 +17,7 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "grafana-alloy";
-  version = "1.22.0";
+  version = "1.22.1";
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -25,7 +25,7 @@ buildGo127Module (finalAttrs: {
     owner = "grafana";
     repo = "alloy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Zo/eZHvo5achk1/Li/1SnFGmbggU+sklV09tsAfBalg=";
+    hash = "sha256-MQYqpMZO/apQ99Q3p8cMJDTCquqIxM06aV+GcyCsh9Y=";
   };
 
   postUnpack = lib.optionalString withBeyla (
@@ -80,7 +80,7 @@ buildGo127Module (finalAttrs: {
   modRoot = "collector";
 
   proxyVendor = true;
-  vendorHash = "sha256-CBLfxNm85Ah6gXHBtgk5tgEozd0fAUjUClv9Ic2AvtM=";
+  vendorHash = "sha256-LPBMvcWP9M8mWUM+buonYnrmT+wa9SyReBnyx6SQIWM=";
 
   subPackages = [ "." ];
 

@@ -8,7 +8,7 @@
 }:
 intelLlvmStdenv.mkDerivation (finalAttrs: {
   pname = "onedpl";
-  version = "2022.14.0";
+  version = "2022.15.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -17,7 +17,7 @@ intelLlvmStdenv.mkDerivation (finalAttrs: {
     owner = "uxlfoundation";
     repo = "oneDPL";
     tag = "oneDPL-release-${finalAttrs.version}";
-    hash = "sha256-0MvUSxT1DYXAGJ5JzdYLPm9B8vg3DKTY50bpMp4ysaU=";
+    hash = "sha256-ZkywUV9/HCXfwuOmKNx92VvA/a9BoklrGUjyLA4KzTE=";
   };
 
   nativeBuildInputs = [

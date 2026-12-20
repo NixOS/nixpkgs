@@ -7,6 +7,7 @@
   nix-eval-jobs,
   nixosTests,
   perlPackages,
+  rustPlatform,
   buildEnv,
   unstableGitUpdater,
 
@@ -24,15 +25,15 @@
 
 let
   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
-  nixComponents = nixVersions.nixComponents_2_35;
+  nixComponents = nixVersions.nixComponents_2_36;
 
-  version = "0-unstable-2026-11-24";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "hydra";
-    rev = "e181b587af32365897c215c443b0389657bfdc23";
-    hash = "sha256-KlxcjZs0EKhvAggPeTtr2vMj4hQUaTzdJCbL1HR+f6c=";
+    rev = "7d84cd6c18236da86f8d64107f1d253a37f54f34";
+    hash = "sha256-jR7ElrnnZG9tUQEm7gUh3pXuw6dp5qFGoQ2dC2cWxOU=";
   };
 
   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
@@ -44,6 +45,7 @@ let
   # Every script meson installs, except `hydra-dev-server`.
   scripts = [
     "hydra-backfill-ids"
+    "hydra-config"
     "hydra-create-user"
     "hydra-fetch-input"
     "hydra-init"
@@ -62,6 +64,23 @@ let
     inherit src;
     inherit (nixComponents) nix-store;
   };
+
+  # The web app's static files, served under `/static`.
+  hydra-static = stdenv.mkDerivation (finalAttrs: {
+    pname = "hydra-static";
+    inherit version src;
+
+    sourceRoot = "${finalAttrs.src.name}/subprojects/hydra-static";
+
+    strictDeps = true;
+    __structuredAttrs = true;
+
+    nativeBuildInputs = [
+      meson
+      ninja
+      unzip
+    ];
+  });
 
   perlDeps = buildEnv {
     name = "hydra-perl-deps";
@@ -91,6 +110,8 @@ let
         CatalystViewTT
         CatalystXRoleApplicator
         CatalystXScriptServerStarman
+        ConfigAny
+        ConfigGeneral
         CryptPassphrase
         CryptJWT
         CryptPassphraseArgon2
@@ -169,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
     nukeReferences
     perl
     perlDeps
-    unzip
   ];
 
   buildInputs = [
@@ -220,6 +240,9 @@ stdenv.mkDerivation (finalAttrs: {
         "PERL5LIB"
         ":"
         "${placeholder "out"}/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}"
+        "--set"
+        "HYDRA_STATIC_ROOT"
+        "${hydra-static}/share/hydra"
         "--set-default"
         "HYDRA_RELEASE"
         finalAttrs.version
@@ -251,7 +274,19 @@ stdenv.mkDerivation (finalAttrs: {
   ) scripts;
 
   passthru = {
-    inherit hydraPrograms nix-perl perlDeps;
+    inherit
+      hydra-static
+      hydraPrograms
+      nix-perl
+      perlDeps
+      ;
+    # Shared by the Rust components built from the same source:
+    # hydra-{ad-hoc,builder,evaluator,queue-runner,ws}
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) src;
+      name = "hydra-${finalAttrs.version}";
+      hash = "sha256-pF6cjyYRSD0Lzt9JnwmCwdpDqTEBPP7D4luKF80b26g=";
+    };
     nix = nixComponents.nix-cli;
     tests = { inherit (nixosTests) hydra; };
     updateScript = unstableGitUpdater { };

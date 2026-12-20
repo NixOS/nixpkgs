@@ -91,13 +91,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon";
-  version = "6.8.4";
+  version = "6.8.6";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon";
     tag = finalAttrs.version;
-    hash = "sha256-Rvqgx/kIqiKc5IQzHmU+c5YbOUI+7fYNDmU2sRGu0dw=";
+    hash = "sha256-mihJU8gl5zri6ZmMrhaWI73RgpdxSkxuzjNVLKRQgsE=";
   };
 
   patches = [

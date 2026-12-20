@@ -14,18 +14,18 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "0.11.0";
+  version = "0.12.1";
   src = fetchFromGitHub {
     owner = "dmtrKovalenko";
     repo = "fff";
     tag = "v${version}";
-    hash = "sha256-GSjvvdLkuezFUrHqiSeePa64VRb3tabOKZNqEE5XSAw=";
+    hash = "sha256-6vaemVzF/7T2O5q2aZxHT7g9TgHNZdX2vqumYr36/DI=";
   };
   fff-nvim-lib = rustPlatform.buildRustPackage {
     pname = "fff-nvim-lib";
     inherit version src;
 
-    cargoHash = "sha256-VKI7MnqCGis78qmYuBkViT96ZhG4Wy9vARdnmGV048A=";
+    cargoHash = "sha256-aqQ9sTf9loxI8vHNFDUv0um2GzYYcv7qP/cKOV7t53A=";
 
     cargoBuildFlags = [
       "-p"

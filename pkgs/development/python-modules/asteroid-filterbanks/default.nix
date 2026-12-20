@@ -74,6 +74,14 @@ buildPythonPackage {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # Flaky: AssertionError: Tensor-likes are not close!
     "test_fb_def_and_forward_lowdim"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # Fatal Python error: Aborted (Xbyak_aarch64::Error: label is redefined)
+    # https://github.com/uxlfoundation/oneDNN/issues/6461
+    "test_griffinlim"
+    "test_misi"
+    "test_perfect_istft_default_parameters"
+    "test_perfect_resyn_window"
   ];
 
   meta = {

@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
     '';
     license = with lib.licenses; lgpl21Plus;
     maintainers = with lib.maintainers; [
-      humancalico
+      akshatagarwl
     ];
     platforms = with lib.platforms; linux ++ darwin;
     broken = buildOcamlBindings && !lib.versionAtLeast ocamlPackages.ocaml.version "4.05";

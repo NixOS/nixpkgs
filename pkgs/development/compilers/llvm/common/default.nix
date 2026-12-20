@@ -185,6 +185,8 @@ makeScopeWithSplicing' {
 
       libclang = callPackage ./clang { };
 
+      bolt = callPackage ./bolt { };
+
       clang-unwrapped = self.libclang;
 
       llvm-manpages = lib.lowPrio (
@@ -305,6 +307,7 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
@@ -318,10 +321,8 @@ makeScopeWithSplicing' {
       clangWithLibcAndBasicRtAndLibcxx = wrapCCWith rec {
         cc = self.clang-unwrapped;
         # This is used to build compiler-rt. Make sure to use the system libc++ on Darwin.
-        #
-        # FIXME: This should almost certainly use
-        # `stdenv.targetPlatform` and `targetPackages.darwin.libcxx`.
-        libcxx = if stdenv.hostPlatform.isDarwin then darwin.libcxx else targetLlvmPackages.libcxx;
+        libcxx =
+          if stdenv.targetPlatform.isDarwin then targetPackages.darwin.libcxx else targetLlvmPackages.libcxx;
         bintools = bintools';
         extraPackages = [
           targetLlvmPackages.compiler-rt-no-libc
@@ -346,6 +347,7 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
@@ -474,9 +476,6 @@ makeScopeWithSplicing' {
       openmp = callPackage ./openmp { };
 
       mlir = callPackage ./mlir { };
-    }
-    // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "19") {
-      bolt = callPackage ./bolt { };
     }
     // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "20") (
       let

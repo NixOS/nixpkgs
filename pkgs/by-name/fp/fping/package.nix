@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fping";
-  version = "5.5";
+  version = "5.6";
 
   src = fetchurl {
     url = "https://www.fping.org/dist/fping-${finalAttrs.version}.tar.gz";
-    hash = "sha256-FcTjK2xV/xBbr+A+jJHHyhsu2jG/mnEnMmu4eIfuGP4=";
+    hash = "sha256-+1oV4a1c6PKHOD2YW6GIGMg9JGDHpd9PZbI2IwADXZM=";
   };
 
   configureFlags = [

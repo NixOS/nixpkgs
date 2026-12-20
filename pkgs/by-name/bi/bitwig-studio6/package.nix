@@ -6,6 +6,7 @@
   cairo,
   dpkg,
   fetchurl,
+  fontconfig,
   freetype,
   gdk-pixbuf,
   glib,
@@ -39,12 +40,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bitwig-studio6";
-  version = "6.1.7";
+  version = "6.1.10";
 
   src = fetchurl {
     name = "bitwig-studio-${finalAttrs.version}.deb";
     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux";
-    hash = "sha256-wuqS79fO4w73tslFrNhVB5fYHlEzKpdhzAlFPg8R16s=";
+    hash = "sha256-nw9YWDZ4ZJWQmT2DFHFyi4zf6nDglYCinod3mzLrEOg=";
   };
 
   strictDeps = true;
@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    alsa-lib
     atk
     cairo
     freetype
@@ -83,7 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     xcb-imdkit
     zlib
-    alsa-lib
   ];
 
   dontWrapGApps = true; # we only want $gappsWrapperArgs here
@@ -133,7 +134,14 @@ stdenv.mkDerivation (finalAttrs: {
 
       install -D ${wrapper} "$out"/bin/bitwig-studio
       wrapProgram "$out"/bin/bitwig-studio \
-        --prefix PATH : ${lib.makeBinPath [ bubblewrap ]}
+        --prefix PATH : ${lib.makeBinPath [ bubblewrap ]} \
+        --prefix LD_LIBRARY_PATH : "${
+          lib.makeLibraryPath [
+            alsa-lib
+            fontconfig
+            freetype
+          ]
+        }"
     '';
 
   passthru.updateScript =

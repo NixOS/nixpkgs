@@ -2,7 +2,7 @@
 
 let
   db-pass = "Test2Test2";
-  app-key = "TestTestTestTestTestTestTestTest";
+  app-key = "NixosTestNixosTestNixosTestNixos";
 in
 {
   name = "firefly-iii";

@@ -253,7 +253,9 @@ let
           git-binary = pkgs.git;
         };
 
-        cascade = callPackage ../development/ocaml-modules/cascade { };
+        cascade = callPackage ../development/ocaml-modules/cascade {
+          inherit (pkgs) git;
+        };
 
         cbor = callPackage ../development/ocaml-modules/cbor { };
 
@@ -755,13 +757,21 @@ let
 
         gendarme = callPackage ../development/ocaml-modules/gendarme { };
 
+        gendarme-cbor = callPackage ../development/ocaml-modules/gendarme/encoders { type = "cbor"; };
+
         gendarme-csv = callPackage ../development/ocaml-modules/gendarme/encoders { type = "csv"; };
 
         gendarme-ezjsonm = callPackage ../development/ocaml-modules/gendarme/encoders { type = "ezjsonm"; };
 
         gendarme-json = callPackage ../development/ocaml-modules/gendarme/encoders { type = "json"; };
 
+        gendarme-msgpack = callPackage ../development/ocaml-modules/gendarme/encoders { type = "msgpack"; };
+
+        gendarme-otoml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "otoml"; };
+
         gendarme-toml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "toml"; };
+
+        gendarme-to-ml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "to-ml"; };
 
         gendarme-yaml = callPackage ../development/ocaml-modules/gendarme/encoders { type = "yaml"; };
 
@@ -1305,8 +1315,6 @@ let
         mew = callPackage ../development/ocaml-modules/mew { };
 
         mew_vi = callPackage ../development/ocaml-modules/mew_vi { };
-
-        mezzo = callPackage ../development/compilers/mezzo { };
 
         middleware = callPackage ../development/ocaml-modules/middleware { };
 
@@ -2428,6 +2436,7 @@ let
           version = "0.5.12";
           __intentionallyOverridingVersion = true;
         });
+        mezzo = throw "mezzo has been removed because it is incompatible with OCaml >= 4.06 since 2018"; # Added 2026-12-01
         mirage-bootvar-unix = throw "ocamlPackages.mirage-bootvar-unix has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         mirage-bootvar-xen = throw "ocamlPackages.mirage-bootvar-xen has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         notty = throw "2026-05-05: notty is no longer maintained, use notty-community instead";

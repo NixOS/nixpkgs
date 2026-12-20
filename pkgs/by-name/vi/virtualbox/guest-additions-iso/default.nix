@@ -5,7 +5,7 @@
 }:
 fetchurl {
   url = "http://download.virtualbox.org/virtualbox/${virtualboxVersion}/VBoxGuestAdditions_${virtualboxVersion}.iso";
-  sha256 = "fc41354d8b974051fa33ca5a4f9c999a58c6e0dfc595b02a924a544392234b3d";
+  sha256 = "6efb75ecc1faf55354bf8149a6e812c5de6f352370caf1153e110c2a03e8ae0f";
   meta = {
     description = "Guest additions ISO for VirtualBox";
     longDescription = ''

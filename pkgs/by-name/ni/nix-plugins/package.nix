@@ -7,7 +7,6 @@
   nixComponents ? nixVersions.nixComponents_2_34,
   cmake,
   pkg-config,
-  boost,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -45,7 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
     nixComponents.nix-main
     nixComponents.nix-store
     nixComponents.nix-cmd
-    boost
   ];
 
   meta = {

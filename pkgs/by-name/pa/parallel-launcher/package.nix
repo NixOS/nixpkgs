@@ -55,13 +55,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "parallel-launcher";
-    version = "9.0.6"; # Check ./parallel-n64-next.nix for updates when updating, too
+    version = "9.1.0"; # Check ./parallel-n64-next.nix for updates when updating, too
 
     src = fetchFromGitLab {
       owner = "parallel-launcher";
       repo = "parallel-launcher";
       tag = reformatVersion finalAttrs.version;
-      hash = "sha256-7MmKkKkKHMhfjjCPYFYAay27cqccEv+U9abSHi5SU74=";
+      hash = "sha256-v6xZWWEVfJO+6xycLECab6njK3pwZtFO7Gg5hoxXQ5s=";
     };
 
     patches =

@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sqlmap";
-  version = "1.10.11";
+  version = "1.10.12";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-ufTwmnx/wETDWbjfLEwSxWXshwSbfAfToXameSjfKH8=";
+    hash = "sha256-5az76in2w19MK1IL/KW2WZuweDylN1raQNqgcT77EZ8=";
   };
 
   postPatch = ''

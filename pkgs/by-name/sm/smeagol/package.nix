@@ -4,7 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
   zstd,
   versionCheckHook,
   nix-update-script,
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
     zstd
   ];
 

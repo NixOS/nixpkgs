@@ -1,21 +1,15 @@
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
-@@ -589,13 +589,5 @@
+@@ -593,8 +593,5 @@
      # Flags for diagnostics.
      cflags += [ "-fcolor-diagnostics" ]
 -    if (!is_wasm) {
--      if (!is_win) {
--        cflags += [ "-fdiagnostics-show-inlining-chain" ]
--      } else {
--        # Combine after https://github.com/llvm/llvm-project/pull/192241
--        cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
--      }
+-      cflags += [ "-fdiagnostics-show-inlining-chain" ]
 -    }
      if (diagnostics_print_source_range_info && !is_win) {
        cflags += [ "-fdiagnostics-print-source-range-info" ]
      }
-@@ -613,12 +613,6 @@
-       ]
+@@ -626,11 +623,4 @@
      }
 
 -    # The performance improvement does not seem worth the risk. See
@@ -24,12 +18,12 @@
 -    if (!is_wasm) {
 -      cflags += [ "-fno-lifetime-dse" ]
 -    }
-
+-
      # TODO(hans): Remove this once Clang generates better optimized debug info
      # by default. https://crbug.com/765793
 --- a/build/config/sanitizers/sanitizers.gni
 +++ b/build/config/sanitizers/sanitizers.gni
-@@ -543,14 +543,7 @@
+@@ -524,14 +524,7 @@
        cflags = [
          "-fsanitize=${invoker.sanitizer}",
          "-fsanitize-trap=${invoker.sanitizer}",

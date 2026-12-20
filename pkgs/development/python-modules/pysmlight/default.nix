@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "pysmlight";
-  version = "0.5.3";
+  version = "0.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "smlight-tech";
     repo = "pysmlight";
     tag = "v${version}";
-    hash = "sha256-/FL1iRQAOb+4AdrRpRRkt8NsHpQt4fHfg6qO+aUUZeo=";
+    hash = "sha256-p+FDfrg+47PAR+DVtJZHe38Fsc2zjMfuMR9EWUc0FOs=";
   };
 
   build-system = [

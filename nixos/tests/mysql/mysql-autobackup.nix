@@ -17,7 +17,6 @@ let
     }:
     makeTest {
       name = "${name}-automysqlbackup";
-      meta.maintainers = [ lib.maintainers.aanderse ];
 
       nodes.machine = {
         services = {

@@ -6,7 +6,7 @@
   pkg-config,
   protobuf,
   python3,
-  ffmpeg_8,
+  ffmpeg,
   libopus,
   SDL2,
   libevdev,
@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  # Run nanopb's wrapped generator directly: it brings its own Python
+  postPatch = ''
+    substituteInPlace lib/protobuf/CMakeLists.txt \
+      --replace-fail '"''${PYTHON_EXECUTABLE}" "''${NANOPB_GENERATOR_PY}"' '"''${NANOPB_GENERATOR_PY}"'
+  '';
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -53,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    ffmpeg_8
+    ffmpeg
     libopus
     kdePackages.qtbase
     kdePackages.qtmultimedia
@@ -86,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-Wno-dev"
     (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
+    (lib.cmakeBool "CHIAKI_USE_SYSTEM_NANOPB" true)
   ];
 
   qtWrapperArgs = [

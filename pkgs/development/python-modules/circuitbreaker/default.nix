@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "circuitbreaker";
-  version = "2.1.3";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fabfuel";
     repo = "circuitbreaker";
     tag = finalAttrs.version;
-    hash = "sha256-7BpYGhha0PTYzsE9CsN4KxfJW/wm2i6V+uAeamBREBQ=";
+    hash = "sha256-HRVgm51EamL/15xJhiaAWJs5R6RTunPxOfC/Io/43Q0=";
   };
 
   build-system = [ setuptools ];

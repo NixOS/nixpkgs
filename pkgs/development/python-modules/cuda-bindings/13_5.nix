@@ -3,11 +3,11 @@
   cudaLibPaths,
 }:
 {
-  version = "13.5.0";
+  version = "13.5.1";
   # The CUDA 13 bindings moved to their own source root in 13.5
   # https://github.com/NVIDIA/cuda-python/pull/3147
   sourceDir = "cuda_bindings_13";
-  sourceHash = "sha256-9cQS4WFXkR4BynrfdPaeG3+oFd4DPMJt3E+zPyTixJQ=";
+  sourceHash = "sha256-VfhY/fn496LbTPTXb19T3HHG+MAxnDBolLo3vFg369g=";
 
   nvidiaLibsPatch = replaceVars ./patch-nvidia-libs-paths_13_5.patch {
     inherit (cudaLibPaths)

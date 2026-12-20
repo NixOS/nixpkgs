@@ -13,21 +13,23 @@
 
 buildGoModule (finalAttrs: {
   pname = "artalk";
-  version = "2.10.1";
+  version = "2.10.1-unstable-2026-12-07";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ArtalkJS";
     repo = "artalk";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-4usppJGMfKRChSfDcXgouXtHiwaO+xNwyt9aIvpRjN4=";
+    rev = "4608ed520ac7f21058b877f27e6fa8e23c094269";
+    hash = "sha256-xRUmpcGPAMsb+0UpVB//hDOCpcq1IQnrhyX0VvKER4A=";
   };
 
-  vendorHash = "sha256-xSIkJKlWGbdBlez7jPaoeHuYbyO+2237sZ/yxjUcHf8=";
+  vendorHash = "sha256-OMTCC+gADYwyvpGnzq24X2TG2TtdByXL8tPCFTYmUzU=";
 
   ldflags = [
     "-s"
+    "-X github.com/artalkjs/artalk/v2/internal/config.Version=v${finalAttrs.version}"
+    "-X github.com/artalkjs/artalk/v2/internal/config.buildCommitHash=${finalAttrs.src.rev}"
   ];
 
   preConfigure = ''
@@ -68,7 +70,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Self-hosted comment system";
     homepage = "https://github.com/ArtalkJS/Artalk";
-    changelog = "https://github.com/ArtalkJS/Artalk/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/ArtalkJS/Artalk/compare/v2.10.1...${finalAttrs.src.rev}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ moraxyc ];
     mainProgram = "artalk";

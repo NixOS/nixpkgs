@@ -8,14 +8,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "garm-provider-incus";
-  version = "0.1.5";
+  version = "0.1.6";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cloudbase";
     repo = "garm-provider-incus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0xBNhuULfUYzy6mou80gr/kW6mooIe8h1OCkVO3RdmI=";
+    hash = "sha256-FvQ39Anb8196xrvYQUAY1qgWVOrdgFL3roSb41ZM3XA=";
   };
 
   vendorHash = null;

@@ -182,7 +182,7 @@ let
       X86_INTEL_LPSS = yes;
       X86_INTEL_PSTATE = yes;
       X86_AMD_PSTATE = yes;
-      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" yes;
+      AMD_PMF_UTIL_SUPPORT = option yes;
       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
       ACPI_DPTF = yes;
 
@@ -301,7 +301,7 @@ let
       XDP_SOCKETS = yes;
       XDP_SOCKETS_DIAG = yes;
       WAN = yes;
-      TCP_AO = whenAtLeast "6.7" yes;
+      TCP_AO = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "6.7" yes);
       TCP_CONG_ADVANCED = yes;
       TCP_CONG_CUBIC = yes; # This is the default congestion control algorithm since 2.6.19
       # Required by systemd per-cgroup firewalling
@@ -507,6 +507,9 @@ let
         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
         DRM = yes;
 
+        # Allow usage of DRM_Log
+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
+
         DRM_LEGACY = whenOlder "6.8" no;
 
         # Must be the same as CONFIG_DRM
@@ -572,7 +575,11 @@ let
       }
       //
         lib.optionalAttrs
-          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
+          (
+            stdenv.hostPlatform.system == "x86_64-linux"
+            || stdenv.hostPlatform.system == "i686-linux"
+            || stdenv.hostPlatform.system == "aarch64-linux"
+          )
           {
             # Enable Hyper-V guest stuff
             HYPERV = whenAtLeast "6.18" yes;
@@ -854,11 +861,11 @@ let
       CRYPTO_ECDSA = yes;
       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
 
-      # Reserve enough space for 12000 single‐module certificates.
+      # Reserve enough space for 10758 single‐module certificates.
       # Current `allmodconfig` builds produce in the region of ~7500 to
       # ~9000 in‐tree modules, so this should be sufficient margin.
       SYSTEM_EXTRA_CERTIFICATE = yes;
-      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
+      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (10758 * 290));
 
       SECONDARY_TRUSTED_KEYRING = yes;
       SYSTEM_BLACKLIST_KEYRING = yes;
@@ -1298,6 +1305,9 @@ let
         JOYSTICK_XPAD_LEDS = option yes; # LED Support for Xbox360 controller 'BigX' LED
 
         KEYBOARD_APPLESPI = lib.mkIf stdenv.hostPlatform.isx86 module;
+
+        # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
+        LEDS_BRIGHTNESS_HW_CHANGED = yes;
 
         KEXEC_FILE = option yes;
         KEXEC_JUMP = option yes;

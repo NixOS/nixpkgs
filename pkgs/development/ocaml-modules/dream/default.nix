@@ -4,7 +4,6 @@
   lwt_ppx,
   camlp-streams,
   caqti-lwt,
-  cstruct,
   digestif,
   dream-httpaf,
   graphql-lwt,
@@ -35,7 +34,6 @@ buildDunePackage {
   propagatedBuildInputs = [
     caqti-lwt
     camlp-streams
-    cstruct
     digestif
     dream-httpaf
     dream-pure

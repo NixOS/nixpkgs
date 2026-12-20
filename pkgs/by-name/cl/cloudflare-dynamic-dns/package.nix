@@ -6,7 +6,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "cloudflare-dynamic-dns";
-  version = "4.5.16";
+  version = "4.5.18";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
     owner = "zebradil";
     repo = "cloudflare-dynamic-dns";
     tag = finalAttrs.version;
-    hash = "sha256-nQChIAhCyQ4TuP5rUqmWfl3ODNizbBsRWssu3L5URLE=";
+    hash = "sha256-ajP3JcOe7N8QTnW3ADAbt8Bjb/KFe3QEe4Ia0gzJlF0=";
   };
 
-  vendorHash = "sha256-V0o6Zv8lKwDKzFvKdV37pxlHrZZcuzKRsv0kHtHpp2I=";
+  vendorHash = "sha256-HYDyuhbapOuo7Q8tZqdgqGYCqak2Ln0xVvn3RI4YhD4=";
 
   subPackages = ".";
 

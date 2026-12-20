@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cpp-utilities";
-  version = "5.37.0";
+  version = "5.38.0";
 
   src = fetchFromGitHub {
     owner = "Martchus";
     repo = "cpp-utilities";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/1YkxIS23YAhzrBJouZAJkOIHe/kaT5R3R+tHEDMuLk=";
+    hash = "sha256-nUfxmodqtcyHqz4yKog1zG6WEaPrkNdlMQl/mTcZAGk=";
   };
 
   nativeBuildInputs = [ cmake ];

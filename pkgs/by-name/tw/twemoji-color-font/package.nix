@@ -3,11 +3,15 @@
   stdenv,
   fetchzip,
   nix-update-script,
+  installFonts,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "twemoji-color-font";
   version = "15.1.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   # We fetch the prebuilt font because building it takes 1.5 hours on hydra.
   # Relevant issue: https://github.com/NixOS/nixpkgs/issues/97871
@@ -16,11 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Xy6Lkm340ldm9ssQWn/eRFIJ5kyhYaXPNy/Y/9vUt40=";
   };
 
-  installPhase = ''
-    runHook preInstall
-    install -Dm755 TwitterColorEmoji-SVGinOT.ttf $out/share/fonts/truetype/TwitterColorEmoji-SVGinOT.ttf
-    install -Dm644 fontconfig/46-twemoji-color.conf $out/etc/fonts/conf.d/46-twemoji-color.conf
-    runHook postInstall
+  nativeBuildInputs = [ installFonts ];
+
+  postInstall = ''
+    install -Dm644 fontconfig/46-twemoji-color.conf -t $out/etc/fonts/conf.d
   '';
 
   passthru.updateScript = nix-update-script { };

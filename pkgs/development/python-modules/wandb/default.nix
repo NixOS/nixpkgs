@@ -27,7 +27,7 @@
   # dependencies
   click,
   opentelemetry-api,
-  opentelemetry-exporter-otlp-proto-http,
+  opentelemetry-exporter-otlp-proto-common,
   opentelemetry-sdk,
   packaging,
   platformdirs,
@@ -48,6 +48,7 @@
   boto3,
   cloudpickle,
   cwsandbox,
+  fastapi,
   flask,
   google-cloud-artifact-registry,
   google-cloud-compute,
@@ -60,6 +61,8 @@
   matplotlib,
   moto,
   moviepy,
+  nbconvert,
+  nbformat,
   optuna,
   pandas,
   parameterized,
@@ -79,30 +82,35 @@
   soundfile,
   sweeps,
   tenacity,
+  tomli,
   torch,
   torchvision,
   tqdm,
+  uvicorn,
 }:
 
 let
-  version = "0.31.0";
+  version = "0.32.0";
   src = fetchFromGitHub {
     owner = "wandb";
     repo = "wandb";
     tag = "v${version}";
-    hash = "sha256-Hp0e+7Lmng7eCGz46QyrmQcAfifUjNgzuubzPT23Ns4=";
+    hash = "sha256-zmRjI8row+0VblcRhaa543HMRNyYyheVRk4yJH+BnfI=";
   };
 
   wandb-symon = rustPlatform.buildRustPackage {
     pname = "wandb-symon";
-    version = "0.8.0";
+    version = "0.8.1";
     inherit src;
 
     __structuredAttrs = true;
 
     sourceRoot = "${src.name}/symon";
 
-    cargoHash = "sha256-ZMa3aGbp4AtFBmATEua+woRlI9l7nTxfrevPcoZ3s1Y=";
+    cargoHash = "sha256-3XSGt4RBT1aL6GWfy1OuemeZUcy8I6EWfXgmywRSYBQ=";
+
+    # tests/listener.rs falls back to a TCP listener on loopback
+    __darwinAllowLocalNetworking = true;
 
     checkFlags = [
       # tries to download libtpu wheel from PyPI
@@ -131,7 +139,7 @@ let
 
     sourceRoot = "${src.name}/parquet-rust-wrapper";
 
-    cargoHash = "sha256-F68Rvfc04eI/y0Z5tGtQn4zEmqLuMZGZiKEh2HMFi/g=";
+    cargoHash = "sha256-YlX5uxairWgJx1mNcJK/WKE57Qj5ypFEsUYfsINJw/k=";
 
     nativeCheckInputs = [
       # The `httpfile` tests serve a local HTTP server, but reqwest's rustls backend refuses to
@@ -177,6 +185,13 @@ let
           --replace-fail \
             "${libRustParquet}" \
             "${lib.getLib parquet-rust-wrapper}/lib/${libRustParquet}"
+      ''
+      # Relax the patch-level Go requirement to match nixpkgs.
+      + ''
+        substituteInPlace go.mod \
+          --replace-fail \
+            "go 1.27.5" \
+            "go 1.27.4"
       '';
 
     vendorHash = null;
@@ -257,7 +272,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     click
     opentelemetry-api
-    opentelemetry-exporter-otlp-proto-http
+    opentelemetry-exporter-otlp-proto-common
     opentelemetry-sdk
     packaging
     platformdirs
@@ -281,6 +296,7 @@ buildPythonPackage (finalAttrs: {
     boto3
     cloudpickle
     cwsandbox
+    fastapi
     flask
     gitMinimal
     google-cloud-artifact-registry
@@ -294,6 +310,8 @@ buildPythonPackage (finalAttrs: {
     matplotlib
     moto
     moviepy
+    nbconvert
+    nbformat
     optuna
     pandas
     parameterized
@@ -313,9 +331,11 @@ buildPythonPackage (finalAttrs: {
     soundfile
     sweeps
     tenacity
+    tomli
     torch
     torchvision
     tqdm
+    uvicorn
     versionCheckHook
     writableTmpDirAsHomeHook
   ];
@@ -362,7 +382,6 @@ buildPythonPackage (finalAttrs: {
     "test_registry_from_uri"
 
     # Require docker
-    "test_get_requirements_section_pyproject"
     "test_local_custom_env"
     "test_local_custom_port"
     "test_local_default"
@@ -399,9 +418,11 @@ buildPythonPackage (finalAttrs: {
     # AssertionError: assert is_available('http://localhost:9400/metrics')
     "test_dcgm"
 
-    # Error in the moviepy package:
-    # TypeError: must be real number, not NoneType
+    # MoviePy 2.2.1: TypeError: must be real number, not NoneType
     "test_video_numpy_mp4"
+
+    # MoviePy 2.2.1 rejects samples at t == clip.duration (upstream pins 1.x)
+    "test_video_webm_with_shorter_audio"
 
     # AssertionError: assert not _IS_INTERNAL_PROCESS
     "test_disabled_can_pickle"

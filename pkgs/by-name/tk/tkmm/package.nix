@@ -13,13 +13,13 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "tkmm";
-  version = "2.2.2";
+  version = "2.2.4";
 
   src = fetchFromGitHub {
     owner = "TKMM-Team";
     repo = "Tkmm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z9BfqSEa3smB70EKWw4Wsv8VlxFfr5BXd1UIHes4Uzk=";
+    hash = "sha256-VgME4iRPtSdETYoQWFd2NI3JWVjjxpyxDhP2L8OSRok=";
     fetchSubmodules = true;
   };
 

@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cveTfzbZj7NI6foEStHnKVWYLsWThgmxjk7nyeBPg/I=";
   };
 
+  strictDeps = true;
+
   # TODO: render & install HTML documentation using asciidoctor
   nativeBuildInputs = [
     pkg-config

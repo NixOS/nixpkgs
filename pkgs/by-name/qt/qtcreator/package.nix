@@ -17,7 +17,7 @@
   elfutils,
   perf,
   callPackage,
-  buildGoModule,
+  fetchGoModules,
 }:
 let
   pname = "qtcreator";
@@ -26,16 +26,15 @@ let
     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
     hash = "sha256-XsO8zwbumhkFqHYKyfunoShWcvFAqX4MUsniSNkFGrg=";
   };
-  goModules =
-    (buildGoModule {
-      pname = "gocmdbridge";
-      version = "1.0.0";
-      inherit src;
-      vendorHash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
-      setSourceRoot = ''
-        sourceRoot=$(echo */src/libs/gocmdbridge/server)
-      '';
-    }).goModules;
+  goModules = fetchGoModules {
+    pname = "gocmdbridge";
+    version = "1.0.0";
+    inherit src;
+    hash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
+    setSourceRoot = ''
+      sourceRoot=$(echo */src/libs/gocmdbridge/server)
+    '';
+  };
 in
 stdenv'.mkDerivation {
   inherit pname version src;

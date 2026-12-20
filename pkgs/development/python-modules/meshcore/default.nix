@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "meshcore";
-  version = "2.3.17";
+  version = "2.3.24";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meshcore-dev";
     repo = "meshcore_py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hhl012J64WCSs2/rVI6vNwwQwj/+j5wudtzhKml7bHg=";
+    hash = "sha256-gMVL+tJJ8ZNi1j1WlU12ohosC7D0fQvqINbAw7dFVsU=";
   };
 
   build-system = [ hatchling ];
@@ -44,6 +44,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "meshcore" ];
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Python library for communicating with meshcore companion radios";

@@ -8,7 +8,7 @@
   curl-impersonate,
   libsodium,
   sqlite,
-  libz,
+  zlib,
   icu,
   openssl,
   libgbm,
@@ -181,7 +181,7 @@ buildDotnetModule (finalAttrs: {
   '';
 
   runtimeDeps = [
-    libz
+    zlib
 
     libxcomposite
     libxdamage

@@ -3,19 +3,20 @@
   lib,
   nixos-container,
   openssh,
+  e2fsprogs,
   glibcLocales,
   fetchFromGitHub,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "extra-container";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "extra-container";
     repo = "extra-container";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uzuNW98yVwhG7fFpM0n9kRj38MGb4lgxz70QBcpdQh0=";
+    hash = "sha256-8xehC5x3gbni+JaYGgA6s57ZekZBmM4JQjGikj8cwKo=";
   };
 
   buildCommand = ''
@@ -24,8 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
     share=$out/share/extra-container
     install $src/eval-config.nix -Dt $share
 
-    # Use existing PATH for systemctl and machinectl
-    scriptPath="export PATH=${lib.makeBinPath [ openssh ]}:\$PATH"
+    # Use existing PATH for systemctl and machinectl.
+    # e2fsprogs provides chattr, required by `nixos-container destroy`
+    scriptPath="export PATH=${
+      lib.makeBinPath [
+        openssh
+        e2fsprogs
+      ]
+    }:\$PATH"
 
     sed -i "
       s|evalConfig=.*|evalConfig=$share/eval-config.nix|

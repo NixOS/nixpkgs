@@ -12,14 +12,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "termpicker";
-  version = "1.5.2";
+  version = "1.5.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ChausseBenjamin";
     repo = "termpicker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tUmd+GotimE8CrL6sJG7+uREnZAUsd2fEkH31575hFc=";
+    hash = "sha256-WUSuNcxEyeDwIEyzWSFqdBi/J0FlaHeZ2ELHpj2kwug=";
   };
 
   vendorHash = "sha256-M5YZaJdv9D8NkwD+T8tAtGH5P4IKcgjqpUoKVfLo+C0=";

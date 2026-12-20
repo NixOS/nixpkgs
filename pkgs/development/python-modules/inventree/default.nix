@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];
-  pytestImportsCheck = [ "inventree" ];
+  pythonImportsCheck = [ "inventree" ];
 
   disabledTests = [
     # Disable tests requiring dev server

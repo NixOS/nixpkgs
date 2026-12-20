@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "matrix-alertmanager-receiver";
-  version = "2026.9.23";
+  version = "2026.12.9";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "metio";
     repo = "matrix-alertmanager-receiver";
     tag = finalAttrs.version;
-    hash = "sha256-uY8Js18w1cgnsm3ZgZQjRp8nQz2NicJLvdloXJx8Hzc=";
+    hash = "sha256-9dvuUiauuAZ9dOHQqSVFGE18kitHv+OMJS9wGyrbfL0=";
   };
 
-  vendorHash = "sha256-hntun3EVFO8lGDumPxW4s3eHPlDEl+9uLly2l0SUBeA=";
+  vendorHash = "sha256-VjY600w9y6aWelbZEOdL2V6LFIyJg5IU8wL0LdP2SkI=";
 
   env.CGO_ENABLED = "0";
 

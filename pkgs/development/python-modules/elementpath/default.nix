@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "elementpath";
-  version = "5.1.1";
+  version = "5.1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sissaschool";
     repo = "elementpath";
     tag = "v${version}";
-    hash = "sha256-Ngvoq8BugTH8r187S+nUhNX/NRVhhBDX+eVc/zvq08g=";
+    hash = "sha256-07PPYRFRhQZOERoaJw9a70fytitHedbKTp+cpFKY5G0=";
   };
 
   build-system = [ setuptools ];

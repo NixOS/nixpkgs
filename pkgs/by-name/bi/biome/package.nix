@@ -11,16 +11,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "biome";
-  version = "2.6.8";
+  version = "2.6.10";
 
   src = fetchFromGitHub {
     owner = "biomejs";
     repo = "biome";
     rev = "@biomejs/biome@${finalAttrs.version}";
-    hash = "sha256-wOtxBdpCLOGZtGjgLU/FgvMzRCUAlb1B0juM6JIXGOE=";
+    hash = "sha256-hajnTLEdfgmaha+Ack8C/CWXTiQAj3ySSo+2GBtMxNE=";
   };
 
-  cargoHash = "sha256-yZgUJAPbBvCcfzqbSXnBRj0fG1rDV0ZeXR1t+eBQ9Is=";
+  cargoHash = "sha256-IsjI5M9dsD38YaoYwOXz72Ytvg3co0TlPkhoalwDyHk=";
 
   nativeBuildInputs = [ pkg-config ];
 

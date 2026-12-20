@@ -55,5 +55,6 @@ buildGoModule (finalAttrs: {
     maintainers = with lib.maintainers; [
       sgo
     ];
+    broken = lib.versionAtLeast age.version "1.4"; # https://github.com/Foxboron/age-plugin-tpm/issues/51
   };
 })

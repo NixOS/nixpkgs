@@ -15,13 +15,13 @@
   wrapGAppsHook4,
 }:
 let
-  version = "5.9.1";
+  version = "5.9.4";
 
   src = fetchFromGitHub {
     owner = "geph-official";
     repo = "gephgui-pkg";
     tag = "v${version}";
-    hash = "sha256-GP9kLtC3OrwHIfNena/wLDeWLkLGIOtvE5UpNUiSoco=";
+    hash = "sha256-9V4w1J8RJ9rNSvSGnjbUY1FBJEFgsC+wgKmhtzaDI3I=";
     fetchSubmodules = true;
   };
 in

@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "pokefinder";
-  version = "4.4.2";
+  version = "4.4.3";
 
   src = fetchFromGitHub {
     owner = "Admiral-Fish";
     repo = "PokeFinder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SPU+p49I6ts6D+pokQ/FAj2YD6t65jrGa/LSQFko8Vo=";
+    hash = "sha256-IiceVo27+WBaf/Nfn9ohKTdT8u9/a9biGLSeuLwhUvw=";
     fetchSubmodules = true;
   };
 

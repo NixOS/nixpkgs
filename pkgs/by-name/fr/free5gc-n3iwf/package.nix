@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
 
   checkFlags = [
-    "-skip TestCheckIKEMessage"
+    "-skip=TestCheckIKEMessage"
     # --- FAIL: TestCheckIKEMessage (0.00s)
     #     Error Trace:    /build/source/internal/ike/server_test.go:170
     #     Error:          Received unexpected error: dial udp 10.100.100.2:500: connect: network is unreachable

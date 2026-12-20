@@ -40,6 +40,8 @@ let
   enabledInstances = lib.filterAttrs (name: conf: conf.enable) config.services.vmalert.instances;
 in
 {
+  meta.maintainers = [ lib.maintainers.zowoq ];
+
   imports = [
     (lib.mkRenamedOptionModule
       [ "services" "vmalert" "enable" ]

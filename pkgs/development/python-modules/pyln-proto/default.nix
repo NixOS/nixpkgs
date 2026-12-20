@@ -4,7 +4,7 @@
   fetchFromGitHub,
   hatchling,
   base58,
-  bitstring,
+  bitstring_4,
   coincurve,
   cryptography,
   pysocks,
@@ -40,7 +40,10 @@ buildPythonPackage rec {
 
   dependencies = [
     base58
-    bitstring
+    # Uses bitstring.ConstBitStream, which was removed in bitstring 5.
+    # Upstream pins bitstring 4.4.0 in uv.lock; switch back to bitstring
+    # once pyln-proto supports bitstring 5.
+    bitstring_4
     coincurve
     cryptography
     pysocks

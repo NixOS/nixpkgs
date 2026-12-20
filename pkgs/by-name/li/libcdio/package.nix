@@ -101,6 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
       programs such as an audio CD player and an extractor.
     '';
     homepage = "https://www.gnu.org/software/libcdio/";
+    maintainers = [
+      lib.maintainers.juliusfreudenberger
+    ];
     license = lib.licenses.gpl2Plus;
     pkgConfigModules = [
       "libcdio"

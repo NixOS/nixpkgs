@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Since we reuse the pass wrapper the extension will also live in its directory not the passage specific one
     substituteInPlace Makefile \
       --replace-fail 's:^SYSTEM_EXTENSION_DIR=.*:SYSTEM_EXTENSION_DIR="$(LIBDIR)/passage/extensions":' "" \
-      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
+      --replace-fail '$(LIBDIR)/passage' '$(LIBDIR)/password-store'
     substituteInPlace src/password-store.sh \
       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
   '';

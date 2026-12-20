@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "intersphinx-registry";
-  version = "0.2611.10";
+  version = "0.2612.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Quansight-labs";
     repo = "intersphinx_registry";
     tag = finalAttrs.version;
-    hash = "sha256-wnhIBuTHWOAkw5pFEe83kpTo4Qc6mynnihOyYhcicvY=";
+    hash = "sha256-QhXE5NEWUBvmY+LxV7+HHIvGNGS4fDE9w7kEnTxhBt8=";
   };
 
   nativeBuildInputs = [

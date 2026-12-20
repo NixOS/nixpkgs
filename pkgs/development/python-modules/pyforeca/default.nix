@@ -11,7 +11,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyforeca";
-  version = "0.4.0";
+  version = "0.4.1";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
     owner = "foreca-dev";
     repo = "pyforeca";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hqtBfg92u0yxhT24R1KehsF0GL2YFzvTgpRtsXUeJv0=";
+    hash = "sha256-njOxGhr5EvwQyjjejjs9CTmDmKtRmwkqm853i7KkbQM=";
   };
 
   build-system = [ hatchling ];

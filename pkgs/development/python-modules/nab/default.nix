@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   gitMinimal,
   hatchling,
   hypothesis,
@@ -22,15 +23,24 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nab";
-  version = "0.0.22";
+  version = "0.0.30";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "notatallshaw";
     repo = "nab";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-72epflsXDGc+lmnYc+QE0UqCCP/2gsl4BCzdG6ktrs4=";
+    hash = "sha256-jkApKpe0lbETIQHlr6YG/psrTHb0VC3oOP2sD1eeIsM=";
   };
+
+  patches = [
+    # Inspect build test environments without inheriting PYTHONPATH
+    # Remove with next release.
+    (fetchpatch {
+      url = "https://github.com/notatallshaw/nab/commit/c453142eb8ae703df8169e7cbd3c483d01ca87ab.patch?full_index=1";
+      hash = "sha256-iw8tpfc+/Ts6Eb/DGWp5SgIGZ8K3ZQqSHisHfeUbdco=";
+    })
+  ];
 
   __darwinAllowLocalNetworking = true;
 

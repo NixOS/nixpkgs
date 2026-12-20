@@ -12,7 +12,7 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "opence-unwrapped";
-  version = "410";
+  version = "534";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -23,7 +23,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     owner = "OpenCommunityEdition";
     repo = "OpenCE";
     tag = "build-${finalAttrs.version}";
-    hash = "sha256-ZFQe5v/TvV459/+3/fnzQiKE8vvfdipKpQOwU7gKGFA=";
+    hash = "sha256-FfbHmAOK17wqO6MqRlH3AwDXdNgaOuGLeuvcocrJfKk=";
   };
 
   patches = [ ./extract-xiso.patch ];

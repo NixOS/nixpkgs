@@ -12,7 +12,7 @@
   nix-update-script,
   openssl,
   pkg-config,
-  rustPlatform,
+  rustPackages_1_100,
   vulkan-loader,
   wayland,
   xdg-utils,
@@ -22,9 +22,10 @@
   zstd,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# Cargo.toml has rust-version = "1.100"
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tiny-wii-backup-manager";
-  version = "6.2.0";
+  version = "6.3.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -33,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mq1";
     repo = "TinyWiiBackupManager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-df4MYTBiDDaFNfCakJ68Xjjnvbw23zixoSi9ZW5F7Js=";
+    hash = "sha256-o8wZSVoYn7S+y//ZSiHFXxlzUEhtwXoOrm7NKgN+9Hg=";
   };
 
   nativeBuildInputs = [
@@ -50,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
-  cargoHash = "sha256-ljildHQccDyZlbJyrS38FZLY2bgDomkwHHTAJ6JdHQ4=";
+  cargoHash = "sha256-Yf9Pd/Lboo5ZoX0sbWSH3Vot+YBoqsvUDFJiFVXhQ+E=";
 
   # Upstream does not currently ship tests.
   doCheck = false;
@@ -65,7 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp -r package/linux/AppDir/usr/share/icons/hicolor $out/share/icons/
 
     wrapProgram $out/bin/TinyWiiBackupManager \
-      --set-default TWBM_DISABLE_UPDATES 1 \
       --prefix PATH : ${
         lib.makeBinPath [
           xdg-utils

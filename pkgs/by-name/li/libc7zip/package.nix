@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libc7zip";
-  version = "1.10.0";
+  version = "1.11.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "itchio";
     repo = "libc7zip";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dh761z1PK+G76r/cn0MV+kW2uaCPpK79jtYJ7fN1IdQ=";
+    hash = "sha256-XDKHYx47XceY0HpjVWZ3pWddsbSgXcVlMQ+vktT2mP0=";
   };
 
   postPatch = ''

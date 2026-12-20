@@ -36,7 +36,7 @@ stdenv.mkDerivation (
       substituteInPlace crates/kftray-helper/src/network.rs \
         --replace-fail '"/sbin/ip"' '"${lib.getExe' iproute2 "ip"}"'
     '';
-    cargoHash = finalAttrs.cargoDeps.hash or "sha256-81jl8EZpTwA9GkwO2UEfKGMWQakv5LPj86qAdkBE110=";
+    cargoHash = finalAttrs.cargoDeps.hash or "sha256-sbj9HQDhayKZiDKhbfZjxlytqpJ+i5WGpQNRj9XShBs=";
     kftrayBinaries = rustPlatform.buildRustPackage {
       pname = "kftray-binaries";
       cargoBuildFlags = [
@@ -69,13 +69,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "kftray";
-    version = "0.36.0";
+    version = "0.37.0";
 
     src = fetchFromGitHub {
       owner = "hcavarsan";
       repo = "kftray";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-fsUCurLuTr+D5zN3U1A+VWjdWKPL4tVzFhrHhAsK4dk=";
+      hash = "sha256-Q1GEdRxVKmkpcSqd99Epxor3fxWZ7ocm9Zink1at52A=";
     };
 
     cargoRoot = "./";

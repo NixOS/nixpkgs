@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pyyaml
   ];
 
-  nativeInputChecks = [
+  nativeCheckInputs = [
     python3Packages.pytestCheckHook
     versionCheckHook
   ];

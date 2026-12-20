@@ -55,7 +55,7 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "30Sep2026_update1";
+  version = "30Sep2026_update2";
   pname = "lammps";
 
   __structuredAttrs = true;
@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lammps";
     repo = "lammps";
     tag = "stable_${finalAttrs.version}";
-    hash = "sha256-7WSHwQm09YkVXs0bMNs7bvrcSDD1lAk9GWkMCRlqFQE=";
+    hash = "sha256-+pQwtQ2rd7CQoqewkxeVBYaAnDdvsoqz519+ET8LWg0=";
   };
   preConfigure = ''
     cd cmake

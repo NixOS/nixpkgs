@@ -28,13 +28,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "kissat";
-  version = "4.0.4";
+  version = "4.0.5";
 
   src = fetchFromGitHub {
     owner = "arminbiere";
     repo = "kissat";
     rev = "rel-${finalAttrs.version}";
-    sha256 = "sha256-hgB1U2Pmh1hEyNA3ej3fXxxf0YjCRgtOuSddRl6s0eo=";
+    sha256 = "sha256-Jpn6hMoyoHXCrDBpK9kePKWktdv/+b6G2TKuy803Txk=";
   };
 
   outputs = [

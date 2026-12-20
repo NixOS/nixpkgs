@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "dvc-studio-client";
-  version = "0.23.0";
+  version = "0.24.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "treeverse";
     repo = "dvc-studio-client";
     tag = version;
-    hash = "sha256-Zc6DQ/memnEwxHkSMPi1/fLBgvinqaMpWSOBfAI4sUk=";
+    hash = "sha256-zdvnE3FWw2p6uNrInrqX/fyuyu6Q+A6FndJXWnkDPUM=";
   };
 
   build-system = [ setuptools-scm ];

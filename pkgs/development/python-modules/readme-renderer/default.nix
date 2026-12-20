@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  cmarkgfm,
+  comrak,
   docutils,
   fetchPypi,
   nh3,
@@ -12,14 +12,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "readme-renderer";
-  version = "45.0";
+  version = "46.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "readme_renderer";
     inherit (finalAttrs) version;
-    hash = "sha256-AwqPrHSQT4+6Ea0btpZOP3boltx+XnHxavGQyQVmltE=";
+    hash = "sha256-rz6WSRT2MQoz/2e3KkvdlAvtjXw73s0tFPQO3yhL/pA=";
   };
+
+  postPatch = ''
+    # fail hard, if optional dependencies are missing
+    substituteInPlace tests/test_cli.py \
+      --replace-fail 'pytest.importorskip("comrak")' "import comrak"
+  '';
 
   build-system = [ setuptools ];
 
@@ -30,18 +36,13 @@ buildPythonPackage (finalAttrs: {
   ];
 
   optional-dependencies = {
-    md = [ cmarkgfm ];
+    md = [ comrak ];
   };
 
   nativeCheckInputs = [
     pytestCheckHook
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
-
-  disabledTests = [
-    "test_rst_fixtures"
-    "test_rst_008.rst"
-  ];
 
   pythonImportsCheck = [ "readme_renderer" ];
 

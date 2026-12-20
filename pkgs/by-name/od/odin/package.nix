@@ -7,6 +7,7 @@
   cmake,
   nix-update-script,
   llvmPackages,
+  versionCheckHook,
   enableBox2d ? true,
 }:
 
@@ -24,13 +25,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "odin";
-  version = "dev-2026-11a";
+  version = "dev-2026-12";
 
   src = fetchFromGitHub {
     owner = "odin-lang";
     repo = "Odin";
     tag = finalAttrs.version;
-    hash = "sha256-LzvPcA6CA0p9DZi1cuFUizDPkVODMZ0OC9/y+NAO0Kc=";
+    hash = "sha256-vtEJDHyL4KaWIBpb34ASsuxYTCMrytqBqAgBq4C8IRc=";
   };
 
   patches = [
@@ -50,6 +51,12 @@ stdenv.mkDerivation (finalAttrs: {
     # removes the nix warning when the Odin compiler is ran on aarch64-darwin.
     substituteInPlace src/build_settings.cpp \
       --replace-fail "arm64-apple-macosx" "arm64-apple-darwin"
+
+    # build_odin.sh falls back to the build date for the version string when
+    # there's no .git directory. Use the package version instead.
+    substituteInPlace build_odin.sh \
+      --replace-fail 'GIT_DATE=$(date +"%Y-%m")' \
+                     'GIT_DATE=${lib.removePrefix "dev-" finalAttrs.version}'
 
     rm -r vendor/raylib/{linux,macos,wasm,windows}
 
@@ -106,6 +113,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.updateScript = nix-update-script { };
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "version";
+  doInstallCheck = true;
 
   meta = {
     description = "Fast, concise, readable, pragmatic and open sourced programming language";

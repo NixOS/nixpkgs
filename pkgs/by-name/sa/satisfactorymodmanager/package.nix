@@ -106,6 +106,8 @@ buildGoModule rec {
     })
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
     description = "Mod manager and modloader for Satisfactory";

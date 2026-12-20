@@ -24,13 +24,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vivliostyle";
-  version = "11.6.0";
+  version = "11.6.1";
 
   src = fetchFromGitHub {
     owner = "vivliostyle";
     repo = "vivliostyle-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zaQmDi10E742pNwHty1jKtDMVevOr7eHY8dcgmzAS2s=";
+    hash = "sha256-DqaexbJ6C9XY4zXmkpd6xNlbhrUJJvgfWgKs6jRldBw=";
   };
 
   patches = [
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-Um+bfz4n/ocizH2GAXtmXPcj6vNR7fUzS0cU3AgwXmA=";
+    hash = "sha256-6P2xfcqAiEvvYD0go9JxGYKjg8Ebc7YlMS2i2tre4EI=";
   };
 
   nativeBuildInputs = [

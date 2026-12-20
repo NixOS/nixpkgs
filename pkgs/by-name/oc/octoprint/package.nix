@@ -75,14 +75,14 @@ let
       (self: super: {
         octoprint = self.buildPythonPackage rec {
           pname = "OctoPrint";
-          version = "2.0.1";
+          version = "2.0.3";
           format = "setuptools";
 
           src = fetchFromGitHub {
             owner = "OctoPrint";
             repo = "OctoPrint";
             rev = version;
-            hash = "sha256-VNKc+bsWd5Pjt7s6k1kiWuYPnoxRxKeFIH74mztF+n8=";
+            hash = "sha256-XXOANb6xB9dvVlRe0emrvg/siGsakPjGeWxjqVvuQqw=";
           };
 
           propagatedBuildInputs =

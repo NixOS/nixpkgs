@@ -6,6 +6,7 @@
   ninja,
   pkg-config,
   wayland-scanner,
+  bashInteractive,
   wayland,
   wayland-protocols,
   wlroots_0_20,
@@ -27,13 +28,15 @@
   tomlplusplus,
   nlohmann_json,
   xwayland,
+  installShellFiles,
   makeBinaryWrapper,
   versionCheckHook,
-  unstableGitUpdater,
+  writableTmpDirAsHomeHook,
+  nix-update-script,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "umbriel";
-  version = "0-unstable-2026-12-01";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -41,9 +44,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "umbriel";
-    # No tagged releases yet
-    rev = "ec129eb511d1d46eee31a63fdc0f9f39c9e35381";
-    hash = "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=";
   };
 
   nativeBuildInputs = [
@@ -52,6 +54,9 @@ stdenv.mkDerivation {
     ninja
     pkg-config
     wayland-scanner
+    bashInteractive
+    installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
@@ -86,25 +91,25 @@ stdenv.mkDerivation {
     fi
     wrapProgram $out/bin/umbriel \
       --prefix PATH : ${lib.makeBinPath [ xwayland ]}
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd umbriel \
+      --bash <($out/bin/umbriel completions bash) \
+      --zsh <($out/bin/umbriel completions zsh) \
+      --fish <($out/bin/umbriel completions fish)
   '';
 
   doCheck = true;
-
-  # Set up to version check below, but currently it's untagged so the version doesn't match.
-  # On first release, set this to true make the version check run.
-  doInstallCheck = false;
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru = {
     providedSessions = [ "umbriel" ];
-    updateScript = unstableGitUpdater { };
+    updateScript = nix-update-script { };
   };
 
   meta = {
+    changelog = "https://noctalia.dev/changelogs/umbriel/v${finalAttrs.version}";
     description = "Wayland compositor built on wlroots and SceneFX";
     homepage = "https://docs.noctalia.dev/umbriel/";
     license = lib.licenses.mit;
@@ -115,4 +120,4 @@ stdenv.mkDerivation {
       samiser
     ];
   };
-}
+})

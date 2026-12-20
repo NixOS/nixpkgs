@@ -35,16 +35,16 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ergohaven-entropy";
-  version = "0.4.0";
+  version = "0.7";
 
   src = fetchFromGitHub {
     owner = "ergohaven";
     repo = "entropy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WQ7QHBy7XpikEoihSLNv4IJ8uqawlqptnb+llZjkLQk=";
+    hash = "sha256-RnmEs0UIGjcr0YX58LIP4IOmzU5b7iIj307dkJPU2nI=";
   };
 
-  cargoHash = "sha256-ux777GxggvnxP1Gqu7052G1LZnb2z3SAmRi3g48VkFA=";
+  cargoHash = "sha256-HEW2m5EDitLTv8tPqTI4pGI+gyFidMdW/Uv/dmg5f8I=";
 
   __structuredAttrs = true;
 

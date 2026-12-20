@@ -33,11 +33,11 @@
 }:
 let
   pname = "nextcloud-talk-desktop";
-  version = "2.3.5"; # Ensure both hashes (Linux and Darwin) are updated!
+  version = "2.3.6"; # Ensure both hashes (Linux and Darwin) are updated!
 
   hashes = {
-    linux = "sha256-NbaiCkt7Xay8M2/BV3iHQTDEeXLud5cHyDuOZYpE6rQ=";
-    darwin = "sha256-X8nNpT7X06lMwdnv5O4RUFqBx3a+G7TjQGLnB4FhOqM=";
+    linux = "sha256-pYjh1Vwi80Ob6PtyYOk/JSdIMn3yW6MWohEYz/HeGO8=";
+    darwin = "sha256-vF6VdHyOGz3yz11Th+z6UgGRtzg1ZegI6aVx5Gv/AK8=";
   };
 
   # Only x86_64-linux is supported with Darwin support being universal

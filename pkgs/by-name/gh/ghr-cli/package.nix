@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ghr-cli";
-  version = "0.9.1";
+  version = "0.9.2";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "chenyukang";
     repo = "ghr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JxGJ0nOR/66Reg/1dd3jy7O4H/mK7CdoiFtR4+3Tjss=";
+    hash = "sha256-bNHWbJc7bErjBsf/x4cVtYKh+yinD63+O+zo4t7+Zbc=";
   };
 
-  cargoHash = "sha256-si8sQXC/F6PYYgGh7PT3jxKmLBzmp3QzlH1szYerA4k=";
+  cargoHash = "sha256-DJ+6x7f6DtHRUg0K07JrkVjtfdmcR5yXqcYguIcnQOo=";
 
   buildInputs = [ sqlite ];
 

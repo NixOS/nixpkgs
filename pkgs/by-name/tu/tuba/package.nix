@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchFromCodeberg,
   vala,
   meson,
   ninja,
@@ -37,13 +37,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tuba";
-  version = "0.10.3";
+  version = "0.11.1";
 
-  src = fetchFromGitHub {
+  src = fetchFromCodeberg {
     owner = "GeopJr";
     repo = "Tuba";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-uMfxHQOjL1bnKAz0MUUEv2IR4aRiR4UhIM5aHPspJDU=";
+    hash = "sha256-BZTsD/z8VfsSfkRpIRB0cop1Pk0uqZTLHFWJwYsFq2o=";
   };
 
   nativeBuildInputs = [

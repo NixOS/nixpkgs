@@ -5,16 +5,20 @@
   cmake,
   gtest,
   pkg-config,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "microsoft-gsl";
   version = "4.2.2";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Microsoft";
     repo = "GSL";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-nWPjUPDx6Wp2BkREkZV+Nr9AUeUzpKlQ5c1CPp2Ks+M=";
   };
 
@@ -22,12 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
   ];
-  buildInputs = [ gtest ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "GSL_TEST" finalAttrs.finalPackage.doCheck)
+  ];
 
   # C++17 required by latest gtest
   env.NIX_CFLAGS_COMPILE = "-std=c++17";
 
   doCheck = true;
+
+  checkInputs = [ gtest ];
+
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "C++ Core Guideline support library";
@@ -40,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ thoughtpolice ];
+    cmakeConfigModules = [ "Microsoft.GSL" ];
   };
 })

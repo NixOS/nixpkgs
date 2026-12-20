@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = kernelModuleMakeFlags ++ [
     "-C"
     "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "M=$(PWD)"
+    "M:=$(PWD)"
   ];
 
   buildFlags = [ "modules" ];

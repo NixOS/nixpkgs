@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "svgdigitizer";
-  version = "0.16.0";
+  version = "0.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "echemdb";
     repo = "svgdigitizer";
     tag = finalAttrs.version;
-    hash = "sha256-EhUfgaYISkBCybCALgpXFEzAqHRpycGK18V6hjsrGlM=";
+    hash = "sha256-2R9Iy1RU3BcWPDpI+ZqB+l5GGoa9ZednCoTjjaL7Wkg=";
   };
 
   build-system = [

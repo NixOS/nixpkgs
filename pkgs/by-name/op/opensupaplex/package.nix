@@ -105,7 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
         gpl3Only
         mit
       ];
-    maintainers = with lib.maintainers; [ keenanweaver ];
+    maintainers = with lib.maintainers; [
+      keenanweaver
+      matteopacini
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "opensupaplex";
   };

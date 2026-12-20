@@ -12,6 +12,10 @@
     "battery-time@eetumos.github.com",
     "batterytime@typeof.pw"
   ],
+  "bluetooth-battery": [
+    "bluetooth-battery@gra4ev",
+    "bluetooth-battery@michalw.github.com"
+  ],
   "clipboard-history": [
     "clipboard-history@Diyar1877",
     "clipboard-history@alexsaveau.dev",
@@ -28,10 +32,6 @@
   "fuzzy-clock": [
     "FuzzyClock@fire-man-x",
     "FuzzyClock@johngoetz"
-  ],
-  "internet-speed-meter": [
-    "InternetSpeedMeter@alshakib.dev",
-    "speed-meter@mojahid.lunecode.com"
   ],
   "lid-switch": [
     "lid-switch@dhyandevp",

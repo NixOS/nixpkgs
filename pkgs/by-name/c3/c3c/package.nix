@@ -19,13 +19,13 @@ in
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
 
   pname = "c3c${optionalString debug "-debug"}";
-  version = "0.8.6";
+  version = "0.8.7";
 
   src = fetchFromGitHub {
     owner = "c3lang";
     repo = "c3c";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9Y0YvQqyffPv3gmFKL2SzJdpUcvuETtUH2GUYcxq8Rw=";
+    hash = "sha256-20YS9AWfrqSvWpmZ8i8FOvoLolYwbfDcae2LbJsVwSM=";
   };
 
   cmakeBuildType = if debug then "Debug" else "Release";

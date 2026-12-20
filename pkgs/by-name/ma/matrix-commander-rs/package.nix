@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-commander-rs";
-  version = "0.13.0";
+  version = "0.14.0";
 
   src = fetchFromGitHub {
     owner = "8go";
     repo = "matrix-commander-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bdfdnMhV1O13iDL8WwL4pX8y6DTfHdBULaXdvcYObYk=";
+    hash = "sha256-hxEI/fQMuqLf5vnUxicah0opqsUo/a7zFKlEu1mbRLM=";
   };
 
-  cargoHash = "sha256-jsPrjoAovyGeXe+ZFs2iIHC6Bs1hZv0hTFNPvvSwoqQ=";
+  cargoHash = "sha256-1yreeG1KxQFvjDNCD32KnvA8f3zsGdoK3FtZtweu7qQ=";
 
   __structuredAttrs = true;
 

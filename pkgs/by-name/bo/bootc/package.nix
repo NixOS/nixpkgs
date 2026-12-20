@@ -3,7 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   fetchpatch2,
-  libz,
+  zlib,
   zstd,
   pkg-config,
   openssl,
@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    libz
+    zlib
     zstd
     openssl
     glib

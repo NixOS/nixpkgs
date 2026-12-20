@@ -17,12 +17,12 @@
 }:
 
 let
-  version = "2.5.3";
+  version = "2.5.4";
   src = fetchFromCodeberg {
     owner = "routerkit";
     repo = "ifstate";
     tag = version;
-    hash = "sha256-V+/8v/RVsi0kzvUSbtT7ezmLnoSArkK0FHrJaWM3VL4=";
+    hash = "sha256-vE/Ic3KwjnMzvnweyXwPcU4tHQ6BuXjQkAwFzZCyTKs=";
   };
   mainProgram = "ifstatecli";
 

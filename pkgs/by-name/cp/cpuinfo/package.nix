@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  passthru.tests = {
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+  };
 
   nativeBuildInputs = [
     cmake
@@ -43,12 +46,16 @@ stdenv.mkDerivation (finalAttrs: {
   # Instead, allow building in any environment.
   doCheck = false;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
     description = "Tools and library to detect essential for performance optimization information about host CPU";
     homepage = "https://github.com/pytorch/cpuinfo";
     license = lib.licenses.bsd2;
     mainProgram = "cpu-info";
     maintainers = with lib.maintainers; [ pawelchcki ];
+    cmakeConfigModules = [ "cpuinfo" ];
     pkgConfigModules = [ "libcpuinfo" ];
     # https://github.com/pytorch/cpuinfo/blob/ea6b9f1bb6e1001d8b21574d5bc78ddef62e499d/CMakeLists.txt#L98
     platforms = lib.platforms.x86 ++ lib.platforms.aarch ++ lib.platforms.riscv;

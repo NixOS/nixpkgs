@@ -14,8 +14,6 @@
   libxdmcp,
   libxfont_2,
   libdrm,
-  libgcrypt,
-  libmd,
   libselinux,
   libtirpc,
   libxcb,
@@ -24,7 +22,6 @@
   libgbm,
   mesa-gl-headers,
   meson,
-  nettle,
   ninja,
   openssl,
   pixman,
@@ -70,8 +67,6 @@ stdenv.mkDerivation (finalPackages: rec {
     libxdmcp
     libxfont_2
     libdrm
-    libgcrypt
-    libmd
     libselinux
     libtirpc
     libxcb
@@ -79,7 +74,6 @@ stdenv.mkDerivation (finalPackages: rec {
     libxshmfence
     libgbm
     mesa-gl-headers
-    nettle
     openssl
     pixman
     systemdLibs
@@ -109,6 +103,10 @@ stdenv.mkDerivation (finalPackages: rec {
     "--with-xkb-bin-directory=${xkbcomp}/bin"
     "--with-xkb-output=/tmp"
     "--with-xkb-path=${xkeyboard_config}/share/X11/xkb"
+  ];
+
+  mesonFlags = [
+    (lib.mesonOption "sha1" "libcrypto") # use openssl for sha1
   ];
 
   passthru.updateScript = unstableGitUpdater { };

@@ -69,6 +69,40 @@ let
     ++ extraCLibs
   );
 
+  # GraalVM 25.6+ requires a `.symbols` manifest next to every static library
+  # found on `-H:CLibraryPath`. Recreate each library directory with the same
+  # contents plus generated manifests, since e.g. glibc.static and zlib.static
+  # don't ship them.
+  nativeImageCLibs = runCommandCC "graalvm-native-image-clibs" { } ''
+    i=0
+    for libdir in ${lib.escapeShellArgs (map (pkg: "${pkg}/lib") cLibs)}; do
+      outdir=$out/$i
+      mkdir -p "$outdir"
+      for file in "$libdir"/*; do
+        [ -e "$file" ] || continue
+        ln -sf "$file" "$outdir/$(basename "$file")"
+      done
+      for lib in "$outdir"/*.a; do
+        [ -e "$lib" ] || continue
+        # Preserve a manifest shipped by the package, if there is one.
+        if [ -e "$lib.symbols" ]; then
+          continue
+        fi
+        # Only JNI entry points need to be listed. GraalVM treats static
+        # libraries without any such symbols as non-JNI libraries.
+        nm -g "$lib" 2>/dev/null \
+          | awk -v darwin=${if stdenv.hostPlatform.isDarwin then "1" else "0"} '
+              NF >= 3 && ($2 == "T" || $2 == "W") {
+                name = $3
+                if (darwin) sub(/^_/, "", name)
+                if (name ~ /^(JNI_OnLoad_|JNI_OnUnload_|Java_)/) print name
+              }' \
+          | LC_ALL=C sort -u > "$lib.symbols" || true
+      done
+      i=$((i + 1))
+    done
+  '';
+
   # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc.
   # Wrapper (not symlink) because GCC >= 16 implicitly links -latomic_asneeded,
   # which is not on musl-gcc's library search path.
@@ -151,7 +185,7 @@ let
 
       postInstall =
         let
-          cLibsFlags = (map (l: "-H:CLibraryPath=${l}/lib") cLibs);
+          cLibsFlags = lib.imap0 (i: _: "-H:CLibraryPath=${nativeImageCLibs}/${toString i}") cLibs;
           preservedNixVarFlags = [
             "-ENIX_BINTOOLS"
             "-ENIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}"

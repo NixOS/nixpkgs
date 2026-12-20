@@ -1,12 +1,14 @@
 {
   lib,
   stdenv,
-  ogre_13,
+  ogre,
   cegui,
   fetchFromGitHub,
 
   # nativeBuildInputs
   cmake,
+  desktopToDarwinBundle,
+  makeWrapper,
   pkg-config,
 
   # buildInputs
@@ -20,9 +22,11 @@
 }:
 
 let
-  ogre' = ogre_13.overrideAttrs (old: {
+  # same options as upstream's snapcraft.yaml
+  ogre' = ogre.overrideAttrs (old: {
     cmakeFlags = old.cmakeFlags ++ [
       "-DOGRE_RESOURCEMANAGER_STRICT=0"
+      (lib.cmakeBool "OGRE_NODELESS_POSITIONING" true)
     ];
   });
   cegui' = cegui.override {
@@ -31,28 +35,35 @@ let
 in
 stdenv.mkDerivation {
   pname = "opendungeons";
-  version = "0-unstable-2024-07-27";
+  version = "0.7.1-unstable-2026-11-17";
 
   src = fetchFromGitHub {
     owner = "paroj";
     repo = "OpenDungeons";
-    rev = "2574db9fbe99aeb6a058b7a27bc191da37978c95";
-    hash = "sha256-EeyLwZmaVzzbxPA4PIooVbw12wYb131x+rnIB8n4fgg=";
+    rev = "d9d0a6a1272ab2469f28d0ee9f4b557b2427cbc5";
+    hash = "sha256-xVV8wnnTNj2+E8r7qrkE0HMAbSdvBNMIqSA4zGY7vwc=";
   };
 
   patches = [
-    ./cmakepaths.patch
-    ./fix_link_date_time.patch
+    # fix crashes when starting another game without quitting
+    # https://github.com/paroj/OpenDungeons/pull/1
+    ./fix-minimap-crashes.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # https://github.com/paroj/OpenDungeons/pull/2
+    ./support-macos.patch
   ];
 
-  # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
+  # the crash handler only supports x86, elsewhere it returns and the crash repeats forever
   postPatch =
     lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
       cp source/utils/StackTrace{Stub,Unix}.cpp
     ''
-    + ''
-      substituteInPlace CMakeLists.txt \
-        --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
+    # desktopToDarwinBundle needs names instead of paths
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      substituteInPlace cmake/config/opendungeons.desktop.in \
+        --replace-fail 'Exec=@OD_BIN_PATH@/opendungeons' 'Exec=opendungeons' \
+        --replace-fail 'Icon=@OD_ICON_FULLPATH@' 'Icon=opendungeons'
     '';
 
   strictDeps = true;
@@ -60,6 +71,10 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    desktopToDarwinBundle
+    makeWrapper
   ];
 
   buildInputs = [
@@ -72,8 +87,17 @@ stdenv.mkDerivation {
   ];
 
   cmakeFlags = [
+    (lib.cmakeFeature "OD_BIN_PATH" "${placeholder "out"}/bin")
+    (lib.cmakeFeature "OD_PLUGINS_CFG_PATH" "${placeholder "out"}/etc/opendungeons")
     (lib.cmakeBool "OD_TREAT_WARNINGS_AS_ERRORS" false)
   ];
+
+  # run the game from inside the app bundle, so that the command has a Dock icon too
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    app=$out/Applications/OpenDungeons.app/Contents/MacOS/OpenDungeons
+    mv -f $out/bin/opendungeons $app
+    makeWrapper $app $out/bin/opendungeons
+  '';
 
   passthru = {
     updateScript = unstableGitUpdater { };
@@ -92,6 +116,7 @@ stdenv.mkDerivation {
       ofl
       cc-by-30
     ];
-    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ iedame ];
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }

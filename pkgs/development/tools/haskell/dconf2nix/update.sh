@@ -16,11 +16,11 @@ dconf2nix_derivation_file="${script_dir}/dconf2nix.nix"
 old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$dconf2nix_derivation_file")"
 
 # This is the latest release version of dconf2nix on GitHub.
-new_version=$(curl --silent "https://api.github.com/repos/gvolpe/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
+new_version=$(curl --silent "https://api.github.com/repos/nix-community/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
 
 echo "Updating dconf2nix from old version $old_version to new version $new_version."
 echo "Running cabal2nix and outputting to ${dconf2nix_derivation_file}..."
 
-cabal2nix --revision "$new_version" "https://github.com/gvolpe/dconf2nix.git" > "$dconf2nix_derivation_file"
+cabal2nix --maintainer "jtojnar" --revision "$new_version" "https://github.com/nix-community/dconf2nix.git" > "$dconf2nix_derivation_file"
 
 echo "Finished."

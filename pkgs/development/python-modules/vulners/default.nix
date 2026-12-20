@@ -8,9 +8,9 @@
   httpx,
   ijson,
   isal,
+  meteorjson,
   nix-update-script,
   opentelemetry-api,
-  orjson,
   pydantic,
   pytest-asyncio,
   pytestCheckHook,
@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vulners";
-  version = "4.5.0";
+  version = "4.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vulnersCom";
     repo = "api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QA7kcSytvcifF2Tyor4BfcAPGqizP4Fq0s9XDhzYr8k=";
+    hash = "sha256-4Ntv7mTAR2AGyXYDTrwXQfLkLGOrEtshWR+CppI2acg=";
   };
 
   postPatch = ''
@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
     httpx
     ijson
     isal
-    orjson
+    meteorjson
     pydantic
     stream-unzip
     typing-extensions

@@ -6,7 +6,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "git-remote-codecommit";
-  version = "1.17";
+  version = "1.18";
   pyproject = true;
   disabled = !python3Packages.isPy3k;
 
@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "aws";
     repo = "git-remote-codecommit";
     tag = finalAttrs.version;
-    hash = "sha256-8heI0Oyfhuvshedw+Eqmwd+e9cOHdDt4O588dplqv/k=";
+    hash = "sha256-gSgIfjhlxzzfbh4SZQMppOrypNNfgnLxkCEr7rvUklU=";
   };
 
   build-system = with python3Packages; [ setuptools ];

@@ -535,6 +535,9 @@
   "sec-mattermost-plugins-build": [
     "index.html#sec-mattermost-plugins-build"
   ],
+  "sec-mattermost-plugins-lockfile": [
+    "index.html#sec-mattermost-plugins-lockfile"
+  ],
   "sec-nixos-test-wifi": [
     "index.html#sec-nixos-test-wifi"
   ],
@@ -2539,11 +2542,9 @@
   "sec-nixos-test-interactive-graphical": [
     "index.html#sec-nixos-test-interactive-graphical"
   ],
-  "sec-nixos-test-shell-access": [
-    "index.html#sec-nixos-test-shell-access"
-  ],
   "sec-nixos-test-ssh-access": [
-    "index.html#sec-nixos-test-ssh-access"
+    "index.html#sec-nixos-test-ssh-access",
+    "index.html#sec-nixos-test-shell-access"
   ],
   "sec-nixos-test-port-forwarding": [
     "index.html#sec-nixos-test-port-forwarding"
@@ -3079,6 +3080,9 @@
   ],
   "module-garm-providers": [
     "index.html#module-garm-providers"
+  ],
+  "module-garm-provision": [
+    "index.html#module-garm-provision"
   ],
   "module-garm-reachability": [
     "index.html#module-garm-reachability"

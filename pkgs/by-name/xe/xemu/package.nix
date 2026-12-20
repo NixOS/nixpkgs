@@ -40,13 +40,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xemu";
-  version = "0.8.139";
+  version = "0.8.141";
 
   src = fetchFromGitHub {
     owner = "xemu-project";
     repo = "xemu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/oOUjR7Yc6JkTW4Mia49g1jjOtaku/s0fS/cG8wvZws=";
+    hash = "sha256-PynYA+Bae/mzdIZUptJRVkQCgX048PyI95Xogkk9OYQ=";
 
     nativeBuildInputs = [
       git
@@ -186,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       iedame
       marcin-serwin
+      matteopacini
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };

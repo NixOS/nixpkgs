@@ -52,6 +52,8 @@ lib.makeOverridable (
   stdenv'.mkDerivation (
     rec {
       pname = "${attrs.pname or (baseNameOf attrs.path)}-openbsd";
+      # Updated with OpenBSD
+      # nixpkgs-update: no auto update
       version = "0";
       src = runCommand "${pname}-filtered-src" { nativeBuildInputs = [ rsync ]; } ''
         for p in ${lib.concatStringsSep " " ([ attrs.path ] ++ attrs.extraPaths or [ ])}; do
@@ -77,17 +79,26 @@ lib.makeOverridable (
       ]
       ++ (attrs.extraNativeBuildInputs or [ ]);
 
-      HOST_SH = stdenv'.shell;
+      env = rec {
+        HOST_SH = stdenv'.shell;
 
-      MACHINE = machineMap.${stdenv'.hostPlatform.parsed.cpu.name};
-      MACHINE_ARCH = archMap.${stdenv'.hostPlatform.parsed.cpu.name};
-      MACHINE_CPU = MACHINE_ARCH;
+        MACHINE = machineMap.${stdenv'.hostPlatform.parsed.cpu.name};
+        MACHINE_ARCH = archMap.${stdenv'.hostPlatform.parsed.cpu.name};
+        MACHINE_CPU = MACHINE_ARCH;
 
-      TARGET_MACHINE_ARCH = archMap.${stdenv'.targetPlatform.parsed.cpu.name};
-      TARGET_MACHINE_CPU = TARGET_MACHINE_ARCH;
+        TARGET_MACHINE_ARCH = archMap.${stdenv'.targetPlatform.parsed.cpu.name};
+        TARGET_MACHINE_CPU = TARGET_MACHINE_ARCH;
+      }
+      // lib.optionalAttrs stdenv'.hasCC {
+        # TODO should CC wrapper set this?
+        CPP = "${stdenv'.cc.targetPrefix}cpp";
+      }
+      // lib.optionalAttrs stdenv'.hostPlatform.isStatic { NOLIBSHARED = true; }
+      // (attrs.env or { });
 
       COMPONENT_PATH = attrs.path or null;
 
+      __structuredAttrs = true;
       strictDeps = true;
 
       meta = {
@@ -100,16 +111,12 @@ lib.makeOverridable (
       }
       // attrs.meta or { };
     }
-    // lib.optionalAttrs stdenv'.hasCC {
-      # TODO should CC wrapper set this?
-      CPP = "${stdenv'.cc.targetPrefix}cpp";
-    }
     // lib.optionalAttrs (attrs.headersOnly or false) {
       installPhase = "includesPhase";
       dontBuild = true;
     }
-    // lib.optionalAttrs stdenv'.hostPlatform.isStatic { NOLIBSHARED = true; }
     // (removeAttrs attrs [
+      "env"
       "extraNativeBuildInputs"
       "meta"
     ])

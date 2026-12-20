@@ -1,8 +1,7 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
   name = "incron";
-  meta.maintainers = [ lib.maintainers.aanderse ];
 
   nodes.machine =
     { ... }:

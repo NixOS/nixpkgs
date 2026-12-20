@@ -3,10 +3,9 @@
   stdenv,
   fetchFromGitHub,
   rustPlatform,
-  cosmic-wallpapers,
+  cosmic-theme-bundles,
   libcosmicAppHook,
   just,
-  nasm,
   dav1d,
   nix-update-script,
   nixosTests,
@@ -25,9 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   postPatch = ''
-    substituteInPlace config/src/lib.rs data/v1/all \
+    substituteInPlace config/src/lib.rs data/v1/all data/dark/v1/all \
       --replace-fail '/usr/share/backgrounds/cosmic/system76-cosmic-dark.png' \
-      "${cosmic-wallpapers}/share/backgrounds/cosmic/system76-cosmic-dark.png"
+      "${cosmic-theme-bundles}/share/backgrounds/cosmic/system76-cosmic-dark.png"
+    substituteInPlace data/light/v1/all \
+      --replace-fail '/usr/share/backgrounds/cosmic/system76-cosmic-light.png' \
+      "${cosmic-theme-bundles}/share/backgrounds/cosmic/system76-cosmic-light.png"
   '';
 
   cargoHash = "sha256-ZMuBFfNzzj4Tr+MBxQ+mBU0VGi3NdJ+o2RlmW3yrGXo=";
@@ -38,9 +40,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     just
     libcosmicAppHook
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isx86 [
-    nasm
   ];
 
   buildInputs = [

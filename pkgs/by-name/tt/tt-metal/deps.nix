@@ -57,17 +57,6 @@
     tag = "11.1.4";
     hash = "sha256-sUbxlYi/Aupaox3JjWFqXIjcaQa0LFjclQAOleT+FRA=";
   };
-  range-v3 = applyPatches {
-    src = fetchFromGitHub {
-      owner = "ericniebler";
-      repo = "range-v3";
-      tag = "0.12.0";
-      hash = "sha256-bRSX91+ROqG1C3nB9HSQaKgLzOHEFy9mrD2WW3PRBWU=";
-    };
-    patches = [
-      "${ttMetalSrc}/third_party/range-v3.patch"
-    ];
-  };
   nanobind = fetchFromGitHub {
     owner = "wjakob";
     repo = "nanobind";
@@ -176,8 +165,8 @@
   ttexalens = fetchFromGitHub {
     owner = "tenstorrent";
     repo = "tt-exalens";
-    rev = "6f5720240b7254b25cb3d78aef81769fc12a30f9";
-    hash = "sha256-QX9fh4KPJEj4AQjDViPQgVW1JxOADWJk0SlASLJTUCY=";
+    rev = "0e956c264eca3464a8f1974c7307d312a37d4b0c";
+    hash = "sha256-Lz5Ozl2NTL2QPzBXCjCmvw6gFWm7G3ae4I2VTbl0LCI=";
   };
 
   # tt-exalens: cmake/native_elf.cmake

@@ -20,6 +20,7 @@
   poetry-core,
   pytest-mock,
   pytestCheckHook,
+  python-sbom-backend,
   scikit-build-core,
   setuptools,
   spdx-tools,
@@ -30,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-sbom";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-sbom";
     tag = finalAttrs.version;
-    hash = "sha256-+Hm571vb/5aiSO6DGw/veL8ipW20m3oBTflETaL3vik=";
+    hash = "sha256-w/ICGLbhNnLTKeImwalPAZmBa6AtX0ZR13aExOjNFWI=";
   };
 
   postPatch = ''
@@ -97,10 +98,13 @@ buildPythonPackage (finalAttrs: {
     gitMinimal
     meson-python
     poetry-core
+    python-sbom-backend
     scikit-build-core
     uv-build
     versionCheckHook
   ];
+
+  env.EXAMPLE_BACKEND = "flit_core";
 
   disabledTestPaths = [
     # Require unpackaged build system dependencies

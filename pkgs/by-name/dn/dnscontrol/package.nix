@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dnscontrol";
-  version = "5.11.0";
+  version = "5.12.0";
 
   src = fetchFromGitHub {
     owner = "DNSControl";
     repo = "dnscontrol";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2FvctUaXQ2azbI316GHsdIcpoCNHqZ/6j8K2bqZluhY=";
+    hash = "sha256-q7tMtDf/SbHXiU5LjBTBIPBmKxcHYZ/ZXM1knmBWmko=";
   };
 
-  vendorHash = "sha256-wY4FXdy8NHsz+og3VZcyWdD9KAm1/eULzTY0s1xg42w=";
+  vendorHash = "sha256-NMFfuvpaEFoOx16A7BCkhW0x9LKQx6BeSFOP997C9DY=";
 
   nativeBuildInputs = [ installShellFiles ];
 

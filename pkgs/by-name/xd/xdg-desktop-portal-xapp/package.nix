@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-xapp";
-  version = "1.2.3";
+  version = "1.2.4";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "xdg-desktop-portal-xapp";
     rev = finalAttrs.version;
-    hash = "sha256-XknrK1k619FCmOZYJuaThtRTdl9dyw6Yh7ZKid+rg3Y=";
+    hash = "sha256-iqKvQ+O5WAmPUP5hVCqJW3+GHIEMzVTDD2gR24GMbbk=";
   };
 
   nativeBuildInputs = [

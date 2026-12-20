@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
   src = fetchPypi {
     pname = "mujoco_core";
     inherit (finalAttrs) version;
-    hash = "sha256-W+gbVR28SX71cM31lZWDijTtSrR1VErJV4AX/kkCP3w=";
+    hash = "sha256-Y/6/L8G0m+nmZFCbYTHPRVvJL+gHD7GLypw2OJQJs0M=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -98,6 +98,10 @@ buildPythonPackage (finalAttrs: {
       # prefilled sources
       + ''
         ${lib.getExe perl} -0777 -i -pe "s/ *find_package\(Git REQUIRED\)\n//; s/ *DOWNLOAD_COMMAND\n(?:[^\n]*\n)*?[^\n]*submodule update[^\n]*\n//" mujoco/cmake/FindOrFetch.cmake
+      ''
+      # Since 4.2.0, glfw is always fetched when building simulate as part of the main project
+      + ''
+        ${lib.getExe perl} -0777 -i -pe "s/(USE_SYSTEM_PACKAGE\n\s*)OFF(\n\s*PACKAGE_NAME\n\s*glfw3)/\''${1}ON\''${2}/" mujoco/cmake/third_party_deps/glfw.cmake
 
         build="build/temp.${platform}-cpython-${pythonVersionMajorMinor}"
         mkdir -p $build/_deps
