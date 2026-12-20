@@ -11,7 +11,7 @@
   rustc,
   cmake,
   nix-update-script,
-  version ? "1.4.0",
+  version ? "1.5.1",
 }:
 let
   pnpm = pnpm_10.override { nodejs-slim = nodejs-slim_24; };
@@ -26,13 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rolldown";
     repo = "rolldown";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BjTENvkwRuS1SZmOmJOp9jIt1aAl+xsTBMkHivtqn3Q=";
+    hash = "sha256-COoGQHxrYAQorXrJyaIpmSqGbY9JMgYSCDfZM664rI8=";
   };
   cargoDeps = rustPlatform.fetchCargoVendor {
     pname = "rolldown";
     version = finalAttrs.version;
     src = finalAttrs.src;
-    hash = "sha256-mgoKYwjs0knidcUfV4GEe0DZsZvivh8O6+arwzmZqh8=";
+    hash = "sha256-nrs4rnD/8crTiZF/TOVajrx0pWLrAqifOoDYuQWDFuw=";
   };
   pnpmDeps = fetchPnpmDeps {
     pname = "rolldown";
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     src = finalAttrs.src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-af5xqEjU+OkR35UaYrp9wlq6YnU5XY6/C2zINeL1i+c=";
+    hash = "sha256-iQWEi7cJlQyZQdFneedOwEDcmTdRg/RNK+PktanvYig=";
   };
 
   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure
