@@ -7,6 +7,8 @@
 
   enablePython ? false,
   python3,
+
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,19 +25,23 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "libimobiledevice";
     repo = "libplist";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-Rc1KwJR+Pb2lN8019q5ywERrR7WA2LuLRiEvNsZSxXc=";
   };
 
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+  ]
+  ++ lib.optionals enablePython [
+    python3.pkgs.cython
   ];
 
   buildInputs = lib.optionals enablePython [
     python3
-    python3.pkgs.cython
   ];
+
+  strictDeps = true;
 
   preAutoreconf = ''
     export RELEASE_VERSION=${finalAttrs.version}
@@ -55,6 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput "lib/${python3.libPrefix}" "$py"
   '';
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Library to handle Apple Property List format in binary or XML";
     homepage = "https://github.com/libimobiledevice/libplist";
@@ -62,5 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = lib.platforms.unix;
     mainProgram = "plistutil";
+    pkgConfigModules = [
+      "libplist-2.0"
+      "libplist++-2.0"
+    ];
   };
 })
