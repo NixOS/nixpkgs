@@ -6,6 +6,7 @@
   pkg-config,
   libplist,
   nix-update-script,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "libimobiledevice";
     repo = "libimobiledevice-glue";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-3MEATpgk8OlRvPJRFcfJxkVAtB1Nszokp9u68/SME6c=";
   };
 
@@ -32,12 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
     libplist
   ];
 
+  strictDeps = true;
+
   outputs = [
     "out"
     "dev"
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/libimobiledevice/libimobiledevice-glue";
@@ -45,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.unix;
     maintainers = [ ];
+    pkgConfigModules = [ "libimobiledevice-glue-1.0" ];
   };
 })
