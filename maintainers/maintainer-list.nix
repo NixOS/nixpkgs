@@ -12821,6 +12821,11 @@
     githubId = 1638690;
     email = "nixpkgs@ipetkov.dev";
   };
+  ippyaku = {
+    name = "ippyaku";
+    github = "ippyaku";
+    githubId = 362062771;
+  };
   ipsavitsky = {
     email = "ipsavitsky234@gmail.com";
     github = "ipsavitsky";
