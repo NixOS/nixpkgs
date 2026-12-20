@@ -5,6 +5,7 @@
   lib,
   pyopenssl,
   pytest-homeassistant-custom-component,
+  pytest-xdist,
   pytestCheckHook,
   smartthings-local,
 }:
@@ -12,13 +13,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "mbillow";
   domain = "localthings";
-  version = "0.41.0";
+  version = "0.42.0";
 
   src = fetchFromGitHub {
     owner = "mbillow";
     repo = "localthings";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PME2iirhA/15EA6quaFzuQxA9cCJKmRxjnu9H5xUfnc=";
+    hash = "sha256-gE9euTEMf8Xmik2+OP/SkHviVEcuou9WWGVcdggdaOY=";
   };
 
   patches = [
@@ -34,6 +35,7 @@ buildHomeAssistantComponent (finalAttrs: {
 
   nativeCheckInputs = [
     pytest-homeassistant-custom-component
+    pytest-xdist
     pytestCheckHook
   ];
 
