@@ -135,6 +135,13 @@ buildNpmPackage (finalAttrs: {
   versionCheckProgramArg = "--version";
   doInstallCheck = canExecute;
 
+  passthru.tests = lib.optionalAttrs (withNativePty && canExecute) {
+    smoke = callPackage ./smoke-test.nix {
+      inherit (finalAttrs) nodejs;
+      rea = finalAttrs.finalPackage;
+    };
+  };
+
   passthru.updateScript = nix-update-script {
     extraArgs = [
       "--version-regex"
