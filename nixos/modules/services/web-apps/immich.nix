@@ -196,6 +196,10 @@ in
       description = "The group immich should run as.";
     };
 
+    futo-backups = {
+      enable = mkEnableOption "Include FUTO Backups-required packages";
+    };
+
     settings = mkOption {
       default = null;
       description = ''
@@ -463,7 +467,18 @@ in
         # gzip and pg_dumpall are used by the backup service
         pkgs.gzip
         cfg.database.package
-      ];
+      ]
+      ++ (
+        if cfg.futo-backups.enable then
+          [
+            pkgs.futo-restic
+            pkgs.futo-restic-proxy
+          ]
+        else
+          [
+            pkgs.restic
+          ]
+      );
 
       preStart = mkIf (cfg.settings != null) secretsReplacement.script;
 
