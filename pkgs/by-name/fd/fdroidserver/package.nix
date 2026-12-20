@@ -46,6 +46,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace fdroidserver/common.py \
       --replace-fail "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
+    substituteInPlace fdroidserver/build.py \
+        --replace-fail "'git', 'rev-parse', 'HEAD'" \
+                      "'echo', '${finalAttrs.src.rev or finalAttrs.version}'"
   '';
 
   preConfigure = ''
@@ -55,6 +58,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   postInstall = ''
     installShellCompletion --cmd fdroid \
       --bash completion/bash-completion
+  '';
+
+  postFixup = ''
+    cp $src/fdroid $out/${pythonPackages.python.sitePackages}/
   '';
 
   nativeBuildInputs = [ installShellFiles ];
