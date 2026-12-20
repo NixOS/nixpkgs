@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "growattserver";
-  version = "2.3.2";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "indykoning";
     repo = "PyPi_GrowattServer";
     tag = finalAttrs.version;
-    hash = "sha256-JComdlkI2C7DMhl55dcqx2qnDAHMmbP1QkNZ9/Ut1RI=";
+    hash = "sha256-tvZqboZXPc5c7JmvtYerZNprSAmNMbcPB1k1fm0Et+s=";
   };
 
   build-system = [ setuptools ];

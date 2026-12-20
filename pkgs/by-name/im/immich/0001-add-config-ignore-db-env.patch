@@ -1,0 +1,111 @@
+diff --git a/server/src/dtos/env.dto.ts b/server/src/dtos/env.dto.ts
+index d5275c14c..f7c12c3a6 100644
+--- a/server/src/dtos/env.dto.ts
++++ b/server/src/dtos/env.dto.ts
+@@ -43,6 +43,7 @@ export const EnvSchema = z
+     IMMICH_BUILD_IMAGE: z.string().optional(),
+     IMMICH_BUILD_IMAGE_URL: z.string().optional(),
+     IMMICH_CONFIG_FILE: z.string().optional(),
++    IMMICH_CONFIG_IGNORE_DB: stringBool.optional(),
+     IMMICH_CONFIG_LOGGING_LEVEL: LogLevelSchema.optional(),
+     IMMICH_HELMET_FILE: z.string().optional(),
+     IMMICH_ENV: ImmichEnvironmentSchema.optional(),
+diff --git a/server/src/repositories/config.repository.ts b/server/src/repositories/config.repository.ts
+index fe451eaab..e6f28898b 100644
+--- a/server/src/repositories/config.repository.ts
++++ b/server/src/repositories/config.repository.ts
+@@ -30,6 +30,7 @@ export interface EnvData {
+   port: number;
+   environment: ImmichEnvironment;
+   configFile?: string;
++  configIgnoreDb: boolean;
+   configOverrides: Record<string, string>;
+   deprecatedConfigVariables: { name: string; replacement: string }[];
+   logLevel?: LogLevel;
+@@ -287,6 +288,7 @@ const getEnv = (): EnvData => {
+     port: dto.IMMICH_PORT || 2283,
+     environment,
+     configFile: dto.IMMICH_CONFIG_FILE,
++    configIgnoreDb: dto.IMMICH_CONFIG_IGNORE_DB ?? false,
+     configOverrides,
+     deprecatedConfigVariables,
+     logLevel: dto.IMMICH_CONFIG_LOGGING_LEVEL,
+diff --git a/server/src/services/system-config.service.ts b/server/src/services/system-config.service.ts
+index 89c3f8a42..8174e2fb3 100644
+--- a/server/src/services/system-config.service.ts
++++ b/server/src/services/system-config.service.ts
+@@ -47,13 +47,14 @@ export class SystemConfigService extends BaseService {
+   }
+ 
+   async getAdminConfigFields(): Promise<AdminConfigFieldDto[]> {
++    const { configIgnoreDb } = this.configRepository.getEnv();
+     const { config, fields } = await this.getResolvedConfig({ withCache: false });
+     return configFields.map(({ key }) => ({
+       key,
+       envName: getConfigEnvName(key),
+       value: get(config, key),
+       sources: fields[key].sources,
+-      isEditable: !isLocked(fields[key]),
++      isEditable: !configIgnoreDb && !isLocked(fields[key]),
+     }));
+   }
+ 
+@@ -94,6 +95,13 @@ export class SystemConfigService extends BaseService {
+   }
+ 
+   async updateAdminConfig(dto: AdminConfigDto): Promise<AdminConfigDto> {
++    const { configIgnoreDb } = this.configRepository.getEnv();
++    if (configIgnoreDb) {
++      throw new BadRequestException(
++        `Cannot update properties because database config is ignored`,
++      );
++    }
++
+     const { config: oldConfig, fields } = await this.getResolvedConfig({ withCache: false });
+ 
+     const lockedChanges = configFields
+diff --git a/server/src/utils/config.ts b/server/src/utils/config.ts
+index 81595d9a5..b20e04447 100644
+--- a/server/src/utils/config.ts
++++ b/server/src/utils/config.ts
+@@ -60,12 +60,13 @@ export const isLocked = ({ sources }: ConfigField) =>
+   ![ConfigSource.Default, ConfigSource.Database].includes(sources.at(-1)!.source);
+ 
+ export const updateConfig = async (repos: RepoDeps, newConfig: SystemConfig): Promise<SystemConfig> => {
+-  const { metadataRepo } = repos;
++  const { configRepo, metadataRepo } = repos;
++  const { configIgnoreDb } = configRepo.getEnv();
+   const { fields } = await getResolvedConfig(repos, { withCache: false });
+   // get the difference between the new config and the default config
+   const partialConfig: DeepPartial<SystemConfig> = {};
+   for (const { key: property } of configFields) {
+-    if (isLocked(fields[property])) {
++    if (configIgnoreDb || isLocked(fields[property])) {
+       const database = fields[property].sources.find(({ source }) => source === ConfigSource.Database);
+       if (database) {
+         set(partialConfig, property, database.value);
+@@ -104,17 +105,19 @@ const loadFromFile = async ({ metadataRepo, logger }: RepoDeps, filepath: string
+ 
+ const buildConfig = async (repos: RepoDeps) => {
+   const { configRepo, metadataRepo, logger } = repos;
+-  const { configFile, configOverrides } = configRepo.getEnv();
++  const { configFile, configIgnoreDb, configOverrides } = configRepo.getEnv();
+ 
+   const rawConfig = cloneDeep(defaults);
+   const fields = Object.fromEntries(
+     configFields.map(({ key }) => [key, { sources: [{ source: ConfigSource.Default, value: get(defaults, key) }] }]),
+   );
+ 
+-  const databaseConfig = await metadataRepo.get(SystemMetadataKey.SystemConfig);
+-  const databaseErrors = mergeLayer(repos, rawConfig, fields, databaseConfig, ConfigSource.Database);
+-  if (databaseErrors.length > 0) {
+-    logger.warn(['Ignoring invalid database config:', ...databaseErrors].join('\n'));
++  if (!configIgnoreDb) {
++    const databaseConfig = await metadataRepo.get(SystemMetadataKey.SystemConfig);
++    const databaseErrors = mergeLayer(repos, rawConfig, fields, databaseConfig, ConfigSource.Database);
++    if (databaseErrors.length > 0) {
++      logger.warn(['Ignoring invalid database config:', ...databaseErrors].join('\n'));
++    }
+   }
+ 
+   if (configFile) {

@@ -186,12 +186,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
               grim # screenshots
               pciutils # system info
               pulseaudio # volume controls (pactl)
+              umu-launcher # Proton games
               vulkan-tools # system info
               xdg-utils # opening links, irori:// and nxm:// handlers
               zenity # winetricks
-            ]
-            ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
-              umu-launcher # Proton games
             ]
           )
         }
@@ -221,8 +219,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
     longDescription = ''
-      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
-      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
+      On Linux, use the `irori` package, which runs Irori inside the Steam runtime.
+      On aarch64-linux, Irori downloads arm64 Proton builds with FEX
       built in, so Windows games need no extra setup. x86 programs need an x86 emulator
       registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
       for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.

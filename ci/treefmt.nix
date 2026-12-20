@@ -10,20 +10,20 @@
   ];
 
   settings = {
-    # Based on numtide/treefmt-nix defaults
+    # Modified from numtide/treefmt-nix defaults
     excludes = [
-      "*.lock"
-      "*.patch"
-      "*.diff"
-      "package-lock.json"
-      "pnpm-lock.yaml"
-      "go.mod"
-      "go.sum"
+      "*/*.diff"
+      "*/*.lock"
+      "*/*.patch"
+      "*/.gitignore"
+      "*/COPYING"
+      "*/LICENSE"
+      "*/go.mod"
+      "*/go.sum"
+      "*/package-lock.json"
+      "*/pnpm-lock.yaml"
       ".gitattributes"
-      ".gitignore"
       ".gitmodules"
-      "COPYING"
-      "LICENSE"
     ];
 
     # Be a bit more verbose by default, so we can see progress happening

@@ -18,23 +18,24 @@ let
 
   lok = buildGoModule (finalAttrs: {
     pname = "lok";
-    version = "0.0.9";
+    version = "0.0.16";
 
     src = fetchFromGitHub {
       owner = "gotenberg";
       repo = "lok";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
+      hash = "sha256-gz5/i5KdvJolwwOauobHCKtNLRaQrZ+mfe7LRsfMGcc=";
     };
 
     patches = [ ./lok-script-xlb-writable.patch ];
 
     postPatch = ''
+      substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
       substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
         --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
     '';
 
-    vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
+    vendorHash = "sha256-ZMcvoAnp/8D/YEgeDfH04IG8CcMfWG5RPHICSw5BlQg=";
 
     buildInputs = [ libreoffice-unwrapped ];
 
@@ -50,7 +51,7 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gotenberg";
-  version = "9.11.1";
+  version = "9.16.0";
 
   outputs = [
     "out"
@@ -61,14 +62,14 @@ buildGoModule (finalAttrs: {
     owner = "gotenberg";
     repo = "gotenberg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
+    hash = "sha256-XKDezWpT3vi1YQ0OMZXPLJWD03PGO/2Ci80M88Pz5qg=";
   };
 
-  vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
+  vendorHash = "sha256-i2iK3UWV3WeMgqODFDT9cbbmb7zD5hVFr9/LLBO83ok=";
 
   postPatch = ''
-    # github.com/gotenberg/litho explicitly requires Go 1.27.3
-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
+    # github.com/gotenberg/litho explicitly requires Go 1.27.4
+    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
 
     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
 
