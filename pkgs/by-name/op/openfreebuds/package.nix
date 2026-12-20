@@ -1,9 +1,9 @@
 {
-  fetchFromGitHub,
   lib,
+  stdenv,
+  fetchFromGitHub,
   nix-update-script,
   python3Packages,
-  qt6,
   qt6Packages,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     qt6Packages.qttools
   ];
 
-  buildInputs = [ qt6.qtbase ];
+  buildInputs = [ qt6Packages.qtbase ];
 
   nativeCheckInputs = with python3Packages; [
     pytest-asyncio
@@ -43,17 +43,25 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "openfreebuds/test/test_event_bus.py"
   ];
 
-  dependencies = with python3Packages; [
-    aiocmd
-    aiohttp
-    dbus-next
-    pillow
-    psutil
-    pynput
-    pyqt6
-    pyyaml
-    qasync
-  ];
+  dependencies =
+    with python3Packages;
+    (
+      [
+        aiocmd
+        aiohttp
+        dbus-next
+        pillow
+        psutil
+        pynput
+        pyqt6
+        pyyaml
+        qasync
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        pyobjc-framework-CoreBluetooth
+        pyobjc-framework-ApplicationServices
+      ]
+    );
 
   preBuild = ''
     find openfreebuds_qt/designer -name "*.ui" | while read ui_file; do
@@ -77,10 +85,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   meta = {
     changelog = "https://github.com/melianmiko/OpenFreebuds/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-    description = "Open source app for HUAWEI FreeBuds (Linux + Windows)";
+    description = "Open source app for HUAWEI FreeBuds";
     homepage = "https://github.com/melianmiko/OpenFreebuds";
     license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.znaniye ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })
