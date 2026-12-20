@@ -9,8 +9,8 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mirth";
-  version = "0-unstable-2026-12-10";
-  gitRev = "89e64003358173b96496e0b0d34f8a31654bc7c0";
+  version = "0-unstable-2026-12-20";
+  gitRev = "e5f6f97b33bf8e6642c00d454571259f90eb9beb";
   __structuredAttrs = true;
 
   src = fetchzip {
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
       "https://github.com/mirth-lang/mirth/archive/${finalAttrs.gitRev}.zip"
       "https://git.sr.ht/~typeswitch/mirth/archive/${finalAttrs.gitRev}.tar.gz"
     ];
-    hash = "sha256-lN7lMUIIymz3g96dbv64ihgSjyD80hJdJRtIYQzNtNs=";
+    hash = "sha256-nq+tDtNZrD7j5hI2WsBwzIvpzbVwa82c9y+xA1zXpl4=";
   };
 
   postPatch = ''
