@@ -172,4 +172,5 @@ self: super: {
   # Too strict lower bound on base
   primitive-addr = doJailbreak super.primitive-addr;
   base64 = doJailbreak super.base64;
+  base16 = doJailbreak super.base16;
 }
