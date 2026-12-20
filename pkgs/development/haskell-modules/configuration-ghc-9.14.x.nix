@@ -272,6 +272,10 @@ with haskellLib;
   # https://github.com/obsidiansystems/dependent-sum-template/pull/15
   dependent-sum-template = doJailbreak super.dependent-sum-template;
 
+  # 2026-12-20: allow base 4.22
+  # https://github.com/obsidiansystems/dependent-sum-template/pull/15
+  dependent-sum-aeson-orphans = doJailbreak super.dependent-sum-aeson-orphans;
+
   #
   # Test suite issues
   #
