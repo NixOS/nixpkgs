@@ -30,7 +30,7 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "compressed-tensors";
-  version = "0.20.1";
+  version = "0.21.0";
   pyproject = true;
 
   # Release on PyPI is missing the `utils` directory, which `setup.py` wants to import
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
     owner = "vllm-project";
     repo = "compressed-tensors";
     tag = finalAttrs.version;
-    hash = "sha256-4ZpqAqXk6nn4IkGeXnzWheP2MBJxVqRBtjVbRSqpl9g=";
+    hash = "sha256-A6KjRjvfy2S5VtESajJ7KRFayIa79z4qovOZI5lZp5o=";
   };
 
   postPatch = ''

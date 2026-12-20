@@ -4,7 +4,6 @@
   stdenvNoCC,
   obs-studio,
   symlinkJoin,
-  makeWrapper,
   makeBinaryWrapper,
 }:
 
@@ -14,7 +13,7 @@
 
 let
   # Some plugins needs extra environment, see obs-gstreamer for an example.
-  pluginArguments = lib.lists.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
+  pluginArguments = lib.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
 in
 if stdenv.hostPlatform.isDarwin then
   # OBS.app, which starts OBS with the plugins' bundles
@@ -22,7 +21,8 @@ if stdenv.hostPlatform.isDarwin then
   # from the bundle it runs from, which has copies of obs-studio's
   # executables and links to the rest of its bundle.
   stdenvNoCC.mkDerivation {
-    name = "wrapped-${obs-studio.name}";
+    pname = "wrapped-${obs-studio.pname}";
+    inherit (obs-studio) version;
 
     nativeBuildInputs = [ makeBinaryWrapper ];
 
@@ -53,7 +53,7 @@ if stdenv.hostPlatform.isDarwin then
         $original/Contents/Info.plist > $app/Contents/Info.plist
       makeBinaryWrapper $app/Contents/MacOS/OBS "$app/Contents/MacOS/OBS Studio" \
         ${lib.concatStringsSep " " (
-          [ "--set OBS_PLUGINS_PATH $out/lib/obs-plugins" ] ++ lib.lists.unique pluginArguments
+          [ "--set OBS_PLUGINS_PATH $out/lib/obs-plugins" ] ++ lib.unique pluginArguments
         )}
       ln -s "../Applications/OBS.app/Contents/MacOS/OBS Studio" $out/bin/obs
 
@@ -67,9 +67,10 @@ if stdenv.hostPlatform.isDarwin then
   }
 else
   symlinkJoin {
-    name = "wrapped-${obs-studio.name}";
+    pname = "wrapped-${obs-studio.pname}";
+    inherit (obs-studio) version;
 
-    nativeBuildInputs = [ makeWrapper ];
+    nativeBuildInputs = [ makeBinaryWrapper ];
     paths = [ obs-studio ] ++ plugins;
 
     postBuild =
@@ -88,7 +89,7 @@ else
           ''--set OBS_LEGACY_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
           ''--set OBS_LEGACY_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
         ]
-        ++ lib.lists.unique pluginArguments;
+        ++ lib.unique pluginArguments;
       in
       # Plugins in the new layout install lib/obs-modules/plugins/<plugin>.so
       # and share/obs/obs-modules/plugins/<plugin>, but OBS_PLUGINS_PATH
@@ -108,10 +109,13 @@ else
 
         ${lib.concatStringsSep " " wrapCommandLine}
 
-        # Remove unused obs-plugins dir to not cause confusion
+        # The plugins' data is found through the variables above, not here
         rm -rf $out/share/obs/obs-plugins
-        # Leave some breadcrumbs
-        echo 'Plugins are at ${pluginsJoined}/share/obs/obs-plugins' > $out/share/obs/obs-plugins-README
+        cat > $out/share/obs/obs-plugins-README <<EOF
+        Plugins in the legacy layout are at ${pluginsJoined}/lib/obs-plugins,
+        with their data at ${pluginsJoined}/share/obs/obs-plugins.
+        Plugins in the new layout are at $out/lib/obs-studio-plugins.
+        EOF
       '';
 
     inherit (obs-studio) meta;
