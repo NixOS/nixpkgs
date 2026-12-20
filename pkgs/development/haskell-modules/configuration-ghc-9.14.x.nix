@@ -288,6 +288,10 @@ with haskellLib;
   # https://github.com/protolude/protolude/pull/153
   protolude = doJailbreak super.protolude;
 
+  # 2026-12-20: allow base 4.22
+  # https://github.com/typeclasses/monads-tf/pull/3
+  monads-tf = doJailbreak super.monads-tf;
+
   #
   # Test suite issues
   #
