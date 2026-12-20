@@ -86,10 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postFixup = ''
-    # Add $lib/lib to gamemoded & gamemode-simulate-game's rpath since
+    # Add $lib/lib to the rpath of everything below since
     # they use dlopen to load libgamemode. Can't use makeWrapper since
     # it would break the security wrapper in the NixOS module.
-    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game"; do
+    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game" "$lib/lib/libgamemodeauto.so"; do
       patchelf --set-rpath "$lib/lib:$(patchelf --print-rpath "$bin")" "$bin"
     done
 
