@@ -10,7 +10,7 @@ buildNpmPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  npmDepsHash = "sha256-9zwQjaXwuzYVzTaBbIyjs/N074byZlRNntxJC0mpziw=";
+  npmDepsHash = "sha256-SZi3ctWUZYV3y6DorwZl9c7irNBZtn5Jm/aJTsNWsEw=";
 
   doCheck = true;
 
