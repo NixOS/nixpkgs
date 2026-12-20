@@ -6,6 +6,7 @@
   fetchFromGitHub,
   nix-update-script,
   nodejs,
+  procps,
   versionCheckHook,
 }:
 
@@ -53,6 +54,14 @@ buildNpmPackage (finalAttrs: {
     ]
     ++ lib.optional hostPlatform.isLinux "--libc=${hostPlatform.libc}"
   );
+
+  preBuild = lib.optionalString hostPlatform.isLinux ''
+    # Setup registers Node and the REA script directly. Resolve ps for both entry points.
+    substituteInPlace src/process/systemPs.ts \
+      --replace-fail '  "/run/current-system/sw/bin/ps",' \
+      '  "/run/current-system/sw/bin/ps",
+        "${lib.getExe' procps "ps"}",'
+  '';
 
   npmBuildScript = "compile";
 
