@@ -7,6 +7,7 @@
   lib,
   libadwaita,
   libseccomp,
+  libsecret,
   libzip,
   meson,
   ninja,
@@ -19,9 +20,18 @@
   wrapGAppsHook4,
 }:
 
+let
+  glottie = fetchFromGitHub {
+    owner = "trufae";
+    repo = "glottie";
+    rev = "64c6f9ee2001b0a7b2fdd83fb061c7357b3dc268";
+    hash = "sha256-7OcAhGZoa8/By7KfCbAb7SGpXpH7I0BMlhsrgMwsWI0=";
+    meta.license = lib.licenses.mit;
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "parla";
-  version = "0.12.0";
+  version = "0.13.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -29,8 +39,15 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "trufae";
     repo = "parla";
     tag = finalAttrs.version;
-    hash = "sha256-n4T+roz+vNfY0yP/xBQkmq2M9xJQsYvkFdzkGUoh0Tg=";
+    hash = "sha256-nixN71YYgH7IYnIu0afTOd7anBv9QOLoEnytj8PM5p0=";
   };
+
+  postPatch = ''
+    grep -qF '${glottie.rev}' subprojects/glottie.wrap \
+      || (echo "error: glottie revision does not match glottie.wrap" && exit 1)
+
+    ln -s ${glottie} subprojects/glottie
+  '';
 
   nativeBuildInputs = [
     meson
@@ -50,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
     json-glib
     libadwaita
     libseccomp
+    libsecret
     libzip
     webkitgtk_6_0
   ]

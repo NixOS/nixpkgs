@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "led-ble";
-  version = "1.1.12";
+  version = "1.1.13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "led-ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NPxDcdrcscvqfsJAqq4ZJEWedsWsPKBYEsiUambU7rA=";
+    hash = "sha256-K42ApEssxCTO5vSzw5iiykwLEUNfNNAc1VEGVYwOwFY=";
   };
 
   build-system = [ poetry-core ];

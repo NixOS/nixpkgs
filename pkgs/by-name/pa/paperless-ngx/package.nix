@@ -95,6 +95,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "imap-tools"
     "ocrmypdf"
     "python-dateutil"
+    "rapidfuzz"
   ];
 
   dependencies =

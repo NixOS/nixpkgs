@@ -92,7 +92,10 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
-  pythonRelaxDeps = [ "installer" ];
+  pythonRelaxDeps = [
+    "installer"
+    "rapidfuzz"
+  ];
 
   dependencies = [
     beautifulsoup4

@@ -35,6 +35,10 @@ buildPythonPackage rec {
     hatchling
   ];
 
+  pythonRelaxDeps = [
+    "rapidfuzz"
+  ];
+
   dependencies = [
     ahocorasick-rs
     babel

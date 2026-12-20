@@ -5,6 +5,7 @@
 }:
 let
   # Must match the `v8` crate version in harness/core/Cargo.lock
+  # (both in this package and in mistral-vibe, which reuses it)
   version = "150.3.0";
 
   fetch =

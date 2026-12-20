@@ -48,6 +48,7 @@
   boto3,
   cloudpickle,
   cwsandbox,
+  fastapi,
   flask,
   google-cloud-artifact-registry,
   google-cloud-compute,
@@ -85,15 +86,16 @@
   torch,
   torchvision,
   tqdm,
+  uvicorn,
 }:
 
 let
-  version = "0.31.3";
+  version = "0.32.0";
   src = fetchFromGitHub {
     owner = "wandb";
     repo = "wandb";
     tag = "v${version}";
-    hash = "sha256-sLdcCfFlMK0zwjPSpZZCeXAw13QRopnkPbVYArnX3cY=";
+    hash = "sha256-zmRjI8row+0VblcRhaa543HMRNyYyheVRk4yJH+BnfI=";
   };
 
   wandb-symon = rustPlatform.buildRustPackage {
@@ -183,6 +185,13 @@ let
           --replace-fail \
             "${libRustParquet}" \
             "${lib.getLib parquet-rust-wrapper}/lib/${libRustParquet}"
+      ''
+      # Relax the patch-level Go requirement to match nixpkgs.
+      + ''
+        substituteInPlace go.mod \
+          --replace-fail \
+            "go 1.27.5" \
+            "go 1.27.4"
       '';
 
     vendorHash = null;
@@ -287,6 +296,7 @@ buildPythonPackage (finalAttrs: {
     boto3
     cloudpickle
     cwsandbox
+    fastapi
     flask
     gitMinimal
     google-cloud-artifact-registry
@@ -325,6 +335,7 @@ buildPythonPackage (finalAttrs: {
     torch
     torchvision
     tqdm
+    uvicorn
     versionCheckHook
     writableTmpDirAsHomeHook
   ];
@@ -407,9 +418,11 @@ buildPythonPackage (finalAttrs: {
     # AssertionError: assert is_available('http://localhost:9400/metrics')
     "test_dcgm"
 
-    # Error in the moviepy package:
-    # TypeError: must be real number, not NoneType
+    # MoviePy 2.2.1: TypeError: must be real number, not NoneType
     "test_video_numpy_mp4"
+
+    # MoviePy 2.2.1 rejects samples at t == clip.duration (upstream pins 1.x)
+    "test_video_webm_with_shorter_audio"
 
     # AssertionError: assert not _IS_INTERNAL_PROCESS
     "test_disabled_can_pickle"
