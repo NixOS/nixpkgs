@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-resource-path";
-  version = "1.5.0";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yukihiko-shinoda";
     repo = "pytest-resource-path";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y/mB5Gmkt3Rt8rRBOFZrWIREnpEiSxf/MChqymXDNws=";
+    hash = "sha256-iFtAGhpq8AZXM3bC2ftg78F7r7B2k1FRj626/VaeP48=";
   };
 
   build-system = [ setuptools ];
