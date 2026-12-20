@@ -38,7 +38,7 @@
 }:
 
 let
-  version = "3.16.0";
+  version = "3.17.0";
 
   pname = "prometheus";
 
@@ -46,7 +46,7 @@ let
     owner = "prometheus";
     repo = "prometheus";
     tag = "v${version}";
-    hash = "sha256-vkFloS1cfC3EtqT0Ta0C5SeOqcNxRyYDKtjLPU3YPT8=";
+    hash = "sha256-6KyUny1k7G5vadkgODoaPEQAymTx6L6ajCTNI0rxhDo=";
   };
 
   assets = stdenv.mkDerivation (finalAssetsAttrs: {
@@ -65,7 +65,7 @@ let
       inherit (finalAssetsAttrs) pname version src;
       pnpm = pnpm_11;
       fetcherVersion = 4;
-      hash = "sha256-39gQDCdBq4QtEEBpZvF4h9AyQduS4lq0tgKLYe+pNUc=";
+      hash = "sha256-j6yZAYdsK76am/kwjNle+erlCREWc/K78b0i7RC+N1Y=";
     };
 
     nativeBuildInputs = [
@@ -113,7 +113,7 @@ buildGoModule (finalAttrs: {
     src
     ;
 
-  vendorHash = "sha256-IX7dR1SS/gPTHZ3WJQraMt35SONizf1ZRb8FIk401Ok=";
+  vendorHash = "sha256-YSsjTr/wTtbACROdhjSXXgXI8Z1KykUfu3A/9Zfeh0c=";
 
   proxyVendor = true;
 
