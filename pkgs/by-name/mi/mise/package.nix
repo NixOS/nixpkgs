@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.11.6";
+  version = "2026.12.14";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3F3KGCq2HeNRJVGPG9juojmhrPObZM6l0r6lIa54hXg=";
+    hash = "sha256-zBmhRDnpW9X7lkArPlDBb3zQTD6j+UNNiajjQoatVpU=";
   };
 
-  cargoHash = "sha256-nN/TdmKrNtQIyVhRzKlYPBEh8yGB1+CZli2fjlO/OTo=";
+  cargoHash = "sha256-cDW2pkkfT/jGCIxgpEv+yxN3Jw5uNi+rZuAkxKRW1Ts=";
 
   # https://github.com/jdx/mise/issues/16409
   buildNoDefaultFeatures = stdenv.hostPlatform.isDarwin;
@@ -98,6 +98,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'Command::new("/usr/bin/codesign")' 'Command::new("${lib.getExe' darwin.sigtool "codesign"}")' \
       --replace-fail 'let signed = codesign.arg(&app).output()?;' \
         'fs::create_dir_all(contents.join("_CodeSignature"))?; fs::write(contents.join("_CodeSignature/CodeResources"), b"")?; let signed = codesign.arg(&output).output()?;'
+  '';
+
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace ./crates/mise-util/src/cmd.rs \
+      --replace-fail '"/bin/ps"' '"${darwin.ps}/bin/ps"'
   '';
 
   nativeCheckInputs = [
@@ -212,6 +217,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # chmods setuid, which the sandbox refuses
     "--skip"
     "system_install::tests::archive_boundary"
+    # https://github.com/NixOS/nixpkgs/pull/597104
+    # The sandbox's user namespace does not preserve ownership of parent directories.
+    "--skip"
+    "plugins::system_plugins::tests::"
+    "--skip"
+    "config::config_file::typed_consent::tests::ownership_checks_each_link_on_the_way"
+    "--skip"
+    "config::config_file::typed_consent::tests::ownership_checks_the_directories_a_link_leads_through"
+    # Requires nested Landlock sandboxes.
+    "--skip"
+    "sandbox::landlock::tests::test_network_only_sandbox_keeps_reparenting_an_outer_sandbox_allows"
   ];
 
   # every test process resets the same fixed $HOME/cwd
@@ -221,9 +237,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # much of the suite moved into the mise-util workspace crate
     "--package=mise"
     "--package=mise-util"
-  ]
-  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "--all-features"
-  ++ [ "--no-fail-fast" ];
+    # reaches_a_server_that_requires_tls_1_3 also needs the native-tls feature.
+    "--package=mise-tls"
+    "--all-features"
+    "--no-fail-fast"
+  ];
 
   # HTTP tests use mock servers that bind to localhost. Without this, darwin builds fail.
   __darwinAllowLocalNetworking = true;
@@ -266,7 +284,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
             for shl in bash fish zsh; do
               echo "testing $shl"
-              usage complete-word --shell $shl --file <(mise usage)
+              usage complete-word --shell $shl --file <(mise usage) -- mise ""
             done
 
             touch $out
