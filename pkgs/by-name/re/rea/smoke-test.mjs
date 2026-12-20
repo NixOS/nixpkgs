@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { accessSync, constants, realpathSync, writeFileSync } from "node:fs";
+import { accessSync, constants, realpathSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -64,6 +64,14 @@ if (process.platform === "darwin") {
 
 for (const name of ["rea", "rea-agents"])
   assert.equal(run(join(output, "bin", name), ["--version"]).trim(), version);
+
+for (const completion of [
+  "share/bash-completion/completions/rea.bash",
+  "share/fish/vendor_completions.d/rea.fish",
+  "share/zsh/site-functions/_rea",
+]) {
+  assert.ok(statSync(join(output, completion)).size > 0, completion);
+}
 
 const { Client } = requireFromRea("@modelcontextprotocol/client");
 const { StdioClientTransport } = requireFromRea("@modelcontextprotocol/client/stdio");

@@ -5,6 +5,7 @@
   callPackage,
   fetchFromGitHub,
   installAgentSkills,
+  installShellFiles,
   nix-update-script,
   nodejs,
   procps,
@@ -71,7 +72,7 @@ buildNpmPackage (finalAttrs: {
     node scripts/generate-skill-metadata.mjs --check
   '';
 
-  nativeBuildInputs = [ installAgentSkills ];
+  nativeBuildInputs = [ installAgentSkills ] ++ lib.optional canExecute installShellFiles;
 
   # Install only the generated release skill.
   dontInstallAgentSkills = true;
@@ -129,7 +130,13 @@ buildNpmPackage (finalAttrs: {
       install -m755 ${helpers}/bin/rea-process-token-reader "$packageRoot/bridge/process/"
       install -m755 ${helpers}/bin/rea-native-ui "$packageRoot/bridge/native/"
     ''
-  );
+  )
+  + lib.optionalString canExecute ''
+    "$out/bin/rea" completions bash > rea.bash
+    "$out/bin/rea" completions fish > rea.fish
+    "$out/bin/rea" completions zsh > rea.zsh
+    installShellCompletion rea.{bash,fish,zsh}
+  '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
