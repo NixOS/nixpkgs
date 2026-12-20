@@ -724,6 +724,17 @@ let
         );
       };
 
+      maintained-next = pkgs.releaseTools.aggregate {
+        name = "maintained-haskell-packages-next";
+        meta = {
+          description = "Aggregate jobset of all haskell packages with a maintainer for the next GHC version";
+          teams = [ lib.teams.haskell ];
+        };
+        constituents = accumulateDerivations (
+          map (name: jobs.haskellPackages."${name}") (maintainedPkgNames pkgs.haskell.packages.ghc914)
+        );
+      };
+
       muslGHCs = pkgs.releaseTools.aggregate {
         name = "haskell-pkgsMusl-ghcs";
         meta = {
