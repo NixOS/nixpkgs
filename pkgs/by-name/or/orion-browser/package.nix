@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "orion-browser";
-  version = "151";
+  version = "156";
 
   src = fetchurl {
     url = "https://cdn.kagi.com/updates/26_0/${finalAttrs.version}.zip";
-    hash = "sha256-d6Va5mwN+ulAaFbo4dIKENzQammRdfkFnqOV2zmPgQA=";
+    hash = "sha256-/jMh9N93D187oSPn3n3w0BY6tq5DtkOanvhah8ZDiOc=";
   };
 
   strictDeps = true;
