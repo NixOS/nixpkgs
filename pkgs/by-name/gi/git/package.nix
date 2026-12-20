@@ -20,7 +20,7 @@
   texinfo,
   xmlto,
   docbook2x,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   tcl,
@@ -174,7 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
     texinfo
     xmlto
     docbook2x
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     libxslt
   ]

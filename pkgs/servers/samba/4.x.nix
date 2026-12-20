@@ -10,7 +10,7 @@
   flex,
   perl,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   fixDarwinDylibNames,
   docbook_xml_dtd_45,
   readline,
@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     perl.pkgs.JSON
     libxslt
     libtasn1 # Needed also natively for `asn1Parser` program
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     cmocka
     rpcsvc-proto

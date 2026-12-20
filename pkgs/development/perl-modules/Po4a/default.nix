@@ -2,8 +2,8 @@
   stdenv,
   lib,
   fetchurl,
-  docbook_xsl,
-  docbook_xsl_ns,
+  docbook-xsl-nons,
+  docbook-xsl-ns,
   gettext,
   libxml2,
   libxslt,
@@ -60,8 +60,8 @@ buildPerlPackage rec {
       gettext
       libxml2
       libxslt
-      docbook_xsl
-      docbook_xsl_ns
+      docbook-xsl-nons
+      docbook-xsl-ns
       ModuleBuild
       docbook_xml_dtd_45
       docbook_sgml_dtd_41

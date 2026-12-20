@@ -11,7 +11,7 @@
   libxslt,
   docbook_xml_dtd_412,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   xmlto,
   # runtime deps
   resholve,
@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     docbook_xml_dtd_412
     docbook_xml_dtd_43
-    docbook_xsl
+    docbook-xsl-nons
     xmlto
   ];
 

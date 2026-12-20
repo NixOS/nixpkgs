@@ -9,7 +9,7 @@
   libxml2,
   libxslt,
   curl,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
   configureFlags = [
-    "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--with-docbook-xsl-stylesheets=${docbook-xsl-nons}/xml/xsl/docbook"
     "--enable-openssl-backend"
   ];
 
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt
     curl
-    docbook_xsl
+    docbook-xsl-nons
   ];
 
   meta = {
