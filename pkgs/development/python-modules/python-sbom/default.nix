@@ -31,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-sbom";
-  version = "0.6.0";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-sbom";
     tag = finalAttrs.version;
-    hash = "sha256-w/ICGLbhNnLTKeImwalPAZmBa6AtX0ZR13aExOjNFWI=";
+    hash = "sha256-O9d9cxExp9Y7TT1cdKZR/z0il+R3JddPXeQZjAwREZA=";
   };
 
   postPatch = ''
