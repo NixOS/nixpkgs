@@ -2757,12 +2757,12 @@ with haskellLib;
         ])
         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
         (overrideSrc rec {
-          version = "16.4";
+          version = "16.8";
           src = pkgs.fetchFromGitHub {
             owner = "PostgREST";
             repo = "postgrest";
             rev = "v${version}";
-            hash = "sha256-5hAVzFbbkgMiEjq/3/vwBjfFW2560RugNgAR6sns9dE=";
+            hash = "sha256-3KOEm95tknnYnZMzCOFJf9wnKtwlsPC9vS1RVxSajaE=";
           };
         })
       ];
