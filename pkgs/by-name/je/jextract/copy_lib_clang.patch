@@ -1,13 +1,13 @@
 diff --git a/build.gradle b/build.gradle
-index 9ce544a..9445e97 100644
+index 03c70e4..4914275 100644
 --- a/build.gradle
 +++ b/build.gradle
-@@ -76,7 +76,7 @@ task copyLibClang(type: Sync) {
-     // make sure we only pick up the "real" shared library file from LLVM installation
+@@ -77,7 +77,7 @@ task copyLibClang(type: Sync) {
      // (e.g. exclude symlinks on Linux)
-     def clang_path_include = (Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)) ?
--            "libclang.so.${clang_version}" : "*clang*"
-+            "libclang.so*" : "*clang*"
- 
+     def isAix = Os.isName("AIX") || Os.isName("aix")
+     def isUnixNotMac  = Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)
+-    def clang_path_include = isAix  ? "libclang.a" : isUnixNotMac ? "libclang.so.${clang_version}" : "*clang*"
++    def clang_path_include = isAix  ? "libclang.a" : isUnixNotMac ? "libclang.so.*.*.*" : "*clang*"
      from("${libclang_dir}") {
          include(clang_path_include)
+         include("libLLVM.*")
