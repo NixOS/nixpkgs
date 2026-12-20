@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Generate Boot Images for Xilinx Zynq, ZU+, Versal, and Spartan UltraScale+ SoCs";
     longDescription = ''
-      Bootgen for Xilinx Zynq, ZU+, Versal, and Spartan Ultrascale+ SoCs,
+      Bootgen for Xilinx Zynq, ZU+, Versal, and Spartan UltraScale+ SoCs,
       without code related to generating obfuscated key and without code
       to support FPGA encryption and authentication. These features are
       only available as part of Bootgen shipped with Vivado tools.
