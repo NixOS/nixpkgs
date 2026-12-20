@@ -7,16 +7,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "json-server";
-  version = "1.0.0-beta.3";
+  version = "2.0.0-rc.3";
 
   src = fetchFromGitHub {
     owner = "typicode";
     repo = "json-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NDSmlW5SiA81Tf6kfkaaKUh05aGZEBajqkLZoxBv0Wc=";
+    hash = "sha256-+rD9WPxq4aNGAgOhy8yxvRi2fvqVoLX730+vN4sSgd0=";
   };
 
-  npmDepsHash = "sha256-HZmCxMKgxJ+ZiRDXh/iVmytNMbPoYzSuI0F8YmkcfZI=";
+  npmDepsHash = "sha256-jckA217llyi+G51h3uNlx1/eHF3zoNRizTL3iuU3jOY=";
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
 
