@@ -26,13 +26,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     papirus-folders
   ];
 
-  propagatedBuildInputs = [
-    kdePackages.breeze-icons
+  buildInputs = [
+    kdePackages.breeze-icons.out
     hicolor-icon-theme
   ];
-
-  # breeze-icons propagates qtbase
-  dontWrapQtApps = true;
 
   dontDropIconThemeCache = true;
 
