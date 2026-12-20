@@ -9,14 +9,14 @@
 
 python3.pkgs.buildPythonApplication rec {
   pname = "lenovo-legion-app";
-  version = "0.1.4-unstable-2026-10-24";
+  version = "0.1.11-unstable-2026-12-19";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "johnfanv2";
     repo = "LenovoLegionLinux";
-    rev = "468d63e62e6fdb37286a9ff9fd139bb236029d7a";
-    hash = "sha256-/BUYyWMlJAf2fuuDchyv4Y+Pf/s7XgBsVC64x9MN6SI=";
+    rev = "eaf8aaeaa6df2375145cd215ca4985e287892c52";
+    hash = "sha256-XsnvTD3vdt5PYzAl9J6qeZDyX2oubpq4LqmBbsN9BgM=";
   };
 
   sourceRoot = "${src.name}/python/legion_linux";
