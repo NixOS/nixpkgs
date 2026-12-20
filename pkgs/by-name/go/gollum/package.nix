@@ -2,7 +2,7 @@
   lib,
   bundlerApp,
   bundlerUpdateScript,
-  ruby,
+  ruby_3_4,
   makeWrapper,
   nixosTests,
 }:
@@ -11,7 +11,7 @@ bundlerApp {
   pname = "gollum";
   exes = [ "gollum" ];
 
-  inherit ruby;
+  ruby = ruby_3_4;
   gemdir = ./.;
 
   nativeBuildInputs = [ makeWrapper ];
