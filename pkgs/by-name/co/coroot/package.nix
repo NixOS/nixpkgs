@@ -46,6 +46,8 @@ buildGoModule (finalAttrs: {
   # required for tests
   __darwinAllowLocalNetworking = true;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Open-source APM & Observability tool";
     homepage = "https://coroot.com";
