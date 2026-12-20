@@ -644,6 +644,7 @@ let
           '';
           teams = [ lib.teams.haskell ];
         };
+        # Keep this list in-sync with mergeable-next below
         constituents = accumulateDerivations [
           # haskell specific tests
           jobs.tests.haskell
@@ -674,6 +675,44 @@ let
           jobs.haskellPackages.hsyslog
         ];
       };
+
+      mergeable-next = pkgs.releaseTools.aggregate {
+        name = "haskell-updates-mergeable-next";
+        meta = {
+          description = "Preview of the mergeable jobset with the next GHC version";
+          teams = [ lib.teams.haskell ];
+        };
+        constituents = accumulateDerivations [
+          # haskell specific tests
+          jobs.tests.haskell
+          # important top-level packages
+          jobs.haskell.packages.ghc914.cabal-install
+          jobs.haskell.packages.ghc914.cabal2nix
+          jobs.haskell.packages.ghc914.cachix
+          jobs.haskell.packages.ghc914.darcs
+          jobs.haskell.packages.ghc914.haskell-language-server
+          jobs.haskell.packages.ghc914.hledger
+          jobs.haskell.packages.ghc914.hledger-ui
+          jobs.haskell.packages.ghc914.hpack
+          jobs.haskell.packages.ghc914.niv
+          jobs.haskell.packages.ghc914.pandoc
+          jobs.haskell.packages.ghc914.stack
+          jobs.haskell.packages.ghc914.stylish-haskell
+          jobs.haskell.packages.ghc914.ShellCheck
+          # important haskell (library) packages
+          jobs.haskell.packages.ghc914.cabal-plan
+          jobs.haskell.packages.ghc914.distribution-nixpkgs
+          jobs.haskell.packages.ghc914.hackage-db
+          jobs.haskell.packages.ghc914.xmonad
+          jobs.haskell.packages.ghc914.xmonad-contrib
+          # haskell packages maintained by @peti
+          # imported from the old hydra jobset
+          jobs.haskell.packages.ghc914.hopenssl
+          jobs.haskell.packages.ghc914.hsemail
+          jobs.haskell.packages.ghc914.hsyslog
+        ];
+      };
+
       maintained = pkgs.releaseTools.aggregate {
         name = "maintained-haskell-packages";
         meta = {
