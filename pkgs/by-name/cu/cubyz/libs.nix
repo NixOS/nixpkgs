@@ -7,7 +7,7 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "12";
+  version = "0.4.1";
   pname = "cubyz-libs";
   src = fetchFromGitHub {
     owner = "pixelguys";
