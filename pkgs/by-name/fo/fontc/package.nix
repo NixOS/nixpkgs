@@ -31,7 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Wherein we pursue oxidizing fontmake";
     homepage = "https://github.com/googlefonts/fontc";
     changelog = "https://github.com/googlefonts/fontc/releases/tag/fontc-v${finalAttrs.version}";
-    license = lib.licenses.asl20;
+    license = lib.licenses.OR [
+      lib.licenses.mit
+      lib.licenses.asl20
+    ];
     maintainers = with lib.maintainers; [ shiphan ];
     mainProgram = "fontc";
   };
