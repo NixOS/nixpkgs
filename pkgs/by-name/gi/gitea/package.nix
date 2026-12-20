@@ -22,7 +22,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "gitea";
-  version = "28.4.0";
+  version = "28.5.0";
 
   outputs = [
     "out"
@@ -33,12 +33,12 @@ buildGo127Module (finalAttrs: {
     owner = "go-gitea";
     repo = "gitea";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YR9IrLGPRuxiuoIoBwd9MsX+S3r/pqw/D4H5qtRsrmg=";
+    hash = "sha256-T8In4CjC3Uzk2dwJgJCfJBYktE952B819SDdG0zpEyM=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-DHRcBNzoR3w9T0e20qiX6VD7STH30ql0pRBUbyNeKTU=";
+  vendorHash = "sha256-Yv2EbDBN1F3jtR4MW6J1bHqHrjgPFFWLZXvUoY/EXbo=";
 
   postPatch = ''
     substituteInPlace modules/setting/server.go \

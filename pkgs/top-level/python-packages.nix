@@ -2953,6 +2953,8 @@ self: super: with self; {
 
   cantools = callPackage ../development/python-modules/cantools { };
 
+  canvasapi = callPackage ../development/python-modules/canvasapi { };
+
   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
 
   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
@@ -10879,6 +10881,10 @@ self: super: with self; {
 
   mbstrdecoder = callPackage ../development/python-modules/mbstrdecoder { };
 
+  mcap = callPackage ../development/python-modules/mcap { };
+
+  mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
+
   mccabe = callPackage ../development/python-modules/mccabe { };
 
   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
@@ -17622,6 +17628,8 @@ self: super: with self; {
   python-sat = callPackage ../development/python-modules/python-sat { };
 
   python-sbom = callPackage ../development/python-modules/python-sbom { inherit (pkgs) cmake; };
+
+  python-sbom-backend = callPackage ../development/python-modules/python-sbom-backend { };
 
   python-secp256k1-cardano = callPackage ../development/python-modules/python-secp256k1-cardano { };
 

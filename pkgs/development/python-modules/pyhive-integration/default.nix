@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyhive-integration";
-  version = "1.0.10";
+  version = "1.0.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Pyhass";
     repo = "Pyhive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WGEwmvoUWo3T0A5QBkmomAMMfAEkGOtMZ2938GeOw1Y=";
+    hash = "sha256-qzYpensZontOTliDW6RCuy6MMmkBGJkZhhWr1nUAIR4=";
   };
 
   pythonRemoveDeps = [ "pre-commit" ];

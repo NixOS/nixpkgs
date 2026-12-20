@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "librelp";
-  version = "1.15.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "rsyslog";
     repo = "librelp";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-O/7rzB5tnVH9ujk2q7FD2+ovAaiJ7OJ+WeuHGV7UJI8=";
+    sha256 = "sha256-Tlts+6Q9qMe1c1Xc1ezONPOkgUnLaZi6W48MqNqJzX8=";
   };
 
   nativeBuildInputs = [

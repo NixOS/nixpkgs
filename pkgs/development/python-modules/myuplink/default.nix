@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "myuplink";
-  version = "0.8.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pajzo";
     repo = "myuplink";
     tag = finalAttrs.version;
-    hash = "sha256-/9gKaNvb8U15hGo1sar13dnJOgxQ2/Zd+uMcQnG2uC8=";
+    hash = "sha256-xt7PxYA07PK3Gk5ylVilesZUI5j5pue36ttA8qD43fY=";
   };
 
   postPatch = ''

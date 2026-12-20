@@ -41,7 +41,7 @@ let
 in
 backendStdenv.mkDerivation (finalAttrs: {
   pname = "basalt-llm";
-  version = "0.8.0";
+  version = "0.9.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -50,17 +50,8 @@ backendStdenv.mkDerivation (finalAttrs: {
     owner = "jesdga95";
     repo = "basalt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3gClVGppM6rMLjKafJuoxM9eh6tGiPnTrbMK2LQ/ulU=";
+    hash = "sha256-pVc6uPl8KPRC6PIdchGhMiiU0kIm5lKJccZl5Tof8s4=";
   };
-
-  postPatch =
-    # `basalt serve` refuses to start unless the Python packages match uv.lock exactly: only check their presence
-    ''
-      substituteInPlace serve/doctor.py \
-        --replace-fail \
-          'return {d["name"]: versions.get(d["name"], "") for d' \
-          'return {d["name"]: "" for d'
-    '';
 
   nativeBuildInputs = [
     autoAddDriverRunpath
@@ -99,7 +90,7 @@ backendStdenv.mkDerivation (finalAttrs: {
     mkdir -p $root/bin $root/tools/migrations $root/data $root/.venv/bin
 
     pushd ..
-    install -Dm755 bin/basalt bin/basalt-bench bin/basalt-vision -t $root/bin
+    install -Dm755 bin/basalt bin/basalt-bench bin/basalt-device bin/basalt-vision -t $root/bin
     cp -r serve $root/
     rm -rf $root/serve/tests
     install -Dm644 tools/tokenizer.py tools/model_file.py -t $root/tools
@@ -112,7 +103,7 @@ backendStdenv.mkDerivation (finalAttrs: {
     ln -s ${lib.getExe pythonEnv} $root/.venv/bin/python
 
     mkdir -p $out/bin
-    for prog in basalt basalt-bench basalt-vision; do
+    for prog in basalt basalt-bench basalt-device basalt-vision; do
       ln -s $root/bin/$prog $out/bin/$prog
     done
 

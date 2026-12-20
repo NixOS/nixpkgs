@@ -51,8 +51,8 @@ in
       "sha256-r8UbUjYlVhzmuPG7YutN2dpcvo+dUbYBlCrTf5RBEOA=";
 
   mypy-boto3-acm =
-    buildMypyBoto3Package "acm" "1.45.0"
-      "sha256-LM5SP+s3rYHKm/cJyAHroE2qsy4astDBToWtHsVtr4Y=";
+    buildMypyBoto3Package "acm" "1.45.2"
+      "sha256-G4liSssh5g1P/NEUtOlnHpH09MNRdIL5zTcWMYC+gPE=";
 
   mypy-boto3-acm-pca =
     buildMypyBoto3Package "acm-pca" "1.45.0"
@@ -127,8 +127,8 @@ in
       "sha256-Ent6tHxktiStvix7PUA3ZH1quI06k5tY0T9wpZQZx2c=";
 
   mypy-boto3-appstream =
-    buildMypyBoto3Package "appstream" "1.45.0"
-      "sha256-hhSaDP88cP9fxhehfgLHv5nZI2yeb1iw6RUKK0+VDsg=";
+    buildMypyBoto3Package "appstream" "1.45.1"
+      "sha256-ShcJCOA1hN1/qXgOooDNDYScy/JWM5AtUQmzFwKw6N8=";
 
   mypy-boto3-appsync =
     buildMypyBoto3Package "appsync" "1.45.0"
@@ -207,8 +207,8 @@ in
       "sha256-2wuSDHuyww5BPGiZC1UGeOwkQpGyzeATRsznqOmvb0o=";
 
   mypy-boto3-cleanrooms =
-    buildMypyBoto3Package "cleanrooms" "1.45.0"
-      "sha256-bhJLopnNXyrv38gpnPj0TIEGaSBrxihNcN0zgRyDKg8=";
+    buildMypyBoto3Package "cleanrooms" "1.45.2"
+      "sha256-W7gAjY3AvMRTSIqHu7BINiJRiF7O1FUMeIQD9rRWd5g=";
 
   mypy-boto3-cloud9 =
     buildMypyBoto3Package "cloud9" "1.45.0"
@@ -227,8 +227,8 @@ in
       "sha256-b+UG5/DicKxEW60MSg4NP7N1zYRVCf8+IsNYGbhKQcc=";
 
   mypy-boto3-cloudfront =
-    buildMypyBoto3Package "cloudfront" "1.45.0"
-      "sha256-DqzCYXjZVFwC41/wmNqHPLD32VzKfOLuOAdBhHO9NkU=";
+    buildMypyBoto3Package "cloudfront" "1.45.3"
+      "sha256-td1TTp4ZDRFlhkSTdMHgMSvs0zrh87owrglpf/gDGRg=";
 
   mypy-boto3-cloudhsm =
     buildMypyBoto3Package "cloudhsm" "1.45.0"
@@ -263,8 +263,8 @@ in
       "sha256-mJQf2RBBpWqBkIaX7C2krK+lxuS1Z+MSvgVPBk3+HHw=";
 
   mypy-boto3-codebuild =
-    buildMypyBoto3Package "codebuild" "1.45.0"
-      "sha256-7XntXDMOUcfegBLYsWnE0k6EcKiP5MUh9n1961hBPpA=";
+    buildMypyBoto3Package "codebuild" "1.45.2"
+      "sha256-ciCIDBn9t7a729E1BPjjXvLK/yZA97uDcmgYCeeNr3s=";
 
   mypy-boto3-codecatalyst =
     buildMypyBoto3Package "codecatalyst" "1.45.0"
@@ -275,8 +275,8 @@ in
       "sha256-A22TWHd7d9aD1KWVxF8MwQ1rkdZzsLmXQlS+t0EmTFc=";
 
   mypy-boto3-codedeploy =
-    buildMypyBoto3Package "codedeploy" "1.45.0"
-      "sha256-sNHz03wnFSZUCpaLzwoP/uL123rEWNPizJnm4Iy3Fwk=";
+    buildMypyBoto3Package "codedeploy" "1.45.3"
+      "sha256-Q1oqPsjezFkkAxgq68djSF4DYUhK7lMY8WvZ5t6B4po=";
 
   mypy-boto3-codeguru-reviewer =
     buildMypyBoto3Package "codeguru-reviewer" "1.45.0"
@@ -335,8 +335,8 @@ in
       "sha256-eKsDX1i1XT+zLZwOAgFFTGUdiaKCRDHnvb4IlSRCs78=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.45.0"
-      "sha256-ONcI51hFBNgWomjuEG0goJV/sJJmc9oPqTBklRCODu0=";
+    buildMypyBoto3Package "connect" "1.45.1"
+      "sha256-fV6Jrqb5q6dGGhy8tem3+04Q76imATkdQFgLnDMK0Us=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.45.0"
@@ -347,8 +347,8 @@ in
       "sha256-LZahg9N2A8WxqwAITxGeKaHAKazSMvtAVm7LM0Qi2Ng=";
 
   mypy-boto3-connectcases =
-    buildMypyBoto3Package "connectcases" "1.45.0"
-      "sha256-4QgTjAYpAHdDV58W1Sp0Om4Glbz94cs7SWavGiQMUjM=";
+    buildMypyBoto3Package "connectcases" "1.45.3"
+      "sha256-7vuefUECqQkEMs+WpPQKMw8eFdwOxQmPZStrNBAwb6A=";
 
   mypy-boto3-connectparticipant =
     buildMypyBoto3Package "connectparticipant" "1.45.0"
@@ -443,8 +443,8 @@ in
       "sha256-HnNGmldE2iyY4EwLRGC+hi/ObDAK3j5JOfWM43yMhdE=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.45.0"
-      "sha256-CZ8bgiUSZTYrWpjmFyCMDbxy+RCIS/1KQNXFvOqKYME=";
+    buildMypyBoto3Package "ec2" "1.45.2"
+      "sha256-5yYdo8m1F1G5m5NL2lxQC2YemqM9XiYM3gHNeSRAFrQ=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.45.0"
@@ -459,8 +459,8 @@ in
       "sha256-X5/ZH0z3WYqw1BWIp9+Uuvx98+yaIOTvMhf4ZDH68/s=";
 
   mypy-boto3-ecs =
-    buildMypyBoto3Package "ecs" "1.45.0"
-      "sha256-tzMaCyi3ImWLYYw404ogUd/Dw0TFmS9u3XSED/7LAh4=";
+    buildMypyBoto3Package "ecs" "1.45.2"
+      "sha256-i5o3tHJMdFt0upiShryUp9Ii+cy1qBqvlvYlW1VsYDs=";
 
   mypy-boto3-efs =
     buildMypyBoto3Package "efs" "1.45.0"
@@ -559,8 +559,8 @@ in
       "sha256-/wJF7u8KwwgBt48LHqGZdl/JdTqS0ZMRruRrnrpx+Ww=";
 
   mypy-boto3-gamelift =
-    buildMypyBoto3Package "gamelift" "1.45.0"
-      "sha256-Y60dGd6TWXjW+Ce4gDtqgI7lL1prVMp6ZxzcC6xZBX0=";
+    buildMypyBoto3Package "gamelift" "1.45.3"
+      "sha256-ANRbSNQBpmfSLtItH0+epmBOEYfr6XPFGCOTBl+ojUU=";
 
   mypy-boto3-glacier =
     buildMypyBoto3Package "glacier" "1.45.0"
@@ -571,8 +571,8 @@ in
       "sha256-fpmmMEqkkkKEYAimBqPo0MoW9LeMQVMl1ZCFyNy3iOg=";
 
   mypy-boto3-glue =
-    buildMypyBoto3Package "glue" "1.45.0"
-      "sha256-zYjbMTVaujPHxYO6pmKKCbR0Wc7Nn0UQdMx2rmjQ7Ao=";
+    buildMypyBoto3Package "glue" "1.45.1"
+      "sha256-bnoPWM8G5moG4XrLuUEKVygo7QMWxT8TiWhsdzjnQsc=";
   mypy-boto3-grafana =
     buildMypyBoto3Package "grafana" "1.45.0"
       "sha256-Jh2FF4jJ/ALKfGkHG1pK42g0DFak+4aD4Rk3FMIQsAs=";
@@ -602,8 +602,8 @@ in
       "sha256-OojnrgSbZXz7xl6/IXRgSwrWUHVGQe0y7pUV0IiZnfU=";
 
   mypy-boto3-iam =
-    buildMypyBoto3Package "iam" "1.45.0"
-      "sha256-KZmN35HqpSCG2mFGaLTfkXS6uUuw0op4SDV7drOLQxA=";
+    buildMypyBoto3Package "iam" "1.45.3"
+      "sha256-AG6V7suxV1FCMnMRU8A4rMKBteZSbbZ4NyiMIN41clw=";
 
   mypy-boto3-identitystore =
     buildMypyBoto3Package "identitystore" "1.45.0"
@@ -766,8 +766,8 @@ in
       "sha256-UMA1UL4w9a0ux3wW8W8SubYOhmNY2h+1k8xuIAjask8=";
 
   mypy-boto3-lambda =
-    buildMypyBoto3Package "lambda" "1.45.0"
-      "sha256-qwmPJjs+q0hp9xjIobRJz8MSxezA2WCf9a9Zbp2j9Y4=";
+    buildMypyBoto3Package "lambda" "1.45.2"
+      "sha256-DXM3JkjJd5WiAyoWRRyBGOuHFoInPFIvpv8GkKLy4v8=";
 
   mypy-boto3-lex-models =
     buildMypyBoto3Package "lex-models" "1.45.0"
@@ -806,8 +806,8 @@ in
       "sha256-mW2Ct+IIfiGT0r1PkydMHrrl2JOlG+OITrXq8mXvor4=";
 
   mypy-boto3-logs =
-    buildMypyBoto3Package "logs" "1.45.0"
-      "sha256-3jhQ7G8c7QU7hWBhr0AOe6osusJz8B39PQYVnKHJxDI=";
+    buildMypyBoto3Package "logs" "1.45.3"
+      "sha256-gF4IiZF6apFbg3RQmuIePmunhh1x1isBTrmKu9WKlS8=";
 
   mypy-boto3-lookoutequipment =
     buildMypyBoto3Package "lookoutequipment" "1.45.0"
@@ -842,8 +842,8 @@ in
       "sha256-IFGcJpVfPuBsFz5K1e/S5VD4zh8O87yX558M4S0LLis=";
 
   mypy-boto3-marketplace-catalog =
-    buildMypyBoto3Package "marketplace-catalog" "1.45.0"
-      "sha256-bYoRSf9kYgoA6P4SDuajuDCvolrW7UmfQ1jN5qYmW6k=";
+    buildMypyBoto3Package "marketplace-catalog" "1.45.1"
+      "sha256-brgdA615C9DeJEvREoKDMgnTT630iVU+GLvcl9w4ke4=";
 
   mypy-boto3-marketplace-entitlement =
     buildMypyBoto3Package "marketplace-entitlement" "1.45.0"
@@ -1002,8 +1002,8 @@ in
       "sha256-iSPSn7NNVIFj8lB3PZq3iOcQAj9ty1BC7zoH38OTzbk=";
 
   mypy-boto3-payment-cryptography-data =
-    buildMypyBoto3Package "payment-cryptography-data" "1.45.0"
-      "sha256-Y8nXhAQvQs9T0IBkHIOTMNdGHqLB3M5nl8k0cO3vnNo=";
+    buildMypyBoto3Package "payment-cryptography-data" "1.45.2"
+      "sha256-rzWgBCx7i/TQLdNoAmoaqqrfntHTYzD+uFkKwtuhxvc=";
 
   mypy-boto3-pca-connector-ad =
     buildMypyBoto3Package "pca-connector-ad" "1.45.0"
@@ -1038,8 +1038,8 @@ in
       "sha256-JcLYnJcn1zRRiUJANl+IO9Xx8mFrxdPyVmr8jGPei40=";
 
   mypy-boto3-pinpoint-sms-voice-v2 =
-    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.45.0"
-      "sha256-qT70J/Hx/WfTqrK5mIXralPlswhyBFdPxDyawKhaFsE=";
+    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.45.1"
+      "sha256-Ry7XGwCJyDLQPasYNrCTJNHEQHgRkWQWEAwdts3HeGc=";
 
   mypy-boto3-pipes =
     buildMypyBoto3Package "pipes" "1.45.0"
@@ -1082,8 +1082,8 @@ in
       "sha256-catZm2QjWOJpt8cGmM/9GoigGk7uBrV4xi7bHjB7/TU=";
 
   mypy-boto3-rds =
-    buildMypyBoto3Package "rds" "1.45.0"
-      "sha256-bHXgW6qTmlaQT5Fgwmj0+rmn/7O2T/0DcQYVoh59lyY=";
+    buildMypyBoto3Package "rds" "1.45.1"
+      "sha256-M/3BTRU+xIpC9fMBXgJ9ECbqC4VDfAkvK/v16PVz7DQ=";
 
   mypy-boto3-rds-data =
     buildMypyBoto3Package "rds-data" "1.45.0"
@@ -1130,8 +1130,8 @@ in
       "sha256-uDQrTA8+Fku5es5Wa2Xvs92sEqELq8XooRrEjw5jK9w=";
 
   mypy-boto3-route53 =
-    buildMypyBoto3Package "route53" "1.45.0"
-      "sha256-WajWOhKcEcfLzobYyXxTifCLP7Tfh2daxUal8OKgmZ0=";
+    buildMypyBoto3Package "route53" "1.45.2"
+      "sha256-LoZmWM22TMCNBSNlMKL3P/lfie3Uys0GNeubS5uwtxo=";
 
   mypy-boto3-route53-recovery-cluster =
     buildMypyBoto3Package "route53-recovery-cluster" "1.45.0"
@@ -1170,8 +1170,8 @@ in
       "sha256-NK91kpDqy99fC88oO38PA6o3y/dI1it+JwzEvCnG0xw=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.45.0"
-      "sha256-EgdL0711Embs4Z3JegQWhYwTZfcLyOTZtGz6s+NmYrA=";
+    buildMypyBoto3Package "sagemaker" "1.45.2"
+      "sha256-UB12dY6XuNzSXYnHwevw+K15mvZdI4uBsUXrLWECXn8=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.45.0"
@@ -1218,8 +1218,8 @@ in
       "sha256-WwVyXmqgvhEHNGhevqaDsNlr94B0RjKBWnfTCu8AY/I=";
 
   mypy-boto3-securityhub =
-    buildMypyBoto3Package "securityhub" "1.45.0"
-      "sha256-Rletus8JurYzMMK+DD9fJ8gMyB1QNrfmyF3JCbUDM8U=";
+    buildMypyBoto3Package "securityhub" "1.45.1"
+      "sha256-8BhpMLMpH6hzAMaDY3cYptJjp/h/W1yUXdZZ+86x9P4=";
 
   mypy-boto3-securitylake =
     buildMypyBoto3Package "securitylake" "1.45.0"
@@ -1250,8 +1250,8 @@ in
       "sha256-EHZ6YtNViQQsgMYXxiYV+c0zAs/7c/KwVniveqpmrQ4=";
 
   mypy-boto3-sesv2 =
-    buildMypyBoto3Package "sesv2" "1.45.0"
-      "sha256-kYSTtkWtl/xwfTmmuwsv8UyVfZIQKU0/6n33zUA1dGM=";
+    buildMypyBoto3Package "sesv2" "1.45.2"
+      "sha256-EQd4e/wHuNcQFOSPP9BLvEfJCkAT4RGRBAifaMHl9JM=";
 
   mypy-boto3-shield =
     buildMypyBoto3Package "shield" "1.45.0"
@@ -1302,16 +1302,16 @@ in
       "sha256-DcKyVralDn4q7YiQoqQgt3Y/QGf7daYltPdb7+xPME0=";
 
   mypy-boto3-ssm-sap =
-    buildMypyBoto3Package "ssm-sap" "1.45.0"
-      "sha256-iHaGAMo4OE0X0P4HqFn82XW4bYPWC/xpMm/Vd0GE4js=";
+    buildMypyBoto3Package "ssm-sap" "1.45.1"
+      "sha256-R8XywgJ4IJHdoYAV/u0xVyNI0LNSQ4Mv4Fwx2VudCGg=";
 
   mypy-boto3-sso =
     buildMypyBoto3Package "sso" "1.45.0"
       "sha256-2YmY2DvEQ7TaLw7c3lqpvoNWPEwlSsZF5ULKXmt3nj8=";
 
   mypy-boto3-sso-admin =
-    buildMypyBoto3Package "sso-admin" "1.45.0"
-      "sha256-T1LM0XkMW+YVUHfHcogaAasMXVQb7dZ1l/sfweCovkg=";
+    buildMypyBoto3Package "sso-admin" "1.45.3"
+      "sha256-1sQm+FROSYHZiPpHvSfzocVjXN5+8IS1dsiw/EslAlg=";
 
   mypy-boto3-sso-oidc =
     buildMypyBoto3Package "sso-oidc" "1.45.0"
@@ -1370,66 +1370,66 @@ in
       "sha256-DO+9KrgysQ6ek4gL87UAtGkiNchX73vaPmOmMZgplVI=";
 
   mypy-boto3-translate =
-    buildMypyBoto3Package "translate" "1.44.0"
-      "sha256-rcRzEZEQQohSb2P15jKFxDCIUTt7MASv1PmKwQsN6t0=";
+    buildMypyBoto3Package "translate" "1.45.0"
+      "sha256-u0NGpymw8CagSZ5/UIOnI4NoDPNdsQDRCBn9yBiidws=";
 
   mypy-boto3-verifiedpermissions =
-    buildMypyBoto3Package "verifiedpermissions" "1.44.0"
-      "sha256-yKshXFywurG0ju+fM8KLXilIxM9ATcJUTa/8Pujoc34=";
+    buildMypyBoto3Package "verifiedpermissions" "1.45.0"
+      "sha256-l/QvDQL6pTxjXY/JgovLcAbH4haxCFOEPQJPM9+9Tr4=";
 
   mypy-boto3-voice-id =
-    buildMypyBoto3Package "voice-id" "1.44.0"
-      "sha256-Wru7Xj5yL74i6gcqXwpRbK1nPm1mN5UrH4Fe3yn7QzE=";
+    buildMypyBoto3Package "voice-id" "1.45.0"
+      "sha256-d+eDCSoTCEKnvNS5Mv/aW9p1zmm4oqWleiY8D0bL/ms=";
 
   mypy-boto3-vpc-lattice =
-    buildMypyBoto3Package "vpc-lattice" "1.44.3"
-      "sha256-UxgRjfBNini7DRqdn5lRojy6AqtJ2vLAnzcfd+QmL9c=";
+    buildMypyBoto3Package "vpc-lattice" "1.45.0"
+      "sha256-dEUQ4BKhV5dF0ulA7QobRfBW7eNmr5qqn75ede5cn+Y=";
 
   mypy-boto3-waf =
-    buildMypyBoto3Package "waf" "1.44.0"
-      "sha256-eMDUErg4LYdN+FA6qgqJnVlDdPCY/EDebQmGpzK+Tng=";
+    buildMypyBoto3Package "waf" "1.45.0"
+      "sha256-+iGc3ELNN0PehZR+DrJsgjpnV8lMGz22wEWwXDSap08=";
 
   mypy-boto3-waf-regional =
-    buildMypyBoto3Package "waf-regional" "1.44.0"
-      "sha256-w9vJJlz7d/O/igNLx9lAb0uQBMxJaJt2Qq336nvfrBk=";
+    buildMypyBoto3Package "waf-regional" "1.45.0"
+      "sha256-pJX/W2v1Hoao37mQaqHs0v7NYiuvuGwlAnnKxL9k4SE=";
 
   mypy-boto3-wafv2 =
-    buildMypyBoto3Package "wafv2" "1.44.16"
-      "sha256-0f2S1jWUMJbkdDsw3DfMqsgwP3+jq9LCv5TT5ZBybAo=";
+    buildMypyBoto3Package "wafv2" "1.45.0"
+      "sha256-vsL12pwrG0A1T/tmBf/uySZiadnVY9T04/Yw7NQ7OV8=";
 
   mypy-boto3-wellarchitected =
-    buildMypyBoto3Package "wellarchitected" "1.44.4"
-      "sha256-l5ziwk/1qoT3CLsgbBAcbN514k2vsszCFf7kBQpf8jE=";
+    buildMypyBoto3Package "wellarchitected" "1.45.0"
+      "sha256-V6ETHrnBX6Xzg+h/BFGQ8KM0O1MJlRLcW//yI6R0p7U=";
 
   mypy-boto3-wisdom =
-    buildMypyBoto3Package "wisdom" "1.44.0"
-      "sha256-zMcjT8VrOMKDG2UWOdCKmzJ3sxyII9EsK6JG6eaiNQQ=";
+    buildMypyBoto3Package "wisdom" "1.45.0"
+      "sha256-PbRejhXAIKKhCQz1G/QG08JVfExb43dTQGWxmHPHZGM=";
 
   mypy-boto3-workdocs =
-    buildMypyBoto3Package "workdocs" "1.44.0"
-      "sha256-jj7T8diuSbo3R+HiZL4MGNaeMT4z/Y9rjo8MdaBXW1U=";
+    buildMypyBoto3Package "workdocs" "1.45.0"
+      "sha256-kkwl1CqrtjNt5lPp0VvuUXc2wue+15myvgRsHbqrHBM=";
 
   mypy-boto3-worklink =
     buildMypyBoto3Package "worklink" "1.35.0"
       "sha256-AgK4Xg1dloJmA+h4+mcBQQVTvYKjLCk5tPDbl/ItCVQ=";
 
   mypy-boto3-workmail =
-    buildMypyBoto3Package "workmail" "1.44.0"
-      "sha256-5dqAOl5R1D0d7GN1cMY1uHX22k/mPFIp4gVd4EVFGJw=";
+    buildMypyBoto3Package "workmail" "1.45.0"
+      "sha256-9AzZm5Wb/dPyhG/uThLkVAkQB7utkzx5wC+ZSjQKGH8=";
 
   mypy-boto3-workmailmessageflow =
-    buildMypyBoto3Package "workmailmessageflow" "1.44.0"
-      "sha256-OmwRbATIB6dG3GsZRb3pMrcv2xXbcoxSLqFVXgRLoAc=";
+    buildMypyBoto3Package "workmailmessageflow" "1.45.0"
+      "sha256-AaHFaLhBzjTjCCzohGiuMpGnJgmr8OKAJGX4qT48RB4=";
 
   mypy-boto3-workspaces =
-    buildMypyBoto3Package "workspaces" "1.44.20"
-      "sha256-/ChNQA2OlznNXPY4T7q/g67Q6s9nWTIMbjwcJJA258s=";
+    buildMypyBoto3Package "workspaces" "1.45.0"
+      "sha256-aN8dj0Jzf/bu4jFRsIeHLoi19ElcNG1NkhinwtHjZ/E=";
 
   mypy-boto3-workspaces-web =
-    buildMypyBoto3Package "workspaces-web" "1.44.0"
-      "sha256-I6vZwP2I0qYfbGtl4hs+qL9IK+bJsQokQIL+dtCb284=";
+    buildMypyBoto3Package "workspaces-web" "1.45.0"
+      "sha256-B0SIQqRaTvdMXMr/5Lzuwwl1SCmg+SSpDeEwjREDdFY=";
 
   mypy-boto3-xray =
-    buildMypyBoto3Package "xray" "1.44.0"
-      "sha256-JWMEd/9xNxYIrSWC8RRYlHDBhobKMuhVTDGlqJ7SP7w=";
+    buildMypyBoto3Package "xray" "1.45.0"
+      "sha256-h7bJJ2stUiA7BbN/CA+9UiwSrOIm0/lZhqwFuYJ9IMY=";
 }

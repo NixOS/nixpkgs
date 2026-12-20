@@ -93,6 +93,11 @@
     githubId = 64707304;
     name = "Dmitry Kulikov";
   };
+  _0rgl = {
+    name = "0rgl";
+    github = "0rgl";
+    githubId = 30941756;
+  };
   _0x120581f = {
     email = "nixpkgs@0x120581f.dev";
     name = "0x120581f";
@@ -5834,6 +5839,11 @@
     githubId = 50145141;
     email = "jupiter@m.rdis.dev";
     name = "Scott Little";
+  };
+  coderdayton = {
+    name = "vii";
+    github = "CoderDayton";
+    githubId = 10456570;
   };
   coderofsalvation = {
     github = "coderofsalvation";
@@ -14327,6 +14337,12 @@
     github = "JohnMH";
     githubId = 2576152;
     name = "John M. Harris, Jr.";
+  };
+  JohnMolotov = {
+    name = "John Molotov";
+    email = "johnmolotov@cryptolab.net";
+    github = "JohnMolotov";
+    githubId = 171455312;
   };
   johnpyp = {
     name = "John Paul Penaloza";
@@ -30555,6 +30571,11 @@
     github = "tmarkovski";
     githubId = 1280118;
     name = "Tomislav Markovski";
+  };
+  TMLoew = {
+    github = "TMLoew";
+    githubId = 46111712;
+    name = "Tristan Löw";
   };
   tmountain = {
     email = "tinymountain@gmail.com";
