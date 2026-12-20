@@ -48,6 +48,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-YtoqMGPJ3dwvt5FxVdMn//xHgVmkZwSTqXZW08GgOwQ=";
 
+  nativeCheckInputs = [
+    liquidctl
+    python3Packages.python
+  ];
+
+  postCheck = ''
+    XDG_RUNTIME_DIR=$TMPDIR make test-liqctld LIQCTLD_TESTS_REQUIRED=1
+  '';
+
   postInstall = ''
     install -Dm444 systemd/coolercontrold.service -t $out/lib/systemd/system
     substituteInPlace $out/lib/systemd/system/coolercontrold.service \
