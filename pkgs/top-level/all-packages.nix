@@ -6578,7 +6578,7 @@ with pkgs;
           directory = ../servers/home-assistant/custom-components;
         };
 
-        aliases = import ../servers/home-assistant/custom-components/aliases.nix self;
+        aliases = import ../servers/home-assistant/custom-components/aliases.nix lib self;
       in
       packages // (lib.optionalAttrs config.allowAliases aliases)
     )
