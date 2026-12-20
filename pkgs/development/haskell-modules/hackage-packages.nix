@@ -147146,8 +147146,6 @@ self: {
       ];
       description = "Source plugin for manipulating circuits in Clash using arrow notation";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -148379,8 +148377,6 @@ self: {
       ];
       description = "A class for types with only finitely many inhabitants";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -148653,54 +148649,6 @@ self: {
       base,
       clash-lib,
       containers,
-      data-binary-ieee754,
-      fakedata,
-      ghc,
-      ghc-typelits-knownnat,
-      ghc-typelits-natnormalise,
-      hedgehog,
-      hedgehog-fakedata,
-      mmorph,
-      mtl,
-      pretty-show,
-      primitive,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "clash-lib-hedgehog";
-      version = "1.8.5";
-      sha256 = "01zf26hglas4v1hxg6amsv4ckbp09zl6jfw28v65dpwsjzzwwv5g";
-      libraryHaskellDepends = [
-        base
-        clash-lib
-        containers
-        data-binary-ieee754
-        fakedata
-        ghc
-        ghc-typelits-knownnat
-        ghc-typelits-natnormalise
-        hedgehog
-        hedgehog-fakedata
-        mmorph
-        mtl
-        pretty-show
-        primitive
-        text
-        transformers
-      ];
-      description = "Hedgehog Generators for clash-lib";
-      license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  clash-lib-hedgehog_1_10_4 = callPackage (
-    {
-      mkDerivation,
-      base,
-      clash-lib,
-      containers,
       fakedata,
       ghc,
       ghc-typelits-knownnat,
@@ -148737,7 +148685,6 @@ self: {
       ];
       description = "Hedgehog Generators for clash-lib";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149059,7 +149006,6 @@ self: {
       ];
       description = "a battery-included library for (dataflow) protocols";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149095,7 +149041,6 @@ self: {
       ];
       description = "Internal support package for clash-protocols; use clash-protocols instead";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149392,7 +149337,6 @@ self: {
       ];
       description = "VexRiscv CPU core for use in Clash designs";
       license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149492,9 +149436,7 @@ self: {
       ];
       description = "Automated Clash to Verilator bridge";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "clashilator";
-      broken = true;
     }
   ) { };
 
@@ -239710,7 +239652,6 @@ self: {
       ];
       description = "Library for producing fake data";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -338164,7 +338105,6 @@ self: {
       ];
       description = "Use 'fakedata' with 'hedgehog'";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -396253,8 +396193,6 @@ self: {
       ];
       description = "Lattice iCE40 Primitive IP";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -454144,7 +454082,6 @@ self: {
       ];
       description = "RISC-V Core";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -596855,7 +596792,6 @@ self: {
       ];
       description = "Helper to build generators with Text.StringRandom";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -619349,8 +619285,6 @@ self: {
       ];
       description = "Code shared across the code samples in the book \"Retrocomputing with Clash\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -619396,7 +619330,6 @@ self: {
       ];
       description = "High-level simulators from the book \"Retrocomputing with Clash\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -622704,8 +622637,6 @@ self: {
       ];
       description = "RISC-V";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -701323,7 +701254,6 @@ self: {
       ];
       description = "A library for generating random string from a regular experession";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hstrrand";
       maintainers = [ lib.maintainers.mpscholten ];
     }

@@ -451,10 +451,6 @@ dont-distribute-packages:
  - citeproc-hs-pandoc-filter
  - clac
  - clash
- - clash-lib-hedgehog
- - clash-protocols
- - clash-protocols-base
- - clash-vexriscv
  - classify-frog
  - classy-boolean
  - classy-effects
@@ -931,7 +927,6 @@ dont-distribute-packages:
  - factual-api
  - fadno
  - FailureT
- - fakedata
  - fallingblocks
  - family-tree
  - fast-arithmetic
@@ -1497,7 +1492,6 @@ dont-distribute-packages:
  - heavy-logger-instances
  - hecc
  - hedgehog-checkers-lens
- - hedgehog-fakedata
  - hedgehog-gen-json
  - Hedi
  - hedis-pile
@@ -2146,7 +2140,6 @@ dont-distribute-packages:
  - linnet-aeson
  - linnet-conduit
  - lio-eci11
- - lion
  - liquid-base
  - liquid-bytestring
  - liquid-containers
@@ -2888,7 +2881,6 @@ dont-distribute-packages:
  - quickcheck-poly
  - quickcheck-regex
  - quickcheck-relaxng
- - quickcheck-string-random
  - quicktest
  - quipper
  - quipper-algorithms
@@ -3025,7 +3017,6 @@ dont-distribute-packages:
  - restricted-workers
  - rethinkdb-model
  - rethinkdb-wereHamster
- - retroclash-sim
  - rewrite
  - rewriting
  - rex
@@ -3445,7 +3436,6 @@ dont-distribute-packages:
  - strict-containers-lens
  - strict-containers-serialise
  - strict-data
- - string-random
  - string-typelits
  - stripe-haskell
  - stripe-http-client
