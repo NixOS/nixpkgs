@@ -49,6 +49,8 @@ in
 stdenv.mkDerivation {
   inherit pname version;
   dontWrapQtApps = true;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src =
     sources.${stdenv.hostPlatform.system}
@@ -85,18 +87,18 @@ stdenv.mkDerivation {
   ];
 
   installPhase = ''
-      mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
+    mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
 
-      cp -r ./* $out/lib/helium-bin/
-      rm $out/lib/helium-bin/libqt5_shim.so
-      ln -s $out/lib/helium-bin/helium-wrapper $out/bin/helium
-      substituteInPlace $out/lib/helium-bin/helium-wrapper \
-    --replace-fail 'export CHROME_VERSION_EXTRA="custom"' 'export CHROME_VERSION_EXTRA="NixOS"'
+    cp -r ./* $out/lib/helium-bin/
+    rm -f $out/lib/helium-bin/libqt5_shim.so
+    ln -s $out/lib/helium-bin/helium-wrapper $out/bin/helium
+    substituteInPlace $out/lib/helium-bin/helium-wrapper \
+      --replace-fail 'export CHROME_VERSION_EXTRA="custom"' 'export CHROME_VERSION_EXTRA="NixOS"'
 
-
-      cp helium.desktop $out/share/applications/
-      cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
+    cp helium.desktop $out/share/applications/
+    cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
   '';
+
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
