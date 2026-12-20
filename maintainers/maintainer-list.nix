@@ -31012,6 +31012,11 @@
     github = "tropf";
     githubId = 29873239;
   };
+  trosler-helsing = {
+    github = "trosler-helsing";
+    githubId = 180271692;
+    name = "trosler-helsing";
+  };
   troydm = {
     email = "d.geurkov@gmail.com";
     github = "troydm";
