@@ -13237,6 +13237,13 @@
     githubId = 5283991;
     name = "Jake Waksbaum";
   };
+  jakka = {
+    email = "jakka@jakka.fyi";
+    github = "justjakka";
+    githubId = 12088444;
+    name = "jakka";
+    keys = [ { fingerprint = "D984 697A 7A07 CAAC 6FC5  8C9F 0035 5A27 77EA DE18"; } ];
+  };
   jakubgs = {
     email = "jakub@gsokolowski.pl";
     github = "jakubgs";

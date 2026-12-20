@@ -436,6 +436,7 @@ let
         "aarch64-linux"
         "aarch64-darwin"
       ];
+      maintainers = with lib.maintainers; [ jakka ];
       mainProgram = "gdsdecomp";
     };
 
