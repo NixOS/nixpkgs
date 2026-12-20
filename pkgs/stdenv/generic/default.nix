@@ -105,7 +105,12 @@ let
 
     let
       defaultNativeBuildInputs =
-        extraNativeBuildInputs ++ defaultNativeBuildInputs0 ++ lib.optionals hasCC [ cc ];
+        extraNativeBuildInputs
+        ++ defaultNativeBuildInputs0
+        ++ lib.optionals (hostPlatform.isOpenBSD && hostPlatform.hasSharedLibraries) [
+          ../../build-support/setup-hooks/openbsd-library-links.sh
+        ]
+        ++ lib.optionals hasCC [ cc ];
 
       defaultBuildInputs = extraBuildInputs;
 
