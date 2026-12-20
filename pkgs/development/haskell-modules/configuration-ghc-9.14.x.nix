@@ -264,6 +264,10 @@ with haskellLib;
   # https://github.com/sdiehl/repline/issues/52
   repline = doJailbreak super.repline;
 
+  # 2026-12-20: allow containers 0.8
+  # upstream repo has been inactive for 8 years
+  wizards = doJailbreak super.wizards;
+
   #
   # Test suite issues
   #
