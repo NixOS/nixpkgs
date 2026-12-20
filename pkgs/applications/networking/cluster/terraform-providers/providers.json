@@ -137,13 +137,13 @@
     "vendorHash": "sha256-TLNHhSyMw0rKFtd9EChg7zSGoxe57rh36nAPqu1j8w8="
   },
   "buildkite_buildkite": {
-    "hash": "sha256-6PAiJBg4G7zMzo8oO7rLcok3gMU2vR2IPQL7oU6ugmQ=",
+    "hash": "sha256-ZibHZI67oz6lztD67pFnxZV5PqmSJwTledoCKWsbGl4=",
     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
     "owner": "buildkite",
     "repo": "terraform-provider-buildkite",
-    "rev": "v1.50.0",
+    "rev": "v1.54.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-kUjE13Jdy6djsCCsPKmFuoK4N4R9bYeUSobkGnNu1dw="
+    "vendorHash": "sha256-AxZKzcFINwEvrhR7kUo2K3A2uuXK3/pGNF16sQlAyjI="
   },
   "bunnyway_bunnynet": {
     "hash": "sha256-xc+7sUi7sKcMZyNeXM39eY8zHxivM6+mbOaT8K0VLgk=",
@@ -399,13 +399,13 @@
     "vendorHash": null
   },
   "fastly_fastly": {
-    "hash": "sha256-mAk3GVytWgc0z3gzGgc+KmrMx9BQU/wBSBegntFIMsw=",
+    "hash": "sha256-WiW0T+HdU6Gd6HETJ52PWb/riN8qKy7vai+7Rj/asxE=",
     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
     "owner": "fastly",
     "repo": "terraform-provider-fastly",
-    "rev": "v10.5.0",
+    "rev": "v10.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-KRaB3zaugYjyY8SGEl2J/t7DrwegtAh9x+n1Jd4+k2U="
+    "vendorHash": "sha256-t5wmjYM1Lkg/9rKPhwAWjs8YF9BhAKOHC1uBu76tDwg="
   },
   "flexibleenginecloud_flexibleengine": {
     "hash": "sha256-yEZ9JiUSqFFbfqzOOD59ZBv4yFCeUBBKlp6aiUqDqiM=",
@@ -507,11 +507,11 @@
     "vendorHash": "sha256-iYTTeHpAtr4OIpeyFpJ+n8Wi9RdIXx20ZlGjHduS/7Q="
   },
   "hashicorp_awscc": {
-    "hash": "sha256-pdPz6LvcgJwOudMlOP8eQaEH7SCVYWQ/UTHE8AlVl6Q=",
+    "hash": "sha256-2ifHrxiB28WFCvEadOPV4isNfWi1mtUeO7GWw2kdZaA=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
     "owner": "hashicorp",
     "repo": "terraform-provider-awscc",
-    "rev": "v1.111.0",
+    "rev": "v1.112.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-L9N0Fb5CAFeP5tNPYbhe0ZFbWZrhU1o2b1ePLg9KtE0="
   },
@@ -525,11 +525,11 @@
     "vendorHash": null
   },
   "hashicorp_azurerm": {
-    "hash": "sha256-ztOYnSkUQbp3oXGBY7OZv8MEwz/LGElJzpP1OsC0+yk=",
+    "hash": "sha256-fOfFh0OqmN/h9gZJL1kWRbmupIoPXlVslMPAvfsGU9E=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
     "owner": "hashicorp",
     "repo": "terraform-provider-azurerm",
-    "rev": "v5.15.0",
+    "rev": "v5.16.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
