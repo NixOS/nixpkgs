@@ -309,6 +309,10 @@ with haskellLib;
   # Upstream unmaintained according to https://github.com/typeclasses/chell/issues/5#issuecomment-3152262118
   chell = doJailbreak super.chell;
 
+  # 2026-12-20: allow base 4.22
+  botan-bindings = warnAfterVersion "0.3.0.0" (doJailbreak super.botan-bindings);
+  botan-low = warnAfterVersion "0.2.0.1" (doJailbreak super.botan-low);
+
   #
   # Test suite issues
   #
