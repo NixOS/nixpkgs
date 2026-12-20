@@ -7,6 +7,7 @@
   fetchFromGitHub,
   gitMinimal,
   hatchling,
+  icmplib,
   lib,
   pydantic,
   pytestCheckHook,
@@ -17,12 +18,12 @@
   requests,
 }:
 let
-  version = "3.14.1";
+  version = "3.14.15";
   src = fetchFromGitHub {
     owner = "solentlabs";
     repo = "cable_modem_monitor";
     tag = "v${version}";
-    hash = "sha256-ihMFTOsYAUyYusvHFo7SjLEXdOQHK1yVN08doUov3f4=";
+    hash = "sha256-CfBXDd0iv7FXiZYN+42+S9FBtkhwhOslYYl/18ZCbc0=";
     fetchLFS = true;
   };
 
@@ -37,9 +38,10 @@ let
 
     dependencies = [
       beautifulsoup4
-      defusedxml
-      pydantic
       pyyaml
+      defusedxml
+      icmplib
+      pydantic
       requests
     ];
 
@@ -71,8 +73,9 @@ let
     ];
 
     disabledTestPaths = [
-      # test requires `har_capture`
+      # tests require `har_capture` module
       "tests/test_check_fixture_pii_urls.py"
+      "tests/test_check_fixture_pii_serials.py"
     ];
   };
 in
