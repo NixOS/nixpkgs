@@ -85,7 +85,7 @@ in
           serverFiles = lib.mkOption {
             type = lib.types.str;
             default = "${cfg.settings.dataDir}/server-files";
-            defaultText = "\${cfg.settings.dataDir}/server-files";
+            defaultText = "\${config.services.actual.settings.dataDir}/server-files";
             description = ''
               The server will put an account.sqlite file in this directory, which will contain the (hashed) server password, a list of all the budget files the server knows about, and the active session token (along with anything else the server may want to store in the future).
             '';
@@ -94,7 +94,7 @@ in
           userFiles = lib.mkOption {
             type = lib.types.str;
             default = "${cfg.settings.dataDir}/user-files";
-            defaultText = "\${cfg.settings.dataDir}/user-files";
+            defaultText = "\${config.services.actual.settings.dataDir}/user-files";
             description = ''
               The server will put all the budget files in this directory as binary blobs.
             '';

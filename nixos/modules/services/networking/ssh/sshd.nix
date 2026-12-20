@@ -256,7 +256,7 @@ in
       package = lib.mkOption {
         type = lib.types.package;
         default = config.programs.ssh.package;
-        defaultText = lib.literalExpression "programs.ssh.package";
+        defaultText = lib.literalExpression "config.programs.ssh.package";
         description = "OpenSSH package to use for sshd.";
       };
 
@@ -414,7 +414,7 @@ in
       generateHostKeys = lib.mkOption {
         type = lib.types.bool;
         default = config.services.openssh.enable;
-        defaultText = lib.literalExpression "services.openssh.enable";
+        defaultText = lib.literalExpression "config.services.openssh.enable";
         description = ''
           Whether to generate SSH host keys.
 

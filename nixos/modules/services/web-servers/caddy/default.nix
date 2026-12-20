@@ -189,8 +189,10 @@ in
         else
           null;
       defaultText = literalExpression ''
-        if ((cfg.configFile != configFile) || (baseNameOf cfg.configFile) == "Caddyfile") then "caddyfile" else null
-      '';
+        if ((config.services.caddy.configFile != configFile) || (baseNameOf config.services.caddy.configFile) == "Caddyfile") then
+          "caddyfile"
+        else
+          null'';
       example = literalExpression "nginx";
       type = with types; nullOr str;
       description = ''

@@ -36,7 +36,7 @@ in
     services.unifi.jrePackage = lib.mkOption {
       type = lib.types.package;
       default = cfg.unifiPackage.passthru.jrePackage or jdk25_headless;
-      defaultText = lib.literalExpression "unifiPackage.passthru.jrePackage";
+      defaultText = lib.literalExpression "config.services.unifi.unifiPackage.passthru.jrePackage";
 
       description = ''
         Which Java runtime to use.

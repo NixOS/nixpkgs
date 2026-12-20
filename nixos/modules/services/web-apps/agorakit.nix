@@ -77,7 +77,14 @@ in
         Command example: <code>php artisan agorakit:update-url https://old.example.com https://new.example.com</code>
       '';
       default = "http${lib.optionalString tlsEnabled "s"}://${cfg.hostName}";
-      defaultText = ''http''${lib.optionalString tlsEnabled "s"}://''${cfg.hostName}'';
+      defaultText = ''
+        http''${
+          lib.optionalString (
+            config.services.agorakit.nginx.addSSL ||
+            config.services.agorakit.nginx.forceSSL ||
+            config.services.agorakit.nginx.onlySSL ||
+            config.services.agorakit.nginx.enableACME
+          ) "s"}://''${config.services.agorakit.hostName}'';
       example = "https://example.com";
       type = types.str;
     };

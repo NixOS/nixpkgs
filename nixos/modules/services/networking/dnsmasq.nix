@@ -103,8 +103,8 @@ in
 
               {
                 dhcp-leasefile = "${stateDir}/dnsmasq.leases";
-                conf-file = optional cfg.resolveLocalQueries "/etc/dnsmasq-conf.conf";
-                resolv-file = optional cfg.resolveLocalQueries "/etc/dnsmasq-resolv.conf";
+                conf-file = lib.optional config.services.dnsmasq.resolveLocalQueries "/etc/dnsmasq-conf.conf";
+                resolv-file = lib.optional config.services.dnsmasq.resolveLocalQueries "/etc/dnsmasq-resolv.conf";
               }
         '';
         example = lib.literalExpression ''

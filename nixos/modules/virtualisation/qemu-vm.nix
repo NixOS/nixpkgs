@@ -475,8 +475,8 @@ in
         else
           null;
       defaultText = literalExpression ''
-        if cfg.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}"
-        else if cfg.useBIOSBoot then "/dev/disk/by-label/BOOT"
+        if config.virtualisation.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}"
+        else if config.virtualisation.useBIOSBoot then "/dev/disk/by-label/BOOT"
         else null'';
       example = "/dev/disk/by-label/esp";
       description = ''
@@ -716,7 +716,7 @@ in
     virtualisation.writableStore = mkOption {
       type = types.bool;
       default = cfg.mountHostNixStore;
-      defaultText = literalExpression "cfg.mountHostNixStore";
+      defaultText = literalExpression "config.virtualisation.mountHostNixStore";
       description = ''
         If enabled, the Nix store in the VM is made writable by
         layering an overlay filesystem on top of the host's Nix
@@ -898,7 +898,7 @@ in
     virtualisation.mountHostNixStore = mkOption {
       type = types.bool;
       default = !cfg.useNixStoreImage && !cfg.useBootLoader;
-      defaultText = literalExpression "!cfg.useNixStoreImage && !cfg.useBootLoader";
+      defaultText = literalExpression "!config.virtualisation.useNixStoreImage && !config.virtualisation.useBootLoader";
       description = ''
         Mount the host Nix store via a virtual filesystem.
       '';
@@ -908,7 +908,7 @@ in
       enable = mkOption {
         type = types.bool;
         default = !cfg.useBootLoader;
-        defaultText = "!cfg.useBootLoader";
+        defaultText = literalExpression "!config.virtualisation.useBootLoader";
         description = ''
           If enabled, the virtual machine will boot directly into the kernel instead of through a bootloader.
           Read more about this feature in the [QEMU documentation on Direct Linux Boot](https://qemu-project.gitlab.io/qemu/system/linuxboot.html)
@@ -956,7 +956,7 @@ in
     virtualisation.installBootLoader = mkOption {
       type = types.bool;
       default = cfg.useBootLoader && cfg.useDefaultFilesystems;
-      defaultText = "cfg.useBootLoader && cfg.useDefaultFilesystems";
+      defaultText = literalExpression "config.virtualisation.useBootLoader && config.virtualisation.useDefaultFilesystems";
       description = ''
         Install boot loader to target image.
 
@@ -989,7 +989,7 @@ in
       firmware = mkOption {
         type = types.path;
         default = cfg.efi.OVMF.firmware;
-        defaultText = literalExpression "cfg.efi.OVMF.firmware";
+        defaultText = literalExpression "config.virtualisation.efi.OVMF.firmware";
         description = ''
           Firmware binary for EFI implementation, defaults to OVMF.
         '';
@@ -998,7 +998,7 @@ in
       variables = mkOption {
         type = types.path;
         default = cfg.efi.OVMF.variables;
-        defaultText = literalExpression "cfg.efi.OVMF.variables";
+        defaultText = literalExpression "config.virtualisation.efi.OVMF.variables";
         description = ''
           Platform-specific flash binary for EFI variables, implementation-dependent to the EFI firmware.
           Defaults to OVMF.
@@ -1008,7 +1008,7 @@ in
       keepVariables = mkOption {
         type = types.bool;
         default = cfg.useBootLoader;
-        defaultText = literalExpression "cfg.useBootLoader";
+        defaultText = literalExpression "config.virtualisation.useBootLoader";
         description = "Whether to keep EFI variable values from the generated system image";
       };
     };

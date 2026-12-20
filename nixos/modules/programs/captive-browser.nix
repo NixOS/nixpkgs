@@ -127,8 +127,8 @@ in
         type = types.bool;
         description = ''
           Binds `captive-browser` to the network interface declared in
-          `cfg.interface`. This can be used to avoid collisions
-          with private subnets.
+          `config.programs.captive-browser.interface`. This can be used to avoid
+          collisions with private subnets.
         '';
       };
     };

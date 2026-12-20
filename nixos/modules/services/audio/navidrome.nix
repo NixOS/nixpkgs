@@ -81,9 +81,7 @@ in
         type = package;
         readOnly = true;
         default = cfg.package.withPlugins cfg.withPlugins;
-        defaultText = literalExpression ''
-          cfg.package.withPlugins cfg.withPlugins;
-        '';
+        defaultText = literalExpression "config.services.navidrome.package.withPlugins config.services.navidrome.withPlugins";
         description = "The final navidrome package including all selected plugins.";
       };
 

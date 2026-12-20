@@ -124,11 +124,11 @@ in
             defaultText = lib.literalExpression ''
               if config.services.lldap.database.createLocally
               then
-                if cfg.database.type == "sqlite"
+                if config.services.lldap.database.type == "sqlite"
                 then "sqlite://./users.db?mode=rwc"
-                else if cfg.database.type == "postgresql"
+                else if config.services.lldap.database.type == "postgresql"
                 then "postgresql:///lldap?host=/run/postgresql"
-                else if cfg.database.type == "mariadb"
+                else if config.services.lldap.database.type == "mariadb"
                 then "mysql://lldap@localhost/lldap?socket=/run/mysqld/mysqld.sock"
               else null
             '';

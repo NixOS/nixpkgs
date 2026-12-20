@@ -25,7 +25,7 @@ in
     commonConfigurationFile = lib.mkOption {
       type = lib.types.path;
       default = tomlFormat.generate "common-config.toml" cfg.commonConfiguration;
-      defaultText = lib.literalExpression ''tomlFormat.generate "common-config.toml" cfg.commonConfiguration'';
+      defaultText = lib.literalExpression ''tomlFormat.generate "common-config.toml" config.services.amazon-cloudwatch-agent.commonConfiguration'';
       description = ''
         Amazon CloudWatch Agent common configuration. See
         <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Agent-commandline-fleet.html#CloudWatch-Agent-profile-instance-first>
@@ -63,7 +63,7 @@ in
     configurationFile = lib.mkOption {
       type = lib.types.path;
       default = jsonFormat.generate "amazon-cloudwatch-agent.json" cfg.configuration;
-      defaultText = lib.literalExpression ''jsonFormat.generate "amazon-cloudwatch-agent.json" cfg.configuration'';
+      defaultText = lib.literalExpression ''jsonFormat.generate "amazon-cloudwatch-agent.json" config.services.amazon-cloudwatch-agent.configuration'';
       description = ''
         Amazon CloudWatch Agent configuration file. See
         <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html>

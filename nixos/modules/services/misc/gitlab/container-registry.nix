@@ -168,7 +168,7 @@ in
               defaultText = lib.literalExpression ''
                 "http''${
                   lib.optionalString (config.services.gitlab.https == true) "s"
-                }://''${cfg.host}/jwt/auth"
+                }://''${config.services.gitlab.registry.host}/jwt/auth"
               '';
             };
             service = lib.mkOption {

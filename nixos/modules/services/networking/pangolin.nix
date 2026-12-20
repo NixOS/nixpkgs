@@ -67,7 +67,7 @@ in
           {
             app.dashboard_url = "https://''${config.services.pangolin.dashboardDomain}";
             domains.domain1 = {
-              base_domain = cfg.baseDomain;
+              base_domain = config.services.pangolin.baseDomain;
               prefer_wildcard_cert = false;
             };
             server = {

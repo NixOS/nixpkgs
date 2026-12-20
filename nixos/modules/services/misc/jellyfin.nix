@@ -119,7 +119,7 @@ in
       configDir = mkOption {
         type = path;
         default = "${cfg.dataDir}/config";
-        defaultText = literalExpression ''"''${cfg.dataDir}/config"'';
+        defaultText = literalExpression ''"''${config.services.jellyfin.dataDir}/config"'';
         description = ''
           Directory containing the server configuration files,
           passed with `--configdir` see [configuration-directory](https://jellyfin.org/docs/general/administration/configuration/#configuration-directory)
@@ -138,7 +138,7 @@ in
       logDir = mkOption {
         type = path;
         default = "${cfg.dataDir}/log";
-        defaultText = literalExpression ''"''${cfg.dataDir}/log"'';
+        defaultText = literalExpression ''"''${config.services.jellyfin.dataDir}/log"'';
         description = ''
           Directory where the Jellyfin logs will be stored,
           passed with `--logdir` see [#log-directory](https://jellyfin.org/docs/general/administration/configuration/#log-directory)

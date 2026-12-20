@@ -272,7 +272,7 @@ in
             type = types.str;
             default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
             defaultText = lib.literalExpression ''
-              if cfg.enableNginx then "localhost,127.0.0.1,''${cfg.domain}" else ""
+              if config.services.lasuite-meet.enableNginx then "localhost,127.0.0.1,''${config.services.lasuite-meet.domain}" else ""
             '';
             description = "Comma-separated list of hosts that are able to connect to the server";
           };
@@ -319,8 +319,8 @@ in
             type = types.nullOr types.str;
             default = if cfg.enableNginx && cfg.livekit.enable then "http://${cfg.domain}/livekit" else null;
             defaultText = lib.literalExpression ''
-              if cfg.enableNginx && cfg.livekit.enable then
-                "http://$${cfg.domain}/livekit"
+              if config.services.lasuite-meet.enableNginx && config.services.lasuite-meet.livekit.enable then
+                "http://$${config.services.lasuite-meet.domain}/livekit"
               else
                 null
             '';

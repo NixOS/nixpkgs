@@ -198,7 +198,7 @@ in
         };
         programs = mkOption {
           default = getBin pkgs.openafs;
-          defaultText = literalExpression "getBin pkgs.openafs";
+          defaultText = literalExpression "lib.getBin pkgs.openafs";
           type = types.package;
           description = "OpenAFS programs package. MUST match the kernel module package!";
         };

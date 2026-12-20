@@ -105,7 +105,7 @@ in
             path = mkOption {
               type = types.path;
               default = "${cfg.dataDir}/blobs";
-              defaultText = "\${cfg.dataDir}/blobs";
+              defaultText = "\${config.services.tranquil-pds.dataDir}/blobs";
               description = "Directory for storing blobs";
             };
           };
@@ -113,7 +113,7 @@ in
             data_dir = mkOption {
               type = types.path;
               default = "${cfg.dataDir}/store";
-              defaultText = "\${cfg.dataDir}/store";
+              defaultText = "\${config.services.tranquil-pds.dataDir}/store";
               description = "Directory for tranquil-store files";
             };
           };

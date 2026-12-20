@@ -217,7 +217,7 @@ in
                 listen.udpOffloads = lib.mkOption {
                   type = lib.types.nullOr lib.types.bool;
                   default = defaultOffload cfg.networks.${name};
-                  defaultText = "true if cfg.package is at least 1.12, else null";
+                  defaultText = lib.literalExpression ''if lib.versionAtLeast cfg.networks.''${name}.package.version "1.12.0" then true else null'';
                   description = ''
                     Enables UDP Generic Segmentation Offload (GSO, Linux kernel 4.18+)
                     and Generic Receive Offload (GRO) on the UDP socket(s).
@@ -243,7 +243,7 @@ in
                 tun.useOffloads = lib.mkOption {
                   type = lib.types.nullOr lib.types.bool;
                   default = defaultOffload cfg.networks.${name};
-                  defaultText = "true if cfg.package is at least 1.12, else null";
+                  defaultText = lib.literalExpression ''if lib.versionAtLeast cfg.networks.''${name}.package.version "1.12.0" then true else null'';
                   description = ''
                     Enable segment offloading on the tun device.
                     Supported from Nebula 1.12, where it defaults to true. null means unset.

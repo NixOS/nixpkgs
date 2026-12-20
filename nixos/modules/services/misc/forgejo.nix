@@ -393,7 +393,11 @@ in
                     "/run/forgejo/forgejo.sock"
                   else
                     "0.0.0.0";
-                defaultText = literalExpression ''if lib.hasSuffix "+unix" cfg.settings.server.PROTOCOL then "/run/forgejo/forgejo.sock" else "0.0.0.0"'';
+                defaultText = literalExpression ''
+                  if lib.hasSuffix "+unix" config.services.forgejo.settings.server.PROTOCOL then
+                    "/run/forgejo/forgejo.sock"
+                  else
+                    "0.0.0.0"'';
                 description = "Listen address. Must be a path when using a unix socket.";
               };
 

@@ -42,7 +42,7 @@ let
 
         plugin = mkOption {
           type = types.package;
-          example = lib.literalExpression "vimPlugins.vim-fugitive";
+          example = lib.literalExpression "pkgs.vimPlugins.vim-fugitive";
           description = "vim plugin";
         };
       };

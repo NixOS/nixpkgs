@@ -499,7 +499,7 @@ in
 
                     failure_show_msg = mkOption {
                       default = if isPre24 then null else cfg.showPAMFailure;
-                      defaultText = literalExpression "if isPre24 then null else config.services.dovecot2.showPAMFailure";
+                      defaultText = literalExpression "if (lib.versionOlder config.services.dovecot2.package.version \"2.4\") then null else config.services.dovecot2.showPAMFailure";
                       description = ''
                         Replace the default "Authentication failed" reply with PAM's failure.
 

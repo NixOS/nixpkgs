@@ -31,12 +31,12 @@ in
           hockeypuck = {
             loglevel = "INFO";
             logfile = "/var/log/hockeypuck/hockeypuck.log";
-            indexTemplate = "''${cfg.package.passthru.web}/share/templates/index.html.tmpl";
-            vindexTemplate = "''${cfg.package.passthru.web}/share/templates/index.html.tmpl";
-            statsTemplate = "''${cfg.package.passthru.web}/share/templates/stats.html.tmpl";
-            webroot = "''${cfg.package.passthru.web}/share/webroot";
+            indexTemplate = "''${config.services.hockeypuck.package.passthru.web}/share/templates/index.html.tmpl";
+            vindexTemplate = "''${config.services.hockeypuck.package.passthru.web}/share/templates/index.html.tmpl";
+            statsTemplate = "''${config.services.hockeypuck.package.passthru.web}/share/templates/stats.html.tmpl";
+            webroot = "''${config.services.hockeypuck.package.passthru.web}/share/webroot";
 
-            hkp.bind = ":''${toString cfg.port}";
+            hkp.bind = ":''${toString config.services.hockeypuck.port}";
 
             openpgp.db = {
               driver = "postgres-jsonb";

@@ -250,7 +250,7 @@ in
               else
                 [ ];
             defaultText = lib.literalExpression ''
-              if cfg.enableNginx then [ "localhost" "127.0.0.1" cfg.domain ] else [ ]
+              if config.services.lasuite-drive.enableNginx then [ "localhost" "127.0.0.1" config.services.lasuite-drive.domain ] else [ ]
             '';
             apply = list: concatStringsSep "," list;
             description = "Comma-separated list of hosts that are able to connect to the server";

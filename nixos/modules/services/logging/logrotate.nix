@@ -152,7 +152,7 @@ in
     services.logrotate = {
       enable = lib.mkEnableOption "the logrotate systemd service" // {
         default = lib.foldr (n: a: a || n.enable) false (lib.attrValues cfg.settings);
-        defaultText = lib.literalExpression "cfg.settings != {}";
+        defaultText = lib.literalExpression "lib.foldr (n: a: a || n.enable) false (lib.attrValues config.services.logrotate.settings)";
       };
 
       allowNetworking = lib.mkEnableOption "network access for logrotate";

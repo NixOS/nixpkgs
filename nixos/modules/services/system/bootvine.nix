@@ -162,8 +162,9 @@ in
         Written to {file}`/etc/bootvine.toml`, in the real root and the
         initrd. Colours are indices into the palette of the terminal that
         bootvine draws on. `nix run nixpkgs#bootvine -- defaults --format nix`
-        prints every key with its default. The build fails if `bootvine check` rejects the
-        result (disabled if cfg.package is non-default and cross-compiling).
+        prints every key with its default. The build fails if `bootvine check`
+        rejects the result (disabled if config.services.bootvine.package is
+        non-default and cross-compiling).
       '';
     };
 

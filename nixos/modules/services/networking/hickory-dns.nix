@@ -113,7 +113,15 @@ in
           ) (lib.filterAttrsRecursive (_: v: v != null) cfg.settings)
         );
         defaultText = lib.literalExpression ''
-          let toml = pkgs.formats.toml { }; in toml.generate "hickory-dns.toml" cfg.settings
+          toml.generate "hickory-dns.toml" (
+            lib.mapAttrs (
+              _: v:
+              if builtins.isList v then
+                map (v: if builtins.isAttrs v then lib.filterAttrs (_: v: v != null) v else v) v
+              else
+                v
+            ) (lib.filterAttrsRecursive (_: v: v != null) config.services.hickory-dns.settings)
+          )
         '';
         description = ''
           Path to an existing toml file to configure hickory-dns with.

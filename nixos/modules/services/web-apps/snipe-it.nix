@@ -84,7 +84,7 @@ in
       '';
       default = "http${lib.optionalString tlsEnabled "s"}://${cfg.hostName}";
       defaultText = ''
-        http''${lib.optionalString tlsEnabled "s"}://''${cfg.hostName}
+        http''${lib.optionalString tlsEnabled "s"}://''${config.services.snipe-it.hostName}
       '';
       example = "https://example.com";
       type = types.str;

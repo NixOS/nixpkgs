@@ -376,7 +376,7 @@ let
         hashedPasswordFile = mkOption {
           type = with types; nullOr str;
           default = config.passwordFile;
-          defaultText = literalExpression "null";
+          defaultText = literalExpression "config.users.users.\${name}.passwordFile";
           description = ''
             The full path to a file that contains the hash of the user's
             password. The password file is read on each system activation. The

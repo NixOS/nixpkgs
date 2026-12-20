@@ -240,7 +240,7 @@ in
                 type = types.bool;
                 description = "Whether to enable HTTPS for the web UI";
                 default = cfg.settings.misc.https_cert != null;
-                defaultText = "cfg.settings.misc.https_cert != null";
+                defaultText = literalExpression "config.services.sabnzbd.settings.misc.https_cert != null";
                 example = true;
               };
               cache_limit = mkOption {
@@ -295,13 +295,13 @@ in
                   2, 'on error' -- On error
                 '';
                 default = if cfg.settings.misc.email_server != "" then "on error" else "never";
-                defaultText = ''if cfg.settings.misc.email_server != "" then "on error" else "never"'';
+                defaultText = literalExpression ''if config.services.sabnzbd.settings.misc.email_server != "" then "on error" else "never"'';
               };
               email_full = mkOption {
                 type = types.bool;
                 description = "Whether to send alerts for full disks";
                 default = cfg.settings.misc.email_server != "";
-                defaultText = ''cfg.settings.misc.email_server != ""'';
+                defaultText = literalExpression ''config.services.sabnzbd.settings.misc.email_server != ""'';
               };
               email_rss = mkOption {
                 type = types.bool;

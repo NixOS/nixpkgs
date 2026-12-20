@@ -53,10 +53,10 @@ in
       readOnly = true;
       default =
         if cfg.settings != { } then cfg.package.override { inherit (cfg) settings; } else cfg.package;
-      defaultText = ''
-        if cfg.settings != {}
-        then cfg.package.override {inherit (cfg) settings;}
-        else cfg.package;
+      defaultText = lib.literalExpression ''
+        if config.services.dashy.settings != {}
+        then config.services.dashy.package.override {inherit (config.services.dashy) settings;}
+        else config.services.dashy.package;
       '';
       type = package;
       description = ''
