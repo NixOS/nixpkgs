@@ -142,9 +142,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace node_modules/exiftool-vendored.pl/bin/exiftool \
       --replace-fail "#!/usr/bin/perl" "#!${perl}/bin/perl"
 
-    # * exiftool-vendored checks for /usr/bin/perl existence; when missing (NixOS), it sets ignoreShebang=true which breaks spawn by using shell:true with an env lacking PATH. Since we patched the shebang, force ignoreShebang to false.
+    # * exiftool-vendored checks for /usr/bin/perl existence; when missing (NixOS), it sets ignoreShebang=true which breaks spawn by using shell:true with an env lacking PATH. Point it at nixpkgs perl instead.
     substituteInPlace node_modules/exiftool-vendored/index.js \
-      --replace-fail '!_fs.existsSync("/usr/bin/perl")' 'false'
+      --replace-fail 'var PERL = "/usr/bin/perl";' 'var PERL = "${perl}/bin/perl";'
 
     # * Substitute in nixpkgs version of pnpm as autopatchelf breaks the bundled copy see: https://github.com/NixOS/nixpkgs/issues/544841
     rm ./runtime/pnpm

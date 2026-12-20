@@ -51,19 +51,19 @@ let
 
     llvmMajorVersion = "23";
 
-    version = "7.2.0";
+    version = "7.2.1";
 
     src = fetchFromGitHub {
       owner = "intel";
       repo = "llvm";
       tag = "v${self.version}";
-      hash = "sha256-3xhZL+iu68B/kUQ0I0EdVCaqcLlqYK3P0CrJz8X8d8A=";
+      hash = "sha256-CYjBGZm5HjMU4sAuZIo9EdkgJtcvJ2yH/5WpFYOylB8=";
     };
 
     # The commit date of the release tag above, kept in sync by `updateScript`.
     # If you override src, you'll probably also want to override this,
     # as some packages check for this date to decide what features the compiler supports.
-    commitDate = "20261014";
+    commitDate = "20261215";
 
     vc-intrinsics-src = applyPatches {
       src = fetchFromGitHub {

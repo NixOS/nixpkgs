@@ -1,0 +1,29 @@
+diff --git a/inter/pipeline-module/Chapter 3/Parsing Stages.w b/inter/pipeline-module/Chapter 3/Parsing Stages.w
+index 65dc345..1624df4 100644
+--- a/inter/pipeline-module/Chapter 3/Parsing Stages.w	
++++ b/inter/pipeline-module/Chapter 3/Parsing Stages.w	
+@@ -33,6 +33,7 @@ int ParsingStages::run_load_kit_source(pipeline_step *step) {
+ 	inter_package *main_package = LargeScale::main_package(I);
+ 	@<Create a module to hold the Inter read in from this kit@>;
+ 	simple_tangle_docket docket;
++	inter_bookmark assimilation_point;
+ 	@<Make a suitable simple tangler docket@>;
+ 	SimpleTangler::tangle_web(&docket);
+ 	return TRUE;
+@@ -75,6 +76,7 @@ typedef struct rpi_state {
+ int ParsingStages::run_parse_insertions(pipeline_step *step) {
+ 	inter_tree *I = step->ephemera.tree;
+ 	simple_tangle_docket docket;
++	inter_bookmark assimilation_point;
+ 	@<Make a suitable simple tangler docket@>;
+ 	rpi_state rpis;
+ 	rpis.docket = &docket;
+@@ -114,7 +116,7 @@ in |K/Sections|.
+ 	inter_package *assimilation_package =
+ 		step->pipeline->ephemera.assimilation_modules[step->tree_argument];
+ 	if (assimilation_package == NULL) assimilation_package = LargeScale::main_package(I);
+-	inter_bookmark assimilation_point =
++	assimilation_point =
+ 		InterBookmark::at_end_of_this_package(assimilation_package);
+ 	docket = SimpleTangler::new_docket(
+ 		&(ParsingStages::receive_raw),
