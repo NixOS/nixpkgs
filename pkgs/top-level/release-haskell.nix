@@ -515,6 +515,9 @@ let
         # of core packages, it is not always reasonable to get cabal-install to
         # work with older compilers.
         compilerNames.ghc948
+        compilerNames.ghc967
+        compilerNames.ghc984
+        compilerNames.ghc9103
       ] released;
       Cabal_3_10_3_0 = lib.subtractLists [
         # time < 1.13 conflicts with time == 1.14.* || == 1.15.*
@@ -568,10 +571,7 @@ let
       ghc-lib-parser = released;
       ghc-lib-parser-ex = released;
       ghc-source-gen = released;
-      ghc-tags = lib.subtractLists [
-        # https://github.com/arybczak/ghc-tags/pull/31
-        compilerNames.ghc9142
-      ] released;
+      ghc-tags = released;
       hashable = released;
       primitive = released;
       scrod = [
@@ -644,6 +644,7 @@ let
           '';
           teams = [ lib.teams.haskell ];
         };
+        # Keep this list in-sync with mergeable-next below
         constituents = accumulateDerivations [
           # haskell specific tests
           jobs.tests.haskell
@@ -674,6 +675,44 @@ let
           jobs.haskellPackages.hsyslog
         ];
       };
+
+      mergeable-next = pkgs.releaseTools.aggregate {
+        name = "haskell-updates-mergeable-next";
+        meta = {
+          description = "Preview of the mergeable jobset with the next GHC version";
+          teams = [ lib.teams.haskell ];
+        };
+        constituents = accumulateDerivations [
+          # haskell specific tests
+          jobs.tests.haskell
+          # important top-level packages
+          jobs.haskell.packages.ghc914.cabal-install
+          jobs.haskell.packages.ghc914.cabal2nix
+          jobs.haskell.packages.ghc914.cachix
+          jobs.haskell.packages.ghc914.darcs
+          jobs.haskell.packages.ghc914.haskell-language-server
+          jobs.haskell.packages.ghc914.hledger
+          jobs.haskell.packages.ghc914.hledger-ui
+          jobs.haskell.packages.ghc914.hpack
+          jobs.haskell.packages.ghc914.niv
+          jobs.haskell.packages.ghc914.pandoc
+          jobs.haskell.packages.ghc914.stack
+          jobs.haskell.packages.ghc914.stylish-haskell
+          jobs.haskell.packages.ghc914.ShellCheck
+          # important haskell (library) packages
+          jobs.haskell.packages.ghc914.cabal-plan
+          jobs.haskell.packages.ghc914.distribution-nixpkgs
+          jobs.haskell.packages.ghc914.hackage-db
+          jobs.haskell.packages.ghc914.xmonad
+          jobs.haskell.packages.ghc914.xmonad-contrib
+          # haskell packages maintained by @peti
+          # imported from the old hydra jobset
+          jobs.haskell.packages.ghc914.hopenssl
+          jobs.haskell.packages.ghc914.hsemail
+          jobs.haskell.packages.ghc914.hsyslog
+        ];
+      };
+
       maintained = pkgs.releaseTools.aggregate {
         name = "maintained-haskell-packages";
         meta = {
@@ -682,6 +721,17 @@ let
         };
         constituents = accumulateDerivations (
           map (name: jobs.haskellPackages."${name}") (maintainedPkgNames pkgs.haskellPackages)
+        );
+      };
+
+      maintained-next = pkgs.releaseTools.aggregate {
+        name = "maintained-haskell-packages-next";
+        meta = {
+          description = "Aggregate jobset of all haskell packages with a maintainer for the next GHC version";
+          teams = [ lib.teams.haskell ];
+        };
+        constituents = accumulateDerivations (
+          map (name: jobs.haskellPackages."${name}") (maintainedPkgNames pkgs.haskell.packages.ghc914)
         );
       };
 
