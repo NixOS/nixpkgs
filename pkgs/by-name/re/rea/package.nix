@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildNpmPackage,
   fetchFromGitHub,
   nix-update-script,
@@ -7,6 +8,11 @@
   versionCheckHook,
 }:
 
+let
+  inherit (stdenv) buildPlatform hostPlatform;
+
+  canExecute = buildPlatform.canExecute hostPlatform;
+in
 buildNpmPackage (finalAttrs: {
   pname = "rea";
   version = "7.2.0";
@@ -25,15 +31,30 @@ buildNpmPackage (finalAttrs: {
 
   npmFlags = [ "--ignore-scripts" ];
 
+  # Rolldown runs on the build platform. Select host binaries when pruning
+  # the production dependencies after compilation.
+  npmPruneFlags = lib.optionals (buildPlatform != hostPlatform) (
+    [
+      "--cpu=${hostPlatform.node.arch}"
+      "--os=${hostPlatform.node.platform}"
+    ]
+    ++ lib.optional hostPlatform.isLinux "--libc=${hostPlatform.libc}"
+  );
+
   npmBuildScript = "compile";
 
   postBuild = ''
     npm run artifacts:skills
   '';
 
+  postInstall = lib.optionalString (buildPlatform != hostPlatform) ''
+    # The npm setup hook patches dependency scripts to use the build-time Node.
+    patchShebangs --host --update "$out/lib/node_modules/rea-agents/node_modules"
+  '';
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
-  doInstallCheck = true;
+  doInstallCheck = canExecute;
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
