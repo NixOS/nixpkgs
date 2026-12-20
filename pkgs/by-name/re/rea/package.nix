@@ -4,6 +4,7 @@
   buildNpmPackage,
   callPackage,
   fetchFromGitHub,
+  installAgentSkills,
   nix-update-script,
   nodejs,
   procps,
@@ -67,12 +68,24 @@ buildNpmPackage (finalAttrs: {
 
   postBuild = ''
     npm run artifacts:skills
+    node scripts/generate-skill-metadata.mjs --check
   '';
+
+  nativeBuildInputs = [ installAgentSkills ];
+
+  # Install only the generated release skill.
+  dontInstallAgentSkills = true;
 
   postInstall = ''
     packageRoot="$out/lib/node_modules/rea-agents"
 
     rm -rf "$packageRoot/node_modules/frida"
+
+    installSkill "$packageRoot/skills/reverse-engineer-anything"
+    rm -r "$packageRoot/skills/reverse-engineer-anything"
+    rmdir "$packageRoot/skills"
+    ln -s ../../../share/skills/rea "$packageRoot/skills"
+    install -Dm644 LICENSE "$out/share/licenses/rea/LICENSE"
   ''
   + lib.optionalString (buildPlatform != hostPlatform) ''
     # The npm setup hook patches dependency scripts to use the build-time Node.
