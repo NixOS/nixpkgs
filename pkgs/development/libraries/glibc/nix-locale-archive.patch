@@ -123,3 +123,16 @@ index 8d79a1b6d1..93118c52e3 100644
        if (fd == -1)
  	{
  	  /* Maybe the file does not yet exist? If we are opening
+diff --git a/sysdeps/generic/unsecvars.h b/sysdeps/generic/unsecvars.h
+index 33755179f3..9373f3c4fc 100644
+--- a/sysdeps/generic/unsecvars.h
++++ b/sysdeps/generic/unsecvars.h
+@@ -21,6 +21,8 @@
+   "LD_VERBOSE\0"							      \
+   "LD_WARN\0"								      \
+   "LOCALDOMAIN\0"							      \
++  "LOCALE_ARCHIVE\0"							      \
++  "LOCALE_ARCHIVE_2_27\0"						      \
+   "LOCPATH\0"								      \
+   "MALLOC_ARENA_MAX\0"							      \
+   "MALLOC_ARENA_TEST\0"							      \
