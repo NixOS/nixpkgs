@@ -1584,6 +1584,16 @@
     };
   };
 
+  kambr = {
+    version = "0.8.0";
+    url = "github:overyonder/tree-sitter-kambr";
+    hash = "sha256-cbgQVR4I9oqq+84s2heXXhZFYOM6PLu4ciHI/FW1kuc=";
+    meta = {
+      license = lib.licenses.unfreeRedistributable; # MIT-SLOP
+      maintainers = with lib.maintainers; [ kaistarkk ];
+    };
+  };
+
   kcl = {
     version = "0.0.2";
     url = "github:KittyCAD/tree-sitter-kcl";
