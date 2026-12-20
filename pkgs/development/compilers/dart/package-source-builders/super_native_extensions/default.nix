@@ -34,6 +34,7 @@ let
 
     cargoHash =
       rec {
+        _0_10_0-dev_2 = "sha256-PbmAtRQpUJjWTsIVao87ywNCAGiZCB2Np6Ig7yh6c5Y=";
         _0_9_1 = _0_9_0-dev_6;
         _0_9_0-dev_6 = "sha256-1yJIbBxScmkCwy/e+/z2cYA8qQBfT0yoIBmOSPVd4h4=";
         _0_9_0-dev_5 = _0_8_22;
@@ -61,7 +62,11 @@ let
       gtk3
     ];
 
-    passthru.libraryPath = "lib/libsuper_native_extensions.so";
+    passthru.libraryPath =
+      if lib.versionAtLeast version "0.10.0" then
+        "lib/libsuper_native_extensions_native.so"
+      else
+        "lib/libsuper_native_extensions.so";
   };
 
   fakeCargokitCmake = writeText "FakeCargokit.cmake" ''
@@ -88,8 +93,18 @@ stdenv.mkDerivation {
     else
       pushd $out
     fi
-    chmod +rwx cargokit/cmake/cargokit.cmake
-    cp ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
+    chmod -R u+w .
+    ${
+      if lib.versionAtLeast version "0.10.0" then
+        ''
+          install -Dm755 ${rustDep}/${rustDep.passthru.libraryPath} lib/libsuper_native_extensions_native.so
+          install -m755 ${./build.dart} hook/build.dart
+        ''
+      else
+        ''
+          install -m755 ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
+        ''
+    }
     popd
 
     runHook postInstall
