@@ -280,6 +280,10 @@ with haskellLib;
   # https://github.com/obsidiansystems/dependent-monoidal-map/issues/11
   dependent-monoidal-map = doJailbreak super.dependent-monoidal-map;
 
+  # 2026-12-20: allow containers 0.8
+  # https://github.com/chessai/patience/pull/5
+  patience = doJailbreak super.patience;
+
   #
   # Test suite issues
   #
