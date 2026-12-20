@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  installFonts,
   unzip,
 }:
 
@@ -34,15 +35,12 @@ stdenv.mkDerivation {
     })
   ];
 
-  nativeBuildInputs = [ unzip ];
+  nativeBuildInputs = [
+    installFonts
+    unzip
+  ];
 
   sourceRoot = ".";
-
-  installPhase = ''
-    mkdir -p $out/share/fonts/truetype
-    cp *.ttf $out/share/fonts/truetype
-    # cp $riqa/*.ttf $out/share/fonts/truetype
-  '';
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
