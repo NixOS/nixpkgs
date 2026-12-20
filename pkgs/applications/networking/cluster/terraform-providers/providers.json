@@ -173,11 +173,11 @@
     "vendorHash": "sha256-SO3CX7pZ+q7ytz/55cxTPlW7ByY1zKhxkQxMiqAvm8o="
   },
   "charpand_openprovider": {
-    "hash": "sha256-qv7mGRvhqQbEzIq8RIioSPjwrNE9p5cvxbkcPDer0UE=",
+    "hash": "sha256-vrtgt107gYg3jGVmExx0oSRlWh2KuE7Tj5cGlJzx1Zc=",
     "homepage": "https://registry.terraform.io/providers/charpand/openprovider",
     "owner": "charpand",
     "repo": "terraform-provider-openprovider",
-    "rev": "v1.4.0",
+    "rev": "v1.4.1",
     "spdx": "MIT",
     "vendorHash": "sha256-HB2ibaSV+psOHg3mZ5unGnkLjRrKhn7YaHjyv8wLRFQ="
   },
