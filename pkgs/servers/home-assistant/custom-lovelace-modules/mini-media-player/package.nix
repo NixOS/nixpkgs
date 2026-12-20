@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "mini-media-player-bundle.js";
+  passthru.entrypoints = [ "mini-media-player-bundle.js" ];
 
   meta = {
     changelog = "https://github.com/kalkih/mini-media-player/releases/tag/v${version}";

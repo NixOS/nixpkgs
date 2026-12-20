@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "trashcard.js";
+  passthru.entrypoints = [ "trashcard.js" ];
 
   meta = {
     description = "Custom Home Assistant card that displays your current and upcoming trash collection schedule.";

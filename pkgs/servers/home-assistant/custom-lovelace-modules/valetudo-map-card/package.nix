@@ -28,7 +28,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "valetudo-map-card.js";
+  passthru.entrypoints = [ "valetudo-map-card.js" ];
 
   meta = {
     description = "Display the map from a valetudo-enabled robot in a home assistant dashboard card";

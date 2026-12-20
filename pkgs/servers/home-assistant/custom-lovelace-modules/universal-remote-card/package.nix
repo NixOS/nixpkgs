@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "universal-remote-card.min.js";
+  passthru.entrypoints = [ "universal-remote-card.min.js" ];
 
   meta = {
     description = "Completely customizable universal remote card for Home Assistant. Supports multiple platforms out of the box";

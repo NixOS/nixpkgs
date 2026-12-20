@@ -51,7 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "weather-forecast-card.js";
+  passthru.entrypoints = [ "weather-forecast-card.js" ];
 
   meta = {
     description = "Slightly improved weather forecast card for Home Assistant";
