@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "devbox";
-  version = "0.22.0";
+  version = "0.23.1";
 
   src = fetchFromGitHub {
     owner = "jetify-com";
     repo = "devbox";
     tag = finalAttrs.version;
-    hash = "sha256-/qXHaUubRCVESbPrnxabdXP/0uUk0DSIUGSsWvKV2S0=";
+    hash = "sha256-vtBDhuVrllKzDjQ2yRHZX+qriCeyvtMhkb9LKi4AOcM=";
   };
 
   ldflags = [
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
   # integration tests want file system access
   doCheck = false;
 
-  vendorHash = "sha256-YrE6OR+21Nwf6EFAJkZk7HSN3t+JzA4TgRNH+ziQYYQ=";
+  vendorHash = "sha256-CHpBwjzjCcYt4A/MP26TbfVxnqxy/w3dIICRwP48X+c=";
 
   nativeBuildInputs = [ installShellFiles ];
 
