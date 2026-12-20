@@ -515,6 +515,9 @@ let
         # of core packages, it is not always reasonable to get cabal-install to
         # work with older compilers.
         compilerNames.ghc948
+        compilerNames.ghc967
+        compilerNames.ghc984
+        compilerNames.ghc9103
       ] released;
       Cabal_3_10_3_0 = lib.subtractLists [
         # time < 1.13 conflicts with time == 1.14.* || == 1.15.*
@@ -568,10 +571,7 @@ let
       ghc-lib-parser = released;
       ghc-lib-parser-ex = released;
       ghc-source-gen = released;
-      ghc-tags = lib.subtractLists [
-        # https://github.com/arybczak/ghc-tags/pull/31
-        compilerNames.ghc9142
-      ] released;
+      ghc-tags = released;
       hashable = released;
       primitive = released;
       scrod = [
