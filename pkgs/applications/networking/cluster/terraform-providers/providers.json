@@ -399,13 +399,13 @@
     "vendorHash": null
   },
   "fastly_fastly": {
-    "hash": "sha256-mAk3GVytWgc0z3gzGgc+KmrMx9BQU/wBSBegntFIMsw=",
+    "hash": "sha256-WiW0T+HdU6Gd6HETJ52PWb/riN8qKy7vai+7Rj/asxE=",
     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
     "owner": "fastly",
     "repo": "terraform-provider-fastly",
-    "rev": "v10.5.0",
+    "rev": "v10.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-KRaB3zaugYjyY8SGEl2J/t7DrwegtAh9x+n1Jd4+k2U="
+    "vendorHash": "sha256-t5wmjYM1Lkg/9rKPhwAWjs8YF9BhAKOHC1uBu76tDwg="
   },
   "flexibleenginecloud_flexibleengine": {
     "hash": "sha256-yEZ9JiUSqFFbfqzOOD59ZBv4yFCeUBBKlp6aiUqDqiM=",
