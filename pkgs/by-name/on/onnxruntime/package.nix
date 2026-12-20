@@ -109,6 +109,16 @@ let
   };
 
   isCudaJetson = cudaSupport && cudaPackages.flags.isJetsonBuild;
+
+  disabledTests =
+    lib.optionals effectiveStdenv.hostPlatform.isMusl [
+      "ContribOpTest.StringNormalizer*"
+    ]
+    ++ lib.optionals openvinoSupport [
+      # OpenVINO 2026.5 CPU plugin miscomputes uint32 Divide for divisors >= 2^31
+      # https://github.com/openvinotoolkit/openvino/issues/41343
+      "BitShiftOpTest.RightShiftByBitWidth_Uint32"
+    ];
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "onnxruntime";
@@ -131,6 +141,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     # https://github.com/microsoft/onnxruntime/issues/9155
     # Patch adapted from https://gitlab.alpinelinux.org/alpine/aports/-/raw/462dfe0eb4b66948fe48de44545cc22bb64fdf9f/community/onnxruntime/0001-Remove-MATH_NO_EXCEPT-macro.patch
     ./remove-MATH_NO_EXCEPT-macro.patch
+  ]
+  ++ lib.optionals openvinoSupport [
+    # Allocate an empty ov::Tensor when ORT binds nullptr for zero-element inputs
+    # https://github.com/microsoft/onnxruntime/issues/34725
+    ./openvino-ep-bind-empty-inputs.patch
   ]
   ++ lib.optionals cudaSupport [
     # Drop the orphaned ShardedMoE CUDA contrib op, whose ft_moe backend was removed upstream
@@ -374,7 +389,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     }
     // lib.optionalAttrs effectiveStdenv.hostPlatform.isMusl {
       NIX_CFLAGS_COMPILE = "-DFLATBUFFERS_LOCALE_INDEPENDENT=0";
-      GTEST_FILTER = "*:-ContribOpTest.StringNormalizer*";
+    }
+    // lib.optionalAttrs (disabledTests != [ ]) {
+      GTEST_FILTER = "*:-${lib.concatStringsSep ":" disabledTests}";
     };
 
   doCheck =
