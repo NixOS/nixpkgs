@@ -7,6 +7,7 @@
   expat,
   fetchCrate,
   fetchFromGitLab,
+  fetchpatch,
   file,
   flex,
   glslang,
@@ -153,6 +154,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./opencl.patch
+
+    # Fix panfrost build on 32-bit
+    # FIXME: remove in 27.1
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff";
+      hash = "sha256-gCqjy0stXtravZxAQeMElpR5hATUkZ7mnyt95h2Pp54=";
+    })
   ];
 
   postPatch = ''
