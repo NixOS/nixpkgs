@@ -27,17 +27,17 @@
 # GPUI uses std::mem::DropGuard, stabilized in Rust 1.100.
 rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nyaterm";
-  version = "2.1.1";
+  version = "2.1.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "nyakang";
     repo = "nyaterm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dc3kowDZohYZU/50TMtD4R/afzyxXSuxsgt9SWnfTkI=";
+    hash = "sha256-uHxK23KrYYWs6CgdkSxdIIYJlngU1uFIT3zycN3I93g=";
   };
 
-  cargoHash = "sha256-z6zRiS8+2Ye8OpqcXGnTZwrEJ6FJ0KIKroGf9AYG1mo=";
+  cargoHash = "sha256-4mnaaYQ3EfPxg4tGE7IoJuaH9hpK6YiMUSUoP518a7w=";
 
   nativeBuildInputs = [
     cmake
