@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "usacloud";
-  version = "1.22.12";
+  version = "1.22.13";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "sacloud";
     repo = "usacloud";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CiP0KhFfCZJZ8ueuePBqcK4V8Gm0i+PQZXJ9TzyB6d4=";
+    hash = "sha256-NfOc/VJ4AgcQO8L9LK6P8MUY0V9UU/zfmB+t07ql2wM=";
   };
 
-  vendorHash = "sha256-H+SgpbuIjeAhvH4WBqMTWe+C3pucHzZW6+vJp3Dp9hg=";
+  vendorHash = "sha256-6BmnRMUpW1jgj5ILMQysp9qwiSQEW3t8CblKwb0PdZc=";
 
   ldflags = [
     "-s"
