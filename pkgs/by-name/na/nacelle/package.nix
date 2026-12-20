@@ -5,16 +5,14 @@
   installFonts,
 }:
 
-let
-  majorVersion = "1";
-  minorVersion = "00";
-in
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nacelle";
-  version = "${majorVersion}.${minorVersion}";
+  version = "1.00";
 
   src = fetchzip {
-    url = "https://dotcolon.net/files/fonts/nacelle_${majorVersion}${minorVersion}.zip";
+    url = "https://dotcolon.net/files/fonts/nacelle_${
+      lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+    }.zip";
     hash = "sha256-e4QsPiyfWEAYHWdwR3CkGc2UzuA3hZPYYlWtIubY0Oo=";
     stripRoot = false;
   };
@@ -28,4 +26,4 @@ stdenvNoCC.mkDerivation {
     maintainers = with lib.maintainers; [ minijackson ];
     license = lib.licenses.ofl;
   };
-}
+})
