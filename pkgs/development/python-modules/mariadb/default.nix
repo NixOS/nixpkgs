@@ -16,7 +16,7 @@ buildPythonPackage rec {
     owner = "mariadb-corporation";
     repo = "mariadb-connector-python";
     tag = "v${version}";
-    hash = "sha256-iFYffZdOaydFeWsHktc8PVr1njxT504ToL2SVCWgPGU=";
+    hash = "sha256-lTn5HRlS5B4h0B4vW0z1ngUGGV/BoPKhdClrQ+wsgYA=";
   };
 
   build-system = [ setuptools ];
