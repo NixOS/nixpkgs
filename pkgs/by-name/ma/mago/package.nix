@@ -1,7 +1,7 @@
 {
   stdenv,
   lib,
-  rustPackages_1_100,
+  rustPlatform,
   fetchFromGitHub,
   gitMinimal,
   installShellFiles,
@@ -11,7 +11,7 @@
   versionCheckHook,
 }:
 
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mago";
   version = "1.66.3";
   __darwinAllowLocalNetworking = true;
