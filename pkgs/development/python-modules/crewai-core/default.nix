@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "crewai-core";
-  version = "1.15.52";
+  version = "1.15.54";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "crewAIInc";
     repo = "crewAI";
     tag = finalAttrs.version;
-    hash = "sha256-lyG3w2nvFkMFccnKIC+hprQ3gcxDcNxhE3nbd3HFgDk=";
+    hash = "sha256-X71zxaEJn+b2eWW3EQWHgeeUce4SxNyiMT/0/Y1OXBo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/lib/crewai-core";
