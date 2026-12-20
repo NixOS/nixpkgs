@@ -305,6 +305,10 @@ with haskellLib;
     })
   ] super.dhall;
 
+  # 2026-12-20: allow base 4.22 & template-haskell 2.24
+  # Upstream unmaintained according to https://github.com/typeclasses/chell/issues/5#issuecomment-3152262118
+  chell = doJailbreak super.chell;
+
   #
   # Test suite issues
   #
