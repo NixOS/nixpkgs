@@ -3,12 +3,8 @@
   stdenv,
   runCommand,
   darwin,
-  cmake,
-  ninja,
-  nasm,
-  perl,
-  gitMinimal,
   llvmPackages,
+  gitMinimal,
   bootstrap,
   rustcWithLibSrc,
   cargo,
@@ -17,23 +13,7 @@
 
 let
   inherit (bun-unwrapped) version src;
-  inherit (stdenv.hostPlatform) isDarwin isLinux;
-
-  rustTestConfig = builtins.toFile "bun-rust-unit-configure.json" (
-    builtins.toJSON {
-      profile = "release";
-      overrides = {
-        os = stdenv.hostPlatform.parsed.kernel.name;
-        arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x64";
-        canary = false;
-        webkit = "prebuilt";
-        staticLibatomic = false;
-      }
-      // lib.optionalAttrs isLinux {
-        abi = if stdenv.hostPlatform.isMusl then "musl" else "gnu";
-      };
-    }
-  );
+  inherit (stdenv.hostPlatform) isDarwin;
 in
 {
   rust-unit = stdenv.mkDerivation {
@@ -45,17 +25,13 @@ in
     strictDeps = true;
     nativeBuildInputs = [
       bootstrap
+      gitMinimal
       rustcWithLibSrc
       cargo
-      cmake
-      ninja
-      perl
-      gitMinimal
       llvmPackages.clang
       llvmPackages.llvm
       llvmPackages.lld
-    ]
-    ++ lib.optional stdenv.hostPlatform.isx86_64 nasm;
+    ];
     env = {
       inherit (bun-unwrapped.env)
         GIT_SHA
@@ -73,9 +49,8 @@ in
     buildPhase = ''
       runHook preBuild
 
-      # Replay configure without downloading upstream's optional Ninja fork.
-      bun scripts/build.ts --config-file=${rustTestConfig}
-      ninja -C build/release -j"$NIX_BUILD_CORES" clone-lolhtml clone-rust-argon2
+      bun scripts/build.ts --profile=release --canary=off --static-libatomic=off \
+        --target=clone-lolhtml --target=clone-rust-argon2 -j"$NIX_BUILD_CORES"
 
       runHook postBuild
     '';
@@ -86,7 +61,9 @@ in
 
       export BUN_CODEGEN_DIR="$PWD/build/release/codegen"
       # Pool tests share drop counters with thread-local cleanup.
-      cargo test --offline --locked -p bun_collections --lib -j"$NIX_BUILD_CORES" -- --test-threads=1
+      CARGO_PROFILE_DEV_PANIC=unwind cargo test --offline --locked \
+        -Zbuild-std --target ${stdenv.hostPlatform.rust.rustcTarget} \
+        -p bun_collections --lib -j"$NIX_BUILD_CORES" -- --test-threads=1
 
       runHook postCheck
     '';

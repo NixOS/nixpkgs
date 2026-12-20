@@ -1,90 +1,41 @@
 {
-  "version": "1.4.5",
-  "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
-  "sourceHash": "sha256-tDQ+U/bA2MWRZZHlLu0VcFoXb/lCODUk95D8jeNqwws=",
-  "cargoHash": "sha256-+ZSnARdGQBVSmKwkmm5xgt08zOKcl9E2bHMeEAciIYQ=",
+  "version": "1.5.0",
+  "revision": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+  "sourceHash": "sha256-TGMZIyWfB+J/pGqP15LZQKjpvW2awTa/CwarJgpSvEw=",
+  "cargoHash": "sha256-yTgdraFy29PsCUiudhIqopf0cqpx02m+TvN1UUrKKI0=",
+  "bootstrapVersion": "1.4.4",
   "bootstrapAssets": {
     "aarch64-darwin": {
       "name": "bun-darwin-aarch64",
-      "hash": "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA="
+      "hash": "sha256-wkDX8My5DCY6hJ/NsJt+5iYw2SE0jtaq/ahrnVd7xRA="
     },
     "aarch64-linux": {
       "name": "bun-linux-aarch64",
-      "hash": "sha256-GGVqO/DqVkH1eWrkITt1JVV5pwoP3tLzN5M3hVaM34Q="
+      "hash": "sha256-uqa7NvUdblhWHgK76oJQOKnfRU9nPW13bou/hvjHhQ4="
     },
     "aarch64-linux-musl": {
       "name": "bun-linux-aarch64-musl",
-      "hash": "sha256-1lV2XToMD99wfifHqhpPLITxu8H3Wdt+bj08W+QUOWw="
+      "hash": "sha256-V/AbAqxxE8Yck18o84wuq4SePJcNqyH4tkCoex72UAk="
     },
     "x86_64-linux": {
       "name": "bun-linux-x64-baseline",
-      "hash": "sha256-3LI6GKHC//EtV7zvaW27tC62f94p9DgW7LWVRZokxGM="
+      "hash": "sha256-4ERutVmVdy65iUvrrppr42jZhai5Jx7hJEhvmUbu3XY="
     },
     "x86_64-linux-musl": {
       "name": "bun-linux-x64-musl-baseline",
-      "hash": "sha256-lvuUEI7thy/2I+05AH1rVpmoOl0Ahvz7qEkhwYFF4+Y="
+      "hash": "sha256-bpw3CYspOSCu0ov7UaskDibSO/3Zu/7LOtQorBZlSbw="
     }
   },
   "nodeModulesHashes": {
-    "aarch64-darwin": "sha256-NrFnj+BuXtdQN13HdRLM5BRYcOsGMJIBaBkkChZ+Hyg=",
-    "aarch64-linux": "sha256-ZHFgUaw1q2dBKApNfmZRyeDoEEM5Uw3mnwVkrvPD3X8=",
-    "x86_64-linux": "sha256-PncRz9AfubyfDkvJUaMYb39ceMftHc5xipG8yqqUukU="
+    "aarch64-darwin": "sha256-uqRNmBP7tTv94h6foAoEybF1Xf2IcX0obq4zvdnvSn0=",
+    "aarch64-linux": "sha256-flqkBQfiXDzo5xtDo/eGaePfSGesNcQuNH6Yq9g1/XI=",
+    "x86_64-linux": "sha256-NDz7RIQy/1pFExlXcUPLCBh8DtTO/cmjJbmfJ1bqYnI="
   },
   "downloads": [
     {
-      "name": "picohttpparser",
-      "url": "https://github.com/h2o/picohttpparser/archive/f4d94b48b31e0abae029ebeafcfd9ca0680ede58.tar.gz",
-      "hash": "sha256-vXc/rR4sZTK3pl72tg3sNhKj5WbjyEQnLMLLq4ncfpw="
-    },
-    {
-      "name": "zlib",
-      "url": "https://github.com/zlib-ng/zlib-ng/archive/12731092979c6d07f42da27da673a9f6c7b13586.tar.gz",
-      "hash": "sha256-oNKl0SLIS1ank6FVOpwzJ/sut0ab96hreePHvl2S6NY="
-    },
-    {
-      "name": "zstd",
-      "url": "https://github.com/facebook/zstd/archive/f8745da6ff1ad1e7bab384bd1f9d742439278e99.tar.gz",
-      "hash": "sha256-SwvR8M+yXmG5EDw18nOVUw/1tMDSUToA/XRYSehepSw="
-    },
-    {
-      "name": "brotli",
-      "url": "https://github.com/google/brotli/archive/db24a98aed38a16de78cc05ca15cdd8dc2a0d92d.tar.gz",
-      "hash": "sha256-ETuWhd/BTdLzNg0HcoMmbuwvvfsP4+VgDxG+FR2g1o4="
-    },
-    {
-      "name": "libdeflate",
-      "url": "https://github.com/ebiggers/libdeflate/archive/92e6a0db9fa848d742f9eb286c92afc60f2c3dda.tar.gz",
-      "hash": "sha256-r1ZJgUmCf1pePx/7ZTx5yMdVV/PcLK9gAsrDilm4RLc="
-    },
-    {
-      "name": "libarchive",
-      "url": "https://github.com/libarchive/libarchive/archive/27cbc7827172698143e440801fc0ba39ccb4f1f5.tar.gz",
-      "hash": "sha256-gemB7/R0baTIDmYi3IJ7Iy5jM/8uJzIKbuj96GyJG5I="
-    },
-    {
-      "name": "libjpeg-turbo",
-      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/c85e6b905bf237038faa936dab160ebfc5da0344.tar.gz",
-      "hash": "sha256-RSCaPzFe1hVtrI1/pFG4vmLYPy2qVYHLa5Tunz+Cz28="
-    },
-    {
-      "name": "libspng",
-      "url": "https://github.com/randy408/libspng/archive/fb768002d4288590083a476af628e51c3f1d47cd.tar.gz",
-      "hash": "sha256-1laBMpDXCnULaedoMj/zs4da34wujC/bTlfKFGer+Go="
-    },
-    {
-      "name": "libwebp",
-      "url": "https://github.com/webmproject/libwebp/archive/b7e29b9d75bd31422b00c2a446d49d7af06c328d.tar.gz",
-      "hash": "sha256-dvuJtEVP8hYbsMyiz4MuGbi0ABsO9C+8wrSkN8lFsrY="
-    },
-    {
-      "name": "cares",
-      "url": "https://github.com/c-ares/c-ares/archive/0b88066f79ac9745d6819899f1794df91b73c873.tar.gz",
-      "hash": "sha256-NwfBPFahZMqE0Y14AMfvtfwjq3O3SmejQGNmfr+66W4="
-    },
-    {
-      "name": "hdrhistogram",
-      "url": "https://github.com/HdrHistogram/HdrHistogram_c/archive/18c7a324383dded1451d15621cd018b0048057d0.tar.gz",
-      "hash": "sha256-QnKQwgZ+xMkZYy+bo3LsKqyQBUGFePMu85LbX5ihKjI="
+      "name": "nodejs",
+      "url": "https://nodejs.org/dist/v26.12.1/node-v26.12.1-headers.tar.gz",
+      "hash": "sha256-qYPNzqluhdE3ubgHzHdrtVZPyePhyRhdWbv6p4Hv0I8="
     },
     {
       "name": "highway",
@@ -102,19 +53,9 @@
       "hash": "sha256-53x5dETxkfr0iNScdsT0XBCz2SdeA2TuELbQXPvle68="
     },
     {
-      "name": "lshpack",
-      "url": "https://github.com/litespeedtech/ls-hpack/archive/cf0f70dd10b352194c97448eb5d00b4aa484f531.tar.gz",
-      "hash": "sha256-sTjY/HHl9/NTtXhJQs8IrVcFDXsyESHwlWJ/aWdX+fg="
-    },
-    {
       "name": "lsqpack",
       "url": "https://github.com/litespeedtech/ls-qpack/archive/91567706c41c0d97ab8dc576873ecd472d7869fa.tar.gz",
       "hash": "sha256-Ho96aamu45cMs/qPvCLi3wC32vjytR2vNfUAAebGlDw="
-    },
-    {
-      "name": "mimalloc",
-      "url": "https://github.com/oven-sh/mimalloc/archive/92ef6587c57b262f6e6abf513f7776a2f8d12aeb.tar.gz",
-      "hash": "sha256-HnCLFzC5ayG52q1DzWexDLSvE4pz2vVJ21/cDKrGlRA="
     },
     {
       "name": "tinycc",
@@ -123,37 +64,22 @@
     },
     {
       "name": "boringssl",
-      "url": "https://github.com/oven-sh/boringssl/archive/fe703e9faa3bfd22b04eb192066856557b7e015c.tar.gz",
-      "hash": "sha256-pShCjso2F2SmCj+C9jcjm/Rtw2t9WwNQCthwZ1480C8="
+      "url": "https://github.com/oven-sh/boringssl/archive/3b0ec9f1c48faf732ff266a876053a503da3cb2d.tar.gz",
+      "hash": "sha256-9G6y/74jeV0RuBHshwwNRAqb0iD0eDWUJqL3HTeLJk0="
     },
     {
       "name": "lsquic",
       "url": "https://github.com/litespeedtech/lsquic/archive/f52c00172e04f9b889ab9e28d21e5d1805133cfb.tar.gz",
       "hash": "sha256-xWmzxItZ89+guOjv3hgcWZMXt7lp6YGK17fDeTHjtRQ="
-    },
-    {
-      "name": "nodejs-headers",
-      "url": "https://nodejs.org/dist/v26.3.0/node-v26.3.0-headers.tar.gz",
-      "hash": "sha256-/KETxdWt2L+xqjESmiSsuNSappqzwiosxWmuyIlgUm0="
     }
   ],
   "webkit": {
-    "rev": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
-    "version": "0-unstable-2026-10-21",
-    "hash": "sha256-4DYGZfawinUre+Wo/JgpiR1ipXwtxxnqqFD6gRv+YAI=",
+    "rev": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "hash": "sha256-YrntrjNS7vPgm/4ljyTSSoyJjqXErzW3Wqi1DAH+u1o=",
     "sparseCheckout": [
-      "Configurations",
-      "Source/cmake",
       "Source/JavaScriptCore",
       "Source/WTF",
-      "Source/bmalloc",
-      "Source/ThirdParty/capstone",
-      "Source/ThirdParty/gmock",
-      "Source/ThirdParty/gtest",
-      "Source/ThirdParty/unifdef",
-      "Source/ThirdParty/xdgmime",
-      "Tools/Scripts",
-      "WebKitLibraries"
+      "Source/bmalloc"
     ]
   }
 }

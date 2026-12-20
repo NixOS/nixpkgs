@@ -2,11 +2,10 @@
 /*
 #!nix-shell -i node -p cacert coreutils git nix nix-prefetch-git nodejs
 */
-import { execFile, execFileSync, spawnSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import {
   mkdirSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -58,7 +57,6 @@ interface BootstrapPin {
 
 interface WebKitPin {
   rev: string;
-  version: string;
   hash: string;
   sparseCheckout: string[];
 }
@@ -68,6 +66,7 @@ interface Sources {
   revision: string;
   sourceHash: string;
   cargoHash: string;
+  bootstrapVersion: string;
   bootstrapAssets: Record<string, BootstrapPin>;
   nodeModulesHashes: Record<string, string>;
   downloads: (Archive & { hash: string })[];
@@ -169,112 +168,53 @@ function fetchStableReleases(): Map<string, string> {
   return releases;
 }
 
-function resolveConstant(
-  text: string,
-  expression: string,
-  source: string,
-): string {
-  const value = expression.trim();
-  if (value.startsWith('"')) {
-    const literal: unknown = JSON.parse(value);
-    if (typeof literal === "string") return literal;
-  }
-  if (!/^\w+$/.test(value)) {
-    throw new Error(`Invalid constant in ${source}: ${value}`);
-  }
-  return capture(
-    new RegExp(`\\bconst\\s+${value}(?:\\s*:[^=]+)?\\s*=\\s*"([^"]+)"`),
-    text,
-    source,
-  );
-}
+async function readBuildPins(source: string) {
+  const build = join(source, "scripts/build");
+  // config.ts and deps/webkit.ts import each other. Evaluate config first.
+  await import(join(build, "config.ts"));
+  const { pins } = await import(join(build, "ci-images/spec.ts"));
+  const { allDeps } = await import(join(build, "deps/index.ts"));
+  const { WEBKIT_VERSION } = await import(join(build, "deps/webkit.ts"));
+  const { githubArchiveUrl } = await import(join(build, "download.ts"));
 
-function readNodejsHeadersArchive(source: string): Archive {
-  const headersFile = join(source, "scripts/build/deps/nodejs-headers.ts");
-  const text = readFileSync(headersFile, "utf8");
-  const versionExpr = capture(
-    /export const NODEJS_VERSION = ([^;]+);/,
-    text,
-    headersFile,
-  ).trim();
-
-  let nodeVersion: string;
-  if (versionExpr === "pins.nodejs.version") {
-    const ciPins = join(source, "scripts/build/ci-images/spec.ts");
-    nodeVersion = capture(
-      /nodejs:\s*\{\s*version:\s*"([^"]+)"/,
-      readFileSync(ciPins, "utf8"),
-      ciPins,
-    );
-  } else {
-    nodeVersion = resolveConstant(text, versionExpr, headersFile);
+  const archives: Archive[] = [];
+  const config = {
+    cwd: source,
+    cacheDir: source,
+    nodejsVersion: pins.nodejs.version,
+  };
+  for (const dep of allDeps) {
+    if (dep.name === "WebKit") continue;
+    const src = dep.source(config);
+    if (src.kind === "github-archive") {
+      archives.push({
+        name: dep.name,
+        url: githubArchiveUrl(src.repo, src.commit),
+      });
+    } else if (src.kind === "prebuilt") {
+      archives.push({ name: dep.name, url: src.url });
+    } else if (src.kind !== "in-tree") {
+      throw new Error(`Unexpected source for ${dep.name}: ${src.kind}`);
+    }
   }
 
   return {
-    name: "nodejs-headers",
-    url: `https://nodejs.org/dist/v${nodeVersion}/node-v${nodeVersion}-headers.tar.gz`,
+    archives,
+    bootstrapVersion: pins.bun.version,
+    webkitRev: capture(
+      /^autobuild-([a-f0-9]{40})$/,
+      WEBKIT_VERSION,
+      "WEBKIT_VERSION",
+    ),
   };
 }
 
-function readSourceArchives(source: string): Archive[] {
-  const depsDir = join(source, "scripts/build/deps");
-  const archives = new Map<string, Archive>();
-
-  for (const file of readdirSync(depsDir)) {
-    if (!file.endsWith(".ts")) continue;
-    const path = join(depsDir, file);
-    const text = readFileSync(path, "utf8");
-    if (
-      !text.includes('kind: "github-archive"') ||
-      /enabled:\s*cfg\s*=>\s*cfg\.windows\b/.test(text)
-    ) {
-      continue;
-    }
-
-    const symbol = capture(/export const (\w+): Dependency/, text, path);
-    const name = capture(/name:\s*"([^"]+)"/, text, path);
-    const repo = capture(/repo:\s*"([^"]+)"/, text, path);
-    const rev = resolveConstant(
-      text,
-      capture(/commit:\s*([^,\n]+)/, text, path),
-      path,
-    );
-    archives.set(symbol, {
-      name,
-      url: `https://github.com/${repo}/archive/${rev}.tar.gz`,
-    });
-  }
-
-  const indexFile = join(depsDir, "index.ts");
-  const allDepsBlock = capture(
-    /export const allDeps:[^=]+?=\s*\[(.*?)\];/s,
-    readFileSync(indexFile, "utf8"),
-    indexFile,
-  );
-
-  const downloads: Archive[] = [];
-  for (const [, symbol] of allDepsBlock
-    .replace(/\/\/[^\n]*/g, "")
-    .matchAll(/^\s*(\w+)\s*,/gm)) {
-    const archive = symbol ? archives.get(symbol) : undefined;
-    if (archive) downloads.push(archive);
-  }
-  downloads.push(readNodejsHeadersArchive(source));
-  return downloads;
-}
-
 function updateWebKitPin(
-  source: string,
+  rev: string,
   current: WebKitPin,
   force: boolean,
 ): WebKitPin {
-  const webkitFile = join(source, "scripts/build/deps/webkit.ts");
-  const rev = capture(
-    /export const WEBKIT_VERSION = "([^"]+)";/,
-    readFileSync(webkitFile, "utf8"),
-    webkitFile,
-  );
-  if (rev === current.rev && current.version && !force) return current;
+  if (rev === current.rev && !force) return current;
 
   const result = JSON.parse(
     run("nix-prefetch-git", [
@@ -290,18 +230,10 @@ function updateWebKitPin(
     ]),
   ) as Record<string, unknown>;
 
-  const hash = result.hash ?? result.sha256;
-  if (typeof result.date !== "string" || typeof hash !== "string") {
-    throw new Error("nix-prefetch-git returned incomplete WebKit metadata");
+  if (typeof result.hash !== "string") {
+    throw new Error("nix-prefetch-git returned no WebKit hash");
   }
-
-  const day = capture(/^(\d{4}-\d{2}-\d{2})T/, result.date, "WebKit date");
-  return {
-    rev,
-    version: `0-unstable-${day}`,
-    hash,
-    sparseCheckout: current.sparseCheckout,
-  };
+  return { rev, hash: result.hash, sparseCheckout: current.sparseCheckout };
 }
 
 function computeCargoHash(version: string, source: string): string {
@@ -316,109 +248,65 @@ pkgs.rustPlatform.fetchCargoVendor {
   hash = fakeHash;
 }`;
 
-  const result = spawnSync(
-    "nix-build",
-    [
-      "--no-out-link",
-      "--argstr",
-      "version",
-      version,
-      "--argstr",
-      "source",
-      source,
-      "--argstr",
-      "fakeHash",
-      fakeHash,
-      "-E",
-      expr,
-    ],
-    {
+  const args = [
+    "--no-out-link",
+    "--argstr",
+    "version",
+    version,
+    "--argstr",
+    "source",
+    source,
+    "--argstr",
+    "fakeHash",
+    fakeHash,
+    "-E",
+    expr,
+  ];
+  try {
+    execFileSync("nix-build", args, {
       cwd: nixpkgsRoot,
       encoding: "utf8",
+      stdio: "pipe",
       maxBuffer: 16 * 1024 * 1024,
-    },
-  );
-  if (result.error) throw result.error;
-
-  const hash = /got:\s+(sha256-[A-Za-z0-9+/=]+)/.exec(result.stderr)?.[1];
-  if (!hash) {
-    throw new Error(
-      `Cannot determine Cargo vendor hash:\n${result.stdout}${result.stderr}`,
-    );
+    });
+  } catch (error) {
+    // Only the expected fixed-output hash mismatch supplies a new hash.
+    if (
+      error instanceof Error &&
+      "status" in error &&
+      typeof error.status === "number" &&
+      "stderr" in error &&
+      typeof error.stderr === "string"
+    ) {
+      const mismatch =
+        /specified:\s+(\S+)\s+got:\s+(sha256-[A-Za-z0-9+/]{43}=)/.exec(
+          error.stderr,
+        );
+      if (mismatch?.[1] === fakeHash && mismatch[2]) return mismatch[2];
+    }
+    throw error;
   }
-  return hash;
+  throw new Error("Cargo vendor build unexpectedly succeeded with a fake hash");
 }
 
 function buildBootstrap(
   version: string,
   assets: Record<string, BootstrapPin>,
 ): string {
-  const expr = `{ version, bunRepo, assetsJson }:
-let
-  pkgs = import ./. { };
-  inherit (pkgs.stdenv) buildPlatform;
-  platformKey =
-    buildPlatform.system
-    + pkgs.lib.optionalString buildPlatform.isMusl "-musl";
-  assets = builtins.fromJSON assetsJson;
-  asset =
-    assets.\${platformKey}
-      or (throw "Unsupported Bun bootstrap platform: \${platformKey}");
-in
-pkgs.stdenvNoCC.mkDerivation {
-  pname = "bun-update-bootstrap";
-  inherit version;
-  src = pkgs.fetchurl {
-    url = "\${bunRepo}/releases/download/bun-v\${version}/\${asset.name}.zip";
-    inherit (asset) hash;
-  };
-  sourceRoot = asset.name;
-  nativeBuildInputs =
-    [ pkgs.unzip ]
-    ++ pkgs.lib.optional buildPlatform.isLinux pkgs.patchelf
-    ++ pkgs.lib.optionals buildPlatform.isDarwin [
-      pkgs.cctools
-      pkgs.rcodesign
-    ];
-  buildInputs = pkgs.lib.optional buildPlatform.isDarwin pkgs.darwin.ICU;
-  dontConfigure = true;
-  dontBuild = true;
-  installPhase = ''
-    runHook preInstall
-    install -Dm755 bun "$out/bin/bun"
-    runHook postInstall
-  '';
-  postFixup =
-    pkgs.lib.optionalString buildPlatform.isLinux ''
-      if patchelf --print-interpreter "$out/bin/bun" >/dev/null 2>&1; then
-        patchelf --set-interpreter '\${pkgs.stdenv.cc.bintools.dynamicLinker}' "$out/bin/bun"
-      fi
-    ''
-    + pkgs.lib.optionalString buildPlatform.isDarwin ''
-      '\${pkgs.lib.getExe' pkgs.cctools "\${pkgs.cctools.targetPrefix}install_name_tool"}' \\
-        "$out/bin/bun" \\
-        -change /usr/lib/libicucore.A.dylib \\
-        '\${pkgs.lib.getLib pkgs.darwin.ICU}/lib/libicucore.A.dylib'
-      '\${pkgs.lib.getExe pkgs.rcodesign}' sign \\
-        --code-signature-flags linker-signed \\
-        "$out/bin/bun"
-    '';
-  meta.sourceProvenance = [ pkgs.lib.sourceTypes.binaryNativeCode ];
-}`;
-
   return run("nix-build", [
     "--no-out-link",
     "--argstr",
-    "version",
+    "bootstrapVersion",
     version,
-    "--argstr",
-    "bunRepo",
-    bunRepo,
     "--argstr",
     "assetsJson",
     JSON.stringify(assets),
     "-E",
-    expr,
+    `{ bootstrapVersion, assetsJson }:
+      (import ./. {}).callPackage ./pkgs/by-name/bu/bun-unwrapped/bootstrap.nix {
+        inherit bootstrapVersion;
+        bootstrapAssets = builtins.fromJSON assetsJson;
+      }`,
   ]);
 }
 
@@ -459,6 +347,7 @@ function computeNodeModulesHashes(
           "-R",
           "--parents",
           ...nodeModulesDirs.map((dir) => join(dir, "node_modules")),
+          "packages/bun-types/node_modules",
           result,
         ],
         { cwd: checkout },
@@ -511,36 +400,41 @@ async function main(): Promise<void> {
 
   console.log(`Updating Bun ${current.version} -> ${version}`);
   const { hash: sourceHash, storePath: source } = await prefetch(
-    `${bunRepo}/archive/${revision}.tar.gz`,
+    `${bunRepo}/archive/refs/tags/bun-v${version}.tar.gz`,
     true,
   );
+  const { archives, bootstrapVersion, webkitRev } = await readBuildPins(source);
   const cachedDownloads = new Map(
     current.downloads.map((item) => [item.url, item.hash]),
   );
-  const downloads = await mapConcurrent(
-    readSourceArchives(source),
-    4,
-    async (archive) => {
-      const cachedHash = values.force
-        ? undefined
-        : cachedDownloads.get(archive.url);
-      const hash = cachedHash ?? (await prefetch(archive.url)).hash;
-      return { ...archive, hash };
-    },
-  );
+  const downloads = await mapConcurrent(archives, 4, async (archive) => {
+    const cachedHash = values.force
+      ? undefined
+      : cachedDownloads.get(archive.url);
+    const hash = cachedHash ?? (await prefetch(archive.url)).hash;
+    return { ...archive, hash };
+  });
   const bootstrapAssets: Record<string, BootstrapPin> = Object.fromEntries(
     await mapConcurrent(
       Object.entries(bootstrapNames),
       4,
       async ([platform, name]) => {
-        const { hash } = await prefetch(bootstrapUrl(version, name));
+        const cached = current.bootstrapAssets[platform];
+        if (
+          !values.force &&
+          current.bootstrapVersion === bootstrapVersion &&
+          cached?.name === name
+        ) {
+          return [platform, cached] as const;
+        }
+        const { hash } = await prefetch(bootstrapUrl(bootstrapVersion, name));
         return [platform, { name, hash }] as const;
       },
     ),
   );
-  const webkit = updateWebKitPin(source, current.webkit, values.force);
+  const webkit = updateWebKitPin(webkitRev, current.webkit, values.force);
   const cargoHash = computeCargoHash(version, source);
-  const bootstrapDir = buildBootstrap(version, bootstrapAssets);
+  const bootstrapDir = buildBootstrap(bootstrapVersion, bootstrapAssets);
   const nodeModulesHashes = computeNodeModulesHashes(source, bootstrapDir);
 
   const updated: Sources = {
@@ -548,6 +442,7 @@ async function main(): Promise<void> {
     revision,
     sourceHash,
     cargoHash,
+    bootstrapVersion,
     bootstrapAssets,
     nodeModulesHashes,
     downloads,
@@ -557,4 +452,23 @@ async function main(): Promise<void> {
   console.log(`Updated ${sourcesFile}`);
 }
 
-await main();
+try {
+  await main();
+} catch (error) {
+  // Forward child diagnostics without Node's "Command failed" wrapper.
+  if (
+    !(error instanceof Error) ||
+    !("stdout" in error) ||
+    !("stderr" in error)
+  ) {
+    throw error;
+  }
+  const status =
+    "status" in error ? error.status : "code" in error ? error.code : undefined;
+  const signal = "signal" in error ? error.signal : undefined;
+  if (typeof status !== "number" && typeof signal !== "string") throw error;
+  if (typeof error.stdout === "string") process.stdout.write(error.stdout);
+  if (typeof error.stderr === "string") process.stderr.write(error.stderr);
+  if (typeof status === "number") process.exitCode = status;
+  else if (typeof signal === "string") process.kill(process.pid, signal);
+}

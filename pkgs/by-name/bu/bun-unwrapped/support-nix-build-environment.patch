@@ -1,21 +1,25 @@
 diff --git a/scripts/build/codegen.ts b/scripts/build/codegen.ts
-index 40556b1..ff4a94b 100644
+index c62da28..21a51e3 100644
 --- a/scripts/build/codegen.ts
 +++ b/scripts/build/codegen.ts
-@@ -158,7 +158,7 @@ export function registerCodegenRules(n: Ninja, cfg: CodegenFields): void {
-   n.rule("bun_install", {
-     command: hostWin
-       ? `cmd /c "cd /d $dir && ${bun} install --frozen-lockfile && ${touch} $stamp"`
--      : `cd $dir && ${bun} install --frozen-lockfile && ${touch} $stamp`,
-+      : `touch $stamp`,
-     description: "install $dir",
-     restat: true,
-     // bun install can be memory-hungry and grabs a lockfile; serialize.
+@@ -303,6 +303,12 @@ function emitPackageInstall(n: Graph, cfg: CodegenFields, pkgDir: string): strin
+   const stampName = pkgDir.replace(/[^A-Za-z0-9]+/g, "_");
+   const stamp = resolve(cfg.buildDir, "stamps", `install_${stampName}.stamp`);
+
++  // Nix already installed these packages offline; treat them as inputs.
++  if (rule === "bun_install") {
++    n.phony(stamp, [...inputs, ...depPackageJsons]);
++    return stamp;
++  }
++
+   n.build({
+     outputs: [stamp],
+     implicitOutputs: depPackageJsons,
 diff --git a/scripts/build/config.ts b/scripts/build/config.ts
-index e32ce31..6d11736 100644
+index 5afad82..1309a70 100644
 --- a/scripts/build/config.ts
 +++ b/scripts/build/config.ts
-@@ -556,6 +556,8 @@ export function detectHost(): Host {
+@@ -661,6 +661,8 @@ export function detectHost(): Host {
   * so it must be requested explicitly via --abi=android.
   */
  export function detectLinuxAbi(): Abi {
@@ -23,8 +27,8 @@ index e32ce31..6d11736 100644
 +  if (nixAbi === "musl" || nixAbi === "gnu") return nixAbi;
    return existsSync("/etc/alpine-release") ? "musl" : "gnu";
  }
- 
-@@ -1169,7 +1171,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+
+@@ -1347,7 +1349,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
        sysroot = detectLinuxMuslSysroot(arch);
        if (sysroot !== undefined || isCross) {
          crossTarget = `${llvmArch}-alpine-linux-musl`;
@@ -33,7 +37,7 @@ index e32ce31..6d11736 100644
            const p = locations.muslSysroot[arch];
            throw new BuildError(`--os=linux --arch=${arch} --abi=musl requires a musl sysroot when cross-compiling`, {
              hint: `Set LINUX_MUSL_SYSROOT or provision ${p} (see the muslSysroot tool of scripts/build/ci-images/spec.ts).`,
-@@ -1185,7 +1187,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+@@ -1363,7 +1365,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
            : detectLinuxGlibcSysroot(arch);
        if (sysroot !== undefined || isCross) {
          crossTarget = `${llvmArch}-linux-gnu`;
@@ -43,10 +47,10 @@ index e32ce31..6d11736 100644
            throw new BuildError(`--os=linux --arch=${arch} --abi=gnu cross-compile requires a glibc sysroot`, {
              hint: `Set LINUX_GLIBC_SYSROOT or provision ${p} (see the glibcSysroot tool of scripts/build/ci-images/spec.ts).`,
 diff --git a/scripts/build/flags.ts b/scripts/build/flags.ts
-index 5b322de..8da1505 100644
+index e189669..adb56d0 100644
 --- a/scripts/build/flags.ts
 +++ b/scripts/build/flags.ts
-@@ -1155,14 +1155,6 @@ export const linkerFlags: Flag[] = [
+@@ -1268,14 +1268,6 @@ export const linkerFlags: Flag[] = [
      when: c => c.darwin && linksWithLld(c),
      desc: "macOS cross-link: fold identical address-insignificant functions (release)",
    },
@@ -62,10 +66,10 @@ index 5b322de..8da1505 100644
      // Cross-link from a non-darwin host: same pattern as Android/FreeBSD —
      // target triple + explicit linker. -isysroot is added by the deployment-
 diff --git a/scripts/build/rust/units.ts b/scripts/build/rust/units.ts
-index 46efb00..6f7660e 100644
+index fa7f870..3801528 100644
 --- a/scripts/build/rust/units.ts
 +++ b/scripts/build/rust/units.ts
-@@ -593,6 +593,8 @@ function buildScriptRunManifest(ctx: ManifestContext, unit: RustUnit): BuildScri
+@@ -616,6 +616,8 @@ function buildScriptRunManifest(ctx: ManifestContext, unit: RustUnit): BuildScri
    const env: Record<string, string> = {
      ...ctx.baseEnv,
      ...packageEnv(unit.pkg, ctx.cargo),
@@ -75,10 +79,10 @@ index 46efb00..6f7660e 100644
      TARGET: info.triple,
      HOST: plan.rustc.host,
 diff --git a/scripts/build/tools.ts b/scripts/build/tools.ts
-index dfdc117..ac426c6 100644
+index 2383ea9..ef0f86c 100644
 --- a/scripts/build/tools.ts
 +++ b/scripts/build/tools.ts
-@@ -584,9 +584,9 @@ export function resolveLlvmToolchain(
+@@ -589,9 +589,9 @@ export function resolveLlvmToolchain(
    // host, cc/cxx are clang-cl (which defaults to a *-windows-msvc triple,
    // emits COFF, and can't drive an ELF link) — host tools must stay on plain
    // clang/clang++.
