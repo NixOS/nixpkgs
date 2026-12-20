@@ -170,6 +170,7 @@ let
         inherit
           lib
           nixpkgsFun
+          musl
           stdenv
           overlays
           ;
@@ -295,20 +296,41 @@ let
         )
       ]
       ++ overlays;
-      crossSystem = {
+      crossSystem = lib.optionalAttrs stdenv.hostPlatform.isLinux musl.toolchain // {
         isStatic = true;
-        config = lib.systems.parse.tripleFromSystem (
+        config =
           if stdenv.hostPlatform.isLinux then
-            lib.systems.parse.mkMuslSystem stdenv.hostPlatform.parsed
+            musl.system.config
           else
-            stdenv.hostPlatform.parsed
-        );
+            lib.systems.parse.tripleFromSystem stdenv.hostPlatform.parsed;
         gcc =
           lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; }
           // stdenv.hostPlatform.gcc or { };
       };
     };
   };
+
+  musl =
+    let
+      inherit (stdenv) hostPlatform;
+      keepToolchain = hostPlatform.isGnu || hostPlatform.isMusl;
+      compilers = lib.filter (name: hostPlatform.${name} or false) [
+        "useLLVM"
+        "useZig"
+        "useArocc"
+        "useGccNG"
+      ];
+    in
+    {
+      system.config = lib.systems.parse.tripleFromSystem (
+        lib.systems.parse.mkMuslSystem hostPlatform.parsed
+      );
+
+      # The native Linux bootstrap uses GCC and BFD.
+      toolchain = lib.optionalAttrs (
+        keepToolchain && (compilers != [ ] || hostPlatform.linker != "bfd")
+      ) (lib.getAttrs ([ "linker" ] ++ compilers) hostPlatform);
+    };
 
   # Replaces the attributes in config.attrPathsDisallowedForInternalUse with aborts.
   # Not warnings because those wouldn't give a backtrace, which is important for debugging
