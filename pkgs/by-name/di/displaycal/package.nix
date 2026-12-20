@@ -15,13 +15,13 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "displaycal";
-  version = "3.9.19";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "displaycal";
     inherit (finalAttrs) version;
-    hash = "sha256-GHx+2VwuxwdMQh6fxY6V/EQJE4CPxer39Aj/QlMWbrw=";
+    hash = "sha256-/esFzri6Hzx1Jpxp7pxMo5dXR1lqsNzQ4QZEEH0IPOE=";
   };
 
   nativeBuildInputs = [
@@ -30,15 +30,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   build-system = with python3.pkgs; [ setuptools_80 ];
-
-  postPatch = ''
-    # 2 conflicting copies of bin/displaycal end up from the installation
-    # process (one from pyproject.toml’s gui-scripts, one from setup.py). Keep
-    # only the setup.py version. Replace key with an invalide name to be
-    # skipped.
-    substituteInPlace pyproject.toml \
-      --replace-fail "[project.gui-scripts]" "[_project.gui-scripts]" \
-  '';
 
   dependencies = with python3.pkgs; [
     build
@@ -52,9 +43,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     psutil
     pychromecast
     pyglet
+    pyqtgraph
+    pyside6
     pyyaml
     send2trash
     zeroconf
+    qtpy
   ];
 
   buildInputs = [
