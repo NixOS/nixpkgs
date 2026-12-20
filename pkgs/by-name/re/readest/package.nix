@@ -73,6 +73,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = [ "cef" ];
   buildNoDefaultFeatures = true;
 
+  # Upstream's CEF fork pins older Rust plugin versions.
+  # The HTTP and log JS implementations are identical, and the
+  # updater's additional install option only affects Windows.
+  tauriBuildFlags = [ "--ignore-version-mismatches" ];
+
   # Skip WebKit/GStreamer setup; preserve the NVIDIA workaround in preFixup.
   # https://github.com/NixOS/nixpkgs/blob/964f593dcb68c9be87ea8b1b2fd5c093c81a3e1c/pkgs/by-name/ca/cargo-tauri/hook.nix#L39-L48
   dontTauriFixup = true;
@@ -134,6 +139,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.CEF_PATH = finalAttrs.passthru.cefPath;
 
   preBuild = ''
+    # The Tauri hook enters src-tauri, where discovery finds the Turso plugin.
+    export TAURI_FRONTEND_PATH="$PWD"
+
     # Assert that `cef-dll-sys` and `cef-binary`'s major versions are the same
     cefMajor=$(
       grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
