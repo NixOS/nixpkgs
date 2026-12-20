@@ -123,7 +123,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "python_sbom" ];
 
   meta = {
-    changelog = "https://github.com/tox-dev/python-sbom/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/tox-dev/python-sbom/blob/${finalAttrs.src.rev}/docs/changelog.rst";
     description = "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels";
     homepage = "https://github.com/tox-dev/python-sbom";
     license =
