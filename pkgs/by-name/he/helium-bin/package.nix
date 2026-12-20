@@ -87,6 +87,7 @@ stdenv.mkDerivation {
   ];
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
 
     cp -r ./* $out/lib/helium-bin/
@@ -97,6 +98,7 @@ stdenv.mkDerivation {
 
     cp helium.desktop $out/share/applications/
     cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
+    runHook postInstall
   '';
 
   preFixup = ''
@@ -111,6 +113,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Privacy-first browser without distractions";
     homepage = "https://helium.computer/";
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = with lib.licenses; [
       gpl3Only
       bsd3
