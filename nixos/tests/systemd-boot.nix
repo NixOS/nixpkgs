@@ -277,6 +277,13 @@ in
 
           # "bootctl install" should have created an EFI entry
           machine.succeed('efibootmgr | grep "Linux Boot Manager"')
+
+          # Empty /etc/machine-id (e.g. immutable /etc via system.etc.overlay
+          # with mutable = false) must not break the bootloader installer.
+          machine.succeed("rm -f /etc/machine-id && touch /etc/machine-id")
+          machine.succeed("/run/current-system/bin/switch-to-configuration boot")
+          conf_file = check_generation(1)[0]
+          machine.fail(f"grep '^machine-id' {conf_file}")
         '';
     }
   );
