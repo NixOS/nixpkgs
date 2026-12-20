@@ -268,6 +268,10 @@ with haskellLib;
   # upstream repo has been inactive for 8 years
   wizards = doJailbreak super.wizards;
 
+  # 2026-12-20: allow template-haskell 2.24
+  # https://github.com/obsidiansystems/dependent-sum-template/pull/15
+  dependent-sum-template = doJailbreak super.dependent-sum-template;
+
   #
   # Test suite issues
   #
