@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nacelle";
   version = "1.00";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchzip {
     url = "https://dotcolon.net/files/fonts/nacelle_${
       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
