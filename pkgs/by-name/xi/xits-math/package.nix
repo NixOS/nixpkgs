@@ -41,6 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "OpenType implementation of STIX fonts with math support";
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.eclairevoyant ];
   };
 })
