@@ -260,6 +260,10 @@ with haskellLib;
     doJailbreak # 2026-11-15: base <4.22
   ];
 
+  # 2026-12-20: allow containers 0.8
+  # https://github.com/sdiehl/repline/issues/52
+  repline = doJailbreak super.repline;
+
   #
   # Test suite issues
   #
