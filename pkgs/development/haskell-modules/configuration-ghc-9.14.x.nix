@@ -284,6 +284,10 @@ with haskellLib;
   # https://github.com/chessai/patience/pull/5
   patience = doJailbreak super.patience;
 
+  # 2026-12-20: allow base 4.22 & containers 0.8
+  # https://github.com/protolude/protolude/pull/153
+  protolude = doJailbreak super.protolude;
+
   #
   # Test suite issues
   #
