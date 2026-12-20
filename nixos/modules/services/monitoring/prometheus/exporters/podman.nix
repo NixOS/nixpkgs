@@ -41,6 +41,7 @@ let
   ++ boolFlag "--collector.store-labels" cfg.collector.storeLabels
   ++ boolFlag "--collector.system" cfg.collector.system
   ++ boolFlag "--collector.volume" cfg.collector.volume
+  ++ boolFlag "--collector.disk-usage" cfg.collector.diskUsage
   ++ boolFlag "--debug" cfg.debug
   ++ boolFlag "--web.disable-exporter-metrics" cfg.web.disableExporterMetrics
   ++ lib.optionals (cfg.collector.whitelistedLabels != null) [
@@ -93,6 +94,11 @@ in
         type = types.nullOr types.bool;
         default = null;
         description = "Enable network collector";
+      };
+      diskUsage = mkOption {
+        type = types.nullOr types.bool;
+        default = null;
+        description = "Enable disk usage collector";
       };
       pod = mkOption {
         type = types.nullOr types.bool;
