@@ -137,13 +137,13 @@
     "vendorHash": "sha256-TLNHhSyMw0rKFtd9EChg7zSGoxe57rh36nAPqu1j8w8="
   },
   "buildkite_buildkite": {
-    "hash": "sha256-6PAiJBg4G7zMzo8oO7rLcok3gMU2vR2IPQL7oU6ugmQ=",
+    "hash": "sha256-ZibHZI67oz6lztD67pFnxZV5PqmSJwTledoCKWsbGl4=",
     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
     "owner": "buildkite",
     "repo": "terraform-provider-buildkite",
-    "rev": "v1.50.0",
+    "rev": "v1.54.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-kUjE13Jdy6djsCCsPKmFuoK4N4R9bYeUSobkGnNu1dw="
+    "vendorHash": "sha256-AxZKzcFINwEvrhR7kUo2K3A2uuXK3/pGNF16sQlAyjI="
   },
   "bunnyway_bunnynet": {
     "hash": "sha256-xc+7sUi7sKcMZyNeXM39eY8zHxivM6+mbOaT8K0VLgk=",
