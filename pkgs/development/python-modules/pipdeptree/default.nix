@@ -15,15 +15,13 @@
   pytest-mock,
   pytestCheckHook,
   python-sbom,
-  rustPackages_1_100,
+  rustc,
+  rustPlatform,
   scikit-build-core,
   setuptools-scm,
   versionCheckHook,
 }:
 
-let
-  rustPackages = rustPackages_1_100;
-in
 buildPythonPackage (finalAttrs: {
   pname = "pipdeptree";
   version = "4.2.20";
@@ -36,7 +34,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-5mdOv+0Q7mWG2vEDRbvASEisFJludgtff9goUjOleS0=";
   };
 
-  cargoDeps = rustPackages.rustPlatform.fetchCargoVendor {
+  cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     hash = "sha256-IRVGJY61HXQDrnMOb9YBzUSnUuoBUyrWXScSAzpgKxk=";
   };
@@ -50,8 +48,8 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cargo
-    rustPackages.rustc
-    rustPackages.rustPlatform.cargoSetupHook
+    rustc
+    rustPlatform.cargoSetupHook
   ];
 
   build-system = [
