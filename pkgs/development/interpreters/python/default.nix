@@ -92,9 +92,9 @@
         major = "3";
         minor = "16";
         patch = "0";
-        suffix = "a1";
+        suffix = "a3";
       };
-      hash = "sha256-3KqQKUNrcj4zQSxoyhfwEwvnMFjkejp8BJy4zfYDTuk=";
+      hash = "sha256-ME+E+Y76227ldmuuZI1k3/F3nlNY3okti4cgFVBmqME=";
       inherit passthruFun;
     };
 
