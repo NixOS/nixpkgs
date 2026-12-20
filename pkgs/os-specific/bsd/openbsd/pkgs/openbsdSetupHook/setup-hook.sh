@@ -1,6 +1,6 @@
 addOpenBSDMakeFlags() {
   prependToVar makeFlags "INCSDIR=${!outputDev}/include"
-  prependToVar makeFlags "MANDIR=${!outputMan}/share/man"
+  prependToVar makeFlags "MANDIR=${!outputMan}/share/man/man"
   # Variables are used to declare dependencies, but we handle them with cc-wrapper
   prependToVar makeFlags "CRTBEGIN="
   prependToVar makeFlags "CRTEND="
