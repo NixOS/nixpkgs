@@ -11214,6 +11214,8 @@ self: super: with self; {
 
   mistralai = callPackage ../development/python-modules/mistralai { };
 
+  mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
+
   mistune = callPackage ../development/python-modules/mistune { };
 
   mistune_2 = callPackage ../development/python-modules/mistune/2.nix { };
