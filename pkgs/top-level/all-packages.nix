@@ -6967,6 +6967,8 @@ with pkgs;
       fusePackages.fuse_3
   );
 
+  futo-restic = callPackage ../by-name/re/restic/futo-restic.nix { };
+
   gpm-ncurses = gpm.override { withNcurses = true; };
 
   btop-cuda = btop.override { cudaSupport = true; };
