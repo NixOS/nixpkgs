@@ -57,6 +57,10 @@ in
 
       systemd.services.systemd-coredumpd.wantedBy = [ "sysinit.target" ];
 
+      # Temporary fix for systemd bug, see https://github.com/NixOS/nixpkgs/pull/598220
+      systemd.services.systemd-coredumpd.unitConfig.ConditionKernelVersion = ">=6.19";
+      systemd.services.systemd-coredump-register.unitConfig.ConditionKernelVersion = ">=6.19";
+
       environment.etc = {
         "systemd/coredump.conf".text = utils.systemdUtils.lib.settingsToSections cfg.settings;
 
