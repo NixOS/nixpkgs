@@ -324,8 +324,6 @@ with pkgs;
     practiceMod = true;
   };
 
-  coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
-
   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
 
   dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
