@@ -19,9 +19,16 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-kFhcbBMymzlJ+2zw7l09LJfCdps26Id+VzOehqrLDWU=";
 
   ldflags = [
+    "-X 'main.Version=${finalAttrs.version}'"
     "-s"
-    "-w"
   ];
+
+  # We want both version correct and disabling updates.
+  # As the update message propose curl | sh / brew instruction
+  postPatch = ''
+    substituteInPlace main.go \
+      --replace-fail 'Version != "0.0.0"' 'false'
+  '';
 
   nativeBuildInputs = [ installShellFiles ];
 
