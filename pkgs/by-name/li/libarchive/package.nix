@@ -8,6 +8,7 @@
   autoreconfHook,
   bzip2,
   glibcLocalesUtf8,
+  libiconv,
   lzo,
   openssl,
   pkg-config,
@@ -119,7 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
     acl
     attr
   ]
-  ++ lib.optional xarSupport libxml2;
+  ++ lib.optional xarSupport libxml2
+  ++ lib.optional (stdenv.hostPlatform.isOpenBSD || stdenv.hostPlatform.isMinGW) libiconv;
 
   # Without this, pkg-config-based dependencies are unhappy
   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
