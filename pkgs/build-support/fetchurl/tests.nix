@@ -85,13 +85,14 @@ let
       '';
     });
 
-  # A fetch whose curl runs `answer` and that must fail after `calls`
-  # calls, with each of `log` in the build log.
+  # A fetch from `urls` whose curl runs `answer` and that must fail after
+  # `calls` calls, with each of `log` in the build log.
   # Not fixed-output: testBuildFailure records the failure as the output.
   testGivesUp =
     {
       name,
       answer,
+      urls ? [ "https://www.example.com/source" ],
       calls ? 1,
       log ? [ ],
     }:
@@ -108,7 +109,7 @@ let
           '')
             {
               name = "test-fetchurl-${name}";
-              url = "https://www.example.com/source";
+              inherit urls;
               hash = emptyFile.outputHash;
               recursiveHash = true;
             }
@@ -393,6 +394,27 @@ in
       exit 18
     '';
     calls = 2;
+    log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
+  };
+
+  # Tests that what an earlier url left behind does not count as progress
+  # of the next one
+  next-url-gives-up = testGivesUp {
+    name = "next-url-gives-up";
+    urls = [
+      "https://www.example.com/source"
+      "https://www.example.org/source"
+    ];
+    answer = ''
+      case "$call" in
+      # the first url sends some data, then nothing more
+      1) printf data >> "$out"; exit 18 ;;
+      2) exit 18 ;;
+      # the second url refuses the connection
+      *) exit 7 ;;
+      esac
+    '';
+    calls = 3;
     log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
   };
 

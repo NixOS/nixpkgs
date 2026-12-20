@@ -61,6 +61,8 @@ tryDownload() {
     echo
     echo "trying $url"
     local size=0 newSize
+    # What an earlier URL left in the target is not progress of this one.
+    if [ -e "$target" ]; then size=$(wc -c < "$target"); fi
 
     success=
 
