@@ -27,7 +27,7 @@
   xdg-utils,
   withLoot ? true,
   withMe3 ? !stdenv.hostPlatform.isAarch64,
-  withUmu ? !stdenv.hostPlatform.isAarch64,
+  withUmu ? true,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
