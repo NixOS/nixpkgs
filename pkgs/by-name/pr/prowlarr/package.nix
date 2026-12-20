@@ -169,6 +169,7 @@ buildDotnetModule {
     maintainers = with lib.maintainers; [
       pizzapim
       nyanloutre
+      connor-grady
     ];
     mainProgram = "Prowlarr";
     # platforms inherited from dotnet-sdk.
