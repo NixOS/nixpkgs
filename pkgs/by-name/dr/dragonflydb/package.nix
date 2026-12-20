@@ -1,9 +1,11 @@
 {
   fetchFromGitHub,
+  fetchpatch,
   lib,
   stdenv,
 
   # Dependencies
+  abseil-cpp_202608,
   c-ares,
   croncpp,
   expected-lite,
@@ -55,31 +57,13 @@
 
 let
   pname = "dragonflydb";
-  version = "2.1.0";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "dragonflydb";
     repo = "dragonfly";
     tag = "v${version}";
-    hash = "sha256-AOSsOLsLL94Q3Nq3Xce7uXLSsSrVVM51rpcyXU6ZEpU=";
-    fetchSubmodules = true;
-  };
-
-  # dragonfly's helio applies patches written against this exact abseil
-  # release (see helio/patches/abseil-20250512.1.patch), so it's pinned here
-  # rather than taken from nixpkgs' abseil-cpp, which tracks a newer version.
-  abseil-cpp-20250512 = fetchFromGitHub {
-    owner = "abseil";
-    repo = "abseil-cpp";
-    tag = "20250512.1";
-    hash = "sha256-eB7OqTO9Vwts9nYQ/Mdq0Ds4T1KgmmpYdzU09VPWOhk=";
-  };
-
-  aws-sdk-cpp-1-11-717 = fetchFromGitHub {
-    owner = "aws";
-    repo = "aws-sdk-cpp";
-    tag = "1.11.717";
-    hash = "sha256-stDZg9dvKljnbZZUHEn1KmlgDdvW6BK7H7RtGk/nyEI=";
+    hash = "sha256-FbHwvBSzNoHDUGBRy1Yc/LCjASQgbftm7aqnmOTKHlA=";
     fetchSubmodules = true;
   };
 
@@ -88,14 +72,6 @@ let
     repo = "dragonbox";
     rev = "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44";
     hash = "sha256-j6swuGgYGfiFcK3iqd4EKTeU92rZHKTbF5T1fcak/ko=";
-  };
-
-  glog-absl = fetchFromGitHub {
-    owner = "romange";
-    repo = "glog";
-    # Head of the Absl branch
-    rev = "a73c809385d17c37030838fe529a9f0713490502";
-    hash = "sha256-68Hx3kIPgyMSdHCUpYr68Cw8V4Umtyd+4VLZc3zUb1s=";
   };
 
   jsoncons-dragonfly = fetchFromGitHub {
@@ -117,8 +93,8 @@ let
   lua-dragonfly = fetchFromGitHub {
     owner = "dragonflydb";
     repo = "lua";
-    rev = "Dragonfly-5.4.6a";
-    hash = "sha256-uLNe+hLihu4wMW/wstGnYdPa2bGPC5UiNE+VyNIYY2c=";
+    rev = "Dragonfly-5.4.9";
+    hash = "sha256-ZbTGKJ2hqpZvvS4aR/zl0NnHCfb63cYXCQJA1IuDvy0=";
   };
 
   mimalloc252 = fetchFromGitHub {
@@ -137,16 +113,14 @@ stdenv.mkDerivation {
     ./external-libs.patch
     ./helio-third-party.patch
     # CVE-2026-111279: unbounded allocation from a negative COUNT
-    # https://github.com/dragonflydb/dragonfly/pull/8653
-    ./bound-negative-count.patch
+    (fetchpatch {
+      url = "https://github.com/dragonflydb/dragonfly/commit/e56ec2f5f2446fa814340815b469fada2df6639c.patch";
+      hash = "sha256-tHDunxyiiVvalkidyJsMBbB+SVP3B+PJiBI0G5d4lL8=";
+    })
   ];
 
   postPatch = ''
     chmod +x helio/blaze.sh
-
-    # xxhash 0.8.4 moved cmake_unofficial/ to build/cmake/
-    substituteInPlace helio/cmake/third_party.cmake \
-      --replace-fail "SOURCE_SUBDIR cmake_unofficial" "SOURCE_SUBDIR build/cmake"
   '';
 
   preConfigure = ''
@@ -155,9 +129,8 @@ stdenv.mkDerivation {
 
     # Copy FetchContent dependencies (in helio/cmake/third_party.cmake)
     # These go to build/_deps/ where FetchContent expects them
-    cp -r --no-preserve=mode,ownership ${abseil-cpp-20250512} build/_deps/abseil_cpp-src
+    cp -r --no-preserve=mode,ownership ${abseil-cpp_202608.src} build/_deps/abseil_cpp-src
     cp -r --no-preserve=mode,ownership ${gbenchmark.src} build/_deps/benchmark-src
-    cp -r --no-preserve=mode,ownership ${glog-absl} build/_deps/glog-src
     cp -r --no-preserve=mode,ownership ${gtest.src} build/_deps/gtest-src
 
     # Copy add_third_party dependencies to deps-nixpkgs
@@ -181,15 +154,6 @@ stdenv.mkDerivation {
     # c-ares is provided as a tarball, extract it
     mkdir -p build/deps-nixpkgs/cares
     tar -xzf ${c-ares.src} -C build/deps-nixpkgs/cares --strip-components=1
-
-    ${
-      if withAws then
-        ''
-          cp -r --no-preserve=mode,ownership ${aws-sdk-cpp-1-11-717} build/deps-nixpkgs/aws-sdk-cpp
-        ''
-      else
-        ""
-    }
 
     ${
       if withGperf then
@@ -251,7 +215,7 @@ stdenv.mkDerivation {
     (lib.cmakeFeature "CMAKE_RANLIB" "${gcc-unwrapped}/bin/gcc-ranlib")
     (lib.cmakeBool "ENABLE_GIT_VERSION" false)
     (lib.cmakeBool "WITH_ASAN" withAsan)
-    (lib.cmakeBool "WITH_AWS" withAws)
+    (lib.cmakeBool "WITH_AWS_CLOUD" withAws)
     (lib.cmakeBool "WITH_GCP" withGcp)
     (lib.cmakeBool "WITH_GPERF" withGperf)
     (lib.cmakeBool "WITH_SEARCH" withSearch)

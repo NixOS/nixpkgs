@@ -1,8 +1,8 @@
 diff --git a/helio/cmake/third_party.cmake b/helio/cmake/third_party.cmake
-index 050b6b0..471ea05 100644
+index ebfe599..dfb5fac 100644
 --- a/helio/cmake/third_party.cmake
 +++ b/helio/cmake/third_party.cmake
-@@ -233,10 +233,9 @@ set(GTEST_ARCHIVE_URL "https://github.com/google/googletest/archive/v${GTEST_VER
+@@ -282,10 +282,9 @@ set(GTEST_ARCHIVE_URL "https://github.com/google/googletest/archive/v${GTEST_VER
  set(GTEST_TARBALL "${CMAKE_BINARY_DIR}/googletest-${GTEST_VERSION}.tar.gz")
  
  # Fetch googletest with retry policy (with archive URL fallback).
@@ -14,7 +14,7 @@ index 050b6b0..471ea05 100644
  )
  
  FetchContent_GetProperties(gtest)
-@@ -248,11 +247,10 @@ endif ()
+@@ -297,11 +296,10 @@ endif ()
  # Fetch benchmark with retry policy
  set(BENCHMARK_URL https://github.com/google/benchmark/archive/v1.9.5.tar.gz)
  set(BENCHMARK_TARBALL "${CMAKE_BINARY_DIR}/benchmark-1.9.5.tar.gz")
@@ -27,33 +27,20 @@ index 050b6b0..471ea05 100644
  )
  
  FetchContent_GetProperties(benchmark)
-@@ -271,11 +269,10 @@ endif ()
+@@ -324,11 +322,10 @@ endif ()
  # Fetch abseil with retry policy
- set(ABSEIL_URL https://github.com/abseil/abseil-cpp/releases/download/20250512.1/abseil-cpp-20250512.1.tar.gz)
- set(ABSEIL_TARBALL "${CMAKE_BINARY_DIR}/abseil-cpp-20250512.1.tar.gz")
+ set(ABSEIL_URL https://github.com/abseil/abseil-cpp/releases/download/20260817.0/abseil-cpp-20260817.0.tar.gz)
+ set(ABSEIL_TARBALL "${CMAKE_BINARY_DIR}/abseil-cpp-20260817.0.tar.gz")
 -fetch_tarball_with_retry(abseil-cpp "${ABSEIL_URL}" "${ABSEIL_TARBALL}")
  
  FetchContent_Declare(
    abseil_cpp
 -  URL "${ABSEIL_TARBALL}"
 +  DOWNLOAD_COMMAND true
-   PATCH_COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../patches/abseil-20250512.1.patch"
+   PATCH_COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../patches/abseil-20260817.0.patch"
    COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../patches/abseil-gcc-undefined-sanitizer-compilation-fix.patch"
  )
-@@ -302,11 +299,7 @@ if (LEGACY_GLOG)
- 
-   FetchContent_Declare(
-     glog
--    GIT_REPOSITORY https://github.com/romange/glog
--    GIT_TAG Absl
--
--    GIT_PROGRESS    TRUE
--    GIT_SHALLOW     TRUE
-+    DOWNLOAD_COMMAND true
-   )
- 
-   FetchContent_GetProperties(glog)
-@@ -376,7 +369,7 @@ if (WITH_GPERF)
+@@ -373,7 +370,7 @@ if (WITH_GPERF)
  
    add_third_party(
      gperf
@@ -62,52 +49,31 @@ index 050b6b0..471ea05 100644
  
      # GIT_SHALLOW TRUE
      # Remove building the unneeded programs (they fail on macos)
-@@ -406,7 +399,7 @@ endif()
+@@ -403,7 +400,7 @@ endif()
  
  add_third_party(
    xxhash
--  URL https://github.com/Cyan4973/xxHash/archive/v0.8.3.tar.gz
+-  URL https://github.com/Cyan4973/xxHash/archive/v0.8.4.tar.gz
 +  DOWNLOAD_COMMAND cp -r ${CMAKE_CURRENT_BINARY_DIR}/deps-nixpkgs/xxhash/. <SOURCE_DIR>
  
    # A bug in xxhash 0.8.1 that searches for a file that doesn't exist
    PATCH_COMMAND touch <SOURCE_DIR>/xxhsum.1
-@@ -417,7 +410,7 @@ add_third_party(
+@@ -418,7 +415,7 @@ add_third_party(
+ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+   add_third_party(
+     uring
+-    URL https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz
++    DOWNLOAD_COMMAND cp -r ${CMAKE_CURRENT_BINARY_DIR}/deps-nixpkgs/uring/. <SOURCE_DIR>
  
- add_third_party(
-   uring
--  URL https://github.com/axboe/liburing/archive/refs/tags/liburing-2.13.tar.gz
-+  DOWNLOAD_COMMAND cp -r ${CMAKE_CURRENT_BINARY_DIR}/deps-nixpkgs/uring/. <SOURCE_DIR>
- 
-   CONFIGURE_COMMAND <SOURCE_DIR>/configure --prefix=${THIRD_PARTY_LIB_DIR}/uring
-   BUILD_COMMAND make -C src
-@@ -426,12 +419,12 @@ add_third_party(
+     CONFIGURE_COMMAND <SOURCE_DIR>/configure --prefix=${THIRD_PARTY_LIB_DIR}/uring
+     BUILD_COMMAND make -C src
+@@ -428,13 +425,12 @@ endif()
  
  add_third_party(
    pugixml
--  URL https://github.com/zeux/pugixml/archive/refs/tags/v1.15.tar.gz
+-  URL https://github.com/zeux/pugixml/archive/refs/tags/v1.16.tar.gz
 +  DOWNLOAD_COMMAND cp -r ${CMAKE_CURRENT_BINARY_DIR}/deps-nixpkgs/pugixml/. <SOURCE_DIR>
  )
- 
- if (WITH_AWS)
-   set (AWS_PATCH_COMMAND patch -p1 -d ${THIRD_PARTY_DIR}/aws/ -i ${CMAKE_CURRENT_LIST_DIR}/../patches/aws-sdk-cpp-1.11.717.patch)
--  set(AWS_CMAKE_PASS_FLAGS "-DBUILD_ONLY=s3 -DNO_HTTP_CLIENT=ON -DENABLE_TESTING=OFF  -DENABLE_CURL_LOGGING=OFF -DAUTORUN_UNIT_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DAWS_SDK_WARNINGS_ARE_ERRORS=OFF -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5")
-+  set(AWS_CMAKE_PASS_FLAGS "-DBUILD_ONLY=s3 -DNO_HTTP_CLIENT=ON -DENABLE_TESTING=OFF  -DENABLE_CURL_LOGGING=OFF -DAUTORUN_UNIT_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DAWS_SDK_WARNINGS_ARE_ERRORS=OFF -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DENFORCE_SUBMODULE_VERSIONS=OFF")
- 
-   if (OPENSSL_CRYPTO_LIBRARY AND OPENSSL_INCLUDE_DIR)
-     string(APPEND AWS_CMAKE_PASS_FLAGS " -Dcrypto_LIBRARY=${OPENSSL_CRYPTO_LIBRARY} -Dcrypto_INCLUDE_DIR=${OPENSSL_INCLUDE_DIR}")
-@@ -449,10 +442,7 @@ if (WITH_AWS)
- 
-   add_third_party(
-     aws
--    GIT_REPOSITORY https://github.com/aws/aws-sdk-cpp.git
--    GIT_TAG 1.11.717
--    GIT_SHALLOW TRUE
--    GIT_CONFIG      submodule.recurse=1 submodule.fetchJobs=10
-+    DOWNLOAD_COMMAND cp -r ${CMAKE_CURRENT_BINARY_DIR}/deps-nixpkgs/aws-sdk-cpp/. <SOURCE_DIR>
-     PATCH_COMMAND "${AWS_PATCH_COMMAND}"
-     CMAKE_PASS_FLAGS "${AWS_CMAKE_PASS_FLAGS}"
-     LIB libaws-cpp-sdk-s3.a libaws-cpp-sdk-core.a libaws-crt-cpp.a libaws-c-mqtt.a libaws-c-event-stream.a libaws-c-s3.a libaws-c-auth.a  libaws-c-http.a libaws-c-io.a libs2n.a libaws-c-compression.a libaws-c-cal.a libaws-c-sdkutils.a libaws-checksums.a libaws-c-common.a
-@@ -461,8 +451,7 @@ endif()
  
  add_third_party(
    rapidjson
@@ -117,7 +83,7 @@ index 050b6b0..471ea05 100644
    CMAKE_PASS_FLAGS "-DRAPIDJSON_BUILD_TESTS=OFF -DRAPIDJSON_BUILD_EXAMPLES=OFF \
                      -DRAPIDJSON_BUILD_DOC=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
    LIB "none"
-@@ -470,14 +459,14 @@ add_third_party(
+@@ -442,14 +438,14 @@ add_third_party(
  
  add_third_party(
    cares
@@ -134,7 +100,7 @@ index 050b6b0..471ea05 100644
    SOURCE_SUBDIR "build/cmake"
  
    # for debug pass : "CFLAGS=-fPIC -O0 -ggdb"
-@@ -486,8 +475,7 @@ add_third_party(
+@@ -458,8 +454,7 @@ add_third_party(
  
  add_third_party(
    expected
