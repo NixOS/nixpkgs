@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoLock.lockFile = ./Cargo.lock;
 
   postPatch = ''
-    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
     substituteInPlace Makefile \
       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
     substituteInPlace src/generator.rs \
@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preBuild = ''
     # embedded into the binary at build time
-    # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
+    # https://github.com/systemd/zram-generator/blob/v1.2.1/Makefile#LL11-L11C56
     export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
   '';
 
