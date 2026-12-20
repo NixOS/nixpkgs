@@ -29,14 +29,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "qpsolvers";
-  version = "4.13.0";
+  version = "4.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "qpsolvers";
     repo = "qpsolvers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JgrfHyZ5bhD5XBuxZsASnmFU080XZs0EjdOOj5Lr1Hg=";
+    hash = "sha256-qm61oSWdOFzUjsuVHNFlws0xBaXrnpYgbuDI+1RPw4s=";
   };
 
   build-system = [ flit-core ];
