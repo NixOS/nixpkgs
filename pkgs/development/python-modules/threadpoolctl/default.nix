@@ -6,6 +6,7 @@
   pytestCheckHook,
   numpy,
   scipy,
+  stdenv,
 }:
 
 buildPythonPackage rec {
@@ -42,6 +43,10 @@ buildPythonPackage rec {
     "test_threadpool_limits_by_prefix"
     "test_threadpool_limits_function_with_side_effect"
     "test_threadpool_limits_manual_restore"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # numpy only subprocess doesn't load BLAS as expected
+    "test_get_cached_controller"
   ];
 
   pythonImportsCheck = [ "threadpoolctl" ];

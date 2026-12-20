@@ -1,0 +1,28 @@
+From 7af1fe21530629313b9b52ab46498fcbb8ff54c3 Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Sat, 12 Dec 2026 18:58:12 +0000
+Subject: [PATCH] TEST: allowlist PyAV cuarray in video format dtype test
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PyAV 19.1.0 exposes the no-component hw format cuarray, which breaks
+test_video_format_to_dtype the same way as other fake formats.
+
+Co-authored-by: Sebastian Wallkötter <sebastian@wallkoetter.net>
+---
+ tests/test_pyav.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/test_pyav.py b/tests/test_pyav.py
+index c0ae3bde1..a1e9a5435 100644
+--- a/tests/test_pyav.py
++++ b/tests/test_pyav.py
+@@ -134,6 +134,7 @@ def test_video_format_to_dtype():
+     # from these so we have to raise instead.
+     fake_formats = [
+         "amf",
++        "cuarray",
+         "cuda",
+         "d3d11",
+         "d3d11va_vld",
