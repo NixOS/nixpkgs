@@ -22,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   installPhase = ''
+    runHook preInstall
+
     install -Dm755 build/bin/bootgen $out/bin/bootgen
+
+    runHook postInstall
   '';
 
   passthru.updateScript = nix-update-script { };
