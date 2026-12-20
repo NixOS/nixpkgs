@@ -111,7 +111,10 @@ stdenv.mkDerivation {
   meta = {
     description = "Privacy-first browser without distractions";
     homepage = "https://helium.computer/";
-    license = lib.licenses.gpl3Only;
+    license = with lib.licenses; [
+      gpl3Only
+      bsd3
+    ];
     maintainers = with lib.maintainers; [ ippyaku ];
     platforms = [
       "x86_64-linux"
