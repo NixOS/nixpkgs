@@ -234,7 +234,11 @@ let
             null;
         extensions = {
           staticLibrary = if final.isWindows then ".lib" else ".a";
-          library = if final.isStatic then final.extensions.staticLibrary else final.extensions.sharedLibrary;
+          library =
+            if final.isStatic || !final.hasSharedLibraries then
+              final.extensions.staticLibrary
+            else
+              final.extensions.sharedLibrary;
           executable = if (final.isWindows || final.isCygwin) then ".exe" else "";
 
           ${if final.hasSharedLibraries then "sharedLibrary" else null} =
