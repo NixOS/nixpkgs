@@ -1,0 +1,55 @@
+{
+  "canary": {
+    "aarch64-darwin": {
+      "version": "2.0.102033",
+      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102033/full.distro",
+      "hash": "sha256:7eda670e9a93d9d7b269583380f9cc84a84780bc2254d469e57e2bcac2e4a8ca"
+    },
+    "x86_64-linux": {
+      "version": "2.0.102033",
+      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102033/full.distro",
+      "hash": "sha256:e9a6af227acc6506fa3f3e5f2d8ddca8384c7551f193fd323f95179b10fe795e"
+    }
+  },
+  "development": {
+    "aarch64-darwin": {
+      "version": "2.0.101991",
+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101991/full.distro",
+      "hash": "sha256:4abe369982a2b29f14d7c49e0ea9c6ec8d41247dd356fe65e67c2886b2733b7f"
+    },
+    "aarch64-linux": {
+      "version": "2.0.2",
+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro",
+      "hash": "sha256:86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403"
+    },
+    "x86_64-linux": {
+      "version": "2.0.101991",
+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101991/full.distro",
+      "hash": "sha256:9f61eb27b665b2cdb22d77c286f62041c1a603a37b678565e51e9d8d95f1e141"
+    }
+  },
+  "ptb": {
+    "aarch64-darwin": {
+      "version": "2.0.101966",
+      "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101966/full.distro",
+      "hash": "sha256:6cbbfd4724b2d448c4bedf8024054ece3043f2fc5fc8041d7fcf2c11f9a558c5"
+    },
+    "x86_64-linux": {
+      "version": "2.0.101966",
+      "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101966/full.distro",
+      "hash": "sha256:cc55727a5e7cf3274d5e37e4b359918190f8cbf4efbb11abcb26658c663c201a"
+    }
+  },
+  "stable": {
+    "aarch64-darwin": {
+      "version": "2.0.101989",
+      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101989/full.distro",
+      "hash": "sha256:1cf1387c7230442bb59565cc117f92edd3484f825f422bd0a57648fb0ee0205a"
+    },
+    "x86_64-linux": {
+      "version": "2.0.101989",
+      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
+      "hash": "sha256:8db3777b002af772e2d6240ce61cb8360a52ab2f3bd8ba2e8caeed51e3862a6e"
+    }
+  }
+}
