@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-multi-rtmp";
-  version = "0.7.4.5";
+  version = "0.8.0.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "sorayuki";
     repo = "obs-multi-rtmp";
     tag = finalAttrs.version;
-    hash = "sha256-A0hhbdfpCZZedXt6pWOGA3h2TdpzYccm8do7OgAe2vY=";
+    hash = "sha256-E4bmLyUmUCmHHeoHzTrqEn7umb1OIEjkzhYitw1kqHc=";
   };
 
   nativeBuildInputs = [ cmake ];
