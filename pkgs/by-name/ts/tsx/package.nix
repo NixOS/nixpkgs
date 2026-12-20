@@ -101,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
     versionCheckHook
   ];
   doInstallCheck = true;
+  # testing just `--version` misses a broken loader
+  postInstallCheck = ''
+    $out/bin/tsx -e 'enum E { A }'
+  '';
 
   passthru.updateScript = nix-update-script { };
 
