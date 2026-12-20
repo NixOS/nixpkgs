@@ -88,9 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
     open -na "$out/Applications/Tenacity.app" --args "\$@"
     EOF
     chmod +x "$out/bin/tenacity"
-
-    # Only contains a static library that is already linked into the tenacity binary
-    rm -r $out/lib
   '';
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
