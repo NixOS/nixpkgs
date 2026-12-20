@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "llmserve";
-  version = "0.0.10";
+  version = "0.0.11";
 
   src = fetchFromGitHub {
     owner = "AlexsJones";
     repo = "llmserve";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V0DtCjTQhgfO/WQy/OZc2ayDY9nl2YzstCnsoRAJDFo=";
+    hash = "sha256-uN873bSIgyUUSYk5v2Reu0i8Ueei7g8xlmQQHNme9cE=";
   };
 
-  cargoHash = "sha256-5svPhLTpWfJgDVNyoytF42efiXzSZ2vbbrglSuNl3Ck=";
+  cargoHash = "sha256-ljuxWEgz2hctL4QO+UuvYlM/BwgyuRmKWlnRnzwnqzY=";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
