@@ -296,6 +296,15 @@ with haskellLib;
   # https://github.com/typeclasses/options/pull/2
   options = doJailbreak super.options;
 
+  dhall = appendPatches [
+    (pkgs.fetchpatch {
+      name = "allow-template-haskell-2.24-and-time-1.15";
+      url = "https://github.com/dhall-lang/dhall-haskell/commit/f741afffafc3131cc5a8dd896749c35ed49bfd0a.patch";
+      relative = "dhall";
+      hash = "sha256-QOCjKUN0OaP+SseTHgYLmesVRVMP9I81/Q9zZJYqgPA=";
+    })
+  ] super.dhall;
+
   #
   # Test suite issues
   #
