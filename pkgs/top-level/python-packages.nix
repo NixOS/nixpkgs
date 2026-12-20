@@ -9818,6 +9818,8 @@ self: super: with self; {
 
   libwiipy = callPackage ../development/python-modules/libwiipy { };
 
+  libtwlpy = callPackage ../development/python-modules/libtwlpy { };
+
   libcap_ng = callPackage (
     {
       python,
