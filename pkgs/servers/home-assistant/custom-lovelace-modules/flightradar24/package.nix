@@ -15,7 +15,7 @@ stdenv.mkDerivation {
     runHook preInstall
 
     mkdir $out
-    cp custom_components/flightradar24/frontend/flightradar24-card.js $out/
+    cp custom_components/flightradar24/frontend/flightradar24-*.js $out/
 
     runHook postInstall
   '';
