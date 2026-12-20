@@ -292,6 +292,10 @@ with haskellLib;
   # https://github.com/typeclasses/monads-tf/pull/3
   monads-tf = doJailbreak super.monads-tf;
 
+  # 2026-12-20: allow options 4.22 & containers 0.8
+  # https://github.com/typeclasses/options/pull/2
+  options = doJailbreak super.options;
+
   #
   # Test suite issues
   #
