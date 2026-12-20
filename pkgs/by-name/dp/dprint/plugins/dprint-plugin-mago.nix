@@ -1,5 +1,10 @@
-{ mkDprintPlugin }:
+{ mkDprintRustPlugin, rustPackages_1_100 }:
 
-mkDprintPlugin {
+mkDprintRustPlugin {
   pname = "dprint-plugin-mago";
+  rustPlatform = rustPackages_1_100.rustPlatform;
+  cargoBuildFlags = [
+    "--features"
+    "wasm"
+  ];
 }
