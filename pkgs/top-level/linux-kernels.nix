@@ -693,7 +693,7 @@ in
   );
 
   packageAliases = {
-    linux_default = packages.linux_6_18;
+    linux_default = packages.linux_7_3;
     # Update this when adding the newest kernel major version!
     linux_latest = packages.linux_7_3;
   }
