@@ -30,19 +30,26 @@ let
   # Electron version: devDependencies.electron in upstream package.json
   electron = electron_45;
   epic-integration = callPackage ./epic-integration.nix { };
-  helpersDir = "$out/share/heroic/resources/app.asar.unpacked/build/bin";
+  resourcesDir =
+    if stdenv.hostPlatform.isDarwin then
+      "$out/Applications/Heroic.app/Contents/Resources"
+    else
+      "$out/share/heroic/resources";
+  helpersDir = "${resourcesDir}/app.asar.unpacked/build/bin";
   # Helper versions: RELEASE_TAGS in upstream meta/downloadHelperBinaries.ts
-  linuxHelpers = lib.concatMapStringsSep " " lib.getExe [
-    aurelia
-    butler
-    comet-gog
-    gogdl
-    legendary-gl
-    nile
-    vulkan-helper
-  ];
-  # Heroic looks up helpers by Node's arch name (x64, arm64).
-  linuxHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/linux";
+  nativeHelpers = lib.concatMapStringsSep " " lib.getExe (
+    [
+      aurelia
+      butler
+      comet-gog
+      gogdl
+      legendary-gl
+      nile
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [ vulkan-helper ]
+  );
+  # Heroic looks up helpers by Node's arch (x64, arm64) and platform (linux, darwin) names.
+  nativeHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/${stdenv.hostPlatform.node.platform}";
   # Pinned, because our FODs are not guaranteed to be stable between major versions.
   pnpm = pnpm_12;
 in
@@ -68,10 +75,22 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
+    # Our helpers are added after packing, so they aren't in the asar's file list.
+    # Look for them on disk, or Heroic falls back to the x64 directory on arm64.
+    substituteInPlace src/backend/utils.ts \
+      --replace-fail "existsSync(archSpecificPath)" "existsSync(fixAsarPath(archSpecificPath))"
+    # GNU arch from coreutils doesn't have -x86_64, so Rosetta is never found if it comes first in PATH.
+    substituteInPlace src/backend/utils.ts \
+      --replace-fail "'arch -x86_64" "'/usr/bin/arch -x86_64"
     substituteInPlace src/frontend/screens/Game/GameSubMenu/__tests__/GameSubMenu.test.tsx \
       --replace-fail "frontend/helpers/steamPrefix" "common/steamPrefix"
     substituteInPlace src/frontend/screens/Settings/sections/LogSettings/__tests__/LogSettings.test.tsx \
       --replace-fail "sideloadedLibrary: []" "humbleBundle: { library: [] }, sideloadedLibrary: []"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # These expect Flatpak Steam and Proton, which only exist on Linux
+    rm src/backend/__tests__/config_steam_path.test.ts
+    rm src/backend/wine/manager/__tests__/architecture.test.ts
   '';
 
   nativeBuildInputs = [
@@ -79,8 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmConfigHook
     pnpm
     makeWrapper
-    desktop-file-utils
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ desktop-file-utils ];
 
   # Stop the electron npm package from downloading its binary; we use nixpkgs' electron.
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -88,14 +107,19 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
+    # electronDist needs to be writable on darwin
+    cp -r ${electron.dist} electron-dist
+    chmod -R u+w electron-dist
+
     pnpm --offline build
     # npmRebuild: Heroic has no native modules, so skip rebuilding them for electron.
     pnpm --offline electron-builder \
       --dir \
-      -c.electronDist=${electron.dist} \
+      -c.electronDist=electron-dist \
       -c.electronVersion=${electron.version} \
       -c.extraMetadata.desktopName=${appId}.desktop \
-      -c.npmRebuild=false
+      -c.npmRebuild=false \
+      -c.mac.identity=null
 
     runHook postBuild
   '';
@@ -116,41 +140,60 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
     # Skip default_app.asar and app-update.yml; unused with nixpkgs' electron.
-    mkdir -p $out/share/heroic/resources
-    cp -r dist/*-unpacked/resources/app.asar{,.unpacked} $out/share/heroic/resources
+    mkdir -p ${resourcesDir}
+    cp -r dist/*-unpacked/resources/app.asar{,.unpacked} ${resourcesDir}
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/Applications
+    cp -r dist/mac*/Heroic.app $out/Applications
+  ''
+  + ''
 
     runHook postInstall
   '';
 
-  postInstall = ''
-    # Upstream's desktop file targets the Flatpak's heroic-run wrapper.
-    desktop-file-install --dir $out/share/applications \
-      --set-key=Exec --set-value="heroic %u" \
-      --set-key=StartupWMClass --set-value=${appId} \
-      flatpak/${appId}.desktop
-    for icon in public/icons/*.png; do
-      install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
-    done
+  postInstall =
+    lib.optionalString stdenv.hostPlatform.isLinux ''
+      # Upstream's desktop file targets the Flatpak's heroic-run wrapper.
+      desktop-file-install --dir $out/share/applications \
+        --set-key=Exec --set-value="heroic %u" \
+        --set-key=StartupWMClass --set-value=${appId} \
+        flatpak/${appId}.desktop
+      for icon in public/icons/*.png; do
+        install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
+      done
 
-    # Replace the bundled helper binaries with ours.
-    rm -r ${helpersDir}
-    install -d ${linuxHelpersDir} ${helpersDir}/x64/win32
-    ln -st ${linuxHelpersDir} ${linuxHelpers}
+      # The source bundles a prebuilt vulkan-helper for Linux, use ours instead.
+      rm -r ${helpersDir}
+    ''
+    + ''
+      install -d ${nativeHelpersDir} ${helpersDir}/x64/win32
+      ln -st ${nativeHelpersDir} ${nativeHelpers}
 
-    # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
-    cp -t ${helpersDir}/x64/win32 \
-      ${comet-gog.dummy-service}/GalaxyCommunication.exe \
-      ${epic-integration}/EpicGamesLauncher.exe
+      # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
+      cp -t ${helpersDir}/x64/win32 \
+        ${comet-gog.dummy-service}/GalaxyCommunication.exe \
+        ${epic-integration}/EpicGamesLauncher.exe
 
-    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
-  '';
+      makeWrapper ${
+        if stdenv.hostPlatform.isDarwin then
+          "$out/Applications/Heroic.app/Contents/MacOS/Heroic"
+        else
+          lib.getExe electron
+      } $out/bin/heroic "''${makeWrapperArgs[@]}"
+    '';
 
-  doInstallCheck = true;
+  # Electron aborts in the darwin build sandbox
+  doInstallCheck = stdenv.hostPlatform.isLinux;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   makeWrapperArgs = [
     "--inherit-argv0"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     "--set"
     "ELECTRON_FORCE_IS_PACKAGED"
     "1"
@@ -194,8 +237,7 @@ stdenv.mkDerivation (finalAttrs: {
       DieracDelta
       baksa
     ];
-    # Heroic may work on nix-darwin, but it needs a dedicated maintainer for the platform.
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
     mainProgram = "heroic";
   };
 })
