@@ -3,6 +3,7 @@
   runCommand,
   stdenv,
   llvm,
+  llvm_meta,
   lld,
   version,
   release_version,
@@ -25,8 +26,9 @@ runCommand "${pname}-${version}"
       inherit llvm lld;
     };
     __structuredAttrs = true;
-    meta = {
-      inherit (llvm.meta) teams;
+    meta = llvm_meta // {
+      description = "LLVM binary utilities for manipulating object files and archives";
+      homepage = "https://llvm.org/docs/CommandGuide/";
     };
   }
   ''
