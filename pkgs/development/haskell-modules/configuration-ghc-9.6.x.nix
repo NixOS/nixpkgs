@@ -226,13 +226,16 @@ in
         floskell = doJailbreak super.floskell;
         fourmolu = dontCheck (doJailbreak self.fourmolu_0_15_0_0);
         ghcide = super.ghcide;
-        haskell-language-server = addBuildDepends [
-          self.retrie
-          self.floskell
-          self.markdown-unlit
-          self.stan
-          self.trial
-        ] super.haskell-language-server;
+        haskell-language-server = lib.pipe super.haskell-language-server [
+          (addBuildDepends [
+            self.retrie
+            self.floskell
+            self.markdown-unlit
+            self.stan
+            self.trial
+          ])
+          (addBuildTool self.buildHaskellPackages.markdown-unlit)
+        ];
         hls-plugin-api = super.hls-plugin-api;
         hlint = self.hlint_3_8;
         lsp-types = super.lsp-types;
