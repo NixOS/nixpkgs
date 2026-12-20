@@ -26,6 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
   ];
 
+  # Metal requires Apple's proprietary shader compiler.
+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    (lib.cmakeBool "JPH_USE_MTL" false)
+    # Without Metal, UnitTests needs an explicit CoreFoundation link for CFBundle.
+    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-framework CoreFoundation")
+  ];
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
