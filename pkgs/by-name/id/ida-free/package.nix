@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = requireFile {
     name = "ida-free-pc_${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}_x64linux.run";
-    url = "https://my.hex-rays.com/dashboard/download-center/installers/release/${finalAttrs.version}/ida-free";
+    url = "https://my.hex-rays.com/dashboard/download-center/installers/release/ida-free/${finalAttrs.version}";
     hash = "sha256-eSX6/nT9joEMs48qFq92qT8Qr25B38xy4FxxaPIOwLw=";
   };
 
