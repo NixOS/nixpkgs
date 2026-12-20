@@ -55,5 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ raskin ];
     platforms = lib.platforms.linux;
+    knownVulnerabilities = [
+      "The source repository has been archived and unmaintained upstream since 2021-08-22."
+    ];
   };
 })

@@ -592,7 +592,6 @@ package-maintainers:
     - nix-tree
   wolfgangwalther:
     - hpc-codecov
-    - postgres-websockets
     - postgrest
   zowoq:
     - ShellCheck

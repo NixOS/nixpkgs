@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
