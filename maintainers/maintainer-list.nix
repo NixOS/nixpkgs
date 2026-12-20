@@ -7418,6 +7418,11 @@
     github = "DevelopmentCats";
     githubId = 176868952;
   };
+  devfbe = {
+    name = "Felix Becker";
+    github = "devfbe";
+    githubId = 94182658;
+  };
   devhell = {
     email = ''"^"@regexmail.net'';
     github = "devhell";
