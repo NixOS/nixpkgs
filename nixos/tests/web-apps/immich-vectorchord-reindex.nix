@@ -14,7 +14,7 @@
 
       services.immich = {
         enable = true;
-        environment.IMMICH_LOG_LEVEL = "verbose";
+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
       };
 
       services.postgresql.extensions = lib.mkForce (
