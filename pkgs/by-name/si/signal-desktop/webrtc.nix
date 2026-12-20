@@ -51,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "signal-webrtc";
   version = finalAttrs.gclientDeps."src".path.tag;
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   gclientDeps = gclient2nix.importGclientDeps ./webrtc-sources.json;
   sourceRoot = "src";
 
