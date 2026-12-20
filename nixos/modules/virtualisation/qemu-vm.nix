@@ -106,8 +106,10 @@ let
       device =
         if cfg.qemu.diskInterface == "scsi" then
           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
+        else if cfg.qemu.diskInterface == "virtio" then
+          "-device virtio-blk-pci,${deviceOpts}"
         else
-          "-device virtio-blk-pci,${deviceOpts}";
+          "-device ide-hd,${deviceOpts}";
     in
     "-drive ${driveOpts} ${device}";
 
