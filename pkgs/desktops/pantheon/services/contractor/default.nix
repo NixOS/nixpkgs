@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation rec {
   pname = "contractor";
-  version = "0.3.5";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "contractor";
     rev = version;
-    hash = "sha256-S6HFX4pyWasrxPkplVh2FJ0XoAqiDc7lNQjQT//hHOs=";
+    hash = "sha256-/XXufVMVBeCX7ghoUpQeSFVBVKckMqFWwBnLd9CbAAE=";
   };
 
   nativeBuildInputs = [
