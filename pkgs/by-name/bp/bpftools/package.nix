@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     readline
   ];
 
+  strictDeps = true;
+
   preConfigure = ''
     patchShebangs scripts/bpf_doc.py
 
@@ -71,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 -t $out/bin bpf_asm
     install -Dm755 -t $out/bin bpf_dbg
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/libbpf/bpftool";
