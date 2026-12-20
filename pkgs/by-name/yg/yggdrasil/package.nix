@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "yggdrasil";
-  version = "0.5.15";
+  version = "0.5.16";
 
   src = fetchFromGitHub {
     owner = "yggdrasil-network";
     repo = "yggdrasil-go";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Z8niRksjOC6ZPx6Ot9QG9R3ZLWIJBTIjwGEa2EvBlg8=";
+    hash = "sha256-yiYKcQ9Nk4kn7sKVcD0mWQiWwRcxFRRRwDjPQZJVtPc=";
   };
 
-  vendorHash = "sha256-pZjyeDNZFpXhFUs50JzBmo46jQv66YghT6OzuOh6eDg=";
+  vendorHash = "sha256-5ztbjSKXSxD0gzokdg/SVJjeocW5/ytcihB1sqC4OTc=";
 
   # These tests require root, but look up the build user before skipping.
   # Sandboxed Darwin build UIDs may have no account database entry.
