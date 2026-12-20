@@ -211,9 +211,9 @@
   };
 
   c-sharp = {
-    version = "0.23.5";
+    version = "0.25.0";
     url = "github:tree-sitter/tree-sitter-c-sharp";
-    hash = "sha256-N5AAlwQFGGi47cj0m7Te08bA486gwY6NBOx4Qcy4lpo=";
+    hash = "sha256-9uLuI5EwUSyMRPqpyGUkqSIS5OkNZLXYQ3+6v3W+5/s=";
     meta = {
       license = lib.licenses.mit;
     };
