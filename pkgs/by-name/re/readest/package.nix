@@ -1,15 +1,12 @@
 {
   lib,
-  addDriverRunpath,
   alsa-lib,
-  autoAddDriverRunpath,
   autoPatchelfHook,
   cargo-tauri,
   cef-binary,
   fetchFromGitHub,
   fetchPnpmDeps,
   gtk3,
-  libGL,
   libpulseaudio,
   librsvg,
   libx11,
@@ -108,7 +105,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    autoAddDriverRunpath
     autoPatchelfHook
     cargo-tauri.hook
     nodejs
@@ -167,15 +163,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # The opener plugin uses xdg-open to launch the browser for OAuth.
       --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"
 
-      # CEF dlopens PulseAudio; ANGLE needs libGL and GPU drivers.
-      # Provide search paths for loads originating in the separate CEF libraries.
-      --prefix LD_LIBRARY_PATH : "${
-        lib.makeLibraryPath [
-          addDriverRunpath.driverLink
-          libGL
-          libpulseaudio
-        ]
-      }"
+      # CEF dlopens PulseAudio.
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpulseaudio ]}"
     )
   '';
 
