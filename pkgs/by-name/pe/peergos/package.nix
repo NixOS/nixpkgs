@@ -41,13 +41,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "peergos";
-  version = "1.46.0";
+  version = "1.50.0";
 
   src = fetchFromGitHub {
     owner = "Peergos";
     repo = "web-ui";
     rev = "v${version}";
-    hash = "sha256-47Op9hpmekoCkGz+9Nx9XuNS1uJZq7VT3fF/reYummk=";
+    hash = "sha256-DCigW7dQS/4Ok8HCF6K/RmMR8h2YVqXqjOo2g88teYM=";
     fetchSubmodules = true;
   };
 
