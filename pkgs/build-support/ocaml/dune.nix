@@ -43,7 +43,17 @@ lib.extendMkDerivation {
       {
         name = "ocaml${ocaml.version}-${pname}-${finalAttrs.version}";
 
-        strictDeps = true;
+        __structuredAttrs =
+          if args ? structuredAttrs then
+            lib.warn "Explicitly setting `__structuredAttrs` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
+          else
+            true;
+
+        strictDeps =
+          if args ? strictDeps then
+            lib.warn "Explicitly setting `strictDeps` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
+          else
+            true;
 
         # OCaml libraries, and the dependencies they propagate, are only needed
         # to build other packages. Unless the package chooses its outputs,
