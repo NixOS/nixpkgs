@@ -377,17 +377,13 @@ in
             path = "/etc/ssh/ssh_host_rsa_key";
           }
           {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
-          }
-          {
             type = "mldsa44-ed25519";
             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
           }
           {
             type = "ecdsa";
-            bits = 384;
-            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
+            bits = 521;
+            path = "/etc/ssh/ssh_host_ecdsa_nistp521_key";
           }
         ];
         example = [
@@ -398,8 +394,9 @@ in
             openSSHFormat = true;
           }
           {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
+            type = "ecdsa";
+            bits = 521;
+            path = "/etc/ssh/ssh_host_ecdsa_key";
             comment = "key comment";
           }
         ];
