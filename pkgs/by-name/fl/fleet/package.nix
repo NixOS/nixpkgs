@@ -9,20 +9,24 @@
   buildGoModule,
   go-bindata,
   versionCheckHook,
+  nix-update-script,
 }:
 let
   pname = "fleet";
-  version = "4.96.1";
+  version = "5.0.1";
   src = fetchFromGitHub {
     owner = "fleetdm";
     repo = "fleet";
     tag = "fleet-v${version}";
-    hash = "sha256-cwsxvan19BwG6IJ5ThcT4Zqm3JFldAadKCmhzYYI/Es=";
+    hash = "sha256-E9QABFRVEjMME14ih7Hr4eBNL4rvsZulfe3aROnTYzc=";
   };
 
   frontend = stdenvNoCC.mkDerivation {
     pname = "${pname}-frontend";
     inherit version src;
+
+    __structuredAttrs = true;
+    strictDeps = true;
 
     nativeBuildInputs = [
       yarnConfigHook
@@ -32,7 +36,7 @@ let
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = src + "/yarn.lock";
-      hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
+      hash = "sha256-/lxXrSURua5+5Eb9QbDwG3B1DxNhxnaiXCoc1yVwzIU=";
     };
 
     NODE_ENV = "production";
@@ -58,7 +62,9 @@ in
 buildGoModule (finalAttrs: {
   inherit pname version src;
 
-  vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
+  __structuredAttrs = true;
+
+  vendorHash = "sha256-0/KCVxlG/tc1JtJWhzxIdj0WgE5GdX5QKR4POCk+WgM=";
 
   subPackages = [
     "cmd/fleet"
@@ -92,6 +98,14 @@ buildGoModule (finalAttrs: {
 
   passthru = {
     inherit frontend;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "^fleet-v(\\d+\\.\\d+\\.\\d+)$"
+        "--subpackage"
+        "frontend"
+      ];
+    };
   };
 
   meta = {
@@ -103,6 +117,7 @@ buildGoModule (finalAttrs: {
       asauzeau
       lesuisse
       bddvlpr
+      mfairley
     ];
     mainProgram = "fleet";
   };
