@@ -1101,6 +1101,15 @@
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw="
   },
+  "pocket-id_pocketid": {
+    "hash": "sha256-WG2MmgojOd0FDYtap3KBh8WJv4Wt2ZK1oLmNnMnG5FI=",
+    "homepage": "https://registry.terraform.io/providers/pocket-id/pocketid",
+    "owner": "pocket-id",
+    "repo": "terraform-provider-pocketid",
+    "rev": "v3.1.0",
+    "spdx": "MIT",
+    "vendorHash": "sha256-dX3VW+4k/4A++qU3Z48jKQzxXYZyKZineTdXFNHWyzQ="
+  },
   "poseidon_ct": {
     "hash": "sha256-Y0hBXxd9Ll5DY6hljZlI2QpTM/lWBZomQ47iAHbNuAs=",
     "homepage": "https://registry.terraform.io/providers/poseidon/ct",
