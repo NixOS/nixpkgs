@@ -20,10 +20,8 @@ broken-packages:
   - AC-MiniTest # failure in job https://hydra.nixos.org/build/233216015 at 2023-09-02
   - AC-Terminal # failure in job https://hydra.nixos.org/build/233192747 at 2023-09-02
   - AC-VanillaArray # failure in job https://hydra.nixos.org/build/233216801 at 2023-09-02
-  - accelerate-fftw # failure in job https://hydra.nixos.org/build/296049868 at 2025-05-02
   - accelerate-llvm-native # passes -march=native to get CPU info at _compile time_ which needs to be patched out, currently the cc-wrapper warning fails the build anyway, https://github.com/AccelerateHS/accelerate-llvm/issues/117
   - accelerate-random # failure in job https://hydra.nixos.org/build/296049869 at 2025-05-02
-  - accelerate-utility # failure in job https://hydra.nixos.org/build/296049871 at 2025-05-02
   - accentuateus # failure in job https://hydra.nixos.org/build/233253627 at 2023-09-02
   - access-time # failure in job https://hydra.nixos.org/build/233246051 at 2023-09-02
   - accuerr # failure in job https://hydra.nixos.org/build/233220965 at 2023-09-02
@@ -155,8 +153,6 @@ broken-packages:
   - amazon-emailer # failure in job https://hydra.nixos.org/build/233220018 at 2023-09-02
   - amazon-products # failure in job https://hydra.nixos.org/build/233193877 at 2023-09-02
   - amazonka-contrib-rds-utils # failure building library in job https://hydra.nixos.org/build/237240275 at 2023-10-21
-  - amazonka-dynamodb # failure in job https://hydra.nixos.org/build/295091412 at 2025-04-22
-  - amazonka-dynamodb-streams # failure in job https://hydra.nixos.org/build/295091422 at 2025-04-22
   - amazonka-iam-policy # failure in job https://hydra.nixos.org/build/233233098 at 2023-09-02
   - amazonka-mtl # failure in job https://hydra.nixos.org/build/295091544 at 2025-04-22
   - AMI # failure in job https://hydra.nixos.org/build/233232505 at 2023-09-02
@@ -808,7 +804,6 @@ broken-packages:
   - cipher-des # failure in job https://hydra.nixos.org/build/233232112 at 2023-09-02
   - circle # failure in job https://hydra.nixos.org/build/252722965 at 2024-03-16
   - circlehs # failure in job https://hydra.nixos.org/build/233246591 at 2023-09-02
-  - circuit-notation # failure in job https://hydra.nixos.org/build/309812708 at 2025-10-15
   - citeproc-hs # failure in job https://hydra.nixos.org/build/233254388 at 2023-09-02
   - cj-token # failure in job https://hydra.nixos.org/build/233253928 at 2023-09-02
   - cjk # failure in job https://hydra.nixos.org/build/233258734 at 2023-09-02
@@ -1048,7 +1043,6 @@ broken-packages:
   - convexHullNd # failure in job https://hydra.nixos.org/build/307517560 at 2025-09-19
   - cookie-tray # failure in job https://hydra.nixos.org/build/295092527 at 2025-04-22
   - cooklang-hs # failure in job https://hydra.nixos.org/build/295092511 at 2025-04-22
-  - copilot-bluespec # failure in job https://hydra.nixos.org/build/253685418 at 2024-03-31
   - copilot-frp-sketch # copilot >=3.7 && <3.8,
   - copilot-sbv # failure in job https://hydra.nixos.org/build/323973373 at 2026-03-12
   - copilot-verifier # failure in job https://hydra.nixos.org/build/297024747 at 2025-05-14
@@ -1338,7 +1332,6 @@ broken-packages:
   - dhall-fly # failure in job https://hydra.nixos.org/build/233220306 at 2023-09-02
   - dhall-recursive-adt # failure in job https://hydra.nixos.org/build/233210665 at 2023-09-02
   - dhall-text # failure in job https://hydra.nixos.org/build/233253809 at 2023-09-02
-  - dhall-text-shell # failure in job https://hydra.nixos.org/build/244399613 at 2024-01-01
   - dhall-to-cabal # failure in job https://hydra.nixos.org/build/233193270 at 2023-09-02
   - dhcp-lease-parser # failure in job https://hydra.nixos.org/build/233229124 at 2023-09-02
   - dhrun # failure in job https://hydra.nixos.org/build/233227529 at 2023-09-02
@@ -1412,7 +1405,6 @@ broken-packages:
   - distributed-process-simplelocalnet # failure in job https://hydra.nixos.org/build/295092899 at 2025-04-22
   - distributed-process-task # failure in job https://hydra.nixos.org/build/295092905 at 2025-04-22
   - distribution # failure in job https://hydra.nixos.org/build/233227278 at 2023-09-02
-  - ditto-lucid # failure in job https://hydra.nixos.org/build/233256989 at 2023-09-02
   - djembe # failure in job https://hydra.nixos.org/build/233201037 at 2023-09-02
   - djinn-ghc # failure in job https://hydra.nixos.org/build/233250488 at 2023-09-02
   - djinn-th # failure in job https://hydra.nixos.org/build/233219394 at 2023-09-02
@@ -1678,7 +1670,6 @@ broken-packages:
   - eventloop # failure in job https://hydra.nixos.org/build/295093203 at 2025-04-22
   - eventsource-api # failure in job https://hydra.nixos.org/build/233243220 at 2023-09-02
   - eventsourced # failure in job https://hydra.nixos.org/build/233192731 at 2023-09-02
-  - eventsourcing # failure in job https://hydra.nixos.org/build/325266425 at 2026-04-12
   - eventstore # failure in job https://hydra.nixos.org/build/233202734 at 2023-09-02
   - eventuo11y # failure in job https://hydra.nixos.org/build/252711747 at 2024-03-16
   - eventuo11y-dsl # failure in job https://hydra.nixos.org/build/252711345 at 2024-03-16
@@ -1929,7 +1920,6 @@ broken-packages:
   - franz # failure in job https://hydra.nixos.org/build/252725109 at 2024-03-16
   - fraxl # failure in job https://hydra.nixos.org/build/233219345 at 2023-09-02
   - freddy # failure in job https://hydra.nixos.org/build/233208999 at 2023-09-02
-  - free-alacarte # failure in job https://hydra.nixos.org/build/275141793 at 2024-10-21
   - free-applicative-t # failure in job https://hydra.nixos.org/build/252715728 at 2024-03-16
   - free-concurrent # failure in job https://hydra.nixos.org/build/233257070 at 2023-09-02
   - free-foil # failure in job https://hydra.nixos.org/build/307518377 at 2025-09-19
@@ -1966,7 +1956,6 @@ broken-packages:
   - frpnow # failure in job https://hydra.nixos.org/build/233236056 at 2023-09-02
   - fs-events # failure in job https://hydra.nixos.org/build/233218231 at 2023-09-02
   - fsh-csv # failure in job https://hydra.nixos.org/build/233220196 at 2023-09-02
-  - FSM # failure in job https://hydra.nixos.org/build/233247343 at 2023-09-02
   - fsmActions # failure in job https://hydra.nixos.org/build/233224366 at 2023-09-02
   - fsnotify-conduit # failure in job https://hydra.nixos.org/build/233196251 at 2023-09-02
   - fst # failure in job https://hydra.nixos.org/build/233233271 at 2023-09-02
@@ -1978,9 +1967,7 @@ broken-packages:
   - FTGL-bytestring # failure in job https://hydra.nixos.org/build/233256032 at 2023-09-02
   - ftp-conduit # failure in job https://hydra.nixos.org/build/233244330 at 2023-09-02
   - ftphs # failure in job https://hydra.nixos.org/build/233215550 at 2023-09-02
-  - fudgets # failure in job https://hydra.nixos.org/build/318373386 at 2026-01-10
   - fugue # failure in job https://hydra.nixos.org/build/295093405 at 2025-04-22
-  - FULE # failure in job https://hydra.nixos.org/build/252719910 at 2024-03-16
   - full-sessions # failure in job https://hydra.nixos.org/build/233254332 at 2023-09-02
   - funbot-client # failure in job https://hydra.nixos.org/build/233255739 at 2023-09-02
   - funcons-tools # failure in job https://hydra.nixos.org/build/295122838 at 2025-04-22
@@ -2145,9 +2132,7 @@ broken-packages:
   - gi-gstapp # failure in job https://hydra.nixos.org/build/253686159 at 2024-03-31
   - gi-gsttag # failure in job https://hydra.nixos.org/build/233197576 at 2023-09-02
   - gi-gtk-declarative # failure in job https://hydra.nixos.org/build/307610571 at 2025-09-19
-  - gi-gtk4-layer-shell # failure in job https://hydra.nixos.org/build/302803068 at 2025-07-27
   - gi-gtksheet # failure in job https://hydra.nixos.org/build/233211386 at 2023-09-02
-  - gi-ibus # failure in job https://hydra.nixos.org/build/233220272 at 2023-09-02
   - gi-keybinder # failure in job https://hydra.nixos.org/build/265273447 at 2024-07-14
   - gi-soup2 # depends on libsoup 2.4, which has been dropped from Nixpkgs
   - gi-webkit # failure in job https://hydra.nixos.org/build/307610609 at 2025-09-19
@@ -2172,7 +2157,6 @@ broken-packages:
   - git-phoenix # failure in job https://hydra.nixos.org/build/307610604 at 2025-09-19
   - git-repair # failure in job https://hydra.nixos.org/build/233222686 at 2023-09-02
   - git-vogue # failure in job https://hydra.nixos.org/build/233249420 at 2023-09-02
-  - gitea-api # failure in job https://hydra.nixos.org/build/295093716 at 2025-04-22
   - github-backup # failure in job https://hydra.nixos.org/build/233208904 at 2023-09-02
   - github-post-receive # failure in job https://hydra.nixos.org/build/233204914 at 2023-09-02
   - github-tools # failure in job https://hydra.nixos.org/build/233247519 at 2023-09-02
@@ -2501,7 +2485,6 @@ broken-packages:
   - haskell-go-checkers # failure in job https://hydra.nixos.org/build/234459896 at 2023-09-13
   - haskell-halogen-core # failure in job https://hydra.nixos.org/build/299138362 at 2025-06-23
   - haskell-holes-th # failure in job https://hydra.nixos.org/build/233238457 at 2023-09-02
-  - haskell-igraph # failure in job https://hydra.nixos.org/build/325267326 at 2026-04-12
   - haskell-import-graph # failure in job https://hydra.nixos.org/build/233225328 at 2023-09-02
   - haskell-in-space # failure in job https://hydra.nixos.org/build/233207121 at 2023-09-02
   - haskell-kubernetes # failure in job https://hydra.nixos.org/build/233214499 at 2023-09-02
@@ -2656,7 +2639,6 @@ broken-packages:
   - hedis-tags # failure in job https://hydra.nixos.org/build/233246456 at 2023-09-02
   - hedra # failure in job https://hydra.nixos.org/build/233217122 at 2023-09-02
   - hegel # failure in job https://hydra.nixos.org/build/327519993 at 2026-04-30
-  - hegg # failure in job https://hydra.nixos.org/build/295094168 at 2025-04-22
   - heidi # failure in job https://hydra.nixos.org/build/233199241 at 2023-09-02
   - hein # failure in job https://hydra.nixos.org/build/233241797 at 2023-09-02
   - heist-async # failure in job https://hydra.nixos.org/build/252736889 at 2024-03-16
@@ -2750,7 +2732,6 @@ broken-packages:
   - highWaterMark # failure in job https://hydra.nixos.org/build/233244731 at 2023-09-02
   - hikchr # failure in job https://hydra.nixos.org/build/295094234 at 2025-04-22
   - hills # failure in job https://hydra.nixos.org/build/233215201 at 2023-09-02
-  - himari # failure in job https://hydra.nixos.org/build/320159405 at 2026-01-26
   - himg # failure in job https://hydra.nixos.org/build/233213810 at 2023-09-02
   - hindley-milner # failure in job https://hydra.nixos.org/build/233195252 at 2023-09-02
   - hindley-milner-type-check # failure in job https://hydra.nixos.org/build/233216545 at 2023-09-02
@@ -3002,7 +2983,6 @@ broken-packages:
   - hsdip # failure in job https://hydra.nixos.org/build/233229128 at 2023-09-02
   - hsdns-cache # failure in job https://hydra.nixos.org/build/233225611 at 2023-09-02
   - hsebaysdk # failure in job https://hydra.nixos.org/build/233251126 at 2023-09-02
-  - hsec-sync # failure in job https://hydra.nixos.org/build/317094901 at 2025-12-27
   - hsec-tools # failure in job https://hydra.nixos.org/build/265287998 at 2024-07-14
   - hsenv # failure in job https://hydra.nixos.org/build/233196846 at 2023-09-02
   - hsfcsh # failure in job https://hydra.nixos.org/build/233245258 at 2023-09-02
@@ -3496,7 +3476,6 @@ broken-packages:
   - ki-effectful # failure in job https://hydra.nixos.org/build/295094885 at 2025-04-22
   - kickass-torrents-dump-parser # failure in job https://hydra.nixos.org/build/233210355 at 2023-09-02
   - kickchan # failure in job https://hydra.nixos.org/build/233216091 at 2023-09-02
-  - kindly-functors # failure in job https://hydra.nixos.org/build/295094891 at 2025-04-22
   - kleene-list # failure in job https://hydra.nixos.org/build/233237651 at 2023-09-02
   - kmn-programming # failure in job https://hydra.nixos.org/build/233258328 at 2023-09-02
   - kmp-dfa # failure in job https://hydra.nixos.org/build/233237266 at 2023-09-02
@@ -3551,7 +3530,6 @@ broken-packages:
   - lame # failure in job https://hydra.nixos.org/build/233250932 at 2023-09-02
   - lame-tester # failure in job https://hydra.nixos.org/build/316401202 at 2025-12-19
   - laminar # failure in job https://hydra.nixos.org/build/241426331 at 2023-11-19
-  - langchain-hs # failure in job https://hydra.nixos.org/build/309815178 at 2025-10-15
   - language-asn # failure in job https://hydra.nixos.org/build/233227929 at 2023-09-02
   - language-c-comments # failure in job https://hydra.nixos.org/build/233234112 at 2023-09-02
   - language-c-inline # failure in job https://hydra.nixos.org/build/233245990 at 2023-09-02
@@ -3708,7 +3686,6 @@ broken-packages:
   - linear-core-prototype # failure in job https://hydra.nixos.org/build/311053837 at 2025-11-02
   - linear-free # failure in job https://hydra.nixos.org/build/322986262 at 2026-03-11
   - linear-maps # failure in job https://hydra.nixos.org/build/233258332 at 2023-09-02
-  - linear-massiv # failure in job https://hydra.nixos.org/build/324108008 at 2026-03-15
   - linear-socket # failure in job https://hydra.nixos.org/build/233192053 at 2023-09-02
   - linear-vect # failure in job https://hydra.nixos.org/build/233252054 at 2023-09-02
   - linearmap-category # failure in job https://hydra.nixos.org/build/236690982 at 2023-10-04
@@ -4028,7 +4005,6 @@ broken-packages:
   - Moe # failure in job https://hydra.nixos.org/build/234446604 at 2023-09-13
   - MoeDict # failure in job https://hydra.nixos.org/build/233255252 at 2023-09-02
   - moesocks # failure in job https://hydra.nixos.org/build/233258741 at 2023-09-02
-  - moffy-samples-gtk3-run # failure in job https://hydra.nixos.org/build/295095451 at 2025-04-22
   - moffy-samples-gtk4-run # failure in job https://hydra.nixos.org/build/295095458 at 2025-04-22
   - mohws # failure in job https://hydra.nixos.org/build/233246088 at 2023-09-02
   - mollie-api-haskell # failure in job https://hydra.nixos.org/build/233200867 at 2023-09-02
@@ -4258,7 +4234,6 @@ broken-packages:
   - netw # failure in job https://hydra.nixos.org/build/253678214 at 2024-03-31
   - netwire-input-javascript # failure in job https://hydra.nixos.org/build/233245020 at 2023-09-02
   - netwire-vinylglfw-examples # failure in job https://hydra.nixos.org/build/233236274 at 2023-09-02
-  - network-address # failure in job https://hydra.nixos.org/build/233248618 at 2023-09-02
   - network-api-support # failure in job https://hydra.nixos.org/build/233257275 at 2023-09-02
   - network-attoparsec # failure in job https://hydra.nixos.org/build/233255528 at 2023-09-02
   - network-bitcoin # failure in job https://hydra.nixos.org/build/233191198 at 2023-09-02
@@ -4380,7 +4355,6 @@ broken-packages:
   - Octree # failure in job https://hydra.nixos.org/build/233228066 at 2023-09-02
   - OddWord # failure in job https://hydra.nixos.org/build/233192922 at 2023-09-02
   - oden-go-packages # failure in job https://hydra.nixos.org/build/233200117 at 2023-09-02
-  - oeis2 # failure in job https://hydra.nixos.org/build/233199597 at 2023-09-02
   - OGDF # failure in job https://hydra.nixos.org/build/233200888 at 2023-09-02
   - OGL # failure in job https://hydra.nixos.org/build/233255135 at 2023-09-02
   - ogma-language-cocospec # failure in job https://hydra.nixos.org/build/233235359 at 2023-09-02
@@ -4547,7 +4521,6 @@ broken-packages:
   - pandoc-unlit # failure in job https://hydra.nixos.org/build/233219811 at 2023-09-02
   - pandoc-utils # failure in job https://hydra.nixos.org/build/233203436 at 2023-09-02
   - PandocAgda # failure in job https://hydra.nixos.org/build/233332745 at 2023-09-02
-  - pandocz # failure in job https://hydra.nixos.org/build/269679598 at 2024-08-19
   - pandora # failure in job https://hydra.nixos.org/build/233211349 at 2023-09-02
   - pang-a-lambda # failure in job https://hydra.nixos.org/build/233202706 at 2023-09-02
   - pangraph # failure in job https://hydra.nixos.org/build/233242559 at 2023-09-02
@@ -4652,13 +4625,11 @@ broken-packages:
   - pedestrian-dag # failure in job https://hydra.nixos.org/build/233258214 at 2023-09-02
   - peg # failure in job https://hydra.nixos.org/build/233219135 at 2023-09-02
   - peggy # failure in job https://hydra.nixos.org/build/233219739 at 2023-09-02
-  - pencil # failure in job https://hydra.nixos.org/build/233241521 at 2023-09-02
   - penntreebank-megaparsec # failure in job https://hydra.nixos.org/build/233192370 at 2023-09-02
   - penrose # failure in job https://hydra.nixos.org/build/295096017 at 2025-04-22
   - percent-encoder # failure in job https://hydra.nixos.org/build/233227242 at 2023-09-02
   - perceptron # failure in job https://hydra.nixos.org/build/233192246 at 2023-09-02
   - peregrin # failure in job https://hydra.nixos.org/build/233219228 at 2023-09-02
-  - perfect-vector-shuffle # failure in job https://hydra.nixos.org/build/233195328 at 2023-09-02
   - PerfectHash # failure in job https://hydra.nixos.org/build/233252581 at 2023-09-02
   - perhaps # failure in job https://hydra.nixos.org/build/233206486 at 2023-09-02
   - periodic # failure in job https://hydra.nixos.org/build/233192615 at 2023-09-02
@@ -4792,7 +4763,6 @@ broken-packages:
   - platinum-parsing # failure in job https://hydra.nixos.org/build/233225071 at 2023-09-02
   - PlayingCards # failure in job https://hydra.nixos.org/build/233239100 at 2023-09-02
   - playlists-http # failure in job https://hydra.nixos.org/build/295096180 at 2025-04-22
-  - plegg # failure in job https://hydra.nixos.org/build/255679256 at 2024-04-16
   - plexus-protocol # failure in job https://hydra.nixos.org/build/322986670 at 2026-03-11
   - plist # failure in job https://hydra.nixos.org/build/233233906 at 2023-09-02
   - plist-buddy # failure in job https://hydra.nixos.org/build/233199181 at 2023-09-02
@@ -4882,7 +4852,6 @@ broken-packages:
   - postgresql-config # failure in job https://hydra.nixos.org/build/233197788 at 2023-09-02
   - postgresql-cube # failure in job https://hydra.nixos.org/build/233195283 at 2023-09-02
   - postgresql-lo-stream # failure in job https://hydra.nixos.org/build/233194012 at 2023-09-02
-  - postgresql-ltree # failure in job https://hydra.nixos.org/build/233199998 at 2023-09-02
   - postgresql-named # failure in job https://hydra.nixos.org/build/233241920 at 2023-09-02
   - postgresql-orm # failure in job https://hydra.nixos.org/build/233219383 at 2023-09-02
   - postgresql-query # failure in job https://hydra.nixos.org/build/233202114 at 2023-09-02
@@ -5317,7 +5286,6 @@ broken-packages:
   - rethinkdb # failure in job https://hydra.nixos.org/build/233211172 at 2023-09-02
   - rethinkdb-client-driver # failure in job https://hydra.nixos.org/build/233216583 at 2023-09-02
   - retrie # failure in job https://hydra.nixos.org/build/307521572 at 2025-09-19
-  - retroclash-lib # failure in job https://hydra.nixos.org/build/295096644 at 2025-04-22
   - retryer # failure in job https://hydra.nixos.org/build/233193427 at 2023-09-02
   - reverse-geocoding # failure in job https://hydra.nixos.org/build/233238347 at 2023-09-02
   - reverse-list # failure in job https://hydra.nixos.org/build/233192931 at 2023-09-02
@@ -5483,7 +5451,6 @@ broken-packages:
   - sdl2-cairo-image # failure in job https://hydra.nixos.org/build/233210135 at 2023-09-02
   - sdl2-compositor # failure in job https://hydra.nixos.org/build/233198910 at 2023-09-02
   - sdl2-fps # failure in job https://hydra.nixos.org/build/233195346 at 2023-09-02
-  - sdl2-image # failure in job https://hydra.nixos.org/build/233216837 at 2023-09-02
   - sdp # failure in job https://hydra.nixos.org/build/233246702 at 2023-09-02
   - sdr # failure in job https://hydra.nixos.org/build/243807383 at 2024-01-01
   - seacat # failure in job https://hydra.nixos.org/build/233229959 at 2023-09-02
@@ -5520,7 +5487,6 @@ broken-packages:
   - sensu-run # failure in job https://hydra.nixos.org/build/233251719 at 2023-09-02
   - sentry # failure in job https://hydra.nixos.org/build/233246813 at 2023-09-02
   - seonbi # failure in job https://hydra.nixos.org/build/233196115 at 2023-09-02
-  - separated # failure in job https://hydra.nixos.org/build/233222642 at 2023-09-02
   - SeqAlign # failure in job https://hydra.nixos.org/build/233214595 at 2023-09-02
   - sequent-core # failure in job https://hydra.nixos.org/build/233202838 at 2023-09-02
   - sequential-index # failure in job https://hydra.nixos.org/build/233228686 at 2023-09-02
@@ -5772,7 +5738,6 @@ broken-packages:
   - smuggler # failure in job https://hydra.nixos.org/build/233199288 at 2023-09-02
   - smuggler2 # failure in job https://hydra.nixos.org/build/233233932 at 2023-09-02
   - snack # failure in job https://hydra.nixos.org/build/307521984 at 2025-09-19
-  - snail # failure in job https://hydra.nixos.org/build/252731890 at 2024-03-16
   - snake # failure in job https://hydra.nixos.org/build/233242029 at 2023-09-02
   - snake-game # failure in job https://hydra.nixos.org/build/234441416 at 2023-09-13
   - snap-accept # failure in job https://hydra.nixos.org/build/233254776 at 2023-09-02
@@ -5998,7 +5963,6 @@ broken-packages:
   - streamt # failure in job https://hydra.nixos.org/build/252724093 at 2024-03-16
   - strelka-core # failure in job https://hydra.nixos.org/build/233218594 at 2023-09-02
   - strict-checked-vars # failure in job https://hydra.nixos.org/build/324109460 at 2026-03-15
-  - strict-containers # failure in job https://hydra.nixos.org/build/307522197 at 2025-09-19
   - strict-ghc-plugin # failure in job https://hydra.nixos.org/build/233246830 at 2023-09-02
   - strict-io # failure in job https://hydra.nixos.org/build/295097302 at 2025-04-22
   - strict-mvar # failure in job https://hydra.nixos.org/build/273459853 at 2024-10-01
@@ -6191,7 +6155,6 @@ broken-packages:
   - tellbot # failure in job https://hydra.nixos.org/build/233200225 at 2023-09-02
   - tempered # failure in job https://hydra.nixos.org/build/252732123 at 2024-03-16
   - template-default # failure in job https://hydra.nixos.org/build/233238125 at 2023-09-02
-  - template-haskell-optics # failure in job https://hydra.nixos.org/build/233203627 at 2023-09-02
   - template-haskell-util # failure in job https://hydra.nixos.org/build/233198104 at 2023-09-02
   - template-hsml # failure in job https://hydra.nixos.org/build/233203243 at 2023-09-02
   - template-toolkit # failure in job https://hydra.nixos.org/build/233195990 at 2023-09-02
@@ -6266,7 +6229,6 @@ broken-packages:
   - text-utf8 # failure in job https://hydra.nixos.org/build/233198812 at 2023-09-02
   - text-xml-qq # failure in job https://hydra.nixos.org/build/233240984 at 2023-09-02
   - text-zipper-monad # failure in job https://hydra.nixos.org/build/233207310 at 2023-09-02
-  - text1 # failure in job https://hydra.nixos.org/build/233252861 at 2023-09-02
   - textocat-api # failure in job https://hydra.nixos.org/build/233252736 at 2023-09-02
   - textual # failure in job https://hydra.nixos.org/build/233254230 at 2023-09-02
   - tfp-th # failure in job https://hydra.nixos.org/build/233238914 at 2023-09-02
@@ -6893,7 +6855,6 @@ broken-packages:
   - wp-archivebot # failure in job https://hydra.nixos.org/build/233195749 at 2023-09-02
   - wrapped # failure in job https://hydra.nixos.org/build/295098260 at 2025-04-22
   - wrapped-generic-default # failure in job https://hydra.nixos.org/build/252718811 at 2024-03-16
-  - wreq-effectful # failure in job https://hydra.nixos.org/build/295098277 at 2025-04-22
   - wreq-helper # failure in job https://hydra.nixos.org/build/233228914 at 2023-09-02
   - wreq-patchable # failure in job https://hydra.nixos.org/build/233237832 at 2023-09-02
   - wreq-sb # failure in job https://hydra.nixos.org/build/233259269 at 2023-09-02
@@ -6920,7 +6881,6 @@ broken-packages:
   - X11-xdamage # failure in job https://hydra.nixos.org/build/233194342 at 2023-09-02
   - X11-xfixes # failure in job https://hydra.nixos.org/build/233256494 at 2023-09-02
   - x86-64bit # failure in job https://hydra.nixos.org/build/252737465 at 2024-03-16
-  - xcffib # failure in job https://hydra.nixos.org/build/295098351 at 2025-04-22
   - xcframework # failure in job https://hydra.nixos.org/build/302807506 at 2025-07-27
   - xchat-plugin # failure in job https://hydra.nixos.org/build/233238679 at 2023-09-02
   - xcp # failure in job https://hydra.nixos.org/build/233208926 at 2023-09-02
@@ -7067,7 +7027,6 @@ broken-packages:
   - yesod-s3 # failure in job https://hydra.nixos.org/build/233224000 at 2023-09-02
   - yesod-sass # failure in job https://hydra.nixos.org/build/233240621 at 2023-09-02
   - yesod-static-angular # failure in job https://hydra.nixos.org/build/233249261 at 2023-09-02
-  - yesod-static-remote # failure in job https://hydra.nixos.org/build/233218340 at 2023-09-02
   - yesod-static-streamly # failure in job https://hydra.nixos.org/build/233224664 at 2023-09-02
   - yesod-test-json # failure in job https://hydra.nixos.org/build/233227876 at 2023-09-02
   - yesod-text-markdown # failure in job https://hydra.nixos.org/build/233192278 at 2023-09-02

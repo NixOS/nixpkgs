@@ -10,8 +10,6 @@ dont-distribute-packages:
  - AbortT-monadstf
  - AbortT-mtl
  - ac-machine-conduit
- - accelerate-arithmetic
- - accelerate-fourier
  - accelerate-typelits
  - access-token-provider
  - acme-circular-containers
@@ -333,7 +331,6 @@ dont-distribute-packages:
  - bricks-parsec
  - bricks-rendering
  - bricks-syntax
- - brillo-examples
  - bronyradiogermany-streaming
  - btc-lsp
  - btree
@@ -357,7 +354,6 @@ dont-distribute-packages:
  - cabal2arch
  - cabalmdvrpm
  - cabalrpmdeps
- - cadence
  - caffegraph
  - cairo-appbase
  - cake
@@ -452,11 +448,7 @@ dont-distribute-packages:
  - clac
  - clash
  - clash-lib-hedgehog
- - clash-protocols
- - clash-protocols-base
- - clash-vexriscv
  - classify-frog
- - classy-boolean
  - classy-effects
  - classy-effects-th
  - classy-miso
@@ -671,21 +663,6 @@ dont-distribute-packages:
  - datadog-tracing
  - datafix
  - dataflow
- - dataframe
- - dataframe-arrow-bridge
- - dataframe-csv
- - dataframe-csv-th
- - dataframe-expr-serializer
- - dataframe-fastcsv
- - dataframe-fusion
- - dataframe-hasktorch
- - dataframe-huggingface
- - dataframe-lazy
- - dataframe-learn
- - dataframe-operations
- - dataframe-parquet
- - dataframe-parquet-th
- - dataframe-persistent
  - datasets
  - date-conversions
  - dbjava
@@ -906,7 +883,6 @@ dont-distribute-packages:
  - eventsource-geteventstore-store
  - eventsource-store-specs
  - eventsource-stub-store
- - eventsourcing-postgresql
  - eventuo11y-batteries
  - eventuo11y-json
  - eventuo11y-otel
@@ -1015,7 +991,6 @@ dont-distribute-packages:
  - follower
  - foo
  - Forestry
- - forgejo
  - FormalGrammars
  - format
  - format-status
@@ -1313,13 +1288,6 @@ dont-distribute-packages:
  - halma-gui
  - halma-telegram-bot
  - hamusic
- - hanalyze
- - hanalyze-cli
- - hanalyze-design
- - hanalyze-frame
- - hanalyze-models
- - hanalyze-plot
- - hanalyze-viz
  - hans-pcap
  - happlets-lib-gtk
  - HAppS-Data
@@ -1550,8 +1518,6 @@ dont-distribute-packages:
  - hgeometry-combinatorial
  - hgeometry-ipe
  - hgeometry-svg
- - hgg-analyze-bridge
- - hgg-dataframe
  - hgithub
  - hiccup
  - hie-core
@@ -1817,7 +1783,6 @@ dont-distribute-packages:
  - iException
  - ige-mac-integration
  - igrf
- - ihaskell-dataframe
  - ihaskell-inline-r
  - ihaskell-rlangqq
  - ihaskell-symtegration
@@ -2308,8 +2273,6 @@ dont-distribute-packages:
  - mighttpd
  - minecraft-data
  - minesweeper
- - minilight
- - minilight-lua
  - minimung
  - minioperational
  - minirotate
@@ -2335,7 +2298,6 @@ dont-distribute-packages:
  - modular-prelude-classy
  - modularity
  - modulo
- - moffy-samples-gtk3
  - moffy-samples-gtk4
  - mole
  - monad-connect
@@ -2354,7 +2316,6 @@ dont-distribute-packages:
  - mongrel2-handler
  - monky
  - Monocle
- - monoidal-functors
  - monomer
  - monomer-flatpak-example
  - monomer-hagrid
@@ -2552,7 +2513,6 @@ dont-distribute-packages:
  - nyan-interpolation
  - nyan-interpolation-simple
  - nymphaea
- - nyx-game
  - oath
  - oauth2-jwt-bearer
  - obdd
@@ -2710,7 +2670,6 @@ dont-distribute-packages:
  - phybin
  - pianola
  - pier
- - pine
  - ping
  - pinpon
  - pipe-enumerator
@@ -2728,7 +2687,6 @@ dont-distribute-packages:
  - pipes-p2p-examples
  - pisigma
  - pitchtrack
- - piyo
  - pkgtreediff
  - planet-mitchell
  - plexus-synapse
@@ -2915,7 +2873,6 @@ dont-distribute-packages:
  - rail-compiler-editor
  - rails-session
  - rainbow-tests
- - Raincat
  - raketka
  - rallod
  - randfile
@@ -3025,7 +2982,6 @@ dont-distribute-packages:
  - restricted-workers
  - rethinkdb-model
  - rethinkdb-wereHamster
- - retroclash-sim
  - rewrite
  - rewriting
  - rex
@@ -3142,7 +3098,6 @@ dont-distribute-packages:
  - scope
  - scope-cairo
  - scotty-fay
- - scotty-form
  - scotty-hastache
  - scotty-params-parser
  - scp-streams
@@ -3152,7 +3107,6 @@ dont-distribute-packages:
  - scroll
  - scubature
  - Scurry
- - sdl2-sprite
  - sdp-binary
  - sdp-deepseq
  - sdp-hashable
@@ -3442,8 +3396,6 @@ dont-distribute-packages:
  - streaming-sort
  - strelka
  - strelka-wai
- - strict-containers-lens
- - strict-containers-serialise
  - strict-data
  - string-random
  - string-typelits
@@ -3660,7 +3612,6 @@ dont-distribute-packages:
  - twidge
  - twilight-stm
  - twill
- - twirl
  - twitter-enumerator
  - type-assertions
  - type-cache
