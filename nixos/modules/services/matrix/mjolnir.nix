@@ -282,6 +282,5 @@ in
 
   meta = {
     doc = ./mjolnir.md;
-    maintainers = with lib.maintainers; [ jojosch ];
   };
 }

@@ -99,10 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
         # Static Grain and Anime4K AutoDownscalePre shaders
         unlicense
       ];
-    maintainers = with lib.maintainers; [
-      connor-grady
-      jojosch
-    ];
+    maintainers = with lib.maintainers; [ connor-grady ];
     mainProgram = "jellyfin-mpv-shim";
     platforms = lib.platforms.linux;
   };
