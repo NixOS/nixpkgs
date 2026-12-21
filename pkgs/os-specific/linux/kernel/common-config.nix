@@ -1315,8 +1315,6 @@ let
 
         # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
         LEDS_BRIGHTNESS_HW_CHANGED = yes;
-        # Defaults to LEDS_BRIGHTNESS_HW_CHANGED
-        LEDS_TRIGGERS_HW_CHANGED = whenAtLeast "7.4" yes;
 
         KEXEC_FILE = option yes;
         KEXEC_JUMP = option yes;
