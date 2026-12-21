@@ -6921,17 +6921,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "xml2lua";
-      version = "1.6-2";
+      version = "1.7-0";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/xml2lua-1.6-2.rockspec";
-          sha256 = "1fh57kv95a18q4869hmr4fbzbnlmq5z83mkkixvwzg3szf9kvfcn";
+          url = "mirror://luarocks/xml2lua-1.7-0.rockspec";
+          sha256 = "0nas5qcay84459n6krn2b2sg4pvbzb5gx8h2r02kr6d4l3idwhf3";
         }).outPath;
       src = fetchFromGitHub {
         owner = "manoelcampos";
         repo = "xml2lua";
-        tag = "v1.6-2";
-        hash = "sha256-4il5mmRLtuyCJ2Nm1tKv2hXk7rmiq7Fppx9LMbjkne0=";
+        tag = "v1.7-0";
+        hash = "sha256-X3W0SjrAraz0jgVGGt9qRDt97xcM7t11Z2m4vdMG0fg=";
       };
 
       disabled = luaOlder "5.1";
