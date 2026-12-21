@@ -30,7 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
     inherit hash;
   };
 
-  patches = args.patches or [ ];
+  patches =
+    args.patches or [ ]
+    # The Darwin sandbox denies reading /Library/Keychains/System.keychain,
+    # which made every TLS connection fail with CertificateBundleLoadFailure,
+    # such as those of zig.fetchDeps.  Skip keychains that cannot be read.
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      (
+        if lib.versionAtLeast version "0.16" then
+          ./patches/skip-unreadable-keychains-0.16.patch
+        else
+          ./patches/skip-unreadable-keychains-0.14.patch
+      )
+    ];
 
   nativeBuildInputs = [
     cmake
