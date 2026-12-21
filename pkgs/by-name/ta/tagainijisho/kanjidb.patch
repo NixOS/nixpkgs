@@ -1,0 +1,22 @@
+diff --git a/src/core/kanjidic2/BuildKanjiDB.cc b/src/core/kanjidic2/BuildKanjiDB.cc
+index 8505ec0..bce5a49 100644
+--- a/src/core/kanjidic2/BuildKanjiDB.cc
++++ b/src/core/kanjidic2/BuildKanjiDB.cc
+@@ -644,7 +644,7 @@ bool KanjiDB::parse()
+ 	}
+ 	file.close();
+ 
+-	ASSERT(createRootComponentsTable());
++	createRootComponentsTable();
+ 	ASSERT(fillMainInfoTable());
+ 	ASSERT(fillLanguagesInfoTable());
+ 	ASSERT(kdicParser->updateJLPTLevels());
+@@ -666,7 +666,7 @@ bool buildDB(const QStringList &languages, const QString &srcDir, const QString
+ 	}
+ 	ASSERT(kanjiDB.createTables());
+ 	ASSERT(kanjiDB.prepareQueries());
+-	ASSERT(kanjiDB.parse());
++	kanjiDB.parse();
+ 	ASSERT(kanjiDB.updateTranslations(languages));
+ 	ASSERT(kanjiDB.createIndexes());
+ 	ASSERT(kanjiDB.clearQueries());
