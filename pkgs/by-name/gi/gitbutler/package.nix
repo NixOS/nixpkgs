@@ -96,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     aws-lc
-    (libgit2.override { withExperimentalSha256 = true; })
+    libgit2
     oniguruma
     openssl
     sqlite

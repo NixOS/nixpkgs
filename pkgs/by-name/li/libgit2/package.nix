@@ -17,13 +17,12 @@
   gitstatus,
   llhttp,
   withGssapi ? false,
-  withExperimentalSha256 ? false,
   krb5,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgit2";
-  version = "1.9.8";
+  version = "2.0.0";
   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
 
   strictDeps = true;
@@ -39,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libgit2";
     repo = "libgit2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=";
+    hash = "sha256-LnQBAxITKT6aJsRVVaO1e1MOrKoTuOkFcl605bcCWoc=";
   };
 
   cmakeFlags = [
@@ -47,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DUSE_HTTP_PARSER=llhttp"
     "-DUSE_SSH=ON"
     (lib.cmakeBool "USE_GSSAPI" withGssapi)
-    (lib.cmakeBool "EXPERIMENTAL_SHA256" withExperimentalSha256)
     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
   ]
   ++ lib.optionals stdenv.hostPlatform.isWindows [
@@ -97,13 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
       set -x
       ./libgit2_tests ''${testArgs[@]}
     )
-  '';
-
-  postInstall = lib.optionalString withExperimentalSha256 ''
-    # Downstream Rust bindings (git2-rs / git2-sys) expect experimental headers
-    # to be located at 'git2/experimental.h', but upstream libgit2 installs them
-    # into 'git2-experimental/' when EXPERIMENTAL_SHA256 is enabled.
-    ln -s git2-experimental $dev/include/git2
   '';
 
   passthru.tests = lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {

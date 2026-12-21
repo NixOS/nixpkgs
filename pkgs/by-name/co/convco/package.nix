@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
-    (libgit2.override { withExperimentalSha256 = true; })
+    libgit2
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
