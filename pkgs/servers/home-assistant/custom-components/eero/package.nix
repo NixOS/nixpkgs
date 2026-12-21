@@ -1,16 +1,15 @@
 {
-  buildHomeAssistantComponent,
-  fetchFromGitHub,
   lib,
-  nix-update-script,
+  fetchFromGitHub,
+  buildHomeAssistantComponent,
   pypng,
   pyqrcode,
 }:
 
 buildHomeAssistantComponent rec {
-  version = "1.8.1";
   owner = "schmittx";
   domain = "eero";
+  version = "1.8.1";
 
   src = fetchFromGitHub {
     owner = "schmittx";
@@ -19,20 +18,15 @@ buildHomeAssistantComponent rec {
     hash = "sha256-iAY5ZlJaSZedykIOiRxULbrs+b8iK0pGed3fHbF3b8E=";
   };
 
-  # no tests
-  doCheck = false;
-
-  ignoreVersionRequirement = [
-    "pypng"
-    "pyqrcode"
-  ];
-
   dependencies = [
     pypng
     pyqrcode
   ];
 
-  passthru.updateScript = nix-update-script { };
+  ignoreVersionRequirement = [
+    "pypng"
+    "pyqrcode"
+  ];
 
   meta = {
     description = "Custom component to allow control of Eero networks in Home Assistant";
