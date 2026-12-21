@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
       binary protocol to issues commands to the Pulse Hub.
     '';
     homepage = "https://github.com/atmurray/aiopulse";
-    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/atmurray/aiopulse/releases/tag/${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };
