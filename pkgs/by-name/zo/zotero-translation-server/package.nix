@@ -3,6 +3,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   nodejs,
+  nixosTests,
 }:
 
 buildNpmPackage {
@@ -30,6 +31,10 @@ buildNpmPackage {
     ln -s $out/lib/node_modules/translation-server/config $out/share/zotero-translation-server/config
     ln -s $out/lib/node_modules/translation-server/modules $out/share/zotero-translation-server/modules
   '';
+
+  passthru.tests = {
+    inherit (nixosTests) zotero-translation-server;
+  };
 
   meta = {
     description = "Node.js-based server to run Zotero translators";

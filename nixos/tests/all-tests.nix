@@ -2119,6 +2119,7 @@ in
   zoneminder = runTest ./zoneminder.nix;
   zookeeper = runTest ./zookeeper.nix;
   zoom-us = import ./zoom-us { inherit runTest; };
+  zotero-translation-server = runTest ./zotero-translation-server.nix;
   zram-generator = runTest ./zram-generator.nix;
   zrepl = runTest ./zrepl.nix;
   zwave-js = runTest ./zwave-js.nix;
