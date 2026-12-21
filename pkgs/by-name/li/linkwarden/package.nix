@@ -50,7 +50,7 @@ let
   };
 
   # Playwright's upstream chromium-headless-shell zips use different directory
-  # names per architecture (chrome-headless-shell-linux64 vs chrome-linux).
+  # names per architecture (chrome-headless-shell-linux64 vs chrome-headless-shell-linux-arm64).
   chrome =
     let
       browsers = playwright-driver.selectBrowsers {
@@ -63,6 +63,7 @@ let
       chromeDir =
         {
           x86_64-linux = "chrome-headless-shell-linux64";
+          aarch64-linux = "chrome-headless-shell-linux-arm64";
         }
         .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
     in
@@ -170,7 +171,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rm -rf node_modules/bcrypt node_modules/@next/swc-* node_modules/lightningcss* node_modules/react-native* node_modules/@react-native* \
       node_modules/expo* node_modules/@expo node_modules/.bin/!(next|tsx) node_modules/zeego/node_modules/.bin node_modules/@react-navigation/native* \
       node_modules/@react-navigation/*/node_modules/.bin node_modules/@native-html node_modules/jest-expo node_modules/@jsamr/react-native-li \
-      node_modules/lucide-react-native node_modules/@esbuild/!(linux-x64)
+      node_modules/lucide-react-native node_modules/@esbuild/!(${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch})
     shopt -u extglob
 
     ln -s ${bcrypt}/lib/node_modules/bcrypt node_modules/
@@ -227,7 +228,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://linkwarden.app/";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ jvanbruegge ];
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     mainProgram = "linkwarden";
   };
 
