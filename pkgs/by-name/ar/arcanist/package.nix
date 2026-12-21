@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "2026.27";
 
   src = fetchgit {
-    url = "https://we.phorgee.it/source/arcanist.git";
+    url = "https://we.phorge.it/source/arcanist.git";
     tag = finalAttrs.version;
     hash = "sha256-6W6JXvWP8r75tLkD2zY/0CqGxoPyVciT5SuGh78BQg8=";
   };
@@ -94,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Command line interface to Phorge and Phabricator";
     homepage = "https://phorge.it/";
     license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.unix;
     mainProgram = "arc";
   };
