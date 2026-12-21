@@ -120,6 +120,9 @@ lib.makeOverridable (
       platforms
       ;
 
+    # Some entries only supply configuration settings.
+    commonPatches = lib.filter (p: p != null) (map (p: p.patch) kernelPatches);
+
     commonMakeFlags = import ./common-flags.nix {
       inherit
         lib
@@ -217,13 +220,8 @@ lib.makeOverridable (
     # which trips the broken symlink check. So, just skip it. We'll know if it explodes.
     dontCheckForBrokenSymlinks = true;
 
-    patches =
-      # kernelPatches can contain config changes and no actual patch
-      lib.filter (p: p != null) (map (p: p.patch) kernelPatches)
-      # Required for deterministic builds along with some postPatch magic.
-      ++ [
-        ./randstruct-provide-seed-5.19.patch
-      ];
+    # Only the kernel build needs the deterministic randstruct seed.
+    patches = commonPatches ++ [ ./randstruct-provide-seed-5.19.patch ];
 
     buildFlags = [
       target
@@ -382,7 +380,7 @@ lib.makeOverridable (
       for file in scripts/gen-randstruct-seed.sh scripts/gcc-plugins/gen-random-seed.sh; do
         if [ -f "$file" ]; then
           substituteInPlace "$file" \
-            --replace NIXOS_RANDSTRUCT_SEED \
+            --replace-fail NIXOS_RANDSTRUCT_SEED \
             $(echo ${randstructSeed}${src} ${placeholder "configfile"} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
           break
         fi
@@ -573,6 +571,7 @@ lib.makeOverridable (
         moduleBuildDependencies
         stdenv
         commonMakeFlags
+        commonPatches
         ;
       inherit
         isZen

@@ -140,22 +140,18 @@ lib.makeOverridable (
     withRust = ((configfile.moduleStructuredConfig.settings.RUST or { }).tristate or null) == "y";
 
     configfile = stdenv.mkDerivation {
-      inherit
-        autoModules
-        preferBuiltin
-        kernelArch
-        extraMakeFlags
-        ;
       pname = "linux-config";
       inherit version;
-
-      generateConfig = ./generate-config.py;
-
-      inherit (kernel) depsBuildBuild nativeBuildInputs;
+      inherit (kernel) src depsBuildBuild nativeBuildInputs;
+      patches = kernel.commonPatches ++ [ ./nixpkgs-config.patch ];
+      postPatch = "patchShebangs scripts";
 
       env = {
-        RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
         inherit ignoreConfigErrors;
+        AUTO_MODULES = autoModules;
+        PREFER_BUILTIN = preferBuiltin;
+        RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+        NIXPKGS_GENERATOR = "${./generate-config.py}";
       };
 
       # Pass the settings through NIX_ATTRS_JSON_FILE without another derivation.
@@ -164,55 +160,36 @@ lib.makeOverridable (
         [ extraConfig ] ++ map (p: p.extraConfig or "") kernelPatches
       );
 
-      makeFlags = import ./common-flags.nix {
-        inherit
-          lib
-          stdenv
-          buildPackages
-          extraMakeFlags
-          ;
-      };
-
-      inherit (kernel) src postPatch;
-      patches = kernel.patches ++ [ ./nixpkgs-config.patch ];
-
-      buildPhase = ''
+      makeFlags = kernel.commonMakeFlags ++ [
+        "O=$(buildRoot)"
+        "ARCH=${kernelArch}"
+        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+      ];
+      buildFlags = [ defconfig ];
+      preBuild = ''
         export buildRoot="''${buildRoot:-build}"
-        configFlags=(
-          "''${makeFlags[@]}" O="$buildRoot" SHELL=bash
-          ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix}
-        )
-
-        # Merge before Kconfig expands defaults. Custom targets such as
-        # tinyconfig generate a seed themselves instead of reading a defconfig.
-        export NIXPKGS_GENERATOR="$generateConfig"
-        export AUTO_MODULES="$autoModules" PREFER_BUILTIN="$preferBuiltin"
-        make "''${configFlags[@]}" ${defconfig}
-        if [[ ! -e "$buildRoot/.nixpkgs-symbols" ]]; then
-          NIXPKGS_USE_SEED=1 make "''${configFlags[@]}" olddefconfig
-        fi
-        (cd "$buildRoot" && python3 "$generateConfig" check)
-      ''
-      + lib.optionalString stdenv.cc.isClang ''
-        if ! grep -Fq CONFIG_CC_IS_CLANG=y $buildRoot/.config; then
-          echo "Kernel config didn't recognize the clang compiler?"
-          exit 1
-        fi
-      ''
-      + lib.optionalString stdenv.cc.bintools.isLLVM ''
-        if ! grep -Fq CONFIG_LD_IS_LLD=y $buildRoot/.config; then
-          echo "Kernel config didn't recognize the LLVM linker?"
-          exit 1
-        fi
-      ''
-      + lib.optionalString withRust ''
-        if ! grep -Fq CONFIG_RUST_IS_AVAILABLE=y $buildRoot/.config; then
-          echo "Kernel config didn't find Rust toolchain?"
-          exit 1
-        fi
       '';
 
-      installPhase = "mv $buildRoot/.config $out";
+      requiredToolchain =
+        lib.optional stdenv.cc.isClang "CC_IS_CLANG"
+        ++ lib.optional stdenv.cc.bintools.isLLVM "LD_IS_LLD"
+        ++ lib.optional withRust "RUST_IS_AVAILABLE";
+
+      postBuild = ''
+        # Targets like tinyconfig generate their own seed without reading a defconfig.
+        if [[ ! -e "$buildRoot/.nixpkgs-symbols" ]]; then
+          NIXPKGS_USE_SEED=1 make SHELL="$SHELL" "''${makeFlags[@]}" olddefconfig
+        fi
+        (cd "$buildRoot" && python3 "$NIXPKGS_GENERATOR" check)
+        for symbol in "''${requiredToolchain[@]}"; do
+          grep -Fxq "CONFIG_$symbol=y" "$buildRoot/.config" || {
+            echo "Kernel toolchain check failed: expected CONFIG_$symbol=y" >&2
+            exit 1
+          }
+        done
+      '';
+
+      installPhase = ''mv "$buildRoot/.config" "$out"'';
 
       enableParallelBuilding = true;
 
@@ -357,7 +334,7 @@ lib.makeOverridable (
             {
               inherit versionDoesNotDependOnPatchesEtc;
               generateConfig = configfile.overrideAttrs (prev: {
-                buildPhase = prev.buildPhase + ''
+                postBuild = prev.postBuild + ''
                   KCONFIG_CONF="$buildRoot/scripts/kconfig/conf" python3 ${./test-generate-config.py}
                 '';
               });
