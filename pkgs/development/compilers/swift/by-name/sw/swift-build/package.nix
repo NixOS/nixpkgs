@@ -163,9 +163,6 @@ stdenv.mkDerivation (finalAttrs: {
     swift-tools-support-core
   ];
 
-  # Needed for `fixDarwinDylibNames` to work.
-  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-headerpad_max_install_names";
-
   postInstall = ''
     mkdir -p "''${!outputLib}/libexec"
     mv "''${!outputBin}/bin/SWBBuildServiceBundle" "''${!outputLib}/libexec/SWBBuildServiceBundle"

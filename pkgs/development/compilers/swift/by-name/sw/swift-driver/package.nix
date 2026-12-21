@@ -68,8 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     swift-tools-support-core
   ];
 
-  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-headerpad_max_install_names";
-
   postInstall = ''
     mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}" "''${!outputLib}/lib"
 
