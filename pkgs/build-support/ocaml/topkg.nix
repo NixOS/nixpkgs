@@ -26,7 +26,7 @@ else
 
       dontAddStaticConfigureFlags = true;
       configurePlatforms = [ ];
-      strictDeps = true;
+
       inherit (topkg) buildPhase installPhase;
 
     }
@@ -43,6 +43,18 @@ else
       ]
       ++ nativeBuildInputs;
       buildInputs = [ topkg ] ++ buildInputs;
+
+      __structuredAttrs =
+        if args ? structuredAttrs then
+          lib.warn "Explicitly setting `__structuredAttrs` for ocaml${ocaml.version}-${pname}-${version} via buildTopkgPackage has no effect" true
+        else
+          true;
+
+      strictDeps =
+        if args ? strictDeps then
+          lib.warn "Explicitly setting `strictDeps` for ocaml${ocaml.version}-${pname}-${version} via buildTopkgPackage has no effect" true
+        else
+          true;
 
       meta = (args.meta or { }) // {
         platforms = args.meta.platforms or ocaml.meta.platforms;
