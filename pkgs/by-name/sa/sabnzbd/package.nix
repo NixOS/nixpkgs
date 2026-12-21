@@ -118,6 +118,13 @@ stdenv.mkDerivation rec {
       excludes = [ "tests/test_postproc.py" ];
       hash = "sha256-jWA80CfC+4svV+2BxdI6sRBGm02PaWfaBXasTR8GZwY=";
     })
+    (fetchpatch {
+      name = "GHSA-c5x2-896f-g5g8.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/3376cb5143c418ebc8a4a3eb705d9101a70a2fc1.patch";
+      includes = [ "interfaces/Config/templates/config_server.tmpl" ];
+      hash = "sha256-DlvMrZPg/+qOCfT1GwQbTE5q02yVLqyTZkLjThknTAo=";
+    })
+    ./GHSA-c5x2-896f-g5g8-wizard.patch
   ];
 
   nativeBuildInputs = [ makeWrapper ];
