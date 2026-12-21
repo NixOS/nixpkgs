@@ -45,6 +45,17 @@ buildPythonPackage (finalAttrs: {
     ONNX_SCRIPT_RELEASE = "1";
   };
 
+  postPatch =
+    # Skip test_reduce_log_sum_exp_float16_large_sum added in onnx 1.24:
+    # the test model uses a numerically unstable log(sum(exp(x))) implementation which overflows
+    # float16 for large sums.
+    ''
+      substituteInPlace tests/functions/onnxfns2_test.py \
+        --replace-fail \
+          '"test_reduce_log_sum_exp_empty_set",' \
+          '"test_reduce_log_sum_exp_empty_set", "test_reduce_log_sum_exp_float16_large_sum",'
+    '';
+
   build-system = [
     setuptools
   ];
