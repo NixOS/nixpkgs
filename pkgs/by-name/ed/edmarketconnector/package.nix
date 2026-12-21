@@ -2,7 +2,7 @@
   lib,
   fetchFromGitHub,
   stdenv,
-  python3,
+  python313,
   makeWrapper,
   rsync,
   curl,
@@ -28,23 +28,25 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  pythonEnv = python3.buildEnv.override {
+  # Upstream EDMC only supports Python 3.13 / Tk 8.6; Tk 9 shifts the menubar labels
+  # onto the wrong menus. https://github.com/NixOS/nixpkgs/issues/585220
+  pythonEnv = python313.buildEnv.override {
     extraLibs = [
-      python3.pkgs.tkinter
-      python3.pkgs.requests
-      python3.pkgs.pillow
-      python3.pkgs.watchdog
-      python3.pkgs.semantic-version
-      python3.pkgs.psutil
-      python3.pkgs.tomli-w
+      python313.pkgs.tkinter
+      python313.pkgs.requests
+      python313.pkgs.pillow
+      python313.pkgs.watchdog
+      python313.pkgs.semantic-version
+      python313.pkgs.psutil
+      python313.pkgs.tomli-w
 
       # Plugin (from Plugin Browser) dependencies
       # EDMC-BioScan
-      python3.pkgs.sqlalchemy
+      python313.pkgs.sqlalchemy
 
       # EDMCHotkeys
-      python3.pkgs.python-xlib
-      python3.pkgs.six
+      python313.pkgs.python-xlib
+      python313.pkgs.six
       # KeyD cant run via just the package, to use this plugin set "services.keyd.enable" to true in your NixOS config
 
       # EDMCModernOverlay
