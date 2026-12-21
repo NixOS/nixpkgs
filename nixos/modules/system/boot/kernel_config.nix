@@ -123,7 +123,7 @@ in
       '';
       description = ''
         The result of converting the structured kernel configuration in settings
-        to an intermediate string that can be parsed by generate-config.pl to
+        to an intermediate string that can be parsed by generate-config.py to
         answer the kernel `make defconfig`.
       '';
     };

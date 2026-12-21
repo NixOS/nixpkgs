@@ -3,7 +3,6 @@
   pkgsBuildBuild,
   callPackage,
   writeText,
-  perl,
   bison ? null,
   flex ? null,
   gmp ? null,
@@ -170,7 +169,7 @@ lib.makeOverridable (
       pname = "linux-config";
       inherit version;
 
-      generateConfig = ./generate-config.pl;
+      generateConfig = ./generate-config.py;
 
       inherit (kernel) depsBuildBuild nativeBuildInputs;
 
@@ -190,7 +189,7 @@ lib.makeOverridable (
 
       postPatch = kernel.postPatch + ''
         # Patch kconfig to print "###" after every question so that
-        # generate-config.pl from the generic builder can answer them.
+        # generate-config.py from the generic builder can answer them.
         sed -e '/fflush(stdout);/i\printf("###");' -i scripts/kconfig/conf.c
       '';
 
@@ -218,7 +217,7 @@ lib.makeOverridable (
           DEBUG=1 ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
             KERNEL_CONFIG="$buildRoot/kernel-config" AUTO_MODULES=$autoModules \
             PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="''${makeFlags[*]@Q}" \
-            perl -w $generateConfig
+            python3 $generateConfig
         ''
         + lib.optionalString stdenv.cc.isClang ''
           if ! grep -Fq CONFIG_CC_IS_CLANG=y $buildRoot/.config; then
