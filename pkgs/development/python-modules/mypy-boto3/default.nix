@@ -1046,8 +1046,8 @@ in
       "sha256-+QmR87O7TBPP5WMtwcnUFRAczsk7Q4XCKLIXQ4FcWx4=";
 
   mypy-boto3-polly =
-    buildMypyBoto3Package "polly" "1.45.0"
-      "sha256-EePvpKeM3CmiPM789jhKucn8IKgWRtfbY9mXSJHSBzg=";
+    buildMypyBoto3Package "polly" "1.45.4"
+      "sha256-9lFoQJi83fPTJhD4S2WL+KlS69Mq+NA3xS+qVXoE4PM=";
 
   mypy-boto3-pricing =
     buildMypyBoto3Package "pricing" "1.45.0"
