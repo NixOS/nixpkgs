@@ -4,13 +4,16 @@
   fetchurl,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mssql-jdbc";
   version = "13.6.2";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
-    url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${version}/mssql-jdbc-${version}.jre8.jar";
-    sha256 = "sha256-hOLrcTeK8muu5FfLPHXxLSJ4x2mOqX8ELgzDUX4jQOs=";
+    url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${finalAttrs.version}/mssql-jdbc-${finalAttrs.version}.jre8.jar";
+    hash = "sha256-hOLrcTeK8muu5FfLPHXxLSJ4x2mOqX8ELgzDUX4jQOs=";
   };
 
   dontUnpack = true;
@@ -25,8 +28,10 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
+    description = "Microsoft JDBC Driver for SQL Server";
+    homepage = "https://github.com/Microsoft/mssql-jdbc";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
     platforms = lib.platforms.unix;
     license = lib.licenses.mit;
   };
-}
+})
