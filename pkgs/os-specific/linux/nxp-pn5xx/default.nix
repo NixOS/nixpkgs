@@ -7,6 +7,9 @@
   udevCheckHook,
 }:
 
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nxp-pn5xx";
   version = "0-unstable-2026-07-16-${kernel.version}";
@@ -22,11 +25,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KERNELRELEASE=${kernel.modDirVersion}"
-    "BUILD_KERNEL_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "INSTALL_MOD_PATH=$(out)/lib/modules/${kernel.modDirVersion}"
+    "BUILD_KERNEL_PATH=${KDIR}/build"
+    "INSTALL_MOD_PATH=$(out)"
+    "INSTALL_MOD_DIR=kernel/drivers/nfc"
   ];
 
   doInstallCheck = true;
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)"
+  ];
 
   postInstall = ''
     mkdir -p $out/etc/udev/rules.d
