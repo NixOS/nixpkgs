@@ -19,13 +19,13 @@
   commandLineArgs ? "",
 }:
 let
-  version = "1.26.2";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "Foundry376";
     repo = "Mailspring";
     tag = version;
-    hash = "sha256-juSvarPaDtFU8CElFzFvgqck64CB1l/W+IC41bU3AtY=";
+    hash = "sha256-/bl8JZoC9n0pcaM7JrYgZgg3W5c33gOk8Ju50F9RO7c=";
     fetchSubmodules = true;
   };
 
@@ -41,7 +41,7 @@ let
     pname = "mailspring-app";
     inherit version src patches;
     postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
-    npmDepsHash = "sha256-HxV91J+m5i47OhaqLbvQ/5YAGTCLcLIxTR4Zv0hyAks=";
+    npmDepsHash = "sha256-CJw/O+LHB6cZ8nw4iiJ1DvhRtaWJzZAZLcKKQUKtqo4=";
     dontNpmBuild = true;
     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
@@ -67,7 +67,7 @@ buildNpmPackage (finalAttrs: {
   pname = "mailspring";
   inherit version src patches;
 
-  npmDepsHash = "sha256-XRyhz1hdiohotxHDDXtmLmUgGpdKqE8JQ1drZRKrtrQ=";
+  npmDepsHash = "sha256-KOWntZJqv2cLrCN8l6y1+DpfaqbL54BVIV52bsWK3KM=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
