@@ -35,5 +35,5 @@ buildDartApplication (finalAttrs: {
     repo = "unsure";
     rev = "9e2da5ef67fd084891e1962185643064e4ca0f8b";
   };
-  version = "0.5.0-unstable-2026-11-12";
+  version = "0.6.0";
 })
