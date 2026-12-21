@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "declinate";
-  version = "0.0.7";
+  version = "0.0.8";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "ternaris";
     repo = "declinate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GkIg9PcH3VexwFdHLLDiM3yQfV8ryyBMprBNUSAC2L0=";
+    hash = "sha256-QUGGso8ZZ+bl0fvLECgqHYsryAgBgCVoP/f56Eqem4c=";
   };
 
   build-system = [
