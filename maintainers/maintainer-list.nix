@@ -23532,6 +23532,12 @@
     github = "pdg137";
     githubId = 466760;
   };
+  Pdzly = {
+    name = "Pdzly";
+    email = "clamui@rooki.xyz";
+    github = "Pdzly";
+    githubId = 34943569;
+  };
   peat-psuwit = {
     name = "Ratchanan Srirattanamet";
     email = "peat@peat-network.xyz";
