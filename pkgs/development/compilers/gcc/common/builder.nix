@@ -69,7 +69,11 @@ originalAttrs:
       if test "$staticCompiler" = "1"; then
           EXTRA_LDFLAGS="-static"
       elif test "''${NIX_DONT_SET_RPATH-}" != "1"; then
-          EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
+          EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib${
+            # With multilib, lib/ holds the 32-bit libraries and the 64-bit ones
+            # are in lib64/, e.g. libasan.so needs libstdc++.so from there.
+            lib.optionalString enableMultilib " -Wl,-rpath,\${!outputLib}/lib64"
+          }"
       else
           EXTRA_LDFLAGS=""
       fi
