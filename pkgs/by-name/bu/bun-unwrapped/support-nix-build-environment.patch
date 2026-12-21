@@ -15,8 +15,26 @@ index c62da28..21a51e3 100644
    n.build({
      outputs: [stamp],
      implicitOutputs: depPackageJsons,
+diff --git a/scripts/build/compile.ts b/scripts/build/compile.ts
+--- a/scripts/build/compile.ts
++++ b/scripts/build/compile.ts
+@@ -218,5 +218,5 @@
+   const linkCommand = cfg.windows
+     ? `${cxx} /nologo -fuse-ld=lld ${q(`/clang:-B${dirname(cfg.ld)}`)} @$out.rsp $lazy /Fe$out /link $ldflags`
+-    : `${cxx} @$out.rsp $lazy $ldflags -o $out${machoPostlinkCommand(cfg)}`;
++    : `${cxx} @$out.rsp $lazy $ldflags -o $out`;
+   n.rule("link", {
+     command: linkCommand,
+@@ -228,5 +228,6 @@
+     const trimmableLinkCommand = `${cfg.jsRuntime} ${q(trimScript(cfg, "link.ts"))} $out.trim-work ${q(removableFeaturesJson(cfg))} ${q(builtinUsesJson(cfg))} ${q(`--demangler=${cfg.cxxfilt}`)} -- ${linkCommand}`;
+     n.rule("link_trimmable", {
+-      command: trimmableLinkCommand,
++      // Only the Bun link declares the postlink tool as an input, not WebKit helper programs.
++      command: trimmableLinkCommand + machoPostlinkCommand(cfg),
+       description: "link $out (trimmable)",
+       responseFile: true,
 diff --git a/scripts/build/config.ts b/scripts/build/config.ts
-index 5afad82..1309a70 100644
+index 5afad82..1c7c8dc 100644
 --- a/scripts/build/config.ts
 +++ b/scripts/build/config.ts
 @@ -661,6 +661,8 @@ export function detectHost(): Host {
@@ -46,10 +64,41 @@ index 5afad82..1309a70 100644
            const p = locations.glibcSysroot[arch];
            throw new BuildError(`--os=linux --arch=${arch} --abi=gnu cross-compile requires a glibc sysroot`, {
              hint: `Set LINUX_GLIBC_SYSROOT or provision ${p} (see the glibcSysroot tool of scripts/build/ci-images/spec.ts).`,
+@@ -1879,7 +1881,8 @@ export function bunExeName(cfg: Config): string {
+  * those only where this holds. Lives here (not flags.ts) because `trimmable` is resolved from it.
+  */
+ export function linksWithLld(c: Pick<Config, "darwin" | "crossTarget">): boolean {
+-  return !c.darwin || c.crossTarget !== undefined;
++  // Nix uses LLD for native Darwin links too.
++  return true;
+ }
+
+ /**
 diff --git a/scripts/build/flags.ts b/scripts/build/flags.ts
-index e189669..adb56d0 100644
+index e189669..0a2b0f8 100644
 --- a/scripts/build/flags.ts
 +++ b/scripts/build/flags.ts
+@@ -255,7 +255,7 @@ export const globalFlags: Flag[] = [
+     // plain `c.darwin` once someone confirms on a Mac that Apple's ld
+     // discards it.
+     flag: "-faddrsig",
+-    when: c => c.darwin && c.crossTarget !== undefined,
++    when: c => c.darwin,
+     desc: "macOS cross: address-significance table for the linker's safe ICF",
+   },
+
+@@ -1221,9 +1221,9 @@ export const linkerFlags: Flag[] = [
+
+   // ─── macOS ───
+   {
+-    flag: ["-Wl,-no_compact_unwind", `-Wl,-stack_size,${DARWIN_STACK_SIZE}`, "-fno-keep-static-consts"],
++    flag: ["-fuse-ld=lld", "-fno-keep-static-consts"],
+     when: c => c.darwin,
+-    desc: "18MB stack, skip compact unwind",
++    desc: "Use LLD to preserve JavaScriptCore's IPInt handler layout under ThinLTO",
+   },
+   {
+     // Force the linker to reserve + emit LC_CODE_SIGNATURE on arm64 cross
 @@ -1268,14 +1268,6 @@ export const linkerFlags: Flag[] = [
      when: c => c.darwin && linksWithLld(c),
      desc: "macOS cross-link: fold identical address-insignificant functions (release)",
@@ -78,6 +127,16 @@ index fa7f870..3801528 100644
      OUT_DIR: unit.scriptOutDir!,
      TARGET: info.triple,
      HOST: plan.rustc.host,
+diff --git a/scripts/build/shims.ts b/scripts/build/shims.ts
+--- a/scripts/build/shims.ts
++++ b/scripts/build/shims.ts
+@@ -42,5 +42,5 @@
+  */
+ export function needsMachoPostlink(cfg: Config): boolean {
+-  return cfg.darwin && cfg.crossTarget !== undefined;
++  return cfg.darwin;
+ }
+
 diff --git a/scripts/build/tools.ts b/scripts/build/tools.ts
 index 2383ea9..ef0f86c 100644
 --- a/scripts/build/tools.ts

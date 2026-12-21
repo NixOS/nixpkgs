@@ -96,6 +96,10 @@ let
     }
   ) sources.downloads;
 
+  nodeHeaders = lib.findFirst (
+    file: file.name == "bun-nodejs.tar.gz"
+  ) (throw "Missing Node.js headers") downloads;
+
   # Bun stores prefetched archives under the first 32 characters of SHA-256(url).
   cacheKey = download: builtins.substring 0 32 (builtins.hashString "sha256" download.url);
 
@@ -317,6 +321,10 @@ stdenv.mkDerivation (finalAttrs: {
     ${lib.optionalString isLinux ''
       buildArgs+=(--abi=${if isMusl then "musl" else "gnu"})
     ''}
+    ${lib.optionalString isDarwin ''
+      # The trimmable link reserves Mach-O header space for separate AOT code and data segments.
+      buildArgs+=(--trimmable=on)
+    ''}
     bun scripts/build.ts "''${buildArgs[@]}"
 
     runHook postBuild
@@ -396,7 +404,14 @@ stdenv.mkDerivation (finalAttrs: {
       callPackages ./tests.nix {
         bun-unwrapped = finalAttrs.finalPackage;
         llvmPackages = llvmPackages_23;
-        inherit bootstrap rustcWithLibSrc cargo;
+        inherit
+          bootstrap
+          rustcWithLibSrc
+          cargo
+          nodeModules
+          nodeHeaders
+          webkitSrc
+          ;
       }
     );
   };
