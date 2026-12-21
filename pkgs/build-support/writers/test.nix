@@ -4,6 +4,7 @@
   guile-lib,
   akkuPackages,
   katex,
+  makeBinaryWrapper,
   perlPackages,
   python3Packages,
   rPackages,
@@ -674,6 +675,7 @@ recurseIntoAttrs {
       let
         bin = writeBashBin "bin" { makeWrapperArgs = [ ]; } "true";
       in
+      assert !(builtins.elem makeBinaryWrapper bin.nativeBuildInputs);
       runCommand "run-test-writers-wrapping-no-empty-wrapper" { } ''
         ls -A ${bin}/bin
         if [ $(ls -A ${bin}/bin | wc -l) -eq 1 ]; then
