@@ -10,6 +10,8 @@
 buildGoModule (finalAttrs: {
   pname = "fleetctl";
 
+  __structuredAttrs = true;
+
   inherit (fleet) version src vendorHash;
 
   subPackages = [
@@ -40,6 +42,7 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       lesuisse
+      mfairley
     ];
     mainProgram = "fleetctl";
   };
