@@ -64,25 +64,7 @@ stdenv.mkDerivation (
       hash = "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=";
     };
 
-    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-      substituteInPlace apps/server/src/preview/PreviewBrowser.ts \
-        --replace-fail 'const executable = path.join(installRoot, release.version, executableName);' \
-                       'const executable = process.env.T3CODE_BROWSER_PATH || path.join(installRoot, release.version, executableName);'
-
-      substituteInPlace apps/server/src/preview/PreviewBrowserHost.ts \
-        --replace-fail 'export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";' \
-                       'const nixBrowserAppArmorPath = process.env.T3CODE_BROWSER_APPARMOR_PATH;
-      const nixBrowserProfileName = nixBrowserAppArmorPath ? `t3-nix-''${nixBrowserAppArmorPath.split("/")[3]}` : "t3-chrome-headless-shell";
-      export const APPARMOR_PROFILE_PATH = `/etc/apparmor.d/''${nixBrowserProfileName}`;' \
-        --replace-fail 'profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {' \
-                       'profile ''${nixBrowserProfileName} ''${nixBrowserAppArmorPath ?? "/**/tools/chrome-headless-shell/*/*/chrome-headless-shell"} flags=(unconfined) {' \
-        --replace-fail 'include if exists <local/t3-chrome-headless-shell>' \
-                       'include if exists <local/''${nixBrowserProfileName}>'
-
-      substituteInPlace apps/server/src/cli/browser.ts \
-        --replace-fail 'const browser = yield* installedBrowser(baseDirPath);' \
-                       'const browser = env.T3CODE_BROWSER_PATH ? Option.some(env.T3CODE_BROWSER_PATH) : yield* installedBrowser(baseDirPath);'
-    '';
+    patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
 
     nativeBuildInputs = [
       installShellFiles
