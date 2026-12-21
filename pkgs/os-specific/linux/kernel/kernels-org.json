@@ -20,8 +20,8 @@
         "lts": true
     },
     "6.18": {
-        "version": "6.18.69",
-        "hash": "sha256-xpvErtpetB2LFQsqAZuf3d/7YobHcv9mMaiMH0LJOgQ=",
+        "version": "6.18.70",
+        "hash": "sha256-kiJhgLKuu5KlDnGEL4TZTQMqxbvKOK27n9l13eukwxw=",
         "lts": true
     },
     "7.3": {
