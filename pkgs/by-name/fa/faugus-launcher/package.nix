@@ -68,6 +68,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     webkitgtk_6_0
   ]
   ++ (with gst_all_1; [
+    gst-plugins-bad
     gst-plugins-base
     gst-plugins-good
     gstreamer
