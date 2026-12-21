@@ -33,14 +33,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-openai";
-  version = "1.8.0";
+  version = "1.8.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-openai==${finalAttrs.version}";
-    hash = "sha256-Vt7vzMlL/Iel79ZWEVtqQsPmOA7HpcWa/VdY6mgmdwo=";
+    hash = "sha256-YgSBE/0GSeI7fCEbKIpj4mLNYfFstBVfgCleV2YTh9o=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
@@ -94,6 +94,9 @@ buildPythonPackage (finalAttrs: {
     "test_loads_openai_chat"
     "test_load_openai_chat"
     "test_format_message_content"
+
+    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
+    "test_openai_client_caching"
   ];
 
   pythonImportsCheck = [ "langchain_openai" ];
@@ -106,6 +109,9 @@ buildPythonPackage (finalAttrs: {
       ignoredVersions = "a|b|dev|rc";
     };
   };
+
+  # allow building and testing in the sandbox
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
