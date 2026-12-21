@@ -160,7 +160,10 @@ stdenv.mkDerivation (finalAttrs: {
         isc
       ];
     mainProgram = "aws-lc-bssl";
-    maintainers = with lib.maintainers; [ whispersofthedawn ];
+    maintainers = with lib.maintainers; [
+      RossSmyth
+      whispersofthedawn
+    ];
     pkgConfigModules = [
       "aws-lc"
       "libcrypto-awslc"
