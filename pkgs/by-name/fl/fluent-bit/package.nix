@@ -29,13 +29,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fluent-bit";
-  version = "5.1.5";
+  version = "5.2.2";
 
   src = fetchFromGitHub {
     owner = "fluent";
     repo = "fluent-bit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L76MOMlT9xKGwtdnwtA1+lrLa50NnCqCvUdR12X1oao=";
+    hash = "sha256-DiXJhiHzjHCRBqupDkgrV7KMgw8O5xX8OWP42/JDOlE=";
   };
 
   # The source build documentation covers some dependencies and CMake options.
