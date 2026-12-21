@@ -73,7 +73,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "High-performance IDE for Jupyter notebooks";
     homepage = "https://zasper.io";
-    changelog = "https://github.com/zasper-io/zasper/blob/v${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/zasper-io/zasper/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ nothr ];
     mainProgram = "zasper";
