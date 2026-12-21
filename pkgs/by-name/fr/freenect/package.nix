@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  udevCheckHook,
   cmake,
   libusb1,
   pkg-config,
@@ -47,6 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
         "examples/CMakeLists.txt"
         "wrappers/cpp/CMakeLists.txt"
       ];
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    mkdir -p "$out/etc/udev/rules.d"
+    cp ${finalAttrs.src}/platform/linux/udev/51-kinect.rules $out/etc/udev/rules.d/
+
+    substituteInPlace "$out/etc/udev/rules.d/51-kinect.rules" \
+      --replace-fail 'MODE="0666"' 'MODE="0660", TAG+="uaccess"'
+  '';
+
+  nativeInstallCheckInputs = [ udevCheckHook ];
+
+  doInstallCheck = true;
 
   meta = {
     description = "Drivers and libraries for the Xbox Kinect device on Windows, Linux, and macOS";
