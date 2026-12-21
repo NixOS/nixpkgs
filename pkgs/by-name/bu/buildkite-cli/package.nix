@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   gitMinimal,
+  python3,
   versionCheckHook,
   writableTmpDirAsHomeHook,
   nix-update-script,
@@ -10,16 +11,21 @@
 
 buildGoModule (finalAttrs: {
   pname = "buildkite-cli";
-  version = "3.54.2";
+  version = "3.78.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "buildkite";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VnahUKqJiGjnvBeTY+6CTZidGyH1betUyWQGVXl7reI=";
+    hash = "sha256-p1WHYY6jRgJPktfz8yj9CJG2CCEai03mxtVgsZN4Yzc=";
   };
 
-  vendorHash = "sha256-ttEJqnImFRq7n03eGssx+oyhtVJ6xVst1yaZ2fhXgkc=";
+  vendorHash = "sha256-JNviQcRXjg3t6OrFs55sZAqSi9cizqPCtehLQAKOy3U=";
+
+  # CI release script tests requiring mise; Go's `./...` ignores dot-directories.
+  excludedPackages = [ ".buildkite" ];
 
   ldflags = [
     "-s"
@@ -28,6 +34,7 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [
     gitMinimal
+    python3
     writableTmpDirAsHomeHook
   ];
 
@@ -41,6 +48,43 @@ buildGoModule (finalAttrs: {
         "TestResolvePipelinesFromPath"
         "TestPreflightCmd_Run"
         "TestSnapshotContext_CancelsPush"
+
+        # Walks the repo root for *.graphql files and picks up Nix's generated vendor/ directory
+        "TestOperationsMatchSchema"
+
+        # pkg/keyring's credentialLockDirectory() resolves the OS account database home dir
+        # (bypassing HOME), which is not a writable uid-owned directory in the Nix sandbox
+        "TestApiRefreshesExpiredToken"
+        "TestConfigureExplicitEmptyOrganization"
+        "TestConfigureOrganizationEnvironment"
+        "TestConfigurePreservesOrganizationCase"
+        "TestConfigureTokenReuse"
+        "TestConfigureWithCredentials"
+        "TestCredentialLockCancelsNestedStorageWait"
+        "TestCredentialLockEnvironmentIdentity"
+        "TestCredentialLockReloadsBackendPreference"
+        "TestCredentialLockRereadsKeychainChangedByAnotherProcess"
+        "TestCredentialMutationProcesses"
+        "TestDeprecatedCommandsHiddenAndWarn/configure_warns_on_stderr"
+        "TestGraphQLSameOriginRedirect"
+        "TestInspectTokenReturnsFinalResponseCredentialAfterRefresh"
+        "TestLoginCmdRunDeviceFlow"
+        "TestLoginCmdRunWithTokenCredentialStoreFlagOverridesEnv"
+        "TestLoginCmdRunWithTokenUsesCredentialStoreEnv"
+        "TestLoginCmdRunWithTokenUsesCredentialStoreEnvWhenFlagOmitted"
+        "TestLoginSelectsOrgInUserConfigInsideGitRepo"
+        "TestOrganizationCredentialRefresh"
+        "TestPersistOAuthLogin"
+        "TestRefreshOnlyForAuthenticatedAPIOrigins"
+        "TestRefreshPersistenceCancellation"
+        "TestRefreshProcess"
+        "TestRefreshTransport_CompareAfterLock_SkipsRedundantRefresh"
+        "TestRefreshTransport_ConcurrentRequestsOnlyRefreshOnce"
+        "TestRefreshTransport_DoesNotDeleteRefreshTokenOnTransientError"
+        "TestRefreshTransport_InvalidGrantRotationHandling"
+        "TestRefreshTransport_NoRefreshToken_PassesThrough401"
+        "TestRefreshTransport_RotatedRefreshTokenStoreFailureReturnsError"
+        "TestRefreshTransport_UnwritableCredentialStoreDoesNotExchangeRefreshToken"
       ];
     in
     [
@@ -65,7 +109,10 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/buildkite/cli";
     changelog = "https://github.com/buildkite/cli/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ groodt ];
+    maintainers = with lib.maintainers; [
+      groodt
+      mfairley
+    ];
     mainProgram = "bk";
   };
 })
