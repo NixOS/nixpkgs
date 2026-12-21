@@ -23,9 +23,6 @@
   gnome,
   vala,
   shared-mime-info,
-  # Requires building a cdylib and running a target binary
-  withPixbufLoader ?
-    !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withIntrospection ?
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
@@ -64,12 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
     hash = "sha256-MfB9k1Da0/iWT9YTwxMJrBYP3vE9+sWd9v0ILeeNbo8=";
   };
-
-  patches = [
-    # Rebased copy of https://gitlab.gnome.org/GNOME/gtk-osx/-/blob/2c1492036ff92d1c87d7b7a4c3c5a7a3f042f825/patches/librsvg-libpixbufloader-install-names.patch.
-    # Fixes https://gitlab.gnome.org/GNOME/librsvg/-/work_items/1161.
-    ./librsvg-libpixbufloader-install-names.patch
-  ];
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
@@ -124,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "-Dtriplet=${stdenv.hostPlatform.rust.rustcTarget}"
     (lib.mesonEnable "introspection" withIntrospection)
-    (lib.mesonEnable "pixbuf-loader" withPixbufLoader)
+    (lib.mesonEnable "pixbuf-loader" false)
     (lib.mesonEnable "vala" withIntrospection)
     (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
   ];
@@ -133,21 +124,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Tests fail with imprecise rendering on i686.
   doCheck = !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isi686;
 
-  env = {
-    PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_QUERY_LOADERS = buildPackages.writeShellScript "gdk-pixbuf-loader-loaders-wrapped" ''
-      ${lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (stdenv.hostPlatform.emulator buildPackages)} ${lib.getDev gdk-pixbuf}/bin/gdk-pixbuf-query-loaders
-    '';
-  };
-
   postPatch = ''
     patchShebangs \
       meson/cargo_wrapper.py \
       meson/makedef.py \
       meson/query-rustc.py
-
-    # Fix thumbnailer path
-    substituteInPlace gdk-pixbuf-loader/librsvg.thumbnailer.in \
-      --replace-fail '@bindir@/gdk-pixbuf-thumbnailer' '${gdk-pixbuf}/bin/gdk-pixbuf-thumbnailer'
   '';
 
   preCheck = ''
@@ -162,13 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
     let
       emulator = stdenv.hostPlatform.emulator buildPackages;
     in
-    lib.optionalString withPixbufLoader ''
-      # Merge gdkpixbuf and librsvg loaders
-      GDK_PIXBUF=$out/${gdk-pixbuf.binaryDir}
-      cat ${lib.getLib gdk-pixbuf}/${gdk-pixbuf.binaryDir}/loaders.cache $GDK_PIXBUF/loaders.cache > $GDK_PIXBUF/loaders.cache.tmp
-      mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
-    ''
-    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+    lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
       installShellCompletion --cmd rsvg-convert \
         --bash <(${emulator} $out/bin/rsvg-convert --completion bash) \
         --fish <(${emulator} $out/bin/rsvg-convert --completion fish) \
