@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "candle";
-  version = "11.2";
+  version = "11.11";
 
   src = fetchFromGitHub {
     owner = "Denvi";
     repo = "Candle";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-WSy5ld5UiIycGO9VrcKij0YTdoP9wauFgYOMGR33xzY=";
+    sha256 = "sha256-lShUXMXsMHx5ufbZPVQWHmSygp3lwHdHJivlsRURf4Q=";
   };
 
   cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/bin" ];
