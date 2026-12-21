@@ -209,6 +209,17 @@ let
         ];
     };
 
+  mkMasterCfArgs =
+    options:
+    lib.concatLists (
+      lib.mapAttrsToList (opt: val: [
+        "-o"
+        # Use long form parameter syntax to protect whitespaces in parameter values
+        # per https://www.postfix.org/master.5.html
+        "{ ${opt} = ${val} }"
+      ]) options
+    );
+
   masterCfContent =
     let
 
@@ -1145,14 +1156,7 @@ in
             type = "inet";
             private = false;
             command = "smtpd";
-            args =
-              let
-                mkKeyVal = opt: val: [
-                  "-o"
-                  (opt + "=" + val)
-                ];
-              in
-              lib.concatLists (lib.mapAttrsToList mkKeyVal cfg.submissionOptions);
+            args = mkMasterCfArgs cfg.submissionOptions;
           };
         }
         // lib.optionalAttrs cfg.enableSmtp {
@@ -1178,10 +1182,6 @@ in
             command = "smtpd";
             args =
               let
-                mkKeyVal = opt: val: [
-                  "-o"
-                  (opt + "=" + val)
-                ];
                 adjustSmtpTlsSecurityLevel =
                   !(cfg.submissionsOptions ? smtpd_tls_security_level)
                   || cfg.submissionsOptions.smtpd_tls_security_level == "none"
@@ -1195,7 +1195,7 @@ in
                     smtpd_tls_security_level = "encrypt";
                   };
               in
-              lib.concatLists (lib.mapAttrsToList mkKeyVal submissionsOptions);
+              mkMasterCfArgs submissionsOptions;
           };
         };
       }
