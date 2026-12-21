@@ -4,23 +4,25 @@
   buildHomeAssistantComponent,
   pypng,
   pyqrcode,
+  python-dateutil,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "schmittx";
   domain = "eero";
-  version = "1.8.1";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "schmittx";
     repo = "home-assistant-eero";
     tag = version;
-    hash = "sha256-iAY5ZlJaSZedykIOiRxULbrs+b8iK0pGed3fHbF3b8E=";
+    hash = "sha256-uZyrpJ6O5MsX5u3cmAChc/gGoZTkgYAx8KfwJX+ftjk=";
   };
 
   dependencies = [
     pypng
     pyqrcode
+    python-dateutil
   ];
 
   ignoreVersionRequirement = [
