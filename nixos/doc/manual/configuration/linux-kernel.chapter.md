@@ -41,28 +41,25 @@ command:
 zcat /proc/config.gz
 ```
 
-If you want to change the kernel configuration, you can use the
-`packageOverrides` feature (see [](#sec-customising-packages)). For
-instance, to enable support for the kernel debugger KGDB:
+Use [](#opt-boot.kernelPatches) to change the configuration of the selected
+kernel. This example enables the kernel debugger KGDB.
 
 ```nix
+{ lib, ... }:
 {
-  nixpkgs.config.packageOverrides =
-    pkgs:
-    pkgs.lib.recursiveUpdate pkgs {
-      linuxKernel.kernels.linux_6_18 = pkgs.linuxKernel.kernels.linux_6_18.override {
-        extraConfig = ''
-          KGDB y
-        '';
-      };
-    };
+  boot.kernelPatches = [
+    {
+      name = "enable-kgdb";
+      patch = null;
+      structuredExtraConfig.KGDB = lib.kernel.yes;
+    }
+  ];
 }
 ```
 
-`extraConfig` takes a list of Linux kernel configuration options, one
-per line. The name of the option should not include the prefix
-`CONFIG_`. The option value is typically `y`, `n` or `m` (to build
-something as a kernel module).
+In `structuredExtraConfig`, omit the `CONFIG_` prefix from option names.
+Use `lib.kernel.yes`, `lib.kernel.no` or `lib.kernel.module` for `y`, `n` or
+`m`, respectively. The old string form `extraConfig` is deprecated.
 
 Kernel modules for hardware devices are generally loaded automatically
 by `udev`. You can force a module to be loaded via

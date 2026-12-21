@@ -144,12 +144,11 @@ in
           features = {                  # attrset of extra "features" the kernel is considered to have
             foo = true;                 # (may be checked by other NixOS modules, optional)
           };
-
-          extraConfig = "FOO y";        # extra configuration options in string form without the CONFIG_ prefix
-                                        # (optional, multiple lines allowed to specify multiple options)
-                                        # (deprecated, use structuredExtraConfig instead)
         }
         ```
+
+        The string field `extraConfig` is deprecated. Replace `extraConfig = "FOO y";`
+        with `structuredExtraConfig.FOO = lib.kernel.yes;`.
 
         There's a small set of existing kernel patches in Nixpkgs, available as `pkgs.kernelPatches`,
         that follow this format and can be used directly.

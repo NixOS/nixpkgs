@@ -33,17 +33,16 @@ lib.makeOverridable (
       else
         "defconfig",
 
-    # Legacy overrides to the intermediate kernel config, as string
+    # Deprecated in favor of structuredExtraConfig.
     extraConfig ? "",
 
     # Additional make flags passed to kbuild
     extraMakeFlags ? [ ],
 
-    # enables the options in ./common-config.nix and lib/systems/platform.nix;
-    # if `false` then only `structuredExtraConfig` is used
-    enableCommonConfig ? true
+    # Include the common settings from ./common-config.nix.
+    enableCommonConfig ? true,
 
-    , # kernel intermediate config overrides, as a set
+    # Kernel configuration overrides, keyed by symbol without CONFIG_.
     structuredExtraConfig ? { },
 
     # The version number used for the module directory
@@ -112,6 +111,12 @@ lib.makeOverridable (
       features = kernelFeatures; # Ensure we know of all extra patches, etc.
     };
 
+    warnExtraConfig =
+      source: value:
+      lib.warnIf (
+        value != ""
+      ) "`extraConfig` in ${source} is deprecated. Use `structuredExtraConfig` instead." value;
+
     structuredConfigFromPatches = map (
       {
         structuredExtraConfig ? { },
@@ -150,7 +155,10 @@ lib.makeOverridable (
       # Pass the settings through NIX_ATTRS_JSON_FILE without another derivation.
       settings = configfile.structuredConfig;
       extraConfig = lib.concatStringsSep "\n" (
-        [ extraConfig ] ++ map (p: p.extraConfig or "") kernelPatches
+        [ (warnExtraConfig "buildLinux" extraConfig) ]
+        ++ map (
+          p: warnExtraConfig "kernel patch '${p.name or "<unnamed>"}'" (p.extraConfig or "")
+        ) kernelPatches
       );
 
       makeFlags =

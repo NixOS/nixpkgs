@@ -132,14 +132,13 @@ in
       {
         name = "rasdaemon-tests";
         patch = null;
-        extraConfig = ''
-          EDAC_DEBUG y
-          X86_MCE_INJECT y
-
-          PCIEPORTBUS y
-          PCIEAER y
-          PCIEAER_INJECT y
-        '';
+        structuredExtraConfig = with lib.kernel; {
+          EDAC_DEBUG = yes;
+          X86_MCE_INJECT = yes;
+          PCIEPORTBUS = yes;
+          PCIEAER = yes;
+          PCIEAER_INJECT = yes;
+        };
       }
     ];
 

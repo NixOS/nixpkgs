@@ -60,7 +60,7 @@ lib.makeOverridable (
     modDirVersion ? null, # derive from version
     # The kernel source (tarball, git checkout, etc.)
     src,
-    # a list of { name=..., patch=..., extraConfig=...} patches
+    # A list of patches with name and patch attributes.
     kernelPatches ? [ ],
     # The kernel .config file
     configfile,

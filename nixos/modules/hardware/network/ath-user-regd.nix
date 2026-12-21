@@ -8,9 +8,7 @@ let
   kernelVersion = config.boot.kernelPackages.kernel.version;
   linuxKernelMinVersion = "5.8";
   kernelPatch = pkgs.kernelPatches.ath_regd_optional // {
-    extraConfig = ''
-      ATH_USER_REGD y
-    '';
+    structuredExtraConfig.ATH_USER_REGD = lib.kernel.yes;
   };
 in
 {
