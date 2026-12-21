@@ -1,0 +1,327 @@
+{
+  "dprint-plugin-biome": {
+    "cargoHash": "sha256-dhUcCpC0u6zpYVoBTQlD2iNUOgrPbnM6hZ9wovbzfno=",
+    "description": "Biome (JS/TS/JSON/CSS/GraphQL) wrapper plugin",
+    "hash": "sha256-j41acUtfslSGEFzlMj0/bkgQ8ZODaWfg4Y/Xb9XEd4E=",
+    "initConfig": {
+      "configExcludes": [
+        "**/node_modules"
+      ],
+      "configKey": "biome",
+      "fileExtensions": [
+        "ts",
+        "tsx",
+        "mts",
+        "cts",
+        "js",
+        "jsx",
+        "cjs",
+        "mjs",
+        "json",
+        "jsonc"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-biome",
+    "rev": "ced1c8e66668425d6f9ca9cd3cf67c181a44298b",
+    "updateUrl": "https://plugins.dprint.dev/dprint/biome/latest.json",
+    "version": "0.16.2"
+  },
+  "dprint-plugin-dockerfile": {
+    "cargoHash": "sha256-LsSHfOM/YC0+Q/ht0GCgJ1ho9YQhEc80DTm/eJqY+A4=",
+    "description": "Dockerfile code formatter",
+    "hash": "sha256-ehV1ydiPVWLn6qPQd4H7v5P6KCXzv2SSwu6mvaJA6lk=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "dockerfile",
+      "fileExtensions": [
+        "dockerfile",
+        "Dockerfile",
+        "containerfile",
+        "Containerfile"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-dockerfile",
+    "rev": "4ba7fcfb63f5ed87f5ca18cd94e5d8fff2c05962",
+    "updateUrl": "https://plugins.dprint.dev/dprint/dockerfile/latest.json",
+    "version": "0.11.0"
+  },
+  "dprint-plugin-json": {
+    "cargoHash": "sha256-zuLG2E4uJsukKAA0+CzNyw1it3pdCAwwmshwGKfmSSk=",
+    "description": "JSON/JSONC/JSON5 code formatter",
+    "hash": "sha256-LVmU8arTVyrLXL+sg/xXFvICeSQcy984oataEpjyM9Y=",
+    "initConfig": {
+      "configExcludes": [
+        "**/*-lock.json"
+      ],
+      "configKey": "json",
+      "fileExtensions": [
+        "json",
+        "jsonc",
+        "json5"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-json",
+    "rev": "0aa963ff90521f779366a644efd143e63178804a",
+    "updateUrl": "https://plugins.dprint.dev/dprint/json/latest.json",
+    "version": "0.28.3"
+  },
+  "dprint-plugin-jupyter": {
+    "cargoHash": "sha256-ORY7sBY4U28s7oVG1PNOjOXqGxtP2etopJu304bq62M=",
+    "description": "Jupyter notebook code block formatter",
+    "hash": "sha256-iUeL47CL0tLXrN6G6s+QdIGx27mIQozBv+PHDJkqca4=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "jupyter",
+      "fileExtensions": [
+        "ipynb"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-jupyter",
+    "rev": "52cdd40fc30897799fc4734b2d05fccbc8c136cc",
+    "updateUrl": "https://plugins.dprint.dev/dprint/jupyter/latest.json",
+    "version": "0.6.4"
+  },
+  "dprint-plugin-mago": {
+    "cargoHash": "sha256-7ixDRZ+NCY+6F4qB+OmkmGvsVuGfDELKOMyow6XVImg=",
+    "description": "Mago (PHP) wrapper plugin",
+    "hash": "sha256-l0eP78Z4IyBVvej73QN+tj8IKyH0KmQLWR+IHEm5Fr4=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "mago",
+      "fileExtensions": [
+        "php"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-mago",
+    "rev": "d80b789b15285e9f560b27f09c0cacbbdc5790b9",
+    "updateUrl": "https://plugins.dprint.dev/dprint/mago/latest.json",
+    "version": "0.47.0"
+  },
+  "dprint-plugin-markdown": {
+    "cargoHash": "sha256-r+Qn5PdfZsY7aS8AP6/KqmM4q9uQi8aFfvEPsGzyHlI=",
+    "description": "Markdown code formatter",
+    "hash": "sha256-38xqsdltP50WhdaaL5wEX+dtTrVNR2RTsYF0ks3QFKI=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "markdown",
+      "fileExtensions": [
+        "md",
+        "mkd",
+        "mdwn",
+        "mkdn",
+        "mdown",
+        "markdown"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-markdown",
+    "rev": "9a4e5a9c836a3005acdd4eee9208864ddc3b9960",
+    "updateUrl": "https://plugins.dprint.dev/dprint/markdown/latest.json",
+    "version": "0.31.1"
+  },
+  "dprint-plugin-oxc": {
+    "cargoHash": "sha256-rU0wIt1TWNhxVjCPh/niHUSN5kPtkmDEUsUXkg2VuL0=",
+    "description": "Oxc (JS/TS/JSON/CSS/SCSS/Less/GraphQL/YAML/Markdown/TOML/HTML/Vue/Astro) wrapper plugin",
+    "hash": "sha256-fGlzbwvGRDm4UKgermljlAARiyp4aUEiUN8cvv1U3cw=",
+    "initConfig": {
+      "configExcludes": [
+        "**/node_modules",
+        "**/*-lock.json"
+      ],
+      "configKey": "oxc",
+      "fileExtensions": [
+        "ts",
+        "tsx",
+        "mts",
+        "cts",
+        "js",
+        "jsx",
+        "cjs",
+        "mjs",
+        "json",
+        "jsonc",
+        "json5",
+        "css",
+        "scss",
+        "less",
+        "graphql",
+        "gql",
+        "graphqls",
+        "yaml",
+        "yml",
+        "md",
+        "markdown",
+        "toml",
+        "html",
+        "htm",
+        "vue",
+        "astro"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-oxc",
+    "rev": "3d9b890e1fb5a41b1b1f094bf0358413a40be607",
+    "updateUrl": "https://plugins.dprint.dev/dprint/oxc/latest.json",
+    "version": "0.56.0"
+  },
+  "dprint-plugin-ruff": {
+    "cargoHash": "sha256-+cpc6pBHe+VTSbpaVITfLjF6Q1y2H1KJV6iv5h8G7tM=",
+    "description": "Ruff (Python) wrapper plugin",
+    "hash": "sha256-zOYYXuRnta4TmDvfN59O4NNYxlE3D/cngFeps0CYvNM=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "ruff",
+      "fileExtensions": [
+        "py",
+        "pyi"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-ruff",
+    "rev": "b7808391249a8e78bdc051804bbc5bcf4f62c0ba",
+    "updateUrl": "https://plugins.dprint.dev/dprint/ruff/latest.json",
+    "version": "0.12.8"
+  },
+  "dprint-plugin-toml": {
+    "cargoHash": "sha256-/2pKq6/8XoEVG2KzVzOaPVIevgmPlk+oLrRm/Gj2cxc=",
+    "description": "TOML code formatter",
+    "hash": "sha256-ToRsGlWU8s4RvXyqv4skFauT7YA0NYDcQsBvA9KGRcQ=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "toml",
+      "fileExtensions": [
+        "toml"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-toml",
+    "rev": "42c9bd7f1bd94d0b21f0809d121dfa9ebd881f37",
+    "updateUrl": "https://plugins.dprint.dev/dprint/toml/latest.json",
+    "version": "0.11.3"
+  },
+  "dprint-plugin-typescript": {
+    "cargoHash": "sha256-hDMZMBWkfzRb5v6/F1dMJwkCB72cndY6JCIf11Hlt54=",
+    "description": "TypeScript/JavaScript code formatter",
+    "hash": "sha256-YEZ55tmSpdntDCTd/JflxTJ3DSP/m5/yypYvhD5VR2s=",
+    "initConfig": {
+      "configExcludes": [
+        "**/node_modules"
+      ],
+      "configKey": "typescript",
+      "fileExtensions": [
+        "ts",
+        "tsx",
+        "mts",
+        "cts",
+        "js",
+        "jsx",
+        "cjs",
+        "mjs"
+      ]
+    },
+    "owner": "dprint",
+    "repo": "dprint-plugin-typescript",
+    "rev": "d5ee856fa89a56c2bdcfbe67c42125aadac14fd9",
+    "updateUrl": "https://plugins.dprint.dev/dprint/typescript/latest.json",
+    "version": "0.104.2"
+  },
+  "g-plane-malva": {
+    "cargoHash": "sha256-IUb2y8i4ja6gyMaRe+LtU450PZd26bgHcbhcspZjrew=",
+    "description": "CSS, SCSS, Sass and Less formatter",
+    "hash": "sha256-ef4QWFFesNOBV1DhVFjKdKXGnXH9lCXZq4lbnoHyIQw=",
+    "initConfig": {
+      "configExcludes": [
+        "**/node_modules"
+      ],
+      "configKey": "malva",
+      "fileExtensions": [
+        "css",
+        "scss",
+        "sass",
+        "less"
+      ]
+    },
+    "owner": "g-plane",
+    "repo": "malva",
+    "rev": "ce587fd1f7cfcb4a7543a2beb56622ff58c6eefe",
+    "updateUrl": "https://plugins.dprint.dev/g-plane/malva/latest.json",
+    "version": "0.16.2"
+  },
+  "g-plane-markup_fmt": {
+    "cargoHash": "sha256-wqDA1xWgiT856kDWJwRKlsrFpI2r64xfHkFgF8gfuWE=",
+    "description": "HTML, Vue, Svelte, Astro, Angular, Jinja, Twig, Nunjucks, Vento, Mustache, Handlebars, and XML formatter",
+    "hash": "sha256-sRBM63FGlANSUS5ecpLGfLZJtmZRVUoJR2sCiHpmc4A=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "markup",
+      "fileExtensions": [
+        "html",
+        "vue",
+        "svelte",
+        "astro",
+        "jinja",
+        "jinja2",
+        "j2",
+        "twig",
+        "njk",
+        "vto",
+        "component.html",
+        "mustache",
+        "hbs",
+        "handlebars",
+        "xml",
+        "svg",
+        "wsdl",
+        "xsd",
+        "xslt",
+        "xsl"
+      ]
+    },
+    "owner": "g-plane",
+    "repo": "markup_fmt",
+    "rev": "17c54e4fe0804f4b9ac5af8ada85a6695f0dcd68",
+    "updateUrl": "https://plugins.dprint.dev/g-plane/markup_fmt/latest.json",
+    "version": "0.28.0"
+  },
+  "g-plane-pretty_graphql": {
+    "cargoHash": "sha256-nhq0UM8Mk810Aof4sDFRy59r5zF4+kIW+SBj88s2+UU=",
+    "description": "GraphQL formatter",
+    "hash": "sha256-MruGPMEx3hJxonuNY+BpcPum22oBHIPtCMTNBpkr+o8=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "graphql",
+      "fileExtensions": [
+        "graphql",
+        "gql"
+      ]
+    },
+    "owner": "g-plane",
+    "repo": "pretty_graphql",
+    "rev": "da2086dc9a1aa08f18ac2db3e7bffc43c46cd24c",
+    "updateUrl": "https://plugins.dprint.dev/g-plane/pretty_graphql/latest.json",
+    "version": "0.2.3"
+  },
+  "g-plane-pretty_yaml": {
+    "cargoHash": "sha256-oT2Ci12eyF3Bf0bu9AwE5xNn81SLAD+NG8GPJ5UJKGQ=",
+    "description": "YAML formatter",
+    "hash": "sha256-Bbkw6a4Tjix0dDBWSdzZICuU7KUMM45XkVGG6yJ25ak=",
+    "initConfig": {
+      "configExcludes": [],
+      "configKey": "yaml",
+      "fileExtensions": [
+        "yaml",
+        "yml"
+      ]
+    },
+    "owner": "g-plane",
+    "repo": "pretty_yaml",
+    "rev": "8692d450e21b6dd8a573e561776e102cb5fdb171",
+    "updateUrl": "https://plugins.dprint.dev/g-plane/pretty_yaml/latest.json",
+    "version": "0.6.0"
+  }
+}
