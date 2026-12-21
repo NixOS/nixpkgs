@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pihole-ftl";
-  version = "6.9";
+  version = "6.9.1";
 
   src = fetchFromGitHub {
     owner = "pi-hole";
     repo = "FTL";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m4nNczkxdsWtOPxDlRtXWVTChBZaDkvO6vjkCKxCGqM=";
+    hash = "sha256-7HfcOKGCzHBjU3/06kwLBA0ssaZ7HGWn9aJCos26U1o=";
   };
 
   nativeBuildInputs = [
