@@ -15,7 +15,6 @@
   # build-system
   cmake,
   ninja,
-  nvidia-cudnn-frontend,
   pybind11,
   setuptools,
   # jax-only
@@ -29,6 +28,7 @@
 
   # dependencies
   importlib-metadata,
+  nvidia-cudnn-frontend,
   packaging,
   pydantic,
   # pytorch-only:
@@ -99,7 +99,7 @@ let
 in
 buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
   pname = "transformer-engine";
-  version = "2.21.0";
+  version = "2.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -108,7 +108,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
     tag = "v${finalAttrs.version}";
     # Their CMakeLists.txt does not easily let us inject dependencies
     fetchSubmodules = true;
-    hash = "sha256-vncBah8PBZGxnVI5XcWTHFZiHQHaQ1Sjo1ZI+9di4kk=";
+    hash = "sha256-bevqzm7abqIV0PNVhSnlGF84m4ZKLonxoHx1ZxgOdPg=";
   };
 
   patches = optionals cudaSupport [
@@ -130,7 +130,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
     ''
       substituteInPlace pyproject.toml \
         --replace-fail "pybind11[global]" "pybind11" \
-        --replace-fail '"pip", "torch>=2.1", "jax>=0.5.0", "flax>=0.7.1",' ""
+        --replace-fail '"pip", "torch>=2.8", "jax>=0.5.3", "flax>=0.7.1",' ""
     ''
     # Hardcode the path to the output store path that transformer_engine will use to import
     # - libtransformer_engine.so
@@ -258,6 +258,9 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
     importlib-metadata
     packaging
     pydantic
+  ]
+  ++ optionals (withJax || withPytorch) [
+    nvidia-cudnn-frontend
   ]
   ++ optionals withJax [
     flax

@@ -1,0 +1,47 @@
+Use the browser selected by the Nix wrapper for previews and setup.
+Keep the upstream defaults when no browser is configured.
+
+--- a/apps/server/src/cli/browser.ts
++++ b/apps/server/src/cli/browser.ts
+@@ -170,4 +170,6 @@
+           : "";
+-      const browser = yield* installedBrowser(baseDirPath);
++      const browser = env.T3CODE_BROWSER_PATH
++        ? Option.some(env.T3CODE_BROWSER_PATH)
++        : yield* installedBrowser(baseDirPath);
+       const missing = Option.isSome(browser)
+         ? yield* PreviewBrowserHost.missingLibraries(browser.value)
+--- a/apps/server/src/preview/PreviewBrowser.ts
++++ b/apps/server/src/preview/PreviewBrowser.ts
+@@ -184,5 +184,6 @@
+
+   const installedExecutable = (release: PreviewBrowserRelease) => {
+-    const executable = path.join(installRoot, release.version, executableName);
++    const executable =
++      process.env.T3CODE_BROWSER_PATH || path.join(installRoot, release.version, executableName);
+     return fs.stat(executable).pipe(
+       Effect.map((info) =>
+--- a/apps/server/src/preview/PreviewBrowserHost.ts
++++ b/apps/server/src/preview/PreviewBrowserHost.ts
+@@ -17,5 +17,9 @@
+ /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
+ const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
+-export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";
++// Give each browser in /nix/store its own profile.
++const browserPath = process.env.T3CODE_BROWSER_APPARMOR_PATH;
++const profileName = browserPath ? `t3-nix-${browserPath.split("/")[3]}` : "t3-chrome-headless-shell";
++const profileTarget = browserPath ?? "/**/tools/chrome-headless-shell/*/*/chrome-headless-shell";
++export const APPARMOR_PROFILE_PATH = `/etc/apparmor.d/${profileName}`;
+
+ /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
+@@ -24,8 +28,8 @@
+ include <tunables/global>
+
+-profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
++profile ${profileName} ${profileTarget} flags=(unconfined) {
+   userns,
+
+-  include if exists <local/t3-chrome-headless-shell>
++  include if exists <local/${profileName}>
+ }
+ `;

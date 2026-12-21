@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "freediameter";
-  version = "1.6.0-unstable-2026-11-29";
+  version = "2.0.1-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "freeDiameter";
     repo = "freeDiameter";
-    rev = "04cb69730fce0d9a58956ee798543a8127287e71";
-    hash = "sha256-PQLGJbSKX+1pdPsPIg+Dp5pMgBs62A0jeUB7zvYguiw=";
+    rev = "0014585ccca74dd59a8adeff885b23e9ed5ded71";
+    hash = "sha256-UrOjd1X/DKxi7zKwMkfzNNeRu7Ab663AggCC87rIPBc=";
   };
 
   strictDeps = true;
