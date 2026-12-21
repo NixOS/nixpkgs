@@ -101,6 +101,8 @@ buildDunePackage (finalAttrs: {
 
   dontPatchShebangs = true;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "http://ocsigen.org/ocsigenserver/";
     description = "Full featured Web server";
