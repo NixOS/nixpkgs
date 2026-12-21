@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tkrev";
-  version = "9.6.2";
+  version = "9.6.3";
 
   src = fetchurl {
     url = "mirror://sourceforge/tkcvs/tkrev_${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-EDtRauiNoJDps/UHVw4tkfQ8vO5xvZehwtVzf75Hxww=";
+    sha256 = "sha256-SrGJBcZHqjK85xNmnZEWHDtBG+s9H67LepUwdJfF59I=";
   };
 
   buildInputs = [
