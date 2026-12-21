@@ -9,15 +9,18 @@
   libusb1,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "usbredir";
   version = "0.15.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "spice";
     repo = "usbredir";
-    rev = "${pname}-${version}";
+    tag = "usbredir-${finalAttrs.version}";
     hash = "sha256-a+RaJO70jxsrVwSG+PzDg2luvBHqBdNdRdLOGhdhjzY=";
   };
 
@@ -36,9 +39,9 @@ stdenv.mkDerivation rec {
   ];
 
   mesonFlags = [
-    "-Dgit_werror=disabled"
-    "-Dtools=enabled"
-    "-Dfuzzing=disabled"
+    (lib.mesonEnable "git_werror" false)
+    (lib.mesonEnable "tools" true)
+    (lib.mesonEnable "fuzzing" false)
   ];
 
   outputs = [
@@ -54,4 +57,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     teams = [ lib.teams.freedesktop ];
   };
-}
+})
