@@ -10,7 +10,7 @@ let
   rev-prefix = "ena_linux_";
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.18.0";
+  version = "2.19.0";
   pname = "ena";
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
 
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "amzn";
     repo = "amzn-drivers";
     rev = "${rev-prefix}${finalAttrs.version}";
-    hash = "sha256-nSGPO4ZKoneMgtbL9yNB6iL8ozLQSK7u8taEE97KLz8=";
+    hash = "sha256-UN5qYFr/cQCRx70WWGh6dEspENiZpC5tTVjzXtAnH8U=";
   };
 
   hardeningDisable = [ "pic" ];
