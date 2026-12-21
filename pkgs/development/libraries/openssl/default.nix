@@ -227,6 +227,8 @@ let
       # intent was that this would be configured properly automatically,
       # but that doesn't appear to be the case.
       ++ lib.optional stdenv.hostPlatform.isOpenBSD "no-devcryptoeng"
+      # OpenBSD's Clang omits libc for shared modules, which OpenSSL links with -z defs.
+      ++ lib.optional (stdenv.hostPlatform.isOpenBSD && !static) "-lc"
       ++ lib.optionals (stdenv.hostPlatform.isMips && stdenv.hostPlatform ? gcc.arch) [
         # This is necessary in order to avoid openssl adding -march
         # flags which ultimately conflict with those added by

@@ -11,11 +11,12 @@
   versionCheckHook,
   writableTmpDirAsHomeHook,
   xz,
+  zstd,
 }:
 
 rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aurelia";
-  version = "0.6.2";
+  version = "0.7.0";
 
   __structuredAttrs = true;
 
@@ -23,7 +24,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Drackrath";
     repo = "Aurelia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6wPrjWVeQpSqXxnKg7ORz8cmYnY0WKWmbGsCtg7kYOs=";
+    hash = "sha256-eF0w53mYvQDsOzkVuRDMSuHQrfGnhO8NMXIjeHrKr7A=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -32,9 +33,10 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     dbus
     xz
+    zstd
   ];
 
-  cargoHash = "sha256-LDGj+1sIaXA6IKyiVKiuyFzzMcqb2lOM6K5sdqnYBxs=";
+  cargoHash = "sha256-t0mANq9kzGlP2PFIdIyBWvl02pu7SbBEMKpNrjPhTCA=";
 
   nativeCheckInputs = [
     cacert
