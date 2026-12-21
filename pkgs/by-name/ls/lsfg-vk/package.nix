@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   cmake,
+  gitUpdater,
   vulkan-headers,
   vulkan-loader,
 }:
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  passthru.updateScript = gitUpdater { ignoredVersions = "rc"; };
 
   meta = {
     description = "Vulkan layer for frame generation (Requires owning Lossless Scaling)";

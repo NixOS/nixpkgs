@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   cmake,
+  gitUpdater,
   qt6,
 }:
 
@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  passthru.updateScript = gitUpdater { ignoredVersions = "rc"; };
 
   meta = {
     description = "Graphical configuration interface for lsfg-vk";
