@@ -12,7 +12,8 @@
   anyio,
   distro,
   httpx2,
-  orjson,
+  meteorjson,
+  packaging,
   pydantic,
   requests,
   requests-toolbelt,
@@ -25,9 +26,12 @@
 
   # tests
   cachetools,
+  claude-agent-sdk,
   dataclasses-json,
   multipart,
   openai,
+  opentelemetry-api,
+  opentelemetry-exporter-otlp-proto-http,
   opentelemetry-sdk,
   pyjwt,
   pytest-asyncio,
@@ -41,21 +45,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langsmith";
-  version = "0.18.0";
+  version = "0.18.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langsmith-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
+    hash = "sha256-Kv4T/EQSxGTi6kAUJYfMW/6QiLdN9aQ+NzoSoTOzHPk=";
   };
 
   postPatch = ''
     sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
   '';
-
-  pythonRelaxDeps = [ "orjson" ];
 
   build-system = [
     hatchling
@@ -66,7 +68,8 @@ buildPythonPackage (finalAttrs: {
     anyio
     distro
     httpx2
-    orjson
+    meteorjson
+    packaging
     pydantic
     requests
     requests-toolbelt
@@ -80,9 +83,12 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     cachetools
+    claude-agent-sdk
     dataclasses-json
     multipart
     openai
+    opentelemetry-api
+    opentelemetry-exporter-otlp-proto-http
     opentelemetry-sdk
     pyjwt
     pytest-asyncio
