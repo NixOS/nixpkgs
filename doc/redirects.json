@@ -161,6 +161,9 @@
   "friction-graphics-wayland": [
     "index.html#friction-graphics-wayland"
   ],
+  "fun-addEnvHooks": [
+    "index.html#fun-addEnvHooks"
+  ],
   "fun-addToSearchPath": [
     "index.html#fun-addToSearchPath"
   ],
@@ -172,6 +175,12 @@
   ],
   "fun-concatTo": [
     "index.html#fun-concatTo"
+  ],
+  "fun-consumeEntire": [
+    "index.html#fun-consumeEntire"
+  ],
+  "fun-dumpVars": [
+    "index.html#fun-dumpVars"
   ],
   "fun-getAllOutputNames": [
     "index.html#fun-getAllOutputNames"
@@ -188,8 +197,26 @@
   "fun-printLines": [
     "index.html#fun-printLines"
   ],
+  "fun-printPhases": [
+    "index.html#fun-printPhases"
+  ],
   "fun-printWords": [
     "index.html#fun-printWords"
+  ],
+  "fun-recordPropagatedDependencies": [
+    "index.html#fun-recordPropagatedDependencies"
+  ],
+  "fun-runPhase": [
+    "index.html#fun-runPhase"
+  ],
+  "fun-substituteAllStream": [
+    "index.html#fun-substituteAllStream"
+  ],
+  "fun-substituteStream": [
+    "index.html#fun-substituteStream"
+  ],
+  "fun-unpackFile": [
+    "index.html#fun-unpackFile"
   ],
   "getting-started": [
     "index.html#getting-started"

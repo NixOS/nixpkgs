@@ -661,6 +661,8 @@ declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
 declare -a preFixupHooks fixupOutputHooks preConfigureHooks postFixupHooks postUnpackHooks unpackCmdHooks
 
 # Add env hooks for all sorts of deps with the specified host offset.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-addEnvHooks`
 addEnvHooks() {
     local depHostOffset="$1"
     shift
@@ -699,6 +701,8 @@ declare -a allPlatOffsets=(-1 0 1)
 # Mutually-recursively find all build inputs. See the dependency section of the
 # stdenv chapter of the Nixpkgs manual for the specification this algorithm
 # implements.
+#
+# This function is only used internally and not meant to be used by package authors.
 findInputs() {
     local -r pkg="$1"
     local -r hostOffset="$2"
@@ -831,6 +835,8 @@ for pkg in ${defaultBuildInputs[@]}; do
 done
 
 # Add package to the future PATH and run setup hooks
+#
+# This function is only used internally and not meant to be used by package authors.
 activatePackage() {
     local pkg="$1"
     local -r hostOffset="$2"
@@ -1015,6 +1021,9 @@ fi
 # only log once, due to max logging limit on hydra
 _substituteStream_has_warned_replace_deprecation=false
 
+# Perform literal substitutions in the string content of a variable and write the output to stdout.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteStream`
 substituteStream() {
     local var=$1
     local description=$2
@@ -1081,8 +1090,9 @@ substituteStream() {
     printf "%s" "${!var}"
 }
 
-# put the content of a file in a variable
-# fail loudly if provided with a binary (containing null bytes)
+# Read the contents of standard input into a variable.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-consumeEntire`
 consumeEntire() {
     # read returns non-0 on EOF, so we want read to fail
     if IFS='' read -r -d '' "$1" ; then
@@ -1091,6 +1101,9 @@ consumeEntire() {
     fi
 }
 
+# Perform literal substitutions in the content of a file and write the output to another file.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substitute`
 substitute() {
     local input="$1"
     local output="$2"
@@ -1108,6 +1121,9 @@ substitute() {
     substituteStream content "file '$input'" "$@" > "$output"
 }
 
+# Like `substitute()` above, but performs the substitutions in place on the files passed.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteInPlace`
 substituteInPlace() {
     local -a fileNames=()
     for arg in "$@"; do
@@ -1137,6 +1153,10 @@ _allFlags() {
     done < <(awk 'BEGIN { for (v in ENVIRON) if (v ~ /^[a-z][a-zA-Z0-9_]*$/) print v }')
 }
 
+# Perform placeholder substitutions from the environment in the string content of a variable and
+# write the output to stdout.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAllStream`
 substituteAllStream() {
     local -a args=()
     _allFlags
@@ -1144,8 +1164,10 @@ substituteAllStream() {
     substituteStream "$1" "$2" "${args[@]}"
 }
 
-# Substitute all environment variables that start with a lowercase character and
-# are valid Bash names.
+# Perform placeholder substitutions from the environment in the content of a file and write the
+# output to another file.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAll`
 substituteAll() {
     local input="$1"
     local output="$2"
@@ -1156,7 +1178,9 @@ substituteAll() {
     substitute "$input" "$output" "${args[@]}"
 }
 
-
+# Like `substituteAll()`, but performs the substitutions in place on the file.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAllInPlace`
 substituteAllInPlace() {
     local fileName="$1"
     shift
@@ -1168,11 +1192,9 @@ substituteAllInPlace() {
 # What follows is the generic builder.
 
 
-# This function is useful for debugging broken Nix builds. It dumps all environment variables to a
-# file `env-vars' in the Nix build directory. If the build fails and the `-K' option is used,
-# you can then go to the build directory and source the `env-vars' file to reproduce the environment
-# used for building. Set `noDumpEnvVars` in the derivation to avoid this, and if for whatever reason
-# `$NIX_BUILD_TOP` is not a directory, this function also does nothing.
+# Dump all environment variables to a file `env-vars` in the nix build directory.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-dumpVars`
 dumpVars() {
     if [[ "${noDumpEnvVars:-0}" != 1 && -d "$NIX_BUILD_TOP" ]]; then
         # Set umask to create env-vars file with 0600 permissions (owner read/write only)
@@ -1189,8 +1211,9 @@ dumpVars() {
 }
 
 
-# Utility function: echo the base name of the given path, with the
-# prefix `HASH-' removed, if present.
+# Strips the directory and hash part of a store path, outputting the name part to stdout.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-stripHash`
 stripHash() {
     local strippedName casematchOpt=0
     # On separate line for `set -e`
@@ -1206,6 +1229,9 @@ stripHash() {
 }
 
 
+# Explicitly record propagated build dependencies in the derivations output files.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-recordPropagatedDependencies`
 recordPropagatedDependencies() {
     # Propagate dependencies into the development output.
     declare -ra flatVars=(
@@ -1288,6 +1314,9 @@ _defaultUnpack() {
 }
 
 
+# Unpack a source archive or nix store path.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-unpackFile`
 unpackFile() {
     curSrc="$1"
     echo "unpacking source archive $curSrc"
@@ -1298,6 +1327,9 @@ unpackFile() {
 }
 
 
+# Unpack the source code of a package.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-unpack-phase`
 unpackPhase() {
     runHook preUnpack
 
@@ -1373,6 +1405,9 @@ unpackPhase() {
 }
 
 
+# Apply the list of patches defined in the `patches` variable.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-patch-phase`
 patchPhase() {
     runHook prePatch
 
@@ -1409,6 +1444,7 @@ patchPhase() {
 }
 
 
+# This function is only used internally and not meant to be used by package authors.
 fixLibtool() {
     local search_path
     for flag in $NIX_LDFLAGS; do
@@ -1425,6 +1461,9 @@ fixLibtool() {
 }
 
 
+# Prepare the source tree for building.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-configure-phase`
 configurePhase() {
     runHook preConfigure
 
@@ -1508,6 +1547,9 @@ configurePhase() {
 }
 
 
+# Build (e.g. compile) the package.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `build-phase`
 buildPhase() {
     runHook preBuild
 
@@ -1532,6 +1574,9 @@ buildPhase() {
 }
 
 
+# Check whether the package was built correctly by running its test suite.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-check-phase`
 checkPhase() {
     runHook preCheck
 
@@ -1572,6 +1617,9 @@ checkPhase() {
 }
 
 
+# Install the package in the nix store under `out`.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-install-phase`
 installPhase() {
     runHook preInstall
 
@@ -1604,9 +1652,9 @@ installPhase() {
 }
 
 
-# The fixup phase performs generic, package-independent stuff, like
-# stripping binaries, running patchelf and setting
-# propagated-build-inputs.
+# Perform (Nix-specific) post-processing actions on the files installed under `$out`.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-fixup-phase`
 fixupPhase() {
     # Make sure everything is writable so "strip" et al. work.
     local output
@@ -1659,6 +1707,9 @@ fixupPhase() {
 }
 
 
+# Check whether the package was installed correctly.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-installCheck-phase`
 installCheckPhase() {
     runHook preInstallCheck
 
@@ -1688,6 +1739,9 @@ installCheckPhase() {
 }
 
 
+# Produce a source distribution of the package.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-distribution-phase`
 distPhase() {
     runHook preDist
 
@@ -1710,6 +1764,7 @@ distPhase() {
 }
 
 
+# This function is only used internally and not meant to be used by package authors.
 showPhaseHeader() {
     local phase="$1"
     echo "Running phase: $phase"
@@ -1723,6 +1778,7 @@ showPhaseHeader() {
 }
 
 
+# This function is only used internally and not meant to be used by package authors.
 showPhaseFooter() {
     local phase="$1"
     local startTime="$2"
@@ -1740,6 +1796,9 @@ showPhaseFooter() {
 }
 
 
+# Run a specific phase of the standard environment build process.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-runPhase`
 runPhase() {
     local curPhase="$*"
     if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then return; fi
@@ -1774,6 +1833,7 @@ runPhase() {
     fi
 }
 
+# This function is only used internally and not meant to be used by package authors.
 definePhases() {
     # only defines phases if it is not already defined
     if [ -z "${phases[*]:-}" ]; then
@@ -1784,6 +1844,9 @@ definePhases() {
     fi
 }
 
+# Print a list of all defined phases.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-printPhases`
 printPhases() {
     definePhases
     # one phase per line, to make it easy to consume with tools like xargs
@@ -1794,6 +1857,9 @@ printPhases() {
     done
 }
 
+# Manually build a package.
+#
+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `sec-building-stdenv-package-in-nix-shell`
 genericBuild() {
     # variable used by our gzip wrapper to add -n.
     # gzip is in common-path.nix and is added to nix-shell but we only want to change its behaviour in nix builds. do not move to a setupHook in gzip.
