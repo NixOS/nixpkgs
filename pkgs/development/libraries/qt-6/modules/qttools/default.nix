@@ -38,9 +38,18 @@ qtModule {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
 
   cmakeFlags =
+    let
+      # The tools imported from the build platform have to come from a build
+      # configured the same way: with clang enabled, Qt6ToolsTools is expected
+      # to export qdoc, which a build without clang does not provide.
+      qttoolsBuildBuild = pkgsBuildBuild.qt6.qttools.override {
+        inherit withClang;
+      };
+    in
+    # Conditional is required to prevent infinite recursion during a cross build
     lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-      "-DQt6LinguistTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6LinguistTools"
-      "-DQt6ToolsTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6ToolsTools"
+      "-DQt6LinguistTools_DIR=${qttoolsBuildBuild}/lib/cmake/Qt6LinguistTools"
+      "-DQt6ToolsTools_DIR=${qttoolsBuildBuild}/lib/cmake/Qt6ToolsTools"
     ]
     ++ [
       (lib.cmakeBool "FEATURE_clang" withClang)
