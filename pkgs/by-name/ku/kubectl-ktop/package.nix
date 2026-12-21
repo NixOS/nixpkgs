@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubectl-ktop";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitHub {
     owner = "vladimirvivien";
     repo = "ktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I/YovtEswqjAIWk3X7HS+VUD4N5kjzOa+F2TXY+DZ2c=";
+    hash = "sha256-ePFdvJVBYApKN4yzWNne07dUhAhqkKpg6Jcnbmw0lts=";
   };
 
   vendorHash = "sha256-wacVcZi6kJ1LGi4vv+ScZKKNt7qxi4uqNLcQjjyKzIs=";

@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgrep";
-  version = "1.2.9";
+  version = "1.3.2";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "microsoft";
     repo = "tgrep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
+    hash = "sha256-fZt5wI/liW4BCIj1SO6ikwiIx/l/CCEHMCjzcBhqyzM=";
   };
 
-  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
+  cargoHash = "sha256-pwqOwZlJzMY8uRYMxFQ00oMaw/jCBpBeVurIdXWLBNg=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/microsoft/tgrep";
     changelog = "https://github.com/microsoft/tgrep/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "tgrep";
   };
 })

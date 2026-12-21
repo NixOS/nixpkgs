@@ -23,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rtorrent";
-  version = "0.16.29";
+  version = "0.16.30";
 
   __structuredAttrs = true;
 
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rakshasa";
     repo = "rtorrent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bIcGnJhkds4gigWNmg7rSrL2wP8GxkDZ7X/JywIbP1A=";
+    hash = "sha256-XYBkBrbmwLg/t/SmuRigCz2dggMc/riU/2LPD10XA3M=";
   };
 
   outputs = [

@@ -13,7 +13,17 @@ in
   ##### interface
   options = {
     programs.coolercontrol = {
-      enable = lib.mkEnableOption "CoolerControl GUI & its background services";
+      enable = lib.mkEnableOption "CoolerControl, a monitoring and control service for cooling devices";
+
+      package = lib.mkPackageOption pkgs "coolercontrold" { };
+
+      gui = {
+        enable = lib.mkEnableOption "the CoolerControl desktop app" // {
+          default = true;
+        };
+
+        package = lib.mkPackageOption pkgs "coolercontrol-gui" { };
+      };
 
       plugins.enable = lib.mkEnableOption ''
         support for CoolerControl service plugins.
@@ -36,14 +46,10 @@ in
     lib.mkMerge [
       # Common
       {
-        environment.systemPackages = with pkgs.coolercontrol; [
-          coolercontrol-gui
-        ];
+        environment.systemPackages = lib.mkIf cfg.gui.enable [ cfg.gui.package ];
 
         systemd = {
-          packages = with pkgs.coolercontrol; [
-            coolercontrold
-          ];
+          packages = [ cfg.package ];
 
           # https://github.com/NixOS/nixpkgs/issues/81138
           services = {

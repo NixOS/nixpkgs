@@ -94,6 +94,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "filelock"
     "imap-tools"
     "ocrmypdf"
+    "rapidfuzz"
   ];
 
   dependencies =

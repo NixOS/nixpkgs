@@ -3257,6 +3257,14 @@
     name = "Fabian Möller";
     keys = [ { fingerprint = "6309 E212 29D4 DA30 AF24  BDED 754B 5C09 63C4 2C50"; } ];
   };
+  b6d5b38e0d7ae6bd0d951815cd92df43 = {
+    name = "Hanuš Valenta";
+    github = "b6d5b38e0d7ae6bd0d951815cd92df43";
+    githubId = 93769207;
+    email = "hanus.valenta@gmail.com";
+    matrix = "@silly_gander:matrix.hanusvalenta.com";
+    keys = [ { fingerprint = "D9BD E293 0F69 69CD 60C8  9E57 ACA9 C0B5 4553 2932"; } ];
+  };
   baba = {
     name = "Baba";
     email = "babakinha@proton.me";
@@ -6116,6 +6124,15 @@
     github = "corps-fini";
     githubId = 44802527;
     name = "corps-fini";
+  };
+  Cosipa = {
+    email = "cosipa@posteo.me";
+    github = "Cosipa";
+    githubId = 219423800;
+    name = "Cosipa";
+    keys = [
+      { fingerprint = "2C92 F4C9 475D E7B8 A843  80E9 A852 3AE1 22FE 6E85"; }
+    ];
   };
   costrouc = {
     email = "chris.ostrouchov@gmail.com";
@@ -13710,6 +13727,12 @@
     githubId = 1608697;
     name = "Jens Binkert";
   };
+  jeppe = {
+    email = "JeppeToftlund@proton.me";
+    github = "JeppeToftlund";
+    githubId = 308726180;
+    name = "Jeppe Johansen";
+  };
   jeremiahs = {
     email = "jeremiah@secrist.xyz";
     github = "JeremiahSecrist";
@@ -13955,6 +13978,11 @@
     github = "jigglycrumb";
     githubId = 1476865;
     name = "jigglycrumb";
+  };
+  jim-ww = {
+    github = "jim-ww";
+    githubId = 92788107;
+    name = "jim-ww";
   };
   jinser = {
     name = "Jinser Kafka";
@@ -22974,6 +23002,11 @@
     name = "Gabriel Ostrolucký";
     keys = [ { fingerprint = "6611 22A7 B778 6E4A E99A  9D6E C79A D015 19EF B134"; } ];
   };
+  otakutyrant = {
+    github = "otakutyrant";
+    githubId = 64188229;
+    name = "otakutyrant";
+  };
   otavio = {
     email = "otavio.salvador@ossystems.com.br";
     github = "otavio";
@@ -24713,6 +24746,12 @@
     github = "q3k";
     githubId = 315234;
     name = "Serge Bazanski";
+  };
+  qacow37 = {
+    name = "qacow37";
+    email = "daily.cow37@proton.me";
+    github = "qacow37";
+    githubId = 147836833;
   };
   qaidvoid = {
     email = "contact@qaidvoid.dev";

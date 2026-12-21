@@ -25,6 +25,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "pygments"
     "pycryptodomex"
     "pymysql"
+    "rapidfuzz"
     "wcwidth"
     "sqlglot"
     "sqlglotc"

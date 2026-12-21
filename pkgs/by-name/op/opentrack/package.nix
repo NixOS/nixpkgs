@@ -29,13 +29,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opentrack";
-  version = "2026.1.0-unstable-2026-11-25";
+  version = "2026.1.0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "opentrack";
     repo = "opentrack";
-    rev = "5159fc34be5dabf2a7be5a7c07f3904cdfde27e7";
-    hash = "sha256-mQmd04yp0lIuy+L4xV9ctg4Ys/5S1hAcPkFq4/3jY74=";
+    rev = "232a44dc113f811f8cb73190a9b757ccb53d2321";
+    hash = "sha256-gieZzfn3LWw0qzvCwvbAnbKGCTN2arzhwXm9/3GlYtg=";
     fetchSubmodules = true;
   };
 

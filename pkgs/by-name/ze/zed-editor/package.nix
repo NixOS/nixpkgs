@@ -119,25 +119,40 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-qE0c3XmFmE1HZdWqkMZG3AYCSdBaevOcGfd5xtK7lx4=";
   };
 
-  postPatch = ''
+  postPatch =
     # Disable upstream's rustflags overrides to avoid linker issues
-    rm .cargo/config.toml
-
+    ''
+      rm .cargo/config.toml
+    ''
     # Dynamically link WebRTC instead of static
-    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
-      --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
-
+    + ''
+      substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+        --replace-fail \
+          "cargo:rustc-link-lib=static=webrtc" \
+          "cargo:rustc-link-lib=dylib=webrtc"
+    ''
     # The generate-licenses script wants a specific version of cargo-about eventhough
     # newer versions work just as well.
-    substituteInPlace script/generate-licenses \
-      --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
-  ''
-  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    + ''
+      substituteInPlace script/generate-licenses \
+        --replace-fail \
+          '$CARGO_ABOUT_VERSION' \
+          '${cargo-about.version}'
+    ''
+    # Link directly to the runtime output to avoid retaining livekit-libwebrtc.dev in RUNPATH.
     # webrtc-sys expects glib headers to be in the sysroot, so we have to point it in the right direction
-    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
-      --replace-fail 'builder.include(&glib_path);' 'builder.include("${lib.getInclude glib}/include/glib-2.0");' \
-      --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-  '';
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+        --replace-fail \
+          'webrtc_dir.join("lib")' \
+          'Path::new("${lib.getLib livekit-libwebrtc}/lib")' \
+        --replace-fail \
+          'builder.include(&glib_path);' \
+          'builder.include("${lib.getInclude glib}/include/glib-2.0");' \
+        --replace-fail \
+          'builder.include(&glib_path_config);' \
+          'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+    '';
 
   cargoHash = "sha256-hUQpODR8jx4zdh/ThjywGYwnkZ229TNIpuXRwuIRNwU=";
 

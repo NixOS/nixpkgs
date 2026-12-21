@@ -21,14 +21,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "flash-attn-4";
-  version = "4.0.0.beta43";
+  version = "4.0.0.beta44";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Dao-AILab";
     repo = "flash-attention";
     tag = "fa4-v${finalAttrs.version}";
-    hash = "sha256-M4zj45f6r1dMhkBeCdKyAekmebsEURJUzOT/iWzgDZA=";
+    hash = "sha256-65O63yLzqv7eA+kyLPYxDPadGxUWJlvoLkspau+w46k=";
   };
 
   # FA4 is a separate distribution shipped under flash_attn/cute/ with its own pyproject.toml.

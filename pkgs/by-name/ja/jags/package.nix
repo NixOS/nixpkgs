@@ -5,27 +5,26 @@
   gfortran,
   blas,
   lapack,
+  pkg-config,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "JAGS";
-  version = "4.3.2";
+  version = "5.0.2";
 
   src = fetchurl {
     url = "mirror://sourceforge/mcmc-jags/JAGS-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-hx9VavQDp8LOag8C8Vz4WlcnY+CT0mZY66xVxKtHL8g=";
+    sha256 = "sha256-gBQ+I/xv7KAdTM5ED9j2qoZaAzM+02uvngzjCo+eOuo=";
   };
 
-  nativeBuildInputs = [ gfortran ];
+  nativeBuildInputs = [
+    gfortran
+    pkg-config
+  ];
 
   buildInputs = [
     blas
     lapack
-  ];
-
-  configureFlags = [
-    "--with-blas=-lblas"
-    "--with-lapack=-llapack"
   ];
 
   meta = {

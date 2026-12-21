@@ -32,7 +32,7 @@
 }:
 let
   pname = "positron-bin";
-  version = "2026.11.1-4";
+  version = "2026.12.0-353";
 in
 stdenv.mkDerivation {
   dontFixup = stdenv.hostPlatform.isDarwin;
@@ -42,17 +42,17 @@ stdenv.mkDerivation {
     if stdenv.hostPlatform.isDarwin then
       fetchurl {
         url = "https://cdn.posit.co/positron/releases/mac/arm64/Positron-${version}-arm64.dmg";
-        hash = "sha256-UGF/E5BoDyqfEhBEYwLfMlJ5+jE/81Wv5mRCFwtiVH0=";
+        hash = "sha256-2+jj7vPK8BdaznPTsNc7TXo7IiZlbtZk7DAEJ/aubyI=";
       }
     else if stdenv.hostPlatform.system == "aarch64-linux" then
       fetchurl {
         url = "https://cdn.posit.co/positron/releases/deb/arm64/Positron-${version}-arm64.deb";
-        hash = "sha256-5rjkfF3UOEmezcRMGqmPlst7RM+OeaMazpF8jQoHiGc=";
+        hash = "sha256-HzTk3hPRtgZY2LMTfR+9RBSBbja0pvTgDPoEFSwc6XI=";
       }
     else
       fetchurl {
         url = "https://cdn.posit.co/positron/releases/deb/x86_64/Positron-${version}-x64.deb";
-        hash = "sha256-NWmBXtVAg63YGnhW+BszotZLPI40nisM/4FU2PvykQY=";
+        hash = "sha256-al6NgV1V70QKXg4guXKkjVN4/NIqz+zNckthC5fWh4s=";
       };
 
   buildInputs = [

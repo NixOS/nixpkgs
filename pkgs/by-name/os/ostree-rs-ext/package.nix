@@ -8,21 +8,20 @@
   openssl,
   zlib,
   ostree,
-  stdenv,
   util-linux,
   skopeo,
   gnutar,
   ima-evm-utils,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ostree-rs-ext";
   version = "0.10.6";
 
   src = fetchFromGitHub {
     owner = "ostreedev";
     repo = "ostree-rs-ext";
-    rev = "ostree-ext-v${version}";
+    rev = "ostree-ext-v${finalAttrs.version}";
     hash = "sha256-kk/icUevzKMpAQ6IoruUxuKwTxXHlKLrr63Hch1w7po=";
   };
 
@@ -31,7 +30,7 @@ rustPlatform.buildRustPackage rec {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [
@@ -65,7 +64,7 @@ rustPlatform.buildRustPackage rec {
   ];
 
   postInstall = ''
-    wrapProgram "$out/bin/${meta.mainProgram}" --prefix PATH : ${
+    wrapProgram "$out/bin/${finalAttrs.meta.mainProgram}" --prefix PATH : ${
       lib.makeBinPath [
         util-linux
         skopeo
@@ -86,4 +85,4 @@ rustPlatform.buildRustPackage rec {
     maintainers = with lib.maintainers; [ nickcao ];
     mainProgram = "ostree-ext-cli";
   };
-}
+})

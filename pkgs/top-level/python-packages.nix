@@ -4763,6 +4763,8 @@ self: super: with self; {
 
   django-currentuser = callPackage ../development/python-modules/django-currentuser { };
 
+  django-db-geventpool = callPackage ../development/python-modules/django-db-geventpool { };
+
   django-dbbackup = callPackage ../development/python-modules/django-dbbackup { };
 
   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
@@ -10168,8 +10170,6 @@ self: super: with self; {
 
   limits = callPackage ../development/python-modules/limits { };
 
-  limnoria = callPackage ../development/python-modules/limnoria { };
-
   line-profiler = callPackage ../development/python-modules/line-profiler { };
 
   linear-operator = callPackage ../development/python-modules/linear-operator { };
@@ -11211,6 +11211,8 @@ self: super: with self; {
   mistral-inference = callPackage ../development/python-modules/mistral-inference { };
 
   mistralai = callPackage ../development/python-modules/mistralai { };
+
+  mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
 
   mistune = callPackage ../development/python-modules/mistune { };
 
@@ -15151,6 +15153,14 @@ self: super: with self; {
   pydantic-monty = callPackage ../development/python-modules/pydantic-monty {
     inherit (pkgs) zstd;
   };
+
+  pydantic-monty-client = callPackage ../development/python-modules/pydantic-monty-client { };
+
+  pydantic-monty-runtime = callPackage ../development/python-modules/pydantic-monty-runtime {
+    inherit (pkgs) zstd;
+  };
+
+  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty_1 { };
 
   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
 

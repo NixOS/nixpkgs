@@ -3,36 +3,40 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  setuptools-scm,
   construct,
-  paho-mqtt,
-  pyserial-asyncio,
+  hypothesis,
+  pytest-asyncio,
   pytestCheckHook,
+  syrupy,
 }:
 
 buildPythonPackage rec {
   pname = "amshan";
-  version = "2.1.1";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "toreamun";
     repo = "amshan";
     rev = version;
-    hash = "sha256-aw0wTqb2s84STVUN55h6L926pXwaMSppBCfXZVb87w0=";
+    hash = "sha256-TuIhTQNwut0UQ/uBY0W32SeXkD0DD7Q2Cy8a0HtZ0UQ=";
   };
 
   build-system = [
     setuptools
+    setuptools-scm
   ];
 
   dependencies = [
     construct
-    paho-mqtt
-    pyserial-asyncio
   ];
 
   nativeCheckInputs = [
+    hypothesis
+    pytest-asyncio
     pytestCheckHook
+    syrupy
   ];
 
   pythonImportsCheck = [ "han" ];

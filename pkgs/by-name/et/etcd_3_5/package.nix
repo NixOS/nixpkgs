@@ -8,11 +8,11 @@
 }:
 
 let
-  version = "3.5.36";
-  etcdSrcHash = "sha256-N23S8s5q01UqbljYHotooEUyh/U15coB6cdl7fX+PHA=";
-  etcdServerVendorHash = "sha256-2ldY7t0mtaabGBThJTpm7kaOlLKyZEhpqgEMEbOm2jA=";
-  etcdUtlVendorHash = "sha256-UHTzwQfql9AEj24X1EuwFN6srH8wZxF5sXrFev6Y1VE=";
-  etcdCtlVendorHash = "sha256-eGvoL124b8827S8lSfwWBqDoHp7FdI8zNoGDaWOK2Es=";
+  version = "3.5.37";
+  etcdSrcHash = "sha256-/ArxcCRhnGwsA+S60vvjt1B5+Iv+schnD2BjCzzPf2I=";
+  etcdServerVendorHash = "sha256-Pzdvj6fAG+A3l1YBBMFhCD+Gw2nYAc+CR6UMCCLzjTw=";
+  etcdUtlVendorHash = "sha256-YAj4KedzBkWKTiRIib5WuYxGF3jDkOg02Izp4/xZJbA=";
+  etcdCtlVendorHash = "sha256-p4hhjldHv2GW8al7fEZzjCy9ql7e6LfM3gbK/Kk0HI8=";
 
   src = fetchFromGitHub {
     owner = "etcd-io";

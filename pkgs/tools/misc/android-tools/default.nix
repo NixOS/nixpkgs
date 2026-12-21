@@ -26,12 +26,12 @@ let
   pythonEnv = python3.withPackages (ps: [ ps.protobuf ]);
 in
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "android-tools";
   version = "37.0.1";
 
   src = fetchurl {
-    url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
+    url = "https://github.com/nmeum/android-tools/releases/download/${finalAttrs.version}/android-tools-${finalAttrs.version}.tar.xz";
     hash = "sha256-v5ZH3Zzf6/lUB2XAdcACtKViuukR0ibvR75Ns4o3zAM=";
   };
 
@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
   cargoRoot = "vendor/adb/client/adbmdns";
 
   postPatch = ''
-    ln -s ${./Cargo.lock} vendor/adb/client/adbmdns/Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} vendor/adb/client/adbmdns/Cargo.lock
   '';
 
   nativeBuildInputs = [
@@ -100,4 +100,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     teams = [ lib.teams.android ];
   };
-}
+})
