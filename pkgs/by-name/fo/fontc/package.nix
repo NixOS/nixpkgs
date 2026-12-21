@@ -8,6 +8,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fontc";
   version = "2.0.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
