@@ -181,6 +181,8 @@ in
     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
   ];
 
+  meta.maintainers = with lib.maintainers; [ grimmauld ];
+
   ###### interface
 
   options = {
