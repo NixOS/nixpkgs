@@ -8,7 +8,7 @@
   setuptools-scm,
   cffi,
   sniffio,
-  pytest,
+  pytestCheckHook,
   trio,
   pytest-trio,
   pytest-asyncio,
@@ -65,11 +65,21 @@ buildPythonPackage {
   dependencies = [
     cffi
     sniffio
-    pytest
     trio
+  ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
     pytest-trio
     pytest-asyncio
   ];
+
+  # The source tree shadows the installed package, which alone has the
+  # compiled _nng module the tests import.
+  preCheck = ''
+    rm -r pynng
+  '';
+  __darwinAllowLocalNetworking = true;
 
   pythonImportsCheck = [ "pynng" ];
 
