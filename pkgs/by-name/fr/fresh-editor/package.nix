@@ -17,16 +17,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fresh";
-  version = "0.5.11";
+  version = "0.5.13";
 
   src = fetchFromGitHub {
     owner = "sinelaw";
     repo = "fresh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y35+z91W8wxgNcKqsyHTAsqKyHYjDTNu5Tn/XztL9iw=";
+    hash = "sha256-j0V32EqIxgDzud5u+asnkXgHiwFFxSR8APidYSnzzAk=";
   };
 
-  cargoHash = "sha256-481TcP58luXVd70VwFbx+5I3ALrtBLDc35vRlNdGYo8=";
+  cargoHash = "sha256-ZdjcRB4oiOuCE7hyf/1LeEebXoS2RHNGo9F1G21Bm2c=";
 
   __structuredAttrs = true;
 
