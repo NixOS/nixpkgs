@@ -28,16 +28,9 @@ buildGoModule (finalAttrs: {
 
   checkFlags =
     let
-      skippedTests = [
-        # "An error is expected but got nil" on btrfs/XFS, see folbricht/desync#469
-        "TestExtractWithInvalidSeeds/extract_with_corrupted_blob1_seed_and_a_valid_seed"
-      ]
-      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
         # sendfile(2) does not work with __darwinAllowLocalNetworking, see NixOS/nix#16632
-        "TestExtractAdaptiveConcurrency"
         "TestExtractAdaptiveNextToFixedStore"
-        "TestS3StoreGetChunk/fail"
-        "TestS3StoreGetChunk/recover"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
