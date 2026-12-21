@@ -53,7 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
     tinyxml
   ];
 
-  patches = [ ./scores-in-config-dir.patch ];
+  patches = [
+    # https://github.com/brunonymous/tecnoballz/pull/4
+    ./xdg-dirs.patch
+  ];
 
   # The data directory src/TecnoballZ clashes with the tecnoballz binary on
   # case-insensitive file systems, so build it under another name
