@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "grpc-health-probe";
-  version = "0.4.64";
+  version = "0.4.65";
 
   src = fetchFromGitHub {
     owner = "grpc-ecosystem";
     repo = "grpc-health-probe";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Hm85KycNQNz5SClTJGn9Enq0DJD+6xaMPgcGNRC0fgc=";
+    hash = "sha256-wL0mWT1Wxtuq7w6oRblX1fSOidV97O4DmusL0cR5Po8=";
   };
 
   tags = [
@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
     "-X main.versionTag=${finalAttrs.version}"
   ];
 
-  vendorHash = "sha256-YjP8XVxaKn52587HkKvUO8VEEBNtjQw4zq5iBn+HA94=";
+  vendorHash = "sha256-hXSNYYM22bR5RwxnTgpTgjmj3O7f2LGrY8CctKaWWsQ=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
