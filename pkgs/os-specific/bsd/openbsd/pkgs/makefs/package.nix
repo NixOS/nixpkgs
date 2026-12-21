@@ -36,5 +36,9 @@ mkDerivation {
     runHook postInstallCheck
   '';
 
-  meta.platforms = lib.platforms.openbsd ++ lib.platforms.linux;
+  meta = {
+    description = "Create a file system image from a directory tree";
+    mainProgram = "makefs";
+    platforms = lib.platforms.openbsd ++ lib.platforms.linux;
+  };
 }

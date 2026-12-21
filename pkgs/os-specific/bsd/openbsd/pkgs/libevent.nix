@@ -4,4 +4,8 @@ mkDerivation {
   preInstall = ''
     mkdir -p $out/include
   '';
+
+  meta = {
+    description = "Event notification library";
+  };
 }

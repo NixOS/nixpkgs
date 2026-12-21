@@ -33,5 +33,8 @@ mkDerivation {
     chmod +x $out/bin/MAKEDEV
   '';
 
-  meta.mainProgram = "MAKEDEV";
+  meta = {
+    description = "Create device files";
+    mainProgram = "MAKEDEV";
+  };
 }

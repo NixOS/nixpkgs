@@ -5,4 +5,9 @@ mkDerivation {
     "sys"
     "usr.bin/ktrace"
   ];
+
+  meta = {
+    description = "Display kernel trace data";
+    mainProgram = "kdump";
+  };
 }

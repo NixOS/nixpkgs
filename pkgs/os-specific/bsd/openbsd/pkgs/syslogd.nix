@@ -22,4 +22,9 @@ mkDerivation {
       --replace-fail '"/sbin/syslogd"' '"/bin/syslogd"' \
       --replace-fail '"/libexec/syslogd-parent"' '"/bin/syslogd-parent"'
   '';
+
+  meta = {
+    description = "System logging daemon";
+    mainProgram = "syslogd";
+  };
 }

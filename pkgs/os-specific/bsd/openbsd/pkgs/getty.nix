@@ -17,5 +17,8 @@ mkDerivation {
     cp $BSDSRCDIR/etc/gettytab $out/etc/gettytab
   '';
 
-  meta.mainProgram = "getty";
+  meta = {
+    description = "Set up a terminal and prompt for a login name";
+    mainProgram = "getty";
+  };
 }

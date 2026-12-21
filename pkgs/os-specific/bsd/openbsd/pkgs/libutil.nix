@@ -1,5 +1,4 @@
 {
-  lib,
   mkDerivation,
   libcMinimal,
   bsdSetupHook,
@@ -35,5 +34,7 @@ mkDerivation {
     statHook
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "System utility library for OpenBSD";
+  };
 }

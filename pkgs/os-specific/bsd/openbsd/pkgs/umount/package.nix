@@ -1,10 +1,10 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ mkDerivation }:
 
 mkDerivation {
   path = "sbin/umount";
-  meta.mainProgram = "ummount";
-  meta.platforms = lib.platforms.openbsd;
+
+  meta = {
+    description = "Unmount file systems";
+    mainProgram = "umount";
+  };
 }

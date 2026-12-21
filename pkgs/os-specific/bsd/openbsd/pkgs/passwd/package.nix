@@ -10,6 +10,5 @@ mkDerivation {
     description = "OpenBSD password-changing utility";
     license = lib.licenses.bsd3;
     mainProgram = "passwd";
-    platforms = lib.platforms.openbsd;
   };
 }

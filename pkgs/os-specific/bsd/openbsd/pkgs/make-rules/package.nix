@@ -49,5 +49,8 @@ mkDerivation {
     runHook postInstall
   '';
 
-  meta.platforms = lib.platforms.unix;
+  meta = {
+    description = "OpenBSD make rules";
+    platforms = lib.platforms.unix;
+  };
 }

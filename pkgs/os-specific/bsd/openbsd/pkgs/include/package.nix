@@ -64,4 +64,8 @@ mkDerivation {
   postIncludes = ''
     test -s "$out/include/openssl/obj_mac.h"
   '';
+
+  meta = {
+    description = "OpenBSD system headers";
+  };
 }

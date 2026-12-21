@@ -71,4 +71,9 @@
     # stand is in a separate package
     env.SKIPDIR = "stand";
     env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument -Wno-visibility";
+
+    meta = {
+      description = "OpenBSD kernel for amd64";
+      platforms = [ "x86_64-openbsd" ];
+    };
   }

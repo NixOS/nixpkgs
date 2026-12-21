@@ -27,5 +27,9 @@ mkDerivation {
     "LDADD="
   ];
 
-  meta.platforms = lib.platforms.linux;
+  meta = {
+    description = "Generate kernel build directories for OpenBSD";
+    mainProgram = "config";
+    platforms = lib.platforms.linux;
+  };
 }

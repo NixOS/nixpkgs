@@ -4,5 +4,8 @@ mkDerivation {
 
   makeFlags = [ "BINMODE=0555" ];
 
-  meta.mainProgram = "su";
+  meta = {
+    description = "Run a shell as another user";
+    mainProgram = "su";
+  };
 }

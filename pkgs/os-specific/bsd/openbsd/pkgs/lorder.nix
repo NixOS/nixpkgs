@@ -17,5 +17,9 @@ mkDerivation {
     install
   ];
 
-  meta.platforms = lib.platforms.unix;
+  meta = {
+    description = "List dependencies between object files";
+    mainProgram = "lorder";
+    platforms = lib.platforms.unix;
+  };
 }

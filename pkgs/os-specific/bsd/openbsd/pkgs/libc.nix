@@ -48,5 +48,8 @@ symlinkJoin {
     fixupPhase
   '';
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "OpenBSD C library and runtime support libraries";
+    inherit (libcMinimal.meta) maintainers platforms;
+  };
 }

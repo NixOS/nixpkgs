@@ -2,5 +2,8 @@
 mkDerivation {
   path = "usr.bin/login";
 
-  meta.mainProgram = "login";
+  meta = {
+    description = "Start a user session";
+    mainProgram = "login";
+  };
 }

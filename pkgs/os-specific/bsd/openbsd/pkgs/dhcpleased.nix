@@ -8,4 +8,9 @@ mkDerivation {
 
   buildInputs = [ libevent ];
   extraNativeBuildInputs = [ byacc ];
+
+  meta = {
+    description = "DHCP client for OpenBSD";
+    mainProgram = "dhcpleased";
+  };
 }

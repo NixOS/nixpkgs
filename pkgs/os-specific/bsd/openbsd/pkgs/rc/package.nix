@@ -25,4 +25,8 @@ mkDerivation {
 
     runHook postInstall
   '';
+
+  meta = {
+    description = "System startup scripts and network databases for OpenBSD";
+  };
 }

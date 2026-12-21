@@ -92,5 +92,7 @@ mkDerivation {
     popd
   '';
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "Minimal C library for bootstrapping OpenBSD";
+  };
 }

@@ -66,4 +66,9 @@ mkDerivation {
     export LLVM_OBJCOPY="${buildPackages.llvmPackages.llvm}/bin/llvm-objcopy"
     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-pointer-sign"
   '';
+
+  meta = {
+    description = "Boot loaders for OpenBSD on amd64";
+    platforms = [ "x86_64-openbsd" ];
+  };
 }

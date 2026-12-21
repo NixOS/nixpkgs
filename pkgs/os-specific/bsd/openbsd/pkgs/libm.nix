@@ -1,4 +1,4 @@
-{ lib, mkDerivation }:
+{ mkDerivation }:
 
 mkDerivation {
   path = "lib/libm";
@@ -12,5 +12,7 @@ mkDerivation {
 
   extraPaths = [ "sys" ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "Mathematical functions for the OpenBSD C library";
+  };
 }

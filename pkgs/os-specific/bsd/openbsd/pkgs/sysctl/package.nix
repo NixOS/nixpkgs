@@ -1,8 +1,10 @@
-{
-  mkDerivation,
-}:
+{ mkDerivation }:
 mkDerivation {
   path = "sbin/sysctl";
   patches = [ ./no-perms.patch ];
-  meta.mainProgram = "sysctl";
+
+  meta = {
+    description = "Get or set kernel parameters";
+    mainProgram = "sysctl";
+  };
 }

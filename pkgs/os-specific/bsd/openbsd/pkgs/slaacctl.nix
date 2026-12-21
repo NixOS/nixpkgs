@@ -4,4 +4,8 @@ mkDerivation {
 
   extraPaths = [ "sbin/slaacd" ];
 
+  meta = {
+    description = "Control IPv6 stateless address autoconfiguration";
+    mainProgram = "slaacctl";
+  };
 }

@@ -14,4 +14,9 @@ mkDerivation {
       --replace-fail /sbin/reboot ${reboot}/bin/reboot \
       --replace-fail /usr/bin/wall ${wall}/bin/wall
   '';
+
+  meta = {
+    description = "Schedule a system halt or reboot";
+    mainProgram = "shutdown";
+  };
 }

@@ -1,7 +1,4 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ mkDerivation }:
 
 mkDerivation {
   path = "gnu/lib/libexecinfo";
@@ -18,5 +15,7 @@ mkDerivation {
     "man"
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "Stack backtrace library";
+  };
 }

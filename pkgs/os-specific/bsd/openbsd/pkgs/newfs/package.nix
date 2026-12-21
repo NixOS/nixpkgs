@@ -1,7 +1,4 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ mkDerivation }:
 
 mkDerivation {
   path = "sbin/newfs";
@@ -9,6 +6,9 @@ mkDerivation {
     "sbin/mount"
     "sbin/disklabel"
   ];
-  meta.mainProgram = "newfs";
-  meta.platforms = lib.platforms.openbsd;
+
+  meta = {
+    description = "Create a Fast File System";
+    mainProgram = "newfs";
+  };
 }

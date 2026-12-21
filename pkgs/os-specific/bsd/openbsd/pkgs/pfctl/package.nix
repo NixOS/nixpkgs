@@ -12,5 +12,8 @@ mkDerivation {
     byacc
   ];
 
-  meta.mainProgram = "pfctl";
+  meta = {
+    description = "Control the OpenBSD packet filter";
+    mainProgram = "pfctl";
+  };
 }

@@ -1,5 +1,4 @@
 {
-  lib,
   mkDerivation,
   libcMinimal,
 }:
@@ -24,5 +23,7 @@ mkDerivation {
     #"sys"
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "POSIX threads library for OpenBSD";
+  };
 }

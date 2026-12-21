@@ -1,9 +1,11 @@
-{
-  mkDerivation,
-}:
+{ mkDerivation }:
 
 mkDerivation {
   path = "sbin/mount";
-  meta.mainProgram = "mount";
   patches = [ ./search-path.patch ];
+
+  meta = {
+    description = "Attach file systems to the directory tree";
+    mainProgram = "mount";
+  };
 }

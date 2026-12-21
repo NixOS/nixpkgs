@@ -1,7 +1,4 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ mkDerivation }:
 
 mkDerivation {
   path = "libexec/ld.so";
@@ -34,5 +31,7 @@ mkDerivation {
     "man"
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "Runtime dynamic linker for OpenBSD";
+  };
 }
