@@ -29,9 +29,9 @@ let
       cargoHash = "sha256-DPQdlPLKQjgc508viGxRdFGrdxeERlzwQs42OVBkpjU=";
     };
     main = {
-      version = "51.0.1";
-      hash = "sha256-XpOG9EkLGQ/vwUV0E52gPxneAxvITQk1SZA1shLpm60=";
-      cargoHash = "sha256-fnC06JMO8kMBdUECAxQghMZoWt2wSquIK7/asxWYfYA=";
+      version = "52.0.0";
+      hash = "sha256-x81exOkzXb6iEUcwv1tDp5ejzdmhvDZ93RlI7KvVb4c=";
+      cargoHash = "sha256-/QtWdbW0xK2Jry7H6UBG9BCFY0gpeLpnhXit2bTlSuQ=";
     };
   };
   source = sources.${variant};
