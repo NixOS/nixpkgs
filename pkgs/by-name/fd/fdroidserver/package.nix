@@ -121,6 +121,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       linsui
       jugendhacker
+      baksa
     ];
     mainProgram = "fdroid";
   };
