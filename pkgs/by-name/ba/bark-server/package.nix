@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "bark-server";
-  version = "2.4.0";
+  version = "2.4.1";
 
   src = fetchFromGitHub {
     owner = "Finb";
     repo = "bark-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HlgXHKnrdkSEwi4XbjUAv1oaII5bstpfGrYDCeVMRlg=";
+    hash = "sha256-sqJxb0CkZGYRsqM2B5ihBaW+J/srB/vv9MKLTYOyPYc=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
