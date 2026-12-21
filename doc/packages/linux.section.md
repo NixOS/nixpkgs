@@ -14,6 +14,11 @@ The kernel derivation created with `pkgs.buildLinux` exports an attribute `featu
 
 If you are using a kernel packaged in Nixpkgs, you can customize it by overriding its arguments. For details on how each argument affects the generated kernel, refer to [the `pkgs.buildLinux` source code](https://github.com/NixOS/nixpkgs/blob/d77bda728d5041c1294a68fb25c79e2d161f62b9/pkgs/os-specific/linux/kernel/generic.nix).
 
+The builder merges `structuredExtraConfig` and legacy `extraConfig` settings into the architecture's defconfig before Kconfig resolves defaults.
+With `autoModules = true`, the builder requests modules wherever possible unless you explicitly set the option.
+Set `preferBuiltin = true` to keep built-in defaults when automatically selecting modules.
+Kconfig still enforces dependencies. For example, a driver that depends on a module may itself only be available as a module.
+
 :::{.example #ex-overriding-kernel-derivation}
 
 # Overriding the kernel derivation
@@ -24,7 +29,6 @@ Assuming you are using the kernel from `pkgs.linux_latest`:
 pkgs.linux_latest.override {
   ignoreConfigErrors = true;
   autoModules = false;
-  kernelPreferBuiltin = true;
   structuredExtraConfig = with lib.kernel; {
     DEBUG_KERNEL = yes;
     FRAME_POINTER = yes;

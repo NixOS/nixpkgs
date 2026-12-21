@@ -173,28 +173,25 @@ lib.makeOverridable (
           ;
       };
 
-      postPatch = kernel.postPatch + ''
-        # Patch kconfig to print "###" after every question so that
-        # generate-config.py from the generic builder can answer them.
-        sed -e '/fflush(stdout);/i\printf("###");' -i scripts/kconfig/conf.c
-      '';
-
-      inherit (kernel) src patches;
+      inherit (kernel) src postPatch;
+      patches = kernel.patches ++ [ ./nixpkgs-config.patch ];
 
       buildPhase = ''
         export buildRoot="''${buildRoot:-build}"
+        configFlags=(
+          "''${makeFlags[@]}" O="$buildRoot" SHELL=bash
+          ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix}
+        )
 
-        # Get a basic config file for later refinement with $generateConfig.
-        make "''${makeFlags[@]}" \
-            -C . O="$buildRoot" ${defconfig} \
-            ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
-
-        # Create the config file.
-        echo "generating kernel configuration..."
-        DEBUG=1 ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
-          AUTO_MODULES=$autoModules \
-          PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="''${makeFlags[*]@Q}" \
-          python3 $generateConfig
+        # Merge before Kconfig expands defaults. Custom targets such as
+        # tinyconfig generate a seed themselves instead of reading a defconfig.
+        export NIXPKGS_GENERATOR="$generateConfig"
+        export AUTO_MODULES="$autoModules" PREFER_BUILTIN="$preferBuiltin"
+        make "''${configFlags[@]}" ${defconfig}
+        if [[ ! -e "$buildRoot/.nixpkgs-symbols" ]]; then
+          NIXPKGS_USE_SEED=1 make "''${configFlags[@]}" olddefconfig
+        fi
+        (cd "$buildRoot" && python3 "$generateConfig" check)
       ''
       + lib.optionalString stdenv.cc.isClang ''
         if ! grep -Fq CONFIG_CC_IS_CLANG=y $buildRoot/.config; then
@@ -359,6 +356,11 @@ lib.makeOverridable (
             in
             {
               inherit versionDoesNotDependOnPatchesEtc;
+              generateConfig = configfile.overrideAttrs (prev: {
+                buildPhase = prev.buildPhase + ''
+                  KCONFIG_CONF="$buildRoot/scripts/kconfig/conf" python3 ${./test-generate-config.py}
+                '';
+              });
               testsForKernel = nixosTests.kernel-generic.passthru.testsForKernel overridableKernel;
               # Disabled by default, because the infinite recursion is hard to understand. The other test's error is better and produces a shorter trace.
               # inherit versionDoesNotDependOnPatchesEtcNixOS;

@@ -350,6 +350,8 @@ let
       NETFILTER = yes;
       NETFILTER_ADVANCED = yes;
       # Core Netfilter Configuration
+      # NETFILTER_ADVANCED disables the default needed by xt_CONNSECMARK.
+      NF_CONNTRACK_SECMARK = option yes;
       NF_CONNTRACK_ZONES = yes;
       NF_CONNTRACK_EVENTS = yes;
       NF_CONNTRACK_TIMEOUT = yes;

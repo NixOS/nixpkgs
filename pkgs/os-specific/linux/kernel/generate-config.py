@@ -1,10 +1,13 @@
-"""Answer make config prompts using the architecture defaults and Nixpkgs overrides."""
+"""Merge Nixpkgs settings into the architecture's *unexpanded* defconfig.
+
+Kconfig calls us after parsing the menu, before reading any user values.
+Only the seed and explicit overrides should count as user values. In
+particular, writing out defaults here would freeze dependencies too early.
+"""
 
 import json
 import os
 import re
-import shlex
-import subprocess
 import sys
 from pathlib import Path
 
@@ -34,83 +37,18 @@ def read_settings(path):
     return settings
 
 
-def answer_prompts(proc, settings, auto_modules, prefer_builtin):
-    debug = os.environ.get("DEBUG")
+def read_symbols(lines):
+    types = {}
     choices = {}
-    previous = None
-    line = bytearray()
-    while char := proc.stdout.read(1):
-        line.extend(char)
-        if char == b"\n":
-            text = line.decode()
-            if debug:
-                print(f"GOT: {text}", end="", file=sys.stderr)
-            match = re.fullmatch(
-                r"\s*>?\s*(\d+)\.\s+.*?\(([A-Za-z0-9_]+)\)(?:\s+\(NEW\))?\s*", text
-            )
-            if match:
-                choices[match[2]] = match[1]
-            else:
-                choices.clear()
-            line.clear()
-        elif line.endswith(b"###"):
-            text = line.decode()
-            line.clear()
-            answer = ""
-            if match := re.search(r"(.*) \(([A-Za-z0-9_]+)\) \[(.*)\].*###$", text):
-                question, name, alternatives = match.groups()
-                if (
-                    auto_modules
-                    and re.fullmatch(r"(\w/)+m/(\w/)*\?", alternatives)
-                    and not (prefer_builtin and "Y" in alternatives)
-                ):
-                    answer = "m"
-                if name in settings:
-                    answer = settings[name][0]
-                if previous == (question, name):
-                    sys.exit(f"repeated question: {question}")
-                previous = question, name
-            elif match := re.search(r"choice\[(.*)\]: ###$", text):
-                for name, number in choices.items():
-                    if name in settings and settings[name][0] == "y":
-                        if answer:
-                            sys.exit("conflicting answers!")
-                        answer = number
-                if "-" not in match[1]:
-                    choices.clear()
-                    continue
-            elif not re.search(r"(.*) \[(.*)\] ###$", text):
-                print(
-                    f"don't know how to answer this question: {text}", file=sys.stderr
-                )
-            if debug:
-                print(f"QUESTION: {text}, ANSWER: {answer}", file=sys.stderr)
-            proc.stdin.write((answer + "\n").encode())
-            proc.stdin.flush()
-            choices.clear()
-
-
-def run_config(root, settings):
-    command = [
-        "make",
-        "-C",
-        os.environ["SRC"],
-        f"O={root}",
-        "config",
-        "SHELL=bash",
-        "ARCH=" + os.environ["ARCH"],
-        "CROSS_COMPILE=" + os.environ["CROSS_COMPILE"],
-        *shlex.split(os.environ["MAKE_FLAGS"]),
-    ]
-    with subprocess.Popen(
-        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE
-    ) as proc:
-        answer_prompts(
-            proc,
-            settings,
-            os.environ["AUTO_MODULES"] == "1",
-            os.environ["PREFER_BUILTIN"] == "1",
-        )
+    transitional = set()
+    for line in lines:
+        name, kind, choice, *flags = line.split()
+        types[name] = kind
+        if "transitional" in flags:
+            transitional.add(name)
+        if choice != "0":
+            choices[name] = choice
+    return types, choices, transitional
 
 
 def parse_line(line):
@@ -121,7 +59,48 @@ def parse_line(line):
     return None, None
 
 
-def check(config, settings, ignore_errors):
+def merge(seed, settings, types, choices, transitional, auto_modules, prefer_builtin):
+    selected = {}
+    for name, (value, _) in settings.items():
+        if name in choices and value == "y":
+            group = choices[name]
+            if group in selected:
+                sys.exit(f"conflicting choice: {selected[group]} and {name}")
+            selected[group] = name
+
+    # With loadable modules disabled, tristates act as booleans. Keep
+    # their seed values in that case, just as for ordinary booleans.
+    if "MODULES" in settings:
+        auto_modules &= settings["MODULES"][0] == "y"
+    else:
+        auto_modules &= "CONFIG_MODULES=y" in seed
+
+    for line in seed:
+        name, value = parse_line(line)
+        if name in settings or choices.get(name) in selected:
+            continue
+        # Leave automatic module selection to Kconfig, which knows whether
+        # modules are available and whether a dependency forces a built-in.
+        if (
+            auto_modules
+            and types.get(name) == "tristate"
+            and name not in transitional
+            and name not in choices
+            and not (prefer_builtin and value == "y")
+        ):
+            continue
+        yield line
+
+    for name, (value, _) in settings.items():
+        kind = types.get(name)
+        if kind is None:
+            continue  # Report unknown options together during validation.
+        if kind == "string":
+            value = '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+        yield f"CONFIG_{name}={value}"
+
+
+def check(config, settings, types, ignore_errors):
     actual = {}
     for line in config:
         name, value = parse_line(line)
@@ -133,40 +112,49 @@ def check(config, settings, ignore_errors):
     failed = False
     for name, (wanted, optional) in sorted(settings.items()):
         got = actual.get(name)
+        if got == wanted:
+            continue
         if got is None:
-            message = f"unused option: {name}"
-        elif got != wanted:
+            reason = "unmet dependencies" if name in types else "unknown symbol"
+            message = f"unused option: {name} ({reason}, wanted {wanted!r})"
+        else:
             message = (
                 f"option not set correctly: {name} (wanted {wanted!r}, got {got!r})"
             )
-        else:
-            continue
         warning = optional or ignore_errors
         print("warning:" if warning else "error:", message, file=sys.stderr)
         failed |= not warning
     return failed
 
 
-def main():
-    root = Path(os.environ["BUILD_ROOT"])
+def main(mode):
     settings = read_settings(Path(os.environ["NIX_ATTRS_JSON_FILE"]))
-    # The first pass can make additional questions visible in the second.
-    run_config(root, settings)
-    run_config(root, settings)
-
-    # An empty answer keeps the default. Clear explicitly empty strings
-    # after make config, including nonempty architecture defaults.
-    path = root / ".config"
-    config = path.read_text().splitlines()
-    for i, line in enumerate(config):
-        name, _ = parse_line(line)
-        if line.startswith("CONFIG_") and name in settings and settings[name][0] == "":
-            config[i] = f'CONFIG_{name}=""'
-    path.write_text("\n".join(config) + "\n")
-    return (
-        255 if check(config, settings, os.environ["ignoreConfigErrors"] == "1") else 0
+    types, choices, transitional = read_symbols(
+        Path(".nixpkgs-symbols").read_text().splitlines()
     )
+    if mode == "check":
+        return check(
+            Path(".config").read_text().splitlines(),
+            settings,
+            types,
+            os.environ.get("ignoreConfigErrors") == "1",
+        )
+
+    seed = Path(os.environ["NIXPKGS_DEFCONFIG"])
+    if not seed.exists():
+        seed = Path(os.environ["srctree"]) / seed
+    with Path(".nixpkgs-config").open("w") as output:
+        for line in merge(
+            seed.read_text().splitlines(),
+            settings,
+            types,
+            choices,
+            transitional,
+            os.environ["AUTO_MODULES"] == "1",
+            os.environ["PREFER_BUILTIN"] == "1",
+        ):
+            print(line, file=output)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1]))

@@ -1,0 +1,70 @@
+--- a/scripts/kconfig/conf.c
++++ b/scripts/kconfig/conf.c
+@@ -47,4 +47,27 @@
+ static char line[PATH_MAX];
+ static struct menu *rootEntry;
++
++/* Report each symbol's name, type and choice group before reading the seed. */
++static void nixpkgs_symbols(FILE *out, struct menu *menu, unsigned int group)
++{
++	static unsigned int next_group;
++	struct menu *child;
++
++	if (menu->sym)
++		group = sym_is_choice(menu->sym) ? ++next_group : 0;
++	for (child = menu->list; child; child = child->next) {
++		struct symbol *sym = child->sym;
++
++		if (sym && sym->name) {
++			fprintf(out, "%s %s %u", sym->name, sym_type_name(sym->type), group);
++#ifdef SYMBOL_TRANS
++			if (sym->flags & SYMBOL_TRANS)
++				fputs(" transitional", out);
++#endif
++			fputc('\n', out);
++		}
++		nixpkgs_symbols(out, child, group);
++	}
++}
+ 
+ static void print_help(struct menu *menu)
+@@ -741,4 +764,20 @@
+ 	}
+ 	conf_parse(av[optind]);
++
++	if (getenv("NIXPKGS_GENERATOR") &&
++	    (input_mode == defconfig || (input_mode == olddefconfig && getenv("NIXPKGS_USE_SEED")))) {
++		FILE *out = fopen(".nixpkgs-symbols", "w");
++
++		if (!out) {
++			perror(".nixpkgs-symbols");
++			return 1;
++		}
++		nixpkgs_symbols(out, &rootmenu, 0);
++		if (fclose(out) || setenv("NIXPKGS_DEFCONFIG", defconfig_file ?: ".config", 1) ||
++		    system("python3 \"$NIXPKGS_GENERATOR\" merge"))
++			return 1;
++		input_mode = defconfig;
++		defconfig_file = ".nixpkgs-config";
++	}
+ 	//zconfdump(stdout);
+ 
+--- a/scripts/kconfig/symbol.c
++++ b/scripts/kconfig/symbol.c
+@@ -574,4 +574,16 @@
+ 	sym_validate_range(sym);
+ 
++	/* Let Kconfig migrate legacy values before choosing modules. */
++	if (sym->type == S_TRISTATE && !sym_has_value(sym) &&
++#ifdef SYMBOL_TRANS
++	    !(sym->flags & SYMBOL_TRANS) &&
++#endif
++	    !sym_is_choice(sym) && !sym_is_choice_value(sym) &&
++	    sym_tristate_within_range(sym, mod) &&
++	    getenv("AUTO_MODULES") && *getenv("AUTO_MODULES") == '1' &&
++	    !(sym->curr.tri == yes && getenv("PREFER_BUILTIN") &&
++	      *getenv("PREFER_BUILTIN") == '1'))
++		sym->curr.tri = mod;
++
+ 	if (memcmp(&oldval, &sym->curr, sizeof(oldval))) {
+ 		sym_set_changed(sym);
