@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -19,6 +20,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildAndTestSubdir = "fontc";
 
   cargoHash = "sha256-BZ4XhpJXkjYIW9nM4CAiIkI5kVRiXYu3jPPovidyfvc=";
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
