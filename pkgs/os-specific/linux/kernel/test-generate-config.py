@@ -125,18 +125,39 @@ ADDR hex 0
 
     def run_kconfig(self, seed):
         self.write("defconfig", "CONFIG_MODULES=y\n" + seed)
-        subprocess.run(
-            [
-                Path(os.environ["KCONFIG_CONF"]).resolve(),
-                "--defconfig=defconfig",
-                "Kconfig",
-            ],
-            cwd=self.root,
-            env=self.env,
-            check=True,
-        )
+        self.conf("--defconfig=defconfig")
         self.run_generator("check")
         return (self.root / ".config").read_text().splitlines()
+
+    def conf(self, mode, **env):
+        subprocess.run(
+            [Path(os.environ["KCONFIG_CONF"]).resolve(), mode, "Kconfig"],
+            cwd=self.root,
+            env=self.env | env,
+            check=True,
+        )
+
+    @unittest.skipUnless("KCONFIG_CONF" in os.environ, "requires patched Kconfig")
+    def test_generated_seed(self):
+        # MIPS probes board requirements in a separate config before merging fragments.
+        self.write(
+            "Kconfig",
+            """\
+config ENABLE
+    bool "Enable feature"
+config FOLLOW
+    bool "Follow feature"
+    default ENABLE
+""",
+        )
+        self.settings(ENABLE="y")
+        self.write(".config.probe", "")
+        self.conf("--olddefconfig", KCONFIG_CONFIG=".config.probe")
+        self.assertNotIn("CONFIG_ENABLE=y", (self.root / ".config.probe").read_text())
+        self.write(".config", "")
+        self.conf("--olddefconfig", KCONFIG_CONFIG=".config")
+        self.run_generator("check")
+        self.assertIn("CONFIG_FOLLOW=y", (self.root / ".config").read_text())
 
     @unittest.skipUnless("KCONFIG_CONF" in os.environ, "requires patched Kconfig")
     def test_choice_fallback(self):

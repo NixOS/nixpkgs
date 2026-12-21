@@ -183,9 +183,9 @@ lib.makeOverridable (
         ++ lib.optional withRust "RUST_IS_AVAILABLE";
 
       postBuild = ''
-        # Targets like tinyconfig generate their own seed without reading a defconfig.
+        # tinyconfig runs olddefconfig itself. Targets like allnoconfig still need it.
         if [[ ! -e "$buildRoot/.nixpkgs-symbols" ]]; then
-          NIXPKGS_USE_SEED=1 make SHELL="$SHELL" "''${makeFlags[@]}" olddefconfig
+          make SHELL="$SHELL" "''${makeFlags[@]}" olddefconfig
         fi
         (cd "$buildRoot" && python3 "$NIXPKGS_GENERATOR" check)
         for symbol in "''${requiredToolchain[@]}"; do

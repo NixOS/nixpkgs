@@ -28,12 +28,13 @@
 +}
  
  static void print_help(struct menu *menu)
-@@ -741,4 +764,20 @@
+@@ -741,4 +764,21 @@
  	}
  	conf_parse(av[optind]);
 +
 +	if (getenv("NIXPKGS_GENERATOR") &&
-+	    (input_mode == defconfig || (input_mode == olddefconfig && getenv("NIXPKGS_USE_SEED")))) {
++	    (input_mode == defconfig ||
++	     (input_mode == olddefconfig && !strcmp(conf_get_configname(), ".config")))) {
 +		FILE *out = fopen(".nixpkgs-symbols", "w");
 +
 +		if (!out) {
