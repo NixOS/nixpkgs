@@ -9946,12 +9946,12 @@ final: prev: {
 
   mcphub-nvim = buildVimPlugin {
     pname = "mcphub.nvim";
-    version = "6.2.0-unstable-2026-01-18";
+    version = "7.2.3";
     src = fetchFromGitHub {
       owner = "ravitemer";
       repo = "mcphub.nvim";
-      rev = "7cd5db330f41b7bae02b2d6202218a061c3ebc1f";
-      hash = "sha256-g9tPvjThz6EUk7zcY7lL+YH4lrT4x3FJ6jrNMHA8PAE=";
+      tag = "v7.2.3";
+      hash = "sha256-aos2L5zyoX0MhrMH9TjG/J4ULKZFoWHMXRsNZ+p0SYU=";
     };
     meta.homepage = "https://github.com/ravitemer/mcphub.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
