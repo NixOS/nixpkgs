@@ -214,6 +214,15 @@ stdenv.mkDerivation (
         "-A"
         "clear:d_crypt_r"
       ]
+      ++ lib.optionals (crossCompiling && stdenv.hostPlatform.isMusl) [
+        # musl separates mixed locale categories with semicolons.
+        # https://github.com/arsv/perl-cross/pull/183
+        "-Ud_perl_lc_all_uses_name_value_pairs"
+        "-Dd_perl_lc_all_separator"
+        ''-Dperl_lc_all_separator=";"''
+        "-Dd_perl_lc_all_category_positions_init"
+        "-Dperl_lc_all_category_positions_init={0,1,2,3,4,5}"
+      ]
       ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && crossCompiling && enableCrypt) [
         # https://github.com/Perl/perl5/issues/22295
         # configure cannot figure out that we have crypt automatically, but we really do
@@ -399,6 +408,9 @@ stdenv.mkDerivation (
       ./cross-fdopendir.patch
 
       ./perl-cross-1.6.4--5.42.3.patch
+
+      # https://github.com/arsv/perl-cross/pull/182
+      ./perl-cross-static.patch
     ];
 
     depsBuildBuild = [
