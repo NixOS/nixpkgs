@@ -6,11 +6,16 @@
 
 let
   pname = "wordhunter";
-  version = "1.1.6";
+  version = "1.2.0";
 
   src = fetchurl {
     url = "https://github.com/Ironship/WordHunter/releases/download/WordHunter${version}/WordHunter-${version}-x86_64.AppImage";
-    hash = "sha256-0Izr6UA/PiovVAAQhNwJ4jXuUHecFwMqPGL++6bqK+M=";
+    hash = "sha256-7+UD9Ve1jURCqVDKbLfigmm0ouRbNuqMa2OuXATldG8=";
+  };
+
+  metainfo = fetchurl {
+    url = "https://raw.githubusercontent.com/Ironship/WordHunter/WordHunter${version}/packaging/linux/com.wordhunter.app.metainfo.xml";
+    hash = "sha256-L277FShA74pAfx4A/0lBpUmXVpuzn+UpGZj183OMqTQ=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
@@ -22,15 +27,15 @@ in
 
   extraInstallCommands = ''
     install -m 444 -D \
-      "${appimageContents}/usr/share/applications/Word Hunter.desktop" \
+      "${appimageContents}/usr/share/applications/com.wordhunter.app.desktop" \
       "$out/share/applications/com.wordhunter.app.desktop"
     substituteInPlace "$out/share/applications/com.wordhunter.app.desktop" \
-      --replace-fail 'Exec=word-hunter-rustified' 'Exec=wordhunter'
+      --replace-fail 'Exec=wordhunter-native' 'Exec=wordhunter'
 
     cp -r "${appimageContents}/usr/share/icons" "$out/share/"
 
     install -m 444 -D \
-      "${appimageContents}/usr/share/metainfo/com.wordhunter.app.metainfo.xml" \
+      "${metainfo}" \
       "$out/share/metainfo/com.wordhunter.app.metainfo.xml"
     substituteInPlace "$out/share/metainfo/com.wordhunter.app.metainfo.xml" \
       --replace-fail \
