@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fontc";
-  version = "1.0.0";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "fontc";
     tag = "fontc-v${finalAttrs.version}";
-    hash = "sha256-cFvs5ArYiL8lS2ivqs0XF7wga/U8WufXhkUp0i16CYM=";
+    hash = "sha256-j4kgJDNvxASJjPofaPbqa8tzJWcsQ9tKZnmS5Pg7NhY=";
   };
   buildAndTestSubdir = "fontc";
 
-  cargoHash = "sha256-xC+uQmVR9sDhmQXOX7DMFCif7KjSFpKGpXq/koTOHvw=";
+  cargoHash = "sha256-BZ4XhpJXkjYIW9nM4CAiIkI5kVRiXYu3jPPovidyfvc=";
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
