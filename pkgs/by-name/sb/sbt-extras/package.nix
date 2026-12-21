@@ -16,7 +16,7 @@
   gnused,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "sbt-extras";
   rev = "aefe8ae5982ad5b4aee01fd11bc8c021b7888c1e";
   version = "2026-05-04";
@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "dwijnand";
     repo = "sbt-extras";
-    inherit rev;
-    sha256 = "yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
+    rev = finalAttrs.rev;
+    hash = "sha256-yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
   };
 
   dontBuild = true;
@@ -71,14 +71,14 @@ stdenv.mkDerivation rec {
          gnused
        ]
      }
-    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"')"
+    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${finalAttrs.pname}" | tr -d '"')"
      latestSha="$(curl -L -s https://api.github.com/repos/paulp/sbt-extras/commits\?sha\=master\&since\=$oldVersion | jq -r '.[0].sha')"
     if [ ! "null" = "$latestSha" ]; then
        latestDate="$(curl -L -s https://api.github.com/repos/paulp/sbt-extras/commits/$latestSha | jq '.commit.committer.date' | sed 's|"\(.*\)T.*|\1|g')"
-       update-source-version ${pname} "$latestSha" --version-key=rev
-       update-source-version ${pname} "$latestDate" --ignore-same-hash
+       update-source-version ${finalAttrs.pname} "$latestSha" --version-key=rev
+       update-source-version ${finalAttrs.pname} "$latestDate" --ignore-same-hash
      else
-       echo "${pname} is already up-to-date"
+       echo "${finalAttrs.pname} is already up-to-date"
      fi
   '';
 
@@ -92,4 +92,4 @@ stdenv.mkDerivation rec {
     mainProgram = "sbt";
     platforms = lib.platforms.unix;
   };
-}
+})
