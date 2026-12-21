@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   lua55Packages,
+  versionCheckHook,
   unstableGitUpdater,
 }:
 
@@ -29,6 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  preVersionCheck = "version=${finalAttrs.src.rev}";
+  versionCheckKeepEnvironment = [
+    "HOME"
+    "PATH"
+  ];
+
   passthru.updateScript = unstableGitUpdater {
     # no releases, only stale "latest" tag
     hardcodeZeroVersion = true;
@@ -38,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Minimal, efficient, statically-typed and meta-programmable systems programming language heavily inspired by Lua, which compiles to C and native code";
     homepage = "https://nelua.io/";
     license = lib.licenses.mit;
+    mainProgram = "nelua";
     platforms = lib.platforms.all;
     maintainers = [ ];
   };
