@@ -1,7 +1,7 @@
 {
   bison,
   cacert,
-  fetchFromGitHub,
+  fetchgit,
   flex,
   php,
   lib,
@@ -26,17 +26,14 @@ let
   '';
 
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "arcanist";
-  version = "0-unstable-2026-07-19";
+  version = "2026.27";
 
-  # The phorgeit fork is the maintained continuation of the upstream
-  # (archived) phacility/arcanist.
-  src = fetchFromGitHub {
-    owner = "phorgeit";
-    repo = "arcanist";
-    rev = "b084cd508f587aaa2ed6fef5e2cee163b4bdd259";
-    hash = "sha256-8QxRCYF4gnuuOBO2lZm9bbfj0ApeqUobPy/MXfhH8zE=";
+  src = fetchgit {
+    url = "https://we.phorgee.it/source/arcanist.git";
+    tag = finalAttrs.version;
+    hash = "sha256-6W6JXvWP8r75tLkD2zY/0CqGxoPyVciT5SuGh78BQg8=";
   };
 
   patches = [
@@ -56,11 +53,6 @@ stdenv.mkDerivation {
     installShellFiles
     php
   ];
-
-  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-    substituteInPlace support/xhpast/Makefile \
-      --replace-fail "-minline-all-stringops" ""
-  '';
 
   makeFlags = [
     "-C"
@@ -100,9 +92,9 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Command line interface to Phorge and Phabricator";
-    homepage = "https://we.phorge.it/";
+    homepage = "https://phorge.it/";
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
     mainProgram = "arc";
   };
-}
+})
