@@ -24,9 +24,9 @@ let
       cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
     };
     lts-48 = {
-      version = "48.0.11";
-      hash = "sha256-/55CUeYaesyWvr1A7s0d55slPl7H4y3ewhLT8YrynoA=";
-      cargoHash = "sha256-DPQdlPLKQjgc508viGxRdFGrdxeERlzwQs42OVBkpjU=";
+      version = "48.0.12";
+      hash = "sha256-WnRYRvABFRoSn4IUw2uPe+60T4neGobGyo4mHiTzBEc=";
+      cargoHash = "sha256-A/meLB2swbz8l/krAqyvFlmrX2dUyuDGcY0zuJEWkjc=";
     };
     main = {
       version = "51.0.1";
