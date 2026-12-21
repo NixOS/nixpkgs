@@ -6,9 +6,9 @@
 mkDerivation {
   path = "sbin/shutdown";
 
-  postPatch = ''
-    sed -i 's/4550/0550/' $BSDSRCDIR/sbin/shutdown/Makefile
+  makeFlags = [ "BINMODE=0550" ];
 
+  postPatch = ''
     substituteInPlace $BSDSRCDIR/sbin/shutdown/pathnames.h \
       --replace-fail /sbin/halt ${reboot}/bin/halt \
       --replace-fail /sbin/reboot ${reboot}/bin/reboot \

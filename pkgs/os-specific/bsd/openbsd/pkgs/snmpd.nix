@@ -4,7 +4,6 @@
   byacc,
   libevent,
   libressl,
-  libutil,
   snmp_mibs,
   snmpd_metrics,
 }:
@@ -17,10 +16,7 @@ mkDerivation {
   buildInputs = [
     libevent
     libressl
-    libutil
   ];
-
-  makeFlags = [ "DPADD=" ];
 
   # OpenBSD's yacc includes these headers in generated parsers.
   env.NIX_CFLAGS_COMPILE = "-include stdlib.h -include string.h";

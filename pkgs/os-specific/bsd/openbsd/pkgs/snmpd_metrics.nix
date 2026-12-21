@@ -3,7 +3,6 @@
   mkDerivation,
   libagentx,
   libevent,
-  libkvm,
 }:
 
 mkDerivation {
@@ -12,13 +11,9 @@ mkDerivation {
   buildInputs = [
     libagentx
     libevent
-    libkvm
   ];
 
-  makeFlags = [
-    "BINDIR=$(out)/libexec/snmpd"
-    "DPADD=" # The libraries come from buildInputs.
-  ];
+  makeFlags = [ "BINDIR=$(out)/libexec/snmpd" ];
 
   meta = {
     description = "OpenBSD AgentX subagent for system and network metrics";

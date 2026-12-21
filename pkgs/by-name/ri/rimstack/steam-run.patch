@@ -1,13 +1,13 @@
 Run SteamCMD and RimWorld in steam-run's FHS environment.
-Include SteamCMD's stderr in download errors.
 
 diff --git a/crates/core/src/base/program.rs b/crates/core/src/base/program.rs
+index 39cdcf0..b89d4f8 100644
 --- a/crates/core/src/base/program.rs
 +++ b/crates/core/src/base/program.rs
-@@ -20,2 +20,13 @@
+@@ -20,6 +20,17 @@ pub fn command(program: impl AsRef<OsStr>) -> Command {
      command
-+}
-+
+ }
+
 +/// Prefix the command with RIMSTACK_LAUNCHER if set.
 +pub fn command_with_launcher(program: impl AsRef<OsStr>) -> Command {
 +    if let Some(launcher) = std::env::var_os("RIMSTACK_LAUNCHER") {
@@ -17,11 +17,16 @@ diff --git a/crates/core/src/base/program.rs b/crates/core/src/base/program.rs
 +    } else {
 +        command(program)
 +    }
- }
++}
++
+ #[cfg(windows)]
+ fn without_window(command: &mut Command) {
+     use std::os::windows::process::CommandExt;
 diff --git a/crates/core/src/sources/maintenance.rs b/crates/core/src/sources/maintenance.rs
+index 03f5eac..ddad65d 100644
 --- a/crates/core/src/sources/maintenance.rs
 +++ b/crates/core/src/sources/maintenance.rs
-@@ -184,7 +184,7 @@
+@@ -198,7 +198,7 @@ pub fn arguments(line: &str) -> Vec<String> {
  pub fn start_game(game_dir: &Path, arguments: &str) -> Result<()> {
      let program = game_program(game_dir)
          .ok_or_else(|| Error::program(said!("the game's program was not found in its folder")))?;
@@ -31,9 +36,10 @@ diff --git a/crates/core/src/sources/maintenance.rs b/crates/core/src/sources/ma
          .current_dir(game_dir)
          .spawn()
 diff --git a/crates/core/src/sources/redownload.rs b/crates/core/src/sources/redownload.rs
+index 075171d..47bef1f 100644
 --- a/crates/core/src/sources/redownload.rs
 +++ b/crates/core/src/sources/redownload.rs
-@@ -221,7 +221,7 @@
+@@ -230,7 +230,7 @@ pub fn fetch_all(steamcmd: &Path, ids: &[String], scratch: &Path) -> Fetched {
      // A home of its own: with the user's, SteamCMD writes over Steam's list of library folders.
      let home = scratch.join("home");
      let _ = std::fs::create_dir_all(&home);
@@ -42,19 +48,3 @@ diff --git a/crates/core/src/sources/redownload.rs b/crates/core/src/sources/red
      command
          .env("HOME", &home)
          .env_remove("XDG_DATA_HOME")
-@@ -233,7 +233,14 @@
-         command.args(["+workshop_download_item", GAME, id, "validate"]);
-     }
-     let ran = crate::base::program::run(command.arg("+quit"), crate::base::program::DOWNLOAD)
--        .map(|out| plain(&out.stdout))
-+        .map(|output| {
-+            let mut text = plain(&output.stdout);
-+            if !output.stderr.is_empty() {
-+                text.push('\n');
-+                text.push_str(&plain(&output.stderr));
-+            }
-+            text
-+        })
-         .map_err(|e| Error::program(said!("SteamCMD could not be run: {}", e)));
-     let content = attempt.join("steamapps/workshop/content").join(GAME);
-     // SteamCMD exits with 0 when an item fails, and may run messages together on one line:
