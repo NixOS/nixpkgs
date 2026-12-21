@@ -9,7 +9,7 @@
   par2cmdline-turbo,
   unzip,
   unrar,
-  p7zip,
+  _7zz,
   util-linux,
   makeWrapper,
   nixosTests,
@@ -72,7 +72,7 @@ let
     par2cmdline-turbo
     unrar
     unzip
-    p7zip
+    _7zz
     util-linux
   ];
 in
@@ -99,6 +99,12 @@ stdenv.mkDerivation rec {
       url = "https://github.com/sabnzbd/sabnzbd/commit/f5552c94393c9ff10be2730ec5a66d61b9a1352a.patch";
       excludes = [ "tests/test_nzbobject.py" ];
       hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
+    })
+    (fetchpatch {
+      name = "GHSA-m524-v3qr-wf4r.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/cf2be460d010c3898e8d51e87a42785326eba2fd.patch";
+      includes = [ "sabnzbd/newsunpack.py" ];
+      hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
     })
   ];
 
