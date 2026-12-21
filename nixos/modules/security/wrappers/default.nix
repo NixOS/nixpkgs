@@ -282,8 +282,15 @@ in
           group = "root";
           inherit source;
         };
+        mkSetgidTty = source: {
+          setgid = true;
+          owner = "root";
+          group = "tty";
+          inherit source;
+        };
       in
       {
+        write = mkSetgidTty "${lib.getBin pkgs.util-linux}/bin/write";
         # These are mount related wrappers that require the +s permission.
         mount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/mount";
         umount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/umount";
