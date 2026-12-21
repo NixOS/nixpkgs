@@ -5432,20 +5432,6 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
-  distant-nvim = buildVimPlugin {
-    pname = "distant.nvim";
-    version = "0.1.2-unstable-2024-10-17";
-    src = fetchFromGitHub {
-      owner = "chipsenkbeil";
-      repo = "distant.nvim";
-      rev = "67d6b066e8490725718b79f643966f4eafc7da3c";
-      hash = "sha256-Cbko4HU0i077WbAuERdG4NwCmeIZSk8uYmNl0mOzrO0=";
-    };
-    meta.homepage = "https://github.com/chipsenkbeil/distant.nvim/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
-    meta.hydraPlatforms = [ ];
-  };
-
   doki-theme-vim = buildVimPlugin {
     pname = "doki-theme-vim";
     version = "88.1-1.0.0-unstable-2023-01-07";
