@@ -7,24 +7,28 @@
   libcap,
   ncurses,
   jansson,
+  versionCheckHook,
   withGtk ? false,
   gtk3,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mtr${lib.optionalString withGtk "-gui"}";
   version = "0.96";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "traviscross";
     repo = "mtr";
-    rev = "v${version}";
-    sha256 = "sha256-Oit0jEm1g+jYCIoTak/mcdlF14GDkDOAWKmX2mYw30M=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Oit0jEm1g+jYCIoTak/mcdlF14GDkDOAWKmX2mYw30M=";
   };
 
   # we need this before autoreconfHook does its thing
   postPatch = ''
-    echo ${version} > .tarball-version
+    echo ${finalAttrs.version} > .tarball-version
   '';
 
   # and this after autoreconfHook has generated Makefile.in
@@ -47,6 +51,9 @@ stdenv.mkDerivation rec {
   ++ lib.optional withGtk gtk3
   ++ lib.optional stdenv.hostPlatform.isLinux libcap;
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   enableParallelBuilding = true;
 
   outputs = [
@@ -67,4 +74,4 @@ stdenv.mkDerivation rec {
     mainProgram = "mtr";
     platforms = lib.platforms.unix;
   };
-}
+})

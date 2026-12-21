@@ -4,17 +4,16 @@
   fetchFromGitLab,
   fetchpatch,
   libyaml,
-  testers,
-  yx,
+  versionCheckHook,
 }:
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "yx";
   version = "1.0.2";
 
   src = fetchFromGitLab {
     owner = "tomalok";
     repo = "yx";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-uuso+hsmdsB7VpIRKob8rfMaWvRMCBHvCFnYrHPC6iw=";
   };
 
@@ -33,16 +32,15 @@ stdenv.mkDerivation rec {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [ libyaml ];
 
   doCheck = true;
 
-  passthru.tests.version = testers.testVersion {
-    package = yx;
-    command = "${meta.mainProgram} -v";
-    version = "v${yx.version}";
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-v";
+  doInstallCheck = true;
 
   meta = {
     description = "YAML Data Extraction Tool";
@@ -52,4 +50,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ twz123 ];
     mainProgram = "yx";
   };
-}
+})

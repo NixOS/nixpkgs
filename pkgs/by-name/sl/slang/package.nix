@@ -10,13 +10,16 @@
   writeScript,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "slang";
   version = "2.3.3";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
-    url = "https://www.jedsoft.org/releases/slang/${pname}-${version}.tar.bz2";
-    sha256 = "sha256-+RRQVK4TGXPGEgjqgkhtXdEOPFza0jt8SgYXdDyPWhg=";
+    url = "https://www.jedsoft.org/releases/slang/slang-${finalAttrs.version}.tar.bz2";
+    hash = "sha256-+RRQVK4TGXPGEgjqgkhtXdEOPFza0jt8SgYXdDyPWhg=";
   };
 
   outputs = [
@@ -74,7 +77,7 @@ stdenv.mkDerivation rec {
       # Expect the text in format of 'Version 2.3.3</td>'
       new_version="$(curl -s https://www.jedsoft.org/slang/ |
           pcre2grep -o1 'Version ([0-9.]+)</td>')"
-      update-source-version ${pname} "$new_version"
+      update-source-version ${finalAttrs.pname} "$new_version"
     '';
   };
 
@@ -106,4 +109,4 @@ stdenv.mkDerivation rec {
     mainProgram = "slsh";
     platforms = lib.platforms.unix;
   };
-}
+})
