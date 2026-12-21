@@ -123,9 +123,9 @@ def check(config, settings, ignore_errors):
         got = actual.get(name)
         if got is None:
             message = f"unused option: {name}"
-        elif got not in ("", "0") and got != wanted:
+        elif got != wanted:
             message = (
-                f"option not set correctly: {name} (wanted '{wanted}', got '{got}')"
+                f"option not set correctly: {name} (wanted {wanted!r}, got {got!r})"
             )
         else:
             continue
