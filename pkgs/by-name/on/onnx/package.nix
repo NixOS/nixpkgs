@@ -32,18 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "onnx";
-  version = "1.23.2";
+  version = "1.24.0";
 
   src = fetchFromGitHub {
     owner = "onnx";
     repo = "onnx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5o8WhE8nQbDWN2gDs+HF1wrXbMqYg5/h0FrF5y1cils=";
+    hash = "sha256-37Obka3+81H5XpEaYEE2VW3FbUt0bCoVmC34NmQ04dw=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "protobuf==6.31.1" "protobuf"
+      --replace-fail \
+        "protobuf==6.31.1" \
+        "protobuf"
   '';
 
   outputs = [
