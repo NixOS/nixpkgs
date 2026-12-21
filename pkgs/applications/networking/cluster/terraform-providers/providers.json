@@ -182,13 +182,13 @@
     "vendorHash": "sha256-HB2ibaSV+psOHg3mZ5unGnkLjRrKhn7YaHjyv8wLRFQ="
   },
   "checkly_checkly": {
-    "hash": "sha256-ycI2+2IbJwJWP3P/tlI6U03SEbUq4kPisJajXs1cp6I=",
+    "hash": "sha256-JYbEnSFDDx1Dyoua/Lpts1WOypJHSDri5tynTGzCXTY=",
     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
     "owner": "checkly",
     "repo": "terraform-provider-checkly",
-    "rev": "v2.1.0",
+    "rev": "v2.2.0",
     "spdx": null,
-    "vendorHash": "sha256-qy+RlXjB026ciaLiR7XqPLokCQHax8JZiAVrjSynE5s="
+    "vendorHash": "sha256-a8tYXskfn2wNx1IBQxHuzrX+Mc6Bu21JQ+qemn933TU="
   },
   "ciscodevnet_aci": {
     "hash": "sha256-upJusQDK5YKE+gZMV1U0bRPGMAzPauwPpZsDX8r2rco=",
