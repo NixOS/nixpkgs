@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "md-tui";
-  version = "0.12.0";
+  version = "0.13.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "henriklovhaug";
     repo = "md-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SXSsMdOkSQZYJEfdNWkXvwP3U6+GpfHF6TX29hqsc8M=";
+    hash = "sha256-aO0OGzHmOf3xRcU3m2nVxie1AdrOHAiJpVjt9tm8sbo=";
   };
 
-  cargoHash = "sha256-TvBWJKbz/a0xim9SKeavZ8D24CmhQ6cm5svu9hDlVGM=";
+  cargoHash = "sha256-emCLnd+pZFTQbEgA8qceC1zfo1RUt5EXjbo6yE+uhj4=";
 
   nativeBuildInputs = [ pkg-config ];
 
