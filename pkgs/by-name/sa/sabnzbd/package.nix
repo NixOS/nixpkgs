@@ -94,6 +94,12 @@ stdenv.mkDerivation rec {
       hash = "sha256-y/bnfI0qibhaK3We44QRIf0HEA78Ko2s+BwHud3mB+A=";
     })
     ./GHSA-rpwc-qfxm-7h2v-script-log.patch
+    (fetchpatch {
+      name = "GHSA-73q2-vw82-jr46.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/f5552c94393c9ff10be2730ec5a66d61b9a1352a.patch";
+      excludes = [ "tests/test_nzbobject.py" ];
+      hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
+    })
   ];
 
   nativeBuildInputs = [ makeWrapper ];
