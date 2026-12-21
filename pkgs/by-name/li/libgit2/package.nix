@@ -15,6 +15,7 @@
   libgit2-glib,
   python3Packages,
   gitstatus,
+  nixVersions,
   llhttp,
   withGssapi ? false,
   withExperimentalSha256 ? false,
@@ -120,13 +121,34 @@ stdenv.mkDerivation (finalAttrs: {
         ln -s git2-experimental $dev/include/git2
       '';
 
-  passthru.tests = lib.optionalAttrs (lib.versionOlder finalAttrs.version "2") (
-    lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
-      inherit libgit2-glib;
-      inherit (python3Packages) pygit2;
-      inherit (gitstatus) romkatv_libgit2;
-    }
-  );
+  passthru.tests =
+    if lib.versionAtLeast finalAttrs.version "2" then
+      let
+        components = nixVersions.nixComponents_git.overrideScope (
+          _: _: {
+            libgit2 = finalAttrs.finalPackage;
+          }
+        );
+      in
+      {
+        nix-fetchers = components.nix-fetchers-tests.tests.run;
+      }
+      //
+        lib.optionalAttrs
+          (
+            stdenv.hostPlatform.isUnix
+            && !stdenv.hostPlatform.isStatic
+            && stdenv.buildPlatform.canExecute stdenv.hostPlatform
+          )
+          {
+            nix-functional = components.nix-functional-tests;
+          }
+    else
+      lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
+        inherit libgit2-glib;
+        inherit (python3Packages) pygit2;
+        inherit (gitstatus) romkatv_libgit2;
+      };
 
   meta = {
     changelog = "https://github.com/libgit2/libgit2/releases/tag/${finalAttrs.src.tag}";

@@ -226,17 +226,21 @@ lib.makeExtensible (
           src = fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
-            rev = "edcb73734cd2cbecca76dff7c4db28f06cc0522e";
-            hash = "sha256-AmIYNNhX6FcVksjI4yqMOrkAL4w91MN/jfYdJvGHhIc=";
+            rev = "2984107c252701cd23103cdc6b8ac2b229ebe7a9";
+            hash = "sha256-DCYK7ChSuKmLHU8o3LvkcbyxXNznTbMzAcW3+xAE7M4=";
           };
         in
         (nixDependencies.callPackage ./modular/packages.nix {
-          version = "2.37pre20261202_${lib.substring 0 8 src.rev}";
+          version = "2.37pre20261220_${lib.substring 0 8 src.rev}";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;
-        }).appendPatches
-          [ ];
+        }).overrideScope
+          (
+            _: _: {
+              libgit2 = pkgs.libgit2_2;
+            }
+          );
 
       git = addTests "git" self.nixComponents_git.nix-everything;
 
