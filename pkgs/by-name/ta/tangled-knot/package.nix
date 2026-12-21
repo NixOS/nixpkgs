@@ -14,6 +14,7 @@
   openssh,
   writableTmpDirAsHomeHook,
   nix-update-script,
+  nixosTests,
 
   withKnotMigrate ? stdenv.hostPlatform.isLinux,
 }:
@@ -88,6 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   passthru = {
+    tests.nixos = nixosTests.tangled-knot;
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"
