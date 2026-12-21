@@ -14,25 +14,33 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dokieli";
-  version = "0-unstable-2026-12-19";
+  version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "dokieli";
     repo = "dokieli";
-    rev = "13e1da17dc7b4990c6ecb94bef3a3b66efbb27f8";
-    hash = "sha256-rLp8wan0lK1jWSNhaLfhriaUls/QRz2SUN6RKRFcOJo=";
+    rev = "c647b7cbc205a9797dad4c8300891da8f49c63a8";
+    hash = "sha256-BMWp4QO/HbfbQWkTgPyEUdOqOOil6wmJJMvDQg7qAVs=";
+    postCheckout = ''
+      git -C $out rev-parse --short HEAD > $out/.short-rev
+      git -C $out rev-parse HEAD > $out/.rev
+    '';
   };
 
-  # fails in `preInstall` without doing this
   postPatch = ''
+    # fails in `preInstall` without doing this
     substituteInPlace package.json \
       --replace-fail "postinstall" "dont-postinstall"
+    # replace commitHash with git rev instead of adding git to runtime PATH
+    substituteInPlace webpack.config.cjs \
+      --replace-fail "commitHash = exec" "commitHash = \"$(< .short-rev)\"; //exec" \
+      --replace-fail "commitHashFull = exec" "commitHashFull = \"$(< .rev)\"; //exec"
   '';
 
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-ymqoLFnVKyxko9CWBilNucdP+KXquSwcvzcae8omQt8=";
+    hash = "sha256-BLVHpP3cqHvzFRp1GKAMWbj/qkeyJ/qrhfmxGC4GCiI=";
   };
 
   buildPhase = ''
