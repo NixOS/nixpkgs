@@ -3,9 +3,13 @@
   stdenv,
   fetchurl,
   kernel,
+  kernelModuleMakeFlags,
   pahole,
 }:
 
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (
   import ./common.nix {
     inherit fetchurl lib;
@@ -19,13 +23,19 @@ stdenv.mkDerivation (
 
     buildInputs = [ pahole ] ++ kernel.moduleBuildDependencies;
 
-    makeFlags = [
-      "LINUX_SRCDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-      "LINUX_SSRCDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
+    makeFlags = kernelModuleMakeFlags ++ [
+      "LINUX_SRCDIR=${KDIR}/build"
+      "LINUX_SSRCDIR=${KDIR}/source"
+      "INSTALL_MOD_PATH=${placeholder "out"}"
+      "INSTALL_MOD_DIR=gpib"
     ];
 
+    installTargets = [ "modules_install" ];
+
     installFlags = [
-      "INSTALL_MOD_PATH=$(out)"
+      "-C"
+      "${KDIR}/build"
+      "M=$(PWD)/drivers/gpib"
     ];
   }
 )
