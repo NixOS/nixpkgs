@@ -1174,13 +1174,13 @@
     "vendorHash": "sha256-NDdyk2lwbHU5BhFg6G1Rk4xL+SiLsjGDUz1cCCm3omo="
   },
   "scaleway_scaleway": {
-    "hash": "sha256-O8T/ulMmTNaNDa+tUHGn2c5F32tnWRO4eJlfX3iFzmM=",
+    "hash": "sha256-XJHn0KPSnLyUAbHFIhe/1YaSbyK15d08jxltyvwZSpE=",
     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
     "owner": "scaleway",
     "repo": "terraform-provider-scaleway",
-    "rev": "v2.94.1",
+    "rev": "v2.95.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-52YTwOzwvfDvOmZDtTEXdg4J4PdCUCqGZjb1AAunOtI="
+    "vendorHash": "sha256-qJDTEavzc0XwHlgh5IxpWdQViNajza39z/NByaIYVxQ="
   },
   "scottwinkler_shell": {
     "hash": "sha256-LTWEdXxi13sC09jh+EFZ6pOi1mzuvgBz5vceIkNE/JY=",
