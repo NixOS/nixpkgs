@@ -1,0 +1,28 @@
+From 5b8ecd4eeb30369015955604fbf2f1959b83a2d0 Mon Sep 17 00:00:00 2001
+From: Cloud Hypervisor Security Fix <security@cloudhypervisor.org>
+Date: Mon, 15 Dec 2026 00:00:00 +0000
+Subject: [PATCH] block: qcow: reject host cluster offset 0
+
+Backport of upstream commit 5b8ecd4eeb30369015955604fbf2f1959b83a2d0
+for GHSA-v7p5-939x-236r (CVE-2026-149223), without the test hunk whose
+context does not exist in v53.1.
+---
+ block/src/formats/qcow/metadata.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/block/src/formats/qcow/metadata.rs b/block/src/formats/qcow/metadata.rs
+index 79025fd37e..479b5096ff 100644
+--- a/block/src/formats/qcow/metadata.rs
++++ b/block/src/formats/qcow/metadata.rs
+@@ -594,7 +594,8 @@ impl QcowState {
+     }
+ 
+     fn is_refcount_addressable_cluster_offset(&self, cluster_addr: u64) -> bool {
+-        cluster_addr & (self.raw_file.cluster_size() - 1) == 0
++        cluster_addr != 0
++            && cluster_addr & (self.raw_file.cluster_size() - 1) == 0
+             && cluster_addr <= self.refcounts.max_valid_cluster_offset()
+     }
+ 
+-- 
+2.47.0
