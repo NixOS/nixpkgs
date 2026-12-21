@@ -8,13 +8,13 @@
 
 buildLua {
   pname = "mpv-webm";
-  version = "0-unstable-2026-10-04";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "ekisu";
     repo = "mpv-webm";
-    rev = "3d5dd61468a152b4f9c6a22d671573aef8d865ff";
-    hash = "sha256-b1s/8jli4QMOlVe6+lbu3N3qcFMqkWoGJvljl6zmLxs=";
+    rev = "e6109940e2ded1f424bf91472d6b2d50caf6def5";
+    hash = "sha256-qwnS/+U93COABqlx9QSq2vC6ncKzZMXdEz1H/yTgGls=";
   };
   passthru.updateScript = unstableGitUpdater {
     # only "latest" tag pointing at HEAD
