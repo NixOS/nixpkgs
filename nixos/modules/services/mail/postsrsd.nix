@@ -379,7 +379,7 @@ in
           ProtectKernelModules = true;
           ProtectKernelTunables = true;
           ProtectSystem = "strict";
-          ProtectProc = "noaccess";
+          ProtectProc = "invisible";
           ProcSubset = "pid";
           RemoveIPC = true;
           RestrictAddressFamilies =
