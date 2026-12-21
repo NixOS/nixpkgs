@@ -227,7 +227,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and more...";
     homepage = "https://linkwarden.app/";
     license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ jvanbruegge ];
+    maintainers = with lib.maintainers; [
+      jvanbruegge
+      karaolidis
+    ];
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
