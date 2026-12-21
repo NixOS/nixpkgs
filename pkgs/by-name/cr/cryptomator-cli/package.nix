@@ -2,7 +2,7 @@
   fetchFromGitHub,
   fuse3,
   installShellFiles,
-  zulu25,
+  zulu27,
   lib,
   makeShellWrapper,
   maven,
@@ -12,22 +12,22 @@
 }:
 
 let
-  jdk = zulu25;
+  jdk = zulu27;
 in
 maven.buildMavenPackage rec {
   pname = "cryptomator-cli";
-  version = "0.6.2";
+  version = "0.7.1";
 
   src = fetchFromGitHub {
     owner = "cryptomator";
     repo = "cli";
     tag = version;
-    hash = "sha256-rwARleKktGXmumIBmrPrfls4EywBqGBxOaB8/ka5ds0=";
+    hash = "sha256-7sfPoHgtv+HrNAFNh14em1iEEjlYkCEoiMSxVrLbwUM=";
   };
 
   mvnJdk = jdk;
   mvnParameters = "-Dmaven.test.skip=true";
-  mvnHash = "sha256-ktG/y+m63Yb75X1RlOt1WjmyyWlu88YGta5cdUtNvIE=";
+  mvnHash = "sha256-VBTH4U/kIS3IeaKrFJPRJgK0L39oyxraNEuKZzURK1I=";
 
   env = {
     APP_VERSION = version;
@@ -44,11 +44,10 @@ maven.buildMavenPackage rec {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/bin/ $out/share/cryptomator-cli/libs/ $out/share/cryptomator-cli/mods/
+    mkdir -p $out/bin/ $out/share/cryptomator-cli/mods/
     mkdir -p $out/share/bash-completion/completions/
 
     # Copy dependencies
-    cp target/libs/* $out/share/cryptomator-cli/libs/
     cp target/mods/* target/cryptomator-cli-*.jar $out/share/cryptomator-cli/mods/
 
     installShellCompletion --bash target/cryptomator-cli_completion.sh
@@ -65,8 +64,7 @@ maven.buildMavenPackage rec {
 
     # Create wrapper script
     makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator-cli \
-      --add-flags "--enable-native-access=$NATIVE_ACCESS_PACKAGE,org.fusesource.jansi" \
-      --add-flags "--class-path '$out/share/cryptomator-cli/libs/*'" \
+      --add-flags "--enable-native-access=$NATIVE_ACCESS_PACKAGE,org.cryptomator.frontend.fuse,org.fusesource.jansi" \
       --add-flags "--module-path '$out/share/cryptomator-cli/mods'" \
       --add-flags "-Dfile.encoding='utf-8'" \
       --add-flags "-Dorg.cryptomator.cli.version='${version}'" \
