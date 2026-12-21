@@ -10408,12 +10408,12 @@ final: prev: {
 
   mini-input = buildVimPlugin {
     pname = "mini.input";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.input";
-      tag = "v0.18.0";
-      hash = "sha256-lATmLit9sU/7xcoEz4gD277hoDbPuifGGIwlbWKNrjg=";
+      tag = "v0.19.0";
+      hash = "sha256-co48Z6J7jOQ8eHZDTJAGanAuUI1BTkFBH0CbQP40edQ=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.input/";
     meta.license = getLicenseFromSpdxId "MIT";
