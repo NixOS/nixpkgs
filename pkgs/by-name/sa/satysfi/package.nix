@@ -35,22 +35,22 @@ let
   ocamlPackages = ocaml-ng.ocamlPackages_4_14;
   version = "0.0.11";
 in
-ocamlPackages.buildDunePackage {
+ocamlPackages.buildDunePackage (finalAttrs: {
   pname = "satysfi";
   inherit version;
 
   src = fetchFromGitHub {
     owner = "gfngfn";
     repo = "SATySFi";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-eeeoUVTGId56SQvrmmMc7nwH/blrXgwcw3+0FLbvc34=";
     fetchSubmodules = true;
   };
 
   preConfigure = ''
     substituteInPlace src/frontend/main.ml --replace-fail \
-    '/usr/local/share/satysfi"; "/usr/share/satysfi' \
-    $out/share/satysfi
+      '/usr/local/share/satysfi"; "/usr/share/satysfi' \
+      $out/share/satysfi
   '';
 
   nativeBuildInputs = with ocamlPackages; [
@@ -88,10 +88,12 @@ ocamlPackages.buildDunePackage {
       $out/share/satysfi/dist/fonts/Junicode.ttf
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/gfngfn/SATySFi";
     description = "Statically-typed, functional typesetting system";
-    changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
+    changelog = "https://github.com/gfngfn/SATySFi/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.lgpl3Only;
     maintainers = with lib.maintainers; [
       mt-caret
@@ -99,4 +101,4 @@ ocamlPackages.buildDunePackage {
     platforms = lib.platforms.all;
     mainProgram = "satysfi";
   };
-}
+})
