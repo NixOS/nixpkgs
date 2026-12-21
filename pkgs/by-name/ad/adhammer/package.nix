@@ -3,6 +3,7 @@
   fetchFromGitHub,
   nix-update-script,
   openssl,
+  aws-lc,
   pkg-config,
   rustPlatform,
   versionCheckHook,
@@ -10,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "adhammer";
-  version = "1.4.10";
+  version = "1.6.1";
 
   __structuredAttrs = true;
 
@@ -18,23 +19,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "icedracon";
     repo = "adhammer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a5grgBntlLcfPgdm+wxdftSPeMoXoY8pG6uAEIc04b8=";
+    hash = "sha256-mctpdd1vMCn70e6qAZUHfMPpAT+cjTk2eeTkuUvyqsQ=";
   };
 
-  cargoHash = "sha256-7XDB8wFbTMZLXBe+H1FFPvJGAlu8VmooZExxAQDb4RI=";
+  cargoHash = "sha256-+RSdqPXXz9ho+hgmYjAlonxA064X5y6r9swu4U8RJQE=";
 
   nativeBuildInputs = [
     pkg-config
     rustPlatform.bindgenHook
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    aws-lc
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   doInstallCheck = true;
 
   passthru.updateScript = nix-update-script { };
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Active Directory security-assessment toolkit";

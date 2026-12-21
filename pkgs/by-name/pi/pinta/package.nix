@@ -11,6 +11,8 @@
   pango,
   intltool,
   wrapGAppsHook4,
+  webp-pixbuf-loader,
+  gnome,
   nix-update-script,
 
   # Darwin transitive deps
@@ -66,8 +68,13 @@ buildDotnetModule rec {
 
   buildInputs = runtimeDeps;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+
+  postPatch = ''
+    substituteInPlace Directory.Build.props \
+      --replace-fail 'net8.0' 'net10.0'
+  '';
 
   nugetDeps = ./deps.json;
 
@@ -82,6 +89,17 @@ buildDotnetModule rec {
   postBuild = ''
     intltool-merge -x po/ xdg/com.github.PintaProject.Pinta.metainfo.xml.in xdg/com.github.PintaProject.Pinta.metainfo.xml
     intltool-merge -d po/ xdg/com.github.PintaProject.Pinta.desktop.in xdg/com.github.PintaProject.Pinta.desktop
+  '';
+
+  postInstall = ''
+    # In postInstall to run before gappsWrapperArgsHook.
+    export GDK_PIXBUF_MODULE_FILE="${
+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+        extraLoaders = [
+          webp-pixbuf-loader
+        ];
+      }
+    }"
   '';
 
   postFixup = ''

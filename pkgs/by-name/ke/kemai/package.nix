@@ -49,6 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
 
+  # QJsonValue::Undefined (0x80) is outside magic_enum's default [-128, 127] range,
+  # which is a hard error since magic-enum 0.10.0
+  env.NIX_CFLAGS_COMPILE = "-DMAGIC_ENUM_RANGE_MAX=128";
+
   cmakeFlags = [
     (lib.cmakeBool "KEMAI_ENABLE_UPDATE_CHECK" false)
     (lib.cmakeBool "KEMAI_BUILD_LOCAL_DEPENDENCIES" false)

@@ -9,14 +9,17 @@
   protobuf,
   installShellFiles,
   makeBinaryWrapper,
+  rust-bindgen,
   versionCheckHook,
   librusty_v8 ? callPackage ./rusty-v8 { },
+  aws-lc,
   libffi,
   sqlite,
   pkg-config,
   zstd,
   lcms2,
   lld,
+  vulkan-loader,
   writableTmpDirAsHomeHook,
 
   # Test deps
@@ -36,7 +39,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "deno";
-  version = "2.9.6";
+  version = "2.9.8";
 
   __structuredAttrs = true;
 
@@ -51,10 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "deno";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true; # required for tests
-    hash = "sha256-4X7IfQk9NJizhZKqH2EuDnSfk8axkKFyiZEv1FOfWTM=";
+    hash = "sha256-piJetMgFpg8xzEveqRQEq4kJINaLRDOrHp7Nd0z8wok=";
   };
 
-  cargoHash = "sha256-EKRC+wqIos9O0GHaxjmb/ghyzV6oCi1qwhO2tjszWR4=";
+  cargoHash = "sha256-LNYXzS0oespQMeT/1fGcOvaDy5ErVeY7jUPL19OgeZ4=";
 
   patches = [
     ./patches/0002-tests-replace-hardcoded-paths.patch
@@ -70,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libffi
     sqlite
     zstd
+    aws-lc
   ];
 
   nativeBuildInputs = [
@@ -85,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     makeBinaryWrapper
   ]
+  # Failure invoking external bindgen! External bindgen command failed.
+  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [ rust-bindgen ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
 
   configureFlags = lib.optionals stdenv.cc.isClang [
@@ -142,6 +148,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
           "x64"
         else if stdenv.hostPlatform.isRiscV64 then
           "riscv64"
+        else if stdenv.hostPlatform.isLoongArch64 then
+          "loongarch64"
         else
           throw "Unsupported architecture";
     in
@@ -176,10 +184,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=node_unit_tests::tls_test"
     "--skip=npm::lock_file_lock_write"
     "--skip=happy_eyeballs::tests::test_parallel_second_wins"
-
-    # GPU access
-    "--skip=js_unit_tests::webgpu_test"
-    "--skip=js_unit_tests::jupyter_test"
 
     # Use of /usr/bin
     "--skip=specs::permission::proc_self_fd"
@@ -267,6 +271,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/deno completions zsh)
   '';
 
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} $out/bin/deno
+  '';
+
   doInstallCheck = canExecute;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
@@ -315,6 +323,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "x86_64-linux"
       "aarch64-linux"
       "riscv64-linux"
+      "loongarch64-linux"
       "aarch64-darwin"
     ];
   };

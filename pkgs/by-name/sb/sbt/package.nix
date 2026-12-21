@@ -25,11 +25,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sbt";
-  version = "2.0.8";
+  version = "2.1.2";
 
   src = fetchurl {
     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
-    hash = "sha256-QMKjF4bTaihvDZ6L/fURgeVAjE+Z6rhVVuK81eEuq0Q=";
+    hash = "sha256-5uZH0EyDCFBwgJk7D0G+1+ailko/w0gv7rUlFJMKjGQ=";
   };
 
   # This is baked into conf/sbtopts below, so it is the JDK every sbt

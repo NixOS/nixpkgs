@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyswitchbot";
-  version = "2.7.0";
+  version = "3.8.4";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "Danielhiversen";
+    owner = "sblibs";
     repo = "pySwitchbot";
     tag = finalAttrs.version;
-    hash = "sha256-Hg2xZqLdAJqd907JnY8THLjYN+3zHrW6+8IpsPtQuDA=";
+    hash = "sha256-llBshVYlIjp6zB1nxHyLOxyMjEOlThlVmo5tUpWg1HY=";
   };
 
   build-system = [ poetry-core ];
@@ -45,8 +45,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Python library to control Switchbot IoT devices";
-    homepage = "https://github.com/Danielhiversen/pySwitchbot";
-    changelog = "https://github.com/Danielhiversen/pySwitchbot/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/sblibs/pySwitchbot";
+    changelog = "https://github.com/sblibs/pySwitchbot/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
     platforms = lib.platforms.linux;

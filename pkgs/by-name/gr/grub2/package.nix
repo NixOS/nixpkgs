@@ -168,6 +168,12 @@ stdenv.mkDerivation rec {
         url = grubPatch "9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
         hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
       })
+
+      (fetchpatch {
+        name = "CVE-2026-92728.patch";
+        url = grubPatch "9ed762f4d7d9b184dca478f7a16fc0c0eed501d0";
+        hash = "sha256-Afoc5ZILLnpvzWGR0SnprhP/ShfKL2hC25mWrcShaWc=";
+      })
     ];
 
   postPatch = ''
@@ -222,6 +228,9 @@ stdenv.mkDerivation rec {
   ++ lib.optional zfsSupport zfs;
 
   strictDeps = true;
+
+  # glibc 2.43 C23 const-preserving strchr/strstr macros
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
 
   hardeningDisable = [ "all" ];
 
@@ -325,12 +334,15 @@ stdenv.mkDerivation rec {
     sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
   '';
 
-  passthru.tests = {
-    nixos-grub = nixosTests.grub;
-    nixos-install-simple = nixosTests.installer.simple;
-    nixos-install-grub-uefi = nixosTests.installer.simpleUefiGrub;
-    nixos-install-grub-uefi-spec = nixosTests.installer.simpleUefiGrubSpecialisation;
-  };
+  passthru.tests =
+    lib.attrsets.mapAttrs' (
+      attrName: lib.attrsets.nameValuePair "nixos-grub-${attrName}"
+    ) nixosTests.grub
+    // {
+      nixos-install-simple = nixosTests.installer.simple;
+      nixos-install-grub-uefi = nixosTests.installer.simpleUefiGrub;
+      nixos-install-grub-uefi-spec = nixosTests.installer.simpleUefiGrubSpecialisation;
+    };
 
   meta = {
     description = "GNU GRUB, the Grand Unified Boot Loader";

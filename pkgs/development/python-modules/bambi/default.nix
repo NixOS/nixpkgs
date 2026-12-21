@@ -22,21 +22,21 @@
   # tests
   blackjax,
   numpyro,
+  pytest-mock,
   pytestCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "bambi";
-  version = "0.20.0";
+  version = "0.22.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bambinos";
     repo = "bambi";
     tag = finalAttrs.version;
-    hash = "sha256-eTqqcVP+ucQ2Sv9mTyMOUdmYYX0pkrsH76DGQKPGO0k=";
+    hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
   };
 
   build-system = [
@@ -70,6 +70,7 @@ buildPythonPackage (finalAttrs: {
     # bayeux-ml
     blackjax
     numpyro
+    pytest-mock
     pytestCheckHook
     writableTmpDirAsHomeHook
   ];
@@ -131,7 +132,7 @@ buildPythonPackage (finalAttrs: {
     "test_with_groups"
     "test_with_user_values"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Python crash (in matplotlib)
     # Fatal Python error: Aborted
     "test_categorical_response"

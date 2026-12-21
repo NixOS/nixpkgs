@@ -5,13 +5,13 @@
 }:
 mkYaziPlugin {
   pname = "mediainfo.yazi";
-  version = "0-unstable-2026-08-31";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "boydaihungst";
     repo = "mediainfo.yazi";
-    rev = "d2dd310bfbc3a819acf1c9c9c32f402ab6774d3a";
-    hash = "sha256-nmhn2lcs5F+MRlmqBPbsU74NNiO0Y0Js4YEjRfD9IPE=";
+    rev = "f6e4760845627a8d1b5d3d7d4d6e33bba61ace1c";
+    hash = "sha256-npEHc35UEfySDwjC4ISiJ2OCxqbjhtTlunON9cz/ab8=";
   };
 
   meta = {

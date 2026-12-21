@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoconf,
+  bashNonInteractive,
   bison,
   bzip2,
   flex,
@@ -27,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-SfODx7K3UrDHMoKCbMFpxo4t9j9vG1oWF0RFS3dSUm4=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     bison
@@ -47,7 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     readline
     zlib
-  ];
+  ]
+  # Shebang of iverilog-vpi
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   preConfigure = "sh autoconf.sh";
 

@@ -345,11 +345,11 @@ in
     services.phpfpm.pools.monica = {
       inherit user group;
       phpPackage = cfg.phpPackage;
-      phpOptions = ''
-        log_errors = on
-        post_max_size = ${cfg.maxUploadSize}
-        upload_max_filesize = ${cfg.maxUploadSize}
-      '';
+      phpOptions = {
+        log_errors = "on";
+        post_max_size = cfg.maxUploadSize;
+        upload_max_filesize = cfg.maxUploadSize;
+      };
       settings = {
         "listen.mode" = "0660";
         "listen.owner" = user;
@@ -394,7 +394,7 @@ in
         Type = "oneshot";
         RemainAfterExit = true;
         User = user;
-        UMask = 77;
+        UMask = "0077";
         WorkingDirectory = "${monica}";
         RuntimeDirectory = "monica/cache";
         RuntimeDirectoryMode = 700;

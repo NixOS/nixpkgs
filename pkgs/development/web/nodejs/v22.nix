@@ -4,15 +4,11 @@
   buildPackages,
   callPackage,
   fetchpatch2,
-  openssl,
-  python3,
-}:
+  ...
+}@args:
 
 let
-  buildNodejs = callPackage ./nodejs.nix {
-    inherit openssl;
-    python = python3;
-  };
+  buildNodejs = callPackage ./nodejs.nix args;
 
   gypPatches =
     if stdenv.buildPlatform.isDarwin then
@@ -23,8 +19,8 @@ let
       [ ];
 in
 buildNodejs {
-  version = "22.23.2";
-  sha256 = "bbe768df8d5815d7fa76124052985332452e0a4742d39f32027550d1aab8f6fb";
+  version = "22.24.0";
+  sha256 = "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102";
   patches =
     (
       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
@@ -68,6 +64,21 @@ buildNodejs {
         url = "https://github.com/nodejs/node/commit/064e2eee1ec7b17c4bc6e36befc2935eee80d0f7.patch?full_index=1";
         hash = "sha256-RcmWiTpWYwA952nNmhaiq4zw/iuVAXFnuTeuB6ltR1U=";
         includes = [ "test/fixtures/wpt/url/resources/urltestdata.json" ];
+      })
+
+      # Fix flaky test
+      (fetchpatch2 {
+        url = "https://github.com/nodejs/node/commit/441027af47d840c46f6ad649569a1ffec1e0f94d.patch?full_index=1";
+        hash = "sha256-hVGyHfeyTV8yerfqxmM5dEsNg4tx2Lqv8QJcDWFHX+Y=";
+        includes = [ "test/sequential/test-performance-eventloopdelay.js" ];
+      })
+      (fetchpatch2 {
+        url = "https://github.com/nodejs/node/commit/87e8e8bbdec5f668f1499f92327caafd20e82187.patch?full_index=1";
+        hash = "sha256-HQJVWicAHWS9AlPqHNg95V6BsCIIbUpOEpYGAqRuKRU=";
+      })
+      (fetchpatch2 {
+        url = "https://github.com/nodejs/node/commit/d6be71567e7688531361f49d64f5cd85ec18585b.patch?full_index=1";
+        hash = "sha256-l+t9vJRVIzk6q7UYvWYUN//dkqhlyLPTIsYopMsHfaY=";
       })
     ]
     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [

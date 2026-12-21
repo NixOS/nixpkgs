@@ -15,7 +15,7 @@
   rapidjson,
   libxscrnsaver,
   libsForQt5,
-  libgnome-keyring,
+  libsecret,
 }:
 
 stdenv.mkDerivation rec {
@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
     libsForQt5.qtmultimedia
     libsForQt5.qtx11extras
     libsForQt5.qtbase
-    libgnome-keyring
+    libsecret
     bzip2
     libxscrnsaver
     libxml2

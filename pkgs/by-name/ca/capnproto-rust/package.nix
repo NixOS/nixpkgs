@@ -8,15 +8,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "capnproto-rust";
-  version = "0.27.0";
+  version = "0.28.3";
 
   src = fetchCrate {
     crateName = "capnpc";
     inherit (finalAttrs) version;
-    hash = "sha256-lFMezKqz29LvujoC18OPOYKzvPVZHYXmFLVFyveQ5P0=";
+    hash = "sha256-vFpG/jWaXIBkmTa3UMVdcgoqB+FcwGi7CBpMJaQyDdo=";
   };
 
-  cargoHash = "sha256-BuuH+7JB8shgDltpUlSNZUwvScErmezrYMLRyHF9swY=";
+  cargoHash = "sha256-ZqaafRYXz0hAS5xEaRTRWTFfdlfkhRQcCMINBBLh+Ks=";
 
   postInstall = ''
     mkdir -p $out/include/capnp

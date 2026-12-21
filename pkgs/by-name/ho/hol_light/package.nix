@@ -7,6 +7,8 @@
   ocamlPackages,
   ledit,
   bash,
+  nix-update-script,
+  versionCheckHook,
 }:
 
 let
@@ -22,33 +24,31 @@ let
 in
 
 let
-  ocamlPath = lib.makeSearchPath "/lib/ocaml/${ocaml.version}/site-lib" [
+  ocamlPath = lib.makeSearchPathOutput "dev" "/lib/ocaml/${ocaml.version}/site-lib" [
     camlp5
     camlp-streams
     fmt
     pcre2
     zarith
   ];
-  stublibsPath = lib.makeSearchPath "/lib/ocaml/${ocaml.version}/site-lib/stublibs" [
+  stublibsPath = lib.makeSearchPathOutput "dev" "/lib/ocaml/${ocaml.version}/site-lib/stublibs" [
     zarith
     pcre2
   ];
 in
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "hol_light";
-  version = "0-unstable-2026-05-19";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "jrh13";
     repo = "hol-light";
-    rev = "9b510bc76da4cecf6e509be44d327c9236ec273f";
-    hash = "sha256-QaTDrGHpHvEde2AK/SD7eM+bAC9vN5o+dQqW1oau1Yo=";
+    tag = "Release-${finalAttrs.version}";
+    hash = "sha256-tDkWP0sD9akbIyiRKWfXMx/V+XX/4OYlQA2QahRkI5I=";
   };
 
   patches = [
-    # Accept camlp5 8.05 in the pa_j chooser; submitted upstream.
-    ./0001-pa_j-accept-camlp5-8.05-for-OCaml-5.4.patch
     # Link findlib into ocaml-hol so `#use "topfind"` works in the sandbox.
     ./0002-link-findlib-into-ocaml-hol.patch
   ];
@@ -101,6 +101,9 @@ stdenv.mkDerivation {
     sed "s^__DIR__^$out/lib/hol_light^g; s^__USE_MODULE__^1^g" hol_4.14.sh \
       > "$out/lib/hol_light/hol.sh"
     chmod +x "$out/lib/hol_light/hol.sh"
+    # Fill in the version printed by `hol_light -version`.
+    sed -i "s^__VERSION__^${finalAttrs.version}^g; s^__COMMIT__^tag ${finalAttrs.src.tag}^g" \
+      "$out/lib/hol_light/hol.sh"
     # Add the findlib site-lib so the toplevel can `#use "topfind"`.
     substituteInPlace "$out/lib/hol_light/hol.sh" \
       --replace-fail '-init ''${HOL_ML_PATH} -I ''${HOLLIGHT_DIR}' \
@@ -120,6 +123,14 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-version";
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=Release-([\\d.]+)" ];
+  };
+
   meta = {
     description = "Interactive theorem prover based on Higher-Order Logic";
     homepage = "http://www.cl.cam.ac.uk/~jrh13/hol-light/";
@@ -132,4 +143,4 @@ stdenv.mkDerivation {
       mkannwischer
     ];
   };
-}
+})

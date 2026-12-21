@@ -2,9 +2,10 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  writableTmpDirAsHomeHook,
 }:
 let
-  version = "1.2.20";
+  version = "2.1.1";
 in
 python3Packages.buildPythonApplication {
   pname = "mktxp";
@@ -15,7 +16,7 @@ python3Packages.buildPythonApplication {
     owner = "akpw";
     repo = "mktxp";
     tag = "v${version}";
-    hash = "sha256-xYVIaO60ih3P/oV11QljSCF5iRYf2fK3EjEhhdPFIzo=";
+    hash = "sha256-hPmDT7+ywaayib2+/Ymfz44XDY3FcQ/6C3gQ8W8POzA=";
   };
 
   build-system = with python3Packages; [ setuptools ];
@@ -35,12 +36,8 @@ python3Packages.buildPythonApplication {
   nativeCheckInputs = with python3Packages; [
     pytestCheckHook
     pytest-mock
+    writableTmpDirAsHomeHook
   ];
-
-  # tests create the mktxp config under $HOME
-  preCheck = ''
-    export HOME=$(mktemp -d)
-  '';
 
   pythonImportsCheck = [ "mktxp" ];
 

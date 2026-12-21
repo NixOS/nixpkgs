@@ -22,15 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "spsdk-mcu-link";
-  version = "0.6.14";
+  version = "0.6.19";
   pyproject = true;
-  __structuredAttrs = true;
 
   # Latest tag missing on GitHub
   src = fetchPypi {
     pname = "spsdk_mcu_link";
     inherit (finalAttrs) version;
-    hash = "sha256-9zcBx/apHX1RG0HbVvl/KzfCi4FRC56U2iSt6l1Urh8=";
+    hash = "sha256-LlOIBURb8ALB6HBBr/smG8yUgEwBgvN/all7ESU/QCg=";
   };
 
   build-system = [

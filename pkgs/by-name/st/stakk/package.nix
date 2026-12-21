@@ -1,28 +1,43 @@
 {
+  stdenv,
   lib,
   rustPlatform,
   fetchFromGitHub,
+  cacert,
+  installShellFiles,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stakk";
-  version = "2.5.0";
+  version = "3.0.12";
 
   src = fetchFromGitHub {
     owner = "glennib";
     repo = "stakk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4P1ZAwmpt9OJPz9h5DYEFWtWlLyxMXQI53T+1lP82X4=";
+    hash = "sha256-Msd26CH0HH1UD1OYGmEGRd3eYcAaLIybaUz9VYZQ8Mw=";
   };
 
-  cargoHash = "sha256-ycQc9I2sYmchBK8hQAJCkB/GFSNUBp+/qX9Kt5tPPLY=";
+  cargoHash = "sha256-5WUrzkE2EaFGHgSwxU0v0F2uCiV3zY4HY21LPedUKEQ=";
 
   useNextest = true;
+  # The forgejo transport tests build a reqwest client, which needs a CA bundle.
+  nativeCheckInputs = [ cacert ];
 
   doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
+  nativeInstallCheckInputs = [
+    installShellFiles
+    versionCheckHook
+  ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd stakk \
+      --bash <($out/bin/stakk completions bash) \
+      --fish <($out/bin/stakk completions fish) \
+      --zsh <($out/bin/stakk completions zsh) \
+  '';
 
   passthru.updateScript = nix-update-script { };
   __structuredAttrs = true;

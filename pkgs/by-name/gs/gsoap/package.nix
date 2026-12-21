@@ -18,11 +18,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gsoap";
-  version = "2.8.144";
+  version = "2.8.148";
 
   src = fetchurl {
     url = "mirror://sourceforge/gsoap2/gsoap_${finalAttrs.version}.zip";
-    hash = "sha256-uYGBj7vUv59vT+rAMTaAD24Wp9C3UVkk/3omYcom5YE=";
+    hash = "sha256-w+H/Q9+R8tORVwb6bXVgEwENhUp1HcgPf5FxnuHkdSY=";
   };
 
   buildInputs = [

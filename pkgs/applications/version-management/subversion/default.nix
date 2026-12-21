@@ -29,6 +29,7 @@
   sasl ? null,
   serf ? null,
   nixosTests,
+  testers,
 }:
 
 assert bdbSupport -> aprutil.bdbSupport;
@@ -142,9 +143,9 @@ let
         "--with-jdk=${jdk}"
       ];
 
-      preBuild = ''
-        makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
-      '';
+      makeFlags = [
+        "APACHE_LIBEXECDIR=${placeholder "out"}/modules"
+      ];
 
       postInstall =
         lib.optionalString pythonBindings ''
@@ -178,7 +179,12 @@ let
       nativeCheckInputs = [ python3 ];
       doCheck = false; # fails 10 out of ~2300 tests
 
-      passthru.tests = { inherit (nixosTests) svnserve; };
+      passthru.tests = {
+        inherit (nixosTests) svnserve;
+        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+      };
+
+      __structuredAttrs = true;
 
       meta = {
         description = "Version control system intended to be a compelling replacement for CVS in the open source community";
@@ -187,6 +193,23 @@ let
         mainProgram = "svn";
         maintainers = [ ];
         platforms = lib.platforms.linux ++ lib.platforms.darwin;
+        pkgConfigModules = [
+          "libsvn_delta"
+          "libsvn_ra_serf"
+          "libsvn_fs_fs"
+          "libsvn_ra"
+          "libsvn_fs_util"
+          "libsvn_fs"
+          "libsvn_subr"
+          "libsvn_fs_base"
+          "libsvn_diff"
+          "libsvn_client"
+          "libsvn_ra_svn"
+          "libsvn_fs_x"
+          "libsvn_wc"
+          "libsvn_repos"
+          "libsvn_ra_local"
+        ];
       };
     });
 

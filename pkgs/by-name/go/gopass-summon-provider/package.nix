@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gopass-summon-provider";
-  version = "1.17.0";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "gopasspw";
     repo = "gopass-summon-provider";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QBulvVbpJCtQ3ay655ic0J9sPR2JfwFlVPzLXEYX79Q=";
+    hash = "sha256-GDdBYcUhQ/vsAff8VNdC1xkmgCa+irVEkgu7zF0ZJm4=";
   };
 
-  vendorHash = "sha256-QShKZLYF3/uMFb7O2MGfLB2cFVQwlVLF/Bi2f0UuCDA=";
+  vendorHash = "sha256-KMMIW12jKFgEN+oDZ2sDblY+oOTsrLJsu2JhQE7m60Y=";
 
   subPackages = [ "." ];
 

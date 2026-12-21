@@ -4,9 +4,7 @@
   linuxHeaders,
   buildPackages,
   libopcodes,
-  libopcodes_2_38,
   libbfd,
-  libbfd_2_38,
   elfutils,
   openssl,
   readline,
@@ -27,6 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
     # fix unknown type name '__vector128' on powerpc64*
     # https://www.spinics.net/lists/bpf/msg28613.html
     ./include-asm-types-for-powerpc64.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+    # Fix unknown type name `__u128` on aarch64, analogous to
+    # https://github.com/libbpf/libbpf/commit/f90a9c487d7542d91fa584b83b6a624a4fbeb341
+    ./add-128-bit-integer-types-for-aarch64.patch
   ];
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
@@ -35,25 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     flex
   ];
-  buildInputs =
-    (
-      if (lib.versionAtLeast finalAttrs.version "5.20") then
-        [
-          libopcodes
-          libbfd
-        ]
-      else
-        [
-          libopcodes_2_38
-          libbfd_2_38
-        ]
-    )
-    ++ [
-      elfutils
-      zlib
-      openssl
-      readline
-    ];
+  buildInputs = [
+    libopcodes
+    libbfd
+    elfutils
+    zlib
+    openssl
+    readline
+  ];
 
   preConfigure = ''
     patchShebangs scripts/bpf_doc.py

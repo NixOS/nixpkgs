@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   libxmu,
 }:
@@ -18,12 +19,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0q0hmvcjlv8arhh1pzhja2wglyj6n7z209jnpnzd281kqqv4czcs";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
-  buildInputs = [ libxmu ];
+  buildInputs = [
+    libxmu
+  ]
+  # Shebangs of xclip-copyfile, xclip-cutfile and xclip-pastefile
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   # Make AC_CHECK_LIB(Xmu, XmuClientWindow) work.
   preConfigure = lib.optionalString stdenv.hostPlatform.isStatic ''

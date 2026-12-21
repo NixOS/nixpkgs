@@ -1,372 +1,372 @@
 {
   "attica": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/attica-6.29.0.tar.xz",
-    "hash": "sha256-uYD8dMNlfvuEAyLvNZVsDK7AfZ76V2zVLYZIiTfcyBU="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/attica-6.33.0.tar.xz",
+    "hash": "sha256-OfJR/4bkmG7ZOeGpT+2N1e0CYlBwO7QoEiA+JgoSDlc="
   },
   "baloo": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/baloo-6.29.0.tar.xz",
-    "hash": "sha256-vg+F3CLtim/+BrKyYLc52hW77tlQZKT2Y2MnAeMXDtA="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/baloo-6.33.0.tar.xz",
+    "hash": "sha256-TXjWM21zYFaIrw7IkyVYfRTVVr73/Il/Kv9I0YaaIE4="
   },
   "bluez-qt": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/bluez-qt-6.29.0.tar.xz",
-    "hash": "sha256-FeKuhdDj4gXNF8PF8HnSJjq8SjQfvyI7JWFRD2k4Kis="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/bluez-qt-6.33.0.tar.xz",
+    "hash": "sha256-v+FJer1PNHkkuggEw1YNhLM5fB+84CXX8R4S8/LCylU="
   },
   "breeze-icons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/breeze-icons-6.29.0.tar.xz",
-    "hash": "sha256-KUijE//jWJW4Rt3lqTMCofzVh62N+4YLh1dikglYb+Q="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/breeze-icons-6.33.0.tar.xz",
+    "hash": "sha256-4ebVfB1sBVLG//Ycr/Aq+FfqRtZcN+nDcLaObG2+FeM="
   },
   "extra-cmake-modules": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/extra-cmake-modules-6.29.0.tar.xz",
-    "hash": "sha256-qvJULt1cWvnqVqRkaIktOKeXivZfDzUYN5+ozmbK0rg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/extra-cmake-modules-6.33.0.tar.xz",
+    "hash": "sha256-+scV2+2IqfqoygxD18L8g9dIcHpQOBeMRy7Uac72/RI="
   },
   "frameworkintegration": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/frameworkintegration-6.29.0.tar.xz",
-    "hash": "sha256-vgEiXv6QY+TEoj2uR+uv7UN/HNBtc6st5337meNXhbg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/frameworkintegration-6.33.0.tar.xz",
+    "hash": "sha256-aK63kCBbrYBMW/c+Xt129rjb7KNoiVDdbc5VNdQ9s2c="
   },
   "kapidox": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kapidox-6.29.0.tar.xz",
-    "hash": "sha256-g40x+jJ7ak6lAlNrYPKypC8I71ODJIwMMtSBvAGkRyU="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kapidox-6.33.0.tar.xz",
+    "hash": "sha256-opx+6wBwEFjR4pdFBhq6Tz2uY/YzTdOifRUi4JkbBF0="
   },
   "karchive": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/karchive-6.29.0.tar.xz",
-    "hash": "sha256-PWbNnXH7vrw86mh1cREAJmazZomLAReLb6cgNxVXQoc="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/karchive-6.33.0.tar.xz",
+    "hash": "sha256-DQhPIPOXfzy5SqLM60kgQXj+Zb0nOsAznnhLZs7F71k="
   },
   "kauth": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kauth-6.29.0.tar.xz",
-    "hash": "sha256-QKfsFWqhhCIW4Td7Mn7+FzpzfA5kNLHdpm0rCYoweCQ="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kauth-6.33.0.tar.xz",
+    "hash": "sha256-ve8uP3lCn9kAOwbBhsd4wbaGo+kyCFVsmqMI9e03GoE="
   },
   "kbookmarks": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kbookmarks-6.29.0.tar.xz",
-    "hash": "sha256-np7GkRDCQnomLJr7D8Rqi+pzh6g4bXtRuAqYBbgyeqQ="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kbookmarks-6.33.0.tar.xz",
+    "hash": "sha256-oRcelwHKdtPbrslCOmArR5Un+YATkbRf2yhFqHlP+jI="
   },
   "kcalendarcore": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcalendarcore-6.29.0.tar.xz",
-    "hash": "sha256-DFgB+cUNT+pKGDh2qIcGiktz2fVUVFPbzRzRfsRuIwA="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcalendarcore-6.33.0.tar.xz",
+    "hash": "sha256-j8duZF19bD1niXK1gFHd9fpWrLQEAuR+B2B0TgdA3UA="
   },
   "kcmutils": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcmutils-6.29.0.tar.xz",
-    "hash": "sha256-dilD6o7/jCeluJvEg67wr1lVtxYnCwgg4K3a4sODkqY="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcmutils-6.33.0.tar.xz",
+    "hash": "sha256-SXctUuNjGNneimXqs/VdoT1J8jcc1Sfvcni72KSTujg="
   },
   "kcodecs": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcodecs-6.29.0.tar.xz",
-    "hash": "sha256-BID8Uxk0aw4kxuNjq86IOoiXNae3GtVtderi965VPZk="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcodecs-6.33.0.tar.xz",
+    "hash": "sha256-dvCt37WHSYaTesVtztcy4ism0OhSF/pTx9F2mZuh2KU="
   },
   "kcolorscheme": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcolorscheme-6.29.0.tar.xz",
-    "hash": "sha256-qGjZxi1AJHS6Bjc19nSWeCaqkF8LmloXaZlYjN5X1mI="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcolorscheme-6.33.0.tar.xz",
+    "hash": "sha256-IR8Uu6GhYKzgR9vvWVYfwjBQe4Q9qqhAPSAjyePInyc="
   },
   "kcompletion": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcompletion-6.29.0.tar.xz",
-    "hash": "sha256-sDlgj3n0RabMw4POV70kBpnjNGE4FDdABsigHca8ElA="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcompletion-6.33.0.tar.xz",
+    "hash": "sha256-hS5bX0Lz49QULlm66Xk0maZNT0sAYLS0hlSs6SSYS64="
   },
   "kconfig": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kconfig-6.29.0.tar.xz",
-    "hash": "sha256-oOkChldj/UzRyGlzwxYGnyEEkpI9e4Bl1QUsU5rka5E="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kconfig-6.33.0.tar.xz",
+    "hash": "sha256-2Z0dRbm/IcUBlu7moNV8FgGZQQVcdKUR1r9bY7ZRLPQ="
   },
   "kconfigwidgets": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kconfigwidgets-6.29.0.tar.xz",
-    "hash": "sha256-RJ17TfBCCWabitAMdPv34NFMsQP7+hKmQplQV8xWs10="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kconfigwidgets-6.33.0.tar.xz",
+    "hash": "sha256-0kbcus4AciOhBxTbbyGkHAjqbFyxJUzEtDTCBJWJO+o="
   },
   "kcontacts": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcontacts-6.29.0.tar.xz",
-    "hash": "sha256-CPi/6DxdRRa1x2h3rFGrqOcAEkLNVtHiqYe8hBCvU/0="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcontacts-6.33.0.tar.xz",
+    "hash": "sha256-6RUOZbEZVioS28k68lmLyv/wpv49SxCpcqkSazRElL0="
   },
   "kcoreaddons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcoreaddons-6.29.0.tar.xz",
-    "hash": "sha256-dx9/7nVKNW+ihNCte4sVm4kMu/rAguSc5EG0PUlDAn4="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcoreaddons-6.33.0.tar.xz",
+    "hash": "sha256-kRFYBUzBWEL97wD2d3yN4zZf0ucwtMdHAkIDLF+mTgI="
   },
   "kcrash": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kcrash-6.29.0.tar.xz",
-    "hash": "sha256-3ss2MmH+X235hPoM+kIkOsqe6jUgRbGP/huGoL1bFzY="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kcrash-6.33.0.tar.xz",
+    "hash": "sha256-TOXhRhhfAQRMwxs7Bq17HD4IngbwbN0t4u55Jkx2lVk="
   },
   "kdav": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdav-6.29.0.tar.xz",
-    "hash": "sha256-Ck1cIbrOSVAEVxtiahSuhkNioGnK6hU9ihSakRUkzQg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdav-6.33.0.tar.xz",
+    "hash": "sha256-uDGXFbLim3wbF//wNCmjnEPKE8SbxkY7DlTCuaTI5u0="
   },
   "kdbusaddons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdbusaddons-6.29.0.tar.xz",
-    "hash": "sha256-o9LeZpv61d4/hsyMZEigL3Vn5K0EqmCZzPqi318H6Pg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdbusaddons-6.33.0.tar.xz",
+    "hash": "sha256-Zna/7FbnSwE23ROhyfL8FL/fIiksPPAqtZZ45OcaFmA="
   },
   "kdeclarative": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdeclarative-6.29.0.tar.xz",
-    "hash": "sha256-IFHnqcNXEGYXrgxmbSxDMcWfOwe1SlWhBj569wXYIQA="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdeclarative-6.33.0.tar.xz",
+    "hash": "sha256-xWNZUlWtJiXWD2hscrc8i5yR7/b/ZsC3j3/KTf2xA7g="
   },
   "kded": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kded-6.29.0.tar.xz",
-    "hash": "sha256-yw0evB6WzZDb1nM+h14fZubZn62cQMvTxBxcOz4RuII="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kded-6.33.0.tar.xz",
+    "hash": "sha256-dqRY6LVUcH4LMnxldX2r9Bg2AoR6uJXfIOUwkiop/Bw="
   },
   "kdesu": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdesu-6.29.0.tar.xz",
-    "hash": "sha256-nBKCSPYlntj2voq5/WcKsQ76mra1AEKbmPffJdFpwxI="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdesu-6.33.0.tar.xz",
+    "hash": "sha256-sf5HTYKVSVxxdMYmj/DLsfWSNPG+MWt/g6CmeOm9j2w="
   },
   "kdnssd": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdnssd-6.29.0.tar.xz",
-    "hash": "sha256-xIsMega7zCfhgdnW966vwsi81NgoSXoeTd6yUvb9lnQ="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdnssd-6.33.0.tar.xz",
+    "hash": "sha256-Lcml4GsMyAZL6AVAV29kRg7OhrnnKp3u0iY4faJFsyI="
   },
   "kdoctools": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kdoctools-6.29.0.tar.xz",
-    "hash": "sha256-Hhy4u/U+TwSCqRbh254gLIqOj08iZNvPmOg3h274P64="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kdoctools-6.33.0.tar.xz",
+    "hash": "sha256-7zayoKsPFY+DEdRfidzMC2jbaSlYVwRHEcxsPJ6/LXM="
   },
   "kfilemetadata": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kfilemetadata-6.29.0.tar.xz",
-    "hash": "sha256-yKS7uz5odsqpNXoVGvvWbgYzb3pKJ7VKlEl89Mr6lqw="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kfilemetadata-6.33.0.tar.xz",
+    "hash": "sha256-OcQIfT+BvihkqlkqikMwnh0MxcV5XQ1EkquJuaNVJrM="
   },
   "kglobalaccel": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kglobalaccel-6.29.0.tar.xz",
-    "hash": "sha256-cfSwjfqZOhz6zO4ARAEjS6IXVNSJVXM/yb4TzMlAtEQ="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kglobalaccel-6.33.0.tar.xz",
+    "hash": "sha256-2tcw52RpSF5BN85Xyk9rmGj9LfoL6EF5K12FSVkw0oM="
   },
   "kguiaddons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kguiaddons-6.29.0.tar.xz",
-    "hash": "sha256-bQxKTdx9SDOuU3sb8UaJa+unYTXsS4vPKpUl4z45s6Q="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kguiaddons-6.33.0.tar.xz",
+    "hash": "sha256-dBugOmO4rp9IrsXjKhvVz096KbBA9118hj2xrKVxJNk="
   },
   "kholidays": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kholidays-6.29.0.tar.xz",
-    "hash": "sha256-vLIEwMygY7Bx5LyYbvQYsDtX4oz8f+pF42jRy4tWs/I="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kholidays-6.33.0.tar.xz",
+    "hash": "sha256-UAHb4lET1AkAHCk9gH9Qwnu25ph2nRADdRfqiK8svHk="
   },
   "ki18n": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/ki18n-6.29.0.tar.xz",
-    "hash": "sha256-kDfzyqZ3aIafAO4lfbs1uB/r5q1gDtC9P/3yk8NiUro="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/ki18n-6.33.0.tar.xz",
+    "hash": "sha256-/Pl7B31AegvcEVhBL0oD+R+0uCPj/kCPbZgU9Vl+D9M="
   },
   "kiconthemes": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kiconthemes-6.29.0.tar.xz",
-    "hash": "sha256-Iz3kzS/vW3tM4eMXGWQH0lMAt2dhSpPhYLRaw0cQIj0="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kiconthemes-6.33.0.tar.xz",
+    "hash": "sha256-AqCOYCuRBwMK+TQ6fp1V6XfZd+EJUs3o7Gdn/0QSZIQ="
   },
   "kidletime": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kidletime-6.29.0.tar.xz",
-    "hash": "sha256-SEACsdpxnHLmtoWUIs8NQ1H7thZlqrBMPCRR7cMglGs="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kidletime-6.33.0.tar.xz",
+    "hash": "sha256-E+wAdS3TwEv04+33KntWRFE9bD+q26V4IO25kZyVllk="
   },
   "kimageformats": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kimageformats-6.29.0.tar.xz",
-    "hash": "sha256-hwFEYamoro8RCGSpzNMAIID+OVtf8WSxHwxu0B8cQms="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kimageformats-6.33.0.tar.xz",
+    "hash": "sha256-5tJemL9ji3CWcdFmja8Re2IX6mUxR/hjlU7e8fk6HwM="
   },
   "kio": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kio-6.29.0.tar.xz",
-    "hash": "sha256-nwYxPNfWzd6NtDBnEm1lD8XMkEtvC4kVknSgPkgFqRo="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kio-6.33.0.tar.xz",
+    "hash": "sha256-K0RgoG1mfYGOL5VzhtPDzKiWwh02ctOd3aosaWe4ktc="
   },
   "kirigami": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kirigami-6.29.0.tar.xz",
-    "hash": "sha256-7FlDtNfv3BjFBuoNtUOs3NUxNFJhXGbXKh1f+NQoKWo="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kirigami-6.33.0.tar.xz",
+    "hash": "sha256-LJL8rGulNhJXkgqoWxOV2sNLiZMv/6PkcaVGlo1DLgE="
   },
   "kitemmodels": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kitemmodels-6.29.0.tar.xz",
-    "hash": "sha256-UXBA+63NggbQT2PBkOvCwjAMF8hovstLjwtU6saTA7k="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kitemmodels-6.33.0.tar.xz",
+    "hash": "sha256-dvJ3jWSFNrvmT8eRETCVE4oqWlXQaQYRG8nWXQ+LYGE="
   },
   "kitemviews": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kitemviews-6.29.0.tar.xz",
-    "hash": "sha256-nmNVzxJkdW07OCVBgeRuMQPlMfDxYTrhwVjU+eVBV24="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kitemviews-6.33.0.tar.xz",
+    "hash": "sha256-kqy+fOHiZL/JBhrU2/gXNjkto8V/92NdK8r9Ihy+gxQ="
   },
   "kjobwidgets": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kjobwidgets-6.29.0.tar.xz",
-    "hash": "sha256-BizbLtgO4f26Xd3T4mf5AllGDR6Rhx00DagMRK5Fhgk="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kjobwidgets-6.33.0.tar.xz",
+    "hash": "sha256-tT0bEOZzH39ZBELBIkfP/qAB0fG2lBylTQdrGE5+tJw="
   },
   "kmime": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kmime-6.29.0.tar.xz",
-    "hash": "sha256-hug4/xDItYZ4Jr8q/4ArrPjJDc+rZ8rXnZzysNvCFfw="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kmime-6.33.0.tar.xz",
+    "hash": "sha256-JwluJp/MYb70FA/yFMlNc3s+urhYquaqvWs3uPdDbeE="
   },
   "knewstuff": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/knewstuff-6.29.0.tar.xz",
-    "hash": "sha256-MOWajyxZIXeyVQNMYyDanzIRN36XqP2+Fr6L7zo1ZWc="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/knewstuff-6.33.0.tar.xz",
+    "hash": "sha256-KZvTrPbfVX3EYWdj9Fo0wD9E5LdW7u7R6k4jQB8RAJQ="
   },
   "knotifications": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/knotifications-6.29.0.tar.xz",
-    "hash": "sha256-iD4BOfy8aSBwKH5H3lNox465HIvbtS+2+DmBg/aqzo8="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/knotifications-6.33.0.tar.xz",
+    "hash": "sha256-gprRkTXIK9pDu1rnqTbkfZ4nEJFAO7pDRhzD6XC5u58="
   },
   "knotifyconfig": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/knotifyconfig-6.29.0.tar.xz",
-    "hash": "sha256-8OdaD6SY+w7M1VQCVxd+R9ohIJXrC17U/GaTXUI3W04="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/knotifyconfig-6.33.0.tar.xz",
+    "hash": "sha256-habh5mVt5nCwXbH/CxcKiLoywYbxJNyYz+WQl3Klmzc="
   },
   "kpackage": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kpackage-6.29.0.tar.xz",
-    "hash": "sha256-ruNAVHW/7WGHq8SD32uvSOibKyUF7grMHI03co+5x4Y="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kpackage-6.33.0.tar.xz",
+    "hash": "sha256-zPkkdJqi4aFsADvQSpc5YyJZ04iD6CtSqdmP558TQp4="
   },
   "kparts": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kparts-6.29.0.tar.xz",
-    "hash": "sha256-N51rD6hOuWFPdnfpO0PF/1JIHhmsg6ehWCM4EKOedac="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kparts-6.33.0.tar.xz",
+    "hash": "sha256-8nQRPNpx0WxZi1Po0KCrXLDYjGSXcZuzK0GCxM7KmGQ="
   },
   "kpeople": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kpeople-6.29.0.tar.xz",
-    "hash": "sha256-y4kAUy9sG6akcRs9mOTSscI78t61WIJi81VUNE/ldMo="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kpeople-6.33.0.tar.xz",
+    "hash": "sha256-yia6ba2s32cw6XC5+rsPrcu9cZqo+9XqRQAgD5p37QI="
   },
   "kplotting": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kplotting-6.29.0.tar.xz",
-    "hash": "sha256-JmbHYINJ4QmuXgo51uM23exh1aAqKgou3Ptv767z6pI="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kplotting-6.33.0.tar.xz",
+    "hash": "sha256-6PAwwPVrqYhKPpn2rsRXLl7odOh37wT7Vn6qFM4D6dA="
   },
   "kpty": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kpty-6.29.0.tar.xz",
-    "hash": "sha256-4K4P5TmpTPmgHTUmwX63S/4fx6Jju3gLM+C2sAXetgc="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kpty-6.33.0.tar.xz",
+    "hash": "sha256-HERKAdv61w+K2OvAFuof5TsfyQx0R6eCUYbSXmHOGI4="
   },
   "kquickcharts": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kquickcharts-6.29.0.tar.xz",
-    "hash": "sha256-pyohiGBa12Ww891ariyciGP6CyegAQoKd1b5LP9T04A="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kquickcharts-6.33.0.tar.xz",
+    "hash": "sha256-FZ/6JQmfm/RYiOQ37Uj8GpXK2pu2Q79Jt44iTiT8jyE="
   },
   "krunner": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/krunner-6.29.0.tar.xz",
-    "hash": "sha256-FjEp+NPnaM1THSEnfHpkNgBjTrAaXqJ1qRcM3vUawSU="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/krunner-6.33.0.tar.xz",
+    "hash": "sha256-NB1C3nHKJxpibkVWtZEmbLuGzSc+i90BD+x+KgMqXYw="
   },
   "kservice": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kservice-6.29.0.tar.xz",
-    "hash": "sha256-Dr3pQ10MC63s7C+W2u+XLee1YA2S3dv8H1+BwBz/+Hw="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kservice-6.33.0.tar.xz",
+    "hash": "sha256-GTwsiEDGOE59lH3/RzqPflpoGyuEhOchgtdwV1gZgQQ="
   },
   "kstatusnotifieritem": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kstatusnotifieritem-6.29.0.tar.xz",
-    "hash": "sha256-ssk3XtwhlCWy/8kLRD5ob8SGmaDuBAi2pOVaXzRd3i4="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kstatusnotifieritem-6.33.0.tar.xz",
+    "hash": "sha256-e6d/Doh/lUAUVptYTYKXZvoGkqK3xrG8Zj8Zdg+4HEQ="
   },
   "ksvg": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/ksvg-6.29.0.tar.xz",
-    "hash": "sha256-HJz56dKGwWgs7LpB0qRImACdo9AdVMNAPEDEho2MGdw="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/ksvg-6.33.0.tar.xz",
+    "hash": "sha256-RkGTwovLkqV1RB7/HWx6lCs1FNRLOBFhRWuw3SFzmOM="
   },
   "ktexteditor": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/ktexteditor-6.29.0.tar.xz",
-    "hash": "sha256-qygYczLC5K8XBpmbwftRJW8y3C69KLwhCBBiuP8eTOc="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/ktexteditor-6.33.0.tar.xz",
+    "hash": "sha256-lhSsQ2OU4VcDyoQnigYqdNThZ7fJsET+WS68mGwdy6c="
   },
   "ktexttemplate": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/ktexttemplate-6.29.0.tar.xz",
-    "hash": "sha256-bKO0vop2//EJKXpcax0j9dVfpLQRBXXUwyh+6LEGGak="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/ktexttemplate-6.33.0.tar.xz",
+    "hash": "sha256-hhHNjGP6ntNlT42Gw8mVLygTfrbsoHIBGyY2qUzByto="
   },
   "ktextwidgets": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/ktextwidgets-6.29.0.tar.xz",
-    "hash": "sha256-0kVyHycHjgDxJB50ccoqTkbGzKpQuzMgGGkFTje+SuA="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/ktextwidgets-6.33.0.tar.xz",
+    "hash": "sha256-mU23yMm85nNhD9MP/fYp0sAh8Gvz7o1NUEw3xYAeGPg="
   },
   "kunitconversion": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kunitconversion-6.29.0.tar.xz",
-    "hash": "sha256-z7K8WaKT3UiV3AdQS2uAzimFUiIgb8x22cT/j0vlxew="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kunitconversion-6.33.0.tar.xz",
+    "hash": "sha256-Cyt5/Mby6V9/rGmGA7yhUeh9DAjytrn0qZek0pQh2cM="
   },
   "kuserfeedback": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kuserfeedback-6.29.0.tar.xz",
-    "hash": "sha256-Nv10e9DIoi4+VCpNDwXkqFEBlT4Z2Ag5o8nNZ7XRrJ8="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kuserfeedback-6.33.0.tar.xz",
+    "hash": "sha256-7TTv33wR0dHUNmSJAv+9gi0rj1UAh6OELZvRv7l0Qys="
   },
   "kwallet": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kwallet-6.29.0.tar.xz",
-    "hash": "sha256-ZqR/wXDqB0zOi5FvoxPzCdfJSXvSEy4FmNS2O7rSrIg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kwallet-6.33.0.tar.xz",
+    "hash": "sha256-vlTznUnohd+uPtypvZvrHzjnKMHWNaQEkmksxZoRtWw="
   },
   "kwidgetsaddons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kwidgetsaddons-6.29.0.tar.xz",
-    "hash": "sha256-dihdA83AbwZHr7vInzGrWqdmy8PG6xd+P4oEQUROMGg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kwidgetsaddons-6.33.0.tar.xz",
+    "hash": "sha256-PU3N9XS2Q3aDdU5LGauC1A5z4MkQRzoYIsWSsW4bqzE="
   },
   "kwindowsystem": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kwindowsystem-6.29.0.tar.xz",
-    "hash": "sha256-0nF9z1AXB7FHNvrs96LTOB8J/D5Leht3/CmOSqn4No4="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kwindowsystem-6.33.0.tar.xz",
+    "hash": "sha256-HKNJSibvfdCnfnFzm9CDk7Umx1B0k3PvK/quok4KSUY="
   },
   "kxmlgui": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/kxmlgui-6.29.0.tar.xz",
-    "hash": "sha256-PhQzYr8PZGzs85/ApZ6zIt5/2DeZZq5G7uz0HkzycZs="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/kxmlgui-6.33.0.tar.xz",
+    "hash": "sha256-wKryuNVDimKK0GHbo6pjfxFEvx2Kpl4FHE2PLakQD/Q="
   },
   "modemmanager-qt": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/modemmanager-qt-6.29.0.tar.xz",
-    "hash": "sha256-SvYEl+UzG0Gjs04ZTB+0KTzV6ue1C17PWVmpcYsiO0c="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/modemmanager-qt-6.33.0.tar.xz",
+    "hash": "sha256-Dku4uJ9E8iTHx3lSVM+b+vXrVKlzAUqFZLq2JM65sqo="
   },
   "networkmanager-qt": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/networkmanager-qt-6.29.0.tar.xz",
-    "hash": "sha256-I/Jzb7jz8KPuLy8ZRHICBqTVxTLPegoAyPc6pp119Yg="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/networkmanager-qt-6.33.0.tar.xz",
+    "hash": "sha256-W5C+WCNeqUUW1Y3s3YT2fnBFqmMEbBIh6KgF9ntl+3o="
   },
   "oxygen-icons": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/oxygen-icons-6.29.0.tar.xz",
-    "hash": "sha256-PTZfBSCH3htfhwpOzuCDputuX5F0klFSMxEQAlETNno="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/oxygen-icons-6.33.0.tar.xz",
+    "hash": "sha256-QgJCzyVc1+C/vceKvbtj7MFMNqoW2cMkGWisEIA925E="
   },
   "prison": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/prison-6.29.0.tar.xz",
-    "hash": "sha256-jTTaenpV01vMWCQkXi2+wmEZd9Fk1XvvLczO5gBEQ6c="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/prison-6.33.0.tar.xz",
+    "hash": "sha256-rawX0io88ED1gHVStRSK1+u0dETlBjgP1f1U7UkzxFw="
   },
   "purpose": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/purpose-6.29.0.tar.xz",
-    "hash": "sha256-dDRF5qGzruFWrsboSsjTYWESR4T55XMLabho/db7ecI="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/purpose-6.33.0.tar.xz",
+    "hash": "sha256-9DtoyBzHiPxmDQci8AJ6tq5bH2cGhHdzDc/D67EIqlE="
   },
   "qqc2-desktop-style": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/qqc2-desktop-style-6.29.0.tar.xz",
-    "hash": "sha256-37gVOAtCl8KO+eS8jjqzULb797eOBnfD4uPUyjGa4zY="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/qqc2-desktop-style-6.33.0.tar.xz",
+    "hash": "sha256-ViTpx8X21CvJ/hVlZrVMA7wFXJ51tIbdA+SZ0oVmuRQ="
   },
   "solid": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/solid-6.29.0.tar.xz",
-    "hash": "sha256-H0bopQjMOa4gc2hhstGacxSDM/LiNJXBFaomgFOKhsI="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/solid-6.33.0.tar.xz",
+    "hash": "sha256-Ack2tNnhKCQxzOYx14/S0nOG9c7OLhFB1F+5JdI6ZZw="
   },
   "sonnet": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/sonnet-6.29.0.tar.xz",
-    "hash": "sha256-RVAegE8kKpN3lAL4fbtCKYFpm5G17N6Xxn/RH08Z4q0="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/sonnet-6.33.0.tar.xz",
+    "hash": "sha256-2FQ0nto7QZdAb2w2GbpdLcUUDrVrw/8LQKuVfW7A8BU="
   },
   "syndication": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/syndication-6.29.0.tar.xz",
-    "hash": "sha256-9aANE+rwQB6eTz/8zaSHbivPhPuNwmE6XQh5cbN33x8="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/syndication-6.33.0.tar.xz",
+    "hash": "sha256-vjM2I4FG9oDX2XJzX6/2uXmtmGCkLiJ9x70WWR1CY/A="
   },
   "syntax-highlighting": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/syntax-highlighting-6.29.0.tar.xz",
-    "hash": "sha256-kkxM+rQEPt6aQLxVchpiUVx7g8a4TAvcwpzTzfibCbQ="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/syntax-highlighting-6.33.0.tar.xz",
+    "hash": "sha256-G/zyjGprnbUljcqAfwupJ8/IdwHKXfQMMHGWgium5N4="
   },
   "threadweaver": {
-    "version": "6.29.0",
-    "url": "mirror://kde/stable/frameworks/6.29/threadweaver-6.29.0.tar.xz",
-    "hash": "sha256-DWF5f5QArOp8lKCZjiGVRoXy3gssV3YLhRhlYIGf1cw="
+    "version": "6.33.0",
+    "url": "mirror://kde/stable/frameworks/6.33/threadweaver-6.33.0.tar.xz",
+    "hash": "sha256-OYmHL0KX3oM+8JnJtXji6AGZYACqvXXPEGkbL/z2AxU="
   }
 }

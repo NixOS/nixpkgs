@@ -7,19 +7,19 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mozcdic-ut-jawiki";
-  version = "0-unstable-2024-10-12";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "utuhiro78";
     repo = "mozcdic-ut-jawiki";
-    rev = "a91b76a05c4187420e46ead1cc70c2267148004b";
-    hash = "sha256-EuMxFSiwSFkcpetsQpuQU6yjX4BhSmS1LbVuLacw4w0=";
+    rev = "365cfde5ccc60a9fd980a15d83d30572f4839e4b";
+    hash = "sha256-b1p96dcORM7h1bKa0T+G8eTturVtkbny+8wf+3FmVp4=";
   };
 
   installPhase = ''
     runHook preInstall
 
-    install -Dt $out mozcdic-ut-jawiki.txt.tar.bz2
+    install -Dt $out mozcdic-ut-jawiki.txt.bz2
 
     runHook postInstall
   '';
@@ -40,8 +40,5 @@ stdenvNoCC.mkDerivation {
     ];
     maintainers = with lib.maintainers; [ pineapplehunter ];
     platforms = lib.platforms.all;
-    # this does not need to be separately built
-    # it only provides some zip files
-    hydraPlatforms = [ ];
   };
 }

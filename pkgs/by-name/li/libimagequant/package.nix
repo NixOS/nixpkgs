@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libimagequant";
   version = "4.4.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ImageOptim";
     repo = "libimagequant";
@@ -30,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [ cargo-c ];

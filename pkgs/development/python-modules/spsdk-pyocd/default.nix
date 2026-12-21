@@ -19,16 +19,16 @@
   spsdk-pyocd,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "spsdk-pyocd";
-  version = "0.3.4";
+  version = "0.3.12";
   pyproject = true;
 
   # Latest tag missing on GitHub
   src = fetchPypi {
     pname = "spsdk_pyocd";
-    inherit version;
-    hash = "sha256-jvzXu6z9oo2oGoiDgCWWcU3yX/PuWm56MJzIcMWCgTM=";
+    inherit (finalAttrs) version;
+    hash = "sha256-EKzfy2CA90jNm15NABf1wiL0pAS+xOmtl3kCYXg9tRM=";
   };
 
   build-system = [
@@ -38,7 +38,10 @@ buildPythonPackage rec {
   pythonRelaxDeps = [
     "pyocd"
   ];
-
+  pythonRemoveDeps = [
+    # Prevent circular dependency: spsdk depends on spsdk-pyocd
+    "spsdk"
+  ];
   dependencies = [
     pyocd
   ];
@@ -72,4 +75,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };
-}
+})

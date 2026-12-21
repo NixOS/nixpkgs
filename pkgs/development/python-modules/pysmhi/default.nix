@@ -1,27 +1,30 @@
 {
   aiohttp,
-  aresponses,
+  aiointercept,
   buildPythonPackage,
   fetchFromGitHub,
   freezegun,
   lib,
+  pillow,
   poetry-core,
   pyprojectVersionPatchHook,
+  pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
+  shapely,
   syrupy,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pysmhi";
-  version = "2.0.0";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gjohansson-ST";
     repo = "pysmhi";
-    tag = "v${version}";
-    hash = "sha256-9t/mhmQfNwuX2QVS1OOeKZOARXK9otjGtwJEfVeizPU=";
+    tag = finalAttrs.version;
+    hash = "sha256-es+FA5rCOu8zTDnoyAY8zFCuogcKs8nDL2tqJR4xgR8=";
   };
 
   nativeBuildInputs = [
@@ -32,13 +35,16 @@ buildPythonPackage rec {
 
   dependencies = [
     aiohttp
+    pillow
+    shapely
   ];
 
   pythonImportsCheck = [ "pysmhi" ];
 
   nativeCheckInputs = [
-    aresponses
+    aiointercept
     freezegun
+    pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
     syrupy
@@ -47,10 +53,10 @@ buildPythonPackage rec {
   __darwinAllowLocalNetworking = true;
 
   meta = {
-    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${src.tag}";
+    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${finalAttrs.src.tag}";
     description = "Retrieve open data from SMHI api";
     homepage = "https://github.com/gjohansson-ST/pysmhi";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})

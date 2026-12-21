@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "mednafen-vb";
-  version = "0-unstable-2026-07-29";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "beetle-vb-libretro";
-    rev = "3f53a40bf8aa18777514fd4b220960427e312a3f";
-    hash = "sha256-mIgLMgJnoGmlWSS6Z4x5GfJGV5fZxqFtLT5BdI+rgaI=";
+    rev = "3d8052cfee21bf3987545edc684c37f150155d4f";
+    hash = "sha256-bOunXXR9VhyYQuoilkm4LnPR5r6h4tybORCOUOAZtfY=";
   };
 
   makefile = "Makefile";

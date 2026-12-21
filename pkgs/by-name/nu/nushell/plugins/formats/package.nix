@@ -9,7 +9,11 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nu_plugin_formats";
-  inherit (nushell) version src cargoHash;
+  inherit (nushell)
+    version
+    src
+    cargoHash
+    ;
 
   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
 
@@ -25,8 +29,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mainProgram = "nu_plugin_formats";
     homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_formats";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      viraptor
-    ];
+    maintainers = with lib.maintainers; [ viraptor ];
   };
 })

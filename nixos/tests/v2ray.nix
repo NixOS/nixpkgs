@@ -66,8 +66,8 @@ let
 in
 {
   name = "v2ray";
-  meta = with lib.maintainers; {
-    maintainers = [ servalcatty ];
+  meta = {
+    maintainers = [ ];
   };
   nodes.machine =
     { pkgs, ... }:

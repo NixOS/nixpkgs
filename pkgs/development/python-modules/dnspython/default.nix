@@ -1,33 +1,36 @@
 {
+  stdenv,
   lib,
   aioquic,
   buildPythonPackage,
   cryptography,
-  fetchPypi,
+  fetchFromGitHub,
   h2,
   httpcore,
-  httpx,
+  httpx2,
   idna,
-  hatchling,
+  uv-build,
   pytestCheckHook,
   trio,
 }:
 
 buildPythonPackage rec {
   pname = "dnspython";
-  version = "2.8.0";
+  version = "2.9.2";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-GB08aZZFLLEYnEBGxhWZuEpahuCZVi/9530mmE/ybQ8=";
+  src = fetchFromGitHub {
+    owner = "rthalley";
+    repo = "dnspython";
+    tag = "v${version}";
+    hash = "sha256-SepJHOeSPixMeYKonfD3eWzaIvW+YaGgPyavUOWQdUo=";
   };
 
-  build-system = [ hatchling ];
+  build-system = [ uv-build ];
 
   optional-dependencies = {
     doh = [
-      httpx
+      httpx2
       h2
       httpcore
     ];
@@ -37,12 +40,22 @@ buildPythonPackage rec {
     doq = [ aioquic ];
   };
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+    idna
+  ];
 
   disabledTests = [
     # dns.exception.SyntaxError: protocol not found
     "test_misc_good_WKS_text"
-  ];
+    "test_wks_bounds"
+  ]
+  ++ lib.optional stdenv.hostPlatform.is32bit "test_valid_signature_calendar_time";
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.9.21,<0.14.0' "uv_build"
+  '';
 
   # disable network on all builds (including darwin)
   # see https://github.com/NixOS/nixpkgs/issues/356803

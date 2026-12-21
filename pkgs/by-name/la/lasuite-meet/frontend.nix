@@ -17,7 +17,7 @@ buildNpmPackage (finalAttrs: {
       src
       sourceRoot
       ;
-    hash = "sha256-3IhXkNjb9ObPxcIwExHKeFGRhbWG9exsVZtzUNvGOxs=";
+    hash = "sha256-u7IWbvjVUlatLJQxFISOZQ5J7S9POgB0xjBnv59VyWg=";
   };
   npmBuildScript = "build";
 

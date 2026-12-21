@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ldap-manager";
-  version = "1.6.0";
+  version = "1.9.1";
 
   src = fetchFromGitHub {
     owner = "netresearch";
     repo = "ldap-manager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MqR4Dj/obMpUKGDMDwEi8kQMMFQXVBPjDBby5t7RfAk=";
+    hash = "sha256-ptSpmvb3XwM0XmRSZ/MTAeg3kc8kZG33idv0lU9flk8=";
   };
 
-  vendorHash = "sha256-ZM2MjG3roOl4PFiBuo9F8cTTVWt1ZHuNmaZFvpH804c=";
+  vendorHash = "sha256-T8OgZAEtgZSPynGdhNDiHvahALihP0QE1nGj02kx3JI=";
 
   excludedPackages = [
     "internal/e2e"

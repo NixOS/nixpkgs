@@ -11,14 +11,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fna3d";
-  version = "26.09";
+  version = "26.12";
 
   src = fetchFromGitHub {
     owner = "FNA-XNA";
     repo = "FNA3D";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-lOnFtDGX/ygHBOZDKPQd+rkK779OH5BqJNdPeQQjZLs=";
+    hash = "sha256-w+gh5fOqo5BVfiWXj8zzWZMlgNFvZggYfQCUmbN1oPE=";
   };
 
   cmakeFlags = [

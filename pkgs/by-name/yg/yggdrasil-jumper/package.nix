@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yggdrasil-jumper";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "one-d-wide";
     repo = "yggdrasil-jumper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dElC+q76dE3SlVY4+aauNmeqcNdfj0mMjg51WRuywJI=";
+    hash = "sha256-5Cy/q4pvu6VZcsL9MramLVtaPJN/Fvk21Z8awoWr0i4=";
   };
 
-  cargoHash = "sha256-hCKw+kmcnNF8U3KyBjPjBeeA8abZf/oYtimtUFo7t7w=";
+  cargoHash = "sha256-M8T7pGA/PZtOJymw2VrgCWcV3njuljpBi1K1yTatLnM=";
 
   passthru.updateScript = nix-update-script { };
 

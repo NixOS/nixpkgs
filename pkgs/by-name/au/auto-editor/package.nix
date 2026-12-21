@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildNimPackage,
   fetchFromGitHub,
 
@@ -10,6 +11,8 @@
   x264,
   dav1d,
   zlib,
+  alsa-lib,
+  libass,
 
   python3,
   python3Packages,
@@ -17,25 +20,27 @@
 
 buildNimPackage rec {
   pname = "auto-editor";
-  version = "31.0.0";
+  version = "31.12.0";
 
   src = fetchFromGitHub {
     owner = "WyattBlue";
     repo = "auto-editor";
     tag = version;
-    hash = "sha256-25xzVaG9seu4hE5rc776lvNucf8lsEDvjkQPbFzjgII=";
+    hash = "sha256-Su1b6Jb1AWQtE3Rb6neeUdL2Eq7K6kyqxINtqZIp7Rg=";
   };
 
   lockFile = ./lock.json;
 
   buildInputs = [
     ffmpeg-full
-    lame
+    lame # Upstream uses a minimal, unpackaged fork of `lame` named `bwlame`.
     libopus
     x264
     dav1d
     zlib
-  ];
+    libass
+  ]
+  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
 
   env = {
     # Nothing should be dynamically linked, as ffmpeg should already link it.
@@ -44,7 +49,16 @@ buildNimPackage rec {
     DISABLE_VPX = "1";
     DISABLE_SVTAV1 = "1";
     DISABLE_VPL = "1";
+    DISABLE_LIBASS = "1"; # configs.nim also links downstream dependencies (for upstream packaging), this disables that
   };
+
+  nimDefines = [
+    "libass" # Required to get auto-editor to detect libass
+  ];
+
+  nimFlags = [
+    "--clib:ass"
+  ];
 
   postPatch = ''
     substituteInPlace src/log.nim \

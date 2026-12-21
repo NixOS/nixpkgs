@@ -7,7 +7,7 @@
   nix-update-script,
 }:
 let
-  version = "1.2.1";
+  version = "1.3.1";
 in
 python3Packages.buildPythonApplication {
   pname = "stown";
@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
     owner = "rseichter";
     repo = "stown";
     tag = version;
-    hash = "sha256-B3gNFVeMRvN+bqBNCBLU1YqjGVz9wCbHUknWTTU8S6A=";
+    hash = "sha256-B3INefRtae4o9sN1RCccWgEdFQWWux/q3H+BZiBfGpE=";
   };
 
   build-system = [

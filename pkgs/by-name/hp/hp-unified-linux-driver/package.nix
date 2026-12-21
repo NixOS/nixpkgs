@@ -1,3 +1,12 @@
+# This driver supports
+# - HP Color Laser 15x Series
+# - HP Color Laser 17x Series
+# - HP Laser 10x Series
+# - HP Laser MFP 13x Series
+# These HP printers are actually Samsung printers, that were rebranded after acquisition of printer
+# business from Samsung by HP. They didn't bother to deeply change internal naming, so despite being
+# branded HP, naming here closely resembles Samsung driver, and the printer series enumerated above
+# are not supported by HPLIP.
 {
   lib,
   stdenv,
@@ -136,6 +145,9 @@ stdenv.mkDerivation {
     "rastertospl"
     "smfpnetdiscovery"
   ];
+
+  # Reason for this strange naming is explained in the opening comment
+  passthru.saneBackendNames = [ "smfp" ];
 
   meta = {
     description = "Drivers for HP printers that are actually Samsung printers";

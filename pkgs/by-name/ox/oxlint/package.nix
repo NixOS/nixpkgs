@@ -27,26 +27,29 @@ in
 # JS-plugin-capable runtime. The standalone Rust `oxlint` binary intentionally
 # runs without an external linter, which leaves `jsPlugins` configs inert.
 stdenv.mkDerivation (finalAttrs: {
+  __structuredAttrs = true;
+  strictDeps = true;
+
   pname = "oxlint";
-  version = "1.80.0";
+  version = "1.98.0";
 
   src = fetchFromGitHub {
     owner = "oxc-project";
     repo = "oxc";
     tag = "oxlint_v${finalAttrs.version}";
-    hash = "sha256-SDpRiNJICbe9PPye2NbvMCOnSepZH0DhKZaw7wg9DDA=";
+    hash = "sha256-wrRqIIApLSICPcSdgSICQ85fAJzVIEGbhg+Px7ND63s=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-3WbThEKOjZys5pOl5uyd43wHewg8LN7geVS9iNVqFgo=";
+    hash = "sha256-ztVVEUABBrK6V26pJwK1edPnnBZ8PH+bHvEc6vCAd/A=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-BkoWCB92nr25QwKyWUnJz7kkrs8sdTiJbGAtARlyJy8=";
+    fetcherVersion = 5;
+    hash = "sha256-XWkzfe+oYW3zcfCYF7xHEC7UJk1YSg8uwe9C9qjBt4c=";
   };
 
   dontUseCmakeConfigure = true;
@@ -69,16 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.OXC_VERSION = finalAttrs.version;
 
-  # @napi-rs/cli >= 3.8 reads the process start time via `/bin/ps` while
-  # acquiring its filesystem reconciliation lock. The Darwin build sandbox
-  # denies that exec; Node raises it as a synchronous `spawn EPERM` from
-  # execFile, which escapes napi's callback-based error handling. Point the
-  # lookup at a store `ps` so the sandbox allows it. The result is only used
-  # to detect stale lock files.
+  # Use store paths for napi's lock identity probes; Darwin's sandbox blocks
+  # execution of the hardcoded host tools.
   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
     for cli in node_modules/.pnpm/@napi-rs+cli@*/node_modules/@napi-rs/cli/dist/cli.js; do
       substituteInPlace "$cli" \
-        --replace-fail '"/bin/ps"' '"${darwin.adv_cmds}/bin/ps"'
+        --replace-fail '"/bin/ps"' '"${lib.getExe' darwin.adv_cmds.ps "ps"}"' \
+        --replace-fail '"/usr/sbin/ioreg"' '"${lib.getExe' darwin.IOKitTools "ioreg"}"' \
+        --replace-fail '"/usr/sbin/sysctl"' '"${lib.getExe' darwin.system_cmds "sysctl"}"'
     done
   '';
 
@@ -149,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   meta = {
-    description = "Collection of JavaScript tools written in Rust";
+    description = "High-performance linter for JavaScript and TypeScript";
     homepage = "https://github.com/oxc-project/oxc";
     changelog = "https://github.com/oxc-project/oxc/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;

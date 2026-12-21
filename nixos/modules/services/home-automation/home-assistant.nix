@@ -59,7 +59,7 @@ let
     fn: yaml:
     pkgs.runCommand fn
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         cp ${format.generate fn yaml} $out
@@ -286,6 +286,10 @@ let
   componentsUsingCecDevices = [
     # Components that require access to cec devices (/dev/cec*)
     "hdmi_cec"
+  ];
+  componentsWritingExecutableMemory = [
+    # Custom components, maintained manually
+    "localthings"
   ];
 in
 {
@@ -855,6 +859,8 @@ in
       optionals (useComponent "homekit") [ 5353 ]
     );
 
+    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
+
     # symlink the configuration to /etc/home-assistant
     environment.etc = mkMerge [
       (mkIf (cfg.config != null && !cfg.configWritable) {
@@ -1041,7 +1047,7 @@ in
             ];
           DevicePolicy = "closed";
           LockPersonality = true;
-          MemoryDenyWriteExecute = true;
+          MemoryDenyWriteExecute = !(any useComponent componentsWritingExecutableMemory);
           NoNewPrivileges = true;
           PrivateTmp = true;
           PrivateUsers = false; # prevents gaining capabilities in the host namespace

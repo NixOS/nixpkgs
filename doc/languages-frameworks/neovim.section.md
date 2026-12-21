@@ -63,7 +63,7 @@ For instance, `sqlite-lua` needs `g:sqlite_clib_path` to be set to work. Nixpkgs
 - `wrapperArgs`: Extra arguments forwarded to the `makeWrapper` call.
 - `wrapRc`: Nix, not being able to write in your `$HOME`, loads the
   generated Neovim configuration via the `$VIMINIT` environment variable, i.e. : `export VIMINIT='lua dofile("/nix/store/…-init.lua")'`. This has side effects like preventing Neovim from sourcing your `init.lua` in `$XDG_CONFIG_HOME/nvim` (see bullet 7 of [`:help startup`](https://neovim.io/doc/user/starting.html#startup) in Neovim). Disable it if you want to generate your own wrapper. You can still reuse the generated vimscript init code via `neovim.passthru.initRc`.
-- `plugins`: A list of plugins to add to the wrapper.
+- `plugins`: A list of plugins to add to the wrapper. If a plugin is not available in nixpkgs, you can [package it yourself](#what-if-your-favourite-vim-plugin-isnt-already-packaged).
 - `extraLuaPackages`: A function passed on to `lua.withPackages`.
 - `extraPython3Packages`: A function passed on to `python3.withPackages`.
 - `withPython3`, `withNodeJs`, `withRuby`, `withPerl` control when to enable neovim
@@ -351,25 +351,6 @@ To add grammars as a plugin dependency, add an [override](https://github.com/Nix
   };
 }
 ```
-
-If a plugin actually does depend on the `nvim-treesitter` legacy module API, you can add
-`nvim-treesitter-legacy` as a dependency:
-
-```nix
-{
-  foo-legacy-nvim = super.foo-legacy-nvim.overrideAttrs {
-    dependencies = with self; [
-      nvim-treesitter-legacy
-      nvim-treesitter-parsers.nix
-    ];
-  };
-}
-```
-
-::: {.caution}
-`nvim-treesitter-legacy` exists for the purpose of easing transition and will be removed in 26.11.
-If a Neovim configuration contains both `nvim-treesitter` and `nvim-treesitter-legacy`, it will fail to evaluate.
-:::
 
 ## Testing Neovim plugins {#testing-neovim-plugins}
 

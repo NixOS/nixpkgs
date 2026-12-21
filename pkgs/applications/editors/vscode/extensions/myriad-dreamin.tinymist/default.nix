@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
     name = "tinymist";
     publisher = "myriad-dreamin";
     inherit (tinymist) version;
-    hash = "sha256-mTcTEvBsycCL2BW9EnmKJfyZN3aL6B/G8l8lnBTBojo=";
+    hash = "sha256-96bsvJR1f/6Pjv0mjqgFvPum0hvCpOz9USIU8rAYXYQ=";
   };
 
   __structuredAttrs = true;

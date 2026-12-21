@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "wyoming-piper";
-  version = "2.4.3";
+  version = "2.5.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OHF-Voice";
     repo = "wyoming-piper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TjrH+v/s/strNSQl6LIweITDuMdL4bNIH3Jm6vz+jH4=";
+    hash = "sha256-6IQdcB8d2arKZx4Un9+arOU/cVYmRpNHEXRGFB7rQtA=";
   };
 
   build-system = with python3Packages; [
@@ -39,6 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   optional-dependencies = with python3Packages; {
     http = wyoming.optional-dependencies.http;
+    ja = piper-tts.optional-dependencies.ja;
     # We do not follow the dependency dance upstream does as that would require overrideAttrs.
     # omnivoice = [ omnivoice ]; # not packaged, yet
     web = [ flask ];

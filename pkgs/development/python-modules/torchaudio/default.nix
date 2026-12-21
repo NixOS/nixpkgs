@@ -23,6 +23,7 @@
   sentencepiece,
   soundfile,
   unidecode,
+  writableTmpDirAsHomeHook,
 
   # passthru
   torchaudio,
@@ -37,15 +38,23 @@ let
 in
 buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
   pname = "torchaudio";
-  version = "2.11.0";
+  version = "2.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytorch";
     repo = "audio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TncROn9wfn5HOaIvupS2/KD9JCgwfHyfnbZRc+SiqJ0=";
+    hash = "sha256-LAjAxHA1P5ZLI6SB8NeOW/8grkIwZa/O6nt1FQMkPHA=";
   };
+
+  patches = [
+    # torch>=2.15 annotates `FunctionCtx.input_grad_buffers` with `tuple[Tensor | None, ...]`,
+    # which TorchScript cannot parse when scripting `autograd.Function` subclasses:
+    # RuntimeError: Expression of type dots cannot be used in a type expression
+    # Upstream torch fix was dropped: https://github.com/pytorch/pytorch/pull/205575
+    ./torchscript-ignore-input-grad-buffers.patch
+  ];
 
   env = {
     # CTC seems to be missing no matter what. No obvious flag to force its compilation.
@@ -112,6 +121,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
     librosa
     requests
     soundfile
+    writableTmpDirAsHomeHook
   ];
 
   disabledTestPaths = [
@@ -149,6 +159,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
     # RuntimeError: illegal immediate parameter (range error)
     "test_lfilter_shape_4"
     "test_lfilter_shape_6"
+
+    # Fatal Python error: Aborted (in torch.autograd backward pass)
+    "test_tacotron2_backward"
   ];
 
   passthru.gpuCheck = torchaudio.overridePythonAttrs (old: {
@@ -161,6 +174,11 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
       TORCHAUDIO_TEST_ALLOW_SKIP_IF_NO_CUCTC_DECODER = 0;
       TORCHAUDIO_TEST_ALLOW_SKIP_IF_NO_CUDA = 0;
     };
+
+    disabledTests = old.disabledTests or [ ] ++ [
+      # RuntimeError: probability tensor contains either `inf`, `nan` or element < 0
+      "TestWaveRNN and test_torchscript_infer"
+    ];
   });
 
   meta = {

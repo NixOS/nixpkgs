@@ -6,6 +6,7 @@
   versionCheckHook,
   perl,
   pkg-config,
+  libgit2,
   openssl,
   libiconv,
 }:
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    libgit2
     openssl
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

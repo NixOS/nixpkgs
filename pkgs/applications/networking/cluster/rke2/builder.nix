@@ -24,6 +24,7 @@ lib:
   fetchzip,
   fetchurl,
   versionCheckHook,
+  fetchpatch2,
 
   # Runtime dependencies
   procps,
@@ -32,7 +33,6 @@ lib:
   ethtool,
   socat,
   iptables,
-  bridge-utils,
   iproute2,
   kmod,
   lvm2,
@@ -41,6 +41,8 @@ lib:
   systemd,
   gnugrep,
   gnused,
+  nftables,
+  gawk,
 
   # Testing dependencies
   nixosTests,
@@ -57,6 +59,25 @@ buildGoModule (finalAttrs: {
 
   vendorHash = rke2VendorHash;
 
+  overrideModAttrs =
+    let
+      followSymlinksPatch = fetchpatch2 {
+        name = "find-image-follow-symlinks.patch";
+        url = "https://github.com/rorosen/wharfie/commit/a5deff0b2976625d904a084561c2ba43f3a4008a.diff";
+        hash = "sha256-zSN9cz+Tpp+rAOvvxlZPB2x1cxU8s1GNlLsUsOJ5V2Y=";
+      };
+    in
+    {
+      dontFixup = false;
+      fixupPhase = ''
+        runHook preFixup
+
+        patch --directory $out/github.com/rancher/wharfie -p1 < ${followSymlinksPatch}
+
+        runHook postFixup
+      '';
+    };
+
   nativeBuildInputs = [ makeWrapper ];
 
   # Important utilities used by the kubelet.
@@ -69,7 +90,6 @@ buildGoModule (finalAttrs: {
     ethtool # ethtool
     socat # socat
     iptables # iptables iptables-restore iptables-save
-    bridge-utils # brctl
     iproute2 # ip tc
     kmod # modprobe
     lvm2 # dmsetup
@@ -129,6 +149,8 @@ buildGoModule (finalAttrs: {
           systemd
           gnugrep
           gnused
+          nftables
+          gawk
         ]
       } \
       --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}

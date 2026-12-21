@@ -45,7 +45,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   __structuredAttrs = true;
-  strictDeps = true;
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -77,6 +76,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace src-tauri/tauri.conf.json \
       --replace-fail '"beforeBuildCommand": "npm run build"' '"beforeBuildCommand": "pnpm run build"' \
       --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
+  '';
+
+  postInstall = ''
+    install -Dm644 flatpak/io.github.Emerald_Legacy_Launcher.Emerald_Legacy_Launcher.metainfo.xml \
+      -t $out/share/metainfo
   '';
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''

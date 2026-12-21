@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  substitute,
+  replaceVars,
   fetchFromGitHub,
 }:
 
@@ -18,13 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
-    (substitute {
-      src = ./libamplsolver-sharedlib.patch;
-      substitutions = [
-        "--replace"
-        "@sharedlibext@"
-        "${stdenv.hostPlatform.extensions.sharedLibrary}"
-      ];
+    (replaceVars ./libamplsolver-sharedlib.patch {
+      sharedlibext = stdenv.hostPlatform.extensions.sharedLibrary;
     })
   ];
 

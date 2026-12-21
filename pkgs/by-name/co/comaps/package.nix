@@ -37,19 +37,19 @@ let
   };
 
   # Update mapRev based on v field and mapSeries near the top in https://codeberg.org/comaps/comaps/src/branch/main/data/countries.txt
-  mapSeries = "2026.06.28";
-  mapRev = 260714;
+  mapSeries = "2026.10.27";
+  mapRev = 261105;
 
   worldMap = fetchurl {
     name = "World-${mapSeries}-${toString mapRev}.mwm";
     url = "https://mapgen-fi-1.comaps.app/maps/${mapSeries}/${toString mapRev}/World.mwm";
-    hash = "sha256-+EttNsix+9bB0/eOsPaxtZEfPDqQrj8qfZg2qDaLFVc=";
+    hash = "sha256-vzw5XtJZuXF/8p+Umv5vQB7J0zsxtEtBi3LGrrRqkNs=";
   };
 
   worldCoasts = fetchurl {
     name = "WorldCoasts-${mapSeries}-${toString mapRev}.mwm";
     url = "https://mapgen-fi-1.comaps.app/maps/${mapSeries}/${toString mapRev}/WorldCoasts.mwm";
-    hash = "sha256-MsXFqnoyQQTTJR1f8ihiqzCYuuRAVbRpoXfPPkVFa1E=";
+    hash = "sha256-cjDWCVmIC4ayIEc5cRfQZrdzGQcjinzvSs2qCRebfIo=";
   };
 
   pythonEnv = python3.withPackages (
@@ -60,7 +60,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "comaps";
-  version = "2026.08.07-3";
+  version = "2026.11.07-16";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "comaps";
     repo = "comaps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ft7VYIMdg8IOl4gfm7Zg5EQjli0YDGuepwP1X9w2Sos=";
+    hash = "sha256-wKpbcWdhu+GPrs+9yt62cnmCGRP5L3SxrbUed13gK7w=";
     fetchSubmodules = true;
   };
 

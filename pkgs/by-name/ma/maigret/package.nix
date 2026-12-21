@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "maigret";
-  version = "0.6.5";
+  version = "0.6.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "soxoj";
     repo = "maigret";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EFdF7YsDIBC36j0rV/dUhwA0VILffGB28LG5Om/1geE=";
+    hash = "sha256-ZQEKTrGWhcMPc7maNTMPQ9LIqqc993trcZKprJomywQ=";
   };
 
   pythonRelaxDeps = true;
@@ -110,6 +110,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "test_asyncio_progressbar_executor"
   ];
 
+  # tests start local HTTP servers
+  __darwinAllowLocalNetworking = true;
+
   pythonImportsCheck = [ "maigret" ];
 
   meta = {
@@ -121,6 +124,5 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       fab
       thtrf
     ];
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

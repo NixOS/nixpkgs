@@ -13,16 +13,16 @@
   pytest-click,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "x-wr-timezone";
-  version = "2.0.1";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "niccokunzmann";
+    owner = "PyCalendar";
     repo = "x-wr-timezone";
-    tag = "v${version}";
-    hash = "sha256-Llpe3Z0Yfd0vRgx95D4YVrnNJk0g/VqPuNvtUrUpFk0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Pm3ePp0H1i+SqqwP/tPneMIrqEM9Ef9pyYI12ho7En8=";
   };
 
   build-system = [ setuptools ];
@@ -48,10 +48,12 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "x_wr_timezone" ];
 
   meta = {
-    changelog = "https://github.com/niccokunzmann/x-wr-timezone/blob/${src.tag}/README.rst#changelog";
+    changelog = "https://github.com/PyCalendar/x-wr-timezone/blob/${finalAttrs.src.tag}/README.rst#changelog";
     description = "Convert calendars using X-WR-TIMEZONE to standard ones";
-    homepage = "https://github.com/niccokunzmann/x-wr-timezone";
+    homepage = "https://github.com/PyCalendar/x-wr-timezone";
     license = lib.licenses.lgpl3Plus;
+    mainProgram = "x-wr-timezone";
     maintainers = with lib.maintainers; [ dotlambda ];
+    teams = with lib.teams; [ ngi ];
   };
-}
+})

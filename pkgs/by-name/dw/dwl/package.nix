@@ -1,55 +1,64 @@
 {
   lib,
   fetchFromCodeberg,
-  installShellFiles,
-  libx11,
   libinput,
+  libx11,
   libxcb,
+  libxcb-wm,
   libxkbcommon,
+  nix-update-script,
+  nixosTests,
   pixman,
   pkg-config,
   stdenv,
-  testers,
-  nixosTests,
+  versionCheckHook,
   wayland,
   wayland-protocols,
   wayland-scanner,
-  wlroots_0_19,
+  wlroots_0_20,
   writeText,
-  libxcb-wm,
   xwayland,
   # Boolean flags
   enableXWayland ? true,
-  withCustomConfigH ? (configH != null),
   # Configurable options
-  configH ?
-    if conf != null then
-      lib.warn ''
-        conf parameter is deprecated;
-        use configH instead
-      '' conf
-    else
-      null,
-  # Deprecated options
-  # Remove them before next version of either Nixpkgs or dwl itself
-  conf ? null,
+  configH ? null,
+  patches ? [ ],
 }:
 
-# If we set withCustomConfigH, let's not forget configH
-assert withCustomConfigH -> (configH != null);
 stdenv.mkDerivation (finalAttrs: {
   pname = "dwl";
-  version = "0.8";
+  version = "0.9";
+
+  strictDeps = true;
+
+  # required for whitespaces in makeFlags
+  __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "dwl";
     repo = "dwl";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
   };
 
+  inherit patches;
+
+  postPatch =
+    let
+      configFile =
+        if lib.isDerivation configH || builtins.isPath configH then
+          configH
+        else
+          writeText "config.h" configH;
+    in
+    lib.optionalString (configH != null) "cp ${configFile} config.h";
+
+  outputs = [
+    "out"
+    "man"
+  ];
+
   nativeBuildInputs = [
-    installShellFiles
     pkg-config
     wayland-scanner
   ];
@@ -61,28 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
     pixman
     wayland
     wayland-protocols
-    wlroots_0_19
+    wlroots_0_20
   ]
   ++ lib.optionals enableXWayland [
     libx11
     libxcb-wm
     xwayland
   ];
-
-  outputs = [
-    "out"
-    "man"
-  ];
-
-  postPatch =
-    let
-      configFile =
-        if lib.isDerivation configH || builtins.isPath configH then
-          configH
-        else
-          writeText "config.h" configH;
-    in
-    lib.optionalString withCustomConfigH "cp ${configFile} config.h";
 
   makeFlags = [
     "PKG_CONFIG=${stdenv.cc.targetPrefix}pkg-config"
@@ -95,25 +89,21 @@ stdenv.mkDerivation (finalAttrs: {
     ''XLIBS="xcb xcb-icccm"''
   ];
 
-  strictDeps = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
-  # required for whitespaces in makeFlags
-  __structuredAttrs = true;
+  doInstallCheck = true;
+
+  # `dwl -v` emits its version string to stderr and returns 1
+  versionCheckProgramArg = "-v";
 
   passthru = {
-    tests = {
-      version = testers.testVersion {
-        package = finalAttrs.finalPackage;
-        # `dwl -v` emits its version string to stderr and returns 1
-        command = "dwl -v 2>&1; return 0";
-      };
-      basic = nixosTests.dwl;
-    };
+    tests.basic = nixosTests.dwl;
+    updateScript = nix-update-script { };
   };
 
   meta = {
     homepage = "https://codeberg.org/dwl/dwl";
-    changelog = "https://codeberg.org/dwl/dwl/src/branch/${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://codeberg.org/dwl/dwl/src/tag/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Dynamic window manager for Wayland";
     longDescription = ''
       dwl is a compact, hackable compositor for Wayland based on wlroots. It is
@@ -126,9 +116,12 @@ stdenv.mkDerivation (finalAttrs: {
       - Tied to as few external dependencies as possible
     '';
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      evanwporter
+      miniharinn
+      ar4m1s
+    ];
     inherit (wayland.meta) platforms;
     mainProgram = "dwl";
   };
 })
-# TODO: custom patches from upstream website

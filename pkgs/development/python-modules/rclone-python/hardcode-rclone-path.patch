@@ -1,17 +1,18 @@
 diff --git a/rclone_python/rclone.py b/rclone_python/rclone.py
-index da399b4..e05365a 100644
+index f82aa50..ba86f2e 100644
 --- a/rclone_python/rclone.py
 +++ b/rclone_python/rclone.py
-@@ -43,7 +43,7 @@ def is_installed() -> bool:
+@@ -65,8 +65,7 @@ def is_installed() -> bool:
+     :return: True if rclone is correctly installed on the system or a valid custom executable path is set.
      """
-     :return: True if rclone is correctly installed on the system.
-     """
--    return which("rclone") is not None
+     # Check if rclone is in system PATH
+-    if which("rclone") is not None:
+-        return True
 +    return True
  
- 
- @__check_installed
-@@ -199,7 +199,7 @@ def copy(
+     # Check if a custom executable path was set
+     config = utils.Config()
+@@ -229,7 +228,7 @@ def copy(
          in_path,
          out_path,
          ignore_existing=ignore_existing,
@@ -20,7 +21,7 @@ index da399b4..e05365a 100644
          command_descr="Copying",
          show_progress=show_progress,
          listener=listener,
-@@ -234,7 +234,7 @@ def copyto(
+@@ -264,7 +263,7 @@ def copyto(
          in_path,
          out_path,
          ignore_existing=ignore_existing,
@@ -29,7 +30,7 @@ index da399b4..e05365a 100644
          command_descr="Copying",
          show_progress=show_progress,
          listener=listener,
-@@ -269,7 +269,7 @@ def move(
+@@ -299,7 +298,7 @@ def move(
          in_path,
          out_path,
          ignore_existing=ignore_existing,
@@ -38,7 +39,7 @@ index da399b4..e05365a 100644
          command_descr="Moving",
          show_progress=show_progress,
          listener=listener,
-@@ -304,7 +304,7 @@ def moveto(
+@@ -334,7 +333,7 @@ def moveto(
          in_path,
          out_path,
          ignore_existing=ignore_existing,
@@ -47,7 +48,7 @@ index da399b4..e05365a 100644
          command_descr="Moving",
          show_progress=show_progress,
          listener=listener,
-@@ -336,7 +336,7 @@ def sync(
+@@ -366,7 +365,7 @@ def sync(
      _rclone_transfer_operation(
          src_path,
          dest_path,
@@ -69,7 +70,7 @@ index b1d30fd..bc00cad 100644
  
      return stdout.split("\n")[0].replace("rclone ", "")
 diff --git a/rclone_python/scripts/update_hash_types.py b/rclone_python/scripts/update_hash_types.py
-index 92fbd0a..ef963cf 100644
+index 1887a10..06fca68 100755
 --- a/rclone_python/scripts/update_hash_types.py
 +++ b/rclone_python/scripts/update_hash_types.py
 @@ -14,7 +14,7 @@ def update_hashes(output_path: str):
@@ -82,21 +83,18 @@ index 92fbd0a..ef963cf 100644
  
      hashes = []
 diff --git a/rclone_python/utils.py b/rclone_python/utils.py
-index d4a8413..1b29bd8 100644
+index db73b98..bc090ef 100644
 --- a/rclone_python/utils.py
 +++ b/rclone_python/utils.py
-@@ -66,9 +66,9 @@ def run_rclone_cmd(
-     # otherwise the default rclone config path is used:
-     config = Config()
-     if config.config_path is not None:
--        base_command = f"rclone --config={config.config_path}"
-+        base_command = f"@rclone@ --config={config.config_path}"
-     else:
--        base_command = "rclone"
-+        base_command = "@rclone@"
+@@ -34,7 +34,7 @@ class Config:
+     _instance = None
+     _initialized = False
+     config_path = None
+-    executable_path = "rclone"
++    executable_path = "@rclone@"
  
-     # add optional arguments and flags to the command
-     args_str = args2string(args)
+     def __new__(cls, *args, **kwargs):
+         """Create a new instance of the Config class if it doesn't exist yet."""
 diff --git a/tests/test_copy.py b/tests/test_copy.py
 index 4ded5fa..1cae53b 100644
 --- a/tests/test_copy.py

@@ -7,13 +7,13 @@
 
 buildNimPackage (finalAttrs: {
   pname = "ttop";
-  version = "1.6.2";
+  version = "1.8.1";
 
   src = fetchFromGitHub {
     owner = "inv2004";
     repo = "ttop";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-+QQ5eLqEWZFCOyPKtYLWFZwt+8D2c87GvE3GyDpkiyE=";
+    hash = "sha256-xl7VQQ2h/qqVLaPhV0aBrhA1tHY9p4UiR7pLsWMchKw=";
   };
 
   lockFile = ./lock.json;

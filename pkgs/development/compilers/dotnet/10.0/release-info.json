@@ -1,5 +1,5 @@
 {
-  "tarballHash": "sha256-4KuapEN4/Fo3ggYosQ0n6cq9z+VGqOrRbNyqksA1p6A=",
-  "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.110-servicing.26326.116.centos.10-x64.tar.gz",
-  "artifactsHash": "sha256-dHNPENfgDMc0v4l8tvUVyrRO/JV6QDRtuBQ96Bfl9dY="
+  "tarballHash": "sha256-vKOwgfoyNhn5pWfh9BUud1w3DS8yBKQ4RuPudeOdWRA=",
+  "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.115-servicing.26529.108.centos.10-x64.tar.gz",
+  "artifactsHash": "sha256-6g6tQhurlEanq7EBurI5L7hwXhMaA5QAxefNqqmIPk8="
 }

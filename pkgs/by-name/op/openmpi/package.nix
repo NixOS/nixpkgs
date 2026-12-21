@@ -45,11 +45,11 @@ assert cudaSupport -> !rocmSupport;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openmpi";
-  version = "5.0.10";
+  version = "5.0.11";
 
   src = fetchurl {
     url = "https://www.open-mpi.org/software/ompi/v${lib.versions.majorMinor finalAttrs.version}/downloads/openmpi-${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-Cs7MT8IY5d69vLikHRgsaw8dKTkwFe12OyqR1dc3TMY=";
+    sha256 = "sha256-5mijxKzVDEHcIEyKbdmKYR4PJq+Jz2d1d/qb6KJpgAM=";
   };
 
   postPatch = ''
@@ -141,7 +141,10 @@ stdenv.mkDerivation (finalAttrs: {
     # https://www.open-mpi.org/faq/?category=buildcuda
     # NOTE: Open MPI requires the header files specifically, which are in the `include` output.
     (lib.withFeatureAs cudaSupport "cuda" (lib.getOutput "include" cudaPackages.cuda_cudart))
-    (lib.withFeatureAs cudaSupport "cuda-libdir" "${lib.getLib cudaPackages.cuda_cudart}/lib")
+    # Configure checks for cuMemFree in libcuda, provided at build time by the driver stub.
+    (lib.withFeatureAs cudaSupport "cuda-libdir"
+      "${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs"
+    )
     (lib.enableFeature cudaSupport "dlopen")
     (lib.withFeatureAs rocmSupport "rocm" rocmPackages.clr)
     (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
@@ -258,6 +261,14 @@ stdenv.mkDerivation (finalAttrs: {
         ''))
         (lib.concatStringsSep "\n")
       ]}
+
+      # Create an mpi.pc symlink for scalapack
+      ln -s $dev/lib/pkgconfig/ompi.pc $dev/lib/pkgconfig/mpi.pc
+    ''
+    # Verify that CUDA support is actually enabled (requires all CUDA-related
+    # `./configure` flags above).
+    + lib.optionalString cudaSupport ''
+      grep -Fx '#define MPIX_CUDA_AWARE_SUPPORT 1' "$dev/include/openmpi/mpiext/mpiext_cuda_c.h"
     '';
 
   postFixup = ''

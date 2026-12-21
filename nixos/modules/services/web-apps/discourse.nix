@@ -28,6 +28,23 @@ let
   databaseActuallyCreateLocally = cfg.database.createLocally && cfg.database.host == null;
 
   tlsEnabled = cfg.enableACME || cfg.sslCertificate != null || cfg.sslCertificateKey != null;
+
+  discordConsoleWrapper = pkgs.writeShellApplication {
+    name = "discourse-console";
+    runtimeInputs = with pkgs; [
+      util-linux
+    ];
+    text = ''
+      cd ${cfg.package}/share/discourse
+      exec runuser ${
+        lib.cli.toCommandLineShellGNU { } {
+          user = "discourse";
+          group = "discourse";
+        }
+      } -- ${lib.getExe' cfg.package.rubyEnv "bundle"} \
+         exec rails console -e production
+    '';
+  };
 in
 {
   options = {
@@ -644,8 +661,8 @@ in
       s3_role_arn = null;
       s3_role_session_name = null;
 
-      max_user_api_reqs_per_minute = 20;
-      max_user_api_reqs_per_day = 2880;
+      max_user_api_reqs_per_minute = 50;
+      max_user_api_reqs_per_day = 4000;
       max_admin_api_reqs_per_minute = 60;
       max_reqs_per_ip_per_minute = 200;
       max_reqs_per_ip_per_10_seconds = 50;
@@ -1078,8 +1095,10 @@ in
           RuntimeDirectory = "discourse-mail-receiver";
           RuntimeDirectoryMode = "0700";
           StateDirectory = "discourse-mail-receiver";
+          StateDirectoryMode = "0700";
           User = "discourse";
           Group = "discourse";
+          UMask = "0077";
         };
       }
     );
@@ -1103,9 +1122,7 @@ in
       settings.main = {
         smtpd_recipient_restrictions = "check_policy_service unix:private/discourse-policy";
         append_dot_mydomain = lib.mkDefault false;
-        compatibility_level = "2";
         smtputf8_enable = false;
-        smtpd_banner = lib.mkDefault "ESMTP server";
         smtpd_tls_chain_files =
           lib.optionals (cfg.sslCertificate != null && cfg.sslCertificateKey != null)
             [
@@ -1114,7 +1131,6 @@ in
             ];
         myhostname = lib.mkDefault cfg.hostname;
         mydestination = lib.mkDefault "localhost";
-        myorigin = cfg.hostname;
         relay_domains = [ cfg.hostname ];
       };
       transport = ''
@@ -1161,6 +1177,7 @@ in
 
     environment.systemPackages = [
       cfg.package.rake
+      discordConsoleWrapper
     ];
   };
 

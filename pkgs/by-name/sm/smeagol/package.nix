@@ -2,6 +2,10 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  pkg-config,
+  libgit2,
+  zlib,
+  zstd,
   versionCheckHook,
   nix-update-script,
 }:
@@ -9,6 +13,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "smeagol";
   version = "0.5.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "AustinWise";
@@ -18,6 +23,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-cd8PotJPNdwpXKpuHbMQ4aJeNewDhyRvctAHimVdLS8=";
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = [
+    libgit2
+    zlib
+    zstd
+  ];
 
   nativeInstallCheckInputs = [
     versionCheckHook

@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tailscale-exporter";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "adinhodovic";
     repo = "tailscale-exporter";
     tag = finalAttrs.version;
-    hash = "sha256-jIXKv+JGZK7+Ml8k9WdjucngXQugPRxYYAzSbGQLJMs=";
+    hash = "sha256-u5qPXAYXKRaoiopTPIC5pfwRXa95/ByIQvsg2u26yWU=";
   };
 
-  vendorHash = "sha256-NY0tyZu+k+EaDmUvVPuRlEWon4eZ08/gONpnV+rxi+w=";
+  vendorHash = "sha256-KxBZkWl1qWnAT2FvQYGGrM/mnXY+GAQl4/FIxBDgwCI=";
 
   subPackages = [
     "cmd/tailscale-exporter"

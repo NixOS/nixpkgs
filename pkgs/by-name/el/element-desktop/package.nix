@@ -5,17 +5,19 @@
   makeWrapper,
   makeDesktopItem,
   nodejs,
-  electron_42,
+  electron_45,
   element-web,
   callPackage,
   typescript_7,
+  node-gyp,
+  python3,
   tsx,
   sqlcipher,
   # command line arguments which are always set
   commandLineArgs ? "",
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_12,
   faketty,
   asar,
   copyDesktopItems,
@@ -24,19 +26,19 @@
 }:
 
 let
-  pnpm = pnpm_11;
-  electron = electron_42;
+  pnpm = pnpm_12;
+  electron = electron_45;
   seshat = callPackage ./seshat { };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "element-desktop";
-  version = "1.12.26";
+  version = "1.12.38";
 
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q9AV/jthbHnbESU/wvjdaCiMnIN6KQgAQ3cvEBvduTw=";
+    hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -46,11 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-R9YuNvrMurRaBxZqUPsUtZSFlSZ8nA7Bd/hlAMfAH+M=";
+    fetcherVersion = 5;
+    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
   };
 
-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+  env = {
+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    NX_DAEMON = "false";
+  };
 
   nativeBuildInputs = [
     asar
@@ -62,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmConfigHook
     tsx
     faketty
+    node-gyp
+    python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook
@@ -87,15 +96,25 @@ stdenv.mkDerivation (finalAttrs: {
     cd ../../
   '';
 
+  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    patchShebangs apps/*/node_modules/.bin packages/*/node_modules/.bin
+  '';
+
   # faketty is required to work around a bug in nx.
   # See: https://github.com/nrwl/nx/issues/22445
   buildPhase = ''
     runHook preBuild
 
+    # to prevent node-gyp from trying to download electron-headers
+    export npm_config_nodedir="${electron.headers}"
+
     export VERSION=${finalAttrs.version}
 
-    faketty pnpm -C apps/desktop exec nx build:ts
-    faketty pnpm -C apps/desktop exec nx build:res
+    # Not used here because we link element-web in installPhase, but electron-builder throws an error if it is not present
+    asar p ${element-web} apps/desktop/webapp.asar
+
+    faketty pnpm -C apps/desktop exec nx build:ts --outputStyle=static
+    faketty pnpm -C apps/desktop exec nx build:res --outputStyle=static
     pnpm -C apps/desktop exec electron-builder --dir -c.electronDist=electron-dist -c.electronVersion=${electron.version} -c.mac.identity=null
 
     cd apps/desktop
@@ -108,6 +127,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r $seshat tmp-app/node_modules/matrix-seshat
 
     asar pack tmp-app "$packed"
+
+    # element-web is linked into the output during installPhase.
+    find ./dist -name webapp.asar -delete
 
     runHook postBuild
   '';
@@ -149,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   # The desktop item properties should be kept in sync with data from upstream:
-  # https://github.com/element-hq/element-desktop/blob/develop/package.json
+  # https://github.com/element-hq/element-web/blob/develop/apps/desktop/package.json
   desktopItems = [
     (makeDesktopItem {
       name = "element-desktop";

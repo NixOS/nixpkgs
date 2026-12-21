@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "drbd";
-  version = "9.3.3";
+  version = "9.3.4";
 
   src = fetchurl {
     url = "https://pkg.linbit.com//downloads/drbd/9/drbd-${finalAttrs.version}.tar.gz";
-    hash = "sha256-p7+wFgcMMd8cc4VpyozF5fwzfdRJFH979i50bYfTjyE=";
+    hash = "sha256-ot5Lf/xD/autAbC/coO5EOtkAbD3iOM6Za6U/AWIVFw=";
   };
 
   hardeningDisable = [ "pic" ];
@@ -56,6 +56,5 @@ stdenv.mkDerivation (finalAttrs: {
       DRBD is a software-based, shared-nothing, replicated storage solution
       mirroring the content of block devices (hard disks, partitions, logical volumes, and so on) between hosts.
     '';
-    broken = kernel.kernelOlder "6.19" && kernel.kernelAtLeast "6.18";
   };
 })

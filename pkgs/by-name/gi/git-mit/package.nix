@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "6.5.3";
+  version = "6.6.3";
 in
 rustPlatform.buildRustPackage {
   pname = "git-mit";
@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
     owner = "PurpleBooth";
     repo = "git-mit";
     tag = "v${version}";
-    hash = "sha256-vk0TxbvjjFqyisyeet2s3mp7+aPb99Lp0iLU59+pNG0=";
+    hash = "sha256-VZDhHMtGFIxCFK7KHFvbwXBMTA+5+5r6NuJmYCtccOE=";
   };
 
-  cargoHash = "sha256-54s4Jnc6C6ysQnQ4AyxxghbTVVkud4KrZ9wLZ83OZmQ=";
+  cargoHash = "sha256-oPYIOcBal7exBdT1+z3JqywwCp00dY62YSzsnnPn/PE=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -31,10 +31,6 @@ rustPlatform.buildRustPackage {
     openssl
     zlib
   ];
-
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-  };
 
   meta = {
     description = "Minimalist set of hooks to aid pairing and link commits to issues";

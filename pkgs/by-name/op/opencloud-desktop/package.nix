@@ -12,12 +12,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencloud-desktop";
-  version = "4.0.0";
+  version = "5.0.0";
   src = fetchFromGitHub {
     owner = "opencloud-eu";
     repo = "desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f8R/q6oyMpPBW3viWoWZeRVrcHYX46JiNIdvONdaqQQ=";
+    hash = "sha256-BQ+JOIH4FcwRBbaLRD8Ka4nCs0g5nlIB5LNJ/6TU06k=";
   };
 
   buildInputs = [

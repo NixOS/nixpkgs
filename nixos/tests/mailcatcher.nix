@@ -1,8 +1,7 @@
-{ lib, ... }:
+{ ... }:
 
 {
   name = "mailcatcher";
-  meta.maintainers = [ lib.maintainers.aanderse ];
 
   nodes.machine =
     { pkgs, ... }:

@@ -8,7 +8,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "tailcat";
-  version = "0.6.0";
+  version = "0.8.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGo127Module (finalAttrs: {
     owner = "tailscale";
     repo = "tailcat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TwrEezNpn9ylDl7+Vo4XS/SaVOgU6h6PO1UWSrXnBWk=";
+    hash = "sha256-4XpH5YA9CrJrXBuAth6LlBm5DgYIa9fcB/ABNUUm+Sg=";
   };
 
-  vendorHash = "sha256-hpFVgsUKswE7g69EieoeKGPR1nVkcRmBhDKbnB2CDBg=";
+  vendorHash = "sha256-KBk5C52OoLe6sWisAuYaoYZF4mPuddEBqSOLaMegL4E=";
 
   subPackages = [ "cmd/tailcat" ];
 
@@ -58,7 +58,10 @@ buildGo127Module (finalAttrs: {
     homepage = "https://github.com/tailscale/tailcat";
     changelog = "https://github.com/tailscale/tailcat/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ sophronesis ];
+    maintainers = with lib.maintainers; [
+      sophronesis
+      mfrw
+    ];
     mainProgram = "tailcat";
   };
 })

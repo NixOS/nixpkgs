@@ -11,12 +11,12 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "streamlink";
-  version = "8.5.0";
+  version = "8.6.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-gIJwNzTfe+BzfE2b4d6/VyquZmnP5cWJFEGnoWNv8yA=";
+    hash = "sha256-02AqJim2LZNafdwvMdzqd5ezeAZU3My9XD3VtffjgMg=";
   };
 
   patches = [

@@ -21,14 +21,17 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
 
   stdenvNoCC.mkDerivation
   {
+    __structuredAttrs = true;
+    strictDeps = true;
+
     inherit pname;
-    version = "0-unstable-2026-08-24";
+    version = "0-unstable-2026-12-15";
 
     src = fetchFromGitLab {
       owner = "FreshDoctor";
       repo = "FairyWren-Icons";
-      rev = "03779cda0f6e8cd9f9a71e9e0f0984363d901358";
-      hash = "sha256-TbDQKkuz8BpeW2zcOCRw0SDH1zZAWpyHoENEWdLWlt0=";
+      rev = "1c235353206bd6c1a55917e782a74bfeb66ed322";
+      hash = "sha256-9to4T7WlgP/1rcM5Bt7Pg2LCLRe0+WbgYOO1sFRjhVs=";
     };
 
     propagatedBuildInputs = [
@@ -59,7 +62,7 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
       description = "FairyWren Icon Set";
       homepage = "https://gitlab.com/FreshDoctor/FairyWren-Icons";
       maintainers = with lib.maintainers; [ iamanaws ];
-      platforms = lib.platforms.all;
+      platforms = lib.platforms.linux;
       license = lib.licenses.gpl3Plus;
     };
   }

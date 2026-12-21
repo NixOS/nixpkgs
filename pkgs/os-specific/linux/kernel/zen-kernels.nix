@@ -18,7 +18,7 @@ in
 buildLinux (
   args
   // rec {
-    version = "7.2.3";
+    version = "7.3.10";
     pname = "linux-zen";
     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
     isZen = true;
@@ -27,7 +27,7 @@ buildLinux (
       owner = "zen-kernel";
       repo = "zen-kernel";
       rev = "v${version}-${suffix}";
-      sha256 = "033njpi0wrgq1619xncsz5ixzy1m2arqwdfnq11hng0j2qnxiw4h";
+      sha256 = "0i85pm2w287d2l2bgl92jqxyp1g905gr0x1jz1pbvcxc57q77b6f";
     };
 
     # This is based on the following source:
@@ -90,7 +90,7 @@ buildLinux (
       maintainers = with lib.maintainers; [
         thiagokokada
         jerrysm64
-        axertheaxe
+        eljamm
       ];
       teams = [ ];
       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads.";

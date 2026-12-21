@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyngrok";
-  version = "8.1.2";
+  version = "9.1.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-O1OD7H3EZGrA0EZDXrWMbNHLyaytcObe4BKwXcJbBwo=";
+    hash = "sha256-SRnxW7c2MKfVY3wMUMoNKnkAkS0hFs981aRGoeQqSoc=";
   };
 
   build-system = [ setuptools ];

@@ -3,25 +3,28 @@
   buildDunePackage,
   fetchFromGitHub,
   calendar,
-  cmdliner,
   eliom,
   js_of_ocaml-ppx_deriving_json,
   ocsigen-ppx-rpc,
+  ocsigen-dune-rules,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "ocsigen-toolkit";
-  version = "4.3.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "ocsigen";
     repo = "ocsigen-toolkit";
     tag = finalAttrs.version;
-    hash = "sha256-q6e8pacQ/F2vJeI4IqgyWI68J8qKq1vk3yRpI09BjLU=";
+    hash = "sha256-r1Lfc1XNgTntVswFC98vqWY+1AF9/Fj7ETFN7mTrsZM=";
   };
 
+  nativeBuildInputs = [
+    ocsigen-dune-rules
+  ];
+
   buildInputs = [
-    cmdliner
     js_of_ocaml-ppx_deriving_json
     ocsigen-ppx-rpc
   ];

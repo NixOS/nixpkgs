@@ -40,7 +40,6 @@
   pytest-asyncio,
   pytest-mock,
   pytestCheckHook,
-  tensorflow,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -49,7 +48,7 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "outlines-dev";
+    owner = "dottxt-ai";
     repo = "outlines";
     tag = finalAttrs.version;
     hash = "sha256-DPxtvaEbPv3go2WD9lqXB6AfTSmIA+MsqZwxXVcpyXk=";
@@ -119,12 +118,14 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-mock
     pytestCheckHook
-    tensorflow
   ];
 
   pytestFlags = [
     # FutureWarning: functools.partial will be a method descriptor in future Python versions; wrap it in enum.member() if you want to preserve the old behavior
     "-Wignore::FutureWarning"
+
+    # DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16
+    "-Wignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning"
   ];
 
   disabledTests = [
@@ -250,7 +251,7 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Structured text generation";
-    homepage = "https://github.com/outlines-dev/outlines";
+    homepage = "https://github.com/dottxt-ai/outlines";
     changelog = "https://github.com/dottxt-ai/outlines/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ lach ];

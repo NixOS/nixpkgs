@@ -9,6 +9,7 @@
   fetchNpmDeps,
   npmHooks,
   lib,
+  libgit2,
   libsoup_3,
   nodejs,
   openssh,
@@ -22,41 +23,55 @@
   rustfmt,
   clippy,
   writableTmpDirAsHomeHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "radicle-desktop";
-  version = "0.15.0";
+  version = "0.20.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromRadicle {
     seed = "seed.radicle.dev";
-    repo = "z4D5UCArafTzTQpDZNQRuqswh3ury";
-    tag = "releases/${finalAttrs.version}";
-    hash = "sha256-L5QfFvswU/iPgObhh09/SAlMRy5w+Qs1kXDGpY31wjA=";
+    repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+    tag = "releases/desktop/${finalAttrs.version}";
+    nonConeMode = true;
+    sparseCheckout = [
+      "/.prettierrc"
+      "/desktop"
+      "/package-lock.json"
+      "/package.json"
+      "/shared"
+    ];
     leaveDotGit = true;
     postFetch = ''
       git -C $out rev-parse --short HEAD > $out/.git_head
       rm -rf $out/.git
     '';
+    hash = "sha256-Ir091WAyqsZdYMqx6aGsc4XP3nCoDmNkoQ1FVhnNNSA=";
   };
 
   postPatch = ''
-    patchShebangs scripts/copy-katex-assets scripts/check-js scripts/check-rs
+    patchShebangs desktop/scripts/{copy-katex-assets,check-js,check-rs}
 
-    mkdir -p public/twemoji
-    cp -t public/twemoji -r -- ${finalAttrs.twemojiAssets}/assets/svg/*
-    : >scripts/install-twemoji-assets
+    mkdir -p desktop/public/twemoji
+    cp -t desktop/public/twemoji -r -- ${finalAttrs.twemojiAssets}/assets/svg/*
+    : >desktop/scripts/install-twemoji-assets
 
-    substituteInPlace scripts/check-rs \
+    substituteInPlace desktop/scripts/check-rs \
       --replace-fail "-Dwarnings" ""
   '';
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-4gRc/nNrOEi7PU+5bSsR22z3f55cINebSrlFQ1NGTfk=";
+    hash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
   };
 
-  cargoHash = "sha256-DZM1YX3lzCvKGtrSxxeJkinR91HFWe5SpdqQ+oP1Hgc=";
+  cargoHash = "sha256-25XlymGBeOFzVMQi7yeVf/cf8ms06Rtn1Co49Ck7Sw0=";
+
+  cargoRoot = "desktop";
+  buildAndTestSubdir = "desktop";
 
   twemojiAssets = fetchFromGitHub {
     owner = "twitter";
@@ -83,6 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     glib
     gtk3
+    libgit2
     libsoup_3
     openssl
   ]
@@ -104,6 +120,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkPhase = ''
     runHook preCheck
 
+    pushd desktop
     export RAD_PASSPHRASE=""
     rad auth --alias test
     bins="tests/tmp/bin/heartwood/$HW_RELEASE"
@@ -115,19 +132,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     npm run test:unit
     scripts/check-js
     scripts/check-rs
+    popd
 
     runHook postCheck
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   passthru = {
     inherit (finalAttrs) env;
-    updateScript = ./update.sh;
+    updateScript = nix-update-script { };
   };
 
   meta = {
     description = "Radicle desktop app";
-    homepage = "https://radicle.network/nodes/seed.radicle.dev/rad:z4D5UCArafTzTQpDZNQRuqswh3ury";
-    changelog = "https://radicle.network/nodes/seed.radicle.dev/rad:z4D5UCArafTzTQpDZNQRuqswh3ury/tree/CHANGELOG.md";
+    homepage = "https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+    changelog = "https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/desktop/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.unix;
     teams = [ lib.teams.radicle ];

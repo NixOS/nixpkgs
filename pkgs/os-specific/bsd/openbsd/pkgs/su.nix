@@ -1,12 +1,8 @@
-{
-  mkDerivation,
-}:
+{ mkDerivation }:
 mkDerivation {
   path = "usr.bin/su";
 
-  postPatch = ''
-    sed -i /BINMODE/d $BSDSRCDIR/usr.bin/su/Makefile
-  '';
+  makeFlags = [ "BINMODE=0555" ];
 
   meta.mainProgram = "su";
 }

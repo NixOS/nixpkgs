@@ -11,17 +11,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "gomuks-web";
-  version = "26.08";
+  version = "26.12";
+  tag = "v0.2612.0";
 
   src = fetchFromGitHub {
     owner = "gomuks";
     repo = "gomuks";
-    tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
-    hash = "sha256-2HjMHd6qUkRiF/XdP/iW7TT55tHnJHsLRCIakTf4DQc=";
+    inherit (finalAttrs) tag;
+    hash = "sha256-c9Dq7+tGvsf5Fg23YpB0OS1GllclfsOmKF1ccvW1fFc=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-EAzCVLxxB5n3exq/NXY3ORMcrHRh6LqONAzXp1n3sgg=";
+  vendorHash = "sha256-838ZwBCkSG5h/oN/2FQ0zc7tAhkaufjkvVAZoIBeZNQ=";
 
   nativeBuildInputs = [
     nodejs
@@ -37,7 +38,7 @@ buildGoModule (finalAttrs: {
     npmRoot = "web";
     npmDeps = fetchNpmDeps {
       src = "${finalAttrs.src}/web";
-      hash = "sha256-2QXKaUXe15svQQia1sWwab42vI68He3pBN7xiOZ+UKE=";
+      hash = "sha256-5Es2Eq0xfzoB9RzGqn3xdlX2xeo+OjpGl3wDeXqrBlc=";
     };
   };
 
@@ -50,7 +51,6 @@ buildGoModule (finalAttrs: {
   doCheck = false;
 
   tags = [
-    "goolm"
     "libheif"
     "sqlite_fts5"
   ];
@@ -83,7 +83,10 @@ buildGoModule (finalAttrs: {
     description = "Matrix client written in Go";
     homepage = "https://github.com/tulir/gomuks";
     license = lib.licenses.agpl3Only;
-    maintainers = [ lib.maintainers.zaphyra ];
+    maintainers = with lib.maintainers; [
+      zaphyra
+      logn
+    ];
     platforms = lib.platforms.unix;
   };
 })

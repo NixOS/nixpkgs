@@ -5,14 +5,13 @@
   fetchFromGitLab,
   makeBinaryWrapper,
   nix-update-script,
-  nodejs_22,
   ripgrep,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gitlab-duo";
-  version = "9.6.0";
+  version = "10.9.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +21,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "editor-extensions";
     repo = "gitlab-lsp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RhBR/Jpf/utucPvPbjSK7b9Homgqtdu7P1ANFzLJF1I=";
+    hash = "sha256-fWqB8TfW+jbSRrkH4VqQv2eG0i7wMCHXdYCYRqixtbA=";
   };
 
   # Upstream migrated from npm to bun (bun.lock) in v8.90.0. Vendor the fully
@@ -50,6 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       bun install \
         --cpu="*" \
         --os="*" \
+        --libc="*" \
         --frozen-lockfile \
         --ignore-scripts \
         --no-progress
@@ -69,14 +69,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Required: keeping store paths out of the FOD output keeps the hash stable.
     dontFixup = true;
 
-    outputHash = "sha256-a+E4ApBwIjesq6a1KkFfsTUpdQIPy6f3Nbqi4S0/FeA=";
+    outputHash = "sha256-qWEKRLUlhXeZjA6AoEIyBL3bV42lNtiv+FE5Iykqb1Y=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
 
   nativeBuildInputs = [
     bun
-    nodejs_22
     makeBinaryWrapper
     writableTmpDirAsHomeHook
   ];
@@ -103,7 +102,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # from npm, which is blocked by the Nix sandbox. --target=bun uses the
     # running bun binary itself as the standalone-executable template, which is
     # already patchelfd for NixOS.
-    bun build packages/cli/src/index.tsx \
+    bun build packages/cli/app/src/index.tsx \
       --compile \
       --target=bun \
       --minify \

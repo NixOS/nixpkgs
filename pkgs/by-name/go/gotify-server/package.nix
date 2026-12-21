@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gotify-server";
-  version = "3.1.0";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "gotify";
     repo = "server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s3oU6mEvhbguLHcLUaavDlR44EX7sDnd0SxrtbMCeyI=";
+    hash = "sha256-UZwqlELXqjt4q/q5IoHJ/UxQSY2Vz4gdTaGTbc5yqS0=";
   };
 
-  vendorHash = "sha256-ERRPIRZFhJN+QKEwBbZVUKTaTOLrlC+cb8yQNGHgMxg=";
+  vendorHash = "sha256-C4bTE/Y588PbVnSdG48PBqOxAFC2R45TMLs5MvGPono=";
 
   # No test
   doCheck = false;

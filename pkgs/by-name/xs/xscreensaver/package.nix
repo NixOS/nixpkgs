@@ -25,9 +25,9 @@
   perlPackages,
   appres,
   pkg-config,
-  systemd,
+  systemdLibs,
   forceInstallAllHacks ? true,
-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   nixosTests,
   replaceVars,
   wrapperPrefix ? "/run/wrappers/bin",
@@ -36,6 +36,9 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "xscreensaver";
   version = "6.15";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
@@ -75,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     perlPackages.MozillaCA
     perlPackages.perl
   ]
-  ++ lib.optionals withSystemd [ systemd ];
+  ++ lib.optionals withSystemd [ systemdLibs ];
 
   postPatch = ''
     pushd hacks
@@ -100,6 +103,8 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-app-defaults=${placeholder "out"}/share/xscreensaver/app-defaults"
   ];
+
+  enableParallelBuilding = true;
 
   # "marbling" has NEON code that mixes signed and unsigned vector types
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch "-flax-vector-conversions";

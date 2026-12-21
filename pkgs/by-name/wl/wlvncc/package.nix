@@ -5,10 +5,8 @@
   aml,
   cyrus_sasl,
   ffmpeg,
-  gnutls,
   libGL,
   libdrm,
-  libgcrypt,
   libjpeg,
   libpng,
   libxkbcommon,
@@ -47,10 +45,8 @@ stdenv.mkDerivation {
     aml
     cyrus_sasl
     ffmpeg
-    gnutls
     libGL
     libdrm
-    libgcrypt
     libjpeg
     libpng
     libxkbcommon
@@ -67,7 +63,10 @@ stdenv.mkDerivation {
   meta = {
     description = "Wayland Native VNC Client";
     homepage = "https://github.com/any1/wlvncc";
-    license = lib.licenses.gpl2Only;
+    license = with lib.licenses; [
+      isc
+      gpl2Only
+    ];
     maintainers = with lib.maintainers; [ teutat3s ];
     platforms = lib.platforms.linux;
     mainProgram = "wlvncc";

@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "homebridge";
-  version = "2.3.1";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "homebridge";
     repo = "homebridge";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5hJw+3hlEWjibd8GQZ0fTofFNWEplBg6/LkvudpbgEM=";
+    hash = "sha256-wa3Mo/swikn+nmRBpSbSMjQ19qhlEjENhAObBwCYQdU=";
   };
 
-  npmDepsHash = "sha256-csYFg6sl5AWM073Hf9tD/a4D2AHG/Wi2HXMPUC94D1I=";
+  npmDepsHash = "sha256-PXCRF3ZVsyIitPdAAWNiEOD61a+44yeT/S9sHXOXtIk=";
 
   meta = {
     description = "Lightweight emulator of iOS HomeKit API";

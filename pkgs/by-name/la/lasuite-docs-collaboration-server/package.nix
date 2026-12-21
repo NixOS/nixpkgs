@@ -13,20 +13,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lasuite-docs-collaboration-server";
-  version = "5.6.1";
+  version = "6.1.1";
 
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "docs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4nTE7pjrheas/OdtHCLok8mw0ZhcDL1pL2VFekPgmdI=";
+    hash = "sha256-dWVDTuvg/JRPCCLFJyVFO2997nR2tjPdSoj19qJCGJE=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/frontend";
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/src/frontend/yarn.lock";
-    hash = "sha256-fbq8XxqNCp2/Y8VE1OxdAdcfcCMwu721OByXzsyWnqM=";
+    hash = "sha256-z7AW5N1Qkz+YU7wawp1C+sAWggVtEDe5LnrN746wKHc=";
   };
 
   nativeBuildInputs = [
@@ -38,8 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
+  # 6.1.0 & 6.1.1 had new cases of these and this package is only here to allow people to migrate
+  # away from it, so let's take the easy route here.
+  dontCheckForBrokenSymlinks = true;
+
   yarnBuildScript = "COLLABORATION_SERVER";
   yarnBuildFlags = "run build";
+
+  preInstall = ''
+    yarn install --force --ignore-scripts --production=true --offline --ignore-engines --frozen-lockfile
+  '';
 
   installPhase = ''
     runHook preInstall

@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  config,
   # nixpkgs functions
   buildGoModule,
   callPackage,
@@ -21,10 +20,14 @@
   dailies,
   dasht,
   deno,
+  distant,
   direnv,
   fzf,
+  fzy,
   gawk,
   git,
+  gh,
+  glow,
   helm-ls,
   himalaya,
   htop,
@@ -32,8 +35,11 @@
   khard,
   kulala-core,
   languagetool,
+  llm-ls,
   libgit2,
+  manix,
   llvmPackages,
+  mcp-hub,
   neovim-unwrapped,
   nix,
   nodejs,
@@ -45,8 +51,8 @@
   slang-server,
   sqlite,
   sshfs,
+  sops,
   stylish-haskell,
-  tabnine,
   tmux,
   typescript_7,
   typescript-language-server,
@@ -58,6 +64,7 @@
   xwininfo,
   xxd,
   ycmd,
+  yq,
   zenity,
   zoxide,
   zsh,
@@ -254,6 +261,23 @@ assertNoAdditions {
     checkInputs = [ self.toggleterm-nvim ];
   };
 
+  atlas-nvim = super.atlas-nvim.overrideAttrs {
+    nvimSkipModules = [
+      # Requires Diffview plugin initialization to populate DiffviewGlobal.
+      "atlas.pulls.diff.diffview.keymaps"
+    ];
+    runtimeDeps = [
+      curl
+      gitMinimal
+    ];
+    checkInputs = with self; [
+      codediff-nvim
+      diffview-nvim
+      fzf-lua
+      snacks-nvim
+    ];
+  };
+
   augment-vim = super.augment-vim.overrideAttrs (old: {
     meta = old.meta // {
       license = with lib.licenses; [
@@ -354,6 +378,13 @@ assertNoAdditions {
       license = lib.licenses.cc-by-sa-30;
     };
   });
+
+  blender-nvim = super.blender-nvim.overrideAttrs {
+    dependencies = with self; [
+      nui-nvim
+      nui-components-nvim
+    ];
+  };
 
   blink-calc = super.blink-calc.overrideAttrs {
     dependencies = [ self.blink-cmp ];
@@ -795,16 +826,6 @@ assertNoAdditions {
     checkInputs = [ self.nvim-cmp ];
   };
 
-  cmp-tabnine = super.cmp-tabnine.overrideAttrs {
-    checkInputs = [ self.nvim-cmp ];
-    buildInputs = [ tabnine ];
-
-    postFixup = ''
-      mkdir -p $target/binaries/${tabnine.version}
-      ln -s ${tabnine}/bin/ $target/binaries/${tabnine.version}/${tabnine.passthru.platform}
-    '';
-  };
-
   cmp-tmux = super.cmp-tmux.overrideAttrs {
     checkInputs = [ self.nvim-cmp ];
     dependencies = [ tmux ];
@@ -928,8 +949,8 @@ assertNoAdditions {
     nvimSkipModules = [ "codesettings.build.cli" ];
   };
 
-  codewindow-nvim = super.codewindow-nvim.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
+  coerce-nvim = super.coerce-nvim.overrideAttrs {
+    dependencies = [ self.coop-nvim ];
   };
 
   colorful-menu-nvim = super.colorful-menu-nvim.overrideAttrs {
@@ -981,15 +1002,6 @@ assertNoAdditions {
     dependencies = [ self.completion-nvim ];
   };
 
-  completion-tabnine = super.completion-tabnine.overrideAttrs {
-    dependencies = [ self.completion-nvim ];
-    buildInputs = [ tabnine ];
-    postFixup = ''
-      mkdir -p $target/binaries
-      ln -s ${tabnine}/bin/TabNine $target/binaries/TabNine_$(uname -s)
-    '';
-  };
-
   conflict-marker-vim = super.conflict-marker-vim.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.mit;
@@ -1027,18 +1039,11 @@ assertNoAdditions {
   };
 
   copilot-lua = super.copilot-lua.overrideAttrs {
-    # Avoid copying the bundled 500MB language server into the plugin output.
-    preInstall = ''
-      rm -rf copilot/js
-    '';
-
-    postInstall = ''
-      mkdir -p $target/copilot
-      ln -s ${copilot-language-server}/share/copilot-language-server $target/copilot/js
-
-      substituteInPlace $target/lua/copilot/lsp/nodejs.lua \
-        --replace-fail "copilot/js/language-server.js" "copilot/js/main.js"
-      sed -i 's/version = "[^"]*"/version = "${copilot-language-server.version}"/' $target/lua/copilot/util.lua
+    # Use the packaged language server instead of the runtime installer.
+    postPatch = ''
+      substituteInPlace lua/copilot/config/server.lua \
+        --replace-fail 'custom_server_filepath = nil,' \
+        'custom_server_filepath = "${lib.getExe copilot-language-server}",'
     '';
 
     runtimeDeps = [
@@ -1186,6 +1191,15 @@ assertNoAdditions {
       license = lib.licenses.mit;
     };
   });
+
+  dadbod-grip-nvim = super.dadbod-grip-nvim.overrideAttrs {
+    # Optional pickers: these adapters probe for telescope/snacks with pcall and
+    # fall back to the built-in picker when the dependency is absent.
+    checkInputs = with self; [
+      snacks-nvim
+      telescope-nvim
+    ];
+  };
 
   dailies-nvim = super.dailies-nvim.overrideAttrs {
     runtimeDeps = [
@@ -1377,6 +1391,10 @@ assertNoAdditions {
           "let s:direnv_cmd = get(g:, 'direnv_cmd', '${lib.getBin direnv}/bin/direnv')"
     '';
   });
+
+  distant-nvim = super.distant-nvim.overrideAttrs {
+    runtimeDeps = [ distant ];
+  };
 
   dotnet-nvim = super.dotnet-nvim.overrideAttrs {
     dependencies = with self; [
@@ -1685,6 +1703,10 @@ assertNoAdditions {
     };
   });
 
+  glow-nvim = super.glow-nvim.overrideAttrs {
+    runtimeDeps = [ glow ];
+  };
+
   go-nvim = super.go-nvim.overrideAttrs {
     dependencies = with self; [
       nvim-treesitter
@@ -1833,7 +1855,7 @@ assertNoAdditions {
     runtimeDeps = [ xxd ];
   };
 
-  himalaya-vim = super.himalaya-vim.overrideAttrs {
+  himalaya-vim9 = super.himalaya-vim9.overrideAttrs {
     buildInputs = [ himalaya ];
     # Optional integrations
     checkInputs = with self; [
@@ -1955,10 +1977,6 @@ assertNoAdditions {
       license = lib.licenses.publicDomain;
     };
   });
-
-  iswap-nvim = super.iswap-nvim.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
 
   jdaddy-vim = super.jdaddy-vim.overrideAttrs (old: {
     meta = old.meta // {
@@ -2172,13 +2190,6 @@ assertNoAdditions {
     ];
   };
 
-  leap-ast-nvim = super.leap-ast-nvim.overrideAttrs {
-    dependencies = with self; [
-      leap-nvim
-      nvim-treesitter-legacy
-    ];
-  };
-
   leap-nvim = super.leap-nvim.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.mit;
@@ -2373,6 +2384,10 @@ assertNoAdditions {
     '';
   };
 
+  llm-nvim = super.llm-nvim.overrideAttrs {
+    runtimeDeps = [ llm-ls ];
+  };
+
   lsp-format-modifications-nvim = super.lsp-format-modifications-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
   };
@@ -2512,10 +2527,6 @@ assertNoAdditions {
       '';
     };
 
-  markid = super.markid.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   mason-lspconfig-nvim = super.mason-lspconfig-nvim.overrideAttrs {
     dependencies = with self; [
       mason-nvim
@@ -2564,9 +2575,14 @@ assertNoAdditions {
 
   mcphub-nvim = super.mcphub-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
+
     checkInputs = [
       # Required by mcphub.extensions.luali
       self.lualine-nvim
+    ];
+
+    runtimeDeps = [
+      mcp-hub
     ];
 
     nvimSkipModules = [
@@ -2769,7 +2785,6 @@ assertNoAdditions {
   neogit = super.neogit.overrideAttrs {
     # Optional diffview integration
     checkInputs = [ self.diffview-nvim ];
-    dependencies = [ self.plenary-nvim ];
     nvimSkipModules = [
       # E5108: Error executing lua ...vim-2024-06-13/lua/diffview/api/views/diff/diff_view.lua:13: attempt to index global 'DiffviewGlobal' (a nil value)
       # Requires diffview-nvim's plugin script to be sourced.
@@ -2844,6 +2859,15 @@ assertNoAdditions {
       neotest
       nvim-nio
     ];
+  };
+
+  neotest-busted = super.neotest-busted.overrideAttrs {
+    dependencies = with self; [
+      neotest
+      nvim-nio
+    ];
+    # Helper scripts are run in the project's Busted/LuaRocks environment.
+    nvimRequireCheck = "neotest-busted";
   };
 
   neotest-ctest = super.neotest-ctest.overrideAttrs {
@@ -3077,6 +3101,13 @@ assertNoAdditions {
     ];
   };
 
+  neovim-fuzzy = super.neovim-fuzzy.overrideAttrs {
+    runtimeDeps = [
+      fzy
+      ripgrep
+    ];
+  };
+
   neovim-project = super.neovim-project.overrideAttrs {
     dependencies = with self; [
       plenary-nvim
@@ -3138,6 +3169,13 @@ assertNoAdditions {
     };
   });
 
+  nightfox-nvim = super.nightfox-nvim.overrideAttrs {
+    nvimSkipModules = [
+      # Polyfill for Vim; replaces vim.log and breaks neovim's own runtime when required
+      "nightfox.lib.vim.init"
+    ];
+  };
+
   nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
     dependencies = [ self.nvim-lspconfig ];
   };
@@ -3164,12 +3202,12 @@ assertNoAdditions {
     };
   });
 
-  notmuch-nvim = super.notmuch-nvim.overrideAttrs {
+  notmuch-nvim = super.notmuch-nvim.overrideAttrs (old: {
     checkInputs = [
       notmuch
     ];
 
-    # NOTE: for best user experience, consider installing optional handlers to display attachements within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
+    # NOTE: for best user experience, consider installing optional handlers to display attachments within neovim. For instance: [ w3m catimg mupdf-headless pandoc zip ]
     # See https://github.com/yousefakbar/notmuch.nvim/blob/v0.4.0/lua/notmuch/handlers.lua for supported handlers.
     runtimeDeps = [
       file
@@ -3187,8 +3225,10 @@ assertNoAdditions {
           --replace-fail 'ffi.load("notmuch")' 'ffi.load("${notmuchLib}")'
       '';
 
-    meta.license = lib.licenses.mit;
-  };
+    meta = old.meta // {
+      license = lib.licenses.mit;
+    };
+  });
 
   NrrwRgn = super.NrrwRgn.overrideAttrs (old: {
     meta = old.meta // {
@@ -3200,6 +3240,10 @@ assertNoAdditions {
     dependencies = [ self.aniseed ];
   };
 
+  nui-components-nvim = super.nui-components-nvim.overrideAttrs {
+    dependencies = [ self.nui-nvim ];
+  };
+
   nvchad = super.nvchad.overrideAttrs {
     # You've signed up for a distro, providing dependencies.
     dependencies = with self; [
@@ -3209,7 +3253,7 @@ assertNoAdditions {
       nvim-cmp
       nvim-lspconfig
       telescope-nvim
-      nvim-treesitter-legacy
+      nvim-treesitter
       nvchad-ui
     ];
     nvimSkipModules = [
@@ -3232,8 +3276,10 @@ assertNoAdditions {
       "nvchad.cheatsheet.grid"
       "nvchad.cheatsheet.simple"
       "nvchad.blink.config"
+      "nvchad.au"
       # Circular dependency with base46
       "nvchad.utils"
+      "nvchad.themes.api"
     ];
   };
 
@@ -3250,7 +3296,7 @@ assertNoAdditions {
 
   nvim-biscuits = super.nvim-biscuits.overrideAttrs {
     dependencies = with self; [
-      nvim-treesitter-legacy
+      nvim-treesitter
       plenary-nvim
     ];
   };
@@ -3333,13 +3379,6 @@ assertNoAdditions {
     dependencies = [ self.nvim-dap ];
   };
 
-  nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs (old: {
-    dependencies = [ self.nvim-treesitter-legacy ];
-    meta = old.meta // {
-      license = lib.licenses.vim;
-    };
-  });
-
   nvim-fzf-commands = super.nvim-fzf-commands.overrideAttrs {
     dependencies = [ self.nvim-fzf ];
     # Requires global variable setup nvim_fzf_directory
@@ -3403,6 +3442,13 @@ assertNoAdditions {
       license = lib.licenses.gpl3Only;
     };
   });
+
+  nvim-jqx = super.nvim-jqx.overrideAttrs {
+    runtimeDeps = [
+      jq
+      yq
+    ];
+  };
 
   nvim-julia-autotest = super.nvim-julia-autotest.overrideAttrs (old: {
     meta = old.meta // {
@@ -3531,6 +3577,10 @@ assertNoAdditions {
     ];
   };
 
+  nvim-sops = super.nvim-sops.overrideAttrs {
+    runtimeDeps = [ sops ];
+  };
+
   nvim-teal-maker = super.nvim-teal-maker.overrideAttrs {
     postPatch = ''
       substituteInPlace lua/tealmaker/init.lua \
@@ -3574,44 +3624,8 @@ assertNoAdditions {
     callPackage ./nvim-treesitter/overrides.nix { } self super
   );
 
-  # TODO: raise warning at 26.05; drop at 26.11
-  nvim-treesitter-legacy =
-    let
-      drv = super.nvim-treesitter-legacy.overrideAttrs (
-        callPackage ./nvim-treesitter-legacy/overrides.nix { } self super
-      );
-    in
-    if config.allowAliases then
-      lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv
-    else
-      drv;
-
-  nvim-treesitter-pairs = super.nvim-treesitter-pairs.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-pyfold = super.nvim-treesitter-pyfold.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-refactor = super.nvim-treesitter-refactor.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-sexp = super.nvim-treesitter-sexp.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
   nvim-treesitter-textobjects = super.nvim-treesitter-textobjects.overrideAttrs {
     dependencies = [ self.nvim-treesitter ];
-  };
-
-  nvim-treesitter-textobjects-legacy = super.nvim-treesitter-textobjects-legacy.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
-  };
-
-  nvim-treesitter-textsubjects = super.nvim-treesitter-textsubjects.overrideAttrs {
-    dependencies = [ self.nvim-treesitter-legacy ];
   };
 
   nvim-ufo = super.nvim-ufo.overrideAttrs {
@@ -4114,10 +4128,6 @@ assertNoAdditions {
     };
   });
 
-  rust-tools-nvim = super.rust-tools-nvim.overrideAttrs {
-    dependencies = [ self.nvim-lspconfig ];
-  };
-
   rustaceanvim = super.rustaceanvim.overrideAttrs {
     checkInputs = [
       # Optional integration
@@ -4301,12 +4311,6 @@ assertNoAdditions {
       ];
     }
   );
-
-  srcery-vim = super.srcery-vim.overrideAttrs (old: {
-    meta = old.meta // {
-      license = lib.licenses.mit;
-    };
-  });
 
   starrynight = super.starrynight.overrideAttrs (old: {
     meta = old.meta // {
@@ -4569,6 +4573,10 @@ assertNoAdditions {
     ];
   };
 
+  telescope-manix = super.telescope-manix.overrideAttrs {
+    runtimeDeps = [ manix ];
+  };
+
   telescope-media-files-nvim = super.telescope-media-files-nvim.overrideAttrs {
     dependencies = with self; [
       telescope-nvim
@@ -4661,6 +4669,13 @@ assertNoAdditions {
       license = lib.licenses.mit;
     };
   });
+
+  tiny-code-action-nvim = super.tiny-code-action-nvim.overrideAttrs {
+    nvimSkipModules = [
+      # test for optional previewer
+      "tiny-code-action.previewers.snacks"
+    ];
+  };
 
   tmux-complete-vim = super.tmux-complete-vim.overrideAttrs {
     # Vim plugin with optional nvim-compe lua module
@@ -4930,8 +4945,8 @@ assertNoAdditions {
 
   vim-agda = super.vim-agda.overrideAttrs {
     preFixup = ''
-      substituteInPlace "$out"/autoload/agda.vim \
-        --replace-fail "jobstart(['agda'" "jobstart(['${agda}/bin/agda'"
+      substituteInPlace "$out"/ftplugin/agda.vim \
+        --replace-fail "let g:agda_executable = 'agda'" "let g:agda_executable = '${agda}/bin/agda'"
     '';
   };
 
@@ -5068,6 +5083,16 @@ assertNoAdditions {
       license = lib.licenses.vim;
     };
   });
+
+  vim-dadbod-manager-ui = super.vim-dadbod-manager-ui.overrideAttrs {
+    # Only vim-dadbod: the drawer this plugin extends is vendored, and upstream
+    # states that a separate vim-dadbod-ui "must not be installed next to it",
+    # so it is deliberately not listed here.
+    dependencies = [ self.vim-dadbod ];
+
+    doInstallCheck = true;
+    vimCommandCheck = "DBManager";
+  };
 
   vim-dadbod-ui = super.vim-dadbod-ui.overrideAttrs {
     dependencies = [ self.vim-dadbod ];

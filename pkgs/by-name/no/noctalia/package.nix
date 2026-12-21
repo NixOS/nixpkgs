@@ -13,6 +13,7 @@
   autoAddDriverRunpath,
   installShellFiles,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 
   # libraries
   cairo,
@@ -23,6 +24,7 @@
   harfbuzz,
   jemalloc,
   libGL,
+  libheif,
   libical,
   libjxl,
   libqalculate,
@@ -50,19 +52,20 @@
 
   # runtime
   gitMinimal,
+  gsettings-desktop-schemas,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "noctalia";
-  version = "5.0.1";
+  version = "5.8.0";
 
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "noctalia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-diS3b69rt/IqehH/8Tsd8/JEQmogVc1ml6FP+iTwBzg=";
+    hash = "sha256-1Osaq+yF35yA671/SF37JNG2DXWeAKyj2Gpc/7yesyc=";
   };
 
   strictDeps = true;
@@ -75,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     autoAddDriverRunpath
     installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
@@ -86,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
     harfbuzz
     jemalloc
     libGL
+    libheif
     libical
     libjxl
     libqalculate
@@ -125,10 +130,12 @@ stdenv.mkDerivation (finalAttrs: {
       --zsh <($out/bin/noctalia completions zsh)
   '';
 
-  # plugins are installed by cloning their repos
+  # plugins are installed by cloning their repos; the icon theme is read and
+  # color-scheme written through the org.gnome.desktop.interface GSettings schema
   postFixup = ''
     wrapProgram $out/bin/noctalia \
-      --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
+      --suffix PATH : ${lib.makeBinPath [ gitMinimal ]} \
+      --suffix XDG_DATA_DIRS : ${glib.getSchemaDataDirPath gsettings-desktop-schemas}
   '';
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
@@ -138,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
     gitMinimal
   ];
 
-  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  doInstallCheck = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

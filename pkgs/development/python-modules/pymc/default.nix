@@ -9,6 +9,7 @@
 
   # dependencies
   arviz,
+  better-optimize,
   cachetools,
   cloudpickle,
   matplotlib,
@@ -23,15 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymc";
-  version = "6.3.2";
+  version = "6.5.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pymc-devs";
     repo = "pymc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0s0Yzp+f/Yij9LOzH2ZUoqoCiMFzm9cd8v0CfZc6uco=";
+    hash = "sha256-V6zTwg497J/F78wRb9y/1EJ4+HwJrm2rDr8/fqNQJTo=";
   };
 
   build-system = [
@@ -44,6 +44,7 @@ buildPythonPackage (finalAttrs: {
   ];
   dependencies = [
     arviz
+    better-optimize
     cachetools
     cloudpickle
     # `matplotlib` is an undeclared runtime dependency: the default (`progressbar = True`) sampling

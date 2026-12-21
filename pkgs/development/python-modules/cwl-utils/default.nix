@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cwl-utils";
-  version = "0.43";
+  version = "0.47";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "common-workflow-language";
     repo = "cwl-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B71B3cpf+ClbhIpUuhtu/deAECLkQEjpspor6jhi2is=";
+    hash = "sha256-d62CuSsusG4tDCu2hhXAmd7tErYACPsbzcFTV77PgW0=";
   };
 
   build-system = [ hatchling ];

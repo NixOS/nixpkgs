@@ -2,17 +2,16 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   which,
   autoconf,
   automake,
   flex,
   bison,
   kernel,
-  glibc,
   perl,
   libtool_2,
   libkrb5,
+  nixosTests,
 }:
 
 let
@@ -27,20 +26,8 @@ stdenv.mkDerivation {
   version = "${version}-${kernel.modDirVersion}";
   inherit src;
 
-  patches = [
-    # LINUX: Disable osi_dnlc
-    (fetchpatch {
-      url = "https://gerrit.openafs.org/changes/16927/revisions/a3bd427be8437a38c96ac34ef8216e58ab999945/patch";
-      hash = "sha256-q0AOGpWL1r2hMLQgowMBkfOcEvhXEhXVLe1A/tlawFo=";
-      decode = "base64 -d";
-    })
-    # linux: replace strncpy with strscpy
-    (fetchpatch {
-      url = "https://gerrit.openafs.org/changes/16928/revisions/5f04ae748a1ede14882174a81dfa38baa2e66a20/patch";
-      hash = "sha256-fwzRzS799Y68l29vlzIAmHLda57gToLippgNMKWfWaw=";
-      decode = "base64 -d";
-    })
-  ];
+  __structuredAttrs = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoconf
@@ -64,20 +51,14 @@ stdenv.mkDerivation {
     "--with-gssapi"
   ];
 
+  buildFlags = [
+    "V=1"
+    "only_libafs"
+  ];
+
   preConfigure = ''
     patchShebangs .
-    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
-      echo "Patch /usr/include and /usr/src in $i"
-      substituteInPlace $i \
-        --replace "/usr/include" "${glibc.dev}/include" \
-        --replace "/usr/src" "${kernelBuildDir}"
-    done
-
     ./regen.sh -q
-  '';
-
-  buildPhase = ''
-    make V=1 only_libafs
   '';
 
   installPhase = ''
@@ -86,14 +67,17 @@ stdenv.mkDerivation {
     xz -f ${modDestDir}/libafs.ko
   '';
 
+  passthru.tests = { inherit (nixosTests) openafs; };
+
   meta = {
     description = "Open AFS client kernel module";
     homepage = "https://www.openafs.org";
+    changelog = "https://www.openafs.org/dl/openafs/${version}/ChangeLog";
     license = lib.licenses.ipl10;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      andersk
-      spacefrogg
+    maintainers = [
+      lib.maintainers.andersk
+      lib.maintainers.spacefrogg
     ];
   };
 }

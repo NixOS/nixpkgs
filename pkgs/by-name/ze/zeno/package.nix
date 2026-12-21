@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "zeno";
-  version = "2.0.26";
+  version = "2.0.29";
 
   src = fetchFromGitHub {
     owner = "internetarchive";
     repo = "Zeno";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DuiAQKG25qFiGCAyZF9IonOGE/IZyDbowI/ZYdoQqIg=";
+    hash = "sha256-7GReMqZXrYuLBl73WF88tAIUSqUgXvukHJlhuMhiU1A=";
   };
 
-  vendorHash = "sha256-BBPhbJT99b/rPyrGrEKAWs3/YRGVFBMOMiC1FzbIlLI=";
+  vendorHash = "sha256-Rg2T1li/aGKL5Ai7+v/b5hrnYgP0wRp7f8yCjUrJdzM=";
 
   env.CGO_ENABLED = true;
   ldFlags = [

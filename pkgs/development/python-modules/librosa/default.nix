@@ -22,7 +22,6 @@
   soxr,
 
   # tests
-  packaging,
   pytest-cov-stub,
   pytest-mpl,
   pytestCheckHook,
@@ -33,20 +32,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "librosa";
-  version = "1.0.0";
+  version = "1.1.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "librosa";
     repo = "librosa";
     tag = finalAttrs.version;
     fetchSubmodules = true; # for test data
-    hash = "sha256-+RjGbnAP0rYjRe/QVwKsCUIhRZM8DzY1JnmoJvDagwM=";
+    hash = "sha256-qfOdVyz06+5ferQc+9gvDLUOQ4tdYKyWHGd9mOjFT6Q=";
   };
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [
+    # Only `lazy.attach_stub` is used, which is available in 0.4
+    "lazy_loader"
+  ];
   dependencies = [
     decorator
     joblib
@@ -67,7 +69,6 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "librosa" ];
 
   nativeCheckInputs = [
-    packaging
     pytest-cov-stub
     pytest-mpl
     pytestCheckHook
@@ -77,22 +78,23 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ finalAttrs.passthru.optional-dependencies.display;
 
-  # Prevents 'Fatal Python error: Aborted' on darwin during checkPhase
-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    export MPLBACKEND="Agg"
-  '';
-
   disabledTests = [
-    # requires network access
+    # Require internet access
     "test_cite_badversion"
+    "test_cite_missing_bib_entry"
     "test_cite_released"
     "test_cite_unreleased"
+    "test_core_phase3_return_types"
     "test_example"
     "test_example_info"
+    "test_hybrid_tempogram_deprecations"
+    "test_interp_variable_grids"
     "test_load_resample"
     "test_loadx"
+    "test_stream_file_and_bridge_parity"
+    "test_stream_invalid_sources_and_bounds"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # AssertionError (numerical comparison fails)
     "test_beat_track_multi"
     "test_beat_track_multi_bpm_vector"
@@ -101,6 +103,7 @@ buildPythonPackage (finalAttrs: {
     "test_nnls_matrix"
     "test_nnls_multiblock"
     "test_onset_detect"
+    "test_onset_strength_complex_phase_reset"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Flaky (numerical comparison fails)

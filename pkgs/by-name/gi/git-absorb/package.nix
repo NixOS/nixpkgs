@@ -7,11 +7,16 @@
   rustPlatform,
   installShellFiles,
   which,
+  pkg-config,
+  libgit2,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "git-absorb";
   version = "0.9.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tummychow";
@@ -23,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     asciidoc
     installShellFiles
+    pkg-config
     which # used by Documentation/Makefile
   ];
 
@@ -30,6 +36,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeCheckInputs = [
     gitMinimal
+  ];
+
+  buildInputs = [
+    libgit2
+    zlib
   ];
 
   postInstall = ''

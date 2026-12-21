@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lizard";
-  version = "1.24.0";
+  version = "1.24.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "terryyin";
     repo = "lizard";
     tag = finalAttrs.version;
-    hash = "sha256-npxnl9QrsAMLgrSDGsmWTb17VLwJ9sYCi9dhROCblhg=";
+    hash = "sha256-3TlIbG4xfV8aJB9oTYAcAEdGt0jgZhWbqkY1KOp2TRI=";
   };
 
   build-system = [ setuptools ];

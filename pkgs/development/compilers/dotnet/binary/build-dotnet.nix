@@ -176,15 +176,18 @@ mkWrapper type (
         --add-needed libicuuc.so \
         $out/share/dotnet/shared/Microsoft.NETCore.App/*/libcoreclr.so \
         $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Globalization.Native.so \
-        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
+        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host \
+        $out/share/dotnet/sdk/*/libdotnet-aot.so
       patchelf \
         --add-needed libgssapi_krb5.so \
         $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Net.Security.Native.so \
-        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
+        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host \
+        $out/share/dotnet/sdk/*/libdotnet-aot.so
       patchelf \
         --add-needed libssl.so \
         $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Security.Cryptography.Native.OpenSsl.so \
-        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
+        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host \
+        $out/share/dotnet/sdk/*/libdotnet-aot.so
     '';
 
     # fixes: Could not load ICU data. UErrorCode: 2
@@ -243,7 +246,7 @@ mkWrapper type (
             "7"
           ])
           [
-            "Dotnet SDK ${version} is EOL, please use 8.0 (LTS) or 9.0 (Current)"
+            "Dotnet SDK ${version} is EOL, please use 10.0 (LTS) or 11.0 (Current)"
           ];
     };
   })

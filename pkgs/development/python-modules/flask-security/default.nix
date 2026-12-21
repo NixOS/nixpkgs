@@ -51,14 +51,14 @@
 
 buildPythonPackage rec {
   pname = "flask-security";
-  version = "5.8.2";
+  version = "5.8.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets-eco";
     repo = "flask-security";
     tag = version;
-    hash = "sha256-WRhQqSSlPKqY/NxqPCG3izYy782vCq6JGRzReL8Qwqw=";
+    hash = "sha256-kKYsg1dmIgIOJ3b78x+8wzXsqKqsYg18rM9jcO8mt6w=";
   };
 
   build-system = [ flit-core ];

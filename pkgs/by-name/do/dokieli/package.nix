@@ -1,34 +1,38 @@
 {
   lib,
   fetchFromGitHub,
-  unstableGitUpdater,
   makeWrapper,
-  writeShellApplication,
-  _experimental-update-script-combinators,
-  nix,
   serve,
   stdenv,
   xsel,
   yarn-berry_4,
+  bashNonInteractive,
+  nix-update-script,
 }:
 let
   yarn-berry = yarn-berry_4;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dokieli";
-  version = "0-unstable-2026-08-10";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "dokieli";
     repo = "dokieli";
-    rev = "c23e80e4fe54a2ad20f36a9f21a0987f5e3e4505";
-    hash = "sha256-ZwK+MxrTodDvvJuQCIhcDkluor4ri856m/WhcVRwfzo=";
+    rev = "13e1da17dc7b4990c6ecb94bef3a3b66efbb27f8";
+    hash = "sha256-rLp8wan0lK1jWSNhaLfhriaUls/QRz2SUN6RKRFcOJo=";
   };
+
+  # fails in `preInstall` without doing this
+  postPatch = ''
+    substituteInPlace package.json \
+      --replace-fail "postinstall" "dont-postinstall"
+  '';
 
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-AqmUWgVDksQeBKcC8mpq1xgQ5NcHTjX/YSgm9J+feBs=";
+    hash = "sha256-ymqoLFnVKyxko9CWBilNucdP+KXquSwcvzcae8omQt8=";
   };
 
   buildPhase = ''
@@ -37,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
     yarn build
 
     runHook postBuild
+  '';
+
+  # Save space by removing non-production deps before install
+  preInstall = ''
+    yarn workspaces focus -A --production
   '';
 
   installPhase = ''
@@ -48,10 +57,17 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     yarn-berry
     yarn-berry.yarnBerryConfigHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of scripts/package-extension.sh
   ];
 
   postFixup = ''
@@ -60,21 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
       --chdir $out
   '';
 
-  passthru = {
-    updateScriptSrc = unstableGitUpdater { };
-    updateScriptDeps = writeShellApplication {
-      name = "update-dokieli-berry-deps";
-      runtimeInputs = [
-        nix
-        yarn-berry.yarn-berry-fetcher
-      ];
-      text = lib.strings.readFile ./updateDeps.sh;
-    };
-    updateScript = _experimental-update-script-combinators.sequence [
-      finalAttrs.passthru.updateScriptSrc
-      (lib.getExe finalAttrs.passthru.updateScriptDeps)
-    ];
-  };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Clientside editor for decentralised article publishing, annotations and social interactions";

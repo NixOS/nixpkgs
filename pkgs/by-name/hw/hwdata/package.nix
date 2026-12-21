@@ -6,16 +6,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hwdata";
-  version = "0.410";
+  version = "0.413";
 
   src = fetchFromGitHub {
     owner = "vcrhonek";
     repo = "hwdata";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-9yw0z1fTcUjb2oWSFj91wY3W8GgPDqnqFMTpoR36mak=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-dI+81k2aLuARqK32aWV/UYUuWQSq9UbJ9psNBdt2iUY=";
   };
 
+  strictDeps = true;
+
   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/vcrhonek/hwdata";

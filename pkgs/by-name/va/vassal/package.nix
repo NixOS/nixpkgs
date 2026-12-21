@@ -13,11 +13,11 @@
 
 stdenv.mkDerivation rec {
   pname = "VASSAL";
-  version = "3.7.27";
+  version = "3.8.4";
 
   src = fetchzip {
     url = "https://github.com/vassalengine/vassal/releases/download/${version}/${pname}-${version}-linux.tar.bz2";
-    sha256 = "sha256-JhXphO9LxDajruvPT/lbzC9dHyhRAAdyY+lgPuoBkrI=";
+    sha256 = "sha256-GYncvpeC+TgrjslQMXI8nnfqxJPrLkgc2fLvqKuwMaM=";
   };
 
   buildInputs = [

@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "katana";
-  version = "1.7.0";
+  version = "1.9.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "projectdiscovery";
     repo = "katana";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LJufz8KXFKai9Ntdc7/zpblS8xQTzbiEWruFVCu59m4=";
+    hash = "sha256-WRMzoJoOx8q9QSKOwNBu202+iumc2i6SFFxfMlynA6g=";
   };
 
-  vendorHash = "sha256-1QfmMsgbsrUwRd7ZAgvhwsRCuae3Pc5MYb+p59AsRU4=";
+  vendorHash = "sha256-XN2/NB39I/c3XVNWflXjc3Klwh/ZcuxsXVow4wmVwkg=";
 
   subPackages = [ "cmd/katana" ];
 

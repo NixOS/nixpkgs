@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "argo-rollouts";
-  version = "1.10.0";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "argoproj";
     repo = "argo-rollouts";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-DEpMNK/NDXykfYDWUCvLm+zoNaQ4YRGExznJoW3l5F0=";
+    sha256 = "sha256-pj6vacsOwyJIejpFIphNkeOdyfQLwpndnIgcAaA1jzw=";
   };
 
-  vendorHash = "sha256-UccmVVb640CnhmByMc/pB+RyYoDdgBX88U3zhcQ/jpg=";
+  vendorHash = "sha256-0BzrO/eECJS+pfEVhTCxuexiOuqsaYVcC4/wMAeYVTw=";
 
   # Disable tests since some test fail because of missing test data
   doCheck = false;

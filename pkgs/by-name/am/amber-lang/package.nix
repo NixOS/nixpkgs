@@ -2,6 +2,8 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
+  pkg-config,
+  libgit2,
   bc,
   util-linux,
   makeWrapper,
@@ -16,14 +18,14 @@
   zsh,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "amber-lang";
   version = "0.6.0-alpha";
 
   src = fetchFromGitHub {
     owner = "amber-lang";
     repo = "amber";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-pyMsxb9XPtseroH2MORhMOg9+iaLyoxmgpUTCej+i+Y=";
   };
 
@@ -32,7 +34,10 @@ rustPlatform.buildRustPackage rec {
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
+    pkg-config
   ];
+
+  buildInputs = [ libgit2 ];
 
   nativeCheckInputs = [
     bash
@@ -104,4 +109,4 @@ rustPlatform.buildRustPackage rec {
       ilai-deutel
     ];
   };
-}
+})

@@ -17,19 +17,19 @@
   libarchive,
   libgee,
   libsoup_3,
+  libyaml,
   sdl3,
-  libnotify,
-  appstream,
+  sqlite,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "protonplus";
-  version = "0.6.6";
+  version = "0.6.10";
 
   src = fetchFromGitHub {
     owner = "Vysp3r";
     repo = "protonplus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-A7HsEeGPX0pdNdk9beZw+vqwS/WTHLHpeLp9X7Cz/nI=";
+    hash = "sha256-4o7pbUpW4Lf27ObtHDnEHFhrOvJVxdvBbDFTTTrbYU4=";
   };
 
   nativeBuildInputs = [
@@ -50,9 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
     libarchive
     libgee
     libsoup_3
+    libyaml
     sdl3
-    libnotify
-    appstream
+    sqlite
   ];
 
   passthru = {

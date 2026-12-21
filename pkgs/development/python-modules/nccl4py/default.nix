@@ -22,29 +22,47 @@
 
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "nccl4py";
-  # `nccl4py` is versioned independently of `nccl` and should be the same as the contents of
-  # `${cudaPackages.nccl.src}/bindings/nccl4py/nccl/core/_version.py`
-  version = "0.5.0";
+  # `nccl4py` is versioned independently of `nccl` and should be the same as the `nccl4py-v*` tag
+  # the sources are fetched from.
+  version = "0.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "nccl";
     tag = "nccl4py-v${finalAttrs.version}";
-    hash = "sha256-f9hOqRJSC/tuRUAN6qKRaItHR62dG7mu1rtw9nJQhic=";
+    hash = "sha256-JXdsmGdtLZ3kZGJcQVMwaYZP5AWAHcA2Mqe4HndW+Cs=";
   };
   sourceRoot = "${finalAttrs.src.name}/bindings/nccl4py";
 
-  postPatch = ''
-    substituteInPlace nccl/bindings/_internal/nccl_linux.pyx \
-      --replace-fail \
-        'from cuda.pathfinder import load_nvidia_dynamic_lib' \
-        'from posix.dlfcn cimport dlopen, RTLD_GLOBAL, RTLD_NOW' \
-      --replace-fail \
-        'cdef uintptr_t handle = load_nvidia_dynamic_lib("nccl")._handle_uint' \
-        'cdef uintptr_t handle = <uintptr_t>dlopen("${lib.getLib cudaPackages.nccl}/lib/libnccl.so.2", RTLD_NOW | RTLD_GLOBAL)'
-  '';
+  postPatch =
+    # Upstream infers the version from the git metadata of the `nccl` repository, which is not
+    # available when building from the source tarball.
+    ''
+      substituteInPlace pyproject.toml \
+        --replace-fail \
+          'dynamic = ["version"]' \
+          'version = "${finalAttrs.version}"' \
+        --replace-fail '"setuptools-scm>=10.2,<11",' ""
+    ''
+    # `cuda.pathfinder` cannot locate `libnccl` in the nix store
+    + ''
+      substituteInPlace nccl/bindings/_internal/nccl_linux.pyx \
+        --replace-fail \
+          'from cuda.pathfinder import load_nvidia_dynamic_lib' \
+          'from posix.dlfcn cimport dlopen, RTLD_GLOBAL, RTLD_NOW' \
+        --replace-fail \
+          'cdef uintptr_t handle = load_nvidia_dynamic_lib("nccl")._handle_uint' \
+          'cdef uintptr_t handle = <uintptr_t>dlopen("${lib.getLib cudaPackages.nccl}/lib/libnccl.so.2", RTLD_NOW | RTLD_GLOBAL)'
+
+      substituteInPlace nccl/core/utils.py \
+        --replace-fail \
+          'from cuda.pathfinder import load_nvidia_dynamic_lib' \
+          "" \
+        --replace-fail \
+          'load_nvidia_dynamic_lib("nccl").abs_path' \
+          '"${lib.getLib cudaPackages.nccl}/lib/libnccl.so.2"'
+    '';
 
   build-system = [
     cython
@@ -90,7 +108,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
         }
         ''
           LD_LIBRARY_PATH="${lib.getLib cudaPackages.cuda_cudart}/lib/stubs" \
-              python -c 'from nccl.bindings import nccl; print(nccl.get_version())'
+              python -c 'from nccl.core import get_version; v = get_version(); print(v); assert v.libnccl is not None'
           touch $out
         '';
   };
@@ -104,7 +122,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     changelog = "https://github.com/NVIDIA/nccl/releases/tag/${finalAttrs.src.tag}";
     # `cudaPackages.nccl` is BSD3 but the bindings are licensed under
     # Apache License 2.0
-    license = lib.licenses.bsd3;
+    license = lib.licenses.asl20;
     teams = [ lib.teams.cuda ];
     maintainers = with lib.maintainers; [
       GaetanLepage

@@ -8,15 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sqlit-tui";
-  version = "1.6.3";
+  version = "1.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Maxteabag";
     repo = "sqlit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KV89xPmyTDL/VaViyPn9bosTQsnBER5AeGaiFWLU1Xc=";
+    hash = "sha256-/10m3+awwhr9BZzXV+eiOLzzVozpn2YtpROr46N4vIs=";
   };
 
   build-system = with python3Packages; [

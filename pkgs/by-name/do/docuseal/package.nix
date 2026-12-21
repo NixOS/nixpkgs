@@ -53,8 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
       finalAttrs.rubyEnv
     ];
 
-    RAILS_ENV = "production";
-    NODE_ENV = "production";
+    strictDeps = true;
+
+    env = {
+      RAILS_ENV = "production";
+      NODE_ENV = "production";
+    };
 
     # no idea how to patch ./bin/shakapacker. instead we execute the two bundle exec commands manually
     buildPhase = ''
@@ -75,6 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       runHook postInstall
     '';
+
+    __structuredAttrs = true;
   };
 
   buildInputs = [ finalAttrs.rubyEnv ];
@@ -95,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ./* $out
     cp -r ${finalAttrs.docusealWeb}/* $out/public/packs
 
-    bundle exec bootsnap precompile --gemfile app/ lib/
+    ${finalAttrs.rubyEnv}/bin/bundle exec bootsnap precompile --gemfile app/ lib/
 
     runHook postInstall
   '';
@@ -129,6 +135,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ stunkymonkey ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

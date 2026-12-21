@@ -6,8 +6,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "material-icon-theme";
     publisher = "PKief";
-    version = "5.38.1";
-    hash = "sha256-+nUVgxotaLH3i9At5A+WJgv+dO+wOiOMK95wJl4EtpY=";
+    version = "5.41.0";
+    hash = "sha256-gN3h85O5vnjzcuq5BWreIzPGdd7j9I1D0dvQgSNql9I=";
   };
   meta = {
     description = "Material Design Icons for Visual Studio Code";

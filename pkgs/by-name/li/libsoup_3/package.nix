@@ -20,11 +20,12 @@
   gi-docgen,
   brotli,
   libnghttp2,
+  zstd,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libsoup";
-  version = "3.6.6";
+  version = "3.8.1";
 
   outputs = [
     "out"
@@ -33,8 +34,8 @@ stdenv.mkDerivation rec {
   ++ lib.optional withIntrospection "devdoc";
 
   src = fetchurl {
-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-    hash = "sha256-Ue0K4G+dWkD0Af9Fni5fZS+aUQt3MOE1nuZtFNSHJ0A=";
+    url = "mirror://gnome/sources/libsoup/${lib.versions.majorMinor finalAttrs.version}/libsoup-${finalAttrs.version}.tar.xz";
+    hash = "sha256-UBPc75E29vhh5lKfyleK9QwfUqOSGQJ/ta/2UtE3GgQ=";
   };
 
   depsBuildBuild = [
@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
     glib.out
     brotli
     libnghttp2
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libsysprof-capture
@@ -68,6 +70,8 @@ stdenv.mkDerivation rec {
   propagatedBuildInputs = [
     glib
   ];
+
+  strictDeps = true;
 
   mesonFlags = [
     "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
@@ -87,8 +91,18 @@ stdenv.mkDerivation rec {
   # TODO: For some reason the pkg-config setup hook does not pick this up.
   env.PKG_CONFIG_PATH = "${libnghttp2.dev}/lib/pkgconfig";
 
-  # HSTS tests fail.
-  doCheck = false;
+  # the darwin sandbox does not allow the protocols required for many of these tests
+  doCheck = !stdenv.hostPlatform.isDarwin;
+  disabledTests = [
+    "hsts-test"
+    "hsts-db-test"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.is32bit [
+    # Test allocates too much memory in one allocation for 32-bit platforms
+    # https://gitlab.gnome.org/GNOME/libsoup/-/work_items/556
+    "logger-test"
+  ];
+
   separateDebugInfo = true;
 
   postPatch = ''
@@ -108,11 +122,14 @@ stdenv.mkDerivation rec {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "HTTP client/server library for GNOME";
     homepage = "https://gitlab.gnome.org/GNOME/libsoup";
     license = lib.licenses.lgpl2Plus;
-    changelog = "https://gitlab.gnome.org/GNOME/libsoup/-/blob/${version}/NEWS";
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
+    changelog = "https://gitlab.gnome.org/GNOME/libsoup/-/blob/${finalAttrs.version}/NEWS";
     inherit (glib.meta) maintainers platforms teams;
   };
-}
+})

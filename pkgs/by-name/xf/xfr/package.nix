@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xfr";
-  version = "0.10.0";
+  version = "0.15.1";
 
   src = fetchFromGitHub {
     owner = "lance0";
     repo = "xfr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pUMNnioPDUdZ2V7Y5cLH153cgaL+X8FnzRNOZ2w2bzc=";
+    hash = "sha256-UIojcqorffuPXRq1U3bczu9PsKZdnBhqybrYD7Lv+Yg=";
   };
 
-  cargoHash = "sha256-smiGRXzI6bFgXKCFuqbFGY9yPMskXymEKbXlFPO+O6A=";
+  cargoHash = "sha256-Kqu0eDag/QSSYrPLc2eRIlkvUGdxgn/oqFOUPmLmGps=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -32,6 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildFeatures = [
     "discovery"
+    "tui"
+  ];
+
+  checkFlags = [
+    # flaky timing test
+    "--skip=byte_budget::paced_duration_covers_delivery"
   ];
 
   postInstall = ''
@@ -41,9 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/xfr --completions zsh)
   '';
 
-  passthru = {
-    updateScript = nix-update-script { };
-  };
+  passthru.updateScript = nix-update-script { };
 
   __structuredAttrs = true;
 
@@ -51,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Modern iperf3 alternative with a live TUI, multi-client server, and QUIC support.";
     mainProgram = "xfr";
     homepage = "https://github.com/lance0/xfr";
-    changelog = "https://github.com/lance0/xfr/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/lance0/xfr/releases/tag/${finalAttrs.src.tag}";
     maintainers = with lib.maintainers; [
       _0x4A6F
       herbetom

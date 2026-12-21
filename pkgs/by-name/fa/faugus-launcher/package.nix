@@ -1,13 +1,16 @@
 {
-  coreutils,
+  lib,
   fetchFromGitHub,
+  coreutils,
   gamemode,
   gawk,
+  glib-networking,
   gnugrep,
   gobject-introspection,
+  gogdl,
   gst_all_1,
   icoextract,
-  lib,
+  legendary-gl,
   libadwaita,
   libgudev,
   libmanette,
@@ -15,23 +18,40 @@
   meson,
   ninja,
   nix-update-script,
+  pciutils,
   python3Packages,
   umu-launcher,
+  webkitgtk_6_0,
   wrapGAppsHook4,
   xdg-utils,
+  lsfgSupport ? false,
+  withGameMode ? true,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.2.1";
-  pyproject = false;
+  version = "2.6.5";
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-NCWuyIhPVs+6zYpi4JYxukKyO+YLnHPOfd3APTECTFE=";
+    hash = "sha256-KBe8JXKuhn5jMlKEDnZgvWcZXdnxgx2k+pIwcDdQDRw=";
   };
+
+  postPatch = ''
+    substituteInPlace faugus-launcher \
+      --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
+
+    substituteInPlace faugus/path_manager.py \
+      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
+  ''
+  + lib.optionalString lsfgSupport ''
+    substituteInPlace faugus/path_manager.py \
+      --replace-fail "/usr/lib/liblsfg-vk-layer.so" "${lib.getLib lsfg-vk}/lib/liblsfg-vk-layer.so"
+  '';
 
   nativeBuildInputs = [
     gobject-introspection
@@ -41,9 +61,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    glib-networking
     libadwaita
     libmanette
     libgudev
+    webkitgtk_6_0
   ]
   ++ (with gst_all_1; [
     gst-plugins-base
@@ -51,8 +73,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
     gstreamer
   ]);
 
+  # has no tests
+  doCheck = false;
+
+  postFixup = ''
+    gappsWrapperArgs+=(
+      --prefix PYTHONPATH : "$program_PYTHONPATH"
+      ${lib.optionalString withGameMode ''
+        --prefix LD_PRELOAD : libgamemode.so
+        --prefix LD_LIBRARY_PATH : "${lib.getLib gamemode}/lib"
+      ''}
+      --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath finalAttrs.runtimeInputs)}
+    )
+    wrapGApp $out/bin/faugus-launcher
+  '';
+
   dependencies = with python3Packages; [
-    dbus-python
+    pefile
     pillow
     psutil
     pygobject3
@@ -60,38 +97,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
     vdf
   ];
 
-  postPatch = ''
-    substituteInPlace faugus-launcher \
-      --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
-
-    substituteInPlace faugus/path_manager.py \
-      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
-      --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
-      --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
-  '';
-
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --set PYTHONPATH "$out/${python3Packages.python.sitePackages}:$PYTHONPATH"
-      --set LD_PRELOAD "libgamemode.so:$LD_PRELOAD"
-      --set LD_LIBRARY_PATH "${lib.getLib gamemode}/lib:$LD_LIBRARY_PATH"
-      --suffix PATH : "${
-        lib.makeBinPath [
-          coreutils
-          gawk
-          gnugrep
-          icoextract
-          umu-launcher
-          xdg-utils
-        ]
-      }"
-    )
-  '';
-
-  # has no tests
-  doCheck = false;
-
+  dontWrapGApps = true;
+  pyproject = false;
   pythonImportsCheck = [ "faugus" ];
+
+  runtimeInputs = [
+    coreutils
+    gawk
+    gnugrep
+    icoextract
+    pciutils
+    umu-launcher
+    xdg-utils
+  ]
+  ++ lib.optional withGameMode gamemode;
 
   passthru.updateScript = nix-update-script { };
 
@@ -100,8 +119,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/Faugus/faugus-launcher";
     changelog = "https://github.com/Faugus/faugus-launcher/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ RoGreat ];
-    mainProgram = "faugus-launcher";
+    maintainers = with lib.maintainers; [
+      RoGreat
+      keenanweaver
+    ];
     platforms = lib.platforms.linux;
+    mainProgram = "faugus-launcher";
   };
 })

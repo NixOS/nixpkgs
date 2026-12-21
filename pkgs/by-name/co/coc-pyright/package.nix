@@ -7,17 +7,17 @@
 
 buildNpmPackage {
   pname = "coc-pyright";
-  version = "0-unstable-2026-08-07";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "fannheyward";
     repo = "coc-pyright";
     # No tagged releases, this commit corresponds to the latest release of the package.
-    rev = "66eca10f2575c051f1bc84386220b1df9427175b";
-    hash = "sha256-VJc9ss7ARsk3qUiW6Ox11ustjKzVamjhrTeAdB7VmaA=";
+    rev = "9209d32d217fbe6f87ecdc20ece8d5261e0d5353";
+    hash = "sha256-/j6rIBrh/bBXH5l2Ywyw9nlkBsmXbghFD5HXCMrrVIM=";
   };
 
-  npmDepsHash = "sha256-SNPtiVwnfDNMrBUBAzRK6X1oFN5khw1N1SOmmCmzOgs=";
+  npmDepsHash = "sha256-a8j3idca2lY5UAhkv5Hym0s1EDnvp/UBNpH7HSXFGBQ=";
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 

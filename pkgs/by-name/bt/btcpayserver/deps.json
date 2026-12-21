@@ -1,48 +1,18 @@
 [
   {
     "pname": "AngleSharp",
-    "version": "1.5.0",
-    "hash": "sha256-290+oGXJRDf3q06rRrcQmg3XbKYhgIa6xjn5vUJWRJ4="
+    "version": "1.11.0",
+    "hash": "sha256-SOFaHl4oxbP3AHE1xH4hgXvmHGbGoMKs7W8HRaFTMC0="
   },
   {
     "pname": "AngleSharp",
-    "version": "1.7.0",
-    "hash": "sha256-ltWbyN4Bb993PayYfWQmTLpaPR+8Gf11NrkuLLKMqNU="
+    "version": "1.11.1",
+    "hash": "sha256-QQa/iv0YTQXRBHJ/pAgmTmSDBFl1vcN0F3vU/G7NpA8="
   },
   {
     "pname": "AngleSharp.Css",
-    "version": "1.0.1",
-    "hash": "sha256-xWopyn/8oPkEpc/puQehpDFCo9fbf4cfvG4tcchq09Y="
-  },
-  {
-    "pname": "AWSSDK.Core",
-    "version": "3.7.303.14",
-    "hash": "sha256-RtJmPF0tXcGmr0gWkqfZF4upP77GFL2HTnjHyP7UnNs="
-  },
-  {
-    "pname": "AWSSDK.S3",
-    "version": "3.7.307.15",
-    "hash": "sha256-kZugED0UM5aLbwdsQl4JY7YvEltfX2Snu0b91AkIeak="
-  },
-  {
-    "pname": "Azure.Core",
-    "version": "1.36.0",
-    "hash": "sha256-lokfjW2wvgFu6bALLzNmDhXIz3HXoPuGX0WfGb9hmpI="
-  },
-  {
-    "pname": "Azure.Storage.Blobs",
-    "version": "12.19.1",
-    "hash": "sha256-E7QHJrhQjQjGhFq4GoQpyVGR6uKfA91NGcyziRfdr2U="
-  },
-  {
-    "pname": "Azure.Storage.Common",
-    "version": "12.18.1",
-    "hash": "sha256-M10Ov1bBV1/U8R3Sp05apS3qFHONQRmAQakQsd17X8I="
-  },
-  {
-    "pname": "BIP78.Sender",
-    "version": "0.2.5",
-    "hash": "sha256-4NoELK+s5nklvsKYYI23fC/h7CaaKiomWl9kSRCyNlE="
+    "version": "1.6.0",
+    "hash": "sha256-HxGG7HhKB8T56dHKqHC9cUCzK7oZ6NqzkYWqp0epXUA="
   },
   {
     "pname": "BouncyCastle.Cryptography",
@@ -56,13 +26,13 @@
   },
   {
     "pname": "BTCPayServer.Lightning.All",
-    "version": "1.7.6",
-    "hash": "sha256-weaWvC+NcL5/3rkGkKEh5Deltiyi0X3CDNdbj4LeC88="
+    "version": "1.8.8",
+    "hash": "sha256-LBVuc4LVtftBg6H6UD8pQLhom7uEIaKopoC+hN64e5I="
   },
   {
     "pname": "BTCPayServer.Lightning.CLightning",
-    "version": "1.7.5",
-    "hash": "sha256-gahNBgA4tWgMBvx7kL3vh5Eq/ZgjH6P3Rmc0FAvH34Y="
+    "version": "1.8.6",
+    "hash": "sha256-yEcLvVZ1U+ZLE9tQf43Q+3OtWuCIHgasGCpXaN58BTw="
   },
   {
     "pname": "BTCPayServer.Lightning.Common",
@@ -71,28 +41,28 @@
   },
   {
     "pname": "BTCPayServer.Lightning.Common",
-    "version": "1.7.1",
-    "hash": "sha256-BCugPGQ1Pb4V6zbcproD8OjH0zW5PWbqviCDv59lcxE="
+    "version": "1.8.3",
+    "hash": "sha256-8XTj0ikuIDrKAM6HGKaIZc7v1EM4XVp5t12sy6QMKT4="
   },
   {
     "pname": "BTCPayServer.Lightning.Eclair",
-    "version": "1.7.1",
-    "hash": "sha256-b81YxcY9qNl6M5sg9Adq8O8zcKGOtJaTL9U33u5zG4A="
+    "version": "1.8.4",
+    "hash": "sha256-hg3RmHHkB7XkBtf4VZHTxe5hH4lVL/U0q6ljkdg+tJ8="
   },
   {
     "pname": "BTCPayServer.Lightning.LND",
-    "version": "1.7.1",
-    "hash": "sha256-OqxqqDVxBe5hy4fDz5GqOLVodQQgdJlQRFGg9lpCYyA="
+    "version": "1.8.3",
+    "hash": "sha256-foWwgtwXKt7/kJvbNWpKcLdKrXIVVVki33p4WcmQJcw="
   },
   {
     "pname": "BTCPayServer.Lightning.LNDhub",
-    "version": "1.7.1",
-    "hash": "sha256-L8gCb1Go9Yf2ZE/yZnbXyLXRIhGgQzMlHDBVD/EH64U="
+    "version": "1.8.4",
+    "hash": "sha256-KxgBTMj2FYD9FJNGM4WzuKb3KTJ/bsNVDP7/xaKDZcA="
   },
   {
     "pname": "BTCPayServer.Lightning.Phoenixd",
-    "version": "1.7.1",
-    "hash": "sha256-hPnmmoIwAl+sTzp9Bbu10SfWMdvGmI1a6hnQTLl2VLo="
+    "version": "1.8.3",
+    "hash": "sha256-+iLR2nmAhi1iRQLlexVWU/uGWVP113CYkzjEknlKsRE="
   },
   {
     "pname": "BTCPayServer.NTag424",
@@ -101,13 +71,13 @@
   },
   {
     "pname": "CsvHelper",
-    "version": "33.1.0",
-    "hash": "sha256-pEfX4o63xupI7uuwe6qa05One0pJ7UbzzJqLh4Shju8="
+    "version": "34.1.0",
+    "hash": "sha256-8ezM2CdY3uBXH+nPvtKoCKOYmqpd3v90dJWUBbIhonI="
   },
   {
     "pname": "Dapper",
-    "version": "2.1.79",
-    "hash": "sha256-QIGZ+vlnwhSl+nnVZ//s3uwFh/vKJ5kDpgGkmpMjhmw="
+    "version": "2.1.100",
+    "hash": "sha256-YiMjR9LhmmAWLHIxuiiIzOWUuFdLbPtRITNuGjj0MtM="
   },
   {
     "pname": "DigitalRuby.ExchangeSharp",
@@ -116,73 +86,23 @@
   },
   {
     "pname": "Fido2",
-    "version": "4.0.1",
-    "hash": "sha256-bTTmj5//YSgaUENgXMKXY2s1dAxhtdYNu7TAa4iXbEU="
+    "version": "4.3.3",
+    "hash": "sha256-EiCmrFyC3nPB0/Q9ESEfteA1qSOWHOfCL/yEerWcNwM="
   },
   {
     "pname": "Fido2.AspNet",
-    "version": "4.0.1",
-    "hash": "sha256-ZxWp3u8vUbE4cOIWtRxK95A1vzC7D8UR6vQE8OJrov4="
+    "version": "4.3.3",
+    "hash": "sha256-amk4G/IAyU/ELtowDzi5FsElDWnR53ASrpxYim+PaFQ="
   },
   {
     "pname": "Fido2.Models",
-    "version": "4.0.1",
-    "hash": "sha256-upadIQMUYlznjb/0ZTSpjjkCscSF9NrikGjbP88f5cU="
-  },
-  {
-    "pname": "Google.Api.Gax",
-    "version": "3.6.0",
-    "hash": "sha256-oE4abrFJqwZw8UthsGctxeIyQeJMenvL7AQxxYyJgr4="
-  },
-  {
-    "pname": "Google.Api.Gax.Rest",
-    "version": "3.6.0",
-    "hash": "sha256-VUBV77XD9GaFvWsgC6SdUg1BKitH2Fg1svnanOkcgPU="
-  },
-  {
-    "pname": "Google.Apis",
-    "version": "1.53.0",
-    "hash": "sha256-iiUK5x5sb3rZ0aT/N++CAPJasyODIGD9Ena/RYfCNGQ="
-  },
-  {
-    "pname": "Google.Apis",
-    "version": "1.55.0",
-    "hash": "sha256-0thOeZeFuxm8X87nnXIi+VfZDVVkfOW3iiWoH+s2PLE="
-  },
-  {
-    "pname": "Google.Apis.Auth",
-    "version": "1.53.0",
-    "hash": "sha256-9gnDNlwPoFGSmdIYIzelWn1M3hLKBqt3z4qWxe+c8EY="
-  },
-  {
-    "pname": "Google.Apis.Auth",
-    "version": "1.55.0",
-    "hash": "sha256-WVvRgY3+bg4+VX/aOV75688F1n+0vACgexkb9iZMcRM="
-  },
-  {
-    "pname": "Google.Apis.Core",
-    "version": "1.53.0",
-    "hash": "sha256-e+8rtwtHSy9wcFhFeqL5y+2LB0MwyzVDISepChSkBTE="
-  },
-  {
-    "pname": "Google.Apis.Core",
-    "version": "1.55.0",
-    "hash": "sha256-WGhYUopf6ZotPHNu20/0hEQpGJapMoQp0jwffi6GO4M="
-  },
-  {
-    "pname": "Google.Apis.Storage.v1",
-    "version": "1.55.0.2526",
-    "hash": "sha256-kyglNP8QyxZ53y7HdBGiTzOWRrtK2QXuKWN03jTLCpU="
-  },
-  {
-    "pname": "Google.Cloud.Storage.V1",
-    "version": "3.7.0",
-    "hash": "sha256-74ZmhfGXNP3twPcuejbdB/TBUcnaOn+5i4iuP9e8wvA="
+    "version": "4.3.3",
+    "hash": "sha256-KaWsKicWp4MLZZcVIvqzK/Q3zM8iWMtVSJ8YOk6som4="
   },
   {
     "pname": "HtmlSanitizer",
-    "version": "9.1.982",
-    "hash": "sha256-poXCxuxW8Ln+xCbuHeCh2t35SVAENV0xfCOr2NJomHk="
+    "version": "11.0.88",
+    "hash": "sha256-vR/nIuEkIp+2P8/wS4S26xAlwDfKYLH3WTX5M3HtzD8="
   },
   {
     "pname": "Humanizer.Core",
@@ -206,8 +126,8 @@
   },
   {
     "pname": "MailKit",
-    "version": "4.17.0",
-    "hash": "sha256-LGruedMrHrI0AXHcXOFxsYP2awwPbrC9Q41AeQk4+9U="
+    "version": "5.1.0",
+    "hash": "sha256-btgC+cgyji+u5stPZtlOmpxEBmyPyD4zzv5iOkEOEPU="
   },
   {
     "pname": "Microsoft.AspNet.SignalR.Client",
@@ -226,33 +146,33 @@
   },
   {
     "pname": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-    "version": "10.0.10",
-    "hash": "sha256-r2ZhBjaF7d5M+HYtN8FsBMK7hndICSefPkbOfigjS9k="
+    "version": "10.0.16",
+    "hash": "sha256-vIfycx6jYtJR6L56ppmSDIOB8zchPYzsGh+HxdwjWtE="
   },
   {
     "pname": "Microsoft.AspNetCore.JsonPatch",
-    "version": "10.0.10",
-    "hash": "sha256-NIFI6z2X1blS3ab3G/CgY42WuJULni5wTa4X8AMx1c0="
+    "version": "10.0.15",
+    "hash": "sha256-gvhMmUQrOfxYH5mvHkd+hRX/rl2XazOt3Q4c1B5wvPA="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.JsonPatch",
+    "version": "10.0.16",
+    "hash": "sha256-owlG/m90U0CYZpJdQbYc4nSKKGofYTWrbRDYz+msbuU="
   },
   {
     "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
-    "version": "10.0.10",
-    "hash": "sha256-QlXe8Il3kcDQZTSZg3tCvW7c8ERix7lIWvYGSrrleNE="
+    "version": "10.0.15",
+    "hash": "sha256-D8EjcmKLLfq+3R2m4bMeXuENr3WZbJQOlnYot5Q4b1c="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
+    "version": "10.0.16",
+    "hash": "sha256-+lI1As74uTJwJuZmDLQeY0NWcOcPb0C0ChUPZwvizAw="
   },
   {
     "pname": "Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson",
-    "version": "10.0.10",
-    "hash": "sha256-iaG84GdwHEgNNyG7Q9/6NPLg+I91rjEpBjeTowxcm7Y="
-  },
-  {
-    "pname": "Microsoft.Bcl.AsyncInterfaces",
-    "version": "1.0.0",
-    "hash": "sha256-cC29sl84h4uVyJq2IPiRNk1G27Zx/Ebn7hLPXbMqvQE="
-  },
-  {
-    "pname": "Microsoft.Bcl.AsyncInterfaces",
-    "version": "1.1.1",
-    "hash": "sha256-fAcX4sxE0veWM1CZBtXR/Unky+6sE33yrV7ohrWGKig="
+    "version": "10.0.16",
+    "hash": "sha256-rxEfBB8TSyuS471h0cYhBq3ZVmnhjzffDFeJDBDHBWs="
   },
   {
     "pname": "Microsoft.Bcl.Memory",
@@ -281,8 +201,8 @@
   },
   {
     "pname": "Microsoft.CodeAnalysis.Analyzers",
-    "version": "5.3.0",
-    "hash": "sha256-eUjU7MDekcbDQxUButcWK7siHx6HmrgdDMLnpGYRVLM="
+    "version": "5.9.0",
+    "hash": "sha256-Oh/37B3mV4HUfJxgdC9xY6TpzpwJxwHNggLe2aINSZU="
   },
   {
     "pname": "Microsoft.CodeAnalysis.Common",
@@ -291,8 +211,8 @@
   },
   {
     "pname": "Microsoft.CodeAnalysis.Common",
-    "version": "5.6.0",
-    "hash": "sha256-Q+34cKCUHLMUdigLSuCunqcpAzagynq7O6LJ09EPu6g="
+    "version": "5.12.0",
+    "hash": "sha256-D6W+G7XGmrOEyYIECYtRP+b8qP6DDJbBMYQqdhgJo98="
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp",
@@ -301,8 +221,8 @@
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp",
-    "version": "5.6.0",
-    "hash": "sha256-nrzGZk9oLuCEvhDT+IS+XBVOuHVrwL8RGj0rZFP4SRo="
+    "version": "5.12.0",
+    "hash": "sha256-H2hNtP2hcdo7RxvjQT29G7jOK/lSXPmCaqN6Ws0XGuA="
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp.Workspaces",
@@ -321,38 +241,38 @@
   },
   {
     "pname": "Microsoft.EntityFrameworkCore",
-    "version": "10.0.10",
-    "hash": "sha256-xVZPHGNo5BD9rPUD+G8lzOnK5SwqXrXfo5A7dRBUxPE="
+    "version": "10.0.15",
+    "hash": "sha256-uCkN9EleygFbz+2KXI/gUY3wSEzs6sTB6Kg5YoEe+K4="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore",
-    "version": "10.0.4",
-    "hash": "sha256-V3Vwl1MtVMRTPo7a9lAgs6UaeMnFV3eEsKnLyPaPMHA="
+    "version": "10.0.16",
+    "hash": "sha256-oiTWRnXit+189aGVJH+EduxKz8QUsLwLfVFhCVrLeIQ="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Abstractions",
-    "version": "10.0.10",
-    "hash": "sha256-On3X52C76cx9WobuQIBu8Rt1IV8dKf2VdY+98SJ2lKo="
+    "version": "10.0.16",
+    "hash": "sha256-HoOARkr14wR9uaLvDM+FYd+LjCdj8bEF23xwOIEXxCA="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Analyzers",
-    "version": "10.0.10",
-    "hash": "sha256-tOI7t2TWw1a5BLiiUcoVfR8ai23KO5Fqjh7mnskJRsU="
+    "version": "10.0.16",
+    "hash": "sha256-AUFjTaisGYDw1Ra4yBP4AgGj2oG4cL/mAC4MGPvMpvs="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Design",
-    "version": "10.0.10",
-    "hash": "sha256-yLbrgLp+YZalYX/5OvfOSnZZsKuVDW3dOX1n2BhrY20="
+    "version": "10.0.16",
+    "hash": "sha256-6k2TY4EuKKIYsbXg5npGUddvUlwvKOi0qY5nb4OaXlY="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Relational",
-    "version": "10.0.10",
-    "hash": "sha256-3YyfZyXSZpdjW1S+qaVNFURiRyzHwy0sofx+gILCZFQ="
+    "version": "10.0.15",
+    "hash": "sha256-BPJnyfoE/8lXaavf3JY8DeoGGp1H6H2EqKlvHwMB5CE="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Relational",
-    "version": "10.0.4",
-    "hash": "sha256-WwGoCwNxDXyqfBvUX9fGa/6X+yiDBuE7hf3csU78+Os="
+    "version": "10.0.16",
+    "hash": "sha256-yu8tfqF+KFDRwXE12gJhee2W+MbWxAoz4JfzWtWVm+w="
   },
   {
     "pname": "Microsoft.Extensions.Configuration",
@@ -380,14 +300,19 @@
     "hash": "sha256-5tUoqvIsWL5hfmMCpCpBW6V1tw/sMUCwfnm/7Y8LD6M="
   },
   {
+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "version": "10.0.0",
+    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
+  },
+  {
     "pname": "Microsoft.Extensions.DependencyModel",
     "version": "10.0.0",
     "hash": "sha256-oCcIjmwH8H0n9bT3wQBWdotMvYuoiazfiKrXAs2bLiI="
   },
   {
     "pname": "Microsoft.Extensions.DependencyModel",
-    "version": "10.0.10",
-    "hash": "sha256-dbMT/THhkYtvENQvdRMnPrn7lKXxpPKjWQlG1HbvaS8="
+    "version": "10.0.16",
+    "hash": "sha256-dqzsslYPPEIyU9zfx24OiFvL1Y1Zukgjh+wuzIZqlpM="
   },
   {
     "pname": "Microsoft.Extensions.FileProviders.Abstractions",
@@ -408,6 +333,11 @@
     "pname": "Microsoft.Extensions.Logging.Abstractions",
     "version": "1.0.0",
     "hash": "sha256-asIXVFsAK7ELd/f+vLwhxYDdazqRTmf+fGJ4WFtcCeo="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging.Abstractions",
+    "version": "10.0.0",
+    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
   },
   {
     "pname": "Microsoft.Extensions.Logging.Abstractions",
@@ -490,9 +420,9 @@
     "hash": "sha256-N9EVZbl5w1VnMywGXyaVWzT9lh84iaJ3aD48hIBk1zA="
   },
   {
-    "pname": "MimeKit",
-    "version": "4.17.0",
-    "hash": "sha256-GpWv+8shoprshuPNB+H+C5saffiKQ6Pek3zhLUGklRo="
+    "pname": "MimeKit.Core",
+    "version": "5.1.0",
+    "hash": "sha256-GZDzg2f/NMJawYFiwWP2ismc+mqlNaWpDhEuk/GBsWo="
   },
   {
     "pname": "Mono.TextTemplating",
@@ -501,18 +431,13 @@
   },
   {
     "pname": "NBitcoin",
-    "version": "10.0.1",
-    "hash": "sha256-LdxZgCZNaVKpc5aZXVoM63LIzNM+zvf+Cg2c0nxjtCE="
-  },
-  {
-    "pname": "NBitcoin",
-    "version": "10.0.8",
-    "hash": "sha256-SnJ60lhDv94oD0370ZyrvFG2LDJ0wkixNP1pIvcq8AA="
+    "version": "10.0.24",
+    "hash": "sha256-H589BWOjDBUzgbevP1e6Nix1mEHUMlg0StgWJgk6WYk="
   },
   {
     "pname": "NBitcoin.Altcoins",
-    "version": "6.0.4",
-    "hash": "sha256-BpXLxjmFf1JUud0Mwz/Zph0jPVqrEfa6KiMMnsOeIU8="
+    "version": "6.0.14",
+    "hash": "sha256-ASVl9FCxBJbXq6Da7Km156Swrojv+aV5aGDTxtA+pS4="
   },
   {
     "pname": "NBitpayClient",
@@ -521,8 +446,8 @@
   },
   {
     "pname": "NBXplorer.Client",
-    "version": "5.0.8",
-    "hash": "sha256-io1df2tgBDDoZL+55yR7Nmb1JmZBDLpuiV2A7LlRF/c="
+    "version": "5.0.13",
+    "hash": "sha256-v1NQRlWl9G4CxmPUQWGylncQIh6+gi95p51fpQrMv60="
   },
   {
     "pname": "NETStandard.Library",
@@ -538,11 +463,6 @@
     "pname": "Newtonsoft.Json",
     "version": "12.0.1",
     "hash": "sha256-4Xf3RZrJomAh3jaZrEAJX3oPmOowGV8yDB9Y3h0Dw4U="
-  },
-  {
-    "pname": "Newtonsoft.Json",
-    "version": "13.0.1",
-    "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
   },
   {
     "pname": "Newtonsoft.Json",
@@ -591,13 +511,13 @@
   },
   {
     "pname": "Npgsql",
-    "version": "10.0.3",
-    "hash": "sha256-ddCXCSOoyfy7035OvnL+4LEDYqHjZyPoZ3ffG2coMW0="
+    "version": "10.0.4",
+    "hash": "sha256-PvITSjbXqZo7LYlE2Hb5wZxowCrHrFzl9IJ5DS8yULU="
   },
   {
     "pname": "Npgsql.EntityFrameworkCore.PostgreSQL",
-    "version": "10.0.3",
-    "hash": "sha256-2ImviEfJ21Dk7pjLJRFCndi5fqDLOl4gkmtGxH3O48Q="
+    "version": "10.0.4",
+    "hash": "sha256-jUUnfTzXGwkBPzfiA/xWlzZ1s18pw6VXABfn0O99NqY="
   },
   {
     "pname": "NSec.Cryptography",
@@ -606,8 +526,8 @@
   },
   {
     "pname": "QRCoder",
-    "version": "1.7.0",
-    "hash": "sha256-sssSQBTHf1cUWNQYFEEJ8PRLs486ciDsXtrwL+ozZIU="
+    "version": "1.9.0",
+    "hash": "sha256-VV9kfPLMXuedGumCPqVZy1Hnr2uPKqX69myxX1X9WeQ="
   },
   {
     "pname": "runtime.any.System.Collections",
@@ -696,8 +616,8 @@
   },
   {
     "pname": "Serilog",
-    "version": "4.3.0",
-    "hash": "sha256-jyIy4BjsyFXge3aO4GRFAdnX4/rz1MHfBkBDIpCDsTw="
+    "version": "4.4.2",
+    "hash": "sha256-PRJF4Cs+BwjuNDGCATXFXcnFv5Dk2fBh8E+q2eQ/4l0="
   },
   {
     "pname": "Serilog.AspNetCore",
@@ -736,8 +656,8 @@
   },
   {
     "pname": "Serilog.Sinks.File",
-    "version": "7.0.0",
-    "hash": "sha256-LxZYUoUPkCjIIVarJilnXnqQiMrFNJtoRilmzTNtUjo="
+    "version": "8.0.0",
+    "hash": "sha256-5O5eKLCH3AUBK9B0C4fRBEgbUjFFKSKQw7mQbzQaETs="
   },
   {
     "pname": "SocketIO.Core",
@@ -758,11 +678,6 @@
     "pname": "SocketIOClient",
     "version": "3.1.2",
     "hash": "sha256-1AYJeHxu4Aimg/MbSn20d2O9KS1LOFD7L6oWJuCousk="
-  },
-  {
-    "pname": "SSH.NET",
-    "version": "2025.1.0",
-    "hash": "sha256-vtpvE5B+IxoMkq9CQMehoR5ZRtihaHQ4VyhmkkIjL98="
   },
   {
     "pname": "System.CodeDom",
@@ -845,19 +760,9 @@
     "hash": "sha256-V6oyQFwWb8NvGxAwvzWnhPxy9dKOfj/XBM3tEC5aHrw="
   },
   {
-    "pname": "System.IO.Hashing",
-    "version": "6.0.0",
-    "hash": "sha256-gSxLJ/ujWthLknylguRv40mwMl/qNcqnFI9SNjQY6lE="
-  },
-  {
     "pname": "System.Linq",
     "version": "4.1.0",
     "hash": "sha256-ZQpFtYw5N1F1aX0jUK3Tw+XvM5tnlnshkTCNtfVA794="
-  },
-  {
-    "pname": "System.Memory.Data",
-    "version": "1.0.2",
-    "hash": "sha256-XiVrVQZQIz4NgjiK/wtH8iZhhOZ9MJ+X2hL2/8BrGN0="
   },
   {
     "pname": "System.Private.Uri",
@@ -901,8 +806,8 @@
   },
   {
     "pname": "System.Security.Cryptography.Pkcs",
-    "version": "10.0.0",
-    "hash": "sha256-d3sLG+LZ3+N/h/6gdJcVKOgbBO6wYb66NfXalAEDqnE="
+    "version": "10.0.16",
+    "hash": "sha256-FYReWMF2Zkjblj3RMLAjAmiH5bqiFLx731HSjjLzkwU="
   },
   {
     "pname": "System.Security.Cryptography.ProtectedData",
@@ -920,38 +825,13 @@
     "hash": "sha256-mob1Zv3qLQhQ1/xOLXZmYqpniNUMCfn02n8ZkaAhqac="
   },
   {
+    "pname": "System.Threading.Channels",
+    "version": "11.0.0",
+    "hash": "sha256-8z5IhCoQFKDKLvuYXSZgiexqeYTy6uAljV5Fr+7sRVo="
+  },
+  {
     "pname": "System.Threading.Tasks",
     "version": "4.0.11",
     "hash": "sha256-5SLxzFg1df6bTm2t09xeI01wa5qQglqUwwJNlQPJIVs="
-  },
-  {
-    "pname": "TwentyTwenty.Storage",
-    "version": "2.26.1",
-    "hash": "sha256-/f+ZsEUyBqRNRU1msH2uvVNvrs+5TdhxW/07PCWxvCY="
-  },
-  {
-    "pname": "TwentyTwenty.Storage.Amazon",
-    "version": "2.26.1",
-    "hash": "sha256-iBikYcLLjBoweopXo9gbORqKWEowTGzmLiqMsdMxM+g="
-  },
-  {
-    "pname": "TwentyTwenty.Storage.Azure",
-    "version": "2.26.1",
-    "hash": "sha256-1P1TqeomAe8nmDtlN5XZiH2Nkeq6MSH1gdbTzGAlJRE="
-  },
-  {
-    "pname": "TwentyTwenty.Storage.Google",
-    "version": "2.26.1",
-    "hash": "sha256-a9bFk18MNYhI0Y32hUx5VjRQD0L5nDxfDAnc7+VKDd4="
-  },
-  {
-    "pname": "TwentyTwenty.Storage.Local",
-    "version": "2.26.1",
-    "hash": "sha256-dUOvIUus5BizZvVMnHFUH6qaTWHJpXLFfsFAVdpvlC4="
-  },
-  {
-    "pname": "YamlDotNet",
-    "version": "16.3.0",
-    "hash": "sha256-4Gi8wSQ8Rsi/3+LyegJr//A83nxn2fN8LN1wvSSp39Q="
   }
 ]

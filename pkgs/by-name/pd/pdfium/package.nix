@@ -6,6 +6,9 @@
   pkgsCross,
   pdfium,
   stdenv,
+  abseil-cpp,
+  brotli,
+  fast-float,
   fetchurl,
   fetchzip,
   freetype,
@@ -13,15 +16,19 @@
   glib,
   glibcLocales,
   gn,
+  gtest,
   harfbuzz,
   icu,
   lcms2,
+  libhwy,
   libjpeg,
-  libpng,
   libtiff,
+  libyuv,
+  linkFarm,
   llvmPackages,
   ninja,
   openjpeg,
+  simdutf,
   symlinkJoin,
   xcodebuild,
   zlib,
@@ -41,68 +48,48 @@ let
     && stdenv.hostPlatform.isLinux
     && stdenv.hostPlatform.isx86_64;
 
-  gclientDeps = gclient2nix.importGclientDeps (
-    {
-      "src" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://pdfium.googlesource.com/pdfium";
-          rev = "refs/heads/chromium/${version}";
-          inherit (sources.pdfium) hash;
-        };
+  gclientDeps = gclient2nix.importGclientDeps {
+    "src" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://pdfium.googlesource.com/pdfium";
+        rev = "refs/heads/chromium/${version}";
+        inherit (sources.pdfium) hash;
       };
+    };
 
-      "src/build" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/chromium/src/build.git";
-          inherit (sources.build) rev hash;
-        };
+    "src/build" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://chromium.googlesource.com/chromium/src/build.git";
+        inherit (sources.build) rev hash;
       };
+    };
 
-      "src/third_party/abseil-cpp" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp";
-          inherit (sources.abseil) rev hash;
-        };
+    "src/third_party/dragonbox/src" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox";
+        inherit (sources.dragonbox) rev hash;
       };
+    };
 
-      "src/third_party/fast_float/src" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float";
-          inherit (sources.fastFloat) rev hash;
-        };
+    "src/third_party/rust" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://chromium.googlesource.com/chromium/src/third_party/rust";
+        inherit (sources.rust) rev hash;
       };
+    };
 
-      "src/third_party/simdutf" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/chromium/src/third_party/simdutf";
-          inherit (sources.simdutf) rev hash;
-        };
+    "src/third_party/test_fonts" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://chromium.googlesource.com/chromium/src/third_party/test_fonts";
+        inherit (sources.testFonts) rev hash;
       };
-
-      "src/third_party/test_fonts" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/chromium/src/third_party/test_fonts";
-          inherit (sources.testFonts) rev hash;
-        };
-      };
-    }
-    // lib.optionalAttrs canRunTests {
-      # PDFium's native test targets use Chromium's googletest wrapper targets.
-      "src/third_party/googletest/src" = {
-        fetcher = "fetchFromGitiles";
-        args = {
-          url = "https://chromium.googlesource.com/external/github.com/google/googletest";
-          inherit (sources.gtest) rev hash;
-        };
-      };
-    }
-  );
+    };
+  };
 
   generateShimHeaders = fetchzip {
     url = "https://chromium.googlesource.com/chromium/src/+archive/${chromiumSrcRef}/tools/generate_shim_headers.tar.gz";
@@ -127,6 +114,8 @@ let
       "x64"
     else if platform.isAarch64 then
       "arm64"
+    else if platform.isRiscV64 then
+      "riscv64"
     else
       throw "unsupported CPU for pdfium";
   chromiumToolchain =
@@ -152,6 +141,11 @@ let
   buildToolStdenv = buildPackages.stdenv;
   clangMajor = builtins.head (lib.splitVersion (lib.getVersion stdenv.cc.cc));
 
+  # -fuse-ld=lld looks for ld.lld even when the linker has a target prefix.
+  lldPath = linkFarm "pdfium-lld" {
+    "ld.lld" = lib.getExe' buildPackages.llvmPackages.bintools "${stdenv.cc.targetPrefix}ld.lld";
+  };
+
   chromiumClang = symlinkJoin {
     name = "chromium-clang-${lib.getVersion stdenv.cc.cc}";
     paths = [
@@ -169,6 +163,10 @@ let
     "RetainPtr.SetContains"
   ];
 
+  darwin27FailingEmbedderTests = lib.filter (test: test != "") (
+    lib.splitString "\n" (builtins.readFile ./darwin-27-failing-embedder-tests.txt)
+  );
+
   disabledEmbedderTests = [
     # These assert exact serialized PDF and font-subset output. With system
     # libraries, output differs from upstream's in-tree stack; known
@@ -179,12 +177,17 @@ let
     # These render tests also differ from upstream's in-tree stack. The known
     # FreeType difference is the system autofit/autohinting configuration.
     "FPDFViewEmbedderTest.RenderAnnotsGrayScale"
+    # The embedded CID font renders with different edge shades from the
+    # shared PNG reference on both Linux and macOS.
+    "FPDFEditEmbedderTest.SetPositionsVertical"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     "FPDFProgressiveRenderEmbedderTest.RenderHighlightWithColorScheme"
     "FPDFProgressiveRenderEmbedderTest.RenderHighlightWithColorSchemeAndConvertFillToStroke"
     "FPDFAnnotEmbedderTest.ModifyRectQuadpointsWithAP"
-  ];
+  ]
+  # Changes to CoreGraphics rendering broke these tests when run on macOS 27+.
+  ++ lib.optionals stdenv.hostPlatform.isDarwin darwin27FailingEmbedderTests;
 
   mkDisabledGtestFilter = disabledTests: "-${lib.concatStringsSep ":" disabledTests}";
   unitTestFilter = mkDisabledGtestFilter disabledUnitTests;
@@ -204,16 +207,16 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = canRunTests;
 
   patches = [
-    # Drop Clang flags that older nixpkgs Clang does not support.
-    ./clang-pre-23-compat.patch
     # Apply PDFium's floating-point contraction setting to GCC too.
     ./ffp-contract-off-with-gcc.patch
     # Let the wrapped nixpkgs Clang provide its compiler runtime.
     ./use-system-clang-runtime.patch
     # Let the nixpkgs compiler wrapper configure system libc++ hardening.
     ./use-system-libcxx-hardening.patch
-    # Keep thin archives linkable when Linux Clang builds use the system linker.
-    ./thin-archive-no-lld.patch
+    # Resolve JPEG headers through the target that supports system libjpeg.
+    ./use-system-libjpeg-headers.patch
+    # Avoid compiling bundled Little CMS when using the system library.
+    ./use-system-lcms2.patch
     # Fix Chromium's Linux unbundle cross toolchain on nixpkgs.
     ./cross-compile.patch
     # Use the full GNU target triple expected by nixpkgs' cross Clang wrapper.
@@ -225,7 +228,11 @@ stdenv.mkDerivation (finalAttrs: {
     # Accept the same 1-channel Apple rendering tolerance as PDFium's fuzzy
     # helper for Mac expectation-suffix embedder tests.
     ./darwin-embedder-test-pixel-tolerance.patch
-  ];
+    # Let rustc bundle the PNG codec's standard library.
+    ./png-codec-staticlib.patch
+  ]
+  ++ lib.optional (stdenv.cc.isClang && lib.versionOlder clangMajor "23") ./clang-pre-23-compat.patch
+  ++ lib.optional (stdenv.cc.isClang && lib.versionOlder clangMajor "24") ./clang-pre-24-compat.patch;
 
   nativeBuildInputs = [
     gclient2nix.gclientUnpackHook
@@ -244,32 +251,68 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    abseil-cpp
+    brotli
+    fast-float
     freetype
     glib
     harfbuzz
     icu
     lcms2
+    libhwy
     libjpeg
-    libpng
     libtiff
+    libyuv
     openjpeg
+    simdutf
     zlib
   ];
 
-  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && canRunTests) {
+  env = {
+    # Chromium's GN rules pass unstable -Z flags to rustc.
+    RUSTC_BOOTSTRAP = 1;
+  }
+  // lib.optionalAttrs (stdenv.hostPlatform.isLinux && canRunTests) {
     # Locale-sensitive tests expect glibc locales to be available.
     LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
   };
 
+  checkInputs = [ gtest ];
+
   postPatch = ''
+    substituteInPlace .gn \
+      --replace-fail 'script_executable = "//third_party/cpython3/host/bin/python3"' \
+        'script_executable = "${lib.getExe buildPackages.python3}"'
+
     substituteInPlace BUILD.gn \
       --replace-fail 'component("pdfium")' 'shared_library("pdfium")'
 
     substituteInPlace public/fpdfview.h \
       --replace-fail '#if defined(COMPONENT_BUILD)' '#if defined(COMPONENT_BUILD) || defined(FPDF_IMPLEMENTATION)'
 
+    mkdir -p third_party/abseil-cpp
+    cp ${./system-abseil-cpp.gn} third_party/abseil-cpp/BUILD.gn
+    ln -s ${lib.getDev abseil-cpp}/include/absl third_party/abseil-cpp/absl
+
+    mkdir -p third_party/brotli
+    substitute build/linux/unbundle/brotli.gn third_party/brotli/BUILD.gn \
+      --replace-fail 'root_path = "include"' 'root_path = "src/c/include"'
+
+    mkdir -p third_party/fast_float/src
+    ln -s ${lib.getDev fast-float}/include third_party/fast_float/src/include
+
+    mkdir -p third_party/highway/src
+    cp build/linux/unbundle/highway.gn third_party/highway/BUILD.gn
+    cp ${libhwy.src}/hwy.gni third_party/highway/src/hwy.gni
+
     mkdir -p third_party/icu
     cp build/linux/unbundle/icu.gn third_party/icu/BUILD.gn
+
+    mkdir -p third_party/libyuv
+    cp build/linux/unbundle/libyuv.gn third_party/libyuv/BUILD.gn
+
+    mkdir -p third_party/simdutf
+    cp build/linux/unbundle/simdutf.gn third_party/simdutf/BUILD.gn
 
     install -Dm644 ${generateShimHeaders}/generate_shim_headers.py \
       tools/generate_shim_headers/generate_shim_headers.py
@@ -286,6 +329,16 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ${chromiumBuildtools}/. buildtools
   ''
   + lib.optionalString canRunTests ''
+    cp ${./system-googletest.gn} third_party/googletest/BUILD.gn
+
+    mkdir -p third_party/googletest/src/{googletest,googlemock}/include
+    ln -s ${lib.getDev gtest}/include/gtest third_party/googletest/src/googletest/include/gtest
+    ln -s ${lib.getDev gtest}/include/gmock third_party/googletest/src/googlemock/include/gmock
+
+    mkdir -p third_party/googletest/system/gtest/internal/custom
+    cp third_party/googletest/custom/gtest/internal/custom/gtest-printers.h \
+      third_party/googletest/system/gtest/internal/custom/gtest-printers.h
+
     tar -xzf ${testFontsBundle} -C third_party/test_fonts
   '';
 
@@ -319,6 +372,11 @@ stdenv.mkDerivation (finalAttrs: {
     "use_custom_libcxx=false"
     "use_custom_libcxx_for_host=false"
 
+    # PDFium requires Rust at configure time, even without tests.
+    "enable_rust=true"
+    "rust_sysroot_absolute=\"${pkgsBuildBuild.rustc}\""
+    "rustc_version=\"${pkgsBuildBuild.rustc.version}\""
+
     # Nixpkgs GCC and Clang emit diagnostics that Chromium's own toolchain does
     # not, so do not promote warnings to errors.
     "treat_warnings_as_errors=false"
@@ -334,7 +392,6 @@ stdenv.mkDerivation (finalAttrs: {
     "use_system_libjpeg=true"
     "use_system_lcms2=true"
     "use_system_libopenjpeg2=true"
-    "use_system_libpng=true"
     "use_system_libtiff=true"
     "use_system_zlib=true"
     "use_system_harfbuzz=true"
@@ -359,9 +416,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Keep the Apple toolchain on the system linker for now.
     "use_lld=false"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.cc.isClang) [
-    # Wrapped nixpkgs Clang rejects Chromium's -fuse-ld=lld path.
-    "use_lld=false"
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "use_lld=true"
+    "lld_path=\"${lldPath}\""
   ]
   ++ lib.optionals stdenv.cc.isClang [
     # Chromium's raw-ptr/find-bad-constructs/unsafe-buffers plugins are built
@@ -399,10 +456,16 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $dev/include $out/lib
+    mkdir -p $dev/include $dev/lib/cmake/PDFium $out/lib
 
     cp -r ../../public $dev/include/
     install -m0644 libpdfium${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
+
+    substitute ${./PDFiumConfig.cmake.in} $dev/lib/cmake/PDFium/PDFiumConfig.cmake \
+      --subst-var-by version ${finalAttrs.passthru.fullVersion} \
+      --subst-var-by dev "$dev" \
+      --subst-var-by out "$out" \
+      --subst-var-by sharedLibrary ${stdenv.hostPlatform.extensions.sharedLibrary}
 
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool -id \
@@ -415,6 +478,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit versionInfo;
+    updateScript = ./update.sh;
     fullVersion = lib.concatStringsSep "." (
       map toString [
         versionInfo.major
@@ -433,6 +497,9 @@ stdenv.mkDerivation (finalAttrs: {
         cross = pkgsCross.aarch64-multiplatform.pdfium;
       }
       // lib.optionalAttrs canRunTests {
+        cmake = pkgsBuildHost.callPackage ./tests/cmake.nix {
+          pdfium = finalAttrs.finalPackage;
+        };
         integration = pkgsBuildHost.callPackage ./tests {
           pdfium = finalAttrs.finalPackage;
         };
@@ -456,6 +523,7 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = [
       "aarch64-darwin"
       "aarch64-linux"
+      "riscv64-linux"
       "x86_64-darwin"
       "x86_64-linux"
     ];

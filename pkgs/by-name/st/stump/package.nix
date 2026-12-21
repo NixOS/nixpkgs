@@ -16,26 +16,30 @@
   cacert,
   pkg-config,
   makeWrapper,
+  sqlite,
   nix-update-script,
+  writableTmpDirAsHomeHook,
+  zstd,
 }:
+
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stump";
-  version = "0.1.7";
+  version = "0.1.14";
 
   src = fetchFromGitHub {
     owner = "stumpapp";
     repo = "stump";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ERERTzoh0RoWtVNrOejiyFu7ZmSVgUVGFaTsj36Je48=";
+    hash = "sha256-EkQId7cnqG0LGntwy8rEbrkPfqduGbD9VqlhGWsLuwk=";
   };
 
-  frontend = stdenv.mkDerivation (_: {
+  frontend = stdenv.mkDerivation {
     pname = "stump-frontend";
     inherit (finalAttrs) src version;
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = finalAttrs.src + "/yarn.lock";
-      hash = "sha256-x5aZLRhNmoxcrMOQNvNDfuJCfc0ezYazVGm17v3CwqE=";
+      hash = "sha256-a48gfef+LHb/KW1cV8qTKjMwva3v18Oz7fiRhzoq+QI=";
     };
 
     nativeBuildInputs = [
@@ -56,11 +60,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installPhase = ''
       mv ./apps/web/dist $out
     '';
-  });
+  };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-4qCxyoo1WyurXLEw5Nq291Tglds0Lg1LGHfgZxsoZBQ=";
+  cargoHash = "sha256-Ht7dueO7J7TAnMZnK0P36oDBlJYiTpKfJixq4ptCXJw=";
 
   cargoBuildFlags = [
     "--package"
@@ -78,6 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeCheckInputs = [
     cacert
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
@@ -85,12 +90,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     dbus
     glib
     gtk3
+    sqlite
     webkitgtk_4_1
+    zstd
   ];
-
-  preCheck = ''
-    export HOME=$TMP
-  '';
 
   postInstall = ''
     wrapProgram $out/bin/stump_server \
@@ -116,8 +119,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://stumpapp.dev/";
     description = "A free and open source comics, manga and digital book server with OPDS support";
     license = lib.licenses.mit;
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.all;
     mainProgram = "stump_server";
-    maintainers = with lib.maintainers; [ jvanbruegge ];
+    maintainers = with lib.maintainers; [
+      jvanbruegge
+      stepbrobd
+      tr3foil
+    ];
   };
 })

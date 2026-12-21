@@ -41,43 +41,31 @@ back into the test driver command line upon its completion. This allows
 you to inspect the state of the VMs after the test (e.g. to debug the
 test script).
 
-## Shell access to VMs in interactive mode {#sec-nixos-test-shell-access}
+## Graphical tests {#sec-nixos-test-interactive-graphical}
 
-::: {.warning}
-Using `shell_interact()` is deprecated. Use the
-[interactive SSH backdoor](#sec-nixos-test-ssh-access) instead.
-:::
+For `systemd-nspawn` containers with X11 enabled, `.driverInteractive` opens
+TigerVNC once the X server is ready. It connects to the container's default
+X11 display through an x11vnc Unix socket in the shared directory and accepts
+keyboard and mouse input.
+Closing the viewer leaves the container running.
 
-The function `<yourmachine>.shell_interact()` grants access to a shell running
-inside a virtual machine. To use it, replace `<yourmachine>` with the name of a
-virtual machine defined in the test, for example: `machine.shell_interact()`.
-Keep in mind that this shell may not display everything correctly as it is
-running within an interactive Python REPL, and logging output from the virtual
-machine may overwrite input and output from the guest shell:
-
-```py
->>> machine.shell_interact()
-machine: Terminal is ready (there is no initial prompt):
-$ hostname
-machine
-```
-
-As an alternative, you can proxy the guest shell to a local TCP server by first
-starting a TCP server in a terminal using the command:
+Because the nspawn driver runs as root, preserve the host graphical-session
+variables when starting it. For X11, use:
 
 ```ShellSession
-$ socat 'READLINE,PROMPT=$ ' tcp-listen:4444,reuseaddr
+$ sudo --preserve-env=DISPLAY,XAUTHORITY \
+    ./result/bin/nixos-test-driver
 ```
 
-In the terminal where the test driver is running, connect to this server by
-using:
+For a Wayland host session, use:
 
-```py
->>> machine.shell_interact("tcp:127.0.0.1:4444")
+```ShellSession
+$ sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR \
+    ./result/bin/nixos-test-driver
 ```
 
-Once the connection is established, you can enter commands in the socat terminal
-where socat is running.
+If neither `DISPLAY` nor `WAYLAND_DISPLAY` is set, the driver skips the viewer.
+Ordinary test runs do not start a VNC server or viewer.
 
 ## SSH Access for test VMs {#sec-nixos-test-ssh-access}
 

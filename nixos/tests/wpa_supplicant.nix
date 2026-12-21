@@ -86,6 +86,9 @@ let
               };
               wlan0-3 = {
                 ssid = "nixos-test-wpa2";
+                # Decouple the BSS interface name from the attribute name,
+                # as multi-link setups do with a shared name like mld0.
+                interfaceName = "wlan0-legacy";
                 authentication = {
                   mode = "wpa2-sha256";
                   wpaPassword = naughtyPassphrase;
@@ -140,6 +143,13 @@ let
         # save hostapd config file for manual inspection
         machine.wait_for_unit("hostapd.service")
         machine.copy_from_machine("/run/hostapd/wlan0.hostapd.conf")
+
+        with subtest("Secondary BSS uses its configured interfaceName"):
+            machine.succeed("grep -qx 'interface=wlan0' /run/hostapd/wlan0.hostapd.conf")
+            machine.succeed("grep -qx 'bss=wlan0-legacy' /run/hostapd/wlan0.hostapd.conf")
+            machine.fail("grep -qx 'bss=wlan0-3' /run/hostapd/wlan0.hostapd.conf")
+            machine.succeed("test -d /sys/class/net/wlan0-legacy")
+            machine.fail("test -d /sys/class/net/wlan0-3")
 
         ${extraTestScript}
       '';
@@ -308,6 +318,51 @@ in
           machine.succeed(f"{wpa_cli} -i wlan1 set_network 0 psk '\"reproducibility\"'")
           machine.succeed(f"{wpa_cli} -i wlan1 save_config")
           machine.succeed("grep -q nixos-test /etc/wpa_supplicant/imperative.conf")
+    '';
+  };
+
+  # Test that the daemon is restarted for new wlan devices,
+  # but not for the Wi-Fi Direct group interfaces it creates itself
+  p2pGroupInterface = runTest {
+    name = "wpa_supplicant-p2p-group-interface";
+    inherit meta;
+
+    nodes.machine = {
+      # add a virtual wlan interface
+      boot.kernelModules = [ "mac80211_hwsim" ];
+
+      # runs the daemon without a fixed list of interfaces
+      networking.networkmanager.enable = true;
+      networking.wireless.enable = lib.mkOverride 0 true;
+
+      environment.systemPackages = [ pkgs.iw ];
+    };
+
+    testScript = ''
+      def main_pid():
+          return machine.succeed("systemctl show -P MainPID wpa_supplicant.service").strip()
+
+      machine.wait_for_unit("NetworkManager.service")
+      machine.wait_for_unit("wpa_supplicant.service")
+      machine.succeed("udevadm settle")
+      pid = main_pid()
+
+      with subtest("Daemon survives a Wi-Fi Direct group interface coming and going"):
+          machine.succeed(
+              "iw phy phy0 interface add p2p-wlan0-0 type managed",
+              "udevadm settle",
+              "iw dev p2p-wlan0-0 del",
+              "udevadm settle",
+          )
+          assert main_pid() == pid, "wpa_supplicant was restarted"
+
+      with subtest("Daemon is restarted when a wlan device appears"):
+          machine.succeed(
+              "iw phy phy0 interface add wlan9 type managed",
+              "udevadm settle",
+          )
+          machine.wait_for_unit("wpa_supplicant.service")
+          assert main_pid() != pid, "wpa_supplicant was not restarted"
     '';
   };
 

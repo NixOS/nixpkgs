@@ -12,11 +12,12 @@
   git,
   openssl,
   nix-update-script,
+  oniguruma,
 }:
 
 rustPlatform.buildRustPackage rec {
   pname = "gitpulsar";
-  version = "1.3.3";
+  version = "1.4.0";
 
   __structuredAttrs = true;
 
@@ -24,10 +25,10 @@ rustPlatform.buildRustPackage rec {
     owner = "ilshat-apps";
     repo = "gitpulsar";
     tag = "v${version}";
-    hash = "sha256-zjfrWmR5ZSldNPAkkE09s8XD3K9CarP169zqDERBuHM=";
+    hash = "sha256-+b6zpTw9m8VSTLeNIx02VBJVVosgmqAy69rnUaIUATY=";
   };
 
-  cargoHash = "sha256-84Sq3TeGqSPdztCKGsuluN+dQHMD0CsljuU/E0iw+TQ=";
+  cargoHash = "sha256-68YPufrOqhqfRWvrgz5MOqpfeSsynVyHy9gjlIIqdT0=";
 
   nativeBuildInputs = [
     pkg-config
@@ -41,6 +42,7 @@ rustPlatform.buildRustPackage rec {
     cairo
     pango
     openssl
+    oniguruma
   ];
 
   doCheck = false;
@@ -59,6 +61,11 @@ rustPlatform.buildRustPackage rec {
     gappsWrapperArgs+=(
       --prefix PATH : "${lib.makeBinPath [ git ]}"
     )
+  '';
+
+  # libgit2-sys 0.17 needs libgit2 1.8, nixpkgs has 1.9: use the bundled copy
+  preBuild = ''
+    export LIBGIT2_NO_VENDOR=0
   '';
 
   passthru.updateScript = nix-update-script { };

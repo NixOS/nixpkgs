@@ -9,10 +9,8 @@
   python,
 }:
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
-
   pname = "netbox-topology-views";
-  version = "4.5.1";
+  version = "5.0.3";
   pyproject = true;
 
   disabled = python.pythonVersion != netbox.python.pythonVersion;
@@ -21,7 +19,7 @@ buildPythonPackage (finalAttrs: {
     owner = "netbox-community";
     repo = "netbox-topology-views";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uKxIu8IPeEwBdRbtQaLWGwLnxvFyJ5FrScsU/ufyTuM=";
+    hash = "sha256-2c+WVJCo7zKj+O/S19ZjKsdT14YM8ek/YpL6SlBIxgU=";
   };
 
   build-system = [ setuptools ];

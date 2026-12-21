@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  buildGo126Module,
+  buildGo127Module,
   fetchFromGitHub,
   autoPatchelfHook,
   copyDesktopItems,
@@ -20,13 +20,13 @@
 
 let
   pname = "gui-for-singbox";
-  version = "1.26.1";
+  version = "1.29.0";
 
   src = fetchFromGitHub {
     owner = "GUI-for-Cores";
     repo = "GUI.for.SingBox";
     tag = "v${version}";
-    hash = "sha256-MXcn9s+FAuOnPpiDBO8fnqzE74wg6noZRxQtpIXr1Sw=";
+    hash = "sha256-12qnCcmkIeeiahaskhR/L2wxRDw84XzocgiKnWws2eU=";
   };
 
   metaCommon = {
@@ -40,8 +40,6 @@ let
     inherit pname version src;
 
     sourceRoot = "${finalAttrs.src.name}/frontend";
-
-    patches = [ ./frontend-runtime-path.patch ];
 
     nativeBuildInputs = [
       nodejs
@@ -58,7 +56,7 @@ let
         ;
       pnpm = pnpm_10;
       fetcherVersion = 3;
-      hash = "sha256-NB5Tn9cTCUctRiEMnjphs30P04v6V0eo52k2MUsvd1U=";
+      hash = "sha256-tZ7qbDt1RjBmFq8VNkGa7x2Y44e91yYVcsIowLLM0YA=";
     };
 
     buildPhase = ''
@@ -84,12 +82,10 @@ let
   });
 in
 
-buildGo126Module {
+buildGo127Module {
   inherit pname version src;
 
-  patches = [ ./xdg-path-and-restart-patch.patch ];
-
-  vendorHash = "sha256-cApwC//nM+5yJwrTDbjb/0+hcs9Bd10MM7L/lPxq8Og=";
+  vendorHash = "sha256-RhN9P6W5/z1NVMkPtboLwkpoMX7ulb6nnzSsOsFpvao=";
 
   nativeBuildInputs = [
     autoPatchelfHook

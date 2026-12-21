@@ -8,11 +8,9 @@
   pkg-config,
   util-linuxMinimal,
   dbus,
-  glib,
   libinput,
-  pulseaudio,
-  pipewire,
   udev,
+  lsof,
   xkeyboard_config,
   nix-update-script,
   nixosTests,
@@ -20,17 +18,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosmic-applets";
-  version = "1.6.0";
+  version = "1.12.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "cosmic-applets";
     tag = "epoch-${finalAttrs.version}";
-    hash = "sha256-sy+fX6hqwkuU0HlcyObxDds+jhmP68RfmrDC5PW6VpA=";
+    hash = "sha256-cKomlz+eeMpvF26GhZyK1bO1SF/lI8sCs18li/XSMNk=";
   };
 
-  cargoHash = "sha256-xgpsIynrVcN62IQ++ABZqqbP0ak86eQYTc1SCSxy2l4=";
+  cargoHash = "sha256-F/wTGZH7ojnw39pu0sAMXlE+AN4rcCDmQMhxshtgXk4=";
 
   separateDebugInfo = true;
   __structuredAttrs = true;
@@ -40,16 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     util-linuxMinimal
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [
     dbus
-    glib
     libinput
-    pulseaudio
-    pipewire
     udev
+    lsof
   ];
 
   dontUseJustBuild = true;

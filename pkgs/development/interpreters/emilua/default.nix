@@ -8,7 +8,7 @@
   gperf,
   gawk,
   pkg-config,
-  boost,
+  boost192,
   fmt,
   luajit_openresty,
   ncurses,
@@ -27,15 +27,19 @@
   emilua, # this package
 }:
 
+let
+  # Emilua 0.12.2 requires Boost >= 1.92, while the default is still 1.91.
+  boost = boost192;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "emilua";
-  version = "0.12.1";
+  version = "0.12.2";
 
   src = fetchFromGitLab {
     owner = "emilua";
     repo = "emilua";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h/uC5yAj64A5cVQN6XPVlFg+mDFdugwWblp6qNoU824=";
+    hash = "sha256-OrgHBDuPBqqo2enaiuhrFPRK06LsEo1xuQLKOHpHZDI=";
   };
 
   propagatedBuildInputs = [

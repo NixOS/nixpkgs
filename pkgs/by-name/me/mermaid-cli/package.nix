@@ -7,7 +7,7 @@
   nix-update-script,
 }:
 let
-  version = "11.17.0";
+  version = "12.2.0";
 in
 buildNpmPackage {
   pname = "mermaid-cli";
@@ -17,14 +17,14 @@ buildNpmPackage {
     owner = "mermaid-js";
     repo = "mermaid-cli";
     rev = version;
-    hash = "sha256-Dujs0HNHVWOWlOhPkbAzooWrUqR1kNOdPUfe2f7rVLo=";
+    hash = "sha256-5u1iVZvfuHhqnzeZY0Wy/UOiJxsa2L0PUni4Xu2ZzVs=";
   };
 
   patches = [
     ./remove-puppeteer-from-dev-deps.patch # https://github.com/mermaid-js/mermaid-cli/issues/830
   ];
 
-  npmDepsHash = "sha256-6s1q+d6V/5hyjXZaAOzoLMFmQ1flKDH+YH5oOYTaoCo=";
+  npmDepsHash = "sha256-DuscOTaZj4Uuk1s547t2erehFPZVcRKt815gbsOZN2o=";
 
   env = {
     PUPPETEER_SKIP_DOWNLOAD = true;

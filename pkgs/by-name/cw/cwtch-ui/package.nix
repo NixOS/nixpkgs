@@ -1,7 +1,7 @@
 {
   cwtch,
   fetchgit,
-  flutter329,
+  flutter344,
   lib,
   tor,
   _experimental-update-script-combinators,
@@ -11,34 +11,35 @@
   dart,
 }:
 
-let
-  version = "1.16.3";
+flutter344.buildFlutterApplication (finalAttrs: {
+  pname = "cwtch-ui";
+
+  version = "1.17.2";
   # This Gitea instance has archive downloads disabled, so: fetchgit
   src = fetchgit {
     url = "https://git.openprivacy.ca/cwtch.im/cwtch-ui";
-    tag = "v${version}";
-    hash = "sha256-w1bIT9EIwpmJ4fkOGKo6iI3HdkcYgrGlW0xeecpUn7g=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-UA3XDAo1kiKnCvB2en4y+L5tgtD18+DsmTnaL8OY5+c=";
   };
-in
-flutter329.buildFlutterApplication {
-  pname = "cwtch-ui";
-  inherit version src;
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   gitHashes = lib.importJSON ./git-hashes.json;
 
   flutterBuildFlags = [
-    "--dart-define"
-    "BUILD_VER=${version}"
-    "--dart-define"
-    "BUILD_DATE=1980-01-01-00:00"
+    "--dart-define=BUILD_VER=${finalAttrs.version}"
+    "--dart-define=BUILD_DATE=1980-01-01-00:00"
   ];
 
   # These things are added to LD_LIBRARY_PATH, but not PATH
   runtimeDependencies = [ cwtch ];
 
-  extraWrapProgramArgs = "--prefix PATH : ${lib.makeBinPath [ tor ]}";
+  extraWrapProgramArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ tor ])
+  ];
 
   postInstall = ''
     mkdir -p $out/share/applications
@@ -50,7 +51,7 @@ flutter329.buildFlutterApplication {
     pubspecSource =
       runCommand "pubspec.lock.json"
         {
-          inherit src;
+          inherit (finalAttrs) src;
           nativeBuildInputs = [ yq-go ];
         }
         ''
@@ -86,4 +87,4 @@ flutter329.buildFlutterApplication {
     platforms = [ "x86_64-linux" ];
     maintainers = [ lib.maintainers.gmacon ];
   };
-}
+})

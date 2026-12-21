@@ -5,23 +5,24 @@
   cmake,
   pkg-config,
   fontconfig,
+  zstd,
   nix-update-script,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "h5v";
-  version = "0.15.0";
+  version = "0.17.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "DanielHauge";
     repo = "h5v";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xDhZG07y/InXazGmQ/FpbQJZxozOWM0DeHg4VvVM+hc=";
+    hash = "sha256-TF+1nRIuEUipS4UXUaYxM6cHpf3OUSWrWSg6vpT+AKI=";
   };
 
-  cargoHash = "sha256-bmQhF5pfwkIvKxmXNmIqEMP9F0DMpvtf95aIe6U3BK8=";
+  cargoHash = "sha256-yj20mELeT20KTiwoD1aiXAHRUgb9kQu2XtFcEvaDzcU=";
 
   postPatch = ''
     substituteInPlace Cargo.toml macros/Cargo.toml \
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     fontconfig
+    zstd
   ];
 
   checkFlags = [

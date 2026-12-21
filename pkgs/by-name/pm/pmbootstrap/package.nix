@@ -15,15 +15,15 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "pmbootstrap";
-  version = "3.11.1";
+  version = "3.13.0";
   pyproject = true;
 
   src = fetchFromGitLab {
-    owner = "postmarketOS";
+    owner = "nura";
     repo = "pmbootstrap";
     tag = version;
-    hash = "sha256-8i2CUJL/FALS3B/q39OlpQbhrY4ar2qdn0gnbFuJjUk=";
-    domain = "gitlab.postmarketos.org";
+    hash = "sha256-lo5M3clpgWVIraB5MPEPLkv7UMBeu+QZm40zP+mq3a4=";
+    domain = "gitlab.nura.eco";
   };
 
   pmb_test = "${src}/test";
@@ -63,21 +63,22 @@ python3Packages.buildPythonApplication rec {
   ];
 
   makeWrapperArgs = [
-    "--prefix PATH : ${
-      lib.makeBinPath [
-        git
-        openssl
-        multipath-tools
-        util-linux
-      ]
-    }"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [
+      git
+      openssl
+      multipath-tools
+      util-linux
+    ])
   ];
 
   passthru.updateScript = gitUpdater { };
 
   meta = {
-    description = "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
-    homepage = "https://gitlab.postmarketos.org/postmarketOS/pmbootstrap";
+    description = "Sophisticated chroot/build/flash tool to develop and install Nura";
+    homepage = "https://gitlab.nura.eco/nura/pmbootstrap";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       onny

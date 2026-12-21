@@ -24,6 +24,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxkbcommon
   ];
   cargoHash = "sha256-QNzUjY3k8OLsOLzMuEKFy1xcAHVsUOQMipL0c3T7tsY=";
+
+  postInstall = ''
+    install -Dm644 packaging/wayscriber.desktop -t $out/share/applications
+    for size in 16 22 24 64 128; do
+      install -Dm644 packaging/icons/wayscriber-$size.png \
+        $out/share/icons/hicolor/''${size}x''${size}/apps/wayscriber.png
+    done
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {

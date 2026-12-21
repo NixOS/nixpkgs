@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zigpy-znp";
-  version = "1.1.0";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy-znp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JQe8A4pfKEBJInd0Fq91c2/UgAsQP1vbHy4wF/FO46c=";
+    hash = "sha256-TkEnJ3PeSSh3PnZWf25tjxxX7xVCJaMUN+ku9Vk6/7g=";
   };
 
   postPatch = ''
@@ -53,12 +53,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pytestFlags = [ "--reruns=3" ];
-
-  disabledTests = [
-    # broken by https://github.com/zigpy/zigpy/pull/1635
-    "test_concurrency_auto_config"
-    "test_request_concurrency"
-  ];
 
   pythonImportsCheck = [ "zigpy_znp" ];
 

@@ -18,6 +18,9 @@ let
     *  `metricProvider` (optional)
     *    this attribute contains additional machine config
     *
+    *  `maintainers` (optional)
+    *    maintainers for this test
+    *
     *  `nodeName` (optional)
     *    override an incompatible testnode name
     *
@@ -596,16 +599,74 @@ let
       };
 
     ipmi =
-      { ... }:
+      { pkgs, ... }:
+      let
+        exporterConfig = pkgs.writeText "ipmi-exporter.yml" ''
+          modules:
+            default:
+              user: ipmiusr
+              pass: test
+              privilege: admin
+              driver: LAN_2_0
+              timeout: 2000
+              # necessary for openipmi bmc, per ipmi-sensors(8)
+              workaround_flags:
+                - opensesspriv
+              collectors:
+                - ipmi
+        '';
+        simulatorConfig = pkgs.writeText "ipmi-simulator.conf" ''
+          name "ipmisim1"
+
+          startlan 1
+            addr 192.168.1.1 623
+            priv_limit admin
+            guid a123456789abcdefa123456789abcdef
+          endlan
+
+          user 2 true "ipmiusr" "test" admin 10
+        '';
+        simulatorCommands = "${pkgs.openipmi}/etc/ipmi/ipmisim1.emu";
+      in
       {
+        maintainers = pkgs.freeipmi.meta.maintainers;
         exporterConfig = {
           enable = true;
+          configFile = exporterConfig;
+        };
+        metricProvider = {
+          networking.firewall.allowedUDPPorts = [ 623 ];
+          systemd.services.ipmi-simulator = {
+            wantedBy = [ "multi-user.target" ];
+            after = [ "network.target" ];
+            preStart = ''
+              # ipmi_sim expects specific name for its SDR.
+              ${pkgs.coreutils}/bin/install -Dm600 \
+                ${pkgs.openipmi}/share/openipmi/ipmisim1.bsdr \
+                /run/ipmi-simulator/ipmi_sim/ipmisim1/sdr.20.main
+            '';
+            serviceConfig = {
+              ExecStart = ''
+                ${pkgs.openipmi}/bin/ipmi_sim -n \
+                  -c ${simulatorConfig} \
+                  -f ${simulatorCommands} \
+                  -s /run/ipmi-simulator
+              '';
+              RuntimeDirectory = "ipmi-simulator";
+            };
+          };
         };
         exporterTest = ''
+          wait_for_unit("ipmi-simulator.service")
+          wait_until_succeeds("ss -lunp | grep -F '192.168.1.1:623'")
           wait_for_unit("prometheus-ipmi-exporter.service")
           wait_for_open_port(9290)
+
+          # ipmi_sim command file sets MBTemp = 0x60 (96).
           succeed(
-            "curl -sSf http://localhost:9290/metrics | grep 'ipmi_scrape_duration_seconds'"
+            "curl -sSf 'http://localhost:9290/ipmi?target=192.168.1.1' > /tmp/ipmi-metrics",
+            "grep -F 'ipmi_up{collector=\"ipmi\"} 1' /tmp/ipmi-metrics",
+            "grep -F 'ipmi_temperature_celsius{id=\"3\",name=\"MBTemp\"} 96' /tmp/ipmi-metrics",
           )
         '';
       };
@@ -1403,26 +1464,23 @@ let
           settings = {
             targets = [
               {
-                "localhost" = {
-                  alias = "local machine";
-                  env = "prod";
-                  type = "domain";
-                };
+                host = "localhost";
+                alias = "local machine";
+                env = "prod";
+                type = "domain";
               }
               {
-                "127.0.0.1" = {
-                  alias = "local machine";
-                  type = "v4";
-                };
+                host = "127.0.0.1";
+                alias = "local machine";
+                type = "v4";
               }
               {
-                "::1" = {
-                  alias = "local machine";
-                  type = "v6";
-                };
+                host = "::1";
+                alias = "local machine";
+                type = "v6";
               }
               {
-                "google.com" = { };
+                host = "google.com";
               }
             ];
             dns = { };
@@ -1445,6 +1503,22 @@ let
         '';
       };
 
+    podman =
+      { ... }:
+      {
+        exporterConfig = {
+          enable = true;
+        };
+        metricProvider = {
+          virtualisation.podman.enable = true;
+        };
+        exporterTest = ''
+          wait_for_unit("prometheus-podman-exporter.service")
+          wait_for_open_port(9156)
+          wait_until_succeeds("curl -sSf http://localhost:9156/metrics | grep prometheus_podman_exporter_build_info")
+        '';
+      };
+
     postfix =
       { ... }:
       {
@@ -1456,6 +1530,7 @@ let
         };
         exporterTest = ''
           wait_for_unit("prometheus-postfix-exporter.service")
+          wait_for_open_port(8020, "0.0.0.0", 300)
           wait_for_file("/var/lib/postfix/queue/public/showq")
           wait_for_open_port(9154)
           wait_until_succeeds(
@@ -1741,7 +1816,7 @@ let
         };
         exporterTest = ''
           wait_until_succeeds(
-              'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Unable to detect device type"'
+              'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep -q "devices=/dev/vda"'
           )
         '';
       };
@@ -1966,13 +2041,13 @@ let
               # testing the NixOS module.
               (pkgs.writeText "allow-running-without-credentials" ''
                 diff --git a/cmd/tailscale-exporter/root.go b/cmd/tailscale-exporter/root.go
-                index 14089f9..2bb9a25 100644
+                index 6a72cc0..cf923dc 100644
                 --- a/cmd/tailscale-exporter/root.go
                 +++ b/cmd/tailscale-exporter/root.go
-                @@ -162,13 +162,6 @@ func runExporter(cmd *cobra.Command, args []string) error {
-                ''\t''\t}
+                @@ -178,13 +178,6 @@ func runExporter(cmd *cobra.Command, args []string) error {
 
                 ''\t''\thttpClient := oauthConfig.Client(context.Background())
+                ''\t''\thttpClient.Transport = newRetryTransport(httpClient.Transport)
                 -''\t''\ttoken, err := oauthConfig.Token(context.Background())
                 -''\t''\tif err != nil {
                 -''\t''\t''\treturn fmt.Errorf("failed to obtain OAuth token: %w", err)
@@ -2256,7 +2331,7 @@ lib.mapAttrs (
         )}
       '';
 
-      meta.maintainers = [ ];
+      meta.maintainers = testConfig.maintainers or [ ];
     }
   ))
 ) exporterTests

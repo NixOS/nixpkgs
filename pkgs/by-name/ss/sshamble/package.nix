@@ -9,16 +9,16 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "sshamble";
-  version = "0.3.10";
+  version = "0.5.2";
 
   src = fetchFromGitHub {
     owner = "runZeroInc";
     repo = "sshamble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ptZePWmFIqBftD+QVy9zPatRThxEOCZwk59eVNDFMn0=";
+    hash = "sha256-B5vllE+pcj4bD0lNc3yI+c2vJQQjrWuqweyS3OG6U3M=";
   };
 
-  vendorHash = "sha256-plPV8JZHq2i4Lp1BI5vakOxr9VQJc8MIq8gm3hVTndw=";
+  vendorHash = "sha256-pEUKpmsKiMi6xITyatM67Nc9aSXjKORNhQvkLBHyQmo=";
 
   # Disabled because tests rely on network requests
   disabledTests = [

@@ -6,19 +6,19 @@
   ncurses,
   flex,
   bison,
-  lua5_4,
+  lua5_5,
 }:
 
 stdenv.mkDerivation {
   pname = "unnethack";
-  version = "6.0.14";
+  version = "6.0.17";
 
   src = fetchFromGitHub {
     owner = "UnNetHack";
     repo = "UnNetHack";
     # releases are not tagged
-    rev = "c8c1a467bb114fc7cb9967d20ebf389e11e1e7fd";
-    hash = "sha256-45sybOM2zCPCCuHGZ5sEeJzkgcwvi3MhgOC1v1kRwWg=";
+    rev = "ab5f063956edb23056fc4778b70f624cdd321163";
+    hash = "sha256-JEpSoxT5h+4xh9W745KSS4oxI18X5A0SShw2HyfeDMk=";
   };
 
   patches = [
@@ -29,7 +29,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     ncurses
-    lua5_4
+    lua5_5
   ];
 
   nativeBuildInputs = [
@@ -83,6 +83,6 @@ stdenv.mkDerivation {
       publicDomain
     ];
     platforms = lib.platforms.all;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ olduser101 ];
   };
 }

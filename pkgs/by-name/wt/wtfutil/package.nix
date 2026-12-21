@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "wtfutil";
-  version = "0.50.0";
+  version = "0.51.1";
 
   src = fetchFromGitHub {
     owner = "wtfutil";
     repo = "wtf";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-sq+8r317JMY8Wbl3KlrmHgIicbs6HZ3BLtG4VGBSHM4=";
+    sha256 = "sha256-8h8nUtoT0i7mGhBuNxTSKQGW9baaMFIVSVmtBfh9ucE=";
   };
 
-  vendorHash = "sha256-L6ZXbSsmsYH8yPcxNgJ99iJwGOjelsssPoYkeYQmglQ=";
+  vendorHash = "sha256-zlSxXVeXnixUGyUEnX8WPF7NNh1KORe50IhuOi86SdE=";
   proxyVendor = true;
 
   doCheck = false;

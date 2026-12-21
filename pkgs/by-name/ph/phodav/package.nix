@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  gettext,
   pkg-config,
   libsoup_3,
   libxml2,
@@ -26,7 +27,11 @@ stdenv.mkDerivation rec {
     sha256 = "OS7C0G1QMA3P8e8mmiqYUwTim841IAAvyiny7cHRONE=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    gettext
     pkg-config
     meson
     ninja

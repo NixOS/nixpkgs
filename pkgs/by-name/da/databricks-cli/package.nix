@@ -1,24 +1,26 @@
 {
   lib,
-  buildGoModule,
+  buildGoLatestModule,
   fetchFromGitHub,
   gitMinimal,
   python3,
   versionCheckHook,
   nix-update-script,
 }:
-buildGoModule (finalAttrs: {
+buildGoLatestModule (finalAttrs: {
   pname = "databricks-cli";
-  version = "1.14.0";
+  version = "1.32.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "databricks";
     repo = "cli";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-iR7fvhLHUVUBpVC2TlAkFcuTe0l+HJmLnmxhOYp8O7U=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Gp8cFt+p/u71McPiDkV9Du9bl5NgeBjX5dJ7eifCabs=";
   };
 
-  vendorHash = "sha256-xKv7EYwyEeuxlM+fMa+FpIygWxswQSkuwGzQYWHHvy0=";
+  vendorHash = "sha256-Zc2Ms7mZkToTJI4NQMbTn+iJgMsi4RUCsB0w3DMV6J4=";
 
   subPackages = [ "." ];
 

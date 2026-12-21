@@ -13,7 +13,6 @@ buildPythonPackage (finalAttrs: {
   pname = "rerun-notebook";
   inherit (rerun) version;
   format = "wheel";
-  __structuredAttrs = true;
 
   # Building this package from source is very cumbersome (it requires a wasm web-viewer
   # cross-compile via cargo + an npm/esbuild bundle). Using the upstream wheel for now.
@@ -22,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) version;
     format = "wheel";
     python = "py2.py3";
-    hash = "sha256-L18jkB2fVREacJvKiWrNobUf7hTgLc0FEtjcfcFYWKY=";
+    hash = "sha256-/IDa2pJxOZnOU5q/v2EbF9KSh33CTUNmj8rd6OrrKPE=";
   };
 
   pythonRelaxDeps = [

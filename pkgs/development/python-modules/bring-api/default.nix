@@ -6,23 +6,24 @@
   fetchFromGitHub,
   mashumaro,
   orjson,
+  paho-mqtt,
   pytest-asyncio,
   pytestCheckHook,
   python-dotenv,
   setuptools,
-  syrupy,
+  syrupy_5,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "bring-api";
-  version = "1.1.2";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "miaucl";
     repo = "bring-api";
     tag = finalAttrs.version;
-    hash = "sha256-EwOb+AkjpJSpINFmfWNDqRPF7MDpwDa0LK3LFj7U/sY=";
+    hash = "sha256-TJXnJkJNSIYSqw2tcmbS4J6OgACuiyn9b7tO8AJYYAk=";
   };
 
   build-system = [ setuptools ];
@@ -30,6 +31,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohttp
     mashumaro
+    paho-mqtt
     orjson
   ];
 
@@ -38,7 +40,7 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytestCheckHook
     python-dotenv
-    syrupy
+    syrupy_5
   ];
 
   pythonImportsCheck = [ "bring_api" ];

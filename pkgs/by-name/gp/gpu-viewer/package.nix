@@ -29,15 +29,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gpu-viewer";
-  version = "4.00";
+  version = "4.10";
   pyproject = false;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "arunsivaramanneo";
     repo = "gpu-viewer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zSPXOWdd962DvwqYiit9wGT6vDxvgkQz91852+h4d7Q=";
+    hash = "sha256-hzpJ0nmxqhI1bt5fB21eaeU8rEGCCzBnqUajjhOTCJk=";
   };
 
   nativeBuildInputs = [

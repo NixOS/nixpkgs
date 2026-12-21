@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "mimir";
-  version = "3.2.0";
+  version = "3.2.6";
 
   src = fetchFromGitHub {
     rev = "mimir-${finalAttrs.version}";
     owner = "grafana";
     repo = "mimir";
-    hash = "sha256-bsXieLHYBFQQtcK23JgBErF6J1wiQgtohDv9fx8x3pw=";
+    hash = "sha256-aGMoZj1lKY5w8x//jIL72YSU/Lhc/FvxNvB1Rbkhy3c=";
   };
 
   vendorHash = null;

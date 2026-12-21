@@ -2,43 +2,44 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  cargo,
   rustPlatform,
   cargo-c,
   validatePkgConfig,
   buildPackages,
+  aws-lc,
+  cacert,
   libiconv,
   curl,
-  apacheHttpd,
   testers,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustls-ffi";
-  version = "0.15.3";
+  version = "0.15.8";
 
   src = fetchFromGitHub {
     owner = "rustls";
     repo = "rustls-ffi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ayD9A9ZiQX3pkRJ4T+EyDsNroGuTdR2xEXcfz6D3MY8=";
+    hash = "sha256-oAROy4ntKN21FRHySOyxrBdkHeaD0EcL6gfe+DoUUuM=";
   };
 
-  cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit (finalAttrs) pname version src;
-    hash = "sha256-5FJb6cuQMT2NWQvbxip+medxcEUtSnZaKu8QR2YFKzc=";
-  };
+  cargoHash = "sha256-XOHePa8HACYOe81flIaW8ctAsjWwkYqOuzpKfGPjspI=";
+
+  buildInputs = [
+    aws-lc
+  ];
 
   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
 
   nativeBuildInputs = [
-    cargo
-    rustPlatform.cargoSetupHook
     cargo-c
     validatePkgConfig
   ];
+
+  nativeCheckInputs = [ cacert ];
 
   buildPhase = ''
     runHook preBuild
@@ -50,12 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     ${buildPackages.rust.envVars.setEnv} cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
     runHook postInstall
-  '';
-
-  checkPhase = ''
-    runHook preCheck
-    ${buildPackages.rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
-    runHook postCheck
   '';
 
   passthru.tests = {

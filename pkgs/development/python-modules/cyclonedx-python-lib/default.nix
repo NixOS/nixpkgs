@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cyclonedx-python-lib";
-  version = "11.12.0";
+  version = "11.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CycloneDX";
     repo = "cyclonedx-python-lib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wkESW3xK0h9tlUDNmOgNMxIlA/PKEoPn6JqhDou408c=";
+    hash = "sha256-DfS73DDYRJFt3Pse3sclM3wBUaSuAG6EAC8tkS4WP/o=";
   };
 
   pythonRelaxDeps = [ "py-serializable" ];

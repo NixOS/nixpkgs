@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "edk2-pytool-library";
-  version = "0.23.16";
+  version = "0.23.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tianocore";
     repo = "edk2-pytool-library";
     tag = "v${version}";
-    hash = "sha256-Hjg43MCvoHDpB4wiVpsrS97sRQ09vq5waLPLPUzgoN0=";
+    hash = "sha256-Ca/hLUY0zSKS2fqLX/F3bkTx2OBXnJmrvL017ofym9U=";
   };
 
   build-system = [

@@ -39,7 +39,6 @@
   libxtst,
   libdrm,
   libgbm,
-  libgnome-keyring,
   libuuid,
   libxcb,
   libxkbcommon,
@@ -56,19 +55,24 @@
 
 let
   pname = "gitkraken";
-  version = "12.4.0";
+  version = "12.7.0";
 
   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
 
   srcs = {
     x86_64-linux = fetchzip {
       url = "https://api.gitkraken.dev/releases/production/linux/x64/${version}/gitkraken-amd64.tar.gz";
-      hash = "sha256-G7ZKY3ViTGgQy9iiprMgr5p442sauI4eeV2RnCmTLDQ=";
+      hash = "sha256-KWNRhogKmjMmxVmXx9SnN+1OsZA9cZB1d9a86YRSi2c=";
+    };
+
+    aarch64-linux = fetchzip {
+      url = "https://api.gitkraken.dev/releases/production/linux/arm64/${version}/gitkraken-aarch64.tar.gz";
+      hash = "sha256-RQaksfx2umaso50Q59pap5gmY6C2qODEGoU8QeVipL0=";
     };
 
     aarch64-darwin = fetchzip {
       url = "https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip";
-      hash = "sha256-AbT9kx/NOBCSd5HWodqYDH3MzfFoGwOVC/Uqel2BeRM=";
+      hash = "sha256-rTUYR8BFJ/BLaUbqVYbSseLNoyaunajwGJUbROF47EE=";
     };
   };
 
@@ -83,7 +87,6 @@ let
     maintainers = with lib.maintainers; [
       nicolas-goudry
       Rishik-Y
-      TurnrDev
     ];
     mainProgram = "gitkraken";
   };
@@ -133,7 +136,6 @@ let
       libxfixes
       libxrender
       gtk3
-      libgnome-keyring
       openssl
       at-spi2-atk
       at-spi2-core
@@ -203,9 +205,10 @@ let
 
       # SSL and permissions fix for bundled nodegit
       pushd $out/share/${pname}/resources/app.asar.unpacked/node_modules/@axosoft/nodegit/build/Release
-      mv nodegit-x64-ubuntu-20.node nodegit-x64-ubuntu-20-ssl-1.1.1.node
-      mv nodegit-x64-ubuntu-20-ssl-static.node nodegit-x64-ubuntu-20.node
-      chmod 755 nodegit-x64-ubuntu-20.node
+      arch="${if stdenv.hostPlatform.isAarch64 then "arm64" else "x64"}"
+      mv nodegit-$arch-ubuntu-20.node nodegit-$arch-ubuntu-20-ssl-1.1.1.node
+      mv nodegit-$arch-ubuntu-20-ssl-static.node nodegit-$arch-ubuntu-20.node
+      chmod 755 nodegit-$arch-ubuntu-20.node
       popd
 
       # Devendor bundled git

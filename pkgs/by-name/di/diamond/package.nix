@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "diamond";
-  version = "2.2.6";
+  version = "2.2.9";
 
   src = fetchFromGitHub {
     owner = "bbuchfink";
     repo = "diamond";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8IlF/PQpceFx8THy1T9zD+yMxPLIyqvntwij3TJZB4M=";
+    hash = "sha256-Derjh9qDEtS4/yVnwT7P2Q0hRPwgIo110Ozg7VDZfnE=";
   };
 
   nativeBuildInputs = [ cmake ];

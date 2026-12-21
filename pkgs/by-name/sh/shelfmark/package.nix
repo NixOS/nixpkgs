@@ -34,18 +34,21 @@ let
     qbittorrent-api
     transmission-rpc
     authlib
+    joserfc
     apprise
     httpx
     h2
+    publicsuffixlist
+    socksio
   ];
 
-  version = "1.3.15";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "calibrain";
     repo = "shelfmark";
     tag = "v${version}";
-    hash = "sha256-TW02RyRSUMVTKP/PE7BTCHFZKHR8AB+rQ+NNuV1FUuE=";
+    hash = "sha256-4rgWaW1XKYvFw/UGEZEmFHUbr4Pcin/G2i4hdCLBplU=";
   };
 
   frontend = buildNpmPackage (finalAttrs: {
@@ -54,7 +57,7 @@ let
 
     sourceRoot = "${finalAttrs.src.name}/src/frontend";
 
-    npmDepsHash = "sha256-93MKxyEA8zgay67Divp2LuFHPklqv8WMexmJ7yq4ckg=";
+    npmDepsHash = "sha256-ngaPaEANDi9gRKkadGkgwWkAhJMN537RD5XhXQkRl48=";
 
     installPhase = ''
       runHook preInstall
@@ -66,6 +69,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shelfmark";
   inherit version src;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     python3Packages.wrapPython

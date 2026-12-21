@@ -11,19 +11,20 @@
   pytest-cov-stub,
   pytestCheckHook,
   python-backoff,
+  syrupy,
   yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-hotspring";
-  version = "2.1.0";
+  version = "5.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Moustachauve";
     repo = "python-hotspring";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TE/Gp2jXHjm3iSdh6aGg9ieT+OISype5CYTp17SdVxs=";
+    hash = "sha256-fMVy7lBL7Rz0jTn1O3L92cdvVReIjs77Et6fzMlzwYs=";
   };
 
   build-system = [ poetry-core ];
@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
+    syrupy
   ];
 
   pythonImportsCheck = [ "hotspring" ];

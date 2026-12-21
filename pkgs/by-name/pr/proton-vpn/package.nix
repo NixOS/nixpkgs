@@ -2,6 +2,7 @@
   lib,
   stdenv,
   callPackage,
+  withSplitTunneling ? false,
 }:
 let
   meta = {
@@ -12,10 +13,13 @@ let
       anthonyroussel
       delafthi
       rapiteanu
+      schembriaiden
     ];
   };
 in
 if stdenv.hostPlatform.isDarwin then
   callPackage ./darwin.nix { inherit meta; }
 else
-  callPackage ./linux.nix { inherit meta; }
+  callPackage ./linux.nix {
+    inherit meta withSplitTunneling;
+  }

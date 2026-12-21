@@ -2,6 +2,7 @@
   lib,
   stdenv,
   bundlerEnv,
+  bashNonInteractive,
   ruby,
   fetchFromGitHub,
 }:
@@ -25,9 +26,12 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [
+    bashNonInteractive
     gems
     ruby
   ];
+
+  strictDeps = true;
 
   installPhase = ''
     mkdir -p $out/{bin,share}
@@ -40,6 +44,8 @@ stdenv.mkDerivation {
     EOF
     chmod +x $bin
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Create file hierarchies from media tags";

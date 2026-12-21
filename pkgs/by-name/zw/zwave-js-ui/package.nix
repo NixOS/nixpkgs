@@ -7,15 +7,15 @@
 
 buildNpmPackage rec {
   pname = "zwave-js-ui";
-  version = "11.23.0";
+  version = "11.27.3";
 
   src = fetchFromGitHub {
     owner = "zwave-js";
     repo = "zwave-js-ui";
     tag = "v${version}";
-    hash = "sha256-BDUutMwzbqdhpdDLpHMF1lfFAK2lE9fS1qnQJLZ9BMU=";
+    hash = "sha256-kQ9aAus5ciBKh8ODvnrGdsbE0FVr4h59axH2YnNEz7g=";
   };
-  npmDepsHash = "sha256-9Cv26hEenftt1uRbag+3/UgLGDoidG8Jl6H+N67+a08=";
+  npmDepsHash = "sha256-0orZlSdTBwpeWXcu3FMo7XWACcDF3rv14AI6X6AgJWo=";
 
   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
 

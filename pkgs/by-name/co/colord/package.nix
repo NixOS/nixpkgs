@@ -12,8 +12,8 @@
   lcms2,
   sqlite,
   udev,
-  systemd,
-  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+  systemdLibs,
+  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   dbus,
   gobject-introspection,
   argyllcms,
@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonBool "udev_rules" (lib.elem "udev" udev.meta.pkgConfigModules))
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook_xml_dtd_412
     docbook_xsl
@@ -110,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     udev
   ]
   ++ lib.optionals enableSystemd [
-    systemd
+    systemdLibs
   ]
   ++ lib.optionals enableDaemon [
     polkit

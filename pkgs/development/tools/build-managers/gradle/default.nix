@@ -1,9 +1,9 @@
 {
   callPackage,
   stdenv,
+  fetchFromGitHub,
   gradle-native-platform ? null,
   jdk11,
-  jdk17,
   jdk21,
   jdk25,
   nix-update-script,
@@ -151,6 +151,7 @@ let
       writeText,
       autoPatchelfHook,
       buildPackages,
+      google-api-java-client,
 
       # The JDK/JRE used for running Gradle.
       java ? defaultJava,
@@ -208,6 +209,20 @@ let
           mkdir -vp $gradleLibexec
           cp -av lib/ $gradleLibexec
           [ -f $gradleLibexec/lib/gradle-launcher-*.jar ] || { echo "No Gradle launcher jar found!" >&2 && exit 1; }
+
+          # google-api-client (GCS repositories and build cache) trusts only
+          # the trust store bundled in its jar. Replace the distribution's jar
+          # with a build of the client library whose store is generated from
+          # cacert, see pkgs/by-name/go/google-api-java-client.
+          for jar in $gradleLibexec/lib/plugins/google-api-client-*.jar; do
+            ourJar="google-api-client-${google-api-java-client.version}.jar"
+            if [ "$(basename "$jar")" != "$ourJar" ]; then
+              echo "Gradle bundles $(basename "$jar"), expected $ourJar." >&2
+              echo "Update pkgs/by-name/go/google-api-java-client to the version Gradle bundles." >&2
+              exit 1
+            fi
+            cp -v ${google-api-java-client}/share/java/"$ourJar" "$jar"
+          done
 
           # Set up toolchain paths in the gradle.properties.
           echo ${lib.escapeShellArg toolchainPaths} > $gradleLibexec/gradle.properties
@@ -369,6 +384,21 @@ let
 
   # Calls the generated Gradle package with default arguments.
   mkGradle = args: callPackage (mkGradle' args) { };
+
+  # gradle 9 ships native-platform 0.22-milestone-29
+  # TODO: make this unconditional for all platforms
+  gradle-native-platform-m29 = gradle-native-platform.overrideAttrs (
+    finalAttrs: _: {
+      version = "0.22-milestone-29";
+      src = fetchFromGitHub {
+        owner = "gradle";
+        repo = "native-platform";
+        tag = finalAttrs.version;
+        hash = "sha256-HNVA6QDiPPKh0BQpCBjwiv4LNYxDySlqXcZjYC+FdFo=";
+      };
+      nativeVersionHash = "660c5614fbf4a5f2a75b1949f50a0caf5cd603558e7d8a26e50b933a0cfb79d1";
+    }
+  );
 in
 rec {
   # Keep these exposed (but not at toplevel) so users can call
@@ -381,14 +411,16 @@ rec {
   # https://docs.gradle.org/current/userguide/compatibility.html
 
   gradle_9 = mkGradle {
-    version = "9.7.1";
-    hash = "sha256-rNU/HtrwLxqP+Zh5+KNLMCZhoFfZsGOunjW1UvgE0go=";
+    version = "9.9.4";
+    hash = "sha256-sulIhJiiSV0S9JnVXJoW/Eixlh7wUdOE4TJ24zPen5s=";
     defaultJava = jdk25;
     updateScriptMajorVersion = "9";
+    extraNativePlatformJars =
+      if stdenv.hostPlatform.isRiscV64 then gradle-native-platform-m29 else null;
   };
   gradle_8 = mkGradle {
-    version = "8.14.4";
-    hash = "sha256-8XcSmKcPbbWina9iN4xOGKF/wzybprFDYuDN9AYQOA0=";
+    version = "8.14.9";
+    hash = "sha256-p0sNYZ7l4A9mBSggnADWU7F2/yvdmPRJVzxYF8dMuP8=";
     defaultJava = jdk21;
     updateScriptMajorVersion = "8";
     extraNativePlatformJars = if stdenv.hostPlatform.isRiscV64 then gradle-native-platform else null;

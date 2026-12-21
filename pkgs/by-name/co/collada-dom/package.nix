@@ -62,10 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
       sigmasquadron
       marius851000
       nim65s
+      iedame
     ];
     platforms = lib.platforms.all;
-
-    # Fails to build.
-    badPlatforms = lib.platforms.darwin;
   };
 })

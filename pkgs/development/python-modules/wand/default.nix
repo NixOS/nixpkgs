@@ -3,22 +3,31 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   imagemagickBig,
   pytestCheckHook,
   setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "wand";
-  version = "0.7.2";
+  version = "0.7.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "emcconville";
     repo = "wand";
-    tag = version;
-    hash = "sha256-1ZkvJxlv47rQ2BOBnEWPczcjIM2muywemrxwY2ZN2UA=";
+    tag = finalAttrs.version;
+    hash = "sha256-Ckoa1d9Nh5tSQVmrcCkI/Xn/dEYaj/6gyMPnmO/Joao=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "imagemagick-7.1.2-37-compat.patch";
+      url = "https://github.com/emcconville/wand/commit/5478d93006ebeaec67cc38f105b3a7a7bb116c6a.patch";
+      hash = "sha256-ycAWZDNNSNYo4Z6To5WH+L3oCFS+pBYxMTVyV1lhkEU=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace wand/api.py --replace-fail \
@@ -40,10 +49,10 @@ buildPythonPackage rec {
   passthru.imagemagick = imagemagickBig;
 
   meta = {
-    changelog = "https://docs.wand-py.org/en/${version}/changes.html";
+    changelog = "https://docs.wand-py.org/en/${finalAttrs.version}/changes.html";
     description = "Ctypes-based simple MagickWand API binding for Python";
     homepage = "http://wand-py.org/";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})

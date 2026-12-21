@@ -9,26 +9,21 @@
   # dependencies
   aiofiles,
   aiohttp,
-  aiozoneinfo,
   av,
   convertertools,
-  dateparser,
   orjson,
   packaging,
   pillow,
   platformdirs,
   propcache,
   pydantic,
-  pydantic-extra-types,
-  pyjwt,
   rich,
   typer,
   yarl,
 
   # tests
-  aiosqlite,
-  asttokens,
   ffmpeg,
+  jsonschema,
   pytest-asyncio,
   pytest-benchmark,
   pytest-cov-stub,
@@ -39,14 +34,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "uiprotect";
-  version = "16.10.0";
+  version = "25.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "uilibs";
     repo = "uiprotect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8Z3ls/AOkgIPAj+NmCKm8t6fYDVwA5rwMaVTON0xUjU=";
+    hash = "sha256-aaAjHkUHXpS5Rg1d1BDnh3ZJ99jZuFks5brv8kMRf+k=";
   };
 
   build-system = [ poetry-core ];
@@ -65,27 +60,22 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiofiles
     aiohttp
-    aiozoneinfo
     av
     convertertools
-    dateparser
     orjson
     packaging
     pillow
     platformdirs
     propcache
     pydantic
-    pydantic-extra-types
-    pyjwt
     rich
     typer
     yarl
   ];
 
   nativeCheckInputs = [
-    aiosqlite
-    asttokens
     ffmpeg # Required for command ffprobe
+    jsonschema
     pytest-asyncio
     pytest-benchmark
     pytest-cov-stub
@@ -95,6 +85,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pytestFlags = [ "--benchmark-disable" ];
+
+  disabledTests = [
+    # not useful in nix packaging
+    "test_import_skips_optional_test_util_dependencies"
+  ];
 
   pythonImportsCheck = [ "uiprotect" ];
 

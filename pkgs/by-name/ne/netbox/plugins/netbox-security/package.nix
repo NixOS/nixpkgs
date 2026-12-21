@@ -7,17 +7,15 @@
   python,
 }:
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
-
   pname = "netbox-security";
-  version = "1.6.1";
+  version = "1.6.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "andy-shady-org";
     repo = "netbox-security";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0vTMmQjTNSFnEVbVMkI0EOzGY2B0NR0NLbIHheppb6k=";
+    hash = "sha256-RbiY9fpnfXqwssN46J2ZvbPPSGFZuvgpFHN/4P6a5/8=";
   };
 
   build-system = [ setuptools ];

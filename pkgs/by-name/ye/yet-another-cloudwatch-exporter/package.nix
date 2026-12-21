@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "yet-another-cloudwatch-exporter";
-  version = "0.67.0";
+  version = "0.69.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "prometheus-community";
     repo = "yet-another-cloudwatch-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3VMNLkzzwJX4ZhLihppjyBZDD/W+z5xLsMkZLUYHOF0=";
+    hash = "sha256-2D6q0mvqEO3in0gzgGN6uoJtpx/mxDXhDxT2W4af12M=";
   };
 
-  vendorHash = "sha256-0wHvXiYQGYU89SSOEBxiSC0CLGwOfN2Dzn8WeEBLYFk=";
+  vendorHash = "sha256-cXpiyQ+i4170ZUIcMQpZcpIkHC0mp83wT7MX4vROhZM=";
 
   ldflags = [
     "-s"

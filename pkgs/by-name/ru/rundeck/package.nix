@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rundeck";
-  version = "6.1.0-20260803";
+  version = "6.4.0-20261209";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
-    hash = "sha256-gY4QhMGANKfOeD4mW8RsyMb8DOUEU82oCst7ZAowdVk=";
+    hash = "sha256-/n3UaK4meOvZk0LW8BwFRxMquxMMgqCCu/hNpk+z6KE=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

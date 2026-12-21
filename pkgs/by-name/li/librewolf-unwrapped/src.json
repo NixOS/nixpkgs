@@ -1,11 +1,11 @@
 {
-  "packageVersion": "155.0-1",
+  "packageVersion": "162.0.1-1",
   "source": {
-    "rev": "155.0-1",
-    "hash": "sha256-LPLkMuKnEHJ+jYF5LnitnOzHaokDdRIyxZegWKEJ2wo="
+    "rev": "162.0.1-1",
+    "hash": "sha256-AO5MwEilYXgEi9NY+9Xnyjse2poUsQFDJLxr+6rmE1A="
   },
   "firefox": {
-    "version": "155.0",
-    "hash": "sha512-JCkmgZJO258ElOt3p7GZlAOau8OowLowTw5HK0mpQ4OFZXI96YO8jvCOAZlx4CowFMjSQbuIxkWgamJcis4Nag=="
+    "version": "162.0.1",
+    "hash": "sha512-E0awBzjD5uwvwhIDsbgt+YVbFkKSPMBayEDTrz1TAaum6kTh+F/TuyHWv+vnI6hEFedIuTqZO0MCgg7CtKtfGg=="
   }
 }

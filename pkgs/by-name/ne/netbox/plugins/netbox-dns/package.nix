@@ -6,17 +6,15 @@
   dnspython,
 }:
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
-
   pname = "netbox-plugin-dns";
-  version = "1.5.11";
+  version = "1.7.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "peteeckel";
     repo = "netbox-plugin-dns";
     tag = finalAttrs.version;
-    hash = "sha256-9YMUrxqjyp9qixETAf/MpSTKO4HnItPH1qQ1MqGPcv4=";
+    hash = "sha256-HaBJlf11VqvEIPRyhzqyRdMOA98zq1MtKIx1nl1cap0=";
   };
 
   build-system = [ setuptools ];

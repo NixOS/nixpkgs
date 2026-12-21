@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go2rtc";
-  version = "1.9.14";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "AlexxIT";
     repo = "go2rtc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LwMQeRUIIsbsxaX9EItmlGSab4ssidI2Eklw39hXEHQ=";
+    hash = "sha256-1di+P57x0+7AzkVk5lXjF/WD0Zcl0WbBY8SVf07fDWQ=";
   };
 
-  vendorHash = "sha256-fbDHuLuajAMOQwqyvLdQJYglcygjo4EDqPEjeiSWz2Y=";
+  vendorHash = "sha256-3sNrDrAvai5PDwgKUQ0xcGuedg6vV0PEOZGXbM5Knl8=";
 
   env.CGO_ENABLED = 0;
 

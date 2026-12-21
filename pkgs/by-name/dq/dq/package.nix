@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "dq";
   version = "20260601";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "janmojzis";
     repo = "dq";
@@ -21,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 dq dqcache dqcache-makekey dqcache-start -t $out/bin
+    installBin dq dqcache dqcache-makekey dqcache-start
     installManPage man/*
 
     runHook postInstall

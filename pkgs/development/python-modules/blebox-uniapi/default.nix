@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "blebox-uniapi";
-  version = "2.5.7";
+  version = "2.5.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "blebox";
     repo = "blebox_uniapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uQYX8TpQ1DLgNvHMYe3OSOpSlEdIrRFmgjVT2391EqU=";
+    hash = "sha256-7Ry55tzAJNKgDp7vsQ5QbrSRmlKKxjJ9PtfPEmjw6C8=";
   };
 
   postPatch = ''

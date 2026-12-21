@@ -29,15 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyscf";
-  version = "2.14.0";
+  version = "2.15.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pyscf";
     repo = "pyscf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9FyiN5VrFpZ6Q4JFvNn1gVQJq4KQysiL5Sz5E+fSC5U=";
+    hash = "sha256-NWJJepYNDT3NI/CBKVsK28v1MbmeDz4UC/5mac5oU5E=";
   };
 
   postPatch = ''
@@ -122,6 +121,9 @@ buildPythonPackage (finalAttrs: {
     "test_sparse_dot"
     "test_tdhf_singlet"
     "test_veff"
+    # Numerically off with libxc 7.2 (upstream tests against libxc 7.1.2)
+    "test_collinear_dks_gga_veff"
+    "test_collinear_x2c_uks_gga_fock"
 
     # Flaky when using pytest-xdist:
     #   NotImplementedError: Guess type not implemented

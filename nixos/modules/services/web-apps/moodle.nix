@@ -307,11 +307,11 @@ in
       inherit user group;
       phpPackage = phpExt;
       phpEnv.MOODLE_CONFIG = "${moodleConfig}";
-      phpOptions = ''
-        zend_extension = opcache.so
-        opcache.enable = 1
-        max_input_vars = 5000
-      '';
+      phpOptions = {
+        zend_extension = "opcache.so";
+        "opcache.enable" = 1;
+        max_input_vars = 5000;
+      };
       settings = {
         "listen.owner" = config.services.httpd.user;
         "listen.group" = config.services.httpd.group;
@@ -325,20 +325,25 @@ in
       extraModules = [ "proxy_fcgi" ];
       virtualHosts.${cfg.virtualHost.hostName} = mkMerge [
         cfg.virtualHost
-        {
-          documentRoot = mkForce "${cfg.package}/share/moodle";
-          extraConfig = ''
-            <Directory "${cfg.package}/share/moodle">
-              <FilesMatch "\.php$">
-                <If "-f %{REQUEST_FILENAME}">
-                  SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
-                </If>
-              </FilesMatch>
-              Options -Indexes
-              DirectoryIndex index.php
-            </Directory>
-          '';
-        }
+        (
+          let
+            documentRoot = "${cfg.package}/share/moodle/public";
+          in
+          {
+            documentRoot = mkForce documentRoot;
+            extraConfig = ''
+              <Directory "${documentRoot}">
+                <FilesMatch "\.php$">
+                  <If "-f %{REQUEST_FILENAME}">
+                    SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
+                  </If>
+                </FilesMatch>
+                Options -Indexes
+                DirectoryIndex index.php
+              </Directory>
+            '';
+          }
+        )
       ];
     };
 

@@ -2,6 +2,7 @@
   version,
   hash,
   patches,
+  knownVulnerabilities ? [ ],
 }:
 {
   autoreconfHook,
@@ -13,7 +14,7 @@
   bison,
   perl,
   pkg-config,
-  systemd,
+  systemdLibs,
   openssl,
   bzip2,
   lz4,
@@ -103,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
     xapian
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-    systemd
+    systemdLibs
     pam
     libcap
     inotify-tools
@@ -249,6 +250,7 @@ stdenv.mkDerivation (finalAttrs: {
       prince213
     ];
     platforms = lib.platforms.unix;
+    inherit knownVulnerabilities;
   };
   passthru = {
     inherit dovecot_pigeonhole;

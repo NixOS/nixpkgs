@@ -39,11 +39,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "exim";
-  version = "4.100";
+  version = "4.100.3";
 
   src = fetchurl {
     url = "https://ftp.exim.org/pub/exim/exim4/exim-${finalAttrs.version}.tar.xz";
-    hash = "sha256-W9Cj41Pb/NXIF0OIuCQxamHuJFXZBS6i8Id97pOdM7M=";
+    hash = "sha256-frZutrZrv1IeS8PjDfbk2Nd3NEeFORbA4LTykK0qgIY=";
   };
 
   enableParallelBuilding = true;

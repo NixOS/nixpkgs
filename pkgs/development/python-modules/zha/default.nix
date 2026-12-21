@@ -8,7 +8,7 @@
   frozendict,
   looptime,
   pyprojectVersionPatchHook,
-  pytest-asyncio_0,
+  pytest-asyncio,
   pytest-timeout,
   pytest-xdist,
   pytestCheckHook,
@@ -26,7 +26,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zha";
-  version = "2.2.1";
+  version = "2.5.2";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
     owner = "zigpy";
     repo = "zha";
     tag = finalAttrs.version;
-    hash = "sha256-Gmfi7ogDylvf3FKVQGkVjTzuT8zAfAbqIDfbWQOCF88=";
+    hash = "sha256-OBbqcE0R07l7upuHRb6D7V47Xf29c28LXhQhiRMpTVc=";
   };
 
   postPatch = ''
@@ -69,7 +69,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     freezegun
     looptime
-    pytest-asyncio_0
+    pytest-asyncio
     pytest-timeout
     pytest-xdist
     pytestCheckHook

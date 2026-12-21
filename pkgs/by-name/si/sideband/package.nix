@@ -1,21 +1,20 @@
 {
   lib,
-  python313Packages, # Require a working version of Kivy, which is not yet working with Python 3.14
+  python3Packages,
   fetchFromGitHub,
   versionCheckHook,
 }:
 
-python313Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sideband";
-  version = "2.1.0";
+  version = "2.3.2";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "markqvist";
     repo = "Sideband";
     tag = finalAttrs.version;
-    hash = "sha256-RCSSyTtt2eN9hYT1xzPYjJloPjnkIS6bo21PHrlg5S8=";
+    hash = "sha256-7T588CbV1YuZl8V+UQPz0w5GpG4UMhaqGNCGYsplalU=";
   };
 
   # Unable to upstream all of this
@@ -32,12 +31,12 @@ python313Packages.buildPythonApplication (finalAttrs: {
         ${finalAttrs.version}
   '';
 
-  build-system = with python313Packages; [
+  build-system = with python3Packages; [
     setuptools
   ];
 
   dependencies =
-    with python313Packages;
+    with python3Packages;
     [
       audioop-lts
       beautifulsoup4
@@ -75,9 +74,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
     description = "LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks";
     homepage = "https://github.com/markqvist/Sideband";
     license = lib.licenses.cc-by-nc-sa-40;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     mainProgram = "sideband";
   };
 })

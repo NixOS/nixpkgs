@@ -1,42 +1,37 @@
 {
   lib,
-  aresponses,
   async-modbus,
-  async-timeout,
   asyncclick,
   buildPythonPackage,
   construct,
-  exceptiongroup,
   fetchFromGitHub,
   pandas,
   pytest-asyncio,
   pytestCheckHook,
   python-slugify,
   setuptools,
+  syrupy,
   tenacity,
+  textual,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "nibe";
-  version = "2.24.0";
+  version = "2.27.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yozik04";
     repo = "nibe";
     tag = finalAttrs.version;
-    hash = "sha256-LIGwxo82UrPXC6qh7pvhnhAbC5XzDPADFun5rADDASo=";
+    hash = "sha256-l6yYj28uYJc88l+TygCEAzixB1srgCktbfzLS3OsvOc=";
   };
-
-  pythonRelaxDeps = [ "async-modbus" ];
 
   build-system = [ setuptools ];
 
   dependencies = [
     async-modbus
-    async-timeout
     construct
-    exceptiongroup
     tenacity
   ];
 
@@ -45,13 +40,16 @@ buildPythonPackage (finalAttrs: {
       pandas
       python-slugify
     ];
-    cli = [ asyncclick ];
+    cli = [
+      asyncclick
+      textual
+    ];
   };
 
   nativeCheckInputs = [
-    aresponses
     pytest-asyncio
     pytestCheckHook
+    syrupy
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 

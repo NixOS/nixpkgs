@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "myx";
-  version = "0.4.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "HaseebKhalid1507";
     repo = "Myx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-72Q0AkUT8ms0+zbtVEBjqnku7njUAzVk/Y/d2AyQVeQ=";
+    hash = "sha256-qSOpK+k1Rw7yJvMhaG4LbG7bfTtkuBw6BCzN9UkGrGY=";
   };
 
-  cargoHash = "sha256-aNDKxvz918mwLteGpgQR7cpXs3VK12OHrfm4Q/jT+1s=";
+  cargoHash = "sha256-InX9HtZI686ukKLfLp4qOOWGg6DdKVMv8LsBOYf8M+c=";
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     pkg-config

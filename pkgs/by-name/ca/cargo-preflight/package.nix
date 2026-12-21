@@ -4,12 +4,16 @@
   rustPlatform,
   nix-update-script,
   pkg-config,
+  libgit2,
+  zlib,
   openssl,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-preflight";
   version = "0.5.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "supinie";
@@ -22,7 +26,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    libgit2
+    zlib
+    openssl
+  ];
 
   passthru.updateScript = nix-update-script { };
 

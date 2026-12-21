@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
       lgpl21Only
       mpl11
     ];
-    maintainers = [ ];
+    teams = [ lib.teams.kodi ];
     pkgConfigModules = [
       "taglib"
       "taglib_c"

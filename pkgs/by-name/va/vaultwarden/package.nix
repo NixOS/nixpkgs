@@ -6,12 +6,14 @@
   fetchFromGitHub,
   nixosTests,
   pkg-config,
-  openssl,
+  aws-lc,
+  zstd,
   libiconv,
   dbBackend ? "sqlite_system",
   libmysqlclient,
   libpq,
   sqlite,
+  cacert,
 }:
 
 let
@@ -20,32 +22,37 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vaultwarden";
-  version = "1.37.2";
+  version = "1.38.0";
 
   src = fetchFromGitHub {
     owner = "dani-garcia";
     repo = "vaultwarden";
     tag = finalAttrs.version;
-    hash = "sha256-ugCkpeDVK3qPYSvL78N3mzu2bYTFlZP2AQeIgsrIYO8=";
+    hash = "sha256-zjAPuUouwPKx/EhV90UmYSUEaGHbk0I2NS43PqWOqEY=";
   };
 
-  cargoHash = "sha256-EtdBMCp5aAKsKVM7PwsvJLyW661XdqduhBgk3msYioQ=";
+  cargoHash = "sha256-Rb3S3BsrcKqHijFr/aYTcpzMRPnqFgCdbO8Df/Czzys=";
 
   # used for "Server Installed" version in admin panel
   env.VW_VERSION = finalAttrs.version;
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
-    openssl
+    aws-lc
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ]
   ++ lib.optional (dbBackend == "mysql") libmysqlclient
   ++ lib.optional (dbBackend == "postgresql") libpq
-  ++ lib.optional (dbBackend == "sqlite_system") sqlite;
+  ++ lib.optional (dbBackend == "sqlite" || dbBackend == "sqlite_system") sqlite;
 
   buildFeatures = dbBackend;
+
+  nativeCheckInputs = [
+    cacert
+  ];
 
   passthru = {
     inherit webvault;

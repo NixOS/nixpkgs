@@ -1,8 +1,8 @@
 diff --git a/config/aerc.conf b/config/aerc.conf
-index fbc1f3ba..9eea2b81 100644
+index d253cdc6a0..518f12eb2e 100644
 --- a/config/aerc.conf
 +++ b/config/aerc.conf
-@@ -301,8 +301,7 @@
+@@ -325,8 +325,7 @@ [ui]
  #
  #   ${XDG_CONFIG_HOME:-~/.config}/aerc/stylesets
  #   ${XDG_DATA_HOME:-~/.local/share}/aerc/stylesets
@@ -10,9 +10,9 @@ index fbc1f3ba..9eea2b81 100644
 -#   /usr/share/aerc/stylesets
 +#   @out@/share/aerc/stylesets
  #
+ # Default: (empty)
  #stylesets-dirs=
- 
-@@ -741,8 +740,8 @@
+@@ -768,8 +767,8 @@ [filters]
  #   ${XDG_DATA_HOME:-~/.local/share}/aerc/filters
  #   $PREFIX/libexec/aerc/filters
  #   $PREFIX/share/aerc/filters
@@ -23,7 +23,7 @@ index fbc1f3ba..9eea2b81 100644
  #
  # If you want to run a program in your default $PATH which has the same name
  # as a builtin filter (e.g. /usr/bin/colorize), use its absolute path.
-@@ -845,8 +844,7 @@ text/html=! html
+@@ -882,8 +881,7 @@ [templates]
  #
  #   ${XDG_CONFIG_HOME:-~/.config}/aerc/templates
  #   ${XDG_DATA_HOME:-~/.local/share}/aerc/templates
@@ -31,13 +31,13 @@ index fbc1f3ba..9eea2b81 100644
 -#   /usr/share/aerc/templates
 +#   @out@/share/aerc/templates
  #
+ # Default: (empty)
  #template-dirs=
- 
-diff --git a/config/config.go b/config/config.go
-index 14c4b233..9f305ffd 100644
---- a/config/config.go
-+++ b/config/config.go
-@@ -46,10 +46,8 @@ func buildDefaultDirs() []string {
+diff --git a/config/paths.go b/config/paths.go
+index 1d9b00cad3..96ffb63018 100644
+--- a/config/paths.go
++++ b/config/paths.go
+@@ -42,10 +42,8 @@ func buildDefaultDirs() []string {
  	}
  
  	// Add fixed fallback locations
@@ -51,10 +51,10 @@ index 14c4b233..9f305ffd 100644
  	return defaultDirs
  }
 diff --git a/doc/aerc-config.5.scd b/doc/aerc-config.5.scd
-index 1e3daaa9..cd118be0 100644
+index d63040ee69..ecebd8bb4e 100644
 --- a/doc/aerc-config.5.scd
 +++ b/doc/aerc-config.5.scd
-@@ -13,7 +13,7 @@ _aerc_, which defaults to _~/.config/aerc_. Alternate files can be specified via
+@@ -13,7 +13,7 @@ command line arguments, see *aerc*(1).
  command line arguments, see *aerc*(1).
  
  Examples of these config files are typically included with your installation of
@@ -63,7 +63,7 @@ index 1e3daaa9..cd118be0 100644
  
  Each file uses the ini format, and consists of sections with keys and values.
  A line beginning with _#_ is considered a comment and ignored, as are empty
-@@ -386,8 +386,7 @@ These options are configured in the *[ui]* section of _aerc.conf_.
+@@ -440,8 +440,7 @@ These options are configured in the *[ui]* section of _aerc.conf_.
  	```
  	${XDG_CONFIG_HOME:-~/.config}/aerc/stylesets
  	${XDG_DATA_HOME:-~/.local/share}/aerc/stylesets
@@ -73,7 +73,7 @@ index 1e3daaa9..cd118be0 100644
  	```
  
  *styleset-name* = _<string>_
-@@ -1019,7 +1018,7 @@ will be set to the terminal TTY. The filter is expected to implement its own
+@@ -1173,7 +1172,7 @@ paging.
  paging.
  
  aerc ships with some default filters installed in the libexec directory (usually
@@ -82,7 +82,7 @@ index 1e3daaa9..cd118be0 100644
  that aerc does not have alone.
  
  The filter commands are invoked with _sh -c command_. The following folders are
-@@ -1031,8 +1030,8 @@ ${XDG_CONFIG_HOME:-~/.config}/aerc/filters
+@@ -1185,8 +1184,8 @@ ${XDG_DATA_HOME:-~/.local/share}/aerc/filters
  ${XDG_DATA_HOME:-~/.local/share}/aerc/filters
  $PREFIX/libexec/aerc/filters
  $PREFIX/share/aerc/filters
@@ -93,7 +93,7 @@ index 1e3daaa9..cd118be0 100644
  ```
  
  If you want to run a program in your default *$PATH* which has the same
-@@ -1370,7 +1369,7 @@ of the template name. The available symbols and functions are described in
+@@ -1540,7 +1539,7 @@ of the template name. The available symbols and functions are described in
  *aerc-templates*(7).
  
  aerc ships with some default templates installed in the share directory (usually
@@ -102,7 +102,7 @@ index 1e3daaa9..cd118be0 100644
  
  These options are configured in the *[templates]* section of _aerc.conf_.
  
-@@ -1382,8 +1381,7 @@ These options are configured in the *[templates]* section of _aerc.conf_.
+@@ -1552,8 +1551,7 @@ These options are configured in the *[templates]* section of _aerc.conf_.
  	```
  	${XDG_CONFIG_HOME:-~/.config}/aerc/templates
  	${XDG_DATA_HOME:-~/.local/share}/aerc/templates
@@ -113,10 +113,10 @@ index 1e3daaa9..cd118be0 100644
  
  *new-message* = _<template_name>_
 diff --git a/doc/aerc-templates.7.scd b/doc/aerc-templates.7.scd
-index a6deb584..4f91869c 100644
+index 943d23ff25..f574906d87 100644
 --- a/doc/aerc-templates.7.scd
 +++ b/doc/aerc-templates.7.scd
-@@ -398,7 +398,7 @@ aerc provides the following additional functions:
+@@ -440,7 +440,7 @@ aerc provides the following additional functions:
  	Attaches a file to the message being composed.
  
  	```
@@ -125,7 +125,7 @@ index a6deb584..4f91869c 100644
  	```
  
  *exec*
-@@ -581,7 +581,7 @@ aerc provides the following additional functions:
+@@ -623,7 +623,7 @@ aerc provides the following additional functions:
  
  	```
  	{{if eq .OriginalMIMEType "text/html"}}

@@ -12,7 +12,9 @@
 
 buildDunePackage (finalAttrs: {
   pname = "oxenstored";
-  version = "25.3.0";
+  version = "26.1.0";
+
+  minimalOCamlVersion = "4.13";
 
   outputs = [
     "out"
@@ -22,8 +24,8 @@ buildDunePackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "xapi-project";
     repo = "oxenstored";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-+JXgVO6m63sPzVTwpq/ztDBx/x/g5vtU1Xbcd+t5ons=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-G3MQnb5z/B3vUtr9dxBdG264iqSBPT0/J2mWhptbfy8=";
   };
 
   patches = [

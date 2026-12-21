@@ -1,23 +1,30 @@
 {
   lib,
+  aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  yarl,
 }:
 
 buildPythonPackage rec {
   pname = "pyduotecno";
-  version = "2024.10.1";
+  version = "2026.12.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Cereal2nd";
     repo = "pyDuotecno";
     tag = version;
-    hash = "sha256-I/ZA2ooa6nunUr/4K+FWAGMOdcJDfGzE99jJ8zTe2Po=";
+    hash = "sha256-t0/CIo2vqhyUM2yLzxAAzk8f39n9taGwEZSTOfJr2XU=";
   };
 
   build-system = [ setuptools ];
+
+  dependencies = [
+    aiohttp
+    yarl
+  ];
 
   # Module has no tests
   doCheck = false;

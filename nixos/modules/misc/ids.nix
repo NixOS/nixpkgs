@@ -124,7 +124,7 @@ in
       datadog = 76;
       lighttpd = 77;
       lightdm = 78;
-      freenet = 79;
+      # hyphanet = 79; # was freenet; dynamically allocated as of 2026-09-02
       ircd = 80;
       bacula = 81;
       #almir = 82; # removed 2018-03-25, the almir package was removed in 30291227f2411abaca097773eedb49b8f259e297 during 2017-08
@@ -260,7 +260,7 @@ in
       ejabberd = 219;
       postsrsd = 220;
       opendkim = 221;
-      dspam = 222;
+      # dspam = 222; # unused, module removed 2026-11-13
       # gale = 223; removed 2021-06-10
       matrix-synapse = 224;
       rspamd = 225;
@@ -302,7 +302,7 @@ in
       # stanchion = 262; # unused, removed 2020-10-14
       # riak-cs = 263; # unused, removed 2020-10-14
       infinoted = 264;
-      sickbeard = 265;
+      # sickbeard = 265; # unused, removed 2026-09-13
       headphones = 266;
       # couchpotato = 267; # unused, removed 2022-01-01
       # gogs = 268; # unused, removed in 2024-10-12
@@ -466,7 +466,7 @@ in
       datadog = 76;
       lighttpd = 77;
       lightdm = 78;
-      freenet = 79;
+      # hyphanet = 79; # was freenet; dynamically allocated as of 2026-09-02
       ircd = 80;
       bacula = 81;
       #almir = 82; # removed 2018-03-25, the almir package was removed in 30291227f2411abaca097773eedb49b8f259e297 during 2017-08
@@ -594,7 +594,7 @@ in
       ejabberd = 219;
       postsrsd = 220;
       opendkim = 221;
-      dspam = 222;
+      # dspam = 222; # unused, module removed 2026-11-13
       # gale = 223; removed 2021-06-10
       matrix-synapse = 224;
       rspamd = 225;
@@ -629,7 +629,7 @@ in
       # stanchion = 262; # unused, removed 2020-10-14
       # riak-cs = 263; # unused, removed 2020-10-14
       infinoted = 264;
-      sickbeard = 265;
+      # sickbeard = 265; # unused, removed 2026-09-13
       headphones = 266;
       # couchpotato = 267; # unused, removed 2022-01-01
       # gogs = 268; # unused, removed in 2024-10-12

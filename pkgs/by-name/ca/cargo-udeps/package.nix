@@ -4,7 +4,9 @@
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
+  libgit2,
   openssl,
+  sqlite,
   libiconv,
 }:
 
@@ -25,7 +27,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # TODO figure out how to use provided curl instead of compiling curl from curl-sys
   buildInputs = [
+    libgit2
     openssl
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv

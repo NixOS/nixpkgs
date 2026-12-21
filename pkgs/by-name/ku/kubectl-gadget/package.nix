@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubectl-gadget";
-  version = "0.56.0";
+  version = "0.59.1";
 
   src = fetchFromGitHub {
     owner = "inspektor-gadget";
     repo = "inspektor-gadget";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HyQpkaa6MfBi1JJarXRSTpYUjx/golGl1lIStHAU3YU=";
+    hash = "sha256-jbUkVrrBCnYjeGtPpwBUMcacVs34RIYJR3SleOYD9WI=";
   };
 
-  vendorHash = "sha256-mXHoMsJMwNwsnpoLDc7OLiOUZhlbcslySkyJRAC9hb8=";
+  vendorHash = "sha256-rg0h29aT6A2nkB7W6A3/UAKM3BAZeKFNXLIiTjLD8Pc=";
 
   env.CGO_ENABLED = 0;
 

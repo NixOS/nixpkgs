@@ -4,8 +4,6 @@
   fetchurl,
   makeWrapper,
   makeDesktopItem,
-  writeShellScript,
-  jq,
   atk,
   cairo,
   gdk-pixbuf,
@@ -13,7 +11,7 @@
   gtk3,
   dbus,
   harfbuzz,
-  libz,
+  zlib,
   libGLU,
   libGL,
   pango,
@@ -31,13 +29,13 @@
   libice,
   libxkbfile,
   libxcb,
+  libevdev,
   minizip,
   net-tools,
   lsb-release,
   freetype,
   fontconfig,
   polkit,
-  polkit_gnome,
   pciutils,
   copyDesktopItems,
   pulseaudio,
@@ -77,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     dbus
     harfbuzz
-    libz
+    zlib
     stdenv.cc.cc
     pango
     libGLU
@@ -86,10 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     fontconfig
     polkit
-    polkit_gnome
     pulseaudio
     libxcb
     libxkbfile
+    libevdev
     libx11
     libxdamage
     libxext
@@ -163,9 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
       --set GTK_THEME Adwaita
   '';
 
-  passthru = {
-    updateScript = ./update.sh;
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     inherit description;

@@ -5,6 +5,7 @@
   autoreconfHook,
   makeWrapper,
   perl,
+  bashNonInteractive,
   ffmpeg-full,
   gawk,
   imagemagick,
@@ -25,11 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-kxqwDGEguFTFHkQzXctXqxslt0+bYnfUdQ8C/8+eTXo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper
     perl # for pod2man
   ];
+
+  # Shebang of ffcast
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [ "--disable-xrectsel" ];
 

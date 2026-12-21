@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ueransim";
-  version = "3.3.0";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "aligungr";
     repo = "ueransim";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lTo/XYkRddyNdOpNO7MIAwq5mKMHDarCVzXjDomeXec=";
+    hash = "sha256-fIWHnoqpC4qUBW4PXaYG9B9Ix0XmwkdMeHd5t3aAkfg=";
   };
 
   nativeBuildInputs = [

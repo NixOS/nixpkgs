@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tusd";
-  version = "2.10.0";
+  version = "2.10.4";
 
   src = fetchFromGitHub {
     owner = "tus";
     repo = "tusd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rG86IibKEjJ4/JNEBpU9APIrS57b4XL/9/HQIRWb5PM=";
+    hash = "sha256-5CoxvgzKKYz7T6fq5ShgzSd0gFliBKfRuLwHtHCc09M=";
   };
 
-  vendorHash = "sha256-5Sh4u+tW9TPJUNQiBWmG1fQUYVtO+plT4ZZ49iQeXSU=";
+  vendorHash = "sha256-scXn13VXDWQPPAzEPnF6l/xPOA4Rz1Wc9+zxkVfMgqM=";
 
   ldflags = [
     "-X github.com/tus/tusd/v2/cmd/tusd/cli.VersionName=v${finalAttrs.version}"

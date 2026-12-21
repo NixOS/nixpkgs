@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "djangoql";
-  version = "0.19.1";
+  version = "0.19.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-vOCdUoV4V7InRPkyQfFtXGKhsRing04civoUvruWTu4=";
+    hash = "sha256-cVaaQoTLQranbcMCaQS1V+kacjHX4RfNlbd8GlClLTM=";
   };
 
   build-system = [ setuptools ];

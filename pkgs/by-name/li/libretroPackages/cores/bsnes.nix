@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "bsnes";
-  version = "0-unstable-2026-09-04";
+  version = "0-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "bsnes-libretro";
-    rev = "260f5234410d0899f8446882c63d17f891b686e0";
-    hash = "sha256-4wRwgH5JqhI+5U2E0VJbGxeOGoVu4w8szoocWpUDsaI=";
+    rev = "f9344df74b3a6de49996cd4841038443ef595502";
+    hash = "sha256-CKsTB8VWkhob/Ne3eOcQjyqPPcnZbZEDM1c9+dpFdsE=";
   };
 
   makefile = "Makefile";

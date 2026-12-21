@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioaquarite";
-  version = "0.12.2";
+  version = "0.13.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fdebrus";
     repo = "aioaquarite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PtBK7LhNkoWv8qpSR/tiMCh78OIP5/Me/R4w6X1Fijg=";
+    hash = "sha256-LwSmbjUG8ubJwkjAmbsgj7tH9bSZ2KFuazifUtP6bo8=";
   };
 
   build-system = [ setuptools ];

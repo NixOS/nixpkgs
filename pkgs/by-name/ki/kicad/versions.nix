@@ -3,67 +3,67 @@
 {
   "kicad" = {
     kicadVersion = {
-      version = "10.0.6";
+      version = "10.0.9";
       src = {
-        rev = "e757247bdec054f139487cc5c63ce6a5e76f7432";
-        sha256 = "0x9376x4nigqnx4d82qixz41p779svjdsgkxv6l0kmn3snvwbcgk";
+        rev = "b854b8ab171e8af99e12fafe178829021eec0042";
+        sha256 = "1vy3ywigwi5b0d54g20h8yqbizrlfcsc9dxa9v5bz66xp43wdg5j";
       };
     };
     libVersion = {
-      version = "10.0.6";
+      version = "10.0.9";
       libSources = {
-        symbols.rev = "a496b9e6752ef1a44e3711409f39d080d74519a0";
-        symbols.sha256 = "0ynmi6qg5cac37vn0q986vh2a560ab8vb24yg7bfbkyj8b5xk353";
-        templates.rev = "46d7ee8fe0c19837672c33c3747c2fe87eaae853";
+        symbols.rev = "9cadaba5b0e1e2cb930d345b04ff95c14cea961d";
+        symbols.sha256 = "1w41y51znq0dqvvl6hknvc1bmr1whf0q3lhyih97zm49nmvz410v";
+        templates.rev = "efba354770a1c00e1e4d4f5216a03831c358f918";
         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
-        footprints.rev = "e0779daea58396261bd88a84b2b126eff8b90794";
-        footprints.sha256 = "11hhdk8g7hsm50817x7204lzm1qpjpfjr82gyrnhdshnnzd0hbf7";
-        packages3d.rev = "125f0268659a530ec6b78fec645f86228f09aae7";
-        packages3d.sha256 = "1mkcf6yn64pqjk51srnv5cidcji0hrx8nfh0q5zyc4ca7p7984li";
+        footprints.rev = "00895ad91daaad4927cd5e4ac2b8f36ff251f2f6";
+        footprints.sha256 = "0qiql3ih53gr69id4s49f927vcnx8wxn0zg2d3ccl2qghfdjwkk4";
+        packages3d.rev = "c2c18beda8d5077a610b6b5d9c21f0a245a0eb9b";
+        packages3d.sha256 = "0q01c2zxsbrlwq3naz77axbi41a1z4imscv9q09j81wbmvb8kl06";
       };
     };
   };
   "kicad-testing" = {
     kicadVersion = {
-      version = "10.0-2026-08-14";
+      version = "10.0-2026-12-15";
       src = {
-        rev = "29b1e0f34f2fefcaebe6f53103390e6a79f0646f";
-        sha256 = "12hnm0kwxf1m6z0xflh75swkfbwvykkasmv3a2n0bhqgl9snafbp";
+        rev = "04bc6739bee6beb625473a42311294076838bcb3";
+        sha256 = "0mn8g7y6pggbynbhkghs5wrg6mpzp0d13jzq7hg3aq2v1n02k24y";
       };
     };
     libVersion = {
-      version = "10.0-2026-08-14";
+      version = "10.0-2026-12-15";
       libSources = {
-        symbols.rev = "94d8f4635e3ce67695aae0ee16d983d32346feaf";
-        symbols.sha256 = "12w7qbqm9wk6b7d8ljdd46afskkqc2aanh8fyf36frwqy1mjfx87";
-        templates.rev = "cafa8b3ef4735f830212299da26629e9bcd62c02";
+        symbols.rev = "9cadaba5b0e1e2cb930d345b04ff95c14cea961d";
+        symbols.sha256 = "1w41y51znq0dqvvl6hknvc1bmr1whf0q3lhyih97zm49nmvz410v";
+        templates.rev = "efba354770a1c00e1e4d4f5216a03831c358f918";
         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
-        footprints.rev = "a2d01395d25f14158f2ca0b17adcc8fcb45fe443";
-        footprints.sha256 = "0jr9q1yrlxbb796wrsrnlplb2a05k3z0g1m1dn3c87cf9ffmlaz0";
-        packages3d.rev = "67538dca1b8583dec9bd2a45d4eeced6fa287923";
-        packages3d.sha256 = "1gqqi91g1yynfgmxl5l34g1rg3gjksl54xd1zsgp4kvyi5w50b3r";
+        footprints.rev = "00895ad91daaad4927cd5e4ac2b8f36ff251f2f6";
+        footprints.sha256 = "0qiql3ih53gr69id4s49f927vcnx8wxn0zg2d3ccl2qghfdjwkk4";
+        packages3d.rev = "c2c18beda8d5077a610b6b5d9c21f0a245a0eb9b";
+        packages3d.sha256 = "0q01c2zxsbrlwq3naz77axbi41a1z4imscv9q09j81wbmvb8kl06";
       };
     };
   };
   "kicad-unstable" = {
     kicadVersion = {
-      version = "2026-07-22";
+      version = "2026-11-03";
       src = {
-        rev = "6e8e92d84aae47e19af95340c0ce10e040970015";
-        sha256 = "091q9hk69pn2n6mibdm3729kpr14pi5ya7iw1nss53r59j5c15y8";
+        rev = "4e769b0965b984eb91f0372d047e116ecb35240b";
+        sha256 = "1sxa3ay3vrfg0mz47l2mx3g29lphk3a7hvmzya7m60gbrp8dvjcj";
       };
     };
     libVersion = {
-      version = "2026-07-22";
+      version = "2026-11-03";
       libSources = {
-        symbols.rev = "60d2dc9981920ee40eb5caa4dc01b23f713beca7";
-        symbols.sha256 = "12w7qbqm9wk6b7d8ljdd46afskkqc2aanh8fyf36frwqy1mjfx87";
+        symbols.rev = "45efbd93be87e365a21d743daf9b8a07e6414df6";
+        symbols.sha256 = "043jj2wadj5w9f0w9rh3fr2c36cf5alb4qyd16x8gr9h87v7grg1";
         templates.rev = "3ed4538b0f965d821df63a5fffc4441e723cfe7f";
         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
-        footprints.rev = "2c7f07017725b44b98f30849e1b83e29fed43718";
-        footprints.sha256 = "0jr9q1yrlxbb796wrsrnlplb2a05k3z0g1m1dn3c87cf9ffmlaz0";
-        packages3d.rev = "e9fd30d7cee55a427d26db7aa9ac635e4a5599df";
-        packages3d.sha256 = "1gqqi91g1yynfgmxl5l34g1rg3gjksl54xd1zsgp4kvyi5w50b3r";
+        footprints.rev = "a0dcd398e7ea4b00cdeb91efc35f09cceaa9097d";
+        footprints.sha256 = "17ibndq1ivy8h97n1fdx4xrg1s987ma10ihnvlz1bmzyssrisl4d";
+        packages3d.rev = "90ded0cc7deef2e2f1a9b42029cf7e5acc683a62";
+        packages3d.sha256 = "1wqdxwrmic8q99rdvwyjbnvi6ig9dq0qb81nx276qvpaw0b6z5if";
       };
     };
   };

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
   nativeCheckInputs = [ which ];
 
+  strictDeps = true;
+
   passthru = {
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
@@ -41,13 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput bin "''${!outputBin}"
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Yet Another JSON Library";
     longDescription = ''
       YAJL is a small event-driven (SAX-style) JSON parser written in ANSI
       C, and a small validating JSON generator.
     '';
-    homepage = "http://lloyd.github.com/yajl/";
+    homepage = "https://lloyd.github.io/yajl/";
     license = lib.licenses.isc;
     pkgConfigModules = [ "yajl" ];
     platforms = with lib.platforms; linux ++ darwin;

@@ -19,20 +19,21 @@
   stdenv,
   tornado,
   trustme,
+  websockets,
   wsproto,
   zstandard,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.24.907";
+  version = "2.25.911";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-itZQm1QYQ+g1v8EKTSIX45kcyV1B/fXJvPG26SYdKM4=";
+    hash = "sha256-1kDSy9dPSI0BO+DwGlgyXJ5B6x6Ogpok5RuMCZU+J/o=";
   };
 
   postPatch = ''
@@ -55,9 +56,18 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     brotli = [ (if isPyPy then brotlicffi else brotli) ];
     qh3 = [ qh3 ];
+    # FIXME package rtls
+    # rtls = lib.optionals (!isPyPy) [ rtls ];
     secure = [ ];
     socks = [ python-socks ];
+    # FIXME package utls
+    # utls = lib.optionals (!isPyPy) [
+    #   brotli
+    #   utls
+    #   zstandard
+    # ];
     ws = [ wsproto ];
+    ws-fast = [ websockets ];
     zstd = lib.optionals (pythonOlder "3.14") [ zstandard ];
   };
 
@@ -84,6 +94,9 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # test connects to the internet
     "test/contrib/test_resolver.py::test_url_resolver"
+    # https://github.com/jawah/urllib3.future/issues/437
+    "test/contrib/asynchronous/test_socks.py"
+    "test/contrib/test_socks.py"
   ];
 
   meta = {

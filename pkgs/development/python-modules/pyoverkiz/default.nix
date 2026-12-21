@@ -8,21 +8,21 @@
   cattrs,
   fetchFromGitHub,
   hatchling,
+  pycognito,
   pytest-asyncio,
   pytestCheckHook,
-  warrant-lite,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyoverkiz";
-  version = "2.1.1";
+  version = "2.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "iMicknl";
     repo = "python-overkiz-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f43f1PNdCK8aJDQ4IsiTsHBAjOYSTY19N9Rt8WYCOys=";
+    hash = "sha256-Kt+YsmOfprwfkD1K3pBwezDYqAWa8IqJWYYFKPml9D8=";
   };
 
   build-system = [ hatchling ];
@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     nexity = [
       boto3
-      warrant-lite
+      pycognito
     ];
   };
 

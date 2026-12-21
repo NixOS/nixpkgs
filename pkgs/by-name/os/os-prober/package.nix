@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   makeWrapper,
+  bashNonInteractive,
   nixosTests,
   # optional dependencies, the command(s) they provide
   coreutils, # mktemp
@@ -23,10 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "installer-team";
     repo = "os-prober";
     rev = finalAttrs.version;
-    sha256 = "sha256-JK1+xzbl1EyHZ4E6pmQ5NDbtivZvFySHX+JkWodxyl4=";
+    hash = "sha256-JK1+xzbl1EyHZ4E6pmQ5NDbtivZvFySHX+JkWodxyl4=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of os-prober, linux-boot-prober and the probes
+  buildInputs = [ bashNonInteractive ];
   installPhase = ''
     # executables
     install -Dt $out/bin os-prober linux-boot-prober

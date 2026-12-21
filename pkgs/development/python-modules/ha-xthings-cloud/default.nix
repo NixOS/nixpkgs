@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ha-xthings-cloud";
-  version = "1.0.5";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "XthingsJacobs";
     repo = "ha-xthings-cloud";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qz/JOvOcT7GicqduNOi4r9F2xqtQLX9d8D1zQb5oAUo=";
+    hash = "sha256-IoNqLjcfGcWFd0He8LHkdpFwXzUo9RG4O5UbEpdvPSw=";
   };
 
   build-system = [ setuptools ];

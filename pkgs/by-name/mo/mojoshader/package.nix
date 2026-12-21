@@ -23,14 +23,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mojoshader";
-  version = "0-unstable-2026-04-28";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "icculus";
     repo = "mojoshader";
-    rev = "6333f74dbd5644789a63e903816441b16c1e8b60";
+    rev = "d4b40d87737d770fd62f256f9e718a65d223504f";
     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
-    hash = "sha256-32gRoYFGzQksOccpM9qvhd4Q6PyyH3EpQ2rcOI7qfp4=";
+    hash = "sha256-iQ2p4tcFvuGzAFBAA647GmRIA5M89E0m4F5UKpFW2Co=";
   };
 
   buildInputs = [ SDL2 ];

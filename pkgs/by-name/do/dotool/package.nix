@@ -49,6 +49,8 @@ buildGoModule (finalAttrs: {
     installManPage doc/dotool.1
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Command to simulate input anywhere";
     homepage = "https://git.sr.ht/~geb/dotool";

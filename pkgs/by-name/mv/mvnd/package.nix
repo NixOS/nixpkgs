@@ -31,13 +31,17 @@ maven.buildMavenPackage (finalAttrs: {
 
   # need graalvm at build-time for the `native-image` tool
   mvnJdk = graalvmPackages.graalvm-ce;
-  mvnHash = "sha256-dgKQj6xa10MkFmxUckwW5FqKS3Tf95aP/RmKXSRqtCg=";
+  mvnHash = "sha256-HjpNumhGLz83YIzpjkodgtj74FkqLSEPZJ/4qCaMkgw=";
 
   nativeBuildInputs = [
     graalvmPackages.graalvm-ce
     installShellFiles
     makeWrapper
   ];
+
+  # native-image links against zlib, which graalvm propagates; it only reaches the linker as a host input
+  # (see `buildGraalvmNativeImage`)
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ graalvmPackages.graalvm-ce ];
 
   mvnDepsParameters = finalAttrs.mvnParameters;
   mvnParameters = lib.concatStringsSep " " (

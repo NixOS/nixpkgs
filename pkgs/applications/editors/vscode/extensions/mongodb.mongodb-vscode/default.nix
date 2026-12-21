@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "mongodb-vscode";
     publisher = "mongodb";
-    version = "1.17.0";
-    hash = "sha256-MFfB/094dp/YA2y6HbPSoPr/xVYOrqpRcBMMmZuvEMs=";
+    version = "1.18.5";
+    hash = "sha256-EkYBt9eeaNZhy0UGoVkK8jcILPfzY8sbu9fWHwV8USg=";
   };
 
   meta = {

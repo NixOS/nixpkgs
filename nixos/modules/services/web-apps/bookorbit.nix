@@ -161,7 +161,6 @@ in
             "~@privileged"
             "~@resources"
             "@chown"
-            "@chmod"
           ];
 
           RestrictAddressFamilies = [
@@ -210,6 +209,7 @@ in
           User = cfg.user;
           Group = cfg.group;
           Environment = environment;
+          EnvironmentFile = cfg.environmentFile;
 
           ExecStart = getExe' cfg.package "bookorbit-migrate";
         };

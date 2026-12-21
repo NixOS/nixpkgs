@@ -4,13 +4,15 @@
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
+  pkg-config,
+  sqlite,
   nix-update-script,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "qownnotes-tui";
-  version = "0.8.0";
+  version = "1.4.0";
 
   __structuredAttrs = true;
 
@@ -18,14 +20,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "qownnotes";
     repo = "qownnotes-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-62EXnkooEAzczrIBNj8G6i/SLBbjotMUtZ86rNbNe7o=";
+    hash = "sha256-K+f/Inezqo9I5OHp84FyhbLTAjEnxZ00M6spX/pk3Rk=";
   };
 
-  cargoHash = "sha256-c4mZD7w2KSvWeYvAt+ISbCpPOuG1VwTS8xcOht3rdLM=";
+  cargoHash = "sha256-mtRzOt4az2HY+jPcK7j+nqGuDefDVkzB8GdKZdgIups=";
 
-  strictDeps = true;
+  nativeBuildInputs = [
+    installShellFiles
+    pkg-config
+  ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  buildInputs = [ sqlite ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd qownnotes-tui \

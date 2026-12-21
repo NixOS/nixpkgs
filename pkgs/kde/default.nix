@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   generateSplicesForMkScope,
   makeScopeWithSplicing',
@@ -69,6 +70,7 @@ let
 
         alpaka = self.callPackage ./misc/alpaka { };
         cxx-rust-cssparser = self.callPackage ./misc/cxx-rust-cssparser { };
+        dragon-media-backend = self.callPackage ./misc/dragon-media-backend { };
         glaxnimate = self.callPackage ./misc/glaxnimate { };
         kdiagram = self.callPackage ./misc/kdiagram { };
         kdevelop-pg-qt = self.callPackage ./misc/kdevelop-pg-qt { };
@@ -81,7 +83,6 @@ let
         kio-snapshot = self.callPackage ./misc/kio-snapshot { };
         klevernotes = self.callPackage ./misc/klevernotes { };
         ktextaddons = self.callPackage ./misc/ktextaddons { };
-        kup = self.callPackage ./misc/kup { };
         marknote = self.callPackage ./misc/marknote { };
         mpvqt = self.callPackage ./misc/mpvqt { };
         phonon = self.callPackage ./misc/phonon { };
@@ -90,6 +91,7 @@ let
         plasma-wayland-protocols = self.callPackage ./misc/plasma-wayland-protocols { };
         polkit-qt-1 = self.callPackage ./misc/polkit-qt-1 { };
         pulseaudio-qt = self.callPackage ./misc/pulseaudio-qt { };
+        qrtfreader = self.callPackage ./misc/qrtfreader { };
 
         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
         dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
@@ -99,6 +101,11 @@ let
         kzones = self.callPackage ./third-party/kzones { };
         wallpaper-engine-plugin = self.callPackage ./third-party/wallpaper-engine-plugin { };
       }
+      // (lib.optionalAttrs config.allowAliases {
+        kgamma = throw "kdePackages.kgamma was removed as it only worked in the X11 session, which is EOL upstream";
+        kwin-x11 = throw "kdePackages.kwin-x11 was removed as it is EOL upstream";
+        wacomtablet = throw "kdePackages.wacomtablet was removed as it only worked in the X11 session, which is EOL upstream";
+      })
     );
 in
 makeScopeWithSplicing' {

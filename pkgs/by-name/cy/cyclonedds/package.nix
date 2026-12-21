@@ -7,18 +7,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cyclonedds";
-  version = "0.10.5";
+  version = "11.1.1";
 
   src = fetchFromGitHub {
     owner = "eclipse-cyclonedds";
     repo = "cyclonedds";
-    rev = finalAttrs.version;
-    sha256 = "sha256-MQVUZ7PkxauoPpfxlhhAtsKztMe9tcZOpOzshuz/eb8=";
+    tag = finalAttrs.version;
+    hash = "sha256-oZdrjAY0JK6xKgoKtZD1z4mrWy0EnFFxJSIpGIpyfYE=";
   };
-
-  patches = [
-    ./0001-Use-full-path-in-pkgconfig.patch
-  ];
 
   nativeBuildInputs = [ cmake ];
 

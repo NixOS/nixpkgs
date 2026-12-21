@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zwave-js-server-python";
-  version = "0.73.1";
+  version = "0.75.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "zwave-js-server-python";
     tag = finalAttrs.version;
-    hash = "sha256-KhVXaqGFbLnaLaP0LbFWV7GiRXycQ00EYaNR8VqtWe8=";
+    hash = "sha256-Gi2rxr6gGUDljGViBd6vryQTjHfNbnTfjsoBJeAdiVM=";
   };
 
   build-system = [ setuptools ];

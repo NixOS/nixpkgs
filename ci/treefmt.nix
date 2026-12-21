@@ -10,19 +10,20 @@
   ];
 
   settings = {
-    # numtide/treefmt-nix defaults
+    # Modified from numtide/treefmt-nix defaults
     excludes = [
-      "*.lock"
-      "*.patch"
-      "*.diff"
-      "package-lock.json"
-      "go.mod"
-      "go.sum"
+      "*/*.diff"
+      "*/*.lock"
+      "*/*.patch"
+      "*/.gitignore"
+      "*/COPYING"
+      "*/LICENSE"
+      "*/go.mod"
+      "*/go.sum"
+      "*/package-lock.json"
+      "*/pnpm-lock.yaml"
       ".gitattributes"
-      ".gitignore"
       ".gitmodules"
-      "COPYING"
-      "LICENSE"
     ];
 
     # Be a bit more verbose by default, so we can see progress happening
@@ -38,6 +39,11 @@
         includes = [
           ".github/workflows/*.yml"
           ".github/workflows/*.yaml"
+        ];
+        options = [
+          # Support self-repository syntax
+          ''-ignore=reusable workflow call "\$/.+" at "uses" is not following the format''
+          ''-ignore=specifying action "\$/.+" in invalid format because ref is missing.''
         ];
       };
 
@@ -81,6 +87,31 @@
         ];
         includes = [ "*" ];
         priority = 1;
+      };
+
+      jq = {
+        command = lib.getExe (
+          pkgs.writeShellApplication {
+            name = "jq-wrapper";
+            runtimeInputs = [
+              pkgs.jq
+              pkgs.diffutils
+            ];
+            text = ''
+              tmp=$(mktemp)
+              trap 'rm -f "$tmp"' EXIT
+              for file in "$@"; do
+                jq --sort-keys . "$file" >"$tmp"
+                if ! cmp -s "$tmp" "$file"; then
+                  cp "$tmp" "$file"
+                fi
+              done
+            '';
+          }
+        );
+        includes = [
+          "pkgs/applications/networking/cluster/terraform-providers/providers.json"
+        ];
       };
 
       keep-sorted = {

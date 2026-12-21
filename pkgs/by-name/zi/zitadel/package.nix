@@ -158,5 +158,21 @@ buildGoModule rec {
     license = lib.licenses.asl20;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
     maintainers = [ lib.maintainers.nrabulinski ];
+    knownVulnerabilities = [
+      "CVE-2026-27840: truncated opaque tokens are still valid"
+      "CVE-2026-27945: potential SSRF via Actions"
+      "CVE-2026-27946: users can self-verify email/phone via UpdateHumanUser API"
+      "CVE-2026-33132: missing enforcement of organization scopes"
+      "CVE-2026-54693: users can self-verify email/phone via API"
+      "CVE-2026-55669: missing token audience (aud) validation in JWT IdP provider"
+      "CVE-2026-55670: cross-tenant user leakage via recycled identifiers"
+      "CVE-2026-55672: missing client_id binding in OIDC code exchange and refresh token flows"
+      "CVE-2026-56664: missing token lifecycle (exp and iat) validation in JWT IdP provider"
+      "CVE-2026-56666: email auto-linking does not check IdP-side email verification"
+      "CVE-2026-56668: unauthorized token privilege escalation in OAuth2 token exchange"
+      "CVE-2026-76081: improper role revocation on granted projects during multiple role deletions"
+      "CVE-2026-105214: SSRF via organization domain HTTP verification"
+      "CVE-2026-105215: account pre-hijacking via forged external IdP callback"
+    ];
   };
 }

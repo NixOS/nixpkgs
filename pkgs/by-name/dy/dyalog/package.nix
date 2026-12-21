@@ -35,7 +35,7 @@ let
 
   makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnetCorePackages.sdk_8_0-source}/share/dotnet";
 
-  licenseUrl = "https://www.dyalog.com/uploads/documents/Developer_Software_Licence.pdf";
+  licenseUrl = "https://www.dyalog.com/uploads/documents/dyalog-software-licence-agreement.pdf";
 
   licenseDisclaimer = ''
     Dyalog is a licenced software. Dyalog licences do not include a licence to distribute Dyalog with your work.
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
           hash,
         }:
         fetchurl {
-          url = "https://download.dyalog.com/download.php?file=${finalAttrs.shortVersion}/${prefix}_${finalAttrs.version}_${suffix}";
+          url = "https://dyalog.com/uploads/php/download.dyalog.com/download.php?file=${finalAttrs.shortVersion}/${prefix}_${finalAttrs.version}_${suffix}";
           inherit hash;
         };
     in
@@ -191,7 +191,8 @@ stdenv.mkDerivation (finalAttrs: {
     }.htm";
     description = "Dyalog APL interpreter";
     homepage = "https://www.dyalog.com";
-    license = {
+    license = lib.licenses.mkLicense {
+      shortName = "dyalog";
       fullName = "Dyalog License";
       url = licenseUrl;
       free = false;

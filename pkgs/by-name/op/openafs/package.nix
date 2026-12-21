@@ -9,27 +9,46 @@
   automake,
   flex,
   bison,
-  glibc,
   perl,
   libkrb5,
   libxslt,
   docbook_xsl,
   docbook_xml_dtd_43,
   libtool_2,
-  withDevdoc ? false,
+  nixosTests,
+  withDevdoc ? false, # Extra developer documentation
   doxygen,
-  dblatex, # Extra developer documentation
-  withNcurses ? false,
-  ncurses, # Extra ncurses utilities. Needed for debugging and monitoring.
-  withTsm ? false,
-  tsm-client, # Tivoli Storage Manager Backup Client from IBM
+  dblatex,
+  withNcurses ? false, # Extra ncurses utilities. Needed for debugging and monitoring.
+  ncurses,
+  withTsm ? false, # Tivoli Storage Manager Backup Client from IBM
+  tsm-client,
 }:
 
-with (import ./srcs.nix { inherit fetchurl; });
-
+let
+  inherit (import ./srcs.nix { inherit fetchurl; }) version srcs;
+in
 stdenv.mkDerivation {
   pname = "openafs";
-  inherit version srcs;
+  inherit version;
+
+  outputs = [
+    "out"
+    "dev"
+    "man"
+    "doc"
+  ]
+  ++ lib.optional withDevdoc "devdoc";
+
+  inherit srcs;
+  patches = [
+    ./bosserver.patch
+    ./cross-build.patch
+  ]
+  ++ lib.optional withTsm ./tsmbac.patch;
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
@@ -49,20 +68,6 @@ stdenv.mkDerivation {
 
   buildInputs = [ libkrb5 ] ++ lib.optional withNcurses ncurses;
 
-  patches = [
-    ./bosserver.patch
-    ./cross-build.patch
-  ]
-  ++ lib.optional withTsm ./tsmbac.patch;
-
-  outputs = [
-    "out"
-    "dev"
-    "man"
-    "doc"
-  ]
-  ++ lib.optional withDevdoc "devdoc";
-
   enableParallelBuilding = false;
 
   setOutputFlags = false;
@@ -70,40 +75,31 @@ stdenv.mkDerivation {
   # Makefiles don't include install targets for all new shared libs, yet.
   dontDisableStatic = true;
 
+  configureFlags = [
+    "--with-krb5"
+    "--sysconfdir=/etc"
+    "--localstatedir=/var"
+    "--disable-kernel-module"
+    "--disable-fuse-client"
+    "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
+  ]
+  ++ lib.optional withTsm "--enable-tivoli-tsm"
+  ++ lib.optional (!withNcurses) "--disable-gtx";
+
+  buildFlags = [ "all_nolibafs" ];
+
   preConfigure = ''
     patchShebangs .
-    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
-      echo "Patch /usr/include and /usr/src in $i"
-      substituteInPlace $i \
-        --replace "/usr/include" "${glibc.dev}/include" \
-        --replace "/usr/src" "$TMP"
-    done
-
-    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*.xml; do
-      substituteInPlace "''${i}" --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
+    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*000.xml; do
+      substituteInPlace "''${i}" --replace-fail "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
         "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
     done
 
     ./regen.sh
-
-
-    configureFlagsArray=(
-      "--with-krb5"
-      "--sysconfdir=/etc"
-      "--localstatedir=/var"
-      "--disable-kernel-module"
-      "--disable-fuse-client"
-      "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
-      ${lib.optionalString withTsm "--enable-tivoli-tsm"}
-      ${lib.optionalString (!withNcurses) "--disable-gtx"}
-      "--disable-linux-d_splice-alias-extra-iput"
-    )
   ''
   + lib.optionalString withTsm ''
     export XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I${tsm-client}/opt/tivoli/tsm/client/api/bin64/sample -DXBSA_TSMLIB=\\\"${tsm-client}/lib64/libApiTSM64.so\\\""
   '';
-
-  buildFlags = [ "all_nolibafs" ];
 
   postBuild = ''
     for d in doc/xml/{AdminGuide,QuickStartUnix,UserGuide}; do
@@ -142,6 +138,8 @@ stdenv.mkDerivation {
 
   passthru.cellservdb = callPackage ./cellservdb.nix { };
 
+  passthru.tests = { inherit (nixosTests) openafs; };
+
   meta = {
     outputsToInstall = [
       "out"
@@ -150,9 +148,11 @@ stdenv.mkDerivation {
     ];
     description = "Open AFS client";
     homepage = "https://www.openafs.org";
+    changelog = "https://www.openafs.org/dl/openafs/${version}/ChangeLog";
     license = lib.licenses.ipl10;
     platforms = lib.platforms.linux;
     maintainers = [
+      lib.maintainers.andersk
       lib.maintainers.spacefrogg
     ];
   };

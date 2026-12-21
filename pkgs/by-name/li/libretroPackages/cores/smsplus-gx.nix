@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "smsplus";
-  version = "0-unstable-2026-06-25";
+  version = "0-unstable-2026-11-23";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "smsplus-gx";
-    rev = "8a63f82d3c3bbf7215a31f86a4aaa13fb68a579f";
-    hash = "sha256-yNaNkvRzpli4NMqFvlQ/6US7zw8xXiYWw6R0ev6ubLA=";
+    rev = "ebb3fe198834b655162aed6a58cba270ff3de508";
+    hash = "sha256-9ONeReOgA2eDVLpGqa5dzN1t1FUcVxp+asaavb9QJzg=";
   };
 
   meta = {

@@ -6,11 +6,15 @@
   ninja,
   pkg-config,
   wayland-scanner,
+  bashInteractive,
   wayland,
   wayland-protocols,
   wlroots_0_20,
   libxkbcommon,
   libinput,
+  libei,
+  systemd,
+  libdisplay-info,
   pixman,
   cairo,
   pango,
@@ -23,14 +27,16 @@
   jemalloc,
   tomlplusplus,
   nlohmann_json,
-  xwayland-satellite,
+  xwayland,
+  installShellFiles,
   makeBinaryWrapper,
   versionCheckHook,
-  unstableGitUpdater,
+  writableTmpDirAsHomeHook,
+  nix-update-script,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "umbriel";
-  version = "0-unstable-2026-09-03";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -38,9 +44,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "umbriel";
-    # No tagged releases yet
-    rev = "3d3217bf4a969fbbea82b27d935e83cab7477c73";
-    hash = "sha256-2SknXR7hqkGrjeWrG7AzaS8iqTMNkMPCLP34SDMD8U0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=";
   };
 
   nativeBuildInputs = [
@@ -49,15 +54,20 @@ stdenv.mkDerivation {
     ninja
     pkg-config
     wayland-scanner
+    bashInteractive
+    installShellFiles
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
     wayland
     wayland-protocols
-    wayland-scanner
     wlroots_0_20
     libxkbcommon
     libinput
+    libei
+    systemd
+    libdisplay-info
     pixman
     tomlplusplus
     libGL
@@ -74,34 +84,32 @@ stdenv.mkDerivation {
 
   mesonBuildType = "release";
 
-  mesonInstallFlags = [ "--skip-subprojects" ];
-
   postInstall = ''
     if [ -f "$out/share/wayland-sessions/umbriel.desktop" ]; then
       substituteInPlace "$out/share/wayland-sessions/umbriel.desktop" \
         --replace-fail 'Exec=start-umbriel' "Exec=$out/bin/start-umbriel"
     fi
     wrapProgram $out/bin/umbriel \
-      --prefix PATH : ${lib.makeBinPath [ xwayland-satellite ]}
+      --prefix PATH : ${lib.makeBinPath [ xwayland ]}
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd umbriel \
+      --bash <($out/bin/umbriel completions bash) \
+      --zsh <($out/bin/umbriel completions zsh) \
+      --fish <($out/bin/umbriel completions fish)
   '';
 
   doCheck = true;
-
-  # Set up to version check below, but currently it's untagged so the version doesn't match.
-  # On first release, set this to true make the version check run.
-  doInstallCheck = false;
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru = {
     providedSessions = [ "umbriel" ];
-    updateScript = unstableGitUpdater { };
+    updateScript = nix-update-script { };
   };
 
   meta = {
+    changelog = "https://noctalia.dev/changelogs/umbriel/v${finalAttrs.version}";
     description = "Wayland compositor built on wlroots and SceneFX";
     homepage = "https://docs.noctalia.dev/umbriel/";
     license = lib.licenses.mit;
@@ -112,4 +120,4 @@ stdenv.mkDerivation {
       samiser
     ];
   };
-}
+})

@@ -1,35 +1,44 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   fetchNpmDeps,
   nixosTests,
   stdenv,
+  rustPlatform,
   npmHooks,
   nodejs,
   esbuild,
   brotli,
   zstd,
+  cargo,
+  bashInteractive,
+  llvmPackages,
   nix-update-script,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "anubis";
-  version = "1.27.0";
+  version = "1.29.0";
 
   src = fetchFromGitHub {
     owner = "TecharoHQ";
     repo = "anubis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YFjUgePFDH6OvlLNEF2F55Z5lr4lw5vXXXSnEySQDRk=";
+    hash = "sha256-3a9KoaYOHsZvj+j5AsHt81g+3oz2UabJnyCzHWdHgNc=";
   };
 
-  vendorHash = "sha256-5eHlR1zMogegkCO9yCU0kZcNQhTdDha0WhUPeR5eep8=";
+  vendorHash = "sha256-6zQRU3/xIRVzMGBeisQ035NzVPWQBFK+jW09t6KOfTY=";
 
   npmDeps = fetchNpmDeps {
     name = "anubis-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-DDql6lIZdqv59wl7oJSY6SrXe+EYpy6aaRqOGukunm8=";
+    hash = "sha256-N0R2wLcAiWKDiShS6yeRG2F/TrgPROnq4CxarwqFDWM=";
+  };
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-UkIOcsGIZgvBc9Idt3C+ysKXNBQztlNo9vEao6EvJGY=";
   };
 
   nativeBuildInputs = [
@@ -39,6 +48,11 @@ buildGoModule (finalAttrs: {
 
     nodejs
     npmHooks.npmConfigHook
+
+    rustPlatform.cargoSetupHook
+    cargo
+    bashInteractive
+    llvmPackages.lld
   ];
 
   subPackages = [ "cmd/anubis" ];
@@ -50,18 +64,18 @@ buildGoModule (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
 
-  prePatch = ''
-    # we must forcefully disable the hook when creating the go vendor archive
-    if [[ $name =~ go-modules ]]; then
-      npmConfigHook() { true; }
-    fi
-  '';
+  overrideModAttrs = oa: {
+    nativeBuildInputs = lib.subtractLists [
+      npmHooks.npmConfigHook
+      rustPlatform.cargoSetupHook
+    ] oa.nativeBuildInputs;
+  };
 
   postPatch = ''
     patchShebangs \
+      ./wasm/scripts/build_*.sh \
       ./web/build.sh \
-      ./lib/challenge/preact/build.sh \
-      ./lib/challenge/proofofwork/build.sh
+      ./lib/challenge/*/build.sh
   '';
 
   preBuild = ''
@@ -70,6 +84,8 @@ buildGoModule (finalAttrs: {
       # https://github.com/TecharoHQ/anubis/blob/main/xess/build.sh
       npx postcss ./xess/xess.css -o xess/xess.min.css
       go generate ./...
+      ./wasm/scripts/build_wasm.sh
+      ./wasm/scripts/build_wasm2js.sh
       ./web/build.sh
     fi
   '';
@@ -95,7 +111,6 @@ buildGoModule (finalAttrs: {
       knightpp
       soopyc
       ryand56
-      defelo
     ];
     mainProgram = "anubis";
   };

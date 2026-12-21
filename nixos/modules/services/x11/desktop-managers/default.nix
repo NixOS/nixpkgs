@@ -24,7 +24,7 @@ in
   imports = [
     ./none.nix
     ./xterm.nix
-    ./phosh.nix
+    ../../desktop-managers/phosh.nix
     ./xfce.nix
     ../../desktop-managers/plasma6.nix
     ./lumina.nix
@@ -36,7 +36,7 @@ in
     ../../desktop-managers/pantheon.nix
     ./surf-display.nix
     ./cde.nix
-    ./cinnamon.nix
+    ../../desktop-managers/cinnamon.nix
     ../../desktop-managers/budgie.nix
     ../../desktop-managers/lomiri.nix
     ../../desktop-managers/cosmic.nix

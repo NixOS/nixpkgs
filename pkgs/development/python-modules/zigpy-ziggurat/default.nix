@@ -5,7 +5,6 @@
   setuptools,
   aiohttp,
   aiospinel,
-  mashumaro,
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytestCheckHook,
@@ -14,19 +13,18 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zigpy-ziggurat";
-  version = "1.1.1";
+  version = "1.3.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy-ziggurat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Xde97LKGs7Z/qWhjZSNfFowSsExrQiHkp73DqDCGvLQ=";
+    hash = "sha256-vLLdzJqnbMRCWGboIG8f5npk5D/NozLnkmJoOra2ozw=";
   };
 
   postPatch = ''
-    # finds version 0.0.1 instead of 1.0.1
+    # falls back to wrong version
     substituteInPlace pyproject.toml \
       --replace-fail ', "setuptools-git-versioning<3"' ""
   '';
@@ -42,7 +40,6 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohttp
     aiospinel
-    mashumaro
     zigpy
   ];
 

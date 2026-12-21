@@ -14,9 +14,11 @@
   freetype,
   glib,
   libGL,
+  libjxl,
   librsvg,
   libwebp,
   libxkbcommon,
+  libxml2,
   nlohmann_json,
   pango,
   stb,
@@ -31,7 +33,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "noctalia-greeter";
-  version = "1.3.1";
+  version = "1.7.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "noctalia-dev";
     repo = "noctalia-greeter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1ZdtgBwndNHDltX8J7DLLl2/LBgywQhmt1JNcanfeMA=";
+    hash = "sha256-Q6zDDUanMwSYgIL3VQfwHMN7pnUv/VYac1R3uCHFVYo=";
   };
 
   nativeBuildInputs = [
@@ -57,9 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     glib
     libGL
+    libjxl
     librsvg
     libwebp
     libxkbcommon
+    libxml2
     nlohmann_json
     pango
     stb
@@ -83,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       dtomvan
+      pyrox0
       samiser
       spacedentist
     ];

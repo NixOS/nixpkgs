@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sticky";
-  version = "1.32";
+  version = "1.36";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "sticky";
     rev = finalAttrs.version;
-    hash = "sha256-z37upUUXQTQeMHJ1b3+1TlPuxwXJIvAphBTKqU7wvQs=";
+    hash = "sha256-felGG7mm+DSXXAIKqL0uuw5Anefe3+bRbAiwnMGBR8M=";
   };
 
   postPatch = ''

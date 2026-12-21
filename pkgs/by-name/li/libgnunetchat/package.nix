@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.6.1";
 
   src = fetchgit {
-    url = "https://git-www.taler.net/libgnunetchat.git";
+    url = "https://git.taler.net/libgnunetchat.git";
     tag = "v${finalAttrs.version}";
     hash = "sha256-FKFoIuGGPcYVRBrsqn1rnodRVCLAjLKlgZOs9v4H+8w=";
   };
@@ -58,8 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     pkgConfigModules = [ "gnunetchat" ];
     description = "Library for secure, decentralized chat using GNUnet network services";
-    homepage = "https://git-www.taler.net/libgnunetchat.git";
-    changelog = "https://git-www.taler.net/libgnunetchat.git/plain/ChangeLog?h=v${finalAttrs.version}";
+    homepage = "https://git.taler.net/gnunet/libgnunetchat";
+    changelog = "https://git.taler.net/gnunet/libgnunetchat/file/ChangeLog.html";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.all;
     teams = with lib.teams; [ ngi ];

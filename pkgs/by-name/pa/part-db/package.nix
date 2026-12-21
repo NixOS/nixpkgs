@@ -16,7 +16,7 @@
 }:
 let
   pname = "part-db";
-  version = "2.13.1";
+  version = "2.21.2";
 
   srcWithVendor = php.buildComposerProject2 {
     inherit pname version;
@@ -25,7 +25,7 @@ let
       owner = "Part-DB";
       repo = "Part-DB-server";
       tag = "v${version}";
-      hash = "sha256-j7Kj03RxbrRoHJ4kFeZo1VmeHT3YucY4Zxog93+5Q38=";
+      hash = "sha256-9kZcqsxQzLUSaCWKub0SKjUYQedLsRzL+9+vNQZ27rY=";
     };
 
     php = php.buildEnv {
@@ -38,7 +38,7 @@ let
       );
     };
 
-    vendorHash = "sha256-ZYo0gNsR9liMWWjHZGGf/XFNZJBnBrVVLf7WVhN/pY4=";
+    vendorHash = "sha256-iRDEy+509opV9UERuygnrlvotsXr5vTkZaUi+aaGbA4=";
 
     # Upstream composer.json file is missing the description field
     composerStrictValidation = false;
@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";
-    hash = "sha256-xdRMAOmGQFPuej/8A88edH23jL/3K8igx0BB7Z78sjM=";
+    hash = "sha256-oJwzGrT8czSVpX+8VUFUD4P9r5Udg5Fqr5QWj8AWnDQ=";
   };
 
   nativeBuildInputs = [

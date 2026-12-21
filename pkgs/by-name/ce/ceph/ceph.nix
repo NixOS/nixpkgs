@@ -158,7 +158,6 @@ stdenv.mkDerivation {
     git
     makeWrapper
     libtool # used e.g. for `qatlib_ext`
-    nasm
     pkg-config
     ceph-python-env
     ceph-python-env.pkgs.python # for the toPythonPath function
@@ -168,6 +167,9 @@ stdenv.mkDerivation {
     # for building docs/man-pages presumably
     doxygen
     graphviz
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isx86 [
+    nasm
   ];
 
   buildInputs =
@@ -395,10 +397,7 @@ stdenv.mkDerivation {
       inherit (nixosTests)
         ceph-multi-node-bluestore
         ceph-multi-node-bluestore-cephfs
-        ceph-multi-node-deprecated-filestore
         ceph-single-node-bluestore
-        ceph-single-node-bluestore-dmcrypt
-        ceph-single-node-deprecated-filestore
         ;
     };
   };

@@ -1,5 +1,6 @@
 {
   stdenv,
+  fetchpatch,
   fetchFromGitHub,
   applyPatches,
   libuuid,
@@ -37,14 +38,14 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "edk2";
-  version = "202608";
+  version = "202611";
 
   srcWithVendoring = fetchFromGitHub {
     owner = "tianocore";
     repo = "edk2";
     tag = "edk2-stable${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-LRq5SGAcqMl9PlSaV/Q2qE1HLMXHghozwgZP4A3FCts=";
+    hash = "sha256-hPjDKOz02DYNYTAxA4qkTVQDK1wztn67e0fkj0tjE+g=";
   };
 
   src = applyPatches {
@@ -53,6 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
 
     patches = [
       ./fix-cross-compilation-antlr-dlg.patch
+      (fetchpatch {
+        url = "https://github.com/tianocore/edk2/pull/13444.patch";
+        name = "CVE-2026-14968.patch";
+        hash = "sha256-7hxHfjVN/ONACdjcEaLwmDfG03WgTuuCtS1H1+uhHCI=";
+      })
+      (fetchpatch {
+        url = "https://github.com/tianocore/edk2/pull/13478.patch";
+        name = "CVE-2026-18448.patch";
+        hash = "sha256-XO8v0NhoIE/Dgwnc82QHOtK24iMv+CEvTmQqPdLDTHM=";
+      })
     ];
 
     postPatch = ''
@@ -79,6 +90,19 @@ stdenv.mkDerivation (finalAttrs: {
         lib.concatStrings
       ]}
       )
+
+      # de-vendor brotli
+      local -r path=BaseTools/Source/C/BrotliCompress/brotli
+      rm -r $path
+      cp -r ${buildPackages.brotli.src} $path
+      chmod -R u+w $path
+
+      ${lib.concatMapStringsSep "\n" (
+        patch: "patch -p1 -d $path < ${patch}"
+      ) buildPackages.brotli.patches}
+
+      rm -r MdeModulePkg/Library/BrotliCustomDecompressLib/brotli
+      cp -r $path MdeModulePkg/Library/BrotliCustomDecompressLib/brotli
 
       # enable compilation using Clang
       # https://bugzilla.tianocore.org/show_bug.cgi?id=4620
@@ -135,7 +159,10 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/tianocore/edk2/releases/tag/edk2-stable${finalAttrs.version}";
     license = lib.licenses.bsd2;
     platforms = with lib.platforms; aarch64 ++ arm ++ i686 ++ x86_64 ++ loongarch64 ++ riscv64;
-    maintainers = [ lib.maintainers.mjoerg ];
+    maintainers = [
+      lib.maintainers.mjoerg
+      lib.maintainers.adamcstephens
+    ];
   };
 
   passthru = {

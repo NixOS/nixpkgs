@@ -2,40 +2,48 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  gherkin-official,
   mako,
+  packaging,
   parse,
   parse-type,
-  poetry-core,
   pytest,
-  pytest7CheckHook,
+  pytestCheckHook,
   typing-extensions,
+  uv-build,
 }:
 
 buildPythonPackage rec {
   pname = "pytest-bdd";
-  version = "7.1.2";
+  version = "9.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytest-dev";
     repo = "pytest-bdd";
     tag = version;
-    hash = "sha256-PC4VSsUU5qEFp/C/7OTgHINo8wmOo0w2d1Hpe0EnFzE=";
+    hash = "sha256-/Pl3xaomdl5CnvWLZVT0NOgocDuzpeI1jJBQO9i2G5A=";
   };
 
-  build-system = [ poetry-core ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.12.13,<0.13.0' uv_build
+  '';
+
+  build-system = [ uv-build ];
 
   buildInputs = [ pytest ];
 
   dependencies = [
+    gherkin-official
     mako
+    packaging
     parse
     parse-type
     typing-extensions
   ];
 
-  # requires an update for pytest 8.4 compat
-  nativeCheckInputs = [ pytest7CheckHook ];
+  nativeCheckInputs = [ pytestCheckHook ];
 
   preCheck = ''
     export PATH=$PATH:$out/bin

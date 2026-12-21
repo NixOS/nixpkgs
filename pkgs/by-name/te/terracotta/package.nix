@@ -5,8 +5,10 @@
   fetchFromGitHub,
   callPackage,
   easytier,
+  pkg-config,
   replaceVars,
   imagemagick,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -43,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # remove android-specific git dependency
     sed -i '/EasyTier.git/d' Cargo.toml
 
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     daemon_plist="$out/Library/LaunchAgents/org.nixos.terracotta.daemon.plist"
@@ -51,7 +53,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '/Library/LaunchAgents/net.burningtnt.terracotta.daemon.plist' "$daemon_plist"
   '';
 
-  nativeBuildInputs = [ imagemagick ];
+  nativeBuildInputs = [
+    imagemagick
+    pkg-config
+  ];
+
+  buildInputs = [ zstd ];
 
   cargoBuildFlags = [
     "--bin"

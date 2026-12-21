@@ -17,20 +17,24 @@
       throw "ocaml-solo5 does not support ${stdenv.targetPlatform.system}",
 }:
 
-assert lib.asserts.assertOneOf "ocaml-solo5's ocaml version" ocaml.version [
-  "5.4.1"
-  "5.5.0"
-];
+let
+  # check upstream patches/<name> directory names
+  allowlisted = [ "5.5" ];
+  entry =
+    if lib.elem ocaml.version allowlisted then ocaml.version else lib.versions.majorMinor ocaml.version;
+in
+
+assert lib.asserts.assertOneOf "ocaml-solo5's ocaml version" entry allowlisted;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml-solo5";
-  version = "1.3.3";
+  version = "1.3.5";
 
   src = fetchFromGitHub {
     owner = "mirage";
     repo = "ocaml-solo5";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/xUF98MPhjv9yRWoRDx2uIkCr2Furz1qUJexIxnHhI4=";
+    hash = "sha256-ncCmcRs5zjDvJONF/SmE3OFWnBZzeP//1dZteDK4D6Y=";
   };
 
   strictDeps = true;
@@ -52,12 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     mkdir ocaml
     tar xf ${ocaml.src} -C ocaml --strip-components=1
-    version=$(head -n1 ocaml/VERSION)
-    if test -d "patches/$version"; then
-      for p in "patches/$version"/*; do
-        patch -d ocaml -p1 < "$p"
-      done
-    fi
+    for p in patches/${entry}/*; do
+      patch -d ocaml -p1 < "$p"
+    done
   '';
 
   # stdenv exports these environment variables
@@ -82,6 +83,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   checkTarget = "test";
+
+  # 1.3.5 stopped installing a threads META (mirage/ocaml-solo5#187)
+  # findlib 1.9.8 `ocamlfind ocamlopt` exits when no threads package is found
+  # which breaks C stubs built with it, e.g. mirage-solo5 bindings
+  # drop once findlib has ocaml/ocamlfind@aedee07
+  postInstall = ''
+    mkdir -p $out/lib/ocaml-solo5/lib/threads
+    echo 'type_of_threads = "posix"' > $out/lib/ocaml-solo5/lib/threads/META
+  '';
 
   doInstallCheck = true;
   installCheckPhase = ''
@@ -110,6 +120,9 @@ stdenv.mkDerivation (finalAttrs: {
               buildInputs = [ fmt ];
 
               env.MODE = mode;
+
+              # The custom installPhase installs everything into $out.
+              outputs = [ "out" ];
 
               buildPhase = ''
                 runHook preBuild

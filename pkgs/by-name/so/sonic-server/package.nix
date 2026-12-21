@@ -4,25 +4,34 @@
   fetchFromGitHub,
   nix-update-script,
   nixosTests,
+  pkg-config,
+  rust-jemalloc-sys-unprefixed,
   rustPlatform,
   versionCheckHook,
+  zstd,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sonic-server";
-  version = "1.7.4";
+  version = "1.10.2";
 
   src = fetchFromGitHub {
     owner = "valeriansaliou";
     repo = "sonic";
-    tag = "v${version}";
-    hash = "sha256-T+t9zEOUZ/5yBG1M4sok+jXh9qiIeL1Rq8Dj7ppa3uk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-nC0PoqaXRtQ59a9rnbP2cMrBtRxTsNTln+ljRyI3Lms=";
   };
 
-  cargoHash = "sha256-dmmwklL+KTSgJzWPcKUmILA3fpZe4lW1Xq4plTtHf/o=";
+  cargoHash = "sha256-HahfO0WcaCjGrTkfVTge/LP/H/rQN0PqrusGYp80RBY=";
 
   nativeBuildInputs = [
+    pkg-config
     rustPlatform.bindgenHook
+  ];
+
+  buildInputs = [
+    rust-jemalloc-sys-unprefixed
+    zstd
   ];
 
   postPatch = ''
@@ -53,10 +62,10 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Fast, lightweight and schema-less search backend";
     homepage = "https://github.com/valeriansaliou/sonic";
-    changelog = "https://github.com/valeriansaliou/sonic/releases/tag/v${version}";
+    changelog = "https://github.com/valeriansaliou/sonic/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mpl20;
     platforms = lib.platforms.unix;
     mainProgram = "sonic";
     maintainers = with lib.maintainers; [ anthonyroussel ];
   };
-}
+})

@@ -13,20 +13,18 @@
 
 buildPythonPackage rec {
   pname = "succulent";
-  version = "0.4.5";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "firefly-cpp";
     repo = "succulent";
     tag = version;
-    hash = "sha256-hoGYpXIrJYT+EZa0iWPDTv+5D4Egdzw4IzCA6rntyvU=";
+    hash = "sha256-qxQ8N2OynF6E/BozY98xzEPSuYNqBy/UnzI/VeQJ5Es=";
   };
 
   pythonRelaxDeps = [
-    "flask"
-    "lxml"
-    "numpy"
+    "pandas"
   ];
 
   build-system = [

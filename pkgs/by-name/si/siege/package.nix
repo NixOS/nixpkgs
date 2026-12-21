@@ -4,15 +4,16 @@
   fetchurl,
   openssl,
   zlib,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "siege";
-  version = "4.2.0";
+  version = "4.2.2";
 
   src = fetchurl {
     url = "https://download.joedog.org/siege/siege-${finalAttrs.version}.tar.gz";
-    hash = "sha256-eK9IL8ZV8c9ycP28MXFYHtTLMWMAn39PBW/Ct+LSRFM=";
+    hash = "sha256-wNW/rBEIaus4KIiKcb8nbtVMn6Dwry6tmB0rL6JCFBs=";
   };
 
   env =
@@ -25,9 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
       CFLAGS = "-Wno-int-conversion";
     };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     openssl
     zlib
+    bashNonInteractive # Shebangs of bombardment and siege.config
   ];
 
   prePatch = ''

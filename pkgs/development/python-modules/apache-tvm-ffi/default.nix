@@ -22,16 +22,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "apache-tvm-ffi";
-  version = "0.1.13-post3";
+  version = "0.1.16";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "apache";
     repo = "tvm-ffi";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-AN7AqBl62T8DqnRt7KRvGjqo/c0SJ66QZrCQQ5yicHw=";
+    hash = "sha256-qox4HQ3gpmcu8mCUU3SnTZF2B4pw6EN2Vo0sKgGIHhY=";
   };
 
   postPatch = ''

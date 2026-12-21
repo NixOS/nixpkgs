@@ -9,18 +9,20 @@
 
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "recon";
-  version = "0.12.2-beta";
+  version = "1.1.4";
 
   src = fetchFromGitHub {
     owner = "Nutcake";
     repo = "Recon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y1dW8Llf3/5d5Tx6x0NCERowsSlsIntchWhCGvtfw6Y=";
+    hash = "sha256-2Yu1QrmcSAW8Rwtc0/+qVXn0NlgG36ef49cMVuBQtiU=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   nativeBuildInputs = [ copyDesktopItems ];
+
+  patches = [ ./disable-updates.patch ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -32,7 +34,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
     (makeDesktopItem {
       name = "recon";
       icon = "recon";
-      exec = "recon %u";
+      exec = "ReCon %u";
       terminal = false;
       desktopName = "Recon";
       comment = "Contacts app for Resonite, built with flutter";
@@ -43,7 +45,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
   meta = {
     description = "Contacts app for Resonite, built with flutter";
     homepage = "https://github.com/Nutcake/Recon";
-    mainProgram = "recon";
+    mainProgram = "ReCon";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ bddvlpr ];

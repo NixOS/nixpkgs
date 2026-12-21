@@ -14,7 +14,7 @@
   withTeXLive ? false,
   texliveSmall,
   withLua ? false,
-  lua,
+  lua5_2_compat,
   withCaca ? false,
   libcaca,
   libx11,
@@ -29,24 +29,32 @@
   coreutils,
   withQt ? false,
   qt5,
+  pkgsBuildBuild,
 }:
 
 let
+  lua = lua5_2_compat;
   withX = !aquaterm && !stdenv.hostPlatform.isDarwin;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnuplot";
-  version = "6.0.5";
+  version = "6.0.6";
 
   src = fetchurl {
     url = "mirror://sourceforge/gnuplot/gnuplot-${finalAttrs.version}.tar.gz";
-    hash = "sha256-cyN/N/AzBtaL+uEzqaUNXpNBOE4ZjVqzfuypq1NN7tg=";
+    hash = "sha256-nTnYSZyVM1UBRAkjdarEW6i/DBjJzuUIl/5BG22TAE4=";
   };
+
+  outputs = [
+    "out"
+    "info"
+  ];
 
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     texinfo
+    pkgsBuildBuild.emacs-nox # plain emacs-nox fails to build in cross setup
   ]
   ++ lib.optionals withQt [
     qt5.qttools
@@ -97,8 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
   dontWrapQtApps = true;
 
+  postInstall = ''
+    make -C docs install-info
+  ''
   # binary wrappers don't support --run
-  postInstall = lib.optionalString withX ''
+  + lib.optionalString withX ''
     wrapProgramShell $out/bin/gnuplot \
        --prefix PATH : '${
          lib.makeBinPath [
@@ -112,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
        --run '. ${./set-gdfontpath-from-fontconfig.sh}'
   '';
 
-  # When cross-compiling, don't build docs and demos.
+  # When cross-compiling, don't build demos and docs (except info - see above).
   # Inspiration taken from https://sourceforge.net/p/gnuplot/gnuplot-main/merge-requests/10/
   makeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
     "-C src"
@@ -125,7 +136,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Portable command-line driven graphing utility for many platforms";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     license = lib.licenses.gnuplot;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      xiaoxiangmoe
+      wentasah
+    ];
     mainProgram = "gnuplot";
   };
 })

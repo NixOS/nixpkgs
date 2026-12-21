@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "desync";
-  version = "1.1.3";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "desync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xiiN+0veHRxVNsIpob7W/iRH+dABYIiWfw22DH1bTEs=";
+    hash = "sha256-pdeqLoXrdCqt3Qy0Bdfbd4K67T401XW1JFwgMTIQHq0=";
   };
 
-  vendorHash = "sha256-FRXwQUOD1UiGSlGkBLXT0RGG382RJdEGUJxaQiyzR9A=";
+  vendorHash = "sha256-oCZ31aii9HFbhSJpaNibKUIsINMadElUmUCYpa6z8KM=";
 
   ldflags = [ "-X main.version=${finalAttrs.src.tag}" ];
 
@@ -28,9 +28,16 @@ buildGoModule (finalAttrs: {
 
   checkFlags =
     let
-      skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
-        "TestS3StoreGetChunk/fail" # sendfile is not permitted in Darwin sandbox
-        "TestS3StoreGetChunk/recover" # sendfile is not permitted in Darwin sandbox
+      skippedTests = [
+        # "An error is expected but got nil" on btrfs/XFS, see folbricht/desync#469
+        "TestExtractWithInvalidSeeds/extract_with_corrupted_blob1_seed_and_a_valid_seed"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        # sendfile(2) does not work with __darwinAllowLocalNetworking, see NixOS/nix#16632
+        "TestExtractAdaptiveConcurrency"
+        "TestExtractAdaptiveNextToFixedStore"
+        "TestS3StoreGetChunk/fail"
+        "TestS3StoreGetChunk/recover"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

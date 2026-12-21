@@ -2,17 +2,25 @@
   lib,
   fetchFromGitHub,
   mkLibretroCore,
+  cmake,
 }:
 mkLibretroCore {
   core = "mgba";
-  version = "0-unstable-2026-07-28";
+  version = "0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "mgba";
-    rev = "32de792178a3662cd0402c8568fccfaad4a764a1";
-    hash = "sha256-Wz2qr657sF7D9R2jkHJLLs1BHkoKxYXd2rUAbroY5Rw=";
+    rev = "0756cfb071bf1031b60777cfa02efa360a015c32";
+    hash = "sha256-/yo07LKkWrsW5YkskjX+iJC2wuGaixYZ8MN1wuBVO44=";
   };
+
+  extraNativeBuildInputs = [ cmake ];
+  cmakeFlags = [
+    (lib.cmakeBool "LIBMGBA_ONLY" true)
+    (lib.cmakeBool "BUILD_LIBRETRO" true)
+  ];
+  makefile = "Makefile";
 
   meta = {
     description = "Port of mGBA to libretro";

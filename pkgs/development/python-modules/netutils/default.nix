@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "netutils";
-  version = "1.19.1";
+  version = "1.19.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "networktocode";
     repo = "netutils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5BtrtlwY/V8hFUxUOri8v8j4hd6hF2c7ZWvQEmKdTjM=";
+    hash = "sha256-xzS5zVvklyyJ0xvr6qdoijIeDq8/3BAp736z43sPSCk=";
   };
 
   build-system = [ poetry-core ];

@@ -5,6 +5,7 @@
   dpkg,
   undmg,
   autoPatchelfHook,
+  patchelfUnstable,
   wrapGAppsHook3,
   alsa-lib,
   gtk3,
@@ -17,26 +18,27 @@
   webkitgtk_4_1,
   atk,
   libsoup_3,
-  openssl_3,
+  openssl_3_5,
   libayatana-appindicator,
+  libpulseaudio,
 }:
 
 let
   pname = "github-copilot-app";
-  version = "1.1.14";
+  version = "1.1.32";
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-x64.deb";
-      hash = "sha256-0qwltVNjJ4x+S1BTZnbagn4zYjEjMX3MXn6Vb4fgAtA=";
+      hash = "sha256-bOfgGPjdn4TgKbnYHutfBd6u8j1U+WKhB0t3iRv/VBU=";
     };
     aarch64-linux = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-arm64.deb";
-      hash = "sha256-zWDArkFPGjKH9QwPSeYQ6te/tUnnSqPbd216542FA64=";
+      hash = "sha256-HRjyzwA99a7Pl+P6Iw6zYV6H6n5aLeH0MJgIlKYtoao=";
     };
     aarch64-darwin = fetchurl {
       url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-darwin-arm64.dmg";
-      hash = "sha256-avOISG0qdkLdmmsXA3rAfXmOnCqeUsaBCGzfRkVpi9Q=";
+      hash = "sha256-kXggAP7sFODF2N5CkepsaHLK6c9HOmtGBy8G9CgIf3c=";
     };
   };
 
@@ -51,6 +53,7 @@ stdenv.mkDerivation {
     lib.optionals stdenv.hostPlatform.isLinux [
       dpkg
       autoPatchelfHook
+      patchelfUnstable
       wrapGAppsHook3
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -69,13 +72,21 @@ stdenv.mkDerivation {
     webkitgtk_4_1
     atk
     libsoup_3
-    openssl_3
+    openssl_3_5
     libayatana-appindicator
+    libpulseaudio
     stdenv.cc.cc.lib
   ];
 
   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
     libayatana-appindicator
+  ];
+
+  # Microsoft.AI.Foundry.Local.Core.so dlopen()s libssl; its RUNPATH is only $ORIGIN,
+  # and autoPatchelf replaces it, so re-add $ORIGIN for the bundled libonnxruntime.so.
+  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [
+    "$ORIGIN"
+    "${lib.getLib openssl_3_5}/lib"
   ];
 
   dontStrip = true;
@@ -109,9 +120,13 @@ stdenv.mkDerivation {
         mv usr/bin/github $out/bin/github-copilot-app
         cp usr/bin/git-credential-copilot $out/bin/
 
+        # Rename desktop file to match the executable/app_id for Wayland icon lookup
+        mv "$out/share/applications/GitHub Copilot.desktop" "$out/share/applications/github-copilot-app.desktop"
+
         # Update desktop file to use the new executable name
-        substituteInPlace $out/share/applications/*.desktop \
-          --replace-fail "Exec=github" "Exec=github-copilot-app"
+        substituteInPlace "$out/share/applications/github-copilot-app.desktop" \
+          --replace-fail "Exec=github" "Exec=github-copilot-app" \
+          --replace-fail "StartupWMClass=github" "StartupWMClass=github-copilot-app"
       ''
   )
   + ''

@@ -8,11 +8,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "remnote";
-  version = "1.28.9";
+  version = "1.30.15";
 
   src = fetchurl {
     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${finalAttrs.version}.AppImage";
-    hash = "sha256-Nv0pH4ZTFNs1Tl0CQ5ebXXxBFWHuhT2787k4UOcYfsI=";
+    hash = "sha256-1GicmsFG3Wc+4fV5cuaqE2aoDfYFYrngcvo5BOwMsqc=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

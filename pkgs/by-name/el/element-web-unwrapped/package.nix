@@ -6,13 +6,13 @@
   nodejs,
   jitsi-meet,
   fetchPnpmDeps,
-  pnpm_11,
+  pnpm_12,
   pnpmConfigHook,
   faketty,
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_12;
   noPhoningHome = {
     disable_guests = true; # disable automatic guest account registration at matrix.org
   };
@@ -25,21 +25,25 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "element-web";
-  version = "1.12.26";
+  version = "1.12.38";
 
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q9AV/jthbHnbESU/wvjdaCiMnIN6KQgAQ3cvEBvduTw=";
+    hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     pname = "element";
     inherit (finalAttrs) version src;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-R9YuNvrMurRaBxZqUPsUtZSFlSZ8nA7Bd/hlAMfAH+M=";
+    fetcherVersion = 5;
+    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
+  };
+
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    NX_DAEMON = "false";
   };
 
   nativeBuildInputs = [
@@ -50,6 +54,13 @@ stdenv.mkDerivation (finalAttrs: {
     faketty
   ];
 
+  # pnpmConfigHook only patches shebangs in the root node_modules. Workspace bin
+  # shims keep `#!/bin/sh`, i.e. bash 3.2 on Darwin, whose `command -p -v` answers
+  # from PATH, so the shims call `command -p sed` and fail in the sandbox.
+  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    patchShebangs apps/*/node_modules/.bin packages/*/node_modules/.bin
+  '';
+
   # faketty is required to work around a bug in nx.
   # See: https://github.com/nrwl/nx/issues/22445
   buildPhase = ''
@@ -58,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     cd apps/web
 
     export VERSION=${finalAttrs.version}
-    faketty pnpm run build
+    faketty pnpm run build --outputStyle=static
 
     runHook postBuild
   '';

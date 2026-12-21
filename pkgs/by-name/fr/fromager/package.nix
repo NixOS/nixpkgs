@@ -1,20 +1,21 @@
 {
   lib,
   fetchFromGitHub,
+  gitMinimal,
   python3Packages,
   writableTmpDirAsHomeHook,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "fromager";
-  version = "0.94.0";
+  version = "0.106.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-wheel-build";
     repo = "fromager";
     tag = finalAttrs.version;
-    hash = "sha256-h+WQlz1JIwlAF2wXVaUWScEE87P/r5bBFcDVMLalsEM=";
+    hash = "sha256-XF+gEjW4Ex8U7Unib07xzU8r9MZAV7Gs7BFPcDA1RiU=";
   };
 
   build-system = with python3Packages; [
@@ -46,7 +47,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   nativeCheckInputs = with python3Packages; [
+    gitMinimal
     pytestCheckHook
+    pytest-socket
     pytest-xdist
     requests-mock
     spdx-tools

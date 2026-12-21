@@ -23,14 +23,14 @@
 }:
 
 let
-  version = "6.0.5576";
+  version = "6.0.5841";
 
   subsurfaceSrc = (
     fetchFromGitHub {
       owner = "Subsurface";
       repo = "subsurface";
-      rev = "87a5ba9fd00712e71b90115b7566d4228a5c0d98";
-      hash = "sha256-ILy5M2m2rKPP77x7cMiqNzpd6NOnQS8UpqZemf/SHf4=";
+      rev = "815f7c6f346a9a1d0ab95a344d1dbdbae01c859e";
+      hash = "sha256-FGxuuAnGU/528OVX5Dh53nADPugCDm+SYZfq0GmsOj8=";
       fetchSubmodules = true;
     }
   );
@@ -180,7 +180,7 @@ stdenv.mkDerivation {
       names of other divers, and lets users rate dives and provide additional notes.
     '';
     homepage = "https://subsurface-divelog.org";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [ mguentner ];
     platforms = lib.platforms.all;
   };

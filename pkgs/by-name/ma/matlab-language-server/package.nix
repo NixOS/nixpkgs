@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "matlab-language-server";
-  version = "1.3.13";
+  version = "1.3.17";
 
   src = fetchFromGitHub {
     owner = "mathworks";
     repo = "matlab-language-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-02XMSegfWwiQCQc5a9MCD8S136NE4q6Xmb4Bv1u3s8A=";
+    hash = "sha256-7oh6JaEBnzODg3Y/gaUoqqQ7LawD/PXvujipgwE8kGU=";
   };
 
-  npmDepsHash = "sha256-2KaCp0Hn+CfsiqQcbNZow7RDPc81zHJW4tcJDLUAzY0=";
+  npmDepsHash = "sha256-Zu2xt6rrpPkR7/yv3b3z+QQumwj/AZCygrYW5fHS8tE=";
 
   npmBuildScript = "package";
 

@@ -29,9 +29,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-xFQObWhONoRBAdEZblBDQeQtq/KmaCWWnCwv3XEmG2k=";
 
+  patches = [
+    # https://github.com/tramhao/termusic/pull/803
+    ./enable-sqlite-foreign-keys.patch
+  ];
+
   useNextest = true;
 
-  buildFeatures = [ "rusty-libopus" ];
+  buildFeatures = [
+    "rusty-libopus"
+    "all-backends"
+    "cover"
+  ];
 
   nativeBuildInputs = [
     pkg-config

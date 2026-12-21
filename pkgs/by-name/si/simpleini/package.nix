@@ -9,14 +9,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simpleini";
-  version = "4.26";
+  version = "4.28";
 
   src = fetchFromGitHub {
     name = "simpleini-sources-${finalAttrs.version}";
     owner = "brofield";
     repo = "simpleini";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l8PolFjy9Nbdsk7PvuuRWukha4GygzxqMEzuzglqmUs=";
+    hash = "sha256-oLJ7OGXbogySLXDUsaT8T/H47BgNTIb/XdgPZwlBwCk=";
   };
 
   nativeBuildInputs = [

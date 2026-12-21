@@ -14,19 +14,19 @@
 
 buildPythonPackage rec {
   pname = "aioimmich";
-  version = "0.17.0";
+  version = "0.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mib1185";
     repo = "aioimmich";
     tag = "v${version}";
-    hash = "sha256-2T92WPGyeTb0mOzbBnKMhnIbDWRc2ZSVyL3uBdG1Zhw=";
+    hash = "sha256-hmW2pUEbfvK7E6Ce/+MrgkVcpuQ7OwK4Hse65I4d9TA=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail setuptools==83.0.0 setuptools
+      --replace-fail setuptools==84.2.1 setuptools
   '';
 
   build-system = [ setuptools ];

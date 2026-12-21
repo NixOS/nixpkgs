@@ -13,24 +13,26 @@
   protobuf,
   rust-jemalloc-sys,
   versionCheckHook,
+  makeBinaryWrapper,
+  mullvad-vpn,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mullvad";
-  version = "2026.4";
+  version = "2026.6";
 
   __structuredAttrs = true;
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "mullvad";
     repo = "mullvadvpn-app";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-JEGxRNhPo4O7QJD2t1dMlmy/yo7y7TEpNz6EkpPb2U0=";
+    hash = "sha256-bnyzuYfD4G55BSVGbNYI6NrJK24L2t2pG6p7nLqfonc=";
   };
 
-  cargoHash = "sha256-OZOoH6dgC9xU6l+2lt5m4+Pi4vWUumEK68v9S2o4IB4=";
+  cargoHash = "sha256-qOBCfswWGwP7pWvd0ZAKTX7kYSJTMeJ5z1jHYjHyWZs=";
 
   cargoBuildFlags =
     let
@@ -69,6 +71,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     pkg-config
     protobuf
+    makeBinaryWrapper
   ];
 
   buildInputs = [
@@ -94,6 +97,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --fish $compdir/mullvad.fish
   '';
 
+  preFixup = ''
+    declare MULLVAD_RESOURCE_DIR=$out/share/mullvad/resources/
+    install -Dm444 dist-assets/relays/relays.json $MULLVAD_RESOURCE_DIR/relays.json
+    wrapProgram $out/bin/mullvad-daemon --set-default MULLVAD_RESOURCE_DIR $MULLVAD_RESOURCE_DIR
+  '';
+
   __darwinAllowLocalNetworking = true;
 
   doInstallCheck = true;
@@ -102,7 +111,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
     versionCheckHook
   ];
 
-  passthru.hasMullvadDaemon = true;
+  passthru = {
+    hasMullvadDaemon = true;
+    gui = mullvad-vpn;
+    updateScript = nix-update-script {
+      attrPath = "mullvad";
+      extraArgs = [
+        "--subpackage"
+        "gui"
+        # Skip beta and android/* tags.
+        "--version-regex"
+        "^(\\d{4}\\.\\d+)$"
+      ];
+    };
+  };
 
   meta = {
     description = "Mullvad VPN daemon and command-line interface";

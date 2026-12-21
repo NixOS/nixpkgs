@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mypyllant";
-  version = "0.9.18";
+  version = "0.9.23";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "signalkraft";
     repo = "myPyllant";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wLdyajxakYvO27DOmWNk9QnGdprdKnQNZHKPFQg0yM8=";
+    hash = "sha256-wJsqjdRu6o53iZHVGiLOoP+4Ih3ne3HnGWb+atxE7g4=";
   };
 
   build-system = [

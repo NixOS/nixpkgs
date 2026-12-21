@@ -42,11 +42,16 @@ let
   # See https://github.com/fish-shell/fish-shell/issues/12079
   indentFishFile =
     name: text:
-    pkgs.runCommandLocal name {
-      nativeBuildInputs = [ cfg.package ];
-      inherit text;
-      passAsFile = [ "text" ];
-    } "fish --no-config -c 'fish_indent $textPath' > $out";
+    pkgs.runCommandLocal name
+      {
+        nativeBuildInputs = [ cfg.package ];
+        strictDeps = true;
+        inherit text;
+        __structuredAttrs = true;
+      }
+      ''
+        printf "%s" "$text" | fish --no-config -c fish_indent > $out
+      '';
 
   sourceEnv =
     file:
@@ -446,8 +451,8 @@ in
       ''
       + ''
         # prevent fish from generating completions on first run
-        if not test -d $__fish_user_data_dir/generated_completions
-          ${pkgs.coreutils}/bin/mkdir $__fish_user_data_dir/generated_completions
+        if not test -d $__fish_cache_dir/generated_completions
+          ${pkgs.coreutils}/bin/mkdir -p $__fish_cache_dir/generated_completions
         end
       '';
 

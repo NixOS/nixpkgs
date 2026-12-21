@@ -10,14 +10,15 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "katawa-shoujo-re-engineered";
-  version = "2.0.4";
+  # Use unstable to fix https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
+  version = "2.0.5-unstable-2026-11-28";
 
   src = fetchFromCodeberg {
     # GitHub mirror at fleetingheart/ksre
     owner = "fhs";
     repo = "katawa-shoujo-re-engineered";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-L8KYGV2sYXqjCppzlO40jzpusN85eOwR+muGK0SiXeA=";
+    rev = "dc09f031ec210f69a7f88c7d1a8544fc30d02f32";
+    hash = "sha256-nxQltMiuf/+M90MdTePt3mabVAXmPvodsAf7N4wmyzc=";
   };
 
   desktopItems = [

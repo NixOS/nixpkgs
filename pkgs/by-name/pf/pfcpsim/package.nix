@@ -5,17 +5,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pfcpsim";
-  version = "1.5.1";
+  version = "1.5.12";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "omec-project";
     repo = "pfcpsim";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7SS2qQ27W8LgSVr+8dnBDqfBsYriAhLWNvpNhse2OOA=";
+    hash = "sha256-hJwVH7FOwww23hSxCkWO8Qx8u7Q2PhaZuiBqPRjbfa4=";
   };
 
-  vendorHash = "sha256-gvO5Nwo7DASuNRnWvo682UFl2Cj50PFZ1fkWQVqX9Go=";
+  vendorHash = "sha256-eLjMbCudTPbkZBsha/1Dhk4Ih0ixJJrtrUQ52RjTWAI=";
 
   # Fuzzing cannot be performed without user plane function (upf)
   checkFlags = [ "-skip=^Fuzz$" ];

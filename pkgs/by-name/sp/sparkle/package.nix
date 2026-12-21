@@ -4,7 +4,7 @@
   buildGoModule,
   buildNpmPackage,
   fetchFromGitHub,
-  pnpm,
+  pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
   makeWrapper,
@@ -22,9 +22,13 @@
 }:
 
 let
+  pnpm = pnpm_11;
+
   sparkle-service = buildGoModule {
     pname = "sparkle-service";
     version = "0-unstable-2026-08-02";
+
+    __structuredAttrs = true;
 
     src = fetchFromGitHub {
       owner = "xishang0128";
@@ -47,7 +51,7 @@ in
 
 buildNpmPackage (finalAttrs: {
   pname = "sparkle";
-  version = "1.26.7";
+  version = "1.26.11";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -56,7 +60,7 @@ buildNpmPackage (finalAttrs: {
     owner = "xishang0128";
     repo = "sparkle";
     tag = finalAttrs.version;
-    hash = "sha256-R9FVlt0rLxgIpeIJbwoIIYPmpP3LKoRWyt7u4ohbN4E=";
+    hash = "sha256-8l2KHisX1fOi6YuciaaTgqYJaAz9V+9yovm0MZRoBIU=";
   };
 
   npmDeps = null;
@@ -64,7 +68,7 @@ buildNpmPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-hSozWInESlJhEjNKbVLgRJG+G7dFgFb+834rugHh05c=";
+    hash = "sha256-hbtfoIrFMa5xwjilv9JSpMEV777Lw/fptnn6Hm46Xr8=";
   };
 
   nativeBuildInputs = [

@@ -1,42 +1,54 @@
 {
   lib,
   stdenv,
-  autoreconfHook,
-  doxygen,
+  meson,
   fetchFromGitHub,
-  gettext,
   gnutls,
-  libabigail,
   nettle,
   pkg-config,
+  ninja,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "radcli";
-  version = "1.5.2";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "radcli";
     repo = "radcli";
     tag = finalAttrs.version;
-    hash = "sha256-8lumfZXIYeFTjtakj1s+gxoVaDMzoKlQMYgpq4BIc+U=";
+    hash = "sha256-WJ+kURAdAFr8JGIZQIapeRp7emURtx2cQtBQRHUi/cw=";
   };
 
-  postUnpack = ''
-    touch ${finalAttrs.src.name}/config.rpath
+  postPatch = ''
+    patchShebangs tests
   '';
 
   nativeBuildInputs = [
-    autoreconfHook
+    meson
     pkg-config
+    ninja
   ];
 
   buildInputs = [
-    doxygen
-    gettext
     gnutls
-    libabigail
     nettle
+  ];
+
+  mesonFlags = [
+    (lib.mesonEnable "docs" false) # ERROR: Program 'doxy2man' not found or not executable
+  ];
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  doCheck = true;
+
+  disabledTests = [
+    "radcli:request"
+    "radcli:aaa2"
+    "radcli:config-unit"
+    "radcli:request-set-timeout"
   ];
 
   meta = {

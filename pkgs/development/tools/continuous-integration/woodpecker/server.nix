@@ -1,11 +1,11 @@
 {
-  buildGoModule,
+  buildGo127Module,
   callPackage,
 }:
 let
   common = callPackage ./common.nix { };
 in
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "woodpecker-server";
   inherit (common)
     version
@@ -16,6 +16,8 @@ buildGoModule (finalAttrs: {
     ;
 
   subPackages = "cmd/server";
+
+  tags = [ "sqlite" ];
 
   env.CGO_ENABLED = 1;
 

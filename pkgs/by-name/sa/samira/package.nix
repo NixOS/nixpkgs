@@ -11,6 +11,7 @@
   openssl,
   pkg-config,
   rustPlatform,
+  sqlite,
   webkitgtk_4_1,
   wrapGAppsHook4,
 }:
@@ -48,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     glib-networking
     libayatana-appindicator
     openssl
+    sqlite
     webkitgtk_4_1
   ];
 

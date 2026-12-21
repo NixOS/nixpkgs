@@ -84,7 +84,6 @@
   gitpython,
   urllib3,
   libcst,
-  tomli,
   # opentelemetry
   opentelemetry-api,
   opentelemetry-exporter-otlp,
@@ -93,15 +92,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "transformers";
-  version = "5.16.1";
+  version = "5.22.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "transformers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VgBgaj4Qh2NVmJoqlrdb3hED/n1otIqDawXcALBpb2c=";
+    hash = "sha256-mAo8RhoEWOkCI7XD5LDdN8fiptAN2ljWwd1RR6MGLyo=";
   };
 
   build-system = [ setuptools ];
@@ -191,7 +189,6 @@ buildPythonPackage (finalAttrs: {
       urllib3
       libcst
       rich
-      tomli
     ];
     docs = [
       # hf-docs-builder
@@ -210,6 +207,11 @@ buildPythonPackage (finalAttrs: {
   doCheck = false;
 
   pythonImportsCheck = [ "transformers" ];
+
+  passthru = {
+    # bulk updater uses wrong tag
+    skipBulkUpdate = true;
+  };
 
   meta = {
     homepage = "https://github.com/huggingface/transformers";

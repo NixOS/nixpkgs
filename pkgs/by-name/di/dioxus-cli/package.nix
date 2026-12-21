@@ -4,12 +4,14 @@
   rustPlatform,
   pkg-config,
   cacert,
+  libgit2,
   openssl,
+  zstd,
   rustfmt,
   installShellFiles,
   makeWrapper,
   esbuild,
-  wasm-bindgen-cli_0_2_126,
+  wasm-bindgen-cli_0_2_127,
   testers,
   dioxus-cli,
   withTelemetry ? false,
@@ -31,10 +33,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optional (!withTelemetry) "disable-telemetry";
 
-  env = {
-    OPENSSL_NO_VENDOR = 1;
-  };
-
   nativeBuildInputs = [
     pkg-config
     cacert
@@ -43,7 +41,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    libgit2
     openssl
+    zstd
   ];
 
   nativeCheckInputs = [
@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --suffix PATH : ${
         lib.makeBinPath [
           esbuild
-          wasm-bindgen-cli_0_2_126
+          wasm-bindgen-cli_0_2_127
         ]
       }
   '';
@@ -96,6 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [
       anish
+      hackcraft_
     ];
     platforms = lib.platforms.all;
     mainProgram = "dx";

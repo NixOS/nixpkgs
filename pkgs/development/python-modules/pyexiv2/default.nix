@@ -12,15 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyexiv2";
-  version = "2.16.0";
+  version = "2.16.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "LeoHsiao1";
     repo = "pyexiv2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FH5nbbh0vaErJzBl6L2HPh0SQXkQ558abTBml7nSLU8=";
+    hash = "sha256-B8U4MHnsrJbXG2LJzVmuOf+5xwz+TiTSQW4svrLchAM=";
   };
 
   build-system = [
@@ -50,6 +49,10 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # Asserts a specific exiv2 version
     "test_version"
+    # Broken with exiv2 0.28.9, remove on next version bump
+    "test_read_raw_xmp"
+    "test_modify_raw_xmp"
+    "test_memory_leak_when_reading"
   ];
 
   pythonImportsCheck = [

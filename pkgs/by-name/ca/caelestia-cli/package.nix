@@ -17,16 +17,17 @@
   killall,
 }:
 
-python3.pkgs.buildPythonApplication rec {
-  pname = "caelestia-cli";
-  __structuredAttrs = true;
-  version = "1.1.2";
+python3.pkgs.buildPythonApplication (finalAttrs: {
+  # Upstream's pyproject.toml names the Python distribution `caelestia`, while
+  # the repository and Nixpkgs attribute are named `caelestia-cli`.
+  pname = "caelestia";
+  version = "1.1.4";
 
   src = fetchFromGitHub {
     owner = "caelestia-dots";
     repo = "cli";
-    tag = "v${version}";
-    hash = "sha256-cCP6RAEh6JliKFmvtgi97uIG1dH0lIIuDNAdrdX+1U0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-kKM3yOAiXTxWRsEcG7+XkmeN+wdeqclTpy3ceZpF8ME=";
   };
 
   pyproject = true;
@@ -64,10 +65,10 @@ python3.pkgs.buildPythonApplication rec {
     "--suffix"
     "PATH"
     ":"
-    "${lib.makeBinPath runtimeDeps}"
+    "${lib.makeBinPath finalAttrs.runtimeDeps}"
   ];
 
-  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 
   postPatch = ''
     substituteInPlace src/caelestia/subcommands/{shell.py,screenshot.py} \
@@ -89,4 +90,4 @@ python3.pkgs.buildPythonApplication rec {
     maintainers = with lib.maintainers; [ rachalaraj ];
     platforms = lib.platforms.linux;
   };
-}
+})

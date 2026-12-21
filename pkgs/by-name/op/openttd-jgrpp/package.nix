@@ -1,29 +1,45 @@
 {
   lib,
   fetchFromGitHub,
+  nix-update-script,
   openttd,
   zstd,
 }:
 
-openttd.overrideAttrs (oldAttrs: rec {
-  pname = "openttd-jgrpp";
-  version = "0.73.1";
+openttd.overrideAttrs (
+  finalAttrs: oldAttrs: {
+    pname = "openttd-jgrpp";
+    version = "0.74.0";
 
-  src = fetchFromGitHub {
-    owner = "JGRennison";
-    repo = "OpenTTD-patches";
-    rev = "jgrpp-${version}";
-    hash = "sha256-L99u4J/yiaQB2TTP63gIX6N4OrVOuM4/1bpLkCzVvXU=";
-  };
-  patches = [ ];
+    src = fetchFromGitHub {
+      owner = "JGRennison";
+      repo = "OpenTTD-patches";
+      tag = "jgrpp-${finalAttrs.version}";
+      hash = "sha256-bkoxpndR6eUoKotKaPKXZ5BG4Xza2DtBF4NL5wmLxH0=";
+    };
 
-  buildInputs = oldAttrs.buildInputs ++ [ zstd ];
+    buildInputs = oldAttrs.buildInputs ++ [ zstd ];
 
-  meta = {
-    homepage = "https://github.com/JGRennison/OpenTTD-patches";
-    changelog = "https://github.com/JGRennison/OpenTTD-patches/blob/jgrpp-${version}/jgrpp-changelog.md";
-    mainProgram = "openttd";
-    maintainers = with lib.maintainers; [ artifycz ];
-  };
+    buildFlags = [
+      "all"
+      "openttd_test"
+    ];
 
-})
+    passthru = oldAttrs.passthru // {
+      updateScript = nix-update-script {
+        extraArgs = [
+          "--version-regex"
+          "jgrpp-(.*)"
+        ];
+      };
+    };
+
+    meta = oldAttrs.meta // {
+      description = "OpenTTD with JGR's patch pack";
+      homepage = "https://github.com/JGRennison/OpenTTD-patches";
+      changelog = "https://github.com/JGRennison/OpenTTD-patches/blob/${finalAttrs.src.tag}/jgrpp-changelog.md";
+      maintainers = with lib.maintainers; [ artifycz ];
+      downloadPage = "https://github.com/JGRennison/OpenTTD-patches/releases";
+    };
+  }
+)

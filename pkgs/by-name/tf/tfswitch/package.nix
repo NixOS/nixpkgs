@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "tfswitch";
-  version = "1.19.0";
+  version = "1.22.0";
 
   src = fetchFromGitHub {
     owner = "warrensbox";
     repo = "terraform-switcher";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-4a7noh05dA0alPnOtkDTFHynfwtf0MR74NNptgLGdKI=";
+    sha256 = "sha256-8G34C3Vd8Jc3i/dYBdcEsx5cvJVyBQa8YcGOo4nvvzk=";
   };
 
-  vendorHash = "sha256-wUWEGRyF6gyitTBfEcEsylczI/uTMfgI4gx/N91n08w=";
+  vendorHash = "sha256-ksCqKLylW8v/errJHNinUJYEYF/oemylibdf995GCtk=";
 
   # Disable tests since it requires network access and relies on the
   # presence of release.hashicorp.com

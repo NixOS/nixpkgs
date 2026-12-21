@@ -9,12 +9,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "igsc";
-  version = "1.3.1";
+  version = "1.4.2";
   src = fetchFromGitHub {
     owner = "intel";
     repo = "igsc";
     tag = "V${finalAttrs.version}";
-    hash = "sha256-NSNLiUMJBGtnfWUDIPIukyjgcI1YX9cfDDWphW8uSWs=";
+    hash = "sha256-epi65TcZ+1P3bDR9Rs7zh2nPG5rxclG13wl1Z0oUKOQ=";
   };
 
   buildInputs = [

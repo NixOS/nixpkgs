@@ -3,7 +3,7 @@
   fetchFromCodeberg,
   fetchNpmDeps,
   buildGoModule,
-  nodejs_22,
+  nodejs,
   npmHooks,
   python3,
   templ,
@@ -13,17 +13,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "readeck";
-  version = "0.23.2";
+  version = "0.23.6";
 
   src = fetchFromCodeberg {
     owner = "readeck";
     repo = "readeck";
     tag = finalAttrs.version;
-    hash = "sha256-veoQz28B4HAxwtY2pDVO9EymUCYJs73BhD8r4x4MtBk=";
+    hash = "sha256-M+Jv2W8QWsNg0tVzRG8Mql0y+Lr+zl9x7V2IbL8ZfdI=";
   };
 
   nativeBuildInputs = [
-    nodejs_22
+    nodejs
     npmHooks.npmConfigHook
     (python3.withPackages (ps: with ps; [ babel ]))
     templ
@@ -69,10 +69,10 @@ buildGoModule (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/web";
-    hash = "sha256-PURkorsNLDMe64g6tzKCcbuX490QXBgatZCnjBTk3+U=";
+    hash = "sha256-adMpMQRDWCwSplPzghuI5NclRW9BZUSmbgsBDeIGRA0=";
   };
 
-  vendorHash = "sha256-s72IaPhsTz3XawNiVYO1LMs88CO/qPOxyUAG0FA/2J0=";
+  vendorHash = "sha256-82Benb/uN6kXRBPHN51UBTCjr02aYyTXw/CcKSQ2bj0=";
 
   passthru = {
     tests = { inherit (nixosTests) readeck; };

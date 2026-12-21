@@ -79,6 +79,7 @@ def nix_build_to_fail(code):
         ],
         stderr=subprocess.PIPE,
         text=True,
+        errors="replace",
     )
 
     stderr = ""
@@ -104,7 +105,7 @@ def get_artifact_hashes(flutter_compact_version):
     stderr = nix_build_to_fail(code)
 
     pattern = re.compile(
-        r"/nix/store/.*-flutter-artifacts-(.+?)-(.+?).drv':\n\s+specified: .*\n\s+got:\s+(.+?)\n"
+        r"/nix/store/.*-flutter-artifacts-(.+?)-(.+?).drv':\n(?:\s*likely URL: .*\n)?\s+specified:.*\n\s+got:\s+(.+?)\n"
     )
     matches = pattern.findall(stderr)
     result_dict = {}

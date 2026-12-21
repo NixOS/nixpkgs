@@ -7,20 +7,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "ecspresso";
-  version = "2.8.6";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "kayac";
     repo = "ecspresso";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dwoJhQ1o2rpuMo7txIXsIAeAOxUHvni0aG56lP1FpnQ=";
+    hash = "sha256-9AybIeoM07/UrdQn99jKWFlIziqTocHkpSLiJMJaZ4k=";
   };
 
   subPackages = [
     "cmd/ecspresso"
   ];
 
-  vendorHash = "sha256-r2iLST2m1zE7keLHSYzdonM1ofCZnT/BhNWCG8/Zf/k=";
+  vendorHash = "sha256-7QGOEB06nvPCwXjeh0LJQPV0HYDlGJALrhzeSqCqWUw=";
 
   ldflags = [
     "-s"

@@ -11,14 +11,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "pyxel";
-  version = "2.9.9";
+  version = "3.0.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kitao";
     repo = "pyxel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rz29OHlrAP+OPxMlYwyGdVMLDt7bFtVTcTh8PA3V6WI=";
+    hash = "sha256-jwWY6jrbRHj0gb8Ydbjedewyv0d5OV3+ufmUIGxj8bA=";
   };
 
   cargoRoot = "crates";
@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       version
       cargoRoot
       ;
-    hash = "sha256-IBjnYZ9H0KImX1Lf21F0j0dB++fXo4vt+wzQ4EDUI+g=";
+    hash = "sha256-19V3k686VzYV4UAFzVzbuJWpGDjNFNR1XntrV/6k0eI=";
   };
 
   buildAndTestSubdir = "python";

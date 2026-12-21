@@ -14,7 +14,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "odiff";
-  version = "4.5.0";
+  version = "4.5.1";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "dmtrKovalenko";
     repo = "odiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kUkt1N21ZuaXBuMFSrQbHgX2ItvSt8CIM3sT4d4bv5c=";
+    hash = "sha256-mULV0wcGhNhZCfg+wdQR5zjEMJrdB2DF4+9fbJ259T0=";
   };
 
   zigDeps = zig.fetchDeps {

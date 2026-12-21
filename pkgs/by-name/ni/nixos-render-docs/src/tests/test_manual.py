@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from nixos_render_docs.manual import HTMLConverter, HTMLParameters
+from nixos_render_docs.redirects import Redirects
 
 
 def _parse_xhtml(text: str) -> None:
@@ -97,7 +98,7 @@ def test_nav_metadata_opens_selected_entries(tmp_path: Path) -> None:
         {
             "items": [
                 {"label": "Guides", "id": "guides", "children": [
-                    {"label": "Intro", "file": "intro.md"},
+                    {"id": "intro", "label": "Intro", "file": "intro.md"},
                 ]},
             ],
             "open": ["guides", "manual-chap"],
@@ -108,25 +109,6 @@ def test_nav_metadata_opens_selected_entries(tmp_path: Path) -> None:
     # the group opens by its own id. its link points at the child.
     assert '<details open><summary><a href="#intro">Guides</a>' in html
     assert '<details open><summary><a href="#manual-chap"' in html
-
-
-def test_config_group_without_id_is_not_openable(tmp_path: Path) -> None:
-    # the config lists 'intro' in 'open'.
-    # the group has no id, so its key is empty. the group stays closed.
-    html = _render_with_config(
-        tmp_path,
-        {
-            "items": [
-                {"label": "Guides", "children": [
-                    {"file": "intro.md"},
-                ]},
-            ],
-            "open": ["intro"],
-        },
-        {"intro.md": "# Introduction {#intro}\n\nBody.\n"},
-    )
-    assert '<details><summary><a href="#intro">Guides</a>' in html
-    assert "<details open>" not in html
 
 
 def test_sidebar_depth_caps_the_tree(tmp_path: Path) -> None:
@@ -247,7 +229,7 @@ def _render_with_config(
 def test_config_content_renders_before_manual(tmp_path: Path) -> None:
     html = _render_with_config(
         tmp_path,
-        {"items": [{"label": "Intro", "file": "intro.md"}]},
+        {"items": [{"id": "intro", "label": "Intro", "file": "intro.md"}]},
         {"intro.md": "# Introduction {#intro}\n\nConfig intro body.\n"},
     )
     assert "Config intro body." in html
@@ -255,36 +237,56 @@ def test_config_content_renders_before_manual(tmp_path: Path) -> None:
     assert html.index("Config intro body.") < html.index("Manual body.")
 
 
-def test_config_grouping_node_is_sidebar_only(tmp_path: Path) -> None:
+def test_config_group_without_index_prints_label_heading(tmp_path: Path) -> None:
     html = _render_with_config(
         tmp_path,
         {
             "items": [
                 {
-                    "label": "Guides", "children": [
-                        {"label": "Install", "file": "install.md"},
+                    "id": "guides", "label": "Guides", "children": [
+                        {"id": "install", "label": "Install", "file": "install.md"},
                     ]
                 }
             ]
         },
         {"install.md": "# Install {#install}\n\nInstall body.\n"},
     )
-    # the group adds no heading and no anchor to the body.
-    assert "Guides</h2>" not in html
+    assert '<h2 class="title">Guides</h2>' in html
     assert 'id="guides"' not in html
-    # the child renders as a page.
     assert '<h2 id="install" class="title" >Install' in html
-    assert "Install body." in html
-    # the sidebar nests the child under the group.
+    assert html.index('Guides</h2>') < html.index('Install body.')
     assert '<details><summary><a href="#install">Guides</a></summary>' in html
     assert '<a href="#install">Install</a>' in html
+    assert html.count('>Guides</a>') == 1
+
+
+def test_config_group_with_index_prints_no_label_heading(tmp_path: Path) -> None:
+    html = _render_with_config(
+        tmp_path,
+        {
+            "items": [
+                {
+                    "id": "guides", "label": "Guides", "children": [
+                        {"id": "index", "file": "guides.md"},
+                        {"id": "install", "file": "install.md"},
+                    ]
+                }
+            ]
+        },
+        {
+            "guides.md": "# Guides {#ch-guides}\n",
+            "install.md": "# Install {#install}\n\nInstall body.\n",
+        },
+    )
+    assert len(re.findall(r'>Guides\s*</h2>', html)) == 1
+    assert '<h2 id="ch-guides" class="title" >Guides' in html
 
 
 def test_config_leaf_derives_id_and_label_from_file(tmp_path: Path) -> None:
     # the sidebar link reuses the heading id. the label reuses the heading title.
     html = _render_with_config(
         tmp_path,
-        {"items": [{"file": "intro.md"}]},
+        {"items": [{"id": "intro", "file": "intro.md"}]},
         {"intro.md": "# Introduction {#intro}\n\nBody.\n"},
     )
     assert '<h2 id="intro" class="title" >Introduction' in html
@@ -296,7 +298,7 @@ def test_config_leaf_label_differs_from_file_title(tmp_path: Path) -> None:
         tmp_path,
         {
             "items": [
-                {"label": "Sidebar Label", "file": "leaf1.md"}
+                {"id": "leaf1", "label": "Sidebar Label", "file": "leaf1.md"}
             ]
         },
         {"leaf1.md": "# File Title {#leaf1}\n\nBody.\n"},
@@ -310,9 +312,9 @@ def test_config_tree_nests_arbitrarily_deep(tmp_path: Path) -> None:
         tmp_path,
         {
             "items": [
-                {"label": "A", "children": [
-                    {"label": "B", "children": [
-                        {"label": "C", "file": "c.md"},
+                {"id": "a", "label": "A", "children": [
+                    {"id": "b", "label": "B", "children": [
+                        {"id": "c", "label": "C", "file": "c.md"},
                     ]},
                 ]}
             ]
@@ -334,7 +336,7 @@ def test_config_id_is_cross_referenceable(tmp_path: Path) -> None:
     html = _render_with_config(
         tmp_path,
         {
-            "items": [{"label": "Intro", "file": "intro.md"}]
+            "items": [{"id": "intro", "label": "Intro", "file": "intro.md"}]
         },
         {"intro.md": "# Introduction {#intro}\n\nBody.\n"},
         manual_chapter="# Manual chapter {#manual-chap}\n\nSee [](#intro).\n",
@@ -343,17 +345,57 @@ def test_config_id_is_cross_referenceable(tmp_path: Path) -> None:
     assert ">Introduction</a>" in html
 
 
-def test_config_duplicate_id_fails(tmp_path: Path) -> None:
+def test_duplicate_heading_id_fails(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError) as excinfo:
         _render_with_config(
             tmp_path,
             {
-                "items": [{"label": "Dup", "file": "dup.md"}]
+                "items": [{"id": "dup", "label": "Dup", "file": "dup.md"}]
             },
             {"dup.md": "# Dup file {#dup}\n\nBody.\n"},
             manual_chapter="# Manual {#dup}\n\nBody.\n",
         )
     assert "duplicate id" in str(excinfo.value.__cause__)
+
+
+def test_collected_locations(tmp_path: Path) -> None:
+    (tmp_path / "index.md").write_text("\n".join([
+        "# Manual {#manual}",
+        "## Subtitle",
+        "",
+        "```{=include=} chapters html:into-file=//foo.html",
+        "foo.md",
+        "```",
+    ]))
+
+    (tmp_path / "foo.md").write_text("\n".join([
+        "# Foo {#foo}",
+        "## Bar {#bar}",
+        # Identifiers the redirects check ignores, such as options, are left out
+        "## Option {#opt-baz}",
+    ]))
+
+    redirects = Redirects(
+        {
+            "manual": ["index.html#manual"],
+            "foo": ["foo.html#foo"],
+            # A stale entry, as right after moving a section to another page, must not stop the output
+            "bar": ["index.html#bar"],
+        },
+        "",
+    )
+
+    md = HTMLConverter("1.0.0", HTMLParameters("", [], [], 2, Path("")), {}, redirects)
+    out = tmp_path / "out"
+    out.mkdir()
+    md.collect(tmp_path / "index.md", out / "index.html")
+
+    assert list(out.iterdir()) == []
+    assert md.locations == {
+        "manual": "index.html#manual",
+        "foo": "foo.html#foo",
+        "bar": "foo.html#bar",
+    }
 
 
 def test_config_malformed_node_fails(tmp_path: Path) -> None:
@@ -368,7 +410,7 @@ def test_config_malformed_node_fails(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError) as excinfo:
         _render_with_config(
             tmp_path,
-            {"items": [{"file": 123}]},
+            {"items": [{"id": "x", "file": 123}]},
             {},
         )
     assert "'file' must be a string" in str(excinfo.value.__cause__)
@@ -376,7 +418,7 @@ def test_config_malformed_node_fails(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError) as excinfo:
         _render_with_config(
             tmp_path,
-            {"items": [{"children": [{"file": "x.md"}]}]},
+            {"items": [{"id": "g", "children": [{"id": "x", "file": "x.md"}]}]},
             {"x.md": "# X {#x}\n\nB.\n"},
         )
     assert "a group requires a non-empty 'label'" in str(excinfo.value.__cause__)
@@ -410,9 +452,10 @@ def test_config_id_prefix(tmp_path: Path) -> None:
         {
             "items": [
                 {
+                    "id": "library",
                     "label": "Library",
                     "id-prefix": "auto-generated",
-                    "children": [{"file": "functions/library/asserts.md"}],
+                    "children": [{"id": "asserts", "file": "functions/library/asserts.md"}],
                 }
             ]
         },
@@ -428,9 +471,10 @@ def test_config_id_prefix_keeps_explicit_ids(tmp_path: Path) -> None:
         {
             "items": [
                 {
+                    "id": "library",
                     "label": "Library",
                     "id-prefix": "auto-generated",
-                    "children": [{"file": "asserts.md"}],
+                    "children": [{"id": "asserts", "file": "asserts.md"}],
                 }
             ]
         },
@@ -448,11 +492,12 @@ def test_config_id_prefix_is_unique(tmp_path: Path) -> None:
         {
             "items": [
                 {
+                    "id": "library",
                     "label": "Library",
                     "id-prefix": "auto-generated",
                     "children": [
-                        {"file": "asserts.md"},
-                        {"file": "attrsets.md"},
+                        {"id": "asserts", "file": "asserts.md"},
+                        {"id": "attrsets", "file": "attrsets.md"},
                     ],
                 }
             ]
@@ -471,10 +516,12 @@ def test_config_id_prefix_inherit(tmp_path: Path) -> None:
         {
             "items": [
                 {
+                    "id": "outer",
                     "label": "Outer",
                     "id-prefix": "outer",
                     "children": [
-                        {"label": "Inner", "children": [{"file": "asserts.md"}]},
+                        {"id": "inner", "label": "Inner",
+                         "children": [{"id": "asserts", "file": "asserts.md"}]},
                     ],
                 }
             ]
@@ -491,13 +538,15 @@ def test_config_id_prefix_nested_override(tmp_path: Path) -> None:
         {
             "items": [
                 {
+                    "id": "outer",
                     "label": "Outer",
                     "id-prefix": "outer",
                     "children": [
                         {
+                            "id": "inner",
                             "label": "Inner",
                             "id-prefix": "inner",
-                            "children": [{"file": "asserts.md"}],
+                            "children": [{"id": "asserts", "file": "asserts.md"}],
                         },
                     ],
                 }
@@ -514,7 +563,138 @@ def test_config_id_prefix_fails(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError) as excinfo:
         _render_with_config(
             tmp_path,
-            {"items": [{"label": "Library", "children": [{"file": "asserts.md"}]}]},
+            {"items": [{"id": "library", "label": "Library",
+                        "children": [{"id": "asserts", "file": "asserts.md"}]}]},
             {"asserts.md": _NIXDOC_SNIPPET1},
         )
     assert "heading does not have an id" in str(excinfo.value.__cause__)
+
+
+def test_config_id_must_be_url_safe(tmp_path: Path) -> None:
+    for bad in (
+        {"file": "intro.md"}, # missing id
+        {"id": "Intro", "file": "intro.md"}, # No uppercase
+        {"id": "a/b", "file": "intro.md"}, # no "/" (or other special characters)
+        {"id": "", "file": "intro.md"}, # no empty strings
+        {"id": "0a", "file": "intro.md"}, # no leading number
+        {"id": "foo-bar-", "file": "intro.md"}, # no trailing -
+    ):
+        with pytest.raises(RuntimeError) as excinfo:
+            _render_with_config(
+                tmp_path,
+                {"items": [bad]},
+                {"intro.md": "# Introduction {#intro}\n\nBody.\n"},
+            )
+        assert "'id' must be lowercase letters and digits optionally separated by dashes" in str(excinfo.value.__cause__)
+
+
+_NIXDOC_EXPORT = {
+    "schemaVersion": 1,
+    "groups": [
+        {"id": "asserts", "description": "assertion functions"},
+        {"id": "attrsets", "description": "attribute set functions"},
+    ],
+    "entries": [
+        {
+            "id": "lib.asserts.assertMsg",
+            "attrPath": "lib.asserts.assertMsg",
+            "description": "Throw if pred is false.\n\n# Inputs\n\n`pred`\n",
+            "groups": ["asserts"],
+            "source": {"file": "lib/asserts.nix", "line": 21},
+        },
+        {
+            "id": "lib.attrsets.mapAttrs-prime",
+            "attrPath": "lib.attrsets.mapAttrs'",
+            "description": "Maps over attrs.",
+            "groups": ["attrsets"],
+            "source": {"file": "lib/attrsets.nix", "line": 42},
+        },
+    ],
+}
+
+
+def _render_with_collection(tmp_path: Path, export: object, **kwargs: object) -> str:
+    return _render_with_config(
+        tmp_path,
+        {"items": [{"collection": "lib-functions.json", "type": "nixdoc"}]},
+        {"lib-functions.json": json.dumps(export)},
+        **kwargs,  # type: ignore[arg-type]
+    )
+
+
+def test_config_collection_renders_one_page_per_group(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    # groups become pages, so their headings sit at the level of a config leaf
+    assert '<h2 id="sec-functions-library-asserts" class="title"' in html
+    assert '<h2 id="sec-functions-library-attrsets" class="title"' in html
+    assert "assertion functions" in html
+    # entries nest below their group
+    assert '<h3 id="function-library-lib.asserts.assertMsg" class="title"' in html
+    assert '<h3 id="function-library-lib.attrsets.mapAttrs-prime" class="title"' in html
+    assert "lib.attrsets.mapAttrs&#x27;" in html
+
+
+def test_config_collection_keeps_group_order(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    ids = [id for id in _heading_ids(html) if id.startswith("sec-functions-library-")]
+    assert ids == ["sec-functions-library-asserts", "sec-functions-library-attrsets"]
+
+
+def test_config_collection_pages_are_sidebar_siblings(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    assert 'href="#sec-functions-library-asserts"' in html
+    assert 'href="#sec-functions-library-attrsets"' in html
+
+
+def test_config_collection_prefixes_generated_ids_per_group(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    # '# Inputs' in the doc comment has no authored anchor, so it gets one
+    generated = [id for id in _heading_ids(html) if id.startswith("auto-generated-")]
+    assert generated and all(id.startswith("auto-generated-asserts-") for id in generated)
+
+
+def test_config_collection_links_source_to_revision(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    assert 'href="https://github.com/NixOS/nixpkgs/blob/1.0.0/lib/asserts.nix#L21"' in html
+
+
+def test_config_collection_renders_before_manual(tmp_path: Path) -> None:
+    html = _render_with_collection(tmp_path, _NIXDOC_EXPORT)
+    assert html.index("assertion functions") < html.index("Manual body.")
+
+
+def test_config_collection_rejects_unknown_type(tmp_path: Path) -> None:
+    with pytest.raises(RuntimeError) as excinfo:
+        _render_with_config(
+            tmp_path,
+            {"items": [{"collection": "lib-functions.json", "type": "options"}]},
+            {"lib-functions.json": json.dumps(_NIXDOC_EXPORT)},
+        )
+    assert "'type' must be one of ['nixdoc']" in str(excinfo.value.__cause__)
+
+
+def test_config_collection_rejects_label_and_id_prefix(tmp_path: Path) -> None:
+    for extra in ({"label": "Library"}, {"id-prefix": "auto-generated"}):
+        with pytest.raises(RuntimeError) as excinfo:
+            _render_with_config(
+                tmp_path,
+                {"items": [{"collection": "lib-functions.json", "type": "nixdoc"} | extra]},
+                {"lib-functions.json": json.dumps(_NIXDOC_EXPORT)},
+            )
+        assert "neither 'label' nor 'id-prefix'" in str(excinfo.value.__cause__)
+
+
+def test_config_collection_excludes_file_and_children(tmp_path: Path) -> None:
+    with pytest.raises(RuntimeError) as excinfo:
+        _render_with_config(
+            tmp_path,
+            {"items": [{"collection": "lib-functions.json", "type": "nixdoc", "file": "x.md"}]},
+            {"x.md": "# X {#x}\n\nB.\n"},
+        )
+    assert "exactly one of 'file', 'children' or 'collection'" in str(excinfo.value.__cause__)
+
+
+def test_config_collection_rejects_unsupported_export(tmp_path: Path) -> None:
+    with pytest.raises(RuntimeError) as excinfo:
+        _render_with_collection(tmp_path, _NIXDOC_EXPORT | {"schemaVersion": 2})
+    assert "nixdoc collection" in str(excinfo.value.__cause__)

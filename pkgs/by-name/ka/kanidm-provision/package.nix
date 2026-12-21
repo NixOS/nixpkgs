@@ -9,14 +9,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kanidm-provision";
-  version = "1.3.0";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "oddlama";
     repo = "kanidm-provision";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m3bF4wFPVRc2E+E/pZc3js9T4rYbTejo/FFpysytWKw=";
+    hash = "sha256-sFbgvsYkffwSegG/O4bK/bF8CMRif72/yMHWmP8GT4k=";
   };
+
+  postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail 1.3.0 ${finalAttrs.version}
+  '';
 
   cargoHash = "sha256-dPTrIc/hTbMlFDXYMk/dTjqaNECazldfW43egDOwyLM=";
 

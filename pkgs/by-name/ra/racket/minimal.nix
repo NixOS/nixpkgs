@@ -4,7 +4,7 @@
   fetchurl,
 
   libiconvReal,
-  libz,
+  zlib,
   lz4,
   ncurses,
   openssl,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libiconvReal
-    libz
+    zlib
     lz4
     ncurses
     openssl

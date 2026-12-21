@@ -9,14 +9,14 @@
 }:
 
 buildGoModule (finalAttrs: {
-  version = "3.7.7";
+  version = "3.7.11";
   pname = "grafana-loki";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "loki";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-D9uN3lVJvV7c0G4gT4lA+JEedA21YHZDLnMUSKNiEFE=";
+    hash = "sha256-YLWds0cLvsjnz45+dCV5Jo/zIdM4AjDSsrU6drRl0EE=";
   };
 
   vendorHash = null;

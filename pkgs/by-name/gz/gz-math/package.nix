@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gz-math";
-  version = "9.1.0";
+  version = "9.3.0";
 
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-math";
     tag = "gz-math${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
-    hash = "sha256-Kc9g5D52+NVygYLpMf+4GFPPn2sTEfXBOC14iw39NlA=";
+    hash = "sha256-K5K/KISfKLZrEXqD4sdjJJ+6itgrVH5llonatTq9prw=";
   };
 
   strictDeps = true;
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.python
   ];
 
-  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
     # Non-deterministic random tests fail on aarch64-darwin
     "GaussMarkovProcess_TEST.rb"
     "Rand_TEST.rb"
@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     # bulk updater selects wrong tag
     skipBulkUpdates = true;
     updateScript = nix-update-script {
-      extraArgs = [ "--version-regex=gz-math(.*)" ];
+      extraArgs = [ "--version-regex=^gz-math\\d+_(\\d+\\.\\d+\\.\\d+)$" ];
     };
   };
 

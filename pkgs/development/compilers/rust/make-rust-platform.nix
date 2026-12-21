@@ -6,6 +6,7 @@
   config,
   stdenv,
   runCommand,
+  symlinkJoin,
   generateSplicesForMkScope,
   makeScopeWithSplicing',
 }@prev:
@@ -55,6 +56,14 @@
       # e.g. when building wasm with wasm-pack
       rustVendorSrc = callPackage ./rust-vendor-src.nix {
         inherit runCommand rustc;
+      };
+
+      # Useful when rebuilding std
+      # e.g. when building wasm with wasm-pack
+      # Only contains crates needed to rebuild std, much smaller than rustVendorSrc
+      rustLibVendorSrc = callPackage ./rust-lib-vendor-src.nix {
+        inherit symlinkJoin;
+        inherit (self) rustLibSrc;
       };
 
       # Hooks

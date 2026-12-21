@@ -5,6 +5,7 @@
   nix-update-script,
   versionCheckHook,
   pkg-config,
+  libgit2,
   openssl,
   zlib,
   gitMinimal,
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    libgit2
     openssl
     zlib
   ];

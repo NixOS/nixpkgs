@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "meilisearch";
-  version = "0.43.0";
+  version = "0.43.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meilisearch";
     repo = "meilisearch-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MacgsQTBajb7bjzxnhc4naxncW/3XAI0EWniLf9KeJI=";
+    hash = "sha256-f7Y2TyqpuTWhlM2UGygQkbZudWgGW2dXeF4IDRPGYxs=";
   };
 
   build-system = [ setuptools ];

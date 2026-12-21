@@ -18,16 +18,16 @@
 let
   cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
 in
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "mautrix-signal";
-  version = "26.08";
-  tag = "v0.2608.0";
+  version = "26.11";
+  tag = "v0.2611.0";
 
   src = fetchFromGitHub {
     owner = "mautrix";
     repo = "signal";
-    inherit tag;
-    hash = "sha256-B06szaP9QbdVy6rmnGAVkavzgzFrJXeWCN1iIvUzbzc=";
+    inherit (finalAttrs) tag;
+    hash = "sha256-/Jr2cRjccNPmIXQQdI2Mt1izeSxTLkSTldSW/5W/9yo=";
   };
 
   buildInputs =
@@ -46,11 +46,11 @@ buildGoModule rec {
     CGO_LDFLAGS = toString [ cppStdLib ];
   };
 
-  vendorHash = "sha256-KoFLr5As31/YyusfA3bxTnI1V73F6KGWLSZPg0LZa78=";
+  vendorHash = "sha256-16OVFkboYzZM3RORAuskvCBRAA3lx1MFXNIddSqsuVY=";
 
   ldflags = [
     "-X"
-    "main.Tag=${tag}"
+    "main.Tag=${finalAttrs.tag}"
   ];
 
   doCheck = true;
@@ -78,7 +78,8 @@ buildGoModule rec {
       pentane
       ma27
       SchweGELBin
+      logn
     ];
     mainProgram = "mautrix-signal";
   };
-}
+})

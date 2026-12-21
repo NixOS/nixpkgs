@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     runCommand "${finalAttrs.pname}-src-${version}"
       {
         inherit (monorepoSrc) passthru;
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         mkdir -p "$out"
@@ -40,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
         cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
         cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
         cp -r ${monorepoSrc}/third-party "$out"
+
+        mkdir -p "$out/libc"
+        cp -r ${monorepoSrc}/libc/shared "$out/libc"
 
         cp -r ${monorepoSrc}/${finalAttrs.pname} "$out"
         cp -r ${monorepoSrc}/flang "$out"
@@ -60,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
     libllvm
   ];
 
+  strictDeps = true;
+
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     MACOSX_DEPLOYMENT_TARGET = effectiveDarwinVersion;
     NIX_CFLAGS_COMPILE = "-mmacosx-version-min=${effectiveDarwinVersion}";
@@ -77,8 +84,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" effectiveDarwinVersion)
   ];
 
+  __structuredAttrs = true;
+
   meta = llvm_meta // {
     homepage = "https://flang.llvm.org";
     description = "LLVM Fortran Runtime";
+    # flang-rt/ only exists in the monorepo since LLVM 21
+    broken = lib.versionOlder version "21";
   };
 })

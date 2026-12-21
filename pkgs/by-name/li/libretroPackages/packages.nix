@@ -48,6 +48,8 @@ lib.makeScope newScope (self: {
 
   bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
 
+  cap32 = self.callPackage ./cores/cap32.nix { };
+
   citra = self.callPackage ./cores/citra.nix { };
 
   desmume = self.callPackage ./cores/desmume.nix { };
@@ -74,6 +76,8 @@ lib.makeScope newScope (self: {
 
   fmsx = self.callPackage ./cores/fmsx.nix { };
 
+  freechaf = self.callPackage ./cores/freechaf.nix { };
+
   freeintv = self.callPackage ./cores/freeintv.nix { };
 
   fuse = self.callPackage ./cores/fuse.nix { };
@@ -82,6 +86,10 @@ lib.makeScope newScope (self: {
 
   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
 
+  gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
+
+  gearsystem = self.callPackage ./cores/gearsystem.nix { };
+
   gpsp = self.callPackage ./cores/gpsp.nix { };
 
   gw = self.callPackage ./cores/gw.nix { };
@@ -89,6 +97,12 @@ lib.makeScope newScope (self: {
   handy = self.callPackage ./cores/handy.nix { };
 
   hatari = self.callPackage ./cores/hatari.nix { };
+
+  irogb = self.callPackage ./cores/irogb.nix { };
+
+  jaxe = self.callPackage ./cores/jaxe.nix { };
+
+  jollycv = self.callPackage ./cores/jollycv.nix { };
 
   mame = self.callPackage ./cores/mame.nix { };
 
@@ -136,6 +150,8 @@ lib.makeScope newScope (self: {
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
+  pd777 = self.callPackage ./cores/pd777.nix { };
+
   pcsx2 = self.callPackage ./cores/pcsx2.nix { };
 
   pcsx-rearmed = self.callPackage ./cores/pcsx-rearmed.nix { };
@@ -161,6 +177,8 @@ lib.makeScope newScope (self: {
 
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
 
+  sameduck = self.callPackage ./cores/sameduck.nix { };
+
   sameboy = self.callPackage ./cores/sameboy.nix { };
 
   scummvm = self.callPackage ./cores/scummvm.nix { };
@@ -184,6 +202,8 @@ lib.makeScope newScope (self: {
   swanstation = self.callPackage ./cores/swanstation.nix { };
 
   tgbdual = self.callPackage ./cores/tgbdual.nix { };
+
+  theodore = self.callPackage ./cores/theodore.nix { };
 
   thepowdertoy = self.callPackage ./cores/thepowdertoy.nix { };
 
@@ -220,6 +240,8 @@ lib.makeScope newScope (self: {
   vice-xvic = self.callPackage ./cores/vice.nix { type = "xvic"; };
 
   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix { };
+
+  x1 = self.callPackage ./cores/x1.nix { };
 
   yabause = self.callPackage ./cores/yabause.nix { };
 })

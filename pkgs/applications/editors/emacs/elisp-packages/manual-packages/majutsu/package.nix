@@ -11,13 +11,13 @@
 }:
 melpaBuild {
   pname = "majutsu";
-  version = "0.6.0-unstable-2026-07-23";
+  version = "0.7.0-unstable-2026-11-17";
 
   src = fetchFromGitHub {
     owner = "0WD0";
     repo = "majutsu";
-    rev = "8eaf8cb4db2f0737d0a131ef8b61ce6393660369";
-    hash = "sha256-QqvzRfqWa4Ql7bpuShqHmXzXJCu1VU8ObnImiK7ZyvE=";
+    rev = "154ecea1812f71cf85ede346642297a22a5e1713";
+    hash = "sha256-xaDI/RQg2WhndOl7OSVNlR1YbbT1IR5XaLYV+ZgbHP4=";
   };
 
   packageRequires = [

@@ -11,7 +11,6 @@
 
   # dependencies
   boltons,
-  orjson,
   pyrsistent,
   zope-interface,
 
@@ -29,15 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "eliot";
-  version = "1.18.0";
+  version = "1.19.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "itamarst";
     repo = "eliot";
     tag = finalAttrs.version;
-    hash = "sha256-YUvHdnpWtsy2NlrVLaaewcUPKGLfdfX/zvowV0jcXuw=";
+    hash = "sha256-VIewls3Fb9goLD5u1erKmuFVE8FfeI2U9QNwi8jT3oc=";
   };
 
   build-system = [
@@ -48,7 +46,6 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     boltons
-    orjson
     pyrsistent
     zope-interface
   ];
@@ -72,7 +69,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Logging library that tells you why it happened";
     homepage = "https://eliot.readthedocs.io";
-    changelog = "https://github.com/itamarst/eliot/blob/${finalAttrs.version}/docs/source/news.rst";
+    changelog = "https://github.com/itamarst/eliot/blob/${finalAttrs.src.rev}/docs/source/news.rst";
     mainProgram = "eliot-prettyprint";
     license = lib.licenses.asl20;
   };

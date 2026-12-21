@@ -13,20 +13,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bcu";
-  version = "1.1.128";
+  version = "1.1.132";
 
   src = fetchFromGitHub {
     owner = "nxp-imx";
     repo = "bcu";
     tag = "bcu_${finalAttrs.version}";
-    hash = "sha256-8q9xJYEZfyC8ETNi3q8YQOtBGMmI4EQLp7LKxPaU65Q=";
+    hash = "sha256-p2bbh75VgFi2X2eCBlMbrcK9e9zMVloFCdHihXxyeI8=";
   };
 
   patches = [ ./darwin-install.patch ];
 
   postPatch = ''
     substituteInPlace create_version_h.sh \
-      --replace-fail "version=\`git describe --tags --long\`" "version=${finalAttrs.src.tag}"
+      --replace-fail "version=\`git describe --tags --long\`" "version=${finalAttrs.src.tag}" \
+      --replace-fail "echo creating" "#!/bin/sh"$'\n'"echo creating"
   '';
 
   enableParallelBuilding = true;

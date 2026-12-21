@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
   patches = [
     ./disable-flowbench.patch
     ./don-t-use-static-boost-libs.patch
+    ./fix-missing-cstdint.patch
     # <https://github.com/apple/foundationdb/pull/12373>
     ./fix-toml11-4.0.patch
     # GetMsgpack: add 4+ versions of upstream
@@ -136,14 +137,6 @@ stdenv.mkDerivation rec {
     # LTO brings up overall build time, but results in much smaller
     # binaries for all users and the cache.
     "-DUSE_LTO=ON"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    # Gold helps alleviate the link time, especially when LTO is enabled. But
-    # even then, it still takes a majority of the time. Gold is a binutils/ELF
-    # linker: on Darwin FDB would pass "-fuse-ld=gold -Wl,--disable-new-dtags",
-    # neither of which the system linker (ld64) understands, so leave USE_LD at
-    # its default (the system linker) there.
-    "-DUSE_LD=GOLD"
   ]
   ++ [
     # FIXME: why can't openssl be found automatically?

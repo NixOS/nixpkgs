@@ -20,10 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "cider-2";
   version = "4.0.17";
 
-  src = fetchurl {
-    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
-    hash = "sha256-CanpS0yydWOkGKp/8SIVSJ7EavFUs9xBxUgmL9AUXJU=";
-  };
+  src = fetchurl (
+    if stdenv.hostPlatform.isAarch64 then
+      {
+        url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-arm64.deb";
+        hash = "sha256-HA68YE3z08yFg+1OETondI44ysT/PKjRmntObS+nTe4=";
+      }
+    else
+      {
+        url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
+        hash = "sha256-CanpS0yydWOkGKp/8SIVSJ7EavFUs9xBxUgmL9AUXJU=";
+      }
+  );
 
   nativeBuildInputs = [
     dpkg
@@ -63,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     # The prefixes that follow --add-flags are typically injected via wrapGAppsHook3.
     # We append them manually instead to avoid a double-wrapping.
     makeWrapper $out/lib/cider/Cider $out/bin/cider-2 \
-      --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
       --add-flags "--no-sandbox --disable-gpu-sandbox" \
       --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
@@ -77,7 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
     mv $out/share/applications/cider.desktop $out/share/applications/cider-2.desktop
     substituteInPlace $out/share/applications/cider-2.desktop \
       --replace-fail Exec=cider Exec=cider-2 \
-      --replace-fail Icon=cider Icon=cider-2
+      --replace-fail Icon=cider Icon=cider-2 \
+      --replace-fail StartupWMClass=Cider StartupWMClass=cider
 
     install -Dm444 $out/share/pixmaps/cider.png \
       $out/share/icons/hicolor/256x256/apps/cider-2.png
@@ -99,6 +108,9 @@ stdenv.mkDerivation (finalAttrs: {
       antoineco
       l0r3v
     ];
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
   };
 })

@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubecolor";
-  version = "0.7.1";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "kubecolor";
     repo = "kubecolor";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-C/AKB4hUt56mWi1m4oH5PilHB8+NTzFccYDt+bg2ub0=";
+    sha256 = "sha256-EtueXrmlSQJPV2IpvO8vZ7/TqF1FsF7MAcEL6LUhHUQ=";
   };
 
-  vendorHash = "sha256-XJoKoLKGR3iGgTT9PUpxhC8clzcafqshyvuCfYCv954=";
+  vendorHash = "sha256-AE2HYSk8o/HztgjPdRvgS4dWnH9GL5U+u/3AomzST/U=";
 
   ldflags = [
     "-s"

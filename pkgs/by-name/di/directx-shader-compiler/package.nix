@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "directx-shader-compiler";
-  version = "1.10.2605.37";
+  version = "1.10.2611";
 
   # Put headers in dev, there are lot of them which aren't necessary for
   # using the compiler binary.
@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "microsoft";
     repo = "DirectXShaderCompiler";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-RWWL1vbOAY7sps73AdbwWIT/mRWeykr8c2WfNg8ut1s=";
+    hash = "sha256-ueMYIyWcvCkXqTZojXQ0kZGA67qIgtm3bQnau3Mriks=";
     fetchSubmodules = true;
   };
 

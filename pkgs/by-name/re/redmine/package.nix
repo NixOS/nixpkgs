@@ -13,10 +13,12 @@
   cargo,
   rustPlatform,
   buildRubyGem,
+  pkg-config,
+  oniguruma,
 }:
 
 let
-  version = "7.0.1";
+  version = "7.0.4";
   rubyEnv = bundlerEnv {
     name = "redmine-env-${version}";
 
@@ -48,9 +50,11 @@ let
         nativeBuildInputs = [
           cargo
           rustc
+          pkg-config
           rustPlatform.cargoSetupHook
           rustPlatform.bindgenHook
         ];
+        buildInputs = [ oniguruma ];
         disallowedReferences = [
           rustc.unwrapped
         ];
@@ -73,7 +77,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://www.redmine.org/releases/redmine-${finalAttrs.version}.tar.gz";
-    hash = "sha256-aFOLQxD6UKx5pSEEXLVf47z/7VwVYtaETPkOZudhkgk=";
+    hash = "sha256-Db5ezugPaN8nGeTEb4zJVgAMFY72CeVs3kCO3e7lM6U=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -107,7 +111,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     changelog = "https://www.redmine.org/projects/redmine/wiki/changelog";
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
-      aanderse
       felixsinger
       megheaiulian
     ];

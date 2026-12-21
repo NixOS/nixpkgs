@@ -11,18 +11,18 @@
 
 let
   pname = "powerdns-admin";
-  version = "2026.08.1";
+  version = "2026.11.3";
   src = fetchFromGitHub {
     owner = "PowerDNS-Admin";
     repo = "PowerDNS-Admin";
     tag = "v${version}";
-    hash = "sha256-henbXspZfO8n0V0v63/7nOO5s01f5c7QMtcseeBFKVY=";
+    hash = "sha256-y/330O0AwHdbBK1bZQ3LbarLPgy932Bn0Qm0oL5tZBw=";
   };
 
   inherit (yarn-berry_4-fetcher) fetchYarnBerryDeps yarnBerryConfigHook;
 
-  yarnLock = runCommand "yarn-v9.lock" { } ''
-    sed -e 's/^  version: 8$/  version: 9/' ${src}/yarn.lock > $out
+  yarnLock = runCommand "yarn-v10.lock" { } ''
+    sed -e 's/^  version: 8$/  version: 10/' ${src}/yarn.lock > $out
   '';
 
   python = python3;
@@ -76,7 +76,7 @@ let
 
     offlineCache = fetchYarnBerryDeps {
       inherit yarnLock;
-      hash = "sha256-VVew6/rjc0Uz6xM2komL9Sceym3vFrGnAqrdLtGxQVI=";
+      hash = "sha256-jdYmtAbEhZwaNGmUVTyvz4ejhTRJg95fsy+7r8dwWS8=";
     };
 
     postPatch = ''
@@ -97,6 +97,7 @@ let
         mv node_modules powerdnsadmin/static/node_modules
       fi
 
+      PDA_ALLOW_INSECURE_SECRETS=1 \
       SESSION_TYPE=filesystem \
       SQLALCHEMY_DATABASE_URI="sqlite:///:memory:" \
       FLASK_APP=./powerdnsadmin/__init__.py \
