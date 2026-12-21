@@ -106,6 +106,12 @@ stdenv.mkDerivation rec {
       includes = [ "sabnzbd/newsunpack.py" ];
       hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
     })
+    (fetchpatch {
+      name = "restrict-nzb-metadata.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/495297a8de8b760fdfb114321ebb4de698abd82d.patch";
+      excludes = [ "tests/test_nzbobject.py" ];
+      hash = "sha256-oQc9iYhP4B8OboXYUoqkFJrv+oW2s+VhfJ7A7Ja94FU=";
+    })
   ];
 
   nativeBuildInputs = [ makeWrapper ];
