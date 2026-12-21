@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   cmake,
   pkg-config,
   libffi,
@@ -37,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./wayland-scanner-find-program.patch
     # https://github.com/KhronosGroup/Vulkan-Tools/pull/1305
     ./wayland-xml-from-scanner.patch
+    # https://github.com/KhronosGroup/Vulkan-Tools/pull/1299
+    (fetchpatch2 {
+      url = "https://github.com/KhronosGroup/Vulkan-Tools/commit/c99ac905add9979254147c0e6a668aa307459729.patch?full_index=1";
+      hash = "sha256-azckbOtDXVtyNaGss49WKT1QaZUeIerVVjKMGTYdyzY=";
+    })
   ];
 
   nativeBuildInputs = [
