@@ -11,9 +11,9 @@ in
 {
   options = {
     programs.iotop = {
-      enable = lib.mkEnableOption "iotop + setcap wrapper";
+      enable = lib.mkEnableOption "iotop-c + setcap wrapper";
 
-      package = lib.mkPackageOption pkgs "iotop" { example = "iotop-c"; };
+      package = lib.mkPackageOption pkgs "iotop-c" { };
 
       enableDelayacct = lib.mkEnableOption ''
         the task_delayacct kernel task delay accounting in order to show all

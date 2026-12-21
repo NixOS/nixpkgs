@@ -1,28 +1,52 @@
 {
-  src,
-  version,
+  fetchFromGitHub,
   routerBasePath,
-
-  buildNpmPackage,
   nodejs,
+
+  stdenv,
+  fetchPnpmDeps,
+  pnpm,
+  pnpmConfigHook,
+  pnpmBuildHook,
 }:
-buildNpmPackage {
+stdenv.mkDerivation (finalAttrs: {
   pname = "audiobookshelf-client";
-  inherit src version nodejs;
+  version = "1.0.1";
 
-  sourceRoot = "${src.name}/client";
+  src = fetchFromGitHub {
+    owner = "audiobookshelf";
+    repo = "audiobookshelf-client-react";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
+  };
 
-  npmDepsHash = "sha256-JcONKjgoReajl4KqrnjzTj5WMYdu4s6dGka274Kq51o=";
+  nativeBuildInputs = [
+    nodejs
+    pnpmConfigHook
+    pnpmBuildHook
+    pnpm
+  ];
 
-  env.ROUTER_BASE_PATH = routerBasePath;
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs) pname version src;
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = "sha256-Wj4ExP3aisdaZo0JKeLhGFa4HknfFAxRaQsneTJjp3o=";
+  };
 
-  npmRebuildFlags = [ "--ignore-scripts" ];
-
-  npmBuildScript = "generate";
+  env = {
+    NEXT_TELEMETRY_DISABLED = "1";
+    ROUTER_BASE_PATH = routerBasePath;
+  };
 
   installPhase = ''
     runHook preInstall
-    cp -r dist "$out"
+    pnpm assemble-runtime
+    mv dist/client-react "$out"
+    # Apply the base path before the client enters the read-only store.
+    cd "$out"
+    node -e 'require("./next.config.mjs").default(require("next/constants").PHASE_PRODUCTION_SERVER)'
+    rm -r .next/abs-base-path-snapshot
     runHook postInstall
   '';
-}
+})
