@@ -114,14 +114,14 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cctools
-  ]
-  ++ lib.optionals withFfmpeg [
-    channelToUse.ffmpeg
   ];
 
   # ref: https://wiki.gpac.io/Build/build/GPAC-Build-Guide-for-Linux/#gpac-easy-build-recommended-for-most-users
   buildInputs = [
     zlib
+  ]
+  ++ lib.optionals withFfmpeg [
+    channelToUse.ffmpeg
   ]
   ++ lib.optionals withFullDeps [
     freetype
