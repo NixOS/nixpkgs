@@ -2547,17 +2547,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lua-resty-openidc";
-      version = "1.9.4-1";
+      version = "1.9.5-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lua-resty-openidc-1.9.4-1.rockspec";
-          sha256 = "0pdh8mcvl947phd39ys1n5c6kvq5nmdrxn4arrrlwq8zkgry4xnj";
+          url = "mirror://luarocks/lua-resty-openidc-1.9.5-1.rockspec";
+          sha256 = "1pas9p0xr5nz9m9zbqidaqc3ms4vv8any5r9c5x9avihql7jxqzm";
         }).outPath;
       src = fetchFromGitHub {
         owner = "zmartzone";
         repo = "lua-resty-openidc";
-        tag = "v1.9.4";
-        hash = "sha256-w7x+XhrTHVlfRnFF87KPRb9foCsrnKOPOH2RA+PfaMw=";
+        tag = "v1.9.5";
+        hash = "sha256-DERaV7WFmOBoUptxIMiGVmDcOg4BDMwRGoIq66hBpn0=";
       };
 
       disabled = luaOlder "5.1";
