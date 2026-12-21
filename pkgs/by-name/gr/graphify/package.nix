@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "graphify";
-  version = "0.9.128";
+  version = "0.9.132";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Graphify-Labs";
     repo = "graphify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dAywUilkOUHC37PUsevDgoD9ooNuE4v6AlnS09B+LEk=";
+    hash = "sha256-QCDSRSCZ25QtReia7wOvC/n5tbRGnPHQV5eIQmRguFo=";
   };
 
   build-system = [
