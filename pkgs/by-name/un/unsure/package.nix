@@ -2,21 +2,10 @@
   buildDartApplication,
   fetchFromGitHub,
   lib,
+  nix-update-script,
 }:
 
 buildDartApplication (finalAttrs: {
-  pname = "unsure";
-  version = "0.5.0-unstable-2026-11-12";
-
-  src = fetchFromGitHub {
-    owner = "filiph";
-    repo = "unsure";
-    rev = "9e2da5ef67fd084891e1962185643064e4ca0f8b";
-    hash = "sha256-gDzNaYFvulK2Fdz86SWYMxFvD+edHK1MJosFvtVkeNE=";
-  };
-
-  pubspecLock = lib.importJSON ./pubspec.lock.json;
-
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
@@ -25,9 +14,6 @@ buildDartApplication (finalAttrs: {
 
     runHook postInstallCheck
   '';
-
-  passthru.updateScript = ./update.sh;
-
   meta = {
     changelog = "https://github.com/filiph/unsure/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     description = "Calculate with numbers you’re not sure about";
@@ -40,4 +26,14 @@ buildDartApplication (finalAttrs: {
       lib.maintainers.rksm
     ];
   };
+  passthru.updateScript = nix-update-script { };
+  pname = "unsure";
+  pubspecLock = lib.importJSON ./pubspec.lock.json;
+  src = fetchFromGitHub {
+    hash = "sha256-gDzNaYFvulK2Fdz86SWYMxFvD+edHK1MJosFvtVkeNE=";
+    owner = "filiph";
+    repo = "unsure";
+    rev = "9e2da5ef67fd084891e1962185643064e4ca0f8b";
+  };
+  version = "0.5.0-unstable-2026-11-12";
 })
