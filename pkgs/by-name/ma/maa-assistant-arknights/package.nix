@@ -29,10 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "maa-assistant-arknights";
   version = source.version;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "MaaAssistantArknights";
     repo = "MaaAssistantArknights";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = source.hash;
   };
 
@@ -103,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Arknights assistant";
     homepage = "https://github.com/MaaAssistantArknights/MaaAssistantArknights";
+    changelog = "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       Cryolitia
