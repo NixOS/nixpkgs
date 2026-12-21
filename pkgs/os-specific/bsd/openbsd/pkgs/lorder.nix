@@ -19,6 +19,7 @@ mkDerivation {
 
   meta = {
     description = "List dependencies between object files";
+    license = lib.licenses.bsd3;
     mainProgram = "lorder";
     platforms = lib.platforms.unix;
   };

@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   runtimeShell,
   m4,
@@ -35,6 +36,7 @@ mkDerivation {
 
   meta = {
     description = "Create device files";
+    license = lib.licenses.isc;
     mainProgram = "MAKEDEV";
   };
 }

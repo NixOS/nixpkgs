@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   makeMinimal,
   bsdSetupHook,
@@ -67,5 +68,24 @@ mkDerivation {
 
   meta = {
     description = "OpenBSD system headers";
+    license =
+      with lib.licenses;
+      AND [
+        bsd1
+        bsd2
+        bsd3
+        bsdOriginal
+        cmuMach
+        free # Additional notices in device and crypto headers
+        genericXts
+        hpndSellVariant
+        isc
+        mit
+        openssl # LibreSSL headers
+        publicDomain
+        sunPro # math.h
+        x11DistributeModificationsVariant # curses.h
+        zlib
+      ];
   };
 }

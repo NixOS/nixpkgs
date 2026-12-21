@@ -6,6 +6,7 @@ runCommand "openbsd-compat"
 
     meta = {
       description = "Compatibility headers for building OpenBSD software on Linux";
+      license = lib.licenses.mit;
       platforms = lib.platforms.linux;
       maintainers = with lib.maintainers; [ artemist ];
     };

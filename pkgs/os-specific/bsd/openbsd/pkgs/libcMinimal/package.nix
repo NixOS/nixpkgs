@@ -94,5 +94,22 @@ mkDerivation {
 
   meta = {
     description = "Minimal C library for bootstrapping OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        include.meta.license
+        csu.meta.license
+        bsd1
+        bsd2
+        bsd3
+        bsdOriginal
+        cmuMach
+        free # wcsdup.c
+        isc
+        martinBirgmeier # rand48
+        mit
+        publicDomain
+        smlnj # gdtoa
+      ];
   };
 }

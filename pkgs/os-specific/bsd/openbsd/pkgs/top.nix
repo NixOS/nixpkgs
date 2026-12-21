@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   libcurses,
 }:
@@ -9,6 +10,12 @@ mkDerivation {
 
   meta = {
     description = "Display system and process statistics";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+      ];
     mainProgram = "top";
   };
 }

@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 
 mkDerivation {
   path = "sbin/mount";
@@ -6,6 +6,7 @@ mkDerivation {
 
   meta = {
     description = "Attach file systems to the directory tree";
+    license = lib.licenses.bsd3;
     mainProgram = "mount";
   };
 }

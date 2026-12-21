@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   mandoc,
 }:
@@ -8,6 +9,7 @@ mkDerivation {
 
   meta = {
     description = "Edit disk partition tables";
+    license = lib.licenses.isc;
     mainProgram = "fdisk";
   };
 }

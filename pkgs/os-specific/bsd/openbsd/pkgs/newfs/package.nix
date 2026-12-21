@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 
 mkDerivation {
   path = "sbin/newfs";
@@ -9,6 +9,12 @@ mkDerivation {
 
   meta = {
     description = "Create a Fast File System";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+      ];
     mainProgram = "newfs";
   };
 }

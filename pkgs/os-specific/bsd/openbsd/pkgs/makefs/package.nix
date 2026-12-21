@@ -38,6 +38,14 @@ mkDerivation {
 
   meta = {
     description = "Create a file system image from a directory tree";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal
+        unicode-dfs-2015 # Case folding data in msdosfs_unicode.c
+      ];
     mainProgram = "makefs";
     platforms = lib.platforms.openbsd ++ lib.platforms.linux;
   };

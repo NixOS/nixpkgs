@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 
 mkDerivation {
   path = "gnu/lib/libexecinfo";
@@ -17,5 +17,11 @@ mkDerivation {
 
   meta = {
     description = "Stack backtrace library";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        (WITH asl20 llvm-exception) # Includes LLVM libunwind objects
+      ];
   };
 }

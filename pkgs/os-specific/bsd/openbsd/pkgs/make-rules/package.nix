@@ -51,6 +51,8 @@ mkDerivation {
 
   meta = {
     description = "OpenBSD make rules";
+    # The makefiles have no explicit license. See https://www.openbsd.org/policy.html
+    license = lib.licenses.free;
     platforms = lib.platforms.unix;
   };
 }

@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 mkDerivation {
   path = "usr.sbin/dhcpleasectl";
 
@@ -6,6 +6,7 @@ mkDerivation {
 
   meta = {
     description = "Control the OpenBSD DHCP client";
+    license = lib.licenses.isc;
     mainProgram = "dhcpleasectl";
   };
 }

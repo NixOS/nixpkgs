@@ -1,4 +1,5 @@
 {
+  lib,
   buildPackages,
   mkDerivation,
   bsdSetupHook,
@@ -43,5 +44,6 @@ mkDerivation {
 
   meta = {
     description = "Remote procedure call service library";
+    license = lib.licenses.bsd3;
   };
 }

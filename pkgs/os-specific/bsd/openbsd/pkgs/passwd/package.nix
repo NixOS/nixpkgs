@@ -8,7 +8,12 @@ mkDerivation {
 
   meta = {
     description = "OpenBSD password-changing utility";
-    license = lib.licenses.bsd3;
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        bsdOriginal # pwd_check.c
+      ];
     mainProgram = "passwd";
   };
 }

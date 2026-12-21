@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 
 mkDerivation {
   path = "lib/libm";
@@ -14,5 +14,15 @@ mkDerivation {
 
   meta = {
     description = "Mathematical functions for the OpenBSD C library";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal # e_exp.S
+        isc
+        publicDomain
+        sunPro # fdlibm
+      ];
   };
 }

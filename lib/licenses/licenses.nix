@@ -493,6 +493,11 @@ lib.mapAttrs mkLicense (
       fullName = "Classpath exception 2.0";
     };
 
+    cmuMach = {
+      spdxId = "CMU-Mach";
+      fullName = "CMU Mach License";
+    };
+
     cockroachdb-community-license = {
       fullName = "CockroachDB Community License Agreement";
       url = "https://www.cockroachlabs.com/cockroachdb-community-license/";
@@ -703,6 +708,11 @@ lib.mapAttrs mkLicense (
     gccException31 = {
       spdxId = "GCC-exception-3.1";
       fullName = "GCC Runtime Library exception 3.1";
+    };
+
+    genericXts = {
+      spdxId = "generic-xts";
+      fullName = "Generic XTS License";
     };
 
     geogebra = {
@@ -1078,6 +1088,11 @@ lib.mapAttrs mkLicense (
     lsof = {
       spdxId = "lsof";
       fullName = "lsof License"; # also known as Purdue BSD-Style License
+    };
+
+    martinBirgmeier = {
+      spdxId = "Martin-Birgmeier";
+      fullName = "Martin Birgmeier License";
     };
 
     miros = {
@@ -1546,6 +1561,11 @@ lib.mapAttrs mkLicense (
       fullName = "MIT-STK License";
     };
 
+    sunPro = {
+      spdxId = "SunPro";
+      fullName = "SunPro License";
+    };
+
     sustainableUse = {
       spdxId = "SUL-1.0";
       fullName = "Sustainable Use License";
@@ -1789,6 +1809,11 @@ lib.mapAttrs mkLicense (
     x11BsdClause = {
       fullName = "X11 License with third BSD clause";
       url = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-geode/-/blob/d147c3f1b6907ae9db6f12853cedd450537d99d2/COPYING";
+    };
+
+    x11DistributeModificationsVariant = {
+      spdxId = "X11-distribute-modifications-variant";
+      fullName = "X11 License Distribution Modification Variant";
     };
 
     x11NoPermitPersons = {

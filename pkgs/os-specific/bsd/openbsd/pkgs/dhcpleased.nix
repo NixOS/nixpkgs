@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   libevent,
   byacc,
@@ -11,6 +12,12 @@ mkDerivation {
 
   meta = {
     description = "DHCP client for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        isc
+      ];
     mainProgram = "dhcpleased";
   };
 }

@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 mkDerivation {
   path = "usr.bin/su";
 
@@ -6,6 +6,7 @@ mkDerivation {
 
   meta = {
     description = "Run a shell as another user";
+    license = lib.licenses.bsd3;
     mainProgram = "su";
   };
 }

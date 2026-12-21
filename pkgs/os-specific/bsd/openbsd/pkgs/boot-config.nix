@@ -29,6 +29,12 @@ mkDerivation {
 
   meta = {
     description = "Generate kernel build directories for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2 # misc.c
+        bsd3
+      ];
     mainProgram = "config";
     platforms = lib.platforms.linux;
   };

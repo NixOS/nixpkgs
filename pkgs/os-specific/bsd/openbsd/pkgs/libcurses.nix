@@ -13,5 +13,6 @@ mkDerivation {
 
   meta = {
     description = "Terminal screen handling library";
+    license = lib.licenses.x11DistributeModificationsVariant;
   };
 }

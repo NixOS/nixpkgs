@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   libressl,
   libevent,
@@ -25,6 +26,13 @@ mkDerivation {
 
   meta = {
     description = "System logging daemon";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        isc
+      ];
     mainProgram = "syslogd";
   };
 }

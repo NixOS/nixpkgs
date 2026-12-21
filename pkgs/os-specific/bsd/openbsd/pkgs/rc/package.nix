@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   bsdSetupHook,
 }:
@@ -28,5 +29,12 @@ mkDerivation {
 
   meta = {
     description = "System startup scripts and network databases for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        cc0 # IANA protocol and service assignments
+        isc # rc.d/rc.subr
+        free # rc and netstart specify no license. See https://www.openbsd.org/policy.html
+      ];
   };
 }

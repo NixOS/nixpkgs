@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   stdenv,
   buildPackages,
@@ -69,6 +70,18 @@ mkDerivation {
 
   meta = {
     description = "Boot loaders for OpenBSD on amd64";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal
+        cmuMach # gateA20.c
+        genericXts # aes_xts.c
+        isc
+        publicDomain
+        zlib
+      ];
     platforms = [ "x86_64-openbsd" ];
   };
 }

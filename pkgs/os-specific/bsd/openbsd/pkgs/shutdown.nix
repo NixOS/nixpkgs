@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   reboot,
   wall,
@@ -17,6 +18,7 @@ mkDerivation {
 
   meta = {
     description = "Schedule a system halt or reboot";
+    license = lib.licenses.bsd3;
     mainProgram = "shutdown";
   };
 }

@@ -1,4 +1,4 @@
-{ mkDerivation }:
+{ lib, mkDerivation }:
 mkDerivation {
   path = "usr.bin/wall";
 
@@ -6,6 +6,7 @@ mkDerivation {
 
   meta = {
     description = "Write a message to logged-in users";
+    license = lib.licenses.bsd3;
     mainProgram = "wall";
   };
 }

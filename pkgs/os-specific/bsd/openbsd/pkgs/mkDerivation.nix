@@ -107,7 +107,6 @@ lib.makeOverridable (
           iamanaws
         ];
         platforms = lib.platforms.openbsd;
-        license = lib.licenses.bsd2;
       }
       // attrs.meta or { };
     }

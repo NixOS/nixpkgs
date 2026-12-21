@@ -1,4 +1,5 @@
 {
+  lib,
   buildPackages,
   stdenvNoLibc,
   overrideCC,
@@ -74,6 +75,26 @@
 
     meta = {
       description = "OpenBSD kernel for amd64";
+      license =
+        with lib.licenses;
+        AND [
+          bsd2
+          bsd3
+          bsdOriginal
+          cmuMach
+          free # Additional driver and early SSLeay notices
+          genericXts
+          hpndSellVariant
+          isc
+          mit # DRM
+          publicDomain
+          unfreeRedistributableFirmware # Embedded QLogic firmware
+          zlib
+        ];
+      sourceProvenance = with lib.sourceTypes; [
+        fromSource
+        binaryFirmware
+      ];
       platforms = [ "x86_64-openbsd" ];
     };
   }

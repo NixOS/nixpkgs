@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   login,
 }:
@@ -19,6 +20,7 @@ mkDerivation {
 
   meta = {
     description = "Set up a terminal and prompt for a login name";
+    license = lib.licenses.bsd3;
     mainProgram = "getty";
   };
 }
