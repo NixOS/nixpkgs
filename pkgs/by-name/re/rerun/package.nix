@@ -43,7 +43,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rerun";
-  version = "0.46.1";
+  version = "0.47.0";
 
   __structuredAttrs = true;
 
@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "rerun-io";
     repo = "rerun";
     tag = finalAttrs.version;
-    hash = "sha256-c9/7GxmuBBW0BO7GBG5EsknGS0cOl4O6rTL5zvIyPzo=";
+    hash = "sha256-AY7INbVQh2LyblPUBrT5DXRshXbG8sRnmlTKmgpzGLg=";
   };
 
   postPatch =
@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
           'f"--config={WORKSPACE_ROOT / '"'"'.cargo/config.toml'"'"'}",'
     '';
 
-  cargoHash = "sha256-lzypf7iF16ohHzyfgJpfvi7EP0jBGZEyrbV+S0y7Cuo=";
+  cargoHash = "sha256-zYD8zeIfUZ1je1xJiVLex7M/ozLQdnn5pmVXxC/dCZE=";
 
   cargoBuildFlags = [
     "--package"
