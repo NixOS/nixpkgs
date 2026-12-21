@@ -26,13 +26,13 @@
   },
   {
     "pname": "BTCPayServer.Lightning.All",
-    "version": "1.8.8",
-    "hash": "sha256-LBVuc4LVtftBg6H6UD8pQLhom7uEIaKopoC+hN64e5I="
+    "version": "1.8.9",
+    "hash": "sha256-F9uz/SpCyemCtVpwow2yMaQfwyCE49DWz1zRwNtPfH4="
   },
   {
     "pname": "BTCPayServer.Lightning.CLightning",
-    "version": "1.8.6",
-    "hash": "sha256-yEcLvVZ1U+ZLE9tQf43Q+3OtWuCIHgasGCpXaN58BTw="
+    "version": "1.8.7",
+    "hash": "sha256-+d+NiUc1AtXT5+T1Qv6zwivlX54RusyxAnJss7koivQ="
   },
   {
     "pname": "BTCPayServer.Lightning.Common",
@@ -126,8 +126,8 @@
   },
   {
     "pname": "MailKit",
-    "version": "5.1.0",
-    "hash": "sha256-btgC+cgyji+u5stPZtlOmpxEBmyPyD4zzv5iOkEOEPU="
+    "version": "5.1.1",
+    "hash": "sha256-mu1P7ynyOegEyjG9BaAbqzsht7Vtb+Tr99+sv6MtovQ="
   },
   {
     "pname": "Microsoft.AspNet.SignalR.Client",
@@ -151,18 +151,8 @@
   },
   {
     "pname": "Microsoft.AspNetCore.JsonPatch",
-    "version": "10.0.15",
-    "hash": "sha256-gvhMmUQrOfxYH5mvHkd+hRX/rl2XazOt3Q4c1B5wvPA="
-  },
-  {
-    "pname": "Microsoft.AspNetCore.JsonPatch",
     "version": "10.0.16",
     "hash": "sha256-owlG/m90U0CYZpJdQbYc4nSKKGofYTWrbRDYz+msbuU="
-  },
-  {
-    "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
-    "version": "10.0.15",
-    "hash": "sha256-D8EjcmKLLfq+3R2m4bMeXuENr3WZbJQOlnYot5Q4b1c="
   },
   {
     "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
@@ -211,8 +201,8 @@
   },
   {
     "pname": "Microsoft.CodeAnalysis.Common",
-    "version": "5.12.0",
-    "hash": "sha256-D6W+G7XGmrOEyYIECYtRP+b8qP6DDJbBMYQqdhgJo98="
+    "version": "5.13.0",
+    "hash": "sha256-ghi/q90iGZD7H4O8heOJJ682FWErr0+7XVZxzdATkrQ="
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp",
@@ -221,8 +211,8 @@
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp",
-    "version": "5.12.0",
-    "hash": "sha256-H2hNtP2hcdo7RxvjQT29G7jOK/lSXPmCaqN6Ws0XGuA="
+    "version": "5.13.0",
+    "hash": "sha256-hbrZe0CJfHynmSFpN40tBGdsApht6xutT6DG3t6HQaA="
   },
   {
     "pname": "Microsoft.CodeAnalysis.CSharp.Workspaces",
@@ -421,8 +411,8 @@
   },
   {
     "pname": "MimeKit.Core",
-    "version": "5.1.0",
-    "hash": "sha256-GZDzg2f/NMJawYFiwWP2ismc+mqlNaWpDhEuk/GBsWo="
+    "version": "5.1.1",
+    "hash": "sha256-naWDpY49Om7mokkisqUyOBve78XqO4/qX10buiMjOys="
   },
   {
     "pname": "Mono.TextTemplating",
@@ -435,9 +425,14 @@
     "hash": "sha256-H589BWOjDBUzgbevP1e6Nix1mEHUMlg0StgWJgk6WYk="
   },
   {
+    "pname": "NBitcoin",
+    "version": "10.0.26",
+    "hash": "sha256-8J3u8p8Yj2O7tc3u5eEE/GKTfXC1ffw7c/RsfNgBmX0="
+  },
+  {
     "pname": "NBitcoin.Altcoins",
-    "version": "6.0.14",
-    "hash": "sha256-ASVl9FCxBJbXq6Da7Km156Swrojv+aV5aGDTxtA+pS4="
+    "version": "6.0.16",
+    "hash": "sha256-EHVhNJqN/6p40qEeY8bOHbrI7pVGncCkZO3QDwMlJ60="
   },
   {
     "pname": "NBitpayClient",
@@ -446,8 +441,8 @@
   },
   {
     "pname": "NBXplorer.Client",
-    "version": "5.0.13",
-    "hash": "sha256-v1NQRlWl9G4CxmPUQWGylncQIh6+gi95p51fpQrMv60="
+    "version": "5.0.14",
+    "hash": "sha256-1F7aMX0tmjYNQS+cKXAEBhD4H4/C5O0lthnkocC3HTw="
   },
   {
     "pname": "NETStandard.Library",
