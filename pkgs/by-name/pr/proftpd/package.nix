@@ -20,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "proftpd";
-  version = "1.3.9f";
+  version = "1.3.9g";
 
   src = fetchFromGitHub {
     owner = "proftpd";
     repo = "proftpd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fTGkoq+jdzXkg+BNSGcnfg/5j3ULaQsxMuq91H+fNtA=";
+    hash = "sha256-hISOK94gX8Ln67kTIFx4818Zb8dYRkDq3YDzqtnx6Vo=";
   };
 
   patches = [ ./no-install-user.patch ];
