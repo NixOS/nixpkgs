@@ -571,6 +571,12 @@ in
         )
       );
 
+      # Prevent networkd from clearing NetBird's routes and routing policy rules, as `netbird service install` does.
+      systemd.network.config.networkConfig = {
+        ManageForeignRoutes = mkDefault false;
+        ManageForeignRoutingPolicyRules = mkDefault false;
+      };
+
       environment.etc = toClientAttrs (
         client:
         nameValuePair "${client.dir.baseName}/config.d/50-nixos.json" {
