@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "obfs4";
-  version = "0.10.1";
+  version = "0.10.2";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
     # will collide with lyrebird Gtk3 program.
     repo = "lyrebird";
     tag = finalAttrs.version;
-    hash = "sha256-7nk904it7H+jFe3xdFnV7vGCCY79Z2dE5UMtiBLUWYI=";
+    hash = "sha256-wgzsARswVUhk75UZeOSu3Lr2LuHqncyFRi3Tbtbrcv0=";
   };
 
-  vendorHash = "sha256-6psAXTrp1k8Su32VP9xuvE62fc8VlkFHM3JB8lRCNf0=";
+  vendorHash = "sha256-vdUOM0KFGzkGKt1dMF+IDqYi8jDvUNc6inDFoloAffY=";
 
   ldflags = [
     "-s"

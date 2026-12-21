@@ -2842,6 +2842,11 @@
     name = "AsPulse / あすぱる";
     keys = [ { fingerprint = "C919 E69E A7C0 E147 9E0F  C26E 1EDA D0C6 70BD 062D"; } ];
   };
+  assembledev = {
+    name = "assembledev";
+    github = "assembledev";
+    githubId = 299203145;
+  };
   assistant = {
     email = "assistant.moetron@gmail.com";
     github = "Assistant";
@@ -15450,6 +15455,12 @@
     githubId = 37185887;
     name = "Calvin Kim";
   };
+  kdeldycke = {
+    email = "kevin@deldycke.com";
+    github = "kdeldycke";
+    githubId = 159718;
+    name = "Kevin Deldycke";
+  };
   kedry = {
     name = "Kevin Edry";
     github = "kedry";
@@ -27845,6 +27856,12 @@
     email = "shreyas.2007.oct@gmail.com";
     github = "shr3yas-k";
     githubId = 71091209;
+  };
+  Shrub24 = {
+    name = "Saurabh";
+    email = "jhanjeesaurabh@gmail.com";
+    github = "Shrub24";
+    githubId = 20262061;
   };
   shunueda = {
     name = "Shun Ueda";
