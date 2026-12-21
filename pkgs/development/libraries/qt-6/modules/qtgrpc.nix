@@ -17,4 +17,8 @@ qtModule {
     protobuf
     grpc
   ];
+
+  nativeBuildInputs = [
+    protobuf # for protoc executable
+  ];
 }
