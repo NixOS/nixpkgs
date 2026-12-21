@@ -306,7 +306,6 @@ buildPythonApplication rec {
     wrapProgram $(realpath "$out/bin/kitty") --suffix PATH : "$out/bin:${
       lib.makeBinPath [
         imagemagick
-        ncurses.dev
         shader-slang
       ]
     }"
