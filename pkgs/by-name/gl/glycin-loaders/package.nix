@@ -55,10 +55,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     cairo
+  ] ++ lib.optionals (lib.elem "heif" enabledLoaders) [
     libheif
+  ] ++ lib.optionals (lib.elem "svg" enabledLoaders) [
     libxml2 # for librsvg crate
     librsvg
+  ] ++ [
     libseccomp
+  ] ++ lib.optionals (lib.elem "jxl" enabledLoaders) [
     libjxl
   ];
 
