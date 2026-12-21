@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   stdenv,
   fetchFromGitHub,
   buildPythonPackage,
@@ -23,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rq";
-  version = "2.12";
+  version = "3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rq";
     repo = "rq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EGgOeATfuRONPxfbgBqrgK8tk4Ehg9El7bTGOVX4cLY=";
+    hash = "sha256-oL4MahP/Ilra5Q4b+UmL8Xlpyv+kdZEFyWqmFq63NXo=";
   };
 
   build-system = [ hatchling ];
@@ -51,6 +52,7 @@ buildPythonPackage (finalAttrs: {
 
   preCheck = ''
     redisTestPort=6379
+    export TZDIR=${pkgs.tzdata}/share/zoneinfo
   '';
 
   __darwinAllowLocalNetworking = true;
