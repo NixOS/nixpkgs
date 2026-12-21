@@ -850,13 +850,13 @@
     "vendorHash": "sha256-xWn4XhRn2sr8v/K25QzD9KVntNwXRoN/aTO8ytnn1d4="
   },
   "linode_linode": {
-    "hash": "sha256-fk2A2r535F3LL3gTJ2k0SnTe9apyimX2h7d4yM0Ov3w=",
+    "hash": "sha256-pII2wqDHCUA+WF2JQ9b2NdmQtk8kdu3ZF9kyJ+gBfg0=",
     "homepage": "https://registry.terraform.io/providers/linode/linode",
     "owner": "linode",
     "repo": "terraform-provider-linode",
-    "rev": "v4.10.0",
+    "rev": "v4.11.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UobgJBwuLpe89aN0uCfxovsA5zhsFWn8jzyYDKOjMWg="
+    "vendorHash": "sha256-mzTYtnVqwqD//xti7E/5uG+ixa0B/JD72fyzQdaktMg="
   },
   "loafoe_htpasswd": {
     "hash": "sha256-Q67xfKswNncoFDSrJL4AnnIENO26tUxYJiygKwwaaGg=",
