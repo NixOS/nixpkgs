@@ -59,6 +59,8 @@ let
 in
 
 {
+  meta.maintainers = pkgs.sabnzbd.meta.maintainers;
+
   options = {
     services.sabnzbd = {
       enable = mkEnableOption "the sabnzbd server";
