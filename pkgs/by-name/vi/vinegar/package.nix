@@ -1,7 +1,6 @@
 {
   lib,
   buildGoModule,
-  wine64Packages,
   fetchFromGitHub,
   glib,
   makeBinaryWrapper,
@@ -11,84 +10,24 @@
   graphene,
   gtk4,
   libadwaita,
-  libGL,
-  libxkbcommon,
   pango,
   vulkan-headers,
   vulkan-loader,
-  wayland,
-  winetricks,
-  libxfixes,
-  libxcursor,
-  libx11,
   symlinkJoin,
   nix-update-script,
   gettext,
-  fetchurl,
+  kombucha,
+  winetricks,
+  buildFHSEnv,
 }:
-let
-  # Based on wine 11.22
-  kombuchaPatches = fetchFromGitHub {
-    name = "kombucha";
-    owner = "vinegarhq";
-    repo = "kombucha";
-    tag = "20261213220021";
-    hash = "sha256-jO62tbmR9p+3wJK7/Tbtnx5/Px/cn0u9Tf9hgjM9jDQ=";
-    meta.license = lib.licenses.lgpl21Only;
-  };
 
-  wineVersion = "11.22";
-
-  wine =
-    (wine64Packages.unstable.override {
-      dbusSupport = true;
-      embedInstallers = true;
-      pulseaudioSupport = true;
-      x11Support = true;
-      waylandSupport = true;
-      alsaSupport = false;
-    }).overrideAttrs
-      (oldAttrs: {
-        # Match upstream wine release for this kombucha release.
-        # Upstream devs downgraded wine 11.23 to 11.22 due to "a regression that would need further investigation"
-        # https://github.com/vinegarhq/kombucha/commit/7e443243989571011fe1937458a843b33429f978
-        version = wineVersion;
-        src = fetchurl {
-          url = "https://dl.winehq.org/wine/source/11.x/wine-${wineVersion}.tar.xz";
-          hash = "sha256-8XLpwb5z6GIFferh8OA86VkZmGxd+KGOHAgpw0hjye4=";
-        };
-
-        # https://github.com/vinegarhq/kombucha/blob/20261129140919/.github/workflows/build.yml
-        configureFlags =
-          lib.remove "--enable-win64" (oldAttrs.configureFlags or [ ])
-          ++ import ./kombucha-configure-flags.nix;
-        patches =
-          oldAttrs.patches or [ ]
-          ++ map (name: "${kombuchaPatches}/patches/${name}") [
-            "0001-winex11.drv-Move-Xfixes-extension-query-to-process_a.patch"
-            "0002-winex11-Use-XFixes-to-hide-cursor-before-warping-it.patch"
-            "0003-explorer-Enable-virtual-desktop-shell-by-default.patch"
-            "0004-ntdll-Add-kombucha_hacks.patch"
-            "0005-ntdll-HACK-Search-for-ucrtbase-using-common-rules.patch"
-            "0006-ntdll-Keep-more-LFH-block-groups-alive.patch"
-            "0007-ntdll-Use-default-loadorder-for-DXVK-DLLs.patch"
-            "0008-server-wineboot-Remove-syswow64-support-and-unnecess.patch"
-            "0009-win32u-Don-t-load-bitmap-only-TTF-fonts-without-bitm.patch"
-            "0010-wine.inf-Add-KombuchaOverrides.patch"
-            "0011-wineboot-Add-WINEBOOT_HIDE_DIALOG-environment-variab.patch"
-            "0012-winex11-Raise-hidden-windows-above-siblings-in-virtu.patch"
-            "0013-winex11.drv-Use-the-Win32-move-loop-under-Xwayland.patch"
-            "0014-winex11.drv-Don-t-let-the-WM-override-a-withdrawn-de.patch"
-            "0015-winex11.drv-Lock-the-cursor-under-Xwayland-when-it-s.patch"
-            "0016-wined3d-Detach-GL-contexts-from-destroyed-swapchains.patch"
-          ];
-      });
-in
 buildGoModule (finalAttrs: {
   pname = "vinegar";
   version = "1.9.4";
 
   __structuredAttrs = true;
+
+  withKombucha = true;
 
   src = fetchFromGitHub {
     owner = "vinegarhq";
@@ -113,22 +52,15 @@ buildGoModule (finalAttrs: {
     graphene
     gtk4
     libadwaita
-    libGL
-    libxkbcommon
     pango.out
     vulkan-headers
     vulkan-loader
-    wayland
-    wine
-    winetricks
-    libx11
-    libxcursor
-    libxfixes
   ];
 
-  postPatch = ''
+  postPatch = lib.optionalString finalAttrs.withKombucha ''
     substituteInPlace internal/config/config.go \
-      --replace-fail 'cfg.Studio.WineRoot = dirs.WinePath' 'cfg.Studio.WineRoot = "${wine}"'
+      --replace-fail 'cfg.Studio.WineRoot = dirs.WinePath' \
+        'cfg.Studio.WineRoot = "${kombucha}"'
   '';
 
   buildPhase = ''
@@ -156,16 +88,18 @@ buildGoModule (finalAttrs: {
     runHook postInstall
   '';
 
-  postInstall = ''
-    wrapProgram $out/bin/vinegar \
-      --prefix PATH : ${
-        lib.makeBinPath [
-          wine
-          winetricks
-        ]
-      } \
-      --set-default PUREGOTK_LIB_FOLDER ${finalAttrs.passthru.libraryPath}/lib
-  '';
+  postInstall =
+    let
+      path = lib.makeBinPath [
+        kombucha
+        winetricks
+      ];
+    in
+    ''
+      wrapProgram $out/bin/vinegar \
+        ${lib.optionalString finalAttrs.withKombucha "--prefix PATH : ${path}"} \
+        --set-default PUREGOTK_LIB_FOLDER ${finalAttrs.passthru.libraryPath}/lib
+    '';
 
   passthru = {
     libraryPath = symlinkJoin {
@@ -183,6 +117,49 @@ buildGoModule (finalAttrs: {
     };
 
     updateScript = nix-update-script { };
+
+    # In the fhs version we let vinegar manage kombucha to keep upstream behavior
+    fhs =
+      let
+        vinegar = finalAttrs.finalPackage.overrideAttrs {
+          withKombucha = false;
+        };
+      in
+      buildFHSEnv {
+        inherit (vinegar) pname version meta;
+
+        runScript = lib.getExe vinegar;
+
+        targetPkgs =
+          pkgs: with pkgs; [
+            vinegar
+            dbus
+            fontconfig
+            freetype
+            gnutls
+            libglvnd
+            libpulseaudio
+            libunwind
+            libv4l
+            SDL2
+            udev
+            vulkan-loader
+            libx11
+            libxcomposite
+            libxcursor
+            libxext
+            libxi
+            libxrandr
+            libxrender
+            libxkbcommon
+            wayland
+            xkeyboard-config
+          ];
+        extraInstallCommands = ''
+          ln -s ${vinegar}/share $out/share
+          ln -s ${vinegar}/lib $out/lib
+        '';
+      };
   };
 
   meta = {
