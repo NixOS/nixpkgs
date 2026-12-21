@@ -18083,6 +18083,11 @@
     githubId = 8094643;
     keys = [ { fingerprint = "BAA9 7711 58CA D457 B4AE  8B06 8188 423D 2FA2 0A65"; } ];
   };
+  M4jor-Tom = {
+    name = "M4jor-Tom";
+    github = "M4jor-Tom";
+    githubId = 56088710;
+  };
   m4r1vs = {
     email = "marius.niveri@gmail.com";
     name = "Marius Niveri";
