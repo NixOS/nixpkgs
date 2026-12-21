@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation rec {
   pname = "openexr";
-  version = "3.4.15";
+  version = "3.4.19";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "openexr";
     rev = "v${version}";
-    hash = "sha256-Z2o2ooDqAof5rnR5lX3RfWnklyD/c98HuwWF6uZA+78=";
+    hash = "sha256-E4J6TiSjWl7imN55lcJ0jRyHtTCYt1jWF3jX9CWghq4=";
   };
 
   outputs = [
