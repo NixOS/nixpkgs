@@ -10,6 +10,7 @@
   writableTmpDirAsHomeHook,
   git,
   openssh,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
@@ -88,6 +89,8 @@ buildGoModule (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "GitHub CLI tool";
