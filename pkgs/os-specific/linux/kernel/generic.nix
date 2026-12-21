@@ -141,7 +141,10 @@ lib.makeOverridable (
       inherit version;
       inherit (kernel) src depsBuildBuild;
       nativeBuildInputs = kernel.configBuildInputs;
-      patches = kernel.commonPatches ++ [ ./nixpkgs-config.patch ];
+      patches =
+        kernel.commonPatches
+        ++ [ ./nixpkgs-config.patch ]
+        ++ lib.optional (lib.versionOlder version "6.11") ./kconfig-choice-fallback.patch;
       postPatch = "patchShebangs scripts";
 
       env = {

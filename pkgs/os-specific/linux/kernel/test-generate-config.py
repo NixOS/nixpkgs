@@ -102,7 +102,9 @@ ADDR hex 0
     def test_choices(self):
         self.write("defconfig", "CONFIG_FIRST=y\nCONFIG_OTHER=y\n")
         self.settings("SECOND y")
-        self.assertEqual(self.merge(), "CONFIG_OTHER=y\nCONFIG_SECOND=y\n")
+        self.assertEqual(
+            self.merge(), "CONFIG_FIRST=y\nCONFIG_OTHER=y\nCONFIG_SECOND=y\n"
+        )
         self.settings("FIRST y\nSECOND y")
         self.assertIn("FIRST and SECOND", self.run_generator("merge", success=False))
 
@@ -135,6 +137,37 @@ ADDR hex 0
         )
         self.run_generator("check")
         return (self.root / ".config").read_text().splitlines()
+
+    @unittest.skipUnless("KCONFIG_CONF" in os.environ, "requires patched Kconfig")
+    def test_choice_fallback(self):
+        self.write(
+            "Kconfig",
+            """\
+config MODULES
+    bool "Modules"
+    modules
+choice
+    prompt "Timer tick handling"
+config PERIODIC
+    bool "Periodic"
+config IDLE
+    bool "Tickless idle"
+config FULL
+    bool "Full dynticks"
+    depends on SMP
+endchoice
+config SMP
+    bool "SMP"
+""",
+        )
+        seed = "CONFIG_IDLE=y\n# CONFIG_FULL is not set\n"
+        self.settings("FULL? y")
+        self.assertIn("CONFIG_IDLE=y", self.run_kconfig(seed))
+        self.assertIn("unmet dependencies", self.run_generator("check"))
+        self.settings(FULL="y", SMP="y")
+        self.assertIn("CONFIG_FULL=y", self.run_kconfig(seed))
+        self.settings("FULL? y", IDLE="n")
+        self.assertIn("CONFIG_PERIODIC=y", self.run_kconfig(seed))
 
     @unittest.skipUnless("KCONFIG_CONF" in os.environ, "requires patched Kconfig")
     def test_transitional_module(self):

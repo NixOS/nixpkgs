@@ -77,7 +77,9 @@ def merge(seed, settings, types, choices, transitional, auto_modules, prefer_bui
 
     for line in seed:
         name, value = parse_line(line)
-        if name in settings or choices.get(name) in selected:
+        # Kconfig prefers the last visible choice. Keep the seed as a fallback
+        # when the requested member turns out to have unmet dependencies.
+        if name in settings:
             continue
         # Leave automatic module selection to Kconfig, which knows whether
         # modules are available and whether a dependency forces a built-in.

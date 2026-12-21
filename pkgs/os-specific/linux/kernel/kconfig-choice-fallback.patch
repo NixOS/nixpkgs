@@ -1,0 +1,26 @@
+Before Linux 6.11 a choice remembers only the last selected member.
+The generator writes the seed first and rejects conflicting overrides.
+If the override is invisible, use the visible seed before the default.
+
+--- a/scripts/kconfig/confdata.c
++++ b/scripts/kconfig/confdata.c
+@@ -510,5 +510,5 @@
+ 			case yes:
+-				if (cs->def[def].tri != no)
++				if (cs->def[def].tri == mod)
+ 					conf_warning("override: %s changes choice state", sym->name);
+ 				cs->def[def].val = sym;
+ 				break;
+--- a/scripts/kconfig/symbol.c
++++ b/scripts/kconfig/symbol.c
+@@ -302,4 +302,10 @@
+ 	if (def_sym && def_sym->visible != no)
+ 		return def_sym;
++	if (def_sym) {
++		expr_list_for_each_sym(prop->expr, e, def_sym)
++			if (def_sym->visible == yes && sym_has_value(def_sym) &&
++			    def_sym->def[S_DEF_USER].tri == yes)
++				return def_sym;
++	}
+ 
+ 	def_sym = sym_choice_default(sym);

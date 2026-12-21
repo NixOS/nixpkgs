@@ -272,7 +272,6 @@ let
 
     timer = {
       # Enable Full Dynticks System.
-      # NO_HZ_FULL depends on HAVE_VIRT_CPU_ACCOUNTING_GEN depends on 64BIT
       NO_HZ_FULL = lib.mkIf stdenv.hostPlatform.is64bit yes;
     };
 
