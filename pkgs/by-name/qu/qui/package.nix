@@ -1,14 +1,14 @@
 {
-  lib,
   buildGoModule,
   fetchFromGitHub,
-  stdenvNoCC,
-  nixosTests,
-  nix-update-script,
-  nodejs,
-  pnpm_11,
   fetchPnpmDeps,
+  lib,
+  nix-update-script,
+  nixosTests,
+  nodejs,
   pnpmConfigHook,
+  pnpm_11,
+  stdenvNoCC,
   versionCheckHook,
 }:
 buildGoModule (finalAttrs: {
