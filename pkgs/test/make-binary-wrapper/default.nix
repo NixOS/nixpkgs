@@ -46,6 +46,8 @@ let
 
       cp wrapper.c $out
     '';
+  crossPkgs =
+    pkgsCross.${if stdenv.buildPlatform.isAarch64 then "gnu64" else "aarch64-multiplatform"};
   tests =
     lib.genAttrs [
       "add-flags"
@@ -64,10 +66,8 @@ let
       "empty-segment"
     ] makeGoldenTest
     // lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
-      cross =
-        pkgsCross.${if stdenv.buildPlatform.isAarch64 then "gnu64" else "aarch64-multiplatform"}.callPackage
-          ./cross.nix
-          { };
+      cross = crossPkgs.callPackage ./cross.nix { };
+      static = crossPkgs.pkgsStatic.callPackage ./cross.nix { };
     };
 in
 

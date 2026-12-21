@@ -9,6 +9,9 @@
   sanitizers ? [ ],
 }:
 
+let
+  inherit (cc.stdenv) targetPlatform;
+in
 makeSetupHook {
   name = "make-binary-wrapper-hook";
   propagatedBuildInputs = [ dieHook ];
@@ -19,6 +22,10 @@ makeSetupHook {
       + lib.optionalString (
         cc.isClang && !cc.stdenv.hostPlatform.isDarwin
       ) "--ld-path=${cc.targetPrefix}ld"
+      # makeBinaryWrapper clears NIX_CFLAGS_LINK, including stdenv's static flags.
+      + lib.optionalString (targetPlatform.isStatic && !targetPlatform.isDarwin) (
+        " -static" + lib.optionalString targetPlatform.isOpenBSD " -pie"
+      )
     }";
   };
 
