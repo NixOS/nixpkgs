@@ -67,7 +67,7 @@ buildGoModule (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--subpackage=web" ]; };
-    tests.testService = nixosTests.qui;
+    tests = { inherit (nixosTests) qui; };
     web = stdenvNoCC.mkDerivation (finalAttrs': {
       pname = "${finalAttrs.pname}-web";
       inherit (finalAttrs) src version;
