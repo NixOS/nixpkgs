@@ -4,16 +4,18 @@
   fetchurl,
   dos2unix,
   runCommand,
-  tinyscheme,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "tinyscheme";
   version = "1.42";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
-    url = "mirror://sourceforge/tinyscheme/${pname}-${version}.tar.gz";
-    sha256 = "sha256-F7Cxv/0i89SdWDPiKhILM5A50s/aC0bW/FHdLwG0B60=";
+    url = "mirror://sourceforge/tinyscheme/tinyscheme-${finalAttrs.version}.tar.gz";
+    hash = "sha256-F7Cxv/0i89SdWDPiKhILM5A50s/aC0bW/FHdLwG0B60=";
   };
 
   nativeBuildInputs = [ dos2unix ];
@@ -40,20 +42,24 @@ stdenv.mkDerivation rec {
   '';
 
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out/bin $out/lib
     cp init.scm $out/lib
     cp libtinyscheme* $out/lib
     cp scheme $out/bin/tinyscheme
+
+    runHook postInstall
   '';
 
   passthru.tests = {
     # Checks that the program can run and exit:
-    simple = runCommand "${pname}-simple-test" { } ''
-      ${tinyscheme}/bin/tinyscheme <<<"(quit 0)"
+    simple = runCommand "${finalAttrs.pname}-simple-test" { } ''
+      ${finalAttrs.finalPackage}/bin/tinyscheme <<<"(quit 0)"
       echo "success" > $out
     '';
-    fileIo = runCommand "${pname}-file-io-test" { } ''
-      ${tinyscheme}/bin/tinyscheme <<EOF
+    fileIo = runCommand "${finalAttrs.pname}-file-io-test" { } ''
+      ${finalAttrs.finalPackage}/bin/tinyscheme <<EOF
         (call-with-output-file "$out"
           (lambda (p)
             (begin
@@ -62,8 +68,8 @@ stdenv.mkDerivation rec {
             )))
       EOF
     '';
-    helpText = runCommand "${pname}-help-text-test" { } ''
-      ${tinyscheme}/bin/tinyscheme '-?' | tee > $out || :
+    helpText = runCommand "${finalAttrs.pname}-help-text-test" { } ''
+      ${finalAttrs.finalPackage}/bin/tinyscheme '-?' | tee > $out || :
       [[ "$(cat $out)" =~ ^Usage: ]]
     '';
   };
@@ -80,4 +86,4 @@ stdenv.mkDerivation rec {
     mainProgram = "tinyscheme";
     platforms = lib.platforms.unix;
   };
-}
+})
