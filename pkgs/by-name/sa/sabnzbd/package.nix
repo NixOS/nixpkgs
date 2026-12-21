@@ -3,6 +3,7 @@
   stdenv,
   coreutils,
   fetchFromGitHub,
+  fetchpatch,
   fetchPypi,
   python3,
   par2cmdline-turbo,
@@ -85,6 +86,15 @@ stdenv.mkDerivation rec {
     rev = version;
     hash = "sha256-Ya7AagLwupKmkeOWPbsQB/lWyl/7egTGbcxXqM5yY54=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "GHSA-rpwc-qfxm-7h2v.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/58c98ff93a3a84e89fcefbe3c48db52bc2b38332.patch";
+      hash = "sha256-y/bnfI0qibhaK3We44QRIf0HEA78Ko2s+BwHud3mB+A=";
+    })
+    ./GHSA-rpwc-qfxm-7h2v-script-log.patch
+  ];
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ pythonEnv ];
