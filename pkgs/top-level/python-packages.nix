@@ -19434,8 +19434,6 @@ self: super: with self; {
 
   sfrbox-api = callPackage ../development/python-modules/sfrbox-api { };
 
-  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
-
   sgp4 = callPackage ../development/python-modules/sgp4 { };
 
   sh = callPackage ../development/python-modules/sh { };
