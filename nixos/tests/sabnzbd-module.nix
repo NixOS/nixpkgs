@@ -53,9 +53,6 @@ let
           [[ $(curl $servers_url | jq .config.servers[0].priority) == 5 ]]
         '')
       ];
-
-      # unrar is unfree
-      nixpkgs.config.allowUnfreePackages = [ "unrar" ];
     };
 in
 {
@@ -63,6 +60,7 @@ in
   meta.maintainers = with lib.maintainers; [ jojosch ];
 
   node.pkgsReadOnly = false;
+  defaults.nixpkgs.config.allowUnfreePackages = [ "unrar" ];
 
   nodes.machine =
     { ... }:
