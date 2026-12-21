@@ -20,12 +20,12 @@ let
 
   pomerium-envoy = callPackage ./pomerium-envoy.nix { };
 
-  version = "0.34.2";
+  version = "0.34.4";
   src = fetchFromGitHub {
     owner = "pomerium";
     repo = "pomerium";
     rev = "v${version}";
-    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
+    hash = "sha256-CtIR08m0Oae3E5laTEaDpUSH0ySedqy2ESfCtPiLHE4=";
   };
   vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
 
@@ -49,6 +49,11 @@ buildGo127Module (finalAttrs: {
     vendorHash
     overrideModAttrs
     ;
+
+  postPatch = ''
+    # Unpin from specific minor versions
+    sed -Ei 's,^go ([0-9]+.[0-9]+)(.[0-9]+)?$,go \1,' go.work go.mod
+  '';
 
   nativeBuildInputs = [ jq ];
 
