@@ -4,17 +4,22 @@
   fetchPypi,
   mock,
   pytestCheckHook,
+  setuptools,
 }:
 
 buildPythonPackage rec {
   pname = "schema";
   version = "0.7.8";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
     hash = "sha256-6GzAjt1v5uJSJkj05H46MZIKdugszok3U1Qi4xCGKrU=";
   };
+
+  build-system = [
+    setuptools
+  ];
 
   pythonRemoveDeps = [ "contextlib2" ];
 
