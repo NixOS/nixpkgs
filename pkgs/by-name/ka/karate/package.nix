@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "karate";
-  version = "2.1.1";
+  version = "2.1.5";
 
   src = fetchurl {
     url = "https://github.com/karatelabs/karate/releases/download/v${version}/karate-${version}.jar";
-    sha256 = "sha256-XrDmWpl1aforNvsnJU4V4TUUoCTU+7D8NTgTrJHjmOE=";
+    sha256 = "sha256-vzc9V63KYGRv/IjIXB4Xp5ChSimTukwDHGEAmXn7oZs=";
   };
   dontUnpack = true;
 
