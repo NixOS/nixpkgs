@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation rec {
   pname = "flatbuffers";
-  version = "25.12.19";
+  version = "26.12.11";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "flatbuffers";
     tag = "v${version}";
-    hash = "sha256-I4PthsQOOV8tsi5uRYudyqBPcbE+ZH8Q9j0Ms4HP9Ec=";
+    hash = "sha256-4sICQ8gQSXNVt3MEyC/NGv6kYfM6Ep09g4Asc3K3I1Q=";
   };
 
   nativeBuildInputs = [
