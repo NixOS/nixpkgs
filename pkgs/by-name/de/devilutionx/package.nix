@@ -118,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.sustainableUse;
     maintainers = with lib.maintainers; [
       aanderse
+      iedame
     ];
     platforms = with lib.platforms; linux ++ darwin ++ windows;
   };
