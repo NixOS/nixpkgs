@@ -83,6 +83,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "django-formset-js-improved"
     "django-formtools"
     "django-i18nfield"
+    "django-minify-html"
     "django-scopes"
     "djangorestframework"
     "markdown"
