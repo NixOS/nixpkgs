@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "appdaemon";
-  version = "4.5.16";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AppDaemon";
     repo = "appdaemon";
     tag = finalAttrs.version;
-    hash = "sha256-eXV2tY91HyfiPCmmB9x4RP5sbBqn+85g3ZhG4Cm3szA=";
+    hash = "sha256-kqKXSTbVH0/RFEgRjSsIApvNZtnMQZXXMdsL1oiw5FE=";
   };
 
   postPatch = ''
