@@ -16650,6 +16650,11 @@
     githubId = 55911173;
     name = "Gwendolyn Quasebarth";
   };
+  lainiwa = {
+    github = "lainiwa";
+    githubId = 26632061;
+    name = "lainiwa";
+  };
   lajdre = {
     name = "Lajdre";
     email = "lajdre.dev@tuta.com";
