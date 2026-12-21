@@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  # FreeBSD's libc.a exposes a private random_r.
+  configureFlags = lib.optional (
+    stdenv.hostPlatform.isFreeBSD && stdenv.hostPlatform.isStatic
+  ) "ac_cv_func_random_r=no";
+
   # cygwin: FAIL: multibyte-white-space
   # freebsd: FAIL mb-non-UTF8-performance
   # aarch32: fails 'stack-overflow' when run on qemu under x86_64
