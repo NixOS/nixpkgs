@@ -112,6 +112,12 @@ stdenv.mkDerivation rec {
       excludes = [ "tests/test_nzbobject.py" ];
       hash = "sha256-oQc9iYhP4B8OboXYUoqkFJrv+oW2s+VhfJ7A7Ja94FU=";
     })
+    (fetchpatch {
+      name = "GHSA-727m-c877-c8gf.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/c90ab4ee593220d58b9e849269fac846517b13bc.patch";
+      excludes = [ "tests/test_postproc.py" ];
+      hash = "sha256-jWA80CfC+4svV+2BxdI6sRBGm02PaWfaBXasTR8GZwY=";
+    })
   ];
 
   nativeBuildInputs = [ makeWrapper ];
