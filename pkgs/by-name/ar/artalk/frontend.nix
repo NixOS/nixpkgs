@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_10;
     fetcherVersion = 4;
-    hash = "sha256-rs3isWKlV+RGA3shYZZpNImn9xJ67vpXoJmQoO6y2cE=";
+    hash = "sha256-F8cjMvlZjGOdANJb3/1+eIQYn8eeJEJ8N3kR7hluTNA=";
   };
 
   # vite-plugin-checker spawns a chokidar watcher during the build, which on
@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preBuild
 
     pnpm build:all
-    pnpm build:plugin-kit
+    pnpm build:plugins
     pnpm build:auth
 
     runHook postBuild
@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mkdir -p $out/{dist/{i18n,plugins},sidebar}
 
     # dist
-    cp ./ui/artalk/dist/{Artalk,ArtalkLite}.{css,iife.js,js} $out/dist
+    cp ./ui/artalk/dist/{Artalk,ArtalkLite}.{css,js} $out/dist
     cp ./ui/artalk/dist/i18n/*.js $out/dist/i18n
     cp ./ui/plugin-*/dist/*.js $out/dist/plugins
 
