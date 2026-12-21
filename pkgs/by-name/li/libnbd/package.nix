@@ -5,6 +5,7 @@
   bash-completion,
   pkg-config,
   perl,
+  bashNonInteractive,
   buildPythonBindings ? false,
   buildOcamlBindings ? false,
   disableFuse ? stdenv.hostPlatform.isDarwin,
@@ -26,8 +27,8 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [
-    bash-completion
     pkg-config
+    gnutls # certtool, psktool
     perl
     autoreconfHook
   ]
@@ -41,10 +42,15 @@ stdenv.mkDerivation rec {
   );
 
   buildInputs = [
+    bashNonInteractive
+    bash-completion
     gnutls
     libxml2
   ]
+  ++ lib.optionals buildPythonBindings [ python3 ]
   ++ lib.optionals (!disableFuse) [ fuse3 ];
+
+  strictDeps = true;
 
   postPatch = lib.optionalString buildOcamlBindings ''
     substituteInPlace ocaml/Makefile.am \
