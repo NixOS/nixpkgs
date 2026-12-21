@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   withAi ? false,
+  withWayland ? stdenv.hostPlatform.isLinux,
 
   # nativeBuildInputs
   cmake,
@@ -13,6 +14,8 @@
   perl,
   pkg-config,
   wrapGAppsHook3,
+  # Linux only
+  wayland-scanner,
 
   # buildInputs
   SDL2,
@@ -66,14 +69,14 @@ let
   pugixml-shared = pugixml.override { shared = true; };
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "5.6.2";
+  version = "5.8.0";
   pname = "darktable";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/darktable-org/darktable/releases/download/release-${finalAttrs.version}/darktable-${finalAttrs.version}.tar.xz";
-    hash = "sha256-0tqSxnBAHTULV2Qx8h5YvuQDSOH1B4IBqKG4wnBYWDQ=";
+    hash = "sha256-nZfPPDrfJg79ccx5zqmsBmxtg5XpZ+umTM8goOMnMa8=";
   };
 
   nativeBuildInputs = [
@@ -86,6 +89,9 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     pkg-config
     wrapGAppsHook3
+  ]
+  ++ lib.optionals withWayland [
+    wayland-scanner
   ];
 
   buildInputs = [
@@ -142,6 +148,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Ensure we always use nixpkgs' versions of libraw and lua
     (lib.cmakeBool "DONT_USE_INTERNAL_LIBRAW" true)
     (lib.cmakeBool "DONT_USE_INTERNAL_LUA" true)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    (lib.cmakeBool "USE_WAYLAND" withWayland)
   ]
   ++ lib.optionals withAi [
     (lib.cmakeBool "USE_AI" true)
