@@ -16,14 +16,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "proton-vpn";
-  version = "4.20.0";
+  version = "4.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "proton-vpn-gtk-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r3vJSDZGCXVQlls0Wxjix7aMiTJ9l6EfwRlpMbJVing=";
+    hash = "sha256-wLv2gfQDCn7fYjxkJuOlYmrpwaJ6tbssFYdRDLJvGvs=";
   };
 
   nativeBuildInputs = [
