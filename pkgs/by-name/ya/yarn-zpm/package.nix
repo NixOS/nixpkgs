@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yarn-zpm";
-  version = "6.0.0-rc.24";
+  version = "6.0.0-rc.25";
 
   src = fetchFromGitHub {
     owner = "yarnpkg";
     repo = "zpm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k6Rm41y2eCUth3gwOmr2OuJ6ncbCAYxpxAObrqLK8TY=";
+    hash = "sha256-ZMDwhxNA5/FDFWVrHm/YbDuZlGmQFp4bWqueoFPLja0=";
   };
 
-  cargoHash = "sha256-k50inYT5gIZhq82SzScmIYztHlcfbx/Whqirp4VMXEU=";
+  cargoHash = "sha256-56rayRCIVIB7fvzm0D/ph5JHNU3ePGP6itX59XEY9Jo=";
 
   cargoBuildFlags = [ "--package=zpm" ];
   cargoTestFlags = [ "--package=zpm" ];
@@ -83,8 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
             nodeLinker: node-modules
             EOF
             export YARN_ENABLE_TELEMETRY=0
-            echo "26.14.0" > .node-version
-            yarn init
+            yarn init --no-node-version
             jq -e '.packageManager == "yarn@${finalAttrs.finalPackage.version}.local"' package.json
             jq '. + {workspaces: ["workspace-test"]}' package.json > package.json.tmp
             mv package.json.tmp package.json
