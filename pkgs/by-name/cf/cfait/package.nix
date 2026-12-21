@@ -21,14 +21,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cfait";
-  version = "1.2.1";
+  version = "1.2.3";
   __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "trougnouf";
     repo = "cfait";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y5O6+bsfoNC52+YTgptfH8Rv7IORN/m2MwzXh39ofXk=";
+    hash = "sha256-jDr0z5Z+CWuhzYS1WwNjnBbZLA5onjpvbshnqzzcYk8=";
   };
 
   nativeBuildInputs = [
