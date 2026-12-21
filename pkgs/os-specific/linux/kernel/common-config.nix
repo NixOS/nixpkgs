@@ -697,6 +697,9 @@ let
 
       # DAX requires 64BIT via ZONE_DEVICE and MEMORY_HOTPLUG.
       FS_DAX = lib.mkIf stdenv.hostPlatform.is64bit yes;
+      # DAX for virtiofs guests.
+      # Renamed from FUSE_DAX in 7.4, which made it no longer `default y`
+      FUSE_VDAX = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "7.4" yes);
 
       TMPFS = yes;
       TMPFS_POSIX_ACL = yes;
@@ -1085,6 +1088,7 @@ let
       # Enable the 9P cache to speed up NixOS VM tests.
       "9P_FSCACHE" = option yes;
       "9P_FS_POSIX_ACL" = option yes;
+      NET_9P_VSOCK = whenAtLeast "7.4" yes;
     };
 
     huge-page = {
@@ -1264,6 +1268,7 @@ let
         SERIAL_DEV_CTRL_TTYPORT = yes; # enables support for TTY serial devices
 
         BT_HCIBTUSB_MTK = yes; # MediaTek protocol support
+        BT_HCIBTUSB_QCOM = whenAtLeast "7.4" yes; # Qualcomm protocol support (QCC2072)
 
         BT_HCIUART = module; # required for BT devices with serial port interface (QCA6390)
         BT_HCIUART_BCM = option yes; # Broadcom Bluetooth support
@@ -1308,6 +1313,8 @@ let
 
         # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
         LEDS_BRIGHTNESS_HW_CHANGED = yes;
+        # Defaults to LEDS_BRIGHTNESS_HW_CHANGED
+        LEDS_TRIGGERS_HW_CHANGED = whenAtLeast "7.4" yes;
 
         KEXEC_FILE = option yes;
         KEXEC_JUMP = option yes;
