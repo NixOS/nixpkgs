@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  fetchpatch,
   fetchurl,
   replaceVars,
   buildPackages,
@@ -60,6 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # Reserve space for install_name_tool when linking Swift binaries.
+    (fetchpatch {
+      url = "https://github.com/Kitware/CMake/commit/e21ddd46daad4a6d094a0f98ecbc80d551ce1b7e.patch";
+      hash = "sha256-xi9PUr6kIzkmoNK/2hjsw1j3Bqke7gRLeUnNsYDnM3M=";
+    })
+
     # Add NIXPKGS_CMAKE_PREFIX_PATH to cmake which is like CMAKE_PREFIX_PATH
     # except it is not searched for programs
     ./nixpkgs-cmake-prefix-path.patch
