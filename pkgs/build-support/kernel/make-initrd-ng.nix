@@ -53,7 +53,7 @@ in
 
   # Attribute set of { "/path" = "target"; } symlinks to create as is,
   # e.g. relative symlinks that do not point into the nix store.
-  symlinks ? { },
+  symlinks,
 
   # List of uncompressed cpio files to prepend to the initramfs. This
   # can be used to add files in specified paths without them becoming
