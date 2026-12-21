@@ -41,6 +41,8 @@ buildPythonPackage rec {
     ./pytest9-compat.patch
     # api compat with aioquic 1.7
     ./aioquic-1.7-compat.patch
+    # test compat with aioquic 1.9
+    ./aioquic-1.9-compat.patch
   ];
 
   build-system = [ setuptools ];
