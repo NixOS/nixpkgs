@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "lue";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paulilaaso";
     repo = "lue";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tscMjgJ1YxJ96BMGbxlsa12bXJtFRTAjyxsFuvNkzYI=";
+    hash = "sha256-V5LbCWa1EJdEWAY6yOuSti3H2cIpIoRF207KdSjlwpc=";
   };
 
   build-system = with python3.pkgs; [
