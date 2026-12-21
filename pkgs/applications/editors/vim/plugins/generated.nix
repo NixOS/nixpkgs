@@ -10086,12 +10086,12 @@ final: prev: {
 
   mini-align = buildVimPlugin {
     pname = "mini.align";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.align";
-      tag = "v0.18.0";
-      hash = "sha256-0YVTahHSbzhEEpw9zYfGljxx+ufsuZ0qWiu2SZzTD9U=";
+      tag = "v0.19.0";
+      hash = "sha256-R1Lcc447umgJ/63CNCnFdagyE6x815PuhMDRcF0OMkM=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.align/";
     meta.license = getLicenseFromSpdxId "MIT";
