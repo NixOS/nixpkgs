@@ -1882,7 +1882,20 @@ distPhase
 ```
 
 
+## Extra shell functions and utilities {#ssec-extra-functions}
+
+The following functions aren't part of the standard environment directly, but can be accessed by including them as dependencies when calling `mkDerivation`.
+
+
 ### `makeWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeWrapper}
+
+To use this function, include the `makeWrapper` dependency like so:
+
+```nix
+stdenv.mkDerivation {
+  nativeBuildInputs = [ pkgs.makeWrapper ];
+}
+```
 
 Constructs a wrapper for a program with various possible arguments. It is defined as part of 2 setup-hooks named `makeWrapper` and `makeBinaryWrapper` that implement the same bash functions. Hence, to use it you have to add `makeWrapper` to your `nativeBuildInputs`. Here's an example usage:
 
@@ -1920,7 +1933,29 @@ Using the `makeBinaryWrapper` implementation is usually preferred, as it creates
 However, `makeWrapper` is more flexible and implements more arguments.
 Use `makeWrapper` if you need the wrapper to use shell features (e.g. look up environment variables) at runtime.
 
+### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
+
+To use this function, include the `makeWrapper` dependency like so:
+
+```nix
+stdenv.mkDerivation {
+  nativeBuildInputs = [ pkgs.makeWrapper ];
+}
+```
+
+Convenience function for `makeWrapper` that replaces `<executable>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation) and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
+
+If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+
 ### `remove-references-to -t` \<storepath\> [ `-t` \<storepath\> ... ] \<file\> ... {#fun-remove-references-to}
+
+To use this function, include the `removeReferencesTo` dependency like so:
+
+```nix
+stdenv.mkDerivation {
+  nativeBuildInputs = [ pkgs.removeReferencesTo ];
+}
+```
 
 Removes the references of the specified files to the specified store files. This is done without changing the size of the file by replacing the hash by `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`, and should work on compiled executables. This is meant to be used to remove the dependency of the output on inputs that are known to be unnecessary at runtime. Of course, reckless usage will break the patched programs.
 To use this, add `removeReferencesTo` to `nativeBuildInputs`.
@@ -1934,12 +1969,6 @@ Example removing all references to the compiler in the output:
   '';
 }
 ```
-
-### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
-
-Convenience function for `makeWrapper` that replaces `<executable>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation) and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
-
-If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
 
 ## Package setup hooks {#ssec-setup-hooks}
 
