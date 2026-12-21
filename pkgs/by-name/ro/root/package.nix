@@ -58,7 +58,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "root";
-  version = "6.42.00";
+  version = "6.42.02";
 
   passthru = {
     tests = import ./tests { inherit callPackage; } // {
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://root.cern.ch/download/root_v${finalAttrs.version}.source.tar.gz";
-    hash = "sha256-lkmtFtV3O9BRmetePMoVgIR6MMlZ4+aMNxe0ccFUxLI=";
+    hash = "sha256-hNUEGUpg4SYe8miiit4DuHuiVJJpW3gfkaOi9e8VIr0=";
   };
 
   # Hashes are checked at ROOT build time, so wrong downloads will not be silently accepted
@@ -182,6 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
+    "-DCMAKE_CXX_STANDARD=20"
     "-DClang_DIR=${finalAttrs.clang}/lib/cmake/clang"
     "-Dbuiltin_clang=OFF"
     "-Dbuiltin_llvm=OFF"
