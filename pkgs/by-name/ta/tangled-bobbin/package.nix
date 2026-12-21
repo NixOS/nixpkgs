@@ -10,6 +10,7 @@
   cacert,
   gitMinimal,
   writableTmpDirAsHomeHook,
+  nixosTests,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -46,6 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # Tests start servers on localhost
   __darwinAllowLocalNetworking = true;
+
+  passthru.tests.nixos = nixosTests.tangled-bobbin;
 
   meta = {
     description = "Index of the Tangled network, serving the Tangled API";
