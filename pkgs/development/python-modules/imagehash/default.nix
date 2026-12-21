@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "imagehash";
-  version = "4.3.2";
+  version = "5.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "JohannesBuchner";
     repo = "imagehash";
     tag = "v${version}";
-    hash = "sha256-/kYINT26ROlB3fIcyyR79nHKg9FsJRQsXQx0Bvl14ec=";
+    hash = "sha256-0m81d0/cjJXnIc4bO9fsuNAAf+tEeN21qpWoMwUSw4g=";
   };
 
   build-system = [ setuptools ];
