@@ -144,8 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
       [
         python3
       ]
-    ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
-    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
+    ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
 
   strictDeps = true;
 
@@ -162,8 +161,11 @@ stdenv.mkDerivation (finalAttrs: {
         # wrong, or perhaps there is a way to provide an assert.h.
         "-Wno-error=implicit-function-declaration"
       ]
+      # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
+      ++ lib.optionals (!haveLibc && stdenv.hostPlatform.isFreeBSD) [
+        "-idirafter ${lib.getDev freebsd.include}/include"
+      ]
       ++ lib.optionals (!haveLibc && stdenv.hostPlatform.isOpenBSD) [
-        # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
         "-idirafter ${lib.getDev openbsd.include}/include"
       ]
     );
