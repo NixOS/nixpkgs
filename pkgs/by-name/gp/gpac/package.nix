@@ -10,6 +10,7 @@
   pkg-config,
   zlib,
   ffmpeg-headless,
+  ffmpeg_8-headless,
   freetype,
   libjpeg_turbo,
   libpng,
@@ -42,6 +43,8 @@
 let
   stable = rec {
     version = "26.07.0";
+    # 26.07.0 does not build against ffmpeg 9
+    ffmpeg = ffmpeg_8-headless;
     src = fetchFromGitHub {
       owner = "gpac";
       repo = "gpac";
@@ -86,6 +89,7 @@ let
     };
   };
   unstable = {
+    ffmpeg = ffmpeg-headless;
     version = "26.07.0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "gpac";
@@ -112,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
     cctools
   ]
   ++ lib.optionals withFfmpeg [
-    ffmpeg-headless
+    channelToUse.ffmpeg
   ];
 
   # ref: https://wiki.gpac.io/Build/build/GPAC-Build-Guide-for-Linux/#gpac-easy-build-recommended-for-most-users
