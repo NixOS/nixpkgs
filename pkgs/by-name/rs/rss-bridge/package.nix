@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rss-bridge";
-  version = "2026-09-30";
+  version = "2026-12-19";
 
   src = fetchFromGitHub {
     owner = "RSS-Bridge";
     repo = "rss-bridge";
     rev = finalAttrs.version;
-    sha256 = "sha256-QHIfCe6bP/m+UTC5bZUh94fxM3gAtEvWDkf3MyaGb7I=";
+    sha256 = "sha256-IWUE73LFHVZ0dcoXputnsLSmM9wlHbvrNuwqYhqpRqU=";
   };
 
   installPhase = ''
