@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-fireworks";
-  version = "1.8.0";
+  version = "1.8.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-fireworks==${finalAttrs.version}";
-    hash = "sha256-HdvLQHazyvh9E0EGnX6GPAVFTiW6FDpsRQO7fTqc3ZE=";
+    hash = "sha256-jIEPYZmj0uHlcI05m7XhXaMgnQa9AJtza29hK29zmqU=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/partners/fireworks";
