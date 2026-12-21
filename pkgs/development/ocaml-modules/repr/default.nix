@@ -38,6 +38,8 @@ buildDunePackage {
     optint
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Dynamic type representations. Provides no stability guarantee";
     homepage = "https://github.com/mirage/repr";
