@@ -660,11 +660,17 @@ lib.mapAttrs mkLicense (
     fraunhofer-fdk = {
       fullName = "Fraunhofer FDK AAC Codec Library";
       spdxId = "FDK-AAC";
+      # "You may use this FDK AAC Codec software or modifications thereto only for
+      # purposes that are authorized by appropriate patent licenses."
+      needsPatentGrant = true;
     };
 
     fraunhofer-fdk-mpeg-h = {
       fullName = "Fraunhofer FDK MPEG-H Software";
       spdxId = "FDK-MPEG-H";
+      # "You may use this Fraunhofer FDK MPEG-H Software or modifications thereto
+      # only for purposes that are authorized by appropriate patent licenses."
+      needsPatentGrant = true;
     };
 
     free = {
