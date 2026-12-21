@@ -57,13 +57,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shairport-sync";
-  version = "5.8.2";
+  version = "5.9";
 
   src = fetchFromGitHub {
     repo = "shairport-sync";
     owner = "mikebrady";
     tag = finalAttrs.version;
-    hash = "sha256-c1wNX/XxnYOybd0uFZr+C+ZgM8YxiCS+DTJvDlSp6ps=";
+    hash = "sha256-q7S61VmXdR6gWl8E/6ShmS++anHcSAJwDxMNZ2mmtRY=";
   };
 
   nativeBuildInputs = [
