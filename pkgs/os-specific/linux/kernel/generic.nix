@@ -2,17 +2,9 @@
   buildPackages,
   pkgsBuildBuild,
   callPackage,
-  bison ? null,
-  flex ? null,
-  gmp ? null,
-  libmpc ? null,
-  mpfr ? null,
-  pahole,
   lib,
   stdenv,
   rustc-unwrapped,
-  rustPlatform,
-  rust-bindgen-unwrapped,
   # testing
   emptyFile,
   nixos,
@@ -142,7 +134,8 @@ lib.makeOverridable (
     configfile = stdenv.mkDerivation {
       pname = "linux-config";
       inherit version;
-      inherit (kernel) src depsBuildBuild nativeBuildInputs;
+      inherit (kernel) src depsBuildBuild;
+      nativeBuildInputs = kernel.configBuildInputs;
       patches = kernel.commonPatches ++ [ ./nixpkgs-config.patch ];
       postPatch = "patchShebangs scripts";
 
@@ -150,7 +143,7 @@ lib.makeOverridable (
         inherit ignoreConfigErrors;
         AUTO_MODULES = autoModules;
         PREFER_BUILTIN = preferBuiltin;
-        RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+        inherit (kernel.env) RUST_LIB_SRC;
         NIXPKGS_GENERATOR = "${./generate-config.py}";
       };
 
@@ -160,11 +153,14 @@ lib.makeOverridable (
         [ extraConfig ] ++ map (p: p.extraConfig or "") kernelPatches
       );
 
-      makeFlags = kernel.commonMakeFlags ++ [
-        "O=$(buildRoot)"
-        "ARCH=${kernelArch}"
-        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-      ];
+      makeFlags =
+        kernel.toolchainFlags
+        ++ extraMakeFlags
+        ++ [
+          "O=$(buildRoot)"
+          "ARCH=${kernelArch}"
+          "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+        ];
       buildFlags = [ defconfig ];
       preBuild = ''
         export buildRoot="''${buildRoot:-build}"

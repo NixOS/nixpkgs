@@ -19,7 +19,6 @@
   zlib,
   pahole,
   kmod,
-  fetchpatch,
   rustc-unwrapped,
   rust-bindgen-unwrapped,
   rustPlatform,
@@ -123,14 +122,21 @@ lib.makeOverridable (
     # Some entries only supply configuration settings.
     commonPatches = lib.filter (p: p != null) (map (p: p.patch) kernelPatches);
 
-    commonMakeFlags = import ./common-flags.nix {
-      inherit
-        lib
-        stdenv
-        buildPackages
-        extraMakeFlags
-        ;
-    };
+    toolchainFlags = import ./common-flags.nix { inherit lib stdenv buildPackages; };
+    commonMakeFlags =
+      toolchainFlags
+      ++ [
+        "ARCH=${stdenv.hostPlatform.linuxArch}"
+        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+
+        # Override the kernel module signing rule to use kmodigest instead.
+        # This works for both in‐tree and external modules. Because not every
+        # external module package has structured attributes enabled yet, we
+        # need to use the Kbuild `$(space)` variable to keep this from
+        # splitting into multiple arguments.
+        "cmd_sign=${lib.getExe buildPackages.kmodigest}$(space)$@"
+      ]
+      ++ extraMakeFlags;
 
     config =
       let
@@ -156,6 +162,23 @@ lib.makeOverridable (
     isModular = config.isYes "MODULES";
     withRust = config.isYes "RUST";
 
+    rustBuildInputs = optionals withRust [
+      rustc-unwrapped
+      rust-bindgen-unwrapped
+    ];
+
+    # Build conf, run the configuration scripts and probe the same tools
+    # (including OpenSSL, pahole and Rust) as the kernel build.
+    configBuildInputs = [
+      bison
+      flex
+      perl
+      openssl
+      python3Minimal
+      pahole
+    ]
+    ++ rustBuildInputs;
+
     # Dependencies that are required to build kernel modules
     moduleBuildDependencies = [
       pahole
@@ -170,10 +193,7 @@ lib.makeOverridable (
       } ./setup-module-compression.sh)
       zstd
     ]
-    ++ optionals withRust [
-      rustc-unwrapped
-      rust-bindgen-unwrapped
-    ];
+    ++ rustBuildInputs;
 
     # Some image types need special install targets
     installTargetFor =
@@ -295,28 +315,18 @@ lib.makeOverridable (
     ];
 
     depsBuildBuild = [ buildPackages.stdenv.cc ];
-    nativeBuildInputs = [
-      bison
-      flex
-      perl
+    nativeBuildInputs = configBuildInputs ++ [
       bc
-      openssl
       rsync
       gmp
       libmpc
       mpfr
       elfutils
       zstd
-      python3Minimal
       kmod
       hexdump
       cpio
-      pahole
       zlib
-    ]
-    ++ optionals withRust [
-      rustc-unwrapped
-      rust-bindgen-unwrapped
     ];
 
     env = {
@@ -540,7 +550,7 @@ lib.makeOverridable (
 
       if [[ -v modules ]]; then
         # Replace the individual kmodigest single‐module certificates (see
-        # `common-flags.nix`) with a concatenated `modules.cer`.
+        # `commonMakeFlags`) with a concatenated `modules.cer`.
         cd -- "$modules/lib/modules/${modDirVersion}"
         sed 's/$/\.cer/' modules.order | xargs -d'\n' cat > modules.cer
         sed 's/$/\.cer/' modules.order | xargs -d'\n' rm
@@ -570,6 +580,8 @@ lib.makeOverridable (
         buildDTBs
         moduleBuildDependencies
         stdenv
+        toolchainFlags
+        configBuildInputs
         commonMakeFlags
         commonPatches
         ;
