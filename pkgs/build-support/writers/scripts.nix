@@ -1345,6 +1345,9 @@ rec {
       fsi = writeBash "fsi" ''
         set -euo pipefail
         export HOME=$NIX_BUILD_TOP/.home
+        # dotnet fails with "The user's home directory could not be determined"
+        # when $HOME doesn't exist
+        mkdir -p "$HOME"
         export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
         export DOTNET_CLI_TELEMETRY_OPTOUT=1
         export DOTNET_NOLOGO=1
