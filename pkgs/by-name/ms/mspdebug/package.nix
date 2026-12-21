@@ -16,14 +16,17 @@ assert stdenv.hostPlatform.isDarwin -> hidapi != null && pkg-config != null;
 assert enableReadline -> readline != null;
 assert enableMspds -> mspds != null;
 
-stdenv.mkDerivation rec {
-  version = "0.26";
+stdenv.mkDerivation (finalAttrs: {
   pname = "mspdebug";
+  version = "0.26";
+
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "dlbeer";
     repo = "mspdebug";
-    rev = "v${version}";
-    sha256 = "sha256-4TisC0Nm3lYMWCJ3TtaHDAfLDejMQZJIruh2f7fCndU=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4TisC0Nm3lYMWCJ3TtaHDAfLDejMQZJIruh2f7fCndU=";
   };
 
   enableParallelBuilding = true;
@@ -49,7 +52,7 @@ stdenv.mkDerivation rec {
   postFixup = lib.optionalString (enableMspds && stdenv.hostPlatform.isDarwin) ''
     # autoPatchelfHook only works on linux so...
     for dep in $runtimeDependencies; do
-      install_name_tool -add_rpath $dep/lib $out/bin/$pname
+      install_name_tool -add_rpath $dep/lib $out/bin/${finalAttrs.pname}
     done
   '';
 
@@ -64,8 +67,8 @@ stdenv.mkDerivation rec {
     description = "Free programmer, debugger, and gdb proxy for MSP430 MCUs";
     mainProgram = "mspdebug";
     homepage = "https://dlbeer.co.nz/mspdebug/";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ aerialx ];
   };
-}
+})
