@@ -1047,6 +1047,7 @@
   ./services/misc/tandoor-recipes.nix
   ./services/misc/tangled-bobbin.nix
   ./services/misc/tangled-knot.nix
+  ./services/misc/tangled-spindle.nix
   ./services/misc/taskchampion-sync-server.nix
   ./services/misc/taskserver
   ./services/misc/tautulli.nix

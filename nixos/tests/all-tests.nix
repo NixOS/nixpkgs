@@ -1909,6 +1909,7 @@ in
   tang = runTest ./tang.nix;
   tangled-bobbin = runTest ./tangled-bobbin.nix;
   tangled-knot = runTest ./tangled-knot.nix;
+  tangled-spindle = runTest ./tangled-spindle.nix;
   taskchampion-sync-server = runTest ./taskchampion-sync-server.nix;
   taskserver = runTest ./taskserver.nix;
   tayga = runTest ./tayga.nix;

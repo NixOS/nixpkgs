@@ -7,6 +7,7 @@
   sqlite,
   gitMinimal,
   nix-update-script,
+  nixosTests,
 }:
 
 let
@@ -57,6 +58,7 @@ buildGoModule (finalAttrs: {
 
   passthru = {
     inherit hydrant-ffi;
+    tests.nixos = nixosTests.tangled-spindle;
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"
