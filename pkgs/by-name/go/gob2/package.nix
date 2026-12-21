@@ -9,26 +9,31 @@
   gnome,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "gob2";
   version = "2.0.20";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
-    url = "mirror://gnome/sources/gob2/${lib.versions.majorMinor version}/gob2-${version}.tar.xz";
-    sha256 = "5fe5d7990fd65b0d4b617ba894408ebaa6df453f2781c15a1cfdf2956c0c5428";
+    url = "mirror://gnome/sources/gob2/${lib.versions.majorMinor finalAttrs.version}/gob2-${finalAttrs.version}.tar.xz";
+    hash = "sha256-X+XXmQ/WWw1LYXuolECOuqbfRT8ngcFaHP3ylWwMVCg=";
   };
 
   # configure script looks for d-bus but it is only needed for tests
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
-    glib
+  nativeBuildInputs = [
+    pkg-config
     bison
     flex
+  ];
+  buildInputs = [
+    glib
   ];
 
   passthru = {
     updateScript = gnome.updateScript {
-      packageName = pname;
+      packageName = finalAttrs.pname;
       versionPolicy = "none";
     };
   };
@@ -40,4 +45,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
   };
-}
+})
