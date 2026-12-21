@@ -223,8 +223,8 @@ in
       "sha256-RLs9o+ADOzY2iC1U9btcxxP4Pw2R35dRSxsXyaKMKuk=";
 
   mypy-boto3-cloudformation =
-    buildMypyBoto3Package "cloudformation" "1.45.0"
-      "sha256-b+UG5/DicKxEW60MSg4NP7N1zYRVCf8+IsNYGbhKQcc=";
+    buildMypyBoto3Package "cloudformation" "1.45.4"
+      "sha256-5Hd+BZrnnGDHF+2jRAXh1LwQ+YzpN8nHQqA4HYGQz0s=";
 
   mypy-boto3-cloudfront =
     buildMypyBoto3Package "cloudfront" "1.45.3"
