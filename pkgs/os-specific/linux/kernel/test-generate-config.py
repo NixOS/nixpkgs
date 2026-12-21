@@ -78,6 +78,27 @@ ADDR hex 0
                 self.write(".config", config)
                 self.run_generator("check")
 
+    def test_validation(self):
+        self.settings("DRIVER n\nMISSING n\nOPTIONAL? y\nSIZE 1\nTEXT value\n")
+        self.write(".config", 'CONFIG_SIZE=0\nCONFIG_TEXT=""\n')
+        errors = self.run_generator("check", success=False)
+        self.assertNotIn("DRIVER", errors)
+        self.assertIn("error: unused option: MISSING", errors)
+        self.assertIn("warning: unused option: OPTIONAL", errors)
+        self.assertIn("wanted '1', got '0'", errors)
+        self.assertIn("wanted 'value', got ''", errors)
+        self.env["ignoreConfigErrors"] = "1"
+        self.assertNotIn("error:", self.run_generator("check"))
+
+    def test_legacy_overrides(self):
+        self.settings("TEXT one\nTEXT two words # comment\nADDR ff", TEXT="original")
+        config = self.merge()
+        self.assertEqual(config, 'CONFIG_TEXT="two words"\nCONFIG_ADDR=0xff\n')
+        self.write(".config", config)
+        self.run_generator("check")
+        self.settings("TEXT? ok\nBAD=value")
+        self.assertIn("line 2", self.run_generator("merge", success=False))
+
     def test_choices(self):
         self.write("defconfig", "CONFIG_FIRST=y\nCONFIG_OTHER=y\n")
         self.settings("SECOND y")

@@ -97,6 +97,8 @@ def merge(seed, settings, types, choices, transitional, auto_modules, prefer_bui
             continue  # Report unknown options together during validation.
         if kind == "string":
             value = '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+        elif kind == "hex" and re.fullmatch(r"[0-9A-Fa-f]+", value):
+            value = "0x" + value
         yield f"CONFIG_{name}={value}"
 
 
@@ -112,7 +114,18 @@ def check(config, settings, types, ignore_errors):
     failed = False
     for name, (wanted, optional) in sorted(settings.items()):
         got = actual.get(name)
+        # Kconfig omits disabled options when their dependencies are unmet.
+        # Still catch misspelled or removed symbols, even for an explicit n.
+        if got is None and wanted == "n" and types.get(name) in ("bool", "tristate"):
+            continue
         if got == wanted:
+            continue
+        if (
+            types.get(name) == "hex"
+            and got is not None
+            and re.fullmatch(r"[0-9a-fA-F]+", wanted)
+            and got == "0x" + wanted
+        ):
             continue
         if got is None:
             reason = "unmet dependencies" if name in types else "unknown symbol"

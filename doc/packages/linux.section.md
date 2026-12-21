@@ -19,6 +19,10 @@ With `autoModules = true`, the builder requests modules wherever possible unless
 Set `preferBuiltin = true` to keep built-in defaults when automatically selecting modules.
 Kconfig still enforces dependencies. For example, a driver that depends on a module may itself only be available as a module.
 
+The builder checks the resulting configuration against your settings.
+An explicit `lib.kernel.no` is satisfied if Kconfig omits a known boolean or tristate option because its dependencies are disabled.
+Unknown options still produce an error unless marked with `lib.kernel.option` or covered by `ignoreConfigErrors`.
+
 :::{.example #ex-overriding-kernel-derivation}
 
 # Overriding the kernel derivation
