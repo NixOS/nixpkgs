@@ -12,18 +12,18 @@ let
 in
 php.buildComposerProject2 (finalAttrs: {
   pname = "grocy";
-  version = "4.8.0";
+  version = "4.8.1";
 
   src = fetchFromGitHub {
     owner = "grocy";
     repo = "grocy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3q9jRmN9ORfZfPfApMbHjb0xucyyPI5mt5zO1ZcLx8k=";
+    hash = "sha256-ngUw6GwyrxRbBQWlvfgSfoMnvgUvNR/1T1aMPCCOYp8=";
   };
 
   # Upstream composer.json file is missing the name, description and license fields
   composerStrictValidation = false;
-  vendorHash = "sha256-/mTj5GO2qn/QZCpbdV8b1Mm2rYx0fQ4j9ulE8jz5KKI=";
+  vendorHash = "sha256-AiVNHgeA5ThHgUcHQ3W43/86HqQQS8G/o+CtMCkbb5g=";
 
   offlineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";

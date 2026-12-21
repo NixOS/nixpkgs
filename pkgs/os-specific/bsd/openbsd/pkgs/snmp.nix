@@ -2,18 +2,12 @@
   lib,
   mkDerivation,
   libressl,
-  libutil,
 }:
 
 mkDerivation {
   path = "usr.bin/snmp";
 
-  buildInputs = [
-    libressl
-    libutil
-  ];
-
-  makeFlags = [ "DPADD=" ];
+  buildInputs = [ libressl ];
 
   meta = {
     description = "Simple Network Management Protocol (SNMP) client";
