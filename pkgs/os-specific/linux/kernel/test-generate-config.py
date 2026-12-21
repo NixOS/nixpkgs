@@ -166,6 +166,24 @@ config NEW_TEXT
         )
         self.assertNotIn("CONFIG_DRIVER=m", self.run_kconfig(""))
         self.assertIn("CONFIG_DRIVER=m", self.run_kconfig("CONFIG_OLD_NAME=m\n"))
+        self.settings("OLD_NAME m", OLD_TEXT="legacy # value")
+        config = self.run_kconfig("# CONFIG_OLD_NAME is not set\n")
+        self.assertIn("CONFIG_DRIVER=m", config)
+        self.assertIn('CONFIG_NEW_TEXT="legacy # value"', config)
+        self.assertFalse(any("CONFIG_OLD_" in line for line in config))
+        self.settings("OLD_TEXT legacy", OLD_NAME="n", NEW_TEXT="current")
+        config = self.run_kconfig("CONFIG_OLD_NAME=m\n")
+        self.assertNotIn("CONFIG_DRIVER=m", config)
+        self.assertIn("# CONFIG_NEW_NAME is not set", config)
+        self.assertIn('CONFIG_NEW_TEXT="current"', config)
+        self.settings("OLD_NAME? y")
+        self.assertIn("CONFIG_NEW_NAME=y", self.run_kconfig(""))
+
+    def test_invalid_transitional_value(self):
+        self.write(".nixpkgs-symbols", "OLD bool 0 transitional\n")
+        self.settings("OLD m")
+        self.write(".config", "")
+        self.assertIn("invalid bool", self.run_generator("check", success=False))
 
     @unittest.skipUnless("KCONFIG_CONF" in os.environ, "requires patched Kconfig")
     def test_dependent_defaults(self):

@@ -102,7 +102,7 @@ def merge(seed, settings, types, choices, transitional, auto_modules, prefer_bui
         yield f"CONFIG_{name}={value}"
 
 
-def check(config, settings, types, ignore_errors):
+def check(config, settings, types, transitional, ignore_errors):
     actual = {}
     for line in config:
         name, value = parse_line(line)
@@ -127,7 +127,23 @@ def check(config, settings, types, ignore_errors):
             and got == "0x" + wanted
         ):
             continue
-        if got is None:
+        if name in transitional:
+            # Only the replacement can appear in .config. It can also have
+            # its own override, so validate the input independently.
+            kind = types[name]
+            if re.fullmatch(
+                {
+                    "bool": "[yn]",
+                    "tristate": "[ymn]",
+                    "integer": "-?(0|[1-9][0-9]*)",
+                    "hex": "(0[xX])?[0-9a-fA-F]+",
+                    "string": ".*",
+                }[kind],
+                wanted,
+            ):
+                continue
+            message = f"invalid {kind} for transitional option {name}: {wanted!r}"
+        elif got is None:
             reason = "unmet dependencies" if name in types else "unknown symbol"
             message = f"unused option: {name} ({reason}, wanted {wanted!r})"
         else:
@@ -150,6 +166,7 @@ def main(mode):
             Path(".config").read_text().splitlines(),
             settings,
             types,
+            transitional,
             os.environ.get("ignoreConfigErrors") == "1",
         )
 
