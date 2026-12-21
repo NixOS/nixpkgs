@@ -10338,12 +10338,12 @@ final: prev: {
 
   mini-git = buildVimPlugin {
     pname = "mini-git";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini-git";
-      tag = "v0.18.0";
-      hash = "sha256-Xu3yiQU1ibvq1skFiyie5IkHWGU7UQ46jChyO3hrgZw=";
+      tag = "v0.19.0";
+      hash = "sha256-JPYtNYATR8JaOzi7YEoyD4Ud65bsEsf+V+YoagLrUEM=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini-git/";
     meta.license = getLicenseFromSpdxId "MIT";
