@@ -9,14 +9,14 @@
   camlp-streams,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-lablgl";
   version = "1.07";
 
   src = fetchFromGitHub {
     owner = "garrigue";
     repo = "lablgl";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-GiQKHMn5zHyvDrA2ve12X5YTm3/RZp8tukIqifgVaW4=";
   };
 
@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
     cp ./META $out/lib/ocaml/${ocaml.version}/site-lib/lablgl
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OpenGL bindings for ocaml";
     homepage = "http://wwwfun.kurims.kyoto-u.ac.jp/soft/lsl/lablgl.html";
@@ -73,6 +75,5 @@ stdenv.mkDerivation rec {
       vbgl
     ];
     mainProgram = "lablglut";
-    broken = lib.versionOlder ocaml.version "4.06";
   };
-}
+})
