@@ -52,6 +52,10 @@ buildGoModule (finalAttrs: {
         "TestCapabilityTableMatchesCaptures"
         "TestCategoryAndTagRulesMatchQBittorrent"
         "TestStatusRuleMatchesQBittorrent"
+      ]
+      # Creates a symlink differing only in case, which fails on case-insensitive filesystems
+      ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+        "TestExecuteScan_KeepsFilesOfAPeerBehindASymlink/local,_peer_spells_the_scan_root_in_another_case"
       ];
     in
     [ "-skip=^${lib.join "$|^" skippedTests}$" ];
