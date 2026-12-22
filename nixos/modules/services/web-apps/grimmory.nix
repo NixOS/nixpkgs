@@ -225,6 +225,12 @@ in
 
       environment = cfg.environment;
 
+      # Grimmory looks up `kepubify` (KEPUB conversion) and `ffprobe` (via ffmpeg-headless) on PATH.
+      path = [
+        pkgs.kepubify
+        pkgs.ffmpeg-headless
+      ];
+
       script =
         if cfg.database.passwordFile != null then
           ''
