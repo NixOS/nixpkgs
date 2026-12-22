@@ -13,6 +13,9 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
+  strictDeps = true;
+  __structuredAttrs = true;
+
   pname = "bitchord";
   version = "1.12";
 
