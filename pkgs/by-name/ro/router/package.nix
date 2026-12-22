@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   callPackage,
   fetchFromGitHub,
   rustPlatform,
@@ -7,6 +8,8 @@
   pkg-config,
   protobuf,
   elfutils,
+  rust-jemalloc-sys,
+  zstd,
   nix-update-script,
   testers,
   router,
@@ -33,6 +36,10 @@ rustPlatform.buildRustPackage rec {
 
   buildInputs = [
     elfutils
+    zstd
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    rust-jemalloc-sys
   ];
 
   # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
