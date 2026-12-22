@@ -283,6 +283,16 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   preBuild = ''
+    ${lib.optionalString isLinux ''
+      # Match libuv's C bindings when the target headers define EFTYPE.
+      # Bun's Rust table unconditionally uses libuv's fallback value.
+      eftype=$("$CC" -E -dM -include errno.h -x c /dev/null | awk '$2 == "EFTYPE" { print $3 }')
+      if [ -n "$eftype" ]; then
+        substituteInPlace src/errno/uv.rs \
+          --replace-fail 'UV_EFTYPE: c_int = -4028;' "UV_EFTYPE: c_int = -$eftype;"
+      fi
+    ''}
+
     cp -R "${nodeModules}/." .
     chmod -R u+w node_modules packages/{bun-error,bun-types}/node_modules src/node-fallbacks/node_modules
 
