@@ -4,6 +4,7 @@
   kernel,
   kernelModuleMakeFlags,
   lib,
+  kmod,
 }:
 
 let
@@ -26,6 +27,10 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "pic" ];
 
+  prePatch = ''
+    substituteInPlace udev/99-vendor-reset.rules --replace-fail /sbin/modprobe ${kmod}/bin/modprobe
+  '';
+
   makeFlags = kernelModuleMakeFlags ++ [
     "KVER=${kernel.modDirVersion}"
     "KDIR=${KDIR}/build"
@@ -40,6 +45,11 @@ stdenv.mkDerivation {
     "${KDIR}/build"
     "M=$(PWD)"
   ];
+
+  postInstall = ''
+    mkdir -p $out/lib/udev/rules.d/
+    install -Dm444 udev/99-vendor-reset.rules $out/lib/udev/rules.d/
+  '';
 
   meta = {
     description = "Linux kernel vendor specific hardware reset module";
