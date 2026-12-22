@@ -28022,6 +28022,11 @@
     github = "Simarra";
     githubId = 14372987;
   };
+  simon-andrews = {
+    name = "Simon Andrews";
+    github = "simon-andrews";
+    githubId = 4085067;
+  };
   simonchatts = {
     email = "code@chatts.net";
     github = "simonchatts";
