@@ -40,13 +40,15 @@ in
     };
 
     ca = lib.mkOption {
-      defaultText = lib.literalExpression ''"''${cfg.dataDir}/ca.pem"'';
+      default = "${cfg.dataDir}/ca.pem";
+      defaultText = lib.literalExpression ''"''${config.services.cfssl.dataDir}/ca.pem"'';
       type = lib.types.str;
       description = "CA used to sign the new certificate -- accepts '[file:]fname' or 'env:varname'.";
     };
 
     caKey = lib.mkOption {
-      defaultText = lib.literalExpression ''"file:''${cfg.dataDir}/ca-key.pem"'';
+      default = "${cfg.dataDir}/ca-key.pem";
+      defaultText = lib.literalExpression ''"''${config.services.cfssl.dataDir}/ca-key.pem"'';
       type = lib.types.str;
       description = "CA private key -- accepts '[file:]fname' or 'env:varname'.";
     };
@@ -225,11 +227,6 @@ in
           StateDirectoryMode = 700;
         })
       ];
-    };
-
-    services.cfssl = {
-      ca = lib.mkDefault "${cfg.dataDir}/ca.pem";
-      caKey = lib.mkDefault "${cfg.dataDir}/ca-key.pem";
     };
   };
 }
