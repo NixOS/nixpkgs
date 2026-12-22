@@ -15,13 +15,13 @@ let
 
   pkg = buildGoModule (finalAttrs: {
     pname = "arduino-cli";
-    version = "1.6.0";
+    version = "1.6.1";
 
     src = fetchFromGitHub {
       owner = "arduino";
       repo = "arduino-cli";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-l7fVMI3eLWKLENKmg/2rVZboMKpOaDbuv+CQzvfsyBY=";
+      hash = "sha256-hAc4LsxpKvMYRmyEHVtPpx2QNvY4d78inPJjDCoGl0Y=";
     };
 
     nativeBuildInputs = [
@@ -34,7 +34,7 @@ let
 
     subPackages = [ "." ];
 
-    vendorHash = "sha256-JoF5ghe1MfEEdDdgmXm45S7qm2Z6P0IhkY83wzbVSTs=";
+    vendorHash = "sha256-65kfbjFW1cKN91CyGsUVM6UngJjJk12sMLmSiKbBpvQ=";
 
     postPatch =
       let
