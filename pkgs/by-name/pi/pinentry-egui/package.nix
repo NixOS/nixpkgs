@@ -18,7 +18,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pinentry-egui";
-  version = "0.2.1";
+  version = "0.3.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,10 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dsociative";
     repo = "pinentry-egui";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rQqJRhsZXQc7DlpzjAF+r/979bjx1vksPzpjHOYfbjU=";
+    hash = "sha256-ksV1JOE7KuKH3G4NrDxDGxUwtXQ0cfMlu3on1vxagiU=";
   };
 
-  cargoHash = "sha256-UufCu0MIYEN0ezn7y4OSuutiYwkbiCfx0xAHWnMEm3A=";
+  cargoHash = "sha256-ssTeHIOJ3czHxU6WSyLL66zrKIzMSl+FJXKz0dHZOAQ=";
 
   nativeBuildInputs = [ pkg-config ];
 
