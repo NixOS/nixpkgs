@@ -2,28 +2,20 @@
   lib,
   autoreconfHook,
   fetchFromGitHub,
-  fetchpatch,
   stdenv,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cronie";
-  version = "1.7.2";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "cronie-crond";
     repo = "cronie";
-    rev = "cronie-${finalAttrs.version}";
-    hash = "sha256-WrzdpE9t7vWpc8QFoFs+S/HgHwsidRNmfcHp7ltSWQw=";
+    tag = "cronie-${finalAttrs.version}";
+    hash = "sha256-1sTtPFJ1lCHai6MXZe3x6Yga6A7GaBuMoTgnNSQcOxk=";
   };
-
-  patches = [
-    # Fix build with GCC 15
-    (fetchpatch {
-      url = "https://github.com/cronie-crond/cronie/commit/09c630c654b2aeff06a90a412cce0a60ab4955a4.patch";
-      hash = "sha256-OU6pCFeEPC32cPE3K9Uq9HuvpwdUZpaBtyxNOaJkFVM=";
-    })
-  ];
 
   configureFlags = [
     "--localstatedir=/var"
@@ -38,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "-V";
+  doInstallCheck = true;
 
   meta = {
     homepage = "https://github.com/cronie-crond/cronie";
