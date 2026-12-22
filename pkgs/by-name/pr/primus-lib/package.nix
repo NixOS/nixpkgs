@@ -20,14 +20,14 @@ let
       nvidia_x11;
 
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "primus-lib";
-  version = "unstable-2015-04-28";
+  version = "0.2";
 
   src = fetchFromGitHub {
     owner = "amonakov";
     repo = "primus";
-    rev = "d1afbf6fce2778c0751eddf19db9882e04f18bfd";
+    tag = "v${finalAttrs.version}";
     sha256 = "118jm57ccawskb8vjq3a9dpa2gh72nxzvx2zk7zknpy0arrdznj1";
   };
 
@@ -66,4 +66,4 @@ stdenv.mkDerivation {
     license = lib.licenses.bsd2;
     maintainers = [ ];
   };
-}
+})
