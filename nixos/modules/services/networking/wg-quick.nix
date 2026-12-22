@@ -362,8 +362,8 @@ let
       };
       configPath =
         if values.configFile != null then
-          # This uses bind-mounted private tmp folder (/tmp/systemd-private-***)
-          "/tmp/${name}.conf"
+          # Not /tmp: tmpfiles ages it out after 10 days and preStop then fails (#584414)
+          "/run/wg-quick-${name}/${name}.conf"
         else
           "${configDir}/${name}.conf";
     in
@@ -401,7 +401,8 @@ let
 
       serviceConfig = {
         # Used to privately store renamed copies of external config files during activation
-        PrivateTmp = true;
+        RuntimeDirectory = "wg-quick-${name}";
+        RuntimeDirectoryMode = "0700";
       };
 
       preStop = ''

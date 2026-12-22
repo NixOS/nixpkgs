@@ -208,6 +208,9 @@ stdenv.mkDerivation {
     # Ruby support with dfhack is very spotty and was removed in version 50.
     "-DBUILD_RUBY=OFF"
   ]
+  ++ optionals (versionOlder version "0.47") [
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+  ]
   ++ optionals enableStoneSense [
     "-DBUILD_STONESENSE=ON"
     "-DSTONESENSE_INTERNAL_SO=OFF"

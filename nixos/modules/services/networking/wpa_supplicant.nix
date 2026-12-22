@@ -823,8 +823,10 @@ in
 
     # Restart wpa_supplicant when a wlan device appears or disappears. This is
     # only needed when an interface hasn't been specified by the user.
+    # Wi-Fi Direct group interfaces (p2p-*) are created by wpa_supplicant
+    # itself: a restart would tear down the group that is being formed.
     services.udev.extraRules = optionalString (cfg.interfaces == [ ]) ''
-      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", \
+      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", KERNEL!="p2p-*", \
       RUN+="${systemctl} try-restart wpa_supplicant.service"
     '';
   };
