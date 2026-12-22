@@ -27,6 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Otx9vd++2n2wl0kjnPIGUAOGnzs7DWtkRG3MwWzpmiY=";
   };
 
+  # On macOS, use our obs-studio and Qt instead of vendored and downloaded ones.
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "if(WIN32 OR APPLE)" "if(WIN32)"
+  '';
+
   nativeBuildInputs = [
     cmake
     ninja
