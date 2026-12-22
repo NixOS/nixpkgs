@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "linear-operator";
-  version = "0.6.1";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cornellius-gp";
     repo = "linear_operator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ghe4a3zMSvTv3J6ROd1RLELK+k24/rO8p+XUPVsl090=";
+    hash = "sha256-NHW0NNW1GwUKojT+OQVykgevI7LYI5m4r1gqaMdHPJs=";
   };
 
   build-system = [
