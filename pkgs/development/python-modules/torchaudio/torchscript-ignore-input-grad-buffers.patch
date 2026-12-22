@@ -1,0 +1,38 @@
+diff --git a/src/torchaudio/functional/filtering.py b/src/torchaudio/functional/filtering.py
+index d4b9f19e..ca43c680 100644
+--- a/src/torchaudio/functional/filtering.py
++++ b/src/torchaudio/functional/filtering.py
+@@ -939,6 +939,9 @@ else:
+ 
+ 
+ class DifferentiableFIR(torch.autograd.Function):
++    # Not TorchScript-compatible (`tuple[Tensor | None, ...]` in torch>=2.15)
++    __jit_unused_properties__ = ["input_grad_buffers"]
++
+     @staticmethod
+     def forward(ctx, waveform, b_coeffs):
+         n_order = b_coeffs.size(1)
+@@ -981,6 +984,9 @@ class DifferentiableFIR(torch.autograd.Function):
+ 
+ 
+ class DifferentiableIIR(torch.autograd.Function):
++    # Not TorchScript-compatible (`tuple[Tensor | None, ...]` in torch>=2.15)
++    __jit_unused_properties__ = ["input_grad_buffers"]
++
+     @staticmethod
+     def forward(ctx, waveform, a_coeffs_normalized):
+         n_batch, n_channel, n_sample = waveform.shape
+diff --git a/src/torchaudio/functional/functional.py b/src/torchaudio/functional/functional.py
+index 75bd6c57..ddfae377 100644
+--- a/src/torchaudio/functional/functional.py
++++ b/src/torchaudio/functional/functional.py
+@@ -1720,6 +1720,9 @@ def _fix_waveform_shape(
+ 
+ 
+ class RnntLoss(torch.autograd.Function):
++    # Not TorchScript-compatible (`tuple[Tensor | None, ...]` in torch>=2.15)
++    __jit_unused_properties__ = ["input_grad_buffers"]
++
+     @staticmethod
+     def forward(ctx, *args):
+         output, saved = torch.ops.torchaudio.rnnt_loss_forward(*args)

@@ -1,0 +1,186 @@
+From 9b231fef31d51a13ba33b61431cbc4b99afd80ba Mon Sep 17 00:00:00 2001
+From: Todd Greco <88927+mrballistic@users.noreply.github.com>
+Date: Thu, 5 Nov 2026 09:55:29 -0800
+Subject: [PATCH] [SDL/macOS] Run the window and event loop on the main thread
+
+On macOS, Cocoa requires windows to be created and events to be pumped on
+the main thread. SDL3 (which Homebrew's SDL2 now is, via sdl2-compat)
+enforces this, so SDL_CreateWindow() fails on the console thread with
+"NSWindow should only be instantiated on the main thread!" and the game
+runs with no window.
+
+On macOS only, swap the roles of the two threads: main() is provided by
+sdl/console.cpp, initializes SDL and runs the existing console loop
+(ConsoleThreadFunc) on the main thread, while the game logic runs on a
+worker thread as GameMain(). OpenConsole()/CloseConsole() become signals
+between the two. The console loop is otherwise unchanged, so input,
+pausing on focus loss, and resizing keep working while the game logic
+blocks.
+
+SDL_StartTextInput()/SDL_StopTextInput() must also be called on the main
+thread (otherwise Cocoa throws NSInternalInconsistencyException when the
+skill level is entered), so on macOS ReadTextFromConsole() posts a request
+that the console loop applies.
+
+Other platforms are unaffected.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Snipes.cpp      |  6 ++-
+ sdl/console.cpp | 98 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 3 deletions(-)
+
+diff --git a/Snipes.cpp b/Snipes.cpp
+index 0cc201bf2ee84b8722b0ed36017c102b7a1555f5..3b7c0c31a0aa41e32965afc27d1b161cba00dfce 100644
+--- a/Snipes.cpp
++++ b/Snipes.cpp
+@@ -2158,7 +2158,11 @@ void WaitForNextTick(WORD &tick_count)
+ 	}
+ }
+ 
+-#if !(defined(_WIN32) || defined(_WIN64)) || defined(_CONSOLE)
++#if defined(__APPLE__) && !defined(_CONSOLE)
++// macOS requires window creation and event handling on the main thread, so
++// sdl/console.cpp provides main() and runs the game logic on a worker thread.
++int GameMain(int argc, char* argv[])
++#elif !(defined(_WIN32) || defined(_WIN64)) || defined(_CONSOLE)
+ int __cdecl main(int argc, char* argv[])
+ #else
+ extern "C" int __cdecl SDL_main(int argc, char* argv[])
+diff --git a/sdl/console.cpp b/sdl/console.cpp
+index 17b9d9590b81e93ba3e181042ce83e507b7242db..7397d51407cab3d4067d5e36cecadc2310e952a6 100644
+--- a/sdl/console.cpp
++++ b/sdl/console.cpp
+@@ -95,10 +95,31 @@ void CheckForBreak()
+ 	got_ctrl_break = forfeit_match;
+ }
+ 
++#if defined(__APPLE__)
++// On macOS, text input must be started/stopped on the main thread, but this is
++// called from the game thread. So post a request for the console loop to apply.
++enum { TextInputRequest_None, TextInputRequest_Start, TextInputRequest_Stop };
++static SDL_atomic_t TextInputRequest;
++static void StartTextInput() { SDL_AtomicSet(&TextInputRequest, TextInputRequest_Start); }
++static void StopTextInput () { SDL_AtomicSet(&TextInputRequest, TextInputRequest_Stop ); }
++static void ApplyTextInputRequest()
++{
++	switch (SDL_AtomicSet(&TextInputRequest, TextInputRequest_None))
++	{
++	case TextInputRequest_Start: SDL_StartTextInput(); break;
++	case TextInputRequest_Stop : SDL_StopTextInput (); break;
++	}
++}
++#else
++static void StartTextInput() { SDL_StartTextInput(); }
++static void StopTextInput () { SDL_StopTextInput (); }
++static void ApplyTextInputRequest() {}
++#endif
++
+ DWORD ReadTextFromConsole(char buffer[], DWORD bufsize)
+ {
+ 	// TODO: Semaphores?
+-	SDL_StartTextInput();
++	StartTextInput();
+ 
+ 	DWORD numread = 0;
+ 	while (true)
+@@ -138,7 +159,7 @@ DWORD ReadTextFromConsole(char buffer[], DWORD bufsize)
+ 	}
+ 
+ done:
+-	SDL_StopTextInput();
++	StopTextInput();
+ 	return numread;
+ }
+ 
+@@ -514,6 +535,8 @@ static int SDLCALL ConsoleThreadFunc(void*)
+ 
+ 	while (!Exiting)
+ 	{
++		ApplyTextInputRequest();
++
+ 		SDL_Event e;
+ 		while (SDL_PollEvent(&e))
+ 		{
+@@ -666,6 +689,75 @@ static int SDLCALL ConsoleThreadFunc(void*)
+ 	return 0;
+ }
+ 
++#if defined(__APPLE__)
++
++// macOS (and SDL3, which sdl2-compat runs on) only allows windows to be created
++// and events to be pumped on the main thread. So here the roles are swapped:
++// main() initializes SDL and runs the console/render loop on the main thread,
++// while the game logic (GameMain in Snipes.cpp) runs on a worker thread.
++
++int GameMain(int argc, char* argv[]);
++
++static SDL_atomic_t ConsoleRequested, GameFinished;
++static int GameArgc;
++static char **GameArgv;
++
++static int SDLCALL GameThreadFunc(void*)
++{
++	int result = GameMain(GameArgc, GameArgv);
++	SDL_AtomicSet(&GameFinished, 1);
++	return result;
++}
++
++int OpenConsole()
++{
++	Exiting = false;
++	SDL_AtomicSet(&ConsoleRequested, 1);
++	return 0;
++}
++
++void CloseConsole()
++{
++	Exiting = true; // main() tears down SDL once the game thread has finished
++}
++
++int main(int argc, char* argv[])
++{
++	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0)
++	{
++		fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
++		return 1;
++	}
++	ScreenMutex = SDL_CreateMutex();
++
++	GameArgc = argc;
++	GameArgv = argv;
++	SDL_Thread *gameThread = SDL_CreateThread(GameThreadFunc, "GameThread", NULL);
++	if (!gameThread)
++	{
++		fprintf(stderr, "SDL_CreateThread: %s\n", SDL_GetError());
++		SDL_DestroyMutex(ScreenMutex);
++		SDL_Quit();
++		return 1;
++	}
++
++	// Wait for the game to open the console (or to exit early, e.g. on a startup error)
++	while (!SDL_AtomicGet(&ConsoleRequested) && !SDL_AtomicGet(&GameFinished))
++		SDL_Delay(1);
++
++	if (SDL_AtomicGet(&ConsoleRequested))
++		if (ConsoleThreadFunc(NULL) != 0)
++			instant_quit = forfeit_match = got_ctrl_break = true; // no window; make the game exit
++
++	int result;
++	SDL_WaitThread(gameThread, &result);
++	SDL_DestroyMutex(ScreenMutex);
++	SDL_Quit();
++	return result;
++}
++
++#else
++
+ static SDL_Thread *ConsoleThread;
+ 
+ int OpenConsole()
+@@ -700,3 +792,5 @@ void CloseConsole()
+ 	SDL_DestroyMutex(ScreenMutex);
+ 	SDL_Quit();
+ }
++
++#endif

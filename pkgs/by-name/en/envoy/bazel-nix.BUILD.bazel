@@ -1,0 +1,77 @@
+load("@bazel_tools//tools/sh:sh_toolchain.bzl", "sh_toolchain")
+load("@rules_python//python:defs.bzl", "py_runtime", "py_runtime_pair")
+load("@rules_python//python:py_exec_tools_toolchain.bzl", "py_exec_tools_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+sh_toolchain(
+    name = "local_sh",
+    path = "@bash@",
+)
+
+toolchain(
+    name = "local_sh_toolchain",
+    toolchain = ":local_sh",
+    toolchain_type = "@bazel_tools//tools/sh:toolchain_type",
+)
+
+py_runtime(
+    name = "local_py3",
+    interpreter_path = "@python3@",
+    python_version = "PY3",
+    stub_shebang = "#!@python3@",
+)
+
+py_runtime_pair(
+    name = "local_py_runtime_pair",
+    py3_runtime = ":local_py3",
+)
+
+toolchain(
+    name = "local_py_toolchain",
+    toolchain = ":local_py_runtime_pair",
+    toolchain_type = "@rules_python//python:toolchain_type",
+)
+
+py_exec_tools_toolchain(
+    name = "local_py_exec_tools",
+    precompiler = "@rules_python//tools/precompiler:precompiler",
+)
+
+toolchain(
+    name = "local_py_exec_tools_toolchain",
+    toolchain = ":local_py_exec_tools",
+    toolchain_type = "@rules_python//python:exec_tools_toolchain_type",
+)
+
+toolchain(
+    name = "local_jdk_runtime_toolchain",
+    toolchain = "@local_jdk//:jdk",
+    toolchain_type = "@bazel_tools//tools/jdk:runtime_toolchain_type",
+)
+
+toolchain(
+    name = "local_jdk_bootstrap_runtime_toolchain",
+    toolchain = "@local_jdk//:jdk",
+    toolchain_type = "@bazel_tools//tools/jdk:bootstrap_runtime_toolchain_type",
+)
+
+platform(
+    name = "darwin_arm64",
+    constraint_values = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:macos",
+    ],
+)
+
+# Synthetic C++ toolchain alias for cross-platform `--nobuild` dependency
+# discovery from Linux hosts; not registered during normal builds.
+toolchain(
+    name = "darwin_arm64_cc_toolchain",
+    target_compatible_with = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:macos",
+    ],
+    toolchain = "@local_config_cc//:@cc_compiler@",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)

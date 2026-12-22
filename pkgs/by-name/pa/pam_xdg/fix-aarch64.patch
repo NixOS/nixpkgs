@@ -1,0 +1,18 @@
+diff --git a/makefile b/makefile2
+index f103f4f..d81634a 100644
+--- a/makefile
++++ b/makefile2
+@@ -31,8 +31,12 @@ CFLAGS = -DNDEBUG \
+ 	-fstrict-aliasing -fstrict-overflow \
+ 	-fstack-protector-strong \
+ 	-D_FORTIFY_SOURCE=3 \
+-	-fcf-protection=full \
+ 	-fPIE -fPIC
++
++ifneq ($(shell arch),aarch64)
++CFLAGS += -fcf-protection=full
++endif
++
+ LDF_SUN=
+ LDF_X=-Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,--as-needed -Wl,--enable-new-dtags -fPIE -pie
+ LDFLAGS=$$(x=$$(uname); [ "$${x}" = "$${x\#Sun*}" ] && echo "$(SULDF_X)" || echo "$(SULDF_SUN)") -shared

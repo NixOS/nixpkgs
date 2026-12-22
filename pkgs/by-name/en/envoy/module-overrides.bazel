@@ -1,0 +1,48 @@
+
+single_version_override(
+    module_name = "cel-cpp",
+    patch_strip = 1,
+    patches = ["//bazel/nix:cel_cpp_antlr.patch"],
+)
+
+single_version_override(
+    module_name = "protoc-gen-validate",
+    patch_strip = 1,
+    patches = ["//bazel/nix:pgv.patch"],
+)
+
+single_version_override(
+    module_name = "rules_buf",
+    patch_strip = 1,
+    patches = ["//bazel/nix:rules_buf_no_download.patch"],
+)
+
+single_version_override(
+    module_name = "rules_cc",
+    patch_strip = 1,
+    patches = ["//bazel/nix:rules_cc_shebang.patch"],
+)
+
+single_version_override(
+    module_name = "rules_java",
+    patch_strip = 1,
+    patches = ["//bazel/nix:rules_java_shebang.patch"],
+)
+
+single_version_override(
+    module_name = "rules_rust",
+    patch_strip = 1,
+    patches = ["//bazel/nix:rules_rust_skip_repin.patch"],
+)
+
+single_version_override(
+    module_name = "v8",
+    patch_strip = 1,
+    patches = ["//bazel/nix:v8_no_pip.patch"],
+)
+
+single_version_override(
+    module_name = "wasmtime",
+    patch_strip = 1,
+    patches = ["//bazel/nix:wasmtime_conf.patch"],
+)
