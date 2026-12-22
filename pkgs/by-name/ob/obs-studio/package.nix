@@ -175,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
     asio
     libdatachannel
     qrcodegencpp
+    rnnoise
     uthash
   ]
   ++ optionals isLinux [
@@ -191,7 +192,6 @@ stdenv.mkDerivation (finalAttrs: {
     # OBS wants at least the macOS 26.5 SDK, and runs on macOS 13 and later.
     apple-sdk_26
     (darwinMinVersionHook "13.0")
-    rnnoise
     freetype
     libiconv
   ]
