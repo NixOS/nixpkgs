@@ -355,9 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
       # Every plugin for this platform
       wrapped = finalAttrs.finalPackage.withPlugins (
         plugins:
-        lib.filter (plugin: lib.isDerivation plugin && lib.meta.availableOn stdenv.hostPlatform plugin) (
-          lib.attrValues plugins
-        )
+        lib.filter (
+          plugin:
+          lib.isDerivation plugin
+          && lib.meta.availableOn stdenv.hostPlatform plugin
+          # skips plugins with unfree dependencies, e.g. distroav
+          && (builtins.tryEval plugin.outPath).success
+        ) (lib.attrValues plugins)
       );
     };
   };
