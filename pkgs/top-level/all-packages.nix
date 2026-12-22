@@ -8410,8 +8410,6 @@ with pkgs;
 
   tlp = callPackage ../tools/misc/tlp { };
 
-  trustedqsl = tqsl; # Alias added 2019-02-10
-
   tinywl = callPackage ../applications/window-managers/tinywl {
     wlroots = wlroots_0_20;
   };
