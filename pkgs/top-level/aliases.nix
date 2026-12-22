@@ -2035,6 +2035,7 @@ mapAliases {
     first on 26.05 because Nextcloud doesn't support upgrades across multiple major versions!
   "; # Added 2026-09-19
   nextcloud32Packages = throw "Nextcloud 32 is EOL!"; # Added 2026-09-19
+  nextpnr-xilinx = throw "'nextpnr-xilinx' is archived, development continues in nextpnr";
   nexusmods-app = throw ''
     nexusmods-app has been removed because nexusmods.app was discontinued upstream.
     It is recommended to switch to an actively maintained mod manager, such as amethyst-mod-manager.''; # Added 2026-12-08
