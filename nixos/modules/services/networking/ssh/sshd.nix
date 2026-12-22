@@ -377,17 +377,13 @@ in
             path = "/etc/ssh/ssh_host_rsa_key";
           }
           {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
-          }
-          {
             type = "mldsa44-ed25519";
             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
           }
           {
             type = "ecdsa";
-            bits = 384;
-            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
+            bits = 521;
+            path = "/etc/ssh/ssh_host_ecdsa_nistp521_key";
           }
         ];
         example = [
@@ -398,8 +394,9 @@ in
             openSSHFormat = true;
           }
           {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
+            type = "ecdsa";
+            bits = 521;
+            path = "/etc/ssh/ssh_host_ecdsa_key";
             comment = "key comment";
           }
         ];
@@ -599,9 +596,6 @@ in
                       "mlkem768x25519-sha256"
                       "sntrup761x25519-sha512"
                       "sntrup761x25519-sha512@openssh.com"
-                      "curve25519-sha256"
-                      "curve25519-sha256@libssh.org"
-                      "diffie-hellman-group-exchange-sha256"
                     ]
                   else
                     null;
@@ -611,9 +605,6 @@ in
                       "mlkem768x25519-sha256"
                       "sntrup761x25519-sha512"
                       "sntrup761x25519-sha512@openssh.com"
-                      "curve25519-sha256"
-                      "curve25519-sha256@libssh.org"
-                      "diffie-hellman-group-exchange-sha256"
                     ]
                   else
                     null;
@@ -621,7 +612,9 @@ in
                 description = ''
                   Allowed key exchange algorithms
 
-                  Defaults to a curated set of algorithms.
+                  Defaults to hybrid post-quantum algorithms only: `mlkem768x25519-sha256`
+                  and, for clients older than OpenSSH 9.9, `sntrup761x25519-sha512`.
+                  Classical-only key exchanges are not allowed.
                   Set enableRecommendedAlgorithms to false to use upstream's defaults.
                 '';
               };
