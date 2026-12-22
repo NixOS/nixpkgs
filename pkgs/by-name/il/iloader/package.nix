@@ -24,13 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "iloader";
-  version = "2.4.4";
+  version = "2.4.5";
 
   src = fetchFromGitHub {
     owner = "nab138";
     repo = "iloader";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-jaAu0xVx+32UOczqWsI5LGny7P+7lIAtCCiWMe0Vd0Y=";
+    sha256 = "sha256-SRm/9ruq25yREaurbCgB5MTkUfISLAGAONbSFdAwHeM=";
   };
 
   nodeModules = stdenv.mkDerivation {
@@ -73,7 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-cztFbtAVDzFvDnlzyssv+Lf4QcVH+OwZypTz3ByXarg=";
+  cargoHash = "sha256-6DfYuR102Bu/+Eyca8urd/65jIHytvlqZYwsTrf+4Pk=";
 
   doCheck = false;
 
