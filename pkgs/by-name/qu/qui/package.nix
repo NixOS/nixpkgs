@@ -60,10 +60,7 @@ buildGoModule (finalAttrs: {
     in
     [ "-skip=^${lib.join "$|^" skippedTests}$" ];
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "version";
+  nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
   # Required for tests on Darwin
@@ -101,6 +98,13 @@ buildGoModule (finalAttrs: {
         runHook preInstall
         cp -r dist "$out"
         runHook postInstall
+      '';
+
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        pnpm test
+        runHook postCheck
       '';
     });
   };
