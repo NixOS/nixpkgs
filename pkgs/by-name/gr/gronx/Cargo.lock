@@ -199,12 +199,13 @@ dependencies = [
 
 [[package]]
 name = "gronx"
-version = "0.4.2"
+version = "0.4.3"
 dependencies = [
  "clap",
  "clap_complete",
  "clap_mangen",
  "regex",
+ "serde",
  "serde_json",
  "unicode-ident",
  "ureq",
