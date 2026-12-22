@@ -807,6 +807,12 @@
     githubId = 34714491;
     name = "Adhitya Ravi";
   };
+  adi1ahmad = {
+    email = "adilahmad@tuta.io";
+    github = "adi1ahmad";
+    githubId = 342364501;
+    name = "Adil Ahmad";
+  };
   adisbladis = {
     email = "adisbladis@gmail.com";
     matrix = "@adis:blad.is";
