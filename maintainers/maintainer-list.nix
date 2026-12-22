@@ -24270,7 +24270,7 @@
     name = "Paul Hendry";
   };
   polyfloyd = {
-    email = "floyd@polyfloyd.net";
+    email = "floyd@polyfloyd.nl";
     github = "polyfloyd";
     githubId = 4839878;
     name = "polyfloyd";
