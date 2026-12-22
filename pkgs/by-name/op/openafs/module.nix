@@ -12,6 +12,7 @@
   libtool_2,
   libkrb5,
   nixosTests,
+  kmodigest,
 }:
 
 let
@@ -37,6 +38,7 @@ stdenv.mkDerivation {
     perl
     which
     bison
+    kmodigest
   ]
   ++ kernel.moduleBuildDependencies;
 
@@ -64,7 +66,8 @@ stdenv.mkDerivation {
   installPhase = ''
     mkdir -p ${modDestDir}
     cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
-    xz -f ${modDestDir}/libafs.ko
+    kmodigest ${modDestDir}/libafs.ko
+    xz ${modDestDir}/libafs.ko
   '';
 
   passthru.tests = { inherit (nixosTests) openafs; };
