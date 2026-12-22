@@ -5,6 +5,7 @@
   nix-update-script,
   ninja,
   cmake,
+  desktopToDarwinBundle,
   fluidsynth,
   libsndfile,
   pkg-config,
@@ -33,7 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
     pkg-config
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
   buildInputs = [
     fluidsynth
