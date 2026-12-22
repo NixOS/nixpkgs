@@ -1,0 +1,11 @@
+--- a/app/node_modules/better-sqlite3/lib/database.js
++++ b/app/node_modules/better-sqlite3/lib/database.js
+@@ -106,7 +106,7 @@
+ 	if (!keys.includes('__proto__')) {
+ 		const parameters = keys.map((_, index) => `v${index}`).join(',');
+ 		const properties = keys.map((key, index) => `${JSON.stringify(key)}:v${index}`).join(',');
+-		return Function(`return (${parameters}) => ({${properties}})`)();
++		try { return Function(`return (${parameters}) => ({${properties}})`)(); } catch (err) { if (!(err instanceof EvalError)) throw err; }
+ 	}
+ 	return (...values) => {
+ 		const row = {};
