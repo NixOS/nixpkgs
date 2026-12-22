@@ -1,11 +1,13 @@
 {
   lib,
   rustPlatform,
+  buildPackages,
   fetchFromGitHub,
   fetchpatch2,
   makeWrapper,
   pkg-config,
   zstd,
+  zlib,
   stdenv,
   alsa-lib,
   libxkbcommon,
@@ -38,6 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoHash = "sha256-2I9s1zH94GRqXGBxZYyXOQwNeYrpV1UhUSKGCs9Ce9Q=";
+
+  # Keeps libz-sys in the build script from building its bundled zlib
+  depsBuildBuild = [
+    buildPackages.stdenv.cc # its setup hook lets the build compiler link zlib
+    pkg-config
+    zlib
+  ];
+
+  # The pkg-config crate uses this for build-platform crates
+  env.HOST_PKG_CONFIG = "pkg-config";
 
   nativeBuildInputs = [
     makeWrapper
