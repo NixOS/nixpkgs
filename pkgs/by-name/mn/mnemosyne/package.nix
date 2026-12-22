@@ -51,7 +51,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   meta = {
-    homepage = "https://mnemosyne-proj.org/";
     description = "Spaced-repetition software";
     mainProgram = "mnemosyne";
     longDescription = ''
