@@ -521,6 +521,28 @@ in
         '';
       };
 
+      clearKeyringAfterInitrd = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        example = true;
+        description = ''
+          Whether to revoke and unlink ZFS passphrases cached by
+          `systemd-ask-password` from the root user's Linux kernel keyring (`@u`)
+          after stage-1 ZFS pool imports finish and before switching to stage 2.
+
+          Enabling this option closes the 2.5-minute window during which host root
+          processes in stage 2 could read the plaintext passphrase from `@u`, while
+          keeping loaded ZFS encryption keys intact inside the ZFS kernel module.
+          It has no effect unless {option}`boot.zfs.useKeyringForCredentials` is
+          enabled.
+
+          Do not enable this option if stage-2 services need passphrases cached
+          during stage 1 (for example, stage-2 pools in {option}`boot.zfs.extraPools`,
+          or stage-2 LUKS volumes when {option}`boot.zfs.keyringKeyName` is set to
+          `"cryptsetup"`).
+        '';
+      };
+
       passwordTimeout = lib.mkOption {
         type = lib.types.int;
         default = 0;
@@ -890,17 +912,64 @@ in
 
         systemd = {
           packages = [ cfgZfs.package ];
-          services = lib.listToAttrs (
-            map (
-              pool:
-              lib.nameValuePair "zfs-import-${pool}" (createImportService {
-                inherit pool;
-                systemd = config.boot.initrd.systemd.package;
-                force = if lib.elem pool rootPools then cfgZfs.forceImportRoot else cfgZfs.forceImportAll;
-                prefix = "/sysroot";
-              })
-            ) initrdPools
-          );
+          services =
+            lib.listToAttrs (
+              map (
+                pool:
+                lib.nameValuePair "zfs-import-${pool}" (createImportService {
+                  inherit pool;
+                  systemd = config.boot.initrd.systemd.package;
+                  force = if lib.elem pool rootPools then cfgZfs.forceImportRoot else cfgZfs.forceImportAll;
+                  prefix = "/sysroot";
+                })
+              ) initrdPools
+            )
+            //
+              lib.optionalAttrs
+                (cfgZfs.useKeyringForCredentials && cfgZfs.clearKeyringAfterInitrd && initrdPools != [ ])
+                {
+                  zfs-clear-keyring = {
+                    description = "Clear cached ZFS passphrases from kernel keyring";
+                    after = [
+                      "zfs-import.target"
+                    ]
+                    ++ map (pool: "zfs-import-${pool}.service") initrdPools
+                    ++ lib.optional (cfgZfs.keyringKeyName == "cryptsetup") "cryptsetup.target";
+                    before = [
+                      "zfs.target"
+                      "shutdown.target"
+                    ];
+                    wantedBy = [ "zfs.target" ];
+                    conflicts = [ "shutdown.target" ];
+                    unitConfig = {
+                      DefaultDependencies = "no";
+                    };
+                    serviceConfig = {
+                      Type = "oneshot";
+                      RemainAfterExit = true;
+                      KeyringMode = "shared";
+                    };
+                    script = ''
+                      clear_key() {
+                        local keyname="$1" id
+                        if id=$(${pkgs.keyutils}/bin/keyctl search @u user "$keyname" 2>/dev/null); then
+                          ${pkgs.keyutils}/bin/keyctl revoke "$id" || true
+                          ${pkgs.keyutils}/bin/keyctl unlink "$id" @u || true
+                        fi
+                      }
+                      ${
+                        if cfgZfs.keyringKeyName != null then
+                          "clear_key ${lib.escapeShellArg cfgZfs.keyringKeyName}"
+                        else
+                          lib.concatMapStringsSep "\n" (pool: ''
+                            ${cfgZfs.package}/sbin/zfs list -rHo name -t volume,filesystem ${lib.escapeShellArg pool} 2>/dev/null | while IFS= read -r ds; do
+                              clear_key "zfs-$ds"
+                            done || true
+                          '') initrdPools
+                      }
+                    '';
+                  };
+                };
           targets.zfs-import = {
             wantedBy = [ "zfs.target" ];
             before = [ "zfs.target" ];
@@ -919,7 +988,10 @@ in
             "${cfgZfs.package}/lib/udev/vdev_id"
             "${cfgZfs.package}/lib/udev/zvol_id"
           ]
-          ++ lib.optional cfgZfs.useKeyringForCredentials "${config.boot.initrd.systemd.package.util-linux}/bin/flock";
+          ++ lib.optional cfgZfs.useKeyringForCredentials "${config.boot.initrd.systemd.package.util-linux}/bin/flock"
+          ++ lib.optional (
+            cfgZfs.useKeyringForCredentials && cfgZfs.clearKeyringAfterInitrd && initrdPools != [ ]
+          ) "${pkgs.keyutils}/bin/keyctl";
         };
         services.udev.packages = [ cfgZfs.package ]; # to hook zvol naming, in stage 1
       };

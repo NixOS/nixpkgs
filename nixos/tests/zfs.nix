@@ -535,7 +535,10 @@ in
         boot.supportedFilesystems.zfs = lib.mkIf (!config.isSpecialisation) true;
         boot.zfs.devNodes = "/dev/disk/by-uuid";
         boot.zfs.forceImportRoot = false;
-        environment.systemPackages = [ pkgs.parted ];
+        environment.systemPackages = [
+          pkgs.parted
+          pkgs.keyutils
+        ];
 
         specialisation.stage1Shared.configuration = {
           boot.zfs.keyringKeyName = "zfs";
@@ -556,6 +559,14 @@ in
 
         specialisation.stage1PerDataset.configuration = {
           boot.zfs.useKeyringForCredentials = true;
+          boot.zfs.clearKeyringAfterInitrd = true;
+          boot.zfs.pools.pool1.importInInitrd = true;
+          boot.zfs.pools.pool2.importInInitrd = true;
+        };
+
+        specialisation.stage1ClearShared.configuration = {
+          boot.zfs.keyringKeyName = "zfs";
+          boot.zfs.clearKeyringAfterInitrd = true;
           boot.zfs.pools.pool1.importInInitrd = true;
           boot.zfs.pools.pool2.importInInitrd = true;
         };
@@ -568,6 +579,8 @@ in
         stage1ToStage2 = nodes.machine.specialisation.stage1ToStage2.configuration.system.build.toplevel;
         stage1PerDataset =
           nodes.machine.specialisation.stage1PerDataset.configuration.system.build.toplevel;
+        stage1ClearShared =
+          nodes.machine.specialisation.stage1ClearShared.configuration.system.build.toplevel;
       in
       # python
       ''
@@ -626,6 +639,7 @@ in
                 "mkdir -p /mnt/pool1-noauto",
                 "mount /mnt/pool1-noauto",
                 "mountpoint -q /mnt/pool1-noauto",
+                "systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs",
             )
             machine.fail("journalctl -b | grep -i 'ordering cycle'")
 
@@ -668,6 +682,9 @@ in
                 machine.send_console("sharedpass\n")
             machine.wait_for_unit("multi-user.target")
             assert machine.get_console_log().count("Starting password query on /dev/${serialDevice}.") == 3
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool1")
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool2")
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool2/same")
             machine.succeed(
                 "zfs get -Ho value keystatus pool1 | grep -Fx available",
                 "zfs get -Ho value keystatus pool2 | grep -Fx available",
@@ -675,6 +692,32 @@ in
                 "mountpoint -q /pool1",
                 "mountpoint -q /pool2",
                 "mountpoint -q /pool2/same",
+            )
+            machine.fail("journalctl -b | grep -i 'ordering cycle'")
+
+        with subtest("clearKeyringAfterInitrd revokes shared cached passphrase before stage 2"):
+            machine.succeed(
+                "zfs destroy pool2/same",
+                "${stage1ClearShared}/bin/switch-to-configuration boot",
+                "sync",
+                "zpool export pool1",
+                "zpool export pool2",
+            )
+            machine.crash()
+            machine.start()
+            # Enter the passphrase once; both stage-1 pools unlock before clearing @u.
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("sharedpass\n")
+            machine.wait_for_unit("multi-user.target")
+            assert machine.get_console_log().count("Starting password query on /dev/${serialDevice}.") == 1
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs")
+            machine.succeed(
+                "zfs get -Ho value keystatus pool1 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2 | grep -Fx available",
+                "mountpoint -q /pool1",
+                "mountpoint -q /pool2",
+                "zfs create pool2/after-clear",
+                "mountpoint -q /pool2/after-clear",
             )
             machine.fail("journalctl -b | grep -i 'ordering cycle'")
       '';
