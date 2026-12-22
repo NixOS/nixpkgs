@@ -176,11 +176,11 @@ in
             "/etc/vconsole.conf".source = vconsoleConf cfg.earlySetup;
             # Add everything if we want full console setup...
             "/etc/kbd" = lib.mkIf cfg.earlySetup {
-              source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share";
+              source = "${consoleEnv pkgs.kbd}/share";
             };
             # ...but only the keymaps if we don't
             "/etc/kbd/keymaps" = lib.mkIf (!cfg.earlySetup) {
-              source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share/keymaps";
+              source = "${consoleEnv pkgs.kbd}/share/keymaps";
             };
           };
           boot.initrd.systemd.additionalUpstreamUnits = [
@@ -188,8 +188,8 @@ in
           ];
           boot.initrd.systemd.storePaths = [
             "${config.boot.initrd.systemd.package}/lib/systemd/systemd-vconsole-setup"
-            "${config.boot.initrd.systemd.package.kbd}/bin/setfont"
-            "${config.boot.initrd.systemd.package.kbd}/bin/loadkeys"
+            "${pkgs.kbd}/bin/setfont"
+            "${pkgs.kbd}/bin/loadkeys"
           ]
           ++ lib.optionals (cfg.font != null && cfg.earlySetup && lib.hasPrefix builtins.storeDir cfg.font) [
             "${cfg.font}"
@@ -201,6 +201,10 @@ in
           systemd.additionalUpstreamSystemUnits = [
             "systemd-vconsole-setup.service"
           ];
+
+          # systemd-vconsole-setup reads loadkeys and setfont from PATH
+          boot.initrd.systemd.services."systemd-vconsole-setup".path = [ pkgs.kbd ];
+          systemd.services."systemd-vconsole-setup".path = [ pkgs.kbd ];
 
           # When imperative, seed /etc/vconsole.conf on first boot from declared
           # defaults so the keymap isn't lost before localectl is ever used
