@@ -7,6 +7,7 @@
   wrapBintoolsWith,
   wrapCCWith,
   autoPatchelfHook,
+  clangVersion,
   llvmPackages,
   buildAndroidndk,
   androidndk,
@@ -168,6 +169,9 @@ else
 
     clang = wrapCCWith {
       cc = binaries // {
+        # cc-wrapper selects flags based on the bundled Clang version.
+        version = clangVersion;
+
         # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
         lib = targetAndroidndkPkgs.libraries;
       };
