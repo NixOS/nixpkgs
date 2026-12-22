@@ -35,7 +35,7 @@ buildPythonPackage rec {
     description = "GenSON a JSON Schema generator built in Python";
     homepage = "https://github.com/wolverdude/GenSON";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "genson";
   };
 }

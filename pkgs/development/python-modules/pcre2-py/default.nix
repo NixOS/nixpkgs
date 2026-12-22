@@ -84,6 +84,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/grtetrault/pcre2.py";
     changelog = "https://github.com/grtetrault/pcre2.py/releases/tag/${src.tag}";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
   };
 }

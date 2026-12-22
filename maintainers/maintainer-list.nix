@@ -30719,12 +30719,6 @@
     githubId = 93312805;
     name = "Tobi Oloke";
   };
-  tochiaha = {
-    email = "tochiahan@proton.me";
-    github = "Tochiaha";
-    githubId = 74688871;
-    name = "Tochukwu Ahanonu";
-  };
   toelke = {
     name = "Philipp Riederer";
     email = "philipp@riederer.email";
