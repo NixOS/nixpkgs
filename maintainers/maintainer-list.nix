@@ -10403,7 +10403,6 @@
     name = "Gabriel Maguire";
   };
   GabrielMatozo = {
-    email = "gabrielmatozo@users.noreply.github.com";
     github = "GabrielMatozo";
     githubId = 69991354;
     name = "Gabriel Matozo";
