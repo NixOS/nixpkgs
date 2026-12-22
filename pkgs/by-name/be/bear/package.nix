@@ -27,10 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
   ];
 
-  # buildRustPackage sets RUST_LOG="", which env_logger parses as
-  # error-only, hiding warnings the tests assert on.
-  env.RUST_LOG = "info";
-
   # Run tests serially to reduce contention around their fixed startup deadlines.
   dontUseCargoParallelTests = true;
 
