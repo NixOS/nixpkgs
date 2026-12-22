@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   rustPlatform,
   typing-extensions,
   pytestCheckHook,
@@ -30,6 +31,27 @@ let
     };
 
     sourceRoot = "${src.name}/pydantic-core";
+
+    patchFlags = [ "-p2" ];
+    patches = [
+      (fetchpatch {
+        pname = "CVE-2026-133428";
+        name = "CVE-2026-133428.patch";
+        url = "https://github.com/pydantic/pydantic/commit/b4028f9d87e34750e53be0ba011d70f3c0fcc94e.patch";
+        hash = "sha256-lDsvom0Lcb5a/ukASiR9kyxJkB1s/nqX22yNmr+MryE=";
+      })
+      (fetchpatch {
+        pname = "CVE-2026-133424";
+        name = "CVE-2026-133424.patch";
+        url = "https://github.com/pydantic/pydantic/commit/34491f5328f168f14e3769cd5f0f83c0af0f4778.patch";
+        includes = [
+          "pydantic-core/src/validators/dataclass.rs"
+          "pydantic-core/src/validators/typed_dict.rs"
+          "pydantic-core/tests/validators/test_dataclasses.py"
+        ];
+        hash = "sha256-SdIFNdyG/0KYY5LfSUvmliGsGtvcVvOtVaSmwfwS8pU=";
+      })
+    ];
 
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit
