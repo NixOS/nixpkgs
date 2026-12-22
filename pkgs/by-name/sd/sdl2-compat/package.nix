@@ -30,13 +30,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl2-compat";
-  version = "2.32.74";
+  version = "2.32.76";
 
   src = fetchFromGitHub {
     owner = "libsdl-org";
     repo = "sdl2-compat";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-6P81AUl1KRA3OysI3Ma2uoIqlrHvtQvaVm6VIlRguLI=";
+    hash = "sha256-N5QpC+5Ypz0IdOPdTRd36U6Ob76775qxEtYFhgq634w=";
   };
 
   nativeBuildInputs = [

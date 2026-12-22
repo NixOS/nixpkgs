@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://mandoc.bsd.lv/snapshots/mandoc-${finalAttrs.version}.tar.gz";
-    sha256 = "8bf0d570f01e70a6e124884088870cbed7537f36328d512909eb10cd53179d9c";
+    hash = "sha256-i/DVcPAecKbhJIhAiIcMvtdTfzYyjVEpCesQzVMXnZw=";
   };
 
   buildInputs = [ zlib ];
@@ -56,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
   checkTarget = "regress";
   nativeCheckInputs = [ perl ];
   preCheck = "patchShebangs --build regress/regress.pl";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru.tests = {
     nixos = nixosTests.man;

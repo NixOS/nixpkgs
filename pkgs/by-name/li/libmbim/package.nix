@@ -9,13 +9,14 @@
   python3,
   help2man,
   bash-completion,
-  bash,
+  bashNonInteractive,
   buildPackages,
   withIntrospection ?
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   withDocs ? stdenv.hostPlatform == stdenv.buildPlatform,
   gobject-introspection,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -32,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "mobile-broadband";
     repo = "libmbim";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-NhSjW1ZK4XFv7L/IaoTjN5ojwjTDQa178k73zoaneuE=";
   };
 
   mesonFlags = [
-    "-Dudevdir=${placeholder "out"}/lib/udev"
+    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
     (lib.mesonBool "introspection" withIntrospection)
     (lib.mesonBool "man" withDocs)
   ];
@@ -60,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     bash-completion
-    bash
+    bashNonInteractive # for shebangs
   ];
 
   doCheck = true;
@@ -70,6 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
       build-aux/mbim-codegen/mbim-codegen
   '';
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.freedesktop.org/wiki/Software/libmbim/";
     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
@@ -77,5 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
     teams = [ lib.teams.freedesktop ];
     platforms = lib.platforms.linux;
     license = lib.licenses.gpl2Plus;
+    pkgConfigModules = [ "mbim-glib" ];
   };
 })

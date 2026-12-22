@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "passlib";
-  version = "1.9.5";
+  version = "1.9.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "notypecheck";
     repo = "passlib";
     tag = finalAttrs.version;
-    hash = "sha256-ALXjKFnejhopHI3I3MOk9o5NNLeP3KI2sJVgKa5R9zs=";
+    hash = "sha256-u3Gv+RRseAQGmCzz7wYArQnJ3X/gsHAZjfvMUQyNLdQ=";
   };
 
   build-system = [ hatchling ];

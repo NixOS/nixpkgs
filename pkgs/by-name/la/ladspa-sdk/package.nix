@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   patchPhase = ''
     sed -i 's@/usr/@$(out)/@g'  Makefile
     substituteInPlace Makefile \
-      --replace /tmp/test.wav $NIX_BUILD_TOP/${finalAttrs.sourceRoot}/test.wav
+      --replace-fail /tmp/test.wav $NIX_BUILD_TOP/${finalAttrs.sourceRoot}/test.wav
   '';
 
   makeFlags = [
@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
   # Tests try to create and play a sound file.  Playing will fail, but
   # it's probably still useful to run the part that creates the file.
   doCheck = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "SDK for the LADSPA audio plugin standard";

@@ -5,6 +5,7 @@
   cmake,
   gperf,
   zlib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "tenacityteam";
     repo = "libid3tag";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-v3tvZmQE6G8Xsk+eluVtlou0Nyhyaisv0UclivQBi28=";
   };
 
@@ -35,9 +36,20 @@ stdenv.mkDerivation (finalAttrs: {
     gperf
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     zlib
   ];
+
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "ID3 tag manipulation library";
@@ -45,5 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "id3tag" ];
+    cmakeConfigModules = [ "id3tag" ];
   };
 })

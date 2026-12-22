@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   abseil-cpp,
   cmake,
   ctestCheckHook,
@@ -21,18 +22,24 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "spirv-tools";
-  version = "1.4.363.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "SPIRV-Tools";
     rev = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-EYMtZe3gcskWKgJ1VTS89poc/RyuzmcnJiOys5qfrwU=";
+    hash = "sha256-1sJgW3fNrmXk64nsWwnVbkICUiRppoNNu08mJd7fyY0=";
   };
 
   patches = [
     # https://github.com/KhronosGroup/SPIRV-Tools/pull/6483
     ./0001-Fix-generated-pkg-config-modules-with-absolute-insta.patch
+
+    # backport validation for SPV_AMDX_multi_level_acceleration_structure so glslang tests pass
+    (fetchpatch {
+      url = "https://github.com/KhronosGroup/SPIRV-Tools/commit/bae21b0eccf2959ae63addd37723403a30eb1070.diff";
+      hash = "sha256-48wKxJw88yUFkCPvQ4a3bf+onxtOt0cUQypQmCh+sD0=";
+    })
   ]
   # The cmake options are sufficient for turning on static building, but not
   # for disabling shared building, just trim the shared lib from the CMake

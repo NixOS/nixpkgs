@@ -12,8 +12,9 @@
 
   # runtime deps
   geos,
+
+  # build and runtime
   numpy,
-  oldest-supported-numpy,
 }:
 
 buildPythonPackage rec {
@@ -41,10 +42,10 @@ buildPythonPackage rec {
   build-system = [
     meson-python
     cython
+    numpy
   ];
 
   buildInputs = [
-    oldest-supported-numpy
     geos
   ];
 

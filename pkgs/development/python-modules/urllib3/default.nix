@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3";
-  version = "2.8.0";
+  version = "2.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "urllib3";
     repo = "urllib3";
     tag = finalAttrs.version;
-    hash = "sha256-/EABIEAZDr5936K5Utjlx0nsGHWsHoimqC6dGDuOJAo=";
+    hash = "sha256-wpo70XQk5iNxPxj2T/xAyMBDYRg0nuMDs+MmuohaSIM=";
   };
 
   build-system = [

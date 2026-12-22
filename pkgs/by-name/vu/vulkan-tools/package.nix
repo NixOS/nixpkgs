@@ -15,7 +15,6 @@
   libxrandr,
   vulkan-headers,
   vulkan-loader,
-  vulkan-volk,
   wayland,
   wayland-protocols,
   wayland-scanner,
@@ -24,13 +23,13 @@
 
 stdenv.mkDerivation rec {
   pname = "vulkan-tools";
-  version = "1.4.363.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Tools";
     rev = "vulkan-sdk-${version}";
-    hash = "sha256-N0N4ORT1gNe3SWu28498j/UzACBxgkVujTADhegBWIs=";
+    hash = "sha256-YmpNpfbvWkEsScMjX790tW+E/FZt8cVTddPfSbGLnC4=";
   };
 
   patches = [ ./wayland-scanner.patch ];
@@ -46,7 +45,6 @@ stdenv.mkDerivation rec {
     glslang
     vulkan-headers
     vulkan-loader
-    vulkan-volk
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     libffi

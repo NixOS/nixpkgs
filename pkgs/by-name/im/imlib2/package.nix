@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   # Do not build amd64 assembly code on Darwin, because it fails to compile
@@ -107,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
       rev-prefix = "v";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Image manipulation library";

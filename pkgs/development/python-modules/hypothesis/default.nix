@@ -98,6 +98,9 @@ buildPythonPackage (finalAttrs: {
   # Hypothesis by default activates several "Health Checks", including one that fires if the builder is "too slow".
   # This check is disabled [1] if Hypothesis detects a CI environment, i.e. either `CI` or `TF_BUILD` is defined [2].
   # We set `CI=1` here using a setup hook to avoid spurious failures [3].
+  # The hook sets it only in the check phases, so that it does not leak into development shells,
+  # where other tools also read `CI` [4].
+  # TODO: set `HYPOTHESIS_CI` instead of `CI` once Hypothesis supports it [5].
   #
   # Example error message for reference:
   # hypothesis.errors.FailedHealthCheck: Data generation is extremely slow: Only produced 2 valid examples in 1.28 seconds (1 invalid ones and 0 exceeded maximum size). Try decreasing size of the data you're generating (with e.g. max_size or max_leaves parameters).
@@ -105,6 +108,8 @@ buildPythonPackage (finalAttrs: {
   # [1]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L816-L828
   # [2]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L756
   # [3]: https://github.com/NixOS/nixpkgs/issues/393637
+  # [4]: https://github.com/NixOS/nixpkgs/pull/535822
+  # [5]: https://github.com/HypothesisWorks/hypothesis/pull/5063
   setupHook = ./setup-hook.sh;
 
   disabledTests = [

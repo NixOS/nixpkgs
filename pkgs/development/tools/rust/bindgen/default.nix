@@ -28,6 +28,8 @@ let
       {
         pname = "rust-bindgen";
         inherit (rust-bindgen-unwrapped) version;
+        strictDeps = true;
+        __structuredAttrs = true;
         meta = rust-bindgen-unwrapped.meta // {
           longDescription = rust-bindgen-unwrapped.meta.longDescription + ''
             This version of bindgen is wrapped with the required compiler flags

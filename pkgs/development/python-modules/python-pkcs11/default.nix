@@ -7,16 +7,16 @@
   setuptools-scm,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "python-pkcs11";
-  version = "0.9.4";
+  version = "0.10.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyauth";
     repo = "python-pkcs11";
-    tag = "v${version}";
-    hash = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-fv3tkBp7wWLzMIPsRWF/ErUOGzkyVv4wJuUNawl2LwU=";
   };
 
   build-system = [
@@ -34,10 +34,10 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "pkcs11" ];
 
   meta = {
-    changelog = "https://github.com/pyauth/python-pkcs11/releases/tag/${src.tag}";
+    changelog = "https://github.com/pyauth/python-pkcs11/releases/tag/${finalAttrs.src.tag}";
     description = "PKCS#11/Cryptoki support for Python";
     homepage = "https://github.com/pyauth/python-pkcs11";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

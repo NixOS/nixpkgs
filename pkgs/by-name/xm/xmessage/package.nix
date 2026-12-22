@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Display a message or query in a window";
     longDescription = ''
