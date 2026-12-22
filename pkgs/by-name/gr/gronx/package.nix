@@ -7,16 +7,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gronx";
-  version = "0.4.0";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "GabrielMatozo";
     repo = "gronx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7oVS/qnSL5ujgEpqwn5GaN4eBTrKPfrSHopwuTEYLOc=";
+    hash = "sha256-/cmGjeDiYdTmPs38+P+tN4gDrFYMiFTNc/L2n73pCdc=";
   };
 
   cargoLock.lockFile = ./Cargo.lock;
+
+  buildFeatures = [ "completions" "man" ];
 
   nativeBuildInputs = [ installShellFiles ];
 
