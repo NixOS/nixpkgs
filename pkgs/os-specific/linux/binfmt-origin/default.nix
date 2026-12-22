@@ -5,6 +5,7 @@
   ebpf-headers,
   libbpf,
   llvmPackages,
+  nixosTests,
   # Program header type that carries a relocatable "$ORIGIN/..." loader
   # path next to an absolute PT_INTERP. It is not standardised, so it is
   # chosen from the OS-specific range PT_LOOS..PT_HIOS. Defaults to ASCII
@@ -72,6 +73,9 @@ stdenvNoCC.mkDerivation {
 
   passthru = {
     inherit ptInterpOriginType;
+    tests = {
+      inherit (nixosTests) binfmt-relocatable;
+    };
   };
 
   meta = {
