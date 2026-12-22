@@ -491,7 +491,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru = {
-    inherit cudaSupport cudaPackages ncclSupport; # for the python module
+    inherit
+      cudaSupport
+      cudaPackages
+      ncclSupport
+      rocmSupport
+      ; # for the python module
     inherit protobuf;
     tests = lib.optionalAttrs pythonSupport {
       python = python3Packages.onnxruntime;
