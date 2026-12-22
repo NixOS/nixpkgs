@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   autoreconfHook,
   pkg-config,
   swig,
@@ -15,28 +14,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcap-ng";
-  version = "0.9.6";
+  version = "1.0";
 
   src = fetchFromGitHub {
     owner = "stevegrubb";
     repo = "libcap-ng";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+2u3clE04++YfHbTCQAIY9uKmfks9fsPZnVQNE/CmvY=";
+    hash = "sha256-qBrMt3rVquFt+qCRbTSYLDqSkYVDlz3Z/4EKLbYMaUg=";
   };
-
-  patches = [
-    # https://github.com/stevegrubb/libcap-ng/issues/85
-    (fetchpatch {
-      # static musl has tests failing to compile
-      url = "https://github.com/stevegrubb/libcap-ng/commit/ef1b34928455fa31ff5427d6ad4166406d5a1df1.patch";
-      hash = "sha256-7EZC87RoVH2Dkg859rRXt2A+GhRJVajn/DpmYBUuEBI=";
-    })
-    (fetchpatch {
-      # tests fail when building on a host with alpine kernel
-      url = "https://github.com/stevegrubb/libcap-ng/commit/b346f998af31febfb7d0915d0cf5e633a5262e88.patch";
-      hash = "sha256-b+OOY4XFXxK7sAH8/PUJ8oDPVtH84LYrzcEvhPfB9QI=";
-    })
-  ];
 
   # NEWS needs to exist or else the build fails
   postPatch = ''
@@ -108,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   preCheck = ''
-    patchShebangs bindings/test bindings/python3/test
+    patchShebangs bindings/test bindings/python3/test utils/test
   '';
 
   meta = {
