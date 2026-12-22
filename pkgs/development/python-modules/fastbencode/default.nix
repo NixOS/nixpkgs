@@ -7,7 +7,7 @@
   rustPlatform,
   setuptools,
   setuptools-rust,
-  python,
+  unittestCheckHook,
 }:
 
 buildPythonPackage rec {
@@ -40,10 +40,11 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "fastbencode" ];
 
-  checkPhase = ''
-    runHook preCheck
-    ${python.interpreter} -m unittest tests.test_suite
-    runHook postCheck
+  nativeCheckInputs = [ unittestCheckHook ];
+
+  # Avoid shadowing the installed package, which has the compiled extension
+  preCheck = ''
+    rm -r fastbencode
   '';
 
   meta = {
