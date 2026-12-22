@@ -82,13 +82,13 @@
     "vendorHash": "sha256-24DTr7E7FRbKbYikL+Xn1hnBR/Q46zhjMMv5T4pXrto="
   },
   "auth0_auth0": {
-    "hash": "sha256-E1fSHAK2A9IQ2O+gvHSGvaqfrfZqEbHzOWdlPCEkiO4=",
+    "hash": "sha256-ELTI/ejC0b6OUZ0sc72akVhz151hf0xUJz6gK3Ku+C0=",
     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
     "owner": "auth0",
     "repo": "terraform-provider-auth0",
-    "rev": "v1.64.0",
+    "rev": "v1.66.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-b0Tnwc5vGrPh9GNU+IAIP6lWyPRG7PNoudxQHu7Ys0I="
+    "vendorHash": "sha256-FptL6vX/cCa/axZWj278W9MMIISGJOJoPTd5mJMr/AQ="
   },
   "aviatrixsystems_aviatrix": {
     "hash": "sha256-46djOfAj/5kfeoKLQHbeKefzdGbmlBATR+uN/IaAn8I=",
