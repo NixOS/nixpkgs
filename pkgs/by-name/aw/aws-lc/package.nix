@@ -38,6 +38,8 @@ let
         nativeBuildInputs = [ writableTmpDirAsHomeHook ];
         # read_symbols.go runs on the build platform
         depsBuildBuild = [ go ];
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         cd "$src"
