@@ -40,6 +40,10 @@ let
   strJails = lib.filterAttrs (_: builtins.isString) cfg.jails;
   attrsJails = lib.filterAttrs (_: builtins.isAttrs) cfg.jails;
 
+  filters = lib.mapAttrs' mkFilter (
+    lib.filterAttrs (_: v: v.filter != null && !builtins.isString v.filter) attrsJails
+  );
+
   jailConf =
     let
       configFile = configFormat.generate "jail.local" (
@@ -375,9 +379,7 @@ in
       "fail2ban/action.d".source = "${cfg.package}/etc/fail2ban/action.d/*.conf";
       "fail2ban/filter.d".source = "${cfg.package}/etc/fail2ban/filter.d/*.conf";
     }
-    // (lib.mapAttrs' mkFilter (
-      lib.filterAttrs (_: v: v.filter != null && !builtins.isString v.filter) attrsJails
-    ));
+    // filters;
 
     systemd.packages = [ cfg.package ];
     systemd.services.fail2ban = {
@@ -388,7 +390,8 @@ in
         fail2banConf
         jailConf
         pathsConf
-      ];
+      ]
+      ++ lib.mapAttrsToList (_: v: v.source) filters;
 
       path = [
         cfg.package

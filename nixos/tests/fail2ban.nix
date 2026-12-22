@@ -94,5 +94,13 @@
     regexes = machine.succeed("fail2ban-client get custom-list failregex")
     t.assertIn("|- [0]: ^.*custom auth failure 1 from <HOST>$", regexes)
     t.assertIn("`- [1]: ^.*custom auth failure 2 from <HOST>$", regexes)
+
+    # Verify that custom filters are included in fail2ban.service restartTriggers
+    triggers_file = machine.succeed(
+        "systemctl cat fail2ban.service | sed -n 's/^X-Restart-Triggers=//p'"
+    ).strip()
+    triggers = machine.succeed(f"cat {triggers_file}")
+    custom_filter = machine.succeed("readlink -f /etc/fail2ban/filter.d/custom-list.conf").strip()
+    t.assertIn(custom_filter, triggers)
   '';
 }
