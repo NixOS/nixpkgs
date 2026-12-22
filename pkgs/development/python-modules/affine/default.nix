@@ -4,20 +4,23 @@
   fetchPypi,
   flit-core,
   pytestCheckHook,
+
+  attrs,
 }:
 
 buildPythonPackage rec {
   pname = "affine";
-  version = "2.4.0";
+  version = "3.0.1";
 
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-ok2BjWqDbBMZdtIvjCe408oy0K9kwdjSnet7r6TaHuo=";
+    hash = "sha256-4bPDjF1NPvUCShgqbRvx4MUasiGCV4HHQa600MB5p+I=";
   };
 
   nativeBuildInputs = [ flit-core ];
+  dependencies = [ attrs ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
