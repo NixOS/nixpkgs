@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "helm-docs";
-  version = "1.15.0";
+  version = "1.16.1";
 
   src = fetchFromGitHub {
     owner = "norwoodj";
     repo = "helm-docs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-9xxUAkyY08WbeB6rzElpxlOOZayFwQzgr+ePs0YW80A=";
+    hash = "sha256-HDhR3I9z2SloFJqgDmclIpNjZFw+8Zh8lUqz6FVQ86s=";
   };
 
-  vendorHash = "sha256-jXRTovu2abQ/XLWVvdPWBhpyg1ipMNivM4THZEDGNhY=";
+  vendorHash = "sha256-g+VfhvGlo/WqLdPdyVfTEKtRcR38eXn14eQ0CrAwD2U=";
 
   subPackages = [ "cmd/helm-docs" ];
   ldflags = [
