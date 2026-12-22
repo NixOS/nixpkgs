@@ -20,12 +20,10 @@ in
         enable = true;
         virtualHost = "selfoss.local";
       };
-      settings = {
-        username = "testuser";
-        # bcrypt hash of "testpass", computed with:
-        #   php -r 'echo password_hash("testpass", PASSWORD_BCRYPT);'
-        password = "$2y$12$s/LJYwyDbWJWIyQuUEhyHekD9V3mTLZsdwpuWxtTOgO2BtHGu5vyi";
-      };
+      settings.username = "testuser";
+      # bcrypt hash of "testpass", computed with:
+      #   php -r 'echo password_hash("testpass", PASSWORD_BCRYPT);'
+      passwordFile = pkgs.writeText "testpassword" "$2y$12$s/LJYwyDbWJWIyQuUEhyHekD9V3mTLZsdwpuWxtTOgO2BtHGu5vyi";
     };
 
     services.nginx.virtualHosts."feed.local" =
