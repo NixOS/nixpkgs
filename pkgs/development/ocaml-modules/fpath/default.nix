@@ -9,12 +9,12 @@
   astring,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-fpath";
   version = "0.7.3";
 
   src = fetchurl {
-    url = "https://erratique.ch/software/fpath/releases/fpath-${version}.tbz";
+    url = "https://erratique.ch/software/fpath/releases/fpath-${finalAttrs.version}.tbz";
     hash = "sha256-ErCP8ZLQN9m21p6coZ0dOFGE8gsyN8JyMeQ3rIGs5w8=";
   };
 
@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml module for handling file system paths with POSIX and Windows conventions";
     homepage = "https://erratique.ch/software/fpath";
     license = lib.licenses.isc;
     maintainers = [ lib.maintainers.vbgl ];
     inherit (ocaml.meta) platforms;
-    broken = lib.versionOlder ocaml.version "4.03";
   };
-}
+})
