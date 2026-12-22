@@ -1,22 +1,22 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, gnumake
-, xxd
-, yq-go
-, makeWrapper
-, yaml-cpp
-, openssl
-, zstd
-, zlib
-, cryptopp
-, spdlog
-, fmt
-, jq
-, curl
-, openssh
-, docker
-,
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  gnumake,
+  xxd,
+  yq-go,
+  makeWrapper,
+  yaml-cpp,
+  openssl,
+  zstd,
+  zlib,
+  cryptopp,
+  spdlog,
+  fmt,
+  jq,
+  curl,
+  openssh,
+  docker,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -67,7 +67,15 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     install -Dm755 bin/microCI $out/bin/microCI
     wrapProgram $out/bin/microCI \
-      --prefix PATH : ${lib.makeBinPath [ jq yq-go curl openssh docker ]}
+      --prefix PATH : ${
+        lib.makeBinPath [
+          jq
+          yq-go
+          curl
+          openssh
+          docker
+        ]
+      }
     runHook postInstall
   '';
 
