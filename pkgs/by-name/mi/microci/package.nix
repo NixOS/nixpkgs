@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   dontConfigure = true;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild
