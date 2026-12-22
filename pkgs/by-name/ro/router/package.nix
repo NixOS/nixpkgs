@@ -37,11 +37,14 @@ rustPlatform.buildRustPackage rec {
   ];
 
   buildInputs = [
-    elfutils
     zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     rust-jemalloc-sys
+  ];
+
+  checkInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    elfutils
   ];
 
   nativeCheckInputs = [
