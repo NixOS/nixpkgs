@@ -8,15 +8,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tun2proxy";
-  version = "0.8.6";
+  version = "0.8.10";
 
   src = fetchCrate {
     pname = "tun2proxy";
     inherit (finalAttrs) version;
-    hash = "sha256-UeMf110Y8M4mvqtqqU4wlLUsrSN0gM6XugoXC+VCjS0=";
+    hash = "sha256-xB2xgbpjN6T9X/dydNoVD67N16aknVwyXG5XKjQUPNk=";
   };
 
-  cargoHash = "sha256-KRKNXOR0QdWNhOUQr4AVKKnbkcqfGVoad6DVECSIcCk=";
+  cargoHash = "sha256-56YAQ/AQTPHUgbrUjAeJcp8Vcmsl6tb5C9rs52IjMZ0=";
 
   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
 
