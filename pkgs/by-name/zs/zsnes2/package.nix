@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  desktopToDarwinBundle,
   pkg-config,
   python3,
   libGL,
@@ -30,13 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     python3
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
   buildInputs = [
-    libGL
     libpng
-    pipewire
     sdl3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libGL
+    pipewire
   ];
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
@@ -61,6 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Only;
     maintainers = [ ];
     mainProgram = "zsnes";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })
