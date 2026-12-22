@@ -1,0 +1,26 @@
+--- a/volk.c
++++ b/volk.c
+@@ -91,9 +91,9 @@
+ 	// note: function pointer is cast through void function pointer to silence cast-function-type warning on gcc8
+ 	vkGetInstanceProcAddr = (PFN_vkGetInstanceProcAddr)(void(*)(void))GetProcAddress(module, "vkGetInstanceProcAddr");
+ #elif defined(__APPLE__)
+-	void* module = dlopen("libvulkan.dylib", RTLD_NOW | RTLD_LOCAL);
++	void* module = dlopen("@vulkan-loader@/lib/libvulkan.dylib", RTLD_NOW | RTLD_LOCAL);
+ 	if (!module)
+-		module = dlopen("libvulkan.1.dylib", RTLD_NOW | RTLD_LOCAL);
++		module = dlopen("@vulkan-loader@/lib/libvulkan.1.dylib", RTLD_NOW | RTLD_LOCAL);
+ 	// modern versions of macOS don't search /usr/local/lib automatically contrary to what man dlopen says
+ 	// Vulkan SDK uses this as the system-wide installation location, so we're going to fallback to this if all else fails
+ 	if (!module && getenv("DYLD_FALLBACK_LIBRARY_PATH") == NULL)
+@@ -124,9 +124,9 @@
+ #ifdef VOLK_USE_DEEPBIND
+ 	flags |= RTLD_DEEPBIND; // Prevent libvulkan.so from resolving Vulkan symbols via volk's own exports
+ #endif
+-	void* module = dlopen("libvulkan.so.1", flags);
++	void* module = dlopen("@vulkan-loader@/lib/libvulkan.so.1", flags);
+ 	if (!module)
+-		module = dlopen("libvulkan.so", flags);
++		module = dlopen("@vulkan-loader@/lib/libvulkan.so", flags);
+ 	if (!module)
+ 		return VK_ERROR_INITIALIZATION_FAILED;
+ 	VOLK_DISABLE_GCC_PEDANTIC_WARNINGS

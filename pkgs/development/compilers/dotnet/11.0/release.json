@@ -1,0 +1,11 @@
+{
+  "release": "11.0.1",
+  "channel": "11.0",
+  "tag": "v11.0.101",
+  "sdkVersion": "11.0.101",
+  "runtimeVersion": "11.0.1",
+  "aspNetCoreVersion": "11.0.1",
+  "sourceRepository": "https://github.com/dotnet/dotnet",
+  "sourceVersion": "d203efbcc95e6e682202de9bfe890a1bfd20a3f9",
+  "officialBuildId": "20261119.4"
+}

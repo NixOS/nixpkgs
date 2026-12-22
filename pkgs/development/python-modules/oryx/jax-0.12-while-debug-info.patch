@@ -1,0 +1,16 @@
+diff --git a/oryx/core/interpreters/harvest.py b/oryx/core/interpreters/harvest.py
+--- a/oryx/core/interpreters/harvest.py
++++ b/oryx/core/interpreters/harvest.py
+@@ -1074,10 +1074,10 @@
+   )
+   new_cond_jaxpr, cond_consts, _ = _initial_style_jaxpr(
+       new_cond, new_in_tree, tuple(new_in_avals),  # pyrefly: ignore[bad-argument-type]
+-      cond_jaxpr.jaxpr.debug_info)
++      cond_jaxpr.jaxpr.debug_info.with_unknown_names())
+   new_body_jaxpr, body_consts, out_tree = _initial_style_jaxpr(
+       new_body, new_in_tree, tuple(new_in_avals),  # pyrefly: ignore[bad-argument-type]
+-      body_jaxpr.jaxpr.debug_info)
++      body_jaxpr.jaxpr.debug_info.with_unknown_names())
+   with jax_core.set_current_trace(trace):
+     dummy_reap_vals = tree_util.tree_map(lambda x: jnp.zeros(x.shape, x.dtype),
+                                          (reap_avals, cond_avals))
