@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  installFonts,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -15,14 +16,7 @@ stdenvNoCC.mkDerivation rec {
 
   sourceRoot = ".";
 
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/share/fonts/misc
-    install *.otb $out/share/fonts/misc
-
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   meta = {
     description = "Upscaled version of scientifica";
