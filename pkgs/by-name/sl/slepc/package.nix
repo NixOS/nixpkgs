@@ -21,13 +21,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "slepc";
-  version = "3.25.2";
+  version = "3.26.1";
 
   src = fetchFromGitLab {
     owner = "slepc";
     repo = "slepc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iy64UXRoSD73ScC8L9NJPS5w5eOVhE4l1T4p1PrqX5w=";
+    hash = "sha256-7lTd8UjdQXfgeZv1hRNgxvAR0Icmf4JkoAX6Dm0vnjI=";
   };
 
   postPatch = ''
