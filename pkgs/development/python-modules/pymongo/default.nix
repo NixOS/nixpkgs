@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymongo";
-  version = "4.19.0";
+  version = "4.20.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-python-driver";
     tag = finalAttrs.version;
-    hash = "sha256-erWtO+2/lNUgAkvcXzZ7vhtdrMGyrKad0wk0TQZ8I74=";
+    hash = "sha256-fttOJrCCawkGTMFujNxW/Jf5kUcCGUMHcUVBpneg9L4=";
   };
 
   build-system = [
