@@ -2955,6 +2955,8 @@ self: super: with self; {
 
   canvasapi = callPackage ../development/python-modules/canvasapi { };
 
+  cappa = callPackage ../development/python-modules/cappa { };
+
   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
 
   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
