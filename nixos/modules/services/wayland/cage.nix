@@ -86,7 +86,8 @@ in
       unitConfig.ConditionPathExists = "/dev/tty1";
       serviceConfig = {
         ExecStart = ''
-          ${cfg.package}/bin/cage \
+          ${pkgs.util-linux}/bin/setpriv --inh-caps -all --ambient-caps -all -- \
+            ${cfg.package}/bin/cage \
             ${escapeShellArgs cfg.extraArguments} \
             -- ${cfg.program}
         '';
