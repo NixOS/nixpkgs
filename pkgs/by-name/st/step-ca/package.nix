@@ -32,6 +32,7 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-w"
     "-X main.Version=${finalAttrs.version}"
+    "-X main.BuildTime=unknown"
   ];
 
   nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
