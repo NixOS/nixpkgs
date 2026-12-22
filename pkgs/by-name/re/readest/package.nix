@@ -1,5 +1,4 @@
 {
-  lib,
   alsa-lib,
   autoPatchelfHook,
   cargo-tauri,
@@ -7,6 +6,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   gtk3,
+  lib,
   libpulseaudio,
   librsvg,
   libx11,
@@ -18,8 +18,8 @@
   nodejs,
   openssl,
   pkg-config,
-  pnpmConfigHook,
   pnpm_11,
+  pnpmConfigHook,
   rustPlatform,
   wrapGAppsHook3,
   xdg-utils,
@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   pnpmRoot = "../..";
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs) pname src version;
     pnpm = pnpm_11;
     fetcherVersion = 5;
     hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
@@ -114,8 +114,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cargo-tauri.hook
     nodejs
     pkg-config
-    pnpmConfigHook
     pnpm_11
+    pnpmConfigHook
     rustPlatform.bindgenHook
     wrapGAppsHook3
   ];
