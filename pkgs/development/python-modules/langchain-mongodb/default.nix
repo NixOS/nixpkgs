@@ -36,21 +36,24 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-mongodb";
-  version = "0.12.1";
+  version = "0.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain-mongodb";
     tag = "libs/langchain-mongodb/v${finalAttrs.version}";
-    hash = "sha256-cRp8wMKKmN9ONn5qJLYd3J+zEShubF49kADBxQCDu3g=";
+    hash = "sha256-BJzGo4Zwb5zb1qo5950YEmJQ36r0/gVAo2JgFc2uDTY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/langchain-mongodb";
 
   build-system = [ hatchling ];
 
-  pythonRelaxDeps = [ "langchain-core" ];
+  pythonRelaxDeps = [
+    "langchain-core"
+    "pymongo"
+  ];
 
   dependencies = [
     langchain
@@ -82,6 +85,7 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # Expects a MongoDB cluster and are very slow
     "tests/unit_tests/test_index.py"
+    "tests/unit_tests/test_cache.py::test_mongodb_cache"
   ];
 
   pytestFlags = [
