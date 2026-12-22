@@ -30,6 +30,8 @@
   # nativeCheckInputs
   scipy,
   matplotlib,
+  networkx,
+  packaging,
   pytestCheckHook,
   writableTmpDirAsHomeHook,
   mpiCheckPhaseHook,
@@ -51,6 +53,7 @@ let
       dolfinx = final.callPackage dolfinx.override { inherit withParmetis; };
     }
   );
+  mpi4py' = mpi4py.override { inherit (fenicsPackages) mpi; };
 in
 buildPythonPackage (finalAttrs: {
   inherit (dolfinx)
@@ -59,10 +62,6 @@ buildPythonPackage (finalAttrs: {
     ;
   pname = "fenics-dolfinx";
   pyproject = true;
-
-  pythonRelaxDeps = [
-    "fenics-ufl"
-  ];
 
   preConfigure = ''
     cd python
@@ -73,6 +72,7 @@ buildPythonPackage (finalAttrs: {
   build-system = [
     scikit-build-core
     nanobind
+    mpi4py'
   ];
 
   nativeBuildInputs = [
@@ -96,12 +96,14 @@ buildPythonPackage (finalAttrs: {
     fenicsPackages.slepc
     fenicsPackages.adios2
     fenicsPackages.kahip
-    (mpi4py.override { inherit (fenicsPackages) mpi; })
+    mpi4py'
   ];
 
   nativeCheckInputs = [
     scipy
     matplotlib
+    networkx
+    packaging
     pytestCheckHook
     writableTmpDirAsHomeHook
     mpiCheckPhaseHook
