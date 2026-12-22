@@ -49,7 +49,7 @@
   ripgrep,
   slang-server,
   sqlite,
-  sshfs,
+  sshfs-fuse,
   sops,
   stylish-haskell,
   tmux,
@@ -4066,7 +4066,7 @@ assertNoAdditions {
     ];
     runtimeDeps = [
       openssh
-      sshfs
+      sshfs-fuse
     ];
   };
 

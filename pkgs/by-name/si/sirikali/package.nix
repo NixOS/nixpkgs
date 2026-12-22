@@ -10,7 +10,7 @@
   kdePackages,
   fscrypt,
   gocryptfs,
-  sshfs,
+  sshfs-fuse,
   libgcrypt,
   libsecret,
   withKWallet ? true,
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.makeBinPath [
       fscrypt
       gocryptfs
-      sshfs
+      sshfs-fuse
     ])
   ];
 
