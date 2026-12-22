@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyro-ppl";
-  version = "1.9.2";
+  version = "1.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyro-ppl";
     repo = "pyro";
     tag = finalAttrs.version;
-    hash = "sha256-P33neKtdBoIjKjv8KvoECOtlyaLEyb1spDwyGhPAVHk=";
+    hash = "sha256-PdOS2568bSIEAFNm+jXiZv/lvEHGSMqjPd9vDOoq+yw=";
   };
 
   build-system = [ setuptools ];
