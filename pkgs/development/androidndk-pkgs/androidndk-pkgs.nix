@@ -87,8 +87,8 @@ let
 in
 
 if !config.allowAliases && (ndkBuildInfoFun null == null || ndkTargetInfoFun null == null) then
-  # Don't throw without aliases to not break CI.
-  null
+  # Cross compilation splices the NDK package sets from each build stage.
+  { }
 else
   lib.recurseIntoAttrs rec {
     # Misc tools
