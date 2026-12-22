@@ -32,7 +32,7 @@ buildPythonPackage rec {
     homepage = "https://github.com/getsentry/pytest-responses";
     changelog = "https://github.com/getsentry/pytest-responses/blob/${version}/CHANGES";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "pytest-reponses";
   };
 }

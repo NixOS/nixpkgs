@@ -255,10 +255,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/datamodel-code-generator/datamodel-code-generator";
     changelog = "https://github.com/datamodel-code-generator/datamodel-code-generator/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      ilovelinux
-      tochiaha
-    ];
+    maintainers = with lib.maintainers; [ ilovelinux ];
     mainProgram = "datamodel-codegen";
   };
 })

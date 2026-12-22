@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Rainbow table generator used for password cracking";
     homepage = "http://project-rainbowcrack.com";
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     license = lib.licenses.unfree;
     mainProgram = "rcrack";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
