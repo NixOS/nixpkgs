@@ -44,11 +44,15 @@ let
 
   zfsFilesystems = lib.filter (x: x.fsType == "zfs") config.system.build.fileSystems;
 
-  allPools = lib.unique ((map fsToPool zfsFilesystems) ++ cfgZfs.extraPools);
+  initrdExtraPools = lib.attrNames (lib.filterAttrs (_: p: p.importInInitrd) cfgZfs.pools);
+
+  allPools = lib.unique ((map fsToPool zfsFilesystems) ++ cfgZfs.extraPools ++ initrdExtraPools);
 
   rootPools = lib.unique (map fsToPool (lib.filter utils.fsNeededForBoot zfsFilesystems));
 
-  dataPools = lib.unique (lib.filter (pool: !(lib.elem pool rootPools)) allPools);
+  initrdPools = lib.unique (rootPools ++ initrdExtraPools);
+
+  dataPools = lib.unique (lib.filter (pool: !(lib.elem pool initrdPools)) allPools);
 
   snapshotNames = [
     "frequent"
@@ -122,7 +126,7 @@ let
   getPoolMounts =
     prefix: pool:
     let
-      poolFSes = getPoolFilesystems pool;
+      poolFSes = lib.filter (fs: prefix == "" || utils.fsNeededForBoot fs) (getPoolFilesystems pool);
 
       # Remove the "/" suffix because even though most mountpoints
       # won't have it, the "/" mountpoint will, and we can't have the
@@ -164,12 +168,16 @@ let
         "systemd-ask-password-console.service"
       ]
       ++ lib.optional (config.boot.initrd.clevis.useTang) "network-online.target";
-      requiredBy =
+      requiredBy = getPoolMounts prefix pool;
+      wantedBy =
         let
           poolFilesystems = getPoolFilesystems pool;
-          noauto = poolFilesystems != [ ] && lib.all (fs: lib.elem "noauto" fs.options) poolFilesystems;
+          noauto =
+            !(lib.elem pool initrdExtraPools)
+            && poolFilesystems != [ ]
+            && lib.all (fs: lib.elem "noauto" fs.options) poolFilesystems;
         in
-        getPoolMounts prefix pool ++ lib.optional (!noauto) "zfs-import.target";
+        lib.optional (!noauto) "zfs-import.target";
       before = getPoolMounts prefix pool ++ [
         "shutdown.target"
         "zfs-import.target"
@@ -430,6 +438,33 @@ in
                 defaultText = "config.boot.zfs.devNodes";
                 description = options.boot.zfs.devNodes.description;
               };
+
+              importInInitrd = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                example = true;
+                description = ''
+                  Whether to import this pool during stage 1 (initrd) instead of stage 2.
+
+                  Enable this for encrypted non-root pools so that you can unlock them over
+                  initrd SSH alongside the root pool, before stage 2 starts. This applies,
+                  for example, to pools in {option}`boot.zfs.extraPools` or pools mounted
+                  through {option}`fileSystems` without `neededForBoot = true`.
+
+                  Setting this option imports the pool in stage 1 without listing it in
+                  {option}`boot.zfs.extraPools`, even when all of its {option}`fileSystems`
+                  entries have the `noauto` option. Pools that back filesystems needed for
+                  boot are already imported in stage 1 regardless of this setting. Datasets
+                  with `keylocation=file://` must have their key files available inside the
+                  initrd (for example, through {option}`boot.initrd.secrets`).
+
+                  If importing or unlocking a non-root pool fails in stage 1 (for example,
+                  after wrong passphrases, a timeout, or a missing disk), boot continues
+                  into stage 2 without a stage-2 `zfs-import-<pool>` unit to retry. Add
+                  `nofail` to any stage-2 {option}`fileSystems` entries on that pool if you
+                  do not want a failed stage-1 import to drop stage 2 into emergency mode.
+                '';
+              };
             };
           }
         );
@@ -675,6 +710,20 @@ in
   ###### implementation
 
   config = lib.mkMerge [
+    (lib.mkIf (initrdExtraPools != [ ]) {
+      boot.supportedFilesystems.zfs = true;
+      boot.initrd.supportedFilesystems.zfs = true;
+    })
+
+    {
+      assertions = [
+        {
+          assertion = initrdExtraPools != [ ] -> config.boot.initrd.enable && inInitrd;
+          message = "boot.zfs.pools.<name>.importInInitrd requires an initrd with ZFS support enabled.";
+        }
+      ];
+    }
+
     (lib.mkIf cfgZfs.enabled {
       assertions = [
         {
@@ -744,13 +793,19 @@ in
               lib.nameValuePair "zfs-import-${pool}" (createImportService {
                 inherit pool;
                 systemd = config.boot.initrd.systemd.package;
-                force = cfgZfs.forceImportRoot;
+                force = if lib.elem pool rootPools then cfgZfs.forceImportRoot else cfgZfs.forceImportAll;
                 prefix = "/sysroot";
               })
-            ) rootPools
+            ) initrdPools
           );
-          targets.zfs-import.wantedBy = [ "zfs.target" ];
-          targets.zfs.wantedBy = [ "initrd.target" ];
+          targets.zfs-import = {
+            wantedBy = [ "zfs.target" ];
+            before = [ "zfs.target" ];
+          };
+          targets.zfs = {
+            wantedBy = [ "initrd.target" ];
+            before = [ "initrd.target" ];
+          };
           extraBin = {
             zpool = "${cfgZfs.package}/sbin/zpool";
             zfs = "${cfgZfs.package}/sbin/zfs";

@@ -335,4 +335,174 @@ in
       )
     '';
   };
+
+  initrd-extra-pool = runTest {
+    name = "zfs-initrd-extra-pool";
+
+    nodes = {
+      server =
+        { config, pkgs, ... }:
+        let
+          eth1Addrs = config.networking.interfaces.eth1.ipv4.addresses;
+        in
+        {
+          virtualisation = {
+            emptyDiskImages = [ 4096 ];
+            useBootLoader = true;
+            useEFIBoot = true;
+          };
+          boot.loader.systemd-boot.enable = true;
+          boot.loader.timeout = 0;
+          boot.loader.efi.canTouchEfiVariables = true;
+          networking.hostId = "deadbeef";
+          boot.supportedFilesystems = [ "zfs" ];
+          boot.zfs.devNodes = "/dev/disk/by-uuid";
+          boot.zfs.forceImportRoot = false;
+          environment.systemPackages = [ pkgs.parted ];
+          environment.etc."initrd_ssh_host_ed25519_key" = {
+            source = ./initrd-network-ssh/ssh_host_ed25519_key;
+            mode = "0600";
+          };
+
+          specialisation.initrdExtraPool.configuration = {
+            boot.zfs.pools.extra.importInInitrd = true;
+            boot.zfs.pools.broken.importInInitrd = true;
+            virtualisation.fileSystems."/mnt/extra-legacy" = {
+              device = "extra/legacy";
+              fsType = "zfs";
+            };
+            boot.initrd.network = {
+              enable = true;
+              flushBeforeStage2 = true;
+              ssh = {
+                enable = true;
+                port = 22;
+                authorizedKeys = [
+                  ''command="systemctl default" ${lib.readFile ./initrd-network-ssh/id_ed25519.pub}''
+                ];
+                hostKeys = [ "/etc/initrd_ssh_host_ed25519_key" ];
+              };
+            };
+            boot.initrd.systemd.network.networks."10-test-eth1" = {
+              matchConfig.Name = "eth1";
+              address = map (a: "${a.address}/${toString a.prefixLength}") eth1Addrs;
+            };
+          };
+        };
+
+      client =
+        { nodes, ... }:
+        {
+          environment.etc = {
+            knownHosts.text = "server,${nodes.server.networking.primaryIPAddress} ${lib.readFile ./initrd-network-ssh/ssh_host_ed25519_key.pub}";
+            sshKey = {
+              source = ./initrd-network-ssh/id_ed25519;
+              mode = "0600";
+            };
+          };
+        };
+    };
+
+    testScript =
+      { nodes, ... }:
+      let
+        initrdExtraPool = nodes.server.specialisation.initrdExtraPool.configuration.system.build.toplevel;
+        unlockScript = pkgs.writeText "unlock-initrd-ssh.py" ''
+          import os, pty, select, subprocess, time
+
+          master, slave = pty.openpty()
+          p = subprocess.Popen(
+              [
+                  "ssh",
+                  "-tt",
+                  "-i", "/etc/sshKey",
+                  "-o", "UserKnownHostsFile=/etc/knownHosts",
+                  "root@server",
+              ],
+              stdin=slave,
+              stdout=slave,
+              stderr=slave,
+              close_fds=True,
+          )
+          os.close(slave)
+          buf = b""
+          sent = False
+          deadline = time.time() + 300
+          while time.time() < deadline:
+              r, _, _ = select.select([master], [], [], 0.5)
+              if r:
+                  try:
+                      chunk = os.read(master, 4096)
+                  except OSError:
+                      break
+                  if not chunk:
+                      break
+                  buf += chunk
+                  if not sent and b"Enter key for extra:" in buf:
+                      os.write(master, b"extrapass\n")
+                      sent = True
+                      deadline = min(deadline, time.time() + 10)
+              elif p.poll() is not None:
+                  break
+          if p.poll() is None:
+              p.terminate()
+              try:
+                  p.wait(timeout=5)
+              except subprocess.TimeoutExpired:
+                  p.kill()
+                  p.wait()
+          os.close(master)
+          assert sent, f"never saw prompt: {buf!r}"
+        '';
+      in
+      # python
+      ''
+        client.start()
+        server.start()
+        server.wait_for_unit("multi-user.target")
+        client.wait_for_unit("network.target")
+
+        server.succeed(
+            "parted --script /dev/vdb mklabel msdos",
+            "parted --script /dev/vdb -- mkpart primary 1024M 2048M",
+            "parted --script /dev/vdb -- mkpart primary 2048M -1s",
+            "echo extrapass | zpool create -O encryption=aes-256-gcm -O keyformat=passphrase extra /dev/vdb1",
+            "echo ok > /extra/hello",
+            "zfs create -o mountpoint=legacy extra/legacy",
+            "mkdir -p /mnt/extra-legacy",
+            "mount -t zfs extra/legacy /mnt/extra-legacy",
+            "echo legacy > /mnt/extra-legacy/hello",
+            "umount /mnt/extra-legacy",
+            "echo brokenpass > /tmp/broken.key",
+            "zpool create -O mountpoint=none -O encryption=aes-256-gcm -O keyformat=passphrase -O keylocation=file:///tmp/broken.key broken /dev/vdb2",
+            "rm /tmp/broken.key",
+            "${initrdExtraPool}/bin/switch-to-configuration boot",
+            "sync",
+            "zpool export extra",
+            "zpool export broken",
+        )
+
+        server.crash()
+        server.start()
+
+        # Confirm the failing sibling pool finishes failing before unlocking extra,
+        # proving wantedBy = [ "zfs-import.target" ] keeps stage-1 unlock alive.
+        server.wait_for_console_text('Failed to start Import ZFS pool "broken"')
+        client.wait_for_open_port(22, "server")
+
+        # Unlock the non-root pool over initrd SSH via command="systemctl default".
+        client.succeed("${pkgs.python3}/bin/python3 ${unlockScript}")
+
+        server.wait_for_unit("multi-user.target")
+        server.succeed(
+            "zfs get -Ho value keystatus extra | grep -Fx available",
+            "zfs get -Ho value keystatus broken | grep -Fx unavailable",
+            "grep -Fx ok /extra/hello",
+            "grep -Fx legacy /mnt/extra-legacy/hello",
+        )
+        server.fail("systemctl cat zfs-import-extra.service")
+        server.fail("systemctl cat zfs-import-broken.service")
+        server.fail("journalctl -b | grep -i 'ordering cycle'")
+      '';
+  };
 }
