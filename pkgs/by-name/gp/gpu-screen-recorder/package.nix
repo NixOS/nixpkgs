@@ -77,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.NIX_CFLAGS_COMPILE = "-DGSR_FFMPEG_BUNDLED";
 
   mesonBuildType = "release";
+
   mesonFlags = [
     # Install the upstream systemd unit
     (lib.mesonBool "systemd" true)
@@ -84,8 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonBool "portal" true)
     # Record audio from single applications
     (lib.mesonBool "app_audio" true)
-    # Handle by the module
+    # Handled by the module
     (lib.mesonBool "capabilities" false)
+    # Handled by hardware.nvidia.powerManagement.enable
     (lib.mesonBool "nvidia_suspend_fix" false)
     # Disable upstream static ffmpeg build
     (lib.mesonBool "ffmpeg_static" false)
