@@ -8,6 +8,7 @@
   alsa-lib,
   freetype,
   fontconfig,
+  libGL,
   libjack2,
   libx11,
   libxcursor,
@@ -19,25 +20,31 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ob-xf";
-  version = "1.0.3";
+  version = "1.1.2";
 
   src = fetchFromGitHub {
     owner = "surge-synthesizer";
     repo = "OB-Xf";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-MeknY3jiUTcnX29AtdYNci4dAF1uFCZRpwrxEH3YEEM=";
+    hash = "sha256-43GucEQBrgwsniIfj65B/uIYV81J78VjfZpccEL/kGs=";
   };
 
   postPatch = ''
-    # The build calls git at configure time to determine version info.
-    # Provide a static BUILD_VERSION file so git is not required.
+    # Upstream derives the fourth CMake version component from the date.
+    # Nix's reproducible timestamp can make it negative.
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'string(TIMESTAMP DAY_OF_YEAR "%j")' "" \
+      --replace-fail 'string(TIMESTAMP YEAR "%Y")' "" \
+      --replace-fail 'math(EXPR PART3 "(''${YEAR}-2025)*366 + ''${DAY_OF_YEAR}")' "" \
+      --replace-fail 'project(OB-Xf VERSION ${finalAttrs.version}.''${PART3} LANGUAGES C CXX)' \
+                     'project(OB-Xf VERSION ${finalAttrs.version} LANGUAGES C CXX)'
     cat > BUILD_VERSION <<EOF
     SST_VERSION_INFO
-    5044e2e3
+    cce070f
     v${finalAttrs.version}
     main
-    ${finalAttrs.version}
+    v${finalAttrs.version}
     EOF
   '';
 
@@ -54,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     freetype
     fontconfig
+    libGL
     libjack2
     libx11
     libxcursor
