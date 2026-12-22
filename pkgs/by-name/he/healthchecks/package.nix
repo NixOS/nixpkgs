@@ -15,14 +15,14 @@ let
 in
 py.pkgs.buildPythonApplication rec {
   pname = "healthchecks";
-  version = "5.0.3";
+  version = "5.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "healthchecks";
     repo = "healthchecks";
     tag = "v${version}";
-    sha256 = "sha256-usTbAmxHr+B6pRKxtOsNobVyJr72sGvWq9kB7vbFRdA=";
+    sha256 = "sha256-snN03WcrJpL9b/vpL0wSso49+hgzEJWLadF1xndRm30=";
   };
 
   propagatedBuildInputs = with py.pkgs; [
