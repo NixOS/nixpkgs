@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   zig,
   stdenvNoCC,
@@ -74,5 +75,13 @@ lib.extendMkDerivation {
         mv "$ZIG_GLOBAL_CACHE_DIR/p" "$out"
         runHook postInstall
       '';
+
+      passthru.tests = {
+        ly-zig-deps = pkgs.ly.zigDeps;
+        zls-zig-deps = pkgs.zls.zigDeps;
+        cubyz-zig-deps = pkgs.cubyz.zigDeps;
+        odiff-zig-deps = pkgs.odiff.zigDeps;
+        flow-control-zig-deps = pkgs.flow-control.zigDeps;
+      };
     };
 }
