@@ -177,6 +177,8 @@ stdenv.mkDerivation {
     ++ lib.optionals (lib.versionAtLeast version "11") (
       [
         ./Prefer-DOTNET_ROOT-over-directory-traversal-when-fin.2.patch
+        # https://github.com/dotnet/runtime/issues/139522
+        ./Fix-coreclrpal-link-order-in-mscordac.patch
       ]
       ++ lib.optional isDarwin ./fix-cmake-darwin.patch
     );
