@@ -19,12 +19,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "safeeyes";
-  version = "3.5.0";
+  version = "3.7.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-XO+i+JTZHqXPQGkqAPB9ekESZovCfsDs7wMUxKTbdsQ=";
+    hash = "sha256-aqQyKFrUAxWZ9dV8PWvB29tPffjV/C99I448TDeX5PM=";
   };
 
   nativeBuildInputs = [
