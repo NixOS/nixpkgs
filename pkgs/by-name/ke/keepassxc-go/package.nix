@@ -34,6 +34,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/keepassxc-go completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Library and basic CLI tool to interact with KeepassXC via unix socket";
     homepage = "https://github.com/MarkusFreitag/keepassxc-go";
