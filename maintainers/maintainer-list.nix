@@ -9547,6 +9547,11 @@
     githubId = 591;
     name = "Simon Menke";
   };
+  fdeitylink = {
+    github = "fdeitylink";
+    githubId = 11952260;
+    name = "fdeitylink";
+  };
   fdns = {
     email = "fdns02@gmail.com";
     github = "fdns";
