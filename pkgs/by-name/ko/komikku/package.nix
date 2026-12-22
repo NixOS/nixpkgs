@@ -26,14 +26,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "komikku";
-  version = "51.6.0";
+  version = "51.7.0";
   pyproject = false;
 
   src = fetchFromCodeberg {
     owner = "valos";
     repo = "Komikku";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+F0pemrT0HMvUaXY6tbPH4Wu5E693qVJfxtyWba4bL4=";
+    hash = "sha256-UwmMx0bFtvWR5b5QoVLlBFErbmCpKAah00H7cjKmS80=";
   };
 
   nativeBuildInputs = [
