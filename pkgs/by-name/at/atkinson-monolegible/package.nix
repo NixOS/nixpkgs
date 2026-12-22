@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation {
   pname = "atkinson-monolegible";
   version = "0-unstable-2023-02-27";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "Hylian";
     repo = "atkinson-monolegible";
