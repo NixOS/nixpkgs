@@ -199,7 +199,7 @@ dependencies = [
 
 [[package]]
 name = "gronx"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "clap",
  "clap_complete",
@@ -208,6 +208,7 @@ dependencies = [
  "serde_json",
  "unicode-ident",
  "ureq",
+ "url",
 ]
 
 [[package]]
