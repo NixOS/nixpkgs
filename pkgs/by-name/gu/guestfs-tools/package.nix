@@ -105,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           curl
           gnupg
+          qemu
         ]
       }:$out/bin \
       --suffix VIRT_BUILDER_DIRS : /etc:$out/etc
@@ -117,6 +118,9 @@ stdenv.mkDerivation (finalAttrs: {
           libguestfs-with-appliance
         ]
       }
+
+    wrapProgram $out/bin/virt-sparsify \
+      --prefix PATH : ${lib.makeBinPath [ qemu ]}
   '';
 
   passthru.updateScript = gitUpdater {
