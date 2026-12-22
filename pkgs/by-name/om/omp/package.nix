@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.8.6";
+  version = "19.8.10";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LSFSjjCAGFvbE5GFoGZnyAzxrn87Fl44VJLsbjfKHLM=";
+    hash = "sha256-XDNvDAqLWq0GbUaLeHQcJeUFfpng8BOBqJQmtWnZ7SU=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-+h0Kxf6rr6qLgeBiv0xnCbLrn8JiMFZMRZ6BHUjlk+I=";
+    hash = "sha256-2+d6GObtVepl4zLd3fRQSerAZlTCjH90f8L+vvXL/bM=";
   };
 
   postPatch = ''
@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-aPUsOs+XL4T9HQLUL+XSbh1oh0l7/8YyCCYvZZdS1CU=";
+    outputHash = "sha256-lFj16+CiVLHtqRrN8bOdgkJTuRVL7y2DlqSIyuNPYbA=";
     outputHashMode = "recursive";
   };
 
@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/omp
-    cp -R packages python node_modules $out/lib/omp/
+    cp -R packages node_modules $out/lib/omp/
     chmod -R u+w $out/lib/omp
 
     # Prune foreign binaries to eliminate dead code and prevent autoPatchelf issues
