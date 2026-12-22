@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "inhibridge";
-  version = "0.3.0";
+  version = "0.4.1";
 
   src = fetchFromCodeberg {
     owner = "Scrumplex";
     repo = "inhibridge";
     rev = finalAttrs.version;
-    hash = "sha256-cKVw3Gd4Ml8BeXjZqTN6ToeRzO9PI+Sn45gpltlRuWM=";
+    hash = "sha256-uHtgHittHg7MdVif+LJgCZkFjMQ4Hc6Fs167YZAKnas=";
   };
 
-  cargoHash = "sha256-bW0+oZJO4JFgDuLl5f7iVorSyN/ro+BRSTX0j15Oqb4=";
+  cargoHash = "sha256-xJLESZVnAmarMAsNM4gHgidD9knJIml4hPo+9Qr6tPA=";
 
   meta = {
     homepage = "https://codeberg.org/Scrumplex/inhibridge";
