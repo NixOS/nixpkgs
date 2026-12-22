@@ -207,6 +207,7 @@ let
   ++ optionals cfg.package.withTimedated [
     "dbus-org.freedesktop.timedate1.service"
     "systemd-timedated.service"
+    "systemd-timedated.socket"
   ]
   ++ optionals cfg.package.withLocaled [
     "dbus-org.freedesktop.locale1.service"
@@ -857,10 +858,13 @@ in
     systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
 
     # NixOS has kernel modules in a different location, so override that here.
-    systemd.services.kmod-static-nodes.unitConfig.ConditionFileNotEmpty = [
-      "" # required to unset the previous value!
-      "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
-    ];
+    systemd.services.kmod-static-nodes = {
+      unitConfig.ConditionFileNotEmpty = [
+        "" # required to unset the previous value!
+        "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
+      ];
+      serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
+    };
 
     # Don't bother with certain units in containers.
     systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
