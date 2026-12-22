@@ -12,11 +12,11 @@
   apron,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   version = "1.1";
   pname = "ocaml${ocaml.version}-elina";
   src = fetchurl {
-    url = "https://files.sri.inf.ethz.ch/elina-${version}.tar.gz";
+    url = "https://files.sri.inf.ethz.ch/elina-${finalAttrs.version}.tar.gz";
     hash = "sha256-TPtwB0LWrUAfjjYXgRUGexpMYqLQ0E78Qd0HPPX01ds=";
   };
 
@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
 
   env.CFLAGS = "-Wno-error=incompatible-pointer-types";
 
+  __structuredAttrs = true;
+
   meta = {
     description = "ETH LIbrary for Numerical Analysis";
     homepage = "https://elina.ethz.ch/";
@@ -57,4 +59,4 @@ stdenv.mkDerivation rec {
     maintainers = [ lib.maintainers.vbgl ];
     platforms = lib.intersectLists ocaml.meta.platforms lib.platforms.x86;
   };
-}
+})
