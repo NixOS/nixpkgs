@@ -189,6 +189,9 @@ let
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
+      }
+      // lib.optionalAttrs cfgZfs.useKeyringForCredentials {
+        KeyringMode = "shared";
       };
       environment.ZFS_FORCE = lib.optionalString force "-f";
       script =
@@ -229,14 +232,69 @@ let
                   none )
                     ;;
                   prompt )
-                    tries=3
-                    success=false
-                    while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
-                      ${systemd}/bin/systemd-ask-password ${lib.optionalString cfgZfs.useKeyringForCredentials "--keyname=zfs-$ds"} --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
-                        && success=true \
-                        || tries=$((tries - 1))
-                    done
-                    [[ $success = true ]]
+                    ${
+                      if cfgZfs.useKeyringForCredentials then
+                        let
+                          keyNameExpr =
+                            if cfgZfs.keyringKeyName != null then lib.escapeShellArg cfgZfs.keyringKeyName else ''"zfs-$ds"'';
+                        in
+                        ''
+                          (
+                            old_umask=$(umask)
+                            umask 077
+                            exec 9>>/run/zfs-load-key.lock
+                            umask "$old_umask"
+                            ${systemd.util-linux}/bin/flock 9
+                            # Keep 3 interactive retries after the initial --accept-cached pass so a
+                            # non-matching cached passphrase does not consume a retry. When the keyring
+                            # is empty, a first mistyped entry yields 4 total prompts because
+                            # systemd-ask-password does not distinguish a cache hit from an interactive
+                            # prompt; printing last_err preserves ZFS feedback in that case.
+                            tries=3
+                            success=false
+                            keyname=${keyNameExpr}
+                            if pws=$(${systemd}/bin/systemd-ask-password --keyname="$keyname" --accept-cached --multiple --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" 9>&-); then
+                              last_err=""
+                              tried=false
+                              while IFS= read -r pw; do
+                                [[ -n "$pw" ]] || continue
+                                tried=true
+                                if last_err=$(printf '%s\n' "$pw" | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&- 2>&1); then
+                                  success=true
+                                  break
+                                fi
+                              done <<< "$pws"
+                              if [[ $tried != true ]]; then
+                                last_err=$(printf '\n' | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&- 2>&1) || true
+                              fi
+                              if [[ $success != true ]] && [[ -n "$last_err" ]]; then
+                                printf '%s\n' "$last_err" >&2
+                              fi
+                            else
+                              tries=$((tries - 1))
+                            fi
+                            while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
+                              if ${systemd}/bin/systemd-ask-password --keyname="$keyname" --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" 9>&- | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&-; then
+                                success=true
+                              else
+                                tries=$((tries - 1))
+                              fi
+                            done
+                            [[ $success = true ]]
+                          )
+                        ''
+                      else
+                        ''
+                          tries=3
+                          success=false
+                          while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
+                            ${systemd}/bin/systemd-ask-password --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
+                              && success=true \
+                              || tries=$((tries - 1))
+                          done
+                          [[ $success = true ]]
+                        ''
+                    }
                     ;;
                   * )
                     ${cfgZfs.package}/sbin/zfs load-key "$ds"
@@ -416,7 +474,52 @@ in
         '';
       };
 
-      useKeyringForCredentials = lib.mkEnableOption "Uses the kernel keyring for encryption credentials with keyname=zfs-<poolname>";
+      useKeyringForCredentials = lib.mkOption {
+        type = lib.types.bool;
+        default = cfgZfs.keyringKeyName != null;
+        defaultText = lib.literalExpression "config.boot.zfs.keyringKeyName != null";
+        example = true;
+        description = ''
+          Whether to cache and reuse ZFS encryption passphrases in the root
+          user's Linux kernel keyring through `systemd-ask-password`.
+
+          `systemd-ask-password` keeps entered passphrases (including mistyped
+          attempts) in the root user's kernel keyring (`@u`) for 2.5 minutes, so
+          they remain readable by host root processes in stage 2 until expiry.
+
+          When enabled without {option}`boot.zfs.keyringKeyName`, each dataset
+          uses the per-dataset key name `zfs-<dataset>`. Set
+          {option}`boot.zfs.keyringKeyName` to share a single passphrase across
+          multiple pools or datasets, or with `systemd-cryptsetup`.
+        '';
+      };
+
+      keyringKeyName = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.addCheck lib.types.nonEmptyStr (
+            s: builtins.match "[^\n\r]+" s != null && builtins.stringLength s < 4096
+          )
+          // {
+            description = "non-empty single-line string shorter than 4096 bytes";
+          }
+        );
+        default = null;
+        example = "zfs";
+        description = ''
+          Shared key name in the kernel keyring to pass to
+          `systemd-ask-password --keyname` for prompted encrypted ZFS datasets.
+
+          Setting this option enables {option}`boot.zfs.useKeyringForCredentials`
+          by default, so that multiple pools or datasets with the same passphrase
+          can unlock after a single prompt (including across stage 1 and stage 2).
+          Set this to `"cryptsetup"` to share a passphrase with LUKS volumes that
+          `systemd-cryptsetup` unlocks. When unlocking both LUKS volumes and ZFS
+          pools during stage 1, `systemd-cryptsetup` and `zfs-import-<pool>` run
+          in parallel and can both prompt before either caches the passphrase
+          unless you order `zfs-import-<pool>` after `cryptsetup.target` (or
+          import the ZFS pool in stage 2).
+        '';
+      };
 
       passwordTimeout = lib.mkOption {
         type = lib.types.int;
@@ -815,7 +918,8 @@ in
           storePaths = [
             "${cfgZfs.package}/lib/udev/vdev_id"
             "${cfgZfs.package}/lib/udev/zvol_id"
-          ];
+          ]
+          ++ lib.optional cfgZfs.useKeyringForCredentials "${config.boot.initrd.systemd.package.util-linux}/bin/flock";
         };
         services.udev.packages = [ cfgZfs.package ]; # to hook zvol naming, in stage 1
       };
