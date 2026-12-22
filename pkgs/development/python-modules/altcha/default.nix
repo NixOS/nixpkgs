@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "altcha";
-  version = "2.5.0";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "altcha-org";
     repo = "altcha-lib-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-msckyvTqcgh0w4ez/GuTDpmCRLU5F1M92pSUZHhHHmU=";
+    hash = "sha256-+M8opXrgvG/L65Wtk/KTeZ4o+jdg0muowT8lInXkUCk=";
   };
 
   build-system = [ setuptools ];
