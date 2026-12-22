@@ -2,7 +2,22 @@
   lib,
   zig,
   stdenvNoCC,
+  runCommand,
+  python3Minimal,
+  cacert,
+  libredirect,
 }:
+
+let
+  darwinKeychain =
+    runCommand "darwin-cacert.keychain"
+      {
+        nativeBuildInputs = [ python3Minimal ];
+      }
+      ''
+        python3 ${./darwin-cacert-keychain.py} "${cacert}/etc/ssl/certs/ca-bundle.crt" $out
+      '';
+in
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
 
@@ -42,6 +57,11 @@ lib.extendMkDerivation {
         # fixes builds for zig 0.16.0
         ${lib.optionalString (lib.versions.majorMinor zig.version == "0.16") ''
           mkdir -p "$ZIG_GLOBAL_CACHE_DIR/tmp"
+        ''}
+
+        ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+          export DYLD_INSERT_LIBRARIES="${libredirect}/lib/libredirect.dylib"
+          export NIX_REDIRECTS="/System/Library/Keychains/SystemRootCertificates.keychain=${darwinKeychain}:/Library/Keychains/System.keychain=${darwinKeychain}"
         ''}
 
         zig build --fetch${lib.optionalString fetchAll "=all"}
