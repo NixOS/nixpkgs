@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
   buildInputs = lib.optionals (hsmSupport && stdenv.hostPlatform.isLinux) [ pcsclite ];
   postPatch = ''
     substituteInPlace authority/http_client_test.go --replace-fail 't.Run("SystemCertPool", func(t *testing.T) {' 't.Skip("SystemCertPool", func(t *testing.T) {'
-    substituteInPlace systemd/step-ca.service --replace "/bin/kill" "${coreutils}/bin/kill"
+    substituteInPlace systemd/step-ca.service --replace-fail "/bin/kill" "${coreutils}/bin/kill"
   '';
 
   preBuild = ''
