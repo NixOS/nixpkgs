@@ -9,8 +9,16 @@ let
 
   settingsFormat = pkgs.formats.keyValue { };
 
+  mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
+
   configFormat = pkgs.formats.ini {
-    mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
+    inherit mkKeyValue;
+  };
+
+  filterFormat = pkgs.formats.ini {
+    inherit mkKeyValue;
+    # Filters parse indented continuation lines as list elements
+    listToValue = lib.concatMapStringsSep "\n  " (lib.generators.mkValueStringDefault { });
   };
 
   mkJailConfig =
@@ -24,7 +32,7 @@ let
   mkFilter =
     name: attrs:
     lib.nameValuePair "fail2ban/filter.d/${name}.conf" {
-      source = configFormat.generate "filter.d/${name}.conf" attrs.filter;
+      source = filterFormat.generate "filter.d/${name}.conf" attrs.filter;
     };
 
   fail2banConf = configFormat.generate "fail2ban.local" cfg.daemonSettings;
@@ -297,7 +305,7 @@ in
                     };
 
                     filter = lib.mkOption {
-                      type = nullOr (either str configFormat.type);
+                      type = nullOr (either str filterFormat.type);
 
                       default = null;
                       description = "Content of the filter used for this jail.";
