@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymongo";
-  version = "4.19.0";
+  version = "4.20.3";
   pyproject = true;
 
   src = fetchFromGitHub {
