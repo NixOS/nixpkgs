@@ -7,7 +7,6 @@
   versionCheckHook,
   hello,
   gettext,
-  gnulib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,8 +21,6 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/hello/hello-${finalAttrs.version}.tar.gz";
     hash = "sha256-DV9gFUOC/uELEUocNOeF2LH0kgc64tOm97FHaHs2aqA=";
   };
-
-  patches = lib.optional stdenv.hostPlatform.isCygwin gnulib.patches.memcpy-fix-backport-250512;
 
   # The GNU Hello `configure` script detects how to link libiconv but fails to actually make use of that.
   # Unfortunately, this cannot be a patch to `Makefile.am` because `autoreconfHook` causes a gettext
