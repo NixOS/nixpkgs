@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xml-tooling-c";
-  version = "3.3.0";
+  version = "3.3.1";
 
   src = fetchFromCodeberg {
     owner = "Shibboleth";
     repo = "cpp-xmltooling";
     tag = finalAttrs.version;
-    hash = "sha256-czmBu7ThDwq+x7FahgZDMHqid8jeUNnTuKMI/Fj4IIw=";
+    hash = "sha256-5aQTWY7OybcVVkQmiJ8dv3haJiEFf5MAmHksVvKmypg=";
   };
 
   buildInputs = [
