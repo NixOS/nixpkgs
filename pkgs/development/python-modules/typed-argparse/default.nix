@@ -7,9 +7,16 @@
   typing-extensions,
   pytestCheckHook,
   pytest-cov-stub,
+  writeShellScript,
+  gh,
+  common-updater-scripts,
 }:
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "typed-argparse";
+  # Latest released version being 0.3.1 based on the release listed at PyPI,
+  # which is linked from a badge on the project homepage.
+  # https://pypi.org/project/typed-argparse/
+  # https://typed-argparse.github.io/typed-argparse/
   version = "0.3.1-unstable-2025-05-09";
 
   pyproject = true;
@@ -54,10 +61,43 @@ buildPythonPackage {
 
   pythonImportsCheck = [ "typed_argparse" ];
 
+  passthru.updateScript =
+    let
+      runtimeInputs = [
+        gh
+        common-updater-scripts
+      ];
+    in
+    writeShellScript "update-typed-argparse.sh" ''
+      set -euo pipefail
+
+      export PATH="''${PATH:+"$PATH":}"${lib.makeBinPath runtimeInputs}
+
+      ${lib.toShellVars {
+        inherit (finalAttrs.src) owner repo rev;
+        inherit (finalAttrs) version;
+      }}
+
+      gh_metadata_eval="$(
+          gh api -X GET -f per_page=1 repos/"$owner"/"$repo"/commits \
+              --jq '.[] | @sh "new_rev=\(.sha) commit_timestamp=\(.commit.committer.date)"'
+      )"
+      eval "$gh_metadata_eval"
+
+      if [[ "$rev" != "$new_rev" ]]; then
+          new_version="''${version%-unstable-*}"-unstable-"''${commit_timestamp%T*}"
+          update-source-version \
+              "$UPDATE_NIX_ATTR_PATH" \
+              "$new_version" \
+              --rev="$new_rev" \
+              --print-changes
+      fi
+    '';
+
   meta = {
     description = "Type-safe Python argument parsing";
     homepage = "https://typed-argparse.github.io/typed-argparse/";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.me-and ];
   };
-}
+})
