@@ -1,4 +1,5 @@
 {
+  lib,
   python3Packages,
   fetchurl,
   anki,
@@ -78,5 +79,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
       results will be used to improve the scheduling algorithms behind the
       software even further.
     '';
+    # <https://sourceforge.net/projects/mnemosyne-proj/> and <https://sourceforge.net/code-snapshots/cvs/m/mn/mnemosyne-proj.zip>'s license say GPLv2
+    # openSM2sync uses LGPLv3, according to v2.10.1's top level LICENSE file, and the included license.
+    license =
+      with lib.licenses;
+      AND [
+        gpl2
+        lgpl3
+      ];
   };
 })
