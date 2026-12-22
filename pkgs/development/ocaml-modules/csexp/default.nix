@@ -7,14 +7,12 @@
 
 buildDunePackage (finalAttrs: {
   pname = "csexp";
-  version = "1.5.2";
+  version = "1.6.0";
 
   src = fetchurl {
     url = "https://github.com/ocaml-dune/csexp/releases/download/${finalAttrs.version}/csexp-${finalAttrs.version}.tbz";
-    hash = "sha256-GhTdBLtDeaQZkCSFUGKMd5E6nAfzw1wTcLaWDml3h/8=";
+    hash = "sha256-g82F86+dN9LaaCBc9erTTzR85FGMxQcFkT+oRLJFAqU=";
   };
-
-  minimalOCamlVersion = "4.03";
 
   passthru.tests = {
     inherit liquidsoap;
