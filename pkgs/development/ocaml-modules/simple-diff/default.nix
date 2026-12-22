@@ -9,14 +9,14 @@
   re,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-simple-diff";
   version = "0.3";
 
   src = fetchFromGitHub {
     owner = "gjaldon";
     repo = "simple_diff";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-OaKECUBCCt9KfdRJf3HcXTUJVxKKdYtnzOHpMPOllrk=";
   };
 
@@ -33,10 +33,12 @@ stdenv.mkDerivation rec {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/gjaldon/simple_diff";
     description = "Simple_diff is a pure OCaml diffing algorithm";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [ ulrikstrid ];
   };
-}
+})
