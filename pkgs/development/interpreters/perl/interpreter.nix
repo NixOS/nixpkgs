@@ -33,6 +33,9 @@ assert (enableCrypt -> (libxcrypt != null));
 
 let
   crossCompiling = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+  crossBSD =
+    crossCompiling
+    && (stdenv.hostPlatform.isFreeBSD || stdenv.hostPlatform.isNetBSD || stdenv.hostPlatform.isOpenBSD);
   commonPatches = [
     # Do not look in /usr etc. for dependencies.
     ./no-sys-dirs.patch
@@ -153,6 +156,10 @@ stdenv.mkDerivation (
               --replace "/bin/pwd" "$(type -P pwd)"
           ''
       )
+      + lib.optionalString crossBSD ''
+        # https://github.com/arsv/perl-cross/pull/184
+        cp ${./bsd.hints} cnf/hints/${stdenv.hostPlatform.parsed.kernel.name}
+      ''
       + replaceVendoredPerlDistributions
       + ''
         # Perl's build system uses the src variable, and its value may end up in
@@ -213,6 +220,11 @@ stdenv.mkDerivation (
       ++ lib.optionals (!enableCrypt) [
         "-A"
         "clear:d_crypt_r"
+      ]
+      # https://github.com/arsv/perl-cross/pull/184
+      ++ lib.optionals crossBSD [
+        "-Dosname=${stdenv.hostPlatform.parsed.kernel.name}"
+        "-Dd_clock_nanosleep=${if stdenv.hostPlatform.isOpenBSD then "undef" else "define"}"
       ]
       ++ lib.optionals (crossCompiling && stdenv.hostPlatform.isMusl) [
         # musl separates mixed locale categories with semicolons.
