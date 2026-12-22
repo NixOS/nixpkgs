@@ -126,6 +126,79 @@ let
     config.containerDefaults
     containerTestModule
   ];
+  baseRewindOS = baseOS [
+    containerTestModule
+    {
+      key = "base-rewind";
+      # Run as the VM's PID 1, and reuse its kernel.
+      # Mounts of an nspawn container are those that Rewind's init makes.
+      boot.isNspawnContainer = true;
+      # `$out` is in the store
+      boot.nixStoreMountOpts = [
+        "nodev"
+        "nosuid"
+      ];
+      # `GOMAXPROCS` above one makes the run hang, as threads await one another.
+      systemd.globalEnvironment.GOMAXPROCS = lib.mkDefault "1";
+      environment.variables.GOMAXPROCS = lib.mkDefault "1";
+      # We have no `resolv.conf`, so override `container-config.nix`'s `true`.
+      networking.useHostResolvConf = lib.mkOverride 999 false;
+    }
+    (
+      { config, options, ... }:
+      {
+        # Rewind's kernel does not support loading kernel modules
+        warnings =
+          lib.optional (options.boot.kernelPackages.highestPrio < 1500)
+            "A machine in `rewindvms` runs the kernel of Rewind VM, thus `boot.kernelPackages` has no effect. A feature that needs this kernel works only if the kernel of Rewind VM has it."
+          ++
+            lib.optional (config.boot.kernelModules != [ ])
+              "A machine in `rewindvms` cannot load kernel modules, because the kernel of Rewind VM has none. The system starts without these modules: ${lib.concatStringsSep ", " config.boot.kernelModules}. A feature that needs one of them works only if the kernel of Rewind VM has it built in.";
+      }
+    )
+    (
+      { config, pkgs, ... }:
+      let
+        interfaces = lib.attrValues config.virtualisation.allInterfaces;
+        vlans = lib.unique (map (i: i.vlan) interfaces);
+      in
+      {
+        # The VM has no network device, and the bridges are inside the VM.
+        # Containers of the test connect to this same VLAN.
+        boot.kernel.sysctl = lib.genAttrs [
+          "net.bridge.bridge-nf-call-arptables"
+          "net.bridge.bridge-nf-call-iptables"
+          "net.bridge.bridge-nf-call-ip6tables"
+        ] (_: lib.mkDefault 0);
+        systemd.services.rewind-vlans = lib.mkIf (interfaces != [ ]) {
+          description = "Connect the interfaces of the test to their VLANs";
+          wantedBy = [ "sysinit.target" ];
+          before = [
+            "sysinit.target"
+            "network-pre.target"
+          ];
+          unitConfig.DefaultDependencies = false;
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+          };
+          path = [ pkgs.iproute2 ];
+          script = lib.concatLines (
+            map (vlan: ''
+              # A container that starts before this service creates the
+              # bridge with addresses. Remove them.
+              ip link add br${toString vlan} type bridge || ip addr flush dev br${toString vlan}
+              ip link set br${toString vlan} up
+            '') vlans
+            ++ lib.imap1 (n: i: ''
+              ip link add ${lib.escapeShellArg i.name} type veth peer name rewind-veth${toString n}
+              ip link set rewind-veth${toString n} master br${toString i.vlan} up
+            '') interfaces
+          );
+        };
+      }
+    )
+  ];
 
   # TODO (lib): Dedup with run.nix, add to lib/options.nix
   mkOneUp = opt: f: lib.mkOverride (opt.highestPrio - 1) (f opt.value);
@@ -177,6 +250,12 @@ in
       internal = true;
     };
 
+    rewindNode.type = mkOption {
+      type = types.raw;
+      default = baseRewindOS.type;
+      internal = true;
+    };
+
     containers = mkOption {
       type = types.lazyAttrsOf config.container.type;
       default = { };
@@ -196,24 +275,28 @@ in
       readOnly = true;
       internal = true;
       description = ''
-        Basically a merge of [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
+        Basically a merge of [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms).
 
-        This ensures that there are no name collisions between nodes and containers.
+        This ensures that there are no name collisions between these machines.
       '';
       default =
         let
-          overlappingNames = lib.intersectLists (lib.attrNames config.nodes) (
-            lib.attrNames config.containers
+          kinds = {
+            inherit (config) nodes containers rewindvms;
+          };
+          kindsOf = name: lib.attrNames (lib.filterAttrs (_: machines: machines ? ${name}) kinds);
+          overlaps = lib.filter (name: lib.length (kindsOf name) > 1) (
+            lib.concatMap lib.attrNames (lib.attrValues kinds)
           );
         in
-        lib.throwIfNot (overlappingNames == [ ])
-          "The following names are used in both `nodes` and `containers`: ${lib.concatStringsSep ", " overlappingNames}"
-          (config.nodes // config.containers);
+        lib.throwIfNot (overlaps == [ ])
+          "The following names are used in more than one of `nodes`, `containers` and `rewindvms`: ${lib.concatStringsSep ", " (lib.unique overlaps)}"
+          (config.nodes // config.containers // config.rewindvms);
     };
 
     defaults = mkOption {
       description = ''
-        NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers).
+        NixOS configuration that is applied to all [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms).
       '';
       type = types.deferredModule;
       default = { };
@@ -237,7 +320,7 @@ in
 
     extraBaseModules = mkOption {
       description = ''
-        NixOS configuration that, like [{option}`defaults`](#test-opt-defaults), is applied to all [{option}`nodes`](#test-opt-nodes) and [{option}`containers`](#test-opt-containers) and can not be undone with [`specialisation.<name>.inheritParentConfig`](https://search.nixos.org/options?show=specialisation.%3Cname%3E.inheritParentConfig&from=0&size=50&sort=relevance&type=packages&query=specialisation).
+        NixOS configuration that, like [{option}`defaults`](#test-opt-defaults), is applied to all [{option}`nodes`](#test-opt-nodes), [{option}`containers`](#test-opt-containers) and [{option}`rewindvms`](#test-opt-rewindvms) and can not be undone with [`specialisation.<name>.inheritParentConfig`](https://search.nixos.org/options?show=specialisation.%3Cname%3E.inheritParentConfig&from=0&size=50&sort=relevance&type=packages&query=specialisation).
       '';
       type = types.deferredModule;
       default = { };
@@ -307,7 +390,7 @@ in
             "Module argument `nodes.${name}.config` is deprecated. Use `nodes.${name}` instead."
             config;
       }
-    ) config.nodes;
+    ) (config.nodes // config.rewindvms);
 
     passthru.nodes = config.nodesCompat;
     passthru.containers = config.containers;

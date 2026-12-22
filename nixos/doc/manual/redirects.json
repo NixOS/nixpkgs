@@ -358,6 +358,9 @@
   "ssec-nixos-test-qemu-vms": [
     "index.html#ssec-nixos-test-qemu-vms"
   ],
+  "ssec-nixos-test-rewind": [
+    "index.html#ssec-nixos-test-rewind"
+  ],
   "ssec-nspawn-machine-objects": [
     "index.html#ssec-nspawn-machine-objects"
   ],
@@ -2436,6 +2439,30 @@
   ],
   "sec-test-options-reference": [
     "index.html#sec-test-options-reference"
+  ],
+  "test-opt-rewindvms": [
+    "index.html#test-opt-rewindvms"
+  ],
+  "test-opt-rewind.vm": [
+    "index.html#test-opt-rewind.vm"
+  ],
+  "test-opt-rewind.vm.clock": [
+    "index.html#test-opt-rewind.vm.clock"
+  ],
+  "test-opt-rewind.vm.cores": [
+    "index.html#test-opt-rewind.vm.cores"
+  ],
+  "test-opt-rewind.vm.cpuVendor": [
+    "index.html#test-opt-rewind.vm.cpuVendor"
+  ],
+  "test-opt-rewind.vm.epoch": [
+    "index.html#test-opt-rewind.vm.epoch"
+  ],
+  "test-opt-rewind.vm.mem": [
+    "index.html#test-opt-rewind.vm.mem"
+  ],
+  "test-opt-rewind.package": [
+    "index.html#test-opt-rewind.package"
   ],
   "test-opt-sshBackdoor.enable": [
     "index.html#test-opt-sshBackdoor.enable"

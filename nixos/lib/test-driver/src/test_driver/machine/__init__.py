@@ -2233,8 +2233,109 @@ class NspawnMachine(SharedKernelMachine):
             self._reset_notify_state()
 
 
+class BootedMachine(SharedKernelMachine):
+    """
+    A handle to the system that runs the driver: the driver and the system
+    share one kernel, and the init of the system is PID 1.
+    """
+
+    def __init__(
+        self,
+        out_dir: Path,
+        name: str,
+        start_script: Path,
+        tmp_dir: Path,
+        logger: AbstractLogger,
+        callbacks: list[Callable] | None = None,
+    ):
+        super().__init__(
+            out_dir=out_dir,
+            name=name,
+            tmp_dir=tmp_dir,
+            logger=logger,
+            callbacks=callbacks,
+            keep_machine_state=False,
+        )
+        self.system = start_script.parent
+        self.booted = False
+
+    @cached_property
+    def get_systemd_process(self) -> int:
+        """Block until systemd accepts commands, and return its PID."""
+        start_time = time.monotonic()
+        while not Path("/run/systemd/private").exists():
+            if time.monotonic() - start_time > 300:
+                raise MachineError(f"{self.name}: systemd did not start")
+            time.sleep(0.1)
+        return 1
+
+    def start(self) -> None:
+        if self.booted:
+            return
+        _ = self.get_systemd_process
+        booted = Path("/run/booted-system").resolve()
+        if booted != self.system.resolve():
+            raise MachineError(
+                f"{self.name}: the driver does not run in the system of this machine "
+                f"(booted: {booted}, expected: {self.system}). "
+                "Build the test derivation, which runs the driver in the VM."
+            )
+        # Wait for `basic.target`; QEMU only starts after it too.
+        cp = subprocess.run(
+            [str(self.system / "sw/bin/systemctl"), "start", "basic.target"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        if cp.returncode != 0:
+            self.log(f"basic.target did not start: {cp.stderr.strip()}")
+        shared = Path("/tmp/shared")
+        if not shared.exists():
+            shared.symlink_to(self.shared_dir)
+        self.booted = True
+        self.log("systemd is up")
+
+    def is_up(self) -> bool:
+        return self.booted
+
+    def _execute(
+        self,
+        command: str,
+        check_return: bool = True,
+        check_output: bool = True,
+        timeout: dt.timedelta | None = dt.timedelta(minutes=15),
+    ) -> tuple[int, str]:
+        self.start()
+        command = (
+            "set -eo pipefail; "
+            "export USER=root HOME=/root DISPLAY=:0.0; "
+            f"source /etc/profile; set -u; {command}"
+        )
+        cp = subprocess.run(
+            ["/bin/sh", "-c", command],
+            env={},
+            timeout=timeout.total_seconds() if timeout is not None else None,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        return (cp.returncode, cp.stdout)
+
+    def ssh_backdoor_command(self) -> str:
+        raise MachineError(f"{self.name}: a booted machine has no SSH backdoor")
+
+    def release(self) -> None:
+        pass
+
+    def shutdown(self) -> None:
+        # Shutting down the system also stops the driver.
+        self.log("a booted machine cannot shut down")
+
+    def wait_for_shutdown(self, timeout: dt.timedelta | None = None) -> None:
+        self.log("a booted machine cannot shut down")
+
+
 class MachineDeprecationWrapper:
-    def __init__(self, msg: str, machine: QemuMachine | NspawnMachine):
+    def __init__(self, msg: str, machine: BaseMachine):
         self.msg = msg
         self.machine = machine
 
