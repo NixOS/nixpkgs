@@ -60,6 +60,8 @@
   libsepol,
   ocl-icd,
   # Darwin only
+  apple-sdk_15,
+  darwinMinVersionHook,
   gtk-mac-integration,
 
   versionCheckHook,
@@ -138,7 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
     colord-gtk
     libsepol
   ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    (darwinMinVersionHook "15.0")
+    apple-sdk_15
+    gtk-mac-integration
+  ]
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 
   cmakeFlags = [
