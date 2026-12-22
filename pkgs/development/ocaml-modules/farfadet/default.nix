@@ -9,12 +9,12 @@
   faraday,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-farfadet";
   version = "0.3";
 
   src = fetchurl {
-    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${version}/farfadet-${version}.tbz";
+    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${finalAttrs.version}/farfadet-${finalAttrs.version}.tbz";
     hash = "sha256-UmSabx/zRA1Oh5JcA0aNKeLNtjVT368VsaDzC651ilo=";
   };
 
@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Printf-like for Faraday library";
     homepage = "https://github.com/oklm-wsh/Farfadet";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.vbgl ];
     inherit (ocaml.meta) platforms;
-    broken = lib.versionOlder ocaml.version "4.3";
   };
-}
+})
