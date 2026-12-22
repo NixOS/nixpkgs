@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "canvasapi";
-  version = "3.6.0";
+  version = "3.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ucfopen";
     repo = "canvasapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o89rt5Bwz71io1hYwTslm3Q1LMaB8trcfntNcXftF8Y=";
+    hash = "sha256-vLtWKBUXe58yT34wLSpBLMGkIEvy6bd/bOKB7qHecS0=";
   };
 
   build-system = [ setuptools ];

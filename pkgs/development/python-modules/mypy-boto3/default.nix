@@ -962,8 +962,8 @@ in
       "sha256-dnLcsqZNOJ3veadvH3B9WRZkLu4Q9ARlpBIov0YLP/c=";
 
   mypy-boto3-omics =
-    buildMypyBoto3Package "omics" "1.45.0"
-      "sha256-8UvXjdaliKxKTB3iSNHLFTB6gpe9QRwdHcpT3DtfGhE=";
+    buildMypyBoto3Package "omics" "1.45.6"
+      "sha256-Na5sWe7hZR+PRw0RbbuBNAp7ejfL1I+hRyMUuS2PgeA=";
 
   mypy-boto3-opensearch =
     buildMypyBoto3Package "opensearch" "1.45.0"
@@ -1150,8 +1150,8 @@ in
       "sha256-GalcfOuvS5DdWo0/zIiyUD4T52tDoqml3chHv5KePrk=";
 
   mypy-boto3-route53resolver =
-    buildMypyBoto3Package "route53resolver" "1.45.0"
-      "sha256-/SHQRrqIehRp3x8ypI/GLTSnY6t7FG9G4lzZiYy04eU=";
+    buildMypyBoto3Package "route53resolver" "1.45.6"
+      "sha256-P14+7hJrXYt/kvViKHwk+24JZ2/zx/BMOOlf4ggV6EA=";
 
   mypy-boto3-rum =
     buildMypyBoto3Package "rum" "1.45.0"
@@ -1218,8 +1218,8 @@ in
       "sha256-WwVyXmqgvhEHNGhevqaDsNlr94B0RjKBWnfTCu8AY/I=";
 
   mypy-boto3-securityhub =
-    buildMypyBoto3Package "securityhub" "1.45.1"
-      "sha256-8BhpMLMpH6hzAMaDY3cYptJjp/h/W1yUXdZZ+86x9P4=";
+    buildMypyBoto3Package "securityhub" "1.45.6"
+      "sha256-aKJO6z1OFvRHwkWD/F96rr9qICCvjcMVNzBbTTzBxBw=";
 
   mypy-boto3-securitylake =
     buildMypyBoto3Package "securitylake" "1.45.0"
@@ -1422,8 +1422,8 @@ in
       "sha256-AaHFaLhBzjTjCCzohGiuMpGnJgmr8OKAJGX4qT48RB4=";
 
   mypy-boto3-workspaces =
-    buildMypyBoto3Package "workspaces" "1.45.0"
-      "sha256-aN8dj0Jzf/bu4jFRsIeHLoi19ElcNG1NkhinwtHjZ/E=";
+    buildMypyBoto3Package "workspaces" "1.45.6"
+      "sha256-QqjGODDBskrVN4lU+EOxv+fuwbCEZn6ITf9bp4mliVc=";
 
   mypy-boto3-workspaces-web =
     buildMypyBoto3Package "workspaces-web" "1.45.0"
