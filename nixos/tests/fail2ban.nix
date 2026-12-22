@@ -6,6 +6,11 @@
     services.fail2ban = {
       enable = true;
       bantime-increment.enable = true;
+
+      jails = {
+        # A jail whose name and filter do _not_ match
+        custom-dropbear.filter = "dropbear";
+      };
     };
     services.openssh.enable = true;
     networking.nftables.enable = true;
@@ -70,5 +75,10 @@
     machine.fail("systemctl --quiet is-active fail2ban.service")
     machine.succeed("fail2ban-client ping")
     machine.succeed("systemctl --quiet is-active fail2ban.service")
+
+    # Verify that jails referencing a filter by string name load properly
+    machine.succeed("fail2ban-client status custom-dropbear")
+    regexes = machine.succeed("fail2ban-client get custom-dropbear failregex")
+    t.assertIn("[0]:", regexes)
   '';
 }
