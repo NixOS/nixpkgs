@@ -5,7 +5,8 @@
   gvm-libs,
   icu,
   lib,
-  libical,
+  # https://github.com/greenbone/pg-gvm/issues/136
+  libical_3,
   pcre2,
   pkg-config,
   postgresql,
@@ -32,7 +33,7 @@ postgresqlBuildExtension (finalAttrs: {
     glib
     gvm-libs
     icu
-    libical
+    libical_3
     pcre2
   ];
 

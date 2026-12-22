@@ -7,7 +7,7 @@
   gtk3,
   libxml2,
   gettext,
-  libical,
+  libical_3,
   libnotify,
   libarchive,
   gspell,
@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk3
     libxml2
-    libical
+    libical_3
     libnotify
     libarchive
     gspell

@@ -11,7 +11,8 @@
   gtkspell3,
   libcanberra-gtk3,
   libesmtp,
-  libical,
+  # https://gitlab.gnome.org/GNOME/balsa/-/work_items/105
+  libical_3,
   libnotify,
   libsecret,
   openssl,
@@ -52,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtkspell3
     libcanberra-gtk3
     libesmtp
-    libical
+    libical_3
     libnotify
     libsecret
     openssl
