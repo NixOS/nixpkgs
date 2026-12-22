@@ -23,14 +23,14 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chameleon-cli";
-  version = "2.3.0-unstable-2026-11-11";
+  version = "2.3.0-unstable-2026-12-20";
 
   src = fetchFromGitHub {
     owner = "RfidResearchGroup";
     repo = "ChameleonUltra";
-    rev = "6009a5fb8adbb92d3efb548eaac9e501bd179801";
+    rev = "d2757aeb3952c5c15f93e90565e8a8d434d4b46a";
     rootDir = "software";
-    hash = "sha256-HWBSKKpdl3GcGkU2BjBAwoonJ42V9XDXtS7knEL3f0U=";
+    hash = "sha256-1+nkR6APjK9kYJpg5lRcFeGmFj+QdSrY3E78RWO2dX8=";
   };
 
   postPatch = ''
