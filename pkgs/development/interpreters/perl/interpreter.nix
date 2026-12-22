@@ -411,6 +411,9 @@ stdenv.mkDerivation (
 
       # https://github.com/arsv/perl-cross/pull/182
       ./perl-cross-static.patch
+
+      # https://github.com/arsv/perl-cross/pull/185
+      ./perl-cross-osname.patch
     ];
 
     depsBuildBuild = [
