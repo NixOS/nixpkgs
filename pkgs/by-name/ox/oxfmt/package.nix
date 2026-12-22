@@ -133,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       iamanaws
       natsukium
+      anish
     ];
     mainProgram = "oxfmt";
     inherit (nodejs-slim_24.meta) platforms;
