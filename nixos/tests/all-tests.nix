@@ -1786,6 +1786,7 @@ in
     inherit lib runTest;
   };
   svnserve = runTest ./svnserve.nix;
+  swap-file = runTest ./swap-file.nix;
   swap-file-btrfs = runTest ./swap-file-btrfs.nix;
   swap-file-mkswap = runTest ./swap-file-mkswap.nix;
   swap-partition = runTest ./swap-partition.nix;
