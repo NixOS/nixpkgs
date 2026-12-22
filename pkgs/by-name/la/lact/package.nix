@@ -144,7 +144,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       atemu
-      cything
       johnrtitor
     ];
     platforms = lib.platforms.linux;

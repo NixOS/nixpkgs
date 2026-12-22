@@ -6448,12 +6448,6 @@
     githubId = 26168196;
     name = "Cyrus Knopf";
   };
-  cything = {
-    name = "cy";
-    email = "nix@cything.io";
-    github = "cything";
-    githubId = 45041772;
-  };
   d-brasher = {
     github = "d-brasher";
     githubId = 175485311;

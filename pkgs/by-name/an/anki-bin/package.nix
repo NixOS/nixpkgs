@@ -73,7 +73,6 @@ let
     ];
     maintainers = with lib.maintainers; [
       mahmoudk1000
-      cything
     ];
   };
 
