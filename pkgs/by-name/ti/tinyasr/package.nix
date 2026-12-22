@@ -8,15 +8,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tinyasr";
-  version = "0-unstable-2026-11-25";
+  version = "0-unstable-2026-12-10";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "dkaraush";
     repo = "tinyasr";
-    rev = "e034289132667fa8e87dd8d474a4dc59d447b2dc";
-    hash = "sha256-7dLdnG+XDUqfY5zned139Jk80sMcl0VduXx1MCyRYwc=";
+    rev = "bd8e59900de75a18ce1dc0041d6afb703a53c117";
+    hash = "sha256-LvX03ssQWJW4chY10gZCXBX+9XTiqAW1NRaUNPkc16M=";
   };
 
   # package has no dependencies
