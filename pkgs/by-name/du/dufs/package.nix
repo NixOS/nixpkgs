@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dufs";
-  version = "0.47.0";
+  version = "0.48.0";
 
   src = fetchFromGitHub {
     owner = "sigoden";
     repo = "dufs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wGRu0E4uAlNtBIZ7C9O0S9VAjQjdn2M0/KV8mqgQWDU=";
+    hash = "sha256-jFXGVWkwdG4tXIx9rv/3ebI9O32nOEvh6MCdYgLSAdU=";
   };
 
-  cargoHash = "sha256-DFJjJ8e3EdNC+4AcSXwNPOvJ6rbb7wZR44gmyZzDI2o=";
+  cargoHash = "sha256-nIcrMCZVVIcsSaCcfGIOV7UblgOEs+qpGvOtIEISOP4=";
 
   nativeBuildInputs = [ installShellFiles ];
 
