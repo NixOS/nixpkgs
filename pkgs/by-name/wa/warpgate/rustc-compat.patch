@@ -1,0 +1,36 @@
+diff --git a/warpgate-desktop-ui/src/lib.rs b/warpgate-desktop-ui/src/lib.rs
+index 2388fd1..5cf89df 100644
+--- a/warpgate-desktop-ui/src/lib.rs
++++ b/warpgate-desktop-ui/src/lib.rs
+@@ -135,19 +135,19 @@ fn render(screen: Screen, tick: u64, text: &str, boxes: Option<CharBoxes>) -> Ve
+         .max(0);
+     Image::new(image, Point::new(x0, logo_y))
+         .draw(&mut fb)
+-        .into_ok();
++        .unwrap_or_else(|e| match e {});
+ 
+     bouncy_ball::bouncy_ball(tick, cx, cy)
+         .into_styled(PrimitiveStyle::with_fill(FG))
+         .draw(&mut fb)
+-        .into_ok();
++        .unwrap_or_else(|e| match e {});
+ 
+     let style = MonoTextStyle::new(&FONT_10X20, FG);
+     let mut y = cy + 88;
+     for line in text.split('\n') {
+         Text::with_alignment(line, Point::new(cx, y), style, Alignment::Center)
+             .draw(&mut fb)
+-            .into_ok();
++            .unwrap_or_else(|e| match e {});
+         y += 26;
+     }
+ 
+diff --git a/warpgate-protocol-vnc/src/lib.rs b/warpgate-protocol-vnc/src/lib.rs
+index 047e7c6..20ed69c 100644
+--- a/warpgate-protocol-vnc/src/lib.rs
++++ b/warpgate-protocol-vnc/src/lib.rs
+@@ -1,3 +1,4 @@
++#![feature(slice_split_once)]
+ #![recursion_limit = "256"]
+ use std::fmt::Debug;
+ 

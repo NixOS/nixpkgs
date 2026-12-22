@@ -1,0 +1,28 @@
+{
+  "comment": "This file is kept up to date via update.sh",
+  "browsers": {
+    "chromium": {
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "title": "Chrome for Testing"
+    },
+    "chromium-headless-shell": {
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "title": "Chrome Headless Shell"
+    },
+    "firefox": {
+      "revision": "1572",
+      "browserVersion": "159.0",
+      "title": "Firefox"
+    },
+    "webkit": {
+      "revision": "2388",
+      "browserVersion": "27.2",
+      "title": "WebKit"
+    },
+    "ffmpeg": {
+      "revision": "1013"
+    }
+  }
+}
