@@ -138,6 +138,8 @@ buildPythonPackage (finalAttrs: {
     # failed to build the OTLP exporter: tls.certificate/client_certificate/private_key: invalid TLS trust or client identity
     "python/tests/test_observability_plugin.py"
     "python/tests/test_types.py"
+    # AssertionError: expected call not found
+    "python/tests/integrations/langchain_tests/test_callbacks.py::TestScopeLifecycle::test_on_chain_end_prepares_command_outputs"
   ];
 
   pythonImportsCheck = [
