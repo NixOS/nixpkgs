@@ -10,12 +10,12 @@
 
 buildPythonPackage rec {
   pname = "sievelib";
-  version = "1.6.0";
+  version = "1.7.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-VcEa0/QEqsX/D07J4K41Th2AOu1yxEUkWY0l3qyGsLg=";
+    hash = "sha256-t+VenGHhWj8cQ+LkDPgNquKA8+tSCZdZ2feCJFbTuM0=";
   };
 
   build-system = [ setuptools-scm ];
