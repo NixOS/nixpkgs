@@ -26,7 +26,8 @@ stdenv.mkDerivation {
     # include explicitly.
     # https://github.com/torvalds/linux/commit/8b9f3ac5b01db85c6cf74c2c3a71280cc3045c9c
     ./include-slab.patch
-  ];
+  ]
+  ++ lib.optional (kernel.kernelAtLeast "7.2") ./fix-linux-7.2-build.patch;
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
