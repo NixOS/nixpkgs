@@ -67,6 +67,7 @@ let
     "systemd-udevd-kernel.socket"
     "systemd-udevd-varlink.socket"
     "systemd-udevd.service"
+    "systemd-udev-load-credentials.service"
   ]
   ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service")
   ++ [
