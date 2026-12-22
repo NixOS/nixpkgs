@@ -26,13 +26,6 @@ let
       numpy
     ]
   );
-  boost' = boost.override {
-    enablePython = true;
-    inherit python;
-  };
-  cgal' = cgal.override {
-    boost = boost';
-  };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gplates";
@@ -57,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    boost'
-    cgal'
+    boost
+    cgal
     gdal
     glew
     gmp
@@ -69,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     mpfr
     proj
     python
+    python3.pkgs.boost
     qt6Packages.qt5compat
     qt6Packages.qwt
   ];
