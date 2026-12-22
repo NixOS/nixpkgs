@@ -3,7 +3,6 @@
   ocamlPackages,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   python3,
   dune,
   makeWrapper,
@@ -15,27 +14,16 @@
 
 ocamlPackages.buildDunePackage rec {
   pname = "docfd";
-  version = "12.3.2";
+  version = "13.3.0";
 
-  minimalOCamlVersion = "5.1";
+  minimalOCamlVersion = "5.2";
 
   src = fetchFromGitHub {
     owner = "darrenldl";
     repo = "docfd";
-    rev = version;
-    hash = "sha256-d7c72jXadwBtUqarfdGnEDo9yFwCAeEX0GGVqCe70Ak=";
+    tag = version;
+    hash = "sha256-ZYfGMC5k2sdzR7u2BFR/az5yu345rzv1IBGjcze77oo=";
   };
-
-  patches = [
-    # Compatibility with nottui ≥ 0.4
-    ./nottui-unix.patch
-    # Compatibility with lwd ≥ 0.5
-    (fetchpatch {
-      url = "https://github.com/darrenldl/docfd/commit/439ff57e80778f684cf8526b3b33c745a02da2a7.patch";
-      includes = [ "*.ml" ];
-      hash = "sha256-bB+zta2VcrDd42FUD9ExBui787LmtN3PMyb/MJQO7u0=";
-    })
-  ];
 
   nativeBuildInputs = [
     python3
@@ -44,12 +32,14 @@ ocamlPackages.buildDunePackage rec {
   ];
 
   buildInputs = with ocamlPackages; [
+    angstrom
     cmdliner
     containers-data
     decompress
     diet
     digestif
     eio_main
+    fmt
     lwd
     nottui
     nottui-unix
@@ -63,6 +53,7 @@ ocamlPackages.buildDunePackage rec {
     re
     spelll
     timedesc
+    uucp
     uuseg
     yojson
   ];
@@ -87,6 +78,7 @@ ocamlPackages.buildDunePackage rec {
       integration with common text editors and other file viewers.
     '';
     homepage = "https://github.com/darrenldl/docfd";
+    changelog = "https://github.com/darrenldl/docfd/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.kamadorueda ];
     platforms = lib.platforms.all;
