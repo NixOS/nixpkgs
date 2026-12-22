@@ -1,0 +1,60 @@
+{
+  lib,
+  aws-lc,
+  gradient,
+  installShellFiles,
+  libgit2,
+  openssl,
+  pkg-config,
+  rustPlatform,
+  stdenv,
+  zlib,
+  zstd,
+  withEval ? false,
+}:
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "gradient-cli";
+  inherit (gradient) version src;
+  __structuredAttrs = true;
+
+  sourceRoot = "${finalAttrs.src.name}/cli";
+
+  cargoHash = "sha256-ZULOzJb0ldt4rEELsduIcrkSj8KpF1+XtriQNSDKubI=";
+
+  buildFeatures = [ "nix" ] ++ lib.optional withEval "eval";
+
+  nativeBuildInputs = [
+    installShellFiles
+    pkg-config
+  ]
+  ++ lib.optional withEval rustPlatform.bindgenHook;
+
+  buildInputs = [
+    aws-lc
+    libgit2
+    openssl
+    zlib
+    zstd
+  ]
+  ++ lib.optional withEval gradient.nix;
+
+  __darwinAllowLocalNetworking = true;
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd gradient \
+      --bash <($out/bin/gradient completion bash) \
+      --fish <($out/bin/gradient completion fish) \
+      --zsh <($out/bin/gradient completion zsh)
+  '';
+
+  meta = {
+    description = "Nix-CI for Teams (command line client)";
+    inherit (gradient.meta)
+      homepage
+      changelog
+      license
+      maintainers
+      ;
+    mainProgram = "gradient";
+  };
+})

@@ -1,0 +1,28 @@
+diff --git a/config/initializers/sprockets.rb b/config/initializers/sprockets.rb
+new file mode 100644
+index 000000000..d5ebdad8d
+--- /dev/null
++++ b/config/initializers/sprockets.rb
+@@ -0,0 +1,22 @@
++# frozen_string_literal: true
++module SprocketsManifestExt
++  def save
++    zero_time = Time.at(0).utc
++    @data["files"].each do |(_path, asset)|
++      asset["mtime"] = zero_time
++    end
++
++    super
++  end
++
++  Sprockets::Manifest.prepend self
++end
++
++module SprocketsGzipExt
++  def compress(file, _target)
++    archiver.call(file, source, 0)
++    nil
++  end
++
++  Sprockets::Utils::Gzip.prepend self
++end
