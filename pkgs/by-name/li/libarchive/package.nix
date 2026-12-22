@@ -150,8 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     am_cv_func_iconv_works = "yes";
   };
 
-  # https://github.com/libarchive/libarchive/issues/1475
-  doCheck = !stdenv.hostPlatform.isMusl;
+  doCheck = true;
 
   preCheck = ''
     # Need an UTF-8 locale for test_I test.
