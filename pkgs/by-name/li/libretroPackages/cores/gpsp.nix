@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "gpsp";
-  version = "0-unstable-2026-09-19";
+  version = "0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "gpsp";
-    rev = "5819380c2ffb0900219d700a382ee68c464ebb99";
-    hash = "sha256-WAvYHs4YlGm5pTwFdbuZihewCnUlsrbABqV+9YnRNi8=";
+    rev = "6d362f608b1ea758062c8a0720f921946229ecf6";
+    hash = "sha256-BdnhnnezmosL8wAwxHQ+7S946z0401oM9phxaIWPe08=";
   };
 
   makefile = "Makefile";
