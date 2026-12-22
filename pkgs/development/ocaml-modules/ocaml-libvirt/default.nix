@@ -10,14 +10,14 @@
   perl,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml-libvirt";
   version = "0.6.1.5";
 
   src = fetchFromGitLab {
     owner = "libvirt";
     repo = "libvirt-ocaml";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-U7j/SpHeL/GwdmUp20XqFyKtz0JcfMRfx56caWdt83Y=";
   };
 
@@ -44,12 +44,13 @@ stdenv.mkDerivation rec {
     mkdir -p $OCAMLFIND_DESTDIR/stublibs
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml bindings for libvirt";
     homepage = "https://libvirt.org/ocaml/";
     license = lib.licenses.gpl2;
     maintainers = [ ];
     inherit (ocaml.meta) platforms;
-    broken = !(lib.versionAtLeast ocaml.version "4.02");
   };
-}
+})
