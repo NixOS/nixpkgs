@@ -32,7 +32,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder";
-  version = "6.2.3";
+  version = "6.2.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder";
     tag = finalAttrs.version;
-    hash = "sha256-zp/WGP9PbngPg+qRMnfBMbbCoiRvM/SIM6NPUgC/5Kk=";
+    hash = "sha256-/ggiKbzUNR1Ca/4MC1jzfrsDRhKpHCb//sAaytWcMtA=";
   };
 
   postPatch = ''
