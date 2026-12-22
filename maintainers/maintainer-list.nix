@@ -10685,6 +10685,12 @@
     githubId = 14135816;
     name = "Geraldo Nascimento";
   };
+  geraldolsribeiro = {
+    email = "geraldolsribeiro@gmail.com";
+    github = "geraldolsribeiro";
+    githubId = 3185022;
+    name = "Geraldo Ribeiro";
+  };
   gerg-l = {
     email = "gregleyda@proton.me";
     github = "Gerg-L";
