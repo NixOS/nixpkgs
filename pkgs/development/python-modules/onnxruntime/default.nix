@@ -1,6 +1,8 @@
 {
   lib,
   stdenv,
+  runCommand,
+  python,
   buildPythonPackage,
   onnxruntime,
   autoPatchelfHook,
@@ -29,7 +31,7 @@
 # protobuf, you can add it to your Python env, but be aware
 # the version likely mismatches with what is used here.
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (onnxruntime) pname version;
   format = "wheel";
   src = onnxruntime.dist;
@@ -98,6 +100,14 @@ buildPythonPackage {
     packaging
   ];
 
+  # setup.py only bundles MIGraphX with --use_migraphx, which renames the
+  # distribution to onnxruntime-migraphx. Keep the onnxruntime name and expose
+  # the matching native provider next to the Python bindings for dlopen.
+  postFixup = lib.optionalString onnxruntime.rocmSupport ''
+    ln -s ${lib.getLib onnxruntime}/lib/libonnxruntime_providers_migraphx.so \
+      "$out/${python.sitePackages}/onnxruntime/capi/"
+  '';
+
   # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
   # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
   #
@@ -112,5 +122,24 @@ buildPythonPackage {
   # src is onnxruntime.dist: the top-level onnxruntime package is updated instead
   passthru.updateScript = null;
 
+  passthru.tests = lib.optionalAttrs onnxruntime.rocmSupport {
+    migraphx =
+      runCommand "onnxruntime-load-migraphx"
+        {
+          nativeBuildInputs = [ (python.withPackages (_: [ finalAttrs.finalPackage ])) ];
+        }
+        ''
+          python - <<'PY'
+          import ctypes
+          from pathlib import Path
+          import onnxruntime
+
+          assert "MIGraphXExecutionProvider" in onnxruntime.get_available_providers()
+          ctypes.CDLL(Path(onnxruntime.__file__).parent / "capi/libonnxruntime_providers_migraphx.so")
+          PY
+          touch "$out"
+        '';
+  };
+
   meta = onnxruntime.meta;
-}
+})
