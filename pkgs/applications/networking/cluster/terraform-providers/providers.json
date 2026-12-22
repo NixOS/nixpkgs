@@ -1039,13 +1039,13 @@
     "vendorHash": "sha256-9zuipz9XEgeS7Ob/xGlfoBSHW2zBgm5hop0mesk5pRc="
   },
   "opentelekomcloud_opentelekomcloud": {
-    "hash": "sha256-C3y7lZT/1GozvTk9GgN9ipiSmhkjnqDtpLp293grEwE=",
+    "hash": "sha256-7NObCdD47UZo22AzMaSe/F3VnIMqEA54GBZ1+JKRzHc=",
     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
     "owner": "opentelekomcloud",
     "repo": "terraform-provider-opentelekomcloud",
-    "rev": "v1.37.15",
+    "rev": "v1.37.16",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-JAGF6o+NZcR/tOlTSFbKC++niwxzSDTJipkE7dJ5Lk4="
+    "vendorHash": "sha256-5TPJDjONCQvYObx1AtlpHmiqlZhkV81Nx++zDlf22DA="
   },
   "opsgenie_opsgenie": {
     "hash": "sha256-Y67kcg/ovvZc22l1CBz0Mqu7DAIit5F0jQNfQrl2EGI=",
