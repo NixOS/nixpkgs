@@ -99,6 +99,13 @@ buildGoModule (finalAttrs: {
         cp -r dist "$out"
         runHook postInstall
       '';
+
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        pnpm test
+        runHook postCheck
+      '';
     });
   };
 
