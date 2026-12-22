@@ -2,7 +2,6 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchpatch,
   buildPackages,
   coreutils,
   darwin,
@@ -152,6 +151,7 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fish";
   version = "4.10.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fish-shell";
