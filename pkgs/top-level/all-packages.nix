@@ -6832,10 +6832,6 @@ with pkgs;
 
   scalene = with python3Packages; toPythonApplication scalene;
 
-  shairport-sync-airplay2 = shairport-sync.override {
-    enableAirplay2 = true;
-  };
-
   stalwart-webadmin = stalwart_0_15.webadmin;
   stalwart-spam-filter = stalwart_0_15.spam-filter;
 
