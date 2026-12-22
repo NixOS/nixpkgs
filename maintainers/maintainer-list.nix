@@ -4438,6 +4438,11 @@
     githubId = 355401;
     name = "Brian Hicks";
   };
+  brianjmeier = {
+    name = "Brian Meier";
+    github = "brianjmeier";
+    githubId = 129860790;
+  };
   brianmay = {
     name = "Brian May";
     email = "brian@linuxpenguins.xyz";
