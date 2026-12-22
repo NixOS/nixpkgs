@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit (topkg) installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml library for segmenting Unicode text";
     homepage = "https://erratique.ch/software/uuseg";
