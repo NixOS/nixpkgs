@@ -173,7 +173,6 @@ stdenv.mkDerivation (finalAttrs: {
     nlohmann_json
     websocketpp
     asio
-    libdatachannel
     qrcodegencpp
     rnnoise
     uthash
@@ -198,6 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals scriptingSupport ([ luajit ] ++ optional isLinux python3)
   ++ optional jackSupport libjack2
   ++ optional vlcSupport libvlc
+  ++ optional webrtcSupport libdatachannel
   ++ optional alsaSupport alsa-lib
   ++ optional pulseaudioSupport libpulseaudio
   ++ optionals pipewireSupport [
