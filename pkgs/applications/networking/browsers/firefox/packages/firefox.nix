@@ -9,10 +9,10 @@
 
 buildMozillaMach rec {
   pname = "firefox";
-  version = "162.0.1";
+  version = "162.0.2";
   src = fetchurl {
     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-    sha512 = "1346b00738c3e6ec2fc21203b1b82df9855b1642923cc05ac840d3af3d5301aba6ea44e1f85fd3bb21d6bfebe723a84415e748b93a993b4302820ec2b4ab5f1a";
+    sha512 = "312432a0453baa759c94f2470a2b3010a87e3b6ade026dc24eb3488b0872c233308c12c9a65ea04776f89393531259e90de2fa153fdf8146a295a625db8e8bb7";
   };
 
   meta = {

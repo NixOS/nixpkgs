@@ -10,17 +10,17 @@
 
 buildNpmPackage rec {
   pname = "vaultwarden-webvault";
-  version = "2026.10.1+0";
+  version = "2026.11.5+0";
 
   src = fetchFromGitHub {
     owner = "vaultwarden";
     repo = "vw_web_builds";
     tag = "v${version}";
-    hash = "sha256-xsWCHYCfzpSXs0QyiUl3BDoKXE/Wy1X+ed5jtmuVWlU=";
+    hash = "sha256-XGyP+ZeOFMhXexx1fnpsXg/Q1PIHW454K/VFMJeiaQQ=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
+  npmDepsHash = "sha256-3fBgzHlvaltiWGQFGrWhIATZ4Qc0KVZDIsdGCi4UGmQ=";
 
   nativeBuildInputs = [
     python3
