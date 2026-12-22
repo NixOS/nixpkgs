@@ -4,9 +4,7 @@
 
   buildGoModule,
   fetchFromGitHub,
-  fetchurl,
   makeDesktopItem,
-  nix-update-script,
 
   protobuf,
   protoc-gen-go,
@@ -17,13 +15,6 @@
   ninja,
 
   qt6Packages,
-
-  # To get the latest revision go to the rule-set branch and get the revision of the last commit
-  # Link: https://github.com/throneproj/routeprofiles/tree/rule-set
-  throne-srslist-info ? {
-    rev = "570200c88e2bdc691250b5bc9c9c0a0366e4cdfa";
-    hash = "sha256-UsYKYi2RFYfK+VsTYEbexWGo4HrT+VXWVWLWZsmKvmc=";
-  },
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,6 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "Throne";
     tag = finalAttrs.version;
     hash = "sha256-1a/CtwUQacpw2hBVDUfOjriyBY5pucBjHog6QlGGeJQ=";
+  };
+
+  # This is updated to the latest revision every time the update script is run
+  srslist = fetchFromGitHub {
+    name = "throne-${finalAttrs.version}-srslist";
+    owner = "throneproj";
+    repo = "routeprofiles";
+    rev = "e741f5b3de438793ce379ab813c7a211f84fb34b";
+    hash = "sha256-CEdEWXmw92A9c2yln0wcAPE8ggCiZFHlDIXJBYSM9Mg=";
   };
 
   # NKR_ELEVATION_HINT contains spaces
@@ -69,17 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
   # suppress errors in 3rdparty/simple-protobuf
   env.NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
 
-  preBuild =
-    let
-      srslist = fetchurl {
-        name = "throne-srslist-${throne-srslist-info.rev}.h";
-        url = "https://raw.githubusercontent.com/throneproj/routeprofiles/${throne-srslist-info.rev}/srslist.h";
-        hash = throne-srslist-info.hash;
-      };
-    in
-    ''
-      ln -s ${srslist} ./srslist.h
-    '';
+  preBuild = ''
+    ln -s "$srslist/srslist.h" ./srslist.h
+  '';
 
   # we'll wrap manually
   dontWrapQtApps = true;
@@ -172,12 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--subpackage"
-      "core"
-    ];
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Qt based cross-platform GUI proxy configuration manager";
