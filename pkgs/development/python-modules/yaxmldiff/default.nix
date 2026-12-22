@@ -6,20 +6,22 @@
   hatchling,
   hatch-fancy-pypi-readme,
   # dependencies
+  cappa,
   lxml,
+  inline-snapshot,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "yaxmldiff";
-  version = "0.2.0";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "latk";
     repo = "yaxmldiff.py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AOXnK1d+b/ae50ofBfgxiDS6Dj6TIeHMrE9ME95Yj1Q=";
+    hash = "sha256-bLqb/a0z7jajo2XUdvAJckLKyUC6KDByvd3yKVlps5c=";
   };
 
   build-system = [
@@ -27,9 +29,15 @@ buildPythonPackage (finalAttrs: {
     hatch-fancy-pypi-readme
   ];
 
-  dependencies = [ lxml ];
+  dependencies = [
+    cappa
+    lxml
+  ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    inline-snapshot
+    pytestCheckHook
+  ];
 
   meta = {
     description = "Yet Another XML Differ";
