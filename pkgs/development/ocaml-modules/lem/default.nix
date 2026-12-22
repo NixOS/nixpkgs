@@ -10,14 +10,14 @@
   zarith,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-lem";
   version = "2025-03-13";
 
   src = fetchFromGitHub {
     owner = "rems-project";
     repo = "lem";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-ZV2OiFonMlNzqtsumMQ8jzY9/ATaZxiNHZ7JzOfGluY=";
   };
 
@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
     num
   ];
 
+  strictDeps = true;
+
   installFlags = [ "INSTALL_DIR=$(out)" ];
 
   createFindlibDestdir = true;
@@ -39,6 +41,8 @@ stdenv.mkDerivation rec {
   postInstall = ''
     wrapProgram $out/bin/lem --set LEMLIB $out/share/lem/library
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/rems-project/lem";
@@ -50,6 +54,5 @@ stdenv.mkDerivation rec {
       gpl2
     ];
     platforms = ocaml.meta.platforms;
-    broken = !(lib.versionAtLeast ocaml.version "4.07");
   };
-}
+})
