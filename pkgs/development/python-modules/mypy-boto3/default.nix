@@ -1218,8 +1218,8 @@ in
       "sha256-WwVyXmqgvhEHNGhevqaDsNlr94B0RjKBWnfTCu8AY/I=";
 
   mypy-boto3-securityhub =
-    buildMypyBoto3Package "securityhub" "1.45.1"
-      "sha256-8BhpMLMpH6hzAMaDY3cYptJjp/h/W1yUXdZZ+86x9P4=";
+    buildMypyBoto3Package "securityhub" "1.45.6"
+      "sha256-aKJO6z1OFvRHwkWD/F96rr9qICCvjcMVNzBbTTzBxBw=";
 
   mypy-boto3-securitylake =
     buildMypyBoto3Package "securitylake" "1.45.0"
