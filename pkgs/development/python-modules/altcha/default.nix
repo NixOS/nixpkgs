@@ -27,6 +27,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Lightweight Python library for creating and verifying ALTCHA challenges";
     homepage = "https://github.com/altcha-org/altcha-lib-py";
+    changelog = "https://github.com/altcha-org/altcha-lib-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ erictapen ];
   };
