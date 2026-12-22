@@ -8,8 +8,10 @@
   ctestCheckHook,
   gtest,
   python3,
+  bashNonInteractive,
   re2,
   spirv-headers,
+  testers,
 }:
 
 let
@@ -27,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "SPIRV-Tools";
-    rev = "vulkan-sdk-${finalAttrs.version}";
+    tag = "vulkan-sdk-${finalAttrs.version}";
     hash = "sha256-1sJgW3fNrmXk64nsWwnVbkICUiRppoNNu08mJd7fyY0=";
   };
 
@@ -62,15 +64,19 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
 
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
   nativeCheckInputs = [
     ctestCheckHook
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
-    "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers}"
+    (lib.cmakeFeature "SPIRV-Headers_SOURCE_DIR" "${spirv-headers}")
     # Avoid blanket -Werror to evade build failures on less
     # tested compilers.
-    "-DSPIRV_WERROR=OFF"
+    (lib.cmakeBool "SPIRV_WERROR" false)
     (lib.cmakeBool "SPIRV_SKIP_TESTS" (!finalAttrs.finalPackage.doCheck))
   ]
   ++ lib.optionals finalAttrs.finalPackage.doCheck [
@@ -86,11 +92,29 @@ stdenv.mkDerivation (finalAttrs: {
     "spirv-tools-test_spirv_unit_test_tools_objdump"
   ];
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     description = "SPIR-V Tools project provides an API and commands for processing SPIR-V modules";
     homepage = "https://github.com/KhronosGroup/SPIRV-Tools";
     license = lib.licenses.asl20;
     platforms = with lib.platforms; unix ++ windows;
     maintainers = [ lib.maintainers.ralith ];
+    pkgConfigModules = [
+      "SPIRV-Tools"
+      "SPIRV-Tools-shared"
+    ];
+    cmakeConfigModules = [
+      "SPIRV-Tools"
+    ];
   };
 })
