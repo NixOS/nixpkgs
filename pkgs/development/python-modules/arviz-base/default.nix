@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
     owner = "arviz-devs";
     repo = "arviz-base";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-viGjQrAeelzC7DBqMA4kltBllDAXJvymWdntOMYapEA=";
+    hash = "sha256-4uw4l80GjqYYx+UYevGBridFCj45wsQ+r8UDs6KcHsY=";
   };
 
   build-system = [
