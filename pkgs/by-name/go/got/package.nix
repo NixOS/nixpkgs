@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "got";
-  version = "0.131";
+  version = "0.130";
 
   src = fetchurl {
     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
-    hash = "sha256-fAzeQgH+qjmNHpv4qLtpe7ObLfugWjF9n64g8bGbUfE=";
+    hash = "sha256-k4MH3q09L0wR5CTploIc6pdt1t5JSBVyFEdQGUS9JRw=";
   };
 
   nativeBuildInputs = [
