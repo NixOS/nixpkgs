@@ -46,6 +46,8 @@ buildGo127Module (finalAttrs: {
   doInstallCheck = true;
   versionCheckProgramArg = "version";
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Customization of kubernetes YAML configurations";
     mainProgram = "kustomize";

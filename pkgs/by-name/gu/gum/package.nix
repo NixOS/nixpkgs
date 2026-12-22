@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/gum completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Tasty Bubble Gum for your shell";
     homepage = "https://github.com/charmbracelet/gum";

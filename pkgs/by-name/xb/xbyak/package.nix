@@ -6,13 +6,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xbyak";
-  version = "7.47";
+  version = "7.48";
 
   src = fetchFromGitHub {
     owner = "herumi";
     repo = "xbyak";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IJwuTdGo0hIrkVM1aZdFQdrjr+LdtOGQIc89wSfW3Q4=";
+    hash = "sha256-3yWXKGN1wNL/tbwuSdXKcFyLo3Am+dLKwYSOBSlS2Ew=";
   };
 
   nativeBuildInputs = [ cmake ];
