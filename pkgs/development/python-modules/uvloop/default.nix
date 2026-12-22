@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "uvloop";
-  version = "0.23.0";
+  version = "0.24.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MagicStack";
     repo = "uvloop";
     tag = "v${version}";
-    hash = "sha256-EfRhUx701JO0DR2VWKtCqjK5sbDwWc/6hW+mTcEWqQE=";
+    hash = "sha256-1wSUP4gGTep8z42YqhU0+CYcG746ulG+HNFOEpSUGJ8=";
   };
 
   postPatch = ''
