@@ -97,7 +97,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/ciromattia/kcc/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [
-      dawidsowa
       adfaure
     ];
   };
