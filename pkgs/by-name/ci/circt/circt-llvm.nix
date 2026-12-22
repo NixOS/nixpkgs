@@ -6,6 +6,7 @@
   circt,
   llvm,
   python3,
+  libiconv,
   zstd,
 }:
 stdenv.mkDerivation {
@@ -43,6 +44,10 @@ stdenv.mkDerivation {
     (lib.cmakeBool "LLVM_INSTALL_GTEST" true)
     (lib.cmakeBool "LLVM_OPTIMIZED_TABLEGEN" true)
     (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "host")
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    (lib.cmakeFeature "Xcode_Iconv_HEADER" "${lib.getDev libiconv}/include/iconv.h")
+    (lib.cmakeFeature "Xcode_Iconv_LIBRARY" "${lib.getLib libiconv}/lib/libiconv.dylib")
   ];
 
   outputs = [
