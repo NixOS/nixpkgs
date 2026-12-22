@@ -338,8 +338,8 @@ stdenv'.mkDerivation (finalAttrs: {
     ++
       lib.optionals
         (
-          (!stdenv'.hostPlatform.isDarwin)
-          && (!(stdenv'.buildPlatform.canExecute stdenv.hostPlatform))
+          !stdenv'.hostPlatform.isDarwin
+          && !(lib.systems.equals stdenv'.buildPlatform stdenv'.hostPlatform)
           && atLeast "16"
         )
         [

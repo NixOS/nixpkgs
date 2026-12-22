@@ -10,7 +10,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "cortex-tools";
-  version = "0.21.1";
+  version = "0.22.0";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
     owner = "cortexproject";
     repo = "cortex-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TOD5QkZCkgyM2WAwx2BPFqFEfLJO5u867bPW3Y3CTnc=";
+    hash = "sha256-khsOGjwCmlbR4qxdR8Hv3vpIRAQu9vZxlDg6dUzxQjI=";
   };
 
   vendorHash = null;
