@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation {
   pname = "atkinson-hyperlegible";
   version = "0-unstable-2021-04-29";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   outputs = [
     "out"
     "webfont"
