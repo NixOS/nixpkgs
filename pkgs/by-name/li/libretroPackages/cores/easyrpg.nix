@@ -1,11 +1,10 @@
 {
   lib,
-  fetchFromGitHub,
   mkLibretroCore,
-  nix-update-script,
   asciidoctor,
   cmake,
   doxygen,
+  easyrpg-player,
   pkg-config,
   flac,
   fluidsynth,
@@ -28,18 +27,9 @@
   speexdsp,
   wildmidi,
 }:
-mkLibretroCore rec {
+mkLibretroCore {
   core = "easyrpg";
-  # liblcf needs to be updated before this.
-  version = "0.8.2";
-
-  src = fetchFromGitHub {
-    owner = "EasyRPG";
-    repo = "Player";
-    rev = version;
-    hash = "sha256-9bjL+agKXn6zYkJY6keXQJcxF6hzgSfGvYy9T+hBo0E=";
-    fetchSubmodules = true;
-  };
+  inherit (easyrpg-player) version src;
 
   extraNativeBuildInputs = [
     asciidoctor
@@ -76,9 +66,8 @@ mkLibretroCore rec {
   ];
   makefile = "Makefile";
 
-  # Since liblcf needs to be updated before this, we should not
-  # use the default unstableGitUpdater.
-  passthru.updateScript = nix-update-script { };
+  # updated with easyrpg-player
+  passthru.updateScript = null;
 
   meta = {
     description = "EasyRPG Player libretro port";

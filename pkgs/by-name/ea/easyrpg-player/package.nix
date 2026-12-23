@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "Player";
     tag = finalAttrs.version;
     hash = "sha256-9bjL+agKXn6zYkJY6keXQJcxF6hzgSfGvYy9T+hBo0E=";
+    # shared with libretro.easyrpg
     fetchSubmodules = true;
   };
 
