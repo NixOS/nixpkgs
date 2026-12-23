@@ -1,6 +1,7 @@
 # uMurmur {#module-service-umurmur}
 
-[uMurmur](http://umurmur.net/) is a minimalistic Mumble server primarily targeted to run on embedded computers. This module enables it (`umurmurd`).
+[uMurmur](http://umurmur.net/) is a minimalistic Mumble server primarily targeted to run on embedded computers.
+This module enables it (`umurmurd`).
 
 ## Quick Start {#module-service-umurmur-quick-start}
 

@@ -1,10 +1,12 @@
 # Customizing display configuration {#module-hardware-display}
 
 This section describes how to customize display configuration using:
+
 - kernel modes
 - EDID files
 
 Example situations it can help you with:
+
 - display controllers (external hardware) not advertising EDID at all,
 - misbehaving graphics drivers,
 - loading custom display configuration before the Display Manager is running,
@@ -32,8 +34,7 @@ This is exactly the case with [`amdgpu` drivers](https://gitlab.freedesktop.org/
 
 ## Crafting custom EDID files {#module-hardware-display-edid-custom}
 
-To make custom EDID binaries discoverable you should first create a derivation storing them at
-`$out/lib/firmware/edid/` and secondly add that derivation to `hardware.display.edid.packages` NixOS option:
+To make custom EDID binaries discoverable you should first create a derivation storing them at `$out/lib/firmware/edid/` and secondly add that derivation to `hardware.display.edid.packages` NixOS option:
 
 ```nix
 {
@@ -52,6 +53,7 @@ To make custom EDID binaries discoverable you should first create a derivation s
 ```
 
 There are 2 options significantly easing preparation of EDID files:
+
 - `hardware.display.edid.linuxhw`
 - `hardware.display.edid.modelines`
 
@@ -73,8 +75,7 @@ Under the hood it adds `drm.edid_firmware` entry to `boot.kernelParams` NixOS op
 
 ## Pulling files from linuxhw/EDID database {#module-hardware-display-edid-linuxhw}
 
-`hardware.display.edid.linuxhw` utilizes `pkgs.linuxhw-edid-fetcher` to extract EDID files
-from <https://github.com/linuxhw/EDID> based on simple string/regexp search identifying exact entries:
+`hardware.display.edid.linuxhw` utilizes `pkgs.linuxhw-edid-fetcher` to extract EDID files from <https://github.com/linuxhw/EDID> based on simple string/regexp search identifying exact entries:
 
 ```nix
 {
@@ -96,11 +97,9 @@ from <https://github.com/linuxhw/EDID> based on simple string/regexp search iden
 }
 ```
 
-
 ## Using XFree86 Modeline definitions {#module-hardware-display-edid-modelines}
 
-`hardware.display.edid.modelines` utilizes `pkgs.edid-generator` package allowing you to
-conveniently use [`XFree86 Modeline`](https://en.wikipedia.org/wiki/XFree86_Modeline) entries as EDID binaries:
+`hardware.display.edid.modelines` utilizes `pkgs.edid-generator` package allowing you to conveniently use [`XFree86 Modeline`](https://en.wikipedia.org/wiki/XFree86_Modeline) entries as EDID binaries:
 
 ```nix
 {
