@@ -53,10 +53,8 @@ let
         '';
 
         configureFlags = [
-          "--with-colm=${colm}" # only handled by v7
-        ]
-        ++ lib.optionals build-manual [
-          "--enable-manual"
+          (lib.withFeatureAs true "colm" "${colm}") # only handled by v7
+          (lib.enableFeature build-manual "manual")
         ];
 
         env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu++98";
