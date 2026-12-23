@@ -9,7 +9,7 @@
   gobject-introspection,
   gtk-doc,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxslt,
   libxml2,
 }:
@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
     gtk3
     gtk-doc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
     libxml2
   ];

@@ -19022,8 +19022,6 @@ self: super: with self; {
 
   sabctools = callPackage ../development/python-modules/sabctools { };
 
-  sabyenc3 = callPackage ../development/python-modules/sabyenc3 { };
-
   sacn = callPackage ../development/python-modules/sacn { };
 
   sacrebleu = callPackage ../development/python-modules/sacrebleu { };
@@ -19451,8 +19449,6 @@ self: super: with self; {
   sfepy = callPackage ../development/python-modules/sfepy { };
 
   sfrbox-api = callPackage ../development/python-modules/sfrbox-api { };
-
-  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
 
   sgp4 = callPackage ../development/python-modules/sgp4 { };
 

@@ -23,6 +23,8 @@
   zstd,
   nix-update-script,
   pipewireSupport ? stdenv.hostPlatform.isLinux,
+  python3,
+  pythonSupport ? true,
 }:
 let
   inherit (stdenv.hostPlatform) node;
@@ -31,7 +33,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.8.6";
+  version = "19.8.11";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -40,12 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LSFSjjCAGFvbE5GFoGZnyAzxrn87Fl44VJLsbjfKHLM=";
+    hash = "sha256-Z2EUGIsA/Uw0z3HA71QpMQEXUyESxB/rPTxfpo24T+M=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-+h0Kxf6rr6qLgeBiv0xnCbLrn8JiMFZMRZ6BHUjlk+I=";
+    hash = "sha256-ThKkaX6NuJJNzNDmQ6snKLDIwYEfLlsPIQ/hmfdFVEE=";
   };
 
   postPatch = ''
@@ -113,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-aPUsOs+XL4T9HQLUL+XSbh1oh0l7/8YyCCYvZZdS1CU=";
+    outputHash = "sha256-lFj16+CiVLHtqRrN8bOdgkJTuRVL7y2DlqSIyuNPYbA=";
     outputHashMode = "recursive";
   };
 
@@ -192,7 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/omp
-    cp -R packages python node_modules $out/lib/omp/
+    cp -R packages node_modules $out/lib/omp/
     chmod -R u+w $out/lib/omp
 
     # Prune foreign binaries to eliminate dead code and prevent autoPatchelf issues
@@ -222,7 +224,9 @@ stdenv.mkDerivation (finalAttrs: {
     } \) -exec rm -rf {} +
     find $out/lib/omp/node_modules -type f -name '*.exe' -delete
 
-    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js"
+    makeWrapper "${lib.getExe bun}" "$out/bin/omp" \
+      --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js" \
+      ${lib.optionalString pythonSupport "--suffix PATH : ${lib.makeBinPath [ python3 ]}"}
 
     runHook postInstall
   '';

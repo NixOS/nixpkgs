@@ -45,13 +45,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "kage";
-  version = "0.20.0";
+  version = "0.20.2";
 
   src = fetchFromGitHub {
     owner = "jim-ww";
     repo = "kage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TPgKI/968IrwSSOOUSDgAX5JqS1G2LACItokXNdqiz4=";
+    hash = "sha256-Yexf1haSBZMBJ7jUNu8wuGXwzCykA8RzgQy4Bxv446k=";
   };
 
   vendorHash = "sha256-XZIz+lE2/2RlZ9L3ekjJb35RhXfxXyqezKvGuk74tMQ=";

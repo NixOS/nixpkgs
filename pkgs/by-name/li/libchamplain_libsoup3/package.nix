@@ -6,7 +6,7 @@
   ninja,
   vala,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_412,
   pkg-config,
   glib,
@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
   ]
   ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_412
   ];
 

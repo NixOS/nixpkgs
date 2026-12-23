@@ -8,7 +8,7 @@
   ninja,
   pkg-config,
   python3,
-  docbook_xsl,
+  docbook-xsl-nons,
   fontconfig,
   freetype,
   libpng,
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     lzo
   ];
 

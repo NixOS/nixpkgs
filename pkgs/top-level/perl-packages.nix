@@ -1342,10 +1342,10 @@ with self;
 
   Apppapersway = buildPerlPackage rec {
     pname = "App-papersway";
-    version = "3.003";
+    version = "4.001";
     src = fetchurl {
       url = "mirror://cpan/authors/id/S/SP/SPWHITTON/App-papersway-${version}.tar.gz";
-      hash = "sha256-NzfifKVXV5OQkisHlRkQjF3xNzaERzHuhLg0mA2oDzQ=";
+      hash = "sha256-nsnZ5KwGqP2exXeMfOp8KdyvK5GtI2O+Z3HGMuMgOT8=";
     };
     buildInputs = [
       AnyEvent

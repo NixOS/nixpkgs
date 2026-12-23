@@ -7,7 +7,7 @@
   curl,
   db,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   doxygen,
   dpkg,
   gettext,
@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeOptionType "filepath" "BERKELEY_INCLUDE_DIRS" "${lib.getDev db}/include")
     (lib.cmakeOptionType "filepath" "DPKG_DATADIR" "${dpkg}/share/dpkg")
-    (lib.cmakeOptionType "filepath" "DOCBOOK_XSL" "${docbook_xsl}/share/xml/docbook-xsl")
+    (lib.cmakeOptionType "filepath" "DOCBOOK_XSL" "${docbook-xsl-nons}/share/xml/docbook-xsl")
     (lib.cmakeFeature "DROOT_GROUP" "root")
     (lib.cmakeBool "USE_NLS" withNLS)
     (lib.cmakeBool "WITH_DOC" withDocs)

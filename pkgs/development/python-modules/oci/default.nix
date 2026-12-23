@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "oci";
-  version = "2.192.0";
+  version = "2.195.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oracle";
     repo = "oci-python-sdk";
     tag = "v${version}";
-    hash = "sha256-fHs86ecOIvAwHldU8JjTICgzVFv2eIbv4lgLY4R2miU=";
+    hash = "sha256-o40zem+rksQyZCK4XnQ0PLMSZiRI2mILg9wQkjB7KJY=";
   };
 
   postPatch = ''

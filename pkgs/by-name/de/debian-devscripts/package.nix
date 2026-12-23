@@ -5,7 +5,7 @@
   xz,
   dpkg,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   makeWrapper,
   writeShellScript,
   python3Packages,
@@ -126,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
       -e "s@sensible-editor@${sensible-editor}@g" \
       -e "s@(^|\W)/bin/bash@\1${stdenv.shell}@g" \
       -i {} +
-    sed -e "s@/usr/share/sgml/[^ ]*/manpages/docbook.xsl@${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl@" -i scripts/Makefile
+    sed -e "s@/usr/share/sgml/[^ ]*/manpages/docbook.xsl@${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl@" -i scripts/Makefile
     sed -r \
       -e "s@/usr( |$|/)@$out\\1@g" \
       -e "s@/etc( |$|/)@$out/etc\\1@g" \

@@ -16,7 +16,7 @@
   libxslt,
   xmlto,
   python3,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   docbook_xml_dtd_42,
   testers,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     mdbook
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
   ];
 
   buildInputs = [
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     epoll-shim
   ]
   ++ lib.optionals withDocumentation [
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     docbook_xml_dtd_42
   ];
