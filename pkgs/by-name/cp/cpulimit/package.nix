@@ -2,33 +2,30 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  procps,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cpulimit";
-  version = "0.2";
+  version = "1.0.3";
 
   src = fetchFromGitHub {
-    owner = "opsengine";
+    owner = "denji";
     repo = "cpulimit";
-    rev = "v${finalAttrs.version}";
-    sha256 = "1dz045yhcsw1rdamzpz4bk8mw888in7fyqk1q1b3m1yk4pd1ahkh";
+    tag = finalAttrs.version;
+    hash = "sha256-6J/Gpuv4tVnyZ7xHLTKF9aQsBObH5/415fqJw6A4/ww=";
   };
 
-  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+  enableParallelBuilding = true;
 
-  patches = [
-    ./remove-sys-sysctl.h.patch
-    ./get-missing-basename.patch
-  ];
+  doCheck = true;
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ procps ];
 
-  installPhase = ''
-    mkdir -p $out/bin
-    cp src/cpulimit $out/bin
-  '';
+  installFlags = [ "PREFIX=$(out)" ];
 
   meta = {
-    homepage = "https://github.com/opsengine/cpulimit";
+    homepage = "https://github.com/denji/cpulimit";
+    changelog = "https://github.com/denji/cpulimit/releases/tag/${finalAttrs.version}";
     description = "CPU usage limiter";
     platforms = lib.platforms.unix;
     license = lib.licenses.gpl2Plus;
