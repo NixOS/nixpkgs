@@ -451,9 +451,6 @@ in
         description = ''
           Options for the submission config via smtps in master.cf.
 
-          smtpd_tls_security_level will be set to encrypt, if it is missing
-          or has one of the values "may" or "none".
-
           smtpd_tls_wrappermode with value "yes" will be added automatically.
         '';
       };
@@ -1180,22 +1177,12 @@ in
             type = "inet";
             private = false;
             command = "smtpd";
-            args =
-              let
-                adjustSmtpTlsSecurityLevel =
-                  !(cfg.submissionsOptions ? smtpd_tls_security_level)
-                  || cfg.submissionsOptions.smtpd_tls_security_level == "none"
-                  || cfg.submissionsOptions.smtpd_tls_security_level == "may";
-                submissionsOptions =
-                  cfg.submissionsOptions
-                  // {
-                    smtpd_tls_wrappermode = "yes";
-                  }
-                  // lib.optionalAttrs adjustSmtpTlsSecurityLevel {
-                    smtpd_tls_security_level = "encrypt";
-                  };
-              in
-              mkMasterCfArgs submissionsOptions;
+            args = mkMasterCfArgs (
+              cfg.submissionsOptions
+              // {
+                smtpd_tls_wrappermode = "yes";
+              }
+            );
           };
         };
       }
