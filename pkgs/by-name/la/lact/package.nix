@@ -5,12 +5,13 @@
   fetchFromGitHub,
   pkg-config,
   wrapGAppsHook4,
+  adwaita-icon-theme,
   bashNonInteractive,
   clinfo,
   gdk-pixbuf,
   gtk4,
   libadwaita,
-  libdisplay-info_0_3,
+  libdisplay-info,
   libdrm,
   ocl-icd,
   vulkan-loader,
@@ -26,20 +27,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lact";
-  version = "0.10.1";
+  version = "0.10.2";
 
   src = fetchFromGitHub {
     owner = "ilya-zlobintsev";
     repo = "LACT";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7IPOGWOiiuzj03HikJggxHMzrJxWXK9ZtHT6pGbuGM0=";
+    hash = "sha256-mxW/20fgPf7mNevztbLpr/y6uvw34LKk3xEfVvSA+oo=";
 
     postCheckout = ''
       git -C "$out" rev-parse HEAD > "$out/COMMIT"
     '';
   };
 
-  cargoHash = "sha256-KKMWUoJ3QJxwdRm65pj5VyhX9WLe5up1OxFYhmRsgZc=";
+  cargoHash = "sha256-vsHSqsqnWwPcRjg+RWfXGHP+DXve8xvKkA6CeHeGIww=";
 
   nativeBuildInputs = [
     pkg-config
@@ -52,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gdk-pixbuf
     gtk4
     libadwaita
-    libdisplay-info_0_3
+    libdisplay-info
     libdrm
     ocl-icd
     vulkan-loader
@@ -124,6 +125,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix PATH : "${lib.makeBinPath [ vulkan-tools ]}"
+      --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
     )
   '';
 
