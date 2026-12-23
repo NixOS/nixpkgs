@@ -5,7 +5,6 @@
   fetchpatch,
   fetchPypi,
   python3Packages,
-  unzip,
   unrar,
   _7zz,
   util-linux,
@@ -20,7 +19,6 @@ let
   path = lib.makeBinPath [
     coreutils
     unrar
-    unzip
     _7zz
     util-linux
   ];
@@ -51,7 +49,9 @@ python3Packages.buildPythonApplication rec {
   dependencies = with python3Packages; [
     apprise
     babelfish
+    certifi
     cffi
+    charset-normalizer
     configobj
     cryptography
     ct3
@@ -62,6 +62,7 @@ python3Packages.buildPythonApplication rec {
     itsdangerous
     more-itertools
     notify2
+    paho-mqtt
     puremagic
     pycparser
     pysocks
@@ -69,6 +70,7 @@ python3Packages.buildPythonApplication rec {
     python-multipart
     rarfile
     rebulk
+    requests
     # sabnzbd requires a specific version of sabctools
     (sabctools.overridePythonAttrs (_: {
       version = sabctoolsVersion;
