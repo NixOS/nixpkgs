@@ -12,6 +12,8 @@
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "nixbox-tui";
   version = "0.5.5";
 
