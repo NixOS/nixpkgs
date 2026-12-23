@@ -23,8 +23,8 @@ buildGoModule (finalAttrs: {
   # we fetch the expected tag's timestamp from a file in the root of the
   # repository.
   preBuild = ''
-    ldflags+=" -X github.com/mdlayher/corerad/internal/build.linkVersion=v${finalAttrs.version}"
-    ldflags+=" -X github.com/mdlayher/corerad/internal/build.linkTimestamp=$(<.gittagtime)"
+    ldflags+=("-X github.com/mdlayher/corerad/internal/build.linkVersion=v${finalAttrs.version}")
+    ldflags+=("-X github.com/mdlayher/corerad/internal/build.linkTimestamp=$(<.gittagtime)")
   '';
 
   passthru = {
@@ -33,6 +33,8 @@ buildGoModule (finalAttrs: {
       inherit (nixosTests) corerad;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/mdlayher/corerad";
