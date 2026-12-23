@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "interactive-html-bom-inti-cmnb";
-  version = "2.11.2-1";
+  version = "2.13.0-1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "INTI-CMNB";
     repo = "InteractiveHtmlBom";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tz63YBAihjbV+5sDgHS1AYR95pp2OGHcRNiUsFublLA=";
+    hash = "sha256-MUjmLdIFnklypIO75viH6Btb6o5x48VwLjCOFkGN0cA=";
   };
 
   build-system = with python3Packages; [ setuptools ];
