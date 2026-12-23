@@ -58,6 +58,11 @@ stdenv.mkDerivation {
     sed -i v4l/Makefile \
       -e 's,^OUTDIR ?= /lib/modules,OUTDIR ?= ${kernel.dev}/lib/modules,' \
       -e 's,^SRCDIR ?= /lib/modules,SRCDIR ?= ${kernel.dev}/lib/modules,'
+  ''
+  + lib.optionalString (kernel.kernelAtLeast "6.6" && kernel.kernelOlder "6.7") ''
+    # Linux 6.6 stable backported the single-argument pm_runtime_get_if_active.
+    substituteInPlace backports/backports.txt \
+      --replace-fail "add v6.8-ccs.patch" ""
   '';
 
   buildFlags = [ "VER=${kernel.modDirVersion}" ];
