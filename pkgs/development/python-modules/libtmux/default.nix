@@ -68,6 +68,11 @@ buildPythonPackage (finalAttrs: {
     "test_server_sessions_missing_socket_returns_empty"
     # /tmp resolves to /private/tmp
     "test_unusable_tmux_tmpdir_falls_back_to_tmp"
+    # assert 0 == 1: the first run of a new script can exceed the 0.2 s timeout
+    # on Darwin, so the fake tmux is killed before it writes its PID file
+    "test_tmux_cmd_timeout_kills_and_reaps_hanging_binary"
+    "test_wedged_server_raises_command_timeout_instead_of_empty[raise_if_dead]"
+    "test_wedged_server_is_alive_returns_false_quietly"
   ];
 
   pythonImportsCheck = [ "libtmux" ];
