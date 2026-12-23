@@ -12,6 +12,7 @@
   gobject-introspection,
   spidermonkey_140,
   pango,
+  bashNonInteractive,
   cairo,
   readline,
   libsysprof-capture,
@@ -89,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # for scripts in installedTests
     cairo
     readline
     libsysprof-capture
