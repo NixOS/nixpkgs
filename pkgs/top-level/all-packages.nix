@@ -5527,11 +5527,6 @@ with pkgs;
 
   libubox = callPackage ../development/libraries/libubox { with_ustream_ssl = true; };
 
-  libubox-mbedtls = libubox.override {
-    with_ustream_ssl = true;
-    ustream-ssl = ustream-ssl-mbedtls;
-  };
-
   libunistring = callPackage ../development/libraries/libunistring { };
 
   libusb-compat-0_1 = callPackage ../development/libraries/libusb-compat/0.1.nix { };
