@@ -2,11 +2,15 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  installFonts,
 }:
 
 stdenvNoCC.mkDerivation {
   pname = "atkinson-monolegible";
   version = "0-unstable-2023-02-27";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Hylian";
@@ -15,11 +19,7 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-U09ysphpDjXG/OwPxQDUiLHAYHGfiY+lL4+QIQLPj74=";
   };
 
-  installPhase = ''
-    runHook preInstall
-    install -Dm644 AtkinsonMonolegible.ttf -t $out/share/fonts/truetype
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   meta = {
     homepage = "https://github.com/Hylian/atkinson-monolegible";

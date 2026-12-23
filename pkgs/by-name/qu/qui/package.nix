@@ -18,12 +18,12 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "qui";
-  version = "1.39.0";
+  version = "1.40.0";
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "qui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-32/OOLeD8y/Qc42OSbwhD/Et1t7vWJzUJ3Y77YEezpk=";
+    hash = "sha256-bybE2vD3jQovqzqtSsBGr1Mu4jaj/KfZh+3WS4APAzs=";
   };
 
   vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
@@ -60,10 +60,7 @@ buildGoModule (finalAttrs: {
     in
     [ "-skip=^${lib.join "$|^" skippedTests}$" ];
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "version";
+  nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
   # Required for tests on Darwin
@@ -101,6 +98,13 @@ buildGoModule (finalAttrs: {
         runHook preInstall
         cp -r dist "$out"
         runHook postInstall
+      '';
+
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        pnpm test
+        runHook postCheck
       '';
     });
   };
