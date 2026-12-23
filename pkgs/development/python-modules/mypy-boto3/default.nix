@@ -758,8 +758,8 @@ in
       "sha256-FJZGihHoPbjXFDfTvjNFqqJUA7i9TOUdbN9oc6Bx4FM=";
 
   mypy-boto3-kms =
-    buildMypyBoto3Package "kms" "1.45.0"
-      "sha256-iFrBkzolJgTISg52vvzgItUAXESV1Zi75af6LiVLkDU=";
+    buildMypyBoto3Package "kms" "1.45.7"
+      "sha256-QpOhF2SEbLnJQg6hunVKyTHpoNAqLAb7B/rGaHpIJXU=";
 
   mypy-boto3-lakeformation =
     buildMypyBoto3Package "lakeformation" "1.45.0"
