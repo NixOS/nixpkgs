@@ -37,14 +37,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fireworks-ai";
-  version = "1.2.44";
+  version = "1.2.49";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fw-ai-external";
     repo = "python-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4jsArtUnpzfWo9ksvOlOc6LIY+oUPvSIpshbsbTthyk=";
+    hash = "sha256-w0w2USswC+/htkg2w1mJX2nn+9Q/zh5Ki+gHRlezhdo=";
   };
 
   postPatch = ''
