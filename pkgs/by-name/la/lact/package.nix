@@ -32,7 +32,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ilya-zlobintsev";
     repo = "LACT";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e5imWq5+LOySCLAQRNkL6cMznAlaXv24vZuzG8giS7s=";
+    hash = "sha256-7IPOGWOiiuzj03HikJggxHMzrJxWXK9ZtHT6pGbuGM0=";
+
+    postCheckout = ''
+      git -C "$out" rev-parse HEAD > "$out/COMMIT"
+    '';
   };
 
   cargoHash = "sha256-KKMWUoJ3QJxwdRm65pj5VyhX9WLe5up1OxFYhmRsgZc=";
@@ -56,6 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hwdata
     fuse3
   ];
+
+  preBuild = ''
+    export VERGEN_GIT_SHA=$(cat COMMIT)
+  '';
 
   checkFlags = [
     # Requires /dev/fuse, which is unavailable in the Nix build sandbox.
