@@ -7035,6 +7035,9 @@ with pkgs;
   linuxPackages_testing = linuxKernel.packages.linux_testing;
   linux_testing = linuxKernel.kernels.linux_testing;
 
+  # Tinyconfig kernel
+  linux_tinyconfig = linuxKernel.kernels.linux_tinyconfig;
+
   # zen-kernel
   linuxPackages_zen = linuxKernel.packages.linux_zen;
   linux_zen = linuxPackages_zen.kernel;

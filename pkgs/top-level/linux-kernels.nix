@@ -111,6 +111,8 @@ in
 
         linux_latest = packageAliases.linux_latest.kernel;
 
+        linux_tinyconfig = callPackage ../os-specific/linux/kernel/tinyconfig.nix { };
+
         linux_zen = callPackage ../os-specific/linux/kernel/zen-kernels.nix {
           kernelPatches = [
             kernelPatches.bridge_stp_helper
