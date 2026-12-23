@@ -1,0 +1,30 @@
+diff --git a/vendor/gpu-helper/gpu-helper.c b/vendor/gpu-helper/gpu-helper.c
+index b082e1a..62a20e5 100644
+--- a/vendor/gpu-helper/gpu-helper.c
++++ b/vendor/gpu-helper/gpu-helper.c
+@@ -218,7 +218,11 @@ void run_cmd(char *const argv[])
+ int main(int argc, char **argv)
+ {
+     /* Stable PATH for execvp regardless of caller environment. */
+-    setenv("PATH", "/usr/sbin:/usr/bin:/sbin:/bin", 1);
++#ifdef GH_NIX_PATH
++    setenv("PATH", GH_NIX_PATH ":/run/current-system/sw/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);
++#else
++    setenv("PATH", "/run/current-system/sw/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);
++#endif
+     openlog("gpu-helper", LOG_PID, LOG_DAEMON);
+ 
+     if (argc >= 2)
+diff --git a/vendor/gpu-helper/lsm_ops.c b/vendor/gpu-helper/lsm_ops.c
+index cc6b59f..22252c6 100644
+--- a/vendor/gpu-helper/lsm_ops.c
++++ b/vendor/gpu-helper/lsm_ops.c
+@@ -78,7 +78,7 @@ static int have_tool(const char *tool)
+ #ifdef GH_LSM_TEST
+     return strcmp(tool, "update-grub") == 0;
+ #endif
+-    const char *dirs[] = {"/usr/sbin", "/usr/bin", "/sbin", "/bin", NULL};
++    const char *dirs[] = {"/run/current-system/sw/bin", "/usr/sbin", "/usr/bin", "/sbin", "/bin", NULL};
+     char path[PATH_BUF_SIZE];
+     for (int i = 0; dirs[i]; i++)
+     {
