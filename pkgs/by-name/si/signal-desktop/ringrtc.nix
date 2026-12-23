@@ -19,7 +19,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ringrtc";
-  version = "2.76.0";
+  version = "2.77.0";
 
   __structuredAttrs = true;
 
@@ -27,10 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "signalapp";
     repo = "ringrtc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HbnPX37zyO2+OJAcOMNVzw7Jbmu2atc9dQGWtgGSRGQ=";
+    hash = "sha256-dLVoTDQtH6jRUpischaBBywkVnbIda8jwhITa8QAjIo=";
   };
 
-  cargoHash = "sha256-/G2HvDH7cdeIRfjbFzo4OXYKNlxXmV+enVj58TJHt8U=";
+  cargoHash = "sha256-NwpIhWAmUhn2MFoxbgZTc82q20rr/3zsC9t1QWbP/aU=";
 
   preConfigure = ''
     # Check for matching webrtc version
