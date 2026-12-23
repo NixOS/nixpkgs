@@ -25,7 +25,10 @@
   cudaSupport ? config.cudaSupport,
   ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
   tensorrtSupport ? cudaSupport && cudaPackages.tensorrt.meta.available,
-  openvinoSupport ? stdenv.hostPlatform.isLinux,
+  # Applications like Immich prefer OpenVINO over the CPU provider whenever it is
+  # available, which only costs memory on platforms without Intel hardware.
+  # https://github.com/NixOS/nixpkgs/issues/605843
+  openvinoSupport ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
   rocmSupport ? config.rocmSupport,
   coremlSupport ? stdenv.hostPlatform.isDarwin,
   withFullProtobuf ? false,
