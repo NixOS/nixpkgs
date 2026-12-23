@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  redland,
+  librdf_redland,
   pkg-config,
   gmp,
   zlib,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     gmp
-    redland
+    librdf_redland
     zlib
     librdf_raptor2
     librdf_rasqal

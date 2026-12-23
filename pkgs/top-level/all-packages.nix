@@ -5926,8 +5926,6 @@ with pkgs;
     haskellLib = haskell.lib.compose;
   };
 
-  redland = librdf_redland; # added 2018-04-25
-
   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
     useQt6 = true;
   };
