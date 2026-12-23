@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "NetworkManager-ssh";
-  version = "1.4.2";
+  version = "1.4.6";
 
   src = fetchFromGitHub {
     owner = "danfruehauf";
     repo = "NetworkManager-ssh";
     tag = finalAttrs.version;
-    hash = "sha256-ExCU22V4fYuFXW/HqJ39+PbYykXu4rpk8+3/hg9KTMo=";
+    hash = "sha256-AG8nmizORl6LpwnG5b477FytAJB598LA3uWjiu/G9a8=";
   };
 
   postPatch = ''
