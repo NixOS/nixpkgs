@@ -11,7 +11,7 @@
   yarnConfigHook,
 }:
 let
-  version = "6.1.1";
+  version = "6.1.1-preprod";
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "docs";
