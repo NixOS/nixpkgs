@@ -8,6 +8,7 @@
   fribidi,
   game-music-emu,
   libxdmcp,
+  libx11,
   libxv,
   libass,
   libcddb,
@@ -33,6 +34,7 @@
   libvorbis,
   pipewire,
   rubberband,
+  yt-dlp,
   # Configurable options
   qtVersion ? "6", # Can be 5 or 6
 }:
@@ -53,6 +55,22 @@ stdenv.mkDerivation (finalAttrs: {
     cp -va ${sources.qmvk.src}/* qmvk/
     chmod --recursive 744 qmvk
     popd
+
+    # Use yt-dlp in nixpkgs
+    substituteInPlace src/qmplay2/YouTubeDL.cpp \
+      --replace-fail 'QMPlay2Core.getSettingsDir() + getYtDlpFileName()' \
+                      '"${lib.getExe yt-dlp}"' \
+      --replace-fail 'if (!getCustomFilePath().isEmpty())' \
+                      'if (true) // nix managed' \
+      --replace-fail 'tr("\"youtube-dl\" has been successfully updated!")' \
+                      'tr("\"yt-dlp\" is managed by your package manager, please update your system")' \
+      --replace-fail 'if (QMPlay2Core.getSettings().getBool("YtDl/DontAutoUpdate"))' \
+                      'if (true) // nix managed'
+
+    substituteInPlace src/gui/MainWidget.cpp \
+      --replace-fail \
+        'if (settings.getBool("AutoUpdates"))' \
+        'if (false) // nix disabled, updates are managed by nixpkgs'
   '';
 
   nativeBuildInputs = [
@@ -71,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     game-music-emu
     libxdmcp
     libxv
+    libx11
     libass
     libcddb
     libcdio
@@ -94,11 +113,13 @@ stdenv.mkDerivation (finalAttrs: {
     rubberband
     qt6.qt5compat
     qt6.qtbase
+    qt6.qtdeclarative
     qt6.qtsvg
     qt6.qttools
   ]
   ++ lib.optionals (qtVersion == "5") [
     qt5.qtbase
+    qt5.qtdeclarative
     qt5.qttools
   ];
 
