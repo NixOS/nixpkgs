@@ -1,0 +1,166 @@
+diff --git a/music_assistant/testing.py b/music_assistant/testing.py
+--- a/music_assistant/testing.py
++++ b/music_assistant/testing.py
+@@ -99,6 +99,10 @@ async def full_mass_context(
+             "music_assistant.controllers.discovery.controller.AsyncServiceBrowser",
+             return_value=mock_browser,
+         ),
++        patch(
++            "music_assistant.controllers.discovery.controller.AddressResolver",
++            return_value=MagicMock(async_request=AsyncMock(), addresses_by_version=lambda _: []),
++        ),
+         # the Sendspin server runs its own zeroconf instance: keep it off the network,
+         # its mDNS probing alone also holds up every boot for over a second
+         patch("aiosendspin.server.server.AsyncZeroconf", return_value=_create_mock_zeroconf()),
+diff --git a/tests/integration/conftest.py b/tests/integration/conftest.py
+--- a/tests/integration/conftest.py
++++ b/tests/integration/conftest.py
+@@ -130,6 +130,10 @@ async def e2e_mass(tmp_path: pathlib.Path) -> AsyncGenerator[MusicAssistant]:
+             "music_assistant.controllers.discovery.controller.AsyncServiceBrowser",
+             return_value=NonCallableMagicMock(),
+         ),
++        patch(
++            "music_assistant.controllers.discovery.controller.AddressResolver",
++            return_value=MagicMock(async_request=AsyncMock(), addresses_by_version=lambda _: []),
++        ),
+         # the Sendspin server runs its own zeroconf instance
+         patch("aiosendspin.server.server.AsyncZeroconf", return_value=_create_mock_zeroconf()),
+         patch(
+diff --git a/tests/controllers/community_catalog/conftest.py b/tests/controllers/community_catalog/conftest.py
+--- a/tests/controllers/community_catalog/conftest.py
++++ b/tests/controllers/community_catalog/conftest.py
+@@ -207,4 +207,10 @@
+ 
++@pytest.fixture(autouse=True)
++def use_nightly_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Use the source-tree version expected by the fixture index."""
++    monkeypatch.setattr("music_assistant.mass.MASS_VERSION", "0.0.0")
++
++
+ @pytest.fixture
+ async def registry(monkeypatch: pytest.MonkeyPatch, tls: Tls) -> AsyncGenerator[Registry]:
+     """Serve the fixture index over https at the address the server reads the index from."""
+diff --git a/tests/controllers/config/test_playback_method_entry.py b/tests/controllers/config/test_playback_method_entry.py
+--- a/tests/controllers/config/test_playback_method_entry.py
++++ b/tests/controllers/config/test_playback_method_entry.py
+@@ -22,5 +22,4 @@
+ from music_assistant.providers.alexa import AlexaPlayer
+ from music_assistant.providers.amplipi.player import AmpliPiZonePlayer
+-from music_assistant.providers.samsung_wam.player import WamPlayer
+ from music_assistant.providers.sonos.player import SonosPlayer
+ from music_assistant.providers.sync_group.constants import SGP_PREFIX
+@@ -295,5 +294,4 @@
+     [
+         ("sonos", SonosPlayer, QUEUE_FEATURES),
+-        ("samsung_wam", WamPlayer, NO_QUEUE_FEATURES),
+         ("amplipi", AmpliPiZonePlayer, NO_QUEUE_FEATURES),
+         ("alexa", AlexaPlayer, NO_QUEUE_FEATURES),
+diff --git a/tests/models/test_player_offered_formats.py b/tests/models/test_player_offered_formats.py
+--- a/tests/models/test_player_offered_formats.py
++++ b/tests/models/test_player_offered_formats.py
+@@ -33,5 +33,4 @@
+ from music_assistant.providers.raumfeld.player import RaumfeldPlayer
+ from music_assistant.providers.roku_media_assistant.player import MediaAssistantPlayer
+-from music_assistant.providers.samsung_wam.player import WamPlayer
+ from music_assistant.providers.sendspin.player import (
+     SendspinSourcePlayer,
+@@ -46,5 +45,4 @@
+ from music_assistant.providers.wiim.linkplay_player import LinkPlayPlayer
+ from music_assistant.providers.wiim.player import WiimPlayer
+-from music_assistant.providers.yandex_station.player import YandexStationPlayer
+ from tests.common import offered_formats, pairs_of_every_codec
+ from tests.models.offered_formats_rig import (
+@@ -94,5 +92,4 @@
+     pytest.param(WiimPlayer, {}, DEFAULT_LEVELS, UNCOMPRESSED, id="wiim"),
+     pytest.param(LinkPlayPlayer, {}, DEFAULT_LEVELS, UNCOMPRESSED, id="wiim_linkplay"),
+-    pytest.param(YandexStationPlayer, {}, DEFAULT_LEVELS, UNCOMPRESSED, id="yandex_station"),
+     pytest.param(DemoPlayer, {}, DEFAULT_LEVELS, UNCOMPRESSED, id="demo"),
+ ]
+@@ -293,4 +290,6 @@
+ def test_formats_of_a_samsung_wam_speaker() -> None:
+     """A Samsung speaker plays every codec in up to 192 kHz/24 bit."""
++    from music_assistant.providers.samsung_wam.player import WamPlayer
++
+     protocol = WamPlayer(_provider(), "192.168.1.5", "uuid:1", "aa:bb:cc:dd:ee:ff", MagicMock())
+     store_protocol_config(protocol, EVERY_OPTION)
+diff --git a/tests/models/test_player_playback_method.py b/tests/models/test_player_playback_method.py
+--- a/tests/models/test_player_playback_method.py
++++ b/tests/models/test_player_playback_method.py
+@@ -33,5 +33,4 @@
+ from music_assistant.providers.raumfeld.player import RaumfeldPlayer
+ from music_assistant.providers.roku_media_assistant.player import MediaAssistantPlayer
+-from music_assistant.providers.samsung_wam.player import WamPlayer
+ from music_assistant.providers.sendspin.multi_channel import SendspinMultiChannelPlayer
+ from music_assistant.providers.sendspin.player import SendspinPlayer
+@@ -43,5 +42,4 @@
+ from music_assistant.providers.universal_group.player import UniversalGroupPlayer
+ from music_assistant.providers.wiim.player import WiimPlayer
+-from music_assistant.providers.yandex_station.player import YandexStationPlayer
+ from tests.common import MockProtocol, MockProvider
+
+@@ -293,5 +291,4 @@
+         id="roku",
+     ),
+-    pytest.param(WamPlayer, NO_QUEUE_FEATURES, {CONTINUOUS}, CONTINUOUS, id="samsung_wam"),
+     pytest.param(
+         SendspinPlayer,
+@@ -349,11 +346,4 @@
+         id="wiim",
+     ),
+-    pytest.param(
+-        YandexStationPlayer,
+-        NO_QUEUE_FEATURES,
+-        {TRACK_BY_TRACK, CONTINUOUS},
+-        CONTINUOUS,
+-        id="yandex_station",
+-    ),
+     pytest.param(DemoPlayer, NO_QUEUE_FEATURES, {CONTINUOUS}, CONTINUOUS, id="demo"),
+ ]
+diff --git a/tests/models/test_player_playback_quality_defaults.py b/tests/models/test_player_playback_quality_defaults.py
+--- a/tests/models/test_player_playback_quality_defaults.py
++++ b/tests/models/test_player_playback_quality_defaults.py
+@@ -35,5 +35,4 @@
+ from music_assistant.providers.raumfeld.player import RaumfeldPlayer
+ from music_assistant.providers.roku_media_assistant.player import MediaAssistantPlayer
+-from music_assistant.providers.samsung_wam.player import WamPlayer
+ from music_assistant.providers.sendspin.multi_channel import SendspinMultiChannelPlayer
+ from music_assistant.providers.sendspin.player import (
+@@ -50,5 +49,4 @@
+ from music_assistant.providers.wiim.linkplay_player import LinkPlayPlayer
+ from music_assistant.providers.wiim.player import WiimPlayer
+-from music_assistant.providers.yandex_station.player import YandexStationPlayer
+
+ UNCOMPRESSED = PlaybackQuality.LOSSLESS_UNCOMPRESSED
+@@ -114,5 +112,4 @@
+     pytest.param(RaumfeldPlayer, {}, LOSSLESS, FLAC, FLAC, MP3, FLAC, id="raumfeld"),
+     pytest.param(MediaAssistantPlayer, {}, UNCOMPRESSED, WAV, WAV, MP3, WAV, id="roku"),
+-    pytest.param(WamPlayer, {}, UNCOMPRESSED, WAV, WAV, MP3, WAV, id="samsung_wam"),
+     # a Sendspin client declares its own formats; without a connected client there are none
+     pytest.param(SendspinPlayer, {"api": MagicMock()}, LOSSLESS, *[FLAC] * 4, id="sendspin"),
+@@ -182,5 +179,4 @@
+     ),
+     pytest.param(WiimPlayer, {}, UNCOMPRESSED, WAV, WAV, MP3, WAV, id="wiim"),
+-    pytest.param(YandexStationPlayer, {}, UNCOMPRESSED, WAV, WAV, MP3, WAV, id="yandex_station"),
+     # no playback quality setting and never streamed in a codec of their own
+     pytest.param(SyncGroupPlayer, {}, UNCOMPRESSED, WAV, WAV, MP3, WAV, id="sync_group"),
+@@ -236,5 +232,4 @@
+         (RaumfeldPlayer, "lossless_compressed", FLAC),
+         (MediaAssistantPlayer, "compressed", MP3),
+-        (WamPlayer, "lossless_compressed", FLAC),
+     ],
+ )
+diff --git a/tests/providers/stream_limits/test_stream_limits.py b/tests/providers/stream_limits/test_stream_limits.py
+--- a/tests/providers/stream_limits/test_stream_limits.py
++++ b/tests/providers/stream_limits/test_stream_limits.py
+@@ -10,5 +10,4 @@
+ from music_assistant.providers.apple_music.provider import AppleMusicProvider
+ from music_assistant.providers.ard_audiothek import ARDAudiothek
+-from music_assistant.providers.bbc_sounds import BBCSoundsProvider
+ from music_assistant.providers.filesystem_local import LocalFileSystemProvider
+ from music_assistant.providers.internet_archive.provider import InternetArchiveProvider
+@@ -63,5 +62,4 @@
+         ABCRadioProvider,
+         ARDAudiothek,
+-        BBCSoundsProvider,
+         InternetArchiveProvider,
+         ITunesPodcastsProvider,

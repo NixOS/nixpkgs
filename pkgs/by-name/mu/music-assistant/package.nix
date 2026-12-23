@@ -4,11 +4,10 @@
   airplay-cli,
   python3Packages,
   fetchFromGitHub,
-  fetchpatch,
-  ffmpeg_7-headless,
+  ffmpeg-headless,
+  gitMinimal,
   nixosTests,
   openssl,
-  replaceVars,
   writableTmpDirAsHomeHook,
   providers ? [ ],
 }:
@@ -16,21 +15,18 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      # TODO: package properly when no longer using a fork
-      aiolibdatachannel = final.callPackage ./aiolibdatachannel.nix { };
-
-      # mcp v2 breaks fastmcp-slim
-      mcp = final.mcp_1;
-
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
-        version = "1.1.205";
+        version = "1.1.264";
 
         src = oldAttrs.src.override {
-          hash = "sha256-4pUBsUrH4mzsOvjOMHwEkfnhMfLweb+JK/v4mAimA+0=";
+          hash = "sha256-OGspbX9G2vHeJ7++XlTQRk3fIvl676ixlp55e07w+L8=";
         };
       });
+
+      # Radios 2 handles client errors and retries differently.
+      radios = prev.radios_0;
     }
   );
 
@@ -40,12 +36,12 @@ let
   chardet = pythonPackages.chardet.overridePythonAttrs (
     { src, meta, ... }:
     let
-      version = "7.6.0";
+      version = "7.7.0";
     in
     {
       inherit version;
       src = src.override {
-        hash = "sha256-7xloMYaoAB1uwj4/5KK8PFd/mjXTgMFjS0SGW7Rrynw=";
+        hash = "sha256-AwyQ5+vNMINdkJBHHq8dBa4br3TA4hpYMK9E82zrC6U=";
       };
 
       nativeCheckInputs = with pythonPackages; [
@@ -58,7 +54,7 @@ let
             owner = "chardet";
             repo = "test-data";
             tag = version;
-            hash = "sha256-kgD/fCxVuxgn6x2JVf4ij8ptzRi7AfqswccQ0akWL0s=";
+            hash = "sha256-JZjRfUb+8a1crXbCxmcT2ZzWvNt+Ln6fM0c18kUrDsY=";
           }
         } tests/data
       '';
@@ -82,40 +78,26 @@ assert
 
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "music-assistant";
-  version = "2.10.16";
+  version = "2.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "server";
     tag = finalAttrs.version;
-    hash = "sha256-Xz9WqN4bT9Tv5ULIDfDkrZnI5AK3aqC8VRxFhw4Zh6A=";
+    hash = "sha256-so0c6DNJlSKA27KbiibabHTnHbnTzruoKL+/tIF4AVU=";
   };
 
   patches = [
-    # Fix streams tests leaking a raised log level into other tests
-    # https://github.com/music-assistant/server/pull/6344
-    (fetchpatch {
-      url = "https://github.com/music-assistant/server/commit/28a25af1674cb9a72cc9f6a9fb8faf6632857222.patch";
-      hash = "sha256-sOF1RTt8+DJ10+pMYFuwgdq00FQ9XVWSYfX8qexYP48=";
-    })
-
-    (replaceVars ./ffmpeg.patch {
-      ffmpeg = lib.getExe' ffmpeg_7-headless "ffmpeg";
-      ffprobe = lib.getExe' ffmpeg_7-headless "ffprobe";
-    })
-
     # Look up librespot from PATH at runtime
     ./librespot.patch
-
-    # Look up shairport-sync from PATH at runtime
-    ./shairport-sync.patch
 
     # Look up cliairplay from PATH at runtime
     ./cliairplay.patch
 
     # Disable interactive dependency resolution, which clashes with the immutable Python environment
     ./dont-install-deps.patch
+    ./community-dependency-paths.patch
 
     # Fix running the built-in snapcast server
     ./builtin-snapcast-server.patch
@@ -130,18 +112,25 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     # E   IndexError: tuple index out of range
     ./fix-webserver-tests-in-sandbox.patch
 
+    ./test-fixtures.patch
+
     # As providers must be configured through the nixos module, there is no gain
     # if Music Assistant tries to enable some of them without the proper dependencies.
     ./disable-default-provider.diff
   ];
 
   postPatch = ''
+    # Remove the aiolibdatachannel substitution after 2.11.1 as this is no longer pinned to source.
     substituteInPlace pyproject.toml \
       --replace-fail "0.0.0" "${finalAttrs.version}" \
-      --replace-fail "==" ">="
+      --replace-fail "==" ">=" \
+      --replace-fail "aiolibdatachannel @ git+https://github.com/music-assistant/aiolibdatachannel@950e7f0fef33000e701bae48e4872913cebbcc9a" "aiolibdatachannel>=${pythonPackages.aiolibdatachannel.version}"
+
+    substituteInPlace tests/providers/ytmusic/test_ytmusic.py \
+      --replace-fail '        patch.object(provider, "_install_packages", AsyncMock()),' ""
 
     rm -rv \
-      music_assistant/providers/airplay_receiver/bin/{build_binaries.sh,shairport-sync-*} \
+      music_assistant/providers/airplay_receiver/bin/shairport-sync-* \
       music_assistant/providers/spotify/bin/librespot-*
 
     found_bins=$(find music_assistant/ -wholename '*/bin/*' -type f -executable -print0 | tr '\0' ' ')
@@ -161,9 +150,18 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     setuptools
   ];
 
+  makeWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ ffmpeg-headless ])
+  ];
+
   pythonRelaxDeps = [
     "aiosqlite"
     "cryptography"
+    "gql"
+    "python-slugify"
     "torch"
   ];
 
@@ -190,8 +188,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       chardet
       colorlog
       cryptography
+      defusedxml
       getmac
       gql
+      hass-client
       ifaddr
       librosa
       markdownify
@@ -215,10 +215,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       unidecode
       xmltodict
       zeroconf
-
-      # Used in music_assistant/controllers/webserver/helpers/auth_providers.py
-      # but somehow not part of pyproject.toml
-      hass-client
     ]
     ++ gql.optional-dependencies.all
     ++ pyjwt.optional-dependencies.crypto;
@@ -237,35 +233,42 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   nativeCheckInputs =
     with pythonPackages;
     [
+      ffmpeg-headless
+      gitMinimal
       openssl
       pytest9_0CheckHook
+      uv
       writableTmpDirAsHomeHook
     ]
     ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies
     ++ (lib.concatMap (provider: providerPackages.${provider} pythonPackages) [
       "acoustid_lookup"
       "airplay"
+      "alexa"
+      "amplipi"
       "apple_music"
       "audible"
       "audiobookshelf"
       "bluesound"
       "chromecast"
       "dlna"
-      "fastmcp_server"
       "filesystem_google_drive"
       "filesystem_onedrive"
       "fully_kiosk"
       "heos"
       "jellyfin"
+      "lastfm_scrobble"
+      "listenbrainz_scrobble"
       "local_audio"
       "mpd"
-      "msx_bridge"
       "musiccast"
       "opensubsonic"
+      "overcast"
       "plex"
       "plex_connect"
       "profiler"
-      "sendspin"
+      "radiobrowser"
+      "roku_media_assistant"
       "sendspin"
       "smart_fades"
       "snapcast"
@@ -276,9 +279,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "soundcloud"
       "spotify"
       "squeezelite"
+      "storytel"
       "tidal"
       "vban_receiver"
       "wiim"
+      "yoto"
       "ytmusic"
     ]);
 
@@ -292,29 +297,55 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 
   disabledTestPaths = [
     # provider is missing dependencies
-    "tests/providers/amplipi"
     "tests/providers/bandcamp"
     "tests/providers/bbc_sounds"
     "tests/providers/deezer"
+    "tests/providers/filesystem_yandex_disk"
     "tests/providers/genius_lyrics"
     "tests/providers/hue_entertainment"
     "tests/providers/ibroadcast"
-    "tests/providers/kion_music"
+    "tests/providers/lifx_entertainment"
     "tests/providers/nicovideo"
     "tests/providers/qqmusic"
+    "tests/providers/samsung_wam"
     "tests/providers/siriusxm"
-    "tests/providers/stream_limits"
     "tests/providers/yandex_music"
-    "tests/providers/yandex_smarthome"
     "tests/providers/yandex_station"
     "tests/providers/yandex_ynison"
     "tests/providers/zvuk_music"
+
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[bandcamp]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[bbc_sounds]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[deezer]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[filesystem_yandex_disk]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[ibroadcast]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[nicovideo]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[qqmusic]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[siriusxm]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[yandex_music]"
+    "tests/test_provider_manifests.py::test_music_provider_manifest_media_types_agree_with_its_code[zvuk_music]"
+    "tests/test_provider_manifests.py::test_provider_manifest_features_agree_with_its_code[hue_entertainment]"
+    "tests/test_provider_manifests.py::test_provider_manifest_features_agree_with_its_code[lifx_entertainment]"
+    "tests/test_provider_manifests.py::test_provider_manifest_features_agree_with_its_code[samsung_wam]"
+    "tests/test_provider_manifests.py::test_provider_manifest_features_agree_with_its_code[yandex_station]"
+    "tests/test_provider_manifests.py::test_provider_manifest_features_agree_with_its_code[yandex_ynison]"
+    "tests/models/test_player_provider.py::test_no_player_provider_replaces_the_features_of_the_base_class"
+
     # hue_entertainment is not packaged
     "tests/controllers/config/test_setup_flows.py::test_hue_pairing_flow_retry_then_success"
+    "tests/models/test_player_offered_formats.py::test_formats_of_a_samsung_wam_speaker"
     # Our patches break this test
     "tests/helpers/test_util.py::TestLoadProviderModule"
     "tests/providers/airplay/test_helpers.py::test_get_cli_binary_uses_release_asset_name"
-    "tests/providers/ytmusic/test_ytmusic.py::test_install_packages"
+    # These require the upstream Widevine fixture format.
+    "tests/providers/apple_music/test_live_radio.py::test_only_a_refusal_is_the_stream_limit_of_the_account"
+    "tests/providers/apple_music/test_live_radio.py::test_a_license_is_asked_like_apple_s_own_client"
+    "tests/providers/apple_music/test_streaming.py::test_library_track_with_key_server_uses_the_widevine_path"
+    "tests/providers/apple_music/test_streaming.py::test_library_track_is_licensed_under_the_purchase_adam_id"
+    "tests/providers/apple_music/test_streaming.py::test_catalog_track_still_licenses_under_its_own_id"
+    "tests/providers/apple_music/test_streaming.py::test_the_license_request_says_whether_the_song_is_a_library_song"
+    # Upstream tests for the updater removed by dont-install-deps.patch
+    "tests/providers/ytmusic/test_ytmusic.py::test_install_packages_"
     # We do not have a full git repo to work with
     "tests/scripts/test_release_workflow.py"
     # timing sensitive

@@ -1,20 +1,19 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchurl,
   music-assistant,
   setuptools,
 }:
 
 buildPythonPackage rec {
   pname = "music-assistant-frontend";
-  version = "2.17.297.post1";
+  version = "2.17.405.post1";
   pyproject = true;
 
-  src = fetchPypi {
-    pname = "music_assistant_frontend";
-    inherit version;
-    hash = "sha256-52iGo3vB23xz9oMSRgkAgPHIeiGzrWHYDbnTiyAYuzU=";
+  src = fetchurl {
+    url = "https://github.com/music-assistant/frontend/releases/download/${version}/music_assistant_frontend-${version}.tar.gz";
+    hash = "sha256-xr4Era5cBfnJYCZe8E8okGjJ/hCH574WTeqhiUIY/o8=";
   };
 
   build-system = [ setuptools ];

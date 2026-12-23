@@ -1,0 +1,16 @@
+diff --git a/music_assistant/controllers/community_catalog/dependencies.py b/music_assistant/controllers/community_catalog/dependencies.py
+--- a/music_assistant/controllers/community_catalog/dependencies.py
++++ b/music_assistant/controllers/community_catalog/dependencies.py
+@@ -292,10 +292,12 @@ class CommunityDependencies:
+ def _server_constraints() -> list[str]:
+     """Return the distributions of the server's own environment as sorted pins (blocking)."""
+     paths = sysconfig.get_paths()
++    # Nix adds the server's dependencies to sys.path from separate store outputs.
++    store_paths = {path for path in sys.path if path.startswith("/nix/store/")}
+     versions = {
+         _canonical_name(dist.name): dist.version
+-        for dist in distributions(path=list({paths["purelib"], paths["platlib"]}))
++        for dist in distributions(path=list({paths["purelib"], paths["platlib"]} | store_paths))
+     }
+     return sorted(f"{name}=={version}" for name, version in versions.items())
+ 
