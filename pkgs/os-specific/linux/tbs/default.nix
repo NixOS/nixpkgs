@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
   kmod,
   patchutils,
   perlPackages,
@@ -60,7 +61,15 @@ stdenv.mkDerivation {
   '';
 
   buildFlags = [ "VER=${kernel.modDirVersion}" ];
-  installFlags = [ "DESTDIR=$(out)" ];
+
+  # The media_build install target copies the modules without signing them.
+  installTargets = [ "modules_install" ];
+  installFlags = kernelModuleMakeFlags ++ [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)/v4l"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+  ];
 
   hardeningDisable = [ "pic" ];
 
@@ -70,10 +79,6 @@ stdenv.mkDerivation {
     perlPackages.ProcProcessTable
   ]
   ++ kernel.moduleBuildDependencies;
-
-  postInstall = ''
-    find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
-  '';
 
   meta = {
     homepage = "https://www.tbsdtv.com/";
