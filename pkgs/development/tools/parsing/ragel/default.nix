@@ -26,11 +26,13 @@ let
         inherit hash;
       };
 
-      buildInputs = lib.optionals build-manual [
+      nativeBuildInputs = lib.optionals build-manual [
         fig2dev
         ghostscript
         texliveSmall
       ];
+
+      strictDeps = true;
 
       preConfigure = lib.optionalString build-manual ''
         sed -i "s/build_manual=no/build_manual=yes/g" DIST
