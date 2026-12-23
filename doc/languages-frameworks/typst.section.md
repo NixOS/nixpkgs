@@ -4,7 +4,9 @@ Typst can be configured to include packages from [Typst Universe](https://typst.
 
 ## Custom Environment {#typst-custom-environment}
 
-You can create a custom Typst environment with a selected set of packages from **Typst Universe** using the following code. It is also possible to specify a Typst package with a specific version (e.g., `cetz_0_3_0`). A package without a version number will always refer to its latest version.
+You can create a custom Typst environment with a selected set of packages from **Typst Universe** using the following code.
+It is also possible to specify a Typst package with a specific version (e.g., `cetz_0_3_0`).
+A package without a version number will always refer to its latest version.
 
 ```nix
 typst.withPackages (
@@ -27,7 +29,8 @@ typst.wrapper {
 
 ### Handling Outdated Package Hashes {#typst-handling-outdated-package-hashes}
 
-Since **Typst Universe** does not provide a way to fetch a package with a specific hash, the package hashes in `nixpkgs` can sometimes be outdated. To resolve this issue, you can manually override the package source using the following approach:
+Since **Typst Universe** does not provide a way to fetch a package with a specific hash, the package hashes in `nixpkgs` can sometimes be outdated.
+To resolve this issue, you can manually override the package source using the following approach:
 
 ```nix
 typst.withPackages.override
@@ -50,7 +53,8 @@ typst.withPackages.override
 
 ## Custom Packages {#typst-custom-packages}
 
-`Nixpkgs` provides a helper function, `buildTypstPackage`, to build custom Typst packages that can be used within the Typst environment. However, all dependencies of the custom package must be explicitly specified in `typstDeps`.
+`Nixpkgs` provides a helper function, `buildTypstPackage`, to build custom Typst packages that can be used within the Typst environment.
+However, all dependencies of the custom package must be explicitly specified in `typstDeps`.
 
 Here's how to define a custom Typst package:
 
@@ -75,4 +79,5 @@ By default, every custom package is scoped under `@preview`, as shown below:
 
 Since `@preview` is intended for packages from **Typst Universe**, it is recommended to use this approach **only for temporary or experimental modifications over existing packages** from **Typst Universe**.
 
-On the other hand, **local packages**, packages scoped under `@local`, are **not** considered part of the Typst environment. This means that local packages must be manually linked to the Typst compiler if needed.
+On the other hand, **local packages**, packages scoped under `@local`, are **not** considered part of the Typst environment.
+This means that local packages must be manually linked to the Typst compiler if needed.

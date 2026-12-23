@@ -14,14 +14,16 @@
 }
 ```
 
-This configuration creates a local PostgreSQL database named `jellystat`. Jellystat connects to it over the Unix socket in {file}`/run/postgresql` with peer authentication, so no database password is needed.
+This configuration creates a local PostgreSQL database named `jellystat`.
+Jellystat connects to it over the Unix socket in {file}`/run/postgresql` with peer authentication, so no database password is needed.
 
 Open `http://<host>:3000` and create the first user, which becomes the administrator.
 
 ## Configuration {#module-services-jellystat-configuration}
 
 {option}`services.jellystat.settings` maps directly onto the [environment variables](https://github.com/CyferShepard/Jellystat#environmental-variables) documented upstream.
-The module defines the common variables with types and defaults. Any other variable can be added as a string, integer or boolean:
+The module defines the common variables with types and defaults.
+Any other variable can be added as a string, integer or boolean:
 
 ```nix
 {
@@ -38,7 +40,8 @@ The module defines the common variables with types and defaults. Any other varia
 The module passes each file to the service with systemd `LoadCredential=` and exports its contents at startup, so secrets never enter the Nix store.
 This works with secret-management tools such as sops-nix or agenix.
 
-{option}`services.jellystat.secretFiles.JWT_SECRET` is required. Add other secrets the same way:
+{option}`services.jellystat.secretFiles.JWT_SECRET` is required.
+Add other secrets the same way:
 
 ```nix
 {

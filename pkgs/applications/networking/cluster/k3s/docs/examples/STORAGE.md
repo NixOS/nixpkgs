@@ -14,7 +14,8 @@ services.openiscsi = {
 };
 ```
 
-The Longhorn container has trouble with the NixOS path. Solution is to override PATH environment variable, such as:
+The Longhorn container has trouble with the NixOS path.
+Solution is to override PATH environment variable, such as:
 
 ```
 PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
