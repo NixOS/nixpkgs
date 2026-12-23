@@ -9,18 +9,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "opencode-browse";
-  version = "0.4.0";
+  version = "0.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "anomalyco";
     repo = "browse";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Jo+bZHBcBQsBGRzvGEZblc01Ywm+k5nKvKr2KdoQa08=";
+    hash = "sha256-aqNvobvbLY3mm+Qt5F6v5Qvk0CcgAc5vZfMEwqIkG+o=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/rust";
-  cargoHash = "sha256-YNt+tMgSGua4dGsxd6gpw/jK5HfEtQdLgS/rhBx/wQA=";
+  cargoHash = "sha256-BFR3kD2Ow30oBhhDVw5Fe8jGybudZti2V9I3UOWSlT4=";
 
   # The integration suites launch real browsers and exercise self-updates.
   checkType = "debug";
