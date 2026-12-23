@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "freeintv";
-  version = "0-unstable-2026-11-28";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "freeintv";
-    rev = "23fdc03330c31dc7c866ef216a74baf25e4095e5";
-    hash = "sha256-k+u1ybQZtCjhsY3B2Rh3xVvge767QOUW9Xh+wZByr+E=";
+    rev = "73d7dc863e0cadc798c0cdf110901dd0a0ed8c36";
+    hash = "sha256-ogWzrf+U6ZVc0nrUQkjq1Aa1DROH2u3Ib9iIKSgc+rs=";
   };
 
   makefile = "Makefile";
