@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script {
-      extraArgs = [ "--url=https://github.com/ThomasAdam/got-portable" ];
+      extraArgs = [ "--url=https://github.com/gameoftrees/got-portable" ];
     };
     tests.version = testers.testVersion {
       package = finalAttrs.finalPackage;
