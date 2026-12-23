@@ -42,6 +42,7 @@ buildPythonPackage rec {
   meta = {
     description = "Pure-Python Twisted library for LDAP";
     homepage = "https://github.com/twisted/ldaptor";
+    changelog = "https://github.com/twisted/ldaptor/releases/tag/v${version}";
     license = lib.licenses.mit;
     maintainers = [ ];
   };
