@@ -6,24 +6,20 @@
   alsa-lib,
   asciidoctor,
   cmake,
-  flac,
   fluidsynth,
   fmt,
   freetype,
-  glib,
   harfbuzz,
   lhasa,
   liblcf,
   libpng,
   libsndfile,
-  libsysprof-capture,
   libvorbis,
   libxmp,
   mpg123,
   nix-update-script,
   nlohmann_json,
   opusfile,
-  pcre2,
   pixman,
   pkg-config,
   sdl3,
@@ -65,23 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    flac # needed by libsndfile
     fluidsynth
     fmt
     freetype
-    glib
     harfbuzz
     lhasa
     liblcf
     libpng
     libsndfile
-    libsysprof-capture # needed by glib
     libvorbis
     libxmp
     mpg123
     nlohmann_json
     opusfile
-    pcre2 # needed by glib
     pixman
     sdl3
     speexdsp
