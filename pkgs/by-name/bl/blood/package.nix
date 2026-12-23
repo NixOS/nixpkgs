@@ -7,6 +7,8 @@
   patchelf,
   llvmPackages,
   versionCheckHook,
+  apple-sdk_15,
+  darwinMinVersionHook,
 }:
 
 let
@@ -25,6 +27,11 @@ let
       cpu = "generic";
       hash = "sha256-JI0XnE1CwjigWrhQi13iye4yeCKQUyJ06AVjk+RtHpA=";
     };
+    aarch64-darwin = {
+      host = "macos-arm64";
+      cpu = "apple-m1";
+      hash = "sha256-fLtV2uWdciTi0fscaiBKTTYBBcJY96ig5GNjfO2SISg=";
+    };
   };
 
   seedInfo =
@@ -42,6 +49,17 @@ let
     llvmPackages.clang
     llvmPackages.lld
   ];
+
+  # Blood targets macOS 15.0 minimum
+  darwinWrapperFlags = lib.optionalString stdenv.hostPlatform.isDarwin (
+    lib.concatMapAttrsStringSep "" (name: value: " --set ${name} ${value}") {
+      DEVELOPER_DIR = apple-sdk_15;
+      "DEVELOPER_DIR_${llvmPackages.clang.suffixSalt}" = apple-sdk_15;
+      SDKROOT = apple-sdk_15.sdkroot;
+      MACOSX_DEPLOYMENT_TARGET = "15.0";
+      "MACOSX_DEPLOYMENT_TARGET_${llvmPackages.clang.suffixSalt}" = "15.0";
+    }
+  );
 
   optionalLinux = lib.optionalString stdenv.hostPlatform.isLinux;
 in
@@ -66,6 +84,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ [
     llvmPackages.clang
     llvmPackages.lld
+  ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    apple-sdk_15
+    (darwinMinVersionHook "15.0")
   ];
 
   dontConfigure = true;
@@ -127,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     for prog in blood blood-dev; do
       makeWrapper $out/lib/blood/$prog $out/bin/$prog \
         --set-default BLOOD_CC ${lib.getExe llvmPackages.clang} \
-        --suffix PATH : ${toolchainPath}
+        --suffix PATH : ${toolchainPath}${darwinWrapperFlags}
     done
 
     runHook postInstall
@@ -147,7 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
     longDescription = ''
       Blood is a pre-alpha systems programming language that compiles to
       native code and WebAssembly. On x86-64 Linux it needs an Intel Haswell
-      or AMD Zen CPU or newer (x86-64-v3).
+      or AMD Zen CPU or newer (x86-64-v3). On ARM Darwin `aarch64-darwin`, MacOS 15.0 or newer.
     '';
     homepage = "https://github.com/anomalyco/blood";
     changelog = "https://github.com/anomalyco/blood/releases/tag/v${finalAttrs.version}";

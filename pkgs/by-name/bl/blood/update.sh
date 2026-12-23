@@ -26,6 +26,7 @@ sums=$(curl -fsSL "https://github.com/anomalyco/blood/releases/download/$latestT
 declare -A hosts=(
   [x86_64-linux]=linux-x86_64
   [aarch64-linux]=linux-arm64
+  [aarch64-darwin]=macos-arm64
 )
 
 for system in "${!hosts[@]}"; do
