@@ -5,36 +5,40 @@
   python3,
   yubikey-manager,
   nix-update-script,
+  _experimental-update-script-combinators,
   cacert,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gam";
-  version = "7.43.04";
+  version = "7.57.03";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "GAM-team";
     repo = "GAM";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-toAYDYkgBuhHaUbMnhSWPRDkhB5C/a0xQVMPTZj9xXM=";
+    hash = "sha256-4gpk1ehrfdzxyMP5PGEkwdX46ZqXSdA7Dnt6DOHANG4=";
   };
 
   build-system = [ python3.pkgs.hatchling ];
+
+  # Upstream pins every dependency with ==.
+  pythonRelaxDeps = true;
 
   dependencies =
     with python3.pkgs;
     [
       arrow
-      chardet_5
+      chardet
       cryptography
       filelock
       google-api-python-client
       google-auth
       google-auth-httplib2
       google-auth-oauthlib
-      httplib2
       lxml
+      finalAttrs.passthru.modern-httplib2
       passlib
       pathvalidate
       pysocks
@@ -70,7 +74,18 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "gam" ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    # Replacement for httplib2 that only gam uses.
+    modern-httplib2 = python3.pkgs.callPackage ./modern-httplib2.nix { };
+
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script {
+        # Only match releases, not alphas, which are tagged with a date.
+        extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
+      })
+      (nix-update-script { attrPath = "gam.modern-httplib2"; })
+    ];
+  };
 
   meta = {
     description = "Command line management for Google Workspace";
