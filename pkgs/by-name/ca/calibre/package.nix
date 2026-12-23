@@ -339,6 +339,11 @@ stdenv.mkDerivation (finalAttrs: {
       sempiternal-aurora
     ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
+  }
+  // (lib.optionalAttrs stdenv.hostPlatform.isDarwin) {
+    problems."darwin-use-calibre-bin-instead" = {
+      kind = "broken";
+      message = "source builds on darwin are not supported by upstream, use pre-built binary provided by `calibre-bin`";
+    };
   };
 })
