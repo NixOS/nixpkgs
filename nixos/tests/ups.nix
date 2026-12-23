@@ -1,7 +1,10 @@
 { lib, ... }:
 
 let
-  password = "test-password";
+  # Without escaping, upsd and upsmon both read only "test" as the password,
+  # so login succeeds. But upsmon reads the rest of the password as the
+  # MONITOR role and runs as a secondary instead of a primary.
+  password = ''test"password'';
 
   monitorSettings = pkgs: {
     POLLFREQ = 1;
@@ -87,9 +90,10 @@ in
         )
         standalone.succeed("test ! -e /run/ups-shutdown")
         standalone.succeed(
-            "upsrw -w -s 'ups.status=OB LB' -u primary -p ${password} test@localhost"
+            """upsrw -w -s 'ups.status=OB LB' -u primary -p ${lib.escapeShellArg password} test@localhost"""
         )
         standalone.wait_for_file("/run/ups-shutdown")
+        standalone.succeed("upsc test@localhost ups.status | grep -w FSD")
 
     with subtest("network UPS"):
         for unit in ["upsdrv.service", "upsd.service", "upsmon.service"]:
@@ -106,7 +110,7 @@ in
         client.succeed("test ! -e /run/ups-shutdown")
         server.succeed("test ! -e /run/ups-shutdown")
         client.succeed(
-            "upsrw -w -s 'ups.status=OB LB' -u primary -p ${password} test@server"
+            """upsrw -w -s 'ups.status=OB LB' -u primary -p ${lib.escapeShellArg password} test@server"""
         )
         client.wait_for_file("/run/ups-shutdown")
         server.wait_for_file("/run/ups-shutdown")

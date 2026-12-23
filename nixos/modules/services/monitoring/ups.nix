@@ -75,18 +75,27 @@ let
 
   installSecrets =
     source: target: owner: secrets:
-    pkgs.writeShellScript "installSecrets.sh" ''
-      install -m0600 -o${owner} -D ${source} "${target}"
-      ${lib.concatLines (
-        lib.forEach secrets (name: ''
-          ${pkgs.replace-secret}/bin/replace-secret \
-            '@${name}@' \
-            "$CREDENTIALS_DIRECTORY/${name}" \
-            "${target}"
-        '')
-      )}
-      chmod u-w "${target}"
-    '';
+    pkgs.writeShellApplication {
+      name = "nut-install-secrets";
+      runtimeInputs = [
+        pkgs.coreutils
+        pkgs.gnused
+        pkgs.replace-secret
+      ];
+      text = ''
+        install -m0600 -o${owner} -D ${source} "${target}"
+        # Both templates quote passwords. Escape NUT's special characters inside
+        # those quotes so an embedded quote cannot shift the MONITOR fields.
+        # https://github.com/networkupstools/nut/blob/v2.8.5/docs/config-notes.txt#L68-L69
+        ${lib.concatLines (
+          lib.forEach secrets (name: ''
+            sed 's/[\\"#]/\\&/g' "$CREDENTIALS_DIRECTORY/${name}" |
+              replace-secret '@${name}@' /dev/stdin "${target}"
+          '')
+        )}
+        chmod u-w "${target}"
+      '';
+    };
 
   upsmonConf = nutFormat.generate "upsmon.conf" cfg.upsmon.settings;
 
@@ -607,7 +616,7 @@ in
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
           Type = "forking";
-          ExecStartPre = "${createUpsmonConf}";
+          ExecStartPre = lib.getExe createUpsmonConf;
           ExecStart = "${cfg.package}/sbin/upsmon -u ${cfg.upsmon.user}";
           ExecReload = "${cfg.package}/sbin/upsmon -c reload";
           LoadCredential = lib.mapAttrsToList (
@@ -633,7 +642,7 @@ in
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
           Type = "forking";
-          ExecStartPre = "${createUpsdUsers}";
+          ExecStartPre = lib.getExe createUpsdUsers;
           # TODO: replace 'root' by another username.
           ExecStart = "${cfg.package}/sbin/upsd -u root";
           ExecReload = "${cfg.package}/sbin/upsd -c reload";
