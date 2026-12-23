@@ -3,7 +3,6 @@
   stdenv,
   fetchFromGitHub,
   installShellFiles,
-  fetchpatch,
   pkg-config,
   libplist,
   openssl,
@@ -11,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ldid-procursus";
-  version = "2.1.5-procursus7";
+  version = "2.1.5-procursus8";
 
   src = fetchFromGitHub {
     owner = "ProcursusTeam";
     repo = "ldid";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QnSmWY9zCOPYAn2VHc5H+VQXjTCyr0EuosxvKGGpDtQ=";
+    hash = "sha256-v4Y2z5nvmNzIqkMr5NHEXP3O9migF+YzVQQgw590uEw=";
   };
 
   nativeBuildInputs = [
@@ -30,18 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
   ];
 
-  stripDebugFlags = [ "--strip-unneeded" ];
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 
   dontConfigure = true;
-
-  patches = [
-    (fetchpatch {
-      name = "fix-memory-issues-with-various-entitlements.patch";
-      url = "https://github.com/ProcursusTeam/ldid/commit/f38a095aa0cc721c40050cb074116c153608a11b.patch";
-      hash = "sha256-D5o/E2tCbuNOv2D9UVaLEx8ZiwSB/wT0hf7XaTGzxE0=";
-    })
-  ];
 
   postPatch = ''
     substituteInPlace Makefile \
