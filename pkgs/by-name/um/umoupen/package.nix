@@ -19,11 +19,11 @@ let
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/umousoft/umoupen-releases/releases/download/v${version}/Umoupen-x86_64.AppImage";
-        hash = "sha256-vD3RLhIuY/NtgHgDH8TrXx+2WmxOqeFgoZu0dkMAFUY=";
+        hash = "sha256-+7b94lKGJvdSNMw5DHscLZLfdh5Y/qFlYAhCdi7X7l0=";
       };
       aarch64-darwin = fetchurl {
         url = "https://github.com/umousoft/umoupen-releases/releases/download/v${version}/Umoupen-mac-arm.zip";
-        hash = "sha256-7TrXI8LJGD/wGa7fNl3Lb0yMwsfXW2oRQfd9C8dCgtE=";
+        hash = "sha256-nvI2mtNQb8OCaUbhYvfWUUttqx0EHs6pjRWF7pgOUW4=";
       };
     }
     .${system} or (throw "umoupen: ${system} is unsupported.");
