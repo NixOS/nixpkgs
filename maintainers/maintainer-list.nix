@@ -33399,6 +33399,12 @@
       { fingerprint = "D2A8 A906 ACA7 B6D6 575E 9A2F 3A49 5054 6EA6 9E5C"; }
     ];
   };
+  yogsagot = {
+    email = "juris.krumgolds@gmail.com";
+    name = "Juris Krumgolds";
+    github = "yogsagot";
+    githubId = 26046163;
+  };
   yoquec = {
     email = "alvaro.viejo@yoquec.com";
     github = "yoquec";
